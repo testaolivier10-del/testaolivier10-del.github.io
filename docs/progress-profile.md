@@ -26,6 +26,11 @@ five-question layout in docs/dashboard.md (design F); the dashboard adapters sta
   Holding back is a table (Right, If 80% / If Strong / If Solid), one dark Practice button on the costliest row and
   "Practice →" links on the rest, the area name opens its notes. Cut as repeats: best exam fact (shown under the
   chart), the band's Level · streak · Profile line (top bar chips open Profile), the 64% said twice.
+- Owner 2026-11-29 (layout C, all courses): "What is holding me back" rows show only the name, "Weakest: <part>"
+  under it, one bar with its % at the end, and Practice. Removed as repeats or clutter: the points column (If 80% /
+  If Strong / If Solid; rows are still sorted by it and the header says "biggest score boost first"), the missed
+  count, the weakest part's own %, and tool links. Column label: Correct (NREMT), Mastery (AP and A&P), Strength
+  (ochem), Expected (NREMT exam domains). NREMT topic areas now sort by points to gain (they sorted by missed count).
 
 ## Readiness model (assets/course/readiness.js, window.LevlReady)
 - 1PL (Rasch) ability per area: P(right) = sigmoid(theta - b). b from live p (n >= 20, worker /qdiff) else the
