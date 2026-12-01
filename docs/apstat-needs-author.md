@@ -207,3 +207,14 @@ From `docs/apstat-reviews/tools.md`. Every drill key passed an independent SciPy
   (Start over restores it). (5) The histogram offers only bin widths that split each data set's scale into equal bins (pulse rates now default to
   bins of 5 on 45 to 95); a bin holds its left edge and the last also holds the maximum. Confirm. (4) The quartile note in "?" says a TI-84's 1-Var Stats uses the same rule as the course
   and that some software interpolates; confirm the wording.
+- **p-value explorer v2 (`p-value-explorer-v2`, 2026-11-30, `docs/tools-v2-stat-p-value-explorer-brief.md`).** (1) The
+  heap is the normal model of p̂ (a continuous density) while real sample proportions are whole counts out of n; the
+  flag moves in whole counts, and the lit share is the normal model's p-value, as on the exam. Confirm a heap of tokens
+  filling the density reads as "every sample we could get", not as a simulation. (2) At true p = p₀ the tool says the
+  test "rejects 0.05 = α" and names that share "Type I", not power (power is undefined when the truth is in H₀; some
+  textbooks call it power equal to α). Confirm. (3) Two sided in Errors and power: the α tag beside one cutoff reads
+  α/2, and the power tag counts both bands though it sits beside one ("?" says so). (4) The takeaways are short to fit
+  two phone rows ("Above α: chance alone often gives a result like this. Fail to reject H₀."); "failing to reject never
+  proves H₀" is in "?". (5) The recycling study's story now says "Is there convincing evidence that fewer than 30% of all
+  households ... recycle every week?" and the bond's "more than half of all registered voters"; confirm these match
+  the studies' Hₐ. (6) A typed n for a proportion must be at least 10 / min(p₀, 1 − p₀) (large counts with p₀).

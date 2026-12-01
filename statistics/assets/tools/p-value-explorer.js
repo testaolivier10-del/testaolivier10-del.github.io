@@ -1,26 +1,24 @@
-/* p-value explorer (simulator; docs/apstat-spec.md section 6). OWNED BY THIS TOOL
-   ONLY. The model is ApStatMath.pValueExplorer (statistics/assets/tools/math/
-   p-value-explorer.js); every area and number comes from ApStatDist through it;
-   math text is ApStatTex; the frame is ApStatTools.modes on the Tool Studio.
-   Styles: p-value-explorer.css.
+/* p-value explorer, tools v2 (docs/tools-v2-stat-p-value-explorer-brief.md; the standard: docs/tools-v2-standard.md), on
+   the shared kit (assets/course/tool-kit2.js) through the course adapter ApStatTools.studioKit2. OWNED BY THIS TOOL ONLY.
+   The model is ApStatMath.pValueExplorer (statistics/assets/tools/math/p-value-explorer.js); every area and number
+   comes from ApStatDist; math text is ApStatTex. Styles: p-value-explorer.css.
 
-   Explore, two views of one test:
-     p-value          the null distribution (blue), the observed statistic (a
-                      handle to drag along the axis, or the slider), the p-value
-                      shaded in the direction of Ha (one tail or both), the α
-                      cutoff dashed. Axis in the statistic's units with z (or t)
-                      under it. Dock: Ha (<, ≠, >) and the observed result.
-     Errors & power   the null curve and the curve of p-hat if the true
-                      proportion is the value you drag (vermillion); the
-                      rejection region; α (Type I) on the null curve, β (Type II)
-                      and power (green) on the true curve; a 2 × 2 table of
-                      decision against truth. Dock: true p, n, α.
-   Why: the reasoning in words with the current numbers; Details: the study,
-   n and α, and every number with its formula.
-
-   Test yourself: ApStatTools.drill on pValueExplorer.generate (one-proportion
-   z test, one-sample t test, what a p-value says, Type I and II and power);
-   the figure on the stage fills in as the steps are answered. */
+   EXPLORE (free play, nothing graded, no side panel), two tabs on one picture:
+     The p-value   a heap of every sample we could get if H0 were true (ballots, survey cards or batteries piled at
+                   their result: the null distribution, normal for a proportion, t for a mean), our sample's result a
+                   flag standing on the ruler. The part of the heap at least as extreme as the flag in the direction
+                   of Ha is lit; its share of the heap is the p-value. The alpha cutoff is a thin line. Main control:
+                   the flag (drag it, or press anywhere on the heap). Quiet: Ha (>, ≠, <) under the cause line.
+     Errors and power   two shelves: above, the heap if H0 is true (blue); below, the heap if the true p is the value
+                   dragged (orange). A red band past the cutoff is where the test rejects: it holds alpha of the upper
+                   heap (Type I) and the power of the lower one (green; the rest is beta). Main control: the true p.
+                   Quiet: n (a stepper; the axis zooms so both heaps fit) and alpha.
+     Every number, label and the cause line is read from what is DRAWN in that frame (the flag, the lit tails, the
+     cutoffs, the true p and n as they stand mid animation). "?" holds the reasoning, the conclusion, the 2 x 2 table,
+     every number with its formula, a typed result, n, alpha and Ha, and the keys.
+   TEST YOURSELF (unchanged): ApStatTools.drill on pValueExplorer.generate (one-proportion z test, one-sample t test,
+   what a p-value says, Type I and II and power); the figure fills in as the steps are answered; records
+   p-value-explorer:<context>:<step>; ?seed= and #quiz. */
 (function(){
   'use strict';
   var T = window.ApStatTools, M = window.ApStatMath;
@@ -228,7 +226,738 @@
     return q;
   }
 
-  /* ================================================================ EXPLORE */
+  /* ================================================================ EXPLORE (tools v2) */
+  function n1(v){ return Math.round(v * 10) / 10; }
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function now(){ return window.performance ? performance.now() : Date.now(); }
+  function mk(tag, cls, attrs, parent){ var e = document.createElementNS(NS, tag); if(cls) e.setAttribute('class', cls); if(attrs) for(var k in attrs) e.setAttribute(k, typeof attrs[k] === 'number' ? String(n1(attrs[k])) : attrs[k]); if(parent) parent.appendChild(e); return e; }
+  function at(e, attrs){ for(var k in attrs){ var v = typeof attrs[k] === 'number' ? String(n1(attrs[k])) : attrs[k]; if(e.getAttribute(k) !== v) e.setAttribute(k, v); } }
+  function stx(e, s){ if(e.textContent !== s) e.textContent = s; }
+  function easeOut(k){ return 1 - Math.pow(1 - k, 3); }
+  function easeIO(k){ return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+  var mctx = null, mCache = {}, FONT = 'Nunito, "Segoe UI", system-ui, sans-serif';
+  function tw(s, px, wt){
+    var k = (wt || 800) + '|' + px + '|' + s;
+    if(mCache[k] != null) return mCache[k];
+    if(!mctx){ var c = document.createElement('canvas'); mctx = c.getContext('2d'); }
+    mctx.font = (wt || 800) + ' ' + px + 'px ' + FONT;
+    return (mCache[k] = mctx.measureText(s).width);
+  }
+  // α as printed: two decimals ("0.05", "0.10"), also for a drawn α while a cutoff slides
+  function A2(a){ return (Math.round(a * 100) / 100).toFixed(2); }
+  function pEq(p){ var s = P4(p); return s.charAt(0) === '<' ? s : '= ' + s; }
+  function nice(v, d){ return minus(F(v, d)); }
+
+  /* The tokens a heap is made of (one tile of a pattern, about 16 x 22 px): ballots or survey cards for a proportion,
+     batteries for a mean. Each tint is its own pattern (one colour per idea). */
+  function tile(tok){
+    if(tok === 'battery') return '<rect class="pv2-tk" x="1.5" y="2" width="10" height="5.4" rx="1.3"/><rect class="pv2-tn" x="11.5" y="3.4" width="1.6" height="2.6" rx=".5"/><rect class="pv2-tk" x="7.5" y="13" width="10" height="5.4" rx="1.3"/><rect class="pv2-tn" x="17.5" y="14.4" width="1.6" height="2.6" rx=".5"/><rect class="pv2-tk" x="-8.5" y="13" width="10" height="5.4" rx="1.3"/><rect class="pv2-tn" x="1.5" y="14.4" width="1.6" height="2.6" rx=".5"/>';
+    return '<rect class="pv2-tk" x="1.5" y="1.8" width="11" height="7.6" rx="1.2"/><path class="pv2-tc" d="M4.2 5.6l1.6 1.6l3.4-3.4"/><rect class="pv2-tk" x="9.5" y="12.8" width="11" height="7.6" rx="1.2"/><path class="pv2-tc" d="M12.2 16.6l1.6 1.6l3.4-3.4"/><rect class="pv2-tk" x="-6.5" y="12.8" width="11" height="7.6" rx="1.2"/><path class="pv2-tc" d="M-3.8 16.6l1.6 1.6l3.4-3.4"/>';
+  }
+
+  function explore2(host, data){
+    var K = window.LevlKit2, E = data.explore || {}, scs = E.scenarios || [];
+    var S = { tab: 'p', sc: null, ha: 'greater', alpha: 0.05, n: 400, v: 0, pa: 0.55, mode: 'explore', touched: false, take: null, took: {}, pre: '' };
+    // what is DRAWN in this frame (every number on screen is read from these):
+    //   obs  the flag's statistic;  wR, wL  how far each tail is lit (0 to 1);  k2  the two sided anchors (0 to 1);
+    //   zc   the cutoff of tab 1 (z or t);  pa  the true p (tab 2);  ln  log of n (tab 2);  zc2  the cutoff of tab 2
+    var Dr = { obs: 0, wR: 1, wL: 0, k2: 0, zc: 1.645, pa: 0.55, ln: Math.log(400), zc2: 1.645 };
+    var TW = {}, seed = 1 + Math.floor(Math.random() * 99999);
+    function calm(){ return K.reduced() || !window.requestAnimationFrame; }
+    function isMean(){ return S.sc.kind === 'mean'; }
+    function Ds(){ return window.ApStatDist; }
+
+    /* ---------------------------------------------------- the model */
+    // the null distribution of the statistic for samples of n (u = (statistic − centre) / SE)
+    function nullOf(n){
+      var c = S.sc;
+      if(c.kind === 'mean'){ var se = c.s / Math.sqrt(n), df = n - 1; return { c: c.mu0, se: se, df: df, pdf: function(u){ return Ds().tPdf(u, df); }, cdf: function(u){ return !isFinite(u) ? (u > 0 ? 1 : 0) : Ds().tCdf(u, df); }, q: function(p){ return Ds().invT(p, df); } }; }
+      var s0 = Math.sqrt(c.p0 * (1 - c.p0) / n);
+      return { c: c.p0, se: s0, pdf: function(u){ return Ds().normPdf(u); }, cdf: function(u){ return !isFinite(u) ? (u > 0 ? 1 : 0) : Ds().normCdf(u); }, q: function(p){ return Ds().invNorm(p); } };
+    }
+    function critOf(NM, ha, a){ return NM.q(1 - (ha === 'two' ? a / 2 : a)); }
+    function obsOf(v){ return isMean() ? v : v / S.n; }
+    function places(){ return S.sc.places != null ? S.sc.places : 2; }
+    function obsRange(){
+      var c = S.sc, NM = nullOf(S.n);
+      if(isMean()){ var d = places(); return [M.round(c.mu0 - 4 * NM.se, d), M.round(c.mu0 + 4 * NM.se, d)]; }
+      return [Math.max(0, Math.ceil(S.n * (c.p0 - 4 * NM.se))), Math.min(S.n, Math.floor(S.n * (c.p0 + 4 * NM.se)))];
+    }
+    function nBase(){ return S.sc.n; }
+    function nChoices(){ return S.sc.nChoices || [Math.round(S.sc.n / 2), S.sc.n, S.sc.n * 2]; }
+    // tab 2: the true p's range is fixed for the study (2.6 SE at its own n), so changing n never moves it
+    function paRange(){ var c = S.sc, R = 2.6 * Math.sqrt(c.p0 * (1 - c.p0) / nBase()); return [Math.max(0.01, M.round(c.p0 - R, 3)), Math.min(0.99, M.round(c.p0 + R, 3))]; }
+    function sdAt(p, n){ return Math.sqrt(p * (1 - p) / n); }
+    // tab 2's axis at sample size n: the null heap and the true heap anywhere in its range fit, so a drag never zooms
+    function axisE(n){
+      var c = S.sc, s0 = sdAt(c.p0, n), rg = paRange(), pm = Math.abs(rg[0] - 0.5) < Math.abs(rg[1] - 0.5) ? rg[0] : rg[1];
+      var sdm = Math.max(s0, sdAt(pm, n)), half = Math.max(4.4 * s0, Math.max(c.p0 - rg[0], rg[1] - c.p0) + 3.8 * sdm);
+      return [c.p0 - half, c.p0 + half];
+    }
+
+    /* ---------------------------------------------------- the stage */
+    var stage = el('div', 'pv2');
+    var tabs = K.tabs({ label: 'What to explore', items: [{ value: 'p', label: 'The p-value', short: 'p-value' }, { value: 'e', label: 'Errors and power', short: 'Power' }], value: 'p', onChange: function(v){ hideCue(true); setTab(v); } });
+    stage.appendChild(tabs.el);
+    var head = K.head({ purpose: '', how: { label: 'Show me how', onClick: function(){ startTour(); } } });
+    var pickWrap = el('label', 'pv2-pick'), pick = el('select', 'pv2-sel');
+    pickWrap.innerHTML = '<span class="pv2-pick-k">Study</span>';
+    pick.setAttribute('aria-label', 'Study');
+    pick.innerHTML = scs.map(function(s){ return '<option value="' + esc(s.id) + '">' + esc(s.short || s.name) + '</option>'; }).join('');
+    pickWrap.appendChild(pick);
+    head.el.insertBefore(pickWrap, head.how);
+    stage.appendChild(head.el);
+    var sceneBox = el('div', 'pv2-scene');
+    sceneBox.innerHTML = '<svg class="pv2-svg" role="img" xmlns="' + NS + '" data-ls-text="keep"><title></title><defs></defs><g class="pv2-back"></g><g class="pv2-heaps"></g><g class="pv2-front"></g><g class="pv2-labs"></g></svg>';
+    stage.appendChild(sceneBox);
+    var svg = sceneBox.querySelector('svg'), sTitle = svg.querySelector('title'), sDefs = svg.querySelector('defs'), gBack = svg.querySelector('.pv2-back'),
+      gHeaps = svg.querySelector('.pv2-heaps'), gFront = svg.querySelector('.pv2-front'), gLabs = svg.querySelector('.pv2-labs');
+    var layer = K.layer(sceneBox);
+    var lines = el('div', 'pv2-lines'), cause = K.cause({ label: 'Why' });
+    var acts = el('div', 'pv2-acts');
+    acts.innerHTML = '<div class="pv2-seg pv2-ha" role="group" aria-label="Alternative hypothesis"><span class="pv2-segk" aria-hidden="true">H<sub>a</sub></span></div>' +
+      '<div class="pv2-step" role="group" aria-label="Sample size"><button type="button" class="pv2-sb pv2-nm" aria-label="Smaller sample">−</button><span class="pv2-n"></span><button type="button" class="pv2-sb pv2-np" aria-label="Larger sample">+</button></div>' +
+      '<div class="pv2-seg pv2-al" role="group" aria-label="Significance level α"><span class="pv2-segk" aria-hidden="true">α</span>' + [0.01, 0.05, 0.1].map(function(a){ return '<button type="button" class="pv2-b" data-a="' + a + '" aria-pressed="false">' + A2(a) + '</button>'; }).join('') + '</div>' +
+      '<button type="button" class="tk2-link pv2-reset">Start over</button>';
+    var haBox = acts.querySelector('.pv2-ha'), stepBox = acts.querySelector('.pv2-step'), nLab = acts.querySelector('.pv2-n'), alBox = acts.querySelector('.pv2-al'), bReset = acts.querySelector('.pv2-reset');
+    lines.appendChild(cause.el); lines.appendChild(acts);
+    stage.appendChild(lines);
+    var live = el('p', 'tk2-sr'); live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    var lastSaid = '';
+    function say(t){ if(!t || t === lastSaid) return; lastSaid = t; live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 40); }
+    var ref = el('div', 'pv2-ref');
+
+    function haButtons(){
+      var sym = isMean() ? 'μ' : 'p', v0 = isMean() ? S.sc.mu0 : S.sc.p0;
+      var h = '<span class="pv2-segk" aria-hidden="true">H<sub>a</sub></span>' + [['greater', '>', 'greater than'], ['two', '≠', 'not equal to'], ['less', '<', 'less than']].map(function(o){
+        return '<button type="button" class="pv2-b" data-ha="' + o[0] + '" aria-pressed="' + (S.ha === o[0]) + '" aria-label="' + sym + ' ' + o[2] + ' ' + v0 + '">' + sym + ' ' + o[1] + ' ' + v0 + '</button>'; }).join('');
+      if(haBox._h !== h){ haBox._h = h; haBox.innerHTML = h; }
+    }
+    function pressAll(){
+      Array.prototype.forEach.call(haBox.querySelectorAll('[data-ha]'), function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-ha') === S.ha)); });
+      Array.prototype.forEach.call(alBox.querySelectorAll('[data-a]'), function(b){ b.setAttribute('aria-pressed', String(+b.getAttribute('data-a') === S.alpha)); });
+      var ch = nChoices();
+      stepBox.querySelector('.pv2-nm').disabled = S.n <= ch[0]; stepBox.querySelector('.pv2-np').disabled = S.n >= ch[ch.length - 1];
+    }
+
+    /* ---------------------------------------------------- geometry (picture units = CSS px of the scene) */
+    var G = null;
+    function layout(){
+      var W = sceneBox.clientWidth, H = sceneBox.clientHeight;
+      if(!W || !H || !S.sc) return null;
+      var g = { W: W, H: H, phone: W < 600, tab: S.tab };
+      g.fs = g.phone ? 12 : 13.5; g.fsT = g.phone ? 11.5 : 12.5;
+      g.padX = g.phone ? 10 : 20; g.nameW = g.phone ? 18 : 26;
+      g.l = g.padX + g.nameW; g.r = W - g.padX - (g.phone ? 4 : 10);
+      g.rulerH = g.phone ? 56 : 64; g.yb = H - g.rulerH;
+      g.top = g.phone ? 8 : 14;
+      g.rowH = g.phone ? 22 : 27;
+      if(S.tab === 'p'){
+        g.rowA = g.top + 12; g.rowB = g.rowA + g.rowH; g.yPeak = g.rowB + (g.phone ? 14 : 18);
+        var NM = nullOf(S.n); g.NM = NM; g.loU = -4.3; g.hiU = 4.3; g.pdf0 = NM.pdf(0);
+        g.X = function(u){ return g.l + (u - g.loU) / (g.hiU - g.loU) * (g.r - g.l); };
+        g.Y = function(u){ return g.yb - NM.pdf(u) / g.pdf0 * (g.yb - g.yPeak); };
+      } else {
+        var sh = (g.yb - g.top) / 2, mkS = function(y0, base){ var s = { y0: y0, base: base }; s.row1 = y0 + 12; s.row2 = s.row1 + g.rowH - 2; s.peak = s.row2 + (g.phone ? 13 : 17); return s; };
+        g.sA = mkS(g.top, g.top + sh - 12); g.sB = mkS(g.top + sh + 2, g.yb);
+      }
+      return g;
+    }
+    // tab 2 scale in this frame (the axis zooms with the drawn n)
+    function scaleE(){
+      var n = Math.exp(Dr.ln), ax = axisE(n), g = G;
+      g.n = n; g.lo = ax[0]; g.hi = ax[1];
+      g.X = function(v){ return g.l + (v - g.lo) / (g.hi - g.lo) * (g.r - g.l); };
+      g.V = function(x){ return g.lo + (x - g.l) / (g.r - g.l) * (g.hi - g.lo); };
+    }
+
+    /* ---------------------------------------------------- the static picture (on a layout, a tab or a study) */
+    var P = {};
+    function pat(id, tint, tok){
+      var w = tok === 'battery' ? 18 : 16;
+      var k = G ? clamp(G.W / 760, 1, 1.6) : 1;
+      return '<pattern id="' + id + '" patternUnits="userSpaceOnUse" width="' + w + '" height="22"' + (k > 1.01 ? ' patternTransform="scale(' + k.toFixed(3) + ')"' : '') + '><rect class="pv2-pb pv2-' + tint + '" width="' + w + '" height="22"/><g class="pv2-pg pv2-' + tint + '">' + tile(tok) + '</g></pattern>';
+    }
+    function pid(t){ return 'url(#pv2-' + t + '-' + seed + ')'; }
+    function drawStatic(){
+      var g = G, tok = S.sc.token || 'ballot';
+      svg.setAttribute('class', 'pv2-svg' + (g.phone ? ' is-ph' : ''));
+      sDefs.innerHTML = '<linearGradient id="pv2-wall-' + seed + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pv2s-w0"/><stop offset="1" class="pv2s-w1"/></linearGradient>' +
+        '<linearGradient id="pv2-wood-' + seed + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pv2s-c0"/><stop offset="1" class="pv2s-c1"/></linearGradient>' +
+        ['h0', 'lit', 'tru', 'pow', 'alp'].map(function(t){ return pat('pv2-' + t + '-' + seed, t, tok); }).join('');
+      gBack.textContent = ''; gHeaps.textContent = ''; gFront.textContent = ''; gLabs.textContent = ''; P = {};
+      mk('rect', 'pv2-wall', { x: 0, y: 0, width: g.W, height: g.H, fill: 'url(#pv2-wall-' + seed + ')' }, gBack);
+      // the table (tab 1) or the bottom shelf (tab 2) and the ruler on its front
+      mk('rect', 'pv2-shadow', { x: g.l - 6, y: g.yb + 2, width: g.r - g.l + 12, height: 6, rx: 3 }, gBack);
+      mk('rect', 'pv2-top', { x: 0, y: g.yb, width: g.W, height: 9, fill: 'url(#pv2-wood-' + seed + ')' }, gBack);
+      mk('rect', 'pv2-front', { x: 0, y: g.yb + 9, width: g.W, height: g.H - g.yb - 9 }, gBack);
+      mk('rect', 'pv2-ruler', { x: g.l - g.nameW - 4, y: g.yb + 12, width: g.r - g.l + g.nameW + 10, height: g.H - g.yb - 16, rx: 6 }, gBack);
+      P.ticks = mk('g', 'pv2-ticks', null, gBack);
+      if(S.tab === 'p') staticP(); else staticE();
+    }
+    function heapD(f, a, b, X, base){
+      // the area under f from a to b (in the axis's own units), as a closed path on the baseline
+      if(!(b > a)) return 'M0 0';
+      var n = Math.max(6, Math.ceil((X(b) - X(a)) / 3)), d = 'M' + n1(X(a)) + ' ' + n1(base);
+      for(var i = 0; i <= n; i++){ var v = a + (b - a) * i / n; d += 'L' + n1(X(v)) + ' ' + n1(f(v)); }
+      return d + 'L' + n1(X(b)) + ' ' + n1(base) + 'Z';
+    }
+    function curveD(f, a, b, X){
+      var n = Math.max(8, Math.ceil((X(b) - X(a)) / 3)), d = '';
+      for(var i = 0; i <= n; i++){ var v = a + (b - a) * i / n; d += (i ? 'L' : 'M') + n1(X(v)) + ' ' + n1(f(v)); }
+      return d;
+    }
+    function niceStep(raw){ var p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+    function decs(step){ var s = String(+step.toPrecision(6)); return s.indexOf('.') < 0 ? 0 : s.length - s.indexOf('.') - 1; }
+
+    function staticP(){
+      var g = G, NM = g.NM, X = g.X, Y = g.Y;
+      P.heap = mk('path', 'pv2-heap', { d: heapD(Y, g.loU, g.hiU, X, g.yb), fill: pid('h0') }, gHeaps);
+      P.litR = mk('path', 'pv2-lit', { fill: pid('lit') }, gHeaps);
+      P.litL = mk('path', 'pv2-lit', { fill: pid('lit') }, gHeaps);
+      P.curve = mk('path', 'pv2-curve is-h0', { d: curveD(Y, g.loU, g.hiU, X) }, gHeaps);
+      P.cutR = mk('line', 'pv2-cut', null, gFront); P.cutL = mk('line', 'pv2-cut', null, gFront);
+      P.drop = mk('line', 'pv2-drop', null, gFront); P.dropD = mk('circle', 'pv2-dropd', { r: 3 }, gFront);
+      // the flag: our sample's result, standing on the table at its value
+      P.flag = mk('g', 'pv2-flag', null, gFront);
+      P.pole = mk('line', 'pv2-pole', null, P.flag); P.ball = mk('circle', 'pv2-ball', { r: 3.2 }, P.flag);
+      P.cloth = mk('rect', 'pv2-cloth', { rx: 6 }, P.flag);
+      P.f1 = mk('text', 'pv2-f1', { 'text-anchor': 'middle' }, P.flag); P.f2 = mk('text', 'pv2-f2', { 'text-anchor': 'middle' }, P.flag);
+      // labels: the heap's name over its peak, the cutoff, the p-value
+      P.h0 = mk('text', 'pv2-lab is-h0', { x: X(0), y: g.rowB + 4.5, 'text-anchor': 'middle' }, gLabs);
+      P.h0.textContent = isMean() ? 'If μ = ' + S.sc.mu0 + ' ' + (S.sc.uShort || S.sc.units) : 'If p = ' + S.sc.p0;
+      P.cutT = mk('text', 'pv2-lab is-cut', null, gLabs);
+      P.pill = mk('g', 'pv2-pill', null, gLabs); P.pillR = mk('rect', null, { height: g.phone ? 22 : 26, rx: g.phone ? 11 : 13 }, P.pill); P.pillT = mk('text', null, { 'text-anchor': 'middle' }, P.pill);
+      // the ruler: the statistic's scale and the z (or t) scale under it
+      var lo = NM.c + g.loU * NM.se, hi = NM.c + g.hiU * NM.se, st = niceStep((hi - lo) / (g.W < 420 ? 6 : 8)), d = Math.max(isMean() ? 1 : 2, decs(st));
+      P.tl = [];
+      var y1 = g.yb + (g.phone ? 29 : 32), y2 = g.yb + (g.phone ? 47 : 53);
+      for(var v = Math.ceil(lo / st - 1e-9) * st; v <= hi + 1e-9; v += st){
+        var u = (v - NM.c) / NM.se, x = X(u); if(x < g.l + 6 || x > g.r - 2) continue;
+        mk('line', 'pv2-tick', { x1: x, y1: g.yb + 12, x2: x, y2: g.yb + 18 }, P.ticks);
+        var t = mk('text', 'pv2-tl', { x: x, y: y1, 'text-anchor': 'middle' }, P.ticks); t.textContent = minus((+v.toPrecision(10)).toFixed(d)); P.tl.push(t);
+      }
+      for(var k = Math.ceil(g.loU); k <= Math.floor(g.hiU); k++){ var zx = X(k); if(zx < g.l + 6) continue; var zt = mk('text', 'pv2-zl', { x: zx, y: y2, 'text-anchor': 'middle' }, P.ticks); zt.textContent = minus(String(k)); P.tl.push(zt); }
+      var an = mk('text', 'pv2-an', { x: g.l - 8, y: y1, 'text-anchor': 'end' }, P.ticks); an.textContent = isMean() ? 'x̄' : 'p̂';
+      var zn = mk('text', 'pv2-an is-z', { x: g.l - 8, y: y2, 'text-anchor': 'end' }, P.ticks); zn.textContent = isMean() ? 't' : 'z';
+      P.names = [an, zn];
+    }
+    function staticE(){
+      var g = G;
+      // the upper shelf: a plank on two brackets
+      var sA = g.sA;
+      mk('rect', 'pv2-plank', { x: g.l - 14, y: sA.base, width: g.r - g.l + 28, height: 8, rx: 2, fill: 'url(#pv2-wood-' + seed + ')' }, gBack);
+      [g.l + 16, g.r - 16].forEach(function(bx){ mk('path', 'pv2-bracket', { d: 'M' + n1(bx - 3) + ' ' + n1(sA.base + 8) + 'v14l14 -14z' }, gBack); });
+      P.bandR = mk('rect', 'pv2-band', null, gBack); P.bandL = mk('rect', 'pv2-band', null, gBack);
+      P.hA = mk('path', 'pv2-heap', { fill: pid('h0') }, gHeaps);
+      P.aR = mk('path', 'pv2-heap', { fill: pid('alp') }, gHeaps); P.aL = mk('path', 'pv2-heap', { fill: pid('alp') }, gHeaps);
+      P.hB = mk('path', 'pv2-heap', { fill: pid('tru') }, gHeaps);
+      P.pR = mk('path', 'pv2-heap', { fill: pid('pow') }, gHeaps); P.pL = mk('path', 'pv2-heap', { fill: pid('pow') }, gHeaps);
+      P.cA = mk('path', 'pv2-curve is-h0', null, gHeaps); P.cB = mk('path', 'pv2-curve is-tru', null, gHeaps);
+      P.cutR = mk('line', 'pv2-cut is-e', null, gFront); P.cutL = mk('line', 'pv2-cut is-e', null, gFront);
+      P.lA = mk('text', 'pv2-lab is-h0', { 'text-anchor': 'middle' }, gLabs); P.lB = mk('text', 'pv2-lab is-tru', { 'text-anchor': 'middle' }, gLabs);
+      P.rjR = mk('text', 'pv2-lab is-rej', null, gLabs); P.rjL = mk('text', 'pv2-lab is-rej', null, gLabs);
+      P.tA = mk('text', 'pv2-lab is-alp', null, gLabs); P.tP = mk('text', 'pv2-lab is-pow', null, gLabs); P.tB = mk('text', 'pv2-lab is-beta', null, gLabs);
+      P.an = mk('text', 'pv2-an', { x: g.l - 8, y: g.yb + (g.phone ? 29 : 32), 'text-anchor': 'end' }, gBack); P.an.textContent = 'p̂'; P.names = [P.an];
+      P.tickPool = [];
+    }
+
+    /* ---------------------------------------------------- one frame of tab 1: everything from the drawn flag and tails */
+    /* Every number is read from positions as DRAWN: each position is written to 0.01 px, and the value it stands for is
+       read back from that written position (q2, then U), so a number and its picture can never disagree in a digit. */
+    function q2(v){ return Math.round(v * 100) / 100; }
+    function s2(v){ return (Math.round(v * 100) / 100).toFixed(2); }
+    function U(x){ var g = G; return (x - g.l) / (g.r - g.l) * (g.hiU - g.loU) + g.loU; }
+    function litU(){
+      var g = G, NM = g.NM, xo = q2(g.X((Dr.obs - NM.c) / NM.se)), uo = U(xo), xm = q2(g.l + g.r - xo), um = U(xm);
+      var aR = uo + Dr.k2 * (Math.max(uo, um) - uo), bL = uo - Dr.k2 * (uo - Math.min(uo, um));
+      // a tail is lit from the outside in: it always runs on past the axis's end, and its inner edge comes in from the
+      // end to its anchor as it lights (so a tail that comes or goes grows or shrinks from the edge of the heap)
+      var iR = aR + (1 - Dr.wR) * (Math.max(g.hiU, aR) - aR), iL = bL - (1 - Dr.wL) * (bL - Math.min(g.loU, bL));
+      var xR = q2(g.X(clamp(iR, g.loU, g.hiU))), xL = q2(g.X(clamp(iL, g.loU, g.hiU))), xe = q2(g.X(g.hiU)), xs = q2(g.X(g.loU));
+      var R = Dr.wR > 0.0005 && xR < xe - 0.005 ? [U(xR), Infinity] : null, L = Dr.wL > 0.0005 && xL > xs + 0.005 ? [-Infinity, U(xL)] : null;
+      return { R: R, L: L, uo: uo, xo: xo };
+    }
+    // the drawn p-value: the share of the heap that is lit (the whole tail when a tail is fully lit); the drawn α: the
+    // tail areas past the drawn cutoffs, each as strong as its tail is lit
+    function drawnP(){
+      var g = G, NM = g.NM, lu = litU(), p = 0;
+      if(lu.R) p += NM.cdf(lu.R[1]) - NM.cdf(lu.R[0]);
+      if(lu.L) p += NM.cdf(lu.L[1]) - NM.cdf(lu.L[0]);
+      var xc = q2(g.X(Dr.zc)), uc = U(xc), oR = (0.2 + 0.8 * Dr.wR).toFixed(3), oL = (0.2 + 0.8 * Dr.wL).toFixed(3);
+      var a = (oR - 0.2) / 0.8 * (1 - NM.cdf(uc)) + (oL - 0.2) / 0.8 * NM.cdf(-uc);
+      return { p: Math.max(0, p), lu: lu, stat: lu.uo, alpha: a, xc: xc, xcL: q2(g.l + g.r - xc), oR: oR, oL: oL };
+    }
+    // the area under f from a to b with its two ends at exact (0.01 px) positions
+    function heapQ(f, a, b, X, base){
+      if(!(b > a)) return 'M0 0';
+      var xa = q2(X(a)), xb = q2(X(b)), n = Math.max(6, Math.ceil((xb - xa) / 3)), d = 'M' + s2(xa) + ' ' + n1(base);
+      for(var i = 0; i <= n; i++){ var v = a + (b - a) * i / n; d += 'L' + (i === 0 ? s2(xa) : i === n ? s2(xb) : n1(X(v))) + ' ' + n1(f(v)); }
+      return d + 'L' + s2(xb) + ' ' + n1(base) + 'Z';
+    }
+    function paintP(){
+      var g = G, NM = g.NM, X = g.X, Y = g.Y, d = drawnP(), lu = d.lu;
+      d.obs = NM.c + lu.uo * NM.se;
+      var clipR = lu.R ? [clamp(lu.R[0], g.loU, g.hiU), clamp(lu.R[1], g.loU, g.hiU)] : null, clipL = lu.L ? [clamp(lu.L[0], g.loU, g.hiU), clamp(lu.L[1], g.loU, g.hiU)] : null;
+      at(P.litR, { d: clipR ? heapQ(Y, clipR[0], clipR[1], X, g.yb) : 'M0 0' });
+      at(P.litL, { d: clipL ? heapQ(Y, clipL[0], clipL[1], X, g.yb) : 'M0 0' });
+      // the cutoffs, each as strong as its tail is lit
+      var cx = [d.xc, d.xcL];
+      at(P.cutR, { x1: s2(cx[0]), y1: g.rowB + 10, x2: s2(cx[0]), y2: g.yb, 'stroke-opacity': d.oR });
+      at(P.cutL, { x1: s2(cx[1]), y1: g.rowB + 10, x2: s2(cx[1]), y2: g.yb, 'stroke-opacity': d.oL });
+      P.cutR.style.display = Dr.wR > 0.02 ? '' : 'none'; P.cutL.style.display = Dr.wL > 0.02 ? '' : 'none';
+      // the cutoff's name beside the line of the side that is lit most, on its outer side, in row B
+      var right = Dr.wR >= Dr.wL, ct = 'α = ' + A2(d.alpha), cw = tw(ct, g.fs, 800), cxx = right ? cx[0] + 5 : cx[1] - 5;
+      var h0w = tw(P.h0.textContent, g.fs, 900), hx = X(0);
+      if(right) cxx = Math.max(cxx, hx + h0w / 2 + 8); else cxx = Math.min(cxx, hx - h0w / 2 - 8);
+      if(right && cxx + cw > g.r + 6) cxx = g.r + 6 - cw; if(!right && cxx - cw < g.l - g.nameW) cxx = g.l - g.nameW + cw;
+      at(P.cutT, { x: cxx, y: g.rowB + 4.5, 'text-anchor': right ? 'start' : 'end' }); stx(P.cutT, ct);
+      // the flag
+      var fx = lu.xo, lab1 = S.sc.flag || 'Our sample', ob = NM.c + lu.uo * NM.se, lab2 = (isMean() ? 'x̄ = ' + F(ob, places()) + ' ' + (S.sc.uShort || '') : 'p̂ = ' + F(ob, 3)).trim();
+      var f1 = g.phone ? 11.5 : 12.5, f2 = g.phone ? 13 : 14.5, cw2 = Math.max(tw(lab1, f1, 800), tw(lab2, f2, 900)) + (g.phone ? 14 : 20), ch = g.phone ? 36 : 44;
+      var ctop = g.yPeak + (g.phone ? 14 : 18), cl = fx + 1.5;
+      if(cl + cw2 > g.r + 8) cl = fx - 1.5 - cw2;
+      at(P.pole, { x1: s2(fx), y1: ctop - 4, x2: s2(fx), y2: g.yb });
+      at(P.ball, { cx: fx, cy: ctop - 6 });
+      at(P.cloth, { x: cl, y: ctop, width: cw2, height: ch });
+      at(P.f1, { x: cl + cw2 / 2, y: ctop + (g.phone ? 14 : 17) }); stx(P.f1, lab1);
+      at(P.f2, { x: cl + cw2 / 2, y: ctop + (g.phone ? 29 : 35) }); stx(P.f2, lab2);
+      P.cloth._box = [cl, ctop, cw2, ch];
+      // the p-value: a pill over the lit tail (row A), with a thin line down into it when that line meets no label
+      var two = Dr.k2 > 0.5 && Dr.wR > 0.5 && Dr.wL > 0.5, pt = 'p-value ' + P4(d.p) + (two ? ' (both tails)' : ''), pwid = tw(pt, g.fs, 900) + (g.phone ? 18 : 24), px;
+      if(two) px = X(0);
+      else {
+        var seg = right ? clipR : clipL;
+        if(seg && seg[1] - seg[0] > 0.02){ var xa = X(seg[0]), xb = X(seg[1]); px = right ? Math.min((xa + xb) / 2, xa + 70) : Math.max((xa + xb) / 2, xb - 70); }
+        else px = X(right ? Math.min(lu.uo, g.hiU) : Math.max(lu.uo, g.loU)) + (right ? 30 : -30);
+      }
+      px = clamp(px, g.l - g.nameW + pwid / 2, g.r + 8 - pwid / 2);
+      var ph = g.phone ? 22 : 26;
+      at(P.pillR, { x: px - pwid / 2, y: g.rowA - ph / 2, width: pwid }); at(P.pillT, { x: px, y: g.rowA + (g.phone ? 4.2 : 5) }); stx(P.pillT, pt);
+      var dropOK = false, dropU = (px - g.l) / (g.r - g.l) * (g.hiU - g.loU) + g.loU;
+      if(!two){ var inLit = (clipR && dropU >= clipR[0] && dropU <= clipR[1]) || (clipL && dropU >= clipL[0] && dropU <= clipL[1]);
+        var bx = [P.h0, P.cutT].map(function(t){ var w = tw(t.textContent, g.fs, 900), a = t.getAttribute('text-anchor'), x0 = +t.getAttribute('x'); return a === 'middle' ? [x0 - w / 2, x0 + w / 2] : a === 'end' ? [x0 - w, x0] : [x0, x0 + w]; });
+        var cb = P.cloth._box;
+        dropOK = inLit && Y(dropU) < g.yb - 10 && !bx.some(function(b){ return px > b[0] - 6 && px < b[1] + 6; }) && !(px > cb[0] - 4 && px < cb[0] + cb[2] + 4);
+      }
+      var dy = dropOK ? Math.min(g.yb - 6, Y(dropU) + Math.max(6, (g.yb - Y(dropU)) * 0.45)) : 0;
+      at(P.drop, { x1: px, y1: g.rowA + ph / 2, x2: px, y2: dropOK ? dy : g.rowA + ph / 2 }); P.drop.style.display = dropOK ? '' : 'none';
+      at(P.dropD, { cx: px, cy: dy }); P.dropD.style.display = dropOK ? '' : 'none';
+      // tick numbers under the flag's knob give way to it
+      (P.tl || []).forEach(function(t){ var on = Math.abs(+t.getAttribute('x') - fx) > tw(t.textContent, g.phone ? 12.5 : 12.5, 700) / 2 + (g.phone ? 19 : 21); t.style.visibility = on ? '' : 'hidden'; });
+      (P.names || []).forEach(function(t){ t.style.visibility = fx - g.l > 26 ? '' : 'hidden'; });
+      sTitle.textContent = 'A heap of ' + (S.sc.noun || 'samples') + ', every possible sample of ' + S.n + ' if the null hypothesis is true, piled at its result; our result is the flag at ' + lab2 + '; the lit part, as extreme as ours or more in the direction of the alternative, is the p-value ' + PW(d.p) + '.';
+      return d;
+    }
+
+    /* ---------------------------------------------------- one frame of tab 2 */
+    function drawnE(){
+      scaleE();
+      // the true p as drawn moves in steps of 0.001 (its label's digits); each cutoff is read back from where it is drawn
+      var g = G, c = S.sc, n = g.n, s0 = sdAt(c.p0, n), pa = M.round(Dr.pa, 3), sA = sdAt(pa, n), ha = S.ha, N = Ds();
+      var xh = ha !== 'less' ? q2(g.X(c.p0 + Dr.zc2 * s0)) : null, xl = ha !== 'greater' ? q2(g.X(c.p0 - Dr.zc2 * s0)) : null;
+      var hiC = xh != null ? g.V(xh) : null, loC = xl != null ? g.V(xl) : null;
+      var pw = function(q){ var sq = sdAt(q, n); return (hiC != null ? 1 - N.normCdf((hiC - q) / sq) : 0) + (loC != null ? N.normCdf((loC - q) / sq) : 0); };
+      var pow = pw(pa);
+      var alpha = (hiC != null ? 1 - N.normCdf((hiC - c.p0) / s0) : 0) + (loC != null ? N.normCdf((loC - c.p0) / s0) : 0);
+      return { n: n, s0: s0, sA: sA, pa: pa, hi: hiC, lo: loC, xh: xh, xl: xl, power: pow, beta: 1 - pow, alpha: alpha };
+    }
+    function paintE(){
+      var d = drawnE(), g = G, c = S.sc, X = g.X, sA = g.sA, sB = g.sB, N = Ds();
+      var f0 = function(v){ return N.normPdf(v, c.p0, d.s0); }, fA = function(v){ return N.normPdf(v, d.pa, d.sA); };
+      var YA = function(v){ return sA.base - f0(v) / f0(c.p0) * (sA.base - sA.peak); }, YB = function(v){ return sB.base - fA(v) / fA(d.pa) * (sB.base - sB.peak); };
+      var lo = g.lo, hi = g.hi, U = d.hi != null ? Math.min(hi, d.hi) : hi, L = d.lo != null ? Math.max(lo, d.lo) : lo;
+      at(P.hA, { d: heapD(YA, lo, hi, X, sA.base) });
+      at(P.aR, { d: d.hi != null && d.hi < hi ? heapQ(YA, d.hi, hi, X, sA.base) : 'M0 0' });
+      at(P.aL, { d: d.lo != null && d.lo > lo ? heapQ(YA, lo, d.lo, X, sA.base) : 'M0 0' });
+      at(P.hB, { d: heapQ(YB, L, U, X, sB.base) });
+      at(P.pR, { d: d.hi != null && d.hi < hi ? heapQ(YB, d.hi, hi, X, sB.base) : 'M0 0' });
+      at(P.pL, { d: d.lo != null && d.lo > lo ? heapQ(YB, lo, d.lo, X, sB.base) : 'M0 0' });
+      at(P.cA, { d: curveD(YA, lo, hi, X) }); at(P.cB, { d: curveD(YB, lo, hi, X) });
+      // the rejection region: a band over both shelves past each cutoff
+      var bTop = sA.y0 + 2, bH = sB.base - bTop;
+      if(d.hi != null){ var xh = d.xh; at(P.bandR, { x: s2(xh), y: bTop, width: s2(Math.max(0, g.r + 6 - xh)), height: bH }); at(P.cutR, { x1: s2(xh), y1: bTop, x2: s2(xh), y2: sB.base }); P.bandR.style.display = P.cutR.style.display = ''; }
+      else { P.bandR.style.display = P.cutR.style.display = 'none'; }
+      if(d.lo != null){ var xl = d.xl; at(P.bandL, { x: g.l - 6, y: bTop, width: s2(Math.max(0, xl - g.l + 6)), height: bH }); at(P.cutL, { x1: s2(xl), y1: bTop, x2: s2(xl), y2: sB.base }); P.bandL.style.display = P.cutL.style.display = ''; }
+      else { P.bandL.style.display = P.cutL.style.display = 'none'; }
+      // labels: each heap's name over its peak (row 1), "Reject H₀" at each band's outer end (row 1), the shares beside the cutoff (row 2)
+      var fs = g.fs, y1A = sA.row1 + 4.5, y2A = sA.row2 + 4.5, y1B = sB.row1 + 4.5, y2B = sB.row2 + 4.5;
+      var tA = 'If p = ' + c.p0, tB = (g.phone ? 'True p = ' : 'If the true p = ') + F(d.pa, 3);
+      var wA = tw(tA, fs, 900), wB = tw(tB, fs, 900), cuts = [d.xh, d.xl].filter(function(v){ return v != null; });
+      // a heap's name sits over its peak, on the peak's side of every cutoff line (6 px clear of it)
+      var place = function(xc, w){
+        var x = clamp(xc, g.l - g.nameW + w / 2, g.r + 6 - w / 2);
+        cuts.forEach(function(cx){ if(x - w / 2 < cx + 6 && x + w / 2 > cx - 6){ var right = xc >= cx; var nx = right ? cx + 6 + w / 2 : cx - 6 - w / 2; if(nx - w / 2 < g.l - g.nameW || nx + w / 2 > g.r + 6) nx = right ? cx - 6 - w / 2 : cx + 6 + w / 2; x = nx; } });
+        return x; };
+      at(P.lA, { x: place(X(c.p0), wA), y: y1A }); stx(P.lA, tA);
+      at(P.lB, { x: place(X(d.pa), wB), y: y1B }); stx(P.lB, tB);
+      var rj = g.phone ? 'Reject' : 'Reject H₀';
+      at(P.rjR, { x: g.r + 2, y: y1A, 'text-anchor': 'end' }); stx(P.rjR, rj); P.rjR.style.display = d.hi != null ? '' : 'none';
+      at(P.rjL, { x: g.l - 2, y: y1A, 'text-anchor': 'start' }); stx(P.rjL, rj); P.rjL.style.display = d.lo != null ? '' : 'none';
+      // a band too narrow for its name, or a name that meets the H₀ heap's name, drops it (the other band keeps one)
+      [[P.rjR, d.hi], [P.rjL, d.lo]].forEach(function(q){ if(q[1] == null) return; var w = tw(rj, fs, 900), x0 = +q[0].getAttribute('x'), a = q[0] === P.rjR ? [x0 - w, x0] : [x0, x0 + w], ax = +P.lA.getAttribute('x');
+        if((q[0] === P.rjR ? a[0] < X(q[1]) + 4 : a[1] > X(q[1]) - 4) || (a[0] < ax + wA / 2 + 6 && a[1] > ax - wA / 2 - 6)) q[0].style.display = 'none'; });
+      // the shares: α on the upper shelf, power and β on the lower, beside the cutoff of the side the truth is on
+      var side = S.ha === 'less' ? -1 : S.ha === 'greater' ? 1 : (d.pa >= c.p0 ? 1 : -1), cx = side > 0 ? d.xh : d.xl;
+      // when the truth is p₀, H₀ is true: a rejection is a Type I error (not power) and failing to reject is correct
+      var eq0 = Math.abs(d.pa - c.p0) < 0.0005;
+      var ta = S.ha === 'two' ? 'α/2 ' + F(d.alpha / 2, 3) : 'α ' + A2(d.alpha), tp = (eq0 ? 'Type I ' : 'power ') + F(d.power, 3), tb = (eq0 ? 'correct ' : 'β ') + F(d.beta, 3);
+      var wa = tw(ta, fs, 900), wp = tw(tp, fs, 900), wb = tw(tb, fs, 900);
+      var xa = side > 0 ? Math.min(cx + 6, g.r + 6 - wa) : Math.max(cx - 6, g.l - g.nameW + wa);
+      at(P.tA, { x: xa, y: y2A, 'text-anchor': side > 0 ? 'start' : 'end' }); stx(P.tA, ta);
+      var xp = side > 0 ? Math.min(cx + 6, g.r + 6 - wp) : Math.max(cx - 6, g.l - g.nameW + wp);
+      at(P.tP, { x: xp, y: y2B, 'text-anchor': side > 0 ? 'start' : 'end' }); stx(P.tP, tp);
+      var xb;
+      if(S.ha === 'two') xb = clamp(X(c.p0), (side > 0 ? g.l - g.nameW : cx + 10) + wb / 2, (side > 0 ? cx - 10 : g.r + 6) - wb / 2);
+      else xb = side > 0 ? Math.max(cx - 6 - wb / 2, g.l - g.nameW + wb / 2) : Math.min(cx + 6 + wb / 2, g.r + 6 - wb / 2);
+      at(P.tB, { x: xb, y: y2B, 'text-anchor': 'middle' }); stx(P.tB, tb);
+      // the ruler: ticks of p̂ for this frame's zoom (a pool of elements, reused)
+      var st = niceStep((hi - lo) / (g.W < 420 ? 5 : 8)), dd = Math.max(2, decs(st)), i = 0, ty = g.yb + (g.phone ? 29 : 32), kx = X(d.pa);
+      for(var v = Math.ceil(lo / st - 1e-9) * st; v <= hi + 1e-9; v += st){
+        var x = X(v); if(x < g.l + 6 || x > g.r - 2) continue;
+        var tk = P.tickPool[i] || (P.tickPool[i] = { l: mk('line', 'pv2-tick', null, P.ticks), t: mk('text', 'pv2-tl', { 'text-anchor': 'middle' }, P.ticks) });
+        at(tk.l, { x1: x, y1: g.yb + 12, x2: x, y2: g.yb + 18 }); at(tk.t, { x: x, y: ty }); stx(tk.t, minus((+v.toPrecision(10)).toFixed(dd)));
+        tk.l.style.display = ''; tk.t.style.display = Math.abs(x - kx) > tw(tk.t.textContent, 12.5, 700) / 2 + (g.phone ? 19 : 21) ? '' : 'none'; i++;
+      }
+      for(; i < P.tickPool.length; i++){ P.tickPool[i].l.style.display = 'none'; P.tickPool[i].t.style.display = 'none'; }
+      P.an.style.visibility = kx - g.l > 26 ? '' : 'hidden';
+      sTitle.textContent = 'Two heaps of samples of ' + Math.round(d.n) + ': above, if p = ' + c.p0 + '; below, if the true p is ' + F(d.pa, 3) + '. The band past the cutoff is where we reject the null hypothesis: it holds ' + A2(d.alpha) + ' of the upper heap (Type I error) and ' + F(d.power, 3) + ' of the lower heap (the power).';
+      return d;
+    }
+
+    /* ---------------------------------------------------- the cause line */
+    var settledKey = '';
+    function words(d){
+      var parts, pre = '', c = S.sc;
+      if(S.tab === 'p'){
+        var rej = d.p < d.alpha, aT = A2(d.alpha);
+        var eqs = G.phone ? ' ' : ' = ';
+        parts = [{ t: isMean() ? 'x̄' + eqs + F(d.obs, places()) + ' ' + (c.uShort || '') : 'p̂' + eqs + F(d.obs, 3), role: 'flag', say: isMean() ? 'sample mean ' + F(d.obs, places()) + ' ' + c.units : 'sample proportion ' + F(d.obs, 3) },
+          { t: (isMean() ? 't' : 'z') + eqs + nice(d.stat, 2) + (isMean() && !G.phone ? ', df ' + G.NM.df : ''), role: 'ink', say: (isMean() ? 't = ' : 'z = ') + F(d.stat, 2) },
+          { t: 'p-value ' + P4(d.p), role: 'p', say: 'p-value ' + PW(d.p) },
+          { t: (rej ? '< ' : '> ') + aT + ': ' + (rej ? 'reject H₀' : 'fail to reject H₀'), role: rej ? 'rej' : 'keep', say: (rej ? 'less than α ' : 'greater than α ') + aT + ': ' + (rej ? 'reject the null hypothesis' : 'fail to reject the null hypothesis') }];
+        parts[0].t = parts[0].t.trim();
+      } else {
+        var eq = Math.abs(d.pa - c.p0) < 0.0005;
+        pre = 'n ' + Math.round(d.n) + ':';
+        parts = eq ? [{ t: 'true p = p₀', role: 'tru', say: 'the true p is ' + c.p0 + ', so the null hypothesis is true' }, { t: 'rejects ' + A2(d.alpha) + ' = α', role: 'rej', say: 'the test rejects with probability α, ' + A2(d.alpha) }, { t: 'Type I error', role: 'rej', say: 'each rejection is a Type I error' }]
+          : [{ t: 'true p ' + F(d.pa, 3), role: 'tru', say: 'true p ' + F(d.pa, 3) }, { t: 'power ' + F(d.power, 3), role: 'pow', say: 'power ' + F(d.power, 3) }, { t: 'β ' + F(d.beta, 3), role: 'beta', say: 'Type II error probability ' + F(d.beta, 3) }];
+      }
+      if(S.pre && !busy()) { pre = S.pre; }
+      var key = pre + '|' + parts.map(function(p){ return p.t; }).join('|');
+      if(S.take && !busy()){ var tk = S.take; S.take = null; cause.take(tk); say(tk); settledKey = key; }
+      else if(key !== settledKey || (busy() && cause.el.classList.contains('is-take'))){ settledKey = key; cause.set(parts, pre); }
+      if(!busy()) say(cause.el.classList.contains('is-take') ? cause.el.textContent : cause.text());
+    }
+
+    /* ---------------------------------------------------- animation */
+    var raf = 0;
+    function busy(){ for(var k in TW) return true; return false; }
+    function tween(k, to, dur, ease){
+      if(calm() || !dur || Math.abs(Dr[k] - to) < 1e-12){ delete TW[k]; Dr[k] = to; return; }
+      TW[k] = { a: Dr[k], b: to, t0: now(), dur: dur, ease: ease || easeIO };
+    }
+    function kick(){ if(!raf && busy()) raf = requestAnimationFrame(frame); }
+    function frame(){
+      raf = 0;
+      if(S.mode !== 'explore' || !G) return;
+      var t = now();
+      for(var k in TW){ var w = TW[k], q = w.dur > 0 ? clamp((t - w.t0) / w.dur, 0, 1) : 1; Dr[k] = w.a + (w.b - w.a) * w.ease(q); if(q >= 1){ Dr[k] = w.b; delete TW[k]; } }
+      paint();
+      if(busy()) kick(); else settled();
+    }
+    function go(){ if(busy()) kick(); else { paint(); settled(); } }
+    function finish(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } for(var k in TW){ Dr[k] = TW[k].b; delete TW[k]; } }
+    function settled(){ if(S.take) paint(); refHtml(); }
+    function paint(){
+      if(!G) return null;
+      var d = S.tab === 'p' ? paintP() : paintE();
+      placeKnob(); words(d);
+      return d;
+    }
+    function fade(){ sceneBox.classList.remove('is-fade'); void sceneBox.offsetWidth; sceneBox.classList.add('is-fade'); }
+    function scrollIn(){ var r = sceneBox.getBoundingClientRect(); if(r.top < 0 || r.bottom > (window.innerHeight || 800)) try{ sceneBox.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }); }catch(e){} }
+
+    /* ---------------------------------------------------- the main controls: the flag (tab 1), the true p (tab 2) */
+    var fromP = null, fromPow = null;
+    var oP = { key: 'apstat-p-value-explorer', label: 'Our result', value: 0, min: 0, max: 1, step: 1, chip: false,
+      at: function(){ return G && S.tab === 'p' ? [q2(G.X((Dr.obs - G.NM.c) / G.NM.se)), G.yb] : null; },
+      pick: function(x){ if(!G || S.tab !== 'p') return null; var u = (x - G.l) / (G.r - G.l) * (G.hiU - G.loU) + G.loU, v = G.NM.c + u * G.NM.se, rg = obsRange();
+        return isMean() ? clamp(M.round(v, places()), rg[0], rg[1]) : clamp(Math.round(v * S.n), rg[0], rg[1]); },
+      dir: function(){ return 0; },
+      valuetext: function(v){ var o = obsOf(v), t = PV.test(scen(v)); return (isMean() ? 'x̄ = ' + F(o, places()) + ' ' + S.sc.units : 'p̂ = ' + F(o, 3) + ' (' + v + ' of ' + S.n + ')') + ', p-value ' + PW(t.p); },
+      onStart: function(){ hideCue(true); if(fromP == null) fromP = PV.test(scen()).p; },
+      onInput: function(v){ setObs(v, kP.dragging() ? 0 : 240); tourDid('drag'); },
+      onEnd: function(){ endP(); } };
+    var kP = K.handle(layer, oP); kP.el.classList.add('pv2-knob');
+    var oE = { key: 'apstat-p-value-explorer-true', label: 'The true proportion', value: 0.55, min: 0.01, max: 0.99, step: 0.001, chip: false,
+      at: function(){ if(!G || S.tab !== 'e' || G.X == null) return null; return [q2(G.X(M.round(Dr.pa, 3))), G.yb]; },
+      pick: function(x){ if(!G || S.tab !== 'e') return null; var rg = paRange(); return clamp(M.round(G.V(x), 3), rg[0], rg[1]); },
+      keys: function(v, k, big){ var s = big ? 0.01 : 0.001, rg = paRange(); if(k === 'ArrowRight' || k === 'ArrowUp') return clamp(M.round(v + s, 3), rg[0], rg[1]); if(k === 'ArrowLeft' || k === 'ArrowDown') return clamp(M.round(v - s, 3), rg[0], rg[1]); if(k === 'PageUp') return clamp(M.round(v + 0.01, 3), rg[0], rg[1]); if(k === 'PageDown') return clamp(M.round(v - 0.01, 3), rg[0], rg[1]); return undefined; },
+      dir: function(){ return 0; },
+      valuetext: function(v){ var e = PV.errors({ p0: S.sc.p0, n: S.n, ha: S.ha }, S.alpha, v); return 'true p = ' + F(v, 3) + ', power ' + F(e.power, 3); },
+      onStart: function(){ hideCue(true); if(fromPow == null) fromPow = { pa: S.pa, pow: PV.errors({ p0: S.sc.p0, n: S.n, ha: S.ha }, S.alpha, S.pa).power }; },
+      onInput: function(v){ S.pa = v; S.pre = ''; tween('pa', v, kE.dragging() ? 0 : 240, easeOut); go(); },
+      onEnd: function(){ endE(); } };
+    var kE = K.handle(layer, oE); kE.el.classList.add('pv2-knob');
+    function scen(v){ var c = S.sc; v = v == null ? S.v : v; return isMean() ? { kind: 'mean', mu0: c.mu0, s: c.s, n: S.n, xbar: v, ha: S.ha } : { kind: 'prop', p0: c.p0, n: S.n, x: v, ha: S.ha }; }
+    function knobLimits(){
+      var rg = obsRange(), rgE = paRange();
+      oP.min = rg[0]; oP.max = rg[1]; oP.step = isMean() ? (S.sc.step || 0.01) : 1;
+      oE.min = rgE[0]; oE.max = rgE[1];
+      kP.knob.setAttribute('aria-valuemin', String(rg[0])); kP.knob.setAttribute('aria-valuemax', String(rg[1]));
+      kE.knob.setAttribute('aria-valuemin', String(rgE[0])); kE.knob.setAttribute('aria-valuemax', String(rgE[1]));
+      kP.knob.setAttribute('aria-label', (isMean() ? 'Our sample mean' : 'Our sample proportion') + ': drag along the axis');
+      kE.knob.setAttribute('aria-label', 'The true proportion: drag along the axis');
+    }
+    function placeKnob(){ kP.hide(S.tab !== 'p'); kE.hide(S.tab !== 'e'); kP.place(); kE.place(); if(cue.active()) cue.place(); }
+    function setObs(v, dur){ S.v = v; S.pre = ''; tween('obs', obsOf(v), dur, easeOut); go(); }
+    function endP(){
+      var from = fromP; fromP = null; if(from == null) return;
+      var t = PV.test(scen()), was = from < S.alpha, is = t.p < S.alpha;
+      if(was !== is && !S.took[(is ? 'rej' : 'keep') + S.sc.id]){ S.took[(is ? 'rej' : 'keep') + S.sc.id] = 1; S.take = is ? (E.takeaways || {}).reject || 'Below α: a result this extreme would be rare if H₀ were true. Reject H₀.' : (E.takeaways || {}).keep || 'Above α: chance alone often gives a result like this. Fail to reject H₀.'; }
+      if(S.take && !busy()) { paint(); settled(); }
+    }
+    function endE(){
+      var from = fromPow; fromPow = null; if(!from) return;
+      var e = PV.errors({ p0: S.sc.p0, n: S.n, ha: S.ha }, S.alpha, S.pa), far = Math.abs(S.pa - S.sc.p0) > Math.abs(from.pa - S.sc.p0);
+      if(far && e.power > from.pow + 0.1 && !S.took['far' + S.sc.id]){ S.took['far' + S.sc.id] = 1; S.take = (E.takeaways || {}).far || 'Farther from p₀: the heaps overlap less, so the power grows.'; }
+      if(S.take && !busy()) { paint(); settled(); }
+    }
+
+    /* ---------------------------------------------------- Hₐ, α, n, Start over, the study, the tab */
+    haBox.addEventListener('click', function(e){ var b = e.target.closest('[data-ha]'); if(!b) return; hideCue(true); setHa(b.getAttribute('data-ha')); tourDid('ha'); });
+    function setHa(h){
+      if(h === S.ha) return;
+      var old = PV.test(scen()).p;
+      S.ha = h; S.pre = ''; pressAll();
+      var NM = nullOf(S.n);
+      if(S.tab === 'p'){
+        tween('wR', h !== 'less' ? 1 : 0, 520); tween('wL', h !== 'greater' ? 1 : 0, 520); tween('k2', h === 'two' ? 1 : 0, 520); tween('zc', critOf(NM, h, S.alpha), 520);
+        if(h === 'two' && !S.took['two' + S.sc.id]){ S.took['two' + S.sc.id] = 1; S.take = (E.takeaways || {}).two || 'Two sided: both tails count, so the p-value is twice one tail.'; }
+        if(calm()) fade();
+      } else { setTails(); Dr.zc2 = critOf(nullOf(S.n), h, S.alpha); fade(); }
+      void old; scrollIn(); go();
+    }
+    function setTails(){ var h = S.ha; Dr.wR = h !== 'less' ? 1 : 0; Dr.wL = h !== 'greater' ? 1 : 0; Dr.k2 = h === 'two' ? 1 : 0; Dr.zc = critOf(nullOf(S.n), h, S.alpha); }
+    alBox.addEventListener('click', function(e){ var b = e.target.closest('[data-a]'); if(!b) return; hideCue(true); setAlpha(+b.getAttribute('data-a')); });
+    function setAlpha(a){
+      if(a === S.alpha) return;
+      var up = a > S.alpha; S.alpha = a; S.pre = ''; pressAll();
+      var NM = nullOf(S.n);
+      tween('zc', critOf(NM, S.ha, a), 450); tween('zc2', critOf(NM, S.ha, a), 450);
+      if(S.tab === 'e'){ var k = up ? 'aUp' : 'aDn'; if(!S.took[k + S.sc.id]){ S.took[k + S.sc.id] = 1; S.take = up ? (E.takeaways || {}).alphaUp || 'Larger α: more power, but more Type I errors.' : (E.takeaways || {}).alphaDown || 'Smaller α: fewer Type I errors, but less power (more Type II errors).'; } }
+      if(calm()) fade();
+      scrollIn(); go();
+    }
+    stepBox.addEventListener('click', function(e){ var b = e.target.closest('.pv2-sb'); if(!b || b.disabled) return; hideCue(true); var ch = nChoices(), up = b.classList.contains('pv2-np');
+      var nx = up ? ch.filter(function(v){ return v > S.n; })[0] : ch.filter(function(v){ return v < S.n; }).pop(); if(nx) setN(nx, true); });
+    function setN(n, anim){
+      if(n === S.n) return;
+      var up = n > S.n, ph = isMean() ? null : S.v / S.n;
+      S.n = n; S.pre = '';
+      if(!isMean()) S.v = Math.round(ph * n);
+      var rg = obsRange(); S.v = clamp(S.v, rg[0], rg[1]);
+      knobLimits(); kP.value(S.v); nLab.textContent = 'n = ' + n; pressAll();
+      Dr.obs = obsOf(S.v); setTails();
+      if(S.tab === 'e' && anim){
+        tween('ln', Math.log(n), 620); tween('zc2', critOf(nullOf(n), S.ha, S.alpha), 10);
+        var k = up ? 'nUp' : 'nDn'; if(!S.took[k + S.sc.id]){ S.took[k + S.sc.id] = 1; S.take = up ? (E.takeaways || {}).nUp || 'Larger n: narrower heaps that overlap less, so more power.' : (E.takeaways || {}).nDown || 'Smaller n: wider heaps that overlap more, so less power.'; }
+        if(calm()) fade();
+        scrollIn(); go();
+      } else { Dr.ln = Math.log(n); fade(); relayout(true); refHtml(); }
+    }
+    bReset.addEventListener('click', function(){ hideCue(true); scrollIn(); startOver(); });
+    function startOver(){
+      var c = S.sc; S.take = null; S.pre = '';
+      if(S.n !== c.n){ S.n = c.n; knobLimits(); nLab.textContent = 'n = ' + S.n; Dr.ln = Math.log(S.n); relayout(true); }
+      if(S.alpha !== 0.05){ S.alpha = 0.05; }
+      S.ha = c.ha; S.v = isMean() ? c.xbar : c.x; S.pa = defPa(); pressAll(); haButtons();
+      kP.value(S.v); kE.value(S.pa);
+      var NM = nullOf(S.n);
+      tween('obs', obsOf(S.v), 600); tween('wR', S.ha !== 'less' ? 1 : 0, 520); tween('wL', S.ha !== 'greater' ? 1 : 0, 520); tween('k2', S.ha === 'two' ? 1 : 0, 520);
+      tween('zc', critOf(NM, S.ha, S.alpha), 450); tween('zc2', critOf(NM, S.ha, S.alpha), 450); tween('pa', S.pa, 600); tween('ln', Math.log(S.n), 10);
+      if(calm()) fade();
+      go();
+    }
+    function defPa(){ var c = S.sc; if(isMean()) return S.pa; return M.round(c.p0 + (c.ha === 'less' ? -1 : 1) * 2 * Math.sqrt(c.p0 * (1 - c.p0) / c.n), 3); }
+    pick.addEventListener('change', function(){ hideCue(true); setSc(pick.value, true); });
+    function setSc(idv, doFade){
+      var c = scs.filter(function(s){ return s.id === idv; })[0] || scs[0];
+      finish();
+      S.sc = c; pick.value = c.id; S.n = c.n; S.ha = c.ha; S.alpha = S.alpha || 0.05; S.v = c.kind === 'mean' ? c.xbar : c.x; S.take = null;
+      if(c.kind !== 'mean') S.pa = defPa();
+      knobLimits(); kP.value(S.v); kE.value(S.pa); nLab.textContent = 'n = ' + S.n;
+      Dr.obs = obsOf(S.v); Dr.pa = S.pa; Dr.ln = Math.log(S.n); setTails(); Dr.zc2 = critOf(nullOf(S.n), S.ha, S.alpha);
+      haButtons(); pressAll(); syncPick();
+      if(doFade) fade();
+      G = null; relayout(true); refHtml();
+    }
+    function syncPick(){ Array.prototype.forEach.call(pick.options, function(o){ var s = scs.filter(function(x){ return x.id === o.value; })[0]; o.disabled = S.tab === 'e' && s && s.kind === 'mean'; o.textContent = (s.short || s.name) + (o.disabled ? ' (p-value tab)' : ''); }); }
+    function setTab(v){
+      if(v === S.tab && G && S.tabSet) return;
+      S.tabSet = 1;
+      finish(); S.take = null; S.pre = '';
+      if(v === 'e' && S.sc.kind === 'mean'){ var prop = scs.filter(function(s){ return s.kind !== 'mean'; })[0]; S.tab = v; setSc(prop.id, false); S.pre = 'Power is shown for a proportion:'; }
+      S.tab = v; tabs.value(v); syncPick();
+      head.purpose(((E.purpose || {})[v]) || (v === 'p' ? 'See how unusual our result is if H₀ is true' : 'See how often a test catches a real difference'));
+      haBox.hidden = v !== 'p'; stepBox.hidden = v !== 'e'; alBox.hidden = v !== 'e';
+      sceneBox.setAttribute('data-tab', v);
+      fade(); G = null; relayout(true); refHtml(); tourDid('tab');
+    }
+
+    /* ---------------------------------------------------- the first visit cue and "Show me how" */
+    var cueO = { key: 'apstat-p-value-explorer', text: 'Drag the flag', side: 'left',
+      at: function(){ if(!G || S.tab !== 'p') return [0, 0]; var x = G.X((Dr.obs - G.NM.c) / G.NM.se), left = x > G.W / 2; cueO.side = left ? 'left' : 'right'; var b = layer.el.querySelector('.tk2-cue'); if(b) b.className = 'tk2-cue is-' + cueO.side; return [x + (left ? -20 : 20), G.yb - (G.phone ? 26 : 32)]; } };
+    var cue = K.cue(layer, cueO);
+    function hideCue(used){ if(used) S.touched = true; if(cue.active()) cue.hide(used); }
+    var tour = K.tour({ key: 'apstat-p-value-explorer', label: 'Show me how', steps: [
+      { id: 'drag', text: 'Drag the flag: it is our sample’s result. The heap is every sample we could get if H₀ were true; the lit part, at least as extreme as ours, is the p-value.', target: function(){ return S.tab === 'p' ? kP.knob : tabs.el; } },
+      { id: 'ha', text: 'Hₐ picks which way counts as extreme: one tail, or both tails for ≠.', target: function(){ return S.tab === 'p' ? haBox : tabs.el; } },
+      { id: 'tab', text: 'Errors and power: the lower heap is the truth. Its share past the cutoff is the power, the chance the test catches it.', target: function(){ return tabs.el; } }],
+      onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
+    function tourDid(x){ if(tour.active()) tour.did(x); }
+    function startTour(){ if(S.mode !== 'explore') return; hideCue(false); tour.start(true); }
+    stage.addEventListener('keydown', function(e){ if(/^(Arrow|Page|Home|End)/.test(e.key)) hideCue(true); }, true);
+    sceneBox.addEventListener('pointerdown', function(e){
+      // a press on the picture away from the knob grabs it there (the flag or the true heap comes to the finger)
+      if(!G || S.mode !== 'explore' || e.target.closest('.tk2-knob') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      var r = sceneBox.getBoundingClientRect(), y = (e.clientY - r.top) * (G.H / Math.max(1, r.height));
+      var top = S.tab === 'p' ? G.rowB + 10 : G.sB.y0;
+      if(y < top || y > G.yb + 22) return;
+      hideCue(true); (S.tab === 'p' ? kP : kE).grab(e);
+    });
+
+    /* ---------------------------------------------------- layout */
+    function relayout(force){
+      var g = layout(); if(!g) return;
+      var key = g.W + 'x' + g.H + ':' + S.sc.id + ':' + S.tab + ':' + S.n;
+      if(!force && G && key === G.key) return;
+      g.key = key; G = g;
+      stage.classList.toggle('pv2-xs', g.phone);
+      svg.setAttribute('viewBox', '0 0 ' + g.W + ' ' + g.H); svg.setAttribute('width', g.W); svg.setAttribute('height', g.H);
+      if(S.tab === 'e') scaleE();
+      drawStatic(); settledKey = '';
+      paint();
+      if(busy()) kick();
+    }
+    /* the picture's height comes from the room left on screen, so the picture, the knob and the cause line show together */
+    function fitHeight(){
+      var vw = window.innerWidth || 1024, vh = window.innerHeight || 800;
+      if(vw >= 1000){ sceneBox.style.height = ''; return; }
+      var top = sceneBox.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+      var below = vw < 600 ? (cause.el.offsetHeight || 70) + 12 : lines.offsetHeight || 120;
+      var hh = Math.round(vh - (vw < 600 ? top : Math.min(top, vh * 0.34)) - below - 16);
+      sceneBox.style.height = clamp(hh, vw < 600 ? (vh < 700 ? 300 : 360) : 460, vw < 600 ? 640 : Math.min(820, Math.round(vw * 0.8))) + 'px';
+    }
+    var roT = 0;
+    function onResize(){ clearTimeout(roT); roT = setTimeout(function(){ fitHeight(); relayout(); }, 40); }
+    try{ if(window.ResizeObserver) new ResizeObserver(function(){ relayout(); }).observe(sceneBox); }catch(e){}
+    window.addEventListener('resize', onResize);
+
+    /* ---------------------------------------------------- the reference behind "?" */
+    function refHtml(){
+      if(!S.sc) return;
+      var c = S.sc, t = PV.test(scen()), e = isMean() ? null : PV.errors({ p0: c.p0, n: S.n, ha: S.ha }, S.alpha, S.pa), mean = isMean();
+      var sym = mean ? '\\mu' : 'p', v0 = mean ? c.mu0 : c.p0, u = mean ? ' ' + c.units : '';
+      var param = mean ? 'the true mean ' + c.measure + ' of all ' + c.pop : 'the true proportion of all ' + c.pop + ' who ' + c.trait;
+      var obsT = mean ? F(t.obs, places()) + u : String(+t.obs.toFixed(4)), rej = t.p < S.alpha;
+      var side = S.ha === 'greater' ? 'or more' : S.ha === 'less' ? 'or less' : 'or farther from ' + v0 + u + ' in either direction';
+      var x = '<p class="pv2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use it, step by step.</p>';
+      x += '<h3>What you are looking at</h3><p><b>The study.</b> ' + esc(c.story || '') + ' ' + tx('$H_0: ' + sym + ' = ' + v0 + '$, $H_a: ' + sym + ' ' + PV.HA_TEX[S.ha] + ' ' + v0 + '$') + ', with ' + tx('$\\alpha = ' + A2(S.alpha) + '$') + '.</p>';
+      x += '<p><b>The heap</b> is every sample of ' + S.n + ' we could get if ' + tx('$H_0$') + ' were true, each ' + esc(c.token === 'battery' ? 'battery' : 'card') + ' standing for many samples, piled at its ' + (mean ? 'sample mean' : 'sample proportion') + ': the null distribution, ' + (mean ? 'a ' + tx('$t$') + ' distribution with ' + tx('$df = n - 1 = ' + (S.n - 1) + '$') + ' on the scale of ' + tx('$\\bar{x}$') : 'the normal model with mean ' + tx('$p_0 = ' + c.p0 + '$') + ' and SD ' + tx('$\\sqrt{p_0(1 - p_0)/n} = ' + F(t.se, 4) + '$')) + '. Its height at each value shows how often that result comes up by chance. <b>The flag</b> is our sample’s result.</p>';
+      x += '<h3>The p-value</h3><p>The lit part of the heap is every sample at least as extreme as ours in the direction ' + tx('$H_a$') + ' names (' + (S.ha === 'two' ? 'both tails, beyond ours and its mirror image on the other side' : S.ha === 'greater' ? 'the right tail' : 'the left tail') + '). Its share of the whole heap is the p-value, ' + PW(t.p) + '. <b>In context:</b> assuming ' + esc(param) + ' is ' + v0 + u + ', there is a ' + PW(t.p) + ' probability of getting a sample ' + (mean ? 'mean' : 'proportion') + ' of ' + obsT + ' ' + side + ' by chance in a random sample of ' + S.n + '.</p>';
+      x += '<p>A p-value is <b>not</b> the probability that ' + tx('$H_0$') + ' is true: it is computed assuming ' + tx('$H_0$') + ' is true. A two sided test counts both tails, so its p-value is twice the one sided one. A very small p-value (shown as < 0.0001) lights a tail too thin to see.</p>';
+      x += '<p><b>Decide and conclude.</b> Because the p-value ' + (t.p < 0.00005 ? '(less than 0.0001)' : 'of ' + P4(t.p)) + ' is ' + (rej ? 'less' : 'greater') + ' than ' + tx('$\\alpha = ' + A2(S.alpha) + '$') + ', we ' + (rej ? 'reject' : 'fail to reject') + ' ' + tx('$H_0$') + '. There ' + (rej ? 'is' : 'is not') + ' convincing evidence that ' + esc(param) + ' is ' + PV.HA_WORD[S.ha] + ' ' + v0 + u + '. Failing to reject never proves ' + tx('$H_0$') + '.</p>';
+      if(!mean){
+        x += '<h3>Errors and power</h3><p>The upper heap is ' + tx('$\\hat{p}$') + ' if ' + tx('$H_0$') + ' is true (' + tx('$p = ' + c.p0 + '$') + '); the lower heap is ' + tx('$\\hat{p}$') + ' if the true proportion is ' + F(S.pa, 3) + ' (SD ' + tx('$\\sqrt{p(1 - p)/n} = ' + F(e.sdA, 4) + '$') + '). The red band past the cutoff is where a sample makes us reject ' + tx('$H_0$') + ' (its p-value is below α).</p><ul class="pv2-list">' +
+          '<li><b>Type I error</b> (red, probability ' + tx('$\\alpha = ' + A2(S.alpha) + '$') + '): a Type I error would occur if ' + esc(param.replace(/^the true/, 'the true')) + ' is ' + c.p0 + ' but we find convincing evidence that it is ' + PV.HA_WORD[S.ha] + ' ' + c.p0 + '.</li>' +
+          '<li><b>Type II error</b> (orange, ' + tx('$\\beta$') + ' = ' + F(e.typeII, 3) + '): the true proportion is ' + F(S.pa, 3) + ', but the sample lands short of the cutoff and we fail to find convincing evidence.</li>' +
+          '<li><b>Power</b> (green, ' + tx('$1 - \\beta$') + ' = ' + F(e.power, 3) + '): the probability of rejecting ' + tx('$H_0$') + ' when the true proportion is ' + F(S.pa, 3) + '.</li></ul>' +
+          '<p><b>More power</b> comes from a larger sample (narrower heaps that overlap less), a larger α (the cutoff moves toward ' + tx('$p_0$') + '), or a true value farther from ' + tx('$p_0$') + ' in the direction of ' + tx('$H_a$') + '. A smaller α means fewer Type I errors but more Type II errors. When the true p equals ' + tx('$p_0$') + ', ' + tx('$H_0$') + ' is true: the test still rejects a share α of the time, and each rejection is a Type I error (that rate is α, not power).' + (S.ha === 'two' ? ' With a two sided ' + tx('$H_a$') + ' the band has two parts, each holding α/2 of the upper heap; the power counts the lower heap in both parts.' : '') + '</p>';
+        x += '<div class="table-wrap" tabindex="0" role="region" aria-label="Decision against the truth"><table class="ls-tbl pv-2x2"><caption>Decision against the truth</caption><thead><tr><th scope="col"><span class="sr-only">Decision</span></th><th scope="col">' + tx('$H_0$') + ' true (p = ' + c.p0 + ')</th><th scope="col">Truth: p = ' + F(S.pa, 3) + '</th></tr></thead><tbody>' +
+          '<tr><th scope="row">Reject ' + tx('$H_0$') + '</th><td class="is-alpha"><b>Type I error</b><span>α = ' + A2(S.alpha) + '</span></td><td class="is-power"><b>Correct</b><span>power ' + F(e.power, 3) + '</span></td></tr>' +
+          '<tr><th scope="row">Fail to reject</th><td class="is-ok"><b>Correct</b><span>1 − α = ' + A2(1 - S.alpha) + '</span></td><td class="is-beta"><b>Type II error</b><span>β = ' + F(e.typeII, 3) + '</span></td></tr></tbody></table></div>';
+      } else x += '<h3>Errors and power</h3><p>The Errors and power tab shows a test about a proportion, as in topic 3.8.</p>';
+      x += '<h3>Every number</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Every number"><table class="ls-tbl pv-ntbl"><tbody>';
+      if(mean){
+        x += '<tr><th scope="row">' + tx('$\\bar{x}$, $s$, $n$') + '</th><td>' + F(S.v, places()) + ', ' + F(c.s, places()) + ', ' + S.n + '</td></tr>' +
+          '<tr><th scope="row">SE</th><td>' + tx('$s/\\sqrt{n} = ' + F(c.s, places()) + '/\\sqrt{' + S.n + '} = ' + F(t.se, 4) + '$') + '</td></tr>' +
+          '<tr><th scope="row">' + tx('$t$, df') + '</th><td>' + tx('$t = \\frac{' + F(S.v, places()) + ' - ' + c.mu0 + '}{' + F(t.se, 4) + '} = ' + minus(F(t.stat, 2)) + '$, $df = ' + t.df + '$') + '</td></tr>' +
+          '<tr><th scope="row">p-value</th><td>' + P4(t.p) + '</td></tr><tr><th scope="row">' + tx('$t^*$') + '</th><td>' + F(PV.crit('t', S.alpha, S.ha, t.df), 3) + (S.ha === 'two' ? ' (two sided)' : '') + '</td></tr>';
+      } else {
+        var cut = [e.cuts.lo, e.cuts.hi].filter(function(v){ return v != null; }).map(function(v){ return F(v, 4); }).join(' and ');
+        x += '<tr><th scope="row">' + tx('$\\hat{p}$') + '</th><td>' + S.v + '/' + S.n + ' = ' + F(t.obs, 4) + '</td></tr>' +
+          '<tr><th scope="row">SE</th><td>' + tx('$\\sqrt{p_0(1 - p_0)/n} = ' + F(t.se, 4) + '$') + '</td></tr>' +
+          '<tr><th scope="row">' + tx('$z$') + '</th><td>' + tx('$\\frac{' + F(t.obs, 4) + ' - ' + c.p0 + '}{' + F(t.se, 4) + '} = ' + minus(F(t.stat, 2)) + '$') + '</td></tr>' +
+          '<tr><th scope="row">p-value</th><td>' + P4(t.p) + ' (Table A with z = ' + minus(F(t.stat, 2)) + ': ' + P4(tableP(t.stat)) + ')</td></tr>' +
+          '<tr><th scope="row">' + tx('$z^*$') + ', cutoff</th><td>' + F(e.zStar, 3) + '; ' + tx('$\\hat{p}$') + ' beyond ' + cut + '</td></tr>' +
+          '<tr><th scope="row">Power</th><td>at true p = ' + F(S.pa, 3) + ': ' + F(e.power, 4) + '</td></tr>';
+      }
+      x += '</tbody></table></div>';
+      // settings: forgiving typed input, n, α and Hₐ
+      x += '<h3>More settings</h3><div class="pv2-set"><label for="pv2-o-' + seed + '">' + (mean ? 'Our sample mean (' + esc(c.units) + ')' : 'Our result (a count out of ' + S.n + ', a proportion or a percent)') + '</label><input type="text" id="pv2-o-' + seed + '" class="pv2-type" inputmode="decimal" autocomplete="off" spellcheck="false" value="' + (mean ? F(S.v, places()) : S.v) + '"></div>';
+      x += '<div class="pv2-set"><label for="pv2-n-' + seed + '">Sample size n</label><input type="text" id="pv2-n-' + seed + '" class="pv2-type" inputmode="numeric" autocomplete="off" spellcheck="false" value="' + S.n + '"></div>';
+      x += '<div class="pv2-set" role="group" aria-label="Significance level α"><span class="pv2-setk">Significance level α</span>' + [0.01, 0.05, 0.1].map(function(a){ return '<button type="button" class="tk2-btn pv2-ra" data-a="' + a + '" aria-pressed="' + (a === S.alpha) + '">' + A2(a) + '</button>'; }).join('') + '</div>';
+      x += '<div class="pv2-set" role="group" aria-label="Alternative hypothesis"><span class="pv2-setk">' + tx('$H_a$') + '</span>' + [['greater', '>'], ['two', '≠'], ['less', '<']].map(function(o){ return '<button type="button" class="tk2-btn pv2-rh" data-ha="' + o[0] + '" aria-pressed="' + (o[0] === S.ha) + '">' + (mean ? 'μ' : 'p') + ' ' + o[1] + ' ' + v0 + '</button>'; }).join('') + '</div>';
+      x += '<h3>Keys</h3><p>The knob on the flag (or under the lower heap): left and right arrows move it one step (' + (mean ? F(c.step || 0.01, 2) + ' ' + esc(c.units) : 'one ' + esc((c.unit || 'person').replace(/s$/, '')) + ' in tab 1, 0.001 in tab 2') + '), Shift or Page Up and Down ten, Home and End to the ends. A press anywhere on the heaps moves it there.</p>';
+      x += '<div class="pv2-about">' + (data.intro || '') + '<h3>' + esc(data.howItWorksTitle || 'How it works') + '</h3>' + tx(data.howItWorks || '') + '</div>';
+      if(ref._h !== x){ ref._h = x; ref.innerHTML = x; bindRef(); }
+    }
+    function tableP(z){ var l = Ds().tableRoute('normal', z); return S.ha === 'less' ? l : S.ha === 'greater' ? 1 - l : Math.min(1, 2 * Math.min(l, 1 - l)); }
+    // forgiving: "214", "0.535", ".535", "53.5%", "53.5 %", "214/400", "9.6 h", "9,6"
+    function parseObs(s){
+      var str = String(s).trim().replace(',', '.').replace(/\s+/g, ''), m;
+      if(isMean()){ var v = parseFloat(str.replace(/[^0-9.\-−]/g, '').replace('−', '-')); return isFinite(v) ? v : null; }
+      if((m = /^(\d+)\/(\d+)$/.exec(str))) return +m[2] === S.n ? +m[1] : Math.round(+m[1] / +m[2] * S.n);
+      if(/%$/.test(str)){ var pc = parseFloat(str); return isFinite(pc) ? Math.round(pc / 100 * S.n) : null; }
+      var x = parseFloat(str); if(!isFinite(x)) return null;
+      return x <= 1 && str.indexOf('.') >= 0 ? Math.round(x * S.n) : Math.round(x);
+    }
+    function bindRef(){
+      var hw = ref.querySelector('[data-how]'); if(hw) hw.addEventListener('click', function(){ startTour(); });
+      var o = ref.querySelector('#pv2-o-' + seed), nI = ref.querySelector('#pv2-n-' + seed);
+      if(o){ var typed = function(){ var v = parseObs(o.value), rg = obsRange(); if(v == null){ o.value = isMean() ? F(S.v, places()) : String(S.v); return; } hideCue(true); v = isMean() ? clamp(M.round(v, places()), rg[0], rg[1]) : clamp(v, rg[0], rg[1]); fromP = PV.test(scen()).p; kP.value(v); setObs(v, 420); endP(); o.value = isMean() ? F(v, places()) : String(v); };
+        o.addEventListener('change', typed); o.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); typed(); } }); }
+      if(nI){ var typedN = function(){ var v = parseInt(String(nI.value).replace(/[^0-9]/g, ''), 10); if(!isFinite(v)){ nI.value = String(S.n); return; } var lim = nLimits(); v = clamp(v, lim[0], lim[1]); hideCue(true); setN(v, false); nI.value = String(v); };
+        nI.addEventListener('change', typedN); nI.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); typedN(); } }); }
+      Array.prototype.forEach.call(ref.querySelectorAll('.pv2-ra'), function(b){ b.addEventListener('click', function(){ setAlpha(+b.getAttribute('data-a')); refHtml(); focusRef('.pv2-ra[data-a="' + b.getAttribute('data-a') + '"]'); }); });
+      Array.prototype.forEach.call(ref.querySelectorAll('.pv2-rh'), function(b){ b.addEventListener('click', function(){ setHa(b.getAttribute('data-ha')); refHtml(); focusRef('.pv2-rh[data-ha="' + b.getAttribute('data-ha') + '"]'); }); });
+    }
+    function focusRef(sel){ var nb = ref.querySelector(sel); if(nb) try{ nb.focus(); }catch(e){} }
+    // large counts for a proportion (n p₀ and n(1 − p₀) at least 10); a mean from 5 to 200
+    function nLimits(){ var c = S.sc; if(isMean()) return [5, 200]; return [Math.ceil(10 / Math.min(c.p0, 1 - c.p0)), 2000]; }
+
+    function boot(){
+      setSc(scs[0].id, false); setTab('p');
+      fitHeight(); relayout(true);
+      setTimeout(function(){ fitHeight(); relayout(); cueShow(); }, 60);
+    }
+    function cueShow(){
+      if(S.mode !== 'explore' || S.tab !== 'p' || !G || S.touched || cue.active()) return;
+      try{ if(localStorage.getItem('tk2c:' + cueO.key)) return; }catch(e){}
+      cue.show();
+    }
+    function shown(m){
+      S.mode = m;
+      if(m !== 'explore'){ finish(); if(G) paint(); tour.stop(); hideCue(false); return; }
+      setTimeout(function(){ fitHeight(); relayout(true); cueShow(); }, 40);
+    }
+    if(!scs.length) return { kit2: function(){ return { stage: el('p', 'bt-small', 'The explore studies arrive with their unit.'), ref: null }; }, plain: function(){}, shown: function(){}, _t: {} };
+    return {
+      kit2: function(){ boot(); return { stage: stage, ref: ref }; },
+      plain: function(){ host.appendChild(stage); host.appendChild(ref); boot(); },
+      shown: shown,
+      // for the sweep test only: window.ApStatPValueExplorer when the test sets window.LevlToolTest before the page loads
+      _t: { S: S, Dr: Dr, P: function(){ return P; }, G: function(){ return G; }, busy: busy, finish: function(){ finish(); paint(); }, drawnP: function(){ return drawnP(); }, drawnE: function(){ return drawnE(); },
+        setSc: function(id){ setSc(id, true); }, setTab: function(v){ tabs.value(v); setTab(v); }, setHa: setHa, setAlpha: setAlpha, setN: function(n){ setN(n, true); }, typeN: function(n){ setN(n, false); },
+        obs: function(v){ fromP = PV.test(scen()).p; kP.value(v); setObs(v, 240); endP(); }, pa: function(v){ oE.onStart(); kE.value(v, true); oE.onEnd(); },
+        reset: function(){ bReset.click(); }, cause: cause, cue: cue, tour: tour, kP: kP, kE: kE, obsRange: obsRange, paRange: paRange, relayout: relayout,
+        go: function(m){ var b = document.querySelector('.bt-mode[data-m="' + m + '"]'); if(b) b.click(); } }
+    };
+  }
+
+  /* ================================================================ QUIZ */
   function fit(box, draw){
     var w0 = 0, h0 = 0, pending = false;
     function go(){ pending = false; var w = Math.round(box.clientWidth), h = Math.round(box.clientHeight); if(w < 50 || h < 50) return; if(w === w0 && h === h0) return; w0 = w; h0 = h; draw(w, h); }
@@ -238,313 +967,6 @@
     later();
     return { redraw: function(){ if(w0) draw(w0, h0); }, size: function(){ return [w0, h0]; }, force: function(){ w0 = 0; later(); } };
   }
-  function seg(label, items, value, onPick){
-    var g = el('div', 'pv-segw');
-    g.innerHTML = '<span class="pv-seglab" aria-hidden="true">' + label + '</span><div class="ls-seg pv-seg" role="group" aria-label="' + esc(label.replace(/<[^>]+>/g, '')) + '">' + items.map(function(it){
-      return '<button type="button" data-v="' + esc(it.value) + '" aria-pressed="' + (it.value === value) + '"' + (it.aria ? ' aria-label="' + esc(it.aria) + '"' : '') + '>' + it.label + '</button>';
-    }).join('') + '</div>';
-    g.addEventListener('click', function(e){ var b = e.target.closest('button[data-v]'); if(!b) return; set(b.getAttribute('data-v')); onPick(b.getAttribute('data-v')); });
-    function set(v){ g.querySelectorAll('button[data-v]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === String(v))); }); }
-    return { el: g, set: set };
-  }
-
-  function explore(host, data){
-    var id = 'pv' + (++uid), scs = (data.explore && data.explore.scenarios) || [];
-    if(!scs.length){ host.innerHTML = '<p class="bt-small">The explore studies arrive with their unit.</p>'; return { studio: function(){} }; }
-    var S = { view: 'p', sc: null, ha: 'greater', x: 0, xbar: 0, n: 0, alpha: 0.05, pa: 0, touched: false };
-    host.innerHTML = '<section class="bt-problem pv-ex" aria-labelledby="' + id + '-h"><h2 id="' + id + '-h" class="sr-only">Explore: where a p-value comes from</h2>' +
-      '<div class="pv-stage"><div class="pv-fig"><svg class="pv-svg" role="group" aria-labelledby="' + id + '-t"><title id="' + id + '-t">Null distribution</title><g class="pv-layer"></g>' +
-      '<g class="pv-handle" tabindex="0" role="slider"><circle class="pv-hit" r="24"/><circle class="pv-halo" r="15"/><circle class="pv-dot" r="8"/></g></svg></div>' +
-      '<div class="pv-table" hidden></div><p class="sr-only pv-live"></p></div>' +
-      '<div class="pv-dock"><div class="pv-views"></div><div class="pv-dp"></div><div class="pv-de" hidden></div></div>' +
-      '<div class="pv-why"></div><div class="pv-det"></div></section>';
-    var LS = null;
-    var q = function(s){ return host.querySelector(s) || (LS ? LS.root.querySelector(s) : null); };
-    var svg = q('.pv-svg'), layer = q('.pv-layer'), handle = q('.pv-handle'), title = q('#' + id + '-t'), tbl = q('.pv-table');
-    var live = T.announcer(q('.pv-live'));
-    var start = T.cue('Drag the observed result along the axis and watch the shaded p-value.');
-    q('.pv-dock').insertBefore(start.el, q('.pv-dock').firstChild);
-
-    /* --- controls --- */
-    var views = seg('View', [{ value: 'p', label: 'p-value' }, { value: 'e', label: 'Errors &amp; power' }], 'p', function(v){ act(); setView(v); });
-    q('.pv-views').appendChild(views.el);
-    var haBox = el('div', 'pv-habox'), haSeg = null;
-    q('.pv-dp').appendChild(haBox);
-    function buildHa(){
-      var sym = isMean() ? 'μ' : 'p', v0 = isMean() ? S.sc.mu0 : S.sc.p0;
-      haSeg = seg('Alternative hypothesis', [{ value: 'less', label: sym + ' &lt; ' + v0, aria: sym + ' less than ' + v0 }, { value: 'two', label: sym + ' ≠ ' + v0, aria: sym + ' not equal to ' + v0 }, { value: 'greater', label: sym + ' &gt; ' + v0, aria: sym + ' greater than ' + v0 }], S.ha, function(v){ act(); S.ha = v; draw(); });
-      haBox.innerHTML = ''; haBox.appendChild(haSeg.el);
-    }
-    var obsBox = el('div', 'pv-obsbox'); q('.pv-dp').appendChild(obsBox);
-    var obsSl = null, paSl = null, nSl = null, nSl2 = null;
-    var aItems = [{ value: '0.01', label: '0.01' }, { value: '0.05', label: '0.05' }, { value: '0.1', label: '0.10' }];
-    var aSegE = seg('α', aItems, '0.05', function(v){ act(); S.alpha = +v; aSegD.set(v); draw(); });
-    var paBox = el('div', 'pv-pabox'), nBoxE = el('div', 'pv-nbox');
-    q('.pv-de').appendChild(paBox); q('.pv-de').appendChild(nBoxE); q('.pv-de').appendChild(aSegE.el);
-
-    /* --- Details: the study, n, α, numbers --- */
-    var det = q('.pv-det');
-    det.innerHTML = '<h3 class="ls-title-l">The study</h3><div class="pv-scpick"></div><div class="pv-nboxd"></div><div class="pv-ad"></div><h3 class="ls-title-l">Every number</h3><div class="pv-nums"></div>';
-    var pick = T.choiceSelect({ label: 'Study', options: scs.map(function(s){ return { value: s.id, label: s.name }; }), value: scs[0].id, onChange: function(v){ act(); setSc(scs.filter(function(s){ return s.id === v; })[0]); } });
-    det.querySelector('.pv-scpick').appendChild(pick.el);
-    var aSegD = seg('Significance level α', aItems, '0.05', function(v){ act(); S.alpha = +v; aSegE.set(v); draw(); });
-    det.querySelector('.pv-ad').appendChild(aSegD.el);
-
-    function isMean(){ return S.sc.kind === 'mean'; }
-    function nm(){ return isMean() ? 'x̄' : 'p̂'; }
-    function scen(){
-      var c = S.sc;
-      return isMean() ? { kind: 'mean', mu0: c.mu0, s: c.s, n: S.n, xbar: S.xbar, ha: S.ha, alpha: S.alpha, places: c.places }
-        : { kind: 'prop', p0: c.p0, n: S.n, x: S.x, ha: S.ha, alpha: S.alpha };
-    }
-    function hasTex(){ var sym = isMean() ? '\\mu' : 'p', v = isMean() ? S.sc.mu0 : S.sc.p0; return '$H_a: ' + sym + ' ' + PV.HA_TEX[S.ha] + ' ' + v + '$'; }
-
-    function buildObs(){
-      var c = S.sc, o;
-      if(isMean()){
-        var se = c.s / Math.sqrt(S.n), st = c.step || 0.01, d = c.places != null ? c.places : 2;
-        var lo = M.round(c.mu0 - 4 * se, d), hi = M.round(c.mu0 + 4 * se, d);
-        S.xbar = Math.max(lo, Math.min(hi, S.xbar));
-        o = T.slider({ label: 'Sample mean x̄ (' + c.units + ')', min: lo, max: hi, step: st, value: S.xbar, decimals: d, onInput: function(v){ act(); S.xbar = v; draw(); } });
-      } else {
-        var se0 = Math.sqrt(c.p0 * (1 - c.p0) / S.n), a = Math.max(0, Math.floor(S.n * (c.p0 - 4 * se0))), b = Math.min(S.n, Math.ceil(S.n * (c.p0 + 4 * se0)));
-        S.x = Math.max(a, Math.min(b, S.x));
-        o = T.slider({ label: 'Successes out of ' + S.n + ' (' + c.unit + ' who ' + c.trait + ')', min: a, max: b, step: 1, value: S.x, onInput: function(v){ act(); S.x = v; draw(); } });
-      }
-      obsBox.innerHTML = ''; obsBox.appendChild(o.el); obsSl = o;
-    }
-    function buildE(){
-      var c = S.sc, se0 = Math.sqrt(c.p0 * (1 - c.p0) / S.n);
-      var lo = Math.max(0.01, M.round(c.p0 - 5 * se0, 3)), hi = Math.min(0.99, M.round(c.p0 + 5 * se0, 3));
-      S.pa = Math.max(lo, Math.min(hi, S.pa));
-      paSl = T.slider({ label: 'True proportion p', min: lo, max: hi, step: 0.001, value: S.pa, decimals: 3, onInput: function(v){ act(); S.pa = v; draw(); } });
-      paBox.innerHTML = ''; paBox.appendChild(paSl.el);
-    }
-    function buildN(){
-      var mean = isMean(), mk = function(){ return T.slider({ label: 'Sample size n', min: mean ? 5 : 20, max: mean ? 100 : 1000, step: mean ? 1 : 10, value: S.n, onInput: function(v){ act(); setN(v); } }); };
-      nSl = mk(); nSl2 = mean ? null : mk();
-      var d = det.querySelector('.pv-nboxd'); d.innerHTML = ''; d.appendChild(nSl.el);
-      nBoxE.innerHTML = ''; if(nSl2) nBoxE.appendChild(nSl2.el);
-    }
-    function setN(v){
-      if(isMean()){ S.n = v; }
-      else { var ph = S.x / S.n; S.n = v; S.x = Math.round(ph * v); }
-      [nSl, nSl2].forEach(function(s){ if(s && s.value() !== v) s.set(v); });
-      buildObs(); buildE(); draw();
-    }
-    function setSc(c){
-      S.sc = c; S.n = c.n; S.ha = c.ha;
-      if(c.kind === 'mean') S.xbar = c.xbar; else { S.x = c.x; S.pa = M.round(c.p0 + (c.ha === 'less' ? -1 : 1) * 2.5 * Math.sqrt(c.p0 * (1 - c.p0) / c.n), 3); }
-      buildHa(); pick.set(c.id);
-      buildN(); buildObs(); if(!isMean()) buildE();
-      if(isMean() && S.view === 'e') setView('p', true);
-      draw();
-    }
-    function setView(v, quiet){
-      if(v === 'e' && isMean()){
-        var prop = scs.filter(function(s){ return s.kind === 'prop'; })[0];
-        if(prop){ S.view = 'e'; setSc(prop); note = 'Errors and power are shown for a test about a proportion, as in topic 3.8.'; }
-        else { views.set('p'); return; }
-      }
-      S.view = v; views.set(v);
-      q('.pv-dp').hidden = v !== 'p'; q('.pv-de').hidden = v !== 'e'; tbl.hidden = v !== 'e';
-      if(!quiet) draw();
-      if(sized) sized.force();
-    }
-    var note = '';
-
-    /* --- the handle: drag the observed value (p view) or the true p (e view) --- */
-    var G = null, dragging = false;
-    function valueAt(px){
-      if(!G) return null;
-      var v = G.ix(px);
-      if(S.view === 'e'){ return Math.max(paSl ? +paSl.input.min : 0.01, Math.min(paSl ? +paSl.input.max : 0.99, M.round(v, 3))); }
-      if(isMean()) return Math.max(+obsSl.input.min, Math.min(+obsSl.input.max, M.round(v, S.sc.places != null ? S.sc.places : 2)));
-      return Math.max(+obsSl.input.min, Math.min(+obsSl.input.max, Math.round(v * S.n)));
-    }
-    function setVal(v){
-      if(v == null) return;
-      if(S.view === 'e'){ S.pa = v; paSl.set(v); }
-      else if(isMean()){ S.xbar = v; obsSl.set(v); }
-      else { S.x = v; obsSl.set(v); }
-      draw();
-    }
-    function local(e){ var r = svg.getBoundingClientRect(); return (e.clientX - r.left) * (G ? G.W / Math.max(1, r.width) : 1); }
-    svg.addEventListener('pointerdown', function(e){
-      if(!G) return;
-      var r = svg.getBoundingClientRect(), y = (e.clientY - r.top) * (G.H / Math.max(1, r.height));
-      if(y < G.t - 10) return;
-      dragging = true; act(); try{ svg.setPointerCapture(e.pointerId); }catch(err){}
-      handle.classList.add('is-drag'); setVal(valueAt(local(e))); e.preventDefault();
-    });
-    svg.addEventListener('pointermove', function(e){ if(dragging) setVal(valueAt(local(e))); });
-    function up(){ if(!dragging) return; dragging = false; handle.classList.remove('is-drag'); say(true); }
-    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
-    handle.addEventListener('keydown', function(e){
-      var k = e.key, big = e.shiftKey ? 10 : 1, cur, step;
-      if(S.view === 'e'){ cur = S.pa; step = 0.001; }
-      else if(isMean()){ cur = S.xbar; step = S.sc.step || 0.01; }
-      else { cur = S.x; step = 1; }
-      var nv = null;
-      if(k === 'ArrowRight' || k === 'ArrowUp') nv = cur + step * big;
-      else if(k === 'ArrowLeft' || k === 'ArrowDown') nv = cur - step * big;
-      else if(k === 'PageUp') nv = cur + step * 10; else if(k === 'PageDown') nv = cur - step * 10;
-      else return;
-      e.preventDefault(); act();
-      var sl = S.view === 'e' ? paSl : obsSl;
-      nv = Math.max(+sl.input.min, Math.min(+sl.input.max, nv));
-      setVal(S.view === 'e' ? M.round(nv, 3) : isMean() ? M.round(nv, S.sc.places != null ? S.sc.places : 2) : Math.round(nv));
-      say(true);
-    });
-
-    function act(){ if(!S.touched){ S.touched = true; start.done(); } }
-
-    /* --- drawing --- */
-    var sized = null;
-    function draw(){
-      if(!sized) return;
-      var wh = sized.size(); if(!wh[0]) return;
-      var W = wh[0], H = wh[1];
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
-      var sc = scen(), r;
-      if(S.view === 'p'){
-        var v = { W: W, H: H, shade: true, showP: true, cut: true, handle: true }; for(var k in sc) v[k] = sc[k];
-        r = pFigure(v, id);
-        layer.innerHTML = r.svg; G = r.G;
-        var hx = G.sx(Math.max(G.lo, Math.min(G.hi, r.nm.obs)));
-        handle.setAttribute('transform', 'translate(' + f2(hx) + ' ' + f2(G.b) + ')');
-        var t = PV.test(sc), d = isMean() && S.sc.places != null ? S.sc.places : isMean() ? 2 : 4;
-        handle.setAttribute('aria-label', 'Observed ' + (isMean() ? 'sample mean' : 'sample proportion'));
-        handle.setAttribute('aria-valuetext', (isMean() ? 'x̄ = ' + F(t.obs, d) : 'p̂ = ' + F(t.obs, 4) + ' (' + S.x + ' of ' + S.n + ')') + ', p-value ' + P4(t.p));
-        handle.setAttribute('aria-valuenow', String(isMean() ? S.xbar : S.x));
-        tellP(t);
-      } else {
-        var ve = { W: W, H: H, p0: S.sc.p0, n: S.n, ha: S.ha, alpha: S.alpha, pa: S.pa, handle: true };
-        r = eFigure(ve, id);
-        layer.innerHTML = r.svg; G = r.G;
-        handle.setAttribute('transform', 'translate(' + f2(G.sx(S.pa)) + ' ' + f2(G.b) + ')');
-        handle.setAttribute('aria-label', 'True proportion p');
-        handle.setAttribute('aria-valuetext', 'true p = ' + F(S.pa, 3) + ', power ' + P4(r.e.power));
-        handle.setAttribute('aria-valuenow', String(S.pa));
-        tellE(r.e);
-      }
-      numbers();
-    }
-    function sideWords(){ return S.ha === 'greater' ? 'or greater' : S.ha === 'less' ? 'or less' : 'or farther from ' + (isMean() ? S.sc.mu0 : S.sc.p0) + ' in either direction'; }
-    function tellP(t){
-      var c = S.sc, nul = isMean() ? 'μ = ' + c.mu0 : 'p = ' + c.p0, obsT = isMean() ? 'x̄ = ' + F(t.obs, c.places != null ? c.places : 2) : 'p̂ = ' + F(t.obs, 3);
-      var rej = t.p < S.alpha, cap = 'If ' + nul + ', a result of ' + obsT + ' ' + sideWords() + ' has probability <b>' + P4(t.p) + '</b>.';
-      if(note){ cap = note + ' ' + cap; note = ''; }
-      if(LS){
-        LS.caption(cap, 'explore');
-        LS.pills([{ k: 'p-value', html: P4(t.p), tone: 'readout' }, { html: rej ? 'p-value &lt; α: reject H<sub>0</sub>' : 'p-value ≥ α: fail to reject H<sub>0</sub>', tone: rej ? 'good' : 'warn' }], 'left', 'explore');
-      }
-      title.textContent = 'Null distribution of ' + nm() + ' centered at ' + (isMean() ? c.mu0 : c.p0) + ' with the p-value shaded';
-      why('p', t);
-      say();
-    }
-    function tellE(e){
-      var cap = 'If the true proportion is ' + F(S.pa, 3) + ', the test rejects H<sub>0</sub> with probability <b>' + P4(e.power) + '</b> (the power).';
-      if(note){ cap = note + ' ' + cap; note = ''; }
-      if(LS){
-        LS.caption(cap, 'explore');
-        LS.pills([{ k: 'Power', html: P4(e.power), tone: 'good' }, { k: 'β', html: P4(e.typeII), tone: 'warn' }, { k: 'α', html: F(S.alpha, 2), tone: 'ghost' }], 'left', 'explore');
-      }
-      title.textContent = 'Null and true sampling distributions of p̂ with the rejection region';
-      tbl.innerHTML = '<table class="pv-2x2"><caption class="sr-only">Decision against the truth</caption><colgroup><col class="pv-c0"><col><col></colgroup><thead><tr><th scope="col"><span class="sr-only">Decision</span></th><th scope="col">H<sub>0</sub> true (p = ' + S.sc.p0 + ')</th><th scope="col">Truth: p = ' + F(S.pa, 3) + '</th></tr></thead><tbody>' +
-        '<tr><th scope="row">Reject H<sub>0</sub></th><td class="is-alpha"><b>Type I error</b><span>α = ' + F(S.alpha, 2) + '</span></td><td class="is-power"><b>Correct</b><span>power ' + P4(e.power) + '</span></td></tr>' +
-        '<tr><th scope="row">Fail to reject</th><td class="is-ok"><b>Correct</b><span>1 − α = ' + F(1 - S.alpha, 2) + '</span></td><td class="is-beta"><b>Type II error</b><span>β ' + PEQ(e.typeII) + '</span></td></tr></tbody></table>';
-      why('e', e);
-      say();
-    }
-    function say(now){
-      var t, txt;
-      if(S.view === 'p'){ t = PV.test(scen()); txt = (isMean() ? 'Sample mean ' + F(t.obs, S.sc.places != null ? S.sc.places : 2) : 'Sample proportion ' + F(t.obs, 4)) + ', ' + (isMean() ? 't = ' : 'z = ') + F(t.stat, 2) + ', p-value ' + P4(t.p) + (t.p < S.alpha ? ', below α: reject the null hypothesis.' : ', not below α: fail to reject the null hypothesis.'); }
-      else { var e = PV.errors({ p0: S.sc.p0, n: S.n, ha: S.ha }, S.alpha, S.pa); txt = 'True proportion ' + F(S.pa, 3) + ', n ' + S.n + ', α ' + S.alpha + ': power ' + P4(e.power) + ', Type II error probability ' + P4(e.typeII) + '.'; }
-      live(txt, now);
-    }
-
-    /* --- Why: the reasoning with the current numbers --- */
-    function openWhy(){ var d = whyEl.querySelector('details.bt-why'); if(d) d.open = true; }
-    var whyEl = q('.pv-why');
-    function why(view, r){
-      var c = S.sc;
-      if(view === 'p'){
-        var t = r, sym = isMean() ? '\\mu' : 'p', v0 = isMean() ? c.mu0 : c.p0, param = isMean() ? 'the true mean ' + c.measure + ' of all ' + c.pop : 'the true proportion of all ' + c.pop + ' who ' + c.trait;
-        var rej = t.p < S.alpha, u = isMean() ? ' ' + c.units : '';
-        var head = 'The p-value is the area under the null distribution ' + (S.ha === 'two' ? 'in both tails' : S.ha === 'greater' ? 'to the right of' : 'to the left of') + (S.ha === 'two' ? ', beyond the observed value and its mirror image.' : ' the observed value.');
-        var body = '<p>' + tx('The curve is what ' + (isMean() ? '$\\bar{x}$' : '$\\hat{p}$') + ' would do in repeated random samples of ' + S.n + ' if $H_0: ' + sym + ' = ' + v0 + '$ were true. ' + hasTex() + ' decides which results count as at least as extreme as ours.') + '</p>' +
-          '<p><b>Read it in context.</b> ' + tx('Assuming ' + param + ' is ' + v0 + u + ', there is a ' + PW(t.p) + ' probability of getting a sample ' + (isMean() ? 'mean' : 'proportion') + ' of ' + (isMean() ? F(t.obs, c.places != null ? c.places : 2) + u : String(+t.obs.toFixed(4))) + ' ' + sideWords() + ' by chance in a random sample of ' + S.n + '.') + '</p>' +
-          '<p><b>Decide and conclude.</b> ' + tx('Because the p-value ' + (t.p < 0.00005 ? '(less than 0.0001)' : 'of ' + P4(t.p)) + ' is ' + (rej ? 'less' : 'greater') + ' than $\\alpha = ' + S.alpha + '$, we ' + (rej ? 'reject' : 'fail to reject') + ' $H_0$. There ' + (rej ? 'is' : 'is not') + ' convincing evidence that ' + param + ' is ' + PV.HA_WORD[S.ha] + ' ' + v0 + u + '.') + '</p>' +
-          '<p class="bt-small">' + tx('A p-value is not the probability that $H_0$ is true, and failing to reject never proves $H_0$: it only means the data are not convincing.') + '</p>';
-        T.explain(whyEl, head, body); openWhy();
-      } else {
-        var e = r;
-        var body2 = '<p>' + tx('The blue curve is $\\hat{p}$ when $H_0$ is true ($p = ' + c.p0 + '$). The orange curve is $\\hat{p}$ if the true proportion is ' + F(S.pa, 3) + '. The dashed line is the cutoff: a sample beyond it gives a p-value below α.') + '</p>' +
-          '<ul class="pv-list"><li><b>Type I error</b> (hatched, probability α = ' + S.alpha + '): ' + tx('$H_0$ is true, but the sample lands beyond the cutoff and we reject it.') + '</li>' +
-          '<li><b>Type II error</b> (light orange, β ' + PEQ(e.typeII) + '): ' + tx('the true proportion is ' + F(S.pa, 3) + ', but the sample lands short of the cutoff and we fail to reject $H_0$.') + '</li>' +
-          '<li><b>Power</b> (green, 1 − β ' + PEQ(e.power) + '): ' + tx('the probability of rejecting $H_0$ when the true proportion is ' + F(S.pa, 3) + '.') + '</li></ul>' +
-          '<p><b>More power</b> comes from a larger sample (both curves get narrower), a larger α (the cutoff moves toward ' + tx('$p_0$') + '), or a true value farther from ' + tx('$p_0$') + '. A smaller α means fewer Type I errors but more Type II errors.</p>';
-        T.explain(whyEl, 'A test can be wrong in two ways: reject a true null (Type I) or miss a real effect (Type II).', body2); openWhy();
-      }
-      if(LS && LS.why) { var w = whyEl.querySelector('details.bt-why'); if(w) w.open = true; }
-    }
-
-    /* --- Details: every number with its formula --- */
-    function numbers(){
-      var c = S.sc, h = '';
-      if(isMean()){
-        var t = PV.test(scen()), d = c.places != null ? c.places : 2;
-        h = '<table class="ls-tbl pv-ntbl"><tbody>' +
-          '<tr><th scope="row">Hypotheses</th><td>' + tx('$H_0: \\mu = ' + c.mu0 + '$, ' + hasTex()) + '</td></tr>' +
-          '<tr><th scope="row">' + tx('$\\bar{x}$, $s$, $n$') + '</th><td>' + F(S.xbar, d) + ', ' + F(c.s, d) + ', ' + S.n + '</td></tr>' +
-          '<tr><th scope="row">SE</th><td>' + tx('$s/\\sqrt{n} = ' + F(c.s, d) + '/\\sqrt{' + S.n + '} = ' + F(t.se, 4) + '$') + '</td></tr>' +
-          '<tr><th scope="row">' + tx('$t$, df') + '</th><td>' + tx('$t = \\frac{' + F(S.xbar, d) + ' - ' + c.mu0 + '}{' + F(t.se, 4) + '} = ' + minus(F(t.stat, 2)) + '$, $df = ' + t.df + '$') + '</td></tr>' +
-          '<tr><th scope="row">p-value</th><td>' + P4(t.p) + '</td></tr>' +
-          '<tr><th scope="row">' + tx('$t^*$') + '</th><td>' + F(PV.crit('t', S.alpha, S.ha, t.df), 3) + (S.ha === 'two' ? ' (two-sided)' : '') + '</td></tr></tbody></table>';
-      } else {
-        var tp = PV.test(scen()), e = PV.errors({ p0: c.p0, n: S.n, ha: S.ha }, S.alpha, S.pa);
-        var cut = [e.cuts.lo, e.cuts.hi].filter(function(x){ return x != null; }).map(function(x){ return F(x, 4); }).join(' and ');
-        h = '<table class="ls-tbl pv-ntbl"><tbody>' +
-          '<tr><th scope="row">Hypotheses</th><td>' + tx('$H_0: p = ' + c.p0 + '$, ' + hasTex()) + '</td></tr>' +
-          '<tr><th scope="row">' + tx('$\\hat{p}$') + '</th><td>' + S.x + '/' + S.n + ' = ' + F(tp.obs, 4) + '</td></tr>' +
-          '<tr><th scope="row">SE</th><td>' + tx('$\\sqrt{p_0(1 - p_0)/n} = ' + F(tp.se, 4) + '$') + '</td></tr>' +
-          '<tr><th scope="row">' + tx('$z$') + '</th><td>' + tx('$\\frac{' + F(tp.obs, 4) + ' - ' + c.p0 + '}{' + F(tp.se, 4) + '} = ' + minus(F(tp.stat, 2)) + '$') + '</td></tr>' +
-          '<tr><th scope="row">p-value</th><td>' + P4(tp.p) + ' (Table A with z = ' + minus(F(tp.stat, 2)) + ': ' + P4(tableP(tp.stat)) + ')</td></tr>' +
-          '<tr><th scope="row">' + tx('$z^*$, cutoff') + '</th><td>' + F(e.zStar, 3) + '; ' + tx('$\\hat{p}$') + ' beyond ' + cut + '</td></tr>' +
-          '<tr><th scope="row">Power</th><td>at true p = ' + F(S.pa, 3) + ': ' + P4(e.power) + tx(' (SD of $\\hat{p}$ there: $\\sqrt{p(1 - p)/n} = ' + F(e.sdA, 4) + '$)') + '</td></tr></tbody></table>';
-      }
-      q('.pv-nums').innerHTML = h;
-    }
-    function tableP(z){ var Dd = D(), l = Dd.tableRoute('normal', z); return S.ha === 'less' ? l : S.ha === 'greater' ? 1 - l : Math.min(1, 2 * Math.min(l, 1 - l)); }
-
-    /* --- Tool Studio: picture on the stage; the view switch, Ha and the
-       observed result (or true p, n and α) in the dock. --- */
-    function studio(pane, s){
-      LS = s;
-      if(s.detailsTitle) s.detailsTitle('Study & numbers');
-      var o = { mode: 'explore' };
-      var stage = el('div', 'pv-ls-stage'); stage.appendChild(q('.pv-stage'));
-      s.add('stage', stage, o);
-      var dock = q('.pv-dock'); dock.classList.add('pv-ls-dock'); s.add('dock', dock, o);
-      // The standard frame: the study is the stage's dropdown (the select stays, hidden, and keeps driving the tool).
-      if(T.isStd(s)) T.stagePick(s, pick.select, { label: 'Study', mode: 'explore', count: true });
-      var w = el('div', 'ls-sec pv-ls-why'); w.appendChild(start.el); w.appendChild(whyEl); s.add('why', w, o);
-      var d = el('div', 'ls-sec pv-ls-det'); d.appendChild(det);
-      Array.prototype.slice.call(pane.querySelectorAll(':scope > *')).forEach(function(k){ if(k.textContent.trim() && !k.classList.contains('pv-ex')) d.appendChild(k); });
-      s.add('details', d, o);
-      boot();
-      if(s.mode() === 'explore') s.hint({ target: handle, text: 'Drag the observed result' });
-    }
-    function boot(){
-      sized = fit(q('.pv-fig'), function(){ draw(); });
-      setSc(scs[0]); setView('p', true);
-    }
-    if(!(window.LevlStudio && T.studioOf(host))) boot();
-    return { studio: studio };
-  }
-
-  /* ================================================================ QUIZ */
   /* The drill's figure: the problem's null distribution, filled in as the
      steps are answered (the shading after the tail step, the p-value after
      the p step; for errors, the two curves after the power step). */
@@ -607,31 +1029,41 @@
     return H[s.key] || null;
   }
 
-  T.mount(SLUG, function(app, data){
-    var ex = null;
-    T.modes(app, {
-      slug: SLUG,
-      explore: function(pane){ ex = explore(pane, data); },
-      quiz: function(pane){
-        T.drill(pane, data, {
-          slug: SLUG, noun: 'test', newLabel: 'New problem',
-          types: [{ value: 'pvalue', label: 'A z test, step by step' }, { value: 'tmean', label: 'A t test for a mean' }, { value: 'meaning', label: 'What a p-value says' }, { value: 'errors', label: 'Errors and power' }],
-          typeLabel: 'Problem type',
-          generate: function(r, c, t){ return texify(PV.generate(r, c, t)); },
-          extra: quizFigure,
-          onStep: function(s, right, api){
-            if(!api.pvFig) return;
-            if(s.key === 'tail' || s.key === 't' || s.key === 'shade'){ api.pvFig.set('shade'); }
-            if(s.key === 'meaning'){ api.pvFig.set('showP'); }
-            if(s.key === 'p'){ api.pvFig.set('shade'); api.pvFig.set('showP'); api.pvFig.set('cut'); }
-            if(s.key === 'pI') api.pvFig.set('cut');
-            if(s.key === 'power') api.pvFig.set('power');
-          },
-          onTry: function(s, t, api){ if(api.pvFig && !t.right && s.kind === 'num' && isFinite(t.value)) api.pvFig.yours({ key: s.key, v: t.value }); },
-          method: methodOf
-        });
-      },
-      studio: { explore: function(pane, s){ if(ex) ex.studio(pane, s); } }
+  function boot(){
+    T.mount(SLUG, function(app, data){
+      var ex = null, kit = !!(window.LevlKit2 && window.LevlStudio && app.getAttribute('data-studio'));
+      T.modes(app, { slug: SLUG,
+        explore: function(pane){ ex = explore2(pane, data); if(window.LevlToolTest) window.ApStatPValueExplorer = ex._t; },
+        quiz: function(pane){
+          T.drill(pane, data, {
+            slug: SLUG, noun: 'test', newLabel: 'New problem',
+            types: [{ value: 'pvalue', label: 'A z test, step by step' }, { value: 'tmean', label: 'A t test for a mean' }, { value: 'meaning', label: 'What a p-value says' }, { value: 'errors', label: 'Errors and power' }],
+            typeLabel: 'Problem type',
+            generate: function(r, c, t){ return texify(PV.generate(r, c, t)); },
+            extra: quizFigure,
+            onStep: function(s, right, api){
+              if(!api.pvFig) return;
+              if(s.key === 'tail' || s.key === 't' || s.key === 'shade'){ api.pvFig.set('shade'); }
+              if(s.key === 'meaning'){ api.pvFig.set('showP'); }
+              if(s.key === 'p'){ api.pvFig.set('shade'); api.pvFig.set('showP'); api.pvFig.set('cut'); }
+              if(s.key === 'pI') api.pvFig.set('cut');
+              if(s.key === 'power') api.pvFig.set('power');
+            },
+            onTry: function(s, t, api){ if(api.pvFig && !t.right && s.kind === 'num' && isFinite(t.value)) api.pvFig.yours({ key: s.key, v: t.value }); },
+            method: methodOf
+          });
+        },
+        onShow: function(m){ if(ex) ex.shown(m); },
+        studio: kit ? { kit2: function(pane, s){ return ex.kit2(pane, s); } } : {} });
+      // Without the frame (no Tool Studio, or no kit) the stage still works on its own, above Test yourself.
+      if(!kit || !T.studioOf(app)) ex.plain();
     });
-  });
+  }
+  /* The page loads the kit (pages.json "kit2": true). A cached copy of the old page would not: fetch it then. */
+  if(window.LevlKit2) boot();
+  else {
+    var up = (window.ApStatBase || '../') + '../assets/course/';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = up + 'tool-kit2.css'; document.head.appendChild(l);
+    var sc = document.createElement('script'); sc.src = up + 'tool-kit2.js'; sc.onload = boot; sc.onerror = boot; document.head.appendChild(sc);
+  }
 })();

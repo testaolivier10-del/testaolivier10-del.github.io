@@ -49,6 +49,7 @@ States: building, review, fixing, recheck, PASS (waiting to integrate), integrat
 | AP Stats design randomizer | claude/tools-v2-stat-design-randomizer | wt-stat-design | integrated | second AP Stats tool on the kit (reuses `ApStatTools.studioKit2`); sweep `scripts/tools-v2/stat-design-randomizer-sweep.mjs` (`--frames`, `--perf`) |
 | AP Stats chi-square lab | claude/tools-v2-stat-chi-square-lab | wt-stat-chi | integrated | second AP Stats tool on the kit (same adapter, unchanged); sweep `scripts/tools-v2/stat-chi-square-lab-sweep.mjs` (`--frames`, `--perf`) |
 | AP Stats data explorer | claude/tools-v2-stat-data-explorer | wt-stat-data | integrated | third AP Stats tool on the kit (reuses `ApStatTools.studioKit2`); two tabs; sweep `scripts/tools-v2/stat-data-explorer-sweep.mjs` (`--frames`, `--perf`) |
+| AP Stats p-value explorer | claude/tools-v2-stat-p-value-explorer | wt-stat-pval | built, waiting for review | fifth AP Stats tool on the kit (same adapter, unchanged); two tabs; sweep `scripts/tools-v2/stat-p-value-explorer-sweep.mjs` (`--frames`, `--perf`) |
 | AP Physics 1 torque balance | claude/tools-v2-phys-torque-balance | wt-phys-torque | integrated | first physics tool on kit2: adapter `ApPhysTools.studioKit2` (Test yourself stays on the shared drill); sweep `scripts/tools-v2/phys-torque-balance-sweep.mjs` (`--frames`, `--perf`) |
 | AP Chem buffers | claude/tools-v2-chem-buffers | wt-chem-buffers | integrated | buffer and water beakers, droppers, meters from the drawn particles (`ApChemMath.bufferMeter`); drill as Test yourself (`placed` part); sweep `scripts/tools-v2/chem-buffers-sweep.mjs` (`--frames`, `--perf`) |
 | AP Precalc function lab | claude/tools-v2-pcalc-function-lab | wt-pcalc-fn | integrated | first AP Precalc tool on the kit: adapter `ApPrecalcTools.studioKit2`, `kit2` links in `build-apprecalc.mjs`; kept sweep, frames and perf `scripts/tools-v2/pcalc-function-lab-*.mjs` |
@@ -75,7 +76,7 @@ never straight to `main`. Nothing else goes live before the one final merge.
 - AP Calc Riemann sums (`claude/tools-v2-calc-riemann-sums`, 8a15e2d4): round 1 fixes done; recheck 1 not done.
 - AP Calc slope fields (`claude/tools-v2-calc-slope-fields`, de40ec0c): round 1 fix round in progress, committed as WIP;
   the builder must finish it (x / y cut at the origin, the should fixes, docs, fix-round sweep) before recheck 1.
-- AP Stats p-value explorer (`claude/tools-v2-stat-p-value-explorer`): just started, no work yet; start the build again.
+- AP Stats p-value explorer (`claude/tools-v2-stat-p-value-explorer`): built 2026-11-30 (resumed), waiting for review round 1.
 Reviews live in /home/claude/review-calc-riemann and /home/claude/review-calc-slope (may be gone after a machine reset;
 the review findings are summarised in each tool's brief once fixed).
 
