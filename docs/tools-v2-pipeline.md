@@ -80,6 +80,21 @@ never straight to `main`. Nothing else goes live before the one final merge.
 Reviews live in /home/claude/review-calc-riemann and /home/claude/review-calc-slope (may be gone after a machine reset;
 the review findings are summarised in each tool's brief once fixed).
 
+## Batches from 2026-12-07 (owner 2026-11-30)
+
+50 tools went live on main 2026-11-30 (PR #239). The owner needs his usage for finals, so work now runs in batches:
+each batch starts when the weekly limit resets (Monday about 5pm Pacific), spends about 20% of the week's usage, then
+stops and reports. A new batch starts only when the owner says so in chat after the last one finished.
+- Usage: Claude cannot see the account meter. Each finished agent reports its token count; log every one in
+  docs/tools-v2-usage.md and stop starting new work when the batch total reaches the budget there. At the end, ask the
+  owner what % his usage page shows, and correct the budget for the next batch.
+- Order: (1) the shared Test yourself navigation fix for every tool (plain labels, "Question n of m", a way back from
+  every screen, no empty panels, the same flow everywhere); (2) the new user test and the range check on the live
+  tools, fixing only what fails (start with the arrow pusher's range and the resonance explorer's Test yourself);
+  (3) new tools by use, under the new rules in the builder brief.
+- Unfinished from 2026-11-30: AP Stats p-value explorer (`claude/tools-v2-stat-p-value-explorer`, d9a5f8dd, round 1
+  fixes done, recheck 1 not done); AP Calc accumulation (`claude/tools-v2-calc-accumulation`, 71b7d62d, WIP build).
+
 Before the final merge:
 - Time the skill sheets bleeding station's Blanket and Transport taps on a quiet machine or a real phone (p95 is
   above budget under load). If still over 50 ms, find the cause.

@@ -1,0 +1,14 @@
+# Tools v2 usage ledger
+
+Each batch may spend about 20% of the owner's weekly usage (owner 2026-11-30). Claude cannot read the account
+meter, so it counts the token totals each finished agent reports (the "subagent_tokens" figure) plus a share for the
+orchestrating session.
+
+Calibration: a full tool (build plus 2 to 4 review rounds) has cost about 0.8 to 1.2 million agent tokens. Last week's
+limit ran out after work worth roughly 25 to 35 such tools, so 20% is taken as about 6 million agent tokens until the
+owner reports his meter. Update this line after each batch with the % he reports.
+
+Budget for batch 1: 6,000,000 agent tokens. Stop starting new agents at about 5,200,000 so running ones can finish.
+
+| Date | Agent (task) | Tokens | Batch total |
+|---|---|---|---|
