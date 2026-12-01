@@ -160,7 +160,39 @@ cloth (2 lines), the ruler's numbers (5 to 9) and z row, the knob. Tab 2: 2 heap
   `--perf`; `--shots`).
 
 ## Checks run
-See "First build" below (filled in at hand in).
+
+### First build (2026-11-30)
+- `node --test scripts/test/apstat-*.test.mjs` (167 pass), `check-apstat-content` (0 failing), `build-apstat --check`
+  (the other trainers unchanged), `build-apcalc --check`, `build-apmacro --check`, `check-site` (no broken
+  references), `check-weight --check` (626 budgets within range); `scripts/check-tool-use.mjs` with a local copy of its
+  list (playwright 1.63): the page sends tool-open, tool-touch (explore), tool-mode (quiz), tool-use, nothing under
+  automation. The locked state is unchanged (the Premium card, no tool, no console errors).
+- Sweep, one process per width, light and dark (the dark runs assert `data-theme="dark"`, set through
+  `localStorage.nremt_theme`): **1,460 passed, 0 failed** over the ten widths (142 to 150 a width): the first visit with
+  its cue, the flag at each end, two sided (far and near), less, α 0.01 and 0.10, n 60, Start over, recycling (and at its
+  right end), the battery t test (two sided at its right end, less at its left end), tab 2 (the switch to a proportion),
+  the true p at each end, at p₀ and back, n 800 and 100, α 0.01 and 0.10, two sided (and at its left end), less,
+  recycling at n 500, Start over, back to tab 1, Test yourself and back; `#quiz` and `?seed=12345#quiz` at 390 and
+  1440. Each state checks clipping, 4 px between labels, labels clear of the curves, the cutoffs, the pole, the cloth and
+  the knob, text at least 11 px, the heap the largest part, sideways scroll, the phone cause line (two rows, constant
+  height), that the knob, the picture and the cause line show together with no inner scroll in both tabs (360 x 740,
+  375 x 667, 390 x 844, 1024 x 768, 1280 x 800 and every width at its own height), that "?" is filled and names the
+  current p-value, and AGREE (every number read back from the drawn flag, lit edges, cutoffs, knob and ruler).
+- Frames: **80 passed, 0 failed** at 390 and 1440, AGREE after every animation frame: a real pointer drag out and back,
+  a fast reversal, a press on the heap away from the knob, keys (arrows, Shift, Page Down, End, Home), Hₐ two sided,
+  Hₐ less reversed mid change to greater, α in "?", Start over, a study change and drag, to tab 2, a true p drag out
+  and back, n steps (the zoom), α in tab 2, keys in tab 2, leaving to Test yourself mid change and back (clean), back to
+  tab 1, a real touch drag at 390 (the flag moves, the page does not scroll), reduced motion (at once, with the cross
+  fade).
+- Perf, CPU x4, the same run as the flagship, on a loaded machine (load average 3.8 to 4.6 on 2 cores): flag drag p95
+  33.3 ms at 390 and 1440; true p drag p95 16.8 ms at 390 and 33.3 ms at 1440; n zoom p95 33.4 ms at 390 and 66.7 ms at
+  1440 (medians 16.7 ms). The flagship's fertilizer drag in the same runs: p95 83 to 100 ms at both widths.
+- Statistics against SciPy 1.18: 26 cases (see Accuracy), all equal to 1e-9.
+- Test yourself by hand: `?seed=12345#quiz` opens the cereal t test; a wrong df (24) gets "Not yet" with the df = n − 1
+  hint; a wrong numeric try draws "yours" on the figure.
+- Preview: `/mnt/user-data/outputs/stat-p-value-explorer-v2/index.html`; shots in `shots/` (every sweep state at 390,
+  768 and 1440 light and dark; mid animation frames `mid-*` at 390 and 1440: drag, key, two sided, swing, true p, zoom,
+  α).
 
 ## Not done, and what I am not happy with
 - No real phone, no screen reader pass, no real students; the independent review is still to come.
@@ -171,3 +203,5 @@ See "First build" below (filled in at hand in).
 - A two sided power tag counts both bands but sits beside one; the far band's share is usually under 0.001.
 - The drop line from the pill into the tail is left out whenever it would cross a label or the flag's cloth, which is
   often at the study's opening state.
+- The n zoom at 1440 reached p95 66.7 ms under load (the flagship was 100 ms in the same run); re-time on a quiet machine.
+- The phone portrait heap is tall and narrow (4.3 SE each side), so the ballots in a thin tail are slivers.

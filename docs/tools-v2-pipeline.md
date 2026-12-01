@@ -89,6 +89,7 @@ Before the final merge:
 - Re-time the Precalc function lab drags at 390 on a quiet machine (recheck 2 saw about 20 to 30% more script time
   than round 0 under load, likely the leader search).
 - Re-time AP Chem buffers at 1440 and Q vs K piston drag on a quiet machine.
+- Re-time the AP Stats p-value explorer's n zoom at 1440 on a quiet machine (p95 66.7 ms under load, the flagship 100 ms).
 - Time the scenario sim at 390 and 1440 on a quiet machine (under load its p95 swings above the
   flagship's; on the quiet machine in recheck 1 both were under 50 ms).
 - `node scripts/build-body-figures.mjs --check` reports "stale" on main, on tools-v2-all and on the scenario sim

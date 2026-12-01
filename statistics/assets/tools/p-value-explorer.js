@@ -398,12 +398,12 @@
     function heapD(f, a, b, X, base){
       // the area under f from a to b (in the axis's own units), as a closed path on the baseline
       if(!(b > a)) return 'M0 0';
-      var n = Math.max(6, Math.ceil((X(b) - X(a)) / 3)), d = 'M' + n1(X(a)) + ' ' + n1(base);
+      var n = Math.max(6, Math.ceil((X(b) - X(a)) / 4)), d = 'M' + n1(X(a)) + ' ' + n1(base);
       for(var i = 0; i <= n; i++){ var v = a + (b - a) * i / n; d += 'L' + n1(X(v)) + ' ' + n1(f(v)); }
       return d + 'L' + n1(X(b)) + ' ' + n1(base) + 'Z';
     }
     function curveD(f, a, b, X){
-      var n = Math.max(8, Math.ceil((X(b) - X(a)) / 3)), d = '';
+      var n = Math.max(8, Math.ceil((X(b) - X(a)) / 4)), d = '';
       for(var i = 0; i <= n; i++){ var v = a + (b - a) * i / n; d += (i ? 'L' : 'M') + n1(X(v)) + ' ' + n1(f(v)); }
       return d;
     }
@@ -491,7 +491,7 @@
     // the area under f from a to b with its two ends at exact (0.01 px) positions
     function heapQ(f, a, b, X, base){
       if(!(b > a)) return 'M0 0';
-      var xa = q2(X(a)), xb = q2(X(b)), n = Math.max(6, Math.ceil((xb - xa) / 3)), d = 'M' + s2(xa) + ' ' + n1(base);
+      var xa = q2(X(a)), xb = q2(X(b)), n = Math.max(6, Math.ceil((xb - xa) / 4)), d = 'M' + s2(xa) + ' ' + n1(base);
       for(var i = 0; i <= n; i++){ var v = a + (b - a) * i / n; d += 'L' + (i === 0 ? s2(xa) : i === n ? s2(xb) : n1(X(v))) + ' ' + n1(f(v)); }
       return d + 'L' + s2(xb) + ' ' + n1(base) + 'Z';
     }
