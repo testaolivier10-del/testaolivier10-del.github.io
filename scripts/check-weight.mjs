@@ -729,7 +729,8 @@ const BUDGETS = [
   // search engine as something other than undifferentiated HTML. That is worth
   // a third of a kilobyte on the largest of them. If this needs moving again,
   // check whether the prose grew before assuming the structured data did.
-  ['ochem/notes/hybridization.html', 19],
+  /* 19 -> 19.6: the video preview strip and its six chapters for the hybridization long video (docs/video-lessons.md); measured 19.3 KB. */
+  ['ochem/notes/hybridization.html', 19.6],
 
   // Search. Both build a large index at runtime; this is the shell, not the
   // corpus, for the same reason as practice.html above.
