@@ -433,7 +433,9 @@ const SHELL_BUDGETS = [
      charge badges and 26-unit bond tap bands, and chem-core gains the H-label
      convention and destinations() for the arrow pulse. Comments were trimmed
      first. Measured 114.5 KB. */
-  ['ochem', 115],
+  /* 115 -> 115.5 (tools v2 release 2026-11-30): main's latest changes plus the
+     tools v2 frame together measure 115.1 KB. */
+  ['ochem', 115.5],
   /* The A&P course runtime (anp-core, questions, nav, glossary tooltips,
      anp.css) plus whichever app or tool script the page loads. Measured
      37.3 KB at the Phase 1 pilot. 44 -> 46 (audit 2026-10): the lazy bank
