@@ -241,7 +241,9 @@ const SHELL_BUDGETS = [
      removed. Measured 353.2 KB.
      353.5 -> 353.8 (Progress and Profile, owner 2026-11-13, docs/progress-profile.md): assets/profile.js (loaded
      only by profile.html, but every file in /assets counts here) and the Profile entry in both menus. Measured 353.5 KB. */
-  ['site', 353.8],
+  /* 353.8 -> 354.3 (Profile v2, owner 2026-11-23, docs/progress-profile.md): assets/profile-badges.js, the badge sets and
+     their drawn art (loaded only by profile.html, but every file in /assets counts here). */
+  ['site', 354.3],
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on
@@ -286,7 +288,9 @@ const SHELL_BUDGETS = [
   /* -> 57.0 (score card v3 on every mode, owner 2026-11-07): study.js and study.css plus card-loader.js. */
   /* -> 57.2 (overlap sweep 2026-11): the answer chip rules name Env Sci's, Macro's and Psychology's marks; measured 57.1 KB. */
   /* 57.2 -> 57.4 (same change): study.js wire() offers reminders after every score card; measured 57.3 KB. */
-  ['assets/course', 57.4],
+  /* 57.4 -> 57.7 (class assignments, owner 2026-11-23): practice-panel.js hides its settings while a teacher's
+     assignment card is up and reads topics= for assigned practice; measured 57.5 KB. */
+  ['assets/course', 57.7],
   /* 52.1 -> 56.6 (score card v3, 2026-11-07): study.js end() and the .cx-endp3 styles (56.4 measured before this
      branch), plus card-loader.js and the card's Tool Studio fixes for FRQ, justify and NREMT scenarios; measured 56.6. */
   /* 52.1 -> 56.5 (score card v3, owner 2026-11-07, docs/score-card.md): LevlStudy.end, miss and the .cx-endp3 styles; measured 56.4 KB. */
@@ -777,7 +781,9 @@ const BUDGETS = [
   // reason: three new figures and three new steps. The ceiling leaves it 1 KB,
   // the headroom it had before. If it moves again without new figures or
   // steps, find out why first.
-  ['ochem/lessons/pka.html', 10],
+  /* 10 -> 11.5 (owner, 2026-11-24): a lesson now sits inside the textbook, so it carries the Learn band and
+     the course contents rail (25 chapters, the open chapter's lessons). Measured 11.2 KB. */
+  ['ochem/lessons/pka.html', 11.5],
   // e2.html sat at 10232 bytes and the ceiling is 10240, so the empty
   // <div class="course-nav"></div> every course page now ships — 30 bytes
   // raw, 8 gzipped — landed exactly on it. That div is the second chrome row
@@ -815,7 +821,9 @@ const BUDGETS = [
      10.4 KB. */
   /* 10.6 -> 10.8 (polish 2026-10-17, D2): the phone step toggle ("Step 1 of 11") and the
      lesson.css link, so a lesson starts on the first phone screen. Measured 10.7 KB. */
-  ['anatomy-physiology/lessons/heart-chambers-valves.html', 10.8],
+  /* 10.8 -> 12.5 (owner, 2026-11-24): a lesson now sits inside the textbook, so it carries the Learn band and
+     the course contents rail (every chapter, the open chapter's topics). Measured 12.3 KB. */
+  ['anatomy-physiology/lessons/heart-chambers-valves.html', 12.5],
   /* 19 -> 19.5 (audit 2026-10, W8): each figure's <picture> with its AVIF
      srcset (about 0.03 KB gzipped a figure) in exchange for AVIF images. */
   /* 19.5 -> 19.8 (redesign round 3, B4, docs/site-redesign.md): the notes page's cover band and its side
@@ -1313,7 +1321,8 @@ function weigh(pageRel) {
     // its prerequisite questions in the page (12.5 KB with Unit 1 published).
     /* Lesson 13 -> 14 (docs/video-lessons.md): the first lesson carries the video lesson
        card and its 12-chapter list, 0.6 KB gzipped; it measured 13.0 without it. */
-    BUDGETS.push([`bio/lessons/${id}.html`, 14], [`bio/notes/${id}.html`, 19.5]);
+    /* lessons 14 -> 15.5 (owner, 2026-11-24): the Learn band and contents rail on every lesson; measured 14.7 KB. */
+    BUDGETS.push([`bio/lessons/${id}.html`, 15.5], [`bio/notes/${id}.html`, 19.5]);
     const sheets = join(ROOT, 'bio', 'unit-sheets');
     const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
     if (sheet) BUDGETS.push([`bio/unit-sheets/${sheet}`, 12]);
@@ -1444,7 +1453,8 @@ function weigh(pageRel) {
     /* Lesson 15 -> 22 at launch (docs/apcalc-spec.md decision 12): the first lesson, math-functions,
        measured 21.6 KB, of which the MathML of its text and of its check questions (in the page data)
        is most; the median calculus lesson is 15.9 KB. */
-    BUDGETS.push([`calculus/lessons/${id}.html`, 22], [`calculus/notes/${id}.html`, 22]);
+    /* lessons 22 -> 24 (owner, 2026-11-24): the Learn band and contents rail on every lesson; measured 23.1 KB. */
+    BUDGETS.push([`calculus/lessons/${id}.html`, 24], [`calculus/notes/${id}.html`, 22]);
     const sheets = join(ROOT, 'calculus', 'unit-sheets');
     const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
     if (sheet) BUDGETS.push([`calculus/unit-sheets/${sheet}`, 14]);

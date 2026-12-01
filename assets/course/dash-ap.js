@@ -157,7 +157,7 @@
       else { skv.rows = cfg.skillRows(tierOf); skv.empty = 'Skills appear once you have answered questions.'; }
       views.push(skv);
     }
-    var focus = { note: '', cols: { name: (cfg.group === 'chapter' ? 'Chapter' : 'Unit') + ', costliest first', gain: 'If Strong' }, views: views };
+    var focus = { note: '', cols: { name: (cfg.group === 'chapter' ? 'Chapter' : 'Unit') + ', biggest score boost first', pct: 'Mastery' }, views: views };
 
     var status = isNew ? 'start anywhere, this page fills in as you answer' : coverage + '% of ' + ofWhat + ' at Strong' + (proj ? ', projected ' + proj.band : '') + (rising ? ', and climbing' : '');
     D.render(root, { progress: progress, ready: ready, focus: focus,
