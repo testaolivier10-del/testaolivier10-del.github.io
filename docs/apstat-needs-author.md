@@ -156,3 +156,54 @@ From `docs/apstat-reviews/tools.md`. Every drill key passed an independent SciPy
 - **Very small p-values in Explore** (fixed at launch: "< 0.0001", worded "less than 0.0001" in sentences). `chi-square-lab` and `p-value-explorer` show a p-value under
   0.00005 as 0.0000 in the Explore pills and Why sentence ("Because 0.0000 is less than α"). The drills
   never reach it. Consider "less than 0.0001" there.
+- **Interval capture v2 (`ci-capture-v2`, 2026-11-24, `docs/tools-v2-stat-ci-capture-brief.md`).** (1) After review round 1 the cause
+  line says "below" or "above" C% in the long run only when an AP condition fails (large counts under 10, a skewed
+  population with n < 30, z* for a mean) and the method's rate is more than 2 points off; when the conditions hold
+  it always says "about C%", and "?" gives the exact rate. Before that it said "below" whenever the rate was more
+  than 2 points under the level, conditions or not. The long run rate is exact for a proportion (a sum over the binomial, the
+  plain z interval the course teaches) and a normal mean, and simulated (200,000 samples per n) for the skewed one.
+  The z interval for p = 0.40 at n = 30 and 90% (85.8%) now reads "about 90%" (the conditions hold); "?" says the
+  rate wobbles, mostly a little below the level, because p̂ takes only a few values. Confirm this framing (the
+  reviewer's call) and the 2 point band used when a condition fails. (2) The crowd is a picture of the population ("each figure stands for many"); the
+  samples are drawn from the population model, not from the drawn figures, and the scoop in the crowd is the
+  sampling act, not the sample's members. (3) The takeaway is shortened to fit two rows on a phone: "Over many
+  samples, about 95% of 95% intervals capture the true value." The full template sentence ("If we took many random
+  samples of this size and built a 95% interval from each ...") stays in "?" and in Test yourself. Confirm.
+- **Design randomizer v2 (`design-randomizer-v2`, 2026-11-24, `docs/tools-v2-stat-design-randomizer-brief.md`).**
+  (1) The memory study's "no random assignment" case changed from "the volunteers choose their own pill" to "the
+  researcher hands the caffeine pills to the volunteers who seem most alert, mostly the younger ones; the pills still
+  look alike". Volunteers who choose their pill know which one they took, so the old scene could be shown "blind"
+  while it could not be; the Test yourself context `caffeine` still describes self-selection (an observational
+  comparison) and is unchanged. Confirm. (2) Review round 1: "biased" (the vermillion "centered" and "true 1.5: biased") is shown only for rows that can be
+  biased by design (someone picks, or not blind runs), with the old test (a row's mean more than three standard errors
+  and 0.3 units from the true effect), which flags those rows every time. A random design is never called biased:
+  checked after every run, that test had falsely flagged 2.4 to 4.5% of students on the random rows. (3) Review round
+  1: the memory study's age effect is now 7 words of 30 (was 4), so blocking by age visibly narrows the row; the
+  blocking takeaway (block SD under 85% of the completely randomized SD) now shows for 96% of students at 20 runs and
+  100% at 100 (plants: 100%). Confirm 7 words is a fair younger and older gap in free recall of 30 words.
+  (4) Matched pairs here pair neighbours in the same row or age group, alike in the other variable (light, age group)
+  but no more alike than any two units of that row or group in the model; the text says only that (review round 1),
+  and "?" names the other form (each unit gets both treatments). (5) When the researcher picks who gets caffeine,
+  the researcher knows, so that study is at best single blind (the volunteers can still be kept from knowing); "?"
+  says so for that design.
+
+- **Chi-square lab v2 (`chi-square-lab-v2`, 2026-11-24, `docs/tools-v2-stat-chi-square-lab-brief.md`).** (1) Chance
+  table draws a table with each row's total kept and the counts following the pooled column shares, for both designs;
+  for the independence study (one sample) that conditions on the row totals, a standard simplification. The takeaway
+  "About 95 in 100 land above 0.05" leans on the chi-square curve being a good fit (all expected counts at least 5);
+  with small expected counts the share differs. Confirm the wording. (2) The decision takeaway is short to fit two
+  phone rows: "p < 0.05: convincing evidence that lunch choice differs by school." (and "that age and news source are
+  associated", "that flowering differs by fertilizer"); the full four part conclusion stays in "?" and in Test
+  yourself. Confirm. (3) For the fertilizer experiment "?" adds that a rejection is evidence the fertilizer causes the
+  difference (random assignment); for the news sample it adds that an association is not cause and effect.
+- **Data explorer v2 (`data-explorer-v2`, 2026-11-24, `docs/tools-v2-stat-data-explorer-brief.md`).** (1) The mean is
+  shown as the balance point of a plank resting on a wedge; the plank is treated as weightless ("?" says so), so the
+  people alone decide the balance, and while the wedge catches up the plank tips by 420 × (x̄ − tip) ÷ the scale's range
+  degrees (at most 6): a picture of the sign of the turning effect, not a physics model. A real seesaw's own weight would move its balance point; confirm the idealization is acceptable as
+  stated. (2) The shape word in "?" still comes from the stated skewness rule of thumb (`SHAPE_RULE`, see
+  `tools-review` above); Explore no longer says the shape in the cause line. (3) New people added with "+" land
+  between Q1 − IQR/2 and Q3 + IQR/2 (a golden ratio fraction of that span); the old tool put them just above or below the
+  median. Either way they are made up values, not data; confirm students will not read them as part of the data set
+  (Start over restores it). (5) The histogram offers only bin widths that split each data set's scale into equal bins (pulse rates now default to
+  bins of 5 on 45 to 95); a bin holds its left edge and the last also holds the maximum. Confirm. (4) The quartile note in "?" says a TI-84's 1-Var Stats uses the same rule as the course
+  and that some software interpolates; confirm the wording.

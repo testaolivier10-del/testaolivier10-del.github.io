@@ -2013,3 +2013,192 @@ Spec decision 91; data in anatomy-physiology/data/tools/anatomy-3d.json.
   CC BY-SA 2.1 Japan. Spec section 2 allows only CC BY or public domain sources in A&P. The rule of nines calculator
   therefore draws its own body outline instead of reusing the NREMT figure. Owner to decide whether decision 91
   stands as an exception.
+
+## Graphs tool, tools v2 drawn screens (2026-11-18): items for review
+Explore draws the body part beside five graphs (docs/tools-v2-anp-graphs-brief.md). The curves are the reviewed
+numbers in data/tools/graphs.json; what the pictures add was checked against the course notes (cardiac-cycle,
+lung-volumes, oxygen-transport, action-potential-basics, muscle-tension).
+- **gx-hb-fill-order** (decided, for review). The red blood cell's six hemoglobin molecules fill one molecule at a
+  time, to show cooperative binding. In real blood, at 50% saturation, molecules hold every number of oxygens from
+  none to four; the curve, not the drawn order, is the measured fact. "?" says so. Keep, or fill sites at random?
+- **gx-sarcomere-crumple** (pending review). Below about 79% of resting length (the 1.6 um thick filament no longer
+  fits between the Z discs, frog numbers) the thick filaments are drawn with a slight kink against the Z discs. The
+  notes say they "butt against the Z discs"; whether they deform, pass through the Z disc or stop is drawn differently
+  by different sources. Review round 1 (2026-11-18): the reviewer kept a slight kink and asked for half the old
+  amplitude; it is now 3.5 picture units at the most (was 7).
+- **gx-heart-left-only** (decided, for review). The heart screen draws only the left atrium, left ventricle and aorta,
+  schematically (the aortic arch with its three branches to the viewer's right; pulmonary veins entering from the
+  left). It matches the graph (left heart pressures) but is not an anatomical frontal section. Review round 1: the
+  valve ring is held still and the ventricle shortens and narrows toward the apex, so wall, ring and valves stay
+  joined; in a real heart the ring (the base) moves down toward an apex that stays nearly still. "?" says so. The
+  papillary muscles are cones rising from the wall (notes, heart-chambers-valves) and the chordae are curved cords,
+  taut when the mitral valve is shut and slack when it is open.
+- **gx-axon-channel-timing** (decided, for review). Channel states are set from the voltage trace: Na+ channels open
+  at threshold (2.95 to 3.08 ms), inactivate near the peak (3.38 to 3.56 ms) and reset during 4.4 to 5.0 ms; K+
+  channels open from 3.3 ms and close slowly (4.9 to 6.7 ms). Illustrative, not fitted to a model. Review round 1
+  (a must fix): an inactivated Na+ channel is drawn as the notes and PhET teach it, the pore (activation gate) still
+  open with the inactivation plug in it, from the peak until the membrane has repolarized (4.15 to 4.4 ms the gate
+  shuts), and only then does the plug leave (4.4 to 5.0 ms): the closed, ready state at rest. The cause line says
+  "K+ channels slow to close → extra K+ out → Hyperpolarization" whenever the K+ channels are still drawn open after
+  the spike and the inside is at or below −70 mV (it said "Resting potential" from −70 to −71.2 mV). "?" names the
+  absolute refractory period (while the plugs are in, no new spike can start).
+- **gx-forced-expiration-words** (decided, for review). From the top of the deepest breath down to the expiratory
+  reserve the cause line says "Lungs recoil + belly muscles push → air rushes out" (a forced breath out); below the
+  end of a quiet breath out it says "Belly muscles push up → extra air out → Expiratory reserve". Review round 1:
+  the belly push arrows are drawn for the whole forced breath out (5,750 down to 1,350 mL, where the line names the
+  push); the diaphragm is drawn contracting only on a breath in by the muscles (2,350 mL and up), never while the
+  chest springs back from the residual volume ("Muscles let go"); the lung bases sit on the diaphragm's dome.
+- **gx-dissolved-o2** (decided, for review; review round 1 must fix). About 98.5% of the oxygen in blood is bound to
+  hemoglobin and 1.5% dissolved (notes, oxygen-transport). The picture had about 30 dissolved O2 against 24 bound at
+  100 mm Hg; it now draws a handful (4 at 100 mm Hg, fewer as PO2 falls), never more than the bound ones, and "?"
+  says almost all oxygen rides on hemoglobin. Still more dissolved than true scale (true would be under one drawn
+  molecule), so that the plasma PO2 the curve is read against stays visible.
+- **gx-po2-places** (decided, for review). The places drawn around the capillary follow the notes: lungs about
+  100 mm Hg, resting tissue about 40, working muscle about 20. Working muscle fades out below about 12 mm Hg (even
+  working muscle does not reach 0); below 10 mm Hg no place is drawn and the line says "PO2 very low → little O2
+  left on hemoglobin".
+
+## Pathway tracer, tools v2 drawn routes (2026-11-18): items for review
+Brief: `docs/tools-v2-anp-pathways-brief.md`. Explore draws four pathways from the bank and lets the student break a
+part; these are the judgment calls in the pictures and the break results.
+- **pw-heart-no-air** (decided, for review). The heart screen's break is "no fresh air reaches the alveoli": the cell
+  stays blue through the lungs and left heart and the body cells get "less O2" (one O2 leaves instead of six). Real
+  alveolar O2 falls over seconds to a minute, and returning blood is still about 75% saturated, so "less", never
+  "none". A blocked valve was rejected (not survivable, wrong picture).
+- **pw-heart-one-lung** (decided, for review). Only the route through the viewer's left lung is drawn (pulmonary artery,
+  capillary loop, pulmonary veins to the left atrium, passing behind the trunk and aorta); "?" says the other lung works
+  the same way. The superior vena cava is drawn; the cell returns by the inferior vena cava.
+- **pw-reflex-layout** (decided, for review). The cord section is drawn magnified beside the thigh, with zoom lines
+  from the vertebra at about T12 to L1, where the L2 to L4 cord segments lie (review round 1); the nerve runs from it straight to the quadriceps (the femoral nerve's real path through the
+  groin is not drawn). The synapse is in the ventral horn, on the motor neuron's cell body, as the course teaches
+  (one source seen during research, Case Western NeuroWiki, places it in the dorsal horn). Reciprocal inhibition of
+  the hamstrings is named in "?", not drawn.
+- **pw-reflex-cut-after** (decided, for review). Cutting a root after the signal passed keeps that kick and starts a
+  new signal at the tap; the next run stops at the cut.
+- **pw-hpa-layout** (decided, for review). The hypothalamus, stalk, portal veins and pituitary are a magnified circle;
+  one vessel stands for the circulation from the pituitary to the adrenal glands and liver and back to the brain.
+- **pw-hpa-pituitary-crh** (pending review). With the pituitary damaged the picture shows "CRH builds up" (no cortisol,
+  so no brake on the hypothalamus). This is standard physiology of secondary adrenal insufficiency but the course
+  notes do not state it; the adrenal case (ACTH very high, Addison disease) is in the notes.
+- **pw-hpa-glucose** (decided, for review). Cortisol's action is drawn as glucose leaving the liver; muscle protein
+  breakdown and damped inflammation are in the pathway's text and "?", not drawn.
+- **pw-synapse-summation** (decided, for review). Two neighbouring terminals fire with the drawn one, so the summed
+  EPSPs reach threshold and the trigger zone fires (spatial summation); "?" says one EPSP alone is far too small. The
+  threshold bar is qualitative. Transmitter is cleared by reuptake (a transporter on the terminal) and enzymes in the
+  cleft; which one a synapse uses is not said.
+- **pw-synapse-blockers** (decided, for review). "Block" on the Ca2+ channels stops release (the notes: remove calcium
+  and nothing is released); "Block" on the receptor proteins stands for a receptor antagonist (curare type at the
+  neuromuscular junction; the drawn synapse is neuron to neuron, so no drug is named).
+- **pw-heart-wide** (decided, for review; review round 1). On a desktop the heart screen puts the body's tissue on the
+  left, the heart in the middle and the lungs on the right; only the inferior vena cava is drawn there (the superior
+  one would cross the aortic arch). On a phone the original composition (lungs above, body below) is kept.
+- **pw-hpa-stalk** (decided, for review; review round 1). The stalk runs into the posterior lobe; the portal veins run
+  down its front into the anterior lobe, where ACTH is released.
+- **pw-break-stops** (decided, for review; review round 1). Where each broken run stops: dorsal root cut, at the
+  dorsal root ganglion; ventral root cut, after the motor neuron fires, in its axon; pituitary damaged, CRH at the
+  gland; adrenal damaged, ACTH at the gland; Ca2+ channels blocked, the action potential at the membrane; receptor
+  proteins blocked, the transmitter across the cleft.
+
+
+## Feedback loops, tools v2 drawn loops (2026-11-18): items for review
+Brief: `docs/tools-v2-anp-feedback-loops-brief.md`. Explore draws three loops from the bank on a body (temperature,
+blood glucose, childbirth); these are the judgment calls in the pictures. The bank's loops and their reviewed text are
+unchanged.
+- **fl-temp-range** (decided, for review). The thermometer and the monitor shade 36.5 to 37.5 °C as the normal range
+  around the 37 °C set point. Normal ranges vary by site and source (oral readings are often given as about 36.1 to
+  37.2 °C); the notes give only the set point. The push is capped at 35.5 and 38.5 °C.
+- **fl-temp-route** (decided, for review). One patch of forearm skin is magnified; the sensory nerve is drawn from it up
+  the arm, over the shoulder and up the back of the neck to the brain (hidden behind the head), and the command back
+  down beside it. In the body the signal enters the spinal cord and climbs
+  to the hypothalamus, and the commands leave by sympathetic nerves (skin vessels, sweat glands) and somatic motor
+  nerves (shivering). "?" says so. The brain's own temperature-sensitive neurons are named in "?", not drawn.
+- **fl-birth-position** (decided, for review; review round 1). The fetus is drawn head down, face toward the mother's
+  back, flexed (the usual occiput anterior position), with the placenta on the upper uterine wall. After birth the
+  newborn is drawn wrapped and held on the mother's forearm; the delivery of the placenta (third stage) is not drawn,
+  so the placenta stays inside.
+- **fl-glucose-setpoint** (decided, for review). One set point, 88 mg/dL (the bank's insulin loop, "about 88 mg/dL
+  fasting"), is drawn for both directions; the glucagon loop's text says "near 80 mg/dL". The normal band is the
+  notes' fasting range, 70 to 99 mg/dL. Whether blood glucose has a true set point (rather than a range defended by
+  two hormones) is debated; the course's loop builder uses the set point language.
+- **fl-islet-mix** (decided, for review). The magnified islet mixes beta cells (about 55%) and alpha cells through it,
+  as human islets are; many textbook figures draw a beta cell core with an alpha cell rim, which is the rodent pattern.
+- **fl-glucose-liver** (decided, for review). With insulin, glucose is drawn moving from the blood into the liver,
+  muscle and fat; the liver takes it up through carriers insulin does not move (the notes: insulin switches on
+  glycogenesis there), so the drawing shows the net movement, not the mechanism.
+- **fl-birth-route** (decided, for review). The afferent fibres from the cervix are drawn joining the lower end of the
+  spinal cord and climbing it to the hypothalamus; in the body they run in pelvic and hypogastric nerves into sacral and
+  lower thoracic segments. The hypothalamus and pituitary are magnified; one vessel stands for the circulation from the
+  posterior pituitary to the uterus.
+- **fl-birth-turns** (decided, for review). Each turn of the loop adds more stretch than the last and the turns come
+  closer together, until full stretch and birth (four or five turns, a few seconds each). Real labor takes hours, with
+  contractions minutes apart; the loop strengthens contractions and does not start labor ("?" and the labor-birth
+  notes' "For your exam" note).
+- **fl-loop-timing** (decided, for review). Every run is seconds long. "?" says the pictures show the idea, not the real
+  timing: temperature corrections take minutes, glucose after a meal two to three hours.
+
+## Lab practical tool, tools v2 specimens (2026-11-18): items for review
+Explore shows six lab figures drawn clean with a pin on each part (docs/tools-v2-anp-lab-practical-brief.md). Pins sit
+where each figure's own printed leader line ended, checked by eye; each part's short "what it does" phrase was written
+from that label's reviewed explanation in data/tools/lab-practical.json.
+- **lx-pins-by-eye** (decided, for review). Pins set by eye where no single leader line ends on the structure: the
+  zygomatic arch, the external acoustic meatus (the opening itself), the epidermis, dermis and hypodermis (inside the
+  layer, not at its edge), the renal medulla and cortex, the parietal lobe, the node of Ranvier (the bare gap between
+  two myelin segments), the right ventricle and chordae tendineae (the true end of an elbowed or doubled line). Please
+  confirm each sits on its structure.
+- **lx-renal-artery** (for review). The renal artery pin is on the cut red vessel end the figure's leader points to,
+  beside the renal nerve's yellow ends at the hilum; at the shown size the two are close.
+- **lx-does-phrases** (decided, for review). Simplified on purpose: "Temporal lobe: processes hearing and memory"
+  (the notes say it has a large part in memory and language), "Medulla: the inner region, made of the pyramids",
+  "Papillary muscle: keeps the chordae tendineae taut", "Mastoid process: the bump behind the ear where muscles attach"
+  and "Styloid process: a thin spike where small muscles attach" (the neck and tongue muscles are taught later, so
+  the ordering rule keeps them unnamed).
+
+## Predict the change, tools v2 drawn chains (2026-11-19): items for review
+Brief: `docs/tools-v2-anp-predict-brief.md`. Explore draws four chains from the bank's scenarios; these are the model
+choices behind the numbers on the pictures.
+- **px-vessel-model** (decided, for review; changed in review round 1). Poiseuille for the arteriole: its resistance is
+  1 / r⁴ (×16 at half the radius). Between the two gauges the blood passes the arteriole and then the capillary bed, so
+  the flow is the pressure difference over both: the arteriole is taken as half of that resistance at its usual radius,
+  flow = 2 / (1 / r⁴ + 1) of usual (about 1/8.5 at half the radius, 1.5 times at 1.3). The flow label shows only its
+  arrow, never a factor (×1/16 is true only for a single tube, as in `tube-narrows`). The end pressures are held (as
+  `one-organ-constricts` states). Not drawn: the fall in pressure inside the capillaries beyond a squeezed arteriole.
+- **px-breath-model** (decided, for review). Rate changed with each breath the same size; PaCO2 = 40 x 12 / rate (8 to
+  24 a minute: 60 to 20 mm Hg); bicarbonate changes acutely by -2 per 10 mm Hg fall and +1 per 10 rise (no renal
+  compensation, said in "?"); pH by Henderson-Hasselbalch (7.26 to 7.62). O2 saturation from the alveolar gas equation
+  (PIO2 150, R 0.8) and the Severinghaus curve: 97.7% at 12, 98.8% at 24 (labeled "O₂ saturation 98.8% ↑"), 94.9% at
+  8 (falls, "↓"); the label shows one decimal and its real arrow. Review round 1: saturation carries its real arrow whenever its shown number moves (rises about 1 point when
+  breathing faster; the bank's `hyperventilation` keys it "none" because it barely changes, which "?" says), and the
+  screen's "same" label is the breath size, which the model holds.
+- **px-adh-model** (decided, for review). Urine volume = 600 mOsm a day / urine concentration (the notes' worked
+  example), concentration 50 + 1,150 x the ADH level; 12.5 L a day is taken to reach the collecting ducts, so about
+  0.5 L is still reabsorbed with no ADH (as `ur-adh-blocked` says). The interstitium's gradient is drawn the same at
+  every ADH level (urea's ADH-dependent part is not modelled).
+  Review round 1: the 12.5 L a day reaching the ducts is lower than the 15 to 20 percent of filtered water (27 to 36 L)
+  that `ur-adh-blocked`'s explanation says reaches the collecting duct; the model's number comes from the course's own
+  600 mOsm ÷ 50 mOsm/L = 12 L for the most dilute urine. Which should the picture follow? "?" now says fluid leaves the
+  nephron loop at about 100 mOsm/L whatever ADH does (with ADH the late distal tubule and cortical collecting duct
+  equilibrate toward 300 mOsm/L, which is not drawn).
+- **px-heart-model** (decided, for review). Stroke volume = 110 x (1 - e^-(EDV-45)/75) mL at a fixed heart rate (70) and
+  contractility: 50 mL at 90 mL filling, 70 at 120, 86 at 160 (the curve flattens). The end-systolic volume therefore
+  rises a little with filling. Sarcomere length 1.8 to 2.2 um across the filling range, shortening during each beat.
+- **px-pace** (decided, for review). Each link follows its cause with a lag of 0.2 to 0.65 s so the order is seen; "?"
+  says the real times (CO2 over minutes, the kidney over hours).
+
+## 3D anatomy, tools v2 regions (2026-11-19): items for review
+Brief: `docs/tools-v2-anp-anatomy-3d-brief.md`. Explore's cause line says where each part is in a few words (`at` in
+data/tools/anatomy-3d.json), written from its reviewed `where`.
+- **a3x-at-phrases** (decided, for review). 86 short phrases, at most 50 characters each. Shortened on purpose: the
+  thoracic vertebrae "behind the chest" (the where text says the thoracic cavity), the floating ribs "the back of the
+  lower chest" (the where text adds "and sides"), the fourth ventricle "behind the brainstem" (the where text names the
+  pons and medulla), the pulmonary veins "from each lung back to the heart" (they enter the left atrium; the where text
+  does not say so either), the colon "framing the small intestine: up, across and down". Please read the whole list.
+- **a3x-kidney-level** (closed in review round 1: "back of the abdomen, T12 to L3, the right lower"). "About T12 to L3" for both kidneys; OpenStax 25.3 gives T12 to L3 for the
+  left and says the right sits lower. Say so on the card, or keep the one range?
+- **a3x-regions** (decided, for review). The five regions group the systems as: brain and eyes (nervous and special
+  senses; the central canal of the spinal cord is there too), abdomen and pelvis (digestive, spleen, urinary, adrenal
+  glands, testes and prostate; the testes sit outside the pelvis, which their phrase says). Is "Abdomen and pelvis" a
+  fair name for a tab that holds the testes?
+- **a3x-pulmonary-colours** (for review, not changed). In the model's own colours the pulmonary arteries are drawn red
+  and the pulmonary veins blue on some branches; textbooks often draw the pulmonary arteries blue (they carry
+  deoxygenated blood). The tool did not change the October colours; a reviewer may want them swapped.
+

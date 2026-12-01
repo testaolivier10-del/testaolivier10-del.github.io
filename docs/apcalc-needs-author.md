@@ -205,3 +205,39 @@ All 2026-10-13, answered by the independent reviewers or fixed; kept here so nob
   those signs, so the shape alone is enough to place the strips; the y tick numbers are removed and the caption
   says any rate with these signs gives the same answer. Remaining risk: a student reading the sketch as the
   real rate. Owner to confirm.
+
+- (2026-11-24, tools v2 Limit explorer) Out to infinity draws f(x) = (2x² + 3x)/(x² + 1) on an x axis squeezed by
+  powers of ten (grid lines at 0, ±1, ±10, …, ±10,000; "x: 1, 10, 100, 1,000 …" on the picture; heights to scale), so
+  the cars can drive to ±10,000 in one picture. A teacher may prefer a linear axis that zooms out (the old tool did).
+  The tool also says lim f(x) = −∞ from the left and ∞ from the right at x = 2 for 1/(x − 2) "to describe that, but
+  the limit does not exist: ∞ is not a number", which follows the CED's use of ∞ for unbounded behaviour. Owner or a
+  teacher to confirm both.
+
+- (2026-11-24, tools v2 Slope fields) **slope-fields-x-plus-y**: Explore keeps y′ = x + y from the old tool. It is not
+  separable, so AB does not solve it; the cause line and "?" say so, the takeaway reads "traced: y′ = x + y is not
+  separable", and "Check with the formula" still draws its exact solution y = Ce^x − x − 1 (found outside AB, by an
+  integrating factor) to show that the traced curve is right. A teacher may prefer that line hidden for x + y. "?" also
+  calls y = 2 for y′ = y − 2 unstable and T = Tₐ for cooling stable: words the CED does not use, given as plain
+  descriptions ("solutions move away from it on both sides"). Owner or a teacher to confirm both.
+
+- (2026-11-30, tools v2 Slope fields, review round 1) **slope-fields-x-over-y-origin**: for y′ = x / y from a point on
+  y = x or y = −x the tool draws the solution only up to (0, 0) (open circle, "domain ends") and gives it as y = x for
+  x > 0 (or y = −x for x < 0, by the start's side), since x / y is 0 / 0 at the origin and a solution's domain is an
+  interval through the start where the equation is defined. Some books stop at "y² = x², so y = x" with no domain; the
+  tool states the domain. Owner or a teacher to confirm the wording.
+
+- (2026-11-24, tools v2 Riemann sums) Explore draws every Riemann sum as glass columns of water pouring into a tank,
+  for the flows and also for the plain functions and the cyclist's table (a tank of meters). A column below the axis
+  drains the tank, so the tank shows the net signed amount, with a "start" line when the total can fall below where it
+  began. A teacher may find water a stretch for area under f(x) with no units, or for distance; the axis titles and "?"
+  say what each column is (width × height). The midpoint verdict reads "misses more than it adds" (net, since a
+  midpoint column is partly above and partly below a bending curve). Owner or a teacher to confirm.
+
+- (2026-11-24, tools v2 Riemann sums review) A midpoint sum from a table: the old rule accepted any odd number of
+  points and used each odd point as the "middle" (on t = 0, 2, 5, 7, 12 it called 5·r(2) + 7·r(7) a midpoint sum).
+  Fixed: `midOk` now also needs each shared point to be the true middle of its pair, so Midpoint is off for both
+  Explore tables, and the Test yourself table drills now make each midpoint pair equally wide (on main too; record
+  ids unchanged). Not changed: the shared helper `ApCalcMath.riemannTable(xs, ys, 'mid')` in `calc-tool-math.js`
+  still pairs subintervals without that check (its test uses [0, 1, 3], where 1 is not the middle of [0, 3]); check
+  whether any bank item relies on it.
+

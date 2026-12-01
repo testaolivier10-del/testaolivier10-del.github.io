@@ -35,6 +35,27 @@
                                     toggle .is-quiet on el to make it loud for a moment)
                                     a knob on the picture that moves along a track (viewBox units); its value is a
                                     real range input. tag(v): a short text beside the knob ("3 sacks").
+   K.handle(layer, { key, label, value, min, max, step, at(v) -> [x, y], pick(x, y, v) -> v | null, dir(v) -> deg,
+           keys(v, key, shift) -> v | null | undefined, valuetext(v), tag(v), tagSide(v) -> 'up' | 'down' | 'left' |
+           'right', bounds(v) -> [x0, y0, x1, y1], onStart(v), onInput(v), onEnd(v), hint, chip, chipSide(v), quiet,
+           beforeLabel }) -> { el, knob, value(v?, fire), grab(event), dragging(), place(), hide(on), before(v | null),
+           used() }
+                                    GRAPH EXPLORERS (first: AP® Calculus AB Tangent tracer). A point the student drags
+                                    on the picture itself: a point on a curve, on an axis, in an inset. The tool owns
+                                    the geometry: at(v) is where value v sits (picture units, the svg viewBox), pick()
+                                    turns the finger's spot into a value (snap there; null keeps the old one), dir(v)
+                                    turns the knob's arrow to the way it moves (a curve's direction). The knob is the
+                                    kit's (white, course ring, pulse and chip until first used) and a real
+                                    role="slider": arrows step, Shift and Page Up / Down ten steps, Home / End the ends;
+                                    keys() replaces that (return undefined for the default). grab(e) starts a drag
+                                    from the tool's own pointerdown (a press on the curve away from the knob). tag(v):
+                                    a short text by the knob (bounds(): a tag above or below slides sideways to stay
+                                    inside that box). before(v): a small tick where the change began, named
+                                    "before" once the knob is 58 px away (never a ghost of the shape); before(null)
+                                    clears it. quiet: a secondary point (small plain knob, no pulse). chipSide(v):
+                                    where the first-time chip sits ('up', 'down', 'left', 'right'; default below), so it
+                                    never covers the tag. used(): a control elsewhere that moves this point (a "Slide
+                                    in" button) counts as its first use (the pulse and chip go).
    K.tap(layer, { key, label, box: [x, y, w, h], pressed, onClick, hint, chip }) -> { el, place(box), pressed(on?) }
                                     a tappable part of the picture (a button over it, aria-pressed when given).
    K.predict({ q, choices: [{ value, label }], answer, then, onPick(v) }) -> { el, picked(), settled(), note(html),
@@ -92,10 +113,57 @@
    tabs: big (large, filled, the first thing to notice after the picture). progress: big (a bar thick enough to grab,
                                     a 28 px thumb). player: labels({ play, again }) renames it per mode; class is-sm
                                     is the small secondary look ("Watch it happen" beside the time bar).
+   K.head({ purpose, how: { label, onClick } }) -> { el, purpose(text), how }
+                                    the line above the picture: what to understand (about 8 words) and, when how is
+                                    given, the small "Show me how" link beside it.
+   K.cause({ label }) -> { el, set(parts, pre), take(text | null), text() }
+                                    THE CAUSE LINE under the picture (standard rule 4: it is clear why): the chain for
+                                    this setting in a few words with arrows, live as a control moves. parts:
+                                    [{ t, role, join: '+' | '-', say }]; role names the idea ("is-" + role on the pill): the
+                                    tool gives each role its colour with --cz (fill) and --cz-ink (text), the same
+                                    colour the idea has in the picture. pre: a tiny grey lead ("Over 60 days:").
+                                    take(text): the takeaway sentence in its place (a tinted line with a bulb) until
+                                    the next set(). text(): the chain as a sentence (for a live region or a label).
    K.reduced()                      motion off (site toggle or the OS setting).
    K.used(key) / K.markUsed(key)    the first-time hint store (localStorage 'tk2h:' + key). A control with a key pulses
                                     until first used; chip: false keeps the pulse but drops the "Drag" / "Tap" chip
-                                    (one chip per screen reads best: give it to the first thing to touch). */
+                                    (one chip per screen reads best: give it to the first thing to touch).
+   K.spots(layer, { key, label, items: [{ id, name, at: [[x, y], ...], side, accept: [] }], onPick(item, how),
+           chip, hint, avoid() -> [DOMRect], blank(x, y) -> bool, onMiss(nearest), under(x, y) -> id | null }) -> { el, pick(id | null, how), picked(),
+           find(text) -> item | null, match(text), ask(id | null, onAnswer(ok, item)), asking(), place(), hide(on), items }
+                                    EXPLORERS (first: A&P Lab practical; docs/tools-v2-anp-lab-practical-brief.md).
+                                    Named places on a picture (Complete Anatomy, Visible Body): each item is a pin at
+                                    its first point (picture units, the svg viewBox); more points draw as small dots
+                                    of the same item (one name, two places). A tap acts on the pin nearest the finger
+                                    (within 26 px, or the gap to the next pin), never on a box. A tap near no pin
+                                    keeps the card and pulses the two nearest pins (onMiss); only Escape or a tap
+                                    where blank() says the picture is empty closes it. pick() opens the LABEL CARD on the picture, not in a side panel:
+                                    the name on a card beside the pin, on the item's side ('left' / 'right', where
+                                    its printed label was) when that keeps the pin and the most other pins clear,
+                                    with a leader line to each point (avoid(): boxes on the picture the card keeps off, such as a search
+                                    field); it grows from the pin (reduced motion: a short
+                                    fade). Every pin is a real button (Tab, Enter; arrow keys move to the next pin;
+                                    Escape closes the card). find(text): search by name, forgiving (case, spaces,
+                                    hyphens, a final s, text in brackets, an accepted name, one slip in a long
+                                    word, a start of three letters or more); it picks the match ('find'), and finds nothing while a "find it"
+                                    question waits (match(text) looks up without picking). ask(id,
+                                    cb): the "find it" question mode: the next tap answers (cb(true | false, tapped
+                                    item)), marks the tapped pin right or wrong and shows the asked one's card;
+                                    ask(null) leaves it. how in onPick: 'tap' | 'key' | 'find' | 'set'.
+                                    3D VIEWERS (first: A&P 3D anatomy; docs/tools-v2-anp-anatomy-3d-brief.md):
+                                    o.project(item) -> [x, y, r] | null: where the item is drawn now (layer px; r about
+                                    half its drawn size; null: off the picture). Then no pins are drawn and the picture's
+                                    taps are the tool's (it calls pick(id, 'tap') from its own picking); only the named
+                                    item is placed, with a small ring where its leader ends, and the card keeps off a
+                                    disc of the item's size. o.wait() -> true while the picture still moves (a camera
+                                    travelling): a new card waits, then grows once place() runs with wait() false (an open one follows). The
+                                    tool calls place() after every drawn frame. o.others(item) -> [[x, y]]: the other
+                                    parts' drawn middles, which the card keeps off when it can. ask() is for pins only. An item's sub (set
+                                    before pick) is a small second line on the card (the piece tapped: "Right scaphoid").
+                                    under(x, y) (picture units; optional, first: AP® Psychology Brain map): for a
+                                    picture of areas, the id of the part drawn under the finger, which a tap names
+                                    before the nearest pin (a tap on a pin, or within 16 px of it, names that pin's
+                                    part; not while asking). */
 (function(){
   'use strict';
   if(window.LevlKit2) return;
@@ -234,6 +302,104 @@
       place: function(t, side){ if(t) track = t; if(side !== undefined) o.tagSide = side; paint(); }, hide: function(on){ w.hidden = !!on; } };
   };
 
+  /* ------------------------------------------------------------ a draggable point on a picture (graph explorers) */
+  /* K.handle: a knob that sits wherever the tool says its value is (o.at(v), picture units), so it can ride a curve,
+     an axis or an inset. Dragging asks the tool for the value under the finger (o.pick(x, y), picture units); the
+     tool snaps or refuses (return null) as its idea needs. The knob is a real role="slider" (keys: arrows, Shift or
+     Page Up / Down for ten steps, Home, End; o.keys(v, key, shift) -> value | null replaces them, for a log scale). */
+  K.handle = function(layer, o){
+    var val = o.value, step = o.step || 1, pid = null, mk = null;
+    var w = el('div', 'tk2-handle' + (o.quiet ? ' is-quiet' : ''));
+    w.innerHTML = '<span class="tk2-knob" role="slider" tabindex="0"><span class="tk2-dot">' + icon('arrows', 'tk2-ar') + '</span></span>' +
+      '<span class="tk2-tag" aria-hidden="true" hidden></span><span class="tk2-before" aria-hidden="true" hidden><i></i><b></b></span>';
+    layer.el.appendChild(w);
+    var knob = w.querySelector('.tk2-knob'), tag = w.querySelector('.tk2-tag'), bef = w.querySelector('.tk2-before');
+    knob.setAttribute('aria-label', o.label);
+    if(o.min != null) knob.setAttribute('aria-valuemin', String(o.min));
+    if(o.max != null) knob.setAttribute('aria-valuemax', String(o.max));
+    var done = o.quiet ? function(){} : firstHint(w, o.key, o.hint || 'Drag', o.chip === false);
+    function lim(v){ return clamp(v, o.min == null ? -Infinity : o.min, o.max == null ? Infinity : o.max); }
+    function px(p){ var k = layer.scale(); return [p[0] * k, p[1] * k]; }
+    function paint(){
+      var p = o.at(val);
+      if(!p || !isFinite(p[0]) || !isFinite(p[1])){ knob.style.visibility = 'hidden'; tag.hidden = true; return; }
+      knob.style.visibility = '';
+      var q = px(p), ang = o.dir ? o.dir(val) : 0;
+      knob.style.left = q[0] + 'px'; knob.style.top = q[1] + 'px';
+      w.querySelector('.tk2-ar').style.transform = 'rotate(' + (isFinite(ang) ? ang : 0) + 'deg)';
+      var chip = w.querySelector('.tk2-chip'); if(chip){ chip.style.left = q[0] + 'px'; chip.style.top = q[1] + 'px'; if(o.chipSide) chip.className = 'tk2-chip is-' + (o.chipSide(val) || 'down'); }
+      knob.setAttribute('aria-valuenow', String(+(+val).toFixed(6)));
+      knob.setAttribute('aria-valuetext', o.valuetext ? o.valuetext(val) : String(val));
+      var t = o.tag ? o.tag(val) : '';
+      tag.textContent = t || ''; tag.hidden = !t;
+      if(t){
+        var side = (o.tagSide && o.tagSide(val)) || 'up';
+        tag.style.left = q[0] + 'px'; tag.style.top = q[1] + 'px'; tag.className = 'tk2-tag is-' + side; tag.style.marginLeft = '';
+        // o.bounds(v) -> [x0, y0, x1, y1] (picture units): a tag above or below the knob slides sideways to stay inside
+        var bd = o.bounds && (side === 'up' || side === 'down') ? o.bounds(val) : null;
+        if(bd){ var k = layer.scale(), tw = tag.offsetWidth, l = q[0] - tw / 2, r = q[0] + tw / 2, dx = l < bd[0] * k ? bd[0] * k - l : r > bd[2] * k ? bd[2] * k - r : 0; if(dx) tag.style.marginLeft = dx.toFixed(1) + 'px'; }
+      }
+      paintMark();
+    }
+    // the "before" tick: where the value was when this change began (a mark, never a moved handle)
+    function paintMark(){
+      if(mk == null){ bef.hidden = true; return; }
+      var p = o.at(mk), q0 = o.at(val);
+      if(!p || !isFinite(p[0]) || !isFinite(p[1])){ bef.hidden = true; return; }
+      var a = px(p), b = q0 ? px(q0) : a, far = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      bef.hidden = far < 18;
+      bef.style.left = a[0] + 'px'; bef.style.top = a[1] + 'px';
+      bef.querySelector('i').style.transform = 'rotate(' + ((o.dir ? o.dir(mk) : 0) + 90) + 'deg)';
+      var lb = bef.querySelector('b'); lb.textContent = o.beforeLabel || 'before'; lb.hidden = far < 58;
+    }
+    function set(v, fire){
+      if(v == null || !isFinite(v)){ paint(); return; }
+      v = lim(+(+v).toFixed(9));
+      var ch = v !== val; val = v; paint();
+      if(fire && ch && o.onInput) o.onInput(v);
+    }
+    function local(e){ var r = layer.el.getBoundingClientRect(), k = layer.scale() || 1; return [(e.clientX - r.left) / k, (e.clientY - r.top) / k]; }
+    function down(e){
+      if(pid != null || (e.pointerType === 'mouse' && e.button !== 0)) return false;
+      pid = e.pointerId; try{ knob.setPointerCapture(pid); }catch(x){}
+      e.preventDefault(); done(); w.classList.add('is-drag');
+      try{ knob.focus({ preventScroll: true }); }catch(x){}
+      if(o.onStart) o.onStart(val);
+      return true;
+    }
+    function move(e){ if(e.pointerId !== pid) return; var p = local(e); set(o.pick(p[0], p[1], val), true); }
+    function up(e){ if(e.pointerId !== pid) return; pid = null; w.classList.remove('is-drag'); if(o.onEnd) o.onEnd(val); }
+    knob.addEventListener('pointerdown', function(e){ if(down(e)) move(e); });
+    knob.addEventListener('pointermove', move); knob.addEventListener('pointerup', up); knob.addEventListener('pointercancel', up);
+    knob.addEventListener('lostpointercapture', function(e){ if(e.pointerId === pid) up(e); });
+    knob.addEventListener('keydown', function(e){
+      var k = e.key, big = e.shiftKey, to = null;
+      if(o.keys) to = o.keys(val, k, big);
+      if(to === undefined || (to === null && !o.keys)){
+        if(k === 'ArrowRight' || k === 'ArrowUp') to = val + step * (big ? 10 : 1);
+        else if(k === 'ArrowLeft' || k === 'ArrowDown') to = val - step * (big ? 10 : 1);
+        else if(k === 'PageUp') to = val + step * 10; else if(k === 'PageDown') to = val - step * 10;
+        else if(k === 'Home' && o.min != null) to = o.min; else if(k === 'End' && o.max != null) to = o.max;
+      }
+      if(to == null) return;
+      e.preventDefault(); done();
+      if(o.onStart) o.onStart(val);
+      set(to, true);
+      if(o.onEnd) o.onEnd(val);
+    });
+    knob.addEventListener('focus', function(){ w.classList.add('is-focus'); });
+    knob.addEventListener('blur', function(){ w.classList.remove('is-focus'); });
+    paint();
+    return { el: w, knob: knob,
+      value: function(v, fire){ if(v === undefined) return val; set(v, fire); },
+      // grab(e): a press elsewhere on the picture (the tool decided it is near enough) starts a drag of this knob
+      grab: function(e){ if(down(e)) move(e); },
+      dragging: function(){ return pid != null; },
+      place: paint, hide: function(on){ w.hidden = !!on; },
+      before: function(v){ mk = v == null ? null : v; paintMark(); },
+      used: function(){ done(); } };
+  };
+
   /* ------------------------------------------------------------ a tappable part of the picture */
   K.tap = function(layer, o){
     var b = el('button', 'tk2-tap', '<span class="tk2-badge" aria-hidden="true">' + icon('hand') + '</span>');
@@ -245,6 +411,246 @@
     b.addEventListener('click', function(){ done(); if(o.onClick) o.onClick(); });
     paint();
     return { el: b, place: function(bx){ if(bx) box = bx; paint(); }, pressed: function(on){ if(on === undefined) return b.getAttribute('aria-pressed') === 'true'; b.setAttribute('aria-pressed', String(!!on)); }, done: done };
+  };
+
+
+  /* ------------------------------------------------------------ named places on a picture (explorers) */
+  K.spots = function(layer, o){
+    var items = o.items.slice(), cur = null, asking = null, shown = true;
+    var proj = typeof o.project === 'function', due = false;   // 3D: projected, no pins; due: a grow waits for wait()
+    var box = el('div', 'tk2-spots' + (proj ? ' is-proj' : '')); box.setAttribute('role', 'group'); box.setAttribute('aria-label', o.label || 'Parts');
+    var hit = el('div', 'tk2-spots-hit'); hit.setAttribute('aria-hidden', 'true');
+    var NS = 'http://www.w3.org/2000/svg', lines = document.createElementNS(NS, 'svg');
+    lines.setAttribute('class', 'tk2-spots-lines'); lines.setAttribute('aria-hidden', 'true');
+    var card = el('div', 'tk2-spot-card'); card.setAttribute('aria-hidden', 'true'); card.hidden = true;
+    box.appendChild(hit); box.appendChild(lines);
+    var done = firstHint(box, o.key, o.hint || 'Tap', o.chip === false);
+    items.forEach(function(it, i){
+      if(proj){ it._b = null; it._dots = []; it.at = it.at || [[0, 0]]; return; }
+      var b = el('button', 'tk2-spot', '<span class="tk2-spot-pin"></span>');
+      b.type = 'button'; b.setAttribute('aria-label', it.name); b.setAttribute('aria-pressed', 'false'); b.setAttribute('data-id', it.id);
+      b.tabIndex = i ? -1 : 0;
+      it._b = b; it._dots = (it.at || []).slice(1).map(function(){ var d = el('span', 'tk2-spot-dot'); d.setAttribute('aria-hidden', 'true'); box.appendChild(d); return d; });
+      box.appendChild(b);
+    });
+    box.appendChild(card);
+    layer.el.appendChild(box);
+    setTimeout(function(){ place(); }, 0);
+    var kNow = 0;   // the picture's scale, read once per placement (not once per point)
+    function px(p){ var k = kNow || layer.scale(); return [p[0] * k, p[1] * k]; }
+    function find(id){ for(var i = 0; i < items.length; i++) if(items[i].id === id) return items[i]; return null; }
+    function setPos(e, p){ e.style.left = p[0].toFixed(1) + 'px'; e.style.top = p[1].toFixed(1) + 'px'; }
+    function place(){
+      if(proj){
+        if(!cur) return;
+        var p = o.project(cur);
+        if(!p || !isFinite(p[0]) || !isFinite(p[1])){ card.hidden = true; lines.innerHTML = ''; due = due || !!cur; return; }
+        cur.at = [[p[0], p[1]]]; cur._r = p[2] || 0;
+        // while the picture moves a card already open follows it; a new one waits until it settles
+        if(o.wait && o.wait()){ if(due){ card.hidden = true; lines.innerHTML = ''; return; } kNow = layer.scale(); drawCard(false); kNow = 0; return; }
+        var grow = due; due = false;
+        kNow = layer.scale(); drawCard(grow); kNow = 0;
+        return;
+      }
+      kNow = layer.scale();
+      items.forEach(function(it){ setPos(it._b, px(it.at[0])); it._dots.forEach(function(d, j){ setPos(d, px(it.at[j + 1])); }); });
+      if(cur) drawCard(false);
+      kNow = 0;
+    }
+    /* the card's size for an item, measured once per item and picture width: a name that wraps gets a box as wide as
+       its longest line (no empty space at its right), measured at the layer's corner so it never shrinks to fit */
+    var sizes = {};
+    function size(it){
+      var key = it.id + '|' + layer.el.clientWidth + (it.sub ? '|' + it.sub : '');
+      if(sizes[key]) return sizes[key];
+      card.hidden = false; card.className = 'tk2-spot-card'; card.style.left = '0px'; card.style.top = '0px'; card.style.width = ''; card._for = null;
+      card.innerHTML = '<span class="tk2-spot-t">' + esc(it.name) + '</span>' + (it.sub ? '<span class="tk2-spot-s">' + esc(it.sub) + '</span>' : '');
+      var cs = getComputedStyle(card), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+      var wmax = 0;
+      [].forEach.call(card.children, function(sp){ var rects = sp.getClientRects(); for(var i = 0; i < rects.length; i++) wmax = Math.max(wmax, rects[i].width); });
+      var w = Math.ceil(wmax + pad + 1);
+      card.style.width = w + 'px';
+      sizes[key] = [w, card.offsetHeight, card.innerHTML];
+      return sizes[key];
+    }
+    /* where the card goes: beside the pin on the item's side if that keeps the pin (and as many other pins as it can)
+       clear and stays inside the picture; else the other side, above or below */
+    function drawCard(anim){
+      var held = kNow; kNow = layer.scale();
+      var it = cur, W = layer.el.clientWidth, H = layer.el.clientHeight;
+      var lr = layer.el.getBoundingClientRect(), avoid = (o.avoid ? o.avoid() : []).map(function(a){ return [a.left - lr.left, a.top - lr.top, a.width, a.height]; });
+      var others = []; if(!proj) items.forEach(function(j){ if(j !== it) j.at.forEach(function(q){ others.push(px(q)); }); });
+      else if(o.others) others = o.others(it) || [];
+      var minePts = it.at.map(px);
+      // 3D: the card stands off a disc of the part's drawn size (never on the part it names)
+      var sz = size(it), cw = sz[0], ch = sz[1], P = px(it.at[0]), G = proj ? 22 + Math.min(it._r || 0, 90) * 0.55 : 22, R = proj ? clamp((it._r || 0) * 0.55, 13, 70) : 13;
+      if(proj && !anim && card._for === it.id + (it.sub || '') && !card.hidden){ card.className = 'tk2-spot-card is-in'; }
+      else { card.innerHTML = sz[2]; card._for = it.id + (it.sub || ''); card.hidden = false; card.className = 'tk2-spot-card'; }
+      card.style.width = cw + 'px';
+      var side = it.side === 'left' ? -1 : 1, near = side > 0 ? P[0] + G : P[0] - G - cw, far = side > 0 ? P[0] - G - cw : P[0] + G, cand = [], best = null;
+      // beside the pin on its own side first, then the other side, then above or below; each also slid up or down
+      // (or sideways) by most of its size, so it can clear a neighbouring pin
+      [[near, 0], [far, 1], [near + side * 2 * G, 3], [far - side * 2 * G, 3.5]].forEach(function(h){ [0, -0.8, 0.8, -1.6, 1.6].forEach(function(k, j){ cand.push([h[0], P[1] - ch / 2 + k * ch, h[1] + j * 0.4]); }); });
+      [P[1] - G - ch, P[1] + G, P[1] - 2.5 * G - ch, P[1] + 2.5 * G].forEach(function(y, i){ [0.5, 0.15, 0.85].forEach(function(k, j){ cand.push([P[0] - cw * k, y, 2 + (i > 1 ? 1.5 : 0) + j * 0.4]); }); });
+      function score(c){
+        var x = clamp(c[0], 4, Math.max(4, W - cw - 4)), y = clamp(c[1], 4, Math.max(4, H - ch - 4));
+        var mine = minePts.some(function(Q){ return Q[0] > x - R && Q[0] < x + cw + R && Q[1] > y - R && Q[1] < y + ch + R; });
+        var other = 0;
+        others.forEach(function(Q){ if(Q[0] > x - 12 && Q[0] < x + cw + 12 && Q[1] > y - 12 && Q[1] < y + ch + 12) other++; });
+        var off = avoid.some(function(a){ return x < a[0] + a[2] + 4 && x + cw > a[0] - 4 && y < a[1] + a[3] + 4 && y + ch > a[1] - 4; });
+        var sc = (mine ? 1000 : 0) + (off ? 500 : 0) + other * 60 + c[2] * 3 + (Math.abs(x - c[0]) + Math.abs(y - c[1])) / 10;
+        if(!best || sc < best.s) best = { s: sc, x: x, y: y, clear: !mine && !off && !other };
+      }
+      cand.forEach(score);
+      // last resort on a crowded picture (only when no near place is clear): any clear place within reach, with a
+      // longer leader
+      if(!best.clear) for(var gy = -8; gy <= 8; gy++) for(var gx = -8; gx <= 8; gx++){ if(Math.abs(gx) < 2 && Math.abs(gy) < 2) continue; score([P[0] - cw / 2 + gx * 26, P[1] - ch / 2 + gy * 22, 6 + Math.hypot(gx, gy)]); }
+      card.style.left = best.x.toFixed(1) + 'px'; card.style.top = best.y.toFixed(1) + 'px';
+      card.style.transformOrigin = (P[0] - best.x).toFixed(1) + 'px ' + (P[1] - best.y).toFixed(1) + 'px';
+      // leader lines from the card's nearest edge to each point
+      lines.setAttribute('width', W); lines.setAttribute('height', H); lines.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      var d = '';
+      it.at.forEach(function(q){
+        var Q = px(q), ex = clamp(Q[0], best.x, best.x + cw), ey = clamp(Q[1], best.y, best.y + ch);
+        var dx = Q[0] - ex, dy = Q[1] - ey, L = Math.sqrt(dx * dx + dy * dy);
+        if(L > 9) d += 'M' + ex.toFixed(1) + ',' + ey.toFixed(1) + 'L' + (Q[0] - dx / L * 8).toFixed(1) + ',' + (Q[1] - dy / L * 8).toFixed(1);
+      });
+      if(proj){
+        // a ring where the leader ends; on a frame that only follows the camera the same two nodes move
+        var ring = '<circle class="tk2-spot-ring" cx="' + P[0].toFixed(1) + '" cy="' + P[1].toFixed(1) + '" r="5"/>';
+        var pa = lines.querySelector('.tk2-spot-lead'), ci = lines.querySelector('.tk2-spot-ring');
+        // (a leader still waiting for its draw is started, so a settled card always has its line)
+        if(!anim && ci && (pa || !d)){ ci.setAttribute('cx', P[0].toFixed(1)); ci.setAttribute('cy', P[1].toFixed(1)); if(pa){ pa.setAttribute('d', d); if(!pa.classList.contains('is-in')) pa.classList.add('is-in'); } }
+        else lines.innerHTML = (d ? '<path class="tk2-spot-lead" d="' + d + '" pathLength="1"/>' : '') + ring;
+        if(!anim){ kNow = held; return; }
+      } else
+      lines.innerHTML = d ? '<path class="tk2-spot-lead" d="' + d + '" pathLength="1"/>' : '';
+      if(anim){
+        var rm = reduced();
+        card.classList.add(rm ? 'is-fade' : 'is-grow');
+        if(lines.firstChild) lines.firstChild.classList.add(rm ? 'is-fade' : 'is-draw');
+        var lf = lines.firstChild;
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){ card.classList.add('is-in'); if(lf) lf.classList.add('is-in'); }); });
+      } else { card.classList.add('is-in'); if(lines.firstChild) lines.firstChild.classList.add('is-in'); }
+      kNow = held;
+    }
+    function pick(id, how){
+      var it = id == null ? null : find(id);
+      if(cur && cur._b){ cur._b.setAttribute('aria-pressed', 'false'); cur._b.classList.remove('is-on'); cur._dots.forEach(function(d){ d.classList.remove('is-on'); }); }
+      cur = it;
+      if(!it){ card.hidden = true; card._for = null; lines.innerHTML = ''; due = false; if(o.onPick) o.onPick(null, how || 'set'); return null; }
+      if(proj){
+        // the card grows once the picture shows the part (the tool's place() after each frame, wait() false)
+        card.hidden = true; card._for = null; lines.innerHTML = ''; due = how !== 'set' || !reduced();
+        if(how && how !== 'set'){ done(); }
+        if(o.onPick) o.onPick(it, how || 'set');
+        place();
+        return it;
+      }
+      it._b.setAttribute('aria-pressed', 'true'); it._dots.forEach(function(d){ d.classList.add('is-on'); });
+      // the halo grows again on every pick (restarted, so a second tap on the same pin shows too)
+      var hb = it._b; hb.classList.remove('is-on'); requestAnimationFrame(function(){ if(cur === it) hb.classList.add('is-on'); });
+      items.forEach(function(j){ j._b.tabIndex = j === it ? 0 : -1; });
+      drawCard(how !== 'set' || !reduced());
+      if(how && how !== 'set'){ done(); }
+      if(o.onPick) o.onPick(it, how || 'set');
+      return it;
+    }
+    function nearest(cx, cy){
+      var r = hit.getBoundingClientRect(), x = cx - r.left, y = cy - r.top, best = null, second = 1e9;
+      items.forEach(function(it){ it.at.forEach(function(q){ var Q = px(q), dd = Math.hypot(Q[0] - x, Q[1] - y); if(!best || dd < best.d){ if(best) second = Math.min(second, best.d); best = { it: it, d: dd }; } else second = Math.min(second, dd); }); });
+      return best && best.d <= Math.max(26, Math.min(40, second / 2)) ? best.it : null;
+    }
+    /* a tap over the drawing that is near no pin: the card stays, and the nearest pins pulse once so the student sees
+       where to tap. Only Escape, or a tap on blank picture (o.blank(x, y) in picture units, when the tool gives it)
+       closes the card. */
+    function missed(cx, cy){
+      var r = hit.getBoundingClientRect(), x = cx - r.left, y = cy - r.top, k = kNow || layer.scale();
+      if(o.blank && o.blank(x / k, y / k)){ if(!asking) pick(null, 'tap'); return; }
+      var ds = [];
+      items.forEach(function(it){ var d = 1e9; it.at.forEach(function(q){ var Q = px(q); d = Math.min(d, Math.hypot(Q[0] - x, Q[1] - y)); }); ds.push({ it: it, d: d }); });
+      ds.sort(function(a, b){ return a.d - b.d; });
+      ds.slice(0, 2).forEach(function(e){ var b = e.it._b; b.classList.remove('is-hint'); requestAnimationFrame(function(){ b.classList.add('is-hint'); }); setTimeout(function(){ b.classList.remove('is-hint'); }, 1300); });
+      if(o.onMiss) o.onMiss(ds[0] && ds[0].it);
+    }
+    function tapped(it, how){
+      if(asking){
+        var ok = !!it && it.id === asking.id, want = asking, cb = asking.cb;
+        items.forEach(function(j){ j._b.classList.remove('is-good', 'is-bad'); });
+        if(it) it._b.classList.add(ok ? 'is-good' : 'is-bad');
+        asking = null; pick(want.id, how);
+        if(cb) cb(ok, it);
+        return;
+      }
+      pick(it ? it.id : null, how);
+    }
+    // a tap acts on the pin nearest the finger (what is drawn there), never on a rectangle round a neighbour
+    box.addEventListener('click', function(e){
+      if(e.target.closest('.tk2-spot') && e.detail === 0){ tapped(find(e.target.closest('.tk2-spot').getAttribute('data-id')), 'key'); return; }
+      if(e.target === card || card.contains(e.target)){ return; }
+      // o.under(x, y): a picture whose parts are areas (the brain map) names the part drawn under the finger; a pin
+      // pressed itself still names its own part
+      var it = null;
+      if(o.under && !asking){
+        // a tap on (or within 16 px of) a pin names that pin's part; elsewhere the part drawn under the finger
+        var pin = e.target.closest('.tk2-spot'), hr = hit.getBoundingClientRect(), hk = layer.scale() || 1, px0 = e.clientX - hr.left, py0 = e.clientY - hr.top, nd = 1e9, np = null;
+        items.forEach(function(j){ j.at.forEach(function(q){ var Q = px(q), dd = Math.hypot(Q[0] - px0, Q[1] - py0); if(dd < nd){ nd = dd; np = j; } }); });
+        if(pin) it = find(pin.getAttribute('data-id'));
+        else if(np && nd <= 16) it = np;
+        else { var u = o.under(px0 / hk, py0 / hk); if(u) it = find(u); }
+      }
+      if(!it) it = nearest(e.clientX, e.clientY);
+      if(!it && !(e.target === hit || e.target.closest('.tk2-spot'))) return;
+      if(!it){ missed(e.clientX, e.clientY); return; }
+      tapped(it, 'tap');
+    });
+    box.addEventListener('keydown', function(e){
+      var b = e.target.closest && e.target.closest('.tk2-spot'); if(!b) return;
+      if(e.key === 'Escape' && asking){ e.preventDefault(); return; }
+      var i = items.indexOf(find(b.getAttribute('data-id'))), j = null;
+      if(e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % items.length;
+      else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + items.length) % items.length;
+      else if(e.key === 'Home') j = 0; else if(e.key === 'End') j = items.length - 1;
+      else if(e.key === 'Escape' && cur){ e.preventDefault(); pick(null, 'key'); return; }
+      if(j == null) return;
+      e.preventDefault(); items.forEach(function(x, k){ x._b.tabIndex = k === j ? 0 : -1; }); items[j]._b.focus();
+      tapped(items[j], 'key');
+    });
+    /* search by name, forgiving */
+    function norm(t){ return String(t || '').toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/s\b/g, ''); }
+    function slips(a, b){
+      if(Math.abs(a.length - b.length) > 1) return 2;
+      var m = [], i, j; for(i = 0; i <= a.length; i++){ m[i] = [i]; } for(j = 0; j <= b.length; j++) m[0][j] = j;
+      for(i = 1; i <= a.length; i++) for(j = 1; j <= b.length; j++) m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      return m[a.length][b.length];
+    }
+    function match(text){
+      var q = norm(text); if(q.length < 2) return null;
+      var best = null;
+      items.forEach(function(it){
+        [it.name].concat(it.accept || []).forEach(function(n){
+          var k = norm(n), full = norm(String(n).replace(/[()]/g, ' ')), s = null;
+          if(k === q || full === q) s = 0;
+          else if(q.length >= 3 && (k.indexOf(q) === 0 || full.indexOf(q) === 0)) s = 1;
+          else if(q.length >= 3 && (' ' + full).indexOf(' ' + q) > -1) s = 2;
+          else if(q.length > 5 && slips(q, k) <= 1) s = 3;
+          if(s != null && (!best || s < best.s)) best = { s: s, it: it };
+        });
+      });
+      return best ? best.it : null;
+    }
+    return {
+      el: box, items: items,
+      pick: function(id, how){ return pick(id, how || 'set'); },
+      picked: function(){ return cur; },
+      // while a "find it" question waits, a search never answers it (nor gives the answer away): it finds nothing
+      find: function(text){ if(asking) return null; var it = match(text); if(it) tapped(it, 'find'); return it; },
+      match: match,
+      asking: function(){ return !!asking; },
+      ask: function(id, cb){ if(proj) return; items.forEach(function(j){ j._b.classList.remove('is-good', 'is-bad'); }); asking = id == null ? null : { id: id, cb: cb }; if(asking) pick(null, 'set'); },
+      place: place,
+      hide: function(on){ shown = !on; box.hidden = !!on; }
+    };
   };
 
   /* ------------------------------------------------------------ predict */
@@ -753,6 +1159,34 @@
     });
     if(window.MutationObserver){ var mo = new MutationObserver(sync); mo.observe(s.root, { attributes: true, attributeFilter: ['class', 'data-mode'] }); mo.observe(sheet, { attributes: true, attributeFilter: ['hidden'] }); }
   }
+
+  /* ------------------------------------------------------------ the purpose line and the cause line */
+  K.head = function(o){
+    var box = el('div', 'tk2-head'), p = el('p', 'tk2-purpose'), how = null;
+    p.textContent = o.purpose || ''; box.appendChild(p);
+    if(o.how){
+      how = el('button', 'tk2-how'); how.type = 'button'; how.textContent = o.how.label || 'Show me how';
+      how.addEventListener('click', function(){ if(o.how.onClick) o.how.onClick(); });
+      box.appendChild(how);
+    }
+    return { el: box, how: how, purpose: function(t){ p.textContent = t; } };
+  };
+  K.cause = function(o){
+    o = o || {};
+    var p = el('p', 'tk2-cause'), parts = [], pre = '';
+    if(o.label) p.setAttribute('aria-label', o.label);
+    function text(){ return (pre ? pre + ' ' : '') + parts.map(function(x, i){ return (i ? (x.join === '+' ? ' and ' : x.join === '-' ? ' minus ' : ', then ') : '') + (x.say || x.t); }).join('') + (parts.length ? '.' : ''); }
+    function set(list, lead){
+      parts = list || []; pre = lead || '';
+      p.classList.remove('is-take');
+      var h = (pre ? '<span class="tk2-cz-pre">' + esc(pre) + '</span>' : '') + parts.map(function(x, i){
+        return (i ? '<span class="tk2-cz-a" aria-hidden="true">' + (x.join === '+' ? '+' : x.join === '-' ? '\u2212' : '\u2192') + '</span>' : '') + '<span class="tk2-cz is-' + esc(x.role || 'ink') + '">' + esc(x.t) + '</span>';
+      }).join('');
+      if(p.innerHTML !== h) p.innerHTML = h;
+    }
+    function take(t){ if(t == null) return set(parts, pre); p.classList.add('is-take'); p.textContent = t; }
+    return { el: p, set: set, take: take, text: text };
+  };
 
   window.LevlKit2 = K;
 })();

@@ -511,3 +511,77 @@ Example 14.9) uses K<sub>c</sub> = 54.3. It agrees with the other common figures
 nearby temperatures: K ≈ 54 to 55 at 698 to 700 K, and about 50 at 448 °C (K falls as T rises,
 since the forward reaction is exothermic). Only the constant and its temperature are used; the
 drill's amounts are generated, not taken from the example. The problem text names 430 °C.
+
+## units-read-beaker: reading a beaker to one estimated digit (closed, 2026-11-18)
+
+The Units and significant figures tool (Explore, tab 2; `docs/tools-v2-units-sig-figs-brief.md`) first poured the
+same water from a 50 mL graduated cylinder (marks every 1 mL) into a 50 mL beaker (marks every 10 mL) and read the
+beaker to the ones place. Many lab manuals say beaker marks are only approximate (about ±5%) and should not be used
+to measure at all.
+
+**Resolution (review round 1, decided for the owner, logged in `docs/tools-v2-owner-log.md`):** no beaker is read.
+The coarse vessel is now a second 50 mL graduated cylinder with marks only every 10 mL, as the UW–Madison reading
+pages compare cylinders with different marks. The same water reads 33.7 mL in the fine cylinder and 34 mL in the
+coarse one, so the point (finer marks, more real digits) stands without asking whether a beaker may be read. "?"
+adds one line: to measure a volume use a graduated cylinder (or a pipet or buret); a beaker's marks are only
+approximate. A real 50 mL cylinder is marked every 1 mL; the coarse one is a teaching picture of coarser marks.
+
+Still open, on purpose: a reading's uncertainty. Texts differ (half the smallest division, or one tenth of it, or
+"± 1 in the estimated digit"), and the AP® Chemistry exam does not ask for one. Decide whether "?" should give one
+convention.
+
+## ice-explore-n2o4: the N₂O₄ constant and the drawn steps in the ICE tables Explore (open, 2026-11-23)
+
+The ICE tables tool's Explore (tools v2, `docs/tools-v2-chem-ice-tables-brief.md`) draws two real reactions. H₂ + I₂ ⇌
+2HI uses the drill's K<sub>c</sub> = 54.3 at 430 °C (ice-hi-k above). N₂O₄ ⇌ 2NO₂ uses K<sub>p</sub> = 0.146 at
+298.15 K from NBS ΔG°f (NO₂ 51.31, N₂O₄ 97.89 kJ/mol), the value the Equilibrium and kinetics tool already uses, so
+the course's flasks agree. Two points for a person:
+1. Many textbooks quote K<sub>c</sub> = 4.63 × 10⁻³ at 25 °C for this reaction, while the same NBS data give
+   K<sub>c</sub> = K<sub>p</sub>/(RT) ≈ 6.0 × 10⁻³ (and other tables give K<sub>p</sub> 0.11 to 0.15). The tool shows
+   K<sub>p</sub> with pressures in atm, which avoids stating a K<sub>c</sub>; confirm 0.146 (or pick one table for the
+   course and change both tools).
+2. The flask holds whole molecules (0.025 M or 0.025 atm each), so x moves in steps and the equilibrium step gives
+   Q = 53.8 (HI, K 54.3) and Q = 0.145 (N₂O₄ from 15 molecules at 0.375 atm, K 0.146), within 1%; the exact x (0.2753 M, 0.1002 atm) rounds to the
+   drawn step at three significant figures, and "?" says so. The validator checks both. Confirm this is an
+   acceptable teaching simplification (the alternative is a continuous x with fractional molecules, which the
+   drawn counts could not match).
+
+## buffer-explore: the Buffers tool's meter, drop and range (open, 2026-11-24)
+
+The Buffers tool's Explore (tools v2, `docs/tools-v2-chem-buffers-brief.md`) drops 1.0 mL of 1.0 M HCl or NaOH into a
+100 mL buffer (5 or 10 mmol each of CH₃COOH and CH₃COO⁻, or of NH₄⁺ and NH₃) and into 100 mL of water, one particle per
+mmol. Points for a person:
+1. **What the meter reads.** While both forms are there in a ratio from 1 : 10 to 10 : 1 the meter shows the
+   Henderson-Hasselbalch pH; elsewhere (a form almost or fully gone, past capacity, water) the exact pH from the charge
+   balance with water and the volume after the drops. Inside the range the two differ by under 0.01 (the validator
+   checks every drop), but at equal amounts, at 5 mmol of each (0.050 M), the exact pH is pK<sub>a</sub> + 0.0003 for
+   acetic acid (4.74504), which rounds to 4.75 against pK<sub>a</sub> 4.74, and 9.25496 for ammonia, which rounds to
+   9.25 against 9.26 (at 10 mmol of each both round to pK<sub>a</sub>). The tool therefore shows the exam's
+   method there, so "pH = pK<sub>a</sub>" reads true; "?" states the rule. Confirm, or prefer the exact pH everywhere
+   with three decimals.
+2. **The drop.** "One squeeze" is 1.0 mL, larger than a real drop (about 0.05 mL); it keeps one particle = 1 mmol and
+   still counts the added volume. Confirm the wording ("squeeze", "drop") is acceptable.
+3. **The buffer range.** The green band on the buffer meter is pK<sub>a</sub> ± 1 (ratio 1 : 10 to 10 : 1), the usual
+   textbook convention; the CED itself only says a buffer works best when the ratio is near 1. Confirm the band.
+4. **Values.** K<sub>a</sub>(CH₃COOH) = 1.8 × 10⁻⁵ and K<sub>b</sub>(NH₃) = 1.8 × 10⁻⁵ (the drill's, unit8-values);
+   K<sub>w</sub> = 1.0 × 10⁻¹⁴ at 25 °C. That both are 1.8 × 10⁻⁵ is true, not a typo.
+
+## qk-explore: the constants and the whole particles in the Q vs K Explore (open, 2026-11-24)
+
+The Q vs K tool's Explore (tools v2, `docs/tools-v2-chem-q-vs-k-brief.md`) draws two reactions in a cylinder with a
+piston. Points for a person:
+1. CaCO₃(s) ⇌ CaO(s) + CO₂(g) uses K<sub>p</sub> = P(CO₂) = 0.22 atm at 800 °C: the classic dissociation table gives
+   168 mm Hg (0.221 atm) and Baker 1962 (J. Chem. Soc. 464; log P(atm) = 7.079 − 8308/T) gives 0.218 atm. Textbook
+   problems quote other values (1.16, 1.2 atm at 800 °C appear in made-up problems); the 298 K NBS ΔH° and ΔS°
+   extrapolated give about 0.5 atm, which ignores the heat capacities. Confirm 0.22.
+2. A + B ⇌ AB with K<sub>c</sub> = 2.5 is made up, as the exam's particle diagrams are. Confirm a generic reaction is
+   right here (a real one would be, for example, PCl₃ + Cl₂ ⇌ PCl₅, with large molecules that crowd a phone).
+3. The cylinder holds whole particles, so the reaction runs one event at a time and stops at the counts nearest K
+   (within 20% of K at every volume from the start, checked). Measured in review round 1 by a seeded random walk of
+   single changes: A + B about 16% of changes run no whole event (single piston steps 31%; 13% stop with Q more than
+   20% from K), CaCO₃ about 16%, almost all because a solid ran out. The cause line then says why ("1 more AB
+   overshoots", "no CaCO₃ left"). A real mixture would shift by a fraction of a particle. Confirm this is an acceptable
+   teaching simplification; each press adds three particles of a gas so most changes run at least one event.
+4. CaCO₃ and CaO are drawn as lumps that turn into each other one formula unit per CO₂; the lumps stand for amounts of
+   solid, not single formula units of a crystal. "?" says pure solids are left out of Q because their concentration is
+   fixed.

@@ -89,6 +89,7 @@ function extract(path, from, to){
 const CORE = [
   'ochem/assets/molecules.js',
   'ochem/assets/chem-core.js',
+  'ochem/assets/push-board.js',
   'ochem/assets/resonance-engine.js',
   'ochem/assets/mol3d.js',
   'ochem/assets/mol3d-library.js',
@@ -337,6 +338,145 @@ test('the comparator answers from the measured pKa, never from the rules', () =>
 
 /* ====================================================================== */
 /* The quizzes                                                             */
+/* Tools v2 (docs/tools-v2-conformations-brief.md): the picture, its labels and the line under it all read one
+   model, so the model is what is checked. */
+function confModel(){
+  return browser({ OchemToolQuiz: { mount(){ return {}; }, shuffle: a => a, esc: x => String(x) }, OchemTools: null })
+    .load(...CORE, 'ochem/assets/tools/conformations.js').OchemConformationModel;
+}
+const chainText = c => c.map(x => x.t).join(' | ');
+
+test('conformations v2: every landmark is named from the groups and the declared energies', () => {
+  const M = confModel();
+  // butane: syn > eclipsed > gauche > anti, with the strain named for each
+  const b = d => M.bond('butane', d);
+  assert.equal(b(180).conf.key, 'anti');   assert.match(chainText(b(180).chain), /Staggered \| CH₃ groups far apart \| 0\.0 kcal\/mol, lowest/);
+  assert.equal(b(60).conf.key, 'gauche');  assert.match(chainText(b(60).chain), /Staggered \| CH₃ groups close: steric strain \| 0\.9 kcal\/mol$/);
+  assert.equal(b(300).conf.key, 'gauche');
+  assert.equal(b(120).conf.key, 'eclipsed'); assert.match(chainText(b(120).chain), /^Eclipsed: torsional strain \| 3\.6 kcal\/mol$/);
+  assert.equal(b(0).conf.key, 'syn');      assert.match(chainText(b(0).chain), /^Eclipsed: torsional strain \| CH₃ on CH₃: steric \| 4\.6 kcal\/mol, highest$/);
+  assert.equal(b(360).conf.key, 'syn');
+  assert.ok(b(0).up > b(120).up && b(120).up > b(60).up && b(60).up > b(180).up, 'butane: syn > eclipsed > gauche > anti');
+  // a name holds within 10 degrees of its landmark and nowhere else
+  assert.equal(b(68).conf.key, 'gauche'); assert.equal(b(71).conf.key, 'between'); assert.match(chainText(b(90).chain), /^Part way \| /);
+  // ethane and propane have no pair of big groups: staggered and eclipsed only, no steric words anywhere
+  for(const id of ['ethane', 'propane']) for(let d = 0; d < 360; d += 60){
+    const r = M.bond(id, d);
+    assert.equal(r.conf.key, d % 120 === 0 ? 'eclipsed' : 'staggered', `${id} at ${d}`);
+    assert.ok(!/steric|repel/.test(chainText(r.chain)), `${id} at ${d}: ${chainText(r.chain)}`);
+  }
+  // where gauche wins, nothing calls gauche strained or anti the lowest
+  for(const id of ['difluoroethane', 'ethylene-glycol']){
+    const g = M.bond(id, 60), a = M.bond(id, 180);
+    assert.match(chainText(g.chain), id === 'difluoroethane' ? /gauche effect \| 0\.0 kcal\/mol, lowest/ : /hydrogen bond \| 0\.0 kcal\/mol, lowest/);
+    assert.ok(!/steric|repel/.test(chainText(g.chain)) && !/lowest/.test(chainText(a.chain)), id);
+    assert.ok(g.steric.every(w => w === 0), `${id}: no crowding drawn at gauche`);
+    assert.ok(!/lowest energy shape and where/.test(a.describe.detail) && /not the lowest/.test(a.describe.detail), `${id}: anti is not called the minimum`);
+  }
+  // halogens crowd by repelling, not "steric strain"; every chain ends on an energy that matches the curve
+  assert.match(chainText(M.bond('dichloroethane', 60).chain), /Cl groups close: they repel/);
+  for(const t of M.torsionals) for(let d = 0; d < 360; d += 60){
+    const r = M.bond(t.id, d), last = r.chain[r.chain.length - 1].t;
+    assert.ok(last.startsWith(t.energies[d / 60].toFixed(1) + ' kcal/mol'), `${t.id} at ${d}: ${last}`);
+    assert.equal(/highest/.test(last), t.energies[d / 60] === Math.max(...t.energies), `${t.id} at ${d}: highest`);
+    assert.equal(/lowest/.test(last), t.energies[d / 60] === 0, `${t.id} at ${d}: lowest`);
+    assert.ok(!/undefined|NaN/.test(chainText(r.chain) + r.describe.name + r.describe.detail));
+  }
+  // 2-methylbutane has two CH3 on one carbon: its wells are counted, not called anti
+  assert.equal(M.bond('methylbutane', 180).conf.key, 'staggered');
+  // ... and the line counts the close pairs, so a red strain pill never leads to "0.0, lowest"
+  assert.equal(chainText(M.bond('methylbutane', 180).chain), 'Staggered | 1 CH₃ pair close | 0.0 kcal/mol, lowest');
+  assert.equal(chainText(M.bond('methylbutane', 300).chain), 'Staggered | 1 CH₃ pair close | 0.0 kcal/mol, lowest');
+  assert.equal(chainText(M.bond('methylbutane', 60).chain), 'Staggered | 2 CH₃ pairs close: steric strain | 0.9 kcal/mol');
+  assert.equal(M.bond('methylbutane', 180).chain[1].role, 'ink');
+  // "highest" and "lowest" only where the number shown is the extreme
+  assert.ok(!/lowest/.test(chainText(M.bond('butane', 186).chain)) && /lowest/.test(chainText(M.bond('butane', 181).chain)));
+  assert.ok(!/highest/.test(chainText(M.bond('butane', 351).chain)) && /highest/.test(chainText(M.bond('butane', 359).chain)));
+  assert.match(M.bond('methylbutane', 60).describe.detail, /2 pairs of big groups 60° apart/);
+});
+
+test('conformations v2: the ring flip keeps every bond length, swaps every position and keeps every face', () => {
+  const M = confModel(), d = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+  const ringOf = (...e) => { const r = [null, null, null, null, null, null]; e.forEach(([i, k, f]) => { r[i] = [k, f]; }); return r; };
+  const r1 = ringOf([0, 'Me', 'up']);
+  for(let p = 0; p <= 1.0001; p += 0.05){
+    const g = M.chair(r1, p).geo;
+    for(let i = 0; i < 6; i++) assert.ok(Math.abs(d(g.C[i], g.C[(i + 1) % 6]) - 1.53) < 0.012, `C-C at p=${p.toFixed(2)}: ${d(g.C[i], g.C[(i + 1) % 6])}`);
+    assert.equal(g.atoms.length, 12);
+    // never flat: some carbon is always well off the mean plane
+    assert.ok(Math.max(...g.C.map(c => Math.abs(c.z))) > 0.2, `flat ring at p=${p.toFixed(2)}`);
+  }
+  const A = M.chair(r1, 0).geo, B = M.chair(r1, 1).geo;
+  for(let i = 0; i < 12; i++){
+    assert.equal(A.atoms[i].carbon, B.atoms[i].carbon); assert.equal(A.atoms[i].face, B.atoms[i].face);
+    assert.notEqual(A.atoms[i].isAxial, B.atoms[i].isAxial, 'a flip swaps axial and equatorial at every position');
+  }
+  for(const g of [A, B]) for(let c = 0; c < 6; c++){
+    const two = g.atoms.filter(a => a.carbon === c);
+    assert.equal(two.filter(a => a.isAxial).length, 1, 'one axial and one equatorial on each carbon');
+    const ax = two.find(a => a.isAxial), eq = two.find(a => !a.isAxial);
+    assert.ok(ax.axness > 0.93 && eq.axness < 0.45, `axial is along the ring axis, equatorial is not (${ax.axness}, ${eq.axness})`);
+    // axial positions alternate up and down around the ring
+    assert.equal(ax.face, g.atoms.find(a => a.carbon === (c + 2) % 6 && a.isAxial).face);
+    assert.notEqual(ax.face, g.atoms.find(a => a.carbon === (c + 1) % 6 && a.isAxial).face);
+  }
+  // the classic results fall out of the geometry
+  const best = ring => { const pr = M.chair(ring, 0).pair; return Math.min(pr.a.total, pr.b.total); };
+  const worst = ring => { const pr = M.chair(ring, 0).pair; return Math.max(pr.a.total, pr.b.total); };
+  // 1,2-dimethyl rings pay the gauche CH3/CH3 cost tab 1 teaches (OpenStax 4.8: trans ee 3.8 kJ/mol, each cis chair 11.4)
+  assert.equal(best(ringOf([0, 'Me', 'up'], [1, 'Me', 'down'])), 0.9, 'trans-1,2: diequatorial, one gauche pair');
+  assert.equal(worst(ringOf([0, 'Me', 'up'], [1, 'Me', 'down'])), 3.4, 'trans-1,2 diaxial: two A-values, the methyls anti');
+  { const t12 = M.chair(ringOf([0, 'Me', 'up'], [1, 'Me', 'down']), 0), ee = t12.pair.a.total < t12.pair.b.total ? 0 : 1;
+    assert.equal(chainText(M.chair(ringOf([0, 'Me', 'up'], [1, 'Me', 'down']), ee).chain), 'Both equatorial | gauche: 0.9 kcal/mol | 98.55% of molecules');
+    assert.equal(best(ringOf([0, 'Me', 'up'], [1, 'Et', 'down'])), 0.9, 'any two neighboring groups pay the flat gauche estimate');
+    assert.equal(best(ringOf([0, 'Ph', 'up'], [1, 'Br', 'down'])), 0.9, 'a carbon group beside anything pays it');
+    assert.equal(best(ringOf([0, 'Me', 'up'], [1, 'OH', 'down'])), 0.9, 'CH3/OH: one carbon group is enough');
+    // two polar neighbors are not costed and not drawn as strained (tab 1 teaches F/F and OH/OH prefer gauche)
+    for(const [g, ax] of [['F', 0.5], ['OH', 1.74], ['Cl', 0.86]]){
+      const r = ringOf([0, g, 'up'], [1, g, 'down']), pr = M.chair(r, 0).pair, ee = pr.a.axial.length ? pr.b : pr.a, aa = pr.a.axial.length ? pr.a : pr.b;
+      assert.equal(ee.total, 0, `${g}/${g} diequatorial: no cost`); assert.equal(ee.gauche.length, 0, `${g}/${g}: no glow pair`); assert.equal(ee.polar.length, 1);
+      assert.ok(Math.abs(aa.total - ax) < 1e-9, `${g}/${g} diaxial: the two A-values only (${aa.total})`);
+      assert.ok(ee.terms.some(t => /two polar neighbors, not estimated here/.test(t.text) && t.kcal === 0));
+      const end = pr.a.axial.length ? 1 : 0;
+      assert.match(chainText(M.chair(r, end).chain), /^Both equatorial \| no strain \| /);
+    } }
+  /* The drill (Find the stable chair) draws one or two groups from eight, cis or trans, 1,2 / 1,3 / 1,4, never two
+     halogens on neighboring carbons, and skips ties. For every such ring the better chair is the one it was
+     before the gauche term existed (the term is the same in both chairs of a cis ring, and never outweighs two
+     A-values in a trans one), so no answer changed. */
+  { const G8 = ['Me', 'Et', 'iPr', 'tBu', 'Ph', 'OH', 'Cl', 'Br'], hal = k => /^(Cl|Br|F)$/.test(k); let n = 0;
+    const plain = e => e.total - 0.9 * e.gauche.length;
+    for(const g1 of G8) for(const f1 of ['up', 'down']) for(const pos of [1, 2, 3]) for(const g2 of G8) for(const f2 of ['up', 'down']){
+      if(pos === 1 && hal(g1) && hal(g2)) continue;
+      const pr = M.chair(ringOf([0, g1, f1], [pos, g2, f2]), 0).pair;
+      if(Math.abs(pr.a.total - pr.b.total) < 0.2) continue;
+      n++;
+      assert.ok(Math.abs(plain(pr.a) - plain(pr.b)) >= 0.2 - 1e-9 && (pr.a.total < pr.b.total) === (plain(pr.a) < plain(pr.b)), `${g1} ${f1} C1, ${g2} ${f2} C${pos + 1}: the winner moved`);
+    }
+    assert.ok(n > 500, `only ${n} drill rings checked`); }
+  assert.equal(best(ringOf([0, 'Me', 'up'], [2, 'Me', 'up'])), 0, 'cis-1,3: diequatorial');
+  assert.equal(best(ringOf([0, 'Me', 'up'], [3, 'Me', 'down'])), 0, 'trans-1,4: diequatorial');
+  assert.equal(best(ringOf([0, 'Me', 'up'], [1, 'Me', 'up'])), 2.6, 'cis-1,2: one axial and one gauche pair in either chair');
+  assert.equal(worst(ringOf([0, 'Me', 'up'], [1, 'Me', 'up'])), 2.6);
+  assert.equal(best(ringOf([0, 'Me', 'up'], [2, 'Me', 'down'])), 1.7, 'trans-1,3: one axial in either chair');
+  assert.equal(worst(ringOf([0, 'Me', 'up'], [2, 'Me', 'up'])), 1.7 * 2 + 1.6, 'cis-1,3 diaxial pays the extra 1,3 term');
+  // methylcyclohexane: 1.70 kcal/mol is about 95 : 5 at room temperature; the words follow
+  const m0 = M.chair(r1, 0), m1 = M.chair(r1, 1);
+  assert.equal(m0.state, 'CH₃ axial'); assert.equal(m1.state, 'CH₃ equatorial');
+  assert.match(chainText(m0.chain), /^CH₃ axial \| strain 1\.7 kcal\/mol \| 5\.4% of molecules$/);
+  assert.match(chainText(m1.chain), /^CH₃ equatorial \| no strain \| 94\.6% of molecules$/);
+  assert.equal(chainText(M.chair(r1, 0.25).chain), 'Half chair | high energy'); assert.equal(chainText(M.chair(r1, 0.5).chain), 'Boat | high energy');
+  // "high energy" only from half chair to half chair: near either end the ring is still a chair and says so
+  for(let i = 0; i <= 100; i++){
+    const p = i / 100, t = chainText(M.chair(r1, p).chain), high = /high energy/.test(t);
+    assert.equal(high, i >= 13 && i <= 87, `p=${p.toFixed(2)}: ${t}`);
+    if(!high) assert.match(t, p < 0.5 ? /^CH₃ axial/ : /^CH₃ equatorial/);
+  }
+  // the methyl's bond is already (or still) mostly axial wherever the words say axial, so the glow has something to follow
+  for(const p of [0, 0.05, 0.1, 0.12]){ const a = M.chair(r1, p).geo.atoms.find(x => x.subKey === 'Me'); assert.ok(a.isAxial && a.axness > 0.8, `p=${p}: axness ${a.axness}`); }
+  assert.match(chainText(M.chair(ringOf(), 0).chain), /both chairs the same/);
+});
+
 /* ====================================================================== */
 
 /* Every tool's quiz generator, driven the way the shell drives it. The rule
@@ -1070,4 +1210,277 @@ test('the spectrum predictor reads splitting, anhydrides, para rings and condens
   assert.equal(star('CF₃'), '[[0,1],[0,1],[0,1]]', 'CF3 read as a chain');
   assert.equal(star('CCl₃'), '[[0,1],[0,1],[0,1]]', 'CCl3 read as a chain');
   assert.equal(star('SO₃H'), '[[0,2],[0,2],[0,1]]', 'SO3H read as a chain');
+});
+
+/* ====================================================================== */
+/* Resonance v2 (docs/tools-v2-resonance-brief.md)                         */
+/* ====================================================================== */
+
+function resModel(){
+  return browser({ OchemToolQuiz: { mount(){ return {}; }, shuffle: a => a, esc: x => String(x) }, OchemTools: null })
+    .load(...CORE, 'ochem/assets/tools/resonance.js');
+}
+
+test('resonance v2: majors, minors and equal forms, with the reason a minor form ranks lower', () => {
+  const s = resModel(), M = s.OchemResonanceModel, C = s.OchemChem, R = s.OchemResonance, Mol = s.OchemMolecules;
+  const rank = id => M.rankForms(R.contributors(C.fromMolecule(Mol.get(id))));
+  const tags = id => rank(id).map(f => f.tag).join(',');
+  for(const id of ['acetate-ion', 'formate', 'allyl-cation', 'allyl-anion', 'nitromethane', 'benzene', 'ozone']) assert.equal(tags(id), 'equal,equal', id);
+  assert.equal(tags('carbonate'), 'equal,equal,equal');
+  assert.equal(tags('nitrate'), 'equal,equal,equal');
+  assert.equal(tags('enolate'), 'major,minor');
+  assert.equal(rank('enolate')[1].rule, 'electronegativity');
+  assert.equal(tags('acetamide'), 'major,minor');
+  assert.equal(rank('acetamide')[1].rule, 'charge-count');
+  assert.equal(tags('phenoxide'), 'major,major,minor,minor,minor');
+  // the benzyl cation: the engine ties all five; the two that keep the benzene ring whole are the major ones
+  const bz = rank('benzyl-cation');
+  assert.equal(bz.map(f => f.tag).join(','), 'major,major,minor,minor,minor');
+  assert.ok(bz.slice(0, 2).every(f => M.kekule(f.st)) && bz.slice(2).every(f => !M.kekule(f.st) && f.rule === 'ring'));
+  // the + sits on CH₂ in both major forms
+  for(const f of bz.slice(0, 2)) assert.equal(C.formalCharge(f.st, 'ch2'), 1);
+});
+
+test('resonance v2: the real molecule shares charge exactly only where every form is equal', () => {
+  const s = resModel(), M = s.OchemResonanceModel, C = s.OchemChem, R = s.OchemResonance, Mol = s.OchemMolecules;
+  const hyb = id => M.hybridOf(M.rankForms(R.contributors(C.fromMolecule(Mol.get(id)))));
+  const means = h => Object.fromEntries(Object.entries(h.atoms).map(([k, a]) => [k, a.fixed != null ? 'fixed ' + a.fixed : a.mean == null ? (a.big ? 'big' : 'small') : M.fraction(a.mean)]));
+  assert.deepEqual(means(hyb('acetate-ion')), { o1: '−½', o2: '−½' });
+  assert.deepEqual(means(hyb('carbonate')), { o1: '−⅔', o2: '−⅔', o3: '−⅔' });
+  assert.deepEqual(means(hyb('nitrate')), { n: 'fixed 1', o1: '−⅔', o2: '−⅔', o3: '−⅔' });
+  assert.equal(means(hyb('ozone')).o2, 'fixed 1');
+  assert.deepEqual(means(hyb('allyl-cation')), { c1: '+½', c3: '+½' });
+  // unequal forms: no fraction, only which atoms carry it in a major form (big) or only in a minor one (small)
+  const en = means(hyb('enolate'));
+  assert.ok(Object.values(en).includes('big') && Object.values(en).includes('small'));
+  const am = means(hyb('acetamide'));
+  assert.ok(Object.values(am).every(v => v === 'small'), JSON.stringify(am));
+  // partial bonds: acetate's two C–O bonds, every benzene ring bond
+  assert.equal(Object.values(hyb('acetate-ion').bonds).filter(b => b.hi > b.lo).length, 2);
+  assert.equal(Object.values(hyb('benzene').bonds).filter(b => b.hi > b.lo).length, 6);
+});
+
+test('resonance v2: every form of every species is reachable by pushes, and a first push that overfills an atom is held', () => {
+  const s = resModel(), M = s.OchemResonanceModel, C = s.OchemChem, R = s.OchemResonance, Mol = s.OchemMolecules;
+  for(const sp of M.SPECIES){
+    const start = C.fromMolecule(Mol.get(sp.id)), forms = R.contributors(start);
+    for(const f of forms){
+      if(R.key(f) === R.key(start)) continue;
+      const path = M.pathTo(start, f, forms);
+      assert.ok(path && path.length, `${sp.id}: no path to a form`);
+      let cur = start;
+      for(const step of path){ const v = R.validate(cur, step.arrows); assert.ok(v.valid, `${sp.id}: a step is not valid`); cur = v.structure; }
+      assert.equal(R.key(cur), R.key(f), `${sp.id}: the path ends elsewhere`);
+    }
+  }
+  // acetate: the O⁻ lone pair into C–O alone gives carbon ten electrons; that push can still be finished
+  const ac = C.fromMolecule(Mol.get('acetate-ion')), first = [{ from: 'o2', to: 'bond:c-o2' }];
+  const v = R.validate(ac, first);
+  assert.equal(v.code, 'octet');
+  assert.ok(M.completable(ac, first));
+  // a lone pair onto a hydrogen makes a new σ bond: never completable
+  const bad = [{ from: 'o1', to: 'h1' }];
+  assert.notEqual(R.validate(ac, bad).code, 'octet');
+});
+
+test('resonance v2: Which is more stabilized keeps the old verdicts', () => {
+  const s = resModel(), M = s.OchemResonanceModel, C = s.OchemChem, Mol = s.OchemMolecules;
+  const j = (a, b) => M.judge(M.stabilization(C.fromMolecule(Mol.get(a))), M.stabilization(C.fromMolecule(Mol.get(b))));
+  assert.equal(j('acetate-ion', 'phenoxide').winner, 'a');
+  assert.equal(j('acetate-ion', 'phenoxide').rule, 'What the charge lands on');
+  assert.equal(j('enolate', 'allyl-anion').winner, 'a');
+  assert.equal(j('allyl-cation', 'acetate-ion').winner, 'tie');
+  assert.equal(j('benzyl-cation', 'allyl-cation').winner, 'a');
+});
+
+/* ====================================================================== */
+/* Arrow Pusher v2 (docs/tools-v2-arrow-pusher-brief.md)                   */
+/* ====================================================================== */
+
+function apModel(){
+  return browser({ OchemToolQuiz: { mount(){ return {}; }, shuffle: a => a, esc: x => String(x) }, OchemTools: null })
+    .load(...CORE, 'ochem/assets/tools/arrow-pusher.js');
+}
+
+test('arrow pusher v2: the bank keeps every id (challenges, molecules, mechanisms)', () => {
+  const s = apModel(), A = s.OchemArrowChallenge, M = s.OchemArrowModel, Mol = s.OchemMolecules;
+  assert.equal(JSON.stringify(A.CHALLENGES.map(c => c.id)), JSON.stringify(['sn2', 'acid-base', 'sn1', 'protonate', 'aldol', 'acyl', 'claisen']));
+  const ids = M.GROUPS.reduce((a, g) => a.concat(g.picks.map(p => p.id)), []);
+  assert.equal(ids.length, 18);
+  for(const id of ids.concat(M.MECHS.map(m => m.id))) assert.ok(Mol.get(id), `${id} is not a molecule`);
+  // the links other pages use (the course home, the Reaction Predictor) still land
+  for(const id of ['sn2-bromoethane', 'sn1-secondary', 'e2-butane']) assert.ok(ids.includes(id), `${id} is not reachable by ?start=`);
+});
+
+test('arrow pusher v2: every Explore mechanism is real steps, and a concerted step is held after its first arrow', () => {
+  const s = apModel(), M = s.OchemArrowModel, C = s.OchemChem;
+  for(const m of M.MECHS){
+    const path = M.pathOf(m);
+    assert.equal(path.length, m.steps.length + 1, m.id);
+    assert.equal(m.names.length, path.length, `${m.id}: a name per state`);
+    for(let i = 0; i < m.steps.length; i++){
+      const arrows = M.arrowsOf(m.steps[i]), r = M.applyArrows(path[i].st, arrows);
+      assert.equal(r.issues.filter(x => x.level === 'error').length, 0, `${m.id} step ${i + 1}: the textbook arrows are rejected`);
+      assert.ok(!M.sameStructure(path[i].st, path[i + 1].st), `${m.id} step ${i + 1} changes nothing`);
+      assert.ok(M.sameStructure(r.structure, path[i + 1].st), `${m.id} step ${i + 1}: the row state is not what the arrows make`);
+      // every atom keeps an octet (or a duet for H), except a carbocation the step is about
+      for(const k of Object.keys(path[i + 1].st.atoms)){ const a = path[i + 1].st.atoms[k]; if(!a.el || a.group) continue; assert.ok(C.electronCount(path[i + 1].st, k) <= C.octetOf(path[i + 1].st, k), `${m.id}: ${k} over its octet`); }
+      if(arrows.length > 1){
+        const o = M.outcome(path[i].st, [arrows[0]]);
+        assert.equal(o.kind, 'held', `${m.id} step ${i + 1}: the first arrow alone is ${o.kind}`);
+        const o2 = M.outcome(path[i].st, arrows);
+        assert.equal(o2.kind, 'step', `${m.id} step ${i + 1}: both arrows are ${o2.kind}`);
+      }
+    }
+    // the pieces never land on one another, and a group that leaves is clearly away
+    for(const st of path.map(p => p.st)){
+      const keys = Object.keys(st.atoms), Lb = M.bondLen(path[0].st);
+      for(let a = 0; a < keys.length; a++) for(let b = a + 1; b < keys.length; b++){
+        const x = st.atoms[keys[a]], y = st.atoms[keys[b]];
+        assert.ok(Math.hypot(x.x - y.x, x.y - y.y) > Lb * 0.45, `${m.id}: ${keys[a]} and ${keys[b]} overlap`);
+      }
+    }
+  }
+  // SN2: bromide drifts off, hydroxide comes in to a bond's length
+  const sn2 = M.pathOf(M.MECHS[0]), a = sn2[0].st.atoms, b = sn2[1].st.atoms, d = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+  assert.ok(d(b.br, b.c1) > d(a.br, a.c1) * 1.5, 'bromide did not leave');
+  assert.ok(d(b.nucO, b.c1) < d(a.nucO, a.c1), 'hydroxide did not come in');
+});
+
+test('arrow pusher v2: HBr adds Markovnikov by default; grabbing the other end gives the primary cation, with its note', () => {
+  const s = apModel(), M = s.OchemArrowModel, C = s.OchemChem;
+  const st = M.startOf('propene-hbr');
+  const mk = (end) => M.applyArrows(st, [{ from: 'bond:c1-c2', to: 'hbrH', end }, { from: 'bond:hbrH-hbrBr', to: 'hbrBr' }]).structure;
+  const mark = mk(undefined), anti = mk('c2');
+  assert.equal(C.formalCharge(mark, 'c2'), 1, 'the textbook arrow does not put + on the secondary carbon');
+  assert.equal(C.formalCharge(anti, 'c1'), 1, 'grabbing the CH end did not attack with it');
+  assert.ok(M.plausibility(st, anti).some(n => /1° C⁺/.test(n.short) && n.pill), 'a primary carbocation gets no note');
+  assert.ok(!M.plausibility(st, mark).some(n => n.pill), 'the Markovnikov step is flagged');
+  // the atoms keep their places in the result (the end choice is not a move)
+  for(const k of Object.keys(st.atoms)) assert.equal(anti.atoms[k].x, st.atoms[k].x);
+});
+
+test('arrow pusher v2: a push that cannot happen is rejected with its reason', () => {
+  const s = apModel(), M = s.OchemArrowModel;
+  const st = M.startOf('sn2-bromoethane');
+  assert.equal(M.outcome(st, [{ from: 'c2', to: 'nucO' }]).err.code, 'no-lone-pair');
+  assert.equal(M.outcome(st, [{ from: 'nucO', to: 'bond:c2-m1' }]).err.code, 'not-adjacent');
+  assert.equal(M.outcome(st, [{ from: 'bond:c1-br', to: 'br' }]).kind, 'step', 'ionization alone is a legal step');
+});
+
+test('arrow pusher v2: "O⁻ leaving: poor" only where an oxide leaves a carbon on its own (review round 1)', () => {
+  const s = apModel(), M = s.OchemArrowModel, A = s.OchemArrowChallenge;
+  // the Claisen's second step: the tetrahedral intermediate collapses and ethoxide leaves (fine, no note)
+  const c = A.CHALLENGES.find(x => x.id === 'claisen');
+  let st = M.startOf(c.mol, false); st = M.stepTo(st, M.arrowsOf(c.steps[0]));
+  const next = M.stepTo(st, M.arrowsOf(c.steps[1]));
+  assert.ok(!M.plausibility(st, next).some(n => /O⁻ leaving/.test(n.short)), 'the Claisen collapse is flagged');
+  // the acyl substitution pushed back (methoxide expelled as the C=O re-forms): fine too
+  const ac = M.pathOf(M.MECHS.find(m => m.id === 'acetyl-chloride-nu'));
+  const back = M.stepTo(ac[1].st, [{ from: 'o1', to: 'bond:c-o1' }, { from: 'bond:c-nuO', to: 'nuO' }]);
+  assert.ok(!M.plausibility(ac[1].st, back).some(n => /O⁻ leaving/.test(n.short)), 'methoxide leaving a tetrahedral intermediate is flagged');
+  // hydroxide leaving a saturated carbon on its own: flagged
+  const eth = M.pathOf(M.MECHS[0])[1].st;
+  const lost = M.stepTo(eth, [{ from: 'bond:c1-nucO', to: 'nucO' }]);
+  assert.ok(M.plausibility(eth, lost).some(n => /O⁻ leaving/.test(n.short) && n.pill), 'hydroxide leaving on its own is not flagged');
+});
+
+test('arrow pusher v2: a hand drawn intermediate is used where molecules.js has one; a phone stacks two wide species', () => {
+  const s = apModel(), M = s.OchemArrowModel, A = s.OchemArrowChallenge, Mol = s.OchemMolecules;
+  const c = A.CHALLENGES.find(x => x.id === 'claisen'), st = M.startOf(c.mol, false), mid = M.stepTo(st, M.arrowsOf(c.steps[0]));
+  const rec = Mol.get('claisen-tetrahedral').atoms, dx = mid.atoms.c2.x - rec.c2.x, dy = mid.atoms.c2.y - rec.c2.y;
+  for (const k of Object.keys(rec)) { assert.ok(Math.abs(mid.atoms[k].x - rec[k].x - dx) < 0.01 && Math.abs(mid.atoms[k].y - rec[k].y - dy) < 0.01, `${k} is not where the hand drawing puts it`); }
+  const wide = M.startOf('enolate-plus-ester', false), tall = M.startOf('enolate-plus-ester', true);
+  const span = (x) => { const v = Object.values(x.atoms); return [Math.max(...v.map(a => a.x)) - Math.min(...v.map(a => a.x)), Math.max(...v.map(a => a.y)) - Math.min(...v.map(a => a.y))]; };
+  assert.ok(span(tall)[0] < span(wide)[0] * 0.7 && span(tall)[1] > span(wide)[1], 'the phone layout is not stacked');
+});
+
+/* ====================================================================== */
+/* 3D Molecule Viewer, tools v2 (docs/tools-v2-viewer-3d-brief.md): the cause line, the card, the arc and the R or S
+   letters all read OchemViewer3DModel, so the model is what is checked. */
+function viewerModel(){
+  const s = browser({ OchemToolQuiz: { mount(){ return {}; }, shuffle: a => a, esc: x => String(x) }, OchemTools: null })
+    .load(...CORE, 'ochem/assets/tools/viewer-3d.js');
+  return { M: s.OchemViewer3DModel, LIB: s.OchemMol3DLibrary, M3: s.OchemMol3D };
+}
+
+test('viewer-3d v2: each tapped atom is named and explained from its electron groups', () => {
+  const { M, LIB } = viewerModel();
+  const line = (id, i) => { const m = LIB.get(id); return M.causeParts(M.readAtom(m, i == null ? m.focus : i)).map(x => x.t).join(' | '); };
+  assert.equal(line('ammonia'), '3 bonds | 1 lone pair | 4 groups, sp³ | trigonal pyramidal 107°');
+  assert.equal(line('water'), '2 bonds | 2 lone pairs | 4 groups, sp³ | bent 104.5°');
+  assert.equal(line('methane'), '4 bonds | no lone pairs | 4 groups, sp³ | tetrahedral 109.5°');
+  assert.equal(line('boron-trifluoride'), '3 bonds | no lone pairs | 3 groups, sp² | trigonal planar 120°');
+  assert.equal(line('carbon-dioxide-3d'), '2 bonds | no lone pairs | 2 groups, sp | linear 180°');
+  assert.equal(line('phosphorus-pentachloride'), '5 bonds | no lone pairs | 5 groups, sp³d | trigonal bipyramidal 90°');
+  assert.equal(line('sulfur-hexafluoride'), '6 bonds | no lone pairs | 6 groups, sp³d² | octahedral 90°');
+  // a double or triple bond is one group
+  // ethene and formaldehyde carry their measured H–C–H (a double bond pushes a little harder)
+  assert.equal(line('ethene'), '3 bonds | no lone pairs | 3 groups, sp² | trigonal planar 117.4°');
+  assert.equal(line('formaldehyde-3d'), '3 bonds | no lone pairs | 3 groups, sp² | trigonal planar 116.5°');
+  assert.equal(line('ethyne'), '2 bonds | no lone pairs | 2 groups, sp | linear 180°');
+  // formamide's flat nitrogen: the pair is shared, never "no lone pairs"
+  assert.equal(line('formamide'), '3 bonds | lone pair shared with C=O | 3 groups, sp² | trigonal planar ideal 120°');
+  // the methyl cation and anion differ by one pair
+  assert.equal(line('methyl-cation'), '3 bonds | no lone pairs | 3 groups, sp² | trigonal planar 120°');
+  assert.equal(line('methyl-anion'), '3 bonds | 1 lone pair | 4 groups, sp³ | trigonal pyramidal ideal 109.5°');
+  // review round 1: measured angles, not ammonia's copied; a model atom says "ideal"; a three membered ring says so
+  assert.equal(line('hydronium'), '3 bonds | 1 lone pair | 4 groups, sp³ | trigonal pyramidal 113°');
+  assert.equal(line('methanol', 1), '2 bonds | 2 lone pairs | 4 groups, sp³ | bent 108.5°');
+  assert.equal(line('methanol', 0), '4 bonds | no lone pairs | 4 groups, sp³ | tetrahedral ideal 109.5°');
+  assert.equal(line('cyclopropane-3d'), '4 bonds | no lone pairs | 4 groups, sp³ | tetrahedral, the ring squeezes it to 60°');
+  assert.equal(line('ethane'), '4 bonds | no lone pairs | 4 groups, sp³ | tetrahedral ideal 109.5°');
+  // recheck 1: formamide's carbon at its measured angles (smallest N–C–H 112.5°), dimethyl ether's C–O–C 111.7°
+  assert.equal(line('formamide', 0), '3 bonds | no lone pairs | 3 groups, sp² | trigonal planar 112.5°');
+  assert.equal(line('dimethyl-ether'), '2 bonds | 2 lone pairs | 4 groups, sp³ | bent 111.7°');
+  for(const id of ['cyclohexane-chair-3d', 'cyclohexane-boat-3d']){
+    const m = LIB.get(id);
+    const all = m.atoms.map((a, i) => a.el === 'C' ? line(id, i) : null).filter(Boolean);
+    assert.equal(all.length, 6, id);
+    all.forEach(t => assert.equal(t, '4 bonds | no lone pairs | 4 groups, sp³ | tetrahedral ideal 109.5°', id));
+  }
+  // the label on the picture is the end of the line
+  for(const m of LIB.ALL){
+    const r = M.readAtom(m, m.focus);
+    if(r.shape && r.angle !== null) assert.ok(M.causeParts(r).slice(-1)[0].t.endsWith(M.angleLabel(r)), m.id);
+  }
+  // an end atom has no shape of its own
+  assert.equal(line('ammonia', 1), '1 bond | an end atom, no shape of its own');
+  assert.equal(line('sulfur-hexafluoride', 1), '1 bond | 3 lone pairs | an end atom, no shape of its own');
+  // every central atom the card names carries the VSEPR table's name
+  for(const m of LIB.ALL){
+    const r = M.readAtom(m, m.focus);
+    if(r.shape) assert.equal(r.name, r.shape.m, m.id);
+  }
+});
+
+test('viewer-3d v2: R or S read off the drawn frame agrees with the 3D configuration, and the mirror reads the other', () => {
+  const { M, LIB, M3 } = viewerModel();
+  const mol = LIB.get('chiral-carbon');
+  const pr = M.priorities(mol, 0);
+  assert.equal(pr.map(i => mol.atoms[i].el).join(' '), 'Br Cl F H');
+  const cfg = M.config3D(mol, 0);
+  assert.equal(cfg, 'S');
+  // its mirror image (x -> -x) is the other one
+  const mir = { atoms: mol.atoms.map(a => Object.assign({}, a, { pos: M3.v(-a.pos.x, a.pos.y, a.pos.z) })), bonds: mol.bonds };
+  assert.equal(M.config3D(mir, 0), 'R');
+  // "H to the back" really points it away
+  const t = M.awayView(M3.sub(mol.atoms[pr[3]].pos, mol.atoms[0].pos));
+  const h = M.rotate(M3.norm(M3.sub(mol.atoms[pr[3]].pos, mol.atoms[0].pos)), t.rx, t.ry);
+  assert.ok(h.z < -0.999 && Math.abs(t.rx) <= 1.45, 'H to the back');
+  // every orientation with the H within 35 degrees of straight back: the screen reading (y down) is the configuration
+  let n = 0, seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for(let k = 0; k < 4000; k++){
+    const rx = -1.45 + 2.9 * rnd(), ry = 6.283 * rnd();
+    const hd = M.rotate(M3.norm(M3.sub(mol.atoms[pr[3]].pos, mol.atoms[0].pos)), rx, ry);
+    if(-hd.z < M.BACK) continue;
+    n++;
+    for(const mirror of [null, 'x', 'y']){
+      const P = pr.slice(0, 3).map(i => { const q = M.rotate(mol.atoms[i].pos, rx, ry, mirror); return [q.x, -q.y]; });
+      const read = M.readTurn(P[0], P[1], P[2]) === 'cw' ? 'R' : 'S';
+      assert.equal(read, mirror ? (cfg === 'R' ? 'S' : 'R') : cfg, `rx ${rx} ry ${ry} mirror ${mirror}`);
+    }
+  }
+  assert.ok(n > 200, `only ${n} orientations had the H at the back`);
 });

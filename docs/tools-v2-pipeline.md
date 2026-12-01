@@ -1,0 +1,105 @@
+# Tools v2 pipeline status
+
+Where every tool in the rebuild stands, so a fresh session (or the hourly check) can continue without the chat.
+Rules and process: `docs/tools-v2-standard.md`, `docs/tools-v2-builder-brief.md`. Order: `docs/tools-v2-rollout.md`.
+Owner decisions: all 145 tools; no per tool owner review; nothing merges to `main` until every tool is done
+(one merge at the end, owner approves it); finished tools collect on `claude/tools-v2-all` after an independent
+review PASS; builders run on Opus when the Fable limit is reached.
+
+States: building, review, fixing, recheck, PASS (waiting to integrate), integrated.
+
+| Tool | Branch | Worktree | State | Notes |
+|---|---|---|---|---|
+| APES water pollution | (on main) | | live | flagship |
+| AP Bio osmosis | claude/tools-v2-osmosis | wt-osmosis-v2 | integrated | |
+| AP Bio Simpson diversity | claude/tools-v2-simpson-diversity | wt-simpson-diversity | integrated | |
+| AP Bio water potential | claude/tools-v2-water-potential | wt-water-potential | integrated | |
+| Ochem conformations | claude/tools-v2-conformations | wt-conf-v2 | integrated | |
+| AP Bio energy flow | claude/tools-v2-bio-energy-flow | wt-bio-energy-flow | integrated | |
+| AP Bio Hardy Weinberg | claude/tools-v2-hardy-weinberg | wt-hardy-weinberg | integrated | its practice part folded onto the Simpson mechanism (one dropdown) |
+| AP Bio enzyme activity | claude/tools-v2-enzyme-activity | wt-enzyme-activity | integrated | |
+| A&P graphs | claude/tools-v2-anp-graphs | wt-anp-graphs | integrated | |
+| AP Calc tangent tracer | claude/tools-v2-tangent-tracer | wt-tangent-tracer | integrated | |
+| AP Chem units and sig figs | claude/tools-v2-units-sig-figs | wt-units-sig-figs | integrated | |
+| APES energy flow | claude/tools-v2-apenv-energy-flow | wt-apenv-energy-flow | integrated | |
+| NREMT mnemonics | claude/tools-v2-nremt-mnemonics | wt-nremt-mnemonics | integrated | first NREMT tool on the kit; adapter `nremt/assets/nremt-kit2.js`, loaded only by this page |
+| Ochem resonance | claude/tools-v2-resonance | wt-resonance | integrated | |
+| AP Bio design drills | claude/tools-v2-design-drills | wt-design-drills | integrated | adapter: a part can carry its own stage (`stage` on a part) |
+| A&P pathways | claude/tools-v2-anp-pathways | wt-anp-pathways | integrated | |
+| A&P lab practical | claude/tools-v2-anp-lab-practical | wt-anp-lab-practical | integrated | first explorer: kit `K.spots`; kit2 weight bucket `assets/course/kit2` |
+| Ochem arrow pusher | claude/tools-v2-arrow-pusher | wt-arrow-pusher | integrated | shares `ochem/assets/push-board.js` and `.css` with Resonance; registry `css` field (build-tool-pages) |
+| NREMT sound trainer | claude/tools-v2-nremt-sound-trainer | wt-nremt-sound-trainer | integrated | second NREMT tool on `nremt/assets/nremt-kit2.js` (unchanged) |
+| A&P feedback loops | claude/tools-v2-anp-feedback-loops | wt-anp-feedback-loops | integrated | |
+| A&P predict | claude/tools-v2-anp-predict | wt-anp-predict | integrated | Explore in its own weight bucket `anatomy-physiology/predict-explore` (34 KB); anp spec decision 104 (103 was taken) |
+| NREMT skill sheets | claude/tools-v2-nremt-skillsheets | wt-nremt-skillsheets | integrated | third NREMT tool on `nremt-kit2.js` (unchanged); Explore `nremt/assets/skill-explore.js`, the run is Test yourself |
+| Ochem 3D viewer | claude/tools-v2-viewer-3d | wt-viewer-3d | integrated | second explorer (`K.spots` over a turning molecule); Handedness opens with the H in front and reads R or S after "H to the back" (brief rule 8) |
+| NREMT flowcharts | claude/tools-v2-nremt-flowcharts | wt-nremt-flowcharts | integrated | fourth NREMT tool on `nremt-kit2.js`; Explore `nremt/assets/flow-explore.js` (two drawn calls); Read, Build it and Drill me are Test yourself |
+| NREMT body map | claude/tools-v2-nremt-body-map | wt-nremt-body-map | integrated | Explore `nremt/assets/body-map-v2.js` (The body, Burns); four additive hooks in `assets/body3d/viewer.js` (budget 17 KB); A&P 3D anatomy and lab practical still pass |
+| AP Bio chi square | claude/tools-v2-chi-square | wt-chi-square | integrated | choice chamber of pill bugs; kept sweep, frames, perf and interact scripts in `scripts/tools-v2/chi-square-*` |
+| AP Bio rates | claude/tools-v2-rates | wt-rates | integrated | three tabs (rate over time, at a moment, percent change); sweep `scripts/tools-v2/rates-sweep.mjs` (`--frames`, `--perf`) |
+| AP Bio confidence intervals | claude/tools-v2-bio-confidence-intervals | wt-bio-ci | integrated | bean trays and a clipboard of mean ± 2 SE; sweep `scripts/tools-v2/bio-confidence-intervals-sweep.mjs` (`--frames`, `--perf`) |
+| AP Bio descriptive stats | claude/tools-v2-bio-descriptive-stats | wt-bio-desc | integrated | radish tray, mean and median lines, clipboard plank; sweep `scripts/tools-v2/bio-descriptive-stats-sweep.mjs` (`--frames`, `--perf`) |
+| Ochem reaction predictor | claude/tools-v2-reaction-predictor | wt-reaction-predictor | integrated | 3D sketch of each path (`sequence()`), every frame unit tested as a real structure; three accuracy fixes in `mixture()`; sweep and perf scripts |
+| A&P anatomy 3d | claude/tools-v2-anp-anatomy-3d | wt-anp-anatomy-3d | integrated | five regions on the shared viewer; viewer.js taken from the NREMT body map's branch (byte for byte) plus opt in hooks, so integrate the body map first; K.spots `project`; anp spec decision 105 |
+| NREMT scenario sim | claude/tools-v2-nremt-scenario-sim | wt-nremt-scenario-sim | integrated | Explore `nremt/assets/scenario-explore.js` (own weight shell); the run is Test yourself; monitor pause/resume and `pinsFor` added; the shared NREMT drawn patient `nremt/assets/patient-draw.js` (flowcharts moved onto it); shell `nremt/kit2` |
+| AP Psych brain map | claude/tools-v2-brain-map | wt-brain-map | integrated | first AP Psych tool on the kit: adapter `ApPsychTools.kit2`; `K.spots` `under`; kept sweep, frames and perf in `scripts/tools-v2/brain-map-*` |
+| AP Psych neuron | claude/tools-v2-neuron | wt-neuron | integrated | four tabs; on the brain map's `ApPsychTools.kit2` (brain map branch merged in); sweep `scripts/tools-v2/neuron-sweep.mjs` (`--frames`, `--perf`) |
+| AP Chem ICE tables | claude/tools-v2-chem-ice-tables | wt-chem-ice | integrated | flask of molecules, x knob, clipboard ICE table, Q gauge; drill as Test yourself (`placed` part); sweep `scripts/tools-v2/chem-ice-tables-sweep.mjs` (`--frames`, `--perf`) |
+| AP Stats interval capture | claude/tools-v2-stat-ci-capture | wt-stat-ci | integrated | first AP Stats tool on the kit: adapter `ApStatTools.studioKit2`, `"kit2": true` for this page only; sweep `scripts/tools-v2/stat-ci-capture-sweep.mjs` (`--frames`, `--perf`) |
+| AP Stats design randomizer | claude/tools-v2-stat-design-randomizer | wt-stat-design | integrated | second AP Stats tool on the kit (reuses `ApStatTools.studioKit2`); sweep `scripts/tools-v2/stat-design-randomizer-sweep.mjs` (`--frames`, `--perf`) |
+| AP Stats chi-square lab | claude/tools-v2-stat-chi-square-lab | wt-stat-chi | integrated | second AP Stats tool on the kit (same adapter, unchanged); sweep `scripts/tools-v2/stat-chi-square-lab-sweep.mjs` (`--frames`, `--perf`) |
+| AP Stats data explorer | claude/tools-v2-stat-data-explorer | wt-stat-data | integrated | third AP Stats tool on the kit (reuses `ApStatTools.studioKit2`); two tabs; sweep `scripts/tools-v2/stat-data-explorer-sweep.mjs` (`--frames`, `--perf`) |
+| AP Physics 1 torque balance | claude/tools-v2-phys-torque-balance | wt-phys-torque | integrated | first physics tool on kit2: adapter `ApPhysTools.studioKit2` (Test yourself stays on the shared drill); sweep `scripts/tools-v2/phys-torque-balance-sweep.mjs` (`--frames`, `--perf`) |
+| AP Chem buffers | claude/tools-v2-chem-buffers | wt-chem-buffers | integrated | buffer and water beakers, droppers, meters from the drawn particles (`ApChemMath.bufferMeter`); drill as Test yourself (`placed` part); sweep `scripts/tools-v2/chem-buffers-sweep.mjs` (`--frames`, `--perf`) |
+| AP Precalc function lab | claude/tools-v2-pcalc-function-lab | wt-pcalc-fn | integrated | first AP Precalc tool on the kit: adapter `ApPrecalcTools.studioKit2`, `kit2` links in `build-apprecalc.mjs`; kept sweep, frames and perf `scripts/tools-v2/pcalc-function-lab-*.mjs` |
+| AP Chem Q vs K | claude/tools-v2-chem-q-vs-k | wt-chem-qk | integrated | cylinder with a piston, tray of particles (3 per press), Q dial and arrow from what is drawn; drill as Test yourself (`placed`); sweep `scripts/tools-v2/chem-q-vs-k-sweep.mjs` (`--frames`, `--perf`) |
+| APES age structure | claude/tools-v2-apenv-age-structure | wt-apenv-age | integrated | pyramid of rows of people, the mother on the children per woman track, quiet life expectancy knob, replacement mark from the life table (`ApEnvMath.ageStructure.stable`); drill unchanged; sweep `scripts/tools-v2/apenv-age-structure-sweep.mjs` (`--frames`, `--perf`) |
+| AP Physics 1 motion graphs | claude/tools-v2-phys-motion-graphs | wt-phys-motion | integrated | Drive it and Set v and a on one cart and track over three stacked graphs; Match the graph in Test yourself through the drill's new `task` step; sweep `scripts/tools-v2/phys-motion-graphs-sweep.mjs` (`--frames`, `--perf`) |
+| AP HuG FRQ coach | claude/tools-v2-hug-frq-coach | wt-hug-frq | integrated | first AP HuG tool on the kit: adapter `ApHugTools.kit2`, `kit2` links in `build-aphug.mjs`; booklet with a verb ladder; Write a part in Test yourself; kept sweep, frames and perf `scripts/tools-v2/hug-frq-coach-*.mjs` |
+| AP Calc limit explorer | claude/tools-v2-calc-limit-explorer | wt-calc-limit | integrated | two cars on a road, magnifier, Close in, Fill the hole, Out to infinity on a squeezed axis; model and quiz unchanged; sweep `scripts/tools-v2/calc-limit-explorer-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
+| AP Calc slope fields | claude/tools-v2-calc-slope-fields | wt-calc-slope | integrated | a river seen from above, current streaks, a leaf that floats along its solution, calm lines, k and room knobs, a mug; model and quiz unchanged; sweep `scripts/tools-v2/calc-slope-fields-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
+| AP Calc riemann sums | claude/tools-v2-calc-riemann-sums | wt-calc-riemann | integrated | glass columns of water pour into a tank with an exact line; More strips (log knob 1 to 100), Over or under (the four sums); model and quiz unchanged; sweep `scripts/tools-v2/calc-riemann-sums-sweep.mjs` (`--dark`, `--fit` incl. 375x667 and 360x740, `--frames`), `-perf.mjs`, `-interact.mjs` |
+| AP Bio tree reading | claude/tools-v2-bio-tree-reading | wt-bio-tree | integrated | drawn living tree, organisms as SVG symbols (`ApBioTreeArt` in the tool's file), tap tips for the ancestor, node swing, trait ticks; Place the traits and Build a tree as docked parts; sweep `scripts/tools-v2/bio-tree-reading-sweep.mjs` (`--frames`, `--perf`) |
+
+2026-11-19: `main` merged in after PR #228 (ochem frame cleanup: chipPicker, scrollChips and .ls-chips-hidden gone; the v2
+conformations, resonance and arrow pusher kept, kit2 kept). Ochem viewer 3d had `main` merged
+into it before integration (PR #228 rewrote `viewer-3d.js` and `viewer-3d.html` on main). Its sweep (and the reaction predictor's) needs playwright 1.63 (`/opt/npm-tools`); the 1.49 under the repo's
+`node_modules` fails `waitForFunction` under the page CSP (no unsafe-eval), so run it without that link.
+
+Owner 2026-11-19: the hidden legacy controls cleanup for the other 13 course kits (NREMT, A&P, Bio/Chem/Physics,
+Calc/BC/Precalc/Stats, APES/Psych, Macro/Micro/HuG; plan in `docs/tools-frame-2026-11.md` "Cleanup (2026-11-19)")
+is folded into the final merge: do it on `claude/tools-v2-all` (after each course's rebuilds, to avoid conflicts),
+never straight to `main`. Nothing else goes live before the one final merge.
+
+## Paused (owner 2026-11-24, until the usage limit resets Monday 2026-11-30)
+
+48 of 145 done (water pollution live plus 47 on this branch). Resume from here:
+- AP Calc Riemann sums: resumed 2026-11-30 and integrated 2026-12-01.
+- AP Calc slope fields: resumed 2026-11-30 and integrated 2026-12-01.
+- AP Stats p-value explorer (`claude/tools-v2-stat-p-value-explorer`): just started, no work yet; start the build again.
+Reviews live in /home/claude/review-calc-riemann and /home/claude/review-calc-slope (may be gone after a machine reset;
+the review findings are summarised in each tool's brief once fixed).
+
+Before the final merge:
+- Time the skill sheets bleeding station's Blanket and Transport taps on a quiet machine or a real phone (p95 is
+  above budget under load). If still over 50 ms, find the cause.
+- Time flowcharts after the glove polish on a quiet machine (p95 at CPU x4 was 66 to 133 ms under load).
+- Re-time the reaction predictor's single frames at a flask change on a quiet machine.
+- Test the A&P anatomy 3d frame rate on a real phone.
+- Re-time the Precalc function lab drags at 390 on a quiet machine (recheck 2 saw about 20 to 30% more script time
+  than round 0 under load, likely the leader search).
+- Re-time AP Calc slope fields drags at 1440 on a quiet machine (recheck 1 saw p95 67 to 83 ms under load 4.5).
+- Re-time AP Chem buffers at 1440 and Q vs K piston drag on a quiet machine.
+- Time the scenario sim at 390 and 1440 on a quiet machine (under load its p95 swings above the
+  flagship's; on the quiet machine in recheck 1 both were under 50 ms).
+- `node scripts/build-body-figures.mjs --check` reports "stale" on main, on tools-v2-all and on the scenario sim
+  branch alike (the reviewer checked all three, 2026-11-23): older than the scenario sim, either stale data or a render
+  that differs between machines. CI does not run it (no workflow or `scripts/ci-local.sh` calls it, nor
+  `build-pose-figures.mjs`), so it cannot block a merge; not a regression.
+
+Plans (owner 2026-11-23): every remaining tool has a ready plan in `docs/tools-v2-plans/<course>-<tool>.md`
+(113 plans; difficulty lists in `README-core.md`, `README-econ.md`, `README-sci.md`, `README-soc.md`,
+`README-math.md`). A builder starts from its tool's plan and still opens the research links before building.
+Simpler tools first; Psych has its adapter now (the brain map, integrated); the first tool of a course without kit2 adds its adapter.
+
+Next by use (rollout table): rows 20 to 26 are all integrated; next comes from the plans above.

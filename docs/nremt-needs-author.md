@@ -122,3 +122,128 @@ Decided (2026-11-12, owner: "do the best possible decision for the NREMT content
 `docs/nremt-reviews/decisions-2026-11-12.md` and applied by `scripts/nremt-decisions-2026-11-12.py`. Chapter 27 has a
 "Suicide risk" notes topic (no lesson step yet). Field triage lists are summarized and linked to ACS. Still open: a
 clinician or EMS instructor spot check.
+
+## Mnemonics tool, tools v2 Explore (2026-11-18, branch claude/tools-v2-nremt-mnemonics)
+
+Explore (`nremt/assets/mnemonics.js`) acts four mnemonics out on drawn, made up patients. Checked against the cards on
+`nremt/mnemonics.html`, the course notes and the sources in `docs/nremt-lessons-spec.md`; for a person to confirm:
+
+- **OPQRST severity, 0 to 10 or 1 to 10. Resolved (review round 1, 2026-11-18):** 0 to 10 is the standard numeric
+  rating scale (0 is no pain). The card now says "often rated on a 0 to 10 scale, where 0 is no pain" and the
+  flashcards were rebuilt; Explore uses the same scale.
+- **AVPU painful stimulus.** Explore shows a trapezius squeeze (the stimulus most EMT sources name first; sternal rub
+  is also taught, and some programs discourage it). Any response to voice (eyes opening, a mumble) counts as V; A is awake and aware, not only eyes open (review round 1). The UK
+  ACVPU adds C (new confusion); not shown, since the NREMT uses AVPU.
+- **The made up patients.** The chest pain patient's answers (crushing pain for 20 minutes, to the left arm, 8 of 10,
+  nitroglycerin and a blood pressure pill, a stent two years ago, coffee an hour ago) are consistent with scenario s2.
+  The rider has one finding per DCAP-BTLS letter, including a burn on the right lower leg (from the exhaust pipe). Explore shows one finding per letter on one body; "?" says that a real exam checks every
+  region for all eight.
+
+## Body map, tools v2 (2026-11-18)
+
+Points from the v2 rebuild of `nremt/body-map.html` (`docs/tools-v2-nremt-body-map-brief.md`); the body's content
+did not change. For a person to confirm:
+
+- **The child chart's age.** Burns' child chart (head and neck 18%, each leg 13.5%) is the infant and small child
+  Rule of Nines from the course notes. "?" says the shares move toward the adult chart as a child grows and that many
+  protocols use a Lund and Browder chart for children (burns.js said this before in its side panel). Should it name
+  an age (often "under about 1 year" for the 18% head)? Not guessed.
+- **Why each region carries its share.** The cause line now says "half of the arm's 9%", "one nine of the front's
+  18%", "half of the leg's 13.5%" (child), "the last 1%" (genitals). These restate burns.js's tables, which the unit
+  test checks add up to 100 on both charts.
+- **Over 10% or 10% and over.** The course notes and the tool say partial thickness burns "over 10%" of the body
+  surface meet burn center criteria. The American Burn Association's current referral page uses "partial thickness
+  ≥10% TBSA" (https://ameriburn.org/burnreferral). It only matters at exactly 10% (for example 9 + 1). Not changed
+  without the author.
+
+## Sound trainer, tools v2 Explore (2026-11-18, branch claude/tools-v2-nremt-sound-trainer)
+
+Explore (`nremt/assets/sound-explore.js`) puts a stethoscope on the drawn chest; a lens beside it draws what makes
+each sound. The sounds, sites, loudness by site and the Test yourself questions are unchanged (`sound-stage.js`,
+whose accuracy notes are in `docs/tools-upgrade-notes/nremt-body.md`). Checked against the course notes (airway
+management, primary assessment, principles of assessment, cardiac emergencies) and the sources in
+`docs/nremt-lessons-spec.md`; for a person to confirm:
+
+- **Crackles, the cause.** The lens shows air sacs, some holding fluid, snapping open on breathing in; the cause line
+  says "fluid filled air sacs pop open" and the takeaway "small airways and air sacs with fluid in them popping open".
+  The usual explanation is collapsed or fluid filled small airways popping open (fine crackles), with fluid in the
+  airways for coarse ones; the course notes say "fluid in the alveoli, or small airways popping open". Kept at that
+  level for EMTs; confirm the wording.
+- **Normal breath sounds (review round 1, 2026-11-18).** The Normal side of the lung switch is never silent (silence
+  over a lung field is the finding "diminished or absent breath sounds"). Over the lung fields it plays recording
+  DP31 (label N, normal; posterior left middle; 27 year old woman; diaphragm mode; 20 s, 4 kHz) from Fraiwan M,
+  Fraiwan L, Khassawneh B, Ibnian A, "A dataset of lung sounds recorded from the chest wall using an electronic
+  stethoscope" (Data in Brief 2021; Mendeley Data jwyy9np4gv), CC BY 4.0, saved as
+  `nremt/assets/audio/normal-vesicular.wav` and credited in "?" and the page footer. For a person: (1) the file came
+  from a GitHub copy of the dataset (`IKnowUCantPvp/Lung-Sound-Classification-PCEN`, folder "Additional Lung Sounds",
+  the file used unaltered, sha256 ffce627849d0b2e2...), since Mendeley is not reachable from the
+  build container: confirm it against the original download, and which version it is (the credit links version 3,
+  doi:10.17632/jwyy9np4gv.3, the current one, checked on 2026-11-19); (2) listen to it: it could not be listened to here (its
+  breath bursts were checked by their energy, 150 to 800 Hz, about every 2.7 s; much of its low end is heart sound);
+  pick another normal file from the dataset if a cleaner one exists. Over the trachea, Normal plays a GENERATED
+  tracheal (bronchial) breath, tagged "Generated breath": louder and harsher, heard breathing in and out about equally
+  with a short gap. Confirm, or replace with a recorded tracheal sound.
+- **Crackles wording (review round 1).** The cause pill now follows the course's words: "small airways and air sacs
+  stuck by fluid snap open".
+- **The live trace of a lung clip.** The strip draws the clip's own loudness as it plays only if Wikimedia's file
+  server answers the CORS request (`liveUrl`, the file's direct address). Could not be checked from this container
+  (Wikimedia is blocked here); if it fails the clip plays as before and the strip draws a typical breath, named as one. Worth one look on
+  the live site.
+- **The heart in the lens is a schematic** (four chambers from the front, valves as leaflets, the aorta and pulmonary
+  artery). Timing follows the same table as the sound: AV valves close at S1, aortic and pulmonic at S2 (split: aortic
+  first), ventricles squeeze in systole, the atria at the end of diastole. The murmurs are one example each (aortic
+  stenosis, aortic regurgitation), as the old page already said.
+
+## Skill sheets, tools v2 Explore (2026-11-19, branch claude/tools-v2-nremt-skillsheets)
+
+No step, critical criterion, order rule, examiner cue or finding was changed: Explore reuses station-patient.js as
+checked on 2026-11-10. For a person to confirm:
+- **Registry PDFs not reopened.** The proxy here refused content.nremt.org, so the ten sheets could not be read again
+  this session. If the Registry has published new EMT sheets since 2026-11-10, the step lists need a fresh check.
+- **Does the Registry still run these sheets?** Searches suggest psychomotor verification for EMT has moved to
+  programs and states in many places; the tool already says to verify against your program's sheet. Confirm the
+  wording on the page ("the official sheets") is still right for 2026 candidates.
+- **The short names and effects** on the clipboard and the cause line (`STEP`, `LIVE`, `TQ` in
+  `nremt/assets/skill-explore.js`) paraphrase each step's own text in 1 to 3 words. Worth a glance by an EMT
+  instructor, especially "Ventilate on rate" (one breath every 5 to 6 s), "Set the flow: at least 10 L/min",
+  "Breaths through vomit: vomit into the lungs" and "Tourniquet first: sheet wants pressure first".
+- **Review round 1 pictures (no content change).** The settings (a roadside for the supine spinal, a car for the
+  seated spinal, a lawn and ladder for the trauma case, a sports hall for the arrest, a room for oxygen and the
+  medical case) are illustrations of each case, not part of any sheet. The seated figure is the standing render
+  posed (lower legs moved to the front of the cushion); the arms on the spinal stations are turned in to lie at the
+  sides; the log roll is shown as the body narrowing and the board sliding in. Worth a glance that none of this
+  suggests a technique the sheet does not teach.
+
+## Flowcharts, tools v2 Explore (2026-11-19, branch claude/tools-v2-nremt-flowcharts)
+
+Explore (`nremt/assets/flow-explore.js`) walks two made up calls through a protocol on a drawn patient. Checked against
+the course notes, the AHA 2025 adult BLS algorithm (healthcare provider, accessible text) and the page's own charts;
+for a person to confirm:
+
+- **Circulation fork of the Primary assessment chart.** The page's chart asks "bleeding still uncontrolled / perfusion
+  adequate". A patient whose bleeding is controlled can still be in shock, so neither arm fits him. Explore asks "Signs
+  of shock?" (yes: keep him warm, high priority) and "?" says why; the chart itself (and Build it and Drill me, which
+  read it) is unchanged. Should the chart's fork be reworded?
+- **Order of AVPU and the bleeding check.** Explore follows the page's chart (AVPU, then life threatening bleeding).
+  Some programs teach X-ABC with massive bleeding controlled as soon as it is seen in the general impression; the
+  chart's note says bleeding comes before the airway in trauma, which Explore keeps.
+- **Jaw thrust for a fall.** A fall from a ladder puts the spine in question, so the snoring airway is opened with a
+  jaw thrust (course notes). The gloved hands stay on the jaw for the rest of the call (maintaining the airway); an
+  adjunct is not shown.
+- **Blue lips clearing after the jaw thrust.** After the wrong "airway open: yes" arm, the lips turn blue; they clear
+  once the jaw thrust opens the airway (oxygenation recovers). Everything else a wrong arm does stays (blood lost,
+  pallor, the clock).
+- **The lost time clock.** 1, 2 and 10 minutes are illustrative figures for the wrong arms, said in "?".
+- **Cardiac arrest, three way fork.** Explore uses AHA 2025's three outcomes (normal breathing and a pulse; a pulse
+  without normal breathing; no pulse with no breathing or only gasping). The page's BLS chart has two arms; unchanged.
+## Scenario simulator, tools v2 Explore (2026-11-19, branch claude/tools-v2-nremt-scenario-sim)
+No case text, number or care rule changed. Drawing choices a person should check:
+- Cyanosis is drawn only while the case says blue and its SpO2 (when given) is under 94%; pallor stays until the
+  case says the colour returned. Fair reading of the cases?
+- Compressions animate at about 109 a minute (AHA 100 to 120); the bag squeezes only at a rate the case gives.
+- The AED pad placement drawn: adult anterolateral; infant and toddler one anterior pad (the posterior pad not shown).
+- The epinephrine auto injector is drawn on the lateral thigh of the viewer's right (the patient's left).
+- (Recheck 2) Side lying and seated postures are rendered from the 3D body; still not drawn: s3 carried by her
+  father. The side pose is one recovery position (upper hip and knee bent, upper hand by the face, lower arm forward),
+  also used for the pregnant patients on their left side (s16, s17) and for the toddler after her seizure (s9). Fine?
+- (Review round 1) Thresholds for "Better / Worse": HR 10 a minute or 10%, systolic 10, RR 4, SpO2 2 points. Reasonable?

@@ -81,7 +81,36 @@ const SHELL_BUDGETS = [
      load on demand, as before, and are not counted. */
   /* Measured 14.8 KB (the old nremt/assets/body-viewer.js with its content was 26.5 KB). */
   /* 15 -> 16 (2026-10-27): landmark dots, so pulse points and other landmarks can be tapped on the model. */
-  ['assets/body3d', 16],
+  /* 16 -> 16.4 (tools v2 NREMT body map, 2026-11-18): viewer.js project(), flying() and the frame and hover events
+     a card on the picture follows; measured 16.3 KB. */
+  /* 16.4 -> 17 (the same tool, review round 1, 2026-11-19): project() points at the nearer of a pair (the kidneys)
+     and offset() slides the view above a card docked on a phone; measured 16.8 KB. */
+  /* 17 -> 19.2 (tools v2 A&P 3D anatomy, 2026-11-19, docs/tools-v2-anp-anatomy-3d-brief.md): the opt in fade (every
+     change of look eases), selectFly and fadeOthers (with set()), the loading still that cross fades to the live body,
+     settling(), project() of one piece and of the whole drawn box, and frame() with room and a side; measured 19.0 KB. */
+  /* 19.2 -> 21 (the same tool, review round 1, 2026-11-19): selectOnTop (the named part drawn in a second pass over
+     everything, taps there pick it, the ring on its own surface), ghostContext, hit(); measured 20.6 KB, with some
+     headroom as the review asked. */
+  ['assets/body3d', 21],
+  /* The tools v2 kit, assets/course/tool-kit2.js and .css (docs/tools-v2-standard.md): loaded only by tools rebuilt to
+     v2, so it is its own shell, not part of every course page's assets/course (review of the Lab practical, 2026-11-18).
+     Measured 33.0 KB with K.spots (the explorers' named places, with its miss, card sizing and find-it mode: about
+     5.5 KB). */
+  /* 34 -> 34.6 (tools v2 A&P 3D anatomy, 2026-11-19): K.spots for 3D viewers (project, wait, the ring, a card's second
+     line); measured 34.1 KB. */
+  /* 34.6 -> 35 (tools v2 AP Psych brain map merged on top, 2026-11-24): K.spots under(), the part drawn under the
+     finger; measured 34.6 KB with both. */
+  ['assets/course/kit2', 35],
+  /* A&P Predict the change's Explore, tools/predict-explore.js and .css (docs/tools-v2-anp-predict-brief.md): loaded only
+     by that tool's page (its landing), so it is its own shell, not part of every A&P page's (review round 1). Four drawn
+     body systems and the chain engine. Measured 32.8 KB in review round 1; 33.3 KB after recheck 1 (the adaptive ambient rate, the keep-out for the "before" word, arrows held until the shown number moves). */
+  ['anatomy-physiology/predict-explore', 34],
+  /* NREMT scenario simulator, tools v2 Explore (nremt/assets/scenario-explore.js and .css): its own shell, loaded only
+     by scenario-sim.html. Measured 35.3 KB (the drawn settings, five patient figures' clothes, faces and care). */
+  ['nremt/scenario-explore', 41.4], // 36 -> 41.4 (rechecks 1 to 3; measured 41.1; recheck 3 added the profile face, the call's pose fetched before its opening and the repeated-word filter): postures drawn from posed figures (side, seated: the seat, the turned face), laid flat then up, the newborn after a birth, the 3:1 sequence. The posed figures themselves (body-figs/pose.js and its images) load on demand, like case.js
+  /* The NREMT v2 shared pieces: nremt-kit2.js (the adapter) and patient-draw.js (the drawn patient, review round 1 of the
+     scenario simulator). Measured 6.1 KB. */
+  ['nremt/kit2', 6.2],
   /* 249 -> 253 for cross-device sync (audit 2026-10, Fix-first 5). A sync
      used to replace whole namespaces and pull only on sign-in, so two signed-in
      devices erased each other's progress. account.js now carries a per-key
@@ -301,7 +330,7 @@ const SHELL_BUDGETS = [
      call's opening) and the six-call picker's "All calls" button. Measured 28.2 KB on scenario-sim.html. */
   /* 28.3 -> 28.8 (tool frame F2, docs/tools-frame-notes/nremt.md): task heads, the stage dropdowns and finished
      cards in the tool CSS. Measured 28.5 KB. */
-  ['nremt', 28.8],
+  ['nremt', 28.0], // 28.8 -> 28.0 (tools v2 scenario sim recheck 1): the v2 shared pieces left this shell (nremt/kit2); measured 27.7
   /* 92 -> 96. This is a first-paint cost on EVERY ochem page, so it is worth
      saying what moved rather than just moving the number: the course went from
      64 topics to 83 across four new chapters, and three shared files grew with
@@ -404,7 +433,9 @@ const SHELL_BUDGETS = [
      charge badges and 26-unit bond tap bands, and chem-core gains the H-label
      convention and destinations() for the arrow pulse. Comments were trimmed
      first. Measured 114.5 KB. */
-  ['ochem', 115],
+  /* 115 -> 115.5 (tools v2 release 2026-11-30): main's latest changes plus the
+     tools v2 frame together measure 115.1 KB. */
+  ['ochem', 115.5],
   /* The A&P course runtime (anp-core, questions, nav, glossary tooltips,
      anp.css) plus whichever app or tool script the page loads. Measured
      37.3 KB at the Phase 1 pilot. 44 -> 46 (audit 2026-10): the lazy bank
@@ -438,7 +469,12 @@ const SHELL_BUDGETS = [
      leader-line work sit in tools/lab-fit.js (first use). Predict measured 57.7 KB. */
   /* 58 -> 60 (tool frame F2, docs/tools-frame-notes/anp.md): the chooser as a stage dropdown with Search all, the
      finished cards in four tools. Measured 59.6 KB. */
-  ['anatomy-physiology', 60],
+  /* 60 -> 61 (tools v2, docs/tools-v2-anp-graphs-brief.md): the Graphs tool's five drawn Explore screens
+     (tools/graphs-explore.js and .css, 24 KB gzipped) beside the old engine it keeps for Test yourself. Measured 60.3 KB. */
+  /* 61 -> 68 (tools v2, docs/tools-v2-anp-lab-practical-brief.md): the Lab practical's Explore (tools/lab-explore.js
+     and .css, 6.7 KB gzipped) beside the old engine it keeps for Test yourself (1.6 KB more in lab-practical.js).
+     Measured 67.4 KB; 68.7 KB after review round 1 (blank picture taps, the fade order on a tab change). */
+  ['anatomy-physiology', 69],
   /* AP® Biology (bio/, a fork of the A&P runtime): bio-core, questions, nav,
      glossary tooltips, bio.css, the generated curriculum, plus the app script
      a page loads (exams.js, the largest, with pages.css and frq-kit.js).
@@ -451,7 +487,7 @@ const SHELL_BUDGETS = [
      and the math chapter out, the generated chem-curriculum.js lists every
      topic as live and the exams page's shell measured 50.2 KB; the extra is
      course data, not code. */
-  ['chem', 52.8], // Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
+  ['chem', 53.2], // Score card on exam results (2026-11-07): about 0.1 KB. Forgiving units in chem-questions.js (tools v2, units-sig-figs, 2026-11-18: g/ml, per, KJ, atmospheres, a stray full stop): the shell measured 52.7 KB before and 53.1 KB after (0.4 KB more), so the budget rises 0.4 KB, 52.8 to 53.2
   /* AP® Physics 1 (physics/, a fork of the AP® Chemistry runtime). Before
      any unit is published; Chemistry's 52 is the reference. */
   /* 52 -> 52.2 (consistency audit 2026-11): the shared end panel call and the exam-day reference cards. Measured
@@ -703,7 +739,7 @@ const BUDGETS = [
   /* 57.6 -> 61.5 (fuller tool pages, 2026-11-12, docs/site-health.md): each call's title, kind, blurb and opening
      scene in a closed "About this tool" line, for readers without JavaScript and crawlers. Measured 61.2 KB. */
   /* 61.5 -> 62.2 (tool frame F2): the call head, the call switcher and the finished card. Measured 61.9 KB. */
-  ['nremt/scenario-sim.html', 62.2],
+  ['nremt/scenario-sim.html', 62.7], // 62.2 -> 62.7 (tools v2): the run moved into Test yourself, deep links, kit2 wiring
   // learn.html is a shell whose only real weight is the static table of
   // contents generated into it for readers without JavaScript — one line per
   // section. It crossed 3.0 KB when the IUPAC Nomenclature chapter added four
@@ -957,6 +993,9 @@ const DATA_BUDGETS = [
      If it grows past this, the repeated ref links and source labels per card
      are the saving. */
   ['nremt/assets/flashcards.json', 46],
+  /* The scenario simulator's posed figures (scripts/build-pose-figures.mjs): sizes, outlines and landmarks of the
+     eight posed patients, fetched only for a call that poses one. Measured 7.7 KB. */
+  ['nremt/assets/body-figs/pose.js', 9],
   /* The ochem index grows with the course itself — it is generated from the
      notes and the question bank — so it moves every time a chapter lands.
      Unlike practice-bank.json above, this one is genuinely not a first-paint
@@ -1151,6 +1190,9 @@ const DATA_BUDGETS = [
      chapter (the chapter filter). The page itself went from 42.9 to 15.9 KB
      gzipped. Measured 180 KB for all 162 topics. */
   ['anatomy-physiology/assets/glossary.json', 190],
+  /* The Lab practical's Explore specimens (tools v2, docs/tools-v2-anp-lab-practical-brief.md): six specimens, 70
+     parts, each with its name, accepted names and phrase, and each figure's credit. Measured 5.2 KB. */
+  ['anatomy-physiology/assets/tool-data/lab-specimens.json', 6],
   /* The Reagent Roadmap's graph: every group, reagent and reaction the tool
      routes over. Same situation as question-molecules.js — a <script src>
      on a page with no line of its own above, so nothing was measuring it —
@@ -1186,10 +1228,19 @@ function bucketOf(relPath) {
   const parts = relPath.split(sep);
   // The shared course layer (docs/course-shell.md) is loaded by course pages
   // only, so it is its own shell rather than part of every page's.
+  if (parts[0] === 'assets' && parts[1] === 'course' && /^tool-kit2\./.test(parts[2] || '')) return 'assets/course/kit2';
   if (parts[0] === 'assets' && parts[1] === 'course') return 'assets/course';
   // The video lesson player (docs/video-lessons.md) loads only on pages that
   // show a video, so it is its own shell, not part of every page's.
   if (parts[0] === 'assets' && parts[1] === 'video') return 'assets/video';
+  // A&P Predict the change's Explore (tools v2) loads only on that tool's page, so it is its own shell.
+  if (parts[0] === 'anatomy-physiology' && parts[1] === 'assets' && parts[2] === 'tools' && /^predict-explore\./.test(parts[3] || '')) return 'anatomy-physiology/predict-explore';
+  // The NREMT scenario simulator's Explore (tools v2, docs/tools-v2-nremt-scenario-sim-brief.md) loads only on that
+  // tool's page, so it is its own shell (the drawn settings, patients and care: about 31 KB gzipped).
+  if (parts[0] === 'nremt' && parts[1] === 'assets' && /^scenario-explore\./.test(parts[2] || '')) return 'nremt/scenario-explore';
+  // The NREMT tools v2 shared pieces (the kit2 adapter nremt-kit2.js and the drawn patient patient-draw.js) load only
+  // on the NREMT pages rebuilt to v2, so they are their own shell, not part of every NREMT page's.
+  if (parts[0] === 'nremt' && parts[1] === 'assets' && /^(nremt-kit2|patient-draw)\.js$/.test(parts[2] || '')) return 'nremt/kit2';
   // The shared 3D body (assets/body3d/viewer.js) loads only on the NREMT body
   // map and the A&P 3D anatomy tool, so it is its own shell too.
   if (parts[0] === 'assets' && parts[1] === 'body3d') return 'assets/body3d';

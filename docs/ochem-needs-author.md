@@ -1124,3 +1124,232 @@ with HI is in the roadmap but a route through an ether is never offered. Confirm
 ### synth-mixtures: Hg²⁺ hydration of pent-2-yne
 Shown as "pentan-2-one and pentan-3-one (a mixture)" and drawn as pentan-2-one only. Fine as a dead-end display;
 change the drawing if the owner prefers no structure for a mixture.
+
+## Conformation Lab, tools v2 (2026-11-17)
+
+The rebuild (`docs/tools-v2-conformations-brief.md`) kept every number the old tool had. Points for a person, from
+its accuracy pass:
+
+### conf-v2-butane-eclipsed: 3.6 or 3.8 kcal/mol for butane's CH₃ over H eclipsed shape
+The preset's curve says 3.6 kcal/mol at 120° and 240° (Wade, Carey: about 15 kJ/mol). OpenStax and McMurry print
+16 kJ/mol (3.8), which is also what the tool's own builder formula gives (1.4 + 1.4 + 1.0), so butane built by hand
+in "Build your own molecule" reads 3.8 where the preset reads 3.6. A comment in `conformations.js` still says the
+formula "reproduces butane exactly". No question's right answer changes (the barrier question uses 4.6).
+- **Status:** open, owner decision: keep 3.6, or move the preset to 3.8 to match OpenStax and the builder.
+
+### conf-v2-eclipsed-wording: CH₃ eclipsing H is called torsional strain only
+The cause line says "Bonds eclipsed: torsional strain" at butane's 120° and at propane's peaks. McMurry calls a
+CH₃/H eclipsing interaction "mostly torsional strain"; some texts add a small steric part. Steric strain is named
+only where two non-hydrogen groups are within 60° of each other.
+- **Status:** open, low risk.
+
+### conf-v2-glycol: "hydrogen bond" on ethylene glycol's gauche shape
+The picture draws a dotted line between the two OH groups at 60° and the cause line says "OH groups close: hydrogen
+bond". The note behind "?" already says the same orbital effect as in 1,2-difluoroethane also favors gauche. Some
+computational work argues the intramolecular contact is too bent to count as a true hydrogen bond and that the
+gauche effect is the main cause. If the owner prefers, both molecules can say "gauche effect".
+- **Status:** open.
+
+### conf-v2-flip-path: the ring flip is drawn without the twist
+The flip goes chair, half chair, boat, half chair, chair (one end swings down, then the other swings up), never
+through a flat ring. The real low point between the half chairs is the twist boat (about 5.5 kcal/mol above the
+chair); the plain boat (about 7) is the top of a small hump between two twist boats. The picture shows the plain
+boat and the sheet behind "?" says the twist is left out. The half chair is drawn with five ring carbons in a plane.
+New numbers on the page: half chair "about 10 to 11", boat "about 7", twist boat "about 5.5" kcal/mol (OpenStax
+Organic Chemistry 4.5).
+- **Status:** open; add the twist if the owner wants the path exact.
+
+### conf-v2-halogens: "they repel" for two halogens or two OH groups
+For Cl, Br, F, OH and OMe pairs the picture and the cause line say the groups "repel" (crowding plus dipoles)
+instead of "steric strain", which is kept for carbon groups. For 1,2-difluoroethane and ethylene glycol no
+repulsion is drawn at gauche at all, since gauche is their lowest shape; it is drawn only when the two groups
+eclipse.
+- **Status:** open, low risk.
+
+### conf-v2-vicinal: neighboring ring groups pay a flat 0.9 kcal/mol gauche cost when one is a carbon group
+`chairEnergy()` adds 0.9 kcal/mol for two groups on neighboring ring carbons, unless both are axial, when at least
+one of them is a carbon group (CH₃, Et, iPr, tBu, Ph). 0.9 is the measured CH₃/CH₃ value (OpenStax Organic
+Chemistry 4.8) and a flat estimate for the other carbon pairs (labelled so in the term table). Two heteroatom
+groups (F, Cl, Br, OH, OMe) are not costed and not drawn as strained; the term table says "two polar neighbors,
+not estimated here (dipoles and hydrogen bonds decide)", and the drill's feedback says "by A-values" (review
+recheck 3: tab 1 teaches that F/F and OH/OH prefer gauche). So trans-1,2 dihalides and diols read diequatorial
+"no strain", which is what A-values alone say; see also "tools-review-dihalide". The chair that wins is the same
+as without the term for every ring the drill draws (unit tested).
+- **Status:** open, owner decision: per-pair values, or leave.
+
+### conf-v2-fluorine: F's A-value is 0.25
+The tool had 0.15; the lessons print 0.25 (`ochem/notes/axial-equatorial.html`). The tool now uses 0.25. Published
+values run from about 0.15 to 0.4.
+- **Status:** decided for the owner in review round 1; reverse by changing `SUBS.F.a` and the unit test.
+
+
+## Resonance, tools v2 (2026-11-18)
+
+The rebuild (`docs/tools-v2-resonance-brief.md`) keeps the engine (`ochem/assets/resonance-engine.js`) and every count
+it gives. Points for a person, from the accuracy check of the new picture and words:
+
+### res-v2-benzyl: the two benzyl cation forms with the ring whole are called major
+The engine's rules (octets, number of charges, like charges side by side, electronegativity) tie all five benzyl
+cation forms: each has one carbon at six electrons and one + on carbon. The tool breaks the tie the way most texts
+draw it: a form that keeps the benzene ring as three alternating double bonds (the two with + on CH₂) is major, the
+three with + on a ring carbon (ortho, para) are minor, "ring not aromatic". The real molecule then shows δ+ large on
+CH₂ and small on the ring carbons. The same tie break counts "equally good" forms in Which is more stabilized?, which
+changes one reason, not a winner: benzyl against allyl cation is still the benzyl cation, now by "How far it spreads"
+(4 atoms against 2) instead of "Equivalent contributors" (5 against 2). Phenoxide and benzene do not change (their
+ring-whole forms were already the best, or all of them).
+- **Status:** open, owner decision: keep the tie break, or call all five equal as the old tool did.
+
+### res-v2-shares: no numbers for how much each form contributes
+Major and minor forms are ranked, never weighted: the forms row draws a minor form smaller, and the real molecule's
+glow is large where a major form puts a charge and small where only a minor one does. A share is printed only where
+every form is equally good, where the plain average is exact by symmetry (−½ on each oxygen of acetate, −⅔ on each
+oxygen of carbonate and nitrate, +½ on each end of the allyl cation). The old "Where the charge sits" panel printed a
+plain average over the forms found for every species (for example −1/2 on the enolate's O and CH₂), which overstates
+the minor form; it is gone. Amide resonance's "about 40% C–N double bond character" is in the lessons, not here.
+- **Status:** open, low risk.
+
+### res-v2-held: a first push that gives an atom ten electrons is held
+A lone pair pushed into a bond to an atom that already has eight electrons (the O⁻ lone pair into C–O in acetate) is
+held with an amber ring and "10 e⁻" until a second push moves a π bond away from that atom; the cause line says
+"move a π bond off C". On paper both arrows are drawn together; the hold is the order a student draws them in, not a
+step the molecule takes. The "?" sheet says so ("the first arrow is held until then").
+- **Status:** decided for the owner, low risk.
+
+### res-v2-negligible: legal structures that are not counted
+A push the engine accepts that leaves an atom with fewer electrons than a counted form (for example acetate's C=O π
+bond pushed onto carbon: O at six electrons) is drawn and named "negligible form" with the short atom's count; it is
+not in the forms row. This is the engine's own line (`contributors()`: fewest atoms short of an octet, then charge
+separation within two of the least), unchanged.
+- **Status:** open, low risk.
+
+## Arrow Pusher, tools v2 (2026-11-18)
+
+Brief: `docs/tools-v2-arrow-pusher-brief.md`. The engine (chem-core), the challenges, their checking and the quiz are
+unchanged; these are the points the rebuild added.
+
+### ap-v2-positions: atoms move after a step, as a sketch
+After a real step the pieces (atoms still held together by bonds that existed before and after) slide: a new bond pulls
+its partner to a bond's length, a leaving group drifts to about twice a bond's length. Only translations: no angle
+changes, so SN2's backside attack and inversion, and the trigonal to tetrahedral change at a carbonyl carbon, are not
+drawn. "?" says so.
+- **Status:** decided for the owner. A reviewer may want the inversion drawn for SN2 (a later separate tool?).
+
+### ap-v2-held: the first arrow of a concerted step is held
+Hydroxide onto the carbon of bromoethane leaves C at 10 e⁻; the push is held (amber ring) until a bond to C breaks in the
+same step. The same for a base onto a proton (H at 4 e⁻). On paper both arrows are drawn together; the hold is the
+order the student draws them in. A completion is searched up to three more arrows from bonds at the over full atom.
+- **Status:** decided for the owner, low risk.
+
+### ap-v2-markovnikov: which end of a π bond attacks
+chem-core bonds the end of a π bond nearer the target. The tool draws HBr beside the CH₂ end (the textbook arrow then
+gives the secondary cation) and, when the student grabs the π stick clearly nearer one end, attacks with that end, so
+the anti-Markovnikov push is possible and gets the "1° C⁺: rarely forms" note.
+- **Status:** decided for the owner.
+
+### ap-v2-e2: E2 without a base
+`e2-butane` (Any molecule, and the Reaction Predictor's "Draw the E2" link) has no base drawn, as before: the old nudge
+says "two arrows if no base is drawn", which leaves a bare H⁺. Not in Explore for that reason. A version with
+hydroxide drawn would make E2 an Explore mechanism.
+- **Status:** open; needs a molecule record (`molecules.js`) and a check of the old link.
+
+### ap-v2-secondary: the 2° carbocation note
+The old "Legal, but" note for a secondary carbocation ("real, but borderline") is kept in Any molecule's notes but is
+not a pill in the cause line, so SN1 ionization of 2-bromopropane (an Explore mechanism) is not flagged as doubtful.
+- **Status:** decided for the owner.
+
+### ap-v2-layout: hand drawn intermediates on wide screens, placed ones on phones
+Where molecules.js has a hand drawing of a state with the same atom keys (the Claisen and acyl substitution tetrahedral
+intermediates) the board uses it on a wide screen. On a phone the two species start stacked and the intermediate is
+placed from that (the new bond in each atom's widest gap), so the same state can look different on a phone and on a
+desktop. Bonding and charges are the same.
+- **Status:** decided for the owner (review round 1).
+
+## 3D Molecule Viewer, tools v2 (2026-11-19)
+
+Brief: `docs/tools-v2-viewer-3d-brief.md`. The geometry is the unchanged `ochem/assets/mol3d-library.js`; what is new is
+that the picture now names shapes, draws one angle and reads R or S, so these points are visible to students.
+
+### v3-v2-expanded-octet: sp³d and sp³d² for PCl₅ and SF₆
+The VSEPR table (`mol3d.js`) gives PCl₅ sp³d and SF₆ sp³d², and the cause line and the Check yourself quiz say so (the
+quiz has asked it since before v2). Most general chemistry courses still teach these labels; current bonding models
+give d orbitals almost no part (three center four electron bonding). A note in "?" or dropping the hybridization for
+five and six groups would change quiz answers (record ids `phosphorus-pentachloride:hyb`, `sulfur-hexafluoride:hyb`).
+- **Status:** open; kept as before.
+
+### v3-v2-ideal-angles: idealized angles shown as "measured"
+The arc and the cause line show the angle measured from the drawn coordinates. Review round 1 (2026-11-19) found
+idealized angles shown as if measured (hydronium 107°, methanol's O at 109.5° with two lone pairs, formaldehyde 119°
+against 120° in "?", the chair at 109° and 109.5° on equivalent carbons, the boat at 105°). Decided for the owner:
+- **Measured where a solid value exists**, now drawn: ethene H–C–H 117.4° (OpenStax Organic Chemistry 1.8);
+  formaldehyde H–C–H 116.5° (microwave value; Roberts and Caserio 2.2 says 118°, so textbooks range 116 to 118°);
+  hydronium H–O–H about 113° (Wikipedia, citing Tang and Oka 1999 and Bell 1973), so it is drawn flatter than ammonia;
+  methanol C–O–H 108.5°, staggered; cyclopropane H–C–H 114.5° and C–H 1.08 Å (literature value quoted on the UW
+  Oshkosh cyclopropane page). Ammonia and water were already measured. Recheck 1: formamide's carbon at O=C–N 124.6°
+  and N–C–H 112.5° (equilibrium structure, Demaison et al.; Hirota et al. 124.7° and 112.7°; it had been drawn about
+  116° and 125°, as if N and H were swapped), and dimethyl ether's C–O–C at 111.7° (the reported value; it was 111.0°).
+- **Ideal where none is drawn**, labelled "ideal" on the picture and in the cause line ("tetrahedral ideal 109.5°"):
+  ethane, the stereocenter, the chair and the boat (rebuilt so every angle is exactly 109.47°; the measured chair
+  C–C–C is about 111°, said in its note), the methyl anion (now 109.5°, not ammonia's 107°), formamide's nitrogen, and the methyl
+  carbons of methanol, acetonitrile and dimethyl ether. A built molecule is all ideal.
+- **A three membered ring** says "tetrahedral, the ring squeezes it to 60°" (it said "tetrahedral 60°").
+- PhET's Real against Model switch was considered and not added (no new controls; rule 6). The "?" key lists which
+  angles are measured and which are ideal.
+- **Hydronium (recheck 1, reworded in recheck 2):** "?" ("This atom") says, for hydronium's oxygen only: "Measured wider
+  than 109.5°, though it has a lone pair. Oxygen holds electron pairs closer than nitrogen does, so the three bonding
+  pairs crowd each other and spread apart, and the hydrogens, which carry most of the ion's positive charge, push each
+  other away. Together these beat the lone pair's squeeze, which leaves ammonia at 107°." (Reviewer's wording; the +1
+  is formal and sits mostly on the hydrogens, so the oxygen is not called "positive".) Dimethyl ether's oxygen gets its
+  own line: wider than water's 104.5° though it has two lone pairs, because the methyl groups are much bigger than
+  hydrogens and push each other apart.
+- **For a person:** the formaldehyde value (116.5° or 118°), and a check of the hydronium and ether sentences above.
+- **Status:** decided for the owner; the two points above open.
+
+### v3-v2-back: when the H counts as "at the back"
+R or S is shown only while the lowest priority group points within 35° of straight away from the viewer; outside that
+the line says "turn it away to read R or S". The reading is the turn of 1, 2, 3 as drawn on screen, so it always
+matches the picture (unit tested over 4000 turns, and the mirror image always reads the other letter). The usual
+shortcut (H toward you: read and reverse) is not offered.
+- **Status:** decided for the owner.
+
+## Reaction Predictor, tools v2 (2026-11-19)
+
+Brief: `docs/tools-v2-reaction-predictor-brief.md`. The decision procedure (`predict`) is the old tool's; the picture
+now plays each path on a 3D sketch, so these points are visible to students.
+
+### rp-v2-tert-weak-base: a tertiary halide with a weakly basic anion
+With NaCN, NaN₃, NaSH or NaI on tert-butyl bromide or 2-bromo-2-methylbutane the tool says SN1 (E1 with heat), Klein's
+convention ("nucleophile only" reagents on a tertiary carbon). Reusch's table says E2 dominates on tertiary carbons
+"with most nucleophiles (even if they are weak bases)" in ordinary solvents, and cyanide in particular (pKa of HCN 9.2)
+gives mostly isobutylene with tert-butyl bromide in ethanol. Changing it changes Call the path and Check yourself
+answers (ids `tbubr/cn/...`, `mebubr/cn/...`).
+- **Status:** open; kept as before.
+
+### rp-v2-heat-e1: "heat makes E1 major"
+With a weak nucleophile and heat the tool calls E1 the major path (now shown as 60% alkene). Real tertiary solvolysis at
+moderate temperatures stays mostly substitution (83% alcohol at 25 °C for tert-butyl chloride in 80% ethanol); the "E1
+major with heat" rule is the course convention. The shares say "band, not yield" in "?".
+- **Status:** open; the convention kept, the share made modest.
+
+### rp-v2-mix-numbers: the bands changed in this round
+Secondary + strong base: 80% E2 (was 65), 90% on cyclohexyl, and an aprotic solvent now adds to E2 (it added to SN2)
+and the verdict says so. Solvolysis: 80% substitution at room temperature (was 55%). Sources in the brief.
+- **For a person:** a check of the new verdict sentence ("A polar aprotic solvent makes the base stronger still, so even
+  more of it goes to E2") and the bands.
+- **Status:** decided for the owner.
+
+### rp-v2-proton-out: where the proton goes
+In E1 the drawn base is the reagent when it is water, ethanol, a weak base or better, otherwise a solvent molecule
+(ethanol, or DMSO in an aprotic flask). A neutral nucleophile (water, ethanol, ammonia) loses its extra H⁺ "to the
+solvent": an H ball with a + badge that fades. A person may prefer a drawn solvent molecule taking it in every case.
+- **Status:** decided for the owner.
+
+### rp-v2-ring-sn2: SN2 on the cyclohexane sketch (review round 1, decided)
+The ring stays still; in SN2 the nucleophile ends equatorial and the hydrogen takes the axial place bromine left (Br
+up, Nu down: trans). A real ring passes through a twist and may flip after the step; the sketch shows the relaxed
+product. SN1 on the ring: back face as SN2, front face retention.
+- **Status:** decided for the owner.
+
+### rp-v2-share-cap: shares capped at 95% (review round 1)
+Bands are rounded to 5 and capped at 95 so a minor path always shows. Bromocyclohexane + a strong base in an aprotic
+solvent is 95% E2 with or without heat (the real value, about 99%, is above the cap), so there heat does not move it.
+- **Status:** decided for the owner.

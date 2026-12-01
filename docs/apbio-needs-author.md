@@ -525,6 +525,9 @@ Unit 8 (Ecology), raised by its author, 2026-10-03:
   mass, and turnover rates (P/B) per level that make the open-ocean biomass pyramid inverted. Real trophic
   efficiencies range about 5-20% and endotherms respire more than 80% of assimilated energy; textbooks state the
   "10% rule" against different quantities (energy available, production, biomass). Confirm the definitions.
+  Tools v2 (2026-11-18): Explore's cause line says "90% lost as heat" for everything not passed on (the usual AP
+  shorthand; the part eaten by decomposers also ends as heat), while "?" splits it into respiration heat and
+  decomposers. Confirm the shorthand is acceptable.
 - **biomagnification-rule** (open; same simulator). The toxin's concentration rises by retained share ÷
   (1 − respiration share) per level (×5 with the defaults), a simple mass-balance rule; real biomagnification
   factors vary widely by toxin, species and fat content. Biomagnification is taught in 8.7, so the mode is
@@ -689,6 +692,102 @@ These stay open:
   temperature), `rabbit-fur-temperature` (patch size), `vestigial-temperature` (larval food). Add a
   clause to each setup ("each tube gets the same amount of KOH ...") or give those options a
   `whyOptions` line.
-- **rates-tangent-estimate** (logged). The rates tool's draggable tangent shows a centered
-  difference between neighbouring data points ("rate ≈"), so near t = 0 it underestimates the
-  initial rate of a slowing reaction. Labelled "about"; confirm that is enough.
+- **rates-tangent-estimate** (logged; updated tools v2, 2026-11-19). The old tool's draggable tangent showed a
+  centered difference between neighbouring readings, so near t = 0 it underestimated the initial rate. The rebuilt
+  tool (Rate at a moment tab) uses the slope of a monotone cubic through the six readings (5.65 mL/min at 0 min,
+  more than the first minute's 4.90), still shown with "≈". Confirm an estimate from a smooth curve is acceptable.
+- **osmosis-explore-plant-cell** (logged, tools v2, 2026-11-17). The rebuilt Osmosis tool's Explore uses an
+  idealized plant cell (cell sap 0.30 osmol/L, just full, ψp = 0 in the isotonic solution, wall stiffness 60 bar),
+  so it is flaccid at 0.30 M, turgid below and plasmolyzed from the next stop up (0.35 M), as textbooks draw it.
+  Real tissue (and the potato core in the tool's questions) starts slightly turgid, so its "no change" solution
+  is a little weaker than its cell sap and it passes through a flaccid range before plasmolysis. Owner or teacher:
+  is the idealized cell right for free play, or should Explore use the potato core's numbers?
+- **enzyme-explore-drawing** (logged, tools v2, 2026-11-18, 3.3). The rebuilt Enzyme activity tool's rate is the
+  model's, unchanged. Its picture adds four conventions the model does not have: (1) a denatured enzyme never
+  refolds (on a drag back the unfolded ones fade and new enzyme comes in, labelled), though the CED says some
+  denaturing can be undone; (2) a pH more than about 3 units from the best is drawn as denaturing and nearer than
+  that as a change of the active site's charges only, which is undone (the model has one ionization curve);
+  (3) molecules are drawn much faster when warm than the real change in speed; (4) no molecule is drawn unfolded
+  until a quarter are unfolded in the model, so nothing looks denatured at the optimum. Owner or teacher: are
+  these right for free play?
+- **osmosis-tonicity-words** (open, 2.7). The tool names the solution hypotonic, isotonic or hypertonic by its
+  solute concentration against the cell's. For a walled cell with turgor, "isotonic" (equal solute) and "no net
+  water movement" (equal water potential) are not the same solution; textbooks and AP materials use the words
+  both ways. Meanwhile: Explore's two cells are built so the two meanings fall on the same stop (0.30 M), and the
+  Predict challenges ask for direction and state, never for the word.
+- **osmosis-arrows-settled** (closed 2026-11-17, owner rounds 1 and 2). The settled picture no longer keeps water
+  arrows: they are drawn only while water is moving (during a change and in the replay), in the direction it is
+  really going, and the cause line tells the same change ("Less solute than before → water potential outside
+  rises → water moves back in") only while those arrows show; once settled it is the settled story again. With
+  reduced motion a still mark ("water moved in") shows for 2.6 s instead. Nothing left to decide.
+- **osmosis-burst-new-cell** (logged, owner round 2). A burst red blood cell does not heal: when the solute is
+  raised again the old cell fades and a new cell goes into the new solution, marked "new cell" for about two
+  seconds. Teacher: confirm the wording.
+- **water-potential-explore-fixed-sap** (logged, tools v2, 2026-11-18). The rebuilt Water potential tool's Explore
+  holds the cell's solute potential at −9.8 bar (0.40 M sucrose at 22 °C, rounded to 0.1 bar before adding) while
+  the student drags the pressure from 0 to 9.8 bar. A real cell's sap is diluted a little as it takes up water and
+  turgor rises; textbooks and the lab manual hold ψs fixed for a walled cell, whose volume changes by a few percent.
+  Pressure stops at 9.8 bar, where the cell's total reaches 0, the value of pure water. Teacher: confirm holding ψs
+  fixed is right for free play (the practice problems are unchanged and keep 0.01 bar).
+- **hw-explore-snapdragons** (logged, tools v2, 2026-11-18). The rebuilt Hardy-Weinberg tool's Explore draws 100
+  snapdragons (RR red, RW pink, WW white; incomplete dominance) sorted into the four plots of the gene pool square,
+  with the same p in pollen and eggs, in steps of 0.1. Teacher: confirm that (1) writing the alleles R and W on the
+  picture (C^R and C^W in "?") is acceptable, (2) a sorted bed is clear enough as a model of a randomly mating
+  population (the note in "?" says real plants are scattered), and (3) leaving the hidden carrier of a recessive
+  trait to Test yourself is right for free play. Review round 1 (2026-11-18): the hidden carrier is now met in Test
+  yourself on a second bed of pea plants (complete dominance), not only in the calculations.
+- **hw-pea-bed** (logged, tools v2 review round 1, 2026-11-18). Hardy-Weinberg targets 1 and 3 use a bed of pea
+  plants, A purple dominant over a white (OpenStax uses pea plants for its Hardy-Weinberg example). Real peas mostly
+  self pollinate, while the bed assumes random mating. Teacher: confirm peas are acceptable here, or name another
+  complete dominance species with two flower colours.
+- **chi-crit-p01-df1** (closed, tools v2 review round 1, 2026-11-19). The table printed 6.63 for p = 0.01, df 1;
+  the College Board's AP Biology "Equations and Formulas" (lab manual Appendix A, two copies seen by the builder and
+  the reviewer) prints 6.64 (the exact value is 6.6349). Changed to 6.64 everywhere it is sourced, together:
+  `ApBioMath.CHI_CRIT`, the validator, the chi-square notes table and the two chi-square question stimuli. The
+  p = 0.05 row (the one this course grades) was already right. Teacher: if the current sheet prints 6.63, change
+  those four places back together.
+- **chi-explore-pill-bugs** (logged, tools v2, 2026-11-19). The rebuilt chi-square tool's Explore is a choice
+  chamber of 40 (or 80) pill bugs; the null hypothesis is "no preference", so each chamber expects an equal share.
+  Let them wander has each bug pick a chamber at random with equal chance (the null true). With whole bugs the real
+  chance of crossing the p = 0.05 line is not exactly 5%: about 3.9% for 40 bugs in two chambers, 5.7% for 80, 4.52%
+  and 4.89% for four chambers (exact binomial and multinomial sums, review round 1); the tool says "about 1
+  run in 20" and "?" gives these numbers. The opening (24 wet, 16 dry) is illustrative, not data. Teacher: confirm
+  the wording and that a dark card over two chambers is an acceptable "dark" condition.
+- **rates-formula-sheet** (closed, tools v2 review round 1, 2026-11-19). `bio/data/notes/stats-rates.html` said rates
+  and percent change are "Both ... on the formula sheet". The current AP® Biology Equations and Formulas sheet (as
+  quoted by Cognito's "AP Biology formula sheet" page, read 2026-11-19; the College Board PDF link returned 404) lists
+  Rate = dY/dt (dY = amount of change, dt = change in time) under Rate and Growth and no percent change formula; the
+  older lab manual Appendix A agrees on both. Reworded in the notes ("A rate is on the formula sheet (written dY/dt);
+  percent change is not, so learn it.") and in the `stats-rates` lesson's formula line.
+- **rates-explore-catalase** (logged, tools v2, 2026-11-19). The rebuilt Rates tool's Explore draws invented
+  readings (0, 4.9, 8.3, 10.5, 12.0, 13.0 mL O₂ over 5 min) with four drawing conventions: the upside down
+  cylinder's numbers are printed to read the gas volume from the top; one bubble rises per 0.25 mL; the foam's
+  height follows the rate at that moment; a potato core's height is proportional to its mass (constant width). The
+  core snaps to whole percents of a 4.00 g start and ranges from −30% to +20%, the usual range for potato cores after
+  a day in water or sucrose. Confirm none of these misleads.
+- **ci-explore-beans** (logged, tools v2, 2026-11-23). The rebuilt confidence intervals tool's Explore draws invented
+  heights of two week old bean seedlings: Full light mean 10.0 cm, Shade 16.0 cm, SD 4.0 cm each, 5, 10 or 20 plants a
+  tray, with the shade plants taller because seedlings in shade stretch toward the light. Conventions: changing the
+  number of plants keeps each tray's mean and SD exactly (new plants are chosen to fit), so only n changes; New sample
+  draws plants from the population and rescales them to their own mean and SD rounded to 0.1 cm; error bars are ±2 SE
+  (not the t multiplier, see `ci-two-se`); the overlap is worked out from the shown numbers, and "just touch" (0.0 cm)
+  counts as no overlap, "unlikely to be chance" (review round 1: touching ±2 SE bars give p of about 0.01 to 0.02,
+  Cumming and Finch about 0.01). The opening (10.0 and 16.0 cm, 5 plants) overlaps by 1.2 cm, so the course rule says
+  "may be chance" while a t test gives p = 0.045; the live "?" line says "by the course's rule" and points to the
+  strict note. Teacher: confirm the shade taller convention and the opening.
+- **ds-explore-radish** (logged, tools v2, 2026-11-24). The rebuilt descriptive statistics tool's Explore draws invented
+  heights of radish seedlings 7 days after sowing (sown in the order 3.8, 7.6, 5.2, 4.4, 6.6, 4.9, 5.9, 5.5, 4.6, 6.2 cm,
+  so the SE falls with every plant added; 3 to 10 plants, fewer on a phone), measured from the soil to where the two seed leaves meet; a plant may be dragged from
+  1.0 to 15.0 cm (15 cm is a very tall, stretched seedling, the outlier the tool is about). Statistics follow the
+  AP® Biology Equations and Formulas sheet exactly (s with n − 1, SE = s ÷ √n, the even n median the mean of the two
+  middle values). Conventions to confirm: mean and median shown to 2 decimals (data to 0.1 cm); mode and range only in
+  "?" (with heights to 0.1 cm a small sample often has no mode, and "?" says "none" then); the ±1 SD band and SE
+  bracket only on the Problems figure. Teacher: confirm the heights are plausible and the 2 decimal convention.
+- **tree-explore-v2** (logged, tools v2, 2026-11-24). The rebuilt tree reading tool's Explore (`bio/tools/tree-reading.html`,
+  `docs/tools-v2-bio-tree-reading-brief.md`) says a shared derived trait "arose once, below node N" and that the tips
+  above "inherit it": true on these trees under parsimony, but a trait can also be lost later or arise twice
+  (convergence), which "?" mentions only as "unless it is lost later". Cladogram nodes are drawn at heights set by
+  nesting (how far a node is from its tips), not by time; "?" says so and the primate tree is drawn to scale. "?" calls
+  a group that leaves out some descendants "not a clade (paraphyletic; sometimes called a grade)". The six primates and
+  the other organisms are original drawings (faces for the primates). Teacher: confirm the wording and that the
+  drawings read as the organisms named.

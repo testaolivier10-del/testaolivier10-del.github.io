@@ -502,3 +502,75 @@ Site audit follow-up (2026-10-02, workstream W6):
     ticks on done items, "Search all" reopens the searchable list, the full list stays a choice). Finished cards
     after a lab practical quiz or timed practical, a predict session, a built feedback loop and a 3D anatomy round.
     Presentation only: item ids, scoring, recording, deep links and reviewed text are unchanged.
+100. (2026-11-18) **Graph reader on tools v2** (docs/tools-v2-standard.md; brief docs/tools-v2-anp-graphs-brief.md). Explore
+    is five drawn screens, each one graph beside the body part it records: the left heart (cardiac cycle pressures),
+    the chest and lungs (spirogram), a red blood cell in a capillary (oxygen-hemoglobin curve), a patch of axon
+    membrane (action potential) and a sarcomere (length-tension). The one control is the graph (drag along it); the
+    picture shows that moment and a cause line says why. Test yourself holds all 76 graphs and every question
+    unchanged, each with "Read it" (the old cursor and What if view) and "Questions". First A&P tool on the shared
+    kit: the adapter is AnpToolKit.kit2 in tools/tool-kit.js ("kit2": true in data/pages.json). Item ids, scoring,
+    recording and deep links unchanged; open points in docs/anp-needs-author.md. Review round 1 (2026-11-18): the
+    left ventricle's curves are blue in Test yourself's Wiggers graph too (one colour per idea, class lv set in
+    graphs.js; graphs.json unchanged); an inactivated Na+ channel is drawn open and plugged until repolarization;
+    dissolved O2 is a handful against the bound O2 (about 98.5% bound).
+101. (2026-11-18) **Pathway tracer on tools v2** (docs/tools-v2-standard.md; brief docs/tools-v2-anp-pathways-brief.md).
+    Explore is four drawn pathways from the bank: blood through the heart and body (`blood-flow`), the knee jerk reflex
+    arc (`reflex-arc-knee`), the stress hormone axis (`hpa-axis`) and a chemical synapse (`synaptic-transmission`). The
+    student drags what travels along the drawn body route; each step happens in place and is named in order beside
+    the picture with the pathway's own step labels; after one full run a part can be broken (no fresh air, a cut root,
+    a damaged gland, blocked channels or receptor proteins) and the next run shows what fails. Test yourself holds all
+    208 pathways, Watch and Trace it on the five figures and the three drills, unchanged; the tool's own modes are a
+    small switch in its panel. Uses AnpToolKit.kit2 unchanged ("kit2": true in data/pages.json). Item ids, scoring,
+    recording and deep links unchanged; open points in docs/anp-needs-author.md (pw-*).
+    Review round 1 (2026-11-18): no step column (the steps are one line under a full width picture), two
+    compositions per screen (wide 2:1, tall 1:1), a clear ring knob, broken runs stop after their last real step, the
+    people redrawn, the stalk into the posterior lobe, the zoom from T12 to L1.
+
+102. (2026-11-18) **Lab practical on tools v2** (docs/tools-v2-standard.md; brief docs/tools-v2-anp-lab-practical-brief.md).
+    Explore is six specimens, one lab figure each (heart internal, brain lateral, skull lateral, neuron, skin, kidney),
+    drawn clean: printed labels and their leader lines painted out by scripts/build-lab-specimens.py
+    (figures/specimens/), with a pin on each of 70 parts where its printed line ended. Tap a pin and its name opens on
+    the picture, with a short "what it does" phrase under it; find by name; nothing graded. Data:
+    data/tools/lab-specimens.json, validated by scripts/lib/anp-tool-checks/lab-specimens.mjs (asked labels only, so
+    decision 30 holds; phrases held to the ordering rule). Test yourself holds the whole section 8.1 tool unchanged:
+    all 83 sets, Labels (the old Explore), Study, Quiz and the timed practical, every item id, score and deep link. The
+    named places piece is the shared kit's K.spots (assets/course/tool-kit2.js), for the other explorer tools. Open
+    points in docs/anp-needs-author.md ("Lab practical tool, tools v2 specimens").
+103. (2026-11-18) **Feedback loop builder on tools v2** (docs/tools-v2-standard.md; brief docs/tools-v2-anp-feedback-loops-brief.md).
+    Explore is three drawn loops from the bank: body temperature (`temperature-hot`, `temperature-cold`: a person, a
+    magnified patch of skin with a nerve ending, an arteriole, a sweat gland and skeletal muscle, the hypothalamus),
+    blood glucose (`glucose-high-insulin`, `glucose-low-glucagon`: a trunk with liver, pancreas, muscle and fat, a
+    magnified islet) and childbirth as positive feedback on its own tab (`dv-labor-oxytocin`: the uterus, cervix and
+    fetus, the spinal cord, the hypothalamus and posterior pituitary magnified). The student pushes the variable off
+    normal (the thermometer, the glucose meter, the baby's head); on release each of the seven parts acts in place in
+    order, named under the picture with the loop's own slot words, while the value is drawn on the body and on a monitor
+    trace against time (set point and normal range; for childbirth the stretch and the contractions, until birth ends
+    the loop). Test yourself holds all 49 loops with their Watch it work and build, classify and failure steps,
+    unchanged (the tool's own modes are a small switch in its panel). Uses AnpToolKit.kit2 unchanged ("kit2": true in
+    data/pages.json). Item ids, scoring, recording and deep links unchanged; open points in docs/anp-needs-author.md
+    (fl-*). Also fixed: Watch it work drew its gauge marker at NaN when a second loop opened after the body drawings had
+    loaded (the drawing callback ran before the marker's state was set).
+104. (2026-11-19) **Predict the change on tools v2** (docs/tools-v2-standard.md; brief docs/tools-v2-anp-predict-brief.md).
+    Explore is four drawn body systems, one knob each, where a change spreads link by link: an arteriole (squeeze the
+    wall: radius, resistance, blood flow; the end pressures stay the same), breathing (rate: blood CO2, H+, pH, O2
+    saturation a little; breath size the same), the kidney (ADH: aquaporins, water back, urine volume and concentration; the fluid coming
+    in stays the same) and the heart (venous return: filling, stretch, stroke volume, output; heart rate the same). The
+    cause line names the chain as far as it has reached and a takeaway comes when it settles. Test yourself holds all
+    377 scenarios, the setup, Run it and the summary unchanged. Uses AnpToolKit.kit2 unchanged ("kit2": true in
+    data/pages.json). Item ids, scoring, recording and deep links unchanged (?topic= and ?chapter= open the matching
+    Explore screen); open points in docs/anp-needs-author.md (px-*). Review round 1 (2026-11-19): the chain stops at
+    the first link not yet turned on a reversal; the arteriole's resistance and flow follow its radius at once and the flow
+    shows no factor (the circuit includes the capillary bed); one threshold for "moved"; Explore's files are their own
+    weight bucket.
+105. (2026-11-19) **3D anatomy on tools v2** (docs/tools-v2-standard.md; brief docs/tools-v2-anp-anatomy-3d-brief.md).
+    Explore is five regions of the real 3D body, one per tab (Skeleton; Brain and eyes, seen from the left side; Heart
+    and vessels; Lungs and airway; Abdomen and pelvis): the region's systems are drawn in full and every other
+    structure as a faint ghost. Tap a part: it glows where it is (the camera stays, so where it sits is on screen), its
+    name opens on a card beside it (the shared K.spots, projected from the 3D view; a piece of a group or pair is the
+    card's second line) and the cause line says where it is in a few words, a new `at` per structure held to the
+    ordering rule by the validator (data `explore.tabs`, 85 parts; the skin stays in Test yourself). A still of the
+    opening view holds the stage while the model loads and cross fades to it. Test yourself holds the whole decision 91
+    tool unchanged (Cards, the old Explore; Study; Quiz; Timed; the filters, now with the regions); one viewer serves
+    both. The shared viewer gained opt in hooks (fade, selectFly, fadeOthers, poster, settling, project of a piece, frame
+    with a side); the NREMT body map does not use them. Item ids, scoring, recording and deep links unchanged; new
+    `#body/<region>` and `#cards`. Open points in docs/anp-needs-author.md ("3D anatomy, tools v2 regions").

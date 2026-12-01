@@ -393,6 +393,79 @@ starts with `ApBio`. Template: the Anatomy & Physiology course (`docs/anp-spec.m
    `assets/theme.css`, white text 6.6:1, dark mode 12.3:1).
 31. (2026-10-20, `docs/frq-grader.md`) **AI FRQ grader, built and OFF.** "Grade my answer" beside the rubric self-score on each FRQ page (shared `assets/course/frq-grader.js`, Worker `/frq/grade`): Premium only, 10 a day, Claude then the Workers AI backup then the self-score, each point quoting the student's words. Self-scoring stays the default and is never removed; the grader is an estimate the student can overrule. Turned on only after its accuracy eval passes.
 32. (2026-10-26) **No Beta label.** Owner: "the label of beta should be removed". The Beta pill, badges and wording are gone site-wide and the course status is `live`; the "not yet reviewed by" note stays on every page and its site rule still checks it, and the course home's FAQ asks "Has this course been reviewed?".
+33. (2026-11-17, `docs/tools-v2-osmosis-brief.md`) **Osmosis rebuilt to tools v2** (branch
+   `claude/tools-v2-osmosis`, waiting for the owner's look). Explore: one control on the picture (solute outside),
+   two tabs (plant cell, animal cell), the settled result at once, a cause line; Test yourself keeps the Predict
+   challenges and the potato core questions and FRQ. New: `ApBioTools.studioKit2` (the course's kit adapter),
+   `"kit2": true` in `pages.json`, `ApBioMath.osmosis.equilibrium`, an `explore` block in the tool's data. Still
+   free. What Explore no longer does is listed as owner questions in the brief.
+34. (2026-11-18, `docs/tools-v2-simpson-diversity-brief.md`) **Simpson's diversity index rebuilt to tools v2**
+   (branch `claude/tools-v2-simpson-diversity`, waiting for the independent review). Explore: a drawn woodland plot,
+   a tray of five trees and Cut on the picture, a D gauge with the most D can be with that many species, a cause
+   line, Even it out. Test yourself: Calculate D (the old Practice, unchanged) and Build a community (the old goals).
+   New `explore` block in the tool's data, checked by the content check; still free.
+35. (2026-11-18, `docs/tools-v2-water-potential-brief.md`) **Water potential rebuilt to tools v2** (branch
+   `claude/tools-v2-water-potential`, waiting for the independent review). Explore: a plant cell in an open beaker,
+   a written sum on each (solute plus pressure, the total and a word), "Pressure in the cell" as the main knob and
+   "Solute outside" as a quiet second one, water arrows and a cause line that follow at once. Test yourself is the
+   old Practice mode, unchanged. Still free. What moved is listed in the brief and the owner log.
+36. (2026-11-18, `docs/tools-v2-hardy-weinberg-brief.md`) **Hardy-Weinberg rebuilt to tools v2** (branch
+   `claude/tools-v2-hardy-weinberg`, collects on `claude/tools-v2-all`, waiting for the independent review).
+   Explore: a bed of 100 snapdragons whose pollen and eggs carry R or W, one knob for p on the picture, three signs
+   that count the plants and a cause line with p², 2pq and q². Test yourself: "Set the alleles" (targets on a bed
+   that is not in bloom) and the unchanged calculations. New: an `explore` block and `targets` in the tool's data,
+   a `practice` part in `ApBioTools.studioKit2` (folded onto the one practice mechanism, Simpson's, when it was
+   integrated: one "What to practice" dropdown holds Set the alleles and each problem), the first sweep in `scripts/tools-v2/`. Still free. Decisions made
+   for the owner are in `docs/tools-v2-owner-log.md`. Review round 1 (blocked, fixed the same day): targets 1 and 3 on
+   a pea bed (complete dominance, `pea` in the data) so carriers are met; plants drawn as images, one `<use>` each;
+   countable plants; signs sized from their text; the pollen row is part of the control; a frame time check
+   (`scripts/tools-v2/hardy-weinberg-perf.mjs`).
+37. (2026-11-18, `docs/tools-v2-design-drills-brief.md`) **Design drills rebuilt to tools v2** (branch
+   `claude/tools-v2-design-drills`; review PASS 2026-11-18 (recheck 3), integrated on `claude/tools-v2-all`). The tool
+   had no free play; Explore is now a drawn bench of bean plants with two tabs: Fair test (tap what the test group
+   gets: water, plant food, warmth; every difference is ringed; the cause line says whether the difference can be
+   credited) and Sample size (plants per group, ±2 SE bars, New plants). Every drill of the 16 experiments is Test
+   yourself ("Experiment drills"), unchanged, with the same record ids. The kit adapter gained a part's own picture
+   (`stage` on a part). Still free. Decisions made for the owner are in `docs/tools-v2-owner-log.md`.
+38. (2026-11-19, `docs/tools-v2-chi-square-brief.md`) **Chi-square test rebuilt to tools v2** (branch
+   `claude/tools-v2-chi-square`, waiting for the independent review; not merged). Explore is a drawn choice chamber of
+   pill bugs on a lab bench (the AP behavior lab): two tabs (two chambers, df 1; four chambers, df 3); drag a bug into
+   another chamber; each chamber's sign counts the bugs drawn in it against the expected count; under it the χ² graph
+   (one coloured piece per chamber, the chance curve, the critical value from the formula sheet at p = 0.05 and its 5%
+   tail); "Let them wander" (the null true: about 1 run in 20 crosses the line); 40 or 80 bugs. The old Practice is
+   Test yourself, "Problems" (unchanged content, grading and record ids; its figure gained drawings of what was counted
+   and the formula sheet table); the old goals are Test yourself, "Challenges". Still free. Open point:
+   chi-crit-p01-df1 in `docs/apbio-needs-author.md`.
+39. (2026-11-19, `docs/tools-v2-rates-brief.md`) **Rates and percent change rebuilt to tools v2** (branch
+   `claude/tools-v2-rates`, waiting for the independent review; not merged). Explore: three tabs on a drawn bench.
+   Rate over time: the catalase apparatus (flask, delivery tube, cylinder over a trough, timer, readings on a
+   clipboard) with its graph; drag the end of an interval along the readings and the slope triangle, the oxygen band
+   in the cylinder and Δy ÷ Δt agree on every frame. Rate at a moment: a tangent on a smooth curve through the
+   readings. Percent change: two potato cores on balances, a ruler in tenths of the start. Test yourself: Problems
+   (the old Practice, unchanged, same record ids) and Challenges (the old goals and one for percent change). Still
+   free. Open points: needs-author `rates-formula-sheet`, `rates-explore-catalase`, `rates-tangent-estimate`.
+40. (2026-11-23, `docs/tools-v2-bio-confidence-intervals-brief.md`) **Confidence intervals and error bars rebuilt to
+   tools v2** (branch `claude/tools-v2-bio-confidence-intervals`, waiting for the independent review; not merged).
+   Explore: two trays of bean seedlings (full light, shade) against a measuring board and a clipboard graph of each
+   tray's mean ± 2 SE; drag the shade tray's mean, spread its plants from the tallest one, choose 5, 10 or 20 plants
+   (they sprout one by one and each error bar steps shorter), New sample. Every number is read from the plants as
+   drawn. Test yourself: Problems (the old Practice, unchanged, same record ids) and Challenges (the old goals and one
+   on chance flipping the verdict). Still free. Open point: needs-author `ci-explore-beans`.
+41. (2026-11-24, `docs/tools-v2-bio-descriptive-stats-brief.md`) **Descriptive statistics rebuilt to tools v2**
+   (branch `claude/tools-v2-bio-descriptive-stats`, waiting for the independent review; not merged). Explore: a tray
+   of radish seedlings lined up by height against a measuring board, the mean (blue) and median (amber) as lines
+   across it, the middle plant glowing, and a clipboard where the same plants are dots on a plank balanced at the
+   mean; drag any plant, add or remove one (3 to 10, fewer on a phone so each plant's column is 44 px). Review round
+   1 blocked, fixed 2026-11-24. Every number is read from the plants as drawn. Test yourself:
+   Problems (the old Practice, unchanged, same record ids) and Challenges (the old goals). Still free. Open point:
+   needs-author `ds-explore-radish`.
+42. (2026-11-24, `docs/tools-v2-bio-tree-reading-brief.md`) **Phylogenetic tree reading rebuilt to tools v2**
+   (branch `claude/tools-v2-bio-tree-reading`, waiting for the independent review; not merged). Explore: a drawn living
+   tree with the organisms at its tips (chordates, land plants, primates drawn to scale); tap two tips and glows run
+   down to their most recent common ancestor, tap a node and its branches swing round with nothing changing, and in
+   Traits a tick climbs to the branch where each shared derived trait arose. Test yourself: Place the traits and Build
+   a tree (the old record ids) and the questions (ids unchanged; the stimulus now reads the drawings left to right).
+   Still Premium. Open point: needs-author `tree-explore-v2`.
 
 ## 4. Map format (Phase 0)
 

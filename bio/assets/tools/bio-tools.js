@@ -98,11 +98,12 @@
       }, true); });
       var st = opts.stage ? stageSlot(opts.stage, { slug: slug, data: data }) : null;
       if(st){ app.appendChild(st.host); scopes.forEach(function(sc){ ['input', 'change'].forEach(function(t){ sc.addEventListener(t, function(){ st.redraw(); }); }); }); }
-      fn(app, data, { stage: st ? st.host : null, redraw: st ? st.redraw : function(){}, studio: studio });
+      var ctx = { stage: st ? st.host : null, redraw: st ? st.redraw : function(){}, studio: studio };
+      fn(app, data, ctx);
       if(st) st.redraw();
       if(studio){
         var so = opts.studio || {};
-        if(so.arrange) so.arrange(app, studio, slug, so); else if(so.sim) studioSim(app, studio, slug, so); else studioArrange(app, studio, slug, so);
+        if(so.kit2 && window.LevlKit2) studioKit2(app, studio, slug, typeof so.kit2 === 'function' ? so.kit2(ctx) : so.kit2); else if(so.arrange) so.arrange(app, studio, slug, so); else if(so.sim) studioSim(app, studio, slug, so); else studioArrange(app, studio, slug, so);
         // F6: a Reset / Start over that resets the stage goes to the stage's foot, as in the other courses.
         if(so.foot && studio.toFoot) studio.toFoot(studio.root.querySelectorAll(so.foot.join(', ')));
         return;
@@ -858,13 +859,13 @@
       // Share, "?" for the data, settings and reference (also in the menu, as the settings).
       std: true, lede: lede ? lede.textContent.trim() : '',
       // the second tab, named for what is in it
-      detailsTitle: ({ 'chi-square': 'Problem & critical values', 'confidence-intervals': 'Problem, formulas & settings',
-        'descriptive-stats': 'Problem & formulas', 'hardy-weinberg': 'Problem & equations', 'rates': 'Problem & formulas',
-        'simpson-diversity': 'Problem & formula', 'water-potential': 'Problem & formulas', 'graph-builder': 'What full credit needs',
-        'tree-reading': 'Trees & characters', 'design-drills': 'All drills' })[slug] || 'Data & settings',
+      detailsTitle: ({ 'chi-square': 'Numbers & critical values', 'confidence-intervals': 'Problem, formulas & settings',
+        'descriptive-stats': 'Problem & formulas', 'hardy-weinberg': 'Numbers & equations', 'rates': 'Numbers & formulas',
+        'simpson-diversity': 'Numbers & formula', 'water-potential': 'Numbers & formulas', 'graph-builder': 'What full credit needs',
+        'tree-reading': 'Trees & characters', 'design-drills': 'How it works', 'osmosis': 'Numbers & how it works' })[slug] || 'Data & settings',
       menu: {
         copyLink: function(){
-          var code = s.mode() === 'practice' ? s.root.querySelector('.ls-prac-code .bt-code b') : null;
+          var code = s.mode() === 'practice' || s.mode() === 'quiz' ? s.root.querySelector('.ls-prac-code:not([hidden]) .bt-code b') : null;
           return code ? location.origin + location.pathname + '?seed=' + code.textContent : location.origin + location.pathname;
         },
         report: { course: 'apbio', id: 'tool:' + slug },
@@ -918,16 +919,17 @@
     var h = o.hint || (explore ? { target: '.sk-grip', text: 'Drag a bar up or down' } : null);
     if(h && s.mode() !== 'practice') s.hint(h);
   }
-  function studioPractice(s, area, modes, only){
+  function studioPractice(s, area, modes, only, x){
     var stage = document.createElement('div'), why = document.createElement('div'), det = document.createElement('div');
     stage.className = 'ls-prac-stage'; why.className = 'ls-sec ls-prac-why'; det.className = 'ls-sec ls-prac-code';
     s.add('stage', stage, only); s.add('why', why, only); s.add('details', det, only);
     if(modes){ modes.classList.add('ls-prac-set'); s.add('details', modes, only); }
     area.classList.add('ls-prac');
     s.add('dock', area, only);
-    var m = only && only.mode, std = s.root.classList.contains('ls-std'), pick = null;
+    var m = only && only.mode, std = s.root.classList.contains('ls-std'), pick = null, lastTask = null, lastDone = null, lastPills = [];
     // The standard frame: new numbers or a worked problem, from one dropdown on the stage (skillTool's area.lsPick).
-    if(std && area.lsPick && s.picker){
+    if(x && x.noPick){ if(modes) modes.hidden = true; }
+    else if(std && area.lsPick && s.picker){
       var lp = area.lsPick;
       pick = s.picker({ label: 'Problem', groups: lp.groups, value: lp.value(), onChange: lp.onChange }, m);
       area.lsSync = function(){ pick.value(lp.value()); };
@@ -936,6 +938,7 @@
     function fresh(){
       var slot = area.querySelector(':scope > .bt-stage-slot');
       if(!slot) return;
+      lastDone = null; lastPills = [];
       stage.innerHTML = '';
       why.innerHTML = std ? '' : '<h3 class="ls-title-l">Worked solution</h3><p class="ls-sub">It appears here after you check your answers.</p>';
       if(std) s.done(false, m);
@@ -960,8 +963,10 @@
         done: function(){ return form.classList.contains('bt-finished'); } });
       if(std){
         var n = +(area.getAttribute('data-parts') || 0);
-        s.task({ kicker: pick ? (pick.value() === 'practice' ? 'Practice problem' : 'Worked problem') : 'Problem', title: longT(esc(text)),
-          todo: n > 1 ? 'Answer one part at a time.' : 'Answer, then Check.' }, m);
+        var pv = pick ? pick.value() : x && x.noPick && area.lsPick ? area.lsPick.value() : null;
+        lastTask = { kicker: pv ? (pv === 'practice' ? 'Practice problem' : 'Worked problem') : 'Problem', title: longT(esc(text)),
+          todo: n > 1 ? 'Answer one part at a time.' : 'Answer, then Check.' };
+        s.task(lastTask, m);
         s.caption('', m);
       } else s.caption(esc(text), m);
       s.pills([], 'left', m);
@@ -972,7 +977,8 @@
       why.innerHTML = '';
       why.appendChild(sol);
       var mm = /(\d+) of (\d+)/.exec(t);
-      if(mm) s.pills([{ html: mm[1] + ' of ' + mm[2] + ' right', tone: mm[1] === mm[2] ? 'good' : 'warn' }], 'left', m);
+      lastPills = mm ? [{ html: mm[1] + ' of ' + mm[2] + ' right', tone: mm[1] === mm[2] ? 'good' : 'warn' }] : [];
+      if(mm) s.pills(lastPills, 'left', m);
       var nx = area.querySelector('.bt-next .btn-press');
       if(nx) nx.classList.add('ls-btn', 'ls-pri');
       if(std){
@@ -987,9 +993,10 @@
         links.push({ label: 'Review your answers', onClick: function(){ s.done(false, m); } });
         if(les) links.push({ label: 'Read the lesson: ' + les.textContent.replace(/^\s*Lesson\s*/, '').trim(), href: les.getAttribute('href') });
         var all = mm && mm[1] === mm[2];
-        s.done({ kicker: all ? 'Solved' : 'Finished', title: mm ? esc(mm[1] + ' of ' + mm[2] + ' parts right the first time.') : 'Finished.',
+        lastDone = { kicker: all ? 'Solved' : 'Finished', title: mm ? esc(mm[1] + ' of ' + mm[2] + ' parts right the first time.') : 'Finished.',
           text: all ? 'Every part right on the first try.' : endP ? esc(endP.textContent) : 'The worked solution shows each part.',
-          next: again ? { label: again.textContent, onClick: function(){ again.click(); } } : null, links: links }, m);
+          next: again ? { label: again.textContent, onClick: function(){ again.click(); } } : null, links: links };
+        s.done(lastDone, m);
         return;
       }
       s.caption((mm ? '<b>' + mm[1] + ' of ' + mm[2] + ' parts right the first time.</b> ' : '') + 'The worked solution is under Why.', m);
@@ -997,6 +1004,11 @@
     if(window.MutationObserver) new MutationObserver(fresh).observe(area, { childList: true });
     area.addEventListener('bt-skill-done', function(){ setTimeout(checked, 0); });
     fresh();
+    // kit2: practice shares Test yourself with other parts; the adapter hides these and sets the task head again.
+    // On return the head, the score pill and the finished card (if the problem was finished) come back.
+    return { nodes: [stage, why, det, area],
+      resync: function(){ if(std && lastTask){ s.task(lastTask, m); s.caption('', m); } s.pills(lastPills, 'left', m); if(std && lastDone) s.done(lastDone, m); },
+      leave: function(){ if(std) s.done(false, m); s.pills([], 'left', m); } };
   }
 
   /* ------------------------------------------ Tool Studio: simulators */
@@ -1330,11 +1342,115 @@
     }
     if(window.MutationObserver) new MutationObserver(function(){ requestAnimationFrame(sync); }).observe(dock, { subtree: true, attributes: true, attributeFilter: ['class'] });
     sync();
+    // kit2: the questions share Test yourself with other parts, so the task head is set again when they come back.
+    if(st) st.resync = function(){ last = null; sync(); };
     return st;
   }
 
+  /* studioKit2(app, s, slug, o): the tools v2 arrangement (docs/tools-v2-standard.md), this course layer's adapter
+     for the shared kit (assets/course/tool-kit2.js, loaded by a page with "kit2": true in bio/data/pages.json).
+     T.mount(slug, fn, { studio: { kit2: o } }); the tool builds its own stage with the kit and hands it over:
+       o.stage    element   the picture with its controls on it and the lines around it. EXPLORE shows it alone,
+                            full width (no side panel, nothing graded).
+       o.ref      element   the reference behind "?" (how the model works, numbers, links).
+       o.parts    [{ value, label, dock: element, task: { kicker, title, todo } | fn }]   TEST YOURSELF parts that
+                            ask on the same picture: the question goes in the side panel (dock).
+                            stage: element (optional) is that part's own picture, shown in Test yourself in place
+                            of o.stage while the part is on (Design drills: each experiment's drawn setup).
+       o.questionsLabel     the name of the part that holds the page's stimulus questions and mini FRQ (they keep
+                            their own stage: the stimulus), when the tool built them (T.questions, T.frq).
+       A skills tool's practice problems (T.skillTool) are a part too, with their own stage (the problem's figure):
+                            { value: 'practice', label, practice: true } in o.parts places it (first when left out).
+                            Its problems (new numbers, each worked problem) are choices of the same one dropdown
+                            (named "Problem" when practice is the only part), and ?seed=... opens it. With
+                            onPicture: true the tool draws each problem on o.stage itself (its skillTool stage
+                            function), so o.stage stays in Test yourself and the practice's own stage stays hidden.
+       o.onShow(mode, part) after every switch: mode 'explore' | 'quiz', part the Test yourself part or null.
+     Two modes only: Explore and Test yourself. With more than one part, ONE dropdown on the stage ("What to
+     practice") picks it. #predict..., #questions and #frq open Test yourself on that part, as the old links did.
+     Returns { mode(), part(), go(mode, part) }; also at s.kit2. */
+  function studioKit2(app, s, slug, o){
+    var K = window.LevlKit2;
+    K.on(s);
+    var kids = Array.prototype.slice.call(app.children);
+    var qcard = kids.filter(function(k){ return k.classList.contains('bt-card') && k.querySelector('.bt-qs'); })[0] || null;
+    var frq = kids.filter(function(k){ return k.classList.contains('bt-frq'); })[0] || null;
+    ['.bt-draft', '.bt-intro'].forEach(function(sel){ kids.forEach(function(k){ if(k.matches(sel)) s.add('about', k); }); });
+    kids.forEach(function(k){ if(k.matches('details.bt-how')){ k.open = true; s.add('about', k); } });
+    studioKeep(s);
+    var parts = (o.parts || []).slice(), hasQ = !!(qcard || frq);
+    var area = kids.filter(function(k){ return k.classList.contains('bt-problem'); })[0] || null, pmodes = kids.filter(function(k){ return k.classList.contains('bt-modes'); })[0] || null;
+    var pp = parts.filter(function(p){ return p.practice; })[0] || null;
+    if(area && !pp){ pp = { value: 'practice', label: o.practiceLabel || 'Practice problems', practice: true }; parts.unshift(pp); }
+    if(!area && pp){ parts.splice(parts.indexOf(pp), 1); pp = null; }
+    if(hasQ) parts.push({ value: 'questions', label: o.questionsLabel || 'Questions', questions: true });
+    var quizOn = parts.length > 0, cur = { mode: 'explore', part: parts[0] ? parts[0].value : null };
+    function partOf(v){ return parts.filter(function(p){ return p.value === v; })[0] || parts[0] || null; }
+    s.add('stage', o.stage, quizOn ? { mode: 'explore quiz' } : null);
+    if(o.ref) s.add('details', o.ref);
+    parts.forEach(function(p){ if(p.stage) s.add('stage', p.stage, { mode: 'quiz' }); if(p.dock) s.add('dock', p.dock, { mode: 'quiz' }); });
+    var qst = null, qStage = null, qDock = null;
+    if(hasQ){
+      qst = studioQuestions(s, qcard, frq, { mode: 'quiz' }, o);
+      qStage = s.root.querySelector('.ls-q-stage'); qDock = s.root.querySelector('.ls-qs');
+    }
+    var prac = pp ? studioPractice(s, area, pmodes, { mode: 'quiz' }, { noPick: true }) : null, lp = pp && area.lsPick || null;
+    function isProb(v){ return !!lp && (v === 'practice' || /^set:/.test(v)); }
+    function pickVal(p){ return p.practice && lp ? lp.value() : p.value; }
+    var pick = null;
+    if(lp && (parts.length > 1 || lp.groups.length > 1 || lp.groups[0] && lp.groups[0].items.length > 1)){
+      // one dropdown: each problem of the practice part, then the other parts
+      // in the order of o.parts: parts listed after the practice are grouped under othersLabel ("More"), parts
+      // listed before it stay plain choices above it
+      var others = parts.filter(function(p){ return !p.practice; }), at = parts.indexOf(pp), groups = [];
+      function plain(list, label){ if(list.length) groups.push({ label: label, items: list.map(function(p){ return { value: p.value, label: p.label }; }) }); }
+      plain(parts.slice(0, at).filter(function(p){ return !p.practice; }), o.othersLabel || '');
+      groups.push({ label: pp.label, items: [].concat.apply([], lp.groups.map(function(g){ return g.items; })) });
+      plain(parts.slice(at + 1).filter(function(p){ return !p.practice; }), o.othersLabel || 'More');
+      pick = s.picker({ label: others.length ? 'What to practice' : 'Problem', groups: groups, value: pickVal(partOf(cur.part)),
+        onChange: function(v){
+          // back from another part to the same kind of problem: the problem it left (and its finished card) stays
+          if(isProb(v)){ var back = cur.part !== pp.value && v === lp.value(); show('quiz', pp.value, true); if(!back) lp.onChange(v); pick.value(v); }
+          else show('quiz', v, true); } }, 'quiz');
+      area.lsSync = function(){ if(cur.part === pp.value && pick.value() !== lp.value()) pick.value(lp.value()); };
+    } else if(parts.length > 1) pick = s.picker({ label: 'What to practice', items: parts.map(function(p){ return { value: p.value, label: p.label }; }), value: cur.part,
+      onChange: function(v){ show('quiz', v, true); } }, 'quiz');
+    function show(mode, part, user){
+      var p = partOf(part), quiz = mode === 'quiz' && !!p, pic = !quiz || !(p.questions || p.stage || p.practice && !p.onPicture), left = cur.part;
+      cur = { mode: quiz ? 'quiz' : 'explore', part: p ? p.value : null };
+      if(s.mode() !== cur.mode) s.mode(cur.mode);
+      o.stage.hidden = !pic;
+      s.root.classList.toggle('tk2-qs', quiz && pic);
+      parts.forEach(function(x){ if(x.dock) x.dock.hidden = !(quiz && x === p); if(x.stage) x.stage.hidden = !(quiz && x === p); });
+      if(qStage) qStage.hidden = !(quiz && p.questions);
+      if(qDock) qDock.hidden = !(quiz && p.questions);
+      if(prac){ prac.nodes.forEach(function(x, i){ x.hidden = !(quiz && p.practice) || (i === 0 && !!pp.onPicture); }); if(quiz && !p.practice && left === pp.value) prac.leave(); }
+      if(pick && quiz && pick.value() !== pickVal(p)) pick.value(pickVal(p));
+      if(quiz){
+        if(p.practice){ prac.resync(); }
+        else if(p.questions){ if(qst && qst.resync) qst.resync(); }
+        else { s.task(typeof p.task === 'function' ? p.task() : p.task || null, 'quiz'); s.caption('', 'quiz'); }
+      }
+      if(o.onShow) o.onShow(cur.mode, quiz ? cur.part : null);
+      if(user) event('apbio-tool-mode', { tool: slug, mode: quiz ? cur.part : 'explore' });
+    }
+    if(quizOn) s.modes({ items: [{ value: 'explore', label: 'Explore' }, { value: 'quiz', label: 'Test yourself' }], value: 'explore',
+      onChange: function(v){ show(v, cur.part, true); } });
+    // Whatever the tool left in #app goes behind "?".
+    Array.prototype.slice.call(app.children).forEach(function(k){ if(!k.classList.contains('bt-loading')) s.add('details', k); });
+    app.hidden = true;
+    var h = location.hash, start = { mode: 'explore', part: cur.part };
+    if(hasQ && /^#(questions|frq)\b/.test(h)) start = { mode: 'quiz', part: 'questions' };
+    else parts.forEach(function(p){ if(!p.questions && new RegExp('^#' + p.value + '\\b').test(h)) start = { mode: 'quiz', part: p.value }; });
+    if(pp && seedFromUrl()) start = { mode: 'quiz', part: pp.value };
+    s.mode(start.mode);
+    show(start.mode, start.part, false);
+    s.kit2 = { mode: function(){ return cur.mode; }, part: function(){ return cur.part; }, go: function(m, p){ show(m, p == null ? cur.part : p, false); } };
+    return s.kit2;
+  }
+
   window.ApBioTools = {
-    stdPicker: stdPicker,
+    stdPicker: stdPicker, studioKit2: studioKit2,
     studioVirtual: studioVirtual, studioKeep: studioKeep, firstSentence: firstSentence,
     esc: esc, F: F, nid: nid, mount: mount, slider: slider, choiceSelect: choiceSelect, announcer: announcer,
     plot: plot, barPath: barPath, niceMax: niceMax, niceStep: niceStep, dataTable: dataTable, wrapTables: wrapTables, box: box,

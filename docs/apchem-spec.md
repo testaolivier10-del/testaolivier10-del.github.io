@@ -384,6 +384,37 @@ Chemistry science gets an independent accuracy check, as A&P and ochem do.
     the per-quantity cards are in Details. Shared drill: a first step that repeats the question is not repeated
     as the caption.
 
+29. (2026-11-18, tools v2; `docs/tools-v2-units-sig-figs-brief.md`, branch `claude/tools-v2-units-sig-figs`, not
+    merged) **Units and significant figures is the first chemistry tool on the v2 kit.** The course adapter is
+    `ApChemTools.studioKit2` (chem-tools.js; a page opts in with `"kit2": true` in pages.json, and the build then
+    loads `tool-kit2.*`). Explore has two tabs: units cancelling in a chain of factor cards on a board next to a
+    flask of water, and reading a graduated cylinder through a magnifier (digits from the marks plus one estimated),
+    then pouring the same water into a second cylinder with coarser marks (review round 1: no beaker is read). The old setup puzzle moved to Test yourself ("Set it up", not graded) beside the graded
+    problems, whose items, grading and record ids are unchanged. The grader's units are more forgiving for every
+    chemistry question (g/ml, per, KJ, atmospheres, a stray full stop, a middle dot as the times sign; not ML,
+    which is megalitre).
+30. (2026-11-23, tools v2; `docs/tools-v2-chem-ice-tables-brief.md`, branch `claude/tools-v2-chem-ice-tables`, not
+    merged) **ICE tables on the kit.** `ice-table-drills` gets `"kit2": true`. Explore is one screen: a sealed flask
+    of real molecules (H₂ + I₂, K<sub>c</sub> 54.3 at 430 °C; N₂O₄, K<sub>p</sub> 0.146 at 25 °C), x as a knob on a
+    rail under it, each step one reaction event drawn where it happens, the ICE table on a clipboard filled from the
+    drawn molecules, and a Q gauge beside the flask with K as a notch; sized from the screen height (review round 1). The drill is Test yourself, unchanged
+    (ids, `?seed=`, `#quiz`). The adapter gains `placed: true` for a part that put itself in the frame. Data:
+    `explore` in the tool's json, checked by its validator. Open: needs-author `ice-explore-n2o4`.
+31. (2026-11-24, tools v2; `docs/tools-v2-chem-buffers-brief.md`, branch `claude/tools-v2-chem-buffers`, integrated on `claude/tools-v2-all`)
+    **Buffers on the kit.** `buffer-drills` gets `"kit2": true`. Explore is one screen: a buffer beaker (acetic acid or
+    ammonia, 5 or 10 mmol of each form in 100 mL) and a plain water beaker under a rack of 1.0 M HCl and NaOH droppers;
+    one tap is 1.0 mL (1.0 mmol, one particle) into each. The particles are drawn with their atoms and trade an H⁺ where
+    they meet; each beaker's pH meter reads its drawn particles (`ApChemMath.bufferMeter`: Henderson-Hasselbalch in the
+    1 : 10 to 10 : 1 range, the exact pH elsewhere). The drill is Test yourself, unchanged (ids, `?seed=`, `#quiz`). Data:
+    `explore` in the tool's json, checked by its validator. Open: needs-author `buffer-explore`.
+32. (2026-11-24, tools v2; `docs/tools-v2-chem-q-vs-k-brief.md`, branch `claude/tools-v2-chem-q-vs-k`, integrated on `claude/tools-v2-all`)
+    **Q vs K on the kit.** `q-vs-k` gets `"kit2": true`. Explore is one screen: a glass cylinder with a piston holding
+    countable particles (A + B ⇌ AB, K<sub>c</sub> 2.5; CaCO₃(s) ⇌ CaO(s) + CO₂(g), K<sub>p</sub> 0.22 at 800 °C), a tray
+    of cups (three gas particles or one lump per press; a tap on a particle takes three out), a dial with K as a notch and
+    an arrow under the equation, all read from what is drawn; the reaction runs event by event to the whole counts
+    nearest K; the piston 0.50 to 1.50 L. The drill is Test yourself, unchanged (ids, `?seed=`, `#quiz`). Data: `explore`
+    in the tool's json, checked by its validator. Open: needs-author `qk-explore`.
+
 ## 8. Open items for the owner
 
 - **Launch checklist (only you can do).** The course is published (free parts live, Premium shows

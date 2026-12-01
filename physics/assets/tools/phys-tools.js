@@ -29,6 +29,7 @@
        drill(app, data, { slug, generate, types, extra, onVol })
      Explore, then test yourself (apchem decision 21):
        modes(app, { explore(pane), quiz(pane), studio? }) the two-mode switch
+         (studio: { kit2(pane, s) -> { stage, ref, about } }: a tools v2 Explore, see studioKit2)
        studioPane(pane, studio, { stage, dock, caption, why, details })
        cue(text) "Start here"; moreHtml(inner) "More options"; explain(el, head, body) one line + "Why?"
      Recording: record(slug, items) -> ApPhysCore.toolResult, so every item
@@ -517,6 +518,9 @@
        row    { row, cells: [cell...] }    one row of an ICE table, a cell per species
        coef   { row, cells: [cell...] }    the change row, typed as −x, +2x, 0
        choice { options, optionsHtml?, correct, fixed?, why: [...] }
+       task   { html?, check(api) -> { blank, ok, note }, reveal(api)?, shown? }   a step the tool grades
+                                           itself (an action on its figure); a context with only: true is
+                                           offered only when its kind is picked (never in "Any kind")
      Each step is checked on its own; a wrong answer gets the feedback for
      the specific slip it matches, and the student can try again or show the
      answer. The first try is what is recorded, as "<slug>:<context>:<step>".
@@ -543,8 +547,10 @@
     var sd = studioDrill(app, area, o);
     // The standard frame: the kind of problem is the scenario picker on the stage (the select it drives stays, out of sight).
     if(sd && sd.std && kp) sd.picker(kp, kinds, o.typeLabel || 'Problem type', function(v){ type = v; seed = freshSeed(); draw(true); });
-    function pickable(){ return contexts.filter(function(c){ return !type || (c.types ? c.types.indexOf(type) > -1 : c.mode ? c.mode === type : c.kind === type); }); }
-    function pickCtx(r){ var ok = pickable(); return r.pick(ok.length ? ok : contexts); }
+    // A context with only: true is offered only when its kind is picked, never in "Any kind" (so the problems a
+    // ?seed= link opens stay the same; Motion graphs' Match the graph, docs/tools-v2-phys-motion-graphs-brief.md).
+    function pickable(){ return contexts.filter(function(c){ return !type ? !c.only : (c.types ? c.types.indexOf(type) > -1 : c.mode ? c.mode === type : c.kind === type); }); }
+    function pickCtx(r){ var ok = pickable(); return r.pick(ok.length ? ok : contexts.filter(function(c){ return !c.only; })); }
     function draw(focus){
       var r = M.rng(seed), ctx = pickCtx(r), p = o.generate(r, ctx, type || undefined), results = [];
       area.innerHTML = '<div class="bt-prob-head"><h2 id="' + gid + '-h" tabindex="-1">' + esc(o.title ? o.title(p) : 'Practice problem') + '</h2><p class="bt-code">Problem code <b>' + seed + '</b> <a href="?seed=' + seed + '">Link to this problem</a></p></div>' +
@@ -575,6 +581,8 @@
             var id = sid + '-o' + k;
             return '<div class="bt-radio cd-opt" data-k="' + k + '"><input type="radio" name="' + sid + '" id="' + id + '" value="' + k + '"><label for="' + id + '">' + (s.optionsHtml ? '<span class="cd-pic-n">Picture ' + (n + 1) + '</span>' + s.optionsHtml[k] : s.options[k]) + '</label></div>';
           }).join('') + '</fieldset>';
+        } else if(s.kind === 'task'){
+          body = s.html || '';
         } else {
           body = '<p class="bt-small cd-rowhint">Type each value in the ' + esc(s.row) + ' row of the table.</p>';
         }
@@ -624,9 +632,10 @@
           if(s.kind === 'num' || s.kind === 'vol'){ input.value = shownNum(s.cell, s.d); if(range){ range.value = String(s.cell.answer); if(o.onVol) o.onVol(s.cell.answer, s, api); } }
           else if(s.kind === 'row') s.cells.forEach(function(c, k){ if(rowInputs[k]) rowInputs[k].value = M.fmt(c.answer, 3); });
           else if(s.kind === 'coef') s.cells.forEach(function(c, k){ if(rowInputs[k]) rowInputs[k].value = coefText(c.answer); });
+          else if(s.kind === 'task'){ if(s.reveal) s.reveal(api); }
           else { var c = el.querySelector('input[value="' + s.correct + '"]'); if(c) c.checked = true; }
           el.classList.add('is-shown');
-          fb.innerHTML = '<span class="phys-mark no">Shown</span> The answer is filled in. ' + (s.kind === 'choice' ? s.why[s.correct] : '');
+          fb.innerHTML = '<span class="phys-mark no">Shown</span> ' + (s.kind === 'task' ? (s.shown || '') : 'The answer is filled in. ' + (s.kind === 'choice' ? s.why[s.correct] : ''));
           lock(); next(false);
         }
         function check(){
@@ -648,6 +657,11 @@
               else if(!g.ok){ ok = false; notes.push('<b>' + esc(who) + ':</b> ' + (g.why || (s.kind === 'coef' ? 'Write the change as a multiple of x, from the coefficient: −x, +2x.' : 'Not this value. Recheck the arithmetic.'))); }
               rowInputs[k].classList.toggle('is-wrong', !!raw && !g.ok); rowInputs[k].classList.toggle('is-right', !!g.ok);
             });
+          } else if(s.kind === 'task'){
+            // a step the tool grades itself (Motion graphs' Match the graph): s.check(api) -> { blank, ok, note }
+            var gt = s.check(api) || { blank: true };
+            if(gt.blank){ fb.innerHTML = '<span class="bt-small">' + (gt.note || 'Do the task first.') + '</span>'; return; }
+            ok = !!gt.ok; if(gt.note) notes.push(gt.note);
           } else {
             var c = el.querySelector('input:checked');
             if(!c) blank = true;
@@ -657,7 +671,7 @@
           tries++;
           if(ok){
             el.classList.add('is-right');
-            fb.innerHTML = '<span class="phys-mark ok">Correct</span> ' + (s.kind === 'choice' ? notes[0] : '');
+            fb.innerHTML = '<span class="phys-mark ok">Correct</span> ' + (s.kind === 'choice' || s.kind === 'task' ? notes[0] || '' : '');
             lock(); next(tries === 1);
             return;
           }
@@ -718,23 +732,49 @@
       if(o.onShow) o.onShow(m);
     }
     bar.addEventListener('click', function(e){ var b = e.target.closest('.bt-mode'); if(b) show(b.getAttribute('data-m'), true); });
-    var st = studioOf(app);
+    var st = studioOf(app), kit2 = !!(st && o.studio && o.studio.kit2 && window.LevlKit2);
     o.explore(ex);
     var start = 'explore';
     try{
       if(seedFromUrl() || /#quiz\b/.test(location.hash)) start = 'quiz';
-      else if(localStorage.getItem(key) === 'quiz') start = 'quiz';
+      // tools v2: every visit lands on Explore (a link still opens Test yourself)
+      else if(!kit2 && localStorage.getItem(key) === 'quiz') start = 'quiz';
     }catch(e){}
     if(st){
       var eb = bar.querySelector('[data-m="explore"]');
       if(/^Explore\b/.test(eb.textContent)) eb.textContent = 'Explore';
       st.modes({ el: bar, value: start });
       // After the switch, so the arrangement knows the mode it opens on.
-      if(o.studio && o.studio.explore) o.studio.explore(ex, st);
-      stdExplore(st, eb.textContent.trim());
+      if(kit2) studioKit2(ex, st, o.studio.kit2(ex, st));
+      else {
+        if(o.studio && o.studio.explore) o.studio.explore(ex, st);
+        stdExplore(st, eb.textContent.trim());
+      }
     }
     show(start, false);
     return { explore: ex, quiz: qz, show: show, bar: bar };
+  }
+  /* studioKit2(pane, s, k): the tools v2 arrangement (docs/tools-v2-standard.md), this course layer's adapter for the
+     shared kit (assets/course/tool-kit2.js, loaded by a page with "kit2": true in physics/data/pages.json; first used
+     by Torque balance, docs/tools-v2-phys-torque-balance-brief.md). The same pattern as ApChemTools.studioKit2 (the
+     tool builds its own stage with the kit and hands it over), with Test yourself left on the shared drill, as
+     ApCalcTools.studioKit2 does. A trainer passes modes(app, { ..., onShow, studio: { kit2: function(pane, s){
+     return { stage, ref, about }; } } }):
+       k.stage   element    the picture with its controls on it and the lines around it. EXPLORE shows it alone,
+                            full width (no side panel, nothing graded, no task line).
+       k.ref     element    the reference behind "?" in Explore (how it works, the numbers, the settings).
+       k.about   [element]  moved to About.
+     TEST YOURSELF is unchanged: the drill arranges itself on the same frame (studioDrill), its records, ?seed= and
+     #quiz too. Every visit lands on Explore (no mode memory). The tool hears each switch through modes({ onShow }).
+     Other trainers (no kit2) are untouched. */
+  function studioKit2(pane, s, k){
+    var K = window.LevlKit2, only = { mode: 'explore' };
+    K.on(s);
+    s.add('stage', k.stage, only);
+    if(k.ref) s.add('details', k.ref, only);
+    (k.about || []).forEach(function(el){ if(el) s.add('about', el); });
+    Array.prototype.slice.call(pane.children).forEach(function(c){ if(c !== k.stage && c !== k.ref && c.textContent.trim()) s.add('details', c, only); });
+    return s;
   }
   /* Motion off? (site toggle or the OS setting) */
   function reduced(){
@@ -990,7 +1030,7 @@
   function sayHead(el){ var h = el && el.querySelector('.bt-say-h'); return h ? h.innerHTML : ''; }
 
   window.ApPhysTools = {
-    stdPicker: stdPicker,
+    stdPicker: stdPicker, studioKit2: studioKit2,
     studioOf: studioOf, studioPane: studioPane, sayHead: sayHead, sceneAsk: sceneAsk,
     modes: modes, reduced: reduced, cue: cue, moreHtml: moreHtml, explain: explain,
     esc: esc, F: F, nid: nid, mount: mount, frame: frame, kindPicker: kindPicker, keepGoing: keepGoing, slider: slider, choiceSelect: choiceSelect, announcer: announcer,

@@ -72,18 +72,22 @@
       teaches: 'Curved arrows, formal charge, octets',
       topic: ['curved-arrows', 'sn2', 'formal-charge'],
       terms: ['curved-arrow', 'formal-charge', 'octet-rule'],
-      studio: true
+      studio: true,
+      kit2: true,    // tools v2 (docs/tools-v2-arrow-pusher-brief.md)
+      css: ['push-board']   // the shared electron pushing board (ochem/assets/push-board.js)
     },
     {
       slug: 'resonance',
       name: 'Resonance Explorer',
       icon: ICONS.resonance,
-      tagline: 'Find every valid resonance form, and rank them.',
+      tagline: 'Push electrons. See the forms and the real molecule.',
       blurb: 'Move electrons to find every resonance form of a molecule.',
       teaches: 'Delocalization, contributor weighting',
       topic: ['resonance', 'conjugate'],
       terms: ['resonance-structures', 'major-contributor', 'resonance-hybrid'],
-      studio: true
+      studio: true,
+      kit2: true,    // tools v2 (docs/tools-v2-resonance-brief.md)
+      css: ['push-board']   // the shared electron pushing board (ochem/assets/push-board.js)
     },
     {
       slug: 'viewer-3d',
@@ -94,7 +98,8 @@
       teaches: 'VSEPR, hybridization, stereochemistry',
       topic: ['molecular-geometry', 'hybridization', 'bonding'],
       terms: ['vsepr-theory', 'hybridization', 'wedge-and-dash-notation'],
-      studio: true
+      studio: true,
+      kit2: true     // tools v2 (docs/tools-v2-viewer-3d-brief.md)
     },
     {
       slug: 'conformations',
@@ -105,19 +110,21 @@
       teaches: 'Torsional strain, A-values, chair flips',
       topic: ['conformational-analysis', 'newman', 'ring-flips'],
       terms: ['newman-projection', 'torsional-strain', 'gauche', 'a-value'],
-      studio: true
+      studio: true,
+      kit2: true     // tools v2 (docs/tools-v2-standard.md): the page also loads the shared kit and the tool's own CSS
     },
     {
       slug: 'reaction-predictor',
       name: 'Reaction Predictor',
       icon: ICONS.flask,
-      tagline: 'SN1, SN2, E1 or E2 — and why, factor by factor.',
+      tagline: 'SN1, SN2, E1 or E2, and why, factor by factor.',
       blurb: 'Pick a substrate and a reagent and see whether it goes SN1, SN2, E1 or E2.',
       teaches: 'Substitution vs. elimination',
       topic: ['sn1', 'sn2', 'e1', 'e2'],
       terms: ['sn1-reaction', 'sn2-reaction', 'e1-reaction', 'e2-reaction'],
-      // Tool Studio layout (docs/tools-calm.md): the calm stage + dock frame.
-      studio: true
+      studio: true,
+      kit2: true,    // tools v2 (docs/tools-v2-reaction-predictor-brief.md)
+      css: ['push-board']   // the shared board's look: balls, electrons, arrows, names (ochem/assets/push-board.js)
     },
     {
       slug: 'acid-base',

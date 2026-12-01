@@ -825,9 +825,9 @@ ${isTool ? `${toolBand({ key: 'anp', up: '../../', slug: entry.slug, title: entr
   ${teas ? `<p class="anp-disclaimer">${esc(TEAS_DISCLAIMER)}</p>` : ''}
 </main>
 ${footer(depth)}
-${HUB_PAGES.has(entry.slug) && !isTool ? `<link rel="stylesheet" href="${depth}../assets/course/base.css">\n<link rel="stylesheet" href="${depth}../assets/course/hub.css">\n<script src="${depth}../assets/course/hub.js" defer></script>\n` : ''}${isTool ? `<link rel="stylesheet" href="${depth}assets/tools/tool-kit.css">\n` : ''}${isTool && entry.studio ? `<link rel="stylesheet" href="${depth}../assets/course/tool-studio.css">\n` : ''}${(entry.extraCss || []).map(f => `<link rel="stylesheet" href="${depth}assets/${f}">\n`).join('')}<link rel="stylesheet" href="${depth}assets/${entry.css}">
+${HUB_PAGES.has(entry.slug) && !isTool ? `<link rel="stylesheet" href="${depth}../assets/course/base.css">\n<link rel="stylesheet" href="${depth}../assets/course/hub.css">\n<script src="${depth}../assets/course/hub.js" defer></script>\n` : ''}${isTool ? `<link rel="stylesheet" href="${depth}assets/tools/tool-kit.css">\n` : ''}${isTool && entry.studio ? `<link rel="stylesheet" href="${depth}../assets/course/tool-studio.css">\n` : ''}${isTool && entry.studio && entry.kit2 ? `<link rel="stylesheet" href="${depth}../assets/course/tool-kit2.css">\n` : ''}${(entry.extraCss || []).map(f => `<link rel="stylesheet" href="${depth}assets/${f}">\n`).join('')}<link rel="stylesheet" href="${depth}assets/${entry.css}">
 <script src="${depth}../assets/report-question.js" defer></script>
-${[...(study ? ['course/study.js'] : []), ...(['practice', 'review', 'exams', 'dashboard'].includes(entry.slug) ? ['course/flags.js'] : []), ...(entry.siteScripts || [])].map(f => `<script src="${depth}../assets/${f}" defer></script>\n`).join('')}${tail({ depth, section, extra: ['anp-questions.js', ...(extraScripts || []), ...(isTool ? ['tools/tool-kit.js'] : []), ...(entry.extraScripts || []), entry.script], premium: true, site: isTool && entry.studio ? ['course/tool-studio.js'] : [] })}
+${[...(study ? ['course/study.js'] : []), ...(['practice', 'review', 'exams', 'dashboard'].includes(entry.slug) ? ['course/flags.js'] : []), ...(entry.siteScripts || [])].map(f => `<script src="${depth}../assets/${f}" defer></script>\n`).join('')}${tail({ depth, section, extra: ['anp-questions.js', ...(extraScripts || []), ...(isTool ? ['tools/tool-kit.js'] : []), ...(entry.extraScripts || []), entry.script], premium: true, site: isTool && entry.studio ? ['course/tool-studio.js', ...(entry.kit2 ? ['course/tool-kit2.js'] : [])] : [] })}
 </body>
 </html>
 `;
@@ -1179,6 +1179,29 @@ function publishedTool(file) {
       const fx = fixSvg(C.figures[id], C.figures[id].labels);
       if (fx) f.fixSvg = fx.replace('class="anp-fix"', 'class="lp-fix"');
     }
+  }
+  /* The lab practical's Explore specimens (tools v2, docs/tools-v2-anp-lab-practical-brief.md): each specimen
+     carries its clean picture (figures/specimens/, scripts/build-lab-specimens.py) and crop, the figure's credit
+     (adapted: labels hidden), and for each spot the label's name, accepted names and the side its printed label was
+     on (where the card opens). */
+  if (file === 'lab-specimens.json') {
+    const L = JSON.parse(readFileSync(join(C.data, 'tools', 'lab-practical.json'), 'utf8'));
+    const ix = JSON.parse(readFileSync(join(C.data, '..', 'figures', 'specimens', 'index.json'), 'utf8'));
+    d.specimens = d.specimens.filter(sp => {
+      const set = L.sets.find(x => x.id === sp.set), n = set ? set.stations.findIndex(st => st.figure === sp.figure) : -1;
+      if (n < 0 || !C.built.has(set.stations[n].topic) || !ix[sp.figure]) return false;
+      const st = set.stations[n], f = L.figures[sp.figure];
+      Object.assign(sp, { station: n + 1, topic: st.topic, chapter: set.chapter, title: set.title, crop: ix[sp.figure].crop,
+        src: `figures/specimens/${sp.figure}.webp`, avif: `figures/specimens/${sp.figure}.avif`, alt: f.alt,
+        attribution: C.figures[sp.figure] ? attribution(C.figures[sp.figure], { adapted: true }).html : f.credit });
+      for (const s of sp.spots) {
+        const l = st.labels.find(x => x.id === s.label);
+        Object.assign(s, { name: l.name, accept: l.accept || [], side: l.box[0] + l.box[2] / 2 < s.at[0][0] ? 'left' : 'right' });
+      }
+      delete sp.erase;
+      return true;
+    });
+    delete d.about;
   }
   /* Pathways traced on a real figure (data/pathway-traces.json, tools
      upgrade 2026-10): the figure, the step points, and its label boxes (later

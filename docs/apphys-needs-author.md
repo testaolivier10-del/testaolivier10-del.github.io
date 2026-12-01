@@ -159,6 +159,19 @@ inline stimuli are the source of record, and `kick-components.svg` has a hand ed
 undo (u1). Port to `scripts/apphys-figures/` only if figures will be regenerated. Likewise the unit
 authors' item builders were scratch scripts: edit the JSON directly (ids are positional).
 
+## torque-balance-v2: the rebuilt torque balance tool (open, review)
+
+Tools v2 rebuild (`docs/tools-v2-phys-torque-balance-brief.md`, 2026-11-23). For a physics teacher to confirm:
+- The picture's torque numbers are about the fulcrum with the stick level (the moment it starts to turn); while it
+  turns, every weight's lever arm is r cos θ, so the numbers are not redrawn per degree. Said in "?".
+- The stick is only let go once the supports have brought it level, so a balanced stick stays level. With the pivot
+  on the stick's line a balanced stick is in neutral equilibrium (it would also rest at a tilt); the tool never
+  shows that case. Should a later tool teach "balanced does not mean level"?
+- The inertia stands treat the sliders as point masses (I = I<sub>hub</sub> + 2 m d²), as the old tool did; the
+  sliders' own I about their centres is neglected. The 0.80 m drop and the 0.040 m pulley are the old values.
+- The angle marked at the hook is the acute angle between the stick and the pull; τ = r F sin θ uses the angle
+  between r and F. "?" says sin θ = sin(180° − θ), so either gives the torque.
+
 ## Resolved
 
 - **og-image** (2026-10-12): `physics/assets/og-image.png` rendered with
@@ -187,3 +200,17 @@ authors' item builders were scratch scripts: edit the JSON directly (ids are pos
   were built and checked after the change (`EXAM_NUMBERS`, form tests pass).
 - **"centre of mass" search alias** (launch): dropped; the site's spelling rule reads glossary aliases as
   visible text.
+
+## motion-graphs-v2: the rebuilt motion graphs tool (open, review)
+
+Tools v2 rebuild (`docs/tools-v2-phys-motion-graphs-brief.md`, 2026-11-24). For a physics teacher to confirm:
+- The track is 10 m (−5 m to +5 m) with the motion detector at one end, kept from the first version because the
+  Match targets and drills use those numbers. A classroom detector reads about 0.15 m to 3.5 m (Vernier Go Direct,
+  cart channel; 6 m for older models). "?" says so. Shorten the track (and rescale the targets) or keep it?
+- A hand drive's v and a are least squares slopes over ±0.2 s (v) and ±0.4 s (a) of positions taken every 0.05 s
+  (the first version used ±0.15 s and ±0.25 s). Real detector software smooths over a few points too; are these
+  windows a fair picture of what a lab detector shows?
+- At an end stop the cart stops dead: v drops to 0 at once and the a spike is not drawn (too narrow). A real cart
+  bounces or is caught by a magnet. Keep it as an idealised stop?
+- "turns" marks where v changes sign (a hand drive needs |v| over 0.12 m/s on each side first, so a pause is not
+  a turn). Fair, or should a pause followed by going back also be named?

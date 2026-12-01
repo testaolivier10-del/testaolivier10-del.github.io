@@ -937,7 +937,7 @@ ${tail({ depth, section: '' })}
   }
   const toolLive = entry => existsSync(join(C.data, 'tools', `${entry.slug}.json`)) && toolData(entry).live;
   // Tools that draw the live particle beaker (docs/tools-upgrade.md, "Chem live beaker API").
-  const BEAKER_TOOLS = new Set(['titration-curve-reader', 'buffer-drills', 'q-vs-k', 'ice-table-drills', 'particle-diagrams']);
+  const BEAKER_TOOLS = new Set(['titration-curve-reader', 'buffer-drills', 'ice-table-drills', 'particle-diagrams']);
   function toolShell(t) {
     const depth = '../', path = `tools/${t.slug}.html`, url = `${SITE}${BASE}${path}`;
     const scriptOk = existsSync(join(ROOT, 'chem', 'assets', 'tools', `${t.slug}.js`));
@@ -964,8 +964,8 @@ ${toolBand({ key: 'apchem', up: '../../', slug: t.slug, title: t.name, hand: esc
     : `<p class="chem-soon">This tool arrives with its unit. Meanwhile, read the <a href="../learn.html">free notes</a>.</p>`}</div>
 </main>
 ${footer(depth, `tool:${t.slug}`)}
-<link rel="stylesheet" href="${depth}assets/tools/chem-tools.css">${cssOk ? `\n<link rel="stylesheet" href="${depth}assets/tools/${t.slug}.css">` : ''}${t.studio ? `\n<link rel="stylesheet" href="${depth}../assets/course/tool-studio.css">` : ''}
-${tail({ depth, section: 'tools', extra, premium: true, site: t.studio ? ['course/tool-studio.js'] : [] })}
+<link rel="stylesheet" href="${depth}assets/tools/chem-tools.css">${cssOk ? `\n<link rel="stylesheet" href="${depth}assets/tools/${t.slug}.css">` : ''}${t.studio ? `\n<link rel="stylesheet" href="${depth}../assets/course/tool-studio.css">` : ''}${t.studio && t.kit2 ? `\n<link rel="stylesheet" href="${depth}../assets/course/tool-kit2.css">` : ''}
+${tail({ depth, section: 'tools', extra, premium: true, site: t.studio ? ['course/tool-studio.js', ...(t.kit2 ? ['course/tool-kit2.js'] : [])] : [] })}
 </body>
 </html>
 `;
