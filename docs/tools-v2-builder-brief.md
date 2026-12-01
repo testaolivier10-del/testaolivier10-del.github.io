@@ -14,6 +14,19 @@ Speed rules (owner 2026-11-23: faster, same quality):
 - Run one width per process, never several heavy checks at once, and stop servers as soon as a run ends.
 - Simpler tools go first in the queue; the slow 3D and NREMT patient tools are not started two at a time.
 
+## The goal (owner 2026-11-30, read first)
+
+Each tool is built to teach its one idea as well as possible. The standard's rules serve that goal; they are not a
+checklist to pass for its own sake. Build from "what does a student need to see and do to get this idea", and judge
+every choice by whether it helps the student learn.
+
+Reviews: block only for (1) wrong or misleading content (science, math, wording that teaches a misconception),
+(2) the tool not teaching its idea clearly (the main picture or control hides or muddles the concept), or (3) the tool
+broken or unusable on a common device (phone, laptop, keyboard). Everything else (small spacing, a one-frame glitch,
+a label a few px close, polish) is listed as should fix; the builder fixes it in the same pass and it needs no new
+review round. A recheck checks only the must fixes and anything new they changed; the full ten-width sweep is the
+builder's job before integration.
+
 ## Builder
 
 Setup: `cd /home/claude/testaolivier10-del.github.io && git fetch origin claude/tools-v2-all && git worktree add
