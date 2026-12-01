@@ -850,12 +850,13 @@
     });
     function goOwn(inp, outEl){
       var s = inp.value.trim().replace(/\bt\b/g, 'x'), r = s ? M.read(s, { vars: ['x'] }) : null;
-      if(!r || !r.ok){ outEl.innerHTML = '<span class="calc-expr-err">' + esc(r ? r.error : 'Type a function of t first, for example sin(t) + t/2.') + '</span>'; return; }
-      var f = M.fn(s), bad = 0; for(var i = 0; i <= 80; i++) if(!isFinite(f(-4 + 8 * i / 80))) bad++;
-      if(bad > 2){ outEl.innerHTML = '<span class="calc-expr-err">That function is not defined on all of −4 ≤ t ≤ 4. Try another.</span>'; return; }
+      if(!r || !r.ok){ outEl.innerHTML = st.ownMsg = '<span class="calc-expr-err">' + esc(r ? r.error : 'Type a function of t first, for example sin(t) + t/2.') + '</span>'; return; }
+      // the area must be finite: defined (and not blowing up) all along −4 ≤ t ≤ 4, so 1/t or ln(t) gets a message, not a curve
+      var f = M.fn(s), bad = 0; for(var i = 0; i <= 400; i++){ var v = f(-4 + 8 * i / 400); if(!isFinite(v) || Math.abs(v) > 1e4) bad++; }
+      if(bad){ outEl.innerHTML = st.ownMsg = '<span class="calc-expr-err">That function is not defined all along −4 ≤ t ≤ 4, so its area there is not a number. Try another.</span>'; return; }
       var o = pick.querySelector('option[value="custom"]');
       if(!o){ o = document.createElement('option'); o.value = 'custom'; pick.insertBefore(o, opOwn); }
-      o.textContent = 'Your function'; pick.value = 'custom';
+      o.textContent = 'Your function'; pick.value = 'custom'; st.ownMsg = '';
       st.ownText = inp.value.trim();
       if(LS) LS.close();
       setCurve(st.item, { type: 'formula', it: { id: 'own', name: 'Your function', fn: s, tex: 'f(t) = ' + r.tex.replace(/x/g, 't'), x: [-4, 4], a: 0 } });
@@ -943,9 +944,9 @@
         '<p class="tool-about-n">Notes for this topic: <a href="../notes/ftc-accumulation.html">The Fundamental Theorem and Accumulation Functions</a>, <a href="../notes/accumulation-behavior.html">Behavior of accumulation functions</a>, <a href="../notes/accumulation-in-context.html">Accumulation in context</a></p>';
       ref.innerHTML = html;
       var inp = ref.querySelector('.ac2-own input'), outEl = ref.querySelector('.ac2-own-p');
-      inp.value = keep;
+      inp.value = keep; if(st.ownMsg) outEl.innerHTML = st.ownMsg;
       var t2 = null;
-      inp.addEventListener('input', function(){ clearTimeout(t2); t2 = setTimeout(function(){ var r = inp.value.trim() ? M.read(inp.value.replace(/\bt\b/g, 'x'), { vars: ['x'] }) : null; outEl.innerHTML = !r ? '' : r.ok ? '<span class="bt-small">Reads as</span> ' + tr(r.tex.replace(/x/g, 't')) : '<span class="calc-expr-err">' + esc(r.error) + '</span>'; }, 150); });
+      inp.addEventListener('input', function(){ st.ownMsg = ''; clearTimeout(t2); t2 = setTimeout(function(){ var r = inp.value.trim() ? M.read(inp.value.replace(/\bt\b/g, 'x'), { vars: ['x'] }) : null; outEl.innerHTML = !r ? '' : r.ok ? '<span class="bt-small">Reads as</span> ' + tr(r.tex.replace(/x/g, 't')) : '<span class="calc-expr-err">' + esc(r.error) + '</span>'; }, 150); });
       inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); goOwn(inp, outEl); } });
       ref.querySelector('.ac2-own-go').addEventListener('click', function(){ goOwn(inp, outEl); });
     }
