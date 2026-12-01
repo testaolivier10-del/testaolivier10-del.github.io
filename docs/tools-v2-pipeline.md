@@ -57,7 +57,7 @@ States: building, review, fixing, recheck, PASS (waiting to integrate), integrat
 | AP Physics 1 motion graphs | claude/tools-v2-phys-motion-graphs | wt-phys-motion | integrated | Drive it and Set v and a on one cart and track over three stacked graphs; Match the graph in Test yourself through the drill's new `task` step; sweep `scripts/tools-v2/phys-motion-graphs-sweep.mjs` (`--frames`, `--perf`) |
 | AP HuG FRQ coach | claude/tools-v2-hug-frq-coach | wt-hug-frq | integrated | first AP HuG tool on the kit: adapter `ApHugTools.kit2`, `kit2` links in `build-aphug.mjs`; booklet with a verb ladder; Write a part in Test yourself; kept sweep, frames and perf `scripts/tools-v2/hug-frq-coach-*.mjs` |
 | AP Calc limit explorer | claude/tools-v2-calc-limit-explorer | wt-calc-limit | integrated | two cars on a road, magnifier, Close in, Fill the hole, Out to infinity on a squeezed axis; model and quiz unchanged; sweep `scripts/tools-v2/calc-limit-explorer-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
-| AP Calc slope fields | claude/tools-v2-calc-slope-fields | wt-calc-slope | built, waiting for review | a river seen from above, current streaks, a leaf that floats along its solution, calm lines, k and room knobs, a mug; model and quiz unchanged; sweep `scripts/tools-v2/calc-slope-fields-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
+| AP Calc slope fields | claude/tools-v2-calc-slope-fields | wt-calc-slope | integrated | a river seen from above, current streaks, a leaf that floats along its solution, calm lines, k and room knobs, a mug; model and quiz unchanged; sweep `scripts/tools-v2/calc-slope-fields-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
 | AP Bio tree reading | claude/tools-v2-bio-tree-reading | wt-bio-tree | integrated | drawn living tree, organisms as SVG symbols (`ApBioTreeArt` in the tool's file), tap tips for the ancestor, node swing, trait ticks; Place the traits and Build a tree as docked parts; sweep `scripts/tools-v2/bio-tree-reading-sweep.mjs` (`--frames`, `--perf`) |
 
 2026-11-19: `main` merged in after PR #228 (ochem frame cleanup: chipPicker, scrollChips and .ls-chips-hidden gone; the v2
@@ -74,8 +74,7 @@ never straight to `main`. Nothing else goes live before the one final merge.
 
 48 of 145 done (water pollution live plus 47 on this branch). Resume from here:
 - AP Calc Riemann sums (`claude/tools-v2-calc-riemann-sums`, 8a15e2d4): round 1 fixes done; recheck 1 not done.
-- AP Calc slope fields (`claude/tools-v2-calc-slope-fields`, de40ec0c): round 1 fix round in progress, committed as WIP;
-  the builder must finish it (x / y cut at the origin, the should fixes, docs, fix-round sweep) before recheck 1.
+- AP Calc slope fields: resumed 2026-11-30 and integrated 2026-12-01.
 - AP Stats p-value explorer (`claude/tools-v2-stat-p-value-explorer`): just started, no work yet; start the build again.
 Reviews live in /home/claude/review-calc-riemann and /home/claude/review-calc-slope (may be gone after a machine reset;
 the review findings are summarised in each tool's brief once fixed).
@@ -88,6 +87,7 @@ Before the final merge:
 - Test the A&P anatomy 3d frame rate on a real phone.
 - Re-time the Precalc function lab drags at 390 on a quiet machine (recheck 2 saw about 20 to 30% more script time
   than round 0 under load, likely the leader search).
+- Re-time AP Calc slope fields drags at 1440 on a quiet machine (recheck 1 saw p95 67 to 83 ms under load 4.5).
 - Re-time AP Chem buffers at 1440 and Q vs K piston drag on a quiet machine.
 - Time the scenario sim at 390 and 1440 on a quiet machine (under load its p95 swings above the
   flagship's; on the quiet machine in recheck 1 both were under 50 ms).
