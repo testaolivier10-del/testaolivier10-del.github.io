@@ -58,6 +58,7 @@ States: building, review, fixing, recheck, PASS (waiting to integrate), integrat
 | AP HuG FRQ coach | claude/tools-v2-hug-frq-coach | wt-hug-frq | integrated | first AP HuG tool on the kit: adapter `ApHugTools.kit2`, `kit2` links in `build-aphug.mjs`; booklet with a verb ladder; Write a part in Test yourself; kept sweep, frames and perf `scripts/tools-v2/hug-frq-coach-*.mjs` |
 | AP Calc limit explorer | claude/tools-v2-calc-limit-explorer | wt-calc-limit | integrated | two cars on a road, magnifier, Close in, Fill the hole, Out to infinity on a squeezed axis; model and quiz unchanged; sweep `scripts/tools-v2/calc-limit-explorer-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
 | AP Calc slope fields | claude/tools-v2-calc-slope-fields | wt-calc-slope | integrated | a river seen from above, current streaks, a leaf that floats along its solution, calm lines, k and room knobs, a mug; model and quiz unchanged; sweep `scripts/tools-v2/calc-slope-fields-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
+| AP Calc riemann sums | claude/tools-v2-calc-riemann-sums | wt-calc-riemann | integrated | glass columns of water pour into a tank with an exact line; More strips (log knob 1 to 100), Over or under (the four sums); model and quiz unchanged; sweep `scripts/tools-v2/calc-riemann-sums-sweep.mjs` (`--dark`, `--fit` incl. 375x667 and 360x740, `--frames`), `-perf.mjs`, `-interact.mjs` |
 | AP Bio tree reading | claude/tools-v2-bio-tree-reading | wt-bio-tree | integrated | drawn living tree, organisms as SVG symbols (`ApBioTreeArt` in the tool's file), tap tips for the ancestor, node swing, trait ticks; Place the traits and Build a tree as docked parts; sweep `scripts/tools-v2/bio-tree-reading-sweep.mjs` (`--frames`, `--perf`) |
 
 2026-11-19: `main` merged in after PR #228 (ochem frame cleanup: chipPicker, scrollChips and .ls-chips-hidden gone; the v2
@@ -73,7 +74,7 @@ never straight to `main`. Nothing else goes live before the one final merge.
 ## Paused (owner 2026-11-24, until the usage limit resets Monday 2026-11-30)
 
 48 of 145 done (water pollution live plus 47 on this branch). Resume from here:
-- AP Calc Riemann sums (`claude/tools-v2-calc-riemann-sums`, 8a15e2d4): round 1 fixes done; recheck 1 not done.
+- AP Calc Riemann sums: resumed 2026-11-30 and integrated 2026-12-01.
 - AP Calc slope fields: resumed 2026-11-30 and integrated 2026-12-01.
 - AP Stats p-value explorer (`claude/tools-v2-stat-p-value-explorer`): just started, no work yet; start the build again.
 Reviews live in /home/claude/review-calc-riemann and /home/claude/review-calc-slope (may be gone after a machine reset;
