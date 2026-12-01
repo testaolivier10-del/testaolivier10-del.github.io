@@ -234,6 +234,8 @@
         if(kx > ky) iw = Math.round(k * (X[1] - X[0])); else { var cy = (Y[0] + Y[1]) / 2, hy = H1 / k / 2; Y = [cy - hy, cy + hy]; }
         g.ppu = k;
       }
+      // the x axis (where the knobs ride) stays at least 30 px above the sheet's bottom, so the knobs never sit on the tick band
+      if(m.type !== 'graph' && Y[0] > -30 * Y[1] / (H1 - 30)) Y[0] = -30 * Y[1] / (H1 - 30);
       var ox = Math.round((iwMax - iw) / 2), L = ox + pl;
       g.F = frameOf(X, Y, L, pt, iw, H1);
       g.T2 = pt + H1 + tb + mid; g.H2 = H2; g.L = L; g.iw = iw; g.ox = ox; g.pl = pl;
@@ -428,7 +430,10 @@
     }
     function blockDom(e, pad){
       if(!e || e.hidden || !e.offsetWidth || e.closest('[hidden]') || e.style.visibility === 'hidden') return;
+      // where it is going, not where a (reduced motion) transition still draws it
+      e.style.transition = 'none';
       var r = e.getBoundingClientRect(), sr = scene.getBoundingClientRect(), k = layer.scale() || 1; pad = pad || 0;
+      e.style.transition = '';
       if(!r.width) return;
       boxes.push([(r.left - sr.left) / k - pad, (r.top - sr.top) / k - pad, (r.right - sr.left) / k + pad, (r.bottom - sr.top) / k + pad]);
     }
@@ -508,9 +513,9 @@
       // what is drawn, read back from the picture: the cause line and the labels use these
       drawn = { x: Fr.ix(+(Fr.sx(xs)).toFixed(3)), xs: xs, f: fx, g: Gp.iy(lv), gRaw: gx, level: lv, from: st.pd, to: st.qd, u: u, v: v, gu: gu, net: net, tanEnd: drawn.tanEnd };
       drawn.area = net ? gx - gu : null;
+      Hx.place(); Ha.place(); Hp.place();
       placeAll();
       words();
-      Hx.place(); Ha.place(); Hp.place();
       Hx.knob.setAttribute('aria-valuetext', valueText());
       svg.setAttribute('aria-label', picLabel());
       st.ms = performance.now() - t0;
@@ -523,11 +528,14 @@
       var Fr = G.F, Gp = G.Gp, out = [], net = drawn.net, xs = drawn.xs, fx = drawn.f;
       boxes = []; sampleCurves();
       [].slice.call(layer.el.querySelectorAll('.tk2-knob, .tk2-tag:not([hidden]), .tk2-cue, .tk2-chip')).forEach(function(e){ blockDom(e, 3); });
+      // a y tick number a knob would cover hides (the knobs ride the x axis near the sheet's left edge)
+      var kb = boxes.slice(); 
+      [].slice.call(gFr.querySelectorAll('.ac2-fticks text:not(.is-x)')).forEach(function(t){ var y = +t.getAttribute('y'), x1 = +t.getAttribute('x'), w = textW(t.textContent, 12, 'ac2-tick'), b = [x1 - w, y - 12, x1, y + 3]; t.style.visibility = kb.some(function(c){ return b[0] < c[2] && c[0] < b[2] && b[1] < c[3] && c[1] < b[3]; }) ? 'hidden' : ''; });
       var fA = [Fr.L + 2, Fr.T + 2, Fr.R - 2, Fr.B - 2], gA = [Gp.L + 2, Gp.T + 2, Gp.R - 2, Gp.B - 2];
       // the x mark in the tick band: "x = 3" (tab 2: "from 1", "to 4"); the tick numbers it would touch hide
       var bandY = Fr.B + 17, band = [Fr.L - 30, Fr.B + 3, Fr.R + 30, Fr.B + 24], hid = {};
-      function bandLab(xp, text, cls){
-        var w = textW(text, 13, cls), x0 = cl(xp - w / 2, Fr.L - G.pl + 6, Fr.R + 6 - w), b = [x0 - 2, Fr.B + 4, x0 + w + 2, Fr.B + 22];
+      function bandLab(xp, text, cls, anchor){
+        var w = textW(text, 13, cls), x0 = cl(anchor === 'end' ? xp - w : anchor === 'start' ? xp : xp - w / 2, Fr.L - G.pl + 6, Fr.R + 6 - w), b = [x0 - 2, Fr.B + 4, x0 + w + 2, Fr.B + 22];
         (G.tickF || []).forEach(function(t, i){ var tw = textW(t[1], 12, 'ac2-tick'); if(t[0] + tw / 2 > b[0] - 4 && t[0] - tw / 2 < b[2] + 4) hid[i] = 1; });
         boxes.push(b);
         return '<text class="ac2-lab ac2-xlab ' + cls + '" x="' + r1(x0) + '" y="' + bandY + '">' + esc(text) + '</text>';
@@ -537,9 +545,14 @@
         out.push(bandLab(Fr.sx(xs), V + ' = ' + clean(drawn.x, 2), 'is-x'));
         if(!isTank() && Math.abs(Fr.sx(st.ad) - Fr.sx(xs)) > 70) out.push(bandLab(Fr.sx(st.ad), 'a = ' + clean(st.ad, 2), 'is-a'));
       } else {
-        var pr = Fr.sx(st.pd), qr = Fr.sx(st.qd), lft = pr < qr;
-        out.push(bandLab(pr + (Math.abs(qr - pr) < 90 ? (lft ? -30 : 30) : 0), 'from ' + clean(st.pd, 2), 'is-a'));
-        out.push(bandLab(qr + (Math.abs(qr - pr) < 90 ? (lft ? 30 : -30) : 0), 'to ' + clean(st.qd, 2), 'is-x'));
+        var pr = Fr.sx(st.pd), qr = Fr.sx(st.qd), lft = pr < qr, tp = 'from ' + clean(st.pd, 2), tq = 'to ' + clean(st.qd, 2);
+        var wp = textW(tp, 13, 'is-a'), wq = textW(tq, 13, 'is-x');
+        if(Math.abs(qr - pr) < (wp + wq) / 2 + 12){
+          // close together: side by side about their middle, kept inside the band
+          var mid = cl((pr + qr) / 2, Fr.L - G.pl + 10 + (lft ? wp : wq), Fr.R + 2 - (lft ? wq : wp));
+          out.push(bandLab(mid + (lft ? -6 : 6), tp, 'is-a', lft ? 'end' : 'start'));
+          out.push(bandLab(mid + (lft ? 6 : -6), tq, 'is-x', lft ? 'start' : 'end'));
+        } else { out.push(bandLab(pr, tp, 'is-a')); out.push(bandLab(qr, tq, 'is-x')); }
       }
       [].slice.call(gFr.querySelectorAll('.ac2-fticks text.is-x')).forEach(function(t){ t.style.visibility = hid[+t.getAttribute('data-i')] ? 'hidden' : ''; });
       // keep labels off the dots, the pen and the bracket
@@ -601,32 +614,41 @@
     }
 
     /* ---------------------------------------------------- the words: the cause line, read from the drawn frame */
+    /* the chain, as long as the line has room for: full, then shorter, then the phone form. The line keeps one height
+       (one row at 1280 px and wider, two below; the kit's on phones), so the picture never jumps. */
+    var causeLvl = {};
     function words(){
       if(st.took){ cause.take(st.took); return; }
-      var V = nm().v, X0 = clean(drawn.x), fx = drawn.f, parts = [];
+      var key = (G ? G.W : 0) + '|' + st.tab + '|' + (isTank() ? 't' : 'f'), lv = G && G.W < 600 ? 2 : (causeLvl[key] || 0);
+      cause.set(chain(lv));
+      var room = window.innerWidth >= 1280 ? 46 : 84;
+      while(lv < 2 && cause.el.scrollHeight > room + 1){ lv++; cause.set(chain(lv)); }
+      causeLvl[key] = Math.max(causeLvl[key] || 0, lv);
+    }
+    function chain(lv){
+      var X0 = clean(drawn.x), fx = drawn.f, parts = [];
       if(drawn.net){
-        var p0 = clean(st.pd), q0 = clean(st.qd);
-        if(st.fill < 1 || st.br < 1){ cause.set([{ t: 'area from ' + p0 + ' to ' + q0 + ' …', role: 'area' }]); return; }
-        var ar = drawn.area, un = isTank() ? ' L' : '', rev = st.qd < st.pd;
-        parts.push({ t: (isTank() ? '∫ (R − D) dt from ' : 'area from ') + p0 + ' to ' + q0 + ' ' + eqv(ar, isTank() ? 1 : 2) + un + (rev ? ' (right to left)' : ''), role: ar >= 0 ? 'in' : 'out', say: 'the signed area from ' + p0 + ' to ' + q0 + ' is ' + clean(ar) });
-        parts.push({ t: nm().g + '(' + q0 + ') − ' + nm().g + '(' + p0 + ') ' + eqv(ar, isTank() ? 1 : 2) + un, role: 'g' });
-        cause.set(parts);
-        return;
+        var p0 = clean(st.pd), q0 = clean(st.qd), g = nm().g;
+        if(st.fill < 1 || st.br < 1) return [{ t: 'from ' + p0 + ' to ' + q0 + ' …', role: 'f' }];
+        var ar = drawn.area, d = isTank() ? 1 : 2, un = isTank() ? ' L' : '', rev = st.qd < st.pd;
+        parts.push({ t: (lv ? '' : isTank() ? '∫ (R − D) dt ' : 'area ') + 'from ' + p0 + ' to ' + q0 + ' ' + eqv(ar, d) + un + (rev && lv < 2 ? ' (right to left)' : ''), role: ar >= 0 ? 'in' : 'out', say: 'the signed area from ' + p0 + ' to ' + q0 + ' is ' + clean(ar) });
+        parts.push({ t: g + '(' + q0 + ') − ' + g + '(' + p0 + ') ' + eqv(ar, d) + un, role: 'g' });
+        return parts;
       }
-      var s = sgn(fx), l = m.f(drawn.xs - 1e-4), r = m.f(drawn.xs + 1e-4), sl = sgn(l), sr = sgn(r);
+      var s = sgn(fx), sl = sgn(m.f(drawn.xs - 1e-4)), sr = sgn(m.f(drawn.xs + 1e-4));
       if(isTank()){
         var R = m.R(drawn.xs), Dd = m.Dout(drawn.xs);
-        parts.push({ t: 'R(' + X0 + ') = ' + clean(R, 1) + ', D(' + X0 + ') = ' + clean(Dd, 1), role: 'f' });
-        parts.push({ t: s > 0 ? 'R > D: filling' : s < 0 ? 'R < D: draining' : 'R = D: level', role: s > 0 ? 'in' : s < 0 ? 'out' : 'f' });
+        parts.push({ t: lv < 2 ? 'R(' + X0 + ') = ' + clean(R, 1) + ', D(' + X0 + ') = ' + clean(Dd, 1) : 'R(' + X0 + ') = ' + clean(R, 1) + ', D = ' + clean(Dd, 1), role: 'f' });
+        if(lv < 2) parts.push({ t: s > 0 ? 'R > D: filling' : s < 0 ? 'R < D: draining' : 'R = D: level', role: s > 0 ? 'in' : s < 0 ? 'out' : 'f' });
         parts.push({ t: s > 0 ? 'A rising ' + clean(fx, 1) + ' L/h' : s < 0 ? 'A falling ' + clean(-fx, 1) + ' L/h' : 'A level for an instant', role: 'g' });
-      } else {
-        parts.push({ t: 'f(' + X0 + ') ' + eqv(fx) + (s > 0 ? ' > 0' : s < 0 ? ' < 0' : ''), role: 'f' });
-        if(!s && sl > 0 && sr < 0){ parts.push({ t: '+ to −', role: 'f' }); parts.push({ t: 'g has a maximum', role: 'g' }); }
-        else if(!s && sl < 0 && sr > 0){ parts.push({ t: '− to +', role: 'f' }); parts.push({ t: 'g has a minimum', role: 'g' }); }
-        else if(!s) parts.push({ t: 'g level here, slope 0', role: 'g' });
-        else { parts.push({ t: s > 0 ? 'filling' : 'draining', role: s > 0 ? 'in' : 'out' }); parts.push({ t: 'g ' + (s > 0 ? 'rising' : 'falling') + ', slope ' + clean(fx), role: 'g' }); }
+        return parts;
       }
-      cause.set(parts);
+      parts.push({ t: 'f(' + X0 + ') ' + eqv(fx) + (lv < 2 ? (s > 0 ? ' > 0' : s < 0 ? ' < 0' : '') : ''), role: 'f' });
+      if(!s && sl > 0 && sr < 0){ if(lv < 1) parts.push({ t: '+ to −', role: 'f' }); parts.push({ t: 'g has a maximum', role: 'g' }); }
+      else if(!s && sl < 0 && sr > 0){ if(lv < 1) parts.push({ t: '− to +', role: 'f' }); parts.push({ t: 'g has a minimum', role: 'g' }); }
+      else if(!s) parts.push({ t: lv < 2 ? 'g level here, slope 0' : 'g level', role: 'g' });
+      else { parts.push({ t: s > 0 ? 'filling' : 'draining', role: s > 0 ? 'in' : 'out' }); parts.push({ t: 'g ' + (s > 0 ? 'rising' : 'falling') + (lv < 2 ? ', slope ' + clean(fx) : ''), role: 'g' }); }
+      return parts;
     }
     function valueText(){
       var V = nm().v;
@@ -652,7 +674,8 @@
     function frame(now){
       raf = 0;
       var fin = [], rangeMoving = false;
-      tw.forEach(function(t){ var u = cl((now - t.t0) / t.dur, 0, 1); st[t.k] = u >= 1 ? t.to : t.from + (t.to - t.from) * (t.k === 'rm' ? u : ease(u)); if(t.k === 'rm') rangeMoving = true; if(u >= 1) fin.push(t); });
+      // a limit on its way sits on the 0.01 grid (a third of a pixel or less), so the numbers in the words are exactly the drawn ones
+      tw.forEach(function(t){ var u = cl((now - t.t0) / t.dur, 0, 1), v = u >= 1 ? t.to : t.from + (t.to - t.from) * (t.k === 'rm' ? u : ease(u)); if(u < 1 && /^[xpq]d$/.test(t.k)) v = Math.round(v * 100) / 100; st[t.k] = v; if(t.k === 'rm') rangeMoving = true; if(u >= 1) fin.push(t); });
       tw = tw.filter(function(t){ return fin.indexOf(t) < 0; });
       if(rangeMoving){ remapG(); drawG(); }
       if(st.xd !== undefined) visit(st.xd);
@@ -730,7 +753,7 @@
       sweep.stop(); stopTweens(); st.took = null;
       st.tab = v;
       if(v === 'net'){
-        if(!(st.p >= D0() && st.p <= D1()) || Math.abs(st.p - st.q) < 1e-9 || !st.netSet){ st.p = isTank() ? 0 : st.a; st.q = st.x; if(Math.abs(st.q - st.p) < 1e-9) st.q = snapX(Math.min(D1(), st.p + (D1() - D0()) / 3)); st.netSet = true; }
+        if(!(st.p >= D0() && st.p <= D1()) || Math.abs(st.p - st.q) < 1e-9 || !st.netSet){ st.p = isTank() ? 0 : st.a; st.q = st.x; if(Math.abs(st.q - st.p) < 1e-9) st.q = snapX(st.p + (D1() - D0()) / 3 <= D1() ? st.p + (D1() - D0()) / 3 : st.p - (D1() - D0()) / 3); st.netSet = true; }
         st.pd = st.p; st.qd = st.q;
         Hx.value(st.q); Hp.value(st.p);
         hxO.label = 'To: the right limit of the net change, drag along the axis';
@@ -760,7 +783,7 @@
     var swFrom = 0;
     function sweepGet(){ if(!m) return 0; var cur = st.tab === 'net' ? st.q : st.x, e = D1(); return e - swFrom < 1e-9 ? 1 : cl((cur - swFrom) / (e - swFrom), 0, 1); }
     function sweepSet(v){
-      var x = +(swFrom + (D1() - swFrom) * v).toFixed(6);
+      var x = v >= 1 ? D1() : Math.round((swFrom + (D1() - swFrom) * v) * 100) / 100;
       if(st.tab === 'net'){ if(Math.abs(x - st.p) < 1e-9) x = apart(x, st.p); st.q = st.qd = x; Hx.value(x); }
       else { st.x = st.xd = x; visit(x); Hx.value(x); }
       draw();
@@ -854,9 +877,9 @@
     var touched = false;
     function userActs(){ if(!touched){ touched = true; hideCue(true); } }
     var cueO = { key: KEY, text: 'Drag x along the axis', side: 'right',
-      at: function(){ if(!G) return [0, 0]; var p = axisPt(st.xd); return cueO.side === 'right' ? [p[0] + 26, p[1]] : [p[0] - 26, p[1]]; } };
+      at: function(){ if(!G) return [0, 0]; var p = axisPt(st.xd); return cueO.side === 'right' ? [p[0] + 26, p[1]] : cueO.side === 'left' ? [p[0] - 26, p[1]] : p; } };
     var cue = K.cue(layer, cueO);
-    function cueShow(){ if(!G || st.tab !== 'build') return; var p = axisPt(st.xd); cueO.side = G.F.R - p[0] > 190 ? 'right' : 'left'; if(cue.show()){ draw(); draw(); } }
+    function cueShow(){ if(!G || st.tab !== 'build') return; var p = axisPt(st.xd); cueO.side = G.F.R - p[0] > 200 ? 'right' : p[0] - G.F.L > 200 ? 'left' : p[1] - G.F.T > 90 ? 'above' : 'below'; if(cue.show()){ draw(); draw(); } }
     function hideCue(used){ if(cue.active()){ cue.hide(used); if(G) draw(); } }
     var tour = K.tour({ key: KEY, label: 'Show me how', steps: [
       { id: 'drag', text: 'Drag x along the axis. The water fills the area under f, and the barrel and the pen below rise by that much.', target: function(){ return Hx.knob; } },
