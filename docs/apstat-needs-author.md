@@ -211,10 +211,10 @@ From `docs/apstat-reviews/tools.md`. Every drill key passed an independent SciPy
   heap is the normal model of p̂ (a continuous density) while real sample proportions are whole counts out of n; the
   flag moves in whole counts, and the lit share is the normal model's p-value, as on the exam. Confirm a heap of tokens
   filling the density reads as "every sample we could get", not as a simulation. (2) At true p = p₀ the tool says the
-  test "rejects 0.05 = α" and names that share "Type I", not power (power is undefined when the truth is in H₀; some
+  test "rejects 0.05 = α" and names that share "Type I" (red), not power; "?" then lists no Type II error and no power (power is undefined when the truth is in H₀; some
   textbooks call it power equal to α). Confirm. (3) Two sided in Errors and power: the α tag beside one cutoff reads
   α/2, and the power tag counts both bands though it sits beside one ("?" says so). (4) The takeaways are short to fit
-  two phone rows ("Above α: chance alone often gives a result like this. Fail to reject H₀."); "failing to reject never
+  two phone rows ("Above α: not rare enough under H₀ to rule out chance. Fail to reject H₀.", reworded in review round 1); "failing to reject never
   proves H₀" is in "?". (5) The recycling study's story now says "Is there convincing evidence that fewer than 30% of all
   households ... recycle every week?" and the bond's "more than half of all registered voters"; confirm these match
   the studies' Hₐ. (6) A typed n for a proportion must be at least 10 / min(p₀, 1 − p₀) (large counts with p₀).

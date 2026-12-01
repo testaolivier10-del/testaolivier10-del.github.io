@@ -202,3 +202,5 @@
 .pv2 .tk2-cue > :not(.tk2-cue-ar){position:relative;z-index:1;}
 .ls-root math,.pv2-ref math{math-style:normal;}
 @media (prefers-reduced-motion: reduce){ .pv2-scene.is-fade{animation:pv2fade .26s ease-out;} }
+/* review round 1: on phones the quiet controls wrap (Start over was cut off in tab 2) */
+@media (max-width:640px){ .pv2-acts{flex:1 1 100%;max-width:100%;min-width:0;} }

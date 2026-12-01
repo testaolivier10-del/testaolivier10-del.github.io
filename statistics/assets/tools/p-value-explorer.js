@@ -247,6 +247,11 @@
   function A2(a){ return (Math.round(a * 100) / 100).toFixed(2); }
   function pEq(p){ var s = P4(p); return s.charAt(0) === '<' ? s : '= ' + s; }
   function nice(v, d){ return minus(F(v, d)); }
+  // a p-value as shown in Explore: "< 0.0001" and "> 0.9999" at the ends (never "1.0000")
+  function PX(p){ return p > 0.99995 ? '> 0.9999' : P4(p); }
+  function PXW(p){ return p > 0.99995 ? 'greater than 0.9999' : PW(p); }
+  // "there is a 0.0808 probability" / "there is less than a 0.0001 probability"
+  function probA(p){ return p < 0.00005 ? 'less than a 0.0001 probability' : p > 0.99995 ? 'greater than a 0.9999 probability' : 'a ' + P4(p) + ' probability'; }
 
   /* The tokens a heap is made of (one tile of a pattern, about 16 x 22 px): ballots or survey cards for a proportion,
      batteries for a mean. Each tint is its own pattern (one colour per idea). */
@@ -260,8 +265,9 @@
     var S = { tab: 'p', sc: null, ha: 'greater', alpha: 0.05, n: 400, v: 0, pa: 0.55, mode: 'explore', touched: false, take: null, took: {}, pre: '' };
     // what is DRAWN in this frame (every number on screen is read from these):
     //   obs  the flag's statistic;  wR, wL  how far each tail is lit (0 to 1);  k2  the two sided anchors (0 to 1);
-    //   zc   the cutoff of tab 1 (z or t);  pa  the true p (tab 2);  ln  log of n (tab 2);  zc2  the cutoff of tab 2
-    var Dr = { obs: 0, wR: 1, wL: 0, k2: 0, zc: 1.645, pa: 0.55, ln: Math.log(400), zc2: 1.645 };
+    //   al   α as drawn (the cutoffs follow it);  pa  the true p (tab 2);  ln  log of n (tab 2);
+    //   kL, kR  how far the true p may go below and above p₀ (in SEs at the study's n): tab 2's axis fits them
+    var Dr = { obs: 0, wR: 1, wL: 0, k2: 0, al: 0.05, pa: 0.55, ln: Math.log(400), kL: 0.5, kR: 2.6 };
     var TW = {}, seed = 1 + Math.floor(Math.random() * 99999);
     function calm(){ return K.reduced() || !window.requestAnimationFrame; }
     function isMean(){ return S.sc.kind === 'mean'; }
@@ -286,13 +292,17 @@
     function nBase(){ return S.sc.n; }
     function nChoices(){ return S.sc.nChoices || [Math.round(S.sc.n / 2), S.sc.n, S.sc.n * 2]; }
     // tab 2: the true p's range is fixed for the study (2.6 SE at its own n), so changing n never moves it
-    function paRange(){ var c = S.sc, R = 2.6 * Math.sqrt(c.p0 * (1 - c.p0) / nBase()); return [Math.max(0.01, M.round(c.p0 - R, 3)), Math.min(0.99, M.round(c.p0 + R, 3))]; }
+    // the true p may go 2.6 SE (at the study's n) toward Hₐ and 0.5 SE the other way (both ways for ≠); a true p already
+    // outside that after an Hₐ change widens it, so Hₐ never moves the true p
+    function kFor(ha){ var c = S.sc, seB = Math.sqrt(c.p0 * (1 - c.p0) / nBase()), k = ha === 'greater' ? [0.5, 2.6] : ha === 'less' ? [2.6, 0.5] : [2.6, 2.6];
+      if(c.kind !== 'mean' && S.pa != null){ k[0] = Math.max(k[0], (c.p0 - S.pa) / seB + 1e-9); k[1] = Math.max(k[1], (S.pa - c.p0) / seB + 1e-9); } return k; }
+    function paRange(){ var c = S.sc, seB = Math.sqrt(c.p0 * (1 - c.p0) / nBase()), k = S.kk || kFor(S.ha); return [Math.max(0.01, M.round(c.p0 - k[0] * seB, 3)), Math.min(0.99, M.round(c.p0 + k[1] * seB, 3))]; }
     function sdAt(p, n){ return Math.sqrt(p * (1 - p) / n); }
     // tab 2's axis at sample size n: the null heap and the true heap anywhere in its range fit, so a drag never zooms
     function axisE(n){
-      var c = S.sc, s0 = sdAt(c.p0, n), rg = paRange(), pm = Math.abs(rg[0] - 0.5) < Math.abs(rg[1] - 0.5) ? rg[0] : rg[1];
-      var sdm = Math.max(s0, sdAt(pm, n)), half = Math.max(4.4 * s0, Math.max(c.p0 - rg[0], rg[1] - c.p0) + 3.8 * sdm);
-      return [c.p0 - half, c.p0 + half];
+      var c = S.sc, s0 = sdAt(c.p0, n), seB = sdAt(c.p0, nBase()), a = c.p0 - Dr.kL * seB, b = c.p0 + Dr.kR * seB;
+      var sdm = Math.max(s0, sdAt(clamp(a, 0.01, 0.99), n), sdAt(clamp(b, 0.01, 0.99), n));
+      return [Math.min(c.p0 - 3.7 * s0, a - 3.3 * sdm), Math.max(c.p0 + 3.7 * s0, b + 3.3 * sdm)];
     }
 
     /* ---------------------------------------------------- the stage */
@@ -351,7 +361,7 @@
       g.l = g.padX + g.nameW; g.r = W - g.padX - (g.phone ? 4 : 10);
       g.rulerH = g.phone ? 56 : 64; g.yb = H - g.rulerH;
       g.top = g.phone ? 8 : 14;
-      g.rowH = g.phone ? 22 : 27;
+      g.rowH = g.phone ? 25 : 27;
       if(S.tab === 'p'){
         g.rowA = g.top + 12; g.rowB = g.rowA + g.rowH; g.yPeak = g.rowB + (g.phone ? 14 : 18);
         var NM = nullOf(S.n); g.NM = NM; g.loU = -4.3; g.hiU = 4.3; g.pdf0 = NM.pdf(0);
@@ -373,18 +383,19 @@
 
     /* ---------------------------------------------------- the static picture (on a layout, a tab or a study) */
     var P = {};
-    function pat(id, tint, tok){
+    // a pattern's rows start on its base line, so whole tokens rest on the table (or shelf)
+    function pat(id, tint, tok, base){
       var w = tok === 'battery' ? 18 : 16;
       var k = G ? clamp(G.W / 760, 1, 1.6) : 1;
-      return '<pattern id="' + id + '" patternUnits="userSpaceOnUse" width="' + w + '" height="22"' + (k > 1.01 ? ' patternTransform="scale(' + k.toFixed(3) + ')"' : '') + '><rect class="pv2-pb pv2-' + tint + '" width="' + w + '" height="22"/><g class="pv2-pg pv2-' + tint + '">' + tile(tok) + '</g></pattern>';
+      return '<pattern id="' + id + '" patternUnits="userSpaceOnUse" width="' + w + '" height="22" y="' + (base / k).toFixed(3) + '"' + (k > 1.01 ? ' patternTransform="scale(' + k.toFixed(3) + ')"' : '') + '><rect class="pv2-pb pv2-' + tint + '" width="' + w + '" height="22"/><g class="pv2-pg pv2-' + tint + '">' + tile(tok) + '</g></pattern>';
     }
-    function pid(t){ return 'url(#pv2-' + t + '-' + seed + ')'; }
+    function pid(t, sh){ return 'url(#pv2-' + t + (sh || 'm') + '-' + seed + ')'; }
     function drawStatic(){
       var g = G, tok = S.sc.token || 'ballot';
       svg.setAttribute('class', 'pv2-svg' + (g.phone ? ' is-ph' : ''));
       sDefs.innerHTML = '<linearGradient id="pv2-wall-' + seed + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pv2s-w0"/><stop offset="1" class="pv2s-w1"/></linearGradient>' +
         '<linearGradient id="pv2-wood-' + seed + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pv2s-c0"/><stop offset="1" class="pv2s-c1"/></linearGradient>' +
-        ['h0', 'lit', 'tru', 'pow', 'alp'].map(function(t){ return pat('pv2-' + t + '-' + seed, t, tok); }).join('');
+        (S.tab === 'p' ? [['m', g.yb]] : [['a', g.sA.base], ['b', g.sB.base]]).map(function(sh){ return ['h0', 'lit', 'tru', 'pow', 'alp'].map(function(t){ return pat('pv2-' + t + sh[0] + '-' + seed, t, tok, sh[1]); }).join(''); }).join('');
       gBack.textContent = ''; gHeaps.textContent = ''; gFront.textContent = ''; gLabs.textContent = ''; P = {};
       mk('rect', 'pv2-wall', { x: 0, y: 0, width: g.W, height: g.H, fill: 'url(#pv2-wall-' + seed + ')' }, gBack);
       // the table (tab 1) or the bottom shelf (tab 2) and the ruler on its front
@@ -395,15 +406,17 @@
       P.ticks = mk('g', 'pv2-ticks', null, gBack);
       if(S.tab === 'p') staticP(); else staticE();
     }
+    // a point every 4 px; every 6 px while the n zoom redraws every path each frame
+    function stepPx(){ return TW.ln ? 6 : 4; }
     function heapD(f, a, b, X, base){
       // the area under f from a to b (in the axis's own units), as a closed path on the baseline
       if(!(b > a)) return 'M0 0';
-      var n = Math.max(6, Math.ceil((X(b) - X(a)) / 4)), d = 'M' + n1(X(a)) + ' ' + n1(base);
+      var n = Math.max(6, Math.ceil((X(b) - X(a)) / stepPx())), d = 'M' + n1(X(a)) + ' ' + n1(base);
       for(var i = 0; i <= n; i++){ var v = a + (b - a) * i / n; d += 'L' + n1(X(v)) + ' ' + n1(f(v)); }
       return d + 'L' + n1(X(b)) + ' ' + n1(base) + 'Z';
     }
     function curveD(f, a, b, X){
-      var n = Math.max(8, Math.ceil((X(b) - X(a)) / 4)), d = '';
+      var n = Math.max(8, Math.ceil((X(b) - X(a)) / stepPx())), d = '';
       for(var i = 0; i <= n; i++){ var v = a + (b - a) * i / n; d += (i ? 'L' : 'M') + n1(X(v)) + ' ' + n1(f(v)); }
       return d;
     }
@@ -449,10 +462,10 @@
       mk('rect', 'pv2-plank', { x: g.l - 14, y: sA.base, width: g.r - g.l + 28, height: 8, rx: 2, fill: 'url(#pv2-wood-' + seed + ')' }, gBack);
       [g.l + 16, g.r - 16].forEach(function(bx){ mk('path', 'pv2-bracket', { d: 'M' + n1(bx - 3) + ' ' + n1(sA.base + 8) + 'v14l14 -14z' }, gBack); });
       P.bandR = mk('rect', 'pv2-band', null, gBack); P.bandL = mk('rect', 'pv2-band', null, gBack);
-      P.hA = mk('path', 'pv2-heap', { fill: pid('h0') }, gHeaps);
-      P.aR = mk('path', 'pv2-heap', { fill: pid('alp') }, gHeaps); P.aL = mk('path', 'pv2-heap', { fill: pid('alp') }, gHeaps);
-      P.hB = mk('path', 'pv2-heap', { fill: pid('tru') }, gHeaps);
-      P.pR = mk('path', 'pv2-heap', { fill: pid('pow') }, gHeaps); P.pL = mk('path', 'pv2-heap', { fill: pid('pow') }, gHeaps);
+      P.hA = mk('path', 'pv2-heap', { fill: pid('h0', 'a') }, gHeaps);
+      P.aR = mk('path', 'pv2-heap', { fill: pid('alp', 'a') }, gHeaps); P.aL = mk('path', 'pv2-heap', { fill: pid('alp', 'a') }, gHeaps);
+      P.hB = mk('path', 'pv2-heap', { fill: pid('tru', 'b') }, gHeaps);
+      P.pR = mk('path', 'pv2-heap', { fill: pid('pow', 'b') }, gHeaps); P.pL = mk('path', 'pv2-heap', { fill: pid('pow', 'b') }, gHeaps);
       P.cA = mk('path', 'pv2-curve is-h0', null, gHeaps); P.cB = mk('path', 'pv2-curve is-tru', null, gHeaps);
       P.cutR = mk('line', 'pv2-cut is-e', null, gFront); P.cutL = mk('line', 'pv2-cut is-e', null, gFront);
       P.lA = mk('text', 'pv2-lab is-h0', { 'text-anchor': 'middle' }, gLabs); P.lB = mk('text', 'pv2-lab is-tru', { 'text-anchor': 'middle' }, gLabs);
@@ -463,10 +476,11 @@
     }
 
     /* ---------------------------------------------------- one frame of tab 1: everything from the drawn flag and tails */
-    /* Every number is read from positions as DRAWN: each position is written to 0.01 px, and the value it stands for is
-       read back from that written position (q2, then U), so a number and its picture can never disagree in a digit. */
-    function q2(v){ return Math.round(v * 100) / 100; }
-    function s2(v){ return (Math.round(v * 100) / 100).toFixed(2); }
+    /* Every number is the value of what is DRAWN in this frame (the flag, each lit edge, each cutoff as they stand mid
+       animation), computed unrounded; positions are written to 0.0001 px, so a number and its picture agree (review
+       round 1: a 0.01 px read back cost the last digit). */
+    function q2(v){ return v; }
+    function s2(v){ return (Math.round(v * 10000) / 10000).toFixed(4); }
     function U(x){ var g = G; return (x - g.l) / (g.r - g.l) * (g.hiU - g.loU) + g.loU; }
     function litU(){
       var g = G, NM = g.NM, xo = q2(g.X((Dr.obs - NM.c) / NM.se)), uo = U(xo), xm = q2(g.l + g.r - xo), um = U(xm);
@@ -484,14 +498,16 @@
       var g = G, NM = g.NM, lu = litU(), p = 0;
       if(lu.R) p += NM.cdf(lu.R[1]) - NM.cdf(lu.R[0]);
       if(lu.L) p += NM.cdf(lu.L[1]) - NM.cdf(lu.L[0]);
-      var xc = q2(g.X(Dr.zc)), uc = U(xc), oR = (0.2 + 0.8 * Dr.wR).toFixed(3), oL = (0.2 + 0.8 * Dr.wL).toFixed(3);
+      // the cutoff sits where each lit tail holds its share of the drawn α (Dr.al): with weights wR and wL the tails
+      // past ±z hold (wR + wL) × tail(z) = α, so α never jumps while only Hₐ changes (review round 1)
+      var zcv = NM.q(1 - Dr.al / Math.max(0.5, Dr.wR + Dr.wL)), xc = g.X(zcv), uc = zcv, oR = (0.2 + 0.8 * Dr.wR).toFixed(6), oL = (0.2 + 0.8 * Dr.wL).toFixed(6);
       var a = (oR - 0.2) / 0.8 * (1 - NM.cdf(uc)) + (oL - 0.2) / 0.8 * NM.cdf(-uc);
-      return { p: Math.max(0, p), lu: lu, stat: lu.uo, alpha: a, xc: xc, xcL: q2(g.l + g.r - xc), oR: oR, oL: oL };
+      return { p: Math.max(0, p), lu: lu, stat: lu.uo, alpha: a, xc: xc, xcL: g.X(-zcv), oR: oR, oL: oL };
     }
     // the area under f from a to b with its two ends at exact (0.01 px) positions
     function heapQ(f, a, b, X, base){
       if(!(b > a)) return 'M0 0';
-      var xa = q2(X(a)), xb = q2(X(b)), n = Math.max(6, Math.ceil((xb - xa) / 4)), d = 'M' + s2(xa) + ' ' + n1(base);
+      var xa = q2(X(a)), xb = q2(X(b)), n = Math.max(6, Math.ceil((xb - xa) / stepPx())), d = 'M' + s2(xa) + ' ' + n1(base);
       for(var i = 0; i <= n; i++){ var v = a + (b - a) * i / n; d += 'L' + (i === 0 ? s2(xa) : i === n ? s2(xb) : n1(X(v))) + ' ' + n1(f(v)); }
       return d + 'L' + s2(xb) + ' ' + n1(base) + 'Z';
     }
@@ -513,7 +529,7 @@
       if(right && cxx + cw > g.r + 6) cxx = g.r + 6 - cw; if(!right && cxx - cw < g.l - g.nameW) cxx = g.l - g.nameW + cw;
       at(P.cutT, { x: cxx, y: g.rowB + 4.5, 'text-anchor': right ? 'start' : 'end' }); stx(P.cutT, ct);
       // the flag
-      var fx = lu.xo, lab1 = S.sc.flag || 'Our sample', ob = NM.c + lu.uo * NM.se, lab2 = (isMean() ? 'x̄ = ' + F(ob, places()) + ' ' + (S.sc.uShort || '') : 'p̂ = ' + F(ob, 3)).trim();
+      var fx = lu.xo, lab1 = (S.sc.flag || 'Our sample') + ' of ' + S.n, ob = NM.c + lu.uo * NM.se, lab2 = (isMean() ? 'x̄ = ' + F(ob, places()) + ' ' + (S.sc.uShort || '') : 'p̂ = ' + F(ob, 3)).trim();
       var f1 = g.phone ? 11.5 : 12.5, f2 = g.phone ? 13 : 14.5, cw2 = Math.max(tw(lab1, f1, 800), tw(lab2, f2, 900)) + (g.phone ? 14 : 20), ch = g.phone ? 36 : 44;
       var ctop = g.yPeak + (g.phone ? 14 : 18), cl = fx + 1.5;
       if(cl + cw2 > g.r + 8) cl = fx - 1.5 - cw2;
@@ -524,7 +540,7 @@
       at(P.f2, { x: cl + cw2 / 2, y: ctop + (g.phone ? 29 : 35) }); stx(P.f2, lab2);
       P.cloth._box = [cl, ctop, cw2, ch];
       // the p-value: a pill over the lit tail (row A), with a thin line down into it when that line meets no label
-      var two = Dr.k2 > 0.5 && Dr.wR > 0.5 && Dr.wL > 0.5, pt = 'p-value ' + P4(d.p) + (two ? ' (both tails)' : ''), pwid = tw(pt, g.fs, 900) + (g.phone ? 18 : 24), px;
+      var two = Dr.k2 > 0.5 && Dr.wR > 0.5 && Dr.wL > 0.5, pt = 'p-value ' + PX(d.p) + (two ? ' (both tails)' : ''), pwid = tw(pt, g.fs, 900) + (g.phone ? 18 : 24), px;
       if(two) px = X(0);
       else {
         var seg = right ? clipR : clipL;
@@ -534,51 +550,67 @@
       px = clamp(px, g.l - g.nameW + pwid / 2, g.r + 8 - pwid / 2);
       var ph = g.phone ? 22 : 26;
       at(P.pillR, { x: px - pwid / 2, y: g.rowA - ph / 2, width: pwid }); at(P.pillT, { x: px, y: g.rowA + (g.phone ? 4.2 : 5) }); stx(P.pillT, pt);
-      var dropOK = false, dropU = (px - g.l) / (g.r - g.l) * (g.hiU - g.loU) + g.loU;
-      if(!two){ var inLit = (clipR && dropU >= clipR[0] && dropU <= clipR[1]) || (clipL && dropU >= clipL[0] && dropU <= clipL[1]);
+      // a thin line from the pill down into the lit tail: under the pill, beside any label, the cloth, the pole and the
+      // cutoffs (it slides along the pill until it finds a clear way; none only when the lit tail is too thin to reach)
+      var dropOK = false, dx = px, dropU = 0;
+      if(!two){
         var bx = [P.h0, P.cutT].map(function(t){ var w = tw(t.textContent, g.fs, 900), a = t.getAttribute('text-anchor'), x0 = +t.getAttribute('x'); return a === 'middle' ? [x0 - w / 2, x0 + w / 2] : a === 'end' ? [x0 - w, x0] : [x0, x0 + w]; });
-        var cb = P.cloth._box;
-        dropOK = inLit && Y(dropU) < g.yb - 10 && !bx.some(function(b){ return px > b[0] - 6 && px < b[1] + 6; }) && !(px > cb[0] - 4 && px < cb[0] + cb[2] + 4);
+        var cb = P.cloth._box; bx.push([cb[0] - 2, cb[0] + cb[2] + 2]); bx.push([fx - 2, fx + 2]); bx.push([cx[0] - 2, cx[0] + 2]); bx.push([cx[1] - 2, cx[1] + 2]);
+        var half = pwid / 2 - 10, clear = function(cand){ var cu = U(cand), lit = (clipR && cu >= clipR[0] && cu <= clipR[1]) || (clipL && cu >= clipL[0] && cu <= clipL[1]);
+          return lit && Y(cu) < g.yb - 10 && !bx.some(function(b){ return cand > b[0] - 6 && cand < b[1] + 6; }); };
+        // nearest clear spot under the pill; failing that, the nearest clear spot in the lit tail, and the pill slides over it
+        for(var k = 0; k <= 2 * (g.r - g.l) && !dropOK; k += 2){
+          var cand = px + (k % 4 === 0 ? 1 : -1) * Math.ceil(k / 4) * 2;
+          if(cand < g.l || cand > g.r) continue;
+          if(clear(cand)){ dropOK = true; dx = cand; dropU = U(cand); }
+        }
+        if(dropOK && Math.abs(dx - px) > half){
+          px = clamp(dx + (dx > px ? half : -half) * 0.6, g.l - g.nameW + pwid / 2, g.r + 8 - pwid / 2);
+          if(Math.abs(dx - px) > half) dropOK = false;
+          else { at(P.pillR, { x: px - pwid / 2 }); at(P.pillT, { x: px }); }
+        }
       }
       var dy = dropOK ? Math.min(g.yb - 6, Y(dropU) + Math.max(6, (g.yb - Y(dropU)) * 0.45)) : 0;
-      at(P.drop, { x1: px, y1: g.rowA + ph / 2, x2: px, y2: dropOK ? dy : g.rowA + ph / 2 }); P.drop.style.display = dropOK ? '' : 'none';
-      at(P.dropD, { cx: px, cy: dy }); P.dropD.style.display = dropOK ? '' : 'none';
+      at(P.drop, { x1: dx, y1: g.rowA + ph / 2, x2: dx, y2: dropOK ? dy : g.rowA + ph / 2 }); P.drop.style.display = dropOK ? '' : 'none';
+      at(P.dropD, { cx: dx, cy: dy }); P.dropD.style.display = dropOK ? '' : 'none';
       // tick numbers under the flag's knob give way to it
       (P.tl || []).forEach(function(t){ var on = Math.abs(+t.getAttribute('x') - fx) > tw(t.textContent, g.phone ? 12.5 : 12.5, 700) / 2 + (g.phone ? 19 : 21); t.style.visibility = on ? '' : 'hidden'; });
       (P.names || []).forEach(function(t){ t.style.visibility = fx - g.l > 26 ? '' : 'hidden'; });
-      sTitle.textContent = 'A heap of ' + (S.sc.noun || 'samples') + ', every possible sample of ' + S.n + ' if the null hypothesis is true, piled at its result; our result is the flag at ' + lab2 + '; the lit part, as extreme as ours or more in the direction of the alternative, is the p-value ' + PW(d.p) + '.';
+      sTitle.textContent = 'A heap of ' + (S.sc.noun || 'samples') + ', every possible sample of ' + S.n + ' if the null hypothesis is true, piled at its result; our result is the flag at ' + lab2 + '; the lit part, as extreme as ours or more in the direction of the alternative, is the p-value ' + PXW(d.p) + '.';
       return d;
     }
 
     /* ---------------------------------------------------- one frame of tab 2 */
     function drawnE(){
       scaleE();
-      // the true p as drawn moves in steps of 0.001 (its label's digits); each cutoff is read back from where it is drawn
-      var g = G, c = S.sc, n = g.n, s0 = sdAt(c.p0, n), pa = M.round(Dr.pa, 3), sA = sdAt(pa, n), ha = S.ha, N = Ds();
-      var xh = ha !== 'less' ? q2(g.X(c.p0 + Dr.zc2 * s0)) : null, xl = ha !== 'greater' ? q2(g.X(c.p0 - Dr.zc2 * s0)) : null;
-      var hiC = xh != null ? g.V(xh) : null, loC = xl != null ? g.V(xl) : null;
-      var pw = function(q){ var sq = sdAt(q, n); return (hiC != null ? 1 - N.normCdf((hiC - q) / sq) : 0) + (loC != null ? N.normCdf((loC - q) / sq) : 0); };
-      var pow = pw(pa);
-      var alpha = (hiC != null ? 1 - N.normCdf((hiC - c.p0) / s0) : 0) + (loC != null ? N.normCdf((loC - c.p0) / s0) : 0);
-      return { n: n, s0: s0, sA: sA, pa: pa, hi: hiC, lo: loC, xh: xh, xl: xl, power: pow, beta: 1 - pow, alpha: alpha };
+      // the true p as drawn moves in steps of 0.001 (its label's digits); the cutoffs follow the drawn α and Hₐ's weights
+      var g = G, c = S.sc, n = g.n, s0 = sdAt(c.p0, n), pa = M.round(Dr.pa, 3), sA = sdAt(pa, n), N = Ds();
+      var zc = N.invNorm(1 - Dr.al / Math.max(0.5, Dr.wR + Dr.wL));
+      var hiC = Dr.wR > 0.001 ? c.p0 + zc * s0 : null, loC = Dr.wL > 0.001 ? c.p0 - zc * s0 : null;
+      var pR = hiC != null ? 1 - N.normCdf((hiC - pa) / sA) : 0, pL = loC != null ? N.normCdf((loC - pa) / sA) : 0;
+      var pow = Dr.wR * pR + Dr.wL * pL, tail = 1 - N.normCdf(zc);
+      return { n: n, s0: s0, sA: sA, pa: pa, hi: hiC, lo: loC, xh: hiC != null ? g.X(hiC) : null, xl: loC != null ? g.X(loC) : null, power: pow, beta: 1 - pow, alpha: (Dr.wR + Dr.wL) * tail, tail: tail };
     }
     function paintE(){
       var d = drawnE(), g = G, c = S.sc, X = g.X, sA = g.sA, sB = g.sB, N = Ds();
       var f0 = function(v){ return N.normPdf(v, c.p0, d.s0); }, fA = function(v){ return N.normPdf(v, d.pa, d.sA); };
       var YA = function(v){ return sA.base - f0(v) / f0(c.p0) * (sA.base - sA.peak); }, YB = function(v){ return sB.base - fA(v) / fA(d.pa) * (sB.base - sB.peak); };
-      var lo = g.lo, hi = g.hi, U = d.hi != null ? Math.min(hi, d.hi) : hi, L = d.lo != null ? Math.max(lo, d.lo) : lo;
+      var lo = g.lo, hi = g.hi, eq0 = Math.abs(d.pa - c.p0) < 0.0005;
       at(P.hA, { d: heapD(YA, lo, hi, X, sA.base) });
       at(P.aR, { d: d.hi != null && d.hi < hi ? heapQ(YA, d.hi, hi, X, sA.base) : 'M0 0' });
       at(P.aL, { d: d.lo != null && d.lo > lo ? heapQ(YA, lo, d.lo, X, sA.base) : 'M0 0' });
-      at(P.hB, { d: heapQ(YB, L, U, X, sB.base) });
+      at(P.hB, { d: heapD(YB, lo, hi, X, sB.base) });
+      // each tail's part fades with Hₐ's weight on that side; at p₀ the lower heap's rejections are Type I errors (red)
+      P.aR.style.opacity = P.pR.style.opacity = P.bandR.style.opacity = Dr.wR.toFixed(3); P.aL.style.opacity = P.pL.style.opacity = P.bandL.style.opacity = Dr.wL.toFixed(3);
+      at(P.pR, { fill: pid(eq0 ? 'alp' : 'pow', 'b') }); at(P.pL, { fill: pid(eq0 ? 'alp' : 'pow', 'b') });
       at(P.pR, { d: d.hi != null && d.hi < hi ? heapQ(YB, d.hi, hi, X, sB.base) : 'M0 0' });
       at(P.pL, { d: d.lo != null && d.lo > lo ? heapQ(YB, lo, d.lo, X, sB.base) : 'M0 0' });
       at(P.cA, { d: curveD(YA, lo, hi, X) }); at(P.cB, { d: curveD(YB, lo, hi, X) });
       // the rejection region: a band over both shelves past each cutoff
       var bTop = sA.y0 + 2, bH = sB.base - bTop;
-      if(d.hi != null){ var xh = d.xh; at(P.bandR, { x: s2(xh), y: bTop, width: s2(Math.max(0, g.r + 6 - xh)), height: bH }); at(P.cutR, { x1: s2(xh), y1: bTop, x2: s2(xh), y2: sB.base }); P.bandR.style.display = P.cutR.style.display = ''; }
+      if(d.hi != null){ var xh = d.xh; at(P.bandR, { x: s2(xh), y: bTop, width: s2(Math.max(0, g.r + 6 - xh)), height: bH }); at(P.cutR, { x1: s2(xh), y1: bTop, x2: s2(xh), y2: sB.base, 'stroke-opacity': (0.2 + 0.8 * Dr.wR).toFixed(6) }); P.bandR.style.display = P.cutR.style.display = ''; }
       else { P.bandR.style.display = P.cutR.style.display = 'none'; }
-      if(d.lo != null){ var xl = d.xl; at(P.bandL, { x: g.l - 6, y: bTop, width: s2(Math.max(0, xl - g.l + 6)), height: bH }); at(P.cutL, { x1: s2(xl), y1: bTop, x2: s2(xl), y2: sB.base }); P.bandL.style.display = P.cutL.style.display = ''; }
+      if(d.lo != null){ var xl = d.xl; at(P.bandL, { x: g.l - 6, y: bTop, width: s2(Math.max(0, xl - g.l + 6)), height: bH }); at(P.cutL, { x1: s2(xl), y1: bTop, x2: s2(xl), y2: sB.base, 'stroke-opacity': (0.2 + 0.8 * Dr.wL).toFixed(6) }); P.bandL.style.display = P.cutL.style.display = ''; }
       else { P.bandL.style.display = P.cutL.style.display = 'none'; }
       // labels: each heap's name over its peak (row 1), "Reject H₀" at each band's outer end (row 1), the shares beside the cutoff (row 2)
       var fs = g.fs, y1A = sA.row1 + 4.5, y2A = sA.row2 + 4.5, y1B = sB.row1 + 4.5, y2B = sB.row2 + 4.5;
@@ -586,9 +618,11 @@
       var wA = tw(tA, fs, 900), wB = tw(tB, fs, 900), cuts = [d.xh, d.xl].filter(function(v){ return v != null; });
       // a heap's name sits over its peak, on the peak's side of every cutoff line (6 px clear of it)
       var place = function(xc, w){
-        var x = clamp(xc, g.l - g.nameW + w / 2, g.r + 6 - w / 2);
-        cuts.forEach(function(cx){ if(x - w / 2 < cx + 6 && x + w / 2 > cx - 6){ var right = xc >= cx; var nx = right ? cx + 6 + w / 2 : cx - 6 - w / 2; if(nx - w / 2 < g.l - g.nameW || nx + w / 2 > g.r + 6) nx = right ? cx - 6 - w / 2 : cx + 6 + w / 2; x = nx; } });
-        return x; };
+        var lo0 = g.l - g.nameW + w / 2, hi0 = g.r + 6 - w / 2, okAt = function(x){ return x >= lo0 - 0.01 && x <= hi0 + 0.01 && cuts.every(function(cx){ return x - w / 2 >= cx + 6 || x + w / 2 <= cx - 6; }); };
+        var cands = [clamp(xc, lo0, hi0)];
+        cuts.forEach(function(cx){ cands.push(cx + 6 + w / 2, cx - 6 - w / 2); });
+        cands = cands.filter(okAt).sort(function(a, b){ return Math.abs(a - xc) - Math.abs(b - xc); });
+        return cands.length ? cands[0] : clamp(xc, lo0, hi0); };
       at(P.lA, { x: place(X(c.p0), wA), y: y1A }); stx(P.lA, tA);
       at(P.lB, { x: place(X(d.pa), wB), y: y1B }); stx(P.lB, tB);
       var rj = g.phone ? 'Reject' : 'Reject H₀';
@@ -598,17 +632,18 @@
       [[P.rjR, d.hi], [P.rjL, d.lo]].forEach(function(q){ if(q[1] == null) return; var w = tw(rj, fs, 900), x0 = +q[0].getAttribute('x'), a = q[0] === P.rjR ? [x0 - w, x0] : [x0, x0 + w], ax = +P.lA.getAttribute('x');
         if((q[0] === P.rjR ? a[0] < X(q[1]) + 4 : a[1] > X(q[1]) - 4) || (a[0] < ax + wA / 2 + 6 && a[1] > ax - wA / 2 - 6)) q[0].style.display = 'none'; });
       // the shares: α on the upper shelf, power and β on the lower, beside the cutoff of the side the truth is on
-      var side = S.ha === 'less' ? -1 : S.ha === 'greater' ? 1 : (d.pa >= c.p0 ? 1 : -1), cx = side > 0 ? d.xh : d.xl;
+      var both = Dr.wR > 0.5 && Dr.wL > 0.5, side = both ? (d.pa >= c.p0 ? 1 : -1) : Dr.wR >= Dr.wL ? 1 : -1;
+      if(side > 0 && d.xh == null) side = -1; if(side < 0 && d.xl == null) side = 1;
+      var cx = side > 0 ? d.xh : d.xl;
       // when the truth is p₀, H₀ is true: a rejection is a Type I error (not power) and failing to reject is correct
-      var eq0 = Math.abs(d.pa - c.p0) < 0.0005;
-      var ta = S.ha === 'two' ? 'α/2 ' + F(d.alpha / 2, 3) : 'α ' + A2(d.alpha), tp = (eq0 ? 'Type I ' : 'power ') + F(d.power, 3), tb = (eq0 ? 'correct ' : 'β ') + F(d.beta, 3);
+      var ta = both ? 'α/2 ' + F(d.tail, 3) : 'α ' + A2(d.alpha), tp = (eq0 ? 'Type I ' : 'power ') + F(d.power, 3), tb = (eq0 ? 'correct ' : 'β ') + F(d.beta, 3);
       var wa = tw(ta, fs, 900), wp = tw(tp, fs, 900), wb = tw(tb, fs, 900);
       var xa = side > 0 ? Math.min(cx + 6, g.r + 6 - wa) : Math.max(cx - 6, g.l - g.nameW + wa);
       at(P.tA, { x: xa, y: y2A, 'text-anchor': side > 0 ? 'start' : 'end' }); stx(P.tA, ta);
       var xp = side > 0 ? Math.min(cx + 6, g.r + 6 - wp) : Math.max(cx - 6, g.l - g.nameW + wp);
-      at(P.tP, { x: xp, y: y2B, 'text-anchor': side > 0 ? 'start' : 'end' }); stx(P.tP, tp);
+      at(P.tP, { x: xp, y: y2B, 'text-anchor': side > 0 ? 'start' : 'end', 'class': 'pv2-lab ' + (eq0 ? 'is-alp' : 'is-pow') }); stx(P.tP, tp);
       var xb;
-      if(S.ha === 'two') xb = clamp(X(c.p0), (side > 0 ? g.l - g.nameW : cx + 10) + wb / 2, (side > 0 ? cx - 10 : g.r + 6) - wb / 2);
+      if(both) xb = clamp(X(c.p0), (side > 0 ? g.l - g.nameW : cx + 10) + wb / 2, (side > 0 ? cx - 10 : g.r + 6) - wb / 2);
       else xb = side > 0 ? Math.max(cx - 6 - wb / 2, g.l - g.nameW + wb / 2) : Math.min(cx + 6 + wb / 2, g.r + 6 - wb / 2);
       at(P.tB, { x: xb, y: y2B, 'text-anchor': 'middle' }); stx(P.tB, tb);
       // the ruler: ticks of p̂ for this frame's zoom (a pool of elements, reused)
@@ -634,7 +669,7 @@
         var eqs = G.phone ? ' ' : ' = ';
         parts = [{ t: isMean() ? 'x̄' + eqs + F(d.obs, places()) + ' ' + (c.uShort || '') : 'p̂' + eqs + F(d.obs, 3), role: 'flag', say: isMean() ? 'sample mean ' + F(d.obs, places()) + ' ' + c.units : 'sample proportion ' + F(d.obs, 3) },
           { t: (isMean() ? 't' : 'z') + eqs + nice(d.stat, 2) + (isMean() && !G.phone ? ', df ' + G.NM.df : ''), role: 'ink', say: (isMean() ? 't = ' : 'z = ') + F(d.stat, 2) },
-          { t: 'p-value ' + P4(d.p), role: 'p', say: 'p-value ' + PW(d.p) },
+          { t: 'p-value ' + PX(d.p), role: 'p', say: 'p-value ' + PXW(d.p) },
           { t: (rej ? '< ' : '> ') + aT + ': ' + (rej ? 'reject H₀' : 'fail to reject H₀'), role: rej ? 'rej' : 'keep', say: (rej ? 'less than α ' : 'greater than α ') + aT + ': ' + (rej ? 'reject the null hypothesis' : 'fail to reject the null hypothesis') }];
         parts[0].t = parts[0].t.trim();
       } else {
@@ -666,7 +701,8 @@
       paint();
       if(busy()) kick(); else settled();
     }
-    function go(){ if(busy()) kick(); else { paint(); settled(); } }
+    // a takeaway goes as soon as anything moves
+    function go(){ if(busy()){ if(cause.el.classList.contains('is-take')){ settledKey = ''; paint(); } kick(); } else { paint(); settled(); } }
     function finish(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } for(var k in TW){ Dr[k] = TW[k].b; delete TW[k]; } }
     function settled(){ if(S.take) paint(); refHtml(); }
     function paint(){
@@ -685,7 +721,7 @@
       pick: function(x){ if(!G || S.tab !== 'p') return null; var u = (x - G.l) / (G.r - G.l) * (G.hiU - G.loU) + G.loU, v = G.NM.c + u * G.NM.se, rg = obsRange();
         return isMean() ? clamp(M.round(v, places()), rg[0], rg[1]) : clamp(Math.round(v * S.n), rg[0], rg[1]); },
       dir: function(){ return 0; },
-      valuetext: function(v){ var o = obsOf(v), t = PV.test(scen(v)); return (isMean() ? 'x̄ = ' + F(o, places()) + ' ' + S.sc.units : 'p̂ = ' + F(o, 3) + ' (' + v + ' of ' + S.n + ')') + ', p-value ' + PW(t.p); },
+      valuetext: function(v){ var o = obsOf(v), t = PV.test(scen(v)); return (isMean() ? 'x̄ = ' + F(o, places()) + ' ' + S.sc.units : 'p̂ = ' + F(o, 3) + ' (' + v + ' of ' + S.n + ')') + ', p-value ' + PXW(t.p); },
       onStart: function(){ hideCue(true); if(fromP == null) fromP = PV.test(scen()).p; },
       onInput: function(v){ setObs(v, kP.dragging() ? 0 : 240); tourDid('drag'); },
       onEnd: function(){ endP(); } };
@@ -711,11 +747,11 @@
       kE.knob.setAttribute('aria-label', 'The true proportion: drag along the axis');
     }
     function placeKnob(){ kP.hide(S.tab !== 'p'); kE.hide(S.tab !== 'e'); kP.place(); kE.place(); if(cue.active()) cue.place(); }
-    function setObs(v, dur){ S.v = v; S.pre = ''; tween('obs', obsOf(v), dur, easeOut); go(); }
+    function setObs(v, dur){ S.v = v; S.pre = ''; if(!isMean()) S.ph = v / S.n; tween('obs', obsOf(v), dur, easeOut); go(); }
     function endP(){
       var from = fromP; fromP = null; if(from == null) return;
       var t = PV.test(scen()), was = from < S.alpha, is = t.p < S.alpha;
-      if(was !== is && !S.took[(is ? 'rej' : 'keep') + S.sc.id]){ S.took[(is ? 'rej' : 'keep') + S.sc.id] = 1; S.take = is ? (E.takeaways || {}).reject || 'Below α: a result this extreme would be rare if H₀ were true. Reject H₀.' : (E.takeaways || {}).keep || 'Above α: chance alone often gives a result like this. Fail to reject H₀.'; }
+      if(was !== is && !S.took[(is ? 'rej' : 'keep') + S.sc.id]){ S.took[(is ? 'rej' : 'keep') + S.sc.id] = 1; S.take = is ? (E.takeaways || {}).reject || 'Below α: a result this extreme would be rare if H₀ were true. Reject H₀.' : (E.takeaways || {}).keep || 'Above α: not rare enough under H₀ to rule out chance. Fail to reject H₀.'; }
       if(S.take && !busy()) { paint(); settled(); }
     }
     function endE(){
@@ -733,19 +769,25 @@
       S.ha = h; S.pre = ''; pressAll();
       var NM = nullOf(S.n);
       if(S.tab === 'p'){
-        tween('wR', h !== 'less' ? 1 : 0, 520); tween('wL', h !== 'greater' ? 1 : 0, 520); tween('k2', h === 'two' ? 1 : 0, 520); tween('zc', critOf(NM, h, S.alpha), 520);
+        tween('wR', h !== 'less' ? 1 : 0, 520); tween('wL', h !== 'greater' ? 1 : 0, 520); tween('k2', h === 'two' ? 1 : 0, 520);
         if(h === 'two' && !S.took['two' + S.sc.id]){ S.took['two' + S.sc.id] = 1; S.take = (E.takeaways || {}).two || 'Two sided: both tails count, so the p-value is twice one tail.'; }
+        S.kk = kFor(h); Dr.kL = S.kk[0]; Dr.kR = S.kk[1]; knobLimits();
         if(calm()) fade();
-      } else { setTails(); Dr.zc2 = critOf(nullOf(S.n), h, S.alpha); fade(); }
+      } else {
+        // tab 2 slides too: the band and the cutoff move to the new side, the ruler widens or narrows for the true p's range
+        tween('wR', h !== 'less' ? 1 : 0, 520); tween('wL', h !== 'greater' ? 1 : 0, 520); tween('k2', h === 'two' ? 1 : 0, 520);
+        S.kk = kFor(h); tween('kL', S.kk[0], 520); tween('kR', S.kk[1], 520); knobLimits();
+        if(calm()) fade();
+      }
       void old; scrollIn(); go();
     }
-    function setTails(){ var h = S.ha; Dr.wR = h !== 'less' ? 1 : 0; Dr.wL = h !== 'greater' ? 1 : 0; Dr.k2 = h === 'two' ? 1 : 0; Dr.zc = critOf(nullOf(S.n), h, S.alpha); }
+    function setTails(){ var h = S.ha; Dr.wR = h !== 'less' ? 1 : 0; Dr.wL = h !== 'greater' ? 1 : 0; Dr.k2 = h === 'two' ? 1 : 0; Dr.al = S.alpha; S.kk = kFor(h); Dr.kL = S.kk[0]; Dr.kR = S.kk[1]; }
     alBox.addEventListener('click', function(e){ var b = e.target.closest('[data-a]'); if(!b) return; hideCue(true); setAlpha(+b.getAttribute('data-a')); });
     function setAlpha(a){
       if(a === S.alpha) return;
       var up = a > S.alpha; S.alpha = a; S.pre = ''; pressAll();
       var NM = nullOf(S.n);
-      tween('zc', critOf(NM, S.ha, a), 450); tween('zc2', critOf(NM, S.ha, a), 450);
+      tween('al', a, 450);
       if(S.tab === 'e'){ var k = up ? 'aUp' : 'aDn'; if(!S.took[k + S.sc.id]){ S.took[k + S.sc.id] = 1; S.take = up ? (E.takeaways || {}).alphaUp || 'Larger α: more power, but more Type I errors.' : (E.takeaways || {}).alphaDown || 'Smaller α: fewer Type I errors, but less power (more Type II errors).'; } }
       if(calm()) fade();
       scrollIn(); go();
@@ -754,14 +796,15 @@
       var nx = up ? ch.filter(function(v){ return v > S.n; })[0] : ch.filter(function(v){ return v < S.n; }).pop(); if(nx) setN(nx, true); });
     function setN(n, anim){
       if(n === S.n) return;
-      var up = n > S.n, ph = isMean() ? null : S.v / S.n;
+      var up = n > S.n;
       S.n = n; S.pre = '';
-      if(!isMean()) S.v = Math.round(ph * n);
+      // our result keeps the proportion last set on the flag (never a count rounded twice), so n there and back gives it back
+      if(!isMean()) S.v = Math.round(S.ph * n);
       var rg = obsRange(); S.v = clamp(S.v, rg[0], rg[1]);
       knobLimits(); kP.value(S.v); nLab.textContent = 'n = ' + n; pressAll();
       Dr.obs = obsOf(S.v); setTails();
       if(S.tab === 'e' && anim){
-        tween('ln', Math.log(n), 620); tween('zc2', critOf(nullOf(n), S.ha, S.alpha), 10);
+        tween('ln', Math.log(n), 620);
         var k = up ? 'nUp' : 'nDn'; if(!S.took[k + S.sc.id]){ S.took[k + S.sc.id] = 1; S.take = up ? (E.takeaways || {}).nUp || 'Larger n: narrower heaps that overlap less, so more power.' : (E.takeaways || {}).nDown || 'Smaller n: wider heaps that overlap more, so less power.'; }
         if(calm()) fade();
         scrollIn(); go();
@@ -772,11 +815,11 @@
       var c = S.sc; S.take = null; S.pre = '';
       if(S.n !== c.n){ S.n = c.n; knobLimits(); nLab.textContent = 'n = ' + S.n; Dr.ln = Math.log(S.n); relayout(true); }
       if(S.alpha !== 0.05){ S.alpha = 0.05; }
-      S.ha = c.ha; S.v = isMean() ? c.xbar : c.x; S.pa = defPa(); pressAll(); haButtons();
-      kP.value(S.v); kE.value(S.pa);
-      var NM = nullOf(S.n);
+      S.ha = c.ha; S.v = isMean() ? c.xbar : c.x; S.ph = isMean() ? null : c.x / c.n; S.pa = defPa(); pressAll(); haButtons();
+      S.kk = kFor(S.ha); knobLimits(); kP.value(S.v); kE.value(S.pa);
       tween('obs', obsOf(S.v), 600); tween('wR', S.ha !== 'less' ? 1 : 0, 520); tween('wL', S.ha !== 'greater' ? 1 : 0, 520); tween('k2', S.ha === 'two' ? 1 : 0, 520);
-      tween('zc', critOf(NM, S.ha, S.alpha), 450); tween('zc2', critOf(NM, S.ha, S.alpha), 450); tween('pa', S.pa, 600); tween('ln', Math.log(S.n), 10);
+      tween('kL', S.kk[0], 520); tween('kR', S.kk[1], 520);
+      tween('al', S.alpha, 450); tween('pa', S.pa, 600); tween('ln', Math.log(S.n), 10);
       if(calm()) fade();
       go();
     }
@@ -785,10 +828,11 @@
     function setSc(idv, doFade){
       var c = scs.filter(function(s){ return s.id === idv; })[0] || scs[0];
       finish();
-      S.sc = c; pick.value = c.id; S.n = c.n; S.ha = c.ha; S.alpha = S.alpha || 0.05; S.v = c.kind === 'mean' ? c.xbar : c.x; S.take = null;
+      S.sc = c; pick.value = c.id; S.n = c.n; S.ha = c.ha; S.alpha = S.alpha || 0.05; S.v = c.kind === 'mean' ? c.xbar : c.x; S.ph = c.kind === 'mean' ? null : c.x / c.n; S.take = null;
       if(c.kind !== 'mean') S.pa = defPa();
+      S.kk = kFor(S.ha);
       knobLimits(); kP.value(S.v); kE.value(S.pa); nLab.textContent = 'n = ' + S.n;
-      Dr.obs = obsOf(S.v); Dr.pa = S.pa; Dr.ln = Math.log(S.n); setTails(); Dr.zc2 = critOf(nullOf(S.n), S.ha, S.alpha);
+      Dr.obs = obsOf(S.v); Dr.pa = S.pa; Dr.ln = Math.log(S.n); setTails();
       haButtons(); pressAll(); syncPick();
       if(doFade) fade();
       G = null; relayout(true); refHtml();
@@ -865,32 +909,34 @@
       var side = S.ha === 'greater' ? 'or more' : S.ha === 'less' ? 'or less' : 'or farther from ' + v0 + u + ' in either direction';
       var x = '<p class="pv2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use it, step by step.</p>';
       x += '<h3>What you are looking at</h3><p><b>The study.</b> ' + esc(c.story || '') + ' ' + tx('$H_0: ' + sym + ' = ' + v0 + '$, $H_a: ' + sym + ' ' + PV.HA_TEX[S.ha] + ' ' + v0 + '$') + ', with ' + tx('$\\alpha = ' + A2(S.alpha) + '$') + '.</p>';
-      x += '<p><b>The heap</b> is every sample of ' + S.n + ' we could get if ' + tx('$H_0$') + ' were true, each ' + esc(c.token === 'battery' ? 'battery' : 'card') + ' standing for many samples, piled at its ' + (mean ? 'sample mean' : 'sample proportion') + ': the null distribution, ' + (mean ? 'a ' + tx('$t$') + ' distribution with ' + tx('$df = n - 1 = ' + (S.n - 1) + '$') + ' on the scale of ' + tx('$\\bar{x}$') : 'the normal model with mean ' + tx('$p_0 = ' + c.p0 + '$') + ' and SD ' + tx('$\\sqrt{p_0(1 - p_0)/n} = ' + F(t.se, 4) + '$')) + '. Its height at each value shows how often that result comes up by chance. <b>The flag</b> is our sample’s result.</p>';
-      x += '<h3>The p-value</h3><p>The lit part of the heap is every sample at least as extreme as ours in the direction ' + tx('$H_a$') + ' names (' + (S.ha === 'two' ? 'both tails, beyond ours and its mirror image on the other side' : S.ha === 'greater' ? 'the right tail' : 'the left tail') + '). Its share of the whole heap is the p-value, ' + PW(t.p) + '. <b>In context:</b> assuming ' + esc(param) + ' is ' + v0 + u + ', there is a ' + PW(t.p) + ' probability of getting a sample ' + (mean ? 'mean' : 'proportion') + ' of ' + obsT + ' ' + side + ' by chance in a random sample of ' + S.n + '.</p>';
+      x += '<p><b>The heap</b> is every sample of ' + S.n + ' we could get if ' + tx('$H_0$') + ' were true, each ' + esc(c.tokenWord || 'token') + ' standing for many samples, piled at its ' + (mean ? 'sample mean' : 'sample proportion') + ': the null distribution, ' + (mean ? 'a ' + tx('$t$') + ' distribution with ' + tx('$df = n - 1 = ' + (S.n - 1) + '$') + ' on the scale of ' + tx('$\\bar{x}$') : 'the normal model with mean ' + tx('$p_0 = ' + c.p0 + '$') + ' and SD ' + tx('$\\sqrt{p_0(1 - p_0)/n} = ' + F(t.se, 4) + '$')) + '. Its height at each value shows how often that result comes up by chance. <b>The flag</b> is our sample’s result.</p>';
+      x += '<h3>The p-value</h3><p>The lit part of the heap is every sample at least as extreme as ours in the direction ' + tx('$H_a$') + ' names (' + (S.ha === 'two' ? 'both tails, beyond ours and its mirror image on the other side' : S.ha === 'greater' ? 'the right tail' : 'the left tail') + '). Its share of the whole heap is the p-value, ' + PXW(t.p) + '. <b>In context:</b> assuming ' + esc(param) + ' is ' + v0 + u + ', there is ' + probA(t.p) + ' of getting a sample ' + (mean ? 'mean' : 'proportion') + ' of ' + obsT + ' ' + side + ' by chance in a random sample of ' + S.n + '.</p>';
       x += '<p>A p-value is <b>not</b> the probability that ' + tx('$H_0$') + ' is true: it is computed assuming ' + tx('$H_0$') + ' is true. A two sided test counts both tails, so its p-value is twice the one sided one. A very small p-value (shown as < 0.0001) lights a tail too thin to see.</p>';
-      x += '<p><b>Decide and conclude.</b> Because the p-value ' + (t.p < 0.00005 ? '(less than 0.0001)' : 'of ' + P4(t.p)) + ' is ' + (rej ? 'less' : 'greater') + ' than ' + tx('$\\alpha = ' + A2(S.alpha) + '$') + ', we ' + (rej ? 'reject' : 'fail to reject') + ' ' + tx('$H_0$') + '. There ' + (rej ? 'is' : 'is not') + ' convincing evidence that ' + esc(param) + ' is ' + PV.HA_WORD[S.ha] + ' ' + v0 + u + '. Failing to reject never proves ' + tx('$H_0$') + '.</p>';
+      x += '<p><b>Decide and conclude.</b> Because the p-value ' + (t.p < 0.00005 ? '(less than 0.0001)' : t.p > 0.99995 ? '(greater than 0.9999)' : 'of ' + PX(t.p)) + ' is ' + (rej ? 'less' : 'greater') + ' than ' + tx('$\\alpha = ' + A2(S.alpha) + '$') + ', we ' + (rej ? 'reject' : 'fail to reject') + ' ' + tx('$H_0$') + '. There ' + (rej ? 'is' : 'is not') + ' convincing evidence that ' + esc(param) + ' is ' + PV.HA_WORD[S.ha] + ' ' + v0 + u + '. Failing to reject never proves ' + tx('$H_0$') + '.</p>';
       if(!mean){
+        var eq0 = Math.abs(S.pa - c.p0) < 0.0005;
         x += '<h3>Errors and power</h3><p>The upper heap is ' + tx('$\\hat{p}$') + ' if ' + tx('$H_0$') + ' is true (' + tx('$p = ' + c.p0 + '$') + '); the lower heap is ' + tx('$\\hat{p}$') + ' if the true proportion is ' + F(S.pa, 3) + ' (SD ' + tx('$\\sqrt{p(1 - p)/n} = ' + F(e.sdA, 4) + '$') + '). The red band past the cutoff is where a sample makes us reject ' + tx('$H_0$') + ' (its p-value is below α).</p><ul class="pv2-list">' +
           '<li><b>Type I error</b> (red, probability ' + tx('$\\alpha = ' + A2(S.alpha) + '$') + '): a Type I error would occur if ' + esc(param.replace(/^the true/, 'the true')) + ' is ' + c.p0 + ' but we find convincing evidence that it is ' + PV.HA_WORD[S.ha] + ' ' + c.p0 + '.</li>' +
-          '<li><b>Type II error</b> (orange, ' + tx('$\\beta$') + ' = ' + F(e.typeII, 3) + '): the true proportion is ' + F(S.pa, 3) + ', but the sample lands short of the cutoff and we fail to find convincing evidence.</li>' +
-          '<li><b>Power</b> (green, ' + tx('$1 - \\beta$') + ' = ' + F(e.power, 3) + '): the probability of rejecting ' + tx('$H_0$') + ' when the true proportion is ' + F(S.pa, 3) + '.</li></ul>' +
+          (eq0 ? '<li><b>Right now the truth is ' + tx('$p_0$') + '</b>, so ' + tx('$H_0$') + ' is true: there is no Type II error and no power to speak of. The lower heap’s share in the band (red, ' + F(e.power, 3) + ' = α) is the chance of a Type I error; its share outside the band (' + F(e.typeII, 3) + ' = 1 − α) is the chance of correctly failing to reject. Drag the true p away from ' + c.p0 + ' to see power and Type II errors.</li></ul>'
+          : '<li><b>Type II error</b> (orange, ' + tx('$\\beta$') + ' = ' + F(e.typeII, 3) + '): the true proportion is ' + F(S.pa, 3) + ', but the sample lands short of the cutoff and we fail to find convincing evidence.</li>' +
+          '<li><b>Power</b> (green, ' + tx('$1 - \\beta$') + ' = ' + F(e.power, 3) + '): the probability of rejecting ' + tx('$H_0$') + ' when the true proportion is ' + F(S.pa, 3) + '.</li></ul>') +
           '<p><b>More power</b> comes from a larger sample (narrower heaps that overlap less), a larger α (the cutoff moves toward ' + tx('$p_0$') + '), or a true value farther from ' + tx('$p_0$') + ' in the direction of ' + tx('$H_a$') + '. A smaller α means fewer Type I errors but more Type II errors. When the true p equals ' + tx('$p_0$') + ', ' + tx('$H_0$') + ' is true: the test still rejects a share α of the time, and each rejection is a Type I error (that rate is α, not power).' + (S.ha === 'two' ? ' With a two sided ' + tx('$H_a$') + ' the band has two parts, each holding α/2 of the upper heap; the power counts the lower heap in both parts.' : '') + '</p>';
-        x += '<div class="table-wrap" tabindex="0" role="region" aria-label="Decision against the truth"><table class="ls-tbl pv-2x2"><caption>Decision against the truth</caption><thead><tr><th scope="col"><span class="sr-only">Decision</span></th><th scope="col">' + tx('$H_0$') + ' true (p = ' + c.p0 + ')</th><th scope="col">Truth: p = ' + F(S.pa, 3) + '</th></tr></thead><tbody>' +
-          '<tr><th scope="row">Reject ' + tx('$H_0$') + '</th><td class="is-alpha"><b>Type I error</b><span>α = ' + A2(S.alpha) + '</span></td><td class="is-power"><b>Correct</b><span>power ' + F(e.power, 3) + '</span></td></tr>' +
-          '<tr><th scope="row">Fail to reject</th><td class="is-ok"><b>Correct</b><span>1 − α = ' + A2(1 - S.alpha) + '</span></td><td class="is-beta"><b>Type II error</b><span>β = ' + F(e.typeII, 3) + '</span></td></tr></tbody></table></div>';
+        x += '<div class="table-wrap" tabindex="0" role="region" aria-label="Decision against the truth"><table class="ls-tbl pv-2x2"><caption>Decision against the truth</caption><thead><tr><th scope="col"><span class="sr-only">Decision</span></th><th scope="col">' + tx('$H_0$') + ' true (p = ' + c.p0 + ')</th><th scope="col">' + (eq0 ? 'Truth now: p = ' + c.p0 + ' (H₀ true)' : 'Truth: p = ' + F(S.pa, 3)) + '</th></tr></thead><tbody>' +
+          '<tr><th scope="row">Reject ' + tx('$H_0$') + '</th><td class="is-alpha"><b>Type I error</b><span>α = ' + A2(S.alpha) + '</span></td>' + (eq0 ? '<td class="is-alpha"><b>Type I error</b><span>' + F(e.power, 3) + ' = α</span></td>' : '<td class="is-power"><b>Correct</b><span>power ' + F(e.power, 3) + '</span></td>') + '</tr>' +
+          '<tr><th scope="row">Fail to reject</th><td class="is-ok"><b>Correct</b><span>1 − α = ' + A2(1 - S.alpha) + '</span></td>' + (eq0 ? '<td class="is-ok"><b>Correct</b><span>' + F(e.typeII, 3) + ' = 1 − α</span></td>' : '<td class="is-beta"><b>Type II error</b><span>β = ' + F(e.typeII, 3) + '</span></td>') + '</tr></tbody></table></div>';
       } else x += '<h3>Errors and power</h3><p>The Errors and power tab shows a test about a proportion, as in topic 3.8.</p>';
       x += '<h3>Every number</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Every number"><table class="ls-tbl pv-ntbl"><tbody>';
       if(mean){
         x += '<tr><th scope="row">' + tx('$\\bar{x}$, $s$, $n$') + '</th><td>' + F(S.v, places()) + ', ' + F(c.s, places()) + ', ' + S.n + '</td></tr>' +
           '<tr><th scope="row">SE</th><td>' + tx('$s/\\sqrt{n} = ' + F(c.s, places()) + '/\\sqrt{' + S.n + '} = ' + F(t.se, 4) + '$') + '</td></tr>' +
           '<tr><th scope="row">' + tx('$t$, df') + '</th><td>' + tx('$t = \\frac{' + F(S.v, places()) + ' - ' + c.mu0 + '}{' + F(t.se, 4) + '} = ' + minus(F(t.stat, 2)) + '$, $df = ' + t.df + '$') + '</td></tr>' +
-          '<tr><th scope="row">p-value</th><td>' + P4(t.p) + '</td></tr><tr><th scope="row">' + tx('$t^*$') + '</th><td>' + F(PV.crit('t', S.alpha, S.ha, t.df), 3) + (S.ha === 'two' ? ' (two sided)' : '') + '</td></tr>';
+          '<tr><th scope="row">p-value</th><td>' + PX(t.p) + '</td></tr><tr><th scope="row">' + tx('$t^*$') + '</th><td>' + F(PV.crit('t', S.alpha, S.ha, t.df), 3) + (S.ha === 'two' ? ' (two sided)' : '') + '</td></tr>';
       } else {
         var cut = [e.cuts.lo, e.cuts.hi].filter(function(v){ return v != null; }).map(function(v){ return F(v, 4); }).join(' and ');
         x += '<tr><th scope="row">' + tx('$\\hat{p}$') + '</th><td>' + S.v + '/' + S.n + ' = ' + F(t.obs, 4) + '</td></tr>' +
           '<tr><th scope="row">SE</th><td>' + tx('$\\sqrt{p_0(1 - p_0)/n} = ' + F(t.se, 4) + '$') + '</td></tr>' +
           '<tr><th scope="row">' + tx('$z$') + '</th><td>' + tx('$\\frac{' + F(t.obs, 4) + ' - ' + c.p0 + '}{' + F(t.se, 4) + '} = ' + minus(F(t.stat, 2)) + '$') + '</td></tr>' +
-          '<tr><th scope="row">p-value</th><td>' + P4(t.p) + ' (Table A with z = ' + minus(F(t.stat, 2)) + ': ' + P4(tableP(t.stat)) + ')</td></tr>' +
+          '<tr><th scope="row">p-value</th><td>' + PX(t.p) + ' (Table A with z = ' + minus(F(t.stat, 2)) + ': ' + P4(tableP(t.stat)) + ')</td></tr>' +
           '<tr><th scope="row">' + tx('$z^*$') + ', cutoff</th><td>' + F(e.zStar, 3) + '; ' + tx('$\\hat{p}$') + ' beyond ' + cut + '</td></tr>' +
           '<tr><th scope="row">Power</th><td>at true p = ' + F(S.pa, 3) + ': ' + F(e.power, 4) + '</td></tr>';
       }
@@ -949,7 +995,7 @@
       plain: function(){ host.appendChild(stage); host.appendChild(ref); boot(); },
       shown: shown,
       // for the sweep test only: window.ApStatPValueExplorer when the test sets window.LevlToolTest before the page loads
-      _t: { S: S, Dr: Dr, P: function(){ return P; }, G: function(){ return G; }, busy: busy, finish: function(){ finish(); paint(); }, drawnP: function(){ return drawnP(); }, drawnE: function(){ return drawnE(); },
+      _t: { S: S, Dr: Dr, P: function(){ return P; }, G: function(){ return G; }, busy: busy, finish: function(){ finish(); paint(); settled(); }, drawnP: function(){ return drawnP(); }, drawnE: function(){ return drawnE(); },
         setSc: function(id){ setSc(id, true); }, setTab: function(v){ tabs.value(v); setTab(v); }, setHa: setHa, setAlpha: setAlpha, setN: function(n){ setN(n, true); }, typeN: function(n){ setN(n, false); },
         obs: function(v){ fromP = PV.test(scen()).p; kP.value(v); setObs(v, 240); endP(); }, pa: function(v){ oE.onStart(); kE.value(v, true); oE.onEnd(); },
         reset: function(){ bReset.click(); }, cause: cause, cue: cue, tour: tour, kP: kP, kE: kE, obsRange: obsRange, paRange: paRange, relayout: relayout,

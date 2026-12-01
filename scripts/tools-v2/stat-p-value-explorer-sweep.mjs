@@ -106,7 +106,10 @@ const AGREE = () => {
   if (!G || !P) return ['no picture'];
   const sc = document.querySelector('.pv2-scene');
   if (!sc.getBoundingClientRect().width) return [];   // Explore is hidden (Test yourself)
-  const P4 = (p) => p < 0.00005 ? '< 0.0001' : fx(p, 4), A2 = (a) => (Math.round(a * 100) / 100).toFixed(2), mn = (s) => s.replace(/^-/, '−');
+  const P4 = (p) => p < 0.00005 ? '< 0.0001' : p > 0.99995 ? '> 0.9999' : fx(p, 4), A2 = (a) => (Math.round(a * 100) / 100).toFixed(2), mn = (s) => s.replace(/^-/, '−');
+  // positions are written to 0.0001 px: a number read back from them is exact to about 1e-7, so a shown digit is right
+  // when it is the rounding of the read value or of a value 2e-6 away (never a whole last digit off)
+  const tol = (text, f, v, e) => [v - (e || 2e-6), v, v + (e || 2e-6)].some(x => text === f(x));
   const cz = document.querySelector('.pv2 .tk2-cause'), take = cz && cz.classList.contains('is-take');
   const pills = cz ? [...cz.querySelectorAll('.tk2-cz')].map(e => e.textContent) : [];
   const first = (d) => { const m = /^M([-\d.]+) ([-\d.]+)/.exec(d || ''); return m ? [+m[1], +m[2]] : null; };
@@ -134,17 +137,20 @@ const AGREE = () => {
     if (Math.abs(U(+P.cutL.getAttribute('x1')) + uc) > 0.002) out.push('the two cutoffs are not mirror images');
     const both = X.Dr.k2 > 0.5 && X.Dr.wR > 0.5 && X.Dr.wL > 0.5;
     const pt = P.pillT.textContent;
-    if (pt !== 'p-value ' + P4(p) + (both ? ' (both tails)' : '')) out.push(`pill "${pt}" vs the lit share ${P4(p)}`);
-    if (P.cutT.textContent !== 'α = ' + A2(alpha)) out.push(`cutoff "${P.cutT.textContent}" vs drawn α ${A2(alpha)}`);
-    const ot = mean ? 'x̄ = ' + fx(obs, S.sc.places || 2) : 'p̂ = ' + fx(obs, 3);
-    if (!P.f2.textContent.startsWith(ot)) out.push(`cloth "${P.f2.textContent}" vs the pole at ${ot}`);
+    if (!tol(pt, (q) => 'p-value ' + P4(q) + (both ? ' (both tails)' : ''), p)) out.push(`pill "${pt}" vs the lit share ${P4(p)}`);
+    if (!tol(P.cutT.textContent, (q) => 'α = ' + A2(q), alpha)) out.push(`cutoff "${P.cutT.textContent}" vs drawn α ${A2(alpha)}`);
+    const otf = (q) => mean ? 'x̄ = ' + fx(q, S.sc.places || 2) : 'p̂ = ' + fx(q, 3), ot = otf(obs), oks = (t, f, v) => [v - 1e-6, v, v + 1e-6].some(q => String(t || '').startsWith(f(q)));
+    if (!oks(P.f2.textContent, otf, obs)) out.push(`cloth "${P.f2.textContent}" vs the pole at ${ot}`);
+    if (!P.f1.textContent.endsWith(' of ' + n)) out.push(`cloth "${P.f1.textContent}" does not name n = ${n}`);
     if (!take && cz) {
       const sp = (t) => String(t || '').replace(' = ', ' ');
-      if (!sp(pills[0]).startsWith(sp(ot))) out.push(`cause "${pills[0]}" vs ${ot}`);
-      if (!sp(pills[1]).startsWith((mean ? 't ' : 'z ') + mn(fx(uo, 2)))) out.push(`cause "${pills[1]}" vs ${mn(fx(uo, 2))}`);
-      if (pills[2] !== 'p-value ' + P4(p)) out.push(`cause "${pills[2]}" vs ${P4(p)}`);
+      if (!oks(sp(pills[0]), (q) => sp(otf(q)), obs)) out.push(`cause "${pills[0]}" vs ${ot}`);
+      if (!oks(sp(pills[1]), (q) => (mean ? 't ' : 'z ') + mn(fx(q, 2)), uo)) out.push(`cause "${pills[1]}" vs ${mn(fx(uo, 2))}`);
+      if (!tol(pills[2], (q) => 'p-value ' + P4(q), p)) out.push(`cause "${pills[2]}" vs ${P4(p)}`);
       const rej = p < alpha, want = (rej ? '< ' : '> ') + A2(alpha) + ': ' + (rej ? 'reject H₀' : 'fail to reject H₀');
-      if (pills[3] !== want) out.push(`cause "${pills[3]}" vs ${want}`);
+      if (!tol(pills[3], (q) => (rej ? '< ' : '> ') + A2(q) + ': ' + (rej ? 'reject H₀' : 'fail to reject H₀'), alpha)) out.push(`cause "${pills[3]}" vs ${want}`);
+      // while only Hₐ swings, α stays the chosen one (review round 1)
+      if (Math.abs(alpha - X.Dr.al) > 1e-5) out.push(`drawn α ${alpha.toFixed(6)} vs the chosen ${X.Dr.al}`);
     } else if (take && X.busy()) out.push('a takeaway while the picture still moves');
     if (knob) { const r = knob.getBoundingClientRect(), kx = r.left + r.width / 2 - sv.left, ky = r.top + r.height / 2 - sv.top; if (Math.abs(kx - fxp) > 1 || Math.abs(ky - G.yb) > 1) out.push(`knob at ${kx.toFixed(1)},${ky.toFixed(1)}, the pole at ${fxp.toFixed(1)},${G.yb}`); }
   } else {
@@ -153,28 +159,30 @@ const AGREE = () => {
     P.tickPool.filter(q => q.l.style.display !== 'none').forEach(q => { const v = +q.t.textContent.replace('−', '-'), x = +q.l.getAttribute('x1'); if (Math.abs(V(x) - v) > (G.hi - G.lo) * 0.0002) out.push(`tick ${q.t.textContent} drawn at ${V(x).toFixed(4)}`); });
     const n = G.n, p0 = S.sc.p0, s0 = Math.sqrt(p0 * (1 - p0) / n);
     const kr = knob.getBoundingClientRect(), pa = V(kr.left + kr.width / 2 - sv.left), sA = Math.sqrt(pa * (1 - pa) / n);
-    const hiOn = P.cutR.style.display !== 'none', loOn = P.cutL.style.display !== 'none';
-    const hi = hiOn ? V(+P.cutR.getAttribute('x1')) : null, lo = loOn ? V(+P.cutL.getAttribute('x1')) : null;
-    const pow = (hi != null ? 1 - D.normCdf((hi - pa) / sA) : 0) + (lo != null ? D.normCdf((lo - pa) / sA) : 0);
-    const al = (hi != null ? 1 - D.normCdf((hi - p0) / s0) : 0) + (lo != null ? D.normCdf((lo - p0) / s0) : 0);
-    // the tick numbers are rounded to two places: allow the knob to sit within 0.0006 of the label's true p
+    // Hₐ's weight on each side is its cutoff line's opacity; the cutoffs sit where (wR + wL) × tail = the drawn α
+    const wR = P.cutR.style.display !== 'none' ? (+P.cutR.getAttribute('stroke-opacity') - 0.2) / 0.8 : 0, wL = P.cutL.style.display !== 'none' ? (+P.cutL.getAttribute('stroke-opacity') - 0.2) / 0.8 : 0;
+    const hi = wR ? V(+P.cutR.getAttribute('x1')) : null, lo = wL ? V(+P.cutL.getAttribute('x1')) : null;
+    const tailHi = hi != null ? 1 - D.normCdf((hi - p0) / s0) : 0, tailLo = lo != null ? D.normCdf((lo - p0) / s0) : 0;
+    const al = wR * tailHi + wL * tailLo;
+    // the true p label has three places and the heap is drawn there; the knob sits on it
     const tp = +((P.lB.textContent.match(/([\d.]+)$/) || [])[1]);
     if (!(Math.abs(tp - pa) < 0.0006)) out.push(`true p label ${P.lB.textContent} vs the knob at ${pa.toFixed(4)}`);
-    const powL = (pa2) => { const s2 = Math.sqrt(pa2 * (1 - pa2) / n); return (hi != null ? 1 - D.normCdf((hi - pa2) / s2) : 0) + (lo != null ? D.normCdf((lo - pa2) / s2) : 0); };
-    const eq0 = Math.abs(tp - p0) < 0.0005, pw = powL(tp), okP = P.tP.textContent === (eq0 ? 'Type I ' : 'power ') + fx(pw, 3), okB = P.tB.textContent === (eq0 ? 'correct ' : 'β ') + fx(1 - pw, 3);
-    if (!okP) out.push(`power label ${P.tP.textContent} vs drawn ${fx(pw, 3)} (knob ${fx(pow, 3)})`);
-    if (!okB) out.push(`β label ${P.tB.textContent} vs drawn ${fx(1 - pw, 3)}`);
-    const aT = S.ha === 'two' ? 'α/2 ' + fx(al / 2, 3) : 'α ' + A2(al);
-    if (P.tA.textContent !== aT) out.push(`α label ${P.tA.textContent} vs drawn ${aT}`);
-    // the green part starts at the cutoff; the true heap's orange part ends there
-    if (hi != null) { const f = first(P.pR.getAttribute('d')); if (f && Math.abs(f[0] - +P.cutR.getAttribute('x1')) > 0.15) out.push('power part does not start at the cutoff'); }
+    const powL = (pa2) => { const s2 = Math.sqrt(pa2 * (1 - pa2) / n); return (hi != null ? wR * (1 - D.normCdf((hi - pa2) / s2)) : 0) + (lo != null ? wL * D.normCdf((lo - pa2) / s2) : 0); };
+    const eq0 = Math.abs(tp - p0) < 0.0005, pw = powL(tp);
+    if (!tol(P.tP.textContent, (q) => (eq0 ? 'Type I ' : 'power ') + fx(q, 3), pw)) out.push(`power label ${P.tP.textContent} vs drawn ${fx(pw, 3)}`);
+    if (!tol(P.tB.textContent, (q) => (eq0 ? 'correct ' : 'β ') + fx(1 - q, 3), pw)) out.push(`β label ${P.tB.textContent} vs drawn ${fx(1 - pw, 3)}`);
+    const both = wR > 0.5 && wL > 0.5;
+    if (!tol(P.tA.textContent, (q) => both ? 'α/2 ' + fx(q, 3) : 'α ' + A2(q), both ? tailHi : al)) out.push(`α label ${P.tA.textContent} vs drawn ${both ? fx(tailHi, 3) : A2(al)}`);
+    if (eq0 && !/is-alp/.test(P.tP.getAttribute('class'))) out.push('at p₀ the Type I share is not red');
+    // the green part starts at the cutoff
+    if (hi != null) { const f = first(P.pR.getAttribute('d')); if (f && Math.abs(f[0] - +P.cutR.getAttribute('x1')) > 0.01) out.push('power part does not start at the cutoff'); }
     if (!take && cz) {
       const eq = Math.abs(tp - p0) < 0.0005;
       if (eq) { if (!/p₀/.test(pills[0] || '')) out.push('cause at p₀: ' + pills.join('|')); }
       else {
         if (pills[0] !== 'true p ' + fx(tp, 3)) out.push(`cause "${pills[0]}" vs ${fx(tp, 3)}`);
-        if (pills[1] !== 'power ' + fx(pw, 3)) out.push(`cause "${pills[1]}" vs ${fx(pw, 3)}`);
-        if (pills[2] !== 'β ' + fx(1 - pw, 3)) out.push(`cause "${pills[2]}" vs ${fx(1 - pw, 3)}`);
+        if (!tol(pills[1], (q) => 'power ' + fx(q, 3), pw)) out.push(`cause "${pills[1]}" vs ${fx(pw, 3)}`);
+        if (!tol(pills[2], (q) => 'β ' + fx(1 - q, 3), pw)) out.push(`cause "${pills[2]}" vs ${fx(1 - pw, 3)}`);
       }
     } else if (take && X.busy()) out.push('a takeaway while the picture still moves');
   }
@@ -243,7 +251,7 @@ const LAYOUT = (phone) => {
   if (phone && cz) { const h = cz.getBoundingClientRect().height; if (h > 74) out.push('cause line taller than two rows: ' + h); window.__czH = window.__czH || h; if (Math.abs(window.__czH - h) > 1) out.push(`cause line height changed ${window.__czH} -> ${h}`); }
   // "?" is filled and current
   const ref = document.querySelector('.pv2-ref'), X = window.ApStatPValueExplorer, t = window.ApStatMath.pValueExplorer.test(X.S.sc.kind === 'mean' ? { kind: 'mean', mu0: X.S.sc.mu0, s: X.S.sc.s, n: X.S.n, xbar: X.S.v, ha: X.S.ha } : { kind: 'prop', p0: X.S.sc.p0, n: X.S.n, x: X.S.v, ha: X.S.ha });
-  const P4 = (p) => p < 0.00005 ? '< 0.0001' : window.ApStatMath.fixed(p, 4);
+  const P4 = (p) => p < 0.00005 ? '< 0.0001' : p > 0.99995 ? '> 0.9999' : window.ApStatMath.fixed(p, 4);
   if (!ref || ref.textContent.length < 400) out.push('"?" is empty');
   else if (!ref.textContent.includes(P4(t.p).replace('< ', ''))) out.push('"?" does not name the p-value ' + P4(t.p));
   return out;
@@ -309,8 +317,11 @@ if (ONE) {
     await T('22-pa-min', () => { const X = window.ApStatPValueExplorer; X.pa(X.paRange()[0]); });
     await T('23-pa-p0', () => { const X = window.ApStatPValueExplorer; X.pa(X.S.sc.p0); });
     await T('24-pa-back', () => { const X = window.ApStatPValueExplorer; X.pa(0.55); });
+    ok(await X(() => Math.abs(window.ApStatPValueExplorer.S.pa - 0.55) < 1e-9 || 'pa ' + window.ApStatPValueExplorer.S.pa) === true, `${tag} the true p did not reach 0.55`);
     await T('25-n-800', () => { const X = window.ApStatPValueExplorer; X.setN(800); });
     await T('26-n-100', () => { const X = window.ApStatPValueExplorer; X.setN(200); X.finish(); X.setN(100); });
+    await T('26b-n-back', () => { const X = window.ApStatPValueExplorer; for (const n of [200, 400]) { X.setN(n); X.finish(); } });
+    ok(await X(() => { const X = window.ApStatPValueExplorer; return X.S.v === Math.round(X.S.sc.x / X.S.sc.n * 400) || 'v ' + X.S.v; }) === true, `${tag} n 400 → 200 → 100 → 200 → 400 does not give back our count`);
     await T('27-alpha01', () => window.ApStatPValueExplorer.setAlpha(0.01));
     await T('28-alpha10', () => window.ApStatPValueExplorer.setAlpha(0.1));
     await T('29-two', () => window.ApStatPValueExplorer.setHa('two'));

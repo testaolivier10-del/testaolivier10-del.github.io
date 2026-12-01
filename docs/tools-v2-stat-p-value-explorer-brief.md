@@ -121,8 +121,9 @@ cloth (2 lines), the ruler's numbers (5 to 9) and z row, the knob. Tab 2: 2 heap
    counts; 5 to 200 for the mean).
 4. Tab 2 shows the two proportion studies only: choosing it with the battery study switches to the library bond with a
    lead in the cause line, and the battery option is disabled there ("(p-value tab)"), as the old tool did.
-5. The true p's range is fixed per study (p₀ ± 2.6 SE at the study's own n; the old slider allowed ± 5 SE), and tab 2's
-   ruler zooms with n so both heaps fit; changing n never moves the true p.
+5. The true p's range is 2.6 SE (at the study's own n) toward Hₐ and 0.5 SE the other way (both ways for ≠; the old
+   slider allowed ± 5 SE), and tab 2's ruler zooms with n and Hₐ so both heaps fit; n and Hₐ never move the true p
+   (review round 1).
 6. Two sided: one pill "p-value … (both tails)" over the centre; no mirror line. In tab 2 the α tag reads α/2 beside
    the cutoff on the truth's side, and the power tag counts both bands ("?" says so).
 7. A tiny p-value lights a tail too thin to see; no minimum drawn width (it would break lit share = p-value); the pill
@@ -131,7 +132,8 @@ cloth (2 lines), the ruler's numbers (5 to 9) and z row, the knob. Tab 2: 2 heap
    rejects 0.05 = α → Type I error": the rejection rate there is α, not power.
 9. An Hₐ switch lights tails from the heap's outer edge inward and puts them out toward the edge; the cutoff lines fade
    with their tails, so the drawn p-value and α change continuously (read from the drawn edges).
-10. Every number is read back from positions written to 0.01 px; tab 2's true p moves in 0.001 steps as drawn.
+10. Every number is the unrounded value of what is drawn, positions written to 0.0001 px (review round 1; was a 0.01 px
+    read back); tab 2's true p moves in 0.001 steps as drawn.
 11. The 2 × 2 table, the reasoning, the conclusion and every number moved to "?".
 12. Takeaways once each per study, only when the picture has settled (list above); the "does not prove H₀" note is in
     "?" (the takeaway is short enough for two phone rows).
@@ -205,3 +207,40 @@ cloth (2 lines), the ruler's numbers (5 to 9) and z row, the knob. Tab 2: 2 heap
   often at the study's opening state.
 - The n zoom at 1440 reached p95 66.7 ms under load (the flagship was 100 ms in the same run); re-time on a quiet machine.
 - The phone portrait heap is tall and narrow (4.3 SE each side), so the ballots in a thin tail are slivers.
+
+## Review round 1 (2026-11-30): BLOCK, fixed
+`/home/claude/review-stat-pval/REVIEW.md`. Tab 1's statistics matched SciPy in 616 states; nothing from the old tool
+was dropped beyond one About sentence. Must fix:
+1. **M1** On phones the quiet row (n, α, Start over) now wraps (`.pv2-acts` takes the full width and wraps under 641 px);
+   Start over is never cut off.
+2. **M2** Every shown number is now the value of what is drawn computed unrounded (the flag, each lit edge, each cutoff),
+   and positions are written to 0.0001 px; the opening p-value is 0.0808 at every width, as "?" and SciPy say. The
+   sweep reads each number back from the drawn positions and accepts only the rounding of that value (2e-6 either side).
+3. **M3** "?" at true p = p₀: the truth column of the 2 × 2 table reads "Truth now: p = 0.5 (H₀ true)" with "Type I error
+   0.050 = α" and "Correct 0.950 = 1 − α", and the bullets say there is no Type II error and no power while H₀ is true.
+4. **M4** The flag keeps the proportion last set on it (S.ph), so n there and back gives our count back (214 at 400 →
+   200 → 100 → 200 → 400); the cloth names n on tab 1 ("Our poll of 400"), so a tab 2 n change is never silent. The
+   sweep checks the round trip.
+5. **M5** The drawn α is its own value (`Dr.al`); the cutoffs sit where the lit tails hold it ((wR + wL) × tail = α), so
+   α stays the chosen one through an Hₐ swing in both tabs and the decision never compares with a passing value. The
+   sweep checks drawn α equals the chosen α in every frame where only Hₐ moves.
+Should fix, all done: at p₀ the lower heap's rejection share is red and its tag "Type I" is red; tab 2's true p
+range is 2.6 SE toward Hₐ and 0.5 SE the other way (both ways for ≠; a true p already outside after an Hₐ change widens
+it, so Hₐ never moves it), with a 3.3 SD margin, so the heaps fill about half to three quarters of each shelf; an Hₐ
+change from "?" in tab 2 slides (the band and cutoff fade across, the ruler narrows or widens); the token pattern
+starts on each table or shelf line (whole ballots rest on it); the takeaway above α reads "Above α: not rare enough under
+H₀ to rule out chance. Fail to reject H₀."; the phone label rows are 25 px apart (the pill 4 px clear); paths take a
+point every 6 px while n zooms; "?" says "each ballot" (survey card, battery), "less than a 0.0001 probability", and the
+pill reads "> 0.9999" at the far end; the pill's leader finds a clear way beside the labels, the cloth, the pole and
+the cutoffs, and the pill slides over the lit tail to meet it when needed; the About sentence on Test yourself is back.
+Also fixed in the round: entering tab 2 from the battery study, or Start over, set the true p's range before Hₐ had
+changed, so a drag to 0.55 stopped at 0.513; the range is now set first (the sweep checks the true p reaches 0.55). A
+takeaway now goes the moment anything moves (it lingered a frame on an α change in tab 2).
+
+Fix round checks (speed rule): sweep at 360 (with the 360 x 740 and 375 x 667 fits), 390, 1024 and 1440, light and dark
+(dark asserted), **620 passed, 0 failed**; frames **80 passed, 0 failed** at 390 and 1440 (now also: drawn α equals the
+chosen α through every Hₐ swing, n there and back keeps our count, the cloth names n, at p₀ the Type I share is red);
+AP Stats tests 167 pass, content check 0 failing, `build-apstat`, `build-apcalc`, `build-apmacro --check`, `check-site`,
+`check-weight`. Perf on a loaded machine (load average 3.3 to 3.7), CPU x4, same run: flag drag p95 33.4 ms at 390 and
+49.9 ms at 1440; true p drag p95 33.3 ms at both; n zoom p95 50.0 ms at 390 and 66.7 ms at 1440 (medians 16.7 ms);
+the flagship's fertilizer drag p95 100 and 150 ms. The n zoom at 1440 still wants a quiet machine re-time.
