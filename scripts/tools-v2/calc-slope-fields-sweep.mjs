@@ -148,6 +148,8 @@ const probe = () => {
     const fm = T.formula(), fe = causeEl.querySelector('.sf2-fm');
     if (fm && (!fe || fe.getAttribute('data-plain') !== fm)) out.push('the takeaway does not give the formula ' + fm);
     if (fe && fe.getBoundingClientRect().height > parseFloat(getComputedStyle(causeEl).fontSize) * 1.9) out.push('the takeaway breaks inside its formula');
+    const ne = causeEl.querySelector('.sf2-nw'); if (ne && ne.getClientRects().length > 1) out.push('the takeaway breaks inside its domain');
+    if (st.id === 'x/y' && Math.abs(Math.abs(st.x0) - Math.abs(st.y0)) < 1e-9 && !/for x [<>] 0\.$/.test(txt)) out.push('the x / y takeaway gives no domain: ' + txt);
   }
   if (st.exact) { const fm = T.formula() || T.exactText(), lab = labs.find(a => a.e.classList.contains('sf2-cex')); if (fm && !lab) out.push('no label on the formula line'); if (lab && lab.e.getAttribute('data-plain') !== fm) out.push('formula label ' + lab.e.textContent + ' is not ' + fm); if (!document.querySelector('.sf2-exact')) out.push('no formula line'); }
   if (st.id === 'cool') { const ml = labs.find(a => a.e.classList.contains('sf2-cmug')); if (!ml) out.push('no mug label'); else if (ml.e.textContent !== String(Math.round(A.iy(sy0))) + ' °C' && ml.e.textContent !== (+A.iy(sy0).toFixed(0)) + ' °C') out.push('the mug reads ' + ml.e.textContent + ', the leaf is at ' + A.iy(sy0).toFixed(1)); }

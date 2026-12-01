@@ -33,7 +33,7 @@ not told; the cause line works out the slope at that very point with its numbers
   at two corners, the water a deep gradient with a soft shine. The grid, the axes and the tick numbers are exact (the
   numbers sit on the banks). Every field segment is a short current streak in the water, all the same length on
   screen, with the slope dy/dx at its center (one every 44 px, 32 px on a phone; never shorter than 14 px). An
-  equilibrium solution is a calm line: a band of still water with a teal line, labelled "equilibrium y = 2".
+  equilibrium solution is a calm line: a band of still water with a teal line, labeled "equilibrium y = 2".
 - **Main control: the leaf.** A green leaf, turned along the slope where it sits, inside the kit's ring knob (`K.handle`
   with a 2D value: `enc(x, y)` on the 0.1 grid, `pick(x, y)` from the finger, `keys` for arrows). Drag it, tap the water
   (the leaf comes there and can be dragged on), or use the keys. The solution through it is drawn at once, both ways,
@@ -71,7 +71,7 @@ not told; the cause line works out the slope at that very point with its numbers
 |---|---|
 | Draggable starting point (cue "Drag the starting point") | The leaf (`K.handle`), cue "Drag the leaf" |
 | Solution traced both ways (adaptive Runge-Kutta) | Kept, drawn at once; the leaf floats forward along it on release |
-| Exact particular solution dashed over the curve | "Check with the formula" (off at first): a thin solid purple line labelled with its formula; no dashes |
+| Exact particular solution dashed over the curve | "Check with the formula" (off at first): a thin solid purple line labeled with its formula; no dashes |
 | Tap a grid point: its slope worked out | A tap on the water moves the leaf there and the cause line works out the slope at that point |
 | Equation chips: x + y, x / y, xy, y − 2, ky, Cooling | All six in the equation picker beside "Show me how" (y − 2 first) |
 | k for growth and decay and for cooling | A quiet knob on the top bank (only for those two) |
@@ -103,7 +103,7 @@ the k knob; cooling adds the k knob, the room knob and the mug.
 - Explore opens on y′ = y − 2 at (−2, 2.5) (above the calm line, so the leaf floats away from it), not on x + y (the old
   default, not separable and so outside AB's solving).
 - The picker lists all six old equations in the order y − 2, xy, x / y, x + y, ky, cooling.
-- "Check with the formula" starts off and draws a thin solid line in its own color, labelled with the formula; for
+- "Check with the formula" starts off and draws a thin solid line in its own color, labeled with the formula; for
   x + y it draws the exact solution y = Ce^x − x − 1 (outside AB), said so in "?".
 - The field density control is gone: spacing follows the screen (44 px, phones 32 px, streaks at least 14 px).
 - The room temperature knob sits on the calm line at the right edge; k sits on the top bank; both quiet.
@@ -137,7 +137,7 @@ the k knob; cooling adds the k knob, the room knob and the mug.
   stopping at the origin where x / y is 0 / 0); y = y₀e^(k(t − t₀)); T = Tₐ + (T₀ − Tₐ)e^(−k(t − t₀)).
 - Equilibria: y = 2 (unstable), y = 0 for xy and ky (ky: unstable for k > 0, stable for k < 0, every line for k = 0),
   T = Tₐ (stable). Second derivatives in "?": y − 2; y + x²y; (y² − x²)/y³; 1 + x + y; k²y; k²(T − Tₐ).
-- Only separable equations are solved; x + y is labelled not separable (authoring guide exclusions). Contested points
+- Only separable equations are solved; x + y is labeled not separable (authoring guide exclusions). Contested points
   are in `docs/apcalc-needs-author.md`.
 
 ## Checks run (2026-11-24)
@@ -179,7 +179,7 @@ Preview: `/mnt/user-data/outputs/calc-slope-fields-v2/index.html`, shots in `sho
 - Desmos could not be read here; GeoGebra and Ximera were read as text (applets not run).
 - No real phone, no screen reader pass, no real students; the independent review is next.
 
-## Review round 1 (2026-11-24)
+## Review round 1 (2026-11-24, finished 2026-11-30)
 
 The independent review (`/home/claude/review-calc-slope/REVIEW.md`) blocked on one must fix; fixed:
 1. **y′ = x / y through the origin.** From (1, 1) or (−1, 1) the tracer stepped over (0, 0), so the curve crossed it
@@ -195,3 +195,15 @@ streak runs through a placed label (the sweep checks); the picker reads "y′ = 
 picker up to 250 px); a new equation fades the water and the labels only, never the banks; light streaks have a dark
 under stroke and the water's top is a step darker; a y tick number beside the leaf's ring moves out past it instead
 of hiding; e^(x) is e^x.
+
+Finished 2026-11-30 (the round had paused mid way): the x / y takeaway's domain ("x > 0") is kept whole on one line
+too (it broke as "x" then "< 0" at 360 and 390), and the "?" note on x + y writes Ce<sup>x</sup> with a superscript.
+Test yourself hints keep their plain text (Test yourself is unchanged). The sweep also asserts the domain is given
+and never breaks. New needs-author entry `slope-fields-x-over-y-origin` (the domain wording for y = ±x).
+
+Checks (2026-11-30, after merging claude/tools-v2-all): sweep 71 states, 1684 checks, 0 failures at 360, 390, 1024
+and 1440, light and dark; fit (390x844, 1024x768, 1280x800, 375x667, 360x740) 0 failures light and dark; frames at 390
+(float of every equation, a new equation, the formula's line, drag then float) 0 bad, light and dark. An equation
+change at 1024 seen at 60 ms: the banks stay, old water, curve and labels fade under the new ones. AB and BC tests 227
+pass; AB and BC content 0 failing; build-apcalc (333), build-apcalcbc (420), build-apmacro (203) `--check` clean;
+check-site OK; check-weight within budget.

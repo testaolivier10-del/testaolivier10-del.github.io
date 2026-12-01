@@ -219,3 +219,9 @@ All 2026-10-13, answered by the independent reviewers or fixed; kept here so nob
   integrating factor) to show that the traced curve is right. A teacher may prefer that line hidden for x + y. "?" also
   calls y = 2 for y′ = y − 2 unstable and T = Tₐ for cooling stable: words the CED does not use, given as plain
   descriptions ("solutions move away from it on both sides"). Owner or a teacher to confirm both.
+
+- (2026-11-30, tools v2 Slope fields, review round 1) **slope-fields-x-over-y-origin**: for y′ = x / y from a point on
+  y = x or y = −x the tool draws the solution only up to (0, 0) (open circle, "domain ends") and gives it as y = x for
+  x > 0 (or y = −x for x < 0, by the start's side), since x / y is 0 / 0 at the origin and a solution's domain is an
+  interval through the start where the equation is defined. Some books stop at "y² = x², so y = x" with no domain; the
+  tool states the domain. Owner or a teacher to confirm the wording.

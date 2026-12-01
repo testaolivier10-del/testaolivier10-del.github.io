@@ -98,7 +98,7 @@ for (const theme of ['light', 'dark']) {
     ok(await page.evaluate(() => { const e = document.querySelector('.sf2-eqline'), A = window.ApCalcSlopeFields.G().A; return Math.abs(+e.getAttribute('d').split(' ')[1].replace(/H.*/, '') - A.sy(40)) < 0.6; }), `1440 ${theme}: the calm line did not move to 40`);
     await page.waitForTimeout(2600);
     await page.click('.sf2-check'); await page.waitForTimeout(900);
-    ok(await page.evaluate(() => !!document.querySelector('.sf2-exact') && document.querySelector('.sf2-cex').getAttribute('data-plain') === window.ApCalcSlopeFields.formula()), `1440 ${theme}: Check with the formula drew no labelled line`);
+    ok(await page.evaluate(() => !!document.querySelector('.sf2-exact') && document.querySelector('.sf2-cex').getAttribute('data-plain') === window.ApCalcSlopeFields.formula()), `1440 ${theme}: Check with the formula drew no labeled line`);
     // every formula the tool writes is the model's exact solution (many points, each equation)
     const bad = await page.evaluate(() => {
       const T = window.ApCalcSlopeFields, out = [], ids = ['y-2', 'xy', 'x/y', 'x+y', 'ky', 'cool'];

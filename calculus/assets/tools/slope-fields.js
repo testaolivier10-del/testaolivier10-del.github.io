@@ -402,7 +402,7 @@
       }
       return null;
     }
-    /* x + y has no AB formula: its line is labelled with the exact solution from outside AB, C to two decimals */
+    /* x + y has no AB formula: its line is labeled with the exact solution from outside AB, C to two decimals */
     function exactText(){
       if(st.id !== 'x+y') return null;
       var C = (st.y0 + st.x0 + 1) * Math.exp(-st.x0);
@@ -417,7 +417,7 @@
       return ['One starting point, one solution: ', fm, onDiag() ? ', for x ' + (st.x0 > 0 ? '> 0' : '< 0') + '.' : '.'];
     }
     // one span: the line is a flex row (with its bulb), so the words and the formula must be one item
-    function takeHtml(){ var p = takeParts(); return '<span class="sf2-take">' + esc(p[0]) + (p[1] ? '<span class="sf2-fm" data-plain="' + esc(p[1]) + '">' + supHtml(p[1]) + '</span>' : '') + esc(p[2]) + '</span>'; }
+    function takeHtml(){ var p = takeParts(); return '<span class="sf2-take">' + esc(p[0]) + (p[1] ? '<span class="sf2-fm" data-plain="' + esc(p[1]) + '">' + supHtml(p[1]) + '</span>' : '') + esc(p[2]).replace(/(x &[lg]t; 0)/, '<span class="sf2-nw">$1</span>') + '</span>'; }
     /* the chain, as long as the line has room for: full (point, slope worked out, heading, where it goes), then
        without the heading, then the short phone form. The line keeps one height (CSS), so the picture never jumps. */
     var causeLvl = {};
@@ -826,7 +826,7 @@
         (ve.length ? '<p>A solution is a function of ' + X + ', so it cannot turn back. Where the slope becomes vertical (on ' + esc(d.undefinedOn || '') + ', where ' + tex('\\frac{dy}{dx}') + ' is undefined), the solution\'s domain ends: the open circle.' + (st.id === 'x/y' && Math.abs(Math.abs(st.y0) - Math.abs(st.x0)) < 1e-9 ? ' On the lines y = x and y = −x the solution heads straight into (0, 0), where x / y is 0 / 0, so it stops there.' : '') + '</p>' : '') +
         (st.id === 'ky' && !kZero() ? '<p>The dots mark where the amount is ×2, ×4, … (or ×1/2, ×1/4, …) of the start: every ' + clean(S.halfLife(prm().k), 2) + ' units of time.</p>' : '') +
         (st.id === 'cool' ? '<p>The mug on the bank shows the temperature where the leaf is: it follows the leaf as it floats.</p>' : '') +
-        '<h3 class="ls-title-l">Check with the formula</h3><p>' + (fm ? 'The particular solution through your point is ' + supHtml(fm) + (onDiag() ? ', for x ' + (st.x0 > 0 ? '> 0' : '< 0') : '') + '. "Check with the formula" draws it as a thin purple line: it sits on the traced curve to the pixel.' : 'This equation is not separable, so AB has no formula for it; the curve is traced numerically. "Check with the formula" draws the exact solution from outside AB (y = Ce^x − x − 1) to show they agree.') + '</p>' +
+        '<h3 class="ls-title-l">Check with the formula</h3><p>' + (fm ? 'The particular solution through your point is ' + supHtml(fm) + (onDiag() ? ', for x ' + (st.x0 > 0 ? '> 0' : '< 0') : '') + '. "Check with the formula" draws it as a thin purple line: it sits on the traced curve to the pixel.' : 'This equation is not separable, so AB has no formula for it; the curve is traced numerically. "Check with the formula" draws the exact solution from outside AB (' + supHtml('y = Ce^x − x − 1') + ') to show they agree.') + '</p>' +
         '<p class="bt-small">How it is drawn: the water is the exact grid. Each streak has the same length on screen; their spacing is set by the size of your screen (about one every 44 px). The solution is traced numerically (an adaptive Runge-Kutta method, accurate to many decimal places) forward and backward from the point and stops at the edge of the water or where the slope turns vertical.' + (hasK() ? ' Drag the small knob on the bank to change k' + (st.id === 'cool' ? ', and the knob on the right edge to change the room temperature' : '') + '.' : '') + '</p>' +
         '<details class="sf2-keys"><summary>Keyboard</summary><p class="bt-small">Tab to the leaf. Arrow keys move it one grid step (0.1' + (st.id === 'cool' ? ', 1 minute or 1 °C' : '') + '), Shift ten steps; Page Up and Page Down move it ten steps up or down; Home and End move it to the left and right edges. The leaf floats once you stop.</p></details>' +
         '<p class="tool-about-n">Notes for this topic: <a href="../notes/sketching-slope-fields.html">Sketching slope fields</a>, <a href="../notes/reasoning-with-slope-fields.html">Reasoning with slope fields</a>, <a href="../notes/' + (st.id === 'ky' ? 'exponential-models' : st.id === 'cool' ? 'modeling-with-des' : 'separation-of-variables') + '.html">' + (st.id === 'ky' ? 'Exponential models' : st.id === 'cool' ? 'Modeling with differential equations' : 'Separation of variables') + '</a></p>';
