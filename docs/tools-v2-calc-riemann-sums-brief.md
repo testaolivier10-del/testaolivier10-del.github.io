@@ -248,3 +248,18 @@ median and 9.3 to 11.7 ms main thread in the same run): 390 knob drag 16.7 / 33.
 (4.1), Fill 16.7 / 33.4 (3.3); 1440 knob drag 16.8 / 50.0 (5.9), End 16.7 / 49.9 (3.7), Fill 100 columns 33.3 / 66.6
 (4.9), tab 2 16.7 / 33.3 (3.5).
 
+
+## Recheck 1 (2026-11-30)
+
+Must fix, done: the "missed", "extra" and "counts as negative" labels lost their color class when the first call for
+them was a hide call; `lab()` now sets the class on every shown label, and the sweep asserts no label's class holds
+"undefined" (new states: decay then Right, cubic midpoint 100). Should fix, done: the tank's glass and spout are in
+the labels' collision boxes (the sweep checks no curve or error label lands on the tank); "exact" has two more spots,
+higher and lower, so it stays labelled when the water reaches the line; "holds" for one column; on phones the tabs
+size to their words; the "Drag" chip hides while a cue shows; the drain ends a moment before the pour starts; the
+disabled Midpoint is tappable (aria-disabled) and says why in the cause line; the dead `.rs-pour` rules are gone.
+
+Checks after recheck 1: sweep 360, 390, 768, 1024, 1440 light and dark (1,360 states, 29,540 checks, 0 failures); fit
+at 390x844, 1024x768, 1280x800, 375x667 and 360x740 (0 failures); frames at 390 dark and 1440 light (2,011 checks, 0
+failures); browser checks 73 passing; AB 157 and BC 71 tests; content check, the three build checks, `check-site` and
+`check-weight` clean.

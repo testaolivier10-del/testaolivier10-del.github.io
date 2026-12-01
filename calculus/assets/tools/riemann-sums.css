@@ -48,14 +48,11 @@
 .rs-tank-svg .rs-water{fill:#56B4E9;fill-opacity:.55;}
 .rs-tank-svg .rs-wave{fill:none;stroke:#0072B2;stroke-width:1.6;}
 .rs-tank-svg .rs-pipe{fill:none;stroke:var(--ink-3,#888);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;}
-.rs-tank-svg .rs-pour{fill:none;stroke:#56B4E9;stroke-width:5;stroke-linecap:round;stroke-dasharray:7 5;animation:rs-pour .5s linear infinite;}
 .rs-tank-svg .rs-tk{stroke:var(--ink-3,#888);stroke-width:1.2;}
 .rs-tank-svg .rs-tkt{fill:var(--muted);font:700 10px var(--font-ui);}
 .rs-tank-svg .rs-tank-v{fill:var(--ink);font:900 13px var(--font-ui);}
 :root[data-theme="dark"] .rs-tank-svg .rs-water{fill:#3B8FC4;fill-opacity:.6;}
 :root[data-theme="dark"] .rs-tank-svg .rs-wave{stroke:#8FD0F5;}
-@keyframes rs-pour{to{stroke-dashoffset:-12;}}
-@media (prefers-reduced-motion: reduce){.rs-tank-svg .rs-pour{animation:none;}}
 
 /* Numbers in Details */
 .rs-tbl td.r,.ls-tbl td.r{text-align:right;font-variant-numeric:tabular-nums;}
@@ -119,7 +116,7 @@
 .rs2-seg{position:absolute;z-index:3;display:flex;gap:2px;padding:3px;border-radius:999px;background:color-mix(in srgb, var(--white) 88%, transparent);box-shadow:0 0 0 1px var(--line),0 1px 3px rgba(11,26,51,.12);}
 .rs2-seg > button{min-height:32px;padding:0 11px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:800 13px var(--font-ui);cursor:pointer;white-space:nowrap;}
 .rs2-seg > button[aria-pressed="true"]{background:var(--white);color:var(--cink);box-shadow:0 0 0 2px var(--cink) inset;}
-.rs2-seg > button:disabled{opacity:.45;cursor:not-allowed;}
+.rs2-seg > button.is-off{opacity:.45;cursor:not-allowed;}
 .rs2-seg > button:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}
 .rs2.is-ou .rs2-seg{box-shadow:0 0 0 2px var(--cink),0 2px 8px rgba(11,26,51,.18);}
 .rs2.is-ou .rs2-seg > button{min-height:38px;padding:0 13px;font-size:14px;color:var(--ink);}
@@ -185,3 +182,7 @@
 .rs2-men{fill:none;stroke:#FFFFFF;stroke-width:1.6;stroke-linecap:round;stroke-opacity:.6;}
 :root[data-theme="dark"] .rs2-men{stroke-opacity:.35;}
 @media (max-width:640px){ .rs2 .rs2-knob .tk2-chip{display:none;} }
+/* the first-time chip waits while the cue names the knob (one cue at a time) */
+.rs2-scene:has(.tk2-cue) .rs2-knob .tk2-chip{display:none;}
+/* phones: the two tabs size to their words, so "Over or under" clears its outline */
+@media (max-width:640px){ .rs2 .tk2-tabs.is-big .tk2-tab{flex:0 0 auto;padding:0 12px 0 8px;font-size:14px;} }

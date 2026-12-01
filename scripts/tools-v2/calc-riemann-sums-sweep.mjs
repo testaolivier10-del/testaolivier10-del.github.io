@@ -129,6 +129,10 @@ const probe = () => {
   const segBtns = q('.rs2-seg button').map(e => ({ n: 'sum button "' + e.textContent + '"', r: R(e), e, css: true }));
   [...labs, ...ticks, ...titles, ...tags, ...knobs, ...segs, ...chips].forEach(x => inS(x.r, x.n));
   [...labs, ...ticks, ...titles, ...tags, ...segBtns].forEach(x => { const fs = parseFloat(getComputedStyle(x.e).fontSize) * (x.css ? 1 : k); if (fs < 10.95) out.push(x.n + ' renders at ' + fs.toFixed(1) + ' px'); });
+  labs.forEach(x => { if (/undefined/.test(x.e.getAttribute('class') || '')) out.push(x.n + ' has no color class (' + x.e.getAttribute('class') + ')'); });
+  // nothing lands on the tank's glass but the tank's own words
+  const tk = document.querySelector('.rs2-svg [data-k="tank-rim"]'), tr = tk && R(tk);
+  if (tr) labs.filter(x => !/rs2-big|rs2-cex|rs2-cmut/.test(x.e.getAttribute('class'))).forEach(x => { if (hit(x.r, tr)) out.push(x.n + ' on the tank'); });
   const words = [...labs, ...tags, ...segs];
   for (let i = 0; i < words.length; i++) for (let j = i + 1; j < words.length; j++) if (hit(words[i].r, words[j].r, -4)) out.push('closer than 4 px: ' + words[i].n + ' and ' + words[j].n);
   [...labs, ...tags, ...segs].forEach(a => [...ticks, ...titles].forEach(c => { if (hit(a.r, c.r)) out.push('overlap: ' + a.n + ' and ' + c.n); }));
@@ -153,7 +157,7 @@ async function act(page, a) {
 }
 const CURVES = ['pump', 'morning', 'grow', 'root', 'decay', 'dome', 'wave', 'cubic', 'inflow', 'coast'];
 const TABLES = ['inflow', 'coast'];
-const STATES = [];
+const STATES = [['decay-then-right', [['curve', 'decay'], ['kind', 'right']]], ['cubic-mid100', [['curve', 'cubic'], ['kind', 'mid'], ['n', 100]]]];
 for (const c of CURVES) {
   const t = TABLES.includes(c);
   STATES.push([c + '-start', [['curve', c]]]);

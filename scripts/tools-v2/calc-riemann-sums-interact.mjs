@@ -99,10 +99,12 @@ for (const theme of ['light', 'dark']) {
     // a table: the knob hides, midpoint is off for six points
     await page.selectOption('.rs2-sel', { label: 'A cyclist slowing down' }); await page.waitForTimeout(600);
     ok(await page.evaluate(() => window.ApCalcRiemannSums.knob().el.hidden), `1440 ${theme}: the knob shows for a table`);
-    ok(await page.evaluate(() => document.querySelector('.rs2-seg [data-k="mid"]').disabled), `1440 ${theme}: midpoint is on for a six point table`);
+    ok(await page.evaluate(() => document.querySelector('.rs2-seg [data-k="mid"]').getAttribute('aria-disabled') === 'true'), `1440 ${theme}: midpoint is on for a six point table`);
+    await page.click('.rs2-seg [data-k="mid"]', { force: true }); await page.waitForTimeout(300);
+    s = await S(page); ok(s.kind !== 'mid' && /No midpoint sum here/.test(s.cause), `1440 ${theme}: a tap on the disabled Midpoint gave no reason: ${s.cause}`);
     // inflow (t = 0, 2, 5, 7, 12): 2 and 7 are not the middles of their pairs, so no midpoint sum either
     await page.selectOption('.rs2-sel', { label: 'Inflow, unequal widths' }); await page.waitForTimeout(500);
-    ok(await page.evaluate(() => document.querySelector('.rs2-seg [data-k="mid"]').disabled), `1440 ${theme}: midpoint is on for the inflow table`);
+    ok(await page.evaluate(() => document.querySelector('.rs2-seg [data-k="mid"]').getAttribute('aria-disabled') === 'true'), `1440 ${theme}: midpoint is on for the inflow table`);
     await page.selectOption('.rs2-sel', { label: 'A cyclist slowing down' }); await page.waitForTimeout(500);
     await page.getByRole('tab', { name: /More strips/ }).click(); await page.waitForTimeout(500);
     s = await S(page); ok(/5 strips/.test(s.cause) && /table/.test(s.cause), `1440 ${theme}: the table's cause line: ${s.cause}`);

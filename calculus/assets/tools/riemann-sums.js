@@ -359,8 +359,10 @@
     function hitB(b, q){ return !(b[2] <= q[0] || b[0] >= q[2] || b[3] <= q[1] || b[1] >= q[3]); }
     function lab(key, text, cls, cands, size, keep){
       var e = labs[key];
-      if(!e){ e = document.createElementNS(NS, 'text'); e.setAttribute('class', 'rs2-lab ' + cls); gL.appendChild(e); labs[key] = e; }
+      if(!e){ e = document.createElementNS(NS, 'text'); gL.appendChild(e); labs[key] = e; }
       if(text == null){ e.style.display = 'none'; return null; }
+      // the class on every shown label (a label first made by a hide call has none yet)
+      var cn = 'rs2-lab ' + (cls || ''); if(e.getAttribute('class') !== cn) e.setAttribute('class', cn);
       var w = tw(text, size || 13), hh = (size || 13) + 2;
       for(var i = 0; i < cands.length; i++){
         var c = cands[i], an = c[2] || 'middle', x0 = an === 'middle' ? c[0] - w / 2 : an === 'end' ? c[0] - w : c[0];
@@ -417,7 +419,7 @@
       var water = P, inTank = total, pourK = -1;
       if(S.fill != null && !S.from){
         var v = S.fill, N = S.ps.length;
-        if(v < 0){ inTank = total * (-v / 0.5); }
+        if(v < 0){ inTank = total * Math.max(0, (-v - 0.05) / 0.45); }
         else {
           var k = Math.floor(v), p = v - k;
           water = []; S.ps.forEach(function(q, i){ var f = i < k ? 0 : i === k ? 1 - p : 1, a = S.kind === 'trap' ? q.h0 : q.h, b = S.kind === 'trap' ? q.h1 : q.h; water.push([q.x0, a * f], [q.x1, b * f]); });
@@ -507,10 +509,12 @@
       // the tank: its amount above it, and "exact" (and "start" when the tank can drain below where it began)
       var tx = g.TX0 + g.tankW / 2;
       lab('tank', amt(inTank), 'rs2-cink rs2-big', [[tx, g.tT - 10]], 13.5, true);
-      if(D.exact != null){ var ey = g.ty(D.exact), ly = S.drawn.ly; lab('exact', 'exact', 'rs2-cex', [[g.TX1 - 8, ey - 5, 'end'], [g.TX1 - 8, ey + 15, 'end']].filter(function(c){ return Math.abs(c[1] - 4 - ly) > 12; }), 11.5); }
+      if(D.exact != null){ var ey = g.ty(D.exact), ly = S.drawn.ly; lab('exact', 'exact', 'rs2-cex', [[g.TX1 - 8, ey - 5, 'end'], [g.TX1 - 8, ey + 15, 'end'], [g.TX1 - 8, ey - 19, 'end'], [g.TX1 - 8, ey + 29, 'end']].filter(function(c){ return Math.abs(c[1] - 4 - ly) > 12; }), 11.5); }
       else lab('exact', null);
       (g.tmarks || []).forEach(function(m, i){ lab('tm' + i, m.t, 'rs2-cmut', [[g.TX1 - 22, m.y + 4, 'end']], 11.5); });
       if(D.tank[0] < 0){ var s0 = g.ty(0); lab('start', 'start', 'rs2-cmut', [[g.TX0 + 9, s0 + 14, 'start'], [g.TX0 + 9, s0 - 5, 'start']], 11.5); } else lab('start', null);
+      // nothing else lands on the tank's glass or its spout
+      boxes.push([g.TX0 - (g.narrow ? 12 : 18), g.tT - 6, g.TX1 + 8, g.tB + 6]);
       // the curve's name
       if(G.curve){
         var cc = [], c = G.curve;
@@ -623,12 +627,16 @@
 
     /* ---------------------------------------------------- the four sums */
     seg.addEventListener('click', function(e){
-      var b = e.target.closest('button[data-k]'); if(!b || b.disabled) return;
+      var b = e.target.closest('button[data-k]'); if(!b) return;
+      if(b.getAttribute('aria-disabled') === 'true'){
+        S.took = 'No midpoint sum here: it needs the value at the middle of each pair of widths, and this table does not give one.';
+        wKey = ''; words(); say(S.took); return;
+      }
       userActs(); hideCue(true); tourDid('kind');
       var k = b.getAttribute('data-k'); if(k === S.kind) return;
       S.kind = k; change(); target(true); paintSeg(); settleSoon();
     });
-    function paintSeg(){ seg.querySelectorAll('button').forEach(function(b){ var k = b.getAttribute('data-k'); b.setAttribute('aria-pressed', String(k === S.kind)); b.disabled = k === 'mid' && !D.midOk; b.title = b.disabled ? 'A midpoint sum needs the value at the middle of each pair of widths; this table does not give it.' : ''; }); }
+    function paintSeg(){ seg.querySelectorAll('button').forEach(function(b){ var k = b.getAttribute('data-k'); b.setAttribute('aria-pressed', String(k === S.kind)); var off = k === 'mid' && !D.midOk; b.setAttribute('aria-disabled', String(off)); b.classList.toggle('is-off', off); b.title = off ? 'A midpoint sum needs the value at the middle of each pair of widths; this table does not give it.' : ''; }); }
 
     /* ---------------------------------------------------- Fill one by one */
     function fillStart(){
@@ -643,7 +651,7 @@
       var n = S.ps.length;
       // the last column is fully poured first, so the sentence and the tank show the same amount
       S.fill = n; draw();
-      S.took = 'Poured together, the ' + n + ' column' + (n === 1 ? '' : 's') + ' hold ' + amt(R.total(S.ps)) + ': that is the ' + (isT() ? kindWord() + ' from the table' : kindWord() + (D.exact != null ? '. The exact amount is ' + amt(D.exact) : '')) + '.';
+      S.took = 'Poured together, the ' + n + ' column' + (n === 1 ? '' : 's') + (n === 1 ? ' holds ' : ' hold ') + amt(R.total(S.ps)) + ': that is the ' + (isT() ? kindWord() + ' from the table' : kindWord() + (D.exact != null ? '. The exact amount is ' + amt(D.exact) : '')) + '.';
       wKey = ''; words(); say(S.took);
     }
     function scrollIn(){ var r = scene.getBoundingClientRect(); if(r.top < 0 || r.bottom > (window.innerHeight || 800)) try{ scene.scrollIntoView({ block: 'nearest', behavior: K.reduced() ? 'auto' : 'smooth' }); }catch(e){} }
