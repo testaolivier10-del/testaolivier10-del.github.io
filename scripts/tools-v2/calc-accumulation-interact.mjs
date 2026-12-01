@@ -110,6 +110,12 @@ for (const theme of ['light', 'dark']) {
     await page.click('.ac2 .tk2-play'); await page.waitForTimeout(300);
     await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(b => /Test yourself/.test(b.textContent) && b.offsetWidth); if (b) b.click(); }); await page.waitForTimeout(400);
     ok(!(await page.evaluate(() => window.ApCalcAccumulation.sweep.playing() || window.ApCalcAccumulation.tweening())), `390 ${theme}: the sweep runs on in Test yourself`);
+    // leaving mid curve change: back in Explore the picture is the curve the picker names
+    await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(b => /^Explore$/.test(b.textContent.trim()) && b.offsetWidth); if (b) b.click(); }); await page.waitForTimeout(400);
+    await page.selectOption('.ac2-sel', '2'); await page.waitForTimeout(120);
+    await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(b => /Test yourself/.test(b.textContent) && b.offsetWidth); if (b) b.click(); }); await page.waitForTimeout(300);
+    await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(b => /^Explore$/.test(b.textContent.trim()) && b.offsetWidth); if (b) b.click(); }); await page.waitForTimeout(500);
+    s = await S(page); ok(s.item === 2 && await page.evaluate(() => window.ApCalcAccumulation.m().it.id === 'lines'), `390 ${theme}: left mid change, the picture is not the picked curve (${s.item})`);
     ok(errs.length === 0, `390 ${theme}: console: ${errs.join(' | ')}`);
     if (SHOTS) await page.screenshot({ path: SHOTS + '/interact-390-' + theme + '.png' });
     await ctx.close();

@@ -828,7 +828,10 @@
       var net = st.tab === 'net';
       // 1: the water drains back to the start (the barrel falls with it)
       var k = net ? 'qd' : 'xd', to = net ? st.pd : (isTank() ? 0 : st.ad);
+      // a change stopped half way (leaving for Test yourself) still ends on the new curve: settle() calls this
+      st.pending = function(){ st.pending = null; load(idx, own); if(net){ st.p = isTank() ? 0 : st.a; st.q = st.x; st.netSet = true; Hp.value(st.p); Hx.value(st.q); } else Hx.value(st.x); layout(true); };
       tween(k, to, Math.abs(st[k] - to) > 1e-9 ? 380 : 0, function(){
+        st.pending = null;
         // 2: the new curve's sheets fade in, the water empty at its start
         load(idx, own);
         if(net){ st.p = isTank() ? 0 : st.a; st.q = st.x; st.netSet = true; st.pd = st.p; st.qd = st.q; Hp.value(st.p); Hx.value(st.q); }
@@ -916,7 +919,7 @@
         var sl = M.deriv(m.f, x, 1e-5), ss = Math.abs(sl) < 1e-6 ? 0 : sl > 0 ? 1 : -1, s = sgn(fx);
         if(!net){
           html += '<h3 class="ls-title-l">At x = ' + esc(clean(x)) + '</h3><table class="ls-tbl ac2-nums"><tbody>' + row('a, the lower limit', esc(clean(a))) + row('g(x), the signed area', esc(valText(a, x))) + row('g′(x) = f(x)', esc(isFinite(fx) ? clean(fx, 3) : 'undefined')) +
-            row('g″(x) = f′(x)', esc(m.type === 'graph' && m.knots.some(function(k){ return Math.abs(k - x) < 1e-9; }) ? 'a corner of f: none' : clean(sl, 3) + (ss > 0 ? ', g concave up' : ss < 0 ? ', g concave down' : ''))) + '</tbody></table>' +
+            row('g″(x) = f′(x)', esc(m.type === 'graph' && m.knots.some(function(k){ return Math.abs(k - x) < 1e-9; }) ? 'does not exist: a corner of f' : clean(sl, 3) + (ss > 0 ? ', g concave up' : ss < 0 ? ', g concave down' : ''))) + '</tbody></table>' +
             tr('g(x) = \\int_{' + clean(a).replace('−', '-') + '}^{x} f(t)\\,dt', { display: true }) +
             '<p>' + esc(x >= a ? 'g(' + clean(x) + ') is the signed area under f from ' + clean(a) + ' to ' + clean(x) + ': water above the axis adds, water below subtracts.' : clean(x) + ' is left of the lower limit ' + clean(a) + ', so g(' + clean(x) + ') = −∫ from ' + clean(x) + ' to ' + clean(a) + ' of f(t) dt: the area counts with the opposite sign.') + '</p>';
           if(m.type === 'graph'){ var parts = A.pieceText(m.P, a, x); if(parts.length) html += '<p>' + esc('From the shapes: ' + parts.map(function(q2){ return q2.what + ' on [' + clean(q2.from) + ', ' + clean(q2.to) + ']: ' + q2.text; }).join('; ') + (x < a ? '; then flip the sign.' : '.')) + '</p>'; }
@@ -989,7 +992,7 @@
     }
     function stopAll(){ sweep.stop(); stopTweens(); tour.stop(); if(cue.active()) cue.hide(false); clearTimeout(flowT); D_.sin.classList.remove('is-on'); D_.sout.classList.remove('is-on'); settle(); }
     /* a stopped change ends where it was going (never half way) */
-    function settle(){ st.xd = st.x; st.qd = st.q; st.pd = st.p; st.ad = st.a; st.fill = 1; st.br = 1; st.rm = 1; if(G){ remapG(); drawG(); draw(); } }
+    function settle(){ if(st.pending) st.pending(); st.xd = st.x; st.qd = st.q; st.pd = st.p; st.ad = st.a; st.fill = 1; st.br = 1; st.rm = 1; if(G){ remapG(); drawG(); draw(); } }
     function shown(md){
       st.mode = md;
       if(md !== 'explore'){ stopAll(); return; }

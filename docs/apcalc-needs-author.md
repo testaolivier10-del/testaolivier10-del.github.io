@@ -225,3 +225,10 @@ All 2026-10-13, answered by the independent reviewers or fixed; kept here so nob
   x > 0 (or y = −x for x < 0, by the start's side), since x / y is 0 / 0 at the origin and a solution's domain is an
   interval through the start where the equation is defined. Some books stop at "y² = x², so y = x" with no domain; the
   tool states the domain. Owner or a teacher to confirm the wording.
+
+- (2026-11-30, tools v2 Accumulation) **accumulation-water-left-of-a**: Explore colours the water by the sign of f (blue
+  "flowing in" where f > 0, amber "draining" where f < 0), also when x is left of the lower limit a, where that area
+  counts with the opposite sign in g(x) = −∫ₓᵃ f(t) dt. The cause line's "filling" or "draining" (and "g rising" or
+  "falling") describes moving x to the right, so it always agrees with g′(x) = f(x). "?" states the sign flip. A teacher
+  may prefer the colour to follow each piece's contribution to g(x) instead. Net change with reversed limits says "(right
+  to left)" and flips the sign. Owner or a teacher to confirm.

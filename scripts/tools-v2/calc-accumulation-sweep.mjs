@@ -84,7 +84,10 @@ const agree = () => {
     if (Math.abs(+pt[1] - kx) > 1.2 || Math.abs(+pt[2] - Gp.sy(gx)) > 1.2) out.push('the pen is not at (x, g(x))');
     const ink = document.querySelector('.ac2-gink').getAttribute('d') || '';
     const ps = [...ink.matchAll(/([-\d.]+) ([-\d.]+)/g)].map(q => [+q[1], +q[2]]);
-    if (!ps.some(p => Math.hypot(p[0] - +pt[1], p[1] - +pt[2]) < 2.5)) out.push('the ink of g does not reach the pen');
+    // the pen's tip lies on the ink (distance to the drawn polyline, not to its points: steep stretches have long segments)
+    const px = +pt[1], py2 = +pt[2], seg = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy, u = L ? Math.max(0, Math.min(1, ((px - a[0]) * dx + (py2 - a[1]) * dy) / L)) : 0; return Math.hypot(a[0] + u * dx - px, a[1] + u * dy - py2); };
+    let dmin = ps.length === 1 ? Math.hypot(ps[0][0] - px, ps[0][1] - py2) : Infinity; for (let i = 1; i < ps.length; i++) dmin = Math.min(dmin, seg(ps[i - 1], ps[i]));
+    if (!(dmin < 1.5)) out.push('the ink of g does not reach the pen (' + dmin.toFixed(1) + ' px)');
     if (!m || m.type !== 'tank') { const al = document.querySelector('.ac2-aline'), ax = +al.getAttribute('x1'); if (!T.Ha.el.hidden) { const ak = T.Ha.knob.getBoundingClientRect(); if (Math.abs((ak.left + ak.width / 2 - sc.left) / k - ax) > 1.2) out.push('the a line is not at the a knob'); } }
   }
   // the barrel's number: the drawn level read back on the g scale, and g there to the pixel
