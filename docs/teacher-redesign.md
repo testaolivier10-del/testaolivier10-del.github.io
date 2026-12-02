@@ -45,9 +45,17 @@ banner hidden).
    doing, unit by unit" (Students, Skills). Removed from home: the students box, mastery by unit, the open post box
    (past posts open from the button), weakest topics (only via the needs list or Skills).
 
+5. **Assignments tab** (owner 2026-12-02): layout 2 "One box with tabs" in
+   https://claude.ai/artifact/3JvbZAVSNU7XKtsJpChBgV. Band: crumbs, "AP Biology · Period 3", "Assignments", Assign
+   work, Your questions (n); no summary line. One white box with tabs Open (n), Scheduled (n), Done (n). Open: due
+   soonest first, no due date last. Table as on the class home (assignment with a small type word and an "Optional"
+   tag only when optional, due, bar with key, "x of y" done and red not started as links to the students, average,
+   a ... menu: Edit, Copy to another class, Print worksheet, Delete). Scheduled: opens, due, for. Done: was due, done,
+   red missing, average. Phones: rows of title, then due, done, not started; bar and average hidden.
+
 ## Next
 
-Assignments tab, then assign work, and the rest.
+One assignment, then Assign work, and the rest.
 
 ## Mockup tooling
 
