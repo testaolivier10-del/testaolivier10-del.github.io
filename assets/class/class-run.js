@@ -563,7 +563,7 @@
     ad.app.innerHTML = '<div class="lvr-card" data-cover="' + esc(ad.course) + '"><p class="lvr-k">From ' + esc(run.cls.teacher || 'your teacher') + ' · ' + esc(run.cls.name || '') + '</p>' +
       '<h2 tabindex="-1">' + esc(run.title) + '</h2>' +
       (noExam ? '<p class="lvr-st">You have used the one free practice exam in this course, so this exam cannot start. Exams are part of Premium: ask your teacher about Class Premium.</p>' : '') +
-      (final ? '<p class="lvr-st">' + (gone ? 'The time ran out' : 'Handed in ' + esc(day(r.end))) + '. ' + plural(r.n || 0, 'question') + ' answered.' +
+      (final ? '<p class="lvr-st">' + (gone ? 'The time ran out' : 'Handed in ' + esc(day(r.end))) + '. ' + (a.kind === 'exam' ? (rel ? 'Score: ' + (r.c || 0) + ' of ' + (r.n || 0) + '.' : '') : plural(r.n || 0, 'question') + ' answered.') +
         (rel ? '' : run.ctl.release === 'after_due' && ts(a.due_at) ? ' Answers come out after the due date.' : '') +
         (a.kind === 'exam' && lim !== 1 ? ' ' + (lim ? 'Try ' + used + ' of ' + lim + '.' : plural(used, 'try', 'tries') + ' so far.') + (retake ? ' You can take it again; your ' + ((a.spec || {}).score === 'latest' ? 'latest' : 'best') + ' score counts.' : '') : '') + '</p>'
         : ended ? '<p class="lvr-st">Handed in ' + esc(day(r.end)) + '. You can practice it again; it adds to the same assignment.</p>' : '') +

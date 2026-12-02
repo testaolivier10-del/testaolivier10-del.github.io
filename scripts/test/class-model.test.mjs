@@ -315,3 +315,10 @@ test('exam tries on the AP runner: past attempts count, a retake in progress kee
   s = M.status(a, { items: {}, exams: [], att: { e2: att } }, NOW);
   assert.equal(s.score, 0.8); assert.equal(s.tries, 2); assert.equal(s.doneAt, NOW - 3 * DAY + 600000);
 });
+
+test('summarize keeps an exam attempt\'s earlier tries for the teacher', () => {
+  const att = { e3: { start: 5, end: 9, n: 10, c: 7, tabs: 0, answers: {}, past: [{ start: 1, end: 2, n: 10, c: 4, tabs: 1 }] } };
+  const sum = M.summarize('apbio', store({}, { levlprep_class_att_v1: JSON.stringify(att) }), NOW);
+  assert.equal(sum.att.e3.past.length, 1);
+  assert.equal(sum.att.e3.past[0].c, 4);
+});
