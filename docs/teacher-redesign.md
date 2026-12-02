@@ -1,0 +1,37 @@
+# Teacher pages redesign (owner, from 2026-12-02)
+
+Status file for going through every teacher page with the owner, one at a time: research how others do it, a
+short proposal, mockups on the site's real CSS, owner approval. Nothing is built until the pages are approved;
+then they are built together and the landing page's screenshots are captured from the final pages.
+
+## The pages (28 screens)
+
+Gallery of every screen as it was on 2026-12-02: https://claude.ai/artifact/LJwZvS7CUFB2RGLqGB2bpN
+(signed-in teacher, trial day 9, "Period 3" AP Biology sample; captured from `/teach/?demo=1` with the sample
+banner hidden).
+
+## Approved
+
+1. **Landing, signed out** (owner 2026-12-02): option "B with a dark top" in
+   https://claude.ai/artifact/4YEKoUPbr9wFm1fLkjV23k (first tab). Dark band, "Know who's stuck before the test.",
+   "Make a free class" and "Click around a sample class" (shown on phones too), a line of four facts (price, 15
+   courses, Google Classroom, no ads), a viewer of five real screens with tabs, course covers, 3 steps, price and
+   privacy cards, teacher questions, final button. Screens in the viewer are captured from the real pages by script
+   (`scripts/teacher-redesign/`), recaptured after the other pages change. Canvas/Schoology and "your own
+   questions" only claimed once true.
+2. **First sign-in** (owner 2026-12-02): https://claude.ai/artifact/QQcsvEvBQGpBDpZGpE53Dt. Three steps with a
+   stepper: About you (title Mr./Ms./Mx./Dr./none, first and last name, "Students will see: Ms. Rivera", school
+   optional, the school-rules checkbox becomes a line under the button, agreement still recorded); Your first class
+   (course covers to tap, several periods at once, "Make 2 classes", course unit order by default); Share the code
+   (big code with a period switch, Copy link, Show on screen, Post to Google Classroom once tested; trial line; next
+   steps: assign first practice, sample class, class page). Needs: a create-several-classes call and title/first/last
+   name in the teacher profile (display name unchanged for students).
+
+## Next
+
+Your classes (the page teachers land on after the first time), then class home, assign work, and the rest.
+
+## Mockup tooling
+
+`scripts/teacher-redesign/shoot.mjs` serves the repo and screenshots pages with Playwright (per-shot text patches,
+2x crops). `mk.py` and `mk2.py` write the mockup pages into `teach/_mock/` (not committed) on the real CSS.
