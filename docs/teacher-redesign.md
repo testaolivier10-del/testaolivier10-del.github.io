@@ -35,9 +35,19 @@ banner hidden).
    Co-teach, department and archived classes as small links at the bottom. Needs: one call that gathers needs across
    classes, and assigning one piece of work to several classes. Later, maybe: a "This week" due-date list.
 
+4. **Class home** (owner 2026-12-02): "Leaner C" in https://claude.ai/artifact/Xt1g31XqeKeCVzMCB2wMuF. Owner rule
+   for every page: nothing the teacher already knows or rarely uses (no "last post", no fold buttons, no "now
+   teaching", no "teacher" kicker). Band: crumbs, course, class name, student count, "Post to the class"; the join
+   code in a small box on the right. Two sections only: "What needs you today" in a white box, a red dot for
+   students falling behind and a yellow dot for things to look at, red first, one line and its buttons each, students
+   to check on folded in as lines; "Assigned work" as a table (assignment, due, bar with a Done/Started/Not started
+   key, done "x of y", not started count; the bar column hides on phones). One link at the bottom: "How the class is
+   doing, unit by unit" (Students, Skills). Removed from home: the students box, mastery by unit, the open post box
+   (past posts open from the button), weakest topics (only via the needs list or Skills).
+
 ## Next
 
-Class home, then assign work, and the rest.
+Assignments tab, then assign work, and the rest.
 
 ## Mockup tooling
 
