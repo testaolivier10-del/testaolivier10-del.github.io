@@ -74,7 +74,12 @@
   var pageC = null, needTried = false;
   function href(a){
     var c = pageC || pageCourse();
-    if(!M().isAp(c) || a.kind === 'frq') return M().href(c, a);
+    if(!M().isAp(c) || a.kind === 'frq'){
+      // cw= marks the page as this assignment's (premium.js classWork) without starting the AP® runner.
+      var h = M().href(c, a), k = h.indexOf('#'), hash = k > -1 ? h.slice(k) : '';
+      h = k > -1 ? h.slice(0, k) : h;
+      return h + (h.indexOf('?') > -1 ? '&' : '?') + 'cw=' + encodeURIComponent(a.id) + hash;
+    }
     var la = 'la=' + encodeURIComponent(a.id);
     if(a.kind === 'review' || a.kind === 'mastery') return 'practice.html?' + la;
     var p = M().href(c, a);
