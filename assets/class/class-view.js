@@ -69,6 +69,7 @@
   /* ---- pieces ---- */
   function tag(kind, text){ return '<span class="lvx-tag is-' + kind + '">' + esc(text) + '</span>'; }
   function btn(text, href, ghost, sure){ return '<a class="lvx-btn' + (ghost ? ' is-ghost' : '') + '" href="' + esc(href) + '"' + (sure ? ' data-lvx="sure"' : '') + '>' + esc(text) + '</a>'; }
+  function plural(n, w, ws){ return n + ' ' + (n === 1 ? w : (ws || w + 's')); }
   /* A timed exam outside the AP® courses starts the moment its page opens, so its button asks once more first
      (owner 2026-11-23). The AP® courses ask on their own start card (assets/class/class-run.js). */
   function sure(a){ return a.kind === 'exam' && !M().isAp(st.course); }
@@ -92,7 +93,12 @@
       if(s.late) t = tag('warn', 'Done, late');
       var sc = scoreText(a, s, c);
       meta = 'Finished ' + day(s.doneAt) + (s.late && a.due_at ? ', due ' + day(Date.parse(a.due_at)) : '') + (sc ? ' · <b>' + esc(sc) + '</b>' : '');
-      b = btn('Open again', S().href(a), true, sure(a));
+      if(a.kind === 'exam'){
+        // Tries the teacher allows (spec.tries, 0 = no limit) and which score counts (spec.score).
+        var lim = M().tries(a.spec), used = s.tries || 1, rule = a.spec && a.spec.score === 'latest' ? 'latest' : 'best';
+        if(lim !== 1) meta += ' · ' + (lim ? used + ' of ' + lim + ' tries' : plural(used, 'try', 'tries')) + ', your ' + rule + ' score counts';
+        b = lim && used >= lim ? '' : btn('Try again', S().href(a), true, sure(a));
+      } else b = btn('Open again', S().href(a), true, sure(a));
     } else if(s.state === 'missing'){
       meta = 'Closed ' + (a.due_at ? day(Date.parse(a.due_at)) : '') + (a.kind === 'practice' || a.kind === 'review' ? ' · ' + s.answered + ' of ' + s.total + ' questions' : '');
       b = btn('Open', S().href(a), true);

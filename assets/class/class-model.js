@@ -298,6 +298,13 @@
      -> { state: done|progress|not|missing, late: bool, answered, total, score: 0..1|null, doneAt }
         mastery also: { mastery: 0..1 mean over its topics, since: answers since it opened, min, target, met }
         timed (spec.controls.timeLimit, with an attempt in summary.att): { att, used: ms, tabs } */
+  /* An exam's tries: 1 by default, 0 for no limit. */
+  function tries(spec){ var t = spec && spec.tries; return t === 0 || t === '0' ? 0 : Math.max(1, Math.min(20, parseInt(t, 10) || 1)); }
+  /* The score that counts among finished tries [{ s, x }], oldest first: the best (default) or the latest. */
+  function pickScore(list, rule){
+    if(rule === 'latest') return list[list.length - 1];
+    return list.reduce(function(b, t){ return (t.s || 0) > (b.s || 0) ? t : b; }, list[0]);
+  }
   function status(a, sum, now, cur){
     now = now || Date.now();
     var spec = a.spec || {}, opens = ts(a.opens_at) || 0, due = ts(a.due_at), lateUntil = ts(a.late_until);
@@ -320,9 +327,16 @@
       else if(after.length >= out.total){ out.state = 'done'; out.doneAt = after[out.total - 1].seen; }
       else if(after.length) out.state = 'progress';
     } else if(a.kind === 'exam'){
+      // Tries (spec.tries, 0 = no limit, default 1) and which score counts (spec.score: best, the default, or latest).
+      // Only the first tries after it opened count; done from the first finished one (never late from a retake).
       out.total = 1;
-      var ex = ((sum && sum.exams) || []).filter(function(x){ return x.ts >= opens && !x.partial && (spec.unit ? x.unit === spec.unit : x.kind === 'full'); })[0];
-      if(ex){ out.state = 'done'; out.answered = 1; out.doneAt = ex.ts; out.score = ex.n ? ex.c / ex.n : null; out.exam = ex; }
+      var lim = tries(spec), exs = ((sum && sum.exams) || []).filter(function(x){ return x.ts >= opens && !x.partial && (spec.unit ? x.unit === spec.unit : x.kind === 'full'); })
+        .sort(function(x, y){ return x.ts - y.ts; });
+      if(lim) exs = exs.slice(0, lim);
+      if(exs.length){
+        var pickEx = pickScore(exs.map(function(x){ return { s: x.n ? x.c / x.n : null, x: x }; }), spec.score);
+        out.state = 'done'; out.answered = 1; out.doneAt = exs[0].ts; out.score = pickEx.s; out.exam = pickEx.x; out.tries = exs.length;
+      }
     } else if(a.kind === 'mastery'){
       // Done when every listed topic is at the target mastery, with at least min answers in them since it opened.
       // Questions per topic come from spec.qn (saved by the teacher's builder), so the student's browser,
@@ -352,10 +366,19 @@
       if(f && f.ts >= opens){ out.state = 'done'; out.answered = 1; out.doneAt = f.ts; out.score = f.of ? f.got / f.of : null; out.frq = f; }
     }
     // Timed work: the engine's own record of the attempt beats the answers' times (the clock and tab leaves live there).
-    var ctl = spec.controls || {}, at = ctl.timeLimit && sum && sum.att && a.id ? sum.att[a.id] : null;
-    if(at && at.start){
-      out.att = at; out.tabs = at.tabs || 0; out.used = at.end ? at.end - at.start : now - at.start;
-      if(at.end){ out.state = 'done'; out.doneAt = at.end; out.answered = at.n; out.total = Math.max(out.total, at.n); out.score = at.n ? at.c / at.n : null; }
+    // Class exams on the AP® runner always keep this record; earlier tries are in at.past.
+    var ctl = spec.controls || {}, at = (ctl.timeLimit || a.kind === 'exam') && sum && sum.att && a.id ? sum.att[a.id] : null;
+    var past = at && Array.isArray(at.past) ? at.past.filter(function(p){ return p && p.end; }) : [];
+    if(at && (at.start || past.length)){
+      var fin = past.concat(at.end ? [at] : []), limA = a.kind === 'exam' ? tries(spec) : 0;
+      if(limA) fin = fin.slice(0, limA);
+      out.att = at; out.tabs = fin.concat(at.end ? [] : [at]).reduce(function(n, p){ return n + (p.tabs || 0); }, 0);
+      out.used = at.end || !at.start ? (fin.length ? fin[fin.length - 1].end - fin[fin.length - 1].start : 0) : now - at.start;
+      if(fin.length){
+        var best = pickScore(fin.map(function(p){ return { s: p.n ? p.c / p.n : null, x: p }; }), spec.score);
+        out.state = 'done'; out.doneAt = fin[0].end; out.answered = best.x.n; out.total = Math.max(out.total, best.x.n); out.score = best.s;
+        if(a.kind === 'exam') out.tries = fin.length;
+      }
       else if(out.state !== 'done'){ out.state = 'progress'; out.answered = at.n; out.total = Math.max(out.total, at.n, 1); }
     }
     // The first time the student's own browser saw it done beats the questions' last-seen times (a redo later is not lateness).
@@ -400,7 +423,7 @@
   function raw(course, get, opts){ return (READ[course] || READ.ap)(course, get, opts || {}); }
   var api = { COURSES: COURSES, ORDER: ORDER, isAp: isAp, curriculum: curriculum, summarize: summarize, raw: raw, href: href, topicHref: topicHref,
               bankUrl: bankUrl, bankItems: bankItems, whyUrl: whyUrl, rows: rows, topicMastery: topicMastery, unitMastery: unitMastery,
-              overall: overall, lastActive: lastActive, answeredSince: answeredSince, status: status, itemStats: itemStats,
+              overall: overall, lastActive: lastActive, answeredSince: answeredSince, status: status, tries: tries, itemStats: itemStats,
               flagCounts: flagCounts, DAY: DAY };
   if(typeof module === 'object' && module.exports) module.exports = api;
   root.LevlClassModel = api;

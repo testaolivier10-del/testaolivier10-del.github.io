@@ -102,11 +102,45 @@
     document.head.appendChild(l);
   }
 
+  /* Class work follows the account (owner 2026-12-01): the attempt records, first-done times, held answers and the
+     answers picked sync like the rest of the progress, so a quiz done on a school Chromebook shows from a phone too.
+     Each merges record by record: the fuller attempt (more tries, handed in, more answers), the earliest done time,
+     the first held pick, this browser's pick. class_push also merges on the server (2026-12a-class-trial.sql). */
+  function parse(raw){ try{ var v = JSON.parse(raw); return v && typeof v === 'object' && !Array.isArray(v) ? v : null; }catch(e){ return null; } }
+  function rank(r){ var e = +r.end || 0; return [Array.isArray(r.past) ? r.past.length : 0, e > 0 ? 1 : 0, +r.n || 0, e]; }
+  function better(a, b){ var x = rank(a), y = rank(b); for(var i = 0; i < x.length; i++) if(x[i] !== y[i]) return x[i] > y[i] ? a : b; return a; }
+  function byKey(pick, cap){
+    return function(localRaw, cloudRaw){
+      var L = parse(localRaw), C = parse(cloudRaw);
+      if(!C) return localRaw; if(!L) return cloudRaw;
+      var out = {};
+      Object.keys(C).forEach(function(k){ out[k] = C[k]; });
+      Object.keys(L).forEach(function(k){ out[k] = Object.prototype.hasOwnProperty.call(C, k) ? pick(L[k], C[k]) : L[k]; });
+      if(cap){ var ks = Object.keys(out); if(ks.length > cap) ks.sort(function(a, b){ return ((out[b] && out[b].start) || 0) - ((out[a] && out[a].start) || 0); }).slice(cap).forEach(function(k){ delete out[k]; }); }
+      return JSON.stringify(out);
+    };
+  }
+  var MERGE = {
+    levlprep_class_att_v1: byKey(function(l, c){ return l && typeof l === 'object' && c && typeof c === 'object' ? better(l, c) : l || c; }, 80),
+    levlprep_class_done_v1: byKey(function(l, c){ return typeof l === 'number' && typeof c === 'number' ? Math.min(l, c) : typeof l === 'number' ? l : c; }),
+    levlprep_class_hold_v1: byKey(function(l, c){ var o = {}; Object.keys(c || {}).forEach(function(q){ o[q] = c[q]; }); Object.keys(l || {}).forEach(function(q){ if(!(q in o)) o[q] = l[q]; }); return o; }),
+    picks: byKey(function(l){ return l; })
+  };
+  function syncKeys(course){
+    var Acc = A(); if(!Acc || !Acc.registerNamespace) return;
+    var m = {}; ['levlprep_class_att_v1', 'levlprep_class_done_v1', 'levlprep_class_hold_v1'].forEach(function(k){ m[k] = MERGE[k]; });
+    Acc.registerNamespace('class', Object.keys(m), m);
+    var pk = course + '_picks_v1', pm = {};
+    pm[pk] = MERGE.picks;
+    Acc.registerNamespace(course, [pk], pm);
+  }
+
   function start(){
     if(started) return; started = true;
     var course = pageCourse();
     if(!course || !A() || !A().onAuthChange) return;
     pageC = course;
+    syncKeys(course);
     // A course whose records need a lookup first (NREMT's topic map) loads it before anything is summarized.
     // If it fails to load, carry on without it (the summary then has no topics for that course).
     var need = M().COURSES[course].need;
@@ -138,6 +172,6 @@
     s.onload = start; document.head.appendChild(s);
   }
 
-  window.LevlClassStudent = { refresh: refresh, push: push, noteDone: noteDone, href: href, dueWords: dueWords, list: function(){ return list || []; } };
+  window.LevlClassStudent = { refresh: refresh, push: push, noteDone: noteDone, href: href, dueWords: dueWords, list: function(){ return list || []; }, MERGE: MERGE };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

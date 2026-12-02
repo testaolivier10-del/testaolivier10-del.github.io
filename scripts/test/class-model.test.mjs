@@ -291,3 +291,27 @@ test('answer-pick hooks: one line where each course records an answer', () => {
   assert.match(readFileSync('ochem/assets/diagnostic-engine.js', 'utf8'), /ochem_items_v1[\s\S]*ochem_picks_v1[\s\S]*noteItem\(q, d\.correct, response, tier\)/);
   assert.match(readFileSync('assets/site-chrome.js', 'utf8'), /\|nremt\|ochem\|anatomy-physiology\)/);
 });
+
+test('exam tries: only the allowed tries count, best or latest, done from the first (owner 2026-12-01)', () => {
+  const open = new Date(NOW - 5 * DAY).toISOString(), due = new Date(NOW - 2 * DAY).toISOString();
+  const ex = (ts, c) => ({ ts, kind: 'unit', label: 'U1', unit: 'unit-1', partial: false, c, n: 10, fg: 0, fo: 0 });
+  const sum = { items: {}, exams: [ex(NOW - 4 * DAY, 5), ex(NOW - 3 * DAY, 9), ex(NOW - DAY, 7)] };
+  const a = (spec) => ({ id: 'e1', kind: 'exam', opens_at: open, due_at: due, spec: { unit: 'unit-1', ...spec } });
+  assert.equal(M.status(a({}), sum, NOW).score, 0.5, 'one try by default: the first');
+  assert.equal(M.status(a({ tries: 2 }), sum, NOW).score, 0.9, 'best of the first two');
+  assert.equal(M.status(a({ tries: 2, score: 'latest' }), sum, NOW).score, 0.9, 'latest of the first two');
+  assert.equal(M.status(a({ tries: 0, score: 'latest' }), sum, NOW).score, 0.7, 'no limit: the latest of all');
+  const s = M.status(a({ tries: 0 }), sum, NOW);
+  assert.equal(s.tries, 3); assert.equal(s.late, false, 'a retake after the due date does not make it late');
+});
+
+test('exam tries on the AP runner: past attempts count, a retake in progress keeps the earlier score', () => {
+  const open = new Date(NOW - 5 * DAY).toISOString();
+  const a = { id: 'e2', kind: 'exam', opens_at: open, spec: { unit: 'unit-1', tries: 3 } };
+  const att = { start: NOW - 1000, end: 0, n: 2, c: 1, tabs: 1, answers: {}, past: [{ start: NOW - 3 * DAY, end: NOW - 3 * DAY + 600000, n: 10, c: 6, tabs: 0 }] };
+  let s = M.status(a, { items: {}, exams: [], att: { e2: att } }, NOW);
+  assert.equal(s.state, 'done'); assert.equal(s.score, 0.6); assert.equal(s.tries, 1);
+  att.end = NOW; att.n = 10; att.c = 8;
+  s = M.status(a, { items: {}, exams: [], att: { e2: att } }, NOW);
+  assert.equal(s.score, 0.8); assert.equal(s.tries, 2); assert.equal(s.doneAt, NOW - 3 * DAY + 600000);
+});
