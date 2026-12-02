@@ -189,6 +189,8 @@
         var x = attAll[k], ans = {};
         Object.keys(x.answers || {}).slice(0, 60).forEach(function(q){ ans[q] = x.answers[q]; });
         att[k] = { start: +x.start || 0, end: +x.end || 0, n: x.n | 0, c: x.c | 0, tabs: x.tabs | 0, answers: ans };
+        // Earlier tries of an exam (class-run.js attRetake), so the teacher sees every try that counts.
+        if(Array.isArray(x.past) && x.past.length) att[k].past = x.past.slice(-20).map(function(p){ return { start: +p.start || 0, end: +p.end || 0, n: p.n | 0, c: p.c | 0, tabs: p.tabs | 0 }; });
       });
     return { v: 1, at: now, items: items, picks: picks, flags: part.flags || {}, exams: (part.exams || []).slice(-15), frq: part.frq || {},
              lessons: part.lessons | 0, done: done, att: att };
