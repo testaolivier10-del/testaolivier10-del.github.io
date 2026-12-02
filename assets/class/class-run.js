@@ -114,6 +114,17 @@
     if(score){ r.n = score.n; r.c = score.c; }
     return store;
   }
+  /* An exam's tries (spec.tries: 0 = no limit, default 1) and how many this record has used. */
+  function triesOf(spec){ var t = spec && spec.tries; return t === 0 || t === '0' ? 0 : Math.max(1, Math.min(20, parseInt(t, 10) || 1)); }
+  function triesUsed(r){ return r ? (Array.isArray(r.past) ? r.past.length : 0) + (r.end ? 1 : 0) : 0; }
+  /* A retake: the finished try moves to past (its score, time and tab leaves), and the record starts fresh. */
+  function attRetake(store, id){
+    var r = rec(store, id);
+    if(!r.end) return store;
+    r.past = (Array.isArray(r.past) ? r.past : []).concat([{ start: r.start, end: r.end, n: r.n, c: r.c, tabs: r.tabs }]);
+    r.start = 0; r.end = 0; r.n = 0; r.c = 0; r.tabs = 0; r.answers = {}; delete r.graded; delete r.limit;
+    return store;
+  }
 
   /* Teacher questions (class_questions_for rows) as items of the course's own format. Their text is the
      teacher's, so it is escaped; own: true keeps them out of the course's progress, review and mastery.
@@ -228,7 +239,7 @@
   }
 
   var pure = { find: find, controls: controls, held: held, released: released, timed: timed, remaining: remaining, examK: examK, examBudget: examBudget, timeGone: timeGone, place: place,
-               attStart: attStart, attAnswer: attAnswer, attTab: attTab, attEnd: attEnd, teacherItems: teacherItems,
+               attStart: attStart, attAnswer: attAnswer, attTab: attTab, attEnd: attEnd, attRetake: attRetake, triesOf: triesOf, triesUsed: triesUsed, teacherItems: teacherItems,
                mixSteps: mixSteps, mixFlat: mixFlat, seedRnd: seedRnd, sameOrder: sameOrder, pickBlocks: pickBlocks, answeredSince: answeredSince, masteryState: masteryState,
                submitted: submitted, gradeTeacher: gradeTeacher };
   if(typeof module === 'object' && module.exports){ module.exports = pure; return; }
@@ -475,7 +486,11 @@
     else if(a.kind === 'practice') out.push(plural(s.count || 10, 'question') + (where ? ' from ' + esc(where) : ''));
     else if(a.kind === 'review') out.push('Redo up to ' + plural(s.count || 25, 'question') + ' you missed' + (where ? ' in ' + esc(where) : ''));
     else if(a.kind === 'mastery'){ var m = run.mastery(); out.push('Keep going until every topic is at ' + pct(m.target) + ' mastery, with at least ' + plural(m.min, 'answer') + ': ' + esc(where)); }
-    else if(a.kind === 'exam') out.push(s.unit ? 'A unit test' : 'A full practice exam');
+    else if(a.kind === 'exam'){
+      out.push(s.unit ? 'A unit test' : 'A full practice exam');
+      var lim = triesOf(s);
+      if(lim !== 1) out.push((lim ? 'You get ' + plural(lim, 'try', 'tries') : 'You can take it as many times as you like') + '. Your ' + (s.score === 'latest' ? 'latest' : 'best') + ' score counts');
+    }
     if(c.pick.length || (c.same && (a.kind === 'practice' || a.kind === 'exam'))) out.push('Everyone in the class gets the same questions');
     if(run.items.length) out.push('Includes ' + plural(run.items.length, 'question') + ' written by your teacher');
     if(c.limitMs) out.push('Time limit: ' + mins(c.limitMs) + (c.extra !== 1 ? ' (your extra time included)' : '') + '. The clock starts when you press Start and keeps running if you leave or reload the page');
@@ -539,23 +554,29 @@
       change(function(s){ gradeTeacher(s[a.id], keys, run.items.map(function(q){ return q.id; })); });
       r = att(a.id); if(r.c !== before) pushNow(ad.course);
     }
-    var noExam = a.kind === 'exam' && !final && !(r && r.start && !r.end) && ad.core.freeExam && ad.core.freeExam().available === false;
+    // An exam the teacher allows more tries on can be taken again once handed in.
+    var lim = a.kind === 'exam' ? triesOf(a.spec) : 1, used = triesUsed(r), retake = a.kind === 'exam' && final && (lim === 0 || used < lim);
+    var noExam = a.kind === 'exam' && (!final || retake) && !(r && r.start && !r.end) && ad.core.freeExam && ad.core.freeExam().available === false;
     var P = PREFIX[ad.course] || 'x';
-    var startWord = r && r.start && !r.end ? 'Keep going' : ended ? 'Practice it again' : 'Start';
+    var startWord = r && r.start && !r.end ? 'Keep going' : retake ? 'Take it again' : ended ? 'Practice it again' : 'Start';
     ad.view('setup');
     ad.app.innerHTML = '<div class="lvr-card" data-cover="' + esc(ad.course) + '"><p class="lvr-k">From ' + esc(run.cls.teacher || 'your teacher') + ' · ' + esc(run.cls.name || '') + '</p>' +
       '<h2 tabindex="-1">' + esc(run.title) + '</h2>' +
       (noExam ? '<p class="lvr-st">You have used the one free practice exam in this course, so this exam cannot start. Exams are part of Premium: ask your teacher about Class Premium.</p>' : '') +
       (final ? '<p class="lvr-st">' + (gone ? 'The time ran out' : 'Handed in ' + esc(day(r.end))) + '. ' + plural(r.n || 0, 'question') + ' answered.' +
-        (rel ? '' : run.ctl.release === 'after_due' && ts(a.due_at) ? ' Answers come out after the due date.' : '') + '</p>'
+        (rel ? '' : run.ctl.release === 'after_due' && ts(a.due_at) ? ' Answers come out after the due date.' : '') +
+        (a.kind === 'exam' && lim !== 1 ? ' ' + (lim ? 'Try ' + used + ' of ' + lim + '.' : plural(used, 'try', 'tries') + ' so far.') + (retake ? ' You can take it again; your ' + ((a.spec || {}).score === 'latest' ? 'latest' : 'best') + ' score counts.' : '') : '') + '</p>'
         : ended ? '<p class="lvr-st">Handed in ' + esc(day(r.end)) + '. You can practice it again; it adds to the same assignment.</p>' : '') +
       '<ul class="lvr-list">' + describe(run, ad).map(function(x){ return '<li>' + x + '.</li>'; }).join('') + '</ul>' +
-      '<p class="lvr-acts">' + (final || noExam ? '' : '<button type="button" class="btn-press ' + P + '-pr-start" data-lvr="start">' + startWord + '</button>') +
+      '<p class="lvr-acts">' + ((final && !retake) || noExam ? '' : '<button type="button" class="btn-press ' + P + '-pr-start" data-lvr="start">' + startWord + '</button>') +
       (rel ? '<button type="button" class="' + (final ? 'btn-press' : 'btn-outline') + '" data-lvr="answers">See your answers</button>' : '') +
       '<a class="btn-outline" href="./#class">Not now</a></p>' +
       '<p class="lvr-note ' + P + '-pr-avail" role="status"></p><p class="lvr-note">Your teacher sees your work in this course only.</p></div>';
     var st = ad.app.querySelector('[data-lvr="start"]');
-    var fire = function(){ st.disabled = true; st.textContent = 'Loading questions…'; go(st); };
+    var fire = function(){
+      if(retake){ change(function(s){ attRetake(s, a.id); }); pushNow(ad.course); }
+      st.disabled = true; st.textContent = 'Loading questions…'; go(st);
+    };
     /* Timed work asks once more before the clock starts (owner 2026-11-23): a stray tap on Start should not
        spend a timed attempt. Not asked when the clock is already running, or for untimed work. */
     var fresh = !(r && r.start && !r.end), ask = st && fresh && timed(a.kind, run.ctl);

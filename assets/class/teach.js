@@ -43,6 +43,7 @@
   function ctlText(a){
     var c = ctl(a), out = [];
     if(c.timeLimit) out.push(c.timeLimit + ' min timed');
+    if(a && a.kind === 'exam' && M.tries(a.spec) !== 1) out.push((M.tries(a.spec) ? M.tries(a.spec) + ' tries' : 'unlimited tries') + ', ' + (a.spec.score === 'latest' ? 'latest' : 'best') + ' score counts');
     if(c.pick && c.pick.length) out.push(plural(c.pick.length, 'question') + ' you picked');
     else if(c.same) out.push('same questions for everyone');
     if(c.shuffle) out.push('shuffled');
@@ -93,9 +94,24 @@
   // settings) keeps the place on the page.
   var lastView = null;
   var DEMO_NOTE = '<div class="lvt-demo" role="note"><div class="hwrap"><p><b>Sample class.</b> Made-up students in the middle of a term. Try anything: changes are not saved.</p><a class="btn-chan" href="/teach/">Make your own class</a></div></div>';
+  /* The free trial and Class Premium (owner 2026-12-01; docs/teacher-classes.md, "Trial and paid classes"): one 30-day
+     trial per teacher, from the 5th student; then Class Premium keeps a class assigning. One line on every class page. */
+  function trialInfo(){
+    var c = S.rep && S.rep.class; if(!c || !c.trial) return null;
+    var paid = c.premium && Number(c.premium.seats) > 0, t = c.trial, left = t.ends_at ? Math.max(0, Math.ceil((Date.parse(t.ends_at) - Date.now()) / DAY)) : 0;
+    return { paid: paid, state: t.state, left: left, ends: t.ends_at, students: t.students || 0, needed: t.needed || 5, can: c.can_assign !== false };
+  }
+  function trialNote(){
+    var t = trialInfo(); if(!t || t.paid || DEMO) return '';
+    var buy = '<a class="btn-chan" href="#settings/school">Get Class Premium</a>';
+    var txt = t.state === 'waiting' ? '<b>Free 30-day trial.</b> It starts when 5 students have joined (' + t.students + ' so far). Then your students get every Premium feature in this course, so they can finish anything you assign.'
+      : t.state === 'active' ? '<b>Free trial: ' + plural(t.left, 'day') + ' left.</b> Your students have every Premium feature until ' + esc(day(Date.parse(t.ends))) + '. After that, Class Premium keeps you assigning.'
+      : '<b>Your free trial has ended.</b> Get Class Premium to assign new work. Your class, its results and everything assigned so far stay.';
+    return '<div class="lvt-demo lvt-trial" role="note"><div class="hwrap"><p>' + txt + '</p>' + (t.state === 'waiting' ? '' : buy) + '</div></div>';
+  }
   function render(html, active){
     var view = location.pathname + location.search + location.hash, same = view === lastView, y = window.scrollY;
-    setNav(active); app.innerHTML = (DEMO ? DEMO_NOTE : '') + html; lastView = view;
+    setNav(active); app.innerHTML = (DEMO ? DEMO_NOTE : '') + (active ? trialNote() : '') + html; lastView = view;
     window.scrollTo(0, same ? y : 0);
   }
 
@@ -202,14 +218,14 @@
 
   /* ------------------------------------------------------------- views: landing */
   function viewSignedOut(){
-    render(frame(band({ issue: 'LevlPrep <i></i> For teachers', m1: 'Free classes', m2: 'for teachers', hand: 'assign it, see who struggles, fix it',
-      lede: 'Make a class, share a code, and assign practice, review and exams from any LevlPrep course: AP® Biology through AP® Macroeconomics (with free response), EMT (NREMT), organic chemistry, and anatomy and physiology. You see every student’s mastery and the exact questions the class misses.',
+    render(frame(band({ issue: 'LevlPrep <i></i> For teachers', m1: 'Classes', m2: 'for teachers', hand: 'free for 30 days, then $5 a student',
+      lede: 'Make a class, share a code, and assign practice, review and exams from any LevlPrep course: all twelve AP® courses (with free response), EMT (NREMT), organic chemistry, and anatomy and physiology. You see every student’s mastery and the exact questions the class misses.',
       ctas: '<button class="btn-chan" id="lvtSignIn" type="button">Sign in to start</button><a class="btn-ghost" href="/teach/?demo=1">See a sample AP® class</a><a class="btn-ghost" href="/teach/?demo=1&amp;course=nremt">See a sample EMT class</a>' }) +
       '<div class="hwrap"><div class="lv-grid3 tm-up">' +
       '<div class="d5-card"><p class="d5-lead">Your order, their path</p><p class="d5-mut">Set the units in the order you teach them. Every student’s study path follows it.</p></div>' +
       '<div class="d5-card"><p class="d5-lead">See the misconception</p><p class="d5-mut">Each question the class misses, with the wrong answer most of them picked.</p></div>' +
       '<div class="d5-card"><p class="d5-lead">Fix it in one tap</p><p class="d5-mut">Turn any weak topic into an assignment from the class page.</p></div></div>' +
-      '<p class="d5-mut" style="margin:28px 0 60px">Free for teachers. Students use the free plan, so nobody has to pay. Students must be 13 or older. <a href="/privacy.html#classes">What teachers see</a>. Student? <a href="/join.html">Join a class</a>.</p></div>', 'site', true));
+      '<p class="d5-mut" style="margin:28px 0 60px">Free for 30 days once 5 students join, with every Premium feature for the class. Then $5 a student, never more than $99 a class, to keep assigning. Students must be 13 or older. <a href="/privacy.html#classes">What teachers see</a>. Student? <a href="/join.html">Join a class</a>.</p></div>', 'site', true));
     document.getElementById('lvtSignIn').addEventListener('click', function(){ A().openAuthModal(); });
   }
   function viewProfile(){
@@ -540,7 +556,7 @@
   function newDraft(arg){
     var now = new Date(), due = new Date(now.getTime() + 3 * DAY); due.setHours(23, 59, 0, 0);
     var d = { id: null, kind: 'practice', topics: [], count: 20, unit: '', frq: '', required: true, opens: '', due: local(due), late: 2, who: 'all', students: [], title: '', titleTouched: false,
-              target: 0.8, min: 10, timeLimit: 0, shuffle: false, release: 'now', questions: [], also: [], qmode: '', pick: [] };
+              target: 0.8, min: 10, timeLimit: 0, shuffle: false, release: 'now', questions: [], also: [], qmode: '', pick: [], tries: 1, score: 'best' };
     if(arg && arg.indexOf('edit/') === 0){
       var a = D.assign.filter(function(x){ return x.id === arg.slice(5); })[0];
       if(a){ var dueT = a.due_at ? Date.parse(a.due_at) : null;
@@ -549,7 +565,8 @@
               who: a.students ? 'some' : 'all', students: (a.students || []).slice(), title: a.title, titleTouched: true,
               target: a.spec.target || 0.8, min: a.spec.min == null ? 10 : a.spec.min, timeLimit: ctl(a).timeLimit || 0, shuffle: !!ctl(a).shuffle,
               release: ctl(a).release || 'now', questions: (ctl(a).questions || []).slice(), also: [],
-              qmode: (ctl(a).pick || []).length ? 'pick' : ctl(a).same ? 'same' : 'own', pick: (ctl(a).pick || []).slice() }; }
+              qmode: (ctl(a).pick || []).length ? 'pick' : ctl(a).same ? 'same' : 'own', pick: (ctl(a).pick || []).slice(),
+              tries: M.tries(a.spec), score: a.spec.score === 'latest' ? 'latest' : 'best' }; }
     } else if(arg && arg.indexOf('student/') === 0){ d.who = 'some'; d.students = [arg.slice(8)]; }
     else if(arg && D.topics[arg]) d.topics = [arg];
     return d;
@@ -569,6 +586,13 @@
     return Object.keys(by).filter(function(t){ return by[t].n >= 4 && D.topics[t]; }).sort(function(a, b){ return by[b].w / by[b].n - by[a].w / by[a].n; }).slice(0, 3);
   }
   function viewAssign(arg){
+    var ti = trialInfo();
+    if(ti && !ti.paid && !ti.can && !(arg && arg.indexOf('edit/') === 0)){
+      B = null;
+      render(frame(sband({ crumbs: classCrumbs([['Assign work']]), issue: classIssue(), title: 'Assign work', lede: 'Your free trial has ended. Class Premium keeps this class assigning.' }) +
+        '<div class="xshell lap tm-body">' + premiumCard() + '</div><div style="height:60px"></div>', S.rep.class.course), 'work');
+      return;
+    }
     if(!B || B.arg !== arg){ B = newDraft(arg); B.arg = arg; }
     Promise.all([frqIndex(), myQuestions(), myClasses()]).then(function(){ if(location.hash.indexOf('#assign') === 0) drawAssign(); });
     drawAssign();
@@ -690,7 +714,10 @@
         else what += cellH(B.kind === 'practice' ? 'Questions' : 'Most questions to redo', '<input class="pp-sel tm-num" type="number" min="1" max="100" id="lvtCount" value="' + B.count + '">', haveNote);
       }
     } else if(B.kind === 'exam'){
-      what = cellH('Unit test or full exam', selH('lvtUnit', [['', 'Full practice exam']].concat((course().unitExams === false ? [] : D.order).map(function(u){ return [u, esc(unitName(u) + ' test: ' + unitTitle(u))]; })), B.unit), 'Students take it on the course’s Exams page, timed as usual.');
+      what = cellH('Unit test or full exam', selH('lvtUnit', [['', 'Full practice exam']].concat((course().unitExams === false ? [] : D.order).map(function(u){ return [u, esc(unitName(u) + ' test: ' + unitTitle(u))]; })), B.unit), 'Students take it on the course’s Exams page, timed as usual.') +
+        cellH('Tries', selH('lvtTries', [[1, '1 try'], [2, '2 tries'], [3, '3 tries'], [5, '5 tries'], [0, 'As many as they like']], B.tries),
+          B.tries === 1 ? 'One try, like a real test.' : B.tries ? 'They can take it again after handing it in, up to ' + B.tries + ' times.' : 'They can take it again as many times as they like.') +
+        (B.tries === 1 ? '' : cellH('Score that counts', chipsH('score', [['best', 'Best score', B.score !== 'latest'], ['latest', 'Latest score', B.score === 'latest']]), B.score === 'latest' ? 'Their most recent try is the grade.' : 'Their highest try is the grade.'));
     } else {
       var fs = (S.frqs || []).slice().sort(function(a, b){ return String(a.title).localeCompare(b.title); });
       what = cellH('Free response', selH('lvtFrq', [['', 'Pick one']].concat(fs.map(function(f){ return [f.id, esc(f.title) + (f.points ? ' (' + f.points + ' points)' : '')]; })), B.frq), 'Students score it against the rubric; Premium students can use the AI grader.');
@@ -714,7 +741,7 @@
     var side = '<aside class="pp-side"><div class="pp-sum"><div class="pp-sumcard"><p class="pp-sum-k">Students will see</p><p class="pp-sum-t">' + sumT + '</p><p class="pp-sum-b">' + sumB + '</p>' +
       '<label class="tm-btitle"><span>Title</span><input class="pp-sel" id="lvtTitle" maxlength="120" value="' + esc(B.title) + '"></label>' +
       '<button class="pp-go" type="submit">' + go + '</button><p class="lv-msg tm-amsg" id="lvtAMsg" role="status"></p></div>' +
-      '<p class="tm-side-n">From ' + esc((S.profile && S.profile.name) || 'you') + '. Shows at the top of their course home. Works on the free plan; free limits still apply unless they have Premium.</p>' +
+      '<p class="tm-side-n">From ' + esc((S.profile && S.profile.name) || 'you') + '. Shows at the top of their course home. During your free trial and with Class Premium, students can finish everything you assign with no limits.</p>' +
       '<p class="tm-side-n"><a href="#' + (B.id ? 'a/' + B.id : 'work') + '">Cancel</a></p></div></aside>';
     var html = sband({ crumbs: classCrumbs([[B.id ? 'Edit' : 'Assign work']]), issue: classIssue(), title: B.id ? 'Edit assignment' : 'Assign work', lede: 'Pick what, then set it up. Everything is on one panel.' }) +
       '<div class="xshell lap tm-body pp-wrap"><form class="pp-v3 pp-v4" id="lvtAssign" novalidate><section class="pp-card" aria-label="Assign work"><div class="pp-rail"><div class="pp-tiles" role="group" aria-label="What should they do?">' + tiles + '</div></div>' +
@@ -735,6 +762,7 @@
     if(g('lvtMin') != null) B.min = Math.max(1, Math.min(200, parseInt(g('lvtMin'), 10) || 10));
     if(g('lvtTime') != null) B.timeLimit = parseInt(g('lvtTime'), 10) || 0;
     if(g('lvtRel') != null) B.release = g('lvtRel');
+    if(g('lvtTries') != null) B.tries = parseInt(g('lvtTries'), 10) || 0;
     var sh = document.getElementById('lvtShuf'); if(sh) B.shuffle = sh.checked;
     var ti = g('lvtTitle'); if(ti != null && ti !== B.title){ B.title = ti; B.titleTouched = true; }
   }
@@ -753,7 +781,8 @@
     var due = B.due ? new Date(B.due) : null, f = (S.frqs || []).filter(function(x){ return x.id === B.frq; })[0];
     var data = { kind: B.kind, title: B.title.trim(),
       spec: { topics: drillKind(B.kind) ? B.topics : [], topicNames: (drillKind(B.kind) ? B.topics : []).map(function(t){ return D.topics[t] ? D.topics[t].title : t; }),
-              count: B.count, unit: B.kind === 'exam' ? B.unit || null : null, frq: B.kind === 'frq' ? B.frq : null, points: f ? f.points : null },
+              count: B.count, unit: B.kind === 'exam' ? B.unit || null : null, frq: B.kind === 'frq' ? B.frq : null, points: f ? f.points : null,
+              tries: B.kind === 'exam' ? B.tries : null, score: B.kind === 'exam' && B.tries !== 1 ? B.score : null },
       opens_at: B.opens ? new Date(B.opens).toISOString() : (B.id ? null : new Date().toISOString()),
       due_at: due ? due.toISOString() : null, late_until: due && B.late ? new Date(due.getTime() + B.late * DAY).toISOString() : null,
       required: B.required, students: B.who === 'some' ? B.students : null };
@@ -922,7 +951,7 @@
     var start = Math.max(1, Math.min(CP.max, has ? Math.max(1, n - Number(pr.seats)) : n || CP.min));
     var full = has && Number(pr.seats) >= CP.max;
     return '<div class="lp-card"><span class="lp-pill">Class Premium</span><h2 class="lp-h2">Everything, for <span>the whole class</span></h2>' +
-      '<p class="lp-p">Classes work on the free plan, with its normal limits. Class Premium unlocks every lesson, question and exam in ' + esc(C.name || 'this course') + ' for your students.</p>' +
+      '<p class="lp-p">Your free 30-day trial gives the whole class every Premium feature. Class Premium keeps it on, and keeps you assigning, through the school year: every lesson, question and exam in ' + esc(C.name || 'this course') + ' for your students.</p>' +
       (has ? '<p class="lv-tag is-done" style="margin-top:12px">On for ' + Number(pr.seats) + ' students until ' + CP.until + '</p><p class="d5-mut" style="margin:8px 0 0">' + Math.min(n, Number(pr.seats)) + ' of ' + Number(pr.seats) + ' seats in use. Seats go to students in the order they joined.</p>' : '') +
       (!has && params.get('premium') === 'success' ? '<p class="lv-tag is-req" style="margin-top:12px">Payment received</p><p class="d5-mut" style="margin:8px 0 0">Class Premium turns on within a minute. Reload this page to see it.</p>' : '') +
       (full ? '' :
@@ -1269,6 +1298,7 @@
     else if(g('data-req')){ e.preventDefault(); readForm(); B.required = g('data-req') === '1'; drawAssign(); }
     else if(g('data-who')){ e.preventDefault(); readForm(); B.who = g('data-who'); drawAssign(); }
     else if(g('data-qmode')){ e.preventDefault(); readForm(); B.qmode = g('data-qmode'); if(B.qmode === 'pick') B.openMs = 'pickq'; drawAssign(); }
+    else if(g('data-score')){ e.preventDefault(); readForm(); B.score = g('data-score'); drawAssign(); }
     else if(g('data-target')){ e.preventDefault(); readForm(); B.target = parseFloat(g('data-target')) || 0.8; drawAssign(); }
     else if(g('data-weak')){ e.preventDefault(); readForm(); B.topics = weakTopics(); drawAssign(); }
     else if(g('data-untopic')){ e.preventDefault(); readForm(); B.topics = B.topics.filter(function(x){ return x !== g('data-untopic'); }); drawAssign(); }
@@ -1330,6 +1360,7 @@
     else if(t.hasAttribute('data-student')){ readForm(); var s = t.getAttribute('data-student'); B.students = t.checked ? B.students.concat([s]) : B.students.filter(function(x){ return x !== s; }); drawAssign(); }
     else if(t.hasAttribute('data-myq')){ readForm(); var mq = t.getAttribute('data-myq'); B.questions = t.checked ? B.questions.concat([mq]) : B.questions.filter(function(x){ return x !== mq; }); drawAssign(); }
     else if(t.hasAttribute('data-pickq')){ readForm(); var pq = t.getAttribute('data-pickq'); B.pick = t.checked ? B.pick.concat([pq]) : B.pick.filter(function(x){ return x !== pq; }); drawAssign(); }
+    else if(t.id === 'lvtTries'){ readForm(); drawAssign(); }
     else if(t.hasAttribute('data-also')){ readForm(); var ac = t.getAttribute('data-also'); B.also = t.checked ? B.also.concat([ac]) : B.also.filter(function(x){ return x !== ac; }); drawAssign(); }
     else if(t.id === 'lvtUnit' || t.id === 'lvtFrq' || t.id === 'lvtCount' || t.id === 'lvtDue' || t.id === 'lvtTime' || t.id === 'lvtMin' || t.id === 'lvtLate'){ readForm(); drawAssign(); }
   });

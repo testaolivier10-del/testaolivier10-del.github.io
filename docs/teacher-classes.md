@@ -62,6 +62,34 @@ Owner steps for this change, in order:
    connect and their connection expires after 7 days.
 5. Supabase, Authentication, Rate Limits: raise emails per hour (the default is low for a class signing in at once).
 
+## Trial and paid classes, exam tries, class work on every device (owner 2026-12-01)
+
+Owner: free classes with free-plan limits break homework (a 20-question assignment stops at 15; a student's own
+practice blocks the assignment), so teachers get a free trial and then pay, as IXL and Fiveable do.
+- **Trial.** One per teacher (`teacher_trials`, migration `2026-12a-class-trial.sql`). Starts when one of their classes
+  reaches 5 students (`class_student_count`, the teacher not counted; started from `class_join`) and runs 30 days.
+  While it runs every student in that teacher's classes has Premium in the class's course (`class_premium_until`
+  now also returns the owner's trial end, so `my_premium()`, the site and the vault follow).
+- **After the trial.** `teach_save_assignment` refuses new work unless the class has Class Premium seats
+  (`class_can_assign`); edits to existing work still save. The class, its results and every student's free account
+  stay. Teacher pages show one line (`trialNote()` in `teach.js`): waiting (students so far), days left, or ended,
+  with Get Class Premium; the Assign page shows the Class Premium card instead of the builder once it has ended.
+  `teach_class_report` returns `class.trial` and `class.can_assign`. Pricing unchanged ($5 a student, $50 minimum,
+  $99 cap). The landing and the Class Premium card say it.
+- **Exam tries.** `spec.tries` (1 default, 2, 3, 5, 0 = no limit) and `spec.score` (`best` default, or `latest`),
+  set in the builder for exams in every course. `LevlClassModel.status` counts only the first tries after the
+  assignment opened and is done from the first finished one (a retake never makes it late). AP® runner:
+  `attRetake` moves a finished try to `att.past` and starts fresh ("Take it again" on the start card while tries are
+  left). Other courses: the exam history's first tries count; My class hides Try again once they are used.
+- **Every device.** `class-student.js` registers `levlprep_class_att_v1`, `_done_v1`, `_hold_v1` (namespace `class`)
+  and `<course>_picks_v1` for account sync, each with a record-by-record merge (fuller attempt, earliest done, first
+  held pick). `class_push` merges into the stored summary (`class_merge_summary`), so a device that never saw an
+  attempt cannot erase it.
+- **Sync downloads** (site health): `assets/account.js` first reads only `updated_at`; when it is the version this
+  browser last saw, nothing changed here and no key was registered since, the sync stops there. The 30-second timer
+  skips hidden tabs. Measured before: about 276 full downloads a day per signed-in user.
+- Tests: `class-trial-sql.test.mjs` (PGlite), `class-model.test.mjs` (tries), `account-sync.test.mjs` (quiet sync).
+
 ## Locked assignments, same questions, hand-picked questions (owner 2026-11-23)
 
 Owner: an assignment's settings are locked for students; it opens on the work itself, not on the Practice page's

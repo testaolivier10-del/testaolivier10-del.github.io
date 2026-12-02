@@ -79,13 +79,13 @@ const clone = x => (x === null || x === undefined ? x : JSON.parse(JSON.stringif
 const tick = () => new Promise(r => setTimeout(r, 5));
 
 function fakeServer(){
-  const server = { row: null, reads: 0, writes: 0, fail: 0, beforeWrite: null };
+  const server = { row: null, reads: 0, fullReads: 0, writes: 0, fail: 0, beforeWrite: null };
   server.client = () => ({
     from(table){
       assert.equal(table, 'user_progress');
       const q = { op: 'select', filters: [], payload: null };
       const b = {
-        select(){ return b; },
+        select(cols){ if(q.op === 'select') q.cols = cols; return b; },
         insert(p){ q.op = 'insert'; q.payload = clone(p); return b; },
         update(p){ q.op = 'update'; q.payload = clone(p); return b; },
         eq(col, v){ q.filters.push([col, v]); return b; },
@@ -98,6 +98,7 @@ function fakeServer(){
         if(server.fail > 0){ server.fail--; return { data: null, error: { message: 'network down', code: 'X' } }; }
         if(q.op === 'select'){
           server.reads++;
+          if(String(q.cols).indexOf('data') !== -1) server.fullReads++;
           return { data: server.row ? clone({ data: server.row.data, updated_at: server.row.updated_at }) : null, error: null };
         }
         if(server.beforeWrite) await server.beforeWrite();
@@ -347,4 +348,26 @@ test('a change the page makes while a sync is in flight is kept, then merged, no
   await laptop.sync();
   assert.deepEqual(Object.keys(JSON.parse(cloudNs(server).ochem[READ])).sort(), ['e1', 'e2', 'pka', 'sn2']);
   assert.deepEqual(Object.keys(readMap(laptop.ls)).sort(), ['e1', 'e2', 'pka', 'sn2']);
+});
+
+test('a sync with nothing new on either side downloads only the version, not the row', async () => {
+  const server = fakeServer();
+  const phone = device(server, 0), laptop = device(server, 7);
+  phone.ls.setItem(READ, J({ pka: '2026-01-10T10:00:00.000Z' }));
+  await phone.sync();
+  await laptop.sync();
+  const full = server.fullReads;
+  await phone.sync(); await phone.sync();
+  assert.equal(server.fullReads, full, 'quiet syncs: version check only');
+  // The laptop changes something: the phone's next sync sees a new version and pulls the row.
+  laptop.ls.setItem(READ, J({ ...readMap(laptop.ls), sn2: '2026-01-12T11:00:00.000Z' }));
+  await laptop.sync();
+  await phone.sync();
+  assert.deepEqual(Object.keys(readMap(phone.ls)).sort(), ['pka', 'sn2']);
+  // A change on this device runs the full sync too.
+  const before = server.fullReads;
+  phone.ls.setItem(READ, J({ ...readMap(phone.ls), e2: '2026-01-13T11:00:00.000Z' }));
+  await phone.sync();
+  assert.ok(server.fullReads > before);
+  assert.ok(Object.keys(JSON.parse(cloudNs(server).ochem[READ])).includes('e2'));
 });
