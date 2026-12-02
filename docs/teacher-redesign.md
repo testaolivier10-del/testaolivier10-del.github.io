@@ -27,9 +27,17 @@ banner hidden).
    steps: assign first practice, sample class, class page). Needs: a create-several-classes call and title/first/last
    name in the teacher profile (display name unchanged for students).
 
+3. **Your classes** (owner 2026-12-02): layout 1 "Needs you first" in
+   https://claude.ai/artifact/CPrTfGcui7dUFj5ntdHo5v. Band with date, class and student count, the trial line once,
+   "Assign to several classes" and "+ New class". A dark "What needs you today" box across all classes (class tag,
+   one bold line, its buttons; no grey line under each item, owner; hides when empty). Then one card per class: cover
+   strip, course pill, name, students, next due with a done/started/not started bar, Open, Assign, Copy join link.
+   Co-teach, department and archived classes as small links at the bottom. Needs: one call that gathers needs across
+   classes, and assigning one piece of work to several classes. Later, maybe: a "This week" due-date list.
+
 ## Next
 
-Your classes (the page teachers land on after the first time), then class home, assign work, and the rest.
+Class home, then assign work, and the rest.
 
 ## Mockup tooling
 
