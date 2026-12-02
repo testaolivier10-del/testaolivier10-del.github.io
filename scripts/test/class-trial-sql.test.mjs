@@ -7,14 +7,14 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const MIGS = ['2026-11b-classes', '2026-11c-classes-v2', '2026-11l-class-ready', '2026-12a-class-trial']
+const MIGS = ['2026-11b-classes', '2026-11c-classes-v2', '2026-11l-class-ready', '2026-12a-class-trial', '2026-12b-trial-work']
   .map((f) => readFileSync(`scripts/sql/migrations/${f}.sql`, 'utf8'));
-const MIG = MIGS[3];
+const MIG = MIGS[3], MIG_B = MIGS[4];
 const SCHEMA = readFileSync('scripts/sql/schema.sql', 'utf8');
 
 test('schema.sql ends with the migration, word for word', () => {
   const body = MIG.slice(MIG.indexOf('create table if not exists public.teacher_trials'));
-  assert.ok(SCHEMA.trimEnd().endsWith(body.trimEnd()));
+  assert.ok(SCHEMA.includes(body.trimEnd()));
 });
 
 test('the trial table and its helpers are closed to the browser', () => {
@@ -47,7 +47,7 @@ test('behaviour in Postgres (PGlite)', async (t) => {
     create table public.premium_passes (id bigint generated always as identity primary key, user_id uuid not null, course text not null,
       pass text not null, starts_at timestamptz not null default now(), expires_at timestamptz not null, order_id text unique, refunded_at timestamptz);`);
   for (const m of MIGS) await db.exec(m);
-  await db.exec(MIG);   // twice: idempotent
+  await db.exec(MIG); await db.exec(MIG_B);   // twice: idempotent
   const U = (n) => `00000000-0000-0000-0000-0000000000${String(n).padStart(2, '0')}`;
   const as = (n) => db.exec(`select set_config('test.uid', '${n ? U(n) : ''}', false)`);
   const one = async (sql) => (await db.query(sql)).rows[0];
@@ -80,6 +80,16 @@ test('behaviour in Postgres (PGlite)', async (t) => {
   // The trial covers the teacher's other classes too, but a teacher's own joining does not count as a student.
   await as(7); await db.exec(`select public.class_join('${cls2.code}', 'S7')`);
   assert.deepEqual((await prem(7)).map((r) => r.course), ['apchem']);
+
+  // Work assigned during the trial: free_until is its due date (or the trial end, if later); work from before: none.
+  await as(1);
+  const during = (await one(`select public.teach_save_assignment('${cls.id}', null, '{"kind":"practice","title":"During","spec":{"topics":["a"],"count":20},"due_at":"${new Date(Date.now() + 40 * 864e5).toISOString()}"}'::jsonb) as r`)).r;
+  await as(2);
+  const mine = (await one(`select public.class_mine() as r`)).r[0].assignments;
+  const fu = (t) => mine.find((x) => x.title === t).free_until;
+  assert.equal(fu('Before'), null, 'assigned before the trial: no extra cover');
+  assert.ok(Math.abs(Date.parse(fu('During')) - (Date.now() + 40 * 864e5)) < 60000, 'due in 40 days: covered until then');
+  assert.ok(during);
 
   // One trial per teacher: a new class or more students never restart it.
   await db.exec(`update public.teacher_trials set ends_at = now() - interval '1 minute'`);

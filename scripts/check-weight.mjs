@@ -243,7 +243,9 @@ const SHELL_BUDGETS = [
      only by profile.html, but every file in /assets counts here) and the Profile entry in both menus. Measured 353.5 KB. */
   /* 353.8 -> 354.3 (Profile v2, owner 2026-11-23, docs/progress-profile.md): assets/profile-badges.js, the badge sets and
      their drawn art (loaded only by profile.html, but every file in /assets counts here). */
-  ['site', 354.3],
+  /* 354.3 -> 354.6 (owner 2026-12-02, docs/teacher-classes.md "Round two"): premium.js has() honours class work assigned
+     during a teacher's trial until its due date, and openCheckoutUrl puts the Class Premium checkout on the page. */
+  ['site', 354.6],
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on

@@ -101,6 +101,11 @@
     var paid = c.premium && Number(c.premium.seats) > 0, t = c.trial, left = t.ends_at ? Math.max(0, Math.ceil((Date.parse(t.ends_at) - Date.now()) / DAY)) : 0;
     return { paid: paid, state: t.state, left: left, ends: t.ends_at, students: t.students || 0, needed: t.needed || 5, can: c.can_assign !== false };
   }
+  /* Builder line under Due: work assigned in the trial stays unlimited until it is due, even after the trial. */
+  function dueNote(){
+    var t = trialInfo(); if(!t || t.paid || t.state !== 'active' || !B || !B.due || !t.ends) return '';
+    return Date.parse(B.due) > Date.parse(t.ends) ? 'Due after your trial ends. Students can still finish this with no limits.' : '';
+  }
   function trialNote(){
     var t = trialInfo(); if(!t || t.paid || DEMO) return '';
     var buy = '<a class="btn-chan" href="#settings/school">Get Class Premium</a>';
@@ -726,7 +731,7 @@
     if(B.late && !lateOpts.some(function(o){ return o[0] === B.late; })) lateOpts.push([B.late, 'Up to ' + plural(B.late, 'day') + ' late']);
     var when = '<div class="pp-grp tm-2"><h3 class="pp-gh">When</h3>' +
       cellH('Opens', '<input class="pp-sel" type="datetime-local" id="lvtOpens" value="' + esc(B.opens) + '">', 'Blank opens it now.') +
-      cellH('Due', '<input class="pp-sel" type="datetime-local" id="lvtDue" value="' + esc(B.due) + '">') +
+      cellH('Due', '<input class="pp-sel" type="datetime-local" id="lvtDue" value="' + esc(B.due) + '">', dueNote()) +
       cellH('Counts', chipsH('req', [['1', 'Required', B.required], ['0', 'Optional', !B.required]]), B.required ? 'Counts in the gradebook. Late and missing work is flagged.' : 'Never late and never in the average; you still see who did it.') +
       cellH('Late work', selH('lvtLate', lateOpts, B.late)) + '</div>';
     var who = '<div class="pp-grp"><h3 class="pp-gh">Who</h3>' +
@@ -958,8 +963,32 @@
       '<div class="lv-grid2" style="margin-top:16px;align-items:end"><label class="lv-field" style="max-width:220px;margin:0"><span>' + (has ? 'Add students' : 'Students') + '</span><input class="lv-in" type="number" id="lvtCpN" min="1" max="' + CP.max + '" value="' + start + '" inputmode="numeric"></label>' +
       '<p class="lp-p" id="lvtCpLine" style="margin:0 0 10px">' + cpLine(start) + '</p></div>' +
       '<p class="lv-btns" style="margin-top:14px"><button class="lp-btn gold sm" type="button" data-buyclass="1">' + (has ? 'Add seats' : 'Get Class Premium') + '</button><span class="lv-msg" id="lvtCpBuyMsg" role="status" style="margin:0"></span></p>' +
-      '<p class="d5-mut" style="margin-top:12px">$' + CP.seat + ' a student, never more than $' + CP.cap + ' a class. One payment, nothing renews. Full refund within 7 days by email.</p>') +
+      '<p class="d5-mut" style="margin-top:12px">$' + CP.seat + ' a student, never more than $' + CP.cap + ' a class. One payment, nothing renews. Full refund within 7 days, right here.</p>') +
+      refundRow(pr) +
       '</div>';
+  }
+  /* Self-serve refund (owner 2026-12-02): the owner of the class, within 7 days of the newest paid order. The rules live
+     in worker/src/class-premium.js classPremiumRefund; this only shows the button while the report says it can work. */
+  function refundRow(pr){
+    var until = pr && pr.refundable_until ? Date.parse(pr.refundable_until) : 0;
+    if(!isOwner() || !(until > Date.now())) return '';
+    return '<p class="lv-btns" style="margin-top:12px"><button class="lp-btn sm ghost" type="button" data-refundclass="1">Refund this purchase</button>' +
+      '<span class="lv-msg" id="lvtCpRefMsg" role="status" style="margin:0"></span></p>' +
+      '<p class="d5-mut" style="margin:6px 0 0">Possible until ' + esc(day(until)) + '. Class Premium turns off at once; work already assigned stays.</p>';
+  }
+  function refundClass(btn){
+    var msg = document.getElementById('lvtCpRefMsg');
+    function say(t, bad){ if(msg){ msg.textContent = t || ''; msg.classList.toggle('is-bad', !!bad); } }
+    if(!btn.getAttribute('data-sure')){ btn.setAttribute('data-sure', '1'); btn.textContent = 'Yes, refund it'; say('Click again to confirm. The full amount goes back to your card.'); return; }
+    if(DEMO){ say('This is the sample class, so nothing is refunded.'); return; }
+    btn.disabled = true; say('Refunding…');
+    A().accessToken().then(function(tok){
+      if(!tok) throw { error: 'Sign in again.' };
+      return fetch(API + '/class/premium/refund', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: JSON.stringify({ classId: CLASS_ID }) });
+    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(b){ if(!r.ok) throw b; }); })
+      .then(function(){ return call('teach_class_report', { p_class: CLASS_ID }); })
+      .then(function(rep){ if(rep) S.rep = rep; route(); })
+      .catch(function(e){ btn.disabled = false; say((e && e.error) || 'The refund did not go through. Email hello@levlprep.com.', true); });
   }
   var API = 'https://api.levlprep.com'; // site-config:API_URL
   function buyClass(){
@@ -972,8 +1001,34 @@
     A().accessToken().then(function(t){
       if(!t) throw { error: 'Sign in again.' };
       return fetch(API + '/class/premium/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t }, body: JSON.stringify({ classId: CLASS_ID, students: n }) });
-    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(b){ if(!r.ok || !b.url) throw b; location.href = b.url; }); })
+    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(b){ if(!r.ok || !b.url) throw b; return b.url; }); })
+      .then(function(url){
+        // On the page, in Polar's checkout frame (premium.js), like every other checkout on the site.
+        return premiumLib().then(function(P){
+          say('');
+          return P.openCheckoutUrl(url, function(){ say('Payment received. Turning Class Premium on…'); waitForSeats(); });
+        }, function(){ location.href = url; });
+      })
       .catch(function(e){ say((e && e.error) || 'Checkout did not open. Nothing was charged. Try again.', true); });
+  }
+  /* premium.js is not on the teacher pages until someone buys. */
+  function premiumLib(){
+    if(window.LevlPremium && window.LevlPremium.openCheckoutUrl) return Promise.resolve(window.LevlPremium);
+    return new Promise(function(res, rej){
+      var s = document.createElement('script'); s.src = '../assets/premium.js'; s.async = true;
+      s.onload = function(){ window.LevlPremium && window.LevlPremium.openCheckoutUrl ? res(window.LevlPremium) : rej(); };
+      s.onerror = rej; document.head.appendChild(s);
+    });
+  }
+  /* After paying, the order reaches the database through Polar's webhook: check every few seconds, then redraw. */
+  function waitForSeats(){
+    var before = Number(S.rep && S.rep.class.premium && S.rep.class.premium.seats) || 0, tries = 0;
+    (function poll(){
+      call('teach_class_report', { p_class: CLASS_ID }).then(function(rep){
+        if(rep && rep.class && Number(rep.class.premium && rep.class.premium.seats) > before){ S.rep = rep; route(); return; }
+        if(++tries < 20) setTimeout(poll, 3000);
+      }, function(){ if(++tries < 20) setTimeout(poll, 3000); });
+    })();
   }
 
   function coteachHtml(){
@@ -1328,6 +1383,7 @@
     else if(g('data-qaddopt')){ QE = readQForm(); if(QE.options.length < 6) QE.options.push(''); viewBank(); }
     else if(g('data-print')){ window.print(); }
     else if(g('data-buyclass')){ buyClass(); }
+    else if(g('data-refundclass')){ refundClass(t.closest('[data-refundclass]')); }
     else if(g('data-deptleave')){ if(confirm('Leave the department? Your classes stop being shared with it.')) call('teach_dept_leave').then(viewDept); }
   });
   function copyClass(){

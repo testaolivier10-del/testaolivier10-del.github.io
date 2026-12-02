@@ -90,6 +90,25 @@ practice blocks the assignment), so teachers get a free trial and then pay, as I
   skips hidden tabs. Measured before: about 276 full downloads a day per signed-in user.
 - Tests: `class-trial-sql.test.mjs` (PGlite), `class-model.test.mjs` (tries), `account-sync.test.mjs` (quiet sync).
 
+### Round two (owner 2026-12-02)
+
+- **Trial work stays open.** Work assigned during the trial stays unlimited for students until its due date (or late
+  date), even after the trial ends (`class_free_until`, migration `2026-12b-trial-work.sql`; `class_mine` adds
+  `free_until` per assignment). `premium.js` `has()` honours it for a class link (`?la=` AP®, `?cw=` other courses,
+  added by `class-student.js` `href()`), signed in only. The teacher sees "Due after your trial ends. Students can
+  still finish this with no limits." under the Due cell.
+- **Checkout on the page.** Class Premium opens Polar's embedded checkout over the teacher page
+  (`LevlPremium.openCheckoutUrl`, loaded on demand), then polls `teach_class_report` until the seats appear.
+- **Self-serve refund.** `POST /class/premium/refund` (`classPremiumRefund`): the class owner, the newest paid order,
+  within 7 days, no email. `class_premium_state` returns `refundable_until` (migration `2026-12c-class-refund.sql`),
+  which shows a two-click "Refund this purchase" button on the Class Premium card.
+- **Ending email.** `runClassEnding` (every cron tick): 35 days before a paid class order ends (late May for June
+  30), one email to the teacher who paid, unless a later order is queued or the class is archived; recorded in
+  `class_premium.ending_reminded_at`.
+- Open from this round (task list in the readiness doc): IT note and blocked-Google message on the join page,
+  standard teacher tools in all 15 courses, every question type for teacher questions, Classroom/Canvas/Schoology
+  tests, full live retest.
+
 ## Locked assignments, same questions, hand-picked questions (owner 2026-11-23)
 
 Owner: an assignment's settings are locked for students; it opens on the work itself, not on the Practice page's
