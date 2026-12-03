@@ -192,9 +192,23 @@ banner hidden).
    page, one big. C: what to print for the class with copy counts (A to every other student, B to the rest, large
    print for 2, keys, answer sheets), Print all. Needs: a Large print student setting.
 
+## In review
+
+16. **Class settings** (round 1, 2026-12-02): https://claude.ai/artifact/KHvnoZn12DvxW2AjPFykrf (`mk28.py`). Live
+   today: side menu with Unit order (arrows, Set as now, Save order), Join code (copy link, show on screen, new code,
+   Google tip), Class details (name, archive, delete, hide scores, copy class with date shift), Co-teachers and
+   department (share toggle, department view), Google Classroom and LMS (owner only), Class Premium and paperwork.
+   Research: Google Classroom settings are class details, general (invite codes: show, copy, reset, turn off; stream)
+   and grading (categories, scale, visibility), and admins can set default grading for new classes; switches should
+   save immediately and not sit with a Save button (NN/g, Primer, PatternFly). All three add: Students can join on/off,
+   a Grades and what students see section (missing = 0, optional doesn't count, late work, students see scores, exam
+   goal), new assignment defaults per kind, switches that save at once, archive and delete apart in red. A: side menu
+   with each section's current value. B: one page with a jump list. C: overview cards with current values, Change
+   opens the section. Late work credit is new and optional (no owner decision yet).
+
 ## Next
 
-Settings, then separate pages.
+Settings (in review), then separate pages.
 
 ## Process (owner 2026-12-02)
 
