@@ -215,15 +215,18 @@ banner hidden).
    instead of a table. A: what needs doing first. B: a short letter (needs doing, going well, to work on). C: numbers
    and a week-by-week chart against the class average.
 
-## In review
+18. **Department view** (owner 2026-12-02, approved: option B of round 3; /teach/?dept=1, round 3:
+   https://claude.ai/artifact/HQ993eV3qygvaV1P6x2kQo, page `d3-b` in `mk32.py`; rounds 1-2 `mk30.py`, `mk31.py`;
+   a round 4 with openable units was not wanted). One course at a time (course tabs); unit grid per class with an All
+   classes row (class unit score = mean of the topics it has started, "4 of 10" when partial, the unit teaching now
+   outlined, All classes needs two or more classes); the 3 lowest topics across the course, all classes together, with
+   each class's number; Students and work (students by mastery under 50 / 50-69 / 70+, active this week, required work
+   on time); short definitions; teachers, Copy the code, Leave; numbers only. Real topic numbers and names from
+   `assets/path/<course>.json`. Screens looked at: Khan admin (course > class rows), IXL group-by (students per level),
+   Wayground common assessment (average rows above classes). Open: names beside coloured class numbers invite some
+   comparison of teachers; kept the names.
 
-18. **Department view** (/teach/?dept=1, round 4, 2026-12-02): https://claude.ai/artifact/U1fjxk8ahuhFeCU2pYMhu9
-   (`mk32.py`, pages d3-b2 closed and d3-b3 with Unit 1 open; rounds 1-3: `mk30.py`, `mk31.py`, round 3 artifact
-   https://claude.ai/artifact/HQ993eV3qygvaV1P6x2kQo). Owner: B's grid is cleanest; keep its lowest topics and add A's
-   open-a-unit. Round 4: one course at a time (tabs); unit grid (class unit score = mean of its started topics, "4 of 10"
-   when partial, teaching-now outlined, All classes needs 2+ classes); click a unit heading to open its 4 lowest topics
-   by class under the grid (Show all); then the 3 lowest topics across the course; Students and work (4 columns).
-   Real topic numbers and names from `assets/path/<course>.json`. Screens looked at: Khan admin, IXL group-by, Wayground.
+## In review
 
 ## Next
 
