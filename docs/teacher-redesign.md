@@ -164,9 +164,21 @@ banner hidden).
    Build notes: students answer on any device; the second vote opens the same question again and only stores both
    votes; the recap compares with the class's last live; no leaderboard (owner, for now).
 
+## In review
+
+14. **Your questions** (question bank, round 1, 2026-12-02): https://claude.ai/artifact/68zQMwkfzwhnBrMnEraNDg
+   (`mk25.py`). Live today: list of questions (topic, stem, choices with the right one), Edit, Delete; form on the right
+   (topic, question, 2 to 6 choices with a radio for the right one, add a choice, why it's right, Add/Save, Cancel);
+   lede with count, uses and privacy. Research: Wayground imports by pasting, spreadsheet, Google Form or document;
+   Kahoot's creator has a question list on the left with duplicate and delete and a spreadsheet import; item-writing
+   rules (Haladyna and Downing): choices of similar length, avoid "all of the above", avoid NOT. All three add: how
+   each question did in the teacher's classes, grouping by topic with filters and search, Duplicate, writing tips only
+   when triggered, What students see (A), Paste many with * before the right answer. A: list and editor side by side.
+   B: edit in place. C: table and editor drawer.
+
 ## Next
 
-Question bank, then print, settings, separate pages.
+Your questions (in review), then print, settings, separate pages.
 
 ## Process (owner 2026-12-02)
 
