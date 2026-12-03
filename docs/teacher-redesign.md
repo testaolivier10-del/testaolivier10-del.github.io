@@ -226,9 +226,7 @@ banner hidden).
    Wayground common assessment (average rows above classes). Open: names beside coloured class numbers invite some
    comparison of teachers; kept the names.
 
-## In review
-
-19. **Canvas and Schoology setup** (teach/lms.html, round 1, 2026-12-02): https://claude.ai/artifact/9vuHfY5eDCK5xhvsQ9qBac
+19. **Canvas and Schoology setup** (owner 2026-12-02, approved: option A, one checklist; teach/lms.html, round 1, 2026-12-02): https://claude.ai/artifact/9vuHfY5eDCK5xhvsQ9qBac
    (`mk33.py`). Reader: the school's LMS admin, often sent the page by a teacher. Questions: is this for me and what do
    teachers get; what to paste where; how to give LevlPrep the IDs and know it worked; what is shared. Research: vendor
    admin guides (Canva, Perusall, Sail, MATLAB Grader, ScreenPal, Packback, Amplify, OER Commons) all follow Admin >
@@ -240,9 +238,11 @@ banner hidden).
    (worker `POST /lti/platforms/mine` already returns pending or active; the page would need to call it). Found: the
    live save message says teachers can add LevlPrep now even while the registration waits for a check.
 
+## In review
+
 ## Next
 
-Separate pages: Canvas and Schoology setup, open from your LMS, privacy agreement, quote.
+Separate pages: open from your LMS, privacy agreement, quote.
 
 ## Process (owner 2026-12-02)
 
