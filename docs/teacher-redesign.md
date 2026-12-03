@@ -158,7 +158,11 @@ banner hidden).
    names light up as students answer (never their pick), a Names switch. Round 2
    https://claude.ai/artifact/4KBRL5NvLNV2ULbiGQ1J78: owner wants it more fun but decided no leaderboard for now (stress);
    students answer on any device (top bar: "Join on any phone or laptop"); review page laid out as numbered steps (set
-   it up, question open with A/B/C side by side, reveal, second vote, results) saying who sees each screen.
+   it up, question open with A/B/C side by side, reveal, second vote, results) saying who sees each screen. Owner picked A and approved the rest; results were boring, so round 3
+   https://claude.ai/artifact/U1DUjQQtdRBNdbkAsPETtp (`mk24.py`): new class recap on the projector after the last
+   question (no names: class score ring, vs last live, biggest second-vote jump, everyone answered, question tiles,
+   Finish); teacher results with the same summary, question tiles coloured by score with "up from n%", and Needs
+   more practice (under 70%) with "Assign practice on these 3 to Period 3".
 
 ## Next
 
