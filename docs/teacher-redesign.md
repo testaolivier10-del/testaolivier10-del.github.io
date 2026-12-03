@@ -180,9 +180,7 @@ banner hidden).
    spreadsheet from our template, problems named by row). Needs: image storage, new item types in the student player,
    free response in Answers to score.
 
-## In review
-
-15. **Print** (round 1, 2026-12-02): https://claude.ai/artifact/SDKfMH4p84iyQJViSRbfoN (`mk27.py`). Live today:
+15. **Print** (owner 2026-12-02, approved: option A, settings left and the page right; round 1: https://claude.ai/artifact/SDKfMH4p84iyQJViSRbfoN (`mk27.py`). Live today:
    questions (n), version A or B (question order), answer key on its own page (letter and why), own questions first,
    choices dealt per version, text and table stimuli only (no graphs), single choice only, Name and Date, Print, Back.
    Research: Canvas prints a blank quiz or a key, in medium, large or extra-large text; Brightspace and ExamView print
@@ -196,7 +194,7 @@ banner hidden).
 
 ## Next
 
-Print (in review), then settings, separate pages.
+Settings, then separate pages.
 
 ## Process (owner 2026-12-02)
 
