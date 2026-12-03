@@ -90,9 +90,21 @@ banner hidden).
    overall. No grey lines under names, bars or numbers. Click a name for the student page. Phones: Student, Required
    work, Overall.
 
+9. **One student** (owner 2026-12-02): option 1 "Tabs" in https://claude.ai/artifact/CGwH2sPbAEeLAy1ojumKCW. Band:
+   crumbs, name, "67% overall · 2 of 5 required done · 1 missing" (missing in red), Assign to <name>, Family report,
+   ...; previous and next student in the roster's needs-help order ("2 of 18"). A white "What needs you" box (red:
+   missing work with Reopen for her and Excuse; yellow: weakest topic with Assign practice, a flagged question with
+   Look at it). Then tabs Overview, Work, Settings. Overview: "Overall, week by week" line against the class average
+   (dashed), "By unit" bars coloured by score with a tick for the class average and "Units 5 to 8 not started yet",
+   weakest topics with "n of m wrong" in red and Assign practice. Work: table of assignment (kind under, Optional tag),
+   due, status (Missing red, Not started, "13 of 20 answered", Done), score, ... (See her answers, Give her more time,
+   Reopen, Excuse; for this student only). Settings: extra days, extra time, family report link length and Turn off her
+   links, Remove from class. Gone: the five number cards, the bottom boxes' long text. Needs: per-student more time,
+   reopen and excuse; a weekly overall history.
+
 ## Next
 
-One student, then gradebook, skills, live, question bank, print, settings, separate pages.
+Gradebook, then skills, live, question bank, print, settings, separate pages.
 
 ## Process (owner 2026-12-02)
 
