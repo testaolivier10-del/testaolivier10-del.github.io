@@ -192,9 +192,7 @@ banner hidden).
    page, one big. C: what to print for the class with copy counts (A to every other student, B to the rest, large
    print for 2, keys, answer sheets), Print all. Needs: a Large print student setting.
 
-## In review
-
-16. **Class settings** (round 1, 2026-12-02): https://claude.ai/artifact/KHvnoZn12DvxW2AjPFykrf (`mk28.py`). Live
+16. **Class settings** (owner 2026-12-02, approved: option A, side menu with current values, late work kept as shown; round 1: https://claude.ai/artifact/KHvnoZn12DvxW2AjPFykrf (`mk28.py`). Live
    today: side menu with Unit order (arrows, Set as now, Save order), Join code (copy link, show on screen, new code,
    Google tip), Class details (name, archive, delete, hide scores, copy class with date shift), Co-teachers and
    department (share toggle, department view), Google Classroom and LMS (owner only), Class Premium and paperwork.
@@ -208,7 +206,7 @@ banner hidden).
 
 ## Next
 
-Settings (in review), then separate pages.
+Separate pages.
 
 ## Process (owner 2026-12-02)
 
