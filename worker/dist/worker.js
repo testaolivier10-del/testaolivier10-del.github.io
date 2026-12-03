@@ -4912,6 +4912,10 @@ async function ltiLaunch(request, env, now = Date.now()) {
   await sb(env, `lti_nonces?expires_at=lt.${encodeURIComponent(new Date(now).toISOString())}`, { method: 'DELETE' });
 
   const type = c[`${LTI_CLAIM}message_type`];
+  // The page names the LMS ("press Save in Canvas"); from the platform claim, else the issuer.
+  const fam = `${(c[`${LTI_CLAIM}tool_platform`] || {}).product_family_code || ''} ${platform.issuer}`;
+  const lms = /canvas/i.test(fam) ? 'Canvas' : /schoology/i.test(fam) ? 'Schoology' : '';
+  const tail = lms ? `&lms=${lms}` : '';
   const ctx = c[`${LTI_CLAIM}context`] || {};
   const base = { p: platform.id, sub: String(c.sub), dep: c[`${LTI_CLAIM}deployment_id`], ctx: clsLine(ctx.id, 200), ctxTitle: clsLine(ctx.title, 100), instr: ltiInstructor(c) };
   if (type === 'LtiDeepLinkingRequest') {
@@ -4920,7 +4924,7 @@ async function ltiLaunch(request, env, now = Date.now()) {
     const ret = ltiHttps(dl.deep_link_return_url);
     if (!ret) return ltiError('Launch failed', 'The LMS did not say where to send the assignment back.');
     const ticket = await clsSign(env, 'lti-dl', { ...base, ret, data: dl.data == null ? null : String(dl.data).slice(0, 2000) }, 1800, now);
-    return clsRedirect(`${siteUrl(env)}/teach/lti.html#dl=${ticket}`, 303);
+    return clsRedirect(`${siteUrl(env)}/teach/lti.html#dl=${ticket}${tail}`, 303);
   }
   if (type === 'LtiResourceLinkRequest') {
     const custom = c[`${LTI_CLAIM}custom`] || {};
@@ -4929,7 +4933,7 @@ async function ltiLaunch(request, env, now = Date.now()) {
       ...base, la: clsUuid(custom.la) ? custom.la : null, cls: clsUuid(custom.class) ? custom.class : null,
       li: ltiHttps(ags.lineitem), name: clsLine(c.given_name || c.name, 60),
     }, 1800, now);
-    return clsRedirect(`${siteUrl(env)}/teach/lti.html#go=${ticket}`, 303);
+    return clsRedirect(`${siteUrl(env)}/teach/lti.html#go=${ticket}${tail}`, 303);
   }
   return ltiError('Not supported', 'LevlPrep does not handle this kind of LMS launch.');
 }
