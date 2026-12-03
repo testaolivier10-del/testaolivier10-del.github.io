@@ -238,9 +238,7 @@ banner hidden).
    (worker `POST /lti/platforms/mine` already returns pending or active; the page would need to call it). Found: the
    live save message says teachers can add LevlPrep now even while the registration waits for a check.
 
-## In review
-
-20. **Open from your LMS** (teach/lti.html, round 1, 2026-12-02): https://claude.ai/artifact/6RP6dCDfK83oBNUGCDGfz6
+20. **Open from your LMS** (owner 2026-12-03, approved: option A, one list; teach/lti.html, round 1, 2026-12-02): https://claude.ai/artifact/6RP6dCDfK83oBNUGCDGfz6
    (`mk34.py`). Readers: a teacher inside Canvas picking LevlPrep work (signed in as me; which class and assignment;
    what students get, graded or not; what next), and a student opening it (right place; one thing to do). Research:
    Canvas assignment_selection deep linking (one resource per pick, students launch the returned URL); Edpuzzle shows
@@ -253,9 +251,11 @@ banner hidden).
    no class, no assignments, join first, sending, errors (server's reason shown), outside an LMS.
 
 
+## In review
+
 ## Next
 
-Separate pages: open from your LMS, privacy agreement, quote.
+Separate pages: privacy agreement, quote.
 
 ## Process (owner 2026-12-02)
 
