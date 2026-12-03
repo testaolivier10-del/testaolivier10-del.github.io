@@ -147,7 +147,10 @@ banner hidden).
    https://claude.ai/artifact/58TWN3sLD48CU2sZspDgZa (`mk21.py`), owner: Wrong ideas tab removed (same information as
    Questions missed); tabs Questions missed, Students, Reteach with. Every Assign button names what it assigns (owner
    rule for every page: "Assign cholesterol practice to these 10", "Assign 2.4 practice to these 5"). Most picked
-   wrong answer shows the bank's why-it's-wrong line in red. Student groups named by score (Under 50%...).
+   wrong answer shows the bank's why-it's-wrong line in red. Student groups named by score (Under 50%...). Round 10
+   https://claude.ai/artifact/9hn39hwdHJWAcg48xDTW3D (`mk22.py`), layout polish: students in two columns per group (lowest
+   first reading down, one column on phones), reteach as three cards, "How the class answered" left of the panel's
+   buttons, the other-classes key on the By idea line, bar labels not italic.
 
 ## Next
 
