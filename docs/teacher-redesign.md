@@ -124,9 +124,21 @@ banner hidden).
    other classes by n points", Assign practice (uses the builder's skill filter). Needs: a goal setting, a weekly
    history, the all-students comparison, per-student likely score.
 
+## In review
+
+12. **One topic** (round 5, 2026-12-02, not approved): https://claude.ai/artifact/KHWhnTBdjB6UCxLbuQZ5qW
+   (`mk17.py`; round 4 was `mk16.py`, https://claude.ai/artifact/9kv5i8S22mYj2c9WT9jzLE). Started fresh from research
+   (IXL Trouble Spots, Eedi, AP Classroom, Khan, Wayground, Pear, Fiveable; dashboard reviews: show what to do, summary
+   first then details; Wiliam: the page serves one decision, reteach or move on). All three: question headings, a
+   verdict first, "Which part of 2.3?" bars with a tick for other classes, students shown once, every missed question
+   kept as live (x of y wrong, most picked, flagged, answer split, who got it wrong). A: one page with a Wrong ideas |
+   Every missed question switch. B: answer on top, problem left, who and reteach right. C: answer box then tabs
+   (Wrong ideas, Students with the wrong idea each holds, Questions, Reteach with). Owner rejected earlier: a
+   "plan for tomorrow", concept tiles.
+
 ## Next
 
-One topic, then live, question bank, print, settings, separate pages.
+One topic (approval), then live, question bank, print, settings, separate pages.
 
 ## Process (owner 2026-12-02)
 
@@ -136,4 +148,4 @@ better, not a copy; report findings very simply; then build 3 mockups right away
 ## Mockup tooling
 
 `scripts/teacher-redesign/shoot.mjs` serves the repo and screenshots pages with Playwright (per-shot text patches,
-2x crops). `mk.py` and `mk2.py` write the mockup pages into `teach/_mock/` (not committed) on the real CSS.
+2x crops). `mk.py` to `mk17.py` write the mockup pages (they read each other from `/home/claude/shots/`; copy the folder there and run them in order) into `teach/_mock/` (not committed) on the real CSS.
