@@ -136,7 +136,7 @@ def work(C):
 
 DEFS = ('<section class="light"><p class="defs3"><b>Mastery:</b> how much of a topic students have shown they know, from recent right answers, harder questions counting more. '
         'A class&rsquo;s unit score averages the topics it has started (&ldquo;4 of 10&rdquo; means 4 of the unit&rsquo;s 10 topics so far). <b>All classes</b> appears once two or more classes have started. '
-        '<b>Active this week:</b> studied in the last 7 days. <b>Required work on time:</b> of the required work due so far, the share handed in by its due date.</p></section>')
+        'Lowest topics count only topics two or more classes have started. <b>Active this week:</b> studied in the last 7 days. <b>Required work on time:</b> of the required work due so far, the share handed in by its due date.</p></section>')
 PEOPLE = ('<section class="light"><h2 class="h3x">Teachers</h2><p class="sub3" style="color:var(--ink);font-size:15px">Ms. Rivera, Mr. Okafor, Dr. Patel</p>'
           '<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="btn2">Copy the code</span><span class="btn2">Leave the department</span></div>'
           '<p class="sub3" style="margin:12px 0 0">Numbers only: no student names or answers leave a class.</p></section>')
@@ -228,3 +228,53 @@ for C in (BIO,):
     print('All', [uval(C, u) for u in range(3)])
     for u in range(3):
         print(' U', u + 1, sorted([(tval(C, n)[0], n) for n, t, d in C['topics'][u] if tval(C, n)[0] is not None])[:4])
+
+
+# ---------- A2: A with the course's lowest topics on top (owner 2026-12-02)
+def lowA(C):
+    started = max(len(c[8]) for c in C['classes'])
+    allt = sorted([(tval(C, n)[0], n, t, u) for u in range(started) for n, t, d in C['topics'][u] if tval(C, n)[0] is not None])[:3]
+    lw = ''
+    for v, n, t, u in allt:
+        per = ' &middot; '.join(f'{c[0]} {C["m"][(c[0], n)]}%' for c in C['classes'] if (c[0], n) in C['m'])
+        lw += (f'<div class="lw9"><div><b>{n} {t}</b><small>Unit {u + 1}: {C["units"][u]}</small></div>'
+               f'<div class="bar3"><i style="width:{v}%;background:{COL(v)}"></i></div><span class="v" style="color:{TX(v)}">{v}%</span></div>')
+    return ('<section class="light"><h2 class="h3x">Lowest topics</h2><p class="sub3">All classes together. Click one to see it by class.</p>'
+            f'{lw}</section>')
+
+
+A2 = '<div class="up stack">' + TABS + lowA(BIO) + mA(BIO, open_u=None) + work(BIO) + DEFS + PEOPLE + '</div>'
+open(OUT + 'd3-a2.html', 'w').write(page('Department A', A2))
+
+
+# ---------- B2: B's grid + lowest topics, and a unit opens to its topics by class (owner 2026-12-02)
+def mB2(C, open_u=None):
+    started = max(len(c[8]) for c in C['classes'])
+    hd = '<tr><th class="l"></th>' + ''.join(
+        f'<th><a href="#" class="uh9{" on" if u == open_u else ""}">Unit {u + 1} {"&#9662;" if u == open_u else "&#9656;"}<br><span style="font-weight:700">{C["units"][u]}</span></a></th>' for u in range(started)) + '</tr>'
+    rows = '<tr class="ru9"><td class="l">All classes</td>' + ''.join(f'<td>{pill(uval(C, u))}</td>' for u in range(started)) + '</tr>'
+    for c in C['classes']:
+        rows += (f'<tr><td class="l">{c[0]}<small>{c[1]}</small></td>' + ''.join(f'<td>{pill(uval(C, u, c[0]), u == cur(c))}{cov(C, u, c)}</td>' for u in range(started)) + '</tr>')
+    panel = ''
+    if open_u is not None:
+        u = open_u
+        ts = sorted([(tval(C, n)[0], n, t) for n, t, d in C['topics'][u] if any((c[0], n) in C['m'] for c in C['classes'])], key=lambda x: (x[0] is None, x[0] or 0))
+        tr = ''.join(f'<tr class="rt9"><td class="l" style="padding-left:12px">{n} {t}</td><td>{pill(v)}</td>' + ''.join(f'<td>{pill(C["m"].get((c[0], n)))}</td>' for c in C['classes']) + '</tr>' for v, n, t in ts[:4])
+        tr += f'<tr class="rt9"><td class="l" style="padding-left:12px" colspan="{len(C["classes"]) + 2}"><a href="#" style="color:var(--ink);font-weight:800">Show all {len(ts)} topics</a></td></tr>'
+        panel = (f'<div class="byc"><p class="h3x" style="font-size:16px;margin:8px 0 2px">Unit {u + 1}: {C["units"][u]}</p><p class="sub3" style="margin:0 0 6px">Its 4 lowest topics, by class.</p>'
+                 '<table class="tg9"><thead><tr><th class="l"></th><th>All classes</th>' + ''.join(f'<th>{c[0]}<br><span style="font-weight:700">{c[1].replace(" (you)", "")}</span></th>' for c in C['classes'])
+                 + f'</tr></thead><tbody>{tr}</tbody></table></div>')
+    allt = sorted([(tval(C, n)[0], n, t, u) for u in range(started) for n, t, d in C['topics'][u] if tval(C, n)[0] is not None])[:3]
+    lw = ''
+    for v, n, t, u in allt:
+        per = ' &middot; '.join(f'{c[0]} {C["m"][(c[0], n)]}%' for c in C['classes'] if (c[0], n) in C['m'])
+        lw += (f'<div class="lw9"><div><b>{n} {t}</b><small>{per}</small></div>'
+               f'<div class="bar3"><i style="width:{v}%;background:{COL(v)}"></i></div><span class="v" style="color:{TX(v)}">{v}%</span></div>')
+    return (f'<section class="light"><h2 class="h3x">Mastery by unit</h2><p class="sub3">Click a unit to see its topics. Units {started + 1} to {len(C["units"])} not started yet.</p>'
+            f'<table class="tg9"><thead>{hd}</thead><tbody>{rows}</tbody></table>{panel}{KEY}'
+            f'<h2 class="h3x" style="margin-top:26px">Lowest topics</h2><p class="sub3">All classes together, from topics two or more classes have started.</p>{lw}</section>')
+
+
+X2 = '<style>.ns .uh9{color:var(--muted);text-decoration:none;display:inline-block;border-radius:8px;padding:4px 8px}.ns .uh9:hover,.ns .uh9.on{background:#0B1A33;color:#fff}.ns .uh9 b{color:inherit}</style>'
+for nm, ou in (('d3-b2', None), ('d3-b3', 0)):
+    open(OUT + nm + '.html', 'w').write(page('Department B', X2 + '<div class="up stack">' + TABS + mB2(BIO, ou) + work(BIO) + DEFS + PEOPLE + '</div>'))

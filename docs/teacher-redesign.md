@@ -217,15 +217,13 @@ banner hidden).
 
 ## In review
 
-18. **Department view** (/teach/?dept=1, round 3, 2026-12-02): https://claude.ai/artifact/HQ993eV3qygvaV1P6x2kQo
-   (`mk32.py`; rounds 1 and 2 were `mk30.py` and `mk31.py`). Owner on round 2: the topics list was confusing to read,
-   departments should also see mastery by unit; combine them, clean and not overwhelming. Round 3: one course at a time
-   (course tabs); real topic numbers and names from `assets/path/<course>.json` (round 2 had 3.4 Stoichiometry and 1.5
-   Hydrolysis wrong); a class's unit score is the mean of the topics it has started, with "4 of 10" when partial; All
-   classes needs two or more classes; Students and work cut to 4 columns. A: units as rows, open one for its 4 lowest
-   topics in the same columns. B: unit grid, then the 3 lowest topics with each class's number. C: a card per unit
-   with its lowest topic, open one for it by class. Screens looked at for round 2: Khan admin, IXL group-by, Wayground
-   common assessment.
+18. **Department view** (/teach/?dept=1, round 4, 2026-12-02): https://claude.ai/artifact/U1fjxk8ahuhFeCU2pYMhu9
+   (`mk32.py`, pages d3-b2 closed and d3-b3 with Unit 1 open; rounds 1-3: `mk30.py`, `mk31.py`, round 3 artifact
+   https://claude.ai/artifact/HQ993eV3qygvaV1P6x2kQo). Owner: B's grid is cleanest; keep its lowest topics and add A's
+   open-a-unit. Round 4: one course at a time (tabs); unit grid (class unit score = mean of its started topics, "4 of 10"
+   when partial, teaching-now outlined, All classes needs 2+ classes); click a unit heading to open its 4 lowest topics
+   by class under the grid (Show all); then the 3 lowest topics across the course; Students and work (4 columns).
+   Real topic numbers and names from `assets/path/<course>.json`. Screens looked at: Khan admin, IXL group-by, Wayground.
 
 ## Next
 
