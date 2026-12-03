@@ -164,9 +164,7 @@ banner hidden).
    Build notes: students answer on any device; the second vote opens the same question again and only stores both
    votes; the recap compares with the class's last live; no leaderboard (owner, for now).
 
-## In review
-
-14. **Your questions** (question bank, round 1, 2026-12-02): https://claude.ai/artifact/68zQMwkfzwhnBrMnEraNDg
+14. **Your questions** (owner 2026-12-02, approved: layout A, round 2; round 1: https://claude.ai/artifact/68zQMwkfzwhnBrMnEraNDg
    (`mk25.py`). Live today: list of questions (topic, stem, choices with the right one), Edit, Delete; form on the right
    (topic, question, 2 to 6 choices with a radio for the right one, add a choice, why it's right, Add/Save, Cancel);
    lede with count, uses and privacy. Research: Wayground imports by pasting, spreadsheet, Google Form or document;
@@ -184,7 +182,7 @@ banner hidden).
 
 ## Next
 
-Your questions (in review), then print, settings, separate pages.
+Print, then settings, separate pages.
 
 ## Process (owner 2026-12-02)
 
