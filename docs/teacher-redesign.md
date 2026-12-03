@@ -217,16 +217,15 @@ banner hidden).
 
 ## In review
 
-18. **Department view** (/teach/?dept=1, round 2, 2026-12-02): https://claude.ai/artifact/97qwhkextR4tGdiuCZ7rFa
-   (`mk31.py`; round 1 was `mk30.py`, redone under the stricter process). Screens looked at: Khan admin (course >
-   class rows, effort columns, no colour), IXL group-by (students per level, not one average), Wayground common
-   assessment (district/school/class average rows above each class). Reader questions: which topics to work on
-   together; are classes keeping pace; are students active and turning work in. Never rank a teacher. All three:
-   grouped by course, an "All classes" row, students by mastery (under 50 / 50-69 / 70+, course so far), active this
-   week, required work on time, where the class is, short definitions. A: table per course. B: topics two or more
-   classes have started, lowest first, with each class's number. C: mastery-by-unit grid with the current unit
-   outlined; a department cell needs two or more classes. Independent review fixed: single-class "department"
-   numbers, on-time hidden on phones, a teacher with no class, unclear "N students", phone grid cut off.
+18. **Department view** (/teach/?dept=1, round 3, 2026-12-02): https://claude.ai/artifact/HQ993eV3qygvaV1P6x2kQo
+   (`mk32.py`; rounds 1 and 2 were `mk30.py` and `mk31.py`). Owner on round 2: the topics list was confusing to read,
+   departments should also see mastery by unit; combine them, clean and not overwhelming. Round 3: one course at a time
+   (course tabs); real topic numbers and names from `assets/path/<course>.json` (round 2 had 3.4 Stoichiometry and 1.5
+   Hydrolysis wrong); a class's unit score is the mean of the topics it has started, with "4 of 10" when partial; All
+   classes needs two or more classes; Students and work cut to 4 columns. A: units as rows, open one for its 4 lowest
+   topics in the same columns. B: unit grid, then the 3 lowest topics with each class's number. C: a card per unit
+   with its lowest topic, open one for it by class. Screens looked at for round 2: Khan admin, IXL group-by, Wayground
+   common assessment.
 
 ## Next
 
