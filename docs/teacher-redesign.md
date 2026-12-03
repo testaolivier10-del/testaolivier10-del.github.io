@@ -102,9 +102,20 @@ banner hidden).
    links, Remove from class. Gone: the five number cards, the bottom boxes' long text. Needs: per-student more time,
    reopen and excuse; a weekly overall history.
 
+10. **Gradebook** (owner 2026-12-02): "New: Scores" and "New: Mastery" in https://claude.ai/artifact/SjWXgsc5Wf2Tx8Ht1VgB3A.
+   Band: "Send n new grades to Google Classroom" (only what is new) and Export CSV. Box: List, Gradebook, AP® skills
+   switch; Scores | Mastery switch, "Show open work" (off: only work already due), Sort (Lowest first default; first
+   or last name for copying grades). Scores: names and average stick while columns scroll; columns grouped by unit,
+   newest first, each unit with its average first; finished units fold to one column ("Show n" / "Fold"); each
+   assignment header has title (two lines), due date and send status (✓ Sent, "n new to send", Not sent); class
+   average row; cells are soft fills (green 80+, yellow 60 to 79, red under 60), Missing as a solid red cell counting
+   as 0, Excused grey, a blue dot for late; click a cell to Reopen, Excuse, Enter a score or open the student. Mastery:
+   students by unit (units done) and the current unit by topic (topics not started as one column), course mastery
+   from all practice, lowest first.
+
 ## Next
 
-Gradebook, then skills, live, question bank, print, settings, separate pages.
+AP® skills, then one topic, live, question bank, print, settings, separate pages.
 
 ## Process (owner 2026-12-02)
 
