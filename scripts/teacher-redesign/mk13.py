@@ -135,3 +135,50 @@ p3 = (f'<div class="up stack"><section class="light"><h2>Plan small groups</h2><
       f'<section class="light"><h2>Reteach it</h2>{res()}</section></div>')
 open(OUT + 'ot-3.html', 'w').write(page('One topic 3', p3))
 print('ok')
+
+# 4. Calmer (owner 2026-12-02: less overwhelming, same features): one box with tabs, one line per item, details on click
+X4 = '''
+.ot .rt{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 14px;font:700 14px var(--font-ui);color:var(--muted)}
+.ot .rt a{color:var(--accent);font-weight:800}
+.ot .row1{display:grid;grid-template-columns:14px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.ot .row1:first-of-type{border-top:0}
+.ot .row1 .ch{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg)}
+.ot .row1.open .ch{transform:rotate(45deg) translate(-2px,-2px)}
+.ot .row1 b{font:800 15.5px var(--font-ui);color:var(--ink)}
+.ot .row1 .cnt{font:800 13.5px var(--font-ui);color:var(--muted);white-space:nowrap}
+.ot .det{margin:0 0 14px 28px;padding:12px 14px;background:#FAFBFC;border:1px solid var(--line);border-radius:12px;font:700 14px/1.5 var(--font-ui);color:var(--ink)}
+.ot .det p{margin:0 0 8px}.ot .det p:last-child{margin:0}.ot .det .mt{color:var(--muted)}.ot .det .lk2{color:var(--accent);font-weight:800}
+.ot .gstrip{display:flex;gap:8px;flex-wrap:wrap}
+.ot .gstrip span{border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font:800 13.5px var(--font-ui);color:var(--ink);background:var(--white)}
+.ot .gstrip span i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+@media(max-width:600px){.ot .row1{grid-template-columns:14px minmax(0,1fr) auto}.ot .row1 .btn2{grid-column:2/4;justify-self:start}.ot .det{margin-left:0}}
+'''
+def band4():
+    return '''<section class="band short tm-sb"><div class="hwrap"><div>
+<nav class="r3-crumb" aria-label="Breadcrumb"><a href="#">Your classes</a> <span aria-hidden="true">&rsaquo;</span> <a href="#">Period 3</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">2.3 Plasma Membrane</span></nav>
+<p class="issue">AP&reg; Biology &middot; Unit 2 &middot; Period 3 <i></i></p><h1 class="deck">2.3 Plasma Membrane</h1>
+<p class="lede"><b>52% right</b> &middot; other classes 61%</p>
+<div class="bandbtns" style="margin-top:14px"><a class="btn-chan" href="#">Assign practice on 2.3</a></div></div></div></section>'''
+
+
+def page4(title, body):
+    return page(title, body).replace(band(), band4()).replace('</style>', X4 + '</style>', 1)
+
+
+def rows4():
+    out = ''
+    for i, (t, n, who, q, l, w) in enumerate(WRONG):
+        out += f'<div class="row1{" open" if i == 0 else ""}"><span class="ch"></span><b>{t}</b><span class="cnt">{n} students</span><span class="btn2">Assign to these {n}</span></div>'
+        if i == 0:
+            out += (f'<div class="det"><p><span class="mt">Why it&rsquo;s wrong:</span> {w}</p><p><span class="mt">From:</span> picked {l} on &ldquo;{q}&rdquo;</p>'
+                    f'<p><span class="mt">Who:</span> {who}</p><p><a class="lk2" href="#">Show this question on screen</a></p></div>')
+    return out
+
+
+GSTRIP = ('<div class="gstrip"><span><i style="background:#D9534F"></i>5 struggling</span><span><i style="background:#E0A526"></i>8 getting there</span><span><i style="background:#2E8B57"></i>5 got it</span></div>')
+TABS4 = lambda on: '<div class="tabs2" role="tablist" style="margin:0 0 14px">' + ''.join(f'<span class="{"on" if k == on else ""}">{k}</span>' for k in ['Wrong ideas', 'Questions', 'Students']) + '</div>'
+RT = '<div class="rt"><span>Reteach:</span><a href="#">Notes</a><a href="#">Interactive lesson</a><a href="#">Video</a></div>'
+open(OUT + 'ot-4.html', 'w').write(page4('One topic calmer', f'<div class="up"><section class="light">{TABS4("Wrong ideas")}{RT}{rows4()}</section></div>'))
+stu = ''.join(f'<div class="row1"><span class="ch"></span><b>{t} <span class="cnt" style="margin-left:6px">{s}</span></b><span class="cnt">{len(ns_)} students</span><span class="btn2">{b.replace(" to these " + str(len(ns_)), "")}</span></div>' for t, s, c, ns_, b in GROUPS)
+open(OUT + 'ot-4s.html', 'w').write(page4('One topic calmer students', f'<div class="up"><section class="light">{TABS4("Students")}{RT}{stu}</section></div>'))
+print('ok4')
