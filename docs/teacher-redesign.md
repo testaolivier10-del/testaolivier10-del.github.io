@@ -217,13 +217,16 @@ banner hidden).
 
 ## In review
 
-18. **Department view** (/teach/?dept=1, round 1, 2026-12-02): https://claude.ai/artifact/Gi9dcwqVoczuSnQrQyfX2m
-   (`mk30.py`). Live today: start or join a department; tiles (shared classes, teachers, code, students); one table of
-   shared classes (class, teacher, course, students, active this week, mastery, required work on time, mastery by unit
-   with the current unit); numbers-only note; teachers, Copy the code, Leave. Research: PLCs compare results of
-   common assessments so the data is apples to apples and teachers learn from each other (DuFour; Otus); teachers who
-   fear being judged reflect less (ASCD). All three: grouped by course, % right in the shared colours with a key. A:
-   table per course. B: hardest topics across the department first. C: new shared tests compared question by question.
+18. **Department view** (/teach/?dept=1, round 2, 2026-12-02): https://claude.ai/artifact/97qwhkextR4tGdiuCZ7rFa
+   (`mk31.py`; round 1 was `mk30.py`, redone under the stricter process). Screens looked at: Khan admin (course >
+   class rows, effort columns, no colour), IXL group-by (students per level, not one average), Wayground common
+   assessment (district/school/class average rows above each class). Reader questions: which topics to work on
+   together; are classes keeping pace; are students active and turning work in. Never rank a teacher. All three:
+   grouped by course, an "All classes" row, students by mastery (under 50 / 50-69 / 70+, course so far), active this
+   week, required work on time, where the class is, short definitions. A: table per course. B: topics two or more
+   classes have started, lowest first, with each class's number. C: mastery-by-unit grid with the current unit
+   outlined; a department cell needs two or more classes. Independent review fixed: single-class "department"
+   numbers, on-time hidden on phones, a teacher with no class, unclear "N students", phone grid cut off.
 
 ## Next
 
