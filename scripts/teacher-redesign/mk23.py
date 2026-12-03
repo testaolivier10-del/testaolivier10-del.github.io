@@ -84,7 +84,7 @@ def lv(title, body):
 
 
 def top():
-    return ('<div class="bar"><span><b>Period 3</b> &middot; Live</span><span class="j">Join at <span>levlprep.com/live</span></span>'
+    return ('<div class="bar"><span><b>Period 3</b> &middot; Live</span><span class="j">Join on any phone or laptop: <span>levlprep.com/live</span></span>'
             '<span class="bb"><span class="bt">Full screen</span><span class="bt">End</span></span></div>')
 
 

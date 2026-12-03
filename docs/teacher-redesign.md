@@ -155,7 +155,10 @@ banner hidden).
    2 by 2 answers, nothing shown before reveal, reveal like the one-topic panel, new "Talk it over, then vote again"
    (both votes shown), new results screen and "Last live" on start. A: count and dots, no names. B: projector shows
    question and count; the teacher's phone (private) shows answers so far, who has not answered, Reveal, Skip. C:
-   names light up as students answer (never their pick), a Names switch.
+   names light up as students answer (never their pick), a Names switch. Round 2
+   https://claude.ai/artifact/4KBRL5NvLNV2ULbiGQ1J78: owner wants it more fun but decided no leaderboard for now (stress);
+   students answer on any device (top bar: "Join on any phone or laptop"); review page laid out as numbered steps (set
+   it up, question open with A/B/C side by side, reveal, second vote, results) saying who sees each screen.
 
 ## Next
 
