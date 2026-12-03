@@ -65,10 +65,25 @@ banner hidden).
    line "x of y wrong · most picked B", red bar with % wrong, "flagged as confusing" only when flagged; clicking opens
    the answer split and the names of who got it wrong (typed answers: the common wrong answers).
 
+7. **Assign work** (owner 2026-12-02): option 2 "Two steps" in https://claude.ai/artifact/4QjqY8TfmQT6t8GhNRw3zr.
+   Owner rule: no less flexibility; every setting of the old builder stays. Band: crumbs, "AP® Biology · Period 3",
+   "Assign work", no lede. Stepper "1 What" / "2 When, who and settings". Step 1: five kind tiles with icon and one
+   line; the course outline on the page (unit headers with "Whole unit", topic rows with a checkbox, question count and
+   "Pick questions"; an opened topic shows its questions with Any skill, Any difficulty and Search filters, a "graph"
+   tag on questions with a figure, "Show all n"; a part-ticked topic shows "3 of 20 picked"); under it "Class is weakest
+   on 4.3. Use the 3 weakest topics" and "Add your own questions"; then Questions (how many, and where they come from)
+   and Which questions (same, different, I'll pick); a bar with the summary and Next. Kind-only settings (mastery
+   target and minimum, exam unit, tries, score that counts, the free response) live in step 1 for that kind. Step 2,
+   all open, rows with the name left: When (Opens Now/Later, Due date and time, Late work, Counts Required/Optional),
+   Who (Whole class/Choose students, Also assign to other periods with "Set dates for each class"), Settings (Time
+   limit with the extra time note, Answers and explanations, Order, Tries, Next time "Start new practice assignments
+   with these settings"), "Back to What"; right side: "Students will see" summary, Title, "Assign to Period 3", Cancel
+   (no paragraph). New to build: single questions with skill and difficulty filters, dates for each class, defaults per
+   kind, tries for every kind, and every control in all 15 courses.
+
 ## Next
 
-Assign work (the builder), then Students, one student, gradebook, skills, live, question bank, print, settings,
-separate pages.
+Students (the roster tab), then one student, gradebook, skills, live, question bank, print, settings, separate pages.
 
 ## Mockup tooling
 
