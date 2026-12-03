@@ -180,9 +180,23 @@ banner hidden).
    spreadsheet from our template, problems named by row). Needs: image storage, new item types in the student player,
    free response in Answers to score.
 
+## In review
+
+15. **Print** (round 1, 2026-12-02): https://claude.ai/artifact/SDKfMH4p84iyQJViSRbfoN (`mk27.py`). Live today:
+   questions (n), version A or B (question order), answer key on its own page (letter and why), own questions first,
+   choices dealt per version, text and table stimuli only (no graphs), single choice only, Name and Date, Print, Back.
+   Research: Canvas prints a blank quiz or a key, in medium, large or extra-large text; Brightspace and ExamView print
+   several scrambled versions with a key each (ExamView up to 26, an answer strip, a version map); answer and bubble
+   sheets (Gradescope, ExamView); large print is 16 to 18 pt (UW DO-IT, APH: 18 pt and up). All three: up to 4
+   versions (questions and choices), every question type and pictures print (line for typed, box for free response),
+   Large print (18 pt) for all or for students set on their student page, an answer sheet with circles and a version
+   box, Save as PDF, preview exactly as printed. A: settings left, page right. B: settings bar, thumbnails of every
+   page, one big. C: what to print for the class with copy counts (A to every other student, B to the rest, large
+   print for 2, keys, answer sheets), Print all. Needs: a Large print student setting.
+
 ## Next
 
-Print, then settings, separate pages.
+Print (in review), then settings, separate pages.
 
 ## Process (owner 2026-12-02)
 
