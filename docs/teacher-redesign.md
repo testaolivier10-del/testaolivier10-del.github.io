@@ -142,9 +142,7 @@ banner hidden).
    (banks are not tagged by misconception). Build notes: idea tags drive By idea and "<idea> practice" (fall back to
    "2.3 practice" when a question has no single idea); hide an idea with under about 10 answers.
 
-## In review
-
-13. **Live** (round 1, 2026-12-02): https://claude.ai/artifact/2mcTLFCyQG3bFyTGatSGT8 (`mk23.py`). Live today: start
+13. **Live** (owner 2026-12-02, approved: option A and round 3 results; rounds: https://claude.ai/artifact/2mcTLFCyQG3bFyTGatSGT8 (`mk23.py`). Live today: start
    form (weakest topics / a topic / own questions, how many, single-choice note, "what students do"), then a framed
    screen: class, join address, Full screen, End; "n of m", topic, question, options; reveal shows % per option, the
    right one and why; "n of 18 answered" with the names of who answered; Reveal, Next, Finish. Research: Pear Deck
@@ -163,10 +161,12 @@ banner hidden).
    question (no names: class score ring, vs last live, biggest second-vote jump, everyone answered, question tiles,
    Finish); teacher results with the same summary, question tiles coloured by score with "up from n%", and Needs
    more practice (under 70%) with "Assign practice on these 3 to Period 3".
+   Build notes: students answer on any device; the second vote opens the same question again and only stores both
+   votes; the recap compares with the class's last live; no leaderboard (owner, for now).
 
 ## Next
 
-Live (in review), then question bank, print, settings, separate pages.
+Question bank, then print, settings, separate pages.
 
 ## Process (owner 2026-12-02)
 
