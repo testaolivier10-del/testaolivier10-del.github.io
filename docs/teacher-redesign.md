@@ -215,9 +215,19 @@ banner hidden).
    instead of a table. A: what needs doing first. B: a short letter (needs doing, going well, to work on). C: numbers
    and a week-by-week chart against the class average.
 
+## In review
+
+18. **Department view** (/teach/?dept=1, round 1, 2026-12-02): https://claude.ai/artifact/Gi9dcwqVoczuSnQrQyfX2m
+   (`mk30.py`). Live today: start or join a department; tiles (shared classes, teachers, code, students); one table of
+   shared classes (class, teacher, course, students, active this week, mastery, required work on time, mastery by unit
+   with the current unit); numbers-only note; teachers, Copy the code, Leave. Research: PLCs compare results of
+   common assessments so the data is apples to apples and teachers learn from each other (DuFour; Otus); teachers who
+   fear being judged reflect less (ASCD). All three: grouped by course, % right in the shared colours with a key. A:
+   table per course. B: hardest topics across the department first. C: new shared tests compared question by question.
+
 ## Next
 
-Separate pages: department view (next), Canvas and Schoology setup, open from your LMS, privacy agreement, quote.
+Separate pages: Canvas and Schoology setup, open from your LMS, privacy agreement, quote.
 
 ## Process (owner 2026-12-02)
 
