@@ -251,11 +251,55 @@ banner hidden).
    no class, no assignments, join first, sending, errors (server's reason shown), outside an LMS.
 
 
+21. **Privacy for districts** (owner 2026-12-03: research and pick the best; teach/privacy-agreement.html, built
+   directly on the page). Research: district reviewers ask first what is collected, who sees it, third parties and ads
+   (1EdTech in EdWeek); checklists want a clear no-selling promise and no profiling (MOREnet); districts reuse signed
+   NDPAs through Exhibit E (GovTech, SDPC registry); Khan Academy signs state NDPA versions. Built: a "For district
+   reviewers" box at the top (the NDPA promise, Open the draft, Email us), contents as pills, At a glance as cards
+   with the promises first, the data table as cards (labels per field) at every width, subprocessors as cards on
+   phones. No legal wording changed. Reviewed independently.
+22. **Class Premium quote** (owner 2026-12-03: pick the best; teach/quote.html, built directly). Research: most
+   teachers don't need a quote (Byrdseed); a business office needs a quote before a PO, then vendor papers (Special
+   Learning, Fiveable's document request form, Starfall). Built: the card price first ($5 a student per class, at
+   least 10, never more than $99 for up to 40, until June 30, 2027; from `CP` in teach.js) with "Buy in your class's
+   Settings"; when to use the form; a "Send me" list (written quote, data privacy agreement; sent as a line in notes);
+   fields grouped; the Polar and purchase order text in a closed section. A W-9 option was left out (owner decision).
+
 ## In review
 
 ## Next
 
-Separate pages: privacy agreement, quote.
+All pages are approved. Build them live (owner 2026-12-03: "make all live on the site"); see Build.
+
+## Build (owner 2026-12-03)
+
+Work on `teacher-redesign` (same code as main plus these docs and scripts), merge to main after each stage passes
+`scripts/ci-local.sh` and an independent review. Each stage updates this section.
+
+- Stage A, pages outside the teacher app: privacy for districts and quote (done 2026-12-03), LMS setup A, open from
+  your LMS A (Worker passes the LMS name; switch account), family report A.
+- Stage B, the teacher app (`assets/class/teach.js`) on today's data: landing, your classes, class home, assignments,
+  one assignment, students, one student, gradebook, one topic, settings, print, department, your questions (list and
+  editor), live (layout), exam readiness (what data exists today).
+- Stage C, new features the approved pages need (each needs Worker or SQL work; migrations are the owner's step):
+  first sign-in (title and names, several classes at once); needs across classes and assign to several classes;
+  per-student more time, reopen and excuse; weekly overall history; score entry in the gradebook; exam readiness goal,
+  history, all-students comparison and likely scores for every course; idea tags on questions; live on any device
+  (join page, second vote, recap against the last live); question types (select all, typed, free response, true or
+  false), pictures and paste/upload, with the student player; print versions and a Large print student setting;
+  settings (joining on/off, grades section, defaults per kind, late work credit after an owner decision); family
+  report teacher note and Spanish; LMS registration status on the setup page.
+
+## Open for the owner
+
+- The privacy policy and the district page list GitHub Pages as the host; levlprep.com is served by Cloudflare since
+  2026-11-08 (GitHub Pages is the fallback). Both pages need the same fix; legal wording, so the owner's call.
+- On the district page the "Why" column of two rows (progress summary, Google Classroom link) lists data, not a
+  reason; the card labels make this visible. Rewording needs the owner.
+- A W-9 on the quote page (sole proprietor: SSN or EIN). Left out until decided.
+- Late work credit (settings): no decision yet.
+- Approved mockups with known errors, fixed when built: Live recap "+7" should be "+10" (`mk24.py` hard-codes it);
+  family report label "% of recent answers right" misdescribes mastery (build it as "Mastery" with its one-line meaning).
 
 ## Process (owner 2026-12-02)
 
