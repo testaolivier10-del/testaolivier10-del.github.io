@@ -143,7 +143,11 @@ banner hidden).
    dropdown is a full-width grey panel, question and buttons on one line, one row per answer (letter, answer, bar,
    "x of 16"), correct answer with green border, fill, letter, "Correct" tag and the explanation inside its row; most
    picked wrong answer red. Phones: the student bar shows numbers with the labels as a key under it. Mockup lesson:
-   sections in a shared grid need min-width:0 or one wide child (scrolling tabs) widens the whole page on phones.
+   sections in a shared grid need min-width:0 or one wide child (scrolling tabs) widens the whole page on phones. Round 9
+   https://claude.ai/artifact/58TWN3sLD48CU2sZspDgZa (`mk21.py`), owner: Wrong ideas tab removed (same information as
+   Questions missed); tabs Questions missed, Students, Reteach with. Every Assign button names what it assigns (owner
+   rule for every page: "Assign cholesterol practice to these 10", "Assign 2.4 practice to these 5"). Most picked
+   wrong answer shows the bank's why-it's-wrong line in red. Student groups named by score (Under 50%...).
 
 ## Next
 
