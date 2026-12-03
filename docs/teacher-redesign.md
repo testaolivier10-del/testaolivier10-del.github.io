@@ -204,9 +204,7 @@ banner hidden).
    with each section's current value. B: one page with a jump list. C: overview cards with current values, Change
    opens the section. Late work credit is new and optional (no owner decision yet).
 
-## In review
-
-17. **Family progress report** (teach/report.html, round 1, 2026-12-02): https://claude.ai/artifact/EXEF4zUuX65rAfvKwKCNvr
+17. **Family progress report** (owner 2026-12-02, approved: option A, what needs doing first; teach/report.html, round 1: https://claude.ai/artifact/EXEF4zUuX65rAfvKwKCNvr
    (`mk29.py`). Live today: course, student, teacher's class, date, last studied; tiles (mastery %, x of y done,
    missing); mastery by unit with a note on how it is counted; assignments table (title, kind, optional, due, status,
    late, score, teacher comment); source line, link expiry, Print or save as PDF. Research: Kraft and Rogers 2015,
@@ -219,7 +217,7 @@ banner hidden).
 
 ## Next
 
-Separate pages: department view, Canvas and Schoology setup, open from your LMS, privacy agreement, quote.
+Separate pages: department view (next), Canvas and Schoology setup, open from your LMS, privacy agreement, quote.
 
 ## Process (owner 2026-12-02)
 
