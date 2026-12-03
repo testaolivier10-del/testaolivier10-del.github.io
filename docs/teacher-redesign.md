@@ -136,7 +136,10 @@ banner hidden).
    (Wrong ideas, Students with the wrong idea each holds, Questions, Reteach with). Owner rejected earlier: a
    "plan for tomorrow", concept tiles. Owner picked C, then asked to cut every word that adds little and show every
    tab: round 6 https://claude.ai/artifact/BhtJAruVJrdgjfxWJ3GgNE (`mk18.py`): no sub-lines under headings, no headings
-   inside tabs, short wrong-idea names, the wrong idea each student holds as a tag, tabs scroll sideways on phones.
+   inside tabs, short wrong-idea names, the wrong idea each student holds as a tag, tabs scroll sideways on phones. Round 7 https://claude.ai/artifact/N6ge5DLonzvu98nQScwHgP (`mk19.py`), owner:
+   no verdict heading; fix unclear numbers without adding words: top box titled "% of answers right on 2.3" with By
+   idea, By student ("8 under 50%"...), By week; right idea as one line under the answers (no green side box);
+   names behind "Who got it wrong (n)".
 
 ## Next
 
