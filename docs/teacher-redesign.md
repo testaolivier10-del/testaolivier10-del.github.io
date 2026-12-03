@@ -113,9 +113,20 @@ banner hidden).
    students by unit (units done) and the current unit by topic (topics not started as one column), course mastery
    from all practice, lowest first.
 
+11. **Exam readiness** (was AP® skills; owner 2026-12-02): option 1 "One page" in
+   https://claude.ai/artifact/LwLkvQtkfm15cdAH3FrxQC. Every course gets it (AP: likely 1 to 5 scores and AP® skills;
+   EMT: chance of passing and the five NREMT areas; ochem and A&P: their own topics). Band: "Exam readiness", lede "If
+   the AP® Exam were today, from Units 1 to n. An estimate, not a College Board score." Box: List, Gradebook, Exam
+   readiness switch; "Likely AP® scores" with "12 of 18 likely 3 or higher" and a split bar by score (1 to 5 colours);
+   "3 or higher, week by week" line with the teacher's goal as a dashed line ("your goal 80% by May"). "Close to the
+   next score": students a little practice could move up ("likely 2, close to 3", weakest skill, Assign practice).
+   "AP® skills, weakest first": bar coloured by score, a tick for all LevlPrep students in the course, "below/above
+   other classes by n points", Assign practice (uses the builder's skill filter). Needs: a goal setting, a weekly
+   history, the all-students comparison, per-student likely score.
+
 ## Next
 
-AP® skills, then one topic, live, question bank, print, settings, separate pages.
+One topic, then live, question bank, print, settings, separate pages.
 
 ## Process (owner 2026-12-02)
 
