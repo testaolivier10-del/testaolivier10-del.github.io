@@ -81,9 +81,18 @@ banner hidden).
    (no paragraph). New to build: single questions with skill and difficulty filters, dates for each class, defaults per
    kind, tries for every kind, and every control in all 15 courses.
 
+8. **Students tab** (owner 2026-12-02): option 1 "Sortable table" in https://claude.ai/artifact/QEMavUNucDaYHxh2Xg7Bsj.
+   Band: crumbs, "AP® Biology · Period 3", "Students", "18 students · 2 with missing work", Add students (join code)
+   and ... (Export CSV). White box: List, Gradebook, AP® skills switch on the left, Sort (Needs help first, Name,
+   Overall) on the right. Table with sortable headers: Student (small "Extra time" tag when set), Required work ("4 of
+   5", red "· 1 missing"), Unit 4 (bar and % for the current unit), Overall (green 80+, yellow 60 to 79, red under 60),
+   Last active (only when over 3 days, red). Default order: missing work, then not active over 3 days, then lowest
+   overall. No grey lines under names, bars or numbers. Click a name for the student page. Phones: Student, Required
+   work, Overall.
+
 ## Next
 
-Students (the roster tab), then one student, gradebook, skills, live, question bank, print, settings, separate pages.
+One student, then gradebook, skills, live, question bank, print, settings, separate pages.
 
 ## Mockup tooling
 
