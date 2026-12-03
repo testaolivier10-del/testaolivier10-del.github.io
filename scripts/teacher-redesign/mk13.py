@@ -182,3 +182,35 @@ open(OUT + 'ot-4.html', 'w').write(page4('One topic calmer', f'<div class="up"><
 stu = ''.join(f'<div class="row1"><span class="ch"></span><b>{t} <span class="cnt" style="margin-left:6px">{s}</span></b><span class="cnt">{len(ns_)} students</span><span class="btn2">{b.replace(" to these " + str(len(ns_)), "")}</span></div>' for t, s, c, ns_, b in GROUPS)
 open(OUT + 'ot-4s.html', 'w').write(page4('One topic calmer students', f'<div class="up"><section class="light">{TABS4("Students")}{RT}{stu}</section></div>'))
 print('ok4')
+
+# Calmer tabs with one item opened in each (owner asked to see all three)
+def qrows4():
+    out = ''
+    for i, (q, w, l, n, tg) in enumerate(QS):
+        out += (f'<div class="row1{" open" if i == 0 else ""}"><span class="ch"></span><b>{q}</b><span class="cnt" style="color:#B4412F">{w}% wrong</span><span class="cnt">most picked {l}</span></div>')
+        if i == 0:
+            out += ('<div class="det"><div class="sp" style="max-width:520px"><div><span>A</span><span class="sb"><i style="width:63%"></i></span><span class="n">10</span></div>'
+                    '<div class="ok"><span>B</span><span class="sb"><i style="width:37%"></i></span><span class="n">6 &middot; right</span></div>'
+                    '<div><span>C</span><span class="sb"><i style="width:0%"></i></span><span class="n">0</span></div><div><span>D</span><span class="sb"><i style="width:0%"></i></span><span class="n">0</span></div></div>'
+                    '<p style="margin-top:10px"><span class="mt">Why A is wrong:</span> Cholesterol stiffens the membrane at high temperatures but keeps it more fluid at low temperatures.</p>'
+                    '<p><span class="mt">Picked A:</span> Ben A., Zoe N., Lucas D., Grace Y., Omar F., Mia R., Eli H., Leo W., Kai S., Jordan P.</p>'
+                    '<p><a class="lk2" href="#">Show this question on screen</a> &nbsp; <a class="lk2" href="#">Assign it to the 10</a></p></div>')
+    return out
+
+
+def srows4():
+    out = ''
+    for i, (t, s, c, ns_, b) in enumerate(GROUPS):
+        dot = {"r": "#D9534F", "y": "#E0A526", "g": "#2E8B57"}[c]
+        out += (f'<div class="row1{" open" if i == 0 else ""}"><span class="ch"></span><b><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:{dot};margin-right:8px"></i>{t} <span class="cnt" style="margin-left:6px">{s}</span></b>'
+                f'<span class="cnt">{len(ns_)} students</span><span class="btn2">{b}</span></div>')
+        if i == 0:
+            out += ('<div class="det"><p><span class="mt">Who:</span> Ben A. (31%), Zoe N. (35%), Lucas D. (38%), Grace Y. (44%), Omar F. (47%)</p>'
+                    '<p><span class="mt">Wrong ideas they hold:</span> cholesterol always stiffens (5 of 5), cold destroys proteins (4 of 5)</p>'
+                    '<p><a class="lk2" href="#">Open each student</a></p></div>')
+    return out
+
+
+open(OUT + 'ot-4q.html', 'w').write(page4('One topic calmer questions', f'<div class="up"><section class="light">{TABS4("Questions")}{RT}{qrows4()}</section></div>'))
+open(OUT + 'ot-4s.html', 'w').write(page4('One topic calmer students', f'<div class="up"><section class="light">{TABS4("Students")}{RT}{srows4()}</section></div>'))
+print('ok5')
