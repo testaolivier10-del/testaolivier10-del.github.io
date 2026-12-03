@@ -276,8 +276,13 @@ All pages are approved. Build them live (owner 2026-12-03: "make all live on the
 Work on `teacher-redesign` (same code as main plus these docs and scripts), merge to main after each stage passes
 `scripts/ci-local.sh` and an independent review. Each stage updates this section.
 
-- Stage A, pages outside the teacher app: privacy for districts and quote (done 2026-12-03), LMS setup A, open from
-  your LMS A (Worker passes the LMS name; switch account), family report A.
+- Stage A, pages outside the teacher app: live on main 2026-12-03 (`62347e9fc`): privacy for districts, quote, LMS
+  setup A (`assets/class/lms-page.css`, `lms.js`: picker, Canvas address builds the token URL, status from the save
+  response), open from your LMS A (`lti-page.css`, `lti.js`; the Worker adds `&lms=Canvas|Schoology` to the launch
+  fragment; Switch re-runs the picker for a new account; site menu and footer hidden in a frame). Left in Stage A:
+  family report A (layout now; teacher note and Spanish need Stage C).
+- Before merging: move `teach/_mock/` out of the repo folder (check-site reads it), run `node scripts/build-worker.mjs`
+  after Worker edits, and run `node --test scripts/test/worker-*.test.mjs` (the deploy runs it; ci-local does not).
 - Stage B, the teacher app (`assets/class/teach.js`) on today's data: landing, your classes, class home, assignments,
   one assignment, students, one student, gradebook, one topic, settings, print, department, your questions (list and
   editor), live (layout), exam readiness (what data exists today).
