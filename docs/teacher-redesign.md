@@ -139,7 +139,11 @@ banner hidden).
    inside tabs, short wrong-idea names, the wrong idea each student holds as a tag, tabs scroll sideways on phones. Round 7 https://claude.ai/artifact/N6ge5DLonzvu98nQScwHgP (`mk19.py`), owner:
    no verdict heading; fix unclear numbers without adding words: top box titled "% of answers right on 2.3" with By
    idea, By student ("8 under 50%"...), By week; right idea as one line under the answers (no green side box);
-   names behind "Who got it wrong (n)".
+   names behind "Who got it wrong (n)". Round 8 https://claude.ai/artifact/ALb3DjCLsrXaLQeHASro4d (`mk20.py`): the open
+   dropdown is a full-width grey panel, question and buttons on one line, one row per answer (letter, answer, bar,
+   "x of 16"), correct answer with green border, fill, letter, "Correct" tag and the explanation inside its row; most
+   picked wrong answer red. Phones: the student bar shows numbers with the labels as a key under it. Mockup lesson:
+   sections in a shared grid need min-width:0 or one wide child (scrolling tabs) widens the whole page on phones.
 
 ## Next
 
