@@ -124,37 +124,27 @@ banner hidden).
    other classes by n points", Assign practice (uses the builder's skill filter). Needs: a goal setting, a weekly
    history, the all-students comparison, per-student likely score.
 
-## In review
-
-12. **One topic** (round 5, 2026-12-02, not approved): https://claude.ai/artifact/KHWhnTBdjB6UCxLbuQZ5qW
-   (`mk17.py`; round 4 was `mk16.py`, https://claude.ai/artifact/9kv5i8S22mYj2c9WT9jzLE). Started fresh from research
-   (IXL Trouble Spots, Eedi, AP Classroom, Khan, Wayground, Pear, Fiveable; dashboard reviews: show what to do, summary
-   first then details; Wiliam: the page serves one decision, reteach or move on). All three: question headings, a
-   verdict first, "Which part of 2.3?" bars with a tick for other classes, students shown once, every missed question
-   kept as live (x of y wrong, most picked, flagged, answer split, who got it wrong). A: one page with a Wrong ideas |
-   Every missed question switch. B: answer on top, problem left, who and reteach right. C: answer box then tabs
-   (Wrong ideas, Students with the wrong idea each holds, Questions, Reteach with). Owner rejected earlier: a
-   "plan for tomorrow", concept tiles. Owner picked C, then asked to cut every word that adds little and show every
-   tab: round 6 https://claude.ai/artifact/BhtJAruVJrdgjfxWJ3GgNE (`mk18.py`): no sub-lines under headings, no headings
-   inside tabs, short wrong-idea names, the wrong idea each student holds as a tag, tabs scroll sideways on phones. Round 7 https://claude.ai/artifact/N6ge5DLonzvu98nQScwHgP (`mk19.py`), owner:
-   no verdict heading; fix unclear numbers without adding words: top box titled "% of answers right on 2.3" with By
-   idea, By student ("8 under 50%"...), By week; right idea as one line under the answers (no green side box);
-   names behind "Who got it wrong (n)". Round 8 https://claude.ai/artifact/ALb3DjCLsrXaLQeHASro4d (`mk20.py`): the open
-   dropdown is a full-width grey panel, question and buttons on one line, one row per answer (letter, answer, bar,
-   "x of 16"), correct answer with green border, fill, letter, "Correct" tag and the explanation inside its row; most
-   picked wrong answer red. Phones: the student bar shows numbers with the labels as a key under it. Mockup lesson:
-   sections in a shared grid need min-width:0 or one wide child (scrolling tabs) widens the whole page on phones. Round 9
-   https://claude.ai/artifact/58TWN3sLD48CU2sZspDgZa (`mk21.py`), owner: Wrong ideas tab removed (same information as
-   Questions missed); tabs Questions missed, Students, Reteach with. Every Assign button names what it assigns (owner
-   rule for every page: "Assign cholesterol practice to these 10", "Assign 2.4 practice to these 5"). Most picked
-   wrong answer shows the bank's why-it's-wrong line in red. Student groups named by score (Under 50%...). Round 10
-   https://claude.ai/artifact/9hn39hwdHJWAcg48xDTW3D (`mk22.py`), layout polish: students in two columns per group (lowest
-   first reading down, one column on phones), reteach as three cards, "How the class answered" left of the panel's
-   buttons, the other-classes key on the By idea line, bar labels not italic.
+12. **One topic** (owner 2026-12-02): round 10 in https://claude.ai/artifact/9hn39hwdHJWAcg48xDTW3D (`mk22.py`; history of
+   rounds 4 to 9 in git log of this file). Band: crumbs, course, unit, period, topic title, "Assign practice on 2.3".
+   Top box "% of answers right on 2.3" with three labelled parts: By idea (one bar per idea in the topic, coloured by
+   score, a tick for other classes, the key on the label line), By student (split bar "8 under 50%", "5 at 50 to
+   69%", "5 at 70%+"; on phones numbers in the bar and the labels as a key under it), By week (line chart, Period 3 and
+   other classes dashed). No verdict heading, no summary sentence. Then one box with tabs: Questions missed (n) first,
+   Students (n), Reteach with (n). Questions missed: most missed first, question, "flagged n" tag only when flagged, red
+   bar, "x of y wrong"; opened = grey panel, "How the class answered" left, buttons right ("Assign <idea> practice to
+   these n", "Who got it wrong (n)", "Show on screen"), one row per answer (letter, answer, bar, "x of 16"), the
+   correct answer green (border, fill, letter, "Correct" tag, its explanation line), the most picked wrong answer red
+   with the bank's why-it's-wrong line. Students: groups Under 50%, 50 to 69%, 70%+ each with one named button
+   ("Assign 2.3 practice to these 8", "Assign 2.4 practice to these 5"), students in two columns lowest first reading
+   down (one column on phones), name, bar, %; click a name for the student. Reteach with: three cards (Notes,
+   Lesson, Video) with Show and Assign. Owner rules from this page, for every page: every Assign button names what it
+   assigns; numbers must say what they measure through one heading, not extra sentences; no "Wrong ideas" grouping
+   (banks are not tagged by misconception). Build notes: idea tags drive By idea and "<idea> practice" (fall back to
+   "2.3 practice" when a question has no single idea); hide an idea with under about 10 answers.
 
 ## Next
 
-One topic (approval), then live, question bank, print, settings, separate pages.
+Live, then question bank, print, settings, separate pages.
 
 ## Process (owner 2026-12-02)
 
