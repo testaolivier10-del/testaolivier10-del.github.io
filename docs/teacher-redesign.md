@@ -174,7 +174,13 @@ banner hidden).
    rules (Haladyna and Downing): choices of similar length, avoid "all of the above", avoid NOT. All three add: how
    each question did in the teacher's classes, grouping by topic with filters and search, Duplicate, writing tips only
    when triggered, What students see (A), Paste many with * before the right answer. A: list and editor side by side.
-   B: edit in place. C: table and editor drawer.
+   B: edit in place. C: table and editor drawer. Owner picked A and asked for more question types, bulk upload and pictures:
+   round 2 https://claude.ai/artifact/7ZY8DYz7P8GbPiPuUGsonz (`mk26.py`): Type buttons (Multiple choice, Select all with
+   all-or-nothing or part credit, Typed answer with accepted answers, ignore capitals, small typos, number range, Free
+   response hand graded with points and what a full answer includes, not in Live, True or false); Picture on any
+   question with a description; type and picture tags plus a type filter in the list; Paste or upload (paste, or a
+   spreadsheet from our template, problems named by row). Needs: image storage, new item types in the student player,
+   free response in Answers to score.
 
 ## Next
 
