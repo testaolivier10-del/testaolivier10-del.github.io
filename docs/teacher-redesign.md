@@ -94,6 +94,11 @@ banner hidden).
 
 One student, then gradebook, skills, live, question bank, print, settings, separate pages.
 
+## Process (owner 2026-12-02)
+
+For each page: research what other sites do well and where they are weak or missing something, so ours is
+better, not a copy; report findings very simply; then build 3 mockups right away without waiting for a go.
+
 ## Mockup tooling
 
 `scripts/teacher-redesign/shoot.mjs` serves the repo and screenshots pages with Playwright (per-shot text patches,
