@@ -142,9 +142,24 @@ banner hidden).
    (banks are not tagged by misconception). Build notes: idea tags drive By idea and "<idea> practice" (fall back to
    "2.3 practice" when a question has no single idea); hide an idea with under about 10 answers.
 
+## In review
+
+13. **Live** (round 1, 2026-12-02): https://claude.ai/artifact/2mcTLFCyQG3bFyTGatSGT8 (`mk23.py`). Live today: start
+   form (weakest topics / a topic / own questions, how many, single-choice note, "what students do"), then a framed
+   screen: class, join address, Full screen, End; "n of m", topic, question, options; reveal shows % per option, the
+   right one and why; "n of 18 answered" with the names of who answered; Reveal, Next, Finish. Research: Pear Deck
+   keeps responses anonymous on the projector and names in a private teacher dashboard; Plickers shows names ticking
+   as students answer and a graph without names; Desmos has anonymize and pause; Mazur's peer instruction: over 70%
+   right explain and move on, 30 to 70% discuss and revote, under 30% reteach; Kahoot study: low-stakes game review
+   was low anxiety, a minority find a live leaderboard stressful (no leaderboard proposed). All three: bigger question,
+   2 by 2 answers, nothing shown before reveal, reveal like the one-topic panel, new "Talk it over, then vote again"
+   (both votes shown), new results screen and "Last live" on start. A: count and dots, no names. B: projector shows
+   question and count; the teacher's phone (private) shows answers so far, who has not answered, Reveal, Skip. C:
+   names light up as students answer (never their pick), a Names switch.
+
 ## Next
 
-Live, then question bank, print, settings, separate pages.
+Live (in review), then question bank, print, settings, separate pages.
 
 ## Process (owner 2026-12-02)
 
