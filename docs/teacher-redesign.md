@@ -134,7 +134,9 @@ banner hidden).
    kept as live (x of y wrong, most picked, flagged, answer split, who got it wrong). A: one page with a Wrong ideas |
    Every missed question switch. B: answer on top, problem left, who and reteach right. C: answer box then tabs
    (Wrong ideas, Students with the wrong idea each holds, Questions, Reteach with). Owner rejected earlier: a
-   "plan for tomorrow", concept tiles.
+   "plan for tomorrow", concept tiles. Owner picked C, then asked to cut every word that adds little and show every
+   tab: round 6 https://claude.ai/artifact/BhtJAruVJrdgjfxWJ3GgNE (`mk18.py`): no sub-lines under headings, no headings
+   inside tabs, short wrong-idea names, the wrong idea each student holds as a tag, tabs scroll sideways on phones.
 
 ## Next
 
