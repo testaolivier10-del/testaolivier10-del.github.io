@@ -53,9 +53,22 @@ banner hidden).
    a ... menu: Edit, Copy to another class, Print worksheet, Delete). Scheduled: opens, due, for. Done: was due, done,
    red missing, average. Phones: rows of title, then due, done, not started; bar and average hidden.
 
+6. **One assignment** (owner 2026-12-02): the "New" tabs in https://claude.ai/artifact/L5kiDgH7LWfktfYoezfsxG.
+   Band: crumbs, title, "Due Thu, Dec 3 · 20 questions", bar with Done/Started/Not started key and "x% correct so
+   far", then "Remind the n who haven't started", Edit, ... (send grades, print, copy, export, delete); free response
+   adds "Answers to score (n)" first. No number cards, no Topics tab, no "Required" or late date (in Edit). One white
+   box, tabs Students (n) and Questions (n). Students has a List | Grid switch (owner's idea; remembered per teacher):
+   List = table of student, progress bar with "x of 20 answered" / Not started (red) / Done, coloured score (green 80+,
+   yellow 60 to 79, red under 60), finished; not started first, then started, then done by score; click a name for
+   their answers. Grid = every student by every question (green right, red wrong, grey not answered), score, "Missed
+   by" per column; scrolls sideways on phones. Questions = most missed first under topic headings, "n. question", one
+   line "x of y wrong · most picked B", red bar with % wrong, "flagged as confusing" only when flagged; clicking opens
+   the answer split and the names of who got it wrong (typed answers: the common wrong answers).
+
 ## Next
 
-One assignment, then Assign work, and the rest.
+Assign work (the builder), then Students, one student, gradebook, skills, live, question bank, print, settings,
+separate pages.
 
 ## Mockup tooling
 
