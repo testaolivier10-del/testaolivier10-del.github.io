@@ -228,6 +228,18 @@ banner hidden).
 
 ## In review
 
+19. **Canvas and Schoology setup** (teach/lms.html, round 1, 2026-12-02): https://claude.ai/artifact/9vuHfY5eDCK5xhvsQ9qBac
+   (`mk33.py`). Reader: the school's LMS admin, often sent the page by a teacher. Questions: is this for me and what do
+   teachers get; what to paste where; how to give LevlPrep the IDs and know it worked; what is shared. Research: vendor
+   admin guides (Canva, Perusall, Sail, MATLAB Grader, ScreenPal, Packback, Amplify, OER Commons) all follow Admin >
+   Developer Keys > + LTI Key, then install by Client ID; the clearest put each value in the step that uses it, pre-fill
+   the LMS's fixed addresses, and end with a test step; weak ones make admins email IDs and wait. All three: "Not the
+   LMS admin?" with copy and email, three cards for what teachers get, Canvas or Schoology picker, values with Copy in
+   each step, a shorter form (Canvas address instead of token URL; test or beta issuer under a link), extras in closed
+   sections. A: one checklist. B: form beside the steps. C: one step at a time, plus a status screen after saving
+   (worker `POST /lti/platforms/mine` already returns pending or active; the page would need to call it). Found: the
+   live save message says teachers can add LevlPrep now even while the registration waits for a check.
+
 ## Next
 
 Separate pages: Canvas and Schoology setup, open from your LMS, privacy agreement, quote.
