@@ -121,3 +121,18 @@ match it"). Approved mockup: the artifact "LevlPrep Profile mockup"; the live pa
 - Checks: `scripts/test/profile-badges.test.mjs`; browser, seeded student, 1280 and 390: `scripts/class-browser/profile.py`.
 - Open: a new course needs its colors in `LevlBadges.COLORS` (falls back to NREMT's); ochem counts answers only since
   2026-11-04 (`ochem_items_v1`).
+
+## Progress redesign (owner 2026-12-06, round 1 in review)
+https://claude.ai/artifact/Pw9v6N6Mu5vmT2LVRJR2j7 (`scripts/progress-redesign/mk35.py`; pages written as
+`<course>/_pm-*.html`, ignored by git). One layout for all 15 courses, shown in AP Biology and NREMT. Reader questions:
+what will I get; what to work on first; am I getting better. Research: AMBOSS (expected score, range, 30-day change
+and pass chance in one card), Khan Academy (course progress, one icon per skill by unit), Pocket Prep (weakest
+subjects first), TrueLearn (a likelihood, not a guarantee), open learner model studies (skill meters help students
+judge what they know). All three: the likely AP score (or expected % right on the NREMT) as the big number; the bar
+with the dot kept, marked where 3, 4 and 5 start (or the 80% line), range shaded; "N more points out of 100 for a 4";
+the chart keeps the 80% line, "you, N%" and exam diamonds; facts keep % of the exam at Strong and the pace;
+"What is holding me back" renamed "What to work on first" (same rows, tabs, Premium Skills tab). A: score card with
+the chart beside it, list below. B: three cards (score, getting better, work on first plus the next two). C: a course
+map, one square per topic (topic tiers exist for AP and A&P; NREMT only raw accuracy). Independent review fixed:
+composite matching MCQ and free response, NREMT domains weighting to the headline, tier colors 80/55 as in `tierOf`,
+"points" units, and the NREMT label (the real exam shows no %).
