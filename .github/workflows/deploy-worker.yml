@@ -47,6 +47,15 @@ jobs:
       - run: node --test scripts/test/worker-*.test.mjs
       - name: Build the public site and the vault
         run: node scripts/build-deploy.mjs
+      # The header and tabs written into each course page, and the page's scripts held before its first paint,
+      # so a click shows a finished page instead of one whose header drops in (docs/page-switching.md).
+      # Never fails the deploy: a page it cannot bake is left as it was.
+      - name: Bake the site chrome into the pages
+        run: |
+          npm ci --ignore-scripts
+          npx playwright install --with-deps chromium
+          node scripts/bake-chrome.mjs .deploy/site --jobs=8
+          node scripts/bake-chrome.mjs .deploy/vault --fallback=.deploy/site --jobs=8
       # The API Worker first, with the vault, so a new stub never asks for a page the vault lacks.
       - name: wrangler deploy (API Worker and vault)
         working-directory: worker
