@@ -122,7 +122,7 @@ match it"). Approved mockup: the artifact "LevlPrep Profile mockup"; the live pa
 - Open: a new course needs its colors in `LevlBadges.COLORS` (falls back to NREMT's); ochem counts answers only since
   2026-11-04 (`ochem_items_v1`).
 
-## Progress redesign (owner 2026-12-06, round 1 in review)
+## Progress redesign (owner 2026-12-06, approved: option A, round 1)
 https://claude.ai/artifact/Pw9v6N6Mu5vmT2LVRJR2j7 (`scripts/progress-redesign/mk35.py`; pages written as
 `<course>/_pm-*.html`, ignored by git). One layout for all 15 courses, shown in AP Biology and NREMT. Reader questions:
 what will I get; what to work on first; am I getting better. Research: AMBOSS (expected score, range, 30-day change
