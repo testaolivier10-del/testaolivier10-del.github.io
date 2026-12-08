@@ -83,7 +83,7 @@ async function open(w, h, dark, opts = {}) {
   page.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
   await page.addInitScript(([dark, noCue, frames]) => {
     window.LevlToolTest = 1;
-    try { if (dark) localStorage.setItem('nremt_theme', 'dark'); if (noCue) localStorage.setItem('tk2c:apstat-p-value-explorer', '1'); } catch (e) {}
+    try { if (dark) localStorage.setItem('nremt_theme', 'dark'); if (noCue) { localStorage.setItem('tk2c:apstat-p-value-explorer', '1'); localStorage.setItem('tk2c:apstat-p-value-explorer-true', '1'); } } catch (e) {}
     if (frames) {
       // after every animation frame callback, check the picture against itself
       const raf = window.requestAnimationFrame.bind(window);
@@ -313,9 +313,17 @@ if (ONE) {
     // tab 2 (the battery study switches to a proportion)
     await T('20-power', () => window.ApStatPValueExplorer.setTab('e'));
     ok(await X(() => window.ApStatPValueExplorer.S.sc.kind === 'prop'), `${tag} tab 2 did not switch to a proportion`);
+    // tab 2's own one time cue (recheck 1): "Drag the true p", beside the true p's knob (LAYOUT checked it covers nothing)
+    ok(await X(() => { const c = document.querySelector('.pv2 .tk2-cue'); return !!c && /Drag the true p/.test(c.textContent) && window.ApStatPValueExplorer.cue2.active(); }), `${tag} tab 2 has no "Drag the true p" cue`);
+    // the true p's range stops at p₀ on H₀'s side of a one sided Hₐ (recheck 1 must fix)
+    ok(await X(() => { const X = window.ApStatPValueExplorer, r = X.paRange(), p0 = X.S.sc.p0; return X.S.ha === 'greater' ? Math.abs(r[0] - p0) < 1e-9 && r[1] > p0 : X.S.ha === 'less' ? Math.abs(r[1] - p0) < 1e-9 && r[0] < p0 : r[0] < p0 && r[1] > p0; }) === true, `${tag} the true p's range does not stop at p₀ on H₀'s side`);
+    // the number under the true p's knob shows (recheck 1): no ruler number is hidden
+    const hiddenTicks = async () => X(() => [...document.querySelectorAll('.pv2-ticks .pv2-tl, .pv2-an')].filter(t => t.textContent && (t.style.display === 'none' || t.style.visibility === 'hidden') && t.parentNode && t.previousSibling && t.previousSibling.style.display !== 'none').length);
     await T('21-pa-max', () => { const X = window.ApStatPValueExplorer; X.pa(X.paRange()[1]); });
     await T('22-pa-min', () => { const X = window.ApStatPValueExplorer; X.pa(X.paRange()[0]); });
     await T('23-pa-p0', () => { const X = window.ApStatPValueExplorer; X.pa(X.S.sc.p0); });
+    ok(await hiddenTicks() === 0, `${tag} a ruler number is hidden at p₀`);
+    ok(await X(() => /Type I error/.test(window.ApStatPValueExplorer.kE.knob.getAttribute('aria-valuetext')) && !/power/.test(window.ApStatPValueExplorer.kE.knob.getAttribute('aria-valuetext'))), `${tag} the knob's valuetext at p₀ is not the Type I wording`);
     await T('24-pa-back', () => { const X = window.ApStatPValueExplorer; X.pa(0.55); });
     ok(await X(() => Math.abs(window.ApStatPValueExplorer.S.pa - 0.55) < 1e-9 || 'pa ' + window.ApStatPValueExplorer.S.pa) === true, `${tag} the true p did not reach 0.55`);
     await T('25-n-800', () => { const X = window.ApStatPValueExplorer; X.setN(800); });
@@ -326,6 +334,9 @@ if (ONE) {
     await T('28-alpha10', () => window.ApStatPValueExplorer.setAlpha(0.1));
     await T('29-two', () => window.ApStatPValueExplorer.setHa('two'));
     await T('30-two-left', () => { const X = window.ApStatPValueExplorer; X.pa(X.paRange()[0]); });
+    await T('30b-greater', () => window.ApStatPValueExplorer.setHa('greater'));
+    ok(await X(() => { const X = window.ApStatPValueExplorer; return (X.S.pa === X.S.sc.p0 && X.paRange()[0] === X.S.sc.p0) || 'pa ' + X.S.pa + ' range ' + X.paRange(); }) === true, `${tag} Hₐ > with the true p below p₀ did not bring it to p₀`);
+    await T('30c-two-left', () => { const X = window.ApStatPValueExplorer; X.setHa('two'); X.finish(); X.pa(X.paRange()[0]); });
     await T('31-less', () => window.ApStatPValueExplorer.setHa('less'));
     await T('32-recycling', () => window.ApStatPValueExplorer.setSc('recycling'));
     await T('33-recycling-n', () => { const X = window.ApStatPValueExplorer; X.setN(500); });

@@ -292,10 +292,12 @@
     function nBase(){ return S.sc.n; }
     function nChoices(){ return S.sc.nChoices || [Math.round(S.sc.n / 2), S.sc.n, S.sc.n * 2]; }
     // tab 2: the true p's range is fixed for the study (2.6 SE at its own n), so changing n never moves it
-    // the true p may go 2.6 SE (at the study's n) toward Hₐ and 0.5 SE the other way (both ways for ≠); a true p already
-    // outside that after an Hₐ change widens it, so Hₐ never moves the true p
-    function kFor(ha){ var c = S.sc, seB = Math.sqrt(c.p0 * (1 - c.p0) / nBase()), k = ha === 'greater' ? [0.5, 2.6] : ha === 'less' ? [2.6, 0.5] : [2.6, 2.6];
-      if(c.kind !== 'mean' && S.pa != null){ k[0] = Math.max(k[0], (c.p0 - S.pa) / seB + 1e-9); k[1] = Math.max(k[1], (S.pa - c.p0) / seB + 1e-9); } return k; }
+    // the true p may go 2.6 SE (at the study's n) toward Hₐ and stops at p₀ on the other side (2.6 SE both ways for ≠):
+    // a true p on H₀'s side of a one sided Hₐ makes H₀ true, so there is no power or Type II error to show. An Hₐ change
+    // that leaves the true p on H₀'s side brings it to p₀ (setHa); one already past 2.6 SE toward Hₐ widens the range
+    function kFor(ha){ var c = S.sc, seB = Math.sqrt(c.p0 * (1 - c.p0) / nBase()), k = ha === 'greater' ? [0, 2.6] : ha === 'less' ? [2.6, 0] : [2.6, 2.6];
+      if(c.kind !== 'mean' && S.pa != null){ if(ha !== 'greater') k[0] = Math.max(k[0], (c.p0 - S.pa) / seB + 1e-9); if(ha !== 'less') k[1] = Math.max(k[1], (S.pa - c.p0) / seB + 1e-9); } return k; }
+    function paSide(ha){ var c = S.sc; return c.kind !== 'mean' && S.pa != null && ((ha === 'greater' && S.pa < c.p0) || (ha === 'less' && S.pa > c.p0)); }
     function paRange(){ var c = S.sc, seB = Math.sqrt(c.p0 * (1 - c.p0) / nBase()), k = S.kk || kFor(S.ha); return [Math.max(0.01, M.round(c.p0 - k[0] * seB, 3)), Math.min(0.99, M.round(c.p0 + k[1] * seB, 3))]; }
     function sdAt(p, n){ return Math.sqrt(p * (1 - p) / n); }
     // tab 2's axis at sample size n: the null heap and the true heap anywhere in its range fit, so a drag never zooms
@@ -471,7 +473,7 @@
       P.lA = mk('text', 'pv2-lab is-h0', { 'text-anchor': 'middle' }, gLabs); P.lB = mk('text', 'pv2-lab is-tru', { 'text-anchor': 'middle' }, gLabs);
       P.rjR = mk('text', 'pv2-lab is-rej', null, gLabs); P.rjL = mk('text', 'pv2-lab is-rej', null, gLabs);
       P.tA = mk('text', 'pv2-lab is-alp', null, gLabs); P.tP = mk('text', 'pv2-lab is-pow', null, gLabs); P.tB = mk('text', 'pv2-lab is-beta', null, gLabs);
-      P.an = mk('text', 'pv2-an', { x: g.l - 8, y: g.yb + (g.phone ? 29 : 32), 'text-anchor': 'end' }, gBack); P.an.textContent = 'p̂'; P.names = [P.an];
+      P.an = mk('text', 'pv2-an', { x: g.l - 8, y: g.yb + (g.phone ? 36 : 40), 'text-anchor': 'end' }, gBack); P.an.textContent = 'p̂'; P.names = [P.an];
       P.tickPool = [];
     }
 
@@ -646,16 +648,16 @@
       if(both) xb = clamp(X(c.p0), (side > 0 ? g.l - g.nameW : cx + 10) + wb / 2, (side > 0 ? cx - 10 : g.r + 6) - wb / 2);
       else xb = side > 0 ? Math.max(cx - 6 - wb / 2, g.l - g.nameW + wb / 2) : Math.min(cx + 6 + wb / 2, g.r + 6 - wb / 2);
       at(P.tB, { x: xb, y: y2B, 'text-anchor': 'middle' }); stx(P.tB, tb);
-      // the ruler: ticks of p̂ for this frame's zoom (a pool of elements, reused)
-      var st = niceStep((hi - lo) / (g.W < 420 ? 5 : 8)), dd = Math.max(2, decs(st)), i = 0, ty = g.yb + (g.phone ? 29 : 32), kx = X(d.pa);
+      // the ruler: ticks of p̂ for this frame's zoom (a pool of elements, reused). Its numbers sit low enough to clear the
+      // knob (dot bottom yb + 19, number tops yb + 26 / 31), so the number under the true p always shows
+      var st = niceStep((hi - lo) / (g.W < 420 ? 5 : 8)), dd = Math.max(2, decs(st)), i = 0, ty = g.yb + (g.phone ? 36 : 40);
       for(var v = Math.ceil(lo / st - 1e-9) * st; v <= hi + 1e-9; v += st){
         var x = X(v); if(x < g.l + 6 || x > g.r - 2) continue;
         var tk = P.tickPool[i] || (P.tickPool[i] = { l: mk('line', 'pv2-tick', null, P.ticks), t: mk('text', 'pv2-tl', { 'text-anchor': 'middle' }, P.ticks) });
         at(tk.l, { x1: x, y1: g.yb + 12, x2: x, y2: g.yb + 18 }); at(tk.t, { x: x, y: ty }); stx(tk.t, minus((+v.toPrecision(10)).toFixed(dd)));
-        tk.l.style.display = ''; tk.t.style.display = Math.abs(x - kx) > tw(tk.t.textContent, 12.5, 700) / 2 + (g.phone ? 19 : 21) ? '' : 'none'; i++;
+        tk.l.style.display = ''; tk.t.style.display = ''; i++;
       }
       for(; i < P.tickPool.length; i++){ P.tickPool[i].l.style.display = 'none'; P.tickPool[i].t.style.display = 'none'; }
-      P.an.style.visibility = kx - g.l > 26 ? '' : 'hidden';
       sTitle.textContent = 'Two heaps of samples of ' + Math.round(d.n) + ': above, if p = ' + c.p0 + '; below, if the true p is ' + F(d.pa, 3) + '. The band past the cutoff is where we reject the null hypothesis: it holds ' + A2(d.alpha) + ' of the upper heap (Type I error) and ' + F(d.power, 3) + ' of the lower heap (the power).';
       return d;
     }
@@ -731,7 +733,9 @@
       pick: function(x){ if(!G || S.tab !== 'e') return null; var rg = paRange(); return clamp(M.round(G.V(x), 3), rg[0], rg[1]); },
       keys: function(v, k, big){ var s = big ? 0.01 : 0.001, rg = paRange(); if(k === 'ArrowRight' || k === 'ArrowUp') return clamp(M.round(v + s, 3), rg[0], rg[1]); if(k === 'ArrowLeft' || k === 'ArrowDown') return clamp(M.round(v - s, 3), rg[0], rg[1]); if(k === 'PageUp') return clamp(M.round(v + 0.01, 3), rg[0], rg[1]); if(k === 'PageDown') return clamp(M.round(v - 0.01, 3), rg[0], rg[1]); return undefined; },
       dir: function(){ return 0; },
-      valuetext: function(v){ var e = PV.errors({ p0: S.sc.p0, n: S.n, ha: S.ha }, S.alpha, v); return 'true p = ' + F(v, 3) + ', power ' + F(e.power, 3); },
+      valuetext: function(v){ var e = PV.errors({ p0: S.sc.p0, n: S.n, ha: S.ha }, S.alpha, v);
+        if(Math.abs(v - S.sc.p0) < 0.0005) return 'true p = p₀ = ' + F(v, 3) + ', so the null hypothesis is true: the test rejects with probability α, ' + A2(S.alpha) + ', and each rejection is a Type I error';
+        return 'true p = ' + F(v, 3) + ', power ' + F(e.power, 3) + ', Type II error probability ' + F(e.typeII, 3); },
       onStart: function(){ hideCue(true); if(fromPow == null) fromPow = { pa: S.pa, pow: PV.errors({ p0: S.sc.p0, n: S.n, ha: S.ha }, S.alpha, S.pa).power }; },
       onInput: function(v){ S.pa = v; S.pre = ''; tween('pa', v, kE.dragging() ? 0 : 240, easeOut); go(); },
       onEnd: function(){ endE(); } };
@@ -746,7 +750,7 @@
       kP.knob.setAttribute('aria-label', (isMean() ? 'Our sample mean' : 'Our sample proportion') + ': drag along the axis');
       kE.knob.setAttribute('aria-label', 'The true proportion: drag along the axis');
     }
-    function placeKnob(){ kP.hide(S.tab !== 'p'); kE.hide(S.tab !== 'e'); kP.place(); kE.place(); if(cue.active()) cue.place(); }
+    function placeKnob(){ kP.hide(S.tab !== 'p'); kE.hide(S.tab !== 'e'); kP.place(); kE.place(); if(cue.active()) cue.place(); if(cue2.active()) cue2.place(); }
     function setObs(v, dur){ S.v = v; S.pre = ''; if(!isMean()) S.ph = v / S.n; tween('obs', obsOf(v), dur, easeOut); go(); }
     function endP(){
       var from = fromP; fromP = null; if(from == null) return;
@@ -765,8 +769,10 @@
     haBox.addEventListener('click', function(e){ var b = e.target.closest('[data-ha]'); if(!b) return; hideCue(true); setHa(b.getAttribute('data-ha')); tourDid('ha'); });
     function setHa(h){
       if(h === S.ha) return;
-      var old = PV.test(scen()).p;
+      var old = PV.test(scen()).p, toP0 = paSide(h);
       S.ha = h; S.pre = ''; pressAll();
+      // a one sided Hₐ that leaves the true p on H₀'s side brings it to p₀ (H₀ true there): never power on the wrong side
+      if(toP0){ S.pa = S.sc.p0; kE.value(S.pa); if(S.tab === 'e') tween('pa', S.pa, 520); else Dr.pa = S.pa; }
       var NM = nullOf(S.n);
       if(S.tab === 'p'){
         tween('wR', h !== 'less' ? 1 : 0, 520); tween('wL', h !== 'greater' ? 1 : 0, 520); tween('k2', h === 'two' ? 1 : 0, 520);
@@ -848,13 +854,19 @@
       haBox.hidden = v !== 'p'; stepBox.hidden = v !== 'e'; alBox.hidden = v !== 'e';
       sceneBox.setAttribute('data-tab', v);
       fade(); G = null; relayout(true); refHtml(); tourDid('tab');
+      if(cue.active()) cue.hide(false);
+      setTimeout(cueShow, 60);
     }
 
     /* ---------------------------------------------------- the first visit cue and "Show me how" */
     var cueO = { key: 'apstat-p-value-explorer', text: 'Drag the flag', side: 'left',
       at: function(){ if(!G || S.tab !== 'p') return [0, 0]; var x = G.X((Dr.obs - G.NM.c) / G.NM.se), left = x > G.W / 2; cueO.side = left ? 'left' : 'right'; var b = layer.el.querySelector('.tk2-cue'); if(b) b.className = 'tk2-cue is-' + cueO.side; return [x + (left ? -20 : 20), G.yb - (G.phone ? 26 : 32)]; } };
     var cue = K.cue(layer, cueO);
-    function hideCue(used){ if(used) S.touched = true; if(cue.active()) cue.hide(used); }
+    // tab 2 has its own one time cue on the true p's knob (only one cue at a time: each shows on its own tab)
+    var cue2O = { key: 'apstat-p-value-explorer-true', text: 'Drag the true p', side: 'left',
+      at: function(){ if(!G || S.tab !== 'e' || G.X == null) return [0, 0]; var x = G.X(Dr.pa), left = x > G.W / 2; cue2O.side = left ? 'left' : 'right'; var b = layer.el.querySelector('.tk2-cue'); if(b) b.className = 'tk2-cue is-' + cue2O.side; return [x + (left ? -20 : 20), G.yb - (G.phone ? 26 : 32)]; } };
+    var cue2 = K.cue(layer, cue2O);
+    function hideCue(used){ if(used){ if(S.tab === 'e') S.touchedE = true; else S.touched = true; } if(cue.active()) cue.hide(used); if(cue2.active()) cue2.hide(used); }
     var tour = K.tour({ key: 'apstat-p-value-explorer', label: 'Show me how', steps: [
       { id: 'drag', text: 'Drag the flag: it is our sample’s result. The heap is every sample we could get if H₀ were true; the lit part, at least as extreme as ours, is the p-value.', target: function(){ return S.tab === 'p' ? kP.knob : tabs.el; } },
       { id: 'ha', text: 'Hₐ picks which way counts as extreme: one tail, or both tails for ≠.', target: function(){ return S.tab === 'p' ? haBox : tabs.el; } },
@@ -909,9 +921,9 @@
       var side = S.ha === 'greater' ? 'or more' : S.ha === 'less' ? 'or less' : 'or farther from ' + v0 + u + ' in either direction';
       var x = '<p class="pv2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use it, step by step.</p>';
       x += '<h3>What you are looking at</h3><p><b>The study.</b> ' + esc(c.story || '') + ' ' + tx('$H_0: ' + sym + ' = ' + v0 + '$, $H_a: ' + sym + ' ' + PV.HA_TEX[S.ha] + ' ' + v0 + '$') + ', with ' + tx('$\\alpha = ' + A2(S.alpha) + '$') + '.</p>';
-      x += '<p><b>The heap</b> is every sample of ' + S.n + ' we could get if ' + tx('$H_0$') + ' were true, each ' + esc(c.tokenWord || 'token') + ' standing for many samples, piled at its ' + (mean ? 'sample mean' : 'sample proportion') + ': the null distribution, ' + (mean ? 'a ' + tx('$t$') + ' distribution with ' + tx('$df = n - 1 = ' + (S.n - 1) + '$') + ' on the scale of ' + tx('$\\bar{x}$') : 'the normal model with mean ' + tx('$p_0 = ' + c.p0 + '$') + ' and SD ' + tx('$\\sqrt{p_0(1 - p_0)/n} = ' + F(t.se, 4) + '$')) + '. Its height at each value shows how often that result comes up by chance. <b>The flag</b> is our sample’s result.</p>';
+      x += '<p><b>The heap</b> is every sample of ' + S.n + ' we could get if ' + tx('$H_0$') + ' were true, each ' + esc(c.tokenWord || 'token') + ' standing for many samples, piled at its ' + (mean ? 'sample mean' : 'sample proportion') + ': the null distribution, ' + (mean ? 'the ' + tx('$t$') + ' distribution with ' + tx('$df = n - 1 = ' + (S.n - 1) + '$') + ' for ' + tx('$t = \\frac{\\bar{x} - \\mu_0}{s/\\sqrt{n}}$') + ', drawn on the ' + tx('$\\bar{x}$') + ' scale' : 'the normal model with mean ' + tx('$p_0 = ' + c.p0 + '$') + ' and SD ' + tx('$\\sqrt{p_0(1 - p_0)/n} = ' + F(t.se, 4) + '$')) + '. Its height at each value shows how often that result comes up by chance. <b>The flag</b> is our sample’s result.</p>';
       x += '<h3>The p-value</h3><p>The lit part of the heap is every sample at least as extreme as ours in the direction ' + tx('$H_a$') + ' names (' + (S.ha === 'two' ? 'both tails, beyond ours and its mirror image on the other side' : S.ha === 'greater' ? 'the right tail' : 'the left tail') + '). Its share of the whole heap is the p-value, ' + PXW(t.p) + '. <b>In context:</b> assuming ' + esc(param) + ' is ' + v0 + u + ', there is ' + probA(t.p) + ' of getting a sample ' + (mean ? 'mean' : 'proportion') + ' of ' + obsT + ' ' + side + ' by chance in a random sample of ' + S.n + '.</p>';
-      x += '<p>A p-value is <b>not</b> the probability that ' + tx('$H_0$') + ' is true: it is computed assuming ' + tx('$H_0$') + ' is true. A two sided test counts both tails, so its p-value is twice the one sided one. A very small p-value (shown as < 0.0001) lights a tail too thin to see.</p>';
+      x += '<p>A p-value is <b>not</b> the probability that ' + tx('$H_0$') + ' is true: it is computed assuming ' + tx('$H_0$') + ' is true. A two sided test counts both tails, so its p-value is twice the area of the tail beyond our result. A very small p-value (shown as < 0.0001) lights a tail too thin to see.</p>';
       x += '<p><b>Decide and conclude.</b> Because the p-value ' + (t.p < 0.00005 ? '(less than 0.0001)' : t.p > 0.99995 ? '(greater than 0.9999)' : 'of ' + PX(t.p)) + ' is ' + (rej ? 'less' : 'greater') + ' than ' + tx('$\\alpha = ' + A2(S.alpha) + '$') + ', we ' + (rej ? 'reject' : 'fail to reject') + ' ' + tx('$H_0$') + '. There ' + (rej ? 'is' : 'is not') + ' convincing evidence that ' + esc(param) + ' is ' + PV.HA_WORD[S.ha] + ' ' + v0 + u + '. Failing to reject never proves ' + tx('$H_0$') + '.</p>';
       if(!mean){
         var eq0 = Math.abs(S.pa - c.p0) < 0.0005;
@@ -980,7 +992,9 @@
       setTimeout(function(){ fitHeight(); relayout(); cueShow(); }, 60);
     }
     function cueShow(){
-      if(S.mode !== 'explore' || S.tab !== 'p' || !G || S.touched || cue.active()) return;
+      if(S.mode !== 'explore' || !G || cue.active() || cue2.active() || tour.active()) return;
+      if(S.tab === 'e'){ if(!S.touchedE) cue2.show(); return; }
+      if(S.touched) return;
       try{ if(localStorage.getItem('tk2c:' + cueO.key)) return; }catch(e){}
       cue.show();
     }
@@ -998,7 +1012,7 @@
       _t: { S: S, Dr: Dr, P: function(){ return P; }, G: function(){ return G; }, busy: busy, finish: function(){ finish(); paint(); settled(); }, drawnP: function(){ return drawnP(); }, drawnE: function(){ return drawnE(); },
         setSc: function(id){ setSc(id, true); }, setTab: function(v){ tabs.value(v); setTab(v); }, setHa: setHa, setAlpha: setAlpha, setN: function(n){ setN(n, true); }, typeN: function(n){ setN(n, false); },
         obs: function(v){ fromP = PV.test(scen()).p; kP.value(v); setObs(v, 240); endP(); }, pa: function(v){ oE.onStart(); kE.value(v, true); oE.onEnd(); },
-        reset: function(){ bReset.click(); }, cause: cause, cue: cue, tour: tour, kP: kP, kE: kE, obsRange: obsRange, paRange: paRange, relayout: relayout,
+        reset: function(){ bReset.click(); }, cause: cause, cue: cue, cue2: cue2, tour: tour, kP: kP, kE: kE, obsRange: obsRange, paRange: paRange, relayout: relayout,
         go: function(m){ var b = document.querySelector('.bt-mode[data-m="' + m + '"]'); if(b) b.click(); } }
     };
   }
@@ -1065,7 +1079,7 @@
       conclude: tx('Evidence language, $H_a$ in context, about the population parameter.'),
       shade: 'The p-value is the area as extreme as the dot or more, in the direction of the alternative.',
       meaning: 'A p-value assumes the null hypothesis is true and asks how often a result this extreme or more would happen by chance.',
-      sides: 'A two-sided test counts both tails, so its p-value is twice the one-sided value.',
+      sides: 'A two-sided test counts both tails, so its p-value is twice the area of the tail beyond the observed value.',
       which: 'Rejecting can only be a Type I error; failing to reject can only be a Type II error.',
       typeI: 'A Type I error rejects a null hypothesis that is true. Put that in the words of this study.',
       pI: 'The chance of a Type I error is the significance level α, set before the data.',

@@ -121,9 +121,10 @@ cloth (2 lines), the ruler's numbers (5 to 9) and z row, the knob. Tab 2: 2 heap
    counts; 5 to 200 for the mean).
 4. Tab 2 shows the two proportion studies only: choosing it with the battery study switches to the library bond with a
    lead in the cause line, and the battery option is disabled there ("(p-value tab)"), as the old tool did.
-5. The true p's range is 2.6 SE (at the study's own n) toward Hₐ and 0.5 SE the other way (both ways for ≠; the old
-   slider allowed ± 5 SE), and tab 2's ruler zooms with n and Hₐ so both heaps fit; n and Hₐ never move the true p
-   (review round 1).
+5. The true p's range is 2.6 SE (at the study's own n) toward Hₐ and stops at p₀ on the other side (2.6 SE both ways
+   for ≠; the old slider allowed ± 5 SE): a true p on H₀'s side of a one sided Hₐ makes H₀ true, so it has no power or
+   Type II error to show (recheck 1 must fix). Tab 2's ruler zooms with n and Hₐ so both heaps fit; n never moves the
+   true p, and an Hₐ change moves it only when it would sit on H₀'s side, to p₀ (Type I view).
 6. Two sided: one pill "p-value … (both tails)" over the centre; no mirror line. In tab 2 the α tag reads α/2 beside
    the cutoff on the truth's side, and the power tag counts both bands ("?" says so).
 7. A tiny p-value lights a tail too thin to see; no minimum drawn width (it would break lit share = p-value); the pill
@@ -244,3 +245,14 @@ AP Stats tests 167 pass, content check 0 failing, `build-apstat`, `build-apcalc`
 `check-weight`. Perf on a loaded machine (load average 3.3 to 3.7), CPU x4, same run: flag drag p95 33.4 ms at 390 and
 49.9 ms at 1440; true p drag p95 33.3 ms at both; n zoom p95 50.0 ms at 390 and 66.7 ms at 1440 (medians 16.7 ms);
 the flagship's fertilizer drag p95 100 and 150 ms. The n zoom at 1440 still wants a quiet machine re-time.
+
+## Recheck 1 fixes (2026-12-07)
+
+Must fix: tab 2's true p range stops at p₀ on H₀'s side of a one sided Hₐ (`kFor`: `[0, 2.6]` / `[2.6, 0]`, ≠
+unchanged), and an Hₐ change that would leave the true p on H₀'s side brings it to p₀ (`paSide`, `setHa`) in place of
+widening the range, so power, β and "Type II" never show while H₀ is true (decision 5).
+Should fix, all done: the knob's `aria-valuetext` at p₀ uses the Type I wording (and adds the Type II probability
+elsewhere); "?" says a two sided p-value is "twice the area of the tail beyond our result" (the drill hint likewise);
+tab 2's ruler numbers sit below the knob (yb + 36 / 40) so the number under the true p always shows and none is hidden;
+tab 2 has its own one time cue "Drag the true p" (`cue2`, key `apstat-p-value-explorer-true`, shown on its tab only);
+the battery "?" says "the t distribution with df = 24 for t = (x̄ − μ₀)/(s/√n), drawn on the x̄ scale".
