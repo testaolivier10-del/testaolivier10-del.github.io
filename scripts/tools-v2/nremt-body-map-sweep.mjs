@@ -338,7 +338,11 @@ async function runFrames() {
       // recheck 2026-12: every ringed spot is in view, clear of the picker, Reset view and the bar
       const blocks = ['.ls-pills .ls-pick', '.bv-reset', '.bm2-spot-bar'].flatMap(sel => [...document.querySelectorAll(sel)]).filter(e => e.offsetParent).map(e => e.getBoundingClientRect());
       for (let i = 0; i < 200; i++) {
-        const ring = document.querySelector('.bm2-spot-ring').getBoundingClientRect(), p = V.project(key), c = cv.getBoundingClientRect();
+        // a part out of view brings the camera round: the ring waits for it, then must show, in view and clear
+        for (let k = 0; k < 60 && (V.flying() || document.querySelector('.bm2-spot-ring').hidden); k++) await new Promise(r => setTimeout(r, 50));
+        const rg = document.querySelector('.bm2-spot-ring');
+        if (rg.hidden) return 'hidden ring';
+        const ring = rg.getBoundingClientRect(), p = V.project(key), c = cv.getBoundingClientRect();
         const rx = ring.left + ring.width / 2, ry = ring.top + ring.height / 2;
         if (ry < 0 || ry > innerHeight || blocks.some(r => rx > r.left && rx < r.right && ry > r.top && ry < r.bottom)) return 'hidden ring';
         const on = p && Math.abs(ring.left + ring.width / 2 - (c.left + p.x)) < 2 && Math.abs(ring.top + ring.height / 2 - (c.top + p.y)) < 2;

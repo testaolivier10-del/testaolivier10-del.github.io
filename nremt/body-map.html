@@ -770,17 +770,18 @@ document.addEventListener('DOMContentLoaded', function(){
   const spBar = spot.querySelector('.bm2-spot-bar'), spGo = spot.querySelector('.bm2-spot-go'), spN = spot.querySelector('.bm2-spot-n'),
     spLive = spot.querySelector('.tk2-sr');
   function spSay(t){ spLive.textContent = ''; setTimeout(() => { spLive.textContent = t; }, 30); }
-  function spList(){
-    /* every part in play drawn in front of the camera and in the clear part of the picture (inside the stage, not
-       under the picker, Reset view, the legend or this bar: recheck 2026-12, a ring sat behind the picker), top to
-       bottom, then left to right */
-    const cv = viewerEl.querySelector('canvas'); if (!cv) return [];
-    const c = cv.getBoundingClientRect(), h = qStage.getBoundingClientRect();
+  /* the clear part of the picture: inside the stage, not under the picker, Reset view, the legend or this bar
+     (recheck 2026-12: a ring sat behind the picker) */
+  function spClear(x, y){
+    const h = qStage.getBoundingClientRect();
     const blocks = ['.ls-pills .ls-pick', '.bv-reset', '.legend', '.bm2-spot-bar'].map(sel => [...document.querySelectorAll(sel)])
       .flat().filter(e => e.offsetParent && !e.hidden).map(e => e.getBoundingClientRect()).filter(r => r.width && r.bottom > h.top && r.top < h.bottom);
-    const clear = (x, y) => x > h.left + 10 && x < h.right - 10 && y > h.top + 10 && y < h.bottom - 10 &&
+    return x > h.left + 10 && x < h.right - 10 && y > Math.max(h.top, 0) + 10 && y < Math.min(h.bottom, innerHeight) - 10 &&
       blocks.every(r => x < r.left - 8 || x > r.right + 8 || y < r.top - 8 || y > r.bottom + 8);
-    return pool().map(k => ({ k, p: viewer.project(k) })).filter(x => x.p && x.p.front !== false && clear(c.left + x.p.x, c.top + x.p.y))
+  }
+  function spList(){
+    // every part in play, top to bottom, then left to right, as the body is drawn when pointing starts
+    return pool().map(k => ({ k, p: viewer.project(k) })).filter(x => x.p && x.p.front !== false)
       .sort((a, b) => (Math.round(a.p.y / 24) - Math.round(b.p.y / 24)) || (a.p.x - b.p.x)).map(x => x.k);
   }
   function spPlace(){
@@ -788,15 +789,24 @@ document.addEventListener('DOMContentLoaded', function(){
     const p = viewer.project(SP.list[SP.i]), cv = viewerEl.querySelector('canvas');
     if (!p || !cv) { spRing.hidden = true; return; }
     const c = cv.getBoundingClientRect(), h = qStage.getBoundingClientRect(), r = Math.max(14, Math.min(48, (p.r || 10) + 8));
+    // a ring only where it can be seen (while the camera brings a part into view it waits)
+    if (!spClear(c.left + p.x, c.top + p.y)) { spRing.hidden = true; return; }
     spRing.style.width = spRing.style.height = (2 * r) + 'px';
     spRing.style.transform = 'translate(' + Math.round(c.left - h.left + p.x - r) + 'px,' + Math.round(c.top - h.top + p.y - r) + 'px)';
     spRing.hidden = false;
   }
+  // a part out of view (cut off at the edge, or under a control): the camera turns to it, with its region round it
+  function spShow(k){
+    const p = viewer.project(k), cv = viewerEl.querySelector('canvas'); if (!cv) return;
+    const c = cv.getBoundingClientRect();
+    if (!p || !spClear(c.left + p.x, c.top + p.y)) { viewer.frame([k], 4); SP.moved = true; }
+  }
   function spStep(d){
     if (!SP.list.length) SP.list = spList();
-    if (!SP.list.length) { spSay('No part is in view: Reset view, then try again.'); return; }
+    if (!SP.list.length) { spSay('The body is still loading.'); return; }
     SP.i = (SP.i + d + SP.list.length) % SP.list.length;
     viewer.highlight([SP.list[SP.i]]);
+    spShow(SP.list[SP.i]);
     spN.textContent = 'Spot ' + (SP.i + 1) + ' of ' + SP.list.length;
     spSay('Spot ' + (SP.i + 1) + ' of ' + SP.list.length + ', ringed on the body. Choose to answer with it.');
     spPlace();
@@ -805,6 +815,9 @@ document.addEventListener('DOMContentLoaded', function(){
     SP.on = false; SP.i = -1; SP.list = [];
     spBar.hidden = true; spGo.hidden = false; spRing.hidden = true;
     viewer.highlight([]);
+    // Stop puts back the whole body if pointing turned the camera
+    if (focusGo && SP.moved) viewer.reset();
+    SP.moved = false;
     if (focusGo) spGo.focus();
   }
   spGo.addEventListener('click', () => {
