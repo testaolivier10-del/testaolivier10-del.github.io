@@ -15,3 +15,4 @@ Budget for batch 1: 6,000,000 agent tokens. Stop starting new agents at about 5,
 | 2026-12-08 | p-value explorer recheck 1 (BLOCK: one sided true p range) | 188,611 | 188,611 |
 | 2026-12-08 | p-value explorer recheck 1 fixes (builder) | 190,088 | 378,699 |
 | 2026-12-08 | p-value explorer recheck 2 (BLOCK: takeaways, svg title, Start over blend) | 180,983 | 559,682 |
+| 2026-12-08 | shared Test yourself navigation fix (builder) | 293,489 | 853,171 |
