@@ -277,7 +277,7 @@
     if(t.roh){
       tert(s, t, 'o', 'O', { lp: 2 });
       s.a('ha', 'H', 150, 168).t('ha', 'xa', x, 180, { lp: 3 });
-      add(rohx, { id: 'rohx-' + (i + 1), mol: s.mol(t.roh + ' + ' + hx), take: 'A 3° alcohol: protonate, water leaves, then X⁻ adds (SN1).',
+      add(rohx, { id: 'rohx-' + (i + 1), mol: s.mol(t.roh + ' + ' + hx), take: 'A 3° alcohol: protonate, water leaves, then X⁻ adds (SN1).', pos: { 1: { xa: [90, 196] }, 2: { xa: [90, 196] } },
         names: [t.roh + ' + ' + hx, t.oh2 + ' + ' + x + '⁻', t.cat + ' + H₂O + ' + x + '⁻', t.rx + x + ' + H₂O'],
         roles: { o: 'Base', ha: 'Acidic H' },
         steps: [[['o', 'ha'], ['bond:ha-xa', 'xa']], [['bond:c-o', 'o']], [['xa', 'c']]] });
@@ -405,7 +405,7 @@
    { g: 'H', x: 'OH', n: 'CH₂=CHCH(CH₃)₂', c2: 'CH₃CH⁺CH(CH₃)₂', c3: 'CH₃CH₂C⁺(CH₃)₂', p: 'CH₃CH₂C(CH₃)₂' }].forEach(function(c, i){
     var s = new Sk(), w = c.x === 'OH';
     s.a('c1', 'C', 74, 60).a('c2', 'C', 140, 96).b('c1', 'c2', 2).t('c2', 'c3', 'C', -30);
-    s.t('c3', 'm1', 'C', -90).t('c3', 'm2', 'C', 30).t('c3', 'g', c.g === 'H' ? 'H' : 'C', 90);
+    s.t('c3', 'm1', 'C', -90).t('c3', 'm2', 'C', 10).t('c3', 'g', c.g === 'H' ? 'H' : 'C', 80);
     s.a('ha', 'H', 112, 4);
     var shift = c.g === 'H' ? 'Hydride shift: 3° carbocation' : 'Methyl shift: 3° carbocation', st, names, steps;
     if(w){
@@ -418,7 +418,10 @@
       steps = [[['bond:c1-c2', 'ha', 'c1'], ['bond:ha-xa', 'xa']], [['bond:c3-g', 'c2', 'g']], [['xa', 'c3']]];
     }
     // the shifted group drawn below C2; the nucleophile then bonds to C3 where that group was
-    var pos = { 1: w ? {} : { xa: [262, 170] }, 2: { g: [140, 152], xa: [262, 170] }, 3: w ? { g: [140, 152], ow: [188.5, 124], hw: [226, 138] } : { g: [140, 152], xa: [188.5, 124] } };
+    // after the shift the positive carbon's groups are up and down, so its open side (and the new bond) is to the right
+    var pos = { 1: w ? { ow: [304, 68], hw: [340, 52], oa: [74, 150] } : { xa: [262, 170] }, 2: w ? { g: [140, 152], m2: [188.5, 124], ow: [304, 68], hw: [340, 52] } : { g: [140, 152], m2: [188.5, 124], xa: [270, 170] },
+      3: w ? { g: [140, 152], m2: [188.5, 124], ow: [244.5, 68], hw: [272, 96] } : { g: [140, 152], m2: [188.5, 124], xa: [244.5, 68] } };
+    if(w) pos[4] = { g: [140, 152], m2: [188.5, 124], ow: [244.5, 68] };
     add(rea, { id: 'rea-' + (i + 1), mol: s.mol(names[0]), names: names, pos: pos, roles: { c1: 'Nucleophile', g: c.g === 'H' ? 'Shifts' : 'Shifts' }, steps: steps,
       take: c.g === 'H' ? 'A hydride shift turns a 2° carbocation into a 3° one.' : 'A methyl shift turns a 2° carbocation into a 3° one.' });
   });
@@ -426,7 +429,9 @@
   /* Halogenation: the alkene flat, C1 (120, 110) = C2 (176, 110); X–X above; the halonium drawn as a ring. */
   function flatAlkene(s, p, q){
     s.a('c1', 'C', 120, 110).a('c2', 'C', 176, 110).b('c1', 'c2', 2);
-    s.R('c1', 'p1', p[0], 150).R('c1', 'p2', p[1], -150).R('c2', 'q1', q[0], 30).R('c2', 'q2', q[1], -30);
+    // a hydrogen on the alkene is drawn as a ball (an ethene would otherwise be a small mark beside the cards)
+    function H(k0, k, spec, ang){ if(spec) s.R(k0, k, spec, ang); else s.t(k0, k, 'H', ang); }
+    H('c1', 'p1', p[0], 150); H('c1', 'p2', p[1], -150); H('c2', 'q1', q[0], 30); H('c2', 'q2', q[1], -30);
   }
   var FLAT = {
     ethene: { n: 'CH₂=CH₂', p: ['', ''], q: ['', ''], pre: '', post: '' },
@@ -464,7 +469,7 @@
     var a = FLAT[c[0]], x = c[1], s = new Sk(), ion = x === 'Br' ? 'Bromonium ion' : 'Chloronium ion';
     flatAlkene(s, a.p, a.q);
     s.a('xa', x, 148, 46, { lp: 3 }).t('xa', 'xb', x, -90, { lp: 3 });
-    s.a('ow', 'O', 214, 186, { lp: 2 }).t('ow', 'hw', 'H', 30).a('ob', 'O', 300, 196, { lp: 2 });
+    s.a('ow', 'O', 224, 172, { lp: 2 }).t('ow', 'hw', 'H', 20).a('ob', 'O', 300, 150, { lp: 2 });
     add(hh, { id: 'hh-' + (i + 1), mol: s.mol(a.n + ' + ' + x + '₂ + 2 H₂O'),
       names: [a.n + ' + ' + x + '₂ + 2 H₂O', ion + ' + ' + x + '⁻ + 2 H₂O', c[2] + ' + ' + x + '⁻ + H₂O', c[3] + ' + H₃O⁺ + ' + x + '⁻'],
       roles: { c1: 'Nucleophile', xa: 'Electrophile' },
@@ -484,7 +489,11 @@
     var s = new Sk(), x = c[2].slice(1);
     s.a('c1', 'C', 110, 100).t('c1', 'c2', 'C', 0, { n: 3 }).R('c2', 'c3', c[1], 0, -60);
     s.a('ha', 'H', 96, 44).t('ha', 'xa', x, -150, { lp: 3 });
-    add(hxy, { id: 'hxy-' + (i + 1), mol: s.mol(c[0] + ' + ' + c[2]),
+    var et = c[1] === 'Et';
+    var pos = { 1: { c2: [164, 110], c3: [220, 110], c32: et ? [248, 61.5] : undefined, xa: [70, 170] },
+                2: { c2: [159, 128], c3: [208, 100], c32: et ? [236, 51.5] : undefined, xa: [159, 184] } };
+    [1, 2].forEach(function(k){ if(!et) delete pos[k].c32; });
+    add(hxy, { id: 'hxy-' + (i + 1), mol: s.mol(c[0] + ' + ' + c[2]), pos: pos,
       names: [c[0] + ' + ' + c[2], c[3] + ' + ' + x + '⁻', c[4]], roles: { c1: 'Nucleophile', ha: 'Electrophile' },
       steps: [[['bond:c1-c2', 'ha', 'c1'], ['bond:ha-xa', 'xa']], [['xa', 'c2']]] });
   });

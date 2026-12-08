@@ -139,6 +139,8 @@ async function pushArrow(page, ar) {
     if (ar.from.startsWith('bond:')) { const st = v.S.cur, bk = ar.from.slice(5).split('-'), bd = st.bonds.find(x => (x.a === bk[0] && x.b === bk[1]) || (x.a === bk[1] && x.b === bk[0]));
       const key = 'bond:' + bd.a + '-' + bd.b; f = bd.order > 1 ? A.pis[key] : A.bonds[key]; f = { x: f.mx, y: f.my }; }
     else f = A.lps[ar.from][0];
+    // a bond that attacks with one end (a π bond, a shifting σ bond) is grabbed near that end, as a student would
+    if (ar.end && ar.from.startsWith('bond:')) { const bk = ar.from.slice(5).split('-'), e = A.atoms[ar.end], o = A.atoms[bk[0] === ar.end ? bk[1] : bk[0]]; f = { x: e.x + (o.x - e.x) * 0.22, y: e.y + (o.y - e.y) * 0.22 }; }
     let t = ar.to.startsWith('bond:') ? (A.bonds[ar.to] || A.bonds[rev(ar.to)]) : A.atoms[ar.to];
     t = { x: t.mx != null ? t.mx : t.x, y: t.my != null ? t.my : t.y };
     return [r.left + f.x * k, r.top + f.y * k, r.left + t.x * k, r.top + t.y * k];
@@ -153,6 +155,17 @@ async function checkStep(page, what) {
   if (!on) { fails.push(what + ': the pushed arrows did not register (Check is off)'); return false; }
   await page.locator('.ap2-check').click(); return true;
 }
+// Explore: open a mechanism by id (pick its type, then New molecule until it is shown)
+async function goMech(page, id) {
+  const t = await page.evaluate((id) => { const M = window.OchemArrowModel; return M.mechById(id).typeId; }, id);
+  await page.locator('.rs2-pick select').selectOption(t); await page.waitForTimeout(100);
+  for (let i = 0; i < 60; i++) {
+    if (await page.evaluate((id) => window.OchemArrowModel.view.S.id === id, id)) return;
+    await page.locator('.ap2-new').click(); await page.waitForTimeout(60);
+  }
+  fails.push('could not reach ' + id + ' with New molecule');
+}
+const ALLX = args.includes('--all'), oi = args.indexOf('--only'), ONLY = oi >= 0 ? args[oi + 1].split(',') : null;
 const part = async (page, v) => { await page.locator('select.ls-pick-sel').selectOption(v); await page.waitForTimeout(220); };
 for (const w of WIDTHS) {
   const h = w <= 430 ? 844 : w <= 820 ? 1024 : w >= 1920 ? 1080 : 900, tag = String(w).padStart(4, '0');
@@ -184,12 +197,17 @@ for (const w of WIDTHS) {
     if (w <= 640) heights.add(r.causeH);
     if (r.share) lo = Math.min(lo, r.share);
   };
-  const MECHS = await page.evaluate(() => window.OchemArrowModel.MECHS.map(m => ({ id: m.id, steps: m.steps })));
+  /* Every type: its first two examples (every example with --all), every state, and each concerted step pushed
+     arrow by arrow (the first arrow held, the step made by the last). */
+  const MECHS = await page.evaluate((all) => { const M = window.OchemArrowModel; const out = [];
+    M.TYPES.forEach(t => t.examples.slice(0, all ? 999 : 1).forEach(id => { const m = M.mechById(id); out.push({ id: m.id, steps: m.steps }); })); return out; }, ALLX || !!ONLY);
+  if (ONLY) MECHS.splice(0, MECHS.length, ...MECHS.filter(m => ONLY.includes(m.id)));
   for (const m of MECHS) {
-    await page.locator('.rs2-pick select').selectOption(m.id); await page.waitForTimeout(120);
+    await goMech(page, m.id); await page.waitForTimeout(60);
     await check(`${m.id} start`);
     const n = await page.locator('.rs2-tb').count();
     for (let i = 1; i < n; i++) {
+      if (!(await page.locator(`.rs2-tb[data-i="${i}"]`).count())) await page.locator(`.rs2-tb[data-i="${i - 1}"]`).click();
       await page.locator(`.rs2-tb[data-i="${i}"]`).click(); await page.waitForTimeout(80);
       await check(`${m.id} state ${i}`);
       if (i === n - 1) await shot(page.locator('.ap2'), `${tag}-1-${m.id}-${i}.png`);
@@ -197,20 +215,23 @@ for (const w of WIDTHS) {
     // the held push of each step with two arrows: the first arrow alone, then the second completes it
     for (let s = 0; s < m.steps.length; s++) {
       if (m.steps[s].length < 2) continue;
+      for (let g = 0; g < 9 && !(await page.locator(`.rs2-tb[data-i="${s}"]`).count()); g++) { const lo = await page.evaluate(() => window.OchemArrowModel.view.S.win.from); await page.locator(`.rs2-tb[data-i="${lo}"]`).click(); await page.waitForTimeout(60); }
       await page.locator(`.rs2-tb[data-i="${s}"]`).click(); await page.waitForTimeout(80);
-      await pushArrow(page, { from: m.steps[s][0][0], to: m.steps[s][0][1] });
+      const A0 = m.steps[s][0];
+      await pushArrow(page, { from: A0[0], to: A0[1], end: A0[2] });
       const held = await page.evaluate(() => !!window.OchemArrowModel.view.S.pendingSt);
       checks++; if (!held) fails.push(`${w} ${m.id} step ${s + 1}: the first of two pushes was not held`);
       await check(`${m.id} step ${s + 1} held`);
       if (s === 0 && m.id === 'sn2-bromoethane') await shot(page.locator('.ap2'), `${tag}-2-held.png`);
-      await pushArrow(page, { from: m.steps[s][1][0], to: m.steps[s][1][1] });
+      for (const a of m.steps[s].slice(1)) await pushArrow(page, { from: a[0], to: a[1], end: a[2] });
       const on = await page.evaluate((s) => { const v = window.OchemArrowModel.view; return !v.S.pendingSt && window.OchemArrowModel.sameStructure(v.S.cur, v.S.row[s + 1].st); }, s);
       checks++; if (!on) fails.push(`${w} ${m.id} step ${s + 1}: the two pushes did not make the next state`);
       await check(`${m.id} step ${s + 1} pushed`);
     }
   }
+  if (ONLY) { await page.context().close(); continue; }
   // a push that cannot happen springs back: a carbon with no lone pair dragged onto a hydrogen
-  await page.locator('.rs2-pick select').selectOption('sn2-bromoethane'); await page.waitForTimeout(120);
+  await goMech(page, 'sn2-bromoethane'); await page.waitForTimeout(120);
   {
     const p = await page.evaluate(() => { const v = window.OchemArrowModel.view, A = v.A, r = document.querySelector('.ap2-svg').getBoundingClientRect(), k = r.width / v.L.W; return [r.left + A.atoms.c2.x * k, r.top + A.atoms.c2.y * k, r.left + A.atoms.nucO.x * k, r.top + A.atoms.nucO.y * k]; });
     await page.mouse.click(p[0], p[1]); await page.waitForTimeout(60);
@@ -220,20 +241,25 @@ for (const w of WIDTHS) {
   // Test yourself 1: Draw each step
   await page.getByRole('button', { name: 'Test yourself' }).click(); await page.waitForTimeout(250);
   await part(page, 'chal');
-  const CH = await page.evaluate(() => window.OchemArrowChallenge.CHALLENGES.map(c => ({ id: c.id, steps: c.steps })));
+  /* the seven classic challenges by id, then problems from the library: Mixed (three), and one type's pool (Claisen,
+     the longest), each reached with New problem */
+  const CH = await page.evaluate(() => window.OchemArrowChallenge.CHALLENGES.map(c => ({ id: c.id, steps: c.steps, pool: c.id })));
+  CH.push({ pool: 'mix' }, { pool: 'mix', next: true }, { pool: 'mix', next: true }, { pool: 'type:claisen' }, { pool: 'type:eas', next: true });
   for (const c of CH) {
-    await page.locator('.rs2-pick select').selectOption(c.id); await page.waitForTimeout(150);
+    if (c.next) { await page.locator('.ap2-new').click(); await page.waitForTimeout(150); }
+    else { await page.locator('.rs2-pick select').selectOption(c.pool); await page.waitForTimeout(150); }
+    if (!c.steps) { const d = await page.evaluate(() => { const v = window.OchemArrowModel.view; return { id: v.chal.def.id, steps: v.chal.def.steps }; }); c.id = d.id; c.steps = d.steps; }
     await check(`challenge ${c.id} start`);
     // a wrong check: the second arrow alone (or for a one arrow step, an arrow from the wrong source)
-    const wrong = c.steps[0].length > 1 ? c.steps[0][1] : null;
-    if (wrong) { await pushArrow(page, { from: wrong[0], to: wrong[1] }); await checkStep(page, `${w} challenge ${c.id} wrong`); await page.waitForTimeout(120);
+    const wrong = c.steps[0].length > 1 ? c.steps[0][c.steps[0].length - 1] : null;
+    if (wrong) { await pushArrow(page, { from: wrong[0], to: wrong[1], end: wrong[2] }); await checkStep(page, `${w} challenge ${c.id} wrong`); await page.waitForTimeout(120);
       const say = await page.evaluate(() => document.querySelector('#apChalSay').innerText);
       checks++; if (!/Not this step yet/.test(say)) fails.push(`${w} challenge ${c.id}: a wrong check said "${say.slice(0, 60)}"`);
       await check(`challenge ${c.id} wrong`);
       if (c.id === 'sn2') await shot(page.locator('.ls-root'), `${tag}-3-chal-wrong.png`);
       if (await page.locator('.rs2-undo').isEnabled()) await page.locator('.rs2-undo').click(); await page.waitForTimeout(80); }
     for (let s = 0; s < c.steps.length; s++) {
-      for (const a of c.steps[s]) await pushArrow(page, { from: a[0], to: a[1] });
+      for (const a of c.steps[s]) await pushArrow(page, { from: a[0], to: a[1], end: a[2] });
       if (!(await checkStep(page, `${w} challenge ${c.id} step ${s + 1}`))) break;
       await page.waitForTimeout(150);
       await check(`challenge ${c.id} step ${s + 1} checked`);
@@ -264,7 +290,7 @@ for (const w of WIDTHS) {
   // while it moves, the names and the cause line wait
   {
     const c = await open({ w, h, motion: true });
-    await c.page.locator('.rs2-pick select').selectOption('acetyl-chloride-nu'); await c.page.waitForTimeout(300);
+    await goMech(c.page, 'acetyl-chloride-nu'); await c.page.waitForTimeout(300);
     await c.page.locator('.rs2-tb[data-i="2"]').click(); await c.page.waitForTimeout(450);
     const mid = await c.page.evaluate(() => ({ wait: !!document.querySelector('.tk2-cause.is-wait') && !!document.querySelector('.rs2-labs.is-wait'), fly: document.querySelectorAll('.rs2-fly *').length }));
     states++; checks += 2;
@@ -287,7 +313,7 @@ for (const w of WIDTHS) {
   // "?" opened on a phone (it covers the stage) during a replay: the replay stops on a settled state
   if (w <= 640) {
     const c = await open({ w, h, motion: true });
-    await c.page.locator('.rs2-pick select').selectOption('acetyl-chloride-nu'); await c.page.waitForTimeout(300);
+    await goMech(c.page, 'acetyl-chloride-nu'); await c.page.waitForTimeout(300);
     await c.page.locator('.rs2-tb[data-i="2"]').click(); await c.page.waitForTimeout(400);
     await c.page.locator('.ls-bar button[aria-label*="elp"], .ls-bar .ls-help, .ls-bar button[title*="elp"]').first().click().catch(() => c.page.getByRole('button', { name: /help|reference/i }).first().click());
     await c.page.waitForTimeout(200);

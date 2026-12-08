@@ -976,7 +976,7 @@
     } else { paintStrip(); placeLabels(); }
     undoBtn.disabled = !S.pending.length && !S.hist.length;
     drawn = true;
-    view.L = L; view.A = mainA; view.S = S; view.T = mainT;
+    view.L = L; view.A = mainA; view.S = S; view.T = mainT; view.chal = chal;
   }
   function placeHit(){
     var b = L.main;
@@ -1536,12 +1536,22 @@
       '<p><span class="rs2-sw is-warn"></span><b>Amber ring:</b> an atom past its octet, with its electron count ("10 e⁻" on carbon, "4 e⁻" on hydrogen). The push is held: in the same step a bond to that atom has to break (draw the second arrow). That is how a one step mechanism such as SN2 or a proton transfer is drawn.</p>' +
       '<p><b>A push that cannot happen springs back</b> (red), with the reason: an atom with no lone pair cannot give one; electrons move only along bonds that connect; a bond has one pair to give. A push that is legal but rarely happens (a primary carbocation, hydroxide leaving) is made, with a note.</p>' +
       '<p><b>The atoms move</b> when a step joins or splits species: a group that has broken away drifts off, a new bond pulls its partner in. Positions are a sketch, not geometry: no angles change, so the backside attack and inversion of an SN2 are not drawn.</p>' +
-      '<p><b>The steps row</b> shows this mechanism’s states, start to product, from the textbook arrows. Tap one to watch its arrows. Pushes of your own that reach a state light its card.</p>' +
+      '<p><b>The steps row</b> shows this mechanism’s states, start to product, from the textbook arrows. Tap one to watch its arrows. Pushes of your own that reach a state light its card. A long mechanism shows the states around the one on the board (“2–4 of 5” in the heading): tap the first or last card to move along.</p>' +
       '<p>The balls and their sizes are a model, not to scale. A ball marked CH₃ stands for the whole group.</p>' +
     '</div></details>' +
+    '<details class="tool-more"><summary>What this tool covers</summary><div class="ap2-ref-p" id="apCover"></div></details>' +
     '<details class="tool-more"><summary>Using the keyboard</summary><p class="ap2-ref-p">On the picture, the arrow keys go through what can move (lone pairs, π bonds, then bonds) and Enter picks one; the arrow keys then go through where it can go and Enter pushes. Esc cancels; Backspace undoes.</p></details>' +
     '<details class="tool-more" id="apBuildBox"><summary>Build your own</summary><div id="apBuilder"></div><div id="apBuildMsg"></div><div id="apSend"></div></details>');
 
+  /* What this tool covers: every type, with its number of problems, and what it leaves out */
+  (function(){
+    var el = ref.querySelector('#apCover'); if(!el) return;
+    var gs = []; TYPES.forEach(function(t){ if(gs.indexOf(t.group) < 0) gs.push(t.group); });
+    var n = MECHS.filter(function(m){ return m.typeId; }).length;
+    el.innerHTML = '<p>' + TYPES.length + ' mechanism types, ' + n + ' problems. Pick a type under Mechanism; New molecule shows the same mechanism on another molecule or reagent. Test yourself, Draw each step, draws from all of them.</p>' +
+      gs.map(function(g){ return '<p><b>' + esc(g) + ':</b> ' + TYPES.filter(function(t){ return t.group === g; }).map(function(t){ return esc(t.label) + ' (' + t.examples.length + ')'; }).join(', ') + '.</p>'; }).join('') +
+      '<p><b>Not here:</b> radical mechanisms (a fishhook arrow moves one electron; this board moves pairs), and mechanisms whose reagents hold metals the board cannot draw as atoms (oxymercuration, hydroboration, ozonolysis). Where a textbook leaves the metal out, so does this: H⁻ stands for NaBH₄ or LiAlH₄, CH₃⁻ for CH₃MgBr.</p>';
+  })();
   /* "?" is filled after the frame (it is behind a button; the formal charge table and the 3D link need a little work) */
   var refT = 0;
   function refLater(){ if(refT) return; var idle = window.requestIdleCallback || function(f){ return setTimeout(f, 120); }; refT = idle(function(){ refT = 0; refNow(); }, { timeout: 600 }); }
