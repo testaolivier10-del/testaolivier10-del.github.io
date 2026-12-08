@@ -100,7 +100,9 @@ const SHELL_BUDGETS = [
      line); measured 34.1 KB. */
   /* 34.6 -> 35 (tools v2 AP Psych brain map merged on top, 2026-11-24): K.spots under(), the part drawn under the
      finger; measured 34.6 KB with both. */
-  ['assets/course/kit2', 35],
+  /* 35 -> 36 (tools v2 Test yourself navigation review, 2026-12-07): the "More below" cue and the natural height
+     Test yourself stage on phones (tools audit 2026-12, data hidden in the stage); measured 35.5 KB. */
+  ['assets/course/kit2', 36],
   /* A&P Predict the change's Explore, tools/predict-explore.js and .css (docs/tools-v2-anp-predict-brief.md): loaded only
      by that tool's page (its landing), so it is its own shell, not part of every A&P page's (review round 1). Four drawn
      body systems and the chain engine. Measured 32.8 KB in review round 1; 33.3 KB after recheck 1 (the adaptive ambient rate, the keep-out for the "before" word, arrows held until the shown number moves). */

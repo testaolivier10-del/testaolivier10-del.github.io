@@ -196,10 +196,7 @@
     if(s && s.root && !s.root.classList.contains('tk2')){ s.root.classList.add('tk2'); sheetDialog(s); moreCue(s); }
     return s;
   };
-  /* Data below the fold of the stage (tools audit 2026-12, "data hidden in the stage"): on a phone or tablet the stage
-     takes its natural height in Test yourself too (tool-kit2.css), so the page scrolls. Where the stage still scrolls
-     inside itself (a desktop beside the side panel), its foot fades and a "More below" button shows while there is
-     more to see. No observer on the stage's inside: its size and the scroll decide. */
+  /* "More below" where the stage scrolls inside itself (tools audit 2026-12; phones get natural height in the CSS). */
   function moreCue(s){
     var sb = s.root.querySelector('.ls-stage-body'), st = s.root.querySelector('.ls-stage');
     if(!sb || !st) return;

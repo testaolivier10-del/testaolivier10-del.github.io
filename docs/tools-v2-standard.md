@@ -52,6 +52,10 @@ Rules (blocking in the new user test):
 - Every screen has a way back: "Explore" in the top bar always; a part reached from a finished card link carries
   "Back to <part>" (frame: `s.back`); the quiz results lead back to the part it came from.
 - The same flow everywhere: a tool adds its own parts and buttons inside this map, never its own way around it.
+- The same words everywhere on a finished card: "Full explanation" (opens the Explanation sheet), "Review your steps"
+  (or "answers"), "Read the lesson: X", "Read the notes: X". Captions name the button as it reads ("under Explanation").
+- Nothing a question needs is hidden in a scroll box: on a phone the stage takes its natural height; where a desktop
+  stage scrolls inside itself, the frame fades its foot and shows "More below".
 
 ## Process per tool
 
