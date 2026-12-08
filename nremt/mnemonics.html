@@ -462,7 +462,7 @@ document.addEventListener('DOMContentLoaded', function(){
   dock.className = 'mn-dock';
   dock.innerHTML = '<label class="mn-pick-l" for="mnPick">Mnemonic</label><select id="mnPick" class="mn-pick">' +
     cards.map(function(c, i){ return '<option value="' + i + '">' + name(c).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</option>'; }).join('') + '</select>' +
-    '<div class="mn-nav ls-act"><button type="button" class="ls-btn mn-prev">Back</button><span class="mn-at" aria-hidden="true"></span><button type="button" class="ls-btn mn-next">Next</button></div>';
+    '<div class="mn-nav ls-act"><button type="button" class="ls-btn mn-prev">Previous</button><span class="mn-at" aria-hidden="true"></span><button type="button" class="ls-btn mn-next">Next</button></div>';
   var pick = dock.querySelector('#mnPick'), prev = dock.querySelector('.mn-prev'), next = dock.querySelector('.mn-next'), at = dock.querySelector('.mn-at');
   var cur = -1, ex = null, mode = v2 ? 'explore' : 'quiz';
   if(!v2){ s.add('stage', stage); s.add('dock', dock); if(cue) s.add('why', cue); }

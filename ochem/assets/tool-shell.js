@@ -160,6 +160,13 @@
       if(pick && quiz && pick.value() !== p.value) pick.value(p.value);
       if(quiz){ studio.task(typeof p.task === 'function' ? p.task() : p.task || null, 'quiz'); studio.caption('', 'quiz'); }
       if(o.onShow) o.onShow(cur.mode, quiz ? cur.part : null);
+      // reached from a link far down a phone's page: bring the new part's head (and its Back) into view, and put
+      // focus on its title so a screen reader starts there
+      if(from && quiz) setTimeout(function(){
+        var hd = studio.root.querySelector('.ls-tback:not([hidden])') || studio.root.querySelector('.ls-task'), t = studio.root.querySelector('.ls-task-t');
+        if(hd && hd.getBoundingClientRect().top < 0) window.scrollBy(0, hd.getBoundingClientRect().top - 16);
+        if(t) try{ t.focus({ preventScroll: true }); }catch(e){}
+      }, 60);
     }
     if(parts.length) studio.modes({ items: [{ value: 'explore', label: 'Explore' }, { value: 'quiz', label: 'Test yourself' }], value: 'explore',
       onChange: function(v){ show(v, cur.part); } });

@@ -92,6 +92,9 @@ stops and reports. A new batch starts only when the owner says so in chat after 
   every screen, no empty panels, the same flow everywhere); (2) the new user test and the range check on the live
   tools, fixing only what fails (start with the arrow pusher's range and the resonance explorer's Test yourself);
   (3) new tools by use, under the new rules in the builder brief.
+- (1) done 2026-12-07 on `claude/tools-v2-nav-fix`: the map is in `docs/tools-v2-standard.md` ("Test yourself
+  navigation"); the frame drops links to empty sheets, adds `s.back` and `count`; ochem's quiz is "Quiz: 6 questions"
+  with a way back; decisions in the owner log. Walked: resonance (to the end and back), one tool per adapter.
 - Unfinished from 2026-11-30: AP Stats p-value explorer (`claude/tools-v2-stat-p-value-explorer`, d9a5f8dd, round 1
   fixes done, recheck 1 not done); AP Calc accumulation (`claude/tools-v2-calc-accumulation`, 71b7d62d, WIP build).
 

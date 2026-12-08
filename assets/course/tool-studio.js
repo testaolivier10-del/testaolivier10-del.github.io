@@ -113,6 +113,11 @@
      s.done({ kicker, title, text, next: { label, onClick }, links: [{ label, onClick | href | open,
                 focus }] } | false, mode?)   the finished card in the side panel's place (the rest
                                     steps aside, untouched); not for the landing screen
+                                    count: 'Question 2 of 6' beside the kicker (s.task takes count too). A link with
+                                    open: is left off while that sheet is empty (no button opens a blank panel)
+     s.back({ label: 'Back to Find every form', onClick } | null, mode?)   the way back at the top of the side
+                                    panel (and over the finished card) for a part reached from a link
+                                    (docs/tools-v2-standard.md, Test yourself navigation)
      s.add('foot', els, { mode })   Undo / Reset at the stage's foot, clear of Enlarge
      .ls-push on a dock child       it sits at the dock's foot on a desktop (the actions)
    LevlStudio.searchSelect(select, host?, { label }) -> { sync(), open(), close(), el }
@@ -1818,7 +1823,9 @@
     head.className = 'ls-step-head';
     head.innerHTML = '<p class="ls-step-n" aria-live="polite"></p><span class="ls-dots" aria-hidden="true"></span>';
     nav.className = 'ls-step-nav ls-act';
-    nav.innerHTML = '<button type="button" class="ls-btn ls-step-back">Back</button><button type="button" class="ls-btn ls-step-next">Next</button>';
+    // say what they move between ("Previous step", "Next question"): a bare "Back" read as leaving the part
+    // (Test yourself navigation, owner 2026-12-07)
+    nav.innerHTML = '<button type="button" class="ls-btn ls-step-back">Previous ' + esc(label.toLowerCase()) + '</button><button type="button" class="ls-btn ls-step-next">Next ' + esc(label.toLowerCase()) + '</button>';
     container.classList.add('ls-stepper');
     container.insertBefore(head, container.firstChild);
     container.appendChild(nav);
