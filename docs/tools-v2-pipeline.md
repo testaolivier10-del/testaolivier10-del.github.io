@@ -58,6 +58,7 @@ States: building, review, fixing, recheck, PASS (waiting to integrate), integrat
 | AP HuG FRQ coach | claude/tools-v2-hug-frq-coach | wt-hug-frq | integrated | first AP HuG tool on the kit: adapter `ApHugTools.kit2`, `kit2` links in `build-aphug.mjs`; booklet with a verb ladder; Write a part in Test yourself; kept sweep, frames and perf `scripts/tools-v2/hug-frq-coach-*.mjs` |
 | AP Calc limit explorer | claude/tools-v2-calc-limit-explorer | wt-calc-limit | integrated | two cars on a road, magnifier, Close in, Fill the hole, Out to infinity on a squeezed axis; model and quiz unchanged; sweep `scripts/tools-v2/calc-limit-explorer-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
 | AP Calc slope fields | claude/tools-v2-calc-slope-fields | wt-calc-slope | integrated | a river seen from above, current streaks, a leaf that floats along its solution, calm lines, k and room knobs, a mug; model and quiz unchanged; sweep `scripts/tools-v2/calc-slope-fields-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
+| AP Calc riemann sums | claude/tools-v2-calc-riemann-sums | wt-calc-riemann | integrated | glass columns of water pour into a tank with an exact line; More strips (log knob 1 to 100), Over or under (the four sums); model and quiz unchanged; sweep `scripts/tools-v2/calc-riemann-sums-sweep.mjs` (`--dark`, `--fit` incl. 375x667 and 360x740, `--frames`), `-perf.mjs`, `-interact.mjs` |
 | AP Calc accumulation | claude/tools-v2-calc-accumulation | wt-calc-accum | review | a garden: two sheets on one x scale, the area under f as water, a pen drawing g, a rain barrel whose level is g; Net change with from and to; model and quiz unchanged; sweep `scripts/tools-v2/calc-accumulation-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
 | AP Bio tree reading | claude/tools-v2-bio-tree-reading | wt-bio-tree | integrated | drawn living tree, organisms as SVG symbols (`ApBioTreeArt` in the tool's file), tap tips for the ancestor, node swing, trait ticks; Place the traits and Build a tree as docked parts; sweep `scripts/tools-v2/bio-tree-reading-sweep.mjs` (`--frames`, `--perf`) |
 
@@ -74,11 +75,26 @@ never straight to `main`. Nothing else goes live before the one final merge.
 ## Paused (owner 2026-11-24, until the usage limit resets Monday 2026-11-30)
 
 48 of 145 done (water pollution live plus 47 on this branch). Resume from here:
-- AP Calc Riemann sums (`claude/tools-v2-calc-riemann-sums`, 8a15e2d4): round 1 fixes done; recheck 1 not done.
+- AP Calc Riemann sums: resumed 2026-11-30 and integrated 2026-12-01.
 - AP Calc slope fields: resumed 2026-11-30 and integrated 2026-12-01.
 - AP Stats p-value explorer (`claude/tools-v2-stat-p-value-explorer`): just started, no work yet; start the build again.
 Reviews live in /home/claude/review-calc-riemann and /home/claude/review-calc-slope (may be gone after a machine reset;
 the review findings are summarised in each tool's brief once fixed).
+
+## Batches from 2026-12-07 (owner 2026-11-30)
+
+50 tools went live on main 2026-11-30 (PR #239). The owner needs his usage for finals, so work now runs in batches:
+each batch starts when the weekly limit resets (Monday about 5pm Pacific), spends about 20% of the week's usage, then
+stops and reports. A new batch starts only when the owner says so in chat after the last one finished.
+- Usage: Claude cannot see the account meter. Each finished agent reports its token count; log every one in
+  docs/tools-v2-usage.md and stop starting new work when the batch total reaches the budget there. At the end, ask the
+  owner what % his usage page shows, and correct the budget for the next batch.
+- Order: (1) the shared Test yourself navigation fix for every tool (plain labels, "Question n of m", a way back from
+  every screen, no empty panels, the same flow everywhere); (2) the new user test and the range check on the live
+  tools, fixing only what fails (start with the arrow pusher's range and the resonance explorer's Test yourself);
+  (3) new tools by use, under the new rules in the builder brief.
+- Unfinished from 2026-11-30: AP Stats p-value explorer (`claude/tools-v2-stat-p-value-explorer`, d9a5f8dd, round 1
+  fixes done, recheck 1 not done); AP Calc accumulation (`claude/tools-v2-calc-accumulation`, 71b7d62d, WIP build).
 
 Before the final merge:
 - Time the skill sheets bleeding station's Blanket and Transport taps on a quiet machine or a real phone (p95 is

@@ -198,3 +198,28 @@ One footer link row everywhere (`scripts/lib/footer-links.mjs`, site rule `foote
 certificate page in the site-pages look, with certificates for all 13 courses (AP® units from `assets/path/`);
 the homepage says Free and Premium once, in one line; the changelog folds older months. Details per finding:
 `docs/consistency-audit-2026-11.md` section D.
+
+## First-visit declutter (owner, 2026-11-24)
+
+After a user test (a first-time visitor said the site felt like too much), the course home and the Learn page lost
+their extras: the band lede, the "Course progress" card, the "Create your personalized path" card, the path's pill,
+sub line and fine print, the "Ways to study" pill and the row descriptions, the exam facts row, the site home's
+tagline, handwritten note, course card descriptions and sign-in line, and, on Learn, the sub line, the topic count
+and the Practice this unit / Unit page buttons. Pressing Start with no path asks "Make your path first" once
+(assets/course/path.js, openFirst); skipping marks the path as course order. The course home's Premium card is two
+lists side by side (scripts/lib/pricing-section.mjs, splitSection), read from the same rows as premium.html.
+A&P and ochem Learn panels were not changed (different markup).
+
+Follow-up, same day (owner): the "Pick up where you left off" banner is gone from the r3 course home hero, and the Read / Builds on / Leads to rows are gone from A&P interactive lessons. Reason: both were extra things to read before starting. The NREMT and Ochem resume banner (course-home.mjs) is unchanged.
+
+## Lessons inside the textbook (owner, 2026-11-24)
+
+The owner's brief: "the toggle for learn and read should apply to the textbook as a whole not just each unit or lesson", with the switch "right under contents".
+
+- Read | Interactive now sits under "Contents" in the contents rail on the textbook, notes pages and lessons (assets/course/read-toggle.js, `.rt-rail`). Where the rail is on screen the old pill in the page is hidden. On a phone the rail is a drawer, so the pill stays in the page.
+- A&P and AP lessons are drawn as the textbook: the Learn band, the course contents rail and one white card (scripts/lib/r3-reading.mjs `lessonBook`, styles at the end of assets/course/r3-reading.css). The builders write the rail between `<!-- ls:rail -->` marks. The lesson's own step list moves under its title as a progress strip, and "All steps" opens the named list. The lede, tags, "Back to the chapter" and "Read the notes" are hidden on lessons, because the rail and the switch do those jobs.
+- Lessons are still their own pages (lessons/<id>.html). The lesson scripts, Premium lock and progress are unchanged.
+- NREMT and Ochem lessons keep their own layout. Their textbooks get the switch under Contents.
+- check-weight: three lesson budgets raised for the band and rail (reasons in the file).
+
+Follow-up, same day (owner: "nremt and ochem should be changed as well"): NREMT and Ochem lessons use the same textbook shell (scripts/lib/lesson-book.mjs). NREMT's builder writes it. Ochem's lesson pages are hand-written, so build-crumbs.mjs writes the shell between `<!-- ls-book:start -->` marks, and the step rail its engine builds is drawn as the strip. The phone Contents drawer on both is assets/course/ls-rail.js. Also removed: "Chapter quiz" and "Chapter page" from the A&P textbook's chapter head (anp-book.js), as on the other courses.

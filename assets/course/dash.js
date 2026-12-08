@@ -565,8 +565,10 @@
       else if(v.html) html += v.html;
       else if(!v.rows || !v.rows.length) html += '<p class="d5-empty">' + (v.empty || 'Answer a few questions and this fills in.') + '</p>';
       else {
-        var cols = Object.assign({ name: 'Area, costliest first', pct: 'Right', gain: '' }, f.cols || {}, v.cols || {}), anyGain = v.rows.some(function(r){ return r.gain; });
-        html += '<div class="d5-hr d5-hr-h" aria-hidden="true"><span>' + esc(cols.name) + '</span><span>' + esc(cols.pct) + '</span><span>' + (anyGain ? esc(cols.gain) : '') + '</span><span></span></div>';
+        // Owner 2026-11-29 (layout C): no points column. Rows stay sorted by what they add to the score, and the
+        // header says so in words; the % sits at the end of its own bar.
+        var cols = Object.assign({ name: 'Area, biggest score boost first', pct: 'Correct' }, f.cols || {}, v.cols || {});
+        html += '<div class="d5-hr d5-hr-h" aria-hidden="true"><span>' + esc(cols.name) + '</span><span>' + esc(cols.pct) + '</span><span></span></div>';
         html += v.rows.map(function(r, j){ return holdRow(r, j === 0 && !r.off); }).join('');
       }
       if(v.foot) html += '<p class="d5-mut d5-view-f">' + v.foot + '</p>';
@@ -574,21 +576,21 @@
     });
     return html + '</div>';
   }
+  /* One row (owner 2026-11-29, layout C): the name with only its weakest part under it, one bar with its % at the
+     end, and Practice. Dropped as repeats: the missed count (the % says it), the weakest part's own %, tool links,
+     and the points to gain (the order carries it). Notes stays on the name. */
   function holdRow(r, first){
-    var sub = [];
-    if(r.off) sub.push(r.sub || 'not started');
-    else {
-      if(r.weak) sub.push('Weakest ' + (r.weak.href ? '<a class="d5-weak" href="' + esc(r.weak.href) + '">' : '<b class="d5-weak">') + esc(r.weak.name) + (r.weak.pct != null ? ' ' + r.weak.pct + '%' : '') + (r.weak.href ? '</a>' : '</b>'));
-      if(r.cost) sub.push(r.cost);
-      if(r.sub) sub.push(r.sub);
-    }
+    var sub = '';
+    if(r.off) sub = r.sub || 'not started';
+    else if(r.weak) sub = 'Weakest: ' + (r.weak.href ? '<a class="d5-weak" href="' + esc(r.weak.href) + '">' : '<b class="d5-weak">') + esc(r.weak.name) + (r.weak.href ? '</a>' : '</b>');
+    else if(r.sub) sub = r.sub;
     var notes = null;
-    (r.links || []).forEach(function(l){ if(!notes && /^notes$/i.test(l.label)){ notes = l; return; } sub.push('<a class="d5-hb-l" href="' + esc(l.href) + '">' + esc(l.label) + '</a>'); });
+    (r.links || []).forEach(function(l){ if(!notes && /^notes$/i.test(l.label)) notes = l; });
     var num = r.off || r.pct == null ? '' : '<b>' + r.pct + '%</b>' + (r.word && r.word !== 'right' ? '<small>' + esc(r.word) + '</small>' : '');
+    var bar = r.off || r.bar == null ? '' : '<span class="d5-bar d5-hr-bar"><i class="' + esc(r.tier || '') + '" style="width:' + Math.round(Math.max(0, Math.min(1, r.bar)) * 100) + '%"></i></span>';
     return '<div class="d5-hr' + (r.off ? ' off' : '') + '"><div class="d5-hr-m">' + (notes ? '<a class="d5-hr-n" href="' + esc(notes.href) + '" title="Notes">' + esc(r.name) + '</a>' : '<b class="d5-hr-n">' + esc(r.name) + '</b>') +
-      (r.off || r.bar == null ? '' : '<span class="d5-bar d5-hr-bar"><i class="' + esc(r.tier || '') + '" style="width:' + Math.round(Math.max(0, Math.min(1, r.bar)) * 100) + '%"></i></span>') +
-      (sub.length ? '<span class="d5-hr-s">' + sub.join(' &middot; ') + '</span>' : '') + '</div>' +
-      '<span class="d5-hr-p">' + num + '</span><span class="d5-gain" title="what this adds to the number above">' + esc(r.gain || '') + '</span>' +
+      (sub ? '<span class="d5-hr-s">' + sub + '</span>' : '') + '</div>' +
+      '<span class="d5-hr-pb">' + bar + '<span class="d5-hr-p">' + num + '</span></span>' +
       (first ? '<a class="d5-hb-btn p" href="' + esc(r.href) + '" aria-label="' + esc(r.cta || 'Practice') + '">Practice</a>' : '<a class="d5-hb-go" href="' + esc(r.href) + '" aria-label="' + esc(r.cta || 'Practice') + '">' + esc(r.off ? (r.cta || 'Start') : 'Practice') + ' &rarr;</a>') + '</div>';
   }
 

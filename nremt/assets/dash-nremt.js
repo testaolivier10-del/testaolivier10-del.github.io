@@ -217,7 +217,8 @@
     };
 
     // ---------------------------------------------------------------- what is holding me back
-    var trows = started.slice().sort(function(a, b){ return b.miss - a.miss; }).map(function(r){
+    // Owner 2026-11-29: biggest score boost first (it was by missed count, so a +10 area could sit under a +6 one).
+    var trows = started.slice().sort(function(a, b){ var ga = canReady && est ? gainFor(a.d) : 0, gb = canReady && est ? gainFor(b.d) : 0; return (gb - ga) || (b.miss - a.miss); }).map(function(r){
       var tool = DOMAIN_TOOL[r.d], n = NOTES[r.d], g = canReady && est ? gainFor(r.d) : 0;
       var links = []; if(tool) links.push({ href: tool[0], label: tool[1], kind: 'tool' }); if(n) links.push({ href: notesHref(n), label: 'Notes' });
       return { name: r.d, pct: Math.round(r.acc * 100), word: 'right', weak: weakTopic(r.d), cost: r.miss + ' of ' + r.total + ' missed', bar: r.acc, tier: tierOf(r.acc),
@@ -225,7 +226,7 @@
     }).concat(topicRows.filter(function(r){ return !r.total; }).map(function(r){
       return { name: r.d, off: true, sub: 'not started', href: 'practice.html?system=' + encodeURIComponent(r.d), cta: 'Start' };
     }));
-    var domView = { label: 'Exam domains', cols: { name: 'Exam domain' }, badge: G.badge() ? ' <span class="premium-badge">Premium</span>' : '' };
+    var domView = { label: 'Exam domains', cols: { name: 'Exam domain', pct: 'Expected' }, badge: G.badge() ? ' <span class="premium-badge">Premium</span>' : '' };
     if(!canReady) domView.locked = '<p class="d5-empty">Your expected score in each of the five 2025 exam domains, weighted by its share of the exam, comes with Premium.</p>';
     else {
       domView.intro = 'The five 2025 exam domains, by expected score.';
@@ -237,7 +238,7 @@
       if(!est) domView.rows = [];
       domView.empty = 'Answer questions in any mode to see your expected score in each exam domain.';
     }
-    var focus = { note: '', cols: { gain: 'If 80%' },
+    var focus = { note: '',
       views: [{ label: 'Topic areas', rows: started.length ? trows : [], empty: 'Answer a few questions and your six topic areas line up here, the most expensive first.' }, domView] };
 
     var status = isNew ? 'start anywhere, this page fills in as you answer'
