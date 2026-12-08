@@ -423,5 +423,14 @@ Sources, by what was read:
 - Hand placement where the automatic layout misled: the rearrangement's bromide away from the cation, Claisen's chain.
 - The sweep draws the same problems every run (seeded) and takes `--dark` (and asserts the page is dark).
 
+### Checks after the cards were made clean (2026-12-07)
+- Sweep, one width per process, all ten widths, light and `--dark` (dark asserted): 262 to 263 states and 3,204 to
+  3,208 checks per run, **0 failures in all 20 runs**.
+- Resonance sweep at 390 (shared `push-board.js` changed): 44 states, 397 checks, 0 failures.
+- `check-tool-use` with a local copy of its list holding the arrow pusher: tool-open, tool-touch (explore), tool-mode
+  (quiz), tool-use; nothing sent under automation.
+- Unit tests (tool-content 51, ochem-tools-upgrade, ochem-url-compat, tool-use), `build-tool-pages --check`,
+  `check-weight`, `check-site`: pass.
+
 ### Left (range)
 - A separate ochem accuracy review of the library (the usage rules ask for one); the independent tools v2 review.
