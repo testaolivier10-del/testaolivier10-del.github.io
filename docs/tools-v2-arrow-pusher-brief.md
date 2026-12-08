@@ -409,9 +409,19 @@ Sources, by what was read:
   halohydrin, aldol condensation, Michael, on 107 px phone cards). Listed below as left.
 - Dark mode and Test yourself checked by shots at 390 and 1440.
 
+### Steps row cards made clean (coordinator 2026-12-07)
+- The two wider cards idea was dropped (no previous card). Instead each row is checked before it is drawn: if any of
+  its cards would draw a bond under 20 px, a double bond's second line under 6.5 px, letters touching, or a charge
+  badge under 2.3 px from a letter, nearer another atom's letters than its own, or between two letters, the whole row
+  writes each species' formula (the condensed formula from the state's name where it fits the card, else the board's
+  Hill formula), in board order. Three cards stay on a phone, so previous and next are always visible. Types written
+  this way on their first example: 13 of 28 at 360 px, 8 at 768, 4 at 1440.
+- In the cards, ions are set beside the main species only when there are two species (with three or more it put an
+  ion against another small molecule, where its badge read as that molecule's).
+- `push-board.js` (shared): card letters and badges carry `data-k` (the atom), so the sweep pairs a badge with its own
+  letters; a bare carbon's badge has none. Nothing drawn changes; Resonance's sweep rerun.
+- Hand placement where the automatic layout misled: the rearrangement's bromide away from the cation, Claisen's chain.
+- The sweep draws the same problems every run (seeded) and takes `--dark` (and asserts the page is dark).
+
 ### Left (range)
-- **Steps row cards of crowded mechanisms on phones** (above). Tried: hand placement (fixed most at 768 and up), two
-  wider cards per window on a phone (dropped: with two cards a student could not see the previous and the next state at
-  once, a one way door). Next: hand placement for Claisen, EAS and Michael states on phones, or a card drawing that
-  leaves spectator ions out of a card.
 - A separate ochem accuracy review of the library (the usage rules ask for one); the independent tools v2 review.
