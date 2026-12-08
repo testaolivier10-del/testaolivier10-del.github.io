@@ -278,7 +278,7 @@
     });
     hk.forEach(function(k){
       var p = P(T, st.atoms[k]), lab = flatLabel(st, k), q = fc(st, k), c = bare(k);
-      if(!c) out += '<text class="rs2-fal" x="' + f1(p[0]) + '" y="' + f1(p[1] + fsz * 0.36) + '" font-size="' + f1(fsz) + '" text-anchor="middle">' + esc(lab) + '</text>';
+      if(!c) out += '<text class="rs2-fal" data-k="' + esc(k) + '" x="' + f1(p[0]) + '" y="' + f1(p[1] + fsz * 0.36) + '" font-size="' + f1(fsz) + '" text-anchor="middle">' + esc(lab) + '</text>';
       if(q){
         // a badge in the widest gap between the atom's bonds, kept inside the card and above its tag
         var br = Math.max(7.6, fsz * 0.55), dd = (c ? 2 : fsz * 0.32 * lab.length) + br + 1, bx, by;
@@ -322,7 +322,7 @@
         }
         if(box){ bx = Math.max(box.x + br + 1, Math.min(box.x + box.w - br - 1, bx)); by = Math.max(box.y + br + 1, Math.min(box.y + box.h - br - 5, by)); }
         placed.push({ x0: bx - br, x1: bx + br, y0: by - br, y1: by + br });
-        out += '<g class="rs2-badge is-' + (q < 0 ? 'neg' : 'pos') + '"><circle cx="' + f1(bx) + '" cy="' + f1(by) + '" r="' + f1(br) + '"/><text x="' + f1(bx) + '" y="' + f1(by + br * 0.45) + '" font-size="' + f1(Math.max(11, br * 1.55)) + '" text-anchor="middle">' + sign(q) + '</text></g>';
+        out += '<g class="rs2-badge is-' + (q < 0 ? 'neg' : 'pos') + '" data-k="' + esc(k) + '"><circle cx="' + f1(bx) + '" cy="' + f1(by) + '" r="' + f1(br) + '"/><text x="' + f1(bx) + '" y="' + f1(by + br * 0.45) + '" font-size="' + f1(Math.max(11, br * 1.55)) + '" text-anchor="middle">' + sign(q) + '</text></g>';
       }
     });
     return out;

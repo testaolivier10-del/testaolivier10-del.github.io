@@ -355,10 +355,32 @@ Sources, by what was read:
   enolates (/2022/08/16/enolates-properties-reactions/), the Michael addition (/2023/05/24/michael-addition-reaction-conjugate-addition/),
   the Diels–Alder reaction (/2017/08/30/the-diels-alder-reaction/), ortho, para and meta directors
   (/2018/01/29/ortho-para-and-meta-directors-in-electrophilic-aromatic-substitution/), all on masterorganicchemistry.com.
-- From the builder's knowledge, matching Klein, *Organic Chemistry*, and OpenStax *Organic Chemistry* (not opened this
-  round): acid catalyzed hydration and dehydration, alcohol + HX (3° SN1, 1° SN2), epoxide opening, acetylide
-  alkylation, hemiacetal formation, saponification, enolate formation with LDA, EAS with NO₂⁺ and the tert-butyl cation
-  from tert-butanol in H₂SO₄. A separate ochem accuracy reviewer should still check these (the usage rules ask for one).
+- Checked for this round against a source each (coordinator 2026-12-07; full text read where marked, otherwise the
+  page's mechanism section as returned by the search), all on masterorganicchemistry.com unless named:
+  - Acid catalyzed hydration (read): protonation to the more stable carbocation, water adds, a weak base deprotonates
+    and H₃O⁺ is regenerated; rearrangements can follow. /2023/09/15/hydration-alkenes-acid/
+  - Alcohol dehydration (read): tertiary alcohols go E1 in strong acid; water leaves after protonation; the water
+    formed (or HSO₄⁻) removes the β H. The tool writes the acid as H₃O⁺ (sulfuric acid in water).
+    /2015/04/16/elimination-reactions-of-alcohols/
+  - Alcohol + HX: primary alcohols by SN2, tertiary by SN1, after protonation. /2015/02/27/making-alkyl-halides-from-alcohols/
+    and /2012/11/21/deciding-sn1sn2e1e2-1-the-substrate/
+  - Epoxide opening, base: SN2 at the least substituted carbon, then proton transfer from the solvent (HO⁻, RO⁻, CN⁻,
+    RS⁻ named). /2015/02/10/opening-of-epoxide-with-base/
+  - Epoxide opening, acid (read): the oxygen is protonated first, the nucleophile attacks the more substituted
+    (tertiary) carbon, whose C–O bond is the weaker. /2015/02/02/opening-of-epoxides-with-acid/
+  - Acetylide alkylation: NH₂⁻ forms the acetylide; SN2 with methyl and primary halides only (secondary gives E2).
+    /2013/05/01/acetylide-formation-alkylation/
+  - Hemiacetal (acid): protonate the carbonyl oxygen, the neutral alcohol adds, a weak base deprotonates (three steps,
+    as drawn). /2010/05/28/acetals-hemiacetals-hydrates/
+  - Saponification: hydroxide adds, alkoxide is eliminated, then the carboxylic acid (pKa 4 to 5) is deprotonated.
+    /2022/10/27/saponification-of-esters/
+  - LDA enolate: LDA at low temperature gives the less substituted (kinetic) enolate. /2022/08/19/kinetic-versus-thermodynamic-enolates/
+  - EAS nitration: NO₂⁺ is attacked by a ring π pair (C–N forms, C–C π and N–O π break); a weak base (water or HSO₄⁻)
+    removes the H from the carbon bearing the nitro group. /2018/04/30/electrophilic-aromatic-substitutions-2-nitration-and-sulfonation/
+  - EAS with the tert-butyl cation from tert-butanol and H₂SO₄: Friedel–Crafts alkylation, /2018/05/17/friedel-crafts-alkylation-acylation/
+    (excerpt), and the standard undergraduate lab (sulfuric acid turns tert-butyl alcohol into the tert-butyl cation,
+    which the aromatic ring attacks; seen as a search excerpt of a lab handout only).
+  None of these changed a template: each matched what was drawn.
 - Open points and simplifications: `docs/ochem-needs-author.md`, "ap-range".
 
 ### What was built (range)

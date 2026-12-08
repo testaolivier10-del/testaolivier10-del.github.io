@@ -48,9 +48,12 @@ async function open(o) {
   page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   page.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
   await page.route(/supabase|umami|api\.levlprep|polar/, r => r.abort());
+  // the same problems on every run (Draw each step's Mixed and New problem draw at random), and dark with --dark
+  await page.addInitScript((dark) => { let s = 12345; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; if (dark) try { localStorage.setItem('nremt_theme', 'dark'); } catch (e) {} }, DARK);
   if (!o.cue) await page.addInitScript(() => { try { localStorage.setItem('tk2c:ochem-ap-push', '1'); } catch (e) {} });
   await page.goto(BASE + '/ochem/tools/arrow-pusher.html' + (o.q || ''), { waitUntil: 'load' });
   await page.waitForTimeout(600);
+  if (DARK && (await page.evaluate(() => document.documentElement.getAttribute('data-theme'))) !== 'dark') fails.push(o.w + ': --dark asked, the page is not dark');
   return { page, errs };
 }
 const shot = (loc, name) => SHOTS ? loc.screenshot({ path: join(SHOTS, name) }) : null;
@@ -90,7 +93,9 @@ const probe = () => {
   // inside each card, no letters on letters and no badge on letters (glyph boxes: cap height, measured width)
   { const svgR = document.querySelector('.ap2-svg').getBoundingClientRect(), vbw = document.querySelector('.ap2-svg').viewBox.baseVal.width || svgR.width, kk = svgR.width / vbw;
     const glyph = q('.rs2-strip .rs2-fal').map(e => { const x = +e.getAttribute('x'), y = +e.getAttribute('y'), fs = +e.getAttribute('font-size'), w = e.getComputedTextLength(); return { t: e.textContent, l: (x - w / 2) * kk, r: (x + w / 2) * kk, t0: (y - fs * 0.72) * kk, b0: (y + fs * 0.04) * kk }; });
-    const badges = q('.rs2-strip .rs2-badge circle').map(e => { const cx = +e.getAttribute('cx'), cy = +e.getAttribute('cy'), r = +e.getAttribute('r'), pv = e.parentNode.previousElementSibling; return { l: (cx - r) * kk, r: (cx + r) * kk, t0: (cy - r) * kk, b0: (cy + r) * kk, own: pv && pv.classList.contains('rs2-fal') ? pv : null }; });
+    // a badge's own letters: the letters of the same atom in the same card (data-k); a bare carbon has none
+    const ownOf = g => { const k = g.getAttribute('data-k'); for (let n = g.previousElementSibling; n && !n.classList.contains('rs2-thumb'); n = n.previousElementSibling) if (n.classList.contains('rs2-fal') && n.getAttribute('data-k') === k) return n; return null; };
+    const badges = q('.rs2-strip .rs2-badge circle').map(e => { const cx = +e.getAttribute('cx'), cy = +e.getAttribute('cy'), r = +e.getAttribute('r'), pv = e.parentNode.previousElementSibling; return { l: (cx - r) * kk, r: (cx + r) * kk, t0: (cy - r) * kk, b0: (cy + r) * kk, own: ownOf(e.parentNode) }; });
     const glyphEl = q('.rs2-strip .rs2-fal');
     const ov = (a, c) => Math.min(a.r, c.r) - Math.max(a.l, c.l) > 0.5 && Math.min(a.b0, c.b0) - Math.max(a.t0, c.t0) > 0.5;
     for (let i = 0; i < glyph.length; i++) { for (let j = i + 1; j < glyph.length; j++) if (ov(glyph[i], glyph[j])) out.push('card letters "' + glyph[i].t + '" and "' + glyph[j].t + '" overlap');
@@ -174,7 +179,7 @@ async function goMech(page, id) {
   }
   fails.push('could not reach ' + id + ' with New molecule');
 }
-const ALLX = args.includes('--all'), oi = args.indexOf('--only'), ONLY = oi >= 0 ? args[oi + 1].split(',') : null;
+const DARK = args.includes('--dark'), ALLX = args.includes('--all'), oi = args.indexOf('--only'), ONLY = oi >= 0 ? args[oi + 1].split(',') : null;
 const part = async (page, v) => { await page.locator('select.ls-pick-sel').selectOption(v); await page.waitForTimeout(220); };
 for (const w of WIDTHS) {
   const h = w <= 430 ? 844 : w <= 820 ? 1024 : w >= 1920 ? 1080 : 900, tag = String(w).padStart(4, '0');

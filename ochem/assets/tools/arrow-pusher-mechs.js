@@ -420,7 +420,7 @@
     }
     // the shifted group drawn below C2; the nucleophile then bonds to C3 where that group was
     // after the shift the positive carbon's groups are up and down, so its open side (and the new bond) is to the right
-    var pos = { 1: w ? { ow: [304, 68], hw: [340, 52], oa: [74, 150] } : { xa: [40, 150] }, 2: w ? { g: [140, 152], m2: [188.5, 124], ow: [304, 68], hw: [340, 52] } : { g: [140, 152], m2: [188.5, 124], xa: [40, 150] },
+    var pos = { 1: w ? { ow: [304, 68], hw: [340, 52], oa: [74, 150] } : { xa: [300, 130] }, 2: w ? { g: [140, 152], m2: [188.5, 124], ow: [304, 68], hw: [340, 52] } : { g: [140, 152], m2: [188.5, 124], xa: [300, 130] },
       3: w ? { g: [140, 152], m2: [188.5, 124], ow: [244.5, 68], hw: [272, 96] } : { g: [140, 152], m2: [188.5, 124], xa: [244.5, 68] } };
     if(w) pos[4] = { g: [140, 152], m2: [188.5, 124], ow: [244.5, 68] };
     add(rea, { id: 'rea-' + (i + 1), mol: s.mol(names[0]), names: names, pos: pos, roles: { c1: 'Nucleophile', g: c.g === 'H' ? 'Shifts' : 'Shifts' }, steps: steps,

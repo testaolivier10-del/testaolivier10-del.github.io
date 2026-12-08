@@ -808,7 +808,7 @@
     var st = C.clone(st0), Lb = bondLen(st0);
     var big = full.filter(function(f){ return heavyOf(f).filter(function(k){ return st0.atoms[k].el !== 'H'; }).length > 2; });
     var ions = full.filter(function(f){ return big.indexOf(f) < 0 && f.some(function(k){ return st0.atoms[k].el && C.formalCharge(st0, k) !== 0; }); });
-    if(big.length && ions.length){
+    if(big.length && ions.length && full.length === 2){
       var mb = bb(st0, [].concat.apply([], big.map(heavyOf))), ny = (mb.y0 + mb.y1) / 2, nr = mb.x1 + Lb * 1.1, nl = mb.x0 - Lb * 1.1;
       // only an ion above or below the rest moves (one already beside it, as hydroxide before SN2, stays where it is)
       // beside it, or (when that makes a narrow card draw everything smaller) under its far corner, a bond and a half below
@@ -842,10 +842,70 @@
   }
   // a card's small drawing, kept per state and card size (drawn again only when either changes)
   var cardCache = new WeakMap();
-  function cardHtml(st, inner, room){
-    var key = [inner.x, inner.y, inner.w, inner.h].map(Math.round).join(','), c = cardCache.get(st);
+  var CARD_MIN = 20;
+  /* condensed formulas from a state's name ("CH₃COCH₂COOEt"), matched to the species they name by their atoms */
+  var SUBN = { '₀': 0, '₁': 1, '₂': 2, '₃': 3, '₄': 4, '₅': 5, '₆': 6, '₇': 7, '₈': 8, '₉': 9 };
+  function countsOf(t){
+    t = t.replace(/Et/g, 'C₂H₅').replace(/Me/g, 'CH₃').replace(/[–=≡\s]/g, '');
+    var i = 0, q = 0;
+    function num(){ var n = ''; while(i < t.length && SUBN[t[i]] !== undefined) n += SUBN[t[i++]]; return n ? +n : 1; }
+    function grp(){ var c = {}; while(i < t.length){ var ch = t[i];
+      if(ch === '('){ i++; var g = grp(); i++; var n = num(); for(var k in g) c[k] = (c[k] || 0) + g[k] * n; continue; }
+      if(ch === ')') return c;
+      if(ch === '⁺' || ch === '⁻'){ q += ch === '⁺' ? 1 : -1; i++; continue; }
+      var m = /^[A-Z][a-z]?/.exec(t.slice(i)); if(!m) return null;
+      i += m[0].length; var nn = num(); c[m[0]] = (c[m[0]] || 0) + nn; } return c; }
+    var c = grp(); if(!c) return null;
+    return Object.keys(c).sort().map(function(k){ return k + c[k]; }).join('') + '|' + q;
+  }
+  function cardText(st, inner, name){
+    var toks = String(name || '').split(' + ').map(function(t){ return t.replace(/^\d+ /, ''); }).filter(function(t){ return !/[a-z]{3,}/.test(t); });
+    var keys = toks.map(function(t){ try{ return countsOf(t); }catch(e){ return null; } });
+    var fr = C.fragments(st).map(function(f){ var x = 0; f.forEach(function(k){ x += st.atoms[k].x; }); var hill = C.formula(st, f), kk = countsOf(hill), j = kk ? keys.indexOf(kk) : -1;
+      return { t: j >= 0 && toks[j].length * 8.2 <= inner.w ? toks[j] : hill, x: x / f.length }; })
+      .sort(function(a, b){ return a.x - b.x; });
+    var lh = Math.min(19, (inner.h - 4) / fr.length), fsz = Math.max(11, Math.min(14, lh * 0.78));
+    var wide = Math.max.apply(null, fr.map(function(f){ return f.t.length; }));
+    fsz = Math.max(11, Math.min(fsz, inner.w / (wide * 0.74)));
+    var y0 = inner.y + inner.h / 2 - lh * (fr.length - 1) / 2;
+    return fr.map(function(f, i){ return '<text class="rs2-fal ap2-ftext" x="' + f1(inner.x + inner.w / 2) + '" y="' + f1(y0 + i * lh + fsz * 0.36) + '" font-size="' + f1(fsz) + '" text-anchor="middle">' + esc(f.t) + '</text>'; }).join('');
+  }
+  /* A row whose scenes are too big to draw readably in its cards (a bond under CARD_MIN px in any card: Claisen, EAS
+     or a Michael addition on a phone) is written instead, every card alike: each species' formula on its own line (the
+     formulas the board's names use), in board order. The cards still tap to their states. */
+  function cardFit(st, inner){ var fs = cardSt(st, inner); return { fs: fs, T: PB.fitFlat(fs, fs, inner, { cap: 1.0, groups: true }) }; }
+  // (also when a drawing would leave the second line of a double bond too short to see, under 6.5 px)
+  function shortPi(html){ var re = /class="rs2-fpi" x1="([-\d.]+)" y1="([-\d.]+)" x2="([-\d.]+)" y2="([-\d.]+)"/g, m; while((m = re.exec(html))) if(Math.hypot(m[3] - m[1], m[4] - m[2]) < 6.5) return true; return false; }
+  /* (or when its letters or charge badges would crowd: letters touching, a badge under 2.3 px from a letter, nearer
+     another atom's letters than its own, or between two letters, where it could be read as either one's) */
+  function crowded(html){
+    var G = [], Bg = [], m, re = /<text class="rs2-fal" data-k="([^"]*)" x="([-\d.]+)" y="([-\d.]+)" font-size="([\d.]+)"[^>]*>([^<]*)<\/text>/g;
+    while((m = re.exec(html))){ var fs = +m[4], t = m[5].replace(/&amp;/g, '&'), w = 0; for(var i = 0; i < t.length; i++) w += /[₀-₉⁺⁻]/.test(t[i]) ? 0.52 : /[MW]/.test(t[i]) ? 0.95 : /[a-z]/.test(t[i]) ? 0.6 : 0.85;
+      w *= fs; G.push({ k: m[1], x: +m[2], y: +m[3] - fs * 0.34, l: +m[2] - w / 2, r: +m[2] + w / 2, t: +m[3] - fs * 0.74, b: +m[3] + fs * 0.06 }); }
+    var rb = /<g class="rs2-badge[^"]*" data-k="([^"]*)"><circle cx="([-\d.]+)" cy="([-\d.]+)" r="([\d.]+)"/g;
+    while((m = rb.exec(html))) Bg.push({ k: m[1], x: +m[2], y: +m[3], r: +m[4] });
+    function gap(a, c){ return Math.max(c.l - a.r, a.l - c.r, c.t - a.b, a.t - c.b); }
+    for(var i = 0; i < G.length; i++) for(var j = i + 1; j < G.length; j++) if(gap(G[i], G[j]) < 0.8) return true;
+    return Bg.some(function(b){
+      var bx = { l: b.x - b.r, r: b.x + b.r, t: b.y - b.r, b: b.y + b.r };
+      if(G.some(function(g){ return gap(g, bx) < 2.3; })) return true;
+      var ds = G.map(function(g){ return Math.hypot(b.x - g.x, b.y - g.y); }), own = -1;
+      G.forEach(function(g, i){ if(g.k === b.k) own = i; });
+      if(own >= 0 && ds.some(function(d, i){ return i !== own && d < ds[own] + 2.5; })) return true;
+      var dmin = Math.min.apply(null, ds.concat([Infinity]));
+      for(var i = 0; i < G.length; i++) for(var j = i + 1; j < G.length; j++){
+        var A = G[i], Z = G[j], dx = Z.x - A.x, dy = Z.y - A.y, L2 = dx * dx + dy * dy, L = Math.sqrt(L2); if(L > b.r * 7.5) continue;
+        var tt = ((b.x - A.x) * dx + (b.y - A.y) * dy) / L2, perp = Math.abs((b.x - A.x) * dy - (b.y - A.y) * dx) / L, dA = ds[i], dZ = ds[j];
+        if(tt > 0.18 && tt < 0.82 && perp < b.r * 1.1 && Math.min(dA, dZ) <= dmin + 0.8 && Math.max(dA, dZ) < Math.min(dA, dZ) * 1.4) return true;
+      }
+      return false;
+    });
+  }
+  function rowAsText(inner, room){ return S.row.some(function(r){ if(!r.st) return false; var f = cardFit(r.st, inner); if(bondLen(f.fs) * f.T.s < CARD_MIN) return true; var h = PB.drawFlat(f.fs, f.T, room, { groups: true, clear: true }); return shortPi(h) || crowded(h); }); }
+  function cardHtml(st, inner, room, asText, name){
+    var key = [inner.x, inner.y, inner.w, inner.h, asText ? 1 : 0].map(Math.round).join(','), c = cardCache.get(st);
     if(c && c.key === key) return c.html;
-    var fs = cardSt(st, inner), html = PB.drawFlat(fs, PB.fitFlat(fs, fs, inner, { cap: 1.0, groups: true }), room, { groups: true, clear: true });
+    var f = cardFit(st, inner), html = asText ? cardText(f.fs, inner, name) : PB.drawFlat(f.fs, f.T, room, { groups: true, clear: true });
     cardCache.set(st, { key: key, html: html });
     return html;
   }
@@ -860,7 +920,7 @@
     if(now >= 0 || all <= cap) S.ws = ws;
     S.win = { from: ws, to: ws + n - 1, all: all };
     var w = Math.min(L.phone ? 150 : 230, (st.w - gap * (n - 1)) / n), x0 = st.x + (st.w - (w * n + gap * (n - 1))) / 2;
-    var h = '', btn = '';
+    var h = '', btn = '', asText = null;
     S.row.slice(ws, ws + n).forEach(function(r, j){
       var i = ws + j, bx = x0 + j * (w + gap), by = st.y + headH, bh = st.h - headH, on = i === now;
       var hid = !r.st || r.hidden;
@@ -868,7 +928,7 @@
       var inner = { x: room.x + pad, y: room.y + pad, w: room.w - pad * 2, h: room.h - pad * 2 };
       h += '<rect class="rs2-thumb' + (on ? ' is-on' : '') + (hid ? ' is-hid' : '') + '" x="' + f1(bx) + '" y="' + f1(by) + '" width="' + f1(w) + '" height="' + f1(bh) + '" rx="12"/>';
       if(hid) h += '<text class="rs2-q" x="' + f1(bx + w / 2) + '" y="' + f1(by + (bh - tagH) / 2 + 10) + '" font-size="26" text-anchor="middle">?</text>';
-      else h += cardHtml(r.st, inner, room);
+      else { if(asText === null) asText = rowAsText(inner, room); h += cardHtml(r.st, inner, room, asText, r.name); }
       if(j < n - 1){
         var ax = bx + w + 4, ay = by + (bh - tagH) / 2, al = gap - 8;
         h += '<path class="ap2-next" d="M' + f1(ax) + ' ' + f1(ay) + 'h' + f1(al - 5) + '"/><path class="ap2-nexth" d="M' + f1(ax + al) + ' ' + f1(ay) + 'l-6 -4.5v9z"/>';
