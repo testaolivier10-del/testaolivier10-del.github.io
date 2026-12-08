@@ -155,6 +155,15 @@ async function checkStep(page, what) {
   if (!on) { fails.push(what + ': the pushed arrows did not register (Check is off)'); return false; }
   await page.locator('.ap2-check').click(); return true;
 }
+// a windowed steps row (a long mechanism): tap the end card toward state i until its card is shown
+async function reach(page, i) {
+  for (let g = 0; g < 8 && !(await page.locator(`.rs2-tb[data-i="${i}"]`).count()); g++) {
+    const win = await page.evaluate(() => window.OchemArrowModel.view.S.win);
+    await page.locator(`.rs2-tb[data-i="${i > win.to ? win.to : win.from}"]`).click(); await page.waitForTimeout(200);
+  }
+  if (!(await page.locator(`.rs2-tb[data-i="${i}"]`).count())) { fails.push('state ' + i + ' never came into the row'); return false; }
+  return true;
+}
 // Explore: open a mechanism by id (pick its type, then New molecule until it is shown)
 async function goMech(page, id) {
   const t = await page.evaluate((id) => { const M = window.OchemArrowModel; return M.mechById(id).typeId; }, id);
@@ -205,9 +214,9 @@ for (const w of WIDTHS) {
   for (const m of MECHS) {
     await goMech(page, m.id); await page.waitForTimeout(60);
     await check(`${m.id} start`);
-    const n = await page.locator('.rs2-tb').count();
+    const n = await page.evaluate(() => window.OchemArrowModel.view.S.row.length);
     for (let i = 1; i < n; i++) {
-      if (!(await page.locator(`.rs2-tb[data-i="${i}"]`).count())) await page.locator(`.rs2-tb[data-i="${i - 1}"]`).click();
+      if (!(await reach(page, i))) break;
       await page.locator(`.rs2-tb[data-i="${i}"]`).click(); await page.waitForTimeout(80);
       await check(`${m.id} state ${i}`);
       if (i === n - 1) await shot(page.locator('.ap2'), `${tag}-1-${m.id}-${i}.png`);
@@ -215,7 +224,7 @@ for (const w of WIDTHS) {
     // the held push of each step with two arrows: the first arrow alone, then the second completes it
     for (let s = 0; s < m.steps.length; s++) {
       if (m.steps[s].length < 2) continue;
-      for (let g = 0; g < 9 && !(await page.locator(`.rs2-tb[data-i="${s}"]`).count()); g++) { const lo = await page.evaluate(() => window.OchemArrowModel.view.S.win.from); await page.locator(`.rs2-tb[data-i="${lo}"]`).click(); await page.waitForTimeout(60); }
+      if (!(await reach(page, s))) continue;
       await page.locator(`.rs2-tb[data-i="${s}"]`).click(); await page.waitForTimeout(80);
       const A0 = m.steps[s][0];
       await pushArrow(page, { from: A0[0], to: A0[1], end: A0[2] });
@@ -330,6 +339,6 @@ const uniq = [...new Set(fails)];
 console.log(`states ${states}, checks ${checks}, failures ${uniq.length}`);
 const kinds = {}; uniq.forEach(f => { const k = f.replace(/^\d+ [^:]*: /, '').replace(/".*?"/g, '""').replace(/[-\d.,]+/g, '#'); kinds[k] = (kinds[k] || 0) + 1; });
 console.log(Object.entries(kinds).sort((a, c) => c[1] - a[1]).slice(0, 25).map(([k, n]) => n + ' x ' + k).join('\n'));
-console.log(uniq.slice(0, 60).join('\n'));
+console.log(uniq.slice(0, 400).join('\n'));
 server.close();
 process.exit(uniq.length ? 1 : 0);

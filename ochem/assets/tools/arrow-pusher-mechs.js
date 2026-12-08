@@ -397,7 +397,7 @@
             [ 'The next carbon is more substituted: a 3° carbocation is more stable than this 2° one.', 'The C–H (or C–CH₃) bond next door moves, pair and all, to the positive carbon: drag that σ bond onto it.' ],
             [ 'The rearranged carbocation meets the nucleophile.', 'A lone pair of the nucleophile to the new positive carbon.' ]],
     take: 'A 1,2 shift turns a 2° carbocation into a 3° one.',
-    long: 'A carbocation next to a more substituted carbon can rearrange: a neighbouring C–H or C–C bond moves, with both its electrons and the H (hydride shift) or CH₃ (methyl shift), onto the positive carbon. The + moves to where the group came from, a more stable 3° carbon, and the nucleophile bonds there.' });
+    long: 'A carbocation next to a more substituted carbon can rearrange: a neighboring C–H or C–C bond moves, with both its electrons and the H (hydride shift) or CH₃ (methyl shift), onto the positive carbon. The + moves to where the group came from, a more stable 3° carbon, and the nucleophile bonds there.' });
   [{ g: 'H', x: 'Br', n: 'CH₂=CHCH(CH₃)₂', c2: 'CH₃CH⁺CH(CH₃)₂', c3: 'CH₃CH₂C⁺(CH₃)₂', p: 'CH₃CH₂C(CH₃)₂' },
    { g: 'H', x: 'Cl', n: 'CH₂=CHCH(CH₃)₂', c2: 'CH₃CH⁺CH(CH₃)₂', c3: 'CH₃CH₂C⁺(CH₃)₂', p: 'CH₃CH₂C(CH₃)₂' },
    { g: 'Me', x: 'Br', n: 'CH₂=CHC(CH₃)₃', c2: 'CH₃CH⁺C(CH₃)₃', c3: 'CH₃CH(CH₃)C⁺(CH₃)₂', p: 'CH₃CH(CH₃)C(CH₃)₂' },
@@ -419,7 +419,7 @@
     }
     // the shifted group drawn below C2; the nucleophile then bonds to C3 where that group was
     // after the shift the positive carbon's groups are up and down, so its open side (and the new bond) is to the right
-    var pos = { 1: w ? { ow: [304, 68], hw: [340, 52], oa: [74, 150] } : { xa: [262, 170] }, 2: w ? { g: [140, 152], m2: [188.5, 124], ow: [304, 68], hw: [340, 52] } : { g: [140, 152], m2: [188.5, 124], xa: [270, 170] },
+    var pos = { 1: w ? { ow: [304, 68], hw: [340, 52], oa: [74, 150] } : { xa: [40, 150] }, 2: w ? { g: [140, 152], m2: [188.5, 124], ow: [304, 68], hw: [340, 52] } : { g: [140, 152], m2: [188.5, 124], xa: [40, 150] },
       3: w ? { g: [140, 152], m2: [188.5, 124], ow: [244.5, 68], hw: [272, 96] } : { g: [140, 152], m2: [188.5, 124], xa: [244.5, 68] } };
     if(w) pos[4] = { g: [140, 152], m2: [188.5, 124], ow: [244.5, 68] };
     add(rea, { id: 'rea-' + (i + 1), mol: s.mol(names[0]), names: names, pos: pos, roles: { c1: 'Nucleophile', g: c.g === 'H' ? 'Shifts' : 'Shifts' }, steps: steps,
@@ -507,7 +507,7 @@
    ['CH₃C≡CH', 'Me', 'CH₃CH₂Br', 'Me', 'Br', 'CH₃C≡C⁻', 'CH₃C≡CCH₂CH₃'], ['CH₃CH₂C≡CH', 'Et', 'CH₃I', '', 'I', 'CH₃CH₂C≡C⁻', 'CH₃CH₂C≡CCH₃']].forEach(function(c, i){
     var s = new Sk();
     s.a('c1', 'C', 150, 96).t('c1', 'c2', 'C', 0, { n: 3 }).R('c2', 'c3', c[1], 0, -60).t('c1', 'h', 'H', 180);
-    s.a('b', 'N', 44, 96, { lp: 2, q: -1 });
+    s.a('b', 'N', 82, 44, { lp: 2, q: -1 });
     s.a('ce', 'C', 104, 176).t('ce', 'xe', c[4], 150, { lp: 3 }).R('ce', 'cr', c[3], 30);
     add(acy, { id: 'acy-' + (i + 1), mol: s.mol(c[0] + ' + NH₂⁻ + ' + c[2]),
       names: [c[0] + ' + NH₂⁻ + ' + c[2], c[5] + ' + NH₃ + ' + c[2], c[6] + ' + NH₃ + ' + c[4] + '⁻'],
@@ -521,7 +521,7 @@
     hints: [[ 'In acid the C=C carbon is protonated first; in base the O–H is deprotonated first.', 'Acid: a lone pair of O into the C–O bond, the C=C π bond to the H of H₃O⁺, that H–O bond onto its O. Base: HO⁻ takes the O–H proton.' ],
             [ 'Finish by moving the other H.', 'Acid: water takes the H on the positive O. Base: O⁻ pushes down to make C=O while the C=C π bond takes an H from water.' ]],
     take: 'The H moves from O to C: the C=O form is more stable.',
-    long: 'An enol and its keto form differ only in where one H and one π bond are (they are tautomers, not resonance forms). Acid moves the H on first (to carbon) and takes it off second (from oxygen); base takes it off first (from oxygen) and puts it on second (on carbon). The keto form, with its strong C=O, is favoured. This is the last step of alkyne hydration.' });
+    long: 'An enol and its keto form differ only in where one H and one π bond are (they are tautomers, not resonance forms). Acid moves the H on first (to carbon) and takes it off second (from oxygen); base takes it off first (from oxygen) and puts it on second (on carbon). The keto form, with its strong C=O, is favored. This is the last step of alkyne hydration.' });
   [['Me', 'CH₂=C(OH)CH₃', 'CH₃C(=OH⁺)CH₃', 'CH₃COCH₃', 'CH₂=C(O⁻)CH₃'], ['', 'CH₂=CHOH', 'CH₃CH=OH⁺', 'CH₃CHO', 'CH₂=CHO⁻'],
    ['Et', 'CH₂=C(OH)CH₂CH₃', 'CH₃C(=OH⁺)CH₂CH₃', 'CH₃COCH₂CH₃', 'CH₂=C(O⁻)CH₂CH₃']].forEach(function(c, i){
     ['acid', 'base'].forEach(function(m){

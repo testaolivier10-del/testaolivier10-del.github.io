@@ -1203,6 +1203,10 @@ const DATA_BUDGETS = [
      reactions and worth a sentence in the commit, not a reason to trim the
      notes on the ones already here. */
   ['ochem/assets/tools/reagent-roadmap-data.js', 22],
+  /* The Arrow Pusher's mechanism library (tools v2 range, docs/tools-v2-arrow-pusher-brief.md "Range"): one template
+     per mechanism type and the tables it fills its slots from; the problems are made in the page, not stored.
+     Measured 19.6 KB gzipped for 28 types and 204 problems. A new type is about 0.8 KB. */
+  ['ochem/assets/tools/arrow-pusher-mechs.js', 23],
 ];
 
 const REF_RE = /(?:href|src)="([^"]+)"/g;

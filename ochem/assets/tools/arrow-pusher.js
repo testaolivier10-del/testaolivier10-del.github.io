@@ -161,7 +161,9 @@
     var st = C.fromMolecule(Mol.get(id)), o = LAYOUT[id];
     if(o) Object.keys(o).forEach(function(k){ if(st.atoms[k]){ st.atoms[k].x = o[k][0]; st.atoms[k].y = o[k][1]; } });
     if(phone == null) phone = PHONE;
-    return phone ? stacked(st) : st;
+    // a library problem whose later states are placed by hand keeps its own layout on a phone too
+    var lm = window.OchemArrowLibrary && window.OchemArrowLibrary.get(id);
+    return phone && !(lm && lm.pos) ? stacked(st) : st;
   }
   /* On a phone (a tall board about 340 by 380 px) two species side by side make a thin band of small atoms: when it
      gains a third or more in scale, the species start one above the other (the left one on top), about a bond and a
@@ -435,7 +437,7 @@
     m.steps.forEach(function(s, i){
       st = stepTo(st, arrowsOf(s));
       // atoms a template places by hand in this state (a halonium ring, a new six ring), in the start's frame
-      var hp = !PHONE && m.pos && m.pos[i + 1];
+      var hp = m.pos && m.pos[i + 1];
       if(hp){ var o = {}; Object.keys(hp).forEach(function(k){ o[k] = { x: hp[k][0], y: hp[k][1] }; }); st = withPos(st, o); }
       out.push({ st: st, name: m.names[i + 1], tag: m.tags[i + 1], arrows: arrowsOf(s) });
     });
