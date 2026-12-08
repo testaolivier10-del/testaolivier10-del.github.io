@@ -780,9 +780,11 @@ document.addEventListener('DOMContentLoaded', function(){
       blocks.every(r => x < r.left - 8 || x > r.right + 8 || y < r.top - 8 || y > r.bottom + 8);
   }
   function spList(){
-    // every part in play, top to bottom, then left to right, as the body is drawn when pointing starts
-    return pool().map(k => ({ k, p: viewer.project(k) })).filter(x => x.p && x.p.front !== false)
-      .sort((a, b) => (Math.round(a.p.y / 24) - Math.round(b.p.y / 24)) || (a.p.x - b.p.x)).map(x => x.k);
+    /* every part in play (none left out: each must be reachable), top to bottom, then left to right, as the body is
+       drawn when pointing starts; one the camera cannot place (behind it while it turns) goes last */
+    const at = x => x.p && x.p.front !== false;
+    return pool().map(k => ({ k, p: viewer.project(k) }))
+      .sort((a, b) => (at(b) - at(a)) || (at(a) ? (Math.round(a.p.y / 24) - Math.round(b.p.y / 24)) || (a.p.x - b.p.x) : 0)).map(x => x.k);
   }
   function spPlace(){
     if (!SP.on || SP.i < 0) { spRing.hidden = true; return; }
@@ -823,12 +825,17 @@ document.addEventListener('DOMContentLoaded', function(){
   spGo.addEventListener('click', () => {
     SP.on = true; SP.i = -1;
     spGo.hidden = true; spBar.hidden = false;
+    // the list is read from the body as drawn: wait for the camera to stop (after Try again it flies home)
+    if (viewer.flying()) { spN.textContent = ''; let n = 0; const t = setInterval(() => { if (!viewer.flying() || ++n > 40) { clearInterval(t); spGo.hidden = true; startList(); } }, 50); return; }
+    startList();
+  });
+  function startList(){
     // the whole picture on screen first, so every spot it rings is in view
     const hr = qStage.getBoundingClientRect(); if (hr.top < 0 || hr.bottom > innerHeight) qStage.scrollIntoView({ block: 'nearest' });
     SP.list = spList();
     spStep(1);
     spBar.querySelector('[data-spot="1"]').focus();
-  });
+  }
   spBar.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.hasAttribute('data-spot')) spStep(+b.getAttribute('data-spot'));
