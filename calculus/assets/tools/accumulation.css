@@ -126,6 +126,13 @@
 .ls-root .ls-drill-stage .ac-qtk svg{position:absolute;inset:0;width:100%;height:100%;}
 @media (max-height:540px) and (orientation:landscape){.ls-phone .ls-drill-stage .ac-qfig figcaption{display:none;}}
 .ls-root .ls-drill-stage .ac-qfig figcaption{padding-right:52px;}
+/* a phone: the problem's words a little smaller (as Slope fields), and the figure never squeezed below a readable height */
+@media (max-width:640px){
+  .ls-root .ls-drill-stage .bt-context.ls-drill-text{font-size:14.5px;line-height:1.4;}
+  .ls-root .ls-drill-stage .ac-qfig > .ac-qplot,.ls-root .ls-drill-stage .ac-qrow{min-height:170px;}
+  .ls-root .ls-drill-stage .ac-qfig figcaption{display:none;} /* it repeats the problem above it (as on a phone on its side) */
+  .ls-root .ls-drill-stage .ac-qtk svg{height:calc(100% - 44px);} /* the tank stands clear of the Enlarge button in the corner */
+}
 
 /* ===================================================== tools v2 Explore (docs/tools-v2-calc-accumulation-brief.md)
    A rain barrel by a garden fence. One colour per idea: f (the rate) slate ink, flowing in blue, draining amber,

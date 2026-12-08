@@ -658,7 +658,7 @@
     function picLabel(){
       var g = nm().g, V = nm().v;
       if(isTank()) return 'Rain barrel: rate in R and rate out D against t, the water between them from 0 to ' + clean(drawn.xs) + ', and the amount A(t) drawn below; the barrel holds ' + clean(drawn.g, 0) + ' liters.';
-      if(drawn.net) return 'Graph of f with the area from ' + clean(st.pd) + ' to ' + clean(st.qd) + ' filled with water; below, the graph of g with the rise from g(' + clean(st.pd) + ') to g(' + clean(st.qd) + ') bracketed.';
+      if(drawn.net) return 'Graph of f with the area from ' + clean(st.pd) + ' to ' + clean(st.qd) + ' filled with water; below, the graph of g with the change from g(' + clean(st.pd) + ') to g(' + clean(st.qd) + ') bracketed.';
       return 'Graph of f with the signed area from a = ' + clean(st.ad) + ' to x = ' + clean(drawn.x) + ' filled with water; below, a pen draws g(x), and the barrel\'s level is g(' + clean(drawn.x) + ') = ' + clean(drawn.g) + '.';
     }
 
@@ -771,7 +771,7 @@
       layout(true);
       refLater();
     }
-    function purpose(){ return st.tab === 'net' ? 'The area between two points is how much ' + nm().g + ' rose.' : (isTank() ? 'The amount is the start plus the area so far.' : 'g(x) is the signed area under f so far.'); }
+    function purpose(){ return st.tab === 'net' ? 'The area between two points is how much ' + nm().g + ' changed.' : (isTank() ? 'The amount is the start plus the area so far.' : 'g(x) is the signed area under f so far.'); }
     /* tab 2: the area fills from "from" to "to", then the bracket on g grows */
     function fillIn(){
       st.fill = 0; st.br = 0;
@@ -804,7 +804,7 @@
       return true;
     }
     function sweepEnd(){
-      st.took = st.tab === 'net' ? (isTank() ? 'A(b) − A(a) = ∫ (R − D) dt from a to b: the change is the area between.' : 'g(b) − g(a) = ∫ f(t) dt from a to b: the rise is the area between.')
+      st.took = st.tab === 'net' ? (isTank() ? 'A(b) − A(a) = ∫ (R − D) dt from a to b: the change is the area between.' : 'g(b) − g(a) = ∫ f(t) dt from a to b: the change is the area between.')
         : (isTank() ? 'A′(t) = R(t) − D(t): the amount grows at the rate in minus the rate out.' : 'g′(x) = f(x): the area grows at the rate f.');
       draw(); say(st.took); refLater();
     }
@@ -886,7 +886,7 @@
     function cueShow(){ if(!G || st.tab !== 'build') return; var p = axisPt(st.xd); cueO.side = G.F.R - p[0] > 200 ? 'right' : p[0] - G.F.L > 200 ? 'left' : p[1] - G.F.T > 90 ? 'above' : 'below'; if(cue.show()){ draw(); draw(); } }
     function hideCue(used){ if(cue.active()){ cue.hide(used); if(G) draw(); } }
     var tour = K.tour({ key: KEY, label: 'Show me how', steps: [
-      { id: 'drag', text: 'Drag x along the axis. The water fills the area under f, and the barrel and the pen below rise by that much.', target: function(){ return Hx.knob; } },
+      { id: 'drag', text: 'Drag x along the axis. The water fills the area under f, and the barrel and the pen below rise or fall by that much.', target: function(){ return Hx.knob; } },
       { id: 'sweep', text: 'Sweep across runs x to the end: watch g climb where f is above the axis and fall where it is below.', target: function(){ return sweep.el; } },
       { id: 'pick', text: 'Pick another curve, the Unit 8 water tank, or type your own f.', target: function(){ return pick; } }],
       onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
@@ -1048,6 +1048,15 @@
       tk.innerHTML = tankSvg(k.A0, k.A0 * 2, R(0), D(0), rmax, k.unit, false, tk.clientWidth > 0 && tk.clientWidth < 140);
     });
   }
+  /* The grid lines the plot left out when its numbers step by 2 or 5: every whole unit gets a line, so the
+     squares stay 1 by 1 as the caption says. */
+  function unitGrid(svg, F, eq, step){
+    if(step === 1) return svg;
+    var L = F.sx(eq.x[0]), R = F.sx(eq.x[1]), T = F.sy(eq.y[1]), B = F.sy(eq.y[0]), out = '';
+    for(var v = Math.ceil(eq.x[0]); v <= eq.x[1]; v++) if(v % step) out += '<line x1="' + F.sx(v).toFixed(1) + '" y1="' + T.toFixed(1) + '" x2="' + F.sx(v).toFixed(1) + '" y2="' + B.toFixed(1) + '"/>';
+    for(var u = Math.ceil(eq.y[0]); u <= eq.y[1]; u++) if(u % step) out += '<line x1="' + L.toFixed(1) + '" y1="' + F.sy(u).toFixed(1) + '" x2="' + R.toFixed(1) + '" y2="' + F.sy(u).toFixed(1) + '"/>';
+    return svg.replace('<g class="calc-plot-grid">', '<g class="calc-plot-grid">' + out);
+  }
   /* Test yourself is visual (docs/tool-audit-2026-10.md X1): each try is
      drawn on the graph, the student's answer dashed and the right one solid. */
   var MK = T.tries(), redrawFig = function(){};
@@ -1160,10 +1169,12 @@
       if(!h) h = Math.round(Math.min(560, 40 + (yr[1] - yr[0]) * Math.min(64, (w - 48) / (xr[1] - xr[0])))); else h = Math.max(90, h);
       var eq = equalAxes(xr, yr, w, h), ph = phone(el);
       // the end of the graph's label sits clear of the end point
-      var spec = { label: A.graphDesc(Pc, fn).replace(/′/g, ' prime'), width: w, height: h, x: eq.x, y: eq.y, xStep: 1, yStep: eq.ppu >= 18 ? 1 : 2,
+      // numbers every 1, 2 or 5 units so they never run together on a small figure; the grid stays 1 by 1 (the caption)
+      var lstep = eq.ppu >= 26 ? 1 : eq.ppu >= 13 ? 2 : 5;
+      var spec = { label: A.graphDesc(Pc, fn).replace(/′/g, ' prime'), width: w, height: h, x: eq.x, y: eq.y, xStep: lstep, yStep: lstep,
         xLabel: 'x', yLabel: 'y', curves: [{ fn: function(t){ return A.val(Pc, t); }, domain: D, cls: 's1', ends: ['closed', 'closed'], samples: 600 }] };
       var F0 = P.frame(spec), mid = D[0] + (D[1] - D[0]) * 0.12, yl = A.val(Pc, mid);
-      box.innerHTML = P.svg(spec).replace('</svg>', '<text class="calc-plot-label ac-fname" x="' + F0.sx(mid).toFixed(1) + '" y="' + (F0.sy(yl) + (yl >= 0 ? -10 : 20)).toFixed(1) + '" text-anchor="middle">' + esc(fn) + '</text>' + MK.svg(F0) + '</svg>');
+      box.innerHTML = unitGrid(P.svg(spec), F0, eq, lstep).replace('</svg>', '<text class="calc-plot-label ac-fname" x="' + F0.sx(mid).toFixed(1) + '" y="' + (F0.sy(yl) + (yl >= 0 ? -10 : 20)).toFixed(1) + '" text-anchor="middle">' + esc(fn) + '</text>' + MK.svg(F0) + '</svg>');
       box.classList.toggle('is-phone', ph);
     });
   }
