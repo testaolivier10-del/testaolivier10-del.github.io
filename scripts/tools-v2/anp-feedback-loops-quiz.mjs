@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* Test yourself checks for the A&P Feedback loops v2 page (docs/tools-v2-anp-feedback-loops-brief.md, review round 1):
-   reached the usual way (land on Explore, press "Test yourself") and by a direct ?id= link, Watch it work draws its
-   gauge, drawing and ring with no word under 11 px, at every width, and again after a resize; Build it shows its slots.
+   reached the usual way (land on Explore, press "Test yourself") and by a direct ?id= link, Test yourself opens on
+   Build it with its seven slots (new user audit 2026-12); Watch it work draws its gauge, drawing and ring with no word
+   under 11 px, at every width, and again after a resize.
      python3 -m http.server 8987 --bind 127.0.0.1 &
      node scripts/tools-v2/anp-feedback-loops-quiz.mjs [--port 8987] [--width 1024] */
 import { chromium } from 'playwright';
@@ -35,19 +36,21 @@ for (const w of WIDTHS) {
     await page.waitForTimeout(500);
     if (via === 'button') await page.click('.ls-modes button:has-text("Test yourself")');
     await page.waitForTimeout(900);
+    const opened = await page.evaluate(() => (document.querySelector('.fl-subb[aria-pressed="true"]') || {}).textContent || ''); checks++;
+    if (opened !== 'Build it') fail(`${w} via ${via}: Test yourself opens on "${opened}", not Build it`);
+    let hm = await minHtml(page); checks++;
+    if (hm.m < 10.95) fail(`${w} via ${via}: Build it text "${hm.t}" at ${hm.m} px`);
+    const slots = await page.evaluate(() => [...document.querySelectorAll('.fl-slot')].filter((e) => e.offsetWidth).length); checks++;
+    if (slots !== 7) fail(`${w} via ${via}: Build it shows ${slots} slots`);
+    await page.click('.fl-subb[data-v="live"]'); await page.waitForTimeout(900);
     let m = await minText(page); checks++;
     if (!(m >= 10.95)) fail(`${w} via ${via}: Watch it work's smallest word ${m.toFixed(1)} px`);
     await page.setViewportSize({ width: w + 1, height: h }); await page.waitForTimeout(700);
     m = await minText(page); checks++;
     if (!(m >= 10.95)) fail(`${w} via ${via} after a resize: smallest word ${m.toFixed(1)} px`);
-    let hm = await minHtml(page); checks++;
+    hm = await minHtml(page); checks++;
     if (hm.m < 10.95) fail(`${w} via ${via}: Watch it work text "${hm.t}" at ${hm.m} px`);
     const cut = await page.$('.fl-cut summary, .fl-cut > button'); if (cut) { await cut.click().catch(() => {}); await page.waitForTimeout(200); hm = await minHtml(page); checks++; if (hm.m < 10.95) fail(`${w} via ${via}: Cut a part text "${hm.t}" at ${hm.m} px`); }
-    await page.click('.fl-subb[data-v="test"]'); await page.waitForTimeout(300);
-    hm = await minHtml(page); checks++;
-    if (hm.m < 10.95) fail(`${w} via ${via}: Build it text "${hm.t}" at ${hm.m} px`);
-    const slots = await page.evaluate(() => [...document.querySelectorAll('.fl-slot')].filter((e) => e.offsetWidth).length); checks++;
-    if (slots !== 7) fail(`${w} via ${via}: Build it shows ${slots} slots`);
     await ctx.close();
   }
 }

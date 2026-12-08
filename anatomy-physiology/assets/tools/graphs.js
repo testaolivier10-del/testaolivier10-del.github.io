@@ -214,7 +214,8 @@
     else if(p.topic || p.chapter){ tab = EX.tabFor({ topic: p.topic, chapter: p.chapter, topicOf: topicInfo }); quiz = !tab; }
     if(tab) EX.tab(tab);
     if(h[0] === 'all') showList();
-    else if(g){ var k = null; if(h[1]) g.questions.forEach(function(q, i){ if(q.id === h[1]) k = i; }); showGraph(g, k, h[1] === 'explore' ? 'explore' : 'quiz'); }
+    // Test yourself opens on Questions, also for an old #<graph>/explore link (Read it is one tap away)
+    else if(g){ var k = null; if(h[1]) g.questions.forEach(function(q, i){ if(q.id === h[1]) k = i; }); showGraph(g, k, h[1] === 'explore' && !quiz ? 'explore' : 'quiz'); }
     else { var d = (tab && find(EX.graphOf(tab))) || defaultItem(); if(d) showGraph(d, null, 'quiz'); else showList(); }
     KIT.go(quiz ? 'quiz' : 'explore');
   }
@@ -573,7 +574,7 @@
     return s.charAt(0).toUpperCase() + s.slice(1);
   }
 
-  var curG = null;
+  var curG = null, toQuestions = null;
   function showGraph(g, qk, wantMode){
     curG = g;
     var next = nextOf(g);
@@ -588,8 +589,12 @@
       '<p class="anp-small pw-meta">Topic: ' + topicLink(g.topic) + ' · ' + g.questions.length + ' questions</p>' +
       (K() ? K().about('<p>' + html(g.intro) + '</p>', 'About this graph') : '<p class="pw-intro">' + html(g.intro) + '</p>') +
       '<div class="gr-modes kt-seg" role="tablist" aria-label="Mode">' +
-        '<button type="button" role="tab" class="gr-mode" id="gr-tab-explore" aria-controls="gr-panel" data-m="explore">' + (V2 ? 'Read it' : 'Explore') + '</button>' +
-        '<button type="button" role="tab" class="gr-mode" id="gr-tab-quiz" aria-controls="gr-panel" data-m="quiz">' + (V2 ? 'Questions' : 'Quiz') + ' <span class="gr-mode-n">' + nRight + '/' + g.questions.length + '</span></button>' +
+        /* v2 (new user audit 2026-12): Questions first, as Test yourself opens on it; no "0/7" on the tab, which read
+           as answered when it counts right ones (the pill beside the graph says "0 of 7 right"). */
+        (V2 ? '<button type="button" role="tab" class="gr-mode" id="gr-tab-quiz" aria-controls="gr-panel" data-m="quiz">Questions</button>' +
+          '<button type="button" role="tab" class="gr-mode" id="gr-tab-explore" aria-controls="gr-panel" data-m="explore">Read it</button>'
+        : '<button type="button" role="tab" class="gr-mode" id="gr-tab-explore" aria-controls="gr-panel" data-m="explore">Explore</button>' +
+          '<button type="button" role="tab" class="gr-mode" id="gr-tab-quiz" aria-controls="gr-panel" data-m="quiz">Quiz <span class="gr-mode-n">' + nRight + '/' + g.questions.length + '</span></button>') +
       '</div>' +
       '<p class="kt-first gr-first"></p>' +
       '<div class="gr-layout"><div class="gr-figcol"><figure class="anp-fig gr-fig"></figure>' +
@@ -756,6 +761,7 @@
 
     /* ---- tabs */
     var tabs = Q().querySelectorAll('.gr-mode');
+    toQuestions = function(){ if(mode !== 'quiz'){ history.replaceState(null, '', location.pathname + location.search + '#' + g.id); setMode('quiz'); } };
     function setMode(m, focus){
       mode = m;
       if(S && !V2) S.mode(m);
@@ -771,7 +777,8 @@
       if(m === 'explore') explore(); else { cursorOn = false; drawCursor(); quiz(); }
     }
     tabs.forEach(function(b, i){
-      b.addEventListener('click', function(){ if(b.getAttribute('data-m') !== mode){ history.replaceState(null, '', '#' + g.id + (b.getAttribute('data-m') === 'explore' ? '/explore' : '')); setMode(b.getAttribute('data-m')); } });
+      // v2: Read it is part of Test yourself, so its link is the graph's (a reload opens Test yourself, on Questions)
+      b.addEventListener('click', function(){ if(b.getAttribute('data-m') !== mode){ history.replaceState(null, '', '#' + g.id + (!V2 && b.getAttribute('data-m') === 'explore' ? '/explore' : '')); setMode(b.getAttribute('data-m')); } });
       b.addEventListener('keydown', function(e){
         if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
         e.preventDefault(); var o = tabs[1 - i]; o.click(); o.focus();
@@ -1249,6 +1256,8 @@
         EX.shown(m === 'explore');
         if(!user) return;
         if(m === 'quiz' && !qChosen){ var tg = find(EX.graphOf(EX.tab())); if(tg && (!curG || curG.id !== tg.id)) showGraph(tg, null, 'quiz'); }
+        // back in Test yourself after Explore: the questions, not the Read it view left open before
+        if(m === 'quiz' && toQuestions) toQuestions();
         try{ history.replaceState(null, '', location.pathname + location.search + (m === 'explore' ? '#explore/' + EX.tab() : curG ? '#' + curG.id : '')); }catch(e){}
       } });
       if(!KIT){ V2 = false; QM = undefined; }

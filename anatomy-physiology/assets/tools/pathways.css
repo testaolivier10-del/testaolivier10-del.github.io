@@ -169,6 +169,17 @@
 /* the figure fits the stage: the stage body is a size container for it */
 .pw-ls .ls-stage-body > .pt-stage{flex:1 1 0;min-height:180px;container-type:size;display:flex;align-items:center;justify-content:center;border-radius:12px;}
 .pw-ls .pt-stage .pt-fig{width:min(100cqw, 100cqh * var(--pt-r, 1));}
+/* Phones and tablets (new user audit 2026-12): Test yourself's stage takes its natural height there, so a size
+   container collapsed to its 180 px floor and the figure shrank to about 160 px wide. The figure takes the full width
+   instead (at most about three quarters of the screen tall) and the page scrolls. */
+@media (max-width:999.98px){
+  .pw-ls.tk2-qs .ls-stage-body > .pt-stage{flex:none;min-height:0;container-type:normal;}
+  .pw-ls.tk2-qs .pt-stage .pt-fig{width:min(100%, 74svh * var(--pt-r, 1));}
+}
+/* The pathway's name is the chooser's (just above); the heading under it said it again. Kept for screen readers. */
+.pw-ls .ls-stage-body > .pw-title{position:absolute !important;width:1px;height:1px;margin:-1px !important;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+/* In the loupe the printed labels show as boxes to tap. */
+.ak-in-loupe .pt-box{border-color:rgba(163,59,38,.5);background:rgba(163,59,38,.05);}
 .pw-ls .ls-dock .pt-bar{margin:0;}
 .pw-ls .ls-dock .pt-bar .btn-press,.pw-ls .ls-dock .pt-bar .btn-outline{min-height:44px;}
 .pw-ls .ls-dock .pt-bar .pt-play{flex:1;}

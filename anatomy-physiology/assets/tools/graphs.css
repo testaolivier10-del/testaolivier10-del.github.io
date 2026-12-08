@@ -210,6 +210,8 @@
 
 /* ---- Tool Studio (docs/tools-calm.md; graphs.js studioGraph) ---- */
 .gr-ls .ls-stage-body > .pw-title{flex:none;margin:0 0 4px;font:900 var(--ls-m)/1.3 var(--font-ui);}
+/* The graph's name is the chooser's; the heading under it said it again (new user audit 2026-12). Kept for screen readers. */
+.gr-ls .ls-stage-body > .pw-title{position:absolute !important;width:1px;height:1px;margin:-1px !important;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 .gr-ls .ls-stage-body > .gr-fig{margin:0;padding:0;background:none;box-shadow:none;border-radius:0;min-height:180px;}
 .gr-ls .ls-stage-body > .gr-fig .gr-svg{width:100%;height:100%;max-height:100%;}
 .gr-ls .ls-stage-body > .gr-read{flex:none;margin:6px 0 0;padding:10px 12px;border-radius:14px;background:var(--surface2);}

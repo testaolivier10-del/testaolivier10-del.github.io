@@ -84,9 +84,10 @@ blood cell", "Drag the signal").
 ### Explore against Test yourself
 - **Explore:** the four screens above. Nothing graded or asked.
 - **Test yourself:** all 208 pathways and every drill, unchanged (ids, scoring, recording, hints, Keep going strip,
-  the finished card), in the frame's Test yourself panel. The tool's own modes (Watch | Trace it | Drills, or Order |
+  the finished card), in the frame's Test yourself panel. The tool's own modes (Trace it | Drills | Watch, or Order |
   Missing step | Spot the error) are a small switch at the top of the panel (`subStudio()` in `pathways.js` stands in
-  for the studio and puts every part in the quiz mode).
+  for the studio and puts every part in the quiz mode). It opens on Trace it, the test (new user audit 2026-12); on a
+  phone an unsure finger tap on the figure opens the loupe (`AnpToolKit.tapPick`, `tools/loupe.js`).
 - Deep links: `#<pathway>` and `#<pathway>/<drill>` open Test yourself there; `#all` the list; `#<drawn
   pathway>/explore` opens its Explore tab (other pathways open Test yourself); `?topic=` and `?chapter=` open the
   matching Explore tab when one exists, else Test yourself on the pathway they chose before. New: `#explore/<tab>`.

@@ -344,7 +344,12 @@
     var NS = 'http://www.w3.org/2000/svg';
     function mk(name, attrs){ var e = document.createElementNS(NS, name); for(var a in attrs) e.setAttribute(a, attrs[a]); return e; }
     var jump = T.jump || [];
-    var k = -1, timer = null, anim = 0, mode = 'watch';
+    var k = -1, timer = null, anim = 0, mode = 'watch', tapNow = null;
+    if(window.AnpToolKit && window.AnpToolKit.tapPick) window.AnpToolKit.tapPick(figEl, {
+      targets: function(){ return mode === 'trace' && tapNow ? tapNow.targets() : []; },
+      pick: function(t){ if(tapNow) tapNow.pick(t); },
+      miss: function(){ if(tapNow) tapNow.miss(); }
+    });
     function tone(i){ var b = p.steps[i] && p.steps[i].blood; return T.token === 'blood' ? (b === 'o2' ? 'o2' : b === 'deo2' ? 'deo2' : 'ex') : ''; }
     function paintToken(i){ token.setAttribute('class', 'pt-token tok-' + T.token + (tone(i) ? ' tone-' + tone(i) : '')); }
     function clearTrail(){ while(trail.firstChild) trail.removeChild(trail.firstChild); while(hint.firstChild) hint.removeChild(hint.firstChild); }
@@ -397,7 +402,7 @@
       bar.querySelector('.pt-next').disabled = i >= n - 1;
     }
     function watch(){
-      mode = 'watch'; stop(); anim++; boxes.innerHTML = ''; while(hits.firstChild) hits.removeChild(hits.firstChild);
+      mode = 'watch'; stop(); anim++; tapNow = null; if(window.AnpToolKit && window.AnpToolKit.closeLoupe) window.AnpToolKit.closeLoupe(); boxes.innerHTML = ''; while(hits.firstChild) hits.removeChild(hits.firstChild);
       figEl.classList.remove('is-trace');
       bar.innerHTML = '<button type="button" class="btn-press sm pt-play" aria-pressed="false">▶ Play</button>' +
         '<button type="button" class="btn-outline pt-prev" aria-label="Previous step">←</button><button type="button" class="btn-outline pt-next" aria-label="Next step">→</button>' +
@@ -488,6 +493,26 @@
         if(window.LevlSound && window.LevlSound.answer) try{ window.LevlSound.answer(false); }catch(e){}
       }
       boxes.querySelectorAll('.pt-box').forEach(function(bt){ bt.addEventListener('click', function(e){ e.stopPropagation(); tapped(bt.getAttribute('data-id'), null); }); });
+      /* Sure taps (new user audit 2026-12: on a phone the figure is about 360 px wide and a label as small as 8 by 4 px):
+         every printed label and every step point is a target; a finger tap that could mean more than one opens the
+         loupe on that spot, and the second tap there is the answer. A tap on nothing is a wrong tap, as before. */
+      tapNow = {
+        targets: function(){
+          if(done) return [];
+          var out = [], r = svg.getBoundingClientRect(), sc = r.width / W, seen = {};
+          boxes.querySelectorAll('.pt-box:not(:disabled)').forEach(function(bt){ out.push({ el: bt, id: bt.getAttribute('data-id'), rect: bt.getBoundingClientRect() }); });
+          T.pts.forEach(function(pt, i){
+            var key = pt[0] + ',' + pt[1];
+            if(key in seen){ var j = seen[key]; if(i === k + 1 || (out[j].pt <= k && i > k)) out[j].pt = i; return; }
+            seen[key] = out.length;
+            out.push({ pt: i, cx: r.left + pt[0] * sc, cy: r.top + pt[1] * sc, r: R * 1.6 * sc });
+          });
+          return out;
+        },
+        pick: function(t){ if(t.pt != null) tapped(null, t.pt); else tapped(t.id, null); },
+        miss: function(){ tapped(null, null); }
+      };
+      if(window.AnpToolKit && window.AnpToolKit.tapPick) return ask();
       figEl.onclick = function(e){
         if(mode !== 'trace' || e.target.closest('.pt-box')) return;
         var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
@@ -523,14 +548,16 @@
     function $(sel){ return app.querySelector(sel); }
     S.modeBar(true);
     var dm = p.trace ? 'drills' : null;
-    var first = p.trace ? (/(^|\/)(order|missing|error)$/.test(location.hash) ? 'drills' : 'watch') : variant;
+    /* Test yourself opens on the test (new user audit 2026-12): Trace it, not Watch, which plays the pathway like
+       Explore does. Watch stays, last, for a student who wants to see it again. */
+    var first = p.trace ? (/(^|\/)(order|missing|error)$/.test(location.hash) ? 'drills' : 'trace') : variant;
     function modeTo(v){
       if(v === 'watch' || v === 'trace'){ var b = Q().querySelector('.pt-mode[data-m="' + v + '"]'); if(b) b.click(); }
       else if(v === 'drills'){ if(tracer) tracer.stop(); }
       else { var t = Q().querySelector('.pw-tab[data-v="' + v + '"]'); if(t) t.click(); }
     }
     S.modes({
-      items: p.trace ? [{ value: 'watch', label: 'Watch' }, { value: 'trace', label: 'Trace it' }, { value: 'drills', label: 'Drills' }]
+      items: p.trace ? [{ value: 'trace', label: 'Trace it' }, { value: 'drills', label: 'Drills' }, { value: 'watch', label: 'Watch' }]
         : VARIANTS.map(function(v){ return { value: v.key, label: v.key === 'order' ? 'Order' : v.tab }; }),
       value: first, onChange: modeTo
     });
@@ -548,7 +575,7 @@
     var ab = $('.kt-about'), w = document.createElement('div');
     w.className = 'ls-sec';
     w.innerHTML = '<h3 class="ls-h">About this pathway</h3>' + (ab ? ab.querySelector('.kt-about-b').innerHTML : '') +
-      '<p class="ls-sub">' + (p.trace ? 'Watch follows the pathway on the real figure; Trace it asks you to tap each next stop (scored once a visit). ' : '') +
+      '<p class="ls-sub">' + (p.trace ? 'Trace it asks you to tap each next stop on the real figure (scored once a visit); on a phone, a tap between small parts opens a zoomed view of that spot to tap in. Watch plays the pathway on the figure. ' : '') +
       'The drills: put the steps in order, find the missing step, spot the wrong one. After each answer the pathway plays step by step with why each step comes where it does.</p>';
     if(ab) ab.parentNode.removeChild(ab);
     S.put('why', w);
@@ -559,9 +586,10 @@
     var dh = $('.pw-drill-h'); if(dh) dh.parentNode.removeChild(dh);
     S.mode(first);
     if(p.trace && first === 'drills' && tracer) tracer.stop();
+    if(p.trace && first === 'trace') modeTo('trace');
     if(!studioPathway.hinted){
       studioPathway.hinted = true;
-      S.hint(p.trace && first !== 'drills' ? { target: '.ls-dock .pt-play', text: 'Press Play to follow it' } : { target: '.ls-dock .pw-bank .pw-bcard, .ls-stage .pw-pick, .ls-dock .pw-choices .anp-opt', text: 'Start here' });
+      S.hint(p.trace && first === 'watch' ? { target: '.ls-dock .pt-play', text: 'Press Play to follow it' } : { target: '.ls-dock .pw-bank .pw-bcard, .ls-stage .pw-pick, .ls-dock .pw-choices .anp-opt', text: 'Start here' });
     }
   }
   /* A drill's parts live on the stage, outside its panel, so the next drill

@@ -18,6 +18,8 @@
      opts.current the current item id  opts.allHref / opts.onAll  the full list
      opts.groups  [{ title, items: [{ id, title, meta, done, href }] }]
      opts.onPick(id)  called for items without href
+   AnpToolKit.tapPick(fig, opts)  sure finger taps on small targets: opts.targets() [{ rect } | { cx, cy, r }],
+                                  opts.pick(t), opts.miss(); an unsure tap opens tools/loupe.js
 
    Glossary terms come from assets/glossary.json through the shared popup
    module (LevlGlossary.load, one fetch per page), so a term is linked only
@@ -177,7 +179,8 @@
     if(opts.allHref || opts.onAll) more.push({ value: '__all', label: opts.allLabel || 'Browse the full list', sub: n + ' ' + opts.noun });
     if(more.length) gs.push({ label: 'More', items: more });
     var cur = flat.filter(function(it){ return it.id === opts.current; })[0];
-    gs.forEach(function(g){ g.items.forEach(function(it){ if(String(it.value).indexOf('__') !== 0) it.sub = (flat.map(function(f){ return f.id; }).indexOf(it.value) + 1) + ' of ' + n; }); });
+    // no "116 of 208" (read as progress; new user audit 2026-12)
+    gs.forEach(function(g){ g.items.forEach(function(it){ if(String(it.value).indexOf('__') !== 0) it.sub = ''; }); });
     var o = { label: opts.label + ': choose one of ' + n + ' ' + opts.noun, groups: gs, value: cur ? cur.id : (flat[0] && flat[0].id), onChange: function(v){
       if(v === '__all'){ if(opts.onAll) opts.onAll(); else if(opts.allHref) location.href = opts.allHref; return; }
       if(v === '__search'){
@@ -416,9 +419,47 @@
     return s.kit2;
   }
 
+
+  /* ------------------------------------------------------------ sure taps (the loupe, tools/loupe.js on first use) */
+  var lwait = null;
+  function loupe(cb){
+    if(window.AnpLoupe) return cb(window.AnpLoupe);
+    if(lwait){ lwait.push(cb); return; }
+    lwait = [cb];
+    var sc = document.createElement('script');
+    sc.src = BASE + 'assets/tools/loupe.js';
+    sc.onload = sc.onerror = function(){ var w = lwait; lwait = null; if(window.AnpLoupe) w.forEach(function(f){ f(window.AnpLoupe); }); };
+    document.head.appendChild(sc);
+  }
+  function closeLoupe(){ if(window.AnpLoupe) window.AnpLoupe.close(); }
+  function tapPick(fig, opts){
+    if(!fig || fig._tapPick) return;
+    fig._tapPick = true;
+    var coarse = false;
+    fig.addEventListener('pointerdown', function(e){ coarse = e.pointerType === 'touch' || e.pointerType === 'pen'; }, true);
+    function rank(ts, x, y, tol){
+      return ts.map(function(t){
+        var r = t.rect, c = r ? [(r.left + r.right) / 2, (r.top + r.bottom) / 2] : [t.cx, t.cy];
+        var d = r ? Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)) : Math.max(0, Math.hypot(t.cx - x, t.cy - y) - t.r);
+        return { t: t, d: d, c: Math.hypot(c[0] - x, c[1] - y), s: r ? Math.min(r.width, r.height) : 2 * t.r };
+      }).filter(function(o){ return o.d <= tol; }).sort(function(a, b){ return a.d - b.d || a.c - b.c; });
+    }
+    fig.addEventListener('click', function(e){
+      if(e.detail === 0) return;      // a key press: every target is its own button
+      var ts = opts.targets() || [];
+      if(!ts.length) return;
+      e.preventDefault(); e.stopPropagation();
+      var x = e.clientX, y = e.clientY, c = rank(ts, x, y, coarse ? 14 : 3);
+      if(!c.length){ if(opts.miss) opts.miss(); return; }
+      // a mouse, one target in reach, or a tap inside one big enough to be sure of with the next one well away
+      if(!coarse || c.length === 1 || (c[0].d === 0 && c[0].s >= 24 && c[1].d >= 8)){ opts.pick(c[0].t); return; }
+      loupe(function(L){ L.open(fig, x, y, c, opts, rank); });
+    }, true);
+  }
+
   // Locked Premium tools are mounted by tool-studio.js itself (adopt): tell it this course is on the standard frame.
   function stdKit(){ if(window.LevlStudio && window.LevlStudio.stdKit) window.LevlStudio.stdKit({ lede: LEDE }); }
   stdKit();
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', stdKit);
-  window.AnpToolKit = { strip: strip, picker: picker, bodyName: bodyName, a3dId: a3dId, A3D: A3D, body3d: body3d, status: status, first: first, why: why, more: more, about: about, studio: studio, kit2: kit2, BODY: BODY, ALIAS: ALIAS };
+  window.AnpToolKit = { strip: strip, picker: picker, bodyName: bodyName, a3dId: a3dId, A3D: A3D, body3d: body3d, status: status, first: first, why: why, more: more, about: about, studio: studio, kit2: kit2, tapPick: tapPick, closeLoupe: closeLoupe, BODY: BODY, ALIAS: ALIAS };
 })();

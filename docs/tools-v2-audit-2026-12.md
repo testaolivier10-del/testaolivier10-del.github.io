@@ -21,6 +21,7 @@ HuG FRQ coach 76, CI capture 55. Fix once in the shared layout: on a phone let t
 least add a fade and a "Data table, scroll" cue. Per tool impact is in each section below.
 
 ## 1. A&P Pathway tracer (`anatomy-physiology/tools/pathways.html`)
+**Fixed 2026-12-07** (`claude/tools-v2-fix-anp`): full width figure on phones and the loupe for unsure finger taps (every label and step point can be hit); opens on Trace it; no count or repeated heading; Start over named. See `docs/tools-v2-owner-log.md`.
 - **Stuck (390).** Trace it says "Tap it on the figure", but the OpenStax figure is about 270 px wide and the tap
   targets measure 8x4 to 25x9 px (Aorta 8x4, Mitral valve 15x4). The Zoom and Enlarge buttons exist but are hidden at
   390 (checkVisibility false); at 1440 the enlarge button shows. Shot: `shots/anp-path-trace.png`. Fix: show
@@ -92,6 +93,7 @@ least add a fade and a "Data table, scroll" cue. Per tool impact is in each sect
   does with its problem text in the panel), or move the problem text into the panel and put Check under the table.
 
 ## 11. A&P Feedback loop builder (`anatomy-physiology/tools/feedback-loops.html`)
+**Fixed 2026-12-07** (`claude/tools-v2-fix-anp`): opens on Build it (switch above the cards); no count or repeated heading; `fe-reset`, `pe-reset`, `px-reset` named.
 - **Can't figure out.** Test yourself opens on "Watch it work" (a stimulus button and slider, the same play as
   Explore). The test is the second sub-tab, Build it, which then has its own Build / Classify / Predict a failure
   steps. Fix: open Test yourself on Build it.
@@ -105,6 +107,7 @@ least add a fade and a "Data table, scroll" cue. Per tool impact is in each sect
   or Build it, and give the mode picker its full name on its own row on a phone.
 
 ## 13. A&P Virtual lab practical (`anatomy-physiology/tools/lab-practical.html`)
+**Fixed 2026-12-07** (`claude/tools-v2-fix-anp`): plain words for the blank label boxes (no "mask"); on a phone an unsure tap opens the loupe, so every box can be hit with the whole figure in view (chosen over opening at 300%); no count or repeated heading.
 - **Can't figure out (390).** "Select the mask that covers this label" ("mask" is never explained); the hidden label
   boxes are 8 to 10 px tall at 100% and the outer ones are cut by the screen edge. Fix: "Tap the blank label box for
   this part", open phone quizzes zoomed to fit the labels, and keep boxes at least 24 px tall.
@@ -125,6 +128,7 @@ least add a fade and a "Data table, scroll" cue. Per tool impact is in each sect
   every problem is "Practice problem". Say "the table above" and name the study in the heading.
 
 ## 17. A&P Graph reader (`anatomy-physiology/tools/graphs.html`)
+**Fixed 2026-12-07** (`claude/tools-v2-fix-anp`): opens on Questions (also after Explore and on reload); the tab drops "0/7" (the pill says "0 of 7 right"); no count or repeated heading.
 - *Should fix.* "Questions 0/7" stays 0 after answers (it counts right ones, but reads as answered); Test yourself
   sometimes opens on Read it. Label it "Right 0 of 7" and open on Questions.
 

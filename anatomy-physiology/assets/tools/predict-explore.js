@@ -803,7 +803,7 @@
     var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
     var sayT = 0;
     function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 40); }
-    var reset = document.createElement('button'); reset.type = 'button'; reset.className = 'px-reset';
+    var reset = document.createElement('button'); reset.type = 'button'; reset.className = 'px-reset'; reset.setAttribute('aria-label', 'Start over');
     reset.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg><span>Start over</span>';
     over.appendChild(reset);
     var R = {}, handle = null, cue = null;
