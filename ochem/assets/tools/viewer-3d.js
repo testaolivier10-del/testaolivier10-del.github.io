@@ -1587,8 +1587,8 @@
     parts: [
       { value:'predict', label:'Name the shape', dock: taskBox,
         task: { kicker:'Test yourself', title:'Name the shape', todo:'Turn the model, then name the shape of the ringed atom.' } }],
-    check: { label:'Check yourself: 6 questions',
-      task: { kicker:'Test yourself', title:'Check yourself', todo:'Six quick questions on shape and hybridization. The picture stays live, so use it.' } }
+    check: { label:'Quiz: 6 questions',
+      task: { kicker:'Test yourself', title:'Quiz: 6 questions', todo:'Six quick questions on shape and hybridization. The picture stays live, so use it.' } }
   });
   byId('v3RefHow').addEventListener('click', function(){ studio.close(); if(S.mode === 'explore') startTour(); });
   (function(){

@@ -1179,12 +1179,15 @@
     var mine = Object.keys(hunt.found).some(function(k){ return hunt.found[k] !== 'given'; });
     var was = hunt.done;
     hunt.done = left === 0;
+    // "Molecule n of m" (Test yourself navigation, 2026-12-07); a structure the student built has no place in the set
+    var at = SPECIES.indexOf(S.sp), cnt = !S.built && at >= 0 ? 'Molecule ' + (at + 1) + ' of ' + SPECIES.length : '';
+    if(S.mode === 'quiz' && S.part === 'find') studio.task({ kicker:'Test yourself', count: cnt, title:'Find every resonance form', todo:'Push lone pairs and π bonds until the row is full. The real molecule appears when it is.' }, 'quiz');
     if(hunt.done && mine){
       var i = SPECIES.indexOf(S.sp);
-      studio.done({ kicker: 'All found', title: 'All ' + S.rk.length + ' forms of ' + esc(S.name) + '.',
+      studio.done({ kicker: 'All found', count: cnt, title: 'All ' + S.rk.length + ' forms of ' + esc(S.name) + '.',
         text: 'The real ' + esc(S.name.toLowerCase()) + ' is one blend of them, closest to the ' + (S.rk[0].tag === 'equal' ? 'forms, which are equal here.' : 'major forms.') + ' It is drawn on the picture now.',
         next: { label: 'Next molecule', onClick: function(){ select(SPECIES[(i + 1) % SPECIES.length]); } },
-        links: [{ label: 'Start over', onClick: function(){ againBtn.click(); } }].concat(Kit.extras ? Kit.extras({ topic: 'resonance' }) : [])
+        links: [{ label: S.built ? 'Try your molecule again' : 'Try this molecule again', onClick: function(){ againBtn.click(); } }].concat(Kit.extras ? Kit.extras({ topic: 'resonance' }) : [])
       }, 'quiz');
     } else studio.done(false, 'quiz');
     if(hunt.done !== was && L) paintAll();
@@ -1299,8 +1302,8 @@
         task: { kicker:'Test yourself', title:'Find every resonance form', todo:'Push lone pairs and π bonds until the row is full. The real molecule appears when it is.' } },
       { value:'compare', label:'Which is more stabilized?', dock: cmpBox,
         task: function(){ return { kicker:'Test yourself', title:'Which is more stabilized?', todo:'Look at the two, then make your call.' }; } }],
-    check: { label:'Check yourself: 6 questions',
-      task: { kicker:'Test yourself', title:'Check yourself', todo:'Six quick questions. The picture stays live, so use it.' } }
+    check: { label:'Quiz: 6 questions',
+      task: { kicker:'Test yourself', title:'Quiz: 6 questions', todo:'Six quick questions. The picture stays live, so use it.' } }
   });
   /* "?" on a phone covers the whole stage: a replay or push still moving stops there (the board keeps the last form
      it fully reached), as on a mode change. On a desktop the stage stays in view beside the sheet and carries on. */

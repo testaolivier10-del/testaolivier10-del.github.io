@@ -152,7 +152,7 @@
     function idle(){
       el.innerHTML =
         '<div class="tpanel tquiz">' +
-          '<div class="tpanel__head"><span>Check yourself</span></div>' +
+          '<div class="tpanel__head"><span>Quiz</span></div>' +
           '<p class="tquiz__intro">' + esc(cfg.intro || 'A few questions on what this tool shows.') + '</p>' +
           '<p class="tquiz__fine">' + rounds + ' questions, answers explained as you go. ' +
             'Nothing here is scored or added to your level: it only notes which topics to bring back later.</p>' +
@@ -194,8 +194,8 @@
       el.innerHTML =
         '<div class="tpanel tquiz">' +
           '<div class="tpanel__head">' +
-            '<span>Check yourself</span>' +
-            '<span class="tquiz__count">' + (state.i + 1) + ' of ' + rounds + '</span>' +
+            '<span>Quiz</span>' +
+            '<span class="tquiz__count">Question ' + (state.i + 1) + ' of ' + rounds + '</span>' +
           '</div>' +
           '<div class="tquiz__prompt">' + q.prompt + '</div>' +
           '<div class="tquiz__opts" role="group" aria-label="Answer choices">' +
@@ -236,9 +236,11 @@
           state.q.explain +
         '</div>' +
         keepGoingHtml(state.q) +
-        '<button type="button" class="btn-press" id="tqNext">' +
-          (state.i + 1 >= rounds ? 'See what to review' : 'Next question') +
-        '</button>';
+        // its own row: the frame keeps a row holding the main button in view at the panel's foot, and the
+        // explanation must not ride along over the answer choices
+        '<div class="trow tquiz__go"><button type="button" class="btn-press" id="tqNext">' +
+          (state.i + 1 >= rounds ? 'See your results' : 'Next question') +
+        '</button></div>';
       after.querySelector('#tqNext').addEventListener('click', function(){
         state.i++;
         next();
@@ -255,11 +257,12 @@
       fileRun(cfg.slug, results);
 
       var missed = results.filter(function(r){ return !r.correct; });
+      var back = window.OchemStudioKit && window.OchemStudioKit.quizBack ? window.OchemStudioKit.quizBack() : null;
 
       el.innerHTML =
         '<div class="tpanel tquiz">' +
-          '<div class="tpanel__head"><span>Done</span></div>' +
-          '<p class="tquiz__tally">' + got + ' of ' + results.length + '.</p>' +
+          '<div class="tpanel__head"><span>Your results</span></div>' +
+          '<p class="tquiz__tally">' + got + ' of ' + results.length + ' right.</p>' +
           (missed.length
             ? '<p class="tquiz__fine">Worth another look:</p>' +
               '<ul class="tquiz__missed">' +
@@ -270,14 +273,16 @@
                     '</li>';
                 }).join('') +
               '</ul>'
-            : '<p class="tquiz__fine">Nothing missed. Back to the tool.</p>') +
+            : '<p class="tquiz__fine">Nothing missed.</p>') +
           '<div class="trow">' +
             '<button type="button" class="btn-press" id="tqAgain">Another round</button>' +
-            '<button type="button" class="tchip tchip--ghost" id="tqDone">Back to the tool</button>' +
+            '<button type="button" class="tchip tchip--ghost" id="tqDone">' + esc(back ? back.label : 'Back to the tool') + '</button>' +
           '</div>' +
         '</div>';
       el.querySelector('#tqAgain').addEventListener('click', start);
-      el.querySelector('#tqDone').addEventListener('click', idle);
+      // a tools v2 page: back to the practice the quiz was opened from (docs/tools-v2-standard.md, Test yourself
+      // navigation); the quiz itself goes back to its start screen for next time
+      el.querySelector('#tqDone').addEventListener('click', function(){ idle(); if(back) back.go(); });
       state = null;
     }
 

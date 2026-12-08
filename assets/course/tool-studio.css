@@ -563,7 +563,15 @@ html.ls-page{scroll-padding-bottom:calc(var(--ls-act-h, 0px) + var(--ls-pbar-h, 
 .ls-task-t:focus{outline:none;}
 .ls-task-d,.ls-done-x{margin:0;font-size:var(--ls-m);line-height:1.45;color:var(--muted);}
 /* the finished card takes the panel's place; the rest steps aside, untouched */
-.ls-dock.is-done > :not(.ls-donew){display:none !important;}
+.ls-dock.is-done > :not(.ls-donew):not(.ls-tback){display:none !important;}
+/* Test yourself navigation (2026-12-07): "Question n of m" beside the kicker, and "Back to <part>" above the head */
+.ls-task-n{margin-left:auto;padding-left:10px;font-weight:700;color:var(--muted);white-space:nowrap;}
+.ls-tback[hidden]{display:none;}
+.ls-tback-b{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin:-10px 0 -6px -6px;padding:0 10px 0 4px;border:0;border-radius:12px;
+  background:none;color:var(--cink);font:700 var(--ls-m) var(--font-ui);cursor:pointer;}
+.ls-tback-b:hover{background:var(--ctint);}
+.ls-tback-b:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.ls-tback-b .ls-i{width:18px;height:18px;stroke-width:2.6;}
 .ls-donew{flex:1 0 auto;gap:12px;}
 .ls-done-sp{flex:1 1 auto;min-height:4px;}
 .ls-done-next{width:100%;min-height:52px;}

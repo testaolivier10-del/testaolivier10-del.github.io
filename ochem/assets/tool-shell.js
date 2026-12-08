@@ -63,7 +63,7 @@
     quizEl = document.getElementById('tool-quiz'); footEl = document.getElementById('tool-foot');
     openAt = function(el){ return function(){
       // a tools v2 page (kit2 below) keeps Check yourself in Test yourself, not in the "?" sheet
-      if(el === quizEl && kit2Api && kit2Api.hasCheck){ studio.close(); kit2Api.go('quiz', 'check'); return; }
+      if(el === quizEl && kit2Api && kit2Api.hasCheck){ studio.close(); kit2Api.go('quiz', 'check', kit2Api.mode() === 'quiz' ? kit2Api.part() : 'explore'); return; }
       studio.open('details', null); setTimeout(function(){ if(el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); var f = el && el.querySelector('h2, h3, summary, button, a'); if(f) try{ f.focus({ preventScroll: true }); }catch(e){} }, 80); }; }
     /* The standard frame (docs/tools-frame-2026-11.md, F1): name and one line in the bar, the modes there too,
        Share, "?" for the reference. Check yourself and Keep going stay in that sheet and are one tap from the menu
@@ -78,7 +78,7 @@
         copyLink: true,
         report: { course: 'ochem', id: 'tool:' + slug },
         note: paid ? { label: 'Premium tool.', html: 'Part of Organic Chemistry Premium.' } : null,
-        items: menuItems = [quizEl ? { label: 'Check yourself', icon: 'star', onClick: openAt(quizEl) } : null,
+        items: menuItems = [quizEl ? { label: 'Quiz', icon: 'star', onClick: openAt(quizEl) } : null,
           footEl ? { label: 'Keep going', icon: 'chev', onClick: openAt(footEl) } : null].filter(Boolean)
       },
       about: about,
@@ -105,7 +105,8 @@
     o = o || {};
     var out = [];
     if(o.why !== false) out.push({ label: o.whyLabel || 'Full explanation', open: 'why' });
-    if(quizEl) out.push({ label: 'Check yourself, ' + (o.rounds || 6) + ' questions', onClick: openAt(quizEl) });
+    // says what it is and how long (owner 2026-12-07: "Check yourself, 6 questions" meant nothing to a new user)
+    if(quizEl) out.push({ label: 'Quiz: ' + (o.rounds || 6) + ' questions', onClick: openAt(quizEl) });
     var a = footEl && ((o.topic && footEl.querySelector('.tool-foot__list a[data-topic="' + o.topic + '"]')) || footEl.querySelector('.tool-foot__list a[data-topic]'));
     if(a) out.push({ label: 'Read the lesson: ' + a.textContent.trim(), href: a.getAttribute('href') });
     return out;
@@ -133,16 +134,25 @@
     K.on(studio);
     var parts = (o.parts || []).slice();
     var hasCheck = !!quizEl && o.check !== false;
-    if(hasCheck) parts.push({ value: 'check', label: (o.check && o.check.label) || 'Check yourself', dock: quizEl, task: (o.check && o.check.task) || null });
+    if(hasCheck) parts.push({ value: 'check', label: (o.check && o.check.label) || 'Quiz: 6 questions', dock: quizEl, task: (o.check && o.check.task) || null });
     var cur = { mode: 'explore', part: parts[0] ? parts[0].value : null };
+    // Test yourself navigation (docs/tools-v2-standard.md): a part reached from a link (a finished card, the menu)
+    // carries "Back to <where you were>" until you pick another part.
+    var cameFrom = null;
+    function backTo(v){ return v === 'explore' ? { label: 'Back to Explore', go: function(){ show('explore', cur.part); } }
+      : { label: 'Back to ' + partOf(v).label, go: function(){ show('quiz', v); } }; }
     function partOf(v){ return parts.filter(function(p){ return p.value === v; })[0] || parts[0] || null; }
     studio.add('stage', o.stage, parts.length ? { mode: 'explore quiz' } : null);
     if(o.ref) studio.details.insertBefore(o.ref, studio.details.firstChild);
     parts.forEach(function(p){ if(p.dock) studio.add('dock', p.dock, { mode: 'quiz' }); });
     var pick = parts.length > 1 ? studio.picker({ label: 'What to practice', items: parts.map(function(p){ return { value: p.value, label: p.label }; }), value: cur.part,
       onChange: function(v){ show('quiz', v); } }, 'quiz') : null;
-    function show(mode, part){
+    function show(mode, part, from){
       var p = partOf(part), quiz = mode === 'quiz' && !!p;
+      if(from && quiz && from !== p.value) cameFrom = { part: p.value, from: from };
+      else if(quiz && cameFrom && cameFrom.part !== p.value) cameFrom = null;
+      var bk = cameFrom && quiz ? backTo(cameFrom.from) : null;
+      studio.back(bk ? { label: bk.label, onClick: function(){ cameFrom = null; bk.go(); } } : null, 'quiz');
       cur = { mode: quiz ? 'quiz' : 'explore', part: p ? p.value : null };
       if(studio.mode() !== cur.mode) studio.mode(cur.mode);
       studio.root.classList.toggle('tk2-qs', quiz);
@@ -157,12 +167,18 @@
     parts.forEach(function(p){ if(new RegExp('^#' + p.value + '\\b').test(location.hash)) start = { mode: 'quiz', part: p.value }; });
     if(parts.length) studio.mode(start.mode);
     show(start.mode, start.part);
-    kit2Api = { mode: function(){ return cur.mode; }, part: function(){ return cur.part; }, go: function(m, p){ show(m, p == null ? cur.part : p); }, hasCheck: hasCheck };
+    kit2Api = { mode: function(){ return cur.mode; }, part: function(){ return cur.part; }, go: function(m, p, from){ show(m, p == null ? cur.part : p, from); }, hasCheck: hasCheck,
+      // the quiz's results: back to the part it was opened from, else the first part, else Explore
+      quizBack: function(){
+        var v = cameFrom && cameFrom.part === 'check' ? cameFrom.from : (parts[0] && parts[0].value !== 'check' ? parts[0].value : 'explore');
+        var b = backTo(v); return { label: b.label, go: function(){ cameFrom = null; b.go(); } };
+      } };
     return kit2Api;
   }
 
   window.OchemStudioKit = {
     extras: extras,
+    quizBack: function(){ return kit2Api && kit2Api.hasCheck && kit2Api.mode() === 'quiz' && kit2Api.part() === 'check' ? kit2Api.quizBack() : null; },
     kit2: kit2,
     menuItems: menuItems,
     seg: function(seg, attr){

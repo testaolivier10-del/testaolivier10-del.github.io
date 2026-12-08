@@ -1726,8 +1726,8 @@
         task: { kicker:'Test yourself', title:'Where on the energy curve?', todo:'Read the Newman projection, then tap the peak or valley where it sits.' } },
       { value:'chair', label:'Find the stable chair', dock: chalBox,
         task: { kicker:'Test yourself', title:'Find the more stable chair', todo:'Flip the ring until the chair shown is the better one, then commit.' } }],
-    check: { label:'Check yourself: 6 questions',
-      task: { kicker:'Test yourself', title:'Check yourself', todo:'Six quick questions. The pictures stay live, so use them.' } }
+    check: { label:'Quiz: 6 questions',
+      task: { kicker:'Test yourself', title:'Quiz: 6 questions', todo:'Six quick questions. The pictures stay live, so use them.' } }
   });
   byId('cfRefHow').addEventListener('click', function(){ studio.close(); if(S.mode === 'explore') startTour(); });
   if(window.ResizeObserver) new ResizeObserver(function(){ layoutNow(); }).observe(sceneBox);
