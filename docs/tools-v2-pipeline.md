@@ -49,6 +49,7 @@ States: building, review, fixing, recheck, PASS (waiting to integrate), integrat
 | AP Stats design randomizer | claude/tools-v2-stat-design-randomizer | wt-stat-design | integrated | second AP Stats tool on the kit (reuses `ApStatTools.studioKit2`); sweep `scripts/tools-v2/stat-design-randomizer-sweep.mjs` (`--frames`, `--perf`) |
 | AP Stats chi-square lab | claude/tools-v2-stat-chi-square-lab | wt-stat-chi | integrated | second AP Stats tool on the kit (same adapter, unchanged); sweep `scripts/tools-v2/stat-chi-square-lab-sweep.mjs` (`--frames`, `--perf`) |
 | AP Stats data explorer | claude/tools-v2-stat-data-explorer | wt-stat-data | integrated | third AP Stats tool on the kit (reuses `ApStatTools.studioKit2`); two tabs; sweep `scripts/tools-v2/stat-data-explorer-sweep.mjs` (`--frames`, `--perf`) |
+| AP Stats p-value explorer | claude/tools-v2-stat-p-value-explorer | wt-stat-pval | integrated 2026-12-08 (recheck 3 PASS) | fifth AP Stats tool on the kit (same adapter, unchanged); two tabs; sweep `scripts/tools-v2/stat-p-value-explorer-sweep.mjs` (`--frames`, `--perf`) |
 | AP Physics 1 torque balance | claude/tools-v2-phys-torque-balance | wt-phys-torque | integrated | first physics tool on kit2: adapter `ApPhysTools.studioKit2` (Test yourself stays on the shared drill); sweep `scripts/tools-v2/phys-torque-balance-sweep.mjs` (`--frames`, `--perf`) |
 | AP Chem buffers | claude/tools-v2-chem-buffers | wt-chem-buffers | integrated | buffer and water beakers, droppers, meters from the drawn particles (`ApChemMath.bufferMeter`); drill as Test yourself (`placed` part); sweep `scripts/tools-v2/chem-buffers-sweep.mjs` (`--frames`, `--perf`) |
 | AP Precalc function lab | claude/tools-v2-pcalc-function-lab | wt-pcalc-fn | integrated | first AP Precalc tool on the kit: adapter `ApPrecalcTools.studioKit2`, `kit2` links in `build-apprecalc.mjs`; kept sweep, frames and perf `scripts/tools-v2/pcalc-function-lab-*.mjs` |
@@ -76,7 +77,7 @@ never straight to `main`. Nothing else goes live before the one final merge.
 48 of 145 done (water pollution live plus 47 on this branch). Resume from here:
 - AP Calc Riemann sums: resumed 2026-11-30 and integrated 2026-12-01.
 - AP Calc slope fields: resumed 2026-11-30 and integrated 2026-12-01.
-- AP Stats p-value explorer (`claude/tools-v2-stat-p-value-explorer`): just started, no work yet; start the build again.
+- AP Stats p-value explorer: recheck 3 PASS and integrated 2026-12-08.
 Reviews live in /home/claude/review-calc-riemann and /home/claude/review-calc-slope (may be gone after a machine reset;
 the review findings are summarised in each tool's brief once fixed).
 
@@ -107,6 +108,7 @@ Before the final merge:
   than round 0 under load, likely the leader search).
 - Re-time AP Calc slope fields drags at 1440 on a quiet machine (recheck 1 saw p95 67 to 83 ms under load 4.5).
 - Re-time AP Chem buffers at 1440 and Q vs K piston drag on a quiet machine.
+- Re-time the AP Stats p-value explorer's n zoom at 1440 on a quiet machine (p95 66.7 ms under load, the flagship 100 ms).
 - Time the scenario sim at 390 and 1440 on a quiet machine (under load its p95 swings above the
   flagship's; on the quiet machine in recheck 1 both were under 50 ms).
 - `node scripts/build-body-figures.mjs --check` reports "stale" on main, on tools-v2-all and on the scenario sim
