@@ -636,7 +636,7 @@
   var boards = { explore: blank('explore'), any: blank('any'), chal: blank('chal') };
   var S = boards.explore;
   var MODE = { mode: 'explore', part: null };
-  var chal = { def: null, i: 0, wrong: 0, verdict: null, shown: 0, states: [], marks: null, showTarget: false };
+  var chal = { pool: 'mix', def: null, i: 0, wrong: 0, verdict: null, shown: 0, states: [], marks: null, showTarget: false };
   var built = null;   // a molecule from Build your own: { st, name, text }
 
   /* ---- the stage */
@@ -658,9 +658,16 @@
   hit.setAttribute('aria-roledescription', 'electron pushing board');
   layer.el.appendChild(hit);
   // the picker and Undo, quiet, on the picture
+  var pickRow = mk('div', 'ap2-pickrow');
   var pick = mk('label', 'rs2-pick', '<span>Mechanism</span><select aria-label="Mechanism"></select>');
-  layer.el.appendChild(pick);
+  pickRow.appendChild(pick);
+  layer.el.appendChild(pickRow);
   var sel = pick.querySelector('select');
+  /* "New molecule" (Explore): the next example of the same mechanism type; "New problem" (Draw each step): another
+     problem from the chosen practice pool. The picker never moves when it is pressed. */
+  var newBtn = mk('button', 'ap2-new', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg><span>New molecule</span>');
+  newBtn.type = 'button';
+  pickRow.appendChild(newBtn);
   var undoBtn = mk('button', 'rs2-undo', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span>');
   undoBtn.type = 'button'; undoBtn.setAttribute('aria-label', 'Undo the last push');
   layer.el.appendChild(undoBtn);
@@ -682,16 +689,30 @@
 
   function picksHtml(){
     function opt(v, l){ return '<option value="' + esc(v) + '">' + esc(l) + '</option>'; }
-    if(S.ctx === 'explore') return MECHS.map(function(m){ return opt(m.id, m.label); }).join('');
-    if(S.ctx === 'chal') return CHALLENGES.map(function(c){ return opt(c.id, c.label + (c.steps.length > 1 ? ', ' + c.steps.length + ' steps' : '')); }).join('');
+    function byGroup(val){
+      var gs = [], out = '';
+      TYPES.forEach(function(t){ if(gs.indexOf(t.group) < 0) gs.push(t.group); });
+      gs.forEach(function(g){ out += '<optgroup label="' + esc(g) + '">' + TYPES.filter(function(t){ return t.group === g; }).map(function(t){ return opt(val(t), t.label); }).join('') + '</optgroup>'; });
+      return out;
+    }
+    if(S.ctx === 'explore') return byGroup(function(t){ return t.id; });
+    if(S.ctx === 'chal') return opt('mix', 'Mixed: all ' + TYPES.length + ' types') + byGroup(function(t){ return 'type:' + t.id; }) +
+      '<optgroup label="Classic challenges">' + CHALLENGES.map(function(c){ return opt(c.id, c.label + (c.steps.length > 1 ? ', ' + c.steps.length + ' steps' : '')); }).join('') + '</optgroup>';
     return GROUPS.map(function(g){ return '<optgroup label="' + esc(g.label) + '">' + g.picks.map(function(p){ return opt(p.id, p.label); }).join('') + '</optgroup>'; }).join('') +
       (built ? '<optgroup label="Yours">' + opt('__built', built.name) + '</optgroup>' : '');
   }
   function syncPicker(){
-    var lab = S.ctx === 'explore' ? 'Mechanism' : S.ctx === 'chal' ? 'Challenge' : 'Molecule';
+    var lab = S.ctx === 'explore' ? 'Mechanism' : S.ctx === 'chal' ? 'Practice' : 'Molecule';
     pick.querySelector('span').textContent = lab; sel.setAttribute('aria-label', lab);
     sel.innerHTML = picksHtml();
-    sel.value = S.id || '';
+    sel.value = S.ctx === 'explore' ? (S.mech && S.mech.typeId) || '' : S.ctx === 'chal' ? chal.pool || '' : S.id || '';
+    // New molecule (Explore) and New problem (Draw each step); Any molecule has no such list
+    newBtn.hidden = S.ctx === 'any';
+    var many = S.ctx === 'explore' ? (S.mech && typeById(S.mech.typeId) ? typeById(S.mech.typeId).examples.length : 1) : poolOf(chal.pool).length;
+    newBtn.querySelector('span').textContent = S.ctx === 'chal' ? 'New problem' : 'New molecule';
+    newBtn.disabled = many < 2;
+    var i = S.ctx === 'explore' && S.mech && typeById(S.mech.typeId) ? typeById(S.mech.typeId).examples.indexOf(S.mech.id) : -1;
+    newBtn.setAttribute('aria-label', S.ctx === 'chal' ? 'New problem (' + many + ' in this set)' : 'New molecule' + (i >= 0 ? ' (this is ' + (i + 1) + ' of ' + many + ')' : ''));
   }
 
   /* ====================================================================== */
@@ -828,19 +849,25 @@
   }
   function paintStrip(){
     thumbBoxes = [];
-    var n = S.row.length, gap = L.phone ? 10 : 30, st = L.strip, headH = L.phone ? 16 : 22, tagH = L.phone ? 19 : 24;
-    if(!n){ G.strip.innerHTML = ''; thumbsEl.innerHTML = ''; return; }
+    var all = S.row.length, gap = L.phone ? 10 : 30, st = L.strip, headH = L.phone ? 16 : 22, tagH = L.phone ? 19 : 24;
+    if(!all){ G.strip.innerHTML = ''; thumbsEl.innerHTML = ''; return; }
+    /* A mechanism longer than the row has room for (more than 3 states on a phone, 4 or 5 wider) shows the states
+       around the one on the board; a tap on an end card moves the window, so every state can be reached. */
+    var now = rowNow(), cap = L.phone ? 3 : st.w >= 900 ? 5 : 4, n = Math.min(all, cap);
+    var ws = all > cap ? Math.max(0, Math.min(all - cap, (now >= 0 ? now : S.ws || 0) - Math.floor(cap / 2))) : 0;
+    if(now >= 0 || all <= cap) S.ws = ws;
+    S.win = { from: ws, to: ws + n - 1, all: all };
     var w = Math.min(L.phone ? 150 : 230, (st.w - gap * (n - 1)) / n), x0 = st.x + (st.w - (w * n + gap * (n - 1))) / 2;
-    var now = rowNow(), h = '', btn = '';
-    S.row.forEach(function(r, i){
-      var bx = x0 + i * (w + gap), by = st.y + headH, bh = st.h - headH, on = i === now;
+    var h = '', btn = '';
+    S.row.slice(ws, ws + n).forEach(function(r, j){
+      var i = ws + j, bx = x0 + j * (w + gap), by = st.y + headH, bh = st.h - headH, on = i === now;
       var hid = !r.st || r.hidden;
       var room = { x: bx + 2, y: by + 2, w: w - 4, h: bh - 6 - tagH }, pad = L.phone ? 2 : 6;
       var inner = { x: room.x + pad, y: room.y + pad, w: room.w - pad * 2, h: room.h - pad * 2 };
       h += '<rect class="rs2-thumb' + (on ? ' is-on' : '') + (hid ? ' is-hid' : '') + '" x="' + f1(bx) + '" y="' + f1(by) + '" width="' + f1(w) + '" height="' + f1(bh) + '" rx="12"/>';
       if(hid) h += '<text class="rs2-q" x="' + f1(bx + w / 2) + '" y="' + f1(by + (bh - tagH) / 2 + 10) + '" font-size="26" text-anchor="middle">?</text>';
       else h += cardHtml(r.st, inner, room);
-      if(i < n - 1){
+      if(j < n - 1){
         var ax = bx + w + 4, ay = by + (bh - tagH) / 2, al = gap - 8;
         h += '<path class="ap2-next" d="M' + f1(ax) + ' ' + f1(ay) + 'h' + f1(al - 5) + '"/><path class="ap2-nexth" d="M' + f1(ax + al) + ' ' + f1(ay) + 'l-6 -4.5v9z"/>';
       }
@@ -881,7 +908,8 @@
   }
   function placeLabels(){
     var out = [];
-    out.push({ t: S.ctx === 'any' ? 'Your steps' : S.ctx === 'chal' ? 'Steps to the target' : 'Mechanism steps', cls: 'is-sub', x: L.strip.x + L.strip.w / 2, y: L.strip.y + (L.phone ? 7 : 10) });
+    var wn = S.win && S.win.all > S.win.to - S.win.from + 1 ? ', ' + (S.win.from + 1) + '–' + (S.win.to + 1) + ' of ' + S.win.all : '';
+    out.push({ t: (S.ctx === 'any' ? 'Your steps' : S.ctx === 'chal' ? 'Steps to the target' : 'Mechanism steps') + wn, cls: 'is-sub', x: L.strip.x + L.strip.w / 2, y: L.strip.y + (L.phone ? 7 : 10) });
     thumbBoxes.forEach(function(b){ out.push({ t: b.r.tag, cls: 'is-tag is-' + (b.r.tag === 'product' || b.r.tag === 'target' ? 'product' : b.r.tag === 'start' ? 'start' : 'inter') + (b.on ? ' is-on' : ''), x: b.x + b.w / 2, y: b.y + b.h - (L.phone ? 9 : 10) }); });
     var names = boardNames();
     labs = out.concat(names);
@@ -899,7 +927,7 @@
     Object.keys(mainA.lps).forEach(function(k){ mainA.lps[k].forEach(function(l){ boxes.push({ l: l.x - es, t: l.y - es, r: l.x + es, b: l.y + es }); }); });
     Object.keys(mainA.bonds).forEach(function(k){ var b = mainA.bonds[k]; segs.push([b.x1, b.y1, b.x2, b.y2]); var pi = mainA.pis[k]; var bd = shown().bonds.filter(function(x){ return PB.bondKey(x) === k; })[0]; if(pi && bd && bd.order > 1) segs.push([pi.x1, pi.y1, pi.x2, pi.y2]); });
     [].forEach.call(svg.querySelectorAll('.rs2-ui .rs2-oct, .rs2-arrows path'), function(n){ boxes.push(rel(n.getBoundingClientRect())); });
-    [sel, undoBtn].concat([].slice.call(layer.el.querySelectorAll('.tk2-cue'))).forEach(function(n){ if(n.getClientRects().length) boxes.push(rel(n.getBoundingClientRect())); });
+    [sel, undoBtn, newBtn].concat([].slice.call(layer.el.querySelectorAll('.tk2-cue'))).forEach(function(n){ if(n.getClientRects().length) boxes.push(rel(n.getBoundingClientRect())); });
     for(var o = 0; o < out.length; o++) boxes.push(rel(els[o].getBoundingClientRect()));
     function free(x, y, w, h){
       var r = { l: x - w / 2, r: x + w / 2, t: y - h / 2, b: y + h / 2 };
@@ -1308,9 +1336,16 @@
     goTo(+b.getAttribute('data-i'));
   });
   undoBtn.addEventListener('click', undo);
+  newBtn.addEventListener('click', function(){
+    hideCue(false);
+    if(S.ctx === 'explore'){
+      var t = S.mech && typeById(S.mech.typeId); if(!t) return;
+      loadMech(mechById(t.examples[(t.examples.indexOf(S.mech.id) + 1) % t.examples.length]));
+    } else if(S.ctx === 'chal') startChal(drawFrom(chal.pool));
+  });
   sel.addEventListener('change', function(){
-    if(S.ctx === 'explore'){ var m = MECHS.filter(function(x){ return x.id === sel.value; })[0]; if(m) loadMech(m); }
-    else if(S.ctx === 'chal'){ var c = CHALLENGES.filter(function(x){ return x.id === sel.value; })[0]; if(c) startChal(c); }
+    if(S.ctx === 'explore'){ var t = typeById(sel.value); if(t) loadMech(mechById(lastOf[t.id] || t.examples[0])); }
+    else if(S.ctx === 'chal'){ var c = CHALLENGES.filter(function(x){ return x.id === sel.value; })[0]; chal.pool = sel.value; startChal(c || drawFrom(sel.value)); }
     else if(sel.value === '__built' && built) loadAny(null);
     else { var p = ALL.filter(function(x){ return x.id === sel.value; })[0]; if(p) loadAny(p); }
   });
@@ -1386,8 +1421,9 @@
     cancelRuns(); tapSrc = null; kb.phase = 'src';
     S.id = id; S.name = name; S.start = st; S.cur = st; S.pending = []; S.pendingSt = null; S.hist = []; S.took = false; S.lastWhy = null; S.notes = [];
   }
+  var lastOf = {};   // the example last shown, per type (picking the type again comes back to it)
   function loadMech(m){
-    S = boards.explore; S.mech = m;
+    S = boards.explore; S.mech = m; if(m.typeId) lastOf[m.typeId] = m.id;
     reset(Mol.get(m.id).name, startOf(m.id), m.id);
     S.row = pathOf(m); S.cur = S.start = S.row[0].st;
     after();
@@ -1466,7 +1502,7 @@
     var r = { left: r0.left - 4, right: r0.right + 4, top: r0.top - 4, bottom: r0.bottom + 4 };
     sc += (Math.max(0, s.left + 2 - r.left) + Math.max(0, r.right - s.right + 2) + Math.max(0, s.top + 2 - r.top) + Math.max(0, r.bottom - s.bottom + 2)) * 1000;
     // the names on the board make way for the cue (they are placed again around it); the row's names do not
-    var things = [].slice.call(svg.querySelectorAll('.rs2-mainA .rs2-ball, .rs2-mainA .rs2-badge circle, .rs2-mainA .rs2-lp, .rs2-thumb')).concat([].slice.call(labsEl.children).filter(function(x){ return !x.hidden && !/is-role|is-sp/.test(x.className); }), [sel, undoBtn]);
+    var things = [].slice.call(svg.querySelectorAll('.rs2-mainA .rs2-ball, .rs2-mainA .rs2-badge circle, .rs2-mainA .rs2-lp, .rs2-thumb')).concat([].slice.call(labsEl.children).filter(function(x){ return !x.hidden && !/is-role|is-sp/.test(x.className); }), [sel, undoBtn, newBtn]);
     things.forEach(function(t){
       var q = t.getBoundingClientRect();
       // the pairs of the atom the cue points at are meant to be next to it
@@ -1591,6 +1627,31 @@
   tgtBtn.addEventListener('click', function(){ chal.showTarget = !chal.showTarget; chalRow(); paintAll(); chalPanel(); });
   againBtn.addEventListener('click', function(){ startChal(chal.def); });
 
+  /* Practice pools for Draw each step: 'mix' (every type), 'type:<id>' (one type's problems) or a classic challenge's
+     id. Mixed picks a type first, then one of its problems, so a type with many problems (SN2) does not crowd out the
+     rest; a new problem is never the one just shown. */
+  function poolOf(pool){
+    if(!pool || pool === 'mix') return MECHS.filter(function(m){ return m.typeId; }).map(function(m){ return m.id; });
+    if(pool.indexOf('type:') === 0){ var t = typeById(pool.slice(5)); return t ? t.examples.slice() : []; }
+    return [pool];
+  }
+  function pickOne(list, not){ var l = list.filter(function(x){ return x !== not; }); if(!l.length) l = list; return l[Math.floor(Math.random() * l.length)]; }
+  function drawFrom(pool){
+    var now = chal.def ? chal.def.id : null, id;
+    if(!pool || pool === 'mix'){ var t = pickOne(TYPES.filter(function(x){ return x.examples.length; }), null); id = pickOne(t.examples, now); }
+    else if(pool.indexOf('type:') === 0) id = pickOne(poolOf(pool), now);
+    else { var c = CHALLENGES.filter(function(x){ return x.id === pool; })[0]; if(c) return c; id = pool; }
+    return chalDef(mechById(id));
+  }
+  // a library problem (or a curated mechanism) as a challenge: its type's goal and hints, each step's target named
+  function chalDef(m){
+    var t = typeById(m.typeId) || {}, n = m.steps.length;
+    return { id: m.id, label: t.label || m.label, mol: m.id, goal: (t.goal || 'Draw each step.'), steps: m.steps,
+      hints: (t.hints || []).slice(0, n), lib: true,
+      stepGoals: n > 1 ? m.steps.map(function(_, i){ return 'Step ' + (i + 1) + ' of ' + n + ': reach ' + m.names[i + 1] + '.'; }) : null,
+      take: [m.take || t.take || '', m.long || t.long || ''] };
+  }
+
   var whyEl = mk('div', 'ls-sec ap2-why');
   studio.add('why', whyEl, { mode: 'quiz' });
   function startChal(def){
@@ -1683,7 +1744,8 @@
       }).join('') + '</ol><p>' + esc(tk[1]) + '</p>';
       studio.done({ kicker: 'Solved', title: esc(tk[0]),
         text: esc(tk[1]) + ' ' + (chal.wrong ? 'You got there with ' + chal.wrong + ' wrong check' + (chal.wrong > 1 ? 's' : '') + '.' : 'First time.'),
-        next: { label: 'Next challenge', onClick: function(){ var i = CHALLENGES.indexOf(def); startChal(CHALLENGES[(i + 1) % CHALLENGES.length]); } },
+        next: def.lib ? { label: 'Next problem', onClick: function(){ startChal(drawFrom(chal.pool)); } }
+          : { label: 'Next challenge', onClick: function(){ var i = CHALLENGES.indexOf(def); chal.pool = CHALLENGES[(i + 1) % CHALLENGES.length].id; startChal(CHALLENGES[(i + 1) % CHALLENGES.length]); } },
         links: [{ label: 'Try it again', onClick: function(){ startChal(def); } }].concat(Kit.extras ? Kit.extras({ topic: def.topic }) : [])
       }, 'quiz');
     } else {
@@ -1730,7 +1792,7 @@
     if(S.ctx !== 'chal' && S.pendingSt && !S.pending.length) S.pendingSt = null;
     if(!S.start){
       if(want === 'explore') loadMech(MECHS[0]);
-      else if(want === 'chal') startChal(CHALLENGES[0]);
+      else if(want === 'chal'){ chal.pool = chal.pool || 'mix'; startChal(drawFrom(chal.pool)); }
       else loadAny(ALL[0]);
     } else { syncPicker(); paintAll(); words(null); }
     if(want === 'chal') chalPanel();
@@ -1778,6 +1840,8 @@
   var m0 = MECHS.filter(function(m){ return m.id === q.start; })[0];
   var p0 = !m0 && q.start ? ALL.filter(function(p){ return p.id === q.start; })[0] : null;
   var c0 = q.chal ? CHALLENGES.filter(function(c){ return c.id === q.chal; })[0] : null;
+  if(c0) chal.pool = c0.id;
+  else if(q.chal && mechById(q.chal) && mechById(q.chal).typeId){ c0 = chalDef(mechById(q.chal)); chal.pool = 'type:' + mechById(q.chal).typeId; }
   booting = true;
   // the kit opened Explore on the first mechanism while it was built: a linked mechanism replaces it now
   if(m0){ loadMech(m0); if(MODE.mode !== 'explore') onShow(MODE.mode, MODE.part); }

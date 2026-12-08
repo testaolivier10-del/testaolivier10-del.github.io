@@ -238,7 +238,7 @@
   });
 
   /* Alcohol dehydration (acid): the tertiary carbon as in SN1 with OH down; H₃O⁺ below left; a β H up left. */
-  var dehy = type({ id: 'dehydration', label: 'Alcohol dehydration', group: 'Substitution and elimination',
+  var dehy = type({ id: 'dehydration', label: 'Dehydration', group: 'Substitution and elimination',
     goal: 'Draw the acid catalyzed dehydration: protonate the OH, let water leave, then remove a β hydrogen.',
     hints: [[ 'OH is a poor leaving group; water is a good one.', 'A lone pair of the OH oxygen takes the H of H₃O⁺; that H–O bond’s pair stays on the water.' ],
             [ 'Now the leaving group can go on its own.', 'The C–O bond breaks; its pair leaves with the water.' ],
@@ -297,7 +297,7 @@
     s.R('c2', 'q1', sub[0], -20).R('c2', 'q2', sub[1], 105);
   }
   var EPOX = { '': { n: 'Ethylene oxide', sub: ['', ''] }, Me: { n: 'Propylene oxide', sub: ['Me', ''] }, Me2: { n: '2,2-Dimethyloxirane', sub: ['Me', 'Me'] } };
-  var epb = type({ id: 'epoxide-base', label: 'Epoxide opening (base)', group: 'Substitution and elimination',
+  var epb = type({ id: 'epoxide-base', label: 'Epoxide, base', group: 'Substitution and elimination',
     goal: 'Open the epoxide with a strong nucleophile, then protonate the alkoxide.',
     hints: [[ 'A strong nucleophile does SN2 on the ring: the less hindered carbon.', 'Nucleophile’s lone pair to the CH₂ carbon; that C–O bond breaks onto oxygen.' ],
             [ 'The alkoxide is a strong base.', 'O⁻ lone pair takes the H of the solvent; the H–O bond’s pair stays on the solvent oxygen.' ]],
@@ -316,7 +316,7 @@
       roles: { nu: 'Nucleophile', c1: 'Less hindered C' },
       steps: [[['nu', 'c1'], ['bond:c1-o', 'o']], [['o', 'hs'], ['bond:hs-os', 'os']]] });
   });
-  var epa = type({ id: 'epoxide-acid', label: 'Epoxide opening (acid)', group: 'Substitution and elimination',
+  var epa = type({ id: 'epoxide-acid', label: 'Epoxide, acid', group: 'Substitution and elimination',
     goal: 'Open the epoxide in acid: protonate the oxygen, the weak nucleophile adds to the more substituted carbon, then lose the proton.',
     hints: [[ 'In acid the ring oxygen is protonated first.', 'A lone pair of the ring O takes the H of H₃O⁺; the H–O bond’s pair stays on the water.' ],
             [ 'The C–O bond to the more substituted carbon is the weaker one: most + builds there.', 'The nucleophile’s lone pair to the more substituted carbon; that C–O bond breaks onto the ring O.' ],
@@ -330,7 +330,10 @@
     s.a('ha', 'H', 222, 22).t('ha', 'oa', 'O', -15, { lp: 1, q: 1 });
     s.a('nu', 'O', 282, 170, { lp: 2 }).t('nu', 'hn', 'H', 0);
     if(c[0] !== 'H₂O') s.t('nu', 'nuc', 'C', 120); if(c[0] === 'CH₃CH₂OH') s.t('nuc', 'nud', 'C', 180);
-    add(epa, { id: 'epa-' + (i + 1), mol: s.mol('2,2-Dimethyloxirane + H₃O⁺ + ' + c[0]),
+    // drawn by hand after the ring opens: the old ring O (now OH) up left of C1, the new O–C2 bond down right
+    var open = { o: [112, 62], ha: [96, 26], nu: [262, 136], hn: [298, 154], nuc: [306, 106], nud: [350, 88], oa: [60, 150] };
+    var pos = { 2: open, 3: { o: open.o, ha: open.ha, nu: open.nu, nuc: open.nuc, nud: open.nud, oa: [330, 196], hn: [306, 176] } };
+    add(epa, { id: 'epa-' + (i + 1), mol: s.mol('2,2-Dimethyloxirane + H₃O⁺ + ' + c[0]), pos: pos,
       names: ['2,2-Dimethyloxirane + H₃O⁺ + ' + c[0], 'Protonated epoxide + H₂O + ' + c[0], c[2] + ' + H₂O', c[3] + ' + H₃O⁺'],
       roles: { o: 'Base', ha: 'Acidic H', nu: 'Nucleophile' },
       steps: [[['o', 'ha'], ['bond:ha-oa', 'oa']], [['nu', 'c2'], ['bond:c2-o', 'o']], [['oa', 'hn'], ['bond:nu-hn', 'nu']]] });
@@ -352,7 +355,7 @@
     trimethyl: { n: '(CH₃)₂C=CHCH₃', q1: 'Me', q2: 'Me', p1: 'Me', cat: '(CH₃)₂C⁺CH₂CH₃', pre: '(CH₃)₂C', post: 'CH₂CH₃' }
   };
   function sub(a, g){ return a.pre + (a.post ? '(' + g + ')' + a.post : g); }
-  var hxa = type({ id: 'hx-add', label: 'HX addition (alkene)', group: 'Alkenes and alkynes', lead: ['propene-hbr'],
+  var hxa = type({ id: 'hx-add', label: 'HX + alkene', group: 'Alkenes and alkynes', lead: ['propene-hbr'],
     goal: 'Add HX across the alkene: the π bond takes the proton, then X⁻ bonds to the carbocation.',
     hints: [[ 'The π bond is the nucleophile; H–X is the acid.', 'The π bond to the H (at the end that leaves the + on the more substituted carbon); the H–X bond breaks onto X.' ],
             [ 'The carbocation meets the halide.', 'A lone pair of X⁻ to the positive carbon.' ]],
@@ -368,7 +371,7 @@
       steps: [[['bond:c1-c2', 'ha', 'c1'], ['bond:ha-xa', 'xa']], [['xa', 'c2']]] });
   });
 
-  var hyd = type({ id: 'hydration', label: 'Acid catalyzed hydration', group: 'Alkenes and alkynes',
+  var hyd = type({ id: 'hydration', label: 'Hydration', group: 'Alkenes and alkynes',
     goal: 'Add water across the alkene in acid: protonate, water adds, then lose the proton.',
     hints: [[ 'The π bond takes a proton from H₃O⁺.', 'π bond to the H of H₃O⁺, at the end that leaves the + on the more substituted carbon; the H–O bond’s pair stays on the water.' ],
             [ 'The carbocation meets a water molecule.', 'A lone pair of water’s oxygen to the positive carbon.' ],
@@ -388,7 +391,7 @@
   });
 
   /* Rearrangement: CH₂=CH–C3 with C3 up right of C2; the H or CH₃ that shifts drawn on C3, pointing down. */
-  var rea = type({ id: 'rearrangement', label: 'Carbocation rearrangement', group: 'Alkenes and alkynes',
+  var rea = type({ id: 'rearrangement', label: 'Rearrangement', group: 'Alkenes and alkynes',
     goal: 'Protonate the alkene, let the carbocation rearrange (a 1,2 shift), then add the nucleophile.',
     hints: [[ 'The π bond takes the proton at its CH₂ end.', 'π bond to the H; the H–X (or H–O) bond’s pair stays on X (or O).' ],
             [ 'The next carbon is more substituted: a 3° carbocation is more stable than this 2° one.', 'The C–H (or C–CH₃) bond next door moves, pair and all, to the positive carbon: drag that σ bond onto it.' ],
@@ -414,7 +417,9 @@
       names = [c.n + ' + H' + c.x, c.c2 + ' + ' + c.x + '⁻', c.c3 + ' + ' + c.x + '⁻', c.p + c.x];
       steps = [[['bond:c1-c2', 'ha', 'c1'], ['bond:ha-xa', 'xa']], [['bond:c3-g', 'c2', 'g']], [['xa', 'c3']]];
     }
-    add(rea, { id: 'rea-' + (i + 1), mol: s.mol(names[0]), names: names, roles: { c1: 'Nucleophile', g: c.g === 'H' ? 'Shifts' : 'Shifts' }, steps: steps,
+    // the shifted group drawn below C2; the nucleophile then bonds to C3 where that group was
+    var pos = { 1: w ? {} : { xa: [262, 170] }, 2: { g: [140, 152], xa: [262, 170] }, 3: w ? { g: [140, 152], ow: [188.5, 124], hw: [226, 138] } : { g: [140, 152], xa: [188.5, 124] } };
+    add(rea, { id: 'rea-' + (i + 1), mol: s.mol(names[0]), names: names, pos: pos, roles: { c1: 'Nucleophile', g: c.g === 'H' ? 'Shifts' : 'Shifts' }, steps: steps,
       take: c.g === 'H' ? 'A hydride shift turns a 2° carbocation into a 3° one.' : 'A methyl shift turns a 2° carbocation into a 3° one.' });
   });
 
@@ -431,7 +436,7 @@
   };
   var DIHAL = { ethene: function(x){ return x + 'CH₂CH₂' + x; }, propene: function(x){ return 'CH₃CH' + x + 'CH₂' + x; },
     isobutene: function(x){ return '(CH₃)₂C' + x + 'CH₂' + x; }, butene: function(x){ return 'CH₃CH' + x + 'CH' + x + 'CH₃'; } };
-  var halo = type({ id: 'halogenation', label: 'Halogenation (X₂)', group: 'Alkenes and alkynes',
+  var halo = type({ id: 'halogenation', label: 'Halogenation', group: 'Alkenes and alkynes',
     goal: 'Add X₂ across the alkene through the halonium ion.',
     hints: [[ 'The π bond attacks one X of X₂; that X uses a lone pair to bond to the other carbon too.', 'π bond to the near X; a lone pair of that X to the other carbon; the X–X bond breaks onto the far X.' ],
             [ 'X⁻ opens the three membered ring from the back.', 'A lone pair of X⁻ to a ring carbon; that C–X bond breaks onto the ring X.' ]],
@@ -447,7 +452,7 @@
       pos: { 1: { xa: [148, 62], xb: [214, 186] } },
       steps: [[['bond:c1-c2', 'xa', 'c1'], ['xa', 'c2'], ['bond:xa-xb', 'xb']], [['xb', 'c2'], ['bond:c2-xa', 'xa']]] });
   });
-  var hh = type({ id: 'halohydrin', label: 'Halohydrin (X₂, water)', group: 'Alkenes and alkynes',
+  var hh = type({ id: 'halohydrin', label: 'Halohydrin', group: 'Alkenes and alkynes',
     goal: 'Make the halohydrin: halonium ion, water opens it at the more substituted carbon, then lose the proton.',
     hints: [[ 'The π bond attacks one X of X₂; that X uses a lone pair to bond to the other carbon too.', 'π bond to the near X; a lone pair of that X to the other carbon; the X–X bond breaks onto the far X.' ],
             [ 'Water (there is far more of it than X⁻) opens the ring where the + is best held: the more substituted carbon.', 'A lone pair of water to the more substituted ring carbon; that C–X bond breaks onto the ring X.' ],
@@ -468,7 +473,7 @@
   });
 
   /* Alkynes: R–C≡C–H drawn flat, C1 (the CH end) at (110, 100). */
-  var hxy = type({ id: 'alkyne-hx', label: 'HX addition (alkyne)', group: 'Alkenes and alkynes',
+  var hxy = type({ id: 'alkyne-hx', label: 'HX + alkyne', group: 'Alkenes and alkynes',
     goal: 'Add HX to the alkyne: one π bond takes the proton, then X⁻ bonds to the vinyl cation.',
     hints: [[ 'One π bond of the triple bond is the nucleophile.', 'A π bond to the H, at the CH end so the + lands on the inner carbon; the H–X bond breaks onto X.' ],
             [ 'The vinyl cation meets the halide.', 'A lone pair of X⁻ to the positive carbon.' ]],
@@ -483,7 +488,7 @@
       names: [c[0] + ' + ' + c[2], c[3] + ' + ' + x + '⁻', c[4]], roles: { c1: 'Nucleophile', ha: 'Electrophile' },
       steps: [[['bond:c1-c2', 'ha', 'c1'], ['bond:ha-xa', 'xa']], [['xa', 'c2']]] });
   });
-  var acy = type({ id: 'acetylide', label: 'Acetylide alkylation', group: 'Alkenes and alkynes',
+  var acy = type({ id: 'acetylide', label: 'Acetylide + RX', group: 'Alkenes and alkynes',
     goal: 'Deprotonate the terminal alkyne, then let the acetylide do SN2 on the alkyl halide.',
     hints: [[ 'A terminal alkyne’s C–H is acidic enough for NH₂⁻ (pKa about 25).', 'NH₂⁻ lone pair to the alkyne H; the C–H bond’s pair stays on carbon.' ],
             [ 'The acetylide is a strong carbon nucleophile.', 'Its lone pair to the carbon holding the halogen; that C–X bond breaks onto X (SN2).' ]],
@@ -502,7 +507,7 @@
   });
 
   /* Keto–enol tautomerization: the enol's O up at (150, 40) with its H up left, C2 at (150, 96), C1 (=CH₂) down right. */
-  var taut = type({ id: 'tautomer', label: 'Keto–enol tautomerization', group: 'Alkenes and alkynes',
+  var taut = type({ id: 'tautomer', label: 'Tautomerization', group: 'Alkenes and alkynes',
     goal: 'Turn the enol into its keto form: the H moves from oxygen to carbon in two steps.',
     hints: [[ 'In acid the C=C carbon is protonated first; in base the O–H is deprotonated first.', 'Acid: a lone pair of O into the C–O bond, the C=C π bond to the H of H₃O⁺, that H–O bond onto its O. Base: HO⁻ takes the O–H proton.' ],
             [ 'Finish by moving the other H.', 'Acid: water takes the H on the positive O. Base: O⁻ pushes down to make C=O while the C=C π bond takes an H from water.' ]],
@@ -556,7 +561,7 @@
     'H₃O⁺': function(s){ s.a('hs', 'H', 228, 28).t('hs', 'as', 'O', -20, { lp: 1, q: 1 }); },
     'HCN': function(s){ s.a('hs', 'H', 228, 28).t('hs', 'as', 'C', -20).t('as', 'an', 'N', -20, { n: 3, lp: 1 }); }
   };
-  var cadd = type({ id: 'carbonyl-add', label: 'Nucleophilic addition (C=O)', group: 'Carbonyls',
+  var cadd = type({ id: 'carbonyl-add', label: 'Addition to C=O', group: 'Carbonyls',
     goal: 'Add the nucleophile to the carbonyl carbon, then protonate the alkoxide.',
     hints: [[ 'The carbonyl carbon is δ+; the nucleophile’s pair goes there.', 'Nucleophile’s pair to the carbonyl carbon; the C=O π bond moves onto oxygen.' ],
             [ 'The alkoxide O⁻ is a strong base.', 'O⁻ lone pair takes the H of the acid; that H–A bond’s pair stays on A.' ]],
@@ -576,7 +581,7 @@
       steps: [[['nu', 'c'], ['bond:c-o', 'o']], [['o', 'hs'], ['bond:hs-as', 'as']]] });
   });
 
-  var hemi = type({ id: 'hemiacetal', label: 'Hemiacetal (acid)', group: 'Carbonyls',
+  var hemi = type({ id: 'hemiacetal', label: 'Hemiacetal', group: 'Carbonyls',
     goal: 'Make the hemiacetal in acid: protonate the C=O, the alcohol adds, then lose the proton.',
     hints: [[ 'An alcohol is a weak nucleophile; acid makes the carbonyl a better electrophile.', 'A lone pair of the C=O oxygen takes the H of H₃O⁺; that H–O bond’s pair stays on the water.' ],
             [ 'The protonated carbonyl carbon is very electron poor.', 'The alcohol oxygen’s lone pair to the carbonyl carbon; the C=O π bond moves onto the positive oxygen.' ],
@@ -623,7 +628,7 @@
       take: amine ? 'Add, eliminate Cl⁻, then lose H⁺: an amide.' : null });
   });
 
-  var sap = type({ id: 'saponification', label: 'Ester hydrolysis (base)', group: 'Carbonyls',
+  var sap = type({ id: 'saponification', label: 'Saponification', group: 'Carbonyls',
     goal: 'Hydrolyze the ester with hydroxide: add, collapse, then the proton transfer that makes it go to completion.',
     hints: [[ 'Hydroxide adds to the ester carbonyl.', 'HO⁻ pair to the acyl carbon; the C=O π bond moves onto oxygen.' ],
             [ 'The intermediate collapses and the alkoxide leaves.', 'O⁻ lone pair back down into the C–O bond; the C–OR bond breaks onto the OR oxygen.' ],
@@ -686,7 +691,7 @@
               [['oB', 'h'], ['bond:b-h', 'b']]] });
   });
 
-  var e1cb = type({ id: 'aldol-condensation', label: 'Aldol condensation (E1cB)', group: 'Enolates',
+  var e1cb = type({ id: 'aldol-condensation', label: 'Aldol condensation', group: 'Enolates',
     goal: 'Dehydrate the aldol: make the enolate, then let it push out hydroxide.',
     hints: [[ 'Hydroxide takes the α hydrogen (between the C=O and the C–OH).', 'Base to the α H; that C–H bond’s pair into the C–C bond; the C=O π bond onto oxygen.' ],
             [ 'The enolate pushes its electrons on until hydroxide leaves from the β carbon.', 'O⁻ pair into the C–O bond; the C=C π bond moves into the α–β bond; the C–OH bond breaks onto oxygen.' ]],
@@ -704,7 +709,7 @@
       steps: [[['b', 'h'], ['bond:ca-h', 'bond:ca-c'], ['bond:c-o', 'o']], [['o', 'bond:o-c'], ['bond:c-ca', 'bond:ca-cb'], ['bond:cb-oh', 'oh']]] });
   });
 
-  var cla = type({ id: 'claisen', label: 'Claisen condensation', group: 'Enolates',
+  var cla = type({ id: 'claisen', label: 'Claisen', group: 'Enolates',
     goal: 'Draw the Claisen condensation: enolate, addition to the second ester, collapse, then the deprotonation that drives it.',
     hints: [[ 'The alkoxide takes an α hydrogen of one ester.', 'Base to the α H; that C–H bond’s pair into the C–C bond; the C=O π bond onto oxygen.' ],
             [ 'The enolate’s α carbon attacks the other ester’s carbonyl carbon.', 'O⁻ pair down into the C–O bond; the C=C π bond (its α end) to the other carbonyl carbon; that C=O π bond onto its oxygen.' ],
@@ -727,7 +732,7 @@
   });
 
   /* Michael: the enone's C=O at (216, 90), Cα down left, Cβ further left; the nucleophile below Cβ, water below Cα. */
-  var mich = type({ id: 'michael', label: 'Michael (conjugate) addition', group: 'Enolates',
+  var mich = type({ id: 'michael', label: 'Michael addition', group: 'Enolates',
     goal: 'Add the nucleophile to the β carbon of the α,β unsaturated carbonyl, then protonate the enolate at carbon.',
     hints: [[ 'The β carbon is electron poor: the C=O pulls on the whole C=C–C=O system.', 'Nucleophile’s pair to the β carbon; the C=C π bond moves into the Cα–C bond; the C=O π bond onto oxygen.' ],
             [ 'The enolate takes a proton on its α carbon.', 'O⁻ pair down into the C–O bond; the C=C π bond (its α end) to the H of water; the H–O bond’s pair stays on oxygen.' ]],
@@ -751,7 +756,7 @@
   /* ======================================================================== */
   /* The ring: a hexagon about (180, 100), r1 at the top (holding the group), r4 at the bottom (attacked, its H down
      right). Kekulé bonds r1=r2, r3=r4, r5=r6. The electrophile comes from below left; HSO₄⁻ waits down right. */
-  var eas = type({ id: 'eas', label: 'Aromatic substitution (EAS)', group: 'Aromatic and pericyclic',
+  var eas = type({ id: 'eas', label: 'Aromatic (EAS)', group: 'Aromatic and pericyclic',
     goal: 'Substitute on the ring: a π bond attacks the electrophile, then the base takes the H to restore the ring.',
     hints: [[ 'One π bond of the ring is the nucleophile.', 'A ring π bond (the end at the carbon being attacked) to the electrophile; for NO₂⁺ an N=O π bond moves onto oxygen in the same step.' ],
             [ 'The ring has lost its aromaticity; losing H⁺ from the attacked carbon gets it back.', 'HSO₄⁻ lone pair to that H; the C–H bond’s pair moves back into the ring.' ]],
