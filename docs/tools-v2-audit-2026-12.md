@@ -38,6 +38,8 @@ least add a fade and a "Data table, scroll" cue. Per tool impact is in each sect
 
 - **Fixed 2026-12-07** (`claude/tools-v2-fix-nremt`): Find it hides Find a part and the list by name in "?"; the keyboard answers by pointing ("Point with the keyboard": a ring steps through the parts with no names, Choose answers). Owner log.
 
+- **Recheck fixed 2026-12-07**: the keyboard ring is always in view (the camera turns to a part out of view).
+
 ## 3. AP Bio Chi-square test (`bio/tools/chi-square.html`)
 - **Can't figure out (390 and 1440).** The critical values table (needed for the conclusion part), the observed
   counts table and the line "These are the observed counts. Type the expected counts..." are below the stage fold
@@ -70,6 +72,8 @@ least add a fade and a "Data table, scroll" cue. Per tool impact is in each sect
 
 - **Fixed 2026-12-07** (`claude/tools-v2-fix-nremt`): the picker heads the stage; the answers are all 9 (or 6) sounds in two labelled rows, the same before and after Play; chips "All 9 sounds" / "Heart sounds only (6)"; the panel shows Right / Not quite, the sound, how it sounds, what it means and Next clip. Owner log.
 
+- **Recheck fixed 2026-12-07**: Try again (new round) in the panel at the end of a round; double colons gone.
+
 ## 6. NREMT Mnemonics (`nremt/mnemonics.html`)
 - **Can't figure out (390).** Test yourself opens on a reading card; the panel says "Read it, then Fill the letters
   to test yourself", but the Fill the letters button is half cut at the bottom of an inner scroll box (98 px hidden)
@@ -77,6 +81,8 @@ least add a fade and a "Data table, scroll" cue. Per tool impact is in each sect
   Previous/Next (or open Test yourself straight into Fill the letters).
 
 - **Fixed 2026-12-07** (`claude/tools-v2-fix-nremt`): Test yourself opens each card as its test (empty boxes); Show the answers / Try it again is in the panel's action row with Back and Next; cards with no letters are grouped as "Read and recall". Owner log.
+
+- **Recheck fixed 2026-12-07**: Finish on the last card shows an end card with Start again.
 
 ## 7. AP Bio Confidence intervals (`bio/tools/confidence-intervals.html`)
 - **Can't figure out (390).** Part 1 asks for "SE of Dominant hand", but the table with mean, SD and n is below the
