@@ -138,6 +138,19 @@
       take:'Add, then eliminate: C=O opens, then closes and Cl⁻ leaves.', long:'Add, then eliminate: methoxide adds and the C=O opens to the tetrahedral intermediate; then the C=O closes again and pushes out chloride, the best leaving group on that carbon.' }
   ];
   MECHS.forEach(function(m){ if(!m.steps) m.steps = CHALLENGES.filter(function(c){ return c.id === m.chal; })[0].steps; });
+  /* The range (owner 2026-11-30): the library's mechanism types, each with many problems made from templates
+     (arrow-pusher-mechs.js). The five above stay, with their ids, as the first examples of their types. TYPES: the
+     picker's list; each type's examples are mechanism ids, in the order "New molecule" goes through them. */
+  var LIB = window.OchemArrowLibrary || { TYPES: [], PROBLEMS: {} };
+  var TYPES = LIB.TYPES;
+  Object.keys(LIB.PROBLEMS).forEach(function(id){
+    var p = LIB.PROBLEMS[id], t = LIB.typeOf(id);
+    MECHS.push({ id: id, label: t.label, typeId: t.id, names: p.names, tags: p.tags, steps: p.steps, roles: p.roles, pos: p.pos,
+      take: p.take || t.take, long: (p.long ? p.long + ' ' : '') + t.long });
+  });
+  MECHS.forEach(function(m){ if(!m.typeId){ var t = LIB.typeOf ? LIB.typeOf(m.id) : null; if(t) m.typeId = t.id; } });
+  function mechById(id){ for(var i = 0; i < MECHS.length; i++) if(MECHS[i].id === id) return MECHS[i]; return null; }
+  function typeById(id){ for(var i = 0; i < TYPES.length; i++) if(TYPES[i].id === id) return TYPES[i]; return null; }
 
   /* Where a molecule is drawn differently from molecules.js (molecule units). HBr sits next to the CH₂ end of the
      alkene: a π bond attacks with its end nearer the target (chem-core), so the textbook (Markovnikov) arrow is the
@@ -175,7 +188,7 @@
   /* ====================================================================== */
   /* The chemistry the picture needs (no page)                               */
   /* ====================================================================== */
-  function arrowsOf(list){ return list.map(function(a){ return { from:a[0], to:a[1] }; }); }
+  function arrowsOf(list){ return list.map(function(a){ var o = { from:a[0], to:a[1] }; if(a[2]) o.end = a[2]; return o; }); }
 
   /* Same atoms, same bonds at the same orders, same lone pairs. */
   function sameStructure(a, b){
@@ -419,7 +432,13 @@
   /* The states of a mechanism, from its textbook arrows. */
   function pathOf(m){
     var st = startOf(m.id), out = [{ st: st, name: m.names[0], tag: m.tags[0] }];
-    m.steps.forEach(function(s, i){ st = stepTo(st, arrowsOf(s)); out.push({ st: st, name: m.names[i + 1], tag: m.tags[i + 1], arrows: arrowsOf(s) }); });
+    m.steps.forEach(function(s, i){
+      st = stepTo(st, arrowsOf(s));
+      // atoms a template places by hand in this state (a halonium ring, a new six ring), in the start's frame
+      var hp = !PHONE && m.pos && m.pos[i + 1];
+      if(hp){ var o = {}; Object.keys(hp).forEach(function(k){ o[k] = { x: hp[k][0], y: hp[k][1] }; }); st = withPos(st, o); }
+      out.push({ st: st, name: m.names[i + 1], tag: m.tags[i + 1], arrows: arrowsOf(s) });
+    });
     return out;
   }
 
@@ -509,7 +528,7 @@
 
   window.OchemArrowModel = { MECHS: MECHS, GROUPS: GROUPS, startOf: startOf, applyArrows: applyArrows, outcome: outcome, completion: completion,
     relax: relax, stepTo: stepTo, pathOf: pathOf, piecesOf: piecesOf, plausibility: plausibility, moveWord: moveWord, sameStructure: sameStructure,
-    arrowsOf: arrowsOf, speciesOf: speciesOf, bondLen: bondLen };
+    arrowsOf: arrowsOf, speciesOf: speciesOf, bondLen: bondLen, TYPES: TYPES, mechById: mechById, typeById: typeById };
 
   /* ====================================================================== */
   /* Check yourself (the old quiz, unchanged: slug arrow-pusher, ids "<molecule>:fc:<atom>" and ":ec:")       */
