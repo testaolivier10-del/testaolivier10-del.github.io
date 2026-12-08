@@ -402,7 +402,7 @@
               .concat(les ? [{ label: 'Read the lesson: ' + les.textContent.replace(/^\s*Lesson\s*/, '').trim(), href: les.getAttribute('href') }] : []) }, 'data');
           return;
         }
-        s.caption((m ? '<b>' + m[1] + ' of ' + m[2] + ' criteria met.</b> ' : '') + 'What to fix is under Why.');
+        s.caption((m ? '<b>' + m[1] + ' of ' + m[2] + ' criteria met.</b> ' : '') + 'What to fix is under Explanation.');
         s.open('why', fb.querySelector('h2'));
       }).observe(fb, { attributes: true, attributeFilter: ['hidden'], childList: true, subtree: true });
     }

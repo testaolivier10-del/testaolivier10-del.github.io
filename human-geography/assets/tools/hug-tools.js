@@ -991,14 +991,14 @@
         var sol = area.querySelector(':scope > .bt-solution');
         if(sol){ why.innerHTML = ''; why.appendChild(sol); }
         s.pills([{ html: right + ' of ' + total + ' right', tone: right === total ? 'good' : 'warn' }], 'left', m);
-        s.caption('<b>' + (total === 1 ? (right ? 'Right the first time.' : 'Not right the first time.') : right + ' of ' + total + ' steps right the first time.') + '</b> The worked solution is under Why.', m);
+        s.caption('<b>' + (total === 1 ? (right ? 'Right the first time.' : 'Not right the first time.') : right + ' of ' + total + ' steps right the first time.') + '</b> The worked solution is under Explanation.', m);
         var again = area.querySelector('.cd-again');
         if(again){ again.classList.add('ls-btn', 'ls-pri'); again.focus(); }
         // Standard frame: the finished card. Its takeaway is the worked solution's last line (the conclusion);
         // "See your answers" gives the side panel back (steps, result, Keep going), nothing is hidden for good.
         if(std){
           var t = p && topicOf(p.topic), sl = p && p.solution && p.solution.length ? String(p.solution[p.solution.length - 1]).replace(/^\s*(\u2192|&rarr;)\s*/, '') : '';
-          var links = [{ label: 'Worked solution', open: 'why' }, { label: 'See your answers', onClick: function(){ s.done(false, m); var r = area.querySelector('.bt-result'); if(r) s.reveal(r); } }];
+          var links = [{ label: 'Full explanation', open: 'why' }, { label: 'Review your answers', onClick: function(){ s.done(false, m); var r = area.querySelector('.bt-result'); if(r) s.reveal(r); } }];
           if(t && t.built) links.push({ label: 'Read the lesson: ' + t.title, href: base() + 'lessons/' + t.id + '.html' });
           s.done({ kicker: right === total ? 'All right the first time' : 'Finished', title: total === 1 ? (right ? 'Right the first time.' : 'Not right the first time.') : right + ' of ' + total + ' steps right the first time',
             text: takeaway(p, sl), next: again ? { label: again.textContent, onClick: function(){ again.click(); } } : null, links: links }, m);
@@ -1151,7 +1151,7 @@
   function doneCard(s, m, o){
     if(!isStd(s)) return;
     var t = o.p && topicOf(o.p.topic), sol = o.p && o.p.solution && o.p.solution.length ? String(o.p.solution[o.p.solution.length - 1]).replace(/^\s*(\u2192|&rarr;)\s*/, '') : '';
-    var links = [{ label: 'Worked solution', open: 'why' }, { label: 'See your answers', onClick: function(){ s.done(false, m); var r = o.area && o.area.querySelector('.bt-result'); if(r) s.reveal(r); } }];
+    var links = [{ label: 'Full explanation', open: 'why' }, { label: 'Review your answers', onClick: function(){ s.done(false, m); var r = o.area && o.area.querySelector('.bt-result'); if(r) s.reveal(r); } }];
     if(t && t.built) links.push({ label: 'Read the lesson: ' + t.title, href: base() + 'lessons/' + t.id + '.html' });
     s.done({ kicker: o.right === o.total ? 'All right the first time' : 'Finished', title: o.right + ' of ' + o.total + ' ' + (o.unit || 'steps') + ' right the first time',
       text: takeaway(o.p, o.esc ? esc(sol) : sol), next: o.again ? { label: o.again.textContent, onClick: function(){ o.again.click(); } } : null, links: links }, m);

@@ -814,7 +814,7 @@
         if(d.ok){ done = true; inp.classList.add('is-right'); lockForm(form); fb.innerHTML = '<span class="phys-mark ok">Correct</span> ' + f3(s.cell.answer) + ' ' + esc(s.unit) + '.'; nextBtn(form, 'See the result', function(){ pass(2, st === 1); }); return; }
         inp.classList.add('is-wrong');
         fb.innerHTML = '<span class="phys-mark no">Not yet</span> ' + (d.why || 'Recheck the arithmetic.') + '<div class="bt-actions"><button type="button" class="bt-btn fb-show">Show the answer</button></div>';
-        fb.querySelector('.fb-show').addEventListener('click', function(){ done = true; inp.value = f3(s.cell.answer); lockForm(form); fb.innerHTML = '<span class="phys-mark no">Shown</span> ' + f3(s.cell.answer) + ' ' + esc(s.unit) + '. The worked solution is under Why.'; nextBtn(form, 'See the result', function(){ pass(2, false); }); });
+        fb.querySelector('.fb-show').addEventListener('click', function(){ done = true; inp.value = f3(s.cell.answer); lockForm(form); fb.innerHTML = '<span class="phys-mark no">Shown</span> ' + f3(s.cell.answer) + ' ' + esc(s.unit) + '. The worked solution is under Explanation.'; nextBtn(form, 'See the result', function(){ pass(2, false); }); });
       });
       inp.addEventListener('input', function(){ inp.classList.remove('is-wrong'); });
       inp.focus();
@@ -840,7 +840,7 @@
             .concat(les ? [{ label: 'Read the lesson: ' + les.textContent.replace(/^\s*Lesson\s*/, '').trim(), href: les.getAttribute('href') }] : []) }, 'quiz');
         return;
       }
-      caption('<b>' + right + ' of ' + results.length + ' steps right the first time.</b> The worked solution is under Why.');
+      caption('<b>' + right + ' of ' + results.length + ' steps right the first time.</b> The worked solution is under Explanation.');
       nextEl.querySelector('.fb-again').focus();
     }
     function caption(h){

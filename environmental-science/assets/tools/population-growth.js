@@ -436,8 +436,8 @@
     var r = api.firsts, st = T.studioOf(host);
     api.firsts = 0;
     setTimeout(function(){
-      var msg = r === n ? '<b>All ' + n + ' steps right the first time.</b> The worked solution is under Why.'
-        : '<b>Done: every answer is now in.</b> First tries: ' + r + ' of ' + n + ' right (the misses go to your review queue). The worked solution is under Why.';
+      var msg = r === n ? '<b>All ' + n + ' steps right the first time.</b> The worked solution is under Explanation.'
+        : '<b>Done: every answer is now in.</b> First tries: ' + r + ' of ' + n + ' right (the misses go to your review queue). The worked solution is under Explanation.';
       if(st){ st.caption(msg, 'quiz'); st.pills([{ html: r + ' of ' + n + ' first try', tone: r === n ? 'good' : 'warn' }], 'left', 'quiz'); }
     }, 0);
   }

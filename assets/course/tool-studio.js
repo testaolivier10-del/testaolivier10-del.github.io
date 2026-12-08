@@ -816,6 +816,8 @@
       requestAnimationFrame(function(){
         sheet.classList.add('is-open');
         var f = focusEl || (t === 'about' ? q('.ls-about .ls-h') : null) || root.querySelector('.ls-tabs [aria-selected=true]');
+        // std hides the tabs: focus a thing that shows (the sheet's title), so Esc and Tab work from the sheet
+        if(f && !f.getClientRects().length){ f = q('.ls-sheet-t') || sheet; if(!f.hasAttribute('tabindex')) f.setAttribute('tabindex', '-1'); }
         if(stay && !modal) f = null;
         if(f){ try{ f.focus({ preventScroll: t !== 'about' }); }catch(e){ f.focus(); } }
         if(t === 'about' && aboutS.scrollIntoView) aboutS.scrollIntoView({ block: 'start' });

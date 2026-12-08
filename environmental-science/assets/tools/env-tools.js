@@ -1030,7 +1030,7 @@
         var sol = area.querySelector(':scope > .bt-solution');
         if(sol){ why.innerHTML = ''; sol.hidden = false; why.appendChild(sol); }
         s.pills([{ html: right + ' of ' + total + ' right', tone: right === total ? 'good' : 'warn' }], 'left', m);
-        s.caption('<b>' + (total === 1 ? (right ? 'Right the first time.' : 'Not right the first time.') : right + ' of ' + total + ' steps right the first time.') + '</b> The worked solution is open under Why.', m);
+        s.caption('<b>' + (total === 1 ? (right ? 'Right the first time.' : 'Not right the first time.') : right + ' of ' + total + ' steps right the first time.') + '</b> The worked solution is open under Explanation.', m);
         var again = area.querySelector('.cd-again');
         // Focus New problem first, so closing the sheet comes back to it.
         if(again){ again.classList.add('ls-btn', 'ls-pri'); again.focus({ preventScroll: true }); }
@@ -1042,7 +1042,7 @@
         var t = topicOf(p && p.topic), solL = (p && p.solution || []).filter(Boolean), first = solL.length ? String(solL[solL.length - 1]) : '', firstT = plainText(first); // the last line: the conclusion
         first = first.replace(/^\s*(Right|Correct|Yes)[.!]\s*/i, '').replace(/^\s*(?:[A-F](?:\([iv]+\))?|Step \d+|Part [A-F])[.:]\s*/, '').replace(/^So,?\s+([a-z])/, function(x, c){ return c.toUpperCase(); });   // an option's own "Right." reads oddly after a miss
         var own = takeOwn(o.slug, p);
-        var links = [{ label: 'Worked solution', open: 'why' }, { label: 'See your steps', onClick: function(){ s.done(false, m); if(again) again.focus({ preventScroll: true }); } }];
+        var links = [{ label: 'Full explanation', open: 'why' }, { label: 'Review your steps', onClick: function(){ s.done(false, m); if(again) again.focus({ preventScroll: true }); } }];
         if(t && t.built) links.push({ label: 'Read the lesson: ' + t.title, href: base() + 'lessons/' + t.id + '.html' });
         s.done({ kicker: right === total ? 'Done' : 'Finished', title: total === 1 ? (right ? 'Right the first time.' : 'Not right the first time.') : right + ' of ' + total + ' steps right the first time.',
           text: p && p.takeaway ? p.takeaway : own ? esc(own) : firstT && firstT.length <= 220 ? first : '',

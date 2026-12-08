@@ -490,7 +490,7 @@
     if(!fb) return;
     var ok = !!fb.querySelector('.wr-verdict.ok');
     ST.pills([{ html: ok ? 'Correct' : 'Not quite', tone: ok ? 'good' : 'bad' }], 'left');
-    ST.caption(ok ? 'Every part right. Next term when you are ready.' : 'The parts in red were wrong; the answer and each part\'s origin are below and under Why?');
+    ST.caption(ok ? 'Every part right. Next term when you are ready.' : 'The parts in red were wrong; the answer and each part\'s origin are below and under Explanation.');
     var parts = fb.querySelector('.wr-parts'), note = fb.querySelector('.wr-note'), split = fb.querySelector(':scope > .wr-split'), lbl = split && split.previousElementSibling;
     var w = document.createElement('div');
     w.className = 'ls-sec';

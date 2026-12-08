@@ -947,7 +947,7 @@
         var sol = area.querySelector(':scope > .bt-solution');
         if(sol){ why.innerHTML = ''; why.appendChild(sol); }
         s.pills([{ html: right + ' of ' + total + ' right', tone: right === total ? 'good' : 'warn' }], 'left', m);
-        s.caption('<b>' + (total === 1 ? (right ? 'Right the first time.' : 'Not right the first time.') : right + ' of ' + total + ' steps right the first time.') + '</b> The worked solution is open under Why.', m);
+        s.caption('<b>' + (total === 1 ? (right ? 'Right the first time.' : 'Not right the first time.') : right + ' of ' + total + ' steps right the first time.') + '</b> The worked solution is open under Explanation.', m);
         var again = area.querySelector('.cd-again');
         // Focus New problem first, so closing the sheet comes back to it.
         if(again){ again.classList.add('ls-btn', 'ls-pri'); again.focus({ preventScroll: true }); }
@@ -1135,14 +1135,14 @@
   /* The finished card for a drill problem (the dock's steps step aside; "Review your steps" brings them back). */
   function stdDone(s, area, o, right, total, m, type){
     var t = STD[o.slug] || {}, tk = t.takeaway && typeof t.takeaway === 'object' ? t.takeaway[type] || t.takeaway['*'] || '' : t.takeaway, again = area.querySelector('.cd-again'), steps = area.querySelector('.cd-steps');
-    var links = [{ label: 'Worked solution', open: 'why' }, { label: 'Review your steps', onClick: function(){
+    var links = [{ label: 'Full explanation', open: 'why' }, { label: 'Review your steps', onClick: function(){
       s.done(false, m);
       var f = steps && steps.querySelector('.cd-step'); if(f && f.scrollIntoView) f.scrollIntoView({ block: 'nearest' });
       if(again) again.focus({ preventScroll: true });
     } }];
     Array.prototype.slice.call(area.querySelectorAll('.bt-keep-links a')).slice(0, 2).forEach(function(a){
       var k = a.querySelector('.bt-keep-k');
-      links.push({ label: (k ? k.textContent + ': ' : '') + a.textContent.replace(k ? k.textContent : '', '').trim(), href: a.getAttribute('href') });
+      links.push({ label: (k ? 'Read the ' + k.textContent.trim().toLowerCase() + ': ' : '') + a.textContent.replace(k ? k.textContent : '', '').trim(), href: a.getAttribute('href') });
     });
     s.done({ kicker: 'Finished', title: total === 1 ? (right ? 'Right the first time' : 'Not right the first time') : right + ' of ' + total + ' steps right the first time',
       text: tk ? esc(tk) : '', next: again ? { label: again.textContent, onClick: function(){ again.click(); } } : null, links: links }, m);

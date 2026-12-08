@@ -279,7 +279,7 @@
         save.classList.add('ls-btn', 'ls-pri');
         var pts = function(){ var n = box.querySelectorAll('.pcalc-fq-point input:checked').length; S.pills([{ html: n + ' of ' + p.checklist.length + ' points', tone: n === p.checklist.length ? 'good' : n ? 'warn' : 'ghost' }], 'left'); };
         box.addEventListener('change', pts); pts();
-        S.caption('<b>Check your answer under Why.</b> Tick each point it makes, then save.');
+        S.caption('<b>Check your answer under Explanation.</b> Tick each point it makes, then save.');
         S.open('why', box.querySelector('#pcalc-js-ch'));
       } else box.querySelector('#pcalc-js-ch').focus();
     });
