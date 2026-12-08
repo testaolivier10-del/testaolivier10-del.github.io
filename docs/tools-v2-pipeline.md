@@ -95,6 +95,8 @@ stops and reports. A new batch starts only when the owner says so in chat after 
 - Unfinished from 2026-11-30: AP Stats p-value explorer (`claude/tools-v2-stat-p-value-explorer`, d9a5f8dd, round 1
   fixes done, recheck 1 not done); AP Calc accumulation (`claude/tools-v2-calc-accumulation`, 71b7d62d, WIP build).
 
+Small fixes found in batch 1 (do with the next shared frame pass): the shared "Copy link to this setup" copies the bare page URL though its message says it reopens this setup (tool-studio.js); AP Calc tangent tracer's About text shows raw TeX in the help panel.
+
 Before the final merge:
 - Time the skill sheets bleeding station's Blanket and Transport taps on a quiet machine or a real phone (p95 is
   above budget under load). If still over 50 ms, find the cause.
