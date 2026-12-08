@@ -26,3 +26,4 @@ Budget for batch 1: 6,000,000 agent tokens. Stop starting new agents at about 5,
 | 2026-12-08 | nav fix review (BLOCK: "under Why" label; should fixes) | 287,325 | 2,950,782 |
 | 2026-12-08 | arrow pusher range rebuild (28 types, 209 problems; step cards on phones left) | 554,387 | 3,505,169 |
 | 2026-12-08 | NREMT audit fixes: body map, sound trainer, mnemonics, flows (builder) | 323,280 | 3,828,449 |
+| 2026-12-08 | NREMT fixes review (3 PASS, sound trainer BLOCK; resumed audit agent, counted in full) | 350,870 | 4,179,319 |
