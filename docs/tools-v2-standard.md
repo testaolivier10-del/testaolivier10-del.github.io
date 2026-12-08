@@ -26,6 +26,33 @@ behind each rule, is `docs/tools-v2-water-pollution-brief.md`. The shared kit is
 
 The test: a student who reads almost nothing knows what to do within 5 seconds, and doing it shows them the idea.
 
+## Test yourself navigation (owner 2026-12-07, the same in every tool)
+
+The owner's complaint on the resonance explorer: a finished card with "Next molecule", "Start over", "Full
+explanation" (opened a blank panel) and "Check yourself, 6 questions" (nobody knew what it meant), and no way back
+after Check yourself. Every tool's Test yourself follows this map; the shared frame (`assets/course/tool-studio.js`,
+std frame) enforces the parts marked "frame", so a tool cannot get them wrong.
+
+Screens and how you get between them:
+
+| Screen | What is on it | Where each thing leads | How you get back |
+| --- | --- | --- | --- |
+| Explore (opens here) | the picture and its controls | "Test yourself" (top bar) to screen 2; "?" to the help sheet; the back arrow leaves the tool | |
+| 2. Test yourself, a question | "What to practice" dropdown on the stage (only with two or more parts); the side panel: "Test yourself" with "Question n of m" (or "Molecule n of m") where the part is a set, the task, one line on what to do, the part's own buttons (Check, Hint, Next question) | the dropdown switches part; the part's buttons stay in it | "Explore" (top bar, every screen, a phone's second row) back to the picture as you left it |
+| 3. Finished card | what happened, the takeaway, ONE main button that names what comes next ("Next question", "Next molecule"), then links that each name where they go | "Try this one again" (same item, fresh); "Full explanation" / "Worked solution" opens the explanation sheet (frame: shown only when that sheet has something in it); "Quiz: 6 questions" opens the quiz part; "Read the lesson: X" leaves the tool | "Explore" (top bar); the dropdown; a part reached from a link shows "Back to <part>" at the top of its side panel (frame) |
+| 4. The quiz (a part, where the course has one) | start screen: "Quiz", what it covers, how many questions, Start; then "Question n of 6" with Next question; then the results | "Another round" starts again | results: "Back to <part you came from>" (or "Back to Explore"); every quiz screen: "Back to <part>" at the top when reached from a link, and "Explore" |
+| "?" help sheet | reference, "Show me how" | | its close button or Esc returns to the same screen |
+
+Rules (blocking in the new user test):
+- Every button and link names what happens or where it goes ("Quiz: 6 questions", never "Check yourself, 6
+  questions"; "Try this molecule again", never a bare "Start over" on a finished card, where it could mean the whole
+  tool).
+- Where a part is a set, the side panel says "Question n of m" (or the item's own word: Molecule, Problem).
+- No button opens an empty panel: the frame drops a finished card link that opens an empty sheet.
+- Every screen has a way back: "Explore" in the top bar always; a part reached from a finished card link carries
+  "Back to <part>" (frame: `s.back`); the quiz results lead back to the part it came from.
+- The same flow everywhere: a tool adds its own parts and buttons inside this map, never its own way around it.
+
 ## Process per tool
 
 Design brief with research on the best existing versions; build; look at it on desktop and phone; count what is on
