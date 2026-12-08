@@ -20,3 +20,4 @@ Budget for batch 1: 6,000,000 agent tokens. Stop starting new agents at about 5,
 | 2026-12-08 | accumulation build finished (builder) | 278,822 | 1,354,870 |
 | 2026-12-08 | p-value explorer recheck 3 (PASS; resumed, counted in full) | 197,510 | 1,552,380 |
 | 2026-12-08 | accumulation review round 1 (BLOCK: reduced motion scale, poles in typed f, phone labels) | 216,443 | 1,768,823 |
+| 2026-12-08 | new user and range audit of the 50 live tools | 304,870 | 2,073,693 |
