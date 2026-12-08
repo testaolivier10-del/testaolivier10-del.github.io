@@ -60,6 +60,7 @@ States: building, review, fixing, recheck, PASS (waiting to integrate), integrat
 | AP Calc limit explorer | claude/tools-v2-calc-limit-explorer | wt-calc-limit | integrated | two cars on a road, magnifier, Close in, Fill the hole, Out to infinity on a squeezed axis; model and quiz unchanged; sweep `scripts/tools-v2/calc-limit-explorer-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
 | AP Calc slope fields | claude/tools-v2-calc-slope-fields | wt-calc-slope | integrated | a river seen from above, current streaks, a leaf that floats along its solution, calm lines, k and room knobs, a mug; model and quiz unchanged; sweep `scripts/tools-v2/calc-slope-fields-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
 | AP Calc riemann sums | claude/tools-v2-calc-riemann-sums | wt-calc-riemann | integrated | glass columns of water pour into a tank with an exact line; More strips (log knob 1 to 100), Over or under (the four sums); model and quiz unchanged; sweep `scripts/tools-v2/calc-riemann-sums-sweep.mjs` (`--dark`, `--fit` incl. 375x667 and 360x740, `--frames`), `-perf.mjs`, `-interact.mjs` |
+| AP Calc accumulation | claude/tools-v2-calc-accumulation | wt-calc-accum | integrated 2026-12-08 (recheck 1 PASS; open should fixes at 360: Enlarge covers part of "50 liters" in Test yourself, "slope" label sits away from the pen) | build finished 2026-12-07; review round 1 BLOCK (reduced motion g scale, poles in your own f, tank labels on phones), all must and should fixes done 2026-12-07, waiting for recheck 1; a garden: two sheets on one x scale, the area under f as water, a pen drawing g, a rain barrel whose level is g; Net change with from and to; model and questions unchanged; sweep `scripts/tools-v2/calc-accumulation-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
 | AP Bio tree reading | claude/tools-v2-bio-tree-reading | wt-bio-tree | integrated | drawn living tree, organisms as SVG symbols (`ApBioTreeArt` in the tool's file), tap tips for the ancestor, node swing, trait ticks; Place the traits and Build a tree as docked parts; sweep `scripts/tools-v2/bio-tree-reading-sweep.mjs` (`--frames`, `--perf`) |
 
 2026-11-19: `main` merged in after PR #228 (ochem frame cleanup: chipPicker, scrollChips and .ls-chips-hidden gone; the v2
@@ -94,7 +95,7 @@ stops and reports. A new batch starts only when the owner says so in chat after 
   tools, fixing only what fails (start with the arrow pusher's range and the resonance explorer's Test yourself);
   (3) new tools by use, under the new rules in the builder brief.
 - Unfinished from 2026-11-30: AP Stats p-value explorer (`claude/tools-v2-stat-p-value-explorer`, d9a5f8dd, round 1
-  fixes done, recheck 1 not done); AP Calc accumulation (`claude/tools-v2-calc-accumulation`, 71b7d62d, WIP build).
+  fixes done, recheck 1 not done); AP Calc accumulation (review 1 fixes done 2026-12-07, waiting for recheck 1).
 
 Small fixes found in batch 1 (do with the next shared frame pass): the shared "Copy link to this setup" copies the bare page URL though its message says it reopens this setup (tool-studio.js); AP Calc tangent tracer's About text shows raw TeX in the help panel.
 
