@@ -18,3 +18,4 @@ Budget for batch 1: 6,000,000 agent tokens. Stop starting new agents at about 5,
 | 2026-12-08 | shared Test yourself navigation fix (builder) | 293,489 | 853,171 |
 | 2026-12-08 | p-value explorer recheck 2 fixes (builder, resumed; counted in full to be safe) | 222,877 | 1,076,048 |
 | 2026-12-08 | accumulation build finished (builder) | 278,822 | 1,354,870 |
+| 2026-12-08 | p-value explorer recheck 3 (PASS; resumed, counted in full) | 197,510 | 1,552,380 |
