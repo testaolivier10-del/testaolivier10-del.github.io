@@ -24,6 +24,7 @@ import { vaultRoute } from './vault.js';
 import { qdiffRoute, outcomeRoute } from './readiness.js';
 import { runBackup, BACKUP_CRON } from './backup.js';
 import { premiumCheckout, premiumWebhook, premiumRefund, premiumGuarantee, runPassEnding, reconcilePolar, bearerToken, sessionUser } from './premium.js';
+import { runClassEnding } from './class-premium.js';
 
 // Only these origins may call the Worker. Without this, anyone could point
 // their own site at your endpoint and spend your daily allowance.
@@ -293,6 +294,7 @@ export default {
       runReminders(env).then((r) => console.log('push reminders', JSON.stringify(r))),
       runEmailReminders(env).then((r) => console.log('email reminders', JSON.stringify(r))),
       runPassEnding(env).then((r) => console.log('pass ending', JSON.stringify(r))),
+      runClassEnding(env).then((r) => console.log('class ending', JSON.stringify(r))),
     ];
     if (new Date(event?.scheduledTime || Date.now()).getUTCMinutes() < 15) {
       tasks.push(reconcilePolar(env).then((r) => console.log('premium reconcile', JSON.stringify(r))));

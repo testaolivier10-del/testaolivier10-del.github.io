@@ -325,11 +325,44 @@
         if(!row && res.error.code === '23505') return 'conflict';   // a row appeared meanwhile
         throw res.error;
       }
-      return res.data && res.data.length ? 'ok' : 'conflict';
+      if(res.data && res.data.length){ lastWritten = res.data[0].updated_at || stamp; return 'ok'; }
+      return 'conflict';
     });
   }
 
+  /* The cheap check (site health, 2026-12-01): most syncs find nothing new on either side, yet each one downloaded
+     the whole row. Now a sync first asks only for the row's version (updated_at). When it is the version this
+     browser last saw, and no registered key changed here since (each still hashes to its base) and no key was
+     registered since, there is nothing to do; anything else runs the full sync as before. */
+  var lastWritten = null;
+  function keySet(){ var ks = []; Object.keys(namespaces).forEach(function(ns){ namespaces[ns].forEach(function(k){ ks.push(ns + '/' + k); }); }); return hash(ks.sort().join('|')); }
+  function localChanged(base){
+    var ns = Object.keys(namespaces);
+    for(var i = 0; i < ns.length; i++){
+      var ks = namespaces[ns[i]];
+      for(var j = 0; j < ks.length; j++){
+        var L = localStorage.getItem(ks[j]), B = base[ks[j]];
+        if(L === null ? B !== undefined : B !== hash(L)) return true;
+      }
+    }
+    return false;
+  }
+
   function attempt(c, uid, tries){
+    var st = loadState();
+    if(!tries && st.ver && st.keys === keySet() && !localChanged(st.base)){
+      return c.from('user_progress').select('updated_at').eq('id', uid).maybeSingle().then(function(res){
+        if(!res.error && res.data && res.data.updated_at === st.ver){
+          var s2 = loadState(); s2.at = Date.now(); s2.fails = 0; saveState(s2);
+          return { ok: true, applied: [], wrote: false, quick: true };
+        }
+        return full(c, uid, tries);
+      });
+    }
+    return full(c, uid, tries);
+  }
+  function full(c, uid, tries){
+    lastWritten = null;
     return c.from('user_progress').select('data, updated_at').eq('id', uid).maybeSingle()
       .then(function(res){
         if(res.error) throw res.error;
@@ -350,6 +383,9 @@
           });
           state.at = Date.now();
           state.fails = 0;
+          // The row's version after this sync, and which keys it covered (the cheap check above).
+          state.ver = rec.changed ? lastWritten : (row && row.updated_at) || null;
+          state.keys = keySet();
           saveState(state);
           return { ok: true, applied: applied, wrote: rec.changed };
         });
@@ -466,7 +502,8 @@
   // the timer, on coming back to the tab, and on leaving it.
   function startSyncTimer(reason){
     stopSyncTimer();
-    syncTimer = setInterval(sync, SYNC_INTERVAL_MS);
+    // A hidden tab skips the timer: leaving it syncs (onVisibilityChange), and coming back syncs again.
+    syncTimer = setInterval(function(){ if(document.visibilityState !== 'hidden') sync(); }, SYNC_INTERVAL_MS);
     document.addEventListener('visibilitychange', onVisibilityChange);
     window.addEventListener('focus', onFocus);
     window.addEventListener('pagehide', onPageHide);

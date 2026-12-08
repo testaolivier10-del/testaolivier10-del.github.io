@@ -44,3 +44,46 @@
   .rp-bar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .lvp-dpa .lv-in{border:0;border-bottom:1px solid #999;border-radius:0}
 }
+/* privacy for districts (2026-12 redesign): reviewer box, contents pills, glance cards, tables as cards on phones */
+.lvp-rev{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface,#fff);border:2px solid var(--ink);border-radius:18px;padding:18px 20px;margin:6px 0 14px}
+.lvp-rev>div:first-child{flex:1 1 340px}
+.lvp-prose .lvp-rev p{margin:0;max-width:none}
+.lvp-prose .lvp-rev-k{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.lvp-prose .lvp-rev-t{font-size:19px;font-weight:800;color:var(--ink);margin:2px 0 4px}
+.lvp-rev-b{display:flex;gap:8px;flex-wrap:wrap}
+.lvp-toc{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.lvp-toc a{font-weight:800;font-size:14px;color:var(--ink);text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface,#fff)}
+.lvp-toc a:hover{border-color:var(--ink)}
+.lvp-prose ul.lvp-glance{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lvp-prose ul.lvp-glance li{margin:0;max-width:none;background:var(--surface,#fff);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.55}
+@media(max-width:700px){
+  .lvp-prose ul.lvp-glance{grid-template-columns:minmax(0,1fr)}
+  .rp-tablewrap.lvp-cards{overflow:visible}
+  .lvp-cards .rp-table thead{display:none}
+  .lvp-cards .rp-table,.lvp-cards .rp-table tbody,.lvp-cards .rp-table tr,.lvp-cards .rp-table td{display:block;width:auto}
+  .lvp-cards .rp-table tr{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px;background:var(--surface,#fff)}
+  .lvp-cards .rp-table td{border:0;padding:4px 0}
+  .lvp-cards .rp-table td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .lvp-data td:first-child{min-width:0}
+}
+.rp-tablewrap.lvp-all{overflow:visible}
+.lvp-all .rp-table thead{display:none}
+.lvp-all .rp-table,.lvp-all .rp-table tbody{display:block}
+.lvp-all .rp-table tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lvp-all .rp-table tr{display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface,#fff)}
+.lvp-all .rp-table td{display:block;border:0;padding:3px 0}
+.lvp-all .rp-table td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.lvp-all .rp-table td:first-child{min-width:0;font-size:15.5px}
+@media(max-width:700px){.lvp-all .rp-table tbody{grid-template-columns:minmax(0,1fr)}}
+@media print{.lvp-all .rp-table tbody{display:block}.lvp-all .rp-table tr{break-inside:avoid;margin:0 0 8px}}
+/* quote page (2026-12 redesign): price first, then when to use the form */
+.qt-price{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface,#fff);border:2px solid var(--ink);border-radius:18px;padding:20px 22px;margin:6px 0 6px}
+.qt-price>div:first-child{flex:1 1 320px}
+.qt-k{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.qt-big{font-size:20px;font-weight:800;color:var(--ink);margin:4px 0 8px}.qt-big b{font-size:34px}
+.qt-price ul,.qt-when{margin:0;padding-left:20px;color:var(--muted);font-weight:600;line-height:1.6}
+.qt-price li b{color:var(--ink)}
+.qt-buy{display:grid;gap:6px;justify-items:start}.qt-buy p{margin:0;font-size:13.5px}
+.qt-when{margin:0 0 8px}
+.qt-h{margin:18px 0 6px}
+.qt-more{margin-top:10px}.qt-more summary{font-weight:800;color:var(--ink);cursor:pointer}

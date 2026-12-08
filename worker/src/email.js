@@ -180,6 +180,30 @@ export async function sendPassEndingEmail(env, { to, courseName, endsOn }) {
   return { ok: outcome === 'ok', gone: outcome === 'gone', config: outcome === 'config', status: res.status };
 }
 
+/* Class Premium is ending (worker/src/class-premium.js runClassEnding): once a year, to the teacher who paid. */
+export async function sendClassEndingEmail(env, { to, className, courseName, endsOn, classUrl }) {
+  const title = `Class Premium for ${className} ends on ${endsOn}`;
+  const body = `Class Premium for ${className} (${courseName}) ends on ${endsOn}, at the end of the school year. ` +
+    'Before then, export your grades from the class page if you want a copy. Your class, your students and their results stay after it ends; ' +
+    'only the Premium lessons and new assignments stop. Nothing renews by itself, and you can buy it again for next school year when it opens.';
+  const res = await timedFetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: env.REMINDER_FROM || 'LevlPrep <reminders@levlprep.com>',
+      to: [to],
+      subject: title,
+      html: fill({
+        title, body, url: classUrl, cta: 'Open your class',
+        footer: 'You’re getting this one-time notice because you bought Class Premium. It’s about your purchase, not marketing, and we send it once.' +
+          postalLine(),
+      }),
+    }),
+  });
+  const outcome = await resendOutcome(res);
+  return { ok: outcome === 'ok', gone: outcome === 'gone', config: outcome === 'config', status: res.status };
+}
+
 /* The way out of the reminder emails, with no sign-in.
 
    GET (the footer link) shows a page with one button; only the POST it

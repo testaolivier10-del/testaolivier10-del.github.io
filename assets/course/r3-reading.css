@@ -341,10 +341,14 @@ html.rt-leaving .tb-main{visibility:hidden}
    A lesson page (.ls-book, scripts/lib/r3-reading.mjs lessonBook) is the book's own layout: Learn band, contents
    rail, one white card. Its title is plain text on the card, and its step list is a progress strip under the
    title that opens into the named steps. */
-.rt-rail{display:flex;gap:2px;margin:2px 0 14px;padding:4px;background:var(--white);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 24px -16px rgba(11,26,51,.45)}
-.rt-rail > .rt-opt,.rt-rail > .rt-slot{flex:1 1 0;min-width:0;justify-content:center}
+/* One track, two equal halves, the chosen half filled inside it (owner, 2026-12-06: the two pills overlapped,
+   "Interactive" spilled out of its half over "Read"). Each label fits its half, so nothing crosses the middle. */
+.rt-rail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin:2px 0 14px;padding:4px;background:var(--ctint,#EEF2F8);border:1px solid var(--line);border-radius:999px;box-shadow:none}
+.rt-rail > .rt-opt,.rt-rail > .rt-slot{min-width:0}
 .rt-rail > .rt-slot{display:flex}
-.rt-rail > .rt-slot > .rt-opt{flex:1;justify-content:center}
+.rt-rail .rt-opt{flex:1;justify-content:center;min-width:0;padding:0 6px;gap:4px;font-size:13px;overflow:hidden}
+.rt-rail a.rt-opt:hover{background:var(--white);color:var(--ink)}
+.rt-rail .rt-tag{flex:none;width:8px;height:8px;padding:0;border-radius:50%;font-size:0;overflow:hidden} /* the word Premium does not fit the half: a gold dot, still read out */
 @media (min-width:901px){
   html.rt-has-rail .rt-bar .rt-pill{display:none}
   html.rt-has-rail .rt-bar.rt-inhero{margin:0}

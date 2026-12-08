@@ -260,6 +260,12 @@ from page text in `scripts/sitemap-dates.json`), cache headers, plan limits and 
 scan, the email offer, the one question after a new account) and the owner decisions behind it. How they are sent:
 README "Nothing brought anyone back" and `worker/README.md`.
 
+## Page switching
+
+`docs/page-switching.md` is the status file: instant page switches with a loading bar (owner 2026-12-06), the
+header baked into each deployed page (`scripts/bake-chrome.mjs`, in the deploy workflow), render-blocking page
+scripts, hover prefetch and the `.levl-loadbar`.
+
 ## Usage rules (save tokens, keep quality)
 
 Quality wins: if a rule would hurt quality on a task, follow quality and say why in one line.

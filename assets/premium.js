@@ -781,8 +781,30 @@
 
   function has(course) {
     if (!live(course)) return true;
+    if (classWork(course)) return true;
     var t = expiry(course);
     return t !== null && t > Date.now();
+  }
+
+  /* Class work assigned during a teacher's free trial stays unlimited until its due date, even after the trial
+     ends (owner 2026-12-01; docs/teacher-classes.md). Only on that assignment's own page (?la= or ?cw=), for a
+     signed-in student whose cached class list (class-student.js) carries the assignment with free_until ahead. */
+  function classWork(course) {
+    try {
+      if (!currentUserId()) return false;
+      var q = new URLSearchParams(location.search), id = q.get('la') || q.get('cw');
+      if (!id) return false;
+      var c = JSON.parse(localStorage.getItem('levlprep_classes_v1') || 'null');
+      var list = (c && c.list) || [];
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].course !== course) continue;
+        var as = list[i].assignments || [];
+        for (var j = 0; j < as.length; j++) {
+          if (as[j].id === id && as[j].free_until && Date.parse(as[j].free_until) > Date.now()) return true;
+        }
+      }
+    } catch (e) {}
+    return false;
   }
 
   function isFreeChapter(course, chapter) {
@@ -1885,7 +1907,15 @@
     handleBuyLink();
   }
 
+  /* Any Polar checkout URL over the page (the teacher pages' Class Premium too, owner 2026-12-02: every checkout
+     stays on the site). Falls back to Polar's page only if the embed cannot load. */
+  function openCheckoutUrl(url, onPaid) {
+    return loadEmbed().then(function (Embed) { openEmbedded(Embed, url, onPaid || function () {}); return true; },
+      function () { window.location.href = url; return false; });
+  }
+
   window.LevlPremium = {
+    openCheckoutUrl: openCheckoutUrl,
     // launched(course): that course's passes are on sale; launched(): the site has launched.
     launched: function (course) { return course ? live(course) : LAUNCHED; },
     COURSES: COURSES,
