@@ -474,8 +474,8 @@ const SOUNDS = [
     creditBy: "James Heilman, MD",
     // Measured 2026-10-09 (docs/tools-upgrade-notes/nremt-body.md).
     timingNote: "the whistle comes in bursts of about a second, one every 2.5 seconds (about 24 breaths a minute). The clip has no airflow track, so which part of each breath is out cannot be told from the sound.",
-    description: "High-pitched, continuous, musical whistling — usually loudest on expiration. Caused by air forced through narrowed small airways.",
-    clinical: "Classic in asthma and COPD exacerbations. A patient who stops wheezing during a severe attack isn't necessarily improving — it can mean they're moving too little air to generate the sound at all, a genuinely worse sign (\"silent chest\")."
+    description: "High-pitched, continuous, musical whistling, usually loudest on expiration. Caused by air forced through narrowed small airways.",
+    clinical: "Classic in asthma and COPD exacerbations. A patient who stops wheezing during a severe attack isn't necessarily improving; it can mean they're moving too little air to generate the sound at all, a genuinely worse sign (\"silent chest\")."
   },
   {
     id: "crackles",
@@ -487,7 +487,7 @@ const SOUNDS = [
     creditUrl: "https://commons.wikimedia.org/wiki/File:Crackles_pneumoniaO.ogg",
     creditBy: "James Heilman, MD",
     timingNote: "the crackles cluster in bursts of half a second to a second, about every 2 to 2.8 seconds, and the clip repeats itself after 7.5 seconds. The clip has no airflow track, so which part of each breath is in cannot be told from the sound.",
-    description: "Discrete, discontinuous clicking or popping — think of gently rubbing hair between your fingers next to your ear. Heard mainly on inspiration.",
+    description: "Discrete, discontinuous clicking or popping. Think of gently rubbing hair between your fingers next to your ear. Heard mainly on inspiration.",
     clinical: "Caused by fluid in the alveoli, or small airways popping open. Classic in pulmonary edema (fine, wet-sounding) and pneumonia (coarser, more localized)."
   },
   {
@@ -500,15 +500,15 @@ const SOUNDS = [
     creditUrl: "https://commons.wikimedia.org/wiki/File:Stridor_NP_OGG_2.ogg",
     creditBy: "James Heilman, MD; processed by Natural Philo",
     timingNote: "the crowing sound fills most of each breath, about one every 1.8 seconds (about 33 a minute, a child\u2019s rate), with a short gap between. The clip has no airflow track, so which part is in cannot be told from the sound.",
-    description: "Harsh, high-pitched crowing sound, loudest on inspiration — and often audible without a stethoscope at all.",
-    clinical: "An upper-airway sound, not a lung sound — it means a partial obstruction somewhere in the upper airway, at or near the larynx (croup, epiglottitis, a foreign body, or airway swelling). It's a red flag that gets escalated fast."
+    description: "Harsh, high-pitched crowing sound, loudest on inspiration, and often audible without a stethoscope at all.",
+    clinical: "An upper-airway sound, not a lung sound: it means a partial obstruction somewhere in the upper airway, at or near the larynx (croup, epiglottitis, a foreign body, or airway swelling). It's a red flag that gets escalated fast."
   },
   {
     id: "snoring",
     label: "Snoring (sonorous)",
     group: "airway",
     available: false,
-    description: "A coarse, low, rattling snore on inspiration \u2014 the sound of a tongue partly blocking the airway in a patient whose muscle tone has gone.",
+    description: "A coarse, low, rattling snore on inspiration: the sound of a tongue partly blocking the airway in a patient whose muscle tone has gone.",
     clinical: "The most important airway sound an EMT will ever hear, because it has an immediate fix: it means the airway is partly obstructed and a head-tilt chin-lift, a jaw thrust, or an airway adjunct will open it. A snoring patient is telling you to do something about their airway right now."
   },
   {
@@ -516,7 +516,7 @@ const SOUNDS = [
     label: "Gurgling",
     group: "airway",
     available: false,
-    description: "A wet, bubbling sound with each breath \u2014 air moving through fluid sitting in the upper airway: secretions, blood, vomit.",
+    description: "A wet, bubbling sound with each breath: air moving through fluid sitting in the upper airway: secretions, blood, vomit.",
     clinical: "Suction, immediately, and no more than about 15 seconds per attempt in an adult. Gurgling is aspiration happening in front of you; no adjunct and no amount of oxygen helps until the fluid is out. Never place an airway adjunct into a gurgling airway before suctioning it."
   },
   {
@@ -524,8 +524,8 @@ const SOUNDS = [
     label: "Diminished or absent breath sounds",
     group: "lung",
     available: false,
-    description: "Quiet, or nothing at all, over one side or over both \u2014 heard by comparing side to side at the same level rather than by listening to one spot.",
-    clinical: "Unilateral absence is a pneumothorax, a hemothorax, or a mainstem intubation until proven otherwise, and with hypotension and distended neck veins it is a tension pneumothorax. Bilateral quiet with poor air movement is the ominous one in asthma: a chest that has stopped wheezing because too little air is moving to make the sound \u2014 the silent chest, which is a pre-arrest finding and not an improvement."
+    description: "Quiet, or nothing at all, over one side or over both, heard by comparing side to side at the same level rather than by listening to one spot.",
+    clinical: "Unilateral absence is a pneumothorax, a hemothorax, or a mainstem intubation until proven otherwise, and with hypotension and distended neck veins it is a tension pneumothorax. Bilateral quiet with poor air movement is the ominous one in asthma: a chest that has stopped wheezing because too little air is moving to make the sound: the silent chest, which is a pre-arrest finding and not an improvement."
   },
   {
     id: "heart-normal",
@@ -533,8 +533,8 @@ const SOUNDS = [
     group: "heart",
     available: true,
     synth: "normal",
-    description: "Two sounds per beat — the familiar \u201club-dub\u201d. S1 is the mitral and tricuspid valves closing as the ventricles start to squeeze; S2 is the aortic and pulmonic valves closing as they stop.",
-    clinical: "The gap between S1 and S2 is systole, and it barely changes as the heart speeds up \u2014 diastole is what shortens. That is why a fast rate makes it genuinely hard to tell which gap you are listening to, and why you find S1 by feeling a pulse at the same time."
+    description: "Two sounds per beat: the familiar \u201club-dub\u201d. S1 is the mitral and tricuspid valves closing as the ventricles start to squeeze; S2 is the aortic and pulmonic valves closing as they stop.",
+    clinical: "The gap between S1 and S2 is systole, and it barely changes as the heart speeds up; diastole is what shortens. That is why a fast rate makes it genuinely hard to tell which gap you are listening to, and why you find S1 by feeling a pulse at the same time."
   },
   {
     id: "heart-s3",
@@ -542,7 +542,7 @@ const SOUNDS = [
     group: "heart",
     available: true,
     synth: "s3",
-    description: "A third, low, dull sound shortly after S2 \u2014 a three-beat rhythm with the stress in the middle. The usual mnemonic is \u201cKen-TUC-ky\u201d.",
+    description: "A third, low, dull sound shortly after S2, a three-beat rhythm with the stress in the middle. The usual mnemonic is \u201cKen-TUC-ky\u201d.",
     clinical: "Early diastole, as blood hits a ventricle that is already stretched. Normal in children and young athletes; in an older adult with shortness of breath it points hard at heart failure and volume overload, and it often shows up before the crackles do."
   },
   {
@@ -551,7 +551,7 @@ const SOUNDS = [
     group: "heart",
     available: true,
     synth: "s4",
-    description: "An extra low sound just BEFORE S1, giving a three-beat rhythm stressed at the start \u2014 \u201cTEN-nes-see\u201d.",
+    description: "An extra low sound just BEFORE S1, giving a three-beat rhythm stressed at the start: \u201cTEN-nes-see\u201d.",
     clinical: "Late diastole: the atrium contracting against a stiff ventricle. Think long-standing hypertension or ischemia. The whole difference between this and an S3 is where it falls in diastole: just after S2 for an S3, just before S1 for an S4, which is why they are worth hearing back to back."
   },
   {
@@ -560,7 +560,7 @@ const SOUNDS = [
     group: "heart",
     available: true,
     synth: "split-s2",
-    description: "S2 heard as two closely spaced components rather than one \u2014 the aortic valve closing a moment before the pulmonic.",
+    description: "S2 heard as two closely spaced components rather than one: the aortic valve closing a moment before the pulmonic.",
     clinical: "A normal split widens on inspiration, because the drop in chest pressure holds more blood in the right heart and delays the pulmonic valve. Physiological in young patients; a split that does not move with breathing is the one that gets investigated."
   },
   {
@@ -569,8 +569,8 @@ const SOUNDS = [
     group: "heart",
     available: true,
     synth: "systolic-murmur",
-    description: "A rushing, whooshing noise filling the gap BETWEEN S1 and S2, typically swelling and fading \u2014 the \u201cdiamond\u201d shape a textbook draws for aortic stenosis (mitral regurgitation is flat, holding level across systole).",
-    clinical: "Turbulent flow during the squeeze: aortic stenosis, mitral regurgitation, or simply a high flow state like fever, pregnancy or anemia. Common, and most are harmless \u2014 but the timing is what you report, because it is what narrows the list."
+    description: "A rushing, whooshing noise filling the gap BETWEEN S1 and S2, typically swelling and fading: the \u201cdiamond\u201d shape a textbook draws for aortic stenosis (mitral regurgitation is flat, holding level across systole).",
+    clinical: "Turbulent flow during the squeeze: aortic stenosis, mitral regurgitation, or simply a high flow state like fever, pregnancy or anemia. Common, and most are harmless, but the timing is what you report, because it is what narrows the list."
   },
   {
     id: "heart-diastolic-murmur",
@@ -579,7 +579,7 @@ const SOUNDS = [
     available: true,
     synth: "diastolic-murmur",
     description: "Noise AFTER S2, running through the filling phase until the next S1.",
-    clinical: "Far less often innocent than a systolic murmur \u2014 diastolic murmurs are generally taken as pathological until proven otherwise. For an EMT the finding to carry is the timing, not the diagnosis: where the noise sits relative to the two heart sounds."
+    clinical: "Far less often innocent than a systolic murmur: diastolic murmurs are generally taken as pathological until proven otherwise. For an EMT the finding to carry is the timing, not the diagnosis: where the noise sits relative to the two heart sounds."
   }
 ];
 
@@ -589,8 +589,8 @@ function renderListenSection(){
      a flat grid of twelve cards implies they are one. */
   const groups = [
     { key:'airway', title:'Airway sounds', note:'The ones with an immediate fix. Snoring means open the airway; gurgling means suction. These two are worth more to an EMT than everything below them, and they are the ones most likely to appear on your exam.' },
-    { key:'lung',  title:'Lung sounds', note:'Recordings. Use headphones if you have them — a phone speaker loses the low end, which is where half of these live.' },
-    { key:'heart', title:'Heart sounds', note:'Beyond EMT scope, and included because they are interesting rather than because they are tested — murmurs, S3 and S4 are not EMT assessment findings and will not be on your cognitive exam. Generated rather than recorded: what separates them is where the sound falls in the cycle, which synthesis reproduces exactly; the timbre of a real chest it does not.' }
+    { key:'lung',  title:'Lung sounds', note:'Recordings. Use headphones if you have them; a phone speaker loses the low end, which is where half of these live.' },
+    { key:'heart', title:'Heart sounds', note:'Beyond EMT scope, and included because they are interesting rather than because they are tested: murmurs, S3 and S4 are not EMT assessment findings and will not be on your cognitive exam. Generated rather than recorded: what separates them is where the sound falls in the cycle, which synthesis reproduces exactly; the timbre of a real chest it does not.' }
   ];
   grid.innerHTML = groups.map(g => `
     <div class="sound-group">
@@ -677,6 +677,7 @@ function updatePlayButtons(){
     const isPlaying = nowPlaying === round.id;
     quizBtn.innerHTML = isPlaying ? '&#9724;' : '&#9658;';
     quizBtn.classList.toggle('playing', isPlaying);
+    quizBtn.setAttribute('aria-label', isPlaying ? 'Stop the clip' : 'Play the clip');
   }
 }
 player.addEventListener('ended', () => { nowPlaying = null; updatePlayButtons(); });
@@ -684,6 +685,8 @@ player.addEventListener('ended', () => { nowPlaying = null; updatePlayButtons();
 // --- Quiz mode ---
 const QUIZ_ROUNDS = 10;
 let quizState = null;
+// Test yourself (v2) puts the result and its why in the side panel: set below, null on the old page.
+let nameTask = null;
 let quizGroup = 'all';
 
 /* How many times each sound has been missed, this session only.
@@ -780,20 +783,30 @@ function renderQuizRound(){
 
   // The sound set, switchable on the round itself (it starts a fresh round), so
   // Test yourself opens on round 1 rather than on a start screen.
+  // Audit 2026-12: the answers are every playable sound in the chosen set, the
+  // same list before and after Play and on every round. (They were the clip's
+  // own group: heart or lung was given away before listening, and a lung round
+  // was a choice of three.)
   const qCounts = { all: SOUNDS.filter(s => s.available).length, heart: SOUNDS.filter(s => s.available && s.group === 'heart').length };
+  const SET_LABEL = { all: `All ${qCounts.all} sounds`, heart: `Heart sounds only (${qCounts.heart})` };
   const qGroup = quizState.current === 0 && !quizState.log.length
-    ? `<div class="st-qgroup" role="group" aria-label="Which sounds to be asked about">${[['all','Everything'],['heart','Heart only']].map(([k, l]) =>
-        `<button type="button" data-qgroup="${k}" aria-pressed="${quizGroup === k}">${l}<span>${qCounts[k]}</span></button>`).join('')}</div>` : '';
+    ? `<div class="st-qgroup" role="group" aria-label="Which sounds to be asked about">${['all', 'heart'].map(k =>
+        `<button type="button" data-qgroup="${k}" aria-pressed="${quizGroup === k}">${SET_LABEL[k]}</button>`).join('')}</div>` : '';
+  const pool = quizPool();
+  const CHOICE_SETS = [['Lungs and airway', s => s.group !== 'heart'], ['Heart', s => s.group === 'heart']]
+    .map(([t, f]) => [t, pool.filter(f)]).filter(([, l]) => l.length);
+  const choices = CHOICE_SETS.map(([t, l]) =>
+    (CHOICE_SETS.length > 1 ? `<p class="st-cset">${t}</p>` : '') +
+    `<div class="quiz-choices" role="group" aria-label="${t}">${l.map(s => `<button type="button" class="choice-btn" data-choice="${s.id}">${s.label}</button>`).join('')}</div>`).join('');
   box.innerHTML = `
     ${qGroup}
     <div class="quiz-progress">Round ${quizState.current + 1} of ${quizState.rounds.length}<span class="quiz-score">Score: ${quizState.score}/${quizState.current}</span></div>
-    <button type="button" class="big-play-btn" id="quizPlayBtn">&#9658;</button>
+    <button type="button" class="big-play-btn" id="quizPlayBtn" aria-label="Play the clip">&#9658;</button>
     <div class="quiz-hint">Press play (again to stop), then pick what you hear</div>
-    <div class="quiz-choices" id="quizChoices">
-      ${SOUNDS.filter(s => s.group === round.group).map(s => `<button type="button" class="choice-btn" data-choice="${s.id}">${s.label}</button>`).join('')}
-    </div>
+    <div class="st-choices" id="quizChoices">${choices}</div>
     <div class="feedback" id="quizFeedback"></div>
   `;
+  if (nameTask) nameTask(null);
 
   box.querySelectorAll('[data-qgroup]').forEach(b => b.addEventListener('click', () => {
     if (quizGroup === b.dataset.qgroup) return;
@@ -840,6 +853,7 @@ function submitAnswer(chosenId, round){
     label: 'Name the sound: ' + round.label,
     href: 'sound-trainer.html#snd-' + round.id
   });
+  if (nameTask) nameTask({ correct, round, chosen: chosenId, last: quizState.current + 1 >= quizState.rounds.length });
   fb.innerHTML = `
     <div class="feedback-verdict ${correct ? 'correct' : 'incorrect'}">${correct ? 'Correct: that\'s ' + round.label + '.' : 'Not quite: that was ' + round.label + '.'}</div>
     <p>${round.clinical}</p>
@@ -871,6 +885,7 @@ function renderResults(){
     </div>
   `;
   wireMissedReview();
+  if (nameTask) nameTask({ done: true, score: quizState.score, total: quizState.rounds.length, missed: quizState.log.some(l => !l.correct) });
   document.getElementById('retryQuizBtn').addEventListener('click', () => { quizState = null; startQuiz(); });
 }
 
@@ -1088,16 +1103,45 @@ if (studio && v2) (function(){
   ['.st-top', '.st-more', '.st-tapcue'].forEach(sel => { const e = R.querySelector(sel); if (e) e.remove(); });
   window.NremtStudio.scrollable([timing, quiz], 'Question');
   const TASK = {
-    name: { kicker: 'Test yourself', title: 'Name the sound', todo: 'Press play, then pick what you hear.' },
+    name: () => nameNow,
     where: { kicker: 'Test yourself', title: 'Where to listen', todo: 'Tap the spot on the chest where you would listen. Flip to Back if you need the back.' },
     timing: { kicker: 'Test yourself', title: 'When in the beat', todo: 'Play the beat, then tap the strip where the extra sound falls.' }
+  };
+  /* Name the sound's side panel (audit 2026-12: it never changed, and at 1440 it was an empty column). Before an
+     answer: the round and what to do. After: right or not, the sound's name, what it sounds like (the one line that
+     tells it apart) and Next clip. The stage keeps Play, the answers and the strip that draws the answer. */
+  const ndock = document.createElement('div'); ndock.className = 'st-ndock';
+  ndock.innerHTML = '<p class="st-nwhy" hidden></p><div class="st-nstrip" hidden></div><div class="ls-act st-nact" hidden><button type="button" class="ls-btn ls-pri st-nnext">Next clip</button></div>';
+  const nStrip = ndock.querySelector('.st-nstrip'), nWhy = ndock.querySelector('.st-nwhy'), nAct = ndock.querySelector('.st-nact'), nNext = ndock.querySelector('.st-nnext');
+  nNext.addEventListener('click', () => { const b = document.getElementById('nextRoundBtn'); if (b) b.click(); });
+  const firstLine = t => { const m = /^.*?[.!?](\s|$)/.exec(t || ''); return (m ? m[0] : t || '').trim(); };
+  let nameNow = { kicker: 'Name the sound', title: 'What do you hear?', todo: 'Press Play, then pick the sound. Every sound in the set is a choice each round.' };
+  nameTask = r => {
+    if (!r) {
+      nameNow = { kicker: 'Name the sound · Round ' + (quizState.current + 1) + ' of ' + quizState.rounds.length, title: 'What do you hear?',
+        todo: 'Press Play, then pick the sound. ' + (quizGroup === 'heart' ? 'All six heart sounds' : 'All nine sounds, heart and lung,') + ' are choices every round.' };
+      nWhy.hidden = true; nAct.hidden = true; nStrip.hidden = true; nStrip.innerHTML = '';
+    } else if (r.done) {
+      nameNow = { kicker: 'Round done', title: r.score + ' of ' + r.total + ' named right.', todo: r.missed ? 'Hear the ones you missed again on the stage, or Try again for a new round.' : 'Every one named right. Try again for a new round.' };
+      nWhy.hidden = true; nAct.hidden = true; nStrip.hidden = true; nStrip.innerHTML = '';
+    } else {
+      const picked = SOUNDS.find(x => x.id === r.chosen);
+      nameNow = r.correct ? { kicker: 'Right', tone: 'good', title: 'Yes, ' + r.round.label + '.', todo: '' }
+        : { kicker: 'Not quite', tone: 'bad', title: 'That was ' + r.round.label + '.', todo: picked ? 'You picked ' + picked.label + '.' : '' };
+      nWhy.innerHTML = '<b>How it sounds:</b> ' + firstLine(r.round.description) + '<br><b>What it means:</b> ' + firstLine(r.round.clinical);
+      nWhy.hidden = false; nAct.hidden = false;
+      // a phone draws the answer's strip here, in the page, not under the answers in the stage's own scroll
+      nStrip.innerHTML = ''; nStrip.hidden = false; if (stage) stage.strip(nStrip, r.round);
+      nNext.textContent = r.last ? 'See results' : 'Next clip';
+    }
+    if (studio.kit2 && studio.kit2.mode() === 'quiz' && studio.kit2.part() === 'name') studio.task(nameNow, 'quiz');
   };
   const want = params.get('mode');
   // the stage was mounted on ?mode= (with its &q= question), so that part is already set up
   let shownPart = want && /^(name|where|timing)$/.test(want) ? want : null;
   window.NremtStudio.kit2(studio, { stage: ex.stage, ref: ex.ref,
     parts: [
-      { value: 'name', label: 'Name the sound', stage: quiz, task: TASK.name },
+      { value: 'name', label: 'Name the sound', stage: quiz, dock: ndock, task: TASK.name },
       { value: 'where', label: 'Where to listen', stage: fig, dock: side, task: TASK.where },
       { value: 'timing', label: 'When in the beat', stage: timing, task: TASK.timing }
     ],

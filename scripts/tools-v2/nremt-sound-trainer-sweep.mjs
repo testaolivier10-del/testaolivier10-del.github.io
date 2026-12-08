@@ -401,11 +401,18 @@ async function frames() {
     // round's sound is read from what Play hands the sound bank (the student's own tap on Play)
     await page.evaluate(() => { const B = window.LevlSoundBank, p0 = B.play; B.play = function(snd){ window.__playing = snd && snd.id; return p0.apply(this, arguments); }; });
     const seen = { right: 0, wrong: 0 }; const ids = [];
+    // audit 2026-12: the answers are every sound in the set (9), the same before and after Play; the part picker is
+    // clear of every answer
+    const choices0 = await page.$$eval('#quizChoices [data-choice]', bs => bs.map(b => b.dataset.choice).join());
+    ok(choices0.split(',').length === 9, `name: ${choices0.split(',').length} answers, not all 9 sounds`);
+    ok(await page.evaluate(() => { const p = document.querySelector('.ls-pick:not([hidden])'); if (!p || !p.offsetParent) return true; const a = p.getBoundingClientRect();
+      return [...document.querySelectorAll('#quizChoices .choice-btn')].every(b => { const r = b.getBoundingClientRect(); return a.bottom <= r.top || a.top >= r.bottom || a.right <= r.left || a.left >= r.right; }); }), 'name: the part picker covers an answer');
     for (let r = 0; r < 4 && !(seen.right && seen.wrong); r++) {
       await page.click('#quizPlayBtn'); await page.waitForTimeout(150);
       const id = await page.evaluate(() => window.__playing);
       await page.click('#quizPlayBtn'); // stop it
       const choices = await page.$$eval('#quizChoices [data-choice]', bs => bs.map(b => b.dataset.choice));
+      ok(choices.join() === choices0, `name: the answers changed after Play (${choices.join()})`);
       const pickId = r % 2 === 0 ? id : choices.find(c => c !== id);
       await page.click(`#quizChoices [data-choice="${pickId}"]`); await page.waitForTimeout(150);
       const res = await page.evaluate(() => ({ v: document.querySelector('.feedback-verdict').textContent, right: document.querySelector('#quizChoices .correct').dataset.choice }));
@@ -413,7 +420,11 @@ async function frames() {
       ok(res.right === id, `name: the played sound (${id}) is not the marked answer (${res.right})`);
       if (res.right === pickId) { seen.right++; ok(/^Correct/.test(res.v), `name: a right answer marked "${res.v}"`); }
       else { seen.wrong++; ok(/^Not quite/.test(res.v), `name: a wrong answer marked "${res.v}"`); }
-      await page.click('#nextRoundBtn'); await page.waitForTimeout(150);
+      // the side panel carries the result, the why and Next clip
+      const pan = await page.evaluate(() => ({ k: document.querySelector('.ls-task')?.innerText || '', why: document.querySelector('.st-nwhy:not([hidden])')?.textContent || '',
+        next: !!document.querySelector('.st-nnext')?.offsetParent }));
+      ok((res.right === pickId ? /^Right/ : /^Not quite/).test(pan.k) && /How it sounds/.test(pan.why) && pan.next, `name: the side panel has no result, why or Next (${pan.k.split('\n')[0]})`);
+      await page.click('.st-nnext'); await page.waitForTimeout(150);
     }
     ok(seen.right && seen.wrong, `name: did not see both a right and a wrong answer (${JSON.stringify(seen)})`);
     const right = ids[0];

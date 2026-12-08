@@ -991,16 +991,19 @@ document.addEventListener('DOMContentLoaded', function(){
     var press = function(m){ var b = mode.querySelector('[data-mode="' + m + '"]'); if(b && cur() !== m) b.click(); else if(b && m === 'drill' && !fd.firstChild) b.click(); };
     var CALL = /^#call-(primary|arrest)\b/;
     window.NremtStudio.kit2(studio, { stage: ex.stage, ref: ref,
+      /* Test yourself opens on a test (audit 2026-12): Drill me first (a question at once), then Build it; Read a
+         chart, the one part that is reading, comes last. */
       parts: [
-        { value: 'read', label: 'Read a chart', stage: host, dock: rdock, task: TASK.read },
-        { value: 'build', label: 'Build it', stage: fb, dock: bdock, task: TASK.build },
-        { value: 'drill', label: 'Drill me', stage: fd, dock: dock, task: TASK.drill }],
+        { value: 'drill', label: 'Drill me: what comes next', stage: fd, dock: dock, task: TASK.drill },
+        { value: 'build', label: 'Build it: put the steps in order', stage: fb, dock: bdock, task: TASK.build },
+        { value: 'read', label: 'Read a chart', stage: host, dock: rdock, task: TASK.read }],
       start: function(h){
         var m = CALL.exec(h || '');
         if(m){ ex.tab(m[1]); return { mode: 'explore' }; }
         if(/^#build-/.test(h || '')) return { mode: 'quiz', part: 'build' };
         if(/^#drill\b/.test(h || '')) return { mode: 'quiz', part: 'drill' };
-        if(/^#(flow-|test\b)/.test(h || '')) return { mode: 'quiz', part: 'read' };
+        if(/^#flow-/.test(h || '')) return { mode: 'quiz', part: 'read' };
+        if(/^#test\b/.test(h || '')) return { mode: 'quiz', part: 'drill' };
         return { mode: 'explore' };
       },
       onShow: function(m, p, user){
@@ -1020,7 +1023,8 @@ document.addEventListener('DOMContentLoaded', function(){
       var h = location.hash, m = CALL.exec(h);
       if(m){ ex.tab(m[1]); studio.kit2.go('explore'); return; }
       if(/^#build-/.test(h)) studio.kit2.go('quiz', 'build');
-      else if(/^#(flow-|test\b)/.test(h)) studio.kit2.go('quiz', 'read');
+      else if(/^#flow-/.test(h)) studio.kit2.go('quiz', 'read');
+      else if(/^#test\b/.test(h)) studio.kit2.go('quiz', 'drill');
       else if(/^#drill\b/.test(h)) studio.kit2.go('quiz', 'drill');
     });
   } else {
@@ -1093,7 +1097,8 @@ document.addEventListener('DOMContentLoaded', function(){
   paint();
   // Read's first move is in the chart itself: Next part of the chart
   var nx = host.querySelector('.diagram-card:not([hidden]) .fc-more:not([hidden]) .fc-next') || host.querySelector('.fc-next');
-  studio.hint({ target: nx || mode.querySelector('[data-mode="drill"]'), text: nx ? 'Read down, then tap for the next part' : 'Read a flow, or test yourself' });
+  // Test yourself opens on Drill me (v2): the first move is a choice in the panel
+  studio.hint(v2 ? { target: '#flowDrillDock .drill-opt', text: 'Pick the step that comes next' } : { target: nx || mode.querySelector('[data-mode="drill"]'), text: nx ? 'Read down, then tap for the next part' : 'Read a flow, or test yourself' });
 });
 </script>
 

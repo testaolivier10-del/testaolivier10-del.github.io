@@ -36,6 +36,8 @@ least add a fade and a "Data table, scroll" cue. Per tool impact is in each sect
   test can be passed without knowing where anything is. Fix: in Find it, hide the name list, or make the keyboard
   path a list of places/regions (or numbered spots), never the answer's own name.
 
+- **Fixed 2026-12-07** (`claude/tools-v2-fix-nremt`): Find it hides Find a part and the list by name in "?"; the keyboard answers by pointing ("Point with the keyboard": a ring steps through the parts with no names, Choose answers). Owner log.
+
 ## 3. AP Bio Chi-square test (`bio/tools/chi-square.html`)
 - **Can't figure out (390 and 1440).** The critical values table (needed for the conclusion part), the observed
   counts table and the line "These are the observed counts. Type the expected counts..." are below the stage fold
@@ -66,11 +68,15 @@ least add a fade and a "Data table, scroll" cue. Per tool impact is in each sect
   name and the why appear only in the stage; at 1440 the panel is an empty column. Put the result and one line of
   why in the panel.
 
+- **Fixed 2026-12-07** (`claude/tools-v2-fix-nremt`): the picker heads the stage; the answers are all 9 (or 6) sounds in two labelled rows, the same before and after Play; chips "All 9 sounds" / "Heart sounds only (6)"; the panel shows Right / Not quite, the sound, how it sounds, what it means and Next clip. Owner log.
+
 ## 6. NREMT Mnemonics (`nremt/mnemonics.html`)
 - **Can't figure out (390).** Test yourself opens on a reading card; the panel says "Read it, then Fill the letters
   to test yourself", but the Fill the letters button is half cut at the bottom of an inner scroll box (98 px hidden)
   and is not in the panel. Shot: `shots/nremt_mnemonics-q.png`. Fix: put Fill the letters in the panel next to
   Previous/Next (or open Test yourself straight into Fill the letters).
+
+- **Fixed 2026-12-07** (`claude/tools-v2-fix-nremt`): Test yourself opens each card as its test (empty boxes); Show the answers / Try it again is in the panel's action row with Back and Next; cards with no letters are grouped as "Read and recall". Owner log.
 
 ## 7. AP Bio Confidence intervals (`bio/tools/confidence-intervals.html`)
 - **Can't figure out (390).** Part 1 asks for "SE of Dominant hand", but the table with mean, SD and n is below the
@@ -103,6 +109,8 @@ least add a fade and a "Data table, scroll" cue. Per tool impact is in each sect
 - **Can't figure out.** Test yourself opens on "Read a chart", a reading screen; the tests are Build it and Drill me
   in the first picker, which at 390 is cut to "Read a c..." beside "Primary assess... 1 of 11". Fix: open on Drill me
   or Build it, and give the mode picker its full name on its own row on a phone.
+
+- **Fixed 2026-12-07** (`claude/tools-v2-fix-nremt`): Test yourself opens on Drill me ("Drill me: what comes next", then "Build it: put the steps in order", then "Read a chart"); on a phone each picker has its own row. Owner log.
 
 ## 13. A&P Virtual lab practical (`anatomy-physiology/tools/lab-practical.html`)
 - **Can't figure out (390).** "Select the mask that covers this label" ("mask" is never explained); the hidden label

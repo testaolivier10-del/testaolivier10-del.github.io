@@ -195,3 +195,10 @@
 /* Standard frame (F2): the protocol is the stage's dropdown (Read and Build it); the old select and the board's
    own select stay in the page, out of sight, and the dropdown drives them. */
 .nx-flowcharts.ls-std .fl-ls-off,.nx-flowcharts.ls-std #flowBuild .bd-pick{display:none;}
+
+/* Audit 2026-12: on a phone the part picker ("Build it: put the steps in order") and the protocol picker each get
+   their own row, so neither is cut to "Read a c..." */
+@media (max-width:640px){
+  .nx-flowcharts .ls-pills-p{flex-wrap:wrap;gap:8px;}
+  .nx-flowcharts .ls-pills-p > .ls-pick{flex:0 1 auto;}
+}
