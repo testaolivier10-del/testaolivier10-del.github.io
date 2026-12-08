@@ -335,20 +335,24 @@ async function runFrames() {
     const pointAt = (want) => page.evaluate(async ({ t, want }) => {
       const V = window.NremtBodyMap.viewer, key = V.find(t), cv = document.querySelector('.bm2-qstage canvas');
       const go = document.querySelector('.bm2-spot-go'); go.focus(); go.click();
+      // recheck 2026-12: every ringed spot is in view, clear of the picker, Reset view and the bar
+      const blocks = ['.ls-pills .ls-pick', '.bv-reset', '.bm2-spot-bar'].flatMap(sel => [...document.querySelectorAll(sel)]).filter(e => e.offsetParent).map(e => e.getBoundingClientRect());
       for (let i = 0; i < 200; i++) {
         const ring = document.querySelector('.bm2-spot-ring').getBoundingClientRect(), p = V.project(key), c = cv.getBoundingClientRect();
+        const rx = ring.left + ring.width / 2, ry = ring.top + ring.height / 2;
+        if (ry < 0 || ry > innerHeight || blocks.some(r => rx > r.left && rx < r.right && ry > r.top && ry < r.bottom)) return 'hidden ring';
         const on = p && Math.abs(ring.left + ring.width / 2 - (c.left + p.x)) < 2 && Math.abs(ring.top + ring.height / 2 - (c.top + p.y)) < 2;
         if (on === want) { document.querySelector('.bm2-spot-c').click(); return true; }
         document.querySelector('[data-spot="1"]').click(); await new Promise(r => setTimeout(r, 30));
       }
       return false;
     }, { t: target, want });
-    T(await pointAt(false), `frames ${w}: the keyboard pointer could not choose a wrong part`);
+    T((await pointAt(false)) === true, `frames ${w}: the keyboard pointer could not choose a wrong part, or a ring was hidden`);
     await page.waitForTimeout(500);
     T(await page.evaluate(() => /Not quite/.test(document.querySelector('.ls-task')?.textContent || '') && !!document.querySelector('.bm-nudge .bm-retry')), `frames ${w}: a wrong answer says Not quite and offers Try again`);
     await page.evaluate(() => document.querySelector('.bm-retry').click());
     await page.waitForTimeout(500);
-    T(await pointAt(true), `frames ${w}: the keyboard pointer never reached the ${target}`);
+    T((await pointAt(true)) === true, `frames ${w}: the keyboard pointer never reached the ${target}, or a ring was hidden`);
     await page.waitForTimeout(500);
     T(await page.evaluate(() => /Found it|Right/.test(document.querySelector('.ls-task')?.textContent || '')), `frames ${w}: a right answer is marked`);
     const recs = await page.evaluate(() => { try { return JSON.stringify(localStorage).match(/body-map/g)?.length || 0; } catch (e) { return -1; } });

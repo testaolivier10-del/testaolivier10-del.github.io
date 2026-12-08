@@ -771,8 +771,16 @@ document.addEventListener('DOMContentLoaded', function(){
     spLive = spot.querySelector('.tk2-sr');
   function spSay(t){ spLive.textContent = ''; setTimeout(() => { spLive.textContent = t; }, 30); }
   function spList(){
-    // every part in play that is drawn in front of the camera, top to bottom, then left to right
-    return pool().map(k => ({ k, p: viewer.project(k) })).filter(x => x.p && x.p.front !== false)
+    /* every part in play drawn in front of the camera and in the clear part of the picture (inside the stage, not
+       under the picker, Reset view, the legend or this bar: recheck 2026-12, a ring sat behind the picker), top to
+       bottom, then left to right */
+    const cv = viewerEl.querySelector('canvas'); if (!cv) return [];
+    const c = cv.getBoundingClientRect(), h = qStage.getBoundingClientRect();
+    const blocks = ['.ls-pills .ls-pick', '.bv-reset', '.legend', '.bm2-spot-bar'].map(sel => [...document.querySelectorAll(sel)])
+      .flat().filter(e => e.offsetParent && !e.hidden).map(e => e.getBoundingClientRect()).filter(r => r.width && r.bottom > h.top && r.top < h.bottom);
+    const clear = (x, y) => x > h.left + 10 && x < h.right - 10 && y > h.top + 10 && y < h.bottom - 10 &&
+      blocks.every(r => x < r.left - 8 || x > r.right + 8 || y < r.top - 8 || y > r.bottom + 8);
+    return pool().map(k => ({ k, p: viewer.project(k) })).filter(x => x.p && x.p.front !== false && clear(c.left + x.p.x, c.top + x.p.y))
       .sort((a, b) => (Math.round(a.p.y / 24) - Math.round(b.p.y / 24)) || (a.p.x - b.p.x)).map(x => x.k);
   }
   function spPlace(){
@@ -786,7 +794,7 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   function spStep(d){
     if (!SP.list.length) SP.list = spList();
-    if (!SP.list.length) { spSay('The body is still loading.'); return; }
+    if (!SP.list.length) { spSay('No part is in view: Reset view, then try again.'); return; }
     SP.i = (SP.i + d + SP.list.length) % SP.list.length;
     viewer.highlight([SP.list[SP.i]]);
     spN.textContent = 'Spot ' + (SP.i + 1) + ' of ' + SP.list.length;
@@ -800,8 +808,11 @@ document.addEventListener('DOMContentLoaded', function(){
     if (focusGo) spGo.focus();
   }
   spGo.addEventListener('click', () => {
-    SP.on = true; SP.list = spList(); SP.i = -1;
+    SP.on = true; SP.i = -1;
     spGo.hidden = true; spBar.hidden = false;
+    // the whole picture on screen first, so every spot it rings is in view
+    const hr = qStage.getBoundingClientRect(); if (hr.top < 0 || hr.bottom > innerHeight) qStage.scrollIntoView({ block: 'nearest' });
+    SP.list = spList();
     spStep(1);
     spBar.querySelector('[data-spot="1"]').focus();
   });

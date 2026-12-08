@@ -530,7 +530,10 @@ document.addEventListener('DOMContentLoaded', function(){
     cur = i;
     cards.forEach(function(c, k){ c.hidden = k !== i; });
     pick.value = String(i);
-    prev.disabled = i === 0; next.disabled = i === cards.length - 1;
+    prev.disabled = i === 0; next.disabled = i === cards.length - 1 && !v2;
+    // Test yourself: on the last card Next is Finish, which shows the end card (recheck 2026-12: it was a dead end)
+    next.textContent = v2 && i === cards.length - 1 ? 'Finish' : 'Next';
+    if(v2 && s.done) s.done(false, 'quiz');
     at.textContent = (i + 1) + ' of ' + cards.length;
     if(s.task){
       s.task(task(), v2 ? 'quiz' : undefined);
@@ -543,7 +546,19 @@ document.addEventListener('DOMContentLoaded', function(){
   }
   pick.addEventListener('change', function(){ go(+pick.value, true); });
   prev.addEventListener('click', function(){ go(cur - 1, true); });
-  next.addEventListener('click', function(){ go(cur + 1, true); });
+  next.addEventListener('click', function(){ if(v2 && cur === cards.length - 1) finish(); else go(cur + 1, true); });
+  /* the end of the cards: how the letter cards went, and Start again (every letter card back to empty boxes) */
+  function finish(){
+    var tried = cards.filter(function(c){ return fillable(c) && c.mnCheck.state() === 'shown'; });
+    var right = tried.reduce(function(n, c){ return n + c._mnScore.right; }, 0), total = tried.reduce(function(n, c){ return n + c._mnScore.total; }, 0);
+    var nFill = cards.filter(fillable).length;
+    s.done({ kicker: 'All ' + cards.length + ' cards done', title: tried.length ? 'Recalled ' + right + ' of ' + total + ' letters.' : 'You reached the last card.',
+      text: tried.length ? 'You checked ' + tried.length + ' of the ' + nFill + ' letter cards. Start again for a clean run, or pick any card above.' : 'No letter card was checked yet: Start again and press Show the answers on each.',
+      next: { label: 'Start again', onClick: function(){
+        cards.forEach(function(c){ if(!fillable(c)) return; var st = c.mnCheck.state(); if(st === 'testing'){ c.mnCheck.step(false); st = 'shown'; } if(st === 'shown') c.mnCheck.step(false); });
+        go(0, true);
+      } } }, 'quiz');
+  }
   var k0 = cardAt(idOf(location.hash));
   go(k0 >= 0 ? k0 : 0, false);
   if(v2){

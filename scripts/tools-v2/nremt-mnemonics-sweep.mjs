@@ -70,7 +70,7 @@ async function open(w, dark, opts = {}) {
   page.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
   if (dark) await page.addInitScript(() => { try { localStorage.setItem('nremt_theme', 'dark'); } catch (e) {} });
   if (opts.noCue) await page.addInitScript(() => { try { localStorage.setItem('tk2c:nremt-mnemonics', '1'); } catch (e) {} });
-  await page.goto(URL0 + (opts.hash || '')); await page.waitForSelector('.mn2-body image', { timeout: 15000 }); await page.waitForTimeout(700);
+  await page.goto(URL0 + (opts.hash || '')); await page.waitForSelector(/^#test/.test(opts.hash || '') ? '.mn-stage .card .mn-in' : '.mn2-body image', { state: 'attached', timeout: 15000 }); await page.waitForTimeout(700);
   return { browser, page, errs };
 }
 async function until(page, fn, a) { for (let i = 0; i < 120; i++) { if (await page.evaluate(fn, a)) return true; await page.waitForTimeout(60); } return false; }
@@ -137,6 +137,26 @@ if (arg('--width', null)) {
       ok(g.cue && !g.key.some(k => hit(k, g.cue)), `${tag0}: the cue covers a key`);
       if (SHOTS && !dark) { mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: join(SHOTS, `sweep-opening-${w}.png`) }); }
       ok(!errs.length, `${tag0} first visit: console errors: ${errs.join(' | ')}`);
+      await browser.close(); }
+    // Test yourself (audit and recheck 2026-12): a letter card opens as its test, Show the answers is on screen in the
+    // panel, and the last card's Finish shows the end card, whose Start again goes back to card 1 with empty boxes
+    { const { browser, page, errs } = await open(w, dark, { noCue: true, hash: '#test' });
+      await page.waitForTimeout(500);
+      const t0 = await page.evaluate(() => { const g = document.querySelector('.mn-go'), r = g.getBoundingClientRect(), c = document.querySelector('.mn-stage .card:not([hidden])');
+        return { go: !g.hidden && r.bottom <= innerHeight && r.top >= 0, boxes: [...c.querySelectorAll('.mn-in')].filter(i => !i.hidden).length }; });
+      ok(t0.go && t0.boxes > 0, `${tag0} test: the card is not its test, or Show the answers is off screen (${JSON.stringify(t0)})`);
+      await page.evaluate(() => { const sel = document.querySelector('.ls-pick:not([hidden]) select'); sel.value = sel.options[sel.options.length - 1].value;
+        const o = [...sel.options].reduce((a, x) => +x.value > +a.value ? x : a); sel.value = o.value; sel.dispatchEvent(new Event('change')); });
+      await page.waitForTimeout(300);
+      await page.click('.mn-next'); await page.waitForTimeout(400);
+      const end = await page.evaluate(() => { const d = [...document.querySelectorAll('.ls-dock .ls-task-k, .ls-dock .ls-task-t')].map(e => e.textContent).join(' ');
+        const b = [...document.querySelectorAll('.ls-dock button')].find(x => x.offsetParent && /Start again/.test(x.textContent)); return { d, b: !!b }; });
+      ok(/cards done/.test(end.d) && end.b, `${tag0} test: no end card after the last card (${end.d})`);
+      await page.evaluate(() => [...document.querySelectorAll('.ls-dock button')].find(x => x.offsetParent && /Start again/.test(x.textContent)).click());
+      await page.waitForTimeout(400);
+      const back = await page.evaluate(() => { const c = document.querySelector('.mn-stage .card:not([hidden])'); return { first: c === document.querySelector('.mn-stage .card'), empty: [...c.querySelectorAll('.mn-in')].every(i => !i.hidden && !i.value) }; });
+      ok(back.first && back.empty, `${tag0} test: Start again did not go back to card 1 with empty boxes`);
+      ok(!errs.length, `${tag0} test: console errors: ${errs.join(' | ')}`);
       await browser.close(); }
     // every landmark state, with reduced motion (the same end states, at once)
     const { browser, page, errs } = await open(w, dark, { reduced: true, noCue: true });

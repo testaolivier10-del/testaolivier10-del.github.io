@@ -427,6 +427,15 @@ async function frames() {
       await page.click('.st-nnext'); await page.waitForTimeout(150);
     }
     ok(seen.right && seen.wrong, `name: did not see both a right and a wrong answer (${JSON.stringify(seen)})`);
+    // recheck 2026-12: the end of a round has Try again in the panel's action row, on screen, and it starts round 1
+    for (let r = 0; r < 12 && await page.evaluate(() => !!document.getElementById('nextRoundBtn') || !document.getElementById('retryQuizBtn')); r++) {
+      if (await page.evaluate(() => !document.querySelector('#quizChoices .choice-btn:disabled'))) await page.click('#quizChoices .choice-btn');
+      await page.waitForTimeout(100); await page.click('.st-nnext'); await page.waitForTimeout(150);
+    }
+    const endR = await page.evaluate(() => { const b = document.querySelector('.st-nnext'), r = b.getBoundingClientRect(); return { t: b.textContent, on: !!b.offsetParent && r.top >= 0 && r.bottom <= innerHeight, k: document.querySelector('.ls-task')?.innerText.split('\n')[0] }; });
+    ok(/Round done/.test(endR.k) && /Try again/.test(endR.t) && endR.on, `name: the end of a round has no Try again on screen in the panel (${JSON.stringify(endR)})`);
+    await page.click('.st-nnext'); await page.waitForTimeout(200);
+    ok(await page.evaluate(() => /Round 1 of 10/.test(document.querySelector('.ls-task')?.innerText || '')), 'name: Try again did not start a new round');
     const right = ids[0];
     const rec = await page.evaluate(() => window.__rec.map(r => r.id));
     ok(rec.includes('where-s1') && rec.includes(right), `record ids changed: ${rec.join(',')}`);

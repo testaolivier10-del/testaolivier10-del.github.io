@@ -516,7 +516,7 @@ const SOUNDS = [
     label: "Gurgling",
     group: "airway",
     available: false,
-    description: "A wet, bubbling sound with each breath: air moving through fluid sitting in the upper airway: secretions, blood, vomit.",
+    description: "A wet, bubbling sound with each breath. Air is moving through fluid sitting in the upper airway: secretions, blood, vomit.",
     clinical: "Suction, immediately, and no more than about 15 seconds per attempt in an adult. Gurgling is aspiration happening in front of you; no adjunct and no amount of oxygen helps until the fluid is out. Never place an airway adjunct into a gurgling airway before suctioning it."
   },
   {
@@ -525,7 +525,7 @@ const SOUNDS = [
     group: "lung",
     available: false,
     description: "Quiet, or nothing at all, over one side or over both, heard by comparing side to side at the same level rather than by listening to one spot.",
-    clinical: "Unilateral absence is a pneumothorax, a hemothorax, or a mainstem intubation until proven otherwise, and with hypotension and distended neck veins it is a tension pneumothorax. Bilateral quiet with poor air movement is the ominous one in asthma: a chest that has stopped wheezing because too little air is moving to make the sound: the silent chest, which is a pre-arrest finding and not an improvement."
+    clinical: "Unilateral absence is a pneumothorax, a hemothorax, or a mainstem intubation until proven otherwise, and with hypotension and distended neck veins it is a tension pneumothorax. Bilateral quiet with poor air movement is the ominous one in asthma: a chest that has stopped wheezing because too little air is moving to make the sound. This is the silent chest, which is a pre-arrest finding and not an improvement."
   },
   {
     id: "heart-normal",
@@ -1113,7 +1113,8 @@ if (studio && v2) (function(){
   const ndock = document.createElement('div'); ndock.className = 'st-ndock';
   ndock.innerHTML = '<p class="st-nwhy" hidden></p><div class="st-nstrip" hidden></div><div class="ls-act st-nact" hidden><button type="button" class="ls-btn ls-pri st-nnext">Next clip</button></div>';
   const nStrip = ndock.querySelector('.st-nstrip'), nWhy = ndock.querySelector('.st-nwhy'), nAct = ndock.querySelector('.st-nact'), nNext = ndock.querySelector('.st-nnext');
-  nNext.addEventListener('click', () => { const b = document.getElementById('nextRoundBtn'); if (b) b.click(); });
+  // Next clip, or at the end of a round Try again (the results list's own button is far down the stage on a phone)
+  nNext.addEventListener('click', () => { const b = document.getElementById('nextRoundBtn') || document.getElementById('retryQuizBtn'); if (b) b.click(); });
   const firstLine = t => { const m = /^.*?[.!?](\s|$)/.exec(t || ''); return (m ? m[0] : t || '').trim(); };
   let nameNow = { kicker: 'Name the sound', title: 'What do you hear?', todo: 'Press Play, then pick the sound. Every sound in the set is a choice each round.' };
   nameTask = r => {
@@ -1122,8 +1123,8 @@ if (studio && v2) (function(){
         todo: 'Press Play, then pick the sound. ' + (quizGroup === 'heart' ? 'All six heart sounds' : 'All nine sounds, heart and lung,') + ' are choices every round.' };
       nWhy.hidden = true; nAct.hidden = true; nStrip.hidden = true; nStrip.innerHTML = '';
     } else if (r.done) {
-      nameNow = { kicker: 'Round done', title: r.score + ' of ' + r.total + ' named right.', todo: r.missed ? 'Hear the ones you missed again on the stage, or Try again for a new round.' : 'Every one named right. Try again for a new round.' };
-      nWhy.hidden = true; nAct.hidden = true; nStrip.hidden = true; nStrip.innerHTML = '';
+      nameNow = { kicker: 'Round done', title: r.score + ' of ' + r.total + ' named right.', todo: r.missed ? 'The ones you missed are listed on the stage to hear again. Try again starts a new round of ten.' : 'Every one named right. Try again starts a new round of ten.' };
+      nWhy.hidden = true; nAct.hidden = false; nNext.textContent = 'Try again (new round)'; nStrip.hidden = true; nStrip.innerHTML = '';
     } else {
       const picked = SOUNDS.find(x => x.id === r.chosen);
       nameNow = r.correct ? { kicker: 'Right', tone: 'good', title: 'Yes, ' + r.round.label + '.', todo: '' }
