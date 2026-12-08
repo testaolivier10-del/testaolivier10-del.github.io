@@ -22,3 +22,5 @@ Budget for batch 1: 6,000,000 agent tokens. Stop starting new agents at about 5,
 | 2026-12-08 | accumulation review round 1 (BLOCK: reduced motion scale, poles in typed f, phone labels) | 216,443 | 1,768,823 |
 | 2026-12-08 | new user and range audit of the 50 live tools | 304,870 | 2,073,693 |
 | 2026-12-08 | accumulation round 1 fixes (builder, resumed; counted in full) | 348,593 | 2,422,286 |
+| 2026-12-08 | accumulation recheck 1 (PASS; resumed, counted in full) | 241,171 | 2,663,457 |
+| 2026-12-08 | nav fix review (BLOCK: "under Why" label; should fixes) | 287,325 | 2,950,782 |
