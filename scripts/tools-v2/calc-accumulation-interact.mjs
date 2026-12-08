@@ -91,6 +91,14 @@ for (const theme of ['light', 'dark']) {
     // your own f: forgiving input (t or x, spaces); a bad one gets a message, not a curve
     await page.evaluate(() => window.ApCalcAccumulation.own('1/t')); await page.waitForTimeout(300);
     ok(/not defined|Try another/.test(await page.evaluate(() => document.querySelector('.ac2-own-p').textContent)) && await page.evaluate(() => window.ApCalcAccumulation.m().it.id !== 'own'), `390 ${theme}: 1/t accepted`);
+    // review 1: an asymptote inside −4 ≤ t ≤ 4 has no finite area, however the samples fall
+    for (const bad of ['tan(t)', '1/(t-1.01)', '1/(t - 0.3)^2', 'tan(2t)']) {
+      await page.evaluate(b => window.ApCalcAccumulation.own(b), bad); await page.waitForTimeout(250);
+      ok(/not defined|Try another/.test(await page.evaluate(() => document.querySelector('.ac2-own-p').textContent)) && await page.evaluate(() => window.ApCalcAccumulation.m().it.id !== 'own'), `390 ${theme}: ${bad} accepted`);
+    }
+    // t works as the variable everywhere, "2t" too (the label says f(t))
+    await page.evaluate(() => window.ApCalcAccumulation.own('2t')); await page.waitForTimeout(400); await idle(page);
+    ok(await page.evaluate(() => window.ApCalcAccumulation.m().it.id === 'own' && Math.abs(window.ApCalcAccumulation.m().f(1.5) - 3) < 1e-9), `390 ${theme}: 2t refused or wrong`);
     await page.evaluate(() => window.ApCalcAccumulation.own('sin( t ) + t/2')); await page.waitForTimeout(400); await idle(page); s = await S(page);
     ok(await page.evaluate(() => document.querySelector('.ac2-sel').selectedOptions[0].textContent === 'Your function' && Math.abs(window.ApCalcAccumulation.m().f(1) - (Math.sin(1) + 0.5)) < 1e-9), `390 ${theme}: your own f not used`);
     // Net change: the area is g(to) − g(from); reversed limits flip the sign; the two never sit together
@@ -127,6 +135,13 @@ for (const theme of ['light', 'dark']) {
   let s = await S(page); ok(!s.playing && /the area grows at the rate f/.test(s.cause), `reduced motion: no takeaway at once (${s.cause})`);
   await page.selectOption('.ac2-sel', '3'); await page.waitForTimeout(150); s = await S(page);
   ok(s.item === 3 && !s.playing, 'reduced motion: the new curve was not there at once');
+  // review 1: changing a by keys under reduced motion moves the g sheet's scale at once (g(7) with a = 4 is −5, on the sheet)
+  await page.selectOption('.ac2-sel', '0'); await page.waitForTimeout(200);
+  await page.locator('.ac2-ha .tk2-knob, .ac2 .tk2-knob[aria-label*="lower limit"]').first().focus();
+  for (let i = 0; i < 2; i++) { await page.keyboard.press('ArrowRight'); await page.waitForTimeout(120); }
+  await page.locator('.ac2-hx .tk2-knob').first().focus(); await page.keyboard.press('End'); await page.waitForTimeout(300);
+  const rm = await page.evaluate(() => { const T = window.ApCalcAccumulation, Gp = T.G().Gp, x = T.st.x, g = T.gExact(x), bv = document.querySelector('.ac2-labs .ac2-bval'); return { a: T.st.a, x, g, lo: Gp.y[0], hi: Gp.y[1], bv: bv ? +bv.textContent.replace('−', '-').replace(' L', '') : NaN }; });
+  ok(rm.a !== 0 && rm.g >= rm.lo - 1e-6 && rm.g <= rm.hi + 1e-6 && Math.abs(rm.bv - rm.g) < 0.02, `reduced motion: after a moved, g is off its sheet or the barrel is wrong (${JSON.stringify(rm)})`);
   ok(errs.length === 0, `reduced: console: ${errs.join(' | ')}`);
   await ctx.close();
 }

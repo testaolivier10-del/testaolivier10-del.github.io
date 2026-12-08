@@ -184,3 +184,24 @@ yourself figures, raw TeX in About this drill (the about text is plain now), "a 
 - Shared frame, not this tool's to change: "Copy link to this setup" copies the bare page in Explore while its message
   says it reopens exactly this; the Tangent tracer's About text shows raw TeX the same way this tool's did.
 - The tank's Test yourself figure on a phone is small (170 px); Enlarge shows it full size.
+
+## Review round 1 (2026-12-07): BLOCK, fixed
+
+Review: `/home/claude/review-calc-accum/REVIEW.md`. Must fixes:
+1. Reduced motion: changing a jumped `rm` to 1 without remapping the g sheet, so g ran off it and the barrel read a
+   clipped number (a = 4, x = 7 showed −4.7 for −5). `tween()` now remaps and redraws the g sheet when `rm` lands at
+   once. The sweep asserts g(x) is on its sheet whenever no change is running; interact repeats the reviewer's keys.
+2. Your own f with an asymptote inside −4 ≤ t ≤ 4 (tan t, 1/(t − 1.01)) drew a finite area. `goOwn()` now samples
+   20,001 points and refuses a value that is undefined, above 10,000, or a sign change between neighbours 0.0004 apart
+   with both sides beyond 10 (a pole; a continuous f cannot do that). Interact refuses tan(t), 1/(t − 1.01),
+   1/(t − 0.3)², tan(2t).
+3. The tank's "D out" (and "R − D = …") did not land on phones. Names get spots all along the curve at eight offsets;
+   the value gets spots up to 62 px above and below and 36 px to either side (never so far it reads as another
+   point's). Labels now render at the size they were measured at (some were measured at 12 px and drawn at 13). The
+   sweep asserts "R in", "D out" and "R − D =" on the tank and "f" on every curve.
+
+Should fixes, all done: the cue never returns after the student has acted (it was shown late, off the edge, after an
+early pick); the picker says "Unit 8: water tank"; "2t" works (t is read as the variable next to a number); the quiz
+tank sits 64 px above the bottom on phones, clear of Enlarge; the Net change takeaway says g(to) − g(from) and names
+the knobs; numbers round half away from zero (−0.125 shows −0.13); the barrel's start mark has more spots. "flowing
+in" and "draining" may still give way on a phone (the reviewer accepted it; the cause line says it).

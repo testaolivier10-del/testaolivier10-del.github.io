@@ -79,6 +79,8 @@ const agree = () => {
   const bw = document.querySelector('.ac2-bwater'), lv = +bw.getAttribute('y');
   const gx = T.gAt(xs), py = Math.max(Gp.T, Math.min(Gp.B, Gp.sy(gx)));
   if (!net || (st.fill >= 1)) { if (Math.abs(lv - py) > 1.2) out.push('the barrel level is ' + (lv - py).toFixed(1) + ' px off g at the knob'); }
+  // g is always on its own sheet once a change of a has settled (review 1: reduced motion left the old scale, so g ran off it)
+  if (!T.tweening() && !net) { const ge = T.gExact(xs); if (ge < Gp.y[0] - 1e-6 || ge > Gp.y[1] + 1e-6) out.push('g(' + xs.toFixed(2) + ') = ' + ge.toFixed(3) + ' is off the g sheet [' + Gp.y[0].toFixed(2) + ', ' + Gp.y[1].toFixed(2) + ']'); }
   if (!net) {
     const pt = document.querySelector('.ac2-pen').getAttribute('transform').match(/translate\(([-\d.]+) ([-\d.]+)\)/);
     if (Math.abs(+pt[1] - kx) > 1.2 || Math.abs(+pt[2] - Gp.sy(gx)) > 1.2) out.push('the pen is not at (x, g(x))');
@@ -134,6 +136,10 @@ const probe = () => {
   chips.forEach(c => [...labs, ...tags, ...ticks].forEach(a => { if (hit(a.r, c.r)) out.push('the chip covers ' + a.n); }));
   const kn = q('.ac2 .tk2-knob').map(R);
   [...labs, ...ticks].forEach(a => kn.forEach(c => { if (hit(a.r, c, 1)) out.push(a.n + ' under a knob' + (window.__dbg ? JSON.stringify([a.r, c]) : '')); }));
+  // every curve is named (review 1: the tank's D lost its name on phones); the rate's value at x shows outside Net change's fill
+  const lt = labs.map(x => x.e.textContent);
+  if (T.m().type === 'tank') { if (!lt.includes('R in')) out.push('no "R in" label'); if (!lt.includes('D out')) out.push('no "D out" label'); if (T.st.tab !== 'net' && !lt.some(t => /^R − D = /.test(t))) out.push('no "R − D =" label'); }
+  else if (!lt.includes('f')) out.push('no "f" label'); // (f(x) = may give way on a phone: the cause line opens with it)
   // the rate sheet is the largest thing
   const fA = G.F.W * G.F.H, gA = G.Gp.W * G.Gp.H, bA = G.bw * G.H2;
   if (fA < gA * 0.98 || fA < bA) out.push('the rate sheet is not the largest thing');

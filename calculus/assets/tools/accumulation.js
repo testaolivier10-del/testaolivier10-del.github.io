@@ -96,9 +96,11 @@
   function el(tag, cls){ var e = document.createElement(tag); if(cls) e.className = cls; return e; }
   function cl(v, a, b){ return Math.max(a, Math.min(b, v)); }
   function r1(v){ return Math.round(v * 10) / 10; }
-  function clean(v, d){ var s = String(+(+v).toFixed(d == null ? 2 : d)); if(s === '-0') s = '0'; return s.replace('-', '−'); }
+  /* rounded half away from zero, with a hair of tolerance so an exact −0.125 computed as −0.12499999 shows −0.13 */
+  function rnd(v, d){ var p = Math.pow(10, d == null ? 2 : d), a = Math.round(Math.abs(+v) * p + 1e-6) / p; return +v < 0 ? -a : a; }
+  function clean(v, d){ var s = String(rnd(v, d)); if(s === '-0' || +s === 0) s = '0'; return s.replace('-', '−'); }
   /* "= 0.5" when the shown decimals are exact, "≈ 0.33" when they are not */
-  function eqv(v, d){ return (Math.abs(v - +(+v).toFixed(d == null ? 2 : d)) > 1e-7 ? '≈ ' : '= ') + clean(v, d); }
+  function eqv(v, d){ return (Math.abs(v - rnd(v, d)) > 1e-7 ? '≈ ' : '= ') + clean(v, d); }
   function ease(t){ return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
   var MEAS = null, MW = {};
   /* the drawn width of a label: measured once in a hidden svg text with the label's own font */
@@ -140,7 +142,7 @@
     var pickWrap = el('label', 'ac2-pick'), pick = el('select', 'ac2-sel');
     pickWrap.innerHTML = '<span class="ac2-pick-k">Curve</span>';
     pick.setAttribute('aria-label', 'Graph of f');
-    items.forEach(function(it, i){ var op = document.createElement('option'); op.value = String(i); op.textContent = (it.type === 'tank' ? 'Unit 8: ' : '') + it.it.name; pick.appendChild(op); });
+    items.forEach(function(it, i){ var op = document.createElement('option'); op.value = String(i); op.textContent = it.type === 'tank' ? 'Unit 8: water tank' : it.it.name; if(it.type === 'tank') op.title = it.it.name; pick.appendChild(op); });
     var opOwn = document.createElement('option'); opOwn.value = 'own'; opOwn.textContent = 'Type your own…'; pick.appendChild(opOwn);
     pick.value = '0';
     pickWrap.appendChild(pick);
@@ -425,7 +427,7 @@
     function place(text, cls, cands, area, px){
       px = px || 13; var w = textW(text, px, cls), h = px + 2, i, b;
       function boxOf(c){ var x0 = c[2] === 'end' ? c[0] - w : c[2] === 'middle' ? c[0] - w / 2 : c[0]; return [x0 - 2, c[1] - h + 2, x0 + w + 2, c[1] + 4]; }
-      for(i = 0; i < cands.length; i++){ b = boxOf(cands[i]); if(inRect(b, area) && free(b)){ boxes.push(b); return '<text class="ac2-lab ' + cls + '" x="' + r1(cands[i][0]) + '" y="' + r1(cands[i][1]) + '" text-anchor="' + (cands[i][2] || 'start') + '">' + esc(text) + '</text>'; } }
+      for(i = 0; i < cands.length; i++){ b = boxOf(cands[i]); if(inRect(b, area) && free(b)){ boxes.push(b); return '<text class="ac2-lab ' + cls + '"' + (px !== 13 ? ' style="font-size:' + px + 'px"' : '') + ' x="' + r1(cands[i][0]) + '" y="' + r1(cands[i][1]) + '" text-anchor="' + (cands[i][2] || 'start') + '">' + esc(text) + '</text>'; } }
       return '';
     }
     function blockDom(e, pad){
@@ -576,13 +578,16 @@
       if(isFinite(fx) && (!net || st.fill >= 1)){
         var ft = isTank() ? 'R − D = ' + clean(fx, 1) : 'f(' + clean(drawn.x) + ') = ' + clean(fx);
         var up = isTank() || fx >= 0, cy = up ? dy - 10 : dy + 20;
-        out.push(place(ft, fx >= 0 ? 'is-in' : 'is-out', [[dx + 9, cy, 'start'], [dx - 9, cy, 'end'], [dx + 9, up ? dy + 20 : dy - 10, 'start'], [dx - 9, up ? dy + 20 : dy - 10, 'end'], [dx, up ? dy - 24 : dy + 34, 'middle']], fA, 12.5));
+        // near the dot first, then farther up and down and a little to either side (never so far it reads as another point's)
+        var vc = [[dx + 9, cy, 'start'], [dx - 9, cy, 'end']];
+        [0, 36].forEach(function(ox){ [-10, 20, -24, 34, -38, 48, -52, 62].forEach(function(o){ var yy = dy + (up ? o : -o + 10); vc.push([dx + 9 + ox, yy, 'start'], [dx - 9 - ox, yy, 'end']); if(!ox) vc.push([dx, yy, 'middle']); }); });
+        out.push(place(ft, fx >= 0 ? 'is-in' : 'is-out', vc, fA, 12.5));
       }
       // the slope at the pen
-      if(!net && isFinite(fx) && drawn.tanEnd){ var te = drawn.tanEnd; out.push(place('slope ' + clean(fx, isTank() ? 1 : 2), 'is-g', [[te[0] + 4, te[1] - 6, 'start'], [te[0] + 4, te[1] + 16, 'start'], [px - 34, py + 22, 'end'], [px + 34, py + 22, 'start'], [px - 34, py - 12, 'end']], gA, 12)); }
+      if(!net && isFinite(fx) && drawn.tanEnd){ var te = drawn.tanEnd; out.push(place('slope ' + clean(fx, isTank() ? 1 : 2), 'is-g', [[te[0] + 4, te[1] - 6, 'start'], [te[0] + 4, te[1] + 16, 'start'], [px - 34, py + 22, 'end'], [px + 34, py + 22, 'start'], [px - 34, py - 12, 'end'], [px + 12, py + 34, 'start'], [px - 12, py + 34, 'end'], [px + 44, py - 2, 'start'], [px - 44, py - 2, 'end'], [px + 12, py - 50, 'start'], [px - 12, py - 50, 'end']], gA, 12)); }
       // the rise between from and to, beside the bracket
       if(net && st.br >= 1){ var ry = (Gp.sy(drawn.gu) + py) / 2 + 4, rt = (drawn.area >= 0 ? '+' : '−') + clean(Math.abs(drawn.area), isTank() ? 1 : 2) + (isTank() ? ' L' : ''); out.push(place(rt, drawn.area >= 0 ? 'is-in' : 'is-out', [[Gp.sx(st.qd) + 8, ry, 'start'], [Gp.sx(st.qd) - 8, ry, 'end'], [Gp.sx(st.qd) + 8, py - 8, 'start'], [Gp.sx(st.qd) - 8, py - 8, 'end']], gA, 13)); }
-      // the curve's names
+      // the curve's names (after the value at x, each with many spots so it always lands)
       if(isTank()){
         out.push(nameOn(m.R, 'R in', 'is-in', fA)); out.push(nameOn(m.Dout, 'D out', 'is-out', fA));
       } else out.push(nameOn(m.f, 'f', 'is-f', fA));
@@ -594,13 +599,14 @@
       out.push(place(val, 'is-g ac2-bval', [[cx, lv + 18, 'middle'], [cx, lv - 8, 'middle'], [cx, lv + 34, 'middle']], bA, G.narrow ? 12 : 13));
       var my = cl(Gp.sy(net ? drawn.gu : (isTank() ? m.it.A0 : 0)), Gp.T, Gp.B), sA = [G.bx + 4, Gp.T - 30, G.W - 2, Gp.B + 4];
       boxes.push([G.bx + 3, my - 1, G.bx + G.bw - 3, my + 1]);
-      out.push(place(net ? 'from' : 'start', 'is-a ac2-bmk', [[G.bx + G.bw + 8, my + 4, 'start'], [cx, my + 16, 'middle'], [cx, my - 6, 'middle']], sA, 12));
+      out.push(place(net ? 'from' : 'start', 'is-a ac2-bmk', [[G.bx + G.bw + 8, my + 4, 'start'], [cx, my + 16, 'middle'], [cx, my - 6, 'middle'], [cx, my + 30, 'middle'], [cx, my - 20, 'middle'], [G.bx + G.bw + 4, my - 8, 'start'], [G.bx + G.bw + 4, my + 18, 'start']], sA, 12));
       gT.innerHTML = out.join('');
       G.labelsN = out.filter(Boolean).length;
     }
     function nameOn(f, text, cls, area){
       var Fr = G.F, c = [], w = textW(text, 13, cls);
-      [0.06, 0.94, 0.2, 0.8, 0.5, 0.35, 0.65].forEach(function(s){ var x = D0() + (D1() - D0()) * s, y = f(x); if(!isFinite(y)) return; var X2 = Fr.sx(x), Y = Fr.sy(y); c.push([X2, Y - 9, 'middle'], [X2, Y + 21, 'middle'], [X2 + w / 2 + 8, Y + 4, 'middle']); });
+      var fr = [0.06, 0.94, 0.2, 0.8, 0.5, 0.35, 0.65]; for(var q = 0.03; q < 0.98; q += 0.04) fr.push(q);
+      [[-9, 0], [21, 0], [4, 1], [4, -1], [-20, 0], [32, 0], [-31, 0], [44, 0]].forEach(function(o){ fr.forEach(function(s){ var x = D0() + (D1() - D0()) * s, y = f(x); if(!isFinite(y)) return; var X2 = Fr.sx(x), Y = Fr.sy(y); c.push([X2 + o[1] * (w / 2 + 8), Y + o[0], 'middle']); }); });
       return place(text, cls, c, area, 13);
     }
     function gName(area){
@@ -685,7 +691,7 @@
     var tw = [], raf = 0;
     function tween(k, to, dur, done){
       tw = tw.filter(function(t){ return t.k !== k; });
-      if(K.reduced() || !dur || st[k] === to){ st[k] = to; if(done) done(); draw(); return; }
+      if(K.reduced() || !dur || st[k] === to){ st[k] = to; if(k === 'rm' && G){ remapG(); drawG(); } if(done) done(); draw(); return; }
       tw.push({ k: k, from: st[k], to: to, t0: performance.now(), dur: dur, done: done });
       kick();
     }
@@ -823,7 +829,7 @@
       return true;
     }
     function sweepEnd(){
-      st.took = st.tab === 'net' ? (isTank() ? 'A(b) − A(a) = ∫ (R − D) dt from a to b: the change is the area between.' : 'g(b) − g(a) = ∫ f(t) dt from a to b: the change is the area between.')
+      st.took = st.tab === 'net' ? (isTank() ? 'A(to) − A(from) = ∫ (R − D) dt from "from" to "to": the change is the area between.' : 'g(to) − g(from) = ∫ f(t) dt from "from" to "to": the change is the area between.')
         : (isTank() ? 'A′(t) = R(t) − D(t): the amount grows at the rate in minus the rate out.' : 'g′(x) = f(x): the area grows at the rate f.');
       draw(); say(st.took); refLater();
     }
@@ -844,7 +850,9 @@
     }
     function setCurve(idx, own){
       sweep.stop(); stopTweens(); st.took = null;
-      var net = st.tab === 'net';
+      var net = st.tab === 'net', hadCue = cue.active();
+      // the first visit cue leaves while the curve changes and comes back beside the knob where it lands (never off the stage)
+      if(hadCue){ cue.hide(false); if(G) draw(); }
       // 1: the water drains back to the start (the barrel falls with it)
       var k = net ? 'qd' : 'xd', to = net ? st.pd : (isTank() ? 0 : st.ad);
       // a change stopped half way (leaving for Test yourself) still ends on the new curve: settle() calls this
@@ -858,7 +866,7 @@
         layout(true);
         fadeStatic();
         // 3: and fills
-        if(net) fillIn(); else tween('xd', st.x, 900);
+        if(net) fillIn(); else tween('xd', st.x, 900, function(){ if(hadCue && st.mode === 'explore' && !tour.active()) cueShow(); });
         refLater(); say('Now ' + curveName() + '. ' + cause.text());
       });
     }
@@ -871,10 +879,13 @@
       setCurve(+pick.value);
     });
     function goOwn(inp, outEl){
-      var s = inp.value.trim().replace(/\bt\b/g, 'x'), r = s ? M.read(s, { vars: ['x'] }) : null;
+      var s = inp.value.trim().replace(/(^|[^A-Za-z])t(?![A-Za-z])/g, '$1x').replace(/(^|[^A-Za-z])t(?![A-Za-z])/g, '$1x'), r = s ? M.read(s, { vars: ['x'] }) : null;
       if(!r || !r.ok){ outEl.innerHTML = st.ownMsg = '<span class="calc-expr-err">' + esc(r ? r.error : 'Type a function of t first, for example sin(t) + t/2.') + '</span>'; return; }
       // the area must be finite: defined (and not blowing up) all along −4 ≤ t ≤ 4, so 1/t or ln(t) gets a message, not a curve
-      var f = M.fn(s), bad = 0; for(var i = 0; i <= 400; i++){ var v = f(-4 + 8 * i / 400); if(!isFinite(v) || Math.abs(v) > 1e4) bad++; }
+      var f = M.fn(s), bad = 0, N = 20000, pv = f(-4);
+      // fine samples (0.0004 apart): undefined, huge, or a jump through zero between neighbours with both sides far from 0
+      // (a pole such as tan(t) at π/2 or 1/(t − 1.01): a continuous f cannot change sign that steeply)
+      for(var i = 0; i <= N && !bad; i++){ var v = f(-4 + 8 * i / N); if(!isFinite(v) || Math.abs(v) > 1e4) bad++; else if(i && v * pv < 0 && Math.abs(v) > 10 && Math.abs(pv) > 10) bad++; pv = v; }
       if(bad){ outEl.innerHTML = st.ownMsg = '<span class="calc-expr-err">That function is not defined all along −4 ≤ t ≤ 4, so its area there is not a number. Try another.</span>'; return; }
       var o = pick.querySelector('option[value="custom"]');
       if(!o){ o = document.createElement('option'); o.value = 'custom'; pick.insertBefore(o, opOwn); }
@@ -902,7 +913,7 @@
     var cueO = { key: KEY, text: 'Drag x along the axis', side: 'right',
       at: function(){ if(!G) return [0, 0]; var p = axisPt(st.xd); return cueO.side === 'right' ? [p[0] + 26, p[1]] : cueO.side === 'left' ? [p[0] - 26, p[1]] : p; } };
     var cue = K.cue(layer, cueO);
-    function cueShow(){ if(!G || st.tab !== 'build') return; var p = axisPt(st.xd); cueO.side = G.F.R - p[0] > 200 ? 'right' : p[0] - G.F.L > 200 ? 'left' : p[1] - G.F.T > 90 ? 'above' : 'below'; if(cue.show()){ draw(); draw(); } }
+    function cueShow(){ if(!G || st.tab !== 'build' || touched) return; var p = axisPt(st.xd); cueO.side = G.F.R - p[0] > 200 ? 'right' : p[0] - G.F.L > 200 ? 'left' : p[1] - G.F.T > 90 ? 'above' : 'below'; if(cue.show()){ draw(); draw(); } }
     function hideCue(used){ if(cue.active()){ cue.hide(used); if(G) draw(); } }
     var tour = K.tour({ key: KEY, label: 'Show me how', steps: [
       { id: 'drag', text: 'Drag x along the axis. The water fills the area under f, and the barrel and the pen below rise or fall by that much.', target: function(){ return Hx.knob; } },
