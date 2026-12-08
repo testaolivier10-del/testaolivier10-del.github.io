@@ -256,3 +256,15 @@ elsewhere); "?" says a two sided p-value is "twice the area of the tail beyond o
 tab 2's ruler numbers sit below the knob (yb + 36 / 40) so the number under the true p always shows and none is hidden;
 tab 2 has its own one time cue "Drag the true p" (`cue2`, key `apstat-p-value-explorer-true`, shown on its tab only);
 the battery "?" says "the t distribution with df = 24 for t = (x̄ − μ₀)/(s/√n), drawn on the x̄ scale".
+
+## Recheck 2 fixes (2026-12-07)
+
+Three more places named power while H₀ was true, all fixed: (1) the n and α takeaways at p₀ use H₀ true wording ("H₀
+true: any n rejects α of the time, and each rejection is a Type I error"; "H₀ true: a larger / smaller α means more /
+fewer Type I errors"), the `far` takeaway is guarded too; (2) the picture's svg title at p₀ says the lower heap's
+rejections are "all Type I errors, since the null hypothesis is true"; (3) `paintE` and the cause line use `h0True(d)`:
+the drawn true p at p₀, or on H₀'s side of a test drawn mostly one sided (Hₐ weight under 0.5 there), shows the Type I
+view (red share "Type I", "correct", cause "true p … → rejects … → Type I error", title without power). Start over
+from a true p on H₀'s side of the study's Hₐ starts the true p's slide from p₀ and paints that first frame at once.
+The sweep's AGREE now checks the title and the H₀ side wording on every state and animation frame, the takeaways at p₀,
+and a frames run "Start over from ≠ with the true p below p₀".

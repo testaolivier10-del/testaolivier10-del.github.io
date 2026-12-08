@@ -168,7 +168,12 @@ const AGREE = () => {
     const tp = +((P.lB.textContent.match(/([\d.]+)$/) || [])[1]);
     if (!(Math.abs(tp - pa) < 0.0006)) out.push(`true p label ${P.lB.textContent} vs the knob at ${pa.toFixed(4)}`);
     const powL = (pa2) => { const s2 = Math.sqrt(pa2 * (1 - pa2) / n); return (hi != null ? wR * (1 - D.normCdf((hi - pa2) / s2)) : 0) + (lo != null ? wL * D.normCdf((lo - pa2) / s2) : 0); };
-    const eq0 = Math.abs(tp - p0) < 0.0005, pw = powL(tp);
+    // H₀ is true as drawn at p₀, or with the true p on H₀'s side of a test drawn mostly one sided (recheck 2): then no
+    // label, cause pill or picture title may name power or β
+    const eq0 = Math.abs(tp - p0) < 0.0005 || (wL < 0.5 && tp < p0) || (wR < 0.5 && tp > p0), pw = powL(tp);
+    const ttl = (document.querySelector('.pv2-svg title') || {}).textContent || '';
+    if (eq0 && /power/.test(ttl)) out.push('H₀ true but the picture title says power: ' + ttl);
+    if (!eq0 && !/power/.test(ttl)) out.push('the picture title does not name the power: ' + ttl);
     if (!tol(P.tP.textContent, (q) => (eq0 ? 'Type I ' : 'power ') + fx(q, 3), pw)) out.push(`power label ${P.tP.textContent} vs drawn ${fx(pw, 3)}`);
     if (!tol(P.tB.textContent, (q) => (eq0 ? 'correct ' : 'β ') + fx(1 - q, 3), pw)) out.push(`β label ${P.tB.textContent} vs drawn ${fx(1 - pw, 3)}`);
     const both = wR > 0.5 && wL > 0.5;
@@ -179,12 +184,15 @@ const AGREE = () => {
     if (!take && cz) {
       const eq = Math.abs(tp - p0) < 0.0005;
       if (eq) { if (!/p₀/.test(pills[0] || '')) out.push('cause at p₀: ' + pills.join('|')); }
-      else {
+      else if (eq0) {
+        if (pills[0] !== 'true p ' + fx(tp, 3) || !tol(pills[1], (q) => 'rejects ' + fx(q, 3), pw) || pills[2] !== 'Type I error') out.push(`H₀ true (true p on H₀'s side) but the cause reads ${pills.join('|')}`);
+      } else {
         if (pills[0] !== 'true p ' + fx(tp, 3)) out.push(`cause "${pills[0]}" vs ${fx(tp, 3)}`);
         if (!tol(pills[1], (q) => 'power ' + fx(q, 3), pw)) out.push(`cause "${pills[1]}" vs ${fx(pw, 3)}`);
         if (!tol(pills[2], (q) => 'β ' + fx(1 - q, 3), pw)) out.push(`cause "${pills[2]}" vs ${fx(1 - pw, 3)}`);
       }
     } else if (take && X.busy()) out.push('a takeaway while the picture still moves');
+    if (take && Math.abs(S.pa - p0) < 0.0005 && /power|β|Type II/.test(cz.textContent)) out.push('takeaway at p₀ names power: ' + cz.textContent);
   }
   return out;
 };
@@ -323,6 +331,14 @@ if (ONE) {
     await T('22-pa-min', () => { const X = window.ApStatPValueExplorer; X.pa(X.paRange()[0]); });
     await T('23-pa-p0', () => { const X = window.ApStatPValueExplorer; X.pa(X.S.sc.p0); });
     ok(await hiddenTicks() === 0, `${tag} a ruler number is hidden at p₀`);
+    // recheck 2: at p₀ the n and α takeaways use H₀ true wording (never power), and the picture title has no power
+    const noPow = async (n) => { const r = await X(() => { const c = document.querySelector('.pv2 .tk2-cause').textContent, t = document.querySelector('.pv2-svg title').textContent; return /power|β|Type II/.test(c + t) ? c + ' / ' + t : true; }); ok(r === true, `${tag} ${n} at p₀ names power: ${r}`); };
+    await noPow('p₀');
+    await T('23a-p0-n-up', () => { const X = window.ApStatPValueExplorer; X.S.took = {}; X.setN(800); });
+    await noPow('n up'); ok(await X(() => /H₀ true/.test(document.querySelector('.pv2 .tk2-cause').textContent)), `${tag} n up at p₀: no H₀ true takeaway`);
+    await T('23b-p0-alpha', () => { const X = window.ApStatPValueExplorer; X.setN(400); X.finish(); X.setAlpha(0.1); });
+    await noPow('α up'); ok(await X(() => /H₀ true/.test(document.querySelector('.pv2 .tk2-cause').textContent)), `${tag} α up at p₀: no H₀ true takeaway`);
+    await X(() => { const X = window.ApStatPValueExplorer; X.setAlpha(0.05); X.finish(); });
     ok(await X(() => /Type I error/.test(window.ApStatPValueExplorer.kE.knob.getAttribute('aria-valuetext')) && !/power/.test(window.ApStatPValueExplorer.kE.knob.getAttribute('aria-valuetext'))), `${tag} the knob's valuetext at p₀ is not the Type I wording`);
     await T('24-pa-back', () => { const X = window.ApStatPValueExplorer; X.pa(0.55); });
     ok(await X(() => Math.abs(window.ApStatPValueExplorer.S.pa - 0.55) < 1e-9 || 'pa ' + window.ApStatPValueExplorer.S.pa) === true, `${tag} the true p did not reach 0.55`);
@@ -432,6 +448,9 @@ if (FRAMES) {
       const clean = await X(() => !window.ApStatPValueExplorer.busy()); ok(clean, `${tag} leaving mid change left it unfinished`);
       await X(() => window.ApStatPValueExplorer.go('explore')); await page.waitForTimeout(400);
     });
+    await X(() => { const X = window.ApStatPValueExplorer; X.setHa('two'); X.finish(); X.pa(X.paRange()[0]); X.finish(); });
+    await run('Start over from ≠ with the true p below p₀', async () => { await page.click('.pv2-reset'); await page.waitForTimeout(120); await midShot('reset-two'); },
+      () => { const X = window.ApStatPValueExplorer; return (X.S.ha === X.S.sc.ha && X.S.pa > X.S.sc.p0) || 'ha ' + X.S.ha + ' pa ' + X.S.pa; });
     await run('back to tab 1', async () => { await X(() => window.ApStatPValueExplorer.setTab('p')); await page.click('.pv2-ha [data-ha="two"]'); });
     if (w < 600) {
       await run('a real touch drag', async () => {

@@ -593,11 +593,15 @@
       var pow = Dr.wR * pR + Dr.wL * pL, tail = 1 - N.normCdf(zc);
       return { n: n, s0: s0, sA: sA, pa: pa, hi: hiC, lo: loC, xh: hiC != null ? g.X(hiC) : null, xl: loC != null ? g.X(loC) : null, power: pow, beta: 1 - pow, alpha: (Dr.wR + Dr.wL) * tail, tail: tail };
     }
+    // H₀ is true for the DRAWN picture when the true p is p₀, or when it sits on H₀'s side of a one sided test as drawn
+    // (an Hₐ blend mostly on one side, e.g. Start over from ≠ with the true p below p₀): then every rejection is a Type I
+    // error and there is no power or Type II error to name
+    function h0True(d){ var p0 = S.sc.p0; return Math.abs(d.pa - p0) < 0.0005 || (Dr.wL < 0.5 && d.pa < p0) || (Dr.wR < 0.5 && d.pa > p0); }
     function paintE(){
       var d = drawnE(), g = G, c = S.sc, X = g.X, sA = g.sA, sB = g.sB, N = Ds();
       var f0 = function(v){ return N.normPdf(v, c.p0, d.s0); }, fA = function(v){ return N.normPdf(v, d.pa, d.sA); };
       var YA = function(v){ return sA.base - f0(v) / f0(c.p0) * (sA.base - sA.peak); }, YB = function(v){ return sB.base - fA(v) / fA(d.pa) * (sB.base - sB.peak); };
-      var lo = g.lo, hi = g.hi, eq0 = Math.abs(d.pa - c.p0) < 0.0005;
+      var lo = g.lo, hi = g.hi, eq0 = h0True(d);
       at(P.hA, { d: heapD(YA, lo, hi, X, sA.base) });
       at(P.aR, { d: d.hi != null && d.hi < hi ? heapQ(YA, d.hi, hi, X, sA.base) : 'M0 0' });
       at(P.aL, { d: d.lo != null && d.lo > lo ? heapQ(YA, lo, d.lo, X, sA.base) : 'M0 0' });
@@ -658,7 +662,7 @@
         tk.l.style.display = ''; tk.t.style.display = ''; i++;
       }
       for(; i < P.tickPool.length; i++){ P.tickPool[i].l.style.display = 'none'; P.tickPool[i].t.style.display = 'none'; }
-      sTitle.textContent = 'Two heaps of samples of ' + Math.round(d.n) + ': above, if p = ' + c.p0 + '; below, if the true p is ' + F(d.pa, 3) + '. The band past the cutoff is where we reject the null hypothesis: it holds ' + A2(d.alpha) + ' of the upper heap (Type I error) and ' + F(d.power, 3) + ' of the lower heap (the power).';
+      sTitle.textContent = 'Two heaps of samples of ' + Math.round(d.n) + ': above, if p = ' + c.p0 + '; below, if the true p is ' + F(d.pa, 3) + '. The band past the cutoff is where we reject the null hypothesis: it holds ' + A2(d.alpha) + ' of the upper heap (Type I error) and ' + F(d.power, 3) + (eq0 ? ' of the lower heap, all Type I errors, since the null hypothesis is true.' : ' of the lower heap (the power).');
       return d;
     }
 
@@ -675,9 +679,10 @@
           { t: (rej ? '< ' : '> ') + aT + ': ' + (rej ? 'reject H₀' : 'fail to reject H₀'), role: rej ? 'rej' : 'keep', say: (rej ? 'less than α ' : 'greater than α ') + aT + ': ' + (rej ? 'reject the null hypothesis' : 'fail to reject the null hypothesis') }];
         parts[0].t = parts[0].t.trim();
       } else {
-        var eq = Math.abs(d.pa - c.p0) < 0.0005;
+        var eq = Math.abs(d.pa - c.p0) < 0.0005, h0 = h0True(d);
         pre = 'n ' + Math.round(d.n) + ':';
-        parts = eq ? [{ t: 'true p = p₀', role: 'tru', say: 'the true p is ' + c.p0 + ', so the null hypothesis is true' }, { t: 'rejects ' + A2(d.alpha) + ' = α', role: 'rej', say: 'the test rejects with probability α, ' + A2(d.alpha) }, { t: 'Type I error', role: 'rej', say: 'each rejection is a Type I error' }]
+        parts = !eq && h0 ? [{ t: 'true p ' + F(d.pa, 3), role: 'tru', say: 'true p ' + F(d.pa, 3) + ', on the null hypothesis side, so the null hypothesis is true' }, { t: 'rejects ' + F(d.power, 3), role: 'rej', say: 'the test rejects with probability ' + F(d.power, 3) }, { t: 'Type I error', role: 'rej', say: 'each rejection is a Type I error' }]
+          : eq ? [{ t: 'true p = p₀', role: 'tru', say: 'the true p is ' + c.p0 + ', so the null hypothesis is true' }, { t: 'rejects ' + A2(d.alpha) + ' = α', role: 'rej', say: 'the test rejects with probability α, ' + A2(d.alpha) }, { t: 'Type I error', role: 'rej', say: 'each rejection is a Type I error' }]
           : [{ t: 'true p ' + F(d.pa, 3), role: 'tru', say: 'true p ' + F(d.pa, 3) }, { t: 'power ' + F(d.power, 3), role: 'pow', say: 'power ' + F(d.power, 3) }, { t: 'β ' + F(d.beta, 3), role: 'beta', say: 'Type II error probability ' + F(d.beta, 3) }];
       }
       if(S.pre && !busy()) { pre = S.pre; }
@@ -761,7 +766,7 @@
     function endE(){
       var from = fromPow; fromPow = null; if(!from) return;
       var e = PV.errors({ p0: S.sc.p0, n: S.n, ha: S.ha }, S.alpha, S.pa), far = Math.abs(S.pa - S.sc.p0) > Math.abs(from.pa - S.sc.p0);
-      if(far && e.power > from.pow + 0.1 && !S.took['far' + S.sc.id]){ S.took['far' + S.sc.id] = 1; S.take = (E.takeaways || {}).far || 'Farther from p₀: the heaps overlap less, so the power grows.'; }
+      if(far && Math.abs(S.pa - S.sc.p0) >= 0.0005 && e.power > from.pow + 0.1 && !S.took['far' + S.sc.id]){ S.took['far' + S.sc.id] = 1; S.take = (E.takeaways || {}).far || 'Farther from p₀: the heaps overlap less, so the power grows.'; }
       if(S.take && !busy()) { paint(); settled(); }
     }
 
@@ -794,7 +799,10 @@
       var up = a > S.alpha; S.alpha = a; S.pre = ''; pressAll();
       var NM = nullOf(S.n);
       tween('al', a, 450);
-      if(S.tab === 'e'){ var k = up ? 'aUp' : 'aDn'; if(!S.took[k + S.sc.id]){ S.took[k + S.sc.id] = 1; S.take = up ? (E.takeaways || {}).alphaUp || 'Larger α: more power, but more Type I errors.' : (E.takeaways || {}).alphaDown || 'Smaller α: fewer Type I errors, but less power (more Type II errors).'; } }
+      if(S.tab === 'e'){
+        // at p₀ H₀ is true: α only changes how often we make a Type I error (no power to gain or lose)
+        var z0 = Math.abs(S.pa - S.sc.p0) < 0.0005, k = (up ? 'aUp' : 'aDn') + (z0 ? '0' : '');
+        if(!S.took[k + S.sc.id]){ S.took[k + S.sc.id] = 1; S.take = z0 ? (up ? 'H₀ true: a larger α means more Type I errors.' : 'H₀ true: a smaller α means fewer Type I errors.') : up ? (E.takeaways || {}).alphaUp || 'Larger α: more power, but more Type I errors.' : (E.takeaways || {}).alphaDown || 'Smaller α: fewer Type I errors, but less power (more Type II errors).'; } }
       if(calm()) fade();
       scrollIn(); go();
     }
@@ -811,7 +819,8 @@
       Dr.obs = obsOf(S.v); setTails();
       if(S.tab === 'e' && anim){
         tween('ln', Math.log(n), 620);
-        var k = up ? 'nUp' : 'nDn'; if(!S.took[k + S.sc.id]){ S.took[k + S.sc.id] = 1; S.take = up ? (E.takeaways || {}).nUp || 'Larger n: narrower heaps that overlap less, so more power.' : (E.takeaways || {}).nDown || 'Smaller n: wider heaps that overlap more, so less power.'; }
+        var z0 = Math.abs(S.pa - S.sc.p0) < 0.0005, k = (up ? 'nUp' : 'nDn') + (z0 ? '0' : '');
+        if(!S.took[k + S.sc.id]){ S.took[k + S.sc.id] = 1; S.take = z0 ? 'H₀ true: any n rejects α of the time, and each rejection is a Type I error.' : up ? (E.takeaways || {}).nUp || 'Larger n: narrower heaps that overlap less, so more power.' : (E.takeaways || {}).nDown || 'Smaller n: wider heaps that overlap more, so less power.'; }
         if(calm()) fade();
         scrollIn(); go();
       } else { Dr.ln = Math.log(n); fade(); relayout(true); refHtml(); }
@@ -821,13 +830,16 @@
       var c = S.sc; S.take = null; S.pre = '';
       if(S.n !== c.n){ S.n = c.n; knobLimits(); nLab.textContent = 'n = ' + S.n; Dr.ln = Math.log(S.n); relayout(true); }
       if(S.alpha !== 0.05){ S.alpha = 0.05; }
+      // a true p on the study's Hₐ's H₀ side starts its trip from p₀ (no frame shows a blend of one sided power there)
+      if(paSide(c.ha)) Dr.pa = c.p0;
       S.ha = c.ha; S.v = isMean() ? c.xbar : c.x; S.ph = isMean() ? null : c.x / c.n; S.pa = defPa(); pressAll(); haButtons();
       S.kk = kFor(S.ha); knobLimits(); kP.value(S.v); kE.value(S.pa);
       tween('obs', obsOf(S.v), 600); tween('wR', S.ha !== 'less' ? 1 : 0, 520); tween('wL', S.ha !== 'greater' ? 1 : 0, 520); tween('k2', S.ha === 'two' ? 1 : 0, 520);
       tween('kL', S.kk[0], 520); tween('kR', S.kk[1], 520);
       tween('al', S.alpha, 450); tween('pa', S.pa, 600); tween('ln', Math.log(S.n), 10);
       if(calm()) fade();
-      go();
+      // paint this first frame now, so the knob (placed above from Dr.pa) and the picture never disagree for a frame
+      paint(); go();
     }
     function defPa(){ var c = S.sc; if(isMean()) return S.pa; return M.round(c.p0 + (c.ha === 'less' ? -1 : 1) * 2 * Math.sqrt(c.p0 * (1 - c.p0) / c.n), 3); }
     pick.addEventListener('change', function(){ hideCue(true); setSc(pick.value, true); });
