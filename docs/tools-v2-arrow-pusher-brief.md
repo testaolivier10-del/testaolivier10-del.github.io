@@ -249,3 +249,82 @@ from every letter and badge, then as close to its atom as that allows, then on t
 letters. The sweep checks every card badge: at least 2 px from every letter, nearer its own letters than any other,
 and never about equally between two letters. It fails on the old code; 360 and 390 pass (72 states, 814 checks, 0
 failures); the Resonance sweep at 390 passes (44 states, 397 checks).
+
+## Range: practice that does not run out (owner 2026-11-30; plan written 2026-12-07 before building)
+
+Branch `claude/tools-v2-ochem-arrow-range` (from `claude/tools-v2-all`). The owner: Explore has only 5 mechanisms;
+arrow pushing is a skill students need many varied problems for, so this tool should feel like near unlimited
+practice. The one idea does not change (curved arrows move electron pairs, and that makes and breaks bonds); only the
+range does.
+
+### What range, and why
+Arrow pushing is learned by drawing the same few moves (a lone pair to an atom, a bond's pair onto an atom, a π bond as
+the nucleophile, a σ bond shifting with its atom) on many different molecules, until the student sees the move, not the
+molecule. So the range is (1) every mechanism type an Organic Chemistry 1 and 2 course asks students to draw with
+two electron curved arrows, and (2) each type on several molecules and reagents, so the same mechanism is met on
+molecules the student has not seen. A menu of five teaches five pictures; this teaches the moves.
+
+Mechanism types (26; grouped as a textbook orders them):
+- **Acids and bases:** proton transfer.
+- **Substitution and elimination:** SN2; SN1 (ionize, solvent adds, solvent takes the proton); E2 (Zaitsev with a small
+  base, Hofmann with tert-butoxide); E1; alcohol dehydration (acid); alcohol + HX (3° by SN1, 1° by SN2); epoxide
+  opening under base (less substituted carbon) and under acid (more substituted carbon).
+- **Alkenes and alkynes:** HX addition (Markovnikov); acid catalyzed hydration; carbocation rearrangement (1,2 hydride
+  shift and 1,2 methyl shift); halogenation through the halonium ion; halohydrin (water at the more substituted
+  carbon); HX addition to an alkyne (vinyl cation); acetylide alkylation; keto enol tautomerization (acid and base).
+- **Carbonyls:** nucleophilic addition (hydride, a carbanion standing for a Grignard reagent, cyanide, acetylide, then
+  the proton); hemiacetal formation (acid); acyl substitution (acid chloride with an alkoxide, a thiolate or ammonia);
+  ester hydrolysis by base (saponification, with the final proton transfer).
+- **Enolates:** enolate formation (LDA takes the less substituted α H); aldol addition; aldol condensation (E1cB
+  dehydration); Claisen condensation (with the final deprotonation that drives it); Michael (conjugate) addition.
+- **Aromatic and pericyclic:** electrophilic aromatic substitution (nitration; tert-butyl cation from tert-butanol in
+  sulfuric acid; toluene and anisole attacked para, with "ortho too" said); Diels–Alder.
+
+Out of range, said in "?": radical mechanisms (fishhook arrows move one electron; the board moves pairs), and
+mechanisms whose reagents the valence engine cannot hold (metals such as Hg, Al, Fe, Mg drawn as atoms; ozonolysis;
+hydroboration's four centre step). Simplifications a textbook also makes are named where they appear: "H⁻" stands for
+NaBH₄ or LiAlH₄, "CH₃⁻" for CH₃MgBr; anti attack and SN2 inversion are not drawn (positions are a sketch).
+
+### How the problems are made
+- A new file, `ochem/assets/tools/arrow-pusher-mechs.js` (`window.OchemArrowLibrary`), holds one template per type. A
+  template draws the reacting core at fixed places and fills slots with a substrate and a reagent from the template's
+  own tables (alkyl groups, leaving groups, nucleophiles, bases, acids, carbonyls, rings), and gives the textbook
+  arrows for each step, the names of each state, the roles to label, and its hints. Every combination that is real
+  chemistry is a problem (combinations that are not are left out by rule: no SN2 at a 3° carbon, no identity
+  reaction, no SN1 at a 1° carbon). Each problem is registered as a molecule (`OchemMolecules.register`), so the board,
+  the links and the steps row treat it like any other.
+- Nothing in a problem is an answer key the engine does not check: the arrows are applied by chem-core, every state
+  is what the arrows make, and a unit test runs every problem: each step applies with no error, changes the
+  structure, keeps every atom within its octet (a carbocation is under, never over), the first arrow of a concerted
+  step is held, the named formulas match the species drawn (a condensed formula parser counts atoms and charge), and
+  no two atoms overlap. A chemistry fact the engine cannot check (which carbon is attacked, which H is taken) is a
+  choice in the template, each with its source below.
+- The five curated mechanisms and the challenge molecules stay, with their ids, as the first examples of their
+  types (`?start=sn2-bromoethane` and the rest land where they did).
+
+### The navigation map (every screen, every button, where it leads, how you get back)
+- **Explore** (opens on SN2, its first example):
+  - "Mechanism" picker (on the picture, top left): the 26 types under their group names. Choosing one loads its first
+    example (or the one last shown for that type). Back: pick again.
+  - "New molecule" (beside the picker): the next example of the same type; after the last it starts again at the
+    first. The picker does not move. Back: press again until it comes round, or pick the type again.
+  - The board: drag a lone pair or a bond (as before); Undo (top right) steps back one push or step.
+  - The steps row: one card per state; a tap plays the textbook arrows to it, or goes back to it. For a mechanism
+    longer than the row has room for, the row shows the states around the one shown, with "Step 2 of 4" in its
+    heading; the first and last cards stay tappable, so every state is reachable and nothing is a one way door.
+  - "?": this mechanism arrow by arrow (as before), the list of types and what is not covered, formal charges, the
+    key, the keyboard, Build your own.
+- **Test yourself, Draw each step:**
+  - "Practice" picker: "Mixed (all 26 types)" (first, the default), then each type, then the seven classic challenges
+    (ids kept). A choice loads a problem from that pool. Back: pick again.
+  - "New problem" (beside the picker): another problem from the same pool, never the one just shown.
+  - The task card, Check, the hints, Show one arrow, Show the target, Start over: as before. Finished: "Next problem"
+    (the same pool) and "Try it again".
+  - `?chal=<classic id>` opens that challenge; `?chal=<problem id>` opens that problem with its type as the pool.
+- **Any molecule** and **Check yourself: 6 questions**: unchanged.
+
+### Sources (each type checked against at least one; see Accuracy below for what was checked)
+Klein, *Organic Chemistry* (Wiley), the chapters on acids and bases, substitution, elimination, alkene and alkyne
+additions, epoxides, aldehydes and ketones, carboxylic acid derivatives, enolates, aromatic substitution and
+pericyclic reactions; Clayden, Greeves and Warren, *Organic Chemistry* (OUP); OpenStax *Organic Chemistry*
+(McMurry); Master Organic Chemistry's mechanism pages (URLs in the Accuracy list).
