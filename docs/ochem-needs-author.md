@@ -1246,6 +1246,22 @@ gives the secondary cation) and, when the student grabs the π stick clearly nea
 the anti-Markovnikov push is possible and gets the "1° C⁺: rarely forms" note.
 - **Status:** decided for the owner.
 
+### ap-range: the mechanism library (2026-12-07, `docs/tools-v2-arrow-pusher-brief.md` "Range")
+28 types, 204 problems made from templates (`ochem/assets/tools/arrow-pusher-mechs.js`). Points a chemist may want to
+look at; each is said in the tool where it applies:
+- **Metals left out.** "H⁻" stands for NaBH₄ or LiAlH₄, "CH₃⁻" for CH₃MgBr (Addition to C=O), as many textbooks draw
+  them; the board cannot draw a metal as an atom. Hydroboration, oxymercuration and ozonolysis are not included for
+  the same reason; radical mechanisms are not included (fishhook arrows move one electron, the board moves pairs).
+- **One resonance form drawn.** The arenium ion (EAS), the allylic and oxocarbenium cations show one form; the long
+  text says the + is shared. Vinyl cations (HX + alkyne) are drawn as on Klein's and Wade's pages.
+- **Ortho and para.** Toluene and anisole are attacked para in the drawing; nitration of toluene gives more ortho than
+  para. The takeaway says "directs ortho and para; para is drawn". A reviewer may prefer an ortho example as well.
+- **E2 regiochemistry.** Small alkoxides take the H that gives the more substituted alkene (Zaitsev); tert-butoxide
+  the least hindered (Hofmann). Anti periplanar geometry is not drawn (2D sketch).
+- **Imine and acetal formation, Fischer esterification, Wittig** are not in this round (each is six or more steps
+  with several proton transfers); they would fit the same template form if wanted.
+- **Status:** decided for the owner; sources in the brief's Accuracy list.
+
 ### ap-v2-e2: E2 without a base
 `e2-butane` (Any molecule, and the Reaction Predictor's "Draw the E2" link) has no base drawn, as before: the old nudge
 says "two arrows if no base is drawn", which leaves a bare H⁺. Not in Explore for that reason. A version with

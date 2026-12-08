@@ -328,3 +328,35 @@ Klein, *Organic Chemistry* (Wiley), the chapters on acids and bases, substitutio
 additions, epoxides, aldehydes and ketones, carboxylic acid derivatives, enolates, aromatic substitution and
 pericyclic reactions; Clayden, Greeves and Warren, *Organic Chemistry* (OUP); OpenStax *Organic Chemistry*
 (McMurry); Master Organic Chemistry's mechanism pages (URLs in the Accuracy list).
+
+### Accuracy (range, 2026-12-07)
+Checked by the engine for every problem (unit tests "arrow pusher v2: every Explore mechanism..." and "arrow pusher
+range: ..."): every step's textbook arrows apply with no error and change the structure; no atom past its octet in any
+state; the first arrow of every concerted step is held and the rest complete it; every formula in a state's name
+(about 600) is a species drawn in that state (a condensed formula parser against chem-core's formula); no two atoms
+overlap. Checked by test for what the engine cannot see: HX, water and HX on an alkyne add to the carbon with more
+carbons; halohydrin and acid epoxide opening put the nucleophile on the more substituted carbon, base opening on the
+less; small bases give the Zaitsev alkene and tert-butoxide the least hindered H; LDA takes the less substituted α H;
+EAS bonds the electrophile para to the group.
+
+Sources, by what was read:
+- Read in full text for this round (Master Organic Chemistry): halogenation and halohydrin formation (water opens the
+  halonium at the more substituted carbon; solvent takes the proton),
+  https://www.masterorganicchemistry.com/2013/03/15/alkene-bromination-mechanism/ ; the Claisen condensation (enolate,
+  addition, collapse, and the final deprotonation of the β keto ester, pKa about 11 against 16, that drives it),
+  https://www.masterorganicchemistry.com/2020/09/14/claisen-condensation-and-dieckmann-condensation/ ; imine formation
+  (PADPED; proton transfers drawn as two steps, not intramolecular), which is why imines were left for a later round,
+  https://www.masterorganicchemistry.com/2022/03/07/imine-formation-reactions-mechanisms/ ; the E2 mechanism page.
+- Seen as search excerpts only (each confirms its type's arrows as drawn): hydrohalogenation and Markovnikov
+  (/2013/02/08/markovnikovs-rule-1/), the SN1 mechanism (/2012/07/13/the-sn1-mechanism/), E1 against E2
+  (/2012/10/10/comparing-the-e1-and-e2-reactions/), hydride shifts (/2012/08/15/rearrangement-reactions-1-hydride-shifts/),
+  nucleophilic acyl substitution (/2011/05/06/nucleophilic-acyl-substitution/), aldol addition and condensation
+  (/2022/04/14/aldol-addition-and-condensation/), keto enol tautomerism (/2022/06/21/keto-enol-tautomerism-key-points/),
+  enolates (/2022/08/16/enolates-properties-reactions/), the Michael addition (/2023/05/24/michael-addition-reaction-conjugate-addition/),
+  the Diels–Alder reaction (/2017/08/30/the-diels-alder-reaction/), ortho, para and meta directors
+  (/2018/01/29/ortho-para-and-meta-directors-in-electrophilic-aromatic-substitution/), all on masterorganicchemistry.com.
+- From the builder's knowledge, matching Klein, *Organic Chemistry*, and OpenStax *Organic Chemistry* (not opened this
+  round): acid catalyzed hydration and dehydration, alcohol + HX (3° SN1, 1° SN2), epoxide opening, acetylide
+  alkylation, hemiacetal formation, saponification, enolate formation with LDA, EAS with NO₂⁺ and the tert-butyl cation
+  from tert-butanol in H₂SO₄. A separate ochem accuracy reviewer should still check these (the usage rules ask for one).
+- Open points and simplifications: `docs/ochem-needs-author.md`, "ap-range".

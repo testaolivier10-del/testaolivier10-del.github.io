@@ -855,7 +855,12 @@
     if(!all){ G.strip.innerHTML = ''; thumbsEl.innerHTML = ''; return; }
     /* A mechanism longer than the row has room for (more than 3 states on a phone, 4 or 5 wider) shows the states
        around the one on the board; a tap on an end card moves the window, so every state can be reached. */
-    var now = rowNow(), cap = L.phone ? 3 : st.w >= 900 ? 5 : 4, n = Math.min(all, cap);
+    // a big or wide scene (a dozen heavy atoms, or wider than three bonds: Claisen, aldol, EAS, Michael) gets two wider
+    // cards at a time on a phone, so its small drawings stay readable
+    var hk = S.row[0] && S.row[0].st ? Object.keys(S.row[0].st.atoms).filter(function(k){ return S.row[0].st.atoms[k].el !== 'H'; }) : [];
+    var xs = hk.map(function(k){ return S.row[0].st.atoms[k].x; }), span = xs.length ? Math.max.apply(null, xs) - Math.min.apply(null, xs) : 0;
+    var big = (hk.length >= 12 || span > 170) && S.ctx !== 'any';
+    var now = rowNow(), cap = L.phone ? (big && all > 2 ? 2 : 3) : st.w >= 900 ? 5 : 4, n = Math.min(all, cap);
     var ws = all > cap ? Math.max(0, Math.min(all - cap, (now >= 0 ? now : S.ws || 0) - Math.floor(cap / 2))) : 0;
     if(now >= 0 || all <= cap) S.ws = ws;
     S.win = { from: ws, to: ws + n - 1, all: all };

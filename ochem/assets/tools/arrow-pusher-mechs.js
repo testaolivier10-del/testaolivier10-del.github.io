@@ -733,7 +733,15 @@
     s.t('cA', 'orA', 'O', 150, { lp: 2 }).t('orA', 'eA', R, 90);
     s.a('cB', 'C', 246, 112).t('cB', 'oB', 'O', -90, { n: 2, lp: 2 }).R('cB', 'rB', c.rB, 30, 60).t('cB', 'orB', 'O', 150, { lp: 2 }).t('orB', 'eB', R, 90);
     s.a('b', 'O', 110, 196, { lp: 3, q: -1 }).t('b', 'eb', R, 180);
-    add(cla, { id: 'cla-' + (i + 1), mol: s.mol(c.n), names: c.names, roles: { b: 'Base', h: 'α H', cB: 'Electrophile' },
+    // the chain drawn straight after the addition: ester C, the CH₂ (its last H down), the old ketone C; the alcohol low left
+    var core = { cA: [80, 80], oA: [80, 24], orA: [31.5, 108], eA: [31.5, 164], caA: [128.5, 108], h2: [128.5, 150], cB: [177, 80], oB: [177, 24],
+      rB: [225.5, 52], rB2: [274, 24], orB: [225.5, 108], eB: [274, 80], b: [74, 214], eb: [30, 214], h: [112, 214] };
+    if(c.aa) core.aa = [128.5, 56];
+    var p3 = {}, p4 = {}; Object.keys(core).forEach(function(k){ p3[k] = core[k]; p4[k] = core[k]; });
+    p3.orB = [262, 160]; p3.eB = [306, 184]; p4.orB = [186, 196]; p4.eB = [232, 214]; p4.h2 = [150, 182];
+    var pos = { 1: { b: [74, 214], eb: [30, 214], h: [112, 214] }, 2: core, 3: p3, 4: p4 };
+    Object.keys(pos).forEach(function(n){ Object.keys(pos[n]).forEach(function(k){ if(!s.atoms[k]) delete pos[n][k]; }); });
+    add(cla, { id: 'cla-' + (i + 1), mol: s.mol(c.n), names: c.names, roles: { b: 'Base', h: 'α H', cB: 'Electrophile' }, pos: pos,
       steps: [[['b', 'h'], ['bond:caA-h', 'bond:caA-cA'], ['bond:cA-oA', 'oA']],
               [['oA', 'bond:oA-cA'], ['bond:caA-cA', 'cB', 'caA'], ['bond:cB-oB', 'oB']],
               [['oB', 'bond:oB-cB'], ['bond:cB-orB', 'orB']],
@@ -789,11 +797,11 @@
       s.a('e', 'C', 100, 214, { q: 1 }).t('e', 'e1', 'C', 180).t('e', 'e2', 'C', 60).t('e', 'e3', 'C', -60);
       step1 = [['bond:r3-r4', 'e', 'r4']]; en = '(CH₃)₃C⁺'; pg = 'C(CH₃)₃';
     }
-    s.a('b', 'O', 262, 212, { lp: 3, q: -1 }).t('b', 'bs', 'SO₃H', 0);
+    s.a('b', 'O', 246, 196, { lp: 3, q: -1 }).t('b', 'bs', 'SO₃H', 50, { s: 1.3 });
     var prod = c[0] === '' ? 'C₆H₅' + pg : z[1] + pg;
     add(eas, { id: 'eas-' + (i + 1), mol: s.mol(z[0] + ' + ' + en + ' + HSO₄⁻'),
       take: c[0] === 'Me' || c[0] === 'OMe' || c[0] === 'Et' ? (c[0] === 'OMe' ? 'OCH₃' : c[0] === 'Me' ? 'CH₃' : 'CH₂CH₃') + ' directs ortho and para; para is drawn.' : null,
-      names: [z[0] + ' + ' + en + ' + HSO₄⁻', 'Arenium ion + HSO₄⁻', prod + ' + H₂SO₄'], roles: { r4: 'Nucleophile', e: 'Electrophile' },
+      names: [z[0] + ' + ' + en + ' + HSO₄⁻', 'Arenium ion + HSO₄⁻', prod + ' + H₂SO₄'], roles: { e: 'Electrophile', b: 'Base' },
       steps: [step1, [['b', 'h'], ['bond:r4-h', 'bond:r4-r3']]] });
   });
 
