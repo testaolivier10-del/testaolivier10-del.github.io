@@ -59,7 +59,7 @@ States: building, review, fixing, recheck, PASS (waiting to integrate), integrat
 | AP Calc limit explorer | claude/tools-v2-calc-limit-explorer | wt-calc-limit | integrated | two cars on a road, magnifier, Close in, Fill the hole, Out to infinity on a squeezed axis; model and quiz unchanged; sweep `scripts/tools-v2/calc-limit-explorer-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
 | AP Calc slope fields | claude/tools-v2-calc-slope-fields | wt-calc-slope | integrated | a river seen from above, current streaks, a leaf that floats along its solution, calm lines, k and room knobs, a mug; model and quiz unchanged; sweep `scripts/tools-v2/calc-slope-fields-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
 | AP Calc riemann sums | claude/tools-v2-calc-riemann-sums | wt-calc-riemann | integrated | glass columns of water pour into a tank with an exact line; More strips (log knob 1 to 100), Over or under (the four sums); model and quiz unchanged; sweep `scripts/tools-v2/calc-riemann-sums-sweep.mjs` (`--dark`, `--fit` incl. 375x667 and 360x740, `--frames`), `-perf.mjs`, `-interact.mjs` |
-| AP Calc accumulation | claude/tools-v2-calc-accumulation | wt-calc-accum | review | a garden: two sheets on one x scale, the area under f as water, a pen drawing g, a rain barrel whose level is g; Net change with from and to; model and quiz unchanged; sweep `scripts/tools-v2/calc-accumulation-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
+| AP Calc accumulation | claude/tools-v2-calc-accumulation | wt-calc-accum | review | build finished 2026-12-07 (merged `claude/tools-v2-all`, range, navigation map and new user test in the plan, phone quiz figures fixed); waiting for the independent review; a garden: two sheets on one x scale, the area under f as water, a pen drawing g, a rain barrel whose level is g; Net change with from and to; model and questions unchanged; sweep `scripts/tools-v2/calc-accumulation-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
 | AP Bio tree reading | claude/tools-v2-bio-tree-reading | wt-bio-tree | integrated | drawn living tree, organisms as SVG symbols (`ApBioTreeArt` in the tool's file), tap tips for the ancestor, node swing, trait ticks; Place the traits and Build a tree as docked parts; sweep `scripts/tools-v2/bio-tree-reading-sweep.mjs` (`--frames`, `--perf`) |
 
 2026-11-19: `main` merged in after PR #228 (ochem frame cleanup: chipPicker, scrollChips and .ls-chips-hidden gone; the v2
@@ -94,7 +94,7 @@ stops and reports. A new batch starts only when the owner says so in chat after 
   tools, fixing only what fails (start with the arrow pusher's range and the resonance explorer's Test yourself);
   (3) new tools by use, under the new rules in the builder brief.
 - Unfinished from 2026-11-30: AP Stats p-value explorer (`claude/tools-v2-stat-p-value-explorer`, d9a5f8dd, round 1
-  fixes done, recheck 1 not done); AP Calc accumulation (`claude/tools-v2-calc-accumulation`, 71b7d62d, WIP build).
+  fixes done, recheck 1 not done); AP Calc accumulation (build finished 2026-12-07, waiting for review).
 
 Before the final merge:
 - Time the skill sheets bleeding station's Blanket and Transport taps on a quiet machine or a real phone (p95 is

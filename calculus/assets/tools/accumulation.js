@@ -429,7 +429,14 @@
       return '';
     }
     function blockDom(e, pad){
-      if(!e || e.hidden || !e.offsetWidth || e.closest('[hidden]') || e.style.visibility === 'hidden') return;
+      if(!e || e.hidden || e.style.visibility === 'hidden') return;
+      // a knob is a 44 px square centred on its style position: read from the style, so a frame forces no layout
+      var kk = layer.scale() || 1;
+      if(e.classList.contains('tk2-knob') && e.style.left && !e.closest('[hidden]')){
+        var cx = parseFloat(e.style.left) / kk, cy = parseFloat(e.style.top) / kk, hk = 22 / kk;
+        if(isFinite(cx) && isFinite(cy)){ boxes.push([cx - hk - (pad || 0), cy - hk - (pad || 0), cx + hk + (pad || 0), cy + hk + (pad || 0)]); return; }
+      }
+      if(!e.offsetWidth || e.closest('[hidden]')) return;
       // where it is going, not where a (reduced motion) transition still draws it
       e.style.transition = 'none';
       var r = e.getBoundingClientRect(), sr = scene.getBoundingClientRect(), k = layer.scale() || 1; pad = pad || 0;
@@ -543,7 +550,12 @@
       var V = nm().v;
       if(!net){
         out.push(bandLab(Fr.sx(xs), V + ' = ' + clean(drawn.x, 2), 'is-x'));
-        if(!isTank() && Math.abs(Fr.sx(st.ad) - Fr.sx(xs)) > 70) out.push(bandLab(Fr.sx(st.ad), 'a = ' + clean(st.ad, 2), 'is-a'));
+        if(!isTank()){
+          // "a = 0" under its knob, or beside it on the side away from x when x is close (a phone), or not at all
+          var pa = Fr.sx(st.ad), px2 = Fr.sx(xs), ta = 'a = ' + clean(st.ad, 2), wa = textW(ta, 13, 'is-a'), wx = textW(V + ' = ' + clean(drawn.x, 2), 13, 'is-x'), dd = Math.abs(pa - px2);
+          if(dd > (wa + wx) / 2 + 10) out.push(bandLab(pa, ta, 'is-a'));
+          else if(dd > wx / 2 + 12) out.push(bandLab(pa + (pa < px2 ? 4 : -4), ta, 'is-a', pa < px2 ? 'end' : 'start'));
+        }
       } else {
         var pr = Fr.sx(st.pd), qr = Fr.sx(st.qd), lft = pr < qr, tp = 'from ' + clean(st.pd, 2), tq = 'to ' + clean(st.qd, 2);
         var wp = textW(tp, 13, 'is-a'), wq = textW(tq, 13, 'is-x');
@@ -616,15 +628,22 @@
     /* ---------------------------------------------------- the words: the cause line, read from the drawn frame */
     /* the chain, as long as the line has room for: full, then shorter, then the phone form. The line keeps one height
        (one row at 1280 px and wider, two below; the kit's on phones), so the picture never jumps. */
-    var causeLvl = {};
+    var causeLvl = {}, causeFit = {};
+    /* measuring the line forces a layout, so it is measured only when the words are longer than any that already
+       fitted at this level (a sweep or a drag then costs no layout for the words) */
     function words(){
       if(st.took){ cause.take(st.took); return; }
-      var key = (G ? G.W : 0) + '|' + st.tab + '|' + (isTank() ? 't' : 'f'), lv = G && G.W < 600 ? 2 : (causeLvl[key] || 0);
-      cause.set(chain(lv));
-      var room = window.innerWidth >= 1280 ? 46 : 84;
-      while(lv < 2 && cause.el.scrollHeight > room + 1){ lv++; cause.set(chain(lv)); }
+      var key = (G ? G.W : 0) + '|' + st.tab + '|' + (isTank() ? 't' : 'f') + '|' + window.innerWidth, lv = G && G.W < 600 ? 2 : (causeLvl[key] || 0);
+      var ch = chain(lv), n = chLen(ch);
+      cause.set(ch);
+      if(lv < 2 && n > (causeFit[key + lv] || 0)){
+        var room = window.innerWidth >= 1280 ? 46 : 84;
+        while(lv < 2 && cause.el.scrollHeight > room + 1){ lv++; ch = chain(lv); n = chLen(ch); cause.set(ch); }
+        causeFit[key + lv] = Math.max(causeFit[key + lv] || 0, n);
+      }
       causeLvl[key] = Math.max(causeLvl[key] || 0, lv);
     }
+    function chLen(ch){ var n = 0; ch.forEach(function(q){ n += q.t.length + 3; }); return n; }
     function chain(lv){
       var X0 = clean(drawn.x), fx = drawn.f, parts = [];
       if(drawn.net){

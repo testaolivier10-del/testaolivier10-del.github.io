@@ -16,7 +16,7 @@ rain barrel by a fence with its own drawing code, so the two stay separate.
 
 1. **Area so far:** g(x) is the signed area under f from a to x, so g grows where f is above the axis, falls where it
    is below, and its slope is f(x) (FTC part 1).
-2. **Net change:** the area between two points is how much g rose between them (FTC part 2).
+2. **Net change:** the area between two points is how much g changed between them (FTC part 2).
 
 ## Research (rule 10): what exists and what we took
 
@@ -63,7 +63,7 @@ and the cause line reads every number from the drawn frame.
   3.1 ≈ 2.54 → g(3.1) − g(0) ≈ 2.54". One height: one row at 1280 px and wider, two below (shorter forms when needed),
   the kit's on phones.
 - **Takeaway** (after Sweep across): "g′(x) = f(x): the area grows at the rate f." (tank: "A′(t) = R(t) − D(t): the amount
-  grows at the rate in minus the rate out."; tab 2: "g(b) − g(a) = ∫ f(t) dt from a to b: the rise is the area between.")
+  grows at the rate in minus the rate out."; tab 2: "g(b) − g(a) = ∫ f(t) dt from a to b: the change is the area between.")
 - **Animates:** every change of x (drag, keys glide, sweep), a (slide and shift with the g scale easing), a new curve
   (the water drains back to a, the sheets cross fade, the new water fills to its start), tab 2's fill and bracket, the
   streams. Reduced motion: the result at once and a short cross fade.
@@ -71,8 +71,10 @@ and the cause line reads every number from the drawn frame.
 ## Explore against Test yourself
 
 - **Explore:** the garden above. Nothing graded, no side panel.
-- **Test yourself:** unchanged, byte for byte (`quiz()`, `figure()`, `tankFigure()`, `markTry()`, `METHOD` and their
-  helpers are the old file's): `ApCalcTools.drill` with six kinds (values, behavior, derivs, chain, netgraph, tank;
+- **Test yourself:** the questions, kinds, record ids and grading unchanged (`quiz()`, `markTry()`, `METHOD` are the
+  old file's); only the figures changed on 2026-12-07 for phones (tick numbers every 1, 2 or 5 units over a 1 by 1 grid,
+  the figure at least 170 px tall, its caption hidden on a phone where it repeats the problem, the tank clear of the
+  Enlarge button). `ApCalcTools.drill` with six kinds (values, behavior, derivs, chain, netgraph, tank;
   contexts graph-values, graph-behavior, graph-derivs, variable-limit, net-change, tank-water, tank-park, tank-beach),
   each try drawn on the figure, first tries recorded as `accumulation:<context>:<step>`. `?seed=` and `#quiz` open it as
   before; without a pass the Premium card shows as before.
@@ -152,15 +154,33 @@ downspout and the tap. First visit: the cue and the "Drag" chip.
 - Units: the tank's rates in liters per hour, the amount (an integral of a rate over hours) in liters; A(t) = 100 +
   ∫₀ᵗ (R(s) − D(s)) ds; every integral keeps its differential. Contested points are in `docs/apcalc-needs-author.md`.
 
-## Checks run (2026-11-30)
+## Checks run (2026-11-30, again 2026-12-07 after merging `claude/tools-v2-all`)
 
 `node --test scripts/test/apcalc-*.test.mjs scripts/test/apcalcbc-*.test.mjs` (227 pass), `check-apcalc-content --check`
 (0 failing), `build-apcalc --check` (333), `build-apcalcbc --check` (420), `build-apmacro --check` (203), `check-site`
 OK, `check-weight --check` within budget; `check-tool-use` with a local copy of the list (never the committed file):
 this page sends tool-open, tool-touch, tool-mode and tool-use as frame v2, nothing under automation.
 
-SWEEP_RESULTS
+2026-12-07: the sweep at all ten widths, light and dark, 56 checks each, 0 failures; `--fit` light and dark (35 checks,
+0 failures); `--frames` at 390 and 1440 light and 390 dark (thousands of frame checks, 0 failures); interact 78 passing,
+0 failing; `node --test` apcalc and apcalcbc (228 pass); `check-apcalc-content --check` 0 failing; `build-apcalc --check`
+(333), `build-apcalcbc --check` (420), `build-apmacro --check` (203); `check-site` OK; `check-weight` within budget.
+Perf (CPU x4; the machine was shared, load 5 to 9 on 2 cores, so frame times are not a fair test): main thread work a
+frame 5.6 to 7.5 ms at 390 (under the 8 ms gate), 8.5 to 11.9 ms at 1440, against the flagship's 15.1 ms measured in
+the same run. Two forced layouts a frame were removed (the cause line is measured only when its words grow; knob boxes
+come from their style); what is left a frame is the shared frame's own reads (`tool-studio.js` hasPic, the kit's
+scale).
+
+## New user test and navigation map (2026-12-07)
+
+In `docs/tools-v2-plans/calc-accumulation.md` (Range, Navigation map, New user test). Fixed from it: the phone Test
+yourself figures, raw TeX in About this drill (the about text is plain now), "a = 0" beside the a knob on phones,
+"rose" and "rise" where g can fall (now "changed", "rise or fall"), and the page's lede and blurb ("follow it").
 
 ## Not done, and what I am not happy with
 
-NOT_HAPPY
+- Frame times could not be measured fairly on this shared machine (see Checks run); the independent review should run
+  `calc-accumulation-perf.mjs` on a quiet machine.
+- Shared frame, not this tool's to change: "Copy link to this setup" copies the bare page in Explore while its message
+  says it reopens exactly this; the Tangent tracer's About text shows raw TeX the same way this tool's did.
+- The tank's Test yourself figure on a phone is small (170 px); Enlarge shows it full size.
