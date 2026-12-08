@@ -1409,6 +1409,8 @@ test('arrow pusher range: the regiochemistry the engine cannot see (Markovnikov,
   }
   // LDA on an unsymmetrical ketone: the α carbon with fewer carbons (kinetic)
   for(const { m, path } of ofType('enolate')) if(/LDA/.test(m.names[0])) assert.equal(cN(path[0].st, 'ca'), 1, m.id);
+  // a 1,2 shift: the shifting bond grabbed anywhere (no end chosen) moves the group to C2, as the textbook arrow does
+  for(const { m, path } of ofType('rearrangement')) assert.ok(M.sameStructure(M.applyArrows(path[1].st, [{ from: 'bond:c3-g', to: 'c2' }]).structure, path[2].st), m.id);
   // EAS: the attacked carbon is para to the group (r1 and r4 opposite in the ring)
   for(const { m, path } of ofType('eas')){ const st = path[1].st; assert.ok(C.findBond(st, 'r4', 'e'), m.id); }
 });

@@ -360,3 +360,36 @@ Sources, by what was read:
   alkylation, hemiacetal formation, saponification, enolate formation with LDA, EAS with NO₂⁺ and the tert-butyl cation
   from tert-butanol in H₂SO₄. A separate ochem accuracy reviewer should still check these (the usage rules ask for one).
 - Open points and simplifications: `docs/ochem-needs-author.md`, "ap-range".
+
+### What was built (range)
+- `ochem/assets/tools/arrow-pusher-mechs.js` (new, `window.OchemArrowLibrary`): 28 templates, 204 problems, each
+  registered with `OchemMolecules.register`; `pos` places atoms by hand in a state where the automatic placement
+  crowded them (halonium ring, Diels–Alder ring, rearranged cation, opened epoxide, alkyne product, Claisen chain).
+  Loaded before `arrow-pusher.js` (page script tag); its own check-weight budget (19.6 KB gzipped, budget 23).
+- `arrow-pusher.js`: MECHS = the five curated mechanisms plus the library; `TYPES`, `mechById`, `typeById`; arrows may
+  carry an end (`[from, to, end]`); the picker lists types by group; New molecule and New problem (`.ap2-new`);
+  practice pools (`poolOf`, `drawFrom`, `chalDef`); `?chal=<problem id>`; the windowed steps row; "?", What this tool
+  covers. `arrow-pusher.css`: the picker row and the button; Undo icon only on phones.
+- Tests: `tool-content` (names against formulas for about 600 formulas, the regiochemistry, every problem through the
+  engine). Sweep: `scripts/tools-v2/arrow-pusher-sweep.mjs` now walks the first example of every type, Mixed and type
+  pools in Draw each step with New problem; `--only id,id` and `--all` (every problem).
+
+### Checks run (range, 2026-12-07)
+- Unit tests: tool-content 51 pass (3 new or extended for the range), ochem-tools-upgrade, ochem-url-compat,
+  tool-use, ochem-premium, question-ids, synthesis-trainer: all pass. `build-tool-pages --check`, `check-site`,
+  `check-weight` pass.
+- Sweep, one width per process at the ten widths, light, reduced motion (about 265 states and 3,230 checks per width).
+  Everything about the board, the names, the cause line, clipping, controls, sideways scroll, the held pushes, every
+  state reached through the windowed row, Draw each step solved by the textbook arrows and console errors passes. What
+  fails is only the small drawings in the steps row of a few crowded mechanisms (card letters touching, a badge under
+  2 px from a letter or between two letters, the second line of a double bond under 6 px): 6 to 18 checks at 768 to
+  1920 (mostly Claisen and the rearrangement), 35 to 37 at 430 and 600, 95 at 390 and 196 at 360 (Claisen, EAS,
+  halohydrin, aldol condensation, Michael, on 107 px phone cards). Listed below as left.
+- Dark mode and Test yourself checked by shots at 390 and 1440.
+
+### Left (range)
+- **Steps row cards of crowded mechanisms on phones** (above). Tried: hand placement (fixed most at 768 and up), two
+  wider cards per window on a phone (dropped: with two cards a student could not see the previous and the next state at
+  once, a one way door). Next: hand placement for Claisen, EAS and Michael states on phones, or a card drawing that
+  leaves spectator ions out of a card.
+- A separate ochem accuracy review of the library (the usage rules ask for one); the independent tools v2 review.

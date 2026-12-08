@@ -405,7 +405,8 @@
    { g: 'H', x: 'OH', n: 'CH₂=CHCH(CH₃)₂', c2: 'CH₃CH⁺CH(CH₃)₂', c3: 'CH₃CH₂C⁺(CH₃)₂', p: 'CH₃CH₂C(CH₃)₂' }].forEach(function(c, i){
     var s = new Sk(), w = c.x === 'OH';
     s.a('c1', 'C', 74, 60).a('c2', 'C', 140, 96).b('c1', 'c2', 2).t('c2', 'c3', 'C', -30);
-    s.t('c3', 'm1', 'C', -90).t('c3', 'm2', 'C', 10).t('c3', 'g', c.g === 'H' ? 'H' : 'C', 80);
+    // the group that shifts leans toward C2, so its bond grabbed anywhere attacks C2 with the group's end
+    s.t('c3', 'm1', 'C', -90).t('c3', 'm2', 'C', 10).t('c3', 'g', c.g === 'H' ? 'H' : 'C', c.g === 'H' ? 110 : 100);
     s.a('ha', 'H', 112, 4);
     var shift = c.g === 'H' ? 'Hydride shift: 3° carbocation' : 'Methyl shift: 3° carbocation', st, names, steps;
     if(w){

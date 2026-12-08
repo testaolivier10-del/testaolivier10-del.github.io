@@ -140,7 +140,7 @@ async function pushArrow(page, ar) {
       const key = 'bond:' + bd.a + '-' + bd.b; f = bd.order > 1 ? A.pis[key] : A.bonds[key]; f = { x: f.mx, y: f.my }; }
     else f = A.lps[ar.from][0];
     // a bond that attacks with one end (a π bond, a shifting σ bond) is grabbed near that end, as a student would
-    if (ar.end && ar.from.startsWith('bond:')) { const bk = ar.from.slice(5).split('-'), e = A.atoms[ar.end], o = A.atoms[bk[0] === ar.end ? bk[1] : bk[0]]; f = { x: e.x + (o.x - e.x) * 0.22, y: e.y + (o.y - e.y) * 0.22 }; }
+    if (ar.end && ar.from.startsWith('bond:')) { const bk = ar.from.slice(5).split('-'), e = A.atoms[ar.end], o = A.atoms[bk[0] === ar.end ? bk[1] : bk[0]]; f = { x: e.x + (o.x - e.x) * 0.3, y: e.y + (o.y - e.y) * 0.3 }; }
     let t = ar.to.startsWith('bond:') ? (A.bonds[ar.to] || A.bonds[rev(ar.to)]) : A.atoms[ar.to];
     t = { x: t.mx != null ? t.mx : t.x, y: t.my != null ? t.my : t.y };
     return [r.left + f.x * k, r.top + f.y * k, r.left + t.x * k, r.top + t.y * k];
@@ -161,7 +161,7 @@ async function reach(page, i) {
     const win = await page.evaluate(() => window.OchemArrowModel.view.S.win);
     await page.locator(`.rs2-tb[data-i="${i > win.to ? win.to : win.from}"]`).click(); await page.waitForTimeout(200);
   }
-  if (!(await page.locator(`.rs2-tb[data-i="${i}"]`).count())) { fails.push('state ' + i + ' never came into the row'); return false; }
+  if (!(await page.locator(`.rs2-tb[data-i="${i}"]`).count())) { fails.push('state ' + i + ' of ' + (await page.evaluate(() => window.OchemArrowModel.view.S.id)) + ' never came into the row'); return false; }
   return true;
 }
 // Explore: open a mechanism by id (pick its type, then New molecule until it is shown)
