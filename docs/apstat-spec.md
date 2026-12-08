@@ -360,6 +360,14 @@ All grading is code; nothing is graded by an AI model. Formats in `docs/apstat-a
     people as drawn. The model and Test yourself (drill, figure, record ids) are unchanged (needs-author
     `data-explorer-v2`).
 
+23. (2026-11-30, `docs/tools-v2-stat-p-value-explorer-brief.md`) **Tools v2: p-value explorer on the shared kit**,
+    through `ApStatTools.studioKit2` and `"kit2": true` (the fifth AP® Statistics tool on the kit; still Premium). Two
+    tabs: The p-value (the null distribution as a heap of ballots, survey cards or batteries on a table, our result a
+    flag on the ruler, the part at least as extreme in Hₐ's direction lit: its share is the p-value; α a thin red
+    cutoff) and Errors and power (the H₀ heap and the true heap on two shelves under one red rejection band: α, power
+    and β named on them; n zooms the ruler). Every number is read from the picture as drawn. The model and Test
+    yourself (drill, figures, record ids) are unchanged (needs-author `p-value-explorer-v2`).
+
 ## 9. Open items for the owner
 
 Before Phase 1 (built as proposed in Phase 0, each easy to change; decision 11):
