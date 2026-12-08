@@ -339,6 +339,21 @@
 .tk2-prog-in::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--white);box-shadow:0 0 0 2.5px var(--cink),0 1px 3px rgba(11,26,51,.3);}
 .tk2-prog-in:focus-visible{outline:3px solid var(--cink);outline-offset:2px;border-radius:8px;}
 @media (pointer:coarse){ .tk2-prog-l{height:44px;} .tk2-prog-in::-webkit-slider-runnable-track{height:44px;} .tk2-prog-in::-webkit-slider-thumb{margin-top:15px;width:18px;height:18px;} }
+/* Test yourself with its own figure or data on the stage (no .tk2-qs): on a phone or tablet the stage keeps its natural
+   height too, so a table the question needs is never hidden in a scroll box (tools audit 2026-12); the page scrolls. */
+@media (max-width:999.98px){
+  .ls-root.tk2[data-mode="quiz"]:not(.tk2-qs){height:auto;}
+  .ls-root.tk2[data-mode="quiz"]:not(.tk2-qs) .ls-main{height:auto;flex:none;}
+  .ls-root.tk2[data-mode="quiz"]:not(.tk2-qs) .ls-stage:not(.is-big){flex:none;height:auto;min-height:0;max-height:none;}
+  .ls-root.tk2[data-mode="quiz"]:not(.tk2-qs) .ls-stage:not(.is-big) .ls-stage-body{flex:none;overflow:visible;}
+}
+/* where the stage still scrolls inside itself: a fade at its foot and "More below" */
+.ls-stage.tk2-scrolls .ls-stage-body{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 44px),transparent);}
+.tk2-more{position:absolute;left:50%;bottom:12px;z-index:4;transform:translateX(-50%);display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 14px 0 10px;
+  border:1.5px solid var(--cink);border-radius:999px;background:var(--white);color:var(--cink);font:800 13px var(--font-ui);cursor:pointer;box-shadow:0 2px 8px rgba(11,26,51,.14);}
+.tk2-more[hidden]{display:none;}
+.tk2-more .tk2-i{width:18px;height:18px;}
+.tk2-more:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
 /* Test yourself on the same stage (the tool adds .tk2-qs to the root while its questions use the picture): the stage
    lays out as in Explore; on a phone or tablet the question comes first, then the picture (no scroll inside the stage). */
 .ls-root.tk2.tk2-qs[data-mode="quiz"] .ls-stage-body{display:flex;flex-direction:column;min-height:0;}

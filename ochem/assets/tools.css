@@ -782,6 +782,8 @@ a.tool-tile:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
 .tquiz__prompt{font-size:15px;font-weight:800;color:var(--ink);line-height:1.6;margin-bottom:14px;}
 .tquiz__prompt .tformula{font-size:16px;}
 
+/* in a tools v2 side panel the part's head already says "Quiz: 6 questions": the start screen does not repeat it */
+.ls-dock .tquiz--idle .tpanel__head{display:none;}
 .tquiz__opts{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
 .tquiz__opt{
   text-align:left;font:800 13.5px var(--font-ui);padding:11px 14px;

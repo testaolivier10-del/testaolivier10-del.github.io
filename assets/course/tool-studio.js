@@ -372,7 +372,7 @@
         (std ? '<div class="ls-tblock">' + h1 + (opts.lede ? '<p class="ls-lede">' + esc(opts.lede) + '</p>' : '') + '</div>' : h1) +
         '<span class="ls-sp"></span>' +
         (menuO.tutor === false ? '' : '<button type="button" class="ls-tutor-btn" data-ls-act="tutor"><span class="ls-tutor-dot">' + icon('bot') + '</span>Ask the tutor</button>') +
-        (std && menuO.copyLink ? '<button type="button" class="ls-ib ls-share" data-ls-act="copy" aria-label="Share: copy a link to this setup">' + icon('share') + '</button>' : '') +
+        (std && menuO.copyLink ? '<button type="button" class="ls-ib ls-share" data-ls-act="copy" aria-label="Share: copy a link to this tool">' + icon('share') + '</button>' : '') +
         (slim ? '' : std ? '<button type="button" class="ls-ib ls-help" aria-label="Help and reference" aria-controls="' + ids.det + '">' + icon('help') + '</button>'
           : '<button type="button" class="ls-ib ls-help" aria-label="Explanation of what is on screen" aria-controls="' + ids.why + '">' + icon('help') + '</button>') +
         '<div class="ls-menu-wrap"><button type="button" class="ls-ib ls-more" aria-label="More" aria-haspopup="true" aria-expanded="false" aria-controls="' + ids.menu + '">' + icon('more') + '</button>' +
@@ -775,6 +775,12 @@
         showDone();
         // The Check that had focus is gone: focus the takeaway, so a screen reader reads it next.
         if(d && inDock){ var t = doneW.querySelector('.ls-task-t'); if(t) try{ t.focus({ preventScroll: true }); }catch(e){} }
+        // a phone stacks the side panel above the picture: a finish made on the picture puts the card out of view,
+        // so bring its head (and its Next) up to the top of the screen
+        if(d && root.classList.contains('ls-phone')) setTimeout(function(){
+          var r = doneW.getBoundingClientRect();
+          if(!doneW.hidden && r.top < 0) window.scrollBy({ top: r.top - 12, behavior: reduced() ? 'auto' : 'smooth' });
+        }, 80);
       }
       return s;
     };
@@ -1481,7 +1487,7 @@
       // Start over (consistency audit 2026-11, C2): every full tool has it, first in the menu. A locked tool has
       // nothing to start over.
       if(!slim && menuO.startOver !== false && !locked){ h += item('restart', 'restart', 'Start over'); acts.restart = startOver; }
-      if(menuO.copyLink && !locked){ h += item('copy', 'link', 'Copy link to this setup'); acts.copy = copyLink; }
+      if(menuO.copyLink && !locked){ h += item('copy', 'link', 'Copy link'); acts.copy = copyLink; }
       if(!slim){ h += item('about', 'info', 'About this tool'); acts.about = function(){ s.open('about'); }; }
       if(menuO.report){
         var r = menuO.report;
@@ -1529,7 +1535,11 @@
     function copyLink(){
       var url = typeof menuO.copyLink === 'function' ? menuO.copyLink() : window.location.href;
       function fallback(){ try{ window.prompt('Copy this link', url); }catch(e){} }
-      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ say('Link copied. It reopens exactly this.'); }, fallback);
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){
+        // honest about what it carries: only a link with the setup in it (a query or a #part) reopens that setup
+        var setup = /[?#]./.test(String(url).replace(/^[^?#]*/, ''));
+        say(setup ? 'Link copied. It reopens this setup.' : 'Link copied. It opens this tool.');
+      }, fallback);
       else fallback();
     }
     function setMenu(open){

@@ -462,7 +462,7 @@ document.addEventListener('DOMContentLoaded', function(){
   dock.className = 'mn-dock';
   dock.innerHTML = '<label class="mn-pick-l" for="mnPick">Mnemonic</label><select id="mnPick" class="mn-pick">' +
     cards.map(function(c, i){ return '<option value="' + i + '">' + name(c).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</option>'; }).join('') + '</select>' +
-    '<div class="mn-nav ls-act"><button type="button" class="ls-btn mn-prev">Previous</button><span class="mn-at" aria-hidden="true"></span><button type="button" class="ls-btn mn-next">Next</button></div>';
+    '<div class="mn-nav ls-act"><button type="button" class="ls-btn mn-prev">Previous mnemonic</button><span class="mn-at" aria-hidden="true"></span><button type="button" class="ls-btn mn-next">Next mnemonic</button></div>';
   var pick = dock.querySelector('#mnPick'), prev = dock.querySelector('.mn-prev'), next = dock.querySelector('.mn-next'), at = dock.querySelector('.mn-at');
   var cur = -1, ex = null, mode = v2 ? 'explore' : 'quiz';
   if(!v2){ s.add('stage', stage); s.add('dock', dock); if(cue) s.add('why', cue); }
@@ -471,13 +471,23 @@ document.addEventListener('DOMContentLoaded', function(){
      the page, out of sight, and Back / Next stay at the dock's foot. */
   var mnPick = s.picker ? s.picker({ label: 'Mnemonic', count: true, items: cards.map(function(c, i){ return { value: String(i), label: name(c) }; }),
     onChange: function(v){ go(+v, true); } }, v2 ? 'quiz' : undefined) : null;
-  if(mnPick){ dock.querySelector('.mn-pick-l').hidden = true; pick.hidden = true; dock.querySelector('.mn-nav').classList.add('ls-push'); }
+  // the dropdown shows "3 of 19", so the count between the buttons goes (room for "Previous mnemonic" at 360 px)
+  if(mnPick){ dock.querySelector('.mn-pick-l').hidden = true; pick.hidden = true; at.hidden = true; dock.querySelector('.mn-nav').classList.add('ls-push'); }
   function task(){
     var c = cards[cur], used = c.querySelector('.used-for');
     var u = used ? used.textContent.trim().replace(/&/g, '&amp;').replace(/</g, '&lt;') : '';
     if(u && !/[.!?]$/.test(u)) u += '.';
-    return { kicker: 'Mnemonic', title: name(c).replace(/&/g, '&amp;').replace(/</g, '&lt;'), todo: u + (c.querySelector('.mn-test') ? ' Read it, then Fill the letters to test yourself.' : '') };
+    var st = c._mnState, todo = !c.querySelector('.mn-test') ? '' : !st || st.state === 'off' ? ' Read it, then Fill the letters to test yourself.'
+      : st.state === 'testing' ? ' Type what each letter stands for, then Check my answers.'
+      : ' ' + st.right + ' of ' + st.total + ' recalled. Hide my answers to read the card again, or go on to the next mnemonic.';
+    return { kicker: 'Mnemonic', title: name(c).replace(/&/g, '&amp;').replace(/</g, '&lt;'), todo: u + todo };
   }
+  stage.addEventListener('mn-state', function(e){
+    var c = e.target.closest ? e.target.closest('.card') : null;
+    if(!c) return;
+    c._mnState = e.detail;
+    if(cards[cur] === c && s.task) s.task(task(), v2 ? 'quiz' : undefined);
+  });
   function go(i, push){
     i = Math.max(0, Math.min(cards.length - 1, i));
     cur = i;

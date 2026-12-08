@@ -1264,7 +1264,7 @@
   /* ====================================================================== */
   /* Modes                                                                   */
   /* ====================================================================== */
-  var saved = null;
+  var saved = null, lastHunt = null;
   function onShow(mode, part){
     cancelRuns(); hideCue(false); tourTurn.stop(); tapSrc = null;
     var wasFind = S.mode === 'quiz' && S.part === 'find';
@@ -1277,8 +1277,11 @@
       var k0 = R.key(S.start);
       S.cur = (S.rk.filter(function(x){ return x.key === k0; })[0] || S.rk[0]).st; S.pending = []; S.pendingSt = null; S.hist = [];
       hunt.found = {}; hunt.found[k0] = 'given'; hunt.done = S.rk.length < 2; hints.reset();
+      // back from the quiz (or Explore) to a molecule already finished: its finished card again, not a reset
+      if(lastHunt && lastHunt.key === k0){ hunt.found = lastHunt.found; lastHunt = null; }
       huntPanel();
     } else if(wasFind && saved){
+      lastHunt = hunt.done ? { key: R.key(S.start), found: hunt.found } : null;
       S.cur = saved.cur; S.hist = saved.hist; S.visited = saved.visited; saved = null; S.pending = []; S.pendingSt = null; studio.done(false, 'quiz');
     }
     if(mode === 'quiz' && part === 'compare'){
@@ -1303,7 +1306,7 @@
       { value:'compare', label:'Which is more stabilized?', dock: cmpBox,
         task: function(){ return { kicker:'Test yourself', title:'Which is more stabilized?', todo:'Look at the two, then make your call.' }; } }],
     check: { label:'Quiz: 6 questions',
-      task: { kicker:'Test yourself', title:'Quiz: 6 questions', todo:'Six quick questions. The picture stays live, so use it.' } }
+      task: { kicker:'Test yourself', title:'Quiz: 6 questions', todo:'The picture stays live, so use it.' } }
   });
   /* "?" on a phone covers the whole stage: a replay or push still moving stops there (the board keeps the last form
      it fully reached), as on a mode change. On a desktop the stage stays in view beside the sheet and carries on. */

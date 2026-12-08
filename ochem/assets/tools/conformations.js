@@ -1727,7 +1727,7 @@
       { value:'chair', label:'Find the stable chair', dock: chalBox,
         task: { kicker:'Test yourself', title:'Find the more stable chair', todo:'Flip the ring until the chair shown is the better one, then commit.' } }],
     check: { label:'Quiz: 6 questions',
-      task: { kicker:'Test yourself', title:'Quiz: 6 questions', todo:'Six quick questions. The pictures stay live, so use them.' } }
+      task: { kicker:'Test yourself', title:'Quiz: 6 questions', todo:'The pictures stay live, so use them.' } }
   });
   byId('cfRefHow').addEventListener('click', function(){ studio.close(); if(S.mode === 'explore') startTour(); });
   if(window.ResizeObserver) new ResizeObserver(function(){ layoutNow(); }).observe(sceneBox);

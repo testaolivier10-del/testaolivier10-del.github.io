@@ -193,9 +193,38 @@
 
   /* ------------------------------------------------------------ opt in */
   K.on = function(s){
-    if(s && s.root){ s.root.classList.add('tk2'); sheetDialog(s); }
+    if(s && s.root && !s.root.classList.contains('tk2')){ s.root.classList.add('tk2'); sheetDialog(s); moreCue(s); }
     return s;
   };
+  /* Data below the fold of the stage (tools audit 2026-12, "data hidden in the stage"): on a phone or tablet the stage
+     takes its natural height in Test yourself too (tool-kit2.css), so the page scrolls. Where the stage still scrolls
+     inside itself (a desktop beside the side panel), its foot fades and a "More below" button shows while there is
+     more to see. No observer on the stage's inside: its size and the scroll decide. */
+  function moreCue(s){
+    var sb = s.root.querySelector('.ls-stage-body'), st = s.root.querySelector('.ls-stage');
+    if(!sb || !st) return;
+    var b = el('button', 'tk2-more', '<svg class="tk2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>More below</span>');
+    b.type = 'button'; b.hidden = true;
+    st.appendChild(b);
+    var q = 0;
+    function paint(){
+      q = 0;
+      var cs = getComputedStyle(sb), more = cs.overflowY !== 'visible' && cs.display !== 'none' && sb.scrollHeight - sb.scrollTop - sb.clientHeight > 16;
+      if(b.hidden === more){ b.hidden = !more; st.classList.toggle('tk2-scrolls', more); }
+    }
+    function queue(){ if(!q) q = requestAnimationFrame(paint); }
+    sb.addEventListener('scroll', queue, { passive: true });
+    b.addEventListener('click', function(){ sb.scrollBy({ top: Math.max(120, sb.clientHeight * 0.75), behavior: K.reduced() ? 'auto' : 'smooth' }); });
+    if(window.ResizeObserver){
+      var ro = new ResizeObserver(queue), seen = [];
+      function watch(){ Array.prototype.forEach.call(sb.children, function(c){ if(seen.indexOf(c) < 0){ seen.push(c); ro.observe(c); } }); }
+      ro.observe(sb); watch();
+      if(window.MutationObserver) new MutationObserver(function(){ watch(); queue(); }).observe(sb, { childList: true });
+    }
+    if(window.MutationObserver) new MutationObserver(queue).observe(s.root, { attributes: true, attributeFilter: ['data-mode', 'class'] });
+    window.addEventListener('resize', queue);
+    queue();
+  }
 
   /* ------------------------------------------------------------ chapter tabs */
   K.tabs = function(o){

@@ -151,7 +151,7 @@
 
     function idle(){
       el.innerHTML =
-        '<div class="tpanel tquiz">' +
+        '<div class="tpanel tquiz tquiz--idle">' +
           '<div class="tpanel__head"><span>Quiz</span></div>' +
           '<p class="tquiz__intro">' + esc(cfg.intro || 'A few questions on what this tool shows.') + '</p>' +
           '<p class="tquiz__fine">' + rounds + ' questions, answers explained as you go. ' +
@@ -256,7 +256,7 @@
       var got = results.filter(function(r){ return r.correct; }).length;
       fileRun(cfg.slug, results);
 
-      var missed = results.filter(function(r){ return !r.correct; });
+      var missed = results.filter(function(r){ return !r.correct; }), seen = {};
       var back = window.OchemStudioKit && window.OchemStudioKit.quizBack ? window.OchemStudioKit.quizBack() : null;
 
       el.innerHTML =
@@ -267,7 +267,9 @@
             ? '<p class="tquiz__fine">Worth another look:</p>' +
               '<ul class="tquiz__missed">' +
                 missed.map(function(r){
+                  // each lesson linked once, on the first question that needs it
                   var l = r.next && r.next.lesson;
+                  if(l && seen[l.href]) l = null; else if(l) seen[l.href] = 1;
                   return '<li>' + r.prompt +
                     (l ? ' <a class="tquiz__missed-go" href="' + esc(l.href) + '">' + esc(l.name) + ' lesson</a>' : '') +
                     '</li>';
