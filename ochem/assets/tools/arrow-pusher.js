@@ -859,7 +859,7 @@
     // cards at a time on a phone, so its small drawings stay readable
     var hk = S.row[0] && S.row[0].st ? Object.keys(S.row[0].st.atoms).filter(function(k){ return S.row[0].st.atoms[k].el !== 'H'; }) : [];
     var xs = hk.map(function(k){ return S.row[0].st.atoms[k].x; }), span = xs.length ? Math.max.apply(null, xs) - Math.min.apply(null, xs) : 0;
-    var big = (hk.length >= 12 || span > 170) && S.ctx !== 'any';
+    var big = (hk.length >= 12 || (span > 170 && all > 3)) && S.ctx !== 'any';
     var now = rowNow(), cap = L.phone ? (big && all > 2 ? 2 : 3) : st.w >= 900 ? 5 : 4, n = Math.min(all, cap);
     var ws = all > cap ? Math.max(0, Math.min(all - cap, (now >= 0 ? now : S.ws || 0) - Math.floor(cap / 2))) : 0;
     if(now >= 0 || all <= cap) S.ws = ws;
@@ -1675,9 +1675,11 @@
     S = boards.chal;
     whyEl.innerHTML = '';
     chal.def = def; chal.i = 0; chal.wrong = 0; chal.verdict = null; chal.shown = 0; chal.marks = null; chal.showTarget = false;
-    var st0 = startOf(def.mol);
+    var st0 = startOf(def.mol), lm = def.lib ? mechById(def.id) : null;
     chal.states = [st0];
-    def.steps.forEach(function(arr, i){ chal.states.push(stepTo(chal.states[i], arrowsOf(arr))); });
+    // a library problem: its states as Explore draws them (hand placed where the template places them)
+    if(lm){ chal.states = pathOf(lm).map(function(r){ return r.st; }); st0 = chal.states[0]; }
+    else def.steps.forEach(function(arr, i){ chal.states.push(stepTo(chal.states[i], arrowsOf(arr))); });
     reset(Mol.get(def.mol).name, st0, def.id);
     chalRow();
     hintsChal.reset();
