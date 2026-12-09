@@ -89,11 +89,9 @@ SIDE = f'''
 <p class="mk-what">The interactive lesson, or the notes if you prefer reading.</p>
 <div class="act"><a class="lp-btn gold" href="#">Continue</a><div class="lnk"><button type="button" class="lp-link">Already know it?</button><button type="button" class="lp-link">Mark done</button></div></div></div>
 <div class="lp-card mk-pace">
- <div class="mk-row"><b>Your path</b><a class="lp-link" href="#">Edit path {CHEV}</a></div>
- <p class="mk-sub">AP exam May 3 &middot; 3 to 4 hours a week</p>
- <div class="mk-row" style="margin-top:12px"><span class="mk-pill">1 topic behind</span><span class="mk-sub">On pace is the end of 1.6</span></div>
- <div class="mk-wk"><div class="mk-row"><span>This week</span><span><b>0 of 4</b> topics</span></div><div class="mk-bar"><i style="width:0%"></i></div>
- <p class="mk-sub">1.6, 1.7, the Unit 1 test, 2.1 and 2.2 &middot; about 2 h 40 min</p></div>
+ <div class="mk-row"><b>Your path</b><a class="lp-link" href="#">Edit {CHEV}</a></div>
+ <div class="mk-row" style="margin-top:10px"><span class="mk-pill">1 topic behind</span><span class="mk-sub">Exam May 3</span></div>
+ <div class="mk-wk"><div class="mk-row"><span>This week</span><span><b>0 of 4</b> topics</span></div><div class="mk-bar"><i style="width:0%"></i></div></div>
 </div>
 <nav class="mk-ways" aria-label="Other ways to study"><a href="#">Practice</a><a href="#">Review</a><a href="#">Exams</a></nav>
 </aside>'''
