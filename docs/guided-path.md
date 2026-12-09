@@ -259,3 +259,18 @@ bars; the pace math moves to Progress), finished stops folded into coloured dots
 a dashed "End of this week's goal" line. A winding trail, B straight trail, C one line of dots per unit (whole
 course on one screen). Mark done moves into the lesson and notes pages (decision to confirm with the owner).
 Independent review done and its fixes applied.
+
+## Course home round 4 (owner 2026-12-08: start over on the current layout; plan approved, in review)
+
+Owner set aside rounds 2 and 3 (new layouts). Keep today's home (side column, winding path, unit list), clean it up,
+and build in the plan he approved: setup (how are you using LevlPrep: class on LevlPrep, alongside a school class,
+on my own with a date, just learning, not sure; time a week; where to start with an optional 5 question check; for
+solo students, lesson first or questions first), every step skippable with Not sure; the plan (each topic comes back
+3 times: its practice, a mixed review about a week later, again a few weeks later; review gap scaled to the time to
+the exam; practice 8 questions, mixed review 12 after every 4 lessons and at unit end, unit test about 20, AP free
+response; practice exams as in the Path rules; last 4 weeks exam prep); completion per stop; ahead or behind with an
+"On pace is here" tag on the path; scores coloured on every done stop; this week ringed up to a goal line. Side
+column must fit with no scroll of its own (today hub.css gives it overflow-y:auto); on phones it goes on top.
+Artifact `UeN3yngPeRxYZv2g6R1WQA`; generator `scripts/path-redesign/mk39.py` (mockups `bio/_ph4-*.html`, not
+committed; draws with a copy of path.js's track code). Independent review done and fixes applied. Open: whether
+skills count toward "every 4 lessons" (the mockup counts them).
