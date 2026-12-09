@@ -2681,7 +2681,10 @@ function calibrationText(course) {
 
 
 const FRQ_COURSES = ['apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'apmacro', 'apmicro', 'aphug'];
-const DAILY_CAP = 10;
+// A hidden fair-use guard, not a visible limit (owner 2026-12-09: Premium gets the grader without a limit it can feel).
+const DAILY_CAP = 50;
+// Courses whose accuracy eval has passed; the rest grade for the owner only until theirs does.
+const LIVE_COURSES = ['apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv'];
 const DEFAULT_MODEL = 'claude-haiku-5-5';
 // Bump when the instructions, the schema or the checks change in a way that
 // should not reuse an old grade. The rubric's own text is hashed in as well.
@@ -3221,7 +3224,7 @@ async function gradeRoute(request, env, { now = Date.now(), later, fetcher } = {
   const user = await sessionUser(env, token);
   if (!user) return { status: 401, body: { error: 'Your session has expired. Sign in again.', fallback: 'self' } };
   const owner = await isOwnerEmail(user.email);
-  if (mode === 'owner' && !owner) return { status: 404, body: { error: 'The AI grader is not turned on.', fallback: 'self' } };
+  if ((mode === 'owner' || !LIVE_COURSES.includes(course)) && !owner) return { status: 404, body: { error: 'The AI grader is not turned on.', fallback: 'self' } };
   if (!owner) {
     const premium = await hasPremium(env, user.id, course, now);
     if (premium === null) return { status: 503, body: { error: 'Couldn’t check your pass. Try again.', fallback: 'self' } };
@@ -3243,7 +3246,7 @@ async function gradeRoute(request, env, { now = Date.now(), later, fetcher } = {
 
   const left = await takeGrade(env, user.id);
   if (left === null) return { status: 503, body: { error: 'Couldn’t check today’s grades. Try again.', fallback: 'self' } };
-  if (left < 0) return { status: 429, body: { error: `You have used today’s ${DAILY_CAP} AI grades. They reset at midnight UTC.`, fallback: 'self', capped: true } };
+  if (left < 0) return { status: 429, body: { error: 'That is a lot of grading for one day. Score this one yourself with the rubric below; the AI grader is back tomorrow.', fallback: 'self', capped: true } };
 
   const deadline = now + ROUTE_BUDGET_MS;
   const claude = await gradeWithClaude(env, f, answers, course, fetcher, Math.max(deadline, Date.now() + MIN_CLAUDE_MS + BACKUP_RESERVE_MS));

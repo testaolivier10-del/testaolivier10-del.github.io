@@ -1,8 +1,10 @@
 # AI free-response grader (AP® courses)
 
 Status file for "Grade my answer" on the FRQ pages of AP® Biology, Chemistry, Physics 1, Calculus AB,
-Statistics and Environmental Science. Branch `claude/frq-grader`. **Shipped OFF**: nothing changes for students
-until the accuracy eval passes and the owner flips the switches below.
+Statistics and Environmental Science. **LIVE for Premium since 2026-12-09** (owner: every Premium student, no
+limit they can feel) in the six courses whose eval passed (`LIVE_COURSES` in the Worker, `LIVE` in the page
+component). Macro, Micro and Human Geography grade for the owner only until their eval cases are run; Psychology,
+Precalculus and Calculus BC are not in `FRQ_COURSES` yet. The daily cap is now a hidden fair-use guard of 50.
 
 ## Owner's decisions (2026-10-20)
 
@@ -191,3 +193,8 @@ used. A rising `backup` share means credits are out or Claude is failing; check 
   limit: plan is to drop the visible 10 a day cap for a hidden fair-use guard (about 50 a day), rerun the eval for
   the courses added since October, add Psychology, Precalculus and Calculus BC, add the privacy line, then switch on.
   Still to do: the database file (needs the owner's yes, then applied through the Supabase connection).
+- 2026-12-09: launched. Migration applied through the Supabase connection; `FRQ_GRADER = "on"` in wrangler.toml;
+  `ENABLED = true` with the `LIVE` list; cap 10 -> 50 with a gentle message and no number shown; privacy page gained
+  the grader paragraph and Anthropic in both processor lists. Next: run eval cases 37-48 (Macro, Micro, Human
+  Geography) and add them to both live lists; author conventions, calibration and eval cases for Psychology,
+  Precalculus and Calculus BC.
