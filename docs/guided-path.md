@@ -235,3 +235,16 @@ Premium, phone or laptop.
     sign in, done on either counts as done.
 Also agreed (2026-12-08): every stop's finish line is completion, never mastery; work done outside the path counts;
 a teacher sees who is ahead or behind on the class path.
+
+## Path redesign round 2 (2026-12-08, in review)
+
+Built on the "Path rules" above. Artifact `Wd5VBrrqL2zMKrfea9MUpv` ("Course path, round 2"); generator
+`scripts/path-redesign/mk37.py` (mockups `bio/_pr-*.html`, `nremt/_pr-*.html`, not committed). Three designs: A one
+winding path, B a list grouped by week, C units on the side plus the B list. Same in all: one place only (the next
+stop is a big card on the path with Continue, Already know it?, Mark done), the Your path card (goal, ahead or
+behind, topics done, pace that finishes new topics 4 weeks before the exam, this week's share), this week marked on
+the path up to "This week's goal ends here", finished stops folded with the last two shown, a "Unit 2 starts" divider
+when the week crosses a unit. Weekly goal: the pace rounded up (AP Biology 3.3 a week gives 4 topics, which also
+closes 1 behind). Samples: AP Biology 5 of 61, 1 behind, 11 stops this week (about 2 h 40 min); NREMT 7 of 40,
+planned Feb 20, 2 ahead, 12 stops (about 3 h 35 min). Independent review done; its fixes applied (unit divider,
+NREMT review after chapter 12, planned date shown, three AP practice exams, phone layout).
