@@ -289,3 +289,9 @@ Owner decisions after round 4 (2026-12-08):
    (recent answers weigh more, harder questions count more, repeats count less, 100% needs right answers on 2 or
    more separate days). Waiting on owner OK.
 4. "Already know it?" runs a quick 3 question check first.
+More owner answers (2026-12-08, late): 5 class mode as described, yes. 6 exam prep: "on pace" must include the prep
+weeks; how long prep lasts follows research and depends on whether the student has been through everything. 7 catch-up
+plan: dropped (owner: unnecessary; the ahead/behind line stays). 8 warm-up after time away: dropped for now (mixed
+reviews already bring back older topics). 9 starting check: never forced; a student who says they covered units gets
+an offer ("take a quick check to make sure"); covered topics count as done with no colour until answered. 10 wins:
+yes. 12 A&P and ochem several exam dates: yes. 11 NREMT: explained again in the chat.
