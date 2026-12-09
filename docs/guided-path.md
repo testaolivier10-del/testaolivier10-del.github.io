@@ -248,3 +248,14 @@ when the week crosses a unit. Weekly goal: the pace rounded up (AP Biology 3.3 a
 closes 1 behind). Samples: AP Biology 5 of 61, 1 behind, 11 stops this week (about 2 h 40 min); NREMT 7 of 40,
 planned Feb 20, 2 ahead, 12 stops (about 3 h 35 min). Independent review done; its fixes applied (unit divider,
 NREMT review after chapter 12, planned date shown, three AP practice exams, phone layout).
+
+## Path redesign round 3 (2026-12-08, in review)
+
+Owner rejected round 2: too long and busy, too much text, top card too much, did not feel like a path. Round 3:
+artifact `7bNs7bY1c6tormR3GmLQJF`, generator `scripts/path-redesign/mk38.py` (mockups `_p3-*.html`, not committed).
+Changes: one stop per topic (lesson then 8 practice questions inside it), only the next stop has words (a bubble
+with name, minutes, Start, Already know it?), a slim top line (exam date, ahead or behind, this week's topics as
+bars; the pace math moves to Progress), finished stops folded into coloured dots, this week ringed in yellow up to
+a dashed "End of this week's goal" line. A winding trail, B straight trail, C one line of dots per unit (whole
+course on one screen). Mark done moves into the lesson and notes pages (decision to confirm with the owner).
+Independent review done and its fixes applied.
