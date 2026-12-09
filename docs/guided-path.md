@@ -274,3 +274,8 @@ column must fit with no scroll of its own (today hub.css gives it overflow-y:aut
 Artifact `UeN3yngPeRxYZv2g6R1WQA`; generator `scripts/path-redesign/mk39.py` (mockups `bio/_ph4-*.html`, not
 committed; draws with a copy of path.js's track code). Independent review done and fixes applied. Open: whether
 skills count toward "every 4 lessons" (the mockup counts them).
+Round 4 owner edits (2026-12-08): simpler Up next card (stop, time, Continue, Already know it?; Mark done moves to
+the end of lesson and notes pages) and Your path card (ahead or behind, exam date, this week bar). Tap any stop to go
+straight to it, with a button press (the dot sinks). Tapping a yellow or red done stop opens a card with the score
+and "Improve it" (8 questions on that topic, misses first); those labels also say "Improve". Unit headers get a
+progress bar under "k of n topics" (owner liked it from round 2).

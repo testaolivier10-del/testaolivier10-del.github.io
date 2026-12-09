@@ -62,12 +62,13 @@ function track(stops, base, W, more){
     var right = wide && p[0] >= W / 2, off = st === 'now' ? 58 : 44;
     var lab = wide ? (right ? 'right:' + (W - p[0] + off) + 'px;text-align:right' : 'left:' + (p[0] + off) + 'px') : 'left:' + (p[0] + off) + 'px;right:0';
     var col = '', small;
-    if(st === 'done'){ if(s[3] == null) { col = 'background:#7C8796'; small = K[s[0]] + ' &middot; done'; } else { var t = tier(s[3]); col = 'background:' + t[0]; small = K[s[0]] + ' &middot; <i class="sc" style="background:'+t[0]+'"></i>' + t[1] + ' ' + s[3] + '%%'; } }
+    if(st === 'done'){ if(s[3] == null) { col = 'background:#7C8796'; small = K[s[0]] + ' &middot; done'; } else { var t = tier(s[3]); col = 'background:' + t[0]; small = K[s[0]] + ' &middot; <i class="sc" style="background:'+t[0]+'"></i>' + t[1] + ' ' + s[3] + '%%' + (s[3] < 80 ? ' &middot; <u>Improve</u>' : ''); } }
     else if(st === 'now') small = 'You are here &middot; ' + s[2] + ' min';
     else small = K[s[0]] + ' &middot; ' + s[2] + ' min';
     var pace = gi === D.pace ? '<span class="pk">On pace is here</span>' : '';
-    var out = '<button type="button" class="lp-s ' + (s[0]==='frq'?'test':s[0]) + ' ' + st + (wk ? ' wk' : '') + '" style="left:'+p[0]+'px;top:'+p[1]+'px"><span class="dot"'+(col?' style="'+col+'"':'')+'>' + face(s, st, gi) + '</span></button>' +
+    var out = '<button type="button" data-gi="'+gi+'" class="lp-s ' + (s[0]==='frq'?'test':s[0]) + ' ' + st + (wk ? ' wk' : '') + '" style="left:'+p[0]+'px;top:'+p[1]+'px"><span class="dot"'+(col?' style="'+col+'"':'')+'>' + face(s, st, gi) + '</span></button>' +
       '<p class="lp-sl ' + st + '" style="top:'+p[1]+'px;'+lab+'"><small>' + small + '</small>' + s[1] + pace + '</p>';
+    if(gi === POP && st === 'done' && s[3] != null && s[3] < 80){ var t2 = tier(s[3]); out += '<div class="mk-pop" style="top:'+(p[1]+44)+'px;left:'+Math.max(8, Math.min(W - 288, p[0] - 140))+'px"><p class="lp-k"><i class="sc" style="background:'+t2[0]+'"></i>'+t2[1]+' &middot; '+s[3]+'%% right</p><b>'+s[1]+'</b><p class="m">8 questions on this topic, the ones you missed first &middot; 10 min</p><a class="lp-btn gold" href="#">Improve it</a><a class="lp-link" href="#">Open the lesson again</a></div>'; }
     if(gi === D.wend - 1) out += '<div class="wkline" style="top:' + (p[1] + gap / 2) + 'px"><span>This week&rsquo;s goal ends here &middot; 4 topics and the Unit 1 test</span></div>';
     return out;
   }).join('');
@@ -77,6 +78,11 @@ function draw(){
   var bs = document.querySelectorAll('.mk-trw'); var base = 0;
   D.u.forEach(function(stops, k){ var b = bs[k]; var W = Math.round(b.clientWidth); b.innerHTML = track(stops, base, W, k < D.u.length - 1); base += stops.length; });
 }
+var POP = 8;
+document.addEventListener('click', function(e){ var b = e.target.closest('.lp-s'); if(!b) { if(!e.target.closest('.mk-pop')){ POP = -1; draw(); } return; }
+  var gi = +b.getAttribute('data-gi'); var all = [].concat.apply([], D.u); var s = all[gi];
+  if(gi < D.done && s[3] != null && s[3] < 80){ POP = gi; draw(); return; }
+  b.classList.add('go'); });
 draw(); var t; addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(draw, 100); });
 })();
 ''' % (STOPS_JS, json.dumps(KIND), json.dumps(LEN))
@@ -100,11 +106,12 @@ def heads():
     out = ''
     for i, u in enumerate([u for u in BIO['units'] if u['label'] != 'Skills']):
         n = sum(1 for t in BIO['topics'] if t['u'] == BIO['units'].index(u))
-        c = '5 of 7 topics' if i == 0 else f'{n} topics'
+        d = 5 if i == 0 else 0
+        c = (f'{d} of {n} topics' if i < 2 else f'{n} topics') + (f'<span class="mk-mb"><i style="width:{d / n * 100:.0f}%"></i></span>' if i < 2 else '')
         op = ' open' if i < 2 else ''
         w = u.get('w', '')
         out += (f'<details class="lp-u"{op}><summary class="lp-uh{" cur" if i == 0 else ""}"><span class="n">{i + 1:02d}</span>'
-                f'<span class="t"><small>{u["label"]} &middot; {w} of exam</small><b>{u["title"]}</b></span><span class="c">{c}</span></summary>'
+                f'<span class="t"><small>{u["label"]} &middot; {w} of exam</small><b>{u["title"]}</b></span><span class="c mk-c">{c}</span></summary>'
                 + ('<div class="lp-trw mk-trw"></div>' if i < 2 else '<div class="lp-trw"></div>') + '</details>')
     return out
 
@@ -125,15 +132,20 @@ CSS = '''
 .mk-wk{margin-top:14px;border-top:1px solid #EEF1F5;padding-top:12px;font:800 14px var(--font-ui)}
 .mk-bar{height:9px;border-radius:99px;background:#EEF1F5;margin:8px 0 2px;overflow:hidden}.mk-bar i{display:block;height:100%;background:var(--gold)}
 .mk-ways{display:flex;gap:8px;margin-top:2px}.mk-ways a{flex:1;text-align:center;font:800 14px var(--font-ui);color:var(--ink);background:#fff;border:1.5px solid #E3E8EF;border-radius:12px;padding:10px 4px;text-decoration:none}
+.mk-c{display:grid!important;gap:6px;min-width:150px;text-align:right}.mk-mb{display:block;height:8px;border-radius:99px;background:#EEF1F5;overflow:hidden}.mk-mb i{display:block;height:100%;background:#2E8B57;border-radius:99px}
+.lp-s .dot{transition:transform .12s ease,box-shadow .12s ease}.lp-s.todo .dot{box-shadow:0 5px 0 #D5DBE3}.lp-s:hover .dot{transform:translateY(-2px)}.lp-s:active .dot,.lp-s.go .dot{transform:translateY(4px) scale(.96);box-shadow:0 1px 0 rgba(0,0,0,.2)!important}
+.lp-sl u{text-decoration:underline;text-underline-offset:2px;color:var(--ink)}
+.mk-pop{position:absolute;z-index:5;width:280px;background:#fff;border:1.5px solid #E3E8EF;border-radius:16px;padding:14px 16px;box-shadow:0 14px 34px rgba(11,26,51,.18);font-family:var(--font-ui)}.mk-pop .sc{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.mk-pop b{display:block;font:900 16px var(--font-ui);margin:2px 0 4px}.mk-pop .m{font:700 13px/1.4 var(--font-ui);color:var(--muted);margin:0 0 10px}.mk-pop .lp-btn{display:block;text-align:center}.mk-pop .lp-link{display:block;text-align:center;margin-top:8px;font-weight:800}
+.mk-home .lp-hside{width:100%}
 .lp-phead{flex-wrap:wrap}.mk-key{flex-basis:100%;display:flex;gap:12px;flex-wrap:wrap;font:700 12.5px var(--font-ui);color:var(--muted);margin:2px 4px 12px}
 .mk-key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}.mk-key i.r{background:#fff;box-shadow:0 0 0 3px #F5C842}
-.lp-s.wk .dot{box-shadow:0 0 0 6px #FFE38A!important}
+.lp-s.wk .dot{box-shadow:0 5px 0 #E8C866,0 0 0 6px #FFE38A!important}.lp-s.wk:active .dot,.lp-s.wk.go .dot{box-shadow:0 1px 0 #E8C866,0 0 0 6px #FFE38A!important}
 .lp-s.frq .dot{width:64px;height:64px;border-radius:18px;border:0;background:#0B1A33;color:var(--gold)}
 .lp-sl .sc{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}
 .lp-sl .pk{display:inline-block;margin-left:8px;font:800 11.5px var(--font-ui);letter-spacing:0;text-transform:none;background:#9A6400;color:#fff;border-radius:99px;padding:3px 9px;vertical-align:2px}
 .wkline{position:absolute;left:0;right:0;height:0;border-top:2px dashed #E0A526;z-index:0}
 .wkline span{position:absolute;left:50%;top:-12px;transform:translateX(-50%);background:#FFFBEA;border:1.5px solid #F1D27A;border-radius:99px;padding:3px 12px;font:800 12.5px var(--font-ui);color:#7A5300;white-space:nowrap}
-@media(max-width:899px){.mk-home{display:flex!important;flex-direction:column}.mk-home .lp-hside{position:static!important;order:-1}
+@media(max-width:899px){.mk-home>.lp-hpath,.mk-home>.lp-hside{width:100%!important;min-width:0;max-width:100%;box-sizing:border-box}.mk-c{min-width:90px!important}.mk-home .lp-phead>div{min-width:0;flex:1 1 100%}.mk-home .lp-h2{white-space:normal}.mk-home{display:flex!important;flex-direction:column}.mk-home .lp-hside{position:static!important;order:-1}
  .lp-uh small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wkline span{left:auto;right:8px;transform:none}}
 .sticky-cta{display:none!important}.course-nav,#site-header{position:static!important}#levlBottomNav{position:static!important}
 '''
