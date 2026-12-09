@@ -966,7 +966,8 @@ const BUDGETS = [
   // 15 -> 16: the "For schools" section (docs/apbio-spec.md decision 20).
   /* 16 -> 16.6: the privacy page now describes the analytics added 2026-10-20. */
   /* 16.6 -> 17.3: the "Teacher classes" section, what a teacher sees and how it is deleted (docs/teacher-classes.md). */
-  ['privacy.html', 17.3],
+  /* 17.3 -> 17.8: the AI free-response grader for Premium and Anthropic as its processor (docs/frq-grader.md). */
+  ['privacy.html', 17.8],
 ];
 
 /* Files fetched at RUNTIME by JavaScript, which the reference walk above
