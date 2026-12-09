@@ -170,3 +170,68 @@ operations), Your path and Edit path kept. A: the winding path with finished sto
 unit as a checklist. C: a course strip to the exam date, then Up next and the next three stops. Independent review
 fixed: NREMT has no unit tests, B's phone layout, a Path/List toggle (against the one-view decision), Mark done on
 every Up next, phone order (path first), "Up next · lesson".
+
+## Path rules (owner 2026-12-08, agreed before round 2 mockups)
+Round 1 above was set aside: the owner wants how it works, what it shows and how it looks thought through first.
+Agreed rules (owner answers in brackets where he changed or confirmed something):
+
+Who it covers: AP students (alone, in a LevlPrep class, in a school class not on LevlPrep), NREMT (in a course, or
+waiting to test), A&P and ochem (several class exams), crammers, students with no date; signed in or not, free or
+Premium, phone or laptop.
+
+1. Setup, three questions, each with "not sure", all skippable. (a) What are you studying for: an exam on a set date
+   (AP date prefilled; NREMT date or "not booked yet" then "about when": within a month, 1 to 3 months, later); my
+   class exams (A&P, ochem: add dates any time); my LevlPrep class (code; prefilled if joined); a school class not on
+   LevlPrep (the unit it is on now, optional next test date); just learning (course order, no pace). (b) Time a week:
+   1 to 2 h, 3 to 4, 5 or more, not sure (= 3 to 4). (c) Where to start: the beginning, or tick units covered.
+   Skipped setup: course order, no pace, a small "Set your exam date" link. Exam under 3 weeks away: offers cramming
+   (weakest first). Date passed: asks for a new date or "just reviewing". Signed out: saved on the device, joined to
+   the account at sign in.
+2. Starting check: optional, only for ticked units, 5 questions per unit. Right answers mark the topic "already know
+   it" (done, still open); missed topics stay on the path; skipped check: ticked units count as done and their topics
+   go into mixed reviews.
+3. Stops and when each is done (never needs a passing score; Already know it / Mark done everywhere): Learn (lesson
+   or notes: lesson finished, notes read to the end, or Mark done); Practice (one topic, every question answered);
+   Mixed review (every question answered); Unit test, or Section check for NREMT (submitted); Full practice exam
+   (submitted, even partly); Free response, AP only (submitted).
+4. Length, shown on every stop ("about 12 min"): Practice 8 questions, Mixed review 12, Unit test about 20, full exam
+   real length or a half version.
+5. [Owner: one place only.] No separate "Today" box: the path itself is the one place that shows what to do now.
+   How this week's share shows on the path is a design question for the mockups.
+6. [Owner: follow the research.] Mixed reviews fixed in place (one every 4 Learn stops and one at each unit's end),
+   smart inside: missed questions first, then topics untouched for 5 weeks, then a few from earlier units (spacing and
+   interleaving research). First unit with nothing missed: reviews that unit.
+7. [Owner: follow the research.] Full practice exams: AP three (halfway, then two in the last 4 weeks, 7 days apart);
+   NREMT three in the last 4 weeks, 5 days apart; A&P and ochem a practice test 3 to 5 days before each class exam
+   entered. Under 4 weeks left: fewer, still days apart. No date: halfway and end of course.
+8. Last 4 weeks before the exam are Exam prep: mixed reviews of the weakest topics, the practice exams, and any topics
+   not done, highest exam weight first.
+9. Finished early: straight into Exam prep. No date: "Course complete" plus a weekly mixed review.
+10. Pace source: LevlPrep class = the teacher's date per unit; school class not on LevlPrep = the unit given, at the
+    usual pace, asking "still on Unit n?" every 2 weeks; exam date = new topics finished 4 weeks before, spread evenly;
+    college class exams = each block's topics finished 5 days before that exam; no date = no pace.
+11. Class pace and exam pace disagree: the class runs the path; one line if the exam pace says behind.
+12. Ahead or behind: one line counted in Learn stops ("On pace", "2 topics ahead", "3 topics behind") and a marker on
+    the path. 3 or more behind: a catch-up plan for the week (topics to go faster on, this week's target); nothing is
+    deleted.
+13. Time away: 7 or more days, the first stop is a 5-question warm-up on the last topics done; 30 or more days, also
+    asks whether the date or class changed. No penalty, no "you missed X days".
+14. Score on a stop: % right on that stop's questions as a color, strong 80%+, okay 55 to 79%, needs work under 55%;
+    tap for the %. Notes only: done without a color (the interactive lesson's questions give a score). Redone: latest.
+15. Scores do not fade; a topic untouched for 5 weeks gets "due for review" and goes into the next mixed review.
+16. Wins: a check and a short line per stop; a summary card per unit; "Weekly goal met". No daily streak (broken
+    streaks make students more likely to quit; Khan Academy retired its streak).
+17. Missed days: nothing turns red; the pace line and plan update.
+18. Class students can add their own stops; teacher stops are marked with the class name and cannot be removed.
+19. Leaving a class keeps everything done and asks for an exam date; two classes in one course: pick which sets the
+    path; each course has its own path.
+20. AP: one exam date (prefilled), unit tests, free response stops, skills where first needed. NREMT: section checks,
+    adaptive practice exams near the end, pace from "about when" if not booked. A&P and ochem: several exam dates,
+    each block ends with a practice test 3 to 5 days before its exam; no dates, course order.
+21. No stop is ever locked; a Premium lesson stop finishes with the free notes and practice. Free daily question
+    limits still apply: the stop says so and keeps the place.
+22. Study reminders (opt-in, as today) say what is left this week.
+23. Saved to the account (new: today the path is on the device only); signed out it stays on the device and merges at
+    sign in, done on either counts as done.
+Also agreed (2026-12-08): every stop's finish line is completion, never mastery; work done outside the path counts;
+a teacher sees who is ahead or behind on the class path.
