@@ -22,15 +22,17 @@
    sign-in are all checked there. */
 (function(){
   'use strict';
-  var ENABLED = false;
+  var ENABLED = true;
+  // Courses whose accuracy eval has passed (docs/frq-grader.md). Others show the grader only in owner try mode.
+  var LIVE = { apbio: 1, apchem: 1, apphys: 1, apcalc: 1, apstat: 1, apenv: 1 };
   var ENDPOINT = 'https://api.levlprep.com'; // site-config:API_URL
   var TRY_KEY = 'levlprep_frq_grader_try';
 
   // ?frqtry=1 (or 0) sets the same flag, so the owner can try it from a
   // phone, where there is no console. Only shows the button; the Worker
   // still grades for his account only while FRQ_GRADER = "owner".
-  function enabled(){
-    if(ENABLED) return true;
+  function enabled(course){
+    if(ENABLED && LIVE[course]) return true;
     try{
       var m = /[?&]frqtry=([01])/.exec(location.search);
       if(m){ if(m[1] === '1') localStorage.setItem(TRY_KEY, '1'); else localStorage.removeItem(TRY_KEY); }
@@ -129,13 +131,13 @@
   }
 
   function mount(box, o){
-    if(!box || !o || !o.f || !enabled()) return false;
+    if(!box || !o || !o.f || !enabled(o.course)) return false;
     style();
     var course = o.course, f = o.f, busy = false;
     box.className = (box.className ? box.className + ' ' : '') + 'fg-box';
     box.innerHTML = '<div class="fg-head"><button type="button" class="btn-press alt" data-fg="go">Grade my answer</button>' +
       (window.LevlPremium && window.LevlPremium.badge ? window.LevlPremium.badge(course) : '') + '</div>' +
-      '<p class="fg-note">An AI estimate, point by point against the rubric, quoting your own words for each point it gives. Up to 10 a day with Premium. The rubric and your self-score stay right below.</p>' +
+      '<p class="fg-note">An AI estimate, point by point against the rubric, quoting your own words for each point it gives. The rubric and your self-score stay right below.</p>' +
       '<p class="fg-status" role="status" aria-live="polite"></p><div class="fg-result"></div>';
     var btn = box.querySelector('[data-fg="go"]');
     var status = box.querySelector('.fg-status');
