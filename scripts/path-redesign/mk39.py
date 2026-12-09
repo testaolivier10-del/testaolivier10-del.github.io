@@ -85,9 +85,8 @@ CHEV = '<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path
 
 SIDE = f'''
 <aside class="lp-hside mk-side" aria-label="Your next step">
-<div class="lp-card lp-selc mk-up"><p class="lp-k">Up next &middot; Lesson &middot; about 15 min</p><h3>1.6 Nucleic Acids</h3>
-<p class="mk-what">The interactive lesson, or the notes if you prefer reading.</p>
-<div class="act"><a class="lp-btn gold" href="#">Continue</a><div class="lnk"><button type="button" class="lp-link">Already know it?</button><button type="button" class="lp-link">Mark done</button></div></div></div>
+<div class="lp-card lp-selc mk-up"><p class="lp-k">Up next &middot; 15 min</p><h3>1.6 Nucleic Acids</h3>
+<div class="act"><a class="lp-btn gold" href="#">Continue</a><div class="lnk"><button type="button" class="lp-link">Already know it?</button></div></div></div>
 <div class="lp-card mk-pace">
  <div class="mk-row"><b>Your path</b><a class="lp-link" href="#">Edit {CHEV}</a></div>
  <div class="mk-row" style="margin-top:10px"><span class="mk-pill">1 topic behind</span><span class="mk-sub">Exam May 3</span></div>
@@ -118,7 +117,7 @@ PATH = f'''<section class="lp-hpath" aria-labelledby="mkTitle">
 
 CSS = '''
 .mk-home .lp-hside{position:sticky!important;max-height:none!important;overflow:visible!important}
-.mk-up .lp-k{color:#A16207}.mk-up h3{margin:4px 0 2px}.mk-what{font:700 14px/1.4 var(--font-ui);color:var(--muted);margin:0 0 12px}
+.mk-up .lp-k{color:#A16207}.mk-up h3{margin:4px 0 12px}.mk-what{font:700 14px/1.4 var(--font-ui);color:var(--muted);margin:0 0 12px}
 .mk-pace{padding:16px 18px!important}.mk-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .mk-pace b{font:900 17px var(--display,var(--font-ui))}.mk-pace .lp-link{display:inline-flex;align-items:center;gap:4px;font-weight:800}
 .mk-sub{font:700 13.5px/1.4 var(--font-ui);color:var(--muted);margin:2px 0 0}
