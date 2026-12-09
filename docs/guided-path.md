@@ -295,3 +295,11 @@ plan: dropped (owner: unnecessary; the ahead/behind line stays). 8 warm-up after
 reviews already bring back older topics). 9 starting check: never forced; a student who says they covered units gets
 an offer ("take a quick check to make sure"); covered topics count as done with no colour until answered. 10 wins:
 yes. 12 A&P and ochem several exam dates: yes. 11 NREMT: explained again in the chat.
+Owner answers (2026-12-09): free response stops: students self-score now; owner wants the AI grader for every Premium
+student with no visible limit and little work or money for him (proposal in the chat and in docs/frq-grader.md).
+Weeks start Monday; after the exam date "How did it go?" plus new date or just reviewing; signed out: one quiet
+"Sign in to keep your path on every device" line. Agreed as proposed: open scrolled to Up next, one mastery number
+everywhere (path, improve card, Progress), work outside the path counts, Premium lesson stops finish with free notes
+and practice and daily limits keep the place, editing the plan keeps everything done, teachers see ahead/behind,
+reminders say what is left this week, keyboard and screen reader support and reduced motion, path saved to the
+account.
