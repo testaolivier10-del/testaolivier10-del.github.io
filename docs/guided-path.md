@@ -153,3 +153,20 @@ suggestion (`ochem/assets/lesson-engine.js`), the "Next lesson" line under every
 keep them). A&P: the extra next-step box after "Lesson complete" is gone. AP lessons keep the share row and the
 "Question set for this topic" link under the step (not decided yet).
 
+
+## Path redesign (owner 2026-12-08, round 1 in review)
+https://claude.ai/artifact/2Le8R4pD1tEbkXQPpki6bL (`scripts/path-redesign/mk36.py`; pages `<course>/_ph-*.html`, ignored
+by git). One layout for all 15 homes, shown in AP Biology and NREMT. Reader questions: what do I do now; how far along
+am I and am I on pace; what is next and can I go elsewhere. Research: Duolingo's 2022 path (a single path answered
+"am I using it right?", but learners missed choosing and seeing their progress areas), Khan Academy Reimagined (course
+progress summary; Path and List views; Start or Continue per unit), Brilliant (start where you want). Today's page:
+every finished stop stays on the winding path, so Up next is far down; unit counts ("5 of 7 topics") ignore skills and
+practice stops; NREMT sections are named after their first chapter. All three: Up next first (Continue, Already know
+it?, Mark done), "N of 61 topics done" with a weekly pace from the exam date (new: path.js `pace()` gives minutes a
+day only in cramming; a two-week buffer before the exam is an owner decision), exam weight and a bar per unit, NREMT
+sections renamed (Foundations of EMS; Airway and patient assessment; Communication, medicines and medical
+emergencies; Poisoning, behavioral emergencies and trauma; Trauma, environment, pregnancy, special patients and
+operations), Your path and Edit path kept. A: the winding path with finished stops folded into one line. B: the open
+unit as a checklist. C: a course strip to the exam date, then Up next and the next three stops. Independent review
+fixed: NREMT has no unit tests, B's phone layout, a Path/List toggle (against the one-view decision), Mark done on
+every Up next, phone order (path first), "Up next · lesson".
