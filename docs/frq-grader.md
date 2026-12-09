@@ -186,3 +186,8 @@ used. A rising `backup` share means credits are out or Claude is failing; check 
   its own failure, cache key on the exact prompt text, copy for a timed-out request, disabled checkboxes left
   alone. Key staged from the owner's laptop (kept in /root/.lpkey, never printed or committed). Eval run: both models
   pass; Haiku 5.5 chosen. CI green. Flag off; the owner turns it on (steps above).
+- 2026-12-09: checked in the Cloudflare dashboard: the Worker already has the `ANTHROPIC_API_KEY` secret and
+  `FRQ_GRADER = owner`, so key steps 1 and 2 are done. Owner wants every Premium student to have it with no visible
+  limit: plan is to drop the visible 10 a day cap for a hidden fair-use guard (about 50 a day), rerun the eval for
+  the courses added since October, add Psychology, Precalculus and Calculus BC, add the privacy line, then switch on.
+  Still to do: the database file (needs the owner's yes, then applied through the Supabase connection).
