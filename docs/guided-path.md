@@ -279,3 +279,13 @@ the end of lesson and notes pages) and Your path card (ahead or behind, exam dat
 straight to it, with a button press (the dot sinks). Tapping a yellow or red done stop opens a card with the score
 and "Improve it" (8 questions on that topic, misses first); those labels also say "Improve". Unit headers get a
 progress bar under "k of n topics" (owner liked it from round 2).
+Owner decisions after round 4 (2026-12-08):
+1. Lesson and practice stay two stops; the practice is always needed.
+2. Follow the research on mixed reviews: proposed to place them by time, not by count (one at the end of each week's
+   goal and one at each unit end; questions from topics about 1 week back and about 3 to 5 weeks back). Skills are
+   topics like any other. Waiting on owner OK.
+3. A stop's colour is a mastery score, not a test grade: built from every question answered on that topic anywhere
+   (lesson, practice, reviews, tests, exams), can always reach 100%, goes up and down. Proposed model in the chat
+   (recent answers weigh more, harder questions count more, repeats count less, 100% needs right answers on 2 or
+   more separate days). Waiting on owner OK.
+4. "Already know it?" runs a quick 3 question check first.
