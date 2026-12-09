@@ -1065,6 +1065,40 @@
      listener is attached everywhere and costs nothing where it never fires. */
   watchForInstall();
 
+  /* Page switching: hover prefetch and the slow-click loading bar (docs/page-switching.md). */
+  (function(){
+    try{
+      if(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules') && !document.querySelector('script[type=speculationrules]')){
+        var sr = document.createElement('script');
+        sr.type = 'speculationrules';
+        sr.textContent = '{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank],[download],[data-no-prefetch]"}},{"not":{"href_matches":"/premium/*"}}]},"eagerness":"moderate"}]}';
+        document.head.appendChild(sr);
+      }
+    }catch(e){}
+    var bar = null, timer = null;
+    function hideBar(){ clearTimeout(timer); timer = null; if(bar){ bar.remove(); bar = null; } }
+    function showBar(){
+      if(bar) return;
+      bar = document.createElement('div');
+      bar.className = 'levl-loadbar';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(bar);
+      void bar.offsetWidth;
+      bar.classList.add('go');
+    }
+    document.addEventListener('click', function(e){
+      if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if(!a || a.target && a.target !== '_self' || a.hasAttribute('download')) return;
+      var u; try{ u = new URL(a.href, location.href); }catch(x){ return; }
+      if(u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
+      hideBar();
+      timer = setTimeout(showBar, 200);
+    });
+    window.addEventListener('pageshow', hideBar);
+    window.addEventListener('pagehide', function(){ clearTimeout(timer); });
+  })();
+
   /* A page outside the courses marks its header with data-site-header and
      loads this file; that is all it needs for the shared row 1. */
   function autoSite(){
