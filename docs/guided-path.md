@@ -153,3 +153,16 @@ suggestion (`ochem/assets/lesson-engine.js`), the "Next lesson" line under every
 keep them). A&P: the extra next-step box after "Lesson complete" is gone. AP lessons keep the share row and the
 "Question set for this topic" link under the step (not decided yet).
 
+
+## Built (2026-12-11, owner: build the approved course home in the most usage friendly way)
+Live in `assets/course/path.js`, `path.css`, `hub.css`: side column fits with no scroll of its own and sits on top on
+phones; Practice, Review, Exams as one row; Your path card (ahead or behind pill, exam date, this week bar, Edit);
+Up next card shows minutes; a practice stop after each lesson (AP and A&P, done at 8 answers on the topic), a mixed
+review after each week's goal worth of topics and at every unit end, unit test, free response (AP), a halfway practice
+exam (AP) and 2 (AP), 3 (NREMT) or 1 practice exams at the end; mastery per topic (`mastery()`: latest answer per
+question, harder ones weigh more, full credit at 6 questions, 100% needs 2 separate days) colours done stops with
+their % and "Improve"; tap any stop to go there (press animation, reduced motion respected); a yellow or red stop
+opens the improve card; "On pace is here" tag and this week's ring up to a goal line; unit headers have a bar; the
+"missed a few days" banner and minutes a day are gone. Pace: state keeps `made`, `base`, `wk` (Monday week, goal).
+Not built yet: new setup questions, starting check offer, Mark done moved to lesson pages, class mode on teacher
+dates, wins, saving the path to the account, A&P and ochem class exam dates.

@@ -48,11 +48,12 @@
     flag: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     self: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 19l5-5 4 4 7-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     cls: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5zM7 11.5V16c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/></svg>',
+    pen: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     clock: '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>'
   };
 
   /* ---------- state ---------- */
-  function blank(){ return { v: 1, mode: null, anchor: null, covered: {}, done: {}, dl: 'none', cram: { kind: 'test', topics: [], date: '' }, seen: 0, ack: {} }; }
+  function blank(){ return { v: 1, mode: null, anchor: null, covered: {}, done: {}, dl: 'none', cram: { kind: 'test', topics: [], date: '' }, seen: 0, ack: {}, made: null, base: null, wk: null }; }
   function load(){ var s = parse(SK); if(!s || s.v !== 1) return blank(); var b = blank(); for(var k in b) if(!(k in s)) s[k] = b[k]; if(s.anchor && !BY[s.anchor]) s.anchor = null; if(s.mode === 'class') s.mode = 'self'; return s; }
   function save(){ try{ localStorage.setItem(SK, JSON.stringify(S)); }catch(e){} }
 
@@ -81,6 +82,20 @@
     if(!ACC){ ACC = {}; var q = PROG.q; for(var k in q){ var r = q[k]; if(!r || !r.t) continue; var a = ACC[r.t] || (ACC[r.t] = [0, 0]); a[0] += +r.right || 0; a[1] += +r.seen || 0; } }
     var x = ACC[id]; return x && x[1] >= 3 ? Math.round(100 * x[0] / x[1]) : null;
   }
+  /* Mastery (owner 2026-12-08, docs/guided-path.md): every question answered on a topic anywhere, by its latest
+     answer, harder questions weighing more. Not a test grade: get the questions right now and it reaches 100%, miss
+     them later and it drops. Full credit needs 6 or more questions, and 100% needs right answers on 2 separate days. */
+  var MAS = null;
+  function mastery(id){
+    if(D.kind !== 'ap' && D.kind !== 'anp') return null;
+    if(!MAS){ MAS = {}; var q = PROG.q; for(var k in q){ var r = q[k]; if(!r || !r.t || !(r.n > 0 || r.seen)) continue; var a = MAS[r.t] || (MAS[r.t] = { w: 0, s: 0, n: 0, lo: Infinity, hi: 0 }), w = r.d >= 3 ? 1.2 : r.d <= 1 ? 0.8 : 1; a.w += w; a.s += w * (r.right ? 1 : 0); a.n++; if(r.seen){ a.lo = Math.min(a.lo, r.seen); a.hi = Math.max(a.hi, r.seen); } } }
+    var x = MAS[id]; if(!x || x.n < 3) return null;
+    var m = (x.s / x.w) * (0.6 + 0.4 * Math.min(1, x.n / 6));
+    if(x.hi - x.lo < 20 * 36e5) m = Math.min(m, 0.9);
+    return Math.round(100 * m);
+  }
+  function asked(id){ var n = 0, q = PROG.q || {}; for(var k in q) if(q[k] && q[k].t === id) n++; return n; }
+  function tier(m){ return m >= 80 ? ['#2E8B57', 'Strong'] : m >= 55 ? ['#D99A0B', 'Okay'] : ['#D9534F', 'Needs work']; }
   function isF(id){ return !!(S.done[id] || S.covered[id] || courseDone(id)); }
   function hasPass(){ try{ return !!(window.LevlPremium && window.LevlPremium.has(KEY)); }catch(e){ return false; } }
 
@@ -126,17 +141,27 @@
   function stops(){
     var st = [], m = S.mode;
     if(m === 'self'){
-      // The whole course in order: each course unit's topics (skills woven in), a practice set every 4 topics, a review
-      // and the unit test at the end of the unit, and a full practice exam at the very end.
-      var cus = courseUnits();
+      // The plan (owner 2026-12-08, docs/guided-path.md "Course home round 4"): each lesson, then its practice (AP and
+      // A&P, which keep answers per topic); a mixed review after each week's worth of topics and at every unit end; the
+      // unit test, free response (AP), practice exams at the halfway point and at the end.
+      var cus = courseUnits(), perT = D.kind === 'ap' || D.kind === 'anp', wg = Math.max(2, Math.min(8, (S.wk && S.wk.g) || 4));
+      var nT = T.filter(function(t){ return !isSkill(t); }).length, seenT = 0, half = false;
       cus.forEach(function(c, k){
-        var ts = stretchTopics(c), cnt = 0;
-        ts.forEach(function(t, j){ st.push(topicStop(t, { cu: k })); cnt++; if(cnt % 4 === 0 && j < ts.length - 1) st.push({ kind: 'mix', id: 'x:p' + c.u + '-' + cnt, title: 'Practice set', sub: 'the last few topics', state: 'todo', cu: k }); });
-        if(D.review) st.push({ kind: 'review', id: 'x:r' + c.u, title: 'Review your misses', sub: U[c.u].label, state: 'todo', cu: k });
+        var ts = stretchTopics(c), cnt = 0, L = U[c.u].label;
+        ts.forEach(function(t, j){
+          st.push(topicStop(t, { cu: k, min: isSkill(t) ? 12 : D.kind === 'nremt' ? 30 : 15 }));
+          if(perT && D.practice && !isSkill(t)) st.push({ kind: 'mix', id: 'x:q' + t.id, tid: t.id, title: 'Practice: ' + (t.n || t.t), sub: '8 questions', state: S.done['x:q' + t.id] || asked(t.id) >= 8 ? 'done' : 'todo', cu: k, min: 10 });
+          cnt++; if(!isSkill(t)) seenT++;
+          if(cnt % wg === 0 && j < ts.length - 1) st.push({ kind: 'review', id: 'x:p' + c.u + '-' + cnt, title: 'Mixed review', sub: '12 questions', state: 'todo', cu: k, min: 15 });
+        });
+        if(D.review) st.push({ kind: 'review', id: 'x:r' + c.u, title: 'Mixed review: ' + L, sub: '12 questions', state: 'todo', cu: k, min: 15 });
         var test = D.tests[U[c.u].id];
-        if(test) st.push({ kind: 'test', id: 'x:t' + c.u, title: U[c.u].label + ' test', sub: 'checkpoint', state: 'todo', url: abs(test), cu: k });
+        if(test) st.push({ kind: 'test', id: 'x:t' + c.u, title: L + ' test', sub: 'about 20 questions', state: 'todo', url: abs(test), cu: k, min: 25 });
+        if(D.kind === 'ap') st.push({ kind: 'frq', id: 'x:f' + c.u, title: 'Free response: ' + L, sub: '1 question', state: 'todo', url: abs('frq.html'), cu: k, min: 20 });
+        if(D.exams && D.kind === 'ap' && !half && seenT >= nT / 2 && k < cus.length - 1){ half = true; st.push({ kind: 'exam', id: 'x:exam-h', title: 'Practice exam', sub: 'the halfway check', state: 'todo', cu: k, min: 180 }); }
       });
-      if(D.exams) st.push({ kind: 'exam', id: 'x:exam', title: 'Full practice exam', sub: 'the last stop', state: 'todo', cu: cus.length - 1 });
+      if(D.exams){ var nx = D.kind === 'nremt' ? 3 : D.kind === 'ap' ? 2 : 1;
+        for(var e = 1; e <= nx; e++) st.push({ kind: 'exam', id: e === nx ? 'x:exam' : 'x:exam-' + e, title: nx > 1 ? 'Practice exam ' + e + ' of ' + nx : 'Full practice exam', sub: 'exam prep', state: 'todo', cu: cus.length - 1, min: D.kind === 'nremt' ? 120 : 180 }); }
       // A practice, review or test stop counts as done once marked, or once any later topic is done.
       var lastT = -1; st.forEach(function(x, i){ if(x.kind === 'topic' && x.state === 'done') lastT = i; });
       st.forEach(function(x, i){ if(x.kind !== 'topic' && (S.done[x.id] || i < lastT)) x.state = 'done'; });
@@ -175,7 +200,8 @@
     if(s.kind === 'topic') return startUrl(BY[s.id]);
     if(s.kind === 'review') return abs(D.review);
     if(s.kind === 'test') return s.url;
-    if(s.kind === 'mix') return s.timed ? (abs(D.exams) || abs(D.practice)) : abs(D.practice);
+    if(s.kind === 'mix') return s.timed ? (abs(D.exams) || abs(D.practice)) : s.tid && BY[s.tid] ? practiceUrl(BY[s.tid]) : abs(D.practice);
+    if(s.kind === 'frq') return s.url;
     if(s.kind === 'unit'){ var cs = courseUnits().filter(function(c){ return c.u === s.u; })[0], t = T.filter(function(x){ return (cs ? x.i >= cs.from && x.i <= cs.to : x.u === s.u) && !isF(x.id); })[0]; return t ? startUrl(t) : ''; }
     if(s.kind === 'finish' || s.kind === 'exam') return abs(D.exams) || abs(D.review);
     return '';
@@ -188,6 +214,24 @@
     var left = S.mode === 'cram' ? stops().filter(function(s){ return s.kind === 'topic' && s.state !== 'done'; }).length : T.filter(function(t){ return !isF(t.id); }).length;
     var m = Math.round(left * 30 / Math.max(1, days) / 5) * 5;
     return Math.max(10, Math.min(60, m));
+  }
+  /* Ahead or behind (owner 2026-12-08): new topics spread evenly from the day the path was made to the start of exam
+     prep (the last fifth of the time, 2 to 4 weeks), so "on pace" includes the prep weeks. Weeks start Monday. */
+  function monday(){ var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function nDone(){ return T.filter(function(t){ return !isSkill(t) && isF(t.id); }).length; }
+  function plan(){
+    if(S.mode !== 'self') return null;
+    var tot = T.filter(function(t){ return !isSkill(t); }).length, done = nDone(), dl = deadline(), out = { tot: tot, done: done };
+    if(!S.made){ S.made = today(); S.base = done; save(); }
+    if(dl){
+      var span = Math.max(1, -daysTo(S.made) + daysTo(dl)), prep = span >= 42 ? Math.max(14, Math.min(28, Math.round(span * 0.2))) : Math.round(span * 0.2);
+      var toTarget = daysTo(dl) - prep, run = Math.max(1, span - prep), el = Math.min(run, Math.max(0, run - toTarget));
+      var base = Math.min(S.base || 0, tot); out.exp = Math.min(tot, Math.floor(base + (tot - base) * el / run)); out.diff = done - out.exp; out.dl = dl;
+      var mo = monday();
+      if(!S.wk || S.wk.m !== mo){ var wl = Math.max(1, Math.ceil(Math.max(0, toTarget) / 7)); S.wk = { m: mo, b: done, g: Math.max(1, Math.ceil(Math.max(0, tot - done) / wl)) }; save(); }
+      out.wg = S.wk.g; out.wd = Math.max(0, done - S.wk.b);
+    }
+    return out;
   }
   function modeLabel(){ return S.mode === 'self' ? 'Studying on my own' : S.mode === 'class' ? 'Alongside a class' : S.mode === 'cram' ? (S.cram.kind === 'exam' ? 'Exam review' : 'Cramming for a test') : ''; }
 
@@ -202,7 +246,7 @@
     }).join('') + '</ol>';
   }
   /* ---------- one stop, in the side card of the Path page ---------- */
-  var KINDLBL = { topic: 'Read', skill: 'Skill', mix: 'Practice', review: 'Review', test: 'Unit test', exam: 'Exam' };
+  var KINDLBL = { topic: 'Lesson', skill: 'Skill', mix: 'Practice', review: 'Mixed review', test: 'Unit test', exam: 'Practice exam', frq: 'Free response' };
   function isSkill(t){ return !!(t && U[t.u] && U[t.u].label === 'Skills'); }
   function stopKind(s){ return s.kind === 'topic' ? (isSkill(BY[s.id]) ? 'skill' : 'topic') : s.kind === 'day' || s.kind === 'finish' ? 'exam' : s.kind; }
   function stopTitle(s){ return s.kind === 'topic' ? tName(BY[s.id]) : s.title; }
@@ -221,7 +265,7 @@
   }
   function selHTML(s){
     if(!s) return '';
-    var k = s.state === 'done' ? 'Done' : s.state === 'now' ? 'Up next · ' + (KINDLBL[stopKind(s)] || '') : KINDLBL[stopKind(s)] || '', acts = '', note = '';
+    var k = s.state === 'done' ? 'Done' : (s.state === 'now' ? 'Up next' : KINDLBL[stopKind(s)] || '') + (s.min ? ' · ' + (s.min >= 60 ? 'about ' + Math.round(s.min / 60) + ' h' : s.min + ' min') : ''), acts = '', note = '';
     if(s.kind === 'topic'){
       var t = BY[s.id];
       if(s.state === 'done') acts = '<a class="lp-btn gold" href="' + esc(startUrl(t)) + '">Open again</a><div class="lnk"><button type="button" class="lp-link" data-act="undone" data-id="' + esc(t.id) + '">Not done after all</button></div>';
@@ -231,7 +275,7 @@
       if(t.l && !t.f && !hasPass() && s.state !== 'done') note = 'Notes and practice are free. The interactive lesson is Premium.';
       if(s.cram) note = s.acc == null ? 'Not practiced here yet.' : 'About ' + s.acc + '% right so far.';
     } else {
-      var url = stopUrl(s), lbl = s.kind === 'mix' ? (s.timed ? 'Open exams' : 'Start practice') : s.kind === 'review' ? 'Start review' : s.kind === 'test' ? 'Take the test' : s.kind === 'exam' ? 'Open exams' : '';
+      var url = stopUrl(s), lbl = s.kind === 'mix' ? (s.timed ? 'Open exams' : 'Start practice') : s.kind === 'review' ? 'Start review' : s.kind === 'test' ? 'Take the test' : s.kind === 'exam' ? 'Open exams' : s.kind === 'frq' ? 'Write it' : '';
       if(url && lbl) acts = '<a class="lp-btn gold" href="' + esc(url) + '">' + lbl + '</a>';
       if(s.id && s.state !== 'done' && s.kind !== 'day') acts += '<div class="lnk"><button type="button" class="lp-link" data-act="markdone" data-id="' + esc(s.id) + '">Mark done</button></div>';
       if(s.kind === 'day') acts = '<div class="lnk"><button type="button" class="lp-link" data-act="setup">Change the date</button></div>';
@@ -253,7 +297,7 @@
       out.forEach(function(g){ var u = U[cus[g.cu].u], ts = g.stops.filter(function(s){ return s.kind === 'topic'; }), tt = ts.filter(function(s){ return !isSkill(BY[s.id]); }); if(!tt.length) tt = ts;
         var dn = tt.filter(function(s){ return s.state === 'done'; }).length, m = /^(?:Unit|Chapter) (\d+)$/.exec(u.label);
         g.n = String(m ? +m[1] : g.cu + 1).padStart(2, '0'); g.k = u.label + (u.w ? ' · ' + u.w + ' of the exam' : ''); g.t = u.title || u.label;
-        g.c = (dn ? dn + ' of ' : '') + tt.length + ' topic' + (tt.length > 1 ? 's' : ''); g.short = u.label; });
+        g.c = (dn ? dn + ' of ' : '') + tt.length + ' topic' + (tt.length > 1 ? 's' : ''); g.p = tt.length ? dn / tt.length : 0; g.short = u.label; });
     }
     var gi = 0; out.forEach(function(g, k){ g.id = 'lpu-' + k; g.stops.forEach(function(s){ s.gi = gi++; }); });
     return out;
@@ -264,7 +308,7 @@
     var k = stopKind(s);
     if(k === 'topic'){ var t = BY[s.id]; return t.n ? '<span class="num">' + esc(t.n) + '</span>' : ICON.book; }
     if(k === 'skill') return '<span class="num">S</span>';
-    return k === 'mix' ? ICON.bolt : k === 'review' ? ICON.review : k === 'test' ? ICON.flag : ICON.trophy;
+    return k === 'mix' ? ICON.bolt : k === 'review' ? ICON.review : k === 'test' ? ICON.flag : k === 'frq' ? ICON.pen : ICON.trophy;
   }
 
   /* ---------- drawing one unit's stretch of the path ----------
@@ -281,8 +325,12 @@
     var nodes = g.stops.map(function(s, i){
       var p = pts[i], kd = stopKind(s), right = wide && p[0] >= W / 2, off = s.state === 'now' ? 58 : 44;
       var lab = wide ? (right ? 'right:' + (W - p[0] + off) + 'px;text-align:right' : 'left:' + (p[0] + off) + 'px') : 'left:' + (p[0] + off) + 'px;right:0';
-      return '<button type="button" class="lp-s ' + kd + ' ' + s.state + (s.key === SEL ? ' sel' : '') + '" id="lps-' + s.gi + '" data-stop="' + esc(s.key) + '" style="left:' + p[0] + 'px;top:' + p[1] + 'px" aria-pressed="' + (s.key === SEL) + '" aria-label="' + esc(stopTitle(s)) + (s.state === 'done' ? ', done' : s.state === 'now' ? ', up next' : '') + '"><span class="dot">' + stopFace(s) + '</span></button>' +
-        '<p class="lp-sl ' + s.state + '" style="top:' + p[1] + 'px;' + lab + '"><small>' + esc(s.state === 'now' ? 'Up next · ' + KINDLBL[kd] : s.state === 'done' ? KINDLBL[kd] + ' · done' : KINDLBL[kd]) + '</small>' + esc(stopTitle(s)) + '</p>';
+      var tid = s.kind === 'topic' ? s.id : s.tid, m = s.state === 'done' && tid ? mastery(tid) : null, dot = '', small;
+      if(s.state === 'done'){ if(m == null) small = KINDLBL[kd] + ' · done'; else { var tr = tier(m); dot = ' style="background:' + tr[0] + '"'; small = KINDLBL[kd] + ' · <i class="sc" style="background:' + tr[0] + '"></i>' + m + '%' + (m < 80 ? ' · <u>Improve</u>' : ''); } }
+      else small = (s.state === 'now' ? 'You are here' : esc(KINDLBL[kd])) + (s.min ? ' · ' + (s.min >= 60 ? 'about ' + Math.round(s.min / 60) + ' h' : s.min + ' min') : '');
+      var line = s.wend ? '<div class="lp-wkline" style="top:' + (p[1] + gap / 2) + 'px"><span>This week&rsquo;s goal ends here</span></div>' : '';
+      return '<button type="button" class="lp-s ' + kd + ' ' + s.state + (s.state === 'done' && m == null ? ' nq' : '') + (s.wk ? ' wk' : '') + '" id="lps-' + s.gi + '" data-stop="' + esc(s.key) + '" style="left:' + p[0] + 'px;top:' + p[1] + 'px" aria-label="' + esc(stopTitle(s)) + (s.state === 'done' ? ', done' + (m != null ? ', ' + m + '% mastery' : '') : s.state === 'now' ? ', up next' : '') + '"><span class="dot"' + dot + '>' + stopFace(s) + '</span></button>' +
+        '<p class="lp-sl ' + s.state + '" style="top:' + p[1] + 'px;' + lab + '"><small>' + small + '</small>' + esc(stopTitle(s)) + (s.pace ? '<span class="pk">On pace is here</span>' : '') + '</p>' + line;
     }).join('');
     return '<div class="lp-tr" style="height:' + H + 'px" data-w="' + W + '">' + svg + nodes + '</div>';
   }
@@ -309,7 +357,6 @@
     var dd = deadline(), n = dd ? daysTo(dd) : null, bits = [];
     bits.push(S.mode === 'cram' ? modeLabel() : 'Course order');
     if(dd && n != null && n >= 0) bits.push(S.mode === 'cram' ? (n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days') : 'Exam ' + new Date(dd + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
-    var p = pace(); if(p) bits.push('about ' + p + ' min a day');
     return esc(bits.join(' · '));
   }
   /* The day by day cram plan (AP®: cram.html, moved here from Practice, owner 2026-11-06): offered from about 7
@@ -323,14 +370,14 @@
     var b = '', ex = examDate(), n = ex ? daysTo(ex) : null;
     if(n != null && n > 0 && n <= 49 && S.mode !== 'cram' && !S.ack.exam)
       b += '<div class="lp-banner cool"><div class="tx"><b>The ' + esc(D.exam.label) + ' is about ' + Math.max(1, Math.round(n / 7)) + ' week' + (n > 10 ? 's' : '') + ' away.</b><p>Switch to exam review? Weakest topics first. Everything you did stays done.</p></div><div class="lp-row"><button type="button" class="lp-btn sm" data-act="toexam">Switch</button><button type="button" class="lp-link" data-act="ackexam">Not yet</button></div></div>';
-    if(BEHIND && pace())
+    if(false)
       b += '<div class="lp-banner warm"><div class="tx"><b>You missed a few days. That is fine.</b><p>New pace: about ' + pace() + ' minutes a day.</p></div><div class="lp-row"><button type="button" class="lp-btn sm" data-act="okbehind">Okay</button><button type="button" class="lp-link" data-act="setup">Change the date</button></div></div>';
     return b;
   }
   function selStop(){ for(var k = 0; k < GS.length; k++) for(var i = 0; i < GS[k].stops.length; i++) if(GS[k].stops[i].key === SEL) return GS[k].stops[i]; return null; }
   var ALL = false, OPEN = null;
   function headHTML(g, k, open){
-    return '<details class="lp-u" id="' + g.id + '"' + (open ? ' open' : '') + '><summary class="lp-uh' + (NOWG >= g.stops[0].gi && NOWG <= g.stops[g.stops.length - 1].gi ? ' cur' : '') + '"><span class="n">' + esc(g.n) + '</span><span class="t"><small>' + esc(g.k) + '</small><b>' + esc(g.t) + '</b></span><span class="c">' + esc(g.c || '') + '</span></summary><div class="lp-trw"></div></details>';
+    return '<details class="lp-u" id="' + g.id + '"' + (open ? ' open' : '') + '><summary class="lp-uh' + (NOWG >= g.stops[0].gi && NOWG <= g.stops[g.stops.length - 1].gi ? ' cur' : '') + '"><span class="n">' + esc(g.n) + '</span><span class="t"><small>' + esc(g.k) + '</small><b>' + esc(g.t) + '</b></span><span class="c">' + esc(g.c || '') + (g.p ? '<span class="mb"><i style="width:' + Math.round(g.p * 100) + '%"></i></span>' : '') + '</span></summary><div class="lp-trw"></div></details>';
   }
   function renderHome(){
     var home = $('#lpHome'); if(!home) return;
@@ -338,6 +385,13 @@
     GS = groups(); NOWG = -1;
     var all = []; GS.forEach(function(g){ g.stops.forEach(function(s){ all.push(s); if(s.state === 'now' && NOWG < 0) NOWG = s.gi; }); });
     if(SEL == null || !all.some(function(s){ return s.key === SEL; })) SEL = (all.filter(function(s){ return s.gi === NOWG; })[0] || all[all.length - 1] || {}).key;
+    SEL = (all.filter(function(s){ return s.gi === NOWG; })[0] || all[all.length - 1] || {}).key;
+    var PL = made ? plan() : null;
+    // This week's stops (from Up next through the topics still needed for this week's goal), and where "on pace" is.
+    if(PL && PL.wg != null && NOWG >= 0){ var need = Math.max(0, PL.wg - PL.wd), lastI = -1;
+      for(var i = 0; i < all.length && need > 0; i++){ var x = all[i]; if(x.gi < NOWG || x.state === 'done') continue; if(x.kind === 'topic' && !isSkill(BY[x.id])) need--; lastI = i; }
+      if(lastI >= 0){ if(all[lastI + 1] && all[lastI + 1].kind === 'mix' && all[lastI + 1].tid) lastI++; for(var j = 0; j <= lastI; j++) if(all[j].gi >= NOWG && all[j].state !== 'done') all[j].wk = 1; all[lastI].wend = 1; } }
+    if(PL && PL.diff){ var c2 = 0; for(var q = 0; q < all.length; q++){ var y = all[q]; if(y.kind === 'topic' && !isSkill(BY[y.id])){ c2++; if(c2 === PL.exp){ var z = all[q + 1] && all[q + 1].tid === y.id ? all[q + 1] : y; if(z.state !== 'done' || PL.diff < 0) z.pace = 1; else z.pace = 1; break; } } } }
     var cur = 0; GS.forEach(function(g, k){ if(NOWG >= g.stops[0].gi && NOWG <= g.stops[g.stops.length - 1].gi) cur = k; });
     // Which sections are open: the current stop's unit at first; after that whatever the student opened stays open.
     var keep = {}; if(OPEN) $$('#lpUnits details.lp-u').forEach(function(d){ if(d.open) keep[d.id] = 1; });
@@ -351,12 +405,16 @@
     if(sub) sub.textContent = !made ? 'Every lesson, skill, practice set and unit test, in course order.' : S.mode === 'cram' ? 'Built from your answers, around your test date.' : 'Built from your answers, in course order' + (deadline() ? ', around your exam date.' : '.');
     /* The whole card is one button (owner, 2026-11-24, canvas Version C): "Make your path" before a path exists, "Edit path" after. */
     var chev = '<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var pill = '', wk = '';
+    if(PL && PL.dl){ var dd = PL.diff, w = D.kind === 'nremt' ? 'chapter' : 'topic';
+      pill = '<span class="lp-pace' + (dd < 0 ? '' : ' ok') + '">' + (dd === 0 ? 'On pace' : Math.abs(dd) + ' ' + w + (Math.abs(dd) > 1 ? 's' : '') + (dd > 0 ? ' ahead' : ' behind')) + '</span><span class="lp-pd">' + esc((S.dl === 'exam' && D.exam ? 'Exam ' : 'Due ') + new Date(PL.dl + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })) + '</span>';
+      wk = '<div class="lp-wk"><div class="r"><span>This week</span><span><b>' + Math.min(PL.wd, PL.wg) + ' of ' + PL.wg + '</b> ' + w + (PL.wg > 1 ? 's' : '') + '</span></div><div class="bar"><i style="width:' + Math.min(100, Math.round(100 * PL.wd / PL.wg)) + '%"></i></div></div>'; }
     $('#lpSetup').innerHTML = made
-      ? '<button type="button" class="lp-card lp-pathbtn mine" data-act="setup"><span class="tx"><b>Your path</b><span class="sub">' + metaHTML() + '</span></span><span class="go">Edit path ' + chev + '</span></button>' + cramLink() + bannersHTML()
+      ? '<div class="lp-card lp-pathc"><div class="r"><b>Your path</b><button type="button" class="lp-link" data-act="setup">Edit ' + chev + '</button></div>' + (pill ? '<div class="r pr">' + pill + '</div>' : '<p class="lp-pd">' + metaHTML() + '</p>') + wk + '</div>' + cramLink() + bannersHTML()
       : '<button type="button" class="lp-card lp-pathbtn new" data-act="setup"><span class="tx"><b>Make your path</b><span class="sub">Pick how you are studying</span></span><span class="go" aria-hidden="true">' + chev + '</span></button>';
     $('#lpSel').innerHTML = selHTML(selStop());
     paintSticky();
-    var mp = $('#lpMap'); if(mp){ mp.innerHTML = mapHTML(GS); mp.hidden = false; }
+    var mp = $('#lpMap'); if(mp) mp.hidden = true;
     $$('#lpHome .lp-static').forEach(function(x){ x.classList.remove('lp-static'); });
     home.classList.remove('lp-ret'); home.classList.add('lp-on');
     if(!made) S.mode = null;
@@ -629,7 +687,11 @@
   /* ---------- events ---------- */
   function onClick(e){
     var a = e.target.closest('[data-act]'), sp = e.target.closest('#lpUnits [data-stop]'), go = e.target.closest('#lpMap [data-go]');
-    if(sp){ select(sp.getAttribute('data-stop'), false); return; }
+    if(sp){ var sk = sp.getAttribute('data-stop'), so = null; GS.forEach(function(g){ g.stops.forEach(function(x){ if(x.key === sk) so = x; }); });
+      if(!so) return; var ti = so.kind === 'topic' ? so.id : so.tid, mm = so.state === 'done' && ti ? mastery(ti) : null;
+      if(mm != null && mm < 80){ improve(sp, so, ti, mm); return; }
+      var u = stopUrl(so); sp.classList.add('go'); if(u) setTimeout(function(){ location.href = u; }, 120); else select(sk, false); return; }
+    if(!e.target.closest('.lp-pop')){ var op = $('.lp-pop'); if(op) op.remove(); }
     if(go){ select(go.getAttribute('data-go'), true); return; }
     var st0 = e.target.closest('#lpSel .act a.lp-btn.gold');
     if(st0 && !S.mode && !PICKED){ e.preventDefault(); openFirst(st0.getAttribute('href')); return; }
@@ -659,6 +721,13 @@
     else if(act === 'ackexam'){ S.ack.exam = 1; save(); renderHome(); }
   }
 
+  function improve(btn, s, tid, m){
+    var o = $('.lp-pop'); if(o) o.remove();
+    var tr = btn.closest('.lp-tr'), W = tr.clientWidth, x = parseFloat(btn.style.left), y = parseFloat(btn.style.top), wide = W >= 560, t = tier(m);
+    var left = wide ? (x >= W / 2 ? x + 44 : x - 284) : Math.min(W - 248, x + 36);
+    tr.insertAdjacentHTML('beforeend', '<div class="lp-pop" role="dialog" aria-label="Improve this topic" style="top:' + (y - 56) + 'px;left:' + Math.max(4, left) + 'px"><p class="lp-k"><i class="sc" style="background:' + t[0] + '"></i>' + t[1] + ' · ' + m + '%</p><b>' + esc(stopTitle(s)) + '</b><p class="m">8 questions on this topic</p><a class="lp-btn gold" href="' + esc(practiceUrl(BY[tid])) + '">Improve it</a></div>');
+    var a = $('.lp-pop a'); if(a) a.focus();
+  }
   // The textbook rails (*-toc.js, ochem textbook.js) tick what the path marks done too.
   function changed(){ try{ document.dispatchEvent(new CustomEvent('levl:pathchange', { detail: { course: KEY } })); }catch(e){} }
   /* A small summary for the score card on practice pages (assets/course/study.js card, owner 2026-11-07),
@@ -669,7 +738,7 @@
         next: n ? (n.kind === 'topic' ? BY[n.id].t : n.title) : '', href: n ? stopUrl(n) || '' : '', at: Date.now() }));
     }catch(e){}
   }
-  function renderAll(){ readProgress(); ACC = null; renderHome(); renderEnd(); renderBook(); saveSum(); }
+  function renderAll(){ readProgress(); ACC = null; MAS = null; renderHome(); renderEnd(); renderBook(); saveSum(); }
   var PAGE_T = null, BOOK = false;
   function start(data){
     D = data; U = D.units; T = D.topics.map(function(t, i){ t.i = i; BY[t.id] = t; return t; });

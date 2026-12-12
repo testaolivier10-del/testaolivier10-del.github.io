@@ -422,12 +422,16 @@ body:has(.course-banner),body:has(.ch-home){background-image:linear-gradient(rgb
 .r3-home{--lp-ac:var(--accent);--lp-ct:var(--ctint);--lp-dp:var(--display,'Inter Display'),'Nunito',sans-serif}
 .lp-home{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:28px;align-items:start;margin:-110px 0 44px;position:relative;z-index:2}
 .lp-hside{display:flex;flex-direction:column;gap:18px;min-width:0}
-.lp-hside .ways{box-shadow:none}
+.lp-hside .ways{box-shadow:none;padding:14px 16px}
+/* One row of three, so the side column fits the screen (owner 2026-12-11). */
+.lp-hside .ways h2{font-size:16px;margin:0 0 10px}.lp-hside .ways ul{flex-direction:row;gap:8px}.lp-hside .ways li{flex:1;min-width:0}
+.lp-hside .ways a{flex-direction:column;gap:6px;padding:10px 6px;text-align:center}.lp-hside .ways .ic{width:36px;height:36px}.lp-hside .ways b{font-size:14px}
 /* Owner 2026-11-06: the side column (Up next, Your path, Course progress, Ways to study) follows the page while the
    path scrolls, two-column layout only. Taller than the window: it scrolls on its own. Padding keeps card shadows. */
-@media (min-width:900px){.lp-hside{position:sticky;top:calc(var(--site-header-h,112px) + 18px);max-height:calc(100vh - var(--site-header-h,112px) - 36px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:6px 14px 18px;margin:-6px -14px 0}}
+/* The side column fits and stays put, with no scroll of its own (owner 2026-12-11). */
+@media (min-width:900px){.lp-hside{position:sticky;top:calc(var(--site-header-h,112px) + 18px)}}
 .lp-hpath{min-width:0}
-@media (max-width:899px){.lp-home{grid-template-columns:minmax(0,1fr);margin-top:-90px}.lp-hpath{order:-1}}
+@media (max-width:899px){.lp-home{grid-template-columns:minmax(0,1fr);margin-top:-90px}}
 .lp-ret .lp-static{visibility:hidden}
 .r3-home .lp-card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:0 24px 50px -32px rgba(11,26,51,.4)}
 .r3-home .lp-k{font:800 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;margin:0;color:var(--lp-ac)}
