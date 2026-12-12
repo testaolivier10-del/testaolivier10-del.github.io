@@ -377,10 +377,10 @@
         var when = mode === 'sched' ? (op ? day(op) : '') : (due ? day(due) + (mode !== 'done' && due < now ? ' <span class="tw-late">past due</span>' : '') : '<span class="d5-mut">No due date</span>');
         var avg = a.avg == null ? '<span class="d5-mut">·</span>' : a.kind === 'frq' && a.spec && a.spec.points ? (a.avg * a.spec.points).toFixed(1) + ' / ' + a.spec.points : pct(a.avg);
         var bad = mode === 'done' ? n.missing : n.not;
-        return '<tr><td><a href="#a/' + a.id + '"><b>' + esc(a.title) + '</b></a><small>' + esc(KIND[a.kind] || '') + (a.required ? '' : ' <span class="lv-tag">Optional</span>') + '</small></td><td>' + when + '</td>' +
+        return '<tr><td><a href="#a/' + a.id + '"><b>' + esc(a.title) + '</b></a><small>' + esc(KIND[a.kind] || '') + (a.required ? '' : ' <span class="lv-tag">Optional</span>') + '</small></td><td data-l="' + (mode === 'sched' ? 'Opens' : mode === 'done' ? 'Was due' : 'Due') + '">' + when + '</td>' +
           '<td class="tw-bar"><div class="lv-bar" role="img" aria-label="' + n.done + ' done, ' + n.prog + ' started, ' + n.not + ' not started"><i style="width:' + (n.done / all * 100) + '%"></i><i class="p" style="width:' + (n.prog / all * 100) + '%"></i></div></td>' +
-          '<td><a href="#a/' + a.id + '">' + n.done + ' of ' + (n.all || 0) + '</a></td><td>' + (bad ? '<a class="tw-bad" href="#a/' + a.id + '">' + bad + '</a>' : '0') + '</td>' +
-          (mode ? '<td>' + avg + '</td><td><details class="tw-more"><summary aria-label="More for ' + esc(a.title) + '">&hellip;</summary><div><a href="#a/' + a.id + '">Open and edit</a><a href="#print/' + a.id + '">Print worksheet</a></div></details></td>' : '') + '</tr>';
+          '<td data-l="Done"><a href="#a/' + a.id + '">' + n.done + ' of ' + (n.all || 0) + '</a></td><td data-l="' + (mode === 'done' ? 'Missing' : 'Not started') + '">' + (bad ? '<a class="tw-bad" href="#a/' + a.id + '">' + bad + '</a>' : '0') + '</td>' +
+          (mode ? '<td data-l="Average">' + avg + '</td><td class="tw-m"><details class="tw-more"><summary aria-label="More for ' + esc(a.title) + '">&hellip;</summary><div><a href="#a/' + a.id + '">Open and edit</a><a href="#print/' + a.id + '">Print worksheet</a></div></details></td>' : '') + '</tr>';
       }).join('') + '</tbody></table><p class="tw-key" aria-hidden="true"><i class="d"></i>Done <i class="p"></i>Started <i class="n"></i>Not started</p>';
   }
   function viewHome(){

@@ -294,3 +294,13 @@ button.pp-go{width:100%;border:0;cursor:pointer}
 .tw-cbt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0}
 .tw-cbt .tm-line{background:#fff;color:var(--ink);border:1.5px solid #CFD6E0}
 .tw-links{margin:18px 2px;font:700 14px var(--font-ui);color:var(--muted)}.tw-links a,.tw-links .tm-link{font-weight:800}
+/* Phones: each assignment is a small card: title, then due, done and not started on one line (approved layout 5). */
+@media (max-width:700px){
+  .tw-t thead{display:none}.tw-t,.tw-t tbody{display:block}
+  .tw-t tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:12px 0;border-bottom:1px solid #EEF1F5;position:relative}
+  .tw-t td{display:block;padding:0;border:0}
+  .tw-t td:first-child{flex-basis:100%;padding-right:34px}
+  .tw-t td[data-l]::before{content:attr(data-l) " ";font:800 11px var(--font-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .tw-t td.tw-m{position:absolute;right:0;top:10px}
+  .tw-t td[data-l="Average"]{display:none}
+}

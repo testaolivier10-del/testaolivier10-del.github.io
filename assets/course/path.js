@@ -280,6 +280,8 @@
     else { url = stopUrl(now); lbl = now.kind === 'mix' ? (now.timed ? 'Open exams' : 'Start practice') : now.kind === 'review' ? 'Start review' : now.kind === 'test' ? 'Take the test' : now.kind === 'exam' ? 'Open exams' : ''; }
     if(!url || !lbl) return;
     a.href = url; a.textContent = lbl;
+    var bar = a.closest('.sticky-cta'), card = $('#lpSel');
+    if(bar && card && window.IntersectionObserver && !paintSticky.io){ paintSticky.io = new IntersectionObserver(function(es){ es.forEach(function(e){ bar.classList.toggle('lp-hide', e.isIntersecting); }); }); paintSticky.io.observe(card); }
   }
   function selHTML(s){
     if(!s) return '';

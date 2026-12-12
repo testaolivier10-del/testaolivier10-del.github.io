@@ -267,3 +267,7 @@ body[data-course="aphug"]{--lp-ac:#094953;--lp-ct:#E1F1F4;--lp-bg:#7A3310;--lp-b
 .lp-pop .m{font:700 13px/1.4 var(--font-ui);color:var(--muted);margin:0 0 12px}.lp-pop .lp-btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box}
 @media (max-width:559px){.lp-wkline span{left:auto;right:8px;transform:none}}
 @media (prefers-reduced-motion:reduce){.lp-s .dot{transition:none}.lp-s:hover .dot,.lp-s:active .dot,.lp-s.go .dot{transform:none}}
+@media (max-width:559px){.lp-uh small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lp-uh .c .mb{min-width:70px}}
+/* The phone's sticky Continue shows only while the Up next card is off screen (one place at a time, owner 2026-12-08). */
+.r3-home .sticky-cta.lp-hide{transform:translateY(140%);opacity:0;pointer-events:none}
+.r3-home .sticky-cta{transition:transform .2s ease,opacity .2s ease}
