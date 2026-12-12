@@ -179,3 +179,6 @@ silently on first load); after the exam date a "How did it go?" banner with Pick
 2026-12-11 later: class mode on LevlPrep classes: when `LevlClassStudent.list()` has a class for the course, the pace
 pill follows the teacher's current unit (topics before it are "on pace"), the card names the class, and assigned topics
 still to do say "Class · due <date>". The path redraws once the class list arrives after sign-in.
+2026-12-11 later: A&P and ochem ask for up to 4 class exam dates (`S.exams`); the last sets the pace, and from 7 days
+before each one a "Practice test: your exam <date>" stop sits right after Up next. The "Switch to exam review?" banner
+no longer shows for students on their own (exam prep is part of the plan).

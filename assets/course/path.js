@@ -53,7 +53,7 @@
   };
 
   /* ---------- state ---------- */
-  function blank(){ return { v: 1, mode: null, anchor: null, covered: {}, done: {}, dl: 'none', cram: { kind: 'test', topics: [], date: '' }, seen: 0, ack: {}, made: null, base: null, wk: null, hrs: '', style: '' }; }
+  function blank(){ return { v: 1, mode: null, anchor: null, covered: {}, done: {}, dl: 'none', cram: { kind: 'test', topics: [], date: '' }, seen: 0, ack: {}, made: null, base: null, wk: null, hrs: '', style: '', exams: [] }; }
   function load(){ var s = parse(SK); if(!s || s.v !== 1) return blank(); var b = blank(); for(var k in b) if(!(k in s)) s[k] = b[k]; if(s.anchor && !BY[s.anchor]) s.anchor = null; if(s.mode === 'class') s.mode = 'self'; return s; }
   function save(){ try{ localStorage.setItem(SK, JSON.stringify(S)); }catch(e){} }
 
@@ -192,6 +192,9 @@
     }
     var now = -1;
     if(m === 'self') st.forEach(function(s, i){ if(now < 0 && s.state === 'todo') now = i; });
+    if(m === 'self' && now >= 0) (S.exams || []).forEach(function(ex){ var n = daysTo(ex); if(n == null || n < 0 || n > 7) return; var id = 'x:ct' + ex;
+      var at = now + 1; if(st[at] && st[at].tid && st[at].tid === st[now].id) at++;
+      st.splice(at, 0, { kind: 'exam', id: id, title: 'Practice test: your exam ' + niceDate(ex), sub: 'about 3 to 5 days before', state: S.done[id] ? 'done' : 'todo', cu: st[now].cu, min: 60 }); });
     st.forEach(function(s, i){ if(now < 0 && s.state === 'todo' && s.kind === 'topic') now = i; });
     if(now < 0) st.forEach(function(s, i){ if(now < 0 && s.state === 'todo') now = i; });
     if(now >= 0) st[now].state = 'now';
@@ -383,7 +386,7 @@
   }
   function bannersHTML(){
     var b = '', ex = examDate(), n = ex ? daysTo(ex) : null;
-    if(n != null && n > 0 && n <= 49 && S.mode !== 'cram' && !S.ack.exam)
+    if(n != null && n > 0 && n <= 49 && S.mode === 'class' && !S.ack.exam)
       b += '<div class="lp-banner cool"><div class="tx"><b>The ' + esc(D.exam.label) + ' is about ' + Math.max(1, Math.round(n / 7)) + ' week' + (n > 10 ? 's' : '') + ' away.</b><p>Switch to exam review? Weakest topics first. Everything you did stays done.</p></div><div class="lp-row"><button type="button" class="lp-btn sm" data-act="toexam">Switch</button><button type="button" class="lp-link" data-act="ackexam">Not yet</button></div></div>';
     if(false)
       b += '<div class="lp-banner warm"><div class="tx"><b>You missed a few days. That is fine.</b><p>New pace: about ' + pace() + ' minutes a day.</p></div><div class="lp-row"><button type="button" class="lp-btn sm" data-act="okbehind">Okay</button><button type="button" class="lp-link" data-act="setup">Change the date</button></div></div>';
@@ -604,7 +607,7 @@
 
   /* Setup */
   var SU;
-  function openSetup(){ SU = { hrs: S.hrs || '', style: S.style || '', learn: S.mode === 'self' && S.dl === 'none', how: S.mode === 'cram' ? null : S.mode, start: 'begin', known: {}, anchor: S.anchor, covered: {}, dl: examDate() ? (D.exam.date && examDate() === D.exam.date ? 'exam' : 'date') : (D.exam.date ? 'exam' : 'none'), date: examDate() || '', ckind: S.cram.kind || 'test', ctopics: S.cram.topics.slice(), cdate: S.cram.date || isoIn(7), i: 0 }; stepSetup(); }
+  function openSetup(){ SU = { exams: (S.exams || []).slice(), hrs: S.hrs || '', style: S.style || '', learn: S.mode === 'self' && S.dl === 'none', how: S.mode === 'cram' ? null : S.mode, start: 'begin', known: {}, anchor: S.anchor, covered: {}, dl: examDate() ? (D.exam.date && examDate() === D.exam.date ? 'exam' : 'date') : (D.exam.date ? 'exam' : 'none'), date: examDate() || '', ckind: S.cram.kind || 'test', ctopics: S.cram.topics.slice(), cdate: S.cram.date || isoIn(7), i: 0 }; stepSetup(); }
   function suSteps(){
     if(SU.how === 'self') return ['how', 'start'].concat(SU.start === 'some' ? ['known'] : []).concat(SU.learn ? ['time'] : ['deadline', 'time', 'style']);
     if(SU.how === 'class') return ['how', 'on', 'covered', 'deadline', 'time'];
@@ -642,7 +645,12 @@
       var as = stretchOf(a.i).c; if(!SU.pre){ SU.pre = 1; T.forEach(function(t){ if(t.i < as.from) SU.covered[t.id] = 1; }); }
       body = '<p class="lp-q">What has your class already covered?</p><p class="lp-sub">We guessed everything before ' + esc(lower(U[as.u].label)) + '. Fix anything that is wrong. Classes go in all kinds of orders, and that is fine.</p>' + covHTML(SU.covered, a.id);
     }
-    if(id === 'deadline'){
+    if(id === 'deadline' && (D.kind === 'anp' || D.kind === 'ochem') && SU.how === 'self' && !SU.learn){
+      var ex = (SU.exams || []).concat(['', '', '', '']).slice(0, 4);
+      body = '<p class="lp-q">When are your class exams?</p><p class="lp-sub">Add the ones you know. Each gets a practice test 3 to 5 days before it. Leave them blank if you are not sure.</p>' +
+        ex.map(function(v, i){ return '<label class="lp-sub" for="lpEx' + i + '">Exam ' + (i + 1) + '</label><input class="lp-in" type="date" id="lpEx' + i + '" data-ex="' + i + '" value="' + esc(v) + '">'; }).join('');
+    }
+    else if(id === 'deadline'){
       var opts = D.exam.date ? [['exam', 'The ' + D.exam.label + ' (' + niceDate(D.exam.date) + ')'], ['date', 'A different date'], ['none', 'No deadline']] : [['date', 'Pick a date'], ['none', 'No deadline']];
       body = '<p class="lp-q">Is there a deadline?</p><div class="lp-ch">' + opts.map(function(o){ return '<button type="button" data-dl="' + o[0] + '" aria-pressed="' + (SU.dl === o[0]) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>' +
         (SU.dl === 'date' ? '<label class="lp-sub" for="lpDate">Your ' + esc(D.exam.label) + ' date</label><input class="lp-in" type="date" id="lpDate" value="' + esc(SU.date || isoIn(60)) + '">' : '') +
@@ -674,10 +682,13 @@
     $$('[data-openu]', mod).forEach(function(b){ b.onclick = function(){ var ui = +b.getAttribute('data-openu'); b.insertAdjacentHTML('afterend', '<div class="sub2">' + T.filter(function(t){ return t.u === ui && t.id !== SU.anchor; }).map(function(t){ return '<label><input type="checkbox" data-tp="' + esc(t.id) + '"' + (map[t.id] ? ' checked' : '') + '>' + esc(tName(t)) + '</label>'; }).join('') + '</div>'); b.remove(); bindSetup(); }; });
     if(id === 'on'){ bindFind(SU.anchor, false); onPick = function(tid){ SU.anchor = tid; SU.pre = 0; SU.covered = {}; stepSetup(); }; }
     if(id === 'topics'){ bindFind(SU.ctopics, true); bindMulti(); }
+    $$('[data-ex]', mod).forEach(function(x){ x.onchange = function(){ SU.exams = SU.exams || []; SU.exams[+x.getAttribute('data-ex')] = x.value; }; });
     var dt = $('#lpDate', mod); if(dt) dt.onchange = function(){ if(id === 'when' && SU.ckind === 'test') SU.cdate = dt.value; else SU.date = dt.value; };
   }
   function applySetup(){
     var keep = S.done, ack = S.ack, made = S.made, base = S.base; S = blank(); S.done = keep; S.ack = {}; S.mode = SU.how; S.seen = Date.now(); S.made = made; S.base = base; S.hrs = SU.hrs || ''; S.style = SU.style === 'q' ? 'q' : '';
+    var exs = (SU.exams || []).filter(function(x){ return /^\d{4}-\d{2}-\d{2}$/.test(x || ''); }).sort(); S.exams = exs;
+    if(exs.length && SU.how === 'self'){ SU.dl = 'date'; SU.date = exs[exs.length - 1]; }
     if(SU.how === 'self'){ for(var k in SU.known) S.done[k] = 1; S.dl = SU.dl; }
     if(SU.how === 'class'){ S.anchor = SU.anchor; S.covered = SU.covered; S.dl = SU.dl; }
     if(SU.how === 'cram'){ S.cram = { kind: SU.ckind, topics: SU.ctopics.slice(), date: SU.ckind === 'test' ? SU.cdate : '' }; if(SU.ckind === 'exam' && SU.date && !D.exam.date) setExamDate(SU.date); }
