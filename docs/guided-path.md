@@ -172,3 +172,7 @@ on my own, lesson first or questions first (`S.style = 'q'` sends Continue to pr
 After ticking covered units an optional "Take a quick check" offer opens. Mark done left the Up next card (it is at
 the end of every lesson and notes page). Progress uses the same mastery formula (dash-ap.js); Strong is 80% and up.
 Cramming is no longer offered in setup (exam prep is part of the plan); paths already in cram mode keep working.
+2026-12-11 later: the path syncs to the account (`registerNamespace(KEY + '_path', [SK, EXAM_KEY])`, default merge:
+done and covered union, reload on `levlprep:synced`); a quiet "Sign in to keep your path on every device" line for
+signed-out students; small wins as toasts (weekly goal, each finished unit; existing finished units are acked
+silently on first load); after the exam date a "How did it go?" banner with Pick a new date or Just reviewing.

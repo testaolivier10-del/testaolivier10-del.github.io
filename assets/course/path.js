@@ -59,6 +59,10 @@
 
   /* The exam date is shared with the Dashboard's countdown (assets/exam-date.js). */
   var EXAM_KEY = KEY + '_exam_date';
+  // The path follows the student to every device (owner 2026-12-09): the account syncs it like any course key (done
+  // and covered merge topic by topic, assets/account.js).
+  try{ if(window.StudyHubAccount && window.StudyHubAccount.registerNamespace) window.StudyHubAccount.registerNamespace(KEY + '_path', [SK, EXAM_KEY]); }catch(e){}
+  function signedIn(){ try{ var A = window.StudyHubAccount; return !!(A && (A.user() || (A.pendingUserId && A.pendingUserId()))); }catch(e){ return false; } }
   function examDate(){ var v = null; try{ v = localStorage.getItem(EXAM_KEY); }catch(e){} if(/^\d{4}-\d{2}-\d{2}$/.test(v || '')) return v; if(v === null && D.exam && D.exam.date && daysTo(D.exam.date) >= 0) return D.exam.date; return null; }
   function setExamDate(v){ try{ if(v) localStorage.setItem(EXAM_KEY, v); }catch(e){} }
 
@@ -410,8 +414,16 @@
 }
     if(PL && PL.wg != null){ var w = D.kind === 'nremt' ? 'chapter' : 'topic';
       wk = '<div class="lp-wk"><div class="r"><span>This week</span><span><b>' + Math.min(PL.wd, PL.wg) + ' of ' + PL.wg + '</b> ' + w + (PL.wg > 1 ? 's' : '') + '</span></div><div class="bar"><i style="width:' + Math.min(100, Math.round(100 * PL.wd / PL.wg)) + '%"></i></div></div>'; }
+    // Small wins (owner 2026-12-08): the weekly goal and each finished unit, said once.
+    if(PL && PL.wg != null && PL.wd >= PL.wg && S.ack.wk !== S.wk.m){ S.ack.wk = S.wk.m; save(); setTimeout(function(){ toast('Weekly goal done. Nice work.'); }, 400); }
+    if(made && !S.ack.uinit){ GS.forEach(function(g){ var ts = g.stops.filter(function(x){ return x.kind === 'topic'; }); if(ts.length && ts.every(function(x){ return x.state === 'done'; })) S.ack['u:' + g.id] = 1; }); S.ack.uinit = 1; save(); }
+    if(made) GS.forEach(function(g){ var ts = g.stops.filter(function(x){ return x.kind === 'topic'; }); if(ts.length && ts.every(function(x){ return x.state === 'done'; }) && !S.ack['u:' + g.id]){ S.ack['u:' + g.id] = 1; save(); if(S.ack.uinit) setTimeout(function(){ toast(g.short + ' done. On to the next one.'); }, 900); } });
+    // After the exam date: one question, then a new date or just reviewing (owner 2026-12-09).
+    var post = '', exd = examDate();
+    if(made && S.mode === 'self' && S.dl !== 'none' && exd && daysTo(exd) < 0 && S.ack.post !== exd) post = '<div class="lp-banner cool"><div class="tx"><b>How did it go?</b><p>Your exam date has passed. Everything you did stays done.</p></div><div class="lp-row"><button type="button" class="lp-btn sm" data-act="setup">Pick a new date</button><button type="button" class="lp-link" data-act="reviewing">Just reviewing</button></div></div>';
+    var sin = made && !signedIn() ? '<p class="lp-pd lp-sin"><a href="/account.html">Sign in</a> to keep your path on every device.</p>' : '';
     $('#lpSetup').innerHTML = made
-      ? '<div class="lp-card lp-pathc"><div class="r"><b>Your path</b><button type="button" class="lp-link" data-act="setup">Edit ' + chev + '</button></div>' + (pill ? '<div class="r pr">' + pill + '</div>' : '<p class="lp-pd">' + metaHTML() + '</p>') + wk + '</div>' + cramLink() + bannersHTML()
+      ? post + '<div class="lp-card lp-pathc"><div class="r"><b>Your path</b><button type="button" class="lp-link" data-act="setup">Edit ' + chev + '</button></div>' + (pill ? '<div class="r pr">' + pill + '</div>' : '<p class="lp-pd">' + metaHTML() + '</p>') + wk + sin + '</div>' + cramLink() + bannersHTML()
       : '<button type="button" class="lp-card lp-pathbtn new" data-act="setup"><span class="tx"><b>Make your path</b><span class="sub">Pick how you are studying</span></span><span class="go" aria-hidden="true">' + chev + '</span></button>';
     $('#lpSel').innerHTML = selHTML(selStop());
     paintSticky();
@@ -730,6 +742,7 @@
     else if(act === 'offno'){ S.ack['off:' + id] = 1; save(); renderAll(); }
     else if(act === 'okbehind'){ BEHIND = false; S.ack.behind = today(); save(); renderHome(); }
     else if(act === 'toexam'){ S.mode = 'cram'; S.cram = { kind: 'exam', topics: [], date: '' }; S.ack.exam = 1; SEL = null; save(); toast('Switched to exam review. Everything you did stays done.'); if(!$('#lpHome')) location.href = home(); else renderAll(); }
+    else if(act === 'reviewing'){ S.ack.post = examDate(); S.dl = 'none'; save(); renderHome(); }
     else if(act === 'ackexam'){ S.ack.exam = 1; save(); renderHome(); }
   }
 
@@ -764,6 +777,7 @@
     if($('#lpHome')) maybeCheckin();
     renderAll();
     // A lesson finishing on this page, or progress from another tab.
+    window.addEventListener('levlprep:synced', function(){ S = load(); renderAll(); });
     window.addEventListener('storage', function(e){ if(!e.key || e.key === SK || e.key === D.progress || /ochem_|nremt_lessons/.test(e.key)){ S = load(); renderAll(); } });
     document.addEventListener(KEY + ':progress', function(){ renderAll(); });
     window.addEventListener(KEY + ':progress', function(){ renderAll(); });
