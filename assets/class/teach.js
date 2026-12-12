@@ -537,34 +537,33 @@
       .concat(a.kind === 'mastery' ? ['until ' + pct(a.spec.target || 0.8) + ' on each topic, at least ' + (a.spec.min == null ? 10 : a.spec.min) + ' answers'] : [])
       .concat(a.due_at ? ['due ' + day(Date.parse(a.due_at))] : []).concat([lateTxt]).concat(ctlText(a) ? [ctlText(a)] : [])
       .concat(topics.length ? [esc(topics.map(function(x){ var tt = D.topics[x]; return tt && tt.ced ? tt.ced : topicName(x); }).join(', '))] : []).join(' &middot; ');
-    var html = sband({ crumbs: classCrumbs([['Assignments', '#work'], [esc(a.title)]]), issue: classIssue(), title: esc(a.title), lede: lede });
-    var out = '<div class="lvt-stats tm-stats0"><div class="lvt-stat"><b>' + a.n.done + ' of ' + a.n.all + '</b><span>done</span></div><div class="lvt-stat"><b>' + (a.avg == null ? '·' : pct(a.avg)) + '</b><span>class average so far</span></div>' +
-      '<div class="lvt-stat"><b>' + (a.n.not + a.n.missing) + '</b><span>' + (a.n.missing ? 'not started or missing' : 'not started') + '</span></div><div class="lvt-stat"><b>' + flags + '</b><span>questions flagged as confusing</span></div></div>';
-    // One row of actions; reminders and grade passback open from their buttons (cards from teach-integrations.js).
-    var nRemind = a.n.not + a.n.missing;
-    var more = (a.kind !== 'frq' ? '<a href="#print/' + a.id + '">Print worksheet</a>' : '') + '<button type="button" data-csv="' + a.id + '">Export CSV</button>' +
+    /* One assignment, "New" (owner 2026-12-02, docs/teacher-redesign.md 6): no number cards; the band says when it
+       is due and how many questions, then the bar with its key and "x% correct so far", the actions, and one box
+       with tabs Students and Questions. Students: not started first, then started, then done by score. */
+    var short = (a.due_at ? 'Due ' + day(Date.parse(a.due_at)) : 'No due date') + (a.kind === 'practice' && a.spec.count ? ' &middot; ' + a.spec.count + ' questions' : '') + (a.required ? '' : ' &middot; Optional');
+    var html = sband({ crumbs: classCrumbs([['Assignments', '#work'], [esc(a.title)]]), issue: classIssue(), title: esc(a.title), lede: short });
+    var all = a.n.all || 1, nRemind = a.n.not + a.n.missing;
+    var out = '<div class="d5-card tw-sum"><div class="lv-bar" role="img" aria-label="' + a.n.done + ' done, ' + a.n.prog + ' started, ' + nRemind + ' not started"><i style="width:' + (a.n.done / all * 100) + '%"></i><i class="p" style="width:' + (a.n.prog / all * 100) + '%"></i></div>' +
+      '<p class="tw-key"><i class="d"></i>Done ' + a.n.done + ' <i class="p"></i>Started ' + a.n.prog + ' <i class="n"></i>Not started ' + nRemind + (a.avg != null ? '<span class="tw-avg">' + pct(a.avg) + ' correct so far</span>' : '') + '</p></div>';
+    var more = '<a href="#assign/edit/' + a.id + '">Edit</a>' + (a.kind !== 'frq' ? '<a href="#print/' + a.id + '">Print worksheet</a>' : '') + '<button type="button" data-csv="' + a.id + '">Export CSV</button>' +
       (isOwner() ? '<button type="button" class="tm-danger" data-del="' + a.id + '">Delete this assignment</button>' : '<p class="d5-mut" style="margin:6px 12px">Only the class’s owner can delete assignments.</p>');
-    out += '<div class="tm-acts"><a class="lp-btn gold sm" href="#assign/edit/' + a.id + '">Edit</a>' +
-      menu(nRemind ? 'Remind ' + plural(nRemind, 'student') : 'Remind', '<div id="lvtSlotRemind"></div>', ' data-lvt-slot="lvtSlotRemind" hidden') +
-      menu('Send grades', '<div id="lvtSlotGrades"></div>', ' data-lvt-slot="lvtSlotGrades" hidden') +
-      menu('More', '<div class="tm-poplist">' + more + '</div>') + '</div>';
-    var vs = [['#a/' + a.id, 'Students', 'students']];
-    if(drill) vs.push(['#a/' + a.id + '/questions', 'Questions' + (flags ? ' &middot; ' + flags + ' flagged' : ''), 'questions']);
-    if(drill && topics.length) vs.push(['#a/' + a.id + '/topics', 'Topics', 'topics']);
-    if(!vs.some(function(v){ return v[2] === view; })) view = 'students';
-    if(vs.length > 1) out += views(vs, view);
-    var val = function(m){ var s = st[m.id]; if(a.kind === 'mastery' && s.state !== 'done') return s.state === 'missing' ? 'missing' : s.since ? pct(s.mastery) + ' &middot; ' + s.met + ' of ' + s.total + ' topics' : ago(m.last);
-      return s.state === 'done' ? (s.score == null ? 'done' : pct(s.score)) + (s.late ? ' late' : '') : s.state === 'progress' ? s.answered + ' of ' + s.total : s.state === 'missing' ? 'missing' : ago(m.last); };
+    out += '<div class="tm-acts">' + menu(nRemind ? 'Remind the ' + nRemind + ' who haven’t started' : 'Remind', '<div id="lvtSlotRemind"></div>', ' data-lvt-slot="lvtSlotRemind" hidden') +
+      '<a class="lp-btn sm tm-line" href="#assign/edit/' + a.id + '">Edit</a>' + menu('Send grades', '<div id="lvtSlotGrades"></div>', ' data-lvt-slot="lvtSlotGrades" hidden') + menu('&hellip;', '<div class="tm-poplist">' + more + '</div>') + '</div>';
+    var sc = function(v){ return v == null ? '' : '<b class="tw-sc ' + (v >= 0.8 ? 'g' : v >= 0.6 ? 'y' : 'r') + '">' + pct(v) + '</b>'; };
+    var rows = not.concat(prog).concat(done).map(function(m){ var x = st[m.id];
+      var pr = x.state === 'done' ? '<span class="tw-ok">Done' + (x.late ? ' (late)' : '') + '</span>' : x.state === 'progress' ? '<div class="lv-bar"><i class="p" style="width:' + Math.round(x.answered / (x.total || 1) * 100) + '%"></i></div><small>' + x.answered + ' of ' + x.total + ' answered</small>' : '<span class="tw-bad">' + (x.state === 'missing' ? 'Missing' : 'Not started') + '</span>';
+      return '<tr><td><a href="#s/' + m.id + '"><b>' + esc(m.name) + '</b></a></td><td data-l="Progress">' + pr + '</td><td data-l="Score">' + (x.state === 'done' || x.state === 'progress' ? sc(x.score != null ? x.score : null) : '') + '</td><td data-l="Finished">' + (x.doneAt ? day(x.doneAt) : '') + '</td></tr>'; }).join('');
+    var tabs = [['students', 'Students (' + ms.length + ')']].concat(drill ? [['questions', 'Questions' + (items.length ? ' (' + items.length + ')' : '')]] : []);
+    if(view !== 'questions' || !drill) view = 'students';
+    out += '<div class="d5-card tw-work"><div class="tw-tabs" role="tablist">' + tabs.map(function(t){ return '<a role="tab" class="tw-tab" href="#a/' + a.id + (t[0] === 'questions' ? '/questions' : '') + '" aria-selected="' + (t[0] === view) + '">' + t[1] + '</a>'; }).join('') + '</div>';
     if(view === 'students'){
-      out += '<div class="lvt-cols">' + col(a.n.missing ? 'Not started or missing' : 'Not started', 'is-late', not, a, val, 'Everyone has started.') + col('In progress', 'is-prog', prog, a, val, 'Nobody is midway.') + col('Done', 'is-done', done, a, val, 'Nobody has finished yet.') + '</div>';
-      var timed = timedHtml(a);
-      if(timed) out += '<div style="margin-top:18px">' + timed + '</div>';
+      out += '<table class="tw-t"><thead><tr><th>Student</th><th>Progress</th><th>Score</th><th>Finished</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      var timed = timedHtml(a); if(timed) out += '<div style="margin-top:18px">' + timed + '</div>';
       out += '<div id="lvtSlotFrq" class="tm-slotfrq"></div>';
-    } else if(view === 'questions'){
-      out += '<p class="tm-note">Most missed first. Tap a question to see what the class picked.</p>' + struggleHtml('lvtQs', items);
     } else {
-      out += '<div class="d5-card lvt-list">' + topicRows(topics, filter) + '</div>';
+      out += '<p class="tm-note">Most missed first. Tap a question to see what the class picked and who got it wrong.</p>' + struggleHtml('lvtQs', items);
     }
+    out += '</div>';
     out += '<div id="lvtIntA" hidden></div>';
     html += body(out) + '<div style="height:60px"></div>';
     render(frame(html, c.course), 'work');
