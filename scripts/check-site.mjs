@@ -9,6 +9,8 @@ import { join, dirname, extname, relative, sep, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { premiumCourse } from './vault/rules.mjs';
+import { isSearchHidden } from './lib/app-pages.mjs';
+import { COURSES as COURSE_REGISTRY } from './lib/courses.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 let failures = 0;
@@ -797,6 +799,12 @@ if (existsSync(sitemapForCoverage)) {
     const path = '/' + relative(ROOT, file).split(sep).join('/');
     // Nor a Premium lesson: the public copy is a noindex stub (build-deploy.mjs),
     // so it must not be listed (docs/site-health.md).
+    // Nor a course app screen kept out of Google (scripts/lib/app-pages.mjs, owner 2026-12-12):
+    // the deploy marks it noindex, so it must not be listed.
+    if (isSearchHidden(path.slice(1), COURSE_REGISTRY.map((c) => c.dir))) {
+      if (listed.has(path)) fail(`sitemap.xml: lists ${path}, a course app screen kept out of Google. Run scripts/build-sitemap.mjs`);
+      continue;
+    }
     if (premiumCourse(path.slice(1), body)) {
       if (listed.has(path)) fail(`sitemap.xml: lists ${path}, a Premium lesson served as a noindex stub. Run scripts/build-sitemap.mjs`);
       continue;

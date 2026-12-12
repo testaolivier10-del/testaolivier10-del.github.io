@@ -88,6 +88,18 @@ After the 2026-11-14 check (Google still about 9 impressions a day, and a search
 - Not done (owner): rewriting single pages to beat the pages ranking above them, because it would make those
   pages differ from the rest of their course.
 
+### Course app screens out of Google (2026-12-12, owner)
+Search was still flat two months after the drop and the indexed count was falling (793 to 607), so the owner
+chose to keep the course app screens out of Google while leaving them unchanged for students. Every course's
+practice, exams, flashcards, justify, free response and tools hub pages (82 pages, about 80 to 230 words each,
+one template across fifteen courses) are listed in `scripts/lib/app-pages.mjs` (`SEARCH_HIDDEN_PAGES`):
+`build-deploy.mjs` adds `noindex, follow` to the deployed copy, `build-sitemap.mjs` leaves them out (2,282 to
+2,200 URLs) and `check-site.mjs` agrees. Kept indexed: `nremt/practice.html` and `nremt/exams.html` (their own
+builds, 328 and 851 words, matching searched terms). Google's spam policy asks for this kind of page to be
+excluded from Search; Mueller says fewer pages alone does not lift a site, so this goes with link earning and the
+NREMT author credential. Research: Project doc `claude/levlprep-google-recovery-research-2026-12-12.md`.
+This supersedes the 2026-11-11 "nothing hidden" rule for these pages only.
+
 ## Open (owner)
 1. Search Console: request indexing for the main notes pages (about 10 a day by hand).
 2. Workers Paid ($5 a month) removes the 100,000 a day limit. Measured 2026-11-11 in the Cloudflare dashboard: about

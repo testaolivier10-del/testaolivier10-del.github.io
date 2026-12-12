@@ -15,6 +15,10 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { premiumCourse } from './vault/rules.mjs';
+import { isSearchHidden, addNoindex } from './lib/app-pages.mjs';
+import { COURSES } from './lib/courses.mjs';
+
+const COURSE_DIRS = COURSES.map((c) => c.dir);
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // A dot folder: every site check already skips dot folders, so the build never shows up as a second site.
@@ -143,6 +147,9 @@ function main() {
       fs.mkdirSync(path.dirname(v), { recursive: true });
       fs.writeFileSync(v, html);
       fs.writeFileSync(dest, stubFor(rel, html, vaulted[rel]));
+    } else if (isSearchHidden(rel, COURSE_DIRS)) {
+      // Course app screens stay out of Google (scripts/lib/app-pages.mjs, owner 2026-12-12).
+      fs.writeFileSync(dest, addNoindex(fs.readFileSync(src, 'utf8')));
     } else {
       fs.copyFileSync(src, dest);
     }
