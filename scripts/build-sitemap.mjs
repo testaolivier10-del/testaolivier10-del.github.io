@@ -16,7 +16,7 @@
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, posix } from 'node:path';
-import { isNoindex } from './lib/app-pages.mjs';
+import { isNoindex, isSearchHidden } from './lib/app-pages.mjs';
 import { COURSES } from './lib/courses.mjs';
 import { createHash } from 'node:crypto';
 import { premiumCourse } from './vault/rules.mjs';
@@ -138,6 +138,8 @@ for (const raw of walk('.')) {
   // A noindex page (dashboards, account, search, review: scripts/lib/app-pages.mjs)
   // asks not to be indexed, so submitting it would contradict itself.
   if (isNoindex(html)) continue;
+  // Course app screens kept out of Google (owner 2026-12-12); the deploy marks them noindex.
+  if (isSearchHidden(file, COURSES.map((c) => c.dir))) continue;
 
   const m = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i);
   if (!m) {
