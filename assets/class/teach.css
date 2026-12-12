@@ -315,3 +315,11 @@ button.pp-go{width:100%;border:0;cursor:pointer}
 .tm-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .tw-stu .tw-bar .lv-bar{display:inline-block;width:70%;vertical-align:middle}
 @media (max-width:700px){.tw-stu td.tw-bar,.tw-stu td.tw-la:empty{display:none}}
+/* Phone bottom bar for the teacher app (six items; Assign is the gold one in the middle). */
+@media (max-width:640px){
+  .tw-bnav{padding-left:2px;padding-right:2px}
+  .tw-bnav .bottom-nav__item{font-size:10px;letter-spacing:-.1px}
+  .tw-bnav .bottom-nav__item .i{padding:4px 10px}
+  .tw-bnav .tw-bnav-add .i{background:var(--gold,#F5C842);color:#1B2A24;border-radius:999px;padding:4px 12px}
+  .tw-bnav .tw-bnav-add{color:var(--ink)}
+}

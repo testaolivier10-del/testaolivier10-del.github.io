@@ -83,12 +83,29 @@
   }
   function setNav(active){
     var bar = document.getElementById('lvtBar');
-    if(!S.rep){ bar.innerHTML = ''; return; }
+    var bn = document.getElementById('lvtBottom');
+    if(!S.rep){ bar.innerHTML = ''; if(bn) bn.remove(); return; }
     // Five tabs (owner 2026-11-08): Gradebook and AP® skills are views of Students.
     var tabs = [['home', 'Class'], ['work', 'Assignments'], ['students', 'Students'], ['live', 'Live'], ['settings', 'Settings']];
     bar.innerHTML = '<div class="course-nav"><nav class="course-nav__inner" aria-label="' + esc(S.rep.class.name) + ' sections">' +
       tabs.map(function(t){ var on = t[0] === active; return '<a href="#' + t[0] + '" class="course-nav__link' + (on ? ' active' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('') +
       '<a href="#assign" class="course-nav__link tm-navcta">+ Assign</a></nav></div>';
+    /* Phones hide the top row (theme.css), so the same tabs sit in a bottom bar like the student side, with Assign
+       as a gold button in the middle (owner 2026-12-11: no way to move between teacher pages on a phone). */
+    var IC = {
+      home: '<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/>',
+      work: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+      assign: '<path d="M12 5v14M5 12h14"/>',
+      students: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.5c2 .6 3.5 2.4 3.5 5.5"/>',
+      live: '<circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 000 11.4M17.7 6.3a8 8 0 010 11.4"/>',
+      settings: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'
+    };
+    var items = [['home', 'Class'], ['work', 'Assignments'], ['assign', 'Assign'], ['students', 'Students'], ['live', 'Live'], ['settings', 'Settings']];
+    if(!bn){ bn = document.createElement('nav'); bn.id = 'lvtBottom'; bn.className = 'bottom-nav tw-bnav'; document.body.appendChild(bn); }
+    bn.setAttribute('aria-label', S.rep.class.name + ' sections');
+    var cur = /^#assign/.test(location.hash) ? 'assign' : active;
+    bn.innerHTML = items.map(function(t){ var on = t[0] === cur;
+      return '<a href="#' + t[0] + '" class="bottom-nav__item' + (t[0] === 'assign' ? ' tw-bnav-add' : '') + (on ? ' active' : '') + '"' + (on ? ' aria-current="page"' : '') + '><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[t[0]] + '</svg></span><span class="t">' + t[1] + '</span></a>'; }).join('');
   }
   // Jump to the top only on a new view; redrawing the same view (a toggle in the builder, a unit moved in
   // settings) keeps the place on the page.
