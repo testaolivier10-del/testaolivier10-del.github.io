@@ -223,6 +223,14 @@
      prep (the last fifth of the time, 2 to 4 weeks), so "on pace" includes the prep weeks. Weeks start Monday. */
   function monday(){ var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function nDone(){ return T.filter(function(t){ return !isSkill(t) && isF(t.id); }).length; }
+  /* A teacher's class on LevlPrep (owner 2026-12-09): the path shows the class's assigned topics with their due dates,
+     and "on pace" follows the unit the teacher says the class is on. */
+  function myClass(){ try{ var L = window.LevlClassStudent && window.LevlClassStudent.list(); return (L || []).filter(function(c){ return c.course === KEY; })[0] || null; }catch(e){ return null; } }
+  function classDue(){
+    var c = myClass(), out = {}; if(!c) return out;
+    (c.assignments || []).forEach(function(a){ var ts = a.spec && a.spec.topics; if(!ts || !a.due_at) return; ts.forEach(function(id){ if(!out[id] || a.due_at < out[id]) out[id] = a.due_at; }); });
+    return out;
+  }
   function plan(){
     if(S.mode !== 'self') return null;
     var tot = T.filter(function(t){ return !isSkill(t); }).length, done = nDone(), dl = deadline(), out = { tot: tot, done: done };
@@ -235,6 +243,9 @@
       if(!S.wk || S.wk.m !== mo){ var wl = Math.max(1, Math.ceil(Math.max(0, toTarget) / 7)); S.wk = { m: mo, b: done, g: Math.max(1, Math.ceil(Math.max(0, tot - done) / wl)) }; save(); }
       out.wg = S.wk.g; out.wd = Math.max(0, done - S.wk.b);
     } else if(S.hrs){ var mo2 = monday(); if(!S.wk || S.wk.m !== mo2){ S.wk = { m: mo2, b: done, g: +S.hrs }; save(); } out.wg = S.wk.g; out.wd = Math.max(0, done - S.wk.b); }
+    var cl = myClass();
+    if(cl){ out.cls = cl.name; var cu = U.map(function(u){ return u.id; }).indexOf(cl.current_unit);
+      if(cu >= 0){ var exp = T.filter(function(t){ return !isSkill(t) && t.u < cu; }).length; out.exp = exp; out.diff = done - exp; out.byClass = 1; } }
     return out;
   }
   function modeLabel(){ return S.mode === 'self' ? 'Studying on my own' : S.mode === 'class' ? 'Alongside a class' : S.mode === 'cram' ? (S.cram.kind === 'exam' ? 'Exam review' : 'Cramming for a test') : ''; }
@@ -317,7 +328,7 @@
   /* ---------- drawing one unit's stretch of the path ----------
      Each unit is a <details> section on the course home; its stops are drawn when it is open (an open section has
      a width to draw into). The wave runs on across sections (the phase is the stop's place in the whole path). */
-  var SEL = null, GS = [], NOWG = -1, PICKED = false;
+  var SEL = null, GS = [], NOWG = -1, PICKED = false, CDUE = {};
   function trackHTML(g, k, W){
     var wide = W >= 560, gap = wide ? 104 : 96, top = 64, n = g.stops.length, H = top + (n - 1) * gap + 70, amp = Math.min(170, W * 0.26);
     var pts = g.stops.map(function(s, i){ var j = s.gi; return wide ? [Math.round(W / 2 + amp * Math.sin(j * 0.78)), top + i * gap] : [Math.round(52 + 22 * Math.sin(j * 0.9)), top + i * gap]; });
@@ -330,6 +341,7 @@
       var lab = wide ? (right ? 'right:' + (W - p[0] + off) + 'px;text-align:right' : 'left:' + (p[0] + off) + 'px') : 'left:' + (p[0] + off) + 'px;right:0';
       var tid = s.kind === 'topic' ? s.id : s.tid, m = s.state === 'done' && tid ? mastery(tid) : null, dot = '', small;
       if(s.state === 'done'){ if(m == null) small = KINDLBL[kd] + ' · done'; else { var tr = tier(m); dot = ' style="background:' + tr[0] + '"'; small = KINDLBL[kd] + ' · <i class="sc" style="background:' + tr[0] + '"></i>' + m + '%' + (m < 80 ? ' · <u>Improve</u>' : ''); } }
+      else if(s.kind === 'topic' && CDUE[s.id]) small = 'Class · due ' + esc(new Date(CDUE[s.id]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }));
       else small = (s.state === 'now' ? 'You are here' : esc(KINDLBL[kd])) + (s.min ? ' · ' + (s.min >= 60 ? 'about ' + Math.round(s.min / 60) + ' h' : s.min + ' min') : '');
       var line = s.wend ? '<div class="lp-wkline" style="top:' + (p[1] + gap / 2) + 'px"><span>This week&rsquo;s goal ends here</span></div>' : '';
       return '<button type="button" class="lp-s ' + kd + ' ' + s.state + (s.state === 'done' && m == null ? ' nq' : '') + (s.wk ? ' wk' : '') + '" id="lps-' + s.gi + '" data-stop="' + esc(s.key) + '" style="left:' + p[0] + 'px;top:' + p[1] + 'px" aria-label="' + esc(stopTitle(s)) + (s.state === 'done' ? ', done' + (m != null ? ', ' + m + '% mastery' : '') : s.state === 'now' ? ', up next' : '') + '"><span class="dot"' + dot + '>' + stopFace(s) + '</span></button>' +
@@ -389,7 +401,7 @@
     var all = []; GS.forEach(function(g){ g.stops.forEach(function(s){ all.push(s); if(s.state === 'now' && NOWG < 0) NOWG = s.gi; }); });
     if(SEL == null || !all.some(function(s){ return s.key === SEL; })) SEL = (all.filter(function(s){ return s.gi === NOWG; })[0] || all[all.length - 1] || {}).key;
     SEL = (all.filter(function(s){ return s.gi === NOWG; })[0] || all[all.length - 1] || {}).key;
-    var PL = made ? plan() : null;
+    var PL = made ? plan() : null; CDUE = classDue();
     // This week's stops (from Up next through the topics still needed for this week's goal), and where "on pace" is.
     if(PL && PL.wg != null && NOWG >= 0){ var need = Math.max(0, PL.wg - PL.wd), lastI = -1;
       for(var i = 0; i < all.length && need > 0; i++){ var x = all[i]; if(x.gi < NOWG || x.state === 'done') continue; if(x.kind === 'topic' && !isSkill(BY[x.id])) need--; lastI = i; }
@@ -409,8 +421,8 @@
     /* The whole card is one button (owner, 2026-11-24, canvas Version C): "Make your path" before a path exists, "Edit path" after. */
     var chev = '<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var pill = '', wk = '';
-    if(PL && PL.dl){ var dd = PL.diff, w = D.kind === 'nremt' ? 'chapter' : 'topic';
-      pill = '<span class="lp-pace' + (dd < 0 ? '' : ' ok') + '">' + (dd === 0 ? 'On pace' : Math.abs(dd) + ' ' + w + (Math.abs(dd) > 1 ? 's' : '') + (dd > 0 ? ' ahead' : ' behind')) + '</span><span class="lp-pd">' + esc((S.dl === 'exam' && D.exam ? 'Exam ' : 'Due ') + new Date(PL.dl + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })) + '</span>';
+    if(PL && (PL.dl || PL.byClass)){ var dd = PL.diff, w = D.kind === 'nremt' ? 'chapter' : 'topic';
+      pill = '<span class="lp-pace' + (dd < 0 ? '' : ' ok') + '">' + (dd === 0 ? 'On pace' : Math.abs(dd) + ' ' + w + (Math.abs(dd) > 1 ? 's' : '') + (dd > 0 ? ' ahead' : ' behind')) + '</span><span class="lp-pd">' + esc(PL.cls ? PL.cls : (S.dl === 'exam' && D.exam ? 'Exam ' : 'Due ') + new Date(PL.dl + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })) + '</span>';
 }
     if(PL && PL.wg != null){ var w = D.kind === 'nremt' ? 'chapter' : 'topic';
       wk = '<div class="lp-wk"><div class="r"><span>This week</span><span><b>' + Math.min(PL.wd, PL.wg) + ' of ' + PL.wg + '</b> ' + w + (PL.wg > 1 ? 's' : '') + '</span></div><div class="bar"><i style="width:' + Math.min(100, Math.round(100 * PL.wd / PL.wg)) + '%"></i></div></div>'; }
@@ -775,6 +787,8 @@
     // A unit section opened by tap (or by the browser's find in page) draws its stops then.
     document.addEventListener('toggle', function(e){ var d = e.target; if(d && d.classList && d.classList.contains('lp-u') && d.open) drawUnit(d); }, true);
     if($('#lpHome')) maybeCheckin();
+    // A class list arrives after sign-in (assets/class/class-student.js): redraw once it is there.
+    if($('#lpHome')) [2500, 7000].forEach(function(ms){ setTimeout(function(){ if(myClass()) renderAll(); }, ms); });
     renderAll();
     // A lesson finishing on this page, or progress from another tab.
     window.addEventListener('levlprep:synced', function(){ S = load(); renderAll(); });

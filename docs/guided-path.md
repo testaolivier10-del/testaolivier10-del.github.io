@@ -176,3 +176,6 @@ Cramming is no longer offered in setup (exam prep is part of the plan); paths al
 done and covered union, reload on `levlprep:synced`); a quiet "Sign in to keep your path on every device" line for
 signed-out students; small wins as toasts (weekly goal, each finished unit; existing finished units are acked
 silently on first load); after the exam date a "How did it go?" banner with Pick a new date or Just reviewing.
+2026-12-11 later: class mode on LevlPrep classes: when `LevlClassStudent.list()` has a class for the course, the pace
+pill follows the teacher's current unit (topics before it are "on pace"), the card names the class, and assigned topics
+still to do say "Class · due <date>". The path redraws once the class list arrives after sign-in.
