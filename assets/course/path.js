@@ -30,7 +30,7 @@
   function track(name, data){ try{ if(window.LevlAnalytics) window.LevlAnalytics.event(name, Object.assign({ course: KEY }, data || {})); }catch(e){} }
   function today(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function isoIn(n){ var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function daysTo(iso){ if(!iso) return null; var p = iso.split('-').map(Number), t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(p[0], p[1] - 1, p[2]) - t) / 864e5); }
+  function daysTo(iso){ if(!iso || typeof iso !== 'string') return null; var p = iso.split('-').map(Number), t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((new Date(p[0], p[1] - 1, p[2]) - t) / 864e5); }
   function niceDate(iso){ var p = iso.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
   function lower(s){ return String(s); }
   function sm(icon, n){ return icon.replace(/width="\d+" height="\d+"/, 'width="' + n + '" height="' + n + '"'); }
@@ -334,6 +334,8 @@
      Each unit is a <details> section on the course home; its stops are drawn when it is open (an open section has
      a width to draw into). The wave runs on across sections (the phase is the stop's place in the whole path). */
   var SEL = null, GS = [], NOWG = -1, PICKED = false, CDUE = {};
+  function avgBefore(g, i){ var t = 0, n = 0; for(var j = 0; j < i; j++){ var x = g.stops[j]; if(x.kind !== 'topic') continue; var m = mastery(x.id); if(m != null){ t += m; n++; } } return n ? Math.round(t / n) : null; }
+  function legendHTML(){ if(D.kind !== 'ap' && D.kind !== 'anp') return ''; return '<p class="lp-key"><span><i style="background:#2E8B57"></i>Strong 80%+</span><span><i style="background:#D99A0B"></i>Okay</span><span><i style="background:#D9534F"></i>Needs work</span><span><i style="background:#7C8796"></i>No questions yet</span></p>'; }
   function trackHTML(g, k, W){
     var wide = W >= 560, gap = wide ? 104 : 96, top = 64, n = g.stops.length, H = top + (n - 1) * gap + 70, amp = Math.min(170, W * 0.26);
     var pts = g.stops.map(function(s, i){ var j = s.gi; return wide ? [Math.round(W / 2 + amp * Math.sin(j * 0.78)), top + i * gap] : [Math.round(52 + 22 * Math.sin(j * 0.9)), top + i * gap]; });
@@ -344,12 +346,15 @@
     var nodes = g.stops.map(function(s, i){
       var p = pts[i], kd = stopKind(s), right = wide && p[0] >= W / 2, off = s.state === 'now' ? 58 : 44;
       var lab = wide ? (right ? 'right:' + (W - p[0] + off) + 'px;text-align:right' : 'left:' + (p[0] + off) + 'px') : 'left:' + (p[0] + off) + 'px;right:0';
-      var tid = s.kind === 'topic' ? s.id : s.tid, m = s.state === 'done' && tid ? mastery(tid) : null, dot = '', small;
+      /* Every stop shows how well it is going once there are answers (owner 2026-12-11): a topic or its practice
+         from that topic; a review or test from the topics before it in this unit. Not done yet: a coloured ring. */
+      var tid = s.kind === 'topic' ? s.id : s.tid, m = tid ? mastery(tid) : avgBefore(g, i), dot = '', small;
       if(s.state === 'done'){ if(m == null) small = KINDLBL[kd] + ' · done'; else { var tr = tier(m); dot = ' style="background:' + tr[0] + '"'; small = KINDLBL[kd] + ' · <i class="sc" style="background:' + tr[0] + '"></i>' + m + '%' + (m < 80 ? ' · <u>Improve</u>' : ''); } }
+      else if(m != null && s.state !== 'now'){ var tr2 = tier(m); dot = ' style="border-color:' + tr2[0] + ';border-width:4px"'; small = KINDLBL[kd] + ' · <i class="sc" style="background:' + tr2[0] + '"></i>' + m + '%'; }
       else if(s.kind === 'topic' && CDUE[s.id]) small = 'Class · due ' + esc(new Date(CDUE[s.id]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }));
       else small = (s.state === 'now' ? 'You are here' : esc(KINDLBL[kd])) + (s.min ? ' · ' + (s.min >= 60 ? 'about ' + Math.round(s.min / 60) + ' h' : s.min + ' min') : '');
       var line = s.wend ? '<div class="lp-wkline" style="top:' + (p[1] + gap / 2) + 'px"><span>This week&rsquo;s goal ends here</span></div>' : '';
-      return '<button type="button" class="lp-s ' + kd + ' ' + s.state + (s.state === 'done' && m == null ? ' nq' : '') + (s.wk ? ' wk' : '') + '" id="lps-' + s.gi + '" data-stop="' + esc(s.key) + '" style="left:' + p[0] + 'px;top:' + p[1] + 'px" aria-label="' + esc(stopTitle(s)) + (s.state === 'done' ? ', done' + (m != null ? ', ' + m + '% mastery' : '') : s.state === 'now' ? ', up next' : '') + '"><span class="dot"' + dot + '>' + stopFace(s) + '</span></button>' +
+      return '<button type="button" class="lp-s ' + kd + ' ' + s.state + (s.state === 'done' && m == null ? ' nq' : '') + (s.state !== 'done' && m != null ? ' hm' : '') + (s.wk ? ' wk' : '') + '" id="lps-' + s.gi + '" data-stop="' + esc(s.key) + '" style="left:' + p[0] + 'px;top:' + p[1] + 'px" aria-label="' + esc(stopTitle(s)) + (s.state === 'done' ? ', done' : s.state === 'now' ? ', up next' : '') + (m != null ? ', ' + m + '% mastery' : '') + '"><span class="dot"' + dot + '>' + stopFace(s) + '</span></button>' +
         '<p class="lp-sl ' + s.state + '" style="top:' + p[1] + 'px;' + lab + '"><small>' + small + '</small>' + esc(stopTitle(s)) + (s.pace ? '<span class="pk">On pace is here</span>' : '') + '</p>' + line;
     }).join('');
     return '<div class="lp-tr" style="height:' + H + 'px" data-w="' + W + '">' + svg + nodes + '</div>';
@@ -417,6 +422,7 @@
     var keep = {}; if(OPEN) $$('#lpUnits details.lp-u').forEach(function(d){ if(d.open) keep[d.id] = 1; });
     var nu = $('#lpUnits');
     nu.innerHTML = GS.map(function(g, k){ return headHTML(g, k, ALL || keep[g.id] || k === cur); }).join('');
+    var ky = $('#lpHome .lp-key'); if(!ky && legendHTML()) nu.insertAdjacentHTML('beforebegin', legendHTML());
     OPEN = true;
     $$('#lpUnits details.lp-u[open]').forEach(drawUnit);
     var ab = $('#lpHome [data-act="allunits"]'); if(ab){ ab.hidden = GS.length < 2; ab.textContent = ALL ? 'Show only the current unit' : 'Show every unit'; ab.setAttribute('aria-pressed', ALL); }
@@ -822,7 +828,7 @@
   fetch('/assets/path/' + KEY + '.json', { credentials: 'same-origin' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
     if(d && d.v === 1) start(d);
     else loadFail('Refresh the page to try again.');
-  }).catch(function(){ loadFail('Check your connection and refresh.'); });
+  }).catch(function(e){ try{ console.error('LevlPath', e); }catch(x){} loadFail('Check your connection and refresh.'); });
   // The first paint (scripts/lib/r3-home.mjs) stays: every section still links its first topic.
   function loadFail(m){ var h = $('#lpHome'); if(!h) return; h.classList.remove('lp-ret'); var n = $('#lpUnits'); if(n) n.insertAdjacentHTML('beforebegin', '<p class="lp-load">Your progress could not load. ' + m + '</p>'); }
 })();

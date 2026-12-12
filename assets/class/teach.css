@@ -323,3 +323,7 @@ button.pp-go{width:100%;border:0;cursor:pointer}
   .tw-bnav .tw-bnav-add .i{background:var(--gold,#F5C842);color:#1B2A24;border-radius:999px;padding:4px 12px}
   .tw-bnav .tw-bnav-add{color:var(--ink)}
 }
+/* The class tabs stay at the top while scrolling, like the student course tabs (owner 2026-12-11). The row sits in
+   #lvtBar, so the wrapper is what sticks. */
+#lvtBar{position:sticky;top:var(--chrome-row1-h,60px);z-index:20}
+#lvtBar .course-nav{position:static}
