@@ -321,6 +321,10 @@ Live: Your classes layout 1 (band with date and counts, "+ New class" and co-tea
 strip, Open, Assign, Copy join link; department and archived as links; the needs box across classes waits for Stage
 C), Class home "Leaner C" (join code box in the band, Post to the class in a dialog, What needs you today with red and
 yellow dots, Assigned work table with a Done/Started/Not started key, one link to the unit by unit view) and the
-Assignments tab (one box, tabs Open, Scheduled, Done, table with average and a ... menu). Styles: `tw-*` at the end of
-`assets/class/teach.css`. Still to do in Stage B: one assignment, students, one student, gradebook, one topic,
+Assignments tab (one box, tabs Open, Scheduled, Done, table with average and a ... menu), one assignment (bar with
+key and "x% correct so far", Remind the n who haven't started, Edit, Send grades, ...; tabs Students and Questions,
+not started first; the Grid view is not built yet) and the Students tab (sortable table, needs help first; phones show
+Student, Required, Overall). Styles: `tw-*` at the end of `assets/class/teach.css`; tables turn into card rows under
+700px. Gradebook and AP skills stay wide tables that scroll sideways on phones (like other gradebooks). Still to do in
+Stage B: one assignment Grid view, one student, gradebook, one topic,
 settings, print, department, your questions, live, exam readiness, family report.
