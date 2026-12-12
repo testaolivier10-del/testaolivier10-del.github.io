@@ -429,6 +429,10 @@
 }
     if(PL && PL.wg != null){ var w = D.kind === 'nremt' ? 'chapter' : 'topic';
       wk = '<div class="lp-wk"><div class="r"><span>This week</span><span><b>' + Math.min(PL.wd, PL.wg) + ' of ' + PL.wg + '</b> ' + w + (PL.wg > 1 ? 's' : '') + '</span></div><div class="bar"><i style="width:' + Math.min(100, Math.round(100 * PL.wd / PL.wg)) + '%"></i></div></div>'; }
+    // What is left this week, for the reminder words (assets/reminders.js reads levlprep_pathweek_v1).
+    try{ var PW = JSON.parse(localStorage.getItem('levlprep_pathweek_v1') || '{}'); var nowS = all.filter(function(x){ return x.gi === NOWG; })[0];
+      if(PL && PL.wg != null) PW[KEY] = { label: D.name || KEY, left: Math.max(0, PL.wg - PL.wd), m: S.wk.m, next: nowS ? stopTitle(nowS) : '', url: location.pathname, at: Date.now() }; else delete PW[KEY];
+      localStorage.setItem('levlprep_pathweek_v1', JSON.stringify(PW)); }catch(e){}
     // Small wins (owner 2026-12-08): the weekly goal and each finished unit, said once.
     if(PL && PL.wg != null && PL.wd >= PL.wg && S.ack.wk !== S.wk.m){ S.ack.wk = S.wk.m; save(); setTimeout(function(){ toast('Weekly goal done. Nice work.'); }, 400); }
     if(made && !S.ack.uinit){ GS.forEach(function(g){ var ts = g.stops.filter(function(x){ return x.kind === 'topic'; }); if(ts.length && ts.every(function(x){ return x.state === 'done'; })) S.ack['u:' + g.id] = 1; }); S.ack.uinit = 1; save(); }

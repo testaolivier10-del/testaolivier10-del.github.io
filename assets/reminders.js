@@ -203,6 +203,17 @@
      two-course case and the nothing-due case are genuinely different messages
      and a template covering all three says nothing in particular. */
   function compose() {
+    // The path's weekly goal comes first (owner 2026-12-09: reminders say what is left this week). Written by
+    // assets/course/path.js on the course home; only this week's, and only a goal not yet met.
+    var pw = read('levlprep_pathweek_v1', {}), mon = (function(){ var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
+    var wk = Object.keys(pw).map(function(k){ return pw[k]; }).filter(function(x){ return x && x.m === mon && x.left > 0; }).sort(function(a, b){ return b.at - a.at; })[0];
+    if (wk) {
+      return {
+        title: wk.left + (wk.left === 1 ? ' topic' : ' topics') + ' left this week',
+        body: wk.label + (wk.next ? ': up next, ' + wk.next + '.' : ': your weekly goal.'),
+        url: wk.url || '/',
+      };
+    }
     var state = currentState();
     var courses = Object.keys(state).sort(function (a, b) { return state[b].due - state[a].due; });
 
