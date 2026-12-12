@@ -329,3 +329,23 @@ button.pp-go{width:100%;border:0;cursor:pointer}
 #lvtBar .course-nav{position:static}
 /* Outline buttons on white cards keep dark text on hover (the dark-band hover above turned them white on white). */
 .tw-need .lp-btn.tm-line:hover,.tw-code .lp-btn.tm-line:hover,.tw-cbt .lp-btn.tm-line:hover,.tm-acts .lp-btn.tm-line:hover,.tw-work .lp-btn.tm-line:hover{background:#F2F5F9;color:var(--ink)}
+/* Class switcher (owner 2026-12-12). Desktop: first item of the tab row. Phones: a slim row above the page. */
+.tw-sw{position:relative}
+.tw-sw summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font:800 14px var(--font-ui);color:var(--ink);padding:7px 12px;border:1.5px solid #CFD6E0;border-radius:999px;background:#fff;white-space:nowrap;max-width:220px}
+.tw-sw summary::-webkit-details-marker{display:none}
+.tw-sw summary b{overflow:hidden;text-overflow:ellipsis}
+.tw-sw summary svg{width:12px;height:12px;flex:none}
+.tw-sw summary:hover{background:#F2F5F9}
+.tw-sw[open] summary svg{transform:rotate(180deg)}
+.tw-swm{position:absolute;left:0;top:calc(100% + 6px);z-index:60;min-width:240px;background:#fff;border:1.5px solid var(--line,#E3E8EF);border-radius:14px;box-shadow:0 14px 34px rgba(11,26,51,.14);padding:6px}
+.tw-swm a{display:flex;flex-direction:column;gap:1px;padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none}
+.tw-swm a:hover,.tw-swm a:focus-visible{background:#F2F5F9}
+.tw-swm small{font:600 12px var(--font-ui);color:var(--muted)}
+.tw-swm .tw-swall{font:800 13.5px var(--font-ui);color:var(--accent,#1F6B5C);border-top:1px solid var(--line,#E3E8EF);border-radius:0 0 10px 10px;margin-top:4px}
+.course-nav__inner .tw-swd{margin-right:14px;align-self:center}
+.tw-swrow{display:none}
+@media (max-width:640px){
+  .tw-swrow{display:flex;padding:8px 16px;background:var(--paper,#F8FAFC);border-bottom:1px solid var(--line,#E3E8EF)}
+  .tw-swrow .tw-sw summary{max-width:calc(100vw - 32px)}
+}
+#lvtBar .course-nav__inner{overflow:visible}

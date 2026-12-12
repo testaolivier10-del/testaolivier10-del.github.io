@@ -81,13 +81,27 @@
   function frame(inner, cover, home){
     return '<main id="lvtMain" class="r3 ' + (home ? 'r3-home' : 'r3-inner') + ' d5" data-cover="' + esc(cover || 'site') + '">' + inner + '</main>';
   }
+  var lastNav = 'home';
+  // Close the class switcher on a click elsewhere or Escape.
+  document.addEventListener('click', function(e){ Array.prototype.forEach.call(document.querySelectorAll('.tw-sw[open]'), function(d){ if(!d.contains(e.target)) d.open = false; }); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') Array.prototype.forEach.call(document.querySelectorAll('.tw-sw[open]'), function(d){ d.open = false; var su = d.querySelector('summary'); if(su) su.focus(); }); });
   function setNav(active){
     var bar = document.getElementById('lvtBar');
     var bn = document.getElementById('lvtBottom');
     if(!S.rep){ bar.innerHTML = ''; if(bn) bn.remove(); return; }
     // Five tabs (owner 2026-11-08): Gradebook and AP® skills are views of Students.
     var tabs = [['home', 'Class'], ['work', 'Assignments'], ['students', 'Students'], ['live', 'Live'], ['settings', 'Settings']];
-    bar.innerHTML = '<div class="course-nav"><nav class="course-nav__inner" aria-label="' + esc(S.rep.class.name) + ' sections">' +
+    /* Class switcher at the start of the tab row (owner 2026-12-12: teachers move between periods all day; going back
+       through the logo and For teachers was a hassle). Lists the other classes, keeps the same tab, ends with Your
+       classes. Phones get the same switcher as a slim row above the page, since the tab row is hidden there. */
+    if(!S.classes) myClasses().then(function(){ if(S.rep) setNav(lastNav); });
+    lastNav = active;
+    var keepTab = /^#(home|work|students|live|settings|gradebook|skills)$/.test(location.hash) ? location.hash : '#home';
+    var others = DEMO ? [] : (S.classes || []).filter(function(c){ return c.id !== CLASS_ID && !c.archived; });
+    var sw = '<details class="tw-sw"><summary aria-label="Switch class, now ' + esc(S.rep.class.name) + '"><b>' + esc(S.rep.class.name) + '</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary><div class="tw-swm">' +
+      others.map(function(c){ var C = M.COURSES[c.course] || {}; return '<a href="/teach/?c=' + esc(c.id) + keepTab + '"><b>' + esc(c.name) + '</b><small>' + esc(C.name || c.course || '') + '</small></a>'; }).join('') +
+      '<a class="tw-swall" href="/teach/">All your classes</a></div></details>';
+    bar.innerHTML = '<div class="tw-swrow">' + sw + '</div><div class="course-nav"><nav class="course-nav__inner" aria-label="' + esc(S.rep.class.name) + ' sections">' + sw.replace('class="tw-sw"', 'class="tw-sw tw-swd"') +
       tabs.map(function(t){ var on = t[0] === active; return '<a href="#' + t[0] + '" class="course-nav__link' + (on ? ' active' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('') +
       '<a href="#assign" class="course-nav__link tm-navcta">+ Assign</a></nav></div>';
     /* Phones hide the top row (theme.css), so the same tabs sit in a bottom bar like the student side, with Assign
