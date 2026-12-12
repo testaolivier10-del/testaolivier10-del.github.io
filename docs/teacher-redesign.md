@@ -315,3 +315,12 @@ better, not a copy; report findings very simply; then build 3 mockups right away
 
 `scripts/teacher-redesign/shoot.mjs` serves the repo and screenshots pages with Playwright (per-shot text patches,
 2x crops). `mk.py` to `mk17.py` write the mockup pages (they read each other from `/home/claude/shots/`; copy the folder there and run them in order) into `teach/_mock/` (not committed) on the real CSS.
+
+## Stage B progress (2026-12-11)
+Live: Your classes layout 1 (band with date and counts, "+ New class" and co-teach in dialogs, class cards with cover
+strip, Open, Assign, Copy join link; department and archived as links; the needs box across classes waits for Stage
+C), Class home "Leaner C" (join code box in the band, Post to the class in a dialog, What needs you today with red and
+yellow dots, Assigned work table with a Done/Started/Not started key, one link to the unit by unit view) and the
+Assignments tab (one box, tabs Open, Scheduled, Done, table with average and a ... menu). Styles: `tw-*` at the end of
+`assets/class/teach.css`. Still to do in Stage B: one assignment, students, one student, gradebook, one topic,
+settings, print, department, your questions, live, exam readiness, family report.

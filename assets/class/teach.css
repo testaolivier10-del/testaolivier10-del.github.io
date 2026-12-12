@@ -251,3 +251,46 @@ button.pp-go{width:100%;border:0;cursor:pointer}
 
 /* Which questions (owner 2026-11-23): the full row, so the hand-pick list has room for the question text. */
 .tm-2 .pp-cell.tm-wide{grid-column:1/-1}
+
+/* Class home "Leaner C" and the Assignments tabs (owner 2026-12-02, docs/teacher-redesign.md 4 and 5) */
+.tw-home{display:grid;gap:18px;max-width:1040px}
+.tw-code{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--line,#E3E8EF);border-radius:14px;padding:10px 14px;color:var(--ink)}
+.tw-code .k{font:800 11.5px var(--font-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.tw-code b{font:900 20px var(--font-mono,monospace);letter-spacing:.06em}
+.tw-needs h2,.tw-work h2{margin:0 0 6px}
+.tw-need{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEF1F5}
+.tw-need:first-of-type{border-top:0}
+.tw-need .dot{flex:0 0 11px;width:11px;height:11px;border-radius:50%}.tw-need .dot.r{background:#D9534F}.tw-need .dot.y{background:#E0A526}
+.tw-need .tx{flex:1;min-width:0}.tw-need .tx b{display:block;font:800 15px/1.35 var(--font-ui)}.tw-need .tx span{display:block;font:700 13px/1.4 var(--font-ui);color:var(--muted)}
+.tw-need .bt{display:flex;gap:8px;flex-wrap:wrap}
+.tw-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tw-t{width:100%;border-collapse:collapse;margin-top:8px;font:700 14px var(--font-ui)}
+.tw-t th{text-align:left;font:800 11.5px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 8px;border-bottom:1.5px solid #EEF1F5}
+.tw-t td{padding:11px 8px;border-bottom:1px solid #EEF1F5;vertical-align:middle}
+.tw-t td a{color:var(--ink)}.tw-t td small{display:block;font:700 12px var(--font-ui);color:var(--muted)}
+.tw-t .tw-bar{width:26%}.tw-t .lv-bar{height:9px}
+.tw-bad{color:#B4412F!important;font-weight:900}.tw-late{color:#B4412F;font-weight:800}
+.tw-key{display:flex;gap:14px;font:700 12px var(--font-ui);color:var(--muted);margin:8px 2px 0}
+.tw-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:#E3E8EF}.tw-key i.d{background:var(--accent,#2E8B57)}.tw-key i.p{background:var(--amber,#E0A526)}
+.tw-all{margin:10px 0 0}.tw-all a,.tw-unit a{font-weight:800}
+.tw-unit{margin:0}
+.tw-more{position:relative}.tw-more summary{list-style:none;cursor:pointer;font:900 18px var(--font-ui);padding:0 8px;border-radius:8px}
+.tw-more summary::-webkit-details-marker{display:none}
+.tw-more div{position:absolute;right:0;top:28px;z-index:5;background:#fff;border:1.5px solid #E3E8EF;border-radius:12px;box-shadow:0 10px 26px rgba(11,26,51,.14);padding:6px;min-width:170px}
+.tw-more div a{display:block;padding:8px 10px;border-radius:8px;font:700 14px var(--font-ui);color:var(--ink);text-decoration:none}.tw-more div a:hover{background:#F4F6F9}
+.tw-tabs{display:flex;gap:6px;border-bottom:1.5px solid #EEF1F5;margin:-4px 0 4px}
+.tw-tabs button{font:800 14.5px var(--font-ui);color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;cursor:pointer}
+.tw-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold,#F5C842)}
+.tw-dlg{border:0;border-radius:18px;padding:18px;max-width:520px;width:calc(100% - 32px)}.tw-dlg::backdrop{background:rgba(11,26,51,.5)}
+.tw-x{float:right}
+@media (max-width:700px){.tw-t .tw-bar,.tw-t th:nth-child(6),.tw-t td:nth-child(6){display:none}.tw-t{font-size:13.5px}.tw-t td,.tw-t th{padding:9px 5px}.tw-need{flex-wrap:wrap}.tw-need .bt{width:100%;padding-left:23px}}
+.tw-needs h2.d5-lead,.tw-work h2.d5-lead{font:900 20px/1.2 var(--display,var(--font-ui))}
+.tw-need .tm-line,.tw-code .tm-line{background:#fff;color:var(--ink);border:1.5px solid #CFD6E0}
+/* Your classes, layout 1 */
+.tw-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.tw-cc{background:#fff;border:1.5px solid var(--line,#E3E8EF);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(11,26,51,.06)}
+.tw-cv{display:block;height:64px;background:var(--ctint,#E9F6EE);background-size:cover;background-position:center}
+.tw-cb{padding:14px 18px 16px}.tw-cb h2{font:900 20px/1.2 var(--display,var(--font-ui));margin:8px 0 2px}
+.tw-cbt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0}
+.tw-cbt .tm-line{background:#fff;color:var(--ink);border:1.5px solid #CFD6E0}
+.tw-links{margin:18px 2px;font:700 14px var(--font-ui);color:var(--muted)}.tw-links a,.tw-links .tm-link{font-weight:800}

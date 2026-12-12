@@ -249,24 +249,38 @@
       });
     });
   }
+  /* Your classes, layout 1 (owner 2026-12-02, docs/teacher-redesign.md 3): a band with the date and counts and
+     "+ New class", one card per class (cover strip, course, name, students, Open, Assign, Copy join link), and
+     co-teach, department and archived classes as small links. The needs box across classes is Stage C. */
   function viewClasses(){
-    var list = S.classes || [];
-    var cards = list.map(function(c){
-      var C = M.COURSES[c.course] || {};
-      return '<a class="d5-card" data-cover="' + esc(c.course) + '" href="?c=' + esc(c.id) + '#home" style="display:block;text-decoration:none;color:var(--ink)">' +
-        '<span class="lp-pill">' + esc(C.name || c.course) + '</span>' + (c.role === 'co' ? ' <span class="lv-tag">co-teaching with ' + esc(c.teacher || 'its owner') + '</span>' : '') + '<p class="d5-lead" style="margin-top:10px">' + esc(c.name) + (c.archived ? ' (archived)' : '') + '</p>' +
-        '<p class="d5-mut">' + plural(c.members, 'student') + ' &middot; code <b style="font-family:var(--font-mono)">' + esc(c.code) + '</b></p></a>';
-    }).join('');
+    var all = S.classes || [], list = all.filter(function(c){ return !c.archived; }), arch = all.filter(function(c){ return c.archived; });
+    var kids = list.reduce(function(n, c){ return n + (c.members || 0); }, 0);
+    var card = function(c){
+      var C = M.COURSES[c.course] || {}, link = location.origin + '/join.html?c=' + c.code;
+      return '<div class="tw-cc"><span class="tw-cv" data-cover="' + esc(c.course) + '" aria-hidden="true"></span><div class="tw-cb"><span class="lp-pill">' + esc(C.name || c.course) + '</span>' +
+        (c.role === 'co' ? ' <span class="lv-tag">co-teaching</span>' : '') + '<h2>' + esc(c.name) + (c.archived ? ' (archived)' : '') + '</h2><p class="d5-mut">' + plural(c.members, 'student') + '</p>' +
+        '<p class="tw-cbt"><a class="lp-btn gold sm" href="?c=' + esc(c.id) + '#home">Open</a><a class="lp-btn sm tm-line" href="?c=' + esc(c.id) + '#assign">Assign</a><button class="tm-link" type="button" data-copytext="' + esc(link) + '">Copy join link</button></p></div></div>';
+    };
     var opts = M.ORDER.map(function(k){ return '<option value="' + k + '"' + (k === 'apbio' ? ' selected' : '') + '>' + esc(M.COURSES[k].name) + '</option>'; }).join('');
-    render(frame(sband({ issue: 'LevlPrep &middot; For teachers', title: 'Your classes', lede: list.length ? plural(list.length, 'class', 'classes') : 'Make your first class.' }) +
-      '<div class="xshell lap tm-body"><div class="lvt-assign"><div class="main">' +
-      (cards ? '<div class="lv-grid2">' + cards + '</div>' : '<div class="d5-card tm-empty"><p class="d5-lead">No classes yet</p><p class="d5-mut">Make one on the right. Each class period gets its own code.</p></div>') +
-      '</div><aside class="side"><form class="lp-card" id="lvtNew"><span class="lp-pill">New class</span><h2 class="lp-h2">Make a <span>class</span></h2>' +
+    var today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    render(frame(sband({ issue: esc(today), title: 'Your classes', lede: list.length ? plural(list.length, 'class', 'classes') + ' &middot; ' + plural(kids, 'student') : 'Make your first class.',
+        ctas: '<button class="btn-chan" type="button" id="lvtNewBtn">+ New class</button>' }) +
+      '<div class="xshell lap tm-body">' +
+      (list.length ? '<div class="tw-cards">' + list.map(card).join('') + '</div>' : '<div class="d5-card tm-empty"><p class="d5-lead">No classes yet</p><p class="d5-mut">Each class period gets its own join code.</p><p style="margin:14px 0 0"><button class="lp-btn gold" type="button" data-opennew="1">Make a class</button></p></div>') +
+      '<p class="tw-links"><button class="tm-link" type="button" id="lvtCoBtn">Co-teach a class</button> &middot; <a href="' + deptHref() + '">Department view</a>' + (arch.length ? ' &middot; <button class="tm-link" type="button" id="lvtArchBtn">Archived (' + arch.length + ')</button>' : '') + '</p>' +
+      (arch.length ? '<div class="tw-cards" id="lvtArch" hidden>' + arch.map(card).join('') + '</div>' : '') +
+      '<dialog class="tw-dlg" id="lvtNewDlg" aria-label="New class"><button class="tm-link tw-x" type="button" data-close="1">Close</button><form id="lvtNew"><h2 class="lp-h2">Make a <span>class</span></h2>' +
       '<label class="lv-field" style="margin-top:12px"><span>Course</span><select class="lv-in" id="lvtNCourse">' + opts + '</select></label>' +
       '<label class="lv-field"><span>Class name</span><input class="lv-in" id="lvtNName" maxlength="60" placeholder="Period 3" required></label>' +
-      '<button class="lp-btn gold" type="submit">Make the class</button><p class="lv-msg" id="lvtNMsg" role="status"></p></form>' +
-      '<form class="d5-card" id="lvtCoJoin" style="margin-top:16px"><p class="d5-lead">Co-teach a class</p><p class="d5-mut">Another teacher gave you a co-teacher code.</p><label class="lv-field" style="margin-top:10px"><span>Co-teacher code</span><input class="lv-in" id="lvtCoCode" maxlength="8" autocapitalize="characters" spellcheck="false" required></label><button class="lp-btn sm" type="submit">Join as co-teacher</button><p class="lv-msg" id="lvtCoMsg" role="status"></p></form>' +
-      '<div class="d5-card" style="margin-top:16px"><p class="d5-lead">Department</p><p class="d5-mut">Share class numbers with your department head and colleagues, without student names.</p><p style="margin:10px 0 0"><a class="lp-btn sm ghost" href="' + deptHref() + '">Department view</a></p></div></aside></div><div style="height:60px"></div></div>'));
+      '<button class="lp-btn gold" type="submit">Make the class</button><p class="lv-msg" id="lvtNMsg" role="status"></p></form></dialog>' +
+      '<dialog class="tw-dlg" id="lvtCoDlg" aria-label="Co-teach a class"><button class="tm-link tw-x" type="button" data-close="1">Close</button><form id="lvtCoJoin"><h2 class="lp-h2">Co-teach a <span>class</span></h2><p class="d5-mut">Another teacher gave you a co-teacher code.</p><label class="lv-field" style="margin-top:10px"><span>Co-teacher code</span><input class="lv-in" id="lvtCoCode" maxlength="8" autocapitalize="characters" spellcheck="false" required></label><button class="lp-btn gold" type="submit">Join as co-teacher</button><p class="lv-msg" id="lvtCoMsg" role="status"></p></form></dialog>' +
+      '<div style="height:60px"></div></div>'));
+    var openD = function(id){ var d = document.getElementById(id); if(!d) return; if(d.showModal) d.showModal(); else d.setAttribute('open', ''); var f = d.querySelector('input,select'); if(f) f.focus(); };
+    Array.prototype.forEach.call(document.querySelectorAll('.tw-dlg'), function(d){ d.addEventListener('click', function(e){ if(e.target.getAttribute('data-close')) d.close(); }); });
+    var nb = document.getElementById('lvtNewBtn'); if(nb) nb.onclick = function(){ openD('lvtNewDlg'); };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-opennew]'), function(x){ x.onclick = function(){ openD('lvtNewDlg'); }; });
+    var cb = document.getElementById('lvtCoBtn'); if(cb) cb.onclick = function(){ openD('lvtCoDlg'); };
+    var ab = document.getElementById('lvtArchBtn'); if(ab) ab.onclick = function(){ var x = document.getElementById('lvtArch'); x.hidden = !x.hidden; };
     document.getElementById('lvtNew').addEventListener('submit', function(e){
       e.preventDefault();
       call('teach_create_class', { p_course: document.getElementById('lvtNCourse').value, p_name: document.getElementById('lvtNName').value, p_unit_order: [] }).then(function(r){
@@ -351,30 +365,47 @@
     var bg = x.tone === 'good' ? 'var(--ctint)' : '#FCE8E3', fg = x.tone === 'good' ? 'var(--accent)' : '#B4412F';
     return '<a class="lvt-srow" href="#s/' + x.m.id + '"><span class="lvt-av" style="background:' + bg + ';color:' + fg + '">' + esc(initials(x.m.name)) + '</span><span style="flex:1"><b>' + esc(x.m.name) + '</b><small>' + x.why + '</small></span>' + CHEV + '</a>';
   }
+  /* Class home, "Leaner C" (owner 2026-12-02, docs/teacher-redesign.md 4): the band with the join code in a small box,
+     then only two things: what needs you today (red: students falling behind, yellow: things to look at) and the
+     assigned work as a table. Posting opens from the band; the unit by unit view is one link at the bottom. */
+  function workTable(list, mode){
+    if(!list.length) return '';
+    var now = Date.now();
+    return '<table class="tw-t"><thead><tr><th>Assignment</th><th>' + (mode === 'sched' ? 'Opens' : mode === 'done' ? 'Was due' : 'Due') + '</th><th class="tw-bar">Progress</th><th>Done</th><th>' + (mode === 'done' ? 'Missing' : 'Not started') + '</th>' + (mode ? '<th>Average</th><th><span class="tm-sr">More</span></th>' : '') + '</tr></thead><tbody>' +
+      list.map(function(a){
+        var n = a.n, all = n.all || 1, due = a.due_at ? Date.parse(a.due_at) : null, op = a.opens_at ? Date.parse(a.opens_at) : null;
+        var when = mode === 'sched' ? (op ? day(op) : '') : (due ? day(due) + (mode !== 'done' && due < now ? ' <span class="tw-late">past due</span>' : '') : '<span class="d5-mut">No due date</span>');
+        var avg = a.avg == null ? '<span class="d5-mut">·</span>' : a.kind === 'frq' && a.spec && a.spec.points ? (a.avg * a.spec.points).toFixed(1) + ' / ' + a.spec.points : pct(a.avg);
+        var bad = mode === 'done' ? n.missing : n.not;
+        return '<tr><td><a href="#a/' + a.id + '"><b>' + esc(a.title) + '</b></a><small>' + esc(KIND[a.kind] || '') + (a.required ? '' : ' <span class="lv-tag">Optional</span>') + '</small></td><td>' + when + '</td>' +
+          '<td class="tw-bar"><div class="lv-bar" role="img" aria-label="' + n.done + ' done, ' + n.prog + ' started, ' + n.not + ' not started"><i style="width:' + (n.done / all * 100) + '%"></i><i class="p" style="width:' + (n.prog / all * 100) + '%"></i></div></td>' +
+          '<td><a href="#a/' + a.id + '">' + n.done + ' of ' + (n.all || 0) + '</a></td><td>' + (bad ? '<a class="tw-bad" href="#a/' + a.id + '">' + bad + '</a>' : '0') + '</td>' +
+          (mode ? '<td>' + avg + '</td><td><details class="tw-more"><summary aria-label="More for ' + esc(a.title) + '">&hellip;</summary><div><a href="#a/' + a.id + '">Open and edit</a><a href="#print/' + a.id + '">Print worksheet</a></div></details></td>' : '') + '</tr>';
+      }).join('') + '</tbody></table><p class="tw-key" aria-hidden="true"><i class="d"></i>Done <i class="p"></i>Started <i class="n"></i>Not started</p>';
+  }
   function viewHome(){
-    var c = S.rep.class, cn = course().name, n = D.members.length;
-    var nd = needs();
-    var code = '<div class="tm-jc" aria-label="Join code"><span class="k">Join code</span><span class="v">' + esc(c.code) + '</span>' +
-      '<button class="lp-btn gold sm" data-copy="link" type="button">Copy join link</button><button class="lp-btn sm tm-line" data-show="code" type="button">Show on screen</button>' +
-      '<span class="n">' + (n ? plural(n, 'student') : 'no students yet') + '</span></div>';
-    var html = sband({ crumbs: [YOURS, [esc(c.name)]], issue: esc(cn) + ' &middot; Teacher', title: esc(c.name),
-      lede: plural(n, 'student') + (D.current ? ' &middot; now teaching ' + esc(unitName(D.current)) : ''), right: code });
+    var c = S.rep.class, cn = course().name, n = D.members.length, now = Date.now();
+    var code = '<div class="tw-code" aria-label="Join code"><span class="k">Join code</span><b>' + esc(c.code) + '</b><button class="lp-btn sm tm-line" data-copy="link" type="button">Copy join link</button><button class="tm-link" data-show="code" type="button">Show on screen</button></div>';
+    var html = sband({ crumbs: [YOURS, [esc(c.name)]], issue: esc(cn), title: esc(c.name), lede: plural(n, 'student'), right: code,
+      ctas: '<button class="btn-chan" type="button" id="lvtPostBtn">Post to the class</button>' });
     var main = '';
-    if(!n){
-      main += '<div class="d5-card tm-empty"><p class="d5-lead">No students yet</p><p class="d5-mut">Share the join link or show the code on screen. Students sign in with Google or an emailed code, then see exactly what you’ll see before they join.</p>' +
-        '<p class="lv-btns" style="justify-content:center;margin-top:16px"><button class="lp-btn gold" data-copy="link" type="button">Copy join link</button><button class="lp-btn ghost" data-show="code" type="button">Show the code on screen</button><a class="lp-btn ghost" href="#settings">Set your unit order</a></p></div>';
-    }
-    main += '<div class="d5-now tm-today"><p class="tm-today-h">What needs you today</p>' +
-      (nd.length ? nd.map(function(x){ return '<div class="tm-now"><div class="tx"><b>' + x.t + '</b><span>' + x.s + '</span></div>' + x.b + '</div>'; }).join('')
-        : '<div class="tm-now"><div class="tx"><b>Nothing needs you right now</b><span>Late work, struggling topics and flagged questions show up here.</span></div><a class="lp-btn gold sm" href="#assign">Assign something</a></div>') +
-      '<p class="tm-today-f"><a href="#work">' + (D.assign.length ? 'All ' + plural(D.assign.length, 'assignment') : 'Assign work') + '</a></p></div>';
-    var ur = unitRows(function(u, cls){ var v = D.unitAvg[u]; return '<div class="lvt-urow' + cls + '"><div><b>' + esc(unitName(u)) + (cls === ' is-now' ? ' &middot; now' : '') + '</b><small>' + esc(unitTitle(u)) + '</small></div><div class="bar"><i style="width:' + Math.round(v * 100) + '%"></i></div><div class="v">' + pct(v) + '</div></div>'; });
-    main += '<div class="d5-card"><p class="d5-lead">Mastery by unit, in your order</p><p class="d5-mut">Class average' + (D.current ? '. Units you haven’t reached yet are faded.' : '. Set the unit you’re on in Settings.') + '</p>' + ur + '</div>';
-    var co = checkOn();
-    var rail = '<div class="d5-card"><p class="d5-lead">Students to check on</p><p class="d5-mut">Picked from missing work, scores and activity.</p><div style="margin-top:6px">' + (co.length ? co.map(srow).join('') : '<p class="d5-empty">Nobody stands out right now.</p>') + '</div>' +
-      (n ? '<p style="margin:12px 0 0"><a href="#students" style="font-weight:800">All ' + plural(n, 'student') + '</a></p>' : '') + '</div>' + announceHtml();
-    html += body('<div class="tm-split"><div class="tm-mainc">' + main + '</div><aside class="tm-rail">' + rail + '</aside></div>') + '<div style="height:60px"></div>';
+    if(!n) main += '<div class="d5-card tm-empty"><p class="d5-lead">No students yet</p><p class="d5-mut">Share the join link or show the code on screen.</p><p class="lv-btns" style="justify-content:center;margin-top:16px"><button class="lp-btn gold" data-copy="link" type="button">Copy join link</button><button class="lp-btn ghost" data-show="code" type="button">Show the code on screen</button></p></div>';
+    var red = checkOn().filter(function(x){ return x.tone === 'bad'; }).map(function(x){ return { tone: 'r', t: esc(x.m.name) + ' is falling behind', s: x.why, b: '<a class="lp-btn sm tm-line" href="#s/' + x.m.id + '">Open</a>' }; });
+    var yel = needs().map(function(x){ return { tone: 'y', t: x.t, s: x.s, b: x.b }; });
+    var items = red.concat(yel);
+    main += '<section class="d5-card tw-needs" aria-labelledby="twNeedsH"><h2 class="d5-lead" id="twNeedsH">What needs you today</h2>' +
+      (items.length ? items.map(function(x){ return '<div class="tw-need"><span class="dot ' + x.tone + '" aria-hidden="true"></span><div class="tx"><b>' + x.t + '</b>' + (x.s ? '<span>' + x.s + '</span>' : '') + '</div><div class="bt">' + x.b + '</div></div>'; }).join('')
+        : '<p class="d5-mut">Nothing needs you right now.</p>') + '</section>';
+    var open = D.assign.filter(function(a){ return a.open && !(a.due_at && Date.parse(a.due_at) < now - 7 * DAY); });
+    main += '<section class="d5-card tw-work" aria-labelledby="twWorkH"><div class="tw-h"><h2 class="d5-lead" id="twWorkH">Assigned work</h2><a class="lp-btn gold sm" href="#assign">Assign work</a></div>' +
+      (open.length ? workTable(open.sort(function(x, y){ return (x.due_at ? Date.parse(x.due_at) : 9e15) - (y.due_at ? Date.parse(y.due_at) : 9e15); }), '') : '<p class="d5-mut">Nothing open right now.</p>') +
+      '<p class="tw-all"><a href="#work">All assignments</a></p></section>';
+    main += '<p class="tw-unit"><a href="#students' + (M.isAp(c.course) ? '/skills' : '') + '">How the class is doing, unit by unit &rsaquo;</a></p>';
+    html += body('<div class="tw-home">' + main + '</div><dialog class="tw-dlg" id="lvtPostDlg" aria-label="Post to the class"><button class="tm-link tw-x" type="button" data-close="1">Close</button>' + announceHtml() + '</dialog>') + '<div style="height:60px"></div>';
     render(frame(html, c.course), 'home');
+    var dl = document.getElementById('lvtPostDlg'), pb = document.getElementById('lvtPostBtn');
+    if(pb && dl) pb.onclick = function(){ if(dl.showModal) dl.showModal(); else dl.setAttribute('open', ''); var t = document.getElementById('lvtAnnBody'); if(t) t.focus(); };
+    if(dl) dl.addEventListener('click', function(e){ if(e.target.getAttribute('data-close')) dl.close(); });
     writeDeptStats();
   }
 
@@ -418,17 +449,27 @@
   }
 
   /* ------------------------------------------------------------- assignments */
-  function viewWork(){
+  function viewWork(tab){
     var c = S.rep.class, now = Date.now();
-    var soon = D.assign.filter(function(a){ var d = a.due_at && Date.parse(a.due_at); return a.open && d && d > now && d - now < 2 * DAY; }).length;
-    var miss = D.assign.filter(function(a){ return a.n.missing; }).length;
-    var lede = [plural(D.assign.length, 'assignment')].concat(soon ? [soon + ' due in the next two days'] : []).concat(miss ? [plural(miss, 'has', 'have').replace(/^(\d+) /, '$1 ') + ' missing work'] : []).join(' &middot; ');
-    var html = sband({ crumbs: classCrumbs([['Assignments']]), issue: classIssue(), title: 'Assignments', lede: lede,
+    var sched = D.assign.filter(function(a){ return a.opens_at && Date.parse(a.opens_at) > now; });
+    var done = D.assign.filter(function(a){ return sched.indexOf(a) < 0 && a.due_at && Date.parse(a.due_at) < now; });
+    var open = D.assign.filter(function(a){ return sched.indexOf(a) < 0 && done.indexOf(a) < 0; })
+      .sort(function(x, y){ return (x.due_at ? Date.parse(x.due_at) : 9e15) - (y.due_at ? Date.parse(y.due_at) : 9e15); });
+    done.sort(function(x, y){ return Date.parse(y.due_at) - Date.parse(x.due_at); });
+    sched.sort(function(x, y){ return Date.parse(x.opens_at) - Date.parse(y.opens_at); });
+    tab = tab || WORK_TAB || 'open';
+    var tabs = [['open', 'Open', open], ['sched', 'Scheduled', sched], ['done', 'Done', done]];
+    var cur = tabs.filter(function(t){ return t[0] === tab; })[0] || tabs[0];
+    var html = sband({ crumbs: classCrumbs([['Assignments']]), issue: classIssue(), title: 'Assignments',
       ctas: '<a class="btn-chan" href="#assign">Assign work</a><a class="btn-ghost" href="#bank" id="lvtBankLink">Your questions</a>' }) +
-      body(D.assign.length ? '<div class="d5-card lvt-list">' + D.assign.map(arow).join('') + '</div>' : '<div class="d5-card tm-empty"><p class="d5-lead">Nothing assigned yet</p><p style="margin:14px 0 0"><a class="lp-btn gold" href="#assign">Assign work</a></p></div>') + '<div style="height:60px"></div>';
+      body(D.assign.length ? '<div class="d5-card tw-work"><div class="tw-tabs" role="tablist" aria-label="Assignments">' + tabs.map(function(t){ return '<button type="button" role="tab" data-wtab="' + t[0] + '" aria-selected="' + (t === cur) + '">' + t[1] + ' (' + t[2].length + ')</button>'; }).join('') + '</div>' +
+        (cur[2].length ? workTable(cur[2], cur[0] === 'open' ? 'open' : cur[0]) : '<p class="d5-mut" style="margin:14px 0 4px">Nothing here.</p>') + '</div>'
+        : '<div class="d5-card tm-empty"><p class="d5-lead">Nothing assigned yet</p><p style="margin:14px 0 0"><a class="lp-btn gold" href="#assign">Assign work</a></p></div>') + '<div style="height:60px"></div>';
     render(frame(html, c.course), 'work');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-wtab]'), function(b){ b.onclick = function(){ WORK_TAB = b.getAttribute('data-wtab'); viewWork(WORK_TAB); }; });
     myQuestions().then(function(qs){ var l = document.getElementById('lvtBankLink'); if(l && qs.length) l.textContent = 'Your questions (' + qs.length + ')'; });
   }
+  var WORK_TAB = null;
   function col(title, cls, ms, a, valFn, empty){
     var rows = ms.map(function(m){ return '<a class="lvt-p" href="#s/' + m.id + '" style="text-decoration:none;color:var(--ink)"><span class="lvt-av" style="width:28px;height:28px;font-size:11px">' + esc(initials(m.name)) + '</span><b>' + esc(m.name) + '</b><span>' + valFn(m) + '</span></a>'; });
     var shown = rows.slice(0, 8).join(''), rest = rows.slice(8).join('');
