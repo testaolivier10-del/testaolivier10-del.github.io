@@ -121,3 +121,10 @@ match it"). Approved mockup: the artifact "LevlPrep Profile mockup"; the live pa
 - Checks: `scripts/test/profile-badges.test.mjs`; browser, seeded student, 1280 and 390: `scripts/class-browser/profile.py`.
 - Open: a new course needs its colors in `LevlBadges.COLORS` (falls back to NREMT's); ochem counts answers only since
   2026-11-04 (`ochem_items_v1`).
+
+## Progress option A built (2026-12-11)
+Approved design: artifact Pw9v6N6Mu5vmT2LVRJR2j7 (round 1 on the `teacher-redesign` branch). Live: AP courses show the
+likely AP score as the big number once there are 30 answers (`ready.show`), the bar is the composite out of 100 with
+the 3, 4 and 5 cutoffs marked (`scale.marks`, from `LevlReady.CUT`), the range shaded, and "N more points out of 100
+on the exam would make it a 4"; the coverage moved to a fact ("% of the exam at Strong"). NREMT's number says
+"expected right on the NREMT". "What is holding me back" is now "What to work on first" in every course.

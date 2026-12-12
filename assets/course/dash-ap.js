@@ -100,6 +100,18 @@
       if(paceGoal != null) ready.pill = coverage >= paceGoal + 5 ? { text: 'Ahead of pace', tier: 'good' } : coverage >= paceGoal - 5 ? { text: 'On pace', tier: 'good' } : coverage >= paceGoal - 20 ? { text: 'A little behind', tier: 'mid' } : { text: 'Behind pace', tier: 'low' };
       ready.explain = (accAll != null ? 'You get <b>' + accAll + '%</b> right; a topic counts here once it is Strong' : 'A topic counts here once it is Strong') + (cfg.group === 'unit' ? ', weighted by the exam' : '') + '.';
     }
+    /* Progress option A (owner 2026-12-06, docs/progress-profile.md): the likely AP score is the big number, the bar
+       is the composite out of 100 with the 3, 4 and 5 cutoffs marked, and the line says how far the next score is. */
+    if(isAP && proj && !isNew){
+      var cut = window.LevlReady.CUT[key];
+      ready.value = proj.composite; ready.show = String(proj.band); ready.unit = '';
+      ready.label = 'likely AP&reg; score' + (proj.lo !== proj.hi ? ' <span class="d5-mut">(' + proj.lo + ' to ' + proj.hi + ')</span>' : '') + (proj.low ? ', rough' : '');
+      ready.pill = null;
+      ready.scale = { zones: false, range: [proj.cLo, proj.cHi], marks: [{ at: cut.c[0], text: '3' }, { at: cut.c[1], text: '4' }, { at: cut.c[2], text: '5' }], aria: 'About ' + proj.composite + ' out of 100; 3 starts at ' + cut.c[0] + ', 4 at ' + cut.c[1] + ', 5 at ' + cut.c[2] };
+      var nb = proj.band >= 5 ? null : proj.band < 3 ? 0 : proj.band - 2, need = nb == null ? 0 : Math.max(1, cut.c[nb] - proj.composite);
+      ready.explain = nb == null ? 'That is a <b>5</b>. Keep it there with mixed reviews.' : '<b>' + need + ' more point' + (need > 1 ? 's' : '') + '</b> out of 100 on the exam would make it a ' + (nb + 3) + '.';
+      facts[1] = { big: coverage + '%', label: 'of ' + ofWhat + ' at Strong' };
+    }
     if(isAP && pastDays !== null && pastDays <= 120 && !isNew) ready.outcome = { course: key, title: 'How did your AP&reg; exam go?', choices: [['5', '5'], ['4', '4'], ['3', '3'], ['2', '2'], ['1', '1'], ['later', 'No score yet']],
       predicted: proj ? { value: proj.composite, lo: proj.cLo, hi: proj.cHi, band: proj.band } : { value: coverage }, n: allN, days: pastDays };
     ready.onSlot = function(){

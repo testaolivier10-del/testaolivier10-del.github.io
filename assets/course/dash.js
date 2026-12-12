@@ -491,14 +491,15 @@
       factsHtml(r.facts) + (r.slot ? '<div id="' + r.slot + '" class="d5-slot"></div>' : '') + '</div>';
     if(r.value == null) return html + '<p class="d5-lead">' + (r.empty || 'Answer a few questions and this fills in.') + '</p>' + factsHtml(r.facts) + (r.slot ? '<div id="' + r.slot + '" class="d5-slot"></div>' : '') + (r.foot ? '<p class="d5-foot">' + r.foot + '</p>' : '') + '</div>';
     var v = Math.max(0, Math.min(100, r.value)), sc = r.scale || {}, g = sc.goal;
-    html += '<p class="d5-rd-n"><b>' + v + '</b><span class="d5-rd-u">' + esc(r.unit || '%') + '</span>' + (r.label ? '<span class="d5-rd-l">' + r.label + '</span>' : '') +
+    html += '<p class="d5-rd-n"><b>' + (r.show != null ? r.show : v) + '</b>' + (r.show != null ? '' : '<span class="d5-rd-u">' + esc(r.unit || '%') + '</span>') + (r.label ? '<span class="d5-rd-l">' + r.label + '</span>' : '') +
       (r.pill ? '<span class="d5-pill ' + esc(r.pill.tier || 'mid') + '">' + esc(r.pill.text) + '</span>' : '') + '</p>';
     if(r.explain) html += '<p class="d5-rd-x">' + r.explain + '</p>';
     var bg = sc.zones === false ? 'linear-gradient(90deg,var(--d5-ok-bg) 0 ' + v + '%,var(--surface2) ' + v + '% 100%)' : 'linear-gradient(90deg,var(--d5-low-bg) 0 55%,var(--d5-mid-bg) 55% ' + (g || 80) + '%,var(--d5-ok-bg) ' + (g || 80) + '% 100%)';
     var rg = sc.range && sc.range[1] > sc.range[0] ? '<i class="d5-rd-range" style="left:' + sc.range[0] + '%;width:' + (sc.range[1] - sc.range[0]) + '%"></i>' : '';
     html += '<div class="d5-rd-scale" style="background:' + bg + '" role="img" aria-label="' + esc(sc.aria || (v + (r.unit || '%') + (g != null ? '; ' + (sc.goalText || 'goal ' + g) : '') + (sc.range ? '; likely between ' + sc.range[0] + ' and ' + sc.range[1] : ''))) + '">' + rg +
-      (g != null ? '<i class="d5-rd-goal" style="left:' + g + '%"></i>' : '') + '<i class="d5-rd-dot" style="left:' + Math.max(1.5, Math.min(98.5, v)) + '%"></i></div>';
+      (g != null ? '<i class="d5-rd-goal" style="left:' + g + '%"></i>' : '') + (sc.marks || []).map(function(k){ return '<i class="d5-rd-goal" style="left:' + k.at + '%"></i>'; }).join('') + '<i class="d5-rd-dot" style="left:' + Math.max(1.5, Math.min(98.5, v)) + '%"></i></div>';
     if(g != null) html += '<div class="d5-rd-ticks" aria-hidden="true"><span class="g" style="left:' + g + '%">' + esc(sc.goalText || g + '%') + '</span></div>';
+    else if(sc.marks) html += '<div class="d5-rd-ticks" aria-hidden="true">' + sc.marks.map(function(k){ return '<span class="g" style="left:' + k.at + '%">' + esc(k.text) + '</span>'; }).join('') + '</div>';
     html += factsHtml(r.facts);
     if(r.slot) html += '<div id="' + r.slot + '" class="d5-slot"></div>';
     if(r.foot) html += '<p class="d5-foot">' + r.foot + '</p>';
@@ -552,7 +553,7 @@
      row: { name, href, cta, pct, word, weak: { name, pct, href }, cost, bar, tier, gain, links: [{ href, label, kind }], off } */
   var holdSeq = 0;
   function holdCard(f){
-    var id = 'd5h' + (++holdSeq), views = (f.views || []).filter(Boolean), html = '<div class="d5-card d5-hb"><h2 class="d5-lbl" id="d5hHold">What is holding me back</h2>';
+    var id = 'd5h' + (++holdSeq), views = (f.views || []).filter(Boolean), html = '<div class="d5-card d5-hb"><h2 class="d5-lbl" id="d5hHold">What to work on first</h2>';
     html += '<div class="d5-hb-top">';
     if(views.length > 1) html += '<div class="d5-seg" role="group" aria-label="Group by">' + views.map(function(v, i){
       return '<button type="button" data-d5view="' + id + '-' + i + '" aria-pressed="' + (i === 0) + '">' + esc(v.label) + (v.badge || '') + '</button>';

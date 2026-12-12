@@ -186,7 +186,7 @@
       ready.empty = QM || !answers.length ? 'Answer questions in any mode and your expected exam score shows up here.' : 'Working it out&hellip;';
     } else {
       var v = est.value;
-      ready.value = v; ready.unit = '%';
+      ready.value = v; ready.unit = '%'; ready.label = 'expected right on the NREMT';
       ready.pill = v >= GOAL ? { text: 'On track', tier: 'good' } : v >= GOAL - 15 ? { text: 'Within reach', tier: 'mid' } : { text: 'Needs more practice', tier: 'low' };
       ready.scale = { goal: GOAL, goalText: GOALT, range: [est.lo, est.hi], lo: '0%', hi: '100%' };
       ready.explain = 'Likely <b>' + est.lo + '&ndash;' + est.hi + '%</b> on a full exam today' + (est.n < 60 ? '; narrows as you practice' : '') + '.';
