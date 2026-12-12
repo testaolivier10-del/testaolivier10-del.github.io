@@ -347,7 +347,7 @@
       var p = pts[i], kd = stopKind(s), right = wide && p[0] >= W / 2, off = s.state === 'now' ? 58 : 44;
       var lab = wide ? (right ? 'right:' + (W - p[0] + off) + 'px;text-align:right' : 'left:' + (p[0] + off) + 'px') : 'left:' + (p[0] + off) + 'px;right:0';
       /* Every stop shows how well it is going once there are answers (owner 2026-12-11): a topic or its practice
-         from that topic; a review or test from the topics before it in this unit. Not done yet: a coloured ring. */
+         from that topic; a review or test from the topics before it in this unit. Not done yet: a colored ring. */
       var tid = s.kind === 'topic' ? s.id : s.tid, m = tid ? mastery(tid) : avgBefore(g, i), dot = '', small;
       if(s.state === 'done'){ if(m == null) small = KINDLBL[kd] + ' · done'; else { var tr = tier(m); dot = ' style="background:' + tr[0] + '"'; small = KINDLBL[kd] + ' · <i class="sc" style="background:' + tr[0] + '"></i>' + m + '%' + (m < 80 ? ' · <u>Improve</u>' : ''); } }
       else if(m != null && s.state !== 'now'){ var tr2 = tier(m); dot = ' style="border-color:' + tr2[0] + ';border-width:4px"'; small = KINDLBL[kd] + ' · <i class="sc" style="background:' + tr2[0] + '"></i>' + m + '%'; }
