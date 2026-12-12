@@ -459,4 +459,6 @@
   }
   window.LevlStudy.band = function(s){ forced = s || null; if (B) paint(state()); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', band); else band();
+  /* Sets one question at a time, beside their table (assets/set-step.js). */
+  if(/\/(practice|review)(\.html)?$/.test(location.pathname)){ var ss = document.createElement('script'); ss.src = '/assets/set-step.js'; ss.defer = true; document.head.appendChild(ss); }
 })();

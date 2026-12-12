@@ -182,3 +182,8 @@ still to do say "Class · due <date>". The path redraws once the class list arri
 2026-12-11 later: A&P and ochem ask for up to 4 class exam dates (`S.exams`); the last sets the pace, and from 7 days
 before each one a "Practice test: your exam <date>" stop sits right after Up next. The "Switch to exam review?" banner
 no longer shows for students on their own (exam prep is part of the plan).
+
+## Path stops that run themselves (2026-12-12)
+
+Practice and mixed review stops open their exact questions with no setup, and keep your place: see `docs/path-run.md`.
+The colour key now sits inside the "Your path" header card, and the handwritten "jump anywhere" line was removed (owner).

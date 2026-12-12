@@ -83,8 +83,7 @@ function pathSkeleton(key, up, primaryHref) {
   const side = `<div class="lp-card lp-selc lp-static" id="lpSel" aria-live="polite"><p class="lp-k">Up next</p><h3>${tName(t0)}</h3><div class="act"><a class="lp-btn gold" href="${open(t0) || primaryHref}">Start</a></div></div>
 <div id="lpSetup" class="lp-static"></div>`;
   const path = `<div class="lp-card lp-phead"><div><h2 class="lp-h2" id="lpTitle">The <span>path</span> through ${name}</h2></div><button type="button" class="lp-all" data-act="allunits" aria-pressed="false">Show every unit</button></div>
-<div id="lpUnits">${units}</div>
-<p class="lp-hand lp-tnote">jump anywhere, everything you finish stays done</p>`;
+<div id="lpUnits">${units}</div>`; // the "jump anywhere" note was removed as clutter (owner 2026-12-12)
   return { side, path, ret };
 }
 

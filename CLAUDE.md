@@ -266,6 +266,12 @@ README "Nothing brought anyone back" and `worker/README.md`.
 header baked into each deployed page (`scripts/bake-chrome.mjs`, in the deploy workflow), render-blocking page
 scripts, hover prefetch and the `.levl-loadbar`.
 
+## Path stops, question sets, Premium and Account (2026-12-12)
+
+`docs/path-run.md` (path stops that run themselves, exit and resume, `assets/path-run.js`), `docs/set-step.md`
+(centered sessions and sets one question at a time, `assets/set-step.js`), `docs/premium-account-2026-12.md`
+(Premium page and Account page rethink). Practice panel URL contracts: `docs/practice-panel-contracts.md`.
+
 ## Usage rules (save tokens, keep quality)
 
 Quality wins: if a rule would hurt quality on a task, follow quality and say why in one line.

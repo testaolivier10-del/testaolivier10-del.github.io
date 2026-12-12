@@ -175,7 +175,7 @@
 /* ---- 6. In-session chrome and the question/answer card ------------------
    One bar (what this is, where you are, End), one progress track, one card,
    one set of answer rows, one feedback box and one Next row. */
-.cx-session{max-width:820px;}
+.cx-session,.cx-study[data-view="summary"]{max-width:820px;margin-left:auto;margin-right:auto}
 .cx-sbar{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin:18px 0 10px;}
 .cx-sbar-t{flex:1 1 auto;min-width:0;font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--cink);}
 .cx-sbar-n{font:800 14px var(--font-ui);color:var(--muted);}

@@ -32,6 +32,7 @@
     { key: 'aphug', paid: true },
   ];
   // courses:end
+  var PATH = { nremt: '/nremt/', ochem: '/ochem/', anp: '/anatomy-physiology/', apbio: '/bio/', apchem: '/chem/', apphys: '/physics/', apcalc: '/calculus/', apstat: '/statistics/', apenv: '/environmental-science/', appsych: '/psychology/', apprecalc: '/precalculus/', apcalcbc: '/calculus-bc/', apmacro: '/macroeconomics/', apmicro: '/microeconomics/', aphug: '/human-geography/' };
   var COURSE_ORDER = COURSE_LIST.filter(function (c) { return c.paid; }).map(function (c) { return c.key; });
 
   var A, P;
@@ -86,7 +87,11 @@
     $('acctOut').hidden = !!u;
     $('acctIn').hidden = !u;
     if (!u) return;
-    $('acctWho').innerHTML = 'Signed in as <strong>' + esc(u.email || 'your account') + '</strong>.';
+    var meta = u.user_metadata || {};
+    var name = String(meta.full_name || meta.name || '').trim().split(/\s+/)[0] || String(u.email || '').split('@')[0] || 'Your account';
+    $('acctName').textContent = name;
+    $('acctAv').textContent = name.charAt(0);
+    $('acctWho').textContent = u.email || '';
     // Invite friends (assets/invite.js): drawn once per account, not on every refresh.
     if (invitedFor !== u.id && window.LevlLazy) {
       invitedFor = u.id;
@@ -116,16 +121,18 @@
     var nremt = rows.filter(function (r) { return r.course === 'nremt'; });
     var used = nremt.filter(function (r) { return r.pass === 'guarantee'; })[0];
     var bought = nremt.some(function (r) { return isPurchase(r) && !r.refunded_at; });
+    // Only for someone with an NREMT pass of their own (owner 2026-12-12: fewer words for everyone else).
+    $('acctGuarBox').hidden = !(used || bought);
     if (used) {
       box.innerHTML = '<p>You’ve used Pass-or-extend: your extension runs until <strong>' +
         esc(day(Date.parse(used.expires_at))) + '</strong>. Good luck on the retake.</p>';
       return;
     }
     if (!bought) {
-      box.innerHTML = '<p>Comes with a bought NREMT pass. ' + esc(guaranteeText()) + '</p>';
+      box.innerHTML = '';
       return;
     }
-    box.innerHTML = '<p>' + esc(guaranteeText()) + '</p>' +
+    box.innerHTML = '<details><summary>Didn’t pass? Claim 90 more days</summary><p>' + esc(guaranteeText()) + '</p>' +
       '<form class="gform" id="gForm" novalidate>' +
         '<label>Full legal name, as the Registry has it<input type="text" id="gName" autocomplete="name" maxlength="100" required></label>' +
         '<label>State you tested for<input type="text" id="gState" autocomplete="address-level1" maxlength="40" required></label>' +
@@ -133,7 +140,7 @@
         '<label class="check"><input type="checkbox" id="gTrue" required> I took the NREMT cognitive exam on that date and did not pass.</label>' +
         '<div><button type="submit" class="btn-press sm" id="gSend">Claim my extension</button></div>' +
         '<p class="note" id="gNote" role="status"></p>' +
-      '</form>';
+      '</form></details>';
     $('gDate').max = new Date().toISOString().slice(0, 10);
   }
 
@@ -171,33 +178,43 @@
     });
   }
 
+  /* Premium: each pass that is on now, with its days left; otherwise "Free plan" and the course studied most
+     (hub_xp_v1, the course with the most XP on this device). */
+  function priceNow(course) {
+    var c = P && P.COURSES[course]; if (!c) return '';
+    var low = Math.min.apply(null, c.passes.map(function (x) { return x.price; }));
+    var F = P.FOUNDING, live = F && F.until && Date.now() <= Date.parse(F.until + 'T23:59:59Z');
+    var v = live ? low * (100 - F.off) / 100 : low;
+    return '$' + (v % 1 ? v.toFixed(2) : v);
+  }
+  function mostStudied() {
+    var xp = null, best = null, n = 0;
+    try { xp = JSON.parse(localStorage.getItem('hub_xp_v1') || 'null'); } catch (e) {}
+    COURSE_ORDER.forEach(function (k) { var v = xp && xp.subjects ? +xp.subjects[k] || 0 : 0; if (v > n) { n = v; best = k; } });
+    return best || 'apbio';
+  }
   function renderCourses() {
     var now = Date.now();
-    // A course registered but not on sale yet (premium.js onSale: false, e.g.
-    // AP® Physics 1 before launch) is listed only if this account holds a pass.
-    $('acctCourses').innerHTML = COURSE_ORDER.filter(function (course) {
-      var c = P && P.COURSES[course];
-      return !(c && c.onSale === false) || rows.some(function (r) { return r.course === course; });
-    }).map(function (course) {
-      var live = rows.filter(function (r) {
-        return r.course === course && !r.refunded_at && Date.parse(r.expires_at) > now;
-      });
-      var end = live.reduce(function (m, r) { return Math.max(m, Date.parse(r.expires_at)); }, 0);
-      var paid = live.some(isPurchase);
-      var state = !end ? 'Not active'
-        : live.some(isLongGrant) ? 'Full access, no end date'
-        : (paid ? 'Premium active until ' : 'Free month until ') + day(end);
-      // Each row carries the course's own cover (site redesign, round 2).
-      return '<div class="panel course">' +
-        '<img class="sp-cv" src="assets/covers/' + esc(course) + '.svg" alt="" width="640" height="320" loading="lazy" decoding="async">' +
-        '<div><b>' + esc(courseName(course)) + '</b>' +
-        '<span class="state' + (end ? ' on' : '') + '">' + esc(state) + '</span></div>' +
-        (live.some(isLongGrant) ? '' : '<div class="buy"><button type="button" class="btn-press sm" data-buy="' + course + '">' +
-          (end ? 'Extend' : 'Get Premium') + '</button></div>') +
-      '</div>';
-    }).join('');
+    var live = COURSE_ORDER.map(function (course) {
+      var mine = rows.filter(function (r) { return r.course === course && !r.refunded_at && Date.parse(r.expires_at) > now; });
+      if (!mine.length) return null;
+      var start = mine.reduce(function (m, r) { return Math.min(m, Date.parse(r.starts_at)); }, Infinity);
+      var end = mine.reduce(function (m, r) { return Math.max(m, Date.parse(r.expires_at)); }, 0);
+      var forever = mine.some(isLongGrant), paid = mine.some(isPurchase);
+      var left = Math.max(1, Math.ceil((end - now) / DAY_MS));
+      var sub = forever ? 'No end date' : start > now ? 'Starts ' + day(start) : (paid ? '' : 'Free month · ') + left + (left === 1 ? ' day' : ' days') + ' left';
+      var used = forever || start > now ? 0 : Math.min(100, Math.max(3, Math.round((now - start) / (end - start) * 100)));
+      return '<div class="ac-pass"><img src="assets/covers/thumb/' + esc(course) + '.svg" alt="" width="640" height="320" loading="lazy" decoding="async">' +
+        '<div><b>' + esc(courseName(course)) + '</b><small>' + esc(sub) + '</small>' + (forever ? '' : '<div class="ac-trk" aria-hidden="true"><i style="width:' + used + '%"></i></div>') + '</div>' +
+        '<div class="ac-go"><a class="ac-gold" href="' + (PATH[course] || '/') + '">Open</a>' + (forever ? '' : '<button type="button" class="ac-ghost" data-buy="' + esc(course) + '">Add time</button>') + '</div></div>';
+    }).filter(Boolean);
+    if (live.length) { $('acctCourses').innerHTML = live.join(''); return; }
+    var k = mostStudied(), c = P && P.COURSES[k];
+    $('acctCourses').innerHTML = '<div class="ac-free"><b>Free plan</b>' +
+      (c && c.onSale !== false ? '<button type="button" class="ac-cta" data-buy="' + esc(k) + '">Get ' + esc(c.name) + ' Premium · ' + priceNow(k) + '</button>' : '<a class="ac-cta" href="premium.html">See Premium</a>') + '</div>';
   }
 
+  function short(t) { return new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); }
   function renderOrders() {
     var now = Date.now();
     var usedRefund = rows.some(function (r) { return isPurchase(r) && r.refunded_at; });
@@ -207,23 +224,19 @@
       var start = Date.parse(r.starts_at), end = Date.parse(r.expires_at);
       var chip = r.refunded_at ? ['refunded', 'Refunded']
         : end <= now ? ['ended', 'Ended']
-        : start > now ? ['', 'Starts ' + day(start)]
+        : start > now ? ['', 'Starts ' + short(start)]
         : ['', 'Active'];
-      var html = '<li class="order"><div class="top">' +
-        '<b>' + esc(courseName(r.course)) + ' &middot; ' + esc(passLabel(r)) + '</b>' +
-        '<span class="chip ' + chip[0] + '">' + esc(chip[1]) + '</span></div>' +
-        '<div class="meta">' + (isLongGrant(r) ? 'Since ' + day(start) + ', no end date' : day(start) + ' &ndash; ' + day(end)) +
-        (isPurchase(r) ? ' &middot; ' + money(r.amount_cents) + ' + tax &middot; bought ' + day(Date.parse(r.created_at)) : '') +
-        '</div>';
+      var label = isPurchase(r) ? money(r.amount_cents) : passLabel(r).replace(/^Welcome gift from a friend$/, 'gift from a friend').replace(/^Invite reward$/, 'invite reward');
+      var html = '<li><b>' + esc(courseName(r.course)) + ' &middot; ' + esc(label) + '</b>' +
+        '<span class="chip ' + chip[0] + '">' + esc(chip[1]) + '</span>' +
+        '<span class="m">' + (isPurchase(r) ? 'Bought ' + short(Date.parse(r.created_at)) : isLongGrant(r) ? 'Since ' + short(start) : short(start)) + '</span>';
       if (isPurchase(r) && !r.refunded_at) {
         var left = WINDOW_DAYS * DAY_MS - (now - Date.parse(r.created_at));
         if (left > 0 && !usedRefund) {
-          html += '<div class="refund" data-refund-box="' + esc(r.order_id) + '">' +
-            '<button type="button" class="btn-press sm alt" data-refund="' + esc(r.order_id) + '" data-amount="' + r.amount_cents + '">Refund this pass</button>' +
-            '<span>Available for ' + Math.max(1, Math.ceil(left / DAY_MS)) + ' more day' + (Math.ceil(left / DAY_MS) === 1 ? '' : 's') + '.</span>' +
-          '</div>';
-        } else if (left > 0) {
-          html += '<div class="refund"><span>Not refundable: this account has already had its one refund.</span></div>';
+          var d = Math.max(1, Math.ceil(left / DAY_MS));
+          html += '<div class="ac-ref" data-refund-box="' + esc(r.order_id) + '">' +
+            '<button type="button" data-refund="' + esc(r.order_id) + '" data-amount="' + r.amount_cents + '">Refund</button>' +
+            '<span>' + d + (d === 1 ? ' day' : ' days') + ' left</span></div>';
         }
       }
       return html + '<p class="note" data-refund-note="' + esc(r.order_id || '') + '"></p></li>';
@@ -241,10 +254,10 @@
     var id = btn.getAttribute('data-refund');
     var box = document.querySelector('[data-refund-box="' + id + '"]');
     if (!box) return;
-    box.innerHTML = '<span>Refund ' + money(+btn.getAttribute('data-amount')) +
-      ' plus tax? The pass ends now.</span>' +
-      '<button type="button" class="btn-press sm" data-refund-yes="' + esc(id) + '">Yes, refund it</button>' +
-      '<button type="button" class="btn-press sm alt" data-refund-no="1">Keep it</button>';
+    box.innerHTML = '<p>Refund ' + money(+btn.getAttribute('data-amount')) +
+      ' plus tax? The pass ends now, and the money is back on your card in 5 to 10 business days. Each account gets one refund. <a href="terms.html#premium">Terms</a></p>' +
+      '<button type="button" class="yes" data-refund-yes="' + esc(id) + '">Yes, refund it</button>' +
+      '<button type="button" data-refund-no="1">Keep it</button>';
   }
 
   function doRefund(btn) {
@@ -277,10 +290,24 @@
     });
   }
 
+  var outAnyway = false;
+  function signOut(btn) {
+    btn.disabled = true;
+    $('acctMsg').textContent = '';
+    A.signOut(outAnyway).then(function (r) {
+      btn.disabled = false;
+      if (r.ok) return;
+      outAnyway = true;
+      $('acctMsg').textContent = 'Your latest progress isn’t saved to your account yet. Choose Sign out again to sign out anyway.';
+    });
+  }
+
   function onClick(e) {
     var t = e.target.closest ? e.target.closest('button') : null;
     if (!t) return;
     if (t.id === 'acctSignIn') { if (A) A.openAuthModal('signin'); return; }
+    if (t.id === 'acctSignOut' && A && A.signOut) { signOut(t); return; }
+    if (t.id === 'acctDelete' && A && A.openDelete) { A.openDelete(); return; }
     if (t.hasAttribute('data-buy') && P) { P.open(t.getAttribute('data-buy'), 'account', t); return; }
     if (t.hasAttribute('data-refund')) { askRefund(t); return; }
     if (t.hasAttribute('data-refund-yes')) { doRefund(t); return; }

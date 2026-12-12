@@ -520,7 +520,7 @@
      until the summary ("Explanations: at the end"). The same filter prints as a worksheet. */
   var GO = null;
   function goSteps(o){
-    var steps = blocks.filter(function(b){ return b.items.some(o.pick); });
+    var steps = blocks.filter(function(b){ return b.items.some(o.pick); }); if(o.only) steps = steps.map(function(b){ return { stimulus: b.stimulus, items: b.items.filter(o.pick), topic: b.topic, unit: b.unit }; }); // a path stop's exact questions (assets/path-run.js)
     if(o.mode !== 'missed') skills.forEach(function(q){ if(o.pick(q)) steps.push({ stimulus: null, items: [q], topic: q.topic, unit: q.unit, skill: true }); });
     return steps;
   }

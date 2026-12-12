@@ -157,12 +157,12 @@
           st.push(topicStop(t, { cu: k, min: isSkill(t) ? 12 : D.kind === 'nremt' ? 30 : 15 }));
           if(perT && D.practice && !isSkill(t)) st.push({ kind: 'mix', id: 'x:q' + t.id, tid: t.id, title: 'Practice: ' + (t.n || t.t), sub: '8 questions', state: S.done['x:q' + t.id] || asked(t.id) >= 8 ? 'done' : 'todo', cu: k, min: 10 });
           cnt++; if(!isSkill(t)) seenT++;
-          if(cnt % wg === 0 && j < ts.length - 1) st.push({ kind: 'review', id: 'x:p' + c.u + '-' + cnt, title: 'Mixed review', sub: '12 questions', state: 'todo', cu: k, min: 15 });
+          if(cnt % wg === 0 && j < ts.length - 1) st.push({ kind: 'review', id: 'x:p' + c.u + '-' + cnt, tids: ts.slice(0, j + 1).filter(function(x){ return !isSkill(x); }).map(function(x){ return x.id; }), title: 'Mixed review', sub: '12 questions', state: 'todo', cu: k, min: 15 });
         });
-        if(D.review) st.push({ kind: 'review', id: 'x:r' + c.u, title: 'Mixed review: ' + L, sub: '12 questions', state: 'todo', cu: k, min: 15 });
+        if(D.review) st.push({ kind: 'review', id: 'x:r' + c.u, tids: ts.filter(function(x){ return !isSkill(x); }).map(function(x){ return x.id; }), title: 'Mixed review: ' + L, sub: '12 questions', state: 'todo', cu: k, min: 15 });
         var test = D.tests[U[c.u].id];
         if(test) st.push({ kind: 'test', id: 'x:t' + c.u, title: L + ' test', sub: 'about 20 questions', state: 'todo', url: abs(test), cu: k, min: 25 });
-        if(D.kind === 'ap') st.push({ kind: 'frq', id: 'x:f' + c.u, title: 'Free response: ' + L, sub: '1 question', state: 'todo', url: abs('frq.html'), cu: k, min: 20 });
+        if(D.kind === 'ap') st.push({ kind: 'frq', id: 'x:f' + c.u, title: 'Free response: ' + L, sub: '1 question', state: 'todo', url: abs('frq.html') + '?go=1&unit=' + encodeURIComponent(U[c.u].id), cu: k, min: 20 });
         if(D.exams && D.kind === 'ap' && !half && seenT >= nT / 2 && k < cus.length - 1){ half = true; st.push({ kind: 'exam', id: 'x:exam-h', title: 'Practice exam', sub: 'the halfway check', state: 'todo', cu: k, min: 180 }); }
       });
       if(D.exams){ var nx = D.kind === 'nremt' ? 3 : D.kind === 'ap' ? 2 : 1;
@@ -203,12 +203,15 @@
     return st;
   }
   function nowStop(){ var st = stops(); for(var i = 0; i < st.length; i++) if(st[i].state === 'now') return st[i]; return null; }
+  /* A stop that runs itself (owner 2026-12-12, assets/path-run.js): its exact questions, no setup, exit and resume. */
+  function runUrl(s, tids, n, kind){ return abs(D.practice) + '?go=1&ps=' + encodeURIComponent(s.id) + '&topics=' + tids.map(encodeURIComponent).join(',') + '&n=' + n + '&kind=' + kind + '&pt=' + encodeURIComponent(stopTitle(s)); }
+  function prog(s){ var r = s && s.id ? (parse('levlprep_pathrun_v1') || {})[KEY + '|' + s.id] : null; if(!r || !r.ids || r.end) return null; var a = r.ids.filter(function(q){ return r.ans && r.ans[q]; }).length; return a ? { a: a, t: r.ids.length } : null; }
   function stopUrl(s){
     if(!s) return '';
     if(s.kind === 'topic') return startUrl(BY[s.id]);
-    if(s.kind === 'review') return abs(D.review);
+    if(s.kind === 'review') return s.tids && s.tids.length && D.practice && (D.kind === 'ap' || D.kind === 'anp') ? runUrl(s, s.tids, 12, 'review') : abs(D.review);
     if(s.kind === 'test') return s.url;
-    if(s.kind === 'mix') return s.timed ? (abs(D.exams) || abs(D.practice)) : s.tid && BY[s.tid] ? practiceUrl(BY[s.tid]) : abs(D.practice);
+    if(s.kind === 'mix') return s.timed ? (abs(D.exams) || abs(D.practice)) : s.tid && BY[s.tid] ? ((D.kind === 'ap' || D.kind === 'anp') && s.id ? runUrl(s, [s.tid], 8, 'practice') : practiceUrl(BY[s.tid])) : abs(D.practice);
     if(s.kind === 'frq') return s.url;
     if(s.kind === 'unit'){ var cs = courseUnits().filter(function(c){ return c.u === s.u; })[0], t = T.filter(function(x){ return (cs ? x.i >= cs.from && x.i <= cs.to : x.u === s.u) && !isF(x.id); })[0]; return t ? startUrl(t) : ''; }
     if(s.kind === 'finish' || s.kind === 'exam') return abs(D.exams) || abs(D.review);
@@ -271,6 +274,14 @@
   function stopTitle(s){ return s.kind === 'topic' ? tName(BY[s.id]) : s.title; }
   /* The phone's sticky button follows the path (owner 2026-11-06): "Continue: <topic>" to the same place as the
      Up next card, instead of a fixed "Open the textbook". Without a stop to go to it keeps the built link. */
+  /* index.html#next, from a finished path stop's "Next stop" (assets/path-run.js): open the stop that is now up. */
+  function goNext(){
+    if(location.hash !== '#next' || !GS) return;
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+    var now = null; GS.forEach(function(g){ g.stops.forEach(function(s){ if(!now && s.state === 'now') now = s; }); });
+    var url = now && (now.kind === 'topic' && BY[now.id] ? startUrl(BY[now.id]) : stopUrl(now));
+    if(url) location.assign(url);
+  }
   function paintSticky(){
     var a = document.querySelector('.r3-home .sticky-cta a'); if(!a || !GS) return;
     var now = null;
@@ -296,6 +307,7 @@
       if(s.cram) note = s.acc == null ? 'Not practiced here yet.' : 'About ' + s.acc + '% right so far.';
     } else {
       var url = stopUrl(s), lbl = s.kind === 'mix' ? (s.timed ? 'Open exams' : 'Start practice') : s.kind === 'review' ? 'Start review' : s.kind === 'test' ? 'Take the test' : s.kind === 'exam' ? 'Open exams' : s.kind === 'frq' ? 'Write it' : '';
+      var pg = s.state !== 'done' && prog(s); if(pg){ lbl = 'Resume'; k = 'Resume · ' + pg.a + ' of ' + pg.t + ' done'; }
       if(url && lbl) acts = '<a class="lp-btn gold" href="' + esc(url) + '">' + lbl + '</a>';
       if(s.id && s.state !== 'done' && s.kind !== 'day') acts += '<div class="lnk"><button type="button" class="lp-link" data-act="markdone" data-id="' + esc(s.id) + '">Mark done</button></div>';
       if(s.kind === 'day') acts = '<div class="lnk"><button type="button" class="lp-link" data-act="setup">Change the date</button></div>';
@@ -354,6 +366,7 @@
       var tid = s.kind === 'topic' ? s.id : s.tid, m = tid ? mastery(tid) : avgBefore(g, i), dot = '', small;
       if(s.state === 'done'){ if(m == null) small = KINDLBL[kd] + ' · done'; else { var tr = tier(m); dot = ' style="background:' + tr[0] + '"'; small = KINDLBL[kd] + ' · <i class="sc" style="background:' + tr[0] + '"></i>' + m + '%' + (m < 80 ? ' · <u>Improve</u>' : ''); } }
       else if(m != null && s.state !== 'now'){ var tr2 = tier(m); dot = ' style="border-color:' + tr2[0] + ';border-width:4px"'; small = KINDLBL[kd] + ' · <i class="sc" style="background:' + tr2[0] + '"></i>' + m + '%'; }
+      else if(s.state !== 'done' && prog(s)){ var pg = prog(s); small = 'In progress · ' + pg.a + ' of ' + pg.t; }
       else if(s.kind === 'topic' && CDUE[s.id]) small = 'Class · due ' + esc(new Date(CDUE[s.id]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }));
       else small = (s.state === 'now' ? 'You are here' : esc(KINDLBL[kd])) + (s.min ? ' · ' + (s.min >= 60 ? 'about ' + Math.round(s.min / 60) + ' h' : s.min + ' min') : '');
       var line = s.wend ? '<div class="lp-wkline" style="top:' + (p[1] + gap / 2) + 'px"><span>This week&rsquo;s goal ends here</span></div>' : '';
@@ -425,7 +438,7 @@
     var keep = {}; if(OPEN) $$('#lpUnits details.lp-u').forEach(function(d){ if(d.open) keep[d.id] = 1; });
     var nu = $('#lpUnits');
     nu.innerHTML = GS.map(function(g, k){ return headHTML(g, k, ALL || keep[g.id] || k === cur); }).join('');
-    var ky = $('#lpHome .lp-key'); if(!anyScore()){ if(ky) ky.remove(); } else if(!ky && legendHTML()) nu.insertAdjacentHTML('beforebegin', legendHTML());
+    var ky = $('#lpHome .lp-key'); if(!anyScore()){ if(ky) ky.remove(); } else if(!ky && legendHTML()){ var ph = $('#lpHome .lp-phead > div'); if(ph) ph.insertAdjacentHTML('beforeend', legendHTML()); else nu.insertAdjacentHTML('beforebegin', legendHTML()); }
     OPEN = true;
     $$('#lpUnits details.lp-u[open]').forEach(drawUnit);
     var ab = $('#lpHome [data-act="allunits"]'); if(ab){ ab.hidden = GS.length < 2; ab.textContent = ALL ? 'Show only the current unit' : 'Show every unit'; ab.setAttribute('aria-pressed', ALL); }
@@ -457,6 +470,7 @@
       : '<button type="button" class="lp-card lp-pathbtn new" data-act="setup"><span class="tx"><b>Make your path</b><span class="sub">Pick how you are studying</span></span><span class="go" aria-hidden="true">' + chev + '</span></button>';
     $('#lpSel').innerHTML = selHTML(selStop());
     paintSticky();
+    goNext();
     var mp = $('#lpMap'); if(mp) mp.hidden = true;
     $$('#lpHome .lp-static').forEach(function(x){ x.classList.remove('lp-static'); });
     home.classList.remove('lp-ret'); home.classList.add('lp-on');

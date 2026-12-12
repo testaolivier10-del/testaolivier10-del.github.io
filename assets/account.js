@@ -2426,6 +2426,10 @@
   window.StudyHubAccount = {
     rpc: rpc,
     rpcData: rpcData,
+    /* account.html's own Sign out and Delete account (owner 2026-12-12): the same steps as the menu's. signOut
+       syncs first and signs out only once that write is away, unless force (resolves { ok }). */
+    signOut: function(force){ return sync().then(function(r){ if(!r.ok && !force) return { ok: false }; var c = getClient(); if(c) c.auth.signOut(); return { ok: true }; }); },
+    openDelete: function(){ openDeleteModal(); },
     /* A one-way anonymous call that survives the page closing (keepalive):
        analytics.js sends its answer tallies with it. */
     postRpc: postRpc,

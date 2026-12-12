@@ -11,16 +11,8 @@
                                    the bottom of the viewport while the card is on screen.
    The last mode and each mode's settings are kept on this device (localStorage levl_practice_v3_<course>).
 
-   Start runs the mode's existing engine with the settings in the URL and go=1 (the v2 contract, kept):
-     set     practice.html?go=1&from=&units=&topic=&practice=|core=&type=&diff=&level=&n=&timer=&expl= (AP® and
-             A&P: run here through window.<Glob>PracticeHook; ochem: from=&chapters=&topic=&tier=&type=&n=;
-             NREMT: from=&area=&diff=&n=)
-     rev     AP® and A&P: practice.html?go=1&from=due&units=&topic=&n=; ochem review.html?go=1&chapter=&n=;
-             NREMT review.html?go=1&domain=&n=
-     fc      flashcards.html?go=1&deck=&kinds=&new= (ochem chapter=&scope=&types=; NREMT domain=&scope=&types=)
-     exam    exams.html?go=1&... (each course's own contract, docs/course-redesign-r4.md decision 5)
-     frq     frq.html?go=1&type=&unit= or frq/<id>.html      jus  justify.html?go=1&unit=&topic=&skill= or ?p=
-     cram    cram.html?date=&weeks=(&print=1)                cat  exams.html?go=1&exam=cat    scen scenario-sim.html
+   Start runs the mode's existing engine with the settings in the URL and go=1 (the v2 contract, kept; every
+   course's parameters are in docs/practice-panel-contracts.md).
    The timer for a question set is this file's (a clock over the running session that ends it when time is
    up); explanations at the end are the engine's (pp-defer hides feedback until the summary).
    Config: <script type="application/json" id="ppConfig"> (scripts/lib/practice-panel.mjs panelConfig). */
@@ -934,7 +926,8 @@
       if(intro) new MutationObserver(watch).observe(intro, { attributes: true, attributeFilter: ['style'] });
     }
     watch();
-    if(GO && BANK) goRun();
+    if(GO && BANK && URLP.get('ps')){ wrap.classList.add('is-go'); loadScript('/assets/path-run.js').then(function(){ W.LevlPathRun.start({ C: C, hook: hook, engine: engine }); }); }
+    else if(GO && BANK) goRun();
     else if(GO && URLP.get('timer')) startClock();
     if(GO && !BANK) A.ready.then(function(){ setTimeout(function(){ if(!running()) clean(); }, 400); });
   }
