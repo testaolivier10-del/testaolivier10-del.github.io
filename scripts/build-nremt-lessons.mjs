@@ -15,6 +15,7 @@
      node scripts/build-nremt-lessons.mjs           write
      node scripts/build-nremt-lessons.mjs --check   exit 1 if anything is stale (CI) */
 import { footerLinks } from './lib/footer-links.mjs';
+import { authorLd, authorLine } from './lib/nremt-author.mjs';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -130,7 +131,7 @@ function lessonPage(L, i) {
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'LearningResource', '@id': `${url}#lesson`, name: L.title, url, description: desc, learningResourceType: 'Lesson', educationalLevel: 'Professional certification', inLanguage: 'en', ...(isFree(L) ? { isAccessibleForFree: true } : lockedLd('.nl-card')), isPartOf: { '@id': `${ORIGIN}/nremt/#course` }, provider: { '@id': `${ORIGIN}/#org` } },
+      { '@type': 'LearningResource', '@id': `${url}#lesson`, name: L.title, url, description: desc, learningResourceType: 'Lesson', educationalLevel: 'Professional certification', inLanguage: 'en', ...(isFree(L) ? { isAccessibleForFree: true } : lockedLd('.nl-card')), isPartOf: { '@id': `${ORIGIN}/nremt/#course` }, provider: { '@id': `${ORIGIN}/#org` }, author: authorLd(ORIGIN) },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'LevlPrep', item: `${ORIGIN}/` },
         { '@type': 'ListItem', position: 2, name: 'NREMT-EMT', item: `${ORIGIN}/nremt/` },
@@ -206,7 +207,7 @@ ${parts.map((p, k) => `      <section class="nl-part${k === 0 ? ' is-on' : ''}" 
       </section>`).join('\n')}
       <div class="nl-actions" hidden><button type="button" class="nl-back">&larr; Previous</button><span class="nl-hint" aria-live="polite"></span><button type="button" class="nl-go">Continue &rarr;</button></div>
     </div>
-    <p class="nl-disclaimer">For exam study only. Follow your local protocols and medical direction.</p>
+    <p class="nl-disclaimer">${authorLine('../../')} For exam study only. Follow your local protocols and medical direction.</p>
   </main>
 </div>
 ${LESSON_BOOK_CLOSE}

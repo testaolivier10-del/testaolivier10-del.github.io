@@ -46,6 +46,7 @@
      node scripts/build-nremt-notes-pages.mjs --check    fail if any page is stale (CI)
 */
 import { footerLinks } from './lib/footer-links.mjs';
+import { authorLd, authorChip } from './lib/nremt-author.mjs';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -318,6 +319,7 @@ function page(ch, i) {
         isAccessibleForFree: true,
         isPartOf: { '@id': `${ORIGIN}/nremt/#course` },
         provider: { '@id': `${ORIGIN}/#org` },
+        author: authorLd(ORIGIN),
         position: ch.num,
       },
       {
@@ -392,6 +394,7 @@ ${ldJson}
       <h1 class="tb-chapter-title">${esc(ch.title)}</h1>
       <div class="tb-chapter-meta">
         <span>${meta}</span>
+        <span class="nr-byline">${authorChip('../../')}</span>
         <div class="bk-actions" role="group" aria-label="Share or print this chapter"><button type="button" class="bk-action" data-copy="${url}">Copy link</button><button type="button" class="bk-action" data-print>Print this chapter</button></div>
       </div>
       ${ch.intro ? `<p class="bk-lede">${esc(ch.intro)}</p>` : ''}

@@ -88,6 +88,13 @@ mention lessons yet, because no chapter 1 to 8 lesson exists; add it with batch 
   why the right answer is right and the tempting wrong one is wrong.
 - Every page ends with "For exam study only. Follow your local protocols and medical direction."
 
+## Author line (owner, 2026-12-12)
+Olivier passed both NREMT exams (national EMT certification). Every NREMT lesson's closing note starts "Written by
+Olivier Testa, a nationally certified EMT (NREMT).", every chapter page carries a "By Olivier Testa, certified EMT"
+chip, and both carry an `author` Person with the credential in their structured data
+(`scripts/lib/nremt-author.mjs`). The About page says the same. Reason: an honest expertise signal for search
+(Project doc `claude/levlprep-google-recovery-research-2026-12-12.md`).
+
 ## Review process
 
 1. The author writes the lesson from the section's notes.
