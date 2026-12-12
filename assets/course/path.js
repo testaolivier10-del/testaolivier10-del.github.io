@@ -702,7 +702,7 @@
     if(!$('#lpHome')){ location.href = home(); return; }
     SEL = null; renderAll();
     var kn = Object.keys(SU.known || {}).filter(function(k){ return BY[k]; });
-    if(SU.how === 'self' && kn.length && D.practice) openM('<div class="hd"><div><span class="lp-pill">Optional</span><h2>Want to <span>make sure?</span></h2><p class="lp-sub">Those topics count as done. A few questions on them shows how solid they are, and their colours fill in on your path.</p></div><button type="button" class="x" data-act="close">No thanks</button></div><div class="lp-row"><a class="lp-btn" href="' + esc(practiceUrl(BY[kn[0]])) + '">Take a quick check</a><button type="button" class="lp-link" data-act="close">Not now</button></div>');
+    if(SU.how === 'self' && kn.length && D.practice) openM('<div class="hd"><div><span class="lp-pill">Optional</span><h2>Want to <span>make sure?</span></h2><p class="lp-sub">Those topics count as done. A few questions on them shows how solid they are, and their colors fill in on your path.</p></div><button type="button" class="x" data-act="close">No thanks</button></div><div class="lp-row"><a class="lp-btn" href="' + esc(practiceUrl(BY[kn[0]])) + '">Take a quick check</a><button type="button" class="lp-link" data-act="close">Not now</button></div>');
     else toast('Path made. You can change it any time.');
   }
   function openPicker(){

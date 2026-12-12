@@ -247,7 +247,9 @@ const SHELL_BUDGETS = [
      during a teacher's trial until its due date, and openCheckoutUrl puts the Class Premium checkout on the page. */
   /* 354.6 -> 355.2 (owner 2026-12-06, docs/page-switching.md): site-chrome.js adds hover prefetch and the
      loading bar shown after a slow click; theme.css the bar's style (+0.4 KB measured). */
-  ['site', 355.2],
+  /* 355.2 -> 356.5 (owner 2026-12-11, docs/guided-path.md "Built"): the course path plan, mastery, pace and setup in
+     path.js, path.css and hub.css. */
+  ['site', 356.5],
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on
