@@ -52,6 +52,30 @@
     try{ var a = JSON.parse(localStorage.getItem('levlprep_premium_v1') || '{}'), t = a.courses && k ? Date.parse(a.courses[k]) : NaN; return t > Date.now(); }catch(e){ return false; }
   }
 
+  /* The other view, readied in the background (owner 2026-12-12: switching Read | Interactive should feel like
+     Practice's modes). Chrome and Edge load and run that page out of sight, so the switch opens a finished page at
+     once; other browsers ignore this. Only one at a time: a new topic replaces the last. errors.js holds back the
+     readied page's saved-data changes, and the analytics wait, until it is actually opened. */
+  var readyT = 0, readyHref = '';
+  function ready(href, wait){
+    try{
+      if(!href || !(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules'))) return;
+      var url = new URL(href, location.href).href;
+      if(url === readyHref) return;
+      clearTimeout(readyT);
+      readyT = setTimeout(function(){
+        var old = document.getElementById('rt-ready');
+        if(old) old.remove();
+        var sr = document.createElement('script');
+        sr.type = 'speculationrules';
+        sr.id = 'rt-ready';
+        sr.textContent = JSON.stringify({ prerender: [{ source: 'list', urls: [url] }] });
+        document.head.appendChild(sr);
+        readyHref = url;
+      }, wait || 0);
+    }catch(e){}
+  }
+
   function bar(cap, read, inter){
     var el = document.createElement('div');
     el.className = 'rt-bar rt-' + mode;
@@ -107,6 +131,7 @@
         var prem = s.getAttribute('data-lesson-premium') === '1' ? '<span class="rt-tag">Premium</span>' : '';
         slot.innerHTML = '<a class="rt-opt" href="' + esc(href) + '" data-rt-go="lesson" aria-label="Interactive lesson: ' + esc(t) + '">Interactive' + prem + '</a>';
         cap.textContent = t;
+        if(open(s)) ready(href, 600);
       } else {
         slot.innerHTML = '<span class="rt-opt off" aria-disabled="true" title="This section has no interactive lesson yet">Interactive</span>';
         cap.textContent = s ? 'No interactive lesson for this section yet' : '';
@@ -201,7 +226,12 @@
        whose lesson is locked (it says Premium in the switch; the notes are right here, free). */
     var hash = decodeURIComponent(location.hash.slice(1));
     function open(s){ return !!(s && s.getAttribute('data-lesson') && (s.getAttribute('data-lesson-premium') !== '1' || hasPass())); }
-    if(state.mode === 'lesson' && !backForward()){
+    /* A book readied in the background from a lesson (below) decides once it is opened, with the choice saved by
+       then: the click on Read has just saved Read, so it stays in the book. */
+    var redirect = function(){ state = load(); if(state.mode === 'lesson' && !backForward()) goLesson(); };
+    if(document.prerendering) document.addEventListener('prerenderingchange', redirect, { once: true });
+    else if(state.mode === 'lesson' && !backForward()) goLesson();
+    function goLesson(){
       var go = function(href){ if(href){ document.documentElement.classList.add('rt-leaving'); location.replace(href); } };
       if(hash){
         var waited = 0;
@@ -256,6 +286,7 @@
     if(pill) pill.hidden = true;
     nmain.insertBefore(nb, nmain.firstChild);
     railSwitch('<span class="rt-opt on" aria-current="true">Read</span>', inter);
+    if(les) ready(les.getAttribute('href'), 600);
     return;
   }
 
@@ -292,5 +323,6 @@
     var lrs = railSwitch('<a class="rt-opt" href="' + esc(book) + '" data-rt-go="read" aria-label="Read: ' + esc(title || 'this topic') + ' in the textbook">Read</a>',
       '<span class="rt-opt on" aria-current="true">Interactive</span>');
     if(lrs) lrs.addEventListener('click', toRead);
+    ready(book, 600);
   }
 })();

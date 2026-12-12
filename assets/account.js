@@ -1901,6 +1901,8 @@
   // write to page_views (the table has no RLS policies, so nothing can read
   // or write it directly).
   function trackPageview(){
+    // A page readied in the background (docs/page-switching.md) counts once it is opened, not before.
+    if(document.prerendering){ document.addEventListener('prerenderingchange', trackPageview, { once: true }); return; }
     postRpc('track_pageview', { p_path: location.pathname });
   }
 

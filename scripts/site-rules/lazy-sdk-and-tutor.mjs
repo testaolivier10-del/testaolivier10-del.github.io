@@ -28,5 +28,5 @@ export default function ({ ROOT, fail, htmlFiles }) {
     if (/loadSdk\(/.test(start[1])) fail('lazy-sdk-and-tutor: account.js start() loads the SDK for every visitor.');
     if (!/sessionLikely\(\)/.test(start[1])) fail('lazy-sdk-and-tutor: account.js start() must connect only when a session is likely.');
   }
-  if (!/function trackPageview\(\)\{\s*postRpc\(/.test(account)) fail('lazy-sdk-and-tutor: the page counter must be a plain fetch (postRpc), not an SDK call.');
+  if (!/function trackPageview\(\)\{(?:\s*\/\/[^\n]*|\s*if\(document\.prerendering\)\{[^\n]*)*\s*postRpc\(/.test(account)) fail('lazy-sdk-and-tutor: the page counter must be a plain fetch (postRpc), not an SDK call.');
 }

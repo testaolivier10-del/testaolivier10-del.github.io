@@ -49,6 +49,24 @@
    anything mounted asynchronously by site-chrome.js could have registered a
    listener. A reporter that arrives late reports only the failures that were
    not fatal. check-site.mjs fails if a page loads account.js without it. */
+
+/* A page the browser readies in the background before it is opened (Read | Interactive, docs/page-switching.md)
+   keeps its saved-data changes to itself until it is opened: localStorage writes go to an overlay the page itself
+   reads, and are written for real when the reader opens it. A page that is never opened changes nothing. */
+(function(){
+  if(!document.prerendering || !window.Storage) return;
+  var P = Storage.prototype, real = { get: P.getItem, set: P.setItem, del: P.removeItem }, over = new Map();
+  var mine = function(st){ try{ return st === window.localStorage; }catch(e){ return false; } };
+  P.getItem = function(k){ if(mine(this) && over.has(String(k))){ var v = over.get(String(k)); return v === null ? null : v; } return real.get.call(this, k); };
+  P.setItem = function(k, v){ if(mine(this)){ over.set(String(k), String(v)); return; } return real.set.call(this, k, v); };
+  P.removeItem = function(k){ if(mine(this)){ over.set(String(k), null); return; } return real.del.call(this, k); };
+  document.addEventListener('prerenderingchange', function(){
+    P.getItem = real.get; P.setItem = real.set; P.removeItem = real.del;
+    over.forEach(function(v, k){ try{ if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} });
+    over.clear();
+  }, { once: true });
+})();
+
 (function (window, document) {
   'use strict';
 

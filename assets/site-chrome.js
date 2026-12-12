@@ -786,6 +786,8 @@
      without a script tag per page. assets/analytics.js is inert until a
      website id is configured in it, so this is a no-op until then. */
   function mountAnalytics(){
+    // A page readied in the background is not a visit until it is opened.
+    if(document.prerendering){ document.addEventListener('prerenderingchange', mountAnalytics, { once: true }); return; }
     if(window.__levlAnalyticsLoaderMounted) return;
     window.__levlAnalyticsLoaderMounted = true;
     var el = document.createElement('script');

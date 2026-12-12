@@ -38,11 +38,29 @@ Status file for how a click from one page to the next looks.
    colour, appears only if the next page has not shown 200 ms after a click on a same-site link, and goes with the
    old page. No animation under reduced motion.
 
+## Read | Interactive readied in the background (owner, 2026-12-12)
+
+The owner wanted the Read / Interactive switch to feel like Practice's modes, which swap in place. Chose option 1
+(have the other view ready) over moving lessons into the Learn page (every course's lesson code reworked).
+
+- `assets/course/read-toggle.js` `ready()`: on the textbook, the lesson of the topic in view (600 ms after the topic
+  settles, only lessons this reader can open); on a lesson, the textbook at its topic; on a notes page, its lesson.
+  A speculation rule (`#rt-ready`, prerender, one URL at a time) has Chrome and Edge load and run that page out of
+  sight, so the switch opens it at once (measured on the AP Bio pages: shown 20 to 130 ms after the click, the
+  textbook already at the topic, so the old jump to the topic is gone in those browsers). Other browsers ignore it.
+- A readied page must not act until it is opened: `assets/errors.js` (the first script on every page) keeps its
+  localStorage writes in an overlay the page itself reads and writes them for real on `prerenderingchange`; the
+  textbook decides on its "Interactive was the last choice" redirect only once opened (the Read click has saved
+  Read by then); Umami (`mountAnalytics`) and the page counter (`trackPageview`) wait until it is opened.
+- Testing: Playwright disables prerendering (DevTools attached). Test with Chrome started on its own with
+  `--remote-debugging-port`, opening the page with `Target.createTarget` and attaching only to a second tab that
+  reads localStorage afterward.
+
 ## Not done (owner may ask)
 
 - Longer browser caching of CSS and JS with versioned file names: a deploy-time rename is needed so a stale copy
   can never stick; small gain on top of the above.
-- Lesson to Read: the textbook opens at the top and then scrolls to the topic (also true before).
+- Lesson to Read in Safari and Firefox: the textbook opens at the top and then scrolls to the topic.
 
 ## Checking
 
