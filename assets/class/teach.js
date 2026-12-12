@@ -469,7 +469,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-wtab]'), function(b){ b.onclick = function(){ WORK_TAB = b.getAttribute('data-wtab'); viewWork(WORK_TAB); }; });
     myQuestions().then(function(qs){ var l = document.getElementById('lvtBankLink'); if(l && qs.length) l.textContent = 'Your questions (' + qs.length + ')'; });
   }
-  var WORK_TAB = null;
+  var WORK_TAB = null, STU_SORT = null;
   function col(title, cls, ms, a, valFn, empty){
     var rows = ms.map(function(m){ return '<a class="lvt-p" href="#s/' + m.id + '" style="text-decoration:none;color:var(--ink)"><span class="lvt-av" style="width:28px;height:28px;font-size:11px">' + esc(initials(m.name)) + '</span><b>' + esc(m.name) + '</b><span>' + valFn(m) + '</span></a>'; });
     var shown = rows.slice(0, 8).join(''), rest = rows.slice(8).join('');
@@ -861,15 +861,27 @@
   function viewStudents(view){
     if(view === 'gradebook') return viewGrades();
     if(view === 'skills'){ if(M.isAp(S.rep.class.course)) return viewSkills(); location.replace('#students'); return; }
-    var c = S.rep.class, cu = D.current;
-    var rows = D.members.slice().sort(function(a, b){ return a.name.localeCompare(b.name); }).map(function(m){
+    /* Students, "Sortable table" (owner 2026-12-02, docs/teacher-redesign.md 8): required work, the current unit,
+       overall and last active (only past 3 days); needs help first by default (missing work, then away over 3 days,
+       then lowest overall). Phones keep Student, Required work and Overall. */
+    var c = S.rep.class, cu = D.current, now = Date.now();
+    var info = D.members.map(function(m){
       var req = D.assign.filter(function(a){ return a.required && a.st[m.id]; });
-      var done = req.filter(function(a){ return a.st[m.id].state === 'done'; }).length, miss = req.filter(function(a){ return a.st[m.id].state === 'missing'; }).length;
-      return '<a class="lvt-arow" href="#s/' + m.id + '"><div><b>' + esc(m.name) + '</b><small>' + ago(m.last) + (miss ? ' &middot; <span style="color:#B4412F;font-weight:800">' + miss + ' missing</span>' : '') + '</small></div>' +
-        '<div class="hide"><div class="lv-bar"><i style="width:' + Math.round((cu ? m.um[cu] : m.overall) * 100) + '%"></i></div><small>' + (cu ? pct(m.um[cu]) + ' in ' + esc(unitName(cu)) + ' &middot; ' : '') + done + ' of ' + req.length + ' required done</small></div>' +
-        '<div class="lvt-score">' + pct(m.overall) + '<small>mastery</small></div></a>';
-    }).join('');
-    render(frame(studentsFrame('list', '', rows ? '<div class="d5-card lvt-list">' + rows + '</div>' : '<div class="d5-card tm-empty"><p class="d5-lead">No students yet</p><p class="lv-btns" style="justify-content:center;margin-top:14px"><button class="lp-btn gold" data-copy="link" type="button">Copy join link</button></p></div>'), c.course), 'students');
+      return { m: m, req: req.length, done: req.filter(function(a){ return a.st[m.id].state === 'done'; }).length, miss: req.filter(function(a){ return a.st[m.id].state === 'missing'; }).length, away: m.last ? Math.floor((now - m.last) / DAY) : 999 };
+    });
+    var sort = STU_SORT || 'needs';
+    info.sort(sort === 'name' ? function(x, y){ return x.m.name.localeCompare(y.m.name); } : sort === 'overall' ? function(x, y){ return y.m.overall - x.m.overall; }
+      : function(x, y){ return (y.miss - x.miss) || ((y.away > 3) - (x.away > 3)) || (x.m.overall - y.m.overall); });
+    var col = function(v){ return '<b class="tw-sc ' + (v >= 0.8 ? 'g' : v >= 0.6 ? 'y' : 'r') + '">' + pct(v) + '</b>'; };
+    var rows = info.map(function(x){ var m = x.m, u = cu ? m.um[cu] : null;
+      return '<tr><td><a href="#s/' + m.id + '"><b>' + esc(m.name) + '</b></a>' + (m.extra_time > 1 ? ' <span class="lv-tag">Extra time</span>' : '') + '</td>' +
+        '<td data-l="Required">' + x.done + ' of ' + x.req + (x.miss ? ' <span class="tw-bad">&middot; ' + x.miss + ' missing</span>' : '') + '</td>' +
+        (cu ? '<td class="tw-bar" data-l="' + esc(unitName(cu)) + '"><div class="lv-bar"><i style="width:' + Math.round((u || 0) * 100) + '%"></i></div> ' + pct(u || 0) + '</td>' : '') +
+        '<td data-l="Overall">' + col(m.overall) + '</td><td class="tw-la">' + (x.away > 3 ? '<span class="tw-bad">' + (x.away === 999 ? 'never' : x.away + ' days ago') + '</span>' : '') + '</td></tr>'; }).join('');
+    var sortSel = '<label class="tw-sort">Sort <select class="lv-in" id="lvtStuSort"><option value="needs"' + (sort === 'needs' ? ' selected' : '') + '>Needs help first</option><option value="name"' + (sort === 'name' ? ' selected' : '') + '>Name</option><option value="overall"' + (sort === 'overall' ? ' selected' : '') + '>Overall</option></select></label>';
+    rows = rows ? sortSel + '<table class="tw-t tw-stu"><thead><tr><th>Student</th><th>Required work</th>' + (cu ? '<th class="tw-bar">' + esc(unitName(cu)) + '</th>' : '') + '<th>Overall</th><th class="tw-la">Last active</th></tr></thead><tbody>' + rows + '</tbody></table>' : '';
+    render(frame(studentsFrame('list', '', rows ? '<div class="d5-card tw-work">' + rows + '</div>' : '<div class="d5-card tm-empty"><p class="d5-lead">No students yet</p><p class="lv-btns" style="justify-content:center;margin-top:14px"><button class="lp-btn gold" data-copy="link" type="button">Copy join link</button></p></div>'), c.course), 'students');
+    var ss = document.getElementById('lvtStuSort'); if(ss) ss.onchange = function(){ STU_SORT = ss.value; viewStudents(''); };
   }
   function viewStudent(id){
     var m = D.byId[id]; if(!m){ location.hash = '#students'; return; }
