@@ -199,6 +199,7 @@ test('FRQ pages: long (10 points) then short (5), graph parts carried with their
   assert.ok(!page.includes(long.parts[1].sample.slice(0, 50)), 'the sample answer is not in the page HTML');
   for (const p of ['frq/frq-placeholder-long.html', `lessons/${T}.html`, `notes/${T}.html`, 'unit-sheets/unit-3.html']) {
     const h = readFileSync(join(root, D, p), 'utf8');
+    if (String(p).includes('lessons/')) { assert.doesNotMatch(h, /classroom\.google\.com\/share/, `${p}: no share row on lesson steps (owner 2026-11-24)`); continue; }
     const gc = h.match(/href="(https:\/\/classroom\.google\.com\/share\?url=[^"]+)"/);
     assert.ok(gc, `${p}: Share to Google Classroom`);
     const u = new URL(gc[1].replace(/&amp;/g, '&'));

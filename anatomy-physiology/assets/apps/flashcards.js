@@ -310,7 +310,7 @@
                 : '<p class="cx-caught">' + (q.total ? 'You are caught up on this deck.' : 'This deck has no cards with the card types chosen.') + '</p>') +
           (q.learned && !q.due.length ? '<button type="button" class="btn-outline" data-act="ahead">Study ahead</button>' : '') +
         '</div>' +
-        '<p class="cx-how">Grade yourself honestly: <b>Again</b> if you did not know it, <b>Hard</b> if it took effort, <b>Good</b> if you knew it, <b>Easy</b> if it was instant. Each card comes back just before you would forget it. Cards do not change your mastery scores; questions do.</p>' +
+        '' +
       '</section>' +
       (byChapter ? '<section aria-labelledby="anp-fc-ch-h"><h2 class="cx-h2" id="anp-fc-ch-h">By chapter</h2><div class="cx-card cx-plist">' + byChapter + '</div></section>' : '') +
     '</div>';
@@ -424,7 +424,7 @@
         '<h3 class="sr-only" id="anp-fc-ans-h">Answer</h3>' +
         '<div class="anp-fc-answer">' + backHtml(c) + '</div>' +
       '</div>' +
-      '<div class="anp-fc-grades" role="group" aria-label="How well did you know it?">' + grades + '</div>';
+      '<div class="anp-fc-grades" role="group" aria-label="How well did you know it?">' + grades + '</div><p class="cx-how cx-how-g">Grade yourself honestly: <b>Again</b> if you did not know it, <b>Hard</b> if it took effort, <b>Good</b> if you knew it, <b>Easy</b> if it was instant. Each card comes back just before you would forget it. Cards do not change your mastery scores; questions do.</p>';
     if(!reducedMotion()){ card.classList.remove('is-turning'); void card.offsetWidth; card.classList.add('is-turning'); }
     card.querySelectorAll('.anp-fc-g').forEach(function(b){ b.addEventListener('click', function(){ grade(+b.getAttribute('data-g')); }); });
     var live = document.getElementById('anp-fc-live');

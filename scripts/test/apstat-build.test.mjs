@@ -169,6 +169,7 @@ test('FRQ pages: the four types, 10 points, the index, the teachers page and sha
   assert.ok(!page.includes(one.parts[3].sample.slice(0, 50)), 'the sample answer is not in the page HTML');
   for (const p of ['statistics/frq/frq-placeholder-multi.html', `statistics/lessons/${T}.html`, `statistics/notes/${T}.html`, 'statistics/unit-sheets/unit-4.html']) {
     const h = readFileSync(join(root, p), 'utf8');
+    if (String(p).includes('lessons/')) { assert.doesNotMatch(h, /classroom\.google\.com\/share/, `${p}: no share row on lesson steps (owner 2026-11-24)`); continue; }
     const gc = h.match(/href="(https:\/\/classroom\.google\.com\/share\?url=[^"]+)"/);
     assert.ok(gc, `${p}: Share to Google Classroom`);
     const u = new URL(gc[1].replace(/&amp;/g, '&'));

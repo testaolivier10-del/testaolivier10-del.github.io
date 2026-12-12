@@ -60,7 +60,8 @@ test('after launch, without a pass, only the free part is open', () => {
   assert.equal(G.topicLocked('pka'), false);
   assert.equal(G.topicLocked('sn2'), true);
   assert.equal(G.quota().limit, 15);
-  assert.match(G.quotaNote(), /15 of 15<\/b> questions left today, shared by Practice and Review/);
+  // The allowance line waits until 5 or fewer are left (docs/design-pass-2026-12.md).
+  assert.equal(G.quotaNote(), '');
   let ran = false;
   G.whenOpen(() => { ran = true; });
   assert.equal(ran, false, 'a locked lesson must not start, or it writes progress');

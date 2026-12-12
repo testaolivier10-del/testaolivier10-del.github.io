@@ -533,7 +533,7 @@
   function trendCard(p){
     var tr = trend(p), has = (p.weeks && p.weeks.length) || (p.exams && p.exams.length), html = '<div class="d5-card d5-tr"><div class="d5-tr-k"><h2 class="d5-lbl" id="d5hTrend">Am I getting better</h2>' +
       (p.allHref ? '<a class="d5-tr-all" href="' + esc(p.allHref) + '">' + esc(p.allText || 'All exams') + ' &rarr;</a>' : '') + '</div>';
-    if(!has) return html + '<p class="d5-lead">' + (p.empty || 'Your line starts with your first answers.') + '</p></div>';
+    if(!has) return html + '<p class="d5-lead">' + (p.empty || 'Your line starts with your first answers.') + '</p><p class="d5-start"><a class="d5-nx pri" href="' + esc(p.startHref || 'practice.html') + '">Answer 10 questions</a></p></div>';
     var w = p.weeks || [], line;
     if(w.length >= 2){
       var a = w[0].pct, b = w[w.length - 1].pct, span = Math.max(1, Math.round((w[w.length - 1].t - w[0].t) / (7 * DAY)));
@@ -554,8 +554,10 @@
   var holdSeq = 0;
   function holdCard(f){
     var id = 'd5h' + (++holdSeq), views = (f.views || []).filter(Boolean), html = '<div class="d5-card d5-hb"><h2 class="d5-lbl" id="d5hHold">What to work on first</h2>';
+    /* empty: no tabs, a next step (docs/design-pass-2026-12.md) */
+    var allEmpty = views.some(function(v){ return !v.locked; }) && views.every(function(v){ return v.locked || (!v.html && (!v.rows || !v.rows.length)); });
     html += '<div class="d5-hb-top">';
-    if(views.length > 1) html += '<div class="d5-seg" role="group" aria-label="Group by">' + views.map(function(v, i){
+    if(views.length > 1 && !allEmpty) html += '<div class="d5-seg" role="group" aria-label="Group by">' + views.map(function(v, i){
       return '<button type="button" data-d5view="' + id + '-' + i + '" aria-pressed="' + (i === 0) + '">' + esc(v.label) + (v.badge || '') + '</button>';
     }).join('') + '</div>';
     if(f.note) html += '<p class="d5-hb-note">' + f.note + '</p>';
@@ -564,7 +566,7 @@
       html += '<div class="d5-view" id="' + id + '-' + i + '"' + (i ? ' hidden' : '') + '>' + (v.intro ? '<p class="d5-mut d5-view-i">' + v.intro + '</p>' : '');
       if(v.locked) html += v.locked;
       else if(v.html) html += v.html;
-      else if(!v.rows || !v.rows.length) html += '<p class="d5-empty">' + (v.empty || 'Answer a few questions and this fills in.') + '</p>';
+      else if(!v.rows || !v.rows.length) html += '<p class="d5-empty">' + (v.empty || 'Answer a few questions and this fills in.') + '</p>' + (allEmpty && !i && !v.locked ? '<p class="d5-start"><a class="d5-nx" href="' + esc(f.startHref || 'practice.html') + '">Start practice</a></p>' : '');
       else {
         // Owner 2026-11-29 (layout C): no points column. Rows stay sorted by what they add to the score, and the
         // header says so in words; the % sits at the end of its own bar.

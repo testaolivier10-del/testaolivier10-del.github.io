@@ -193,7 +193,9 @@ export function r3HomeMain(key, ctx) {
      to show all tools just the top 3 best ones and then the link to all tools"). The full list, its intro and
      the extra tool lines live on the Tools page. */
   const top = d.tools.slice(0, 3);
-  const allN = d.tools.length;
+  // The count is the builder's own live list, the same one the Tools page counts (design pass 2026-12-12: the home
+  // said "All 10 tools" while AP® Bio's Tools page listed 19).
+  const allN = tools.length || d.tools.length;
   const toolsMore = `<a class="go" href="${L.tools || 'tools.html'}">${allN > 3 ? `All ${allN} tools` : 'All tools'} &rarr;</a>`
     + (L.more || []).map(([href, label]) => ` <a class="go" href="${href}">${label} &rarr;</a>`).join('');
 

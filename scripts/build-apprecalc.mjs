@@ -250,8 +250,7 @@ ${parts.map((p, i) => `  <section class="pcalc-part pcalc-step${i === 0 ? ' is-o
     <div class="pcalc-ls-actions pcalc-nav-ref"><button type="button" class="pcalc-ls-back">&larr; Previous</button><button type="button" class="pcalc-ls-go">Continue &rarr;</button><a class="pcalc-ls-go" hidden href="${nx ? `${nx.id}.html">Next lesson` : `../units/${ch.id}.html">Back to the unit`} &rarr;</a></div>
   </div>
   <div class="cx-ls-end">
-    ${shareBar(`lessons/${id}.html`, `${t.title}: precalculus lesson`, 'lesson')}
-    <p class="pcalc-small pcalc-nav-ref"><a href="../practice.html?topic=${id}">Question set for this topic</a></p>
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
   </div>
   </main>
 </div>

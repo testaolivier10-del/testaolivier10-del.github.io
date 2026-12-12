@@ -978,6 +978,9 @@
   function allowanceLine(course, note) {
     var q = quota(course);
     if (!isFinite(q.limit)) return '';
+    /* Only once the free questions run low (owner 2026-10-28: gentle nudges at the limit; design pass 2026-12-12).
+       Practice says "15 free a day" in its header instead (assets/course/practice-panel.js paintFree). */
+    if (q.left > 5) return '';
     var tail = (note ? ' ' + note : '') + ' ' + badge(course);
     return '<p class="cx-free premium-quota" role="status">' + (q.left > 0
       ? 'Free: <b>' + q.left + ' of ' + q.limit + '</b> questions left today, shared by Practice and Review.'

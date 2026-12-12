@@ -75,25 +75,25 @@ body.phys{--ctint:#FBEED5;--cink:#734200;}
 .phys-fig .causes{fill:none;stroke:var(--phys-causes);stroke-width:2.5;marker-end:url(#phys-head-causes);}
 .phys-fig .flows{fill:none;stroke:var(--phys-flows);stroke-width:2.2;stroke-dasharray:7 5;marker-end:url(#phys-head-flows);}
 .phys-fig .o2.flows{stroke:var(--phys-o2);} .phys-fig .deo2.flows{stroke:var(--phys-deo2);}
-.phys-fig .lbl{fill:var(--ink);font:800 15px var(--font-ui);}
-.phys-fig .lbl-sm{fill:var(--muted);font:700 12.5px var(--font-ui);}
+.phys-fig .lbl{fill:var(--ink);font:800 16px var(--font-ui);}
+.phys-fig .lbl-sm{fill:var(--muted);font:700 12px var(--font-ui);}
 .phys-fig text{fill:var(--ink);font-family:var(--font-ui);}
 #phys-defs{position:absolute;width:0;height:0;overflow:hidden;}
 
 /* ============================================================ 2. Page shell */
-.phys-crumb{font:800 12.5px var(--font-ui);color:var(--muted);margin:18px 0 0;}
+.phys-crumb{font:800 12px var(--font-ui);color:var(--muted);margin:18px 0 0;}
 .phys-crumb a{color:var(--muted);text-decoration:none;}
 .phys-crumb a:hover{color:var(--ink);text-decoration:underline;}
 .phys-hero{padding-top:22px;}
 .phys-hero h1{max-width:24ch;}
 .phys-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;}
-.phys-tag{display:inline-block;padding:4px 11px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12.5px var(--font-ui);text-decoration:none;}
+.phys-tag{display:inline-block;padding:4px 11px;border-radius:999px;background:var(--ctint);color:var(--cink);font:800 12px var(--font-ui);text-decoration:none;}
 a.phys-tag:hover{text-decoration:underline;}
 .phys-part{margin:0 0 30px;max-width:760px;}
-.phys-part h2{display:flex;align-items:baseline;gap:10px;font-size:21px;margin:0 0 12px;}
+.phys-part h2{display:flex;align-items:baseline;gap:10px;font-size:20px;margin:0 0 12px;}
 .phys-part p,.phys-prose p,.phys-prose li{font-weight:600;line-height:1.7;}
 .phys-hint{color:var(--muted);font-size:14px;}
-.phys-small{color:var(--muted);font:700 13px var(--font-ui);}
+.phys-small{color:var(--muted);font:700 14px var(--font-ui);}
 .phys-unbuilt{color:var(--muted);}
 .phys-links{margin:0;padding-left:20px;}
 .phys-links li{margin:4px 0;}
@@ -103,19 +103,19 @@ a.phys-tag:hover{text-decoration:underline;}
 /* The causal chain: numbered cause -> effect steps. */
 .phys-chain{list-style:none;counter-reset:step;margin:0;padding:0;}
 .phys-chain li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;column-gap:12px;row-gap:4px;padding:12px 0;border-bottom:1px solid var(--line, rgba(0,0,0,0.08));}
-.phys-chain li::before{content:counter(step);grid-row:1 / span 3;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cink);color:var(--paper);font:900 13px var(--font-ui);}
+.phys-chain li::before{content:counter(step);grid-row:1 / span 3;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--cink);color:var(--paper);font:900 14px var(--font-ui);}
 .phys-chain .phys-arrow{color:var(--cink);font-weight:900;}
 .phys-chain .phys-cause{font-weight:700;}
 .phys-ideas{margin:0;padding-left:20px;}.phys-ideas li{margin:0 0 10px;}
 .phys-core-tags{display:flex;flex-wrap:wrap;gap:8px;}
-.phys-core{display:inline-block;padding:6px 13px;border-radius:12px;background:var(--white);box-shadow:var(--lift-sm);font:800 13.5px var(--font-ui);color:var(--ink);text-decoration:none;}
+.phys-core{display:inline-block;padding:6px 13px;border-radius:12px;background:var(--white);box-shadow:var(--lift-sm);font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
 .phys-misconception{border-left:4px solid var(--warn, #C98A1A);padding-left:16px;}
 .phys-wrong b{color:var(--bad-text, #B3261E);}
 .phys-right b{color:var(--good-text, #1B7B5B);}
 
 /* Figures and the lesson figure panel. */
 .phys-figure{margin:18px 0 24px;}
-.phys-figure figcaption{font:600 13.5px/1.5 var(--font-ui);color:var(--muted);margin-top:8px;}
+.phys-figure figcaption{font:600 14px/1.5 var(--font-ui);color:var(--muted);margin-top:8px;}
 .phys-credit{display:block;font-size:12px;margin-top:3px;}
 .phys-figimg{position:relative;display:inline-block;max-width:100%;}
 .phys-figimg img{display:block;max-width:100%;height:auto;border-radius:10px;background:#fff;}
@@ -136,25 +136,25 @@ a.phys-tag:hover{text-decoration:underline;}
 
 /* Prose (notes pages). */
 .phys-prose{max-width:760px;}
-.phys-prose h2{font-size:23px;margin:34px 0 10px;}
+.phys-prose h2{font-size:26px;margin:34px 0 10px;}
 .phys-prose h3{font-size:18px;margin:24px 0 8px;}
-.phys-prose table.compare{width:100%;border-collapse:collapse;margin:18px 0;font:600 14.5px/1.5 var(--font-ui);display:block;overflow-x:auto;}
+.phys-prose table.compare{width:100%;border-collapse:collapse;margin:18px 0;font:600 14px/1.5 var(--font-ui);display:block;overflow-x:auto;}
 .phys-prose table.compare th,.phys-prose table.compare td{padding:9px 11px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
 .phys-prose table.compare thead th{background:var(--ctint);color:var(--cink);}
 .phys-prose table.compare tbody th{font-weight:800;}
 .phys-prose .worked{background:var(--white);box-shadow:var(--lift-sm);border-radius:14px;padding:14px 18px;margin:18px 0;}
-.phys-prose .worked::before{content:'Worked example';display:block;font:900 11px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:6px;}
+.phys-prose .worked::before{content:'Worked example';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:6px;}
 .going-further,.phys-preview,.for-your-exam{border-radius:14px;padding:12px 16px;margin:18px 0;}
 .going-further{background:var(--paper-2, rgba(0,0,0,0.035));}
-.going-further::before{content:'Going further';display:block;font:900 11px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.going-further::before{content:'Going further';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
 .phys-preview{border:2px dashed var(--cink);}
-.phys-preview::before{content:'Preview';display:block;font:900 11px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:4px;}
+.phys-preview::before{content:'Preview';display:block;font:900 12px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--cink);margin-bottom:4px;}
 .for-your-exam{background:var(--ctint);}
-.phys-disclaimer{color:var(--muted);font:600 12.5px/1.5 var(--font-ui);max-width:760px;}
+.phys-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;}
 .phys-foot{padding:26px 0 40px;}
 .phys-gate{margin:0 0 18px;}.phys-gate .premium-card{margin:0;}.phys-gate-notes{margin:8px 0 0;font:700 14px/1.5 var(--font-ui);}
-.phys-accuracy-note{color:var(--muted);font:600 13px/1.5 var(--font-ui);max-width:760px;}
-.phys-beta{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--cink);color:var(--paper);font:900 10.5px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;}
+.phys-accuracy-note{color:var(--muted);font:600 14px/1.5 var(--font-ui);max-width:760px;}
+.phys-beta{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--cink);color:var(--paper);font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;}
 .phys-q-credit{margin:4px 0 0;color:var(--muted);}
 
 /* ============================================================ Lesson layout (redesign)
@@ -166,22 +166,22 @@ a.phys-tag:hover{text-decoration:underline;}
 .phys-ls-main{min-width:0;}
 .phys-ls-k{font:900 12px/1.5 var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0;}
 .phys-ls-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0;}
-.phys-ls-links a{display:inline-flex;align-items:center;gap:6px;font:800 13.5px var(--font-ui);color:var(--ink);text-decoration:none;}
+.phys-ls-links a{display:inline-flex;align-items:center;gap:6px;font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;}
 .phys-ls-links a:hover,.phys-ls-chips a:hover{color:var(--cink);}
 .phys-ls-prog{display:flex;align-items:center;gap:12px;}
 .phys-ls-prog[hidden]{display:none;}
 .phys-ls-track{flex:1;height:8px;border-radius:999px;background:var(--track);overflow:hidden;}
 .phys-ls-fill{width:0;height:100%;background:var(--cink);border-radius:999px;transition:width .25s ease;}
-.phys-ls-count{font:900 12.5px var(--font-mono);color:var(--muted);white-space:nowrap;}
+.phys-ls-count{font:900 12px var(--font-mono);color:var(--muted);white-space:nowrap;}
 .phys-ls-steps{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;}
-.phys-ls-steps a{display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border-radius:9px;font:800 12.5px/1.35 var(--font-ui);color:var(--muted);text-decoration:none;}
+.phys-ls-steps a{display:flex;align-items:flex-start;gap:10px;padding:7px 8px;border-radius:9px;font:800 12px/1.35 var(--font-ui);color:var(--muted);text-decoration:none;}
 .phys-ls-steps a:hover{background:var(--hover-tint);}
-.phys-ls-steps .n{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font:900 11px var(--font-mono);margin-top:-2px;}
+.phys-ls-steps .n{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);font:900 12px var(--font-mono);margin-top:-2px;}
 .phys-ls-steps .done a{color:var(--ink);}
 .phys-ls-steps .current .n{background:var(--cink);color:var(--paper);}
 .phys-ls-steps .done:not(.current) .n{background:var(--good-text);color:var(--white);font-size:0;}
 .phys-ls-steps .done:not(.current) .n::after{content:"\2713";font:900 12px var(--font-ui);}
-.phys-ls-hint{font:700 13px var(--font-ui);color:var(--muted);margin-left:auto;text-align:right;}
+.phys-ls-hint{font:700 14px var(--font-ui);color:var(--muted);margin-left:auto;text-align:right;}
 .phys-ls-hint:empty{display:none;}
 .phys-ls-hint + .phys-ls-go{margin-left:0;}
 .phys-ls-go:disabled{opacity:.5;cursor:not-allowed;filter:none;}
@@ -200,22 +200,22 @@ a.phys-tag:hover{text-decoration:underline;}
 .phys-ls-card #figure{max-width:none;}
 .phys-stepped .phys-step{display:none;flex:1;margin:0;}
 .phys-stepped .phys-step.is-on{display:block;}
-.phys-step .phys-step-k{font:900 11px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--cink);margin:0 0 6px;}
+.phys-step .phys-step-k{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--cink);margin:0 0 6px;}
 .phys-step h2{font:900 clamp(19px,3vw,24px) var(--font-ui);margin:0 0 14px;}
 .phys-step h2:focus{outline:none;}
 .phys-step-body > :first-child{margin-top:0;}
 .phys-step-body > :last-child{margin-bottom:0;}
 .phys-ls-actions{display:flex;align-items:center;gap:12px;margin-top:26px;}
 .phys-ls-actions[hidden],.phys-ls-actions [hidden]{display:none;}
-.phys-ls-back{font:800 14.5px var(--font-ui);color:var(--muted);background:none;border:0;padding:10px 6px;cursor:pointer;}
+.phys-ls-back{font:800 14px var(--font-ui);color:var(--muted);background:none;border:0;padding:10px 6px;cursor:pointer;}
 .phys-ls-back:hover{color:var(--ink);}
-.phys-ls-go{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:900 15px var(--font-ui);color:var(--paper);background:var(--cink);padding:13px 24px;border-radius:var(--radius);border:0;cursor:pointer;text-decoration:none;box-shadow:var(--lift-sm);}
+.phys-ls-go{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:900 16px var(--font-ui);color:var(--paper);background:var(--cink);padding:13px 24px;border-radius:var(--radius);border:0;cursor:pointer;text-decoration:none;box-shadow:var(--lift-sm);}
 .phys-ls-go:hover{filter:brightness(1.07);color:var(--paper);}
 .phys-ls-related{margin:22px 0 30px;display:flex;flex-direction:column;gap:10px;}
 .phys-ls-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;}
-.phys-ls-label{font:900 10.5px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:74px;}
+.phys-ls-label{font:900 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:74px;}
 .phys-ls-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0;}
-.phys-ls-chips a,.phys-ls-chips .phys-unbuilt,.phys-ls-chips summary{display:inline-block;color:var(--ink);background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-sm);padding:6px 11px;font:700 12.5px var(--font-ui);text-decoration:none;}
+.phys-ls-chips a,.phys-ls-chips .phys-unbuilt,.phys-ls-chips summary{display:inline-block;color:var(--ink);background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-sm);padding:6px 11px;font:700 12px var(--font-ui);text-decoration:none;}
 .phys-ls-chips details{display:contents;}
 .phys-ls-chips summary{cursor:pointer;color:var(--cink);list-style:none;}
 @media (prefers-reduced-motion:no-preference){.phys-stepped .phys-step.is-on{animation:phys-step-in .25s ease both;}}
@@ -247,13 +247,13 @@ a.gl{cursor:pointer;}
 .phys-q-n{color:var(--cink);font-weight:900;}
 .phys-opts{margin:0;padding-left:20px;}
 .phys-opt-btns{display:grid;gap:8px;}
-.phys-opt{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 15px/1.45 var(--font-ui);cursor:pointer;}
+.phys-opt{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 16px/1.45 var(--font-ui);cursor:pointer;}
 .phys-opt:hover:not(:disabled):not([aria-disabled="true"]){border-color:var(--cink);}
 .phys-opt[aria-disabled="true"]{cursor:default;}
 .phys-opt[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
 .phys-opt.is-right{border-color:var(--good, #1B7B5B);background:var(--good-tint, rgba(27,123,91,0.1));}
 .phys-opt.is-wrong{border-color:var(--bad, #B3261E);background:var(--bad-tint, rgba(179,38,30,0.08));}
-.phys-opt .phys-opt-why{display:block;font-weight:600;font-size:13.5px;color:var(--muted);margin-top:4px;}
+.phys-opt .phys-opt-why{display:block;font-weight:600;font-size:14px;color:var(--muted);margin-top:4px;}
 .phys-q-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;}
 .phys-q-feedback{margin-top:12px;font-weight:600;line-height:1.6;}
 .phys-q-feedback .phys-verdict{font-weight:900;}
@@ -262,23 +262,23 @@ a.gl{cursor:pointer;}
 .phys-order li{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);}
 .phys-order li.pos-ok{border-color:var(--good, #1B7B5B);} .phys-order li.pos-no{border-color:var(--bad, #B3261E);}
 .phys-order .phys-order-text{flex:1;font-weight:700;}
-.phys-order button{min-width:34px;min-height:34px;border-radius:9px;border:0;background:var(--ctint);color:var(--cink);font:900 15px var(--font-ui);cursor:pointer;}
+.phys-order button{min-width:34px;min-height:34px;border-radius:9px;border:0;background:var(--ctint);color:var(--cink);font:900 16px var(--font-ui);cursor:pointer;}
 .phys-predict{width:100%;border-collapse:collapse;}
 .phys-predict th,.phys-predict td{padding:8px 6px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;}
 .phys-predict .phys-dir{display:flex;gap:6px;flex-wrap:wrap;}
-.phys-predict .phys-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 13.5px var(--font-ui);color:var(--ink);cursor:pointer;}
+.phys-predict .phys-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
 .phys-predict .phys-dir button[aria-pressed="true"]{border-color:var(--cink);background:var(--ctint);}
 .phys-predict tr.var-ok th{color:var(--good-text, #1B7B5B);} .phys-predict tr.var-no th{color:var(--bad-text, #B3261E);}
-.phys-predict .phys-var-why{font-weight:600;font-size:13.5px;color:var(--muted);}
+.phys-predict .phys-var-why{font-weight:600;font-size:14px;color:var(--muted);}
 .phys-q-key summary{cursor:pointer;font-weight:800;color:var(--cink);margin-top:8px;}
 .js .phys-q-key{display:none;}
 
 /* Mastery text, study cards and filters. */
-.phys-mastery{font:900 12.5px var(--font-ui);color:var(--cink);}
+.phys-mastery{font:900 12px var(--font-ui);color:var(--cink);}
 .phys-cards{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));}
 .phys-cards li a{display:flex;flex-direction:column;gap:4px;height:100%;padding:15px 17px;border-radius:16px;background:var(--white);box-shadow:var(--lift-sm);text-decoration:none;color:var(--ink);}
-.phys-cards li a span{color:var(--muted);font:600 13.5px/1.45 var(--font-ui);}
-.phys-filter{display:inline-flex;align-items:center;gap:8px;font:800 13.5px var(--font-ui);margin-top:6px;}
+.phys-cards li a span{color:var(--muted);font:600 14px/1.45 var(--font-ui);}
+.phys-filter{display:inline-flex;align-items:center;gap:8px;font:800 14px var(--font-ui);margin-top:6px;}
 .phys-filter input,.phys-filter select{padding:8px 11px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);color:var(--ink);font:700 14px var(--font-ui);}
 
 
@@ -287,7 +287,7 @@ a.gl{cursor:pointer;}
    (.bk-*), loaded by those pages after base.css. Only Chem specifics stay. */
 
 @media (max-width:560px){
-  .phys-part h2{font-size:19px;}
+  .phys-part h2{font-size:20px;}
 }
 @media print{
   .phys-toggle-labels,.phys-q-actions,#site-header,.course-nav{display:none !important;}
@@ -297,7 +297,7 @@ a.gl{cursor:pointer;}
 .phys-cover{position:absolute;background:#fff;border-radius:3px;pointer-events:none;}
 .phys-fix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
 .phys-pin{position:absolute;background:#fff;border:3px solid var(--accent,#A33B26);border-radius:4px;box-shadow:0 0 0 3px rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font:800 14px var(--font-ui,system-ui);color:var(--accent,#A33B26);pointer-events:none;}
-.phys-report-page{margin:18px 0 0;color:var(--muted);font:600 13px/1.5 var(--font-ui);}
+.phys-report-page{margin:18px 0 0;color:var(--muted);font:600 14px/1.5 var(--font-ui);}
 
 /* Learn: the book column keeps the footer below the fold while the chosen
    chapter's topics load in order (phys-book.js), so nothing on screen moves. */
@@ -308,31 +308,31 @@ a.gl{cursor:pointer;}
 .phys-opt,.phys-ls-go,.phys-ls-back,.bk-btn,.phys-check,.phys-dir button,.phys-order button,.phys-num input{min-height:44px;}
 .phys-order button{min-width:44px;}
 .phys-foot .report-btn,.phys-report-page .report-btn{min-height:44px;}
-.phys-disclaimer{color:var(--muted);font:600 12.5px/1.5 var(--font-ui);max-width:760px;margin:8px 0 0;}
-.phys-review-note{font:700 13.5px/1.5 var(--font-ui);color:var(--muted);margin:14px 0 0;}
+.phys-disclaimer{color:var(--muted);font:600 12px/1.5 var(--font-ui);max-width:760px;margin:8px 0 0;}
+.phys-review-note{font:700 14px/1.5 var(--font-ui);color:var(--muted);margin:14px 0 0;}
 .phys-soon{padding:18px 20px;border-radius:var(--radius-lg,18px);background:var(--white);border:var(--bw,2px) solid var(--line);font-weight:700;}
 .phys-hero{padding-top:22px;}
 
 /* Answer marks: a word as well as a colour (A&P decision 81). */
-.phys-mark{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font:900 11.5px var(--font-ui);vertical-align:middle;}
+.phys-mark{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;font:900 12px var(--font-ui);vertical-align:middle;}
 .phys-mark.ok{background:var(--good-text,#1B7B5B);color:var(--white,#fff);}
 .phys-mark.no{background:var(--bad-text,#B3261E);color:var(--white,#fff);}
 .phys-mark.miss{background:var(--amber-text,#8A5A00);color:var(--white,#fff);}
 .phys-mark.ok::before{content:"\2713  ";}.phys-mark.no::before{content:"\2715  ";}
 .phys-dir button[aria-checked="true"]{border-color:var(--cink);background:var(--ctint);}
 .phys-predict .phys-dir{display:flex;gap:6px;flex-wrap:wrap;}
-.phys-predict .phys-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 13.5px var(--font-ui);color:var(--ink);cursor:pointer;}
+.phys-predict .phys-dir button{padding:6px 12px;border-radius:10px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--paper);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
 
 /* Stimulus sets: one panel, then its 4-5 questions, held together. */
 .phys-set{border:var(--bw,2px) solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;background:var(--paper);}
 .phys-set>*,.phys-qs>*{min-width:0;}
 .phys-qs{grid-template-columns:minmax(0,1fr);}
 .phys-stim{background:var(--white);border-radius:14px;padding:16px 18px;box-shadow:var(--lift-sm);}
-.phys-stim-k{font:900 11px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cink);margin:0 0 4px;}
-.phys-stim h3{font:900 17px var(--font-ui);margin:0 0 8px;}
+.phys-stim-k{font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--cink);margin:0 0 4px;}
+.phys-stim h3{font:900 18px var(--font-ui);margin:0 0 8px;}
 .phys-stim-text p{font-weight:600;line-height:1.6;margin:0 0 10px;}
 table.phys-data{width:100%;border-collapse:collapse;font:600 14px/1.45 var(--font-ui);}
-table.phys-data caption{text-align:left;font:800 13px var(--font-ui);color:var(--muted);padding:0 0 6px;}
+table.phys-data caption{text-align:left;font:800 14px var(--font-ui);color:var(--muted);padding:0 0 6px;}
 table.phys-data th,table.phys-data td{padding:8px 10px;border-bottom:1px solid var(--line, rgba(0,0,0,0.1));text-align:left;vertical-align:top;}
 table.phys-data thead th{background:var(--ctint);color:var(--cink);}
 table.phys-data td{font-variant-numeric:tabular-nums;}
@@ -346,29 +346,29 @@ table.phys-data td{font-variant-numeric:tabular-nums;}
 .phys-svg .axis{stroke:var(--ink);stroke-width:1.5;}
 .phys-svg .grid{stroke:var(--line, rgba(0,0,0,0.1));stroke-width:1;}
 .phys-svg .tick{fill:var(--muted);font:700 12px var(--font-ui);}
-.phys-svg .lbl{fill:var(--ink);font:800 13px var(--font-ui);}
+.phys-svg .lbl{fill:var(--ink);font:800 14px var(--font-ui);}
 .phys-svg .series{fill:none;stroke-width:2.5;}
 .phys-svg .err{stroke:var(--ink);stroke-width:1.5;fill:none;}
 .phys-svg .s1{stroke:var(--phys-s1);} .phys-svg .s2{stroke:var(--phys-s2);} .phys-svg .s3{stroke:var(--phys-s3);} .phys-svg .s4{stroke:var(--phys-s4);} .phys-svg .s5{stroke:var(--phys-s5);} .phys-svg .series.s5{stroke-dasharray:7 4;}
 .phys-svg .pt.s1,.phys-svg .bar.s1{fill:var(--phys-s1);} .phys-svg .pt.s2,.phys-svg .bar.s2{fill:var(--phys-s2);} .phys-svg .pt.s3,.phys-svg .bar.s3{fill:var(--phys-s3);} .phys-svg .pt.s4,.phys-svg .bar.s4{fill:var(--phys-s4);} .phys-svg .pt.s5,.phys-svg .bar.s5{fill:var(--phys-s5);}
-.phys-legend{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 0;font:800 13px var(--font-ui);}
+.phys-legend{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 0;font:800 14px var(--font-ui);}
 .phys-legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;}
 .phys-legend .s1 i{background:var(--phys-s1);} .phys-legend .s2 i{background:var(--phys-s2);} .phys-legend .s3 i{background:var(--phys-s3);} .phys-legend .s4 i{background:var(--phys-s4);} .phys-legend .s5 i{background:var(--phys-s5);}
-.phys-chart-data summary{cursor:pointer;font:800 13px var(--font-ui);color:var(--cink);margin-top:6px;min-height:32px;}
+.phys-chart-data summary{cursor:pointer;font:800 14px var(--font-ui);color:var(--cink);margin-top:6px;min-height:32px;}
 
 /* Numeric answers. */
 .phys-num{display:flex;flex-direction:column;gap:6px;}
 .phys-num label{font:800 14px var(--font-ui);}
 .phys-num-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
-.phys-num input{width:12ch;padding:8px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:800 17px var(--font-mono, monospace);}
+.phys-num input{width:12ch;padding:8px 12px;border-radius:12px;border:2px solid var(--line, rgba(0,0,0,0.2));background:var(--paper);color:var(--ink);font:800 18px var(--font-mono, monospace);}
 .phys-num input:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
-.phys-num-unit{font:800 15px var(--font-ui);color:var(--muted);}
+.phys-num-unit{font:800 16px var(--font-ui);color:var(--muted);}
 .phys-num-ulabel{font:800 14px var(--font-ui);margin-left:6px;}
 .phys-num input.phys-num-u{width:10ch;}
 /* Value, units and significant figures, each with its own mark. */
 .phys-num-parts{list-style:none;margin:8px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font:700 14px var(--font-ui);}
 .phys-num-parts li{display:flex;align-items:center;gap:6px;}
-.phys-num-notes{margin:6px 0;padding-left:20px;font-size:14.5px;line-height:1.5;}
+.phys-num-notes{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.5;}
 .phys-num-notes li{margin:2px 0;}
 
 
@@ -378,7 +378,7 @@ table.phys-data td{font-variant-numeric:tabular-nums;}
 /* The printable unit sheet: one page on screen, compact on paper. */
 .phys-sheet-head h1{margin:6px 0 10px;}
 .phys-sheet-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));margin:10px 0 24px;}
-.phys-sheet-topic{background:var(--white);border-radius:14px;padding:14px 16px;box-shadow:var(--lift-sm);font:600 13.5px/1.5 var(--font-ui);}
+.phys-sheet-topic{background:var(--white);border-radius:14px;padding:14px 16px;box-shadow:var(--lift-sm);font:600 14px/1.5 var(--font-ui);}
 .phys-sheet-topic h2{font:900 16px var(--font-ui);margin:0 0 6px;}
 .phys-sheet-topic h2 span{color:var(--cink);}
 .phys-sheet-topic ul{margin:6px 0;padding-left:18px;}
@@ -401,7 +401,7 @@ table.phys-data td{font-variant-numeric:tabular-nums;}
    unit sheets, FRQs; scripts/build-apphys.mjs shareBar). Fixed height, so
    nothing shifts when the copy label changes. */
 .phys-share{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;}
-.phys-share-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--white);color:var(--cink);font:800 13.5px var(--font-ui);text-decoration:none;cursor:pointer;white-space:nowrap;min-width:7.5em;justify-content:center;}
+.phys-share-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line, rgba(0,0,0,0.12));background:var(--white);color:var(--cink);font:800 14px var(--font-ui);text-decoration:none;cursor:pointer;white-space:nowrap;min-width:7.5em;justify-content:center;}
 .phys-share-btn:hover{border-color:var(--cink);color:var(--cink);}
 .phys-share-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
 @media print{.phys-share{display:none !important;}}

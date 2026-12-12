@@ -403,14 +403,16 @@
   function countChips(k, list, cur, off, allLabel){ return chips(k, list.map(function(n){ return [n, n ? String(n) : (allLabel || 'All')]; }), function(v){ return +v === cur; }, off); }
   function shareRow(m){
     var p = printState(m);
-    return '<div class="pp-share" role="group" aria-label="Share or print"><span class="pp-share-l">Share or print this ' + (m === 'exam' ? 'exam' : 'set') + '</span>' +
+    /* one button, options behind it (docs/design-pass-2026-12.md) */
+    return '<details class="pp-share"' + (shareOpen ? ' open' : '') + '><summary class="pp-share-l">Share or print this ' + (m === 'exam' ? 'exam' : 'set') + '</summary><div class="pp-share-in" role="group" aria-label="Share or print">' +
       '<a class="pp-chip" id="ppClass" href="https://classroom.google.com/" target="_blank" rel="noopener">' + ico(ICO.cls) + ' Google Classroom<span class="sr-only"> (opens in a new tab)</span></a>' +
       '<button type="button" class="pp-chip" id="ppCopy">' + ico(ICO.link) + ' Copy link</button>' +
       '<button type="button" class="pp-chip" id="ppPrint"' + (p.ok ? '' : ' disabled title="' + esc(p.why) + '"') + '>' + ico(ICO.print) + ' Worksheet</button>' +
       '<label class="pp-key"><input type="checkbox" id="ppKey"' + (p.ok ? '' : ' disabled') + (keyOn ? ' checked' : '') + '> Answer key on its own page</label>' +
-      '<span class="pp-share-n" id="ppShareN" aria-live="polite">' + (p.ok ? '' : esc(p.why)) + '</span></div>';
+      '<span class="pp-share-n" id="ppShareN" aria-live="polite">' + (p.ok ? '' : esc(p.why)) + '</span></div></details>';
   }
-  var keyOn = false;
+  var keyOn = false, shareOpen = false;
+  doc.addEventListener('toggle', function(e){ if(e.target && e.target.classList && e.target.classList.contains('pp-share')) shareOpen = e.target.open; }, true);
   function printState(m){
     if(!C.print) return { ok: false, why: 'Worksheets are not available for this course yet' };
     if(m === 'exam' && S.exam.ek === 'full') return { ok: false, why: 'The full exam is not printed; a unit test or mixed set is' };
@@ -903,7 +905,10 @@
     var box = doc.getElementById('ppFree'), P = W.LevlPremium, q = null;
     if(!box) return;
     try{ q = P && P.quota ? P.quota(C.course) : null; }catch(e){}
-    if(!q || !isFinite(q.limit)){ box.hidden = true; box.innerHTML = ''; return; }
+    if(!q || !isFinite(q.limit)){ box.hidden = true; box.innerHTML = ''; FREEQ = null; paintCount(); return; }
+    /* banner only when few are left (docs/design-pass-2026-12.md) */
+    if(q.left > LOW){ box.hidden = true; box.innerHTML = ''; FREEQ = q; paintCount(); return; }
+    FREEQ = null; paintCount();
     box.setAttribute('role', 'status');
     box.innerHTML = '<span class="pp-free-t">' + (q.left > 0 ? q.left + ' of ' + q.limit + ' free today' : 'Today&rsquo;s ' + q.limit + ' free questions are used') + '</span>' +
       '<span class="pp-free-bar" aria-hidden="true"><i style="width:' + Math.round(q.left / q.limit * 100) + '%"></i></span>' +
@@ -911,7 +916,9 @@
       '<span class="pp-free-n">' + (q.left > 0 ? 'Shared by Practice and Review.' : 'They come back at midnight.') + (C.note ? ' ' + esc(C.note) : '') + '</span>';
     box.hidden = false;
   }
-  function paintCount(){ var sub = doc.getElementById('ppSub'), n = A.qcount(); if(sub && n) sub.textContent = fmt(n) + ' questions · ' + (C.explained || 'every option explained'); }
+  var FREEQ = null, LOW = 5;
+  function paintCount(){ var sub = doc.getElementById('ppSub'), n = A.qcount(); if(!sub || !n) return;
+    sub.textContent = fmt(n) + ' questions · ' + (C.explained || 'every option explained') + (FREEQ ? ' · ' + (FREEQ.left >= FREEQ.limit ? FREEQ.limit + ' free a day' : FREEQ.left + ' free left today') : ''); }
 
   function boot(){
     fromUrl(URLP);

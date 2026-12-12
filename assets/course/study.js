@@ -419,6 +419,8 @@
       if (!lede || main.querySelector('.cx-lede')) return;
       var panel = main.querySelector('.cx-main > .cx-builder, .cx-main > .cx-card:not(.cx-deckcard), .cx-main > .cx-deck');
       if (!panel) return;
+      /* not twice on an empty queue (docs/design-pass-2026-12.md) */
+      if (panel.classList.contains('cx-queue') && /Nothing to review yet/.test(panel.textContent)) return;
       /* A copy, so an engine that redraws the panel gets it back next time. */
       var c = lede.cloneNode(true);
       c.className = 'cx-lede';

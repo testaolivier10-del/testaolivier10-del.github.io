@@ -250,7 +250,7 @@
         '<p class="cx-small">' + (q.soon ? plural(q.soon, 'card') + ' coming due in the next 7 days. ' : '') + (q.newTotal > q.fresh.length ? plural(q.newTotal - q.fresh.length, 'more new card') + ' will be introduced on later days (' + NEW_PER_DAY + ' a day keeps reviews manageable).' : '') + '</p>' +
         '<div class="cx-actions">' + (todo ? '<button type="button" class="btn-press" data-act="study">Study ' + plural(todo, 'card') + '</button>' : '<p class="cx-caught">' + (q.total ? 'You are caught up on this deck.' : 'This deck has no cards with the card types chosen.') + '</p>') +
           (q.learned && !q.due.length ? '<button type="button" class="btn-outline" data-act="ahead">Study ahead</button>' : '') + '</div>' +
-        '<p class="cx-how">Grade yourself honestly: <b>Again</b> if you did not know it, <b>Hard</b> if it took effort, <b>Good</b> if you knew it, <b>Easy</b> if it was instant. Cards do not change your mastery scores; questions do.</p></section>' +
+        '</section>' +
       (byUnit ? '<section aria-labelledby="mic-fc-u-h"><h2 class="cx-h2" id="mic-fc-u-h">By unit</h2><div class="cx-card cx-plist">' + byUnit + '</div></section>' : '') +
     '</div>';
     app.querySelectorAll('[data-deck]').forEach(function(b){
@@ -332,7 +332,7 @@
       return '<button type="button" class="mic-fc-g g' + g + '" data-g="' + g + '"><span>' + GRADES[g].label + '</span><small>' + when + '</small></button>';
     }).join('');
     card.innerHTML = '<div class="mic-fc-face mic-fc-back" tabindex="-1" aria-labelledby="mic-fc-ans-h"><div class="mic-fc-prompt">' + frontInner + '</div><h3 class="sr-only" id="mic-fc-ans-h">Answer</h3><div class="mic-fc-answer">' + backHtml(c) + '</div></div>' +
-      '<div class="mic-fc-grades" role="group" aria-label="How well did you know it?">' + grades + '</div>';
+      '<div class="mic-fc-grades" role="group" aria-label="How well did you know it?">' + grades + '</div><p class="cx-how cx-how-g">Grade yourself honestly: <b>Again</b> if you did not know it, <b>Hard</b> if it took effort, <b>Good</b> if you knew it, <b>Easy</b> if it was instant. Cards do not change your mastery scores; questions do.</p>';
     if(!reducedMotion()){ card.classList.remove('is-turning'); void card.offsetWidth; card.classList.add('is-turning'); }
     card.querySelectorAll('.mic-fc-g').forEach(function(b){ b.addEventListener('click', function(){ grade(+b.getAttribute('data-g')); }); });
     var live = document.getElementById('mic-fc-live'); if(live) live.textContent = 'Answer shown. Grade it: 1 Again, 2 Hard, 3 Good, 4 Easy.';
