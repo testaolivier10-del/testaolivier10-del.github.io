@@ -22,7 +22,7 @@
     if(!H || !D || !A || !CU || !root) return;
     var esc = H.esc, plural = H.plural, BASE = cfg.base || '', key = cfg.key;
     function pct(v){ return Math.round((v || 0) * 100); }
-    var STRONG = 0.6;
+    var STRONG = 0.8;
     var built = CU.topics.filter(function(t){ return t.built; });
     var store = A.load(), answeredIds = Object.keys(store.q || {}), lessons = Object.keys(store.lessons || {});
     var isNew = !answeredIds.length && !lessons.length;
@@ -36,7 +36,12 @@
     })();
     var HP = window.HubProgress, st = HP ? HP.streak() : null, lvl = HP ? HP.levelInfo(key) : null, myXp = HP ? HP.subjectXp(key) : 0;
     var analytics = A.allowed('analytics'), pill = A.badge ? A.badge() : '';
-    var topicM = {}; built.forEach(function(t){ topicM[t.id] = A.topicMastery(t.id); });
+    /* One mastery number everywhere (owner 2026-12-09): the same formula as the course path (assets/course/path.js
+       mastery()): each question's latest answer, harder questions weigh more, full credit at 6 questions, 100% needs
+       right answers on 2 separate days. Strong is 80% and up, as on the path. */
+    var MS = {}; Object.keys(store.q || {}).forEach(function(k){ var r = store.q[k]; if(!r || !r.t || !(r.n > 0 || r.seen)) return; var a = MS[r.t] || (MS[r.t] = { w: 0, s: 0, n: 0, lo: Infinity, hi: 0 }), w = r.d >= 3 ? 1.2 : r.d <= 1 ? 0.8 : 1; a.w += w; a.s += w * (r.right ? 1 : 0); a.n++; if(r.seen){ a.lo = Math.min(a.lo, r.seen); a.hi = Math.max(a.hi, r.seen); } });
+    function mastery(id){ var x = MS[id]; if(!x) return { value: 0, answered: 0 }; var m = (x.s / x.w) * (0.6 + 0.4 * Math.min(1, x.n / 6)); if(x.hi - x.lo < 20 * 36e5) m = Math.min(m, 0.9); return { value: x.n < 3 ? Math.min(m, 0.5) : m, answered: x.n }; }
+    var topicM = {}; built.forEach(function(t){ topicM[t.id] = mastery(t.id); });
     var startedTopics = built.filter(function(t){ return topicM[t.id].answered > 0; });
     var strongTopics = built.filter(function(t){ return topicM[t.id].value >= STRONG; }).length;
     var weak = A.weakest(5);
