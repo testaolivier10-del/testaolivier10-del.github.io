@@ -166,3 +166,9 @@ opens the improve card; "On pace is here" tag and this week's ring up to a goal 
 "missed a few days" banner and minutes a day are gone. Pace: state keeps `made`, `base`, `wk` (Monday week, goal).
 Not built yet: new setup questions, starting check offer, Mark done moved to lesson pages, class mode on teacher
 dates, wins, saving the path to the account, A&P and ochem class exam dates.
+2026-12-11 later: setup asks "How are you using LevlPrep?" (alongside my class, on my own for the exam, just learning,
+not sure), where to start (with Not sure), the deadline, time a week (sets the weekly goal when there is no date) and,
+on my own, lesson first or questions first (`S.style = 'q'` sends Continue to practice until the topic has answers).
+After ticking covered units an optional "Take a quick check" offer opens. Mark done left the Up next card (it is at
+the end of every lesson and notes page). Progress uses the same mastery formula (dash-ap.js); Strong is 80% and up.
+Cramming is no longer offered in setup (exam prep is part of the plan); paths already in cram mode keep working.

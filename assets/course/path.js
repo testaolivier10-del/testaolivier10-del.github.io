@@ -53,7 +53,7 @@
   };
 
   /* ---------- state ---------- */
-  function blank(){ return { v: 1, mode: null, anchor: null, covered: {}, done: {}, dl: 'none', cram: { kind: 'test', topics: [], date: '' }, seen: 0, ack: {}, made: null, base: null, wk: null }; }
+  function blank(){ return { v: 1, mode: null, anchor: null, covered: {}, done: {}, dl: 'none', cram: { kind: 'test', topics: [], date: '' }, seen: 0, ack: {}, made: null, base: null, wk: null, hrs: '', style: '' }; }
   function load(){ var s = parse(SK); if(!s || s.v !== 1) return blank(); var b = blank(); for(var k in b) if(!(k in s)) s[k] = b[k]; if(s.anchor && !BY[s.anchor]) s.anchor = null; if(s.mode === 'class') s.mode = 'self'; return s; }
   function save(){ try{ localStorage.setItem(SK, JSON.stringify(S)); }catch(e){} }
 
@@ -105,7 +105,7 @@
      goes to the topic in the textbook, everyone else to the lesson when it is open to them, else the notes. */
   function readMode(){ var m = parse('levl_book_mode_' + D.dir); return !!(m && m.mode === 'read'); }
   function bookUrl(t){ return D.kind === 'nremt' ? abs('study-notes.html') + '#chapter-' + t.n : abs('learn.html') + '#' + encodeURIComponent(t.id); }
-  function startUrl(t){ if(readMode() && (t.o || t.l)) return bookUrl(t); if(t.l && (t.f || hasPass())) return abs(t.l); return abs(t.o) || abs(t.l) || practiceUrl(t); }
+  function startUrl(t){ if(S && S.style === 'q' && D.practice && (D.kind === 'ap' || D.kind === 'anp') && !isF(t.id) && !asked(t.id)) return practiceUrl(t); if(readMode() && (t.o || t.l)) return bookUrl(t); if(t.l && (t.f || hasPass())) return abs(t.l); return abs(t.o) || abs(t.l) || practiceUrl(t); }
   function unitLabel(u){ return u.label + (u.title ? ' · ' + u.title : ''); }
   function tName(t){ return (t.n ? t.n + ' ' : '') + t.t; }
 
@@ -230,7 +230,7 @@
       var mo = monday();
       if(!S.wk || S.wk.m !== mo){ var wl = Math.max(1, Math.ceil(Math.max(0, toTarget) / 7)); S.wk = { m: mo, b: done, g: Math.max(1, Math.ceil(Math.max(0, tot - done) / wl)) }; save(); }
       out.wg = S.wk.g; out.wd = Math.max(0, done - S.wk.b);
-    }
+    } else if(S.hrs){ var mo2 = monday(); if(!S.wk || S.wk.m !== mo2){ S.wk = { m: mo2, b: done, g: +S.hrs }; save(); } out.wg = S.wk.g; out.wd = Math.max(0, done - S.wk.b); }
     return out;
   }
   function modeLabel(){ return S.mode === 'self' ? 'Studying on my own' : S.mode === 'class' ? 'Alongside a class' : S.mode === 'cram' ? (S.cram.kind === 'exam' ? 'Exam review' : 'Cramming for a test') : ''; }
@@ -270,8 +270,7 @@
       var t = BY[s.id];
       if(s.state === 'done') acts = '<a class="lp-btn gold" href="' + esc(startUrl(t)) + '">Open again</a><div class="lnk"><button type="button" class="lp-link" data-act="undone" data-id="' + esc(t.id) + '">Not done after all</button></div>';
       else acts = '<a class="lp-btn gold" href="' + esc(startUrl(t)) + '">' + (s.state === 'now' ? (T.some(function(x){ return isF(x.id); }) ? 'Continue' : 'Start') : 'Jump here') + '</a><div class="lnk">' +
-        (D.practice ? '<button type="button" class="lp-link" data-act="check" data-id="' + esc(t.id) + '">Already know it?</button>' : '') +
-        '<button type="button" class="lp-link" data-act="markdone" data-id="' + esc(t.id) + '">Mark done</button></div>';
+        (D.practice ? '<button type="button" class="lp-link" data-act="check" data-id="' + esc(t.id) + '">Already know it?</button>' : '<button type="button" class="lp-link" data-act="markdone" data-id="' + esc(t.id) + '">Mark done</button>') + '</div>';
       if(t.l && !t.f && !hasPass() && s.state !== 'done') note = 'Notes and practice are free. The interactive lesson is Premium.';
       if(s.cram) note = s.acc == null ? 'Not practiced here yet.' : 'About ' + s.acc + '% right so far.';
     } else {
@@ -408,6 +407,8 @@
     var pill = '', wk = '';
     if(PL && PL.dl){ var dd = PL.diff, w = D.kind === 'nremt' ? 'chapter' : 'topic';
       pill = '<span class="lp-pace' + (dd < 0 ? '' : ' ok') + '">' + (dd === 0 ? 'On pace' : Math.abs(dd) + ' ' + w + (Math.abs(dd) > 1 ? 's' : '') + (dd > 0 ? ' ahead' : ' behind')) + '</span><span class="lp-pd">' + esc((S.dl === 'exam' && D.exam ? 'Exam ' : 'Due ') + new Date(PL.dl + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })) + '</span>';
+}
+    if(PL && PL.wg != null){ var w = D.kind === 'nremt' ? 'chapter' : 'topic';
       wk = '<div class="lp-wk"><div class="r"><span>This week</span><span><b>' + Math.min(PL.wd, PL.wg) + ' of ' + PL.wg + '</b> ' + w + (PL.wg > 1 ? 's' : '') + '</span></div><div class="bar"><i style="width:' + Math.min(100, Math.round(100 * PL.wd / PL.wg)) + '%"></i></div></div>'; }
     $('#lpSetup').innerHTML = made
       ? '<div class="lp-card lp-pathc"><div class="r"><b>Your path</b><button type="button" class="lp-link" data-act="setup">Edit ' + chev + '</button></div>' + (pill ? '<div class="r pr">' + pill + '</div>' : '<p class="lp-pd">' + metaHTML() + '</p>') + wk + '</div>' + cramLink() + bannersHTML()
@@ -579,10 +580,10 @@
 
   /* Setup */
   var SU;
-  function openSetup(){ SU = { how: S.mode, start: 'begin', known: {}, anchor: S.anchor, covered: {}, dl: examDate() ? (D.exam.date && examDate() === D.exam.date ? 'exam' : 'date') : (D.exam.date ? 'exam' : 'none'), date: examDate() || '', ckind: S.cram.kind || 'test', ctopics: S.cram.topics.slice(), cdate: S.cram.date || isoIn(7), i: 0 }; stepSetup(); }
+  function openSetup(){ SU = { hrs: S.hrs || '', style: S.style || '', learn: S.mode === 'self' && S.dl === 'none', how: S.mode === 'cram' ? null : S.mode, start: 'begin', known: {}, anchor: S.anchor, covered: {}, dl: examDate() ? (D.exam.date && examDate() === D.exam.date ? 'exam' : 'date') : (D.exam.date ? 'exam' : 'none'), date: examDate() || '', ckind: S.cram.kind || 'test', ctopics: S.cram.topics.slice(), cdate: S.cram.date || isoIn(7), i: 0 }; stepSetup(); }
   function suSteps(){
-    if(SU.how === 'self') return ['how', 'start'].concat(SU.start === 'some' ? ['known'] : []).concat(['deadline']);
-    if(SU.how === 'class') return ['how', 'on', 'covered', 'deadline'];
+    if(SU.how === 'self') return ['how', 'start'].concat(SU.start === 'some' ? ['known'] : []).concat(SU.learn ? ['time'] : ['deadline', 'time', 'style']);
+    if(SU.how === 'class') return ['how', 'on', 'covered', 'deadline', 'time'];
     if(SU.how === 'cram') return ['how', 'what'].concat(SU.ckind === 'test' ? ['topics', 'when'] : D.exam.date ? [] : ['when']);
     return ['how'];
   }
@@ -598,11 +599,17 @@
   function stepSetup(){
     var steps = suSteps(), id = steps[SU.i], last = SU.how && SU.i === steps.length - 1, body = '', canNext = true;
     if(id === 'how'){
-      body = '<p class="lp-q">How are you studying?</p><div class="lp-opts">' + [['self', 'On my own', 'Learn it start to finish, in course order.', ICON.self], ['cram', 'Cramming for a test', 'I have a date coming up and not much time.', ICON.clock]].map(function(o){
-        return '<button type="button" class="lp-opt" data-how="' + o[0] + '" aria-pressed="' + (SU.how === o[0]) + '"><span class="ic">' + o[3] + '</span><span><b>' + o[1] + '</b><small>' + o[2] + '</small></span></button>'; }).join('') + '</div>';
+      // Owner 2026-12-08: how are you using LevlPrep (docs/guided-path.md, "Course home round 4").
+      var hw = SU.how === 'self' ? (SU.learn ? 'learn' : SU.unsure ? 'unsure' : 'self') : SU.how;
+      body = '<p class="lp-q">How are you using LevlPrep?</p><div class="lp-opts">' + [['class', 'Alongside my class', 'Your path follows the unit your class is on.', ICON.cls], ['self', D.exam.date ? 'On my own for the ' + D.exam.label : 'On my own, with a date', 'Every topic done before exam prep starts.', ICON.self], ['learn', 'Just learning', 'Course order, no deadline.', ICON.book], ['unsure', 'Not sure', 'Course order. Change it any time.', ICON.arrow]].map(function(o){
+        return '<button type="button" class="lp-opt" data-how="' + o[0] + '" aria-pressed="' + (hw === o[0]) + '"><span class="ic">' + o[3] + '</span><span><b>' + esc(o[1]) + '</b><small>' + o[2] + '</small></span></button>'; }).join('') + '</div>';
       canNext = !!SU.how;
     }
-    if(id === 'start') body = '<p class="lp-q">Where do you want to start?</p><div class="lp-opts">' + [['begin', 'From the beginning', 'The first topic of the course.'], ['some', 'I know some of it already', 'Tick what you know and the path skips it.']].map(function(o){
+    if(id === 'time') body = '<p class="lp-q">How much time a week?</p><div class="lp-opts">' + [['2', '1 to 2 hours', 'About 2 topics a week, with their reviews.'], ['4', '3 to 4 hours', 'About 4 topics a week, with their reviews.'], ['6', '5 or more hours', 'About 6 topics a week, with their reviews.'], ['', 'Not sure', 'We start you at 3 to 4 hours.']].map(function(o){
+      return '<button type="button" class="lp-opt" data-hrs="' + o[0] + '" aria-pressed="' + (SU.hrs === o[0]) + '"><span><b>' + o[1] + '</b><small>' + o[2] + '</small></span></button>'; }).join('') + '</div>';
+    if(id === 'style') body = '<p class="lp-q">How do you like to learn?</p><div class="lp-opts">' + [['', 'Lesson first, then questions', 'Read or play the lesson, then 8 practice questions.'], ['q', 'Questions first, then the lesson', 'Try a few questions cold, then the lesson explains them. Trying first helps it stick.'], ['u', 'Not sure', 'Lesson first.']].map(function(o){
+      return '<button type="button" class="lp-opt" data-sty="' + o[0] + '" aria-pressed="' + (SU.style === o[0]) + '"><span><b>' + o[1] + '</b><small>' + o[2] + '</small></span></button>'; }).join('') + '</div>';
+    if(id === 'start') body = '<p class="lp-q">Where do you start?</p><div class="lp-opts">' + [['begin', 'From the beginning', 'The first topic of the course.'], ['some', 'I have covered some units', 'Tick them. You can take a quick check to make sure.'], ['unsure', 'Not sure', 'From the beginning. Use &ldquo;Already know it?&rdquo; on any stop.']].map(function(o){
       return '<button type="button" class="lp-opt" data-start="' + o[0] + '" aria-pressed="' + (SU.start === o[0]) + '"><span><b>' + o[1] + '</b><small>' + o[2] + '</small></span></button>'; }).join('') + '</div>';
     if(id === 'known') body = '<p class="lp-q">What do you already know?</p><p class="lp-sub">Tick whole ' + (D.kind === 'ap' ? 'units' : 'chapters') + ', or open one to pick topics. Not sure? Leave it. A quick check on the path can skip it later.</p>' + covHTML(SU.known, null);
     if(id === 'on'){ body = '<p class="lp-q">What is your class on right now?</p>' + pickerHTML(SU.anchor); canNext = !!SU.anchor; }
@@ -615,7 +622,7 @@
       var opts = D.exam.date ? [['exam', 'The ' + D.exam.label + ' (' + niceDate(D.exam.date) + ')'], ['date', 'A different date'], ['none', 'No deadline']] : [['date', 'Pick a date'], ['none', 'No deadline']];
       body = '<p class="lp-q">Is there a deadline?</p><div class="lp-ch">' + opts.map(function(o){ return '<button type="button" data-dl="' + o[0] + '" aria-pressed="' + (SU.dl === o[0]) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>' +
         (SU.dl === 'date' ? '<label class="lp-sub" for="lpDate">Your ' + esc(D.exam.label) + ' date</label><input class="lp-in" type="date" id="lpDate" value="' + esc(SU.date || isoIn(60)) + '">' : '') +
-        '<p class="lp-sub">This only sets a daily pace. Nothing locks.</p>';
+        '<p class="lp-sub">This sets your weekly goal and pace. Nothing locks.</p>';
     }
     if(id === 'what') body = '<p class="lp-q">What is the test?</p><div class="lp-opts">' + [['test', 'A class test', 'A unit test or quiz on a few topics.'], ['exam', 'The ' + D.exam.label, 'The whole course, weakest topics first.']].map(function(o){
       return '<button type="button" class="lp-opt" data-ck="' + o[0] + '" aria-pressed="' + (SU.ckind === o[0]) + '"><span><b>' + esc(o[1]) + '</b><small>' + o[2] + '</small></span></button>'; }).join('') + '</div>';
@@ -631,7 +638,9 @@
   }
   function bindSetup(){
     var id = suSteps()[SU.i];
-    $$('[data-how]', mod).forEach(function(b){ b.onclick = function(){ SU.how = b.getAttribute('data-how'); stepSetup(); }; });
+    $$('[data-how]', mod).forEach(function(b){ b.onclick = function(){ var h = b.getAttribute('data-how'); SU.learn = h === 'learn'; SU.unsure = h === 'unsure'; SU.how = h === 'class' ? 'class' : 'self'; if(SU.learn || SU.unsure) SU.dl = 'none'; else if(h === 'self' && D.exam.date && SU.dl === 'none') SU.dl = 'exam'; stepSetup(); }; });
+    $$('[data-hrs]', mod).forEach(function(b){ b.onclick = function(){ SU.hrs = b.getAttribute('data-hrs'); stepSetup(); }; });
+    $$('[data-sty]', mod).forEach(function(b){ b.onclick = function(){ SU.style = b.getAttribute('data-sty'); stepSetup(); }; });
     $$('[data-start]', mod).forEach(function(b){ b.onclick = function(){ SU.start = b.getAttribute('data-start'); stepSetup(); }; });
     $$('[data-dl]', mod).forEach(function(b){ b.onclick = function(){ SU.dl = b.getAttribute('data-dl'); stepSetup(); }; });
     $$('[data-ck]', mod).forEach(function(b){ b.onclick = function(){ SU.ckind = b.getAttribute('data-ck'); stepSetup(); }; });
@@ -644,7 +653,7 @@
     var dt = $('#lpDate', mod); if(dt) dt.onchange = function(){ if(id === 'when' && SU.ckind === 'test') SU.cdate = dt.value; else SU.date = dt.value; };
   }
   function applySetup(){
-    var keep = S.done, ack = S.ack; S = blank(); S.done = keep; S.ack = {}; S.mode = SU.how; S.seen = Date.now();
+    var keep = S.done, ack = S.ack, made = S.made, base = S.base; S = blank(); S.done = keep; S.ack = {}; S.mode = SU.how; S.seen = Date.now(); S.made = made; S.base = base; S.hrs = SU.hrs || ''; S.style = SU.style === 'q' ? 'q' : '';
     if(SU.how === 'self'){ for(var k in SU.known) S.done[k] = 1; S.dl = SU.dl; }
     if(SU.how === 'class'){ S.anchor = SU.anchor; S.covered = SU.covered; S.dl = SU.dl; }
     if(SU.how === 'cram'){ S.cram = { kind: SU.ckind, topics: SU.ctopics.slice(), date: SU.ckind === 'test' ? SU.cdate : '' }; if(SU.ckind === 'exam' && SU.date && !D.exam.date) setExamDate(SU.date); }
@@ -652,7 +661,10 @@
     if((SU.how === 'self' || SU.how === 'class') && SU.dl === 'exam' && D.exam.date){ try{ if(localStorage.getItem(EXAM_KEY) === 'none') localStorage.removeItem(EXAM_KEY); }catch(e){} }
     save(); closeM(); track('path_made', { mode: S.mode });
     if(!$('#lpHome')){ location.href = home(); return; }
-    toast('Path made. You can change it any time.'); SEL = null; renderAll();
+    SEL = null; renderAll();
+    var kn = Object.keys(SU.known || {}).filter(function(k){ return BY[k]; });
+    if(SU.how === 'self' && kn.length && D.practice) openM('<div class="hd"><div><span class="lp-pill">Optional</span><h2>Want to <span>make sure?</span></h2><p class="lp-sub">Those topics count as done. A few questions on them shows how solid they are, and their colours fill in on your path.</p></div><button type="button" class="x" data-act="close">No thanks</button></div><div class="lp-row"><a class="lp-btn" href="' + esc(practiceUrl(BY[kn[0]])) + '">Take a quick check</a><button type="button" class="lp-link" data-act="close">Not now</button></div>');
+    else toast('Path made. You can change it any time.');
   }
   function openPicker(){
     openM('<div class="hd"><div><span class="lp-pill">Alongside a class</span><h2>My class <span>is on…</span></h2><p class="lp-sub">Pick what your class is doing now. The path re-centers there, and everything you have done stays done.</p></div><button type="button" class="x" data-act="close">Close</button></div>' + pickerHTML(S.anchor));
@@ -672,7 +684,7 @@
   }
   function openCheck(tid){
     var t = BY[tid];
-    openM('<div class="hd"><div><span class="lp-pill">Quick check</span><h2>Know <span>' + esc(lower(t.t)) + '</span> already?</h2><p class="lp-sub">Answer a few practice questions on it. If they go well, come back and mark this stop done. If not, it stays on your path, no harm done.</p></div><button type="button" class="x" data-act="close">Close</button></div><div class="lp-row"><a class="lp-btn" href="' + esc(practiceUrl(t)) + '">Try the questions</a><button type="button" class="lp-link" data-act="markdone" data-id="' + esc(tid) + '">I already know it, mark it done</button></div>');
+    openM('<div class="hd"><div><span class="lp-pill">Quick check</span><h2>Know <span>' + esc(lower(t.t)) + '</span> already?</h2><p class="lp-sub">Try a few questions on it first. If they go well, mark it done. If not, it stays on your path, no harm done.</p></div><button type="button" class="x" data-act="close">Close</button></div><div class="lp-row"><a class="lp-btn" href="' + esc(practiceUrl(t)) + '">Try the questions</a><button type="button" class="lp-link" data-act="markdone" data-id="' + esc(tid) + '">I already know it, mark it done</button></div>');
   }
   function maybeCheckin(){
     var away = S.seen ? (Date.now() - S.seen) / 864e5 : 0;
