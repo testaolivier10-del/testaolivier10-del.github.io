@@ -266,6 +266,11 @@ README "Nothing brought anyone back" and `worker/README.md`.
 header baked into each deployed page (`scripts/bake-chrome.mjs`, in the deploy workflow), render-blocking page
 scripts, hover prefetch and the `.levl-loadbar`.
 
+## Home page (2026-12-12)
+
+`docs/home-2026-12.md`: the course-naming headline, the answered question and Welcome back (`assets/hub-home.js`),
+grouped course grid, price line and the header search bar.
+
 ## Path stops, question sets, Premium and Account (2026-12-12)
 
 `docs/path-run.md` (path stops that run themselves, exit and resume, `assets/path-run.js`), `docs/set-step.md`

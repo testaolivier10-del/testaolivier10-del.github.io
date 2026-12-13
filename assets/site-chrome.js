@@ -455,7 +455,7 @@
             : '') +
         '</span>' +
         '<div class="nav-right">' +
-          '<a href="' + searchUrl(o.courseKey) + '" class="theme-toggle search-toggle" id="searchToggle" aria-label="Search' + (o.courseKey ? '' : ' all courses') + '" title="Search (press /)">' + SEARCH_ICON + '</a>' +
+          '<a href="' + searchUrl(o.courseKey) + '" class="theme-toggle search-toggle" id="searchToggle" aria-label="Search' + (o.courseKey ? '' : ' all courses') + '" title="Search (press /)">' + SEARCH_ICON + '<span class="sb-l">Search</span><kbd class="sb-k">/</kbd></a>' +
           link('nav-streak', 'navStreak', 'Daily streak', FLAME_SVG + '<span id="navStreakCount">0</span>', true) +
           link('level-badge', 'levelBadge', 'Your level', 'L1', true) +
           '<button type="button" class="theme-toggle chrome-more" id="chromeMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="chromeMenu" aria-label="Account and settings" title="Account and settings">' + DOTS_ICON + '</button>' +

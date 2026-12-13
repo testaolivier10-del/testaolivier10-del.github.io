@@ -449,9 +449,11 @@ function hubPricing() {
      full price reads plain again. */
   const short = (iso) => { const d = new Date(iso + 'T12:00:00Z');
     return `${d.getUTCDate()} ${d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })} ${d.getUTCFullYear()}`; };
+  /* No struck-through price (home round 1, owner 2026-12-12; the rule the Premium page follows, FTC 16 CFR 233):
+     the founding price and when it ends, then the full price alone once it has. */
   const price = founding
-    ? `From <b class="pair-full">${money(low)}</b><span data-founding-until="${founding.until}"><b class="pair-now">${money(foundingPrice(low))}</b> founding price until ${short(founding.until)}</span>`
-    : `From <b class="pair-full">${money(low)}</b>`;
+    ? `<span data-founding-until="${founding.until}">From <b class="pair-now">${money(foundingPrice(low))}</b> founding price until ${short(founding.until)}, then ${money(low)}</span><span data-founding-after="${founding.until}" hidden>From <b class="pair-now">${money(low)}</b></span>`
+    : `From <b class="pair-now">${money(low)}</b>`;
   return `  <section class="pair-card" aria-labelledby="home-deal-h">
     <span class="pill">Free and Premium</span>
     <h2 id="home-deal-h">Notes are <span>free forever.</span></h2>
@@ -463,7 +465,7 @@ function hubPricing() {
     <p class="pair-price">${price}</p>
     <div class="pair-ctas"><a class="btn-ghost" href="premium.html">What Premium adds</a></div>
   </section>
-<script>(function(){var n=Date.now();[].forEach.call(document.querySelectorAll('[data-founding-until]'),function(e){if(n>Date.parse(e.getAttribute('data-founding-until')+'T23:59:59Z'))e.hidden=true;});})();</script>`;
+<script>(function(){var n=Date.now();[].forEach.call(document.querySelectorAll('[data-founding-until],[data-founding-after]'),function(e){var u=e.getAttribute('data-founding-until'),a=e.getAttribute('data-founding-after');if(u&&n>Date.parse(u+'T23:59:59Z'))e.hidden=true;if(a&&n>Date.parse(a+'T23:59:59Z'))e.hidden=false;});})();</script>`;
 }
 
 /* The hub's three questions (site audit 2026-10, SEO: "No FAQ (affiliation,
