@@ -18,8 +18,8 @@ assigns is graded by the teacher, not the student. Practice gets tries and the s
 | Step | What | Status |
 |---|---|---|
 | 1 | Grading box in the builder: points, accuracy or completion, tries and best/latest/average on practice (AP courses) and exams, late penalty with a floor, missing work as 0 or left out | Done |
-| 2 | Teacher graded free response and a grading screen (answer next to rubric, AI suggests, next student) | Mockup first |
-| 3 | Gradebook: categories and weights, drop lowest, excused, override, letter grades, post grades | Mockup first |
+| 2 | Teacher graded free response and a grading screen (answer next to rubric, AI suggests, next student) | Mockup sent 2026-12-12 (artifact MXy5NsUaLQPJbZHwKEVC2e, screen 1), waiting for the owner |
+| 3 | Gradebook: categories and weights, drop lowest, excused, override, letter grades, post grades | Mockup sent (same artifact, screens 2 and 3), waiting for the owner |
 | 4 | Per student: own due date, extra try, reopen, excuse | Next |
 | 5 | Question pools, one at a time with or without going back, partial credit, fix a wrong question and regrade | Next |
 | 6 | Preview as a student, settings sentence (done in step 1), assign to several classes with own due dates | Next |
