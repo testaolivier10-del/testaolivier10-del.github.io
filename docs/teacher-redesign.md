@@ -328,3 +328,11 @@ Student, Required, Overall). Styles: `tw-*` at the end of `assets/class/teach.cs
 700px. Gradebook and AP skills stay wide tables that scroll sideways on phones (like other gradebooks). Still to do in
 Stage B: one assignment Grid view, one student, gradebook, one topic,
 settings, print, department, your questions, live, exam readiness, family report.
+
+## Class cards, option A (owner 2026-12-13)
+
+Canvas "LevlPrep class cards" (claude.ai artifact SLx5umWmCPDaZPww9p4DT6). Each card on Your classes: the course cover
+(`/assets/covers/<course>.svg`) with the course name in its colour and the class name; then students, a help chip
+("N need help" or "All on track") and "Teaching <unit>"; Open class, Assign, and Copy join link as an icon button.
+The chip and unit come from `classHealth()` in `assets/class/teach.js`: each class's report, one at a time, run
+through `compute()` and `behind()` (the class home's own "falling behind" rule, uncapped), then the open state put back.

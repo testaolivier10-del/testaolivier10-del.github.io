@@ -289,9 +289,22 @@ button.pp-go{width:100%;border:0;cursor:pointer}
 /* Your classes, layout 1 */
 .tw-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .tw-cc{background:#fff;border:1.5px solid var(--line,#E3E8EF);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(11,26,51,.06)}
-.tw-cv{display:block;height:64px;background:var(--ctint,#E9F6EE);background-size:cover;background-position:center}
-.tw-cb{padding:14px 18px 16px}.tw-cb h2{font:900 20px/1.2 var(--display,var(--font-ui));margin:8px 0 2px}
-.tw-cbt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 0}
+.tw-cv{position:relative;display:block;height:120px;background:#0B1A33;overflow:hidden}
+.tw-cv img{width:100%;height:100%;object-fit:cover;object-position:right center;display:block}
+.tw-cvt{position:absolute;left:18px;top:50%;transform:translateY(-50%);max-width:52%;color:#fff}
+.tw-cn{display:block;font:800 13px var(--font-ui);color:#FFD23F}
+.tw-cvt b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:900 24px/1.05 var(--display,var(--font-ui));letter-spacing:-.02em;overflow-wrap:anywhere}
+[data-cover="nremt"] .tw-cn{color:#2EE6D6}[data-cover="ochem"] .tw-cn{color:#A18FFF}[data-cover="anp"] .tw-cn{color:#FF8A6B}[data-cover="apbio"] .tw-cn{color:#7CCB6B}[data-cover="apchem"] .tw-cn{color:#8FAEFF}[data-cover="apphys"] .tw-cn{color:#FFB21E}[data-cover="apcalc"] .tw-cn{color:#FF5C9A}[data-cover="apstat"] .tw-cn{color:#5CC8F0}[data-cover="apenv"] .tw-cn{color:#A6DB5C}[data-cover="appsych"] .tw-cn{color:#FFD23F}[data-cover="apprecalc"] .tw-cn{color:#8AF0C0}[data-cover="apcalcbc"] .tw-cn{color:#C88CFF}[data-cover="apmacro"] .tw-cn{color:#C8F07A}[data-cover="apmicro"] .tw-cn{color:#FF9BDF}[data-cover="aphug"] .tw-cn{color:#8FE3EE}
+.tw-cb{padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.tw-cs{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;font:700 15px var(--font-ui);color:var(--muted)}
+.tw-hc{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font:800 13px var(--font-ui)}
+.tw-hc::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tw-hc.is-bad{background:#FFF1E0;color:#8A4B00}.tw-hc.is-ok{background:#E6F4EC;color:#1E5631}
+.tw-cu{margin:0;font:700 14px var(--font-ui);color:var(--muted)}.tw-cu b{color:var(--ink)}
+.tw-ci{flex:none;width:44px;height:44px;border-radius:12px;border:1.5px solid #CFD6E0;background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font:900 16px var(--font-ui);cursor:pointer}
+.tw-ci:hover{background:#F2F5F9}
+.tw-cbt{display:flex;gap:8px;align-items:center;margin:0}
+.tw-cbt .tw-open{flex:1}
 .tw-cbt .tm-line{background:#fff;color:var(--ink);border:1.5px solid #CFD6E0}
 .tw-links{margin:18px 2px;font:700 14px var(--font-ui);color:var(--muted)}.tw-links a,.tw-links .tm-link{font-weight:800}
 /* Phones: each assignment is a small card: title, then due, done and not started on one line (approved layout 5). */

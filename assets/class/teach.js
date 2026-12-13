@@ -285,14 +285,42 @@
   /* Your classes, layout 1 (owner 2026-12-02, docs/teacher-redesign.md 3): a band with the date and counts and
      "+ New class", one card per class (cover strip, course, name, students, Open, Assign, Copy join link), and
      co-teach, department and archived classes as small links. The needs box across classes is Stage C. */
+  /* The help chip and unit on each class card: each class's report, worked out with the same rules as its class home
+     (behind() is "falling behind"), one class at a time, then the open class's state put back. */
+  function classHealth(list){
+    var keep = { rep: S.rep, cur: S.cur, D: D };
+    return list.reduce(function(p, c){
+      return p.then(function(){
+        return call('teach_class_report', { p_class: c.id }).then(function(rep){
+          if(!rep) return;
+          S.rep = rep;
+          return curriculum().then(function(cur){
+            S.cur = cur || { units: [], topics: [] }; D = {}; compute();
+            var need = D.members.length ? behind().length : -1, unit = D.current ? unitLabel(D.current) : '';
+            var el = document.querySelector('[data-cc="' + c.id + '"]');
+            if(el){
+              var hc = el.querySelector('.tw-hc'), cu = el.querySelector('.tw-cu');
+              if(need >= 0){ hc.hidden = false; hc.className = 'tw-hc' + (need ? ' is-bad' : ' is-ok'); hc.textContent = need ? need + ' need help' : 'All on track'; }
+              if(unit){ cu.hidden = false; cu.textContent = ''; cu.appendChild(document.createTextNode('Teaching ')); var b = document.createElement('b'); b.textContent = unit; cu.appendChild(b); }
+            }
+          });
+        }).catch(function(){});
+      });
+    }, Promise.resolve()).then(function(){ S.rep = keep.rep; S.cur = keep.cur; D = keep.D; });
+  }
   function viewClasses(){
     var all = S.classes || [], list = all.filter(function(c){ return !c.archived; }), arch = all.filter(function(c){ return c.archived; });
     var kids = list.reduce(function(n, c){ return n + (c.members || 0); }, 0);
+    /* Class card A (owner 2026-12-13, canvas "LevlPrep class cards"): the course cover carries the course and the class
+       name; then students, a help chip and the unit being taught (filled in by classHealth below); Open class,
+       Assign, and Copy join link as an icon. */
     var card = function(c){
       var C = M.COURSES[c.course] || {}, link = location.origin + '/join.html?c=' + c.code;
-      return '<div class="tw-cc"><span class="tw-cv" data-cover="' + esc(c.course) + '" aria-hidden="true"></span><div class="tw-cb"><span class="lp-pill">' + esc(C.name || c.course) + '</span>' +
-        (c.role === 'co' ? ' <span class="lv-tag">co-teaching</span>' : '') + '<h2>' + esc(c.name) + (c.archived ? ' (archived)' : '') + '</h2><p class="d5-mut">' + plural(c.members, 'student') + '</p>' +
-        '<p class="tw-cbt"><a class="lp-btn gold sm" href="?c=' + esc(c.id) + '#home">Open</a><a class="lp-btn sm tm-line" href="?c=' + esc(c.id) + '#assign">Assign</a><button class="tm-link" type="button" data-copytext="' + esc(link) + '">Copy join link</button></p></div></div>';
+      return '<div class="tw-cc" data-cc="' + esc(c.id) + '"><div class="tw-cv" data-cover="' + esc(c.course) + '"><img src="/assets/covers/' + esc(c.course) + '.svg" alt="" width="640" height="320" decoding="async">' +
+        '<span class="tw-cvt"><span class="tw-cn">' + esc(C.name || c.course) + (c.role === 'co' ? ' &middot; co-teaching' : '') + '</span><b>' + esc(c.name) + (c.archived ? ' (archived)' : '') + '</b></span></div>' +
+        '<div class="tw-cb"><p class="tw-cs"><span>' + plural(c.members, 'student') + '</span><span class="tw-hc" hidden></span></p><p class="tw-cu" hidden></p>' +
+        '<p class="tw-cbt"><a class="lp-btn gold sm tw-open" href="?c=' + esc(c.id) + '#home">Open class</a><a class="lp-btn sm tm-line" href="?c=' + esc(c.id) + '#assign">Assign</a>' +
+        '<button class="tw-ci" type="button" data-icon data-copytext="' + esc(link) + '" aria-label="Copy join link for ' + esc(c.name) + '" title="Copy join link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button></p></div></div>';
     };
     var opts = M.ORDER.map(function(k){ return '<option value="' + k + '"' + (k === 'apbio' ? ' selected' : '') + '>' + esc(M.COURSES[k].name) + '</option>'; }).join('');
     var today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
@@ -308,6 +336,7 @@
       '<button class="lp-btn gold" type="submit">Make the class</button><p class="lv-msg" id="lvtNMsg" role="status"></p></form></dialog>' +
       '<dialog class="tw-dlg" id="lvtCoDlg" aria-label="Co-teach a class"><button class="tm-link tw-x" type="button" data-close="1">Close</button><form id="lvtCoJoin"><h2 class="lp-h2">Co-teach a <span>class</span></h2><p class="d5-mut">Another teacher gave you a co-teacher code.</p><label class="lv-field" style="margin-top:10px"><span>Co-teacher code</span><input class="lv-in" id="lvtCoCode" maxlength="8" autocapitalize="characters" spellcheck="false" required></label><button class="lp-btn gold" type="submit">Join as co-teacher</button><p class="lv-msg" id="lvtCoMsg" role="status"></p></form></dialog>' +
       '<div style="height:60px"></div></div>'));
+    classHealth(list.filter(function(c){ return c.members; }));
     var openD = function(id){ var d = document.getElementById(id); if(!d) return; if(d.showModal) d.showModal(); else d.setAttribute('open', ''); var f = d.querySelector('input,select'); if(f) f.focus(); };
     Array.prototype.forEach.call(document.querySelectorAll('.tw-dlg'), function(d){ d.addEventListener('click', function(e){ if(e.target.getAttribute('data-close')) d.close(); }); });
     var nb = document.getElementById('lvtNewBtn'); if(nb) nb.onclick = function(){ openD('lvtNewDlg'); };
@@ -375,7 +404,7 @@
       return fn(u, cls, i);
     }).join('');
   }
-  function checkOn(){
+  function behind(){
     var now = Date.now(), cu = D.current, out = [];
     D.members.forEach(function(m){
       var missing = D.assign.filter(function(a){ return a.st[m.id] && a.st[m.id].state === 'missing'; }).length;
@@ -389,7 +418,10 @@
       if(score) out.push({ m: m, score: score, why: why.join(' &middot; '), tone: 'bad' });
     });
     out.sort(function(a, b){ return b.score - a.score; });
-    var res = out.slice(0, 3);
+    return out;
+  }
+  function checkOn(){
+    var cu = D.current, res = behind().slice(0, 3);
     if(cu){ var ahead = D.members.filter(function(m){ return m.um[cu] >= 0.8; }).sort(function(a, b){ return b.um[cu] - a.um[cu]; })[0];
       if(ahead) res.push({ m: ahead, why: 'Way ahead: ' + pct(ahead.um[cu]) + ' in ' + unitName(cu) + ' already', tone: 'good' }); }
     return res;
@@ -1459,7 +1491,7 @@
 
   /* ------------------------------------------------------------- shared actions */
   function copy(text, btn){
-    var done = function(){ if(btn){ var t = btn.textContent; btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = t; }, 1600); } };
+    var done = function(){ if(btn){ var t = btn.innerHTML; btn.textContent = btn.hasAttribute('data-icon') ? '\u2713' : 'Copied'; setTimeout(function(){ btn.innerHTML = t; }, 1600); } };
     if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ prompt('Copy this:', text); });
     else prompt('Copy this:', text);
   }
