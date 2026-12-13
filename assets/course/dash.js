@@ -518,7 +518,7 @@
   function outcomeCard(o){
     var done = null; try{ done = localStorage.getItem('levl_outcome_' + o.course); }catch(e){}
     if(done) return '';
-    return '<div class="d5-oc" data-d5oc="' + esc(o.course) + '"><p><b>' + esc(o.title || 'How did your exam go?') + '</b> <span class="d5-mut">Optional and anonymous. It is how this estimate gets checked against real results.</span></p>' +
+    return '<div class="d5-oc" data-d5oc="' + esc(o.course) + '"><p><b>' + esc(o.title || 'How did your exam go?') + '</b></p>' +
       '<div class="d5-oc-b">' + o.choices.map(function(c){ return '<button type="button" data-d5ocv="' + esc(c[0]) + '">' + esc(c[1]) + '</button>'; }).join('') + '</div></div>';
   }
   function sendOutcome(el, v){
