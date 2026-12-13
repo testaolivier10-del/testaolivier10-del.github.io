@@ -58,9 +58,14 @@
     if (start > 0) snippet = '… ' + snippet;
     if (end < text.length) snippet = snippet + ' …';
 
-    for (var j = 0; j < terms.length; j++) {
-      snippet = snippet.replace(new RegExp('(' + escapeRe(escapeHtml(terms[j])) + ')', 'ig'), '<mark>$1</mark>');
-    }
+    // One pass with every term at once (longest first), never one term after another: a second pass found
+    // "a" inside the first pass's own <mark> tags and printed "ark>" all over the results (owner 2026-12-12,
+    // "what is is a polymer"). A word of one or two letters ("a", "is") is marked only as a whole word, so it
+    // no longer lights up a letter inside every other word.
+    var parts = terms.filter(function (t, k) { return t && terms.indexOf(t) === k; })
+      .sort(function (a, b) { return b.length - a.length; })
+      .map(function (t) { var e = escapeRe(escapeHtml(t)); return t.length < 3 ? '\\b' + e + '\\b' : e; });
+    if (parts.length) snippet = snippet.replace(new RegExp('(' + parts.join('|') + ')', 'ig'), '<mark>$1</mark>');
     return snippet;
   }
 
