@@ -183,5 +183,6 @@ test('every NREMT page that gates loads premium.js after account.js, then the ga
     assert.ok(account < premium, `${f}: premium.js must come after account.js`);
     assert.ok(premium < gates, `${f}: premium-gates.js must come after premium.js`);
   }
-  assert.ok(checked >= 5, `only ${checked} gated pages found`);
+  // 5 -> 4 (2026-12-12): review.html became a redirect to practice.html (docs/set-step.md).
+  assert.ok(checked >= 4, `only ${checked} gated pages found`);
 });
