@@ -249,7 +249,9 @@ const SHELL_BUDGETS = [
      loading bar shown after a slow click; theme.css the bar's style (+0.4 KB measured). */
   /* 355.2 -> 356.5 (owner 2026-12-11, docs/guided-path.md "Built"): the course path plan, mastery, pace and setup in
      path.js, path.css and hub.css. */
-  ['site', 356.5],
+  /* 356.5 -> 358 (owner 2026-12-12, "for ranking you should be able drag them"): assets/drag-order.js, loaded only on the
+     first press on a ranking item, and its 8-line loader in site-chrome.js. */
+  ['site', 358],
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on

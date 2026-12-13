@@ -1133,4 +1133,12 @@
     HUB_URL: HUB_URL,
     THEME_KEY: THEME_KEY,
   };
+  /* Drag to rank (assets/drag-order.js), loaded on the first press on a ranking item. */
+  document.addEventListener('pointerdown', function(e){
+    var t = e.target, li = t.closest && !t.closest('button') && t.closest('li');
+    if(!li || e.button > 0 || !li.querySelector('button[aria-label^="Move up"],button[aria-label^="Move down"]')) return;
+    if(window.LevlDragOrder) return window.LevlDragOrder(e, li);
+    var s = document.createElement('script'); s.src = '/assets/drag-order.js';
+    s.onload = function(){ window.LevlDragOrder(e, li); }; document.head.appendChild(s);
+  });
 })();

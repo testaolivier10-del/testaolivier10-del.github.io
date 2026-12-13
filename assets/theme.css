@@ -1114,6 +1114,8 @@ footer.xshell{padding-left:clamp(18px,3.5vw,48px);padding-right:clamp(18px,3.5vw
 /* A question, heading or panel the page moves focus to itself (tabindex="-1", so a screen reader starts there) is
    not something to press: no ring on it (owner 2026-12-12, the green box around each new question). */
 [tabindex="-1"]:focus-visible{outline:none !important;}
+/* A ranking item can be dragged (assets/drag-order.js). */
+li:has(button[aria-label^="Move up"]){cursor:grab;}
 html{scrollbar-color:var(--muted) transparent;}
 ::-webkit-scrollbar{width:10px;height:10px;}
 ::-webkit-scrollbar-track{background:transparent;}
