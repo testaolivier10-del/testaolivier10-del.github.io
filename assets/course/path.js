@@ -205,6 +205,9 @@
   function nowStop(){ var st = stops(); for(var i = 0; i < st.length; i++) if(st[i].state === 'now') return st[i]; return null; }
   /* A stop that runs itself (owner 2026-12-12, assets/path-run.js): its exact questions, no setup, exit and resume. */
   function runUrl(s, tids, n, kind){ return abs(D.practice) + '?go=1&ps=' + encodeURIComponent(s.id) + '&topics=' + tids.map(encodeURIComponent).join(',') + '&n=' + n + '&kind=' + kind + '&pt=' + encodeURIComponent(stopTitle(s)); }
+  /* "Improve it" starts the 8 questions straight away, like a path stop (owner 2026-12-13); ps=imp:<topic> tells
+     assets/path-run.js it is extra practice, not a stop to tick off. NREMT and Org Chem open their own Practice. */
+  function improveUrl(t){ return D.practice && (D.kind === 'ap' || D.kind === 'anp') ? abs(D.practice) + '?go=1&ps=' + encodeURIComponent('imp:' + t.id) + '&topics=' + encodeURIComponent(t.id) + '&n=8&kind=practice&pt=' + encodeURIComponent('Improve: ' + tName(t)) : practiceUrl(t); }
   function prog(s){ var r = s && s.id ? (parse('levlprep_pathrun_v1') || {})[KEY + '|' + s.id] : null; if(!r || !r.ids || r.end) return null; var a = r.ids.filter(function(q){ return r.ans && r.ans[q]; }).length; return a ? { a: a, t: r.ids.length } : null; }
   function stopUrl(s){
     if(!s) return '';
@@ -802,7 +805,7 @@
     var o = $('.lp-pop'); if(o) o.remove();
     var tr = btn.closest('.lp-tr'), W = tr.clientWidth, x = parseFloat(btn.style.left), y = parseFloat(btn.style.top), wide = W >= 560, t = tier(m);
     var left = wide ? (x >= W / 2 ? x + 44 : x - 284) : Math.min(W - 248, x + 36);
-    tr.insertAdjacentHTML('beforeend', '<div class="lp-pop" role="dialog" aria-label="Improve this topic" style="top:' + (y - 56) + 'px;left:' + Math.max(4, left) + 'px"><p class="lp-k"><i class="sc" style="background:' + t[0] + '"></i>' + t[1] + ' · ' + m + '%</p><b>' + esc(stopTitle(s)) + '</b><p class="m">8 questions on this topic</p><a class="lp-btn gold" href="' + esc(practiceUrl(BY[tid])) + '">Improve it</a></div>');
+    tr.insertAdjacentHTML('beforeend', '<div class="lp-pop" role="dialog" aria-label="Improve this topic" style="top:' + (y - 56) + 'px;left:' + Math.max(4, left) + 'px"><p class="lp-k"><i class="sc" style="background:' + t[0] + '"></i>' + t[1] + ' · ' + m + '%</p><b>' + esc(stopTitle(s)) + '</b><p class="m">8 questions on this topic</p><a class="lp-btn gold" href="' + esc(improveUrl(BY[tid])) + '">Improve it</a></div>');
     var a = $('.lp-pop a'); if(a) a.focus();
   }
   // The textbook rails (*-toc.js, ochem textbook.js) tick what the path marks done too.

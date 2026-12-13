@@ -21,7 +21,7 @@
   function hash(s){ var h = 2166136261; for(var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 
   function start(o){
-    var C = o.C, P = new URLSearchParams(location.search), stop = P.get('ps');
+    var C = o.C, P = new URLSearchParams(location.search), stop = P.get('ps'), imp = /^imp:/.test(stop || ''); // imp:<topic>: Improve it, extra practice
     /* The same key the path uses (assets/course/path.js KEY, the course key site-chrome puts on <body>). */
     var CK = doc.body.getAttribute('data-course') || C.course, id = CK + '|' + stop;
     var topics = (P.get('topics') || P.get('topic') || '').split(',').filter(Boolean);
@@ -50,8 +50,8 @@
       if(doc.querySelector('.pr-done') || !rec || !rec.end) return;
       var box = doc.createElement('div'); box.className = 'pr-done'; box.setAttribute('role', 'status');
       box.innerHTML = '<span class="ck" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
-        '<div><h2>Stop done</h2><p>' + esc(title) + ' &middot; ' + rec.ids.length + ' of ' + rec.ids.length + ' answered. Your mastery is updated.</p></div>' +
-        '<div class="go"><a class="pr-gold" href="' + home + '#next">Next stop &rarr;</a><a class="pr-ghost" href="' + home + '">Back to path</a></div>';
+        '<div><h2>' + (imp ? 'Practice done' : 'Stop done') + '</h2><p>' + esc(title) + ' &middot; ' + rec.ids.length + ' of ' + rec.ids.length + ' answered. Your mastery is updated.</p></div>' +
+        '<div class="go">' + (imp ? '<a class="pr-gold" href="' + home + '">Back to path</a>' : '<a class="pr-gold" href="' + home + '#next">Next stop &rarr;</a><a class="pr-ghost" href="' + home + '">Back to path</a>') + '</div>';
       before(box.outerHTML);
     }
     /* Next to the engine, never inside it: the engines redraw their own markup. */
@@ -59,7 +59,7 @@
     function finishStop(){
       rec.end = Date.now(); save();
       var pk = CK + '_path_v1', S = read(pk, null);
-      if(S && S.v === 1){ S.done = S.done || {}; S.done[stop] = 1; write(pk, S); }
+      if(S && S.v === 1 && !imp){ S.done = S.done || {}; S.done[stop] = 1; write(pk, S); }
       paint(); doneBar();
     }
 

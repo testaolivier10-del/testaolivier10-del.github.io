@@ -22,3 +22,9 @@ canvas "LevlPrep design review mockups", page "Path stops", artboard Path-Run.dc
 `assets/path-run.js` (lazy, outside the `assets/course` weight budget; started from `practice-panel.js` when `ps=`
 is in the address), `assets/course/path.js` (`runUrl`, `prog`, `goNext`, review stops carry `tids`), the AP® engines'
 `goSteps` (`o.only`: a stop's exact questions, not the whole set they belong to).
+
+## Improve it (owner 2026-12-13)
+
+A topic's "Improve it" button on the path starts its 8 questions straight away (AP® and A&P): `ps=imp:<topic>`.
+assets/path-run.js treats `imp:` runs as extra practice: the done bar says "Practice done" with Back to path, and no
+path stop is ticked off. NREMT and Org Chem still open their own Practice for the topic.
