@@ -46,6 +46,8 @@
   var progLabel = document.getElementById('practiceProgLabel');
   var modeLabel = document.getElementById('sessionMode');
   var quitBtn   = document.getElementById('sessionQuit');
+  // Review runs on this page now (owner 2026-12-13): ?go=1&from=due belongs to review-page.js, which uses these views.
+  if(/[?&]go=1/.test(location.search) && /[?&]from=due/.test(location.search)) return;
 
   /* ---- small helpers -------------------------------------------------- */
 

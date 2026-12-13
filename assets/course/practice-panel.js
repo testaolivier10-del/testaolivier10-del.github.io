@@ -596,7 +596,7 @@
         return { title: nf ? (s.n && s.n < nf ? s.n + ' of your ' + fmt(nf) : fmt(nf)) + ' flagged questions' : 'Nothing is flagged', line: nf ? 'Every question you flagged, with the answer and explanation after each one.' : 'Flag a question in any session to come back to it here.', cta: 'Start review', href: href2, off: !nf };
       }
       if(BANK) href2 = 'practice.html' + query({ go: 1, from: 'due', units: s.units.join(','), topic: s.topic, n: s.n });
-      else href2 = fam === 'ochem' ? 'review.html' + query({ go: 1, chapter: s.units[0] || '', n: s.n || '' }) : 'practice.html' + query({ go: 1, from: 'due', domain: s.units[0] || '', n: s.n || '' });
+      else href2 = fam === 'ochem' ? 'practice.html' + query({ go: 1, from: 'due', chapter: s.units[0] || '', n: s.n || '' }) : 'practice.html' + query({ go: 1, from: 'due', domain: s.units[0] || '', n: s.n || '' });
       var t2 = s.n ? s.n + ' review questions' : 'All ' + fmt(due) + ' due questions';
       var scope = s.units.length || s.topic ? 'From ' + where(s) + '. ' : '';
       return { title: due ? t2 : 'Nothing is due right now', line: due ? scope + 'Each comes back right before you would forget it.' : 'Questions you answer come back here when they are due.', cta: 'Start review', href: href2, off: !due };

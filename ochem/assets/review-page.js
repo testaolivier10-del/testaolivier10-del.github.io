@@ -31,15 +31,20 @@
   var CO = window.OchemConcepts;
   var E  = window.OchemQuestionEngine;
 
-  var homeEl    = document.getElementById('reviewBody');
-  var heroEl    = document.getElementById('reviewHero');
-  var sessionEl = document.getElementById('reviewSession');
-  var doneEl    = document.getElementById('reviewDone');
-  var cardEl    = document.getElementById('reviewCard');
-  var progFill  = document.getElementById('reviewProgFill');
-  var progLabel = document.getElementById('reviewProgLabel');
-  var modeLabel = document.getElementById('reviewMode');
-  var quitBtn   = document.getElementById('reviewQuit');
+  /* Review runs on practice.html, like every course (owner 2026-12-13): practice.html?go=1&from=due (chapter=, n=)
+     starts it on Practice's own session views, and practice-page.js stands aside. review.html only redirects. */
+  var PR = !!document.getElementById('practiceHome');
+  if(PR && !(/[?&]go=1/.test(location.search) && /[?&]from=due/.test(location.search))) return;
+  function el(a, b){ return document.getElementById(PR ? b : a); }
+  var homeEl    = el('reviewBody', 'practiceHome');
+  var heroEl    = el('reviewHero', 'practiceHero');
+  var sessionEl = el('reviewSession', 'practiceSession');
+  var doneEl    = el('reviewDone', 'practiceSummary');
+  var cardEl    = el('reviewCard', 'practiceCard');
+  var progFill  = el('reviewProgFill', 'practiceProgFill');
+  var progLabel = el('reviewProgLabel', 'practiceProgLabel');
+  var modeLabel = el('reviewMode', 'sessionMode');
+  var quitBtn   = el('reviewQuit', 'sessionQuit');
   if(!homeEl) return;
 
   function esc(s){
@@ -53,6 +58,9 @@
   /* This page only runs a review now (owner 2026-12-13): Review lives in Practice like every course, so a plain
      visit, an empty queue and the way out all go to practice.html?m=rev. */
   function toPractice(){ location.replace('practice.html?m=rev'); }
+  function report(q){
+    if(window.LevlReminders) window.LevlReminders.report('ochem', { due: (q.today || []).length, label: 'Organic Chemistry', url: '/ochem/practice.html?go=1&from=due' });
+  }
   function show(view){
     homeEl.hidden    = view !== 'home';
     sessionEl.hidden = view !== 'session';
@@ -165,6 +173,7 @@
     pick = null;
     var today = narrow(q.today, pk);
     if(!today.length){
+      if(PR){ toPractice(); return; }
       render();
       if(pk && pk.topics && q.today.length){
         var note = document.createElement('p');
@@ -256,7 +265,7 @@
         // actually be asked when they tap it.
         due: (q.today || []).length,
         label: 'Organic Chemistry',
-        url: '/ochem/review.html?go=1'
+        url: '/ochem/practice.html?go=1&from=due'
       });
     }
     // Leeches are held out of the queue entirely, so they must not also show
@@ -363,11 +372,10 @@
   // Waits on the question bank for the same reason practice-page.js does.
   // ?go=1 from the Practice panel (docs/course-redesign-r4.md decision 5): start the day's review at once.
   window.OchemPracticeBankReady.then(function(){
-    render();
-    if(/[?&]go=1/.test(location.search)){
-      pick = readPick();
-      try{ history.replaceState(null, '', location.pathname); }catch(e){}
-      var go = homeEl.querySelector('#startReview'); if(go) go.click(); else toPractice();
-    } else toPractice();
+    if(!PR){ toPractice(); return; }
+    pick = readPick();
+    try{ history.replaceState(null, '', location.pathname); }catch(e){}
+    var q = E.reviewQueue(); report(q);
+    if(q.today.length) startSession(); else toPractice();
   });
 })();

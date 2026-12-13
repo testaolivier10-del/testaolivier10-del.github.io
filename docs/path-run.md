@@ -39,6 +39,7 @@ path stop is ticked off. NREMT and Org Chem still open their own Practice for th
   n= to what is left before the engine reads it. Improve it uses the same route.
 - No course has a Review page any more. Every AP® course's and A&P's review.html, and NREMT's, only redirects:
   a plain visit to `practice.html?m=rev`, go=1 or start= to `practice.html?go=1&from=due`, mode=flagged to
-  `from=flagged`. Org Chem's review.html is kept only to run the due concepts (`?go=1`, its own engine); any other
-  visit, an empty queue and its way out go to `practice.html?m=rev`. Teacher review assignments link to
+  `from=flagged`. Org Chem's due review runs on Practice too (owner 2026-12-13): `practice.html?go=1&from=due`
+  (chapter=, n=) is run by `ochem/assets/review-page.js` on Practice's own session views while practice-page.js
+  stands aside; an empty queue and the way out go to `practice.html?m=rev`, and its review.html redirects too. Teacher review assignments link to
   `practice.html?go=1&from=due`.
