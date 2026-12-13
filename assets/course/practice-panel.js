@@ -937,14 +937,30 @@
     }
     watch();
     if(GO && BANK && URLP.get('ps')){ wrap.classList.add('is-go'); loadScript('/assets/path-run.js').then(function(){ W.LevlPathRun.start({ C: C, hook: hook, engine: engine }); }); }
-    /* NREMT and Org Chem path stops (owner 2026-12-13): their engines start from the address, so n= becomes what is
-       left of the stop before they read it, and path-run counts the answers. */
+    /* NREMT and Org Chem path stops (owner 2026-12-13): the same exact-question run, through each engine's path hook
+       (NremtPathHook, OchemPracticeHook), whose list and run stand in for the BANK engines' H.run. */
     else if(GO && (fam === 'nremt' || fam === 'ochem') && URLP.get('ps')){
-      var P0 = new URLSearchParams(location.search), prk = (doc.body.getAttribute('data-course') || C.course) + '|' + URLP.get('ps'), prs = {};
-      try{ prs = JSON.parse(localStorage.getItem('levlprep_pathrun_v1') || '{}') || {}; }catch(e){}
-      var prr = prs[prk];
-      if(prr && prr.lite && !prr.end){ var u = new URLSearchParams(location.search); u.set('n', Math.max(1, prr.n - Object.keys(prr.ans || {}).length)); try{ history.replaceState(null, '', location.pathname + '?' + u.toString()); }catch(e){} }
-      loadScript('/assets/path-run.js').then(function(){ W.LevlPathRun.start({ C: C, engine: engine, lite: true, params: P0 }); });
+      var phook = function(){
+        return new Promise(function(res){
+          var tries = 0;
+          (function wait(){
+            var hk = fam === 'nremt' ? W.NremtPathHook : W.OchemPracticeHook;
+            var ready = fam === 'ochem' ? W.OchemPracticeBankReady : null;
+            if(hk && (!ready || ready.__done)) return res(hk);
+            if(hk && ready) return ready.then(function(){ res(hk); }, function(){ res(hk); });
+            if(++tries < 200) setTimeout(wait, 100);
+          })();
+        }).then(function(hk){
+          return { run: function(o){
+            var L = hk.list();
+            if(!o.only){ L.forEach(function(x){ o.pick(x); }); return true; }
+            var c = L.filter(function(x){ return o.pick(x); });
+            if(o.order) c = o.order(c.map(function(x){ return { items: [x] }; })).map(function(st){ return st.items[0]; });
+            return hk.run(c.map(function(x){ return x.id; }), o.label);
+          } };
+        });
+      };
+      loadScript('/assets/path-run.js').then(function(){ W.LevlPathRun.start({ C: C, hook: phook, engine: engine, params: new URLSearchParams(location.search) }); });
     }
     else if(GO && BANK) goRun();
     else if(GO && URLP.get('timer')) startClock();

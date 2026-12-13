@@ -43,3 +43,16 @@ path stop is ticked off. NREMT and Org Chem still open their own Practice for th
   (chapter=, n=) is run by `ochem/assets/review-page.js` on Practice's own session views while practice-page.js
   stands aside; an empty queue and the way out go to `practice.html?m=rev`, and its review.html redirects too. Teacher review assignments link to
   `practice.html?go=1&from=due`.
+
+## NREMT and Org Chem: exact questions and a score per topic (owner 2026-12-13, replaces lite mode)
+
+- Their stops now run exactly like AP® and A&P: path-run draws the stop's questions once and keeps them, so a
+  return resumes the same questions. The panel gives path-run a hook over each engine: `window.NremtPathHook` and
+  `window.OchemPracticeHook` ({ list(): [{ id, topic }], run(ids, label) }); the engines skip their own go=1 start
+  when `ps=` is present. (The lite branch in path-run is no longer used.)
+- NREMT questions carry a question topic, not a chapter: `NR_TOPIC` in path.js maps each chapter to its question
+  topic slugs (chapters 1 and 5 to 7 have none and draw from every question); stop URLs pass those slugs as topics=.
+- Every course keeps a score per path topic. NREMT (`notePathScore` in practice-engine.js) and Org Chem
+  (session-runner.js) write `<course>_pq_v1` { qid: { t, right, seen, d, n } }, the AP® progress shape, and path.js
+  reads it for mastery, the colours, the legend and practice-stop progress. An NREMT chapter's score is its question
+  topics' score, so chapters that share a topic share a score.

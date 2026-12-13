@@ -71,8 +71,8 @@
   var PROG = null;
   function readProgress(){
     if(D.kind === 'ap' || D.kind === 'anp'){ var p = parse(D.progress) || {}; PROG = { lessons: p.lessons || {}, q: p.q || {} }; }
-    else if(D.kind === 'ochem'){ PROG = { op: parse('ochem_progress') || {}, read: parse('ochem_textbook_read') || {} }; }
-    else { PROG = { nl: parse('nremt_lessons_v1') || {} }; }
+    else if(D.kind === 'ochem'){ PROG = { op: parse('ochem_progress') || {}, read: parse('ochem_textbook_read') || {}, q: parse('ochem_pq_v1') || {} }; }
+    else { PROG = { nl: parse('nremt_lessons_v1') || {}, q: parse('nremt_pq_v1') || {} }; }
   }
   function courseDone(id){
     if(D.kind === 'ap' || D.kind === 'anp') return !!PROG.lessons[id];
@@ -83,23 +83,26 @@
   function lessonDone(t){ return courseDone(t.id); }
   var ACC = null;
   function acc(id){
-    if(D.kind !== 'ap' && D.kind !== 'anp') return null;
     if(!ACC){ ACC = {}; var q = PROG.q; for(var k in q){ var r = q[k]; if(!r || !r.t) continue; var a = ACC[r.t] || (ACC[r.t] = [0, 0]); a[0] += +r.right || 0; a[1] += +r.seen || 0; } }
-    var x = ACC[id]; return x && x[1] >= 3 ? Math.round(100 * x[0] / x[1]) : null;
+    var x = merged(ACC, id, function(a, b){ return [a[0] + b[0], a[1] + b[1]]; }); return x && x[1] >= 3 ? Math.round(100 * x[0] / x[1]) : null;
   }
   /* Mastery (owner 2026-12-08, docs/guided-path.md): every question answered on a topic anywhere, by its latest
      answer, harder questions weighing more. Not a test grade: get the questions right now and it reaches 100%, miss
      them later and it drops. Full credit needs 6 or more questions, and 100% needs right answers on 2 separate days. */
   var MAS = null;
   function mastery(id){
-    if(D.kind !== 'ap' && D.kind !== 'anp') return null;
     if(!MAS){ MAS = {}; var q = PROG.q; for(var k in q){ var r = q[k]; if(!r || !r.t || !(r.n > 0 || r.seen)) continue; var a = MAS[r.t] || (MAS[r.t] = { w: 0, s: 0, n: 0, lo: Infinity, hi: 0 }), w = r.d >= 3 ? 1.2 : r.d <= 1 ? 0.8 : 1; a.w += w; a.s += w * (r.right ? 1 : 0); a.n++; if(r.seen){ a.lo = Math.min(a.lo, r.seen); a.hi = Math.max(a.hi, r.seen); } } }
-    var x = MAS[id]; if(!x || x.n < 3) return null;
+    var x = merged(MAS, id, function(a, b){ return { w: a.w + b.w, s: a.s + b.s, n: a.n + b.n, lo: Math.min(a.lo, b.lo), hi: Math.max(a.hi, b.hi) }; }); if(!x || x.n < 3) return null;
     var m = (x.s / x.w) * (0.6 + 0.4 * Math.min(1, x.n / 6));
     if(x.hi - x.lo < 20 * 36e5) m = Math.min(m, 0.9);
     return Math.round(100 * m);
   }
-  function asked(id){ var n = 0, q = PROG.q || {}; for(var k in q) if(q[k] && q[k].t === id) n++; return n; }
+  function asked(id){ var n = 0, q = PROG.q || {}, ks = keysOf(id); for(var k in q) if(q[k] && ks.indexOf(q[k].t) > -1) n++; return n; }
+  /* Every course keeps a score per path topic (owner 2026-12-13): AP® and A&P in their progress, NREMT and Org Chem
+     in <course>_pq_v1 { qid: { t, right, seen, d, n } }, written as each question is answered. NREMT questions carry a
+     question topic, not a chapter, so a chapter's score is its question topics' (NR_TOPIC). */
+  function keysOf(id){ if(D.kind !== 'nremt') return [id]; var t = BY[id]; return t ? NR_TOPIC[+t.n] || [] : []; }
+  function merged(M, id, add){ var out = null; keysOf(id).forEach(function(k){ if(M[k]) out = out ? add(out, M[k]) : M[k]; }); return out; }
   function tier(m){ return m >= 80 ? ['#2E8B57', 'Strong'] : m >= 55 ? ['#D99A0B', 'Okay'] : ['#D9534F', 'Needs work']; }
   function isF(id){ return !!(S.done[id] || S.covered[id] || courseDone(id)); }
   function hasPass(){ try{ return !!(window.LevlPremium && window.LevlPremium.has(KEY)); }catch(e){ return false; } }
@@ -204,20 +207,17 @@
   }
   function nowStop(){ var st = stops(); for(var i = 0; i < st.length; i++) if(st[i].state === 'now') return st[i]; return null; }
   /* A stop that runs itself (owner 2026-12-12, assets/path-run.js): its exact questions, no setup, exit and resume. */
-  function runUrl(s, tids, n, kind){ return abs(D.practice) + '?go=1&ps=' + encodeURIComponent(s.id) + '&topics=' + tids.map(encodeURIComponent).join(',') + '&n=' + n + '&kind=' + kind + '&pt=' + encodeURIComponent(stopTitle(s)); }
+  function runUrl(s, tids, n, kind){ return abs(D.practice) + '?go=1&ps=' + encodeURIComponent(s.id) + '&topics=' + qTopics(tids).map(encodeURIComponent).join(',') + '&n=' + n + '&kind=' + kind + '&pt=' + encodeURIComponent(stopTitle(s)); }
   /* "Improve it" starts the 8 questions straight away, like a path stop (owner 2026-12-13); ps=imp:<topic> tells
      assets/path-run.js it is extra practice, not a stop to tick off. NREMT and Org Chem open their own Practice. */
-  function improveUrl(t){ return D.practice && (D.kind === 'ap' || D.kind === 'anp') ? abs(D.practice) + '?go=1&ps=' + encodeURIComponent('imp:' + t.id) + '&topics=' + encodeURIComponent(t.id) + '&n=8&kind=practice&pt=' + encodeURIComponent('Improve: ' + tName(t)) : lite() ? liteUrl({ id: 'imp:' + t.id, title: 'Improve: ' + tName(t) }, [t.id], 8, 'practice') : practiceUrl(t); }
-  /* NREMT and Org Chem stops run themselves too (owner 2026-12-13): their Practice starts at once with ps= and the
-     path bar (assets/path-run.js, lite mode: it counts answers, the engine picks the questions). NREMT questions are
-     tagged by topic area, not chapter, so a chapter practises its area (NR_AREA; chapters 5 to 8 and mixed reviews
-     take the exam mix). */
-  var NR_AREA = { 1: 'EMS Operations', 2: 'EMS Operations', 3: 'EMS Operations', 4: 'EMS Operations', 9: 'Airway & Respiratory', 10: 'Airway & Respiratory', 11: 'Assessment', 12: 'Assessment', 13: 'Assessment', 14: 'Assessment', 15: 'Assessment', 16: 'Assessment', 17: 'EMS Operations', 18: 'Cardiac & Medical', 19: 'Airway & Respiratory', 20: 'Cardiac & Medical', 21: 'Cardiac & Medical', 22: 'Cardiac & Medical', 23: 'Cardiac & Medical', 24: 'Cardiac & Medical', 25: 'Cardiac & Medical', 26: 'Cardiac & Medical', 27: 'Cardiac & Medical', 28: 'Cardiac & Medical', 29: 'Trauma', 30: 'Trauma', 31: 'Trauma', 32: 'Trauma', 33: 'Trauma', 34: 'Trauma', 35: 'Cardiac & Medical', 36: 'OB/Peds & Special Populations', 37: 'OB/Peds & Special Populations', 38: 'EMS Operations', 39: 'EMS Operations', 40: 'EMS Operations' };
-  function liteUrl(s, tids, n, kind){
-    var t = BY[tids[0]], q = '&ps=' + encodeURIComponent(s.id) + '&kind=' + kind + '&pt=' + encodeURIComponent(stopTitle(s));
-    if(D.kind === 'nremt'){ var a = t && NR_AREA[+t.n]; return abs(D.practice) + '?go=1' + (a && kind !== 'review' ? '&area=' + encodeURIComponent('system:' + a) : '') + '&n=' + n + q; }
-    return abs(D.practice) + '?go=1' + (kind === 'review' ? '&from=studied' : '') + '&topics=' + tids.map(encodeURIComponent).join(',') + '&n=' + n + q;
-  }
+  function improveUrl(t){ return D.practice ? runUrl({ id: 'imp:' + t.id, title: 'Improve: ' + tName(t) }, [t.id], 8, 'practice') : ''; }
+  /* NREMT path chapters to the question topics their practice draws from (owner 2026-12-13). Chapters 1 and 5 to 7
+     have none of their own and take the exam mix. */
+  var NR_TOPIC = (function(){
+    var T2 = { 2: 'scene-safety-operations', 3: 'scene-safety-operations', 4: 'legal-ethical-issues', 8: 'geriatrics-special-populations pediatrics', 9: 'airway-management', 10: 'oxygenation-ventilation', 11: 'scene-size-up-safety', 12: 'primary-assessment', 13: 'secondary-assessment-history', 14: 'secondary-assessment-history', 15: 'secondary-assessment-history', 16: 'secondary-assessment-history', 17: 'documentation-handoff incident-management-communication', 18: 'pharmacology', 19: 'respiratory-emergencies', 20: 'cardiac', 21: 'cardiac', 22: 'medical', 23: 'medical', 24: 'medical', 25: 'toxicology', 26: 'medical', 27: 'medical', 28: 'medical', 29: 'bleeding-shock', 30: 'musculoskeletal-burns', 31: 'head-chest-abdominal-trauma', 32: 'musculoskeletal-burns', 33: 'head-chest-abdominal-trauma', 34: 'trauma-systems-special-situations', 35: 'medical', 36: 'obstetrics', 37: 'geriatrics-special-populations', 38: 'scene-safety-operations', 39: 'incident-management-communication', 40: 'scene-safety-operations' }, o = {};
+    for(var k in T2) o[k] = T2[k].split(' ');
+    return o;
+  })();
   /* Unit tests and exams are the Exams tab's own exams, started with the settings that fit (owner 2026-12-13: no
      premade tests; the path opens what Practice already offers). NREMT's Exams tab has only the full exam, so its
      path has no unit tests. */
@@ -237,14 +237,14 @@
     if(D.kind === 'anp') return e + '?go=1&mode=custom&chapters=' + U.map(function(x){ return encodeURIComponent(x.id); }).join(',') + '&len=50&timing=std';
     return e;
   }
-  function lite(){ return D.practice && (D.kind === 'nremt' || D.kind === 'ochem'); }
+  function qTopics(tids){ if(D.kind !== 'nremt') return tids; var o = []; tids.forEach(function(id){ keysOf(id).forEach(function(k){ if(o.indexOf(k) < 0) o.push(k); }); }); return o; }
   function prog(s){ var r = s && s.id ? (parse('levlprep_pathrun_v1') || {})[KEY + '|' + s.id] : null; if(!r || !r.ids || r.end) return null; var a = r.ids.filter(function(q){ return r.ans && r.ans[q]; }).length; return a ? { a: a, t: r.ids.length } : null; }
   function stopUrl(s){
     if(!s) return '';
     if(s.kind === 'topic') return startUrl(BY[s.id]);
-    if(s.kind === 'review') return s.tids && s.tids.length && D.practice && (D.kind === 'ap' || D.kind === 'anp') ? runUrl(s, s.tids, 12, 'review') : s.tids && s.tids.length && lite() ? liteUrl(s, s.tids, 12, 'review') : abs(D.review);
+    if(s.kind === 'review') return s.tids && s.tids.length && D.practice ? runUrl(s, s.tids, 12, 'review') : abs(D.review);
     if(s.kind === 'test') return s.url;
-    if(s.kind === 'mix') return s.timed ? (abs(D.exams) || abs(D.practice)) : s.tid && BY[s.tid] ? ((D.kind === 'ap' || D.kind === 'anp') && s.id ? runUrl(s, [s.tid], 8, 'practice') : lite() && s.id ? liteUrl(s, [s.tid], 8, 'practice') : practiceUrl(BY[s.tid])) : abs(D.practice);
+    if(s.kind === 'mix') return s.timed ? (abs(D.exams) || abs(D.practice)) : s.tid && BY[s.tid] ? (s.id ? runUrl(s, [s.tid], 8, 'practice') : practiceUrl(BY[s.tid])) : abs(D.practice);
     if(s.kind === 'frq') return s.url;
     if(s.kind === 'unit'){ var cs = courseUnits().filter(function(c){ return c.u === s.u; })[0], t = T.filter(function(x){ return (cs ? x.i >= cs.from && x.i <= cs.to : x.u === s.u) && !isF(x.id); })[0]; return t ? startUrl(t) : ''; }
     if(s.kind === 'finish' || s.kind === 'exam') return D.exams ? examUrl() : abs(D.review);
@@ -382,7 +382,7 @@
   var SEL = null, GS = [], NOWG = -1, PICKED = false, CDUE = {};
   function avgBefore(g, i){ var t = 0, n = 0; for(var j = 0; j < i; j++){ var x = g.stops[j]; if(x.kind !== 'topic') continue; var m = mastery(x.id); if(m != null){ t += m; n++; } } return n ? Math.round(t / n) : null; }
   /* shapes as well as colours (docs/design-pass-2026-12.md) */
-  function legendHTML(){ if(D.kind !== 'ap' && D.kind !== 'anp') return ''; var ck = sm(ICON.check, 11), up = sm(ICON.up, 11); return '<p class="lp-key"><span><i style="background:#2E8B57">' + ck + '</i>Strong 80%+</span><span><i style="background:#D99A0B">' + ck + '</i>Okay</span><span><i style="background:#D9534F">' + up + '</i>Needs work</span><span><i style="background:#7C8796"></i>No questions yet</span></p>'; }
+  function legendHTML(){ var ck = sm(ICON.check, 11), up = sm(ICON.up, 11); return '<p class="lp-key"><span><i style="background:#2E8B57">' + ck + '</i>Strong 80%+</span><span><i style="background:#D99A0B">' + ck + '</i>Okay</span><span><i style="background:#D9534F">' + up + '</i>Needs work</span><span><i style="background:#7C8796"></i>No questions yet</span></p>'; }
   function anyScore(){ return GS.some(function(g){ return g.stops.some(function(s){ var t = s.kind === 'topic' ? s.id : s.tid; return t && mastery(t) != null; }); }); }
   function trackHTML(g, k, W){
     var wide = W >= 560, gap = wide ? 104 : 96, top = 64, n = g.stops.length, H = top + (n - 1) * gap + 70, amp = Math.min(170, W * 0.26);

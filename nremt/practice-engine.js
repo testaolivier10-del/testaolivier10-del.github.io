@@ -1806,12 +1806,24 @@ function updateAdaptiveDifficulty(q, correct){
   adaptiveState.targetDifficulty = Math.max(0, Math.min(3, adaptiveState.targetDifficulty + delta));
 }
 
+/* A score per question topic for the course path (owner 2026-12-13; assets/course/path.js reads nremt_pq_v1, the
+   same shape as the AP® courses' progress: { qid: { t, right, seen, d, n } }). */
+function slugTopic(t){ return String(t || '').toLowerCase().replace(/&/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+function notePathScore(q, right){
+  try{
+    const k = 'nremt_pq_v1', all = JSON.parse(localStorage.getItem(k) || '{}') || {}, r = all[q.id] || { n: 0 };
+    r.t = slugTopic(q.topic); r.d = ({ easy: 1, medium: 2, hard: 3 })[q.diff] || 2; r.right = right ? 1 : 0; r.n = (r.n || 0) + 1; r.seen = Date.now();
+    all[q.id] = r; localStorage.setItem(k, JSON.stringify(all));
+  }catch(e){}
+}
+
 function recordAdaptiveAnswer(qIdx, correct, live){
   const q = QUESTIONS[qIdx];
   // Today's score (the daily-limit card), mastery and the day's count; already done by recordLive when the
   // answer was checked (live), so only once.
   if(!live){
     if(window.LevlPremium && window.LevlPremium.noteAnswer) window.LevlPremium.noteAnswer('nremt', correct, q.id, q.system);
+    notePathScore(q, correct);
     updateMastery(qIdx, correct, answers[current]);
   }
   if(!adaptiveState.sessionDomainStats[q.system]) adaptiveState.sessionDomainStats[q.system] = {correct:0, total:0};
@@ -2399,6 +2411,7 @@ let lastSessionMisses = [];
 function recordLive(i, q, right){
   if(recorded[i]) return;
   recorded[i] = true;
+  notePathScore(q, right);
   // noteAnswer also sends the per-question tally (assets/analytics.js answer()).
   if(window.LevlPremium && window.LevlPremium.noteAnswer) window.LevlPremium.noteAnswer('nremt', right, q.id, q.system);
   else if(window.LevlAnalytics && window.LevlAnalytics.answer) window.LevlAnalytics.answer('nremt', q.id, right, q.system);
@@ -2939,6 +2952,7 @@ function retryMisses(){
     const b = document.getElementById('startBtn');
     if(b && !b.disabled && !b.hidden) b.click();
   } else if(RUNNER_PAGE === 'practice'){
+    if(p.get('ps')) return; // a path stop: assets/path-run.js starts its exact questions through NremtPathHook
     // Practice v2: from=new (area= an exam domain or system:<topic area>, empty for the exam mix; diff=), weak, missed; n=.
     const n = parseInt(p.get('n'), 10) > 0 ? parseInt(p.get('n'), 10) : 20, from = p.get('from');
     if(from === 'missed'){ const b = $id('reviewBtn'); if(loadMissed().length) b.click(); return; }
@@ -2967,6 +2981,19 @@ function retryMisses(){
 })();
 // The Practice panel's clock (assets/course/practice-panel.js) ends a timed practice set here when time is up.
 window.NremtPanel = { submit(){ if(quizScreen.style.display !== 'none') showResults(); } };
+/* Path stops (owner 2026-12-13, docs/path-run.md): assets/path-run.js lists the questions with their topics and
+   runs the exact ones a stop drew, so leaving and coming back resumes the same questions. */
+window.NremtPathHook = {
+  list(){ return QUESTIONS.map(q => ({ id: q.id, topic: slugTopic(q.topic) })); },
+  run(ids, label){
+    const at = {}; QUESTIONS.forEach((q, i) => { at[q.id] = i; });
+    const idx = ids.map(id => at[id]).filter(i => i != null);
+    if(!idx.length) return false;
+    mode = 'domain'; selectedDomain = null; activeIndices = idx; markSeen(idx); beginQuiz(false);
+    const b = $id('practiceBanner'); if(b) b.textContent = (label || 'Your path') + ', untimed. Each answer is checked as you go.';
+    return true;
+  }
+};
 
 })();
 });

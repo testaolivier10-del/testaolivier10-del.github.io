@@ -601,6 +601,9 @@
       if(d.correct) S.correct++;
       // Today's score, which the daily-limit card shows (assets/premium.js).
       if(window.LevlPremium && window.LevlPremium.noteAnswer) window.LevlPremium.noteAnswer('ochem', d.correct, q.id, q.topic);
+      // A score per topic for the course path (owner 2026-12-13; assets/course/path.js reads ochem_pq_v1).
+      try{ var pk = 'ochem_pq_v1', pa = JSON.parse(localStorage.getItem(pk) || '{}') || {}, pr = pa[q.id] || { n: 0 };
+        if(q.topic){ pr.t = q.topic; pr.d = q.tier || 2; pr.right = d.correct ? 1 : 0; pr.n = (pr.n || 0) + 1; pr.seen = Date.now(); pa[q.id] = pr; localStorage.setItem(pk, JSON.stringify(pa)); } }catch(e){}
       var cid = E.primaryConcept(q);
       S.conceptsTouched[cid] = true;
       if(d.conceptId) S.conceptsTouched[d.conceptId] = true;

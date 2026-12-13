@@ -366,6 +366,16 @@
     });
   }
 
+  /* Path stops (owner 2026-12-13, docs/path-run.md): assets/path-run.js lists the questions with their topics and
+     runs the exact ones a stop drew, so leaving and coming back resumes the same questions. */
+  window.OchemPracticeHook = {
+    list: function(){ return E.all().map(function(q){ return { id: q.id, topic: q.topic }; }); },
+    run: function(ids, label){
+      if(!ids.length) return false;
+      var plan = E.makePlan('flagged', { qids: ids, count: ids.length }); plan.label = label || 'Your path';
+      startSession(plan); return true;
+    }
+  };
   quitBtn.addEventListener('click', function(){
     var S = runner.state();
     if(!S || S.asked === 0){ renderHome(); return; }
@@ -488,6 +498,7 @@
     /* ?go=1 from the Practice panel (docs/course-redesign-r4.md decision 5, Practice v2): from=new|weak|missed|studied,
        chapters= (comma list), topic=, tier=1-4, type=interactive, n= (0 = every question that matches). Chapters the
        student picked are served even past the frontier, as a topic is. */
+    if(params.go === '1' && params.ps) return null; // a path stop: assets/path-run.js runs it through OchemPracticeHook
     if(params.go === '1'){
       var mods = C.MODULES || [], chosen = (params.chapters || '').split(',').filter(Boolean), tops = [];
       mods.forEach(function(m){ if(chosen.indexOf(m.id) !== -1) m.topics.forEach(function(t){ tops.push(t.id); }); });
