@@ -207,6 +207,7 @@
 .lvt-prev .card{background:var(--white);color:var(--ink);border-radius:16px;padding:16px;margin-top:10px;}
 .lvt-prev .card b{display:block;font:900 18px var(--display);letter-spacing:-.02em;margin:8px 0 2px;}
 .lvt-order{display:flex;flex-direction:column;gap:8px;}
+.lvt-order[data-reorder] > .lvt-ou{cursor:grab;user-select:none;-webkit-user-select:none;}
 .lvt-ou{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--white);}
 .lvt-ou.is-now{border-color:var(--accent);background:var(--ctint);}
 .lvt-ou .mv{display:flex;flex-direction:column;}

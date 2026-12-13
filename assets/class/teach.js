@@ -1037,6 +1037,11 @@
 
   /* ------------------------------------------------------------- settings */
   var ORDER_DRAFT = null;
+  /* Drag a unit to reorder it (owner 2026-12-12; assets/drag-order.js sends levl:reorder); the arrows stay for the keyboard. */
+  document.addEventListener('levl:reorder', function(e){
+    if(!ORDER_DRAFT || !e.target.classList || !e.target.classList.contains('lvt-order')) return;
+    var o = ORDER_DRAFT.order, d = e.detail, x = o.splice(d.from, 1)[0]; o.splice(d.to, 0, x); viewSettings('order');
+  });
   /* Settings: a side menu, one section at a time (owner 2026-11-08). Family reports live on each student's page. */
   function viewSettings(sec){
     var c = S.rep.class;
@@ -1051,7 +1056,7 @@
       .concat(isOwner() ? [['connect', 'Google Classroom and LMS']] : []).concat([['school', 'Class Premium and paperwork']]);
     if(!S6.some(function(x){ return x[0] === sec; })) sec = 'order';
     var pane = '';
-    if(sec === 'order') pane = '<section class="d5-card"><p class="d5-mut" style="margin:0 0 14px">Put the units in the order you teach them and mark the one you’re on. Students can still study ahead on their own.</p><div class="lvt-order">' + rows + '</div>' +
+    if(sec === 'order') pane = '<section class="d5-card"><p class="d5-mut" style="margin:0 0 14px">Put the units in the order you teach them and mark the one you’re on. Students can still study ahead on their own.</p><div class="lvt-order" data-reorder>' + rows + '</div>' +
       '<p class="lv-btns" style="margin-top:14px"><button class="lp-btn gold sm" type="button" data-saveorder="1">Save order</button><span class="lv-msg" id="lvtOMsg" role="status" style="margin:0"></span></p></section>';
     else if(sec === 'join') pane = '<section class="d5-card"><p class="d5-lead">Get students in</p><div class="d5-now" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 24px;margin-top:12px"><span class="lv-code" style="flex:1;color:#fff">' + esc(c.code) + '</span><button class="lp-btn gold sm" data-copy="link" type="button">Copy join link</button><button class="lp-btn sm tm-line" data-show="code" type="button">Show on screen</button></div>' +
       '<p class="lv-btns" style="margin-top:12px"><button class="lp-btn sm ghost" type="button" data-newcode="1">Make a new code</button><span class="d5-mut">The old code stops working; students already in stay.</span></p><p class="d5-mut" style="margin-top:10px">Ask students to pick <b>Continue with Google</b> and their school account when they join. It is one tap, and it is how Google Classroom recognizes them.</p><p class="lv-msg" id="lvtCMsg" role="status"></p></section>';

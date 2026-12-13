@@ -2,10 +2,11 @@
    a list whose items carry "Move up" / "Move down" buttons; this lets the student drag an item instead, and then
    presses those same buttons for them, so each engine's own order, grading and focus stay exactly as they are. The
    buttons stay for the keyboard. A mouse drags at once; a finger holds for a moment first, so a swipe still scrolls.
+   A list marked data-reorder (the teacher's unit order) gets a levl:reorder event { from, to } instead.
    Loaded by assets/site-chrome.js on the first press on such an item. */
 (function(){
   var doc = document, W = window, UP = 'button[aria-label^="Move up"]', DN = 'button[aria-label^="Move down"]';
-  function rows(list){ return [].filter.call(list.children, function(li){ return li.querySelector(UP + ',' + DN); }); }
+  function rows(list){ return list.hasAttribute('data-reorder') ? [].slice.call(list.children) : [].filter.call(list.children, function(li){ return li.querySelector(UP + ',' + DN); }); }
   function label(li){ var c = li.cloneNode(true); [].forEach.call(c.querySelectorAll('button'), function(b){ b.remove(); }); return c.textContent.replace(/\s+/g, ' ').trim(); }
   function start(e, li){
     var list = li.parentNode, items = rows(list), from = items.indexOf(li);
@@ -36,6 +37,8 @@
       doc.removeEventListener('pointermove', move); doc.removeEventListener('pointerup', end); doc.removeEventListener('pointercancel', end); doc.removeEventListener('touchmove', tm);
       items.forEach(function(x){ x.style.transform = ''; x.style.transition = ''; x.style.position = ''; x.style.zIndex = ''; x.style.boxShadow = ''; x.style.cursor = ''; });
       if(!on || !ev || ev.type !== 'pointerup' || to === from) return;
+      // A list that owns its order ([data-reorder], e.g. a teacher's unit order) is told the move and redraws itself.
+      if(list.hasAttribute('data-reorder')){ list.dispatchEvent(new CustomEvent('levl:reorder', { bubbles: true, detail: { from: from, to: to } })); return; }
       // Press the engine's own buttons, one step at a time, finding the item again after each redraw.
       var text = label(li), box = list.parentNode, dir = to > from ? DN : UP;
       for(var n = Math.abs(to - from); n > 0; n--){

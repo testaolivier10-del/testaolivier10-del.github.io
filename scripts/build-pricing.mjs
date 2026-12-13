@@ -593,7 +593,7 @@ function hubStatCard() {
     line: published(STAT_ALL, N.apstatTopics, 'with conclusions checked in context') });
 }
 function hubEnvCard() {
-  return apCard({ href: 'environmental-science/', tint: 'apenv', cover: 'apenv', t1: 'AP® Environmental', t2: 'Science', hand: 'every calculation, with units', name: 'AP® Environmental Science',
+  return apCard({ href: 'environmental-science/', tint: 'apenv', cover: 'apenv', t1: 'AP®', t2: 'Environ&shy;mental Science', hand: 'every calculation, with units', name: 'AP® Environmental Science',
     line: published(ENV_ALL, N.apenvTopics, 'with every calculation drilled with units') });
 }
 function hubCbcCard() {
@@ -605,11 +605,11 @@ function hubPsyCard() {
     line: published(PSY_ALL, N.appsychTopics, 'with every concept applied to a situation') });
 }
 function hubMacCard() {
-  return apCard({ href: 'macroeconomics/', tint: 'apmacro', cover: 'apmacro', t2: 'Macroeconomics', hand: 'every graph, every shift', name: 'AP® Macroeconomics',
+  return apCard({ href: 'macroeconomics/', tint: 'apmacro', cover: 'apmacro', t2: 'Macro&shy;economics', hand: 'every graph, every shift', name: 'AP® Macroeconomics',
     line: published(MAC_ALL, N.apmacroTopics, 'with every graph you shift and label by hand') });
 }
 function hubMicCard() {
-  return apCard({ href: 'microeconomics/', tint: 'apmicro', cover: 'apmicro', t2: 'Microeconomics', hand: 'every curve, every area', name: 'AP® Microeconomics',
+  return apCard({ href: 'microeconomics/', tint: 'apmicro', cover: 'apmicro', t2: 'Micro&shy;economics', hand: 'every curve, every area', name: 'AP® Microeconomics',
     line: published(MIC_ALL, N.apmicroTopics, 'with every graph you draw, shift and shade by hand') });
 }
 function hubHugCard() {

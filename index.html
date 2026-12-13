@@ -112,8 +112,7 @@
   .cv-t{position:absolute;left:6%;top:50%;transform:translateY(-50%);max-width:48%;color:#fff;}
   .cv-t b{display:block;font-weight:900;font-size:clamp(17px,1.9vw,24px);line-height:.98;letter-spacing:-.03em;}
   .cv-t b span{display:block;}
-  /* One long word (Macroeconomics, Environmental) must fit the 48% the title gets on its cover. */
-  @supports (font-size:1cqw){.cover{container-type:inline-size}[data-cover="apmacro"] .cv-t b,[data-cover="apmicro"] .cv-t b,[data-cover="apenv"] .cv-t b{font-size:min(clamp(17px,1.9vw,24px),5.7cqw)}}
+  /* Long words (Macroeconomics, Environmental) break at a soft hyphen in build-pricing.mjs, so every cover title is one size. */
   .cv-t em{display:block;margin-top:6px;font:700 14px/1.15 'Kalam','Nunito',cursive;color:#FFD23F;}
   [data-cover="nremt"] .cv-t span{color:#2EE6D6;}[data-cover="ochem"] .cv-t span{color:#A18FFF;}[data-cover="anp"] .cv-t span{color:#FF8A6B;}
   [data-cover="apbio"] .cv-t span{color:#7CCB6B;}[data-cover="apchem"] .cv-t span{color:#8FAEFF;}[data-cover="apphys"] .cv-t span{color:#FFB21E;}
@@ -299,7 +298,7 @@
 <!-- hub-stat:end -->
 <!-- hub-env:start -->
         <a class="ccard" href="environmental-science/" data-tint="apenv">
-          <span class="cover" data-cover="apenv"><img src="assets/covers/apenv.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><span class="cv-t"><b>AP® Environmental<span>Science</span></b><em>every calculation, with units</em></span></span>
+          <span class="cover" data-cover="apenv"><img src="assets/covers/apenv.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><span class="cv-t"><b>AP®<span>Environ&shy;mental Science</span></b><em>every calculation, with units</em></span></span>
           <span class="cmeta"><span class="cname">AP® Environmental Science</span><span class="tag">Free to start</span></span>
         </a>
 <!-- hub-env:end -->
@@ -323,13 +322,13 @@
 <!-- hub-cbc:end -->
 <!-- hub-mac:start -->
         <a class="ccard" href="macroeconomics/" data-tint="apmacro">
-          <span class="cover" data-cover="apmacro"><img src="assets/covers/apmacro.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><span class="cv-t"><b>AP®<span>Macroeconomics</span></b><em>every graph, every shift</em></span></span>
+          <span class="cover" data-cover="apmacro"><img src="assets/covers/apmacro.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><span class="cv-t"><b>AP®<span>Macro&shy;economics</span></b><em>every graph, every shift</em></span></span>
           <span class="cmeta"><span class="cname">AP® Macroeconomics</span><span class="tag">Free to start</span></span>
         </a>
 <!-- hub-mac:end -->
 <!-- hub-mic:start -->
         <a class="ccard" href="microeconomics/" data-tint="apmicro">
-          <span class="cover" data-cover="apmicro"><img src="assets/covers/apmicro.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><span class="cv-t"><b>AP®<span>Microeconomics</span></b><em>every curve, every area</em></span></span>
+          <span class="cover" data-cover="apmicro"><img src="assets/covers/apmicro.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><span class="cv-t"><b>AP®<span>Micro&shy;economics</span></b><em>every curve, every area</em></span></span>
           <span class="cmeta"><span class="cname">AP® Microeconomics</span><span class="tag">Free to start</span></span>
         </a>
 <!-- hub-mic:end -->
