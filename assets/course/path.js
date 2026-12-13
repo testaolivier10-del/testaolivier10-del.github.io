@@ -149,19 +149,19 @@
       // The plan (owner 2026-12-08, docs/guided-path.md "Course home round 4"): each lesson, then its practice (AP and
       // A&P, which keep answers per topic); a mixed review after each week's worth of topics and at every unit end; the
       // unit test, free response (AP), practice exams at the halfway point and at the end.
-      var cus = courseUnits(), perT = D.kind === 'ap' || D.kind === 'anp', wg = Math.max(2, Math.min(8, (S.wk && S.wk.g) || 4));
+      var cus = courseUnits(), perT = !!D.practice, wg = Math.max(2, Math.min(8, (S.wk && S.wk.g) || 4));
       var nT = T.filter(function(t){ return !isSkill(t); }).length, seenT = 0, half = false;
       cus.forEach(function(c, k){
         var ts = stretchTopics(c), cnt = 0, L = U[c.u].label;
         ts.forEach(function(t, j){
           st.push(topicStop(t, { cu: k, min: isSkill(t) ? 12 : D.kind === 'nremt' ? 30 : 15 }));
-          if(perT && D.practice && !isSkill(t)) st.push({ kind: 'mix', id: 'x:q' + t.id, tid: t.id, title: 'Practice: ' + (t.n || t.t), sub: '8 questions', state: S.done['x:q' + t.id] || asked(t.id) >= 8 ? 'done' : 'todo', cu: k, min: 10 });
+          if(perT && D.practice && !isSkill(t)) st.push({ kind: 'mix', id: 'x:q' + t.id, tid: t.id, title: 'Practice: ' + (t.n && t.n.indexOf('.') > -1 ? t.n : t.t), sub: '8 questions', state: S.done['x:q' + t.id] || asked(t.id) >= 8 ? 'done' : 'todo', cu: k, min: 10 });
           cnt++; if(!isSkill(t)) seenT++;
           if(cnt % wg === 0 && j < ts.length - 1) st.push({ kind: 'review', id: 'x:p' + c.u + '-' + cnt, tids: ts.slice(0, j + 1).filter(function(x){ return !isSkill(x); }).map(function(x){ return x.id; }), title: 'Mixed review', sub: '12 questions', state: 'todo', cu: k, min: 15 });
         });
         if(D.review) st.push({ kind: 'review', id: 'x:r' + c.u, tids: ts.filter(function(x){ return !isSkill(x); }).map(function(x){ return x.id; }), title: 'Mixed review: ' + L, sub: '12 questions', state: 'todo', cu: k, min: 15 });
-        var test = D.tests[U[c.u].id];
-        if(test) st.push({ kind: 'test', id: 'x:t' + c.u, title: L + ' test', sub: 'about 20 questions', state: 'todo', url: abs(test), cu: k, min: 25 });
+        var test = unitTestUrl(U[c.u].id);
+        if(test) st.push({ kind: 'test', id: 'x:t' + c.u, title: (D.kind === 'ochem' ? 'Chapter test: ' : '') + L + (D.kind === 'ochem' ? '' : ' test'), sub: D.kind === 'anp' ? 'about 15 questions' : '20 questions', state: 'todo', url: test, cu: k, min: 25 });
         if(D.kind === 'ap') st.push({ kind: 'frq', id: 'x:f' + c.u, title: 'Free response: ' + L, sub: '1 question', state: 'todo', url: abs('frq.html') + '?go=1&unit=' + encodeURIComponent(U[c.u].id), cu: k, min: 20 });
         if(D.exams && D.kind === 'ap' && !half && seenT >= nT / 2 && k < cus.length - 1){ half = true; st.push({ kind: 'exam', id: 'x:exam-h', title: 'Practice exam', sub: 'the halfway check', state: 'todo', cu: k, min: 180 }); }
       });
@@ -218,6 +218,25 @@
     if(D.kind === 'nremt'){ var a = t && NR_AREA[+t.n]; return abs(D.practice) + '?go=1' + (a && kind !== 'review' ? '&area=' + encodeURIComponent('system:' + a) : '') + '&n=' + n + q; }
     return abs(D.practice) + '?go=1' + (kind === 'review' ? '&from=studied' : '') + '&topics=' + tids.map(encodeURIComponent).join(',') + '&n=' + n + q;
   }
+  /* Unit tests and exams are the Exams tab's own exams, started with the settings that fit (owner 2026-12-13: no
+     premade tests; the path opens what Practice already offers). NREMT's Exams tab has only the full exam, so its
+     path has no unit tests. */
+  function unitTestUrl(uid){
+    if(!D.exams) return '';
+    var e = abs(D.exams), u = encodeURIComponent(uid);
+    if(D.kind === 'ap') return e + '?go=1&mode=unit&unit=' + u + '&len=20&timing=std';
+    if(D.kind === 'anp') return e + '?go=1&mode=unit&chapter=' + u;
+    if(D.kind === 'ochem') return e + '?go=1&kind=chapter&chapter=' + u + '&len=20&timing=std';
+    return '';
+  }
+  function examUrl(){
+    var e = abs(D.exams);
+    if(D.kind === 'ap') return e + '?go=1&mode=full';
+    if(D.kind === 'nremt') return e + '?go=1&exam=full';
+    if(D.kind === 'ochem') return e + '?go=1&kind=final&timing=std';
+    if(D.kind === 'anp') return e + '?go=1&mode=custom&chapters=' + U.map(function(x){ return encodeURIComponent(x.id); }).join(',') + '&len=50&timing=std';
+    return e;
+  }
   function lite(){ return D.practice && (D.kind === 'nremt' || D.kind === 'ochem'); }
   function prog(s){ var r = s && s.id ? (parse('levlprep_pathrun_v1') || {})[KEY + '|' + s.id] : null; if(!r || !r.ids || r.end) return null; var a = r.ids.filter(function(q){ return r.ans && r.ans[q]; }).length; return a ? { a: a, t: r.ids.length } : null; }
   function stopUrl(s){
@@ -228,7 +247,7 @@
     if(s.kind === 'mix') return s.timed ? (abs(D.exams) || abs(D.practice)) : s.tid && BY[s.tid] ? ((D.kind === 'ap' || D.kind === 'anp') && s.id ? runUrl(s, [s.tid], 8, 'practice') : lite() && s.id ? liteUrl(s, [s.tid], 8, 'practice') : practiceUrl(BY[s.tid])) : abs(D.practice);
     if(s.kind === 'frq') return s.url;
     if(s.kind === 'unit'){ var cs = courseUnits().filter(function(c){ return c.u === s.u; })[0], t = T.filter(function(x){ return (cs ? x.i >= cs.from && x.i <= cs.to : x.u === s.u) && !isF(x.id); })[0]; return t ? startUrl(t) : ''; }
-    if(s.kind === 'finish' || s.kind === 'exam') return abs(D.exams) || abs(D.review);
+    if(s.kind === 'finish' || s.kind === 'exam') return D.exams ? examUrl() : abs(D.review);
     return '';
   }
 
@@ -352,7 +371,7 @@
     if(s.state === 'done') return ICON.check;
     if(s.state === 'now') return ICON.play;
     var k = stopKind(s);
-    if(k === 'topic'){ var t = BY[s.id]; return t.n ? '<span class="num">' + esc(t.n) + '</span>' : ICON.book; }
+    if(k === 'topic') return ICON.book; // one look in every course (owner 2026-12-13); the number is in the title
     if(k === 'skill') return '<span class="num">S</span>';
     return k === 'mix' ? ICON.bolt : k === 'review' ? ICON.review : k === 'test' ? ICON.flag : k === 'frq' ? ICON.pen : ICON.trophy;
   }

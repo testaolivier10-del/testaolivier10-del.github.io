@@ -187,3 +187,15 @@ no longer shows for students on their own (exam prep is part of the plan).
 
 Practice and mixed review stops open their exact questions with no setup, and keep your place: see `docs/path-run.md`.
 The colour key now sits inside the "Your path" header card, and the handwritten "jump anywhere" line was removed (owner).
+
+## One path for every course (owner 2026-12-13)
+
+Every course's path works the same, apart from what a course does not have (free response is AP® only).
+- A "Practice: <topic>" stop follows every lesson in every course (`perT = !!D.practice`). AP® and A&P run the
+  exact questions (path-run); NREMT and Org Chem run their own Practice from the address (path-run lite).
+- Every topic node shows the lesson icon; the number stays in the title.
+- Unit tests and exams are the Exams tab's own exams, started at once with the settings that fit; no premade tests
+  (`unitTestUrl`, `examUrl` in path.js): AP® `exams.html?go=1&mode=unit&unit=&len=20&timing=std`, A&P unit quiz
+  `mode=unit&chapter=`, Org Chem chapter test `kind=chapter&chapter=&len=20&timing=std`; finals AP® `mode=full`,
+  NREMT `exam=full`, Org Chem `kind=final`, A&P a 50-question custom exam over every chapter. NREMT's Exams tab has
+  only the full exam, so its path has no unit tests. The AP® `unit-tests/` pages are no longer on the path.
