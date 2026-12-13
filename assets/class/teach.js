@@ -238,8 +238,10 @@
         st[m.id] = M.status(Object.assign({}, a, { due_at: due, late_until: lu }), m.summary, now, cur);
       });
       var done = mine.filter(function(m){ return st[m.id].state === 'done'; });
-      var scores = done.map(function(m){ return st[m.id].score; }).filter(function(v){ return v != null; });
-      return Object.assign({}, a, { who: mine, st: st, open: Date.parse(a.opens_at) <= now,
+      // Grades after the assignment's rules (points, completion, late cut, missing as 0): M.grade.
+      var gr = {}; mine.forEach(function(m){ gr[m.id] = M.grade(a, st[m.id]); });
+      var scores = done.map(function(m){ return gr[m.id].f; }).filter(function(v){ return v != null; });
+      return Object.assign({}, a, { who: mine, st: st, gr: gr, open: Date.parse(a.opens_at) <= now,
         n: { done: done.length, prog: mine.filter(function(m){ return st[m.id].state === 'progress'; }).length,
              not: mine.filter(function(m){ return st[m.id].state === 'not'; }).length, missing: mine.filter(function(m){ return st[m.id].state === 'missing'; }).length,
              late: mine.filter(function(m){ return st[m.id].late; }).length, all: mine.length },
@@ -583,7 +585,7 @@
     var sc = function(v){ return v == null ? '' : '<b class="tw-sc ' + (v >= 0.8 ? 'g' : v >= 0.6 ? 'y' : 'r') + '">' + pct(v) + '</b>'; };
     var rows = not.concat(prog).concat(done).map(function(m){ var x = st[m.id];
       var pr = x.state === 'done' ? '<span class="tw-ok">Done' + (x.late ? ' (late)' : '') + '</span>' : x.state === 'progress' ? '<div class="lv-bar"><i class="p" style="width:' + Math.round(x.answered / (x.total || 1) * 100) + '%"></i></div><small>' + x.answered + ' of ' + x.total + ' answered</small>' : '<span class="tw-bad">' + (x.state === 'missing' ? 'Missing' : 'Not started') + '</span>';
-      return '<tr><td><a href="#s/' + m.id + '"><b>' + esc(m.name) + '</b></a></td><td data-l="Progress">' + pr + '</td><td data-l="Score">' + (x.state === 'done' || x.state === 'progress' ? sc(x.score != null ? x.score : null) : '') + '</td><td data-l="Finished">' + (x.doneAt ? day(x.doneAt) : '') + '</td></tr>'; }).join('');
+      return '<tr><td><a href="#s/' + m.id + '"><b>' + esc(m.name) + '</b></a></td><td data-l="Progress">' + pr + '</td><td data-l="Score">' + (a.gr[m.id] && a.gr[m.id].f != null ? '<b class="tw-sc ' + (a.gr[m.id].f >= 0.8 ? 'g' : a.gr[m.id].f >= 0.6 ? 'y' : 'r') + '"' + (a.gr[m.id].cut ? ' title="' + a.gr[m.id].cut + '% off for lateness"' : '') + '>' + M.gradeText(a, a.gr[m.id]) + '</b>' : x.state === 'progress' ? sc(x.score != null ? x.score : null) : '') + '</td><td data-l="Finished">' + (x.doneAt ? day(x.doneAt) : '') + '</td></tr>'; }).join('');
     var tabs = [['students', 'Students (' + ms.length + ')']].concat(drill ? [['questions', 'Questions' + (items.length ? ' (' + items.length + ')' : '')]] : []);
     if(view !== 'questions' || !drill) view = 'students';
     out += '<div class="d5-card tw-work"><div class="tw-tabs" role="tablist">' + tabs.map(function(t){ return '<a role="tab" class="tw-tab" href="#a/' + a.id + (t[0] === 'questions' ? '/questions' : '') + '" aria-selected="' + (t[0] === view) + '">' + t[1] + '</a>'; }).join('') + '</div>';
@@ -632,7 +634,11 @@
   function newDraft(arg){
     var now = new Date(), due = new Date(now.getTime() + 3 * DAY); due.setHours(23, 59, 0, 0);
     var d = { id: null, kind: 'practice', topics: [], count: 20, unit: '', frq: '', required: true, opens: '', due: local(due), late: 2, who: 'all', students: [], title: '', titleTouched: false,
-              target: 0.8, min: 10, timeLimit: 0, shuffle: false, release: 'now', questions: [], also: [], qmode: '', pick: [], tries: 1, score: 'best' };
+              target: 0.8, min: 10, timeLimit: 0, shuffle: false, release: 'now', questions: [], also: [], qmode: '', pick: [], tries: 1, score: 'best',
+              gBy: 'accuracy', pts: 0, gLate: 0, gFloor: 50, gMiss: 'zero' };
+    // A new assignment starts with the class's latest late and missing rules, so a teacher sets them once.
+    var last = (D.assign || []).filter(function(x){ return x.spec && x.spec.grading; }).sort(function(x, y){ return Date.parse(y.created_at || 0) - Date.parse(x.created_at || 0); })[0];
+    if(last){ var lg = M.grading(last); d.gLate = lg.late; d.gFloor = lg.floor; d.gMiss = lg.missing; }
     if(arg && arg.indexOf('edit/') === 0){
       var a = D.assign.filter(function(x){ return x.id === arg.slice(5); })[0];
       if(a){ var dueT = a.due_at ? Date.parse(a.due_at) : null;
@@ -642,7 +648,9 @@
               target: a.spec.target || 0.8, min: a.spec.min == null ? 10 : a.spec.min, timeLimit: ctl(a).timeLimit || 0, shuffle: !!ctl(a).shuffle,
               release: ctl(a).release || 'now', questions: (ctl(a).questions || []).slice(), also: [],
               qmode: (ctl(a).pick || []).length ? 'pick' : ctl(a).same ? 'same' : 'own', pick: (ctl(a).pick || []).slice(),
-              tries: M.tries(a.spec), score: a.spec.score === 'latest' ? 'latest' : 'best' }; }
+              tries: M.tries(a.spec), score: a.spec.score === 'latest' ? 'latest' : a.spec.score === 'avg' ? 'avg' : 'best' };
+        var eg = (a.spec && a.spec.grading) || {}, eg2 = M.grading(a);
+        d.gBy = eg.by === 'completion' ? 'completion' : 'accuracy'; d.pts = +eg.points || 0; d.gLate = eg2.late; d.gFloor = eg2.floor; d.gMiss = eg2.missing; }
     } else if(arg && arg.indexOf('student/') === 0){ d.who = 'some'; d.students = [arg.slice(8)]; }
     else if(arg && D.topics[arg]) d.topics = [arg];
     return d;
@@ -790,10 +798,7 @@
         else what += cellH(B.kind === 'practice' ? 'Questions' : 'Most questions to redo', '<input class="pp-sel tm-num" type="number" min="1" max="100" id="lvtCount" value="' + B.count + '">', haveNote);
       }
     } else if(B.kind === 'exam'){
-      what = cellH('Unit test or full exam', selH('lvtUnit', [['', 'Full practice exam']].concat((course().unitExams === false ? [] : D.order).map(function(u){ return [u, esc(unitName(u) + ' test: ' + unitTitle(u))]; })), B.unit), 'Students take it on the course’s Exams page, timed as usual.') +
-        cellH('Tries', selH('lvtTries', [[1, '1 try'], [2, '2 tries'], [3, '3 tries'], [5, '5 tries'], [0, 'As many as they like']], B.tries),
-          B.tries === 1 ? 'One try, like a real test.' : B.tries ? 'They can take it again after handing it in, up to ' + B.tries + ' times.' : 'They can take it again as many times as they like.') +
-        (B.tries === 1 ? '' : cellH('Score that counts', chipsH('score', [['best', 'Best score', B.score !== 'latest'], ['latest', 'Latest score', B.score === 'latest']]), B.score === 'latest' ? 'Their most recent try is the grade.' : 'Their highest try is the grade.'));
+      what = cellH('Unit test or full exam', selH('lvtUnit', [['', 'Full practice exam']].concat((course().unitExams === false ? [] : D.order).map(function(u){ return [u, esc(unitName(u) + ' test: ' + unitTitle(u))]; })), B.unit), 'Students take it on the course’s Exams page, timed as usual.');
     } else {
       var fs = (S.frqs || []).slice().sort(function(a, b){ return String(a.title).localeCompare(b.title); });
       what = cellH('Free response', selH('lvtFrq', [['', 'Pick one']].concat(fs.map(function(f){ return [f.id, esc(f.title) + (f.points ? ' (' + f.points + ' points)' : '')]; })), B.frq), 'Students score it against the rubric; Premium students can use the AI grader.');
@@ -809,19 +814,21 @@
       cellH('Students', chipsH('who', [['all', 'Whole class (' + D.members.length + ')', B.who === 'all'], ['some', 'Choose students', B.who === 'some']]) +
         (B.who === 'some' ? '<div class="tm-picks">' + D.members.map(function(m){ return '<label class="pp-ms-o tm-plain"><input type="checkbox" data-student="' + m.id + '"' + (B.students.indexOf(m.id) !== -1 ? ' checked' : '') + '> ' + esc(m.name) + '</label>'; }).join('') + '</div>' : '')) +
       alsoHtml() + '</div>';
+    var grading = gradingHtml();
     // The summary, as students will see it.
     var subj = drillKind(B.kind) ? (B.topics.length ? B.topics.map(function(x){ var tt = D.topics[x]; return tt && tt.ced ? tt.ced : tt ? tt.title : x; }).slice(0, 4).join(', ') + (B.topics.length > 4 ? ' and more' : '') : B.kind === 'review' ? 'every miss' : 'no topics yet') : B.kind === 'exam' ? (B.unit ? unitName(B.unit) : 'full exam') : '';
     var sumT = KIND[B.kind] + (B.kind === 'practice' ? ' &middot; ' + (M.isAp(S.rep.class.course) && qmode() === 'pick' ? B.pick.length : B.count) + ' questions' : B.kind === 'mastery' ? ' &middot; to ' + pct(B.target) : B.kind === 'review' ? ' &middot; up to ' + B.count : '') + (B.timeLimit && B.kind !== 'frq' ? ' &middot; ' + B.timeLimit + ' min' : '');
+    var gwords = M.gradingWords(draftAssignment());
     var sumB = [esc(subj)].filter(Boolean).concat(B.due ? ['due ' + esc(day(Date.parse(B.due)))] : []).concat([B.required ? 'required' : 'optional', B.who === 'some' ? plural(B.students.length, 'student') : 'whole class']).join(' &middot; ');
     var go = B.id ? 'Save changes' : 'Assign to ' + esc(c.name) + (B.also.length && B.who !== 'some' ? ' and ' + plural(B.also.length, 'more class', 'more classes') : '');
-    var side = '<aside class="pp-side"><div class="pp-sum"><div class="pp-sumcard"><p class="pp-sum-k">Students will see</p><p class="pp-sum-t">' + sumT + '</p><p class="pp-sum-b">' + sumB + '</p>' +
+    var side = '<aside class="pp-side"><div class="pp-sum"><div class="pp-sumcard"><p class="pp-sum-k">Students will see</p><p class="pp-sum-t">' + sumT + '</p><p class="pp-sum-b">' + sumB + '</p>' + (gwords ? '<p class="pp-sum-b tm-gw">' + esc(gwords) + '</p>' : '') +
       '<label class="tm-btitle"><span>Title</span><input class="pp-sel" id="lvtTitle" maxlength="120" value="' + esc(B.title) + '"></label>' +
       '<button class="pp-go" type="submit">' + go + '</button><p class="lv-msg tm-amsg" id="lvtAMsg" role="status"></p></div>' +
       '<p class="tm-side-n">From ' + esc((S.profile && S.profile.name) || 'you') + '. Shows at the top of their course home. During your free trial and with Class Premium, students can finish everything you assign with no limits.</p>' +
       '<p class="tm-side-n"><a href="#' + (B.id ? 'a/' + B.id : 'work') + '">Cancel</a></p></div></aside>';
     var html = sband({ crumbs: classCrumbs([[B.id ? 'Edit' : 'Assign work']]), issue: classIssue(), title: B.id ? 'Edit assignment' : 'Assign work', lede: 'Pick what, then set it up. Everything is on one panel.' }) +
       '<div class="xshell lap tm-body pp-wrap"><form class="pp-v3 pp-v4" id="lvtAssign" novalidate><section class="pp-card" aria-label="Assign work"><div class="pp-rail"><div class="pp-tiles" role="group" aria-label="What should they do?">' + tiles + '</div></div>' +
-      '<div class="pp-form"><div class="pp-set"><div class="pp-grp"><h3 class="pp-gh">What</h3>' + what + '</div>' + when + who + controlsHtml() + '</div></div>' + side + '</section></form></div><div style="height:60px"></div>';
+      '<div class="pp-form"><div class="pp-set"><div class="pp-grp"><h3 class="pp-gh">What</h3>' + what + '</div>' + when + grading + who + controlsHtml() + '</div></div>' + side + '</section></form></div><div style="height:60px"></div>';
     var ms = B.openMs ? document.querySelector('details[data-ms="' + B.openMs + '"] .pp-ms-list') : null, msTop = ms ? ms.scrollTop : 0;
     render(frame(html, c.course), 'work');
     var ms2 = B.openMs ? document.querySelector('details[data-ms="' + B.openMs + '"] .pp-ms-list') : null; if(ms2) ms2.scrollTop = msTop;
@@ -839,10 +846,50 @@
     if(g('lvtTime') != null) B.timeLimit = parseInt(g('lvtTime'), 10) || 0;
     if(g('lvtRel') != null) B.release = g('lvtRel');
     if(g('lvtTries') != null) B.tries = parseInt(g('lvtTries'), 10) || 0;
+    if(g('lvtPts') != null) B.pts = Math.max(0, Math.min(1000, parseInt(g('lvtPts'), 10) || 0));
+    if(g('lvtGLate') != null) B.gLate = parseInt(g('lvtGLate'), 10) || 0;
+    if(g('lvtGFloor') != null) B.gFloor = parseInt(g('lvtGFloor'), 10) || 0;
     var sh = document.getElementById('lvtShuf'); if(sh) B.shuffle = sh.checked;
     var ti = g('lvtTitle'); if(ti != null && ti !== B.title){ B.title = ti; B.titleTouched = true; }
   }
   function drillKind(k){ return k === 'practice' || k === 'review' || k === 'mastery'; }
+  /* Grading (owner 2026-12-12, docs/grading-2026-12.md): points, accuracy or completion, tries and the score that
+     counts (practice on the AP® courses, where the class runner keeps each try, and exams), late cut, missing as 0. */
+  function triesKind(){ return B.kind === 'exam' || (B.kind === 'practice' && M.isAp(S.rep.class.course)); }
+  function gradingSpec(){
+    var o = {};
+    if(B.pts) o.points = B.pts;
+    if(B.gBy === 'completion' && (B.kind === 'practice' || B.kind === 'review')) o.by = 'completion';
+    if(B.gLate && B.late){ o.late = B.gLate; o.floor = B.gFloor; }
+    if(B.gMiss === 'blank') o.missing = 'blank';
+    return Object.keys(o).length ? o : null;
+  }
+  function draftAssignment(){
+    var f = (S.frqs || []).filter(function(x){ return x.id === B.frq; })[0];
+    return { kind: B.kind, required: B.required, late_until: B.late ? 'x' : null,
+             spec: { tries: triesKind() ? B.tries : null, score: B.score, points: f ? f.points : null, grading: gradingSpec() || undefined } };
+  }
+  function gradingHtml(){
+    var f = (S.frqs || []).filter(function(x){ return x.id === B.frq; })[0], rub = f && f.points;
+    var out = cellH('Worth', '<input class="pp-sel tm-num" type="number" min="0" max="1000" id="lvtPts" value="' + (B.pts || '') + '" placeholder="' + (B.kind === 'frq' && rub ? rub : 100) + '"> <span class="d5-mut">points</span>',
+      B.pts ? 'Shows as points out of ' + B.pts + ' in your gradebook and in Google Classroom, Canvas or Schoology.' : (B.kind === 'frq' && rub ? 'Blank: the rubric’s ' + rub + ' points.' : 'Blank: shown as a percent, out of 100.'));
+    if(B.kind === 'practice' || B.kind === 'review')
+      out += cellH('Grade by', chipsH('gby', [['accuracy', 'Accuracy', B.gBy !== 'completion'], ['completion', 'Completion', B.gBy === 'completion']]),
+        B.gBy === 'completion' ? 'Full credit for finishing every question, right or wrong. You still see their accuracy.' : 'The grade is the share they get right.');
+    else if(B.kind === 'mastery') out += cellH('Grade by', '<p class="d5-mut" style="margin:0">Mastery across the topics</p>', 'Full credit once every topic reaches the target.');
+    if(triesKind()){
+      out += cellH('Tries', selH('lvtTries', [[1, '1 try'], [2, '2 tries'], [3, '3 tries'], [5, '5 tries'], [0, 'As many as they like']], B.tries),
+        B.tries === 1 ? (B.kind === 'exam' ? 'One try, like a real test.' : 'One graded try. They can still practice it again afterward.') : B.tries ? 'They can take it again after handing it in, up to ' + B.tries + ' times.' : 'They can take it again as many times as they like.');
+      if(B.tries !== 1) out += cellH('Score that counts', chipsH('score', [['best', 'Best', B.score === 'best'], ['latest', 'Latest', B.score === 'latest'], ['avg', 'Average', B.score === 'avg']]),
+        B.score === 'latest' ? 'Their most recent try is the grade.' : B.score === 'avg' ? 'The average of their tries is the grade.' : 'Their highest try is the grade.');
+    }
+    if(B.late) out += cellH('Late penalty', selH('lvtGLate', [[0, 'None'], [5, '5% off per day'], [10, '10% off per day'], [15, '15% off per day'], [20, '20% off per day'], [25, '25% off per day']], B.gLate) +
+        (B.gLate ? ' <span class="d5-mut">they keep at least</span> ' + selH('lvtGFloor', [[0, '0%'], [25, '25%'], [50, '50%'], [60, '60%'], [70, '70%'], [80, '80%']], B.gFloor) : ''),
+      B.gLate ? 'Each day late takes ' + B.gLate + '% off their score, but they always keep at least ' + B.gFloor + '% of what they earned.' : 'Late work gets full credit. It is still marked late.');
+    if(B.required) out += cellH('Missing work', chipsH('gmiss', [['zero', 'Counts as 0', B.gMiss !== 'blank'], ['blank', 'Leave it out', B.gMiss === 'blank']]),
+      B.gMiss === 'blank' ? 'Missing work is flagged but left out of the average.' : 'Once the late window closes, work not done counts as 0.');
+    return '<div class="pp-grp tm-2"><h3 class="pp-gh">Grading</h3>' + out + '</div>';
+  }
   function saveAssign(){
     readForm();
     var msg = document.getElementById('lvtAMsg');
@@ -858,11 +905,12 @@
     var data = { kind: B.kind, title: B.title.trim(),
       spec: { topics: drillKind(B.kind) ? B.topics : [], topicNames: (drillKind(B.kind) ? B.topics : []).map(function(t){ return D.topics[t] ? D.topics[t].title : t; }),
               count: B.count, unit: B.kind === 'exam' ? B.unit || null : null, frq: B.kind === 'frq' ? B.frq : null, points: f ? f.points : null,
-              tries: B.kind === 'exam' ? B.tries : null, score: B.kind === 'exam' && B.tries !== 1 ? B.score : null },
+              tries: triesKind() ? B.tries : null, score: triesKind() && B.tries !== 1 ? B.score : null },
       opens_at: B.opens ? new Date(B.opens).toISOString() : (B.id ? null : new Date().toISOString()),
       due_at: due ? due.toISOString() : null, late_until: due && B.late ? new Date(due.getTime() + B.late * DAY).toISOString() : null,
       required: B.required, students: B.who === 'some' ? B.students : null };
     if(!data.opens_at) delete data.opens_at;
+    var gs = gradingSpec(); if(gs) data.spec.grading = gs;
     // qn: questions per topic for full mastery, so the student's browser grades it the same without the curriculum.
     if(B.kind === 'mastery'){ data.spec.target = B.target; data.spec.min = B.min; data.spec.qn = {}; B.topics.forEach(function(t){ if(D.topics[t] && D.topics[t].qn) data.spec.qn[t] = D.topics[t].qn; }); }
     if(B.kind !== 'frq' && (B.timeLimit || B.shuffle || B.release !== 'now' || B.questions.length || qm !== 'own'))
@@ -932,7 +980,7 @@
       return '<div class="lvt-urow' + cls + '"><div><b>' + esc(unitName(u)) + '</b><small>' + esc(unitTitle(u)) + '</small></div><div class="bar" style="position:relative;overflow:visible"><i style="width:' + Math.round(v * 100) + '%;background:' + col + '"></i><em class="tm-mark" style="left:' + Math.round(av * 100) + '%"></em></div><div class="v">' + pct(v) + '<small style="display:block;font:700 11.5px var(--font-ui);color:var(--muted)">class ' + pct(av) + '</small></div></div>'; });
     var al = mine.slice(0, 8).map(function(a){ var s = a.st[m.id];
       var tag = s.state === 'done' ? '<span class="lv-tag ' + (s.late ? 'is-late">Late' : 'is-done">Done') + '</span>' : s.state === 'missing' ? '<span class="lv-tag is-late">Missing</span>' : s.state === 'progress' ? '<span class="lv-tag is-prog">In progress</span>' : '<span class="lv-tag">Not started</span>';
-      return '<div class="lvc-row" style="grid-template-columns:minmax(0,1fr) auto auto"><div><p class="lvc-t">' + esc(a.title) + '</p><p class="lvc-m">' + (a.due_at ? 'due ' + day(Date.parse(a.due_at) + (m.extra_days || 0) * DAY) : KIND[a.kind]) + (s.state === 'progress' ? ' &middot; ' + s.answered + ' of ' + s.total : '') + '</p></div>' + tag + '<span class="lvt-score" style="font-size:17px;min-width:48px">' + (s.score == null ? '' : pct(s.score)) + '</span></div>'; }).join('');
+      return '<div class="lvc-row" style="grid-template-columns:minmax(0,1fr) auto auto"><div><p class="lvc-t">' + esc(a.title) + '</p><p class="lvc-m">' + (a.due_at ? 'due ' + day(Date.parse(a.due_at) + (m.extra_days || 0) * DAY) : KIND[a.kind]) + (s.state === 'progress' ? ' &middot; ' + s.answered + ' of ' + s.total : '') + '</p></div>' + tag + '<span class="lvt-score" style="font-size:17px;min-width:48px">' + (a.gr && a.gr[m.id] && a.gr[m.id].f != null ? M.gradeText(a, a.gr[m.id]) : s.score == null ? '' : pct(s.score)) + '</span></div>'; }).join('');
     var weak = Object.keys(m.tm).filter(function(t){ return m.tm[t].answered >= 3 && D.topics[t]; }).sort(function(a, b){ return m.tm[b].wrong / m.tm[b].answered - m.tm[a].wrong / m.tm[a].answered; }).slice(0, 4)
       .filter(function(t){ return m.tm[t].wrong; })
       .map(function(t){ return '<div class="lvc-row"><div><p class="lvc-t">' + esc(topicName(t)) + '</p><p class="lvc-m">' + m.tm[t].wrong + ' of ' + m.tm[t].answered + ' wrong</p></div><a class="lp-btn sm ghost" style="grid-column:2" href="#assign/student/' + m.id + '" data-pretopic="' + esc(t) + '">Assign practice</a></div>'; }).join('');
@@ -961,11 +1009,12 @@
     if(s.state === 'not') return '<td><span class="lvt-c e">' + (a.required && a.due_at && Date.parse(a.due_at) + (m.extra_days || 0) * DAY < Date.now() ? 'Not done' : '&middot;') + '</span></td>';
     var tabs = s.tabs >= 3 ? ' <span class="tm-tabs" title="Left the tab ' + s.tabs + ' times during timed work">' + s.tabs + '&times;</span>' : '';
     if(s.state === 'progress') return '<td><span class="lvt-c y' + late + '">' + (a.kind === 'mastery' ? pct(s.mastery) : s.answered + '/' + s.total) + '</span>' + tabs + '</td>';
-    if(s.score == null) return '<td><span class="lvt-c g' + late + '">Done</span></td>';
-    var k = s.score >= 0.8 ? 'g' : s.score >= 0.6 ? 'y' : 'r';
-    return '<td><span class="lvt-c ' + k + late + '">' + (a.kind === 'frq' && a.spec.points ? Math.round(s.score * a.spec.points * 10) / 10 : pct(s.score)) + '</span>' + tabs + '</td>';
+    var gr = a.gr && a.gr[m.id];
+    if(!gr || gr.f == null) return '<td><span class="lvt-c g' + late + '">Done</span></td>';
+    var k = gr.f >= 0.8 ? 'g' : gr.f >= 0.6 ? 'y' : 'r';
+    return '<td><span class="lvt-c ' + k + late + '"' + (gr.cut ? ' title="' + gr.cut + '% off for lateness"' : '') + '>' + M.gradeText(a, gr) + '</span>' + tabs + '</td>';
   }
-  function avgFor(m){ var xs = D.assign.filter(function(a){ return a.required && a.st[m.id] && (a.st[m.id].state === 'done' || a.st[m.id].state === 'missing'); }).map(function(a){ var s = a.st[m.id]; return s.state === 'missing' ? 0 : s.score; }).filter(function(v){ return v != null; });
+  function avgFor(m){ var xs = D.assign.filter(function(a){ return a.required && a.st[m.id] && a.gr && a.gr[m.id]; }).map(function(a){ return a.gr[m.id].f; }).filter(function(v){ return v != null; });
     return xs.length ? xs.reduce(function(x, y){ return x + y; }, 0) / xs.length : null; }
   function viewGrades(){
     var c = S.rep.class, as = D.assign.filter(function(a){ return a.open; }).slice().reverse().slice(-14);
@@ -982,7 +1031,7 @@
   function exportCsv(which){
     var as = which === 'all' ? D.assign.filter(function(a){ return a.open; }).slice().reverse() : D.assign.filter(function(a){ return a.id === which; });
     var rows = [['Student', 'Average (required)'].concat(as.map(function(a){ return a.title; }))];
-    D.members.forEach(function(m){ rows.push([m.name, avgFor(m) == null ? '' : Math.round(avgFor(m) * 100)].concat(as.map(function(a){ var s = a.st[m.id]; if(!s) return ''; return s.state === 'done' ? (s.score == null ? 'done' : Math.round(s.score * 100)) + (s.late ? ' (late)' : '') : s.state === 'progress' ? s.answered + '/' + s.total : s.state; }))); });
+    D.members.forEach(function(m){ rows.push([m.name, avgFor(m) == null ? '' : Math.round(avgFor(m) * 100)].concat(as.map(function(a){ var s = a.st[m.id]; if(!s) return ''; var gq = a.gr && a.gr[m.id]; return gq && gq.f != null ? (M.grading(a).set || a.kind === 'frq' ? gq.got : Math.round(gq.f * 100)) + (s.late ? ' (late)' : '') : s.state === 'done' ? 'done' : s.state === 'progress' ? s.answered + '/' + s.total : s.state; }))); });
     download((S.rep.class.name + ' ' + (which === 'all' ? 'gradebook' : as[0].title)).replace(/[^\w\- ]+/g, '').trim() + '.csv', csv(rows));
   }
 
@@ -1437,6 +1486,8 @@
     else if(g('data-who')){ e.preventDefault(); readForm(); B.who = g('data-who'); drawAssign(); }
     else if(g('data-qmode')){ e.preventDefault(); readForm(); B.qmode = g('data-qmode'); if(B.qmode === 'pick') B.openMs = 'pickq'; drawAssign(); }
     else if(g('data-score')){ e.preventDefault(); readForm(); B.score = g('data-score'); drawAssign(); }
+    else if(g('data-gby')){ e.preventDefault(); readForm(); B.gBy = g('data-gby'); drawAssign(); }
+    else if(g('data-gmiss') != null){ e.preventDefault(); readForm(); B.gMiss = g('data-gmiss'); drawAssign(); }
     else if(g('data-target')){ e.preventDefault(); readForm(); B.target = parseFloat(g('data-target')) || 0.8; drawAssign(); }
     else if(g('data-weak')){ e.preventDefault(); readForm(); B.topics = weakTopics(); drawAssign(); }
     else if(g('data-untopic')){ e.preventDefault(); readForm(); B.topics = B.topics.filter(function(x){ return x !== g('data-untopic'); }); drawAssign(); }
@@ -1501,7 +1552,7 @@
     else if(t.hasAttribute('data-pickq')){ readForm(); var pq = t.getAttribute('data-pickq'); B.pick = t.checked ? B.pick.concat([pq]) : B.pick.filter(function(x){ return x !== pq; }); drawAssign(); }
     else if(t.id === 'lvtTries'){ readForm(); drawAssign(); }
     else if(t.hasAttribute('data-also')){ readForm(); var ac = t.getAttribute('data-also'); B.also = t.checked ? B.also.concat([ac]) : B.also.filter(function(x){ return x !== ac; }); drawAssign(); }
-    else if(t.id === 'lvtUnit' || t.id === 'lvtFrq' || t.id === 'lvtCount' || t.id === 'lvtDue' || t.id === 'lvtTime' || t.id === 'lvtMin' || t.id === 'lvtLate'){ readForm(); drawAssign(); }
+    else if(t.id === 'lvtUnit' || t.id === 'lvtFrq' || t.id === 'lvtCount' || t.id === 'lvtDue' || t.id === 'lvtTime' || t.id === 'lvtMin' || t.id === 'lvtLate' || t.id === 'lvtGLate' || t.id === 'lvtPts'){ readForm(); drawAssign(); }
   });
   document.addEventListener('submit', function(e){
     var id = e.target.id;

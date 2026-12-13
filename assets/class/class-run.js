@@ -489,8 +489,10 @@
     else if(a.kind === 'exam'){
       out.push(s.unit ? 'A unit test' : 'A full practice exam');
       var lim = triesOf(s);
-      if(lim !== 1) out.push((lim ? 'You get ' + plural(lim, 'try', 'tries') : 'You can take it as many times as you like') + '. Your ' + (s.score === 'latest' ? 'latest' : 'best') + ' score counts');
     }
+    if(a.kind === 'exam' || a.kind === 'practice'){ var lim = triesOf(s); if(lim !== 1) out.push((lim ? 'You get ' + plural(lim, 'try', 'tries') : 'You can take it as many times as you like') + '. Your ' + (s.score === 'latest' ? 'latest' : s.score === 'avg' ? 'average' : 'best') + ' score counts'); }
+    var G = root.LevlClassModel, gw = G && G.gradingWords ? G.gradingWords(a) : '';
+    if(gw && s.grading) out.push('Grading: ' + esc(gw));
     if(c.pick.length || (c.same && (a.kind === 'practice' || a.kind === 'exam'))) out.push('Everyone in the class gets the same questions');
     if(run.items.length) out.push('Includes ' + plural(run.items.length, 'question') + ' written by your teacher');
     if(c.limitMs) out.push('Time limit: ' + mins(c.limitMs) + (c.extra !== 1 ? ' (your extra time included)' : '') + '. The clock starts when you press Start and keeps running if you leave or reload the page');
@@ -542,7 +544,7 @@
 
   /* The start card: what the set is, then Start (or where it stands when it is handed in). */
   function intro(run, ad, go){
-    var a = run.a, r = att(a.id), now = Date.now(), ended = r && r.end, final = ended && timed(a.kind, run.ctl);
+    var a = run.a, r = att(a.id), now = Date.now(), ended = r && r.end, multi = a.kind === 'practice' && triesOf(a.spec) !== 1, final = ended && (timed(a.kind, run.ctl) || multi);
     var gone = timeGone(run.ctl, r, now);
     if(gone){ change(function(s){ attEnd(s, a.id, r.start + (run.ctl.limitMs || r.limit), null); }); r = att(a.id); final = true; pushNow(ad.course); }
     var rel = r && r.end && released(a, run.ctl, r, now) && Object.keys(r.answers || {}).length;
@@ -555,7 +557,8 @@
       r = att(a.id); if(r.c !== before) pushNow(ad.course);
     }
     // An exam the teacher allows more tries on can be taken again once handed in.
-    var lim = a.kind === 'exam' ? triesOf(a.spec) : 1, used = triesUsed(r), retake = a.kind === 'exam' && final && (lim === 0 || used < lim);
+    var lim = a.kind === 'exam' || multi ? triesOf(a.spec) : 1, used = triesUsed(r), retake = (a.kind === 'exam' || multi) && final && (lim === 0 || used < lim);
+    var scoreWord = (a.spec || {}).score === 'latest' ? 'latest' : (a.spec || {}).score === 'avg' ? 'average' : 'best';
     var noExam = a.kind === 'exam' && (!final || retake) && !(r && r.start && !r.end) && ad.core.freeExam && ad.core.freeExam().available === false;
     var P = PREFIX[ad.course] || 'x';
     var startWord = r && r.start && !r.end ? 'Keep going' : retake ? 'Take it again' : ended ? 'Practice it again' : 'Start';
@@ -565,7 +568,7 @@
       (noExam ? '<p class="lvr-st">You have used the one free practice exam in this course, so this exam cannot start. Exams are part of Premium: ask your teacher about Class Premium.</p>' : '') +
       (final ? '<p class="lvr-st">' + (gone ? 'The time ran out' : 'Handed in ' + esc(day(r.end))) + '. ' + (a.kind === 'exam' ? (rel ? 'Score: ' + (r.c || 0) + ' of ' + (r.n || 0) + '.' : '') : plural(r.n || 0, 'question') + ' answered.') +
         (rel ? '' : run.ctl.release === 'after_due' && ts(a.due_at) ? ' Answers come out after the due date.' : '') +
-        (a.kind === 'exam' && lim !== 1 ? ' ' + (lim ? 'Try ' + used + ' of ' + lim + '.' : plural(used, 'try', 'tries') + ' so far.') + (retake ? ' You can take it again; your ' + ((a.spec || {}).score === 'latest' ? 'latest' : 'best') + ' score counts.' : '') : '') + '</p>'
+        ((a.kind === 'exam' || multi) && lim !== 1 ? ' ' + (lim ? 'Try ' + used + ' of ' + lim + '.' : plural(used, 'try', 'tries') + ' so far.') + (retake ? ' You can take it again; your ' + scoreWord + ' score counts.' : '') : '') + '</p>'
         : ended ? '<p class="lvr-st">Handed in ' + esc(day(r.end)) + '. You can practice it again; it adds to the same assignment.</p>' : '') +
       '<ul class="lvr-list">' + describe(run, ad).map(function(x){ return '<li>' + x + '.</li>'; }).join('') + '</ul>' +
       '<p class="lvr-acts">' + ((final && !retake) || noExam ? '' : '<button type="button" class="btn-press ' + P + '-pr-start" data-lvr="start">' + startWord + '</button>') +

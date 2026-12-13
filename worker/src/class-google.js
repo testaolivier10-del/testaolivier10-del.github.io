@@ -366,7 +366,7 @@ export function gcCourseWork(env, cls, a) {
     workType: 'ASSIGNMENT',
     state: 'PUBLISHED',
   };
-  if (a.required) work.maxPoints = 100;
+  if (a.required) work.maxPoints = gradePoints(a);
   const due = Date.parse(a.due_at || '');
   if (Number.isFinite(due)) {
     const d = new Date(due);
@@ -401,6 +401,18 @@ export async function gcPost(request, env) {
   await clsUpsert(env, 'class_ext_assignments', [{ assignment_id: a.id, provider: 'google', external_id: String(w.id), course_id: link.external_id }], 'assignment_id,provider,external_id');
   return { status: 200, body: { posted: true, link: w.alternateLink || null } };
 }
+
+/* What an assignment is worth (spec.grading.points, the teacher's choice; free response: the rubric's; else 100).
+   Kept in step with grading() in assets/class/class-model.js. Shared with LTI. */
+export function gradePoints(a) {
+  const g = (a && a.spec && a.spec.grading) || {};
+  const p = Number(g.points);
+  if (p > 0) return Math.min(1000, p);
+  const r = Number(a && a.spec && a.spec.points);
+  return a && a.kind === 'frq' && r > 0 ? r : 100;
+}
+/* A percent (0..100, from cleanGrades) as points out of gradePoints. */
+export function asPoints(a, pctv) { return Math.round(pctv * gradePoints(a)) / 100; }
 
 /* The grades a teacher sends: [{ student, score: 0..1 }], members of the class only. Shared with LTI. */
 export function cleanGrades(raw, memberIds) {
@@ -444,7 +456,7 @@ export async function gcGrades(request, env) {
     if (!sub) { skipped.push({ student, why: g ? 'no-submission' : 'not-matched' }); continue; }
     const res = await timedFetch(`${GC_API}/courses/${ext.course_id}/courseWork/${ext.external_id}/studentSubmissions/${sub}?updateMask=assignedGrade,draftGrade`, {
       method: 'PATCH', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ assignedGrade: grade, draftGrade: grade }),
+      body: JSON.stringify({ assignedGrade: asPoints(a, grade), draftGrade: asPoints(a, grade) }),
     });
     if (res.ok) sent++; else skipped.push({ student, why: `google-${res.status}` });
   }

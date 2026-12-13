@@ -4497,7 +4497,7 @@ function gcCourseWork(env, cls, a) {
     workType: 'ASSIGNMENT',
     state: 'PUBLISHED',
   };
-  if (a.required) work.maxPoints = 100;
+  if (a.required) work.maxPoints = gradePoints(a);
   const due = Date.parse(a.due_at || '');
   if (Number.isFinite(due)) {
     const d = new Date(due);
@@ -4532,6 +4532,18 @@ async function gcPost(request, env) {
   await clsUpsert(env, 'class_ext_assignments', [{ assignment_id: a.id, provider: 'google', external_id: String(w.id), course_id: link.external_id }], 'assignment_id,provider,external_id');
   return { status: 200, body: { posted: true, link: w.alternateLink || null } };
 }
+
+/* What an assignment is worth (spec.grading.points, the teacher's choice; free response: the rubric's; else 100).
+   Kept in step with grading() in assets/class/class-model.js. Shared with LTI. */
+function gradePoints(a) {
+  const g = (a && a.spec && a.spec.grading) || {};
+  const p = Number(g.points);
+  if (p > 0) return Math.min(1000, p);
+  const r = Number(a && a.spec && a.spec.points);
+  return a && a.kind === 'frq' && r > 0 ? r : 100;
+}
+/* A percent (0..100, from cleanGrades) as points out of gradePoints. */
+function asPoints(a, pctv) { return Math.round(pctv * gradePoints(a)) / 100; }
 
 /* The grades a teacher sends: [{ student, score: 0..1 }], members of the class only. Shared with LTI. */
 function cleanGrades(raw, memberIds) {
@@ -4575,7 +4587,7 @@ async function gcGrades(request, env) {
     if (!sub) { skipped.push({ student, why: g ? 'no-submission' : 'not-matched' }); continue; }
     const res = await timedFetch(`${GC_API}/courses/${ext.course_id}/courseWork/${ext.external_id}/studentSubmissions/${sub}?updateMask=assignedGrade,draftGrade`, {
       method: 'PATCH', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ assignedGrade: grade, draftGrade: grade }),
+      body: JSON.stringify({ assignedGrade: asPoints(a, grade), draftGrade: asPoints(a, grade) }),
     });
     if (res.ok) sent++; else skipped.push({ student, why: `google-${res.status}` });
   }
@@ -4959,7 +4971,7 @@ async function ltiDeepLink(request, env, now = Date.now()) {
   if (!platform) return { status: 404, body: { error: 'This LMS is no longer registered.' } };
   if (!t.ctx) return { status: 400, body: { error: 'Add LevlPrep from inside an LMS course.' } };
   const item = { type: 'ltiResourceLink', title: clsLine(a.title, 120), url: `${apiUrl(env)}/lti/launch`, custom: { la: a.id, class: cls.id } };
-  if (a.required) item.lineItem = { scoreMaximum: 100, label: clsLine(a.title, 120), resourceId: a.id, tag: 'levlprep' };
+  if (a.required) item.lineItem = { scoreMaximum: gradePoints(a), label: clsLine(a.title, 120), resourceId: a.id, tag: 'levlprep' };
   const s = Math.floor(now / 1000);
   const payload = {
     iss: platform.client_id, aud: platform.issuer, iat: s, exp: s + 600, nonce: clsRandom(16),
@@ -5065,7 +5077,7 @@ async function ltiGrades(request, env, now = Date.now()) {
     if (!tok) { skipped.push({ student, why: 'lms-refused' }); continue; }
     const res = await timedFetch(ltiScoresUrl(item.external_id), {
       method: 'POST', headers: { Authorization: `Bearer ${tok}`, 'Content-Type': 'application/vnd.ims.lis.v1.score+json' },
-      body: JSON.stringify({ userId: m.external_user, scoreGiven: grade, scoreMaximum: 100, activityProgress: 'Completed', gradingProgress: 'FullyGraded', timestamp: new Date(now).toISOString() }),
+      body: JSON.stringify({ userId: m.external_user, scoreGiven: asPoints(a, grade), scoreMaximum: gradePoints(a), activityProgress: 'Completed', gradingProgress: 'FullyGraded', timestamp: new Date(now).toISOString() }),
     });
     if (res.ok) sent++; else skipped.push({ student, why: `lms-${res.status}` });
   }

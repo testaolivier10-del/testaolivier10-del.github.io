@@ -35,7 +35,7 @@ import {
   clsLine, clsEsc, clsSign, clsVerify, clsRandom, clsB64u, clsB64uJson, clsUnB64u, clsUnB64uJson, clsPage, clsRedirect,
   clsMail, clsMailReady,
 } from './class-common.js';
-import { cleanGrades } from './class-google.js';
+import { cleanGrades, gradePoints, asPoints } from './class-google.js';
 
 const LTI_CLAIM = 'https://purl.imsglobal.org/spec/lti/claim/';
 const LTI_DL = 'https://purl.imsglobal.org/spec/lti-dl/claim/';
@@ -376,7 +376,7 @@ export async function ltiDeepLink(request, env, now = Date.now()) {
   if (!platform) return { status: 404, body: { error: 'This LMS is no longer registered.' } };
   if (!t.ctx) return { status: 400, body: { error: 'Add LevlPrep from inside an LMS course.' } };
   const item = { type: 'ltiResourceLink', title: clsLine(a.title, 120), url: `${apiUrl(env)}/lti/launch`, custom: { la: a.id, class: cls.id } };
-  if (a.required) item.lineItem = { scoreMaximum: 100, label: clsLine(a.title, 120), resourceId: a.id, tag: 'levlprep' };
+  if (a.required) item.lineItem = { scoreMaximum: gradePoints(a), label: clsLine(a.title, 120), resourceId: a.id, tag: 'levlprep' };
   const s = Math.floor(now / 1000);
   const payload = {
     iss: platform.client_id, aud: platform.issuer, iat: s, exp: s + 600, nonce: clsRandom(16),
@@ -482,7 +482,7 @@ export async function ltiGrades(request, env, now = Date.now()) {
     if (!tok) { skipped.push({ student, why: 'lms-refused' }); continue; }
     const res = await timedFetch(ltiScoresUrl(item.external_id), {
       method: 'POST', headers: { Authorization: `Bearer ${tok}`, 'Content-Type': 'application/vnd.ims.lis.v1.score+json' },
-      body: JSON.stringify({ userId: m.external_user, scoreGiven: grade, scoreMaximum: 100, activityProgress: 'Completed', gradingProgress: 'FullyGraded', timestamp: new Date(now).toISOString() }),
+      body: JSON.stringify({ userId: m.external_user, scoreGiven: asPoints(a, grade), scoreMaximum: gradePoints(a), activityProgress: 'Completed', gradingProgress: 'FullyGraded', timestamp: new Date(now).toISOString() }),
     });
     if (res.ok) sent++; else skipped.push({ student, why: `lms-${res.status}` });
   }

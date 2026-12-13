@@ -272,6 +272,12 @@ scripts, hover prefetch and the `.levl-loadbar`.
 (centered sessions and sets one question at a time, `assets/set-step.js`), `docs/premium-account-2026-12.md`
 (Premium page and Account page rethink). Practice panel URL contracts: `docs/practice-panel-contracts.md`.
 
+## Grading control for teachers (2026-12-12)
+
+`docs/grading-2026-12.md` is the status file: the six steps toward Canvas level grading control (points, completion,
+tries, late penalty, teacher graded free response, weighted gradebook, per student changes), owner decisions and how
+`spec.grading` works (`LevlClassModel.grade`, `gradePoints` in the Worker).
+
 ## Usage rules (save tokens, keep quality)
 
 Quality wins: if a rule would hurt quality on a task, follow quality and say why in one line.

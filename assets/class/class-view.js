@@ -78,6 +78,8 @@
     if(c && c.hide_scores) return '';   // the teacher keeps scores to themselves (Settings, Class details)
     if(a.kind === 'frq' && s.frq) return s.frq.got + ' of ' + s.frq.of + ' points';
     if(s.score == null) return '';
+    // The teacher set grading rules (points, completion, late cut): show the grade as the gradebook has it.
+    if(a.spec && a.spec.grading && M().grade){ var gr = M().grade(a, s), gt = M().gradeText(a, gr); if(gt) return 'Grade ' + gt + (gr.cut ? ' (' + gr.cut + '% off for lateness)' : ''); }
     if(a.kind === 'mastery') return 'Mastery ' + pct(s.score);
     if(a.kind === 'practice' || a.kind === 'review') return Math.round(s.score * s.answered) + ' of ' + s.answered + ' right';
     return 'Score ' + pct(s.score);
@@ -93,9 +95,9 @@
       if(s.late) t = tag('warn', 'Done, late');
       var sc = scoreText(a, s, c);
       meta = 'Finished ' + day(s.doneAt) + (s.late && a.due_at ? ', due ' + day(Date.parse(a.due_at)) : '') + (sc ? ' · <b>' + esc(sc) + '</b>' : '');
-      if(a.kind === 'exam'){
+      if(a.kind === 'exam' || (a.kind === 'practice' && M().tries(a.spec) !== 1)){
         // Tries the teacher allows (spec.tries, 0 = no limit) and which score counts (spec.score).
-        var lim = M().tries(a.spec), used = s.tries || 1, rule = a.spec && a.spec.score === 'latest' ? 'latest' : 'best';
+        var lim = M().tries(a.spec), used = s.tries || 1, rule = a.spec && a.spec.score === 'latest' ? 'latest' : a.spec && a.spec.score === 'avg' ? 'average' : 'best';
         if(lim !== 1) meta += ' · ' + (lim ? used + ' of ' + lim + ' tries' : plural(used, 'try', 'tries')) + ', your ' + rule + ' score counts';
         b = lim && used >= lim ? '' : btn('Try again', S().href(a), true, sure(a));
       } else b = btn('Open again', S().href(a), true, sure(a));
@@ -111,6 +113,9 @@
       else if(a.kind === 'exam' && ctl.timeLimit) meta += ' · ' + ctl.timeLimit + ' minutes' + (ctl.release === 'after_due' ? ' · answers show after the due date' : '');
       else if(a.kind === 'frq') meta += ' · you write it and send it to ' + esc(c.teacher || 'your teacher');
       if(a.kind !== 'exam' && a.kind !== 'frq') meta += topicsLine(a);
+      // The grading rules in plain words (owner 2026-12-12): points, tries, late cut.
+      var gw = a.spec && a.spec.grading && M().gradingWords ? M().gradingWords(a) : '';
+      if(gw) meta += '<br><span class="lvx-gw">' + esc(gw) + '</span>';
       var started = s.answered > 0;
       b = btn(a.kind === 'frq' ? 'Start writing' : started ? 'Keep going' : 'Start', S().href(a), !o.primary, sure(a));
     }

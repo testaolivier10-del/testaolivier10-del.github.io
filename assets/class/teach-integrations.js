@@ -130,9 +130,12 @@
     var a = ctx.assignment, out = [];
     targets(ctx.rep, a).forEach(function(m){
       var s = stat(a, m), v = null, fs = frqScores && frqScores[m.id];
-      if(fs && fs.of) v = fs.got / fs.of;
+      // The assignment's own rules (points, completion, late cut): LevlClassModel.grade; zero still forces missing to 0.
+      var G = window.LevlClassModel, gr = G && G.grade ? G.grade(a, s, fs && fs.of ? fs : null) : null;
+      if(gr && gr.f != null) v = gr.f;
+      else if(fs && fs.of) v = fs.got / fs.of;
       else if(s.state === 'done') v = s.score != null ? s.score : 1;
-      else if(s.state === 'missing' && zero) v = 0;
+      if(v == null && s.state === 'missing' && zero) v = 0;
       if(v != null) out.push({ student: m.id, score: Math.max(0, Math.min(1, v)) });
     });
     return out;
