@@ -298,7 +298,9 @@ const SHELL_BUDGETS = [
   /* 57.2 -> 57.4 (same change): study.js wire() offers reminders after every score card; measured 57.3 KB. */
   /* 57.4 -> 57.7 (class assignments, owner 2026-11-23): practice-panel.js hides its settings while a teacher's
      assignment card is up and reads topics= for assigned practice; measured 57.5 KB. */
-  ['assets/course', 57.7],
+  /* 57.7 -> 58.1 (Review's Flagged source, owner 2026-12-12): practice-panel.js offers Due or Flagged in every
+     course and runs flagged questions in place; measured 58.0 KB. */
+  ['assets/course', 58.1],
   /* 52.1 -> 56.6 (score card v3, 2026-11-07): study.js end() and the .cx-endp3 styles (56.4 measured before this
      branch), plus card-loader.js and the card's Tool Studio fixes for FRQ, justify and NREMT scenarios; measured 56.6. */
   /* 52.1 -> 56.5 (score card v3, owner 2026-11-07, docs/score-card.md): LevlStudy.end, miss and the .cx-endp3 styles; measured 56.4 KB. */
@@ -714,7 +716,8 @@ const BUDGETS = [
   /* 61.1 -> 62.8 (per-option lines 2026-11-10): the engine loads option-whys.json, maps each line through the
      deal and shows it under its option in practice, the answer list and the score card, plus the list's CSS;
      measured 62.7. */
-  ['nremt/practice.html', 61.5], // 62.8 -> 61.5 (2026-11-13): the readiness card left Practice (docs/progress-profile.md)
+  ['nremt/practice.html', 62.3], // 61.5 -> 62.3 (2026-12-12): Review moved here from review.html (levels chart, tool misses, flat session bar; docs/set-step.md). Measured 62.0 KB.
+  // was: // 62.8 -> 61.5 (2026-11-13): the readiness card left Practice (docs/progress-profile.md)
 
   // Long reading pages. study-notes.html was forty chapters of prose in one
   // file — 172 KB gzipped, every reader downloading forty chapters to read

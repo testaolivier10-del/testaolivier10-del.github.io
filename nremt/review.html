@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>/* Review runs on Practice now (owner 2026-12-12): this page sends its visitors there, keeping the panel's
+   go=1, domain and n, and opening the Review tile otherwise. */
+(function(){var p=new URLSearchParams(location.search),q='?m=rev';if(p.get('go')==='1'||p.get('start')==='spaced'){q='?go=1&from=due';if(p.get('domain'))q+='&domain='+encodeURIComponent(p.get('domain'));if(p.get('n'))q+='&n='+encodeURIComponent(p.get('n'));}else if(p.get('mode')==='flagged'){q='?go=1&from=flagged';}location.replace('practice.html'+q+location.hash);})();</script>
 <script>try{if(localStorage.getItem("nremt_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.json">

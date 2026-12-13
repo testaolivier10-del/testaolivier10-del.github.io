@@ -11,12 +11,32 @@
 const RUNNER_PAGE = (document.body && document.body.getAttribute('data-runner')) || 'practice';
 // Which page owns each mode, so an attempt is resumed under the tab it was
 // started from.
-const RUNNER_HOME = { full: 'practice.html?m=exam', cat: 'practice.html?m=cat', spaced: 'review.html' };
+const RUNNER_HOME = { full: 'practice.html?m=exam', cat: 'practice.html?m=cat', spaced: 'practice.html' };
 // The drag-and-drop, options-table and build-list interactions (assets/tei-items.js)
 // and the adaptive exam's model (assets/cat.js, loaded by exams.html only).
 const TEI = window.NremtTei;
 const CAT = window.NremtCat || null;
 function runnerPageFor(m){ return RUNNER_HOME[m] || 'practice.html'; }
+/* Untimed practice and review use the layout every course shares (owner 2026-12-12, "nremt should share the same
+   practice layout as the other courses"): one centered column with the set's name, the count and End session in a
+   bar over the progress line, then the question numbers and the question. Timed and adaptive exams keep the side
+   rail with the timer. The same nodes move, so every id the engine uses stays the same. */
+function sessionLayout(flat){
+  const qs = document.getElementById('quizScreen'), main = qs.querySelector('.quiz-main'), side = qs.querySelector('.quiz-side');
+  let bar = qs.querySelector('.nr-bar');
+  const parts = ['.progress-row', '.progress-track', '#jumpRow', '.quiz-side > .nav-row, .nr-bar .nav-row'].map(function(sel){ return qs.querySelector(sel); });
+  qs.classList.toggle('nr-flat', flat);
+  if(flat){
+    if(!bar){ bar = document.createElement('div'); bar.className = 'nr-bar'; qs.insertBefore(bar, main); }
+    const banner = document.getElementById('practiceBanner');
+    bar.appendChild(banner); bar.appendChild(parts[0]); bar.appendChild(parts[3]); bar.appendChild(parts[1]); bar.appendChild(parts[2]);
+  } else if(bar){
+    const notes = side.querySelector('.r3-notes');
+    [parts[0], parts[1], parts[2], parts[3]].forEach(function(n){ side.insertBefore(n, notes); });
+    main.insertBefore(document.getElementById('practiceBanner'), main.firstChild);
+    bar.remove();
+  }
+}
 const RUNNER_SCREENS = `
   <div id="quizScreen">
     <div class="quiz-main cx-q">
@@ -110,11 +130,11 @@ function $id(id){
   return document.getElementById(id) || RUNNER_STANDINS[id] ||
     (RUNNER_STANDINS[id] = document.createElement(/Select$|Length$/.test(id) ? 'select' : id === 'realisticMode' ? 'input' : 'div'));
 }
-// practice.html?start=spaced was the home page's way into the review queue
-// before the queue had a page of its own. Old links, reminders and bookmarks
-// still carry it.
+// practice.html?start=spaced was the home page's way into the review queue.
+// Old links, reminders and bookmarks still carry it; the queue runs on this page
+// again since 2026-12-12 (review.html sends its visitors here too).
 const RUNNER_LEAVING = RUNNER_PAGE === 'practice' && new URLSearchParams(location.search).get('start') === 'spaced';
-if(RUNNER_LEAVING) location.replace('review.html' + location.search + location.hash);
+if(RUNNER_LEAVING) location.replace('practice.html?go=1&from=due');
 
 // Runs after the deferred scripts above it: every external script on this
 // page is deferred so the page can paint before they arrive, and deferred
@@ -1923,7 +1943,7 @@ function beginQuiz(withTimer, resumeState){
     window.LevlAnalytics.once('first-questions', { secs: window.LevlAnalytics.secondsIn(), mode: mode });
   }
   introScreen.style.display = 'none';
-  quizScreen.style.display = 'grid';
+  quizScreen.style.display = withTimer || mode === 'cat' ? 'grid' : 'block';
   window.scrollTo(0, 0);
   // The slim exam bar on exams.html says which exam is running.
   const fbt = document.querySelector('.r3-fb-t');
@@ -1965,6 +1985,7 @@ function beginQuiz(withTimer, resumeState){
   $id('submitBtn').textContent = mode === 'cat' ? 'End exam' : withTimer ? 'Submit exam' : 'End session';
   $id('submitBtnTop').textContent = mode === 'cat' ? 'End exam' : withTimer ? 'Submit exam' : 'End session';
   $id('submitBtnTop').hidden = !withTimer;
+  sessionLayout(!withTimer && mode !== 'cat');
   renderQuestion();
   renderJumpRow();
   focusQuestion();
@@ -2921,6 +2942,16 @@ function retryMisses(){
     // Practice v2: from=new (area= an exam domain or system:<topic area>, empty for the exam mix; diff=), weak, missed; n=.
     const n = parseInt(p.get('n'), 10) > 0 ? parseInt(p.get('n'), 10) : 20, from = p.get('from');
     if(from === 'missed'){ const b = $id('reviewBtn'); if(loadMissed().length) b.click(); return; }
+    // Review runs here too, like every course (owner 2026-12-12): from=due is the spaced queue (domain=, n=),
+    // from=flagged the flagged questions. review.html now sends its visitors here.
+    if(from === 'due'){
+      const k = parseInt(p.get('n'), 10);
+      reviewPick = { area: reviewArea(p.get('domain')), n: k > 0 ? k : 0 };
+      $id('spacedReviewBtn').click();
+      reviewPick = null;
+      return;
+    }
+    if(from === 'flagged'){ $id('flaggedReviewBtn').click(); return; }
     if(from === 'weak'){
       const sel = $id('adaptiveLength');
       if(![...sel.options].some(o => +o.value === n)){ const o = document.createElement('option'); o.value = String(n); o.textContent = String(n); sel.appendChild(o); }

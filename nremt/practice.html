@@ -31,6 +31,7 @@
      page's own inline script waits for DOMContentLoaded. -->
 <script src="assets/question-ids.js" defer></script>
 <script src="assets/tei-items.js" defer></script>
+<script src="assets/tool-results.js" defer></script>
 <script src="../assets/report-question.js" defer></script>
 <script src="../assets/errors.js" defer></script>
 <script src="../assets/account.js" defer></script>
@@ -138,6 +139,12 @@
 <div class="pp-mbar" id="ppMbar"><p class="pp-mbar-t" id="ppMbarT" aria-hidden="true"></p><button type="button" class="pp-mbar-go" id="ppMbarGo">Start</button></div>
 </div>
 <!-- practice-panel:end -->
+<!-- Review extras (docs/set-step.md) -->
+<div class="nr-revx" id="nrRevX" hidden>
+<section class="cx-card cx-queue nr-revlv"><div class="nr-levels" data-due-levels hidden></div></section>
+<section class="cx-card cx-toolq" data-tool-queue hidden aria-live="polite"></section>
+<script>(function(){var x=document.getElementById('nrRevX'),s=document.getElementById('ppSet');if(!x||!s)return;function f(){x.hidden=s.getAttribute('data-mode')!=='rev';}new MutationObserver(f).observe(s,{attributes:true,attributeFilter:['data-mode']});f();})();</script>
+</div>
 <div class="pp-engine">
         <!-- One builder (docs/course-shell.md, W-C): pick a mode, a topic, a
              length, Start. Each mode keeps its own engine button

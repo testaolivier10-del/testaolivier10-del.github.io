@@ -14,3 +14,17 @@ Account", artboard Practice-Sets.dc.html.
 - Kept: every question type, flags, explanations, the count, End session, explanations-at-the-end mode. Exams and
   unit tests (exams.html) and printed worksheets keep every question of a set on one page (owner agreed with the
   recommendation for timed exams).
+
+## NREMT practice layout and Review in one place (owner 2026-12-12)
+
+- NREMT practice sessions use the shared flat layout: `sessionLayout(flat)` in `nremt/practice-engine.js` moves the
+  progress row, jump numbers and End session into `.nr-bar` above a centered 820 px column (`#quizScreen.nr-flat`,
+  rules at the end of `nremt/practice.css`). Timed and adaptive exams keep the rail with the timer.
+- `nremt/review.html` is now only a redirect: a plain visit opens `practice.html?m=rev`; `go=1` / `start=spaced`
+  open `practice.html?go=1&from=due` (domain and n kept); `mode=flagged` opens `?go=1&from=flagged`. Its levels
+  chart and tool misses sit under the panel in `#nrRevX`, shown only while the Review tile is picked.
+- Review's "Questions from" offers Due for review and Flagged in every course (`practice-panel.js`, `A.flagged()`).
+  BANK courses run flagged questions in place (`from=flagged`, `only: true` serves exact questions, not whole sets);
+  Org Chem opens `practice.html?mode=flagged`; NREMT clicks its engine's flagged review. Flags never unflag
+  themselves (open question to the owner).
+- Org Chem still has its own `review.html` (Daily Rounds, Review debt); not part of this change.

@@ -92,6 +92,8 @@
     A.missed = function(){ var m = readJson('nremt_exam100_missed', []); return Array.isArray(m) ? m.length : 0; };
     A.weak = function(){ return [1]; };
   }
+  /* Flagged questions, for Review's second source (owner 2026-12-12). */
+  A.flagged = function(){ if(BANK) return W.LevlFlags ? W.LevlFlags.count(C.course) : 0; var f = readJson(fam === 'ochem' ? 'ochem_flagged_v1' : 'nremt_exam100_flagged', []); return Array.isArray(f) ? f.length : Object.keys(f || {}).length; };
   /* New flashcards left today: the deck's daily allowance less the cards already introduced today (the
      schedulers' own store, { fresh: { day, n } }). */
   A.newToday = function(){
@@ -146,7 +148,7 @@
   function defaultsOf(m){
     if(m === 'set') return { from: 'new', units: [], topic: '', practice: '', qt: ANP ? [] : '', diff: fam === 'nremt' ? 'all' : '', level: '',
       n: C.counts.indexOf(10) > -1 ? 10 : C.counts[0], timer: 'off', expl: 'each' };
-    if(m === 'rev') return { units: [], topic: '', n: 0 };
+    if(m === 'rev') return { src: 'due', units: [], topic: '', n: 0 };
     if(m === 'fc') return { src: 'all', units: [], topic: '', nw: BANK ? 20 : 20, kinds: (C.kinds || []).map(function(k){ return k[0]; }) };
     if(m === 'exam') return { ek: AP ? 'full' : EK0, units: [], n: AP ? 20 : ANP ? 20 : fam === 'ochem' ? 20 : 0, timing: 'std', qt: ANP ? [] : '', diff: fam === 'nremt' ? 'all' : '', practice: '', level: '' };
     if(m === 'frq') return { type: '', unit: '', id: '' };
@@ -433,10 +435,12 @@
     }
     if(m === 'rev'){
       var due = A.due();
-      h += cell('from', 'Questions from', '', '<div class="pp-chips">' + chip('rsrc', 'due', 'Due for review · ' + fmt(due), true, false) + '</div>', 'Each comes back right before you would forget it');
+      var fl = s.src === 'flag';
+      h += cell('from', 'Questions from', '', '<div class="pp-chips">' + chip('rsrc', 'due', 'Due for review · ' + fmt(due), !fl, false) + chip('rsrc', 'flag', 'Flagged · ' + fmt(A.flagged()), fl, false) + '</div>', fl ? 'Questions you flagged; they stay until you unflag them' : 'Each comes back right before you would forget it');
+      if(fl && !BANK){ h += cell('units', 'Questions', '', '<p class="pp-why">Every question you flagged, in the order you flagged them</p>'); return col(m, h); }
       h += cell('units', C.unitWord === 'Units' ? 'Unit' : C.unitWord === 'Domains' ? 'Domain' : 'Chapter', '', unitPicker(m, false));
       w = why(m, 'topic'); h += cell('topic', 'Topic', w, BANK ? topicPicker(m, !!w) : select('topic', 'Topic', [{ v: '', t: 'Every topic' }], '', true));
-      h += cell('n', 'How many', '', chips('n', [[0, 'All ' + fmt(due) + ' due'], [10, '10'], [20, '20']], function(v){ return +v === s.n; }, false));
+      h += cell('n', 'How many', '', chips('n', [[0, fl ? 'All ' + fmt(A.flagged()) + ' flagged' : 'All ' + fmt(due) + ' due'], [10, '10'], [20, '20']], function(v){ return +v === s.n; }, false));
       return col(m, h);
     }
     if(m === 'fc'){
@@ -586,8 +590,13 @@
     }
     if(m === 'rev'){
       var due = A.due(), href2;
+      if(s.src === 'flag'){
+        var nf = A.flagged();
+        href2 = BANK ? 'practice.html' + query({ go: 1, from: 'flagged', units: s.units.join(','), topic: s.topic, n: s.n }) : 'practice.html' + query(fam === 'ochem' ? { mode: 'flagged' } : { go: 1, from: 'flagged' });
+        return { title: nf ? (s.n && s.n < nf ? s.n + ' of your ' + fmt(nf) : fmt(nf)) + ' flagged questions' : 'Nothing is flagged', line: nf ? 'Every question you flagged, with the answer and explanation after each one.' : 'Flag a question in any session to come back to it here.', cta: 'Start review', href: href2, off: !nf };
+      }
       if(BANK) href2 = 'practice.html' + query({ go: 1, from: 'due', units: s.units.join(','), topic: s.topic, n: s.n });
-      else href2 = 'review.html' + query(fam === 'ochem' ? { go: 1, chapter: s.units[0] || '', n: s.n || '' } : { go: 1, domain: s.units[0] || '', n: s.n || '' });
+      else href2 = fam === 'ochem' ? 'review.html' + query({ go: 1, chapter: s.units[0] || '', n: s.n || '' }) : 'practice.html' + query({ go: 1, from: 'due', domain: s.units[0] || '', n: s.n || '' });
       var t2 = s.n ? s.n + ' review questions' : 'All ' + fmt(due) + ' due questions';
       var scope = s.units.length || s.topic ? 'From ' + where(s) + '. ' : '';
       return { title: due ? t2 : 'Nothing is due right now', line: due ? scope + 'Each comes back right before you would forget it.' : 'Questions you answer come back here when they are due.', cta: 'Start review', href: href2, off: !due };
@@ -687,6 +696,7 @@
     var ids = null, order = null, weakT = null, studied = null, mode = 'build';
     if(s.from === 'due'){ var q = Core.reviewQueue(), rank = {}; q.forEach(function(id, i){ rank[id] = i; }); ids = rank; order = function(steps){ return steps.slice().sort(function(a, b){ return first(a) - first(b); }); function first(b){ return Math.min.apply(null, b.items.map(function(x){ return x.id in rank ? rank[x.id] : 1e9; })); } }; }
     else if(s.from === 'missed'){ ids = {}; Core.missed().forEach(function(id){ ids[id] = 1; }); mode = 'missed'; }
+    else if(s.from === 'flagged'){ ids = {}; (W.LevlFlags ? W.LevlFlags.list(C.course) : []).forEach(function(id){ ids[id] = 1; }); }
     else if(s.from === 'weak'){ weakT = {}; A.weak().forEach(function(x){ weakT[x.id] = 1; }); if(ANP && Core.weakestCore) Core.weakestCore(2).filter(function(x){ return x.value < 0.8; }).forEach(function(x){ weakT['core:' + x.id] = 1; }); }
     else if(s.from === 'studied'){ studied = {}; A.studied().forEach(function(t){ studied[t] = 1; }); }
     var units = s.units, topic = s.topic, prac = s.practice;
@@ -707,18 +717,18 @@
       }
       return true;
     };
-    return { pick: pick, count: s.n, mode: mode, order: order, label: label, defer: s.expl === 'end' };
+    return { pick: pick, count: s.n, mode: mode, order: order, label: label, defer: s.expl === 'end', only: s.from === 'flagged' };
   }
   /* go=1 on practice.html: run it as soon as the engine has its index. */
   function goRun(){
     wrap.classList.add('is-go');
     var s = parseSet(URLP, defaultsOf('set'));
-    if(URLP.get('from') === 'due') s.from = 'due';
+    if(/^(due|flagged)$/.test(URLP.get('from'))) s.from = URLP.get('from');
     hook().then(function(H){
       // A link with topics= is a teacher's assignment: the panel's own summary does not describe it.
       var label = s.topics.length ? (s.from === 'missed' ? 'Assigned review' : 'Assigned practice' + (s.n ? ' · ' + s.n + ' questions' : '')) : current ? current.title + ' · ' + current.line : 'Practice';
       var ok = H.run(runOpts(s, H, label));
-      if(!ok){ wrap.classList.remove('is-go'); H.setup(); clean(); note(s.from === 'missed' ? 'Nothing to redo right now: you have no missed questions here.' : 'No questions match those settings yet. Loosen one of them.'); }
+      if(!ok){ wrap.classList.remove('is-go'); H.setup(); clean(); note(s.from === 'flagged' ? 'Nothing is flagged here yet.' : s.from === 'missed' ? 'Nothing to redo right now: you have no missed questions here.' : 'No questions match those settings yet. Loosen one of them.'); }
       else startClock();
     });
   }
@@ -811,7 +821,7 @@
     if(k === 'qt' && ANP) s.qt = v === '' ? [] : has(s.qt, v) ? s.qt.filter(function(x){ return x !== v; }) : s.qt.concat(v);
     else if(k === 'kinds'){ s.kinds = has(s.kinds, v) ? s.kinds.filter(function(x){ return x !== v; }) : s.kinds.concat(v); if(!s.kinds.length) s.kinds = [v]; }
     else if(k === 'n' || k === 'nw' || k === 'weeks') s[k] = +v;
-    else if(k === 'rsrc') return;
+    else if(k === 'rsrc'){ s.src = v; if(v === 'flag' && !BANK){ s.units = []; s.topic = ''; } }
     else if(k === 'ek'){ s.ek = v; s.units = []; s.n = AP && v === 'unit' ? 0 : 20; }
     else if(k === 'timer'){ s.timer = v; if(v !== 'off' && s.expl === 'each' && BANK) s.expl = 'end'; }   // as the mockup: a timer explains at the end
     else s[k] = v;
