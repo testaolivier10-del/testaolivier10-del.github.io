@@ -22,7 +22,7 @@ Account", artboard Practice-Sets.dc.html.
   rules at the end of `nremt/practice.css`). Timed and adaptive exams keep the rail with the timer.
 - `nremt/review.html` is now only a redirect: a plain visit opens `practice.html?m=rev`; `go=1` / `start=spaced`
   open `practice.html?go=1&from=due` (domain and n kept); `mode=flagged` opens `?go=1&from=flagged`. Its levels
-  chart and tool misses sit under the panel in `#nrRevX`, shown only while the Review tile is picked.
+  chart and "From the tools" list were removed (owner 2026-12-13); tool misses still record in each tool.
 - Review's "Questions from" offers Due for review and Flagged in every course (`practice-panel.js`, `A.flagged()`).
   BANK courses run flagged questions in place (`from=flagged`, `only: true` serves exact questions, not whole sets);
   Org Chem opens `practice.html?mode=flagged`; NREMT clicks its engine's flagged review. Flags never unflag
