@@ -937,6 +937,15 @@
     }
     watch();
     if(GO && BANK && URLP.get('ps')){ wrap.classList.add('is-go'); loadScript('/assets/path-run.js').then(function(){ W.LevlPathRun.start({ C: C, hook: hook, engine: engine }); }); }
+    /* NREMT and Org Chem path stops (owner 2026-12-13): their engines start from the address, so n= becomes what is
+       left of the stop before they read it, and path-run counts the answers. */
+    else if(GO && (fam === 'nremt' || fam === 'ochem') && URLP.get('ps')){
+      var P0 = new URLSearchParams(location.search), prk = (doc.body.getAttribute('data-course') || C.course) + '|' + URLP.get('ps'), prs = {};
+      try{ prs = JSON.parse(localStorage.getItem('levlprep_pathrun_v1') || '{}') || {}; }catch(e){}
+      var prr = prs[prk];
+      if(prr && prr.lite && !prr.end){ var u = new URLSearchParams(location.search); u.set('n', Math.max(1, prr.n - Object.keys(prr.ans || {}).length)); try{ history.replaceState(null, '', location.pathname + '?' + u.toString()); }catch(e){} }
+      loadScript('/assets/path-run.js').then(function(){ W.LevlPathRun.start({ C: C, engine: engine, lite: true, params: P0 }); });
+    }
     else if(GO && BANK) goRun();
     else if(GO && URLP.get('timer')) startClock();
     if(GO && !BANK) A.ready.then(function(){ setTimeout(function(){ if(!running()) clean(); }, 400); });

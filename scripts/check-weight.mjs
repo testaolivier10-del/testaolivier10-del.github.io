@@ -300,7 +300,9 @@ const SHELL_BUDGETS = [
      assignment card is up and reads topics= for assigned practice; measured 57.5 KB. */
   /* 57.7 -> 58.1 (Review's Flagged source, owner 2026-12-12): practice-panel.js offers Due or Flagged in every
      course and runs flagged questions in place; measured 58.0 KB. */
-  ['assets/course', 58.1],
+  /* 58.1 -> 58.6 (owner 2026-12-13): NREMT and Org Chem path stops run themselves (path.js liteUrl and its chapter
+     to topic-area map, practice-panel.js starting path-run in lite mode); measured 58.3 KB. */
+  ['assets/course', 58.6],
   /* 52.1 -> 56.6 (score card v3, 2026-11-07): study.js end() and the .cx-endp3 styles (56.4 measured before this
      branch), plus card-loader.js and the card's Tool Studio fixes for FRQ, justify and NREMT scenarios; measured 56.6. */
   /* 52.1 -> 56.5 (score card v3, owner 2026-11-07, docs/score-card.md): LevlStudy.end, miss and the .cx-endp3 styles; measured 56.4 KB. */

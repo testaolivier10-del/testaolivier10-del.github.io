@@ -260,7 +260,7 @@ test('links: each course’s real practice, review and exam pages with the param
   assert.equal(M.href('ochem', { kind: 'exam', spec: { unit: 'substitution-elimination' } }), 'exams.html?go=1&kind=chapter&chapter=substitution-elimination');
   assert.equal(M.href('ochem', { kind: 'exam', spec: {} }), 'exams.html?go=1&kind=final');
   assert.equal(M.href('nremt', pr(['pharmacology'])), 'practice.html?go=1&from=new&area=' + encodeURIComponent('system:Cardiac & Medical') + '&n=10', 'the topic area drill, the teacher’s count');
-  assert.equal(M.href('nremt', { kind: 'review', spec: {} }), 'review.html?start=review');
+  assert.equal(M.href('nremt', { kind: 'review', spec: {} }), 'practice.html?go=1&from=due');
   assert.equal(M.href('nremt', { kind: 'exam', spec: {} }), 'exams.html?go=1&exam=full');
   // The pages really read those parameters.
   assert.match(readFileSync('assets/course/practice-panel.js', 'utf8'), /p\.get\('topics'\)[\s\S]*has\(s\.topics, x\.topic\)/);

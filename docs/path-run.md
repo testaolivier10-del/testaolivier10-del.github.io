@@ -28,3 +28,17 @@ is in the address), `assets/course/path.js` (`runUrl`, `prog`, `goNext`, review 
 A topic's "Improve it" button on the path starts its 8 questions straight away (AP® and A&P): `ps=imp:<topic>`.
 assets/path-run.js treats `imp:` runs as extra practice: the done bar says "Practice done" with Back to path, and no
 path stop is ticked off. NREMT and Org Chem still open their own Practice for the topic.
+
+## NREMT and Org Chem stops, and no review pages (owner 2026-12-13)
+
+- Practice and mixed review stops in NREMT and Org Chem run themselves too, through each course's own go=1 start:
+  NREMT `practice.html?go=1&area=system:<area>&n=8` (a chapter practises its topic area, `NR_AREA` in path.js;
+  chapters 5 to 8 and mixed reviews take the exam mix), Org Chem `practice.html?go=1&topics=<ids>&n=8`
+  (reviews add `from=studied`). With `ps=` the panel loads path-run in lite mode: the engine picks the questions,
+  path-run counts answers (any question, once), shows the bar, and ends the stop at n. On a return the panel sets
+  n= to what is left before the engine reads it. Improve it uses the same route.
+- No course has a Review page any more. Every AP® course's and A&P's review.html, and NREMT's, only redirects:
+  a plain visit to `practice.html?m=rev`, go=1 or start= to `practice.html?go=1&from=due`, mode=flagged to
+  `from=flagged`. Org Chem's review.html is kept only to run the due concepts (`?go=1`, its own engine); any other
+  visit, an empty queue and its way out go to `practice.html?m=rev`. Teacher review assignments link to
+  `practice.html?go=1&from=due`.

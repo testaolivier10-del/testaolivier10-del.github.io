@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://levlprep.com/nremt/practice.html">
 <script>/* Review runs on Practice now (owner 2026-12-12): this page sends its visitors there, keeping the panel's
    go=1, domain and n, and opening the Review tile otherwise. */
-(function(){var p=new URLSearchParams(location.search),q='?m=rev';if(p.get('go')==='1'||p.get('start')==='spaced'){q='?go=1&from=due';if(p.get('domain'))q+='&domain='+encodeURIComponent(p.get('domain'));if(p.get('n'))q+='&n='+encodeURIComponent(p.get('n'));}else if(p.get('mode')==='flagged'){q='?go=1&from=flagged';}location.replace('practice.html'+q+location.hash);})();</script>
+(function(){var p=new URLSearchParams(location.search),q='?m=rev';if(p.get('go')==='1'||p.get('start')==='spaced'||p.get('start')==='review'){q='?go=1&from=due';if(p.get('domain'))q+='&domain='+encodeURIComponent(p.get('domain'));if(p.get('n'))q+='&n='+encodeURIComponent(p.get('n'));}else if(p.get('mode')==='flagged'){q='?go=1&from=flagged';}location.replace('practice.html'+q+location.hash);})();</script>
 <meta http-equiv="refresh" content="0; url=practice.html?m=rev">
 </head>
 <body><p><a href="practice.html?m=rev">Review is now in Practice.</a></p></body>

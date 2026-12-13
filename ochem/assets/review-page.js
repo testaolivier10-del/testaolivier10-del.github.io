@@ -50,6 +50,9 @@
   function fillClass(s){ return s < 0.45 ? 'low' : s < 0.70 ? 'mid' : s < 0.88 ? '' : 'high'; }
   function plural(n, w){ return n + ' ' + w + (n === 1 ? '' : 's'); }
 
+  /* This page only runs a review now (owner 2026-12-13): Review lives in Practice like every course, so a plain
+     visit, an empty queue and the way out all go to practice.html?m=rev. */
+  function toPractice(){ location.replace('practice.html?m=rev'); }
   function show(view){
     homeEl.hidden    = view !== 'home';
     sessionEl.hidden = view !== 'session';
@@ -227,7 +230,7 @@
       retry: missQ ? { href: 'practice.html?mode=mistakes', label: missQ === 1 ? 'Retry 1 miss' : 'Retry ' + missQ + ' misses' } : null,
       // One next step (assets/next-step.js): what is still due here comes first.
       stepHtml: window.LevlNextStep ? LevlNextStep('ochem', { concepts: Object.keys(S.conceptsTouched),
-        due: { n: stillDue.today.length, noun: 'concept', act: startSession }, also: [{ label: 'Back to the queue', act: render }] }) : ''
+        due: { n: stillDue.today.length, noun: 'concept', act: startSession }, also: [{ label: 'Back to Practice', act: toPractice }] }) : ''
     });
 
     doneEl.innerHTML = html;
@@ -253,7 +256,7 @@
         // actually be asked when they tap it.
         due: (q.today || []).length,
         label: 'Organic Chemistry',
-        url: '/ochem/review.html'
+        url: '/ochem/review.html?go=1'
       });
     }
     // Leeches are held out of the queue entirely, so they must not also show
@@ -353,7 +356,7 @@
 
   quitBtn.addEventListener('click', function(){
     var S = runner.state();
-    if(!S || S.asked === 0){ render(); return; }
+    if(!S || S.asked === 0){ toPractice(); return; }
     runner.finish();
   });
 
@@ -364,7 +367,7 @@
     if(/[?&]go=1/.test(location.search)){
       pick = readPick();
       try{ history.replaceState(null, '', location.pathname); }catch(e){}
-      var go = homeEl.querySelector('#startReview'); if(go) go.click();
-    }
+      var go = homeEl.querySelector('#startReview'); if(go) go.click(); else toPractice();
+    } else toPractice();
   });
 })();

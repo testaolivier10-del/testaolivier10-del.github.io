@@ -216,7 +216,7 @@
     var s = a.spec || {}, t = s.topics || [], n = a.kind === 'mastery' ? (s.min | 0) || 10 : (s.count | 0) || 0;
     var enc = encodeURIComponent, list = t.map(enc).join(',');
     if(course === 'nremt'){
-      if(a.kind === 'review') return 'review.html?start=review';
+      if(a.kind === 'review') return 'practice.html?go=1&from=due';
       if(a.kind === 'exam') return 'exams.html?go=1&exam=full';
       var area = t.length ? nremtArea(t[0]) : null;
       return 'practice.html?go=1&from=new' + (area ? '&area=' + enc('system:' + area) : '') + '&n=' + (n || 20);
@@ -231,7 +231,7 @@
       if(a.kind === 'exam') return 'exams.html?go=1' + (s.unit ? '&mode=system&chapter=' + enc(s.unit) : '&mode=final');
       return t.length ? 'practice.html?go=1&from=new&topics=' + list + '&n=' + (n || 10) : 'practice.html';
     }
-    if(a.kind === 'review') return 'review.html';
+    if(a.kind === 'review') return 'practice.html?go=1&from=due';
     if(a.kind === 'exam') return 'exams.html' + (s.unit ? '?unit=' + encodeURIComponent(s.unit) : '?mode=full');
     if(a.kind === 'frq') return s.frq ? 'frq/' + encodeURIComponent(s.frq) + '.html' : 'frq.html';
     if(s.unit && !t.length) return 'practice.html' + q1('unit', s.unit);

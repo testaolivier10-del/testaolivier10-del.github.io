@@ -207,14 +207,25 @@
   function runUrl(s, tids, n, kind){ return abs(D.practice) + '?go=1&ps=' + encodeURIComponent(s.id) + '&topics=' + tids.map(encodeURIComponent).join(',') + '&n=' + n + '&kind=' + kind + '&pt=' + encodeURIComponent(stopTitle(s)); }
   /* "Improve it" starts the 8 questions straight away, like a path stop (owner 2026-12-13); ps=imp:<topic> tells
      assets/path-run.js it is extra practice, not a stop to tick off. NREMT and Org Chem open their own Practice. */
-  function improveUrl(t){ return D.practice && (D.kind === 'ap' || D.kind === 'anp') ? abs(D.practice) + '?go=1&ps=' + encodeURIComponent('imp:' + t.id) + '&topics=' + encodeURIComponent(t.id) + '&n=8&kind=practice&pt=' + encodeURIComponent('Improve: ' + tName(t)) : practiceUrl(t); }
+  function improveUrl(t){ return D.practice && (D.kind === 'ap' || D.kind === 'anp') ? abs(D.practice) + '?go=1&ps=' + encodeURIComponent('imp:' + t.id) + '&topics=' + encodeURIComponent(t.id) + '&n=8&kind=practice&pt=' + encodeURIComponent('Improve: ' + tName(t)) : lite() ? liteUrl({ id: 'imp:' + t.id, title: 'Improve: ' + tName(t) }, [t.id], 8, 'practice') : practiceUrl(t); }
+  /* NREMT and Org Chem stops run themselves too (owner 2026-12-13): their Practice starts at once with ps= and the
+     path bar (assets/path-run.js, lite mode: it counts answers, the engine picks the questions). NREMT questions are
+     tagged by topic area, not chapter, so a chapter practises its area (NR_AREA; chapters 5 to 8 and mixed reviews
+     take the exam mix). */
+  var NR_AREA = { 1: 'EMS Operations', 2: 'EMS Operations', 3: 'EMS Operations', 4: 'EMS Operations', 9: 'Airway & Respiratory', 10: 'Airway & Respiratory', 11: 'Assessment', 12: 'Assessment', 13: 'Assessment', 14: 'Assessment', 15: 'Assessment', 16: 'Assessment', 17: 'EMS Operations', 18: 'Cardiac & Medical', 19: 'Airway & Respiratory', 20: 'Cardiac & Medical', 21: 'Cardiac & Medical', 22: 'Cardiac & Medical', 23: 'Cardiac & Medical', 24: 'Cardiac & Medical', 25: 'Cardiac & Medical', 26: 'Cardiac & Medical', 27: 'Cardiac & Medical', 28: 'Cardiac & Medical', 29: 'Trauma', 30: 'Trauma', 31: 'Trauma', 32: 'Trauma', 33: 'Trauma', 34: 'Trauma', 35: 'Cardiac & Medical', 36: 'OB/Peds & Special Populations', 37: 'OB/Peds & Special Populations', 38: 'EMS Operations', 39: 'EMS Operations', 40: 'EMS Operations' };
+  function liteUrl(s, tids, n, kind){
+    var t = BY[tids[0]], q = '&ps=' + encodeURIComponent(s.id) + '&kind=' + kind + '&pt=' + encodeURIComponent(stopTitle(s));
+    if(D.kind === 'nremt'){ var a = t && NR_AREA[+t.n]; return abs(D.practice) + '?go=1' + (a && kind !== 'review' ? '&area=' + encodeURIComponent('system:' + a) : '') + '&n=' + n + q; }
+    return abs(D.practice) + '?go=1' + (kind === 'review' ? '&from=studied' : '') + '&topics=' + tids.map(encodeURIComponent).join(',') + '&n=' + n + q;
+  }
+  function lite(){ return D.practice && (D.kind === 'nremt' || D.kind === 'ochem'); }
   function prog(s){ var r = s && s.id ? (parse('levlprep_pathrun_v1') || {})[KEY + '|' + s.id] : null; if(!r || !r.ids || r.end) return null; var a = r.ids.filter(function(q){ return r.ans && r.ans[q]; }).length; return a ? { a: a, t: r.ids.length } : null; }
   function stopUrl(s){
     if(!s) return '';
     if(s.kind === 'topic') return startUrl(BY[s.id]);
-    if(s.kind === 'review') return s.tids && s.tids.length && D.practice && (D.kind === 'ap' || D.kind === 'anp') ? runUrl(s, s.tids, 12, 'review') : abs(D.review);
+    if(s.kind === 'review') return s.tids && s.tids.length && D.practice && (D.kind === 'ap' || D.kind === 'anp') ? runUrl(s, s.tids, 12, 'review') : s.tids && s.tids.length && lite() ? liteUrl(s, s.tids, 12, 'review') : abs(D.review);
     if(s.kind === 'test') return s.url;
-    if(s.kind === 'mix') return s.timed ? (abs(D.exams) || abs(D.practice)) : s.tid && BY[s.tid] ? ((D.kind === 'ap' || D.kind === 'anp') && s.id ? runUrl(s, [s.tid], 8, 'practice') : practiceUrl(BY[s.tid])) : abs(D.practice);
+    if(s.kind === 'mix') return s.timed ? (abs(D.exams) || abs(D.practice)) : s.tid && BY[s.tid] ? ((D.kind === 'ap' || D.kind === 'anp') && s.id ? runUrl(s, [s.tid], 8, 'practice') : lite() && s.id ? liteUrl(s, [s.tid], 8, 'practice') : practiceUrl(BY[s.tid])) : abs(D.practice);
     if(s.kind === 'frq') return s.url;
     if(s.kind === 'unit'){ var cs = courseUnits().filter(function(c){ return c.u === s.u; })[0], t = T.filter(function(x){ return (cs ? x.i >= cs.from && x.i <= cs.to : x.u === s.u) && !isF(x.id); })[0]; return t ? startUrl(t) : ''; }
     if(s.kind === 'finish' || s.kind === 'exam') return abs(D.exams) || abs(D.review);

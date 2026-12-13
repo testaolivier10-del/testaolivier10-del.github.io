@@ -313,15 +313,14 @@ results.push(await anpFlow('/anatomy-physiology/practice.html (flow)', async (pa
   const want = ['blood-why.json', 'blood.json', 'index.json'];
   if (bank.slice().sort().join() !== want.join()) problems.push(`fetched ${bank.join(', ')}; expected only ${want.join(', ')}`);
 }));
-results.push(await anpFlow('/anatomy-physiology/review.html (flow)', async (page, bank, problems) => {
+// Review runs in Practice now (owner 2026-12-13): review.html redirects, so the due flow starts at practice.html.
+results.push(await anpFlow('/anatomy-physiology/practice.html?go=1&from=due (flow)', async (page, bank, problems) => {
   // One due miss from the urinary chapter, written the way AnpCore stores it.
   await page.addInitScript(() => {
     const t = Date.now() - 60000;
     localStorage.setItem('anp_progress_v1', JSON.stringify({ v: 1, q: { 'anp-nephron-1': { t: 'nephron', k: [], l: 'r', d: 1, n: 1, c: 0, right: 0, seen: t, due: t, ivl: 0, ease: 2.3, lapses: 1, src: 'q' } }, lessons: {} }));
   });
-  await page.goto(ORIGIN + '/anatomy-physiology/review.html', { waitUntil: 'load', timeout: 30000 });
-  await page.waitForSelector('#app button[data-n]', { timeout: 15000 });
-  await page.click('#app button[data-n]');
+  await page.goto(ORIGIN + '/anatomy-physiology/practice.html?go=1&from=due', { waitUntil: 'load', timeout: 30000 });
   await page.waitForSelector('.anp-pr-stage .anp-q', { timeout: 15000 });
   await answerOne(page);
   await page.waitForSelector('.anp-q-feedback .anp-verdict', { timeout: 15000 });
