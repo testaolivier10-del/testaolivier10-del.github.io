@@ -260,7 +260,7 @@ button.o.ok{border-color:var(--ok);background:var(--okbg)}button.o.no{border-col
     return '<div class="links">'+
       (L.path?'<a href="'+esc(L.path)+'" class="first" data-u="'+esc(L.path)+'">Save your progress on a study path<small>Free on LevlPrep: see your mastery for this unit</small></a>':'')+
       (L.practice?'<a href="'+esc(L.practice)+'" data-u="'+esc(L.practice)+'">Keep practicing on LevlPrep<small>Every question explained, free questions daily</small></a>':'')+
-      (L.notes?'<a href="'+esc(L.notes)+'" data-u="'+esc(L.notes)+'">Read the notes for this topic<small>Free, no account needed</small></a>':'')+
+      (L.notes?'<a href="'+esc(L.notes)+'" data-u="'+esc(L.notes)+'">Read the notes for this topic<small>Free to read</small></a>':'')+
     '</div>';
   }
   function draw(){
