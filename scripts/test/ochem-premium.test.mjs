@@ -137,7 +137,8 @@ test('one free exam, taken when it starts', () => {
 const list = (dir) => readdirSync(dir).filter((f) => f.endsWith('.html')).map((f) => `${dir}/${f}`);
 const GATED = [
   ...list('ochem/lessons'), ...list('ochem/mechanisms'), ...list('ochem/tools'),
-  ...['tools', 'dashboard', 'learn', 'practice', 'review', 'exams'].map((p) => `ochem/${p}.html`),
+  // review.html is a redirect to Practice since 2026-12-13, so it loads nothing.
+  ...['tools', 'dashboard', 'learn', 'practice', 'exams'].map((p) => `ochem/${p}.html`),
 ];
 
 test('every gated page loads premium.js and ochem-premium.js, deferred, after account.js', () => {

@@ -70,7 +70,8 @@ test('pages.json: three free tools, five Premium; flashcards free; practice, rev
   for (const s of ['word-roots', 'feedback-loops', 'calculators', 'flashcards', 'dashboard']) assert.equal(premiumOf(s), undefined, s);
   for (const s of ['lab-practical', 'anatomy-3d', 'predict', 'pathways', 'graphs']) assert.equal(premiumOf(s), 'tools', s);
   assert.equal(premiumOf('practice'), 'question-bank');
-  assert.equal(premiumOf('review'), 'review');
+  // Review runs inside Practice now (owner 2026-12-13); review.html is a redirect with no pages.json entry.
+  assert.ok(![...PAGES.apps, ...PAGES.tools].some((e) => e.slug === 'review'));
   assert.equal(premiumOf('exams'), 'exams');
 });
 
