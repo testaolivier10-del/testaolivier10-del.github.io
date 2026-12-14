@@ -74,6 +74,9 @@ FRQ_GRADER = "on"
 # non-sensitive (no classroom.profile.emails), so Google needs no app verification. Needs GOOGLE_CLIENT_ID,
 # GOOGLE_CLIENT_SECRET and CLASS_SECRET; without them it stays off on its own. "off" to stop.
 CLASS_GOOGLE = "on"
+# The LevlPrep app in ChatGPT and Claude (docs/chatgpt-app.md): "off" keeps the tool list OpenAI reviewed (1.0.0);
+# "on" adds the difficulty and question_ids options and the card's More questions button. Turn on after approval.
+CHATGPT_APP_V2 = "off"
 # The new site host's test address (worker/site, docs/premium-vault.md), so the Premium vault answers
 # pages served there while levlprep.com still points at GitHub Pages. Remove after the cutover.
 SITE_PREVIEW_ORIGIN = "https://levlprep-site.testaolivier10.workers.dev"

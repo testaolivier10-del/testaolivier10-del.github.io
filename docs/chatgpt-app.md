@@ -34,14 +34,26 @@ Status file. Read this, not the chat history.
 
 ## Status
 
-- [x] Server, widget, data build, deploy step; tested locally (all tools, a bio table question and a calculus
-      MathML question clicked through in Chrome)
-- [ ] Merged and deployed (owner OK to merge)
-- [ ] Owner adds it in ChatGPT as a custom app (Settings, Apps, developer mode, server URL
-      `https://api.levlprep.com/mcp`, no auth) and tries it
-- [ ] Submission (owner, needs his OpenAI account and verification): name LevlPrep, privacy policy
-      https://levlprep.com/privacy.html, test prompts below, screenshots of the card
-- [x] Privacy page: one paragraph on the ChatGPT app (what it receives; nothing stored)
+- [x] Server, card, data build, deploy step (1.0.0, merged 2026-12-13)
+- [x] Added to the owner's ChatGPT as a custom app; card works in real ChatGPT
+- [x] Submitted to the ChatGPT directory 2026-12-14 (draft plugin_asdk_app_6b1f852f5dd4819187fe9a386dd1c7f5,
+      domain verified with `/.well-known/openai-apps-challenge` on api.levlprep.com, demo video unlisted on the
+      LevlPrep channel: https://youtu.be/lphF0D9M-Q4, package in `docs/chatgpt-app/levlprep-plugin.zip`)
+- [x] 1.1.0 (2026-12-14): every gap in `docs/chatgpt-app-gaps.md` marked fixed. 19,037 questions (was 12,446): NREMT
+      chapters joined to exam areas, select all and number questions, drawn graphs, math in tables. Better search
+      (synonyms, accents, rare words weigh more), no repeats, difficulty from the request, score back to the chat,
+      hint, Ask about this question, retry misses, keyboard, video and Quick Answer in notes, PostHog counts
+      (`app_connect`, `app_search`, `app_notes`, `app_practice`, `app_practice_limit`), an MCP session id per
+      connection for clients without a user id (Claude). Tests: `scripts/test/chatgpt-app.test.mjs`.
+- [ ] After OpenAI approves: set `CHATGPT_APP_V2 = "on"` in `worker/wrangler.toml` (difficulty and question_ids
+      options, More questions button), then rescan in the OpenAI portal. That changes the tool schemas, so it may
+      need another review; do it as one batch.
+- [ ] Later (docs/chatgpt-app-gaps.md): picture questions, typed expressions, ordering items, sign-in, teacher
+      "Assign this set", Claude directory listing (needs carousel screenshots).
+- [x] Privacy page: the app paragraph covers ChatGPT and Claude, the hashed id, the seen list and the counts.
+
+The card's address stays `ui://widget/levlprep-practice-v1.html` (the reviewed tool metadata names it). ChatGPT
+may keep the old card for a while; a reconnect or rescan loads the new one.
 
 ## Test prompts for review
 
