@@ -108,38 +108,8 @@
     });
   }
 
-  /* The flagged card: how many are flagged and one button that starts just
-     those (practice.html?mode=flagged opens straight into the session). It
-     mounts itself above Review and the dashboard (#app[data-slug="review"] or
-     "dashboard") and shows only when something is flagged. Flagged questions
-     are a Review job, so Practice no longer lists them (Olivier, 2026-10-26). */
-  var DIRS = { 'anatomy-physiology': 'anp', bio: 'apbio', chem: 'apchem', physics: 'apphys', calculus: 'apcalc', 'calculus-bc': 'apcalcbc', statistics: 'apstat', 'environmental-science': 'apenv', psychology: 'appsych', precalculus: 'apprecalc', macroeconomics: 'apmacro', microeconomics: 'apmicro', 'human-geography': 'aphug' };
-  function dashCard(){
-    var app = document.querySelector('#app[data-slug="dashboard"], #app[data-slug="review"]');
-    var course = DIRS[(location.pathname.split('/').filter(Boolean).slice(-2, -1)[0]) || ''];
-    if(!app || !course) return;
-    var card = document.getElementById('cx-flagcard');
-    if(!card){
-      card = document.createElement('p');
-      card.id = 'cx-flagcard';
-      card.className = 'cx-flagcard';
-      app.parentNode.insertBefore(card, app);
-      // Review: the card opens the main column, right under the band, and stays there when the page redraws.
-      if(app.getAttribute('data-slug') === 'review' && window.MutationObserver){
-        var place = function(){ var m = app.querySelector('.cx-main'); if(m && m.firstChild !== card) m.insertBefore(card, m.firstChild); };
-        place();
-        new MutationObserver(place).observe(app, { childList: true, subtree: true });
-      }
-    }
-    var n = count(course);
-    card.hidden = !n;
-    card.innerHTML = n ? ICON + '<span><b>' + (n === 1 ? '1 flagged question' : n + ' flagged questions') + '</b> They stay until you unflag them, from inside each question.</span><a class="btn-press sm" href="practice.html?mode=flagged">Review them</a>' : '';
-  }
-  function boot(){
-    dashCard();
-    window.addEventListener('storage', function(e){ if(!e.key || /_flagged_v1$/.test(e.key)) dashCard(); });
-  }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  /* No flagged card on Progress or anywhere else (owner 2026-12-14): flagged questions live in Practice, under
+     Review > Flagged (assets/course/practice-panel.js). */
 
   window.LevlFlags = { key: key, has: has, list: list, count: count, toggle: toggle, attach: attach, examList: examList, markNav: markNav };
 })();
