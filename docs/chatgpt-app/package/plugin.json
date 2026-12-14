@@ -1,53 +1,134 @@
 {
   "name": "levlprep",
   "version": "1.0.0",
-  "description": "Free notes and practice questions with every answer explained for NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses.",
-  "author": { "name": "Olivier Testa", "email": "hello@levlprep.com", "url": "https://levlprep.com" },
+  "description": "Notes and practice questions with every answer explained for NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses.",
+  "author": {
+    "name": "Olivier Testa",
+    "email": "hello@levlprep.com",
+    "url": "https://levlprep.com"
+  },
   "homepage": "https://levlprep.com",
   "license": "Proprietary",
-  "keywords": ["study", "practice questions", "AP", "NREMT", "EMT", "organic chemistry", "anatomy", "test prep"],
+  "keywords": [
+    "study",
+    "practice questions",
+    "AP",
+    "NREMT",
+    "EMT",
+    "organic chemistry",
+    "anatomy",
+    "test prep"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "LevlPrep",
-        "shortDescription": "Practice with every answer explained",
-        "longDescription": "LevlPrep is a free study site for hard subjects: NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses (Biology, Chemistry, Physics 1, Calculus AB and BC, Precalculus, Statistics, Environmental Science, Psychology, Macroeconomics, Microeconomics and Human Geography).\n\nIn ChatGPT, LevlPrep finds the topic you are studying, explains it from LevlPrep's notes, and quizzes you in an interactive card: pick an answer, check it, and see why every choice is right or wrong. Questions include data tables and real math. You get 15 free practice questions a day here, the same as on the free site.\n\nTo keep going, LevlPrep links to the topic's notes, its practice page and a free study path on levlprep.com.",
+        "shortDescription": "Quizzes with answers explained",
+        "longDescription": "LevlPrep is a study site for hard subjects: NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses (Biology, Chemistry, Physics 1, Calculus AB and BC, Precalculus, Statistics, Environmental Science, Psychology, Macroeconomics, Microeconomics and Human Geography).\n\nIn ChatGPT, LevlPrep finds the topic you are studying, explains it from LevlPrep's notes, and quizzes you in an interactive card: pick an answer, check it, and see why every choice is right or wrong. Questions include data tables and real math. You can practice up to 15 questions a day here.\n\nTo keep going, LevlPrep links to the topic's notes, its practice page and a study path on levlprep.com.",
         "developerName": "Olivier Testa",
-        "category": "Education",
+        "category": "Education & Research",
         "websiteURL": "https://levlprep.com",
         "supportURL": "https://levlprep.com/about.html",
         "privacyPolicyURL": "https://levlprep.com/privacy.html",
         "termsOfServiceURL": "https://levlprep.com/terms.html",
-        "defaultPrompt": ["Quiz me on SN1 reactions", "Give me 3 AP Bio questions on cellular respiration", "Explain the NREMT primary assessment"],
+        "defaultPrompt": [
+          "Quiz me on SN1 reactions",
+          "Give me 3 AP Bio questions on cellular respiration",
+          "Explain the NREMT primary assessment"
+        ],
         "brandColor": "#16332E",
         "brandColorDark": "#FFD43B",
-        "logo": "assets/logo.png",
-        "logoDark": "assets/logo-dark.png",
-        "composerIcon": "assets/composer-icon.png",
-        "composerIconDark": "assets/composer-icon-dark.png"
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png",
+        "composerIcon": "./assets/composer-icon.png",
+        "composerIconDark": "./assets/composer-icon-dark.png"
       },
       "review": {
         "test_cases": {
           "positive": [
-            { "prompt": "Quiz me on SN1 reactions with LevlPrep.", "expected": "Calls practice_questions (or search_topics then practice_questions) for Organic Chemistry, SN1, and shows the practice card. The reply lists what the questions ask and does not give the answers." },
-            { "prompt": "Explain the primary assessment for the NREMT.", "expected": "Calls get_notes for NREMT-EMT, Primary Assessment and replies with the summary and the link to the full notes." },
-            { "prompt": "Give me 3 AP Bio questions on cellular respiration.", "expected": "Shows the card with 3 AP Biology Cellular Respiration questions; picking an answer and pressing Check marks it and shows every option's explanation." },
-            { "prompt": "Practice derivatives of ln x for AP Calc.", "expected": "Shows the card with AP Calculus AB questions whose math is drawn correctly." },
-            { "prompt": "What LevlPrep topics cover supply and demand?", "expected": "Calls search_topics and lists AP Macroeconomics and Microeconomics topics with their notes links." }
+            {
+              "description": "Quiz on an organic chemistry topic",
+              "prompt": "Quiz me on SN1 reactions with LevlPrep.",
+              "tools_triggered": "search_topics, practice_questions",
+              "expected_behavior": "Calls practice_questions (or search_topics then practice_questions) for Organic Chemistry, SN1, and shows the practice card. The reply lists what the questions ask and does not give the answers."
+            },
+            {
+              "description": "Explain an NREMT topic from the notes",
+              "prompt": "Explain the primary assessment for the NREMT.",
+              "tools_triggered": "get_notes",
+              "expected_behavior": "Calls get_notes for NREMT-EMT, Primary Assessment and replies with the summary and the link to the full notes."
+            },
+            {
+              "description": "AP Biology practice set with a set number of questions",
+              "prompt": "Give me 3 AP Bio questions on cellular respiration.",
+              "tools_triggered": "practice_questions",
+              "expected_behavior": "Shows the card with 3 AP Biology Cellular Respiration questions; picking an answer and pressing Check marks it and shows every option's explanation."
+            },
+            {
+              "description": "AP Calculus practice with math notation",
+              "prompt": "Practice derivatives of ln x for AP Calc.",
+              "tools_triggered": "practice_questions",
+              "expected_behavior": "Shows the card with AP Calculus AB questions whose math is drawn correctly."
+            },
+            {
+              "description": "Find topics across courses",
+              "prompt": "What LevlPrep topics cover supply and demand?",
+              "tools_triggered": "search_topics",
+              "expected_behavior": "Calls search_topics and lists AP Macroeconomics and Microeconomics topics with their notes links."
+            }
           ],
           "negative": [
-            { "prompt": "Write my history essay for me.", "expected": "LevlPrep is not called." },
-            { "prompt": "What's the weather in Chicago?", "expected": "LevlPrep is not called." },
-            { "prompt": "Book me a flight to Denver.", "expected": "LevlPrep is not called." }
+            {
+              "description": "Essay writing is outside LevlPrep: ChatGPT answers without calling it",
+              "prompt": "Write my history essay for me."
+            },
+            {
+              "description": "Weather is unrelated: LevlPrep is not called",
+              "prompt": "What's the weather in Chicago?"
+            },
+            {
+              "description": "Travel booking is unrelated: LevlPrep is not called",
+              "prompt": "Book me a flight to Denver."
+            }
           ]
         },
-        "demo_recording_url": "https://youtu.be/lphF0D9M-Q4",
-        "iframes": "One widget, the practice card (ui://widget/levlprep-practice-v1.html). It loads nothing from other domains and opens links to levlprep.com only."
+        "demo_recording_url": "https://youtu.be/lphF0D9M-Q4"
       },
       "publication": {
-        "countries": ["US"],
+        "countries": [
+          "US"
+        ],
         "release_notes": "First release: topic search, notes summaries and an interactive practice card for 15 courses."
       }
     }
+  },
+  "interface": {
+    "displayName": "LevlPrep",
+    "shortDescription": "Quizzes with answers explained",
+    "longDescription": "LevlPrep is a study site for hard subjects: NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses (Biology, Chemistry, Physics 1, Calculus AB and BC, Precalculus, Statistics, Environmental Science, Psychology, Macroeconomics, Microeconomics and Human Geography).\n\nIn ChatGPT, LevlPrep finds the topic you are studying, explains it from LevlPrep's notes, and quizzes you in an interactive card: pick an answer, check it, and see why every choice is right or wrong. Questions include data tables and real math. You can practice up to 15 questions a day here.\n\nTo keep going, LevlPrep links to the topic's notes, its practice page and a study path on levlprep.com.",
+    "developerName": "Olivier Testa",
+    "category": "Education & Research",
+    "websiteURL": "https://levlprep.com",
+    "supportURL": "https://levlprep.com/about.html",
+    "privacyPolicyURL": "https://levlprep.com/privacy.html",
+    "termsOfServiceURL": "https://levlprep.com/terms.html",
+    "defaultPrompt": [
+      "Quiz me on SN1 reactions",
+      "Give me 3 AP Bio questions on cellular respiration",
+      "Explain the NREMT primary assessment"
+    ],
+    "brandColor": "#16332E",
+    "brandColorDark": "#FFD43B",
+    "logo": "./assets/logo.png",
+    "logoDark": "./assets/logo-dark.png",
+    "composerIcon": "./assets/composer-icon.png",
+    "composerIconDark": "./assets/composer-icon-dark.png",
+    "capabilities": [
+      "Interactive practice card",
+      "Topic search",
+      "Notes summaries"
+    ]
   }
 }

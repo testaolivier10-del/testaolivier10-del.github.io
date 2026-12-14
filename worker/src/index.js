@@ -315,6 +315,8 @@ export default {
        call, so no site Origin; read-only, free content only. Before the shared OPTIONS answer, which has the site's
        CORS rules. */
     if (path === '/mcp' || path === '/mcp/') return chatgptAppRoute(request, env);
+    // OpenAI app directory domain check (token from platform.openai.com, plugin LevlPrep).
+    if (path === '/.well-known/openai-apps-challenge') return new Response('lgiHYa2suKJWWLBB6iZt_JqAO2lJiOG5rBufHkKpapE', { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeaders(origin, env) });
