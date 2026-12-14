@@ -456,7 +456,7 @@ test('pass ending: ends in 2 days -> one email, sent once', async () => {
   assert.equal(w.sent.length, 1);
   assert.deepEqual(w.sent[0].to, ['student@example.com']);
   assert.match(w.sent[0].subject, /Organic Chemistry pass ends on October 3, 2026/);
-  assert.match(w.sent[0].html, /https:\/\/levlprep\.com\/account\.html/);
+  assert.match(w.sent[0].html, /https:\/\/levlprep\.com\/settings\.html#prem/);
   assert.match(w.sent[0].html, /progress is kept/);
   assert.equal(w.rows[0].ending_reminded_at, iso(now));
   assert.equal(w.rows[1].ending_reminded_at, undefined);
