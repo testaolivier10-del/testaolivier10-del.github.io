@@ -309,6 +309,8 @@
      Up next card, instead of a fixed "Open the textbook". Without a stop to go to it keeps the built link. */
   /* index.html#next, from a finished path stop's "Next stop" (assets/path-run.js): open the stop that is now up. */
   function goNext(){
+    // index.html#setup (Settings > Your courses > Change, owner 2026-12-14): open the path setup.
+    if(location.hash === '#setup'){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} openSetup(); return; }
     // index.html#cram (the old cram kit's address, owner 2026-12-14): open the path setup at "Cramming".
     if(location.hash === '#cram'){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} openSetup(); SU.how = 'cram'; SU.ckind = 'exam'; stepSetup(); return; }
     if(location.hash !== '#next' || !GS) return;
@@ -498,7 +500,7 @@
     // After the exam date: one question, then a new date or just reviewing (owner 2026-12-09).
     var post = '', exd = examDate();
     if(made && S.mode === 'self' && S.dl !== 'none' && exd && daysTo(exd) < 0 && S.ack.post !== exd) post = '<div class="lp-banner cool"><div class="tx"><b>How did it go?</b><p>Your exam date has passed. Everything you did stays done.</p></div><div class="lp-row"><button type="button" class="lp-btn sm" data-act="setup">Pick a new date</button><button type="button" class="lp-link" data-act="reviewing">Just reviewing</button></div></div>';
-    var sin = made && !signedIn() ? '<p class="lp-pd lp-sin"><a href="/account.html">Sign in</a> to keep your path on every device.</p>' : '';
+    var sin = made && !signedIn() ? '<p class="lp-pd lp-sin"><a href="/settings.html#acct">Sign in</a> to keep your path on every device.</p>' : '';
     $('#lpSetup').innerHTML = made
       ? post + '<div class="lp-card lp-pathc"><div class="r"><b>Your path</b><button type="button" class="lp-link" data-act="setup">Edit ' + chev + '</button></div>' + (pill ? '<div class="r pr">' + pill + '</div>' : '<p class="lp-pd">' + metaHTML() + '</p>') + wk + sin + '</div>' + cramLink() + bannersHTML()
       : '<button type="button" class="lp-card lp-pathbtn new" data-act="setup"><span class="tx"><b>Make your path</b><span class="sub">Pick how you are studying</span></span><span class="go" aria-hidden="true">' + chev + '</span></button>';

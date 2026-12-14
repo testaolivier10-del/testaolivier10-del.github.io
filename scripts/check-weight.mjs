@@ -253,7 +253,8 @@ const SHELL_BUDGETS = [
      first press on a ranking item, and its 8-line loader in site-chrome.js. */
   /* 358 -> 361.5 (owner 2026-12-13, "go ahead with setting everything up"): the PostHog loader, ph() and the URL cleaning in
      assets/analytics.js (docs/tracking-plan.md). PostHog's own script loads after idle from /ingest and is not in the shell. */
-  ['site', 361.5],
+  /* 361.5 -> 362.3 (owner 2026-12-14, docs/settings.md): the Settings page script (settings-page.js) and its menu row. */
+  ['site', 362.3],
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on
@@ -720,7 +721,7 @@ const BUDGETS = [
   /* 61.1 -> 62.8 (per-option lines 2026-11-10): the engine loads option-whys.json, maps each line through the
      deal and shows it under its option in practice, the answer list and the score card, plus the list's CSS;
      measured 62.7. */
-  ['nremt/practice.html', 62.3], // 61.5 -> 62.3 (2026-12-12): Review moved here from review.html (levels chart, tool misses, flat session bar; docs/set-step.md). Measured 62.0 KB.
+  ['nremt/practice.html', 62.5], // 62.3 -> 62.5 (2026-12-14): the first-paint script reads text size and motion too (docs/settings.md). // 61.5 -> 62.3 (2026-12-12): Review moved here from review.html (levels chart, tool misses, flat session bar; docs/set-step.md). Measured 62.0 KB.
   // was: // 62.8 -> 61.5 (2026-11-13): the readiness card left Practice (docs/progress-profile.md)
 
   // Long reading pages. study-notes.html was forty chapters of prose in one
@@ -809,7 +810,7 @@ const BUDGETS = [
   // shift from 0.44 to 0.37, and on the tool pages from 0.85 to 0.10. Eight
   // bytes for that is the right trade. Raised to 11 to leave the page the
   // headroom it had before, not to let it grow.
-  ['ochem/mechanisms/e2.html', 11],
+  ['ochem/mechanisms/e2.html', 11.1], // 11 -> 11.1 (2026-12-14): the first-paint script reads text size and motion too (docs/settings.md).
 
   // The flashcard deck. Its styles are inline, since no other page draws a
   // card; its scripts (flashcards-page.js, flashcard-scheduler.js) sit in

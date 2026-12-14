@@ -181,7 +181,7 @@ function premiumPage() {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{if(localStorage.getItem("nremt_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -335,7 +335,7 @@ ${ORDER.map((k) => cardSection(k)).join('\n')}
       <details class="sp-box"><summary>What stays free?</summary><p>${esc(FREE_SENTENCE)}</p></details>
       <details class="sp-box"><summary>Is this a subscription?</summary><p>No. One payment, and the pass ends on its own. Prices are in US dollars; any sales tax or VAT is shown before you pay.</p></details>
       <details class="sp-box"><summary>Do I need an account?</summary><p>Only to buy, so the pass follows you to every device. Everything free works without one.</p></details>
-      <details class="sp-box"><summary>Can I get a refund?</summary><p>Yes, in full, within 7 days, from your <a href="account.html">Account</a> page. Once per account.</p></details>
+      <details class="sp-box"><summary>Can I get a refund?</summary><p>Yes, in full, within 7 days, from <a href="settings.html#prem">Settings</a>. Once per account.</p></details>
       <details class="sp-box"><summary>What happens when a pass ends?</summary><p>Your progress stays; only the Premium parts lock again. A second pass starts when the first one ends.${DATED.length ? ` A pass with an end date (${esc(listWords(DATED.map((k) => COURSES[k].name)))}) runs through that date <a href="terms.html#fixed-date">whenever it is bought</a>.` : ''}</p></details>
       <details class="sp-box"><summary>I&rsquo;m a teacher. Is there anything for my class?</summary><p>Yes: <a href="teach/">free teacher classes</a> for every course: AP&reg; Biology through AP&reg; Macroeconomics, EMT (NREMT), organic chemistry, and anatomy and physiology. Students join with a code and use the free plan; you assign work and see where each student struggles. For Premium for a whole class at a teacher discount, email hello@levlprep.com with your class size.</p></details>
       <details class="sp-box"><summary>I&rsquo;m under 18. Can I buy one?</summary><p>With a parent or guardian&rsquo;s permission; under 16, they should make the purchase.</p></details>

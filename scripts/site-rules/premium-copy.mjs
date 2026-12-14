@@ -59,7 +59,7 @@ export default function ({ ROOT, fail }) {
     if (!existsSync(join(ROOT, rel))) { fail(`premium-copy: ${rel} is missing (node scripts/build-pricing.mjs writes premium.html).`); continue; }
     if (!plain(read(rel)).includes(FREE_SENTENCE)) fail(`premium-copy: ${rel} does not carry the free sentence from scripts/lib/premium-data.mjs.`);
   }
-  for (const rel of ['index.html', 'account.html']) {
+  for (const rel of ['index.html', 'settings.html']) {
     if (!/href="(\/|\.\.\/)?premium\.html/.test(read(rel))) fail(`premium-copy: ${rel} does not link to premium.html.`);
   }
 

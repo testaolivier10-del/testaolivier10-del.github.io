@@ -816,14 +816,14 @@
       '</div>' +
       // Profile (owner 2026-11-13, docs/progress-profile.md): level, streak, badges, certificates and backup.
       '<a role="menuitem" href="/profile.html" id="accountProfileLink">Profile</a>' +
-      '<a role="menuitem" href="/account.html" id="accountPageLink">Account &amp; Premium</a>' +
+      // Settings (owner 2026-12-14, docs/settings.md) took in the old Account page: Premium, purchases, sign out
+      // and delete account live there now.
+      '<a role="menuitem" href="/settings.html" id="accountPageLink">Settings</a>' +
       // Answer sounds and dark mode live here while signed in (owner 2026-11-07); the header's own toggles stay
       // the source of truth, so these just press them.
       (document.getElementById('soundToggle') ? '<button type="button" role="menuitemcheckbox" id="accountSoundBtn"></button>' : '') +
       (document.getElementById('themeToggle') ? '<button type="button" role="menuitemcheckbox" id="accountThemeBtn">Dark mode</button>' : '') +
-      '<button type="button" role="menuitem" id="accountSyncBtn">Sync now</button>' +
-      '<button type="button" role="menuitem" id="accountSignOutBtn">Sign out</button>' +
-      '<button type="button" role="menuitem" class="account-menu__danger" id="accountDeleteBtn">Delete account</button>';
+      '<button type="button" role="menuitem" id="accountSignOutBtn">Sign out</button>';
     document.body.appendChild(menu);
 
     // Anchored to the button rather than fixed to a corner, so it lands under
@@ -850,12 +850,6 @@
     var state = document.getElementById('accountMenuState');
     function busy(text){ state.setAttribute('data-busy', '1'); state.textContent = text; }
     function idle(text){ state.removeAttribute('data-busy'); state.textContent = text || syncStatusText(); }
-    document.getElementById('accountSyncBtn').addEventListener('click', function(){
-      busy('Syncing…');
-      sync().then(function(r){
-        idle(r.ok ? 'Synced just now.' : 'That sync didn\u2019t go through. Your progress is safe in this browser; try again in a moment.');
-      });
-    });
     var signOutAnyway = false;
     document.getElementById('accountSignOutBtn').addEventListener('click', function(){
       var b = this;
@@ -876,10 +870,6 @@
         if(c) c.auth.signOut();
         closeAccountMenu();
       });
-    });
-    document.getElementById('accountDeleteBtn').addEventListener('click', function(){
-      closeAccountMenu();
-      openDeleteModal();
     });
     var first = menu.querySelector('button');
     if(first) first.focus();
@@ -2436,10 +2426,31 @@
   window.StudyHubAccount = {
     rpc: rpc,
     rpcData: rpcData,
-    /* account.html's own Sign out and Delete account (owner 2026-12-12): the same steps as the menu's. signOut
+    /* settings.html's own Sign out and Delete account (owner 2026-12-12): the same steps as the menu's. signOut
        syncs first and signs out only once that write is away, unless force (resolves { ok }). */
     signOut: function(force){ return sync().then(function(r){ if(!r.ok && !force) return { ok: false }; var c = getClient(); if(c) c.auth.signOut(); return { ok: true }; }); },
     openDelete: function(){ openDeleteModal(); },
+    /* Settings > Account (owner 2026-12-14): the name on the profile (user_metadata.full_name) and the sign-in email.
+       Both resolve { ok, error }. A new email is confirmed from a link sent to it before it takes effect. */
+    updateName: function(name){
+      var c = getClient();
+      if(!c || !currentUser) return Promise.resolve({ ok: false, error: 'Sign in first.' });
+      return c.auth.updateUser({ data: { full_name: String(name || '').trim().slice(0, 60) } }).then(function(res){
+        if(res && res.error) return { ok: false, error: res.error.message || 'That did not save.' };
+        if(res && res.data && res.data.user) currentUser = res.data.user;
+        authListeners.forEach(function(fn){ try{ fn(currentUser); }catch(e){} });
+        return { ok: true };
+      }, function(){ return { ok: false, error: 'That did not save. Check your connection and try again.' }; });
+    },
+    updateEmail: function(email){
+      var c = getClient();
+      if(!c || !currentUser) return Promise.resolve({ ok: false, error: 'Sign in first.' });
+      return c.auth.updateUser({ email: String(email || '').trim() }, { emailRedirectTo: location.origin + '/settings.html' }).then(function(res){
+        if(res && res.error) return { ok: false, error: res.error.message || 'That did not save.' };
+        return { ok: true };
+      }, function(){ return { ok: false, error: 'That did not save. Check your connection and try again.' }; });
+    },
+    syncStatusText: function(){ return syncStatusText(); },
     /* A one-way anonymous call that survives the page closing (keepalive):
        analytics.js sends its answer tallies with it. */
     postRpc: postRpc,

@@ -145,9 +145,11 @@
   /* ---------------------------------------------------------------- state */
   var MODES = [].map.call(root.querySelectorAll('.pp-tile'), function(t){ return t.getAttribute('data-mode'); });
   var EK0 = C.examKinds[0][0];
+  /* Settings > Studying (owner 2026-12-14, docs/settings.md): how a new question set starts. */
+  var PREF = {}; try{ PREF = JSON.parse(localStorage.getItem('levl_prefs_v1') || '{}') || {}; }catch(e){}
   function defaultsOf(m){
     if(m === 'set') return { from: 'new', units: [], topic: '', practice: '', qt: ANP ? [] : '', diff: fam === 'nremt' ? 'all' : '', level: '',
-      n: C.counts.indexOf(10) > -1 ? 10 : C.counts[0], timer: 'off', expl: 'each' };
+      n: C.counts.indexOf(10) > -1 ? 10 : C.counts[0], timer: PREF.timer === 'pace' ? 'pace' : 'off', expl: PREF.expl === 'end' ? 'end' : 'each' };
     if(m === 'rev') return { src: 'due', units: [], topic: '', n: 0 };
     if(m === 'fc') return { src: 'all', units: [], topic: '', nw: BANK ? 20 : 20, kinds: (C.kinds || []).map(function(k){ return k[0]; }) };
     if(m === 'exam') return { ek: AP ? 'full' : EK0, units: [], n: AP ? 20 : ANP ? 20 : fam === 'ochem' ? 20 : 0, timing: 'std', qt: ANP ? [] : '', diff: fam === 'nremt' ? 'all' : '', practice: '', level: '' };
@@ -162,9 +164,12 @@
     var saved = readJson(STORE, null);
     if(!saved || typeof saved !== 'object') return;
     if(has(MODES, saved.m)) S.m = saved.m;
+    // A newer choice in Settings wins over this course's remembered timer and explanations.
+    var stale = PREF.at && !(saved.at > PREF.at);
+    if(stale && saved.set){ delete saved.set.timer; delete saved.set.expl; }
     MODES.forEach(function(m){ var o = saved[m]; if(o && typeof o === 'object') Object.keys(S[m]).forEach(function(k){ if(o[k] !== undefined && typeof o[k] === typeof S[m][k] && Array.isArray(o[k]) === Array.isArray(S[m][k])) S[m][k] = o[k]; }); });
   })();
-  function save(){ try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+  function save(){ S.at = Date.now(); try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
   function readDate(){ var D = W.LevlExamDate, v = D && D.read ? D.read(C.course) : null; return /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : ''; }
 
   /* The settings in the address: the panel's own go=1 links and the old deep links other pages still make

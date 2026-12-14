@@ -277,6 +277,12 @@ scripts, hover prefetch and the `.levl-loadbar`.
 `docs/home-2026-12.md`: the course-naming headline, the answered question and Welcome back (`assets/hub-home.js`),
 grouped course grid, price line and the header search bar.
 
+## Settings and Profile (2026-12-14)
+
+`docs/settings.md` is the status file: Profile shows how you are doing, Settings (`settings.html`,
+`assets/settings-page.js`) holds every switch and took in the old Account page (`account.html` redirects), the
+first-paint script's three keys (theme with auto, text size, motion) and the practice defaults in `levl_prefs_v1`.
+
 ## Path stops, question sets, Premium and Account (2026-12-12)
 
 `docs/path-run.md` (path stops that run themselves, exit and resume, `assets/path-run.js`), `docs/set-step.md`

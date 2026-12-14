@@ -9,6 +9,7 @@
    sitemap-noindex holds both. Paths are repo-relative. */
 export const APP_STATE_PAGES = [
   'account.html',
+  'settings.html',
   'search.html',
   'nremt/dashboard.html',
   'nremt/review.html',

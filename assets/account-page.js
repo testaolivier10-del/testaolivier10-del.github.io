@@ -1,4 +1,4 @@
-/* account.html: the signed-in student's Premium, purchases and refunds.
+/* settings.html (was account.html until 2026-12-14): the signed-in student's Premium, purchases and refunds.
 
    Reads my_purchases() (scripts/sql/schema.sql), which answers only for the
    signed-in user. Buying and extending go through the same dialog as every
@@ -84,14 +84,16 @@
   var invitedFor = null;
   function render() {
     var u = user();
-    $('acctOut').hidden = !!u;
-    $('acctIn').hidden = !u;
+    // settings.html (owner 2026-12-14) marks what needs an account with data-acct="in" and the sign-in boxes "out".
+    Array.prototype.forEach.call(document.querySelectorAll('[data-acct]'), function (el) {
+      el.hidden = (el.getAttribute('data-acct') === 'in') !== !!u;
+    });
     if (!u) return;
     var meta = u.user_metadata || {};
-    var name = String(meta.full_name || meta.name || '').trim().split(/\s+/)[0] || String(u.email || '').split('@')[0] || 'Your account';
-    $('acctName').textContent = name;
-    $('acctAv').textContent = name.charAt(0);
-    $('acctWho').textContent = u.email || '';
+    var name = String(meta.full_name || meta.name || '').trim() || String(u.email || '').split('@')[0] || '';
+    var nm = $('stName');
+    if (nm && document.activeElement !== nm) nm.value = name;
+    if ($('acctWho')) $('acctWho').textContent = u.email || '';
     // Invite friends (assets/invite.js): drawn once per account, not on every refresh.
     if (invitedFor !== u.id && window.LevlLazy) {
       invitedFor = u.id;

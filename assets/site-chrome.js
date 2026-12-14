@@ -267,13 +267,23 @@
     btn.classList.toggle('is-muted', !on);
   }
 
-  function setTheme(mode){
-    if(mode === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  /* light | dark | auto. The site opens light; dark only when the student picks it, and "auto" (Settings > Match
+     my device, owner 2026-12-14) follows the device only once chosen. The header switch flips light and dark. */
+  var darkMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function themeMode(){ try{ return localStorage.getItem(THEME_KEY) || 'light'; }catch(e){ return 'light'; } }
+  function paintTheme(){
+    var m = themeMode(), dark = m === 'dark' || (m === 'auto' && !!(darkMq && darkMq.matches));
+    if(dark) document.documentElement.setAttribute('data-theme', 'dark');
     else document.documentElement.removeAttribute('data-theme');
-    try{ localStorage.setItem(THEME_KEY, mode); }catch(e){}
   }
-  /* The site opens light; dark only when the student picks it in the menu
-     (owner 2026-11-16). The device setting is not followed. */
+  function setTheme(mode){
+    try{ localStorage.setItem(THEME_KEY, mode); }catch(e){}
+    paintTheme();
+  }
+  if(darkMq){
+    var onDevice = function(){ if(themeMode() === 'auto') paintTheme(); };
+    if(darkMq.addEventListener) darkMq.addEventListener('change', onDevice); else if(darkMq.addListener) darkMq.addListener(onDevice);
+  }
 
   /* Both rows are measured, not assumed: row 2 wraps to a second line on a
      tablet and scrolls sideways on a phone, and an exam timer parked at a
@@ -402,6 +412,7 @@
 
   // Dots for the settings menu and the phone menu (the r4 mockups' header).
   var PROFILE_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
+  var GEAR_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>';
   var DOTS_ICON =
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
       '<circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>';
@@ -466,6 +477,7 @@
             '<div class="chrome-settings" id="settingsMenu" role="group" aria-label="Settings">' +
               // Profile for everyone, signed in or not: progress is kept in the browser either way.
               '<a class="theme-toggle chrome-profile" href="/profile.html">' + PROFILE_ICON + '<span class="chrome-menu__lbl">Profile</span></a>' +
+              '<a class="theme-toggle chrome-profile" href="/settings.html">' + GEAR_ICON + '<span class="chrome-menu__lbl">Settings</span></a>' +
               (window.LevlSound ? '<button type="button" class="theme-toggle sound-toggle" id="soundToggle"></button>' : '') +
               '<button type="button" class="theme-toggle" id="themeToggle" aria-label="Dark mode" title="Dark mode">' + THEME_ICONS + '<span class="chrome-menu__lbl">Dark mode</span></button>' +
             '</div>' +
@@ -1128,6 +1140,7 @@
     courseTabs: courseTabs,
     renderSite: renderSite,
     setTheme: setTheme,
+    themeMode: themeMode,
     syncHeights: syncHeights,
     registerServiceWorker: registerServiceWorker,
     HUB_URL: HUB_URL,

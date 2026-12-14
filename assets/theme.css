@@ -2152,3 +2152,9 @@ mtext{white-space:pre;}
 .levl-loadbar.go{transform:scaleX(.85);transition:transform 6s cubic-bezier(.08,.6,.2,1)}
 @media (prefers-reduced-motion:reduce){.levl-loadbar.go{transform:scaleX(.6);transition:none}}
 @media print{.levl-loadbar{display:none}}
+/* Settings > Text size and Reduce motion (owner 2026-12-14, docs/settings.md). The first-paint script in each
+   page's <head> sets data-text from levl_text and data-motion from levl_motion. Most type is in px, so text size
+   scales the page like the browser's own zoom. */
+:root[data-text="l"] body{zoom:1.1}
+:root[data-text="xl"] body{zoom:1.2}
+:root[data-motion="reduce"] *,:root[data-motion="reduce"] *::before,:root[data-motion="reduce"] *::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}

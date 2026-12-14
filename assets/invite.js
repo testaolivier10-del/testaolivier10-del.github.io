@@ -12,7 +12,7 @@
      account.js    remembers the r= a visitor landed with (levlprep_invited_v1)
                    and loads this file when a signed-in visitor has invite work
      premium.js    noteAnswer() hands each answer here while a claim is open
-     account.html  "Invite friends" panel, filled by render()
+     settings.html "Invite friends" panel, filled by render()
      account.js    promptToSave() offers maybeCard() after a good session when
                    it has nothing of its own to say
 

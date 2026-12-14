@@ -128,3 +128,8 @@ likely AP score as the big number once there are 30 answers (`ready.show`), the 
 the 3, 4 and 5 cutoffs marked (`scale.marks`, from `LevlReady.CUT`), the range shaded, and "N more points out of 100
 on the exam would make it a 4"; the coverage moved to a fact ("% of the exam at Strong"). NREMT's number says
 "expected right on the NREMT". "What is holding me back" is now "What to work on first" in every course.
+
+## Update 2026-12-14
+
+The daily goal, reminders, sync and backup moved off Profile to Settings (`docs/settings.md`). Profile keeps the
+streak calendar with a one-line goal and freezes summary, and a Settings button beside the name.

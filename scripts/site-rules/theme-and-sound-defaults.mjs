@@ -2,8 +2,9 @@
 
    - Light by default (owner 2026-11-16, reversing the audit 2026-10 row that
      followed the OS): every page's first-paint theme script (the inline one
-     in <head> that reads nremt_theme) turns dark on only for a saved "dark"
-     and must not read prefers-color-scheme. Generators are checked too.
+     in <head> that reads nremt_theme) turns dark on only for a saved "dark",
+     or for a saved "auto" (Settings > Match my device, owner 2026-12-14) when
+     the device is dark. Nothing saved means light. Generators are checked too.
    - "Sounds on by default": assets/chime.js must start disabled and play only
      after an explicit 'on' is saved. */
 import { readFileSync, existsSync } from 'node:fs';
@@ -18,8 +19,8 @@ export default function themeAndSoundDefaults({ ROOT, fail, htmlFiles }) {
   for (const [file, rel] of sources) {
     const text = readFileSync(file, 'utf8');
     for (const m of text.matchAll(THEME_READ)) {
-      if (/prefers-color-scheme/.test(m[0])) {
-        fail(`${rel}: the first-paint theme script follows the device setting; the site opens light unless dark was picked`);
+      if (/prefers-color-scheme/.test(m[0]) && !/t==="auto"&&matchMedia\("\(prefers-color-scheme: dark\)"\)/.test(m[0])) {
+        fail(`${rel}: the first-paint theme script follows the device setting without a saved "auto"; the site opens light unless dark or Match my device was picked`);
         break;
       }
     }

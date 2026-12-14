@@ -366,7 +366,7 @@
 
   function footLine(o){
     o = o || {};
-    return '<div class="d5-house"><span>Kept in this browser.</span><a href="' + esc(o.account || '/account.html') + '">Sign in to sync it</a>' +
+    return '<div class="d5-house"><span>Kept in this browser.</span><a href="' + esc(o.account || '/settings.html#acct') + '">Sign in to sync it</a>' +
       '<span class="d5-spacer"></span><a href="' + esc(o.backup || '/privacy.html#backup') + '">Download a backup</a></div>';
   }
 

@@ -15,7 +15,7 @@
      is only a place events are sent, never a script source;
    - form-action 'self', so an injected form cannot post anywhere else.
    A meta CSP cannot carry frame-ancestors (browsers ignore it there), so the
-   account page, where refunds are made, has a frame-buster instead
+   settings page (formerly account.html), where refunds are made, has a frame-buster instead
    (FRAME_BUSTER), and real headers need Cloudflare in front of the site
    (an owner step: docs/site-audit-notes/w3.md). */
 import { readFileSync } from 'node:fs';
@@ -74,7 +74,7 @@ export const STUB_CSP = "default-src 'self'; script-src 'unsafe-inline'; base-ur
 /* Pages where a payment or refund is made. GitHub Pages cannot send
    X-Frame-Options or frame-ancestors, so these hide themselves when framed
    and try to break out, which stops a clickjacking overlay. */
-export const FRAMED_PAGES = ['account.html'];
+export const FRAMED_PAGES = ['settings.html'];
 export const FRAME_BUSTER = '<script>if(window.top!==window.self){document.documentElement.style.display="none";try{window.top.location.replace(window.self.location.href);}catch(e){}}</script>';
 
 const WIDE = new Set(['https://cdn.jsdelivr.net', 'https://cloud.umami.is', 'https://gateway.umami.is']);

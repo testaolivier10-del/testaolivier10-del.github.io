@@ -454,7 +454,7 @@ if (args.length) {
     }
     if (STATES.includes('progress')) {
       for (const c of courses) jobs.push({ state: 'progress', course: c, pages: coursePages(c).filter(f => MAIN.test('/' + f)), w });
-      if (!process.env.COURSE) jobs.push({ state: 'progress', course: 'nremt', pages: ['index.html', 'dashboard.html', 'account.html'], w, site: true });
+      if (!process.env.COURSE) jobs.push({ state: 'progress', course: 'nremt', pages: ['index.html', 'dashboard.html', 'settings.html'], w, site: true });
     }
   }
 }

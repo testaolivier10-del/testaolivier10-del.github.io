@@ -42,6 +42,7 @@ export const TARGETS = [
   'assets/invite.js',
   'assets/reminders.js',
   'assets/profile.js',
+  'assets/settings-page.js',
   // index.html: its only block fed the homepage level card, removed by the owner 2026-11-07.
   'offline.html',
 ];
