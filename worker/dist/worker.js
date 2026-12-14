@@ -5213,31 +5213,58 @@ async function classPublicRoute(request, env, path) {
    only). Nothing about the person is stored: the daily count is keyed by ChatGPT's anonymous subject id in the
    edge cache for one day. */
 
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 const APP_WIDGET_URI = 'ui://widget/levlprep-practice-v1.html';
 const APP_WIDGET_MIME = 'text/html;profile=mcp-app';
 const APP_FREE_PER_DAY = 15;
 const APP_MAX_PER_CALL = 5;
+const APP_PH_KEY = 'phc_kj6qUemB9mJAmPtpLF7TqAubBYksUsc5aTs2vXEg685x';   // public project key (assets/analytics.js)
 const APP_COURSE_KEYS = ['nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug'];
 const APP_COURSE_WORDS = {
-  nremt: ['nremt', 'emt', 'ems', 'paramedic', 'emergency medical'],
-  ochem: ['ochem', 'organic chemistry', 'organic chem', 'orgo'],
-  anp: ['anatomy', 'physiology', 'a&p', 'anp', 'a and p'],
+  nremt: ['nremt', 'emt', 'ems', 'paramedic', 'emergency medical', 'prehospital'],
+  ochem: ['ochem', 'organic chemistry', 'organic chem', 'orgo', 'o chem'],
+  anp: ['anatomy', 'physiology', 'a&p', 'anp', 'a and p', 'anatomy and physiology'],
   apbio: ['ap bio', 'ap biology', 'biology'],
-  apchem: ['ap chem', 'ap chemistry', 'general chemistry', 'chemistry'],
-  apphys: ['ap physics', 'physics 1', 'physics'],
-  apcalc: ['calc ab', 'calculus ab', 'ap calc', 'calculus'],
+  apchem: ['ap chem', 'ap chemistry', 'general chemistry', 'gen chem', 'chemistry'],
+  apphys: ['ap physics', 'physics 1', 'ap physics 1', 'physics'],
+  apcalc: ['calc ab', 'calculus ab', 'ap calc', 'ap calculus', 'calculus'],
   apstat: ['ap stats', 'ap statistics', 'statistics', 'stats'],
-  apenv: ['apes', 'environmental science', 'ap environmental'],
+  apenv: ['apes', 'environmental science', 'ap environmental', 'ap enviro'],
   appsych: ['ap psych', 'ap psychology', 'psychology', 'psych'],
-  apprecalc: ['precalc', 'precalculus', 'pre-calc'],
-  apcalcbc: ['calc bc', 'calculus bc'],
-  apmacro: ['macro', 'macroeconomics', 'ap macro'],
-  apmicro: ['micro', 'microeconomics', 'ap micro'],
-  aphug: ['aphg', 'aphug', 'human geography', 'ap human geo'],
+  apprecalc: ['precalc', 'precalculus', 'pre calc', 'pre-calc', 'ap precalculus'],
+  apcalcbc: ['calc bc', 'calculus bc', 'ap calc bc'],
+  apmacro: ['macro', 'macroeconomics', 'ap macro', 'macroecon'],
+  apmicro: ['micro', 'microeconomics', 'ap micro', 'microecon'],
+  aphug: ['aphg', 'aphug', 'human geography', 'ap human geo', 'ap hug'],
 };
+/* Words students use that the notes do not (seen in the 2026-12-14 search test). Each adds words to the query. */
+const APP_SYNONYMS = [
+  [/\b(krebs|tca|citric acid) cycle\b/, 'cellular respiration citric acid cycle'], [/\bglycolysis\b/, 'cellular respiration glycolysis'],
+  [/\belectron transport\b/, 'cellular respiration oxidative phosphorylation'], [/\bprotein synthesis\b/, 'transcription translation gene expression'],
+  [/\bmitosis\b/, 'mitosis cell cycle cell division'], [/\bnatural selection\b/, 'natural selection evolution'],
+  [/\bcpr\b|\bcardiac arrest\b|\baed\b/, 'resuscitation cardiac arrest'], [/\bheart attack\b|\bchest pain\b|\bacs\b/, 'cardiac emergencies'],
+  [/\b(childbirth|labor|delivery|pregnan\w*|newborn)\b/, 'obstetric obstetrics childbirth'], [/\bstrokes?\b|\bcva\b/, 'altered mental status stroke'],
+  [/\bseizures?\b/, 'altered mental status seizure'], [/\b(overdose|poisoning|naloxone|narcan)\b/, 'poisoning overdose toxicology'],
+  [/\b(asthma|copd|shortness of breath|dyspnea)\b/, 'respiratory emergencies'], [/\banaphyla\w*\b|\bepipen\b/, 'allergic reactions anaphylaxis'],
+  [/\b(triage|mass casualty|mci)\b/, 'incident management mass casualty triage'], [/\bsplint\w*\b|\bfractures?\b/, 'musculoskeletal trauma fracture'],
+  [/\bspinal (injury|immobili\w*)\b|\bc spine\b/, 'head neck spine trauma'], [/\bburns?\b/, 'burns soft tissue'],
+  [/\bderivatives?\b/, 'derivative derivatives differentiation'], [/\bintegrals?\b|\bantiderivatives?\b/, 'integration integral'],
+  [/\bln\b|\bnatural log\b/, 'logarithm ln'], [/\blogs?\b/, 'logarithm logarithmic'], [/\btrig\b/, 'trigonometry trigonometric'],
+  [/\bu sub\w*\b/, 'integration by substitution'], [/\bseries\b/, 'series convergence'],
+  [/\bsupply and demand\b/, 'demand supply market equilibrium'], [/\bgdp\b/, 'gross domestic product gdp'], [/\bmonopol\w*\b/, 'monopoly'],
+  [/\bfed\b|\binterest rates?\b/, 'monetary policy federal reserve'], [/\bopportunity cost\b/, 'opportunity cost production possibilities'],
+  [/\bhypothesis tests?\b|\bp values?\b|\bsignificance tests?\b/, 'significance test hypothesis p value'], [/\bt tests?\b/, 't test mean'],
+  [/\bchi square\b/, 'chi square'], [/\bnormal distribution\b|\bz scores?\b/, 'normal distribution z score'], [/\bregression\b/, 'regression least squares'],
+  [/\bkinematics\b/, 'motion kinematics velocity acceleration'], [/\bprojectiles?\b/, 'projectile two dimensions'], [/\bnewton'?s laws?\b/, 'newton law force'],
+  [/\btitrations?\b/, 'titration acid base'], [/\bgas laws?\b|\bideal gas\b/, 'ideal gas law'], [/\bstoich\w*\b/, 'stoichiometry mole'],
+  [/\bsn ?1\b/, 'sn1'], [/\bsn ?2\b/, 'sn2'], [/\be ?1\b/, 'e1'], [/\be ?2\b/, 'e2'], [/\bnmr\b/, 'nmr spectroscopy'], [/\bir\b/, 'ir infrared spectroscopy'],
+  [/\bpavlov\b/, 'classical conditioning'], [/\bskinner\b|\breinforcement\b/, 'operant conditioning'], [/\bpiaget\b/, 'cognitive development piaget'],
+  [/\bdtm\b|\bdemographic transition\b/, 'demographic transition'], [/\bpopulation pyramids?\b/, 'population composition pyramid'],
+];
+const APP_STOP = new Set(['ap', 'the', 'and', 'of', 'in', 'on', 'for', 'to', 'a', 'an', 'questions', 'question', 'practice', 'quiz', 'notes', 'help', 'me', 'with', 'about', 'what', 'is', 'are', 'how', 'do', 'does', 'i', 'my', 'test', 'exam', 'study', 'explain', 'give', 'some', 'review', 'levlprep', 'please', 'easy', 'easier', 'hard', 'harder', 'difficult', 'challenging', 'tough', 'basic', 'advanced']);
 
 let appTopics = null;
+let appIdx = null;
 const appBanks = {};
 
 async function appAsset(env, file) {
@@ -5247,9 +5274,10 @@ async function appAsset(env, file) {
   return r.json();
 }
 async function appIndex(env) {
-  if (!appTopics) appTopics = await appAsset(env, 'topics.json');
+  if (!appTopics) { appTopics = await appAsset(env, 'topics.json'); appIdx = null; }
   return appTopics;
 }
+/* { q: { topic: [questions] }, s: { stimulus key: { t, h } } } */
 async function appBank(env, course) {
   if (!appBanks[course]) appBanks[course] = await appAsset(env, 'q/' + course + '.json');
   return appBanks[course];
@@ -5263,44 +5291,79 @@ function appLink(url, tool) {
   return u.toString();
 }
 
-function appWords(s) {
-  return String(s || '').toLowerCase().replace(/[^a-z0-9&]+/g, ' ').split(' ').filter((w) => w.length > 1);
+/* Lower case, accents folded ("Châtelier" is "chatelier"), "&" read as "and". */
+function appNorm(s) {
+  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function appWords(s) { return appNorm(s).split(' ').filter((w) => w.length > 0); }
+function appStem(w) {
+  if (w.length <= 4) return w;
+  return w.replace(/(ization|isation|ations|ation|ings|ing|ies|ied|es|ed|s)$/, (m) => (m === 'ies' || m === 'ied' ? 'y' : '')) || w;
 }
 
 /* A course from an explicit key, or from words in the query ("ap bio cell respiration"). */
 function appGuessCourse(course, query) {
   if (course && APP_COURSE_KEYS.includes(course)) return course;
-  const q = ' ' + String(query || '').toLowerCase() + ' ';
+  const q = ' ' + appNorm(query) + ' ';
   let best = null, bestLen = 0;
   for (const key of APP_COURSE_KEYS) {
     for (const w of APP_COURSE_WORDS[key]) {
-      if (q.includes(' ' + w + ' ') || q.includes(' ' + w + ',') || q.includes(' ' + w + '?')) {
-        if (w.length > bestLen) { best = key; bestLen = w.length; }
-      }
+      const n = appNorm(w);
+      if (q.includes(' ' + n + ' ') && n.length > bestLen) { best = key; bestLen = n.length; }
     }
   }
   return best;
 }
 
-/* Ranks topics by how many query words appear in the title (most), id and summary. */
-function appSearch(index, query, course, limit) {
-  const words = appWords(query);
+/* Search index, built once per Worker: each topic's word stems by field, and how rare each stem is (rare words
+   decide more than common ones, so "hypothesis" outweighs "test"). */
+function appSearchIndex(index) {
+  if (appIdx && appIdx.src === index) return appIdx;
+  const df = new Map();
+  const rows = index.topics.map((t) => {
+    const title = new Set(appWords(t.n).map(appStem));
+    const terms = new Set((t.k || []).flatMap(appWords).map(appStem));
+    const id = new Set(appWords(t.t).map(appStem));
+    const sum = new Set(appWords((t.qa ? t.qa.q + ' ' : '') + t.s).map(appStem));
+    for (const w of new Set([...title, ...terms, ...id])) df.set(w, (df.get(w) || 0) + 1);
+    return { t, title, terms, id, sum, ntitle: ' ' + appNorm(t.n) + ' ' };
+  });
+  const n = rows.length;
+  const idf = (w) => Math.log(1 + n / (1 + (df.get(w) || 0)));
+  appIdx = { src: index, rows, idf };
+  return appIdx;
+}
+
+/* Expands what the student typed with the words LevlPrep's notes use, and drops filler words. */
+function appQueryWords(query, course) {
+  let q = ' ' + appNorm(query) + ' ';
+  for (const [re, add] of APP_SYNONYMS) if (re.test(q)) q += ' ' + add + ' ';
   const courseWords = new Set(course ? APP_COURSE_WORDS[course].flatMap(appWords) : []);
-  const want = words.filter((w) => !courseWords.has(w) && !['ap', 'the', 'and', 'of', 'in', 'on', 'for', 'to', 'a', 'questions', 'practice', 'quiz', 'notes', 'help', 'me', 'with', 'about', 'what', 'is', 'how'].includes(w));
+  return [...new Set(q.split(' ').filter((w) => w && !APP_STOP.has(w) && !courseWords.has(w)))];
+}
+
+function appSearch(index, query, course, limit) {
+  const { rows, idf } = appSearchIndex(index);
+  const words = appQueryWords(query, course);
+  const typed = appWords(query).filter((w) => !APP_STOP.has(w));
+  const phrase = typed.length > 1 ? ' ' + typed.join(' ') + ' ' : null;
+  const stems = words.map((w) => [w, appStem(w), idf(appStem(w))]);
   const scored = [];
-  for (const t of index.topics) {
+  for (const r of rows) {
+    const t = r.t;
     if (course && t.c !== course) continue;
-    const title = ' ' + appWords(t.n).join(' ') + ' ', id = ' ' + t.t.replace(/-/g, ' ') + ' ', sum = ' ' + appWords(t.s).join(' ') + ' ';
-    let score = 0;
-    for (const w of want) {
-      const stem = w.length > 4 ? w.replace(/(ies|es|s|ing|ed)$/, '') : w;
-      if (title.includes(' ' + w + ' ')) score += 6;
-      else if (title.includes(' ' + stem)) score += 4;
-      else if (id.includes(' ' + stem)) score += 3;
-      else if (sum.includes(' ' + stem)) score += 1;
+    let score = 0, hits = 0;
+    for (const [, st, wt] of stems) {
+      let s = 0;
+      if (r.title.has(st)) s = 6; else if (r.terms.has(st)) s = 3.5; else if (r.id.has(st)) s = 3; else if (r.sum.has(st)) s = 1;
+      if (s) { hits++; score += s * wt; }
     }
-    if (!want.length) score = t.q > 0 ? 1 : 0.5;
-    if (score > 0) scored.push({ t, score: score + (t.q > 0 ? 0.5 : 0) });
+    if (!stems.length) score = t.q > 0 ? 1 : 0.5;
+    else if (!score) continue;
+    if (phrase && r.ntitle.includes(phrase)) score += 12;
+    if (stems.length) score *= 0.6 + 0.4 * (hits / stems.length);
+    if (t.area) score *= 0.9;   // an NREMT chapter beats the broad exam area with the same words
+    scored.push({ t, score: score + (t.q > 0 ? 0.25 : 0) });
   }
   scored.sort((a, b) => b.score - a.score);
   return scored.slice(0, limit).map((x) => x.t);
@@ -5316,45 +5379,135 @@ function appShuffle(arr) {
   return a;
 }
 
-/* The site's free daily amount, per ChatGPT user when ChatGPT sends its anonymous subject id. Kept in this data
-   center's edge cache for the day, so it is approximate, never stored with anything else. */
-async function appQuota(subject, want) {
-  if (!subject || typeof caches === 'undefined') return { allowed: want, left: null };
-  const day = new Date().toISOString().slice(0, 10);
-  const key = new Request('https://quota.levlprep.internal/' + encodeURIComponent(String(subject).slice(0, 120)) + '/' + day);
-  let used = 0;
-  try { const r = await caches.default.match(key); if (r) used = Number(await r.text()) || 0; } catch { /* count from zero */ }
+async function appSha(s) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(s)));
+  return [...new Uint8Array(d)].slice(0, 8).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/* Who is asking, for the daily count and for not repeating questions: ChatGPT's anonymous subject id, or the MCP
+   session id this server gives each connection (Claude and other clients). Only a hash is used as a key. */
+async function appUserKey(reqMeta, session) {
+  const subject = reqMeta && (reqMeta['openai/subject'] || reqMeta['openai/user']);
+  if (subject) return 'u' + await appSha('levlprep-app:' + subject);
+  if (session) return 's' + await appSha('levlprep-app:' + session);
+  return null;
+}
+
+async function appCacheGet(key) {
+  if (typeof caches === 'undefined') return null;
+  try { const r = await caches.default.match(new Request('https://app.levlprep.internal/' + key)); return r ? await r.text() : null; } catch { return null; }
+}
+async function appCachePut(key, value, seconds) {
+  if (typeof caches === 'undefined') return;
+  try { await caches.default.put(new Request('https://app.levlprep.internal/' + key), new Response(value, { headers: { 'Cache-Control': 'max-age=' + seconds } })); } catch { /* best effort */ }
+}
+
+/* The site's free daily amount per user. Kept in this data center's edge cache for the day, so it is approximate,
+   never stored with anything else. */
+async function appQuota(user, want) {
+  if (!user) return { allowed: want, left: null };
+  const key = 'quota/' + user + '/' + new Date().toISOString().slice(0, 10);
+  const used = Number(await appCacheGet(key)) || 0;
   const allowed = Math.max(0, Math.min(want, APP_FREE_PER_DAY - used));
-  if (allowed > 0) {
-    try { await caches.default.put(key, new Response(String(used + allowed), { headers: { 'Cache-Control': 'max-age=90000' } })); } catch { /* best effort */ }
-  }
+  if (allowed > 0) await appCachePut(key, String(used + allowed), 90000);
   return { allowed, left: APP_FREE_PER_DAY - used - allowed };
 }
 
-const APP_TOOLS = [
-  {
-    name: 'search_topics',
-    title: 'Find LevlPrep topics',
-    description: 'Find topics in LevlPrep\'s free courses (NREMT-EMT, Organic Chemistry, Anatomy & Physiology, and AP Biology, Chemistry, Physics 1, Calculus AB and BC, Precalculus, Statistics, Environmental Science, Psychology, Macroeconomics, Microeconomics, Human Geography). Use it when a student names a subject or topic to study, to get the course and topic ids that get_notes and practice_questions take.',
-    inputSchema: { type: 'object', properties: { query: { type: 'string', minLength: 1, description: 'What the student wants to study, e.g. "SN1 vs SN2" or "AP Bio cellular respiration".' }, course: { type: 'string', enum: APP_COURSE_KEYS, description: 'Optional course key when it is known.' } }, required: ['query'], additionalProperties: false },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-  },
-  {
-    name: 'get_notes',
-    title: 'Get LevlPrep notes',
-    description: 'Get the short explanation of one LevlPrep topic from its notes page, with a link to the full free notes. Use it when a student wants a topic explained or summarized. Take course and topic from search_topics.',
-    inputSchema: { type: 'object', properties: { course: { type: 'string', enum: APP_COURSE_KEYS }, topic: { type: 'string', minLength: 1, description: 'Topic id from search_topics.' } }, required: ['course', 'topic'], additionalProperties: false },
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-  },
-  {
+/* Questions this user saw on this topic in the last 30 days, so a new set brings new questions first. */
+async function appSeen(user, course, topic) {
+  if (!user) return [];
+  try { return JSON.parse(await appCacheGet('seen/' + user + '/' + course + '/' + topic) || '[]'); } catch { return []; }
+}
+async function appSaveSeen(user, course, topic, ids) {
+  if (!user) return;
+  await appCachePut('seen/' + user + '/' + course + '/' + topic, JSON.stringify(ids.slice(-300)), 30 * 86400);
+}
+
+function appDifficulty(text, explicit) {
+  if (explicit === 'easy') return 1; if (explicit === 'medium') return 2; if (explicit === 'hard') return 3;
+  if (explicit === 'mixed') return 0;
+  const t = appNorm(text);
+  if (/\b(easy|easier|basic|beginner|simple|warm up)\b/.test(t)) return 1;
+  if (/\b(hard|harder|hardest|difficult|challenging|tough|advanced|tricky)\b/.test(t)) return 3;
+  return 0;
+}
+
+/* The set: unseen first, one question per shared table, the asked difficulty when the topic has enough of it,
+   questions with an explanation for every option preferred, easier first. */
+function appPick(pool, n, seen, diff) {
+  const seenSet = new Set(seen);
+  let cand = pool.filter((q) => !seenSet.has(q.id));
+  let reset = false;
+  if (cand.length < n) { cand = pool.slice(); reset = true; }
+  if (diff) {
+    const at = cand.filter((q) => (q.d || 2) === diff);
+    const near = cand.filter((q) => Math.abs((q.d || 2) - diff) === 1);
+    cand = at.length >= n ? at : at.concat(near.filter((q) => !at.includes(q))).length >= n ? at.concat(near.filter((q) => !at.includes(q))) : cand;
+  }
+  const rich = (q) => (q.ow && q.ow.length ? 0 : 1);
+  const sorted = appShuffle(cand).sort((a, b) => rich(a) - rich(b));
+  const out = [], tables = new Set();
+  for (const q of sorted) {
+    if (out.length >= n) break;
+    if (q.sk && tables.has(q.sk)) continue;
+    if (q.sk) tables.add(q.sk);
+    out.push(q);
+  }
+  for (const q of sorted) { if (out.length >= n) break; if (!out.includes(q)) out.push(q); }
+  out.sort((a, b) => (a.d || 2) - (b.d || 2));
+  return { picked: out, reset };
+}
+
+function appPool(bank, topic) {
+  const lists = topic.b ? topic.b.map((k) => bank.q[k] || []) : [bank.q[topic.t] || []];
+  let pool = lists.flat();
+  if (topic.ids) { const ids = new Set(topic.ids); pool = pool.filter((q) => ids.has(q.id)); }
+  return pool;
+}
+
+/* Anonymous use counts in PostHog (docs/tracking-plan.md): which tool, course and topic, how many questions. No
+   text the student typed, no person profile. */
+function appTrack(ctx, user, event, props) {
+  if (!ctx || typeof ctx.waitUntil !== 'function') return;
+  const body = JSON.stringify({ api_key: APP_PH_KEY, event, distinct_id: user || 'app-anonymous', properties: { ...props, app_version: APP_VERSION, $process_person_profile: false, $lib: 'levlprep-app' } });
+  ctx.waitUntil(fetch('https://us.i.posthog.com/i/v0/e/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }).catch(() => {}));
+}
+
+/* Tools. The reviewed set (version 1.0.0) stays as it was until OpenAI approves; with CHATGPT_APP_V2 = "on" the
+   practice tool also takes a difficulty and specific question ids, and the card can ask for more (docs/chatgpt-app.md). */
+function appTools(v2) {
+  const practice = {
     name: 'practice_questions',
     title: 'Practice with LevlPrep questions',
     description: 'Show 1 to 5 LevlPrep practice questions in an interactive card where the student picks an answer, checks it and sees why every choice is right or wrong. Use it whenever a student wants to practice, be quizzed or test themselves on a topic in one of LevlPrep\'s courses. Give course and topic from search_topics, or a query. The answers are only in the card: do not state the correct answers in your reply, let the student work through the card.',
     inputSchema: { type: 'object', properties: { course: { type: 'string', enum: APP_COURSE_KEYS }, topic: { type: 'string', description: 'Topic id from search_topics.' }, query: { type: 'string', description: 'What to practice, when no topic id is known.' }, count: { type: 'integer', minimum: 1, maximum: APP_MAX_PER_CALL, description: 'How many questions, default 3.' } }, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     _meta: { ui: { resourceUri: APP_WIDGET_URI }, 'openai/outputTemplate': APP_WIDGET_URI, 'openai/toolInvocation/invoking': 'Getting questions…', 'openai/toolInvocation/invoked': 'Questions ready' },
-  },
-];
+  };
+  if (v2) {
+    practice.description += ' Use difficulty when the student asks for easier or harder questions, and question_ids to repeat questions the student missed (the card reports them).';
+    practice.inputSchema.properties.difficulty = { type: 'string', enum: ['easy', 'medium', 'hard', 'mixed'], description: 'Question difficulty, default mixed (easier first).' };
+    practice.inputSchema.properties.question_ids = { type: 'array', items: { type: 'string' }, maxItems: APP_MAX_PER_CALL, description: 'Repeat these questions (ids the card reported as missed).' };
+    practice._meta['openai/widgetAccessible'] = true;
+  }
+  return [
+    {
+      name: 'search_topics',
+      title: 'Find LevlPrep topics',
+      description: 'Find topics in LevlPrep\'s free courses (NREMT-EMT, Organic Chemistry, Anatomy & Physiology, and AP Biology, Chemistry, Physics 1, Calculus AB and BC, Precalculus, Statistics, Environmental Science, Psychology, Macroeconomics, Microeconomics, Human Geography). Use it when a student names a subject or topic to study, to get the course and topic ids that get_notes and practice_questions take.',
+      inputSchema: { type: 'object', properties: { query: { type: 'string', minLength: 1, description: 'What the student wants to study, e.g. "SN1 vs SN2" or "AP Bio cellular respiration".' }, course: { type: 'string', enum: APP_COURSE_KEYS, description: 'Optional course key when it is known.' } }, required: ['query'], additionalProperties: false },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    },
+    {
+      name: 'get_notes',
+      title: 'Get LevlPrep notes',
+      description: 'Get the short explanation of one LevlPrep topic from its notes page, with a link to the full free notes. Use it when a student wants a topic explained or summarized. Take course and topic from search_topics.',
+      inputSchema: { type: 'object', properties: { course: { type: 'string', enum: APP_COURSE_KEYS }, topic: { type: 'string', minLength: 1, description: 'Topic id from search_topics.' } }, required: ['course', 'topic'], additionalProperties: false },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    },
+    practice,
+  ];
+}
 
 function appText(text, structured, meta) {
   const r = { content: [{ type: 'text', text }] };
@@ -5363,51 +5516,96 @@ function appText(text, structured, meta) {
   return r;
 }
 
-async function appCall(env, name, args, reqMeta) {
+function appMin(s) { const m = Math.round((s || 0) / 60); return m ? m + ' min' : ''; }
+
+async function appCall(env, name, args, reqMeta, ctx, session) {
   args = args || {};
+  const v2 = env.CHATGPT_APP_V2 === 'on';
   const index = await appIndex(env);
+  const user = await appUserKey(reqMeta, session);
+  const findTopic = (c, t) => index.topics.find((x) => x.c === c && x.t === t);
   if (name === 'search_topics') {
     const course = appGuessCourse(args.course, args.query);
-    const found = appSearch(index, args.query, course, 6);
-    if (!found.length) return appText('No LevlPrep topic matched. LevlPrep covers NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses.', { topics: [] });
-    const topics = found.map((t) => ({ course: t.c, course_name: (appCourse(index, t.c) || {}).name, topic: t.t, title: t.n, questions: t.q, notes_url: appLink(t.u, 'search') }));
-    return appText(topics.map((t) => `${t.course_name}: ${t.title} (course ${t.course}, topic ${t.topic}, ${t.questions} practice questions)`).join('\n'), { topics });
+    const found = appSearch(index, args.query, course, 8);
+    appTrack(ctx, user, 'app_search', { course: course || 'any', results: found.length, top_course: found[0] ? found[0].c : null, top_topic: found[0] ? found[0].t : null });
+    if (!found.length) return appText('No LevlPrep topic matched. LevlPrep covers NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses: try the course name with the topic, or answer from your own knowledge without LevlPrep.', { topics: [] });
+    const topics = found.slice(0, 6).map((t) => ({ course: t.c, course_name: (appCourse(index, t.c) || {}).name, topic: t.t, title: t.n, questions: t.q, notes_url: appLink(t.u, 'search'), video: t.v ? true : undefined }));
+    const courses = [...new Set(topics.map((t) => t.course))];
+    const note = !course && courses.length > 1 ? `\n\nThese match in ${courses.length} courses. If you do not know which course the student is taking, ask before choosing.` : '';
+    return appText(topics.map((t) => `${t.course_name}: ${t.title} (course ${t.course}, topic ${t.topic}, ${t.questions} practice questions${t.video ? ', has a video lesson' : ''})`).join('\n') + note, { topics });
   }
   if (name === 'get_notes') {
-    const t = index.topics.find((x) => x.c === args.course && x.t === args.topic);
+    const t = findTopic(args.course, args.topic);
     if (!t) return appText('That topic was not found. Use search_topics first.', null);
     const c = appCourse(index, t.c);
-    const out = { course: t.c, course_name: c ? c.name : t.c, topic: t.t, title: t.n, summary: t.s, notes_url: appLink(t.u, 'notes'), questions: t.q };
-    return appText(`${out.course_name}: ${t.n}\n\n${t.s || 'The notes page explains this topic in full.'}\n\nFull notes, free: ${out.notes_url}${t.q ? `\nLevlPrep has ${t.q} practice questions on this topic.` : ''}\n\nBase your explanation on this summary, keep it focused, and include the notes link. Do not write a quiz of your own: if the student wants to practice, call practice_questions${t.q ? ` with course ${t.c} and topic ${t.t}` : ''}.`, out);
+    const next = (t.nx || []).map((id) => findTopic(t.c, id)).filter(Boolean).map((x) => ({ topic: x.t, title: x.n }));
+    const out = { course: t.c, course_name: c ? c.name : t.c, topic: t.t, title: t.n, summary: t.s, quick_answer: t.qa ? t.qa.a : undefined, notes_url: appLink(t.u, 'notes'), practice_url: t.p ? appLink(t.p, 'notes') : undefined, questions: t.q, video: t.v ? { title: t.v.t, url: appLink('https://www.youtube.com/watch?v=' + t.v.id, 'notes'), length: appMin(t.v.s) } : undefined, study_next: next.length ? next : undefined };
+    appTrack(ctx, user, 'app_notes', { course: t.c, topic: t.t, has_video: !!t.v });
+    let text = `${out.course_name}: ${t.n}\n\n`;
+    if (t.qa) text += `In short (${t.qa.q}): ${t.qa.a}\n\n`;
+    const same = t.qa && t.s && t.s.slice(0, 60) === t.qa.a.slice(0, 60);
+    text += `${same ? '' : (t.s || 'The notes page explains this topic in full.') + '\n\n'}Full notes, free: ${out.notes_url}`;
+    if (out.video) text += `\nVideo lesson${out.video.length ? ' (' + out.video.length + ')' : ''}: ${out.video.title} ${out.video.url}`;
+    if (t.q) text += `\nLevlPrep has ${t.q} practice questions on this topic.`;
+    if (next.length) text += `\nStudy next on the LevlPrep path: ${next.map((x) => x.title).join('; ')}.`;
+    text += `\n\nBase your explanation on this summary, keep it focused, and include the notes link${out.video ? ' and mention the video' : ''}. Do not write a quiz of your own: if the student wants to practice, call practice_questions${t.q ? ` with course ${t.c} and topic ${t.t}` : ''}.`;
+    return appText(text, out);
   }
   if (name === 'practice_questions') {
     const count = Math.max(1, Math.min(APP_MAX_PER_CALL, Number(args.count) || 3));
+    const diff = appDifficulty((args.query || '') + ' ' + (args.topic || ''), v2 ? args.difficulty : undefined);
     let course = appGuessCourse(args.course, args.query);
     let topic = course && args.topic ? index.topics.find((x) => x.c === course && x.t === args.topic && x.q > 0) : null;
+    let note = '';
     if (!topic) {
-      const found = appSearch(index, args.query || args.topic || '', course, 10).filter((t) => t.q > 0);
-      topic = found[0] || null;
+      const found = appSearch(index, args.query || args.topic || '', course, 10);
+      topic = found.find((t) => t.q > 0) || null;
+      if (topic && found[0] && found[0] !== topic) note = ` The closest topic, ${found[0].n}, has no practice questions yet, so these are from ${topic.n}.`;
       if (topic) course = topic.c;
     }
     if (!topic) return appText('No practice questions matched. Use search_topics to find a topic with questions.', null);
     const c = appCourse(index, course);
     const bank = await appBank(env, course);
-    const pool = bank[topic.t] || [];
-    const subject = reqMeta && (reqMeta['openai/subject'] || reqMeta['openai/user']);
-    const quota = await appQuota(subject, Math.min(count, pool.length));
-    const links = { notes: appLink(topic.u, 'practice'), practice: appLink(c.practice, 'practice'), path: appLink(c.path, 'practice') };
-    const base = { course, course_name: c.name, topic: topic.t, topic_title: topic.n, links };
-    if (!quota.allowed) {
-      return appText(`That is today's ${APP_FREE_PER_DAY} free LevlPrep practice questions in ChatGPT. They come back tomorrow, and the free LevlPrep site has its own daily questions, notes and a study path: ${links.practice}`, { ...base, count: 0, limit_reached: true }, { questions: [] });
+    const pool = appPool(bank, topic);
+    const links = { notes: appLink(topic.u, 'practice'), practice: appLink(topic.p || c.practice, 'practice'), path: appLink(c.path, 'practice'), report: 'mailto:hello@levlprep.com' };
+    if (topic.v) links.video = appLink('https://www.youtube.com/watch?v=' + topic.v.id, 'practice');
+    const next = (topic.nx || []).map((id) => findTopic(course, id)).filter(Boolean).map((x) => ({ topic: x.t, title: x.n, url: appLink(x.u, 'practice') }));
+    const base = { course, course_name: c.name, topic: topic.t, topic_title: topic.n, links, next, v2: v2 || undefined };
+    let chosen;
+    const wantIds = v2 && Array.isArray(args.question_ids) ? args.question_ids.slice(0, APP_MAX_PER_CALL).map(String) : null;
+    if (wantIds && wantIds.length) {
+      const all = Object.values(bank.q).flat();
+      chosen = wantIds.map((id) => all.find((q) => q.id === id)).filter(Boolean);
     }
-    const picked = appShuffle(pool).slice(0, quota.allowed).map((q) => ({ id: q.id, q: q.q, o: q.o, c: q.c, w: q.w, ow: q.ow, st: q.st || null, m: q.m || 0 }));
-    // What each question asks, so ChatGPT describes the set accurately instead of guessing (seen 2026-12-13: it
-    // invented a "topics covered" list). The question only, never the choices or the answer.
-    const stem = (q) => { const t = String(q.q).replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); return t.length > 140 ? t.slice(0, 137) + '…' : t; };
+    const quota = await appQuota(user, Math.min(count, (chosen || pool).length));
+    if (!quota.allowed) {
+      appTrack(ctx, user, 'app_practice_limit', { course, topic: topic.t });
+      return appText(`That is today's ${APP_FREE_PER_DAY} free LevlPrep practice questions in this chat. They come back tomorrow, and the free LevlPrep site has its own daily questions, notes and a study path: ${links.practice}`, { ...base, count: 0, limit_reached: true }, { questions: [] });
+    }
+    let reset = false;
+    if (!chosen) {
+      const seen = await appSeen(user, course, topic.t);
+      ({ picked: chosen, reset } = appPick(pool, quota.allowed, seen, diff));
+      await appSaveSeen(user, course, topic.t, (reset ? [] : seen).concat(chosen.map((q) => q.id)));
+    }
+    chosen = chosen.slice(0, quota.allowed);
+    const picked = chosen.map((q) => {
+      const o = { id: q.id, k: q.k || 's', q: q.q, o: q.o, c: q.c, w: q.w, ow: q.ow, d: q.d || 2, m: q.m || 0 };
+      if (q.a) o.a = q.a;
+      if (q.sk && bank.s && bank.s[q.sk]) o.st = bank.s[q.sk];
+      return o;
+    });
+    appTrack(ctx, user, 'app_practice', { course, topic: topic.t, asked: count, shown: picked.length, difficulty: diff || 'mixed', repeat: !!(wantIds && wantIds.length), pool: pool.length });
+    // What each question asks, so the assistant describes the set accurately instead of guessing (seen 2026-12-13:
+    // it invented a "topics covered" list). The question only, never the choices or the answer.
+    const stem = (q) => { const t = String(q.q).replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); return t.length > 140 ? t.slice(0, 137) + '…' : t; };
+    const kinds = { s: '', m: ' (select all that apply)', n: ' (type a number)' };
+    const fewer = picked.length < count ? ` This topic has ${pool.length < count ? 'only ' + pool.length + ' questions' : 'fewer questions left today'}, so the set has ${picked.length}.` : '';
+    const level = diff ? ` Difficulty: ${['', 'easier', 'medium', 'harder'][diff]} questions${pool.some((q) => (q.d || 2) === diff) ? '' : ' (this topic has none at that level, so a mix)'}.` : '';
     return appText(
-      `Showing ${picked.length} practice question${picked.length > 1 ? 's' : ''} on ${topic.n} (${c.name}) in the card. The questions ask:\n` +
-        picked.map((q, k) => `${k + 1}. ${stem(q)}`).join('\n') +
-        `\n\nReply in one or two short sentences that point the student to the card above. Do not list topics, do not restate or summarize these questions, do not write questions of your own, and do not answer or hint at the answers (they are only in the card). Offer to explain any question after the student checks it.`,
+      `Showing ${picked.length} practice question${picked.length > 1 ? 's' : ''} on ${topic.n} (${c.name}) in the card.${note}${fewer}${level}${reset ? ' The student has seen every question on this topic recently, so some repeat.' : ''} The questions ask:\n` +
+        picked.map((q, k) => `${k + 1}. ${stem(q)}${kinds[q.k]}`).join('\n') +
+        `\n\nReply in one or two short sentences that point the student to the card above. Do not list topics, do not restate or summarize these questions, do not write questions of your own, and do not answer or hint at the answers (they are only in the card). When the student finishes, the card tells you the score and which questions were missed: then offer to explain those or to practice them again.`,
       { ...base, count: picked.length, left_today: quota.left },
       { questions: picked },
     );
@@ -5415,93 +5613,208 @@ async function appCall(env, name, args, reqMeta) {
   throw Object.assign(new Error('Unknown tool: ' + name), { code: -32602 });
 }
 
-/* The practice card. MCP Apps bridge (ui/initialize, ui/notifications/tool-result), with window.openai as a fallback.
-   One question at a time; select, then Check (the site's rule); every option's explanation after checking. */
+/* The practice card. MCP Apps bridge (ui/initialize, ui/notifications/tool-result, ui/message,
+   ui/update-model-context, ui/open-link), with window.openai as a fallback. One question at a time; select, then Check
+   (the site's rule); every option's explanation after checking. One answer, select all and number questions; a hint
+   that rules out one wrong choice; "Ask about this question"; the score goes back to the chat; retry the misses.
+   Keys: 1 to 8 pick, Enter checks and moves on. No backslashes in this template (they would be eaten). */
 const APP_WIDGET_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{--ink:#14211d;--muted:#5b6b66;--line:#dfe6e3;--band:#16332e;--ok:#1f7a4d;--okbg:#e8f5ee;--no:#b3261e;--nobg:#fdeceb;--gold:#ffd43b;--card:#fff;--bg:#f6f8f7}
-@media (prefers-color-scheme:dark){:root{--ink:#e8efec;--muted:#a7b5b0;--line:#33413c;--card:#1b2420;--bg:#121916;--okbg:#17321f;--nobg:#3a1b19}}
+:root{--ink:#14211d;--muted:#5b6b66;--line:#dfe6e3;--band:#16332e;--ok:#1f7a4d;--okbg:#e8f5ee;--no:#b3261e;--nobg:#fdeceb;--gold:#ffd43b;--card:#fff;--bg:#f6f8f7;--focus:#2563eb}
+@media (prefers-color-scheme:dark){:root{--ink:#e8efec;--muted:#a7b5b0;--line:#33413c;--card:#1b2420;--bg:#121916;--okbg:#17321f;--nobg:#3a1b19;--focus:#93c5fd}}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:transparent}
 .wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .top{background:var(--band);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .top b{font-size:14px}.top span{font-size:12px;opacity:.85}.brand{font-weight:800;letter-spacing:.01em}
-.body{padding:16px}.stim{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;overflow-x:auto}
+.bar{height:4px;background:rgba(255,255,255,.18)}.bar i{display:block;height:100%;background:var(--gold);transition:width .25s}
+.body{padding:16px}.stim{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px;overflow-x:auto;max-height:420px;overflow-y:auto}
 .stim table{border-collapse:collapse;font-size:13px}.stim td,.stim th{border:1px solid var(--line);padding:4px 8px;text-align:left}
-.q{font-weight:600;margin:0 0 12px}.opts{display:grid;gap:8px}
-button.o{all:unset;box-sizing:border-box;display:block;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--card);color:var(--ink)}
-button.o:hover{border-color:var(--muted)}button.o[aria-pressed=true]{border-color:var(--band);box-shadow:0 0 0 2px var(--band) inset}
+.stim svg{display:block;max-width:100%;height:auto;margin:6px auto;font:600 12px system-ui,sans-serif;--s1:#B0123A;--s2:#0072B2;--s3:#009E73;--s4:#D55E00;--s5:#7A4F9E}
+@media (prefers-color-scheme:dark){.stim svg{--s1:#F590AC;--s2:#6BB4E8;--s3:#52CFA6;--s4:#F29A5C;--s5:#C3A3E0}}
+.stim svg text:not([fill]){fill:var(--ink)}.stim svg text:not([stroke]){stroke:none}.stim svg [class*=tick] text:not([fill]),.stim svg text.tick{fill:var(--muted)}.stim svg [class*=label]:not([fill]),.stim svg .lbl,.stim svg [class*=axlabel]{font-weight:800;fill:var(--ink)}
+.stim svg line:not([stroke]),.stim svg path:not([stroke]),.stim svg polyline:not([stroke]){stroke:var(--ink)}.stim svg path:not([fill]),.stim svg polyline:not([fill]){fill:none}.stim svg rect:not([fill]){fill:none}
+.stim svg [class*=grid] line,.stim svg line.grid,.stim svg .grid{stroke:var(--line);stroke-width:1}.stim svg [class*=axis] line,.stim svg .axis{stroke:var(--ink);stroke-width:1.4}
+.stim svg [class*=curve][class],.stim svg .series.series,.stim svg [class*=plot-line][class]{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.stim svg .is-dashed,.stim svg [class*=asym]{stroke-dasharray:6 5}.stim svg [class*=shade]{fill:currentColor;fill-opacity:.16;stroke:none}
+.stim svg [class*=-bar],.stim svg .bar{fill:currentColor;fill-opacity:.22;stroke-width:1.4}.stim svg [class*=-pt],.stim svg .pt{stroke-width:2}
+.stim svg .s1.s1{stroke:var(--s1);color:var(--s1)}.stim svg .s2.s2{stroke:var(--s2);color:var(--s2)}.stim svg .s3.s3{stroke:var(--s3);color:var(--s3)}.stim svg .s4.s4{stroke:var(--s4);color:var(--s4)}.stim svg .s5.s5{stroke:var(--s5);color:var(--s5)}
+.stim svg [class*=-pt].s1,.stim svg .pt.s1,.stim svg .bar.s1{fill:var(--s1)}.stim svg [class*=-pt].s2,.stim svg .pt.s2,.stim svg .bar.s2{fill:var(--s2)}.stim svg [class*=-pt].s3,.stim svg .pt.s3,.stim svg .bar.s3{fill:var(--s3)}.stim svg [class*=-pt].s4,.stim svg .pt.s4{fill:var(--s4)}
+.stim svg .is-open{fill:var(--card)!important}.stim svg text.s1,.stim svg text.s2,.stim svg text.s3,.stim svg text.s4{stroke:none;fill:currentColor}
+.res:focus{outline:none}.stim>b:first-child{display:block;margin-bottom:6px}
+.q{font-weight:600;margin:0 0 6px}.kind{font-size:12px;color:var(--muted);margin:0 0 10px}.opts{display:grid;gap:8px}
+button.o{all:unset;box-sizing:border-box;display:block;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px 10px 40px;cursor:pointer;background:var(--card);color:var(--ink);position:relative}
+button.o .key{position:absolute;left:10px;top:10px;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+button.o.multi .key{border-radius:4px}
+button.o:hover{border-color:var(--muted)}button.o[aria-pressed=true]{border-color:var(--band);box-shadow:0 0 0 2px var(--band) inset}button.o[aria-pressed=true] .key{background:var(--band);color:#fff;border-color:var(--band)}
 button.o.ok{border-color:var(--ok);background:var(--okbg)}button.o.no{border-color:var(--no);background:var(--nobg)}button.o:disabled{cursor:default}
-.why{display:block;font-size:13px;color:var(--muted);margin-top:4px}.ok .why,.no .why{color:var(--ink)}
-.exp{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:14px}
-.row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
+button.o.out{opacity:.45;text-decoration:line-through}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.why{display:block;font-size:13px;color:var(--muted);margin-top:4px;text-decoration:none}.ok .why,.no .why{color:var(--ink)}
+.num{display:flex;gap:8px;align-items:center}.num input{font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;width:180px}
+.num input.ok{border-color:var(--ok);background:var(--okbg)}.num input.no{border-color:var(--no);background:var(--nobg)}.num span{color:var(--muted)}
+.res{margin-top:12px;font-weight:700}.res.ok{color:var(--ok)}.res.no{color:var(--no)}
+.exp{margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:14px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:14px;flex-wrap:wrap}.row .left{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .btn{all:unset;cursor:pointer;border-radius:10px;padding:9px 16px;font-weight:700;font-size:14px}
-.btn.main{background:var(--gold);color:#14211d}.btn.alt{border:1.5px solid var(--line)}.btn[disabled]{opacity:.45;cursor:default}
+.btn.main{background:var(--gold);color:#14211d}.btn.alt{border:1.5px solid var(--line)}.btn.small{padding:6px 10px;font-size:13px;font-weight:600}.btn[disabled]{opacity:.45;cursor:default}
 .n{font-size:12px;color:var(--muted)}.end h2{margin:0 0 4px;font-size:20px}.end p{margin:0 0 12px;color:var(--muted)}
+.miss{margin:0 0 14px;padding-left:18px;font-size:14px}.miss li{margin-bottom:4px}
 .links{display:grid;gap:8px}.links a{display:block;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:600}
 .links a.first{background:var(--gold);border-color:var(--gold);color:#14211d}.links small{display:block;font-weight:400;color:var(--muted)}
-.empty{padding:20px;color:var(--muted)}
-</style></head><body><div class="wrap" id="app"><div class="empty">Loading questions…</div></div>
+.foot{margin-top:12px;font-size:12px;color:var(--muted)}.foot a{color:var(--muted)}
+.empty{padding:20px;color:var(--muted)}.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style></head><body><div class="wrap" id="app"><div class="empty">Loading questions…</div></div><div class="sr" id="live" aria-live="polite"></div>
 <script>
 (function(){
-  var app=document.getElementById('app'), data=null, qs=[], i=0, pick=-1, checked=false, right=0, nextId=1;
+  var app=document.getElementById('app'), live=document.getElementById('live');
+  var data=null, qs=[], i=0, pick=[], num='', checked=false, out=-1, results=[], nextId=1, pending={};
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function rich(q,s){return q.m?String(s||''):esc(s);}
+  function plain(h){var d=document.createElement('div');d.innerHTML=String(h||'');var t=(d.textContent||'').split(String.fromCharCode(10)).join(' ').replace(/ {2,}/g,' ').trim();return t.length>160?t.slice(0,157)+'…':t;}
   function rpc(method,params){var id=nextId++;try{parent.postMessage({jsonrpc:'2.0',id:id,method:method,params:params||{}},'*');}catch(e){}return id;}
   function note(method,params){try{parent.postMessage({jsonrpc:'2.0',method:method,params:params||{}},'*');}catch(e){}}
   function open(url){
     try{if(window.openai&&window.openai.openExternal){window.openai.openExternal({href:url});return;}}catch(e){}
     rpc('ui/open-link',{url:url});
-    try{window.open(url,'_blank','noopener');}catch(e){}
+  }
+  function say(text){
+    try{if(window.openai&&window.openai.sendFollowUpMessage){window.openai.sendFollowUpMessage({prompt:text});return;}}catch(e){}
+    rpc('ui/message',{role:'user',content:[{type:'text',text:text}]});
+  }
+  function tell(text,state){
+    try{if(window.openai&&window.openai.setWidgetState)window.openai.setWidgetState(state);}catch(e){}
+    rpc('ui/update-model-context',{content:[{type:'text',text:text}]});
   }
   function take(sc,meta){
     if(!sc&&!meta)return;
-    data=sc||{}; qs=(meta&&meta.questions)||[]; i=0; pick=-1; checked=false; right=0; draw();
+    data=sc||{}; qs=(meta&&meta.questions)||[]; i=0; results=[]; reset(); draw();
   }
+  function reset(){pick=[];num='';checked=false;out=-1;}
   function head(){
     var t=data&&data.topic_title?esc(data.topic_title):'Practice';
-    return '<div class="top"><div><b>'+t+'</b><br><span>'+esc(data&&data.course_name||'')+'</span></div><span class="brand">LevlPrep</span></div>';
+    var w=qs.length?Math.round(100*Math.min(i+(checked?1:0),qs.length)/qs.length):0;
+    return '<div class="top"><div><b>'+t+'</b><br><span>'+esc(data&&data.course_name||'')+'</span></div><span class="brand">LevlPrep</span></div><div class="bar" aria-hidden="true"><i style="width:'+w+'%"></i></div>';
   }
   function links(){
-    var L=(data&&data.links)||{};
+    var L=(data&&data.links)||{}, nx=(data&&data.next)||[];
     return '<div class="links">'+
-      (L.path?'<a href="'+esc(L.path)+'" class="first" data-u="'+esc(L.path)+'">Save your progress on a study path<small>Free on LevlPrep: see your mastery for this unit</small></a>':'')+
-      (L.practice?'<a href="'+esc(L.practice)+'" data-u="'+esc(L.practice)+'">Keep practicing on LevlPrep<small>Every question explained, free questions daily</small></a>':'')+
-      (L.notes?'<a href="'+esc(L.notes)+'" data-u="'+esc(L.notes)+'">Read the notes for this topic<small>Free to read</small></a>':'')+
+      (L.practice?'<a href="#" class="first" data-u="'+esc(L.practice)+'">Practice this topic on LevlPrep<small>More questions, every choice explained, free</small></a>':'')+
+      (L.video?'<a href="#" data-u="'+esc(L.video)+'">Watch the video lesson<small>LevlPrep on YouTube</small></a>':'')+
+      (L.notes?'<a href="#" data-u="'+esc(L.notes)+'">Read the notes for this topic<small>Free to read</small></a>':'')+
+      (nx[0]?'<a href="#" data-u="'+esc(nx[0].url)+'">Study next: '+esc(nx[0].title)+'<small>The next stop on the LevlPrep path</small></a>':'')+
+      (L.path?'<a href="#" data-u="'+esc(L.path)+'">Follow the full study path<small>Every topic of '+esc(data.course_name||'the course')+' in order</small></a>':'')+
     '</div>';
   }
+  function correct(q){
+    if(q.k==='n'){var v=parseFloat(String(num).replace(/,/g,'').replace(/[^0-9eE.+-]/g,''));return isFinite(v)&&Math.abs(v-q.a.v)<=q.a.tol+1e-12;}
+    if(q.k==='m'){var c=q.c.slice().sort().join(','), p=pick.slice().sort().join(',');return c===p;}
+    return pick[0]===q.c;
+  }
+  function answerText(q){
+    if(q.k==='n')return String(q.a.v)+(q.a.u?' '+q.a.u:'');
+    var c=q.k==='m'?q.c:[q.c];return c.map(function(k){return plain(q.o[k]);}).join('; ');
+  }
+  function chosenText(q){
+    if(q.k==='n')return num||'(blank)';
+    return pick.length?pick.map(function(k){return plain(q.o[k]);}).join('; '):'(none)';
+  }
+  function report(final){
+    var right=results.filter(function(r){return r.ok;}).length, miss=results.filter(function(r){return !r.ok;});
+    var txt='LevlPrep card on '+(data.topic_title||'this topic')+' ('+(data.course_name||'')+'): the student '+(final?'finished with ':'has ')+right+' of '+(final?qs.length:results.length)+' right.';
+    if(miss.length)txt+=' Missed: '+miss.map(function(r){return 'question '+r.n+' ("'+r.stem+'"), chose '+r.chose+', answer '+r.answer+' [id '+r.id+']';}).join('; ')+'.';
+    tell(txt,{topic:data.topic,course:data.course,right:right,done:results.length,total:qs.length,missed:miss.map(function(r){return r.id;})});
+  }
   function draw(){
-    if(data&&data.limit_reached){app.innerHTML=head()+'<div class="body end"><h2>That is today\\u2019s free questions</h2><p>They come back tomorrow. The free LevlPrep site has its own daily questions, notes and a study path.</p>'+links()+'</div>';wire();return;}
-    if(!qs.length){app.innerHTML=head()+'<div class="body empty">No questions to show.</div>';return;}
+    if(data&&data.limit_reached){app.innerHTML=head()+'<div class="body end"><h2>That is today’s free questions</h2><p>They come back tomorrow. The free LevlPrep site has its own daily questions, notes and a study path.</p>'+links()+'</div>';wire();return;}
+    if(!qs.length){app.innerHTML=head()+'<div class="body empty">No questions to show.</div>';size();return;}
     if(i>=qs.length){
-      app.innerHTML=head()+'<div class="body end"><h2>'+right+' of '+qs.length+' right</h2><p>'+(right===qs.length?'All correct. Lock it in with spaced review on your path.':'Your misses are the best thing to review next.')+'</p>'+links()+'</div>';
+      var right=results.filter(function(r){return r.ok;}).length, miss=results.filter(function(r){return !r.ok;});
+      var h=head()+'<div class="body end"><h2>'+right+' of '+qs.length+' right</h2><p>'+(right===qs.length?'All correct. Keep it fresh with a few more on LevlPrep.':'Your misses are the best thing to review next.')+'</p>';
+      if(miss.length)h+='<ol class="miss">'+miss.map(function(r){return '<li>'+esc(r.stem)+'</li>';}).join('')+'</ol><div class="row" style="margin:0 0 14px"><div class="left"><button class="btn alt" id="retry">Retry the '+miss.length+' I missed</button><button class="btn alt" id="explain">Explain my misses</button>'+(data.v2?'<button class="btn alt" id="more">More questions</button>':'')+'</div></div>';
+      else if(data.v2)h+='<div class="row" style="margin:0 0 14px"><div class="left"><button class="btn alt" id="more">More questions</button></div></div>';
+      app.innerHTML=h+links()+'</div>';
       wire(); return;
     }
     var q=qs[i], h=head()+'<div class="body">';
-    if(q.st&&q.st.h)h+='<div class="stim">'+(q.st.t?'<b>'+esc(q.st.t)+'</b>':'')+q.st.h+'</div>';
-    h+='<p class="q">'+rich(q,q.q)+'</p><div class="opts" role="group" aria-label="Answer choices">';
-    q.o.forEach(function(o,k){
-      var cls='o'+(checked?(k===q.c?' ok':(k===pick?' no':'')):'');
-      var why=checked&&q.ow&&q.ow[k]?'<span class="why">'+rich(q,q.ow[k])+'</span>':'';
-      h+='<button class="'+cls+'" data-k="'+k+'" aria-pressed="'+(k===pick)+'"'+(checked?' disabled':'')+'>'+rich(q,o)+why+'</button>';
-    });
-    h+='</div>';
-    if(checked&&q.w)h+='<div class="exp">'+rich(q,q.w)+'</div>';
-    h+='<div class="row"><span class="n">Question '+(i+1)+' of '+qs.length+'</span>'+
-      (checked?'<button class="btn main" id="next">'+(i+1<qs.length?'Next question':'See results')+'</button>':'<button class="btn main" id="check"'+(pick<0?' disabled':'')+'>Check</button>')+'</div></div>';
+    if(q.st&&q.st.h)h+='<div class="stim">'+(q.st.t?'<b>'+(q.st.tm?q.st.t:esc(q.st.t))+'</b>':'')+q.st.h+'</div>';
+    h+='<p class="q" id="qt">'+rich(q,q.q)+'</p><p class="kind">'+(q.k==='m'?'Select all that apply.':q.k==='n'?'Type a number'+(q.a.d!=null?' to '+q.a.d+' decimal place'+(q.a.d===1?'':'s'):'')+'.':'Choose one answer.')+'</p>';
+    if(q.k==='n'){
+      var cls=checked?(results[i]&&results[i].ok?' class="ok"':' class="no"'):'';
+      h+='<div class="num"><input id="num" inputmode="decimal" autocomplete="off" aria-labelledby="qt" value="'+esc(num)+'"'+cls+(checked?' disabled':'')+'>'+(q.a.u?'<span>'+esc(q.a.u)+'</span>':'')+'</div>';
+    } else {
+      h+='<div class="opts" role="group" aria-labelledby="qt">';
+      q.o.forEach(function(o,k){
+        var isC=q.k==='m'?q.c.indexOf(k)>=0:k===q.c, sel=pick.indexOf(k)>=0;
+        var c='o'+(q.k==='m'?' multi':'')+(checked?(isC?' ok':(sel?' no':'')):'')+(!checked&&k===out?' out':'');
+        var why=checked&&q.ow&&q.ow[k]?'<span class="why">'+rich(q,q.ow[k])+'</span>':'';
+        h+='<button class="'+c+'" data-k="'+k+'" aria-pressed="'+sel+'"'+(checked||k===out?' disabled':'')+'><span class="key" aria-hidden="true">'+(k+1)+'</span>'+rich(q,o)+why+'</button>';
+      });
+      h+='</div>';
+    }
+    if(checked){
+      var ok=results[i]&&results[i].ok;
+      h+='<div class="res '+(ok?'ok':'no')+'" id="res" tabindex="-1">'+(ok?'Correct.':'Not quite.')+(ok||q.k!=='n'?'':' The answer is '+esc(answerText(q))+'.')+'</div>';
+      if(q.w)h+='<div class="exp">'+rich(q,q.w)+'</div>';
+    }
+    var canCheck=q.k==='n'?String(num).trim()!=='':pick.length>0;
+    h+='<div class="row"><div class="left"><span class="n">Question '+(i+1)+' of '+qs.length+'</span>'+
+      (!checked&&q.k!=='n'&&q.o.length>2&&out<0?'<button class="btn alt small" id="hint">Hint</button>':'')+
+      (checked?'<button class="btn alt small" id="ask">Ask about this question</button>':'')+'</div>'+
+      (checked?'<button class="btn main" id="next">'+(i+1<qs.length?'Next question':'See results')+'</button>':'<button class="btn main" id="check"'+(canCheck?'':' disabled')+'>Check</button>')+'</div>';
+    h+='<div class="foot"><a href="#" id="rep">Report a problem with this question</a></div></div>';
     app.innerHTML=h; wire();
+    if(checked){var r=document.getElementById('res');if(r)try{r.focus({preventScroll:true});}catch(e){}}
+  }
+  function doCheck(){
+    var q=qs[i]; if(checked)return;
+    if(q.k==='n'?String(num).trim()==='':!pick.length)return;
+    var ok=correct(q); checked=true;
+    results[i]={n:i+1,id:q.id,ok:ok,stem:plain(q.q),chose:chosenText(q),answer:answerText(q)};
+    live.textContent=ok?'Correct.':'Not quite. The answer is '+answerText(q)+'.';
+    draw(); report(false);
+  }
+  function doNext(){i++;reset();draw();if(i>=qs.length)report(true);}
+  function hint(){
+    var q=qs[i], wrong=[]; q.o.forEach(function(o,k){var isC=q.k==='m'?q.c.indexOf(k)>=0:k===q.c;if(!isC&&pick.indexOf(k)<0)wrong.push(k);});
+    if(!wrong.length)return; out=wrong[Math.floor(Math.random()*wrong.length)];
+    live.textContent='Choice '+(out+1)+' is ruled out.'; draw();
+  }
+  function choose(k){
+    var q=qs[i]; if(checked||k===out||q.k==='n'||k<0||k>=q.o.length)return;
+    if(q.k==='m'){var at=pick.indexOf(k);if(at>=0)pick.splice(at,1);else pick.push(k);}else pick=[k];
+    draw(); var b=app.querySelector('button.o[data-k="'+k+'"]'); if(b)b.focus();
   }
   function size(){try{note('ui/notifications/size-changed',{height:document.documentElement.scrollHeight});}catch(e){}}
   function wire(){
-    app.querySelectorAll('button.o').forEach(function(b){b.onclick=function(){if(checked)return;pick=+b.getAttribute('data-k');draw();};});
-    var c=document.getElementById('check'); if(c)c.onclick=function(){if(pick<0)return;checked=true;if(pick===qs[i].c)right++;draw();};
-    var n=document.getElementById('next'); if(n)n.onclick=function(){i++;pick=-1;checked=false;draw();};
+    app.querySelectorAll('button.o').forEach(function(b){b.onclick=function(){choose(+b.getAttribute('data-k'));};});
+    var el;
+    if((el=document.getElementById('check')))el.onclick=doCheck;
+    if((el=document.getElementById('next')))el.onclick=doNext;
+    if((el=document.getElementById('hint')))el.onclick=hint;
+    var inp=document.getElementById('num'); if(inp){inp.oninput=function(){num=inp.value;var c=document.getElementById('check');if(c)c.disabled=String(num).trim()==='';};if(!checked)try{inp.focus({preventScroll:true});}catch(e){}}
+    if((el=document.getElementById('ask')))el.onclick=function(){var r=results[i];say('Explain LevlPrep practice question '+r.n+' on '+(data.topic_title||'this topic')+': "'+r.stem+'". I answered '+r.chose+'; the answer is '+r.answer+'. Why?');};
+    if((el=document.getElementById('rep')))el.onclick=function(e){e.preventDefault();var q=qs[i];open('mailto:hello@levlprep.com?subject='+encodeURIComponent('Problem with LevlPrep question '+q.id)+'&body='+encodeURIComponent('Question: '+plain(q.q)+' (from the ChatGPT/Claude app)'));};
+    if((el=document.getElementById('retry')))el.onclick=function(){var miss=results.filter(function(r){return !r.ok;}).map(function(r){return qs[r.n-1];});qs=miss;i=0;results=[];reset();draw();};
+    if((el=document.getElementById('explain')))el.onclick=function(){var miss=results.filter(function(r){return !r.ok;});say('Explain the LevlPrep questions I missed on '+(data.topic_title||'this topic')+': '+miss.map(function(r){return '"'+r.stem+'" (I chose '+r.chose+', the answer is '+r.answer+')';}).join('; ')+'.');};
+    if((el=document.getElementById('more')))el.onclick=function(){var args={course:data.course,topic:data.topic,count:Math.max(qs.length,3)};
+      try{if(window.openai&&window.openai.callTool){window.openai.callTool('practice_questions',args).then(function(r){take(r&&r.structuredContent,r&&r._meta);});return;}}catch(e){}
+      var id=rpc('tools/call',{name:'practice_questions',arguments:args}); pending[id]=true;};
     app.querySelectorAll('a[data-u]').forEach(function(a){a.onclick=function(e){e.preventDefault();open(a.getAttribute('data-u'));};});
     size();
   }
+  document.addEventListener('keydown',function(e){
+    if(!qs.length||i>=qs.length||e.altKey||e.ctrlKey||e.metaKey)return;
+    var t=e.target&&e.target.tagName;
+    if(e.key==='Enter'){ if(t==='A'||(t==='BUTTON'&&e.target.id))return; e.preventDefault(); if(checked)doNext(); else doCheck(); return; }
+    if(t==='INPUT')return;
+    var k=parseInt(e.key,10); if(k>=1&&k<=8){e.preventDefault();choose(k-1);}
+  });
   window.addEventListener('message',function(ev){
     var m=ev.data; if(!m||m.jsonrpc!=='2.0')return;
     if(m.method==='ui/notifications/tool-result'){var p=m.params||{};take(p.structuredContent,p._meta);}
+    else if(m.id&&pending[m.id]){delete pending[m.id];var r=m.result||{};take(r.structuredContent,r._meta);}
   });
+  try{new ResizeObserver(size).observe(document.body);}catch(e){window.addEventListener('resize',size);}
   rpc('ui/initialize',{appInfo:{name:'LevlPrep practice',version:'${APP_VERSION}'},appCapabilities:{},protocolVersion:'2026-01-26'});
   note('ui/notifications/initialized',{});
   function fromOpenai(){try{var o=window.openai;if(o&&(o.toolOutput||o.toolResponseMetadata)&&!data)take(o.toolOutput,o.toolResponseMetadata);}catch(e){}}
@@ -5512,24 +5825,27 @@ button.o.ok{border-color:var(--ok);background:var(--okbg)}button.o.no{border-col
 function appRpcResult(id, result) { return { jsonrpc: '2.0', id, result }; }
 function appRpcError(id, code, message) { return { jsonrpc: '2.0', id: id == null ? null : id, error: { code, message } }; }
 
-async function appHandle(env, msg) {
+async function appHandle(env, msg, ctx, session) {
   const id = msg.id;
   const p = msg.params || {};
+  const v2 = env.CHATGPT_APP_V2 === 'on';
   switch (msg.method) {
     case 'initialize':
+      appTrack(ctx, null, 'app_connect', { client: String((p.clientInfo && p.clientInfo.name) || 'unknown').slice(0, 40), client_version: String((p.clientInfo && p.clientInfo.version) || '').slice(0, 20) });
       return appRpcResult(id, {
         protocolVersion: typeof p.protocolVersion === 'string' ? p.protocolVersion : '2025-06-18',
         capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
         serverInfo: { name: 'levlprep', title: 'LevlPrep', version: APP_VERSION },
-        instructions: 'LevlPrep is a free study site for NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses. Use search_topics to find a topic, get_notes to explain it, and practice_questions to quiz the student in an interactive card. Keep your own replies short around LevlPrep results, and never write your own quiz when LevlPrep can show one.',
+        instructions: 'LevlPrep is a free study site for NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses. Use search_topics to find a topic, get_notes to explain it, and practice_questions to quiz the student in an interactive card. Keep your own replies short around LevlPrep results, and never write your own quiz when LevlPrep can show one.' +
+          (v2 ? ' When the card reports a score, offer to explain the missed questions or to repeat them with practice_questions and their question_ids.' : ''),
       });
     case 'ping':
       return appRpcResult(id, {});
     case 'tools/list':
-      return appRpcResult(id, { tools: APP_TOOLS });
+      return appRpcResult(id, { tools: appTools(v2) });
     case 'tools/call':
       try {
-        return appRpcResult(id, await appCall(env, p.name, p.arguments, p._meta));
+        return appRpcResult(id, await appCall(env, p.name, p.arguments, p._meta, ctx, session));
       } catch (e) {
         if (e && e.code === -32602) return appRpcError(id, -32602, e.message);
         return appRpcResult(id, { content: [{ type: 'text', text: 'LevlPrep could not load that right now. Try again in a moment.' }], isError: true });
@@ -5548,9 +5864,11 @@ async function appHandle(env, msg) {
   }
 }
 
-async function chatgptAppRoute(request, env) {
+async function chatgptAppRoute(request, env, ctx) {
   const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, GET, DELETE, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version, Authorization', 'Access-Control-Expose-Headers': 'Mcp-Session-Id' };
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+  // No server-to-client stream: a client asking for one gets 405, as the Streamable HTTP spec asks.
+  if (request.method === 'GET' && /text\/event-stream/.test(request.headers.get('Accept') || '')) return new Response('No event stream', { status: 405, headers: { ...cors, Allow: 'POST, DELETE, OPTIONS' } });
   if (request.method === 'GET') return new Response(JSON.stringify({ name: 'LevlPrep', mcp: 'POST JSON-RPC here' }), { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } });
   if (request.method === 'DELETE') return new Response(null, { status: 204, headers: cors });
   if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: cors });
@@ -5564,14 +5882,19 @@ async function chatgptAppRoute(request, env) {
   }
   const many = Array.isArray(body);
   const msgs = (many ? body : [body]).slice(0, 20);
+  // A session id per connection (the client sends it back on every later request): the key for the daily count
+  // and for not repeating questions when the client sends no user id of its own. Nothing is stored against it.
+  let session = (request.headers.get('Mcp-Session-Id') || '').slice(0, 128) || null;
+  const extra = {};
+  if (!session && msgs.some((m) => m && m.method === 'initialize')) { session = crypto.randomUUID(); extra['Mcp-Session-Id'] = session; }
   const out = [];
   for (const m of msgs) {
     if (!m || m.jsonrpc !== '2.0' || typeof m.method !== 'string') { out.push(appRpcError(m && m.id, -32600, 'Invalid request')); continue; }
-    const r = await appHandle(env, m);
+    const r = await appHandle(env, m, ctx, session);
     if (r) out.push(r);
   }
-  if (!out.length) return new Response(null, { status: 202, headers: cors });
-  return new Response(JSON.stringify(many ? out : out[0]), { status: 200, headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+  if (!out.length) return new Response(null, { status: 202, headers: { ...cors, ...extra } });
+  return new Response(JSON.stringify(many ? out : out[0]), { status: 200, headers: { ...cors, ...extra, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 }
 
 /* ===========================================================================
@@ -5893,7 +6216,7 @@ export default {
     /* The LevlPrep app inside ChatGPT (src/chatgpt-app.js, docs/chatgpt-app.md): an MCP server ChatGPT's servers
        call, so no site Origin; read-only, free content only. Before the shared OPTIONS answer, which has the site's
        CORS rules. */
-    if (path === '/mcp' || path === '/mcp/') return chatgptAppRoute(request, env);
+    if (path === '/mcp' || path === '/mcp/') return chatgptAppRoute(request, env, ctx);
     // OpenAI app directory domain check (token from platform.openai.com, plugin LevlPrep).
     if (path === '/.well-known/openai-apps-challenge') return new Response('lgiHYa2suKJWWLBB6iZt_JqAO2lJiOG5rBufHkKpapE', { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
 
