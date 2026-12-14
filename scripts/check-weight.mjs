@@ -251,7 +251,9 @@ const SHELL_BUDGETS = [
      path.js, path.css and hub.css. */
   /* 356.5 -> 358 (owner 2026-12-12, "for ranking you should be able drag them"): assets/drag-order.js, loaded only on the
      first press on a ranking item, and its 8-line loader in site-chrome.js. */
-  ['site', 358],
+  /* 358 -> 361.5 (owner 2026-12-13, "go ahead with setting everything up"): the PostHog loader, ph() and the URL cleaning in
+     assets/analytics.js (docs/tracking-plan.md). PostHog's own script loads after idle from /ingest and is not in the shell. */
+  ['site', 361.5],
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on
@@ -976,7 +978,7 @@ const BUDGETS = [
   /* 16 -> 16.6: the privacy page now describes the analytics added 2026-10-20. */
   /* 16.6 -> 17.3: the "Teacher classes" section, what a teacher sees and how it is deleted (docs/teacher-classes.md). */
   /* 17.3 -> 17.8: the AI free-response grader for Premium and Anthropic as its processor (docs/frq-grader.md). */
-  ['privacy.html', 17.8],
+  ['privacy.html', 18.4],   // 17.8 -> 18.4: the PostHog paragraph (owner 2026-12-13, docs/tracking-plan.md)
 ];
 
 /* Files fetched at RUNTIME by JavaScript, which the reference walk above
