@@ -300,7 +300,13 @@
     var io = new IntersectionObserver(function(es){
       es.forEach(function(e){
         if(!e.isIntersecting) return;
-        links.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+        links.forEach(function(a){
+          var on = a.getAttribute('href') === '#' + e.target.id;
+          a.classList.toggle('on', on);
+          // On a phone the list is one row that scrolls sideways: bring the marked one into view.
+          var row = a.parentNode;
+          if(on && row.scrollWidth > row.clientWidth + 1) row.scrollTo({ left: Math.max(0, a.offsetLeft - row.offsetLeft - 8), behavior: 'smooth' });
+        });
       });
     }, { rootMargin: '-30% 0px -60% 0px' });
     links.forEach(function(a){ var s = document.querySelector(a.getAttribute('href')); if(s) io.observe(s); });

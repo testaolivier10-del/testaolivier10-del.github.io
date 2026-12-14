@@ -36,6 +36,9 @@ Sections, in this order (common practice: preferences first, account next, destr
    and confirms as privacy.html), anonymous usage (`LevlAnalytics.setOptedOut`).
 7. Sign out and Delete account at the bottom (signed in only).
 
+The section list stays in view while you scroll (sticky; on a phone, one pinned row that scrolls to the marked
+section).
+
 `assets/account-page.js` shows `[data-acct="in"]` blocks when signed in and `[data-acct="out"]` blocks when not.
 
 ## The first-paint script
