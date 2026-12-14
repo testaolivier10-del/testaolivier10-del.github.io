@@ -196,6 +196,12 @@ choices on teacher printed tests, Env Sci length cues, tally fixes), live answer
 (`question_stats`), exam-quit, read depth, tool use (`tool-open`, `tool-touch`, `tool-mode`, `tool-use`) and the rest, plus
 how to verify and read them.
 
+## Tracking plan (2026-12-13)
+
+`docs/tracking-plan.md` is the status file: the 2026-12-14 tracking check, the questions the owner wants answered,
+the PostHog plan (events, recordings Claude reviews, surveys) and owner steps. `docs/chatgpt-app.md`: the LevlPrep
+app inside ChatGPT.
+
 ## Video lessons
 
 `docs/video-lessons.md` is the status file: `docs/videos.json` lists each public YouTube video and its pages;

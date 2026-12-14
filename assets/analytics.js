@@ -114,6 +114,7 @@
   function event(name, data){
     if(!enabled || optedOut()) return;
     data = withSource(data);
+    ph(name, data);
     try {
       if(window.umami && typeof window.umami.track === 'function'){
         flush();
@@ -322,6 +323,96 @@
     // Queued, then flushed by the listener above once the script lands.
     trackVisit();
     watchPage();
+    // PostHog loads after the page is idle and never delays a first paint (docs/tracking-plan.md).
+    if(window.requestIdleCallback) requestIdleCallback(mountPostHog, { timeout: 5000 });
+    else setTimeout(mountPostHog, 2500);
+  }
+
+  /* ---- PostHog (docs/tracking-plan.md, owner 2026-12-13) ------------------
+     Funnels, return rate, paths, feature use, surveys and recordings of sessions, read by Claude for the weekly
+     report. Same gate as Umami above (enabled, not opted out, no Do Not Track, not automated), and only on
+     levlprep.com. Everything goes to levlprep.com/ingest, the site Worker's first-party forward to PostHog
+     (worker/site/index.js), so the bot filter applies and every page's CSP ('self') already allows it.
+     Anonymous unless signed in; signed in, the person is the same hashed id Umami gets (acct), never a name or an
+     address. Recordings hide every typed field and the account button, and are off on pages with student names,
+     account details or checkout. URLs keep only their path and the utm / ref / r parameters. */
+  var PH_KEY = 'phc_kj6qUemB9mJAmPtpLF7TqAubBYksUsc5aTs2vXEg685x';
+  var PH_NO_RECORD = /^\/(account|join|profile|certificate|live|premium)(\.html|\/|$)|^\/teach(\/|\.html|$)|\/teachers\.html$/;
+  var phQueue = [];
+  var phReady = false;
+  var phMounted = false;
+
+  function phAllowed(){
+    if(!enabled || optedOut() || doNotTrack() || automated()) return false;
+    if(/(^|\.)levlprep\.com$/.test(location.hostname)) return true;
+    try { return localStorage.getItem('levlprep_ph_test') === '1'; } catch(e){ return false; }
+  }
+
+  function phCleanUrl(u){
+    if(typeof u !== 'string' || !u) return u;
+    try {
+      var x = new URL(u, location.origin), keep = new URLSearchParams();
+      x.searchParams.forEach(function(v, k){ if(/^(utm_[a-z]+|ref|r)$/.test(k)) keep.set(k, v); });
+      var q = keep.toString();
+      return x.origin + x.pathname + (q ? '?' + q : '');
+    } catch(e){ return u; }
+  }
+
+  function mountPostHog(){
+    if(phMounted || !phAllowed() || window.posthog) return;
+    if(document.prerendering){ document.addEventListener('prerenderingchange', mountPostHog, { once: true }); return; }
+    phMounted = true;
+    var host = location.origin + '/ingest';
+    // PostHog's standard loader: a queue named window.posthog until /ingest/static/array.js replaces it.
+    /* eslint-disable */
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset identify people.set people.set_once set_config startSessionRecording stopSessionRecording".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    /* eslint-enable */
+    window.posthog.init(PH_KEY, {
+      api_host: host,
+      ui_host: 'https://us.posthog.com',
+      person_profiles: 'identified_only',
+      capture_pageview: true,
+      capture_pageleave: true,
+      autocapture: true,
+      respect_dnt: true,
+      disable_session_recording: PH_NO_RECORD.test(location.pathname),
+      session_recording: { maskAllInputs: true, maskTextSelector: '#accountBtn, .account-menu, [data-ph-mask]' },
+      before_send: function(ev){
+        if(ev && ev.properties){
+          ['$current_url', '$referrer', '$initial_current_url', '$initial_referrer'].forEach(function(k){
+            if(ev.properties[k]) ev.properties[k] = phCleanUrl(ev.properties[k]);
+          });
+          if(ev.properties.$set) ['$current_url', '$initial_current_url'].forEach(function(k){
+            if(ev.properties.$set[k]) ev.properties.$set[k] = phCleanUrl(ev.properties.$set[k]);
+          });
+        }
+        return optedOut() ? null : ev;
+      },
+      loaded: function(ph){
+        try {
+          ph.register({ src: source(), course: courseOf(location.pathname) });
+          phReady = true;
+          var q = phQueue; phQueue = [];
+          q.forEach(function(f){ try { f(ph); } catch(e){ /* never break a page */ } });
+        } catch(e){ /* never break a page */ }
+      }
+    });
+  }
+
+  function phDo(fn){
+    if(!phMounted && !phAllowed()) return;
+    if(phReady && window.posthog) { try { fn(window.posthog); } catch(e){ /* never break a page */ } }
+    else if(phQueue.length < 40) phQueue.push(fn);
+  }
+
+  /* One PostHog-only event (not sent to Umami, whose free tier counts every event). Properties are numbers or
+     short words from fixed lists; the course is added from the page. */
+  function ph(name, props){
+    if(!enabled || optedOut() || automated()) return;
+    var p = {};
+    if(props && typeof props === 'object') for(var k in props) if(Object.prototype.hasOwnProperty.call(props, k)) p[k] = props[k];
+    if(!p.course) p.course = courseOf(location.pathname);
+    phDo(function(x){ x.capture(String(name), p); });
   }
 
   /* ---- Not people: automation and the owner (docs/analytics-plan.md) ---- */
@@ -354,6 +445,7 @@
       if(v === null) return;
       setOptedOut(v !== '0');
       setTrackerDisabled(v !== '0');
+      try { if(v !== '0' && window.posthog && window.posthog.opt_out_capturing) window.posthog.opt_out_capturing(); } catch(e){ /* nothing sent */ }
       url.searchParams.delete('notrack');
       if(history.replaceState) history.replaceState(history.state, '', url.pathname + url.search + url.hash);
     } catch(e){ /* nothing to do */ }
@@ -381,6 +473,7 @@
       if(h && OWNER_EMAIL_SHA256.indexOf(h) > -1){
         setOptedOut(true);
         setTrackerDisabled(true);
+        try { if(window.posthog && window.posthog.opt_out_capturing) window.posthog.opt_out_capturing(); } catch(e){ /* nothing sent */ }
         return;
       }
       if(!enabled || optedOut() || !user.id) return;
@@ -388,6 +481,8 @@
         if(!id) return;
         pendingIdentify = { acct: id.slice(0, 16), signed_in: 'yes' };
         flushIdentify();
+        var acct = id.slice(0, 16);
+        phDo(function(x){ x.identify(acct); });
       });
     });
   }
@@ -545,6 +640,7 @@
     if(!enabled || optedOut() || automated()) return;
     qid = String(qid == null ? '' : qid);
     if(!QID.test(qid) || !/^[a-z]{2,12}$/.test(String(course))) return;   // 12: apprecalc has 9 letters (2026-11-06)
+    ph('answer', { course: course, correct: !!correct, topic: String(topic || '').slice(0, 48) });
     var now = Date.now(), given = typeof secs === 'number' && isFinite(secs);
     var clamp = function(x){ return Math.min(900, Math.max(0, Math.round(x))); };
     var inBurst = !given && burst && burst.course === course && now - burst.last < BURST_MS;
@@ -690,6 +786,8 @@
     /* account.js, whenever a session is known. */
     signedIn: signedIn,
     _automated: automated,
+    /* A PostHog-only event (docs/tracking-plan.md): ph('session-end', {...}). */
+    ph: ph,
     // For assets/analytics-page.js.
     _beacon: beacon,
     _courseOf: courseOf
