@@ -636,7 +636,7 @@ async function sendPassEndingEmail(env, { to, courseName, endsOn }) {
       html: fill({
         title,
         body,
-        url: `${siteUrl(env)}/account.html`,
+        url: `${siteUrl(env)}/settings.html#prem`,
         cta: 'Extend your pass',
         footer: 'You’re getting this one-time notice because a pass you bought is ending. It’s about your purchase, not marketing, and we send it once per pass.' +
           postalLine(),
