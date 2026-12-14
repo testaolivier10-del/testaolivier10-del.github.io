@@ -1900,16 +1900,19 @@
   // per-day view count via the track_pageview RPC, which is the only way to
   // write to page_views (the table has no RLS policies, so nothing can read
   // or write it directly).
+  // Test browsers, crawlers that run scripts and page speed tools are not visitors: the same check as analytics.js
+  // automated(), kept here because the counter can run before analytics.js loads (2026-12-14, docs/tracking-plan.md:
+  // practice pages showed views from scripted browsers that never answered).
+  function automatedVisitor(){
+    try {
+      if(navigator.webdriver === true) return true;
+      return /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Lighthouse|PageSpeed|GTmetrix|Prerender|bot\b|crawler|spider/i.test(navigator.userAgent || '');
+    } catch(e){ return false; }
+  }
   function trackPageview(){
     // A page readied in the background (docs/page-switching.md) counts once it is opened, not before.
     if(document.prerendering){ document.addEventListener('prerenderingchange', trackPageview, { once: true }); return; }
-    // Test browsers, crawlers that run scripts and page speed tools are not visitors: the same check as
-    // analytics.js automated(), kept here because this counter can run before analytics.js loads (2026-12-14,
-    // docs/tracking-plan.md: practice pages showed views from scripted browsers that never answered).
-    try {
-      if(navigator.webdriver === true) return;
-      if(/HeadlessChrome|PhantomJS|Playwright|Puppeteer|Lighthouse|PageSpeed|GTmetrix|Prerender|bot\b|crawler|spider/i.test(navigator.userAgent || '')) return;
-    } catch(e){ /* count it */ }
+    if(automatedVisitor()) return;
     postRpc('track_pageview', { p_path: location.pathname });
   }
 
