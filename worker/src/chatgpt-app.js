@@ -177,7 +177,7 @@ async function appCall(env, name, args, reqMeta) {
     if (!t) return appText('That topic was not found. Use search_topics first.', null);
     const c = appCourse(index, t.c);
     const out = { course: t.c, course_name: c ? c.name : t.c, topic: t.t, title: t.n, summary: t.s, notes_url: appLink(t.u, 'notes'), questions: t.q };
-    return appText(`${out.course_name}: ${t.n}\n\n${t.s || 'The notes page explains this topic in full.'}\n\nFull notes, free: ${out.notes_url}${t.q ? `\nLevlPrep has ${t.q} practice questions on this topic (practice_questions).` : ''}`, out);
+    return appText(`${out.course_name}: ${t.n}\n\n${t.s || 'The notes page explains this topic in full.'}\n\nFull notes, free: ${out.notes_url}${t.q ? `\nLevlPrep has ${t.q} practice questions on this topic.` : ''}\n\nBase your explanation on this summary, keep it focused, and include the notes link. Do not write a quiz of your own: if the student wants to practice, call practice_questions${t.q ? ` with course ${t.c} and topic ${t.t}` : ''}.`, out);
   }
   if (name === 'practice_questions') {
     const count = Math.max(1, Math.min(APP_MAX_PER_CALL, Number(args.count) || 3));
@@ -206,7 +206,7 @@ async function appCall(env, name, args, reqMeta) {
     return appText(
       `Showing ${picked.length} practice question${picked.length > 1 ? 's' : ''} on ${topic.n} (${c.name}) in the card. The questions ask:\n` +
         picked.map((q, k) => `${k + 1}. ${stem(q)}`).join('\n') +
-        `\n\nThe answers are only in the card. Do not list topics beyond these, do not answer the questions or hint at the answers; invite the student to answer in the card and offer to explain after they check.`,
+        `\n\nReply in one or two short sentences that point the student to the card above. Do not list topics, do not restate or summarize these questions, do not write questions of your own, and do not answer or hint at the answers (they are only in the card). Offer to explain any question after the student checks it.`,
       { ...base, count: picked.length, left_today: quota.left },
       { questions: picked },
     );
@@ -320,7 +320,7 @@ async function appHandle(env, msg) {
         protocolVersion: typeof p.protocolVersion === 'string' ? p.protocolVersion : '2025-06-18',
         capabilities: { tools: { listChanged: false }, resources: { listChanged: false } },
         serverInfo: { name: 'levlprep', title: 'LevlPrep', version: APP_VERSION },
-        instructions: 'LevlPrep is a free study site for NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses. Use search_topics to find a topic, get_notes to explain it, and practice_questions to quiz the student in an interactive card.',
+        instructions: 'LevlPrep is a free study site for NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses. Use search_topics to find a topic, get_notes to explain it, and practice_questions to quiz the student in an interactive card. Keep your own replies short around LevlPrep results, and never write your own quiz when LevlPrep can show one.',
       });
     case 'ping':
       return appRpcResult(id, {});
