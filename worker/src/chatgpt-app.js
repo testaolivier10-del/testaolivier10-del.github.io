@@ -200,8 +200,13 @@ async function appCall(env, name, args, reqMeta) {
       return appText(`That is today's ${APP_FREE_PER_DAY} free LevlPrep practice questions in ChatGPT. They come back tomorrow, and the free LevlPrep site has its own daily questions, notes and a study path: ${links.practice}`, { ...base, count: 0, limit_reached: true }, { questions: [] });
     }
     const picked = appShuffle(pool).slice(0, quota.allowed).map((q) => ({ id: q.id, q: q.q, o: q.o, c: q.c, w: q.w, ow: q.ow, st: q.st || null, m: q.m || 0 }));
+    // What each question asks, so ChatGPT describes the set accurately instead of guessing (seen 2026-12-13: it
+    // invented a "topics covered" list). The question only, never the choices or the answer.
+    const stem = (q) => { const t = String(q.q).replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); return t.length > 140 ? t.slice(0, 137) + '…' : t; };
     return appText(
-      `Showing ${picked.length} practice question${picked.length > 1 ? 's' : ''} on ${topic.n} (${c.name}) in the card. The student answers there; the answers are not shown here.`,
+      `Showing ${picked.length} practice question${picked.length > 1 ? 's' : ''} on ${topic.n} (${c.name}) in the card. The questions ask:\n` +
+        picked.map((q, k) => `${k + 1}. ${stem(q)}`).join('\n') +
+        `\n\nThe answers are only in the card. Do not list topics beyond these, do not answer the questions or hint at the answers; invite the student to answer in the card and offer to explain after they check.`,
       { ...base, count: picked.length, left_today: quota.left },
       { questions: picked },
     );
