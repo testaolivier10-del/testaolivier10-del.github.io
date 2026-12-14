@@ -45,8 +45,10 @@ Status file. Read this, not the chat history.
       hint, Ask about this question, retry misses, keyboard, video and Quick Answer in notes, PostHog counts
       (`app_connect`, `app_search`, `app_notes`, `app_practice`, `app_practice_limit`), an MCP session id per
       connection for clients without a user id (Claude). Tests: `scripts/test/chatgpt-app.test.mjs`.
+- [x] 1.2.0 (2026-12-14): ordering, predict and typed-expression questions in the card (20,208 shown, 337 A&P
+      picture questions more behind the flag), an "about the exam" topic per course, graders served with the card.
 - [ ] After OpenAI approves: set `CHATGPT_APP_V2 = "on"` in `worker/wrangler.toml` (difficulty and question_ids
-      options, More questions button), then rescan in the OpenAI portal. That changes the tool schemas, so it may
+      options, More questions button, A&P picture questions with the levlprep.com image permission), then rescan in the OpenAI portal. That changes the tool schemas, so it may
       need another review; do it as one batch.
 - [ ] Later (docs/chatgpt-app-gaps.md): picture questions, typed expressions, ordering items, sign-in, teacher
       "Assign this set", Claude directory listing (needs carousel screenshots).

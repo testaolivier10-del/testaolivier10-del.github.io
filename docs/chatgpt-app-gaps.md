@@ -12,9 +12,9 @@ approves, because it changes the tool list or schemas that were reviewed), **lat
 4. fixed: ochem true/false items (363) were skipped.
 5. fixed: "select all" items skipped in every course (NREMT 63, A&P 208, AP courses about 550).
 6. fixed: numeric-answer items skipped (AP courses about 3,100; most of Calc AB, BC, Precalc, Physics).
-7. later: typed-expression items (Calc and Precalc, 390) need the site's expression grader in the card.
-8. later: ordering, drag, table, graph, matrix, model and predict items need their own card controls.
-9. later: picture questions from image files (A&P 459) need the card to load images from levlprep.com (a CSP change, so a review). Drawn graphs (inline SVG) are in: about 1,400 AP tables and graphs now show.
+7. fixed (1.2.0): typed-expression items (Calc AB, BC, Precalc, 382) graded in the card by the site's own graders (calc-expr.js, pcalc-expr.js), with the common-mistake notes.
+8. fixed (1.2.0): ordering (393, NREMT and AP and A&P) and predict items (396) have card controls. Still later: drag, table, graph, matrix and model items (the site's own tools do these).
+9. flag (1.2.0): A&P picture questions (337, the pinned-label kind) built, with covers and the pin; shown when CHATGPT_APP_V2 is on because the card must load images from levlprep.com (a CSP change OpenAI reviews). Drawn graphs (inline SVG) were already in.
 10. fixed: questions with stray spacing from stripped tags ("prefix , the part").
 
 ## Search
@@ -58,7 +58,7 @@ approves, because it changes the tool list or schemas that were reviewed), **lat
 42. fixed: no video link (docs/videos.json).
 43. fixed: no related topics to study next.
 44. fixed: no direct practice link for the topic.
-45. later: exam information ("what is on the AP Bio exam") needs checked, dated facts per exam; not guessed.
+45. fixed (1.2.0): an "about the exam" topic per course from the site's own exam page (NREMT exam-day page with its dated figures; each AP course's exams page), found when a student asks about the exam.
 
 ## Measurement and operations
 46. fixed: nothing recorded about app use; PostHog now gets anonymous counts (tool, course, topic, size of set).
@@ -76,7 +76,7 @@ approves, because it changes the tool list or schemas that were reviewed), **lat
 58. fixed: notes answers repeated the Quick Answer as the summary.
 
 ## Larger builds (later, after approval)
-49. later: sign in with a LevlPrep account so app practice counts on the site (OAuth on the Worker, re-review).
+49. later: sign in with a LevlPrep account so app practice counts on the site. Needs an OAuth 2.1 server on the Worker over Supabase accounts (authorization, token, dynamic client registration, PKCE), a consent page, and a re-review by OpenAI and Anthropic. Its own project, with the owner deciding what app practice writes to an account.
 50. later: "Assign this set" for teachers (needs sign-in to know the teacher).
 51. later: Claude directory listing (same server, per-connection counting done in 19; needs carousel screenshots).
 </content>

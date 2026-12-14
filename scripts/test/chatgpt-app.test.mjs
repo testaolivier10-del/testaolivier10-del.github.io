@@ -14,7 +14,7 @@ const index = JSON.parse(fs.readFileSync(path.join(OUT, 'topics.json'), 'utf8'))
 const top = (q) => { const c = appGuessCourse(null, q); const r = appSearch(index, q, c, 3); return r[0] ? r[0].c + ':' + r[0].t : null; };
 
 test('every topic of every course has practice questions', () => {
-  const empty = index.topics.filter((t) => !t.q).map((t) => t.c + ':' + t.t);
+  const empty = index.topics.filter((t) => !t.q && !t.x).map((t) => t.c + ':' + t.t);
   assert.deepEqual(empty, []);
 });
 
@@ -33,6 +33,15 @@ test('select all and number questions are in the app', () => {
   const anp = Object.values(JSON.parse(fs.readFileSync(path.join(OUT, 'q', 'anp.json'), 'utf8')).q).flat();
   const m = anp.find((q) => q.k === 'm');
   assert.ok(m && Array.isArray(m.c) && m.c.length >= 1);
+});
+
+test('ordering, predict, expression and picture questions are built', () => {
+  const kinds = new Set();
+  for (const f of fs.readdirSync(path.join(OUT, 'q'))) for (const list of Object.values(JSON.parse(fs.readFileSync(path.join(OUT, 'q', f), 'utf8')).q)) for (const q of list) { kinds.add(q.k || 's'); if (q.f) kinds.add('pic'); }
+  for (const k of ['s', 'm', 'n', 'o', 'p', 'e', 'pic']) assert.ok(kinds.has(k), 'has ' + k);
+  assert.ok(fs.existsSync(path.join(OUT, 'calc-expr.js')) && fs.existsSync(path.join(OUT, 'pcalc-expr.js')));
+  assert.ok(index.topics.some((t) => t.c === 'nremt' && t.t === 'about-the-exam' && t.x));
+  assert.equal(top('how long is the nremt exam'), 'nremt:about-the-exam');
 });
 
 test('search understands what students type', () => {
