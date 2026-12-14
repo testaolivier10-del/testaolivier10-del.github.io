@@ -12,7 +12,7 @@
    only). Nothing about the person is stored: the daily count is keyed by ChatGPT's anonymous subject id in the
    edge cache for one day. */
 
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.2.0';
 const APP_WIDGET_URI = 'ui://widget/levlprep-practice-v1.html';
 const APP_WIDGET_MIME = 'text/html;profile=mcp-app';
 const APP_FREE_PER_DAY = 15;
@@ -162,6 +162,7 @@ export function appSearch(index, query, course, limit) {
     if (phrase && r.ntitle.includes(phrase)) score += 12;
     if (stems.length) score *= 0.6 + 0.4 * (hits / stems.length);
     if (t.area) score *= 0.9;   // an NREMT chapter beats the broad exam area with the same words
+    if (t.x && !/\b(exam|test day|format|how long|score|scoring|register|retake)\b/.test(appNorm(query))) continue;
     scored.push({ t, score: score + (t.q > 0 ? 0.25 : 0) });
   }
   scored.sort((a, b) => b.score - a.score);
@@ -257,8 +258,8 @@ export function appPick(pool, n, seen, diff) {
   return { picked: out, reset };
 }
 
-function appPool(bank, topic) {
-  const lists = topic.b ? topic.b.map((k) => bank.q[k] || []) : [bank.q[topic.t] || []];
+function appPool(bank, topic, v2) {
+  const lists = topic.b ? topic.b.map((k) => bank.q[k] || []) : [bank.q[topic.t] || [], v2 ? bank.q[topic.t + '#pic'] || [] : []];
   let pool = lists.flat();
   if (topic.ids) { const ids = new Set(topic.ids); pool = pool.filter((q) => ids.has(q.id)); }
   return pool;
@@ -363,9 +364,10 @@ async function appCall(env, name, args, reqMeta, ctx, session) {
       if (topic) course = topic.c;
     }
     if (!topic) return appText('No practice questions matched. Use search_topics to find a topic with questions.', null);
+    if (topic.x) return appText(`That is ${topic.n}, an information page. Use get_notes with course ${topic.c} and topic ${topic.t} to explain it, or practice a topic of the course.`, null);
     const c = appCourse(index, course);
     const bank = await appBank(env, course);
-    const pool = appPool(bank, topic);
+    const pool = appPool(bank, topic, v2);
     const links = { notes: appLink(topic.u, 'practice'), practice: appLink(topic.p || c.practice, 'practice'), path: appLink(c.path, 'practice'), report: 'mailto:hello@levlprep.com' };
     if (topic.v) links.video = appLink('https://www.youtube.com/watch?v=' + topic.v.id, 'practice');
     const next = (topic.nx || []).map((id) => findTopic(course, id)).filter(Boolean).map((x) => ({ topic: x.t, title: x.n, url: appLink(x.u, 'practice') }));
@@ -391,6 +393,9 @@ async function appCall(env, name, args, reqMeta, ctx, session) {
     const picked = chosen.map((q) => {
       const o = { id: q.id, k: q.k || 's', q: q.q, o: q.o, c: q.c, w: q.w, ow: q.ow, d: q.d || 2, m: q.m || 0 };
       if (q.a) o.a = q.a;
+      if (q.v) o.v = q.v;
+      if (q.x) { o.x = q.x; o.g = q.g; }
+      if (q.f && v2) o.f = q.f;
       if (q.sk && bank.s && bank.s[q.sk]) o.st = bank.s[q.sk];
       return o;
     });
@@ -398,7 +403,7 @@ async function appCall(env, name, args, reqMeta, ctx, session) {
     // What each question asks, so the assistant describes the set accurately instead of guessing (seen 2026-12-13:
     // it invented a "topics covered" list). The question only, never the choices or the answer.
     const stem = (q) => { const t = String(q.q).replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); return t.length > 140 ? t.slice(0, 137) + '…' : t; };
-    const kinds = { s: '', m: ' (select all that apply)', n: ' (type a number)' };
+    const kinds = { s: '', m: ' (select all that apply)', n: ' (type a number)', o: ' (put in order)', p: ' (predict each change)', e: ' (type an expression)' };
     const fewer = picked.length < count ? ` This topic has ${pool.length < count ? 'only ' + pool.length + ' questions' : 'fewer questions left today'}, so the set has ${picked.length}.` : '';
     const level = diff ? ` Difficulty: ${['', 'easier', 'medium', 'harder'][diff]} questions${pool.some((q) => (q.d || 2) === diff) ? '' : ' (this topic has none at that level, so a mix)'}.` : '';
     return appText(
@@ -439,7 +444,16 @@ const APP_WIDGET_HTML = `<!doctype html><html lang="en"><head><meta charset="utf
 .stim svg .s1.s1{stroke:var(--s1);color:var(--s1)}.stim svg .s2.s2{stroke:var(--s2);color:var(--s2)}.stim svg .s3.s3{stroke:var(--s3);color:var(--s3)}.stim svg .s4.s4{stroke:var(--s4);color:var(--s4)}.stim svg .s5.s5{stroke:var(--s5);color:var(--s5)}
 .stim svg [class*=-pt].s1,.stim svg .pt.s1,.stim svg .bar.s1{fill:var(--s1)}.stim svg [class*=-pt].s2,.stim svg .pt.s2,.stim svg .bar.s2{fill:var(--s2)}.stim svg [class*=-pt].s3,.stim svg .pt.s3,.stim svg .bar.s3{fill:var(--s3)}.stim svg [class*=-pt].s4,.stim svg .pt.s4{fill:var(--s4)}
 .stim svg .is-open{fill:var(--card)!important}.stim svg text.s1,.stim svg text.s2,.stim svg text.s3,.stim svg text.s4{stroke:none;fill:currentColor}
-.res:focus{outline:none}.stim>b:first-child{display:block;margin-bottom:6px}
+.res:focus{outline:none}
+.ord{display:grid;gap:8px}.ord li{list-style:none;display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}.ord{padding:0;margin:0}
+.ord li.ok{border-color:var(--ok);background:var(--okbg)}.ord li.no{border-color:var(--no);background:var(--nobg)}.ord .pos{font-weight:800;color:var(--muted);min-width:18px}.ord .txt{flex:1}
+.ord button{all:unset;cursor:pointer;border:1.5px solid var(--line);border-radius:8px;width:30px;height:30px;text-align:center;font-weight:800}.ord button[disabled]{opacity:.3;cursor:default}
+.pred{display:grid;gap:8px}.pred .pv{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px}.pred .pv.ok{border-color:var(--ok);background:var(--okbg)}.pred .pv.no{border-color:var(--no);background:var(--nobg)}
+.pred .pn{font-weight:600;margin-bottom:6px}.pred .seg{display:flex;gap:6px;flex-wrap:wrap}.pred .seg button{all:unset;cursor:pointer;border:1.5px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px}
+.pred .seg button[aria-pressed=true]{border-color:var(--band);box-shadow:0 0 0 2px var(--band) inset}.pred .seg button[disabled]{cursor:default}
+.fig{position:relative;margin:0 0 12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.fig img{display:block;width:100%;height:auto}
+.fig .cov{position:absolute;background:#fff;border-radius:3px}.fig .pin{position:absolute;border:3px solid #e8590c;border-radius:6px;background:rgba(232,89,12,.18);display:flex;align-items:center;justify-content:center;font-weight:900;color:#e8590c}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}.expr .lhs{color:var(--muted);margin-right:6px}.expr input{width:min(100%,360px)}.err{color:var(--no);font-size:13px;margin-top:6px}.stim>b:first-child{display:block;margin-bottom:6px}
 .q{font-weight:600;margin:0 0 6px}.kind{font-size:12px;color:var(--muted);margin:0 0 10px}.opts{display:grid;gap:8px}
 button.o{all:unset;box-sizing:border-box;display:block;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px 10px 40px;cursor:pointer;background:var(--card);color:var(--ink);position:relative}
 button.o .key{position:absolute;left:10px;top:10px;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--muted)}
@@ -466,7 +480,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <script>
 (function(){
   var app=document.getElementById('app'), live=document.getElementById('live');
-  var data=null, qs=[], i=0, pick=[], num='', checked=false, out=-1, results=[], nextId=1, pending={};
+  var data=null, qs=[], i=0, pick=[], num='', ord=[], pv=[], err='', checked=false, out=-1, results=[], nextId=1, pending={};
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function rich(q,s){return q.m?String(s||''):esc(s);}
   function plain(h){var d=document.createElement('div');d.innerHTML=String(h||'');var t=(d.textContent||'').split(String.fromCharCode(10)).join(' ').replace(/ {2,}/g,' ').trim();return t.length>160?t.slice(0,157)+'…':t;}
@@ -488,7 +502,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     if(!sc&&!meta)return;
     data=sc||{}; qs=(meta&&meta.questions)||[]; i=0; results=[]; reset(); draw();
   }
-  function reset(){pick=[];num='';checked=false;out=-1;}
+  function reset(){pick=[];num='';checked=false;out=-1;err='';pv=[];var q=qs[i];ord=[];if(q&&q.k==='o'){ord=q.o.map(function(o,k){return k;});for(var a=ord.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1));var t=ord[a];ord[a]=ord[b];ord[b]=t;}if(ord.every(function(v,k){return v===k;})){ord.push(ord.shift());}}}
+  var DIRS=[['up','Increases'],['down','Decreases'],['none','No change']];
+  function grader(q){return q.g==='p'?window.ApPrecalcExpr:window.ApCalcExpr;}
   function head(){
     var t=data&&data.topic_title?esc(data.topic_title):'Practice';
     var w=qs.length?Math.round(100*Math.min(i+(checked?1:0),qs.length)/qs.length):0;
@@ -505,16 +521,24 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     '</div>';
   }
   function correct(q){
+    if(q.k==='o')return ord.every(function(v,k){return v===k;});
+    if(q.k==='p')return q.v.every(function(v,k){return pv[k]===v.a;});
+    if(q.k==='e'){var g=grader(q);var r=g?g.grade({expr:q.x},num):{valid:false};q._r=r;return !!r.correct;}
     if(q.k==='n'){var v=parseFloat(String(num).replace(/,/g,'').replace(/[^0-9eE.+-]/g,''));return isFinite(v)&&Math.abs(v-q.a.v)<=q.a.tol+1e-12;}
     if(q.k==='m'){var c=q.c.slice().sort().join(','), p=pick.slice().sort().join(',');return c===p;}
     return pick[0]===q.c;
   }
   function answerText(q){
+    if(q.k==='o')return q.o.map(function(o,k){return (k+1)+'. '+plain(o);}).join(' ');
+    if(q.k==='p')return q.v.map(function(v){return plain(v.n)+': '+({up:'increases',down:'decreases',none:'no change'})[v.a];}).join('; ');
+    if(q.k==='e')return (q.x.lhs?plain(q.x.lhs)+' ':'')+q.x.answer;
     if(q.k==='n')return String(q.a.v)+(q.a.u?' '+q.a.u:'');
     var c=q.k==='m'?q.c:[q.c];return c.map(function(k){return plain(q.o[k]);}).join('; ');
   }
   function chosenText(q){
-    if(q.k==='n')return num||'(blank)';
+    if(q.k==='o')return ord.map(function(v,k){return (k+1)+'. '+plain(q.o[v]);}).join(' ');
+    if(q.k==='p')return q.v.map(function(v,k){return plain(v.n)+': '+({up:'increases',down:'decreases',none:'no change'})[pv[k]];}).join('; ');
+    if(q.k==='n'||q.k==='e')return num||'(blank)';
     return pick.length?pick.map(function(k){return plain(q.o[k]);}).join('; '):'(none)';
   }
   function report(final){
@@ -536,8 +560,26 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     }
     var q=qs[i], h=head()+'<div class="body">';
     if(q.st&&q.st.h)h+='<div class="stim">'+(q.st.t?'<b>'+(q.st.tm?q.st.t:esc(q.st.t))+'</b>':'')+q.st.h+'</div>';
-    h+='<p class="q" id="qt">'+rich(q,q.q)+'</p><p class="kind">'+(q.k==='m'?'Select all that apply.':q.k==='n'?'Type a number'+(q.a.d!=null?' to '+q.a.d+' decimal place'+(q.a.d===1?'':'s'):'')+'.':'Choose one answer.')+'</p>';
-    if(q.k==='n'){
+    if(q.f){h+='<div class="fig"><img src="'+esc(q.f.src)+'" alt="'+esc(q.f.alt||'')+'">';(q.f.covers||[]).forEach(function(b){h+='<span class="cov" style="left:'+b[0]+'%;top:'+b[1]+'%;width:'+b[2]+'%;height:'+b[3]+'%"></span>';});if(q.f.fixes)h+=q.f.fixes;if(q.f.pin){var b=q.f.pin;h+='<span class="pin" role="img" aria-label="The label in question" style="left:'+b[0]+'%;top:'+b[1]+'%;width:'+b[2]+'%;height:'+b[3]+'%">?</span>';}h+='</div>';}
+    var kindText={m:'Select all that apply.',o:'Put these in order: move each step up or down.',p:'Predict how each one changes.',e:'Type an expression, like 3x^2 + 2x or sin(2x). Use ^ for powers.'}[q.k]||(q.k==='n'?'Type a number'+(q.a.d!=null?' to '+q.a.d+' decimal place'+(q.a.d===1?'':'s'):'')+'.':'Choose one answer.');
+    h+='<p class="q" id="qt">'+rich(q,q.q)+'</p><p class="kind">'+kindText+'</p>';
+    if(q.k==='o'){
+      h+='<ol class="ord">';
+      ord.forEach(function(v,k){var c=checked?(v===k?' class="ok"':' class="no"'):'';
+        h+='<li'+c+'><span class="pos">'+(k+1)+'</span><span class="txt">'+rich(q,q.o[v])+(checked&&v!==k?'<span class="why">Belongs at '+(v+1)+'</span>':'')+'</span>'+
+          (checked?'':'<button data-up="'+k+'" aria-label="Move up"'+(k===0?' disabled':'')+'>↑</button><button data-dn="'+k+'" aria-label="Move down"'+(k===ord.length-1?' disabled':'')+'>↓</button>')+'</li>';});
+      h+='</ol>';
+    } else if(q.k==='p'){
+      h+='<div class="pred">';
+      q.v.forEach(function(v,k){var c=checked?(pv[k]===v.a?' ok':' no'):'';
+        h+='<div class="pv'+c+'"><div class="pn">'+rich(q,v.n)+'</div><div class="seg" role="group" aria-label="'+esc(plain(v.n))+'">';
+        DIRS.forEach(function(d){h+='<button data-pv="'+k+'" data-d="'+d[0]+'" aria-pressed="'+(pv[k]===d[0])+'"'+(checked?' disabled':'')+'>'+d[1]+'</button>';});
+        h+='</div>'+(checked?'<span class="why">'+(pv[k]===v.a?'':'Answer: '+({up:'increases',down:'decreases',none:'no change'})[v.a]+'. ')+(v.w?rich(q,v.w):'')+'</span>':'')+'</div>';});
+      h+='</div>';
+    } else if(q.k==='e'){
+      var ce=checked?(results[i]&&results[i].ok?' class="ok"':' class="no"'):'';
+      h+='<div class="num expr">'+(q.x.lhs?'<span class="lhs">'+rich(q,q.x.lhs)+'</span>':'')+'<input id="num" autocomplete="off" spellcheck="false" aria-labelledby="qt" value="'+esc(num)+'"'+ce+(checked?' disabled':'')+'></div>'+(err?'<div class="err">'+esc(err)+'</div>':'')+(grader(q)?'':'<div class="err">Typed answers need the LevlPrep site for this one.</div>');
+    } else if(q.k==='n'){
       var cls=checked?(results[i]&&results[i].ok?' class="ok"':' class="no"'):'';
       h+='<div class="num"><input id="num" inputmode="decimal" autocomplete="off" aria-labelledby="qt" value="'+esc(num)+'"'+cls+(checked?' disabled':'')+'>'+(q.a.u?'<span>'+esc(q.a.u)+'</span>':'')+'</div>';
     } else {
@@ -552,12 +594,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     }
     if(checked){
       var ok=results[i]&&results[i].ok;
-      h+='<div class="res '+(ok?'ok':'no')+'" id="res" tabindex="-1">'+(ok?'Correct.':'Not quite.')+(ok||q.k!=='n'?'':' The answer is '+esc(answerText(q))+'.')+'</div>';
+      h+='<div class="res '+(ok?'ok':'no')+'" id="res" tabindex="-1">'+(ok?'Correct.':'Not quite.')+(ok||(q.k!=='n'&&q.k!=='e'&&q.k!=='o')?'':' The answer is '+esc(answerText(q))+'.')+'</div>';
+      if(q.k==='e'&&q._r&&q._r.notes&&q._r.notes.length)h+='<div class="exp">'+q._r.notes.map(function(n){return String(n);}).join(' ')+'</div>';
       if(q.w)h+='<div class="exp">'+rich(q,q.w)+'</div>';
     }
-    var canCheck=q.k==='n'?String(num).trim()!=='':pick.length>0;
+    var canCheck=q.k==='o'?true:q.k==='p'?q.v.every(function(v,k){return !!pv[k];}):(q.k==='n'||q.k==='e')?String(num).trim()!=='':pick.length>0;
     h+='<div class="row"><div class="left"><span class="n">Question '+(i+1)+' of '+qs.length+'</span>'+
-      (!checked&&q.k!=='n'&&q.o.length>2&&out<0?'<button class="btn alt small" id="hint">Hint</button>':'')+
+      (!checked&&(q.k==='s'||q.k==='m')&&q.o.length>2&&out<0?'<button class="btn alt small" id="hint">Hint</button>':'')+
       (checked?'<button class="btn alt small" id="ask">Ask about this question</button>':'')+'</div>'+
       (checked?'<button class="btn main" id="next">'+(i+1<qs.length?'Next question':'See results')+'</button>':'<button class="btn main" id="check"'+(canCheck?'':' disabled')+'>Check</button>')+'</div>';
     h+='<div class="foot"><a href="#" id="rep">Report a problem with this question</a></div></div>';
@@ -566,8 +609,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   }
   function doCheck(){
     var q=qs[i]; if(checked)return;
-    if(q.k==='n'?String(num).trim()==='':!pick.length)return;
-    var ok=correct(q); checked=true;
+    if((q.k==='n'||q.k==='e')?String(num).trim()==='':(q.k==='p'?!q.v.every(function(v,k){return !!pv[k];}):(q.k!=='o'&&!pick.length)))return;
+    var ok=correct(q);
+    if(q.k==='e'&&q._r&&!q._r.valid){err=q._r.error||'That could not be read. Check the brackets and use ^ for powers.';draw();return;}
+    err=''; checked=true;
     results[i]={n:i+1,id:q.id,ok:ok,stem:plain(q.q),chose:chosenText(q),answer:answerText(q)};
     live.textContent=ok?'Correct.':'Not quite. The answer is '+answerText(q)+'.';
     draw(); report(false);
@@ -579,13 +624,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     live.textContent='Choice '+(out+1)+' is ruled out.'; draw();
   }
   function choose(k){
-    var q=qs[i]; if(checked||k===out||q.k==='n'||k<0||k>=q.o.length)return;
+    var q=qs[i]; if(checked||k===out||(q.k!=='s'&&q.k!=='m')||k<0||k>=q.o.length)return;
     if(q.k==='m'){var at=pick.indexOf(k);if(at>=0)pick.splice(at,1);else pick.push(k);}else pick=[k];
     draw(); var b=app.querySelector('button.o[data-k="'+k+'"]'); if(b)b.focus();
   }
   function size(){try{note('ui/notifications/size-changed',{height:document.documentElement.scrollHeight});}catch(e){}}
   function wire(){
     app.querySelectorAll('button.o').forEach(function(b){b.onclick=function(){choose(+b.getAttribute('data-k'));};});
+    app.querySelectorAll('button[data-up],button[data-dn]').forEach(function(b){b.onclick=function(){var up=b.hasAttribute('data-up'),k=+(b.getAttribute(up?'data-up':'data-dn')),j=up?k-1:k+1;if(j<0||j>=ord.length)return;var t=ord[k];ord[k]=ord[j];ord[j]=t;draw();var nb=app.querySelector('button[data-'+(up?'up':'dn')+'="'+j+'"]')||app.querySelector('button[data-up="'+j+'"],button[data-dn="'+j+'"]');if(nb)nb.focus();};});
+    app.querySelectorAll('button[data-pv]').forEach(function(b){b.onclick=function(){pv[+b.getAttribute('data-pv')]=b.getAttribute('data-d');draw();var nb=app.querySelector('button[data-pv="'+b.getAttribute('data-pv')+'"][data-d="'+b.getAttribute('data-d')+'"]');if(nb)nb.focus();};});
+    app.querySelectorAll('.fig img').forEach(function(im){im.onload=size;});
     var el;
     if((el=document.getElementById('check')))el.onclick=doCheck;
     if((el=document.getElementById('next')))el.onclick=doNext;
@@ -619,7 +667,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   function fromOpenai(){try{var o=window.openai;if(o&&(o.toolOutput||o.toolResponseMetadata)&&!data)take(o.toolOutput,o.toolResponseMetadata);}catch(e){}}
   fromOpenai(); window.addEventListener('openai:set_globals',fromOpenai);
 })();
-</script></body></html>`;
+</script><!--graders--></body></html>`;
 
 function appRpcResult(id, result) { return { jsonrpc: '2.0', id, result }; }
 function appRpcError(id, code, message) { return { jsonrpc: '2.0', id: id == null ? null : id, error: { code, message } }; }
@@ -653,10 +701,17 @@ async function appHandle(env, msg, ctx, session) {
       return appRpcResult(id, { resources: [{ uri: APP_WIDGET_URI, name: 'LevlPrep practice card', mimeType: APP_WIDGET_MIME }] });
     case 'resources/templates/list':
       return appRpcResult(id, { resourceTemplates: [] });
-    case 'resources/read':
+    case 'resources/read': {
       if (p.uri !== APP_WIDGET_URI) return appRpcError(id, -32602, 'Unknown resource');
-      return appRpcResult(id, { contents: [{ uri: APP_WIDGET_URI, mimeType: APP_WIDGET_MIME, text: APP_WIDGET_HTML,
-        _meta: { ui: { prefersBorder: false, csp: { connectDomains: [], resourceDomains: [] } }, 'openai/widgetDescription': 'An interactive LevlPrep practice card: the student picks an answer, checks it and reads why each choice is right or wrong.', 'openai/widgetPrefersBorder': false } }] });
+      // The site's own expression graders (calculus, precalculus) for typed answers, read from the app data.
+      let graders = '';
+      try { graders = (await Promise.all(['calc-expr.js', 'pcalc-expr.js'].map((f) => env.VAULT.fetch(new Request('https://vault.internal/_app/' + f)).then((r) => (r.ok ? r.text() : ''))))).join('\n'); } catch { /* typed expressions then say they need the site */ }
+      const text = APP_WIDGET_HTML.replace('<!--graders-->', graders ? '<script>' + graders.replace(/<\/script/gi, '<\\/script') + '</script>' : '');
+      const csp = { connectDomains: [], resourceDomains: v2 ? ['https://levlprep.com'] : [] };
+      const meta = { ui: { prefersBorder: false, csp }, 'openai/widgetDescription': 'An interactive LevlPrep practice card: the student picks an answer, checks it and reads why each choice is right or wrong.', 'openai/widgetPrefersBorder': false };
+      if (v2) meta['openai/widgetCSP'] = { connect_domains: [], resource_domains: ['https://levlprep.com'] };
+      return appRpcResult(id, { contents: [{ uri: APP_WIDGET_URI, mimeType: APP_WIDGET_MIME, text, _meta: meta }] });
+    }
     default:
       if (id === undefined) return null;   // a notification we do not need
       return appRpcError(id, -32601, 'Method not found');

@@ -141,7 +141,23 @@ function cardText(q, fields) {
 function addQ(map, topic, q) {
   if (!topic) return;
   const k = q.k || 's';
-  if (k === 'n') {
+  if (k === 'o') {
+    if (!Array.isArray(q.o) || q.o.length < 3 || q.o.length > 8) return;
+    const t = cardText(q, [q.q, q.w || '', ...q.o]);
+    if (!t) return;
+    q.q = t[0]; q.w = t[1]; q.o = t.slice(2); q.ow = [];
+  } else if (k === 'p') {
+    if (!Array.isArray(q.v) || q.v.length < 2 || q.v.length > 8 || !q.v.every((v) => ['up', 'down', 'none'].includes(v.a))) return;
+    const t = cardText(q, [q.q, q.w || '', ...q.v.map((v) => v.n), ...q.v.map((v) => v.w || '')]);
+    if (!t) return;
+    const n = q.v.length;
+    q.q = t[0]; q.w = t[1]; q.v = q.v.map((v, i) => ({ n: t[2 + i], a: v.a, w: t[2 + n + i] || undefined }));
+  } else if (k === 'e') {
+    if (!q.x || typeof q.x.answer !== 'string') return;
+    const t = cardText(q, [q.q, q.w || '', q.x.lhs || '', ...(q.x.mistakes || []).map((m) => m.why || '')]);
+    if (!t) return;
+    q.q = t[0]; q.w = t[1]; q.x = { ...q.x, lhs: t[2] || undefined, mistakes: (q.x.mistakes || []).map((m, i) => ({ ...m, why: t[3 + i] })) };
+  } else if (k === 'n') {
     if (!q.a || typeof q.a.v !== 'number' || !isFinite(q.a.v)) return;
     const t = cardText(q, [q.q, q.w || '']);
     if (!t) return;
@@ -156,6 +172,7 @@ function addQ(map, topic, q) {
     if (k === 'm' && !(Array.isArray(q.c) && q.c.length >= 1 && q.c.every((x) => Number.isInteger(x) && x >= 0 && x < q.o.length))) return;
   }
   if (!q.q) return;
+  if (q.f && !(q.f.src && /^https:\/\/levlprep\.com\//.test(q.f.src))) return;
   if (k !== 's') q.k = k; else delete q.k;
   if (!q.d) delete q.d;
   (map[topic] || (map[topic] = [])).push(q);
@@ -180,18 +197,36 @@ function apBank(dir) {
     const items = Array.isArray(bank) ? bank : (bank.items || []);
     const stimuli = (!Array.isArray(bank) && bank.stimuli) || {};
     for (const it of items) {
-      if (it.figure || it.img || it.image) continue;
-      const type = it.type || 'single';
+      let type = it.type || 'single';
+      let fig = null;
+      if (it.fig || it.figure || it.img) {
+        // Picture questions: only the site's own files with a known source, shown when CHATGPT_APP_V2 is on.
+        if (!it.fig || !it.fig.src || /^https?:/.test(it.fig.src)) continue;
+        fig = { src: `${SITE}/${dir}/${it.fig.src.replace(/^\.?\//, '')}`, alt: clean(it.fig.alt || ''), covers: it.fig.covers || undefined, pin: it.fig.pin || undefined };
+        if (it.fig.fixes) { const fx = svgSafe(String(it.fig.fixes)); if (fx == null) continue; fig.fixes = fx; }
+        if (type === 'image') type = 'single';
+      }
       let k = null;
       if (SINGLE.has(type) && Array.isArray(it.options)) k = 's';
       else if (type === 'multi' && Array.isArray(it.options)) k = 'm';
       else if (type === 'numeric' && it.numeric) k = 'n';
+      else if (type === 'order' && Array.isArray(it.options)) k = 'o';
+      else if (type === 'predict' && Array.isArray(it.variables)) k = 'p';
+      else if (type === 'expr' && it.expr && (dir === 'calculus' || dir === 'calculus-bc' || dir === 'precalculus')) k = 'e';
       if (!k) continue;
       let st = null;
       if (it.stimulus) { st = stimulusHtml(stimuli[it.stimulus]); if (!st) continue; }
       const w = (whys[it.id] && whys[it.id].why) || {};
       const q = { id: it.id, k, q: clean(it.q), w: clean(w.correct || ''), d: DIFF[it.diff] || null };
-      if (k === 'n') {
+      if (k === 'o') { q.o = it.options.map(clean); }
+      else if (k === 'p') {
+        const wv = Array.isArray(whys[it.id] && whys[it.id].variables) ? whys[it.id].variables : [];
+        q.v = it.variables.map((v, i) => ({ n: clean(v.name), a: v.answer, w: clean((wv[i] && wv[i].why) || '') }));
+      } else if (k === 'e') {
+        const E = it.expr;
+        q.x = { answer: E.answer, vars: E.vars || ['x'], mode: E.mode || undefined, domain: E.domain || undefined, seed: E.seed || undefined, form: E.form || undefined, needC: E.needC, lhs: E.lhs ? clean(E.lhs) : undefined, mistakes: (E.mistakes || []).filter((m) => m && m.expr).map((m) => ({ expr: m.expr, mode: m.mode || undefined, why: clean(m.why || '') })) };
+        q.g = dir === 'precalculus' ? 'p' : 'c';
+      } else if (k === 'n') {
         const nu = it.numeric;
         const d = Number.isInteger(nu.decimals) ? nu.decimals : null;
         q.a = { v: Number(nu.answer), tol: typeof nu.tol === 'number' ? nu.tol : (d != null ? 0.5 * Math.pow(10, -d) : Math.abs(Number(nu.answer)) * 0.005 || 0.005), u: clean(nu.unit || ''), d };
@@ -199,7 +234,8 @@ function apBank(dir) {
         q.o = it.options.map(clean); q.c = it.correct; q.ow = Array.isArray(w.options) ? w.options.map(clean) : [];
       }
       if (st) { STIMS[`${dir}:${it.stimulus}`] = st; q.sk = `${dir}:${it.stimulus}`; }
-      addQ(map, it.topic, q);
+      if (fig) q.f = fig;
+      addQ(map, fig ? it.topic + '#pic' : it.topic, q);
     }
   }
   return map;
@@ -258,10 +294,17 @@ function nremtBank() {
   for (const q of qs) {
     if (q.img || q.image || q.figure) continue;
     const type = q.type || 'single';
-    const k = type === 'multi' ? 'm' : (SINGLE.has(type) ? 's' : null);
+    const k = type === 'multi' ? 'm' : type === 'order' ? 'o' : (SINGLE.has(type) ? 's' : null);
     if (!k) continue;
     const area = slug(q.topic || q.domain);
     names[area] = clean(q.topic || q.domain);
+    if (k === 'o') {
+      // NREMT order items give the options shuffled and correct as the right sequence of indexes.
+      const opts = (q.options || []).map(clean);
+      if (!Array.isArray(q.correct) || q.correct.length !== opts.length) continue;
+      addQ(map, area, { id: 'nremt-' + q.id, k, q: clean(q.q), o: q.correct.map((i) => opts[i]), w: clean(q.explain || ''), d: DIFF[q.diff] || null });
+      continue;
+    }
     addQ(map, area, { id: 'nremt-' + q.id, k, q: clean(q.q), o: (q.options || []).map(clean), c: q.correct, w: clean(q.explain || ''), ow: (ow[String(q.id)] || []).map(clean), d: DIFF[q.diff] || null });
   }
   return { map, names };
@@ -351,8 +394,19 @@ for (const c of COURSES) {
     const ids = new Set([...Object.keys(notes), ...Object.keys(qmap)]);
     for (const id of ids) {
       if (!notes[id] && !(qmap[id] || []).length) continue;
-      courseTopics.push(entry(id, { q: (qmap[id] || []).length, p: practiceUrl(id) }));
+      if (id.endsWith('#pic')) continue;
+      const pics = (qmap[id + '#pic'] || []).length;
+      courseTopics.push(entry(id, { q: (qmap[id] || []).length, p: practiceUrl(id), ...(pics ? { qp: pics } : {}) }));
     }
+    for (const id of Object.keys(qmap)) if (id.endsWith('#pic') && !courseTopics.some((t) => t.t === id.slice(0, -4))) delete qmap[id];
+  }
+  // The exam itself: the course's "about the exam" page when it has one, else its practice exams page.
+  const examPage = [`${c.dir}/exam-day.html`, `${c.dir}/exams.html`].find(exists);
+  if (examPage) {
+    const html = fs.readFileSync(path.join(ROOT, examPage), 'utf8');
+    const main = (/<main[\s\S]*?<\/main>/i.exec(html) || [html])[0].replace(/<nav[\s\S]*?<\/nav>/gi, ' ');
+    const text = stripHtml(main).replace(/This page needs JavaScript\.[^.]*\./g, '').replace(/^.*?›[^›]*›\s*/, '');
+    courseTopics.push({ c: c.key, t: 'about-the-exam', n: `${c.name} exam: format and practice exams`, u: `${SITE}/${examPage}`, s: shorten(tidy(text), 900), q: 0, x: 1, k: ['exam', 'format', 'test day', 'how long', 'score', 'questions', 'multiple choice', 'free response'] });
   }
   // Study next: the following topics on the course path.
   const pos = new Map(order.map((id, i) => [id, i]));
@@ -363,7 +417,7 @@ for (const c of COURSES) {
   topics.push(...courseTopics);
   const count = Object.values(qmap).reduce((a, b) => a + b.length, 0);
   if (!count) problems.push(`${c.key}: no questions in the app`);
-  const empty = courseTopics.filter((t) => !t.q).length;
+  const empty = courseTopics.filter((t) => !t.q && !t.x).length;
   if (empty > courseTopics.length * 0.25) problems.push(`${c.key}: ${empty} of ${courseTopics.length} topics have no practice questions`);
   total += count;
   // Shared tables and passages once per course, by key (questions carry sk).
@@ -373,7 +427,10 @@ for (const c of COURSES) {
 }
 const courses = COURSES.map((c) => ({ key: c.key, name: c.name, url: `${SITE}/${c.dir}/`, practice: `${SITE}/${c.dir}/practice.html`, path: `${SITE}/${c.dir}/path.html`, report: `${SITE}/about.html` }));
 fs.writeFileSync(path.join(OUT, 'topics.json'), JSON.stringify({ courses, topics }));
-const kinds = { s: 0, m: 0, n: 0 };
-for (const f of fs.readdirSync(path.join(OUT, 'q'))) for (const list of Object.values(JSON.parse(fs.readFileSync(path.join(OUT, 'q', f), 'utf8')).q)) for (const q of list) kinds[q.k || 's']++;
-console.log(`chatgpt app data: ${topics.length} topics, ${total} questions (one answer ${kinds.s}, select all ${kinds.m}, number ${kinds.n}) in ${path.relative(ROOT, OUT)}`);
+const kinds = { s: 0, m: 0, n: 0, o: 0, p: 0, e: 0, pic: 0 };
+for (const f of fs.readdirSync(path.join(OUT, 'q'))) for (const list of Object.values(JSON.parse(fs.readFileSync(path.join(OUT, 'q', f), 'utf8')).q)) for (const q of list) { kinds[q.k || 's']++; if (q.f) kinds.pic++; }
+console.log(`chatgpt app data: ${topics.length} topics, ${total} questions (one answer ${kinds.s}, select all ${kinds.m}, number ${kinds.n}, order ${kinds.o}, predict ${kinds.p}, expression ${kinds.e}; ${kinds.pic} with pictures) in ${path.relative(ROOT, OUT)}`);
+// The expression graders the card runs for typed answers (calculus, precalculus), copied as they are.
+fs.copyFileSync(path.join(ROOT, 'calculus/assets/calc-expr.js'), path.join(OUT, 'calc-expr.js'));
+fs.copyFileSync(path.join(ROOT, 'precalculus/assets/pcalc-expr.js'), path.join(OUT, 'pcalc-expr.js'));
 if (problems.length) { console.error('chatgpt app data problems:\n  ' + problems.join('\n  ')); process.exit(1); }
