@@ -21,6 +21,7 @@ import { MODELS, extractText } from './ai.js';
 import { gradeRoute } from './frq-grade.js';
 import { classApiRoute, classPublicRoute, classPurge, CLASS_PUBLIC_PATHS } from './classes.js';
 import { vaultRoute } from './vault.js';
+import { chatgptAppRoute } from './chatgpt-app.js';
 import { qdiffRoute, outcomeRoute } from './readiness.js';
 import { runBackup, BACKUP_CRON } from './backup.js';
 import { premiumCheckout, premiumWebhook, premiumRefund, premiumGuarantee, runPassEnding, reconcilePolar, bearerToken, sessionUser } from './premium.js';
@@ -309,6 +310,11 @@ export default {
     const origin = request.headers.get('Origin') || '';
     const path = new URL(request.url).pathname;
     const reply = (body, status) => json(body, status, origin, env);
+
+    /* The LevlPrep app inside ChatGPT (src/chatgpt-app.js, docs/chatgpt-app.md): an MCP server ChatGPT's servers
+       call, so no site Origin; read-only, free content only. Before the shared OPTIONS answer, which has the site's
+       CORS rules. */
+    if (path === '/mcp' || path === '/mcp/') return chatgptAppRoute(request, env);
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeaders(origin, env) });
