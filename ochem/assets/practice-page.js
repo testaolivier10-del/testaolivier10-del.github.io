@@ -202,38 +202,14 @@
 
   function renderHome(){
     var recs = E.recommendations();
-    var weak = M.weakest(6, 2);
-    var strong = M.strongest(3);
-    var stats = E.stats();
 
     // The shared study layout: the builder on the left, your numbers on the
     // right (docs/course-shell.md, W-C).
     if(pick.mode === 'flagged' || modeOff(pick.mode)) pick.mode = 'adaptive';
     var html = '<div class="cx-body has-rail"><div class="cx-main">' + builderHtml(recs);
 
-    var rest = recs.slice(1);
-    if(rest.length){
-      html += '<div class="rec-alt">' + rest.map(function(r, i){
-        var inner = '<span class="t">' + esc(r.headline) + '<small class="d">' + esc(r.detail) + '</small></span>' +
-                    '<span class="go" aria-hidden="true">&rarr;</span>';
-        // A recommendation that points at a lesson is a link, not a session.
-        return r.href
-          ? '<a href="' + r.href + '" class="rec-alt-link">' + inner + '</a>'
-          : '<button type="button" data-rec="' + (i + 1) + '">' + inner + '</button>';
-      }).join('') + '</div>';
-    }
-    html += '<p class="cx-small">' + esc(stats.total.toLocaleString() + ' questions across ' + stats.topics + ' topics, ' + stats.interactive + ' interactive. ') +
-      'Your concept map is on the <a href="dashboard.html">Dashboard</a>.</p>';
-
-    if(weak.length){
-      html += '<section><h2 class="cx-h2">Where you are weakest</h2>' +
-        '<div class="module-card">' + conceptRowsHtml(weak, { drill: true }) + '</div>' +
-        '<p class="cx-small">Missed questions wait in <a href="review.html">Review</a>.</p></section>';
-    }
-    if(strong.length){
-      html += '<section><h2 class="cx-h2">Holding up well</h2>' +
-        '<div class="module-card">' + conceptRowsHtml(strong) + '</div></section>';
-    }
+    // The other suggestions, the bank count and the weakest and strongest lists are gone (owner 2026-12-13): the
+    // Practice panel above already offers every way to practise, and the path and Progress show where you stand.
 
     // Flagged questions are listed nowhere on Practice: Review shows how many and starts them.
 
