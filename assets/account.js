@@ -1903,6 +1903,13 @@
   function trackPageview(){
     // A page readied in the background (docs/page-switching.md) counts once it is opened, not before.
     if(document.prerendering){ document.addEventListener('prerenderingchange', trackPageview, { once: true }); return; }
+    // Test browsers, crawlers that run scripts and page speed tools are not visitors: the same check as
+    // analytics.js automated(), kept here because this counter can run before analytics.js loads (2026-12-14,
+    // docs/tracking-plan.md: practice pages showed views from scripted browsers that never answered).
+    try {
+      if(navigator.webdriver === true) return;
+      if(/HeadlessChrome|PhantomJS|Playwright|Puppeteer|Lighthouse|PageSpeed|GTmetrix|Prerender|bot\b|crawler|spider/i.test(navigator.userAgent || '')) return;
+    } catch(e){ /* count it */ }
     postRpc('track_pageview', { p_path: location.pathname });
   }
 
