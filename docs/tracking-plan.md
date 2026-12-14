@@ -51,8 +51,10 @@ Umami stays until PostHog has run 4 weeks side by side; then decide whether to d
 
 ### Recordings (Claude watches, not the owner)
 
-- Recorded only: sessions with a `js-error`, a `rage-click`, a checkout started and not finished, a practice
-  session left before its third question, or a first visit that leaves within 30 s; capped well under 5K a month.
+- 60% of sessions longer than 3 s are recorded (project setting), about 3,000 a month at today's traffic, under
+  the free 5K. Claude does not watch them all: the weekly run picks the problem ones (a `js-error`, a rage or dead
+  click, a checkout started and not finished, a practice session left before its third question, a first visit
+  that leaves within 30 s) and reads those with PostHog's Replay Vision.
 - Every typed field masked; no recording on Account, sign-in or checkout pages.
 - The weekly analytics run (Project doc `claude/levlprep-ops-analytics.md`) pulls those recordings through the
   PostHog MCP and AI summaries and writes patterns in plain words, with counts, never single anecdotes.
@@ -83,8 +85,16 @@ Umami stays until PostHog has run 4 weeks side by side; then decide whether to d
 ## Status
 
 - [x] Step 1 tracking check and page counter fix
-- [ ] Owner approves this plan
-- [ ] PostHog account (owner)
-- [ ] Wiring, events, privacy page, Worker proxy
+- [x] Owner approves this plan (2026-12-13: "go ahead with setting everything up")
+- [x] PostHog account (owner); connected to Claude (PostHog MCP). Project LevlPrep, id 815602, US cloud, Pacific
+  time, authorized URL https://levlprep.com, recordings on (0.60, 3 s minimum, 30 days), surveys, heatmaps and
+  dead clicks on
+- [x] Wiring (PR, `claude/posthog`): `mountPostHog()` and `ph()` in `assets/analytics.js` (same gate as Umami, only
+  on levlprep.com; `localStorage.levlprep_ph_test = '1'` turns it on elsewhere for testing), the first-party forward
+  `posthogProxy()` in `worker/site/index.js`, `session-end` from the shared end card (`assets/course/study.js`),
+  every Umami event and every answer also sent to PostHog, privacy page. Tested in headless Chrome under the pages'
+  CSP: script, config, events, recordings and surveys all load from levlprep.com/ingest with no errors.
+- [ ] Remaining feature events in the list above (path, read toggle, cards, search, teacher) as each area is
+      touched; autocapture covers clicks on them meanwhile
 - [ ] Recording rules and surveys
 - [ ] Weekly run reads PostHog

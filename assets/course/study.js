@@ -156,6 +156,8 @@
     lastTotal = +(o && o.total) || 0;
     var right = o.right || 0, total = o.total || 0, skip = o.skipped || 0, miss_ = Math.max(0, total - right - skip);
     var pct = total ? Math.round(100 * right / total) : 0, kind = o.kind || 'Practice set', short = total < 5;
+    // Finished sessions, for the tracking plan's funnels and the "Was anything confusing?" survey (docs/tracking-plan.md).
+    try { if(window.LevlAnalytics && window.LevlAnalytics.ph) window.LevlAnalytics.ph('session-end', { kind: String(kind).slice(0, 32), answered: total - skip, of: total, pct: pct, timed: !!o.timed }); } catch(e){ /* never break the card */ }
     if(o.title == null){ var cn = document.querySelector('.site-header__course-full'); o.title = cn ? cn.textContent : ''; }
     var meta = [];
     if(o.estimate) meta.push(esc(o.estimate.label || 'Estimated score') + ' <b>' + esc(o.estimate.value) + '</b>' + (o.estimate.range ? ' (' + esc(o.estimate.range) + ')' : ''));
