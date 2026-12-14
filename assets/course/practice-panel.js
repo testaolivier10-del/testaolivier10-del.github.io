@@ -470,10 +470,9 @@
       } else if(fam === 'nremt'){
         h += cell('diff', 'Difficulty', '', pick('diff', 'Difficulty', diffs(), s.diff, false));
       }
-      if(!C.cram) h += cell('date', 'Exam date', '', '<input type="date" class="pp-sel" data-k="date" value="' + esc(readDate()) + '" aria-label="Exam date">', 'Optional. Used for your pacing.');
+      h += cell('date', 'Exam date', '', '<input type="date" class="pp-sel" data-k="date" value="' + esc(readDate()) + '" aria-label="Exam date">', 'Optional. Used for your pacing.');
       return col(m, h) +
-        '<details class="pp-info"><summary>What&rsquo;s in the full exam</summary><p>' + esc(C.exam || '') + '</p></details>' +
-        (C.cram ? '<p class="pp-cram">Close to exam day? <a href="cram.html">Make a day by day cram plan</a></p>' : '');
+        '<details class="pp-info"><summary>What&rsquo;s in the full exam</summary><p>' + esc(C.exam || '') + '</p></details>';
     }
     if(m === 'frq'){
       if(!frqData) loadFrq();

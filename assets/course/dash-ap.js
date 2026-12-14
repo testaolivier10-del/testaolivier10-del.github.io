@@ -130,7 +130,7 @@
     };
 
     var progress = { weeks: weeks, exams: exams, examWord: cfg.examWord || 'exams', firstExamWord: 'first exam',
-      examDate: examT ? { t: examT } : null, allHref: exams.length ? BASE + 'practice.html?m=exam' : (cfg.cram ? BASE + 'cram.html' : null), allText: exams.length ? 'Exams' : 'Cram plan',
+      examDate: examT ? { t: examT } : null, allHref: exams.length ? BASE + 'practice.html?m=exam' : null, allText: 'Exams',
       recent: cfg.recent || [],
       empty: isNew ? 'Your line starts with your first answers.' : 'Your weekly line starts now: each week with 5 or more answers adds a point.' };
 

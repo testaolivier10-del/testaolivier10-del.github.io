@@ -199,3 +199,12 @@ Every course's path works the same, apart from what a course does not have (free
   `mode=unit&chapter=`, Org Chem chapter test `kind=chapter&chapter=&len=20&timing=std`; finals AP® `mode=full`,
   NREMT `exam=full`, Org Chem `kind=final`, A&P a 50-question custom exam over every chapter. NREMT's Exams tab has
   only the full exam, so its path has no unit tests. The AP® `unit-tests/` pages are no longer on the path.
+
+## No cram kit; cramming is a path choice (owner 2026-12-14)
+
+The day by day cram kit is gone. Each AP® course's cram.html only redirects to `index.html#cram`, which opens the
+path setup with "Cramming for a test" picked (a fifth answer to "How are you using LevlPrep?", every course). It
+asks class test or the exam (and for a class test which topics and when) and builds the cram path: weakest topics
+first, mixed sets, timed practice, then test day. `review` and `cram` are out of every course's `data/pages.json`
+(the builders no longer write those pages; their hand-made redirects stay), the path has no cram link, the Exam
+tab has no cram line, and the exam date cell shows in every course's Exam settings.

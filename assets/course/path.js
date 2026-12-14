@@ -309,6 +309,8 @@
      Up next card, instead of a fixed "Open the textbook". Without a stop to go to it keeps the built link. */
   /* index.html#next, from a finished path stop's "Next stop" (assets/path-run.js): open the stop that is now up. */
   function goNext(){
+    // index.html#cram (the old cram kit's address, owner 2026-12-14): open the path setup at "Cramming".
+    if(location.hash === '#cram'){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} openSetup(); SU.how = 'cram'; SU.ckind = 'exam'; stepSetup(); return; }
     if(location.hash !== '#next' || !GS) return;
     try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
     var now = null; GS.forEach(function(g){ g.stops.forEach(function(s){ if(!now && s.state === 'now') now = s; }); });
@@ -437,8 +439,7 @@
      weeks before the exam and while the path is in exam review. */
   function cramLink(){
     var ex = examDate(), n = ex ? daysTo(ex) : null;
-    if(!D.cram || !((n != null && n > 0 && n <= 49) || (S.mode === 'cram' && S.cram.kind === 'exam'))) return '';
-    return '<p class="lp-cram"><a href="' + esc(D.cram) + (ex ? '?date=' + ex : '') + '">Make a day by day cram plan</a> <span>you can print</span></p>';
+    return ''; // no separate cram kit (owner 2026-12-14): cramming is a way to build the path, chosen in its setup
   }
   function bannersHTML(){
     var b = '', ex = examDate(), n = ex ? daysTo(ex) : null;
@@ -690,7 +691,7 @@
     if(id === 'how'){
       // Owner 2026-12-08: how are you using LevlPrep (docs/guided-path.md, "Course home round 4").
       var hw = SU.how === 'self' ? (SU.learn ? 'learn' : SU.unsure ? 'unsure' : 'self') : SU.how;
-      body = '<p class="lp-q">How are you using LevlPrep?</p><div class="lp-opts">' + [['class', 'Alongside my class', 'Your path follows the unit your class is on.', ICON.cls], ['self', D.exam.date ? 'On my own for the ' + D.exam.label : 'On my own, with a date', 'Every topic done before exam prep starts.', ICON.self], ['learn', 'Just learning', 'Course order, no deadline.', ICON.book], ['unsure', 'Not sure', 'Course order. Change it any time.', ICON.arrow]].map(function(o){
+      body = '<p class="lp-q">How are you using LevlPrep?</p><div class="lp-opts">' + [['class', 'Alongside my class', 'Your path follows the unit your class is on.', ICON.cls], ['self', D.exam.date ? 'On my own for the ' + D.exam.label : 'On my own, with a date', 'Every topic done before exam prep starts.', ICON.self], ['learn', 'Just learning', 'Course order, no deadline.', ICON.book], ['cram', 'Cramming for a test', 'A short path to a class test or the exam, weakest topics first.', ICON.bolt], ['unsure', 'Not sure', 'Course order. Change it any time.', ICON.arrow]].map(function(o){
         return '<button type="button" class="lp-opt" data-how="' + o[0] + '" aria-pressed="' + (hw === o[0]) + '"><span class="ic">' + o[3] + '</span><span><b>' + esc(o[1]) + '</b><small>' + o[2] + '</small></span></button>'; }).join('') + '</div>';
       canNext = !!SU.how;
     }
@@ -732,7 +733,7 @@
   }
   function bindSetup(){
     var id = suSteps()[SU.i];
-    $$('[data-how]', mod).forEach(function(b){ b.onclick = function(){ var h = b.getAttribute('data-how'); SU.learn = h === 'learn'; SU.unsure = h === 'unsure'; SU.how = h === 'class' ? 'class' : 'self'; if(SU.learn || SU.unsure) SU.dl = 'none'; else if(h === 'self' && D.exam.date && SU.dl === 'none') SU.dl = 'exam'; stepSetup(); }; });
+    $$('[data-how]', mod).forEach(function(b){ b.onclick = function(){ var h = b.getAttribute('data-how'); SU.learn = h === 'learn'; SU.unsure = h === 'unsure'; SU.how = h === 'class' ? 'class' : h === 'cram' ? 'cram' : 'self'; /* cramming builds the path (owner 2026-12-14; it replaces the cram kit) */ if(SU.learn || SU.unsure) SU.dl = 'none'; else if(h === 'self' && D.exam.date && SU.dl === 'none') SU.dl = 'exam'; stepSetup(); }; });
     $$('[data-hrs]', mod).forEach(function(b){ b.onclick = function(){ SU.hrs = b.getAttribute('data-hrs'); stepSetup(); }; });
     $$('[data-sty]', mod).forEach(function(b){ b.onclick = function(){ SU.style = b.getAttribute('data-sty'); stepSetup(); }; });
     $$('[data-start]', mod).forEach(function(b){ b.onclick = function(){ SU.start = b.getAttribute('data-start'); stepSetup(); }; });
@@ -809,6 +810,7 @@
     if(!a || !(a.closest('.lp-ov') || a.closest('#lpHome') || a.closest('#lpEnd') || a.closest('.lp-secend'))) return;
     var act = a.getAttribute('data-act'), id = a.getAttribute('data-id');
     if(act === 'setup') openSetup();
+    else if(act === 'cram'){ openSetup(); SU.how = 'cram'; SU.ckind = 'exam'; stepSetup(); }
     else if(act === 'allunits') toggleAll();
     else if(act === 'skipgo'){ e.preventDefault(); var to = a.getAttribute('href'); closeM(); if(!S.mode){ S.mode = 'self'; S.seen = Date.now(); save(); track('path_made', { mode: 'skip' }); } location.href = to; }
     else if(act === 'skip'){ closeM(); if(!S.mode){ S.mode = 'self'; S.seen = Date.now(); save(); track('path_made', { mode: 'skip' }); } if(!$('#lpHome')) location.href = home(); else renderAll(); }

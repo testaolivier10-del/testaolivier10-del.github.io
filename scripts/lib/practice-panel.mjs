@@ -158,7 +158,6 @@ function noscriptHtml(key) {
   if (c.formats.some(f => f[0] === 'frq')) links.push(['frq.html', 'Free response']);
   if (c.formats.some(f => f[0] === 'jus')) links.push(['justify.html', 'Justify']);
   if (c.formats.some(f => f[0] === 'scen')) links.push(['scenario-sim.html', 'Scenarios']);
-  if (c.cram) links.push(['cram.html', 'Cram plan']);
   return `<noscript><p class="pp-noscript">Setting up a session needs JavaScript. Each mode also has its own page: ${links.map(l => `<a href="${l[0]}">${l[1]}</a>`).join(', ')}.</p></noscript>`;
 }
 
