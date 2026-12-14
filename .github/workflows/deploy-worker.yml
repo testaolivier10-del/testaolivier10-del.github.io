@@ -46,7 +46,10 @@ jobs:
       - run: node scripts/build-worker.mjs --check
       - run: node --test scripts/test/worker-*.test.mjs
       - name: Build the public site and the vault
-        run: node scripts/build-deploy.mjs
+        run: |
+          node scripts/build-deploy.mjs
+          # The ChatGPT app's data into the API Worker's private assets (docs/chatgpt-app.md).
+          node scripts/build-chatgpt-app.mjs --out=.deploy/vault/_app
       # The header and tabs written into each course page, and the page's scripts held before its first paint,
       # so a click shows a finished page instead of one whose header drops in (docs/page-switching.md).
       # Never fails the deploy: a page it cannot bake is left as it was.
