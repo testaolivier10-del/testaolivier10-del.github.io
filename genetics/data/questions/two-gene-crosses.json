@@ -35,21 +35,21 @@
    "kind": "quantitative",
    "title": "Four tomato crosses",
    "invented": true,
-   "text": "Purple stem (<i>A</i>) is dominant to green stem (<i>a</i>). Cut leaf (<i>C</i>) is dominant to potato leaf (<i>c</i>). The genes are on different chromosomes.",
+   "text": "Purple stem (<i>A</i>) is dominant to green stem (<i>a</i>). Tall (<i>D</i>) is dominant to dwarf (<i>d</i>). The genes assort independently.",
    "table": {
     "caption": "Offspring of four tomato crosses (invented data for practice)",
     "cols": [
      "Cross",
      "Parents",
-     "Purple, cut",
-     "Purple, potato",
-     "Green, cut",
-     "Green, potato"
+     "Purple, tall",
+     "Purple, dwarf",
+     "Green, tall",
+     "Green, dwarf"
     ],
     "rows": [
      [
       "1",
-      "purple cut × purple cut",
+      "purple tall × purple tall",
       "90",
       "31",
       "29",
@@ -57,7 +57,7 @@
      ],
      [
       "2",
-      "purple cut × green potato",
+      "purple tall × green dwarf",
       "41",
       "39",
       "40",
@@ -65,7 +65,7 @@
      ],
      [
       "3",
-      "purple cut × purple potato",
+      "purple tall × purple dwarf",
       "61",
       "59",
       "20",
@@ -73,7 +73,7 @@
      ],
      [
       "4",
-      "purple cut × green cut",
+      "purple tall × green tall",
       "45",
       "15",
       "0",
@@ -410,7 +410,7 @@
    "diff": 1,
    "q": "Why does 9:3:3:1 have a 9 in it?",
    "options": [
-    "Each of the two dominant alleles adds four and a half parts to the ratio",
+    "Nine of the sixteen boxes are homozygous dominant for both genes",
     "3/4 of the offspring show one dominant trait, and 3/4 of those show the other: 9/16",
     "Nine of the sixteen kinds of gamete carry both of the dominant alleles",
     "There are nine genotypes among the offspring, and each one makes up one part"
@@ -419,7 +419,7 @@
    "why": {
     "correct": "Two independent 3:1 ratios multiply: $(3 + 1)(3 + 1) = 9 + 3 + 3 + 1$.",
     "options": [
-     "Alleles do not add parts to a ratio. The 9 comes from multiplying 3/4 by 3/4.",
+     "Only one box in sixteen is <i>AA BB</i>. The 9 counts every box with at least one <i>A</i> and at least one <i>B</i>.",
      "Right: 3/4 of 3/4 is 9/16.",
      "Each parent makes four kinds of gamete, and only one kind carries both dominant alleles.",
      "There are nine genotypes, but that is a coincidence. They are spread over all four phenotype classes."
@@ -434,7 +434,7 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "A round yellow pea plant self-fertilizes. Its seeds are 3/4 round yellow and 1/4 round green, with no wrinkled seeds among 200. What is its genotype?",
+   "q": "A pea plant grown from a round yellow seed self-fertilizes. Its seeds are 3/4 round yellow and 1/4 round green, with no wrinkled seeds among 200. What is its genotype?",
    "options": [
     "<i>Rr YY</i>",
     "<i>RR YY</i>",
@@ -463,19 +463,19 @@
    "q": "What are the parents of cross 3?",
    "stimulus": "two-gene-crosses-s2",
    "options": [
-    "<i>Aa Cc</i> × <i>Aa Cc</i>",
-    "<i>Aa Cc</i> × <i>aa Cc</i>",
-    "<i>AA Cc</i> × <i>Aa cc</i>",
-    "<i>Aa Cc</i> × <i>Aa cc</i>"
+    "<i>Aa Dd</i> × <i>Aa Dd</i>",
+    "<i>Aa Dd</i> × <i>aa Dd</i>",
+    "<i>AA Dd</i> × <i>Aa dd</i>",
+    "<i>Aa Dd</i> × <i>Aa dd</i>"
    ],
    "correct": 3,
    "why": {
-    "correct": "Split the table by gene. Purple to green is $120 : 41$, so both parents are <i>Aa</i>. Cut to potato is $81 : 80$, so the cross is <i>Cc</i> × <i>cc</i>.",
+    "correct": "Split the table by gene. Purple to green is $120 : 41$, so both parents are <i>Aa</i>. Tall to dwarf is $81 : 80$, so the cross is <i>Dd</i> × <i>dd</i>.",
     "options": [
-     "The second parent has potato leaves, so it is <i>cc</i>. This cross would also give 3 cut to 1 potato.",
+     "The second parent is dwarf, so it is <i>dd</i>. This cross would also give 3 tall to 1 dwarf.",
      "Both parents have purple stems, so neither is <i>aa</i>.",
      "An <i>AA</i> parent would give only purple stems, but 41 offspring are green.",
-     "Right: stems are 120 purple to 41 green, about 3:1. Leaves are 81 cut to 80 potato, 1:1."
+     "Right: stems are 120 purple to 41 green, about 3:1. Height is 81 tall to 80 dwarf, 1:1."
     ]
    }
   },
@@ -490,19 +490,19 @@
    "q": "Which genotypes fit cross 4?",
    "stimulus": "two-gene-crosses-s2",
    "options": [
-    "<i>AA Cc</i> × <i>aa Cc</i>",
-    "<i>Aa Cc</i> × <i>aa Cc</i>",
-    "<i>AA CC</i> × <i>aa Cc</i>",
-    "<i>AA Cc</i> × <i>aa cc</i>"
+    "<i>AA Dd</i> × <i>aa Dd</i>",
+    "<i>Aa Dd</i> × <i>aa Dd</i>",
+    "<i>AA DD</i> × <i>aa Dd</i>",
+    "<i>AA Dd</i> × <i>aa dd</i>"
    ],
    "correct": 0,
    "why": {
-    "correct": "Stems: $60 : 0$ means <i>AA</i> × <i>aa</i>. Leaves: $45 : 15$ means <i>Cc</i> × <i>Cc</i>. Put the two answers together.",
+    "correct": "Stems: $60 : 0$ means <i>AA</i> × <i>aa</i>. Height: $45 : 15$ means <i>Dd</i> × <i>Dd</i>. Put the two answers together.",
     "options": [
-     "Right: every offspring is purple, so the purple parent is <i>AA</i>. Leaves are 45 to 15, or 3:1, so both parents are <i>Cc</i>.",
+     "Right: every offspring is purple, so the purple parent is <i>AA</i>. Tall to dwarf is 45 to 15, or 3:1, so both parents are <i>Dd</i>.",
      "This would give half green stems, and there are none among 60.",
-     "A <i>CC</i> parent would give only cut leaves, but 15 offspring have potato leaves.",
-     "The second parent has cut leaves, so it cannot be <i>cc</i>."
+     "A <i>DD</i> parent would give only tall plants, but 15 offspring are dwarf.",
+     "The second parent is tall, so it cannot be <i>dd</i>."
     ]
    }
   },
@@ -514,10 +514,10 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "The parents of cross 1 are crossed again and give 320 offspring. How many do you expect to have green stems and cut leaves?",
+   "q": "The parents of cross 1 are crossed again and give 320 offspring. How many do you expect to be tall with green stems?",
    "stimulus": "two-gene-crosses-s2",
    "why": {
-    "correct": "Cross 1 is close to 9:3:3:1, so both parents are <i>Aa Cc</i>. Green stem 1/4, cut leaf 3/4: $\\frac{1}{4} \\times \\frac{3}{4} = \\frac{3}{16}$, and $\\frac{3}{16} \\times 320 = 60$."
+    "correct": "Cross 1 is close to 9:3:3:1, so both parents are <i>Aa Dd</i>. Green stem 1/4, tall 3/4: $\\frac{1}{4} \\times \\frac{3}{4} = \\frac{3}{16}$, and $\\frac{3}{16} \\times 320 = 60$."
    },
    "numeric": {
     "from": {
@@ -527,9 +527,9 @@
       {
        "fn": "crossProb",
        "args": [
-        "Aa Cc",
-        "Aa Cc",
-        "aa C_"
+        "Aa Dd",
+        "Aa Dd",
+        "aa D_"
        ]
       }
      ]
@@ -543,11 +543,11 @@
         0.25
        ]
       },
-      "why": "That is all the green-stemmed plants. Only 3/4 of them have cut leaves."
+      "why": "That is all the green-stemmed plants. Only 3/4 of them are tall."
      },
      {
       "value": 20,
-      "why": "That is 1/16 of 320, the expectation for green stems with potato leaves."
+      "why": "That is 1/16 of 320, the expectation for dwarf plants with green stems."
      }
     ]
    }
@@ -560,10 +560,10 @@
    "practice": "3",
    "level": "analyze",
    "diff": 3,
-   "q": "Pick a purple, potato-leaf plant from cross 3 at random. What is the chance that it is <i>AA cc</i>?",
+   "q": "Pick a dwarf plant with a purple stem from cross 3 at random. What is the chance that it is <i>AA dd</i>?",
    "stimulus": "two-gene-crosses-s2",
    "why": {
-    "correct": "A potato-leaf plant is <i>cc</i> for certain. For stems, the parents are <i>Aa</i> × <i>Aa</i>, and among purple offspring 1/3 are <i>AA</i>. So the chance is 1/3."
+    "correct": "A dwarf plant is <i>dd</i> for certain. For stems, the parents are <i>Aa</i> × <i>Aa</i>, and among purple offspring 1/3 are <i>AA</i>. So the chance is 1/3."
    },
    "numeric": {
     "from": {
@@ -572,17 +572,17 @@
       {
        "fn": "crossProb",
        "args": [
-        "Aa Cc",
-        "Aa cc",
-        "AA cc"
+        "Aa Dd",
+        "Aa dd",
+        "AA dd"
        ]
       },
       {
        "fn": "crossProb",
        "args": [
-        "Aa Cc",
-        "Aa cc",
-        "A_ cc"
+        "Aa Dd",
+        "Aa dd",
+        "A_ dd"
        ]
       }
      ]
@@ -590,7 +590,7 @@
     "mistakes": [
      {
       "value": 0.125,
-      "why": "That is the share of AA cc among all the offspring of cross 3. You already know the plant is purple with potato leaves, so take the share within that group."
+      "why": "That is the share of AA dd among all the offspring of cross 3. You already know the plant is dwarf with a purple stem, so take the share within that group."
      },
      {
       "value": 0.25,
@@ -740,7 +740,7 @@
     "Both parents make four kinds of gametes, and these pair up in equal numbers",
     "Dominant and recessive alleles are equally common in the two parents together",
     "The <i>aa bb</i> parent adds only <i>ab</i>, so phenotypes copy the other parent's gametes",
-    "Each of the four phenotypes is produced by four of the sixteen equally likely boxes"
+    "Each parent supplies half of the dominant alleles, so the four classes balance out"
    ],
    "correct": 2,
    "why": {
@@ -749,7 +749,7 @@
      "The <i>aa bb</i> parent makes only <i>ab</i> gametes.",
      "Across both parents there are more recessive alleles (six of eight). The gametes of <i>Aa Bb</i> are what matter.",
      "Right: the gametes are 1/4 each, so the phenotypes are 1:1:1:1.",
-     "A 16-box square needs four kinds of gamete from each parent. The <i>aa bb</i> parent makes one kind."
+     "The <i>aa bb</i> parent has no dominant allele to supply. Every dominant allele comes from <i>Aa Bb</i>."
     ]
    }
   },
