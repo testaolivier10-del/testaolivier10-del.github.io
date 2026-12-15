@@ -1896,7 +1896,7 @@
   function automatedVisitor(){
     try {
       if(navigator.webdriver === true) return true;
-      return /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Lighthouse|PageSpeed|GTmetrix|Prerender|bot\b|crawler|spider/i.test(navigator.userAgent || '');
+      return /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Lighthouse|PageSpeed|GTmetrix|Prerender|Google-Safety|externalagent|Web Preview|bot\b|crawler|spider/i.test(navigator.userAgent || '');
     } catch(e){ return false; }
   }
   function trackPageview(){
@@ -1911,6 +1911,8 @@
   // scripts/sql/migrations/2026-10d-ref-tracking.sql validates both.
   function trackRef(ref, step){
     if(!ref || !step) return Promise.resolve(false);
+    // Google opens every link in a new YouTube description (agent "Google-Safety"): not a viewer.
+    if(automatedVisitor()) return Promise.resolve(false);
     return postRpc('track_ref', { p_ref: ref, p_step: step });
   }
 
@@ -2455,6 +2457,7 @@
        analytics.js sends its answer tallies with it. */
     postRpc: postRpc,
     trackRef: trackRef,
+    automated: automatedVisitor,
     accessToken: accessToken,
     /* Exported for scripts/test/account-delete.test.mjs. This one function
        erases a student's work on purpose, so what it does and does not touch

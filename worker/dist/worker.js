@@ -254,7 +254,7 @@ function botFingerprint(request, body) {
   return BOT_FINGERPRINTS.some((f) => f.country === country && f.screens.includes(screen));
 }
 
-const AUTOMATED_UA = /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Lighthouse|PageSpeed|GTmetrix|bot\b|crawler|spider|python-requests|curl\/|wget/i;
+const AUTOMATED_UA = /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Lighthouse|PageSpeed|GTmetrix|Google-Safety|externalagent|Web Preview|bot\b|crawler|spider|python-requests|curl\/|wget/i;
 
 /* The body the tracker (or the site's own beacon) sends: one pageview or one
    event for this site. Anything else is refused. */
