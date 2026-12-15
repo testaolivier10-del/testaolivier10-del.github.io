@@ -19,10 +19,10 @@ Chapter `mendel-probability`. This is the author's own check, not the independen
 - All 56 numeric and setup keys and the 6 written-problem checks, recomputed by listing every gamete pair or birth order
   from the stem (a scratch script that shares no code with `GenCalc`): no difference. Every authored slip is graded wrong
   and shows its own message.
-- Critical values, p values and the chi-square numbers worked in the notes.
+- The chi-square numbers worked in the notes; critical values and p values with `GenCalc` only.
 - Every option against its explanation, and each item for a second defensible answer, read by the author. Two ordering
   items were rewritten because two steps could be swapped.
-- All 11 figures rendered at 330 px wide and looked at, light and through the dark-mode filter.
+- All 11 figures rendered at 330 px wide and looked at in light; five of them also in dark mode.
 - `check-genetics-map.mjs` and `check-genetics-content.mjs` are both clean on all six topics and the written problems.
 - A preview build to a scratch folder (38 files): four pages opened at 390 px, no script errors, no sideways scroll.
 - Notes rendered at phone width with the course math. (This caught a display-formula fault, now fixed.)
