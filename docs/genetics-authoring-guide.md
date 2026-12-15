@@ -44,6 +44,12 @@ who finished intro biology and whose lecture went too fast.
   people, say "unaffected"). Sex in pedigrees means the chromosomal pattern stated.
 - Invented data is marked `"invented": true`. Mendel's real counts may be used with the source named (Mendel 1866).
 - No item or wording from any textbook, concept inventory or course exam.
+- **Originality, checked before you finish.** Chapter 2's first draft came close to published problems in six places,
+  each by choosing the obvious textbook setting (tomato stem and leaf, corn kernels, banded mice, one male with two
+  females). Start from the skill to test, then choose an organism, traits, counts and task of your own. Search the web
+  for each data set, worked problem and written problem by organism, traits and task, and log it in your report. Changing
+  only the organism is not enough when the structure, numbers and question match. Generic forms (<i>Aa</i> × <i>Aa</i>, birth
+  orders) and real published data with its source named are fine.
 - Unsure: write it in `docs/genetics-needs-author.md` and keep the claim cautious.
 
 ## Style
