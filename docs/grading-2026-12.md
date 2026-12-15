@@ -58,11 +58,17 @@ adds a note per point. A missing 0 is the first score dropped.
   graded yet is left out of the weights.
 - **Teacher pages** (`teach-grading.js` and `.css`, loaded when one opens): `#grade/<assignment>[/<student>]`,
   `#students/gradebook`, `#settings/grades`. The question and a drawn graph show in a shadow root with the course's styles.
+- **Mastery** (2026-12-15, mockup approved 2026-12-02): `#students/mastery`, the Scores | Mastery switch on the gradebook.
+  The same students by unit, the current unit opened by topic (a click on another unit opens that one). The numbers are
+  the class home's and student page's (`D.members[].um`, `.tm`, `.overall`); a dash means nothing answered there yet.
+  Units nobody has reached or practiced are left out. A topic's name opens `#topic/<id>`. Its own Export CSV.
 - **Student** (`class-frq.js`): Turn in under the answer boxes on the question page; the rubric, sample, self score and AI
   grader stay hidden there until the teacher's grade is posted. My class, `join.html` and the family report show the
   posted grade and comment. Parts named like `B(ii)` and drawn graphs are sent too (they were dropped before this).
 - The sample class (`/teach/?demo=1`) has all of it, nothing saved.
 
-Open: the Scores | Mastery switch approved 2026-12-02 for the gradebook; grade history; hiding grades of work the site
+Live 2026-12-15: migration applied, PR #262.
+
+Open: grade history; hiding grades of work the site
 scores itself (students see those as they finish); a teacher's own questions still release answers by the class's due date
 for a student with more time.

@@ -12,6 +12,7 @@
      #topic/<id>      where the class struggles on one topic
      #live            live mode: one question at a time on the projector, answers arrive as students submit
      #bank            the teacher's own questions        #print/<id>   a printable worksheet or test with its key
+     #students/mastery the gradebook's other side: mastery by unit and topic
      (old #grades and #skills links go to #students/gradebook and #students/skills)
    /teach/?dept=1     the department: classes the teachers in it share (numbers only, no student names)
 
@@ -189,7 +190,7 @@
     render(frame('<div class="xshell" style="padding-top:60px;padding-bottom:60vh"><p class="d5-mut">Loading&hellip;</p></div>', S.rep.class.course), lastNav);
     loadScript('/assets/class/teach-grading.js').then(function(){
       GR = window.LevlTeachGrading({ S: S, D: function(){ return D; }, M: M, DEMO: DEMO, classId: CLASS_ID, call: call, esc: esc, plural: plural, day: day, pct: pct, course: course,
-        render: render, frame: frame, sband: sband, body: body, crumbs: classCrumbs, issue: classIssue, studentsFrame: studentsFrame, compute: compute, loadClass: loadClass, integrations: function(){ return INT_P || loadIntegrations(); } });
+        render: render, frame: frame, sband: sband, body: body, crumbs: classCrumbs, issue: classIssue, studentsFrame: studentsFrame, compute: compute, unitName: unitName, topicName: topicName, loadClass: loadClass, integrations: function(){ return INT_P || loadIntegrations(); } });
       if(location.hash === at) then(GR);
     }, function(){ fail('this page did not load. Check your connection and reload'); });
   }
@@ -1011,6 +1012,7 @@
   }
   function viewStudents(view){
     if(view === 'gradebook') return viewGrades();
+    if(view === 'mastery') return grading(function(g){ g.mastery(); });   // the gradebook's other side
     if(view === 'skills'){ if(M.isAp(S.rep.class.course)) return viewSkills(); location.replace('#students'); return; }
     /* Students, "Sortable table" (owner 2026-12-02, docs/teacher-redesign.md 8): required work, the current unit,
        overall and last active (only past 3 days); needs help first by default (missing work, then away over 3 days,
@@ -1077,6 +1079,7 @@
   function csv(rows){ return rows.map(function(r){ return r.map(function(v){ v = v == null ? '' : String(v); if(/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\n'); }
   function download(name, text){ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); }
   function exportCsv(which){
+    if(which === 'mastery'){ download((S.rep.class.name + ' mastery').replace(/[^\w\- ]+/g, '').trim() + '.csv', csv(GR.masteryRows())); return; }
     var as = which === 'all' ? D.assign.filter(function(a){ return a.open; }).slice().reverse() : D.assign.filter(function(a){ return a.id === which; });
     var rows = [['Student', 'Overall'].concat(D.rules.letters ? ['Letter'] : []).concat(as.map(function(a){ return a.title; }))];
     D.members.forEach(function(m){ var ov = D.over[m.id].f; rows.push([m.name, ov == null ? '' : Math.round(ov * 100)].concat(D.rules.letters ? [M.letter(D.rules, ov)] : []).concat(as.map(function(a){ var s = a.st[m.id]; if(!s) return ''; var gq = a.gr && a.gr[m.id]; return gq && gq.f != null ? (M.grading(a).set || a.kind === 'frq' ? gq.got : Math.round(gq.f * 100)) + (s.late ? ' (late)' : '') : s.state === 'done' ? 'done' : s.state === 'progress' ? s.answered + '/' + s.total : s.state; }))); });

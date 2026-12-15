@@ -1,5 +1,5 @@
 /* Grading for teachers (docs/grading-2026-12.md; mockup approved by the owner 2026-12-15): three pages of the teacher
-   app (assets/class/teach.js), loaded the first time one opens. window.LevlTeachGrading(T) -> { grader, gradebook, settings }.
+   app (assets/class/teach.js), loaded the first time one opens. window.LevlTeachGrading(T) -> { grader, gradebook, mastery, settings }.
 
      grader(id, student)  #grade/<assignment>[/<student>]: a free response, the answer beside its rubric part by part;
                           by student or by question. The rubric starts blank: the AI (worker/src/class-frq.js) only
@@ -7,6 +7,9 @@
      gradebook()          #students/gradebook: weighted categories; a click on a grade changes it, excuses it or gives
                           more time (teach_grade_set).
      settings(box)        #settings/grades: the class's grade rules, saved as they change (classes.grade_rules).
+
+     mastery()            #students/mastery: the same students by unit, the current unit (or any unit clicked) opened by
+                          topic, from all their practice (owner 2026-12-02 and 12-15).
 
    A score is saved with the time of the answer it was read from, so it never lands on a newer one. Students see a grade
    once it is posted (teach_frq_post), or at once when the class's rules say so. */
@@ -18,7 +21,7 @@ window.LevlTeachGrading = function(T){
   function main(){ return document.getElementById('lvtMain'); }
   if(!document.getElementById('gxCss')){ var l = document.createElement('link'); l.id = 'gxCss'; l.rel = 'stylesheet'; l.href = '/assets/class/teach-grading.css'; document.head.appendChild(l); }
 
-  function col(f){ return f >= 0.8 ? 'g' : f >= 0.6 ? 'y' : 'r'; }
+  function col(f){ f = Math.round(f * 100); return f >= 80 ? 'g' : f >= 60 ? 'y' : 'r'; }   // by the number shown
   function first(n){ return String(n || '').split(' ')[0]; }
   function num(v){ return v % 1 ? (Math.round(v * 10) / 10).toFixed(1) : String(v); }
   var toastT;
@@ -263,13 +266,10 @@ window.LevlTeachGrading = function(T){
     var d = D(), r = d.rules, as = d.assign.filter(function(a){ return a.open; });
     var at = function(a){ return Date.parse(a.due_at || a.opens_at); };
     var cats = r.cats.map(function(c){ return { c: c, as: as.filter(function(a){ return M.gradeCat(a) === c.id; }).sort(function(x, y){ return at(x) - at(y); }) }; }).filter(function(x){ return x.as.length; });
-    var f = function(m){ return d.over[m.id].f; };
-    var ms = d.members.slice().sort(function(x, y){
-      if(SORT !== 'name'){ var a = f(x), b = f(y); if(a == null || b == null){ if(a !== b) return a == null ? 1 : -1; } else if(a !== b) return SORT === 'low' ? a - b : b - a; }
-      return x.name.localeCompare(y.name); });
+    var f = function(m){ return d.over[m.id].f; }, ms = sorted(f);
     var inner, post = as.reduce(function(n, a){ return n + a.n.topost; }, 0);
     var right = '<a class="lp-btn sm tm-line" href="#settings/grades">Weights</a>' + (ms.length ? '<button class="lp-btn sm tm-line" type="button" data-csv="all">Export CSV</button>' : '') + postButton(post);
-    if(!as.length || !ms.length) inner = '<div class="d5-card tm-empty"><p class="d5-lead">Nothing to grade yet</p><p class="d5-mut">Scores appear once students join and you assign work.</p></div>';
+    if(!as.length || !ms.length) inner = (ms.length ? '<div class="gx-bt gx-alone">' + tools('gradebook', true) + '</div>' : '') + '<div class="d5-card tm-empty"><p class="d5-lead">Nothing to grade yet</p><p class="d5-mut">Scores appear once students join and you assign work.</p></div>';
     else {
       var head = '<tr><th class="nm" rowspan="2" scope="col">Student</th><th rowspan="2" class="gx-ov" scope="col">Overall</th>' + cats.map(function(x){ return '<th class="gx-cat gx-k-' + x.c.id + '" colspan="' + x.as.length + '" scope="colgroup">' + x.c.name + (r.weighted ? ' &middot; ' + x.c.w + '%' : '') + '</th>'; }).join('') + '</tr><tr>' +
         cats.map(function(x){ return x.as.map(function(a){ return '<th scope="col"><a href="#a/' + a.id + '">' + esc(a.title) + '</a><small>' + [a.required ? '' : 'Optional', a.due_at ? new Date(Date.parse(a.due_at)).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : ''].filter(Boolean).join(' &middot; ') + '</small>' + (a.n.topost ? '<small class="gx-npn">' + a.n.topost + ' not posted</small>' : '') + '</th>'; }).join(''); }).join('') + '</tr>';
@@ -281,15 +281,91 @@ window.LevlTeachGrading = function(T){
             var v = shown(a, m); if(!v) return '<td></td>';
             var drop = o.drop[a.id], say1 = [v.t]; if(v.late){ any.late = true; say1.push('late'); } if(drop){ any.drop = true; say1.push('dropped'); } if(v.changed){ any.ch = true; say1.push('changed by you'); } if(v.going) say1.push('in progress');
             return '<td><button type="button" class="lvt-c ' + v.c + (drop ? ' gx-drop' : '') + (v.changed ? ' gx-ch' : '') + (v.late ? ' gx-late' : '') + '" data-gx="cell" data-a="' + a.id + '" data-m="' + m.id + '" aria-label="' + esc(m.name + ', ' + a.title + ': ' + say1.join(', ')) + '">' + v.t + '</button></td>'; }).join(''); }).join('') + '</tr>'; }).join('');
-      var mean = function(xs){ xs = xs.filter(function(v){ return v != null; }); return xs.length ? Math.round(xs.reduce(function(x, y){ return x + y; }, 0) / xs.length * 100) + '%' : '–'; };
       rows += '<tr class="gx-avg"><th class="nm" scope="row">Class average</th><td class="gx-ov"><b>' + mean(ms.map(f)) + '</b></td>' + cats.map(function(x){ return x.as.map(function(a){ return '<td>' + mean(a.who.map(function(m){ return a.gr[m.id].f; })) + '</td>'; }).join(''); }).join('') + '</tr>';
       inner = '<div class="d5-card gx-book"><div class="gx-bt"><p class="gx-key">' + (any.late ? '<span><i class="gx-dot"></i>Late</span>' : '') + (any.drop ? '<span><s>6 / 10</s> Dropped</span>' : '') + (any.ch ? '<span><i class="gx-ring"></i>Changed by you</span>' : '') + '</p>' +
-        '<label>Sort <select class="lv-in" id="gxSort">' + [['low', 'Lowest first'], ['high', 'Highest first'], ['name', 'Name']].map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === SORT ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label></div>' +
+        tools('gradebook') + '</div>' +
         '<div class="lvt-gb" tabindex="0" role="region" aria-label="Gradebook"><table><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div></div>';
     }
-    var sc = $('.gx-book .lvt-gb'), x0 = sc ? sc.scrollLeft : 0;
-    T.render(T.frame(T.studentsFrame('gradebook', right, '<div id="gxBook">' + inner + '</div>'), T.S.rep.class.course), 'students');
-    if(x0 && (sc = $('.gx-book .lvt-gb'))) sc.scrollLeft = x0;
+    show('gxBook', right, inner);
+  }
+  function show(id, right, inner){   // a redraw of the same view keeps where the table was scrolled to
+    var sc = $('#' + id + ' .lvt-gb'), x0 = sc ? sc.scrollLeft : 0;
+    T.render(T.frame(T.studentsFrame('gradebook', right, '<div id="' + id + '">' + inner + '</div>'), T.S.rep.class.course), 'students');
+    if(x0 && (sc = $('#' + id + ' .lvt-gb'))) sc.scrollLeft = x0;
+  }
+  function sorted(f){
+    return D().members.slice().sort(function(x, y){
+      if(SORT !== 'name'){ var a = f(x), b = f(y); if(a == null || b == null){ if(a !== b) return a == null ? 1 : -1; } else if(a !== b) return SORT === 'low' ? a - b : b - a; }
+      return x.name.localeCompare(y.name); });
+  }
+  function mean(xs){ xs = xs.filter(function(v){ return v != null; }); return xs.length ? Math.round(xs.reduce(function(x, y){ return x + y; }, 0) / xs.length * 100) + '%' : '–'; }
+  function tools(on, alone){
+    return '<div class="gx-tools"><div class="d5-seg" role="group" aria-label="Show">' + [['gradebook', 'Scores'], ['mastery', 'Mastery']].map(function(o){ return '<button type="button" data-gx="view" data-v="' + o[0] + '" aria-pressed="' + (o[0] === on) + '">' + o[1] + '</button>'; }).join('') + '</div>' +
+      (alone ? '' : '<label>Sort <select class="lv-in" id="gxSort">' + [['low', 'Lowest first'], ['high', 'Highest first'], ['name', 'Name']].map(function(o){ return '<option value="' + o[0] + '"' + (o[0] === SORT ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>') + '</div>';
+  }
+
+  /* ------------------------------------------------------------- mastery */
+  /* The numbers are the ones on the class home and student pages (class-model.js). OPEN: the unit shown by topic. */
+  var OPEN;
+  function masteryData(){
+    var d = D(), topics = T.S.cur.topics.filter(function(t){ return t.built !== false; }), seen = {}, by = {};
+    d.members.forEach(function(m){ Object.keys(m.tm).forEach(function(t){ if(m.tm[t].answered) seen[t] = true; }); });
+    d.order.forEach(function(u){ by[u] = topics.filter(function(t){ return t.unit === u; }); });
+    var tried = function(m, u){ return by[u].some(function(t){ return m.tm[t.id] && m.tm[t.id].answered; }); };
+    return {
+      by: by, seen: seen,
+      // Units the class has reached, and any other somebody has practiced.
+      units: d.order.filter(function(u, i){ return i <= d.curIdx || by[u].some(function(t){ return seen[t.id]; }); }),
+      unit: function(m, u){ return tried(m, u) ? m.um[u] : null; },
+      topic: function(m, t){ var x = m.tm[t]; return x && x.answered ? x.value : null; },
+      all: function(m){ return d.order.some(function(u){ return tried(m, u); }) ? m.overall : null; }
+    };
+  }
+  function mastery(){
+    closePop();
+    var d = D(), x = masteryData(), ms = sorted(x.all), any = ms.some(function(m){ return x.all(m) != null; });
+    if(OPEN === undefined || (OPEN && x.units.indexOf(OPEN) === -1)) OPEN = d.current;
+    var right = any ? '<button class="lp-btn sm tm-line" type="button" data-csv="mastery">Export CSV</button>' : '', inner;
+    if(!any) inner = (ms.length ? '<div class="gx-bt gx-alone">' + tools('mastery', true) + '</div>' : '') + '<div class="d5-card tm-empty"><p class="d5-lead">No practice yet</p><p class="d5-mut">Mastery appears once students answer questions, assigned or on their own.</p></div>';
+    else {
+      var cols = [], groups = [], word = T.course().unitWord || 'Unit';
+      x.units.forEach(function(u){
+        var name = esc(T.unitName(u)), full = (d.unitsById[u] || {}).title || '';
+        if(u !== OPEN){
+          var i = d.order.indexOf(u), g = d.curIdx < 0 ? word + 's' : i < d.curIdx ? word + 's done' : i === d.curIdx ? 'Now' : 'Later ' + word.toLowerCase() + 's', last = groups[groups.length - 1];
+          if(last && last.t === g) last.n++; else groups.push({ t: g, n: 1, edge: true });
+          cols.push({ edge: !last || last.t !== g, f: function(m){ return x.unit(m, u); },
+            h: '<button type="button" class="gx-uh" data-gx="unit" data-v="' + esc(u) + '" title="' + esc(full) + '" aria-label="' + esc(T.unitName(u) + (full && full !== T.unitName(u) ? ', ' + full : '')) + ': show its topics">' + name + '</button>' });
+          return;
+        }
+        var ts = x.by[u].filter(function(t){ return x.seen[t.id]; }), rest = x.by[u].length - ts.length;
+        groups.push({ t: name + (u === d.current ? ' &middot; now' : '') + ', by topic', n: ts.length + 1, open: true, rest: rest ? plural(rest, 'topic') + ' not started' : '' });
+        cols.push({ edge: true, so: true, h: 'Whole ' + word.toLowerCase(), f: function(m){ return x.unit(m, u); } });
+        ts.forEach(function(t){ cols.push({ f: function(m){ return x.topic(m, t.id); }, h: '<a href="#topic/' + esc(t.id) + '" title="' + esc(T.topicName(t.id)) + '"><span>' + esc(T.topicName(t.id)) + '</span></a>' }); });
+      });
+      var cell = function(v){ return '<span class="lvt-c ' + (v == null ? 'e' : col(v)) + '">' + (v == null ? '–' : Math.round(v * 100) + '%') + '</span>'; };
+      var cls = function(c){ return (c.edge ? ' gx-edge' : '') + (c.so ? ' gx-so' : ''); };
+      var head = '<tr><th class="nm" rowspan="2" scope="col">Student</th><th rowspan="2" class="gx-ov" scope="col">Overall</th>' + groups.map(function(g){
+          return '<th class="gx-ug gx-edge" colspan="' + g.n + '" scope="colgroup"><div>' + g.t + (g.open ? ' <button type="button" data-gx="unit" data-v="">Fold</button>' : '') + (g.rest ? ' <small>' + g.rest + '</small>' : '') + '</div></th>'; }).join('') + '</tr><tr>' +
+        cols.map(function(c){ return '<th class="gx-mh' + cls(c) + '" scope="col">' + c.h + '</th>'; }).join('') + '</tr>';
+      var rows = ms.map(function(m){
+        return '<tr><th class="nm" scope="row"><a href="#s/' + m.id + '">' + esc(m.name) + '</a></th><td class="gx-ov">' + cell(x.all(m)) + '</td>' + cols.map(function(c){ return '<td class="' + cls(c).trim() + '">' + cell(c.f(m)) + '</td>'; }).join('') + '</tr>'; }).join('');
+      rows += '<tr class="gx-avg"><th class="nm" scope="row">Class average</th><td class="gx-ov"><b>' + mean(ms.map(x.all)) + '</b></td>' + cols.map(function(c){ return '<td class="' + cls(c).trim() + '">' + mean(ms.map(c.f)) + '</td>'; }).join('') + '</tr>';
+      inner = '<div class="d5-card gx-book gx-mast"><div class="gx-bt"><p class="gx-key"><span><i class="gx-sq lvt-c g"></i>80+</span><span><i class="gx-sq lvt-c y"></i>60 to 79</span><span><i class="gx-sq lvt-c r"></i>Under 60</span><span>– Not practiced yet</span></p>' + tools('mastery') + '</div>' +
+        '<p class="gx-note">What each student can do now, from all their practice, not just assignments.</p>' +
+        '<div class="lvt-gb" tabindex="0" role="region" aria-label="Mastery"><table><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div></div>';
+    }
+    show('gxMast', right, inner);
+  }
+  // Every unit anyone has practiced, each followed by its topics: what the Mastery view's Export CSV saves.
+  function masteryRows(){
+    var x = masteryData(), cols = [], n = function(v){ return v == null ? '' : Math.round(v * 100); };
+    x.units.forEach(function(u){
+      var full = (D().unitsById[u] || {}).title, name = T.unitName(u);
+      cols.push({ h: name + (full && full !== name ? ' ' + full : ''), f: function(m){ return x.unit(m, u); } });
+      x.by[u].forEach(function(t){ if(x.seen[t.id]) cols.push({ h: T.topicName(t.id), f: function(m){ return x.topic(m, t.id); } }); });
+    });
+    return [['Student', 'Overall mastery'].concat(cols.map(function(c){ return c.h; }))].concat(D().members.map(function(m){ return [m.name, n(x.all(m))].concat(cols.map(function(c){ return n(c.f(m)); })); }));
   }
   function closePop(focus){ if(!POP) return; var b = POP.btn; POP.el.remove(); POP = null; if(focus && b.isConnected) b.focus(); }
   function openPop(btn){
@@ -393,6 +469,8 @@ window.LevlTeachGrading = function(T){
     var t = e.target.closest && e.target.closest('[data-gx]'); if(!t || t.disabled) return;
     var k = t.getAttribute('data-gx'), v = t.getAttribute('data-v');
     if(k === 'cell'){ openPop(t); return; }
+    if(k === 'view'){ if(location.hash !== '#students/' + v){ location.hash = '#students/' + v; } return; }
+    if(k === 'unit'){ var was = OPEN; OPEN = v || null; mastery(); var h = v ? $('.gx-ug button') : $('.gx-uh[data-v="' + was + '"]'); if(h) h.focus({ preventScroll: true }); return; }
     if(k === 'rule'){ var key = t.getAttribute('data-k'); R[key] = v === 'true' ? true : v === 'false' ? false : v; settings(t.closest('#lvtGrades')); saveRules(); return; }
     if(k === 'post'){ t.disabled = true; if($('#gxBook')) post(null, 0, gradebook); else { keepComment(); post(F.id, 0, drawGrader); } return; }
     if(!F) return;
@@ -415,7 +493,7 @@ window.LevlTeachGrading = function(T){
   });
   document.addEventListener('change', function(e){
     var t = e.target, g = function(a){ return t.getAttribute && t.getAttribute(a); };
-    if(t.id === 'gxSort'){ SORT = t.value; gradebook(); }
+    if(t.id === 'gxSort'){ SORT = t.value; if($('#gxMast')) mastery(); else gradebook(); var so = $('#gxSort'); if(so) so.focus({ preventScroll: true }); }
     else if(g('data-gxt') && F){ keepComment(); F.ui[g('data-gxt')] = t.checked; drawGrader(); }
     else if(g('data-gxd') != null){ R.cats[+g('data-gxd')].d = +t.value; saveRules(); }
     else if(g('data-gxr')){ R[g('data-gxr')] = g('data-gxr') === 'late' ? +t.value : t.value; saveRules(); }
@@ -433,5 +511,5 @@ window.LevlTeachGrading = function(T){
     if(Object.keys(F.w).some(function(k){ return F.w[k].dirty; })){ e.preventDefault(); e.returnValue = ''; }
   });
 
-  return { grader: grader, gradebook: gradebook, settings: settings };
+  return { grader: grader, gradebook: gradebook, mastery: mastery, masteryRows: masteryRows, settings: settings };
 };
