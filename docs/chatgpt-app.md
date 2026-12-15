@@ -37,7 +37,7 @@ Status file. Read this, not the chat history.
 - [x] Server, card, data build, deploy step (1.0.0, merged 2026-12-13)
 - [x] Added to the owner's ChatGPT as a custom app; card works in real ChatGPT
 - [x] Submitted to the ChatGPT directory 2026-12-14 (draft plugin_asdk_app_6b1f852f5dd4819187fe9a386dd1c7f5,
-      domain verified with `/.well-known/openai-apps-challenge` on api.levlprep.com, demo video unlisted on the
+      domain verified with `/.well-known/openai-apps-challenge` on api.levlprep.com, first demo video unlisted on the
       LevlPrep channel: https://youtu.be/lphF0D9M-Q4, package in `docs/chatgpt-app/levlprep-plugin.zip`)
 - [x] 1.1.0 (2026-12-14): every gap in `docs/chatgpt-app-gaps.md` marked fixed. 19,037 questions (was 12,446): NREMT
       chapters joined to exam areas, select all and number questions, drawn graphs, math in tables. Better search
@@ -54,7 +54,7 @@ Status file. Read this, not the chat history.
       per topic, weakest topics, misses waiting and the next topic on the path, `practice_questions` mode review
       brings back missed questions, and new sets skip anything already answered. ChatGPT's anonymous user id makes
       it last across chats; clients without one (Claude) keep it per connection. Resubmitted with a new listing,
-      test cases and demo video.
+      test cases and a new demo video (unlisted: https://youtu.be/wgjgMac-Fjk).
 - [ ] After OpenAI approves: set `CHATGPT_APP_V2 = "on"` in `worker/wrangler.toml` (difficulty and question_ids
       options, More questions button, A&P picture questions with the levlprep.com image permission), then rescan in the OpenAI portal. That changes the tool schemas, so it may
       need another review; do it as one batch.
