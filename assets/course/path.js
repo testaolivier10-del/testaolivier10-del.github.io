@@ -165,12 +165,12 @@
         });
         if(D.review) st.push({ kind: 'review', id: 'x:r' + c.u, tids: ts.filter(function(x){ return !isSkill(x); }).map(function(x){ return x.id; }), title: 'Mixed review: ' + L, sub: '12 questions', state: 'todo', cu: k, min: 15 });
         var test = unitTestUrl(U[c.u].id);
-        if(test) st.push({ kind: 'test', id: 'x:t' + c.u, title: (D.kind === 'ochem' ? 'Chapter test: ' : '') + L + (D.kind === 'ochem' ? '' : ' test'), sub: D.kind === 'anp' ? 'about 15 questions' : '20 questions', state: 'todo', url: test, cu: k, min: 25 });
-        if(D.kind === 'ap') st.push({ kind: 'frq', id: 'x:f' + c.u, title: 'Free response: ' + L, sub: '1 question', state: 'todo', url: abs('frq.html') + '?go=1&unit=' + encodeURIComponent(U[c.u].id), cu: k, min: 20 });
+        if(test) st.push({ kind: 'test', id: 'x:t' + c.u, title: (D.kind === 'ochem' || D.x3 ? 'Chapter test: ' : '') + L + (D.kind === 'ochem' || D.x3 ? '' : ' test'), sub: D.kind === 'anp' && !D.x3 ? 'about 15 questions' : '20 questions', state: 'todo', url: test, cu: k, min: 25 });
+        if(D.kind === 'ap' || (D.wp || []).indexOf(U[c.u].id) > -1) st.push({ kind: 'frq', id: 'x:f' + c.u, title: (D.wp ? 'Written problem: ' : 'Free response: ') + L, sub: '1 question', state: 'todo', url: abs('frq.html') + '?go=1&unit=' + encodeURIComponent(U[c.u].id), cu: k, min: 20 });
         if(D.exams && D.kind === 'ap' && !half && seenT >= nT / 2 && k < cus.length - 1){ half = true; st.push({ kind: 'exam', id: 'x:exam-h', title: 'Practice exam', sub: 'the halfway check', state: 'todo', cu: k, min: 180 }); }
       });
       if(D.exams){ var nx = D.kind === 'nremt' ? 3 : D.kind === 'ap' ? 2 : 1;
-        for(var e = 1; e <= nx; e++) st.push({ kind: 'exam', id: e === nx ? 'x:exam' : 'x:exam-' + e, title: nx > 1 ? 'Practice exam ' + e + ' of ' + nx : 'Full practice exam', sub: 'exam prep', state: 'todo', cu: cus.length - 1, min: D.kind === 'nremt' ? 120 : 180 }); }
+        for(var e = 1; e <= nx; e++) st.push({ kind: 'exam', id: e === nx ? 'x:exam' : 'x:exam-' + e, title: nx > 1 ? 'Practice exam ' + e + ' of ' + nx : D.x3 ? 'Cumulative final' : 'Full practice exam', sub: 'exam prep', state: 'todo', cu: cus.length - 1, min: D.kind === 'nremt' ? 120 : D.x3 ? 90 : 180 }); }
       // A practice, review or test stop counts as done once marked, or once any later topic is done.
       var lastT = -1; st.forEach(function(x, i){ if(x.kind === 'topic' && x.state === 'done') lastT = i; });
       st.forEach(function(x, i){ if(x.kind !== 'topic' && (S.done[x.id] || i < lastT)) x.state = 'done'; });
@@ -226,15 +226,16 @@
     if(!D.exams) return '';
     var e = abs(D.exams), u = encodeURIComponent(uid);
     if(D.kind === 'ap') return e + '?go=1&mode=unit&unit=' + u + '&len=20&timing=std';
-    if(D.kind === 'anp') return e + '?go=1&mode=unit&chapter=' + u;
-    if(D.kind === 'ochem') return e + '?go=1&kind=chapter&chapter=' + u + '&len=20&timing=std';
+    // x3 (Genetics): A&P's kind of progress, Organic Chemistry's exam links.
+    if(D.kind === 'anp' && !D.x3) return e + '?go=1&mode=unit&chapter=' + u;
+    if(D.kind === 'ochem' || D.x3) return e + '?go=1&kind=chapter&chapter=' + u + '&len=20&timing=std';
     return '';
   }
   function examUrl(){
     var e = abs(D.exams);
     if(D.kind === 'ap') return e + '?go=1&mode=full';
     if(D.kind === 'nremt') return e + '?go=1&exam=full';
-    if(D.kind === 'ochem') return e + '?go=1&kind=final&timing=std';
+    if(D.kind === 'ochem' || D.x3) return e + '?go=1&kind=final&timing=std';
     if(D.kind === 'anp') return e + '?go=1&mode=custom&chapters=' + U.map(function(x){ return encodeURIComponent(x.id); }).join(',') + '&len=50&timing=std';
     return e;
   }
@@ -303,6 +304,7 @@
   }
   /* ---------- one stop, in the side card of the Path page ---------- */
   var KINDLBL = { topic: 'Lesson', skill: 'Skill', mix: 'Practice', review: 'Mixed review', test: 'Unit test', exam: 'Practice exam', frq: 'Free response' };
+  function UW(){ return D.x3 ? 'chapter' : 'unit'; }
   function isSkill(t){ return !!(t && U[t.u] && U[t.u].label === 'Skills'); }
   function stopKind(s){ return s.kind === 'topic' ? (isSkill(BY[s.id]) ? 'skill' : 'topic') : s.kind === 'day' || s.kind === 'finish' ? 'exam' : s.kind; }
   function stopTitle(s){ return s.kind === 'topic' ? tName(BY[s.id]) : s.title; }
@@ -478,10 +480,10 @@
     var ky = $('#lpHome .lp-key'); if(!anyScore()){ if(ky) ky.remove(); } else if(!ky && legendHTML()){ var ph = $('#lpHome .lp-phead > div'); if(ph) ph.insertAdjacentHTML('beforeend', legendHTML()); else nu.insertAdjacentHTML('beforebegin', legendHTML()); }
     OPEN = true;
     $$('#lpUnits details.lp-u[open]').forEach(drawUnit);
-    var ab = $('#lpHome [data-act="allunits"]'); if(ab){ ab.hidden = GS.length < 2; ab.textContent = ALL ? 'Show only the current unit' : 'Show every unit'; ab.setAttribute('aria-pressed', ALL); }
+    var ab = $('#lpHome [data-act="allunits"]'); if(ab){ ab.hidden = GS.length < 2; ab.textContent = ALL ? 'Show only the current ' + UW() : 'Show every ' + UW(); ab.setAttribute('aria-pressed', ALL); }
     var h = $('#lpTitle'), sub = $('#lpSub');
     if(h) h.innerHTML = made ? 'Your <span>path</span> through ' + esc(D.name) : 'The <span>path</span> through ' + esc(D.name);
-    if(sub) sub.textContent = !made ? 'Every lesson, skill, practice set and unit test, in course order.' : S.mode === 'cram' ? 'Built from your answers, around your test date.' : 'Built from your answers, in course order' + (deadline() ? ', around your exam date.' : '.');
+    if(sub) sub.textContent = !made ? 'Every lesson, skill, practice set and ' + UW() + ' test, in course order.' : S.mode === 'cram' ? 'Built from your answers, around your test date.' : 'Built from your answers, in course order' + (deadline() ? ', around your exam date.' : '.');
     /* The whole card is one button (owner, 2026-11-24, canvas Version C): "Make your path" before a path exists, "Edit path" after. */
     var chev = '<svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7 3l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var pill = '', wk = '';
@@ -531,7 +533,7 @@
   function toggleAll(){
     ALL = !ALL; var cur = 0; GS.forEach(function(g, k){ if(NOWG >= g.stops[0].gi && NOWG <= g.stops[g.stops.length - 1].gi) cur = k; });
     $$('#lpUnits details.lp-u').forEach(function(d, k){ d.open = ALL || k === cur; if(d.open) drawUnit(d); });
-    var ab = $('#lpHome [data-act="allunits"]'); if(ab){ ab.textContent = ALL ? 'Show only the current unit' : 'Show every unit'; ab.setAttribute('aria-pressed', ALL); }
+    var ab = $('#lpHome [data-act="allunits"]'); if(ab){ ab.textContent = ALL ? 'Show only the current ' + UW() : 'Show every ' + UW(); ab.setAttribute('aria-pressed', ALL); }
   }
 
   /* ---------- the end of a lesson or notes page ---------- */
@@ -722,7 +724,7 @@
         (SU.dl === 'date' ? '<label class="lp-sub" for="lpDate">Your ' + esc(D.exam.label) + ' date</label><input class="lp-in" type="date" id="lpDate" value="' + esc(SU.date || isoIn(60)) + '">' : '') +
         '<p class="lp-sub">This sets your weekly goal and pace. Nothing locks.</p>';
     }
-    if(id === 'what') body = '<p class="lp-q">What is the test?</p><div class="lp-opts">' + [['test', 'A class test', 'A unit test or quiz on a few topics.'], ['exam', 'The ' + D.exam.label, 'The whole course, weakest topics first.']].map(function(o){
+    if(id === 'what') body = '<p class="lp-q">What is the test?</p><div class="lp-opts">' + [['test', 'A class test', 'A ' + UW() + ' test or quiz on a few topics.'], ['exam', 'The ' + D.exam.label, 'The whole course, weakest topics first.']].map(function(o){
       return '<button type="button" class="lp-opt" data-ck="' + o[0] + '" aria-pressed="' + (SU.ckind === o[0]) + '"><span><b>' + esc(o[1]) + '</b><small>' + o[2] + '</small></span></button>'; }).join('') + '</div>';
     if(id === 'topics'){ body = '<p class="lp-q">Which topics are on it?</p><p class="lp-sub">Pick as many as you need. A review sheet from your teacher helps here.</p><input class="lp-in" type="search" id="lpFind" placeholder="Search a topic" aria-label="Search a topic" autocomplete="off"><div class="lp-list" id="lpFound">' + listHTML('', SU.ctopics, true) + '</div>'; canNext = SU.ctopics.length > 0; }
     if(id === 'when') body = '<p class="lp-q">When is it?</p><input class="lp-in" type="date" id="lpDate" value="' + esc(SU.ckind === 'test' ? SU.cdate : (SU.date || isoIn(30))) + '" aria-label="Date"><p class="lp-sub">The path ends on that day, then asks what is next.</p>';
@@ -856,7 +858,7 @@
   function renderAll(){ readProgress(); ACC = null; MAS = null; renderHome(); renderEnd(); renderBook(); saveSum(); }
   var PAGE_T = null, BOOK = false;
   function start(data){
-    D = data; U = D.units; T = D.topics.map(function(t, i){ t.i = i; BY[t.id] = t; return t; });
+    D = data; U = D.units; if(D.x3){ KINDLBL.test = 'Chapter test'; KINDLBL.exam = 'Final'; KINDLBL.frq = 'Written problem'; } T = D.topics.map(function(t, i){ t.i = i; BY[t.id] = t; return t; });
     S = load(); readProgress();
     BOOK = !$('main.r3-home') && /\/(learn|study-notes)\.html$/.test(location.pathname) && !!$('main.tb-main');
     PAGE_T = $('main.r3-home') || BOOK ? null : pageTopic();

@@ -48,6 +48,8 @@
   /* ---------------------------------------------------------------- the course's data */
   var A = { ready: Promise.resolve() };
   var AP = fam === 'ap', ANP = fam === 'anp', BANK = AP || ANP;
+  /* A college course on the AP® engine (Genetics, C.ex3): chapters, and Organic Chemistry's three exams. */
+  var X3 = !!C.ex3, APX = AP && !X3, OEX = fam === 'ochem' || X3, NUM = ANP || X3;
   var CUR = {}, Core = null, META = (C.glob && W[C.glob + 'PracticeMeta']) || {};
   var UW = C.unitWord === 'Units' ? 'unit' : C.unitWord === 'Domains' ? 'domain' : 'chapter';
   if(BANK){
@@ -55,9 +57,9 @@
     var UNITS = (ANP ? CUR.chapters : CUR.units) || [], TOPICS = CUR.topics || [];
     var uOf = function(t){ return ANP ? t.chapter : t.unit; };
     A.units = function(){ var h = {}; TOPICS.forEach(function(t){ if(t.built && t.qn) h[uOf(t)] = 1; }); return UNITS.filter(function(u){ return h[u.id]; }).map(function(u){
-      return { id: u.id, chip: ANP ? String(u.n) : (u.part === 'course' ? String(u.n) : u.title), name: ANP ? u.n + '. ' + u.title : (u.part === 'course' ? 'Unit ' + u.n + ': ' : '') + u.title, short: ANP ? 'Chapter ' + u.n : (u.part === 'course' ? 'Unit ' + u.n : u.title), course: !ANP && u.part === 'course' };
+      return { id: u.id, n: u.n, chip: NUM ? String(u.n) : (u.part === 'course' ? String(u.n) : u.title), name: NUM ? u.n + '. ' + u.title : (u.part === 'course' ? 'Unit ' + u.n + ': ' : '') + u.title, short: NUM ? 'Chapter ' + u.n : (u.part === 'course' ? 'Unit ' + u.n : u.title), course: !ANP && u.part === 'course' };
     }); };
-    A.allUnits = function(){ return UNITS.map(function(u){ return { id: u.id, name: ANP ? u.n + '. ' + u.title : (u.part === 'course' ? 'Unit ' + u.n + ': ' : '') + u.title, short: ANP ? 'Chapter ' + u.n : (u.part === 'course' ? 'Unit ' + u.n : u.title) }; }); };
+    A.allUnits = function(){ return UNITS.map(function(u){ return { id: u.id, name: NUM ? u.n + '. ' + u.title : (u.part === 'course' ? 'Unit ' + u.n + ': ' : '') + u.title, short: NUM ? 'Chapter ' + u.n : (u.part === 'course' ? 'Unit ' + u.n : u.title) }; }); };
     A.topics = function(uids, all){ return TOPICS.filter(function(t){ return t.built && (all || t.qn) && (!uids.length || has(uids, uOf(t))); }).map(function(t){ return { id: t.id, unit: uOf(t), name: (t.ced ? t.ced + ' ' : (ANP && t.n ? t.n + '. ' : '')) + t.title, title: t.title }; }); };
     A.practices = function(){ return ANP ? (CUR.core || []).map(function(c){ return { id: c.id, name: c.name }; }) : (CUR.practices || []).map(function(p){ return { id: String(p.id), name: p.id + '. ' + p.name }; }); };
     A.qcount = function(){ return TOPICS.reduce(function(n, t){ return n + (t.built ? (t.qn || 0) : 0); }, 0); };
@@ -152,7 +154,7 @@
       n: C.counts.indexOf(10) > -1 ? 10 : C.counts[0], timer: PREF.timer === 'pace' ? 'pace' : 'off', expl: PREF.expl === 'end' ? 'end' : 'each' };
     if(m === 'rev') return { src: 'due', units: [], topic: '', n: 0 };
     if(m === 'fc') return { src: 'all', units: [], topic: '', nw: BANK ? 20 : 20, kinds: (C.kinds || []).map(function(k){ return k[0]; }) };
-    if(m === 'exam') return { ek: AP ? 'full' : EK0, units: [], n: AP ? 20 : ANP ? 20 : fam === 'ochem' ? 20 : 0, timing: 'std', qt: ANP ? [] : '', diff: fam === 'nremt' ? 'all' : '', practice: '', level: '' };
+    if(m === 'exam') return { ek: APX ? 'full' : EK0, units: [], n: AP ? 20 : ANP ? 20 : fam === 'ochem' ? 20 : 0, timing: 'std', qt: ANP ? [] : '', diff: fam === 'nremt' ? 'all' : '', practice: '', level: '' };
     if(m === 'frq') return { type: '', unit: '', id: '' };
     if(m === 'jus') return { skill: '', unit: '', topic: '', id: '' };
     if(m === 'cram') return { weeks: 3 };
@@ -234,7 +236,7 @@
     }
     if(m === 'exam'){
       var ek = s.ek;
-      if(AP){
+      if(APX){
         if(cell === 'units') return ek === 'unit' ? '' : 'Only for a unit test';
         if(cell === 'n') return ek === 'full' ? 'The full exam is fixed' : '';
         if(cell === 'timing') return '';
@@ -247,7 +249,7 @@
         if(cell === 'date') return '';
         return custom ? '' : 'Only for a custom exam';
       }
-      if(fam === 'ochem'){
+      if(OEX){
         if(cell === 'units') return ek === 'final' ? 'The final covers every chapter' : '';
         if(cell === 'n') return ek === 'final' ? 'The final is 50 questions' : '';
         return '';
@@ -267,12 +269,13 @@
     if(m === 'set') return fam === 'nremt' ? 'single' : 'multi';
     if(m === 'rev') return BANK ? 'multi' : 'single';
     if(m === 'fc') return BANK ? 'multi' : 'single';
-    if(m === 'exam') return ANP && s.ek === 'custom' ? 'multi' : fam === 'ochem' && s.ek === 'midterm' ? 'range' : 'single';
+    if(m === 'exam') return ANP && s.ek === 'custom' ? 'multi' : OEX && s.ek === 'midterm' ? 'range' : 'single';
     return 'single';
   }
   function setCounts(){ return C.counts; }
   function examCounts(){
     var ek = S.exam.ek;
+    if(X3) return ek === 'midterm' ? [30, 40] : ek === 'final' ? [50] : [20, 25];
     if(AP) return ek === 'mixed' ? [10, 20, 40, 60] : [5, 10, 20, 40, 0];
     if(ANP) return [10, 20, 40, 0];
     if(fam === 'ochem') return [10, 20, 30, 40, 60];
@@ -295,7 +298,7 @@
       if(um === 'single' && S[m].units.length > 1) S[m].units = S[m].units.slice(0, 1);
       if(S[m].topic !== undefined && S[m].topic && !A.topics(S[m].units).some(function(t){ return t.id === S[m].topic; })) S[m].topic = '';
     });
-    if(!C.examKinds.some(function(k){ return k[0] === ex.ek; })) ex.ek = AP ? 'full' : EK0;
+    if(!C.examKinds.some(function(k){ return k[0] === ex.ek; })) ex.ek = APX ? 'full' : EK0;
     var um = unitsMode('exam');
     if(um === 'single' && !why('exam', 'units') && !ex.units.length && A.units().length){
       var first = A.units().filter(function(u){ return !AP || u.course; })[0];
@@ -414,6 +417,7 @@
   doc.addEventListener('toggle', function(e){ if(e.target && e.target.classList && e.target.classList.contains('pp-share')) shareOpen = e.target.open; }, true);
   function printState(m){
     if(!C.print) return { ok: false, why: 'Worksheets are not available for this course yet' };
+    if(m === 'exam' && X3) return { ok: false, why: 'An exam is not printed; a practice set is' };
     if(m === 'exam' && S.exam.ek === 'full') return { ok: false, why: 'The full exam is not printed; a unit test or mixed set is' };
     return { ok: true, why: '' };
   }
@@ -463,7 +467,7 @@
       w = why(m, 'units'); h += cell('units', C.unitWord === 'Units' ? 'Unit' : C.unitWord === 'Domains' ? 'Domain' : 'Chapter', w, w && unitsMode(m) === 'single' ? select('units', 'Unit', [{ v: '', t: 'Every ' + UW }], '', true) : unitPicker(m, !!w, ANP ? 'Every chapter' : '', unitsMode(m) === 'single'));
       w = why(m, 'timing'); h += cell('timing', 'Timing', w, chips('timing', TIMINGS, function(v){ return !w && s.timing === v; }, !!w));
       w = why(m, 'n'); h += cell('n', 'How many', w, countChips('n', examCounts(), w && examCounts().length > 1 ? -1 : s.n, !!w));
-      if(AP){
+      if(APX){
         w = why(m, 'type'); h += cell('type', 'Question type', w, pick('qt', 'Question type', qtypes(), s.qt, !!w));
         h += cell('diff', 'Difficulty', w, pick('diff', 'Difficulty', diffs(), s.diff, !!w));
         if(C.practice) h += cell('practice', C.practice, w, select('practice', C.practice, [{ v: '', t: 'Every ' + C.practice.toLowerCase() }].concat(A.practices().map(function(p){ return { v: p.id, t: p.name }; })), s.practice, !!w));
@@ -487,7 +491,7 @@
       var us = []; list.forEach(function(f){ (f.units || []).forEach(function(u){ if(!has(us, u)) us.push(u); }); });
       var names = A.allUnits ? A.allUnits() : [];
       us.sort(function(a, b){ return names.findIndex(function(x){ return x.id === a; }) - names.findIndex(function(x){ return x.id === b; }); });
-      h += cell('unit', 'Unit', '', select('unit', 'Unit', [{ v: '', t: 'Every unit' }].concat(us.map(function(u){ var n = names.filter(function(x){ return x.id === u; })[0]; return { v: u, t: n ? n.name : u }; })), s.unit, !frqData));
+      h += cell('unit', UW === 'chapter' ? 'Chapter' : 'Unit', '', select('unit', 'Unit', [{ v: '', t: 'Every ' + UW }].concat(us.map(function(u){ var n = names.filter(function(x){ return x.id === u; })[0]; return { v: u, t: n ? n.name : u }; })), s.unit, !frqData));
       var pool = frqMatches(), sc = K.scores ? safe(K.scores) : {};
       w = why(m, 'id');
       h += cell('id', 'Question', w, select('id', 'Question', [{ v: '', t: frqData ? 'Next unanswered' : 'Loading the questions…' }].concat(pool.map(function(f){ var r = sc[f.id]; return { v: f.id, t: f.title + (r ? ' (best ' + r.best + '/' + r.of + ')' : '') }; })), s.id, !frqData || !!w));
@@ -500,7 +504,7 @@
       var ju = []; ((jusData && jusData.prompts) || []).forEach(function(p){ if(!has(ju, p.unit)) ju.push(p.unit); });
       var jn = A.allUnits ? A.allUnits() : [];
       ju.sort(function(a, b){ return jn.findIndex(function(x){ return x.id === a; }) - jn.findIndex(function(x){ return x.id === b; }); });
-      h += cell('unit', 'Unit', '', select('unit', 'Unit', [{ v: '', t: 'Every unit' }].concat(ju.map(function(u){ var n = jn.filter(function(x){ return x.id === u; })[0]; return { v: u, t: n ? n.name : u }; })), s.unit, !jusData));
+      h += cell('unit', UW === 'chapter' ? 'Chapter' : 'Unit', '', select('unit', 'Unit', [{ v: '', t: 'Every ' + UW }].concat(ju.map(function(u){ var n = jn.filter(function(x){ return x.id === u; })[0]; return { v: u, t: n ? n.name : u }; })), s.unit, !jusData));
       var tps = []; ((jusData && jusData.prompts) || []).forEach(function(p){ if((!s.unit || p.unit === s.unit) && !has(tps, p.topic)) tps.push(p.topic); });
       var tn = A.topics([], true);
       h += cell('topic', 'Topic', '', select('topic', 'Topic', [{ v: '', t: 'Every topic' }].concat(tps.map(function(t){ var x = tn.filter(function(y){ return y.id === t; })[0]; return { v: t, t: x ? x.name : t }; })), s.topic, !jusData));
@@ -626,7 +630,7 @@
     }
     if(m === 'exam'){
       var ek = s.ek, tm = TIMING_TXT[s.timing], ff = filters(s, AP);
-      if(AP){
+      if(APX){
         var tt = ek === 'full' ? 'Full practice exam' : ek === 'unit' ? unitName(s.units[0]).replace(/:.*/, '') + ' test' : 'Mixed timed set';
         var ln2 = ek === 'full' ? C.exam : ek === 'unit' ? (s.n ? plural(s.n, 'question') : 'Every question') + ' from ' + unitName(s.units[0]) : plural(s.n, 'question') + ' from every unit';
         return { title: tt, line: [ln2].concat(ek === 'full' ? [] : ff).concat([tm]).join(' · '), cta: 'Start the exam',
@@ -641,7 +645,7 @@
           href: 'exams.html' + query({ go: 1, mode: mode, chapter: ek === 'unit' || ek === 'system' ? s.units[0] : '', course: mode === 'final' ? (ek === 'finalI' ? 'I' : 'II') : '',
             chapters: custom ? s.units.join(',') : '', types: custom ? s.qt.join(',') : '', levels: custom ? s.level : '', diffs: custom ? s.diff : '', len: custom ? String(s.n) : '', timing: ek === 'unit' ? '' : timing(s.timing) }) };
       }
-      if(fam === 'ochem'){
+      if(OEX){
         var r = range(s.units);
         var t4 = ek === 'chapter' ? 'Chapter test: ' + unitName(s.units[0]) : ek === 'midterm' ? 'Midterm: chapters ' + r[0] + (r[1] > r[0] ? ' to ' + r[1] : '') : 'Cumulative final';
         return { title: t4, line: (ek === 'final' ? '50 questions from every chapter' : plural(s.n, 'question') + ' from ' + (ek === 'midterm' ? 'chapters ' + r[0] + ' to ' + r[1] : unitName(s.units[0]))) + ' · ' + tm, cta: 'Start the exam',
