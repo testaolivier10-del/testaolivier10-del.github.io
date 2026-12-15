@@ -25,7 +25,7 @@ visitors that week was on a phone, though the videos' audience is almost all pho
 
 ## Keeping it current
 
-The list is filled through 2026-10-31. Each Sunday's weekly run adds the coming week's Shorts (date, course,
+The list is filled through 2026-12-14 (nothing was added between Oct 31 and Dec 14). Each Sunday's weekly run adds the coming week's Shorts (date, course,
 plain topic, hook, the notes page from the Short's tracked link) in its weekly search pull request, so no extra
 pull request is needed. Pick the page that actually teaches the Short's point, not just the course home.
 
@@ -36,3 +36,4 @@ Set the TikTok profile link to `levlprep.com/?ref=tt-bio` (and Instagram to `?re
 ## Progress log
 
 - 2026-10-25: built; 14 Shorts from Oct 17 to 31 listed; tested on a phone in light and dark mode.
+- 2026-12-14: the seven Shorts of Dec 8 to 14 added; the Oct 31 entry removed (that Short was dropped and never posted).
