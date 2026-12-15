@@ -23,6 +23,7 @@ const COURSES = {
   apmacro: 'AP® Macroeconomics',
   apmicro: 'AP® Microeconomics',
   aphug: 'AP® Human Geography',
+  genetics: 'Genetics',
   apcalcbc: 'AP® Calculus BC',
 };
 

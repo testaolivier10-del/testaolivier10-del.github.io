@@ -19,6 +19,7 @@ export const COVERS = {
   apmacro: { t1: 'AP®', t2: 'Macroeconomics', hand: 'every graph, every shift' },
   apmicro: { t1: 'AP®', t2: 'Microeconomics', hand: 'every curve, every area' },
   aphug: { t1: 'AP® Human', t2: 'Geography', hand: 'every model, every scale' },
+  genetics: { t1: 'College', t2: 'Genetics', hand: 'work every cross yourself' },
 };
 
 /* The banner over a course home's hero. Decorative: the course is named by the

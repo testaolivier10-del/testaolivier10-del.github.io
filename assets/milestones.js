@@ -95,6 +95,9 @@
   AP.forEach(function(a){
     COURSES[a[0]] = { name: a[1], home: '/' + a[2] + '/', dash: '/' + a[2] + '/dashboard.html', path: '/assets/path/' + a[0] + '.json', ap: true, blurb: a[3] };
   });
+  // Genetics reads its path file too, but its units are chapters (docs/genetics-architecture.md).
+  COURSES.genetics = { name: 'Genetics', home: '/genetics/', dash: '/genetics/dashboard.html', path: '/assets/path/genetics.json',
+    blurb: 'A college genetics course, free to start: lessons from scratch, free notes, and crosses, pedigrees and probability worked by hand.' };
   var PATHS = {};
 
   function esc(s){
@@ -187,7 +190,7 @@
     if(course === 'nremt'){
       return nremtExam(readJSON('nremt_exam100_history', []), readJSON('nremt_exam100_best', null));
     }
-    if(COURSES[course] && COURSES[course].ap){
+    if(COURSES[course] && COURSES[course].path){
       var P = PATHS[course];
       if(!P) return null;
       var pd = readJSON(P.progress || course + '_progress_v1', {});

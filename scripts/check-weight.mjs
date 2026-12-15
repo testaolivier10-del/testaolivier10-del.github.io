@@ -69,6 +69,7 @@ const check = process.argv.includes('--check');
    commit can move. */
 // AP® Human Geography's course shell budget (see its entry below): measured 77.1 KB in Phase 0.
 const HUG_SHELL = 80;
+const GEN_SHELL = 80;
 const SHELL_BUDGETS = [
   /* The video lesson block's stylesheet and player (assets/video/), loaded
      only by pages that show a video; measured 3.5 KB. Thumbnails are images,
@@ -256,7 +257,9 @@ const SHELL_BUDGETS = [
   /* 361.5 -> 362.3 (owner 2026-12-14, docs/settings.md): the Settings page script (settings-page.js) and its menu row. */
   /* 362.3 -> 362.8 (2026-12-15, docs/path-run.md): the free allowance counts a question once, when it is checked
      (premium.js quota().open and the day's counted ids); measured 362.6. */
-  ['site', 362.8],
+  /* 362.8 -> 363.3 for registering Genetics (docs/genetics-spec.md, Phase 0), the sixteenth course, hidden: its row in
+     each course list, its Premium entry and its two color rules. Measured 363.2 KB. */
+  ['site', 363.3],
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on
@@ -614,6 +617,10 @@ const SHELL_BUDGETS = [
      they are images, not shell. Measured in Phase 0 before any unit is
      published (HUG_SHELL below). */
   ['human-geography', HUG_SHELL],
+  /* Genetics (genetics/, a fork of the AP® Environmental Science runtime, docs/genetics-spec.md decision 1):
+     GenCalc (gen-calc.js) and the expression parser (gen-expr.js). Pedigrees are drawn at build time, so
+     gen-pedigree.js is not shell. GEN_SHELL above, measured at Phase 0. */
+  ['genetics', GEN_SHELL],
 ];
 
 /* One entry per page whose weight is worth defending, which is not the same as
@@ -971,6 +978,12 @@ const BUDGETS = [
      carries those figures. Measured 26.1 KB. */
   ['human-geography/models.html', 27.5],
   ['human-geography/justify.html', 5],
+  ['genetics/index.html', 8.5], // as environmental-science/index.html
+  ['genetics/practice.html', 3.8],
+  ['genetics/exams.html', 3],
+  ['genetics/frq.html', 3],
+  ['genetics/glossary.html', 30],
+  ['genetics/tools.html', 5],
 
   // The privacy policy: the page that has to load well for somebody who has
   // not decided yet whether to trust the site.
@@ -1466,6 +1479,18 @@ function weigh(pageRel) {
     if (sheet) BUDGETS.push([`human-geography/unit-sheets/${sheet}`, 14]);
   }
 }
+/* The same for Genetics (genetics/assets/notes-index.json, build-genetics.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'genetics', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`genetics/lessons/${id}.html`, 22], [`genetics/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'genetics', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`genetics/chapter-sheets/${sheet}`, 14]);
+  }
+}
 /* The same for AP® Calculus AB (calculus/assets/notes-index.json, build-apcalc.mjs).
    Math is MathML on the page, so a calculus page is heavier than its text. */
 {
@@ -1639,6 +1664,13 @@ for (const dir of ['figures/maps', 'figures/base']) {
   const d = join(ROOT, 'human-geography', dir);
   if (existsSync(d)) for (const f of readdirSync(d).filter(f => /\.(svg|json)$/.test(f)).sort()) DATA_BUDGETS.push([`human-geography/${dir}/${f}`, 40]);
 }
+const GEN_BANK_DIR = join(ROOT, 'genetics', 'assets', 'bank');
+if (existsSync(GEN_BANK_DIR)) {
+  for (const f of readdirSync(GEN_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`genetics/assets/bank/${f}`, f === 'index.json' ? 8 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['genetics/assets/glossary.json', 150], ['genetics/assets/notes-index.json', 4], ['genetics/assets/summaries.json', 40]);
 
 const dataRows = [];
 for (const [rel, budgetKb] of DATA_BUDGETS) {

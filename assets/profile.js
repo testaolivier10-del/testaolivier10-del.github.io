@@ -30,6 +30,7 @@
     { key: 'apmacro', name: 'AP® Macroeconomics', path: '/macroeconomics/', dir: 'macroeconomics' },
     { key: 'apmicro', name: 'AP® Microeconomics', path: '/microeconomics/', dir: 'microeconomics' },
     { key: 'aphug', name: 'AP® Human Geography', path: '/human-geography/', dir: 'human-geography' },
+    { key: 'genetics', name: 'Genetics', path: '/genetics/', dir: 'genetics' },
   ];
   // courses:end
   var root = document.getElementById('pfRoot');

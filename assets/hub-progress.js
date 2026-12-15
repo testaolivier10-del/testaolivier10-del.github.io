@@ -239,6 +239,17 @@
       { min: 20, title: 'World Analyst' },
       { min: 30, title: 'Geography Legend' },
     ],
+    // Provisional (docs/genetics-spec.md). The first is also
+    // IDENTITY.firstRank in scripts/lib/genetics-build.mjs.
+    genetics: [
+      { min: 1,  title: 'Pea Counter' },
+      { min: 3,  title: 'Cross Planner' },
+      { min: 6,  title: 'Ratio Reader' },
+      { min: 10, title: 'Pedigree Solver' },
+      { min: 15, title: 'Gene Mapper' },
+      { min: 20, title: 'Genome Analyst' },
+      { min: 30, title: 'Genetics Legend' },
+    ],
   };
 
   // Each course names its ranks differently, so a rank shown on its own says
@@ -260,6 +271,7 @@
     { key: 'apmacro', rankLabel: 'Macroeconomics rank' },
     { key: 'apmicro', rankLabel: 'Microeconomics rank' },
     { key: 'aphug', rankLabel: 'Human Geography rank' },
+    { key: 'genetics', rankLabel: 'Genetics rank' },
   ];
   // courses:end
   var COURSE_RANK_LABEL = { hub: 'LevlPrep rank' };

@@ -158,6 +158,15 @@
       path: '/human-geography/', dir: 'human-geography', storagePrefix: 'aphug_', rankLabel: 'Human Geography rank',
       searchLabel: 'Human Geography', aliases: ['human-geography', 'geography', 'humangeo', 'hug'], paid: true, status: 'live', order: 15,
     },
+    {
+      // A college course beside Organic Chemistry and A&P (docs/genetics-spec.md).
+      // Hidden until the owner approves it: nothing on the hub, search,
+      // premium.html or the sitemap names it. Its place in the lists (beside
+      // ochem and anp, or last) is a launch decision.
+      key: 'genetics', short: 'Genetics', name: 'Genetics', productName: 'Genetics',
+      path: '/genetics/', dir: 'genetics', storagePrefix: 'genetics_', rankLabel: 'Genetics rank',
+      searchLabel: 'Genetics', aliases: ['genetic', 'gen'], paid: true, status: 'hidden', order: 16,
+    },
   ];
 
   var list = LIST.slice().sort(function (a, b) { return a.order - b.order; });

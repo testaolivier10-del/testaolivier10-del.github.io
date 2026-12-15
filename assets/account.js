@@ -1095,6 +1095,7 @@
     { storagePrefix: 'apmacro_' },
     { storagePrefix: 'apmicro_' },
     { storagePrefix: 'aphug_' },
+    { storagePrefix: 'genetics_' },
   ];
   // courses:end
   var CLEAR_PREFIXES = ['hub_'].concat(COURSE_LIST.map(function(c){ return c.storagePrefix; }), ['levlprep_']);
@@ -2027,6 +2028,7 @@
     { key: 'apmacro', path: '/macroeconomics/' },
     { key: 'apmicro', path: '/microeconomics/' },
     { key: 'aphug', path: '/human-geography/' },
+    { key: 'genetics', path: '/genetics/' },
   ];
   // courses:end
   function inviteJson(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }

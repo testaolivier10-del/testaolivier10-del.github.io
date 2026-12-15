@@ -33,6 +33,7 @@
     { key: 'apmacro', name: 'AP® Macroeconomics', path: '/macroeconomics/' },
     { key: 'apmicro', name: 'AP® Microeconomics', path: '/microeconomics/' },
     { key: 'aphug', name: 'AP® Human Geography', path: '/human-geography/' },
+    { key: 'genetics', name: 'Genetics', path: '/genetics/' },
   ];
   // courses:end
   var PREF_KEY = 'levl_prefs_v1';

@@ -297,11 +297,14 @@ body[data-course="apmicro"]{--ctint:#F8E6F1;--cink:#7E1A5E;}
    IDENTITY.accent in scripts/lib/aphug-build.mjs). */
 body[data-course="aphug"]{--ctint:#E1F1F4;--cink:#094953;}
 :root[data-theme="dark"] body[data-course="aphug"]{--ctint:rgba(80,190,205,0.10);--cink:#A8DEE6;}
+/* Genetics: slate mauve (provisional, docs/genetics-architecture.md). --cink on --ctint 7.0:1 light, 9.0:1 dark. */
+body[data-course="genetics"]{--ctint:#F0EBF2;--cink:#574A5E;}
+:root[data-theme="dark"] body[data-course="genetics"]{--ctint:rgba(190,160,210,0.12);--cink:#DDCFE4;}
 /* Primary buttons in the course color (--cink, page-colored text). Contrast,
    light / dark: ochem 8.4 / 10.5, A&P 6.5 / 10.5, Biology 6.6 / 12.3,
    Chemistry 8.6 / 10.7, Physics 8.4 / 12.1, Calculus 9.4 / 10.8, Calculus BC 9.7 / 11.2, Statistics 9.8 / 10.9, Environmental Science 8.6 / 12.5, Psychology 8.3 / 12.2,
    Precalculus 8.0 / 12.9, Human Geography 9.8 / 11.8. */
-body:is([data-course="ochem"],[data-course="anp"],[data-course="bio"],[data-course="apchem"],[data-course="apphys"],[data-course="apcalc"],[data-course="apcalcbc"],[data-course="apstat"],[data-course="apenv"],[data-course="appsych"],[data-course="apprecalc"],[data-course="apmacro"],[data-course="apmicro"],[data-course="aphug"],.bio,.chem,.phys,.calc){--btn-bg:var(--cink);--btn-ink:var(--paper);}
+body:is([data-course="ochem"],[data-course="anp"],[data-course="bio"],[data-course="apchem"],[data-course="apphys"],[data-course="apcalc"],[data-course="apcalcbc"],[data-course="apstat"],[data-course="apenv"],[data-course="appsych"],[data-course="apprecalc"],[data-course="apmacro"],[data-course="apmicro"],[data-course="aphug"],[data-course="genetics"],.bio,.chem,.phys,.calc){--btn-bg:var(--cink);--btn-ink:var(--paper);}
 
 /* The same pairs for a course's card outside its pages (hub cards, polish A3). */
 [data-tint="ochem"]{--ctint:#ECE8FB;--cink:#4B3BA8;}
@@ -318,6 +321,7 @@ body:is([data-course="ochem"],[data-course="anp"],[data-course="bio"],[data-cour
 [data-tint="apmacro"]{--ctint:#EEF4E0;--cink:#355A0A;}
 [data-tint="apmicro"]{--ctint:#F8E6F1;--cink:#7E1A5E;}
 [data-tint="aphug"]{--ctint:#E1F1F4;--cink:#094953;}
+[data-tint="genetics"]{--ctint:#F0EBF2;--cink:#574A5E;}
 :root[data-theme="dark"] [data-tint="ochem"]{--ctint:rgba(156,143,224,0.18);--cink:#C9C0F2;}
 :root[data-theme="dark"] [data-tint="anp"]{--ctint:rgba(236,132,108,0.07);--cink:#F2B9A9;}
 :root[data-theme="dark"] [data-tint="bio"]{--ctint:rgba(140,200,110,0.08);--cink:#B6E2A2;}
@@ -332,6 +336,7 @@ body:is([data-course="ochem"],[data-course="anp"],[data-course="bio"],[data-cour
 :root[data-theme="dark"] [data-tint="apmacro"]{--ctint:rgba(160,200,90,0.10);--cink:#CDE6A0;}
 :root[data-theme="dark"] [data-tint="apmicro"]{--ctint:rgba(230,120,190,0.10);--cink:#F3B9DD;}
 :root[data-theme="dark"] [data-tint="aphug"]{--ctint:rgba(80,190,205,0.10);--cink:#A8DEE6;}
+:root[data-theme="dark"] [data-tint="genetics"]{--ctint:rgba(190,160,210,0.12);--cink:#DDCFE4;}
 
 /* ==========================================================================
    2. Base
