@@ -23,7 +23,7 @@ const ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const ctx = { Math, Number, String, Array, Object, JSON, Error, isFinite, parseFloat, RegExp };
 ctx.globalThis = ctx;
 vm.createContext(ctx);
-for (const f of ['gen-expr.js', 'gen-math.js', 'gen-calc.js', 'gen-grade.js', 'tools/gen-plot.js', 'tools/gen-pedigree.js'])
+for (const f of ['gen-expr.js', 'gen-math.js', 'gen-calc.js', 'gen-grade.js', 'tools/gen-plot.js', 'tools/gen-pedigree.js', 'pages/exam-pick.js'])
   vm.runInContext(readFileSync(join(ROOT, 'genetics', 'assets', f), 'utf8'), ctx, { filename: f });
 
 export const Expr = ctx.GenExpr;
@@ -31,6 +31,8 @@ export const Tex = ctx.GenTex;
 export const Plot = ctx.GenPlot;
 export const Pedigree = ctx.GenPedigree;
 export const Calc = ctx.GenCalc;
+// What an exam counts as a problem: a numeric, a setup or an item in a set.
+export const isProblem = q => ctx.GenExamPick.isProblem(q);
 export const Grade = ctx.GenGrade;
 // wrap: long inline chains may break at = (gen-math.js), for authored prose and options.
 export const mathHtml = s => Tex.html(s, { strict: true, wrap: true });

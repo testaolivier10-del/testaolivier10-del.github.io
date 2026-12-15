@@ -4,7 +4,7 @@
    from a recipe.
 
    A recipe is { fn, args, pick? }: fn names one of the functions below, args its arguments (an argument may itself
-   be a recipe, so recipes nest), pick a path into an object result. evaluate(recipe) gives the number (12
+   be a recipe, so recipes nest, and a fraction may be typed "3/4"), pick a path into an object result. evaluate(recipe) gives the number (12
    significant digits, so no floating-point noise reaches a key).
 
      product(p1, p2, ...)               "and": independent chances multiplied (also product([p1, p2]))
@@ -221,7 +221,13 @@
     if(!isRecipe(recipe)) fail('a recipe is { fn, args, pick? }');
     var f = Object.prototype.hasOwnProperty.call(F, recipe.fn) ? F[recipe.fn] : null;
     if(!f) fail('unknown recipe "' + recipe.fn + '" (one of ' + FNS.join(', ') + ')');
-    var args = (recipe.args || []).map(function a(x){ return isRecipe(x) ? evaluate(x) : Array.isArray(x) ? x.map(a) : x; });
+    // "3/4" is the number; a genotype ("Aa", "C1/C2") has letters and stays text.
+    var args = (recipe.args || []).map(function a(x){
+      if(isRecipe(x)) return evaluate(x);
+      if(Array.isArray(x)) return x.map(a);
+      var m = typeof x === 'string' && /^\s*(\d+)\s*\/\s*([1-9]\d*)\s*$/.exec(x);
+      return m ? +m[1] / +m[2] : x;
+    });
     var v = f.apply(null, args);
     if(recipe.pick != null && recipe.pick !== ''){
       // A class name ("A_ bb") is one key, never split; anything else is a dotted path.

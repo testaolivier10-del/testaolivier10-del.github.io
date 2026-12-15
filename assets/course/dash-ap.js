@@ -232,7 +232,8 @@
         return n ? { n: n, pct: Math.round(got / of * 100), got: Math.round(got / n * 10) / 10, of: Math.round(of / n * 10) / 10 } : { n: 0 };
       })(),
       cram: !o.unitWord, noWeight: !!o.unitWord, frqWord: o.frqLabel ? 'written problems' : '', gate: A.gate ? A.gate('analytics', 'dashboard') : '',
-      skillRows: function(tierOf){ return skills().filter(function(s){ return s.answered; }).sort(function(a, b){ return a.value - b.value; }).map(function(s){
+      // A chapter course's tags are its skills already (the tab before this one).
+      skillRows: o.unitWord ? null : function(tierOf){ return skills().filter(function(s){ return s.answered; }).sort(function(a, b){ return a.value - b.value; }).map(function(s){
         return { name: 'Skill ' + s.id, pct: pct(s.value), word: 'mastery', cost: plural(s.answered, 'item') + ' answered', bar: s.value, tier: tierOf(s.value), href: BASE + 'practice.html', cta: 'Practice' }; }); }
     });
   }

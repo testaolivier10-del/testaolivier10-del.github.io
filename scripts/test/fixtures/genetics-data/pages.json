@@ -1,0 +1,190 @@
+{
+ "about": "The Genetics app pages. scripts/build-genetics.mjs writes each page's shell (head, header, footer, a <div id=\"app\"> mount) from this file; the page's behavior is its script in genetics/assets/<script>, which mounts into #app. premium names the Premium feature (GenCore gates it). tools[] are the trainers of docs/genetics-spec.md section 5: page genetics/tools/<slug>.html, script genetics/assets/tools/<slug>.js, model genetics/assets/tools/math/<slug>.js (GenMath.<camelSlug>), content genetics/data/tools/<slug>.json, validator scripts/lib/genetics-tool-checks/<slug>.mjs, test scripts/test/genetics-tool-<slug>.test.mjs. topic is the tool's context topic: the tool is built only when its data file exists and that topic is published. FREE OR PREMIUM is set here and only here: a tool with \"premium\": \"tools\" is Premium; cross-builder and chi-square-lab carry none and are free (spec section 5).",
+ "apps": [
+  {
+   "slug": "practice",
+   "premium": "question-bank",
+   "section": "practice",
+   "h1": "Practice",
+   "title": "Practice questions",
+   "desc": "Genetics practice problems by chapter, topic or skill: crosses, probability, pedigrees and data sets, with every answer explained and every calculation checked.",
+   "card": "Drill a chapter, a topic or a skill, with crosses, pedigrees and data sets.",
+   "script": "pages/practice.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "exams",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Exams",
+   "title": "Exams",
+   "desc": "Genetics chapter tests, midterms over the chapters you pick and a 50 question cumulative final, drawn from the question bank each time and timed.",
+   "card": "Chapter tests, midterms and a cumulative final, new questions each time.",
+   "script": "pages/exams.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "frq",
+   "premium": "exams",
+   "section": "exams",
+   "h1": "Written problems",
+   "title": "Written problems",
+   "desc": "Genetics problems in several parts, from crosses to chi-square tests, each with a point by point rubric, a full answer and a check for your numbers.",
+   "card": "Problems in several parts, scored with a rubric.",
+   "script": "pages/frq.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "flashcards",
+   "section": "practice",
+   "h1": "Flashcards",
+   "title": "Flashcards",
+   "desc": "Spaced repetition genetics flashcards built from the glossary and the topic summaries, by chapter and topic.",
+   "card": "Spaced cards from the glossary and the topic summaries.",
+   "script": "pages/flashcards.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "tools",
+   "section": "tools",
+   "h1": "Tools",
+   "title": "Tools",
+   "desc": "Genetics tools: build crosses, test ratios with chi-square, solve pedigrees, map genes and work the lac operon, each with problems to check yourself.",
+   "card": "Build crosses, test ratios, solve pedigrees and map genes.",
+   "script": "pages/tools.js",
+   "css": [
+    "pages/pages.css",
+    "../../assets/course/reading.css"
+   ]
+  },
+  {
+   "slug": "dashboard",
+   "section": "dashboard",
+   "siteScripts": [
+    "exam-date.js"
+   ],
+   "h1": "Progress",
+   "title": "Progress",
+   "desc": "Your genetics mastery by chapter, topic and skill, with every miss linked to the lesson that teaches it.",
+   "card": "Mastery by chapter, topic and skill.",
+   "script": "pages/dashboard.js",
+   "css": "pages/pages.css"
+  },
+  {
+   "slug": "search",
+   "section": "",
+   "h1": "Search",
+   "title": "Search the course",
+   "desc": "Search every genetics lesson, notes page, glossary term and tool in the course.",
+   "script": "pages/search.js",
+   "css": "pages/pages.css"
+  }
+ ],
+ "tools": [
+  {
+   "slug": "cross-builder",
+   "kind": "simulator",
+   "name": "Cross Builder",
+   "title": "Cross Builder",
+   "topic": "one-gene-crosses",
+   "blurb": "Set two parents and watch the gametes pair.",
+   "lede": "Set two parents and watch the gametes pair.",
+   "desc": "Set two parents, see their gametes pair and the offspring ratios build up, for one, two or three genes.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "chi-square-lab",
+   "kind": "simulator",
+   "name": "Chi-Square Lab",
+   "title": "Chi-Square Lab",
+   "topic": "chi-square-crosses",
+   "blurb": "Sample offspring and see when a deviation is surprising.",
+   "lede": "Sample offspring and see when a deviation is surprising.",
+   "desc": "Sample offspring from a genetic hypothesis, then test the counts with chi-square and see when a deviation is surprising.",
+   "studio": true,
+   "kit2": true
+  },
+  {
+   "slug": "pedigree-solver",
+   "kind": "simulator",
+   "name": "Pedigree Solver",
+   "title": "Pedigree Solver",
+   "topic": "autosomal-pedigrees",
+   "blurb": "Rule modes of inheritance in or out, person by person.",
+   "lede": "Rule modes of inheritance in or out, person by person.",
+   "desc": "Work through a pedigree person by person and rule each mode of inheritance in or out with evidence.",
+   "studio": true,
+   "kit2": true,
+   "premium": "tools"
+  },
+  {
+   "slug": "epistasis-lab",
+   "kind": "simulator",
+   "name": "Epistasis Lab",
+   "title": "Epistasis Lab",
+   "topic": "epistasis",
+   "blurb": "Break a gene in a two step pathway and read the ratio.",
+   "lede": "Break a gene in a two step pathway and read the ratio.",
+   "desc": "Break a gene in a two step pathway and see 9:3:3:1 become 9:3:4, 9:7 or 12:3:1, then work backward from a ratio.",
+   "studio": true,
+   "kit2": true,
+   "premium": "tools"
+  },
+  {
+   "slug": "three-point-mapper",
+   "kind": "simulator",
+   "name": "Three-Point Mapper",
+   "title": "Three-Point Mapper",
+   "topic": "three-point-crosses",
+   "blurb": "Sort the progeny, find the order, measure the map.",
+   "lede": "Sort the progeny, find the order, measure the map.",
+   "desc": "Sort the progeny classes of a three-point cross, find the gene order, the map distances and the interference.",
+   "studio": true,
+   "kit2": true,
+   "premium": "tools"
+  },
+  {
+   "slug": "chromosome-lab",
+   "kind": "simulator",
+   "name": "Chromosome Lab",
+   "title": "Chromosome Lab",
+   "topic": "aneuploidy-nondisjunction",
+   "blurb": "Run meiosis with a mistake and follow the chromosomes.",
+   "lede": "Run meiosis with a mistake and follow the chromosomes.",
+   "desc": "Run meiosis with nondisjunction, inversions and translocations, and see which gametes and offspring result.",
+   "studio": true,
+   "kit2": true,
+   "premium": "tools"
+  },
+  {
+   "slug": "lac-operon",
+   "kind": "simulator",
+   "name": "Lac Operon",
+   "title": "Lac Operon",
+   "topic": "lac-mutants",
+   "blurb": "Mutate the operon and predict what it makes.",
+   "lede": "Mutate the operon and predict what it makes.",
+   "desc": "Mutate the lac operon, build partial diploids and predict when each enzyme is made.",
+   "studio": true,
+   "kit2": true,
+   "premium": "tools"
+  },
+  {
+   "slug": "allele-frequencies",
+   "kind": "simulator",
+   "name": "Allele Frequencies",
+   "title": "Allele Frequencies",
+   "topic": "hardy-weinberg-genetics",
+   "blurb": "Let selection, drift and migration move a population.",
+   "lede": "Let selection, drift and migration move a population.",
+   "desc": "Start a population at Hardy-Weinberg proportions, then let selection, drift and migration change its allele frequencies.",
+   "studio": true,
+   "kit2": true,
+   "premium": "tools"
+  }
+ ]
+}
