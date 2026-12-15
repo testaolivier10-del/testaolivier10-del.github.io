@@ -94,6 +94,13 @@ Umami stays until PostHog has run 4 weeks side by side; then decide whether to d
   `posthogProxy()` in `worker/site/index.js`, `session-end` from the shared end card (`assets/course/study.js`),
   every Umami event and every answer also sent to PostHog, privacy page. Tested in headless Chrome under the pages'
   CSP: script, config, events, recordings and surveys all load from levlprep.com/ingest with no errors.
+- [x] First weekly review (2026-12-14): the bot lists now also name Google-Safety (it opens every link in a new YouTube
+  description), Meta's externalagent (the Dec 12 calculus spike) and Google Web Preview. The video tag counter
+  (`track_ref`) and the Premium funnel counter (`count_premium_step`) skip automated browsers like the page counter
+  does, and a blocked `/ingest/*` script is no longer filed as a site error (490 reports in a day).
+  Still open: scrapers that send a normal Chrome 148 to 150 agent are not caught in the browser, so the Supabase
+  counters stay too high (Dec 14: 791 page views against about 80 in PostHog). Read people from Umami and PostHog,
+  which go through the Worker's datacenter filter; use Supabase for answers, accounts and sales.
 - [ ] Remaining feature events in the list above (path, read toggle, cards, search, teacher) as each area is
       touched; autocapture covers clicks on them meanwhile
 - [ ] Recording rules and surveys

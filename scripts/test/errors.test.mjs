@@ -149,6 +149,8 @@ test('a crawler or an automated browser is not reported', () => {
     'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
     'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36',
     'HanaleiBot runid=beta-stage-integration-test',
+    'Google-Safety',
+    'meta-externalagent/1.1',
   ]) {
     const { b, calls, errors } = fresh();
     b.window.navigator.userAgent = ua;
@@ -159,6 +161,23 @@ test('a crawler or an automated browser is not reported', () => {
   b.window.navigator.webdriver = true;
   errors.report('boom', '/a.js', 1, 1, '');
   assert.equal(calls.length, 0);
+});
+
+test('a blocked PostHog script is not a broken page; one of our own scripts is', () => {
+  const { b, calls } = fresh();
+  const handlers = [];
+  b.window.addEventListener = (type, fn) => { if (type === 'error') handlers.push(fn); };
+  b.window.__levlErrorsMounted = false;
+  b.window.LevlErrors.mount();
+  assert.equal(handlers.length, 1);
+  const o = b.window.location.origin;
+  const failed = (src) => handlers[0]({ target: { tagName: 'SCRIPT', src } });
+  failed(o + '/ingest/static/posthog-recorder.js?v=1.460.0');
+  failed('/ingest/static/1.460.0/dead-clicks-autocapture.js');
+  assert.equal(calls.length, 0);
+  failed(o + '/assets/premium.js');
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].args.p_source, '/assets/premium.js');
 });
 
 test('a real browser is still reported', () => {
