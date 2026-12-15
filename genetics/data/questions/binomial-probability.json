@@ -703,21 +703,21 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "Two <i>Aa</i> parents have four offspring. What is the chance that the offspring show an exact 3 dominant to 1 recessive split?",
+   "q": "Families of two <i>Aa</i> parents can match the 3:1 ratio exactly: 3 to 1 among four offspring, or 6 to 2 among eight. Which exact match is more likely?",
    "options": [
-    "About 42%, so most such families do not show it",
-    "100%, because the cross predicts a 3:1 ratio",
-    "75%, because three quarters are dominant",
-    "About 11%, because 1/4 × 3/4 × 3/4 × 3/4 is 27/256"
+    "3 to 1 among four, because eight can split in more ways",
+    "6 to 2 among eight, because larger families come closer to 3:1",
+    "Neither, because 6 to 2 and 3 to 1 are the same ratio",
+    "Neither, because each offspring still has a 3/4 chance"
    ],
    "correct": 0,
    "why": {
-    "correct": "Even the most likely split happens in fewer than half of the families. This is why small families rarely show textbook ratios.",
+    "correct": "Work out both. Four offspring: $4 \\times \\frac{1}{4} \\times \\left(\\frac{3}{4}\\right)^{3} = 0.42$. Eight offspring: $28 \\times \\left(\\frac{1}{4}\\right)^{2} \\times \\left(\\frac{3}{4}\\right)^{6} = 0.31$. In bigger families the share tends to sit nearer 3/4, but any one exact count gets rarer.",
     "options": [
-     "Right: $4 \\times \\frac{1}{4} \\times \\left(\\frac{3}{4}\\right)^{3} = \\frac{27}{64}$, about 0.42.",
-     "The ratio is an average over many offspring. Four offspring can easily split 4:0 or 2:2.",
-     "3/4 is the chance for one offspring. An exact split of four needs the binomial formula.",
-     "That is one birth order. The recessive offspring can be in any of four places."
+     "Right: eight offspring have nine possible totals instead of five, so the chance is spread more thinly.",
+     "Their share does tend to be closer to 3/4, but close is not exact. 5 to 3 and 7 to 1 are common too.",
+     "The ratio is the same, but the number of orders and the chance of each order are not.",
+     "That is the chance for one offspring. An exact total also depends on how many offspring there are."
     ]
    }
   },

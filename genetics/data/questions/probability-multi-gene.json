@@ -173,9 +173,9 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "In the cross <i>Aa Bb</i> × <i>Aa Bb</i>, what is the chance that an offspring shows <b>at least one</b> recessive phenotype (<i>aa</i>, <i>bb</i> or both)?",
+   "q": "In the cross <i>Aa Bb</i> × <i>Aa bb</i> with independent assortment, what is the chance that an offspring shows <b>at least one</b> recessive phenotype (<i>aa</i>, <i>bb</i> or both)?",
    "why": {
-    "correct": "The opposite of \"at least one\" is \"none\". No recessive phenotype: $\\frac{3}{4} \\times \\frac{3}{4} = \\frac{9}{16}$. So at least one is $1 - \\frac{9}{16} = \\frac{7}{16}$."
+    "correct": "The opposite of \"at least one\" is \"none\". No recessive phenotype means <i>A_</i> and <i>Bb</i>: $\\frac{3}{4} \\times \\frac{1}{2} = \\frac{3}{8}$. So at least one is $1 - \\frac{3}{8} = \\frac{5}{8}$."
    },
    "numeric": {
     "from": {
@@ -185,7 +185,7 @@
        "fn": "crossProb",
        "args": [
         "Aa Bb",
-        "Aa Bb",
+        "Aa bb",
         "A_ B_"
        ]
       }
@@ -193,28 +193,32 @@
     },
     "mistakes": [
      {
+      "value": 0.75,
+      "why": "Adding 1/4 and 1/2 counts the aa bb offspring twice. Subtract them once (3/4 - 1/8), or take 1 minus the chance of no recessive phenotype."
+     },
+     {
       "value": 0.5,
-      "why": "Adding 1/4 and 1/4 counts the aa bb offspring twice. Subtract them once (1/2 - 1/16), or take 1 minus the chance of no recessive phenotype."
+      "why": "That is exactly one recessive phenotype. \"At least one\" includes aa bb, which adds 1/8."
      },
      {
       "from": {
        "fn": "div",
        "args": [
-        6,
+        7,
         16
        ]
       },
-      "why": "That is exactly one recessive phenotype. \"At least one\" includes aa bb, which adds 1/16."
+      "why": "That fits Aa Bb × Aa Bb. Here the second parent is bb, so half the offspring are bb."
      },
      {
       "from": {
        "fn": "div",
        "args": [
-        1,
-        16
+        3,
+        8
        ]
       },
-      "why": "That is the chance of both recessive phenotypes. At least one is a much larger group."
+      "why": "That is the chance of no recessive phenotype. Subtract it from 1."
      }
     ]
    }
@@ -470,38 +474,62 @@
    "topic": "probability-multi-gene",
    "type": "numeric",
    "practice": "4",
-   "level": "apply",
+   "level": "analyze",
    "diff": 2,
-   "q": "Two parents are both heterozygous for the recessive allele that causes cystic fibrosis. If they have four children, what is the chance that at least one child has cystic fibrosis?",
+   "q": "An <i>Rr</i> pea plant (round is dominant to wrinkled) self-fertilizes, and you open a pod with two seeds. What is the chance that the two seeds have the same shape?",
    "why": {
-    "correct": "None affected: $\\left(\\frac{3}{4}\\right)^{4} = \\frac{81}{256}$. At least one is everything else: $1 - \\frac{81}{256} = \\frac{175}{256}$, about 0.68."
+    "correct": "The same shape means both round <b>or</b> both wrinkled. Both round: $\\frac{3}{4} \\times \\frac{3}{4} = \\frac{9}{16}$. Both wrinkled: $\\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{16}$. A pod cannot be both, so add: $\\frac{10}{16} = \\frac{5}{8}$."
    },
    "numeric": {
     "from": {
-     "fn": "atLeastOne",
+     "fn": "sum",
      "args": [
-      0.25,
-      4
+      {
+       "fn": "pow",
+       "args": [
+        0.75,
+        2
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        0.25,
+        2
+       ]
+      }
      ]
     },
     "mistakes": [
      {
-      "value": 1,
-      "why": "Adding 1/4 four times gives 1, which would mean it is certain. Many such families have no affected child. Use 1 minus the chance of none."
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        16
+       ]
+      },
+      "why": "That is both round. Two wrinkled seeds also have the same shape, so add 1/16."
      },
      {
       "from": {
-       "fn": "pow",
+       "fn": "div",
        "args": [
-        0.75,
-        4
+        3,
+        8
        ]
       },
-      "why": "That is the chance that none of the four is affected. Subtract it from 1."
+      "why": "That is the chance that the two seeds differ. Subtract it from 1."
      },
      {
-      "value": 0.25,
-      "why": "That is the chance for one child. With four children the chance that at least one is affected is larger."
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        256
+       ]
+      },
+      "why": "That multiplies the two ways together, as if one pod could be both. They are alternatives, so add them."
      }
     ]
    }
@@ -643,49 +671,51 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the chance that an F<sub>2</sub> plant shows at least one recessive form?",
+   "q": "You pick an F<sub>2</sub> plant that is short with yellow fruit. What is the chance that its fruit hangs?",
    "stimulus": "probability-multi-gene-s2",
    "why": {
-    "correct": "No recessive form: $\\frac{3}{4} \\times \\frac{3}{4} \\times \\frac{3}{4} = \\frac{27}{64}$. At least one: $1 - \\frac{27}{64} = \\frac{37}{64}$, about 0.58."
+    "correct": "The three genes assort independently, so height and fruit color tell you nothing about gene H. In the F<sub>2</sub>, 3/4 of any group have hanging fruit."
    },
    "numeric": {
     "from": {
-     "fn": "complement",
+     "fn": "conditional",
      "args": [
       {
        "fn": "crossProb",
        "args": [
         "Rr Tt Hh",
         "Rr Tt Hh",
-        "R_ T_ H_"
+        "rr tt H_"
+       ]
+      },
+      {
+       "fn": "crossProb",
+       "args": [
+        "Rr Tt",
+        "Rr Tt",
+        "rr tt"
        ]
       }
      ]
     },
     "mistakes": [
      {
-      "value": 0.75,
-      "why": "Adding 1/4 three times counts plants with two or three recessive forms more than once."
-     },
-     {
       "from": {
        "fn": "div",
        "args": [
-        27,
+        3,
         64
        ]
       },
-      "why": "That is the chance of no recessive form at all. Subtract it from 1."
+      "why": "That is the share of short, yellow, hanging plants in the whole F₂. You already have a short, yellow plant, so only gene H is left."
      },
      {
-      "from": {
-       "fn": "div",
-       "args": [
-        1,
-        64
-       ]
-      },
-      "why": "That is the chance of three recessive forms. \"At least one\" also includes one and two."
+      "value": 0.25,
+      "why": "That is the chance of upright fruit. Hanging is the dominant form."
+     },
+     {
+      "value": 0.5,
+      "why": "1/2 is the chance of the genotype Hh. HH plants have hanging fruit too."
      }
     ]
    }

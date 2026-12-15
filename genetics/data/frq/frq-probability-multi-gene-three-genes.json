@@ -16,7 +16,7 @@
  ],
  "stimulus": {
   "kind": "quantitative",
-  "title": "A three-gene cross in mice",
+  "title": "A three-gene cross in soybeans",
   "invented": true,
   "table": {
    "caption": "The two parents (invented data for practice)",
@@ -29,29 +29,29 @@
    ],
    "rows": [
     [
-     "A",
-     "banded hairs",
-     "solid-color hairs",
-     "<i>Aa</i>",
-     "<i>Aa</i>"
-    ],
-    [
-     "S",
-     "no white spots",
-     "white spots",
-     "<i>Ss</i>",
-     "<i>ss</i>"
+     "T",
+     "brown hairs",
+     "gray hairs",
+     "<i>Tt</i>",
+     "<i>Tt</i>"
     ],
     [
      "W",
-     "straight whiskers",
-     "wavy whiskers",
+     "purple flowers",
+     "white flowers",
      "<i>Ww</i>",
-     "<i>Ww</i>"
+     "<i>ww</i>"
+    ],
+    [
+     "L",
+     "brown pods",
+     "tan pods",
+     "<i>Ll</i>",
+     "<i>Ll</i>"
     ]
    ]
   },
-  "text": "Three genes on three different chromosomes affect three traits in mice. The uppercase allele of each gene is completely dominant."
+  "text": "Three genes that assort independently affect three traits in soybeans. Gene T sets the color of the hairs on the stem, gene W the flowers and gene L the ripe pods. The uppercase allele of each gene is completely dominant."
  },
  "parts": [
   {
@@ -66,13 +66,13 @@
      ]
     },
     {
-     "point": "Parent 2: <i>A s W</i>, <i>A s w</i>, <i>a s W</i> and <i>a s w</i>.",
+     "point": "Parent 2: <i>T w L</i>, <i>T w l</i>, <i>t w L</i> and <i>t w l</i>.",
      "accept": [
       "the same four gametes in any order"
      ]
     }
    ],
-   "sample": "Parent 1 is heterozygous for three genes, so it makes 2 × 2 × 2 = 8 kinds. Parent 2 is heterozygous for two, so it makes 2 × 1 × 2 = 4 kinds: <i>A s W</i>, <i>A s w</i>, <i>a s W</i> and <i>a s w</i>, 1/4 each."
+   "sample": "Parent 1 is heterozygous for three genes, so it makes 2 × 2 × 2 = 8 kinds. Parent 2 is heterozygous for two, so it makes 2 × 1 × 2 = 4 kinds: <i>T w L</i>, <i>T w l</i>, <i>t w L</i> and <i>t w l</i>, 1/4 each."
   },
   {
    "label": "b",
@@ -82,7 +82,7 @@
     {
      "point": "Gene-by-gene chances: 1/4, 1/2 and 1/4.",
      "accept": [
-      "<i>aa</i> 1/4, <i>ss</i> 1/2, <i>ww</i> 1/4"
+      "<i>tt</i> 1/4, <i>ww</i> 1/2, <i>ll</i> 1/4"
      ]
     },
     {
@@ -93,16 +93,16 @@
      ]
     }
    ],
-   "sample": "<i>Aa</i> × <i>Aa</i> gives 1/4 <i>aa</i>. <i>Ss</i> × <i>ss</i> gives 1/2 <i>ss</i>. <i>Ww</i> × <i>Ww</i> gives 1/4 <i>ww</i>. All three must happen, so multiply: $\\frac{1}{4} \\times \\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{32}$.",
+   "sample": "<i>Tt</i> × <i>Tt</i> gives 1/4 <i>tt</i>. <i>Ww</i> × <i>ww</i> gives 1/2 <i>ww</i>. <i>Ll</i> × <i>Ll</i> gives 1/4 <i>ll</i>. All three must happen, so multiply: $\\frac{1}{4} \\times \\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{32}$.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
       "fn": "crossProb",
       "args": [
-       "Aa Ss Ww",
-       "Aa ss Ww",
-       "aa ss ww"
+       "Tt Ww Ll",
+       "Tt ww Ll",
+       "tt ww ll"
       ]
      },
      "mistakes": [
@@ -114,7 +114,7 @@
          64
         ]
        },
-       "why": "For S the cross is Ss × ss, so the recessive chance is 1/2, not 1/4."
+       "why": "For W the cross is Ww × ww, so the recessive chance is 1/2, not 1/4."
       }
      ]
     }
@@ -149,9 +149,9 @@
        {
         "fn": "crossProb",
         "args": [
-         "Aa Ss Ww",
-         "Aa ss Ww",
-         "A_ S_ W_"
+         "Tt Ww Ll",
+         "Tt ww Ll",
+         "T_ W_ L_"
         ]
        }
       ]
@@ -181,7 +181,7 @@
    "prompt": "What is the chance that an offspring shows exactly one of the three recessive forms?",
    "rubric": [
     {
-     "point": "Finds the three separate ways: only <i>aa</i> 3/32, only <i>ss</i> 9/32, only <i>ww</i> 3/32.",
+     "point": "Finds the three separate ways: only <i>tt</i> 3/32, only <i>ww</i> 9/32, only <i>ll</i> 3/32.",
      "accept": [
       "1/4 × 1/2 × 3/4, 3/4 × 1/2 × 3/4 and 3/4 × 1/2 × 1/4"
      ]
@@ -193,7 +193,7 @@
      ]
     }
    ],
-   "sample": "There are three ways. Only <i>aa</i>: $\\frac{1}{4} \\times \\frac{1}{2} \\times \\frac{3}{4} = \\frac{3}{32}$. Only <i>ss</i>: $\\frac{3}{4} \\times \\frac{1}{2} \\times \\frac{3}{4} = \\frac{9}{32}$. Only <i>ww</i>: $\\frac{3}{4} \\times \\frac{1}{2} \\times \\frac{1}{4} = \\frac{3}{32}$. No offspring can be in two of these groups, so add: $\\frac{3}{32} + \\frac{9}{32} + \\frac{3}{32} = \\frac{15}{32}$, about 0.47.",
+   "sample": "There are three ways. Only <i>tt</i>: $\\frac{1}{4} \\times \\frac{1}{2} \\times \\frac{3}{4} = \\frac{3}{32}$. Only <i>ww</i>: $\\frac{3}{4} \\times \\frac{1}{2} \\times \\frac{3}{4} = \\frac{9}{32}$. Only <i>ll</i>: $\\frac{3}{4} \\times \\frac{1}{2} \\times \\frac{1}{4} = \\frac{3}{32}$. No offspring can be in two of these groups, so add: $\\frac{3}{32} + \\frac{9}{32} + \\frac{3}{32} = \\frac{15}{32}$, about 0.47.",
    "check": {
     "type": "numeric",
     "numeric": {
@@ -203,25 +203,25 @@
        {
         "fn": "crossProb",
         "args": [
-         "Aa Ss Ww",
-         "Aa ss Ww",
-         "aa S_ W_"
+         "Tt Ww Ll",
+         "Tt ww Ll",
+         "tt W_ L_"
         ]
        },
        {
         "fn": "crossProb",
         "args": [
-         "Aa Ss Ww",
-         "Aa ss Ww",
-         "A_ ss W_"
+         "Tt Ww Ll",
+         "Tt ww Ll",
+         "T_ ww L_"
         ]
        },
        {
         "fn": "crossProb",
         "args": [
-         "Aa Ss Ww",
-         "Aa ss Ww",
-         "A_ S_ ww"
+         "Tt Ww Ll",
+         "Tt ww Ll",
+         "T_ W_ ll"
         ]
        }
       ]
@@ -254,7 +254,7 @@
   {
    "label": "e",
    "points": 2,
-   "prompt": "The pair has 20 offspring over several litters. What is the chance that at least one of them shows all three recessive forms?",
+   "prompt": "The cross gives 20 offspring. What is the chance that at least one of them shows all three recessive forms?",
    "rubric": [
     {
      "point": "Finds the chance that none does: (31/32) multiplied by itself 20 times, about 0.53.",

@@ -2,7 +2,7 @@
  "id": "frq-chi-square-crosses-kernels",
  "type": "problem",
  "points": 10,
- "title": "Testing 9:3:3:1 on an ear of corn",
+ "title": "Testing 9:3:3:1 in barley",
  "units": [
   "mendel-probability"
  ],
@@ -16,34 +16,34 @@
  ],
  "stimulus": {
   "kind": "quantitative",
-  "title": "Kernels on ears of corn",
+  "title": "Grain in barley",
   "invented": true,
   "table": {
-   "caption": "Phenotypes of 320 F<sub>2</sub> kernels (invented data for practice)",
+   "caption": "Phenotypes of 320 F<sub>2</sub> plants (invented data for practice)",
    "cols": [
-    "Kernel",
+    "Grain",
     "Observed number"
    ],
    "rows": [
     [
-     "Purple, smooth",
+     "Black, covered",
      "192"
     ],
     [
-     "Purple, shrunken",
+     "Black, naked",
      "48"
     ],
     [
-     "Yellow, smooth",
+     "Yellow, covered",
      "62"
     ],
     [
-     "Yellow, shrunken",
+     "Yellow, naked",
      "18"
     ]
    ]
   },
-  "text": "Purple kernels are dominant to yellow, and smooth kernels are dominant to shrunken. Corn plants heterozygous for both genes were crossed with each other. Critical values at the 0.05 level: 3.841 for 1 degree of freedom, 5.991 for 2, 7.815 for 3 and 9.488 for 4."
+  "text": "In barley, black grain is dominant to yellow, and covered grain (the hull sticks to it) is dominant to naked grain (the hull falls off). Plants heterozygous for both genes self-fertilized, and the F<sub>2</sub> plants were scored. Critical values at the 0.05 level: 3.841 for 1 degree of freedom, 5.991 for 2, 7.815 for 3 and 9.488 for 4."
  },
  "parts": [
   {
@@ -54,11 +54,11 @@
     {
      "point": "The two genes assort independently (with complete dominance), so the F<sub>2</sub> ratio is 9:3:3:1 and any difference from it is due to chance.",
      "accept": [
-      "\"the true ratio is 9 purple smooth : 3 purple shrunken : 3 yellow smooth : 1 yellow shrunken\""
+      "\"the true ratio is 9 black covered : 3 black naked : 3 yellow covered : 1 yellow naked\""
      ]
     }
    ],
-   "sample": "Hypothesis: the two genes assort independently and dominance is complete, so the kernels follow 9 purple smooth : 3 purple shrunken : 3 yellow smooth : 1 yellow shrunken. Any difference from this ratio is due to chance."
+   "sample": "Hypothesis: the two genes assort independently and dominance is complete, so the plants follow 9 black covered : 3 black naked : 3 yellow covered : 1 yellow naked. Any difference from this ratio is due to chance."
   },
   {
    "label": "b",
@@ -78,7 +78,7 @@
      ]
     }
    ],
-   "sample": "One part of the ratio is 320 / 16 = 20 kernels. Expected: purple smooth 9 × 20 = 180, purple shrunken 3 × 20 = 60, yellow smooth 60 and yellow shrunken 20. They add to 320."
+   "sample": "One part of the ratio is 320 / 16 = 20 plants. Expected: black covered 9 × 20 = 180, black naked 3 × 20 = 60, yellow covered 60 and yellow naked 20. They add to 320."
   },
   {
    "label": "c",
@@ -105,7 +105,7 @@
      ]
     }
    ],
-   "sample": "Purple smooth: $\\frac{(192 - 180)^2}{180} = 0.80$. Purple shrunken: $\\frac{(48 - 60)^2}{60} = 2.40$. Yellow smooth: $\\frac{(62 - 60)^2}{60} = 0.07$. Yellow shrunken: $\\frac{(18 - 20)^2}{20} = 0.20$. Sum: $\\chi^2 = 3.47$.",
+   "sample": "Black covered: $\\frac{(192 - 180)^2}{180} = 0.80$. Black naked: $\\frac{(48 - 60)^2}{60} = 2.40$. Yellow covered: $\\frac{(62 - 60)^2}{60} = 0.07$. Yellow naked: $\\frac{(18 - 20)^2}{20} = 0.20$. Sum: $\\chi^2 = 3.47$.",
    "check": {
     "type": "numeric",
     "numeric": {
@@ -236,7 +236,7 @@
      ]
     }
    ],
-   "sample": "The p value starts from the hypothesis. If the genes do assort independently, about 33% of samples of 320 kernels would be at least this far from 9:3:3:1 by chance. It does not say how likely the hypothesis is."
+   "sample": "The p value starts from the hypothesis. If the genes do assort independently, about 33% of samples of 320 plants would be at least this far from 9:3:3:1 by chance. It does not say how likely the hypothesis is."
   }
  ]
 }

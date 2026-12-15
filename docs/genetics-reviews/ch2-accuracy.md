@@ -53,7 +53,45 @@ true, and `one-gene-crosses-18` had a second defensible answer.
 ## Not confirmed, or left
 
 - Chromosomes of the tomato genes (claim removed; see `genetics-needs-author.md`).
-- Originality: only the tomato problem was searched for. Other items use stock genetics settings (guinea pigs, corn
-  kernels, peppers) and no match was noticed, but nobody has compared them with textbooks or the Genetics Concept Assessment.
-- Near repeats among items are listed in `genetics-needs-author.md`.
+- Originality: see the sweep below for what a web search cannot rule out.
 - Tools, grading code and page behavior were outside this review.
+
+## Originality sweep (2026-12-15, second pass)
+
+**Searched.** The 10 data sets, every worked problem with a concrete scenario, the 3 written problems and the single
+questions that name an organism or a distinctive task: about 35 web searches by organism, traits, task and, where
+useful, the counts. Problem lists opened and compared: Sanders, *Genetic Analysis* 3e, Chapter 2 (all four pages);
+Klug, *Concepts of Genetics* 12e, Chapter 3 (first 20 problems); Pierce, *Genetics Essentials* 3e, Chapter 3;
+Griffiths 11e, solved problems of Chapter 2; and public problem sets (UAB, Central Arkansas, Science Olympiad,
+Cortland, an Oregon State exam and others). Many other hits were judged by title only.
+
+**Genetics Concept Assessment.** All items compared with the questions described in PMC2592048 (Q3, 8, 12, 13, 14, 17 and the
+learning goals) and PMC3338261 (Q1, 3, 4, 10, 11, 12, 15, 20, 21).
+
+| Matched or too close | What we had | Now |
+|---|---|---|
+| Sanders 2.12 (a male mated with two females, one litter 9 to 7, one all dominant, find three genotypes) | testcross notes, worked problem: a male cat and two females, 9 to 7 and 15 to 0 | One cat known from her long-haired mother, her mate judged from 14 short-haired kittens |
+| A published mouse problem (banded or solid hairs, white patches, unlinked genes, multiply) | written problem, three genes in mice | Soybeans: hair, flower and pod color. Same numbers and answers |
+| Standard corn-ear chi-square exercise (purple or yellow, smooth or shrunken or wrinkled, 9:3:3:1) | written problem on corn kernels | Barley: black or yellow, covered or naked grain. Same counts and answers; the file id still says `kernels` |
+| GCA Q17 (gametes of a cell heterozygous on two chromosome pairs) | two-gene-crosses-2 asked for the same list | Correct a student's wrong answer about gametes |
+| GCA Q10 setting (cystic fibrosis, unaffected couple, affected child; a different question) | one-gene-crosses-17 | Same step, PKU instead |
+| Textbook tomato matings | changed in the first pass | no match found for the new trait pair as a table of crosses |
+
+No match was found for the guinea pig tables, the cat table, the peppers, the five-gene cross, the 64 litters, the PKU table,
+the two chi-square data sets or the pea written problem. Those pea traits (color and height) are Mendel's and common; the
+counts and the questions are ours.
+
+**Near repeats rewritten.** testcrosses-8 (pick a purple plant, then testcross it: 2/3 × 1/2 = 1/3, was 1/8);
+probability-multi-gene-3 (*Aa Bb* × *Aa bb*, 5/8; the old one was the notes example, 7/16); probability-multi-gene-10 (two
+seeds of the same shape: multiply, then add, 5/8, was 175/256); probability-multi-gene-14 (independence: a short yellow
+plant still has hanging fruit with chance 3/4, was 37/64); binomial-probability-16 (is an exact 6 to 2 as likely as an exact
+3 to 1?). These keys changed because the questions changed; none had been wrong. All 56 calculated keys, 55 choice keys
+and 6 written-problem checks were solved or recomputed again after the edits.
+
+**Biology of the new settings.** Barley black grain dominant (*Blp1*, PMC5557779), covered grain dominant to naked (PMC8066651).
+Soybean purple over white flowers and brown over tan pods ("Inheritance and Linkage Studies in Soybean", *Indian J.
+Genet.*), tawny (brown) over gray hairs (Frontiers in Plant Science 2019, 01809).
+
+**What search cannot rule out.** Problems behind paywalls, in print only, in course exams that are not online, or shown as
+images; the rest of the Griffiths, Klug and Pierce end-of-chapter sets; and the GCA questions not described in the two
+papers (its full text goes only to instructors).
