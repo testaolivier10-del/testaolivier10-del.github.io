@@ -92,7 +92,7 @@ Free: `cross-builder`, `chi-square-lab`.
 | Phase | What | Status |
 |---|---|---|
 | 0 | Spec, map, writing rules; engine fork, registered `hidden`; checks and tests | **Done 2026-12-15** on `claude/genetics`, not merged: every page type, the three tests with save and resume, GenCalc, typed probabilities and setups, pedigree sets, written problems, the path, hidden registration everywhere `check-courses.mjs` asks, migration written and NOT applied. Open: no tool pages until their builders add them; a pedigree-heavy chapter has only been seen with the test fixture. Launch list: `docs/genetics-architecture.md`, "At launch" |
-| P | Pilot: Chapter 2 complete (lessons, notes, figures, about 120 questions, written problems, `cross-builder`), independent accuracy check, **STOP: Olivier looks** | |
+| P | Pilot: Chapter 2 complete (lessons, notes, figures, about 120 questions, written problems, `cross-builder`), independent accuracy check, **STOP: Olivier looks** | **built 2026-12-15, waiting for Olivier**: 6 topics, 117 questions, 3 written problems, 11 figures, `cross-builder`. Accuracy review and originality sweep done (`docs/genetics-reviews/ch2-accuracy.md`). Clickable private preview: https://claude.ai/artifact/HkPYPvAqfyKjXS5Ldi1xet (remade with `scripts/preview-genetics.sh`, then `scripts/genetics-preview/need.py` and `pack.py`). Do not start Phase 1 before his OK |
 | 1 | Chapters 1 and 3 to 12, one author a chapter group | |
 | 2 | The other tools | |
 | 3 | Independent accuracy check per chapter group | |

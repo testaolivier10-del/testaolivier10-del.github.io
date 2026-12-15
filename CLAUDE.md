@@ -134,6 +134,15 @@ points: `docs/aphug-needs-author.md`; briefs (authors A-G, builders T1-T4): `doc
 `hug-2027` in the Worker, migration `2026-11j-aphug.sql` and the owner grant done: spec section 9); merges right after
 AP® Microeconomics, which this branch already contains (fifteen courses, twelve AP® Exams).
 
+## Genetics course (college, hidden)
+
+`docs/genetics-spec.md` is the source of truth (owner brief, scope, build plan, status, decisions); read it before
+Genetics work and update it in the same commit. Forked from AP® Environmental Science (`genetics/`, `gen-*`, `Gen*`,
+storage `genetics_`), with Organic Chemistry's three tests instead of AP® exams. Formats and launch list:
+`docs/genetics-architecture.md`; writing rules (originality check included): `docs/genetics-authoring-guide.md`; map:
+`docs/genetics-dependency-map.json`; open points: `docs/genetics-needs-author.md`; reviews: `docs/genetics-reviews/`.
+Not live: branch `claude/genetics`, registered `hidden`, migration not applied.
+
 ## AI FRQ grader (AP® courses)
 
 `docs/frq-grader.md` is the status file (owner decisions, design, setup, eval and launch rule). Worker:
