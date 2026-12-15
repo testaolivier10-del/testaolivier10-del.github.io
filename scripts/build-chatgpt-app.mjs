@@ -11,7 +11,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COURSES } from './lib/courses.mjs';
+// Only courses students can open: a hidden or unpublished one (Genetics before its launch) has no app data.
+import { OPEN as COURSES } from './lib/courses.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outArg = process.argv.find((a) => a.startsWith('--out='));

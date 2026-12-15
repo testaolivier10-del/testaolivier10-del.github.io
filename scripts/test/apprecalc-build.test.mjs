@@ -80,7 +80,7 @@ test('a published unit builds every page kind, math rendered and graphs plotted,
 test('the free tier is Unit 1 and the algebra chapter, the same in the build and in premium.js', () => {
   assert.deepEqual(FREE_UNITS, ['unit-1']);
   const prem = readFileSync('assets/premium.js', 'utf8');
-  const block = prem.slice(prem.indexOf('    apprecalc: {'), prem.indexOf('  };', prem.indexOf('    apprecalc: {')));
+  const block = prem.slice(prem.indexOf('    apprecalc: {'), prem.indexOf('\n    },', prem.indexOf('    apprecalc: {')));
   assert.match(block, /freeChapters: \['unit-1'\]/);
   assert.doesNotMatch(block, /onSale: false/); // on sale since the owner checklist (spec section 9)
   assert.match(block, /\{ id: 'pcalc-2027', label: 'Through June 30, 2027', price: 25, until: '2027-06-30' \}/);
