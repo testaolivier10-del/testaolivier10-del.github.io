@@ -111,7 +111,7 @@
       };
       book.innerHTML =
         '<header class="tb-chapter-head bk-chap-head"><div>' +
-          '<p class="tb-chapter-eyebrow">' + label(ch) + ' &middot; ' + esc(partTitle[ch.part] || '') + '</p>' +
+          '<p class="tb-chapter-eyebrow">' + label(ch) + '</p>' +
           '<h1 class="tb-chapter-title" tabindex="-1">' + esc(ch.title) + '</h1>' +
         '</div></header>' +
         ts.map(function(t){
