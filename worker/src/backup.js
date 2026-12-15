@@ -4,8 +4,8 @@
    namespace levlprep-backups, one key per page of 1,000 rows, kept 35 days.
 
    The free Workers plan allows 50 outbound requests per run, so the copy runs in steps on the
-   backup cron (every 20 minutes from 10:00 to 12:40 UTC) and picks up where the last step
-   stopped, from db/<day>/state. Each page is checked against PostgREST's own row count
+   backup cron (every 20 minutes from 10:00 to 12:40 UTC, and again from 22:00 to 23:40 UTC in case
+   the morning did not finish) and picks up where the last step stopped, from db/<day>/state. Each page is checked against PostgREST's own row count
    (Content-Range), so a copy that came back short is caught, not stored as complete. If the day's
    copy is still not complete on the last step, one email goes to the owner.
 
@@ -17,7 +17,7 @@
    proves every page parses and every count matches. */
 import { timedFetch } from './store.js';
 
-export const BACKUP_CRON = '*/20 10-12 * * *';
+export const BACKUP_CRON = '*/20 10-12,22-23 * * *';
 const PAGE = 1000;
 const TTL = 35 * 24 * 3600;
 const BUDGET = 40;                       // outbound requests per run, under the free plan's 50
@@ -45,8 +45,8 @@ async function listTables(env) {
 }
 
 async function sendAlert(env, day, why) {
-  if (!env.RESEND_API_KEY) return;
-  await timedFetch('https://api.resend.com/emails', {
+  if (!env.RESEND_API_KEY) { console.log('backup alert not sent: RESEND_API_KEY is not set'); return; }
+  const r = await timedFetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -56,7 +56,8 @@ async function sendAlert(env, day, why) {
       text: `The nightly database backup for ${day} did not complete: ${why}\n\n` +
         'The previous days are still stored. Ask Claude to look at docs/backups.md and the Worker logs.',
     }),
-  }).catch(() => {});
+  }).catch(() => null);
+  if (!r || !r.ok) console.log('backup alert not sent: ' + (r ? r.status : 'no answer'));
 }
 
 /* One step of the day's backup. now: ms. Returns a small summary for the log. */
@@ -113,8 +114,8 @@ export async function runBackup(env, now = Date.now()) {
     state.lastError = String(err && err.message || err);
   }
   await put(stateKey, JSON.stringify(state));
-  // The last step of the window (12:40 UTC) and still not complete: tell the owner once.
+  // The last step of the day (23:40 UTC) and still not complete: tell the owner once.
   const d = new Date(now);
-  if (!state.done && d.getUTCHours() === 12 && d.getUTCMinutes() >= 40) await sendAlert(env, day, state.lastError || 'ran out of steps');
+  if (!state.done && d.getUTCHours() === 23 && d.getUTCMinutes() >= 40) await sendAlert(env, day, state.lastError || 'ran out of steps');
   return { day, done: !!state.done, table: state.i, of: (state.tables || []).length, used, error: state.lastError || null };
 }

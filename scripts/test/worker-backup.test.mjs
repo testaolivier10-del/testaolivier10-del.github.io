@@ -80,6 +80,21 @@ test('a short page is an error, not a finished table', async () => {
   assert.match(r.error, /came back short/);
 });
 
+test('one alert, only on the last step of the day, and a later window can still finish the day', async () => {
+  const B = kv(); const mails = [];
+  const down = () => { fake({ failOn: 'small' }); const f = globalThis.fetch;
+    globalThis.fetch = async (u, i) => (String(u).includes('api.resend.com') ? (mails.push(i), new Response('{}')) : f(u, i)); };
+  const e = { ...env(B), RESEND_API_KEY: 'k' };
+  const at = (h, m) => Date.parse(`2026-11-09T${h}:${m}:00Z`);
+  down();
+  await runBackup(e, at('10', '00')); await runBackup(e, at('12', '40')); await runBackup(e, at('22', '00'));
+  assert.equal(mails.length, 0);
+  await runBackup(e, at('23', '40'));
+  assert.equal(mails.length, 1);
+  const B2 = kv(); fake({ failOn: 'small' }); await runBackup(env(B2), at('12', '40'));
+  fake(); assert.equal((await runBackup(env(B2), at('22', '00'))).done, true);
+});
+
 test('contentRange reads PostgREST counts', () => {
   assert.deepEqual(contentRange('0-999/12691'), { from: 0, to: 999, total: 12691 });
   assert.deepEqual(contentRange('*/0'), { from: null, to: null, total: 0 });
