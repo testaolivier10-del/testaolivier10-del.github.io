@@ -98,7 +98,7 @@
         /* The first draw: every matching question, in the course's order, then a seeded shuffle of whole
            stimulus sets so a set's questions stay together, and the first n questions. */
         var cand = [];
-        H.run({ pick: function(x){ if(x && x.id && (!topics.length || topics.indexOf(x.topic) > -1) && cand.indexOf(x) < 0) cand.push(x); return false; }, count: 0 });
+        H.run({ pick: function(x){ if(x && x.id && (!topics.length || topics.indexOf(x.topic) > -1 || topics.indexOf(x.also) > -1) && cand.indexOf(x) < 0) cand.push(x); return false; }, count: 0 });
         var groups = [], by = {};
         cand.forEach(function(x){ var g = x.stimulus ? 's:' + x.stimulus : 'q:' + x.id; if(!by[g]){ by[g] = []; groups.push(g); } by[g].push(x.id); });
         groups.sort(function(a, b){ return hash(stop + a) - hash(stop + b); });

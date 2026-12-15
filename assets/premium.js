@@ -910,7 +910,7 @@
       if (kind !== 'q' || typeof used !== 'number') return;
       var s = readJson(QUOTA_KEY);
       var mine = s[course] && s[course].day === today() ? s[course].used : 0;
-      if (used > mine) { s[course] = { day: today(), used: used }; writeJson(QUOTA_KEY, s); notify(); }
+      if (used > mine) { s[course] = { day: today(), used: used, ids: countedIds(s, course) }; writeJson(QUOTA_KEY, s); notify(); }
     }, function () {});
   }
   function nremtFlag(kind) {
@@ -929,7 +929,7 @@
         var r = m[c] || {};
         var mine = q[c] && q[c].day === today() ? q[c].used : 0;
         var theirs = typeof r.q === 'number' ? r.q : 0;
-        if (theirs > mine) { q[c] = { day: today(), used: theirs }; changed = true; }
+        if (theirs > mine) { q[c] = { day: today(), used: theirs, ids: countedIds(q, c) }; changed = true; }
         else if (mine > theirs) usageAdd(c, 'q', Math.min(30, mine - theirs));
         if (r.exam && e[c] !== true) { e[c] = true; changed = true; }
         else if (!r.exam && e[c] === true) usageAdd(c, 'exam', 1);
@@ -947,6 +947,16 @@
   // NREMT's free exams (premium-gates.js examStarted).
   function noteFreeExam(course, kind) { usageAdd(course, kind === 'cat' ? 'cat' : 'exam', 1); }
 
+  /* Which questions today's allowance has been spent on (owner 2026-12-15): a question counts once, when it is
+     checked, so opening or skipping one is free and reloading or coming back never charges twice. */
+  function countedIds(store, course) {
+    var r = store[course];
+    return r && r.day === today() && Array.isArray(r.ids) ? r.ids : [];
+  }
+  // Opened on this page and not checked yet: "<course>|<question id>". noteAnswer spends only these, so exam and
+  // free unit answers never touch the allowance.
+  var opened = {};
+
   function quota(course) {
     var c = COURSES[course];
     var unlimited = !c || !c.dailyFree || has(course);
@@ -957,13 +967,26 @@
       limit: limit,
       used: mine,
       left: Math.max(0, limit - mine),
-      take: function (n) {
+      /* May this question be shown? Spends nothing: noteAnswer counts it when it is checked. */
+      open: function (id) {
+        if (unlimited) return true;
+        var s = readJson(QUOTA_KEY);
+        if (id != null && countedIds(s, course).indexOf(String(id)) > -1) return true;
+        var used = s[course] && s[course].day === today() ? s[course].used : 0;
+        if (used >= limit) return false;
+        if (id != null) opened[course + '|' + id] = 1;
+        return true;
+      },
+      /* Spends n now. With a question id, the same question is never counted twice in a day. */
+      take: function (n, id) {
         if (unlimited) return true;
         n = n || 1;
         var s = readJson(QUOTA_KEY);
+        var ids = countedIds(s, course);
+        if (id != null && ids.indexOf(String(id)) > -1) return true;
         var used = s[course] && s[course].day === today() ? s[course].used : 0;
         if (used + n > limit) return false;
-        s[course] = { day: today(), used: used + n };
+        s[course] = { day: today(), used: used + n, ids: id != null ? ids.concat(String(id)) : ids };
         writeJson(QUOTA_KEY, s);
         usageAdd(course, 'q', n);
         return true;
@@ -996,6 +1019,11 @@
     var an = window.LevlAnalytics;
     if (an && an.answer && qid != null) an.answer(course, qid, correct, topic);
     if (!COURSES[course]) return;
+    // A question from the free allowance counts here, when it is checked (quota().open).
+    if (qid != null && opened[course + '|' + qid]) {
+      delete opened[course + '|' + qid];
+      quota(course).take(1, qid);
+    }
     // A friend who joined from an invite: their first 20 answers earn the sharer's reward (assets/invite.js).
     try {
       if (localStorage.getItem('levlprep_invite_counting_v1') && window.LevlLazy) {

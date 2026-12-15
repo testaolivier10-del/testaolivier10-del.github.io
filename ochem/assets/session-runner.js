@@ -756,7 +756,7 @@
     }
 
     /* Without Premium, a question past the free chapters takes one from the
-       daily allowance as it is shown (ochem-premium.js). The engine stops
+       daily allowance when it is checked (LevlPremium.noteAnswer). The engine stops
        offering them once it is spent, so this only says no in a race. */
     function take(q){
       var G = window.OchemPremium;

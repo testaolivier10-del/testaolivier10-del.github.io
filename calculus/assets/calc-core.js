@@ -191,17 +191,13 @@
      and the timed mixed sets (the plan outline stays free; cram.js). */
   var WHOLE = { tools: 1, analytics: 1, cram: 1 };
   function allowed(feature){ return !(WHOLE[feature] && locked()); }
-  var UNLIMITED = { limit: Infinity, used: 0, left: Infinity, take: function(){ return true; } };
+  var UNLIMITED = { limit: Infinity, used: 0, left: Infinity, take: function(){ return true; }, open: function(){ return true; } };
   function quota(){ var P = prem(); return P && P.quota && locked() ? P.quota(COURSE) : UNLIMITED; }
-  /* May this question be shown? A free unit's always; any other takes one
-     from today's allowance the first time it is shown on this page. */
-  var served = {};
+  /* May this question be shown? A free unit's always; any other is open while
+     today's allowance lasts, and counts once, when it is checked (LevlPremium.noteAnswer). */
   function serve(q){
     var u = q && (q.unit || unitOf(q.topic));
-    if(!locked(u) || served[q.id]) return true;
-    if(!quota().take(1)) return false;
-    served[q.id] = 1;
-    return true;
+    return !locked(u) || quota().open(q.id);
   }
   function freeExam(){
     var P = prem();

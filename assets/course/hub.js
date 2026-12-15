@@ -232,11 +232,14 @@
       if(!S) return;
       if(!q){ resultsEl.innerHTML = ''; filtersEl.innerHTML = ''; setStatus(); return; }
       var terms = S.tokenize(q);
-      var hits = S.rank(INDEX, q, { limit: o.limit || 400, maxPerSource: o.maxPerSource || 3 });
+      var hits = S.rank(INDEX, q, { limit: o.limit || 400, maxPerSource: o.maxPerSource || 1 });
       renderFilters(hits);
       var shown = active === 'all' ? hits : hits.filter(function(h){ return h.page === active; });
       if(!shown.length){
-        resultsEl.innerHTML = '<p class="cx-sr-none">No matches for &ldquo;' + esc(q) + '&rdquo;' + (active !== 'all' ? ' in ' + esc(active) : '') + '. Try fewer words, or a related term.</p>';
+        // A misspelled word (owner 2026-12-15): offered once everything has loaded, and only when nothing matched.
+        var near = !hits.length && !pending && S.suggest ? S.suggest(INDEX, q) : '';
+        resultsEl.innerHTML = '<p class="cx-sr-none">No matches for &ldquo;' + esc(q) + '&rdquo;' + (active !== 'all' ? ' in ' + esc(active) : '') + '. ' +
+          (near ? 'Did you mean <button type="button" class="cx-sr-try" data-try="' + esc(near) + '">' + esc(near) + '</button>?' : 'Try fewer words, or a related term.') + '</p>';
         setStatus(0);
         return;
       }
@@ -264,6 +267,8 @@
       var again = filtersEl.querySelector('[data-kind="' + active + '"]'); if(again) again.focus();
     });
     resultsEl.addEventListener('click', function(e){
+      var w = e.target.closest('[data-try]');
+      if(w){ box.value = w.getAttribute('data-try'); active = 'all'; expanded = {}; run(); box.focus(); return; }
       var b = e.target.closest('[data-more]'); if(!b) return;
       var k = b.getAttribute('data-more'); expanded[k] = 1; run();
       var links = resultsEl.querySelectorAll('.cx-sr-group[aria-label="' + k + '"] .cx-sr-hit');

@@ -81,9 +81,10 @@
     var t = BY[id]; return !!(t && (t.lessons || []).some(function(l){ return PROG.nl[l]; }));
   }
   function lessonDone(t){ return courseDone(t.id); }
+  /* Percent right by each question's latest answer. (r.seen is when it was answered, not a count.) */
   var ACC = null;
   function acc(id){
-    if(!ACC){ ACC = {}; var q = PROG.q; for(var k in q){ var r = q[k]; if(!r || !r.t) continue; var a = ACC[r.t] || (ACC[r.t] = [0, 0]); a[0] += +r.right || 0; a[1] += +r.seen || 0; } }
+    if(!ACC){ ACC = {}; var q = PROG.q; for(var k in q){ var r = q[k]; if(!r || !r.t || !(r.n > 0 || r.seen)) continue; [r.t].concat(r.ch || []).forEach(function(key){ var a = ACC[key] || (ACC[key] = [0, 0]); a[0] += r.right ? 1 : 0; a[1]++; }); } }
     var x = merged(ACC, id, function(a, b){ return [a[0] + b[0], a[1] + b[1]]; }); return x && x[1] >= 3 ? Math.round(100 * x[0] / x[1]) : null;
   }
   /* Mastery (owner 2026-12-08, docs/guided-path.md): every question answered on a topic anywhere, by its latest
@@ -91,13 +92,13 @@
      them later and it drops. Full credit needs 6 or more questions, and 100% needs right answers on 2 separate days. */
   var MAS = null;
   function mastery(id){
-    if(!MAS){ MAS = {}; var q = PROG.q; for(var k in q){ var r = q[k]; if(!r || !r.t || !(r.n > 0 || r.seen)) continue; var a = MAS[r.t] || (MAS[r.t] = { w: 0, s: 0, n: 0, lo: Infinity, hi: 0 }), w = r.d >= 3 ? 1.2 : r.d <= 1 ? 0.8 : 1; a.w += w; a.s += w * (r.right ? 1 : 0); a.n++; if(r.seen){ a.lo = Math.min(a.lo, r.seen); a.hi = Math.max(a.hi, r.seen); } } }
+    if(!MAS){ MAS = {}; var q = PROG.q; for(var k in q){ var r = q[k]; if(!r || !r.t || !(r.n > 0 || r.seen)) continue; [r.t].concat(r.ch || []).forEach(function(key){ var a = MAS[key] || (MAS[key] = { w: 0, s: 0, n: 0, lo: Infinity, hi: 0 }), w = r.d >= 3 ? 1.2 : r.d <= 1 ? 0.8 : 1; a.w += w; a.s += w * (r.right ? 1 : 0); a.n++; if(r.seen){ a.lo = Math.min(a.lo, r.seen); a.hi = Math.max(a.hi, r.seen); } }); } }
     var x = merged(MAS, id, function(a, b){ return { w: a.w + b.w, s: a.s + b.s, n: a.n + b.n, lo: Math.min(a.lo, b.lo), hi: Math.max(a.hi, b.hi) }; }); if(!x || x.n < 3) return null;
     var m = (x.s / x.w) * (0.6 + 0.4 * Math.min(1, x.n / 6));
     if(x.hi - x.lo < 20 * 36e5) m = Math.min(m, 0.9);
     return Math.round(100 * m);
   }
-  function asked(id){ var n = 0, q = PROG.q || {}, ks = keysOf(id); for(var k in q) if(q[k] && ks.indexOf(q[k].t) > -1) n++; return n; }
+  function asked(id){ var n = 0, q = PROG.q || {}, ks = keysOf(id); for(var k in q) if(q[k] && (ks.indexOf(q[k].t) > -1 || ks.indexOf(q[k].ch) > -1)) n++; return n; }
   /* Every course keeps a score per path topic (owner 2026-12-13): AP® and A&P in their progress, NREMT and Org Chem
      in <course>_pq_v1 { qid: { t, right, seen, d, n } }, written as each question is answered. NREMT questions carry a
      question topic, not a chapter, so a chapter's score is its question topics' (NR_TOPIC). */
@@ -212,9 +213,9 @@
      assets/path-run.js it is extra practice, not a stop to tick off. NREMT and Org Chem open their own Practice. */
   function improveUrl(t){ return D.practice ? runUrl({ id: 'imp:' + t.id, title: 'Improve: ' + tName(t) }, [t.id], 8, 'practice') : ''; }
   /* NREMT path chapters to the question topics their practice draws from (owner 2026-12-13). Chapters 1 and 5 to 7
-     have none of their own and take the exam mix. */
+     have none of their own: their questions are picked by hand (CHAPTER_PICKS in nremt/practice-engine.js). */
   var NR_TOPIC = (function(){
-    var T2 = { 2: 'scene-safety-operations', 3: 'scene-safety-operations', 4: 'legal-ethical-issues', 8: 'geriatrics-special-populations pediatrics', 9: 'airway-management', 10: 'oxygenation-ventilation', 11: 'scene-size-up-safety', 12: 'primary-assessment', 13: 'secondary-assessment-history', 14: 'secondary-assessment-history', 15: 'secondary-assessment-history', 16: 'secondary-assessment-history', 17: 'documentation-handoff incident-management-communication', 18: 'pharmacology', 19: 'respiratory-emergencies', 20: 'cardiac', 21: 'cardiac', 22: 'medical', 23: 'medical', 24: 'medical', 25: 'toxicology', 26: 'medical', 27: 'medical', 28: 'medical', 29: 'bleeding-shock', 30: 'musculoskeletal-burns', 31: 'head-chest-abdominal-trauma', 32: 'musculoskeletal-burns', 33: 'head-chest-abdominal-trauma', 34: 'trauma-systems-special-situations', 35: 'medical', 36: 'obstetrics', 37: 'geriatrics-special-populations', 38: 'scene-safety-operations', 39: 'incident-management-communication', 40: 'scene-safety-operations' }, o = {};
+    var T2 = { 1: 'ems-systems', 5: 'medical-terminology', 6: 'anatomy-physiology', 7: 'pathophysiology', 2: 'scene-safety-operations', 3: 'scene-safety-operations', 4: 'legal-ethical-issues', 8: 'geriatrics-special-populations pediatrics', 9: 'airway-management', 10: 'oxygenation-ventilation', 11: 'scene-size-up-safety', 12: 'primary-assessment', 13: 'secondary-assessment-history', 14: 'secondary-assessment-history', 15: 'secondary-assessment-history', 16: 'secondary-assessment-history', 17: 'documentation-handoff incident-management-communication', 18: 'pharmacology', 19: 'respiratory-emergencies', 20: 'cardiac', 21: 'cardiac', 22: 'medical', 23: 'medical', 24: 'medical', 25: 'toxicology', 26: 'medical', 27: 'medical', 28: 'medical', 29: 'bleeding-shock', 30: 'musculoskeletal-burns', 31: 'head-chest-abdominal-trauma', 32: 'musculoskeletal-burns', 33: 'head-chest-abdominal-trauma', 34: 'trauma-systems-special-situations', 35: 'medical', 36: 'obstetrics', 37: 'geriatrics-special-populations', 38: 'scene-safety-operations', 39: 'incident-management-communication', 40: 'scene-safety-operations' }, o = {};
     for(var k in T2) o[k] = T2[k].split(' ');
     return o;
   })();

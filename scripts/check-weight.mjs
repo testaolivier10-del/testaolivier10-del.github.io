@@ -254,7 +254,9 @@ const SHELL_BUDGETS = [
   /* 358 -> 361.5 (owner 2026-12-13, "go ahead with setting everything up"): the PostHog loader, ph() and the URL cleaning in
      assets/analytics.js (docs/tracking-plan.md). PostHog's own script loads after idle from /ingest and is not in the shell. */
   /* 361.5 -> 362.3 (owner 2026-12-14, docs/settings.md): the Settings page script (settings-page.js) and its menu row. */
-  ['site', 362.3],
+  /* 362.3 -> 362.8 (2026-12-15, docs/path-run.md): the free allowance counts a question once, when it is checked
+     (premium.js quota().open and the day's counted ids); measured 362.6. */
+  ['site', 362.8],
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on
@@ -721,7 +723,9 @@ const BUDGETS = [
   /* 61.1 -> 62.8 (per-option lines 2026-11-10): the engine loads option-whys.json, maps each line through the
      deal and shows it under its option in practice, the answer list and the score card, plus the list's CSS;
      measured 62.7. */
-  ['nremt/practice.html', 62.5], // 62.3 -> 62.5 (2026-12-14): the first-paint script reads text size and motion too (docs/settings.md). // 61.5 -> 62.3 (2026-12-12): Review moved here from review.html (levels chart, tool misses, flat session bar; docs/set-step.md). Measured 62.0 KB.
+  /* 62.5 -> 63.6 (2026-12-15, docs/path-run.md): hand-picked questions for chapters 1 and 5 to 7, session names and
+     path stops on the resume card, the free allowance counted on Check; measured 63.4. */
+  ['nremt/practice.html', 63.6], // 62.3 -> 62.5 (2026-12-14): the first-paint script reads text size and motion too (docs/settings.md). // 61.5 -> 62.3 (2026-12-12): Review moved here from review.html (levels chart, tool misses, flat session bar; docs/set-step.md). Measured 62.0 KB.
   // was: // 62.8 -> 61.5 (2026-11-13): the readiness card left Practice (docs/progress-profile.md)
 
   // Long reading pages. study-notes.html was forty chapters of prose in one

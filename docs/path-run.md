@@ -51,8 +51,27 @@ path stop is ticked off. NREMT and Org Chem still open their own Practice for th
   `window.OchemPracticeHook` ({ list(): [{ id, topic }], run(ids, label) }); the engines skip their own go=1 start
   when `ps=` is present. (The lite branch in path-run is no longer used.)
 - NREMT questions carry a question topic, not a chapter: `NR_TOPIC` in path.js maps each chapter to its question
-  topic slugs (chapters 1 and 5 to 7 have none and draw from every question); stop URLs pass those slugs as topics=.
+  topic slugs (chapters 1 and 5 to 7 use hand-picked questions, below); stop URLs pass those slugs as topics=.
 - Every course keeps a score per path topic. NREMT (`notePathScore` in practice-engine.js) and Org Chem
   (session-runner.js) write `<course>_pq_v1` { qid: { t, right, seen, d, n } }, the AP® progress shape, and path.js
   reads it for mastery, the colours, the legend and practice-stop progress. An NREMT chapter's score is its question
   topics' score, so chapters that share a topic share a score.
+
+## Chapters 1 and 5 to 7, resume names and the free counter (2026-12-15)
+
+From a visitor's emailed feedback; the owner said to fix all of it.
+
+- NREMT chapters 1, 5, 6 and 7 had no question topic, so their practice drew from the whole bank. Each now has 10 to
+  14 bank questions picked by hand: `CHAPTER_PICKS` in `nremt/practice-engine.js`, the same keys in `NR_TOPIC`
+  (`assets/course/path.js`). A picked question keeps its own topic and also carries `ch` in `nremt_pq_v1`, so it
+  counts for both chapters. Add new questions for these chapters to the list.
+- An unfinished NREMT session is saved with its name (`label`) and, for a path stop, its address (`path`). The card on
+  Practice says that name with "Resume practice", and a path stop resumes as the path stop. "Resume exam" is only for exams.
+- Free allowance, every course: a question counts once, when it is checked, not when it opens. `LevlPremium.quota(c)`
+  has `open(id)` (may it be shown; spends nothing) and `take(n, id)`; `noteAnswer` spends an opened question; the
+  counted ids are kept for the day in `levlprep_quota_v1`, so a reload or a return never charges twice. Flashcards
+  still count when the card opens, because the card shows its answer. NREMT results leave out unanswered questions
+  for free users, since the review shows the answer key.
+- The phone tab bar is hidden while a practice session runs (end of `assets/course/practice-panel.css`).
+- Search: one result per section, and "Did you mean" when nothing matches (`LevlSearch.suggest`), site-wide and in
+  every course's search.
