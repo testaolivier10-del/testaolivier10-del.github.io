@@ -1,0 +1,67 @@
+<p>Phenylketonuria (PKU) is a recessive condition. Two unaffected parents are both heterozygous, so each of their children has a 1/4 chance of having PKU. They have three children. What is the chance that exactly one has PKU? It is not 1/4, and it is not $\frac{1}{4} \times \frac{3}{4} \times \frac{3}{4}$ either. This page shows what is missing and how to handle any question of the form "exactly this many out of that many".</p>
+
+<h2>An order and a total are different things</h2>
+<p>Start with one complete story: the first child has PKU, and the second and third do not. Each birth is independent, so multiply: $\frac{1}{4} \times \frac{3}{4} \times \frac{3}{4} = \frac{9}{64}$.</p>
+<p>That story names which child is affected. The question did not. The affected child could be first, second or third. Those are three different birth orders, and each has the same three factors in a different sequence, so each has chance 9/64. They cannot happen together, so add them: $\frac{9}{64} + \frac{9}{64} + \frac{9}{64} = \frac{27}{64}$, about 42%.</p>
+<figure id="fig-orders" data-fig="binomial-probability-orders"><figcaption>All eight birth orders of three children. Rows with the same number of affected children have the same chance.</figcaption></figure>
+<p>So before you calculate, ask which kind of question it is:</p>
+<table class="compare">
+<thead><tr><th>The question says</th><th>It wants</th><th>You do</th></tr></thead>
+<tbody>
+<tr><th>"The first is affected, the others are not"</th><td>one order</td><td>multiply once</td></tr>
+<tr><th>"Exactly one is affected"</th><td>a total</td><td>multiply once, then multiply by the number of orders</td></tr>
+<tr><th>"At least one is affected"</th><td>several totals</td><td>1 minus the chance of none</td></tr>
+</tbody>
+</table>
+
+<h2>Counting orders without listing them</h2>
+<p>Three children are easy to list. For eight, you need a formula. The number of orders in which <i>k</i> of <i>n</i> children are affected is</p>
+<p>$$\frac{n!}{k!\,(n-k)!}$$</p>
+<p>The exclamation mark is a <b>factorial</b>: multiply the number by every whole number below it, down to 1. So $4! = 4 \times 3 \times 2 \times 1 = 24$. By definition, $0! = 1$.</p>
+<p>Why does it work? There are <i>n</i>! ways to put <i>n</i> different children in a row. But swapping two affected children with each other does not make a new pattern of affected and unaffected. Dividing by <i>k</i>! removes those repeats, and dividing by (<i>n</i> − <i>k</i>)! does the same for the unaffected children.</p>
+<p>To work it out quickly, cancel first. For 2 of 5: $\frac{5!}{2!\,3!} = \frac{5 \times 4}{2 \times 1} = 10$.</p>
+
+<h2>The binomial formula</h2>
+<p>Put the two parts together. If each of <i>n</i> offspring is of the kind you want with chance <i>p</i>, the chance of exactly <i>k</i> of them is</p>
+<p>$$P(k) = \frac{n!}{k!\,(n-k)!}\; p^{k}\,(1-p)^{n-k}$$</p>
+<p>The fraction in front counts the orders. The rest is the chance of one order: <i>p</i> for each of the <i>k</i> offspring you want, and (1 − <i>p</i>) for each of the others. This is the <b>binomial formula</b>. You do not need to think of it as something new. It is the product rule and the sum rule used together.</p>
+<div class="worked">
+<p><b>Worked problem: exactly two of five.</b> The same couple has five children. What is the chance that exactly two have PKU?</p>
+<p><b>1. One child.</b> $p = \frac{1}{4}$ for PKU, and $1 - p = \frac{3}{4}$.</p>
+<p><b>2. One order.</b> Two affected and three unaffected: $\left(\frac{1}{4}\right)^{2} \times \left(\frac{3}{4}\right)^{3} = \frac{27}{1024}$.</p>
+<p><b>3. Number of orders.</b> $\frac{5!}{2!\,3!} = 10$.</p>
+<p><b>4. Multiply.</b> $10 \times \frac{27}{1024} = \frac{270}{1024}$, about 0.26.</p>
+<p><b>Check.</b> The powers add to the number of children: 2 + 3 = 5.</p>
+</div>
+
+<h2>"At least" and "at most"</h2>
+<p>These questions cover several totals. Different totals cannot happen together, so add them, or subtract the ones you do not want from 1. Choose whichever takes fewer terms.</p>
+<div class="worked">
+<p><b>Worked problem: at least two of four.</b> An <i>Rr</i> pea plant self-fertilizes. You open a pod with four seeds. What is the chance that at least two are wrinkled (<i>rr</i>)?</p>
+<p><b>1.</b> "At least two" means 2, 3 or 4. The other totals are 0 and 1, which is fewer terms.</p>
+<p><b>2. None:</b> $\left(\frac{3}{4}\right)^{4} = \frac{81}{256}$.</p>
+<p><b>3. Exactly one:</b> $4 \times \frac{1}{4} \times \left(\frac{3}{4}\right)^{3} = \frac{108}{256}$.</p>
+<p><b>4. Subtract:</b> $1 - \frac{81}{256} - \frac{108}{256} = \frac{67}{256}$, about 0.26.</p>
+</div>
+
+<h2>What small families really look like</h2>
+<figure id="fig-bars" data-fig="binomial-probability-bars"><figcaption>Families of four children, each affected with chance 1/4. The expected 3 : 1 split is the tallest bar, and still the minority.</figcaption></figure>
+<p>Fewer than half of these families have exactly one affected child. Nearly a third have none. A family with two or three affected children can easily come from a 1/4 chance, and a family with none does not show that the parents lack the allele. Ratios such as 3 : 1 show up in large numbers of offspring, not in single families.</p>
+<p>The bars also explain a question that students often get wrong. A couple already has one child with PKU. What is the chance for the next child? Still 1/4. The formula describes families before any child is born. Once a child is here, that part is settled, and the next birth is a fresh draw.</p>
+
+<h2>When the formula fits</h2>
+<p>Check four things before you use it:</p>
+<ol>
+<li>The number of offspring is fixed in advance.</li>
+<li>Each offspring is one of two kinds: affected or not, round or not.</li>
+<li>The chance is the same for every offspring.</li>
+<li>The offspring are independent of each other.</li>
+</ol>
+<p>The "kind you want" may itself take a calculation. If you want exactly one <i>aa bb</i> plant among three offspring of <i>Aa Bb</i> × <i>Aa Bb</i>, first find $p = \frac{1}{4} \times \frac{1}{4} = \frac{1}{16}$, and then use $n = 3$ and $k = 1$.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Leaving out the unaffected children.</b> Every offspring needs a factor. The powers must add to <i>n</i>.</li>
+<li><b>Leaving out the number of orders.</b> If the question gives only a total, the orders belong in the answer.</li>
+<li><b>Putting the orders in when the order is given.</b> "The oldest two" names the children, so there is one order.</li>
+</ul>

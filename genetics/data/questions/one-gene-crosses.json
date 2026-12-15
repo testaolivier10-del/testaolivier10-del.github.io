@@ -1,0 +1,706 @@
+{
+ "stimuli": {
+  "one-gene-crosses-s1": {
+   "kind": "quantitative",
+   "title": "Four of Mendel's F₂ counts",
+   "source": "Mendel 1866, Experiments on Plant Hybrids",
+   "text": "Each row is the F<sub>2</sub> of a cross between two true-breeding pea plants that differed in one trait. The F<sub>1</sub> plants showed only the dominant form and were left to self-fertilize.",
+   "table": {
+    "caption": "F<sub>2</sub> pea counts reported by Mendel in 1866",
+    "cols": [
+     "Trait",
+     "Dominant form",
+     "Recessive form",
+     "Ratio"
+    ],
+    "rows": [
+     [
+      "Seed shape",
+      "5,474 round",
+      "1,850 wrinkled",
+      "2.96 : 1"
+     ],
+     [
+      "Pod color",
+      "428 green",
+      "152 yellow",
+      "2.82 : 1"
+     ],
+     [
+      "Stem length",
+      "787 long",
+      "277 short",
+      "2.84 : 1"
+     ],
+     [
+      "Flower position",
+      "651 along the stem",
+      "207 at the tip",
+      "3.14 : 1"
+     ]
+    ]
+   }
+  },
+  "one-gene-crosses-s2": {
+   "kind": "quantitative",
+   "title": "Breeding records for five guinea pigs",
+   "invented": true,
+   "text": "Black coat (<i>B</i>) is dominant to white (<i>b</i>). Animals V, W and X are black; Y and Z are white.",
+   "table": {
+    "caption": "Pups from five pairs, several litters each (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Parents",
+     "Black pups",
+     "White pups"
+    ],
+    "rows": [
+     [
+      "1",
+      "V (black) × Y (white)",
+      "11",
+      "10"
+     ],
+     [
+      "2",
+      "W (black) × Y (white)",
+      "22",
+      "0"
+     ],
+     [
+      "3",
+      "V (black) × X (black)",
+      "23",
+      "8"
+     ],
+     [
+      "4",
+      "W (black) × X (black)",
+      "29",
+      "0"
+     ],
+     [
+      "5",
+      "Y (white) × Z (white)",
+      "0",
+      "19"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-one-gene-crosses-1",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What fraction of the F<sub>2</sub> plants in the stem length experiment were short?",
+   "stimulus": "one-gene-crosses-s1",
+   "why": {
+    "correct": "Put the short plants over all the plants: $\\frac{277}{1064} = 0.26$, close to 1/4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      277,
+      1064
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        277,
+        787
+       ]
+      },
+      "why": "That divides short plants by long plants. A fraction is out of all the plants: 787 + 277 = 1,064."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-2",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Mendel scored 1,064 F<sub>2</sub> plants for stem length. If the long and short forms follow a 3:1 ratio, how many short plants would you expect?",
+   "stimulus": "one-gene-crosses-s1",
+   "why": {
+    "correct": "A 3:1 ratio has four parts, and short plants are one of them: $\\frac{1}{4} \\times 1{,}064 = 266$. Mendel counted 277."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      1064,
+      [
+       3,
+       1
+      ],
+      1
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1064,
+        3
+       ]
+      },
+      "why": "You divided by 3. A 3:1 ratio has 3 + 1 = 4 parts, so the short plants are 1/4 of the total."
+     },
+     {
+      "from": {
+       "fn": "ratioExpected",
+       "args": [
+        1064,
+        [
+         3,
+         1
+        ],
+        0
+       ]
+      },
+      "why": "That is the expected number of long plants, 3/4 of the total."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-3",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "None of the four ratios is exactly 3:1, and the flower position ratio is above 3. What is the best explanation?",
+   "stimulus": "one-gene-crosses-s1",
+   "options": [
+    "The dominant allele is stronger for flower position than for pod color",
+    "Some heterozygous plants in each experiment showed the recessive form",
+    "The two alleles separate in some F<sub>1</sub> plants but stay together in others",
+    "Each F<sub>2</sub> plant gets its alleles by chance, so counts scatter around 3:1"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The 3:1 ratio is an expectation. Which gametes meet is a matter of chance, so real counts fall a little above or below it.",
+    "options": [
+     "Dominance decides what a heterozygote looks like. It does not change how often each allele is passed on.",
+     "With complete dominance every heterozygote shows the dominant form, as the F<sub>1</sub> plants did.",
+     "The alleles sit on two homologs, which separate in meiosis in every one of these plants. Chance in fertilization is enough to explain the scatter.",
+     "Right: 3/4 and 1/4 are chances for each plant. Real counts land near them, on either side, and closer in larger samples."
+    ]
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-4",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many of the 428 plants with green pods would you expect to be heterozygous? Round to the nearest whole plant.",
+   "stimulus": "one-gene-crosses-s1",
+   "why": {
+    "correct": "The F<sub>2</sub> genotypes are 1 : 2 : 1. Take away the recessive quarter, and the dominant-looking plants are 1 homozygous to 2 heterozygous. So $\\frac{2}{3} \\times 428 = 285$."
+   },
+   "numeric": {
+    "tol": 0.5,
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      428,
+      [
+       1,
+       2
+      ],
+      1
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 214,
+      "why": "Half of ALL the F₂ are heterozygous. You are looking only at the green-pod plants, where the ratio is 1 homozygous to 2 heterozygous."
+     },
+     {
+      "value": 321,
+      "why": "Three quarters is the share of all F₂ plants with green pods. Among the green-pod plants, 2/3 are heterozygous."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-5",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does the law of segregation say?",
+   "options": [
+    "The two alleles of a gene blend in the F<sub>1</sub> and separate again in the F<sub>2</sub>",
+    "The two alleles of a gene separate, so each gamete gets just one",
+    "The dominant allele separates first and goes to more of the gametes",
+    "Dominant and recessive phenotypes separate into different offspring"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A diploid parent has two alleles of each gene, one on each homolog. Meiosis separates the homologs, so a gamete carries one allele or the other.",
+    "options": [
+     "Alleles never blend. In an F<sub>1</sub> heterozygote both are present and unchanged.",
+     "Right: one allele per gene in each gamete, and half the gametes get each allele.",
+     "A heterozygote puts the two alleles into equal numbers of gametes. Dominance has no part in meiosis.",
+     "Segregation is about alleles going into gametes, before any offspring exist."
+    ]
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-6",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pea plant is <i>Rr</i>, and there is no crossing over between this gene and the centromere. Which event puts <i>R</i> and <i>r</i> into different cells?",
+   "options": [
+    "DNA replicates before meiosis begins",
+    "A pollen nucleus fuses with an egg",
+    "Homologous chromosomes separate in anaphase I",
+    "Sister chromatids separate in anaphase II"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The two alleles of a heterozygote sit on two homologs. Homologs go to opposite poles in anaphase I, and that is segregation.",
+    "options": [
+     "Replication copies each allele onto a sister chromatid. It does not separate anything.",
+     "Fertilization brings alleles together. Segregation happened earlier, when the gametes formed.",
+     "Right: <i>R</i> is on one homolog and <i>r</i> is on the other, so they part when the homologs part.",
+     "Without crossing over, sister chromatids carry the same allele. By anaphase II, <i>R</i> and <i>r</i> are already in different cells."
+    ]
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-7",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Purple flowers (<i>P</i>) are dominant to white (<i>p</i>) in peas. A heterozygous purple plant is crossed with a white plant and 60 offspring are grown. How many purple plants do you expect?",
+   "why": {
+    "correct": "The cross is <i>Pp</i> × <i>pp</i>. The <i>Pp</i> parent gives <i>P</i> to half its offspring, and the <i>pp</i> parent gives only <i>p</i>. So $\\frac{1}{2} \\times 60 = 30$ are purple."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      60,
+      [
+       1,
+       1
+      ],
+      0
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 45,
+      "why": "That is 3/4 of 60, the expectation when both parents are heterozygous. Here one parent is pp, so half the offspring get p from both."
+     },
+     {
+      "value": 60,
+      "why": "The heterozygous parent puts p in half of its gametes, so about half the offspring are pp and white."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-8",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does it mean to say that the allele for round seeds is dominant to the allele for wrinkled seeds?",
+   "options": [
+    "A plant with one allele of each kind has round seeds",
+    "Round seeds are more common than wrinkled seeds in nature",
+    "The round allele switches off the wrinkled allele in the cell",
+    "Plants with round seeds survive and reproduce better"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Dominant and recessive compare phenotypes: the dominant one is the one you see in a heterozygote.",
+    "options": [
+     "Right: dominance describes the phenotype of the heterozygote, nothing more.",
+     "How common an allele is has nothing to do with dominance. Many dominant alleles are rare.",
+     "The wrinkled allele is not switched off. One working copy of the gene makes enough enzyme for a round seed.",
+     "Dominance says nothing about survival. A dominant allele can be helpful, harmful or neither."
+    ]
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-9",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In guinea pigs, black coat (<i>B</i>) is dominant to white (<i>b</i>). Two black guinea pigs have a litter of three black pups and one white pup. What are the parents' genotypes?",
+   "options": [
+    "<i>Bb</i> and <i>bb</i>",
+    "<i>Bb</i> and <i>Bb</i>",
+    "<i>BB</i> and <i>Bb</i>",
+    "<i>BB</i> and <i>bb</i>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Start from the recessive offspring. A white pup must be <i>bb</i>, one <i>b</i> from each parent. Black parents that each carry a <i>b</i> are <i>Bb</i>. One white pup is enough to settle it; you do not need a 3:1 count.",
+    "options": [
+     "A <i>bb</i> parent would be white, and both parents are black.",
+     "Right: the white pup is <i>bb</i>, so it got a <i>b</i> from each parent. Both parents are black, so each also has a <i>B</i>.",
+     "A <i>BB</i> parent gives <i>B</i> to every pup, so this pair could not have a white one.",
+     "A <i>bb</i> parent would be white, and both parents are black."
+    ]
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-10",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the cross <i>Rr</i> × <i>Rr</i>, an offspring is heterozygous if the egg is <i>R</i> and the pollen is <i>r</i>, or the other way round. Write the setup for the chance that an offspring is <i>Rr</i>, then give the answer.",
+   "why": {
+    "correct": "Each way has chance $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$, and there are two ways: $\\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}$. These are the two <i>Rr</i> boxes of the Punnett square."
+   },
+   "setup": {
+    "answer": "1/2 * 1/2 + 1/2 * 1/2",
+    "mistakes": [
+     {
+      "expr": "1/2 * 1/2",
+      "why": "That is only one of the two ways: R egg with r pollen. Add the other way, r egg with R pollen."
+     },
+     {
+      "expr": "1/2 + 1/2",
+      "why": "That adds the chance of one gamete to the chance of the other. Each way needs both gametes, so multiply 1/2 by 1/2 first, then add the two ways."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "crossProb",
+      "args": [
+       "Rr",
+       "Rr",
+       "Rr"
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 0.25,
+       "why": "That is one box of the Punnett square. Two boxes are Rr."
+      },
+      {
+       "value": 0.75,
+       "why": "That is the chance of a round seed, which counts RR as well as Rr."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-11",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the genotype of V, and which evidence shows it?",
+   "stimulus": "one-gene-crosses-s2",
+   "options": [
+    "<i>BB</i>, because V is black itself",
+    "<i>bb</i>, because V has ten white pups with Y",
+    "<i>Bb</i>, because V has more black pups than white",
+    "<i>Bb</i>, because V has white pups"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Phenotype gives one allele (<i>B</i>, because V is black). The white pups give the other (<i>b</i>).",
+    "options": [
+     "A black coat fits <i>BB</i> or <i>Bb</i>. The white pups rule out <i>BB</i>.",
+     "A <i>bb</i> animal is white, and V is black.",
+     "A <i>BB</i> animal would have more black pups too. The white pups are the evidence.",
+     "Right: each white pup is <i>bb</i> and got one <i>b</i> from V. V is black, so V also has a <i>B</i>."
+    ]
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-12",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which pair shows that X is heterozygous?",
+   "stimulus": "one-gene-crosses-s2",
+   "options": [
+    "Pair 3, V × X",
+    "Pair 4, W × X",
+    "Pair 1, V × Y",
+    "Pair 2, W × Y"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for a pair that includes X and has recessive offspring. In pair 3, eight pups are <i>bb</i>, and each got one <i>b</i> from X.",
+    "options": [
+     "Right: a white pup needs a <i>b</i> from both parents, so X must have one.",
+     "All these pups are black because W gives each one a <i>B</i>. That hides whatever X gives.",
+     "X is not a parent here, so this pair says nothing about X.",
+     "X is not a parent here. This pair is evidence about W."
+    ]
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-13",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "W is <i>BB</i> and X is <i>Bb</i>. Pick one of the 29 black pups of pair 4. What is the chance that it is heterozygous?",
+   "stimulus": "one-gene-crosses-s2",
+   "why": {
+    "correct": "Every pup gets <i>B</i> from W. From X it gets <i>B</i> or <i>b</i>, each with chance 1/2. So half the black pups are <i>Bb</i>. The 2/3 rule holds only when both parents are heterozygous."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "BB",
+      "Bb",
+      "Bb"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "2/3 is for black pups of two heterozygous parents. Here W is BB, so every pup gets B from W, and X decides the rest."
+     },
+     {
+      "value": 0.25,
+      "why": "Half of X's gametes carry b, and every pup is black, so the chance is 1/2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-14",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two black pups from pair 1 grow up and mate with each other. What do you expect among their offspring?",
+   "stimulus": "one-gene-crosses-s2",
+   "options": [
+    "Black pups, no white",
+    "2 black : 1 white",
+    "3 black : 1 white",
+    "1 black : 1 white"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Y is <i>bb</i>, so each of its pups has a <i>b</i>. A black pup from pair 1 is therefore <i>Bb</i>, and <i>Bb</i> × <i>Bb</i> gives 3 black to 1 white.",
+    "options": [
+     "That would need at least one <i>BB</i> parent. Y is <i>bb</i>, so none of its pups can be <i>BB</i>.",
+     "The 2 and 1 are genotypes among the black pups. Counting phenotypes gives 3 black to 1 white.",
+     "Right: both are <i>Bb</i>, because Y could give them only <i>b</i>, so this is <i>Bb</i> × <i>Bb</i>.",
+     "That needs one <i>Bb</i> and one white parent. Both of these parents are black."
+    ]
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-15",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which crosses are expected to give only offspring with the dominant phenotype? Select all that fit.",
+   "options": [
+    "<i>AA</i> × <i>AA</i>",
+    "<i>AA</i> × <i>Aa</i>",
+    "<i>AA</i> × <i>aa</i>",
+    "<i>Aa</i> × <i>Aa</i>",
+    "<i>Aa</i> × <i>aa</i>",
+    "<i>aa</i> × <i>aa</i>"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "One <i>AA</i> parent is enough. It gives <i>A</i> to every offspring, whatever the other parent is.",
+    "options": [
+     "Fits: every offspring is <i>AA</i>.",
+     "Fits: every offspring gets <i>A</i> from the <i>AA</i> parent.",
+     "Fits: every offspring is <i>Aa</i>, which shows the dominant phenotype.",
+     "Does not fit: 1/4 of the offspring are <i>aa</i>.",
+     "Does not fit: 1/2 of the offspring are <i>aa</i>.",
+     "Does not fit: every offspring is <i>aa</i>."
+    ]
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-16",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow the alleles of an <i>Rr</i> pea plant that fertilizes itself. Put the events in order.",
+   "options": [
+    "DNA replicates, so each homolog becomes two sister chromatids",
+    "The homolog with <i>R</i> pairs with the homolog with <i>r</i>",
+    "The two homologs go to opposite poles",
+    "Sister chromatids separate, giving four haploid products",
+    "A pollen nucleus and an egg fuse into a diploid zygote"
+   ],
+   "why": {
+    "correct": "Replication comes first, then pairing, then the homologs separate (meiosis I, when <i>R</i> and <i>r</i> part), then the sister chromatids (meiosis II). Fertilization brings two alleles together again."
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-17",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cystic fibrosis is a recessive condition of one autosomal gene. Two unaffected parents have a child with cystic fibrosis. What is the chance that their next child has it?",
+   "options": [
+    "Close to 0, since one child already has it",
+    "1/4",
+    "1/3",
+    "1/2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An affected child got the recessive allele from each parent, so both parents are heterozygous. Each child of two heterozygous parents has a 1/4 chance, whatever happened before.",
+    "options": [
+     "Gametes have no memory. Each child is a new draw from the same two parents.",
+     "Right: both parents are heterozygous, and each child has the same 1/4 chance.",
+     "This would be an affected share out of three children. The chance for a new child is out of four equally likely outcomes.",
+     "A chance of 1/2 needs one heterozygous parent and one affected parent."
+    ]
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-18",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You have one pea plant grown from a round seed and no other plants. What is the best way to find out whether it is true-breeding for round seeds?",
+   "options": [
+    "Check that it grew from a smooth, heavy seed",
+    "Count how many seeds it makes in each pod",
+    "Let it self-fertilize and look for wrinkled seeds",
+    "Look at its seeds and see how round they are"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "True-breeding means homozygous, so the test is the offspring. Self-fertilization of <i>Rr</i> gives 3 round to 1 wrinkled, and with a few dozen seeds a wrinkled one is very likely to turn up.",
+    "options": [
+     "The seed was round either way. Its looks cannot separate <i>RR</i> from <i>Rr</i>.",
+     "The number of seeds says nothing about which alleles they carry.",
+     "Right: an <i>Rr</i> plant gives about 1/4 wrinkled seeds, and an <i>RR</i> plant gives none.",
+     "With complete dominance <i>RR</i> and <i>Rr</i> seeds look alike."
+    ]
+   }
+  },
+  {
+   "id": "gen-one-gene-crosses-19",
+   "unit": "mendel-probability",
+   "topic": "one-gene-crosses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An <i>Rr</i> plant self-fertilizes to give the F<sub>2</sub>. Every F<sub>2</sub> plant then self-fertilizes and gives the same number of F<sub>3</sub> seeds. What fraction of the F<sub>3</sub> seeds are <i>Rr</i>?",
+   "why": {
+    "correct": "Only <i>Rr</i> plants can give <i>Rr</i> seeds when they self-fertilize. They are 1/2 of the F<sub>2</sub>, and half of their seeds are <i>Rr</i>: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$. Each generation of self-fertilization halves the heterozygotes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      {
+       "fn": "crossProb",
+       "args": [
+        "Rr",
+        "Rr",
+        "Rr"
+       ]
+      },
+      {
+       "fn": "crossProb",
+       "args": [
+        "Rr",
+        "Rr",
+        "Rr"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the F₂. The homozygous half of the F₂ gives no Rr seeds, so the share halves again."
+     },
+     {
+      "value": 0.125,
+      "why": "You halved once too often. The F₂ is 1/2 Rr, and half of their seeds are Rr: 1/4."
+     }
+    ]
+   }
+  }
+ ]
+}

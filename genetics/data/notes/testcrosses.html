@@ -1,0 +1,65 @@
+<p>You have a pea plant with purple flowers. Purple (<i>P</i>) is dominant to white (<i>p</i>), so the plant could be <i>PP</i> or <i>Pp</i>, and its flowers will never tell you which. Its offspring can. This page shows how to choose the cross that answers the question with the fewest offspring, and how sure you can be of the answer.</p>
+
+<h2>The cross that hides nothing</h2>
+<p>Cross the purple plant with a white one. The white plant is <i>pp</i>, so every gamete it makes carries <i>p</i>. A <i>p</i> allele cannot hide anything. Whatever the purple plant gives is what you see: an offspring that gets <i>P</i> is purple, and an offspring that gets <i>p</i> is white.</p>
+<figure id="fig-outcomes" data-fig="testcrosses-two-outcomes"><figcaption>The same cross has two possible results, depending on the hidden allele of the purple plant.</figcaption></figure>
+<p>A cross with a homozygous recessive partner is called a <b>testcross</b>. There are two possible outcomes:</p>
+<ul>
+<li><b>The plant is <i>PP</i>.</b> All its gametes carry <i>P</i>, so all the offspring are <i>Pp</i> and purple.</li>
+<li><b>The plant is <i>Pp</i>.</b> Half its gametes carry <i>p</i>, so about half the offspring are <i>pp</i> and white.</li>
+</ul>
+<p>Compare a partner that is <i>PP</i>. Every offspring would be purple in both cases, and you would learn nothing. The recessive partner is what makes the cross informative.</p>
+
+<h2>One recessive offspring settles it</h2>
+<p>Suppose the testcross gives 19 purple plants and 1 white one. That looks nothing like 1:1. Is the plant <i>Pp</i>? Yes. The white offspring is <i>pp</i>, and one of its <i>p</i> alleles came from the plant you are testing. A <i>PP</i> plant has no <i>p</i> to give. (A new mutation or stray pollen could fool you, but both are rare, so check your labels first.)</p>
+<p>The two possible results are not equal in strength. Seeing a recessive offspring <b>proves</b> the parent is heterozygous. Seeing none only <b>suggests</b> that it is homozygous.</p>
+
+<h2>How many offspring are enough?</h2>
+<p>A heterozygote can get lucky. Each testcross offspring of a <i>Pp</i> plant is purple with chance 1/2, so three offspring are all purple with chance $\frac{1}{2} \times \frac{1}{2} \times \frac{1}{2} = \frac{1}{8}$. In general:</p>
+<p>$$\text{chance of no recessive offspring in}\; n \;= \left(\frac{1}{2}\right)^{n}$$</p>
+<figure id="fig-confidence" data-fig="testcrosses-confidence"><figcaption>Every extra offspring halves the risk of missing a heterozygote.</figcaption></figure>
+<p>Five offspring bring the risk to 1/32, about 3%. Seven bring it to 1/128, below 1%. This is why a testcross in plants or flies, with dozens of offspring, is so convincing, and why a single small litter is not.</p>
+<div class="worked">
+<p><b>Worked problem: how safe is the conclusion?</b> A black guinea pig (black <i>B</i> is dominant to white <i>b</i>) is mated with a white one. All six pups are black. What do you conclude?</p>
+<p><b>1. Write both possibilities.</b> The black animal is <i>BB</i> or <i>Bb</i>. The white one is <i>bb</i>.</p>
+<p><b>2. Predict each.</b> <i>BB</i> gives only black pups. <i>Bb</i> gives black with chance 1/2 for each pup.</p>
+<p><b>3. Find the chance of the result if it is <i>Bb</i>.</b> $\left(\frac{1}{2}\right)^{6} = \frac{1}{64}$, about 1.6%.</p>
+<p><b>4. Conclude in words.</b> A heterozygote would do this only about once in 64 litters of six, so the animal is very likely <i>BB</i>. It is not proved.</p>
+</div>
+<p>Be careful with what 1/64 means. It is the chance of six black pups <b>if</b> the animal is <i>Bb</i>. It is not the chance that the animal is <i>Bb</i>. That second number also depends on what you knew beforehand, for example whether one of its parents was white, in which case it is <i>Bb</i> for certain.</p>
+
+<h2>Testing by self-fertilization</h2>
+<p>A pea plant can test itself. Let it self-fertilize. <i>PP</i> gives only purple offspring, and <i>Pp</i> gives 3/4 purple and 1/4 white. Mendel used this test on his F<sub>2</sub> peas. Of 565 plants from round F<sub>2</sub> seeds, 193 gave only round seeds and 372 gave both kinds. That is close to 1 : 2, which is the two-thirds rule seen in real plants.</p>
+<p>Self-fertilization needs no partner, but it is slower to expose a heterozygote. Each offspring is recessive with chance 1/4, not 1/2, so the chance of seeing none is $\left(\frac{3}{4}\right)^{n}$.</p>
+<table class="compare">
+<thead><tr><th>Offspring</th><th>Testcross: chance of missing a heterozygote</th><th>Self-fertilization: chance of missing</th></tr></thead>
+<tbody>
+<tr><th>5</th><td>3.1%</td><td>23.7%</td></tr>
+<tr><th>7</th><td>0.8%</td><td>13.3%</td></tr>
+<tr><th>10</th><td>0.1%</td><td>5.6%</td></tr>
+<tr><th>17</th><td>below 0.001%</td><td>0.8%</td></tr>
+</tbody>
+</table>
+
+<h2>Working backward from any cross</h2>
+<p>Testcross logic is the heart of every "what were the parents?" problem. Use the same four steps each time.</p>
+<ol>
+<li>Decide which phenotype is dominant. Two parents with the same phenotype and an offspring that differs tell you: the offspring is recessive.</li>
+<li>Fill in what you know. Recessive individuals are <i>pp</i>. Dominant ones are <i>P_</i>.</li>
+<li>For every recessive offspring, put a <i>p</i> in both parents.</li>
+<li>If there are no recessive offspring, ask how likely that would be if the parents could have had some.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: two crosses, one unknown.</b> In cats, short hair (<i>L</i>) is dominant to long hair (<i>l</i>). A short-haired male is mated with two females. With a long-haired female he has 9 short-haired kittens and 7 long-haired ones. With a short-haired female he has 15 short-haired kittens and none with long hair. Give all three genotypes.</p>
+<p><b>1. Long-haired female:</b> <i>ll</i>.</p>
+<p><b>2. The male:</b> he is short-haired, so <i>L_</i>. He has long-haired kittens with an <i>ll</i> female, so he is <i>Ll</i>. This mating is a testcross of him.</p>
+<p><b>3. Short-haired female:</b> <i>L_</i>. If she were <i>Ll</i>, this would be <i>Ll</i> × <i>Ll</i>, and each kitten would be short-haired with chance 3/4. Fifteen in a row has chance $\left(\frac{3}{4}\right)^{15} = 0.013$, a little over 1%. So she is probably <i>LL</i>.</p>
+<p><b>4. Check the wording.</b> He is <i>Ll</i> for certain. She is <i>LL</i> very probably.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using 3/4 in a testcross.</b> 3/4 needs two heterozygous parents. Against a recessive partner a heterozygote gives 1/2.</li>
+<li><b>Waiting for a 1:1 ratio.</b> One recessive offspring is enough.</li>
+<li><b>Saying "proved homozygous".</b> Say "very likely homozygous" and give the chance of the result for a heterozygote.</li>
+</ul>

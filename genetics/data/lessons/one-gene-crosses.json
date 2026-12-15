@@ -1,0 +1,72 @@
+{
+ "topic": "one-gene-crosses",
+ "hook": "Cross a round-seeded pea with a wrinkled one and every seed you get is round. The wrinkled form looks lost. Plant those round seeds, let them self-fertilize, and about one seed in four comes out wrinkled again. The instructions for wrinkled were there all along. This lesson shows where they were.",
+ "prereq": [
+  {
+   "q": "A plant has one <i>R</i> allele and one <i>r</i> allele. What is it called?",
+   "options": [
+    "Heterozygous",
+    "Homozygous",
+    "Haploid"
+   ],
+   "correct": 0,
+   "why": "Two different alleles of a gene make a genotype heterozygous.",
+   "review": "genes-alleles-chromosomes"
+  },
+  {
+   "q": "How many alleles of each gene does a gamete normally carry?",
+   "options": [
+    "One",
+    "Two",
+    "Four"
+   ],
+   "correct": 0,
+   "why": "Gametes are haploid: one copy of each chromosome, so one allele of each gene.",
+   "review": "meiosis"
+  }
+ ],
+ "figure": {
+  "figure": "one-gene-crosses-segregation",
+  "caption": "Follow the two colors. The homolog with <i>R</i> and the homolog with <i>r</i> part in meiosis I, so half the gametes get each allele."
+ },
+ "chain": [
+  {
+   "cause": "An <i>Rr</i> plant has <i>R</i> on one homolog and <i>r</i> on the other",
+   "effect": "both alleles are in every cell, though the seeds are round"
+  },
+  {
+   "cause": "The homologs separate in meiosis",
+   "effect": "half the gametes carry <i>R</i> and half carry <i>r</i>"
+  },
+  {
+   "cause": "Egg and pollen meet at random",
+   "effect": "the offspring are 1/4 <i>RR</i>, 1/2 <i>Rr</i> and 1/4 <i>rr</i>"
+  },
+  {
+   "cause": "<i>RR</i> and <i>Rr</i> look the same",
+   "effect": "you see 3 round to 1 wrinkled"
+  }
+ ],
+ "ideas": [
+  "<b>Dominant</b> describes a phenotype: the one a heterozygote shows. It does not mean stronger, healthier or more common.",
+  "To predict a cross, write the genotypes, list each parent's gametes with their chances, and combine them.",
+  "Learn three ratios: <i>Rr</i> × <i>Rr</i> gives 3:1, <i>Rr</i> × <i>rr</i> gives 1:1, and any cross with an <i>RR</i> parent gives only the dominant phenotype.",
+  "To work backward, start from the recessive offspring. An <i>rr</i> seed got an <i>r</i> from each parent.",
+  "In the offspring of <i>Rr</i> × <i>Rr</i>, <b>2/3 of the round seeds</b> are heterozygous. Out of all the seeds it is 1/2."
+ ],
+ "misconception": {
+  "wrong": "In a 3:1 ratio, three of every four offspring are homozygous dominant.",
+  "right": "The 3 counts phenotypes. It is made of 1 <i>RR</i> and 2 <i>Rr</i>, so only 1/3 of the dominant-looking offspring are homozygous."
+ },
+ "check": [
+  "gen-one-gene-crosses-5",
+  "gen-one-gene-crosses-6",
+  "gen-one-gene-crosses-9",
+  "gen-one-gene-crosses-11",
+  "gen-one-gene-crosses-12",
+  "gen-one-gene-crosses-13",
+  "gen-one-gene-crosses-14",
+  "gen-one-gene-crosses-18"
+ ],
+ "summary": "A diploid parent has two alleles of a gene, one on each homolog. Meiosis separates them, so each gamete gets one. Two heterozygotes give genotypes 1 : 2 : 1 and phenotypes 3 : 1. Recessive offspring tell you what both parents carry. Of the dominant-looking offspring, 2/3 are heterozygous."
+}

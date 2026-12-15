@@ -1,0 +1,242 @@
+{
+ "id": "frq-chi-square-crosses-kernels",
+ "type": "problem",
+ "points": 10,
+ "title": "Testing 9:3:3:1 on an ear of corn",
+ "units": [
+  "mendel-probability"
+ ],
+ "topics": [
+  "chi-square-crosses",
+  "two-gene-crosses"
+ ],
+ "practices": [
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Kernels on ears of corn",
+  "invented": true,
+  "table": {
+   "caption": "Phenotypes of 320 F<sub>2</sub> kernels (invented data for practice)",
+   "cols": [
+    "Kernel",
+    "Observed number"
+   ],
+   "rows": [
+    [
+     "Purple, smooth",
+     "192"
+    ],
+    [
+     "Purple, shrunken",
+     "48"
+    ],
+    [
+     "Yellow, smooth",
+     "62"
+    ],
+    [
+     "Yellow, shrunken",
+     "18"
+    ]
+   ]
+  },
+  "text": "Purple kernels are dominant to yellow, and smooth kernels are dominant to shrunken. Corn plants heterozygous for both genes were crossed with each other. Critical values at the 0.05 level: 3.841 for 1 degree of freedom, 5.991 for 2, 7.815 for 3 and 9.488 for 4."
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 1,
+   "prompt": "State the hypothesis you will test, including the ratio it predicts.",
+   "rubric": [
+    {
+     "point": "The two genes assort independently (with complete dominance), so the F<sub>2</sub> ratio is 9:3:3:1 and any difference from it is due to chance.",
+     "accept": [
+      "\"the true ratio is 9 purple smooth : 3 purple shrunken : 3 yellow smooth : 1 yellow shrunken\""
+     ]
+    }
+   ],
+   "sample": "Hypothesis: the two genes assort independently and dominance is complete, so the kernels follow 9 purple smooth : 3 purple shrunken : 3 yellow smooth : 1 yellow shrunken. Any difference from this ratio is due to chance."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Calculate the expected count for each class.",
+   "rubric": [
+    {
+     "point": "Uses counts, not percents: multiplies 320 by 9/16, 3/16, 3/16 and 1/16.",
+     "accept": [
+      "320 / 16 = 20 for each part of the ratio"
+     ]
+    },
+    {
+     "point": "Expected counts: 180, 60, 60 and 20.",
+     "accept": [
+      "all four correct"
+     ]
+    }
+   ],
+   "sample": "One part of the ratio is 320 / 16 = 20 kernels. Expected: purple smooth 9 × 20 = 180, purple shrunken 3 × 20 = 60, yellow smooth 60 and yellow shrunken 20. They add to 320."
+  },
+  {
+   "label": "c",
+   "points": 3,
+   "prompt": "Calculate chi-square. Show the term for each class.",
+   "rubric": [
+    {
+     "point": "Divides each squared difference by the expected count.",
+     "accept": [
+      "(O − E)² / E written with numbers for at least one class"
+     ]
+    },
+    {
+     "point": "Four correct terms: 0.80, 2.40, 0.07 and 0.20.",
+     "accept": [
+      "144/180, 144/60, 4/60 and 4/20"
+     ]
+    },
+    {
+     "point": "Chi-square = 3.47.",
+     "accept": [
+      "any value from 3.46 to 3.48",
+      "a correct sum of the terms shown"
+     ]
+    }
+   ],
+   "sample": "Purple smooth: $\\frac{(192 - 180)^2}{180} = 0.80$. Purple shrunken: $\\frac{(48 - 60)^2}{60} = 2.40$. Yellow smooth: $\\frac{(62 - 60)^2}{60} = 0.07$. Yellow shrunken: $\\frac{(18 - 20)^2}{20} = 0.20$. Sum: $\\chi^2 = 3.47$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "prob": false,
+     "tol": 0.015,
+     "from": {
+      "fn": "chiSquare",
+      "args": [
+       [
+        192,
+        48,
+        62,
+        18
+       ],
+       [
+        9,
+        3,
+        3,
+        1
+       ]
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "chiSquare",
+        "args": [
+         [
+          60,
+          15,
+          19.375,
+          5.625
+         ],
+         [
+          9,
+          3,
+          3,
+          1
+         ]
+        ]
+       },
+       "why": "You used percents. Use the counts: observed 192, 48, 62, 18 and expected 180, 60, 60, 20."
+      },
+      {
+       "from": {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           144,
+           192
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           144,
+           48
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           4,
+           62
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           4,
+           18
+          ]
+         }
+        ]
+       },
+       "why": "You divided by the observed counts. Divide by the expected ones."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 1,
+   "prompt": "Give the degrees of freedom and the critical value you will use.",
+   "rubric": [
+    {
+     "point": "3 degrees of freedom (4 classes − 1) and critical value 7.815.",
+     "accept": [
+      "df = 3, 7.815"
+     ]
+    }
+   ],
+   "sample": "There are 4 classes, so there are 4 − 1 = 3 degrees of freedom. The critical value at the 0.05 level is 7.815."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Write the conclusion of the test in full sentences.",
+   "rubric": [
+    {
+     "point": "Compares the two numbers and makes the right decision: 3.47 is less than 7.815, so we fail to reject the hypothesis.",
+     "accept": [
+      "a decision that follows from the chi-square in part (c)"
+     ]
+    },
+    {
+     "point": "States what it means without claiming proof: the data are consistent with independent assortment (9:3:3:1).",
+     "accept": [
+      "\"no evidence against independent assortment\"",
+      "this point is lost for \"accept\", \"prove\" or \"is true\""
+     ]
+    }
+   ],
+   "sample": "Chi-square is 3.47, which is less than the critical value of 7.815 (3 degrees of freedom, 0.05 level). We fail to reject the hypothesis. The counts are consistent with two genes that assort independently and give 9:3:3:1. The test does not prove that this hypothesis is true."
+  },
+  {
+   "label": "f",
+   "points": 1,
+   "prompt": "The p value for this test is about 0.33. A classmate says, \"So there is a 33% chance that the genes assort independently.\" Correct the statement.",
+   "rubric": [
+    {
+     "point": "p is the chance of a deviation this large or larger if the genes do assort independently. It is not the chance that the hypothesis is true.",
+     "accept": [
+      "\"if the hypothesis is true, about a third of such samples would be at least this far from 9:3:3:1\""
+     ]
+    }
+   ],
+   "sample": "The p value starts from the hypothesis. If the genes do assort independently, about 33% of samples of 320 kernels would be at least this far from 9:3:3:1 by chance. It does not say how likely the hypothesis is."
+  }
+ ]
+}

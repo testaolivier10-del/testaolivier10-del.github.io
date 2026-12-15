@@ -1,0 +1,885 @@
+{
+ "stimuli": {
+  "probability-multi-gene-s1": {
+   "kind": "quantitative",
+   "title": "A five-gene cross",
+   "invented": true,
+   "text": "Five genes on five different chromosomes each affect a different trait. In each gene the uppercase allele is completely dominant.",
+   "table": {
+    "caption": "The two parents, gene by gene (invented data for practice)",
+    "cols": [
+     "Gene",
+     "Parent 1",
+     "Parent 2"
+    ],
+    "rows": [
+     [
+      "A",
+      "<i>Aa</i>",
+      "<i>Aa</i>"
+     ],
+     [
+      "B",
+      "<i>Bb</i>",
+      "<i>bb</i>"
+     ],
+     [
+      "D",
+      "<i>Dd</i>",
+      "<i>Dd</i>"
+     ],
+     [
+      "E",
+      "<i>Ee</i>",
+      "<i>Ee</i>"
+     ],
+     [
+      "G",
+      "<i>gg</i>",
+      "<i>Gg</i>"
+     ]
+    ]
+   }
+  },
+  "probability-multi-gene-s2": {
+   "kind": "quantitative",
+   "title": "Three genes in peppers",
+   "invented": true,
+   "text": "A true-breeding pepper plant with all three dominant forms was crossed with one that had all three recessive forms. The F<sub>1</sub> plants self-fertilized and gave 640 F<sub>2</sub> plants. The genes are on different chromosomes.",
+   "table": {
+    "caption": "The three traits (invented data for practice)",
+    "cols": [
+     "Gene",
+     "Dominant form",
+     "Recessive form"
+    ],
+    "rows": [
+     [
+      "R",
+      "red fruit",
+      "yellow fruit"
+     ],
+     [
+      "T",
+      "tall plant",
+      "short plant"
+     ],
+     [
+      "H",
+      "hanging fruit",
+      "upright fruit"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-probability-multi-gene-1",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "For the cross <i>Aa Bb</i> × <i>Aa Bb</i> with independent assortment, which question is answered by <b>adding</b> two probabilities?",
+   "options": [
+    "What is the chance that a gamete carries <i>a</i> and <i>b</i>?",
+    "What is the chance that an offspring is <i>AA</i> or <i>aa</i>?",
+    "What is the chance that an offspring is <i>AA</i> and <i>bb</i>?",
+    "What is the chance that two offspring in a row are <i>aa</i>?"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "\"Or\" between outcomes that cannot happen together means add. \"And\" between independent events means multiply.",
+    "options": [
+     "The gamete needs both alleles, one from each gene, so multiply.",
+     "Right: one offspring cannot be both, so add the chances: 1/4 + 1/4 = 1/2.",
+     "Both must be true of one offspring, and the genes are independent, so multiply.",
+     "The first and the second must both be <i>aa</i>, so multiply."
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-2",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the cross <i>Aa Bb</i> × <i>Aa Bb</i>, write the setup for the chance that an offspring is either <i>AA bb</i> or <i>aa BB</i>. Then give the answer.",
+   "why": {
+    "correct": "Multiply inside each genotype: $\\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{16}$. Then add the two genotypes: $\\frac{1}{16} + \\frac{1}{16} = \\frac{1}{8}$."
+   },
+   "setup": {
+    "answer": "1/4 * 1/4 + 1/4 * 1/4",
+    "mistakes": [
+     {
+      "expr": "1/4 * 1/4",
+      "why": "That is one of the two genotypes. Either one counts, so add the chance of the other."
+     },
+     {
+      "expr": "1/4 * 1/4 * 1/4 * 1/4",
+      "why": "That multiplies the two genotypes together, as if one offspring could be both. They are alternatives, so add them."
+     },
+     {
+      "expr": "3/4 * 1/4 + 1/4 * 3/4",
+      "why": "3/4 is the dominant phenotype. AA and BB are single genotypes, with chance 1/4 each."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "sum",
+      "args": [
+       {
+        "fn": "crossProb",
+        "args": [
+         "Aa Bb",
+         "Aa Bb",
+         "AA bb"
+        ]
+       },
+       {
+        "fn": "crossProb",
+        "args": [
+         "Aa Bb",
+         "Aa Bb",
+         "aa BB"
+        ]
+       }
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         16
+        ]
+       },
+       "why": "That is AA bb alone. Add aa BB, which also has chance 1/16."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-3",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the cross <i>Aa Bb</i> × <i>Aa Bb</i>, what is the chance that an offspring shows <b>at least one</b> recessive phenotype (<i>aa</i>, <i>bb</i> or both)?",
+   "why": {
+    "correct": "The opposite of \"at least one\" is \"none\". No recessive phenotype: $\\frac{3}{4} \\times \\frac{3}{4} = \\frac{9}{16}$. So at least one is $1 - \\frac{9}{16} = \\frac{7}{16}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "complement",
+     "args": [
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa Bb",
+        "Aa Bb",
+        "A_ B_"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "Adding 1/4 and 1/4 counts the aa bb offspring twice. Subtract them once (1/2 - 1/16), or take 1 minus the chance of no recessive phenotype."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        16
+       ]
+      },
+      "why": "That is exactly one recessive phenotype. \"At least one\" includes aa bb, which adds 1/16."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        16
+       ]
+      },
+      "why": "That is the chance of both recessive phenotypes. At least one is a much larger group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-4",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that an offspring is homozygous recessive for all five genes?",
+   "stimulus": "probability-multi-gene-s1",
+   "why": {
+    "correct": "Gene by gene: 1/4, 1/2, 1/4, 1/4, 1/2. Multiply: $\\frac{1}{4} \\times \\frac{1}{2} \\times \\frac{1}{4} \\times \\frac{1}{4} \\times \\frac{1}{2} = \\frac{1}{256}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Aa Bb Dd Ee gg",
+      "Aa bb Dd Ee Gg",
+      "aa bb dd ee gg"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.25,
+        5
+       ]
+      },
+      "why": "You used 1/4 for every gene. For genes B and G one parent is heterozygous and the other homozygous recessive, so the chance is 1/2."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.5,
+        5
+       ]
+      },
+      "why": "You used 1/2 for every gene. For A, D and E both parents are heterozygous, so the recessive chance is 1/4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-5",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that an offspring shows the dominant phenotype for all five traits?",
+   "stimulus": "probability-multi-gene-s1",
+   "why": {
+    "correct": "Gene by gene: 3/4, 1/2, 3/4, 3/4, 1/2. Multiply: $\\frac{27}{256}$, about 0.105."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Aa Bb Dd Ee gg",
+      "Aa bb Dd Ee Gg",
+      "A_ B_ D_ E_ G_"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.75,
+        5
+       ]
+      },
+      "why": "You used 3/4 for every gene. For B and G the cross is heterozygous × homozygous recessive, which gives 1/2."
+     },
+     {
+      "from": {
+       "fn": "complement",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          256
+         ]
+        }
+       ]
+      },
+      "why": "That is the chance that at least one trait is dominant. All five must be, so multiply the five dominant chances."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-6",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many different kinds of gametes can parent 1 make?",
+   "stimulus": "probability-multi-gene-s1",
+   "why": {
+    "correct": "Parent 1 is heterozygous for four genes (A, B, D, E). Each doubles the number of kinds: $2 \\times 2 \\times 2 \\times 2 \\times 1 = 16$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "gameteTypes",
+     "args": [
+      4
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "That is 2 multiplied five times. Gene G is gg in parent 1, so it gives only g and adds no variety. Count the heterozygous genes."
+     },
+     {
+      "value": 8,
+      "why": "That is 2 times 4. Each heterozygous gene doubles the number of kinds, so multiply 2 by itself four times."
+     },
+     {
+      "value": 10,
+      "why": "Count combinations, not alleles: multiply 2 × 2 × 2 × 2 × 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-7",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many different genotypes are possible among the offspring?",
+   "stimulus": "probability-multi-gene-s1",
+   "why": {
+    "correct": "A heterozygous × heterozygous cross gives 3 genotypes, and heterozygous × homozygous gives 2. So $3 \\times 2 \\times 3 \\times 3 \\times 2 = 108$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      2,
+      3,
+      3,
+      2
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 243,
+      "why": "That is 3 multiplied five times. A cross such as Bb × bb gives only two genotypes, Bb and bb."
+     },
+     {
+      "value": 32,
+      "why": "That is the number of phenotypes (2 for each gene). Genes A, D and E each give three genotypes."
+     },
+     {
+      "value": 13,
+      "why": "Every genotype of one gene can go with every genotype of the others, so multiply instead of adding."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-8",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the chance that an offspring is heterozygous for all five genes, and why is it so easy to find?",
+   "stimulus": "probability-multi-gene-s1",
+   "options": [
+    "1/32, because each of the five crosses gives a heterozygote with chance 1/2",
+    "1/1024, because each of the five genes gives a heterozygote with chance 1/4",
+    "5/10, because five of the ten alleles in an offspring come from each parent",
+    "243/1024, because each gene gives the dominant phenotype with chance 3/4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>Aa</i> × <i>Aa</i> gives 1/2 <i>Aa</i>, and <i>Bb</i> × <i>bb</i> gives 1/2 <i>Bb</i>. All five genes give 1/2, so $\\left(\\frac{1}{2}\\right)^{5} = \\frac{1}{32}$.",
+    "options": [
+     "Right: both <i>Aa</i> × <i>Aa</i> and <i>Bb</i> × <i>bb</i> give 1/2 heterozygotes, so it is 1/2 five times.",
+     "In <i>Aa</i> × <i>Aa</i> two of the four boxes are heterozygous, so the chance is 1/2.",
+     "Getting half the alleles from each parent is true of every offspring. It is not the chance of a genotype.",
+     "3/4 includes homozygous dominant offspring, and it does not fit genes B and G."
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-9",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "An <i>Aa Bb Dd</i> mouse is mated with an <i>Aa Bb dd</i> mouse. The three genes are on different chromosomes. What share of the pups should be <i>Aa bb Dd</i>?",
+   "why": {
+    "correct": "Gene by gene: <i>Aa</i> 1/2, <i>bb</i> 1/4, <i>Dd</i> 1/2. Multiply: $\\frac{1}{2} \\times \\frac{1}{4} \\times \\frac{1}{2} = \\frac{1}{16}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Aa Bb Dd",
+      "Aa Bb dd",
+      "Aa bb Dd"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        32
+       ]
+      },
+      "why": "Check gene A: Aa × Aa gives Aa with chance 1/2, not 1/4."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        32
+       ]
+      },
+      "why": "You used 3/4 for gene A. That is the dominant phenotype, but the question asks for the genotype Aa."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-10",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two parents are both heterozygous for the recessive allele that causes cystic fibrosis. If they have four children, what is the chance that at least one child has cystic fibrosis?",
+   "why": {
+    "correct": "None affected: $\\left(\\frac{3}{4}\\right)^{4} = \\frac{81}{256}$. At least one is everything else: $1 - \\frac{81}{256} = \\frac{175}{256}$, about 0.68."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atLeastOne",
+     "args": [
+      0.25,
+      4
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Adding 1/4 four times gives 1, which would mean it is certain. Many such families have no affected child. Use 1 minus the chance of none."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.75,
+        4
+       ]
+      },
+      "why": "That is the chance that none of the four is affected. Subtract it from 1."
+     },
+     {
+      "value": 0.25,
+      "why": "That is the chance for one child. With four children the chance that at least one is affected is larger."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-11",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For <i>Aa Bb</i> × <i>Aa Bb</i>, a student finds the chance of <i>A_ B_</i> by adding: 3/4 + 3/4 = 6/4. Which comment is best?",
+   "options": [
+    "The method is right, but the sum should be divided by 2 to give 3/4",
+    "Adding is right, but the chances should be 1/4 each, which gives 1/2",
+    "The answer should be 1, because a probability above 1 counts as certain",
+    "A probability above 1 is impossible; both must be true, so multiply: 9/16"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Use the total as a check on yourself. No probability passes 1, and the chance of two things together is never larger than the chance of either one.",
+    "options": [
+     "Averaging two probabilities has no meaning here. 3/4 is the chance for one gene alone.",
+     "A dominant phenotype has chance 3/4, and the two genes still need to be multiplied.",
+     "A value above 1 is an error, not certainty. 7/16 of the offspring are not <i>A_ B_</i>.",
+     "Right: an answer above 1 is a sure sign that \"and\" was treated as \"or\"."
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-12",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the 640 F<sub>2</sub> plants do you expect to be short, with yellow upright fruit?",
+   "stimulus": "probability-multi-gene-s2",
+   "why": {
+    "correct": "All three recessive: $\\frac{1}{4} \\times \\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{64}$, and $\\frac{1}{64} \\times 640 = 10$ plants."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      640,
+      {
+       "fn": "crossProb",
+       "args": [
+        "Rr Tt Hh",
+        "Rr Tt Hh",
+        "rr tt hh"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is 1/16 of 640, which fits two genes. With three genes multiply 1/4 three times: 1/64."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        640,
+        0.25
+       ]
+      },
+      "why": "That is the number showing one of the recessive traits. All three must be recessive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-13",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How many of the 640 F<sub>2</sub> plants do you expect to show exactly two of the three dominant forms?",
+   "stimulus": "probability-multi-gene-s2",
+   "why": {
+    "correct": "One way is red, tall, upright: $\\frac{3}{4} \\times \\frac{3}{4} \\times \\frac{1}{4} = \\frac{9}{64}$. The recessive trait can be any of the three, so add three classes: $\\frac{27}{64}$. Then $\\frac{27}{64} \\times 640 = 270$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      640,
+      3,
+      {
+       "fn": "crossProb",
+       "args": [
+        "Rr Tt Hh",
+        "Rr Tt Hh",
+        "R_ T_ hh"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 90,
+      "why": "That is one way: red, tall and upright (9/64). The recessive trait could be any of the three, so add three such classes."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        640,
+        {
+         "fn": "div",
+         "args": [
+          54,
+          64
+         ]
+        }
+       ]
+      },
+      "why": "That is at least two. It also counts the plants with all three dominant forms, another 27/64."
+     },
+     {
+      "value": 360,
+      "why": "That is 9/16 of 640, the two-gene answer. The third trait has to be recessive, which adds a factor of 1/4, and there are three ways."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-14",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that an F<sub>2</sub> plant shows at least one recessive form?",
+   "stimulus": "probability-multi-gene-s2",
+   "why": {
+    "correct": "No recessive form: $\\frac{3}{4} \\times \\frac{3}{4} \\times \\frac{3}{4} = \\frac{27}{64}$. At least one: $1 - \\frac{27}{64} = \\frac{37}{64}$, about 0.58."
+   },
+   "numeric": {
+    "from": {
+     "fn": "complement",
+     "args": [
+      {
+       "fn": "crossProb",
+       "args": [
+        "Rr Tt Hh",
+        "Rr Tt Hh",
+        "R_ T_ H_"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.75,
+      "why": "Adding 1/4 three times counts plants with two or three recessive forms more than once."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        27,
+        64
+       ]
+      },
+      "why": "That is the chance of no recessive form at all. Subtract it from 1."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        64
+       ]
+      },
+      "why": "That is the chance of three recessive forms. \"At least one\" also includes one and two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-15",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You pick an F<sub>2</sub> plant that is tall, with red hanging fruit. What is the chance that it is true-breeding for all three traits?",
+   "stimulus": "probability-multi-gene-s2",
+   "why": {
+    "correct": "For each gene, a plant with the dominant form is homozygous with chance 1/3. For all three: $\\frac{1}{3} \\times \\frac{1}{3} \\times \\frac{1}{3} = \\frac{1}{27}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "crossProb",
+       "args": [
+        "Rr Tt Hh",
+        "Rr Tt Hh",
+        "RR TT HH"
+       ]
+      },
+      {
+       "fn": "crossProb",
+       "args": [
+        "Rr Tt Hh",
+        "Rr Tt Hh",
+        "R_ T_ H_"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        64
+       ]
+      },
+      "why": "That is the share among all the F₂. You already know the plant shows all three dominant forms, which is 27 parts of 64."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      },
+      "why": "That is the chance for one gene. Multiply it for all three."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        8,
+        27
+       ]
+      },
+      "why": "That is the chance of being heterozygous for all three. True-breeding is 1/3 for each gene."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-16",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a branch diagram for <i>Aa Bb</i> × <i>aa Bb</i>, one path reads \"1/2 <i>Aa</i>\", then \"3/4 <i>B_</i>\". What do you write at the end of that path?",
+   "options": [
+    "3/8 <i>Aa B_</i>",
+    "5/4 <i>Aa B_</i>",
+    "3/4 <i>Aa B_</i>",
+    "3/8 <i>A_ B_</i>, then double it for <i>aa</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each path is one combination, so multiply the fractions along it. The ends of all the paths should add to 1.",
+    "options": [
+     "Right: multiply along the path, 1/2 × 3/4.",
+     "Adding along a path gives an impossible chance. Multiply along a path, and add only between finished paths.",
+     "This keeps only the last branch. The chance of <i>Aa</i> has to be in the product.",
+     "The <i>aa</i> path is separate and has its own end. It is not added to this one."
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-17",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "multi",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A plant heterozygous for four independently assorting genes self-fertilizes. Which numbers are right? Select all that fit.",
+   "options": [
+    "81 genotypes among the offspring",
+    "16 phenotypes among the offspring",
+    "8 kinds of gametes",
+    "12 genotypes among the offspring",
+    "A Punnett square with 64 boxes"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "With <i>n</i> heterozygous genes on both sides: $2^n$ kinds of gametes, $3^n$ genotypes and $2^n$ phenotypes when dominance is complete. Here <i>n</i> is 4.",
+    "options": [
+     "Right: 3 genotypes for each gene, so 3 × 3 × 3 × 3 = 81.",
+     "Right: 2 phenotypes for each gene, so 2 × 2 × 2 × 2 = 16.",
+     "Not right: each gene doubles the kinds, so there are 2 × 2 × 2 × 2 = 16.",
+     "Not right: this adds 3 four times. Multiply instead.",
+     "Not right: 16 kinds of gametes from each side make 256 boxes, which is why you go gene by gene."
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-18",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Among many offspring of a two-gene cross, 1/2 show the dominant <i>A</i> phenotype and 1/4 are <i>bb</i>. Which cross fits?",
+   "options": [
+    "<i>Aa Bb</i> × <i>aa bb</i>",
+    "<i>AA Bb</i> × <i>aa Bb</i>",
+    "<i>Aa Bb</i> × <i>aa Bb</i>",
+    "<i>Aa Bb</i> × <i>Aa Bb</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Match one gene at a time. 1/2 dominant means heterozygous × homozygous recessive. 1/4 recessive means heterozygous × heterozygous.",
+    "options": [
+     "This gives 1/2 dominant for <i>A</i>, but 1/2 of the offspring are <i>bb</i>.",
+     "This gives 1/4 <i>bb</i>, but every offspring gets an <i>A</i>.",
+     "Right: <i>Aa</i> × <i>aa</i> gives 1/2 dominant, and <i>Bb</i> × <i>Bb</i> gives 1/4 <i>bb</i>.",
+     "This gives 1/4 <i>bb</i>, but 3/4 show the dominant <i>A</i> phenotype."
+    ]
+   }
+  },
+  {
+   "id": "gen-probability-multi-gene-19",
+   "unit": "mendel-probability",
+   "topic": "probability-multi-gene",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You want an F<sub>2</sub> in which you can expect five <i>aa bb dd</i> plants. The F<sub>1</sub> is <i>Aa Bb Dd</i>, and the genes assort independently. How many F<sub>2</sub> plants should you grow?",
+   "why": {
+    "correct": "The chance of <i>aa bb dd</i> is $\\frac{1}{4} \\times \\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{64}$. Expected number = chance × total, so the total is $5 \\times 64 = 320$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      5,
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa Bb Dd",
+        "Aa Bb Dd",
+        "aa bb dd"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 64,
+      "why": "With 64 plants you expect one. You want five, so grow five times as many."
+     },
+     {
+      "value": 80,
+      "why": "That uses 1/16, the chance for two genes. Three recessive genotypes have chance 1/64."
+     }
+    ]
+   }
+  }
+ ]
+}

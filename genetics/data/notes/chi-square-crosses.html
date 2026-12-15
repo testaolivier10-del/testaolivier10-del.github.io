@@ -1,0 +1,86 @@
+<p>Mendel expected 9 : 3 : 3 : 1 in his two-gene F<sub>2</sub> and counted 315, 108, 101 and 32. Nobody would call that a bad fit. But suppose your own cross gives 290 and 110 where you expected 300 and 100, or 270 and 130. At what point do you stop blaming chance and start doubting the hypothesis? The chi-square test answers that question. It takes five steps, and they are the same for every cross.</p>
+
+<h2>The idea: how far off is too far?</h2>
+<p>Offspring get their alleles by chance, so counts never match a ratio exactly. A small difference tells you nothing. A very large one tells you that the ratio was probably wrong. The <b>chi-square test</b> measures the difference with one number, and then asks how often chance alone would give a number that large.</p>
+<p>The hypothesis you test is called the <b>null hypothesis</b>. For a cross it says: the true ratio is this one, and any difference from it is due to chance. It has to name a ratio. "The genes assort independently and dominance is complete, so the F<sub>2</sub> is 9:3:3:1" can be tested. "The genes are doing something strange" cannot.</p>
+
+<h2>The five steps, on Mendel's data</h2>
+<div class="worked">
+<p><b>Worked problem: 315, 108, 101, 32.</b></p>
+<p><b>1. Hypothesis.</b> Two independently assorting genes with complete dominance, so 9 : 3 : 3 : 1.</p>
+<p><b>2. Expected counts.</b> The <b>expected count</b> of a class is the total times its fraction. The total is 556, so round yellow is $\frac{9}{16} \times 556 = 312.75$, and the others follow the same way.</p>
+<table class="compare">
+<thead><tr><th>Class</th><th>Observed (O)</th><th>Expected (E)</th><th>O − E</th><th>(O − E)² / E</th></tr></thead>
+<tbody>
+<tr><th>Round, yellow</th><td>315</td><td>312.75</td><td>2.25</td><td>0.016</td></tr>
+<tr><th>Round, green</th><td>108</td><td>104.25</td><td>3.75</td><td>0.135</td></tr>
+<tr><th>Wrinkled, yellow</th><td>101</td><td>104.25</td><td>−3.25</td><td>0.101</td></tr>
+<tr><th>Wrinkled, green</th><td>32</td><td>34.75</td><td>−2.75</td><td>0.218</td></tr>
+</tbody>
+</table>
+<p><b>3. Add the last column.</b> $\chi^2 = 0.016 + 0.135 + 0.101 + 0.218 = 0.470$.</p>
+<p><b>4. Degrees of freedom and critical value.</b> Four classes, so $4 - 1 = 3$ degrees of freedom. The critical value at the 0.05 level is 7.815.</p>
+<p><b>5. Conclusion.</b> 0.470 is less than 7.815, so we fail to reject 9:3:3:1. The counts are consistent with two independently assorting genes.</p>
+</div>
+<figure id="fig-counts" data-fig="chi-square-crosses-counts"><figcaption>What a small chi-square looks like: each observed bar sits almost level with its expected bar.</figcaption></figure>
+<p>Two quick checks: the expected counts add to the same total as the observed counts, and the O − E column adds to 0.</p>
+
+<h2>Why the formula looks the way it does</h2>
+<p>$$\chi^2 = \sum \frac{(O - E)^2}{E}$$</p>
+<ul>
+<li><b>Square</b> the difference, so that classes above and below the expectation do not cancel.</li>
+<li><b>Divide by E</b>, because being off by 10 is a lot when you expect 20 and very little when you expect 2,000.</li>
+<li><b>Add</b> the terms, so that every class counts.</li>
+</ul>
+<p>Use <b>counts</b>, never percents or fractions. Take 60 purple and 40 white, tested against 3:1. The expected counts are 75 and 25, and chi-square is $3 + 9 = 12$. Now take 6 purple and 4 white. The percentages are the same, but the expected counts are 7.5 and 2.5, and chi-square is 1.2. Ten plants say much less than a hundred, and the counts know it.</p>
+<p>The test also needs enough offspring. A common rule is an expected count of at least 5 in every class. For 9:3:3:1 that means 80 offspring or more.</p>
+
+<h2>Degrees of freedom and the critical value</h2>
+<p>More classes mean more chances to be a little off, so chi-square tends to be larger. The <b>degrees of freedom</b> correct for this. They are the number of classes minus 1, because once the total and all the other counts are known, the last count is fixed. (If you have to estimate something from the same data, such as how common an allele is, you subtract one more for each estimate. Testing a ratio that comes from the cross itself needs no estimate.)</p>
+<p>The <b>critical value</b> is the point that chance alone passes only 5% of the time when the hypothesis is true.</p>
+<figure id="fig-curve" data-fig="chi-square-crosses-curve"><figcaption>All the values chi-square can take with 3 degrees of freedom if the hypothesis is true. Values past 7.815 turn up 5% of the time.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Classes</th><th>Degrees of freedom</th><th>Critical value (0.05)</th><th>Critical value (0.01)</th></tr></thead>
+<tbody>
+<tr><th>2 (3:1, 1:1)</th><td>1</td><td>3.841</td><td>6.635</td></tr>
+<tr><th>3 (1:2:1)</th><td>2</td><td>5.991</td><td>9.210</td></tr>
+<tr><th>4 (9:3:3:1, 1:1:1:1)</th><td>3</td><td>7.815</td><td>11.345</td></tr>
+<tr><th>5</th><td>4</td><td>9.488</td><td>13.277</td></tr>
+</tbody>
+</table>
+<p>The 5% cutoff is called the <b>significance level</b>. It is a convention, and it has a price: if you test a hundred crosses that really are 3:1, about five will be rejected by bad luck.</p>
+
+<h2>What the p value says</h2>
+<p>The <b>p value</b> is the chance of getting a deviation this large or larger <b>if the hypothesis is true</b>. Chi-square above the critical value and p below 0.05 are the same statement. For Mendel's data p is about 0.93, so a fit at least this far off would happen in 93 of 100 repeats.</p>
+<p>The p value is <b>not</b> the chance that the hypothesis is true. The calculation begins by assuming that it is true, so it cannot also tell you how likely that is.</p>
+
+<h2>Writing the conclusion</h2>
+<table class="compare">
+<thead><tr><th>Result</th><th>Write</th><th>Do not write</th></tr></thead>
+<tbody>
+<tr><th>Chi-square below the critical value</th><td>"We fail to reject the hypothesis. The data are consistent with 3:1."</td><td>"We accept 3:1", "This proves 3:1"</td></tr>
+<tr><th>Chi-square above the critical value</th><td>"We reject the hypothesis. The deviation is larger than chance would usually give."</td><td>"The experiment failed", "This proves another ratio"</td></tr>
+</tbody>
+</table>
+<p>Why so careful? Counts of 290 and 110 fit 3:1, but they also fit a true ratio of 2.8:1. Failing to reject leaves your hypothesis standing. It does not knock out every other one.</p>
+
+<h2>When the hypothesis is rejected</h2>
+<p>A rejected hypothesis is often the most interesting result. Something you assumed is wrong, and the next step is to find out what.</p>
+<div class="worked">
+<p><b>Worked problem: a rejected 9:3:3:1.</b> An F<sub>2</sub> of 160 plants has 110 purple tall, 14 purple short, 12 white tall and 24 white short. Purple and tall are dominant. Test independent assortment.</p>
+<p><b>1. Hypothesis:</b> 9 : 3 : 3 : 1.</p>
+<p><b>2. Expected:</b> 90, 30, 30, 10.</p>
+<p><b>3. Chi-square:</b> $\frac{20^2}{90} + \frac{(-16)^2}{30} + \frac{(-18)^2}{30} + \frac{14^2}{10} = 4.44 + 8.53 + 10.80 + 19.60 = 43.4$.</p>
+<p><b>4. Compare:</b> 3 degrees of freedom, critical value 7.815.</p>
+<p><b>5. Conclusion:</b> 43.4 is larger than 7.815, so we reject 9:3:3:1.</p>
+<p><b>6. Look for the reason.</b> Test each gene alone against 3:1. Purple to white is $124 : 36$, with chi-square 0.53. Tall to short is $122 : 38$, with chi-square 0.13. Both fit. Each gene behaves, but the combination does not, so the assumption that fails is independence.</p>
+</div>
+<p>In that cross the two genes may sit close together on one chromosome, so that the starting combinations tend to stay together. In other crosses one gene can hide the effect of another, or some genotypes may not survive. Later chapters take up each of these. For now, the lesson is the method: reject the whole, then test the parts.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using percents.</b> Convert the ratio into expected counts for your total.</li>
+<li><b>Dividing by the observed count.</b> E goes on the bottom.</li>
+<li><b>Counting offspring as degrees of freedom.</b> Count the classes, and subtract 1.</li>
+<li><b>Reading the result backward.</b> A large chi-square is a poor fit, so reject. A small one is a good fit.</li>
+</ul>
