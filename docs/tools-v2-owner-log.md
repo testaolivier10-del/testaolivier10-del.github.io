@@ -816,3 +816,13 @@ in each tool's brief.
 | 2026-11-24 | AP Calc Riemann sums | Review round 1: the cubic's tank keeps its fixed scale (mostly empty) | A scale without n = 1 would need a spill; left as logged | `curveOf` |
 | 2026-11-30 | AP Calc Riemann sums | Recheck 1: the disabled Midpoint stays tappable (aria-disabled) and a tap gives the reason in the cause line | A title never shows on a touch screen | `seg` click, `paintSeg` |
 | 2026-11-30 | AP Calc Riemann sums | Recheck 1: on phones the two tabs size to their words | "Over or under" touched its outline at 360 to 390 | `.rs2 .tk2-tabs.is-big .tk2-tab` |
+| 2026-12-15 | Genetics Cross Builder | The offspring sort through one gate per gene into a jar per phenotype (a branch diagram you can watch); no Punnett square on the picture | 64 boxes cannot be read at 390 px, and the notes teach gene by gene | A 2 by 2 square per gene is behind "?" (`sq`) |
+| 2026-12-15 | Genetics Cross Builder | The traits are seed shape (R), seed color (Y) and flower color (P), added in that order with the 1, 2, 3 genes tabs | The letters and traits of the Chapter 2 notes; Mendel's own | `GENES` |
+| 2026-12-15 | Genetics Cross Builder | Opens on Rr Yy × Rr Yy with empty jars; the one cue is "Make a seed" | The notes' main example; the first press shows the idea | `EX`, `cue` |
+| 2026-12-15 | Genetics Cross Builder | A changed parent empties the jars | Seeds from two different crosses in one jar would make the expected line wrong | `tapGene` |
+| 2026-12-15 | Genetics Cross Builder | The expected count is a blue line on each jar and a blue number; the ratio so far (9.4 : 2.7 : ...) is not shown | Two numbers per jar was the limit at 47 px; counts against expected counts is also what chi-square needs next | `count`, `lines` |
+| 2026-12-15 | Genetics Cross Builder | At most 2,000 seeds; each drawn pea is one seed at every size | Past that a pea is under 3 px on a phone | `MAXN` |
+| 2026-12-15 | Genetics Cross Builder | Independent assortment, complete dominance, peeled seeds and the flower drawn before planting are said only behind "?" | Brief: say it once | `refHtml` |
+| 2026-12-15 | Genetics Cross Builder | No preset crosses in Explore (F1 × F1, testcross) | A few taps reach them; fewer controls | Add chips by the tabs if students miss them |
+| 2026-12-15 | Genetics Cross Builder | "Choose the parents" accepts every pair that gives the ratio and says how many there are | Aa bb × aa Bb and Aa Bb × aa bb both give 1 : 1 : 1 : 1 | `gradeParents`, `ways` |
+| 2026-12-15 | Genetics Cross Builder | Problems whose data leave a parent open (AA or Aa) are not asked; the notes cover them | Every problem needs one right answer | `generate` |
