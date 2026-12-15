@@ -759,7 +759,7 @@
     if(SU.how === 'cram'){ S.cram = { kind: SU.ckind, topics: SU.ctopics.slice(), date: SU.ckind === 'test' ? SU.cdate : '' }; if(SU.ckind === 'exam' && SU.date && !D.exam.date) setExamDate(SU.date); }
     if((SU.how === 'self' || SU.how === 'class') && SU.dl === 'date' && SU.date) setExamDate(SU.date);
     if((SU.how === 'self' || SU.how === 'class') && SU.dl === 'exam' && D.exam.date){ try{ if(localStorage.getItem(EXAM_KEY) === 'none') localStorage.removeItem(EXAM_KEY); }catch(e){} }
-    save(); closeM(); track('path_made', { mode: S.mode });
+    save(); closeM(); track('path_made', { mode: S.mode, use: SU.how !== 'self' ? SU.how : SU.learn ? 'learn' : SU.unsure ? 'unsure' : 'self' });
     if(!$('#lpHome')){ location.href = home(); return; }
     SEL = null; renderAll();
     var kn = Object.keys(SU.known || {}).filter(function(k){ return BY[k]; });

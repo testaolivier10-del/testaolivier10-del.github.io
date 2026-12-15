@@ -90,7 +90,7 @@
     try {
       var nav = window.navigator || {};
       if (nav.webdriver === true) return true;
-      return /bot\b|bot\/|crawl|spider|slurp|headless/i.test(String(nav.userAgent || ''));
+      return /bot\b|bot\/|crawl|spider|slurp|headless|Google-Safety|externalagent|Web Preview/i.test(String(nav.userAgent || ''));
     } catch (e) {
       return false;
     }
@@ -209,6 +209,10 @@
           // and have already designed around. One of our own files failing to
           // load is the opposite — it means a page just lost a module.
           if (src.indexOf('/') !== 0 && src.indexOf(window.location.origin) !== 0) return;
+          // PostHog runs from our own origin (/ingest/*), but it is still the
+          // analytics an ad blocker or a scraper stops, not a page module:
+          // its first day filed 490 reports (2026-12-14) and hid the rest.
+          if (/^(https?:\/\/[^/]+)?\/ingest\//.test(src)) return;
           // One image per load. When every figure on a page fails at once it
           // is the connection or an image blocker, and five reports of it say
           // no more than one does.

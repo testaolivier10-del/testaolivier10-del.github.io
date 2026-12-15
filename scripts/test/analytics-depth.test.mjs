@@ -35,6 +35,27 @@ test('a browser driven by automation is never mounted', () => {
   assert.equal(h.sent.length, 0);
 });
 
+test('link checkers are not counted as video visits, and every bot list names them', () => {
+  // Google opens each link in a new YouTube description: 2 or 3 "visits" on every video's tag whatever its views.
+  const b = createBrowser();
+  const posted = [];
+  b.window.fetch = (u) => { posted.push(String(u)); return Promise.resolve({ ok: true, json: () => Promise.resolve({}) }); };
+  b.load('assets/account.js');
+  const A = b.window.StudyHubAccount;
+  for (const ua of ['Google-Safety', 'meta-externalagent/1.1', 'Google Web Preview']) {
+    b.window.navigator.userAgent = ua;
+    assert.equal(A.automated(), true, ua);
+    posted.length = 0;
+    A.trackRef('yt-calico-cat', 'visit');
+    assert.equal(posted.filter((u) => u.includes('track_ref')).length, 0, ua);
+  }
+  b.window.navigator.userAgent = 'Mozilla/5.0 Version/26.5 Mobile Safari/604.1';
+  assert.equal(A.automated(), false);
+  for (const f of ['assets/analytics.js', 'assets/account.js', 'assets/errors.js', 'worker/site/index.js', 'worker/src/umami.js']) {
+    assert.match(readFileSync(f, 'utf8'), /Google-Safety\|externalagent\|Web Preview/, f);
+  }
+});
+
 test('?notrack=1 turns counting off for this browser and leaves the address clean', () => {
   const { b, sent, A } = page('http://localhost/nremt/?notrack=1&x=2');
   A.mount();

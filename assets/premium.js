@@ -1055,6 +1055,8 @@
     // Paid is counted by the Worker's webhook, not by a browser.
     if (step === 'checkout-paid') return;
     var a = window.StudyHubAccount;
+    // Declared crawlers and test browsers are not readers (docs/tracking-plan.md, 2026-12-14).
+    if (a && a.automated && a.automated()) return;
     if (a && a.rpc && course) a.rpc('count_premium_step', { p_course: course, p_step: step });
     // The same step credited to the video that sent this browser, if any.
     var ref = an && an.attributedRef ? an.attributedRef() : null;

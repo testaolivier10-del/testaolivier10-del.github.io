@@ -12,7 +12,7 @@ import { fromDatacenter } from '../src/umami.js';
    filter the Umami proxy uses (worker/src/umami.js). Cookies are never forwarded. */
 const PH_API = 'us.i.posthog.com';
 const PH_ASSETS = 'us-assets.i.posthog.com';
-const BOT_UA = /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Lighthouse|PageSpeed|GTmetrix|Prerender|bot\b|crawler|spider/i;
+const BOT_UA = /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Lighthouse|PageSpeed|GTmetrix|Prerender|Google-Safety|externalagent|Web Preview|bot\b|crawler|spider/i;
 
 export async function posthogProxy(request, url, fetchImpl = fetch) {
   const rest = url.pathname.slice('/ingest'.length) || '/';

@@ -26,6 +26,7 @@ questions were hard, where exams were abandoned, or how far notes were read.
 | "How did you find LevlPrep?" one tap, once per browser, after a finished session when the save prompt is not showing; event `heard-from` {answer} | `askSource()`, called from `promptToSave` in `assets/account.js` |
 | Every answered question as anonymous per-day tallies (n, right, seconds, topic) in Supabase, batches of 20, not in Umami | `answer()`, `track_answers` + `question_stats` (`scripts/sql/migrations/2026-10j-question-stats.sql`); every course's answer check passes the id through `LevlPremium.noteAnswer` |
 | Exams left halfway: `exam-quit` {course, mode, at, of, pct, mins} sent as a beacon | `examStart/examEnd`, hooked in NREMT and every AP and A&P exams page |
+| Exams picked up again: `exam-resume` {course, kind, at, of, hours} | `assets/course/exam-save.js` (docs/exam-resume.md), every AP® course and A&P |
 | Notes and lessons: `read` {kind, depth band, active minutes band} | `watchPage()` |
 | `rage-click` {page, el}, `js-error` {page, msg}, `vitals` (LCP, CLS, INP bands, one visit in three) | `watchPage()`, `assets/errors.js` |
 | `exam-date-set` {course, weeks band} | `assets/exam-date.js` |

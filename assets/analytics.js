@@ -420,7 +420,7 @@
     '6ac353e37000f38dc54cdee3ed28f34e498f6978b33ad16409471cd7c2441154',
     '7662e6de54cf228c5781e9b65b74ea942b2fc1156dbc3517fe20a9ca5f3e5d55'
   ];
-  var AUTOMATED_UA = /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Lighthouse|PageSpeed|GTmetrix|Prerender|bot\b|crawler|spider/i;
+  var AUTOMATED_UA = /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Lighthouse|PageSpeed|GTmetrix|Prerender|Google-Safety|externalagent|Web Preview|bot\b|crawler|spider/i;
 
   function automated(){
     try {
