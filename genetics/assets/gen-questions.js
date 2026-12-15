@@ -318,7 +318,7 @@
         if(T2 && input.value.trim() && !vin.value.trim()){ fb.innerHTML = '<p class="gen-small" role="alert">Now type the answer in the second box.</p>'; vin.focus(); return; }
         var resp = T2 ? { expr: input.value, value: askU ? { value: vin.value, unit: uin.value } : vin.value } : input.value;
         var g = grade(q, resp);
-        if(!g.valid){ fb.innerHTML = '<p class="gen-small" role="alert">' + esc(g.error || 'Type the setup.') + '</p>'; (T2 && X() && X().evaluate(input.value, S.bind || {}, S.units || []).ok ? vin : input).focus(); return; }
+        if(!g.valid){ fb.innerHTML = '<p class="gen-small" role="alert">' + esc(g.error || 'Type the setup.') + '</p>'; (T2 && X() && X().gradeSetup(q, input.value).valid ? vin : input).focus(); return; }
         busy = true;
         explain(function(){
           var mark = function(v){ return v ? '<span class="gen-mark ok">Right</span>' : '<span class="gen-mark no">Not yet</span>'; };

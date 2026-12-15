@@ -1,6 +1,6 @@
-// Every AP Environmental Science browser script must parse. A syntax error (an unescaped
+// Every Genetics browser script must parse. A syntax error (an unescaped
 // apostrophe in a string, say) stops a whole page from loading, and no other
-// test loads every file (docs/genetics-reviews/exams.md).
+// test loads every file.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';

@@ -206,7 +206,7 @@ export function renderMath(v, onError = msg => { throw new Error(msg); }) {
    number, or throws. */
 export const FROM_FNS = Calc.FNS.slice();
 export function fromValue(from) {
-  if (!from || !FROM_FNS.includes(from.fn)) throw new Error(`from.fn must be one of ${FROM_FNS.join(', ')}`);
+  if (!from || !FROM_FNS.includes(from.fn)) throw new Error(`from.fn "${from && from.fn}" must be one of ${FROM_FNS.join(', ')}`);
   return Calc.evaluate(from);
 }
 

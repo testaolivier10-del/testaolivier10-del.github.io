@@ -122,7 +122,7 @@ export function panelConfig(key) {
      Organic Chemistry's three exams (ex3). */
   if (key === 'genetics') return {
     course: 'genetics', family: 'ap', glob: 'Gen', note: 'Chapters 1 and 2 are unlimited.', dir: 'genetics', ex3: true,
-    formats: fmt(['q', 'exam', 'cards', 'frq']), unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
     from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
     examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
     store: { prefs: 'genetics_prefs_v1', cards: 'genetics_flashcards_v1' },

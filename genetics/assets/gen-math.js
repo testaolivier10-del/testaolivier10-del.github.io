@@ -276,8 +276,8 @@
         return '<mrow>' + (n.open ? '<mo fence="true" stretchy="true">' + esc(n.open) + '</mo>' : '') + ml(n.a) + (n.close ? '<mo fence="true" stretchy="true">' + esc(n.close) + '</mo>' : '') + '</mrow>';
       case 'table': {
         var rowsMl = n.rows.map(function(r){ return '<mtr>' + r.map(function(c){ return '<mtd>' + ml(c) + '</mtd>'; }).join('') + '</mtr>'; }).join('');
-        if(n.gen === 'cases') return '<mrow><mo stretchy="true">{</mo><mtable columnalign="left left" columnspacing="1em">' + rowsMl + '</mtable></mrow>';
-        if(n.gen === 'aligned') return '<mtable columnalign="right left" columnspacing="0" displaystyle="true">' + rowsMl + '</mtable>';
+        if(n.env === 'cases') return '<mrow><mo stretchy="true">{</mo><mtable columnalign="left left" columnspacing="1em">' + rowsMl + '</mtable></mrow>';
+        if(n.env === 'aligned') return '<mtable columnalign="right left" columnspacing="0" displaystyle="true">' + rowsMl + '</mtable>';
         return '<mtable>' + rowsMl + '</mtable>';
       }
       case 'scripts': {

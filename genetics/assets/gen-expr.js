@@ -15,6 +15,7 @@
      GenExpr.evaluate(str, bind, units?) -> { ok, value, tree, tex, dims, error }
      GenExpr.dims(tree), dimText(dims), used(tree) -> { names, numbers, units }
      GenExpr.gradeSetup(item, typed) -> { valid, correct, valueOk, structOk, notes, mistake, value }
+       (a bare answer such as 9/16 where the key has an operation: valid false, bare true, never graded)
        graded by value and by structure: mustUse, mustNotUse, parens (a difference in brackets before it is
        divided) and units (unit: the answer's unit; requireUnits: the setup shows them). */
 (function(root){
@@ -579,13 +580,24 @@
      be in brackets; on by default when the key has one), times100?: true,
      requireUnits?: true, mistakes?: [{ expr, why }], tol? } }. Value first
      (relative 1e-6, ignoring units), then structure. */
-  function gradeSetup(item, typed){
+  /* Only an answer: a number, a percent or one fraction (9/16), in any brackets, with or without its unit. */
+  function bareAnswer(t){
+    while(t && (t.k === 'paren' || t.k === 'neg')) t = t.a;
+    if(!t) return false;
+    if(t.k === 'mul' && t.qty) return bareAnswer(t.a);
+    if(t.k === 'div'){ var a = t.a, b = t.b; while(a.k === 'paren' || a.k === 'neg') a = a.a; while(b.k === 'paren') b = b.a; return a.k === 'num' && b.k === 'num'; }
+    return t.k === 'num';
+  }
+  function gradeSetup(item, typed){ var g = gradeIt(item, typed); if(!g.valid) g.notes = [g.error]; return g; }
+  function gradeIt(item, typed){
     var S = item.setup || {}, bind = S.bind || {}, tol = S.tol || 1e-6, U = S.units || [];
     if(!String(typed == null ? '' : typed).trim()) return { valid: false, correct: false, error: 'Type the expression.' };
     var got = evaluate(String(typed), bind, U);
     if(!got.ok) return { valid: false, correct: false, error: got.error || 'That expression cannot be worked out.' };
     var key = evaluate(String(S.answer), bind, U);
     if(!key.ok) return { valid: false, correct: false, error: 'This item has a broken key.' };
+    // The answer alone is not a setup: ask for the work and leave the question open (unless the key is one value too).
+    if(bareAnswer(got.tree) && !bareAnswer(key.tree)) return { valid: false, correct: false, bare: true, error: 'That is only an answer. Type the setup that gives it, like 3/4 * 1/2.' };
     function close(a, b){ return Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b)); }
     var notes = [], mistake = null, valueOk = close(got.value, key.value);
     if(!valueOk){

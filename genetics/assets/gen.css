@@ -175,14 +175,11 @@ a.gen-tag:hover{text-decoration:underline;}
 .gen-credit{display:block;font-size:12px;margin-top:3px;}
 .gen-figimg{position:relative;display:inline-block;max-width:100%;}
 .gen-figimg img{display:block;max-width:100%;height:auto;border-radius:10px;background:#fff;}
-/* Dark mode: the diagrams are SVG files drawn on white in the course palette
-   (the Okabe-Ito hues above), shown as <img>, so page tokens cannot reach
-   inside them. Inverting lightness and turning the hue back round keeps every
-   hue in place while light fills go dark and dark strokes and labels go light,
-   the same swap the A&P figures make with their dark tokens; the white ground
-   lands near the dark card surface. Follows the site's theme toggle. */
-:root[data-theme="dark"] .gen-figimg img{filter:invert(.88) hue-rotate(180deg) saturate(1.25) brightness(1.05);}
-@media print{:root[data-theme="dark"] .gen-figimg img{filter:none;}}
+/* Trait colors are the content (white flowers, yellow peas), so a figure is never inverted or dimmed: in dark mode it
+   stays in its true colors on a light card. */
+:root[data-theme="dark"] .gen-figimg img{background:#fff;}
+/* Room around the drawing, except where label masks are placed over it by percent. */
+:root[data-theme="dark"] .gen-figimg:not(.has-masks) img{padding:10px;box-sizing:border-box;}
 .gen-mask{position:absolute;border:0;padding:0;margin:0;background:transparent;cursor:default;color:transparent;border-radius:4px;}
 .gen-mask span{position:absolute;left:-9999px;}
 .gen-labels-hidden .gen-mask{background:var(--gen-mask);outline:2px solid var(--cink);cursor:pointer;}
