@@ -1,5 +1,8 @@
 # Teacher classes (status file)
 
+Free response grading, the gradebook and grade settings changed on 2026-12-15: `docs/grading-2026-12.md` is newer than this
+file wherever they differ (students turn in on the question page, not on join.html).
+
 Free classes for teachers: a teacher makes a class for one course (the ten AP® courses, EMT (NREMT), organic
 chemistry, A&P), students join with a code, the teacher assigns work and sees where every student struggles.
 Research report and owner decisions: the Claude doc "LevlPrep Teacher Interface: Research Report"; approved look: the

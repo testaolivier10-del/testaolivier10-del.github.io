@@ -101,6 +101,14 @@
     s.onload = function(){ if(window.LevlClassView) window.LevlClassView.mount(pageC); };
     document.head.appendChild(s);
   }
+  /* A free response page: where its student turns it in (assets/class/class-frq.js), when one of their classes assigned it. */
+  function frqPage(course){
+    var id = decodeURIComponent(location.pathname.split('/').pop()).replace(/\.html$/, '');
+    if(!mine(course).some(function(c){ return (c.assignments || []).some(function(a){ return a.kind === 'frq' && a.spec && a.spec.frq === id; }); })) return;
+    var go = function(){ window.LevlClassFrq.page(course, id); };
+    if(window.LevlClassFrq){ go(); return; }
+    var s = document.createElement('script'); s.src = '/assets/class/class-frq.js'; s.onload = go; document.head.appendChild(s);
+  }
   function css(){
     if(document.getElementById('lvClassCss')) return;
     var l = document.createElement('link'); l.id = 'lvClassCss'; l.rel = 'stylesheet'; l.href = '/assets/class/class.css';
@@ -161,6 +169,7 @@
         if(!mine(course).length) return;
         css();
         if(isHome()) view();
+        if(/^\/[^\/]+\/frq\/[^\/]+$/.test(location.pathname)) frqPage(course);
         push(course, false);
         if(wired) return;
         wired = true;

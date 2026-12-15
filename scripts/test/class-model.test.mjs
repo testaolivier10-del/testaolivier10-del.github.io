@@ -322,3 +322,44 @@ test('summarize keeps an exam attempt\'s earlier tries for the teacher', () => {
   assert.equal(sum.att.e3.past.length, 1);
   assert.equal(sum.att.e3.past[0].c, 4);
 });
+
+test('a free response the teacher grades: done when turned in, scored only by the teacher', () => {
+  const a = { id: 'f', kind: 'frq', spec: { frq: 'f1', points: 9 }, opens_at: NOW - 9 * DAY, due_at: NOW - 2 * DAY, late_until: NOW + DAY, required: true };
+  const self = { items: {}, exams: [], frq: { f1: { got: 9, of: 9, ts: NOW - 3 * DAY } }, done: { f: NOW - 8 * DAY } };
+  const none = M.status({ ...a, work: null }, self, NOW);
+  assert.equal(none.state, 'not', 'scoring yourself is not turning it in');
+  const sent = M.status({ ...a, work: { at: new Date(NOW - DAY).toISOString(), score: null } }, self, NOW);
+  assert.deepEqual([sent.state, sent.late, sent.lateDays, sent.score], ['done', true, 1, null], 'late by when it was turned in');
+  assert.equal(M.grade(a, sent).why, 'pending');
+  const back = M.status({ ...a, work: { at: NOW - 3 * DAY, score: { got: 6, of: 9 } } }, self, NOW);
+  assert.equal(M.gradeText(a, M.grade(a, back)), '6 / 9');
+});
+
+test('a changed or excused grade beats the rules', () => {
+  const a = { id: 'p', kind: 'practice', spec: { count: 10, grading: { points: 10, late: 20 } }, required: true };
+  const miss = { state: 'missing' };
+  assert.equal(M.grade(a, miss).f, 0);
+  assert.equal(M.gradeText(a, M.grade(a, miss, null, { f: 0.8 })), '8 / 10');
+  const ex = M.grade(a, miss, null, { f: null, excused: true });
+  assert.deepEqual([ex.f, ex.why], [null, 'excused']);
+});
+
+test('the overall grade: weights, dropped lowest, excused and ungraded work', () => {
+  const A = (id, kind, required = true) => ({ id, kind, required, spec: {} });
+  const G = (got, of) => ({ f: got / of, of });
+  const list = [{ a: A('h1', 'practice'), gr: G(4, 10) }, { a: A('h2', 'review'), gr: G(0, 10) }, { a: A('h3', 'mastery'), gr: G(7, 10) },
+    { a: A('t1', 'exam'), gr: G(52, 100) }, { a: A('t2', 'exam'), gr: G(61, 100) }, { a: A('f1', 'frq'), gr: G(5, 9) }, { a: A('f2', 'frq'), gr: { f: null, of: 9 } },
+    { a: A('o', 'practice', false), gr: G(10, 10) }];
+  const r = M.gradeRules({ cats: { hw: { w: 20, d: 1 }, test: { w: 50 }, frq: { w: 30 } } }, 'apbio');
+  const o = M.overallGrade(r, list);
+  assert.deepEqual(Object.keys(o.drop), ['h2'], 'the missing 0 is the lowest');
+  assert.equal(Math.round(o.f * 1000) / 10, 55.9);
+  assert.equal(M.letter(r, o.f), 'F');
+  assert.equal(Math.round(M.overallGrade({ ...r, weighted: false }, list).f * 1000), Math.round((11 + 113 + 5) / 229 * 1000), 'total points');
+  assert.equal(M.overallGrade(r, list.slice(3, 4)).f, 0.52, 'a category with nothing graded is left out of the weights');
+  assert.equal(M.overallGrade(M.gradeRules({ cats: { hw: { w: 20, d: 2 } } }, 'apbio'), list.slice(0, 1)).f, 0.4, 'the only score is never dropped');
+  assert.equal(M.overallGrade(r, []).f, null);
+  const e = M.gradeRules(null, 'nremt');
+  assert.deepEqual([e.cats.map((c) => c.id + c.w).join(), e.post, e.set], ['hw40,test60', 'post', false]);
+  assert.equal(M.letter(M.gradeRules({}, 'apbio'), 0.895), 'A', 'rounds as it is shown');
+});

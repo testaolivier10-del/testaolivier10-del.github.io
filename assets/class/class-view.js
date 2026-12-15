@@ -34,7 +34,7 @@
     var now = Date.now(), sum = M().summarize(st.course, get, now), cu = cur(), g = { todo: [], opt: [], done: [], miss: [] };
     (c.assignments || []).filter(function(a){ return Date.parse(a.opens_at) <= now; }).forEach(function(a){
       var s = M().status(a, sum, now, cu), x = { a: a, s: s };
-      if(s.state === 'done') g.done.push(x);
+      if(s.state === 'done' || s.state === 'excused') g.done.push(x);
       else if(s.state === 'missing'){ if(a.required) g.miss.push(x); }   // closed optional work just drops out
       else if(a.required) g.todo.push(x);
       else g.opt.push(x);
@@ -43,9 +43,11 @@
     g.todo.sort(function(x, y){ return du(x) - du(y); });
     g.done.sort(function(x, y){ return (y.s.doneAt || 0) - (x.s.doneAt || 0); });
     g.miss.sort(function(x, y){ return du(y) - du(x); });
-    var scored = g.done.filter(function(x){ return x.s.score != null; });
+    // A grade the teacher changed by hand counts as they set it; excused work has none.
+    g.done.concat(g.miss).forEach(function(x){ x.f = x.s.state === 'excused' ? null : x.a.change && x.a.change.f != null ? +x.a.change.f : x.s.state === 'done' ? x.s.score : null; });
+    var scored = g.done.filter(function(x){ return x.f != null; });
     return { c: c, now: now, sum: sum, cur: cu, g: g,
-             avg: scored.length ? scored.reduce(function(t, x){ return t + x.s.score; }, 0) / scored.length : null,
+             avg: scored.length ? scored.reduce(function(t, x){ return t + x.f; }, 0) / scored.length : null,
              soon: g.todo.filter(function(x){ var d = du(x); return x.s.late || d - now < 7 * 86400000; }).length,
              tm: cu ? M().topicMastery(sum, cu, now) : null };
   }
@@ -76,7 +78,9 @@
   function bar(p){ return '<div class="lvx-bar"><i style="width:' + Math.max(0, Math.min(100, p)) + '%"></i></div>'; }
   function scoreText(a, s, c){
     if(c && c.hide_scores) return '';   // the teacher keeps scores to themselves (Settings, Class details)
-    if(a.kind === 'frq' && s.frq) return s.frq.got + ' of ' + s.frq.of + ' points';
+    if(s.state === 'excused') return 'Excused';
+    if(a.change && a.change.f != null) return 'Grade ' + M().gradeText(a, M().grade(a, s));
+    if(a.kind === 'frq' && s.frq && !(a.spec && a.spec.grading)) return s.frq.got + ' of ' + s.frq.of + ' points';
     if(s.score == null) return '';
     // The teacher set grading rules (points, completion, late cut): show the grade as the gradebook has it.
     if(a.spec && a.spec.grading && M().grade){ var gr = M().grade(a, s), gt = M().gradeText(a, gr); if(gt) return 'Grade ' + gt + (gr.cut ? ' (' + gr.cut + '% off for lateness)' : ''); }
@@ -91,10 +95,14 @@
   function row(m, x, o){
     o = o || {};
     var a = x.a, s = x.s, c = m.c, ctl = (a.spec && a.spec.controls) || {}, t = '', meta, b;
-    if(s.state === 'done'){
+    if(s.state === 'excused'){
+      meta = 'Excused. You do not need to do this one.'; b = btn('Open', S().href(a), true);
+    } else if(s.state === 'done'){
       if(s.late) t = tag('warn', 'Done, late');
       var sc = scoreText(a, s, c);
-      meta = 'Finished ' + day(s.doneAt) + (s.late && a.due_at ? ', due ' + day(Date.parse(a.due_at)) : '') + (sc ? ' · <b>' + esc(sc) + '</b>' : '');
+      meta = (s.turnedIn ? 'Turned in ' : 'Finished ') + day(s.doneAt) + (s.late && a.due_at ? ', due ' + day(Date.parse(a.due_at)) : '') + (sc ? ' · <b>' + esc(sc) + '</b>' : s.turnedIn && !c.hide_scores ? ' · not graded yet' : '');
+      if(a.work && a.work.again) meta += ' · you can turn in a new answer until ' + day(Date.parse(a.due_at));
+      if(a.work && a.work.score && a.work.score.comment) meta += '<br>“' + esc(a.work.score.comment) + '”';
       if(a.kind === 'exam' || (a.kind === 'practice' && M().tries(a.spec) !== 1)){
         // Tries the teacher allows (spec.tries, 0 = no limit) and which score counts (spec.score).
         var lim = M().tries(a.spec), used = s.tries || 1, rule = a.spec && a.spec.score === 'latest' ? 'latest' : a.spec && a.spec.score === 'avg' ? 'average' : 'best';
@@ -102,7 +110,8 @@
         b = lim && used >= lim ? '' : btn('Try again', S().href(a), true, sure(a));
       } else b = btn('Open again', S().href(a), true, sure(a));
     } else if(s.state === 'missing'){
-      meta = 'Closed ' + (a.due_at ? day(Date.parse(a.due_at)) : '') + (a.kind === 'practice' || a.kind === 'review' ? ' · ' + s.answered + ' of ' + s.total + ' questions' : '');
+      var gm = a.change && a.change.f != null ? scoreText(a, s, c) : '';
+      meta = 'Closed ' + (a.due_at ? day(Date.parse(a.due_at)) : '') + (gm ? ' · <b>' + esc(gm) + '</b>' : '') + (a.kind === 'practice' || a.kind === 'review' ? ' · ' + s.answered + ' of ' + s.total + ' questions' : '');
       b = btn('Open', S().href(a), true);
     } else {
       if(a.required) t = s.late ? tag('late', 'Late') : tag('due', S().dueWords(a.due_at, m.now));
@@ -111,7 +120,7 @@
       else if(a.kind === 'review') meta += s.total ? ' · ' + s.answered + ' of ' + s.total + ' redone' : ' · nothing to redo yet';
       else if(a.kind === 'mastery') meta += ' · ' + (s.met || 0) + ' of ' + s.total + ' topics at the goal';
       else if(a.kind === 'exam' && ctl.timeLimit) meta += ' · ' + ctl.timeLimit + ' minutes' + (ctl.release === 'after_due' ? ' · answers show after the due date' : '');
-      else if(a.kind === 'frq') meta += ' · you write it and send it to ' + esc(c.teacher || 'your teacher');
+      else if(a.kind === 'frq') meta += ' · you write it and turn it in to ' + esc(c.teacher || 'your teacher');
       if(a.kind !== 'exam' && a.kind !== 'frq') meta += topicsLine(a);
       // The grading rules in plain words (owner 2026-12-12): points, tries, late cut.
       var gw = a.spec && a.spec.grading && M().gradingWords ? M().gradingWords(a) : '';
@@ -201,8 +210,8 @@
     var fin = m.g.done, fs = st.older.fin ? fin.length : 5;
     out += card('Finished work', fin.length ? (m.c.hide_scores ? '<p class="lvx-note">' + esc(m.c.teacher || 'Your teacher') + ' shares scores in class, so they are not shown here.</p>' : '') + fin.slice(0, fs).map(function(x, i){
       var sc = scoreText(x.a, x.s, m.c);
-      return '<div class="lvx-frow' + (i ? '' : ' is-first') + '"><div><p class="lvx-t">' + esc(x.a.title) + '</p><p class="lvx-m">' + esc(KIND[x.a.kind]) + ' · ' + esc(day(x.s.doneAt)) + (x.s.late ? ' · late' : '') +
-        '</p></div><b>' + (sc ? esc(sc) : 'Done') + '</b></div>';
+      return '<div class="lvx-frow' + (i ? '' : ' is-first') + '"><div><p class="lvx-t">' + esc(x.a.title) + '</p><p class="lvx-m">' + esc(KIND[x.a.kind]) + (x.s.doneAt ? ' · ' + esc(day(x.s.doneAt)) : '') + (x.s.late ? ' · late' : '') +
+        '</p></div><b>' + (sc ? esc(sc) : x.s.turnedIn ? 'Turned in' : 'Done') + '</b></div>';
     }).join('') + fold('fin', fin.length, 5, 'older') : '<p class="lvx-empty">Nothing finished yet.</p>');
     return out;
   }
@@ -212,7 +221,7 @@
       '<div class="lvx-two"><div><p class="lvx-h">Shared with ' + name + '</p><ul><li>Your ' + esc(C.name) + ' scores, mastery and assignments</li><li>Which questions you miss or flag, and the answers you pick</li><li>When you last studied</li></ul></div>' +
       '<div><p class="lvx-h">Stays private</p><ul><li>Your other courses</li><li>Your streak and study time</li></ul></div></div>' +
       '<div class="lvx-acts"><button type="button" class="lvx-btn is-ghost" data-lvx="leave" data-id="' + esc(c.id) + '">Leave class</button>' +
-      '<a class="lvx-btn is-ghost" href="/join.html">Join another class</a>' + (C.frq === false ? '' : '<a class="lvx-btn is-ghost" href="/join.html#jMineSec">Send a free response draft</a>') + '</div>');
+      '<a class="lvx-btn is-ghost" href="/join.html">Join another class</a></div>');
   }
 
   /* ---- the switch, the side menu, drawing ---- */

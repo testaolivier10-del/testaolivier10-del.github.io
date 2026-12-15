@@ -81,10 +81,13 @@
     return M().status(b, m.summary);
   }
 
+  // teach.js has worked each student out already (a.st, with work turned in, more time and excused work).
+  function standing(a, m){ return (a.st && a.st[m.id]) || stat(a, m); }
+
   /* ============================================================ assignment page */
 
   function remindCard(ctx){
-    var a = ctx.assignment, rows = targets(ctx.rep, a).map(function(m){ return { m: m, s: stat(a, m) }; })
+    var a = ctx.assignment, rows = targets(ctx.rep, a).map(function(m){ return { m: m, s: standing(a, m) }; })
       .filter(function(x){ return x.s.state === 'missing' || x.s.state === 'not'; });
     var list = rows.length ? rows.map(function(x){
       return '<label class="lvt-check lvi-pick"><input type="checkbox" checked data-lvi-who value="' + esc(x.m.id) + '"> ' + esc(x.m.name) +
@@ -112,29 +115,21 @@
       '<div class="lv-btns" id="lviGradeBtns"></div><p class="lv-msg" id="lviGradeMsg" role="status" aria-live="polite"></p></section>';
   }
 
-  function frqCard(ctx){
-    if(ctx.assignment.kind !== 'frq') return '';
-    return '<section class="d5-card lvi" id="lviFrq"><p class="lv-kick">Free response</p><h3 class="lv-h3">Score the answers students sent you</h3>' +
-      '<div id="lviFrqList"><p class="d5-mut">' + (ctx.demo ? 'In a real class, each answer a student sends appears here with the rubric. Tick the points, add a comment, save: the student sees both on their classes page.' : 'Loading…') + '</p></div></section>';
-  }
-
   function assignment(ctx){
     css();
     var n = norm(ctx);
     if(!n.rep || !n.assignment) return '';
     if(!n.full) return '<div class="lvi-wrap" data-lvi-pending="assignment"><p class="d5-mut">Loading reminders and scoring…</p></div>';
-    return '<div class="lvi-wrap">' + remindCard(n) + frqCard(n) + gradesCard(n) + '</div>';
+    return '<div class="lvi-wrap">' + remindCard(n) + gradesCard(n) + '</div>';
   }
 
-  function gradeList(ctx, zero, frqScores){
-    var a = ctx.assignment, out = [];
+  function gradeList(ctx, zero){
+    var a = ctx.assignment, out = [], G = M();
     targets(ctx.rep, a).forEach(function(m){
-      var s = stat(a, m), v = null, fs = frqScores && frqScores[m.id];
-      // The assignment's own rules (points, completion, late cut): LevlClassModel.grade; zero still forces missing to 0.
-      var G = window.LevlClassModel, gr = G && G.grade ? G.grade(a, s, fs && fs.of ? fs : null) : null;
-      if(gr && gr.f != null) v = gr.f;
-      else if(fs && fs.of) v = fs.got / fs.of;
-      else if(s.state === 'done') v = s.score != null ? s.score : 1;
+      // The grade the teacher sees: the assignment's own rules, their free response score, their changes. Zero still forces missing to 0.
+      var s = standing(a, m), gr = (a.gr && a.gr[m.id]) || G.grade(a, s), v = gr.f;
+      if(gr.why === 'excused') return;
+      if(v == null && a.kind !== 'frq' && s.state === 'done') v = s.score != null ? s.score : 1;
       if(v == null && s.state === 'missing' && zero) v = 0;
       if(v != null) out.push({ student: m.id, score: Math.max(0, Math.min(1, v)) });
     });
@@ -151,72 +146,6 @@
     $('lviGradeBtns').innerHTML = btns;
     box.hidden = false;
     syncSlots();
-  }
-
-  /* ---------------------------------------------- free-response scoring */
-
-  var frqState = {};
-  function loadRubric(ctx){
-    var id = ctx.assignment.spec && ctx.assignment.spec.frq;
-    if(!id) return Promise.resolve(null);
-    return fetch('/' + course(ctx.rep).dir + '/assets/frq/' + encodeURIComponent(id) + '.json').then(function(r){ return r.ok ? r.json() : null; }, function(){ return null; });
-  }
-  function scoreForm(ctx, f, w, aiOn){
-    var m = ctx.rep.members.filter(function(x){ return x.id === w.student; })[0] || { name: 'A student who left' };
-    var sc = w.score || {}, pts = sc.points || {};
-    var parts = f.parts.map(function(p){
-      var ans = (w.answers || {})[p.label] || '';
-      return '<div class="lvi-part"><p class="lvi-plabel">(' + esc(p.label) + ') ' + (p.prompt || '') + '</p>' +
-        '<p class="lvi-ans">' + (ans ? esc(ans) : '<i>No answer to this part.</i>') + '</p>' +
-        p.rubric.map(function(r, k){
-          var on = pts[p.label] && pts[p.label][k];
-          return '<label class="lvt-check lvi-pt"><input type="checkbox" data-pt="' + esc(p.label) + ':' + k + '"' + (on ? ' checked' : '') + '> ' + esc(r.point) + '</label><p class="lvi-ai" data-ai="' + esc(p.label) + ':' + k + '"></p>';
-        }).join('') + '</div>';
-    }).join('');
-    var got = sc.of ? sc.got + ' / ' + sc.of : 'Not scored';
-    return '<details class="lvi-sub" data-sub="' + esc(w.student) + '"' + (w.score ? '' : ' open') + '><summary><b>' + esc(m.name) + '</b> <span class="lv-tag">' + esc(got) + '</span></summary>' +
-      parts + '<label class="lv-field"><span>Comment for the student</span><textarea class="lv-in" data-comment rows="3" maxlength="2000">' + esc(sc.comment || '') + '</textarea></label>' +
-      '<div class="lv-btns">' + (aiOn ? '<button type="button" class="lv-btn is-sm is-ghost" data-lvi-act="frq-ai">AI first pass</button>' : '') +
-      '<button type="button" class="lv-btn is-sm" data-lvi-act="frq-save">Save score and comment</button></div><p class="lv-msg" role="status" aria-live="polite"></p></details>';
-  }
-  /* Sample class: two made-up answers on the real rubric, one scored, every button off. */
-  function demoFrq(ctx){
-    var list = $('lviFrqList'); if(!list) return;
-    loadRubric(ctx).then(function(rub){
-      if(!rub || !rub.parts || ctx !== CUR) return;
-      var ms = ctx.rep.members.slice(0, 2), work = ms.map(function(m, i){
-        var answers = {}, points = {}, got = 0, of = 0;
-        rub.parts.forEach(function(p){
-          answers[p.label] = 'Sample answer for part ' + p.label + '. In your class, this is what the student wrote on the question page and chose to send you.';
-          points[p.label] = p.rubric.map(function(r, k){ of++; var on = i === 0 && k === 0; if(on) got++; return on; });
-        });
-        return { student: m.id, answers: answers, score: i === 0 ? { points: points, got: got, of: of, comment: 'Good start on the claim. Add the data from the table to support it.' } : null };
-      });
-      list.innerHTML = '<p class="d5-mut"><b>Sample class: nothing is saved.</b> Each answer a student sends appears here with the rubric. Tick the points, add a comment, save: the student sees both on their classes page.</p>' +
-        work.map(function(w){ return scoreForm(ctx, rub, w, false); }).join('');
-      list.querySelectorAll('button, input, textarea').forEach(function(el){ el.disabled = true; });
-    });
-  }
-  function wireFrq(ctx, f){
-    var list = $('lviFrqList'); if(!list || ctx.demo) return;
-    Promise.all([loadRubric(ctx), A().rpcData('teach_frq_work', { p_assignment: ctx.assignment.id })]).then(function(r){
-      var rub = r[0], work = Array.isArray(r[1]) ? r[1] : [];
-      frqState = { rubric: rub, work: work, scores: {} };
-      work.forEach(function(w){ if(w.score) frqState.scores[w.student] = w.score; });
-      if(!rub){ list.innerHTML = '<p class="d5-mut">The rubric for this question could not be loaded.</p>'; return; }
-      if(!work.length){ list.innerHTML = '<p class="d5-mut">No answers yet. Students send theirs from <b>Your classes</b> (levlprep.com/join.html) after writing it on the question page.</p>'; return; }
-      list.innerHTML = '<p class="d5-mut">' + plural(work.length, 'answer') + ' sent. Your score and comment show on the student’s classes page as soon as you save.' + (f.frqAi ? ' The AI first pass is a suggestion: check every point before you save.' : '') + '</p>' +
-        work.map(function(w){ return scoreForm(ctx, rub, w, f.frqAi); }).join('');
-    }, function(){ list.innerHTML = '<p class="d5-mut">Scoring is not open yet (the database update for it has not been applied).</p>'; });
-  }
-  function collect(box){
-    var points = {}, got = 0, of = 0;
-    frqState.rubric.parts.forEach(function(p){ points[p.label] = p.rubric.map(function(){ return false; }); });
-    box.querySelectorAll('[data-pt]').forEach(function(i){
-      var k = i.getAttribute('data-pt').split(':'); of++;
-      if(i.checked){ points[k[0]][+k[1]] = true; got++; }
-    });
-    return { points: points, got: got, of: of, comment: box.querySelector('[data-comment]').value.trim() };
   }
 
   /* ============================================================ settings */
@@ -391,7 +320,7 @@
       api('/class/google/post', { class: id, assignment: a.id }).then(function(r){ msg($('lviGradeMsg'), r.already ? 'Already in Classroom.' : 'Posted to Google Classroom.'); }, function(e){ msg($('lviGradeMsg'), errText(e), true); }).then(function(){ busy(false); });
     }
     if(name === 'gc-grades' || name === 'lti-grades'){
-      var grades = gradeList(ctx, $('lviZero') && $('lviZero').checked, frqState.scores);
+      var grades = gradeList(ctx, $('lviZero') && $('lviZero').checked);
       if(!grades.length){ msg($('lviGradeMsg'), 'No finished work to send yet.', true); return; }
       if(!confirm('Send ' + plural(grades.length, 'grade') + ' to ' + (name === 'gc-grades' ? 'Google Classroom' : 'your LMS') + '? Grades already there are replaced.')) return;
       busy(true); msg($('lviGradeMsg'), 'Sending…');
@@ -399,34 +328,11 @@
         msg($('lviGradeMsg'), 'Sent ' + plural(r.sent, 'grade') + '.' + (r.skipped.length ? ' ' + r.skipped.length + ' not sent: students not matched yet' + (name === 'gc-grades' ? ' (check the roster in Settings)' : ' (they need to open it once from the LMS)') + '.' : '') + (name === 'gc-grades' ? ' Return them to students in Classroom.' : ''));
       }, function(e){ msg($('lviGradeMsg'), errText(e), true); }).then(function(){ busy(false); });
     }
-    if(name === 'frq-ai' || name === 'frq-save'){
-      var box = btn.closest('[data-sub]'), student = box.getAttribute('data-sub'), out = box.querySelector('.lv-msg');
-      if(name === 'frq-ai'){
-        busy(true); msg(out, 'Reading the answer…');
-        api('/class/frq/ai', { class: id, assignment: a.id, student: student }).then(function(r){
-          msg(out, 'Suggested points are ticked. Check each one, then save.');
-          (r.parts || []).forEach(function(p){ p.points.forEach(function(pt, k){
-            var i = box.querySelector('[data-pt="' + p.label + ':' + k + '"]'), n = box.querySelector('[data-ai="' + p.label + ':' + k + '"]');
-            if(i) i.checked = !!pt.earned;
-            if(n) n.textContent = 'AI: ' + (pt.reason || '') + (pt.quote ? ' “' + pt.quote + '”' : '');
-          }); });
-        }, function(e){ msg(out, errText(e), true); }).then(function(){ busy(false); });
-      } else {
-        var sc = collect(box);
-        busy(true);
-        A().rpcData('teach_frq_score', { p_assignment: a.id, p_student: student, p_score: sc }).then(function(ok){
-          if(!ok){ msg(out, 'Not saved. The student may have sent a new answer; reload the page.', true); return; }
-          frqState.scores[student] = sc;
-          box.querySelector('summary .lv-tag').textContent = sc.got + ' / ' + sc.of;
-          msg(out, 'Saved. The student can see it now.');
-        }, function(){ msg(out, 'Not saved. Try again.', true); }).then(function(){ busy(false); });
-      }
-    }
   }
 
   /* The assignment page has a slot for each card (Remind and Send grades open from buttons; free-response scoring
      sits under the students). Move each card there, and show a button only when its card is there and not hidden. */
-  var SLOTS = { lviRemind: 'lvtSlotRemind', lviGrades: 'lvtSlotGrades', lviFrq: 'lvtSlotFrq' };
+  var SLOTS = { lviRemind: 'lvtSlotRemind', lviGrades: 'lvtSlotGrades' };
   function place(){
     Object.keys(SLOTS).forEach(function(k){ var card = $(k), slot = $(SLOTS[k]); if(card && slot && card.parentNode !== slot){ slot.innerHTML = ''; slot.appendChild(card); } });
     syncSlots();
@@ -459,7 +365,7 @@
     wireRest(n);
   }
   function wireRest(ctx){
-    if(ctx.demo){ if(ctx.assignment && ctx.assignment.kind === 'frq') demoFrq(ctx); return; }
+    if(ctx.demo) return;
     features().then(function(f){
       if(ctx !== CUR) return;
       if(!f.reminders && $('lviRemind')){
@@ -467,10 +373,10 @@
         if(r){ r.disabled = true; msg($('lviRemindMsg'), 'Reminder emails are not switched on yet.'); }
       }
       if(!f.reports){ var l = document.querySelector('[data-lvi-act="fam-link"]'); if(l) l.disabled = true; }
-      if(ctx.assignment){ wireFrq(ctx, f); wireGrades(ctx, f); }
+      if(ctx.assignment)wireGrades(ctx, f);
       if(f.google && isOwner(ctx) && ($('lviGoogle') || $('lviGrades'))) wireGoogle(ctx);
     });
   }
 
-  window.LevlTeachIntegrations = { settings: settings, assignment: assignment, student: student, wire: wire, gradeList: function(c, z, f){ return gradeList(norm(c), z, f); } };
+  window.LevlTeachIntegrations = { settings: settings, assignment: assignment, student: student, wire: wire, api: api, features: features, gradeList: function(c, z){ return gradeList(norm(c), z); } };
 })();
