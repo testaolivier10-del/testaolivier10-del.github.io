@@ -65,6 +65,8 @@ Umami stays until PostHog has run 4 weeks side by side; then decide whether to d
 2. On leaving the Premium page without buying: "What stopped you?" (price, not sure it helps, just looking,
    other).
 3. Day 7 for returning visitors: "What do you use LevlPrep for?" (class, AP exam, NREMT, other).
+   Stopped 2026-12-14 (owner): the path setup asks the same thing, so read `path_made` by `use` (class, self,
+   learn, cram, unsure) and course instead.
 
 ## How it is wired
 
