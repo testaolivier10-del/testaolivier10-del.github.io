@@ -5213,7 +5213,7 @@ async function classPublicRoute(request, env, path) {
    only). Nothing about the person is stored: the daily count is keyed by ChatGPT's anonymous subject id in the
    edge cache for one day. */
 
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.3.0';
 const APP_WIDGET_URI = 'ui://widget/levlprep-practice-v1.html';
 const APP_WIDGET_MIME = 'text/html;profile=mcp-app';
 const APP_FREE_PER_DAY = 15;
@@ -5424,6 +5424,48 @@ async function appSaveSeen(user, course, topic, ids) {
   await appCachePut('seen/' + user + '/' + course + '/' + topic, JSON.stringify(ids.slice(-300)), 30 * 86400);
 }
 
+/* Memory across chats (docs/chatgpt-app.md, owner 2026-12-14): every checked answer is stored against the scrambled
+   user key in Supabase app_progress (scripts/sql/migrations/2026-12a-app-progress.sql), so study_plan and review
+   mode know what this student missed in earlier chats. ChatGPT gives a stable anonymous id per user; clients
+   without one get a key per connection, so their memory lasts as long as the connection. */
+function appSbReady(env) { return !!(env && env.SUPABASE_URL && env.SUPABASE_SERVICE_KEY); }
+async function appSb(env, path, init) {
+  const r = await fetch(env.SUPABASE_URL + path, { ...init, headers: { apikey: env.SUPABASE_SERVICE_KEY, Authorization: 'Bearer ' + env.SUPABASE_SERVICE_KEY, 'Content-Type': 'application/json', ...((init && init.headers) || {}) } });
+  if (!r.ok) throw new Error('supabase ' + r.status);
+  const t = await r.text();
+  return t ? JSON.parse(t) : null;
+}
+async function appHistory(env, user, course) {
+  if (!user || !appSbReady(env)) return [];
+  const q = '/rest/v1/app_progress?select=course,topic,qid,right_n,wrong_n,last_ok,last_at&user_key=eq.' + encodeURIComponent(user) +
+    (course ? '&course=eq.' + encodeURIComponent(course) : '') + '&order=last_at.desc&limit=2000';
+  try { return (await appSb(env, q)) || []; } catch { return []; }
+}
+/* A token the card sends back with its results, so answers are stored for the user the questions were shown to. */
+async function appSign(env, user) {
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode('levlprep-app-rt:' + (env.SUPABASE_SERVICE_KEY || 'dev')), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(user));
+  return user + '.' + [...new Uint8Array(sig)].slice(0, 16).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function appVerify(env, token) {
+  const t = String(token || ''); const dot = t.lastIndexOf('.');
+  if (dot < 8) return null;
+  const user = t.slice(0, dot);
+  return (await appSign(env, user)) === t ? user : null;
+}
+/* Per topic: answered, right, missed now (last answer wrong). */
+function appSummarize(rows) {
+  const topics = new Map();
+  for (const r of rows) {
+    const k = r.course + '|' + r.topic;
+    const t = topics.get(k) || { course: r.course, topic: r.topic, answered: 0, right: 0, missed: 0, last: r.last_at };
+    t.answered += r.right_n + r.wrong_n; t.right += r.right_n; if (!r.last_ok) t.missed++;
+    if (r.last_at > t.last) t.last = r.last_at;
+    topics.set(k, t);
+  }
+  return [...topics.values()].map((t) => ({ ...t, pct: t.answered ? Math.round((100 * t.right) / t.answered) : 0 }));
+}
+
 function appDifficulty(text, explicit) {
   if (explicit === 'easy') return 1; if (explicit === 'medium') return 2; if (explicit === 'hard') return 3;
   if (explicit === 'mixed') return 0;
@@ -5481,9 +5523,25 @@ function appTools(v2) {
     name: 'practice_questions',
     title: 'Practice with LevlPrep questions',
     description: 'Show 1 to 5 LevlPrep practice questions in an interactive card where the student picks an answer, checks it and sees why every choice is right or wrong. Use it whenever a student wants to practice, be quizzed or test themselves on a topic in one of LevlPrep\'s courses. Give course and topic from search_topics, or a query. The answers are only in the card: do not state the correct answers in your reply, let the student work through the card.',
-    inputSchema: { type: 'object', properties: { course: { type: 'string', enum: APP_COURSE_KEYS }, topic: { type: 'string', description: 'Topic id from search_topics.' }, query: { type: 'string', description: 'What to practice, when no topic id is known.' }, count: { type: 'integer', minimum: 1, maximum: APP_MAX_PER_CALL, description: 'How many questions, default 3.' } }, additionalProperties: false },
+    inputSchema: { type: 'object', properties: { course: { type: 'string', enum: APP_COURSE_KEYS }, topic: { type: 'string', description: 'Topic id from search_topics.' }, query: { type: 'string', description: 'What to practice, when no topic id is known.' }, count: { type: 'integer', minimum: 1, maximum: APP_MAX_PER_CALL, description: 'How many questions, default 3.' }, mode: { type: 'string', enum: ['new', 'review'], description: 'new (default): questions the student has not seen yet. review: questions this student got wrong before, in this chat or earlier ones (for "review my mistakes", "what did I miss").' } }, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: false, openWorldHint: false },
-    _meta: { ui: { resourceUri: APP_WIDGET_URI }, 'openai/outputTemplate': APP_WIDGET_URI, 'openai/toolInvocation/invoking': 'Getting questions…', 'openai/toolInvocation/invoked': 'Questions ready' },
+    _meta: { ui: { resourceUri: APP_WIDGET_URI }, 'openai/outputTemplate': APP_WIDGET_URI, 'openai/toolInvocation/invoking': 'Getting questions…', 'openai/toolInvocation/invoked': 'Questions ready', 'openai/widgetAccessible': true },
+  };
+  practice.description += ' LevlPrep remembers each student\'s answers across chats: new questions never repeat ones already seen, and mode "review" brings back the ones they got wrong.';
+  const plan = {
+    name: 'study_plan',
+    title: 'See what to study next',
+    description: 'Show what this student has practiced with LevlPrep across all their chats: accuracy per topic, the topics they are weakest in, how many missed questions are waiting for review, and what to study next on the LevlPrep path. Use it when the student asks how they are doing, what to study today, what they should review, or what they keep getting wrong. Then offer practice_questions (mode review for their misses, or a weak or next topic).',
+    inputSchema: { type: 'object', properties: { course: { type: 'string', enum: APP_COURSE_KEYS, description: 'Optional: one course only.' } }, additionalProperties: false },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  };
+  const record = {
+    name: 'record_results',
+    title: 'Save practice results',
+    description: 'Used by the LevlPrep practice card to save which questions the student got right or wrong. Not for the assistant.',
+    inputSchema: { type: 'object', properties: { token: { type: 'string' }, course: { type: 'string', enum: APP_COURSE_KEYS }, results: { type: 'array', maxItems: 10, items: { type: 'object', properties: { id: { type: 'string' }, topic: { type: 'string' }, ok: { type: 'boolean' } }, required: ['id', 'ok'] } } }, required: ['token', 'course', 'results'], additionalProperties: false },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+    _meta: { ui: { visibility: ['app'] }, 'openai/visibility': 'private', 'openai/widgetAccessible': true },
   };
   if (v2) {
     practice.description += ' Use difficulty when the student asks for easier or harder questions, and question_ids to repeat questions the student missed (the card reports them).';
@@ -5507,6 +5565,8 @@ function appTools(v2) {
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
     practice,
+    plan,
+    record,
   ];
 }
 
@@ -5552,13 +5612,60 @@ async function appCall(env, name, args, reqMeta, ctx, session) {
     text += `\n\nBase your explanation on this summary, keep it focused, and include the notes link${out.video ? ' and mention the video' : ''}. Do not write a quiz of your own: if the student wants to practice, call practice_questions${t.q ? ` with course ${t.c} and topic ${t.t}` : ''}.`;
     return appText(text, out);
   }
+  if (name === 'record_results') {
+    const who = await appVerify(env, args.token);
+    if (!who || !APP_COURSE_KEYS.includes(args.course) || !Array.isArray(args.results)) return appText('Not saved.', { saved: 0 });
+    const rows = args.results.slice(0, 10).filter((r) => r && typeof r.id === 'string' && typeof r.ok === 'boolean')
+      .map((r) => ({ course: args.course, topic: String(r.topic || '').slice(0, 120), qid: r.id.slice(0, 160), ok: r.ok }));
+    if (!rows.length || !appSbReady(env)) return appText('Not saved.', { saved: 0 });
+    try { await appSb(env, '/rest/v1/rpc/app_record', { method: 'POST', body: JSON.stringify({ p_user: who, p_rows: rows }) }); } catch { return appText('Not saved.', { saved: 0 }); }
+    appTrack(ctx, who, 'app_record', { course: args.course, n: rows.length, right: rows.filter((r) => r.ok).length });
+    return appText('Saved.', { saved: rows.length });
+  }
+  if (name === 'study_plan') {
+    const course = args.course && APP_COURSE_KEYS.includes(args.course) ? args.course : null;
+    const rows = await appHistory(env, user, course);
+    appTrack(ctx, user, 'app_plan', { course: course || 'any', answered: rows.length });
+    if (!rows.length) {
+      return appText(`No LevlPrep practice saved for this student yet${course ? ' in ' + (appCourse(index, course) || {}).name : ''}. LevlPrep keeps track from the first practice set on, across chats. Ask which course they are studying (or use the one they named) and start with practice_questions; after a set or two, study_plan will show their weak topics and the questions to review.`, { answered: 0, topics: [] });
+    }
+    const sum = appSummarize(rows).sort((a, b) => (a.last < b.last ? 1 : -1));
+    const name = (t) => { const x = findTopic(t.course, t.topic); return x ? x.n : t.topic.replace(/-/g, ' '); };
+    const cname = (k) => (appCourse(index, k) || {}).name || k;
+    const weak = sum.filter((t) => t.answered >= 3).sort((a, b) => a.pct - b.pct).slice(0, 3);
+    const missed = rows.filter((r) => !r.last_ok).length;
+    const courses = [...new Set(sum.map((t) => t.course))];
+    const lastTopic = sum[0] ? findTopic(sum[0].course, sum[0].topic) : null;
+    const nextUp = lastTopic && (lastTopic.nx || []).map((id) => findTopic(lastTopic.c, id)).find((x) => x && x.q > 0 && !sum.some((t) => t.course === x.c && t.topic === x.t));
+    const total = rows.reduce((a, r) => a + r.right_n + r.wrong_n, 0), right = rows.reduce((a, r) => a + r.right_n, 0);
+    const out = { answered: total, pct: total ? Math.round((100 * right) / total) : 0, missed_to_review: missed, courses: courses.map(cname),
+      topics: sum.slice(0, 12).map((t) => ({ course: t.course, topic: t.topic, title: name(t), answered: t.answered, pct: t.pct, missed: t.missed })),
+      weakest: weak.map((t) => ({ course: t.course, topic: t.topic, title: name(t), pct: t.pct, answered: t.answered })),
+      next_on_path: nextUp ? { course: nextUp.c, topic: nextUp.t, title: nextUp.n } : undefined,
+      path_url: appLink(appCourse(index, courses[0]).path, 'plan') };
+    let text = `LevlPrep progress for this student (all their chats${course ? ', ' + cname(course) : ''}): ${total} questions answered, ${out.pct}% right, ${missed} missed question${missed === 1 ? '' : 's'} waiting for review.\n`;
+    text += 'By topic, most recent first: ' + out.topics.map((t) => `${t.title} (${cname(t.course)}) ${t.pct}% of ${t.answered}${t.missed ? ', ' + t.missed + ' to review' : ''}`).join('; ') + '.\n';
+    if (weak.length) text += 'Weakest: ' + weak.map((t) => `${name(t)} ${t.pct}%`).join(', ') + '.\n';
+    if (nextUp) text += `Next on the LevlPrep path after ${lastTopic.n}: ${nextUp.n} (course ${nextUp.c}, topic ${nextUp.t}).\n`;
+    text += `\nGive the student a short plan from this (two or three lines): ${missed ? 'first review their missed questions with practice_questions mode review, ' : ''}${weak.length ? 'then their weakest topic, ' : ''}${nextUp ? 'then the next topic on the path. ' : ''}Offer to start the first step now. Do not invent numbers that are not above.`;
+    return appText(text, out);
+  }
   if (name === 'practice_questions') {
     const count = Math.max(1, Math.min(APP_MAX_PER_CALL, Number(args.count) || 3));
     const diff = appDifficulty((args.query || '') + ' ' + (args.topic || ''), v2 ? args.difficulty : undefined);
     let course = appGuessCourse(args.course, args.query);
     let topic = course && args.topic ? index.topics.find((x) => x.c === course && x.t === args.topic && x.q > 0) : null;
     let note = '';
-    if (!topic) {
+    const review = args.mode === 'review';
+    let reviewRows = null;
+    if (review) {
+      const hist = (await appHistory(env, user, course)).filter((r) => !r.last_ok && (!topic || r.topic === topic.t || (topic.b || []).length));
+      if (!hist.length) return appText(`This student has no missed LevlPrep questions to review${course ? ' in ' + (appCourse(index, course) || {}).name : ''} yet. Offer a new set with practice_questions instead (mode new), or study_plan to see their progress.`, { review: true, count: 0 });
+      if (!course) course = hist[0].course;
+      reviewRows = hist.filter((r) => r.course === course);
+      if (!topic) topic = findTopic(course, reviewRows[0].topic) || index.topics.find((x) => x.c === course && x.q > 0);
+    }
+    if (!topic && !review) {
       const found = appSearch(index, args.query || args.topic || '', course, 10);
       topic = found.find((t) => t.q > 0) || null;
       if (topic && found[0] && found[0] !== topic) note = ` The closest topic, ${found[0].n}, has no practice questions yet, so these are from ${topic.n}.`;
@@ -5574,10 +5681,12 @@ async function appCall(env, name, args, reqMeta, ctx, session) {
     const next = (topic.nx || []).map((id) => findTopic(course, id)).filter(Boolean).map((x) => ({ topic: x.t, title: x.n, url: appLink(x.u, 'practice') }));
     const base = { course, course_name: c.name, topic: topic.t, topic_title: topic.n, links, next, v2: v2 || undefined };
     let chosen;
-    const wantIds = v2 && Array.isArray(args.question_ids) ? args.question_ids.slice(0, APP_MAX_PER_CALL).map(String) : null;
+    const wantIds = reviewRows ? reviewRows.map((r) => r.qid).slice(0, 40) : (v2 && Array.isArray(args.question_ids) ? args.question_ids.slice(0, APP_MAX_PER_CALL).map(String) : null);
     if (wantIds && wantIds.length) {
       const all = Object.values(bank.q).flat();
-      chosen = wantIds.map((id) => all.find((q) => q.id === id)).filter(Boolean);
+      const byId = new Map(all.map((q) => [q.id, q]));
+      chosen = wantIds.map((id) => byId.get(id)).filter((q) => q && (v2 || !q.f)).slice(0, count);
+      if (reviewRows) { base.review = true; base.topic_title = 'Review: questions you missed'; }
     }
     const quota = await appQuota(user, Math.min(count, (chosen || pool).length));
     if (!quota.allowed) {
@@ -5586,13 +5695,15 @@ async function appCall(env, name, args, reqMeta, ctx, session) {
     }
     let reset = false;
     if (!chosen) {
-      const seen = await appSeen(user, course, topic.t);
+      const hist = await appHistory(env, user, course);
+      const seen = [...new Set((await appSeen(user, course, topic.t)).concat(hist.map((r) => r.qid)))];
       ({ picked: chosen, reset } = appPick(pool, quota.allowed, seen, diff));
       await appSaveSeen(user, course, topic.t, (reset ? [] : seen).concat(chosen.map((q) => q.id)));
     }
     chosen = chosen.slice(0, quota.allowed);
     const picked = chosen.map((q) => {
-      const o = { id: q.id, k: q.k || 's', q: q.q, o: q.o, c: q.c, w: q.w, ow: q.ow, d: q.d || 2, m: q.m || 0 };
+      const rr = reviewRows && reviewRows.find((r) => r.qid === q.id);
+      const o = { id: q.id, t: rr ? rr.topic : topic.t, k: q.k || 's', q: q.q, o: q.o, c: q.c, w: q.w, ow: q.ow, d: q.d || 2, m: q.m || 0 };
       if (q.a) o.a = q.a;
       if (q.v) o.v = q.v;
       if (q.x) { o.x = q.x; o.g = q.g; }
@@ -5605,13 +5716,13 @@ async function appCall(env, name, args, reqMeta, ctx, session) {
     // it invented a "topics covered" list). The question only, never the choices or the answer.
     const stem = (q) => { const t = String(q.q).replace(/<annotation[\s\S]*?<\/annotation>/g, '').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); return t.length > 140 ? t.slice(0, 137) + '…' : t; };
     const kinds = { s: '', m: ' (select all that apply)', n: ' (type a number)', o: ' (put in order)', p: ' (predict each change)', e: ' (type an expression)' };
-    const fewer = picked.length < count ? ` This topic has ${pool.length < count ? 'only ' + pool.length + ' questions' : 'fewer questions left today'}, so the set has ${picked.length}.` : '';
+    const fewer = !reviewRows && picked.length < count ? ` This topic has ${pool.length < count ? 'only ' + pool.length + ' questions' : 'fewer questions left today'}, so the set has ${picked.length}.` : '';
     const level = diff ? ` Difficulty: ${['', 'easier', 'medium', 'harder'][diff]} questions${pool.some((q) => (q.d || 2) === diff) ? '' : ' (this topic has none at that level, so a mix)'}.` : '';
     return appText(
-      `Showing ${picked.length} practice question${picked.length > 1 ? 's' : ''} on ${topic.n} (${c.name}) in the card.${note}${fewer}${level}${reset ? ' The student has seen every question on this topic recently, so some repeat.' : ''} The questions ask:\n` +
+      (reviewRows ? `Showing ${picked.length} question${picked.length > 1 ? 's' : ''} this student got wrong before (${c.name}, ${reviewRows.length} waiting in all), so they can try again.` : `Showing ${picked.length} practice question${picked.length > 1 ? 's' : ''} on ${topic.n} (${c.name}) in the card.`) + `${note}${fewer}${level}${reset ? ' The student has seen every question on this topic recently, so some repeat.' : ''} The questions ask:\n` +
         picked.map((q, k) => `${k + 1}. ${stem(q)}${kinds[q.k]}`).join('\n') +
-        `\n\nReply in one or two short sentences that point the student to the card above. Do not list topics, do not restate or summarize these questions, do not write questions of your own, and do not answer or hint at the answers (they are only in the card). When the student finishes, the card tells you the score and which questions were missed: then offer to explain those or to practice them again.`,
-      { ...base, count: picked.length, left_today: quota.left },
+        `\n\nReply in one or two short sentences that point the student to the card above. Do not list topics, do not restate or summarize these questions, do not write questions of your own, and do not answer or hint at the answers (they are only in the card). When the student finishes, the card tells you the score and which questions were missed: then offer to explain those or to practice them again. LevlPrep saves every answer, so in this or a later chat study_plan shows their progress and practice_questions with mode review brings back what they missed.`,
+      { ...base, count: picked.length, left_today: quota.left, rt: user ? await appSign(env, user) : undefined },
       { questions: picked },
     );
   }
@@ -5753,7 +5864,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     if(!qs.length){app.innerHTML=head()+'<div class="body empty">No questions to show.</div>';size();return;}
     if(i>=qs.length){
       var right=results.filter(function(r){return r.ok;}).length, miss=results.filter(function(r){return !r.ok;});
-      var h=head()+'<div class="body end"><h2>'+right+' of '+qs.length+' right</h2><p>'+(right===qs.length?'All correct. Keep it fresh with a few more on LevlPrep.':'Your misses are the best thing to review next.')+'</p>';
+      var h=head()+'<div class="body end"><h2>'+right+' of '+qs.length+' right</h2><p>'+(right===qs.length?'All correct. Keep it fresh with a few more on LevlPrep.':'Your misses are the best thing to review next.')+'</p>'+(data.rt?'<p class="n" style="margin-top:-6px">Saved. In any chat, ask LevlPrep what to study next or to review what you missed.</p>':'');
       if(miss.length)h+='<ol class="miss">'+miss.map(function(r){return '<li>'+esc(r.stem)+'</li>';}).join('')+'</ol><div class="row" style="margin:0 0 14px"><div class="left"><button class="btn alt" id="retry">Retry the '+miss.length+' I missed</button><button class="btn alt" id="explain">Explain my misses</button>'+(data.v2?'<button class="btn alt" id="more">More questions</button>':'')+'</div></div>';
       else if(data.v2)h+='<div class="row" style="margin:0 0 14px"><div class="left"><button class="btn alt" id="more">More questions</button></div></div>';
       app.innerHTML=h+links()+'</div>';
@@ -5816,7 +5927,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     err=''; checked=true;
     results[i]={n:i+1,id:q.id,ok:ok,stem:plain(q.q),chose:chosenText(q),answer:answerText(q)};
     live.textContent=ok?'Correct.':'Not quite. The answer is '+answerText(q)+'.';
-    draw(); report(false);
+    draw(); report(false); save(q,ok);
+  }
+  function save(q,ok){
+    if(!data||!data.rt)return;
+    var args={token:data.rt,course:data.course,results:[{id:q.id,topic:q.t||data.topic||'',ok:!!ok}]};
+    try{if(window.openai&&window.openai.callTool){window.openai.callTool('record_results',args).catch(function(){});return;}}catch(e){}
+    rpc('tools/call',{name:'record_results',arguments:args});
   }
   function doNext(){i++;reset();draw();if(i>=qs.length)report(true);}
   function hint(){

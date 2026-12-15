@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { appSearch, appGuessCourse, appDifficulty, appPick, appNorm } from '../../worker/src/chatgpt-app.js';
+import { appSearch, appGuessCourse, appDifficulty, appPick, appNorm, appSummarize } from '../../worker/src/chatgpt-app.js';
 
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'levlapp-'));
 execFileSync('node', ['scripts/build-chatgpt-app.mjs', '--out=' + OUT], { stdio: 'pipe' });
@@ -71,4 +71,16 @@ test('a set brings unseen questions, one per shared table, easier first', () => 
   for (let i = 1; i < picked.length; i++) assert.ok(picked[i - 1].d <= picked[i].d);
   const hard = appPick(pool, 2, [], 3).picked;
   assert.ok(hard.every((q) => q.d === 3));
+});
+
+test('progress across chats is summarized per topic', () => {
+  const rows = [
+    { course: 'ochem', topic: 'sn1', qid: 'a', right_n: 2, wrong_n: 0, last_ok: true, last_at: '2026-12-14T10:00:00Z' },
+    { course: 'ochem', topic: 'sn1', qid: 'b', right_n: 0, wrong_n: 1, last_ok: false, last_at: '2026-12-14T11:00:00Z' },
+    { course: 'apbio', topic: 'mitosis', qid: 'c', right_n: 1, wrong_n: 1, last_ok: true, last_at: '2026-12-13T09:00:00Z' },
+  ];
+  const s = appSummarize(rows);
+  const sn1 = s.find((t) => t.topic === 'sn1');
+  assert.equal(sn1.answered, 3); assert.equal(sn1.pct, 67); assert.equal(sn1.missed, 1);
+  assert.equal(sn1.last, '2026-12-14T11:00:00Z');
 });

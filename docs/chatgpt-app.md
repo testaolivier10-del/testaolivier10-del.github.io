@@ -47,6 +47,14 @@ Status file. Read this, not the chat history.
       connection for clients without a user id (Claude). Tests: `scripts/test/chatgpt-app.test.mjs`.
 - [x] 1.2.0 (2026-12-14): ordering, predict and typed-expression questions in the card (20,208 shown, 337 A&P
       picture questions more behind the flag), an "about the exam" topic per course, graders served with the card.
+- [x] 2026-12-14: OpenAI rejected 1.0.0 under guideline 1.1a (not enough beyond what ChatGPT does natively).
+- [x] 1.3.0 (2026-12-14, owner chose memory plus a new listing): LevlPrep remembers each student's answers across
+      chats in Supabase `app_progress` (`scripts/sql/migrations/2026-12a-app-progress.sql`, applied): the card saves
+      each checked answer through the hidden `record_results` tool with a signed token, `study_plan` shows accuracy
+      per topic, weakest topics, misses waiting and the next topic on the path, `practice_questions` mode review
+      brings back missed questions, and new sets skip anything already answered. ChatGPT's anonymous user id makes
+      it last across chats; clients without one (Claude) keep it per connection. Resubmitted with a new listing,
+      test cases and demo video.
 - [ ] After OpenAI approves: set `CHATGPT_APP_V2 = "on"` in `worker/wrangler.toml` (difficulty and question_ids
       options, More questions button, A&P picture questions with the levlprep.com image permission), then rescan in the OpenAI portal. That changes the tool schemas, so it may
       need another review; do it as one batch.
