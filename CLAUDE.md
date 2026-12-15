@@ -289,6 +289,11 @@ first-paint script's three keys (theme with auto, text size, motion) and the pra
 (centered sessions and sets one question at a time, `assets/set-step.js`), `docs/premium-account-2026-12.md`
 (Premium page and Account page rethink). Practice panel URL contracts: `docs/practice-panel-contracts.md`.
 
+## Coming back to an unfinished exam (2026-12-14)
+
+`docs/exam-resume.md` is the status file: the eleven AP® exam pages and A&P save the exam in progress
+(`assets/course/exam-save.js`) and offer it again; Organic Chemistry and NREMT have their own.
+
 ## Grading control for teachers (2026-12-12)
 
 `docs/grading-2026-12.md` is the status file: the six steps toward Canvas level grading control (points, completion,
