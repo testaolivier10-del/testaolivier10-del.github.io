@@ -1,15 +1,10 @@
 /* Genetics question engine: renders and grades every item type
    wherever a question appears (lesson checks, practice, review, exams).
-   Forked from the AP® Statistics engine (docs/genetics-spec.md decision 1);
-   formats in docs/genetics-architecture.md. Environmental science changes (spec
-   section 7): `numeric` items take a number with its unit, scale words and
-   powers of ten read, and grade the value and the unit separately
-   (GenGrade.numeric, ported from AP® Chemistry's grader, no significant
-   figures); `setup` items take the calculation typed as on the exam, graded
-   by value, brackets and units (GenExpr.gradeSetup), then the answer and
-   its unit as a second box (the reader's point for setup, then for answer);
-   `specific` items ("Make it specific") are a builder graded slot by slot
-   (GenGrade.specific) plus a free-text box whose rule flags are hints only.
+   Forked from the Environmental Science engine (docs/genetics-spec.md decision 1); formats in
+   docs/genetics-architecture.md. `numeric` items take a number, a probability as a fraction, a decimal or a percent
+   (GenGrade.numeric); `setup` items take the typed setup, graded by value (GenExpr.gradeSetup; an answer typed in
+   its place is not graded, the student is asked for the work), then the answer in a second box; `specific` items
+   are blanks filled from short lists, graded slot by slot (GenGrade.specific).
 
      GenQuestions.render(q, host, opts) -> { el, done() }
        opts.n         the number shown before the stem

@@ -91,7 +91,7 @@ Free: `cross-builder`, `chi-square-lab`.
 
 | Phase | What | Status |
 |---|---|---|
-| 0 | Spec, map, writing rules; engine fork, registered `hidden`; checks and tests | in progress |
+| 0 | Spec, map, writing rules; engine fork, registered `hidden`; checks and tests | **Done 2026-12-15** on `claude/genetics`, not merged: every page type, the three tests with save and resume, GenCalc, typed probabilities and setups, pedigree sets, written problems, the path, hidden registration everywhere `check-courses.mjs` asks, migration written and NOT applied. Open: no tool pages until their builders add them; a pedigree-heavy chapter has only been seen with the test fixture. Launch list: `docs/genetics-architecture.md`, "At launch" |
 | P | Pilot: Chapter 2 complete (lessons, notes, figures, about 120 questions, written problems, `cross-builder`), independent accuracy check, **STOP: Olivier looks** | |
 | 1 | Chapters 1 and 3 to 12, one author a chapter group | |
 | 2 | The other tools | |
@@ -106,3 +106,14 @@ Free: `cross-builder`, `chi-square-lab`.
 2. (2026-12-15) Chapter 2 is the pilot, not Chapter 1: it is the first problem-solving chapter, so it shows what makes
    the course good. Chapter 1 terms it needs are in the map and shown with glossary hovers until Chapter 1 exists.
 3. (2026-12-15) Every calculated key comes from a `GenCalc` recipe, recomputed by the build.
+4. (2026-12-15, Phase 0) Folders are `chapters/` and `chapter-sheets/` and every student reads "chapter"; inside the
+   engine a chapter is still `unit` (`item.unit`, `?unit=`), as in every course of its family, so the shared shell,
+   classes and progress readers work unchanged.
+5. (2026-12-15, Phase 0, provisional until Olivier sees it) Identity: slate mauve `#574A5E` on `#F0EBF2`, the only
+   low-chroma accent of the sixteen; cover ground `#463A52` with peach `#FFD0A1`; cover art a pea pod with a 3 to 1
+   row of peas and two chromosome pairs; first rank "Pea Counter".
+6. (2026-12-15, Phase 0) One kind of written problem (`type: "problem"`), listed by chapter.
+7. (2026-12-15, Phase 0) In a `setup` item, an answer typed in place of the setup is not graded: the question stays
+   open and asks for the work.
+8. (2026-12-15, Phase 0) Figures keep their true colors in dark mode, on a light card, because trait colors are the
+   content. They are never inverted.

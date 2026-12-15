@@ -910,7 +910,7 @@ window.GenCurriculum = ${JSON.stringify(data)};
   for (const t of built) { put(`lessons/${t.id}.html`, lessonPage(t.id)); put(`notes/${t.id}.html`, notesPage(t.id)); }
   // Round 3 (scripts/lib/r3-tools.mjs): the written problems page opens with the short cover band.
   const r3Ctx = { key: 'genetics', frqFirst: frqs.length ? `frq/${frqs[0].id}.html` : '', frqCount: frqs.length,
-    frq: { kicker: 'Written problems', h1: 'Written <span>problems.</span>', hand: 'several parts, like a problem set', lede: 'Pick a problem, work every part, then score it yourself with the rubric.', cta: 'Start with the first problem', item: 'Written problem', all: n => `All ${n} problems` } };
+    frq: { kicker: 'Written problems', h1: 'Written <span>problems.</span>', hand: 'several parts, like a problem set', lede: 'Pick a problem, work every part, then score it yourself with the rubric.', cta: 'Start with the first problem', item: 'Written problem', all: n => (n === 1 ? "All problems" : `All ${n} problems`) } };
   for (const a of C.pages.apps || []) put(`${a.slug}.html`, apPageR3(a.slug, appShell(a), r3Ctx));
   put('assets/frq/index.json', frqIndex());
   for (const f of frqs) { put(`assets/frq/${f.id}.json`, JSON.stringify(frqJson(f))); put(`frq/${f.id}.html`, apFrqItemR3(frqPage(f), r3Ctx)); }

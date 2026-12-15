@@ -13,6 +13,7 @@ import rule from '../site-rules/genetics-course.mjs';
 import { FREE_CHAPTERS } from '../lib/genetics-build.mjs';
 import { premiumData } from '../lib/premium-data.mjs';
 import { byKey, isOpen } from '../lib/courses.mjs';
+import { premiumCourse } from '../vault/rules.mjs';
 
 const FIX = 'scripts/test/fixtures/genetics-data';
 const T = 'pedigree-probability', CH = 'pedigrees', D = 'genetics';
@@ -44,7 +45,7 @@ test('the lesson: math as MathML, the family drawn, scripts in order, Premium ou
   assert.match(lesson, /<math class="gen-m"><semantics>/);
   assert.match(lesson, /<svg[^>]*role="img"[^>]*aria-label="Pedigree for cystic fibrosis: 3 generations, 6 people/, 'the pedigree is in the page with its description');
   assert.doesNotMatch(lesson, /"isAccessibleForFree": true/);
-  assert.match(lesson, /"free":false/, 'the vault reads this');
+  assert.equal(premiumCourse(`${D}/lessons/${T}.html`, lesson), 'genetics', 'the deploy vaults a Premium lesson');
   const srcs = [...lesson.matchAll(/<script src="([^"]+)"/g)].map(m => m[1].replace(/^.*assets\//, '')), at = f => srcs.indexOf(f);
   assert.ok(at('gen-expr.js') > -1 && at('gen-expr.js') < at('gen-math.js') && at('gen-math.js') < at('gen-calc.js') && at('gen-calc.js') < at('gen-grade.js') && at('gen-grade.js') < at('gen-questions.js'), srcs.join(' '));
 });
