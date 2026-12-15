@@ -61,3 +61,23 @@ Find the ratio; Find one chance; Find a hidden parent; Find both parents; Choose
 `genetics/data/tools/cross-builder.json`, `scripts/lib/genetics-tool-checks/cross-builder.mjs`,
 `scripts/test/genetics-tool-cross-builder.test.mjs`. It mounts on the Tool Studio and kit 2 directly: `gen-tools.js`
 has no `studioKit2` adapter yet.
+`assets/covers/tools/genetics/cross-builder.svg` is its cover (listed in `index.json` there).
+
+## Checks run (2026-12-15)
+- Model: all 819 pairs of parents of 1 to 3 genes against a separate enumeration of every egg with every pollen grain.
+  300 seeded problems of each of the 5 types, the accepted answers of each compared with that enumeration.
+- Playwright sweep in Explore and Test yourself, also while seeds fall: no overlap, nothing outside the picture or its
+  box, counts add up, lines in proportion, no sideways scroll. Final code: 360, 390, 768, 1024, 1440 and 1920 light, 390
+  and 1440 dark. An earlier build the same day: also 430, 600, 820, 1280, and 768 dark. The only report left is two
+  gene buttons touching by 1 px for an instant while a tapped one pops (768 and 1920).
+- 99 flow checks at 390, 768 and 1440: keys, names, live text, leaving mid animation, hints, answers, links, reduced
+  motion, the cap.
+- Frames with the CPU slowed 4 times, +200 seeds, no GPU: median 16.7 ms; 95th percentile 33 ms, but 83 ms at 1440 with
+  three genes (the builder brief asks for 50).
+
+## Open
+- Independent review. No real phone, no screen reader program, no students yet. The sweep scripts are not in the repo.
+- `assets/course/tool-studio.css` hides every course's breadcrumb except `.gen-crumb`; this tool's css hides it until
+  the shared file does.
+- On a phone the question sits above the picture, so seeds poured after an answer may fall below the screen.
+- A part filled top row of peas can stand up to one pea above the line when the count is just under it.

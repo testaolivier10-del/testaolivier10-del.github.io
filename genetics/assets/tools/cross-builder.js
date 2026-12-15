@@ -287,7 +287,7 @@
           '<rect class="cb-plate" x="' + n1(x) + '" y="' + n1(py) + '" width="' + n1(w) + '" height="' + n1(ph) + '" rx="5"/>' + plate(i, x, w, py, ph) + '</g>';
       }
       var ly = G.H - 7, half = G.wide ? 84 : 78;
-      o += '<g class="cb-leg"><g class="cb-leg-a"><circle cx="' + n1(G.cx - half - 34) + '" cy="' + n1(ly - 4.5) + '" r="5" fill="url(#' + id + '-py)" stroke="#8A6204" stroke-width=".8"/>' + tx(G.cx - half - 24, ly, '', 'cb-lt cb-tot') + '</g><g class="cb-leg-b"><rect class="cb-exp-l" x="' + n1(G.cx + 34) + '" y="' + n1(ly - 6.5) + '" width="20" height="4" rx="2"/>' + tx(G.cx + 60, ly, 'expected', 'cb-lt') + '</g></g>';
+      o += '<g class="cb-leg"><g class="cb-leg-a"><circle cx="' + n1(G.cx - half - 34) + '" cy="' + n1(ly - 4.5) + '" r="5" fill="url(#' + id + '-py)" stroke="#8A6204" stroke-width=".8"/>' + tx(G.cx - half - 24, ly, '', 'cb-lt cb-tot') + '</g><g class="cb-leg-b"><rect class="cb-exp-l" x="' + n1(G.cx + 34) + '" y="' + n1(ly - 6.5) + '" width="20" height="4" rx="2"/>' + tx(G.cx + 60, ly, 'expected', 'cb-lt cb-lx') + '</g></g>';
       front.innerHTML = '<g class="cb-jars">' + o + '</g><g class="cb-tags"></g>'; gTags = front.querySelector('.cb-tags');
       JR = [].slice.call(front.querySelectorAll('.cb-jar')).map(function(e){ return { el: e, ex: e.querySelector('.cb-exp'), c: e.querySelector('.cb-n'), e: e.querySelector('.cb-e'), y: null }; });
     }
@@ -546,7 +546,7 @@
         j.el.classList.toggle('is-tg', !!(ot && !S.N));
       });
       front.querySelector('.cb-leg').style.opacity = S.N || ot ? 1 : 0;
-      front.querySelector('.cb-leg-b').style.opacity = JR.some(function(j){ return j.want != null; }) ? 1 : 0; front.querySelector('.cb-leg-a').style.opacity = S.N ? 1 : 0; front.querySelector('.cb-tot').textContent = S.N + (S.N === 1 ? ' seed counted' : ' seeds counted');
+      put(front.querySelector('.cb-lx'), ot && !q.done ? 'target' : 'expected'); front.querySelector('.cb-leg-b').style.opacity = JR.some(function(j){ return j.want != null; }) ? 1 : 0; front.querySelector('.cb-leg-a').style.opacity = S.N ? 1 : 0; front.querySelector('.cb-tot').textContent = S.N + (S.N === 1 ? ' seed counted' : ' seeds counted');
       paintBar(); if(K.reduced() || !raf) lines(9);
     }
     // the expected lines glide to their height; true while one still moves
