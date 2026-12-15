@@ -4,6 +4,8 @@
    jar for the expected count. Explore is free play; Test yourself asks on the same picture.
 
    The scene and every label are SVG; the moving gametes, seeds and the piles are one canvas between two SVG layers.
+   A second canvas over the buttons holds what must never be hidden: a seed made on
+   its own, from its egg and pollen grain to its jar, with its genotype.
    A count, a line and a pile always come from the seeds that have LANDED (S.land), never from what is still falling.
    Model: GenMath.crossBuilder. Kit: LevlKit2 on the Tool Studio. */
 (function(){
@@ -16,9 +18,9 @@
   function ease(t){ return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
   function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
   function dark(){ return document.documentElement.getAttribute('data-theme') === 'dark'; }
-  function numOf(raw){ raw = String(raw || '').trim(); if(!raw) return null; var v = window.GenQuestions.parseNumber(raw); if(!isFinite(v)) return null; return /%\s*$/.test(raw) && v > 1 ? v / 100 : v; }
+  function numOf(raw){ raw = String(raw || '').trim(); if(!raw) return null; var v = window.GenQuestions.parseNumber(raw); if(v == null || !isFinite(v)) return null; return /%\s*$/.test(raw) ? v / 100 : v; }
   // a ratio never breaks inside (a long one may break after a colon)
-  function nb(t){ return t.replace(/\d+(?: : \d+)+/g, function(m){ var p = m.split(' : '); return p.join(p.length > 4 ? '\u00a0: ' : '\u00a0:\u00a0'); }); }
+  function nb(t){ return t.replace(/<\/i> × <i>/g, '</i>\u00a0×\u00a0<i>').replace(/\d+(?: : \d+)+/g, function(m){ var p = m.split(' : '); return p.join(p.length > 4 ? '\u00a0: ' : '\u00a0:\u00a0'); }); }
   function exp1(v){ return v >= 100 || Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1); }
 
   /* ================================================================ drawings shared by the SVG and the canvas
@@ -124,14 +126,16 @@
     var stage = el('div', 'cb-stage');
     var tabs = K.tabs({ label: 'How many genes', big: true, value: 2, items: [1, 2, 3].map(function(v){ return { value: String(v), label: v + (v > 1 ? ' genes' : ' gene') }; }), onChange: function(v){ setN(+v); } });
     tabs.value('2'); tabs.el.classList.add('cb-tabs');
-    var head = K.head({ purpose: 'How two parents make an offspring ratio', how: { label: 'Show me how', onClick: function(){ tour.start(true); } } });
+    var head = K.head({ purpose: 'How two parents make a ratio', how: { label: 'Show me how', onClick: function(){ startTour(); } } });
     var scene = el('div', 'cb-scene', '<svg class="cb-svg cb-back" role="img" data-ls-text="keep" xmlns="http://www.w3.org/2000/svg"><g class="cb-bg"></g><g class="cb-gates"></g><g class="cb-gams"></g></svg><canvas class="cb-cv" aria-hidden="true"></canvas><svg class="cb-svg cb-front" aria-hidden="true" data-ls-text="keep" xmlns="http://www.w3.org/2000/svg"></svg>');
     var back = scene.querySelector('.cb-back'), front = scene.querySelector('.cb-front'), cv = scene.querySelector('canvas'), cx2 = cv.getContext('2d');
     var gBg = back.querySelector('.cb-bg'), gGates = back.querySelector('.cb-gates'), gGams = back.querySelector('.cb-gams');
-    var layer = K.layer(scene);
+    var layer = K.layer(scene), air = el('canvas', 'cb-cv cb-air'), ax = air.getContext('2d'), airOn = false;
+    air.setAttribute('aria-hidden', 'true'); scene.appendChild(air);
+    var below = el('div', 'cb-below'); below.hidden = true;
     var cause = el('p', 'tk2-cause cb-cause'); cause.setAttribute('aria-label', 'Why this ratio');
     var live = el('p', 'tk2-sr'); live.setAttribute('aria-live', 'polite');
-    [tabs.el, head.el, scene, cause, live].forEach(function(x){ stage.appendChild(x); });
+    [tabs.el, head.el, scene, below, cause, live].forEach(function(x){ stage.appendChild(x); });
 
     /* ---- the genes: six real buttons on the picture */
     var pills = [];
@@ -150,7 +154,7 @@
         if(p.el.innerHTML !== h){ p.el.innerHTML = h; }
         p.el.disabled = lock; p.el.classList.toggle('is-lock', lock);
         p.el.setAttribute('aria-label', 'Parent ' + (p.pi + 1) + ', ' + GN[p.i].name + ': ' + (d == null ? 'not set' : X.pair(d, p.i)) + (lock ? '' : '. Press to change'));
-        if(pop && pop.w === p.w && pop.i === p.i && !K.reduced()) p.el.animate([{ transform: 'scale(.82) rotate(-4deg)' }, { transform: 'scale(1.12)' }, { transform: 'none' }], { duration: 300, easing: 'ease-out' });
+        if(pop && pop.w === p.w && pop.i === p.i && !K.reduced()) p.el.animate([{ transform: 'scale(.8)' }, { transform: 'scale(1.03)' }, { transform: 'none' }], { duration: 300, easing: 'ease-out' });
       });
     }
     // one cue at a time: the first gene pulses once a seed has been made
@@ -175,7 +179,7 @@
       var b = e.target.closest('.cb-mk'); if(!b || b.getAttribute('aria-disabled') === 'true') return;
       var k = +b.getAttribute('data-k'); cue.hide(true); hintGene();
       if(!k){ clearSeeds(); say('The jars are empty.'); return; }
-      make(k); tour.did('make');
+      make(k); tour.did('make'); see(scene);
     });
     function paintBar(){
       var left = MAXN - S.N - pending();
@@ -191,7 +195,7 @@
       g.slot = Math.min(room / nj, g.wide ? 176 : 172);
       g.plate = g.wide ? 62 : 56; g.legend = 22;
       if(g.wide){ g.pillY = 34; g.pillH = 56; g.pillW = Math.min(64, (g.side - 24) / 3 - 6); g.gamY = 138; g.gamH = 74; g.capY = 124; g.barY = 14; g.meetY = 86; g.levTop = 104; g.lev = clamp((H - 420) / 3 + 44, 46, 62); }
-      else { g.pillY = 24; g.pillH = 50; g.pillW = W < 375 ? 40 : 44; g.gamY = 81; g.gamH = 64; g.capY = 159; g.barY = 167; g.meetY = 233; g.levTop = 247; g.lev = n === 3 ? 40 : n === 2 ? 46 : 54; if(W > 600){ g.pillW = 58; g.lev += 6; } }
+      else { g.pillY = 24; g.pillH = 50; g.pillW = W < 375 ? 40 : 44; g.gamY = 81; g.gamH = 64; g.capY = 159; g.barY = 167; g.meetY = 233; g.levTop = 247; g.lev = n === 3 ? 40 : n === 2 ? 46 : 54; if(W > 600){ g.pillW = 58; g.lev += 6; } g.pillW = Math.min(g.pillW, Math.floor((W / 2 - 40) / 3 - 4)); }
       if(S.q){ g.meetY -= 44; g.levTop -= 44; } // no seed buttons in Test yourself
       g.jarT = g.levTop + n * g.lev + 2; g.jarB = H - g.plate - g.legend;
       g.r = g.wide ? (n === 3 ? 9 : 10.5) : n === 3 ? 7 : 8.5;
@@ -219,9 +223,9 @@
       if(!force && G && G.W === W && G.H === H && G.n === S.n) return;
       G = geo(W, H); dpr = Math.min(2.5, (window.devicePixelRatio || 1) * z);
       font = getComputedStyle(scene).fontFamily || 'sans-serif';
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      [cv, air].forEach(function(v){ v.width = Math.round(W * dpr); v.height = Math.round(H * dpr); v.style.width = W + 'px'; v.style.height = H + 'px'; });
       [back, front].forEach(function(v){ v.setAttribute('viewBox', '0 0 ' + W + ' ' + H); v.setAttribute('width', W); v.setAttribute('height', H); });
-      SPR = {}; paths = {};
+      SPR = {}; paths = {}; scene.classList.toggle('is-nar', !G.wide && G.pillW < 38);
       drawBg(); drawFront(); piles(true); changed(null, true); placeCtl(); paintCv();
     }
     function fitHeight(){
@@ -230,6 +234,15 @@
       var top = scene.getBoundingClientRect().top + (window.scrollY || 0), ph = vw < 600;
       var h = S.q ? (ph ? 486 : 600) : vh - Math.min(top, vh * 0.36) - (ph ? 84 : 64);
       scene.style.height = clamp(Math.round(h), ph ? (S.q ? 486 : 510) : 560, 820) + 'px';
+    }
+    // below 1000 px the page scrolls: bring the end of e into view when it is cut off, if all of the picture fits
+    function narrow(){ return window.innerWidth < 1000; }
+    function see(e){
+      if(!narrow()) return;
+      requestAnimationFrame(function(){
+        var vh = window.innerHeight, d = e.getBoundingClientRect().bottom + 8 - vh;
+        if(d > 1 && scene.getBoundingClientRect().height < vh) window.scrollBy({ top: d, behavior: K.reduced() ? 'auto' : 'smooth' });
+      });
     }
     function placeCtl(){
       pills.forEach(function(p){
@@ -390,7 +403,7 @@
     }
 
     /* ================================================================ seeds: made, flying, landed */
-    var fly = [], queue = [], raf = 0, last = 0, gap = 0, paths = {}, SPR = {}, scale = null, pile = null, old = null, gone = null, pend = 0, rnd = M.rng((Date.now() % 1e9) | 1), onEmpty = null, flash = [];
+    var fly = [], queue = [], raf = 0, last = 0, gap = 0, paths = {}, SPR = {}, scale = null, pile = null, old = null, gone = null, pend = 0, rnd = M.rng((Date.now() % 1e9) | 1), onEmpty = null, flash = [], cT = 0, due = false;
     function pending(){ return pend + fly.length; }
     var SP = { 1: { g: 0.62, f: 0.4, p: 1.35, gap: 0.3 }, 10: { g: 0.4, f: 0.12, p: 0.95, gap: 0.14 }, 100: { g: 0.3, f: 0.04, p: 0.75, gap: 0.024 }, 320: { g: 0.28, f: 0.03, p: 0.7, gap: 0.009 } };
     function make(k){
@@ -493,7 +506,8 @@
       }
       if(!queue.length) gap = Math.max(gap, 0);
       for(i = fly.length - 1; i >= 0; i--){ f = fly[i]; f.t += dt; if(f.t >= f.sp.g + f.sp.f + f.sp.p){ fly.splice(i, 1); addPea(f.cls); landed = true; } }
-      if(landed) count();
+      if(landed) due = true;
+      cT += dt; if(due && (cT > 0.05 || !(fly.length || queue.length))){ due = false; cT = 0; count(); }
       paintCv();
       var mv = lines(dt);
       if(fly.length || queue.length || gone || old || flash.length || mv) raf = requestAnimationFrame(tick);
@@ -507,13 +521,14 @@
     function paintCv(){
       if(!G) return;
       var c = cx2; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
+      if(airOn){ ax.setTransform(1, 0, 0, 1, 0, 0); ax.clearRect(0, 0, air.width, air.height); airOn = false; } ax.setTransform(dpr, 0, 0, dpr, 0, 0);
       if(gone){ c.globalAlpha = 1 - gone.t; lay(c, gone.c, gone.t * gone.t * 60); c.globalAlpha = 1; }
       if(old){ c.globalAlpha = 1 - old.t; lay(c, old.c); c.globalAlpha = old.t; }
       if(pile) lay(c, pile); c.globalAlpha = 1;
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       flash.forEach(function(x){ var t = TK[x.pi][x.i]; if(!t) return; c.globalAlpha = 1 - x.t; c.lineWidth = 3; c.strokeStyle = dark() ? '#fff' : '#0B1B33'; c.beginPath(); c.ellipse(t.x, t.y, t.w / 2 + 2 + x.t * 3, t.h / 2 + 2 + x.t * 3, 0, 0, 7); c.stroke(); c.globalAlpha = 1; });
       fly.forEach(function(f){
-        var sp = f.sp, t = f.t;
+        var sp = f.sp, t = f.t, c = f.one ? (airOn = true, ax) : cx2;
         if(t < sp.g){
           [TK[0][f.e], TK[1][f.p]].forEach(function(k, pi){
             if(!k) return; var u = ease(t / sp.g), x1 = G.cx + (pi ? 1 : -1) * (f.one ? 17 * (1 - u * 0.35) : 4), x = k.x + (x1 - k.x) * u, y = k.y + (G.meetY - k.y) * u - Math.sin(u * Math.PI) * (G.wide ? 34 : 6), z = f.one ? 1 - 0.2 * u : 1 - 0.62 * u;
@@ -546,7 +561,7 @@
         j.el.classList.toggle('is-tg', !!(ot && !S.N));
       });
       front.querySelector('.cb-leg').style.opacity = S.N || ot ? 1 : 0;
-      put(front.querySelector('.cb-lx'), ot && !q.done ? 'target' : 'expected'); front.querySelector('.cb-leg-b').style.opacity = JR.some(function(j){ return j.want != null; }) ? 1 : 0; front.querySelector('.cb-leg-a').style.opacity = S.N ? 1 : 0; front.querySelector('.cb-tot').textContent = S.N + (S.N === 1 ? ' seed counted' : ' seeds counted');
+      put(front.querySelector('.cb-lx'), ot && !q.done ? 'target' : 'expected'); front.querySelector('.cb-leg-b').style.opacity = JR.some(function(j){ return j.want != null; }) ? 1 : 0; front.querySelector('.cb-leg-a').style.opacity = S.N ? 1 : 0; front.querySelector('.cb-tot').textContent = S.N + (S.N >= MAXN ? ' seeds, full' : S.N === 1 ? ' seed counted' : ' seeds counted');
       paintBar(); if(K.reduced() || !raf) lines(9);
     }
     // the expected lines glide to their height; true while one still moves
@@ -584,7 +599,8 @@
     var tour = K.tour({ key: 'gen-cross', label: 'Show me how', steps: [
       { id: 'gene', text: 'Tap a gene to change that parent. Its eggs or pollen change with it.', target: function(){ return pills[0].el; } },
       { id: 'make', text: 'Make seeds. One egg meets one pollen grain, and each gene sends the seed left or right.', target: function(){ return bar; } },
-      { id: 'jar', text: 'A blue line on each jar shows the count to expect. Make more seeds and watch the jars close in on their lines.', target: function(){ return front.querySelector('.cb-plate'); } }], onClose: function(had){ if(had) try{ head.how && head.how.focus(); }catch(e){} } });
+      { id: 'jar', text: 'As seeds land, a blue line on each jar shows the count to expect. The more seeds, the better the match.', target: function(){ return front.querySelector('.cb-plate'); } }], onClose: function(had){ if(had) try{ head.how && head.how.focus(); }catch(e){} } });
+    function startTour(){ cue.hide(false); tour.start(true); }
     var ref = el('div', 'cb-ref'), refT = 0;
     function refLater(){ clearTimeout(refT); refT = setTimeout(refHtml, 150); }
     function sq(a, b, i){
@@ -599,7 +615,7 @@
         '<h3 class="ls-title-l">This cross</h3>' + T.dataTable(['Offspring', 'Chance', 'Counted', 'Expected'], e.map(function(x, i){ return [esc(X.className(i, S.n)), X.frac(x, T4), String(S.land[i]), exp1(S.N * x / T4)]; }), X.genoText(A) + ' × ' + X.genoText(B) + (S.N ? ', ' + S.N + ' seeds' : '')) +
         '<h3 class="ls-title-l">What is assumed</h3><p>The genes assort independently, and one allele of each is completely dominant. Egg and pollen meet at random.</p><p>Round or wrinkled and yellow or green show in the seed itself. Flower color shows only when the seed is planted, so the flower drawn beside a seed is the one it will have.</p><p>The seeds are drawn peeled. In real peas a plant with purple flowers makes gray-brown seed coats, which hide the color inside. With one gene followed, every plant here is <i>YY</i>, so all the seeds are yellow.</p>';
     }
-    ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ s.close(); setTimeout(function(){ tour.start(true); }, 280); } });
+    ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ s.close(); setTimeout(startTour, 280); } });
 
     /* ================================================================ Test yourself, on the same picture */
     var Z = { type: '', cur: null, built: false, n: 0, right: 0 }, card = el('div', 'cb-q'), det = el('div', 'ls-drill-det'), pick = null;
@@ -620,7 +636,7 @@
       s.task({ kicker: ty.label, title: nb(p.text), todo: p.todo }, 'quiz'); s.caption('', 'quiz');
       det.innerHTML = '<p class="bt-code">Problem code <b>' + q.seed + '</b> <a href="?seed=' + q.seed + (Z.type ? '&amp;type=' + Z.type : '') + '">Link to this problem</a></p>';
       card.innerHTML = '';
-      var form = el('form', 'cb-form'), msg = el('div', 'cb-msg'), act = el('div', 'cb-act'), inputs = [];
+      var form = el('form', 'cb-form'), msg = el('div', 'cb-msg'), sol = el('ol', 'cb-sol'), act = el('div', 'cb-act'), inputs = [];
       form.setAttribute('novalidate', ''); msg.setAttribute('role', 'status');
       if(p.type === 'ratio'){
         var row = el('div', 'cb-in is-' + p.key.length); row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'The ratio');
@@ -635,7 +651,16 @@
       }
       var chk = el('button', 'tk2-btn tk2-btn-pri cb-check', 'Check'); chk.type = 'submit'; form.appendChild(chk);
       var lad = s.hints({ hints: X.hints(p).map(nb), answer: { label: 'Show the answer', onShow: function(){ reveal(); return ''; } } });
-      [form, msg, lad.card, lad.row, act].forEach(function(x){ card.appendChild(x); });
+      /* On a phone the picture stays next to what the student does: genes set on the picture are checked right under it,
+         and a typed answer folds away once it is right, so the seeds pour in view. Beside the picture nothing moves. */
+      q.place = function(){
+        var nar = narrow(), on = nar && !inputs.length;
+        s.root.classList.toggle('cb-done', q.done);
+        if(form.parentNode && form.parentNode === (on ? below : card) && sol.parentNode === (nar && (on || q.done) ? below : card)) return;
+        [form, msg, lad.card, lad.row].forEach(function(x){ if(!x._gone) (on ? below : card).appendChild(x); });
+        [sol, act].forEach(function(x){ (nar && (on || q.done) ? below : card).appendChild(x); });
+      };
+      below.innerHTML = ''; q.place();
       q.touched = function(){ msg.innerHTML = ''; };
       function verdict(){
         if(p.type === 'ratio') return X.gradeRatio(p, inputs.map(function(x){ return numOf(x.value); }));
@@ -649,7 +674,7 @@
         if(v.blank){ msg.innerHTML = '<div class="tk2-note is-info">' + v.why[0] + '</div>'; return; }
         if(q.first == null) q.first = v.ok;
         if(v.ok){ finish(false); return; }
-        q.tries++; lad.attempt(); msg.innerHTML = nb(note(v.why));
+        q.tries++; lad.attempt(); msg.innerHTML = nb(note(v.why)); if(!inputs.length) see(msg);
         inputs.forEach(function(x){ x.classList.add('is-no'); x.addEventListener('input', function(){ x.classList.remove('is-no'); msg.innerHTML = ''; }, { once: true }); });
         // a wrong pair of parents is tried out: its seeds fall against the target lines
         if(p.target){ clearSeeds(); q.show = true; changed(); q.show = false; make(p.n === 3 ? 320 : 80); }
@@ -662,11 +687,12 @@
       }
       function finish(shown){
         if(p.target || inputs.length) clearSeeds();
-        q.done = true; q.show = true; changed(); chk.hidden = true; lad.row.remove(); lad.card.remove();
+        q.done = true; q.show = true; changed(); chk.hidden = true; [lad.row, lad.card].forEach(function(x){ x._gone = true; x.remove(); });
         inputs.forEach(function(x){ x.readOnly = true; x.classList.remove('is-no'); x.classList.add('is-ok'); });
         Z.n++; if(q.first && !shown) Z.right++;
         var ans = p.type === 'ratio' ? X.ratioText(p.key) : p.type === 'chance' ? X.frac(p.num, p.den) + ' (' + M.fmt(p.key, 3) + ')' : p.type === 'back' ? 'Parent 2 is ' + X.genoHtml(gB()) : X.genoHtml(gA()) + ' × ' + X.genoHtml(gB());
-        msg.innerHTML = '<p class="tk2-ok-t" tabindex="-1">' + K.icon('check') + '<span><b>' + (shown ? 'The answer: ' : 'Right. ') + '</b>' + nb(ans) + '.</span></p><ol class="cb-sol">' + p.solution.map(function(x){ return '<li>' + nb(x) + '</li>'; }).join('') + '</ol>';
+        msg.innerHTML = '<p class="tk2-ok-t" tabindex="-1">' + K.icon('check') + '<span><b>' + (shown ? 'The answer: ' : 'Right. ') + '</b>' + nb(ans) + '.</span></p>';
+        sol.innerHTML = p.solution.map(function(x){ return '<li>' + nb(x) + '</li>'; }).join(''); q.place(); see(inputs.length ? scene : msg);
         act.innerHTML = ''; act.appendChild(btn('Next problem', 'tk2-btn-pri', function(){ newProblem(); focusTask(); }));
         act.appendChild(btn('Open this cross in Explore', 'cb-quiet', function(){ EX = { n: p.n, A: gA().concat([1, 1, 1]).slice(0, 3), B: gB().concat([1, 1, 1]).slice(0, 3), land: null }; go('explore', true); }));
         if(Z.n > 1) act.appendChild(el('p', 'cb-tally', Z.right + ' of ' + Z.n + ' right on the first try'));
@@ -687,7 +713,7 @@
       S.mode = m;
       if(s.mode() !== m) s.mode(m);
       s.root.classList.toggle('tk2-qs', quiz);
-      [tabs.el, head.el, cause].forEach(function(x){ x.hidden = quiz; });
+      [tabs.el, head.el, cause].forEach(function(x){ x.hidden = quiz; }); below.hidden = !quiz;
       if(quiz){ if(Z.cur && !Z.cur.done){ S.q = Z.cur; openQ(); } else newProblem(); }
       else {
         S.q = null; S.A = EX.A; S.B = EX.B; setN(EX.n, true);
@@ -706,11 +732,11 @@
     s.modes({ items: [{ value: 'explore', label: 'Explore' }, { value: 'quiz', label: 'Test yourself' }], value: 'explore', onChange: function(v){ if(v !== S.mode) go(v, true); } });
     refHtml(); layout(true);
     var sd = /[?&]seed=(\d+)/.exec(location.search), ty = /[?&]type=([a-z]+)/.exec(location.search);
-    if(sd){ if(ty && X.TYPES.some(function(t){ return t.value === ty[1]; })){ Z.type = ty[1]; pick.value(ty[1]); } s.mode('quiz'); S.mode = 'quiz'; s.root.classList.add('tk2-qs'); [tabs.el, head.el, cause].forEach(function(x){ x.hidden = true; }); newProblem(+sd[1]); }
+    if(sd){ if(ty && X.TYPES.some(function(t){ return t.value === ty[1]; })){ Z.type = ty[1]; pick.value(ty[1]); } s.mode('quiz'); S.mode = 'quiz'; s.root.classList.add('tk2-qs'); [tabs.el, head.el, cause].forEach(function(x){ x.hidden = true; }); below.hidden = false; newProblem(+sd[1]); }
     else if(/^#(quiz|practice)\b/.test(location.hash)) go('quiz', false);
     else { s.mode('explore'); if(!cue.show()) hintGene(); }
     if(window.ResizeObserver){ var rt = 0; new ResizeObserver(function(){ cancelAnimationFrame(rt); rt = requestAnimationFrame(function(){ layout(); }); }).observe(scene); }
-    window.addEventListener('resize', function(){ setTimeout(layout, 60); });
+    window.addEventListener('resize', function(){ setTimeout(function(){ if(S.q && S.q.place) S.q.place(); layout(); }, 60); });
     new MutationObserver(function(){ layout(true); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ TW = {}; layout(true); });
     document.addEventListener('visibilitychange', function(){ last = 0; });

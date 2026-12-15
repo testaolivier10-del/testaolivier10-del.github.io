@@ -103,9 +103,9 @@
     cl.forEach(function(x, c){
       if(!x) return;
       var f = per.map(function(g, i){ return g[bit(c, i, n)]; });
-      out.push(className(c, n) + ' ' + (n > 1 ? f.join(' × ') + ' = ' : '') + f.reduce(function(a, b){ return a * b; }, 1));
+      out.push(className(c, n) + ': ' + (n > 1 ? f.join('\u00a0×\u00a0') + '\u00a0=\u00a0' : '') + f.reduce(function(a, b){ return a * b; }, 1));
     });
-    return out.join('; ') + '.';
+    return out.join('<br>');
   }
   function generate(r, type){
     if(!type) type = r.pick(['ratio', 'ratio', 'chance', 'chance', 'back', 'back', 'both', 'target', 'target']);
@@ -116,7 +116,7 @@
       p.key = ratio(A, B);
       p.text = 'What offspring ratio do these parents give?';
       p.todo = 'Work out each gene, then multiply. Write 0 for a kind that cannot appear.';
-      p.solution = steps(A, B).concat(n > 1 ? '<b>Multiply:</b> ' + product(A, B) : [], '<b>Ratio:</b> ' + ratioText(p.key) + '.');
+      p.solution = steps(A, B).concat(n > 1 ? '<b>Multiply:</b><br>' + product(A, B) : '<b>Ratio:</b> ' + ratioText(p.key) + '.');
     } else if(type === 'chance'){
       n = r.pick([2, 3, 3]);
       var cl, T = Math.pow(4, n), ok;

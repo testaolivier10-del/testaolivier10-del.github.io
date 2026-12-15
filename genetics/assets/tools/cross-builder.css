@@ -1,8 +1,6 @@
 /* Cross Builder (genetics/assets/tools/cross-builder.js). OWNED BY THIS TOOL ONLY.
    One color per idea: each gene keeps its trait's colors (seed brown, pea yellow and green, flower purple); the
    expected count is blue everywhere (the line on a jar, the number under a count, the legend). */
-/* the shared studio hides every course's breadcrumb but this one's (tool-studio.css line 15 lacks .gen-crumb) */
-body.ls-on .gen-crumb{display:none !important;}
 :root{--cb-jar:rgba(255,255,255,.1);--cb-jar-s:#7FA3B2;}
 :root[data-theme="dark"]{--cb-jar:rgba(210,235,245,.06);--cb-jar-s:#8FB0BD;}
 .cb-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
@@ -14,6 +12,7 @@ body.ls-on .gen-crumb{display:none !important;}
 :root[data-theme="dark"] .cb-scene{background:#22434C;}
 .cb-svg,.cb-cv{position:absolute;left:0;top:0;display:block;}
 .cb-cv,.cb-front{pointer-events:none;}
+.cb-air{z-index:6;}
 .cb-svg text{font-family:var(--font-ui);font-variant-numeric:tabular-nums;}
 .cb-svg g{transform-box:fill-box;transform-origin:center;}
 .cb-back > g,.cb-svg .cb-par{transform-origin:0 0;}
@@ -47,6 +46,7 @@ body.ls-on .gen-crumb{display:none !important;}
 .cb-leg{transition:opacity .25s;}
 .cb-leg-a{transition:opacity .25s;}
 .cb-lt{font-weight:800;font-size:12.5px;fill:#2A1A08;}
+:root[data-theme="dark"] .cb-lt{fill:#FFF8EA;}
 :root[data-theme="dark"] .cb-leg .cb-exp-l{stroke:#fff;stroke-width:1.2;}
 /* the genes: buttons on the picture */
 .cb-pill{position:absolute;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px 2px;padding:3px 0 2px;margin:0;border:2px dashed #574A5E;border-radius:12px;background:#fff;color:#0B1B33;cursor:pointer;font-family:var(--font-ui);box-shadow:0 2px 5px rgba(11,27,51,.18);touch-action:manipulation;}
@@ -77,7 +77,11 @@ body.ls-on .gen-crumb{display:none !important;}
 :root[data-theme="dark"] .cb-cause .is-g0{--cz:rgba(235,211,174,.14);--cz-ink:#EBD3AE;} :root[data-theme="dark"] .cb-cause .is-g1{--cz:rgba(174,216,110,.14);--cz-ink:#C3E58C;} :root[data-theme="dark"] .cb-cause .is-g2{--cz:rgba(195,163,224,.16);--cz-ink:#D9C0F2;} :root[data-theme="dark"] .cb-cause .is-out{--cz:rgba(143,180,255,.16);--cz-ink:#A9C5FF;}
 /* Test yourself */
 .cb-q,.cb-form,.cb-msg,.cb-act{display:flex;flex-direction:column;gap:12px;}
-.cb-msg:empty,.cb-act:empty{display:none;}
+.cb-msg:empty,.cb-act:empty,.cb-sol:empty{display:none;}
+/* on a phone: what belongs to the picture sits right under it, and an answered question is only its title and verdict */
+.cb-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.cb-below:empty,.cb-q:empty{display:none;}
+@media (max-width:999px){ .cb-done .cb-form,.cb-done .ls-task-d{display:none;} }
 .cb-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
 .cb-cell{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;gap:2px 8px;align-items:center;font:700 13.5px/1.25 var(--font-ui);color:var(--ink);}
 .cb-ic{width:34px;height:34px;display:block;}
@@ -110,5 +114,8 @@ body.ls-on .gen-crumb{display:none !important;}
   .cb-cell{grid-template-columns:1fr;justify-items:center;text-align:center;font-size:12.5px;}
   .cb-form input{padding:6px;text-align:center;}
 }
-@media (max-width:374px){ .cb-pn{font-size:11px;letter-spacing:-.2px;margin:0 -2px;flex-basis:calc(100% + 4px);} }
+.cb-scene.is-nar .cb-al{width:13px;font-size:12.5px;border-radius:6px;} .cb-scene.is-nar .cb-al.is-q{width:22px;} .cb-scene.is-nar .cb-pn{font-size:10px;letter-spacing:-.3px;margin:0 -2px;flex-basis:calc(100% + 4px);}
+/* a phone on its side: one column, the picture needs the width */
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
+@media (max-width:374px){ .cb-scene:not(.is-nar) .cb-pn{font-size:11px;letter-spacing:-.2px;margin:0 -2px;flex-basis:calc(100% + 4px);} }
 @media (prefers-reduced-motion:reduce){ .cb-pill.is-new::after{animation:none;opacity:.5;} .cb-br,.cb-jar{transition:none;} }

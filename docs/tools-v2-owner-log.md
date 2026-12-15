@@ -826,3 +826,5 @@ in each tool's brief.
 | 2026-12-15 | Genetics Cross Builder | No preset crosses in Explore (F1 × F1, testcross) | A few taps reach them; fewer controls | Add chips by the tabs if students miss them |
 | 2026-12-15 | Genetics Cross Builder | "Choose the parents" accepts every pair that gives the ratio and says how many there are | Aa bb × aa Bb and Aa Bb × aa bb both give 1 : 1 : 1 : 1 | `gradeParents`, `ways` |
 | 2026-12-15 | Genetics Cross Builder | Problems whose data leave a parent open (AA or Aa) are not asked; the notes cover them | Every problem needs one right answer | `generate` |
+| 2026-12-15 | Genetics Cross Builder | Below 1000 px, Check sits under the picture when the genes are the answer, and a typed answer folds to title and verdict once right | Review: on a phone the seeds poured off screen and Check was above the thing it checks | `q.place`, `see` |
+| 2026-12-15 | Genetics Cross Builder | A seed made on its own travels over the buttons and the gate labels, with its genotype | Review: on a phone the buttons hid the egg and pollen meeting, which is the tool's one idea | `air` canvas |

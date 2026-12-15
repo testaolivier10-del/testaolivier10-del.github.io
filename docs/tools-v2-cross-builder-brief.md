@@ -1,7 +1,8 @@
 # Tools v2: Genetics Cross Builder (brief and build notes)
 
 Status file for `genetics/tools/cross-builder.html`, the first tool of the Genetics course (Chapter 2, topic
-two-gene-crosses, free). Standard: `docs/tools-v2-standard.md`. An independent review comes first.
+two-gene-crosses, free). Standard: `docs/tools-v2-standard.md`. Independent review PASS 2026-12-15
+(`docs/genetics-reviews/cross-builder.md`).
 
 ## The one main idea
 **An offspring ratio comes from gametes combining, gene by gene.** Each seed gets one egg and one pollen grain. Each
@@ -30,19 +31,22 @@ The gap: none joins a random draw of gametes to the gene by gene method the note
 - **Controls:** each gene of each parent is one button on the picture (tap: Rr, rr, RR). "+1 seed", "+10", "+100" and
   empty. The tabs 1, 2, 3 genes. No control moves another: a gene keeps its setting while it is not followed.
 - **One seed** (2.4 s): its egg and pollen grain light up, fly together, join; the seed shows its genotype and rolls
-  left or right at each gate. 10 and 100 are the same thing faster.
+  left or right at each gate, drawn over the buttons and labels so nothing hides it. 10 and 100 are the same thing
+  faster. Below 1000 px wide the page scrolls just enough to show the jars' counts.
 - **The jars:** one drawn pea is one seed. The blue line is the expected count at the same scale. Both, and the numbers
   under them, come from seeds that have landed. Peas shrink in steps as jars fill. At most 2,000 seeds.
 - **A changed parent** empties the jars (those seeds came from another cross); gates, gametes, plant and ratio follow.
 - **Cause line:** "shape 3 : 1 × color 3 : 1 = 9 : 3 : 3 : 1", in the order of the jars.
 - **Color per idea:** brown seed shape, yellow and green color, purple flower, blue = expected.
-- **Outside the picture in Explore:** 3 tabs, the purpose line (7 words), "Show me how", the cause line.
+- **Outside the picture in Explore:** 3 tabs, the purpose line (6 words), "Show me how", the cause line.
 
 ## Test yourself (same picture, seeded, no limit)
 Find the ratio; Find one chance; Find a hidden parent; Find both parents; Choose the parents. "Mixed" by default.
 - Wrong answers are answered by gene ("Shape: Rr × RR gives all round. The offspring are 121 round and 39 wrinkled").
 - Two hints, then "Show the answer" after one try. Every problem ends with the full working, then "Next problem" and
   "Open this cross in Explore".
+- Below 1000 px wide: genes set on the picture are checked right under it; a typed answer folds to its title and
+  verdict once right, so the seeds pour in view. The working and "Next problem" follow under the picture (`q.place`).
 - One right answer each. Parent 1 is never RR when parent 2 is hidden, and crosses whose data leave a parent open are
   not asked in "Find both parents". In "Choose the parents" the right answer is the ratio: every pair that gives it is
   accepted and the solution says how many there are.
@@ -67,17 +71,13 @@ has no `studioKit2` adapter yet.
 - Model: all 819 pairs of parents of 1 to 3 genes against a separate enumeration of every egg with every pollen grain.
   300 seeded problems of each of the 5 types, the accepted answers of each compared with that enumeration.
 - Playwright sweep in Explore and Test yourself, also while seeds fall: no overlap, nothing outside the picture or its
-  box, counts add up, lines in proportion, no sideways scroll. Final code: 360, 390, 768, 1024, 1440 and 1920 light, 390
-  and 1440 dark. An earlier build the same day: also 430, 600, 820, 1280, and 768 dark. The only report left is two
-  gene buttons touching by 1 px for an instant while a tapped one pops (768 and 1920).
+  box, counts add up, lines in proportion, no sideways scroll. The build before the review: 360, 390, 768, 1024, 1440 and 1920 light, 390
+  and 1440 dark. An earlier build the same day: also 430, 600, 820, 1280, and 768 dark.
 - 99 flow checks at 390, 768 and 1440: keys, names, live text, leaving mid animation, hints, answers, links, reduced
   motion, the cap.
-- Frames with the CPU slowed 4 times, +200 seeds, no GPU: median 16.7 ms; 95th percentile 33 ms, but 83 ms at 1440 with
-  three genes (the builder brief asks for 50).
+- Frames with the CPU slowed 4 times, +200 seeds, no GPU: measured again after the review's change (counts and lines
+  update at most 20 times a second): median 17 to 18 ms, 95th percentile 23 to 33 ms, three genes at 1440 included.
 
 ## Open
-- Independent review. No real phone, no screen reader program, no students yet. The sweep scripts are not in the repo.
-- `assets/course/tool-studio.css` hides every course's breadcrumb except `.gen-crumb`; this tool's css hides it until
-  the shared file does.
-- On a phone the question sits above the picture, so seeds poured after an answer may fall below the screen.
+- No real phone, no screen reader program, no students yet. The sweep scripts are not in the repo.
 - A part filled top row of peas can stand up to one pea above the line when the count is just under it.
