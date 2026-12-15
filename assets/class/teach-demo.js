@@ -96,9 +96,9 @@
         { id: 'a6', kind: 'practice', title: 'Unit 3 timed quiz', spec: { topics: u3.slice(0, 4), topicNames: u3.slice(0, 4).map(function(t){ return ids[t].title; }), count: 10,
           controls: { timeLimit: 20, shuffle: true, release: 'after_due', questions: ['q-demo-1'] } },
           opens_at: iso(now - 2 * DAY), due_at: iso(now - 0.5 * DAY), late_until: iso(now + 1 * DAY), required: true, students: null },
-        // A free response, so the sample shows its scores and the scoring card (assets/class/teach-integrations.js).
-        { id: 'a7', kind: 'frq', title: 'Free response: heat and beet membranes', spec: { frq: 'frq-beet-membrane-heat', points: 9 },
-          opens_at: iso(now - 4 * DAY), due_at: iso(now + 2 * DAY), late_until: null, required: true, students: null }
+        // A free response: ten graded and not posted, six to grade, two not turned in (works() below).
+        { id: 'a7', kind: 'frq', title: 'Floating leaf disks', spec: { frq: 'frq-leaf-disk-light', points: 9 },
+          opens_at: iso(now - 9 * DAY), due_at: iso(now - 3 * DAY), late_until: iso(now - 1 * DAY), required: true, students: null }
       ];
       myQs = [
         { id: 'q-demo-1', course: 'apbio', topic: u3[0], unit: 'unit-3', type: 'single', q: 'An enzyme is heated to 80 °C and then cooled. Its activity stays low. What best explains this?',
@@ -135,10 +135,8 @@
           if(name === 'Sam T.') att.a6.end = st0 + 27 * 60000;
           if(i === 12) { att.a6.start = now - 0.2 * DAY; att.a6.end = att.a6.start + 14 * 60000; }
         }
-        // The free response (a7): most of the class has scored theirs against the rubric.
-        var frqScores = i < 12 && name !== 'Jordan P.' ? { 'frq-beet-membrane-heat': { got: Math.max(2, Math.min(9, Math.round(9 * skill - (i % 3)))), of: 9, ts: now - (0.5 + (i % 3)) * DAY } } : {};
         var store = { apbio_progress_v1: JSON.stringify({ v: 1, q: q, lessons: lessons }), apbio_picks_v1: JSON.stringify(picks),
-                      apbio_flagged_v1: JSON.stringify(flags), apbio_prefs_v1: JSON.stringify({ examHistory: hist, frqScores: frqScores }), levlprep_class_att_v1: JSON.stringify(att) };
+                      apbio_flagged_v1: JSON.stringify(flags), apbio_prefs_v1: JSON.stringify({ examHistory: hist}), levlprep_class_att_v1: JSON.stringify(att) };
         return { id: 'u' + i, name: name, joined_at: iso(now - 60 * DAY), extra_days: name === 'Sam T.' ? 1 : 0, extra_time: name === 'Sam T.' ? 1.5 : 1,
                  summary: M.summarize('apbio', function(k){ return store[k] == null ? null : store[k]; }, now), summary_at: iso(now - idle * DAY) };
       });
@@ -150,6 +148,33 @@
               members: members, assignments: A };
       return rep;
     });
+  }
+  /* The sample free response (a7): what each student wrote, put together from one sentence per rubric point of
+     frq-leaf-disk-light (g earns the point, b does not). POINTS: the points each answer earns; six wait to be graded. */
+  var SAID = [
+   { g: ['When light hits the disk, photosystem II splits water and releases oxygen. The gas builds up in the air spaces, so the disk floats.', 'The disks float because photosynthesis makes O₂ that fills the spaces inside the leaf.'], b: ['The disks float because they soak up water and get lighter.', 'Bubbles of CO₂ from the bicarbonate lift the disks up.'] },
+   { g: ['Without bicarbonate there is no CO₂, so the Calvin cycle stops, NADP⁺ runs out and the light reactions stop making oxygen.', 'Plain water has no CO₂ source. With no Calvin cycle the NADPH is never used up, so the light reactions back up and no O₂ comes out.'], b: ['Plain water is too pure for the disks to float in.', 'Without bicarbonate the disks have no energy.'] },
+   { g: ['The independent variable is the light intensity.', 'They changed the light intensity, so that is the independent variable.'], b: ['The independent variable is the time it takes to float.', 'The independent variable is the number of disks.'] },
+   { g: ['The dark cup shows the disks only float when there is light, so it is not just the bicarbonate.', 'The dark cup rules out the solution itself making the disks rise.'], b: ['The dark cup shows what plants do at night.', 'The dark cup is the experimental group.'] },
+   { g: ['Using 5 cups lets them average out differences between cups and see how much the results vary.', 'Disks are not all the same, so 5 cups gives a mean and a standard deviation they can trust more.'], b: ['They used 5 cups so there would be enough disks.', '5 cups makes the experiment more accurate.'] },
+   { g: ['(9.8 − 24.5) ÷ 24.5 = −0.60, so ET50 went down by 60%.', 'It decreased by 60%.'], b: ['24.5 − 9.8 = 14.7, so it changed by 14.7%.', '9.8 ÷ 24.5 = 0.40, so it dropped by 40%.'] },
+   { g: ['2 SE is about 0.8 at 400 and 1.0 at 800, so the ranges are 6.8 to 8.4 and 6.4 to 8.4. They overlap, so the difference is not significant.', '7.6 ± 0.8 and 7.4 ± 1.0 overlap, so they are not significantly different.'], b: ['7.6 and 7.4 are different numbers, so they are significantly different.', 'They are not significantly different because 7.6 and 7.4 are close.'] },
+   { g: ['ET50 will go down because the disks will float sooner.', 'I predict ET50 gets shorter than 7.4 minutes.'], b: ['ET50 will stay the same.', 'ET50 will go up because the solution is thicker.'] },
+   { g: ['From 400 to 800 ET50 barely changed, so light is not limiting anymore. CO₂ is, and more bicarbonate gives more CO₂.', 'The data level off at high light, so CO₂ is the limiting factor. More bicarbonate speeds up the Calvin cycle and then the light reactions.'], b: ['More bicarbonate is better for plants.', 'I think the bicarbonate changes the water.'] }];
+  var POINTS = { 'Lucas D.': '101100010', 'Priya K.': '111110111', 'Ben A.': '001001010', 'Zoe N.': '101110010', 'Grace Y.': '111111111', 'Jordan P.': '100101011',
+    'Ava M.': '101000110', 'Dev L.': '111111011', 'Eli H.': '001010010', 'Kai S.': '101110001', 'Leo W.': '111101011', 'Marcus O.': '101100110', 'Nora C.': '111111111', 'Rosa G.': '111011011', 'Sam T.': '101010110', 'Theo B.': '111100011' };
+  var WAIT = ['Lucas D.', 'Priya K.', 'Ben A.', 'Zoe N.', 'Grace Y.', 'Jordan P.'], PARTS = { a: [0, 1], b: [2, 3, 4], c: [5, 6], d: [7, 8] };
+  var frqWork = null, changes = [], rules = { cats: { hw: { w: 20, d: 1 }, test: { w: 50, d: 0 }, frq: { w: 30, d: 0 } } };
+  function earned(name){ var o = {}; Object.keys(PARTS).forEach(function(l){ o[l] = PARTS[l].map(function(i){ return POINTS[name].charAt(i) === '1'; }); }); return o; }
+  function works(){
+    if(frqWork) return frqWork;
+    frqWork = COURSE === 'nremt' ? [] : rep.members.filter(function(m){ return POINTS[m.name]; }).map(function(m, i){
+      var on = earned(m.name), answers = {}, n = POINTS[m.name].split('1').length - 1, done = WAIT.indexOf(m.name) === -1, due = Date.parse(rep.assignments.filter(function(a){ return a.id === 'a7'; })[0].due_at);
+      Object.keys(PARTS).forEach(function(l){ answers[l] = PARTS[l].map(function(k, j){ var L = on[l][j] ? SAID[k].g : SAID[k].b; return L[(i + k) % L.length]; }).join(' '); });
+      var at = iso(m.name === 'Grace Y.' ? due + 0.6 * DAY : due - (0.2 + (i % 3) * 0.5) * DAY);
+      return { student: m.id, answers: answers, submitted_at: at, score: done ? { points: on, got: n, of: 9, comment: m.name === 'Ava M.' ? 'Good setup. Check the percent change again: divide by the starting value.' : '', marked: ['a', 'b', 'c', 'd'] } : null, scored_at: done ? iso(now - DAY) : null, posted_at: null };
+    });
+    return frqWork;
   }
   function ready(){ if(rep) return Promise.resolve(rep); if(!building) building = build(); return building; }
   function copy(x){ return JSON.parse(JSON.stringify(x)); }
@@ -199,8 +224,23 @@
         case 'teach_update_class':
           var p = a.p_patch || {};
           ['name', 'unit_order', 'current_unit', 'archived', 'dept_shared', 'hide_scores'].forEach(function(k){ if(k in p) rep.class[k] = p[k]; });
+          if(p.grade_rules){ rules = copy(p.grade_rules); if(rules.post === 'now') works().forEach(function(w){ if(w.scored_at && !w.posted_at) w.posted_at = iso(Date.now()); }); }
           if(p.new_code) rep.class.code = 'SAMPLE0' + (nextId++ % 10);
           return copy(rep.class);
+        case 'teach_grades': return { rules: copy(rules), changes: copy(changes), work: works().map(function(w){ return { a: 'a7', s: w.student, at: w.submitted_at, got: w.score && w.score.got, of: w.score && w.score.of, graded: !!w.scored_at, posted: !!w.posted_at }; }) };
+        case 'teach_frq_work': return a.p_assignment === 'a7' ? copy(works()) : [];
+        case 'teach_frq_score':
+          var fw = works().filter(function(w){ return w.student === a.p_student; })[0], fs = copy(a.p_score); if(!fw) return false;
+          fw.score = fs; fw.scored_at = fs.done ? iso(Date.now()) : null; if(fs.done && rules.post === 'now') fw.posted_at = fw.scored_at; return true;
+        case 'teach_frq_post': var pn = 0; works().forEach(function(w){ if(w.scored_at && !w.posted_at){ w.posted_at = iso(Date.now()); pn++; } }); return pn;
+        case 'teach_grade_set':
+          var gp = a.p_patch || {}, gc = changes.filter(function(c){ return c.a === a.p_assignment && c.s === a.p_student; })[0];
+          if(!gc) changes.push(gc = { a: a.p_assignment, s: a.p_student, f: null, excused: false, due_at: null });
+          if('f' in gp){ gc.f = gp.f; if(gp.f != null) gc.excused = false; } if('excused' in gp){ gc.excused = gp.excused; if(gp.excused) gc.f = null; } if('due_at' in gp) gc.due_at = gp.due_at;
+          return true;
+        case 'demo_frq_ai':
+          var nm = rep.members.filter(function(m){ return m.id === a.p_student; })[0], ea = earned(nm.name);
+          return { parts: Object.keys(ea).map(function(l){ return { label: l, points: ea[l].map(function(x){ return { earned: x }; }) }; }) };
         case 'teach_set_member':
           var pp = a.p_patch || {};
           if(pp.remove){ rep.members = rep.members.filter(function(m){ return m.id !== a.p_student; }); return true; }

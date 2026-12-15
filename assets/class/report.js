@@ -25,7 +25,7 @@
     return loadScript('/' + C.cur).then(function(){ return window[C.g] || { units: [], topics: [] }; }, function(){ return { units: [], topics: [] }; });
   }
 
-  var LABEL = { done: 'Done', progress: 'In progress', not: 'Not started', missing: 'Missing' };
+  var LABEL = { excused: 'Excused', done: 'Done', progress: 'In progress', not: 'Not started', missing: 'Missing' };
   var KIND = { practice: 'Practice', review: 'Review', exam: 'Practice exam', frq: 'Free response', mastery: 'Mastery' };
 
   function render(d, cur){
@@ -36,8 +36,9 @@
     var units = order.map(function(id){ var u = cur.units.filter(function(x){ return x.id === id; })[0]; return { u: u, v: M.unitMastery(tm, cur, id) }; });
     var last = M.lastActive(sum);
     var rows = (d.assignments || []).map(function(a){
-      var s = M.status(a, sum, now), ts = a.teacher_score;
-      var score = ts && ts.of ? ts.got + ' / ' + ts.of : (s.score != null && s.state !== 'not' ? pct(s.score) : '');
+      // work: the free response turned in, its score only once posted; change: a grade the teacher set by hand.
+      var s = M.status(a, sum, now), ts = a.work && a.work.score, gr = M.grade(a, s);
+      var score = a.change || a.kind === 'frq' || (a.spec && a.spec.grading) ? M.gradeText(a, gr) : (s.score != null && s.state !== 'not' ? pct(s.score) : '');
       return '<tr><td><b>' + esc(a.title) + '</b><br><span class="rp-mut">' + esc(KIND[a.kind] || a.kind) + (a.required ? '' : ' · optional') + (a.due_at ? ' · due ' + esc(day(Date.parse(a.due_at))) : '') + '</span>' +
         (ts && ts.comment ? '<p class="rp-comment">Teacher’s comment: ' + esc(ts.comment) + '</p>' : '') + '</td>' +
         '<td><span class="rp-st rp-' + s.state + '">' + LABEL[s.state] + (s.late ? ' (late)' : '') + '</span></td><td>' + esc(score) + '</td></tr>';
@@ -74,19 +75,22 @@
     A().onAuthChange(function(u){
       if(!u){ say('<h1 class="lv-h2">Sign in to print a <span>report</span></h1><p class="lv-mut">Use the account that teaches this class.</p><p><button class="lv-btn" id="rpIn" type="button">Sign in</button></p>'); var b = document.getElementById('rpIn'); if(b) b.onclick = function(){ A().openAuthModal(); }; return; }
       if(started) return; started = true;
-      Promise.all([A().rpcData('teach_class_report', { p_class: classId }), A().rpcData('teach_profile', {}).catch(function(){ return null; })]).then(function(r){
+      Promise.all([A().rpcData('teach_class_report', { p_class: classId }), A().rpcData('teach_profile', {}).catch(function(){ return null; }), A().rpcData('teach_grades', { p_class: classId })]).then(function(r){
         var rep = r[0], prof = r[1];
         var m = rep && rep.members.filter(function(x){ return x.id === studentId; })[0];
         if(!m){ say('<p class="lv-mut">That student is not in this class.</p>'); return; }
-        var extra = (m.extra_days || 0) * DAY;
+        var extra = (m.extra_days || 0) * DAY, ch = {};
+        ((r[2] && r[2].changes) || []).forEach(function(c){ if(c.s === m.id) ch[c.a] = c; });
         var mine = rep.assignments.filter(function(a){ return !a.students || a.students.indexOf(m.id) !== -1; }).map(function(a){
           var b = {}; for(var k in a) b[k] = a[k];
           b.due_at = a.due_at ? new Date(Date.parse(a.due_at) + extra).toISOString() : null;
           b.late_until = a.late_until ? new Date(Date.parse(a.late_until) + extra).toISOString() : null;
+          var c = ch[a.id]; b.change = c;
+          if(c && c.due_at){ b.due_at = c.due_at; if(b.late_until && b.late_until < c.due_at) b.late_until = c.due_at; }
           return b;
         });
         var frqs = mine.filter(function(a){ return a.kind === 'frq'; });
-        return Promise.all(frqs.map(function(a){ return A().rpcData('teach_frq_work', { p_assignment: a.id }).then(function(w){ var hit = (w || []).filter(function(x){ return x.student === m.id; })[0]; a.teacher_score = hit && hit.score; }, function(){}); }))
+        return Promise.all(frqs.map(function(a){ return A().rpcData('teach_frq_work', { p_assignment: a.id }).then(function(w){ var hit = (w || []).filter(function(x){ return x.student === m.id; })[0]; a.work = hit ? { at: hit.submitted_at, score: hit.posted_at ? hit.score : null } : null; }, function(){}); }))
           .then(function(){ return curriculum(rep.class.course); })
           .then(function(cur){ render({ class: rep.class, teacher: prof && (prof.display_name || prof.name), student: m.name, summary: m.summary, assignments: mine }, cur); });
       }, function(){ say('<p class="lv-mut">Could not load the class. Check you are signed in as its teacher.</p>'); });
