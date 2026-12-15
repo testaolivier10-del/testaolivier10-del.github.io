@@ -40,7 +40,7 @@
      Without Premium, a free chapter's questions are always open. A question
      from any other chapter is open while today's allowance
      (LevlPremium.quota, shared by Practice and Review) has some left, and
-     showing one takes one. One full exam is free (LevlPremium.freeExam).
+     checking one takes one. One full exam is free (LevlPremium.freeExam).
      They live here, not in ochem-premium.js, because only the pages that ask
      questions load this file; they are added to OchemPremium. Members and
      pre-launch visitors are unlimited (premium.js). */
@@ -48,11 +48,11 @@
   if(G0){
     var LP = function(){ return window.LevlPremium; };
     var quota = function(){
-      return LP() && LP().quota ? LP().quota('ochem') : { limit: Infinity, used: 0, left: Infinity, take: function(){ return true; } };
+      return LP() && LP().quota ? LP().quota('ochem') : { limit: Infinity, used: 0, left: Infinity, take: function(){ return true; }, open: function(){ return true; } };
     };
     G0.quota = quota;
     G0.questionOpen = function(q){ return !q || !G0.topicLocked(q.topic) || quota().left > 0; };
-    G0.takeQuestion = function(q){ return !q || !G0.topicLocked(q.topic) || quota().take(); };
+    G0.takeQuestion = function(q){ return !q || !G0.topicLocked(q.topic) || quota().open(q.id); };
     // True when the allowance is what stops a question being asked today.
     G0.limitReached = function(){ return G0.locked() && quota().left <= 0; };
     G0.limitGate = function(source){

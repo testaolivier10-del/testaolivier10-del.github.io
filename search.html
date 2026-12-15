@@ -275,7 +275,7 @@ document.addEventListener('DOMContentLoaded', function(){
     lastCounts = {};
     A.COURSES.forEach(function(c){
       if(!INDEX[c.key].length && state[c.key] !== 'done') return;
-      byCourse[c.key] = S.rank(INDEX[c.key], q, { limit: PER_COURSE, maxPerSource: 2 });
+      byCourse[c.key] = S.rank(INDEX[c.key], q, { limit: PER_COURSE, maxPerSource: 1 });
       lastCounts[c.key] = byCourse[c.key].length;
     });
     renderChips();
@@ -302,8 +302,11 @@ document.addEventListener('DOMContentLoaded', function(){
 
     var where = scope === 'all' ? '' : ' in ' + A.courseOf(scope).name;
     if(!html){
+      // A misspelled word (owner 2026-12-15): offered once every course has loaded, and only when nothing matched.
+      var near = !pending.length && S.suggest ? S.suggest([].concat.apply([], keys.map(function(k){ return INDEX[k]; })), q) : '';
       html = pending.length ? '' : '<p class="ss-none">No matches for &ldquo;' + esc(q) + '&rdquo;' + esc(where) + '.' +
-        (scope !== 'all' ? ' <button type="button" class="ss-try" data-scope="all">Search all courses</button>' : ' Try fewer words, or a related term.') + '</p>';
+        (near ? ' Did you mean <button type="button" class="ss-try" data-try="' + esc(near) + '">' + esc(near) + '</button>?' : '') +
+        (scope !== 'all' ? ' <button type="button" class="ss-try" data-scope="all">Search all courses</button>' : near ? '' : ' Try fewer words, or a related term.') + '</p>';
     }
     resultsEl.innerHTML = html;
 

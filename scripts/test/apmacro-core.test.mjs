@@ -83,7 +83,7 @@ test('premium: nothing locked without premium.js or before the course is registe
   assert.equal(boot().Core.locked('unit-3'), false);
   const P = { launched: () => true, has: () => false, isFreeChapter: (c, u) => u === 'unit-1', COURSES: {} };
   assert.equal(boot({ LevlPremium: P }).Core.locked('unit-3'), false, 'apmacro not in COURSES yet');
-  const reg = { ...P, COURSES: { apmacro: {} }, quota: () => ({ take: () => false }) };
+  const reg = { ...P, COURSES: { apmacro: {} }, quota: () => ({ open: () => false, take: () => false }) };
   const { Core } = boot({ LevlPremium: reg });
   assert.equal(Core.locked('unit-3'), true);
   assert.equal(Core.locked('unit-1'), false);

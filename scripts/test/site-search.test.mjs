@@ -111,6 +111,21 @@ test('one long section cannot fill the whole result list', () => {
   assert.ok(capped.some((h) => h.file === 'lessons/x.html'));
 });
 
+test('a misspelled word gets the nearest word the index contains', () => {
+  const S = search();
+  const ix = [
+    { page: 'n', file: 'a', heading: 'Bleeding control', text: 'A tourniquet stops hemorrhage. The tourniquet goes high.' },
+    { page: 'n', file: 'b', heading: 'Drugs', text: 'Assist with nitroglycerin for chest pain' },
+  ];
+  assert.equal(S.suggest(ix, 'torniquet'), 'tourniquet');
+  assert.equal(S.suggest(ix, 'hemorhage'), 'hemorrhage');
+  assert.equal(S.suggest(ix, 'Nitroglycerine pain'), 'nitroglycerin pain');
+  assert.equal(S.suggest(ix, 'tournqiuet'), 'tourniquet', 'swapped letters are one edit');
+  assert.equal(S.suggest(ix, 'unicorn'), '', 'nothing close: no guess');
+  assert.equal(S.suggest(ix, 'tourniquet'), '', 'a word that exists is left alone');
+  assert.equal(S.suggest(ix, 'torniquet nitroglycerin'), '', 'never suggests a search that finds nothing');
+});
+
 test('an empty query matches nothing rather than everything', () => {
   const S = search();
   assert.equal(S.rank(INDEX, '').length, 0);

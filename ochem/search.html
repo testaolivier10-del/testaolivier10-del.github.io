@@ -299,7 +299,7 @@ document.addEventListener('DOMContentLoaded', function(){
     mount: document.getElementById('app'), prefix: 'ochem-sr',
     placeholder: 'Search the course… (e.g. “anti-periplanar”, “why is SN1 racemic”)',
     kinds: ['Lessons', 'Mechanisms', 'Textbook', 'Tools', 'Practice questions'],
-    engine: window.LevlSearch, allHref: '../search.html', maxPerSource: 2,
+    engine: window.LevlSearch, allHref: '../search.html', maxPerSource: 1,
   });
   if(!CU || !CU.MODULES){
     sr.fail('The course outline didn’t load, so there is nothing to search yet. Reload the page.');

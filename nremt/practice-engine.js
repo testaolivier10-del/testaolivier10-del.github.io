@@ -8,6 +8,8 @@
    goes through $id(), which hands back a detached stand-in for an element this
    page does not have: wiring a button that is not there is then a no-op rather
    than a TypeError, and the engine stays one file instead of three copies. */
+// The address this page opened with: the Practice panel tidies it away (clean()) before a path stop starts.
+const START_QS = location.search;
 const RUNNER_PAGE = (document.body && document.body.getAttribute('data-runner')) || 'practice';
 // Which page owns each mode, so an attempt is resumed under the tab it was
 // started from.
@@ -216,12 +218,14 @@ if(QUESTIONS.length){ try{ localStorage.setItem('nremt_bank_size', String(QUESTI
 // mode stays open: the stand-in below answers "allowed" to everything.
 const G = window.NremtGates || {
   locked: () => false, badge: () => '', gate: () => '', quotaApplies: () => false,
-  quotaLeft: () => Infinity, take: () => true, canStartExam: () => true,
+  quotaLeft: () => Infinity, open: () => true, take: () => true, canStartExam: () => true,
   examStarted(){}, canUse: () => true, onChange(){},
 };
 // Positions in this attempt already counted against the free daily allowance,
 // so going back to a question, or resuming the attempt, never counts it twice.
-let served = new Set();
+// What this session is called (a path stop's title) and the path address that opened it, kept with the saved
+// attempt so coming back says the same name. next*: set by whoever starts a session, used once by beginQuiz.
+let sessionLabel = '', sessionPath = '', nextLabel = '', nextPath = '';
 
 // The other half of the bank, started now and deliberately not awaited. The
 // earliest it can be wanted is the moment someone answers a question or flips
@@ -591,7 +595,8 @@ function saveExamState(){
     mode, selectedDomain, activeIndices, current, answers, checked, recorded, startTime,
     withTimer: $id('timerBar').style.display === 'block',
   };
-  if(served.size) state.served = Array.from(served);
+  if(sessionLabel) state.label = sessionLabel;
+  if(sessionPath) state.path = sessionPath;
   if(mode === 'adaptive' && adaptiveState){
     state.adaptiveState = {
       length: adaptiveState.length,
@@ -1355,11 +1360,13 @@ function renderDueSummary(sessionCount){
   });
 }
 
+// "Practice set", or "Practice set: Operations" when one area was chosen.
+function setName(choice){ return !choice || choice === 'all' ? 'Practice set' : 'Practice set: ' + choiceLabel(choice); }
 function examStateSummary(state){
   const totalLen = state.mode === 'adaptive' ? state.adaptiveState.length : state.mode === 'cat' ? 'up to ' + (CAT ? CAT.MAX : 120) : state.activeIndices.length;
   const answeredN = state.answers.filter((a, i) => isAnswered(QUESTIONS[state.activeIndices[i]], a)).length;
-  const labels = {full:'Timed exam', cat:'Adaptive exam', review:'Missed-question review', flagged:'Flagged-question review', spaced:'Spaced review', domain:'Domain drill', adaptive:'Weak-spot practice', single:'Single question'};
-  const label = labels[state.mode] || 'Practice session';
+  const labels = {full:'Timed exam', cat:'Adaptive exam', review:'Missed-question review', flagged:'Flagged-question review', spaced:'Spaced review', adaptive:'Weak-spot practice', single:'Single question'};
+  const label = state.label || (state.mode === 'domain' ? setName(state.selectedDomain) : labels[state.mode]) || 'Practice session';
   let extra = '';
   if(state.withTimer){
     const remaining = Math.max(0, TIME_LIMIT_MS - (Date.now() - state.startTime));
@@ -1373,6 +1380,7 @@ function renderResumeCard(){
   if(!state){ card.style.display = 'none'; return; }
   card.style.display = 'flex';
   $id('resumeExamText').textContent = examStateSummary(state);
+  $id('resumeExamBtn').textContent = state.mode === 'full' || state.mode === 'cat' ? 'Resume exam' : /review|flagged|spaced/.test(state.mode) ? 'Resume review' : 'Resume practice';
 }
 // An attempt resumes on the page it was started from, so a timed exam comes
 // back under Exams and a spaced session under Review, whichever page noticed it.
@@ -1381,6 +1389,12 @@ function resumeAttempt(state){
   if(home !== RUNNER_PAGE + '.html'){
     location.href = home + '?resume=1';
     return;
+  }
+  // An unfinished path stop goes back through its own address, so it still counts toward the stop.
+  if(state.path){
+    let run = null;
+    try{ run = (JSON.parse(localStorage.getItem('levlprep_pathrun_v1')) || {})['nremt|' + new URLSearchParams(state.path).get('ps')]; }catch(e){}
+    if(run && !run.end){ location.href = 'practice.html' + state.path; return; }
   }
   beginQuiz(state.withTimer, state);
 }
@@ -1592,7 +1606,7 @@ async function renderFlashcard(){
   // question does — once per card per sitting.
   const fcIdx = fcIndices[fcCurrent];
   if(G.quotaApplies('flashcard') && !fcServed.has(fcIdx)){
-    if(G.take()) fcServed.add(fcIdx);
+    if(G.take(QUESTIONS[fcIdx].id)) fcServed.add(fcIdx);
     else {
       $id('fcFront').innerHTML = G.gate('daily-limit', 'flashcards');
       $id('fcBack').innerHTML = '';
@@ -1809,10 +1823,21 @@ function updateAdaptiveDifficulty(q, correct){
 /* A score per question topic for the course path (owner 2026-12-13; assets/course/path.js reads nremt_pq_v1, the
    same shape as the AP® courses' progress: { qid: { t, right, seen, d, n } }). */
 function slugTopic(t){ return String(t || '').toLowerCase().replace(/&/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+/* Chapters 1 and 5 to 7 have no question topic of their own, so these bank questions are picked for them by hand
+   (2026-12-15; before, their practice drew from every topic). The keys are NR_TOPIC's in assets/course/path.js;
+   a question keeps its own topic and counts for both. */
+const CHAPTER_PICKS = {
+  'ems-systems': [193, 194, 195, 255, 258, 318, 892, 1611, 1628, 1678, 1684, 1719],
+  'medical-terminology': [159, 171, 218, 702, 1111, 1154, 1186, 1505, 1517, 1620, 2028, 2029, 2030, 2031],
+  'anatomy-physiology': [450, 1020, 1147, 1377, 1402, 1446, 1564, 1727, 1914, 1945],
+  'pathophysiology': [54, 281, 336, 371, 675, 1215, 1304, 1311, 1739, 1869, 1932, 1944],
+};
+const CHAPTER_OF = {};
+Object.keys(CHAPTER_PICKS).forEach(k => CHAPTER_PICKS[k].forEach(id => { CHAPTER_OF[id] = k; }));
 function notePathScore(q, right){
   try{
     const k = 'nremt_pq_v1', all = JSON.parse(localStorage.getItem(k) || '{}') || {}, r = all[q.id] || { n: 0 };
-    r.t = slugTopic(q.topic); r.d = ({ easy: 1, medium: 2, hard: 3 })[q.diff] || 2; r.right = right ? 1 : 0; r.n = (r.n || 0) + 1; r.seen = Date.now();
+    r.t = slugTopic(q.topic); if(CHAPTER_OF[q.id]) r.ch = CHAPTER_OF[q.id]; r.d = ({ easy: 1, medium: 2, hard: 3 })[q.diff] || 2; r.right = right ? 1 : 0; r.n = (r.n || 0) + 1; r.seen = Date.now();
     all[q.id] = r; localStorage.setItem(k, JSON.stringify(all));
   }catch(e){}
 }
@@ -1902,10 +1927,10 @@ function beginQuiz(withTimer, resumeState){
       if(mode === 'adaptive') adaptiveState.length = Math.min(adaptiveState.length, left);
       else activeIndices = activeIndices.slice(0, left);
     }
-    served = new Set();
-  } else {
-    served = new Set(resumeState.served || []);
   }
+  sessionLabel = (resumeState ? resumeState.label : nextLabel) || '';
+  sessionPath = (resumeState ? resumeState.path : nextPath) || '';
+  nextLabel = ''; nextPath = '';
   loadExplanations();
   loadOptionWhys();
   if(resumeState){
@@ -1983,7 +2008,7 @@ function beginQuiz(withTimer, resumeState){
       // Named from the choice that built the drill, not from whichever
       // question happened to come first (which said "EMS Operations" for an
       // all-domains drill).
-      banner.textContent = `Domain drill: ${choiceLabel(selectedDomain)}, untimed. Each answer is checked as you go.`;
+      banner.textContent = `${sessionLabel || setName(selectedDomain)}, untimed. Each answer is checked as you go.`;
     }
   } else {
     banner.style.display = 'none';
@@ -2051,12 +2076,9 @@ function updateTimer(){
 
 function renderQuestion(){
   const totalLen = sessionLength();
-  // The free allowance counts a question when it is first shown: an answer
-  // key is visible in the results for every question shown, answered or not.
-  if(G.quotaApplies(mode) && !served.has(current)){
-    if(G.take()) served.add(current);
-    else { renderQuotaStop(totalLen); return; }
-  }
+  // The free allowance counts a question when it is checked (owner 2026-12-15), so opening, skipping, reloading
+  // and coming back are free. The results leave out what was never answered, so no answer shows uncounted.
+  if(G.quotaApplies(mode) && !checked[current] && !G.open(QUESTIONS[activeIndices[current]].id)){ renderQuotaStop(totalLen); return; }
   $id('nextBtn').hidden = false;
   const q = QUESTIONS[activeIndices[current]];
   $id('progressText').textContent = mode === 'cat' ? `Question ${current+1} (${CAT.MIN} to ${CAT.MAX})` : `Question ${current+1} of ${totalLen}`;
@@ -2282,7 +2304,7 @@ function renderQuotaStop(totalLen){
   $id('qDomain').innerHTML = '';
   $id('qPrompt').textContent = '';
   $id('qOptions').innerHTML = G.gate('daily-limit', 'quiz') +
-    '<p class="premium-quota">Submit to see your results for the questions you have had.</p>';
+    '<p class="premium-quota">Submit to see your results for the questions you have answered.</p>';
   $id('nextBtn').hidden = true;
 }
 
@@ -2466,12 +2488,15 @@ function awardQuizXp(domainStats, score, paidLive){
 }
 
 function showResults(){
-  // Only the questions actually shown are scored and reviewed when the free
-  // allowance cut a session short; the rest were never seen.
-  if(G.quotaApplies(mode) && served.size < activeIndices.length){
-    const keep = activeIndices.map((_, i) => i).filter(i => served.has(i));
+  // On the free allowance only answered questions are scored and reviewed: the review shows the answer key. An
+  // answer picked but not checked counts now; one the allowance no longer covers is left out.
+  if(G.quotaApplies(mode)){
+    const keep = activeIndices.map((_, i) => i).filter(i => checked[i] ||
+      (isAnswered(QUESTIONS[activeIndices[i]], answers[i]) && G.take(QUESTIONS[activeIndices[i]].id)));
     activeIndices = keep.map(i => activeIndices[i]);
     answers = keep.map(i => answers[i]);
+    checked = keep.map(i => checked[i]);
+    recorded = keep.map(i => recorded[i]);
     if(!activeIndices.length){
       clearInterval(timerInterval);
       clearExamState();
@@ -2983,14 +3008,16 @@ function retryMisses(){
 window.NremtPanel = { submit(){ if(quizScreen.style.display !== 'none') showResults(); } };
 /* Path stops (owner 2026-12-13, docs/path-run.md): assets/path-run.js lists the questions with their topics and
    runs the exact ones a stop drew, so leaving and coming back resumes the same questions. */
+const PATH_QS = /[?&]ps=/.test(START_QS) ? START_QS : '';
 window.NremtPathHook = {
-  list(){ return QUESTIONS.map(q => ({ id: q.id, topic: slugTopic(q.topic) })); },
+  list(){ return QUESTIONS.map(q => ({ id: q.id, topic: slugTopic(q.topic), also: CHAPTER_OF[q.id] || '' })); },
   run(ids, label){
     const at = {}; QUESTIONS.forEach((q, i) => { at[q.id] = i; });
     const idx = ids.map(id => at[id]).filter(i => i != null);
     if(!idx.length) return false;
-    mode = 'domain'; selectedDomain = null; activeIndices = idx; markSeen(idx); beginQuiz(false);
-    const b = $id('practiceBanner'); if(b) b.textContent = (label || 'Your path') + ', untimed. Each answer is checked as you go.';
+    mode = 'domain'; selectedDomain = null; activeIndices = idx; markSeen(idx);
+    nextLabel = label || 'Your path'; nextPath = PATH_QS;
+    beginQuiz(false);
     return true;
   }
 };

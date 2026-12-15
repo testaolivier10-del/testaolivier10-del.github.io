@@ -49,10 +49,16 @@
     return api().quota(COURSE).left;
   }
 
-  /* Counts one question served. True when it may be shown. */
-  function take() {
+  /* May this question be shown? It counts only when it is checked (LevlPremium.noteAnswer). */
+  function open(id) {
     if (!locked()) return true;
-    return api().quota(COURSE).take(1);
+    return api().quota(COURSE).open(id);
+  }
+
+  /* Counts one question now, once a day per question id. True when its answer may be shown. */
+  function take(id) {
+    if (!locked()) return true;
+    return api().quota(COURSE).take(1, id);
   }
 
   /* ---- the one free exam ------------------------------------------------ */
@@ -108,6 +114,7 @@
     gate: gate,
     quotaApplies: quotaApplies,
     quotaLeft: quotaLeft,
+    open: open,
     take: take,
     freeExamUsed: freeExamUsed,
     canStartExam: canStartExam,
