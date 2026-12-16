@@ -138,17 +138,31 @@ test('units and significant figures: the grader marks the key right and each sli
   const src = readFileSync(join(ROOT, 'chem', 'assets', 'chem-questions.js'), 'utf8');
   new Function('window', 'document', src)(Q, Q.document);
   const G = Q.ApChemQuestions;
-  const gas = M.units.generate(M.rng(3), ctx('units-sig-figs', 'gas-pressure')).item, N = gas.numeric;
+  // each kind draws one of several stories (depth, 2026-12-16): take the first seed that gives the story under test
+  const story = (id, st) => { for (let s = 1; ; s++) { const it = M.units.generate(M.rng(s), ctx('units-sig-figs', id)).item; if (it.data.story === st) return it; } };
+  const gas = story('gas-pressure', 'P-atm'), N = gas.numeric;
   const key = G.formatKey({ answer: N.answer, sigfigs: N.sigfigs }).replace(' × 10^', 'e');
   assert.equal(G.grade(gas, { value: key, unit: 'atm' }).correct, true);
   const celsius = N.mistakes.find(m => /kelvin/.test(m.why));
   assert.ok(celsius, 'a °C slip is anticipated');
   assert.match(G.grade(gas, { value: String(celsius.value), unit: 'atm' }).notes[0], /kelvin/);
-  const cal = M.units.generate(M.rng(4), ctx('units-sig-figs', 'dissolving-heat')).item;
+  const cal = story('dissolving-heat', 'dissolving');
   const inJ = cal.numeric.mistakes.find(m => /J\/mol/.test(m.why));
   assert.match(G.grade(cal, { value: String(inJ.value), unit: 'kJ/mol' }).notes[0], /J\/mol|1000/);
-  const add = M.units.generate(M.rng(5), ctx('units-sig-figs', 'mass-by-difference')).item;
+  const add = story('mass-by-difference', 'mass-by-difference');
   assert.ok(/decimal places/.test(add.why.correct));
+});
+
+/* Depth (owner 2026-12-16, docs/tools-v2-units-sig-figs-brief.md "Depth"): every kind draws from several stories, so
+   the sentence changes and not only the numbers; Which R has dozens of different stems. */
+test('units and significant figures depth: 4 or more stories per kind, 40 or more Which R stems', () => {
+  const MIN = { muldiv: 6, addsub: 5, gas: 5, calorimetry: 5, pH: 4 };
+  for (const c of data('units-sig-figs').contexts) {
+    const stories = new Set(), stems = new Set(), problems = new Set();
+    for (let i = 1; i <= 3000; i++) { const it = M.units.generate(M.rng(i * 7919 + 13), Object.assign({ slug: 'units-sig-figs' }, c)).item; stories.add(it.data.story); stems.add(it.q); problems.add(it.q + '|' + (it.numeric ? it.numeric.answer : it.correct)); }
+    if (c.kind === 'rchoice') { assert.ok(stems.size >= 40, `Which R: only ${stems.size} stems`); assert.ok(new Set([...problems].map(x => x.split('|')[1])).size === 3, 'atm, joules and torr are each the answer'); }
+    else { assert.ok(stories.size >= MIN[c.kind], `${c.kind}: only ${stories.size} stories`); assert.ok(problems.size >= 2000, `${c.kind}: only ${problems.size} problems`); }
+  }
 });
 
 test('every tool data file passes its validator', async () => {
