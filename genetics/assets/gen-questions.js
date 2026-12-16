@@ -182,7 +182,7 @@
     /* One right option: a radio group. */
     function choice(){
       body.innerHTML = '<div class="gen-opt-btns cx-opts" role="radiogroup" aria-labelledby="' + stemId + '">' + displayOrder(q).map(function(i){
-        return '<button type="button" class="gen-opt cx-opt" role="radio" aria-checked="false" data-i="' + i + '">' + html(q.options[i]) + '</button>';
+        return '<button type="button" class="gen-opt cx-opt" role="radio" aria-checked="false" data-i="' + i + '">' + '<span class="gen-opt-t">' + html(q.options[i]) + '</span></button>';
       }).join('') + '</div>';
       arrowGroup(body.querySelector('.gen-opt-btns'));
       // One answer: a tap selects (and can be changed), Check grades, like every
@@ -220,7 +220,7 @@
        whole set is right, partial credit is said in words. */
     function multi(){
       body.innerHTML = '<p class="gen-small">Select all that apply.</p><div class="gen-opt-btns cx-opts" role="group" aria-labelledby="' + stemId + '">' + displayOrder(q).map(function(i){
-        return '<button type="button" class="gen-opt cx-opt" role="checkbox" aria-checked="false" data-i="' + i + '">' + html(q.options[i]) + '</button>';
+        return '<button type="button" class="gen-opt cx-opt" role="checkbox" aria-checked="false" data-i="' + i + '">' + '<span class="gen-opt-t">' + html(q.options[i]) + '</span></button>';
       }).join('') + '</div>';
       arrowGroup(body.querySelector('.gen-opt-btns'));
       actions.innerHTML = '<button type="button" class="btn-press sm gen-check" disabled>Check</button>';
