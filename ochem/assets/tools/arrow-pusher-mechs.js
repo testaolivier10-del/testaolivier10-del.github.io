@@ -1202,6 +1202,13 @@
     s.b('r1', 'r2', 2).b('r2', 'r3').b('r3', 'r4', 2).b('r4', 'r5').b('r5', 'r6', 2).b('r6', 'r1');
     if(z === 'OMe') s.t('r1', 'z', 'O', -90, { lp: 2 }).t('z', 'z2', 'C', -30);
     else if(z === 'NO₂') s.t('r1', 'z', 'N', -90, { q: 1 }).t('z', 'z2', 'O', -30, { n: 2, lp: 2 }).t('z', 'z3', 'O', -150, { lp: 3, q: -1 });
+    // a carbonyl or nitrile group drawn atom by atom (as one label its letters would crowd the ball)
+    else if(z === 'CHO' || z === 'COCH₃' || z === 'COOCH₃'){
+      s.t('r1', 'z', 'C', -90).t('z', 'z2', 'O', -30, { n: 2, lp: 2 });
+      if(z === 'COCH₃') s.t('z', 'z3', 'C', -150);
+      if(z === 'COOCH₃') s.t('z', 'z3', 'O', -150, { lp: 2 }).t('z3', 'z4', 'C', -90);
+    }
+    else if(z === 'CN') s.t('r1', 'z', 'C', -90).t('z', 'z2', 'N', -90, { n: 3, lp: 1 });
     else s.R('r1', 'z', z, -90, 60);
     if(meta) s.t('r5', 'h', 'H', 150); else s.t('r4', 'h', 'H', 60);
   }
