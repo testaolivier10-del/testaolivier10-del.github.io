@@ -836,3 +836,9 @@ in each tool's brief.
 | 2026-12-15 | Genetics Pedigree Solver | "Which modes fit" is answered mode by mode, fits or ruled out | A family that leaves the mode open still has one right answer | `gradeModes` |
 | 2026-12-15 | Genetics Pedigree Solver | When several modes fit, the card names the likelier one only for a rare trait, by how many people bring the allele in | The method in the notes; the family alone does not prove it | `verdict` |
 | 2026-12-15 | Genetics Pedigree Solver | The steps play on their own until Back or Next is pressed | One tap shows the idea; the student can take over | `auto`, `go1` |
+| 2026-12-15 | Genetics Chi-Square Lab | The offspring are kernels on an ear of corn, not peas | Kernels of one ear are the real thing students count for chi-square, and each is one offspring | `kernel`, `SETS` |
+| 2026-12-15 | Genetics Chi-Square Lab | Two tabs, 3 : 1 and 9 : 3 : 3 : 1; 1 : 2 : 1 (2 degrees of freedom) only in the table behind "?" | No common corn cross shows 1 : 2 : 1 on the ear | `SETS` |
+| 2026-12-15 | Genetics Chi-Square Lab | A false hypothesis is 2 : 1 (or 19 : 5 : 5 : 3) against 3 : 1 (9 : 3 : 3 : 1) | Close enough that 80 kernels usually miss it and 320 usually catch it | `alt` |
+| 2026-12-15 | Genetics Chi-Square Lab | Changing the true ratio or the sample size empties the trough; the takeaway line names the last result | Ears from two setups in one pile would mean nothing | `emptied`, `takeaway` |
+| 2026-12-15 | Genetics Chi-Square Lab | The curve never moves; the small ears shrink as more come in | The pile can then always be compared with the same curve | `rescale` |
+| 2026-12-15 | Genetics Chi-Square Lab | Test yourself opens on the whole test: one ear, five questions | The notes teach five steps on one set of counts | `steps` |
