@@ -35,22 +35,123 @@
     });
   }
 
+  /* The species (depth round, owner 2026-12-16: dozens, so practice does not run out). The first thirteen are
+     drawn from ochem/assets/molecules.js (mol); the rest are built here from a condensed formula (f) or a ring (ring,
+     with q: a charge on a ring carbon), by mol-builder.js, the same reader Build your own uses. The engine enumerates
+     every form, so any species works; each one's forms, major form and charges were checked against the sources in
+     docs/tools-v2-resonance-brief.md ("Depth"). Left out on purpose: species whose forms the engine counts
+     differently from the textbooks (a carbonyl's C⁺–O⁻ form, an acylium or iminium drawn from its N⁺ or O⁺ form, a
+     benzene ring with a second π group such as nitrobenzene or benzoate, the azide ion's 2− forms, which the engine ranks
+     by a rule it names wrongly there), species slow to enumerate (oxalate), and three whose drawing a phone's forms row could not fit legibly at any turn
+     (aniline, carbon dioxide, the tropylium cation). */
   var SPECIES = [
-    { id:'acetate-ion',  label:'Acetate' },
-    { id:'formate',      label:'Formate' },
-    { id:'allyl-cation', label:'Allyl cation' },
-    { id:'allyl-anion',  label:'Allyl anion' },
-    { id:'enolate',      label:'Enolate' },
-    { id:'acetamide',    label:'Amide' },
-    { id:'nitromethane', label:'Nitro group' },
-    { id:'carbonate',    label:'Carbonate' },
-    { id:'benzene',      label:'Benzene' },
-    { id:'phenoxide',    label:'Phenoxide' },
-    { id:'benzyl-cation',label:'Benzyl cation' },
-    { id:'nitrate',      label:'Nitrate' },
-    { id:'ozone',        label:'Ozone' }
+    { id:'acetate-ion',  label:'Acetate', mol: 1, g: 0 },
+    { id:'formate',      label:'Formate', mol: 1, g: 0 },
+    { id:'allyl-cation', label:'Allyl cation', mol: 1, g: 0 },
+    { id:'allyl-anion',  label:'Allyl anion', mol: 1, g: 0 },
+    { id:'enolate',      label:'Enolate', mol: 1, g: 0 },
+    { id:'acetamide',    label:'Amide', mol: 1, g: 0 },
+    { id:'nitromethane', label:'Nitro group', mol: 1, g: 5 },
+    { id:'carbonate',    label:'Carbonate', mol: 1, g: 1 },
+    { id:'benzene',      label:'Benzene', mol: 1, g: 4 },
+    { id:'phenoxide',    label:'Phenoxide', mol: 1, g: 4 },
+    { id:'benzyl-cation',label:'Benzyl cation', mol: 1, g: 4 },
+    { id:'nitrate',      label:'Nitrate', mol: 1, g: 1 },
+    { id:'ozone',        label:'Ozone', mol: 1, g: 5 },
+    // carboxylates and other oxyanions
+    { id:'propanoate', label:'Propanoate', name:'Propanoate ion', f:'CH3CH2COO-', g: 1 },
+    { id:'bicarbonate', label:'Bicarbonate', name:'Bicarbonate ion', f:'HOC(=O)O-', g: 1 },
+    { id:'nitrite', label:'Nitrite', name:'Nitrite ion', f:'O=NO-', rot: 30, g: 1 },
+    { id:'cyanate', label:'Cyanate', name:'Cyanate ion', f:'O=C=N-', g: 1 },
+    // enolates and other stabilized carbanions
+    { id:'acetone-enolate', label:'Enolate of acetone', name:'Acetone enolate', f:'CH2=C(O-)CH3', g: 2 },
+    { id:'butanone-enolate', label:'Enolate of butanone', name:'Butanone enolate (more substituted)', f:'CH3CH=C(O-)CH3', g: 2 },
+    { id:'propanal-enolate', label:'Enolate of propanal', name:'Propanal enolate', f:'CH3CH=CH(O-)', g: 2 },
+    { id:'cyclohexanone-enolate', label:'Enolate of cyclohexanone', name:'Cyclohexanone enolate', ring:{ n:6, unsat:[[0, 1]], subs:{ 0:'O-' } }, g: 2 },
+    { id:'ester-enolate', label:'Ester enolate', name:'Enolate of methyl acetate', f:'CH2=C(O-)OCH3', g: 2 },
+    { id:'acac-anion', label:'1,3-Dicarbonyl enolate', name:'Enolate of acetylacetone', f:'CH3C(=O)CH=C(O-)CH3', g: 2 },
+    { id:'nitronate', label:'Nitronate', name:'Nitromethane anion (nitronate)', f:'CH2=N+(O-)O-', g: 2 },
+    { id:'cyanomethyl-anion', label:'Cyanomethyl anion', name:'Cyanomethyl anion', f:'-CH2C#N', g: 2 },
+    // allylic and other conjugated ions
+    { id:'methallyl-cation', label:'2-Methylallyl cation', name:'2-Methylallyl cation', f:'CH2=C(CH3)CH2+', g: 3 },
+    { id:'crotyl-cation', label:'But-2-enyl cation', name:'But-2-en-1-yl cation', f:'CH3CH=CHCH2+', g: 3 },
+    { id:'prenyl-cation', label:'3-Methylbut-2-enyl cation', name:'3-Methylbut-2-en-1-yl cation', f:'(CH3)2C=CHCH2+', rot: 90, g: 3 },
+    { id:'crotyl-anion', label:'But-2-enyl anion', name:'But-2-en-1-yl anion', f:'CH3CH=CHCH2-', g: 3 },
+    { id:'pentadienyl-cation', label:'Pentadienyl cation', name:'Penta-2,4-dien-1-yl cation', f:'CH2=CHCH=CHCH2+', hex: ['a1', 'a2', 'a3', 'a4', 'a5'], g: 3 },
+    { id:'pentadienyl-anion', label:'Pentadienyl anion', name:'Penta-2,4-dien-1-yl anion', f:'CH2=CHCH=CHCH2-', hex: ['a1', 'a2', 'a3', 'a4', 'a5'], g: 3 },
+    { id:'cyclohexenyl-cation', label:'Cyclohexenyl cation', name:'Cyclohex-2-en-1-yl cation', ring:{ n:6, unsat:[[1, 2]] }, q:{ r1: 1 }, g: 3 },
+    { id:'cyclohexenyl-anion', label:'Cyclohexenyl anion', name:'Cyclohex-2-en-1-yl anion', ring:{ n:6, unsat:[[1, 2]] }, q:{ r1: -1 }, g: 3 },
+    { id:'methoxymethyl-cation', label:'Methoxymethyl cation', name:'Methoxymethyl cation', f:'CH3OCH2+', g: 3 },
+    { id:'aminomethyl-cation', label:'Aminomethyl cation', name:'Aminomethyl cation', f:'H2NCH2+', g: 3 },
+    { id:'dimethylaminomethyl-cation', label:'Dimethylaminomethyl cation', name:'Dimethylaminomethyl cation', f:'(CH3)2NCH2+', rot: 60, g: 3 },
+    // rings
+    { id:'benzyl-anion', label:'Benzyl anion', name:'Benzyl anion', ring:{ n:6, aromatic:true, subs:{ 0:'CH2-' } }, g: 4 },
+    { id:'anisole', label:'Anisole', name:'Anisole', ring:{ n:6, aromatic:true, subs:{ 0:'OCH3' } }, g: 4 },
+    { id:'phenol', label:'Phenol', name:'Phenol', ring:{ n:6, aromatic:true, subs:{ 0:'OH' } }, rot: 30, g: 4 },
+    { id:'cyclopentadienyl-anion', label:'Cyclopentadienyl anion', name:'Cyclopentadienyl anion', ring:{ n:5, unsat:[[1, 2], [3, 4]] }, q:{ r1: -1 }, g: 4 },
+    // neutral: a lone pair next to a π bond
+    { id:'formamide', label:'Formamide', name:'Formamide', f:'HC(=O)NH2', rot: 30, g: 6 },
+    { id:'n-methylformamide', label:'N-Methylformamide', name:'N-Methylformamide', f:'HC(=O)NHCH3', g: 6 },
+    { id:'dmf', label:'DMF', name:'N,N-Dimethylformamide (DMF)', f:'HC(=O)N(CH3)2', rot: 90, g: 6 },
+    { id:'n-methylacetamide', label:'N-Methylacetamide', name:'N-Methylacetamide', f:'CH3C(=O)NHCH3', g: 6 },
+    { id:'dimethylacetamide', label:'N,N-Dimethylacetamide', name:'N,N-Dimethylacetamide', f:'CH3C(=O)N(CH3)2', g: 6 },
+    { id:'urea', label:'Urea', name:'Urea', f:'H2NC(=O)NH2', g: 6 },
+    { id:'methyl-carbamate', label:'Carbamate', name:'Methyl carbamate', f:'H2NC(=O)OCH3', g: 6 },
+    { id:'methyl-acetate-res', label:'Ester', name:'Methyl acetate', f:'CH3C(=O)OCH3', g: 6 },
+    { id:'methyl-formate', label:'Methyl formate', name:'Methyl formate', f:'HC(=O)OCH3', g: 6 },
+    { id:'acetic-acid-res', label:'Carboxylic acid', name:'Acetic acid', f:'CH3C(=O)OH', g: 6 },
+    { id:'enol', label:'Enol', name:'Ethenol (an enol)', f:'CH2=CHOH', g: 6 },
+    { id:'vinyl-ether', label:'Vinyl ether', name:'Methyl vinyl ether', f:'CH2=CHOCH3', g: 6 },
+    { id:'enamine', label:'Enamine', name:'N,N-Dimethylethenamine (an enamine)', f:'CH2=CHN(CH3)2', g: 6 },
+    // more nitrogen and oxygen species
+    { id:'diazomethane', label:'Diazomethane', name:'Diazomethane', f:'CH2=N+=N-', g: 5 },
+    { id:'guanidinium', label:'Guanidinium', name:'Guanidinium ion', f:'NH2C(=N+H2)NH2', g: 5 },
+    { id:'acetamidinium', label:'Amidinium', name:'Acetamidinium ion', f:'CH3C(=N+H2)NH2', g: 5 },
+    // one form only: nothing to delocalize (the contrast for "which is more stabilized")
+    { id:'ethoxide', label:'Ethoxide', name:'Ethoxide ion', f:'CH3CH2O-', g: 7 },
+    { id:'methoxide', label:'Methoxide', name:'Methoxide ion', f:'CH3O-', g: 7 },
+    { id:'tert-butyl-cation', label:'tert-Butyl cation', name:'tert-Butyl cation', f:'(CH3)3C+', rot: 60, g: 7 },
+    { id:'isopropyl-cation', label:'Isopropyl cation', name:'Isopropyl cation', f:'(CH3)2CH+', rot: 30, g: 7 }
   ];
+  var GROUPS = ['Start here', 'Carboxylates and oxyanions', 'Enolates and carbanions', 'Allylic and other conjugated ions', 'Rings',
+    'Nitro, ozone and other N and O species', 'Neutral: a lone pair beside a π bond', 'One form only'];
   var FIRST = 6;
+  var Bld = window.OchemBuilder;
+  /* A fresh structure for a species: the library's drawing, or the builder's from its formula or ring. A charge on a
+     ring carbon: a cation loses a hydrogen and has no lone pair; an anion loses a hydrogen and gains a lone pair. */
+  function stOf(sp){
+    if(!sp) return null;
+    if(sp.mol){ var m = Mol.get(sp.id); return m ? C.fromMolecule(m) : null; }
+    if(!Bld) return null;
+    var r = sp.ring ? Bld.parseRing(sp.ring) : Bld.parse(sp.f);
+    if(!r || !r.st) return null;
+    var st = r.st;
+    if(sp.q) Object.keys(sp.q).forEach(function(k){ var a = st.atoms[k]; a.charge = sp.q[k]; a.hImplicit = Math.max(0, (a.hImplicit || 0) - 1); a.lp = sp.q[k] < 0 ? 1 : 0; });
+    shape(st, sp);
+    st.name = nameOf(sp);
+    return st;
+  }
+  /* The drawing's shape, where the reader's zigzag draws a species too wide for the forms row on a phone: hex, the
+     chain's atoms on five corners of a hexagon (a compact U, as the pentadienyl ions are often drawn); rot, a turn
+     (degrees) so a ring's substituent points sideways; flip, mirrored top to bottom. */
+  function shape(st, sp){
+    var ks = Object.keys(st.atoms), cx = 0, cy = 0;
+    ks.forEach(function(k){ cx += st.atoms[k].x; cy += st.atoms[k].y; }); cx /= ks.length; cy /= ks.length;
+    if(sp.hex){
+      var b0 = st.bonds[0], A = st.atoms[b0.a], Z = st.atoms[b0.b], Lb = Math.hypot(A.x - Z.x, A.y - Z.y);
+      sp.hex.forEach(function(k, i){ var t = Math.PI * (5 / 6 + i / 3); st.atoms[k].x = cx + Lb * Math.cos(t); st.atoms[k].y = cy + 0.5 * Lb - Lb * Math.sin(t) * -1; });
+    }
+    if(sp.rot){
+      var r = sp.rot * Math.PI / 180, c = Math.cos(r), s0 = Math.sin(r);
+      ks.forEach(function(k){ var a = st.atoms[k], x = a.x - cx, y = a.y - cy; a.x = cx + x * c - y * s0; a.y = cy + x * s0 + y * c; });
+    }
+    if(sp.flip) ks.forEach(function(k){ st.atoms[k].y = 2 * cy - st.atoms[k].y; });
+  }
+  function nameOf(sp){ if(sp.mol){ var m = Mol.get(sp.id); return m ? m.name : sp.label; } return sp.name || sp.label; }
+  // forms of a species, worked out once (a ring species takes the engine a few hundred milliseconds)
+  var FORMS = {};
+  function formsOf(sp){ if(!FORMS[sp.id]){ var st = stOf(sp); FORMS[sp.id] = st ? R.contributors(st) : []; } return FORMS[sp.id]; }
+  function benzeneRing(st){ return sixRings(st).some(function(ring){ return ring.every(function(k){ return st.atoms[k].el === 'C'; }); }); }
 
   /* ====================================================================== */
   /* The chemistry the picture needs, on top of the engine                    */
@@ -75,9 +176,19 @@
     var tied = forms.map(function(f, i){ return i; }).filter(function(i){ return Math.abs(sc[i] - best) < 1e-9; });
     var aro = tied.filter(function(i){ return kekule(forms[i]); });
     var majors = aro.length && aro.length < tied.length ? aro : tied;
+    /* A second tie break (depth round): where the best forms still tie with the charge on carbon, alkyl groups
+       decide, as for any carbocation or carbanion: a positive charge is better on the carbon with more alkyl groups
+       (a tertiary over a primary cation), a negative one on the carbon with fewer. Only alkyl groups count (an sp3
+       carbon neighbor), not the π system's own carbons, so the pentadienyl ions' three forms stay equal. */
+    var alkTied = majors.length > 1 ? majors.map(function(i){ return alkylFit(forms[i]); }) : null, byAlk = null;
+    if(alkTied){
+      var top = Math.max.apply(null, alkTied);
+      byAlk = majors.filter(function(i, j){ return alkTied[j] === top; });
+      if(byAlk.length < majors.length) majors = byAlk; else byAlk = null;
+    }
     var list = forms.map(function(f, i){
       var major = majors.indexOf(i) >= 0, rule = null;
-      if(!major){ var c = R.compare(f, forms[majors[0]]); rule = c.winner === 'tie' ? 'ring' : c.rule; }
+      if(!major){ var c = R.compare(f, forms[majors[0]]); rule = c.winner === 'tie' ? (aro.length && aro.length < tied.length && aro.indexOf(i) < 0 ? 'ring' : 'alkyl') : c.rule; }
       return { st: f, key: R.key(f), major: major, rule: rule, score: sc[i] + (major ? 0.5 : 0), i: i };
     });
     list.sort(function(a, b){ return (b.major - a.major) || (b.score - a.score) || (a.i - b.i); });
@@ -86,6 +197,21 @@
     return list;
   }
 
+  // + per alkyl group on a carbocation, − per alkyl group on a carbanion
+  function alkylFit(st){
+    var t = 0;
+    Object.keys(st.atoms).forEach(function(k){
+      var a = st.atoms[k], q = a.el === 'C' && !a.group ? C.formalCharge(st, k) : 0;
+      if(!q) return;
+      C.neighbors(st, k).forEach(function(n){
+        var b = st.atoms[n];
+        if(!b || b.el !== 'C' || b.group || C.formalCharge(st, n)) return;
+        var sp3 = st.bonds.every(function(x){ return (x.a !== n && x.b !== n) || x.order <= 1; });
+        if(sp3) t += q > 0 ? 1 : -1;
+      });
+    });
+    return t;
+  }
   // the charges a structure shows; while a push is held, the atom at ten electrons shows none (as in the picture)
   function heldOver(st){ return typeof S !== 'undefined' && S && S.pendingSt && st === S.pendingSt ? over(st) : []; }
   function charged(st){
@@ -188,8 +314,8 @@
 
   /* ---- Compare two (Test yourself), the old judge, unchanged except that "equally good" counts the majors as
      ranked above (the benzene ring tie break). */
-  function stabilization(st){
-    var forms = R.contributors(st), rk = rankForms(forms);
+  function stabilization(st, sp){
+    var forms = sp ? formsOf(sp) : R.contributors(st), rk = rankForms(forms);
     var carriers = {}, comfort = 0, n = 0, net = 0;
     Object.keys(st.atoms).forEach(function(k){ net += C.formalCharge(st, k); });
     forms.forEach(function(f){
@@ -283,9 +409,7 @@
         if(!pool.length) pool = SPECIES;
         var pick = pool[Math.floor(Math.random() * pool.length)];
         /* contributors(), not enumerate(): the count the forms row shows is the count asked about. */
-        var startMol = Mol.get(pick.id);
-        if(!startMol) return null;
-        var forms = R.contributors(C.fromMolecule(startMol));
+        var forms = formsOf(pick);
         if(!forms || !forms.length) return null;
         var n = forms.length;
         var opts = [n];
@@ -303,7 +427,7 @@
                    /* Phenoxide and the benzyl cation come out at five here and four in most textbooks: a benzene
                       ring has its own two Kekulé forms, which a book showing "the three delocalized forms" is
                       quietly holding fixed. */
-                   (/phenoxide|benzyl/.test(pick.id)
+                   (n > 2 && benzeneRing(stOf(pick))
                      ? 'That includes the ring’s own two Kekulé forms; a textbook picture usually holds those fixed and shows you one fewer. '
                      : '') +
                    'Push the electrons in the picture and the row of forms shows each one you reach.'
@@ -312,9 +436,25 @@
     });
   }
 
+  /* A new pair: four times in five two species with the same kind of charge (two anions, two cations or two neutral
+     ones), so the question has an answer; otherwise any two (the answer can then be "about the same"). Never the
+     pair just shown. */
+  function chargeOf(sp){ var st = stOf(sp), t = 0; Object.keys(st.atoms).forEach(function(k){ t += C.formalCharge(st, k); }); return t < 0 ? -1 : t > 0 ? 1 : 0; }
+  var SIGN = {};
+  function signOf(sp){ if(!(sp.id in SIGN)) SIGN[sp.id] = chargeOf(sp); return SIGN[sp.id]; }
+  function randomPair(a0, b0){
+    for(var t = 0; t < 50; t++){
+      var a = SPECIES[Math.floor(Math.random() * SPECIES.length)], same = Math.random() < 0.8;
+      var pool = SPECIES.filter(function(x){ return x !== a && (!same || signOf(x) === signOf(a)); });
+      var b = pool[Math.floor(Math.random() * pool.length)];
+      if(b && !((a.id === a0 && b.id === b0) || (a.id === b0 && b.id === a0))) return [a.id, b.id];
+    }
+    return [SPECIES[0].id, SPECIES[1].id];
+  }
   var view = {};
   window.OchemResonanceModel = { view: view, key: R.key, rankForms: rankForms, hybridOf: hybridOf, kekule: kekule, arrowsBetween: arrowsBetween,
-    pathTo: pathTo, completable: completable, stabilization: stabilization, judge: judge, fraction: fraction, SPECIES: SPECIES };
+    pathTo: pathTo, completable: completable, stabilization: stabilization, judge: judge, fraction: fraction, SPECIES: SPECIES,
+    GROUPS: GROUPS, stOf: stOf, nameOf: nameOf, formsOf: formsOf, alkylFit: alkylFit, randomPair: randomPair };
 
   /* ====================================================================== */
   /* The page                                                                */
@@ -365,8 +505,8 @@
   layer.el.appendChild(pick);
   var sel = pick.querySelector('select');
   function optHtml(s){ return '<option value="' + esc(s.id) + '">' + esc(s.label) + '</option>'; }
-  sel.innerHTML = '<optgroup label="Start here">' + SPECIES.slice(0, FIRST).map(optHtml).join('') + '</optgroup><optgroup label="More species">' +
-    SPECIES.slice(FIRST).map(optHtml).join('') + '</optgroup><option value="__built" hidden>Your own</option>';
+  sel.innerHTML = GROUPS.map(function(g, gi){ return '<optgroup label="' + esc(g) + '">' + SPECIES.filter(function(sp){ return sp.g === gi; }).map(optHtml).join('') + '</optgroup>'; }).join('') +
+    '<option value="__built" hidden>Your own</option>';
   var undoBtn = mk('button', 'rs2-undo', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span>');
   undoBtn.type = 'button'; undoBtn.setAttribute('aria-label', 'Undo the last push');
   layer.el.appendChild(undoBtn);
@@ -609,7 +749,7 @@
     if(!cmp.a || !cmp.b) return;
     var h = '';
     [[cmp.a, L.left], [cmp.b, L.right]].forEach(function(p){
-      var sta = stabilization(p[0].st), T = fitT(p[0].st, p[1], { cap: L.phone ? 1.0 : 1.5, margin: 30 });
+      var sta = stabilization(p[0].st, p[0].sp), T = fitT(p[0].st, p[1], { cap: L.phone ? 1.0 : 1.5, margin: 30 });
       if(cmp.guess === null){ h += draw(sta.forms[0], T).html; return; }
       var hy = sta.count > 1 ? hybridOf(sta.rk) : { atoms: (function(){ var o = {}; charged(sta.forms[0]).forEach(function(c){ o[c.k] = { fixed: c.q }; }); return o; })(), bonds: {} };
       var d = draw(sta.rk[0].st, T, { hybrid: hy });
@@ -913,7 +1053,8 @@
     if(f.tag === 'equal') return { t: 'equal form', role: 'good' };
     if(f.major) return { t: 'major form', role: 'good' };
     var best = S.rk[0].st;
-    var why = { 'octet': 'short of an octet', 'charge-count': 'more charges', 'like-charges': 'like charges side by side', 'ring': 'ring not aromatic' }[f.rule];
+    var why = { 'octet': 'short of an octet', 'charge-count': 'more charges', 'like-charges': 'like charges side by side', 'ring': 'ring not aromatic',
+      'alkyl': charged(f.st).some(function(c){ return c.q > 0; }) ? 'fewer alkyl groups on C⁺' : 'more alkyl groups on C⁻' }[f.rule];
     if(f.rule === 'electronegativity'){
       var a = charged(f.st), b = charged(best), neg = a.filter(function(c){ return c.q < 0; })[0], nb = b.filter(function(c){ return c.q < 0; })[0];
       var pos = a.filter(function(c){ return c.q > 0; })[0], pb = b.filter(function(c){ return c.q > 0; })[0];
@@ -985,8 +1126,7 @@
   /* ====================================================================== */
   function select(sp){
     S.sp = sp;
-    var mol = Mol.get(sp.id);
-    load(C.fromMolecule(mol), mol.name, false);
+    load(stOf(sp), nameOf(sp), false);
   }
   function load(st, name, isBuilt){
     cancelRuns(); tapSrc = null; kb.phase = 'src';
@@ -1113,7 +1253,9 @@
       var cmpTxt = R.compare(S.rk[0].st, S.rk[S.rk.length - 1].st);
       html += '<p>' + (S.rk[0].tag === 'equal'
         ? esc(undash(cmpTxt.text)) + ' So the charge is not hopping between them: it is spread across ' + (S.rk.length === 2 ? 'both' : 'all ' + S.rk.length) + ' positions at once, and each carries a share.'
-        : (S.rk[S.rk.length - 1].rule === 'ring'
+        : (S.rk[S.rk.length - 1].rule === 'alkyl'
+          ? 'By the charge rules these forms tie: the same charge on carbon in each. What separates them is the carbon it sits on. Alkyl groups give electron density to a carbocation and crowd a carbanion, so a positive charge is better on the more substituted carbon and a negative charge on the less substituted one. The major form puts it there.'
+          : S.rk[S.rk.length - 1].rule === 'ring'
           ? 'By the charge rules these forms tie. The ones that keep the benzene ring as three alternating double bonds count for more, so they are the major forms here.'
           : esc(undash(R.compare(S.rk[S.rk.length - 1].st, S.rk[0].st).text)) + ' The real molecule resembles the major form most; the others still contribute.')) + '</p>';
     } else html += '<p>One form only: there is nowhere for a lone pair or a π bond to go without breaking an octet or the skeleton. Most molecules have no resonance at all.</p>';
@@ -1123,7 +1265,7 @@
         return '<tr><td class="num">' + (i + 1) + '</td><td>' + (s.incomplete ? s.incomplete + ' short' : 'all complete') + '</td><td>' + esc(whereQ(f.st) || 'none') + '</td><td>' + esc(f.tag) + (f.major ? '' : ' (' + esc(verdict(f).t.replace(/^minor: /, '')) + ')') + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     if(S.lastWhy) html += '<p><b>The last push that sprang back:</b> ' + esc(S.lastWhy) + '</p>';
-    if(/phenoxide|benzyl/.test(S.sp && !S.built ? S.sp.id : '')) html += '<p class="tmuted">Five forms here, four in most textbooks: the ring’s own two Kekulé forms are both counted, where a textbook usually holds the ring fixed.</p>';
+    if(S.rk.length > 2 && benzeneRing(S.start)) html += '<p class="tmuted">' + S.rk.length + ' forms here, ' + (S.rk.length - 1) + ' in most textbooks: the ring’s own two Kekulé forms are both counted, where a textbook usually holds the ring fixed.</p>';
     el.innerHTML = html;
   }
 
@@ -1212,12 +1354,12 @@
   function setSide(which, id){
     var sp = SPECIES.filter(function(x){ return x.id === id; })[0];
     if(!sp) return;
-    var e = { id: sp.id, label: sp.label, st: C.fromMolecule(Mol.get(sp.id)) };
+    var e = { id: sp.id, label: sp.label, st: stOf(sp), sp: sp };
     if(which === 'a') cmp.a = e; else cmp.b = e;
     cmp.guess = null;
   }
   function cmpPanel(){
-    var va = cmp.a && cmp.b ? judge(stabilization(cmp.a.st), stabilization(cmp.b.st)) : null;
+    var va = cmp.a && cmp.b ? judge(stabilization(cmp.a.st, cmp.a.sp), stabilization(cmp.b.st, cmp.b.sp)) : null;
     var h = '<div class="rs2-picks"><select class="tselect" id="rsCmpA" aria-label="First species">' + cmpOptions(cmp.a && cmp.a.id) + '</select>' +
       '<span class="rs2-vs">vs</span><select class="tselect" id="rsCmpB" aria-label="Second species">' + cmpOptions(cmp.b && cmp.b.id) + '</select></div>';
     if(cmp.guess === null){
@@ -1227,7 +1369,7 @@
         '<button type="button" class="tchip" data-guess="tie">About the same</button></div>';
     } else {
       var right = cmp.guess === va.winner, name = va.winner === 'tie' ? 'neither' : (va.winner === 'a' ? cmp.a.label : cmp.b.label);
-      var sa = stabilization(cmp.a.st), sb = stabilization(cmp.b.st);
+      var sa = stabilization(cmp.a.st, cmp.a.sp), sb = stabilization(cmp.b.st, cmp.b.sp);
       h += '<div class="tnote ' + (right ? 'tnote--good' : 'tnote--bad') + '"><span class="tnote__k">' + (right ? 'Right' : 'Not quite') + ': ' + esc(va.rule) + '</span>' +
         (va.winner === 'tie' ? '' : esc(name) + ' is the more stabilized. ') + esc(va.text) + '</div>' +
         '<div class="ttable-scroll"><table class="ttable"><thead><tr><th></th><th>' + esc(cmp.a.label) + '</th><th>' + esc(cmp.b.label) + '</th></tr></thead><tbody>' +
@@ -1245,9 +1387,8 @@
     }); });
     var ag = cmpBox.querySelector('#rsCmpAgain');
     if(ag) ag.addEventListener('click', function(){
-      var ids = SPECIES.map(function(x){ return x.id; }), a = ids[Math.floor(Math.random() * ids.length)], b;
-      do { b = ids[Math.floor(Math.random() * ids.length)]; } while(b === a);
-      setSide('a', a); setSide('b', b); cmpPanel(); crossPaint(); syncState();
+      var pr = randomPair(cmp.a && cmp.a.id, cmp.b && cmp.b.id);
+      setSide('a', pr[0]); setSide('b', pr[1]); cmpPanel(); crossPaint(); syncState();
     });
     studio.task({ kicker: 'Test yourself', title: 'Which is more stabilized?', todo: cmp.guess === null ? 'Look at the two, then make your call.' : (cmp.guess === va.winner ? 'Right. Each is now drawn as its real molecule.' : 'Not quite. Each is now drawn as its real molecule.'), tone: cmp.guess === null ? null : (cmp.guess === va.winner ? 'good' : 'bad') }, 'quiz');
   }
@@ -1323,9 +1464,8 @@
 
   /* ---- start: a species from the link, a structure handed over from another tool, or acetate */
   var sp0 = S.sp;
-  var mol0 = Mol.get(sp0.id);
   booting = false;
-  load(C.fromMolecule(mol0), mol0.name, false);
+  load(stOf(sp0), nameOf(sp0), false);
   if(q.mode === 'compare'){
     if(q.a) setSide('a', q.a);
     if(q.b) setSide('b', q.b);
