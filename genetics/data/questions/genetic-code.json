@@ -50,9 +50,9 @@
    "kind": "quantitative",
    "title": "Protein from repeating RNAs",
    "invented": true,
-   "text": "Four RNAs with a known repeat were added to the same kind of cell extract, where reading can start at any base. Imagine again that the code is unknown, except that a codon has three bases.",
+   "text": "Five RNAs with a known repeat were added to the same kind of cell extract, where reading can start at any base. Imagine again that the code is unknown, except that RNA is read 5′ to 3′ and a codon has three bases. Proteins are written in the order in which they are made.",
    "table": {
-    "caption": "Proteins made from four RNAs (results worked out from the real code)",
+    "caption": "Proteins made from five RNAs (worked out from the real code)",
     "cols": [
      "RNA",
      "Repeated unit",
@@ -61,21 +61,26 @@
     "rows": [
      [
       "1",
-      "AG",
-      "one kind: Arg-Glu-Arg-Glu…"
+      "GU",
+      "one kind: Val-Cys-Val-Cys…"
      ],
      [
       "2",
-      "AAG",
-      "three kinds: all Lys, all Arg, all Glu"
+      "AACG",
+      "one kind: Asn-Glu-Arg-Thr, repeated"
      ],
      [
       "3",
-      "AGAC",
-      "one kind: Arg-Gln-Thr-Asp, repeated"
+      "CAA",
+      "three kinds: all Gln, all Asn, all Thr"
      ],
      [
       "4",
+      "GAA",
+      "three kinds: all Glu, all Lys, all Arg"
+     ],
+     [
+      "5",
       "GAU",
       "two kinds: all Asp, all Met"
      ]
@@ -418,11 +423,11 @@
    ],
    "correct": 0,
    "why": {
-    "correct": "Cut AGAGAGAG… into threes: AGA, GAG, AGA, GAG. Cut it into fives: AGAGA, GAGAG. Cut it into twos: AG, AG, AG. The result shows an odd number. Other work showed that it is three.",
+    "correct": "Cut GUGUGUGU… into threes: GUG, UGU, GUG, UGU. Cut it into fives: GUGUG, UGUGU. Cut it into twos: GU, GU, GU. The result shows an odd number. Other work showed that it is three.",
     "options": [
      "Right: an odd length makes the codons alternate between two kinds.",
-     "Five bases also alternate: AGAGA, GAGAG, and so on.",
-     "With an even length each codon would be the same, AGAG… or GAGA…, and each protein would hold one amino acid.",
+     "Five bases also alternate: GUGUG, UGUGU, and so on.",
+     "With an even length each codon would be the same, GUGU… or UGUG…, and each protein would hold one amino acid.",
      "Even lengths give repeats of one codon, which does not fit."
     ]
    }
@@ -436,21 +441,21 @@
    "level": "analyze",
    "diff": 3,
    "stimulus": "genetic-code-s3",
-   "q": "Use RNAs 1 and 2 alone. What can you say about the codon AGA?",
+   "q": "Use RNAs 2 and 3 alone. What can you say about the codon AAC?",
    "options": [
-    "It means Arg or Glu, and these two results cannot tell which",
-    "It means Lys, since Lys is found with RNA 2 alone",
-    "It means Arg, since Arg is named first in both proteins",
-    "It means nothing yet, since RNA 1 and RNA 2 share no codon"
+    "It means Asn or Thr, and these two results cannot tell which",
+    "It means Gln, since Gln is found with RNA 3 and not with RNA 2",
+    "It means Asn, since Asn is named first for RNA 2",
+    "It means nothing yet, since the two RNAs share no codon"
    ],
    "correct": 0,
    "why": {
-    "correct": "List the codons, find the one that is shared, then list the amino acids that are shared. Here one codon and two amino acids are left, so you need another RNA.",
+    "correct": "List the codons of each RNA, find the one they share, then list the amino acids they share. Here one codon and two amino acids are left, so more evidence is needed.",
     "options": [
-     "Right: AGA is in both RNAs, and both amino acids turn up with both.",
-     "AGA is in RNA 1 as well, which gives no Lys.",
-     "The order of writing means nothing. Reading can start at any base.",
-     "RNA 1 has AGA and GAG. RNA 2 has AAG, AGA and GAA. They share AGA."
+     "Right: AAC is the codon that both RNAs contain, and both amino acids turn up with both.",
+     "AAC is in RNA 2 as well, which gives no Gln.",
+     "Reading can start at any base, so the first one named means nothing. The order around the cycle is what counts.",
+     "RNA 2 has AAC, GAA, CGA and ACG. RNA 3 has CAA, AAC and ACA. They share AAC."
     ]
    }
   },
@@ -463,21 +468,21 @@
    "level": "analyze",
    "diff": 3,
    "stimulus": "genetic-code-s3",
-   "q": "Now add RNA 3. What does the codon GAG mean?",
+   "q": "Now use RNA 4 as well, and the order of the amino acids in RNA 2. What does the codon CGA mean?",
    "options": [
-    "Glu",
-    "Lys",
     "Arg",
-    "Asp"
+    "Lys",
+    "Glu",
+    "Thr"
    ],
    "correct": 0,
    "why": {
-    "correct": "RNA 3 has AGA, CAG, ACA and GAC. AGA is the one codon shared by all three, and Arg the one amino acid they share, so AGA is Arg. RNA 1 has AGA and GAG and makes Arg and Glu, so GAG is Glu.",
+    "correct": "In RNA 2 the codons come in the order AAC, GAA, CGA, ACG. If AAC is Asn, the next three are Glu, Arg, Thr. If AAC stood for Thr, they would be Asn, Glu, Arg. RNA 4 contains GAA (with AAG and AGA) and makes Glu but no Asn. So GAA is Glu, AAC is Asn and CGA is Arg.",
     "options": [
-     "Right: AGA has to be Arg, and that leaves Glu for the other codon of RNA 1.",
-     "Lys comes from RNA 2, whose codons are AAG, AGA and GAA.",
-     "Arg is AGA: it is the one amino acid found with RNAs 1, 2 and 3.",
-     "Asp comes from RNA 3, which does not contain GAG."
+     "Right: GAA has to be Glu, and Arg comes right after Glu, as CGA comes right after GAA.",
+     "Lys comes from RNA 4 and is not found with RNA 2, which contains CGA.",
+     "This would fit if AAC were Thr. Then GAA would be Asn, and RNA 4, which contains GAA, makes no Asn.",
+     "Thr comes two places after Glu in RNA 2. The codon two places after GAA is ACG."
     ]
    }
   },
@@ -490,7 +495,7 @@
    "level": "analyze",
    "diff": 2,
    "stimulus": "genetic-code-s3",
-   "q": "An RNA with a three-base repeat can be read in three frames. Why does RNA 4 give just two kinds of protein?",
+   "q": "An RNA with a three-base repeat can be read in three frames. Why does RNA 5 give just two kinds of protein?",
    "options": [
     "One of its frames is on the other strand of the RNA",
     "One of its frames is a row of stop codons, so no protein is made",
@@ -499,12 +504,12 @@
    ],
    "correct": 1,
    "why": {
-    "correct": "Repeats of three give three proteins unless a frame is all stop codons. A missing protein is how stop codons first showed themselves in such experiments.",
+    "correct": "Repeats of three give three proteins unless a frame is all stop codons. A missing protein is a hint that one of the codons is a stop codon.",
     "options": [
      "This RNA has one strand, which has three frames.",
      "Right: GAUGAU… can be read as GAU, AUG or UGA, and UGA is a stop codon.",
      "GAU is Asp and AUG is Met. The third frame, UGA, has no amino acid.",
-     "In this extract reading can start anywhere. RNA 2 gave three proteins without any AUG."
+     "In this extract reading can start anywhere. RNAs 3 and 4 gave three proteins each without any AUG."
     ]
    }
   },
