@@ -385,3 +385,6 @@ of 40 never repeat inside the window and bring up every answer (test).
 - `scripts/tools-v2/reaction-predictor-sweep.mjs` with 30 more Explore flasks (every new skeleton and reagent), 8
   links with other leaving groups and six Call the path flasks each before and after the call: see the last line of
   this section for the widths run.
+- Run 2026-12-16 at all ten widths (360 to 1920), light and dark: 0 failures (178 to 190 states and 2136 to 2172 checks
+  a width; 1280 was run again after the browser was closed under load the first time). `check-site`, `check-weight`,
+  `build-tool-pages --check` and `check-tool-use` pass.

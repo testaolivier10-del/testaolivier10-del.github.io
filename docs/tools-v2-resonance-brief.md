@@ -339,3 +339,6 @@ could not fit legibly at any turn (aniline, carbon dioxide, the tropylium cation
   break, the major form's charge for the enolates, the oxocarbenium and the iminium ion, and the pair drawer.
 - `scripts/tools-v2/resonance-sweep.mjs` over all 60 species, every form of each (the species list now comes from the
   model; `SPECIES=` runs a subset): see the widths run below.
+- Run 2026-12-16 at all ten widths, light (the sweep's default) and dark (`THEME=dark`, new): 0 failures (155 or 156
+  states, 1448 to 1452 checks a width). Six species were turned or drawn as a U to get there (`shape()`), and aniline,
+  carbon dioxide and the tropylium cation were left out (no turn passed at every width).
