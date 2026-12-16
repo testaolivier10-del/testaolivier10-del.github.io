@@ -1,0 +1,15 @@
+{
+ "slug": "lac-operon",
+ "kind": "simulator",
+ "topic": "lac-mutants",
+ "intro": "<p>Add lactose or glucose and watch what binds the DNA. Tap a part to break it: the repressor gene, the promoter, the operator or a gene. Add a second copy on an F′ plasmid and see which breaks reach both copies and which act only on their own.</p>",
+ "howItWorksTitle": "How the tool decides",
+ "howItWorks": "<p><b>Two questions, in order.</b> First, which repressor does the whole cell hold? Then, for each copy of the DNA: does its promoter work, and is its operator covered? A copy that is read makes whatever its own genes allow. The cell shows the best result from either copy.</p><p><b>Three levels.</b> Off, low (read, but without CAP) and high (read, with CAP). The numbers of molecules drawn stand for these three levels and are not counts from a real cell.</p>",
+ "contexts": [
+  { "id": "predict", "types": ["predict"], "topic": "lac-mutants" },
+  { "id": "diploid", "types": ["diploid"], "topic": "lac-mutants" },
+  { "id": "find", "types": ["find"], "topic": "lac-mutants" },
+  { "id": "twin", "types": ["twin"], "topic": "lac-mutants" },
+  { "id": "make", "types": ["make"], "topic": "lac-mutants" }
+ ]
+}
