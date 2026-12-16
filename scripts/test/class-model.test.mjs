@@ -364,3 +364,20 @@ test('the overall grade: weights, dropped lowest, excused and ungraded work', ()
   assert.deepEqual([e.cats.map((c) => c.id + c.w).join(), e.post, e.set], ['hw40,test60', 'post', false]);
   assert.equal(M.letter(M.gradeRules({}, 'apbio'), 0.895), 'A', 'rounds as it is shown');
 });
+
+test('regrade and extra tries (owner 2026-12-16)', () => {
+  const T0 = Date.UTC(2026, 11, 1), opens = new Date(T0).toISOString();
+  const att = { start: T0 + 1000, end: T0 + 5000, n: 4, c: 2, tabs: 0, answers: { q1: 0, q2: 1, q3: 2, q4: 0 }, ok: ['q1', 'q2'],
+                past: [] };
+  const a = { id: 'x', kind: 'exam', opens_at: opens, spec: { tries: 1 } };
+  const sum = { v: 1, items: {}, att: { x: att }, exams: [] };
+  assert.equal(M.status(a, sum, T0 + 9000).score, 0.5);
+  // Credit for q3 (wrong), drop q1 (right): 3 counted, 2 right.
+  const st = M.status(Object.assign({}, a, { spec: { tries: 1, regrade: { q3: 'credit', q1: 'drop' } } }), sum, T0 + 9000);
+  assert.equal(st.answered, 3); assert.ok(Math.abs(st.score - 2 / 3) < 1e-9);
+  // An extra try: a second finished try counts once the teacher gives one.
+  const two = { v: 1, items: {}, exams: [], att: { x: Object.assign({}, att, { c: 4, ok: ['q1', 'q2', 'q3', 'q4'],
+                past: [{ start: T0 + 1000, end: T0 + 2000, n: 4, c: 1, tabs: 0, qs: ['q1', 'q2', 'q3', 'q4'], ok: ['q1'] }] }) } };
+  assert.equal(M.status(a, two, T0 + 9000).score, 0.25, 'one try: only the first counts');
+  assert.equal(M.status(Object.assign({}, a, { change: { tries: 1 } }), two, T0 + 9000).score, 1, 'best of two with the extra try');
+});

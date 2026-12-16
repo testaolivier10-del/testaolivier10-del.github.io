@@ -125,3 +125,11 @@ test('behaviour in Postgres (PGlite)', async (t) => {
   const left = await rpc(T, 'teach_grades($1)', [cls.id]);
   assert.ok(!left.work.some((w) => w.s === U(S1)) && !left.changes.some((w) => w.s === U(S1)));
 });
+
+test('extra tries (2026-12f-class-tries.sql) are in schema.sql and reach the student and the teacher', () => {
+  const T = sql('2026-12f-class-tries');
+  assert.ok(readFileSync('scripts/sql/schema.sql', 'utf8').includes(T.slice(T.indexOf('alter table public.class_grade_changes')).trimEnd()));
+  assert.ok(T.includes("check (extra_tries between 0 and 10)"));
+  assert.ok(T.includes("'tries', g.extra_tries) end"), 'class_mine carries the extra tries');
+  assert.ok(T.includes("'due_at', g.due_at, 'tries', g.extra_tries))"), 'teach_grades carries them');
+});
