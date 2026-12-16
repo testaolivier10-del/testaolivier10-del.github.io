@@ -31,6 +31,7 @@ Each chapter: 2 or 3 written problems (`genetics/data/frq/frq-<topic>-<words>.js
 - Every stated fact about a real gene, disease, organism or dose of risk is checked against a reliable source; list the
   sources in your report. Round figures and date what changes. People first language.
 - Recompute every number with your own script that shares no code with `GenCalc`.
+- "Select all" items: about one in four has exactly one right option, so the count is never a hint.
 - Figures: no label touches a line or another label; readable at 330 px wide; colors that matter also in words.
 
 ## Working together

@@ -13,6 +13,7 @@ content before the author's `docs/genetics-reviews/self-*.md`. `docs/genetics-re
    task, and compare with published problem lists you can open. Rewrite matches in structure and task, not only the organism.
 4. Teaching: can a student whose lecture went too fast follow it? Fix jumps, filler, walls of text, distractors nobody would
    pick, items that repeat each other's reasoning.
+   Check too that about one in four "select all" items in the chapter has exactly one right option; rewrite some if not.
 5. Every figure as PNG at 330 px and full size: correct biology, no label touching a line or label, matches caption and alt text.
    Pages once at 390 and 1280 px, light and dark.
 
