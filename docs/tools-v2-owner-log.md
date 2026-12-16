@@ -856,3 +856,11 @@ in each tool's brief.
 | 2026-12-15 | Genetics Chromosome Lab | The four gametes of a carrier show right after pairing, before any crossover | They are all balanced, which is the point to compare with | `pairUp` |
 | 2026-12-15 | Genetics Chromosome Lab | One problem type for Chapter 1, five for Chapter 7; mixed by default, with the chapters named | The tool is linked from both chapters | `TYPES` |
 | 2026-12-15 | Genetics Chromosome Lab | On a phone the answers sit under the picture for every problem type | Every problem is read from the picture | `q.place` |
+| 2026-12-15 | Genetics Epistasis Lab | The student never picks a ratio: gene B gets a job (Next step, Same step, Blocks, Own color) and the middle compound a color, and the ratio follows | Brief: each ratio out of a cause, never a menu | `JOBS`, `tapMid` |
+| 2026-12-15 | Genetics Epistasis Lab | "Own color" (9 : 3 : 3 : 1 unchanged) added to the three arrangements asked for | Shows that the ratio changes only when groups look alike | Drop it from `JOBS` |
+| 2026-12-15 | Genetics Epistasis Lab | No complementation tab; suggested as its own small tool | Another question and another picture; it would need a second row of tabs | Build `complementation-tester` |
+| 2026-12-15 | Genetics Epistasis Lab | 9 : 6 : 1 from the notes is left out | It is about doses of color, not a step that works or not | Add a fifth job |
+| 2026-12-15 | Genetics Epistasis Lab | One invented poppy for every case; real examples (Labradors, sweet peas, shepherd's purse, squash) only behind "?" | One picture to learn; said to be invented | `refHtml` |
+| 2026-12-15 | Genetics Epistasis Lab | Gene B is always the gene with the extra job, so in 12 : 3 : 1 the covering gene is B where the notes' table has A | Genes A and B never change places on the picture; said in "?" | `color`, `refHtml` |
+| 2026-12-15 | Genetics Epistasis Lab | F2 or testcross is a small button on the picture | The notes teach both with the same groups | `tapCross` |
+| 2026-12-15 | Genetics Epistasis Lab | Problems are asked only when the counts fit one answer far better than every other | Every problem needs one right answer | `NEAR`, `FAR` |
