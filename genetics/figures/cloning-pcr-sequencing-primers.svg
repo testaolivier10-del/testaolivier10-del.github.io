@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" width="640" height="384" role="img" aria-labelledby="pcr-prim-t pcr-prim-d" font-family="Arial, Helvetica, sans-serif">
+<title id="pcr-prim-t">Which primer pair gives a product</title>
+<desc id="pcr-prim-d">A double-stranded target drawn twice. In the working pair, the forward primer is a piece of the top strand at the left end and its arrow points right along the bottom strand as template, while the reverse primer is a piece of the bottom strand at the right end and its arrow points left along the top strand; the two arrows converge and the span between the two primer five prime ends is marked as the product. In the failing pair, both primers are written from the top strand, so both arrows point to the right, nothing converges and there is no product.</desc>
+<rect width="400" height="240" fill="#FFFFFF"/>
+<defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#007A57"/></marker>
+<marker id="pb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C65300"/></marker></defs>
+<g font-size="9" fill="#1F2A28">
+<text x="4" y="14" font-size="11" font-weight="bold" fill="#007A57">A pair that works: one primer from each strand</text>
+<text x="8" y="44" font-size="10" font-family="Courier New, Courier, monospace">5&#8242;</text>
+<line x1="26" y1="40" x2="370" y2="40" stroke="#56605C" stroke-width="2"/>
+<text x="374" y="44" font-size="10" font-family="Courier New, Courier, monospace">3&#8242;</text>
+<text x="8" y="80" font-size="10" font-family="Courier New, Courier, monospace">3&#8242;</text>
+<line x1="26" y1="76" x2="370" y2="76" stroke="#56605C" stroke-width="2"/>
+<text x="374" y="80" font-size="10" font-family="Courier New, Courier, monospace">5&#8242;</text>
+<line x1="30" y1="52" x2="110" y2="52" stroke="#007A57" stroke-width="3" marker-end="url(#pa)"/>
+<text x="30" y="66" fill="#007A57">forward primer, a piece of the top strand</text>
+<line x1="366" y1="64" x2="286" y2="64" stroke="#C65300" stroke-width="3" marker-end="url(#pb)"/>
+<text x="196" y="94" fill="#C65300">reverse primer, a piece of the bottom strand</text>
+<path d="M30 104 L366 104" stroke="#6F3A8E" stroke-width="1.2"/>
+<path d="M30 100 L30 108 M366 100 L366 108" stroke="#6F3A8E" stroke-width="1.2"/>
+<text x="198" y="120" text-anchor="middle" fill="#6F3A8E">product: 5&#8242; end of one primer to 5&#8242; end of the other, both included</text>
+
+<text x="4" y="150" font-size="11" font-weight="bold" fill="#C65300">A pair that fails: both primers from the top strand</text>
+<text x="8" y="180" font-size="10" font-family="Courier New, Courier, monospace">5&#8242;</text>
+<line x1="26" y1="176" x2="370" y2="176" stroke="#56605C" stroke-width="2"/>
+<text x="374" y="180" font-size="10" font-family="Courier New, Courier, monospace">3&#8242;</text>
+<text x="8" y="212" font-size="10" font-family="Courier New, Courier, monospace">3&#8242;</text>
+<line x1="26" y1="208" x2="370" y2="208" stroke="#56605C" stroke-width="2"/>
+<text x="374" y="212" font-size="10" font-family="Courier New, Courier, monospace">5&#8242;</text>
+<line x1="30" y1="190" x2="110" y2="190" stroke="#007A57" stroke-width="3" marker-end="url(#pa)"/>
+<line x1="286" y1="190" x2="366" y2="190" stroke="#007A57" stroke-width="3" marker-end="url(#pa)"/>
+<text x="124" y="194" fill="#C65300">both point right, so nothing converges</text>
+<text x="4" y="232" fill="#56605C">Green arrows show where a polymerase goes; orange is the primer taken from the bottom strand.</text>
+</g>
+</svg>

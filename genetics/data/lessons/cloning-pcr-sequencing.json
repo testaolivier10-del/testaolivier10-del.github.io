@@ -1,0 +1,72 @@
+{
+ "topic": "cloning-pcr-sequencing",
+ "hook": "Most of this course reads genetics off phenotypes. The tools on this page read the DNA itself: copy one stretch of it tens of millions of times, sort pieces by length, cut at chosen sequences, and read the order of bases. Every one of them comes down to the same habit, which is writing both strands with their 5&prime; and 3&prime; ends marked before deciding anything.",
+ "prereq": [
+  {
+   "q": "In which direction does DNA polymerase add nucleotides to a growing strand?",
+   "options": [
+    "To the 3&prime; end, so the new strand grows 5&prime; to 3&prime;",
+    "To the 5&prime; end, so the new strand grows 3&prime; to 5&prime;",
+    "To either end, depending on the template"
+   ],
+   "correct": 0,
+   "why": "A new nucleotide joins the free 3&prime; OH of the chain, so extension runs 5&prime; to 3&prime;. That one rule decides how a PCR primer has to be written and why a dideoxy nucleotide stops a chain.",
+   "review": "dna-replication-genetics"
+  },
+  {
+   "q": "What is removed from a pre-mRNA before it leaves the nucleus?",
+   "options": [
+    "The introns",
+    "The exons",
+    "The untranslated regions"
+   ],
+   "correct": 0,
+   "why": "Splicing removes introns and joins exons in their order. That is why DNA copied back from mRNA has no introns and is shorter than the gene.",
+   "review": "rna-processing"
+  }
+ ],
+ "figure": {
+  "figure": "cloning-pcr-sequencing-primers",
+  "caption": "One primer from each strand, pointing toward each other, gives a product. Two taken from the same strand give nothing at all."
+ },
+ "chain": [
+  {
+   "cause": "DNA polymerase extends only from a 3&prime; end",
+   "effect": "a PCR needs one primer annealed to each strand"
+  },
+  {
+   "cause": "The two primers point toward each other",
+   "effect": "the region between them is the only part copied, and it doubles each cycle"
+  },
+  {
+   "cause": "A restriction enzyme cuts wherever its recognition sequence appears",
+   "effect": "a piece of DNA gives a fixed set of fragment lengths"
+  },
+  {
+   "cause": "Gel electrophoresis separates fragments by length alone",
+   "effect": "band positions become numbers you can reason with: maps, intron sizes, repeat counts"
+  }
+ ],
+ "ideas": [
+  "<b>PCR</b> copies the span between two primers. The forward primer is a piece of the top strand, the reverse primer a piece of the bottom strand, and both are in the product.",
+  "A <b>restriction enzyme</b> site is usually its own reverse complement, so one site means one cut. On a linear piece, <i>n</i> fragments mean <i>n</i> &minus; 1 cuts; on a circle, <i>n</i> fragments mean <i>n</i> cuts.",
+  "<b>Gel electrophoresis</b> reports length and nothing else. A double digest places one enzyme's sites inside the other's fragments.",
+  "A <b>cDNA</b> clone has no introns and exists only for genes the source tissue transcribed; a genomic clone has everything.",
+  "<b>Sanger sequencing</b> reads the new strand 5&prime; to 3&prime; from the smallest fragment up. An <b>STR</b> allele is read as a product length, which is why a panel of them identifies a person."
+ ],
+ "misconception": {
+  "wrong": "A PCR product is the stretch between the primers, so the primer sequences are not part of it.",
+  "right": "Each primer is extended, so each one becomes the 5&prime; end of a new strand. The product runs from the 5&prime; end of one primer to the 5&prime; end of the other, both included. If the primers are 18 bases each and the product is 120 bp, 36 of those bases came from the primers, and any sequence added to a primer's 5&prime; end, such as a restriction site, ends up in the product too."
+ },
+ "check": [
+  "gen-cloning-pcr-sequencing-7",
+  "gen-cloning-pcr-sequencing-8",
+  "gen-cloning-pcr-sequencing-10",
+  "gen-cloning-pcr-sequencing-15",
+  "gen-cloning-pcr-sequencing-19",
+  "gen-cloning-pcr-sequencing-1",
+  "gen-cloning-pcr-sequencing-2",
+  "gen-cloning-pcr-sequencing-3"
+ ],
+ "summary": "PCR copies the span between two primers, one annealed to each strand and pointing toward each other, and the primers themselves are part of the product. Restriction enzymes cut at short palindromic sequences, gel electrophoresis sorts the fragments by length, and single and double digests together place the sites on a map. A cDNA clone holds the exons joined, a genomic clone holds the introns too. Sanger sequencing reads the new strand from the smallest fragment upward, newer methods read millions of fragments at once, and an STR allele is read as a product length."
+}

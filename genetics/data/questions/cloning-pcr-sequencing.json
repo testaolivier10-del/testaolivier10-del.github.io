@@ -1,0 +1,725 @@
+{
+ "stimuli": {
+  "cloning-pcr-sequencing-s1": {
+   "kind": "text",
+   "title": "A 120 bp target and four candidate primers",
+   "source": "Invented sequence for practice",
+   "passage": "Both strands of a 120 bp fragment are written below, numbered from the left end of the top strand. Four 18-base primers have been ordered. Each is written 5&prime; to 3&prime;, as primers always are.<span role=\"group\" tabindex=\"0\" aria-label=\"Both strands of the 120 base pair target\" style=\"display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace\">5′-GACTTCAGGTACCATGAGCTTGCAATCGGTACCTTAGGACAATCCGGTTACGAGCTTTCA\nGGATCCAAGTTGCACGTATCAGGCCTTAACGGTTCAGCATTGCCAGTAGCTTGACCAATG-3′\n3′-CTGAAGTCCATGGTACTCGAACGTTAGCCATGGAATCCTGTTAGGCCAATGCTCGAAAGT\nCCTAGGTTCAACGTGCATAGTCCGGAATTGCCAAGTCGTAACGGTCATCGAACTGGTTAC-5′</span><p>Primer W: 5&prime;-GACTTCAGGTACCATGAG-3&prime;<br>Primer X: 5&prime;-CATTGGTCAAGCTACTGG-3&prime;<br>Primer Y: 5&prime;-CCAGTAGCTTGACCAATG-3&prime;<br>Primer Z: 5&prime;-CTCATGGTACCTGAAGTC-3&prime;</p>"
+  },
+  "cloning-pcr-sequencing-s2": {
+   "kind": "quantitative",
+   "title": "Three STR loci in one family",
+   "invented": true,
+   "text": "Each person was tested at three short tandem repeat loci. The numbers are repeat counts, read from the length of the PCR product at each locus. The mother and child are known to be mother and child.",
+   "table": {
+    "caption": "Repeat numbers at three STR loci (invented data for practice)",
+    "cols": [
+     "Person",
+     "STR-1",
+     "STR-2",
+     "STR-3"
+    ],
+    "rows": [
+     [
+      "Mother",
+      "12, 15",
+      "9, 11",
+      "7, 8"
+     ],
+     [
+      "Child",
+      "12, 18",
+      "11, 14",
+      "8, 10"
+     ],
+     [
+      "Man 1",
+      "16, 18",
+      "14, 15",
+      "10, 12"
+     ],
+     [
+      "Man 2",
+      "17, 18",
+      "9, 14",
+      "7, 12"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-cloning-pcr-sequencing-1",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "cloning-pcr-sequencing-s1",
+   "q": "Which primer is a piece of the bottom strand, read 5&prime; to 3&prime;?",
+   "options": [
+    "Primer X",
+    "Primer W",
+    "Primer Y",
+    "Both primers W and Y"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Reverse and complement primer X and you get CCAGTAGCTTGACCAATG, which is bases 103 to 120 of the top strand. So primer X reads along the bottom strand, starting at its 5&prime; end, which is the right-hand end of the picture.",
+    "options": [
+     "Right: its reverse complement is on the top strand, which is what being a bottom-strand sequence means.",
+     "Primer W is bases 1 to 18 of the top strand as written.",
+     "Primer Y is bases 103 to 120 of the top strand as written.",
+     "Both are written straight off the top strand, so neither is a bottom-strand sequence."
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-2",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "cloning-pcr-sequencing-s1",
+   "q": "Which pair gives a PCR product from this target?",
+   "options": [
+    "W and X",
+    "W and Y",
+    "Y and Z",
+    "X and Z"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A reaction needs one primer annealing to each strand, pointing toward each other. W is a top-strand sequence at the left end and X is a bottom-strand sequence at the right end, so the polymerases converge on the span between them.",
+    "options": [
+     "Right: opposite strands, facing each other.",
+     "W and Y are both top-strand sequences, so both polymerases set off rightward and nothing converges.",
+     "Z is the reverse complement of W, so Z anneals at the left end pointing leftward and Y anneals at the right end pointing rightward. They face away from each other.",
+     "X and Z are both bottom-strand sequences, so both polymerases set off leftward."
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-3",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "cloning-pcr-sequencing-s1",
+   "q": "How long is the product of the pair that works, in base pairs?",
+   "why": {
+    "correct": "The product runs from the 5&prime; end of one primer to the 5&prime; end of the other, both primer sequences included. Primer W starts at base 1 and primer X’s 5&prime; end sits at base 120, so the product is the whole fragment: 120 bp."
+   },
+   "numeric": {
+    "unit": "bp",
+    "tol": 0,
+    "from": {
+     "fn": "sub",
+     "args": [
+      120,
+      0
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 84,
+      "why": "That subtracts both 18-base primers from the span. The primers are copied into the product, so they count."
+     },
+     {
+      "value": 102,
+      "why": "That subtracts one primer. Both primers are part of the product."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-4",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "cloning-pcr-sequencing-s1",
+   "q": "The enzyme KpnI cuts at GGTACC and BamHI at GGATCC. Select every statement that is true of the 120 bp product.",
+   "options": [
+    "KpnI cuts it twice",
+    "BamHI cuts it once",
+    "Both recognition sequences read the same 5&prime; to 3&prime; on either strand",
+    "KpnI cuts the top strand and leaves the bottom strand intact",
+    "BamHI leaves the product in three pieces",
+    "The two KpnI sites lie within the first 40 bases of the top strand"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "GGTACC appears at bases 8 and 28 of the top strand, and GGATCC at base 61. Reverse and complement either sequence and you get the same six letters, which is why one site means one cut through the double helix. A single cut gives two pieces, not three.",
+    "options": [
+     "True: two GGTACC sequences are present.",
+     "True: GGATCC appears once.",
+     "True: both are their own reverse complements.",
+     "A restriction enzyme of this kind cuts both strands at the site.",
+     "One cut in a linear piece gives two pieces.",
+     "True of the sequence, since the sites are at bases 8 and 28, but it is a position rather than a statement about cutting."
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-5",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "cloning-pcr-sequencing-s1",
+   "q": "A student runs primers W and Y together, gets no product, and concludes that the target DNA was degraded. What is the better diagnosis?",
+   "options": [
+    "The pair was wrong: both primers are top-strand sequences, so no product was possible",
+    "The annealing temperature was too high for 18-base primers",
+    "The polymerase was not heat-stable, so it died in the first cycle",
+    "The product was too short to see on the gel"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Before blaming the sample or the machine, place each primer on a strand. W and Y both read off the top strand, so both anneal to the bottom strand and both extend rightward. A reaction set up that way cannot give a product however good the DNA is. Running W with X on the same sample settles it.",
+    "options": [
+     "Right: the design rules it out, so there is nothing to diagnose in the sample.",
+     "A failure of annealing would be the suspect if the pair were correct, but this pair is not.",
+     "That would be the same for any primer pair, so the W and X control would also fail.",
+     "The span between W and Y does not exist as a product at all, so length is not the issue."
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-6",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A linear piece of DNA gives five fragments when cut with one restriction enzyme. How many sites for that enzyme does it hold?",
+   "why": {
+    "correct": "Each cut in a linear molecule adds one fragment, so $n$ fragments come from $n - 1$ cuts: $5 - 1 = 4$ sites. A circular molecule is different, because the first cut only opens it: there the number of fragments equals the number of sites."
+   },
+   "numeric": {
+    "tol": 0,
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      1
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "Five is the answer for a circular molecule. On a linear piece the ends are already free, so the first cut gives two fragments."
+     },
+     {
+      "value": 6,
+      "why": "That adds one instead of subtracting. Each cut adds a fragment, so there are fewer cuts than fragments."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-7",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A linear 9,000 bp piece gives 3,500 and 5,500 with enzyme P, 2,000 and 7,000 with enzyme Q, and 1,500, 2,000 and 5,500 with both. Where is the Q site relative to the P site?",
+   "options": [
+    "The Q site is 1,500 bp from the P site, on the side of the 3,500 bp P fragment",
+    "The Q site is 1,500 bp from the P site, on the side of the 5,500 bp P fragment",
+    "The Q site is 2,000 bp from the P site, on the side of the 5,500 bp P fragment",
+    "The two sites are at the same position, within the resolution of the gel"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The 5,500 bp fragment survives the double digest, so it holds no Q site; the 3,500 bp fragment is the one that disappears, and $1500 + 2000 = 3500$. The Q site therefore lies inside the 3,500 bp fragment, and the 2,000 bp piece shared with the Q lane shows it is 2,000 from the near end and 1,500 from the P site.",
+    "options": [
+     "Right: the fragment that vanishes from the double digest is the one that was cut.",
+     "The 5,500 bp fragment is unchanged by the double digest, so nothing was cut inside it.",
+     "The 2,000 bp distance is from the end of the molecule, not from the P site.",
+     "If the sites coincided, the double digest would give the same two fragments as either enzyme alone."
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-8",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gene has exons of 180, 240 and 310 bp and introns of 620 and 950 bp. Primers sit at the very start of exon 1 and the very end of exon 3. What products come from genomic DNA and from cDNA?",
+   "options": [
+    "2,300 bp from genomic DNA and 730 bp from cDNA",
+    "730 bp from genomic DNA and 2,300 bp from cDNA",
+    "2,300 bp from both, since the primers are the same",
+    "1,570 bp from genomic DNA and 730 bp from cDNA"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Genomic DNA still holds the introns, so the span is $180 + 620 + 240 + 950 + 310 = 2300$ bp. A cDNA was copied from mRNA, so the introns are gone and the span is $180 + 240 + 310 = 730$ bp. The difference between two such products is the standard way of showing that a region contains an intron.",
+    "options": [
+     "Right: introns in the genomic product, absent from the cDNA product.",
+     "This reverses the two: cDNA is the one without introns.",
+     "The same primers give different lengths because the templates differ.",
+     "1,570 is the length of the two introns together, not of the genomic span."
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-9",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A PCR starts from a single target molecule and runs 25 cycles, each of which doubles the product. About how many copies of the target region are there at the end?",
+   "why": {
+    "correct": "Doubling 25 times gives $2^{25} = 33{,}554{,}432$ copies, a little over 33 million. In practice the yield is lower, because the reaction runs out of primers and nucleotides and the polymerase slows, which is why late cycles add less than early ones."
+   },
+   "numeric": {
+    "rel": 0.02,
+    "from": {
+     "fn": "pcrCopies",
+     "args": [
+      1,
+      25
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That doubles 25 once. Each cycle doubles what is already there, so the growth is 2 raised to the number of cycles."
+     },
+     {
+      "from": {
+       "fn": "pcrCopies",
+       "args": [
+        1,
+        24
+       ]
+      },
+      "why": "That is the count after 24 cycles. One more doubling is still to come."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-10",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A Sanger reaction is run on one template and the bands, read from the smallest fragment upward, spell GATTCGCAATGCTA. What was the template strand in that region?",
+   "options": [
+    "3&prime;-CTAAGCGTTACGAT-5&prime;",
+    "5&prime;-GATTCGCAATGCTA-3&prime;",
+    "5&prime;-CTAAGCGTTACGAT-3&prime;",
+    "3&prime;-TAGCATTGCGAATC-5&prime;"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What the gel reads is the new strand, 5&prime; to 3&prime;, because the shortest fragment stopped at the base closest to the primer. The template is its complement and runs antiparallel, so writing the complement base by base under the read and labeling the ends gives 3&prime;-CTAAGCGTTACGAT-5&prime;.",
+    "options": [
+     "Right: complement of the read, written antiparallel.",
+     "That is the read itself, the new strand rather than the template.",
+     "The bases are the complement but the ends are labeled the wrong way round, so this strand is written backwards.",
+     "That is the read reversed, which is neither the read nor its complement in register."
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-11",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "cloning-pcr-sequencing-s2",
+   "q": "Which alleles did the child receive from the father, locus by locus?",
+   "options": [
+    "18 at STR-1, 14 at STR-2, 10 at STR-3",
+    "12 at STR-1, 11 at STR-2, 8 at STR-3",
+    "18 at STR-1, 11 at STR-2, 10 at STR-3",
+    "12 at STR-1, 14 at STR-2, 8 at STR-3"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "At each locus the child has two alleles, and one came from the mother. The mother has 12 and 15 at STR-1, so the child’s 12 is hers and the 18 came from the father. The same reasoning at STR-2 leaves 14, and at STR-3 leaves 10.",
+    "options": [
+     "Right: in each case, the allele the mother does not carry.",
+     "Those are the alleles the mother supplied.",
+     "The 11 at STR-2 is one of the mother’s alleles, so it is not the paternal one.",
+     "The 12 at STR-1 and the 8 at STR-3 are the mother’s."
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-12",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "cloning-pcr-sequencing-s2",
+   "q": "Which man is excluded as the biological father, and on what evidence?",
+   "options": [
+    "Man 2, because he carries neither 10 nor any other STR-3 allele the child could have inherited from a father",
+    "Man 1, because he shares no allele with the mother at STR-2",
+    "Man 2, because he shares the 18 allele with Man 1 at STR-1",
+    "Neither man, because both match at STR-1"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The child needs a paternal 10 at STR-3. Man 2 carries 7 and 12, so he cannot have supplied it, and one locus that cannot work is enough to exclude. Man 1 carries 18, 14 and 10, which covers all three paternal alleles, so he is not excluded by this panel.",
+    "options": [
+     "Right: a single locus where the required paternal allele is missing excludes him.",
+     "Sharing alleles with the mother is not required of a father.",
+     "Two men sharing an allele is common and says nothing about either one.",
+     "Matching at one locus is not enough; every locus has to work."
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-13",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "cloning-pcr-sequencing-s2",
+   "q": "Select every statement that this panel supports.",
+   "options": [
+    "Man 1 is not excluded by any of the three loci",
+    "Three loci are too few to make a strong positive case on their own",
+    "Man 1 is proved to be the father",
+    "Man 2 is excluded by STR-3",
+    "Man 1 and Man 2 are close relatives",
+    "The mother is excluded at STR-2"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Man 1 supplies every allele the child needs, so he is not excluded, and Man 2 fails at STR-3. But matching is not proof: with only three loci, a close relative of the father, or an unrelated man, could match by chance, which is why real panels use many more loci and report a probability.",
+    "options": [
+     "Supported: 18, 14 and 10 are all in his profile.",
+     "Supported: exclusion is firm, matching at three loci is not.",
+     "Overstated: a panel this small cannot rule out everyone else.",
+     "Supported: the child’s paternal 10 is absent from his profile.",
+     "Sharing an allele at one locus is weak evidence of relatedness, and this panel does not test it.",
+     "The mother supplies 12, 11 and 8, so she fits at every locus including STR-2."
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-14",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "cloning-pcr-sequencing-s2",
+   "q": "What physically differs between a 12-repeat allele and an 18-repeat allele at STR-1, and how is the difference seen?",
+   "options": [
+    "The PCR product is longer by six repeat units, which shows as a band higher in the gel",
+    "The PCR product carries a different base at one position, which shows as a shifted band",
+    "The PCR product is present for one allele and absent for the other",
+    "The two products are the same length but differ in how brightly they stain"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An STR allele differs from another in how many copies of the repeat unit it holds, so the PCR product across it differs in length by that many units. Gel electrophoresis separates by length, so a longer allele runs more slowly and its band sits higher.",
+    "options": [
+     "Right: more repeats, longer product, higher band.",
+     "A single base change would not change the length, and the gel reads length.",
+     "Both alleles are amplified by the same pair of primers, which sit outside the repeat.",
+     "Brightness reflects how much DNA is in the band, not which allele it is."
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-15",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want a bacterium to make a human protein. Which clone do you put in the vector, and why?",
+   "options": [
+    "The cDNA, because it has no introns and a bacterium does not splice",
+    "The genomic clone, because it carries the gene’s own promoter and control sequences",
+    "The genomic clone, because introns raise the amount of protein made",
+    "Either one, as long as the vector carries a selectable marker"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A bacterium would transcribe a genomic clone straight through its introns and translate the result, giving nonsense. A cDNA was copied from spliced mRNA, so the coding sequence is continuous. You still supply a bacterial promoter on the vector.",
+    "options": [
+     "Right: continuous coding sequence for a host with no spliceosome.",
+     "A human promoter is not read well by bacterial polymerase, so the vector supplies its own.",
+     "Introns would be translated as part of the message here, which ruins the protein.",
+     "A marker lets you select transformed cells; it does nothing about splicing."
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-16",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why did next-generation sequencing replace Sanger sequencing for whole genomes?",
+   "options": [
+    "It sequences millions of fragments at once, so a run yields vastly more sequence",
+    "Each of its reads is longer and more accurate than a Sanger read",
+    "It does not need a DNA polymerase, so it has no copying errors",
+    "It reads both strands at once, which a Sanger reaction does not do"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The gain is parallelism. A Sanger reaction reads one template at a time; the newer methods read millions of short fragments in the same run and a computer assembles the reads. Sanger sequencing is still used where one clean read of a few hundred bases is what you want.",
+    "options": [
+     "Right: throughput, not read quality, is the advantage.",
+     "The reads are shorter and noisier one by one, which is why they are assembled in bulk.",
+     "These methods copy DNA too, so copying errors are part of their error rate.",
+     "Both approaches can be run on either strand; neither reads two strands in one reaction."
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-17",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What stops a growing chain in a Sanger sequencing reaction?",
+   "options": [
+    "A dideoxy nucleotide, which has no 3&prime; OH for the next base to join",
+    "A restriction enzyme that cuts the new strand at a fixed sequence",
+    "The primer, once the polymerase reaches the other end of it",
+    "A heat step that separates the strands partway through"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Every nucleotide added needs a free 3&prime; OH on the chain in front of it. A dideoxy nucleotide lacks that group, so wherever one is added by chance the chain ends there, which is what gives a fragment for every position.",
+    "options": [
+     "Right: no 3&prime; OH, no next bond.",
+     "Restriction enzymes are not part of the reaction.",
+     "The primer is where the chain starts.",
+     "Heating separates strands between cycles and does not set where a chain ends."
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-18",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "A region of DNA is cut by an enzyme in one person and not in another, and the difference is inherited. What is this, and how is it seen?",
+   "options": [
+    "An RFLP, seen as different fragment sizes on a gel after the same digest",
+    "An STR, seen as a difference in the number of repeat units",
+    "A cDNA difference, seen by comparing clones from two tissues",
+    "A splicing difference, seen as two mRNA lengths"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A sequence change that creates or destroys a restriction site changes where the enzyme cuts, so the two people give different fragment lengths from the same digest. That is a restriction fragment length polymorphism, and markers of this kind were the first used for mapping in people.",
+    "options": [
+     "Right: a site present in one person and absent in the other, read as fragment length.",
+     "An STR difference is a change in repeat number, which these primers and this enzyme are not reporting.",
+     "A cDNA comparison looks at which genes a tissue transcribes, not at an inherited site.",
+     "Nothing here involves RNA."
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-19",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Select every statement that a band on an agarose gel tells you by itself.",
+   "options": [
+    "The length of the DNA fragment in that band",
+    "Which gene the fragment came from",
+    "Whether the fragment is single-stranded or double-stranded",
+    "Which strand of the original molecule the fragment carried"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "A gel separates by length. A band says that fragments of that length are present in the sample, and that is the whole of what the position reports. Anything else, including which gene it is, has to come from a separate experiment.",
+    "options": [
+     "Yes: position against a size standard gives length.",
+     "The gel has no way to know, which is why hybridisation or sequencing is needed to identify a band.",
+     "Both run as bands, and the position alone does not say which.",
+     "A double-stranded fragment carries both strands, and the gel does not separate them."
+    ]
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-20",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A circular plasmid of 7,200 bp gives one 7,200 bp band with enzyme M and two bands of 2,700 and 4,500 with enzyme N. Make the interpretation specific.",
+   "specific": {
+    "frame": "Enzyme M cuts the plasmid ___ time or times, because ___. Enzyme N cuts it ___ times, and its sites are ___ apart along the circle.",
+    "slots": {
+     "mCuts": {
+      "label": "How many times M cuts",
+      "options": [
+       "once",
+       "not at all",
+       "twice"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An uncut circle runs differently from a linear molecule of the same length and would not give a clean 7,200 bp linear band.",
+       "2": "Two cuts in a circle give two fragments, and only one band appears."
+      }
+     },
+     "mWhy": {
+      "label": "The reason",
+      "options": [
+       "one cut opens a circle into one linear piece of the full length",
+       "a circle needs two cuts before any fragment is released",
+       "the enzyme cuts only one strand of the helix"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The first cut does release a piece: the whole molecule, now linear.",
+       "2": "These enzymes cut both strands at a site."
+      }
+     },
+     "nCuts": {
+      "label": "How many times N cuts",
+      "options": [
+       "twice",
+       "once",
+       "three times"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One cut in a circle gives a single full-length piece, not two bands.",
+       "2": "Three cuts in a circle would give three fragments."
+      }
+     },
+     "gap": {
+      "label": "How far apart the N sites are",
+      "options": [
+       "2,700 bp one way round and 4,500 bp the other",
+       "7,200 bp apart",
+       "1,800 bp apart"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the whole circumference, which is the sum of the two arcs.",
+       "2": "Nothing in the data gives 1,800; the two fragments are 2,700 and 4,500."
+      }
+     }
+    },
+    "model": "Enzyme M cuts the plasmid once, because one cut opens a circle into a single linear piece of the full 7,200 bp. Enzyme N cuts it twice, and the two sites are 2,700 bp apart going one way round the circle and 4,500 bp apart going the other way."
+   },
+   "why": {
+    "correct": "In a circle the number of fragments equals the number of cuts, which is the opposite of the linear rule. That is why a single band at the full length is the signature of one cut rather than of no cut at all."
+   }
+  },
+  {
+   "id": "gen-cloning-pcr-sequencing-21",
+   "unit": "regulation-tools",
+   "topic": "cloning-pcr-sequencing",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A PCR across an STR uses primers that add 140 bp of flanking sequence to whatever the repeat contributes. The repeat unit is 4 bp. Write the setup for the product length of an allele with 13 repeats, then give the number.",
+   "why": {
+    "correct": "The flanking sequence is fixed and the repeat adds 4 bp per unit: $140 + 13 \\times 4 = 192$ bp. Running the arithmetic the other way is how an allele is called from a gel: a 212 bp product is $(212 - 140) \\div 4 = 18$ repeats."
+   },
+   "setup": {
+    "answer": "140 + 13 * 4",
+    "units": [
+     "bp"
+    ],
+    "mistakes": [
+     {
+      "expr": "140 * 13 * 4",
+      "why": "The flanking sequence is added once, not multiplied by the repeat number."
+     },
+     {
+      "expr": "13 * 4",
+      "why": "That leaves out the 140 bp of flanking sequence, which is in every product from these primers."
+     }
+    ],
+    "then": {
+     "unit": "bp",
+     "tol": 0,
+     "from": {
+      "fn": "add",
+      "args": [
+       140,
+       {
+        "fn": "mul",
+        "args": [
+         13,
+         4
+        ]
+       }
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 52,
+       "why": "That counts the repeat alone. Add the 140 bp that the primers always include."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
