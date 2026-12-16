@@ -191,6 +191,73 @@
   window.ApBioTreeArt = { defs: defs, has: function(id){ return !!ART[id]; }, top: function(id){ return TOP[id] || 0.86; } };
 })();
 
+/* ApBioTreeGen: new trees for Test yourself (practice depth, owner 2026-12-16; docs/tools-v2-bio-tree-reading-brief.md,
+   "Practice depth"). Pure, no DOM. gen(M, master, kind, seed) returns a tree in the data file's shape
+   ({ id, title, kind, read, build, outgroup, newick, taxa, characters, about, gen }):
+     'animals', 'plants'  a random subset (4 or more tips) of the authored chordate or plant tree, nodes rotated at
+                          random. Every character is the authored one cut down to the tips kept, so it still marks
+                          exactly one clade of the smaller tree (a clade cut down to a subset is a clade of the
+                          induced tree); a character every kept tip shares, or none does, is dropped. The tip that
+                          branches first is the outgroup and lacks every character left.
+     'invented'           a random tree of 5 to 7 invented species (letters), one species as the outgroup and a random
+                          branching of the rest; one invented trait for every clade of the ingroup and up to two traits
+                          found in one species only. Trait names come from a list and say nothing about real groups. */
+(function(){
+  'use strict';
+  var TRAITS = [['Spotted skin', 'spots'], ['Webbed feet', 'webbed feet'], ['Long tail', 'long tail'], ['Horned head', 'horns'],
+    ['Clawed toes', 'claws'], ['Crested head', 'crest'], ['Forked tongue', 'forked tongue'], ['Striped back', 'stripes'],
+    ['Spiny back', 'spines'], ['Red throat patch', 'throat patch'], ['Fused toes', 'fused toes'], ['Ridged shell', 'ridged shell'],
+    ['Six gill slits', 'six gill slits'], ['Bony plates', 'bony plates'], ['Bright blue eyes', 'blue eyes'], ['Frilled neck', 'frill']];
+  var LETTERS = [['A', 'B', 'C', 'D', 'E', 'F', 'G'], ['J', 'K', 'L', 'M', 'N', 'O', 'P'], ['P', 'Q', 'R', 'S', 'T', 'U', 'V'], ['R', 'S', 'T', 'U', 'V', 'W', 'X']];
+  function nw(n){ return n.kids.length ? '(' + n.kids.map(nw).join(',') + ')' : n.name; }
+  function induced(n, keep){
+    if(!n.kids.length) return keep[n.name] ? { name: n.name, kids: [] } : null;
+    var k = n.kids.map(function(x){ return induced(x, keep); }).filter(Boolean);
+    return !k.length ? null : k.length === 1 ? k[0] : { kids: k };
+  }
+  function tipsOf(n){ return n.kids.length ? [].concat.apply([], n.kids.map(tipsOf)) : [n.name]; }
+  function spin(n, R){ if(!n.kids.length) return n; n.kids.forEach(function(k){ spin(k, R); }); if(R() < 0.5) n.kids.reverse(); return n; }
+  function gen(M, master, kind, seed){
+    var R = M.rng(seed), P = M.phylo;
+    if(kind === 'invented'){
+      var n = R.int(5, 7), let0 = R.pick(LETTERS).slice(0, n), out = let0[0], ing = R.shuffle(let0.slice(1));
+      // random branching of the ingroup: join two pieces at a time
+      var pcs = ing.map(function(x){ return { name: x, kids: [] }; });
+      while(pcs.length > 1){ pcs = R.shuffle(pcs); var a = pcs.pop(), b = pcs.pop(); pcs.push({ kids: [a, b] }); }
+      var rootI = { kids: [{ name: out, kids: [] }, pcs[0]] };
+      spin(rootI, R);
+      var names = R.shuffle(TRAITS), chars = [], ci = 0;
+      (function walk(x){ if(!x.kids.length) return; if(x !== rootI){ var tp = tipsOf(x); if(tp.length >= 2) chars.push(tp); } x.kids.forEach(walk); })(rootI);
+      chars = R.shuffle(chars).sort(function(p, q){ return q.length - p.length; });
+      var solo = R.shuffle(ing).slice(0, R.int(0, 2)).map(function(x){ return [x]; });
+      chars = chars.concat(solo).map(function(h){ var nmx = names[ci++]; return { id: 'g' + ci, name: nmx[0], short: nmx[1], has: h.slice().sort() }; });
+      chars = R.shuffle(chars);
+      return { id: 'gen-invented-' + seed, gen: 'invented', title: 'A new tree of ' + n + ' invented species', kind: 'morphology', read: true, build: true, outgroup: out,
+        newick: nw(rootI), taxa: let0.map(function(x){ return { id: x, name: 'Species ' + x }; }), characters: chars,
+        about: 'Invented species with invented traits, for practice. Species ' + out + ' is the outgroup and lacks every derived trait in the table.' };
+    }
+    var full = P.parse(master.newick), all = P.leaves(full).map(function(x){ return x.name; });
+    for(var tries = 0; tries < 50; tries++){
+      var k = R.int(4, all.length), pick = R.shuffle(all).slice(0, k), keep = {};
+      pick.forEach(function(x){ keep[x] = 1; });
+      var sub = induced(full, keep), tips = tipsOf(sub);
+      var cs = master.characters.map(function(c){ var h = c.has.filter(function(x){ return keep[x]; }).sort(); return { id: c.id, name: c.name, short: c.short, has: h }; })
+        .filter(function(c){ return c.has.length && c.has.length < tips.length; });
+      if(cs.length < 2) continue;
+      // the outgroup: the root's child that has no character (a single tip in these trees)
+      var og = sub.kids.map(tipsOf).filter(function(g){ return g.length === 1 && !cs.some(function(c){ return c.has.indexOf(g[0]) >= 0; }); })[0];
+      if(!og) continue;
+      spin(sub, R);
+      var word = kind === 'plants' ? 'plants' : 'animals', ogName = master.taxa.filter(function(x){ return x.id === og[0]; })[0].name;
+      return { id: 'gen-' + kind + '-' + seed, gen: kind, title: 'A new tree of ' + k + ' ' + word, kind: 'morphology', read: true, build: true, outgroup: og[0],
+        newick: nw(sub), taxa: master.taxa.filter(function(x){ return keep[x.id]; }), characters: cs,
+        about: 'Real ' + word + ' and their body characters. Here the ' + ogName.charAt(0).toLowerCase() + ogName.slice(1) + ' branched off first and lacks every derived character in the table, so it is the outgroup.' };
+    }
+    return null;
+  }
+  window.ApBioTreeGen = { gen: gen, traits: TRAITS };
+})();
+
 (function(){
   'use strict';
   var SLUG = 'tree-reading';
@@ -230,7 +297,15 @@
     var K = window.LevlKit2;
     T.mount(SLUG, function(app, data, ctx){
       var esc = T.esc, F = T.F, P = M.phylo, EX = data.explore;
-      var byId = function(id){ return data.trees.filter(function(t){ return t.id === id; })[0]; };
+      // generated trees (ApBioTreeGen) live in GEN under their own ids, so every place that reads a tree by id works on them
+      var GEN = {}, genN = 0, TG = window.ApBioTreeGen;
+      var byId = function(id){ return GEN[id] || data.trees.filter(function(t){ return t.id === id; })[0]; };
+      var GENOPT = [{ value: 'gen:animals', master: 'vertebrates', label: 'A new animal tree' }, { value: 'gen:plants', master: 'plants', label: 'A new plant tree' }, { value: 'gen:invented', master: null, label: 'A new tree of invented species' }];
+      function genTree(opt){
+        var o = GENOPT.filter(function(x){ return x.value === opt; })[0], t = null;
+        for(var i = 0; i < 5 && !t; i++) t = TG.gen(M, o.master && data.trees.filter(function(x){ return x.id === o.master; })[0], opt.slice(4), ((Date.now() % 1e9) + (++genN) * 7919) >>> 0);
+        GEN[t.id] = t; return t.id;
+      }
       var placeTrees = data.trees.filter(function(t){ return t.read && t.characters; });
       var builds = data.trees.filter(function(t){ return t.build; });
       function calm(){ return K.reduced() || !window.requestAnimationFrame; }
@@ -1041,9 +1116,12 @@
       /* ---------------------------------------------------- Test yourself: Place the traits (graded) */
       var pDock = document.createElement('div'); pDock.className = 'tr2-dock tr2-pdock';
       pDock.innerHTML = '<div class="tr2-ppick"></div><p class="bt-small tr2-phow">Or choose each branch from its list.</p><div class="tr2-plist"></div><div class="bt-buttons"><button type="button" class="btn-press sm" data-c="check">Check my placements</button></div><div class="tr2-pfb" role="status" aria-live="polite"></div>';
-      var pPick = T.choiceSelect({ label: 'Tree', value: St.treeP, options: placeTrees.map(function(t){ return { value: t.id, label: t.title }; }),
-        onChange: function(v){ St.treeP = v; St.armed = null; placeOpen(); } });
+      var pPick = T.choiceSelect({ label: 'Tree', value: St.treeP, options: placeTrees.map(function(t){ return { value: t.id, label: t.title }; }).concat(TG ? GENOPT : []),
+        onChange: function(v){ St.pickP = v; St.treeP = /^gen:/.test(v) ? genTree(v) : v; St.armed = null; placeOpen(); } });
       pDock.querySelector('.tr2-ppick').appendChild(pPick.el);
+      // a generated tree gets "Another tree" (a new one of the same kind, never the same few)
+      var pNew = document.createElement('button'); pNew.type = 'button'; pNew.className = 'bt-btn tr2-pnew'; pNew.setAttribute('data-c', 'new'); pNew.textContent = 'Another tree'; pNew.hidden = true;
+      pDock.querySelector('[data-c="check"]').parentNode.appendChild(pNew);
       function branchOptions(t){
         var r = rootOf(t.id);
         return [{ value: '', label: 'Choose a branch…' }].concat(P.nodes(r).filter(function(n){ return n !== r; }).sort(function(a, b){ return (b.kids.length ? 1 : 0) - (a.kids.length ? 1 : 0) || (a.id || 0) - (b.id || 0); }).map(function(n){
@@ -1090,6 +1168,7 @@
         var c = e.target.closest('[data-c]'); if(!c) return;
         if(c.getAttribute('data-c') === 'check') checkPlace();
         else if(c.getAttribute('data-c') === 'again'){ var t = byId(St.treeP); St.checked[t.id] = false; St.place[t.id] = {}; placeOpen(); var f = pDock.querySelector('.tr2-pchip'); if(f) f.focus(); }
+        else if(c.getAttribute('data-c') === 'new' && /^gen:/.test(St.pickP || '')){ delete GEN[St.treeP]; St.treeP = genTree(St.pickP); St.armed = null; placeOpen(); say('A new tree: ' + byId(St.treeP).title + '.'); var f2 = pDock.querySelector('.tr2-pchip'); if(f2) f2.focus(); }
       });
       function placeChar(cid, br){
         var t = byId(St.treeP), pl = St.place[t.id] = St.place[t.id] || {};
@@ -1104,7 +1183,10 @@
         St.checked[t.id] = true; St.armed = null;
         if(!St.recorded[t.id]){
           St.recorded[t.id] = true;
-          var items = t.characters.map(function(c){ return { id: SLUG + ':' + t.id + ':char-' + c.id, correct: pl[c.id] === c.has.slice().sort().join(','), topic: data.topic, practice: '2.D', level: 'apply', diff: 2, group: 'characters' }; });
+          // a generated tree records under its kind (real trees per authored character, invented trees as one item)
+          var rid = function(c){ return t.gen ? SLUG + ':gen-' + t.gen + ':char-' + c.id : SLUG + ':' + t.id + ':char-' + c.id; };
+          var items = t.characters.map(function(c){ return { id: rid(c), correct: pl[c.id] === c.has.slice().sort().join(','), topic: data.topic, practice: '2.D', level: 'apply', diff: 2, group: 'characters' }; });
+          if(t.gen === 'invented') items = [{ id: SLUG + ':gen-invented:characters', correct: items.every(function(x){ return x.correct; }), topic: data.topic, practice: '2.D', level: 'apply', diff: 2, group: 'characters' }];
           T.record(SLUG, items);
           T.event('apbio-tool-question', { tool: SLUG, correct: items.every(function(x){ return x.correct; }) });
         }
@@ -1115,14 +1197,15 @@
         var rows = t.characters.map(function(c, i){
           var want = c.has.slice().sort().join(','), ok = pl[c.id] === want, n = P.find(rootOf(t.id), c.has);
           if(ok) right++;
-          return '<li class="' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Right' : pl[c.id] ? 'Not quite' : 'Not placed') + ':</b> ' + (i + 1) + '. ' + esc(c.name) + ' belongs on the branch leading to ' + esc(nodeLabel(t, n)) + ', because exactly those organisms have it.</li>';
+          return '<li class="' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? 'Right' : pl[c.id] ? 'Not quite' : 'Not placed') + ':</b> ' + (i + 1) + '. ' + esc(c.name) + ' belongs on the branch leading to ' + esc(nodeLabel(t, n)) + (c.has.length < 2 ? ', because no other organism in this tree has it.' : ', because exactly those organisms have it.') + '</li>';
         }).join('');
-        el.innerHTML = '<h3 tabindex="-1">' + right + ' of ' + t.characters.length + ' placed on the right branch</h3><ul class="tr-fb">' + rows + '</ul><p class="bt-small">The tree now shows every trait on its right branch. Only your first check of each tree is recorded.</p><div class="bt-buttons"><button type="button" class="bt-btn" data-c="again">Try again</button></div>' + T.report(SLUG + ':' + t.id + ':characters');
+        el.innerHTML = '<h3 tabindex="-1">' + right + ' of ' + t.characters.length + ' placed on the right branch</h3><ul class="tr-fb">' + rows + '</ul><p class="bt-small">The tree now shows every trait on its right branch. Only your first check of each tree is recorded.</p><div class="bt-buttons"><button type="button" class="bt-btn" data-c="again">Try again</button>' + (t.gen ? '<button type="button" class="btn-press sm" data-c="new">Another tree</button>' : '') + '</div>' + T.report(t.gen ? SLUG + ':gen-' + t.gen + ':characters' : SLUG + ':' + t.id + ':characters');
       }
       function placeOpen(focusFb){
         var t = byId(St.treeP), chk = St.checked[t.id];
         V.ticks = []; placeTicks(); plist();
         pDock.querySelector('[data-c="check"]').disabled = !!chk;
+        pNew.hidden = !t.gen || !!chk;
         if(chk){ feedback(); V.ticks.forEach(function(k){ k.s = 0; k.dur = 0.5; }); } else pDock.querySelector('.tr2-pfb').innerHTML = '';
         lastWH = ''; layoutNow(true); kick();
         if(focusFb){ var h = pDock.querySelector('.tr2-pfb h3'); if(h) h.focus(); }
@@ -1140,15 +1223,21 @@
       function bstart(){ bs.pieces = bset().taxa.map(function(x){ return { name: x.id, kids: [] }; }); bs.history = []; }
       function plabel(t, n){ return n.kids.length ? '(' + n.kids.map(function(k){ return plabel(t, k); }).join(', ') + ')' : taxon(t, n.name).name; }
       function pnewick(n){ return n.kids.length ? '(' + n.kids.map(pnewick).join(',') + ')' : n.name; }
-      var bpick = T.choiceSelect({ label: 'Character table', value: bs.set, options: builds.map(function(t){ return { value: t.id, label: t.title }; }),
-        onChange: function(v){ bs.set = v; bstart(); buildAll(); bDock.querySelector('.tb-status').textContent = 'New table: ' + bset().title + '. Every organism starts as its own piece.'; } });
+      var BGEN = [{ value: 'gen:animals', label: 'A new table of animals' }, { value: 'gen:plants', label: 'A new table of plants' }, { value: 'gen:invented', label: 'A new table of invented species' }];
+      function bNewSet(v){ bs.pick = v; if(/^gen:/.test(v)){ if(GEN[bs.set]) delete GEN[bs.set]; bs.set = genTree(v); } else bs.set = v; bstart(); buildAll(); bDock.querySelector('.tb-status').textContent = 'New table: ' + bset().title + '. Every organism starts as its own piece.'; }
+      var bpick = T.choiceSelect({ label: 'Character table', value: bs.set, options: builds.map(function(t){ return { value: t.id, label: t.title }; }).concat(TG ? BGEN : []),
+        onChange: bNewSet });
       bStage.querySelector('.tb-pick').appendChild(bpick.el);
+      var bNew = document.createElement('button'); bNew.type = 'button'; bNew.className = 'bt-btn tb-new'; bNew.textContent = 'Another table'; bNew.hidden = true;
+      bNew.addEventListener('click', function(){ if(/^gen:/.test(bs.pick || '')) bNewSet(bs.pick); });
+      bStage.querySelector('.tb-pick').appendChild(bNew);
       bDock.querySelectorAll('[data-b]').forEach(function(b){ b.addEventListener('click', function(){ bact(b.getAttribute('data-b')); }); });
       function buildAll(){
         var t = bset();
         bStage.querySelector('.tb-table').innerHTML = '<p class="bt-small">' + esc(t.about) + ' Join the organisms that share the least widespread derived trait first; the trait every ingroup member shares comes last. Any rotation of the right tree is accepted.</p>' +
           T.dataTable(['Taxon'].concat(t.characters.map(function(c){ return esc(c.name); })), t.taxa.map(function(x){ return [esc(x.name)].concat(t.characters.map(function(c){ return c.has.indexOf(x.id) >= 0 ? 'Yes' : 'No'; })); }), 'Traits (Yes = has the derived trait; ' + esc(taxon(t, t.outgroup).name) + ' is the outgroup)');
         pieces(); bStage.querySelector('.tb-out').innerHTML = '';
+        bNew.hidden = !t.gen;
       }
       function pieces(){
         var t = bset(), box = bDock.querySelector('.tb-pieces .tr-checks');
@@ -1182,13 +1271,13 @@
           wantC.forEach(function(key){ if(mineC.indexOf(key) < 0 && key.split(',').length < ids.length) rows.push('<li class="no"><b>Missing:</b> a clade of ' + esc(list(key.split(',').map(function(x){ return taxon(t, x).name; }))) + ', marked by ' + esc(charFor(key)) + '.</li>'); });
           if(!bs.checked[t.id]){
             bs.checked[t.id] = true;
-            T.record(SLUG, [{ id: SLUG + ':build-' + t.id + ':tree', correct: ok, topic: data.topic, practice: '2.D', level: 'apply', diff: 2, group: 'build' }]);
+            T.record(SLUG, [{ id: SLUG + ':build-' + (t.gen ? 'gen-' + t.gen : t.id) + ':tree', correct: ok, topic: data.topic, practice: '2.D', level: 'apply', diff: 2, group: 'build' }]);
             T.event('apbio-tool-question', { tool: SLUG, correct: ok });
           }
           status.textContent = ok ? 'Right: your tree has exactly the clades the table supports.' : 'Not quite: compare your clades with the list beside your tree.';
           bStage.querySelector('.tb-out').innerHTML = '<h3>' + (ok ? 'Your tree matches the table' : 'Your tree differs from the one the table supports') + '</h3>' +
             '<div class="bt-fig tr2-stillwrap">' + still(t, mine, Math.min(600, Math.max(300, bStage.clientWidth || 520)), 'Your tree') + '</div><ul class="tr-fb">' + rows.join('') + '</ul>' +
-            (ok ? '' : '<p class="bt-small">Only your first check of each table is recorded. Undo or start over and try again.</p>') + T.report(SLUG + ':build-' + t.id + ':tree');
+            (ok ? '' : '<p class="bt-small">Only your first check of each table is recorded. Undo or start over and try again.</p>') + T.report(SLUG + ':build-' + (t.gen ? 'gen-' + t.gen : t.id) + ':tree');
         }
       }
 
