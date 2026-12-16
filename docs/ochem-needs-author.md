@@ -1322,7 +1322,8 @@ convention ("nucleophile only" reagents on a tertiary carbon). Reusch's table sa
 "with most nucleophiles (even if they are weak bases)" in ordinary solvents, and cyanide in particular (pKa of HCN 9.2)
 gives mostly isobutylene with tert-butyl bromide in ethanol. Changing it changes Call the path and Check yourself
 answers (ids `tbubr/cn/...`, `mebubr/cn/...`).
-- **Status:** open; kept as before.
+- **Status:** open; kept as before in Explore. Since the depth round (2026-12-16) these flasks are marked contested and
+  never graded (Call the path, Check yourself), for every tertiary skeleton.
 
 ### rp-v2-heat-e1: "heat makes E1 major"
 With a weak nucleophile and heat the tool calls E1 the major path (now shown as 60% alkene). Real tertiary solvolysis at
@@ -1353,3 +1354,58 @@ product. SN1 on the ring: back face as SN2, front face retention.
 Bands are rounded to 5 and capped at 95 so a minor path always shows. Bromocyclohexane + a strong base in an aprotic
 solvent is 95% E2 with or without heat (the real value, about 99%, is above the cap), so there heat does not move it.
 - **Status:** decided for the owner.
+
+## Practice depth, reaction predictor and resonance (2026-12-16)
+
+Briefs: `docs/tools-v2-reaction-predictor-brief.md` and `docs/tools-v2-resonance-brief.md`, both "Depth".
+
+### rp-depth-tbme-sn2: a good nucleophile on 3-bromo-2,2-dimethylbutane
+SN2 at a secondary carbon beside a tert-butyl group is very slow (neopentyl-like). The tool calls NaCN, NaN₃, NaSH,
+NaI, NH₃ or NaOAc on it "No reaction" (very slow) and never grades it; a strong base gives E2 (3,3-dimethylbut-1-ene
+only, no SN2 minor share); a weak nucleophile gives SN1/E1 with a methyl shift. A person may prefer slow SN1 with
+rearrangement in a protic solvent for the weakly basic nucleophiles.
+- **Status:** decided for the owner (not graded).
+
+### rp-depth-shift-share: both products of a shifting cation are rearranged
+For 2-bromo-3-methylbutane and 3-bromo-2,2-dimethylbutane under SN1 and E1 both tray cards are rearranged products
+(80/20 or 60/40, the usual bands). Real solvolyses give some unrearranged product too (the course answer is the
+rearranged one).
+- **Status:** decided for the owner.
+
+### rp-depth-phenylethyl: 1-phenylethyl with a strong base
+(1-Bromoethyl)benzene with NaOEt is called E2 major (styrene, about 80%) with SN2 minor, the secondary rule. A benzylic
+secondary halide gives more substitution than a plain secondary one in some reports; the call (E2 major) is the course
+answer.
+- **Status:** open; for a person to confirm the band.
+
+### rp-depth-acetylide: an acetylide in a protic solvent
+NaC≡CH with "polar protic" is "No reaction: the solvent protonates it" (pKa about 16 against about 25). It is in the No
+reaction pool, so a student meets it.
+- **Status:** decided for the owner.
+
+### res-depth-left-out: species the engine counts differently from textbooks
+Not offered: acetone and acrolein (the engine never forms a C⁺–O⁻ form from a neutral carbonyl; most textbooks show it
+as minor), the acylium ion and an iminium ion drawn from the O⁺ or N⁺ form (the same rule: the engine will not make the
+C⁺ form from there, though it finds the N⁺ form from the C⁺ one, so the aminomethyl and methoxymethyl cations are
+offered drawn from the C⁺ form), nitrobenzene and benzoate (the engine's three-arrow limit drops the forms that combine
+the ring's Kekulé change with the group's), the azide ion (its two 2− forms come out minor under "electronegativity",
+naming the wrong rule). A person may widen the engine (`resonance-engine.js`) and add them.
+- **Status:** open.
+
+### res-depth-alkyl: the alkyl tie break
+Equal-scoring forms with the charge on carbon are ranked by alkyl groups on that carbon (sp3 carbon neighbours): the
+but-2-enyl and 3-methylbut-2-enyl cations' more substituted forms are major; the but-2-enyl anion's primary form is
+major. The pentadienyl ions and the cyclohexenyl ions stay equal. The cyclohexadienyl cation (an arenium ion) is not
+offered: this rule would make its C1 and C5 forms major over C3, where textbooks draw three equal forms.
+- **Status:** decided for the owner.
+
+### res-depth-cyanomethyl: where the cyanomethyl anion's charge sits
+The engine makes the N⁻ (ketenimine) form major by electronegativity, the same rule as for an enolate. Some texts
+stress the carbanion form.
+- **Status:** open; for a person to confirm.
+
+### v3-depth-rs: R or S in the 3D viewer's Test yourself
+Not built: the library has one stereocenter. Add chiral molecules (2-butanol, alanine, glyceraldehyde, 2-bromobutane)
+with checked CIP priorities, then a drill: a random stereocenter at a random view, call R or S, the Explore reading as
+the answer.
+- **Status:** open (next step).

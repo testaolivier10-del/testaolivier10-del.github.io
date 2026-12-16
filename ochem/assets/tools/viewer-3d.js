@@ -248,8 +248,23 @@
     return mol;
   }
 
+  function shapeTasks(){
+    var out = [];
+    LIB.ALL.forEach(function(m){
+      var seen = {};
+      m.atoms.forEach(function(a, i){
+        var nb = m.bonds.filter(function(b){ return b.a === i || b.b === i; });
+        if(nb.length < 2 || (m.id === 'formamide' && a.el === 'N')) return;
+        var r = M3.analyse(m, i); if(!r || !r.shape) return;
+        var sig = a.el + r.lonePairs + nb.map(function(b){ return m.atoms[b.a === i ? b.b : b.a].el; }).sort().join('') + nb.map(function(b){ return b.order || 1; }).sort().join('');
+        if(seen[sig]) return; seen[sig] = 1;
+        out.push({ id: m.id, at: i, key: m.id + '#' + i, focus: i === (m.focus == null ? 0 : m.focus) });
+      });
+    });
+    return out;
+  }
   window.OchemViewer3DModel = { readAtom: readAtom, causeParts: causeParts, angleLabel: angleLabel, isModel: isModel, priorities: priorities, config3D: config3D,
-    readTurn: readTurn, rotate: rotate, awayView: awayView, homeView: homeView, BACK: BACK, fmtDeg: fmtDeg };
+    readTurn: readTurn, rotate: rotate, awayView: awayView, homeView: homeView, BACK: BACK, fmtDeg: fmtDeg, shapeTasks: shapeTasks };
 
   /* ====================================================================== */
   /* The page                                                                */
@@ -1473,7 +1488,13 @@
                    'sulfur-hexafluoride':90, ethene:120, ethyne:180, 'carbon-dioxide-3d':180, 'formaldehyde-3d':120,
                    'methyl-cation':120, acetonitrile:180 };
   var ANGLES = [90, 104.5, 107, 109.5, 120, 180];
-  var task = { on:false, done:false, id:null, shape:null, angle:null, score:{ right:0, total:0 } };
+  /* Depth (2026-12-16): every central atom of every library molecule is a question, not only each molecule's focus
+     atom (methanol's carbon as well as its oxygen, acetonitrile's CH₃ carbon, each ring carbon), one per kind of atom
+     (element, lone pairs, neighbours and bond orders), formamide's nitrogen still left out (above). The angle is asked
+     only for a molecule's own focus atom, where the library's geometry is the textbook value. Keys: id#atom. */
+  var TASKS = shapeTasks();
+  var task = { on:false, done:false, id:null, at:null, key:null, shape:null, angle:null, score:{ right:0, total:0 }, recent:[] };
+  function askAngleNow(){ return ANGLE_OK[task.id] !== undefined && task.focus; }
   var taskBox = mk('div', 'v3q');
   taskBox.setAttribute('aria-live', 'polite');
   function taskSay(){
@@ -1481,7 +1502,7 @@
     var mol = E.mol, a = M3.analyse(mol, mol.focus === undefined ? 0 : mol.focus);
     var shapes = [];
     Object.keys(M3.SHAPES).forEach(function(k){ var n = M3.SHAPES[k].m; if(shapes.indexOf(n) < 0) shapes.push(n); });
-    var askAngle = ANGLE_OK[task.id] !== undefined;
+    var askAngle = askAngleNow();
     var chip = function(kind, val, label, chosen, right){
       var cls = 'tchip' + (chosen ? ' on' : '') + (task.done && right ? ' is-right' : '') + (task.done && chosen && !right ? ' is-wrong' : '');
       return '<button type="button" class="' + cls + '" data-' + kind + '="' + esc(String(val)) + '" aria-pressed="' + (chosen ? 'true' : 'false') + '"' + (task.done ? ' disabled' : '') + '>' + label + '</button>';
@@ -1518,7 +1539,7 @@
     if(b.hasAttribute('data-shape')){ task.shape = b.getAttribute('data-shape'); taskSay(); refocus('[data-shape="' + task.shape + '"]'); return; }
     if(b.hasAttribute('data-angle')){ task.angle = parseFloat(b.getAttribute('data-angle')); taskSay(); refocus('[data-angle="' + task.angle + '"]'); return; }
     if(b.id === 'v3Check'){
-      var a = M3.analyse(E.mol, E.mol.focus === undefined ? 0 : E.mol.focus), askAngle = ANGLE_OK[task.id] !== undefined;
+      var a = M3.analyse(E.mol, E.mol.focus === undefined ? 0 : E.mol.focus), askAngle = askAngleNow();
       task.done = true; task.score.total++;
       if(task.shape === a.shape.m && (!askAngle || task.angle === ANGLE_OK[task.id])) task.score.right++;
       E.letters = true; byId('v3Labels').checked = true;
@@ -1535,13 +1556,20 @@
   });
   function refocus(sel){ var x = taskBox.querySelector(sel); if(x) x.focus(); }
   function nextTask(){
-    var pool = TASK_POOL.filter(function(id){ return LIB.get(id) && id !== task.id; });
-    task.id = pool[Math.floor(Math.random() * pool.length)];
+    // not one of the last eight (of the pool's atoms), and never the same molecule twice running
+    var pool = TASKS.filter(function(t){ return LIB.get(t.id) && t.id !== task.id && task.recent.indexOf(t.key) < 0; });
+    if(!pool.length) pool = TASKS.filter(function(t){ return t.id !== task.id; });
+    var t = pool[Math.floor(Math.random() * pool.length)];
+    task.id = t.id; task.at = t.at; task.key = t.key; task.focus = t.focus;
+    task.recent.push(t.key); if(task.recent.length > 8) task.recent.shift();
     task.shape = null; task.angle = null; task.done = false;
     /* Lone pairs on (the shape is named from the atoms, and seeing the pairs is how a student learns to leave them
        out); letters off so the ringed atom is found by looking; a random start, so "edge-on" is found, not given. */
     E.letters = false; byId('v3Labels').checked = false;
-    setMol(LIB.get(task.id), { instant: true });
+    // another atom than the molecule's own focus: the same molecule, ringed and turned at that atom
+    var m0 = LIB.get(task.id), mq = m0;
+    if(!task.focus){ mq = Object.create(m0); mq.focus = task.at; }
+    setMol(mq, { instant: true });
     E.rx = -0.2 - Math.random() * 0.7; E.ry = Math.random() * 6.28;
     D.ready = true; quietPick(null); turnLabel(); words(); refNow();
     crossFade(); paint();

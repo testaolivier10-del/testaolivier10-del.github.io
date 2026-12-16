@@ -271,3 +271,71 @@ CH₃. "CH₃" does not fit across that ball at 11 px (its ink spills past the b
 to letter now keeps only its colour, never a bare atom; a ring CH may still read C. The sweep checks that every real
 molecule ball is lettered as the board does (or colour only); it fails on the old code; 360 and 390 pass (44 states,
 397 checks, 0 failures).
+
+## Depth (2026-12-16, owner: "practice that feels infinite"; branch `claude/tools-v2-depth-ochem`)
+
+Why: `docs/tools-v2-depth-audit-2026-12.md` found all three practice parts drawing from the same 13 species.
+
+What changed
+- **60 species** (was 13), in eight picker groups: Start here (6), Carboxylates and oxyanions (6), Enolates and
+  carbanions (9), Allylic and other conjugated ions (11), Rings (7), Nitro, ozone and other N and O species (5),
+  Neutral: a lone pair beside a π bond (14), One form only (4). The 13 old ones are still drawn from
+  `ochem/assets/molecules.js` (unchanged); the 47 new ones are built in `resonance.js` from a condensed formula or a
+  ring by `mol-builder.js` (the reader Build your own uses), with a charge set on a ring carbon where needed and, for
+  six, a turn or a compact U shape so the phone's forms row stays legible (`shape()`). The engine enumerates, so no
+  form is typed in by hand.
+- **A second tie break** in `rankForms` (after the benzene ring one): when the best forms tie with the charge on
+  carbon, alkyl groups decide (a cation on the more substituted carbon, an anion on the less substituted one); only sp3
+  carbon neighbours count, so the pentadienyl ions' three forms stay equal. Minor forms say "minor: fewer alkyl groups
+  on C⁺" (or "more alkyl groups on C⁻"); "?" explains it. Old species are unaffected (their tags are tested).
+- **Which is more stabilized?** draws a new pair four times in five from species with the same kind of charge (two
+  anions, two cations, two neutral), so the question has an answer; otherwise any two (the answer can be "About the
+  same"); never the pair just shown. Both pickers list all 60. Forms are worked out once per species (`formsOf`).
+- **Check yourself** draws from the 60 (record id: the species id, as before); the Kekulé note ("includes the ring's
+  own two Kekulé forms") now goes with any species that has a benzene ring and more than two forms.
+- **Find every form** works on any of the 60 (Next molecule walks the list).
+
+### Pool size per kind
+| Part | Pool |
+|---|---|
+| Find every form | 60 species, 2 to 5 forms each (4 with one form, a trap for "how many") |
+| Which is more stabilized? | 1770 pairs (60 x 59 / 2); about 600 same-charge pairs drawn four times in five |
+| Check yourself (how many forms) | 60 species |
+By kind of species: 6 carboxylates and oxyanions plus carbonate, nitrate (8), 10 enolates and stabilized carbanions,
+13 allylic, conjugated and heteroatom-stabilized cations and anions, 7 rings (benzene, phenoxide, benzyl cation and
+anion, anisole, phenol, cyclopentadienyl anion), 14 neutral donors (amides, esters, acid, carbamate, urea, enol, vinyl
+ether, enamine), 5 nitrogen and oxygen species (nitro, ozone, diazomethane, guanidinium, amidinium), 4 with no
+resonance.
+
+### Sources (each species' forms, major form and charges checked; read as text)
+- OpenStax Organic Chemistry 2.4 "Resonance" and 2.5 "Rules for resonance forms" (only electrons move; octets;
+  forms that differ are not equal; the hybrid is closer to the more stable forms; three-atom groupings: a lone pair
+  next to a π bond, a π bond next to a cation, and so on). https://openstax.org/books/organic-chemistry/pages/2-5-rules-for-resonance-forms
+- LibreTexts (OpenStax map), 2.05 "Rules for resonance forms"; LibreTexts (Morsch), 2.04.
+- Master Organic Chemistry, "Resonance structures should have full octets (if possible!)"
+  (https://www.masterorganicchemistry.com/?p=3622): the full octet form first (the methoxymethyl and aminomethyl
+  cations), and when a carbocation is unavoidable the form with the charge on the most substituted carbon contributes
+  most (the alkyl tie break); its companion posts on minimizing charges and on the negative charge on the least basic
+  atom (the enolates, the cyanomethyl anion, cyanate). The reverse for a carbanion (less substituted is more stable)
+  is the usual carbanion order.
+- OpenStax 15.3 (the cyclopentadienyl anion: five equal forms) and 16.4 (the benzyl cation; phenoxide; the ring's
+  own Kekulé forms usually held fixed in a textbook drawing, noted in the tool).
+
+### Left out on purpose (`docs/ochem-needs-author.md`, res-depth-left-out)
+Species whose forms the engine counts differently from textbooks: a neutral carbonyl's C⁺–O⁻ form (acetone,
+acrolein), an acylium or iminium ion drawn from its O⁺ or N⁺ form, a benzene ring with a second π group (nitrobenzene,
+benzoate: the engine's three-arrow limit drops some forms), the azide ion (its 2− forms are ranked by a rule the engine
+names wrongly there); species slow to enumerate (oxalate, about 3 s); and three whose drawing the phone's forms row
+could not fit legibly at any turn (aniline, carbon dioxide, the tropylium cation).
+
+### Decisions made for the owner (one line each in `docs/tools-v2-owner-log.md`)
+1. The alkyl tie break (above).
+2. Compare pairs four in five of the same charge.
+3. The new species are built from formulas (not drawn by hand in `molecules.js`), turned where the phone needed it.
+
+### Checks (2026-12-16)
+- `node --test scripts/test/tool-content.test.mjs`: every form of every one of the 60 is reachable by legal pushes;
+  each new species' count, tags (major, minor, equal) and net charge are pinned (`RES_DEPTH`), plus the alkyl tie
+  break, the major form's charge for the enolates, the oxocarbenium and the iminium ion, and the pair drawer.
+- `scripts/tools-v2/resonance-sweep.mjs` over all 60 species, every form of each (the species list now comes from the
+  model; `SPECIES=` runs a subset): see the widths run below.

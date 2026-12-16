@@ -1532,3 +1532,18 @@ test('resonance depth: 60 species or more, each with the forms, major form and c
   // every pair the page draws is two different species, four in five with the same kind of charge
   for(let i = 0; i < 50; i++){ const [a, b] = M.randomPair(); assert.notEqual(a, b); }
 });
+
+/* Depth (2026-12-16): Name the shape asks about every kind of central atom in the library, not 15 focus atoms. */
+test('viewer-3d depth: Name the shape draws from every kind of central atom, each with a shape', () => {
+  const { M, LIB, M3 } = viewerModel();
+  const T = M.shapeTasks();
+  assert.ok(T.length >= 25, `only ${T.length} atoms to name`);
+  assert.equal(new Set(T.map(t => t.key)).size, T.length);
+  for (const t of T) {
+    const m = LIB.get(t.id), r = M3.analyse(m, t.at);
+    assert.ok(r && r.shape && r.bonds >= 2, t.key);
+    assert.ok(!(t.id === 'formamide' && m.atoms[t.at].el === 'N'), 'formamide N is asked');
+  }
+  // the new ones include a second atom of a molecule (methanol's carbon, acetonitrile's CH₃ carbon, dimethyl ether's carbon)
+  for (const k of ['methanol#0', 'acetonitrile#0', 'dimethyl-ether#1']) assert.ok(T.some(t => t.key === k), k);
+});
