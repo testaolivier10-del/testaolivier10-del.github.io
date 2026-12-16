@@ -49,6 +49,7 @@ States: building, review, fixing, recheck, PASS (waiting to integrate), integrat
 | AP Stats design randomizer | claude/tools-v2-stat-design-randomizer | wt-stat-design | integrated | second AP Stats tool on the kit (reuses `ApStatTools.studioKit2`); sweep `scripts/tools-v2/stat-design-randomizer-sweep.mjs` (`--frames`, `--perf`) |
 | AP Stats chi-square lab | claude/tools-v2-stat-chi-square-lab | wt-stat-chi | integrated | second AP Stats tool on the kit (same adapter, unchanged); sweep `scripts/tools-v2/stat-chi-square-lab-sweep.mjs` (`--frames`, `--perf`) |
 | AP Stats data explorer | claude/tools-v2-stat-data-explorer | wt-stat-data | integrated | third AP Stats tool on the kit (reuses `ApStatTools.studioKit2`); two tabs; sweep `scripts/tools-v2/stat-data-explorer-sweep.mjs` (`--frames`, `--perf`) |
+| AP Stats p-value explorer | claude/tools-v2-stat-p-value-explorer | wt-stat-pval | integrated 2026-12-08 (recheck 3 PASS) | fifth AP Stats tool on the kit (same adapter, unchanged); two tabs; sweep `scripts/tools-v2/stat-p-value-explorer-sweep.mjs` (`--frames`, `--perf`) |
 | AP Physics 1 torque balance | claude/tools-v2-phys-torque-balance | wt-phys-torque | integrated | first physics tool on kit2: adapter `ApPhysTools.studioKit2` (Test yourself stays on the shared drill); sweep `scripts/tools-v2/phys-torque-balance-sweep.mjs` (`--frames`, `--perf`) |
 | AP Chem buffers | claude/tools-v2-chem-buffers | wt-chem-buffers | integrated | buffer and water beakers, droppers, meters from the drawn particles (`ApChemMath.bufferMeter`); drill as Test yourself (`placed` part); sweep `scripts/tools-v2/chem-buffers-sweep.mjs` (`--frames`, `--perf`) |
 | AP Precalc function lab | claude/tools-v2-pcalc-function-lab | wt-pcalc-fn | integrated | first AP Precalc tool on the kit: adapter `ApPrecalcTools.studioKit2`, `kit2` links in `build-apprecalc.mjs`; kept sweep, frames and perf `scripts/tools-v2/pcalc-function-lab-*.mjs` |
@@ -59,6 +60,7 @@ States: building, review, fixing, recheck, PASS (waiting to integrate), integrat
 | AP Calc limit explorer | claude/tools-v2-calc-limit-explorer | wt-calc-limit | integrated | two cars on a road, magnifier, Close in, Fill the hole, Out to infinity on a squeezed axis; model and quiz unchanged; sweep `scripts/tools-v2/calc-limit-explorer-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
 | AP Calc slope fields | claude/tools-v2-calc-slope-fields | wt-calc-slope | integrated | a river seen from above, current streaks, a leaf that floats along its solution, calm lines, k and room knobs, a mug; model and quiz unchanged; sweep `scripts/tools-v2/calc-slope-fields-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
 | AP Calc riemann sums | claude/tools-v2-calc-riemann-sums | wt-calc-riemann | integrated | glass columns of water pour into a tank with an exact line; More strips (log knob 1 to 100), Over or under (the four sums); model and quiz unchanged; sweep `scripts/tools-v2/calc-riemann-sums-sweep.mjs` (`--dark`, `--fit` incl. 375x667 and 360x740, `--frames`), `-perf.mjs`, `-interact.mjs` |
+| AP Calc accumulation | claude/tools-v2-calc-accumulation | wt-calc-accum | integrated 2026-12-08 (recheck 1 PASS; open should fixes at 360: Enlarge covers part of "50 liters" in Test yourself, "slope" label sits away from the pen) | build finished 2026-12-07; review round 1 BLOCK (reduced motion g scale, poles in your own f, tank labels on phones), all must and should fixes done 2026-12-07, waiting for recheck 1; a garden: two sheets on one x scale, the area under f as water, a pen drawing g, a rain barrel whose level is g; Net change with from and to; model and questions unchanged; sweep `scripts/tools-v2/calc-accumulation-sweep.mjs` (`--dark`, `--fit`, `--frames`), `-perf.mjs`, `-interact.mjs` |
 | AP Bio tree reading | claude/tools-v2-bio-tree-reading | wt-bio-tree | integrated | drawn living tree, organisms as SVG symbols (`ApBioTreeArt` in the tool's file), tap tips for the ancestor, node swing, trait ticks; Place the traits and Build a tree as docked parts; sweep `scripts/tools-v2/bio-tree-reading-sweep.mjs` (`--frames`, `--perf`) |
 
 2026-11-19: `main` merged in after PR #228 (ochem frame cleanup: chipPicker, scrollChips and .ls-chips-hidden gone; the v2
@@ -76,7 +78,7 @@ never straight to `main`. Nothing else goes live before the one final merge.
 48 of 145 done (water pollution live plus 47 on this branch). Resume from here:
 - AP Calc Riemann sums: resumed 2026-11-30 and integrated 2026-12-01.
 - AP Calc slope fields: resumed 2026-11-30 and integrated 2026-12-01.
-- AP Stats p-value explorer (`claude/tools-v2-stat-p-value-explorer`): just started, no work yet; start the build again.
+- AP Stats p-value explorer: recheck 3 PASS and integrated 2026-12-08.
 Reviews live in /home/claude/review-calc-riemann and /home/claude/review-calc-slope (may be gone after a machine reset;
 the review findings are summarised in each tool's brief once fixed).
 
@@ -93,7 +95,9 @@ stops and reports. A new batch starts only when the owner says so in chat after 
   tools, fixing only what fails (start with the arrow pusher's range and the resonance explorer's Test yourself);
   (3) new tools by use, under the new rules in the builder brief.
 - Unfinished from 2026-11-30: AP Stats p-value explorer (`claude/tools-v2-stat-p-value-explorer`, d9a5f8dd, round 1
-  fixes done, recheck 1 not done); AP Calc accumulation (`claude/tools-v2-calc-accumulation`, 71b7d62d, WIP build).
+  fixes done, recheck 1 not done); AP Calc accumulation (review 1 fixes done 2026-12-07, waiting for recheck 1).
+
+Small fixes found in batch 1 (do with the next shared frame pass): the shared "Copy link to this setup" copies the bare page URL though its message says it reopens this setup (tool-studio.js); AP Calc tangent tracer's About text shows raw TeX in the help panel.
 
 Before the final merge:
 - Time the skill sheets bleeding station's Blanket and Transport taps on a quiet machine or a real phone (p95 is
@@ -105,6 +109,7 @@ Before the final merge:
   than round 0 under load, likely the leader search).
 - Re-time AP Calc slope fields drags at 1440 on a quiet machine (recheck 1 saw p95 67 to 83 ms under load 4.5).
 - Re-time AP Chem buffers at 1440 and Q vs K piston drag on a quiet machine.
+- Re-time the AP Stats p-value explorer's n zoom at 1440 on a quiet machine (p95 66.7 ms under load, the flagship 100 ms).
 - Time the scenario sim at 390 and 1440 on a quiet machine (under load its p95 swings above the
   flagship's; on the quiet machine in recheck 1 both were under 50 ms).
 - `node scripts/build-body-figures.mjs --check` reports "stale" on main, on tools-v2-all and on the scenario sim
@@ -118,3 +123,14 @@ Plans (owner 2026-11-23): every remaining tool has a ready plan in `docs/tools-v
 Simpler tools first; Psych has its adapter now (the brain map, integrated); the first tool of a course without kit2 adds its adapter.
 
 Next by use (rollout table): rows 20 to 26 are all integrated; next comes from the plans above.
+
+## Batch 2 (owner said continue, 2026-12-16)
+
+Owner: tools meant to feel unlimited must have depth in every kind of problem, not one example each (arrow pusher has
+only a few SN1 problems). Rule added to the builder brief ("Depth, not just breadth"). Order:
+1. Arrow pusher: a generated pool per mechanism type (dozens to hundreds each), then review plus ochem accuracy check.
+2. Depth audit of every live tool that is skill practice: count problems per kind, list the thin ones, fix them.
+3. Reviews waiting from batch 1: nav fix round 2 (`claude/tools-v2-nav-fix`, 2717863c), A&P audit fixes
+   (`claude/tools-v2-fix-anp`, a45adf1e), NREMT sound trainer recheck (`claude/tools-v2-fix-nremt`, dae8ab06).
+   Then integrate and release (PR #244 holds p-value explorer and accumulation; refresh it from main).
+4. Bio and Chem audit fixes (docs/tools-v2-audit-2026-12.md sections 3, 4, 10, 14, 15 and the rest), then new tools.
