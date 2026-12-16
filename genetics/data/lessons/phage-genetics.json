@@ -1,0 +1,84 @@
+{
+ "topic": "phage-genetics",
+ "hook": "In the 1950s one physicist with a stack of plates crossed thousands of virus mutants and found recombinants as rare as one in a million. No cross with flies could come close. His trick was a host that lets only the recombinants live, so that the plate does the searching for you.",
+ "prereq": [
+  {
+   "q": "From a culture, 0.1 mL of a 10<sup>−5</sup> dilution gives 70 colonies. How many cells are in each mL?",
+   "options": [
+    "7 × 10<sup>5</sup>",
+    "7 × 10<sup>6</sup>",
+    "7 × 10<sup>7</sup>"
+   ],
+   "correct": 2,
+   "why": "Divide by the dilution and by the volume: 70 over 10<sup>−6</sup>.",
+   "review": "bacterial-mutants"
+  },
+  {
+   "q": "Two recessive mutants with the same phenotype are crossed. The offspring are wild type. What does this show?",
+   "options": [
+    "The mutations are in the same gene",
+    "The mutations are in different genes",
+    "One of the mutations is dominant"
+   ],
+   "correct": 1,
+   "why": "Each parent supplies the working gene that the other lacks.",
+   "review": "complementation"
+  },
+  {
+   "q": "Of 500 offspring of a testcross, 40 are recombinant. What is the recombination frequency?",
+   "options": [
+    "4%",
+    "8%",
+    "16%"
+   ],
+   "correct": 1,
+   "why": "Recombinants over all offspring: 40 over 500.",
+   "review": "two-point-mapping"
+  }
+ ],
+ "figure": {
+  "figure": "phage-genetics-cross",
+  "caption": "One crossover between the two sites makes a wild-type phage and a double mutant."
+ },
+ "chain": [
+  {
+   "cause": "One phage on a lawn kills cell after cell",
+   "effect": "it leaves one plaque, so plaques count phages"
+  },
+  {
+   "cause": "Two mutants infect the same cell",
+   "effect": "their DNA can cross over, and their products can add up"
+  },
+  {
+   "cause": "The restrictive host lets only the wild type form plaques",
+   "effect": "one recombinant among a million phages can be found"
+  },
+  {
+   "cause": "Each crossover also makes a double mutant that is not seen",
+   "effect": "the wild-type count is multiplied by 2"
+  }
+ ],
+ "ideas": [
+  "<b>Titer</b> = plaques ÷ (dilution × mL plated).",
+  "<b>MOI</b> = phages ÷ cells. It is an average: the share of cells with no phage is e<sup>−MOI</sup>.",
+  "<b>Lytic cycle:</b> the cell bursts. <b>Lysogenic cycle:</b> the phage DNA stays in the chromosome as a prophage.",
+  "<b>A cross:</b> infect the permissive host with both mutants, then plate the progeny on both hosts.",
+  "<b>Recombination frequency</b> = 2 × wild-type phages per mL ÷ all progeny per mL.",
+  "<b>Complementation:</b> infect the restrictive host with both mutants. A burst means different genes."
+ ],
+ "misconception": {
+  "wrong": "If two mutants do not complement, they are in the same gene, so they cannot give wild-type recombinants.",
+  "right": "They can, if the mutations are at different sites of that gene. Complementation asks about products. Recombination asks about places in the DNA."
+ },
+ "check": [
+  "gen-phage-genetics-2",
+  "gen-phage-genetics-4",
+  "gen-phage-genetics-6",
+  "gen-phage-genetics-7",
+  "gen-phage-genetics-10",
+  "gen-phage-genetics-12",
+  "gen-phage-genetics-15",
+  "gen-phage-genetics-18"
+ ],
+ "summary": "A plaque starts from one phage, so plaques give the titer. A phage cross is a coinfection: two mutants in one cell, whose DNA can cross over. Plating the progeny on a host that only the wild type can use finds very rare recombinants, and the count is doubled for the double mutants that stay hidden. Coinfection of that host itself is the complementation test, which sorts mutations into genes."
+}
