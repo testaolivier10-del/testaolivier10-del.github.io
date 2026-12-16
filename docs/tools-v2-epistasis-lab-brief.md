@@ -1,7 +1,8 @@
 # Tools v2: Genetics Epistasis Lab (brief and build notes)
 
 Status file for `genetics/tools/epistasis-lab.html` (Chapter 4, topic epistasis, Premium). Standard:
-`docs/tools-v2-standard.md`. Built 2026-12-15. Waiting for its independent review.
+`docs/tools-v2-standard.md`. Built 2026-12-15. Independent review PASS 2026-12-15:
+`docs/genetics-reviews/epistasis-lab.md`.
 
 ## The one main idea
 **A modified ratio is 9 : 3 : 3 : 1 regrouped by what the genes do.** The four groups are passed on as always. What
@@ -38,13 +39,16 @@ The gap: none joins the pathway to the regrouping.
   alike slide into one box, and the total appears.
 - **The cross** (tap): F2 or testcross. In a testcross four poppies stand, one per group.
 - **Under the picture:** the cause line for this plant, then one sentence on what was added.
+- **Short laptop screens** (`G.low`, picture under 540 px): the title line sits beside the tabs and the cell is lower, so
+  the flowers keep their room.
 - **Phones:** genes stay in the middle of the cell, top and bottom, so they never move when the job changes.
 
 ## Test yourself (same picture, seeded, no limit)
 Find the ratio; Testcross ratio; Find gene B's job (counts, set on the picture); Find a hidden parent (counts and its
 flower, set on the picture). Two hints, "Show the answer" after one try, full working, "Open this pathway in Explore".
 - Counts are drawn at random and kept only when the true answer fits well (Pearson's statistic under 1.6) and every
-  other allowed answer fits badly (14 or more). Otherwise another sample or cross is drawn.
+  other allowed answer fits badly (14 or more). In "Find gene B's job" each count also rounds to its true part of 16.
+  Otherwise another sample or cross is drawn.
 - A wrong answer is told which group to look at, or what it would have given.
 - `?seed=12345&type=job` opens one problem. Records: `epistasis-lab:<type>-<pathway>:answer`.
 
@@ -53,7 +57,8 @@ flower, set on the picture). Two hints, "Show the answer" after one try, full wo
   and their F1). It would need a second row of tabs over gene B's jobs. It deserves its own small tool for the topic
   complementation: cross two white mutants and look.
 - **9 : 6 : 1** (in the notes' table) is not here: it needs doses of color, not a working or broken step.
-- In the notes' 12 : 3 : 1 row the covering gene is A. Here B always has the extra job, so it is B. Said in "?".
+- In 12 : 3 : 1 the covering gene is B, here and in the notes' table and figure (changed in the review). 12 : 3 : 1 and
+  13 : 3 are one pathway with another middle color, so letting A cover in one of them would swap the genes.
 
 ## Accuracy
 - The poppy's pathway is invented and said to be so in "?", with independent assortment, one working allele being
@@ -80,6 +85,4 @@ flower, set on the picture). Two hints, "Show the answer" after one try, full wo
   was overloaded by other work and has no GPU, so smoothness is not proven.
 
 ## Open
-- At 320 px, "no blocker" touches the middle color's button by 1 px in "Blocks".
-- The first visit cue covers part of the cross button until the first tap.
 - No real phone, no screen reader program, no students yet. The sweep scripts are not in the repo.

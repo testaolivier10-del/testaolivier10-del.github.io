@@ -865,7 +865,8 @@ in each tool's brief.
 | 2026-12-15 | Genetics Epistasis Lab | No complementation tab; suggested as its own small tool | Another question and another picture; it would need a second row of tabs | Build `complementation-tester` |
 | 2026-12-15 | Genetics Epistasis Lab | 9 : 6 : 1 from the notes is left out | It is about doses of color, not a step that works or not | Add a fifth job |
 | 2026-12-15 | Genetics Epistasis Lab | One invented poppy for every case; real examples (Labradors, sweet peas, shepherd's purse, squash) only behind "?" | One picture to learn; said to be invented | `refHtml` |
-| 2026-12-15 | Genetics Epistasis Lab | Gene B is always the gene with the extra job, so in 12 : 3 : 1 the covering gene is B where the notes' table has A | Genes A and B never change places on the picture; said in "?" | `color`, `refHtml` |
+| 2026-12-15 | Genetics Epistasis Lab | Gene B is always the gene with the extra job, so in 12 : 3 : 1 the covering gene is B. Review: the notes' table and figure now say the same | Genes A and B never change places on the picture; 12 : 3 : 1 and 13 : 3 are one pathway with another middle color | Notes table, `epistasis-regrouped.svg` |
+| 2026-12-15 | Genetics Epistasis Lab (review) | Parts typed as rounded decimals or percents (0.56, 56%) count as right | An honest rounding is not a mistake; whole number parts must still be exact | `gradeRatio` |
 | 2026-12-15 | Genetics Epistasis Lab | F2 or testcross is a small button on the picture | The notes teach both with the same groups | `tapCross` |
 | 2026-12-15 | Genetics Epistasis Lab | Problems are asked only when the counts fit one answer far better than every other | Every problem needs one right answer | `NEAR`, `FAR` |
 | 2026-12-15 | Genetics Lac Operon | One screen, no tabs: two sugar switches, an F′ switch and "repair everything" | One idea; every control acts on the same picture | `bar` |

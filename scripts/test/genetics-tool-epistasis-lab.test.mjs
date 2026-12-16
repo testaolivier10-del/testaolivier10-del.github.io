@@ -84,3 +84,16 @@ test('the page script parses, and the tool is registered on its topic', () => {
   const t = JSON.parse(readFileSync(join(ROOT, 'genetics', 'data', 'pages.json'), 'utf8')).tools.find(x => x.slug === 'epistasis-lab');
   assert.equal(t.topic, data.topic); assert.ok(t.kit2 && t.studio);
 });
+
+test('a ratio typed as rounded decimals or percents is right, whole parts must be exact', () => {
+  const p = { c: { job: 'same', mid: 'white', end: 'orange' }, A: [1, 1], B: [1, 1], w: [9, 3, 3, 1], cols: ['orange', 'white'], key: [15, 1] };
+  for (const l of [[15, 1], [30, 2], [0.94, 0.06], [94, 6], [15 / 16, 1 / 16]]) assert.equal(X.gradeRatio(p, l).ok, true, l.join(':'));
+  for (const l of [[16, 1], [14, 2], [14, 1], [0.92, 0.08], [1, 15]]) assert.equal(X.gradeRatio(p, l).ok, false, l.join(':'));
+});
+
+test('each count in "Find gene B\'s job" rounds to its part of 16', () => {
+  for (let s = 1; s <= 200; s++) {
+    const p = X.generate(M.rng(s), 'job'), sh = X.shares(p.c, p.A, p.B);
+    for (const k of Object.keys(sh)) assert.equal(Math.round(p.counts[k] * 16 / p.N), sh[k], 'seed ' + s);
+  }
+});

@@ -217,9 +217,9 @@
   /* ---------------------------------------------------------------- grading */
   function gradeRatio(p, l){
     if(l.some(function(x){ return x == null || !isFinite(x) || x < 0; }) || !sum(l)) return { ok: false, blank: true, why: ['Type a number for every color. Use 0 for a color that does not appear.'] };
-    // 0.0075 takes parts typed as 0.56 or 56%; a real slip is off by a sixteenth (0.06) or more
-    var T = sum(l), K = sum(p.key), off = [];
-    l.forEach(function(x, i){ if(Math.abs(x / T - p.key[i] / K) > 0.0075) off.push(i); });
+    // decimals and percents (they add to about 1 or 100) may be rounded, as in 0.56; whole parts must be exact (16 : 1 is not 15 : 1)
+    var T = sum(l), K = sum(p.key), off = [], tol = Math.abs(T - 1) < 0.03 || Math.abs(T - 100) < 3 ? 0.0075 : 0.002;
+    l.forEach(function(x, i){ if(Math.abs(x / T - p.key[i] / K) > tol) off.push(i); });
     if(!off.length) return { ok: true, why: [] };
     // a whole group in the wrong color is the usual slip: name the group
     if(Math.abs(T - K) < 1e-9){

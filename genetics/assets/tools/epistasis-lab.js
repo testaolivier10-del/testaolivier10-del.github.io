@@ -164,21 +164,21 @@
     /* ================================================================ layout */
     var G = null;
     function geo(W, H){
-      var g = { W: W, H: H, wide: W >= 860 }, w = g.wide;
+      var g = { W: W, H: H, wide: W >= 860 }, w = g.wide, low = H < 540 && W > 600 && !narrow(); g.low = low; // low: a short laptop screen, where the flowers below must keep their room
       g.pw = w ? clamp(W * 0.17, 150, 230) : 0;
-      g.cell = w ? { x: g.pw, y: 12, w: W - g.pw - 14, h: clamp(H * 0.54, 284, 400) } : { x: 6, y: 6, w: W - 12, h: W > 600 ? clamp(H * 0.5, 280, 340) : 264 };
+      g.cell = w ? { x: g.pw, y: low ? 10 : 12, w: W - g.pw - 14, h: low ? 232 : clamp(H * 0.54, 284, 400) } : { x: 6, y: 6, w: W - 12, h: low ? 232 : W > 600 ? clamp(H * 0.5, 280, 340) : 264 };
       g.cy = g.cell.y + g.cell.h / 2; g.cx = g.cell.x + g.cell.w / 2;
-      g.big = w || W > 600; g.pill = g.big ? { w: 196, h: 48 } : { w: W < 350 ? 138 : 158, h: 44 };
-      g.pool = w ? 46 : g.big ? 40 : 30; g.enz = w ? 44 : g.big ? 38 : 27; g.mol = w ? 8.6 : g.big ? 7.6 : 5.7;
-      g.boxH = g.big ? 84 : 88; g.boxT = H - g.boxH - 8;
-      g.chipY = g.cell.y + g.cell.h + (w ? 9 : 7); g.chipH = 34;
+      g.big = w || W > 600; g.pill = g.big ? { w: 196, h: low ? 40 : 48 } : { w: W < 350 ? 138 : 158, h: 44 };
+      g.pool = low ? 34 : w ? 46 : g.big ? 40 : 30; g.enz = low ? 34 : w ? 44 : g.big ? 38 : 27; g.mol = w ? 8.6 : g.big ? 7.6 : 5.7;
+      g.boxH = low ? 76 : g.big ? 84 : 88; g.boxT = H - g.boxH - (low ? 5 : 8);
+      g.chipY = g.cell.y + g.cell.h + (low ? 5 : w ? 9 : 7); g.chipH = 34;
       g.flT = g.chipY + g.chipH + (g.big ? 27 : 23);
       return g;
     }
     function px(u){ return G.cell.x + G.cell.w * u; }
     /* Where things stand for each job. pools: id -> [x, y]; enz: A, B, 0 (an enzyme every plant has) -> [x, y]. */
     function plan(c){
-      var y = G.cy, e = G.big ? (G.wide ? 46 : 46) : 34, v = G.wide ? 54 : G.big ? 46 : 31;
+      var y = G.cy, e = G.low ? 32 : G.big ? 46 : 34, v = G.low ? 36 : G.wide ? 54 : G.big ? 46 : 31;
       if(c.job === 'next') return { pools: { s: [px(0.13), y], m: [px(0.5), y], e: [px(0.87), y] }, enz: { A: [px(0.315), y], B: [px(0.685), y] }, z: 1 };
       if(c.job === 'same') return { pools: { s: [px(0.15), y], e: [px(0.85), y] }, enz: { A: [px(0.5), y - e], B: [px(0.5), y + e] }, z: 0.82 };
       if(c.job === 'block') return { pools: { s: [px(0.13), y], m: [px(0.5), y], e: [px(0.87), y] }, enz: { '0': [px(0.315), y], A: [px(0.685), y] }, plug: [px(0.315) - G.enz * 0.72, y + G.enz * 0.5], z: 1 };
@@ -208,7 +208,7 @@
       if(!force && G && G.W === W && G.H === H) return;
       flush('cell'); flush('bed');
       G = geo(W, H); [bsv, svg, dsv].forEach(function(v, i){ var y0 = i === 2 ? Math.round(G.chipY) : 0, y1 = i === 1 ? Math.round(G.chipY) : H; v.setAttribute('viewBox', '0 ' + y0 + ' ' + W + ' ' + (y1 - y0)); v.setAttribute('width', W); v.setAttribute('height', y1 - y0); v.style.top = y0 + 'px'; });
-      scene.classList.toggle('is-big', G.big); scene.classList.toggle('is-xs', W < 350); scene.classList.toggle('is-wide', G.wide);
+      scene.classList.toggle('is-big', G.big); scene.classList.toggle('is-xs', W < 350); scene.classList.toggle('is-wide', G.wide); scene.classList.toggle('is-low', G.low);
       drawBg(); drawPlant(); drawCell(); buildLane(); seatTokens(); paintCtl(); placeCtl(); buildBeds(); drawBeds(); words(); aria();
     }
     function narrow(){ return window.innerWidth < 1000; }
@@ -225,7 +225,7 @@
     function placeCtl(){
       var c = G.cell, p = G.pill;
       pills.forEach(function(b, i){ b.style.width = p.w + 'px'; b.style.height = p.h + 'px'; b.style.left = n1(G.cx - p.w / 2) + 'px'; b.style.top = n1(i ? c.y + c.h - 9 - p.h : c.y + 9) + 'px'; });
-      midB.style.left = n1(px(0.5)) + 'px'; midB.style.top = n1(Math.min(G.cy + G.pool + (G.big ? 8 : 14), c.y + c.h - 9 - p.h - (G.big ? 37 : 33))) + 'px';
+      midB.style.left = n1(px(0.5)) + 'px'; midB.style.top = n1(Math.min(G.cy + G.pool + (G.big ? 8 : 14), c.y + c.h - 9 - p.h - (G.low ? 30 : G.big ? 37 : 33))) + 'px';
       crB.style.left = n1(G.wide ? G.W / 2 + 6 : G.W / 2 + 6) + 'px'; crB.style.top = n1(G.chipY) + 'px';
       if(cue.active()) cue.place();
     }
@@ -254,7 +254,7 @@
     function drawPlant(){
       var o = '', x, y, R, P = PAL[dark() ? 'dark' : 'light'], c = G.cell;
       if(G.wide){
-        x = G.pw / 2 + 2; y = 112; R = Math.min(66, G.pw * 0.36); var pt = c.y + c.h - 62, pb = c.y + c.h + 4;
+        x = G.pw / 2 + 2; y = G.low ? 92 : 112; R = Math.min(G.low ? 48 : 66, G.pw * 0.36); var pt = c.y + c.h - 62, pb = c.y + c.h + 4;
         o += '<ellipse cx="' + n1(x) + '" cy="' + n1(pb) + '" rx="54" ry="8" fill="#1E3410" opacity=".3"/>';
         o += '<path d="M' + n1(x + 4) + ' ' + n1(pt + 8) + 'C' + n1(x + 14) + ' ' + n1(pt - 40) + ' ' + n1(x - 12) + ' ' + n1(y + 80) + ' ' + n1(x) + ' ' + n1(y + 10) + '" fill="none" stroke="#3F6E22" stroke-width="6" stroke-linecap="round"/><path d="M' + n1(x + 3) + ' ' + n1(pt + 8) + 'C' + n1(x + 13) + ' ' + n1(pt - 40) + ' ' + n1(x - 13) + ' ' + n1(y + 80) + ' ' + n1(x - 1) + ' ' + n1(y + 10) + '" fill="none" stroke="#95C25E" stroke-width="2" stroke-linecap="round"/>';
         [[-158, 1.25], [-20, 1.3], [-128, 1.1], [-52, 1.1], [-178, 0.9], [2, 0.9]].forEach(function(q){ o += '<use href="#' + id + '-leaf" transform="translate(' + n1(x + 3) + ' ' + n1(pt + 4) + ') rotate(' + q[0] + ') scale(' + q[1] + ')"/>'; });
@@ -313,7 +313,7 @@
     function setFlower(col, open){
       FW.col = col; if(!col) open = 0;
       paintFlower(FW.g, COL[col || 'white'].p, COL[col || 'white'].s, open);
-      nameT.textContent = !col ? (G.wide ? 'Hidden plant' : '?') : G.wide ? (S.q ? (S.q.p.type === 'parent' ? 'Your plant: ' : 'Aa Bb plant: ') : 'This plant: ') + col : col;
+      nameT.textContent = !col ? (G.wide ? 'Hidden plant' : '?') : G.wide ? (S.q ? (S.q.p.type === 'parent' ? 'Your plant: ' : 'Aa Bb: ') : 'This plant: ') + col : col;
       cellFill.setAttribute('fill', tint(col));
     }
 
