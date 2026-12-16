@@ -110,7 +110,10 @@ const SHELL_BUDGETS = [
   ['anatomy-physiology/predict-explore', 34],
   /* NREMT scenario simulator, tools v2 Explore (nremt/assets/scenario-explore.js and .css): its own shell, loaded only
      by scenario-sim.html. Measured 35.3 KB (the drawn settings, five patient figures' clothes, faces and care). */
-  ['nremt/scenario-explore', 41.4], // 36 -> 41.4 (rechecks 1 to 3; measured 41.1; recheck 3 added the profile face, the call's pose fetched before its opening and the repeated-word filter): postures drawn from posed figures (side, seated: the seat, the turned face), laid flat then up, the newborn after a birth, the 3:1 sequence. The posed figures themselves (body-figs/pose.js and its images) load on demand, like case.js
+  /* 41.4 -> 48 (tools v2 depth round, 2026-12-16): scenario-vary.js, a different patient on every start of each of the
+     25 calls (age bands, vitals cutoffs, the words each call may add), counted here as it loads only on this page;
+     measured 47.6 KB. Premium page only; no other page pays for it. */
+  ['nremt/scenario-explore', 48], // 36 -> 41.4 (rechecks 1 to 3; measured 41.1; recheck 3 added the profile face, the call's pose fetched before its opening and the repeated-word filter): postures drawn from posed figures (side, seated: the seat, the turned face), laid flat then up, the newborn after a birth, the 3:1 sequence. The posed figures themselves (body-figs/pose.js and its images) load on demand, like case.js
   /* The NREMT v2 shared pieces: nremt-kit2.js (the adapter) and patient-draw.js (the drawn patient, review round 1 of the
      scenario simulator). Measured 6.1 KB. */
   ['nremt/kit2', 6.2],
@@ -745,7 +748,7 @@ const BUDGETS = [
   /* 57.6 -> 61.5 (fuller tool pages, 2026-11-12, docs/site-health.md): each call's title, kind, blurb and opening
      scene in a closed "About this tool" line, for readers without JavaScript and crawlers. Measured 61.2 KB. */
   /* 61.5 -> 62.2 (tool frame F2): the call head, the call switcher and the finished card. Measured 61.9 KB. */
-  ['nremt/scenario-sim.html', 62.7], // 62.2 -> 62.7 (tools v2): the run moved into Test yourself, deep links, kit2 wiring
+  ['nremt/scenario-sim.html', 63], // 62.2 -> 62.7 (tools v2): the run moved into Test yourself, deep links, kit2 wiring; 62.7 -> 63 (depth round 2026-12-16): a new patient per start, Try again keeps it, Explore's own copy of the calls; measured 62.9
   // learn.html is a shell whose only real weight is the static table of
   // contents generated into it for readers without JavaScript — one line per
   // section. It crossed 3.0 KB when the IUPAC Nomenclature chapter added four
@@ -1243,7 +1246,8 @@ function bucketOf(relPath) {
   if (parts[0] === 'anatomy-physiology' && parts[1] === 'assets' && parts[2] === 'tools' && /^predict-explore\./.test(parts[3] || '')) return 'anatomy-physiology/predict-explore';
   // The NREMT scenario simulator's Explore (tools v2, docs/tools-v2-nremt-scenario-sim-brief.md) loads only on that
   // tool's page, so it is its own shell (the drawn settings, patients and care: about 31 KB gzipped).
-  if (parts[0] === 'nremt' && parts[1] === 'assets' && /^scenario-explore\./.test(parts[2] || '')) return 'nremt/scenario-explore';
+  // scenario-vary.js (a new patient each call, depth round 2026-12-16) loads only there too.
+  if (parts[0] === 'nremt' && parts[1] === 'assets' && /^(scenario-explore\.|scenario-vary\.js$)/.test(parts[2] || '')) return 'nremt/scenario-explore';
   // The NREMT tools v2 shared pieces (the kit2 adapter nremt-kit2.js and the drawn patient patient-draw.js) load only
   // on the NREMT pages rebuilt to v2, so they are their own shell, not part of every NREMT page's.
   if (parts[0] === 'nremt' && parts[1] === 'assets' && /^(nremt-kit2|patient-draw)\.js$/.test(parts[2] || '')) return 'nremt/kit2';
