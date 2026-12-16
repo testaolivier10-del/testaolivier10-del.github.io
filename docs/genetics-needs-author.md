@@ -18,3 +18,8 @@ Add an entry here instead of guessing (contested science, scope doubts, identity
   notes say "about 2 to 5%". A person should choose the figure and its source.
 - `ch7-adjacent-segregation` (Chapter 7): "adjacent-1 is about as common as alternate, adjacent-2 is rarer" is the textbook
   statement for plants; the accuracy reviewer should attach a source.
+- `ch12-score-transfer` (Chapter 12): the notes say polygenic scores were "between 4 and 5 times less accurate" in people of African ancestry
+  (Martin 2019). The copy we read gives 4.9; other versions of the paper may give 4.5. Confirm against the journal version.
+- `ch12-cousin-risk` (Chapter 12): the added risk for children of first cousins (1.7 to 2.8 points, 2002) is from a university news page on the
+  review. A person should confirm it and see whether a newer recommendation replaces it.
+- `ch12-gene-mutation-rate` (Chapter 12): "of the order of 1 in 100,000 gametes" for harmful changes in a whole gene needs a source.

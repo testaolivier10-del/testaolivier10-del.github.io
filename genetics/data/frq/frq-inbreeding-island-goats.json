@@ -1,0 +1,231 @@
+{
+ "id": "frq-inbreeding-island-goats",
+ "type": "problem",
+ "points": 10,
+ "title": "A goat herd on a small island",
+ "units": [
+  "population-quantitative"
+ ],
+ "topics": [
+  "hardy-weinberg-genetics",
+  "inbreeding",
+  "drift-migration-mutation"
+ ],
+ "practices": [
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Goats on a small island",
+  "invented": true,
+  "text": "A herd has lived on an island without contact for many generations. 200 goats are typed for a gene with two codominant alleles that do not affect survival. In a typical year 3 bucks father the kids of 45 does. Critical values at the 0.05 level: 3.841 for 1 degree of freedom, 5.991 for 2.",
+  "table": {
+   "caption": "Genotypes of 200 goats (invented data for practice)",
+   "cols": [
+    "Genotype",
+    "Goats"
+   ],
+   "rows": [
+    [
+     "<i>AA</i>",
+     "84"
+    ],
+    [
+     "<i>AB</i>",
+     "72"
+    ],
+    [
+     "<i>BB</i>",
+     "44"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 1,
+   "prompt": "Calculate the frequency of allele <i>A</i>.",
+   "rubric": [
+    {
+     "point": "Frequency of <i>A</i> = 0.60.",
+     "accept": [
+      "(2 × 84 + 72) / 400 = 240/400"
+     ]
+    }
+   ],
+   "sample": "$p = \\frac{2 \\times 84 + 72}{2 \\times 200} = \\frac{240}{400} = 0.60$, so $q = 0.40$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "alleleFreq",
+      "args": [
+       84,
+       72,
+       44
+      ]
+     }
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Test whether the herd is in Hardy-Weinberg proportions. Show the expected counts, chi-square, degrees of freedom and conclusion.",
+   "rubric": [
+    {
+     "point": "Expected counts: 72, 96 and 32.",
+     "accept": [
+      "0.36, 0.48 and 0.16, each × 200"
+     ]
+    },
+    {
+     "point": "Chi-square = 12.5.",
+     "accept": [
+      "2 + 6 + 4.5",
+      "12.4 to 12.6"
+     ]
+    },
+    {
+     "point": "1 degree of freedom and the right decision: 12.5 is above 3.841, so reject Hardy-Weinberg proportions.",
+     "accept": [
+      "df = 3 − 1 − 1",
+      "a decision that follows from the chi-square shown, with 1 degree of freedom"
+     ]
+    }
+   ],
+   "sample": "Expected: $0.36 \\times 200 = 72$, $0.48 \\times 200 = 96$, $0.16 \\times 200 = 32$. $\\frac{12^2}{72} + \\frac{24^2}{96} + \\frac{12^2}{32} = 2 + 6 + 4.5 = 12.5$. There are 3 classes and one estimated frequency, so 1 degree of freedom. 12.5 is larger than 3.841. Reject Hardy-Weinberg proportions: there are too few heterozygotes.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "hwChiSquare",
+      "args": [
+       [
+        84,
+        72,
+        44
+       ]
+      ]
+     },
+     "prob": false,
+     "tol": 0.1
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "Estimate the inbreeding coefficient <i>F</i> from the heterozygotes.",
+   "rubric": [
+    {
+     "point": "<i>F</i> = 1 − 72/96 = 0.25.",
+     "accept": [
+      "1 − 0.36/0.48"
+     ]
+    }
+   ],
+   "sample": "Observed heterozygotes are 0.36 of the herd, and 0.48 are expected. $F = 1 - \\frac{0.36}{0.48} = 0.25$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "fFromHet",
+      "args": [
+       72,
+       96
+      ]
+     }
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A recessive allele that causes lameness has a frequency of 0.10 in this herd. What share of kids should be lame with this <i>F</i>? Compare it with random mating.",
+   "rubric": [
+    {
+     "point": "Uses $q^2 + pqF$ and gets 0.0325.",
+     "accept": [
+      "0.01 + 0.9 × 0.1 × 0.25",
+      "3.25%"
+     ]
+    },
+    {
+     "point": "Compares with $q^2 = 0.01$: about three times as many.",
+     "accept": [
+      "3.25 times",
+      "0.0325 against 0.01"
+     ]
+    }
+   ],
+   "sample": "$q^2 + pqF = 0.01 + 0.9 \\times 0.1 \\times 0.25 = 0.01 + 0.0225 = 0.0325$. With random mating it would be $q^2 = 0.01$, so there are a little over three times as many lame kids.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "inbredHom",
+      "args": [
+       0.1,
+       0.25
+      ]
+     }
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Find the effective population size of the breeding herd. What share of its heterozygosity is lost by drift in one generation?",
+   "rubric": [
+    {
+     "point": "Effective size = 11.25.",
+     "accept": [
+      "4 × 3 × 45 / 48",
+      "11",
+      "about 11"
+     ]
+    },
+    {
+     "point": "Loss per generation = 1/(2 × 11.25) = 0.044.",
+     "accept": [
+      "about 4% to 5%",
+      "1/22.5"
+     ]
+    }
+   ],
+   "sample": "$N_e = \\frac{4 \\times 3 \\times 45}{48} = 11.25$. The loss is $\\frac{1}{2 N_e} = \\frac{1}{22.5} = 0.044$, or 4.4% per generation.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "effectiveN",
+      "args": [
+       3,
+       45
+      ]
+     },
+     "tol": 0.3
+    }
+   }
+  },
+  {
+   "label": "f",
+   "points": 1,
+   "prompt": "A manager plans to bring in bucks from a large mainland herd. Explain what this does in the first generation to kids born to island does and mainland bucks.",
+   "rubric": [
+    {
+     "point": "The parents are unrelated, so the kids have more heterozygous genes, and harmful recessives common on the island are masked.",
+     "accept": [
+      "\"fewer homozygotes for harmful recessive alleles\"",
+      "\"F of these kids is about 0\"",
+      "the harmful alleles must not be said to disappear"
+     ]
+    }
+   ],
+   "sample": "Island does and mainland bucks are unrelated, so the two alleles in a kid are very unlikely to be copies from a recent shared ancestor. More genes are heterozygous, and recessive alleles that are common on the island, such as the one for lameness, are mostly masked. They are still present in the kids."
+  }
+ ]
+}
