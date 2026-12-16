@@ -48,3 +48,4 @@ Batch 2 (2026-12-16): budget 6,000,000 agent tokens, stop line 5,200,000.
 | 2026-12-16 | AP depth review (BLOCK: chooser wording, rounding, mL to L) | 246,810 | 3,517,078 |
 | 2026-12-16 | Bio/APES/Psych depth builder (tree reading, energy flow x2, design drills, neuron; HuG FRQ coach left) | 467,654 | 3,984,732 |
 | 2026-12-16 | NREMT depth builder (burns, scenario sim, skill sheets, mnemonics, sound trainer; mnemonics phone Check) | 488,874 | 4,473,606 |
+| 2026-12-16 | NREMT depth review (BLOCK: upper back 9%, scald stories, monitor flags) | 267,912 | 4,741,518 |
