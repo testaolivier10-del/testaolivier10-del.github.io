@@ -203,3 +203,33 @@ after the scene change and after Start over. Also: dots' `cx` carries two decima
 dots matches its number at every width (a 360 rounding edge the new wider axis showed).
 Checks: sweep at 360 (100), 390, 1024 and 1440 (98 each), light and dark, **392 passed, 0 failed**; frames **68
 passed, 0 failed**; AP Stats tests 167 pass, content check 0 failing, `build-apstat --check`.
+
+## Depth (2026-12-16, owner: practice that does not run out)
+The depth audit (`docs/tools-v2-depth-audit-2026-12.md`) found Test yourself thin: design 13, variables 4, scope 16,
+procedure 3, confound 6, all from 4 studies. Every kind now draws a concrete study from a context
+(`ApStatMath.designRandomizer.study`): the number of units (`Ns`, three even sizes), the treatments with their
+explanatory variable and lead (`treat`, three per context, some with a control, some with two active treatments, some
+with a placebo), the lurking variable with its own observational version (`lurks`, two), the blocking variable
+(`blocking`, two) and the pairing (`pairsHows`, two). 20 contexts, 16 new (sleep, seeds, reading, headache, bakery,
+blood pressure, hens, keyboard, corn, stores, cars, mice, classes, puppies, sunscreen, checkout): people, animals,
+plants, plots, loaves, stores, cars, classes and website visitors; 3 are self paired (each unit gets both treatments),
+5 have blinding (double with a placebo, double with two active pills, single). Record ids stay
+`design-randomizer:<context>:<step>`; the four original contexts keep their ids and text as one of their variants.
+
+Pool size per kind (different problems: the text and every step's right answer; 6000 draws as the drill draws,
+`scripts/test/apstat-tool-depth.test.mjs`):
+
+| Kind | Before | Now | Different sentences |
+|---|---|---|---|
+| Name the design | 13 | 884 | all different |
+| Variables and units | 4 | 180 | 180 |
+| Cause and effect, or generalize | 16 | 719 | 4 settings of sampling and assignment per study |
+| Random assignment, step by step | 3 | 306 | 153 |
+| Confounding and blinding | 6 | 165 | 165 |
+
+Science fixes on the way: the fertilizer "observational" study had the gardener choose the treatment, which is an
+experiment without random assignment, not an observational study; it now compares gardens whose owners chose. Two
+scope keys generalized past the sampling frame (registered voters, running club members): the population now names
+the frame. The figure draws each context's own unit (a person, a seedling, an animal or an object) instead of a
+seedling for every non human unit. The validator checks every key against the drawn study, no placeholder left
+unfilled and no option repeated.

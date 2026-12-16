@@ -17,7 +17,8 @@
        y = base + effect (treatment A) + placebo (A, when not blind) + noise
      many(r, U, design, scene, k, o) -> { diffs, bals }
    Test yourself
-     generate(r, ctx, type) -> { ctx, topic, type, text, steps, solution }
+     generate(r, ctx, type) -> { ctx, topic, type, text, steps, solution, study }: study is the concrete
+       study drawn from the context (study() below), which the figure and the validator read
        types: design (name the design), variables (explanatory, response,
        units, treatments), scope (cause and effect, generalize), procedure
        (random assignment slot by slot), confound (confounding, blinding)
@@ -292,14 +293,39 @@
 
   var GEN = { design: genDesign, variables: genVariables, scope: genScope, procedure: genProcedure, confound: genConfound };
   var TYPES = ['design', 'variables', 'scope', 'procedure', 'confound'];
+  /* study(r, ctx) -> one concrete study drawn from a context (depth, owner 2026-12-16): the number of units
+     (ctx.Ns), the treatments with their explanatory and response variables (ctx.treat), the lurking variable with
+     its observational version (ctx.lurks), the blocking variable (ctx.blocking) and the pairing (ctx.pairsHows),
+     each picked at random when the context offers more than one. Strings may hold {N}, {h} (N / 2), {tA}, {tB},
+     {TA} (tA capitalized) and {units}; they are filled from the drawn study. A context without these lists is
+     its own single study, as before. */
+  var VARY = ['treat', 'lurks', 'blocking'];
+  function fill(v, st){
+    if(typeof v === 'string') return v.replace(/\{(N|h|tA|tB|TA|units)\}/g, function(m, k){ return k === 'h' ? String(st.N / 2) : k === 'TA' ? cap(st.tA) : String(st[k]); });
+    if(Array.isArray(v)) return v.map(function(x){ return fill(x, st); });
+    if(v && typeof v === 'object'){ var o = {}; for(var k in v) o[k] = fill(v[k], st); return o; }
+    return v;
+  }
+  function study(r, ctx){
+    var s = {}, k;
+    for(k in ctx) if(VARY.indexOf(k) < 0 && k !== 'Ns' && k !== 'pairsHows') s[k] = ctx[k];
+    if(ctx.Ns) s.N = pick(r, ctx.Ns);
+    VARY.forEach(function(f){ if(ctx[f] && ctx[f].length){ var v = pick(r, ctx[f]); for(var q in v) s[q] = v[q]; } });
+    if(ctx.pairsHows) s.pairsHow = pick(r, ctx.pairsHows);
+    var raw = { N: s.N, tA: s.tA, tB: s.tB, units: s.units }, out = {};
+    for(k in s) out[k] = k === 'types' || k === 'Ns' ? s[k] : fill(s[k], raw);
+    return out;
+  }
   function generate(r, ctx, type){
     var ok = (ctx.types || TYPES).filter(function(t){ return GEN[t]; });
     var t = type && ok.indexOf(type) > -1 ? type : pick(r, ok);
-    return GEN[t](r, ctx);
+    var st = study(r, ctx), p = GEN[t](r, st);
+    p.study = st;
+    return p;
   }
 
   M.register('designRandomizer', {
     DESIGNS: DESIGNS, NAME: NAME, SHORT: SHORT, TYPES: TYPES, D_NAME: D_NAME,
-    units: units, assign: assign, run: run, many: many, dealOrder: dealOrder, mean: mean, sd: sd, generate: generate
+    units: units, assign: assign, run: run, many: many, dealOrder: dealOrder, mean: mean, sd: sd, generate: generate, study: study
   });
 })();
