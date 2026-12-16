@@ -247,7 +247,9 @@ a.gen-tag:hover{text-decoration:underline;}
 .gen-ls-hero h1{margin:0 0 6px;max-width:20ch;}
 .gen-ls-hero .lede{margin:0 0 14px;max-width:52ch;color:var(--muted);font-weight:700;}
 .gen-ls-card{background:var(--white);border:var(--bw,2px) solid var(--line);border-radius:var(--radius-lg);margin-top:-2px;padding:clamp(20px,4vw,32px);box-shadow:var(--lift-lg);}
-.gen-ls [id]{scroll-margin-top:calc(var(--site-header-h,112px) + 12px);}
+.gen-ls [id],.gen-ls-card{scroll-margin-top:calc(var(--site-header-h,112px) + 12px);}
+/* on a phone the pinned Contents button sits under the header: a step lands below it, not behind it */
+@media (max-width:860px){.gen-ls [id],.gen-ls-card{scroll-margin-top:max(calc(env(safe-area-inset-top,0px) + 130px), calc(var(--site-header-h,59px) + 32px));}}
 .gen-stepped .gen-ls-card{min-height:360px;display:flex;flex-direction:column;}
 .gen-ls-card .gen-part{max-width:72ch;}
 .gen-ls-card #figure{max-width:none;}

@@ -27,7 +27,8 @@
     }
     function show(el){
       var top = card.getBoundingClientRect().top;
-      if(el !== card || top < 0 || top > innerHeight * 0.6) el.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      var clear = parseFloat(getComputedStyle(card).scrollMarginTop) || 0; // the header, and on a phone the pinned Contents button
+      if(el !== card || top < clear - 4 || top > innerHeight * 0.6) el.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
     }
     function go(i, how){
       cur = i = Math.max(0, Math.min(n - 1, i)); seen = Math.max(seen, i);
