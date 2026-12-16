@@ -828,3 +828,11 @@ in each tool's brief.
 | 2026-12-15 | Genetics Cross Builder | Problems whose data leave a parent open (AA or Aa) are not asked; the notes cover them | Every problem needs one right answer | `generate` |
 | 2026-12-15 | Genetics Cross Builder | Below 1000 px, Check sits under the picture when the genes are the answer, and a typed answer folds to title and verdict once right | Review: on a phone the seeds poured off screen and Check was above the thing it checks | `q.place`, `see` |
 | 2026-12-15 | Genetics Cross Builder | A seed made on its own travels over the buttons and the gate labels, with its genotype | Review: on a phone the buttons hid the egg and pollen meeting, which is the tool's one idea | `air` canvas |
+| 2026-12-15 | Genetics Pedigree Solver | The family is a wall of framed portraits: square and round frames, filled purple when affected, genotypes on the name plate | Standard symbols stay exact, and the picture is a real thing | `drawFamily`, `drawRoom` |
+| 2026-12-15 | Genetics Pedigree Solver | Portraits are one color with no faces | Hair or eye color could be read as the trait | `bust` |
+| 2026-12-15 | Genetics Pedigree Solver | Opens with autosomal modes only; X-linked and Y-linked sit on a second tab that names Chapter 5 | Chapter 3 students have not met them | `setX`, `?x=1` |
+| 2026-12-15 | Genetics Pedigree Solver | Y-linked is included, mitochondrial is not | The Chapter 5 notes teach Y-linked; mitochondrial comes later | `MODES` |
+| 2026-12-15 | Genetics Pedigree Solver | "Who rules it out" asks for two people in X-linked problems and three in autosomal ones | No two people alone can rule out an autosomal mode | `generate`, `breaker` |
+| 2026-12-15 | Genetics Pedigree Solver | "Which modes fit" is answered mode by mode, fits or ruled out | A family that leaves the mode open still has one right answer | `gradeModes` |
+| 2026-12-15 | Genetics Pedigree Solver | When several modes fit, the card names the likelier one only for a rare trait, by how many people bring the allele in | The method in the notes; the family alone does not prove it | `verdict` |
+| 2026-12-15 | Genetics Pedigree Solver | The steps play on their own until Back or Next is pressed | One tap shows the idea; the student can take over | `auto`, `go1` |
