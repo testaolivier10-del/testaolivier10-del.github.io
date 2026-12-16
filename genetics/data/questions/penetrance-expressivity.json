@@ -1,0 +1,810 @@
+{
+ "stimuli": {
+  "penetrance-expressivity-s1": {
+   "kind": "pedigree",
+   "title": "A family with long QT syndrome",
+   "invented": true,
+   "text": "Long QT syndrome affects the rhythm of the heart. In this family it comes from a rare dominant allele on an autosome. Assume that 60% of the people who carry the allele are affected, and that people who joined the family do not carry it.",
+   "pedigree": {
+    "trait": "long QT syndrome",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m",
+      "affected": true
+     },
+     {
+      "id": "I-2",
+      "sex": "f"
+     },
+     {
+      "id": "II-1",
+      "sex": "m"
+     },
+     {
+      "id": "II-2",
+      "sex": "f",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "III-1",
+      "sex": "f",
+      "affected": true,
+      "proband": true,
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "m",
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     }
+    ]
+   }
+  },
+  "penetrance-expressivity-s2": {
+   "kind": "quantitative",
+   "title": "Two mustard lines at three temperatures",
+   "invented": true,
+   "text": "Seeds from two true-breeding lines of mustard were grown at three temperatures. Each point is the mean height of 50 plants.",
+   "plot": {
+    "kind": "line",
+    "label": "Mean height of two mustard lines at 12, 18 and 24 degrees C. Line A: 20, 32 and 44 cm. Line B: 30, 32 and 35 cm. The lines meet at 18 degrees.",
+    "x": [
+     10,
+     26
+    ],
+    "y": [
+     0,
+     50
+    ],
+    "xStep": 2,
+    "yStep": 10,
+    "xLabel": "Temperature (°C)",
+    "yLabel": "Height (cm)",
+    "series": [
+     {
+      "name": "Line A",
+      "points": [
+       [
+        12,
+        20
+       ],
+       [
+        18,
+        32
+       ],
+       [
+        24,
+        44
+       ]
+      ]
+     },
+     {
+      "name": "Line B",
+      "points": [
+       [
+        12,
+        30
+       ],
+       [
+        18,
+        32
+       ],
+       [
+        24,
+        35
+       ]
+      ],
+      "dashed": true
+     }
+    ]
+   }
+  },
+  "penetrance-expressivity-s3": {
+   "kind": "quantitative",
+   "title": "White tail tips in mice",
+   "invented": true,
+   "text": "In a line of mice, the dominant allele <i>W</i> can give a white tail tip. Mice that are <i>ww</i> have dark tails. The table shows 200 mice that are <i>Ww</i> by DNA test.",
+   "table": {
+    "caption": "Tails of 200 <i>Ww</i> mice (invented data for practice)",
+    "cols": [
+     "White tip",
+     "Number of mice"
+    ],
+    "rows": [
+     [
+      "None",
+      "50"
+     ],
+     [
+      "Short (under 1 cm)",
+      "70"
+     ],
+     [
+      "Medium (1 to 2 cm)",
+      "52"
+     ],
+     [
+      "Long (over 2 cm)",
+      "28"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-penetrance-expressivity-1",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Genetic testing finds 48 people who carry a dominant allele for a condition. Of these, 30 have the condition. What is the penetrance, in percent?",
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        30,
+        48
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 37.5,
+      "why": "That is the percent who carry the allele and do not have the condition, 18 of 48."
+     },
+     {
+      "value": 160,
+      "why": "That divides the wrong way round. Penetrance is affected carriers over all carriers."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Penetrance is the share of people with the genotype who show the phenotype: $\\frac{30}{48} = 0.625$, or 62.5%. The bottom number counts all the carriers, affected or not."
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-2",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these describe variable expressivity? Select each one that does.",
+   "options": [
+    "All carriers have white patches, some small and some over half of the coat",
+    "In one family some affected people have mild hearing loss and others have severe loss",
+    "One carrier has a split nail, and another has three fused fingers",
+    "Four of ten carriers show no sign of the condition",
+    "Two alleles of a gene give different phenotypes",
+    "A condition occurs in people who do not carry the allele"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Two questions: does the phenotype show at all (penetrance), and if it does, how much (expressivity)? Both compare individuals who have the same genotype at the gene.",
+    "options": [
+     "Does: each carrier shows the trait, to a different degree.",
+     "Does: the same genotype, different severity.",
+     "Does: both show the trait, in different forms.",
+     "Does not: this is incomplete penetrance, the share who show it at all.",
+     "Does not: the genotypes differ. Expressivity compares individuals with one genotype.",
+     "Does not: that may be a phenocopy."
+    ]
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-3",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A chemical in the water makes some wild-type fish grow curved spines, just like fish that are homozygous for a known mutation. What are the wild-type fish with curved spines?",
+   "options": [
+    "Phenocopies of the mutant",
+    "Carriers with low penetrance",
+    "New mutants of the same gene",
+    "Suppressors of the mutation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To check, breed them in clean water. A phenocopy is not inherited, so the offspring should have straight spines.",
+    "options": [
+     "Right: the environment copied the phenotype. The genotype is wild type.",
+     "Their genotype is wild type. Penetrance is about individuals who have the mutant genotype.",
+     "The chemical changed how they grew. If their genes are unchanged, their offspring in clean water are straight.",
+     "A suppressor is a mutation that cancels another one. These fish have no mutation to cancel."
+    ]
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-4",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Siamese cats have a form of a pigment enzyme that works below normal body temperature and fails at it. A vet shaves a patch on a Siamese cat’s back, and the cat wears a cooling pack there while the hair grows back. What color is the new hair?",
+   "options": [
+    "Paler than the hair around it",
+    "The same as the hair around it",
+    "White, as in a cat with no enzyme",
+    "Darker than the hair around it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The cat has one genotype all over. Ears, paws, face and tail are cooler, so the enzyme works there and the hair is dark. A cooled patch on the back copies that. This is a temperature-sensitive allele.",
+    "options": [
+     "Cold helps this enzyme. Warm skin gives pale hair.",
+     "The genotype is the same, but the temperature is not, and this enzyme depends on it.",
+     "The enzyme is made. It works where the skin is cool, as it does on the ears and tail.",
+     "Right: the cooled skin is cold enough for the enzyme to work."
+    ]
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-5",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Yeast with a certain allele of a gene needed for cell division grow at 24 °C and stop dividing at 37 °C. Why is such an allele useful to a researcher?",
+   "options": [
+    "The strain shows that the gene is needed at high temperature and not at low temperature",
+    "The strain can be kept alive at 24 °C and the gene studied by warming it",
+    "The strain changes its DNA sequence at 37 °C and goes back to wild type at 24 °C",
+    "The strain divides faster than the wild type at 24 °C, so more cells can be collected"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A temperature-sensitive allele makes a lethal mutation manageable. At the low (permissive) temperature the cells grow. Raise the temperature, and you see what goes wrong when the gene stops working.",
+    "options": [
+     "The gene is needed at both. It is the mutant protein that fails at 37 °C.",
+     "Right: a plain loss of the gene would kill a haploid cell, and there would be nothing to study.",
+     "The sequence stays the same. The protein loses its shape or its function in the heat.",
+     "Nothing here says that it grows faster. Its value is that the gene can be turned off at will."
+    ]
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-6",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In Huntington disease, nearly all people with 40 or more CAG repeats in the gene develop the condition if they live long enough. Among people with 36 to 39 repeats, some do and some do not. How do you describe the 36 to 39 range?",
+   "options": [
+    "Codominance",
+    "Reduced penetrance",
+    "Genetic heterogeneity",
+    "Variable expressivity"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Penetrance can depend on the allele: complete or nearly so for 40 or more repeats, reduced for 36 to 39. It also depends on age, because the signs usually appear in mid life.",
+    "options": [
+     "Codominance is about two alleles that both show in a heterozygote.",
+     "Right: the share of people with the genotype who develop the condition is below 100 percent.",
+     "That is one condition from changes in different genes. This is one gene.",
+     "That would be different severity among people who all have the condition. Here some never develop it."
+    ]
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-7",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A child has a rare dominant condition. Both parents are unaffected, and no one else in the family has it. Which test best separates a new mutation from incomplete penetrance?",
+   "options": [
+    "Test the DNA of the child a second time",
+    "Examine the parents again for mild signs of the condition",
+    "Wait to see whether the couple’s next child is affected",
+    "Test the DNA of both parents for the child’s mutation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The answer matters to the family. If a parent carries the allele, each later child has a 1/2 chance of getting it. If the mutation is new, the chance is low, though not zero, because some of a parent’s eggs or sperm may carry it.",
+    "options": [
+     "You already know that the child has the mutation. The question is where it came from.",
+     "Useful, but a parent with no signs at all could still carry the allele. DNA answers that.",
+     "An unaffected child would settle nothing, and the parents would have no answer for years.",
+     "Right: if a parent carries it, the allele was there and did not show."
+    ]
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-8",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two plants have the same genotype at each gene. One is 40 cm tall and the other is 65 cm. What can explain the difference?",
+   "options": [
+    "They grew in different environments",
+    "One has a dominant allele for height and the other does not",
+    "The taller plant had parents that were taller",
+    "A gene for height has lower penetrance in the taller plant"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A genotype does not set one height. It sets how height responds to conditions, which is its norm of reaction.",
+    "options": [
+     "Right: with the genotype held constant, the environment and chance are what is left.",
+     "They have the same alleles of each gene.",
+     "Their genotypes are the same, so they inherited the same alleles.",
+     "Penetrance describes a group with one genotype. It is not a property of one plant, and it does not explain the cause."
+    ]
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-9",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "II-2 is unaffected, but her father and her daughter are affected. What is the best explanation?",
+   "stimulus": "penetrance-expressivity-s1",
+   "options": [
+    "The allele is recessive, and she is homozygous for it",
+    "She does not carry the allele, and it skipped to her daughter",
+    "She carries the allele, and it does not show in her",
+    "Her daughter’s allele came from II-1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The allele went from I-1 to II-2 to III-1. A skipped generation in the phenotype is not a skipped generation in the genotype.",
+    "options": [
+     "The stem says that the allele is dominant. A person homozygous for a recessive allele would be affected.",
+     "An allele cannot pass to a grandchild without going through the parent between them.",
+     "Right: with 60% penetrance, 4 in 10 carriers are unaffected.",
+     "II-1 joined the family and is assumed not to carry the rare allele."
+    ]
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-10",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "II-1 and II-2 are expecting another child. What is the chance that the child will be affected?",
+   "stimulus": "penetrance-expressivity-s1",
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      0.5,
+      0.6
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is the chance of getting the allele. Only 60% of the people who have it are affected."
+     },
+     {
+      "value": 0.6,
+      "why": "That is the chance of being affected if the child has the allele. First the child has to inherit it, with chance 1/2."
+     }
+    ]
+   },
+   "why": {
+    "correct": "II-2 passes the allele with chance 1/2, and a carrier is affected with chance 0.6. $0.5 \\times 0.6 = 0.3$."
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-11",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "III-2 is unaffected. What is the chance that he carries the allele?",
+   "stimulus": "penetrance-expressivity-s1",
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "product",
+       "args": [
+        0.5,
+        0.4
+       ]
+      },
+      {
+       "fn": "sum",
+       "args": [
+        {
+         "fn": "product",
+         "args": [
+          0.5,
+          0.4
+         ]
+        },
+        0.5
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That was his chance before you knew that he is unaffected. Carriers are less likely to be unaffected, so the chance goes down."
+     },
+     {
+      "value": 0.2,
+      "why": "That is the chance of carrying the allele and being unaffected. Divide it by the chance of being unaffected, 0.7."
+     },
+     {
+      "value": 0.4,
+      "why": "That is the chance that a carrier is unaffected. The question runs the other way: given that he is unaffected, is he a carrier?"
+     }
+    ]
+   },
+   "why": {
+    "correct": "Carrier and unaffected: $\\frac{1}{2} \\times 0.4 = 0.2$. Not a carrier, so unaffected: $\\frac{1}{2} \\times 1 = 0.5$. All unaffected: 0.7. So $\\frac{0.2}{0.7} = \\frac{2}{7}$, about 0.29."
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-12",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "III-2 has a normal heart tracing. What should he be told?",
+   "stimulus": "penetrance-expressivity-s1",
+   "options": [
+    "A normal tracing shows that he did not inherit the allele from his mother",
+    "He has a 60% chance of carrying the allele, the same as the penetrance",
+    "A normal tracing lowers his chance of carrying the allele but does not rule it out",
+    "He will not pass the allele on, because people without signs do not transmit it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Penetrance below 100% means that \"unaffected\" and \"not a carrier\" are different statements. When a family’s mutation is known, testing for it gives a direct answer.",
+    "options": [
+     "His mother is unaffected and does carry it. An unaffected phenotype does not show the genotype.",
+     "Penetrance is the chance that a carrier is affected. It is not the chance of being a carrier.",
+     "Right: a DNA test for the family’s mutation can settle it.",
+     "II-2 has no signs and passed it to III-1."
+    ]
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-13",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which line has the genotype for taller plants?",
+   "stimulus": "penetrance-expressivity-s2",
+   "options": [
+    "It depends on the temperature",
+    "Line A, because it reaches the greatest height on the graph",
+    "Line B, because it is taller at the lowest temperature",
+    "Neither, because the lines have the same genotype"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Each line of the graph is a norm of reaction. When two norms cross, there is no answer to \"which genotype is taller\" without naming the environment.",
+    "options": [
+     "Right: at 12 °C line B is taller, and at 24 °C line A is.",
+     "It does so at 24 °C. At 12 °C line A is the shorter one.",
+     "At 24 °C it is the shorter one.",
+     "If they had the same genotype, they would respond to temperature in the same way."
+    ]
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-14",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student grows both lines at 18 °C alone, finds the same mean height, and concludes that they do not differ genetically for height. What went wrong?",
+   "stimulus": "penetrance-expressivity-s2",
+   "options": [
+    "Fifty plants are too few to give a mean height that can be compared between two lines",
+    "The student should have crossed the lines first, because the F<sub>1</sub> shows which one is taller",
+    "Height at 18 °C is set by the environment, and height at other temperatures by the genes",
+    "The lines differ in how height responds to temperature, which one temperature cannot show"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Equal phenotypes in one environment do not mean equal genotypes. You have to compare whole norms of reaction.",
+    "options": [
+     "The means are the same here because the two norms cross at 18 °C, not because the sample is small.",
+     "An F<sub>1</sub> would show dominance. It would not show how each line responds to temperature.",
+     "Genes and environment both act at each temperature.",
+     "Right: at 12 °C and 24 °C the difference is plain."
+    ]
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-15",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How much does the mean height of line A change for each degree of warming between 12 and 24 °C?",
+   "stimulus": "penetrance-expressivity-s2",
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        44,
+        20
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        12
+       ]
+      }
+     ]
+    },
+    "unit": "cm/degree",
+    "units": [
+     "cm",
+     "cm/°C"
+    ],
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That is the whole change in height. Divide by the 12 degrees of warming."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        12
+       ]
+      },
+      "why": "That is for line B: 5 cm over 12 degrees."
+     }
+    ]
+   },
+   "why": {
+    "correct": "$\\frac{44 - 20}{24 - 12} = \\frac{24}{12} = 2$ cm per degree. Line B changes by about 0.4 cm per degree, so its height is much less sensitive to temperature."
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-16",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the penetrance of a white tail tip in <i>Ww</i> mice, in percent?",
+   "stimulus": "penetrance-expressivity-s3",
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        150,
+        200
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the percent of Ww mice with no white tip."
+     },
+     {
+      "value": 14,
+      "why": "That counts only the long tips. Penetrance counts any white tip, whatever its length."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Mice with any white tip: $70 + 52 + 28 = 150$. $\\frac{150}{200} = 75\\%$."
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-17",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which rows show variable expressivity?",
+   "stimulus": "penetrance-expressivity-s3",
+   "options": [
+    "The row with no tip, compared with the other three together",
+    "Short, medium and long, compared with each other",
+    "The row with no tip and the row with long tips, as two extremes",
+    "The table does not show it, because the mice have the same genotype"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The mice all carry the same genotype at this gene. Differences in other genes, in the environment and in chance events during development can change how far the white spreads.",
+    "options": [
+     "That comparison gives the penetrance: does the trait show at all?",
+     "Right: among mice that show the trait, its size varies.",
+     "No tip at all is not a degree of expression. Those mice do not show the trait.",
+     "That is exactly when the word applies: one genotype, different degrees of the trait."
+    ]
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-18",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "<i>Ww</i> mice are mated with <i>ww</i> mice, and 120 pups are born. Write the setup for the number of pups expected to have a white tail tip, then give the answer.",
+   "stimulus": "penetrance-expressivity-s3",
+   "setup": {
+    "answer": "120 * 1/2 * 0.75",
+    "mistakes": [
+     {
+      "expr": "120 * 1/2",
+      "why": "That is the number of Ww pups. Only 75% of them show a white tip."
+     },
+     {
+      "expr": "120 * 0.75",
+      "why": "Penetrance applies to the Ww pups alone, and they are half of the litter."
+     },
+     {
+      "expr": "120 * 3/4 * 0.75",
+      "why": "3/4 is for Ww × Ww. In a mating with ww, half of the pups are Ww."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       120,
+       {
+        "fn": "product",
+        "args": [
+         0.5,
+         0.75
+        ]
+       }
+      ]
+     },
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 60,
+       "why": "That is the number of Ww pups, before penetrance."
+      }
+     ]
+    }
+   },
+   "why": {
+    "correct": "Genotype first: $120 \\times \\frac{1}{2} = 60$ pups are <i>Ww</i>. Then phenotype: $60 \\times 0.75 = 45$ show a white tip. The other 75 have dark tails, and 15 of those carry <i>W</i>."
+   }
+  },
+  {
+   "id": "gen-penetrance-expressivity-19",
+   "unit": "beyond-mendel",
+   "topic": "penetrance-expressivity",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two <i>Ww</i> mice are mated. Assume that penetrance is 75% in <i>WW</i> and in <i>Ww</i> mice. What fraction of the pups should have a white tail tip?",
+   "stimulus": "penetrance-expressivity-s3",
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      {
+       "fn": "crossProb",
+       "args": [
+        "Ww",
+        "Ww",
+        "W_"
+       ]
+      },
+      0.75
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        4
+       ]
+      },
+      "why": "That is the fraction with at least one W allele. Only 75% of those show the trait."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        8
+       ]
+      },
+      "why": "That uses 1/2, the share of Ww. The WW pups can show the trait as well."
+     }
+    ]
+   },
+   "why": {
+    "correct": "$\\frac{3}{4} \\times \\frac{3}{4} = \\frac{9}{16}$. Look at what that does: the pups are 9 with a white tip to 7 without, which looks like two genes that are both needed. Here it is one gene with incomplete penetrance. A testcross separates the two ideas: 3/8 with white tips from one gene at 75% penetrance, 1/4 from two genes."
+   }
+  }
+ ]
+}

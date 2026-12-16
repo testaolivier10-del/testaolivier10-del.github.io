@@ -1,0 +1,72 @@
+{
+ "topic": "penetrance-expressivity",
+ "hook": "A Siamese kitten is born almost white. Over the next weeks its ears, paws and tail turn dark, and the rest stays pale. Each of its cells has the same genotype. What differs is the temperature of the skin. A genotype is not a phenotype, and this topic is about the gap between them.",
+ "prereq": [
+  {
+   "q": "A person with a rare dominant allele has children with a partner who does not carry it. What is the chance that a child gets the allele?",
+   "options": [
+    "1/2",
+    "1/4",
+    "All of them"
+   ],
+   "correct": 0,
+   "why": "The parent is a heterozygote and passes the allele to half of the children, on average.",
+   "review": "autosomal-pedigrees"
+  },
+  {
+   "q": "How do you find the chance of <i>A</i> given that you have seen <i>B</i>?",
+   "options": [
+    "Chance of both, divided by the chance of <i>B</i>",
+    "Chance of <i>A</i> times the chance of <i>B</i>",
+    "Chance of <i>A</i> plus the chance of <i>B</i>"
+   ],
+   "correct": 0,
+   "why": "You keep the cases in which <i>B</i> is true and ask what share of them also have <i>A</i>.",
+   "review": "conditional-probability"
+  }
+ ],
+ "figure": {
+  "figure": "penetrance-expressivity-leaves",
+  "caption": "Each row is ten plants with the same genotype. First ask how many show spots. Then ask how many spots they show."
+ },
+ "chain": [
+  {
+   "cause": "An individual has the genotype for a trait",
+   "effect": "the trait becomes possible, or likely"
+  },
+  {
+   "cause": "Other genes, the environment and chance also act",
+   "effect": "some individuals with the genotype do not show the trait: incomplete penetrance"
+  },
+  {
+   "cause": "Among those who do show it, these influences still differ",
+   "effect": "the trait is mild in some and strong in others: variable expressivity"
+  },
+  {
+   "cause": "An unaffected person may carry the allele",
+   "effect": "you need conditional probability, or a DNA test, to say who does"
+  }
+ ],
+ "ideas": [
+  "<b>Penetrance</b> = individuals who show the phenotype ÷ all individuals with the genotype.",
+  "<b>Expressivity</b> is how strongly the phenotype shows in those who have it.",
+  "Chance of an affected child = chance of the genotype × penetrance.",
+  "An unaffected relative may still carry the allele. Update the chance: carriers who are unaffected, over all who are unaffected.",
+  "A <b>norm of reaction</b> shows the phenotypes one genotype gives over a range of environments. A <b>phenocopy</b> is the reverse: the phenotype without the genotype."
+ ],
+ "misconception": {
+  "wrong": "If a dominant condition skips a person, that person did not get the allele.",
+  "right": "With incomplete penetrance, the allele can be there and not show. The person can pass it on, and a child can be affected."
+ },
+ "check": [
+  "gen-penetrance-expressivity-1",
+  "gen-penetrance-expressivity-2",
+  "gen-penetrance-expressivity-4",
+  "gen-penetrance-expressivity-9",
+  "gen-penetrance-expressivity-10",
+  "gen-penetrance-expressivity-13",
+  "gen-penetrance-expressivity-16",
+  "gen-penetrance-expressivity-18"
+ ],
+ "summary": "The same genotype can give different phenotypes. Penetrance is the share of individuals with the genotype who show the trait. Expressivity is how strongly they show it. To get a risk, multiply the chance of the genotype by the penetrance, and use conditional probability for unaffected relatives. The environment matters as well, and a norm of reaction shows how."
+}
