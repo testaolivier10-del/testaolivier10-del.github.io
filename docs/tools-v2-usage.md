@@ -30,3 +30,8 @@ Budget for batch 1: 6,000,000 agent tokens. Stop starting new agents at about 5,
 | 2026-12-08 | A&P audit fixes: pathways, feedback loops, lab practical, graphs (builder) | 317,603 | 4,496,922 |
 | 2026-12-08 | arrow pusher phone step cards and sources (builder, resumed; counted in full) | 670,835 | 5,167,757 |
 | 2026-12-08 | NREMT review fixes: sound trainer end of round, body map ring, mnemonics end (builder, resumed; counted in full) | 357,494 | 5,525,251 |
+
+Batch 2 (2026-12-16): budget 6,000,000 agent tokens, stop line 5,200,000.
+
+| Date | Agent (task) | Tokens | Batch 2 total |
+|---|---|---|---|
