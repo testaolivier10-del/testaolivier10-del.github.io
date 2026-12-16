@@ -1294,10 +1294,10 @@ test('resonance v2: Which is more stabilized grades only settled pairs, each rig
     ['acetate-ion', 'phenoxide', 'a'], ['acetate-ion', 'enolate', 'a'], ['enolate', 'allyl-anion', 'a'], ['nitrate', 'acetate-ion', 'a'],
     ['nitrate', 'formate', 'a'], ['phenoxide', 'acetone-enolate', 'a'], ['phenoxide', 'enolate', 'a'], ['acac-anion', 'acetone-enolate', 'a'],
     ['acetone-enolate', 'ester-enolate', 'a'], ['cyclohexanone-enolate', 'ester-enolate', 'a'], ['ester-enolate', 'allyl-anion', 'a'],
-    ['phenoxide', 'benzyl-anion', 'a'], ['nitronate', 'acetone-enolate', 'a'], ['allyl-anion', 'ethoxide', 'a'],
+    ['phenoxide', 'benzyl-anion', 'a'], ['nitronate', 'acetone-enolate', 'a'], ['acetate-ion', 'ethoxide', 'a'],
     ['benzyl-cation', 'allyl-cation', 'a'], ['methoxymethyl-cation', 'allyl-cation', 'a'], ['aminomethyl-cation', 'methoxymethyl-cation', 'a'],
     ['aminomethyl-cation', 'benzyl-cation', 'a'], ['guanidinium', 'aminomethyl-cation', 'a'], ['guanidinium', 'acetamidinium', 'a'],
-    ['acetamidinium', 'dimethylaminomethyl-cation', 'a'], ['guanidinium', 'prenyl-cation', 'a'], ['allyl-cation', 'tert-butyl-cation', 'a'],
+    ['acetamidinium', 'dimethylaminomethyl-cation', 'a'], ['guanidinium', 'prenyl-cation', 'a'], ['guanidinium', 'tert-butyl-cation', 'a'],
     ['pentadienyl-cation', 'allyl-cation', 'a'],
     ['acetamide', 'methyl-acetate-res', 'a'], ['acetamide', 'enol', 'a'], ['dmf', 'vinyl-ether', 'a'], ['urea', 'anisole', 'a'],
     ['methyl-carbamate', 'phenol', 'a'], ['enamine', 'vinyl-ether', 'a'], ['acetamide', 'enamine', 'a']
@@ -1311,10 +1311,10 @@ test('resonance v2: Which is more stabilized grades only settled pairs, each rig
   assert.equal(j('acetate-ion', 'phenoxide').rule, 'What the charge lands on');
   // not graded: textbooks do not settle these by resonance alone
   for (const [a, b] of [['allyl-cation', 'acetate-ion'], ['crotyl-cation', 'allyl-cation'], ['prenyl-cation', 'allyl-cation'], ['benzene', 'acetamide'],
-      ['bicarbonate', 'acetate-ion'], ['carbonate', 'nitrate'], ['acetate-ion', 'formate'], ['ozone', 'nitromethane'], ['ethoxide', 'methoxide'],
+      ['bicarbonate', 'acetate-ion'], ['carbonate', 'nitrate'], ['acetate-ion', 'formate'], ['ozone', 'nitromethane'], ['ethoxide', 'methoxide'], ['allyl-anion', 'ethoxide'], ['acetone-enolate', 'methoxide'], ['allyl-cation', 'tert-butyl-cation'],
       ['cyclopentadienyl-anion', 'allyl-anion'], ['methyl-acetate-res', 'enol']]) assert.equal(j(a, b), null, `${a} vs ${b} should not be graded`);
   const G = M.gradedPairs();
-  assert.ok(G.length >= 300, `only ${G.length} graded pairs`);
+  assert.ok(G.length >= 280, `only ${G.length} graded pairs`);
   for (let i = 0; i < 100; i++) { const [a, b] = M.randomPair(); assert.notEqual(a, b); assert.ok(j(a, b), `${a} vs ${b} drawn but not graded`); }
 });
 

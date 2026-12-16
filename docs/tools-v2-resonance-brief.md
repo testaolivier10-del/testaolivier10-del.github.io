@@ -360,8 +360,10 @@ could not fit legibly at any turn (aniline, carbon dioxide, the tropylium cation
   Every other pair is shown with "This pair is not graded" (no call buttons): different kinds of charge, pairs inside
   a tier, the substituted allylic cations against allyl, benzene against donors, carbonate and bicarbonate, cyanate,
   the cyclopentadienyl anion, nitro, ozone and diazomethane. "About the same" is gone (no graded pair is a tie). Try
-  another pair and the page's own draws use only graded pairs: **336 graded pairs** (200 anion, 70 cation, 66
-  neutral). A test pins 31 textbook pairs both ways, 11 that must stay ungraded, and that every drawn pair is graded.
+  another pair and the page's own draws use only graded pairs: **298 graded pairs** after recheck 1 (an alkoxide against an enolate or carbanion, and a tertiary or
+  secondary cation against an all-carbon resonance cation, are no longer graded: resonance and the atom pull opposite
+  ways, e.g. ethoxide's conjugate acid has pKa 16 against 19 to 20 for a ketone). A test pins 31 textbook pairs both
+  ways, 14 that must stay ungraded, and that every drawn pair is graded.
   Sources: OpenStax Organic Chemistry 2.5 and 2.8 (pKa and the stability of the conjugate base), 20.2 (carboxylate
   resonance), 22.5 (enolates: pKa about 19 to 20 for a ketone, about 25 for an ester; 9 for a 1,3-dicarbonyl), 21
   (amide resonance and the C–N barrier); Master Organic Chemistry, "Resonance structures should have full octets" and

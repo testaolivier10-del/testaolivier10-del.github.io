@@ -502,6 +502,11 @@
     var ka = ta ? TIER[ta].kind : na, kb = tb ? TIER[tb].kind : nb;
     if(ka == null || kb == null || ka !== kb) return null;
     if((na != null) !== (nb != null)){
+      /* Not graded where resonance and the atom pull opposite ways (recheck 2026-12-16): an alkoxide (pKa about 16)
+         is more stable overall than an enolate or a carbanion, and a tertiary or secondary cation is about as stable as
+         allyl, so "has resonance" does not settle which is more stabilized. */
+      var tr = na != null ? tb : ta;
+      if(/^a[4-6]$/.test(tr) || /^c5/.test(tr)) return null;
       return { winner: na != null ? 'b' : 'a', rule: 'Resonance at all',
         text: 'One of these delocalizes and the other does not. A charge stuck on a single atom has nothing helping it; a charge that can be drawn in more than one place is spread over all of them at once.' };
     }
