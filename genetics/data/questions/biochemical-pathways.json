@@ -117,31 +117,53 @@
   },
   "biochemical-pathways-s3": {
    "kind": "quantitative",
-   "title": "Color shows what builds up",
+   "title": "What the petals hold",
    "invented": true,
-   "text": "A bacterium makes a red pigment by the pathway M (colorless) → N (yellow) → O (orange) → red. A colony takes the color of the compound that builds up in it.",
+   "text": "Jasmine petals make their scent by the pathway K → M → N → scent. Four true-breeding lines each have one recessive mutation that affects one step. The table shows how much of each compound the petals of an open flower hold.",
    "table": {
-    "caption": "Colonies of the wild type and three single mutants (invented data for practice)",
+    "caption": "Amounts in petals, in units per gram (invented data for practice)",
     "cols": [
-     "Strain",
-     "Colony color"
+     "Line",
+     "K",
+     "M",
+     "N",
+     "Scent"
     ],
     "rows": [
      [
       "Wild type",
-      "red"
+      "3",
+      "2",
+      "4",
+      "91"
      ],
      [
       "p",
-      "yellow"
+      "4",
+      "95",
+      "0",
+      "0"
      ],
      [
       "q",
-      "orange"
+      "3",
+      "5",
+      "89",
+      "0"
      ],
      [
       "r",
-      "colorless"
+      "97",
+      "0",
+      "0",
+      "0"
+     ],
+     [
+      "s",
+      "3",
+      "57",
+      "2",
+      "36"
      ]
     ]
    }
@@ -617,24 +639,24 @@
    "topic": "biochemical-pathways",
    "type": "single",
    "practice": "6",
-   "level": "apply",
-   "diff": 1,
-   "q": "Which step is blocked in strain q?",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the mutation in line s do?",
    "stimulus": "biochemical-pathways-s3",
    "options": [
-    "N → O",
-    "M → N",
-    "No step; q makes extra orange pigment",
-    "O → red"
+    "It stops the step M → N",
+    "It slows the step M → N without stopping it",
+    "It slows the step N → scent, so N is used up slowly",
+    "It speeds up the step K → M, so more M is made than usual"
    ],
-   "correct": 3,
+   "correct": 1,
    "why": {
-    "correct": "The compound that builds up is the one just before the block.",
+    "correct": "M is the compound that builds up, so the trouble is at M → N. But the petals still make 36 units of scent, so some M gets through. Not every mutation stops a step. Some leave an enzyme that works poorly.",
     "options": [
-     "Then yellow N would build up. That is strain p.",
-     "Then the colony would stay colorless. That is strain r.",
-     "Then red pigment would still be made from it. A block after O explains the color.",
-     "Right: orange O is made and cannot be used."
+     "Then there would be no scent, as in line p. Line s still makes 36 units.",
+     "Right: M piles up, and some scent is still made.",
+     "Then N would build up, as it does in line q. Line s holds 2 units of N.",
+     "More M from a faster first step would not lower the scent. Here the scent falls from 91 to 36."
     ]
    }
   },
@@ -646,22 +668,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 2,
-   "q": "What color is a colony of the double mutant with the mutations of p and q?",
+   "q": "A plant is homozygous for both the p and the q mutations. Which compound should build up in its petals?",
    "stimulus": "biochemical-pathways-s3",
    "options": [
-    "Yellow",
-    "Orange",
-    "A mix of yellow and orange",
-    "Red"
+    "M",
+    "N",
+    "M and N, about half of each",
+    "K"
    ],
    "correct": 0,
    "why": {
-    "correct": "For the compound that builds up, the earlier block decides. The p mutation is epistatic to the q mutation: in a p strain you cannot see whether q works.",
+    "correct": "For the compound that builds up, the earlier block decides. The p mutation is epistatic to the q mutation: in a p plant you cannot see whether the last step works.",
     "options": [
-     "Right: the pathway stops at N, so it never reaches the second block.",
-     "Orange O is made from N, and that step is blocked by the p mutation.",
-     "No O is made, so there is nothing orange to mix in.",
-     "Both steps after N are blocked, so no red pigment can form."
+     "Right: the pathway stops at M, so it never reaches the second block.",
+     "N is made from M, and that step is blocked by the p mutation.",
+     "No N is made, so none can build up.",
+     "K is still turned into M. Neither mutation affects that step."
     ]
    }
   },
@@ -673,22 +695,22 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "Cells of strain q leak O into the medium. Strains p and q are streaked side by side. What happens where they meet?",
+   "q": "You stand cut flowers of all four mutant lines in a solution of N, and the petals take it up. Which lines make more scent than before?",
    "stimulus": "biochemical-pathways-s3",
    "options": [
-    "Strain q turns red near strain p",
-    "Both strains turn red where they meet",
-    "Strain p turns red near strain q",
-    "Both strains keep their own colors"
+    "p, r and s",
+    "q",
+    "p and s",
+    "p, q, r and s"
    ],
-   "correct": 2,
+   "correct": 0,
    "why": {
-    "correct": "A strain with a later block can feed a strain with an earlier block, because the compound it piles up lies past the other strain’s block. This is called cross-feeding, and it also shows the order of the blocks.",
+    "correct": "Ask of each line whether N comes after its block. It does in p, r and s, and all three can still turn N into scent. Line q is blocked just after N.",
     "options": [
-     "Strain q lacks the last enzyme. Yellow N from p could become O in q, but not red.",
-     "Strain p can finish the pathway from O. Strain q cannot, whatever it is given.",
-     "Right: p still has the enzyme for O → red, and q supplies the O that it lacks.",
-     "That would be so if nothing leaked out. Here p receives a compound from beyond its block."
+     "Right: N enters the pathway past the weak or blocked step in each of them.",
+     "Line q already holds 89 units of N and cannot use it.",
+     "Line r gains too. Its block is at K → M, and N is past it.",
+     "Line q gains nothing, because it cannot turn N into scent."
     ]
    }
   },
@@ -696,27 +718,56 @@
    "id": "gen-biochemical-pathways-20",
    "unit": "beyond-mendel",
    "topic": "biochemical-pathways",
-   "type": "single",
+   "type": "numeric",
    "practice": "3",
    "level": "analyze",
-   "diff": 2,
-   "q": "A colorless strain turns out to have two mutations. One is the r mutation. What can its color tell you about the second?",
+   "diff": 3,
+   "q": "Line p is crossed with line r, and the F<sub>1</sub> is selfed. The two genes assort independently, and one working copy of each is enough. What fraction of the F<sub>2</sub> plants should have petals that hold mostly K?",
    "stimulus": "biochemical-pathways-s3",
-   "options": [
-    "It is at N → O, because yellow is missing",
-    "It is at O → red, because orange is missing",
-    "Nothing, because the block at M → N hides it",
-    "It is in the same gene as r, because the color is the same"
-   ],
-   "correct": 2,
-   "why": {
-    "correct": "The first block decides the color. To find the second mutation, cross the strain with the wild type and look at the progeny that lack r.",
-    "options": [
-     "Yellow is missing because M → N is blocked. That says nothing about later steps.",
-     "Orange is missing for the same reason, the first block.",
-     "Right: r is epistatic to the mutations at later steps.",
-     "A second block at any later step would also leave the colony colorless."
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Pp Rr",
+      "Pp Rr",
+      "rr"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        16
+       ]
+      },
+      "why": "That is P_ rr alone. The pp rr plants also stop at K, so add their 1/16."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        16
+       ]
+      },
+      "why": "That is pp rr. Plants that are P_ rr stop at K as well."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7,
+        16
+       ]
+      },
+      "why": "That is every plant without scent. The pp R_ plants get as far as M."
+     }
     ]
+   },
+   "why": {
+    "correct": "Let <i>r</i> be the broken allele for K → M and <i>p</i> the one for M → N. Each <i>rr</i> plant stops at K, whatever its <i>P</i> genotype: $\\frac{3}{16} + \\frac{1}{16} = \\frac{1}{4}$. The F<sub>2</sub> is 9 with scent : 3 with mostly M : 4 with mostly K."
    }
   }
  ]

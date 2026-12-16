@@ -32,7 +32,7 @@
       "−",
       "+",
       "+",
-      "−",
+      "+",
       "−"
      ],
      [
@@ -41,7 +41,7 @@
       "",
       "−",
       "+",
-      "+",
+      "−",
       "+"
      ],
      [
@@ -60,7 +60,7 @@
       "",
       "",
       "−",
-      "−"
+      "+"
      ],
      [
       "h6",
@@ -314,23 +314,22 @@
    "type": "numeric",
    "practice": "2",
    "level": "apply",
-   "diff": 2,
-   "q": "Two people with typical hearing are both <i>Aa Bb</i>. <i>aa</i> causes hearing loss, and so does <i>bb</i>. The genes assort independently. What is the chance that their child has hearing loss?",
+   "diff": 3,
+   "q": "Two people both have recessive hearing loss. <i>aa</i> causes it, and so does <i>bb</i>. The genes assort independently. DNA tests show that one parent is <i>aa Bb</i> and the other is <i>Aa bb</i>. What is the chance that their child has typical hearing?",
    "numeric": {
     "from": {
-     "fn": "complement",
+     "fn": "crossProb",
      "args": [
-      {
-       "fn": "crossProb",
-       "args": [
-        "Aa Bb",
-        "Aa Bb",
-        "A_ B_"
-       ]
-      }
+      "aa Bb",
+      "Aa bb",
+      "A_ B_"
      ]
     },
     "mistakes": [
+     {
+      "value": 1,
+      "why": "That is right for aa BB × AA bb. Here each parent also carries a broken copy of the other gene."
+     },
      {
       "from": {
        "fn": "div",
@@ -339,22 +338,22 @@
         2
        ]
       },
-      "why": "That adds 1/4 and 1/4 and counts a child who is both aa and bb twice. Use 1 minus the chance of A_ B_."
+      "why": "That handles one gene. The child needs a working copy of each gene, so multiply two chances of 1/2."
      },
      {
       "from": {
        "fn": "div",
        "args": [
-        1,
+        9,
         16
        ]
       },
-      "why": "That is the chance of aa bb. Either one alone is enough."
+      "why": "That is for two parents who are both Aa Bb."
      }
     ]
    },
    "why": {
-    "correct": "Typical hearing needs <i>A_ B_</i>, which has chance $\\frac{3}{4} \\times \\frac{3}{4} = \\frac{9}{16}$. So hearing loss has chance $1 - \\frac{9}{16} = \\frac{7}{16}$. It is the 9 : 7 ratio again: both genes are needed."
+    "correct": "The child needs <i>A</i> and <i>B</i>. Only the second parent can give <i>A</i>, with chance 1/2. Only the first can give <i>B</i>, with chance 1/2. So $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$. The mutations complement in this child, but not in each child, because the parents are not true-breeding."
    }
   },
   {
@@ -441,17 +440,17 @@
    "stimulus": "complementation-s1",
    "options": [
     "Two groups: h1 and h4; h2, h3, h5 and h6",
-    "Four groups: h1 and h4; h2 and h5; h6; h3",
-    "Three groups: h1 and h4; h2, h5 and h6; h3",
+    "Four groups: h1 and h4; h2 and h6; h3; h5",
+    "Three groups: h1 and h4; h2 and h6; h3 and h5",
     "Three groups: h1, h2 and h3; h4 and h5; h6"
    ],
    "correct": 2,
    "why": {
-    "correct": "Read the minus signs off the diagonal: h1 with h4, h2 with h5, h2 with h6, h5 with h6. That makes three groups, so at least three genes are needed for root hairs.",
+    "correct": "Read the minus signs off the diagonal: h1 with h4, h2 with h6, h3 with h5. That makes three groups, so at least three genes are needed for root hairs.",
     "options": [
-     "h3 complements h2, h5 and h6, so it is not in their group.",
-     "h6 fails to complement both h2 and h5, so it belongs with them.",
-     "Right: each minus joins two strains, and h3 has a minus with itself alone.",
+     "h2 complements h3 and h5, so those strains are not all in one group.",
+     "h3 fails to complement h5, so those two belong together.",
+     "Right: each minus joins two strains, and every cross between the groups is a plus.",
      "h1 × h2 has root hairs, a plus. Strains go together when the F<sub>1</sub> is a minus."
     ]
    }
@@ -575,27 +574,23 @@
    "q": "h7 gives no root hairs when crossed with h3, and root hairs when crossed with h1. Which of these crosses should give an F<sub>1</sub> with root hairs? Select each one that should.",
    "stimulus": "complementation-s1",
    "options": [
-    "h7 × h2",
+    "h7 × h5",
     "h7 × h4",
-    "h7 × h6",
     "h7 × h7",
-    "h3 × h3",
+    "h3 × h5",
     "h2 × h6"
    ],
    "correct": [
-    0,
-    1,
-    2
+    1
    ],
    "why": {
-    "correct": "h7 fails with h3, so it is in the h3 gene. It should then behave as h3 does: plus with h1, h2, h4, h5 and h6, minus with h3 and with itself.",
+    "correct": "h7 fails with h3, so it is in the gene that h3 and h5 share. It should behave as h3 does: plus with h1, h2, h4 and h6, minus with h3, h5 and itself.",
     "options": [
-     "Should: h7 is in the gene of h3, and h2 is in another gene.",
+     "Should not: h5 is in the gene of h3, and so is h7.",
      "Should: h4 is in the gene of h1, which h7 complements.",
-     "Should: h6 is in the gene of h2 and h5, not in the gene of h3.",
      "Should not: a strain does not complement itself.",
-     "Should not: both copies of the same gene are broken.",
-     "Should not: the table gives a minus for h2 × h6."
+     "Should not: the table gives a minus, so these two share a gene.",
+     "Should not: the table gives a minus for this pair too."
     ]
    }
   },
