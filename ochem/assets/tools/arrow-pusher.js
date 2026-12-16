@@ -141,15 +141,23 @@
   /* The range (owner 2026-11-30): the library's mechanism types, each with many problems made from templates
      (arrow-pusher-mechs.js). The five above stay, with their ids, as the first examples of their types. TYPES: the
      picker's list; each type's examples are mechanism ids, in the order "New molecule" goes through them. */
-  var LIB = window.OchemArrowLibrary || { TYPES: [], PROBLEMS: {} };
-  var TYPES = LIB.TYPES;
-  Object.keys(LIB.PROBLEMS).forEach(function(id){
-    var p = LIB.PROBLEMS[id], t = LIB.typeOf(id);
-    MECHS.push({ id: id, label: t.label, typeId: t.id, names: p.names, tags: p.tags, steps: p.steps, roles: p.roles, pos: p.pos,
-      take: p.take || t.take, long: (p.long ? p.long + ' ' : '') + t.long });
-  });
-  MECHS.forEach(function(m){ if(!m.typeId){ var t = LIB.typeOf ? LIB.typeOf(m.id) : null; if(t) m.typeId = t.id; } });
-  function mechById(id){ for(var i = 0; i < MECHS.length; i++) if(MECHS[i].id === id) return MECHS[i]; return null; }
+  var LIB = window.OchemArrowLibrary || { TYPES: [], PROBLEMS: {}, typeOf: function(){ return null; }, isProblem: function(){ return false; }, get: function(){ return null; } };
+  var TYPES = LIB.TYPES, BUILT = {};
+  MECHS.forEach(function(m){ if(!m.typeId){ var t = LIB.typeOf(m.id); if(t) m.typeId = t.id; } });
+  /* A library problem becomes a mechanism the first time it is asked for (the pools hold some 1,600; building them
+     all would hold up the first picture). */
+  function libMech(id){
+    if(BUILT[id]) return BUILT[id];
+    var p = LIB.isProblem(id) ? LIB.get(id) : null; if(!p) return null;
+    var t = LIB.typeOf(id);
+    var m = BUILT[id] = { id: id, label: t.label, typeId: t.id, names: p.names, tags: p.tags, steps: p.steps, roles: p.roles, pos: p.pos,
+      take: p.take || t.take, long: (p.long ? p.long + ' ' : '') + t.long };
+    MECHS.push(m);
+    return m;
+  }
+  function mechById(id){ for(var i = 0; i < MECHS.length; i++) if(MECHS[i].id === id) return MECHS[i]; return libMech(id); }
+  // every mechanism, the whole library built (the tests and the sweep)
+  function allMechs(){ (LIB.all ? LIB.all() : []).forEach(libMech); return MECHS; }
   function typeById(id){ for(var i = 0; i < TYPES.length; i++) if(TYPES[i].id === id) return TYPES[i]; return null; }
 
   /* Where a molecule is drawn differently from molecules.js (molecule units). HBr sits next to the CH₂ end of the
@@ -415,7 +423,7 @@
      there, shifted so the part that stays put does not move: a hand drawing beats any automatic one. */
   var recIndex = null;
   function drawnAs(prev, next){
-    if(!recIndex){ recIndex = {}; Object.keys(Mol.ALL || {}).forEach(function(id){ var m = Mol.get(id); if(m && m.atoms) (recIndex[Object.keys(m.atoms).sort().join(',')] = recIndex[Object.keys(m.atoms).sort().join(',')] || []).push(id); }); }
+    if(!recIndex){ recIndex = {}; Object.keys(Mol.ALL || {}).forEach(function(id){ if(LIB.isProblem(id)) return; var m = Mol.get(id); if(m && m.atoms) (recIndex[Object.keys(m.atoms).sort().join(',')] = recIndex[Object.keys(m.atoms).sort().join(',')] || []).push(id); }); }
     var list = recIndex[Object.keys(next.atoms).sort().join(',')] || [];
     for(var i = 0; i < list.length; i++){
       var rs = C.fromMolecule(Mol.get(list[i]));
@@ -462,7 +470,8 @@
           notes.push(subst === 0
             ? { short: 'CH₃⁺: too unstable', pill: true, text: 'That makes a methyl cation. Nothing stabilizes it at all, and it is high enough in energy that reactions simply take another route, which is why there is no SN1 on a methyl halide.' }
             : { short: '1° C⁺: rarely forms', pill: true, text: 'That makes a PRIMARY carbocation. It breaks no rule, but only one alkyl group is donating toward it and the barrier is high enough that primary substrates essentially never ionize. If a mechanism needs this, the mechanism is usually wrong.' });
-        } else if(subst === 2){
+        } else if(subst === 2 && !C.neighbors(after, k).some(function(n){ return after.bonds.some(function(b){ return b.order > 1 && (b.a === n || b.b === n) && b.a !== k && b.b !== k; }); })){
+          // (a benzylic or allylic cation, whose charge a π system next door shares, is not borderline)
           notes.push({ short: '2° C⁺: borderline', text: 'A secondary carbocation: real, but borderline. Whether it forms depends on the solvent and what else is available; a strong nucleophile will usually reach the carbon before it ever ionizes.' });
         }
       }
@@ -530,7 +539,7 @@
 
   window.OchemArrowModel = { MECHS: MECHS, GROUPS: GROUPS, startOf: startOf, applyArrows: applyArrows, outcome: outcome, completion: completion,
     relax: relax, stepTo: stepTo, pathOf: pathOf, piecesOf: piecesOf, plausibility: plausibility, moveWord: moveWord, sameStructure: sameStructure,
-    arrowsOf: arrowsOf, speciesOf: speciesOf, bondLen: bondLen, TYPES: TYPES, mechById: mechById, typeById: typeById };
+    arrowsOf: arrowsOf, speciesOf: speciesOf, bondLen: bondLen, TYPES: TYPES, mechById: mechById, typeById: typeById, allMechs: allMechs };
 
   /* ====================================================================== */
   /* Check yourself (the old quiz, unchanged: slug arrow-pusher, ids "<molecule>:fc:<atom>" and ":ec:")       */
@@ -1609,7 +1618,7 @@
   (function(){
     var el = ref.querySelector('#apCover'); if(!el) return;
     var gs = []; TYPES.forEach(function(t){ if(gs.indexOf(t.group) < 0) gs.push(t.group); });
-    var n = MECHS.filter(function(m){ return m.typeId; }).length;
+    var n = TYPES.reduce(function(a, t){ return a + t.examples.length; }, 0);
     el.innerHTML = '<p>' + TYPES.length + ' mechanism types, ' + n + ' problems. Pick a type under Mechanism; New molecule shows the same mechanism on another molecule or reagent. Test yourself, Draw each step, draws from all of them.</p>' +
       gs.map(function(g){ return '<p><b>' + esc(g) + ':</b> ' + TYPES.filter(function(t){ return t.group === g; }).map(function(t){ return esc(t.label) + ' (' + t.examples.length + ')'; }).join(', ') + '.</p>'; }).join('') +
       '<p><b>Not here:</b> radical mechanisms (a fishhook arrow moves one electron; this board moves pairs), and mechanisms whose reagents hold metals the board cannot draw as atoms (oxymercuration, hydroboration, ozonolysis). Where a textbook leaves the metal out, so does this: H⁻ stands for NaBH₄ or LiAlH₄, CH₃⁻ for CH₃MgBr.</p>';
@@ -1703,15 +1712,27 @@
      id. Mixed picks a type first, then one of its problems, so a type with many problems (SN2) does not crowd out the
      rest; a new problem is never the one just shown. */
   function poolOf(pool){
-    if(!pool || pool === 'mix') return MECHS.filter(function(m){ return m.typeId; }).map(function(m){ return m.id; });
+    if(!pool || pool === 'mix') return TYPES.reduce(function(a, t){ return a.concat(t.examples); }, []);
     if(pool.indexOf('type:') === 0){ var t = typeById(pool.slice(5)); return t ? t.examples.slice() : []; }
     return [pool];
   }
   function pickOne(list, not){ var l = list.filter(function(x){ return x !== not; }); if(!l.length) l = list; return l[Math.floor(Math.random() * l.length)]; }
+  /* Each type keeps a shuffled deck of its problems: New problem deals the next, so none comes back until the whole
+     pool has been dealt (Mixed and the type's own pool share it); then it is shuffled again, the one on screen last. */
+  var decks = {};
+  function deal(t, now){
+    var d = decks[t.id];
+    if(!d || !d.length){
+      d = decks[t.id] = t.examples.slice();
+      for(var i = d.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), x = d[i]; d[i] = d[j]; d[j] = x; }
+      var k = d.indexOf(now); if(k >= 0 && d.length > 1){ d.splice(k, 1); d.unshift(now); }
+    }
+    return d.pop();
+  }
   function drawFrom(pool){
     var now = chal.def ? chal.def.id : null, id;
-    if(!pool || pool === 'mix'){ var t = pickOne(TYPES.filter(function(x){ return x.examples.length; }), null); id = pickOne(t.examples, now); }
-    else if(pool.indexOf('type:') === 0) id = pickOne(poolOf(pool), now);
+    if(!pool || pool === 'mix') id = deal(pickOne(TYPES.filter(function(x){ return x.examples.length; }), null), now);
+    else if(pool.indexOf('type:') === 0){ var t = typeById(pool.slice(5)); if(!t) return null; id = deal(t, now); }
     else { var c = CHALLENGES.filter(function(x){ return x.id === pool; })[0]; if(c) return c; id = pool; }
     return chalDef(mechById(id));
   }
@@ -1911,7 +1932,7 @@
   byId('apRefHow').addEventListener('click', function(){ studio.close(); if(MODE.mode === 'explore') startTour(); });
 
   /* ---- start: a mechanism or molecule from the link, a challenge, a structure handed over, or SN2 */
-  var m0 = MECHS.filter(function(m){ return m.id === q.start; })[0];
+  var m0 = q.start ? mechById(q.start) : null;
   var p0 = !m0 && q.start ? ALL.filter(function(p){ return p.id === q.start; })[0] : null;
   var c0 = q.chal ? CHALLENGES.filter(function(c){ return c.id === q.chal; })[0] : null;
   if(c0) chal.pool = c0.id;
