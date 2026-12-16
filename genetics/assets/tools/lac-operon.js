@@ -149,7 +149,7 @@
       c.save(); c.shadowColor = 'rgba(40,30,0,.3)'; c.shadowBlur = 14; shape(0); g = c.createLinearGradient(0, t, 0, b); g.addColorStop(0, P.cy1); g.addColorStop(0.35, P.cy0); g.addColorStop(1, P.cy2); c.fillStyle = g; c.fill(); c.restore();
       c.save(); shape(0); c.clip(); c.fillStyle = P.dot; for(i = 0; i < (G.nar ? 130 : 420); i++){ c.globalAlpha = 0.16 + r() * 0.26; c.beginPath(); c.ellipse(r() * W, t + r() * (b - t), 1 + r() * 2.6, 0.9 + r() * 1.8, r() * 3, 0, 7); c.fill(); } c.restore();
       shape(0); c.lineWidth = 7; c.strokeStyle = P.mem; c.stroke(); c.lineWidth = 2.6; c.strokeStyle = P.mem2; c.stroke();
-      var a2 = ease(A.two), cs = N.c, hid = N.hide;
+      var a2 = ease(A.two), cs = N.c, hid = N.mask;
       [0, 1].forEach(function(k){ if(k && a2 <= 0) return; c.save(); if(k) c.globalAlpha = a2; dna(c, k, rowY(k), cs[k], hid && !k); c.restore(); });
       // the two trays
       [0, 1].forEach(function(k){ var q = tray(k); rr(c, q.x, q.y, q.w, q.h, 14); c.fillStyle = P.tray; c.fill(); c.lineWidth = 1.5; c.strokeStyle = P.trayS; c.stroke(); });
@@ -203,7 +203,7 @@
       if(K.reduced()){ A.n = { Z: A.want.Z, Y: A.want.Y }; A.mr = []; A.fly = []; A.pols = [0, 1].map(function(i){ var c = R.copies[i]; return !c || !c.level || N.hide ? [] : (c.level === 2 ? [0.18, 0.5, 0.82] : [0.5]).map(function(u){ return { u: u, g: N.c[i] }; }); }); }
     }
     function commit(snap){
-      var st = S.st, q = S.q; N = { c: [X.clone(st.c[0]), X.clone(st.c[1])], two: st.two, lac: st.lac, glu: st.glu, hide: !!(q && !q.done && !q.show) }; N.res = X.state(cells(st), sug(st)); stat = null; pend = null;
+      var st = S.st, q = S.q; N = { c: [X.clone(st.c[0]), X.clone(st.c[1])], two: st.two, lac: st.lac, glu: st.glu, hide: !!(q && !q.done && !q.show) }; N.mask = N.hide && /find|twin/.test(q.p.type); N.res = X.state(cells(st), sug(st)); stat = null; pend = null;
       [0, 1].forEach(function(i){ if(!N.res.copies[i] || !N.res.copies[i].level) A.next[i] = 0; }); targets(snap); words(); sugars(); run();
     }
     function change(delay, o){
@@ -241,7 +241,7 @@
     }
     var seen = true; if(window.IntersectionObserver) new IntersectionObserver(function(e){ seen = e[0].isIntersecting; if(seen) run(); }).observe(scene);
     function rlen(u){ return clamp((geneX(u) - G.x.Z[0]) * (G.nar ? 0.34 : 0.22), 0, G.nar ? 56 : 120); }
-    function pillT(c, x, y, t, o){ c.save(); c.font = '900 ' + (o.s || 13) + 'px ' + font; var w = c.measureText(t).width + 18, h = (o.s || 13) + 10; x = o.al === 'left' ? x : x - w / 2; rr(c, x, y - h / 2, w, h, h / 2); c.fillStyle = o.bg; c.fill(); if(o.st){ c.lineWidth = 1.6; c.strokeStyle = o.st; c.stroke(); } c.fillStyle = o.fg; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x + w / 2, y + 0.8); c.restore(); return w; }
+    function pillT(c, x, y, t, o){ c.save(); c.font = '900 ' + (o.s || 13) + 'px ' + font; var w = c.measureText(t).width + 18, h = (o.s || 13) + 10; x = o.al === 'left' ? x : o.al === 'right' ? x - w : x - w / 2; rr(c, x, y - h / 2, w, h, h / 2); c.fillStyle = o.bg; c.fill(); if(o.st){ c.lineWidth = 1.6; c.strokeStyle = o.st; c.stroke(); } c.fillStyle = o.fg; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x + w / 2, y + 0.8); c.restore(); return w; }
     function txt(c, x, y, t, o){ c.save(); c.globalAlpha *= o.a == null ? 1 : o.a; c.font = (o.w || 800) + ' ' + (o.s || 13) + 'px ' + font; c.textAlign = o.al || 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = P.halo; c.strokeText(t, x, y); c.fillStyle = P.lab; c.fillText(t, x, y); var w = c.measureText(t).width; c.restore(); return w; }
     function lev(l){ return l === 2 ? { bg: P.on, fg: '#fff' } : l === 1 ? { bg: '#DDF3E4', fg: '#14592F', st: '#1B6E3C' } : { bg: '#E7E9E8', fg: '#3D4643', st: '#8A9490' }; }
     function paint(){
@@ -263,7 +263,10 @@
       A.fly.forEach(function(f){ if(f.t < 0) return; var q = tray(f.k === 'Z' ? 0 : 1), u = ease(f.t), x = mix(f.x0, q.x + q.w * 0.5, u), y = mix(f.y0, q.y + q.h * 0.6, u) - Math.sin(u * PI) * 12, z = G.nar ? 0.85 : 1.05; if(f.dead){ c.save(); c.globalAlpha = 1 - f.t; dud(c, f.x0 + f.t * 8, f.y0 + f.t * 34, z); c.restore(); } else if(f.k === 'Z') enzyme(c, x, y, z); else permease(c, x, y, z); });
       [0, 1].forEach(function(i){
         var q = tray(i), key = i ? 'Y' : 'Z', L = R[key], n = A.n[key], z = G.nar ? 0.74 : 1.02, st = q.w / (G.nar ? 11 : 11.5), l = lev(L);
-        txt(c, q.x + (G.nar ? 9 : 16), q.y + (G.nar ? 15 : 19), i ? 'permease' : 'β-galactosidase', { al: 'left', s: G.nar ? 13 : 15.5, w: 900 }); if(!N.hide) pillT(c, q.x + q.w - (G.nar ? 25 : 36), q.y + (G.nar ? 15 : 19), X.LEVEL[L], { s: G.nar ? 12.5 : 14, bg: l.bg, fg: l.fg, st: l.st });
+        txt(c, q.x + (G.nar ? 9 : 16), q.y + (G.nar ? 15 : 19), i ? 'permease' : 'β-galactosidase', { al: 'left', s: G.nar ? 13 : 15.5, w: 900 }); 
+        // the tray says what it holds: the level stands once the first protein is in, or the old ones are gone
+        var t = L && n < 1 ? 'rising' : n > A.want[key] + 0.5 ? 'falling' : X.LEVEL[L]; if(t !== X.LEVEL[L]) l = lev(0);
+        if(!N.hide) pillT(c, q.x + q.w - (G.nar ? 5 : 16), q.y + (G.nar ? 15 : 19), t, { al: 'right', s: G.nar ? 12 : 14, bg: l.bg, fg: l.fg, st: l.st });
         if(N.hide) txt(c, q.x + q.w / 2, q.y + q.h * 0.66, '?', { s: 26, w: 900 });
         for(var j = 0; j < Math.ceil(n); j++){ c.save(); c.globalAlpha = clamp(n - j, 0, 1); var x = q.x + st * (j + 1) - (G.nar ? 1 : 2), y = q.y + q.h * (G.nar ? 0.64 : 0.64) + (j % 2 ? 4 : -3); if(i) permease(c, x, y, z); else enzyme(c, x, y, z * 0.95); c.restore(); }
       });

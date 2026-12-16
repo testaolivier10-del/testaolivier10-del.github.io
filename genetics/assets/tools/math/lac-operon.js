@@ -79,7 +79,8 @@
     var on = has.filter(function(i){ return st.copies[i].level; }), w = function(i){ return CN[i].replace('The', 'the'); };
     if(cs.length < 2) return '<i>' + pr + '</i> works, ' + (on.length ? 'and the operon is' : 'but the operon is not') + ' read here: ' + chain(cs, s, 0).slice(0, -1).map(function(x){ return x.t; }).join(', ') + '.';
     if(on.length) return 'A working <i>' + pr + '</i> is on ' + w(on[0]) + ', and that copy is read here: ' + chain(cs, s, on[0]).slice(0, -1).map(function(x){ return x.t; }).join(', ') + '.';
-    var i = has[0]; return 'The working <i>' + pr + '</i> is on ' + (has.length > 1 ? 'both copies' : w(i)) + ', but ' + (has.length > 1 ? 'neither is' : 'it is not') + ' read here: ' + chain(cs, s, i).slice(0, -1).map(function(x){ return x.t; }).join(', ') + '.';
+    var i = has[0], r = has.map(function(k){ return chain(cs, s, k).slice(0, -1).map(function(x){ return x.t; }).join(', '); });
+    return 'The working <i>' + pr + '</i> is on ' + (has.length > 1 ? 'both copies' : w(i)) + ', but ' + (has.length > 1 ? 'neither is' : 'it is not') + ' read here: ' + (r.length > 1 && r[0] !== r[1] ? r[0] + ' on the chromosome; ' + r[1] + ' on the F′' : r[0]) + '.';
   }
 
   /* ---------------------------------------------------------------- problems */
@@ -106,7 +107,7 @@
     return { type: 'predict', topic: diff(g).length ? 'lac-mutants' : 'lac-operon', practice: '6', level: 'apply', diff: 1, cells: c, sugars: s, key: { Z: st.Z, Y: st.Y },
       text: 'How much of each protein does this strain make?', todo: html(g) + ', grown with <b>' + sugarText(s) + '</b>. ' + ASSUME,
       hints: ['First the operator: is a repressor on it here? ' + (g.O === 'c' ? 'Look at the operator’s own allele too.' : 'Read <i>I</i>, then the sugar.'), 'Then CAP: it helps only without glucose. Last, check that the promoter and each gene work.'],
-      solution: [poolText(c), st.copies[0].by ? 'Here the operator is covered, so the polymerase cannot get past.' : g.P === '-' ? 'The promoter is broken, so the polymerase does not bind.' : 'Here the operator is free, so the genes are read.', st.copies[0].level ? (s.glu ? 'There is glucose, so cAMP is low and CAP does not bind: the rate is low.' : 'There is no glucose, so CAP with cAMP is bound: the rate is high.') : 'With no mRNA, CAP makes no difference: off.', 'β-galactosidase: ' + LEVEL[st.Z] + '. Permease: ' + LEVEL[st.Y] + '.' + (st.copies[0].level && st.Z !== st.Y ? ' A dead gene makes no working protein, however much mRNA there is.' : '')] };
+      solution: [poolText(c), g.P === '-' ? 'The promoter is broken, so the polymerase does not bind.' : st.copies[0].by ? 'Here the operator is covered, so the polymerase cannot get past.' : g.O === 'c' ? 'But this operator is ' + partHtml('O', 'c') + ': no repressor can bind it, so the genes are read.' : 'Here the operator is free, so the genes are read.', st.copies[0].level ? (s.glu ? 'There is glucose, so cAMP is low and CAP does not bind: the rate is low.' : 'There is no glucose, so CAP with cAMP is bound: the rate is high.') : 'With no mRNA, CAP makes no difference: off.', 'β-galactosidase: ' + LEVEL[st.Z] + '. Permease: ' + LEVEL[st.Y] + '.' + (st.copies[0].level && st.Z !== st.Y ? ' A dead gene makes no working protein, however much mRNA there is.' : '')] };
   }
   function genDiploid(r){
     var a, b, t, n = 0;
@@ -124,7 +125,7 @@
     return { type: 'find', topic: 'lac-mutants', practice: '3', level: 'analyze', diff: 2, cells: [ofMut(m)], mut: mutName(m), table: t, answer: mutName(m),
       options: o.map(function(x){ var q = tableOf([ofMut(x)]); return { key: mutName(x), t: mutHtml(x), mut: x, why: cap(x ? mutHtml(x) + ' alone' : 'wild type') + ' gives ' + words(q) + '. Compare that with the table.' }; }),
       text: 'Which of these strains gives this table?', todo: 'One copy of the lac region, at most one mutation. No glucose. ' + ASSUME,
-      hints: ['Compare the two proteins first. ' + (kind(t.Z) === kind(t.Y) ? 'They behave the same, so the switch or nothing is broken, not one gene.' : 'They differ, so the fault is in one gene, not in the switch.'), kind(t.Z) === kind(t.Y) ? 'The pattern is: ' + KIND[kind(t.Z)] + '. What would keep the operon ' + (kind(t.Z) === 'always' ? 'on all the time' : kind(t.Z) === 'never' ? 'off even with lactose' : 'working normally') + '?' : 'Which protein is missing even with lactose?'],
+      hints: ['Compare the two proteins first. ' + (kind(t.Z) === kind(t.Y) ? 'They behave the same, so look at the switch (<i>I</i>, <i>P</i>, <i>O</i>), not at <i>Z</i> or <i>Y</i>.' : 'They differ, so the switch works and <i>Z</i> or <i>Y</i> is broken.'), kind(t.Z) === kind(t.Y) ? 'The pattern is: ' + KIND[kind(t.Z)] + '. What would keep the operon ' + (kind(t.Z) === 'always' ? 'on all the time' : kind(t.Z) === 'never' ? 'off even with lactose' : 'working normally') + '?' : 'Which protein is missing even with lactose?'],
       solution: ['The table says: ' + words(t) + '.', m == null ? 'Both proteins appear only with lactose. That is the wild type.' : cap(NAME[m[0]]) + ' (' + WORD[m[0]][m[1]].replace(/:.*/, '') + '): ' + mutHtml(m) + ' gives exactly this.', twin ? mutHtml(twin) + ' would give the same table in a cell with one copy. It is not in the list. A second copy tells the two apart.' : 'No other single mutation gives this table.'] };
   }
   /* A mutant alone, then with an F'. The pair that one copy cannot tell apart (I- and Oc, Is and P-) are both listed, and
@@ -132,7 +133,7 @@
   function genTwin(r){
     var pairs = [[['I', '-'], ['O', 'c']], [['I', 's'], ['P', '-']]], pr = r.pick(pairs), k = r.int(0, 1), m = pr[k], tw = pr[1 - k], f, guard = 0;
     do { f = randCopy(r, r.int(0, 2)); guard++; } while(guard < 400 && same([ofMut(m), f], [ofMut(tw), f]));
-    var A = [ofMut(m)], B = [ofMut(m), f], others = M.shuffle(r, [null].concat(MUT).filter(function(x){ return mutName(x) !== mutName(m) && mutName(x) !== mutName(tw); })).slice(0, 2);
+    var A = [ofMut(m)], B = [ofMut(m), f], others = M.shuffle(r, MUT.filter(function(x){ return mutName(x) !== mutName(m) && mutName(x) !== mutName(tw); })).slice(0, 2);
     var o = M.shuffle(r, [m, tw].concat(others)), t1 = tableOf(A), t2 = tableOf(B), tt = tableOf([ofMut(tw), f]);
     return { type: 'twin', topic: 'lac-mutants', practice: '3', level: 'analyze', diff: 3, cells: B, mut: mutName(m), twin: mutName(tw), table: t1, table2: t2, f: f, answer: mutName(m),
       options: o.map(function(x){ var q1 = tableOf([ofMut(x)]), q2 = tableOf([ofMut(x), f]), ok1 = same([ofMut(x)], A); return { key: mutName(x), t: mutHtml(x), mut: x, why: ok1 ? cap(mutHtml(x)) + ' fits the strain alone. With this F′ it would give ' + words(q2) + '. That is not the second table.' : cap(x ? mutHtml(x) : 'the wild type') + ' alone gives ' + words(q1) + '. That is not the first table.' }; }),
