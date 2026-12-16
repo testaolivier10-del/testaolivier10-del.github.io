@@ -2,8 +2,11 @@
 
 Add an entry here instead of guessing (contested science, scope doubts, identity choices).
 
-- `ch8-phage-genetics` (Chapter 8, topic 8.5 `phage-genetics`): TO DO, asked for by the owner 2026-12-15. A person writes it: Claude's writing of it was
-  stopped by an automated safety check and is not retried. The course launches without it; its place stays in the map.
+- `ch8-phage-genetics` (Chapter 8, topic 8.5 `phage-genetics`): WRITTEN 2026-12-16, after the owner asked for it again ("Write the phage genetics
+  chapter"). On 2026-12-15 an automated safety check had stopped the first author. This time the topic was written plainly, in one go, with
+  no rewording to get past a check, and nothing stopped it. Content is classical phage genetics only: plaques and titers, MOI, the two life
+  cycles, crosses scored on two hosts, complementation. NOT yet independently reviewed (`ch8-accuracy.md` covers 8.1 to 8.4 only). Two sets
+  have a standard textbook form: see `self-bacteria-phage.md`, "Topic 8.5".
 - `identity`: accent color, cover art, headline and rank names are provisional until Olivier has seen them.
 - `ch2-tomato-symbols` (Chapter 2 accuracy review, 2026-12-15): the tomato sets use *A* for purple stem and *D* for tall. Several tomato
   genes can remove stem pigment and we did not find a source for the chromosome of each, so the data set now says only
