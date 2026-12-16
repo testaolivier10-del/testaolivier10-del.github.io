@@ -1,0 +1,909 @@
+{
+ "stimuli": {
+  "heritability-gwas-s1": {
+   "kind": "quantitative",
+   "title": "Heavier eggs in quail",
+   "invented": true,
+   "text": "A breeder weighs the eggs of a large quail flock and breeds only from the birds with the heaviest eggs. Parents and offspring are kept in the same conditions. Roosters are chosen by the eggs of their sisters, so treat both parents as selected equally.",
+   "table": {
+    "caption": "Mean egg weight (invented data for practice)",
+    "cols": [
+     "Group",
+     "Mean (g)"
+    ],
+    "rows": [
+     [
+      "Whole flock",
+      "10.0"
+     ],
+     [
+      "Selected parents",
+      "11.5"
+     ],
+     [
+      "Offspring of the selected parents",
+      "10.6"
+     ]
+    ]
+   }
+  },
+  "heritability-gwas-s2": {
+   "kind": "quantitative",
+   "title": "One wheat population, two places",
+   "invented": true,
+   "text": "Seeds were drawn at random from one large bag of mixed wheat genotypes. Half were sown in a field with patchy soil and half in a greenhouse with even conditions. Plant height was measured.",
+   "table": {
+    "caption": "Mean height (cm) and variance components (invented data for practice)",
+    "cols": [
+     "",
+     "Field",
+     "Greenhouse"
+    ],
+    "rows": [
+     [
+      "Mean height",
+      "52",
+      "71"
+     ],
+     [
+      "Additive variance, $V_A$",
+      "12",
+      "12"
+     ],
+     [
+      "Dominance variance, $V_D$",
+      "3",
+      "3"
+     ],
+     [
+      "Environmental variance, $V_E$",
+      "15",
+      "5"
+     ]
+    ]
+   }
+  },
+  "heritability-gwas-s3": {
+   "kind": "quantitative",
+   "title": "An association study in horses",
+   "invented": true,
+   "text": "A genome-wide association study compared 2,500 horses with an itchy skin condition (cases) and 2,500 without it (controls). One million SNPs were tested, with a significance threshold of $5 \\times 10^{-8}$. Four of them are shown.",
+   "table": {
+    "caption": "Frequency of one allele of each SNP (invented data for practice)",
+    "cols": [
+     "SNP",
+     "Chromosome and position",
+     "Cases",
+     "Controls",
+     "p value"
+    ],
+    "rows": [
+     [
+      "1",
+      "4: 41,200,000",
+      "0.360",
+      "0.300",
+      "$2 \\times 10^{-10}$"
+     ],
+     [
+      "2",
+      "4: 41,236,000",
+      "0.355",
+      "0.300",
+      "$5 \\times 10^{-9}$"
+     ],
+     [
+      "3",
+      "9: 8,750,000",
+      "0.120",
+      "0.100",
+      "0.001"
+     ],
+     [
+      "4",
+      "15: 60,100,000",
+      "0.481",
+      "0.479",
+      "0.84"
+     ]
+    ]
+   }
+  },
+  "heritability-gwas-s4": {
+   "kind": "quantitative",
+   "title": "Twins and three conditions",
+   "invented": true,
+   "text": "For each condition, researchers found twins with it and asked how often the other twin had it as well. That share is the concordance. All pairs grew up together.",
+   "table": {
+    "caption": "Concordance in twin pairs (invented data for practice)",
+    "cols": [
+     "Condition",
+     "Identical twins",
+     "Fraternal twins"
+    ],
+    "rows": [
+     [
+      "1",
+      "46%",
+      "9%"
+     ],
+     [
+      "2",
+      "91%",
+      "89%"
+     ],
+     [
+      "3",
+      "12%",
+      "11%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-heritability-gwas-1",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the selection differential?",
+   "stimulus": "heritability-gwas-s1",
+   "why": {
+    "correct": "$S = 11.5 - 10.0 = 1.5$ g: how far the chosen parents are above the flock they came from."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      11.5,
+      10
+     ]
+    },
+    "unit": "g",
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is the response, offspring minus flock. The selection differential compares the selected parents with the flock."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        11.5,
+        10.6
+       ]
+      },
+      "why": "Compare the parents with the flock they were chosen from, not with their offspring."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-heritability-gwas-2",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the narrow-sense heritability of egg weight in this flock.",
+   "stimulus": "heritability-gwas-s1",
+   "why": {
+    "correct": "$h^2 = \\frac{R}{S} = \\frac{10.6 - 10.0}{11.5 - 10.0} = \\frac{0.6}{1.5} = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "realizedH",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        10.6,
+        10
+       ]
+      },
+      {
+       "fn": "sub",
+       "args": [
+        11.5,
+        10
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1.5,
+        0.6
+       ]
+      },
+      "why": "That is upside down. The response is the smaller number: divide it by the selection differential."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10.6,
+        11.5
+       ]
+      },
+      "why": "Use differences from the flock mean, not the means themselves."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-heritability-gwas-3",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "From the new flock (mean 10.6 g) the breeder selects parents that average 12.1 g. What mean do you predict for their offspring?",
+   "stimulus": "heritability-gwas-s1",
+   "why": {
+    "correct": "$S = 12.1 - 10.6 = 1.5$ g and $R = 0.40 \\times 1.5 = 0.6$ g, so the offspring should average $10.6 + 0.6 = 11.2$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      10.6,
+      {
+       "fn": "response",
+       "args": [
+        0.4,
+        {
+         "fn": "sub",
+         "args": [
+          12.1,
+          10.6
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "unit": "g",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is the response. Add it to the mean of the flock, 10.6 g."
+     },
+     {
+      "value": 12.1,
+      "why": "Offspring would match the selected parents only if the heritability were 1."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        10.6,
+        {
+         "fn": "mul",
+         "args": [
+          0.4,
+          2.1
+         ]
+        }
+       ]
+      },
+      "why": "Measure the selection differential from the present flock, 10.6 g, not from the first one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-heritability-gwas-4",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "After 25 generations of the same selection, egg weight stops rising. What is the most likely reason?",
+   "stimulus": "heritability-gwas-s1",
+   "why": {
+    "correct": "Heritability is not fixed. Selection changes allele frequencies, and as alleles are fixed the additive variance shrinks.",
+    "options": [
+     "Right: selection has fixed most of the helpful alleles, and parents no longer differ in what they pass on.",
+     "If heritability were still 0.40, choosing heavier parents would still give a response.",
+     "That is possible in principle, but conditions were kept the same.",
+     "Mutation is far too rare to undo selection in step with it."
+    ]
+   },
+   "options": [
+    "Little additive variance is left, so the heritability is near zero",
+    "The heritability is still 0.40, but the selection differential has no effect",
+    "The environment has become worse at the same rate as the genes improved",
+    "The genes for egg weight have mutated back to their first forms"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-heritability-gwas-5",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the narrow-sense heritability of height in the field?",
+   "stimulus": "heritability-gwas-s2",
+   "why": {
+    "correct": "$h^2 = \\frac{V_A}{V_P} = \\frac{12}{12 + 3 + 15} = \\frac{12}{30} = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "narrowH",
+     "args": [
+      12,
+      {
+       "fn": "add",
+       "args": [
+        12,
+        3,
+        15
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        30
+       ]
+      },
+      "why": "That is the broad-sense heritability, with all of the genetic variance. The narrow sense uses $V_A$ alone."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        15
+       ]
+      },
+      "why": "Divide by the whole phenotypic variance, 30. You used part of it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-heritability-gwas-6",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the broad-sense heritability of height in the greenhouse?",
+   "stimulus": "heritability-gwas-s2",
+   "why": {
+    "correct": "$H^2 = \\frac{V_G}{V_P} = \\frac{12 + 3}{12 + 3 + 5} = \\frac{15}{20} = 0.75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "broadH",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        12,
+        3
+       ]
+      },
+      5
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        12,
+        20
+       ]
+      },
+      "why": "That is the narrow-sense value, with the additive variance alone. Broad sense adds the dominance variance."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        30
+       ]
+      },
+      "why": "You used the field's environmental variance. In the greenhouse it is 5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-heritability-gwas-7",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The plants in the two places come from the same bag of seed. Why is the heritability higher in the greenhouse?",
+   "stimulus": "heritability-gwas-s2",
+   "why": {
+    "correct": "Heritability belongs to a population in an environment. Change the environment and the same genotypes can give a different value.",
+    "options": [
+     "Right: the genetic variance is 15 in both places, but the total drops from 30 to 20.",
+     "Heritability is about what causes differences between plants, not about how tall they are on average.",
+     "Both samples came from one bag at random, and $V_G$ is the same.",
+     "Heritability does not divide up one plant's height. It divides the variance in a group."
+    ]
+   },
+   "options": [
+    "Even conditions leave less environmental variance to share the total",
+    "Taller plants have their genes switched on more strongly than short ones",
+    "The greenhouse plants received better alleles than the field plants",
+    "Genes cause more of each plant's height when the air is warmer"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-heritability-gwas-8",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In both places height is quite heritable. How much of the 19 cm difference between the two means is genetic?",
+   "stimulus": "heritability-gwas-s2",
+   "why": {
+    "correct": "High heritability within each group is compatible with a difference between groups that is entirely environmental.",
+    "options": [
+     "Right: the groups have the same alleles on average, so the difference comes from the conditions.",
+     "Heritability describes variation within a group. It says nothing about the cause of a difference between groups.",
+     "Genes affect height, but these two groups do not differ in their genes on average.",
+     "A value inside one group cannot be carried over to a comparison of two groups."
+    ]
+   },
+   "options": [
+    "About none, since both groups are random samples of one population",
+    "About 40% to 75%, the range of the heritabilities within the groups",
+    "The full 19 cm, since height in wheat is known to be controlled by genes",
+    "At least half, since the heritability is above one half in the greenhouse"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-heritability-gwas-9",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many separate regions of the genome do these four SNPs link to the condition?",
+   "stimulus": "heritability-gwas-s3",
+   "why": {
+    "correct": "First apply the threshold, then group the SNPs that pass by position.",
+    "options": [
+     "Right: they are 36,000 base pairs apart, so one signal can show up in both.",
+     "Both pass, but SNPs this close are usually in linkage disequilibrium and report the same signal.",
+     "With a million tests, 0.05 is far too loose. SNP 3 does not pass $5 \\times 10^{-8}$.",
+     "Small differences arise by chance. The p value tells which ones are hard to explain that way."
+    ]
+   },
+   "options": [
+    "One, because SNPs 1 and 2 are neighbors and probably travel together",
+    "Two, because SNPs 1 and 2 both pass the threshold",
+    "Three, because SNPs 1, 2 and 3 have p values below 0.05",
+    "Four, because the allele frequency is higher in cases for each SNP"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-heritability-gwas-10",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "The odds of an allele are its frequency divided by 1 minus its frequency. What is the odds ratio for SNP 1, cases over controls?",
+   "stimulus": "heritability-gwas-s3",
+   "why": {
+    "correct": "Cases: $\\frac{0.36}{0.64} = 0.5625$. Controls: $\\frac{0.30}{0.70} = 0.4286$. Ratio: $\\frac{0.5625}{0.4286} = 1.31$. This is a small effect, as is usual for common variants."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        0.36,
+        0.64
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        0.3,
+        0.7
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.015,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.36,
+        0.3
+       ]
+      },
+      "why": "That is the ratio of the frequencies. Odds are $\\frac{f}{1 - f}$."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          0.3,
+          0.7
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          0.36,
+          0.64
+         ]
+        }
+       ]
+      },
+      "why": "You divided controls by cases. The question asks for cases over controls."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-heritability-gwas-11",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose that none of the million SNPs had anything to do with the condition. How many would still have a p value of 0.001 or less?",
+   "stimulus": "heritability-gwas-s3",
+   "why": {
+    "correct": "By chance a share of 0.001 of all tests gives $p \\le 0.001$: $1000000 \\times 0.001 = 1000$. That is why SNP 3 is no evidence by itself, and why the threshold is so strict."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000,
+      0.001
+     ]
+    },
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 50000,
+      "why": "That is the number for $p \\le 0.05$. Use 0.001."
+     },
+     {
+      "value": 0.05,
+      "why": "That is the number expected at the threshold $5 \\times 10^{-8}$. Use 0.001."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-heritability-gwas-12",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the result for SNP 1 show?",
+   "stimulus": "heritability-gwas-s3",
+   "why": {
+    "correct": "An association is a signpost to a region. It is neither proof of cause nor a prediction for one animal.",
+    "options": [
+     "Right: the study finds a region. Finding the causal variant and the gene takes more work.",
+     "SNP 1 may just sit close to the causal variant. Also, many horses without the condition carry the allele.",
+     "The variant may act on a more distant gene, and one region with a small effect is not \"the gene for\" it.",
+     "36% of case alleles against 30% of control alleles is a small shift in risk."
+    ]
+   },
+   "options": [
+    "A variant at or near this position is associated with the condition",
+    "A change at SNP 1 itself causes the condition in horses that carry it",
+    "The gene nearest to SNP 1 is the gene for this skin condition",
+    "A horse with this allele will probably develop the condition"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-heritability-gwas-13",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 1,
+   "q": "For which condition is there the best evidence that genetic differences matter?",
+   "stimulus": "heritability-gwas-s4",
+   "why": {
+    "correct": "Compare identical with fraternal twins. A high value alone can come from a shared environment.",
+    "options": [
+     "Right: identical twins share all of their alleles and match far more often than fraternal twins do.",
+     "Concordance is high for both kinds of twin. Sharing more alleles made almost no difference.",
+     "Concordance is low and nearly equal in both kinds of twin.",
+     "What counts is the gap between the two kinds of twin. It is 37 points for one and 2 for the other."
+    ]
+   },
+   "options": [
+    "Condition 1",
+    "Condition 2",
+    "Condition 3",
+    "Conditions 1 and 2 about equally"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-heritability-gwas-14",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the most likely explanation for Condition 2?",
+   "stimulus": "heritability-gwas-s4",
+   "why": {
+    "correct": "High and equal concordance points to something twins share whatever their genes: here, the home.",
+    "options": [
+     "Right: both kinds of twin share the exposure, so both match.",
+     "Fraternal twins would then match in about half of the pairs, not 89%.",
+     "Fraternal twins would then match in about a quarter of the pairs.",
+     "Separate rare events would almost never hit both twins."
+    ]
+   },
+   "options": [
+    "An infection that spreads easily to children in the same home",
+    "A dominant allele with complete penetrance in those who have it",
+    "A recessive allele for which both of the parents are carriers",
+    "A new mutation that arises separately in each affected twin"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-heritability-gwas-15",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The identical twins' concordance for Condition 1 is 46%. What follows from its being below 100%?",
+   "stimulus": "heritability-gwas-s4",
+   "why": {
+    "correct": "Identical twins who differ show the effect of environment and chance, with the genotype held constant.",
+    "options": [
+     "Right: the twins have the same alleles, and more than half of the co-twins are unaffected.",
+     "Concordance is a share of pairs. It does not split the cause within one person.",
+     "Heritability is estimated by comparing the two kinds of twin, not read off one of them.",
+     "Identical twins come from one zygote, so all pairs share their alleles."
+    ]
+   },
+   "options": [
+    "Something other than inherited DNA sequence affects who becomes ill",
+    "The genes account for 46% of the illness in each person who has it",
+    "The heritability of the condition is 0.46 in this group of twins",
+    "Fewer than half of the identical pairs inherited the same alleles"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-heritability-gwas-16",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two SNPs lie close together. Allele <i>A</i> of the first has a frequency of 0.50, allele <i>B</i> of the second 0.60, and 40% of chromosomes carry both. What is the linkage disequilibrium, $D = p_{AB} - p_A p_B$?",
+   "why": {
+    "correct": "If the alleles were combined at random, $0.50 \\times 0.60 = 0.30$ of chromosomes would carry both. The excess is $0.40 - 0.30 = 0.10$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ldD",
+     "args": [
+      0.4,
+      0.5,
+      0.6
+     ]
+    },
+    "prob": false,
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.3,
+      "why": "That is the share expected if the two were independent. Subtract it from the share seen, 0.40."
+     },
+     {
+      "value": 0,
+      "why": "D would be 0 if 30% of chromosomes carried both. Here 40% do."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-heritability-gwas-17",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one dairy breed, a measure of fertility has a heritability of 0.04. Farmers choose parents that are 10 points above the herd. How many points should the next generation gain?",
+   "why": {
+    "correct": "$R = h^2 S = 0.04 \\times 10 = 0.4$ points. With so low a heritability, better feeding and care bring faster gains than selection on records of the cow herself."
+   },
+   "numeric": {
+    "from": {
+     "fn": "response",
+     "args": [
+      0.04,
+      10
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "The offspring keep only the heritable part of the advantage. Multiply by 0.04."
+     },
+     {
+      "value": 4,
+      "why": "4% of 10 is 0.4, not 4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-heritability-gwas-18",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Height in a field of sunflowers has a heritability of 0.9. A farmer adds fertilizer evenly to the whole field the next year. What can happen?",
+   "why": {
+    "correct": "High heritability does not mean unchangeable. An even improvement can raise the mean and leave the variance alone.",
+    "options": [
+     "Right: heritability is about differences among plants, not about what the average could be.",
+     "Heritability does not split one plant's height into a fixed and a free part.",
+     "A highly heritable trait can shift a great deal when conditions change for everyone.",
+     "An even change adds no differences between plants, so the variance can stay as it was."
+    ]
+   },
+   "options": [
+    "All the plants can grow much taller, with the heritability still high",
+    "The plants can gain at most 10% in height, since 90% is fixed by genes",
+    "The plants will stay at the same height, since the trait is mostly genetic",
+    "The heritability will drop to about 0.1, since the environment now matters more"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-heritability-gwas-19",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A polygenic score for a heart condition was built from a study in which nearly all participants had European ancestry. In people of African ancestry it predicts poorly. What is the best explanation?",
+   "why": {
+    "correct": "Scores carry the limits of the data they were built on: linkage disequilibrium, allele frequencies and environments of that sample. Larger studies in more populations are the remedy.",
+    "options": [
+     "Right: which SNPs travel with which causal variants, and how common each is, depends on a population's history.",
+     "Poor prediction is a fault of the score. It is no evidence that genes matter less.",
+     "Adding more well measured SNPs usually helps a score. The trouble is where the measurements were made.",
+     "Most common SNPs are found in many populations. Their frequencies and neighbors differ."
+    ]
+   },
+   "options": [
+    "Its SNPs mark causal variants less well where linkage disequilibrium differs",
+    "The poor fit shows that the condition is not genetic in the people left out",
+    "The score adds up too many SNPs, so their effects cancel out in most people",
+    "The SNPs in the score are absent from genomes outside of Europe"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-heritability-gwas-20",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "For many conditions, the SNPs found by early association studies explained far less than the heritability estimated from families. Which of these helped to close the gap?",
+   "why": {
+    "correct": "This gap is called missing heritability. Other parts of it are rare variants that SNP studies tag poorly, and family estimates that were too high.",
+    "options": [
+     "Right: thousands of small effects were there, below the detection limit of small studies.",
+     "A looser threshold adds false hits along with true ones. It does not find them reliably.",
+     "Fewer SNPs would cover less of the genome and miss more variants.",
+     "Families are useful for rare variants of large effect. They have little power for common small ones."
+    ]
+   },
+   "options": [
+    "Much larger studies, which could detect many variants of tiny effect",
+    "A looser p value threshold, which let more of the SNPs count as hits",
+    "Fewer SNPs per person, which made each of the remaining tests stronger",
+    "Studies of single families, which show variants that are common everywhere"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-heritability-gwas-21",
+   "unit": "population-quantitative",
+   "topic": "heritability-gwas",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The heritability of a blood fat level was estimated at 0.5 in adults of one city. Which statements follow? Select all that apply.",
+   "why": {
+    "correct": "Keep three words in mind: variance, population, environment. Heritability is a share of the variance in one population in its environment.",
+    "options": [
+     "True: this is the definition.",
+     "True: both genetic and environmental variance can differ.",
+     "Heritability divides the variance in a group, not the level of one person.",
+     "It sets no limit on what a change in conditions can do.",
+     "A value within one group says nothing about the cause of a difference between groups."
+    ]
+   },
+   "options": [
+    "Genetic differences account for about half of the variance in that group",
+    "The value could be different in another population or at another time",
+    "Half of each adult's blood fat level is caused by genes",
+    "Diet can change a person's level by no more than half",
+    "A difference in mean level from another city is half genetic"
+   ],
+   "correct": [
+    0,
+    1
+   ]
+  }
+ ]
+}

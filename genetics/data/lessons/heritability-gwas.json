@@ -1,0 +1,72 @@
+{
+ "topic": "heritability-gwas",
+ "hook": "In U.S. Holstein cows, milk yield has a heritability of about 0.30, and a standard measure of fertility about 0.04. Breeders have raised the first quickly and struggled with the second. What does that number measure? And what does it not tell you, even when it is close to 1?",
+ "prereq": [
+  {
+   "q": "The variance of an F<sub>2</sub> is 10, and the environmental variance is 4. What is the genetic variance?",
+   "options": [
+    "6",
+    "14",
+    "2.5"
+   ],
+   "correct": 0,
+   "why": "$V_G = V_P - V_E = 10 - 4$.",
+   "review": "quantitative-traits"
+  },
+  {
+   "q": "Two loci lie very close together on a chromosome. What happens to their alleles in meiosis?",
+   "options": [
+    "They are usually inherited together",
+    "They assort independently",
+    "They always recombine"
+   ],
+   "correct": 0,
+   "why": "Few crossovers fall between close loci.",
+   "review": "linkage-recombination"
+  }
+ ],
+ "figure": {
+  "figure": "heritability-gwas-response",
+  "caption": "The parents are 1 kg above the flock, and their offspring 0.4 kg. The heritability is 0.4."
+ },
+ "chain": [
+  {
+   "cause": "Part of the variance comes from additive effects of alleles",
+   "effect": "offspring resemble their parents in that part: $h^2 = V_A / V_P$"
+  },
+  {
+   "cause": "You breed from parents that are $S$ above the mean",
+   "effect": "the next generation gains $R = h^2 S$"
+  },
+  {
+   "cause": "Neighboring alleles are inherited together",
+   "effect": "a SNP can mark a causal variant it is not part of"
+  },
+  {
+   "cause": "A million SNPs are compared between cases and controls",
+   "effect": "regions linked to the trait stand out, most with small effects"
+  }
+ ],
+ "ideas": [
+  "$H^2 = V_G / V_P$ and $h^2 = V_A / V_P$. Use $h^2$ to predict offspring: $R = h^2 S$.",
+  "Heritability describes the variance in <b>one population in one environment</b>. It is not about one person, it can change, and it does not explain differences between groups.",
+  "Twins: look at the <b>gap</b> between identical and fraternal concordance, and at the number of pairs.",
+  "A GWAS hit is a <b>region</b>. Linkage disequilibrium means that the top SNP may only be a marker.",
+  "Polygenic scores rank average risk, and they work less well in populations that were left out of the data."
+ ],
+ "misconception": {
+  "wrong": "A heritability of 0.8 means that 80% of my trait is set by genes and cannot be changed.",
+  "right": "It means that 80% of the variance in one population, in its present environment, comes from genetic differences. The trait may still change a great deal if conditions change."
+ },
+ "check": [
+  "gen-heritability-gwas-2",
+  "gen-heritability-gwas-3",
+  "gen-heritability-gwas-5",
+  "gen-heritability-gwas-7",
+  "gen-heritability-gwas-8",
+  "gen-heritability-gwas-9",
+  "gen-heritability-gwas-12",
+  "gen-heritability-gwas-18"
+ ],
+ "summary": "Heritability is the genetic share of the variance in one population in one environment. Its narrow form predicts the response to selection, $R = h^2 S$. It does not describe a person, set a limit on change or explain gaps between groups. Association studies find regions, usually of small effect, and scores built from them are only as good as the data behind them."
+}
