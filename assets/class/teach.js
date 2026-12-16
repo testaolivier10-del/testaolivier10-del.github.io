@@ -12,6 +12,7 @@
      #topic/<id>      where the class struggles on one topic
      #live            live mode: one question at a time on the projector, answers arrive as students submit
      #bank            the teacher's own questions        #print/<id>   a printable worksheet or test with its key
+     #students/mastery the gradebook's other side: mastery by unit and topic
      (old #grades and #skills links go to #students/gradebook and #students/skills)
    /teach/?dept=1     the department: classes the teachers in it share (numbers only, no student names)
 
@@ -176,9 +177,22 @@
   /* Stream C's integrations (assets/class/teach-integrations.js) when that file exists: settings(ctx) and
      assignment(ctx) return HTML for the page, wire(ctx) runs after it is drawn. Nothing breaks without it. */
   var INT = null;
+  var INT_P = null;
   function loadIntegrations(){
-    return loadScript('/assets/class/teach-integrations.js').then(function(){ INT = window.LevlTeachIntegrations || null; }, function(){ INT = null; })
-      .then(function(){ if(INT && S.rep && /^#(a\/|s\/|settings)/.test(location.hash)) route(); });
+    return INT_P = loadScript('/assets/class/teach-integrations.js').then(function(){ INT = window.LevlTeachIntegrations || null; }, function(){ INT = null; })
+      .then(function(){ if(INT && S.rep && /^#(a\/|s\/|settings)/.test(location.hash)) route(); return INT; });
+  }
+  /* Grading a free response, the gradebook and Settings > Grades: assets/class/teach-grading.js, loaded when one opens. */
+  var GR = null;
+  function grading(then){
+    if(GR){ then(GR); return; }
+    var at = location.hash;
+    render(frame('<div class="xshell" style="padding-top:60px;padding-bottom:60vh"><p class="d5-mut">Loading&hellip;</p></div>', S.rep.class.course), lastNav);
+    loadScript('/assets/class/teach-grading.js').then(function(){
+      GR = window.LevlTeachGrading({ S: S, D: function(){ return D; }, M: M, DEMO: DEMO, classId: CLASS_ID, call: call, esc: esc, plural: plural, day: day, pct: pct, course: course,
+        render: render, frame: frame, sband: sband, body: body, crumbs: classCrumbs, issue: classIssue, studentsFrame: studentsFrame, compute: compute, unitName: unitName, topicName: topicName, loadClass: loadClass, integrations: function(){ return INT_P || loadIntegrations(); } });
+      if(location.hash === at) then(GR);
+    }, function(){ fail('this page did not load. Check your connection and reload'); });
   }
   function hook(where, boxId, extra){
     var box = document.getElementById(boxId); if(!box || !INT || typeof INT[where] !== 'function') return;
@@ -197,10 +211,13 @@
     if(S.classes) return Promise.resolve(S.classes);
     return call('teach_my_classes').then(function(r){ S.classes = Array.isArray(r) ? r : []; return S.classes; }, function(){ S.classes = []; return S.classes; });
   }
+  // The report, and with it the grade rules, free responses turned in and grades changed by hand (teach_grades).
+  function fetchClass(id){ return Promise.all([call('teach_class_report', { p_class: id }), call('teach_grades', { p_class: id })]); }
   function loadClass(){
-    return call('teach_class_report', { p_class: CLASS_ID }).then(function(rep){
-      if(!rep) throw new Error('none');
-      S.rep = rep;
+    return fetchClass(CLASS_ID).then(function(x){
+      var rep = x[0];
+      if(!rep || !x[1]) throw new Error('none');   // rpcData gives null when a call fails: never show grades half loaded
+      S.rep = rep; S.grades = x[1];
       document.body.setAttribute('data-course', rep.class.course);
       return curriculum();
     }).then(function(cur){ S.cur = cur || { units: [], topics: [] }; compute(); });
@@ -230,23 +247,33 @@
                overall: reached ? reached.reduce(function(x, u){ return x + um[u]; }, 0) / reached.length : M.overall(tm, cur), last: M.lastActive(m.summary), week: m.summary ? M.answeredSince(m.summary, now - 7 * DAY) : 0 };
     });
     D.byId = {}; D.members.forEach(function(m){ D.byId[m.id] = m; });
+    var G = S.grades || {}, work = {}, change = {};
+    (G.work || []).forEach(function(w){ work[w.a + w.s] = w; });
+    (G.changes || []).forEach(function(c){ change[c.a + c.s] = c; });
+    D.rules = M.gradeRules(G.rules, rep.class.course);
     D.assign = rep.assignments.map(function(a){
       var mine = D.members.filter(function(m){ return !a.students || a.students.indexOf(m.id) !== -1; });
-      var st = {}; mine.forEach(function(m){
+      var st = {}, ch = {}, wk = {}; mine.forEach(function(m){
+        var c = ch[m.id] = change[a.id + m.id] || null, w = wk[m.id] = a.kind === 'frq' ? work[a.id + m.id] || null : undefined;
         var due = a.due_at ? Date.parse(a.due_at) + (m.extra_days || 0) * DAY : null;
         var lu = a.late_until ? Date.parse(a.late_until) + (m.extra_days || 0) * DAY : null;
-        st[m.id] = M.status(Object.assign({}, a, { due_at: due, late_until: lu }), m.summary, now, cur);
+        if(c && c.due_at){ due = Date.parse(c.due_at); if(lu && lu < due) lu = due; }   // more time for this student
+        st[m.id] = M.status(Object.assign({}, a, { due_at: due, late_until: lu, change: c, work: w && { at: w.at, score: w.graded ? { got: w.got, of: w.of } : null } }), m.summary, now, cur);
       });
       var done = mine.filter(function(m){ return st[m.id].state === 'done'; });
       // Grades after the assignment's rules (points, completion, late cut, missing as 0): M.grade.
-      var gr = {}; mine.forEach(function(m){ gr[m.id] = M.grade(a, st[m.id]); });
+      var gr = {}; mine.forEach(function(m){ gr[m.id] = M.grade(a, st[m.id], wk[m.id] && wk[m.id].graded ? { got: wk[m.id].got, of: wk[m.id].of } : null, ch[m.id]); });
+      var graded = mine.filter(function(m){ return wk[m.id] && wk[m.id].graded; });
       var scores = done.map(function(m){ return gr[m.id].f; }).filter(function(v){ return v != null; });
-      return Object.assign({}, a, { who: mine, st: st, gr: gr, open: Date.parse(a.opens_at) <= now,
+      return Object.assign({}, a, { who: mine, st: st, gr: gr, ch: ch, wk: wk, open: Date.parse(a.opens_at) <= now,
         n: { done: done.length, prog: mine.filter(function(m){ return st[m.id].state === 'progress'; }).length,
              not: mine.filter(function(m){ return st[m.id].state === 'not'; }).length, missing: mine.filter(function(m){ return st[m.id].state === 'missing'; }).length,
-             late: mine.filter(function(m){ return st[m.id].late; }).length, all: mine.length },
+             late: mine.filter(function(m){ return st[m.id].late; }).length, all: mine.length,
+             graded: graded.length, tograde: mine.filter(function(m){ return wk[m.id] && !wk[m.id].graded; }).length, topost: D.rules.post === 'now' ? 0 : graded.filter(function(m){ return !wk[m.id].posted; }).length },
         avg: scores.length ? scores.reduce(function(x, y){ return x + y; }, 0) / scores.length : null });
     });
+    // Each student's overall grade by the class's rules (Settings > Grades): LevlClassModel.overallGrade.
+    D.over = {}; D.members.forEach(function(m){ D.over[m.id] = M.overallGrade(D.rules, D.assign.filter(function(a){ return a.open && a.gr[m.id]; }).map(function(a){ return { a: a, gr: a.gr[m.id] }; })); });
     D.unitAvg = {}; order.forEach(function(u){ var ms = D.members.filter(function(m){ return m.summary; }); D.unitAvg[u] = ms.length ? ms.reduce(function(x, m){ return x + m.um[u]; }, 0) / ms.length : 0; });
   }
   function unitName(id){ var u = D.unitsById[id]; return u ? (u.n ? (course().unitWord || 'Unit') + ' ' + u.n : u.title) : id; }
@@ -288,12 +315,13 @@
   /* The help chip and unit on each class card: each class's report, worked out with the same rules as its class home
      (behind() is "falling behind"), one class at a time, then the open class's state put back. */
   function classHealth(list){
-    var keep = { rep: S.rep, cur: S.cur, D: D };
+    var keep = { rep: S.rep, cur: S.cur, D: D, grades: S.grades };
     return list.reduce(function(p, c){
       return p.then(function(){
-        return call('teach_class_report', { p_class: c.id }).then(function(rep){
+        return fetchClass(c.id).then(function(x){
+          var rep = x[0];
           if(!rep) return;
-          S.rep = rep;
+          S.rep = rep; S.grades = x[1];
           return curriculum().then(function(cur){
             S.cur = cur || { units: [], topics: [] }; D = {}; compute();
             var need = D.members.length ? behind().length : -1, unit = D.current ? unitLabel(D.current) : '';
@@ -306,7 +334,7 @@
           });
         }).catch(function(){});
       });
-    }, Promise.resolve()).then(function(){ S.rep = keep.rep; S.cur = keep.cur; D = keep.D; });
+    }, Promise.resolve()).then(function(){ S.rep = keep.rep; S.cur = keep.cur; D = keep.D; S.grades = keep.grades; });
   }
   function viewClasses(){
     var all = S.classes || [], list = all.filter(function(c){ return !c.archived; }), arch = all.filter(function(c){ return c.archived; });
@@ -367,6 +395,9 @@
   }
   function needs(){
     var out = [], now = Date.now();
+    D.assign.forEach(function(a){
+      if(a.n.tograde) out.push({ t: plural(a.n.tograde, 'answer') + ' to grade: ' + esc(a.title), s: '', b: '<a class="lp-btn gold sm" href="#grade/' + a.id + '">Grade</a>' });
+    });
     D.assign.forEach(function(a){
       if(!a.required || !a.open || !a.due_at) return;
       var due = Date.parse(a.due_at);
@@ -606,25 +637,33 @@
        is due and how many questions, then the bar with its key and "x% correct so far", the actions, and one box
        with tabs Students and Questions. Students: not started first, then started, then done by score. */
     var short = (a.due_at ? 'Due ' + day(Date.parse(a.due_at)) : 'No due date') + (a.kind === 'practice' && a.spec.count ? ' &middot; ' + a.spec.count + ' questions' : '') + (a.required ? '' : ' &middot; Optional');
+    var all = a.n.all || 1, nRemind = a.n.not + a.n.missing, isFrq = a.kind === 'frq';
+    if(isFrq) short = 'Free response &middot; ' + short.charAt(0).toLowerCase() + short.slice(1);
     var html = sband({ crumbs: classCrumbs([['Assignments', '#work'], [esc(a.title)]]), issue: classIssue(), title: esc(a.title), lede: short });
-    var all = a.n.all || 1, nRemind = a.n.not + a.n.missing;
-    var out = '<div class="d5-card tw-sum"><div class="lv-bar" role="img" aria-label="' + a.n.done + ' done, ' + a.n.prog + ' started, ' + nRemind + ' not started"><i style="width:' + (a.n.done / all * 100) + '%"></i><i class="p" style="width:' + (a.n.prog / all * 100) + '%"></i></div>' +
-      '<p class="tw-key"><i class="d"></i>Done ' + a.n.done + ' <i class="p"></i>Started ' + a.n.prog + ' <i class="n"></i>Not started ' + nRemind + (a.avg != null ? '<span class="tw-avg">' + pct(a.avg) + ' correct so far</span>' : '') + '</p></div>';
+    var bar = function(x, y, kx, ky, kz, av){ return '<div class="d5-card tw-sum"><div class="lv-bar" role="img" aria-label="' + x + ' ' + kx.toLowerCase() + ', ' + y + ' ' + ky.toLowerCase() + ', ' + nRemind + ' ' + kz.toLowerCase() + '"><i style="width:' + (x / all * 100) + '%"></i><i class="p" style="width:' + (y / all * 100) + '%"></i></div>' +
+      '<p class="tw-key"><span><i class="d"></i>' + kx + ' ' + x + '</span><span><i class="p"></i>' + ky + ' ' + y + '</span><span><i class="n"></i>' + kz + ' ' + nRemind + '</span>' + (av ? '<span class="tw-avg">' + av + '</span>' : '') + '</p></div>'; };
+    var pts = M.grading(a).points;
+    var out = isFrq ? bar(a.n.graded, a.n.tograde, 'Graded', 'To grade', 'Not turned in', a.avg != null ? 'Average ' + (a.avg * pts).toFixed(1) + ' of ' + pts : '')
+      : bar(a.n.done, a.n.prog, 'Done', 'Started', 'Not started', a.avg != null ? pct(a.avg) + ' correct so far' : '');
     var more = '<a href="#assign/edit/' + a.id + '">Edit</a>' + (a.kind !== 'frq' ? '<a href="#print/' + a.id + '">Print worksheet</a>' : '') + '<button type="button" data-csv="' + a.id + '">Export CSV</button>' +
       (isOwner() ? '<button type="button" class="tm-danger" data-del="' + a.id + '">Delete this assignment</button>' : '<p class="d5-mut" style="margin:6px 12px">Only the class’s owner can delete assignments.</p>');
-    out += '<div class="tm-acts">' + menu(nRemind ? 'Remind the ' + nRemind + ' who haven’t started' : 'Remind', '<div id="lvtSlotRemind"></div>', ' data-lvt-slot="lvtSlotRemind" hidden') +
+    out += '<div class="tm-acts">' + (a.n.tograde ? '<a class="lp-btn sm gold" href="#grade/' + a.id + '">Grade ' + plural(a.n.tograde, 'answer') + '</a>' : '') +
+      (a.n.topost ? '<button class="lp-btn sm ' + (a.n.tograde ? 'tm-line' : 'gold') + '" type="button" data-postg="' + a.id + '">Post ' + plural(a.n.topost, 'grade') + '</button>' : '') +
+      menu(nRemind ? 'Remind the ' + nRemind + (isFrq ? ' who haven’t turned it in' : ' who haven’t started') : 'Remind', '<div id="lvtSlotRemind"></div>', ' data-lvt-slot="lvtSlotRemind" hidden') +
       '<a class="lp-btn sm tm-line" href="#assign/edit/' + a.id + '">Edit</a>' + menu('Send grades', '<div id="lvtSlotGrades"></div>', ' data-lvt-slot="lvtSlotGrades" hidden') + menu('&hellip;', '<div class="tm-poplist">' + more + '</div>') + '</div>';
     var sc = function(v){ return v == null ? '' : '<b class="tw-sc ' + (v >= 0.8 ? 'g' : v >= 0.6 ? 'y' : 'r') + '">' + pct(v) + '</b>'; };
-    var rows = not.concat(prog).concat(done).map(function(m){ var x = st[m.id];
-      var pr = x.state === 'done' ? '<span class="tw-ok">Done' + (x.late ? ' (late)' : '') + '</span>' : x.state === 'progress' ? '<div class="lv-bar"><i class="p" style="width:' + Math.round(x.answered / (x.total || 1) * 100) + '%"></i></div><small>' + x.answered + ' of ' + x.total + ' answered</small>' : '<span class="tw-bad">' + (x.state === 'missing' ? 'Missing' : 'Not started') + '</span>';
-      return '<tr><td><a href="#s/' + m.id + '"><b>' + esc(m.name) + '</b></a></td><td data-l="Progress">' + pr + '</td><td data-l="Score">' + (a.gr[m.id] && a.gr[m.id].f != null ? '<b class="tw-sc ' + (a.gr[m.id].f >= 0.8 ? 'g' : a.gr[m.id].f >= 0.6 ? 'y' : 'r') + '"' + (a.gr[m.id].cut ? ' title="' + a.gr[m.id].cut + '% off for lateness"' : '') + '>' + M.gradeText(a, a.gr[m.id]) + '</b>' : x.state === 'progress' ? sc(x.score != null ? x.score : null) : '') + '</td><td data-l="Finished">' + (x.doneAt ? day(x.doneAt) : '') + '</td></tr>'; }).join('');
+    var exc = ms.filter(function(m){ return st[m.id].state === 'excused'; });
+    if(isFrq) done = done.filter(function(m){ return !a.wk[m.id].graded; }).concat(done.filter(function(m){ return a.wk[m.id].graded; }).sort(function(x, y){ return (a.gr[x.id].f || 0) - (a.gr[y.id].f || 0); }));
+    var rows = not.concat(prog).concat(done).concat(exc).map(function(m){ var x = st[m.id];
+      var w = isFrq && a.wk[m.id];
+      var pr = x.state === 'excused' ? '<span class="lv-tag">Excused</span>' : w ? (w.graded ? '<span class="tw-ok">Graded</span>' + (w.posted || D.rules.post === 'now' ? '' : ' <span class="lv-tag">Not posted</span>') : '<span class="lv-tag is-prog">To grade</span>') : isFrq ? '<span class="tw-bad">Not turned in</span>' : x.state === 'done' ? '<span class="tw-ok">Done' + (x.late ? ' (late)' : '') + '</span>' : x.state === 'progress' ? '<div class="lv-bar"><i class="p" style="width:' + Math.round(x.answered / (x.total || 1) * 100) + '%"></i></div><small>' + x.answered + ' of ' + x.total + ' answered</small>' : '<span class="tw-bad">' + (x.state === 'missing' ? 'Missing' : 'Not started') + '</span>';
+      return '<tr><td><a href="' + (w ? '#grade/' + a.id + '/' : '#s/') + m.id + '"><b>' + esc(m.name) + '</b></a></td><td data-l="' + (isFrq ? 'Status' : 'Progress') + '">' + pr + '</td><td data-l="Score">' + (a.gr[m.id] && a.gr[m.id].f != null ? '<b class="tw-sc ' + (a.gr[m.id].f >= 0.8 ? 'g' : a.gr[m.id].f >= 0.6 ? 'y' : 'r') + '"' + (a.gr[m.id].cut ? ' title="' + a.gr[m.id].cut + '% off for lateness"' : '') + '>' + M.gradeText(a, a.gr[m.id]) + '</b>' : x.state === 'progress' ? sc(x.score != null ? x.score : null) : '') + '</td><td data-l="' + (isFrq ? 'Turned in' : 'Finished') + '">' + (x.doneAt ? day(x.doneAt) + (isFrq && x.late ? ' <span class="tw-late">late</span>' : '') : '') + '</td></tr>'; }).join('');
     var tabs = [['students', 'Students (' + ms.length + ')']].concat(drill ? [['questions', 'Questions' + (items.length ? ' (' + items.length + ')' : '')]] : []);
     if(view !== 'questions' || !drill) view = 'students';
     out += '<div class="d5-card tw-work"><div class="tw-tabs" role="tablist">' + tabs.map(function(t){ return '<a role="tab" class="tw-tab" href="#a/' + a.id + (t[0] === 'questions' ? '/questions' : '') + '" aria-selected="' + (t[0] === view) + '">' + t[1] + '</a>'; }).join('') + '</div>';
     if(view === 'students'){
-      out += '<table class="tw-t"><thead><tr><th>Student</th><th>Progress</th><th>Score</th><th>Finished</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      out += '<table class="tw-t"><thead><tr><th>Student</th><th>' + (isFrq ? 'Status' : 'Progress') + '</th><th>Score</th><th>' + (isFrq ? 'Turned in' : 'Finished') + '</th></tr></thead><tbody>' + rows + '</tbody></table>';
       var timed = timedHtml(a); if(timed) out += '<div style="margin-top:18px">' + timed + '</div>';
-      out += '<div id="lvtSlotFrq" class="tm-slotfrq"></div>';
     } else {
       out += '<p class="tm-note">Most missed first. Tap a question to see what the class picked and who got it wrong.</p>' + struggleHtml('lvtQs', items);
     }
@@ -671,6 +710,7 @@
     // A new assignment starts with the class's latest late and missing rules, so a teacher sets them once.
     var last = (D.assign || []).filter(function(x){ return x.spec && x.spec.grading; }).sort(function(x, y){ return Date.parse(y.created_at || 0) - Date.parse(x.created_at || 0); })[0];
     if(last){ var lg = M.grading(last); d.gLate = lg.late; d.gFloor = lg.floor; d.gMiss = lg.missing; }
+    if(D.rules.set){ d.gLate = D.rules.late; d.gMiss = D.rules.missing; }   // Settings > Grades
     if(arg && arg.indexOf('edit/') === 0){
       var a = D.assign.filter(function(x){ return x.id === arg.slice(5); })[0];
       if(a){ var dueT = a.due_at ? Date.parse(a.due_at) : null;
@@ -833,7 +873,7 @@
       what = cellH('Unit test or full exam', selH('lvtUnit', [['', 'Full practice exam']].concat((course().unitExams === false ? [] : D.order).map(function(u){ return [u, esc(unitName(u) + ' test: ' + unitTitle(u))]; })), B.unit), 'Students take it on the course’s Exams page, timed as usual.');
     } else {
       var fs = (S.frqs || []).slice().sort(function(a, b){ return String(a.title).localeCompare(b.title); });
-      what = cellH('Free response', selH('lvtFrq', [['', 'Pick one']].concat(fs.map(function(f){ return [f.id, esc(f.title) + (f.points ? ' (' + f.points + ' points)' : '')]; })), B.frq), 'Students score it against the rubric; Premium students can use the AI grader.');
+      what = cellH('Free response', selH('lvtFrq', [['', 'Pick one']].concat(fs.map(function(f){ return [f.id, esc(f.title) + (f.points ? ' (' + f.points + ' points)' : '')]; })), B.frq), 'Students turn in their answer on the question page. You grade it with the rubric.');
     }
     var lateOpts = [[0, 'Not accepted'], [1, 'Up to 1 day late'], [2, 'Up to 2 days late'], [3, 'Up to 3 days late'], [7, 'Up to a week late']];
     if(B.late && !lateOpts.some(function(o){ return o[0] === B.late; })) lateOpts.push([B.late, 'Up to ' + plural(B.late, 'day') + ' late']);
@@ -962,15 +1002,17 @@
 
   /* ------------------------------------------------------------- students */
   /* Students: List, Gradebook and AP® skills are three views of one tab (owner 2026-11-08). */
-  function studentsFrame(view, lede, inner){
+  function studentsFrame(view, right, inner){
     var vs = [['#students', 'List', 'list'], ['#students/gradebook', 'Gradebook', 'gradebook']];
     if(M.isAp(S.rep.class.course)) vs.push(['#students/skills', 'AP&reg; skills', 'skills']);
     var miss = D.members.filter(function(m){ return D.assign.some(function(a){ return a.st[m.id] && a.st[m.id].state === 'missing'; }); }).length;
-    return sband({ crumbs: classCrumbs([['Students']]), issue: classIssue(), title: 'Students', lede: plural(D.members.length, 'student') + (miss ? ' &middot; ' + miss + ' with missing work' : '') }) +
-      body('<div class="tm-toolbar">' + views(vs, view) + (D.members.length ? '<button class="lp-btn sm tm-mline" type="button" data-csv="all">Export CSV</button>' : '') + '</div>' + inner) + '<div style="height:60px"></div>';
+    var gb = view === 'gradebook';   // its own title and buttons (right), owner 2026-12-15
+    return sband({ crumbs: classCrumbs(gb ? [['Students', '#students'], ['Gradebook']] : [['Students']]), issue: classIssue(), title: gb ? 'Gradebook' : 'Students', lede: plural(D.members.length, 'student') + (miss ? ' &middot; ' + miss + ' with missing work' : '') }) +
+      body('<div class="tm-toolbar' + (gb ? ' gx-tb' : '') + '">' + views(vs, view) + (gb ? '<div class="gx-r">' + right + '</div>' : D.members.length ? '<button class="lp-btn sm tm-mline" type="button" data-csv="all">Export CSV</button>' : '') + '</div>' + inner) + '<div style="height:60px"></div>';
   }
   function viewStudents(view){
     if(view === 'gradebook') return viewGrades();
+    if(view === 'mastery') return grading(function(g){ g.mastery(); });   // the gradebook's other side
     if(view === 'skills'){ if(M.isAp(S.rep.class.course)) return viewSkills(); location.replace('#students'); return; }
     /* Students, "Sortable table" (owner 2026-12-02, docs/teacher-redesign.md 8): required work, the current unit,
        overall and last active (only past 3 days); needs help first by default (missing work, then away over 3 days,
@@ -1033,37 +1075,14 @@
   }
 
   /* ------------------------------------------------------------- gradebook */
-  var GB_SORT = 'name';
-  function cell(a, m){
-    var s = a.st[m.id]; if(!s) return '<td><span class="lvt-c e">&ndash;</span></td>';
-    var late = s.late ? ' late' : '';
-    if(s.state === 'missing') return '<td><span class="lvt-c r">Missing</span></td>';
-    if(s.state === 'not') return '<td><span class="lvt-c e">' + (a.required && a.due_at && Date.parse(a.due_at) + (m.extra_days || 0) * DAY < Date.now() ? 'Not done' : '&middot;') + '</span></td>';
-    var tabs = s.tabs >= 3 ? ' <span class="tm-tabs" title="Left the tab ' + s.tabs + ' times during timed work">' + s.tabs + '&times;</span>' : '';
-    if(s.state === 'progress') return '<td><span class="lvt-c y' + late + '">' + (a.kind === 'mastery' ? pct(s.mastery) : s.answered + '/' + s.total) + '</span>' + tabs + '</td>';
-    var gr = a.gr && a.gr[m.id];
-    if(!gr || gr.f == null) return '<td><span class="lvt-c g' + late + '">Done</span></td>';
-    var k = gr.f >= 0.8 ? 'g' : gr.f >= 0.6 ? 'y' : 'r';
-    return '<td><span class="lvt-c ' + k + late + '"' + (gr.cut ? ' title="' + gr.cut + '% off for lateness"' : '') + '>' + M.gradeText(a, gr) + '</span>' + tabs + '</td>';
-  }
-  function avgFor(m){ var xs = D.assign.filter(function(a){ return a.required && a.st[m.id] && a.gr && a.gr[m.id]; }).map(function(a){ return a.gr[m.id].f; }).filter(function(v){ return v != null; });
-    return xs.length ? xs.reduce(function(x, y){ return x + y; }, 0) / xs.length : null; }
-  function viewGrades(){
-    var c = S.rep.class, as = D.assign.filter(function(a){ return a.open; }).slice().reverse().slice(-14);
-    var ms = D.members.slice().sort(function(a, b){ return GB_SORT === 'avg' ? (avgFor(b) || 0) - (avgFor(a) || 0) : a.name.localeCompare(b.name); });
-    var head = '<tr><th class="nm"><button class="tm-gb-sort" data-sort="name" type="button">Student</button></th><th><button class="tm-gb-sort" data-sort="avg" type="button">Average</button><small>required only</small></th>' + as.map(function(a){ return '<th><a href="#a/' + a.id + '" style="color:inherit;text-decoration:none">' + esc(a.title) + '</a><small>' + [a.required ? '' : 'optional', a.due_at ? day(Date.parse(a.due_at)) : ''].filter(Boolean).join(' &middot; ') + '</small></th>'; }).join('') + '</tr>';
-    var body = ms.map(function(m){ return '<tr><td class="nm"><a href="#s/' + m.id + '">' + esc(m.name) + '</a></td><td><b class="lvt-score" style="font-size:15px">' + pct(avgFor(m)) + '</b></td>' + as.map(function(a){ return cell(a, m); }).join('') + '</tr>'; }).join('');
-    var inner = as.length && ms.length ? '<p class="tm-note">Missing work counts as zero in the average; optional work never counts. Tap a name or an assignment to dig in.</p><div class="d5-card lvt-gb"><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
-        '<p class="d5-mut" style="margin-top:14px"><span class="lvt-c g">80%+</span> <span class="lvt-c y">60 to 79% or in progress</span> <span class="lvt-c r">under 60% or missing</span> <span class="lvt-c e late">late</span> <span class="tm-tabs">4&times;</span> left the tab during timed work</p>'
-      : '<div class="d5-card tm-empty"><p class="d5-lead">Nothing to grade yet</p><p class="d5-mut">Scores appear once students join and you assign work.</p></div>';
-    render(frame(studentsFrame('gradebook', '', inner), c.course), 'students');
-  }
+  function viewGrades(){ grading(function(g){ g.gradebook(); }); }
   function csv(rows){ return rows.map(function(r){ return r.map(function(v){ v = v == null ? '' : String(v); if(/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\n'); }
   function download(name, text){ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500); }
   function exportCsv(which){
+    if(which === 'mastery'){ download((S.rep.class.name + ' mastery').replace(/[^\w\- ]+/g, '').trim() + '.csv', csv(GR.masteryRows())); return; }
     var as = which === 'all' ? D.assign.filter(function(a){ return a.open; }).slice().reverse() : D.assign.filter(function(a){ return a.id === which; });
-    var rows = [['Student', 'Average (required)'].concat(as.map(function(a){ return a.title; }))];
-    D.members.forEach(function(m){ rows.push([m.name, avgFor(m) == null ? '' : Math.round(avgFor(m) * 100)].concat(as.map(function(a){ var s = a.st[m.id]; if(!s) return ''; var gq = a.gr && a.gr[m.id]; return gq && gq.f != null ? (M.grading(a).set || a.kind === 'frq' ? gq.got : Math.round(gq.f * 100)) + (s.late ? ' (late)' : '') : s.state === 'done' ? 'done' : s.state === 'progress' ? s.answered + '/' + s.total : s.state; }))); });
+    var rows = [['Student', 'Overall'].concat(D.rules.letters ? ['Letter'] : []).concat(as.map(function(a){ return a.title; }))];
+    D.members.forEach(function(m){ var ov = D.over[m.id].f; rows.push([m.name, ov == null ? '' : Math.round(ov * 100)].concat(D.rules.letters ? [M.letter(D.rules, ov)] : []).concat(as.map(function(a){ var s = a.st[m.id]; if(!s) return ''; var gq = a.gr && a.gr[m.id]; return gq && gq.f != null ? (M.grading(a).set || a.kind === 'frq' ? gq.got : Math.round(gq.f * 100)) + (s.late ? ' (late)' : '') : s.state === 'done' ? 'done' : s.state === 'progress' ? s.answered + '/' + s.total : s.state; }))); });
     download((S.rep.class.name + ' ' + (which === 'all' ? 'gradebook' : as[0].title)).replace(/[^\w\- ]+/g, '').trim() + '.csv', csv(rows));
   }
 
@@ -1084,11 +1103,12 @@
       return '<div class="lvt-ou' + (i === ci ? ' is-now' : '') + '"><span class="mv"><button type="button" data-up="' + i + '" aria-label="Move ' + esc(unitName(u)) + ' up"' + (i ? '' : ' disabled') + '>&#9650;</button><button type="button" data-down="' + i + '" aria-label="Move ' + esc(unitName(u)) + ' down"' + (i < o.order.length - 1 ? '' : ' disabled') + '>&#9660;</button></span>' +
         '<span><b>' + esc(unitName(u)) + ' &middot; ' + esc(unitTitle(u)) + '</b></span>' + tag + '<button class="lp-btn sm ghost" type="button" data-now="' + esc(u) + '">' + (i === ci ? 'Teaching now' : 'Set as now') + '</button></div>';
     }).join('');
-    var S6 = [['order', 'Unit order'], ['join', 'Join code'], ['class', 'Class details'], ['people', 'Co-teachers and department']]
+    var S6 = [['order', 'Unit order'], ['join', 'Join code'], ['class', 'Class details'], ['grades', 'Grades'], ['people', 'Co-teachers and department']]
       .concat(isOwner() ? [['connect', 'Google Classroom and LMS']] : []).concat([['school', 'Class Premium and paperwork']]);
     if(!S6.some(function(x){ return x[0] === sec; })) sec = 'order';
     var pane = '';
-    if(sec === 'order') pane = '<section class="d5-card"><p class="d5-mut" style="margin:0 0 14px">Put the units in the order you teach them and mark the one you’re on. Students can still study ahead on their own.</p><div class="lvt-order" data-reorder>' + rows + '</div>' +
+    if(sec === 'grades') pane = '<div id="lvtGrades"></div>';
+    else if(sec === 'order') pane = '<section class="d5-card"><p class="d5-mut" style="margin:0 0 14px">Put the units in the order you teach them and mark the one you’re on. Students can still study ahead on their own.</p><div class="lvt-order" data-reorder>' + rows + '</div>' +
       '<p class="lv-btns" style="margin-top:14px"><button class="lp-btn gold sm" type="button" data-saveorder="1">Save order</button><span class="lv-msg" id="lvtOMsg" role="status" style="margin:0"></span></p></section>';
     else if(sec === 'join') pane = '<section class="d5-card"><p class="d5-lead">Get students in</p><div class="d5-now" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 24px;margin-top:12px"><span class="lv-code" style="flex:1;color:#fff">' + esc(c.code) + '</span><button class="lp-btn gold sm" data-copy="link" type="button">Copy join link</button><button class="lp-btn sm tm-line" data-show="code" type="button">Show on screen</button></div>' +
       '<p class="lv-btns" style="margin-top:12px"><button class="lp-btn sm ghost" type="button" data-newcode="1">Make a new code</button><span class="d5-mut">The old code stops working; students already in stay.</span></p><p class="d5-mut" style="margin-top:10px">Ask students to pick <b>Continue with Google</b> and their school account when they join. It is one tap, and it is how Google Classroom recognizes them.</p><p class="lv-msg" id="lvtCMsg" role="status"></p></section>';
@@ -1107,7 +1127,7 @@
       '<p class="lv-btns"><a class="lp-btn sm ghost" href="' + deptHref() + '">Department view</a><span class="lv-msg" id="lvtDMsg" role="status" style="margin:0"></span></p></section>';
     else if(sec === 'connect') pane = '<div id="lvtIntS"></div>';
     else pane = premiumCard() + '<div id="lvtIntS"></div>';
-    var html = sband({ crumbs: classCrumbs([['Settings']]), issue: classIssue(), title: 'Class settings', lede: 'Your unit order drives every student’s path.' }) +
+    var html = sband({ crumbs: classCrumbs([['Settings']]), issue: classIssue(), title: 'Class settings', lede: sec === 'grades' ? '' : 'Your unit order drives every student’s path.' }) +
       body('<div class="tm-set"><nav class="tm-side" aria-label="Settings sections">' + S6.map(function(x){ return '<a class="tm-sidebtn" href="#settings' + (x[0] === 'order' ? '' : '/' + x[0]) + '"' + (x[0] === sec ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('') + '</nav>' +
         '<div class="tm-panes">' + pane + '</div></div><p class="tm-note" style="margin-top:14px">Family progress reports are on each student’s page.</p>') + '<div style="height:60px"></div>';
     render(frame(html, c.course), 'settings');
@@ -1538,7 +1558,7 @@
     else if(g('data-savename')){ patchClass({ name: document.getElementById('lvtCName').value }, 'lvtCMsg', 'Saved.'); }
     else if(g('data-archive')){ patchClass({ archived: !S.rep.class.archived }, 'lvtCMsg', 'Saved.'); }
     else if(g('data-delclass')){ if(confirm('Delete this class for good? Its assignments go too. Students keep their own progress.')) call('teach_delete_class', { p_class: CLASS_ID }).then(function(){ location.href = '/teach/'; }); }
-    else if(g('data-sort')){ GB_SORT = g('data-sort'); viewGrades(); }
+    else if(g('data-postg')){ t.disabled = true; call('teach_frq_post', { p_class: CLASS_ID, p_assignment: g('data-postg') }).then(function(){ return loadClass(); }).then(route, function(){ t.disabled = false; alert('That did not post. Try again.'); }); }
     else if(g('data-delann')){ if(confirm('Delete this announcement? Students stop seeing it.')) call('teach_delete_announcement', { p_id: g('data-delann') }).then(function(){ loadClass().then(route); }); }
     else if(g('data-cocode')){ if(!S.rep.class.coteach_code || confirm('Make a new co-teacher code? The old one stops working; co-teachers already in stay.')) call('teach_coteach_code', { p_class: CLASS_ID }).then(function(code){ if(!code){ alert('That did not work. Co-teachers may not be open yet.'); return; } loadClass().then(route); }); }
     else if(g('data-uncoteach')){ if(confirm('Remove this co-teacher? They stop seeing the class.')) call('teach_coteach_remove', { p_class: CLASS_ID, p_user: g('data-uncoteach') }).then(function(){ loadClass().then(route); }); }
@@ -1627,7 +1647,8 @@
     else if(head === 's') viewStudent(rest);
     else if(head === 'grades') location.replace('#students/gradebook');   // old links: Gradebook and Skills are views of Students now
     else if(head === 'skills') location.replace(M.isAp(S.rep.class.course) ? '#students/skills' : '#students');
-    else if(head === 'settings') viewSettings(rest);
+    else if(head === 'settings'){ if(rest === 'grades') grading(function(g){ viewSettings('grades'); g.settings(document.getElementById('lvtGrades')); }); else viewSettings(rest); }
+    else if(head === 'grade') grading(function(g){ g.grader(parts[1], parts[2]); });
     else if(head === 'topic') viewTopic(rest);
     else if(head === 'live') viewLive();
     else if(head === 'bank') viewBank();

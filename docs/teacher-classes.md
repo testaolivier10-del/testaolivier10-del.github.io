@@ -1,5 +1,8 @@
 # Teacher classes (status file)
 
+Free response grading, the gradebook and grade settings changed on 2026-12-15: `docs/grading-2026-12.md` is newer than this
+file wherever they differ (students turn in on the question page, not on join.html).
+
 Free classes for teachers: a teacher makes a class for one course (the ten AP® courses, EMT (NREMT), organic
 chemistry, A&P), students join with a code, the teacher assigns work and sees where every student struggles.
 Research report and owner decisions: the Claude doc "LevlPrep Teacher Interface: Research Report"; approved look: the
@@ -159,7 +162,7 @@ and work like that mockup.
 - Inner pages use the course inner tabs' short band (`sband()` in `teach.js`, `.tm-sb`), content pulled up over it
   (`.tm-body`). Only the signed-out landing keeps the big band (`band()`, `frame(..., true)`).
 - Tabs 7 to 5: Class, Assignments, Students, Live, Settings (+ Assign). Gradebook and AP® skills are views of Students
-  (`#students/gradebook`, `#students/skills`); old `#grades` and `#skills` links redirect.
+  (`#students/gradebook`, its Mastery side `#students/mastery`, `#students/skills`); old `#grades` and `#skills` links redirect.
 - Class home: today list, mastery by unit; rail with Students to check on and Tell the class (posted ones folded).
   "Where the work stands" and the hero Assign/Gradebook buttons are gone (they repeated the Assignments tab and the
   tabs). Join code is a small card in the band.
