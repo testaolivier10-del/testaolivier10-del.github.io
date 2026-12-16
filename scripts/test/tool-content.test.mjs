@@ -1284,14 +1284,38 @@ test('resonance v2: every form of every species is reachable by pushes, and a fi
   assert.notEqual(R.validate(ac, bad).code, 'octet');
 });
 
-test('resonance v2: Which is more stabilized keeps the old verdicts', () => {
-  const s = resModel(), M = s.OchemResonanceModel, C = s.OchemChem, Mol = s.OchemMolecules;
-  const j = (a, b) => M.judge(M.stabilization(C.fromMolecule(Mol.get(a))), M.stabilization(C.fromMolecule(Mol.get(b))));
-  assert.equal(j('acetate-ion', 'phenoxide').winner, 'a');
+test('resonance v2: Which is more stabilized grades only settled pairs, each right', () => {
+  const s = resModel(), M = s.OchemResonanceModel;
+  const sp = id => M.SPECIES.find(x => x.id === id);
+  const j = (a, b) => M.vetted(sp(a), sp(b));
+  /* 30 textbook pairs, the answer pinned here from the sources (OpenStax 2.5, 20.2, 22.5; MOC on octets and
+     resonance; conjugate acid pKa where the question is an anion), not from the tool's rules */
+  const PAIRS = [
+    ['acetate-ion', 'phenoxide', 'a'], ['acetate-ion', 'enolate', 'a'], ['enolate', 'allyl-anion', 'a'], ['nitrate', 'acetate-ion', 'a'],
+    ['nitrate', 'formate', 'a'], ['phenoxide', 'acetone-enolate', 'a'], ['phenoxide', 'enolate', 'a'], ['acac-anion', 'acetone-enolate', 'a'],
+    ['acetone-enolate', 'ester-enolate', 'a'], ['cyclohexanone-enolate', 'ester-enolate', 'a'], ['ester-enolate', 'allyl-anion', 'a'],
+    ['phenoxide', 'benzyl-anion', 'a'], ['nitronate', 'acetone-enolate', 'a'], ['allyl-anion', 'ethoxide', 'a'],
+    ['benzyl-cation', 'allyl-cation', 'a'], ['methoxymethyl-cation', 'allyl-cation', 'a'], ['aminomethyl-cation', 'methoxymethyl-cation', 'a'],
+    ['aminomethyl-cation', 'benzyl-cation', 'a'], ['guanidinium', 'aminomethyl-cation', 'a'], ['guanidinium', 'acetamidinium', 'a'],
+    ['acetamidinium', 'dimethylaminomethyl-cation', 'a'], ['guanidinium', 'prenyl-cation', 'a'], ['allyl-cation', 'tert-butyl-cation', 'a'],
+    ['pentadienyl-cation', 'allyl-cation', 'a'],
+    ['acetamide', 'methyl-acetate-res', 'a'], ['acetamide', 'enol', 'a'], ['dmf', 'vinyl-ether', 'a'], ['urea', 'anisole', 'a'],
+    ['methyl-carbamate', 'phenol', 'a'], ['enamine', 'vinyl-ether', 'a'], ['acetamide', 'enamine', 'a']
+  ];
+  for (const [a, b, w] of PAIRS) {
+    const v = j(a, b), v2 = j(b, a);
+    assert.ok(v && v2, `${a} vs ${b} is not graded`);
+    assert.equal(v.winner, w, `${a} vs ${b}`); assert.equal(v2.winner, w === 'a' ? 'b' : 'a', `${b} vs ${a}`);
+    assert.doesNotMatch(v.text, /—/, 'an em dash in student text');
+  }
   assert.equal(j('acetate-ion', 'phenoxide').rule, 'What the charge lands on');
-  assert.equal(j('enolate', 'allyl-anion').winner, 'a');
-  assert.equal(j('allyl-cation', 'acetate-ion').winner, 'tie');
-  assert.equal(j('benzyl-cation', 'allyl-cation').winner, 'a');
+  // not graded: textbooks do not settle these by resonance alone
+  for (const [a, b] of [['allyl-cation', 'acetate-ion'], ['crotyl-cation', 'allyl-cation'], ['prenyl-cation', 'allyl-cation'], ['benzene', 'acetamide'],
+      ['bicarbonate', 'acetate-ion'], ['carbonate', 'nitrate'], ['acetate-ion', 'formate'], ['ozone', 'nitromethane'], ['ethoxide', 'methoxide'],
+      ['cyclopentadienyl-anion', 'allyl-anion'], ['methyl-acetate-res', 'enol']]) assert.equal(j(a, b), null, `${a} vs ${b} should not be graded`);
+  const G = M.gradedPairs();
+  assert.ok(G.length >= 300, `only ${G.length} graded pairs`);
+  for (let i = 0; i < 100; i++) { const [a, b] = M.randomPair(); assert.notEqual(a, b); assert.ok(j(a, b), `${a} vs ${b} drawn but not graded`); }
 });
 
 /* ====================================================================== */
@@ -1529,8 +1553,6 @@ test('resonance depth: 60 species or more, each with the forms, major form and c
   for(const id of ['acetone-enolate', 'ester-enolate', 'cyclohexanone-enolate']) assert.deepEqual(pos(id).map(x => x.el + x.q), ['O-1'], id);
   assert.deepEqual(pos('methoxymethyl-cation').map(x => x.el + x.q), ['O1']);
   assert.deepEqual(pos('aminomethyl-cation').map(x => x.el + x.q), ['N1']);
-  // every pair the page draws is two different species, four in five with the same kind of charge
-  for(let i = 0; i < 50; i++){ const [a, b] = M.randomPair(); assert.notEqual(a, b); }
 });
 
 /* Depth (2026-12-16): Name the shape asks about every kind of central atom in the library, not 15 focus atoms. */

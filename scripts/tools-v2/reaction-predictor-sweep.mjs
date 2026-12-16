@@ -42,7 +42,7 @@ const THEMES = args.includes('--dark-only') ? ['dark'] : args.includes('--light-
 const PREMIUM = readFileSync(join(ROOT, 'assets/premium.js'), 'utf8').replace('function has(course) {', 'function has(course) { return true;');
 const b = await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome' });
 async function open(o) {
-  const ctx = await b.newContext({ viewport: { width: o.w, height: o.h }, serviceWorkers: 'block', deviceScaleFactor: 1, reducedMotion: o.motion ? 'no-preference' : 'reduce' });
+  const ctx = await b.newContext({ viewport: { width: o.w, height: o.h }, bypassCSP: true, serviceWorkers: 'block', deviceScaleFactor: 1, reducedMotion: o.motion ? 'no-preference' : 'reduce' });
   const page = await ctx.newPage(), errs = [];
   page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
   page.on('pageerror', e => errs.push('PAGEERROR ' + e.message));

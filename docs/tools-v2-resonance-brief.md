@@ -342,3 +342,30 @@ could not fit legibly at any turn (aniline, carbon dioxide, the tropylium cation
 - Run 2026-12-16 at all ten widths, light (the sweep's default) and dark (`THEME=dark`, new): 0 failures (155 or 156
   states, 1448 to 1452 checks a width). Six species were turned or drawn as a U to get there (`shape()`), and aniline,
   carbon dioxide and the tropylium cation were left out (no turn passed at every width).
+
+### Review 1 (2026-12-16, `/home/claude/review-depth-ochem/REVIEW.md`: BLOCK; done)
+- Must fix: the old judge, applied to the new species, graded about 126 of 606 same-charge pairs wrong (heteroatom
+  cations losing to all-carbon cations, enols beating amides, the ester enolate beating ketone enolates and so on).
+  **Which is more stabilized? now grades only a vetted order** (`TIER`, `CMP`, `ABOVE`, `vetted()`):
+  - anions by where the charge lands, with the conjugate acid's pKa: nitrate (three equal O, about −1.4) > the
+    carboxylates and nitrite (two equal O, about 3 to 5) > phenoxide, the acetylacetone enolate, the nitronate (about 9
+    to 10) > ketone and aldehyde enolates (about 17 to 20) > the ester enolate and the cyanomethyl anion (about 25) >
+    the all-carbon allylic and benzylic anions (about 40 or more);
+  - cations by full octets first, then nitrogen over oxygen, then spread: guanidinium > amidinium > the iminium ions
+    (aminomethyl, dimethylaminomethyl) > the oxocarbenium ion (methoxymethyl) > every all-carbon cation; among those
+    only benzyl and pentadienyl (three or four carbons) > allyl is graded;
+  - neutral molecules by the stronger donor and acceptor: amides, urea and the carbamate > esters and the acid, the
+    enamine, the enol and vinyl ether, anisole and phenol; the enamine > the enol and vinyl ether;
+  - and any species with resonance > one of the same kind with none.
+  Every other pair is shown with "This pair is not graded" (no call buttons): different kinds of charge, pairs inside
+  a tier, the substituted allylic cations against allyl, benzene against donors, carbonate and bicarbonate, cyanate,
+  the cyclopentadienyl anion, nitro, ozone and diazomethane. "About the same" is gone (no graded pair is a tie). Try
+  another pair and the page's own draws use only graded pairs: **336 graded pairs** (200 anion, 70 cation, 66
+  neutral). A test pins 31 textbook pairs both ways, 11 that must stay ungraded, and that every drawn pair is graded.
+  Sources: OpenStax Organic Chemistry 2.5 and 2.8 (pKa and the stability of the conjugate base), 20.2 (carboxylate
+  resonance), 22.5 (enolates: pKa about 19 to 20 for a ketone, about 25 for an ester; 9 for a 1,3-dicarbonyl), 21
+  (amide resonance and the C–N barrier); Master Organic Chemistry, "Resonance structures should have full octets" and
+  "Five key factors that influence acidity" (charge on oxygen, delocalization).
+- Should fix: "?" now says where the alkyl tie break differs from textbooks (only alkyl carbons count, so the
+  pentadienyl cation's middle form stays equal; ranking a carbanion's forms by substitution is a rule fewer textbooks
+  state); logged in `docs/ochem-needs-author.md` (res-depth-alkyl).

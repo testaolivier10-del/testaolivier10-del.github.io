@@ -436,25 +436,104 @@
     });
   }
 
-  /* A new pair: four times in five two species with the same kind of charge (two anions, two cations or two neutral
-     ones), so the question has an answer; otherwise any two (the answer can then be "about the same"). Never the
-     pair just shown. */
-  function chargeOf(sp){ var st = stOf(sp), t = 0; Object.keys(st.atoms).forEach(function(k){ t += C.formalCharge(st, k); }); return t < 0 ? -1 : t > 0 ? 1 : 0; }
-  var SIGN = {};
-  function signOf(sp){ if(!(sp.id in SIGN)) SIGN[sp.id] = chargeOf(sp); return SIGN[sp.id]; }
-  function randomPair(a0, b0){
-    for(var t = 0; t < 50; t++){
-      var a = SPECIES[Math.floor(Math.random() * SPECIES.length)], same = Math.random() < 0.8;
-      var pool = SPECIES.filter(function(x){ return x !== a && (!same || signOf(x) === signOf(a)); });
-      var b = pool[Math.floor(Math.random() * pool.length)];
-      if(b && !((a.id === a0 && b.id === b0) || (a.id === b0 && b.id === a0))) return [a.id, b.id];
+  /* ---- Which is more stabilized: a vetted order (review 2026-12-16) -------------------------------------------
+     The old judge (below) ranks by the engine's rules and goes wrong once heteroatoms donate: it makes an all-carbon
+     cation beat an iminium ion, an enol beat an amide, an ester enolate beat a ketone enolate. So a pair is graded only
+     where the textbooks settle it: two species of the same kind whose tiers are ordered below (conjugate acid pKa for
+     the anions; full octets, then nitrogen over oxygen, then how far the charge spreads, for the cations; the stronger
+     donor and the better acceptor for neutral molecules), or a species with resonance against one with none (by
+     definition). Every other pair is shown, not graded. Sources: docs/tools-v2-resonance-brief.md ("Compare"). */
+  var TIER = {
+    // anions: where the charge can go, with the conjugate acid's pKa (the textbook measure)
+    a1: { kind: -1, d: 'shares the charge over three equivalent oxygens', pk: 'about −1.4 (HNO₃)' },
+    a2: { kind: -1, d: 'shares the charge between two equivalent oxygens', pk: 'about 3 to 5' },
+    a3: { kind: -1, d: 'puts the charge mostly on oxygen and spreads it further (over a ring, a second carbonyl or a second oxygen)', pk: 'about 9 to 10' },
+    a4: { kind: -1, d: 'puts the charge on one oxygen and one carbon (an enolate of a ketone or aldehyde)', pk: 'about 17 to 20' },
+    a5: { kind: -1, d: 'gets less help than a ketone enolate', pk: 'about 25' },
+    a6: { kind: -1, d: 'can move the charge only over carbons', pk: 'about 40 or more' },
+    // cations: full octets first, then nitrogen over oxygen, then how far it spreads
+    c1: { kind: 1, d: 'shares the + over three equivalent nitrogens, every atom with an octet in each form' },
+    c2: { kind: 1, d: 'shares the + over two equivalent nitrogens, every atom with an octet' },
+    c3: { kind: 1, d: 'has a form with every atom at an octet (N⁺=C), nitrogen giving its lone pair' },
+    c4: { kind: 1, d: 'has a form with every atom at an octet (O⁺=C), but oxygen gives its pair less readily than nitrogen' },
+    c5: { kind: 1, d: 'keeps the + on carbon in every form, a carbon short of an octet each time' },
+    c5a: { kind: 1, d: 'keeps the + on carbon, spread over three or four carbons' },
+    c5b: { kind: 1, d: 'keeps the + on carbon, shared by only two carbons' },
+    // neutral: a lone pair given to a π bond
+    n1: { kind: 0, d: 'is an amide type: nitrogen gives its pair to a C=O, and the carbonyl oxygen takes the negative charge well (the C–N bond barely rotates, a barrier of about 15 to 20 kcal/mol)' },
+    n2: { kind: 0, d: 'is an ester or acid: oxygen gives its pair to the C=O less readily than nitrogen does' },
+    n3: { kind: 0, d: 'is an enamine: nitrogen gives its pair, but to a C=C, so the negative charge lands on carbon' },
+    n4: { kind: 0, d: 'gives an oxygen pair to a C=C: oxygen is the weaker donor and carbon takes the negative charge' },
+    n5: { kind: 0, d: 'gives an oxygen pair to a benzene ring, where only ring carbons take the negative charge' }
+  };
+  var CMP = {
+    'nitrate': 'a1', 'acetate-ion': 'a2', 'formate': 'a2', 'propanoate': 'a2', 'nitrite': 'a2',
+    'phenoxide': 'a3', 'acac-anion': 'a3', 'nitronate': 'a3',
+    'enolate': 'a4', 'acetone-enolate': 'a4', 'butanone-enolate': 'a4', 'propanal-enolate': 'a4', 'cyclohexanone-enolate': 'a4',
+    'ester-enolate': 'a5', 'cyanomethyl-anion': 'a5',
+    'allyl-anion': 'a6', 'crotyl-anion': 'a6', 'pentadienyl-anion': 'a6', 'cyclohexenyl-anion': 'a6', 'benzyl-anion': 'a6',
+    'guanidinium': 'c1', 'acetamidinium': 'c2', 'aminomethyl-cation': 'c3', 'dimethylaminomethyl-cation': 'c3', 'methoxymethyl-cation': 'c4',
+    'benzyl-cation': 'c5a', 'pentadienyl-cation': 'c5a', 'allyl-cation': 'c5b',
+    'methallyl-cation': 'c5', 'crotyl-cation': 'c5', 'prenyl-cation': 'c5', 'cyclohexenyl-cation': 'c5',
+    'acetamide': 'n1', 'formamide': 'n1', 'dmf': 'n1', 'n-methylacetamide': 'n1', 'n-methylformamide': 'n1', 'dimethylacetamide': 'n1', 'urea': 'n1', 'methyl-carbamate': 'n1',
+    'methyl-acetate-res': 'n2', 'methyl-formate': 'n2', 'acetic-acid-res': 'n2', 'enamine': 'n3', 'enol': 'n4', 'vinyl-ether': 'n4', 'anisole': 'n5', 'phenol': 'n5'
+  };
+  // a tier's words, made specific for a species where the tier's general words would not fit it
+  var DESC = { 'ester-enolate': 'gets less help than a ketone enolate: the ester’s own OCH₃ lone pair competes for the carbonyl',
+    'cyanomethyl-anion': 'puts the charge on carbon and on a nitrile nitrogen, which takes a negative charge less well than a carbonyl oxygen' };
+  // one form only (no resonance at all), by kind
+  var NONE = { 'ethoxide': -1, 'methoxide': -1, 'tert-butyl-cation': 1, 'isopropyl-cation': 1 };
+  // ordered tier pairs, higher first
+  var ABOVE = {};
+  (function(){
+    function o(h, l){ ABOVE[h + '>' + l] = 1; }
+    var an = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6'];
+    an.forEach(function(h, i){ an.slice(i + 1).forEach(function(l){ o(h, l); }); });
+    var ca = ['c1', 'c2', 'c3', 'c4'];
+    ca.forEach(function(h, i){ ca.slice(i + 1).concat(['c5', 'c5a', 'c5b']).forEach(function(l){ o(h, l); }); });
+    o('c5a', 'c5b');
+    ['n2', 'n3', 'n4', 'n5'].forEach(function(l){ o('n1', l); });
+    o('n3', 'n4');
+  })();
+  /* The pinned verdict for two species, or null (not graded). */
+  function vetted(spA, spB){
+    if(!spA || !spB || spA.id === spB.id) return null;
+    var ta = CMP[spA.id], tb = CMP[spB.id], na = NONE[spA.id], nb = NONE[spB.id];
+    var ka = ta ? TIER[ta].kind : na, kb = tb ? TIER[tb].kind : nb;
+    if(ka == null || kb == null || ka !== kb) return null;
+    if((na != null) !== (nb != null)){
+      return { winner: na != null ? 'b' : 'a', rule: 'Resonance at all',
+        text: 'One of these delocalizes and the other does not. A charge stuck on a single atom has nothing helping it; a charge that can be drawn in more than one place is spread over all of them at once.' };
     }
-    return [SPECIES[0].id, SPECIES[1].id];
+    if(na != null) return null;
+    var w = ABOVE[ta + '>' + tb] ? 'a' : ABOVE[tb + '>' + ta] ? 'b' : null;
+    if(!w) return null;
+    var hi = w === 'a' ? spA : spB, lo = w === 'a' ? spB : spA, th = TIER[CMP[hi.id]], tl = TIER[CMP[lo.id]];
+    var rule = ka < 0 ? 'What the charge lands on' : ka > 0 ? (/^c[1-4]$/.test(CMP[hi.id]) && /^c5/.test(CMP[lo.id]) ? 'Full octets first' : /^c5/.test(CMP[hi.id]) ? 'How far it spreads' : 'The better donor') : 'The better donor and acceptor';
+    var text = hi.label + ' ' + (DESC[hi.id] || th.d) + '; ' + lo.label + ' ' + (DESC[lo.id] || tl.d) + '.' +
+      (ka < 0 ? ' The better the charge is spread, the weaker its conjugate acid: pKa ' + th.pk + ' against ' + tl.pk + '.' : '');
+    return { winner: w, rule: rule, text: text };
+  }
+  var GRADED = null;
+  function gradedPairs(){
+    if(GRADED) return GRADED;
+    GRADED = [];
+    SPECIES.forEach(function(a, i){ SPECIES.slice(i + 1).forEach(function(b){ if(vetted(a, b)) GRADED.push([a.id, b.id]); }); });
+    return GRADED;
+  }
+  /* A new graded pair, in random order, never the pair just shown. */
+  function randomPair(a0, b0){
+    var G = gradedPairs();
+    for(var t = 0; t < 50; t++){
+      var p = G[Math.floor(Math.random() * G.length)], pr = Math.random() < 0.5 ? [p[0], p[1]] : [p[1], p[0]];
+      if(!((pr[0] === a0 && pr[1] === b0) || (pr[0] === b0 && pr[1] === a0))) return pr;
+    }
+    return G[0].slice();
   }
   var view = {};
   window.OchemResonanceModel = { view: view, key: R.key, rankForms: rankForms, hybridOf: hybridOf, kekule: kekule, arrowsBetween: arrowsBetween,
     pathTo: pathTo, completable: completable, stabilization: stabilization, judge: judge, fraction: fraction, SPECIES: SPECIES,
-    GROUPS: GROUPS, stOf: stOf, nameOf: nameOf, formsOf: formsOf, alkylFit: alkylFit, randomPair: randomPair };
+    GROUPS: GROUPS, stOf: stOf, nameOf: nameOf, formsOf: formsOf, alkylFit: alkylFit, randomPair: randomPair, vetted: vetted, gradedPairs: gradedPairs, CMP: CMP };
 
   /* ====================================================================== */
   /* The page                                                                */
@@ -1254,7 +1333,7 @@
       html += '<p>' + (S.rk[0].tag === 'equal'
         ? esc(undash(cmpTxt.text)) + ' So the charge is not hopping between them: it is spread across ' + (S.rk.length === 2 ? 'both' : 'all ' + S.rk.length) + ' positions at once, and each carries a share.'
         : (S.rk[S.rk.length - 1].rule === 'alkyl'
-          ? 'By the charge rules these forms tie: the same charge on carbon in each. What separates them is the carbon it sits on. Alkyl groups give electron density to a carbocation and crowd a carbanion, so a positive charge is better on the more substituted carbon and a negative charge on the less substituted one. The major form puts it there.'
+          ? 'By the charge rules these forms tie: the same charge on carbon in each. What separates them is the carbon it sits on. Alkyl groups give electron density to a carbocation and crowd a carbanion, so a positive charge is better on the more substituted carbon and a negative charge on the less substituted one. The major form puts it there. (This tool counts only alkyl groups, carbons with single bonds; a textbook may count every carbon on the charged one, which would call the pentadienyl cation’s middle form secondary and major. The charge is in fact shared equally there, so the tool keeps those forms equal. Ranking a carbanion’s forms by substitution is the same rule turned around, and fewer textbooks state it.)'
           : S.rk[S.rk.length - 1].rule === 'ring'
           ? 'By the charge rules these forms tie. The ones that keep the benzene ring as three alternating double bonds count for more, so they are the major forms here.'
           : esc(undash(R.compare(S.rk[S.rk.length - 1].st, S.rk[0].st).text)) + ' The real molecule resembles the major form most; the others still contribute.')) + '</p>';
@@ -1359,14 +1438,18 @@
     cmp.guess = null;
   }
   function cmpPanel(){
-    var va = cmp.a && cmp.b ? judge(stabilization(cmp.a.st, cmp.a.sp), stabilization(cmp.b.st, cmp.b.sp)) : null;
+    var va = cmp.a && cmp.b ? vetted(cmp.a.sp, cmp.b.sp) : null;
     var h = '<div class="rs2-picks"><select class="tselect" id="rsCmpA" aria-label="First species">' + cmpOptions(cmp.a && cmp.a.id) + '</select>' +
       '<span class="rs2-vs">vs</span><select class="tselect" id="rsCmpB" aria-label="Second species">' + cmpOptions(cmp.b && cmp.b.id) + '</select></div>';
-    if(cmp.guess === null){
+    if(!va){
+      // a pair the textbooks do not settle by resonance alone (another kind of charge, or rules that pull both ways)
+      h += '<p class="rs2-ask">This pair is not graded: ' + (cmp.a && cmp.b && cmp.a.id === cmp.b.id ? 'it is the same species twice.' : 'resonance alone does not settle it (a different kind of charge, or rules that pull both ways). Pick another, or try a graded pair.') + '</p>' +
+        '<div class="trow rs2-row"><button type="button" class="tchip" id="rsCmpAgain">Try another pair</button></div>';
+    } else if(cmp.guess === null){
       h += '<p class="rs2-ask">Which is more stabilized by resonance? Call it first; the reasoning comes after.</p>' +
+        '<p class="tmuted rs2-note">Only pairs the textbooks settle are graded: two anions by where the charge lands (the conjugate acid’s pKa), two cations by full octets, then nitrogen over oxygen, then spread, two neutral molecules by the stronger donor and acceptor.</p>' +
         '<div class="trow rs2-row"><button type="button" class="btn-press" data-guess="a">' + esc(cmp.a.label) + '</button>' +
-        '<button type="button" class="btn-press" data-guess="b">' + esc(cmp.b.label) + '</button>' +
-        '<button type="button" class="tchip" data-guess="tie">About the same</button></div>';
+        '<button type="button" class="btn-press" data-guess="b">' + esc(cmp.b.label) + '</button></div>';
     } else {
       var right = cmp.guess === va.winner, name = va.winner === 'tie' ? 'neither' : (va.winner === 'a' ? cmp.a.label : cmp.b.label);
       var sa = stabilization(cmp.a.st, cmp.a.sp), sb = stabilization(cmp.b.st, cmp.b.sp);
@@ -1390,7 +1473,7 @@
       var pr = randomPair(cmp.a && cmp.a.id, cmp.b && cmp.b.id);
       setSide('a', pr[0]); setSide('b', pr[1]); cmpPanel(); crossPaint(); syncState();
     });
-    studio.task({ kicker: 'Test yourself', title: 'Which is more stabilized?', todo: cmp.guess === null ? 'Look at the two, then make your call.' : (cmp.guess === va.winner ? 'Right. Each is now drawn as its real molecule.' : 'Not quite. Each is now drawn as its real molecule.'), tone: cmp.guess === null ? null : (cmp.guess === va.winner ? 'good' : 'bad') }, 'quiz');
+    studio.task({ kicker: 'Test yourself', title: 'Which is more stabilized?', todo: !va ? 'Not graded: pick another pair.' : cmp.guess === null ? 'Look at the two, then make your call.' : (cmp.guess === va.winner ? 'Right. Each is now drawn as its real molecule.' : 'Not quite. Each is now drawn as its real molecule.'), tone: !va || cmp.guess === null ? null : (cmp.guess === va.winner ? 'good' : 'bad') }, 'quiz');
   }
   function crossPaint(){
     if(K.reduced() || !G.mainA.animate){ paintAll(); return; }

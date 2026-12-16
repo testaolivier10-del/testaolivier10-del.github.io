@@ -1397,7 +1397,11 @@ Equal-scoring forms with the charge on carbon are ranked by alkyl groups on that
 but-2-enyl and 3-methylbut-2-enyl cations' more substituted forms are major; the but-2-enyl anion's primary form is
 major. The pentadienyl ions and the cyclohexenyl ions stay equal. The cyclohexadienyl cation (an arenium ion) is not
 offered: this rule would make its C1 and C5 forms major over C3, where textbooks draw three equal forms.
-- **Status:** decided for the owner.
+Where it differs from textbooks (review 2026-12-16): a textbook ranks a carbocation form by every carbon on the charged
+carbon, so it would call the pentadienyl cation's C3 form secondary and major; the tool counts only sp3 carbons and
+keeps the three equal (the Hückel charge is a third on C1, C3 and C5). Ranking a carbanion's forms by substitution
+(the but-2-enyl anion's primary form major) is an extrapolation few textbooks state. "?" says both.
+- **Status:** decided for the owner; for a person to confirm.
 
 ### res-depth-cyanomethyl: where the cyanomethyl anion's charge sits
 The engine makes the N⁻ (ketenimine) form major by electronegativity, the same rule as for an enolate. Some texts
@@ -1409,3 +1413,21 @@ Not built: the library has one stereocenter. Add chiral molecules (2-butanol, al
 with checked CIP priorities, then a drill: a random stereocenter at a random view, call R or S, the Explore reading as
 the answer.
 - **Status:** open (next step).
+
+### res-depth-compare: which pairs "Which is more stabilized?" grades (review 2026-12-16)
+Only a vetted order is graded (`docs/tools-v2-resonance-brief.md`, Review 1): 336 pairs. Not graded, for a person to
+add if the course wants them: the substituted allylic cations against allyl (more substituted is more stable overall,
+but not by resonance), benzene against the neutral donors (aromatic stabilization against donor resonance), carbonate
+and bicarbonate against the carboxylates, the cyclopentadienyl anion (aromatic) against other anions, and pairs inside
+a tier (acetate against formate, urea against an amide).
+- **Status:** decided for the owner.
+
+### rp-depth-dbu: DBU gives the Zaitsev alkene (review 2026-12-16)
+Before the review DBU, flagged bulky, gave the Hofmann alkene like KOtBu. It now gives Zaitsev (it is used because it
+does not attack carbon, and mostly gives the more substituted alkene); only KOtBu forces Hofmann. Path calls unchanged.
+- **Status:** decided for the owner.
+
+### rp-depth-allylic-alkoxide: 3-bromocyclohexene with an alkoxide (review 2026-12-16)
+Called E2 major (the secondary rule), but an allylic secondary halide gives much substitution with alkoxides. Shown,
+never graded, like the neopentyl forcing solvolysis (now contested too).
+- **Status:** open; for a person to set the share.

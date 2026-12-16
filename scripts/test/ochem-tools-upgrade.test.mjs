@@ -298,7 +298,7 @@ test('reaction predictor: a substrate with one possible alkene is not labelled Z
       assert.equal(p.alkene, null, `${tag}: one alkene, labelled ${p.alkene}`);
       assert.doesNotMatch(p.productNote, /small enough/, `${tag}`);
     } else {
-      assert.equal(p.alkene, p.major === 'E2' && c.rgt.bulky ? 'Hofmann' : 'Zaitsev', tag);
+      assert.equal(p.alkene, p.major === 'E2' && c.rgt.hofmann ? 'Hofmann' : 'Zaitsev', tag);
     }
   }
 });
@@ -353,7 +353,7 @@ test('reaction predictor v2: every frame of every flask is a real structure, and
         assert.equal(last.B[k2('a', S.beta.c)], 2, tag + ': no double bond to the beta carbon');
         const pr = R.productOf(c.sub, c.rgt, path);
         if (path === p.major && p.alkene) assert.equal(pr.kind, p.alkene, tag + ': the tray alkene is not the verdict alkene');
-        if (path === 'E2' && c.rgt.bulky && S.m.beta.b2) assert.equal(S.beta, S.m.beta.b2, tag + ': a bulky base took the inner hydrogen');
+        if (path === 'E2' && c.rgt.hofmann && S.m.beta.b2) assert.equal(S.beta, S.m.beta.b2, tag + ': tert-butoxide took the inner hydrogen');
       }
       n++;
     }
@@ -382,6 +382,14 @@ test('reaction predictor depth: every path has a deep pool over every leaving gr
       if (path !== 'No reaction') assert.ok(R.productOf(c.sub, c.rgt, path), c.id + ': no product drawn');
     }
   }
+  // review 2026-12-16: forcing neopentyl solvolysis and an allylic secondary halide with an alkoxide are not graded
+  for (const c of [].concat(...Object.values(P))) {
+    assert.ok(!(c.sub.sk === 'neopentyl' && c.rgt.nu <= 1 && c.rgt.base <= 1 && c.heat), c.id + ': forcing neopentyl solvolysis graded');
+    assert.ok(!(c.sub.sk === 'cyhexenbr' && c.rgt.base >= 3 && !c.rgt.bulky && R.predict(c).major !== 'No reaction'), c.id + ': allylic secondary + alkoxide graded');
+  }
+  // the ring bonus for every leaving group on cyclohexyl
+  const rg = id => R.REAGENTS.find(r => r.id === id), aprot = R.SOLVENTS.find(x => x.id === 'aprotic');
+  for (const lg of ['', '.cl', '.i', '.ots']) { const c = { sub: R.findSub('cyhexbr' + lg), rgt: rg('ome'), solvent: aprot, heat: false }; assert.equal(R.mixture(c, R.predict(c))[0].pct, 95, 'cyhexbr' + lg); }
   // the rearranging skeletons are in the SN1 and E1 pools, with their rearranged products
   for (const path of ['SN1', 'E1']) for (const sk of ['imbbr', 'tbmebr']) {
     const c = P[path].find(x => x.sub.sk === sk); assert.ok(c, `${sk} not in ${path}`);
@@ -394,6 +402,9 @@ test('reaction predictor depth: every path has a deep pool over every leaving gr
     const f = R.drawFlask(recent, null, rnd);
     assert.ok(!recent.includes(f.id), `repeat inside 40: ${f.id}`);
     assert.ok(f.sname, f.id + ': no solvent named');
+    // a strong base is never named in acetone or acetonitrile, DBU never in water or methanol
+    if (f.rgt.base >= 3) assert.ok(!/acetone|acetonitrile/.test(f.sname), f.id + ' in ' + f.sname);
+    if (f.rgt.id === 'dbu') assert.ok(!/water|methanol/.test(f.sname), f.id + ' in ' + f.sname);
     recent.push(f.id); if (recent.length > 40) recent.shift();
     seen[R.predict(f).major] = (seen[R.predict(f).major] || 0) + 1;
   }

@@ -35,7 +35,7 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const BASE = 'http://127.0.0.1:' + server.address().port;
 const launch = () => chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome' });
 async function open(browser, o) {
-  const ctx = await browser.newContext({ viewport: { width: o.w, height: o.h }, serviceWorkers: 'block', deviceScaleFactor: 1, colorScheme: o.dark ? 'dark' : 'light' });
+  const ctx = await browser.newContext({ viewport: { width: o.w, height: o.h }, bypassCSP: true, serviceWorkers: 'block', deviceScaleFactor: 1, colorScheme: o.dark ? 'dark' : 'light' });
   const page = await ctx.newPage(), errs = [];
   page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   page.on('pageerror', e => errs.push('PAGEERROR ' + e.message));

@@ -90,6 +90,7 @@
     { id: 'mebubr', cls: '3', n: '2-{x}-2-methylbutane', f: 'CH₃C{L}(CH₃)CH₂CH₃', sub: '(CH₃)₂C({X})CH₂CH₃', zaitsev: '(CH₃)₂C=CHCH₃', hofmann: 'CH₂=C(CH₃)CH₂CH₃',
       note: 'Tertiary with two different beta positions, which makes it the substrate that separates a small base from a bulky one: they give different alkenes.' },
     { id: 'mepentbr', cls: '3', n: '3-{x}-3-methylpentane', f: 'CH₃CH₂C{L}(CH₃)CH₂CH₃', sub: '(CH₃CH₂)₂C({X})CH₃', zaitsev: 'CH₃CH=C(CH₃)CH₂CH₃', hofmann: 'CH₂=C(CH₂CH₃)₂',
+      zaitsevEZ: '3-Methylpent-2-ene forms as (E) and (Z) isomers, both trisubstituted; the tray draws one of them.',
       note: 'Tertiary, with ethyl and methyl beta carbons. A small base takes an inner CH₂ hydrogen (3-methylpent-2-ene, trisubstituted); a bulky base takes a methyl hydrogen (2-ethylbut-1-ene).' },
     { id: 'mecyhexbr', cls: '3', n: '1-{x}-1-methylcyclohexane', f: 'CH₃C₆H₁₀{L}', sub: 'CH₃C₆H₁₀–{X}', zaitsev: '1-methylcyclohexene', hofmann: 'methylenecyclohexane', ring: 6, me: true,
       note: 'Tertiary on a ring. No SN2. A small base takes a ring hydrogen and gives the more substituted 1-methylcyclohexene; a bulky base takes a methyl hydrogen and gives methylenecyclohexane.' },
@@ -131,7 +132,7 @@
     { id:'oet',  name:'NaOEt',       x:'OEt', nu:3, base:3, bulky:false, kind:'Strong base, strong nucleophile' },
     { id:'ome',  name:'NaOMe',       x:'OMe', nu:3, base:3, bulky:false, kind:'Strong base, strong nucleophile' },
     { id:'acet', name:'NaC≡CH',      x:'C≡CH', nu:3, base:3, bulky:false, protic:'gone', kind:'Strong base, strong nucleophile (an acetylide)' },
-    { id:'otbu', name:'KOtBu',       x:'OtBu',nu:1, base:3, bulky:true,  kind:'Strong base, bulky, poor nucleophile' },
+    { id:'otbu', name:'KOtBu',       x:'OtBu',nu:1, base:3, bulky:true, hofmann:true, kind:'Strong base, bulky, poor nucleophile' },
     { id:'dbu',  name:'DBU',         x:null,  nu:0, base:3, bulky:true,  kind:'Strong base, not a nucleophile at all' },
     { id:'sh',   name:'NaSH',        x:'SH',  nu:4, base:1, bulky:false, kind:'Excellent nucleophile, weak base' },
     { id:'sme',  name:'NaSCH₃',      x:'SCH₃', nu:4, base:1, bulky:false, kind:'Excellent nucleophile, weak base' },
@@ -314,6 +315,9 @@
         : 'Nothing worth writing down. The reagent is too weak a nucleophile to attack, and with no beta hydrogen and no possible carbocation there is no other pathway.';
     } else if(sub.cls === '1-hindered'){
       out.major = 'No reaction';
+      /* weak nucleophile, protic solvent, heat: these are the forcing conditions the verdict describes, where it
+         slowly reacts with a methyl shift (review 2026-12-16): shown, never graded */
+      if(weakBoth && solv.id === 'protic' && heat) out.contested = true;
       out.verdict = 'Very slow, so effectively nothing under these conditions. This is the trap: counting carbons says primary and therefore SN2, but the neighboring quaternary carbon blocks the approach (SN2 here is tens of thousands of times slower than on 1-bromopropane), and there is no beta hydrogen on it to eliminate. ' +
         'Forced under SN1 conditions (long heating in a protic solvent, or a silver salt to pull the bromide off), it does react, but not as neopentyl: a methyl shifts as the bromide leaves, giving a tertiary cation, so the products are rearranged (2-methylbut-2-ene and a tert-pentyl ether or alcohol).';
     } else if(sub.cls === '1'){
@@ -366,8 +370,10 @@
         out.verdict = 'E2, decisively. A bulky strong base on a secondary carbon has no realistic route to the carbon itself.';
       } else if(strongBase){
         out.major = 'E2'; out.minor = 'SN2';
+        // an allylic secondary halide gives much substitution with an alkoxide; the share is not settled (needs-author)
+        if(sub.allylic) out.contested = true;
         out.verdict = 'E2 major, SN2 minor. This is the case that trips people up: the reagent is a good nucleophile as well, so SN2 really does compete — but on a secondary carbon a strong base takes the beta proton more often than it attacks the crowded carbon.' +
-          (heat ? (sub.id === 'cyhexbr' && solv.id === 'aprotic' ? ' Heating would widen that gap further, but here it is already at the top of the bands this tool shows.' : ' Heating widens that gap further.') : '') +
+          (heat ? (skOf(sub) === 'cyhexbr' && solv.id === 'aprotic' ? ' Heating would widen that gap further, but here it is already at the top of the bands this tool shows.' : ' Heating widens that gap further.') : '') +
           (solv.id === 'aprotic' ? ' A polar aprotic solvent makes the base stronger still, so even more of it goes to E2.' : '');
       } else if(r.nu >= 2){
         out.major = 'SN2'; out.minor = null;
@@ -428,7 +434,7 @@
       /* Zaitsev unless the base is too bulky to reach the more substituted
          side — which is the entire reason anyone teaches Hofmann. */
       var oneAlkene = sub.hofmann === sub.zaitsev;
-      var useHofmann = out.major === 'E2' && r.bulky && !oneAlkene;
+      var useHofmann = out.major === 'E2' && r.hofmann && !oneAlkene;
       out.product = useHofmann ? sub.hofmann : sub.zaitsev;
       /* Only one alkene can form when every beta hydrogen gives the same
          double bond (1-bromopropane, bromocyclohexane, tert-butyl bromide).
@@ -436,9 +442,11 @@
          "small enough to choose", was wrong on both counts. */
       out.alkene = oneAlkene ? null : (useHofmann ? 'Hofmann' : 'Zaitsev');
       out.productNote = oneAlkene
-        ? 'The only alkene this substrate can make: every beta hydrogen gives the same double bond, so the Zaitsev/Hofmann question does not arise' + (r.bulky ? ', and the bulky base changes nothing here.' : '.')
+        ? 'The only alkene this substrate can make: every beta hydrogen gives the same double bond, so the Zaitsev/Hofmann question does not arise' + (r.hofmann ? ', and the bulky base changes nothing here.' : '.')
         : useHofmann
         ? 'The Hofmann product — the LESS substituted alkene. A bulky base cannot get at the crowded, more substituted beta position, so it takes a proton from the accessible end instead. With an alkyl halide, this is the usual situation where Zaitsev loses.'
+        : r.id === 'dbu'
+        ? 'The Zaitsev product, the more substituted alkene. DBU is chosen because it does not attack carbon; its basic nitrogen sits in a flat ring and reaches an inner hydrogen well enough, so it mostly gives the Zaitsev alkene. The bulky base that forces the Hofmann alkene is tert-butoxide.'
         : 'The Zaitsev product — the more substituted alkene, which is the more stable one, and the one you get whenever the base is small enough to choose.' +
           (sub.zaitsevEZ ? ' ' + sub.zaitsevEZ : '');
     }
@@ -488,7 +496,7 @@
        add to it (review round 1: setting it after them made heat do nothing here). */
     if(s.sub.cls === '2' && out.major === 'E2' && out.minor === 'SN2'){
       lead = 80; why.push('on a secondary carbon a strong base takes the beta proton about four times in five');
-      if(s.sub.id === 'cyhexbr'){ lead += 10; why.push('a ring carbon is more crowded still'); }
+      if(skOf(s.sub) === 'cyhexbr'){ lead += 10; why.push('a ring carbon is more crowded still'); }
     }
     if(s.heat){
       if(isElim(out.major)){ lead += 12; why.push('heat widens the elimination’s lead'); }
@@ -733,7 +741,7 @@
     if(path === 'E1' || path === 'E2'){
       var alk = ALKENE[sk]; if(!alk) return null;
       if(path === 'E1' && alk.r){ var sr = parseAny(alk.r); return sr ? { st: sr, name: 'rearranged alkene', kind: null, rearranged: true, formula: sub.shift.z } : null; }
-      var hof = path === 'E2' && rgt.bulky && !!alk.h;
+      var hof = path === 'E2' && rgt.hofmann && !!alk.h;
       var rs = parseAny(hof ? alk.h : alk.z);
       var kind = alk.h ? (hof ? 'Hofmann' : 'Zaitsev') : null;
       return rs ? { st: rs, name: kind ? kind + ' alkene' : 'alkene', kind: kind, formula: hof ? sub.hofmann : sub.zaitsev } : null;
@@ -1028,7 +1036,7 @@
     });
     next('hold', 520, null, { names: 'start' });
     var A = m.by.a.p, rA = 'r0', shiftAt = null, shiftAx = null;
-    var betaKey = (path === 'E2' && rgt.bulky && m.beta.b2) ? 'b2' : 'b1', beta = m.beta[betaKey];
+    var betaKey = (path === 'E2' && rgt.hofmann && m.beta.b2) ? 'b2' : 'b1', beta = m.beta[betaKey];
     // a bond a step makes is known to the molecule from the start (order 0 until that step)
     function link(a, b){ if(!m.bonds.some(function(x){ return key2(x.a, x.b) === key2(a, b); })) m.bonds.push({ a: a, b: b, o: 0 }); }
     // the leaving group leaves along its bond's axis (on a ring, a little toward the viewer, so it passes in front of the ring)
@@ -1182,12 +1190,18 @@
     rnd = rnd || Math.random;
     var r = c.rgt.id;
     if(c.solvent.id === 'protic'){
-      var own = { h2o: 'water', meoh: 'methanol', etoh: 'ethanol', acoh: 'acetic acid', oet: 'ethanol', ome: 'methanol', otbu: 'tert-butanol' }[r];
+      var own = { h2o: 'water', meoh: 'methanol', etoh: 'ethanol', acoh: 'acetic acid', oet: 'ethanol', ome: 'methanol', otbu: 'tert-butanol', dbu: 'ethanol' }[r];
       return own || PROTIC_NAMES[Math.floor(rnd() * PROTIC_NAMES.length)];
     }
     var p = predict(c);
     if((p.major === 'E1' || p.minor === 'E1') && c.rgt.base === 0 && c.rgt.nu >= 2) return 'DMSO';
     if(r === 'i') return 'acetone';
+    /* a strong base never in acetone or acetonitrile (it would take their α hydrogen or add to them): an acetylide in
+       DMSO, DMF, THF or liquid ammonia; KOtBu and DBU in DMSO, DMF or THF; hydroxide and alkoxides in DMSO or DMF */
+    var pick = function(list){ return list[Math.floor(rnd() * list.length)]; };
+    if(r === 'acet') return pick(['DMSO', 'DMF', 'THF', 'liquid ammonia']);
+    if(r === 'otbu' || r === 'dbu') return pick(['DMSO', 'DMF', 'THF']);
+    if(c.rgt.base >= 3) return pick(['DMSO', 'DMF']);
     return APROTIC_NAMES[Math.floor(rnd() * APROTIC_NAMES.length)];
   }
   var PATH_W = [['SN1', 0.225], ['SN2', 0.225], ['E1', 0.225], ['E2', 0.225], ['No reaction', 0.1]];
@@ -1239,7 +1253,9 @@
         intro: 'Substrate, reagent, solvent, heat: which mechanism wins?',
         make: function(recent){
           /* the path first (the four, equally), then a flask from the pool for it (not one of the recent ids) */
-          var pick = drawFlask(recent, ['SN1', 'SN2', 'E1', 'E2']), res = predict(pick);
+          var pick = drawFlask(recent, ['SN1', 'SN2', 'E1', 'E2']);
+          if(!pick) return null;
+          var res = predict(pick);
           pick._id = pick.id;
           if(!pick) return null;
 

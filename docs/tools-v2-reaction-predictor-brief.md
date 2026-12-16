@@ -341,8 +341,8 @@ What changed
 | SN1 | 296 | 66 | 18 | 80 / 80 / 80 / 56 | 32 |
 | SN2 | 2004 | 60 | 15 | 516 / 516 / 456 / 516 | 0 (both skeletons' SN2 flasks are unrearranged) |
 | E1 | 232 | 58 | 16 | 64 / 64 / 64 / 40 | 32 |
-| E2 | 1372 | 70 | 19 | 376 / 376 / 376 / 244 | 0 |
-| No reaction | 576 | 86 | 23 | 148 / 148 / 144 / 136 | 0 |
+| E2 | 1316 | 70 | 19 | see review fixes below | 0 |
+| No reaction | 560 | 86 | 23 | see review fixes below | 0 |
 Each flask then gets one of several solvent names, so the text varies further. 300 seeded draws with the page's memory
 of 40 never repeat inside the window and bring up every answer (test).
 
@@ -388,3 +388,15 @@ of 40 never repeat inside the window and bring up every answer (test).
 - Run 2026-12-16 at all ten widths (360 to 1920), light and dark: 0 failures (178 to 190 states and 2136 to 2172 checks
   a width; 1280 was run again after the browser was closed under load the first time). `check-site`, `check-weight`,
   `build-tool-pages --check` and `check-tool-use` pass.
+
+### Review 1 (2026-12-16, `/home/claude/review-depth-ochem/REVIEW.md`: BLOCK; every item done in one pass)
+- Must fix: neopentyl with a weak nucleophile, heated, protic (the forcing conditions its own verdict describes, a
+  methyl shift) is now contested, never graded. The solvent names never put a strong base in acetone or acetonitrile:
+  an acetylide in DMSO, DMF, THF or liquid ammonia; KOtBu and DBU in DMSO, DMF or THF; hydroxide and alkoxides in
+  DMSO or DMF; DBU's protic solvent is ethanol (never water or methanol). Tested over 300 draws.
+- Should fix: the cyclohexyl ring bonus now reads the skeleton (`skOf`), so the Cl, I and OTs cyclohexyl substrates get
+  it too (tested). DBU now gives the Zaitsev alkene (its own product note says why); only KOtBu (`hofmann: true`)
+  forces Hofmann, in the verdict, the tray and the 3D run. 3-Bromocyclohexene with a small strong base (allylic
+  secondary: much substitution with alkoxides) is contested, never graded. 3-Methylpent-2-ene has an (E)/(Z) note. The
+  quiz's null check comes before the flask is used. The three sweeps set `bypassCSP: true`.
+- Pools after the fixes: SN1 296, SN2 2004, E1 232, E2 1316, No reaction 560.
