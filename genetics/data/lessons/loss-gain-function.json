@@ -1,0 +1,73 @@
+{
+ "topic": "loss-gain-function",
+ "hook": "One gene, two opposite families. In the first, a mutation in <i>PCSK9</i> leads to high cholesterol and early heart disease. In the second, a mutation in the same gene leads to low cholesterol and fewer heart attacks. The gene is the same. The direction of the change is not.",
+ "prereq": [
+  {
+   "q": "A nonsense mutation sits early in a gene. What does the allele usually make?",
+   "options": [
+    "A short protein that does not work",
+    "A longer protein",
+    "A protein with one changed amino acid"
+   ],
+   "correct": 0,
+   "why": "The ribosome stops at the new stop codon, so most of the protein is missing.",
+   "review": "point-mutations"
+  },
+  {
+   "q": "What does haploinsufficiency mean?",
+   "options": [
+    "One working copy does not make enough product",
+    "The organism has one set of chromosomes",
+    "One allele is never transcribed"
+   ],
+   "correct": 0,
+   "why": "Half the normal amount is too little, so losing one copy shows.",
+   "review": "dominance-multiple-alleles"
+  }
+ ],
+ "figure": {
+  "figure": "loss-gain-function-dosage",
+  "caption": "A heterozygote for a null allele has half the activity. Whether it shows depends on how much is needed."
+ },
+ "chain": [
+  {
+   "cause": "One of two copies is lost",
+   "effect": "the cell has about half the normal amount of protein"
+  },
+  {
+   "cause": "Half is enough for most genes",
+   "effect": "most loss of function alleles are recessive"
+  },
+  {
+   "cause": "Half is too little, or the mutant protein spoils the normal one",
+   "effect": "the loss shows in the heterozygote"
+  },
+  {
+   "cause": "The mutant protein is too active or does something new",
+   "effect": "the allele is dominant, and a normal copy does not help"
+  }
+ ],
+ "ideas": [
+  "<b>Null</b> means no function. <b>Hypomorph</b> means some. Put the allele over a deletion to tell them apart.",
+  "Three roads to dominance: <b>haploinsufficiency, dominant negative, gain of function</b>.",
+  "A dominant negative leaves less activity than a missing copy does: $\\left(\\frac{1}{2}\\right)^n$ for a group of $n$ subunits.",
+  "The same exact change in many unrelated people suggests a gain of function.",
+  "<b>Reversion</b> undoes the mutation. <b>Suppression</b> adds a second one that makes up for it.",
+  "Cross the recovered strain to wild type. If mutant offspring come back, the first mutation was still there."
+ ],
+ "misconception": {
+  "wrong": "If a mutation is dominant, the mutant protein must be more active.",
+  "right": "A dominant allele can also be a loss. With haploinsufficiency half the product is too little. With a dominant negative the bad subunits spoil the good ones."
+ },
+ "check": [
+  "gen-loss-gain-function-1",
+  "gen-loss-gain-function-2",
+  "gen-loss-gain-function-4",
+  "gen-loss-gain-function-5",
+  "gen-loss-gain-function-13",
+  "gen-loss-gain-function-15",
+  "gen-loss-gain-function-17",
+  "gen-loss-gain-function-19"
+ ],
+ "summary": "Ask what one copy of the allele does. Null alleles do nothing and hypomorphs do a little. Both are usually recessive, because half the product is enough. A mutation is dominant when half is too little, when the mutant protein spoils the normal one, or when it has too much or new activity. A strain that looks normal again is a true revertant only if the mutant trait never comes back in a cross."
+}
