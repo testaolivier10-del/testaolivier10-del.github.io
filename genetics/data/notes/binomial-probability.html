@@ -37,16 +37,16 @@
 <h2>"At least" and "at most"</h2>
 <p>These questions cover several totals. Different totals cannot happen together, so add them, or subtract the ones you do not want from 1. Choose whichever takes fewer terms.</p>
 <div class="worked">
-<p><b>Worked problem: at least two of four.</b> An <i>Rr</i> pea plant self-fertilizes. You open a pod with four seeds. What is the chance that at least two are wrinkled (<i>rr</i>)?</p>
-<p><b>1.</b> "At least two" means 2, 3 or 4. The other totals are 0 and 1, which is fewer terms.</p>
-<p><b>2. None:</b> $\left(\frac{3}{4}\right)^{4} = \frac{81}{256}$.</p>
-<p><b>3. Exactly one:</b> $4 \times \frac{1}{4} \times \left(\frac{3}{4}\right)^{3} = \frac{108}{256}$.</p>
-<p><b>4. Subtract:</b> $1 - \frac{81}{256} - \frac{108}{256} = \frac{67}{256}$, about 0.26.</p>
+<p><b>Worked problem: at least two of six.</b> An <i>Rr</i> pea plant self-fertilizes. You open a pod with six seeds. What is the chance that at least two are wrinkled (<i>rr</i>)?</p>
+<p><b>1.</b> "At least two" means 2, 3, 4, 5 or 6. The other totals are 0 and 1, which is far fewer terms.</p>
+<p><b>2. None:</b> $\left(\frac{3}{4}\right)^{6} = \frac{729}{4096}$.</p>
+<p><b>3. Exactly one:</b> $6 \times \frac{1}{4} \times \left(\frac{3}{4}\right)^{5} = \frac{1458}{4096}$.</p>
+<p><b>4. Subtract:</b> $1 - \frac{729}{4096} - \frac{1458}{4096} = \frac{1909}{4096}$, about 0.47.</p>
 </div>
 
 <h2>What small families really look like</h2>
-<figure id="fig-bars" data-fig="binomial-probability-bars"><figcaption>Families of four children, each affected with chance 1/4. The expected 3 : 1 split is the tallest bar, and still the minority.</figcaption></figure>
-<p>Fewer than half of these families have exactly one affected child. Nearly a third have none. A family with two or three affected children can easily come from a 1/4 chance, and a family with none does not show that the parents lack the allele. Ratios such as 3 : 1 show up in large numbers of offspring, not in single families.</p>
+<figure id="fig-bars" data-fig="binomial-probability-bars"><figcaption>Families of six children, each affected with chance 1/4. One affected child is the tallest bar, and still the minority.</figcaption></figure>
+<p>Only about a third of these families have exactly one affected child, and nearly a fifth have none. A family with three or four affected children can easily come from a 1/4 chance, and a family with none does not show that the parents lack the allele. A 3 : 1 split of six children would be 1.5 affected, which no family can have. Ratios such as 3 : 1 show up in large numbers of offspring, not in single families.</p>
 <p>The bars also explain a question that students often get wrong. A couple already has one child with PKU. What is the chance for the next child? Still 1/4. The formula describes families before any child is born. Once a child is here, that part is settled, and the next birth is a fresh draw.</p>
 
 <h2>When the formula fits</h2>
