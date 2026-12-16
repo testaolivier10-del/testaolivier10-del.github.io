@@ -27,6 +27,12 @@ Range: give each tool the range its concept needs. Some concepts need a few well
 others need practice that does not run out (arrow pushing needs every mechanism type in the course, generated or
 built by the student, not a menu of 5). Decide this in the plan and say why.
 
+Depth, not just breadth (owner 2026-12-16): where a concept needs practice that does not run out, every kind of
+problem in it must have that depth on its own. Many mechanism types with one or three examples each is still a menu:
+a student practising SN1 must get a new SN1 problem every time for as long as they keep going (different substrates,
+leaving groups, nucleophiles, solvents, rings), drawn from a generated pool of dozens to hundreds per kind, never the
+same few. The plan states the pool size per kind, and the review counts it.
+
 The new user test (blocking in every build and review): a tester who has never seen the tool opens it cold and must
 be able to answer, for every screen and every state: what do I do first; what does each option do; does the layout
 make sense; can I get anywhere and back without getting stuck. Any "I don't know", unclear label ("Check yourself,
