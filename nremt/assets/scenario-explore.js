@@ -1073,6 +1073,8 @@
     }
     var T_CHANGE = 1150;
     function show(id, user){
+      // a new patient for this call each time it opens (o.vary: assets/scenario-vary.js); Start over and Back keep it
+      if(o.vary && id !== St.id && SC.some(function(s){ return s.id === id; })) o.vary(SC, id);
       var c = SC.filter(function(s){ return s.id === id; })[0];
       if(!c) return false;
       clearTimers(); St.busy = false; St.pend = null;
