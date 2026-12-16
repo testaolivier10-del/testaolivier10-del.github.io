@@ -233,7 +233,7 @@
     var list = opts(r, O(pick.items), wrong);
     return { type: 'strand', topic: 'inversions-translocations', practice: '3', level: 'analyze', diff: 3, conf: c, g: g, options: list, answer: canon(text(pick.items)),
       text: 'Which chromatid comes out of this crossover?', todo: 'The crossover falls ' + betw(c, g) + '. ○ is the centromere.',
-      hints: ['Put a finger on one end of a chromatid that crosses. Follow it to the crossover, switch to the other color, and keep going the same way round.', 'From the ' + it(c.seq[0] === 'o' ? '○' : c.seq[0]) + ' end of the normal one: ' + it(text(mk(0, c.seq.slice(0, g + 1)))) + ', then switch. The next one you meet is ' + it(show(1, c.seq[g + 1])) + '.'],
+      hints: ['Put a finger on one end of a chromatid that crosses. Follow it to the crossover, switch to the other color, and keep going the same way round.', 'From the ' + it(c.seq[0] === 'o' ? '○' : c.seq[0]) + ' end of the normal one: ' + it(text(mk(0, c.seq.slice(0, g + 1)))) + ', then switch. The next one you meet is ' + it(show(1, c.seq[g + 1])) + '. An answer can be read from either end.'],
       solution: ['Start on the normal homolog: ' + it(text(mk(0, c.seq.slice(0, g + 1)))) + ', then the crossover.', 'Keep going the same way on the inverted one, to its end: ' + it(text(X[1].items)) + '.', 'The other recombinant is what is left: ' + it(text(X[2].items)) + '.', 'Result: ' + (X[1].fate.kind === 'two' || X[1].fate.kind === 'none' ? 'one has two centromeres and one has none.' : 'one has ' + dupText(X[1].fate.twice, X[1].fate.none) + ', the other has ' + dupText(X[2].fate.twice, X[2].fate.none) + '.')] };
   }
   function genFate(r){

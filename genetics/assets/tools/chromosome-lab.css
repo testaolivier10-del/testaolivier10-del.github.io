@@ -73,5 +73,7 @@
   .cl-bar.is-kinds{width:calc(100% - 10px);gap:5px;} .cl-bar.is-kinds .cl-b{flex:1 1 0;padding:0 4px;font-size:14px;}
   .cl-bar2 .cl-b.is-seg{padding:0 11px;font-size:14px;} .cl-bar2{gap:5px;}
 }
-@media (max-width:379px){ .cl-bar2 .cl-b.is-seg{padding:0 8px;font-size:13px;} .cl-bar.is-kinds .cl-b{font-size:13px;} }
+@media (max-width:379px){ .cl-bar2 .cl-b.is-seg{padding:0 4px;font-size:13px;} .cl-bar.is-kinds .cl-b{font-size:13px;} }
 @media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
+/* answered on a small screen: the verdict sits under the picture, then only the right option */
+@media (max-width:999.98px){ .cl-form.is-done .cl-op.is-off{display:none;} }

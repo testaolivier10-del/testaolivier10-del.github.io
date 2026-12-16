@@ -132,15 +132,16 @@
       G = { W: W, H: H, wide: W >= 860, nar: W < 560 };
       var row1 = S.q ? 0 : 54, two = S.tab === 're' && !S.q && window.innerWidth < 1200;
       // the tree: three rows of cells that share the height
-      var R = (H - row1 - 30 - 2 * 26 - 12) / 5.5; R = Math.min(R, 100);
+      var kid = V.child != null ? 20 : 0, R = (H - row1 - 30 - 2 * 26 - 12 - kid) / 5.5; R = Math.min(R, 100);
       var t = G.t = { R: R, w: R * 0.112, rt: Math.min(R * 2, W * 0.36), rm: Math.min(R * 1.75, W * 0.235), rg: Math.min(R * 1.3, W * (W >= 860 ? 0.098 : 0.114)) };
-      var sp = Math.max(0, (H - row1 - 12 - 30 - 5.5 * R) / 2); sp = Math.min(sp, 46); var y0 = row1 + 8 + Math.max(0, (H - row1 - 50 - 5.5 * R - 2 * sp) / 2);
+      var sp = Math.max(0, (H - row1 - 12 - 30 - kid - 5.5 * R) / 2); sp = Math.min(sp, 46); var y0 = row1 + 8 + Math.max(0, (H - row1 - 50 - kid - 5.5 * R - 2 * sp) / 2);
       t.yt = y0 + R; t.ym = t.yt + 2 * R + sp; t.yg = t.ym + R + sp + R * 0.75; t.gs = 0.78;
       var sx = G.wide ? 0.21 : 0.25; t.xt = W / 2; t.xm = [W * sx, W * (1 - sx)]; var d = G.wide ? Math.min(W * 0.105, t.rg + 16) : W * 0.125; t.xg = [t.xm[0] - d, t.xm[0] + d, t.xm[1] - d, t.xm[1] + d];
-      t.len = [R * 0.88, R * 0.54]; t.row = [-R * 0.31, R * 0.48]; if(V.kind === 'tree' && V.P === 1) t.row = [0, 0];
+      t.len = [R * 0.78, R * 0.46]; t.row = [-R * 0.36, R * 0.53]; // a clear gap: two pairs, never one long chromosome
+       if(V.kind === 'tree' && V.P === 1) t.row = [0, 0];
       t.dx = t.w * 2.75; t.r = clamp(R * 0.115, 8, 11);
       // the pairing zone above, the gametes below
-      var b1 = S.q ? 0 : two ? 104 : 58, grid = W < 700, gh = grid ? 2 * 96 : 132, zr = G.z = { y0: b1 + 4, y1: H - gh - 6 };
+      var b1 = S.q ? 0 : two ? 104 : 58, grid = W < 800, gh = grid ? 2 * 96 : 132, zr = G.z = { y0: b1 + 4, y1: H - gh - 6 };
       zr.cx = W / 2; zr.cy = (zr.y0 + zr.y1) / 2; zr.h = zr.y1 - zr.y0; zr.hw = Math.min(W / 2 - 8, 430); zr.ws = clamp(zr.h / 34, 7.5, 9.5); zr.rd = clamp(zr.h / 27, 9, 11.5);
       G.sl = [0, 1, 2, 3].map(function(i){ return grid ? { x: W * (i % 2 ? 0.75 : 0.25), y: H - gh + 36 + (i >> 1) * 96, rx: W / 4 - 8, ry: 33 } : { x: W * (i + 0.5) / 4, y: H - gh + 48, rx: Math.min(W / 8 - 10, 158), ry: 45 }; });
       bgCv = null; statCv = null; SPR = {}; SCL = dpr; build(); place(); paint();
@@ -229,7 +230,7 @@
       }
       if(gam){
         V.ch.forEach(function(q){ drawX(q.h, q.gx, q.gy, t.gs, 0, q.k); });
-        for(i = 0; i < 4; i++){ var lb = X.nLabel(V.r.gam[i], V.P), y = t.yg + t.R * 0.75 + 15; pill(cx, t.xg[i], y, lb, { bad: lb !== 'n', s: tiny ? 13 : 15, font: font, a: V.sign == null ? 1 : V.sign, max: G.W / 4 - 2 }); if(V.child === i) label(cx, t.xg[i], t.yg - t.R * 0.75 - (G.nar ? 6 : 8), 'to the child', { s: 13, w: 900, font: font, c: dark() ? '#FFD2A6' : '#8F3C00' }); }
+        for(i = 0; i < 4; i++){ var lb = X.nLabel(V.r.gam[i], V.P), y = t.yg + t.R * 0.75 + 15; pill(cx, t.xg[i], y, lb, { bad: lb !== 'n', s: tiny ? 13 : 15, font: font, a: V.sign == null ? 1 : V.sign, max: G.W / 4 - 2 }); if(V.child === i) label(cx, t.xg[i], y + 21, 'to the child', { s: 13, w: 900, font: font, c: dark() ? '#FFD2A6' : '#8F3C00' }); }
       }
     }
 
@@ -353,7 +354,7 @@
       });
       if(V.old){ cx.save(); cx.globalAlpha = 1 - V.oldT; V.old.forEach(function(o){ drawIn(o, 1, 1); }); cx.restore(); }
       if(V.show) V.O.forEach(function(o){ if(o.p2){ var t = flyOf(o); if(t > 0) drawIn(o, t, flyOf(o) === 1 && V.fly === 1 ? V.fate : V.still && V.still.indexOf(o.i) >= 0 ? 1 : 0); } });
-      if(V.show) G.sl.forEach(function(sl, k){ var o = V.O.filter(function(q){ return q.sl === k; })[0]; if(!o || !o.fate) return; var a = V.still && V.still.indexOf(o.i) >= 0 ? 1 : V.fate; if(a > 0) pill(cx, sl.x, sl.y + sl.ry + 14, signOf(o), { bad: !o.fate.ok, good: o.fate.ok, s: G.nar ? 13 : 15, font: font, a: a, max: G.W / (G.W < 700 ? 2 : 4) - 4 }); });
+      if(V.show) G.sl.forEach(function(sl, k){ var o = V.O.filter(function(q){ return q.sl === k; })[0]; if(!o || !o.fate) return; var a = V.still && V.still.indexOf(o.i) >= 0 ? 1 : V.fate; if(a > 0) pill(cx, sl.x, sl.y + sl.ry + 14, signOf(o), { bad: !o.fate.ok, good: o.fate.ok, s: G.nar ? 13 : 15, font: font, a: a, max: G.W / (G.W < 800 ? 2 : 4) - 4 }); });
     }
     function signOf(o){ var f = o.fate; return f.kind === 'two' ? 'two centromeres: breaks' : f.kind === 'none' ? 'no centromere: lost' : f.kind === 'dup' ? X.dupText(f.twice, f.none) : 'balanced'; }
     function flyOf(o){ return V.still && V.still.indexOf(o.i) >= 0 ? 1 : clamp(V.fly * 1.25 - (o.sl || 0) * 0.08, 0, 1); }
@@ -414,9 +415,9 @@
       function after(){ changed(); if(!tourM.active()) cue2.show(); }
       changed(true);
     }
-    function tapPair(p){ var q = S.q, st = q ? q.st : EM; if(q && q.done) return; st.mi[p] = st.mi[p] ? 0 : 1; if(!q) st.ran = true; cue.hide(true); cue2.hide(true); V = keep(st); V.pop = 1; if(q){ q.touched(); V.ask = true; play(0, TL); } else play(0); changed(); tour.did('tap');
+    function tapPair(p){ var q = S.q, st = q ? q.st : EM; if(q && q.done) return; st.mi[p] = st.mi[p] ? 0 : 1; if(!q) st.ran = true; cue.hide(true); cue2.hide(true); V = keep(st); V.pop = 1; if(q){ q.touched(); V.ask = true; play(0, TL); see(q.chk); } else play(0); changed(); tour.did('tap');
       say((st.mi[p] ? 'Pair ' + st.tags[2 * p] + ' ' + st.tags[2 * p + 1] + ' now stays together in meiosis I. ' : 'That pair separates again. ') + (q ? '' : gamSay())); if(!q) see(); }
-    function tapSis(h){ var q = S.q, st = q ? q.st : EM; if(q && q.done) return; st.mii[h] = st.mii[h] ? 0 : 1; cue2.hide(true); V = keep(st); if(q){ q.touched(); V.ask = true; V.t = TL; V.limit = TL; build(); V.pop = 0; to('pop', 1, 0.2); place(); } else play(TT.c); changed(); tour.did('tap');
+    function tapSis(h){ var q = S.q, st = q ? q.st : EM; if(q && q.done) return; st.mii[h] = st.mii[h] ? 0 : 1; cue2.hide(true); V = keep(st); if(q){ q.touched(); V.ask = true; V.t = TL; V.limit = TL; build(); V.pop = 0; to('pop', 1, 0.2); place(); see(q.chk); } else play(TT.c); changed(); tour.did('tap');
       say((st.mii[h] ? 'The two ' + st.tags[h] + ' chromatids now stay together in meiosis II. ' : 'Those chromatids separate again. ') + (q ? '' : gamSay())); if(!q) see(); }
     function keep(st){ var v = treeV(st); v.t = V.kind === 'tree' ? V.t : 0; return v; }
     function gamSay(){ var r = X.run(EM); return 'Gametes: ' + r.gam.map(function(g){ return (g.map(function(h){ return EM.tags[h]; }).join(' ') || 'empty') + ', ' + X.nLabel(g, 2).replace('−', 'minus').replace('+', 'plus'); }).join('; ') + '.'; }
@@ -473,7 +474,7 @@
         if(!n) cause.set([{ t: 'pairs separate', role: 'one' }, { t: 'sisters separate', role: 'one' }, { t: 'one of each pair in every gamete', role: 'good' }]);
         else {
           var g = X.run(EM).gam.map(function(x){ return X.nLabel(x, 2); }), c = {}; g.forEach(function(x){ c[x] = (c[x] || 0) + 1; });
-          if(n === 1){ var i = EM.mi[0] ? 0 : 1, I = EM.mi[0] || EM.mi[1], h = EM.mii.indexOf(1); m.push({ t: I ? t[2 * i] + ' and ' + t[2 * i + 1] + ' stay together' : 'the two ' + t[h] + ' stay together', role: 'stuck' }, { t: I ? t[2 * i] + ' ' + t[2 * i + 1] + ' in one gamete' : t[h] + ' ' + t[h] + ' in one gamete', role: 'one' }); }
+          if(n === 1){ var i = EM.mi[0] ? 0 : 1, I = EM.mi[0] || EM.mi[1], h = EM.mii.indexOf(1); m.push({ t: I ? t[2 * i] + ' and ' + t[2 * i + 1] + ' stay together' : 'the two ' + t[h] + ' stay together', role: 'stuck' }, { t: I ? t[2 * i] + ' ' + t[2 * i + 1] + ' in the same gamete' : t[h] + ' ' + t[h] + ' in the same gamete', role: 'one' }); }
           else m.push({ t: n + ' sets stay together', role: 'stuck' });
           m.push({ t: Object.keys(c).sort().map(function(k){ return c[k] + ' with ' + k; }).join(', '), role: g.every(function(x){ return x === 'n'; }) ? 'good' : 'bad2' }); cause.set(m);
         }
@@ -484,7 +485,7 @@
       } else if(!ER.paired) cause.set([{ t: 'one piece turned around', role: 'one' }, { t: 'every gene is there twice', role: 'one' }, { t: 'healthy carrier', role: 'good' }]);
       else if(ER.g == null) cause.set([{ t: 'matching genes pair', role: 'one' }, { t: 'a loop', role: 'one' }, { t: 'no crossover: all balanced', role: 'good' }]);
       else {
-        var f = X.cross(ER.conf, ER.g)[1].fate; cause.set(f.ok ? [{ t: 'crossover outside the loop', role: 'one' }, { t: 'matching ends swap', role: 'one' }, { t: 'all balanced', role: 'good' }] : [{ t: 'crossover in loop', role: 'stuck' }, { t: f.kind === 'dup' ? 'one end twice' : 'two centromeres or none', role: 'one' }, { t: f.kind === 'dup' ? '2 of 4 unbalanced' : '2 of 4 lost', role: 'bad2' }]);
+        var f = X.cross(ER.conf, ER.g)[1].fate; cause.set(f.ok ? [{ t: 'crossover outside the loop', role: 'one' }, { t: 'matching ends swap', role: 'one' }, { t: 'all balanced', role: 'good' }] : [{ t: 'crossover in loop', role: 'stuck' }, { t: f.kind === 'dup' ? 'one end twice, one missing' : 'two centromeres or none', role: 'one' }, { t: f.kind === 'dup' ? '2 of 4 unbalanced' : '2 of 4 lost', role: 'bad2' }]);
       }
       aria(); refLater();
     }
@@ -499,7 +500,8 @@
       cv.setAttribute('aria-label', t);
     }
     function narrow(){ return window.innerWidth < 1000; }
-    function see(e){ if(!narrow()) return; e = e || scene; requestAnimationFrame(function(){ var vh = window.innerHeight, d = e.getBoundingClientRect().bottom + 8 - vh; if(d > 1 && scene.getBoundingClientRect().height < vh) window.scrollBy({ top: d, behavior: K.reduced() ? 'auto' : 'smooth' }); }); }
+    // after a move below 1000 px: the gametes, and the line under them when it fits too. A picture taller than the screen shows its gametes.
+    function see(e){ if(!narrow()) return; requestAnimationFrame(function(){ var vh = window.innerHeight, top = scene.getBoundingClientRect().top, b = (e || cause.el).getBoundingClientRect().bottom + 8, d; if(b - top > vh) b = scene.getBoundingClientRect().bottom + 8; d = b - vh; if(d > 1) window.scrollBy({ top: d, behavior: K.reduced() ? 'auto' : 'smooth' }); }); }
 
     // after an answer on a phone: the picture back in view, with the verdict under it
     function seeTop(){ if(!narrow()) return; requestAnimationFrame(function(){ var d = scene.getBoundingClientRect().top - 64; if(d < 0) window.scrollBy({ top: d, behavior: K.reduced() ? 'auto' : 'smooth' }); }); }
@@ -516,7 +518,7 @@
     var cue = { show: function(){ if(S.q) return; if(S.tab === 'mei'){ if(!EM.ran) return cueM.show(); } else if(!ER.paired) return cueR.show(); }, hide: function(u){ (S.tab === 'mei' ? cueM : cueR).hide(u); (S.tab === 'mei' ? cueR : cueM).hide(false); }, place: function(){ cueM.active() && cueM.place(); cueR.active() && cueR.place(); }, active: function(){ return cueM.active() || cueR.active(); } };
     var cue2 = K.cue(layer, { key: 'gen-chr-stick', text: 'Tap a pair', side: 'right', at: function(){ return G ? [G.t.xt + G.t.dx + G.t.w * 2 - 14, G.t.yt + G.t.row[0]] : [0, 0]; } });
     function cueAct(key, text, sd, at){ return K.cue(layer, { key: key, text: text, side: sd, at: at }); }
-    var cX = cueAct('gen-chr-x', 'Tap', 'right', function(){ var b = [].slice.call(taps.querySelectorAll('.is-x')).filter(function(x){ return /inside/.test(x.getAttribute('aria-label')); }).sort(function(p, q){ return q.w.x - p.w.x; })[0]; return b ? side(b) : [G.W / 2, 100]; }), cS = cueAct('gen-chr-seg', 'Pick one', 'below', function(){ var p = mid(segs[0]); return [p[0], p[1] - 24]; });
+    var cX = cueAct('gen-chr-x', 'Tap an ×', 'right', function(){ var b = [].slice.call(taps.querySelectorAll('.is-x')).filter(function(x){ return /inside/.test(x.getAttribute('aria-label')); }).sort(function(p, q){ return q.w.x - p.w.x; })[0]; return b ? side(b) : [G.W / 2, 100]; }), cS = cueAct('gen-chr-seg', 'Pick one', 'below', function(){ var p = mid(segs[0]); return [p[0], p[1] - 24]; });
     var cue2b = { show: function(){ return ER.kind === 'trans' ? cS.show() : cX.show(); }, hide: function(u){ cS.hide(u); cX.hide(u); }, place: function(){ cS.active() && cS.place(); cX.active() && cX.place(); }, active: function(){ return cS.active() || cX.active(); } };
     function firstTap(i){ return function(){ return taps.children[i] || scene; }; }
     var tourM = K.tour({ key: 'gen-chr-m', label: 'Show me how', steps: [
@@ -524,9 +526,9 @@
       { id: 'tap', text: 'Tap a pair to make it stay together in meiosis I. Tap it again to free it.', target: firstTap(0) },
       { id: 'tap2', text: 'In the second row, tap one chromosome: its two copies then stay together in meiosis II.', target: function(){ return taps.children[2] || scene; } }], onClose: back });
     var tourR = K.tour({ key: 'gen-chr-r', label: 'Show me how', steps: [
-      { id: 'kind', text: 'Pick a carrier. Each one is healthy: no gene is missing.', target: function(){ return bar; } },
+      { id: 'kind', text: 'Pick a carrier. Each one is usually healthy: no region is missing.', target: function(){ return bar; } },
       { id: 'pair', text: 'Pair the chromosomes, as in prophase I. Every gene finds its match.', target: function(){ return ER.paired ? scene : pairB; } },
-      { id: 'act', text: 'Then tap a ring to put a crossover there, or pick which chromosomes go together. The four gametes come out below.', target: function(){ return taps.querySelector('.is-x') || bar2; } }], onClose: back });
+      { id: 'act', text: 'Then tap an × to put a crossover there, or pick which chromosomes go together. The four gametes come out below.', target: function(){ return taps.querySelector('.is-x') || bar2; } }], onClose: back });
     function back(had){ if(had) try{ head.how && head.how.focus(); }catch(e){} }
     var tour = { did: function(i){ (S.tab === 'mei' ? tourM : tourR).did(i); }, stop: function(){ tourM.stop && tourM.stop(); tourR.stop && tourR.stop(); } };
     function startTour(){ [cue, cue2, cue2b].forEach(function(c){ c.hide(false); }); (S.tab === 'mei' ? tourM : tourR).start(true); }
@@ -534,11 +536,11 @@
     function refHtml(){
       var how = S.q ? '' : '<p><button type="button" class="tk2-link" data-how>Show me how</button></p>';
       if(S.q ? /strand|fate|trans/.test(S.q.p.type) : S.tab === 're'){
-        ref.innerHTML = how + '<h3 class="ls-title-l">Reading the picture</h3><p>Purple is the normal chromosome (or chromosome 1), orange and striped is the inverted one (or chromosome 2). Small letters are the same genes on the inverted homolog. ○ is the centromere. Each line is one chromatid.</p>' +
+        ref.innerHTML = how + '<h3 class="ls-title-l">Reading the picture</h3><p>Purple is the normal chromosome (or chromosome 1), orange and striped is the inverted one (or chromosome 2). Small letters are the same genes on the inverted homolog. ' + ring('○') + ' is the centromere. Each line is one chromatid.</p>' +
           '<h3 class="ls-title-l">Inversions</h3>' + T.dataTable(['Crossover in the loop', 'Paracentric', 'Pericentric'], [['Centromere', 'outside the loop', 'inside the loop'], ['Recombinants', 'one with two centromeres, one with none', 'one centromere each'], ['Problem', 'break or get lost', 'one end twice, the other missing']], 'What a crossover in the loop makes') +
-          '<p>The crossover does happen. Its products are rarely recovered, so an inversion looks as if it blocks crossing over.</p>' +
+          '<p>A carrier has every region twice and is usually healthy, unless a break cuts through a gene. The crossover does happen. Its products are rarely recovered, so an inversion looks as if it blocks crossing over.</p>' +
           '<h3 class="ls-title-l">Translocations</h3>' + T.dataTable(['Pattern', 'Goes together', 'Gametes'], [['Alternate', 'N1 with N2, T1 with T2', 'all balanced'], ['Adjacent-1', 'N1 with T2, N2 with T1 (different centromeres)', 'all unbalanced'], ['Adjacent-2', 'N1 with T1, N2 with T2 (matching centromeres)', 'all unbalanced']], 'The three ways to go two and two') +
-          '<p>The three are not equally common. In the sperm of 14 carriers the averages were 46% alternate, 34% adjacent-1 and 12% adjacent-2. The rest split three to one.</p><p>The picture leaves out crossovers in the cross. One near a tip swaps matching pieces and changes no balance. One between a centromere and the break can change which gametes are balanced.</p>';
+          '<p>The three are not equally common. They also differ from one translocation to the next. In one 2008 study of sperm from 14 men, the averages were about 46% alternate, 34% adjacent-1 and 12% adjacent-2. The rest split three to one.</p><p>The picture leaves out crossovers in the cross. One near a tip swaps matching pieces and changes no balance. One between a centromere and the break can change which gametes are balanced.</p>';
       } else {
         ref.innerHTML = how + '<h3 class="ls-title-l">Reading the picture</h3><p>This cell has two pairs of chromosomes, already copied. In each pair the purple one came from the mother and the striped orange one from the father. The letter is a marker right beside the centromere.</p>' +
           '<h3 class="ls-title-l">Two kinds of mistake</h3>' + T.dataTable(['', 'In meiosis I', 'In meiosis II, in one cell'], [['What stays together', 'two homologs', 'two sister chromatids'], ['Gametes', '2 with n + 1, 2 with n − 1', '1 with n + 1, 1 with n − 1, 2 with n'], ['Extra chromosome', 'a different homolog (A a)', 'a copy of the same one (A A)']], 'Nondisjunction') +
@@ -562,7 +564,7 @@
     function openQ(){
       var q = S.q, p = q.p; show(viewFor(q)); s.done(false, 'quiz');
       var ty = X.TYPES.filter(function(t){ return t.value === p.type; })[0];
-      s.task({ kicker: ty.label, title: p.type === 'make' ? 'Make a gamete with ' + p.target.map(function(h){ return chip(p.tags[h], h % 2); }).join('') : p.text, todo: p.todo }, 'quiz'); s.caption('', 'quiz');
+      s.task({ kicker: ty.label, title: p.type === 'make' ? 'Make a gamete with ' + p.target.map(function(h){ return chip(p.tags[h], h % 2); }).join('') : p.text, todo: ring(p.todo) }, 'quiz'); s.caption('', 'quiz');
       det.innerHTML = '<p class="bt-code">Problem code <b>' + q.seed + '</b> <a href="?seed=' + q.seed + (Z.type ? '&amp;type=' + Z.type : '') + '">Link to this problem</a></p>';
       card.innerHTML = ''; below.innerHTML = '';
       var form = el('form', 'cl-form'), msg = el('div', 'cl-msg'), sol = el('ol', 'cl-sol'), act = el('div', 'cl-act'), ops = [], make = p.type === 'make';
@@ -572,11 +574,11 @@
         p.options.forEach(function(o, i){ var l = el('label', 'cl-op' + (p.type === 'strand' ? ' is-seq' : '')), inp = el('input'); inp.type = 'radio'; inp.name = 'cl-op'; inp.value = o.key; if(o.say) inp.setAttribute('aria-label', o.say); l.appendChild(inp); l.appendChild(optHtml(p, o)); l.o = o; l.inp = inp; fs.appendChild(l); ops.push(l); inp.addEventListener('change', function(){ msg.innerHTML = ''; ops.forEach(function(x){ x.classList.remove('is-no'); }); }); });
         form.appendChild(fs);
       }
-      var chk = el('button', 'tk2-btn tk2-btn-pri cl-check', 'Check'); chk.type = 'submit'; form.appendChild(chk);
-      var lad = s.hints({ hints: p.hints, answer: { label: 'Show the answer', onShow: function(){ reveal(); return ''; } } });
+      var chk = el('button', 'tk2-btn tk2-btn-pri cl-check', 'Check'); chk.type = 'submit'; form.appendChild(chk); q.chk = chk;
+      var lad = s.hints({ hints: p.hints.map(ring), answer: { label: 'Show the answer', onShow: function(){ reveal(); return ''; } } });
       q.place = function(){ // on a phone every answer sits right under the picture it is read from
         var on = narrow();
-        [form, msg, lad.card, lad.row, sol, act].forEach(function(x){ var h = on ? below : card; if(!x._gone && x.parentNode !== h) h.appendChild(x); });
+        (q.done ? [msg, form, sol, act] : [form, msg, lad.card, lad.row, sol, act]).forEach(function(x){ var h = on ? below : card; if(!x._gone && (q.done || x.parentNode !== h)) h.appendChild(x); });
       };
       q.place(); q.touched = function(){ msg.innerHTML = ''; };
       form.addEventListener('submit', function(e){
@@ -590,12 +592,12 @@
       });
       function reveal(){ if(q.done) return; q.first = false; if(make){ var o = X.applyM(p.mistake); q.st.mi = o.mi; q.st.mii = o.mii; q.sides = X.makeSides(p.face, o, p.target); } finish(true); }
       function finish(shown){
-        q.done = true; chk.hidden = true; [lad.row, lad.card].forEach(function(x){ x._gone = true; x.remove(); });
+        q.done = true; chk.hidden = true; form.classList.add('is-done'); [lad.row, lad.card].forEach(function(x){ x._gone = true; x.remove(); });
         ops.forEach(function(l){ l.inp.disabled = true; l.classList.remove('is-no'); if(l.o.key === p.answer) l.classList.add('is-ok'); else l.classList.add('is-off'); });
         Z.n++; if(q.first && !shown) Z.right++;
         var ans = make ? cap(p.solution[2].replace(/^So /, '')) : p.type === 'strand' ? '<span class="cl-seq">' + seqHtml(p.options.filter(function(o){ return o.key === p.answer; })[0].items) + '</span>' : p.type === 'lineup' ? optHtml(p, p.options.filter(function(o){ return o.key === p.answer; })[0]).innerHTML : p.options.filter(function(o){ return o.key === p.answer; })[0].t + '.';
         msg.innerHTML = '<p class="tk2-ok-t" tabindex="-1">' + K.icon('check') + '<span><b>' + (shown ? 'The answer: ' : 'Right. ') + '</b>' + ans + '</span></p>';
-        sol.innerHTML = p.solution.map(function(x){ return '<li>' + x + '</li>'; }).join('');
+        sol.innerHTML = p.solution.map(function(x){ return '<li>' + ring(x) + '</li>'; }).join('');
         act.innerHTML = ''; act.appendChild(btn('Next problem', 'tk2-btn-pri', function(){ newProblem(); focusTask(); }));
         if(p.type !== 'origin') act.appendChild(btn('Open this in Explore', 'cl-quiet', function(){ toExplore(q); }));
         if(Z.n > 1) act.appendChild(el('p', 'cl-tally', Z.right + ' of ' + Z.n + ' right on the first try'));
@@ -605,6 +607,8 @@
       }
     }
     function cap(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
+    // the centromere in a line of text: a drawn ring, so it is never read as the letter O
+    function ring(t){ return String(t).replace(/○/g, '<b class="cl-o" role="img" aria-label="centromere"></b>'); }
     function chip(t, k){ return '<i class="cl-l is-' + k + '">' + t + '</i>'; }
     function seqHtml(items){ return items.map(function(x){ return x.c === 'o' ? '<b class="cl-o is-' + x.h + '"></b>' : chip(X.show(x.h, x.c), x.h); }).join(''); }
     function optHtml(p, o){ return el('span', 'cl-opt', p.type === 'strand' ? '<span class="cl-seq">' + seqHtml(o.items) + '</span>' : p.type === 'lineup' ? o.hs.map(function(h){ return chip(p.tags[h], h % 2); }).join('') : o.t); }
