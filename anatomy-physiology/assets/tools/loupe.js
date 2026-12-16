@@ -19,8 +19,8 @@
     var k = Math.max(2.5, Math.min(5, 30 / Math.max(small, 1)));
     var vw = document.documentElement.clientWidth, vh = window.innerHeight;
     var W = Math.min(340, vw - 16), H = Math.min(240, Math.round(vh * 0.42));
-    var L = Math.max(8, Math.min(vw - W - 8, x - W / 2)), T = y - H - 28;
-    if(T < 8) T = Math.min(vh - H - 8, y + 28);
+    var L = Math.max(8, Math.min(vw - W - 8, x - W / 2)), T = y - (H + 44) - 28;
+    if(T < 8) T = Math.min(vh - (H + 44) - 8, y + 28);
     var box = document.createElement('div');
     box.className = 'ak-loupe'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Zoomed view of the spot you tapped');
     box.style.cssText = 'left:' + Math.round(L) + 'px;top:' + Math.round(T) + 'px;width:' + W + 'px;';

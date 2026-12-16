@@ -505,7 +505,7 @@
             var key = pt[0] + ',' + pt[1];
             if(key in seen){ var j = seen[key]; if(i === k + 1 || (out[j].pt <= k && i > k)) out[j].pt = i; return; }
             seen[key] = out.length;
-            out.push({ pt: i, cx: r.left + pt[0] * sc, cy: r.top + pt[1] * sc, r: R * 1.6 * sc });
+            out.push({ pt: i, cx: r.left + pt[0] * sc, cy: r.top + pt[1] * sc, r: R * 2.6 * sc });
           });
           return out;
         },
