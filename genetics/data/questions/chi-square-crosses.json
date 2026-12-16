@@ -780,9 +780,9 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "In Mendel's two-gene F<sub>2</sub>, 32 wrinkled green seeds were observed and 34.75 were expected. What does this class add to chi-square? Give at least two decimals.",
+   "q": "An F<sub>2</sub> is tested against 9:3:3:1. One class has 48 observed plants where 55.5 were expected. What does this class add to chi-square? Give at least two decimals.",
    "why": {
-    "correct": "$\\frac{(32 - 34.75)^2}{34.75} = \\frac{7.56}{34.75} = 0.22$."
+    "correct": "$\\frac{(48 - 55.5)^2}{55.5} = \\frac{56.25}{55.5} = 1.01$."
    },
    "numeric": {
     "prob": false,
@@ -790,8 +790,8 @@
     "from": {
      "fn": "chiTerm",
      "args": [
-      32,
-      34.75
+      48,
+      55.5
      ]
     },
     "mistakes": [
@@ -799,25 +799,25 @@
       "from": {
        "fn": "chiTerm",
        "args": [
-        34.75,
-        32
+        55.5,
+        48
        ]
       },
-      "why": "You divided by the observed count. Divide by the expected count, 34.75."
+      "why": "You divided by the observed count. Divide by the expected count, 55.5."
      },
      {
       "from": {
        "fn": "div",
        "args": [
-        2.75,
-        34.75
+        7.5,
+        55.5
        ]
       },
-      "why": "Square the difference before you divide: 2.75 × 2.75 = 7.56."
+      "why": "Square the difference before you divide: 7.5 × 7.5 = 56.25."
      },
      {
-      "value": 7.5625,
-      "why": "That is the squared difference. Divide it by the expected count, 34.75."
+      "value": 56.25,
+      "why": "That is the squared difference. Divide it by the expected count, 55.5."
      }
     ]
    }
