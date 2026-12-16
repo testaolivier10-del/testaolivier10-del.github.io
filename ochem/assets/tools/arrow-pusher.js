@@ -183,6 +183,10 @@
     function bb(keys){ var o = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity }; keys.forEach(function(k){ var a = st.atoms[k]; o.x0 = Math.min(o.x0, a.x); o.x1 = Math.max(o.x1, a.x); o.y0 = Math.min(o.y0, a.y); o.y1 = Math.max(o.y1, a.y); }); return o; }
     var Lb = bondLen(st), m = 70, gap = Lb * 1.2, all = bb(Object.keys(st.atoms)), boxes = fr.map(bb);
     var sw = Math.max.apply(null, boxes.map(function(b){ return b.x1 - b.x0; })), sh = boxes.reduce(function(t, b){ return t + b.y1 - b.y0; }, 0) + gap * (fr.length - 1);
+    /* small species (a proton transfer's H₂O and HBr) reach the board's largest scale with room to spare: the gap
+       grows (to 2.4 bonds at most) to fill the board's height at that scale, so they do not sit as a small knot */
+    var room = 380 / (1.55 * Lb / 56) - m - sh;
+    if(room > 0 && fr.length > 1){ var add = Math.min(room, (Lb * 2.4 - gap) * (fr.length - 1)); gap += add / (fr.length - 1); sh += add; }
     var keep = Math.min(340 / (all.x1 - all.x0 + m), 380 / (all.y1 - all.y0 + m)), stack = Math.min(340 / (sw + m), 380 / (sh + m));
     if(stack < keep * STACK_GAIN) return st;
     var o = C.clone(st), y = all.y0, order = fr.map(function(f, i){ return i; }).sort(function(a, b){ return boxes[a].x0 - boxes[b].x0; });
@@ -1912,6 +1916,16 @@
       task: { kicker:'Test yourself', title:'Check yourself', todo:'Six quick questions on formal charge and octets. The picture stays live, so use it.' } }
   });
   view.kit = kitApi;
+  /* For the layout sweep (scripts/tools-v2/arrow-pusher-sweep.mjs --all): open a mechanism by id in Explore, go to a
+     state of its row, hold the first arrow of a step as a drag would. */
+  view.open = function(id){ var m = mechById(id); if(m) loadMech(m); return !!m; };
+  view.go = function(j){ goTo(j); };
+  view.hold = function(a){
+    var ar = { from: a[0], to: a[1] }; if(a[2]) ar.end = a[2];
+    var o = outcome(S.cur, [ar]); if(o.kind !== 'held') return o.kind;
+    S.pending = [ar]; S.pendingSt = o.r.structure; paintAll(); words({ kind: 'held' });
+    return 'held';
+  };
   /* "?" on a phone covers the whole stage: a step still moving stops there (the board keeps the last state it fully
      reached), as on a mode change. On a desktop the stage stays in view beside the sheet and carries on. */
   (function(){

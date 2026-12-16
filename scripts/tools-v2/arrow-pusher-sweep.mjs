@@ -17,7 +17,7 @@
      - on a phone the cause line is at most two rows and keeps one height; no sideways scroll; no console errors;
      - on a first visit the cue is whole and covers no ball, name, picker or Undo.
 
-     node scripts/tools-v2/arrow-pusher-sweep.mjs [widths, comma separated] [--shots dir]
+     node scripts/tools-v2/arrow-pusher-sweep.mjs [widths, comma separated] [--shots dir] [--dark] [--all [--shard i/n]] [--only id,id]
 
    Needs Playwright and a Chromium (CHROME or /opt/pw-browsers/chromium-1243/chrome-linux64/chrome). It serves the
    repo itself on a free port and blocks service workers. Exit code 1 on any failure. Not part of CI; run it after any
@@ -169,17 +169,15 @@ async function reach(page, i) {
   if (!(await page.locator(`.rs2-tb[data-i="${i}"]`).count())) { fails.push('state ' + i + ' of ' + (await page.evaluate(() => window.OchemArrowModel.view.S.id)) + ' never came into the row'); return false; }
   return true;
 }
-// Explore: open a mechanism by id (pick its type, then New molecule until it is shown)
+// Explore: open a mechanism by id (its type in the picker, then the problem: the pools are too long to step through)
 async function goMech(page, id) {
   const t = await page.evaluate((id) => { const M = window.OchemArrowModel; return M.mechById(id).typeId; }, id);
   await page.locator('.rs2-pick select').selectOption(t); await page.waitForTimeout(100);
-  for (let i = 0; i < 60; i++) {
-    if (await page.evaluate((id) => window.OchemArrowModel.view.S.id === id, id)) return;
-    await page.locator('.ap2-new').click(); await page.waitForTimeout(60);
-  }
-  fails.push('could not reach ' + id + ' with New molecule');
+  if (!(await page.evaluate((id) => window.OchemArrowModel.view.S.id === id, id))) { await page.evaluate((id) => window.OchemArrowModel.view.open(id), id); await page.waitForTimeout(60); }
+  if (!(await page.evaluate((id) => window.OchemArrowModel.view.S.id === id, id))) fails.push('could not open ' + id);
 }
 const DARK = args.includes('--dark'), ALLX = args.includes('--all'), oi = args.indexOf('--only'), ONLY = oi >= 0 ? args[oi + 1].split(',') : null;
+const shi = args.indexOf('--shard'), SHARD = shi >= 0 ? args[shi + 1].split('/').map(Number) : null;
 const part = async (page, v) => { await page.locator('select.ls-pick-sel').selectOption(v); await page.waitForTimeout(220); };
 for (const w of WIDTHS) {
   const h = w <= 430 ? 844 : w <= 820 ? 1024 : w >= 1920 ? 1080 : 900, tag = String(w).padStart(4, '0');
@@ -211,11 +209,40 @@ for (const w of WIDTHS) {
     if (w <= 640) heights.add(r.causeH);
     if (r.share) lo = Math.min(lo, r.share);
   };
-  /* Every type: its first two examples (every example with --all), every state, and each concerted step pushed
-     arrow by arrow (the first arrow held, the step made by the last). */
-  const MECHS = await page.evaluate((all) => { const M = window.OchemArrowModel; const out = [];
-    M.TYPES.forEach(t => t.examples.slice(0, all ? 999 : 1).forEach(id => { const m = M.mechById(id); out.push({ id: m.id, steps: m.steps }); })); return out; }, ALLX || !!ONLY);
-  if (ONLY) MECHS.splice(0, MECHS.length, ...MECHS.filter(m => ONLY.includes(m.id)));
+  /* --all: every problem of every pool (some 1,600), in the page: each opened, every state reached, the first arrow
+     of each concerted step held, the same checks at each (--shard i/n takes every n-th problem from the i-th). */
+  if (ALLX) {
+    await page.evaluate('window.__probe = ' + probe.toString());
+    let ids = await page.evaluate(() => window.OchemArrowModel.TYPES.reduce((a, t) => a.concat(t.examples), []));
+    if (SHARD) ids = ids.filter((x, i) => i % SHARD[1] === SHARD[0]);
+    for (let i0 = 0; i0 < ids.length; i0 += 25) {
+      const res = await page.evaluate(async (chunk) => {
+        const M = window.OchemArrowModel, v = M.view, out = [];
+        const frame = () => new Promise(r => requestAnimationFrame(r));
+        // with reduced motion a change lands at once (the probe's reads lay the page out); wait only if something still moves
+        const settle = async () => { for (let k = 0; k < 90 && document.querySelector('.rs2-labs.is-wait, .tk2-cause.is-wait, .rs2-fly *'); k++) await frame(); };
+        for (const id of chunk) {
+          if (!v.open(id)) { out.push([id, ['could not open']]); continue; }
+          await settle(); out.push([id + ' start', window.__probe().out]);
+          const m = M.mechById(id), n = v.S.row.length;
+          for (let i = 1; i < n; i++) { v.go(i); await settle(); if (!M.sameStructure(v.S.cur, v.S.row[i].st)) out.push([id + ' state ' + i, ['not reached']]); out.push([id + ' state ' + i, window.__probe().out]); }
+          for (let s = 0; s < m.steps.length; s++) {
+            if (m.steps[s].length < 2) continue;
+            v.go(s); await settle();
+            const h = v.hold(m.steps[s][0]); await settle();
+            out.push([id + ' step ' + (s + 1) + ' held', h === 'held' ? window.__probe().out : ['the first arrow alone is ' + h]]);
+          }
+        }
+        return out;
+      }, ids.slice(i0, i0 + 25));
+      for (const [what, o] of res) { states++; checks += 12; o.forEach(m => fails.push(`${w} ${what}: ${m}`)); }
+    }
+    console.log(`${w}: --all, ${ids.length} problems`);
+  }
+  /* Every type: its first example (ONLY: the ones named), every state, and each concerted step pushed arrow by arrow
+     with a real mouse (the first arrow held, the step made by the last). */
+  const MECHS = await page.evaluate((ids) => { const M = window.OchemArrowModel; const out = [];
+    (ids || M.TYPES.map(t => t.examples[0])).forEach(id => { const m = M.mechById(id); if (m) out.push({ id: m.id, steps: m.steps }); }); return out; }, ONLY);
   for (const m of MECHS) {
     await goMech(page, m.id); await page.waitForTimeout(60);
     await check(`${m.id} start`);

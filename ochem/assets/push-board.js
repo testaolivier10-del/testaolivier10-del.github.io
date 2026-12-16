@@ -234,7 +234,8 @@
     for(var it = 0; it < 2; it++){
       var z = flatSizes(st, T, g), ex = 0, ey = z.fsz * 0.55;
       var inR = {}; sixRings(st).forEach(function(r){ r.forEach(function(k){ inR[k] = 1; }); });
-      Object.keys(st.atoms).forEach(function(k){ if(!hvy(st, k, g) || (st.atoms[k].el === 'C' && (inR[k] || C.neighbors(st, k).some(function(n){ return inR[n]; })))) return; var l = flatLabel(st, k); if(l !== 'C') ex = Math.max(ex, z.fsz * 0.33 * l.length); });
+      // the letters drawFlat writes (a ring carbon and a CH₂ on a ring are bare corners; a CH₃ on a ring has letters)
+      Object.keys(st.atoms).forEach(function(k){ if(!hvy(st, k, g)) return; var l = flatLabel(st, k); if(l === 'C' || (st.atoms[k].el === 'C' && (inR[k] || (l === 'CH₂' && C.neighbors(st, k).some(function(n){ return inR[n]; }))))) return; ex = Math.max(ex, z.fsz * 0.33 * l.length); });
       T = fitT(ref, { x: box.x + ex, y: box.y + ey, w: Math.max(10, box.w - ex * 2), h: Math.max(10, box.h - ey * 2) }, { flat: true, margin: 0, cap: cap, groups: g });
     }
     return T;

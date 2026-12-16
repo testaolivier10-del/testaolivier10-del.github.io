@@ -229,7 +229,8 @@
     each(Object.keys(BASES), Object.keys(ACIDS), function(b, a){ return ACIDS[a].pk + 2 <= BASES[b].pk && BASES[b].conj !== a ? [b, a] : null; }), 13),
   function(pr){
     var b = BASES[pr[0]], a = ACIDS[pr[1]], s = new Sk();
-    b.draw(s); a.draw(s);
+    // the base up left of the acid's H (side by side, two small species would be a thin band smaller than a card)
+    b.draw(s); Object.keys(s.atoms).forEach(function(k){ s.atoms[k].y -= 60; }); a.draw(s);
     return { mol: s.mol(pr[0] + ' + ' + pr[1]), names: [pr[0] + ' + ' + pr[1], b.conj + ' + ' + a.conj], roles: { b: 'Base', h: 'Acidic H' },
       steps: [[['b', 'h'], ['bond:h-a', 'a']]] };
   });
@@ -290,9 +291,9 @@
     et3:  { L: 'Et', R: 'Et', U: 'Et', Ub: 60, pre: '(CH₃CH₂)₃C', cat: '(CH₃CH₂)₃C⁺', beta: ['r1', -100], side: 'L', alk: 'CH₃CH=C(CH₂CH₃)₂' },
     mp2:  { L: 'Me', R: 'Pr', U: 'Me', pre: 'CH₃CH₂CH₂C(CH₃)₂', cat: 'CH₃CH₂CH₂C⁺(CH₃)₂', beta: ['r2', -60], side: 'R', alk: '(CH₃)₂C=CHCH₂CH₃' },
     dmb:  { L: 'Me', R: 'iPrX', U: 'Me', pre: '(CH₃)₂CHC(CH₃)₂', cat: '(CH₃)₂CHC⁺(CH₃)₂', beta: ['r2', 0], side: 'R', alk: '(CH₃)₂C=C(CH₃)₂' },
-    mcy:  { L: 'Me', ring: 6, pre: 'CH₃C₆H₁₀', cat: 'CH₃C₆H₁₀⁺', beta: ['v1', 60], side: 'R', alk: 'CH₃C₆H₉' },
-    mcp:  { L: 'Me', ring: 5, pre: 'CH₃C₅H₈', cat: 'CH₃C₅H₈⁺', beta: ['v1', 54], side: 'R', alk: 'CH₃C₅H₇' },
-    ecy:  { L: 'Et', ring: 6, pre: 'CH₃CH₂C₆H₁₀', cat: 'CH₃CH₂C₆H₁₀⁺', beta: ['v1', 60], side: 'R', alk: 'CH₃CH₂C₆H₉' },
+    mcy:  { L: 'Me', ring: 6, pre: 'CH₃C₆H₁₀', cat: 'CH₃C₆H₁₀⁺', beta: ['v1', 60], e1: ['v5', 180], side: 'R', alk: 'CH₃C₆H₉' },
+    mcp:  { L: 'Me', ring: 5, pre: 'CH₃C₅H₈', cat: 'CH₃C₅H₈⁺', beta: ['v1', 54], e1: ['v4', 190], side: 'R', alk: 'CH₃C₅H₇' },
+    ecy:  { L: 'Et', ring: 6, pre: 'CH₃CH₂C₆H₁₀', cat: 'CH₃CH₂C₆H₁₀⁺', beta: ['v1', 60], e1: ['v5', 180], side: 'R', alk: 'CH₃CH₂C₆H₉' },
     cum:  { L: 'Me', R: 'Ph', U: 'Me', pre: 'C₆H₅C(CH₃)₂', cat: 'C₆H₅C⁺(CH₃)₂', beta: ['r1', -150], side: 'L', alk: 'C₆H₅C(CH₃)=CH₂', benz: true },
     phe:  { L: 'Me', R: 'Ph', U: '', pre: 'C₆H₅CH(CH₃)', cat: 'C₆H₅CH⁺CH₃', beta: ['r1', -150], side: 'L', alk: 'C₆H₅CH=CH₂', benz: true },
     cy:   { L: '', ring: 6, pre: 'C₆H₁₁', cat: 'C₆H₁₁⁺', beta: ['v1', 60], side: 'R', alk: 'C₆H₁₀', sec: true }
@@ -307,8 +308,8 @@
   }
   var SOLV = {
     'H₂O':   { name: 'H₂O', on: 'OH₂⁺', prod: 'OH', conj: 'H₃O⁺', draw: function(s, k, x, y, hk, m){ s.a(k, 'O', x, y, { lp: 2 }).t(k, hk, 'H', m ? -20 : 200); } },
-    'CH₃OH': { name: 'CH₃OH', on: 'O(H)CH₃⁺', prod: 'OCH₃', conj: 'CH₃OH₂⁺', draw: function(s, k, x, y, hk, m){ s.a(k, 'O', x, y, { lp: 2 }).t(k, hk, 'H', m ? -20 : 200).t(k, k + 'c', 'C', m ? 60 : 120); } },
-    'CH₃CH₂OH': { name: 'CH₃CH₂OH', on: 'O(H)CH₂CH₃⁺', prod: 'OCH₂CH₃', conj: 'CH₃CH₂OH₂⁺', draw: function(s, k, x, y, hk, m){ s.a(k, 'O', x, y, { lp: 2 }).t(k, hk, 'H', m ? -20 : 200).t(k, k + 'c', 'C', m ? 60 : 120).t(k + 'c', k + 'd', 'C', m ? 0 : 180); } }
+    'CH₃OH': { name: 'CH₃OH', on: 'O(H)CH₃⁺', prod: 'OCH₃', conj: 'CH₃OH₂⁺', draw: function(s, k, x, y, hk, m, up){ s.a(k, 'O', x, y, { lp: 2 }).t(k, hk, 'H', m ? -20 : 200).t(k, k + 'c', 'C', m ? 60 : up ? 240 : 120); } },
+    'CH₃CH₂OH': { name: 'CH₃CH₂OH', on: 'O(H)CH₂CH₃⁺', prod: 'OCH₂CH₃', conj: 'CH₃CH₂OH₂⁺', draw: function(s, k, x, y, hk, m, up){ s.a(k, 'O', x, y, { lp: 2 }).t(k, hk, 'H', m ? -20 : 200).t(k, k + 'c', 'C', m ? 60 : up ? 240 : 120).t(k + 'c', k + 'd', 'C', m ? 0 : up ? 180 : 60); } }
   };
   var sn1 = type({ id: 'sn1', label: 'SN1', group: 'Substitution and elimination', lead: ['sn1-secondary'],
     goal: 'Draw the SN1: the leaving group goes first, then the solvent adds and loses its proton.',
@@ -323,7 +324,7 @@
     var t = TERT[c[0]], x = c[1], sv = SOLV[c[2]], s = new Sk();
     tert(s, t, 'x', x, { lp: 3 });
     sv.draw(s, 'ow', 106, 150, 'hn');
-    sv.draw(s, 'ob', 74, 44, 'hb');
+    sv.draw(s, 'ob', 74, 44, 'hb', false, true);
     return { mol: s.mol(t.pre + x + ' + 2 ' + sv.name), take: t.benz ? 'A benzylic carbocation: the ring shares the charge.' : null,
       names: [t.pre + x + ' + 2 ' + sv.name, t.cat + ' + ' + x + '⁻', t.pre + sv.on + ' + ' + x + '⁻', t.pre + sv.prod + ' + ' + sv.conj + ' + ' + x + '⁻'],
       roles: { x: 'Leaving group', ow: 'Nucleophile', ob: 'Base' },
@@ -393,19 +394,22 @@
     take: 'E1: X leaves first, then a β H goes and the π bond forms.',
     long: 'E1 starts like SN1: the leaving group goes on its own and leaves a carbocation (tertiary, or benzylic). Then a weak base (here the solvent) takes a hydrogen from a carbon next to the positive one, and that C–H bond’s pair becomes the π bond. Heat favors E1 over SN1. The more substituted alkene is the main product (Zaitsev); in a ring that is the C=C inside the ring.' });
   /* where the solvent that acts as the base is drawn, beside the β H */
-  var E1_BASE = { tBu: [70, 30], tAm: [112, 0], mp3: [112, 0], et3: [112, 0], mp2: [300, 14], dmb: [336, 84], mcy: [300, 170], mcp: [300, 164], ecy: [300, 170], cum: [70, 30], phe: [70, 30] };
+  /* (in a ring the H is taken from the ring carbon up left, the solvent above it: on a phone the two species stack and
+     the base's name then sits clear of the leaving group's) */
+  var E1_BASE = { tBu: [70, 30], tAm: [112, 0], mp3: [112, 0], et3: [112, 0], mp2: [300, 14], dmb: [336, 84], mcy: [70, -10], mcp: [84, -14], ecy: [70, -10], cum: [70, 30], phe: [70, 30] };
   function betaH(s, t){ s.t(t.beta[0], 'h', 'H', t.beta[1]); }
   var E1_LEG = mix([['tBu', 'H₂O', 'Br'], ['tBu', 'CH₃OH', 'Cl'], ['tAm', 'H₂O', 'Br'], ['tAm', 'CH₃OH', 'Cl']], 4);
   pool(e1, 'e1', deck(E1_LEG, cross([TERT_SN1, Object.keys(SOLV), ['Cl', 'Br', 'I']]), 29),
   function(c){
     var t = TERT[c[0]], sv = SOLV[c[1]], x = c[2], s = new Sk(), bp = E1_BASE[c[0]];
+    var bt = t.e1 || t.beta, R = !t.e1 && t.side === 'R';
     tert(s, t, 'x', x, { lp: 3 });
-    betaH(s, t);
-    sv.draw(s, 'ob', bp[0], bp[1], 'hb', t.side === 'R');
+    s.t(bt[0], 'h', 'H', bt[1]);
+    sv.draw(s, 'ob', bp[0], bp[1], 'hb', R, !R);
     return { mol: s.mol(t.pre + x + ' + ' + sv.name), take: t.ring ? 'Zaitsev in a ring: the C=C forms inside the ring.' : null,
       names: [t.pre + x + ' + ' + sv.name, t.cat + ' + ' + x + '⁻', t.alk + ' + ' + sv.conj + ' + ' + x + '⁻'],
       roles: { x: 'Leaving group', ob: 'Base', h: 'β H' },
-      steps: [[['bond:c-x', 'x']], [['ob', 'h'], ['bond:' + t.beta[0] + '-h', 'bond:' + t.beta[0] + '-c']]] };
+      steps: [[['bond:c-x', 'x']], [['ob', 'h'], ['bond:' + bt[0] + '-h', 'bond:' + bt[0] + '-c']]] };
   });
 
   /* Alcohol dehydration (acid): the substrate with OH down; the acid below, on the side of the β H. */
@@ -493,7 +497,7 @@
   function(c){
     var e = EPB[c[0]], nu = c[1], sv = EPB_SV[nu], s = new Sk();
     epox(s, e.sub);
-    NU[nu].draw(s, 'nu', 100, 184, -60);
+    NU[nu].draw(s, 'nu', 100, 184, nu === 'CN⁻' || nu === 'HC≡C⁻' ? 0 : -60);
     if(sv === 'H₃O⁺') s.a('os', 'O', 286, 26, { lp: 1, q: 1 }).t('os', 'hs', 'H', 180);
     else s.a('os', 'O', 286, 26, { lp: 2 }).t('os', 'hs', 'H', 180);
     if(sv === 'CH₃OH' || sv === 'CH₃CH₂OH') s.t('os', 'osc', 'C', -40);
@@ -724,7 +728,8 @@
     flatAlkene(s, a);
     s.a('xa', x, 148, 46, { lp: 3 }).t('xa', 'xb', x, -90, { lp: 3 });
     if(a.up){ s.a('ow', 'O', 236, 24, { lp: 2 }).t('ow', 'hw', 'H', 160).a('ob', 'O', 312, 52, { lp: 2 }); if(V.R){ s.t('ow', 'owc', 'C', -60); s.t('ob', 'obc', 'C', 0); } }
-    else { s.a('ow', 'O', 224, 172, { lp: 2 }).t('ow', 'hw', 'H', 20).a('ob', 'O', 300, 150, { lp: 2 }); if(V.R){ s.t('ow', 'owc', 'C', 120); s.t('ob', 'obc', 'C', 60); } }
+    else if(V.R) s.a('ow', 'O', 240, 186, { lp: 2 }).t('ow', 'hw', 'H', 20).t('ow', 'owc', 'C', 90).a('ob', 'O', 316, 150, { lp: 2 }).t('ob', 'obc', 'C', 0);
+    else s.a('ow', 'O', 224, 172, { lp: 2 }).t('ow', 'hw', 'H', 20).a('ob', 'O', 300, 150, { lp: 2 });
     var two = '2 ' + sv;
     return { mol: s.mol(a.n + ' + ' + x + '₂ + ' + two), take: sv === 'CH₃OH' ? 'In methanol the solvent opens the ring: a haloether.' : null,
       names: [a.n + ' + ' + x + '₂ + ' + two, ion + ' + ' + x + '⁻ + ' + two, a.hh(x, V.on) + ' + ' + x + '⁻ + ' + sv, a.hh(x, V.p) + ' + ' + V.conj + ' + ' + x + '⁻'],
@@ -1039,7 +1044,7 @@
   };
   var ACC = {
     aa: { b2: 'Me', s: ['CH₃'], n: 'CH₃CHO' }, pa: { b2: 'Et', s: ['CH₃CH₂'], n: 'CH₃CH₂CHO' }, ba: { b2: 'Pr', s: ['CH₃CH₂CH₂'], n: 'CH₃CH₂CH₂CHO' },
-    ac: { b1: 'Me', b2: 'Me', s: ['CH₃', 'CH₃'], n: 'CH₃COCH₃' }, hcho: { s: [], n: 'HCHO' }, bz: { b1: 'Ph', s: ['C₆H₅'], n: 'C₆H₅CHO' }, piv: { b1: 'tBu', s: ['(CH₃)₃C'], n: '(CH₃)₃CCHO' }
+    ac: { b1: 'Me', b2: 'Me', s: ['CH₃', 'CH₃'], n: 'CH₃COCH₃' }, hcho: { s: [], n: 'HCHO' }, bz: { b1: 'Ph', s: ['C₆H₅'], n: 'C₆H₅CHO' }, piv: { b2: 'tBu', s: ['(CH₃)₃C'], n: '(CH₃)₃CCHO' }
   };
   var ALD_PAIRS = [['aa', 'aa'], ['pa', 'pa'], ['ba', 'ba'], ['ac', 'ac'], ['ac', 'hcho'], ['ac', 'bz'], ['ac', 'piv'], ['ap', 'hcho'], ['ap', 'bz'], ['ap', 'piv'],
     ['cy', 'hcho'], ['cy', 'bz'], ['cy', 'piv'], ['aa', 'bz'], ['pa', 'bz']];
@@ -1190,7 +1195,7 @@
     hints: [[ 'One π bond of the ring is the nucleophile.', 'A ring π bond (the end at the carbon being attacked) to the electrophile; for NO₂⁺ an N=O π bond moves onto oxygen in the same step.' ],
             [ 'The ring has lost its aromaticity; losing H⁺ from the attacked carbon gets it back.', 'HSO₄⁻ lone pair to that H; the C–H bond’s pair moves back into the ring.' ]],
     take: 'Ring π attacks E⁺; losing H⁺ restores the aromatic ring.',
-    long: 'The ring’s π electrons attack a strong electrophile (NO₂⁺ from HNO₃ and H₂SO₄; the tert-butyl or isopropyl cation from the alcohol in H₂SO₄, a Friedel–Crafts alkylation). The arenium ion that forms has lost aromaticity; its + is shared by three ring carbons (one form is drawn). A base takes the H from the carbon that was attacked and the ring’s π bond comes back: substitution, not addition. Alkyl, OH, OCH₃ and the halogens direct to the ortho and para positions (para is drawn); C=O, CN, NO₂ and CF₃ groups direct meta. Friedel–Crafts alkylation fails on a ring with a meta director or a halogen, so those rings are only nitrated here.' });
+    long: 'The ring’s π electrons attack a strong electrophile (NO₂⁺ from HNO₃ and H₂SO₄; the tert-butyl or isopropyl cation from the alcohol in H₂SO₄, a Friedel–Crafts alkylation). The arenium ion that forms has lost aromaticity; its + is shared by three ring carbons (one form is drawn). A base takes the H from the carbon that was attacked and the ring’s π bond comes back: substitution, not addition. Alkyl, OH, OCH₃ and the halogens direct to the ortho and para positions (para is drawn); C=O, CN, NO₂ and CF₃ groups direct meta. Friedel–Crafts alkylation fails on a ring with a meta director, so those rings (and, to keep to the clearest cases, the halobenzenes) are only nitrated here.' });
   function ring(s, z, meta){
     var cx = 180, cy = 104, R = LB;
     for(var i = 0; i < 6; i++){ var a = (-90 + i * 60) * RAD; s.a('r' + (i + 1), 'C', cx + Math.cos(a) * R, cy + Math.sin(a) * R); }
