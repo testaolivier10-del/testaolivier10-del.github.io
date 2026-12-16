@@ -1,0 +1,670 @@
+{
+ "stimuli": {
+  "transcription-genetics-s1": {
+   "kind": "text",
+   "title": "A stretch of bacterial DNA",
+   "source": "Invented sequence for practice",
+   "passage": "The DNA below holds the −10 box of a promoter (marked = = =) and the start of the gene that it controls. The −35 box is farther to the right, outside this view. Transcription starts at the base pair under the star.<span role=\"group\" tabindex=\"0\" aria-label=\"Sequence\" style=\"display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace\">                     *\n5′-GATTCAGGCT AACGTCCTGT CAGCATTATA-3′\n3′-CTAAGTCCGA TTGCAGGACA GTCGTAATAT-5′\n                             ======</span>The usual −10 box of bacteria reads <code style=\"white-space:nowrap\">5′-TATAAT-3′</code> on the coding strand."
+  },
+  "transcription-genetics-s2": {
+   "kind": "quantitative",
+   "title": "Four genes on one piece of DNA",
+   "invented": true,
+   "text": "Positions are counted in base pairs from the left. The top strand runs 5′ to 3′ from left to right. Each promoter covers about 40 bp just upstream of its start.",
+   "table": {
+    "caption": "Transcribed parts of four genes (invented data for practice)",
+    "cols": [
+     "Gene",
+     "First base transcribed",
+     "Last base transcribed"
+    ],
+    "rows": [
+     [
+      "<i>kelA</i>",
+      "2,100",
+      "3,380"
+     ],
+     [
+      "<i>kelB</i>",
+      "5,900",
+      "4,310"
+     ],
+     [
+      "<i>kelC</i>",
+      "6,150",
+      "7,000"
+     ],
+     [
+      "<i>kelD</i>",
+      "9,400",
+      "7,900"
+     ]
+    ]
+   }
+  },
+  "transcription-genetics-s3": {
+   "kind": "quantitative",
+   "title": "Changing a promoter one base at a time",
+   "invented": true,
+   "text": "A bacterial gene, <i>sorT</i>, has the −10 box TATACT. The usual −10 box is TATAAT. Strains with single changes were made, and the amount of <i>sorT</i> RNA was measured. The −35 box is the same in all of them.",
+   "table": {
+    "caption": "<i>sorT</i> RNA in five strains (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Change",
+     "−10 box",
+     "RNA (wild type = 100)"
+    ],
+    "rows": [
+     [
+      "Wild type",
+      "none",
+      "TATACT",
+      "100"
+     ],
+     [
+      "P1",
+      "in the −10 box",
+      "TATAAT",
+      "310"
+     ],
+     [
+      "P2",
+      "in the −10 box",
+      "CATACT",
+      "9"
+     ],
+     [
+      "P3",
+      "in the −10 box",
+      "TATACC",
+      "6"
+     ],
+     [
+      "P4",
+      "at +12",
+      "TATACT",
+      "97"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-transcription-genetics-1",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "transcription-genetics-s1",
+   "q": "Which strand is the template, and which way does RNA polymerase move?",
+   "options": [
+    "The bottom strand, and it moves to the left",
+    "The top strand, and it moves to the right",
+    "The bottom strand, and it moves to the right",
+    "The top strand, and it moves to the left"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Find TATAAT read 5′ to 3′: it is on the bottom strand, from right to left. The coding strand is therefore the bottom one and the template the top one. The promoter is on the right and the gene runs left.",
+    "options": [
+     "Moving left, the enzyme reads the strand whose 3′ end is on the right. That is the top one.",
+     "The template is right, but it is read 3′ to 5′, which for the top strand is right to left.",
+     "To the right of the start lie the promoter boxes, which are upstream. The RNA goes the other way.",
+     "Right: the −10 box reads TATAAT on the bottom strand, so that is the coding strand."
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-2",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "transcription-genetics-s1",
+   "q": "What are the first eight nucleotides of the RNA?",
+   "options": [
+    "<code style=\"white-space:nowrap\">5′-UCCUGCAA-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-AGGACGUU-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-AGGACGTT-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-GAUUCAGG-3′</code>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Start at the star on the bottom strand and read left, which is 5′ to 3′: AGGACGTT. Replace T with U: AGGACGUU.",
+    "options": [
+     "This copies the template strand itself. RNA is complementary to the template.",
+     "Right: the RNA matches the bottom strand, read from the star to the left, with U for T.",
+     "The order is right, but T belongs to DNA. RNA has U.",
+     "This starts at the left edge and follows the top strand. Transcription starts at the star."
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-3",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "transcription-genetics-s1",
+   "q": "A deletion removes the six base pairs of the −10 box and nothing else. What is the most likely effect?",
+   "options": [
+    "Very little RNA is made from this gene",
+    "RNA is made in normal amounts from the other strand",
+    "RNA is made, but it is not translated",
+    "RNA is made, but it lacks six nucleotides"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The promoter is a landing site on DNA. It is not copied into the RNA. Losing it changes how much RNA there is, not what the RNA says.",
+    "options": [
+     "Right: RNA polymerase no longer finds a good place to bind and open the DNA.",
+     "The other strand has no promoter here that could take over.",
+     "The loss affects the making of RNA. What follows needs the RNA first.",
+     "The −10 box lies upstream of the start, so it was not part of the RNA to begin with."
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-4",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "transcription-genetics-s1",
+   "q": "The eighth base pair from the left, G on the top strand, is changed so that the top strand has A there. What happens to the RNA?",
+   "options": [
+    "Its nucleotide 11 changes from C to U",
+    "Its nucleotide 11 changes from G to A",
+    "It is the same, since the change is outside the promoter",
+    "Its nucleotide 8 changes from G to A"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "From the star (pair 18) to pair 8 is 11 pairs, counting both. Template G gives C in RNA. Template A gives U.",
+    "options": [
+     "Right: the pair is the eleventh from the start, and the template now calls for U.",
+     "The place is right. But the top strand is the template, so the RNA has the partner: C before and U now.",
+     "Everything between the start and the terminator is copied, so a change there shows in the RNA.",
+     "Counting starts at the star, not at the left edge, and the RNA pairs with the top strand."
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-5",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "transcription-genetics-s2",
+   "q": "How many nucleotides long is the RNA of <i>kelB</i>?",
+   "why": {
+    "correct": "It is transcribed from 5,900 down to 4,310, both included: 5,900 − 4,310 + 1 = 1,591."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        5900,
+        4310
+       ]
+      },
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 1590,
+      "why": "You are one short. Both the first and the last base are copied, so add 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-6",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "transcription-genetics-s2",
+   "q": "Which genes use the top strand as their template?",
+   "options": [
+    "<i>kelC</i> and <i>kelD</i>, which lie in the right half of the DNA",
+    "<i>kelA</i>, <i>kelB</i>, <i>kelC</i> and <i>kelD</i>, since a chromosome has one template strand",
+    "<i>kelA</i> and <i>kelC</i>, which are transcribed from left to right",
+    "<i>kelB</i> and <i>kelD</i>, which are transcribed from right to left"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The template is read 3′ to 5′. For the top strand that means right to left, so the genes whose positions count down use it.",
+    "options": [
+     "Position along the DNA does not matter. Direction does.",
+     "The template is chosen gene by gene, by the direction of each promoter.",
+     "Their RNA matches the top strand, so the top is their coding strand and the bottom their template.",
+     "Right: going left, the enzyme reads the top strand 3′ to 5′."
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-7",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "transcription-genetics-s2",
+   "q": "A deletion removes positions 5,905 to 6,145. Which RNAs are lost or nearly lost?",
+   "options": [
+    "That of <i>kelC</i> alone",
+    "Those of <i>kelB</i> and <i>kelC</i>",
+    "Neither, since no transcribed base is deleted",
+    "That of <i>kelB</i> alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Upstream depends on direction. For <i>kelB</i> it is to the right of 5,900, and for <i>kelC</i> to the left of 6,150. One deletion takes both promoters.",
+    "options": [
+     "The gap also holds the 40 bp just to the right of 5,900. <i>kelB</i> runs left, so that is upstream of it.",
+     "Right: their promoters lie back to back in this gap.",
+     "No RNA sequence is lost, but both promoters are, and without them there is hardly any RNA.",
+     "The gap also holds the 40 bp just to the left of 6,150, the promoter of <i>kelC</i>."
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-8",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "transcription-genetics-s2",
+   "q": "Another deletion removes positions 4,280 to 4,400, which include the terminator of <i>kelB</i>. What do you expect?",
+   "options": [
+    "A <i>kelB</i> RNA that runs on past its usual end, toward <i>kelA</i>",
+    "A <i>kelB</i> RNA that is shorter and stops at position 4,400",
+    "A <i>kelB</i> RNA that runs on past its usual end, toward <i>kelC</i>",
+    "No <i>kelB</i> RNA, since transcription needs both of its ends"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A terminator ends transcription. Without it, the RNA gets longer at its 3′ end and includes DNA that was not part of the gene.",
+    "options": [
+     "Right: the enzyme keeps going to the left until it meets another terminator.",
+     "The enzyme does not stop at the edge of a deletion. The DNA is joined and continues.",
+     "<i>kelC</i> lies on the upstream side. The enzyme moves the other way.",
+     "The promoter is intact, so transcription starts as before. It fails to stop in the right place."
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-9",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "transcription-genetics-s3",
+   "q": "What do strains P1, P2 and P3 show together?",
+   "options": [
+    "Changes near the start of the box matter, and later ones do not",
+    "The amount of RNA depends on how many A bases the box has",
+    "Any change to the −10 box lowers the amount of RNA",
+    "The closer the −10 box is to TATAAT, the more RNA is made"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A promoter is a binding site, and promoters differ in strength. The usual sequence is the one that RNA polymerase handles best. A gene with a weaker promoter is simply transcribed less often.",
+    "options": [
+     "P3 changes the last base and has the strongest effect.",
+     "P2 and P3 have two A like the wild type, yet make far less RNA.",
+     "P1 is a change, and it raises RNA threefold.",
+     "Right: P1 matches it fully, and P2 and P3 move one step farther away."
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-10",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "transcription-genetics-s3",
+   "q": "In which strain does the <i>sorT</i> RNA have a different <b>sequence</b> from the wild type?",
+   "options": [
+    "P3",
+    "P2",
+    "P4",
+    "P1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask two separate questions of any change: is it in the transcribed part (sequence), and is it in the promoter (amount)?",
+    "options": [
+     "The change is in the promoter. It affects the amount and not the sequence.",
+     "P2 makes little RNA, but what it makes is the usual sequence.",
+     "Right: position +12 lies inside the transcribed part, so the change is copied.",
+     "The −10 box is upstream of +1 and is not copied. P1 makes more of the same RNA."
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-11",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "transcription-genetics-s3",
+   "q": "A partial diploid has two copies of the region. The copy in the chromosome has the P3 promoter and a working <i>sorT</i> gene. The copy on a plasmid has the wild-type promoter and a <i>sorT</i> allele that gives a useless protein. How much working protein do you expect?",
+   "options": [
+    "No working protein, since the useless one blocks it",
+    "A normal amount, since the wild-type promoter is dominant",
+    "Very little, since the working gene sits behind the weak promoter",
+    "A normal amount, since the cell has one good promoter and one good gene"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A promoter is a site, not a product. It cannot act across to another DNA molecule, so each gene depends on its own.",
+    "options": [
+     "Nothing in the data says that it interferes. The shortage is explained by the promoter.",
+     "Dominance does not help here. A promoter makes no product that could reach the other copy.",
+     "Right: a promoter acts on the gene next to it, on the same DNA molecule.",
+     "They are on different molecules. The good promoter drives the useless allele."
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-12",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "transcription-genetics-s3",
+   "q": "In another strain both boxes are perfect, TTGACA and TATAAT, but 5 bp between them have been deleted, so that 12 bp remain. What do you expect?",
+   "options": [
+    "RNA that is 5 nucleotides shorter, because 5 bp are gone",
+    "Little RNA, because the enzyme cannot touch both boxes well at once",
+    "A lot of RNA, because both boxes now match the usual sequence",
+    "A lot of RNA, because the enzyme has a shorter way to the start"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two boxes sit on one face of the helix when about 17 bp separate them. Take away 5 bp and one box turns to the other side.",
+    "options": [
+     "The missing pairs lie upstream of the start and were not part of the RNA.",
+     "Right: the boxes are read together and need about 17 bp between them.",
+     "Sequence is half of the story. The distance between the boxes matters too.",
+     "The enzyme does not walk from box to box. It binds both together."
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-13",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The template strand of a gene is 22% A, 31% T, 19% G and 28% C. What percent of the bases in its RNA are A?",
+   "why": {
+    "correct": "A in RNA is placed across from T in the template, so it equals 31%. The whole RNA is 31% A, 22% U, 28% G and 19% C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      69
+     ]
+    },
+    "unit": "%",
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "22% is A in the template. Across from it the RNA has U."
+     },
+     {
+      "value": 26.5,
+      "why": "That is the average over both DNA strands. RNA is copied from one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-14",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The human dystrophin gene is about 2,300,000 bp long, and RNA polymerase was measured at about 2,400 nucleotides per minute on it. How many hours does one transcript take?",
+   "why": {
+    "correct": "2,300,000 ÷ 2,400 = 958 minutes, or about 16 hours. A cell that divides every day has to make this RNA between two divisions. (Rate: Tennyson and others, 1995.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2300000,
+        2400
+       ]
+      },
+      60
+     ]
+    },
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2300000,
+        2400
+       ]
+      },
+      "why": "That is in minutes. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-15",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Part of an RNA reads <code style=\"white-space:nowrap\">5′-GGAUACUU-3′</code>. Which is the template strand that it was made from?",
+   "options": [
+    "<code style=\"white-space:nowrap\">5′-AAGTATCC-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-GGATACTT-3′</code>",
+    "<code style=\"white-space:nowrap\">3′-GGATACTT-5′</code>",
+    "<code style=\"white-space:nowrap\">5′-CCTATGAA-3′</code>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "RNA and template are antiparallel and complementary. Write the partner under the RNA, then label its ends 3′ and 5′.",
+    "options": [
+     "Right: turned around it is 3′-CCTATGAA-5′, which pairs with the RNA base by base.",
+     "This is the coding strand. It matches the RNA and does not pair with it.",
+     "This has the order of the RNA with the ends swapped, so its bases would not pair.",
+     "The bases pair, but this strand runs the same way as the RNA. A template runs the opposite way."
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-16",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A bacterial gene has 3,000 transcribed base pairs. RNA polymerase moves at 50 nucleotides per second, and a new one starts every 4 seconds. Once this has been going on for a while, how many are on the gene at a time?",
+   "why": {
+    "correct": "One polymerase needs 3,000 ÷ 50 = 60 seconds. In that time 60 ÷ 4 = 15 others have started, so 15 are at work at any moment. Each carries an RNA of a different length, longer the nearer it is to the terminator."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        3000,
+        50
+       ]
+      },
+      4
+     ]
+    },
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "60 is the number of seconds that one polymerase needs. Divide by the 4 seconds between starts."
+     },
+     {
+      "value": 750,
+      "why": "You divided 3,000 bp by 4 seconds. First turn the length into a time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-17",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which parts of a bacterial gene have a copy in its RNA? Select all that do.",
+   "options": [
+    "The −35 box",
+    "The −10 box",
+    "The base pair called +1",
+    "The DNA that tells RNA polymerase to stop",
+    "The base pair called −1"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Transcription runs from +1 to the end of the terminator. The promoter is used and not copied. The terminator is copied, and the RNA made from it folds and lets go.",
+    "options": [
+     "Does not: it is upstream of the start.",
+     "Does not: it ends a few bases before the start.",
+     "Does: it is the first one transcribed.",
+     "Does: in bacteria the terminator works through the RNA made from it.",
+     "Does not: it is just upstream of +1."
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-18",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Inside an mRNA there is a signal that tells the cell where the protein ends. A mutation destroys this signal in the gene. What happens to the length of the mRNA?",
+   "options": [
+    "It gets shorter, since transcription stops at the mutation",
+    "It drops to zero, since the gene has lost its end",
+    "It stays the same, since transcription ends at the terminator",
+    "It gets longer, since transcription runs past the lost signal"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "There are two sets of signals. Promoter and terminator control where RNA is made. Other signals inside the mRNA control where protein is made. Keep them apart.",
+    "options": [
+     "RNA polymerase copies a changed base like any other.",
+     "Starting depends on the promoter, which is intact.",
+     "Right: the protein signal is read later, during translation, and means nothing to RNA polymerase.",
+     "RNA polymerase passed that signal in the normal gene too. It stops at the terminator."
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-19",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "A mushroom toxin blocks RNA polymerase II at a low dose and leaves RNA polymerases I and III working. Which loss do you expect in human cells first?",
+   "options": [
+    "New DNA in S phase",
+    "New mRNA",
+    "New RNA primers at replication forks",
+    "New RNA of each kind, to the same degree"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Bacteria have one RNA polymerase. Eukaryotic nuclei have three main ones, and mRNA comes from number II. Death cap mushrooms contain such a toxin.",
+    "options": [
+     "DNA polymerases copy DNA. The toxin does not act on them.",
+     "Right: RNA polymerase II transcribes the genes that code for proteins.",
+     "Primase makes the primers.",
+     "Eukaryotes divide the work among three RNA polymerases, and two are still active."
+    ]
+   }
+  },
+  {
+   "id": "gen-transcription-genetics-20",
+   "unit": "dna-to-protein",
+   "topic": "transcription-genetics",
+   "type": "order",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the events of transcription in a bacterium in order.",
+   "options": [
+    "RNA polymerase binds the −35 and −10 boxes",
+    "The DNA opens around the start",
+    "RNA grows 5′ to 3′ along the template",
+    "The terminator is transcribed",
+    "The RNA folds into a hairpin and comes free"
+   ],
+   "why": {
+    "correct": "Binding comes before opening, and opening before copying. The stop signal has to be copied first, because it works as RNA."
+   }
+  }
+ ]
+}

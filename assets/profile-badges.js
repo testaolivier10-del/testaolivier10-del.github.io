@@ -31,7 +31,7 @@
     return { answers: answers, exams: exams.length, full: full, best: best, lessons: part.lessons | 0, frq: Object.keys(part.frq || {}).length, days: studied };
   }
 
-  var HAS_FRQ = { nremt: false, ochem: false, anp: false };
+  var HAS_FRQ = { nremt: false, ochem: false, anp: false, genetics: false };
   function tier(fam, shape, glyph, n, have, label, how, so){
     var e = have >= n;
     return { id: fam + '-' + n, fam: fam, shape: shape, glyph: glyph, label: label, earned: e, sub: e ? so : '', tip: how + (e || !have ? '' : ' ' + so + ' so far.') };
@@ -120,7 +120,7 @@
   /* Each course's two cover colors (assets/covers/<key>.svg): the dark ground and the light accent. */
   var COLORS = { nremt: ['#0D3B36', '#2EE6D6'], ochem: ['#241A63', '#A18FFF'], anp: ['#4A1A1F', '#FF8A6B'], apbio: ['#1B4422', '#7CCB6B'], apchem: ['#1A2C78', '#8FAEFF'],
     apphys: ['#2A1D06', '#FFB21E'], apcalc: ['#4A1230', '#FF5C9A'], apstat: ['#0E3A52', '#5CC8F0'], apenv: ['#22400F', '#A6DB5C'], appsych: ['#07608A', '#8CC8E8'],
-    apprecalc: ['#0B4A33', '#8AF0C0'], apcalcbc: ['#34104C', '#C88CFF'], apmacro: ['#2E4D0C', '#C8F07A'], apmicro: ['#3D0C35', '#FF9BDF'], aphug: ['#7A3310', '#FFB27A'] };
+    apprecalc: ['#0B4A33', '#8AF0C0'], apcalcbc: ['#34104C', '#C88CFF'], apmacro: ['#2E4D0C', '#C8F07A'], apmicro: ['#3D0C35', '#FF9BDF'], aphug: ['#7A3310', '#FFB27A'], genetics: ['#463A52', '#FFD0A1'] };
   var LOCK = '<path d="M26 35v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/><rect x="23" y="35" width="18" height="14" rx="3.5" fill="#94A3B8"/>';
   function art(b, course, locked){
     var sh = SHAPE[b.shape] || SHAPE.circle, c = COLORS[course] || COLORS.nremt;

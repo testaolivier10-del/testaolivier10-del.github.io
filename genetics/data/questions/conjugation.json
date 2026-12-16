@@ -1,0 +1,698 @@
+{
+ "stimuli": {
+  "conjugation-s1": {
+   "kind": "quantitative",
+   "title": "Four donors, one recipient",
+   "invented": true,
+   "text": "Four strains were each mixed for a short time with the same F<sup>−</sup> recipient, which is <i>purE</i><sup>−</sup> <i>thrC</i><sup>−</sup>. All four strains are <i>purE</i><sup>+</sup> <i>thrC</i><sup>+</sup>. The last column was found by testing the recipients as donors in a new mating.",
+   "table": {
+    "caption": "Recipients after mating, per 100,000 (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Became Pur<sup>+</sup>",
+     "Became Thr<sup>+</sup>",
+     "Can now donate"
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "0",
+      "91,000"
+     ],
+     [
+      "2",
+      "6,000",
+      "300",
+      "0"
+     ],
+     [
+      "3",
+      "86,000",
+      "0",
+      "86,000"
+     ],
+     [
+      "4",
+      "0",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  },
+  "conjugation-s2": {
+   "kind": "quantitative",
+   "title": "Choosing the plate",
+   "invented": true,
+   "text": "Donor: Hfr, Trp<sup>+</sup> Ile<sup>+</sup> Str<sup>S</sup>. Recipient: F<sup>−</sup>, Trp<sup>−</sup> Ile<sup>−</sup> Str<sup>R</sup>. The donor, the recipient and the mixture (after one hour) were spread on five media. \"Full\" means a solid layer of cells.",
+   "table": {
+    "caption": "Colonies on each plate (invented data for practice)",
+    "cols": [
+     "Medium",
+     "Donor alone",
+     "Recipient alone",
+     "Mixture"
+    ],
+    "rows": [
+     [
+      "1. Minimal",
+      "full",
+      "0",
+      "full"
+     ],
+     [
+      "2. Minimal + Trp + Ile + streptomycin",
+      "0",
+      "full",
+      "full"
+     ],
+     [
+      "3. Minimal + Ile + streptomycin",
+      "0",
+      "0",
+      "460"
+     ],
+     [
+      "4. Minimal + Trp + streptomycin",
+      "0",
+      "0",
+      "115"
+     ],
+     [
+      "5. Minimal + streptomycin",
+      "0",
+      "0",
+      "92"
+     ]
+    ]
+   }
+  },
+  "conjugation-s3": {
+   "kind": "quantitative",
+   "title": "Two copies of two genes",
+   "invented": true,
+   "text": "Cells need the genes <i>rhaA</i> and <i>rhaB</i> to use the sugar rhamnose. Four mutants that cannot use it, <i>x1</i> to <i>x4</i>, received different F' factors. Each F' carries one copy of both genes.",
+   "table": {
+    "caption": "Growth with rhamnose as the only sugar (invented data for practice)",
+    "cols": [
+     "Chromosome",
+     "No F'",
+     "F' <i>rhaA</i><sup>+</sup> <i>rhaB</i><sup>+</sup>",
+     "F' <i>rhaA</i><sup>+</sup> <i>rhaB</i><sup>−</sup>",
+     "F' <i>rhaA</i><sup>−</sup> <i>rhaB</i><sup>+</sup>"
+    ],
+    "rows": [
+     [
+      "<i>x1</i>",
+      "no",
+      "yes",
+      "yes",
+      "no"
+     ],
+     [
+      "<i>x2</i>",
+      "no",
+      "yes",
+      "no",
+      "yes"
+     ],
+     [
+      "<i>x3</i>",
+      "no",
+      "yes",
+      "no",
+      "no"
+     ],
+     [
+      "<i>x4</i>",
+      "no",
+      "yes",
+      "yes",
+      "no"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-conjugation-1",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "conjugation-s1",
+   "q": "What is strain 2?",
+   "options": [
+    "F', with both genes on its F factor",
+    "F<sup>+</sup>, with a separate F factor",
+    "Hfr, with <i>purE</i> entering before <i>thrC</i>",
+    "F<sup>−</sup>, because the recipients stay F<sup>−</sup>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Ask two questions. Do chromosomal genes move often? Yes. Do recipients become donors? No. That pair of answers means Hfr. The entry order shows in the counts: the nearer gene arrives in more cells.",
+    "options": [
+     "An F' donor would turn most recipients into donors. Here none can donate.",
+     "An F<sup>+</sup> donor would turn most recipients into donors and pass on hardly any chromosomal genes.",
+     "Right: chromosomal genes move often, and the recipients do not become donors.",
+     "An F<sup>−</sup> strain donates nothing at all. Strain 2 gave chromosomal genes to 6,000 recipients."
+    ]
+   }
+  },
+  {
+   "id": "gen-conjugation-2",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "conjugation-s1",
+   "q": "What is strain 3?",
+   "options": [
+    "F', carrying <i>purE</i> and <i>thrC</i>",
+    "F<sup>+</sup>, like strain 1, and more efficient at mating",
+    "Hfr, with <i>purE</i> as its first gene",
+    "F', carrying <i>purE</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The same number, 86,000, became Pur<sup>+</sup> and became able to donate. So <i>purE</i> is on the F factor itself. No other gene came along.",
+    "options": [
+     "Then Thr<sup>+</sup> recipients would be just as common as Pur<sup>+</sup> ones. There are none.",
+     "Strain 1 passes F to as many recipients and almost never gives them <i>purE</i>. High efficiency does not explain a chromosomal gene.",
+     "Hfr recipients stay F<sup>−</sup>. Here the recipients that got <i>purE</i> can donate.",
+     "Right: one gene always travels together with the F factor."
+    ]
+   }
+  },
+  {
+   "id": "gen-conjugation-3",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "conjugation-s1",
+   "q": "Take a recipient from the mating with strain 1 that can now donate. What is it?",
+   "options": [
+    "F<sup>+</sup> and now Pur<sup>+</sup> Thr<sup>+</sup>",
+    "F<sup>+</sup> and still Pur<sup>−</sup> Thr<sup>−</sup>",
+    "F<sup>−</sup> and now Pur<sup>+</sup>",
+    "Hfr and still Pur<sup>−</sup> Thr<sup>−</sup>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Strain 1 is F<sup>+</sup>. Its F factor is a separate circle, so a copy of that circle is all that moves. The chromosome of the recipient does not change.",
+    "options": [
+     "The F factor moves alone. Only 1 recipient in 100,000 became Pur<sup>+</sup>.",
+     "Right: it gained the F factor and nothing else.",
+     "It can donate, so it has the F factor.",
+     "That would need the F factor to insert itself into the chromosome, which is rare."
+    ]
+   }
+  },
+  {
+   "id": "gen-conjugation-4",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "conjugation-s1",
+   "q": "In the mating with strain 2, why are Pur<sup>+</sup> recipients 20 times as common as Thr<sup>+</sup> recipients?",
+   "options": [
+    "The <i>purE</i> gene is dominant and the <i>thrC</i> gene is recessive",
+    "Recipients need purines more than they need threonine",
+    "Each donor has many copies of <i>purE</i> and one copy of <i>thrC</i>",
+    "Many pairs break apart between the two entries"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An Hfr chromosome enters as a thread, always from the same starting point. Pairs come apart at random moments, so the later a gene is in the line, the fewer recipients get it.",
+    "options": [
+     "Both working alleles act in the recipient. Dominance does not change how often a gene arrives.",
+     "Need does not bring in DNA. The two kinds were selected on separate plates.",
+     "Both are on the one chromosome, in one copy each.",
+     "Right: entry is in a line, and the line is often cut short."
+    ]
+   }
+  },
+  {
+   "id": "gen-conjugation-5",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "conjugation-s1",
+   "q": "A recipient from the mating with strain 3 is Pur<sup>+</sup>. How many copies of <i>purE</i> does it have?",
+   "options": [
+    "Two: <i>purE</i><sup>−</sup> on its chromosome and <i>purE</i><sup>+</sup> on the F'",
+    "One: <i>purE</i><sup>+</sup>, which replaced the <i>purE</i><sup>−</sup> on its chromosome",
+    "One: <i>purE</i><sup>+</sup> on the F', because the chromosome copy is thrown out",
+    "Two: both are <i>purE</i><sup>+</sup>, because the F' repairs the mutant copy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The F' brings a second copy and leaves the first in place. The cell is diploid for this gene only, written <i>purE</i><sup>−</sup> / F' <i>purE</i><sup>+</sup>. Its phenotype is Pur<sup>+</sup>, so the working allele is dominant.",
+    "options": [
+     "Right: it is a partial diploid, also called a merodiploid.",
+     "That is what usually happens to an Hfr fragment. An F' is a circle that stays and is copied by itself.",
+     "The chromosome is not touched when the F' arrives.",
+     "Nothing converts the chromosomal copy. It is still <i>purE</i><sup>−</sup>, hidden by the working allele."
+    ]
+   }
+  },
+  {
+   "id": "gen-conjugation-6",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "conjugation-s2",
+   "q": "Which medium grows every Trp<sup>+</sup> Str<sup>R</sup> exconjugant, whether it is Ile<sup>+</sup> or Ile<sup>−</sup>?",
+   "options": [
+    "Medium 2: minimal with both amino acids and streptomycin",
+    "Medium 5: minimal with streptomycin",
+    "Medium 3: minimal with isoleucine and streptomycin",
+    "Medium 4: minimal with tryptophan and streptomycin"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "To select Trp<sup>+</sup>, leave out tryptophan. To accept both kinds of Ile, add isoleucine. To remove the donor, add streptomycin.",
+    "options": [
+     "The recipient itself grows here, so exconjugants are lost in a solid layer.",
+     "This also demands Ile<sup>+</sup>, because isoleucine is missing.",
+     "Right: leave out what you select for, and supply what you do not want to test.",
+     "Here tryptophan is supplied, so the cells do not have to be Trp<sup>+</sup>. They must be Ile<sup>+</sup>."
+    ]
+   }
+  },
+  {
+   "id": "gen-conjugation-7",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "conjugation-s2",
+   "q": "What does streptomycin do in media 3 to 5?",
+   "options": [
+    "It kills recipients that received no donor gene",
+    "It makes the recipient better at taking up DNA",
+    "It kills the donor strain",
+    "It stops the matings at an exact time"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare medium 1 with medium 5. The donor is Trp<sup>+</sup> Ile<sup>+</sup> and fills medium 1. Streptomycin removes it. This is called selecting against the donor.",
+    "options": [
+     "Every recipient is Str<sup>R</sup>. Those without a donor gene fail because an amino acid is missing.",
+     "The drug has no such role. It is only part of the selection.",
+     "Right: the donor can make both amino acids, and without the drug it would cover the plate.",
+     "That is done by shaking the pairs apart. Here the drug is there to choose which cells grow."
+    ]
+   }
+  },
+  {
+   "id": "gen-conjugation-8",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "conjugation-s2",
+   "q": "What fraction of the Trp<sup>+</sup> exconjugants are also Ile<sup>+</sup>?",
+   "why": {
+    "correct": "Medium 3 grows all Trp<sup>+</sup> exconjugants: 460. Medium 5 grows those that are Trp<sup>+</sup> and Ile<sup>+</sup>: 92. So $\\frac{92}{460} = \\frac{1}{5}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      92,
+      460
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        115,
+        460
+       ]
+      },
+      "why": "115 counts all the Ile<sup>+</sup> exconjugants, and some of them are Trp<sup>−</sup>. Use medium 5, which needs both."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        92,
+        115
+       ]
+      },
+      "why": "This is the share of Ile<sup>+</sup> exconjugants that are Trp<sup>+</sup>. The question starts from the Trp<sup>+</sup> ones."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-conjugation-9",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "conjugation-s2",
+   "q": "Most exconjugants that received the donor allele of <i>ile</i> also received that of <i>trp</i> (92 of 115). Only 1 in 5 of those with <i>trp</i> received <i>ile</i>. What order of entry fits?",
+   "options": [
+    "Both enter at the same moment",
+    "<i>trp</i> enters first and <i>ile</i> later",
+    "They enter in a random order in each pair",
+    "<i>ile</i> enters first and <i>trp</i> later"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "To reach the later gene, the thread must first bring in the earlier one. So most cells with the late marker have the early one too, and not the other way round. It is most and not all, because an allele that has entered must still be swapped into the chromosome.",
+    "options": [
+     "Then about as many cells would be Ile<sup>+</sup> as Trp<sup>+</sup>. The counts are 115 and 460.",
+     "Right: a cell that has the late gene has let the early one in on the way.",
+     "An Hfr strain starts at one fixed point and moves in one direction, so the order is the same in all pairs.",
+     "Then most cells with <i>trp</i> would have received <i>ile</i> before it."
+    ]
+   }
+  },
+  {
+   "id": "gen-conjugation-10",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "conjugation-s3",
+   "q": "Look at the column for the F' with two working genes. What does it show about the four mutations?",
+   "options": [
+    "Each is in a gene that rhamnose use does not need",
+    "Each is recessive to the wild-type allele",
+    "Each is dominant to the wild-type allele",
+    "Each has been repaired by the F' factor"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A partial diploid lets you ask about dominance in an organism that is normally haploid. One working copy is enough here, so all four mutations are recessive.",
+    "options": [
+     "Then the cells could use rhamnose without an F'.",
+     "Right: with one mutant and one wild-type copy, the cell is wild type.",
+     "A dominant mutation would still show when a working copy is added.",
+     "The chromosome still carries the mutation. Remove the F' and the mutant phenotype returns."
+    ]
+   }
+  },
+  {
+   "id": "gen-conjugation-11",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "conjugation-s3",
+   "q": "Which mutations are in <i>rhaA</i> and leave <i>rhaB</i> working? Select all that apply.",
+   "options": [
+    "<i>x3</i>",
+    "<i>x4</i>",
+    "<i>x2</i>",
+    "<i>x1</i>"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "This is a complementation test. The F' supplies one working gene. If the cell grows, the chromosome must supply the other one.",
+    "options": [
+     "No: neither gene alone is enough, so both of its own copies fail.",
+     "Yes: it behaves like <i>x1</i> in every column.",
+     "No: it is rescued by <i>rhaB</i>, so the mutation is in <i>rhaB</i>.",
+     "Yes: an F' with only <i>rhaA</i> working is enough, so its own <i>rhaB</i> works."
+    ]
+   }
+  },
+  {
+   "id": "gen-conjugation-12",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "conjugation-s3",
+   "q": "What kind of mutation is <i>x3</i> most likely to be?",
+   "options": [
+    "A dominant change in <i>rhaB</i>",
+    "A duplication that gives a second copy of both genes",
+    "A deletion that removes at least part of both genes",
+    "A change of one amino acid in the <i>rhaA</i> enzyme"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>x3</i> needs a working copy of both genes. Two separate mutations could do this, but one deletion that covers neighboring genes is the simpler explanation.",
+    "options": [
+     "The wild-type F' rescues <i>x3</i>, so the mutation is recessive.",
+     "Extra working copies would not stop the cell from using rhamnose.",
+     "Right: two neighboring genes lost in one event.",
+     "Then the F' with a working <i>rhaA</i> would rescue it."
+    ]
+   }
+  },
+  {
+   "id": "gen-conjugation-13",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which donors turn most of the F<sup>−</sup> cells they mate with into donors? Select all that apply.",
+   "options": [
+    "F<sup>+</sup>",
+    "F'",
+    "F<sup>−</sup>",
+    "Hfr",
+    "A strain with a small plasmid that has no transfer genes"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A recipient becomes a donor only when it receives a complete F factor.",
+    "options": [
+     "Yes: a copy of the separate F factor enters whole within minutes.",
+     "Yes: the F' also enters as one small piece, along with its chromosomal gene.",
+     "No: it has no F factor and starts no mating.",
+     "No: part of the F factor is at the very end of the line, after the whole chromosome.",
+     "No: without transfer genes the cell cannot start a mating."
+    ]
+   }
+  },
+  {
+   "id": "gen-conjugation-14",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "An Hfr fragment with a working gene enters a recipient. What has to happen before all the descendants of that cell have the gene?",
+   "options": [
+    "The piece closes into a circle and is then copied by itself",
+    "One crossover joins the piece to the chromosome",
+    "The cell mates again to receive the rest of the gene",
+    "Two crossovers swap that piece into the chromosome"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The fragment is linear and is not copied by itself. Unless it is swapped in, it ends up in one daughter cell or is broken down. A crossover on each side replaces the old allele.",
+    "options": [
+     "A fragment has no starting point for copying. That is the difference from an F'.",
+     "One crossover between a line and a circle opens the circle, and the cell does not survive.",
+     "The gene is already whole. It needs a lasting place, not a second delivery.",
+     "Right: an even number of crossovers keeps the circle closed."
+    ]
+   }
+  },
+  {
+   "id": "gen-conjugation-15",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does the recipient in an Hfr mating nearly always stay F<sup>−</sup>?",
+   "options": [
+    "The recipient destroys F factors that come from an Hfr",
+    "The F factor stays behind because it is built into the donor",
+    "Part of the F factor enters last, and pairs break before that",
+    "The F factor is copied too slowly to fit in the bridge"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Transfer begins inside the integrated F factor. The first part leads the chromosome in, and the last part would follow only after every chromosomal gene. Few pairs hold together that long.",
+    "options": [
+     "Recipients accept the F factor readily from an F<sup>+</sup> donor.",
+     "The F factor is cut at its starting point. One part leads the way and the rest comes at the end.",
+     "Right: the whole chromosome, about 100 minutes of transfer in <i>E. coli</i>, lies between the two parts.",
+     "Speed is the same along the whole chromosome. Distance is the problem."
+    ]
+   }
+  },
+  {
+   "id": "gen-conjugation-16",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the events of an Hfr × F<sup>−</sup> mating in order, up to a stable Pro<sup>+</sup> exconjugant.",
+   "options": [
+    "The donor makes contact with the recipient through a pilus",
+    "One strand of the donor DNA is cut inside the F factor",
+    "The strand moves into the recipient with the chromosomal genes behind it",
+    "The pair breaks apart after <i>pro</i><sup>+</sup> has entered",
+    "Two crossovers swap <i>pro</i><sup>+</sup> into the chromosome of the recipient"
+   ],
+   "why": {
+    "correct": "Contact, cut, transfer, separation, then crossing over. The donor keeps a full copy of its chromosome, because the DNA is copied as it leaves."
+   }
+  },
+  {
+   "id": "gen-conjugation-17",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tube holds 5 F<sup>+</sup> cells and thousands of F<sup>−</sup> cells. In each round every F<sup>+</sup> cell passes the F factor to one new F<sup>−</sup> cell. Ignore cell division. How many F<sup>+</sup> cells are there after 6 rounds?",
+   "why": {
+    "correct": "The donor keeps its F factor, so each round doubles the number of F<sup>+</sup> cells: $5 \\times 2^{6} = 5 \\times 64 = 320$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        6
+       ]
+      }
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "You added 5 new cells in every round. The new F⁺ cells donate too, so the number doubles."
+     },
+     {
+      "value": 60,
+      "why": "Multiplying by 2 six times is 2⁶ = 64, not 2 × 6 = 12."
+     },
+     {
+      "value": 5,
+      "why": "The donor does not give its F factor away. It passes on a copy and keeps one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-conjugation-18",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "After a mating, the mixture has 1.5 × 10<sup>8</sup> donor cells and 4.5 × 10<sup>5</sup> Trp<sup>+</sup> exconjugants in each mL. Write the setup for the number of exconjugants for every 1,000 donors, then give the answer.",
+   "why": {
+    "correct": "Divide exconjugants by donors, then scale to 1,000: $\\frac{4.5 \\times 10^{5}}{1.5 \\times 10^{8}} \\times 1000 = 0.003 \\times 1000 = 3$."
+   },
+   "setup": {
+    "answer": "4.5 * 10^5 / (1.5 * 10^8) * 1000",
+    "mistakes": [
+     {
+      "expr": "1.5 * 10^8 / (4.5 * 10^5) * 1000",
+      "why": "This is upside down: it gives donors for every 1,000 exconjugants."
+     },
+     {
+      "expr": "4.5 * 10^5 / (1.5 * 10^8)",
+      "why": "This is the share of one donor. The question asks for every 1,000 donors, so multiply by 1,000."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         450000.0,
+         150000000.0
+        ]
+       },
+       1000
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "gen-conjugation-19",
+   "unit": "bacteria-phage",
+   "topic": "conjugation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A resistance gene sits on a plasmid that can transfer itself. Why can it spread through a population much faster than a resistance mutation on a chromosome?",
+   "options": [
+    "Plasmid genes mutate faster than chromosomal genes do",
+    "A plasmid replaces the chromosome of the cell that receives it",
+    "Antibiotics cause cells to build plasmids with resistance genes",
+    "It also passes between living cells"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A chromosomal mutation grows with the family of one cell. A plasmid with transfer genes also moves sideways, sometimes between species, and it can carry several resistance genes at once.",
+    "options": [
+     "The gene spreads by being copied into new cells, not by changing.",
+     "The plasmid is an extra circle. The chromosome stays.",
+     "The drug selects cells that have the plasmid. It does not make the gene.",
+     "Right: a mutation goes to descendants alone, and a plasmid also goes to neighbors."
+    ]
+   }
+  }
+ ]
+}

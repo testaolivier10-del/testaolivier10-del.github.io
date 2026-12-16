@@ -1,0 +1,153 @@
+{
+ "id": "frq-genetic-code-find-the-gene",
+ "type": "problem",
+ "points": 10,
+ "title": "From double-stranded DNA to protein, and a tRNA that helps",
+ "units": [
+  "dna-to-protein"
+ ],
+ "topics": [
+  "genetic-code",
+  "transcription-genetics",
+  "translation-genetics"
+ ],
+ "practices": [
+  "6",
+  "3"
+ ],
+ "stimulus": {
+  "kind": "text",
+  "title": "A short gene in a soil bacterium",
+  "source": "Invented sequence for practice",
+  "passage": "The whole piece of DNA below is transcribed into one mRNA. The protein has 7 amino acids. The second block continues the first.<span role=\"group\" tabindex=\"0\" aria-label=\"Double-stranded DNA in two blocks\" style=\"display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace\">5′-GCTAAGCTAG GGGAATTGCC\n3′-CGATTCGATC CCCTTAACGG\n\n   GGCTATCCAT CTTGATCC-3′\n   CCGATAGGTA GAACTAGG-5′</span>",
+  "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Codon table\"><table class=\"gen-data\"><caption>The genetic code: mRNA codons, read 5′ to 3′</caption><thead><tr><th scope=\"col\">1st base</th><th scope=\"col\">2nd: U</th><th scope=\"col\">2nd: C</th><th scope=\"col\">2nd: A</th><th scope=\"col\">2nd: G</th></tr></thead><tbody><tr><th scope=\"row\">U</th><td style=\"white-space:nowrap\">UUU Phe<br>UUC Phe<br>UUA Leu<br>UUG Leu</td><td style=\"white-space:nowrap\">UCU Ser<br>UCC Ser<br>UCA Ser<br>UCG Ser</td><td style=\"white-space:nowrap\">UAU Tyr<br>UAC Tyr<br>UAA Stop<br>UAG Stop</td><td style=\"white-space:nowrap\">UGU Cys<br>UGC Cys<br>UGA Stop<br>UGG Trp</td></tr><tr><th scope=\"row\">C</th><td style=\"white-space:nowrap\">CUU Leu<br>CUC Leu<br>CUA Leu<br>CUG Leu</td><td style=\"white-space:nowrap\">CCU Pro<br>CCC Pro<br>CCA Pro<br>CCG Pro</td><td style=\"white-space:nowrap\">CAU His<br>CAC His<br>CAA Gln<br>CAG Gln</td><td style=\"white-space:nowrap\">CGU Arg<br>CGC Arg<br>CGA Arg<br>CGG Arg</td></tr><tr><th scope=\"row\">A</th><td style=\"white-space:nowrap\">AUU Ile<br>AUC Ile<br>AUA Ile<br>AUG Met</td><td style=\"white-space:nowrap\">ACU Thr<br>ACC Thr<br>ACA Thr<br>ACG Thr</td><td style=\"white-space:nowrap\">AAU Asn<br>AAC Asn<br>AAA Lys<br>AAG Lys</td><td style=\"white-space:nowrap\">AGU Ser<br>AGC Ser<br>AGA Arg<br>AGG Arg</td></tr><tr><th scope=\"row\">G</th><td style=\"white-space:nowrap\">GUU Val<br>GUC Val<br>GUA Val<br>GUG Val</td><td style=\"white-space:nowrap\">GCU Ala<br>GCC Ala<br>GCA Ala<br>GCG Ala</td><td style=\"white-space:nowrap\">GAU Asp<br>GAC Asp<br>GAA Glu<br>GAG Glu</td><td style=\"white-space:nowrap\">GGU Gly<br>GGC Gly<br>GGA Gly<br>GGG Gly</td></tr></tbody></table></div>"
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which strand, top or bottom, is the template? Give the evidence from the sequence.",
+   "rubric": [
+    {
+     "point": "The top strand is the template.",
+     "accept": [
+      "the bottom strand is the coding strand"
+     ]
+    },
+    {
+     "point": "Evidence: read 5′ to 3′, the bottom strand has ATG followed by an open frame of seven codons and a stop, and the top strand has no ATG.",
+     "accept": [
+      "the bottom strand reads ATG GAT AGC CGG CAA TTC CCC TAG"
+     ]
+    }
+   ],
+   "sample": "The top strand is the template. Read from its 5′ end, on the right, the bottom strand contains ATG GAT AGC CGG CAA TTC CCC TAG, a start codon, six more codons and a stop in one frame. The top strand, read 5′ to 3′, has no ATG. So the bottom strand is the coding strand."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Write the mRNA with its 5′ and 3′ ends. How many nucleotides are in the 5′ untranslated region?",
+   "rubric": [
+    {
+     "point": "mRNA: 5′-GGAUCAAGAUGGAUAGCCGGCAAUUCCCCUAGCUUAGC-3′.",
+     "accept": [
+      "the same sequence written 3′ to 5′ with the ends labeled correctly"
+     ]
+    },
+    {
+     "point": "The 5′ untranslated region has 8 nucleotides, GGAUCAAG.",
+     "accept": [
+      "8"
+     ]
+    }
+   ],
+   "sample": "The mRNA matches the bottom strand with U for T: 5′-GGAUCAAG AUG GAU AGC CGG CAA UUC CCC UAG CUUAGC-3′. The part before AUG, GGAUCAAG, is the 5′ untranslated region: 8 nucleotides.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         38,
+         1
+        ]
+       },
+       30
+      ]
+     },
+     "tol": 0,
+     "mistakes": [
+      {
+       "value": 9,
+       "why": "Count the bases before the A of AUG. That A is the first translated base."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Give the amino acid sequence of the protein and mark its two ends by naming the first and the last amino acid made.",
+   "rubric": [
+    {
+     "point": "Met-Asp-Ser-Arg-Gln-Phe-Pro.",
+     "accept": [
+      "the same sequence in one-letter code, MDSRQFP"
+     ]
+    },
+    {
+     "point": "Met is made first and Pro last, because the mRNA is read 5′ to 3′.",
+     "accept": [
+      "the chain starts at the start codon and ends before UAG"
+     ]
+    }
+   ],
+   "sample": "Met-Asp-Ser-Arg-Gln-Phe-Pro. The ribosome reads 5′ to 3′, so Met is first and Pro is last. UAG adds no amino acid."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In a mutant allele, one base pair is changed and the fifth codon of the mRNA becomes a stop codon. Which single change does this? Compare the length of the mRNA and of the protein with the normal ones.",
+   "rubric": [
+    {
+     "point": "CAA becomes UAA: C to U in the mRNA (C–G to T–A in the DNA, with C on the coding strand).",
+     "accept": [
+      "C to T in the coding strand",
+      "G to A in the template strand"
+     ]
+    },
+    {
+     "point": "The mRNA has its normal length, and the protein has 4 amino acids, Met-Asp-Ser-Arg.",
+     "accept": [
+      "same mRNA, shorter protein, if 4 amino acids are named"
+     ]
+    }
+   ],
+   "sample": "The fifth codon is CAA. Changing its C to U gives UAA, a stop codon. In DNA this is C to T on the coding strand. Transcription is not affected by a stop codon, so the mRNA is as long as before. The protein ends after four amino acids: Met-Asp-Ser-Arg."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A second mutation, in a tRNA gene, changes an anticodon so that its tRNA reads UAA. Write this anticodon 5′ to 3′. Explain why the cell now makes a protein of full length, and why that protein may still differ from the normal one.",
+   "rubric": [
+    {
+     "point": "Anticodon 5′-UUA-3′.",
+     "accept": [
+      "3′-AUU-5′, if the ends are labeled"
+     ]
+    },
+    {
+     "point": "The tRNA adds an amino acid at UAA so translation continues, but this is the amino acid that the tRNA carries, which may not be Gln.",
+     "accept": [
+      "position 5 may hold another amino acid"
+     ]
+    }
+   ],
+   "sample": "The partner of 5′-UAA-3′ is 3′-AUU-5′, which is 5′-UUA-3′. At the early UAA this tRNA can add its amino acid, and the ribosome goes on to the end. The amino acid is the one that the tRNA is loaded with, for example Tyr or Lys. If that is not Gln, position 5 differs from the normal protein. Release factors still end some of the chains at UAA."
+  }
+ ]
+}

@@ -1,0 +1,757 @@
+{
+ "stimuli": {
+  "loss-gain-function-s1": {
+   "kind": "quantitative",
+   "title": "Four alleles of a petal color gene",
+   "invented": true,
+   "text": "A larkspur gene codes for an enzyme that makes blue pigment. Petals are full blue when enzyme activity is at least 30% of that in <i>+/+</i>, and pale below that. Del is a chromosome with the whole gene deleted.",
+   "table": {
+    "caption": "Enzyme activity, with <i>+/+</i> as 100% (invented data for practice)",
+    "cols": [
+     "Allele",
+     "Homozygous",
+     "Over Del",
+     "Over <i>+</i>"
+    ],
+    "rows": [
+     [
+      "<i>+</i>",
+      "100",
+      "50",
+      "100"
+     ],
+     [
+      "<i>b1</i>",
+      "0",
+      "0",
+      "50"
+     ],
+     [
+      "<i>b2</i>",
+      "24",
+      "12",
+      "62"
+     ],
+     [
+      "<i>b3</i>",
+      "180",
+      "90",
+      "140"
+     ],
+     [
+      "<i>b4</i>",
+      "0",
+      "0",
+      "6"
+     ]
+    ]
+   }
+  },
+  "loss-gain-function-s2": {
+   "kind": "quantitative",
+   "title": "What one suppressor can rescue",
+   "invented": true,
+   "text": "A haploid green alga needs genes F and G to swim. Mutation <i>s</i> was found in a strain with <i>f1</i> that could swim again. Crosses then put <i>s</i> together with other mutations in F (<i>f2</i>, <i>f3</i>) and G (<i>g1</i>, <i>g2</i>). F, G and the gene with <i>s</i> are on three different chromosomes. Cells with <i>s</i> and no other mutation swim.",
+   "table": {
+    "caption": "Can the cells swim? (invented data for practice)",
+    "cols": [
+     "Mutation",
+     "Change in the mRNA",
+     "Without <i>s</i>",
+     "With <i>s</i>"
+    ],
+    "rows": [
+     [
+      "<i>f1</i>",
+      "codon 88, CAG to UAG",
+      "no",
+      "yes"
+     ],
+     [
+      "<i>f2</i>",
+      "codon 88, CAG to UAA",
+      "no",
+      "no"
+     ],
+     [
+      "<i>f3</i>",
+      "none made, gene deleted",
+      "no",
+      "no"
+     ],
+     [
+      "<i>g1</i>",
+      "codon 40, UGG to UAG",
+      "no",
+      "yes"
+     ],
+     [
+      "<i>g2</i>",
+      "codon 152, GGC to GAC",
+      "no",
+      "no"
+     ]
+    ]
+   }
+  },
+  "loss-gain-function-s3": {
+   "kind": "text",
+   "title": "A frameshift and three second changes",
+   "source": "Invented sequence for practice",
+   "passage": "Allele <i>f1</i> has one extra C after base 5 of the coding region. The start of the normal gene and of <i>f1</i> is shown as mRNA. The normal gene goes on for 200 more codons.<span role=\"group\" tabindex=\"0\" aria-label=\"mRNA and protein of the normal and the mutant gene\" style=\"display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace\">normal   AUG GCA GUC CAU UGG CUG GAC AUU GAC CGU …\n         Met Ala Val His Trp Leu Asp Ile Asp Arg\n\nf1       AUG GCC AGU CCA UUG GCU GGA CAU UGA CCG …\n         Met Ala Ser Pro Leu Ala Gly His stop</span>Three strains have <i>f1</i> and one more change. Bases are numbered in the normal gene. <b>Strain A</b> has also lost base 15 (the last G of UGG). <b>Strain B</b> has also lost base 26 (the A of the second GAC). <b>Strain C</b> has also lost base 29 (the G of CGU)."
+  }
+ },
+ "items": [
+  {
+   "id": "gen-loss-gain-function-1",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "loss-gain-function-s1",
+   "q": "Which description fits allele <i>b2</i>?",
+   "why": {
+    "correct": "Use the deletion column to see what one copy does alone: 12 for <i>b2</i> against 50 for <i>+</i>. Some function is left, so it is a hypomorph.",
+    "options": [
+     "Every allele with some function raises activity over nothing. It gives far less than <i>+</i> does.",
+     "Right: one copy adds 12, two copies add 24, and one copy next to <i>+</i> gives 50 + 12.",
+     "Over a deletion it still gives 12. A null allele gives 0.",
+     "<i>+/b2</i> has 62, more than the 50 of <i>+</i> over a deletion."
+    ]
+   },
+   "options": [
+    "A gain of function: it raises activity over a deletion",
+    "A hypomorph: each copy adds a little activity",
+    "A null allele: activity is below the level needed",
+    "A dominant negative: it lowers the activity of <i>+</i>"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "gen-loss-gain-function-2",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "loss-gain-function-s1",
+   "q": "What enzyme activity do you expect in a <i>b1/b2</i> plant, as a percent of <i>+/+</i>?",
+   "why": {
+    "correct": "Each copy adds its own activity. <i>b1</i> adds 0, and one copy of <i>b2</i> adds half of 24, which is 12. So <i>b1/b2</i> is like <i>b2</i> over the deletion: 12%, and pale."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      0,
+      {
+       "fn": "div",
+       "args": [
+        24,
+        2
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "24% comes from two copies of b2. This plant has one."
+     },
+     {
+      "value": 62,
+      "why": "62% is the value for +/b2. Here the other allele is b1, which adds nothing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-loss-gain-function-3",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "loss-gain-function-s1",
+   "q": "Which alleles are recessive to <i>+</i> for petal color? Select all that are.",
+   "why": {
+    "correct": "An allele is recessive for a trait when its homozygote shows the trait and the heterozygote with <i>+</i> does not. Compare both numbers with the 30% line.",
+    "options": [
+     "Homozygotes are pale (0) and <i>+/b1</i> is full blue (50).",
+     "Homozygotes are pale (24) and <i>+/b2</i> is full blue (62).",
+     "Plants with <i>b3</i> are full blue, like <i>+/+</i>, so for petal color there is no mutant trait to hide.",
+     "<i>+/b4</i> has 6% and is pale, so the mutant trait shows in the heterozygote."
+    ]
+   },
+   "options": [
+    "<i>b1</i>",
+    "<i>b2</i>",
+    "<i>b3</i>",
+    "<i>b4</i>"
+   ],
+   "correct": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "gen-loss-gain-function-4",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "loss-gain-function-s1",
+   "q": "<i>+/b4</i> has 6% activity, although <i>+</i> over a deletion has 50%. What explains this best?",
+   "why": {
+    "correct": "A null allele leaves 50%. Less than 50% means that <i>b4</i> takes something away from the normal allele: a dominant negative. It fits a protein that works in groups.",
+    "options": [
+     "Right: that is why a <i>b4</i> copy is worse than no second copy at all.",
+     "Homozygotes have 0%, and any activity would be added to the 50% from <i>+</i>.",
+     "Then <i>+/b4</i> would be like <i>+</i> over a deletion, with 50%.",
+     "Then every <i>+/b4</i> plant would need a second, separate mutation. The other crosses show that <i>+</i> is normal."
+    ]
+   },
+   "options": [
+    "Protein from <i>b4</i> joins normal protein and stops it from working",
+    "Allele <i>b4</i> makes an enzyme with a little activity left",
+    "Allele <i>b4</i> makes no protein of any kind",
+    "The normal allele is mutated in these plants too"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-loss-gain-function-5",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "loss-gain-function-s1",
+   "q": "Suppose that the enzyme works as four identical subunits and that one <i>b4</i> subunit is enough to ruin the group. Both alleles make equal amounts. What fraction of the groups in a <i>+/b4</i> plant work?",
+   "why": {
+    "correct": "Each subunit is normal with chance 1/2, and all four must be: $\\left(\\frac{1}{2}\\right)^4 = \\frac{1}{16} = 0.0625$. That agrees with the measured 6%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      "1/2",
+      4
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "1/4 is the share for a protein of two subunits. Here all four subunits have to be normal."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        15,
+        16
+       ]
+      },
+      "why": "That is the share with one or more mutant subunits, the groups that fail."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "Half of the subunits are normal. A group works only if all four of them are."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-loss-gain-function-6",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "loss-gain-function-s2",
+   "q": "What does the gene with <i>s</i> most likely make?",
+   "options": [
+    "The same protein as gene F",
+    "A tRNA that now adds an amino acid at UAG",
+    "A repair enzyme that turns UAG back into CAG",
+    "A release factor that now acts faster at UAG"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for what the rescued mutations share. <i>f1</i> and <i>g1</i> are in different genes, and both have UAG. Another stop codon, a missense mutation and a deletion are not helped. So <i>s</i> acts on the codon UAG, and not on one gene.",
+    "options": [
+     "Then <i>f2</i> and <i>f3</i> would be rescued too, and <i>g1</i> would not.",
+     "Right: the ribosome can pass UAG and finish the protein, in any gene.",
+     "No enzyme can know which base stood there before. And <i>g1</i> started from UGG, not CAG.",
+     "Then even more proteins would end early at UAG."
+    ]
+   }
+  },
+  {
+   "id": "gen-loss-gain-function-7",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "loss-gain-function-s2",
+   "q": "An <i>f1 s</i> strain is crossed to a <i>g1</i> strain without <i>s</i>. Cells with <i>f1</i>, <i>g1</i> and <i>s</i> swim. Write the setup for the chance that an offspring cannot swim, then give it.",
+   "setup": {
+    "answer": "1/2 * 3/4",
+    "mistakes": [
+     {
+      "expr": "1/2 * 1/4",
+      "why": "1/4 is the chance of having neither f1 nor g1, and those cells swim. You need the other 3/4."
+     },
+     {
+      "expr": "1/2 * 1/2",
+      "why": "That counts one of the two mutations. Without s, either f1 or g1 is enough to stop a cell from swimming."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "product",
+      "args": [
+       "1/2",
+       "3/4"
+      ]
+     }
+    }
+   },
+   "why": {
+    "correct": "A cell cannot swim if two things are true. It has no <i>s</i> (1/2), and it has <i>f1</i> or <i>g1</i> or both ($1 - \\frac{1}{2} \\times \\frac{1}{2} = \\frac{3}{4}$). The genes are unlinked, so multiply: $\\frac{1}{2} \\times \\frac{3}{4} = \\frac{3}{8}$."
+   }
+  },
+  {
+   "id": "gen-loss-gain-function-8",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "loss-gain-function-s2",
+   "q": "In the same cross, what fraction of the offspring that <b>can</b> swim carry <i>s</i>?",
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      "1/2",
+      "5/8"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "Half of all the offspring carry s. The question is about the swimmers, and fewer of those lack s."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        8
+       ]
+      },
+      "why": "5/8 is the fraction that can swim. Divide the swimmers with s by it."
+     }
+    ]
+   },
+   "why": {
+    "correct": "All offspring with <i>s</i> swim: 1/2. Without <i>s</i>, only <i>+ +</i> swims: $\\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{8}$. Swimmers: $\\frac{1}{2} + \\frac{1}{8} = \\frac{5}{8}$. The share with <i>s</i> is $\\frac{1/2}{5/8} = \\frac{4}{5}$."
+   }
+  },
+  {
+   "id": "gen-loss-gain-function-9",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "loss-gain-function-s2",
+   "q": "Mutation <i>f4</i> takes one base pair out of codon 10 of gene F. In the new frame the ribosome soon meets UAG. What do you expect of cells with <i>f4</i> and <i>s</i>?",
+   "options": [
+    "They swim, because the ribosome now gets past UAG",
+    "They swim, because the changed tRNA brings back the normal frame",
+    "They do not swim, because the amino acids after UAG are still wrong",
+    "They do not swim, because a frameshift stops transcription"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Passing the stop codon does not repair the frame. The ribosome goes on in the wrong frame until it meets another stop codon.",
+    "options": [
+     "It may get past, but what follows is still read in the wrong frame.",
+     "The tRNA reads three bases like any other, so the frame stays shifted.",
+     "Right: <i>s</i> helps only when the stop codon is the one thing that is wrong.",
+     "The gene is still transcribed. The trouble comes in translation."
+    ]
+   }
+  },
+  {
+   "id": "gen-loss-gain-function-10",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "loss-gain-function-s3",
+   "q": "Among the first ten amino acids, how many differ between the protein of strain A and the normal protein?",
+   "why": {
+    "correct": "Strain A reads AUG GCC AGU CCA UUG CUG GAC: Met-Ala-Ser-Pro-Leu-Leu-Asp… Normal is Met-Ala-Val-His-Trp-Leu-Asp… Positions 3, 4 and 5 differ. GCC still means Ala."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Position 6 is Leu in both proteins. The frame is already normal there."
+     },
+     {
+      "value": 0,
+      "why": "The frame is restored after the second change. Between the two changes the codons are still different."
+     },
+     {
+      "value": 8,
+      "why": "After the second change the frame is normal again, so the later amino acids are normal too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-loss-gain-function-11",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "loss-gain-function-s3",
+   "q": "Strain C makes the same short protein as <i>f1</i>. Why does its second change not help?",
+   "why": {
+    "correct": "In the shifted frame the codons run … GGA CAU UGA. Translation ends there. A second change can restore the frame only if the ribosome gets as far as that change.",
+    "options": [
+     "In the normal gene base 29 is in codon 10, inside the coding region.",
+     "Right: UGA comes in codon 9, and base 29 comes after it.",
+     "It can: strain A shows it. One added and one lost leave the length unchanged.",
+     "Distance does not matter for the frame. What matters is a stop codon between the two."
+    ]
+   },
+   "options": [
+    "The second change is in an untranslated region",
+    "The ribosome reaches the new stop codon before it reaches the second change",
+    "A lost base does not make up for an added base",
+    "The second change is too far from the first for the frame to return"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "gen-loss-gain-function-12",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "loss-gain-function-s3",
+   "q": "Strain B makes a protein of full length that hardly works. Strain A works well. What is the most likely reason?",
+   "why": {
+    "correct": "Strain B reads AUG GCC AGU CCA UUG GCU GGA CAU UGC CGU. Positions 3 to 9 are wrong. The longer the wrong stretch, the more likely it is that the protein suffers.",
+    "options": [
+     "Then the protein would not have its full, normal length. One added and one lost base restore the frame.",
+     "AUG is untouched in all the strains.",
+     "Right: seven amino acids are wrong in strain B and three in strain A.",
+     "Each has lost one base and gained one."
+    ]
+   },
+   "options": [
+    "In strain B the frame stays shifted from the second change on to the far end of the gene",
+    "Strain B lacks the start codon",
+    "More amino acids are wrong in strain B, because its two changes are further apart",
+    "Strain B has lost more bases than strain A"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "gen-loss-gain-function-13",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child has a dominant condition. Her cells have one normal copy of a gene and no second copy, because the whole gene is deleted from one chromosome. Other people with the same condition have an early stop codon in one copy. What is the mechanism?",
+   "why": {
+    "correct": "A deletion and an early stop both leave one working copy. If that alone causes the condition, half the product is too little.",
+    "options": [
+     "A deleted gene makes no protein, so there is nothing that could spoil the normal protein.",
+     "A deleted gene cannot have more or new activity.",
+     "Right: no mutant protein is needed, and one working copy is not enough.",
+     "The child has one normal copy and is affected, so the loss is dominant."
+    ]
+   },
+   "options": [
+    "Dominant negative",
+    "Gain of function",
+    "Haploinsufficiency",
+    "A recessive loss of function"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "gen-loss-gain-function-14",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Type I collagen has two chains from <i>COL1A1</i> and one from <i>COL1A2</i>. A person has one <i>COL1A2</i> allele with a changed Gly, and both alleles make equal amounts of chain. What fraction of the collagen molecules contain a changed chain?",
+   "why": {
+    "correct": "Each molecule has a single chain from <i>COL1A2</i>, and it is a changed one with chance 1/2. For a change in <i>COL1A1</i> it would be $1 - \\frac{1}{2} \\times \\frac{1}{2} = \\frac{3}{4}$, because two chains come from that gene."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        4
+       ]
+      },
+      "why": "3/4 is right for a change in COL1A1, which gives two chains to each molecule. COL1A2 gives one."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      },
+      "why": "One chain of three comes from COL1A2, but the question is how many molecules have a changed one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-loss-gain-function-15",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nearly everyone with achondroplasia has the same amino acid change in the receptor FGFR3. What does this pattern suggest?",
+   "why": {
+    "correct": "Breaking a gene is easy, and the mutations scatter. A repeated exact change points to a gain of function. Here it makes the receptor signal too much, which slows bone growth.",
+    "options": [
+     "Then you would see many different nonsense, frameshift and missense mutations in the gene.",
+     "About 80% of cases come from new mutations in families without the condition.",
+     "The amino acid changes from Gly to Arg, so it is a missense mutation.",
+     "Right: few exact changes can raise activity, so the same one is found again and again."
+    ]
+   },
+   "options": [
+    "A loss of the receptor, which many different changes could cause",
+    "A single ancestor shared by the people with the condition",
+    "A silent mutation in a common codon",
+    "A specific change that makes the receptor more active"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "gen-loss-gain-function-16",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "PCSK9 protein sends LDL receptors to be destroyed. People with one allele with an early stop codon have lower LDL cholesterol. A drug is meant to lower LDL cholesterol in other people. What should it do?",
+   "why": {
+    "correct": "Natural alleles show what a drug may do. Less PCSK9 means more LDL receptors, which take up more LDL cholesterol. Drugs that block PCSK9 have been in use since 2015.",
+    "options": [
+     "Right: it imitates the effect of the loss of function allele.",
+     "Fewer working receptors leave more LDL cholesterol in the blood.",
+     "Gain of function alleles of <i>PCSK9</i> raise LDL cholesterol.",
+     "That would remove receptors, and LDL cholesterol would rise."
+    ]
+   },
+   "options": [
+    "Block the PCSK9 protein",
+    "Block the LDL receptor",
+    "Raise the activity of PCSK9",
+    "Add a stop codon to the LDL receptor gene"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-loss-gain-function-17",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A condition is dominant. Which findings point to a gain of function and not to haploinsufficiency? Select all that apply.",
+   "why": {
+    "correct": "Ask what would happen with the allele simply removed. If removal is harmless, the mutant allele acts by doing something.",
+    "options": [
+     "One copy is enough, so the mutant allele must do something more than be absent.",
+     "Activity without a signal is extra activity.",
+     "Many ways to destroy one copy point to a loss: haploinsufficiency.",
+     "That is what one null allele does.",
+     "True of dominant conditions in general, whatever the mechanism."
+    ]
+   },
+   "options": [
+    "People with one copy of the gene deleted do not have the condition",
+    "The mutant enzyme works without the signal that normally turns it on",
+    "Unrelated families have many different early stop codons in the gene",
+    "Affected people have half the normal amount of the protein, and it is normal protein",
+    "Each child of an affected parent has a 1/2 chance of the condition"
+   ],
+   "correct": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "gen-loss-gain-function-18",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "order",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An enzyme gene has a normal allele, a null allele and a hypomorph that works at 30% of normal. Order the genotypes from most to least enzyme activity.",
+   "why": {
+    "correct": "Add the two copies, with 50 for a normal one and 15 for the hypomorph: 100, 65, 50, 30, 15 and 0."
+   },
+   "options": [
+    "normal / normal",
+    "normal / hypomorph",
+    "normal / null",
+    "hypomorph / hypomorph",
+    "hypomorph / null",
+    "null / null"
+   ]
+  },
+  {
+   "id": "gen-loss-gain-function-19",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gene is broken by new mutations in about 1 of 10<sup>6</sup> cells. One particular mutant of this gene reverts in about 1 of 10<sup>9</sup> cells. Why is reversion so much rarer?",
+   "why": {
+    "correct": "The rate of an event depends on how many places can produce it. A gene can fail in hundreds of ways. Its repair by chance needs the right change at the right place.",
+    "options": [
+     "Right: the first mutation has a large target, and reversion has a tiny one.",
+     "Both alleles are replicated once in every cell cycle.",
+     "A true reversion is a single change back at the same place.",
+     "Repair enzymes do not know which allele works."
+    ]
+   },
+   "options": [
+    "Many changes can break the gene, but few can undo one given change",
+    "The mutant gene is copied less often",
+    "Reversion needs two mutations at once",
+    "Repair enzymes protect mutant genes better than normal ones"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-loss-gain-function-20",
+   "unit": "mutation-repair-cancer",
+   "topic": "loss-gain-function",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The normal codon is CGA (Arg), and a mutant has the stop codon UGA. Strains that make a full-length protein again are collected, each with one more substitution in this codon. All substitutions are equally likely. What fraction of these strains has the normal amino acid? Arg is CGN, AGA and AGG.",
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      8
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        9
+       ]
+      },
+      "why": "One of the nine substitutions gives UAA, which is still a stop. That strain makes no full-length protein and is not collected."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        8
+       ]
+      },
+      "why": "CGA is not the only way back. AGA also means Arg."
+     }
+    ]
+   },
+   "why": {
+    "correct": "First base: AGA, CGA, GGA. Second base: UAA, UCA, UUA. Third base: UGC, UGG, UGU. UAA is a stop, so 8 codons give a full-length protein. AGA and CGA mean Arg: $\\frac{2}{8} = \\frac{1}{4}$. The other strains have a different amino acid there, and it may or may not work as well."
+   }
+  }
+ ]
+}

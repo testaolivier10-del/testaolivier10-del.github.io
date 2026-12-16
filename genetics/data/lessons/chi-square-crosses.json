@@ -1,0 +1,72 @@
+{
+ "topic": "chi-square-crosses",
+ "hook": "You expect 300 purple and 100 white plants and you count 290 and 110. Is that close enough? What about 270 and 130? Your eye is a poor judge of this. A chi-square test turns \"close enough\" into a number that you can look up.",
+ "prereq": [
+  {
+   "q": "Two <i>Aa Bb</i> parents have 160 offspring. How many do you expect to be <i>aa bb</i>?",
+   "options": [
+    "10",
+    "16",
+    "40"
+   ],
+   "correct": 0,
+   "why": "$\\frac{1}{16} \\times 160 = 10$.",
+   "review": "two-gene-crosses"
+  },
+  {
+   "q": "Why do four offspring of two heterozygotes often fail to split 3 to 1?",
+   "options": [
+    "Each offspring is a separate chance event",
+    "The ratio holds only for plants",
+    "Dominance is weaker in small families"
+   ],
+   "correct": 0,
+   "why": "The exact split has a chance of only 27/64. Counts scatter around the expectation.",
+   "review": "binomial-probability"
+  }
+ ],
+ "figure": {
+  "figure": "chi-square-crosses-curve",
+  "caption": "If the hypothesis is true, chi-square usually lands on the left. Only 5% of the time does chance push it past 7.815."
+ },
+ "chain": [
+  {
+   "cause": "A hypothesis names a ratio",
+   "effect": "the ratio and the total give expected counts"
+  },
+  {
+   "cause": "Real counts differ from expected counts",
+   "effect": "each class adds (O − E)² / E"
+  },
+  {
+   "cause": "The terms add up to chi-square",
+   "effect": "a larger sum means a worse fit"
+  },
+  {
+   "cause": "The sum passes the critical value",
+   "effect": "chance alone would rarely do that, so you reject the hypothesis"
+  }
+ ],
+ "ideas": [
+  "<b>Expected counts</b> are the total times each fraction. Use counts, never percents.",
+  "Chi-square is the sum of $\\frac{(O - E)^2}{E}$ over the classes.",
+  "<b>Degrees of freedom</b> are the number of classes minus 1 when the ratio comes from the cross itself.",
+  "Larger than the critical value: <b>reject</b>. Smaller: <b>fail to reject</b>. Never write \"prove\" or \"accept\".",
+  "The <b>p value</b> is the chance of a deviation this large or larger if the hypothesis is true."
+ ],
+ "misconception": {
+  "wrong": "A p value of 0.30 means that the hypothesis has a 30% chance of being true.",
+  "right": "It means that if the hypothesis is true, 30% of repeats of the cross would be at least this far from the expectation. That is common, so you have no reason to reject it."
+ },
+ "check": [
+  "gen-chi-square-crosses-1",
+  "gen-chi-square-crosses-2",
+  "gen-chi-square-crosses-3",
+  "gen-chi-square-crosses-4",
+  "gen-chi-square-crosses-5",
+  "gen-chi-square-crosses-10",
+  "gen-chi-square-crosses-12",
+  "gen-chi-square-crosses-13"
+ ],
+ "summary": "Write the hypothesis, turn it into expected counts, and add (O − E)² / E over the classes. Compare the sum with the critical value for classes minus 1 degrees of freedom. Larger means reject; smaller means fail to reject. A rejection says that some part of the hypothesis is wrong, not which part."
+}

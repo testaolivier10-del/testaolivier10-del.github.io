@@ -1039,6 +1039,10 @@ const PASSES = {
   // AP® Human Geography mirrors AP® Psychology (docs/aphug-spec.md decision 3).
   // Not sold until "hug-2027" is in the POLAR_PRODUCTS setting (launch steps).
   'hug-2027':       { course: 'aphug', until: '2027-06-30T23:59:59-10:00' },
+  // Genetics is a college course, so its passes run like Organic Chemistry's (docs/genetics-spec.md section 1).
+  // Not sold until both are in the POLAR_PRODUCTS setting (launch steps); the course is hidden.
+  'genetics-semester': { course: 'genetics', days: 150 },
+  'genetics-year':     { course: 'genetics', days: 365 },
 };
 
 const isPass = (id) => typeof id === 'string' && Object.prototype.hasOwnProperty.call(PASSES, id);
@@ -1791,7 +1795,7 @@ async function premiumWebhook(request, env, now = Date.now()) {
 /* For the email. Must match COURSES[].name in assets/premium.js (scripts/test
    checks it). */
 // Each paid course in assets/courses.js, by its productName (scripts/check-courses.mjs).
-const COURSE_NAMES = { nremt: 'NREMT-EMT Prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'AP® Biology', apchem: 'AP® Chemistry', apphys: 'AP® Physics 1', apcalc: 'AP® Calculus AB', apcalcbc: 'AP® Calculus BC', apstat: 'AP® Statistics', apenv: 'AP® Environmental Science', appsych: 'AP® Psychology', apprecalc: 'AP® Precalculus', apmacro: 'AP® Macroeconomics', apmicro: 'AP® Microeconomics', aphug: 'AP® Human Geography' };
+const COURSE_NAMES = { nremt: 'NREMT-EMT Prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'AP® Biology', apchem: 'AP® Chemistry', apphys: 'AP® Physics 1', apcalc: 'AP® Calculus AB', apcalcbc: 'AP® Calculus BC', apstat: 'AP® Statistics', apenv: 'AP® Environmental Science', appsych: 'AP® Psychology', apprecalc: 'AP® Precalculus', apmacro: 'AP® Macroeconomics', apmicro: 'AP® Microeconomics', aphug: 'AP® Human Geography', genetics: 'Genetics' };
 
 const ENDING_NOTICE_DAYS = 3;
 
@@ -6323,6 +6327,17 @@ const COURSE_RULES = {
     '- Be neutral and dated: give contested places both names or the UN usage, say who controls, claims and recognizes, describe peoples and religions in the terms their members use, and give a source and a year for any real figure. Do not state a value that is not in the passages; say it is not in their material instead.',
     '- Never reproduce or quote released AP® exam questions, AP Classroom items or College Board course text, and do not claim to know what will be on the exam.',
     '- For a free-response question, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
+  genetics: [
+    '',
+    'This student is taking a college genetics course. Additional guidance:',
+    '- Work a probability step by step: say which gene each step is about, use the product rule for independent events that all happen and the sum rule for separate ways to get one result, and give the answer as a fraction and a decimal.',
+    '- Start every cross from the gametes each parent makes. Keep genotype and phenotype apart, and say which allele is dominant and how the data show it.',
+    '- Dominant does not mean common, stronger or better. Homologous chromosomes are not sister chromatids. A ratio is an expectation, not a promise for a small family.',
+    '- In a chi-square test, state the hypothesis first, use counts and never percentages, and say "consistent with" or "not consistent with" the hypothesis, never that it is proven.',
+    '- Do not give medical, reproductive or genetic-counseling advice about a real person or family; explain the concept and suggest a genetic counselor or doctor.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
   ].join('\n'),
 };
 

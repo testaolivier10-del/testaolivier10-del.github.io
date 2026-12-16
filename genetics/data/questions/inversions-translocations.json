@@ -1,0 +1,670 @@
+{
+ "stimuli": {
+  "inversions-translocations-s1": {
+   "kind": "quantitative",
+   "title": "Three hybrids under the microscope",
+   "invented": true,
+   "text": "A reed has a standard line, S. Three plants, H1, H2 and H3, each got one set of chromosomes from S and one set from a different wild plant. All are healthy. Cells in meiosis and ripe pollen were examined. A bridge is a chromatid stretched between the two poles. Every cell with a bridge also had a loose fragment.",
+   "table": {
+    "caption": "Meiosis and pollen in four plants (invented data for practice)",
+    "cols": [
+     "Plant",
+     "Pairing",
+     "Cells with bridge",
+     "Empty pollen"
+    ],
+    "rows": [
+     [
+      "S",
+      "Straight pairs",
+      "0%",
+      "3%"
+     ],
+     [
+      "H1",
+      "One loop",
+      "18%",
+      "12%"
+     ],
+     [
+      "H2",
+      "One loop",
+      "0%",
+      "10%"
+     ],
+     [
+      "H3",
+      "Cross of four",
+      "0%",
+      "52%"
+     ]
+    ]
+   }
+  },
+  "inversions-translocations-s2": {
+   "kind": "quantitative",
+   "title": "A family with a 14;21 translocation",
+   "source": "Worked out from the chromosomes; observed risks from the MSD Manual, Professional Version",
+   "text": "A healthy woman has one separate chromosome 14, one separate 21 and one chromosome made of a 14 and a 21 joined. The table lists the six gametes that she can make and the copies in an embryo after fertilization by a normal sperm. Embryos with one copy of 14 or 21, or three copies of 14, are not seen at birth.",
+   "table": {
+    "caption": "Copies of chromosomes 14 and 21",
+    "cols": [
+     "Gamete",
+     "Copies of 14 in the embryo",
+     "Copies of 21 in the embryo"
+    ],
+    "rows": [
+     [
+      "14 and 21",
+      "2",
+      "2"
+     ],
+     [
+      "joined",
+      "2",
+      "2"
+     ],
+     [
+      "joined and 21",
+      "2",
+      "3"
+     ],
+     [
+      "14 alone",
+      "2",
+      "1"
+     ],
+     [
+      "joined and 14",
+      "3",
+      "2"
+     ],
+     [
+      "21 alone",
+      "1",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-inversions-translocations-1",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "A chromosome has the order <i>A B</i> ○ <i>C D E F</i>, where ○ is the centromere. A changed one reads <i>A D C</i> ○ <i>B E F</i>. What is the change?",
+   "options": [
+    "A paracentric inversion",
+    "A translocation",
+    "A pericentric inversion",
+    "A deletion and a duplication"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The piece from <i>B</i> to <i>D</i> is turned around, and the centromere is inside it. \"Peri\" means around, as in perimeter. The piece goes around the centromere.",
+    "options": [
+     "Para means beside: the centromere would be outside the turned piece.",
+     "No piece has gone to another chromosome.",
+     "Right: the turned piece holds the centromere.",
+     "Each gene is still present once."
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-2",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "inversions-translocations-s1",
+   "q": "Which change fits plant H1?",
+   "options": [
+    "A reciprocal translocation",
+    "A paracentric inversion",
+    "A pericentric inversion",
+    "A deletion on one homolog"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A loop with a bridge and a fragment is the mark of a paracentric inversion. A crossover in the loop makes one chromatid with two centromeres, which is stretched into a bridge, and one with none, which is left behind as the loose fragment.",
+    "options": [
+     "That gives a cross of four chromosomes, as in H3.",
+     "Right: the centromere is outside the loop, so a crossover joins two centromeres.",
+     "That also gives a loop, but each recombinant chromatid has one centromere, so no bridge forms.",
+     "The unpaired piece makes a loop, but no chromatid gets two centromeres."
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-3",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "inversions-translocations-s1",
+   "q": "H2 also forms a loop, and it has more empty pollen than S. Why does it show no bridges?",
+   "options": [
+    "Its centromere is inside the loop, so each recombinant chromatid has one",
+    "No crossover ever takes place inside its loop",
+    "It has a deletion, and all pollen with the shorter homolog is empty",
+    "Its crossovers are repaired before the chromosomes are pulled apart"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "H2 fits a pericentric inversion. After a crossover in the loop each recombinant chromatid has one centromere and moves normally. But it carries one end twice and lacks the other, so the pollen that gets it is empty.",
+    "options": [
+     "Right: no chromatid has two centromeres, so nothing is stretched between the poles.",
+     "Then no unbalanced chromatids would form, and H2 would have about 3% empty pollen, like S.",
+     "Half of the pollen gets the shorter homolog, so about half would be empty, not 10%.",
+     "Then the pollen would be as good as in S."
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-4",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "inversions-translocations-s1",
+   "q": "In H1, genes inside the loop show almost no recombinants. One offspring of H1 has the inverted order on both homologs and is heterozygous for those genes. What do you expect in its meiosis?",
+   "options": [
+    "A loop, and almost no recombinants for those genes",
+    "No loop, but still almost no recombinants for those genes",
+    "A loop in each homolog, and twice as many bridges",
+    "No loop, and the usual number of recombinants"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Its two homologs have the same order from end to end, so they pair in a straight line. Crossovers then give whole chromatids with one centromere each. An inversion lowers the number of recombinants only when it faces a homolog with the standard order.",
+    "options": [
+     "A loop forms only when the two homologs differ in order.",
+     "The inversion itself does not block crossovers. Low recombination comes from having one of each order.",
+     "Two matching homologs have no need to loop, and their crossovers give no bridges.",
+     "Right: two inverted homologs match each other."
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-5",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "inversions-translocations-s1",
+   "q": "Suppose that the empty pollen of H2 above the 3% seen in S comes from single crossovers in the loop. In what percent of its meioses did a crossover fall in the loop?",
+   "why": {
+    "correct": "The loop accounts for $10 - 3 = 7\\%$ of the pollen. One crossover in the loop spoils two of the four products of that meiosis. So the share of meioses is twice the share of pollen: $2 \\times 7\\% = 14\\%$. H1 fits the same rule: 18% of cells with a bridge, and 9% extra empty pollen."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "sub",
+       "args": [
+        10,
+        3
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "7% is the share of pollen that is empty because of the loop. Each crossover spoils only two of the four products, so the share of meioses is twice as large."
+     },
+     {
+      "value": 20,
+      "why": "You doubled the whole 10%. Take away the 3% that is empty even without a loop."
+     },
+     {
+      "value": 3.5,
+      "why": "Going from pollen back to meioses, you double the number. You halved it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-6",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "numeric",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "inversions-translocations-s2",
+   "q": "How many chromosomes does the woman have in each body cell?",
+   "why": {
+    "correct": "Two chromosomes have joined into one, so the count is $46 - 1 = 45$. The carrier has two copies of all the important genes and is usually healthy."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      46,
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That is the usual number. Here one 14, one 21 and one joined chromosome take the place of four."
+     },
+     {
+      "value": 47,
+      "why": "Nothing has been added. Two chromosomes have become one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-7",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "inversions-translocations-s2",
+   "q": "Suppose that the six gametes were equally likely and that only the three viable kinds of embryo are born. What fraction of unaffected children would be carriers?",
+   "why": {
+    "correct": "Unaffected children come from two kinds of gamete: 14 with 21, and the joined chromosome alone. One of the two makes a carrier, so 1/2. (Counting gametes ignores selection, so real families can differ.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      },
+      "why": "That is out of all children who are born. The question is about the unaffected ones."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        6
+       ]
+      },
+      "why": "That is out of all gametes. Take out the ones that are not born and the child with Down syndrome."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-8",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "inversions-translocations-s2",
+   "q": "Counting gametes suggests that 1/3 of live-born children have Down syndrome. For carrier mothers the observed figure is about 1 in 10, and it is lower for carrier fathers. What best explains the gap?",
+   "options": [
+    "Most carriers also have a normal chromosome 21 that corrects the error",
+    "Down syndrome from a translocation skips a generation",
+    "The joined chromosome breaks apart again in most meioses",
+    "The gametes are not equally common, and many affected embryos are lost"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The 1/3 rests on two assumptions: equal gametes and equal survival. Neither holds. Segregation favors balanced gametes, many embryos with trisomy 21 are lost, and unbalanced sperm rarely lead to a birth. Use observed figures when a family asks.",
+    "options": [
+     "The carrier's other chromosome 21 is already in the count.",
+     "It depends on which gamete is used. It does not follow generations.",
+     "The joined chromosome is stable.",
+     "Right: both reasons lower the number."
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-9",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "inversions-translocations-s2",
+   "q": "A different carrier has two copies of chromosome 21 joined to each other, a 21;21 translocation. What can you say about this person's children?",
+   "options": [
+    "About 1 in 10 has Down syndrome, as for 14;21",
+    "Half have Down syndrome and half are unaffected",
+    "Any child who survives to birth has Down syndrome",
+    "They are unaffected carriers, like the parent"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The carrier has no separate chromosome 21. Gametes have both copies joined or none. With a normal gamete that is three copies or one, and embryos with one copy do not survive.",
+    "options": [
+     "With 14;21 the carrier can make normal gametes. This carrier cannot.",
+     "The other half of the gametes have no 21. Those embryos have one copy and do not survive.",
+     "Right: each gamete has the joined pair or no chromosome 21.",
+     "A carrier child would need the joined pair and no 21 from the other parent."
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-10",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A crossover takes place inside the loop of a paracentric inversion. What are the four chromatids?",
+   "options": [
+    "Two normal and two inverted",
+    "One normal, one inverted, one with two centromeres and one with none",
+    "Four chromatids with one centromere each, two of them with missing genes",
+    "Two with a pair of centromeres and two that lack one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Follow a strand into the loop and switch at the crossover. You come out heading back to the other centromere. That chromatid has two centromeres and is pulled apart. Its partner has none and is left behind.",
+    "options": [
+     "That would be the result with no crossover in the loop.",
+     "Right: the centromere is outside the loop, so the exchange joins two of them.",
+     "That is what a pericentric inversion gives.",
+     "One crossover involves two of the four chromatids."
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-11",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a <b>pericentric</b> inversion, a crossover in the loop does not give a chromatid with two centromeres. Why are the recombinant gametes still harmful?",
+   "options": [
+    "They have two copies of some genes and none of others",
+    "They have the genes of the loop in the wrong order",
+    "They have no centromere and are lost in the next division",
+    "They have an extra whole chromosome from that crossover"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The centromere is in the loop, so each chromatid keeps one. But the recombinants carry the same end twice: one has two copies of the left end and no right end, and the other the reverse. The zygote is unbalanced.",
+    "options": [
+     "Right: the ends outside the loop are duplicated or lost.",
+     "Order alone does little harm. An inverted chromosome has another order and works.",
+     "Each chromatid has one centromere, since it lies inside the loop.",
+     "A crossover does not change the number of chromosomes."
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-12",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plant heterozygous for a reciprocal translocation is crossed with a normal plant. Gametes with extra and missing pieces do not work. What fraction of the offspring carry the translocation?",
+   "why": {
+    "correct": "The working gametes come from alternate segregation: both normal chromosomes, or both translocated ones, in equal numbers. So half of the offspring carry the translocation and are semisterile like the parent."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "Gametes that fail leave no offspring. Count only the working ones."
+     },
+     {
+      "value": 1,
+      "why": "Half of the working gametes carry the two normal chromosomes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-13",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "setup",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A plant heterozygous for a reciprocal translocation self-fertilizes. Gametes with extra and missing pieces do not work. Plants with two normal sets or with two translocated sets are fully fertile; heterozygotes are semisterile. Write the setup for the fraction of offspring that are fully fertile, then give the answer.",
+   "why": {
+    "correct": "Each working gamete is normal or translocated, 1/2 each. Normal with normal: 1/4. Translocated with translocated: 1/4. In both, homologs match and pair as usual. Together: 1/2. The other half are semisterile."
+   },
+   "setup": {
+    "answer": "1/2 * 1/2 + 1/2 * 1/2",
+    "mistakes": [
+     {
+      "expr": "1/2 * 1/2",
+      "why": "That is one of the two fertile kinds. Homozygotes for the translocation are fertile too."
+     },
+     {
+      "expr": "1/2 * 1/2 + 1/2 * 1/2 + 1/2 * 1/2",
+      "why": "That counts some of the heterozygotes, which are semisterile."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       2
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         4
+        ]
+       },
+       "why": "Add the plants that are homozygous for the translocation."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-14",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a carrier, N1 has regions <i>A</i> and <i>B</i>, N2 has <i>C</i> and <i>D</i>, T1 has <i>A</i> and <i>D</i>, and T2 has <i>C</i> and <i>B</i>. A gamete gets N2 and T1. What is wrong with it?",
+   "options": [
+    "It has two copies of <i>B</i> and no <i>D</i>",
+    "It has two copies of <i>D</i> and no <i>B</i>",
+    "It has two copies of <i>A</i> and no <i>C</i>",
+    "Nothing: it has each region once"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Write out the regions: N2 is <i>C D</i> and T1 is <i>A D</i>. Together: <i>A</i>, <i>C</i>, <i>D</i>, <i>D</i>. Region <i>B</i> is missing. This is adjacent-1 segregation.",
+    "options": [
+     "That is the gamete with N1 and T2.",
+     "Right: <i>C D</i> plus <i>A D</i>.",
+     "That is the gamete with N1 and T1.",
+     "That would be N1 with N2, or T1 with T2."
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-15",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Genes <i>G</i> and <i>H</i> are on different chromosomes. In one plant a testcross gives almost only parental types. The plant also has about half of its pollen empty. What explains both?",
+   "options": [
+    "A reciprocal translocation that involves the two chromosomes",
+    "A deletion that removed one of the two genes",
+    "A paracentric inversion on one of the two chromosomes",
+    "An extra copy of one of the two chromosomes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a translocation heterozygote, working gametes get both normal chromosomes or both translocated ones. Alleles near the break points on the two chromosomes are passed on together, as if linked. The other gametes fail, which empties about half of the pollen.",
+    "options": [
+     "Right: only gametes from alternate segregation work, and they keep the sets together.",
+     "Then one allele would be missing in the offspring.",
+     "That lowers recombination within one chromosome. It does not tie two together.",
+     "That changes the ratio for one gene. It does not link two genes."
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-16",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why is a person with a balanced reciprocal translocation usually healthy?",
+   "options": [
+    "The translocated chromosomes are inactivated in body cells",
+    "The translocation is present in eggs or sperm and not in body cells",
+    "Their cells repair the translocation early in development",
+    "No genes are missing or extra; they are in a new place"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Cells need the right number of copies, and a balanced carrier has them. The difficulty comes in meiosis, when unbalanced gametes can form. (A break that cuts through an important gene is the less common exception.)",
+    "options": [
+     "Both are active, like other autosomes.",
+     "It is in each cell of the body.",
+     "The change is permanent.",
+     "Right: the dose of each gene is unchanged."
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-17",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "N1 and N2 are normal chromosomes, and T1 and T2 are the two products of a reciprocal translocation between them. Which gametes are balanced? Select all that apply.",
+   "options": [
+    "N1 and N2",
+    "T1 and T2",
+    "N1 and T1",
+    "N1 and T2",
+    "N2 and T1"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Balanced means each region once. The two normal chromosomes travel together, or the two translocated ones do. Any mixture has something twice and something missing.",
+    "options": [
+     "Yes: the two normal chromosomes.",
+     "Yes: together the two translocated ones hold each region once.",
+     "No: part of chromosome 1 is there twice, and part of 2 is missing.",
+     "No: one end is there twice, and another is missing.",
+     "No: one end is there twice, and another is missing."
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-18",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A healthy couple has had three miscarriages. Their one child has an extra piece of chromosome 5 and a missing piece of chromosome 10. What should be tested next?",
+   "options": [
+    "The X chromosome of the mother",
+    "The chromosomes of both parents",
+    "The child, for a single-gene recessive condition",
+    "Nothing, since healthy parents have normal chromosomes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An extra piece of one chromosome with a missing piece of another is what adjacent segregation makes. A parent with a balanced translocation between 5 and 10 would be healthy, and would have miscarriages and unbalanced children.",
+    "options": [
+     "The changes are on chromosomes 5 and 10.",
+     "Right: one of them may carry a balanced translocation between 5 and 10.",
+     "An extra piece and a missing piece point to the chromosomes, not one gene.",
+     "A balanced carrier is healthy and can have unbalanced children."
+    ]
+   }
+  },
+  {
+   "id": "gen-inversions-translocations-19",
+   "unit": "chromosome-changes",
+   "topic": "inversions-translocations",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the events in order for a crossover in a paracentric inversion loop.",
+   "options": [
+    "A normal and an inverted homolog pair by forming a loop",
+    "A crossover takes place inside the loop",
+    "One chromatid gets two centromeres and one gets none",
+    "The chromatid with two centromeres is pulled toward both poles and breaks",
+    "The broken and lost pieces leave those two gametes without some genes"
+   ],
+   "why": {
+    "correct": "The order explains why inversions look as if they block crossing over. The crossovers happen. Their products do not reach the offspring."
+   }
+  }
+ ]
+}

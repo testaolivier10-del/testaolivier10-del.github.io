@@ -1,0 +1,324 @@
+{
+ "id": "frq-probability-multi-gene-three-genes",
+ "type": "problem",
+ "points": 10,
+ "title": "Three genes at once: gametes, chances and many offspring",
+ "units": [
+  "mendel-probability"
+ ],
+ "topics": [
+  "probability-multi-gene",
+  "binomial-probability"
+ ],
+ "practices": [
+  "2",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A three-gene cross in soybeans",
+  "invented": true,
+  "table": {
+   "caption": "The two parents (invented data for practice)",
+   "cols": [
+    "Gene",
+    "Dominant form",
+    "Recessive form",
+    "Parent 1",
+    "Parent 2"
+   ],
+   "rows": [
+    [
+     "T",
+     "brown hairs",
+     "gray hairs",
+     "<i>Tt</i>",
+     "<i>Tt</i>"
+    ],
+    [
+     "W",
+     "purple flowers",
+     "white flowers",
+     "<i>Ww</i>",
+     "<i>ww</i>"
+    ],
+    [
+     "L",
+     "brown pods",
+     "tan pods",
+     "<i>Ll</i>",
+     "<i>Ll</i>"
+    ]
+   ]
+  },
+  "text": "Three genes that assort independently affect three traits in soybeans. Gene T sets the color of the hairs on the stem, gene W the flowers and gene L the ripe pods. The uppercase allele of each gene is completely dominant."
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many kinds of gametes can parent 1 make? How many can parent 2 make? List the gametes of parent 2.",
+   "rubric": [
+    {
+     "point": "Parent 1 makes 8 kinds and parent 2 makes 4 kinds.",
+     "accept": [
+      "2 × 2 × 2 = 8 and 2 × 1 × 2 = 4"
+     ]
+    },
+    {
+     "point": "Parent 2: <i>T w L</i>, <i>T w l</i>, <i>t w L</i> and <i>t w l</i>.",
+     "accept": [
+      "the same four gametes in any order"
+     ]
+    }
+   ],
+   "sample": "Parent 1 is heterozygous for three genes, so it makes 2 × 2 × 2 = 8 kinds. Parent 2 is heterozygous for two, so it makes 2 × 1 × 2 = 4 kinds: <i>T w L</i>, <i>T w l</i>, <i>t w L</i> and <i>t w l</i>, 1/4 each."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What is the chance that an offspring shows all three recessive forms?",
+   "rubric": [
+    {
+     "point": "Gene-by-gene chances: 1/4, 1/2 and 1/4.",
+     "accept": [
+      "<i>tt</i> 1/4, <i>ww</i> 1/2, <i>ll</i> 1/4"
+     ]
+    },
+    {
+     "point": "Multiplied to give 1/32.",
+     "accept": [
+      "0.031",
+      "3.1%"
+     ]
+    }
+   ],
+   "sample": "<i>Tt</i> × <i>Tt</i> gives 1/4 <i>tt</i>. <i>Ww</i> × <i>ww</i> gives 1/2 <i>ww</i>. <i>Ll</i> × <i>Ll</i> gives 1/4 <i>ll</i>. All three must happen, so multiply: $\\frac{1}{4} \\times \\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{32}$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "crossProb",
+      "args": [
+       "Tt Ww Ll",
+       "Tt ww Ll",
+       "tt ww ll"
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         64
+        ]
+       },
+       "why": "For W the cross is Ww × ww, so the recessive chance is 1/2, not 1/4."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "What is the chance that an offspring shows at least one recessive form?",
+   "rubric": [
+    {
+     "point": "Finds the chance of no recessive form: 3/4 × 1/2 × 3/4 = 9/32.",
+     "accept": [
+      "a correct sum over all seven other classes"
+     ]
+    },
+    {
+     "point": "Subtracts from 1 to get 23/32.",
+     "accept": [
+      "0.72",
+      "1 minus the first answer, if that is wrong only through arithmetic"
+     ]
+    }
+   ],
+   "sample": "The opposite of \"at least one recessive form\" is \"all three dominant\". That has chance $\\frac{3}{4} \\times \\frac{1}{2} \\times \\frac{3}{4} = \\frac{9}{32}$. So at least one recessive form has chance $1 - \\frac{9}{32} = \\frac{23}{32}$, about 0.72.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "complement",
+      "args": [
+       {
+        "fn": "crossProb",
+        "args": [
+         "Tt Ww Ll",
+         "Tt ww Ll",
+         "T_ W_ L_"
+        ]
+       }
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         9,
+         32
+        ]
+       },
+       "why": "That is the chance of no recessive form. Subtract it from 1."
+      },
+      {
+       "value": 1,
+       "why": "Adding 1/4, 1/2 and 1/4 gives 1, but these groups overlap. Use 1 minus the chance of none."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What is the chance that an offspring shows exactly one of the three recessive forms?",
+   "rubric": [
+    {
+     "point": "Finds the three separate ways: only <i>tt</i> 3/32, only <i>ww</i> 9/32, only <i>ll</i> 3/32.",
+     "accept": [
+      "1/4 × 1/2 × 3/4, 3/4 × 1/2 × 3/4 and 3/4 × 1/2 × 1/4"
+     ]
+    },
+    {
+     "point": "Adds them, because they cannot overlap: 15/32.",
+     "accept": [
+      "0.47"
+     ]
+    }
+   ],
+   "sample": "There are three ways. Only <i>tt</i>: $\\frac{1}{4} \\times \\frac{1}{2} \\times \\frac{3}{4} = \\frac{3}{32}$. Only <i>ww</i>: $\\frac{3}{4} \\times \\frac{1}{2} \\times \\frac{3}{4} = \\frac{9}{32}$. Only <i>ll</i>: $\\frac{3}{4} \\times \\frac{1}{2} \\times \\frac{1}{4} = \\frac{3}{32}$. No offspring can be in two of these groups, so add: $\\frac{3}{32} + \\frac{9}{32} + \\frac{3}{32} = \\frac{15}{32}$, about 0.47.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sum",
+      "args": [
+       {
+        "fn": "crossProb",
+        "args": [
+         "Tt Ww Ll",
+         "Tt ww Ll",
+         "tt W_ L_"
+        ]
+       },
+       {
+        "fn": "crossProb",
+        "args": [
+         "Tt Ww Ll",
+         "Tt ww Ll",
+         "T_ ww L_"
+        ]
+       },
+       {
+        "fn": "crossProb",
+        "args": [
+         "Tt Ww Ll",
+         "Tt ww Ll",
+         "T_ W_ ll"
+        ]
+       }
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         23,
+         32
+        ]
+       },
+       "why": "That is at least one. Leave out offspring with two or three recessive forms."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         3,
+         32
+        ]
+       },
+       "why": "That is one of the three ways. Work out all three and add them."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The cross gives 20 offspring. What is the chance that at least one of them shows all three recessive forms?",
+   "rubric": [
+    {
+     "point": "Finds the chance that none does: (31/32) multiplied by itself 20 times, about 0.53.",
+     "accept": [
+      "(1 − 1/32)^20",
+      "a consistent value from part (b)"
+     ]
+    },
+    {
+     "point": "Subtracts from 1 to get about 0.47.",
+     "accept": [
+      "47%",
+      "any value from 0.46 to 0.48"
+     ]
+    }
+   ],
+   "sample": "One offspring fails to show all three with chance $1 - \\frac{1}{32} = \\frac{31}{32}$. All 20 fail with chance $\\left(\\frac{31}{32}\\right)^{20} = 0.53$. So at least one shows all three with chance $1 - 0.53 = 0.47$. Even with 20 offspring, it is close to an even bet.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "tol": 0.006,
+     "from": {
+      "fn": "atLeastOne",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         1,
+         32
+        ]
+       },
+       20
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         20,
+         32
+        ]
+       },
+       "why": "20 × 1/32 is the expected number of such offspring, not the chance of at least one. Use 1 minus the chance of none."
+      },
+      {
+       "from": {
+        "fn": "pow",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           31,
+           32
+          ]
+         },
+         20
+        ]
+       },
+       "why": "That is the chance that none of the 20 shows all three. Subtract it from 1."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

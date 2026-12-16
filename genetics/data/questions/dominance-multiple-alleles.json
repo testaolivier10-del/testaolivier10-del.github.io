@@ -1,0 +1,862 @@
+{
+ "stimuli": {
+  "dominance-multiple-alleles-s1": {
+   "kind": "quantitative",
+   "title": "Blood types in one family",
+   "invented": true,
+   "text": "Red blood cells are mixed with antibodies. Cells that carry the A antigen clump with anti-A, and cells that carry the B antigen clump with anti-B. Use <i>I<sup>A</sup></i>, <i>I<sup>B</sup></i> and <i>i</i> and the standard ABO rules.",
+   "table": {
+    "caption": "Results for five people (invented data for practice)",
+    "cols": [
+     "Person",
+     "With anti-A",
+     "With anti-B"
+    ],
+    "rows": [
+     [
+      "Dana’s mother",
+      "no clumps",
+      "no clumps"
+     ],
+     [
+      "Dana",
+      "clumps",
+      "no clumps"
+     ],
+     [
+      "Luis, Dana’s partner",
+      "clumps",
+      "clumps"
+     ],
+     [
+      "Rosa, child of Dana and Luis",
+      "no clumps",
+      "clumps"
+     ],
+     [
+      "Ben, Rosa’s partner",
+      "no clumps",
+      "no clumps"
+     ]
+    ]
+   }
+  },
+  "dominance-multiple-alleles-s2": {
+   "kind": "quantitative",
+   "title": "Half the enzyme in two flowers",
+   "invented": true,
+   "text": "In each of two phlox species, one gene makes an enzyme for petal pigment. Gene <i>P</i> is in the first species and gene <i>M</i> is in the second.",
+   "table": {
+    "caption": "Enzyme activity (percent of the highest) and petal color (invented data for practice)",
+    "cols": [
+     "Genotype",
+     "Enzyme activity",
+     "Petal color"
+    ],
+    "rows": [
+     [
+      "<i>PP</i>",
+      "100",
+      "purple"
+     ],
+     [
+      "<i>Pp</i>",
+      "51",
+      "the same purple"
+     ],
+     [
+      "<i>pp</i>",
+      "0",
+      "white"
+     ],
+     [
+      "<i>MM</i>",
+      "100",
+      "crimson"
+     ],
+     [
+      "<i>Mm</i>",
+      "49",
+      "rose"
+     ],
+     [
+      "<i>mm</i>",
+      "0",
+      "cream"
+     ]
+    ]
+   }
+  },
+  "dominance-multiple-alleles-s3": {
+   "kind": "quantitative",
+   "title": "Rind patterns in a gourd",
+   "invented": true,
+   "text": "One gene with three alleles controls the rind: <i>R<sup>s</sup></i> (striped), <i>R<sup>m</sup></i> (mottled) and <i>r</i> (plain).",
+   "table": {
+    "caption": "Offspring of four crosses (invented data for practice)",
+    "cols": [
+     "Cross",
+     "Parents",
+     "Striped",
+     "Mottled",
+     "Plain"
+    ],
+    "rows": [
+     [
+      "1",
+      "striped × plain",
+      "42",
+      "39",
+      "0"
+     ],
+     [
+      "2",
+      "mottled × plain",
+      "0",
+      "61",
+      "0"
+     ],
+     [
+      "3",
+      "striped × mottled",
+      "52",
+      "27",
+      "25"
+     ],
+     [
+      "4",
+      "mottled × mottled",
+      "0",
+      "58",
+      "19"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-dominance-multiple-alleles-1",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two pink plants of one species are crossed. Their seeds grow into red, pink and white plants in the ratio 1 : 2 : 1. What does the return of full red and full white show?",
+   "options": [
+    "Each allele passed through the pink plants unchanged",
+    "The red and white alleles mixed into one new pink allele",
+    "Red is dominant over white in this species",
+    "A second gene for flower color is involved"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The plants are heterozygous. Segregation is the same as ever: 1/4, 1/2, 1/4. Incomplete dominance changes how the heterozygote looks, not how alleles are passed on.",
+    "options": [
+     "Right: pink is how one red and one white allele look together. Meiosis separates them again, intact.",
+     "If the alleles had mixed, two pink plants would give pink offspring and nothing else.",
+     "With red dominant, the heterozygote would be red, and there would be no pink class.",
+     "One gene with two alleles gives 1 : 2 : 1. Nothing here calls for a second gene."
+    ]
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-2",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gene has five alleles in a population. How many different genotypes are possible in a diploid species?",
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        5,
+        6
+       ]
+      },
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That counts the 10 heterozygous pairs. Add the 5 homozygous genotypes."
+     },
+     {
+      "value": 25,
+      "why": "That counts each heterozygote twice, because Aa and aA are the same genotype."
+     },
+     {
+      "value": 5,
+      "why": "That counts only the homozygotes, one for each allele."
+     }
+    ]
+   },
+   "why": {
+    "correct": "There are 5 homozygotes and $C(5, 2) = 10$ heterozygotes, so 15. The shortcut is $\\frac{n(n+1)}{2} = \\frac{5 \\times 6}{2} = 15$. Each individual still carries only two of the alleles."
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-3",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Aniridia, in which the iris is partly or fully missing, can be caused by losing one copy of the <i>PAX6</i> gene. The other copy is intact and works. Why does a person with one working copy have the condition?",
+   "options": [
+    "The lost copy switches off the working copy",
+    "The working copy turns into a lost copy in each cell",
+    "The lost copy makes a harmful version of the PAX6 protein that blocks the iris",
+    "One copy does not make enough PAX6 protein for an iris to develop"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For most genes, half the protein is enough, and an allele that makes no protein is recessive. <i>PAX6</i> is an exception: the dose matters, so the loss of one copy shows, and the condition is dominant.",
+    "options": [
+     "The working copy keeps working. The problem is the total amount, about half the usual.",
+     "Losing one copy does not change the sequence of the other.",
+     "A deleted copy makes no protein at all, so there is no altered version to do harm.",
+     "Right: this is haploinsufficiency. The lost copy makes nothing, and half the usual amount is too little."
+    ]
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-4",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The MN blood group has two codominant alleles, so people are type M, MN or N. The ABO and MN genes are on different chromosomes. Two parents are both type MN, with ABO genotypes <i>I<sup>A</sup>i</i> and <i>I<sup>B</sup>i</i>. What is the chance that a child is type MN and type O?",
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      {
+       "fn": "crossProb",
+       "args": [
+        "Mm",
+        "Mm",
+        "Mm"
+       ]
+      },
+      {
+       "fn": "crossProb",
+       "args": [
+        "I1/i",
+        "I2/i",
+        "i/i"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "That is the chance of type O alone. The child must also be type MN, which has chance 1/2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        16
+       ]
+      },
+      "why": "That uses 3/4 for the MN gene, as if M were dominant. With codominance, type MN is the heterozygote alone, 1/2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        16
+       ]
+      },
+      "why": "That uses 1/4 for the MN gene. Type MN can come about in two ways, so it is 1/2."
+     }
+    ]
+   },
+   "why": {
+    "correct": "MN gene: MN × MN gives 1/4 M, 1/2 MN, 1/4 N. ABO gene: each parent passes <i>i</i> with chance 1/2, so type O has chance 1/4. Together: $\\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{8}$."
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-5",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Gene <i>A</i> is incompletely dominant: <i>AA</i> red, <i>Aa</i> pink, <i>aa</i> white. Gene <i>B</i> shows complete dominance: <i>B_</i> tall, <i>bb</i> short. The genes assort independently. Write the setup for the chance that a seed from <i>Aa Bb</i> × <i>Aa Bb</i> grows into a pink, tall plant, then give the answer.",
+   "setup": {
+    "answer": "1/2 * 3/4",
+    "mistakes": [
+     {
+      "expr": "3/4 * 3/4",
+      "why": "Pink is Aa alone, which is 1/2 of the offspring. 3/4 would count the red AA plants too."
+     },
+     {
+      "expr": "1/2 * 1/4",
+      "why": "1/4 is the chance of bb, a short plant. Tall is B_, which is 3/4."
+     },
+     {
+      "expr": "1/4 * 3/4",
+      "why": "1/4 is the chance of red (AA) or of white (aa). Pink is the heterozygote, 1/2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "crossProb",
+      "args": [
+       "Aa Bb",
+       "Aa Bb",
+       "Aa B_"
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         9,
+         16
+        ]
+       },
+       "why": "That is the answer when both genes show complete dominance."
+      }
+     ]
+    }
+   },
+   "why": {
+    "correct": "Handle each gene by its own rule, then multiply. Pink is <i>Aa</i>, 1/2. Tall is <i>B_</i>, 3/4. Together: $\\frac{1}{2} \\times \\frac{3}{4} = \\frac{3}{8}$."
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-6",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You know only the ABO blood types of some couples, not their genotypes. Which couples could have a child with type O blood? Select each one that could. (Use the standard ABO rules.)",
+   "options": [
+    "Type A and type B",
+    "Type AB and type O",
+    "Type A and type A",
+    "Type B and type O",
+    "Type AB and type A",
+    "Type AB and type AB"
+   ],
+   "correct": [
+    0,
+    2,
+    3
+   ],
+   "why": {
+    "correct": "A type O child is <i>ii</i>, with one <i>i</i> from each parent. So ask of each parent: could this person carry <i>i</i>? A person of type A, or of type B, can hide an <i>i</i>. Type O has two. Type AB has none.",
+    "options": [
+     "Could: if the parents are <i>I<sup>A</sup>i</i> and <i>I<sup>B</sup>i</i>, a child can get <i>i</i> from both.",
+     "Could not: a type AB parent has <i>I<sup>A</sup></i> and <i>I<sup>B</sup></i> and no <i>i</i> to give.",
+     "Could: if both are <i>I<sup>A</sup>i</i>, a child is <i>ii</i> with chance 1/4.",
+     "Could: if the type B parent is <i>I<sup>B</sup>i</i>, half of the children are expected to be <i>ii</i>.",
+     "Could not: the type AB parent passes <i>I<sup>A</sup></i> or <i>I<sup>B</sup></i> to each child.",
+     "Could not: neither parent has an <i>i</i> allele."
+    ]
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-7",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "specific",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "People with one sickle allele and one usual allele of the beta-globin gene have sickle cell trait. Complete the sentence about which relation each test shows.",
+   "specific": {
+    "frame": "In the red cells of a heterozygote a lab finds both hemoglobin A and hemoglobin S, so for the proteins the alleles are ___. Most heterozygotes do not have sickle cell disease, so for the disease the sickle allele is ___.",
+    "slots": {
+     "protein": {
+      "label": "At the level of the protein",
+      "options": [
+       "codominant",
+       "incompletely dominant",
+       "completely dominant and recessive"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Incomplete dominance would be one product in between. Here two separate products are both present.",
+       "2": "If one allele were recessive at this level, its protein would not be seen in the heterozygote."
+      }
+     },
+     "disease": {
+      "label": "At the level of the disease",
+      "options": [
+       "recessive",
+       "dominant",
+       "codominant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A dominant allele would cause the disease in heterozygotes.",
+       "2": "Codominance means that both phenotypes show in full. Heterozygotes usually do not have the disease."
+      }
+     }
+    },
+    "model": "For the proteins the alleles are codominant, because both hemoglobins are made. For the disease the sickle allele is recessive, because heterozygotes usually do not have it."
+   },
+   "why": {
+    "correct": "Dominance describes a phenotype, so it depends on which phenotype you look at. The genotype is the same in both tests."
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-8",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is Dana’s genotype, and how do you know?",
+   "stimulus": "dominance-multiple-alleles-s1",
+   "options": [
+    "<i>I<sup>A</sup>I<sup>A</sup></i>, because Dana’s cells clump with anti-A",
+    "<i>I<sup>A</sup>i</i>, because Dana’s mother had only <i>i</i> to pass on",
+    "<i>I<sup>A</sup>I<sup>B</sup></i>, because one of Dana’s children is type B",
+    "<i>I<sup>A</sup>I<sup>A</sup></i> or <i>I<sup>A</sup>i</i>, because the test for type A fits both of them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Dana is type A, so <i>I<sup>A</sup>I<sup>A</sup></i> or <i>I<sup>A</sup>i</i>. Dana’s mother is type O, <i>ii</i>, and gave an <i>i</i>. So Dana is <i>I<sup>A</sup>i</i>.",
+    "options": [
+     "Clumping shows at least one <i>I<sup>A</sup></i>. It does not show two.",
+     "Right: the mother is type O, <i>ii</i>, so Dana got <i>i</i> from her. The A antigen comes from the other parent.",
+     "Dana’s cells do not clump with anti-B, so there is no B antigen. Rosa’s B allele came from Luis.",
+     "Type A alone fits both. The table also gives Dana’s mother, and she settles it."
+    ]
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-9",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which blood type is not expected in any child of Dana and Luis?",
+   "stimulus": "dominance-multiple-alleles-s1",
+   "options": [
+    "Type A",
+    "Type O",
+    "Type B",
+    "Type AB"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The cross is <i>I<sup>A</sup>i</i> × <i>I<sup>A</sup>I<sup>B</sup></i>. The four equal outcomes are <i>I<sup>A</sup>I<sup>A</sup></i>, <i>I<sup>A</sup>I<sup>B</sup></i>, <i>I<sup>A</sup>i</i> and <i>I<sup>B</sup>i</i>: 1/2 type A, 1/4 type AB, 1/4 type B.",
+    "options": [
+     "Expected: <i>I<sup>A</sup></i> from Luis with <i>I<sup>A</sup></i> or <i>i</i> from Dana, 1/2 of children.",
+     "Right: Luis is <i>I<sup>A</sup>I<sup>B</sup></i> and has no <i>i</i> to pass on, so no child can be <i>ii</i>.",
+     "Expected: <i>I<sup>B</sup></i> from Luis with <i>i</i> from Dana. Rosa is an example.",
+     "Expected: <i>I<sup>A</sup></i> from Dana with <i>I<sup>B</sup></i> from Luis, 1/4 of children."
+    ]
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-10",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Dana and Luis have another child, who is type A. What is the chance that this child carries <i>i</i>?",
+   "stimulus": "dominance-multiple-alleles-s1",
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "crossProb",
+       "args": [
+        "I1/i",
+        "I1/I2",
+        "I1/i"
+       ]
+      },
+      {
+       "fn": "sum",
+       "args": [
+        {
+         "fn": "crossProb",
+         "args": [
+          "I1/i",
+          "I1/I2",
+          "I1/i"
+         ]
+        },
+        {
+         "fn": "crossProb",
+         "args": [
+          "I1/i",
+          "I1/I2",
+          "I1/I1"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "That is the share among all the children. You already know that this child is type A, so divide by 1/2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "2/3 is right when both parents are heterozygous with the same two alleles. Here Luis is type AB, so list the outcomes."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Out of all children, 1/4 are <i>I<sup>A</sup>I<sup>A</sup></i> and 1/4 are <i>I<sup>A</sup>i</i>. Those are the two ways to be type A, and they are equally likely. So the chance is $\\frac{1/4}{1/2} = \\frac{1}{2}$."
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-11",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rosa and Ben plan to have three children. Write the setup for the chance that at least one of the three is type O, then give the answer.",
+   "stimulus": "dominance-multiple-alleles-s1",
+   "setup": {
+    "answer": "1 - (1/2)^3",
+    "mistakes": [
+     {
+      "expr": "(1/2)^3",
+      "why": "That is the chance that all three are type O. \"At least one\" is 1 minus the chance of none."
+     },
+     {
+      "expr": "3 * 1/2",
+      "why": "Adding 1/2 three times gives more than 1. Find the chance that none is type O and subtract it from 1."
+     },
+     {
+      "expr": "1 - (1/4)^3",
+      "why": "Rosa is <i>I<sup>B</sup>i</i> and Ben is <i>ii</i>, so each child is type B or type O with chance 1/2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "atLeastOne",
+      "args": [
+       0.5,
+       3
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         8
+        ]
+       },
+       "why": "That is the chance of no type O child. Subtract it from 1."
+      }
+     ]
+    }
+   },
+   "why": {
+    "correct": "Rosa got <i>i</i> from Dana, so she is <i>I<sup>B</sup>i</i>. Ben is <i>ii</i>. Each child is type O with chance 1/2. No type O child in three: $\\left(\\frac{1}{2}\\right)^{3} = \\frac{1}{8}$. At least one: $1 - \\frac{1}{8} = \\frac{7}{8}$."
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-12",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How should you describe allele <i>P</i> compared with <i>p</i>?",
+   "stimulus": "dominance-multiple-alleles-s2",
+   "options": [
+    "Incompletely dominant for both petal color and enzyme activity",
+    "Fully dominant for both petal color and enzyme activity",
+    "Codominant for petal color, because both alleles are present in <i>Pp</i>",
+    "Fully dominant for petal color, but intermediate for enzyme activity"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Dominance is a statement about one phenotype. Color: <i>Pp</i> looks like <i>PP</i>, so <i>P</i> is completely dominant. Enzyme activity: <i>Pp</i> is halfway.",
+    "options": [
+     "<i>Pp</i> petals are as purple as <i>PP</i> petals, so for color the dominance is complete.",
+     "Enzyme activity in <i>Pp</i> is 51, halfway between 100 and 0. That is not the same as <i>PP</i>.",
+     "Both alleles are present in each heterozygote. Codominance means that both phenotypes show, and no white shows here.",
+     "Right: the same plants give two answers, because two phenotypes were measured."
+    ]
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-13",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "<i>Pp</i> and <i>Mm</i> plants both have about half the usual enzyme activity. Why is <i>Pp</i> fully purple while <i>Mm</i> is a paler rose?",
+   "stimulus": "dominance-multiple-alleles-s2",
+   "options": [
+    "Half the enzyme is enough for full color in the first species",
+    "Allele <i>p</i> is a weaker kind of recessive allele than <i>m</i> is",
+    "Allele <i>P</i> makes extra enzyme to cover for <i>p</i>",
+    "The <i>M</i> and <i>m</i> alleles mix in the petal cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If a pathway has enzyme to spare, half is enough and the heterozygote looks like the homozygote. If pigment rises with the amount of enzyme, half the enzyme gives a paler flower: incomplete dominance.",
+    "options": [
+     "Right: what matters is whether the pigment made depends on the amount of enzyme.",
+     "Both <i>p</i> and <i>m</i> give 0 activity. \"Weak\" and \"strong\" do not describe dominance.",
+     "<i>Pp</i> activity is 51, not 100. Nothing was made up.",
+     "The alleles stay separate. Crossing two rose plants brings back crimson and cream."
+    ]
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-14",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two rose plants (<i>Mm</i>) are crossed and 240 seeds are grown. How many plants are expected to have rose flowers?",
+   "stimulus": "dominance-multiple-alleles-s2",
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      240,
+      [
+       1,
+       2,
+       1
+      ],
+      1
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "That is 3/4, the share that is MM or Mm. Crimson and rose are separate classes here."
+     },
+     {
+      "value": 60,
+      "why": "That is 1/4, the share of crimson or of cream."
+     }
+    ]
+   },
+   "why": {
+    "correct": "<i>Mm</i> × <i>Mm</i> gives 1 crimson : 2 rose : 1 cream. Rose is $\\frac{1}{2} \\times 240 = 120$."
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-15",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A seed company wants every packet to give only rose plants of the second species. Which cross makes such seed?",
+   "stimulus": "dominance-multiple-alleles-s2",
+   "options": [
+    "Rose × rose",
+    "Rose × crimson",
+    "Crimson × cream",
+    "Rose × cream"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Rose is the heterozygote, so a rose plant does not breed true. Crossing the two homozygotes, <i>MM</i> × <i>mm</i>, gives <i>Mm</i> every time, and the company has to make the cross again each year.",
+    "options": [
+     "This gives 1 crimson : 2 rose : 1 cream. Only half of the plants are rose.",
+     "This gives half rose and half crimson.",
+     "Right: every seed is <i>Mm</i>, so every plant is rose.",
+     "This gives half rose and half cream."
+    ]
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-16",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which order of dominance do the crosses show?",
+   "stimulus": "dominance-multiple-alleles-s3",
+   "options": [
+    "Mottled over striped over plain",
+    "Striped over plain over mottled",
+    "Striped over mottled over plain",
+    "Striped and mottled codominant, both over plain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cross 1: a plain plant adds only <i>r</i>, so the striped parent carried both <i>R<sup>s</sup></i> and <i>R<sup>m</sup></i> and looked striped. Cross 4: two mottled parents gave about 3 : 1 mottled to plain, so <i>R<sup>m</sup></i> hides <i>r</i>.",
+    "options": [
+     "In cross 1 the striped parent also carried the mottled allele, and it was striped. So striped is dominant over mottled.",
+     "Cross 4 has mottled parents and plain offspring, so plain was hidden by mottled.",
+     "Right: cross 1 puts striped over mottled, and crosses 2 and 4 put mottled over plain.",
+     "Codominance would give plants with stripes and mottling together. No cross has them."
+    ]
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-17",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What are the parents in cross 3?",
+   "stimulus": "dominance-multiple-alleles-s3",
+   "options": [
+    "<i>R<sup>s</sup>r</i> and <i>R<sup>m</sup>r</i>",
+    "<i>R<sup>s</sup>R<sup>m</sup></i> and <i>R<sup>m</sup>r</i>",
+    "<i>R<sup>s</sup>r</i> and <i>R<sup>m</sup>R<sup>m</sup></i>",
+    "<i>R<sup>s</sup>R<sup>s</sup></i> and <i>R<sup>m</sup>r</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The 25 plain plants are <i>rr</i>, so both parents carry <i>r</i>. That fixes both genotypes: <i>R<sup>s</sup>r</i> and <i>R<sup>m</sup>r</i>. The expected ratio is 2 striped : 1 mottled : 1 plain, and 52 : 27 : 25 is close to it.",
+    "options": [
+     "Right: half the offspring get <i>R<sup>s</sup></i>. The rest are <i>R<sup>m</sup>r</i> or <i>rr</i>, 1/4 each.",
+     "This gives no plain offspring, because the striped parent has no <i>r</i>.",
+     "This gives no plain offspring, because the mottled parent has no <i>r</i>.",
+     "Then each offspring would get <i>R<sup>s</sup></i> and be striped."
+    ]
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-18",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Cross 1 gave no plain plants. What does that say about its striped parent?",
+   "stimulus": "dominance-multiple-alleles-s3",
+   "options": [
+    "It is <i>R<sup>s</sup>R<sup>s</sup></i>, so it has one kind of gamete",
+    "It is <i>R<sup>s</sup>r</i>, and the plain plants were missed by chance",
+    "It carries the three alleles together, so <i>r</i> was passed on less often",
+    "It is <i>R<sup>s</sup>R<sup>m</sup></i>, so it has no <i>r</i> to pass on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The plain parent, <i>rr</i>, gives only <i>r</i>, so the offspring show the other parent’s gametes directly: <i>R<sup>s</sup></i> (striped) and <i>R<sup>m</sup></i> (mottled), 1 : 1.",
+    "options": [
+     "Then all 81 offspring would be striped, and 39 are mottled.",
+     "An <i>R<sup>s</sup>r</i> parent gives no mottled offspring with a plain plant, and 39 are mottled.",
+     "A diploid plant has two alleles of a gene, not three.",
+     "Right: half of the gametes carry <i>R<sup>s</sup></i> and half carry <i>R<sup>m</sup></i>, which fits 42 to 39."
+    ]
+   }
+  },
+  {
+   "id": "gen-dominance-multiple-alleles-19",
+   "unit": "beyond-mendel",
+   "topic": "dominance-multiple-alleles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You pick one mottled offspring of cross 4 at random and cross it with a plain plant. What is the chance that a given seed grows into a plain plant?",
+   "stimulus": "dominance-multiple-alleles-s3",
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      0.5
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That would be right if you knew that the mottled plant was heterozygous. A third of the mottled plants are homozygous."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "That uses 1/2 for the chance of being heterozygous. Among the mottled plants it is 2/3."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Cross 4 is <i>R<sup>m</sup>r</i> × <i>R<sup>m</sup>r</i>, so 2/3 of the mottled offspring are <i>R<sup>m</sup>r</i>. Such a plant passes <i>r</i> to half its seeds. $\\frac{2}{3} \\times \\frac{1}{2} = \\frac{1}{3}$."
+   }
+  }
+ ]
+}

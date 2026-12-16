@@ -29,7 +29,7 @@
 // They are served stale-while-revalidate: the cached copy at once, and a
 // fresh fetch behind it replaces the copy, so a replaced image or figure
 // (same path, new bytes) shows up on the next view instead of never.
-const CACHE_NAME = 'levlprep-v130';
+const CACHE_NAME = 'levlprep-v132';
 const STATIC_CACHE = 'levlprep-static';
 /* Precached per course (site audit 2026-10, performance: about 110 URLs
    across all three courses were fetched on a first visit to any page). Install
@@ -416,6 +416,25 @@ COURSE_URLS['human-geography'] = [
   'human-geography/assets/hug-questions.js',
   'human-geography/assets/hug-nav.js',
   'human-geography/assets/glossary.json',
+];
+COURSE_URLS['genetics'] = [
+  // The Genetics shell: the recipes, the expression parser and the grader every question page loads.
+  'genetics/index.html',
+  'genetics/learn.html',
+  'genetics/search.html',
+  'genetics/tools.html',
+  'genetics/dashboard.html',
+  'genetics/manifest.json',
+  'genetics/assets/gen.css',
+  'genetics/assets/gen-curriculum.js',
+  'genetics/assets/gen-core.js',
+  'genetics/assets/gen-math.js',
+  'genetics/assets/gen-calc.js',
+  'genetics/assets/gen-expr.js',
+  'genetics/assets/gen-grade.js',
+  'genetics/assets/gen-questions.js',
+  'genetics/assets/gen-nav.js',
+  'genetics/assets/glossary.json',
 ];
 COURSE_URLS['precalculus'] = [
   // The AP® Precalculus shell (key apprecalc, folder precalculus), as Calculus AB:

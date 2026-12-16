@@ -1,0 +1,825 @@
+{
+ "stimuli": {
+  "epistasis-s1": {
+   "kind": "quantitative",
+   "title": "Shell color in a snail",
+   "invented": true,
+   "text": "A true-breeding amber snail was crossed with a true-breeding clear snail. All the F<sub>1</sub> were dark. F<sub>1</sub> snails were crossed with each other. Enzyme A makes an amber pigment from a colorless compound. Enzyme B turns amber pigment dark. Alleles <i>a</i> and <i>b</i> make no working enzyme.",
+   "table": {
+    "caption": "320 F<sub>2</sub> snails (invented data for practice)",
+    "cols": [
+     "Shell",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Dark",
+      "183"
+     ],
+     [
+      "Amber",
+      "57"
+     ],
+     [
+      "Clear",
+      "80"
+     ]
+    ]
+   }
+  },
+  "epistasis-s2": {
+   "kind": "quantitative",
+   "title": "Four F₂ generations",
+   "invented": true,
+   "text": "In four wildflower species, two true-breeding plants were crossed and the F<sub>1</sub> plants were selfed. Two genes that assort independently control the trait in each species. The doubly recessive plant is white, smooth, white and white.",
+   "table": {
+    "caption": "F<sub>2</sub> counts, 320 plants in each species (invented data for practice)",
+    "cols": [
+     "Species",
+     "F<sub>1</sub>",
+     "F<sub>2</sub>"
+    ],
+    "rows": [
+     [
+      "W",
+      "pink petals",
+      "181 pink, 139 white"
+     ],
+     [
+      "X",
+      "hairy pods",
+      "300 hairy, 20 smooth"
+     ],
+     [
+      "Y",
+      "white petals",
+      "261 white, 59 blue"
+     ],
+     [
+      "Z",
+      "deep orange petals",
+      "180 deep orange, 121 pale orange, 19 white"
+     ]
+    ]
+   }
+  },
+  "epistasis-s3": {
+   "kind": "quantitative",
+   "title": "Testcrosses of four F₁ plants and animals",
+   "invented": true,
+   "text": "In each line the F<sub>1</sub> is heterozygous for two genes that assort independently. Each F<sub>1</sub> was crossed with the double recessive.",
+   "table": {
+    "caption": "Offspring of four testcrosses (invented data for practice)",
+    "cols": [
+     "Line",
+     "F<sub>1</sub> phenotype",
+     "Testcross offspring"
+    ],
+    "rows": [
+     [
+      "K",
+      "yellow petals",
+      "41 yellow, 119 white"
+     ],
+     [
+      "L",
+      "black beetle",
+      "43 black, 39 brown, 78 white"
+     ],
+     [
+      "M",
+      "petals with spurs",
+      "121 with spurs, 39 without"
+     ],
+     [
+      "N",
+      "white petals",
+      "122 white, 38 purple"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-epistasis-1",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How does epistasis differ from dominance?",
+   "options": [
+    "Epistasis is between different genes, and dominance is between alleles of one gene",
+    "Epistasis is dominance that is complete, so that the recessive allele is fully hidden from view",
+    "Epistasis changes how alleles are passed on, and dominance changes how they look",
+    "Epistasis needs genes on the same chromosome, and dominance does not"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Dominance: in <i>Aa</i>, the phenotype of <i>A</i> shows. Epistasis: in <i>aa B_</i>, the genotype <i>aa</i> keeps you from seeing what gene <i>B</i> does. The modified ratios come from that second kind of masking.",
+    "options": [
+     "Right: dominance is read in a heterozygote for one gene. Epistasis needs at least two genes.",
+     "That is complete dominance, still a relation between two alleles of one gene.",
+     "Alleles segregate and assort as usual in both cases. Both describe phenotypes.",
+     "The genes can be anywhere. In this topic they assort independently."
+    ]
+   }
+  },
+  {
+   "id": "gen-epistasis-2",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a bean, plants with <i>K</i> have black seed coats, whatever their second gene. In <i>kk</i> plants the second gene shows: <i>Y_</i> is yellow and <i>yy</i> is green. The genes assort independently. Write the setup for the chance that <i>Kk Yy</i> × <i>Kk Yy</i> gives a plant with yellow seed coats, then give the answer.",
+   "setup": {
+    "answer": "1/4 * 3/4",
+    "mistakes": [
+     {
+      "expr": "3/4 * 3/4",
+      "why": "That is K_ Y_, and those plants are black because K hides the second gene."
+     },
+     {
+      "expr": "1 * 3/4",
+      "why": "That is the chance of Y_ alone. The plant must also be kk, or the yellow is hidden."
+     },
+     {
+      "expr": "1/4 * 1/4",
+      "why": "That is kk yy, the green plants."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "crossProb",
+      "args": [
+       "Kk Yy",
+       "Kk Yy",
+       "kk Y_"
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         9,
+         16
+        ]
+       },
+       "why": "That is K_ Y_, which is black."
+      }
+     ]
+    }
+   },
+   "why": {
+    "correct": "Yellow needs <i>kk</i> (1/4) and <i>Y_</i> (3/4): $\\frac{1}{4} \\times \\frac{3}{4} = \\frac{3}{16}$. Black is all of <i>K_</i>, 12/16, and green is 1/16, so the whole ratio is 12 : 3 : 1."
+   }
+  },
+  {
+   "id": "gen-epistasis-3",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In an iris, enzyme A turns a colorless compound blue, and enzyme B turns blue into violet. Alleles <i>a</i> and <i>b</i> make no enzyme. The genes assort independently. What fraction of the offspring of <i>Aa Bb</i> × <i>Aa bb</i> should be violet?",
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Aa Bb",
+      "Aa bb",
+      "A_ B_"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        16
+       ]
+      },
+      "why": "That is for Aa Bb × Aa Bb. Here the second parent is bb, so only half the offspring get B."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That is the chance of getting B. The plant also needs A to make the blue compound that enzyme B works on."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Violet needs both enzymes, <i>A_ B_</i>. Gene <i>A</i>: 3/4. Gene <i>B</i>: <i>Bb</i> × <i>bb</i> gives 1/2. $\\frac{3}{4} \\times \\frac{1}{2} = \\frac{3}{8}$. The rest are 3/8 blue and 2/8 white."
+   }
+  },
+  {
+   "id": "gen-epistasis-4",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Male crickets that are <i>mm</i> are silent. In one stock of <i>mm</i> crickets, some males chirp like the wild type. They are still <i>mm</i>, but they are also homozygous for a mutation in a second gene. What is the second mutation?",
+   "options": [
+    "A dominant allele of gene <i>m</i>",
+    "A lethal allele",
+    "A modifier that makes the mutant phenotype stronger",
+    "A suppressor"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A suppressor is a mutation in one gene that cancels the effect of a mutation in another. With a recessive suppressor <i>s</i>, the F<sub>2</sub> of <i>Mm Ss</i> has mutants in one group alone, <i>mm S_</i>, and the ratio is 13 : 3.",
+    "options": [
+     "These crickets are still <i>mm</i>. The change is in a different gene.",
+     "The crickets are alive. A lethal allele would remove them.",
+     "The chirp came back. A stronger mutant phenotype would move the crickets further from the wild type.",
+     "Right: a change in another gene that brings back the usual phenotype."
+    ]
+   }
+  },
+  {
+   "id": "gen-epistasis-5",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mice with the same coat color genotype, <i>bb</i>, are dark brown or pale brown depending on a second gene. The second gene has no visible effect on the hair of white mice. What is the second gene?",
+   "options": [
+    "A second allele of gene <i>b</i>",
+    "A modifier gene",
+    "A gene that is epistatic to <i>b</i>",
+    "A pair of duplicate genes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Modifier genes turn a phenotype up or down, for example the shade of a color. In white mice there is no pigment to modify, so whatever makes the mouse white is epistatic to the modifier.",
+    "options": [
+     "It is a different gene, at a different locus, so it is not an allele of <i>b</i>.",
+     "Right: it changes how strongly another gene’s phenotype shows.",
+     "An epistatic genotype hides the other gene. Here both dark and pale mice are plainly brown.",
+     "Duplicate genes do the same job, and one working copy of either is enough. Here the second gene does something else, it changes the shade."
+    ]
+   }
+  },
+  {
+   "id": "gen-epistasis-6",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "An F<sub>2</sub> has 152 colored and 104 white plants. Your hypothesis is that color needs a dominant allele of each of two genes that assort independently. What is chi-square?",
+   "numeric": {
+    "from": {
+     "fn": "chiSquare",
+     "args": [
+      [
+       152,
+       104
+      ],
+      [
+       9,
+       7
+      ]
+     ]
+    },
+    "prob": false,
+    "places": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         152,
+         104
+        ],
+        [
+         3,
+         1
+        ]
+       ]
+      },
+      "why": "That tests 3 : 1. Needing both genes gives 9 colored : 7 white, so expect 144 and 112."
+     },
+     {
+      "from": {
+       "fn": "chiTerm",
+       "args": [
+        152,
+        144
+       ]
+      },
+      "why": "That is one term. Add the term for the white plants."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Expect $\\frac{9}{16} \\times 256 = 144$ colored and 112 white. $\\frac{(152 - 144)^2}{144} + \\frac{(104 - 112)^2}{112} = 0.444 + 0.571 = 1.02$. With 1 degree of freedom the critical value is 3.841, so you fail to reject 9 : 7. The same counts reject 3 : 1 easily (chi-square 33.3)."
+   }
+  },
+  {
+   "id": "gen-epistasis-7",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You have the counts of an F<sub>2</sub> that does not fit 9:3:3:1, and you think two genes are involved. Put the steps in order.",
+   "options": [
+    "Divide the total by 16 to find the size of one part",
+    "Divide each class by that size to get whole-number parts",
+    "Work out which of the 9, 3, 3 and 1 groups were added together",
+    "Say what each gene does that would make those groups look alike",
+    "Predict a testcross of the F<sub>1</sub>, and do it to check your idea"
+   ],
+   "why": {
+    "correct": "Counts first, then parts, then groups, then a mechanism. The testcross comes last, because you need the mechanism to predict it."
+   }
+  },
+  {
+   "id": "gen-epistasis-8",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which F<sub>2</sub> genotypes have clear shells?",
+   "stimulus": "epistasis-s1",
+   "options": [
+    "<i>A_ bb</i> and <i>aa bb</i>",
+    "<i>aa B_</i> and <i>aa bb</i>",
+    "<i>aa bb</i> alone",
+    "<i>A_ bb</i> and <i>aa B_</i>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One part is $320 \\div 16 = 20$. The counts are about 9, 3 and 4 parts. Four parts is $3 + 1$: <i>aa B_</i> and <i>aa bb</i> look the same.",
+    "options": [
+     "<i>A_ bb</i> snails make amber pigment and cannot turn it dark. They are amber.",
+     "Right: without enzyme A there is no amber pigment, so it makes no difference whether enzyme B is there.",
+     "That is 1/16, about 20 snails. There are 80, which is 4/16.",
+     "Two groups of 3/16 make 6/16, about 120 snails. And <i>A_ bb</i> is amber."
+    ]
+   }
+  },
+  {
+   "id": "gen-epistasis-9",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which gene is epistatic here, and why?",
+   "stimulus": "epistasis-s1",
+   "options": [
+    "Gene <i>B</i>, because its enzyme acts last and sets the final color",
+    "Gene <i>A</i>, because <i>A</i> is dominant over <i>a</i>",
+    "Gene <i>B</i>, because more of the F<sub>2</sub> snails carry <i>B</i> than <i>A</i>",
+    "Gene <i>A</i>, because <i>aa</i> leaves enzyme B nothing to act on"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In <i>aa</i> snails you cannot tell <i>BB</i> from <i>bb</i>, so <i>aa</i> is epistatic to gene <i>B</i>, and gene <i>B</i> is hypostatic. In a pathway of this kind, the block at the earlier step hides the later one.",
+    "options": [
+     "Acting last does not hide the other gene. A snail with no enzyme B still shows whether A works: amber or clear.",
+     "<i>B</i> is dominant over <i>b</i> too. Dominance is within a gene and does not decide epistasis.",
+     "Both are carried by 3/4 of the F<sub>2</sub>. Frequency does not decide epistasis.",
+     "Right: the B gene’s effect cannot be seen in an <i>aa</i> snail."
+    ]
+   }
+  },
+  {
+   "id": "gen-epistasis-10",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What were the genotypes of the two parents?",
+   "stimulus": "epistasis-s1",
+   "options": [
+    "<i>AA bb</i> and <i>aa BB</i>",
+    "<i>AA bb</i> and <i>aa bb</i>",
+    "<i>AA BB</i> and <i>aa bb</i>",
+    "<i>Aa bb</i> and <i>aa BB</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Dark F<sub>1</sub> snails have <i>A</i> and <i>B</i>. The amber parent has no <i>B</i>, so <i>B</i> came from the clear parent, which was hiding it. A clear snail can be <i>aa BB</i>, <i>aa Bb</i> or <i>aa bb</i>. This one is true-breeding and gave <i>B</i>.",
+    "options": [
+     "Right: amber is <i>A_ bb</i>, and the clear parent must have supplied <i>B</i> to the dark F<sub>1</sub>.",
+     "Then no snail would have <i>B</i>, and the F<sub>1</sub> would be amber.",
+     "The F<sub>1</sub> and F<sub>2</sub> would look the same, but an <i>AA BB</i> parent is dark, and this one was amber.",
+     "The amber parent was true-breeding. With <i>Aa</i>, half of the F<sub>1</sub> would be clear."
+    ]
+   }
+  },
+  {
+   "id": "gen-epistasis-11",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What fraction of the clear F<sub>2</sub> snails have no working allele of either gene?",
+   "stimulus": "epistasis-s1",
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa Bb",
+        "Aa Bb",
+        "aa bb"
+       ]
+      },
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa",
+        "Aa",
+        "aa"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        16
+       ]
+      },
+      "why": "That is the share of the whole F<sub>2</sub>. You are looking at clear snails alone, which are 4/16."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      },
+      "why": "The clear group is 3 parts aa B_ and 1 part aa bb, 4 parts in all."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Clear snails are 3 parts <i>aa B_</i> and 1 part <i>aa bb</i>. So $\\frac{1/16}{4/16} = \\frac{1}{4}$. To find them, cross each clear snail with a true-breeding amber one: <i>aa bb</i> gives no dark offspring."
+   }
+  },
+  {
+   "id": "gen-epistasis-12",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An F<sub>1</sub> snail is crossed with an <i>aa bb</i> snail, and 200 offspring are raised. How many should be amber?",
+   "stimulus": "epistasis-s1",
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      200,
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa Bb",
+        "aa bb",
+        "A_ bb"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 37.5,
+      "why": "That is 3/16, the share in the F<sub>2</sub>. In a testcross each of the four genotypes has chance 1/4."
+     },
+     {
+      "value": 100,
+      "why": "That is the clear group: aa Bb and aa bb, two of the four testcross classes."
+     }
+    ]
+   },
+   "why": {
+    "correct": "The testcross gives <i>Aa Bb</i>, <i>Aa bb</i>, <i>aa Bb</i> and <i>aa bb</i>, 1/4 each. Amber is <i>Aa bb</i>: $\\frac{1}{4} \\times 200 = 50$. The phenotypes are 1 dark : 1 amber : 2 clear."
+   }
+  },
+  {
+   "id": "gen-epistasis-13",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two genes do in species W?",
+   "stimulus": "epistasis-s2",
+   "options": [
+    "Each can make pink color alone, so a plant is white when both genes have failed to work in it",
+    "One makes pink color, and a dominant allele of the other blocks it",
+    "Each makes something that pink color needs, so a plant lacking either one is white",
+    "One gene makes pink color and the other has no effect"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "One part is 20 plants, so 181 to 139 is 9 to 7. Seven is $3 + 3 + 1$: <i>A_ bb</i>, <i>aa B_</i> and <i>aa bb</i> are all white. This is complementary gene action.",
+    "options": [
+     "That gives 15 pink to 1 white, about 300 to 20.",
+     "That gives 13 white to 3 pink, with a white F<sub>1</sub>.",
+     "Right: 9 parts have both, and the 7 others lack at least one.",
+     "That is a one-gene 3 : 1, about 240 to 80."
+    ]
+   }
+  },
+  {
+   "id": "gen-epistasis-14",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do the two genes do in species X?",
+   "stimulus": "epistasis-s2",
+   "options": [
+    "Both are needed for hairs, so a pod is smooth when one of them fails",
+    "One makes hairs, and the other gene removes them when it is recessive",
+    "Each can make hairs without the other, so smooth pods need both to fail",
+    "One gene makes long hairs and the other makes short ones"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "300 to 20 is 15 to 1. Fifteen is $9 + 3 + 3$: one dominant allele of either gene is enough. This is duplicate gene action.",
+    "options": [
+     "That gives 9 hairy to 7 smooth, about 180 to 140.",
+     "Then <i>aa __</i> and <i>A_ bb</i> would be smooth, 7 parts. Smooth is 1 part here.",
+     "Right: only the 1 part <i>aa bb</i> is smooth.",
+     "Then there would be more than one hairy class, and the table has one."
+    ]
+   }
+  },
+  {
+   "id": "gen-epistasis-15",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What do the two genes do in species Y?",
+   "stimulus": "epistasis-s2",
+   "options": [
+    "One makes blue pigment, and a dominant allele of the other stops it",
+    "Both are needed for blue pigment, so most of the plants are white",
+    "One makes blue pigment, and white is dominant over blue at that same gene",
+    "Each can make blue pigment without help from the other"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "261 to 59 is close to 13 to 3. The 3 parts are one group: pigment made (<i>A_</i>) and no blocker (<i>ii</i>). The F<sub>1</sub>, <i>Aa Ii</i>, carries the blocker, so it is white. That white F<sub>1</sub> is a strong hint.",
+    "options": [
+     "Right: blue needs <i>A_</i> and the absence of the blocking allele: 3 parts.",
+     "That gives a blue F<sub>1</sub> and 9 blue : 7 white.",
+     "One gene gives 3 white : 1 blue, about 240 to 80. The counts are 261 to 59.",
+     "That gives a blue F<sub>1</sub> and 15 blue : 1 white."
+    ]
+   }
+  },
+  {
+   "id": "gen-epistasis-16",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In species Z, one working gene gives pale orange and two give deep orange. You pick one pale orange F<sub>2</sub> plant. What is the chance that it breeds true when selfed?",
+   "stimulus": "epistasis-s2",
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "sum",
+       "args": [
+        {
+         "fn": "crossProb",
+         "args": [
+          "Aa Bb",
+          "Aa Bb",
+          "AA bb"
+         ]
+        },
+        {
+         "fn": "crossProb",
+         "args": [
+          "Aa Bb",
+          "Aa Bb",
+          "aa BB"
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "sum",
+       "args": [
+        {
+         "fn": "crossProb",
+         "args": [
+          "Aa Bb",
+          "Aa Bb",
+          "A_ bb"
+         ]
+        },
+        {
+         "fn": "crossProb",
+         "args": [
+          "Aa Bb",
+          "Aa Bb",
+          "aa B_"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        8
+       ]
+      },
+      "why": "That is the share of the whole F<sub>2</sub> that is AA bb or aa BB. You already know that the plant is pale orange, 6/16."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "That is the share that does not breed true, Aa bb or aa Bb."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Pale orange is <i>A_ bb</i> and <i>aa B_</i>, 6 parts of 16. The true-breeding ones are <i>AA bb</i> and <i>aa BB</i>, 1 part each. So $\\frac{2}{6} = \\frac{1}{3}$."
+   }
+  },
+  {
+   "id": "gen-epistasis-17",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What F<sub>2</sub> ratio do you predict if F<sub>1</sub> plants of line K are selfed?",
+   "stimulus": "epistasis-s3",
+   "options": [
+    "3 yellow : 13 white",
+    "1 yellow : 3 white",
+    "12 yellow : 4 white",
+    "9 yellow : 7 white"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In a testcross, <i>Aa Bb</i>, <i>Aa bb</i>, <i>aa Bb</i> and <i>aa bb</i> are equal. 41 of 160 is 1/4, so one group is yellow. The F<sub>1</sub> is yellow, so that group is <i>Aa Bb</i>. In the F<sub>2</sub> the matching group, <i>A_ B_</i>, is 9/16.",
+    "options": [
+     "That needs yellow to be a group with one dominant allele. The F<sub>1</sub> has both and is yellow.",
+     "That is the testcross ratio. In an F<sub>2</sub> the four groups are 9, 3, 3 and 1, not 1, 1, 1 and 1.",
+     "That is 3 : 1 from one gene, and its testcross would be 1 : 1.",
+     "Right: one testcross class of four is yellow, the one with both dominant alleles. That group is 9/16 of an F<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gen-epistasis-18",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What F<sub>2</sub> ratio do you predict for line L, black : brown : white?",
+   "stimulus": "epistasis-s3",
+   "options": [
+    "9 : 6 : 1",
+    "9 : 3 : 4",
+    "12 : 3 : 1",
+    "1 : 1 : 2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "43 : 39 : 78 is 1 : 1 : 2. Black is <i>Aa Bb</i>. White is two groups: <i>aabb</i> and one of the single dominants. So the F<sub>2</sub> is 9 black : 3 brown : $(3 + 1)$ white.",
+    "options": [
+     "Its testcross is 1 : 2 : 1, with the middle color the most common. Here white is.",
+     "Right: the testcross shows that two of the four groups are white and one is brown.",
+     "Its testcross is 2 : 1 : 1, with the F<sub>1</sub> color the most common. Black is 1/4 here.",
+     "That is the testcross ratio itself. The four groups are not equal in an F<sub>2</sub>."
+    ]
+   }
+  },
+  {
+   "id": "gen-epistasis-19",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "F<sub>1</sub> plants of line M are selfed and give 480 F<sub>2</sub> plants. How many should have petals without spurs?",
+   "stimulus": "epistasis-s3",
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      480,
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa Bb",
+        "Aa Bb",
+        "aa bb"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That is 1/4, the testcross share. In an F<sub>2</sub> the double recessive is 1/16."
+     },
+     {
+      "value": 210,
+      "why": "That is 7/16, which fits a trait that needs both genes. Here one is enough."
+     }
+    ]
+   },
+   "why": {
+    "correct": "In the testcross 3 of 4 groups have spurs, so either dominant allele is enough, and only <i>aa bb</i> has none. In the F<sub>2</sub> that group is 1/16: $\\frac{1}{16} \\times 480 = 30$."
+   }
+  },
+  {
+   "id": "gen-epistasis-20",
+   "unit": "beyond-mendel",
+   "topic": "epistasis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Lines K and N both give about 1 colored : 3 white in the testcross. Why do their F<sub>2</sub> ratios differ?",
+   "stimulus": "epistasis-s3",
+   "options": [
+    "The genes assort independently in K and not in N",
+    "Color comes from <i>A_ B_</i> in K and from a one-dominant group in N",
+    "The testcross counts are too small to show a real difference",
+    "White is recessive in both, but N has two kinds of recessive alleles"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The F<sub>1</sub> is the clue. In K it is colored, so color is the <i>Aa Bb</i> group: 9 : 7. In N the F<sub>1</sub> is white, so color is <i>Aa bb</i> or <i>aa Bb</i>: 3 colored : 13 white. One kind of cross can fit two mechanisms, so look at the F<sub>1</sub> and the F<sub>2</sub> as well.",
+    "options": [
+     "The stem says that they assort independently in each line.",
+     "Right: those groups are equal in a testcross, 1/4 each, but 9/16 and 3/16 in an F<sub>2</sub>.",
+     "The expected testcross ratios are the same, so more offspring would not separate them.",
+     "White is not simply recessive in N: its F<sub>1</sub> is white and carries the color allele."
+    ]
+   }
+  }
+ ]
+}

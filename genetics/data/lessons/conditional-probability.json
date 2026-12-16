@@ -1,0 +1,72 @@
+{
+ "topic": "conditional-probability",
+ "hook": "Sofia's brother had PKU, so she is a carrier with chance 2/3. Her husband is a known carrier. They have two healthy children. She asks: \"Doesn't that count for something?\" It does. Most people either ignore the children or think that they prove she is safe. This lesson gives you the number in between.",
+ "prereq": [
+  {
+   "q": "A healthy woman has an affected brother and unaffected parents. What is the chance that she is a carrier of the recessive condition?",
+   "options": [
+    "2/3",
+    "1/2",
+    "1/4"
+   ],
+   "correct": 0,
+   "why": "She is not affected, so she is one of three parts, two of which are carriers.",
+   "review": "pedigree-probability"
+  },
+  {
+   "q": "Two carriers have three children. What is the chance that none is affected?",
+   "options": [
+    "27/64",
+    "1/64",
+    "3/4"
+   ],
+   "correct": 0,
+   "why": "Each child is unaffected with chance 3/4, so multiply it three times.",
+   "review": "probability-multi-gene"
+  }
+ ],
+ "figure": {
+  "figure": "conditional-probability-women",
+  "caption": "Keep only the women who fit the evidence, then count the carriers among them."
+ },
+ "chain": [
+  {
+   "cause": "Two explanations are possible: carrier and not a carrier",
+   "effect": "each one gets a prior, 2/3 and 1/3"
+  },
+  {
+   "cause": "A carrier could have had an affected child and did not",
+   "effect": "her column is multiplied by 3/4 for each healthy child"
+  },
+  {
+   "cause": "A woman who is not a carrier cannot have an affected child",
+   "effect": "her column is multiplied by 1"
+  },
+  {
+   "cause": "The carrier column has shrunk",
+   "effect": "after dividing by the sum, the chance of \"carrier\" is lower"
+  }
+ ],
+ "ideas": [
+  "<b>Prior × conditional = joint.</b> Then divide by the sum of the joints to get the <b>posterior</b>.",
+  "The conditional row asks: if this were true, how likely is what we saw?",
+  "With a carrier partner, use 3/4 for each healthy child. With an affected partner, use 1/2.",
+  "Healthy children lower the chance and never bring it to 0. One affected child makes it 1.",
+  "The chance of the evidence if she is a carrier is <b>not</b> the chance that she is a carrier given the evidence."
+ ],
+ "misconception": {
+  "wrong": "Her genotype was settled before she had children, so her chance of being a carrier stays at 2/3.",
+  "right": "Her genotype is settled, but nobody knows it. The chance measures what you know, and two healthy children are evidence. They bring it from 2/3 to 9/17, about 0.53."
+ },
+ "check": [
+  "gen-conditional-probability-1",
+  "gen-conditional-probability-2",
+  "gen-conditional-probability-3",
+  "gen-conditional-probability-4",
+  "gen-conditional-probability-5",
+  "gen-conditional-probability-6",
+  "gen-conditional-probability-12",
+  "gen-conditional-probability-16"
+ ],
+ "summary": "New evidence changes a chance. Write each explanation with its prior, multiply by the chance of the evidence if that explanation is true, and divide by the sum. Healthy children lower the chance that a possible carrier is one, and an affected child makes it certain. Then multiply the updated chance by 1/4 for the risk to the next child."
+}

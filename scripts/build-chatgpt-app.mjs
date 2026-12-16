@@ -11,7 +11,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COURSES } from './lib/courses.mjs';
+// Only courses students can open: a hidden or unpublished one has no app data.
+import { OPEN as LIVE } from './lib/courses.mjs';
+/* And only the courses the app offers: the Worker's APP_COURSE_KEYS (worker/src/chatgpt-app.js). A newly launched
+   course joins the app in its own batch, after the ChatGPT listing is reviewed again (docs/chatgpt-app.md), so
+   Genetics is left out here even though it is live on the site. */
+const COURSES = LIVE.filter((c) => c.key !== 'genetics');
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outArg = process.argv.find((a) => a.startsWith('--out='));

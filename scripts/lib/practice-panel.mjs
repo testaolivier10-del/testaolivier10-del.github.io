@@ -118,6 +118,19 @@ export function panelConfig(key) {
     kinds: [['concept', 'Concepts'], ['table', 'Facts'], ['authored', 'Named reactions']],
     exam: '50 questions from every chapter, timed at 90 seconds a question',
   };
+  /* Genetics (docs/genetics-spec.md): the AP® engine's question bank and written problems, with chapters and
+     Organic Chemistry's three exams (ex3). */
+  if (key === 'genetics') return {
+    course: 'genetics', family: 'ap', glob: 'Gen', note: 'Chapters 1 and 2 are unlimited.', dir: 'genetics', ex3: true,
+    formats: [...fmt(['q', 'exam', 'cards']), ['frq', 'Written problems']], unitWord: 'Chapters', practice: 'Skill', pace: 108,
+    from: ['new', 'due', 'missed', 'weak', 'studied'], counts: [5, 10, 20, 40, 0],
+    examKinds: [['chapter', 'Chapter test'], ['midterm', 'Midterm'], ['final', 'Cumulative final']],
+    store: { prefs: 'genetics_prefs_v1', cards: 'genetics_flashcards_v1' },
+    kinds: AP_KINDS, kit: 'assets/pages/frq-kit.js', kitGlob: 'GenFrq', frqName: 'Written problems', frqWord: 'problem',
+    engine: '#app', end: '.cx-end', print: true,
+    exam: '50 questions from every chapter, timed at 108 seconds a question',
+    frqN: countOf('genetics', 'frq/index.json', d => d),
+  };
   /* The flashcard domains are the deck's own (nremt/assets/flashcards.json "domains"). */
   if (key === 'nremt') return {
     course: 'nremt', family: 'nremt', explained: 'every option explained', note: 'The study notes stay open.', dir: 'nremt',
@@ -155,7 +168,7 @@ export function configHtml(key) {
 /* Without JavaScript nothing here can run, so the card names the pages that open each mode. */
 function noscriptHtml(key) {
   const c = panelConfig(key), links = [['review.html', 'Review'], ['flashcards.html', 'Flashcards'], ['exams.html', 'Exams']];
-  if (c.formats.some(f => f[0] === 'frq')) links.push(['frq.html', 'Free response']);
+  if (c.formats.some(f => f[0] === 'frq')) links.push(['frq.html', c.frqName || 'Free response']);
   if (c.formats.some(f => f[0] === 'jus')) links.push(['justify.html', 'Justify']);
   if (c.formats.some(f => f[0] === 'scen')) links.push(['scenario-sim.html', 'Scenarios']);
   return `<noscript><p class="pp-noscript">Setting up a session needs JavaScript. Each mode also has its own page: ${links.map(l => `<a href="${l[0]}">${l[1]}</a>`).join(', ')}.</p></noscript>`;
@@ -184,7 +197,7 @@ export function panelModes(key) {
   out.push(['exam', 'Exam', 'Timed, like the real one']);
   if (has('cat')) out.push(['cat', 'Adaptive exam', 'Adapts to each answer, like the CAT']);
   if (has('scen')) out.push(['scen', 'Scenarios', 'One call, dispatch to handoff']);
-  if (has('frq')) out.push(['frq', 'Free response', c.frqN ? n(c.frqN, 'question') : 'Write, then score with the rubric']);
+  if (has('frq')) out.push(['frq', c.frqName || 'Free response', c.frqN ? n(c.frqN, c.frqWord || 'question') : 'Write, then score with the rubric']);
   if (has('jus')) out.push(['jus', 'Justify', c.jusN ? n(c.jusN, 'prompt') : 'Short written reasoning']);
   /* The cram plan is a schedule, not a session: it lives with the path on Home (owner 2026-11-06); Exam links to it. */
   return out;

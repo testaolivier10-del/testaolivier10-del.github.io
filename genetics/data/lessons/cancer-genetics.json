@@ -1,0 +1,73 @@
+{
+ "topic": "cancer-genetics",
+ "hook": "Two children have the same rare eye cancer. One has tumors in both eyes as a baby, and her father had them too. The other has a single tumor at age two, and nobody else in his family is affected. In 1971 one idea explained both: a tumor needs two hits, and the first child was born with one.",
+ "prereq": [
+  {
+   "q": "Why are most loss of function alleles recessive?",
+   "options": [
+    "One working copy usually makes enough product",
+    "The mutant protein is destroyed by the normal one",
+    "Mutant alleles are rarely transcribed"
+   ],
+   "correct": 0,
+   "why": "A heterozygote has about half the product, and for most genes that is enough.",
+   "review": "loss-gain-function"
+  },
+  {
+   "q": "A trait is autosomal dominant. An affected person is heterozygous, and the partner is unaffected. What is the chance for each child to inherit the allele?",
+   "options": [
+    "1/2",
+    "1/4",
+    "3/4"
+   ],
+   "correct": 0,
+   "why": "Half of the gametes carry the allele.",
+   "review": "autosomal-pedigrees"
+  }
+ ],
+ "figure": {
+  "figure": "cancer-genetics-two-hits",
+  "caption": "Both rows need two lost copies. An inherited change supplies the first one in every cell."
+ },
+ "chain": [
+  {
+   "cause": "A person inherits one lost copy of a tumor suppressor gene",
+   "effect": "every cell has one working copy and behaves normally"
+  },
+  {
+   "cause": "The tissue has millions of cells, and each can lose its working copy",
+   "effect": "the second hit is likely to happen somewhere"
+  },
+  {
+   "cause": "One cell has no working copy left",
+   "effect": "it divides without a brake, and a tumor forms"
+  },
+  {
+   "cause": "Half of the children inherit the first hit",
+   "effect": "the pedigree looks dominant, though the change is recessive in a cell"
+  }
+ ],
+ "ideas": [
+  "<b>Oncogene:</b> gain of function, one copy is enough. <b>Tumor suppressor:</b> loss of function, both copies have to go.",
+  "<b>Somatic</b> mutations stay in the body. <b>Germline</b> mutations can be inherited.",
+  "Inherited cases are early and often multiple. Cases without an inherited change are late and single.",
+  "<b>Loss of heterozygosity:</b> the marker allele that disappears was next to the working copy.",
+  "The same missense again and again suggests an oncogene. Nonsense and frameshifts all along the gene suggest a tumor suppressor.",
+  "What is inherited is a risk. The size of the risk depends on the gene."
+ ],
+ "misconception": {
+  "wrong": "If a cancer syndrome is dominant in a pedigree, one mutant copy must be enough to make a cell a tumor cell.",
+  "right": "For a tumor suppressor, a cell with one lost copy is still normal. With millions of cells, one of them is likely to lose the second copy."
+ },
+ "check": [
+  "gen-cancer-genetics-2",
+  "gen-cancer-genetics-5",
+  "gen-cancer-genetics-8",
+  "gen-cancer-genetics-9",
+  "gen-cancer-genetics-11",
+  "gen-cancer-genetics-17",
+  "gen-cancer-genetics-19",
+  "gen-cancer-genetics-20"
+ ],
+ "summary": "Cancer comes from mutations in one cell line. Oncogenes act through a gain of function in one copy. Tumor suppressors have to lose both copies. A person who inherits one lost copy needs a single further hit in any of millions of cells, so the risk is inherited as a dominant trait although the change is recessive in a cell. Markers that lose one allele in the tumor show where the second hit struck."
+}

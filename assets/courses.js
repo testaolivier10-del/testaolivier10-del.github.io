@@ -158,6 +158,13 @@
       path: '/human-geography/', dir: 'human-geography', storagePrefix: 'aphug_', rankLabel: 'Human Geography rank',
       searchLabel: 'Human Geography', aliases: ['human-geography', 'geography', 'humangeo', 'hug'], paid: true, status: 'live', order: 15,
     },
+    {
+      // A college course beside Organic Chemistry and A&P (docs/genetics-spec.md).
+      // Live since 2026-12-16 on the owner's word; order 16, last in the lists.
+      key: 'genetics', short: 'Genetics', name: 'Genetics', productName: 'Genetics',
+      path: '/genetics/', dir: 'genetics', storagePrefix: 'genetics_', rankLabel: 'Genetics rank',
+      searchLabel: 'Genetics', aliases: ['genetic', 'gen'], paid: true, status: 'live', order: 16,
+    },
   ];
 
   var list = LIST.slice().sort(function (a, b) { return a.order - b.order; });

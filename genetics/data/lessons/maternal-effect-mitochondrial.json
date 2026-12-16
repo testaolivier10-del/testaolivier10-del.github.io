@@ -1,0 +1,72 @@
+{
+ "topic": "maternal-effect-mitochondrial",
+ "hook": "Two beetles look the same. One has pale young, the other dark young, and the fathers make no difference. Is the mother passing on something outside the nucleus, or did she just pack the eggs? You need one more generation to find out.",
+ "prereq": [
+  {
+   "q": "Reciprocal crosses give different offspring of both sexes: they always look like the mother. Can an ordinary autosomal gene, one that follows Mendel's rules and acts in the offspring, explain it?",
+   "options": [
+    "No",
+    "Yes, if it is recessive",
+    "Yes, if it is dominant"
+   ],
+   "correct": 0,
+   "why": "Such a gene gives heterozygous offspring in both directions, so they would look the same.",
+   "review": "x-linked-crosses"
+  },
+  {
+   "q": "<i>Dd</i> × <i>Dd</i>: what fraction of the offspring are <i>dd</i>?",
+   "options": [
+    "1/4",
+    "1/2",
+    "3/4"
+   ],
+   "correct": 0,
+   "why": "Each parent gives <i>d</i> with chance 1/2.",
+   "review": "one-gene-crosses"
+  }
+ ],
+ "figure": {
+  "figure": "maternal-effect-mitochondrial-snails",
+  "caption": "For a maternal effect gene, each brood shows what its mother's genotype is. The 3:1 arrives one generation late."
+ },
+ "chain": [
+  {
+   "cause": "The mother stocks the egg with RNA and protein",
+   "effect": "a gene used there acts by her genotype, not the embryo's"
+  },
+  {
+   "cause": "Her daughters have other genotypes than she has",
+   "effect": "their broods can look different from theirs"
+  },
+  {
+   "cause": "The egg also brings the mitochondria and their DNA",
+   "effect": "those genes pass down the female line without any mixing"
+  },
+  {
+   "cause": "Each egg gets a small sample of mitochondrial DNA",
+   "effect": "siblings can have very different shares of a variant"
+  }
+ ],
+ "ideas": [
+  "<b>Maternal effect:</b> the mother's nuclear genotype sets the phenotype of her offspring. Ratios come a generation late.",
+  "<b>Mitochondrial:</b> passed by mothers to all their children, by fathers to none.",
+  "To separate them, breed the daughters. A maternal effect changes with their genotype. A mitochondrial trait stays in the female line.",
+  "<b>Heteroplasmy</b> is a mixture. A tissue is affected when the share of variant copies passes a threshold.",
+  "Most mitochondrial proteins have nuclear genes, so a mitochondrial disease can be autosomal recessive."
+ ],
+ "misconception": {
+  "wrong": "If offspring look like their mother in both reciprocal crosses, the gene is in the mitochondria.",
+  "right": "A maternal effect gives the same first generation. Look at the offspring of the daughters, where the two predictions part."
+ },
+ "check": [
+  "gen-maternal-effect-mitochondrial-1",
+  "gen-maternal-effect-mitochondrial-2",
+  "gen-maternal-effect-mitochondrial-3",
+  "gen-maternal-effect-mitochondrial-6",
+  "gen-maternal-effect-mitochondrial-7",
+  "gen-maternal-effect-mitochondrial-10",
+  "gen-maternal-effect-mitochondrial-13",
+  "gen-maternal-effect-mitochondrial-15"
+ ],
+ "summary": "Maternal effect genes are nuclear genes whose products the mother puts in the egg, so a brood shows her genotype and Mendel's ratios appear a generation late. Mitochondrial genes pass from mothers to all of their children and never from fathers. Heteroplasmy and the mitochondrial bottleneck explain why siblings with the same mother can be affected very differently."
+}

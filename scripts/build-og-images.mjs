@@ -206,6 +206,15 @@ const CARDS = [
     title: 'Human Geography for May 2027, from local to global',
     sub: 'Free notes for every topic, every model built by hand, maps and population pyramids to read, and free responses drilled one task verb at a time.',
   },
+  /* Genetics (folder genetics/, docs/genetics-spec.md): no counts. Render with
+     ONLY=genetics/assets/og-image.png. */
+  {
+    out: 'genetics/assets/og-image.png',
+    badge: 'Free notes',
+    brand: 'LevlPrep',
+    title: 'College genetics, one cross at a time',
+    sub: 'Free notes for every topic, and crosses, pedigrees and probability worked by hand and checked step by step.',
+  },
 ];
 // ONLY=<out path> renders just that card (adding a course need not re-render the others).
 if (process.env.ONLY) CARDS.splice(0, CARDS.length, ...CARDS.filter((c) => c.out === process.env.ONLY));

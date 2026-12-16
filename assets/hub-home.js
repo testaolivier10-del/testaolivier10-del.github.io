@@ -21,6 +21,7 @@
     { key: 'apmacro', name: 'AP® Macroeconomics', path: '/macroeconomics/', status: 'live' },
     { key: 'apmicro', name: 'AP® Microeconomics', path: '/microeconomics/', status: 'live' },
     { key: 'aphug', name: 'AP® Human Geography', path: '/human-geography/', status: 'live' },
+    { key: 'genetics', name: 'Genetics', path: '/genetics/', status: 'live' },
   ];
   // courses:end
   function json(k){ try{ return JSON.parse(localStorage.getItem(k) || 'null'); }catch(e){ return null; } }

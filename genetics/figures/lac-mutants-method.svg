@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="640" height="416" role="img" aria-labelledby="lac-mutants-method-t lac-mutants-method-d" font-family="Arial, Helvetica, sans-serif">
+<title id="lac-mutants-method-t">The two-step method for any lac genotype</title>
+<desc id="lac-mutants-method-d">A flow chart. Step one, settle the repressor pool for the whole cell: if any I allele is I superscript s the cell holds superrepressor and operators stay covered in every condition; otherwise if any I allele is I plus the cell holds normal repressor, covered without lactose and free with lactose; if every I allele is I minus there is no repressor. Step two, take each DNA copy on its own and ask whether its promoter works and whether its operator is blocked or is O superscript c, then read which of lacZ and lacY that copy carries. Finally read the cell as the best result from any copy.</desc>
+<rect width="400" height="260" fill="#FFFFFF"/>
+<g font-size="9.5" fill="#1F2A28">
+<text x="4" y="14" font-size="11" font-weight="bold">Step 1: the repressor pool, for the whole cell</text>
+<rect x="6" y="22" width="122" height="54" rx="5" fill="#FBE2CC" stroke="#C65300"/>
+<text x="12" y="38" font-weight="bold">any <tspan font-style="italic">I</tspan><tspan font-style="italic" baseline-shift="super" font-size="7">s</tspan> ?</text>
+<text x="12" y="52">superrepressor:</text>
+<text x="12" y="64">operators covered in</text>
+<text x="12" y="74">every condition</text>
+<rect x="138" y="22" width="122" height="54" rx="5" fill="#D9E8F4" stroke="#0065A0"/>
+<text x="144" y="38" font-weight="bold">else any <tspan font-style="italic">I</tspan><tspan baseline-shift="super" font-size="7">+</tspan> ?</text>
+<text x="144" y="52">normal repressor:</text>
+<text x="144" y="64">covered without lactose,</text>
+<text x="144" y="74">free with lactose</text>
+<rect x="270" y="22" width="124" height="54" rx="5" fill="#D7EFE4" stroke="#007A57"/>
+<text x="276" y="38" font-weight="bold">else all <tspan font-style="italic">I</tspan><tspan baseline-shift="super" font-size="7">&#8722;</tspan></text>
+<text x="276" y="52">no repressor at all:</text>
+<text x="276" y="64">operators free in</text>
+<text x="276" y="74">every condition</text>
+
+<path d="M200 82 L200 100" stroke="#56605C" stroke-width="1.4" marker-end="url(#mh)"/>
+<defs><marker id="mh" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56605C"/></marker></defs>
+
+<text x="4" y="118" font-size="11" font-weight="bold">Step 2: each DNA copy on its own</text>
+<rect x="6" y="126" width="180" height="80" rx="5" fill="#F7F6F2" stroke="#56605C"/>
+<text x="14" y="142" font-weight="bold">Copy 1</text>
+<text x="14" y="156">Promoter working?</text>
+<text x="14" y="170">Operator blocked by the pool,</text>
+<text x="14" y="180">or is it <tspan font-style="italic">O</tspan><tspan font-style="italic" baseline-shift="super" font-size="7">c</tspan> and free?</text>
+<text x="14" y="196">If transcribed: which of <tspan font-style="italic">Z</tspan>, <tspan font-style="italic">Y</tspan> is good?</text>
+<rect x="214" y="126" width="180" height="80" rx="5" fill="#F7F6F2" stroke="#56605C"/>
+<text x="222" y="142" font-weight="bold">Copy 2</text>
+<text x="222" y="156">Same three questions,</text>
+<text x="222" y="170">using the same pool from step 1</text>
+<text x="222" y="184">and this copy's own promoter,</text>
+<text x="222" y="196">operator, <tspan font-style="italic">Z</tspan> and <tspan font-style="italic">Y</tspan>.</text>
+
+<path d="M96 210 L190 226" stroke="#56605C" stroke-width="1.4" marker-end="url(#mh)"/>
+<path d="M304 210 L210 226" stroke="#56605C" stroke-width="1.4" marker-end="url(#mh)"/>
+<rect x="92" y="230" width="216" height="24" rx="5" fill="#E6DCEE" stroke="#6F3A8E"/>
+<text x="200" y="246" text-anchor="middle" fill="#6F3A8E" font-weight="bold">The cell shows the best result from either copy</text>
+</g>
+</svg>

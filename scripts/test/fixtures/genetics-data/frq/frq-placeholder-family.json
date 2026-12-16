@@ -1,0 +1,155 @@
+{
+ "id": "frq-placeholder-family",
+ "placeholder": true,
+ "type": "problem",
+ "points": 6,
+ "title": "Placeholder: one family, three questions",
+ "units": [
+  "pedigrees"
+ ],
+ "topics": [
+  "pedigree-probability"
+ ],
+ "practices": [
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "pedigree",
+  "title": "Placeholder family",
+  "invented": true,
+  "pedigree": {
+   "trait": "cystic fibrosis",
+   "mode": "AR",
+   "people": [
+    {
+     "id": "I-1",
+     "sex": "m"
+    },
+    {
+     "id": "I-2",
+     "sex": "f"
+    },
+    {
+     "id": "II-1",
+     "sex": "f",
+     "affected": true,
+     "parents": [
+      "I-1",
+      "I-2"
+     ]
+    },
+    {
+     "id": "II-2",
+     "sex": "m",
+     "parents": [
+      "I-1",
+      "I-2"
+     ],
+     "proband": true
+    },
+    {
+     "id": "II-3",
+     "sex": "f"
+    },
+    {
+     "id": "III-1",
+     "sex": "u",
+     "parents": [
+      "II-2",
+      "II-3"
+     ]
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Placeholder: name the mode of inheritance and the evidence.",
+   "rubric": [
+    {
+     "point": "Recessive.",
+     "accept": [
+      "autosomal recessive"
+     ]
+    },
+    {
+     "point": "Unaffected parents, affected child.",
+     "accept": [
+      "both parents are carriers"
+     ]
+    }
+   ],
+   "sample": "Placeholder: recessive, because I-1 and I-2 are unaffected and II-1 is affected."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Placeholder: what is the chance that II-2 is a carrier?",
+   "rubric": [
+    {
+     "point": "Rules out the affected genotype.",
+     "accept": [
+      "out of three"
+     ]
+    },
+    {
+     "point": "2/3.",
+     "accept": [
+      "0.67"
+     ]
+    }
+   ],
+   "sample": "Placeholder: he is unaffected, so two of the three genotypes left are carriers: 2/3.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "conditional",
+      "args": [
+       "1/2",
+       "3/4"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Placeholder: II-3 is a carrier. What is the chance that III-1 is affected?",
+   "rubric": [
+    {
+     "point": "Multiplies 2/3 by 1/4.",
+     "accept": [
+      "2/3 x 1/4"
+     ]
+    },
+    {
+     "point": "1/6.",
+     "accept": [
+      "0.17"
+     ]
+    }
+   ],
+   "sample": "Placeholder: 2/3 times 1/4 is 1/6, the chance that he is a carrier and passes it on.",
+   "check": {
+    "type": "setup",
+    "setup": {
+     "answer": "2/3 * 1/4",
+     "then": {
+      "from": {
+       "fn": "product",
+       "args": [
+        "2/3",
+        "1/4"
+       ]
+      }
+     }
+    }
+   }
+  }
+ ]
+}

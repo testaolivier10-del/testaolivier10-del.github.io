@@ -82,6 +82,7 @@ select
     when path like '/environmental-science/%' then 'AP® Environmental Science'
     when path like '/psychology/%' then 'AP® Psychology'
     when path like '/precalculus/%' then 'AP® Precalculus'
+    when path like '/genetics/%' then 'Genetics'
     else 'Hub and other'
   end as area,
   sum(views) as views

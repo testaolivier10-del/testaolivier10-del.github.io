@@ -1,0 +1,61 @@
+<p>A man with red-green color vision deficiency has two daughters and two sons. All four see colors as most people do. Years later, one of his daughters has a son with the same deficiency as his grandfather. The allele went from a man, through a woman who did not show it, to a man. That path is the signature of a recessive allele on the X.</p>
+
+<h2>Read what each parent could have given</h2>
+<p>Do not start by matching a whole pedigree to a picture in your head. Start with an affected father and ask what he gave to each child. Every daughter got his X. Every son got his Y.</p>
+<figure id="fig-father" data-fig="x-linked-pedigrees-affected-father"><figcaption>One affected father, four modes. His daughters and sons tell you which chromosome to suspect.</figcaption></figure>
+<p>In <b>X-linked recessive</b> inheritance a male with one copy is affected, and a female needs two. So:</p>
+<ul>
+<li>Most affected people are male.</li>
+<li>An affected father and a mother without the allele have unaffected children. All the daughters are carriers.</li>
+<li>A carrier mother passes the allele to half of her sons, who are affected, and to half of her daughters, who are carriers.</li>
+<li>An affected woman must have an affected father and a mother who has the allele.</li>
+</ul>
+<p>In <b>X-linked dominant</b> inheritance one copy is enough in either sex. An affected father has affected daughters, all of them, and unaffected sons, all of them. An affected mother with one copy passes it to half of her children of either sex. X-linked hypophosphatemia, which causes low phosphate and bowed legs, works this way.</p>
+<p>Y-linked traits go from a father to every son and never to a daughter.</p>
+
+<h2>Rule modes out, one family at a time</h2>
+<p>A pedigree can seldom prove a mode, but one nuclear family can rule one out. These observations do the work. They assume complete penetrance, no new mutation and correct parentage.</p>
+<table class="compare">
+<thead><tr><th>You see</th><th>It rules out</th><th>Because</th></tr></thead>
+<tbody>
+<tr><th>Affected mother, unaffected son</th><td>X-linked recessive</td><td>She has two copies, so each son gets one</td></tr>
+<tr><th>Affected daughter, unaffected father</th><td>X-linked recessive</td><td>One of her X chromosomes is his, and the allele on it would show in him</td></tr>
+<tr><th>Affected father, unaffected daughter</th><td>X-linked dominant</td><td>He gives his X to each daughter</td></tr>
+<tr><th>Affected child, both parents unaffected</th><td>Any dominant mode</td><td>One of them would have the allele and show it</td></tr>
+<tr><th>Any affected female</th><td>Y-linked</td><td>She has no Y</td></tr>
+<tr><th>Affected father and affected son</th><td>X-linked, <b>if</b> the mother has no copy</td><td>The son's X came from her. For a rare trait that is a safe guess, for a common one it is not</td></tr>
+</tbody>
+</table>
+<div class="worked">
+<p><b>Worked problem: which modes survive?</b> A rare trait has complete penetrance. An affected man and his unaffected wife have an affected daughter and an unaffected son. The affected daughter and her unaffected husband have an unaffected daughter and an affected son. Which modes fit?</p>
+<p><b>1. Y-linked:</b> out. A daughter is affected.</p>
+<p><b>2. X-linked recessive:</b> the affected daughter needs a copy from each parent, so her mother would have to be a carrier. Her own sons must then all be affected, and her one son is. So this mode is possible, but it needs a rare allele to enter the family from outside.</p>
+<p><b>3. X-linked dominant:</b> the father is affected, his daughter is and his son is not. The daughter passes it to about half of her children. Everything fits.</p>
+<p><b>4. Autosomal dominant:</b> fits too. Each child of an affected parent has a 1/2 chance.</p>
+<p><b>5. Autosomal recessive:</b> possible only if both people who married in are carriers. For a rare allele that is unlikely.</p>
+<p><b>6. Say what you know.</b> Y-linked is ruled out. Dominant modes fit without extra carriers. To separate X-linked from autosomal dominant you need more children of affected men: one affected son or one unaffected daughter would rule out X-linked dominant.</p>
+</div>
+
+<h2>"Only women have it" is not proof of X linkage</h2>
+<p>A son and a daughter both have an X, so an allele on the X does not stay within one sex. For a rare recessive allele on the X you expect mostly affected <b>men</b>. If a condition shows only in women, think of other reasons first: it may involve an organ that the women have, the family may be small, or males with the allele may not survive. Rett syndrome is an example of something close to the last. Its gene, <i>MECP2</i>, is on the X. Nearly all cases come from new mutations, and boys with such a variant usually have a much more severe illness early in life. The evidence for the X came from finding the gene, not from counting women.</p>
+
+<h2>Carrier risk, updated by sons</h2>
+<p>The daughter of a known carrier has a 1/2 chance of being a carrier. Each unaffected son she has is evidence against it. This is the same updating you did with conditional probability.</p>
+<figure id="fig-sons" data-fig="x-linked-pedigrees-three-sons"><figcaption>A non-carrier would have unaffected sons anyway, so her half of the bar does not shrink.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: update twice.</b> Talia's grandmother is an obligate carrier of hemophilia B, which is X-linked recessive. The grandmother's daughter Ines has two children: Talia and one unaffected son. Talia now has one unaffected son of her own. What is the chance that Talia is a carrier? (Ignore new mutations.)</p>
+<p><b>1. Ines, before her son.</b> Carrier 1/2, not a carrier 1/2.</p>
+<p><b>2. Ines, after her son.</b> An unaffected son has chance 1/2 if she is a carrier and 1 if she is not. Carrier: $\frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$. Not: $\frac{1}{2} \times 1 = \frac{2}{4}$. So she is a carrier with chance $\frac{1}{4} \div \frac{3}{4} = \frac{1}{3}$.</p>
+<p><b>3. Pass it down.</b> Talia gets the allele from a carrier mother half the time: $\frac{1}{3} \times \frac{1}{2} = \frac{1}{6}$.</p>
+<p><b>4. Talia, after her son.</b> Carrier: $\frac{1}{6} \times \frac{1}{2} = \frac{1}{12}$. Not: $\frac{5}{6} \times 1 = \frac{10}{12}$. The chance is $\frac{1}{12} \div \frac{11}{12} = \frac{1}{11}$.</p>
+<p>Work from the top of the family down. Each unaffected son lowers his own mother's chance first.</p>
+</div>
+<p>Unaffected daughters tell you nothing here. A daughter with an unaffected father is unaffected whether or not her mother is a carrier. An affected son, on the other hand, makes the mother's prior irrelevant: with the assumption of no new mutation, she is a carrier.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Deciding by counting men.</b> Three affected men and one affected woman is a hint. One affected woman with an unaffected father is proof against X-linked recessive.</li>
+<li><b>Saying that the trait "skips" because it is recessive.</b> X-linked recessive traits skip through carrier women. A man never carries one silently.</li>
+<li><b>Using 1/4 for the sons of a carrier.</b> Half her sons are affected. Among all her children the affected sons are 1/4.</li>
+<li><b>Forgetting the mother.</b> An affected father with an affected son looks like proof of an autosome. It is not if the allele is common and the mother may be a carrier.</li>
+</ul>

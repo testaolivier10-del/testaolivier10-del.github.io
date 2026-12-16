@@ -1,0 +1,70 @@
+{
+ "topic": "testcrosses",
+ "hook": "A breeder sells you a black guinea pig and swears it carries only the black allele. You would like to know before you build a colony from it. Its coat cannot tell you, because <i>BB</i> and <i>Bb</i> look the same. One well-chosen mate can.",
+ "prereq": [
+  {
+   "q": "Two <i>Aa</i> parents have offspring. Of the offspring with the dominant phenotype, what share is <i>Aa</i>?",
+   "options": [
+    "2/3",
+    "1/2",
+    "3/4"
+   ],
+   "correct": 0,
+   "why": "The dominant-looking offspring are 1 <i>AA</i> to 2 <i>Aa</i>.",
+   "review": "one-gene-crosses"
+  },
+  {
+   "q": "Which gametes does an <i>aa</i> plant make?",
+   "options": [
+    "<i>a</i> gametes and no others",
+    "Half <i>A</i>, half <i>a</i>",
+    "<i>aa</i> gametes"
+   ],
+   "correct": 0,
+   "why": "Both homologs carry <i>a</i>, so every gamete gets one <i>a</i>.",
+   "review": "one-gene-crosses"
+  }
+ ],
+ "figure": {
+  "figure": "testcrosses-two-outcomes",
+  "caption": "The partner gives only <i>p</i>, so the flower color of each offspring shows the allele it got from the plant you are testing."
+ },
+ "chain": [
+  {
+   "cause": "The partner is <i>aa</i>",
+   "effect": "it gives <i>a</i> to every offspring and hides nothing"
+  },
+  {
+   "cause": "The tested parent gives <i>A</i> or <i>a</i>",
+   "effect": "the offspring's phenotype shows which one"
+  },
+  {
+   "cause": "One recessive offspring appears",
+   "effect": "the tested parent must be <i>Aa</i>"
+  },
+  {
+   "cause": "No recessive offspring appear in <i>n</i> tries",
+   "effect": "<i>AA</i> is likely, since an <i>Aa</i> parent does this with chance $\\left(\\frac{1}{2}\\right)^{n}$"
+  }
+ ],
+ "ideas": [
+  "A <b>testcross</b> pairs an individual of unknown genotype with a homozygous recessive one.",
+  "One recessive offspring proves the tested parent is heterozygous. You do not need a 1:1 count.",
+  "No recessive offspring never proves <i>AA</i>. It makes <i>Aa</i> unlikely: 1/32 after 5 offspring and 1/128 after 7.",
+  "A plant that can self-fertilize can test itself, but it needs more offspring. Each one is recessive with chance 1/4 instead of 1/2."
+ ],
+ "misconception": {
+  "wrong": "Five dominant offspring and no recessive ones prove that the parent is homozygous dominant.",
+  "right": "An <i>Aa</i> parent gives five dominant offspring in a testcross 1 time in 32. Say \"very likely <i>AA</i>\" and give that number, or raise more offspring."
+ },
+ "check": [
+  "gen-testcrosses-1",
+  "gen-testcrosses-2",
+  "gen-testcrosses-3",
+  "gen-testcrosses-4",
+  "gen-testcrosses-5",
+  "gen-testcrosses-7",
+  "gen-testcrosses-16"
+ ],
+ "summary": "Cross the unknown with a homozygous recessive partner and the offspring show you its gametes. Any recessive offspring proves it is heterozygous. If there are none, a heterozygote would have done that with chance 1/2 multiplied by itself once for each offspring, so seven offspring bring the risk of a miss below 1%."
+}

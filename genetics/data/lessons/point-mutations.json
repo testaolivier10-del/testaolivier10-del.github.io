@@ -1,0 +1,73 @@
+{
+ "topic": "point-mutations",
+ "hook": "Change one pair of letters out of three billion, and a protein of 146 amino acids ends after 38. That is the most common cause of β-thalassemia in Sardinia. Other changes of one pair do nothing at all. By the end of this page you can tell from the sequence which is which.",
+ "prereq": [
+  {
+   "q": "A coding strand reads 5′-ATGCAG-3′. What does the mRNA read?",
+   "options": [
+    "5′-AUGCAG-3′",
+    "5′-UACGUC-3′",
+    "5′-CUGCAU-3′"
+   ],
+   "correct": 0,
+   "why": "The mRNA has the sequence of the coding strand, with U for T.",
+   "review": "transcription-genetics"
+  },
+  {
+   "q": "What sets the reading frame of an mRNA?",
+   "options": [
+    "The start codon",
+    "The first base of the mRNA",
+    "The stop codon"
+   ],
+   "correct": 0,
+   "why": "The ribosome starts at AUG and reads in threes from there.",
+   "review": "genetic-code"
+  }
+ ],
+ "figure": {
+  "figure": "point-mutations-types",
+  "caption": "Four changes in the same five codons. Compare the amino acids under each row with the normal ones."
+ },
+ "chain": [
+  {
+   "cause": "One base pair is replaced",
+   "effect": "one codon changes, and the codons around it stay as they were"
+  },
+  {
+   "cause": "The new codon is compared with the old one",
+   "effect": "the mutation is silent, missense or nonsense"
+  },
+  {
+   "cause": "Base pairs are added or removed, and the number is not a multiple of 3",
+   "effect": "every later codon is read in a new frame"
+  },
+  {
+   "cause": "The ribosome reads on in the new frame",
+   "effect": "it stops at the first stop codon it meets there, often soon"
+  }
+ ],
+ "ideas": [
+  "A <b>mutation</b> is any change in the DNA. A changed protein is not part of the definition.",
+  "<b>Transition or transversion</b> describes the bases. <b>Silent, missense or nonsense</b> describes the codon.",
+  "A change on one strand is a change on both. Put it on the coding strand before you read codons.",
+  "<b>Frameshift:</b> the number of added or lost pairs is not a multiple of 3.",
+  "A stop codon acts in translation. The mRNA of a nonsense allele is transcribed to its full length.",
+  "Compare lengths: same mRNA and shorter protein suggests nonsense. mRNA changed by 1 suggests a frameshift."
+ ],
+ "misconception": {
+  "wrong": "A frameshift changes all the later amino acids, but the protein keeps its length.",
+  "right": "In the new frame the old stop codon is not read, and other stop codons appear. Most frameshifts end the protein early. A few make it longer."
+ },
+ "check": [
+  "gen-point-mutations-1",
+  "gen-point-mutations-2",
+  "gen-point-mutations-4",
+  "gen-point-mutations-5",
+  "gen-point-mutations-15",
+  "gen-point-mutations-16",
+  "gen-point-mutations-18",
+  "gen-point-mutations-20"
+ ],
+ "summary": "A mutation is any change in DNA. A substitution is a transition or a transversion, and in a codon it is silent, missense or nonsense. An indel shifts the frame unless its length is a multiple of 3, and a shifted frame usually meets an early stop codon. Put the change on the coding strand, read the codon, then say what the ribosome does."
+}

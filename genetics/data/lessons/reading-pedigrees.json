@@ -1,0 +1,72 @@
+{
+ "topic": "reading-pedigrees",
+ "hook": "A woman tells a genetic counselor about her family. Her uncle had a rare condition, her parents are healthy, and she is expecting a child. The counselor draws squares and circles while she talks. Ten minutes later the drawing shows something that she did not say: exactly which relatives must carry the allele.",
+ "prereq": [
+  {
+   "q": "A person with a recessive condition has children with someone who does not have the allele. What are the children?",
+   "options": [
+    "All <i>Aa</i> and unaffected",
+    "Half affected",
+    "All affected"
+   ],
+   "correct": 0,
+   "why": "The affected parent gives <i>a</i> to each child and the other gives <i>A</i>.",
+   "review": "one-gene-crosses"
+  },
+  {
+   "q": "Two unaffected parents have a child with a recessive condition. What are the parents?",
+   "options": [
+    "Both <i>Aa</i>",
+    "<i>AA</i> and <i>Aa</i>",
+    "Both <i>AA</i>"
+   ],
+   "correct": 0,
+   "why": "The child is <i>aa</i> and got one <i>a</i> from each parent.",
+   "review": "one-gene-crosses"
+  }
+ ],
+ "figure": {
+  "figure": "reading-pedigrees-obligate",
+  "caption": "Two kinds of proof: an unaffected parent of an affected child, and an unaffected child of an affected parent."
+ },
+ "chain": [
+  {
+   "cause": "An affected person is <i>aa</i>",
+   "effect": "both alleles are known without any test"
+  },
+  {
+   "cause": "Each parent gave one of those two alleles",
+   "effect": "an unaffected parent of an affected child has to be <i>Aa</i>"
+  },
+  {
+   "cause": "An affected person has no <i>A</i> to pass on",
+   "effect": "an unaffected child of that person has to be <i>Aa</i>"
+  },
+  {
+   "cause": "Everyone else who is unaffected may have either allele",
+   "effect": "write <i>A_</i> and stop there"
+  }
+ ],
+ "ideas": [
+  "Square male, circle female, filled affected, arrow for the proband, double line for related parents.",
+  "<b>Unaffected does not mean <i>AA</i>.</b> Write <i>A_</i> until something settles the blank.",
+  "<b>Look up</b> from an affected person: both parents gave an <i>a</i>. <b>Look down</b>: every child got one.",
+  "An <b>obligate carrier</b> is proved by the family, with no test.",
+  "Related parents are more likely to carry the same rare allele, because it can reach both from one ancestor."
+ ],
+ "misconception": {
+  "wrong": "The brothers and sisters of an affected person are all carriers.",
+  "right": "Their parents are carriers. Each unaffected brother or sister may be <i>AA</i> or <i>Aa</i>, so you write <i>A_</i>."
+ },
+ "check": [
+  "gen-reading-pedigrees-1",
+  "gen-reading-pedigrees-2",
+  "gen-reading-pedigrees-3",
+  "gen-reading-pedigrees-4",
+  "gen-reading-pedigrees-5",
+  "gen-reading-pedigrees-6",
+  "gen-reading-pedigrees-8",
+  "gen-reading-pedigrees-15"
+ ],
+ "summary": "A pedigree shows sex, descent and who is affected. For a recessive condition, write <i>aa</i> for affected people and <i>A_</i> for the others. Then look up and down from each affected person: unaffected parents and unaffected children of an affected person are obligate carriers. Leave everyone else as <i>A_</i>."
+}

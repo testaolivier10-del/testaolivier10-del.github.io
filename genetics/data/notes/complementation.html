@@ -1,0 +1,70 @@
+<p>In 1952 the eye doctor Patrick Trevor-Roper reported a couple who both had albinism and whose children had typical pigment. The common forms of albinism are recessive. If both parents had two broken copies of the same gene, each child would have had two broken copies as well. So the parents must have had mutations in different genes. Today we know several genes in which mutations cause albinism.</p>
+
+<h2>One question: does the F<sub>1</sub> work?</h2>
+<p>Suppose two true-breeding plants have white flowers, and each has one recessive mutation. Are the two mutations in the same gene? Cross them, and look at the F<sub>1</sub>.</p>
+<figure id="fig-cases" data-fig="complementation-two-cases"><figcaption>Both mutations are in the F<sub>1</sub> each time. What differs is whether any gene is left without a working copy. (The genes are drawn on one chromosome to save space. They can be anywhere.)</figcaption></figure>
+<ul>
+<li><b>Different genes.</b> The cross is <i>aa BB</i> × <i>AA bb</i>, and the F<sub>1</sub> is <i>Aa Bb</i>. Each gene has one working copy, and the flowers have color. The mutations show <b>complementation</b>.</li>
+<li><b>Same gene.</b> Call the mutations <i>a</i><sub>1</sub> and <i>a</i><sub>2</sub>. The F<sub>1</sub> is <i>a</i><sub>1</sub><i>a</i><sub>2</sub>. Neither copy works, and the flowers are white. The mutations fail to complement: they are alleles of one gene.</li>
+</ul>
+<p>No crossover is needed, and nothing is repaired. Each parent simply supplies what the other lacks.</p>
+
+<h2>Reading a matrix</h2>
+<p>With many mutants, cross each pair and write + for a wild-type F<sub>1</sub> and − for a mutant F<sub>1</sub>. Mutants that give a minus with each other belong to one <b>complementation group</b>. Each group marks one gene.</p>
+<div class="worked">
+<p><b>Worked problem: from a matrix to groups.</b> Five beetle strains have no wings. Each has one recessive mutation.</p>
+<table class="compare">
+<thead><tr><th></th><th>w1</th><th>w2</th><th>w3</th><th>w4</th><th>w5</th></tr></thead>
+<tbody>
+<tr><th>w1</th><td>−</td><td>+</td><td>−</td><td>+</td><td>+</td></tr>
+<tr><th>w2</th><td></td><td>−</td><td>+</td><td>+</td><td>−</td></tr>
+<tr><th>w3</th><td></td><td></td><td>−</td><td>+</td><td>+</td></tr>
+<tr><th>w4</th><td></td><td></td><td></td><td>−</td><td>+</td></tr>
+<tr><th>w5</th><td></td><td></td><td></td><td></td><td>−</td></tr>
+</tbody>
+</table>
+<p><b>1. Skip the diagonal.</b> A strain crossed with itself is always a minus.</p>
+<p><b>2. List the other minus signs.</b> w1 with w3, and w2 with w5.</p>
+<p><b>3. Join them.</b> Groups: w1 and w3; w2 and w5; w4 on its own.</p>
+<p><b>4. Check across groups.</b> w1 × w2, w1 × w5, w3 × w2 and w3 × w5 should all be plus, and they are. w4 is plus with the rest.</p>
+<p><b>Answer:</b> three groups, so at least three genes are needed to make wings. There may be more that no one has hit yet.</p>
+</div>
+<figure id="fig-matrix" data-fig="complementation-matrix"><figcaption>The same matrix with each group in its own color. The outlined minus signs are the ones that join two strains.</figcaption></figure>
+<p>To place a new mutant you do not need to cross it with all the strains. One from each group is enough.</p>
+
+<h2>Why the mutations must be recessive</h2>
+<p>The test reads a mutant F<sub>1</sub> as "no working copy of one gene". A dominant mutation makes the F<sub>1</sub> mutant even when there is a working copy of each gene. So the F<sub>1</sub> is mutant whether the mutations are in one gene or in two, and you learn nothing. Cross each mutant with the wild type first. If that F<sub>1</sub> is mutant, leave the strain out of the matrix.</p>
+
+<h2>Function is not position</h2>
+<p>There is another way to ask how two mutations are related: look for a crossover between them in the F<sub>1</sub>. It answers a different question.</p>
+<table class="compare">
+<thead><tr><th></th><th>Complementation</th><th>Crossing over</th></tr></thead>
+<tbody>
+<tr><th>You look at</th><td>the phenotype of the F<sub>1</sub> itself</td><td>the gametes that the F<sub>1</sub> makes</td></tr>
+<tr><th>It asks</th><td>do the mutations break the same gene?</td><td>are the mutations at different places on the chromosome?</td></tr>
+<tr><th>Two sites in one gene</th><td>mutant: no complementation</td><td>a rare crossover can make one good copy</td></tr>
+<tr><th>Two genes side by side</th><td>wild type: complementation</td><td>a crossover between them is also rare</td></tr>
+</tbody>
+</table>
+<p>So a rare wild-type gamete does not show that there are two genes, and a lack of them does not show that there is one.</p>
+<div class="worked">
+<p><b>Worked problem: use both.</b> Mutants m and n are recessive and have the same phenotype. Their F<sub>1</sub> is mutant. From 50,000 F<sub>1</sub> gametes, 4 carry a wild-type copy. One gene or two? One site or two?</p>
+<p><b>1. Function.</b> The F<sub>1</sub> is mutant and both mutations are recessive, so they are in one gene.</p>
+<p><b>2. Position.</b> Wild-type gametes appear, 4 in 50,000. If they come from crossovers, the mutations lie at two sites, close together.</p>
+<p><b>Answer:</b> one gene, two sites. The two results do not conflict.</p>
+</div>
+
+<h2>The test in people and in cells</h2>
+<p>You cannot arrange crosses between people, but you can fuse their cells in a dish. In xeroderma pigmentosum (XP), cells repair DNA damage from ultraviolet light poorly, and skin cancer is common. When cells from two people with XP are fused, some pairs repair DNA well and others do not. Tests of this kind, begun in the 1970s, sorted people with XP into seven groups, and each group turned out to mark a different gene for this repair. (Cells from some people with XP do repair this damage well. Their mutations are in an eighth gene, which helps to copy damaged DNA.)</p>
+<p>When mutations in different genes can cause the same condition, we call it <b>genetic heterogeneity</b>. Hearing loss is a strong example: more than 150 genes are known for hearing loss that occurs without other signs. Two parents with recessive hearing loss may have children who all hear, if their mutations are in different genes.</p>
+
+<h2>What follows in the F<sub>2</sub></h2>
+<p>If two mutants complement and the genes assort independently, the F<sub>1</sub> is <i>Aa Bb</i>, and selfing it gives 9 wild type : 7 mutant. Complementary gene action and complementation are the same biology: both genes are needed.</p>
+<p>The test has exceptions. Now and then two different mutations in one gene do complement, because the protein works in pairs and the two damaged forms help each other. And some mutations in different genes fail to. Geneticists check a surprising result with a second method.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading the signs the wrong way round.</b> Plus (wild type) means different genes. Minus means the same gene.</li>
+<li><b>Using a dominant mutant.</b> Its row is all minus, and that does not put the strains into one gene.</li>
+<li><b>Counting strains in place of groups.</b> Six mutants in three groups mark three genes, not six.</li>
+</ul>

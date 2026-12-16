@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probability in pedigrees — Genetics Notes | LevlPrep</title>
+<meta name="description" content="A woman had a brother with a serious recessive condition. She is healthy, and she wants to know the risk for her own children.">
+<link rel="canonical" href="https://levlprep.com/genetics/notes/pedigree-probability.html">
+<meta property="og:title" content="Probability in pedigrees — Genetics Notes | LevlPrep">
+<meta property="og:description" content="A woman had a brother with a serious recessive condition. She is healthy, and she wants to know the risk for her own children.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/genetics/notes/pedigree-probability.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/genetics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/gen.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/genetics/notes/pedigree-probability.html#reading",
+      "name": "Probability in pedigrees",
+      "url": "https://levlprep.com/genetics/notes/pedigree-probability.html",
+      "description": "A woman had a brother with a serious recessive condition. She is healthy, and she wants to know the risk for her own children.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "probability in pedigrees explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/genetics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Genetics",
+          "item": "https://levlprep.com/genetics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Pedigrees",
+          "item": "https://levlprep.com/genetics/chapters/pedigrees.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Probability in pedigrees: notes",
+          "item": "https://levlprep.com/genetics/notes/pedigree-probability.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="gen" data-topic="pedigree-probability" data-unit="pedigrees">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="genetics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="gen-crumb gen-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Genetics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/pedigrees.html">Pedigrees</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Probability in pedigrees: notes</span></nav>
+<p class="issue">Chapter 3 <i></i> Topic 3.3</p>
+<h1 class="deck bk-title" id="r3Title">Probability <span>in pedigrees</span></h1>
+<p class="hand gen-nav-ref">work every cross yourself</p>
+<div class="hero-ctas"><a class="btn-chan" href="../lessons/pedigree-probability.html">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/genetics/notes/pedigree-probability.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta gen-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="pedigree-probability">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/genetics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="genetics">
+  <button type="button" class="tb-toc-btn" aria-controls="gen-rail" aria-expanded="false">&#9776; Chapter 3 contents</button>
+  <aside class="tb-rail gen-nav-ref bk-rail" id="gen-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/mendel-probability.html"><span class="bk-toc-n">2</span>Mendel, probability and chi-square</a>
+    <a class="bk-toc-chap" href="../chapters/pedigrees.html"><span class="bk-toc-chap-n">3</span><span><b>Pedigrees</b><small>4 topics</small></span></a>
+    <div class="gen-toc-prog" data-toc-prog="pedigrees"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="reading-pedigrees"><a href="reading-pedigrees.html"><span class="bk-toc-n">3.1</span>Reading a pedigree</a></li><li data-toc-t="autosomal-pedigrees"><a href="autosomal-pedigrees.html"><span class="bk-toc-n">3.2</span>Autosomal recessive and dominant pedigrees</a></li><li class="current" data-toc-t="pedigree-probability"><a href="#main" aria-current="page"><span class="bk-toc-n">3.3</span>Probability in pedigrees</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-first-number-2-3">The first number: 2/3</a><a href="#other-people-other-numbers">Other people, other numbers</a><a href="#multiply-along-the-path">Multiply along the path</a><a href="#when-a-relative-s-health-adds">When a relative's health adds nothing</a><a href="#partners-from-outside-the-family">Partners from outside the family</a><a href="#dominant-conditions">Dominant conditions</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="conditional-probability"><a href="conditional-probability.html"><span class="bk-toc-n">3.4</span>Updating the odds: conditional probability</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/beyond-mendel.html"><span class="bk-toc-n">4</span>Beyond Mendel</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="gen-prose bk-prose">
+<p>A woman had a brother with a serious <a class="gl" href="../notes/one-gene-crosses.html" data-c="recessive-allele">recessive</a> condition. She is healthy, and she wants to know the risk for her own children. You have no test result, only the family. That is enough to give her a number. This page shows you how to get it: find what is certain, put a chance on each uncertain step, and multiply along the path from the affected person to the child.</p>
+
+<h2 id="the-first-number-2-3">The first number: 2/3</h2>
+<p>Her brother was <i>aa</i> and her parents are unaffected, so both parents are <i>Aa</i>. The children of <i>Aa</i> × <i>Aa</i> are 1/4 <i>AA</i>, 1/2 <i>Aa</i> and 1/4 <i>aa</i>. Is her <b><span class="gl" tabindex="0" data-c="carrier-probability">carrier probability</span></b>, the chance that she is <i>Aa</i>, 1/2?</p>
+<p>No, because you know one more thing. She is healthy, so she is not <i>aa</i>.</p>
+<figure id="fig-twothirds"  class="gen-figure"><div class="gen-figimg" data-fig="pedigree-probability-two-thirds"><img src="../figures/pedigree-probability-two-thirds.svg" alt="Four equal boxes for the children of two Aa parents: AA not a carrier, Aa carrier, Aa carrier and aa affected. The aa box is grayed out and ruled out because the person is unaffected. Two of the three boxes left are carriers, so the chance is two thirds." width="640" height="420" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Cross out what you know is false, then count again. Two of the three boxes that are left are carriers. <span class="gen-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p><math class="gen-m" display="block"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>÷</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{2} \div \frac{3}{4} = \frac{2}{3}</annotation></semantics></math></p>
+<p>You met this number in the last chapter as the share of <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="heterozygous">heterozygotes</a> among the purple plants of a 3:1 ratio. It is the same idea. Use it only when all three of these are true: both parents are <a class="gl" href="../notes/reading-pedigrees.html" data-c="carrier">carriers</a>, the person is unaffected, and you know nothing else about the person's <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="genotype">genotype</a>.</p>
+
+<h2 id="other-people-other-numbers">Other people, other numbers</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>The unaffected person is ...</th><th>Chance of being a carrier</th></tr></thead>
+<tbody>
+<tr><th>the parent or the child of an affected person</th><td>1</td></tr>
+<tr><th>the brother or sister of an affected person (parents unaffected)</th><td>2/3</td></tr>
+<tr><th>the child of a known carrier and a person without the allele</th><td>1/2</td></tr>
+<tr><th>the child of someone who is a carrier with chance <i>p</i>, and a person without the allele</th><td><i>p</i> × 1/2</td></tr>
+<tr><th>a person with no family history</th><td>the share of carriers in the population</td></tr>
+</tbody>
+</table></div>
+<p>Do not learn this as a list. Each row takes one line of reasoning from the genotypes.</p>
+
+<h2 id="multiply-along-the-path">Multiply along the path</h2>
+<p>For the child to be affected, several things must all happen. Each one is a step, and "and" means multiply.</p>
+<figure id="fig-chain"  class="gen-figure"><div class="gen-figimg" data-fig="pedigree-probability-chain"><img src="../figures/pedigree-probability-chain.svg" alt="A pedigree read from top to bottom. Two carrier parents have an affected son and an unaffected daughter, who is a carrier with chance two thirds. Her husband comes from outside and is taken as AA. She passes the allele to her son with chance one half. His partner is a carrier by a test. Two carriers have an affected child with chance one quarter. The product is one twelfth." width="640" height="643" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Start at the affected person and walk down to the child. Each uncertain step gets a fraction. <span class="gen-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>In the figure the affected person is the uncle of the father. His sister is a carrier with chance 2/3. Her husband comes from outside and is taken as <i>AA</i>. If she is a carrier, she gave the <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="allele">allele</a> to her son with chance 1/2. The son's partner is a carrier by a test, so her chance is 1. If both parents are carriers, their child is affected with chance 1/4.</p>
+<p><math class="gen-m" display="block"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mn>1</mn><mo>×</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>12</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{2}{3} \times \frac{1}{2} \times 1 \times \frac{1}{4} = \frac{1}{12}</annotation></semantics></math></p>
+<div class="worked">
+<p><b>Worked problem: both sides at once.</b> One form of albinism, with very little pigment in skin, hair and eyes, is <a class="gl" href="../notes/autosomal-pedigrees.html" data-c="autosomal-recessive">autosomal recessive</a>. Noor's aunt, the sister of her mother, has it. So did Adam's grandfather, the father of his father. Nobody else in either family is affected. Noor's father, Adam's mother and that grandfather's wife do not carry the allele. What is the chance that Noor and Adam's child has the condition?</p>
+<p><b>1. What is certain?</b> Noor's grandparents on her mother's side are both carriers. Adam's father got an <i>a</i> from his affected father and is unaffected, so he is a carrier: 1.</p>
+<p><b>2. Noor's mother.</b> Unaffected sister of an affected person: 2/3.</p>
+<p><b>3. Noor.</b> Her mother is a carrier and passed it on: <math class="gen-m"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{2}{3} \times \frac{1}{2} = \frac{1}{3}</annotation></semantics></math>.</p>
+<p><b>4. Adam.</b> His father passed it on: <math class="gen-m"><semantics><mrow><mn>1</mn><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">1 \times \frac{1}{2} = \frac{1}{2}</annotation></semantics></math>.</p>
+<p><b>5. The child.</b> Both are carriers, and both pass it on: <math class="gen-m"><semantics><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>24</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{3} \times \frac{1}{2} \times \frac{1}{4} = \frac{1}{24}</annotation></semantics></math>.</p>
+<p><b>6. Check the size.</b> Two known carriers would have 1/4. This is smaller, as it should be, because neither parent is known to carry it.</p>
+</div>
+
+<h2 id="when-a-relative-s-health-adds">When a relative's health adds nothing</h2>
+<p>Why is it 2/3 for Noor's mother and plain 1/2 for the step to Noor? Noor's mother had two carrier parents, so she could have been affected, and her health ruled something out. Noor had one parent without the allele. She could not have been affected, so "Noor is healthy" tells you nothing new. Ask each time: <b>could this person have been <i>aa</i>?</b> If yes, take out that quarter. If no, leave the 1/2 alone.</p>
+
+<h2 id="partners-from-outside-the-family">Partners from outside the family</h2>
+<p>A partner with no family history may still carry the allele. If you are told the share of carriers in the population, use it. The share depends on ancestry. For cystic fibrosis it is about 1 in 25 in people of northern European descent and lower in most other groups. If you are told to assume that outsiders do not carry a rare allele, use 0.</p>
+<p>When the parents are related, the partner is not an outsider. The same allele may have come down two paths from one ancestor, so follow each path.</p>
+
+<h2 id="dominant-conditions">Dominant conditions</h2>
+<p>These are shorter. With <a class="gl" href="../notes/autosomal-pedigrees.html" data-c="complete-penetrance">complete penetrance</a>, an unaffected person does not have the allele, so there are no hidden carriers. An affected person with one unaffected parent is heterozygous, and each child has a chance of 1/2.</p>
+<div class="worked">
+<p><b>Worked problem: a <a class="gl" href="../notes/one-gene-crosses.html" data-c="dominant-allele">dominant</a> condition over two generations.</b> A woman has piebaldism, which is <a class="gl" href="../notes/autosomal-pedigrees.html" data-c="autosomal-dominant">autosomal dominant</a>. Assume complete <a class="gl" href="../notes/penetrance-expressivity.html" data-c="penetrance">penetrance</a>. Her father had it and her mother does not. Her partner is unaffected. What is the chance that a child of hers is affected? What is the chance that a child is affected and then passes it to a child of their own, with an unaffected partner?</p>
+<p><b>1. Her genotype.</b> Her mother is <i>bb</i>, so she is <i>Bb</i>.</p>
+<p><b>2. Her child.</b> <i>Bb</i> × <i>bb</i>: 1/2.</p>
+<p><b>3. The grandchild.</b> The child has the allele (1/2) and passes it on (1/2): <math class="gen-m"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{2} \times \frac{1}{2} = \frac{1}{4}</annotation></semantics></math>.</p>
+</div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Using 1/2 for the healthy sibling.</b> Being healthy rules out <i>aa</i>, so it is 2/3.</li>
+<li><b>Using 2/3 for everyone in an affected family.</b> It is for the unaffected child of two carriers, and for nobody else.</li>
+<li><b>Forgetting the last 1/4.</b> "Both parents are carriers" is not yet "the child is affected".</li>
+<li><b>Changing the odds after an affected child.</b> If both parents are known carriers, the next child has a chance of 1/4, whatever came before.</li>
+</ul>
+
+    </article>
+    <p class="gen-report-page gen-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="genetics" data-report-question="notes:pedigree-probability">Report a problem</button></p>
+    <nav class="tb-chapter-nav gen-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="autosomal-pedigrees.html"><span>&larr; Previous topic</span><b>Autosomal recessive and dominant pedigrees</b></a><a class="tb-chapter-link next" href="conditional-probability.html"><span>Next topic &rarr;</span><b>Updating the odds: conditional probability</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/pedigree-probability.html">Practice this lesson &rarr;</a></div></aside>
+</div>
+<footer class="gen-foot xshell">
+  <p class="gen-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="gen-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="genetics" data-report-question="notes:pedigree-probability">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.GenSection = 'learn'; window.GenBase = '../';</script>
+<script src="../assets/gen-curriculum.js" defer></script>
+<script src="../assets/gen-core.js" defer></script>
+<script src="../assets/gen-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/gen-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

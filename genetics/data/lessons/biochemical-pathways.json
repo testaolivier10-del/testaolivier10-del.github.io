@@ -1,0 +1,72 @@
+{
+ "topic": "biochemical-pathways",
+ "hook": "Four strains of mold have the same problem: they cannot make one vitamin. Feed each of them a different compound, see who grows, and a table of plus and minus signs tells you the order of steps inside the cell. No microscope is needed.",
+ "prereq": [
+  {
+   "q": "Enzyme A makes a yellow compound, and enzyme B turns it orange. What color is a plant with no enzyme A?",
+   "options": [
+    "White, because no yellow is made",
+    "Yellow, because enzyme B is missing its job",
+    "Orange, because enzyme B still works"
+   ],
+   "correct": 0,
+   "why": "Enzyme B has nothing to work on. The block at the first step hides the second.",
+   "review": "epistasis"
+  },
+  {
+   "q": "How many alleles of each gene does a haploid cell have?",
+   "options": [
+    "One",
+    "Two",
+    "It varies"
+   ],
+   "correct": 0,
+   "why": "A haploid cell has one set of chromosomes, so a recessive allele cannot hide behind another copy.",
+   "review": "ploidy-homologs"
+  }
+ ],
+ "figure": {
+  "figure": "biochemical-pathways-plates",
+  "caption": "One block, five plates. A supplement helps if it enters the pathway after the block."
+ },
+ "chain": [
+  {
+   "cause": "A mutation breaks the gene for one enzyme",
+   "effect": "one step of the pathway stops"
+  },
+  {
+   "cause": "The compound before the block cannot be used",
+   "effect": "it builds up"
+  },
+  {
+   "cause": "The compounds after the block are not made",
+   "effect": "the cell lacks the end product and cannot grow on minimal medium"
+  },
+  {
+   "cause": "You add a compound from after the block",
+   "effect": "the remaining enzymes finish the job, and the cell grows"
+  }
+ ],
+ "ideas": [
+  "An <b>auxotroph</b> needs a supplement. A <b>prototroph</b> grows on minimal medium.",
+  "A supplement rescues a strain if it comes <b>after</b> the block.",
+  "To order a pathway, count how many strains each compound rescues. The more it rescues, the later it is.",
+  "Double mutants: growth follows the later block. The compound that builds up follows the earlier block.",
+  "If a strain needs two end products at once, the block is in the part that both branches share."
+ ],
+ "misconception": {
+  "wrong": "A mutant grows best on the compound that comes just before its block, because that is the step it needs help with.",
+  "right": "That compound is already piling up. The mutant cannot use it. It needs something from the other side of the block."
+ },
+ "check": [
+  "gen-biochemical-pathways-1",
+  "gen-biochemical-pathways-2",
+  "gen-biochemical-pathways-8",
+  "gen-biochemical-pathways-9",
+  "gen-biochemical-pathways-10",
+  "gen-biochemical-pathways-13",
+  "gen-biochemical-pathways-16",
+  "gen-biochemical-pathways-18"
+ ],
+ "summary": "Each step of a pathway needs an enzyme, and a gene specifies it. A mutation that stops a step makes the compound before it build up and leaves the cell without what comes after. Supplements from after the block rescue the cell, so a growth table gives the order of the compounds and the step each mutant has lost. In double mutants, growth follows the later block and build-up follows the earlier one."
+}

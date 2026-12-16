@@ -698,6 +698,47 @@
         ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
       ],
     },
+    genetics: {
+      name: 'Genetics',
+      // Not on sale (docs/genetics-spec.md): the course is hidden. Before
+      // removing the flag: the migration 2026-12e-genetics.sql, two Polar
+      // products and the Worker's POLAR_PRODUCTS.
+      onSale: false,
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/genetics-build.mjs
+      // (scripts/test/genetics-build.test.mjs compares them).
+      freeChapters: ['genes-cell-division', 'mendel-probability'],
+      passes: [
+        { id: 'genetics-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'genetics-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and two of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Two', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
   };
 
   // Which course a page belongs to, for returnCourse().
@@ -718,6 +759,7 @@
     { key: 'apmacro', path: '/macroeconomics/' },
     { key: 'apmicro', path: '/microeconomics/' },
     { key: 'aphug', path: '/human-geography/' },
+    { key: 'genetics', path: '/genetics/' },
   ];
   // courses:end
 

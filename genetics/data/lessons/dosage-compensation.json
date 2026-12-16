@@ -1,0 +1,72 @@
+{
+ "topic": "dosage-compensation",
+ "hook": "Take one skin cell from a woman and look at which of her two X chromosomes it uses. Take the cell from a spot a little further along, and it may use the other one. Her skin has been a patchwork of two kinds of cells since before she was born.",
+ "prereq": [
+  {
+   "q": "For most X-linked genes, how many copies does an XY cell have?",
+   "options": [
+    "One",
+    "Two",
+    "None"
+   ],
+   "correct": 0,
+   "why": "The Y has no copy of most of them, so the male is hemizygous.",
+   "review": "x-linked-crosses"
+  },
+  {
+   "q": "A cell divides by mitosis. What do the two daughter cells receive?",
+   "options": [
+    "The same set of chromosomes as the parent cell",
+    "Half of the chromosomes each",
+    "One X each, if the cell was XX"
+   ],
+   "correct": 0,
+   "why": "Mitosis copies every chromosome and gives a full set to each daughter cell.",
+   "review": "mitosis-cell-cycle"
+  }
+ ],
+ "figure": {
+  "figure": "dosage-compensation-patches",
+  "caption": "Each early cell chooses one X to silence. Its descendants keep that choice, which makes patches."
+ },
+ "chain": [
+  {
+   "cause": "XX cells have twice as many X genes as XY cells",
+   "effect": "their output has to be evened out"
+  },
+  {
+   "cause": "Each cell of an early XX embryo makes <i>XIST</i> RNA from one X",
+   "effect": "that X is coated, packed and mostly silenced"
+  },
+  {
+   "cause": "The same X stays silent after every cell division",
+   "effect": "each early cell founds a patch that uses one X"
+  },
+  {
+   "cause": "A woman is heterozygous for an X-linked gene",
+   "effect": "her tissues are a mosaic of cells that use one allele or the other"
+  }
+ ],
+ "ideas": [
+  "<b>Dosage compensation</b> evens out X genes. Mammals silence one X, flies double the male's X, <i>C. elegans</i> halves both.",
+  "Barr bodies = X chromosomes minus one.",
+  "The choice is random in each early cell, then fixed for its descendants.",
+  "Some genes <b>escape</b> inactivation, so the number of X chromosomes still matters.",
+  "<b>Skewing</b> means one X is active in most cells. It can happen by chance or because one kind of cell grows better."
+ ],
+ "misconception": {
+  "wrong": "In a heterozygous woman both alleles of an X-linked gene work at half strength in each cell.",
+  "right": "For a gene that is fully silenced, each cell uses one allele at full strength. The half shows up only when you average over many cells."
+ },
+ "check": [
+  "gen-dosage-compensation-1",
+  "gen-dosage-compensation-2",
+  "gen-dosage-compensation-5",
+  "gen-dosage-compensation-6",
+  "gen-dosage-compensation-9",
+  "gen-dosage-compensation-11",
+  "gen-dosage-compensation-12",
+  "gen-dosage-compensation-16"
+ ],
+ "summary": "Female mammals silence one X in each cell early in development. The choice is random, the result is inherited by all descendants of the cell, and the silent X can be seen as a Barr body. Heterozygous females are therefore mosaics. Some genes escape, and skewed inactivation can make carriers more or less affected."
+}

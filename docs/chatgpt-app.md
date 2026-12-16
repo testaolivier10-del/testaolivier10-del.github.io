@@ -27,6 +27,9 @@ Status file. Read this, not the chat history.
   the three links. MathML (calculus, precalculus) renders natively; table and text stimuli are kept as simple HTML.
 - Daily limit: 15 questions per ChatGPT user per day when ChatGPT sends `openai/subject`, counted in the edge cache
   (approximate, nothing stored). Without a subject id there is no count.
+- Genetics (live on the site since 2026-12-16) is NOT in the app: it is left out of `APP_COURSE_KEYS` in
+  `worker/src/chatgpt-app.js` and filtered out in `scripts/build-chatgpt-app.mjs`, so the listing under review does
+  not change. Add it with the next batch of listing changes.
 - Data: `scripts/build-chatgpt-app.mjs` writes `_app/topics.json` and `_app/q/<course>.json` into
   `.deploy/vault/_app` in the deploy workflow (the API Worker's private assets; the vault route only serves lesson
   pages). 2026-12-14: 1,203 topics, 12,446 questions. Left out: questions needing a figure or picture, non single

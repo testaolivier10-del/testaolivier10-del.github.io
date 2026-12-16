@@ -1,0 +1,68 @@
+<p>In each of your cells, DNA loses about 10,000 A and G bases a day, for no reason but water and warmth. Hundreds more bases change their chemistry, oxygen damages others, and perhaps ten times a day both strands break. Yet a child is born with only about 70 new mutations among some 6 billion base pairs. The difference between damage and mutation is the work of repair.</p>
+
+<h2>Damage is not yet a mutation</h2>
+<p>Damage is a chemical fault in DNA: a missing base, a joined pair of bases, a break. Enzymes can see it and fix it. A mutation is a changed sequence in which both strands fit. No enzyme can tell it from the original. Damage becomes mutation when the cell copies the DNA first.</p>
+<figure id="fig-uracil" data-fig="mutagens-repair-uracil"><figcaption>One C becomes U. Without repair, half of the copies stay normal, and the others end up with A–T.</figcaption></figure>
+<p>Three kinds of damage happen on their own.</p>
+<ul>
+<li><b>Depurination:</b> an A or a G falls off and leaves a gap in the sequence. It is the most frequent.</li>
+<li><b>Deamination:</b> C loses its amino group and becomes U. Since U does not belong in DNA, an enzyme removes it. But many C bases carry a methyl group, and these become T, a normal base. Such places mutate far more often than others.</li>
+<li><b>Oxidation:</b> a damaged G can pair with A, and G–C becomes T–A.</li>
+</ul>
+
+<h2>Mutagens</h2>
+<p>A <b>mutagen</b> is anything that raises the <b>mutation rate</b>, the chance of a new mutation per gene or base pair in one round of copying or one generation. Each mutagen leaves its own pattern.</p>
+<table class="compare">
+<thead><tr><th>Mutagen</th><th>What it does</th><th>Usual mutation</th></tr></thead>
+<tbody>
+<tr><th>Ultraviolet light</th><td>joins neighboring T or C bases (<b>thymine dimer</b>)</td><td>C–G to T–A, also CC to TT</td></tr>
+<tr><th>EMS, used in labs</th><td>adds an ethyl group to G, which then pairs with T</td><td>G–C to A–T</td></tr>
+<tr><th>Flat molecules such as acridines</th><td>slide between base pairs</td><td>one pair added or lost</td></tr>
+<tr><th>X-rays, gamma rays</th><td>break both strands</td><td>deletions, rearrangements</td></tr>
+</tbody>
+</table>
+
+<h2>The Ames test</h2>
+<p>The <b>Ames test</b> asks whether a substance is a mutagen. It uses bacteria that cannot make the amino acid His because of a known mutation. They are spread on a plate with too little His to form colonies. A cell grows into a colony only if a new mutation restores the gene. So each colony counts one reversion.</p>
+<p>Two additions make it useful. Different strains carry different kinds of mutation, a substitution or a frameshift, so you learn what kind of mutation the substance causes. And liver enzymes are added to some plates, because the body turns some harmless substances into mutagens.</p>
+<div class="worked">
+<p><b>Worked problem: read an Ames table.</b> A smoke extract is tested. Colonies on each plate:</p>
+<table class="compare">
+<thead><tr><th>Plate</th><th>Substitution strain</th><th>Frameshift strain</th></tr></thead>
+<tbody>
+<tr><th>No extract</th><td>24</td><td>31</td></tr>
+<tr><th>Extract</th><td>27</td><td>35</td></tr>
+<tr><th>Extract and liver enzymes</th><td>29</td><td>266</td></tr>
+<tr><th>Liver enzymes</th><td>22</td><td>36</td></tr>
+</tbody>
+</table>
+<p><b>1. Start with the controls.</b> 22 to 36 colonies appear without extract. These reverted on their own.</p>
+<p><b>2. Compare the extract alone.</b> 27 and 35 are the same as the controls.</p>
+<p><b>3. Add the enzymes.</b> The frameshift strain goes from 36 to 266. The substitution strain does not move.</p>
+<p><b>4. Conclude.</b> Liver enzymes turn something in the smoke into a mutagen that adds or removes base pairs. About $266 - 36 = 230$ colonies are due to it.</p>
+<p>A positive test shows a mutagen in bacteria. It is a warning sign for cancer, not a proof. A negative test covers these strains and doses.</p>
+</div>
+
+<h2>Four ways to repair</h2>
+<figure id="fig-paths" data-fig="mutagens-repair-paths"><figcaption>Most repair uses the same trick: cut out the bad part and copy the other strand.</figcaption></figure>
+<ul>
+<li><b>Mismatch repair</b> follows replication and fixes wrong pairs and small loops. It must know which strand is new. In <i>E. coli</i> the old strand carries methyl groups and the new one does not yet. People who inherit one broken copy of a mismatch repair gene have Lynch syndrome, about 1 in 279 in the US. Their risk of colon cancer and some other cancers is higher.</li>
+<li><b>Base excision repair</b> handles one small fault: U in DNA, an oxidized G, a missing base.</li>
+<li><b>Nucleotide excision repair</b> handles damage that bends the helix, such as thymine dimers. Most people with xeroderma pigmentosum, a recessive condition, cannot do this. Sunlight is dangerous for them. Their first skin cancer comes at a median age of 9, against 67 in the general population.</li>
+<li>A <b>double-strand break</b> has no intact strand to copy. <b>Nonhomologous end joining</b> glues the ends together, at any time, and often adds or loses a few base pairs. <b>Homology-directed repair</b> copies the sister chromatid. It is accurate, but a sister exists only after S phase. The proteins of <i>BRCA1</i> and <i>BRCA2</i> work here.</li>
+</ul>
+
+<div class="worked">
+<p><b>Worked problem: how errors shrink.</b> DNA polymerase puts in a wrong base about once in $10^5$. Its own proofreading misses about 1 in 100 of those. Mismatch repair misses about 1 in 1,000 of the rest. How many errors remain when a cell copies its 6.4 × 10<sup>9</sup> bp once?</p>
+<p><b>1. Multiply the chances.</b> An error stays only if all three steps fail: $10^{-5} \times 10^{-2} \times 10^{-3} = 10^{-10}$ per new base.</p>
+<p><b>2. Count the new bases.</b> Both strands are copied, so the cell makes $2 \times 6.4 \times 10^{9} = 1.28 \times 10^{10}$ of them. Times $10^{-10}$, that is 1.28: about one error per division, shared between two cells.</p>
+<p><b>3. See what one step is worth.</b> Without mismatch repair there would be 1,000 times as many, about 1,280.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling a thymine dimer a mutation.</b> It is damage. The mutation comes when it is copied wrongly.</li>
+<li><b>Thinking a mutagen aims at genes that help the cell.</b> It raises the rate of change. What changes is chance.</li>
+<li><b>Sending every fault to mismatch repair.</b> It acts on normal bases in wrong pairs, right after replication.</li>
+<li><b>Reading the raw count in an Ames test.</b> Always subtract or compare with the control that has the same enzymes.</li>
+</ul>

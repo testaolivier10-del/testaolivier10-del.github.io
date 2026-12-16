@@ -1,0 +1,785 @@
+{
+ "stimuli": {
+  "dosage-compensation-s1": {
+   "kind": "quantitative",
+   "title": "RNA from single cells of two women",
+   "invented": true,
+   "text": "Researchers read the RNA of single white blood cells. Both women are heterozygous for three genes on the X: gene 1 (alleles <i>A</i> and <i>a</i>), gene 2 (<i>B</i> and <i>b</i>) and gene 3 (<i>D</i> and <i>d</i>). The table shows which alleles were found in each cell's RNA.",
+   "table": {
+    "caption": "60 cells from each woman (invented data for practice)",
+    "cols": [
+     "Genes 1 and 2 in the cell",
+     "Gene 3 in the cell",
+     "Woman 1",
+     "Woman 2"
+    ],
+    "rows": [
+     [
+      "<i>A</i> with <i>B</i>",
+      "<i>D</i> and <i>d</i>",
+      "33",
+      "0"
+     ],
+     [
+      "<i>a</i> with <i>b</i>",
+      "<i>D</i> and <i>d</i>",
+      "27",
+      "0"
+     ],
+     [
+      "<i>A</i> with <i>b</i>",
+      "<i>D</i> and <i>d</i>",
+      "0",
+      "42"
+     ],
+     [
+      "<i>a</i> with <i>B</i>",
+      "<i>D</i> and <i>d</i>",
+      "0",
+      "18"
+     ]
+    ]
+   }
+  },
+  "dosage-compensation-s2": {
+   "kind": "quantitative",
+   "title": "RNA levels and the number of X chromosomes",
+   "invented": true,
+   "text": "RNA from four genes was measured in cells of people with different sex chromosomes. Each level is relative to the XY sample. Genes K, L and M are on the X and have no copy on the Y.",
+   "table": {
+    "caption": "RNA level (invented data for practice)",
+    "cols": [
+     "Gene",
+     "XY",
+     "XX",
+     "XXX",
+     "XXY"
+    ],
+    "rows": [
+     [
+      "K",
+      "1.0",
+      "1.0",
+      "1.0",
+      "1.0"
+     ],
+     [
+      "L",
+      "1.0",
+      "1.3",
+      "1.6",
+      "1.3"
+     ],
+     [
+      "M",
+      "1.0",
+      "2.0",
+      "3.0",
+      "2.0"
+     ],
+     [
+      "N",
+      "1.0",
+      "0",
+      "0",
+      "1.0"
+     ]
+    ]
+   }
+  },
+  "dosage-compensation-s3": {
+   "kind": "quantitative",
+   "title": "Enzyme activity, cell by cell",
+   "invented": true,
+   "text": "A woman is heterozygous for an allele of an X-linked enzyme gene that makes no working enzyme. Activity was measured in 200 of her skin cells, one at a time. 100 is the average for cells of an unaffected man.",
+   "table": {
+    "caption": "Activity in 200 single cells (invented data for practice)",
+    "cols": [
+     "Activity",
+     "0 to 20",
+     "21 to 40",
+     "41 to 60",
+     "61 to 80",
+     "Above 80"
+    ],
+    "rows": [
+     [
+      "Number of cells",
+      "84",
+      "1",
+      "0",
+      "3",
+      "112"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-dosage-compensation-1",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Woman 1 has cells with <i>A</i> and <i>B</i>, and cells with <i>a</i> and <i>b</i>, but none with <i>A</i> and <i>b</i>. Why?",
+   "stimulus": "dosage-compensation-s1",
+   "options": [
+    "<i>A</i> and <i>b</i> do not work in the same cell",
+    "One X carries <i>A</i> and <i>B</i>, the other <i>a</i> and <i>b</i>",
+    "Each gene chooses its allele on its own in each cell",
+    "The genes are on different chromosomes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "X inactivation works on the whole chromosome. The alleles seen together in a cell are the ones on its active X. Single cells therefore show which alleles share a chromosome.",
+    "options": [
+     "They do in woman 2, in 42 of her cells.",
+     "Right: a cell silences a whole X, so the alleles on the active one appear together.",
+     "Then the four combinations would be about equally common.",
+     "Then they would vary independently. They go together because they share an X."
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-2",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does gene 3 do?",
+   "stimulus": "dosage-compensation-s1",
+   "options": [
+    "It is silenced in some cells and active in others",
+    "It is carried by the active X and by the Y",
+    "It is silenced on both X chromosomes",
+    "It escapes inactivation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A cell with one active X shows one allele of a silenced gene. Every cell shows <i>D</i> and <i>d</i>, so the inactive X also makes RNA from gene 3.",
+    "options": [
+     "Then a cell would show one allele. Each cell here shows both.",
+     "These cells are XX and have no Y.",
+     "Then no RNA would be found.",
+     "Right: RNA from both alleles is found in the same cell."
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-3",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 3,
+   "q": "The father of <b>woman 1</b> has <i>a</i> and <i>b</i> on his X. What percent of her 60 cells use the X she got from him?",
+   "stimulus": "dosage-compensation-s1",
+   "why": {
+    "correct": "The X from her father carries <i>a</i> and <i>b</i>. Cells with <i>a</i> and <i>b</i> in their RNA use it: $\\frac{27}{60} = 45\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        27,
+        60
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 55,
+      "why": "That is the share with A and B, the X from her mother."
+     },
+     {
+      "value": 27,
+      "why": "That is the number of cells. Divide by 60 to get a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-4",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Test whether the 60 cells of <b>woman 2</b> fit a 1:1 use of her two X chromosomes. What is chi-square?",
+   "stimulus": "dosage-compensation-s1",
+   "why": {
+    "correct": "Expected: 30 and 30. $\\frac{12^{2}}{30} + \\frac{12^{2}}{30} = 9.6$. With 1 degree of freedom the 0.05 critical value is 3.841, so 1:1 is rejected. Her inactivation is moderately skewed in these cells, 70:30."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chiSquare",
+     "args": [
+      [
+       42,
+       18
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 4.8,
+      "why": "That is one term. Add the term for the 18 cells."
+     },
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         33,
+         27
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      },
+      "why": "Those are the counts of woman 1. Use 42 and 18."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-5",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which gene is partly silenced on an inactive X?",
+   "stimulus": "dosage-compensation-s2",
+   "options": [
+    "Gene K",
+    "Gene L",
+    "Gene M",
+    "Gene N"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Every sample has one active X. Compare what is added by each inactive one: 0 for K, 0.3 for L, 1.0 for M.",
+    "options": [
+     "Its level does not rise at all with extra X chromosomes, so it is fully silenced.",
+     "Right: each inactive X adds 0.3, less than the 1.0 from the active X.",
+     "Its level is in proportion to the number of X chromosomes, so it escapes fully.",
+     "It has no RNA in XX cells. It is not on the X."
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-6",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Predict the level of gene <b>L</b> in cells with <b>four</b> X chromosomes and no Y.",
+   "stimulus": "dosage-compensation-s2",
+   "why": {
+    "correct": "One X is active and gives 1.0. Three are inactive and give 0.3 each: $1 + 3 \\times 0.3 = 1.9$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        0.3
+       ]
+      }
+     ]
+    },
+    "tol": 0.02,
+    "prob": false,
+    "mistakes": [
+     {
+      "value": 2.2,
+      "why": "That adds 0.3 four times. One of the four X chromosomes is the active one, already counted as 1.0."
+     },
+     {
+      "value": 4,
+      "why": "That would be a gene that escapes fully. Gene L gains 0.3 for each inactive X."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-7",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the best explanation for gene N?",
+   "stimulus": "dosage-compensation-s2",
+   "options": [
+    "It is on the X and is silenced on each X in XX cells",
+    "It is autosomal and more active in men",
+    "It is on the Y, outside the part that matches the X",
+    "It is in the pseudoautosomal region"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The RNA follows the Y: present in XY and XXY, absent in XX and XXX.",
+    "options": [
+     "One X stays active, so an X gene would still give RNA.",
+     "An autosomal gene would still be present in XX cells. A complete absence needs another reason.",
+     "Right: RNA appears in XY and XXY cells and in no cell without a Y.",
+     "Then XX cells would have two copies of it."
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-8",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why is gene K a poor explanation for any difference between people with XXX and people with XX?",
+   "stimulus": "dosage-compensation-s2",
+   "options": [
+    "Gene K is active on just one X in each sample",
+    "Gene K has no effect on the phenotype of people",
+    "Gene K is damaged on the third X",
+    "Gene K is on the Y in people with XXX"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A gene that is fully silenced has the same output with one, two or three X chromosomes. Genes such as L and M, whose output rises, are the ones to look at.",
+    "options": [
+     "Right: its output is 1.0 in every sample.",
+     "The data show RNA levels. They do not show what the gene does.",
+     "Nothing suggests damage. It is silenced on each inactive X.",
+     "People with XXX have no Y, and the stem says that gene K is on the X."
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-9",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In what percent of her cells is the X with the <b>working</b> allele active? Count cells with activity above 60.",
+   "stimulus": "dosage-compensation-s3",
+   "why": {
+    "correct": "Cells above 60: $3 + 112 = 115$ of 200, or 57.5%. They use the X with the working allele. The other 85 use the X without it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        115,
+        200
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "value": 42.5,
+      "why": "That is the share of cells with low activity, which use the other X."
+     },
+     {
+      "value": 115,
+      "why": "That is the number of cells. Divide by 200 to get a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-10",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A classmate expected nearly all the cells to have an activity near 50, since she has one working allele. What did the classmate overlook?",
+   "stimulus": "dosage-compensation-s3",
+   "options": [
+    "The working allele is dominant, so each cell should be at 100",
+    "Skin cells are haploid and have one allele each",
+    "The enzyme moves between skin cells until they have equal levels of it",
+    "Each cell has one active X, with or without the working allele"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The average over the sample is roughly 60, which looks like \"about half\". The single cells show how the half is made: full output in some cells and none in others.",
+    "options": [
+     "Then no cell would be near 0. Dominance does not explain two groups.",
+     "Skin cells are diploid. They have both X chromosomes and use one.",
+     "If it did, the cells would be alike. They form two separate groups.",
+     "Right: that gives a group near 0 and a group near 100, and few between."
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-11",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "How would the table look if this gene escaped inactivation completely?",
+   "stimulus": "dosage-compensation-s3",
+   "options": [
+    "One group of cells, near 100",
+    "One group of cells, near 0",
+    "The same two groups, but with equal numbers",
+    "One group of cells, near 200"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With full escape each cell uses both X chromosomes for this gene. One allele works and gives 100, and the other gives 0. The cells would be alike, and the mosaic pattern would vanish.",
+    "options": [
+     "Right: the working allele would be on in each cell, as it is in the cells of an unaffected man.",
+     "The working allele would be active in each cell, so none should be near 0.",
+     "Two groups appear when a cell uses one X. With full escape each cell uses both.",
+     "One of her two alleles makes no working enzyme, so it adds nothing. 200 would need two working alleles."
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-12",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many Barr bodies would you expect in each cell of a person with the sex chromosomes XXXXY?",
+   "why": {
+    "correct": "One X stays active, however many there are. Four X chromosomes leave $4 - 1 = 3$ inactive. The Y does not count."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "One of the X chromosomes stays active, so subtract it."
+     },
+     {
+      "value": 1,
+      "why": "One Barr body is the number in XX and XXY cells. Here there are four X chromosomes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-13",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A patch of tissue comes from 6 embryo cells. Each switches off one X at random. What is the chance that all 6 keep the <b>same</b> X active?",
+   "why": {
+    "correct": "All 6 keep the mother's X with chance $\\frac{1}{64}$, and all 6 keep the father's with chance $\\frac{1}{64}$. Add: $\\frac{2}{64} = \\frac{1}{32}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          2
+         ]
+        },
+        6
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          2
+         ]
+        },
+        6
+       ]
+      },
+      "why": "1/64 is the chance that all keep one named X, such as the mother's. Either X will do, so double it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        12
+       ]
+      },
+      "why": "That divides by the number of cells. Independent choices are multiplied."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-14",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In one mammal X inactivation happens when the embryo has 20 cells. In another it happens when it has 2,000 cells. Both are heterozygous for an X-linked coat color. How should the patches compare in adults of the same size?",
+   "options": [
+    "Larger patches in the one that inactivates late",
+    "The same patches, since the choice is random in both",
+    "Smaller and more numerous patches in the one that inactivates late",
+    "No patches in the one that inactivates late"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A patch is the family of one cell that made its choice. Many founders make many small families. (Real patches also depend on how much the cells move and mix.)",
+    "options": [
+     "A late choice leaves fewer divisions afterward, so each founder cell makes a smaller patch.",
+     "Randomness sets which color a patch has. The number of founder cells sets the size.",
+     "Right: more cells choose, and each one has fewer descendants.",
+     "Each cell still has one active X, so there are still patches, though fine ones."
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-15",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A carrier of an X-linked immune condition has a 50:50 pattern in her skin. In one type of white blood cell, nearly all the cells use the X with the <b>working</b> allele. What best explains this?",
+   "options": [
+    "White blood cells inactivate the X later than skin cells",
+    "The working allele switches off the other one",
+    "<i>XIST</i> is made by the X with the working allele in that tissue",
+    "That cell type needs the gene, so cells without it died out"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Random choice followed by selection gives a skewed tissue. The skewing is found only where the gene matters. X-linked agammaglobulinemia carriers show this in their B cells.",
+    "options": [
+     "Timing could change how coarse the pattern is. It would not favor the working allele.",
+     "The alleles do not choose. A whole X is silenced at random.",
+     "The X that makes <i>XIST</i> RNA is the silent one, so the working allele would be off.",
+     "Right: the silencing was random at the start, and selection removed one group."
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-16",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Select the true statements about <i>XIST</i>.",
+   "options": [
+    "Its RNA is used to make a protein that silences genes",
+    "It is made by the X that becomes inactive",
+    "It is made by the active X and travels to the other one",
+    "It changes the DNA sequence of the inactive X",
+    "It is a gene on the Y that XX cells lack"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "The RNA from <i>XIST</i> coats the chromosome that makes it and starts the silencing.",
+    "options": [
+     "False: no protein is made from it. The RNA itself does the work.",
+     "True: the RNA coats the chromosome it came from.",
+     "False: the active X does not make it, and the RNA stays on the chromosome it came from.",
+     "False: the sequence stays the same. Genes on that X work again in the cells that form eggs.",
+     "False: it is on the X."
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-17",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A male fruit fly cannot make one of the proteins that double the output of his X. What would you expect?",
+   "options": [
+    "His X genes would work at half the rate he needs",
+    "He would form a Barr body",
+    "His X genes would work at twice the usual rate for a male",
+    "He would develop as a female"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In flies the correction happens in males: one X works as hard as two. Remove it, and a male has about half the output of many genes at once.",
+    "options": [
+     "Right: he has one X, and nothing makes up for the missing second one. Such males die.",
+     "Flies do not silence an X. That is the mammalian way.",
+     "Doubling is the normal state in a male fly. Without the protein it does not happen.",
+     "Sex in flies follows the number of X chromosomes, which has not changed."
+    ]
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-18",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison of three animals.",
+   "why": {
+    "correct": "Each gives XX and XY (or X0) animals a similar output from the X. The way there is different each time."
+   },
+   "specific": {
+    "frame": "Mammals ___. Fruit flies ___. The roundworm <i>C. elegans</i> ___.",
+    "slots": {
+     "m": {
+      "label": "Mammals",
+      "options": [
+       "silence one X in XX cells",
+       "silence the X in XY cells"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An XY cell has one X and keeps it active."
+      }
+     },
+     "fly": {
+      "label": "Flies",
+      "options": [
+       "halve both X chromosomes in females",
+       "double the output of the male's X"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "That is what the roundworm does in its XX animals."
+      }
+     },
+     "w": {
+      "label": "Roundworm",
+      "options": [
+       "halves the output of both X chromosomes in XX animals",
+       "silences one X at random"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Random silencing of one X is the mammalian way."
+      }
+     }
+    },
+    "model": "Mammals silence one X in XX cells. Fruit flies double the output of the male's X. The roundworm C. elegans halves the output of both X chromosomes in XX animals."
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-19",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "order",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the events of X inactivation in order.",
+   "options": [
+    "Both X chromosomes are active in the early embryo",
+    "One X in a cell starts to make a lot of <i>XIST</i> RNA",
+    "The RNA coats that X",
+    "Most genes on the coated X go silent",
+    "The cell divides, and its descendants keep the same X silent"
+   ],
+   "why": {
+    "correct": "The RNA comes first, then the coat, then silence. The memory through cell division is what makes patches."
+   }
+  },
+  {
+   "id": "gen-dosage-compensation-20",
+   "unit": "sex-linkage",
+   "topic": "dosage-compensation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does it make sense that genes in the pseudoautosomal region escape X inactivation?",
+   "options": [
+    "They are needed in women and not in men",
+    "The Y has a copy too, so XX and XY cells both have two",
+    "They lie too close to the center of the X to be coated",
+    "They are silenced on the Y in XY cells"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compensation is useful when the sexes have different numbers of copies. For these genes they do not.",
+    "options": [
+     "Both sexes have and use them.",
+     "Right: the dose is already equal, and silencing one copy in XX cells would make it unequal.",
+     "The regions are at the tips, and <i>XIST</i> RNA is not the point here. The dose is.",
+     "The copy on the Y is active."
+    ]
+   }
+  }
+ ]
+}

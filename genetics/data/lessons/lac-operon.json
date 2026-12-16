@@ -1,0 +1,72 @@
+{
+ "topic": "lac-operon",
+ "hook": "Grow <i>E. coli</i> on glycerol and there is almost no &beta;-galactosidase in the cells. Add lactose and within minutes there is about a thousand times more. Add glucose as well and the rise is much smaller. One stretch of DNA reads both sugars, and by the end of this page you will be able to predict the level in any of the four combinations.",
+ "prereq": [
+  {
+   "q": "Where does RNA polymerase bind to begin transcribing a bacterial gene?",
+   "options": [
+    "The promoter",
+    "The start codon",
+    "The ribosome binding site"
+   ],
+   "correct": 0,
+   "why": "The promoter is the DNA sequence upstream of the transcribed part where polymerase and its sigma factor bind. The other two are read later, by the ribosome.",
+   "review": "transcription-genetics"
+  },
+  {
+   "q": "In a bacterium, when does translation of an mRNA begin?",
+   "options": [
+    "While the mRNA is still being transcribed",
+    "After the mRNA is spliced",
+    "After the mRNA leaves the nucleus"
+   ],
+   "correct": 0,
+   "why": "Bacteria have no nucleus and no splicing of protein genes, so ribosomes load onto the 5' end while RNA polymerase is still copying the gene. That coupling is what makes attenuation possible.",
+   "review": "translation-genetics"
+  }
+ ],
+ "figure": {
+  "figure": "lac-operon-switch",
+  "caption": "The same stretch of DNA in three conditions. Read the operator first, then the CAP site: that order gives the level every time."
+ },
+ "chain": [
+  {
+   "cause": "A little permease and a little &beta;-galactosidase are present in every cell",
+   "effect": "lactose gets in and some of it becomes allolactose"
+  },
+  {
+   "cause": "Allolactose binds the repressor and changes its shape",
+   "effect": "the repressor lets go of the operator and polymerase can pass"
+  },
+  {
+   "cause": "Glucose is scarce, so cyclic AMP is plentiful",
+   "effect": "CAP with cyclic AMP binds upstream of the promoter and helps polymerase start"
+  },
+  {
+   "cause": "Both conditions are met at once",
+   "effect": "transcription of <i>lacZ</i>, <i>lacY</i> and <i>lacA</i> runs at its high rate"
+  }
+ ],
+ "ideas": [
+  "An <b>operon</b> is several genes under one promoter, transcribed into one mRNA, so one decision covers them.",
+  "<b>Negative control:</b> the <i>lac</i> repressor sits on the operator and holds the genes off. Allolactose, the <b>inducer</b>, takes it off.",
+  "<b>Positive control:</b> CAP with cyclic AMP is needed for a fast promoter. Glucose lowers cyclic AMP, which is <b>catabolite repression</b>.",
+  "Ask the operator question first, the CAP question second. That gives off, low or high for any sugar combination.",
+  "The <i>trp</i> operon is repressible: tryptophan is a <b>corepressor</b> that lets its repressor bind. Attenuation adds a second, finer control inside the leader."
+ ],
+ "misconception": {
+  "wrong": "Glucose shuts the <i>lac</i> operon by making the repressor bind the operator harder.",
+  "right": "Glucose never touches the repressor. It is sensed as low cyclic AMP, which leaves CAP off its site, so the promoter fires slowly. That is why lactose with glucose gives a low level and not the resting trickle: the operator is clear, the promoter is just weak."
+ },
+ "check": [
+  "gen-lac-operon-6",
+  "gen-lac-operon-7",
+  "gen-lac-operon-8",
+  "gen-lac-operon-10",
+  "gen-lac-operon-18",
+  "gen-lac-operon-19",
+  "gen-lac-operon-1",
+  "gen-lac-operon-2"
+ ],
+ "summary": "The lactose operon carries three genes under one promoter. A repressor on the operator holds them off until allolactose, made inside the cell from lactose, pulls it away. CAP with cyclic AMP is needed as well for a fast promoter, and glucose lowers cyclic AMP, so lactose with glucose gives only a low level. The trp operon uses the same repressor logic in reverse, with tryptophan as a corepressor, and adds attenuation in its leader."
+}

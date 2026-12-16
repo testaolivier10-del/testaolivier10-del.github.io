@@ -1,0 +1,23 @@
+{
+ "crispr": {
+  "def": "A bacterial defense system that stores short pieces of past invaders' DNA and cuts matching sequences again. In the lab its useful part is the nuclease Cas9 together with one guide RNA, which can be pointed at any sequence that lies next to a PAM."
+ },
+ "guide-rna": {
+  "def": "The RNA that tells Cas9 where to cut. About 20 of its bases pair with one strand of the target DNA, and the experimenter chooses those bases. The PAM is in the DNA beside the matched region and is not part of the guide."
+ },
+ "pam": {
+  "def": "Protospacer adjacent motif: a short sequence that must lie immediately 3 prime of the 20 matched bases for Cas9 to cut. For the common Cas9 it is NGG. Cas9 looks for a PAM first and only then tests the guide, so a perfect 20-base match with no PAM beside it is not cut, and the cut site is fixed 3 bp from the PAM."
+ },
+ "knockout": {
+  "def": "A cell or organism in which a gene has been made nonfunctional. Editing usually makes one by cutting and letting end joining leave a small insertion or deletion; if it is not a multiple of three the reading frame shifts and the protein is destroyed. A 3 bp change is in frame and is not a knockout."
+ },
+ "knock-in": {
+  "def": "A change copied into a chosen place from a supplied template, from one base to a whole new sequence. It uses homology-directed repair, so it is far less efficient than end joining and works mainly in dividing cells."
+ },
+ "off-target": {
+  "def": "A cut somewhere other than the intended site. Cas9 tolerates some mismatches between guide and DNA, especially at the end of the guide furthest from the PAM, and tolerates them poorly in the bases nearest the PAM. Candidate sites are predicted from the genome and then sequenced in the edited cells rather than assumed to be clean."
+ },
+ "transgene": {
+  "def": "A gene added to a genome, carried with its own promoter and usually inserted at a position set by the delivery method rather than chosen. Editing changes a gene that is already there; a transgene adds something new."
+ }
+}

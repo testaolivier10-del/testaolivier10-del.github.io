@@ -1,0 +1,44 @@
+<p>You are handed one line of text: <code style="white-space:nowrap">5′-GATTCAGC-3′</code>. It is one strand of a piece of DNA. From these eight letters you can write the other strand, count the hydrogen bonds and predict how much heat pulls the piece apart. No other molecule in the cell gives so much away. This page covers the few rules you need, and they are the same rules that cells use to copy DNA, read genes and repair damage.</p>
+
+<h2>One strand has a direction</h2>
+<p>DNA is a chain of <b>nucleotides</b>. Each has a sugar, a phosphate and one of four bases: adenine (A), guanine (G), cytosine (C) or thymine (T). In RNA the sugar is slightly different, and uracil (U) takes the place of T. The sugar of one nucleotide is joined through a phosphate to the sugar of the next, and this chain is the backbone.</p>
+<p>The links are lopsided. Each joins the 3′ carbon of one sugar to the 5′ carbon of the next. So a strand has two different ends: a <b>5′ end</b>, usually with a phosphate, and a <b>3′ end</b>, with a free OH group. By convention a sequence is written 5′ to 3′. Label the ends every time. Most lost points in this chapter come from a strand read backward.</p>
+
+<h2>Two strands pair, in opposite directions</h2>
+<p>Across the helix A pairs with T through two hydrogen bonds, and G pairs with C through three. One such unit is a <b>base pair</b> (bp). The two strands are <b>antiparallel</b>: where one runs 5′ to 3′, the other runs 3′ to 5′. Wound around each other they form the <b>double helix</b>, with neighboring pairs 0.34 nm apart and about 10 pairs per turn.</p>
+<figure id="fig-strands" data-fig="dna-structure-strands"><figcaption>The strand from the first paragraph and its partner. Follow each arrow from its 5′ end to its 3′ end.</figcaption></figure><div class="worked">
+<p><b>Worked problem: write the other strand.</b> What is the partner of <code style="white-space:nowrap">5′-GATTCAGC-3′</code>, written 5′ to 3′?</p>
+<p><b>1. Pair each base</b> and keep the positions lined up:</p>
+<span role="group" tabindex="0" aria-label="Sequence" style="display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">5′-GATTCAGC-3′
+3′-CTAAGTCG-5′</span>
+<p><b>2. Label the new ends.</b> The partner is antiparallel, so its 3′ end sits under the 5′ end.</p>
+<p><b>3. Turn it around.</b> Read from the 5′ end, on the right: <code style="white-space:nowrap">5′-GCTGAATC-3′</code>.</p>
+<p>This is called the reverse complement. The common slip is to stop after step 1 and write CTAAGTCG as if it ran 5′ to 3′.</p>
+</div>
+
+<h2>Counting bases</h2>
+<p>In double-stranded DNA every A has a T across from it, so A = T, and likewise G = C. These are <b>Chargaff's rules</b>, found by Erwin Chargaff before the double helix was known. They tie the four percentages together: one number gives you the other three. They say nothing about A compared with G. The share of G + C varies widely between species.</p>
+<p>The rules need two strands. In a single strand, A and T are independent. If a sample has 30% A and 22% T, it is single-stranded. If it contains U instead of T, it is RNA. When you do have both strands, use the link between them: A in one strand equals T in the other.</p>
+<div class="worked">
+<p><b>Worked problem: from one strand to the whole molecule.</b> One strand of a DNA molecule is 34% A, 18% T, 29% G and 19% C. What are the percentages in the double-stranded molecule?</p>
+<p><b>1. Write the partner.</b> Swap each base for its pair: the other strand is 18% A, 34% T, 19% G and 29% C.</p>
+<p><b>2. Average the two strands.</b> They are equally long, so A is $(34 + 18) / 2 = 26$%. T is also 26%.</p>
+<p><b>3. Same for G and C:</b> $(29 + 19) / 2 = 24$% each.</p>
+<p><b>4. Check.</b> $26 + 26 + 24 + 24 = 100$, A = T and G = C. The single strand broke both rules, and the pair obeys them.</p>
+</div>
+<p>Heat breaks the hydrogen bonds and separates the strands. Molecules rich in G + C need a higher temperature, because G–C pairs have three bonds and stack more tightly on their neighbors. The backbone of each strand stays whole.</p>
+
+<h2>Packing: DNA plus protein</h2>
+<p>Stretched out, the DNA of one human cell is about 2 meters long. It fits in a nucleus a few millionths of a meter across because it is wrapped. DNA together with its proteins is <b>chromatin</b>. Its basic unit is the <b>nucleosome</b>: about 147 bp of DNA wound a little more than one and a half times around a core of eight <b>histone</b> proteins. A short stretch of linker DNA joins one nucleosome to the next, so the pattern repeats about every 200 bp.</p>
+<p>An enzyme that cuts DNA shows this directly. Added to nuclei for a short time, it cuts the exposed linkers and leaves fragments near 200, 400 and 600 bp: one, two or three nucleosomes. Added for longer, it trims away the linkers and leaves about 147 bp, the protected part. On pure DNA the same enzyme leaves no regular pattern.</p>
+<figure id="fig-chromatin" data-fig="dna-structure-chromatin"><figcaption>The same string of nucleosomes, spread out or packed together. The sequence is identical in both states.</figcaption></figure>
+<p><b>Euchromatin</b> is the more open form and holds most of the genes in use. <b>Heterochromatin</b> is tightly packed, and genes in it are usually silent. Some regions, such as the DNA around centromeres, are heterochromatin in almost every cell. Others are packed in one cell type and open in another. The inactive X chromosome is a whole chromosome in this state.</p>
+<p>Genetics has a clear test of this. Move a working gene next to heterochromatin, by an inversion for example, and it can fall silent in some cells and stay active in others. In a fly with such an inversion, the <i>white</i> gene gives eyes with patches of red and white. The gene has not mutated. Move it back and the eyes are red again. Position, not sequence, made the difference.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting direction.</b> A strand pairs with its reverse complement, not with its complement read the same way.</li>
+<li><b>Using A = T on one strand.</b> The rule holds for two paired strands together.</li>
+<li><b>Mixing up base pairs and bases.</b> A 500 bp molecule has 1,000 bases.</li>
+<li><b>Thinking closed means gone.</b> A gene in heterochromatin is still present, still copied and still inherited.</li>
+</ul>

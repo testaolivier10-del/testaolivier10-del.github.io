@@ -16,8 +16,8 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
-export const COURSE_DIR = { nremt: 'nremt', ochem: 'ochem', anp: 'anatomy-physiology', apbio: 'bio', apchem: 'chem', apphys: 'physics', apcalc: 'calculus', apcalcbc: 'calculus-bc', apstat: 'statistics', apenv: 'environmental-science', appsych: 'psychology', apprecalc: 'precalculus', apmacro: 'macroeconomics', apmicro: 'microeconomics', aphug: 'human-geography' };
-export const COURSE_SHORT = { nremt: 'NREMT-EMT', ochem: 'Organic Chemistry', anp: 'Anatomy &amp; Physiology', apbio: 'AP&reg; Biology', apchem: 'AP&reg; Chemistry', apphys: 'AP&reg; Physics 1', apcalc: 'AP&reg; Calculus AB', apcalcbc: 'AP&reg; Calculus BC', apstat: 'AP&reg; Statistics', apenv: 'AP&reg; Environmental Science', appsych: 'AP&reg; Psychology', apprecalc: 'AP&reg; Precalculus', apmacro: 'AP&reg; Macroeconomics', apmicro: 'AP&reg; Microeconomics', aphug: 'AP&reg; Human Geography' };
+export const COURSE_DIR = { nremt: 'nremt', ochem: 'ochem', anp: 'anatomy-physiology', apbio: 'bio', apchem: 'chem', apphys: 'physics', apcalc: 'calculus', apcalcbc: 'calculus-bc', apstat: 'statistics', apenv: 'environmental-science', appsych: 'psychology', apprecalc: 'precalculus', apmacro: 'macroeconomics', apmicro: 'microeconomics', aphug: 'human-geography', genetics: 'genetics' };
+export const COURSE_SHORT = { nremt: 'NREMT-EMT', ochem: 'Organic Chemistry', anp: 'Anatomy &amp; Physiology', apbio: 'AP&reg; Biology', apchem: 'AP&reg; Chemistry', apphys: 'AP&reg; Physics 1', apcalc: 'AP&reg; Calculus AB', apcalcbc: 'AP&reg; Calculus BC', apstat: 'AP&reg; Statistics', apenv: 'AP&reg; Environmental Science', appsych: 'AP&reg; Psychology', apprecalc: 'AP&reg; Precalculus', apmacro: 'AP&reg; Macroeconomics', apmicro: 'AP&reg; Microeconomics', aphug: 'AP&reg; Human Geography', genetics: 'Genetics' };
 
 const esc = (s) => String(s ?? '').replace(/&(?![a-z]+;|#\d+;|#x[0-9a-f]+;)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -190,10 +190,11 @@ export function r3PageMain(page, o) {
 /* ctx: { key, courseHtml, frqFirst (href or ''), frqCount } */
 export function apPageR3(slug, page, ctx) {
   const k = ctx.key, C = COURSE_SHORT[k];
-  if (slug === 'frq') return r3PageMain(page, { key: k, up: '../', beta: true, pageClass: 'r3-frqlist', kicker: `${C} &middot; Free response`,
-    h1: 'Free-response <span>practice.</span>', hand: 'the written part of the exam',
-    lede: 'Pick a question, write your answer, then score it yourself with the rubric.',
-    cta: ctx.frqFirst ? { href: ctx.frqFirst, label: 'Start with the first question' } : null });
+  const W = ctx.frq;   // a course that calls them something else (Genetics: written problems)
+  if (slug === 'frq') return r3PageMain(page, { key: k, up: '../', beta: true, pageClass: 'r3-frqlist', kicker: `${C} &middot; ${W ? W.kicker : 'Free response'}`,
+    h1: W ? W.h1 : 'Free-response <span>practice.</span>', hand: W ? W.hand : 'the written part of the exam',
+    lede: W ? W.lede : 'Pick a question, write your answer, then score it yourself with the rubric.',
+    cta: ctx.frqFirst ? { href: ctx.frqFirst, label: W ? W.cta : 'Start with the first question' } : null });
   if (slug === 'cram') return r3PageMain(page, { key: k, up: '../', beta: true, pageClass: 'r3-cram', kicker: `${C} &middot; Cram kit`,
     h1: 'Counted back from <span>your exam date.</span>', hand: 'study days, practice exams and rest days',
     cta: { href: '#app', label: 'Set your exam date' }, cta2: { href: 'learn.html', label: 'Read the free notes for every topic' } });
@@ -216,9 +217,9 @@ export function apPageR3(slug, page, ctx) {
 export function apFrqItemR3(page, ctx) {
   const k = ctx.key, C = COURSE_SHORT[k];
   const unit = (/<div class="eyebrow">Free response &middot; ([^<]*?) ?<span/.exec(page) || [, ''])[1].trim();
-  return r3PageMain(page, { key: k, up: '../../', beta: true, pageClass: 'r3-frq', plainH1: true, kicker: `${C} &middot; Free response${unit ? ` &middot; ${unit}` : ''}`,
+  return r3PageMain(page, { key: k, up: '../../', beta: true, pageClass: 'r3-frq', plainH1: true, kicker: `${C} &middot; ${ctx.frq ? ctx.frq.item : 'Free response'}${unit ? ` &middot; ${unit}` : ''}`,
     hand: 'write it first, then score yourself point by point',
-    cta: { href: '#app', label: 'Start writing' }, cta2: { href: '../frq.html', label: `All ${ctx.frqCount} questions` } });
+    cta: { href: '#app', label: 'Start writing' }, cta2: { href: '../frq.html', label: ctx.frq ? ctx.frq.all(ctx.frqCount) : `All ${ctx.frqCount} questions` } });
 }
 
 /* The opener of a tool page. o: { key, up ('../../'), slug, title?, hand, lede, back: {href,label}, crumbs } */

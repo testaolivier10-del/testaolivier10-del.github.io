@@ -1,0 +1,908 @@
+{
+ "stimuli": {
+  "sex-limited-influenced-s1": {
+   "kind": "quantitative",
+   "title": "Three traits in a lizard",
+   "invented": true,
+   "text": "In this lizard females are XX and males are XY. For each trait, a line that breeds true for having it in every animal able to show it was crossed with a line that lacks it. F<sub>1</sub> animals were then mated with each other. The crosses for the throat patch and the crest gave the same results in both directions.",
+   "table": {
+    "caption": "Animals with the trait : without it (invented data for practice)",
+    "cols": [
+     "Trait and first cross",
+     "F<sub>1</sub> females",
+     "F<sub>1</sub> males",
+     "F<sub>2</sub> females",
+     "F<sub>2</sub> males"
+    ],
+    "rows": [
+     [
+      "Throat patch: patch ♀ × no patch ♂",
+      "0 : 41",
+      "44 : 0",
+      "26 : 74",
+      "77 : 23"
+     ],
+     [
+      "Crest: crest line ♀ × no crest ♂",
+      "0 : 39",
+      "42 : 0",
+      "0 : 100",
+      "74 : 26"
+     ],
+     [
+      "Blue tail: brown ♀ × blue ♂",
+      "40 : 0",
+      "0 : 43",
+      "51 : 49",
+      "48 : 52"
+     ]
+    ]
+   }
+  },
+  "sex-limited-influenced-s2": {
+   "kind": "pedigree",
+   "title": "Twisted antlers in a deer park",
+   "invented": true,
+   "text": "In this deer, males grow antlers and females do not. Filled symbols show males whose antlers are twisted. The trait is rare, and every male with the allele has it. II-1 and II-4 came from unrelated herds without it.",
+   "pedigree": {
+    "trait": "twisted antlers",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m",
+      "affected": true
+     },
+     {
+      "id": "I-2",
+      "sex": "f"
+     },
+     {
+      "id": "II-1",
+      "sex": "f"
+     },
+     {
+      "id": "II-2",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "f",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-4",
+      "sex": "m"
+     },
+     {
+      "id": "II-5",
+      "sex": "f",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "III-1",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "II-2",
+       "II-1"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "f",
+      "parents": [
+       "II-2",
+       "II-1"
+      ]
+     },
+     {
+      "id": "III-3",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "II-4",
+       "II-3"
+      ]
+     },
+     {
+      "id": "III-4",
+      "sex": "m",
+      "parents": [
+       "II-4",
+       "II-3"
+      ]
+     },
+     {
+      "id": "III-5",
+      "sex": "f",
+      "parents": [
+       "II-4",
+       "II-3"
+      ]
+     }
+    ]
+   }
+  },
+  "sex-limited-influenced-s3": {
+   "kind": "quantitative",
+   "title": "Iron overload in people with two copies of one allele",
+   "source": "Allen and colleagues, New England Journal of Medicine, 2008",
+   "text": "Hereditary hemochromatosis is most often caused by two copies of one allele of the <i>HFE</i> gene, on chromosome 6. Researchers in Australia followed people with two copies and recorded who developed disease from iron overload.",
+   "table": {
+    "caption": "Adults with two copies of the allele (Allen and colleagues, 2008)",
+    "cols": [
+     "Sex",
+     "Share with disease from iron overload"
+    ],
+    "rows": [
+     [
+      "Men",
+      "28.4%"
+     ],
+     [
+      "Women",
+      "1.2%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-sex-limited-influenced-1",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How is the throat patch inherited?",
+   "stimulus": "sex-limited-influenced-s1",
+   "options": [
+    "X-linked, since the sons and the daughters differ in the F<sub>1</sub>",
+    "Autosomal and sex-influenced: it is dominant in males",
+    "Autosomal and sex-limited to males",
+    "Y-linked, since the F<sub>1</sub> males have it"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "F<sub>1</sub> animals are all <i>Pp</i>: males have the patch and females do not. In the F<sub>2</sub>, <i>PP</i> females (1/4) show it, and <i>PP</i> or <i>Pp</i> males (3/4) do.",
+    "options": [
+     "An X-linked gene would give different results when the cross is reversed. These were the same.",
+     "Right: the F<sub>2</sub> is 3:1 in males and 1:3 in females, as one genotype changes sides.",
+     "26 of the F<sub>2</sub> females have a patch, so it is not limited to males.",
+     "Females have it in the F<sub>2</sub>, and the mother supplied it in the first cross."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-2",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The F<sub>1</sub> females all lack a crest. What is the best evidence that they nevertheless have an allele for it?",
+   "stimulus": "sex-limited-influenced-s1",
+   "options": [
+    "Their sons include crested and uncrested animals, 3:1",
+    "Their fathers came from the line that has no crest",
+    "Their daughters lack a crest",
+    "Their tails are blue in another cross"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the F<sub>1</sub> females were <i>cc</i>, the F<sub>2</sub> males would be 1:1 from <i>Cc</i> × <i>cc</i>. The count of 74 to 26 fits <i>Cc</i> × <i>Cc</i>.",
+    "options": [
+     "Right: a 3:1 ratio needs a heterozygous mother as well as a heterozygous father.",
+     "That line can give only the allele for no crest. It says nothing about an allele for a crest.",
+     "Females do not show the trait, so daughters carry no information.",
+     "Tail color is a different trait with its own gene."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-3",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which result shows that tail color is X-linked?",
+   "stimulus": "sex-limited-influenced-s1",
+   "options": [
+    "F<sub>2</sub> females are 51 blue to 49 brown",
+    "Brown is recessive to blue",
+    "The F<sub>1</sub> daughters are blue and the F<sub>1</sub> sons brown",
+    "The blue tail is seen in both sexes in the F<sub>2</sub>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Crisscross inheritance in the F<sub>1</sub> is the mark of a recessive mother crossed with a dominant father for an X-linked gene: X<sup><i>t</i></sup>X<sup><i>t</i></sup> × X<sup><i>T</i></sup>Y.",
+    "options": [
+     "On its own, 1:1 could come from an autosomal testcross.",
+     "Recessive alleles are found on autosomes and on the X.",
+     "Right: daughters got his X, and sons got hers.",
+     "Most autosomal traits are too."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-4",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction of <b>all</b> F<sub>2</sub> animals should have a throat patch, if half of them are male?",
+   "stimulus": "sex-limited-influenced-s1",
+   "why": {
+    "correct": "Males: $\\frac{1}{2} \\times \\frac{3}{4} = \\frac{3}{8}$. Females: $\\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{8}$. Together $\\frac{4}{8} = \\frac{1}{2}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sum",
+     "args": [
+      {
+       "fn": "product",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          2
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          3,
+          4
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "product",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          2
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          1,
+          4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        4
+       ]
+      },
+      "why": "3/4 is the share among the males. Females with Pp have no patch, so average the two sexes."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        8
+       ]
+      },
+      "why": "That is the share of F2 animals that are males with a patch. Add the females with one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-5",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A female <b>with</b> a throat patch is mated with an F<sub>1</sub> male. What fraction of their <b>daughters</b> should have a patch?",
+   "stimulus": "sex-limited-influenced-s1",
+   "why": {
+    "correct": "A female with a patch is <i>PP</i>. The F<sub>1</sub> male is <i>Pp</i>. Their offspring are 1/2 <i>PP</i> and 1/2 <i>Pp</i>. <i>PP</i> daughters have a patch and <i>Pp</i> daughters do not, so it is 1/2. All the sons have one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "PP",
+      "Pp",
+      "PP"
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Every offspring has a P allele, which is enough in a son. A daughter needs two."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "That fits two heterozygous parents. A female with a patch is homozygous."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-6",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What speaks most strongly against an X-linked gene in this herd?",
+   "stimulus": "sex-limited-influenced-s2",
+   "options": [
+    "III-3 is affected and his father is not",
+    "No female in the herd has twisted antlers",
+    "II-3 is unaffected, but she has an affected son",
+    "The trait goes from I-1 to II-2 and on to III-1"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For an X-linked trait, I-2 and II-1 would both have to carry the same rare allele, though II-1 came from an unrelated herd. Two such coincidences are far less likely than an autosomal allele.",
+    "options": [
+     "That is the usual picture for an X-linked recessive trait.",
+     "Females of this deer grow no antlers, so they cannot show the trait wherever the gene is.",
+     "An X-linked recessive allele would pass through her in just this way.",
+     "Right: the trait passes from father to son twice, and a son does not get his father's X."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-7",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which animal must have the allele without showing it?",
+   "stimulus": "sex-limited-influenced-s2",
+   "options": [
+    "II-3",
+    "II-5",
+    "III-4",
+    "II-4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "III-3 got the allele from a parent. II-4 is an unaffected male, which rules him out. So it came from II-3, who has it because I-1 gave it to her.",
+    "options": [
+     "Right: her father and her son are both affected, so it passed through her.",
+     "She may have it, with a chance of 1/2, but nothing shows that she does.",
+     "Every male with the allele has twisted antlers. He does not, so he lacks it.",
+     "He is a male without twisted antlers, so he does not have the allele."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-8",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "II-3 and II-4 are expecting another calf. What is the chance that it will be a male with twisted antlers?",
+   "stimulus": "sex-limited-influenced-s2",
+   "why": {
+    "correct": "The calf gets the allele with chance 1/2 and is male with chance 1/2. Both are needed: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "1/2 is the chance of getting the allele. A daughter with it would be unaffected."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        8
+       ]
+      },
+      "why": "That starts from a 1/2 chance that II-3 has the allele. Her affected son shows that she does."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-9",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "II-5 has no calves yet. What is the chance that her first calf will be a male with twisted antlers?",
+   "stimulus": "sex-limited-influenced-s2",
+   "why": {
+    "correct": "II-5 has the allele with chance 1/2, since her father has one copy. The calf gets it with chance 1/2 and is male with chance 1/2: $\\frac{1}{8}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "That is the risk if II-5 is known to have the allele. She has no affected calf, so include her own chance of 1/2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That is the chance that II-5 has the allele. Go on to her calf."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-10",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times as high is the share with disease in men as in women? Give a whole number.",
+   "stimulus": "sex-limited-influenced-s3",
+   "why": {
+    "correct": "$28.4 \\div 1.2 = 23.7$, about 24 times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      28.4,
+      1.2
+     ]
+    },
+    "tol": 0.8,
+    "prob": false,
+    "mistakes": [
+     {
+      "value": 27.2,
+      "why": "That is the difference in percentage points. \"Times as high\" asks for a ratio."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-11",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What do these data say about how the allele is inherited?",
+   "stimulus": "sex-limited-influenced-s3",
+   "options": [
+    "It is X-linked, since men show it far more often",
+    "Sons inherit it more often than daughters",
+    "Little: the sexes differ in penetrance here",
+    "It is dominant in men and recessive in women"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Penetrance is the share of people with a genotype who show the phenotype. Here it is about 28% in men and 1% in women. The allele itself goes from either parent to any child.",
+    "options": [
+     "The gene is on chromosome 6. Both groups in the table already have two copies.",
+     "The table compares men and women who have the same genotype. It does not compare how often they get it.",
+     "Right: with the same genotype, the share who become ill differs.",
+     "Everyone in the table has two copies, so it says nothing about people with one."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-12",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two parents each carry one copy of this allele. Using the study's figures, what is the chance that their next child is a <b>son who will develop the disease</b>? Give a decimal with at least three places.",
+   "stimulus": "sex-limited-influenced-s3",
+   "why": {
+    "correct": "Son: 1/2. Two copies: 1/4. Penetrance in men: 0.284. Multiply: $\\frac{1}{2} \\times \\frac{1}{4} \\times 0.284 = 0.0355$, about 3.6%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      0.284
+     ]
+    },
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 0.071,
+      "why": "That is the risk for a child who is known to be a son. Here the child must also turn out to be male, another 1/2."
+     },
+     {
+      "value": 0.125,
+      "why": "That is the chance of a son with two copies. Most men with two copies do not develop the disease, so include the penetrance."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-13",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A breeder wants a bull that will improve milk yield in a herd. What is the best evidence about his alleles for milk?",
+   "options": [
+    "His own blood level of the hormones cows make",
+    "The milk yield of his daughters",
+    "The milk yield of the cows he is mated with",
+    "The number of sons he has"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Milk yield is sex-limited. To learn a bull's alleles, look at female relatives, above all his daughters. DNA tests, which were themselves built from such records, now help too.",
+    "options": [
+     "He lacks the organ that shows the trait, so his own body tells little.",
+     "Right: each daughter carries half of his alleles, and she can show them.",
+     "Those cows have their own alleles, not his.",
+     "The number of sons has nothing to do with milk alleles."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-14",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A rare dominant condition shows only in women, and every woman with the allele has it. An unaffected man, whose mother has it, has five grown daughters with an unrelated partner: three are affected and two are not. Is the gene autosomal or X-linked?",
+   "options": [
+    "X-linked, since the condition shows in women",
+    "X-linked, since he got the allele from his mother",
+    "These data do not tell, since he does not show the condition himself",
+    "Autosomal, since two of his daughters did not get the allele"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Affected daughters show that he has the allele. If it were on his X, every daughter would have it. Two do not, so it is on an autosome, where half of his daughters are expected to get it.",
+    "options": [
+     "Showing in one sex does not give the location. Use what he passed on.",
+     "A mother can give a son an autosomal allele too.",
+     "His daughters tell you what he has.",
+     "Right: an allele on his one X would have gone to all five."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-15",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A woman's <b>father's</b> mother and sister had breast cancer at a young age. Her father is well. A harmful <i>BRCA2</i> variant is found in his sister. Why should the woman be offered a test?",
+   "options": [
+    "Her father can carry the variant and pass it to her",
+    "She has it for certain, since it passes through men to daughters",
+    "Her father is well, so he does not have the variant",
+    "She shares more alleles with her aunt than with her father"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Cancer risk from <i>BRCA2</i> is sex-influenced in its penetrance and autosomal in its inheritance. A family history counts on either side.",
+    "options": [
+     "Right: the gene is on an autosome. He has a 1/2 chance of having it, and so she has 1/4.",
+     "That would fit a father with a variant on his X. This gene is on chromosome 13.",
+     "Most men with the variant do not get breast cancer. Being well tells you little.",
+     "She got half of her alleles from her father, more than she shares with an aunt."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-16",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a lizard, <i>HH</i> gives head spines in both sexes, <i>Hh</i> gives them in males only, and <i>hh</i> in neither. A male <b>without</b> spines and a female <b>with</b> spines have many young. What will the young look like?",
+   "options": [
+    "Sons with spines and daughters with spines",
+    "Half the sons with spines, and no daughters",
+    "All sons with spines, and no daughters",
+    "Daughters with spines, and sons without"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A male without spines is <i>hh</i>. A female with spines is <i>HH</i>. Every offspring is <i>Hh</i>: spines in sons, none in daughters.",
+    "options": [
+     "Daughters would need <i>HH</i>, and the father has no <i>H</i> to give.",
+     "Half of the sons would need to lack <i>H</i>. The mother is <i>HH</i> and gives <i>H</i> to each.",
+     "Right: the father is <i>hh</i> and the mother is <i>HH</i>, so all the young are <i>Hh</i>.",
+     "It is heterozygous males that have spines, not females."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-17",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these are <b>sex-limited</b> traits? Select all that apply.",
+   "options": [
+    "Milk yield in cattle",
+    "Eggshell color in chickens",
+    "Red-green color vision deficiency in people",
+    "Disease from iron overload in people with two <i>HFE</i> alleles",
+    "White eyes in Morgan's flies",
+    "Sperm count in bulls"
+   ],
+   "correct": [
+    0,
+    1,
+    5
+   ],
+   "why": {
+    "correct": "Ask whether the other sex could ever show it. If it could, the trait is X-linked or sex-influenced, or simply ordinary.",
+    "options": [
+     "Yes: only females give milk, though both sexes carry the alleles.",
+     "Yes: roosters carry the alleles and lay no eggs.",
+     "No: it shows in both sexes. The genes are on the X, which is why it is more common in men.",
+     "No: it shows in both sexes at different rates, so it is sex-influenced.",
+     "No: the gene is X-linked, and females with two copies have white eyes.",
+     "Yes: cows can carry the alleles and make no sperm."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-18",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the contrast.",
+   "why": {
+    "correct": "Keep location and expression apart. A gene can even be both X-linked and sex-limited."
+   },
+   "specific": {
+    "frame": "\"X-linked\" describes ___. \"Sex-limited\" describes ___. A man can pass a sex-limited autosomal allele to ___.",
+    "slots": {
+     "x": {
+      "label": "X-linked",
+      "options": [
+       "where the gene is",
+       "which sex shows the trait"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "X-linked traits can show in both sexes. The word names the chromosome."
+      }
+     },
+     "l": {
+      "label": "Sex-limited",
+      "options": [
+       "where the gene is",
+       "which sex shows the trait"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Most genes for sex-limited traits are on autosomes. The word tells you who shows the trait."
+      }
+     },
+     "m": {
+      "label": "Who receives it",
+      "options": [
+       "sons and daughters",
+       "sons and not daughters",
+       "daughters and not sons"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That would be a Y-linked allele.",
+       "2": "That would be an allele on his X."
+      }
+     }
+    },
+    "model": "\"X-linked\" describes where the gene is. \"Sex-limited\" describes which sex shows the trait. A man can pass a sex-limited autosomal allele to sons and daughters."
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-19",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In an ibex-like goat (invented), <i>RR</i> animals have ridged horns, <i>Rr</i> males do and <i>Rr</i> females do not. Short coat (<i>t</i>) is recessive to long (<i>T</i>) in both sexes. Both genes are autosomal and independent. Two <i>Rr Tt</i> goats are mated. What fraction of the <b>daughters</b> should have ridged horns and a short coat?",
+   "why": {
+    "correct": "A daughter needs <i>RR</i> for ridged horns: 1/4. She needs <i>tt</i> for a short coat: 1/4. Multiply: $\\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{16}$. For sons it would be $\\frac{3}{4} \\times \\frac{1}{4} = \\frac{3}{16}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Rr Tt",
+      "Rr Tt",
+      "RR tt"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        16
+       ]
+      },
+      "why": "That is the answer for sons. In daughters R acts as recessive, so use 1/4 in place of 3/4."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        8
+       ]
+      },
+      "why": "That averages sons and daughters. The question is about the daughters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-limited-influenced-20",
+   "unit": "sex-linkage",
+   "topic": "sex-limited-influenced",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A trait appears in 60% of males and 20% of females of a fish with XX females and XY males. Which experiment would best show whether the gene is X-linked?",
+   "options": [
+    "Count more fish from the same lake",
+    "Give hormones to adults and see if the trait changes in them",
+    "Mate two fish that both have the trait",
+    "Make reciprocal crosses between lines with and without it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Different frequencies in the two sexes fit X linkage and sex influence. The direction of the cross separates them: location matters for what each parent gives, and sex influence does not change that.",
+    "options": [
+     "A better estimate of 60% and 20% still fits several explanations.",
+     "That could show an effect of hormones on the trait. It would not locate the gene.",
+     "One mating in one direction cannot compare what mothers and fathers give.",
+     "Right: an X-linked gene gives different F<sub>1</sub> sons in the two directions."
+    ]
+   }
+  }
+ ]
+}

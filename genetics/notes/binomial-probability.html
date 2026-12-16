@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Binomial probability — Genetics Notes | LevlPrep</title>
+<meta name="description" content="Phenylketonuria (PKU) is a recessive condition. Two unaffected parents are both heterozygous, so each of their children has a 1/4 chance of having PKU.">
+<link rel="canonical" href="https://levlprep.com/genetics/notes/binomial-probability.html">
+<meta property="og:title" content="Binomial probability — Genetics Notes | LevlPrep">
+<meta property="og:description" content="Phenylketonuria (PKU) is a recessive condition. Two unaffected parents are both heterozygous, so each of their children has a 1/4 chance of having PKU.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/genetics/notes/binomial-probability.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/genetics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/gen.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/genetics/notes/binomial-probability.html#reading",
+      "name": "Binomial probability",
+      "url": "https://levlprep.com/genetics/notes/binomial-probability.html",
+      "description": "Phenylketonuria (PKU) is a recessive condition. Two unaffected parents are both heterozygous, so each of their children has a 1/4 chance of having PKU.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "binomial probability explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/genetics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Genetics",
+          "item": "https://levlprep.com/genetics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mendel, probability and chi-square",
+          "item": "https://levlprep.com/genetics/chapters/mendel-probability.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Binomial probability: notes",
+          "item": "https://levlprep.com/genetics/notes/binomial-probability.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="gen" data-topic="binomial-probability" data-unit="mendel-probability">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="genetics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="gen-crumb gen-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Genetics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/mendel-probability.html">Mendel, probability and chi-square</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Binomial probability: notes</span></nav>
+<p class="issue">Chapter 2 <i></i> Topic 2.5</p>
+<h1 class="deck bk-title" id="r3Title">Binomial <span>probability</span></h1>
+<p class="hand gen-nav-ref">work every cross yourself</p>
+<div class="hero-ctas"><a class="btn-chan" href="../lessons/binomial-probability.html">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/genetics/notes/binomial-probability.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta gen-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="binomial-probability">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/genetics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="genetics">
+  <button type="button" class="tb-toc-btn" aria-controls="gen-rail" aria-expanded="false">&#9776; Chapter 2 contents</button>
+  <aside class="tb-rail gen-nav-ref bk-rail" id="gen-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/genes-cell-division.html"><span class="bk-toc-n">1</span>Genes, chromosomes and cell division</a>
+    <a class="bk-toc-chap" href="../chapters/mendel-probability.html"><span class="bk-toc-chap-n">2</span><span><b>Mendel, probability and chi-square</b><small>6 topics</small></span></a>
+    <div class="gen-toc-prog" data-toc-prog="mendel-probability"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="one-gene-crosses"><a href="one-gene-crosses.html"><span class="bk-toc-n">2.1</span>One-gene crosses and segregation</a></li><li data-toc-t="testcrosses"><a href="testcrosses.html"><span class="bk-toc-n">2.2</span>Testcrosses and working backward</a></li><li data-toc-t="two-gene-crosses"><a href="two-gene-crosses.html"><span class="bk-toc-n">2.3</span>Two-gene crosses and independent assortment</a></li><li data-toc-t="probability-multi-gene"><a href="probability-multi-gene.html"><span class="bk-toc-n">2.4</span>Probability rules and many-gene crosses</a></li><li class="current" data-toc-t="binomial-probability"><a href="#main" aria-current="page"><span class="bk-toc-n">2.5</span>Binomial probability</a><div class="bk-toc-onpage"><p>On this page</p><a href="#an-order-and-a-total-are">An order and a total are different things</a><a href="#counting-orders-without-listing-them">Counting orders without listing them</a><a href="#the-binomial-formula">The binomial formula</a><a href="#at-least-and-at-most">&quot;At least&quot; and &quot;at most&quot;</a><a href="#what-small-families-really-look-like">What small families really look like</a><a href="#when-the-formula-fits">When the formula fits</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="chi-square-crosses"><a href="chi-square-crosses.html"><span class="bk-toc-n">2.6</span>Chi-square tests for crosses</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/pedigrees.html"><span class="bk-toc-n">3</span>Pedigrees</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="gen-prose bk-prose">
+<p>Phenylketonuria (PKU) is a <a class="gl" href="../notes/one-gene-crosses.html" data-c="recessive-allele">recessive</a> condition. Two unaffected parents are both <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="heterozygous">heterozygous</a>, so each of their children has a 1/4 chance of having PKU. They have three children. What is the chance that exactly one has PKU? It is not 1/4, and it is not <math class="gen-m"><semantics><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>×</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>×</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{4} \times \frac{3}{4} \times \frac{3}{4}</annotation></semantics></math> either. This page shows what is missing and how to handle any question of the form "exactly this many out of that many".</p>
+
+<h2 id="an-order-and-a-total-are">An order and a total are different things</h2>
+<p>Start with one complete story: the first child has PKU, and the second and third do not. Each birth is independent, so multiply: <math class="gen-m"><semantics><mrow><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>×</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>×</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>=</mo><mfrac><mn>9</mn><mn>64</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{1}{4} \times \frac{3}{4} \times \frac{3}{4} = \frac{9}{64}</annotation></semantics></math>.</p>
+<p>That story names which child is affected. The question did not. The affected child could be first, second or third. Those are three different birth orders, and each has the same three factors in a different sequence, so each has chance 9/64. They cannot happen together, so add them: <math class="gen-m"><semantics><mrow><mfrac><mn>9</mn><mn>64</mn></mfrac><mo>+</mo><mfrac><mn>9</mn><mn>64</mn></mfrac><mo>+</mo><mfrac><mn>9</mn><mn>64</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{9}{64} + \frac{9}{64} + \frac{9}{64}</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>27</mn><mn>64</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{27}{64}</annotation></semantics></math>, about 42%.</p>
+<figure id="fig-orders"  class="gen-figure"><div class="gen-figimg" data-fig="binomial-probability-orders"><img src="../figures/binomial-probability-orders.svg" alt="The eight birth orders of three children when each is affected with chance 1/4. Filled circles are affected, open circles unaffected. No affected: one order, chance 27/64. One affected: three orders, each 9/64, total 27/64. Two affected: three orders, each 3/64, total 9/64. Three affected: one order, 1/64. The four totals add to 1." width="640" height="698" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> All eight birth orders of three children. Rows with the same number of affected children have the same chance. <span class="gen-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>So before you calculate, ask which kind of question it is:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>The question says</th><th>It wants</th><th>You do</th></tr></thead>
+<tbody>
+<tr><th>"The first is affected, the others are not"</th><td>one order</td><td>multiply once</td></tr>
+<tr><th>"Exactly one is affected"</th><td>a total</td><td>multiply once, then multiply by the number of orders</td></tr>
+<tr><th>"At least one is affected"</th><td>several totals</td><td>1 minus the chance of none</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="counting-orders-without-listing-them">Counting orders without listing them</h2>
+<p>Three children are easy to list. For eight, you need a formula. The number of orders in which <i>k</i> of <i>n</i> children are affected is</p>
+<p><math class="gen-m" display="block"><semantics><mrow><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>k</mi><mo>!</mo><mspace width="0.1667em"></mspace><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false">)</mo><mo>!</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{n!}{k!\,(n-k)!}</annotation></semantics></math></p>
+<p>The exclamation mark is a <b><span class="gl" tabindex="0" data-c="factorial">factorial</span></b>: multiply the number by every whole number below it, down to 1. So <math class="gen-m"><semantics><mrow><mn>4</mn><mo>!</mo><mo>=</mo><mn>4</mn><mo>×</mo><mn>3</mn><mo>×</mo><mn>2</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>24</mn></mrow><annotation encoding="application/x-tex">4! = 4 \times 3 \times 2 \times 1 = 24</annotation></semantics></math>. By definition, <math class="gen-m"><semantics><mrow><mn>0</mn><mo>!</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0! = 1</annotation></semantics></math>.</p>
+<p>Why does it work? There are <i>n</i>! ways to put <i>n</i> different children in a row. But swapping two affected children with each other does not make a new pattern of affected and unaffected. Dividing by <i>k</i>! removes those repeats, and dividing by (<i>n</i> − <i>k</i>)! does the same for the unaffected children.</p>
+<p>To work it out quickly, cancel first. For 2 of 5: <math class="gen-m"><semantics><mrow><mfrac><mrow><mn>5</mn><mo>!</mo></mrow><mrow><mn>2</mn><mo>!</mo><mspace width="0.1667em"></mspace><mn>3</mn><mo>!</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\frac{5!}{2!\,3!}</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mrow><mn>5</mn><mo>×</mo><mn>4</mn></mrow><mrow><mn>2</mn><mo>×</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">= \frac{5 \times 4}{2 \times 1}</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">= 10</annotation></semantics></math>.</p>
+
+<h2 id="the-binomial-formula">The binomial formula</h2>
+<p>Put the two parts together. If each of <i>n</i> offspring is of the kind you want with chance <i>p</i>, the chance of exactly <i>k</i> of them is</p>
+<p><math class="gen-m" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>n</mi><mo>!</mo></mrow><mrow><mi>k</mi><mo>!</mo><mspace width="0.1667em"></mspace><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false">)</mo><mo>!</mo></mrow></mfrac><mspace width="0.2778em"></mspace><msup><mi>p</mi><mi>k</mi></msup><mspace width="0.1667em"></mspace><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">P(k) = \frac{n!}{k!\,(n-k)!}\; p^{k}\,(1-p)^{n-k}</annotation></semantics></math></p>
+<p>The fraction in front counts the orders. The rest is the chance of one order: <i>p</i> for each of the <i>k</i> offspring you want, and (1 − <i>p</i>) for each of the others. This is the <b><span class="gl" tabindex="0" data-c="binomial-formula">binomial formula</span></b>. You do not need to think of it as something new. It is the <a class="gl" href="../notes/probability-multi-gene.html" data-c="product-rule">product rule</a> and the <a class="gl" href="../notes/probability-multi-gene.html" data-c="sum-rule">sum rule</a> used together.</p>
+<div class="worked">
+<p><b>Worked problem: exactly two of five.</b> The same couple has five children. What is the chance that exactly two have PKU?</p>
+<p><b>1. One child.</b> <math class="gen-m"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">p = \frac{1}{4}</annotation></semantics></math> for PKU, and <math class="gen-m"><semantics><mrow><mn>1</mn><mo>−</mo><mi>p</mi><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow><annotation encoding="application/x-tex">1 - p = \frac{3}{4}</annotation></semantics></math>.</p>
+<p><b>2. One order.</b> Two affected and three unaffected: <math class="gen-m"><semantics><mrow><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>×</mo><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mn>3</mn></msup><mo>=</mo><mfrac><mn>27</mn><mn>1024</mn></mfrac></mrow><annotation encoding="application/x-tex">\left(\frac{1}{4}\right)^{2} \times \left(\frac{3}{4}\right)^{3} = \frac{27}{1024}</annotation></semantics></math>.</p>
+<p><b>3. Number of orders.</b> <math class="gen-m"><semantics><mrow><mfrac><mrow><mn>5</mn><mo>!</mo></mrow><mrow><mn>2</mn><mo>!</mo><mspace width="0.1667em"></mspace><mn>3</mn><mo>!</mo></mrow></mfrac><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\frac{5!}{2!\,3!} = 10</annotation></semantics></math>.</p>
+<p><b>4. Multiply.</b> <math class="gen-m"><semantics><mrow><mn>10</mn><mo>×</mo><mfrac><mn>27</mn><mn>1024</mn></mfrac><mo>=</mo><mfrac><mn>270</mn><mn>1024</mn></mfrac></mrow><annotation encoding="application/x-tex">10 \times \frac{27}{1024} = \frac{270}{1024}</annotation></semantics></math>, about 0.26.</p>
+<p><b>Check.</b> The powers add to the number of children: 2 + 3 = 5.</p>
+</div>
+
+<h2 id="at-least-and-at-most">"At least" and "at most"</h2>
+<p>These questions cover several totals. Different totals cannot happen together, so add them, or subtract the ones you do not want from 1. Choose whichever takes fewer terms.</p>
+<div class="worked">
+<p><b>Worked problem: at least two of four.</b> An <i>Rr</i> pea plant <a class="gl" href="../notes/one-gene-crosses.html" data-c="self-fertilization">self-fertilizes</a>. You open a pod with four seeds. What is the chance that at least two are wrinkled (<i>rr</i>)?</p>
+<p><b>1.</b> "At least two" means 2, 3 or 4. The other totals are 0 and 1, which is fewer terms.</p>
+<p><b>2. None:</b> <math class="gen-m"><semantics><mrow><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mn>4</mn></msup><mo>=</mo><mfrac><mn>81</mn><mn>256</mn></mfrac></mrow><annotation encoding="application/x-tex">\left(\frac{3}{4}\right)^{4} = \frac{81}{256}</annotation></semantics></math>.</p>
+<p><b>3. Exactly one:</b> <math class="gen-m"><semantics><mrow><mn>4</mn><mo>×</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>×</mo><msup><mrow><mo fence="true" stretchy="true">(</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo fence="true" stretchy="true">)</mo></mrow><mn>3</mn></msup><mo>=</mo><mfrac><mn>108</mn><mn>256</mn></mfrac></mrow><annotation encoding="application/x-tex">4 \times \frac{1}{4} \times \left(\frac{3}{4}\right)^{3} = \frac{108}{256}</annotation></semantics></math>.</p>
+<p><b>4. Subtract:</b> <math class="gen-m"><semantics><mrow><mn>1</mn><mo>−</mo><mfrac><mn>81</mn><mn>256</mn></mfrac><mo>−</mo><mfrac><mn>108</mn><mn>256</mn></mfrac></mrow><annotation encoding="application/x-tex">1 - \frac{81}{256} - \frac{108}{256}</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">=</mo><mfrac><mn>67</mn><mn>256</mn></mfrac></mrow><annotation encoding="application/x-tex">= \frac{67}{256}</annotation></semantics></math>, about 0.26.</p>
+</div>
+
+<h2 id="what-small-families-really-look-like">What small families really look like</h2>
+<figure id="fig-bars"  class="gen-figure"><div class="gen-figimg" data-fig="binomial-probability-bars"><img src="../figures/binomial-probability-bars.svg" alt="Bar chart of the number of affected children among four when each has a 1/4 chance: none 31.6 percent, one 42.2 percent, two 21.1 percent, three 4.7 percent and four 0.4 percent. One affected child is the most likely total, but it happens in fewer than half of the families." width="640" height="528" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Families of four children, each affected with chance 1/4. The expected 3 : 1 split is the tallest bar, and still the minority. <span class="gen-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Fewer than half of these families have exactly one affected child. Nearly a third have none. A family with two or three affected children can easily come from a 1/4 chance, and a family with none does not show that the parents lack the <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="allele">allele</a>. Ratios such as 3 : 1 show up in large numbers of offspring, not in single families.</p>
+<p>The bars also explain a question that students often get wrong. A couple already has one child with PKU. What is the chance for the next child? Still 1/4. The formula describes families before any child is born. Once a child is here, that part is settled, and the next birth is a fresh draw.</p>
+
+<h2 id="when-the-formula-fits">When the formula fits</h2>
+<p>Check four things before you use it:</p>
+<ol>
+<li>The number of offspring is fixed in advance.</li>
+<li>Each offspring is one of two kinds: affected or not, round or not.</li>
+<li>The chance is the same for every offspring.</li>
+<li>The offspring are independent of each other.</li>
+</ol>
+<p>The "kind you want" may itself take a calculation. If you want exactly one <i>aa bb</i> plant among three offspring of <i>Aa Bb</i> × <i>Aa Bb</i>, first find <math class="gen-m"><semantics><mrow><mi>p</mi><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>×</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>16</mn></mfrac></mrow><annotation encoding="application/x-tex">p = \frac{1}{4} \times \frac{1}{4} = \frac{1}{16}</annotation></semantics></math>, and then use <math class="gen-m"><semantics><mrow><mi>n</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n = 3</annotation></semantics></math> and <math class="gen-m"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k = 1</annotation></semantics></math>.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Leaving out the unaffected children.</b> Every offspring needs a factor. The powers must add to <i>n</i>.</li>
+<li><b>Leaving out the number of orders.</b> If the question gives only a total, the orders belong in the answer.</li>
+<li><b>Putting the orders in when the order is given.</b> "The oldest two" names the children, so there is one order.</li>
+</ul>
+
+    </article>
+    <p class="gen-report-page gen-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="genetics" data-report-question="notes:binomial-probability">Report a problem</button></p>
+    <nav class="tb-chapter-nav gen-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="probability-multi-gene.html"><span>&larr; Previous topic</span><b>Probability rules and many-gene crosses</b></a><a class="tb-chapter-link next" href="chi-square-crosses.html"><span>Next topic &rarr;</span><b>Chi-square tests for crosses</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/binomial-probability.html">Practice this lesson &rarr;</a></div></aside>
+</div>
+<footer class="gen-foot xshell">
+  <p class="gen-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="gen-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="genetics" data-report-question="notes:binomial-probability">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.GenSection = 'learn'; window.GenBase = '../';</script>
+<script src="../assets/gen-curriculum.js" defer></script>
+<script src="../assets/gen-core.js" defer></script>
+<script src="../assets/gen-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/gen-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

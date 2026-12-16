@@ -816,3 +816,75 @@ in each tool's brief.
 | 2026-11-24 | AP Calc Riemann sums | Review round 1: the cubic's tank keeps its fixed scale (mostly empty) | A scale without n = 1 would need a spill; left as logged | `curveOf` |
 | 2026-11-30 | AP Calc Riemann sums | Recheck 1: the disabled Midpoint stays tappable (aria-disabled) and a tap gives the reason in the cause line | A title never shows on a touch screen | `seg` click, `paintSeg` |
 | 2026-11-30 | AP Calc Riemann sums | Recheck 1: on phones the two tabs size to their words | "Over or under" touched its outline at 360 to 390 | `.rs2 .tk2-tabs.is-big .tk2-tab` |
+| 2026-12-15 | Genetics Cross Builder | The offspring sort through one gate per gene into a jar per phenotype (a branch diagram you can watch); no Punnett square on the picture | 64 boxes cannot be read at 390 px, and the notes teach gene by gene | A 2 by 2 square per gene is behind "?" (`sq`) |
+| 2026-12-15 | Genetics Cross Builder | The traits are seed shape (R), seed color (Y) and flower color (P), added in that order with the 1, 2, 3 genes tabs | The letters and traits of the Chapter 2 notes; Mendel's own | `GENES` |
+| 2026-12-15 | Genetics Cross Builder | Opens on Rr Yy × Rr Yy with empty jars; the one cue is "Make a seed" | The notes' main example; the first press shows the idea | `EX`, `cue` |
+| 2026-12-15 | Genetics Cross Builder | A changed parent empties the jars | Seeds from two different crosses in one jar would make the expected line wrong | `tapGene` |
+| 2026-12-15 | Genetics Cross Builder | The expected count is a blue line on each jar and a blue number; the ratio so far (9.4 : 2.7 : ...) is not shown | Two numbers per jar was the limit at 47 px; counts against expected counts is also what chi-square needs next | `count`, `lines` |
+| 2026-12-15 | Genetics Cross Builder | At most 2,000 seeds; each drawn pea is one seed at every size | Past that a pea is under 3 px on a phone | `MAXN` |
+| 2026-12-15 | Genetics Cross Builder | Independent assortment, complete dominance, peeled seeds and the flower drawn before planting are said only behind "?" | Brief: say it once | `refHtml` |
+| 2026-12-15 | Genetics Cross Builder | No preset crosses in Explore (F1 × F1, testcross) | A few taps reach them; fewer controls | Add chips by the tabs if students miss them |
+| 2026-12-15 | Genetics Cross Builder | "Choose the parents" accepts every pair that gives the ratio and says how many there are | Aa bb × aa Bb and Aa Bb × aa bb both give 1 : 1 : 1 : 1 | `gradeParents`, `ways` |
+| 2026-12-15 | Genetics Cross Builder | Problems whose data leave a parent open (AA or Aa) are not asked; the notes cover them | Every problem needs one right answer | `generate` |
+| 2026-12-15 | Genetics Cross Builder | Below 1000 px, Check sits under the picture when the genes are the answer, and a typed answer folds to title and verdict once right | Review: on a phone the seeds poured off screen and Check was above the thing it checks | `q.place`, `see` |
+| 2026-12-15 | Genetics Cross Builder | A seed made on its own travels over the buttons and the gate labels, with its genotype | Review: on a phone the buttons hid the egg and pollen meeting, which is the tool's one idea | `air` canvas |
+| 2026-12-15 | Genetics Pedigree Solver | The family is a wall of framed portraits: square and round frames, filled purple when affected, genotypes on the name plate | Standard symbols stay exact, and the picture is a real thing | `drawFamily`, `drawRoom` |
+| 2026-12-15 | Genetics Pedigree Solver | Portraits are one color with no faces | Hair or eye color could be read as the trait | `bust` |
+| 2026-12-15 | Genetics Pedigree Solver | Opens with autosomal modes only; X-linked and Y-linked sit on a second tab that names Chapter 5 | Chapter 3 students have not met them | `setX`, `?x=1` |
+| 2026-12-15 | Genetics Pedigree Solver | Y-linked is included, mitochondrial is not | Chapter 5 teaches both, but mitochondrial comes after X-linked pedigrees (5.6); "?" says it is left out and what it looks like | `MODES` |
+| 2026-12-15 | Genetics Pedigree Solver | "Who rules it out" asks for two people in X-linked problems and three in autosomal ones | No two people alone can rule out an autosomal mode | `generate`, `breaker` |
+| 2026-12-15 | Genetics Pedigree Solver | "Which modes fit" is answered mode by mode, fits or ruled out | A family that leaves the mode open still has one right answer | `gradeModes` |
+| 2026-12-15 | Genetics Pedigree Solver | When several modes fit, the card names the likelier one only for a rare trait, by how many people bring the allele in | The method in the notes; the family alone does not prove it | `verdict` |
+| 2026-12-15 | Genetics Pedigree Solver | The steps play on their own until Back or Next is pressed | One tap shows the idea; the student can take over | `auto`, `go1` |
+| 2026-12-15 | Genetics Pedigree Solver | Every question, the opening card and a ruled out mode say "complete penetrance and no new mutation" (review) | Without them no family rules a mode out | `ASSUME` |
+| 2026-12-15 | Genetics Pedigree Solver | On a phone held sideways the modes stand in a column beside the family (review) | Family, modes and the reason fit on one screen | `sideways` |
+| 2026-12-15 | Genetics Chi-Square Lab | The offspring are kernels on an ear of corn, not peas | Kernels of one ear are the real thing students count for chi-square, and each is one offspring | `kernel`, `SETS` |
+| 2026-12-15 | Genetics Chi-Square Lab | Two tabs, 3 : 1 and 9 : 3 : 3 : 1; 1 : 2 : 1 (2 degrees of freedom) only in the table behind "?" | No common corn cross shows 1 : 2 : 1 on the ear | `SETS` |
+| 2026-12-15 | Genetics Chi-Square Lab | A false hypothesis is 2 : 1 (or 19 : 5 : 5 : 3) against 3 : 1 (9 : 3 : 3 : 1) | Close enough that 80 kernels usually miss it and 320 usually catch it | `alt` |
+| 2026-12-15 | Genetics Chi-Square Lab | Changing the true ratio or the sample size empties the trough; the takeaway line names the last result | Ears from two setups in one pile would mean nothing | `emptied`, `takeaway` |
+| 2026-12-15 | Genetics Chi-Square Lab | The curve never moves; the small ears shrink as more come in | The pile can then always be compared with the same curve | `rescale` |
+| 2026-12-15 | Genetics Chi-Square Lab | Test yourself opens on the whole test: one ear, five questions | The notes teach five steps on one set of counts | `steps` |
+| 2026-12-15 | Genetics Allele Frequencies | The population is a flock of chickens, black, blue-gray and white, on an island | Every genotype can be seen and counted, and newcomers and hawks make sense there | `KOL`, `drawBg` |
+| 2026-12-15 | Genetics Allele Frequencies | Four tabs, one push each; no screen with two pushes at once | One idea per screen; the notes compare the pushes one by one | `TAB` |
+| 2026-12-15 | Genetics Allele Frequencies | Mutation is not a tab; its size is stated behind "?" | It would move p by 0.00025 in 50 generations, so the line would look flat | `refHtml` |
+| 2026-12-15 | Genetics Allele Frequencies | Only Drift is random; elsewhere the 100 birds stand for a very large flock | Otherwise chance would blur every push | `push1` |
+| 2026-12-15 | Genetics Allele Frequencies | "Black and white" catches black half as hard as white | With equal losses p would start at its balance, 0.5, and nothing would move | `fitness` |
+| 2026-12-15 | Genetics Allele Frequencies | Runs end at generation 50; the main button then starts a new flock and keeps the old line | Fits a phone and shows every push but the slowest | `GENS` |
+| 2026-12-15 | Genetics Allele Frequencies (review) | On a phone the settings come after the graph; in Test yourself below 1000 px the picture comes after the verdict, before the working | The line that moves and the picture's answer were below the screen | `layout`, `seat` |
+| 2026-12-15 | Genetics Chromosome Lab | Two tabs, Meiosis and Rearrangements (Chapter 7); the carrier is picked inside the second tab | One idea a tab; a Chapter 1 student sees that the rest comes later | `tabs`, `kinds` |
+| 2026-12-15 | Genetics Chromosome Lab | A mistake is made by tapping the chromosomes that stick, not from a menu | The student does it, and sees which thing stayed together | `tapPair`, `tapSis` |
+| 2026-12-15 | Genetics Chromosome Lab | Any mix of mistakes is allowed in Explore; a gamete with one extra and one missing reads n + 1 − 1 | Free play; counting chromosomes alone would call it normal | `nLabel` |
+| 2026-12-15 | Genetics Chromosome Lab | "Run again" turns pairs at random; there is no button to flip a pair | Line-up is chance; fewer controls | `runAgain` |
+| 2026-12-15 | Genetics Chromosome Lab | Crossing over is not drawn in the Meiosis tab, and crossovers in the translocation cross are left out | The notes leave them out too; both are explained behind "?" | `refHtml` |
+| 2026-12-15 | Genetics Chromosome Lab | The four gametes of a carrier show right after pairing, before any crossover | They are all balanced, which is the point to compare with | `pairUp` |
+| 2026-12-15 | Genetics Chromosome Lab | One problem type for Chapter 1, five for Chapter 7; mixed by default, with the chapters named | The tool is linked from both chapters | `TYPES` |
+| 2026-12-15 | Genetics Chromosome Lab | On a phone the answers sit under the picture for every problem type | Every problem is read from the picture | `q.place` |
+| 2026-12-15 | Genetics Chromosome Lab | Review: below 1000 px the answer options fold away once answered and the verdict takes their place | The result is seen without hunting | `.cl-form.is-done` |
+| 2026-12-15 | Genetics Epistasis Lab | The student never picks a ratio: gene B gets a job (Next step, Same step, Blocks, Own color) and the middle compound a color, and the ratio follows | Brief: each ratio out of a cause, never a menu | `JOBS`, `tapMid` |
+| 2026-12-15 | Genetics Epistasis Lab | "Own color" (9 : 3 : 3 : 1 unchanged) added to the three arrangements asked for | Shows that the ratio changes only when groups look alike | Drop it from `JOBS` |
+| 2026-12-15 | Genetics Epistasis Lab | No complementation tab; suggested as its own small tool | Another question and another picture; it would need a second row of tabs | Build `complementation-tester` |
+| 2026-12-15 | Genetics Epistasis Lab | 9 : 6 : 1 from the notes is left out | It is about doses of color, not a step that works or not | Add a fifth job |
+| 2026-12-15 | Genetics Epistasis Lab | One invented poppy for every case; real examples (Labradors, sweet peas, shepherd's purse, squash) only behind "?" | One picture to learn; said to be invented | `refHtml` |
+| 2026-12-15 | Genetics Epistasis Lab | Gene B is always the gene with the extra job, so in 12 : 3 : 1 the covering gene is B. Review: the notes' table and figure now say the same | Genes A and B never change places on the picture; 12 : 3 : 1 and 13 : 3 are one pathway with another middle color | Notes table, `epistasis-regrouped.svg` |
+| 2026-12-15 | Genetics Epistasis Lab (review) | Parts typed as rounded decimals or percents (0.56, 56%) count as right | An honest rounding is not a mistake; whole number parts must still be exact | `gradeRatio` |
+| 2026-12-15 | Genetics Epistasis Lab | F2 or testcross is a small button on the picture | The notes teach both with the same groups | `tapCross` |
+| 2026-12-15 | Genetics Epistasis Lab | Problems are asked only when the counts fit one answer far better than every other | Every problem needs one right answer | `NEAR`, `FAR` |
+| 2026-12-15 | Genetics Lac Operon | One screen, no tabs: two sugar switches, an F′ switch and "repair everything" | One idea; every control acts on the same picture | `bar` |
+| 2026-12-15 | Genetics Lac Operon | A part is broken by tapping it; taps go round its alleles (I: plus, minus, superrepressor) | Direct, and the way back is the same tap | `tapPart`, `AL` |
+| 2026-12-15 | Genetics Lac Operon | Lactose counts as inducer in every strain, also Z− and Y− | The standard tables do; said in every problem it matters for and behind "?" | `state` |
+| 2026-12-15 | Genetics Lac Operon | Three levels only (off, low, high); two working copies do not add up | The notes use these three words | `state` |
+| 2026-12-15 | Genetics Lac Operon | "Find the mutation" never lists two strains that fit the table; "Tell two mutations apart" lists the twin and adds an F′ table that decides | One table of one copy cannot tell I− from Oc, or Is from P− | `genFind`, `genTwin` |
+| 2026-12-15 | Genetics Lac Operon | "Build the cell" accepts every chromosome that does it and says how many there are | Several genotypes give the same cell | `genMake`, `check` |
+| 2026-12-15 | Genetics Lac Operon | trp operon, attenuation and lacA mutants left out; lacA is drawn but cannot be tapped | A different idea; the notes' genotypes are I P O Z Y | Could be a second tool |
+| 2026-12-15 | Genetics Lac Operon | On a phone lacZ is labeled "β-gal" | The full word does not fit under its gene at 390 px; the tray below spells it out | `paintParts` |
+| 2026-12-15 | Genetics Lac Operon (review) | "Tell two mutations apart" never offers "no mutation" | The stem says there is one | `genTwin` |
+| 2026-12-15 | Genetics Lac Operon (review) | On a short screen the F′ row leaves out the words under its parts | They stand right above it on the chromosome; two copies did not fit | `G.tight` |
+| 2026-12-15 | Genetics Lac Operon (review) | "Show me how" switches lactose and the F′ copy off first; broken parts stay | Its steps switch them on | `startTour` |
+| 2026-12-15 | Genetics Three-Point Mapper | Two tabs: Slide the genes (map to offspring) and Read the counts (offspring to map) | They are two ideas; one screen for both was crowded | `setTab` |
+| 2026-12-15 | Genetics Three-Point Mapper | Sliding a gene re-sorts the same offspring instead of emptying the jars | The student sees the piles change, not a new sample | `classAt`, `recount` |
+| 2026-12-15 | Genetics Three-Point Mapper | The rarest pair is marked only when it is the rarest in the sample | Chance can hide it, and the label must never be wrong | `rarePair` |
+| 2026-12-15 | Genetics Three-Point Mapper | Explore has no interference control; interference is worked out in Read the counts and Test yourself | One idea per tab | Add a setting to `mapOf` (`coin`) |
+| 2026-12-15 | Genetics Three-Point Mapper | An invented plant with petal color (R), center (D) and petal edge (T) | All three traits must show in one small flower | `GENES` |
+| 2026-12-15 | Genetics Three-Point Mapper | Problems use 500 or 1,000 offspring, never 2,000 | One drawn flower is one offspring, and 2,000 were too small to see | `makeCounts` |
+| 2026-12-15 | Genetics Three-Point Mapper | The registered blurb now says slide, watch, read | It described sorting, which the tool does not ask | `genetics/data/pages.json` |
+| 2026-12-15 | Genetics Three-Point Mapper | A distance typed as a whole number (20 for 20.4) is asked again for one decimal, not marked wrong | Forgiving input; the method was right | `gradeDist` |

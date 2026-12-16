@@ -1,0 +1,60 @@
+<p>A woman had a brother with a serious recessive condition. She is healthy, and she wants to know the risk for her own children. You have no test result, only the family. That is enough to give her a number. This page shows you how to get it: find what is certain, put a chance on each uncertain step, and multiply along the path from the affected person to the child.</p>
+
+<h2>The first number: 2/3</h2>
+<p>Her brother was <i>aa</i> and her parents are unaffected, so both parents are <i>Aa</i>. The children of <i>Aa</i> × <i>Aa</i> are 1/4 <i>AA</i>, 1/2 <i>Aa</i> and 1/4 <i>aa</i>. Is her <b>carrier probability</b>, the chance that she is <i>Aa</i>, 1/2?</p>
+<p>No, because you know one more thing. She is healthy, so she is not <i>aa</i>.</p>
+<figure id="fig-twothirds" data-fig="pedigree-probability-two-thirds"><figcaption>Cross out what you know is false, then count again. Two of the three boxes that are left are carriers.</figcaption></figure>
+<p>$$\frac{1}{2} \div \frac{3}{4} = \frac{2}{3}$$</p>
+<p>You met this number in the last chapter as the share of heterozygotes among the purple plants of a 3:1 ratio. It is the same idea. Use it only when all three of these are true: both parents are carriers, the person is unaffected, and you know nothing else about the person's genotype.</p>
+
+<h2>Other people, other numbers</h2>
+<table class="compare">
+<thead><tr><th>The unaffected person is ...</th><th>Chance of being a carrier</th></tr></thead>
+<tbody>
+<tr><th>the parent or the child of an affected person</th><td>1</td></tr>
+<tr><th>the brother or sister of an affected person (parents unaffected)</th><td>2/3</td></tr>
+<tr><th>the child of a known carrier and a person without the allele</th><td>1/2</td></tr>
+<tr><th>the child of someone who is a carrier with chance <i>p</i>, and a person without the allele</th><td><i>p</i> × 1/2</td></tr>
+<tr><th>a person with no family history</th><td>the share of carriers in the population</td></tr>
+</tbody>
+</table>
+<p>Do not learn this as a list. Each row takes one line of reasoning from the genotypes.</p>
+
+<h2>Multiply along the path</h2>
+<p>For the child to be affected, several things must all happen. Each one is a step, and "and" means multiply.</p>
+<figure id="fig-chain" data-fig="pedigree-probability-chain"><figcaption>Start at the affected person and walk down to the child. Each uncertain step gets a fraction.</figcaption></figure>
+<p>In the figure the affected person is the uncle of the father. His sister is a carrier with chance 2/3. Her husband comes from outside and is taken as <i>AA</i>. If she is a carrier, she gave the allele to her son with chance 1/2. The son's partner is a carrier by a test, so her chance is 1. If both parents are carriers, their child is affected with chance 1/4.</p>
+<p>$$\frac{2}{3} \times \frac{1}{2} \times 1 \times \frac{1}{4} = \frac{1}{12}$$</p>
+<div class="worked">
+<p><b>Worked problem: both sides at once.</b> One form of albinism, with very little pigment in skin, hair and eyes, is autosomal recessive. Noor's aunt, the sister of her mother, has it. So did Adam's grandfather, the father of his father. Nobody else in either family is affected. Noor's father, Adam's mother and that grandfather's wife do not carry the allele. What is the chance that Noor and Adam's child has the condition?</p>
+<p><b>1. What is certain?</b> Noor's grandparents on her mother's side are both carriers. Adam's father got an <i>a</i> from his affected father and is unaffected, so he is a carrier: 1.</p>
+<p><b>2. Noor's mother.</b> Unaffected sister of an affected person: 2/3.</p>
+<p><b>3. Noor.</b> Her mother is a carrier and passed it on: $\frac{2}{3} \times \frac{1}{2} = \frac{1}{3}$.</p>
+<p><b>4. Adam.</b> His father passed it on: $1 \times \frac{1}{2} = \frac{1}{2}$.</p>
+<p><b>5. The child.</b> Both are carriers, and both pass it on: $\frac{1}{3} \times \frac{1}{2} \times \frac{1}{4} = \frac{1}{24}$.</p>
+<p><b>6. Check the size.</b> Two known carriers would have 1/4. This is smaller, as it should be, because neither parent is known to carry it.</p>
+</div>
+
+<h2>When a relative's health adds nothing</h2>
+<p>Why is it 2/3 for Noor's mother and plain 1/2 for the step to Noor? Noor's mother had two carrier parents, so she could have been affected, and her health ruled something out. Noor had one parent without the allele. She could not have been affected, so "Noor is healthy" tells you nothing new. Ask each time: <b>could this person have been <i>aa</i>?</b> If yes, take out that quarter. If no, leave the 1/2 alone.</p>
+
+<h2>Partners from outside the family</h2>
+<p>A partner with no family history may still carry the allele. If you are told the share of carriers in the population, use it. The share depends on ancestry. For cystic fibrosis it is about 1 in 25 in people of northern European descent and lower in most other groups. If you are told to assume that outsiders do not carry a rare allele, use 0.</p>
+<p>When the parents are related, the partner is not an outsider. The same allele may have come down two paths from one ancestor, so follow each path.</p>
+
+<h2>Dominant conditions</h2>
+<p>These are shorter. With complete penetrance, an unaffected person does not have the allele, so there are no hidden carriers. An affected person with one unaffected parent is heterozygous, and each child has a chance of 1/2.</p>
+<div class="worked">
+<p><b>Worked problem: a dominant condition over two generations.</b> A woman has piebaldism, which is autosomal dominant. Assume complete penetrance. Her father had it and her mother does not. Her partner is unaffected. What is the chance that a child of hers is affected? What is the chance that a child is affected and then passes it to a child of their own, with an unaffected partner?</p>
+<p><b>1. Her genotype.</b> Her mother is <i>bb</i>, so she is <i>Bb</i>.</p>
+<p><b>2. Her child.</b> <i>Bb</i> × <i>bb</i>: 1/2.</p>
+<p><b>3. The grandchild.</b> The child has the allele (1/2) and passes it on (1/2): $\frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using 1/2 for the healthy sibling.</b> Being healthy rules out <i>aa</i>, so it is 2/3.</li>
+<li><b>Using 2/3 for everyone in an affected family.</b> It is for the unaffected child of two carriers, and for nobody else.</li>
+<li><b>Forgetting the last 1/4.</b> "Both parents are carriers" is not yet "the child is affected".</li>
+<li><b>Changing the odds after an affected child.</b> If both parents are known carriers, the next child has a chance of 1/4, whatever came before.</li>
+</ul>

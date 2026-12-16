@@ -1,0 +1,83 @@
+{
+ "topic": "transformation-transduction",
+ "hook": "A virus attacks a bacterium, copies itself, and packs the copies into new heads. Once in a while it makes a mistake and packs a piece of the bacterium instead. The next cell it attacks is not killed. It gets a present: dozens of genes from a stranger. Geneticists have used this mistake for 70 years to find out which genes are neighbors.",
+ "prereq": [
+  {
+   "q": "A linear piece of DNA has entered a bacterium. How does it become a lasting part of the chromosome?",
+   "options": [
+    "It is copied by itself",
+    "Two crossovers swap it in",
+    "One crossover joins it on"
+   ],
+   "correct": 1,
+   "why": "An even number of crossovers keeps the circle closed.",
+   "review": "conjugation"
+  },
+  {
+   "q": "Why can interrupted mating not order two genes that are half a minute apart?",
+   "options": [
+    "Such genes do not enter the cell",
+    "Entry times are good to about a minute",
+    "Such genes are on plasmids"
+   ],
+   "correct": 1,
+   "why": "Close genes need a method that moves short pieces.",
+   "review": "interrupted-mating"
+  },
+  {
+   "q": "In a three-point cross, which class shows the middle gene?",
+   "options": [
+    "The most common one",
+    "The rarest one",
+    "The one with equal numbers"
+   ],
+   "correct": 1,
+   "why": "It needs two crossovers at once, and they switch only the middle gene.",
+   "review": "three-point-crosses"
+  }
+ ],
+ "figure": {
+  "figure": "transformation-transduction-steps",
+  "caption": "A phage head with the wrong contents carries donor genes into a recipient."
+ },
+ "chain": [
+  {
+   "cause": "A fragment or a phage head holds a limited length of DNA",
+   "effect": "only genes close together can arrive in one piece"
+  },
+  {
+   "cause": "Two genes often arrive together",
+   "effect": "their cotransduction frequency is high and they are close"
+  },
+  {
+   "cause": "Two genes never arrive together",
+   "effect": "they are farther apart than one piece is long"
+  },
+  {
+   "cause": "Getting both outer genes without the middle one takes four crossovers",
+   "effect": "the rarest class shows which gene is in the middle"
+  }
+ ],
+ "ideas": [
+  "<b>Transformation:</b> a competent cell takes up free DNA. <b>Transduction:</b> a phage carries the DNA.",
+  "<b>Cotransduction frequency</b> = colonies with both donor genes ÷ all selected colonies.",
+  "High means close. This is the opposite direction from recombination frequency.",
+  "For three genes, find the rarest class. The gene that differs from the other two there is in the middle.",
+  "Generalized transduction can move any gene. Specialized moves only the neighbors of one insertion site."
+ ],
+ "misconception": {
+  "wrong": "Genes with a high cotransduction frequency are far apart, just like genes with a high recombination frequency.",
+  "right": "The opposite. Cotransduction counts genes that stay together, and recombination counts genes that come apart."
+ },
+ "check": [
+  "gen-transformation-transduction-2",
+  "gen-transformation-transduction-5",
+  "gen-transformation-transduction-6",
+  "gen-transformation-transduction-9",
+  "gen-transformation-transduction-10",
+  "gen-transformation-transduction-13",
+  "gen-transformation-transduction-15",
+  "gen-transformation-transduction-19"
+ ],
+ "summary": "Short pieces of DNA reach bacteria as free DNA (transformation) or inside phages (transduction). Because the pieces are short, two genes arrive together only if they are close, and the closer they are the more often it happens. Cotransduction frequencies order genes that conjugation cannot separate, and the rarest class in a three-gene experiment shows the middle gene."
+}

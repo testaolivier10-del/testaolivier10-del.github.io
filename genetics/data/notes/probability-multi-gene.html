@@ -1,0 +1,86 @@
+<p>Suppose you cross <i>Aa Bb Dd Ee</i> with <i>Aa Bb Dd Ee</i> and want the chance of an <i>aa bb dd ee</i> offspring. A Punnett square would need 16 rows and 16 columns. Here is the same answer in one line: $\frac{1}{4} \times \frac{1}{4} \times \frac{1}{4} \times \frac{1}{4} = \frac{1}{256}$. This page gives you the two rules behind that line, shows when to use each, and turns them into a routine for crosses of any size.</p>
+
+<h2>"And" means multiply</h2>
+<p>The <b>product rule</b>: if two events are independent, the chance that both happen is the product of their chances. Independent means that one event does not change the chance of the other. You have used this already. An <i>Rr</i> plant gives an <i>r</i> egg with chance 1/2, and an <i>r</i> pollen nucleus with chance 1/2, so an <i>rr</i> seed has chance $\frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$.</p>
+<p>In genetics the rule applies in two places:</p>
+<ul>
+<li><b>Different genes in one offspring</b>, when the genes assort independently: <i>aa</i> <b>and</b> <i>bb</i>.</li>
+<li><b>Different offspring of the same parents</b>: the first child is affected <b>and</b> the second is affected. Each child is a fresh draw.</li>
+</ul>
+
+<h2>"Or" means add, if the outcomes cannot overlap</h2>
+<p>The <b>sum rule</b>: if two outcomes cannot happen together, the chance of one <b>or</b> the other is the sum of their chances. In <i>Aa</i> × <i>Aa</i>, an offspring is homozygous if it is <i>AA</i> or <i>aa</i>. No offspring is both, so the chance is $\frac{1}{4} + \frac{1}{4} = \frac{1}{2}$.</p>
+<p>The condition matters. What is the chance that an offspring of <i>Aa Bb</i> × <i>Aa Bb</i> shows at least one recessive phenotype? Adding 1/4 for <i>aa</i> and 1/4 for <i>bb</i> gives 1/2, which is too much, because an <i>aa bb</i> offspring is in both groups and was counted twice. The right answer is $\frac{1}{4} + \frac{1}{4} - \frac{1}{16} = \frac{7}{16}$.</p>
+
+<h2>"At least one" means 1 minus none</h2>
+<p>There is a quicker way to that 7/16. The only offspring left out are those with no recessive phenotype, <i>A_ B_</i>, with chance $\frac{3}{4} \times \frac{3}{4} = \frac{9}{16}$. Everything else is $1 - \frac{9}{16} = \frac{7}{16}$.</p>
+<p>Use this every time you read "at least one". List what you would have to see for <b>none</b>, multiply, and subtract from 1.</p>
+<div class="worked">
+<p><b>Worked problem: at least one.</b> Two unaffected parents are both heterozygous for the recessive allele that causes cystic fibrosis. They plan three children. What is the chance that at least one is affected?</p>
+<p><b>1. One child:</b> affected 1/4, unaffected 3/4.</p>
+<p><b>2. None affected:</b> the first and the second and the third are unaffected: $\frac{3}{4} \times \frac{3}{4} \times \frac{3}{4} = \frac{27}{64}$.</p>
+<p><b>3. At least one:</b> $1 - \frac{27}{64} = \frac{37}{64}$, about 58%.</p>
+<p>Adding 1/4 three times would give 3/4. That is wrong, because the three events can happen together.</p>
+</div>
+
+<h2>Branch diagrams</h2>
+<p>When you need every class of offspring, draw a <b>branch diagram</b>. Take one gene at a time, split into its outcomes, and write the chance on each branch. Multiply along a path. If you want a group of outcomes, add the ends of their paths.</p>
+<figure id="fig-branches" data-fig="probability-multi-gene-branches"><figcaption><i>Aa Bb Dd</i> × <i>aa Bb Dd</i>. Eight phenotype classes without a 32-box square.</figcaption></figure>
+<p>The ends always add to 1. That check takes ten seconds and catches most mistakes.</p>
+
+<h2>Gene by gene: the general method</h2>
+<p>Usually you need only one or two classes, and then you can skip the drawing.</p>
+<ol>
+<li>Write the cross for each gene in its own row.</li>
+<li>Next to each row write the chance of the result you want. These are the only values you need: 1/4, 1/2, 3/4, 1 and 0.</li>
+<li>Multiply down the column.</li>
+<li>If more than one class counts as a success, do each one and add.</li>
+</ol>
+<div class="worked">
+<p><b>Worked problem: five genes.</b> Parents are <i>Aa Bb DD Ee gg</i> and <i>Aa bb Dd Ee Gg</i>, and all five genes assort independently. What is the chance that an offspring is <i>aa Bb Dd</i>, with the dominant phenotype for <i>E</i> and for <i>G</i>?</p>
+<table class="compare">
+<thead><tr><th>Cross</th><th>Wanted</th><th>Chance</th></tr></thead>
+<tbody>
+<tr><th><i>Aa</i> × <i>Aa</i></th><td><i>aa</i></td><td>1/4</td></tr>
+<tr><th><i>Bb</i> × <i>bb</i></th><td><i>Bb</i></td><td>1/2</td></tr>
+<tr><th><i>DD</i> × <i>Dd</i></th><td><i>Dd</i></td><td>1/2</td></tr>
+<tr><th><i>Ee</i> × <i>Ee</i></th><td><i>E_</i></td><td>3/4</td></tr>
+<tr><th><i>gg</i> × <i>Gg</i></th><td><i>G_</i></td><td>1/2</td></tr>
+</tbody>
+</table>
+<p>Multiply: $\frac{1}{4} \times \frac{1}{2} \times \frac{1}{2} \times \frac{3}{4} \times \frac{1}{2} = \frac{3}{128}$, about 2.3%.</p>
+</div>
+<p>Read the question closely at step 2. <i>Aa</i> has chance 1/2, but the dominant phenotype <i>A_</i> has chance 3/4. Mixing up genotype and phenotype is the most common way to lose the point.</p>
+
+<h2>Counting the classes</h2>
+<p>"How many kinds" questions use the same idea: multiply the number of kinds for each gene.</p>
+<table class="compare">
+<caption>A plant heterozygous for <i>n</i> genes that self-fertilizes, with complete dominance</caption>
+<thead><tr><th>Heterozygous genes</th><th>Kinds of gametes</th><th>Offspring genotypes</th><th>Offspring phenotypes</th></tr></thead>
+<tbody>
+<tr><th>1</th><td>2</td><td>3</td><td>2</td></tr>
+<tr><th>2</th><td>4</td><td>9</td><td>4</td></tr>
+<tr><th>3</th><td>8</td><td>27</td><td>8</td></tr>
+<tr><th>4</th><td>16</td><td>81</td><td>16</td></tr>
+<tr><th>5</th><td>32</td><td>243</td><td>32</td></tr>
+<tr><th><i>n</i></th><td>$2^n$</td><td>$3^n$</td><td>$2^n$</td></tr>
+</tbody>
+</table>
+<p>A full Punnett square would need $4^n$ boxes: 64 for three genes and 1,024 for five.</p>
+<ul>
+<li><b>Gametes of one parent:</b> $2^n$, where <i>n</i> counts only its <b>heterozygous</b> genes. <i>Aa BB Dd</i> makes 4 kinds, not 8.</li>
+<li><b>Genotypes of offspring:</b> 3 for each <i>Aa</i> × <i>Aa</i>, 2 for <i>Aa</i> × <i>aa</i> or <i>AA</i> × <i>Aa</i>, and 1 for two homozygotes.</li>
+<li><b>Phenotypes of offspring:</b> 2 for each gene that can give a recessive offspring, and 1 for each gene that cannot.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: counting.</b> For <i>Aa Bb DD</i> × <i>Aa bb Dd</i>, how many genotypes and phenotypes are possible among the offspring?</p>
+<p><b>Genotypes:</b> <i>Aa</i> × <i>Aa</i> gives 3, <i>Bb</i> × <i>bb</i> gives 2, <i>DD</i> × <i>Dd</i> gives 2. $3 \times 2 \times 2 = 12$.</p>
+<p><b>Phenotypes:</b> 2 for the first gene, 2 for the second, and 1 for the third, because every offspring gets a <i>D</i>. $2 \times 2 \times 1 = 4$.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Adding for "and".</b> If your answer is above 1, this is almost always why.</li>
+<li><b>Expecting one affected child in four.</b> A 1/4 chance for each child leaves $\left(\frac{3}{4}\right)^{4} = 0.32$, about a third of families of four, with none.</li>
+<li><b>Using 3:1 for every gene.</b> Check each parent. <i>Bb</i> × <i>bb</i> gives 1/2, and <i>BB</i> × <i>Bb</i> gives no recessive offspring.</li>
+</ul>

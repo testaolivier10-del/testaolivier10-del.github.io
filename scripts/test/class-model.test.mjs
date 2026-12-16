@@ -95,7 +95,8 @@ test('every class course points at a curriculum file and a question folder that 
     // No AP® on a course that is not AP.
     if (c.ap === false) assert.doesNotMatch(c.name, /AP/, k);
   }
-  assert.deepEqual([...M.ORDER.slice(-3)], ['nremt', 'ochem', 'anp']);
+  // The non-AP courses come last, in the order they launched.
+  assert.deepEqual([...M.ORDER.slice(-4)], ['nremt', 'ochem', 'anp', 'genetics']);
 });
 
 test('mastery status: every topic at the target with at least min answers since it opened (v2)', () => {

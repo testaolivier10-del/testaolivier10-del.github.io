@@ -1,0 +1,711 @@
+{
+ "stimuli": {
+  "genes-alleles-chromosomes-s1": {
+   "kind": "quantitative",
+   "title": "Three genes in three salamander tissues",
+   "invented": true,
+   "text": "A team tests cells from one salamander. First they measure the DNA: how many copies of each gene a cell holds. Then they measure the RNA made from each gene, which shows how much the gene is being used. (Salamander red blood cells keep their nuclei.)",
+   "table": {
+    "caption": "Gene copies and RNA in one salamander (invented data for practice)",
+    "cols": [
+     "Cells from",
+     "Copies of each gene per cell",
+     "RNA from the lens protein gene",
+     "RNA from the hemoglobin gene",
+     "RNA from the mucus gene"
+    ],
+    "rows": [
+     [
+      "Eye lens",
+      "2",
+      "4,100",
+      "0",
+      "2"
+     ],
+     [
+      "Skin",
+      "2",
+      "0",
+      "3",
+      "2,700"
+     ],
+     [
+      "Young red blood cells",
+      "2",
+      "0",
+      "5,900",
+      "0"
+     ]
+    ]
+   }
+  },
+  "genes-alleles-chromosomes-s2": {
+   "kind": "quantitative",
+   "title": "Wing spots in six beetles",
+   "invented": true,
+   "text": "A beetle species has one gene for wing spots with three alleles, <i>S</i><sup>1</sup>, <i>S</i><sup>2</sup> and <i>S</i><sup>3</sup>. Each beetle has two copies of the gene. The raised numbers are only labels.",
+   "table": {
+    "caption": "Genotype and number of wing spots (invented data for practice)",
+    "cols": [
+     "Beetle",
+     "Genotype",
+     "Spots"
+    ],
+    "rows": [
+     [
+      "1",
+      "<i>S</i><sup>1</sup><i>S</i><sup>1</sup>",
+      "4"
+     ],
+     [
+      "2",
+      "<i>S</i><sup>1</sup><i>S</i><sup>2</sup>",
+      "4"
+     ],
+     [
+      "3",
+      "<i>S</i><sup>2</sup><i>S</i><sup>2</sup>",
+      "0"
+     ],
+     [
+      "4",
+      "<i>S</i><sup>1</sup><i>S</i><sup>3</sup>",
+      "4"
+     ],
+     [
+      "5",
+      "<i>S</i><sup>3</sup><i>S</i><sup>3</sup>",
+      "2"
+     ],
+     [
+      "6",
+      "<i>S</i><sup>2</sup><i>S</i><sup>3</sup>",
+      "2"
+     ]
+    ]
+   }
+  },
+  "genes-alleles-chromosomes-s3": {
+   "kind": "quantitative",
+   "title": "Can one gut cell nucleus build a whole frog?",
+   "source": "Gurdon 1962, Journal of Embryology and Experimental Morphology 10: 622",
+   "text": "John Gurdon took nuclei from the gut lining of feeding tadpoles. He put each one into a frog egg whose own nucleus had been destroyed. As a comparison he did the same with nuclei from very young embryos, whose cells have no special job yet. The donor nuclei carried a visible mark that the eggs did not have.",
+   "table": {
+    "caption": "Eggs that became normal feeding tadpoles (Gurdon, 1962)",
+    "cols": [
+     "Source of the nucleus",
+     "Nuclei transferred",
+     "Normal feeding tadpoles"
+    ],
+    "rows": [
+     [
+      "Gut lining of tadpoles",
+      "726",
+      "10"
+     ],
+     [
+      "Very young embryos",
+      "279",
+      "100"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-genes-alleles-chromosomes-1",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A scientist takes the nucleus of a cell from a person's liver and the nucleus of a cell from the same person's skin. How do the genes in the two nuclei compare?",
+   "options": [
+    "The liver nucleus holds liver genes and the skin nucleus holds skin genes",
+    "They carry the same genes but have different ones in use",
+    "They carry the same genes with different alleles of each one",
+    "The skin nucleus has fewer genes because skin cells do simpler work"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both cells come from one fertilized egg, and every division copied all of its DNA. A liver cell and a skin cell look different because they use different genes, not because they carry different ones.",
+    "options": [
+     "This is the most common mix-up. Cells do not sort the genes among themselves; each one gets the full set.",
+     "Right: the set of genes is shared. Which genes are read differs.",
+     "Alleles come from the fertilized egg too, so both cells have the same alleles (apart from rare new mutations).",
+     "The number of genes does not depend on the job. Genes not needed stay in the nucleus, unread."
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-2",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two copies of chromosome 7 carry the <i>CFTR</i> gene at the same place. One copy has the usual version of the gene and the other has a version missing three letters of DNA. Which description is right?",
+   "options": [
+    "Two loci with one allele each",
+    "One locus with two alleles",
+    "One allele with two loci",
+    "Two genes at one locus"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The place is the locus, and it is the same on both copies. The two versions of the gene found there are two alleles.",
+    "options": [
+     "There is one place, seen on two copies of the same chromosome. Different versions do not make it two places.",
+     "Right: one place on the chromosome, two versions of the DNA there.",
+     "This swaps the words. The locus is the place, and the allele is the version.",
+     "Both versions are the same gene, with the same job. A small change in the DNA makes a new allele, not a new gene."
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-3",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion fits the whole table?",
+   "stimulus": "genes-alleles-chromosomes-s1",
+   "options": [
+    "The tissues differ in which genes they use, not in which genes they have",
+    "Each tissue keeps the gene it needs and discards the other two",
+    "Each tissue makes extra copies of the gene that it needs",
+    "The three genes are alleles of one gene that is read in three ways"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read the DNA column and the RNA columns separately. The DNA column is the same for every tissue. The RNA columns are not.",
+    "options": [
+     "Right: 2 copies of every gene everywhere, but one busy gene per tissue.",
+     "If that were so, the copies per cell would be 0 for the discarded genes. They are 2.",
+     "The busy gene has 2 copies, the same as the quiet ones. It is the RNA that goes up.",
+     "They make three different proteins from three different loci. Alleles are versions of one gene at one locus."
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-4",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "numeric",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "The team next tests a nerve cell from the same salamander. Its nerve cells make no lens protein. How many copies of the lens protein gene should a nerve cell hold?",
+   "stimulus": "genes-alleles-chromosomes-s1",
+   "why": {
+    "correct": "Every body cell of this animal carries the same genes, so the answer is the same as for the other tissues: 2, one from each parent. Not using a gene does not remove it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "A gene that is not used is still there. The skin cells in the table make no lens RNA, and they still have 2 copies."
+     },
+     {
+      "value": 1,
+      "why": "One copy came from each parent, so a body cell has 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-5",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The team wants to read the DNA of the hemoglobin gene, to see whether this salamander has a rare allele of it. Only a skin sample is left. Can they use it?",
+   "stimulus": "genes-alleles-chromosomes-s1",
+   "options": [
+    "Yes, because skin cells make a little hemoglobin RNA",
+    "No, because skin cells do not make hemoglobin",
+    "No, because skin cells could have different alleles from blood cells",
+    "Yes, because skin cells carry both copies of the hemoglobin gene"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The test reads DNA. Skin cells hold both copies of the hemoglobin gene even though they make almost no RNA from it. This is why a cheek swab can show which hemoglobin alleles a person carries.",
+    "options": [
+     "The answer is yes, but not for this reason. The test reads DNA, so it would work with no RNA at all.",
+     "Skin cells make no hemoglobin, but they still hold the gene, and the allele is in the gene.",
+     "Both came from the same fertilized egg by copying, so their alleles match.",
+     "Right: a DNA test does not need the gene to be in use."
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-6",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which result, if it had appeared in the table, would support the idea that lens cells lose the genes they do not use?",
+   "stimulus": "genes-alleles-chromosomes-s1",
+   "options": [
+    "Lens cells with 0 RNA from the hemoglobin gene",
+    "Lens cells with 2 copies of the mucus gene",
+    "Lens cells with more lens RNA than mucus RNA",
+    "Lens cells with 0 copies of the hemoglobin gene"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The idea is about DNA, so it can be tested only in the DNA column. Losing a gene means having 0 copies of it.",
+    "options": [
+     "The table shows this already. It says the gene is quiet, not that it is gone.",
+     "That is what a cell that kept the gene would show.",
+     "This compares how much two genes are used. It says nothing about which genes are present.",
+     "Right: that would be a gene gone from the DNA."
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-7",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "At one locus a mouse got allele <i>D</i> from its mother and allele <i>D</i> from its father. At a second locus it got <i>e</i> from its mother and <i>E</i> from its father. How do you describe the mouse?",
+   "options": [
+    "Heterozygous at the first locus and homozygous at the second",
+    "Heterozygous at both loci, since each allele has its own parent",
+    "Homozygous at the first locus and heterozygous at the second",
+    "Homozygous at both loci, since each locus has one gene"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the two alleles at one locus at a time. Two of the same is homozygous. Two different ones is heterozygous. The parents that gave them make no difference.",
+    "options": [
+     "This reverses the words. \"Homo\" means same, \"hetero\" means different.",
+     "In nearly every case one allele comes from each parent. The question is whether the two alleles match.",
+     "Right: <i>DD</i> has two matching alleles, and <i>Ee</i> has two different ones.",
+     "Each locus does have one gene, but its two copies can carry different alleles, as <i>E</i> and <i>e</i> do here."
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-8",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two tulips of the same variety grow in different gardens. Their DNA is identical. One is 45 cm tall and the other is 28 cm. What differs between them?",
+   "options": [
+    "The genotype, because plants that look different have different alleles",
+    "Both, because the genotype changes to match the garden",
+    "The phenotype, because light, water and soil also affect height",
+    "The locus of the height genes, which moves with growth"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Genotype is which alleles a plant has, and the DNA is identical. Phenotype is what you can observe or measure, and height differs. Phenotype depends on the genotype and the environment together.",
+    "options": [
+     "Plants can look different with the same alleles. The question says the DNA is identical.",
+     "Growing conditions do not rewrite the alleles. They change how the plant develops.",
+     "Right: one genotype can give different phenotypes in different places.",
+     "A gene keeps its place on the chromosome as the plant grows."
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-9",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many copies of the allele <i>S</i><sup>1</sup> are there in all six beetles together?",
+   "stimulus": "genes-alleles-chromosomes-s2",
+   "why": {
+    "correct": "A homozygote has two copies and a heterozygote one. Beetle 1 has 2, beetle 2 has 1 and beetle 4 has 1: 2 + 1 + 1 = 4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      1,
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "That is the number of beetles that carry it. Beetle 1 is homozygous, so it has two copies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-10",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which two beetles show that the same phenotype can come from different genotypes?",
+   "stimulus": "genes-alleles-chromosomes-s2",
+   "options": [
+    "Beetles 2 and 4",
+    "Beetles 3 and 6",
+    "Beetles 1 and 5",
+    "Beetles 2 and 6"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Look for two rows with the same number of spots and different alleles. Beetles 2 and 4 both have 4 spots, with genotypes <i>S</i><sup>1</sup><i>S</i><sup>2</sup> and <i>S</i><sup>1</sup><i>S</i><sup>3</sup>.",
+    "options": [
+     "Right: 4 spots each, from two different genotypes.",
+     "Their genotypes differ, but so do their phenotypes: 0 spots and 2 spots.",
+     "Both are homozygous, but for different alleles, and their spots differ (4 and 2).",
+     "These share the allele <i>S</i><sup>2</sup>, but one has 4 spots and the other 2."
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-11",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One beetle can have only two alleles of this gene. How many different genotypes can the whole species have, with these three alleles?",
+   "stimulus": "genes-alleles-chromosomes-s2",
+   "why": {
+    "correct": "Three homozygotes (1 with 1, 2 with 2, 3 with 3) and three heterozygotes (1 with 2, 1 with 3, 2 with 3): 3 + 3 = 6. The table happens to show each one once."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      {
+       "fn": "choose",
+       "args": [
+        3,
+        2
+       ]
+      }
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That counts <i>S</i><sup>1</sup><i>S</i><sup>2</sup> and <i>S</i><sup>2</sup><i>S</i><sup>1</sup> as two genotypes. The order does not matter, so they are the same."
+     },
+     {
+      "value": 3,
+      "why": "That counts only the homozygotes or only the heterozygotes. Add both kinds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-12",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You catch a new beetle of this species. It has 2 spots. What can you say about its genotype?",
+   "stimulus": "genes-alleles-chromosomes-s2",
+   "options": [
+    "It has at least one <i>S</i><sup>3</sup> and no <i>S</i><sup>1</sup>",
+    "It is <i>S</i><sup>3</sup><i>S</i><sup>3</sup>, because 2 spots is the form that goes with that allele",
+    "It is heterozygous, because 2 is between 0 and 4",
+    "Nothing, because spots are a phenotype and not a genotype"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Find every row with 2 spots: <i>S</i><sup>3</sup><i>S</i><sup>3</sup> and <i>S</i><sup>2</sup><i>S</i><sup>3</sup>. Both have an <i>S</i><sup>3</sup> allele, and neither has <i>S</i><sup>1</sup>. The phenotype narrows the genotype down but does not settle it.",
+    "options": [
+     "Right: two genotypes fit, and these two facts are true of both.",
+     "Beetle 5 is <i>S</i><sup>3</sup><i>S</i><sup>3</sup>, but beetle 6 has 2 spots as well, with one <i>S</i><sup>2</sup>.",
+     "Beetle 5 has 2 spots and is homozygous. Being in the middle proves nothing here.",
+     "They are a phenotype, but each phenotype in the table goes with some genotypes and not others."
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-13",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A catalog of fruit fly strains lists one strain as \"wild-type for body color\". What does that tell you?",
+   "options": [
+    "It was caught outdoors and has not been bred in a laboratory",
+    "Its body color is the form found most often in nature",
+    "It has no mutations anywhere in its DNA",
+    "It is healthier than strains with another body color"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Wild-type is the form that is most common in natural populations, chosen as the standard for comparison. It is a reference point, not a grade.",
+    "options": [
+     "Most wild-type strains have lived in laboratories for many years. The word describes the trait, not the address.",
+     "Right: the usual form in nature is the standard that other forms are compared with.",
+     "Every strain differs from others at many places. The label here is about body color.",
+     "Common does not mean healthy. Some rare forms do no harm at all."
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-14",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A human body cell has 46 chromosomes. Two of them are the pair that differs between most males and females. How many autosomes does the cell have?",
+   "why": {
+    "correct": "Autosomes are all the chromosomes apart from that pair: 46 − 2 = 44. They are chromosomes 1 to 22, two copies of each."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      46,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "That is the number of kinds of autosome. A body cell has two copies of each kind, so 44."
+     },
+     {
+      "value": 23,
+      "why": "That is half of all 46 chromosomes. Autosomes are the 46 without the last pair."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-15",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You compare ten loci in one person. She is heterozygous at 3 of them and homozygous at 7. How many different alleles do you find, counted over all ten loci?",
+   "why": {
+    "correct": "A heterozygous locus shows 2 alleles and a homozygous one shows 1: 3 × 2 + 7 × 1 = 13."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        3,
+        2
+       ]
+      },
+      7
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That counts every copy. At the 7 homozygous loci both copies are the same allele, so each adds 1."
+     },
+     {
+      "value": 10,
+      "why": "That is one allele per locus. At the 3 heterozygous loci there are two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-16",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements are true of two alleles of one gene? Select all that are true.",
+   "options": [
+    "They sit at the same locus",
+    "Their DNA differs, sometimes at one letter",
+    "They can lead to the same phenotype",
+    "They sit on two different kinds of chromosome",
+    "They are found in different tissues of one body",
+    "They make proteins with unrelated jobs"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Alleles are versions of one gene. They share a place and differ in DNA, sometimes by a single letter, and the difference may or may not show.",
+    "options": [
+     "True: the locus is the place of the gene, whichever version is there.",
+     "True: any difference in the DNA makes a different allele.",
+     "True: some DNA changes have no effect that you can see.",
+     "False: the same gene is at the same place on the same kind of chromosome.",
+     "False: every tissue has the same two copies of the gene.",
+     "False: they are versions of one gene. A changed protein may work worse or not at all, but it is the same protein."
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-17",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What percent of the gut nuclei gave a normal feeding tadpole? Round to one decimal place.",
+   "stimulus": "genes-alleles-chromosomes-s3",
+   "why": {
+    "correct": "10 of 726 transfers: $\\frac{10}{726} \\times 100 = 1.4$ percent. (The table in the 1962 paper prints 1.5.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        10,
+        726
+       ]
+      },
+      100
+     ]
+    },
+    "unit": "%",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 35.8,
+      "why": "That is the result for nuclei from very young embryos, 100 of 279."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-18",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A feeding tadpole has muscle, nerve, blood and eye cells. What do the 10 tadpoles from gut nuclei show?",
+   "stimulus": "genes-alleles-chromosomes-s3",
+   "options": [
+    "A gut cell nucleus can still hold the genes for other kinds of cell",
+    "A gut cell nucleus holds just the genes that gut cells use",
+    "The egg supplied the muscle and nerve genes",
+    "Gut cells and nerve cells have the same phenotype"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Every cell of each tadpole descends from one gut nucleus. If that nucleus had lost the genes for muscle or nerve, no muscle or nerve could have formed. One success is enough to show the genes were there.",
+    "options": [
+     "Right: those genes were present and could be used again.",
+     "Then no eye, muscle or nerve could have formed from it.",
+     "The egg nucleus had been destroyed, so its nuclear genes were gone. The egg supplied the cell material around the nucleus.",
+     "They look and work very differently. The result is about which genes they carry."
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-19",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Most gut nuclei failed. A classmate says the failures show that most gut cells have lost genes. Why is that not a safe conclusion?",
+   "stimulus": "genes-alleles-chromosomes-s3",
+   "options": [
+    "The 10 successes came from gut cells that had gained genes back",
+    "A nucleus can fail for other reasons, such as damage during the transfer",
+    "The gut nuclei were compared with nuclei from older animals",
+    "A sample of 726 transfers is too small to support any conclusion"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A failure can have many causes. The nucleus may be damaged by handling, or its genes may be slow to switch back to early work. Successes show the genes are there; failures do not show that they are missing.",
+    "options": [
+     "Nothing in the experiment could give a nucleus new genes.",
+     "Right: even 179 of the 279 embryo nuclei failed, and nobody thinks they had lost genes.",
+     "The comparison was with very young embryos.",
+     "It is a large sample. The problem is what a failure means, not how many there were."
+    ]
+   }
+  },
+  {
+   "id": "gen-genes-alleles-chromosomes-20",
+   "unit": "genes-cell-division",
+   "topic": "genes-alleles-chromosomes",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why did it matter that the donor nuclei carried a mark?",
+   "stimulus": "genes-alleles-chromosomes-s3",
+   "options": [
+    "It helps the donor nucleus switch on the genes of other tissues",
+    "It shows which tissue of the tadpole came from gut cells",
+    "It shows that the tadpole grew from the donor nucleus and not from the egg's own",
+    "It makes the donor nucleus homozygous at each locus"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "If an egg's own nucleus survived, the tadpole could have grown from that instead. Seeing the mark in the tadpole's cells shows that they descend from the gut nucleus.",
+    "options": [
+     "A mark lets you recognize the nucleus. It is not a treatment.",
+     "The whole tadpole came from one nucleus, so every cell carries the mark.",
+     "Right: without the mark, a surviving egg nucleus could explain the result.",
+     "A visible mark does not change the two copies of the other genes."
+    ]
+   }
+  }
+ ]
+}

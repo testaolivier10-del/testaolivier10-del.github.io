@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chi-square tests for crosses — Genetics Notes | LevlPrep</title>
+<meta name="description" content="Mendel expected 9 : 3 : 3 : 1 in his two-gene F 2 and counted 315, 108, 101 and 32. Nobody would call that a bad fit.">
+<link rel="canonical" href="https://levlprep.com/genetics/notes/chi-square-crosses.html">
+<meta property="og:title" content="Chi-square tests for crosses — Genetics Notes | LevlPrep">
+<meta property="og:description" content="Mendel expected 9 : 3 : 3 : 1 in his two-gene F 2 and counted 315, 108, 101 and 32. Nobody would call that a bad fit.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/genetics/notes/chi-square-crosses.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/genetics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/gen.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/genetics/notes/chi-square-crosses.html#reading",
+      "name": "Chi-square tests for crosses",
+      "url": "https://levlprep.com/genetics/notes/chi-square-crosses.html",
+      "description": "Mendel expected 9 : 3 : 3 : 1 in his two-gene F 2 and counted 315, 108, 101 and 32. Nobody would call that a bad fit.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "chi-square tests for crosses explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/genetics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Genetics",
+          "item": "https://levlprep.com/genetics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mendel, probability and chi-square",
+          "item": "https://levlprep.com/genetics/chapters/mendel-probability.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Chi-square tests for crosses: notes",
+          "item": "https://levlprep.com/genetics/notes/chi-square-crosses.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="gen" data-topic="chi-square-crosses" data-unit="mendel-probability">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="genetics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="gen-crumb gen-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Genetics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/mendel-probability.html">Mendel, probability and chi-square</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Chi-square tests for crosses: notes</span></nav>
+<p class="issue">Chapter 2 <i></i> Topic 2.6</p>
+<h1 class="deck bk-title" id="r3Title">Chi-square tests <span>for crosses</span></h1>
+<p class="hand gen-nav-ref">work every cross yourself</p>
+<div class="hero-ctas"><a class="btn-chan" href="../lessons/chi-square-crosses.html">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/genetics/notes/chi-square-crosses.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta gen-nav-ref"><span class="bk-small">6 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="chi-square-crosses">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/genetics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="genetics">
+  <button type="button" class="tb-toc-btn" aria-controls="gen-rail" aria-expanded="false">&#9776; Chapter 2 contents</button>
+  <aside class="tb-rail gen-nav-ref bk-rail" id="gen-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/genes-cell-division.html"><span class="bk-toc-n">1</span>Genes, chromosomes and cell division</a>
+    <a class="bk-toc-chap" href="../chapters/mendel-probability.html"><span class="bk-toc-chap-n">2</span><span><b>Mendel, probability and chi-square</b><small>6 topics</small></span></a>
+    <div class="gen-toc-prog" data-toc-prog="mendel-probability"><div class="tb-progress-row"><span><b>0</b> of 6 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="one-gene-crosses"><a href="one-gene-crosses.html"><span class="bk-toc-n">2.1</span>One-gene crosses and segregation</a></li><li data-toc-t="testcrosses"><a href="testcrosses.html"><span class="bk-toc-n">2.2</span>Testcrosses and working backward</a></li><li data-toc-t="two-gene-crosses"><a href="two-gene-crosses.html"><span class="bk-toc-n">2.3</span>Two-gene crosses and independent assortment</a></li><li data-toc-t="probability-multi-gene"><a href="probability-multi-gene.html"><span class="bk-toc-n">2.4</span>Probability rules and many-gene crosses</a></li><li data-toc-t="binomial-probability"><a href="binomial-probability.html"><span class="bk-toc-n">2.5</span>Binomial probability</a></li><li class="current" data-toc-t="chi-square-crosses"><a href="#main" aria-current="page"><span class="bk-toc-n">2.6</span>Chi-square tests for crosses</a><div class="bk-toc-onpage"><p>On this page</p><a href="#the-idea-how-far-off-is">The idea: how far off is too far?</a><a href="#the-five-steps-on-mendel-s">The five steps, on Mendel's data</a><a href="#why-the-formula-looks-the-way">Why the formula looks the way it does</a><a href="#degrees-of-freedom-and-the-critical">Degrees of freedom and the critical value</a><a href="#what-the-p-value-says">What the p value says</a><a href="#writing-the-conclusion">Writing the conclusion</a><a href="#when-the-hypothesis-is-rejected">When the hypothesis is rejected</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/pedigrees.html"><span class="bk-toc-n">3</span>Pedigrees</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="gen-prose bk-prose">
+<p>Mendel expected 9 : 3 : 3 : 1 in his two-gene F<sub>2</sub> and counted 315, 108, 101 and 32. Nobody would call that a bad fit. But suppose your own cross gives 290 and 110 where you expected 300 and 100, or 270 and 130. At what point do you stop blaming chance and start doubting the hypothesis? The <span class="gl" tabindex="0" data-c="chi-square">chi-square test</span> answers that question. It takes five steps, and they are the same for every cross.</p>
+
+<h2 id="the-idea-how-far-off-is">The idea: how far off is too far?</h2>
+<p>Offspring get their <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="allele">alleles</a> by chance, so counts never match a ratio exactly. A small difference tells you nothing. A very large one tells you that the ratio was probably wrong. The <b>chi-square test</b> measures the difference with one number, and then asks how often chance alone would give a number that large.</p>
+<p>The hypothesis you test is called the <b><span class="gl" tabindex="0" data-c="null-hypothesis">null hypothesis</span></b>. For a cross it says: the true ratio is this one, and any difference from it is due to chance. It has to name a ratio. "The genes <a class="gl" href="../notes/two-gene-crosses.html" data-c="independent-assortment">assort independently</a> and <a class="gl" href="../notes/one-gene-crosses.html" data-c="dominant-allele">dominance</a> is complete, so the F<sub>2</sub> is 9:3:3:1" can be tested. "The genes are doing something strange" cannot.</p>
+
+<h2 id="the-five-steps-on-mendel-s">The five steps, on Mendel's data</h2>
+<div class="worked">
+<p><b>Worked problem: 315, 108, 101, 32.</b></p>
+<p><b>1. Hypothesis.</b> Two independently assorting genes with complete dominance, so 9 : 3 : 3 : 1.</p>
+<p><b>2. <span class="gl" tabindex="0" data-c="expected-count">Expected counts</span>.</b> The <b>expected count</b> of a class is the total times its fraction. The total is 556, so round yellow is <math class="gen-m"><semantics><mrow><mfrac><mn>9</mn><mn>16</mn></mfrac><mo>×</mo><mn>556</mn><mo>=</mo><mn>312.75</mn></mrow><annotation encoding="application/x-tex">\frac{9}{16} \times 556 = 312.75</annotation></semantics></math>, and the others follow the same way.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Class</th><th>Observed (O)</th><th>Expected (E)</th><th>O − E</th><th>(O − E)² / E</th></tr></thead>
+<tbody>
+<tr><th>Round, yellow</th><td>315</td><td>312.75</td><td>2.25</td><td>0.016</td></tr>
+<tr><th>Round, green</th><td>108</td><td>104.25</td><td>3.75</td><td>0.135</td></tr>
+<tr><th>Wrinkled, yellow</th><td>101</td><td>104.25</td><td>−3.25</td><td>0.101</td></tr>
+<tr><th>Wrinkled, green</th><td>32</td><td>34.75</td><td>−2.75</td><td>0.218</td></tr>
+</tbody>
+</table></div>
+<p><b>3. Add the last column.</b> <math class="gen-m"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\chi^2</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">=</mo><mn>0.016</mn></mrow><annotation encoding="application/x-tex">= 0.016</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">+</mo><mn>0.135</mn></mrow><annotation encoding="application/x-tex">+ 0.135</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">+</mo><mn>0.101</mn></mrow><annotation encoding="application/x-tex">+ 0.101</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">+</mo><mn>0.218</mn></mrow><annotation encoding="application/x-tex">+ 0.218</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">=</mo><mn>0.470</mn></mrow><annotation encoding="application/x-tex">= 0.470</annotation></semantics></math>.</p>
+<p><b>4. <span class="gl" tabindex="0" data-c="degrees-of-freedom">Degrees of freedom</span> and <span class="gl" tabindex="0" data-c="critical-value">critical value</span>.</b> Four classes, so <math class="gen-m"><semantics><mrow><mn>4</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">4 - 1 = 3</annotation></semantics></math> degrees of freedom. The critical value at the 0.05 level is 7.815.</p>
+<p><b>5. Conclusion.</b> 0.470 is less than 7.815, so we fail to reject 9:3:3:1. The counts are consistent with two independently assorting genes.</p>
+</div>
+<figure id="fig-counts"  class="gen-figure"><div class="gen-figimg" data-fig="chi-square-crosses-counts"><img src="../figures/chi-square-crosses-counts.svg" alt="Paired bars of observed and expected counts for Mendel's 556 F2 seeds. Round yellow: 315 observed, 312.75 expected. Round green: 108 and 104.25. Wrinkled yellow: 101 and 104.25. Wrinkled green: 32 and 34.75. Each pair is almost the same height, and chi-square is 0.47." width="640" height="605" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> What a small chi-square looks like: each observed bar sits almost level with its expected bar. <span class="gen-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Two quick checks: the expected counts add to the same total as the observed counts, and the O − E column adds to 0.</p>
+
+<h2 id="why-the-formula-looks-the-way">Why the formula looks the way it does</h2>
+<p><math class="gen-m" display="block"><semantics><mrow><msup><mi>χ</mi><mn>2</mn></msup><mo>=</mo><mo largeop="true" movablelimits="false">∑</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>O</mi><mo>−</mo><mi>E</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mi>E</mi></mfrac></mrow><annotation encoding="application/x-tex">\chi^2 = \sum \frac{(O - E)^2}{E}</annotation></semantics></math></p>
+<ul>
+<li><b>Square</b> the difference, so that classes above and below the expectation do not cancel.</li>
+<li><b>Divide by E</b>, because being off by 10 is a lot when you expect 20 and very little when you expect 2,000.</li>
+<li><b>Add</b> the terms, so that every class counts.</li>
+</ul>
+<p>Use <b>counts</b>, never percents or fractions. Take 60 purple and 40 white, tested against 3:1. The expected counts are 75 and 25, and chi-square is <math class="gen-m"><semantics><mrow><mn>3</mn><mo>+</mo><mn>9</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">3 + 9 = 12</annotation></semantics></math>. Now take 6 purple and 4 white. The percentages are the same, but the expected counts are 7.5 and 2.5, and chi-square is 1.2. Ten plants say much less than a hundred, and the counts know it.</p>
+<p>The test also needs enough offspring. A common rule is an expected count of at least 5 in every class. For 9:3:3:1 that means 80 offspring or more.</p>
+
+<h2 id="degrees-of-freedom-and-the-critical">Degrees of freedom and the critical value</h2>
+<p>More classes mean more chances to be a little off, so chi-square tends to be larger. The <b>degrees of freedom</b> correct for this. They are the number of classes minus 1, because once the total and all the other counts are known, the last count is fixed. (If you have to estimate something from the same data, such as how common an allele is, you subtract one more for each estimate. Testing a ratio that comes from the cross itself needs no estimate.)</p>
+<p>The <b>critical value</b> is the point that chance alone passes only 5% of the time when the hypothesis is true.</p>
+<figure id="fig-curve"  class="gen-figure"><div class="gen-figimg" data-fig="chi-square-crosses-curve"><img src="../figures/chi-square-crosses-curve.svg" alt="The chi-square curve for 3 degrees of freedom. It rises quickly, peaks near 1 and falls away to the right. A line marks the critical value, 7.815. The area to its right is shaded and holds 5 percent of the area: reject. The area to its left is 95 percent: fail to reject. Mendel's two-gene cross is marked at 0.47, far to the left." width="640" height="499" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> All the values chi-square can take with 3 degrees of freedom if the hypothesis is true. Values past 7.815 turn up 5% of the time. <span class="gen-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Classes</th><th>Degrees of freedom</th><th>Critical value (0.05)</th><th>Critical value (0.01)</th></tr></thead>
+<tbody>
+<tr><th>2 (3:1, 1:1)</th><td>1</td><td>3.841</td><td>6.635</td></tr>
+<tr><th>3 (1:2:1)</th><td>2</td><td>5.991</td><td>9.210</td></tr>
+<tr><th>4 (9:3:3:1, 1:1:1:1)</th><td>3</td><td>7.815</td><td>11.345</td></tr>
+<tr><th>5</th><td>4</td><td>9.488</td><td>13.277</td></tr>
+</tbody>
+</table></div>
+<p>The 5% cutoff is called the <b><span class="gl" tabindex="0" data-c="significance-level">significance level</span></b>. It is a convention, and it has a price: if you test a hundred crosses that really are 3:1, about five will be rejected by bad luck.</p>
+
+<h2 id="what-the-p-value-says">What the p value says</h2>
+<p>The <b><span class="gl" tabindex="0" data-c="p-value">p value</span></b> is the chance of getting a deviation this large or larger <b>if the hypothesis is true</b>. Chi-square above the critical value and p below 0.05 are the same statement. For Mendel's data p is about 0.93, so a fit at least this far off would happen in 93 of 100 repeats.</p>
+<p>The p value is <b>not</b> the chance that the hypothesis is true. The calculation begins by assuming that it is true, so it cannot also tell you how likely that is.</p>
+
+<h2 id="writing-the-conclusion">Writing the conclusion</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Result</th><th>Write</th><th>Do not write</th></tr></thead>
+<tbody>
+<tr><th>Chi-square below the critical value</th><td>"We fail to reject the hypothesis. The data are consistent with 3:1."</td><td>"We accept 3:1", "This proves 3:1"</td></tr>
+<tr><th>Chi-square above the critical value</th><td>"We reject the hypothesis. The deviation is larger than chance would usually give."</td><td>"The experiment failed", "This proves another ratio"</td></tr>
+</tbody>
+</table></div>
+<p>Why so careful? Counts of 290 and 110 fit 3:1, but they also fit a true ratio of 2.8:1. Failing to reject leaves your hypothesis standing. It does not knock out every other one.</p>
+
+<h2 id="when-the-hypothesis-is-rejected">When the hypothesis is rejected</h2>
+<p>A rejected hypothesis is often the most interesting result. Something you assumed is wrong, and the next step is to find out what.</p>
+<div class="worked">
+<p><b>Worked problem: a rejected 9:3:3:1.</b> An F<sub>2</sub> of 160 plants has 110 purple tall, 14 purple short, 12 white tall and 24 white short. Purple and tall are dominant. Test independent assortment.</p>
+<p><b>1. Hypothesis:</b> 9 : 3 : 3 : 1.</p>
+<p><b>2. Expected:</b> 90, 30, 30, 10.</p>
+<p><b>3. Chi-square:</b> <math class="gen-m"><semantics><mrow><mfrac><msup><mn>20</mn><mn>2</mn></msup><mn>90</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{20^2}{90}</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">+</mo><mfrac><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>16</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>30</mn></mfrac></mrow><annotation encoding="application/x-tex">+ \frac{(-16)^2}{30}</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">+</mo><mfrac><mrow><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><mn>18</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>30</mn></mfrac></mrow><annotation encoding="application/x-tex">+ \frac{(-18)^2}{30}</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">+</mo><mfrac><msup><mn>14</mn><mn>2</mn></msup><mn>10</mn></mfrac></mrow><annotation encoding="application/x-tex">+ \frac{14^2}{10}</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">=</mo><mn>4.44</mn></mrow><annotation encoding="application/x-tex">= 4.44</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">+</mo><mn>8.53</mn></mrow><annotation encoding="application/x-tex">+ 8.53</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">+</mo><mn>10.80</mn></mrow><annotation encoding="application/x-tex">+ 10.80</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">+</mo><mn>19.60</mn></mrow><annotation encoding="application/x-tex">+ 19.60</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">=</mo><mn>43.4</mn></mrow><annotation encoding="application/x-tex">= 43.4</annotation></semantics></math>.</p>
+<p><b>4. Compare:</b> 3 degrees of freedom, critical value 7.815.</p>
+<p><b>5. Conclusion:</b> 43.4 is larger than 7.815, so we reject 9:3:3:1.</p>
+<p><b>6. Look for the reason.</b> Test each gene alone against 3:1. Purple to white is <math class="gen-m"><semantics><mrow><mn>124</mn><mo>:</mo><mn>36</mn></mrow><annotation encoding="application/x-tex">124 : 36</annotation></semantics></math>, with chi-square 0.53. Tall to short is <math class="gen-m"><semantics><mrow><mn>122</mn><mo>:</mo><mn>38</mn></mrow><annotation encoding="application/x-tex">122 : 38</annotation></semantics></math>, with chi-square 0.13. Both fit. Each gene behaves, but the combination does not, so the assumption that fails is independence.</p>
+</div>
+<p>In that cross the two genes may sit close together on one chromosome, so that the starting combinations tend to stay together. In other crosses one gene can hide the effect of another, or some <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="genotype">genotypes</a> may not survive. Later chapters take up each of these. For now, the lesson is the method: reject the whole, then test the parts.</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Using percents.</b> Convert the ratio into expected counts for your total.</li>
+<li><b>Dividing by the observed count.</b> E goes on the bottom.</li>
+<li><b>Counting offspring as degrees of freedom.</b> Count the classes, and subtract 1.</li>
+<li><b>Reading the result backward.</b> A large chi-square is a poor fit, so reject. A small one is a good fit.</li>
+</ul>
+
+    </article>
+    <p class="gen-report-page gen-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="genetics" data-report-question="notes:chi-square-crosses">Report a problem</button></p>
+    <nav class="tb-chapter-nav gen-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="binomial-probability.html"><span>&larr; Previous topic</span><b>Binomial probability</b></a><a class="tb-chapter-link next" href="reading-pedigrees.html"><span>Next topic &rarr;</span><b>Reading a pedigree</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/chi-square-crosses.html">Practice this lesson &rarr;</a></div></aside>
+</div>
+<footer class="gen-foot xshell">
+  <p class="gen-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="gen-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="genetics" data-report-question="notes:chi-square-crosses">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.GenSection = 'learn'; window.GenBase = '../';</script>
+<script src="../assets/gen-curriculum.js" defer></script>
+<script src="../assets/gen-core.js" defer></script>
+<script src="../assets/gen-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/gen-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

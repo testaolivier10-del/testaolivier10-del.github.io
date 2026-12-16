@@ -105,6 +105,7 @@ const CBC = ORDER.includes('apcalcbc');
 const MAC = ORDER.includes('apmacro');
 const MIC = ORDER.includes('apmicro');
 const HUG = ORDER.includes('aphug');
+const GEN = ORDER.includes('genetics');
 /* Once every topic in the map is published the card stops promising more.
    "N published topics" keeps clear of check-site's ochem topic-count claim. */
 const CHEM_ALL = N.apchemTopics >= JSON.parse(readFileSync(join(ROOT, 'docs', 'apchem-dependency-map.json'), 'utf8')).topics.length;
@@ -616,6 +617,13 @@ function hubHugCard() {
   return apCard({ href: 'human-geography/', tint: 'aphug', cover: 'aphug', t2: 'Human Geography', hand: 'every model, every scale', name: 'AP® Human Geography',
     line: published(HUG_ALL, N.aphugTopics, 'with every model built by hand') });
 }
+// Genetics is a college course: its card sits with Organic Chemistry's and A&P's, without the AP® line.
+function hubGeneticsCard() {
+  return `        <a class="ccard" href="genetics/" data-tint="genetics">
+          <span class="cover" data-cover="genetics"><img src="assets/covers/genetics.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><span class="cv-t"><b>College<span>Genetics</span></b><em>work every cross yourself</em></span></span>
+          <span class="cmeta"><span class="cname">Genetics</span><span class="tag">Free to start</span></span>
+        </a>`;
+}
 function hubPcalcCard() {
   return apCard({ href: 'precalculus/', tint: 'apprecalc', cover: 'apprecalc', t2: 'Precalculus', hand: 'see every function move', name: 'AP® Precalculus',
     line: published(PCALC_ALL, N.apprecalcTopics, 'with every function you can drag and watch') });
@@ -637,6 +645,7 @@ function hubPcalcCard() {
   src = between(src, '<!-- hub-cbc:start -->', '<!-- hub-cbc:end -->', CBC ? hubCbcCard() : '', rel);
   src = between(src, '<!-- hub-mac:start -->', '<!-- hub-mac:end -->', MAC ? hubMacCard() : '', rel);
   src = between(src, '<!-- hub-mic:start -->', '<!-- hub-mic:end -->', MIC ? hubMicCard() : '', rel);
+  src = between(src, '<!-- hub-genetics:start -->', '<!-- hub-genetics:end -->', GEN ? hubGeneticsCard() : '', rel);
   src = between(src, '<!-- hub-hug:start -->', '<!-- hub-hug:end -->', HUG ? hubHugCard() : '', rel);
   /* The hero's course count (owner, 2026-10-12: it said "Three courses" with
      five live): every open course, from the registry. */
@@ -646,7 +655,7 @@ function hubPcalcCard() {
   /* The desktop facts row (polish 2026-10-17, A2): course-neutral, counted
      from every open course's bank, never typed. AP® Calculus BC counts only its
      own questions: its bank also serves AB's, which apcalc already counts. */
-  const BANK = { nremt: N.nremt, ochem: N.ochem, anp: N.anp, apbio: N.apbio, apchem: N.apchem, apphys: N.apphys, apcalc: N.apcalc, apstat: N.apstat, apenv: N.apenv, appsych: N.appsych, apprecalc: N.apprecalc, apcalcbc: N.apcalcbcOwn, apmacro: N.apmacro, apmicro: N.apmicro, aphug: N.aphug };
+  const BANK = { nremt: N.nremt, ochem: N.ochem, anp: N.anp, apbio: N.apbio, apchem: N.apchem, apphys: N.apphys, apcalc: N.apcalc, apstat: N.apstat, apenv: N.apenv, appsych: N.appsych, apprecalc: N.apprecalc, apcalcbc: N.apcalcbcOwn, apmacro: N.apmacro, apmicro: N.apmicro, aphug: N.aphug, genetics: N.genetics };
   const allQ = OPEN.reduce((n, c) => n + (BANK[c.key] || 0), 0);
   /* The facts strip under the hero is gone (owner comment 2026-11-02: clutter, it repeated the pill and the
      Free box); the question total, the one fact nothing else said, moved into the hero pill. */
@@ -683,7 +692,7 @@ function hubPcalcCard() {
   const out = src.replace(/(The full )[\d,]+(-question bank[^\n]*\/\/ count:)(nremt|ochem|anp)/g,
     (_, a, b, k) => `${a}${fmt(N[k])}${b}${k}`);
   // AP® Biology and AP® Chemistry state no count while their banks grow unit by unit.
-  for (const k of ORDER.filter((x) => x !== 'apbio' && x !== 'apchem' && x !== 'apphys' && x !== 'apcalc' && x !== 'apstat' && x !== 'apenv' && x !== 'appsych' && x !== 'apprecalc' && x !== 'apcalcbc' && x !== 'apmacro' && x !== 'apmicro' && x !== 'aphug')) if (!out.includes(`// count:${k}`)) throw new Error(`${rel}: no line marked // count:${k}`);
+  for (const k of ORDER.filter((x) => x !== 'apbio' && x !== 'apchem' && x !== 'apphys' && x !== 'apcalc' && x !== 'apstat' && x !== 'apenv' && x !== 'appsych' && x !== 'apprecalc' && x !== 'apcalcbc' && x !== 'apmacro' && x !== 'apmicro' && x !== 'aphug' && x !== 'genetics')) if (!out.includes(`// count:${k}`)) throw new Error(`${rel}: no line marked // count:${k}`);
   put(rel, out);
 }
 
@@ -692,7 +701,7 @@ function hubPcalcCard() {
 /* Manifests never carry the AP® mark (docs/apbio-spec.md, "Trademark": no
    "AP" in meta tags or ad copy, and an install name is both): AP® Biology's
    app is "Biology". */
-const MANIFEST_NAMES = { nremt: 'NREMT-EMT exam prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'Biology', apchem: 'Chemistry', apphys: 'Physics', apcalc: 'Calculus AB', apstat: 'Statistics', apenv: 'Environmental Science', apcalcbc: 'Calculus BC', appsych: 'Psychology', apprecalc: 'Precalculus', apmacro: 'Macroeconomics', apmicro: 'Microeconomics' , aphug: 'Human Geography' };
+const MANIFEST_NAMES = { nremt: 'NREMT-EMT exam prep', ochem: 'Organic Chemistry', anp: 'Anatomy & Physiology', apbio: 'Biology', apchem: 'Chemistry', apphys: 'Physics', apcalc: 'Calculus AB', apstat: 'Statistics', apenv: 'Environmental Science', apcalcbc: 'Calculus BC', appsych: 'Psychology', apprecalc: 'Precalculus', apmacro: 'Macroeconomics', apmicro: 'Microeconomics' , aphug: 'Human Geography', genetics: 'Genetics' };
 const MANIFESTS = {
   'manifest.json': {
     name: 'LevlPrep — NREMT-EMT, Organic Chemistry and A&P study tools',
@@ -753,6 +762,12 @@ const MANIFESTS = {
     name: 'LevlPrep Human Geography',
     short_name: 'LevlPrep Geography',
     description: `Human geography on the course framework, in its order, for the May 2027 exam: every notes page is free forever and the skills chapter and Unit 1 are fully interactive; Premium adds unlimited practice, the FRQs, practice exams, every trainer and every lesson.`,
+  },
+  // Its hub card and 404 card sit between the hub-genetics and nf-genetics markers.
+  'genetics/manifest.json': {
+    name: 'LevlPrep Genetics',
+    short_name: 'LevlPrep Genetics',
+    description: `College genetics from Mendel to genomes: every notes page is free forever and the first two chapters are fully interactive; Premium adds unlimited practice, exams, written problems, every tool and every lesson.`,
   },
   'precalculus/manifest.json': {
     name: 'LevlPrep Precalculus',
@@ -857,6 +872,11 @@ for (const [rel, fields] of Object.entries(MANIFESTS)) {
       <p>${HUG_ALL ? `All ${fmt(N.aphugTopics)} published topics` : `${fmt(N.aphugTopics)} published topic${N.aphugTopics === 1 ? '' : 's'} so far`}, in the order of the course framework, with free notes for every one and every model built by hand.</p>
     </a>`;
   out = between(out, '<!-- nf-hug:start -->', '<!-- nf-hug:end -->', HUG ? hug : '', rel);
+  const gen = `    <a class="card nf-card" href="/genetics/"><img class="sp-cv" src="/assets/covers/genetics.svg" alt="" width="640" height="320" loading="lazy" decoding="async">
+      <h2>Genetics</h2>
+      <p>College genetics in 12 chapters, from Mendel to gene regulation and populations, with free notes for every topic.</p>
+    </a>`;
+  out = between(out, '<!-- nf-genetics:start -->', '<!-- nf-genetics:end -->', GEN ? gen : '', rel);
   put(rel, out);
 }
 

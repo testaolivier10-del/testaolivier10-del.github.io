@@ -1,0 +1,206 @@
+{
+ "id": "frq-x-linked-crosses-butterfly",
+ "type": "problem",
+ "points": 10,
+ "title": "Two wing traits in a butterfly that differ between the sexes",
+ "units": [
+  "sex-linkage"
+ ],
+ "topics": [
+  "sex-determination",
+  "x-linked-crosses",
+  "sex-limited-influenced"
+ ],
+ "practices": [
+  "2",
+  "3"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Young of one pair of butterflies",
+  "invented": true,
+  "text": "In this butterfly, as in other butterflies, females are ZW and males are ZZ. Wing edges are dark or pale. The wing background is orange or cream. A male and a female, both with dark edges, had 320 young. The mother is cream and the father is orange. No male of this species has ever been found with a cream background. Use <i>D</i> and <i>d</i> for the edge and <i>C</i> and <i>c</i> for the background.",
+  "table": {
+   "caption": "Young by sex (invented data for practice)",
+   "cols": [
+    "Edge and background",
+    "Daughters",
+    "Sons"
+   ],
+   "rows": [
+    [
+     "Dark edge, cream",
+     "61",
+     "0"
+    ],
+    [
+     "Dark edge, orange",
+     "19",
+     "160"
+    ],
+    [
+     "Pale edge, cream",
+     "58",
+     "0"
+    ],
+    [
+     "Pale edge, orange",
+     "22",
+     "0"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which sex is heterogametic in butterflies? Say which parent's gamete decides the sex of the young, and why.",
+   "rubric": [
+    {
+     "point": "The female is heterogametic.",
+     "accept": [
+      "ZW is the female"
+     ]
+    },
+    {
+     "point": "The mother's egg decides: half her eggs carry Z and half carry W, while every sperm carries Z.",
+     "accept": [
+      "the egg, because it can be Z or W"
+     ]
+    }
+   ],
+   "sample": "The female is heterogametic, because she is ZW. Half of her eggs carry Z and half carry W. Every sperm carries Z. So a Z egg gives a ZZ son and a W egg gives a ZW daughter, and the egg decides."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which chromosome carries the gene for the wing edge? Give the evidence and the genotypes of both parents for this gene.",
+   "rubric": [
+    {
+     "point": "It is on the Z: pale edges appear in half of the daughters (80 of 160) and in none of the sons.",
+     "accept": [
+      "Z-linked, because sons and daughters differ: 80 dark to 80 pale in daughters, 160 to 0 in sons"
+     ]
+    },
+    {
+     "point": "Father Z<sup><i>D</i></sup>Z<sup><i>d</i></sup>, mother Z<sup><i>D</i></sup>W.",
+     "accept": [
+      "the same genotypes written another way, if the letters are clear"
+     ]
+    }
+   ],
+   "sample": "Daughters are 80 dark and 80 pale. Sons are 160 dark and 0 pale. A gene on an autosome would give the same ratio in both sexes, so this one is on the Z. Daughters get their only Z from their father, and half of them are pale, so he is Z<sup><i>D</i></sup>Z<sup><i>d</i></sup>. The mother has a dark edge, so she is Z<sup><i>D</i></sup>W. She gives Z<sup><i>D</i></sup> to every son, which is why no son is pale."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "The cream background is autosomal. Explain why no son is cream, and give the genotypes of both parents for this gene.",
+   "rubric": [
+    {
+     "point": "The trait is sex-limited: males can have <i>C</i> and pass it on but do not show it.",
+     "accept": [
+      "cream shows in females only"
+     ]
+    },
+    {
+     "point": "Both parents are <i>Cc</i>: the daughters are 119 cream to 41 orange, about 3:1.",
+     "accept": [
+      "Cc × Cc",
+      "father Cc, although he is orange, and mother Cc"
+     ]
+    }
+   ],
+   "sample": "The background is sex-limited. Males carry the alleles but always look orange. Among the daughters, 61 + 58 = 119 are cream and 19 + 22 = 41 are orange, about 3:1. That needs two heterozygous parents. The mother is <i>Cc</i> and the father is <i>Cc</i> too, although he is orange himself."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The two genes are independent. What fraction of <b>all</b> the young do you expect to be daughters with a pale edge and a cream background? How many of 320 is that?",
+   "rubric": [
+    {
+     "point": "1/2 (daughter) × 1/2 (pale) × 3/4 (cream) = 3/16.",
+     "accept": [
+      "0.1875",
+      "3/8 of the daughters, and daughters are half"
+     ]
+    },
+    {
+     "point": "3/16 × 320 = 60 young, close to the 58 seen.",
+     "accept": [
+      "60"
+     ]
+    }
+   ],
+   "sample": "Half of the young are daughters. Half of the daughters get Z<sup><i>d</i></sup> from their father and are pale. Three quarters of the daughters have at least one <i>C</i> and are cream. 1/2 × 1/2 × 3/4 = 3/16, and 3/16 of 320 is 60. The table shows 58.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       320,
+       {
+        "fn": "product",
+        "args": [
+         {
+          "fn": "div",
+          "args": [
+           1,
+           2
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           1,
+           2
+          ]
+         },
+         {
+          "fn": "div",
+          "args": [
+           3,
+           4
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 120,
+       "why": "That is 3/8 of 320, the share among daughters. Only half of the 320 young are daughters."
+      },
+      {
+       "value": 30,
+       "why": "That has one 1/2 too many. Multiply 1/2, 1/2 and 3/4 and then take that share of 320."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "You pick one of the sons. Describe a cross that shows whether he carries <i>C</i>, and give the result you expect for each of his possible genotypes.",
+   "rubric": [
+    {
+     "point": "Mate him with an orange female, <i>cc</i>, and look at the background of his daughters.",
+     "accept": [
+      "a testcross with a cc female"
+     ]
+    },
+    {
+     "point": "<i>CC</i>: all daughters cream. <i>Cc</i>: about half of the daughters cream. <i>cc</i>: none.",
+     "accept": [
+      "sons give no information, as they are orange in every case"
+     ]
+    }
+   ],
+   "sample": "Mate him with an orange female. An orange female shows her genotype, so she must be <i>cc</i>. Then look at the daughters only. If he is <i>CC</i>, all are cream. If he is <i>Cc</i>, about half are cream and half orange. If he is <i>cc</i>, all are orange. The sons are orange in every case and tell you nothing."
+  }
+ ]
+}

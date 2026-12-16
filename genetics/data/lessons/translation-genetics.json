@@ -1,0 +1,73 @@
+{
+ "topic": "translation-genetics",
+ "hook": "In 1962 a group of chemists loaded a tRNA with one amino acid, changed it into another while it was attached, and let a cell extract make protein. The ribosome put the wrong amino acid in every time. It had read the anticodon correctly. It had never looked at what the tRNA was carrying.",
+ "prereq": [
+  {
+   "q": "What does the stop codon UAG do?",
+   "options": [
+    "It ends translation",
+    "It ends transcription",
+    "It codes for Met"
+   ],
+   "correct": 0,
+   "why": "The mRNA is transcribed past it, to the terminator. Translation ends there.",
+   "review": "genetic-code"
+  },
+  {
+   "q": "Which strand pairs with 5′-GCA-3′?",
+   "options": [
+    "5′-UGC-3′",
+    "5′-CGU-3′",
+    "5′-ACG-3′"
+   ],
+   "correct": 0,
+   "why": "Pair the bases to get 3′-CGU-5′, then turn it around.",
+   "review": "dna-structure"
+  }
+ ],
+ "figure": {
+  "figure": "translation-genetics-ribosome",
+  "caption": "The P site holds the chain, and the A site takes in the next amino acid."
+ },
+ "chain": [
+  {
+   "cause": "A synthetase loads each tRNA with its amino acid",
+   "effect": "an anticodon now stands for an amino acid"
+  },
+  {
+   "cause": "The anticodon pairs with the codon in the A site, antiparallel",
+   "effect": "the right amino acid is brought into place"
+  },
+  {
+   "cause": "The chain moves onto the new amino acid and the ribosome moves three bases",
+   "effect": "the protein grows in the order of the codons, 5′ to 3′"
+  },
+  {
+   "cause": "A stop codon reaches the A site",
+   "effect": "a release factor binds and the chain comes free"
+  }
+ ],
+ "ideas": [
+  "Codon and anticodon are <b>antiparallel</b>. 5′-GAC-3′ pairs with 5′-GUC-3′.",
+  "<b>Wobble</b> is at the third base of the codon and the 5′ base of the anticodon.",
+  "The <b>synthetase</b> matches amino acid and tRNA. The ribosome trusts the anticodon.",
+  "A site: next tRNA. P site: growing chain. E site: exit.",
+  "Bacteria can start at several sites on one mRNA. Eukaryotes usually start at the first AUG from the cap.",
+  "A tRNA with a changed anticodon can <b>suppress</b> an early stop codon in another gene."
+ ],
+ "misconception": {
+  "wrong": "The anticodon is the codon with each base swapped, written in the same direction.",
+  "right": "It also runs the other way. Swap the bases, then turn the result around: codon 5′-GAC-3′, anticodon 5′-GUC-3′."
+ },
+ "check": [
+  "gen-translation-genetics-1",
+  "gen-translation-genetics-2",
+  "gen-translation-genetics-3",
+  "gen-translation-genetics-4",
+  "gen-translation-genetics-17",
+  "gen-translation-genetics-14",
+  "gen-translation-genetics-20",
+  "gen-translation-genetics-12"
+ ],
+ "summary": "tRNAs connect codons to amino acids. A synthetase loads each tRNA, and its anticodon pairs with a codon in the opposite direction, with some play at the third base. The ribosome reads from the start codon, adds one amino acid for each codon and stops when a release factor meets a stop codon. A mutation in a tRNA can suppress an early stop codon in another gene."
+}

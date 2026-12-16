@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One-gene crosses and segregation — Genetics | LevlPrep</title>
+<meta name="description" content="A diploid parent has two alleles of a gene, one on each homolog. Meiosis separates them, so each gamete gets one.">
+<link rel="canonical" href="https://levlprep.com/genetics/lessons/one-gene-crosses.html">
+<meta property="og:title" content="One-gene crosses and segregation — Genetics | LevlPrep">
+<meta property="og:description" content="A diploid parent has two alleles of a gene, one on each homolog. Meiosis separates them, so each gamete gets one.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/genetics/lessons/one-gene-crosses.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/genetics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/gen.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/genetics/lessons/one-gene-crosses.html#lesson",
+      "name": "One-gene crosses and segregation",
+      "url": "https://levlprep.com/genetics/lessons/one-gene-crosses.html",
+      "description": "A diploid parent has two alleles of a gene, one on each homolog. Meiosis separates them, so each gamete gets one.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "true-breeding"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "self-fertilization"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "monohybrid cross"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "dominant"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "recessive"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "law of segregation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "F1 generation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Punnett square"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/genetics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Genetics",
+          "item": "https://levlprep.com/genetics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Mendel, probability and chi-square",
+          "item": "https://levlprep.com/genetics/chapters/mendel-probability.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "One-gene crosses and segregation",
+          "item": "https://levlprep.com/genetics/lessons/one-gene-crosses.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="gen" data-topic="one-gene-crosses" data-unit="mendel-probability">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="genetics">
+<section class="band short r3-lband" aria-label="Genetics: Learn"><div class="hwrap"><div>
+<nav class="gen-crumb gen-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Genetics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/mendel-probability.html">Mendel, probability and chi-square</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">One-gene crosses and segregation</span></nav>
+<p class="issue">Genetics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/genetics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="genetics">
+<button type="button" class="tb-toc-btn" aria-controls="gen-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail gen-nav-ref" id="gen-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="gen-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 65 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#genes-cell-division"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Genes, chromosomes and cell division</span><span class="tb-toc-count" data-toc-ch="genes-cell-division">0/5</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#mendel-probability"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Mendel, probability and chi-square</span><span class="tb-toc-count" data-toc-ch="mendel-probability">0/6</span></a><div class="tb-toc-topics"><a class="tb-toc-topic on" href="../lessons/one-gene-crosses.html" data-toc-t="one-gene-crosses" aria-current="page"><span class="tb-toc-tick"></span>One-gene crosses and segregation</a><a class="tb-toc-topic" href="../lessons/testcrosses.html" data-toc-t="testcrosses"><span class="tb-toc-tick"></span>Testcrosses and working backward</a><a class="tb-toc-topic" href="../lessons/two-gene-crosses.html" data-toc-t="two-gene-crosses"><span class="tb-toc-tick"></span>Two-gene crosses and independent assortment</a><a class="tb-toc-topic" href="../lessons/probability-multi-gene.html" data-toc-t="probability-multi-gene"><span class="tb-toc-tick"></span>Probability rules and many-gene crosses</a><a class="tb-toc-topic" href="../lessons/binomial-probability.html" data-toc-t="binomial-probability"><span class="tb-toc-tick"></span>Binomial probability</a><a class="tb-toc-topic" href="../lessons/chi-square-crosses.html" data-toc-t="chi-square-crosses"><span class="tb-toc-tick"></span>Chi-square tests for crosses</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#pedigrees"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Pedigrees</span><span class="tb-toc-count" data-toc-ch="pedigrees">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#beyond-mendel"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Beyond Mendel</span><span class="tb-toc-count" data-toc-ch="beyond-mendel">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#sex-linkage"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Sex linkage and other non-Mendelian inheritance</span><span class="tb-toc-count" data-toc-ch="sex-linkage">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linkage-mapping"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Linkage and mapping</span><span class="tb-toc-count" data-toc-ch="linkage-mapping">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#chromosome-changes"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Chromosome changes</span><span class="tb-toc-count" data-toc-ch="chromosome-changes">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#bacteria-phage"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Bacterial and phage genetics</span><span class="tb-toc-count" data-toc-ch="bacteria-phage">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#dna-to-protein"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">DNA to protein</span><span class="tb-toc-count" data-toc-ch="dna-to-protein">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#mutation-repair-cancer"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Mutation, repair and cancer</span><span class="tb-toc-count" data-toc-ch="mutation-repair-cancer">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#regulation-tools"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Gene regulation and genetic tools</span><span class="tb-toc-count" data-toc-ch="regulation-tools">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#population-quantitative"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Population and quantitative genetics</span><span class="tb-toc-count" data-toc-ch="population-quantitative">0/6</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="gen-ls cx-ls gen-stepped" data-course="genetics" data-next-title="Testcrosses and working backward" data-next-unit="mendel-probability" data-next-free="1">
+  <main id="main" class="gen-ls-main gen-lesson ls-main">
+  <header class="gen-ls-hero">
+    <div class="eyebrow">Chapter 2 · Topic 2.1</div>
+    <h1>One-gene crosses and segregation</h1>
+    <p class="lede">A diploid parent has two alleles of a gene, one on each homolog.</p>
+    <p class="gen-tags gen-nav-ref"><span class="gen-tag">Predict a cross</span><span class="gen-tag">Work backward from data</span></p>
+  </header>
+  <aside class="gen-ls-rail gen-nav-ref" aria-label="Lesson parts">
+    <p class="gen-ls-k cx-ls-k">Chapter 2 · Mendel, probability and chi-square</p>
+    <p class="gen-ls-links"><a href="../chapters/mendel-probability.html">&larr; Back to the chapter</a><a href="../notes/one-gene-crosses.html">Read the notes</a></p>
+    <div class="gen-ls-prog cx-ls-prog"><div class="gen-ls-track"><div class="gen-ls-fill"></div></div><span class="gen-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="gen-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="gen-ls-card">
+  <section class="gen-part gen-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="gen-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="gen-step-body gen-hook">Cross a round-seeded pea with a wrinkled one and every seed you get is round. The wrinkled form looks lost. Plant those round seeds, let them <span class="gl" tabindex="0" data-c="self-fertilization">self-fertilize</span>, and about one seed in four comes out wrinkled again. The instructions for wrinkled were there all along. This lesson shows where they were.</div>
+  </section>
+  <section class="gen-part gen-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="gen-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="gen-step-body"><nav class="gen-nav-ref" aria-label="Earlier topics"><ul class="gen-links"><li><a href="../notes/genes-alleles-chromosomes.html">Genes, alleles and chromosomes</a></li><li><a href="../notes/meiosis.html">Meiosis</a></li></ul></nav></div>
+  </section>
+  <section class="gen-part gen-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="gen-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="gen-step-body"><div class="gen-qs" data-set="prereq"><div class="gen-q" data-qid="one-gene-crosses-pre-1"><p class="gen-q-stem"><span class="gen-q-n">1.</span> A plant has one <i>R</i> allele and one <i>r</i> allele. What is it called?</p><ol class="gen-opts"><li>Heterozygous</li><li>Homozygous</li><li>Haploid</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>Two different alleles of a gene make a genotype heterozygous.</p><ul><li><b>Correct:</b> Heterozygous: </li><li>Homozygous: </li><li>Haploid: </li></ul></details></div><div class="gen-q" data-qid="one-gene-crosses-pre-2"><p class="gen-q-stem"><span class="gen-q-n">2.</span> How many alleles of each gene does a gamete normally carry?</p><ol class="gen-opts"><li>One</li><li>Two</li><li>Four</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>Gametes are haploid: one copy of each chromosome, so one allele of each gene.</p><ul><li><b>Correct:</b> One: </li><li>Two: </li><li>Four: </li></ul></details></div></div></div>
+  </section>
+  <section class="gen-part gen-step" id="figure" aria-labelledby="h-figure">
+    <p class="gen-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="gen-step-body"><figure class="gen-figure gen-lesson-fig"><div class="gen-figimg" data-fig="one-gene-crosses-segregation"><img src="../figures/one-gene-crosses-segregation.svg" alt="Meiosis in an Rr cell. The cell holds a purple homolog with allele R and an orange homolog with allele r, each made of two sister chromatids. In meiosis I the homologs separate: one cell gets the purple chromosome, the other the orange one. In meiosis II the sister chromatids separate, giving four gametes: two with R and two with r, so half carry each allele." width="640" height="726" loading="lazy" decoding="async"></div><figcaption>Follow the two colors. The <a class="gl" href="../notes/ploidy-homologs.html" data-c="homologous-chromosomes">homolog</a> with <i>R</i> and the homolog with <i>r</i> part in <a class="gl" href="../notes/meiosis.html" data-c="meiosis-i">meiosis I</a>, so half the <a class="gl" href="../notes/meiosis.html" data-c="gamete">gametes</a> get each <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="allele">allele</a>. <span class="gen-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="gen-part gen-step" id="chain" aria-labelledby="h-chain">
+    <p class="gen-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="gen-step-body"><ol class="gen-chain"><li><span class="gen-cause">An <i>Rr</i> seed has <i>R</i> on one homolog and <i>r</i> on the other</span><span class="gen-arrow" aria-hidden="true">→</span><span class="gen-effect">the seed is round, and the plant that grows from it carries both alleles</span></li><li><span class="gen-cause">The homologs separate in <a class="gl" href="../notes/meiosis.html" data-c="meiosis-process">meiosis</a></span><span class="gen-arrow" aria-hidden="true">→</span><span class="gen-effect">half the gametes carry <i>R</i> and half carry <i>r</i></span></li><li><span class="gen-cause">Egg and pollen meet at random</span><span class="gen-arrow" aria-hidden="true">→</span><span class="gen-effect">the offspring are 1/4 <i>RR</i>, 1/2 <i>Rr</i> and 1/4 <i>rr</i></span></li><li><span class="gen-cause"><i>RR</i> and <i>Rr</i> look the same</span><span class="gen-arrow" aria-hidden="true">→</span><span class="gen-effect">you see 3 round to 1 wrinkled</span></li></ol></div>
+  </section>
+  <section class="gen-part gen-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="gen-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="gen-step-body"><ul class="gen-ideas"><li><b><span class="gl" tabindex="0" data-c="dominant-allele">Dominant</span></b> describes a <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="phenotype">phenotype</a>: the one a <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="heterozygous">heterozygote</a> shows. It does not mean stronger, healthier or more common.</li><li>To predict a cross, write the <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="genotype">genotypes</a>, list each parent's gametes with their chances, and combine them.</li><li>Learn three ratios: <i>Rr</i> × <i>Rr</i> gives 3:1, <i>Rr</i> × <i>rr</i> gives 1:1, and any cross with an <i>RR</i> parent gives only the dominant phenotype.</li><li>To work backward, start from the <span class="gl" tabindex="0" data-c="recessive-allele">recessive</span> offspring. An <i>rr</i> seed got an <i>r</i> from each parent.</li><li>In the offspring of <i>Rr</i> × <i>Rr</i>, <b>2/3 of the round seeds</b> are heterozygous. Out of all the seeds it is 1/2.</li></ul></div>
+  </section>
+  <section class="gen-part gen-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="gen-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="gen-step-body gen-misconception"><p class="gen-wrong"><b>The wrong idea:</b> In a 3:1 ratio, three of every four offspring are <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="homozygous">homozygous</a> dominant.</p><p class="gen-right"><b>What actually happens:</b> The 3 counts phenotypes. It is made of 1 <i>RR</i> and 2 <i>Rr</i>, so only 1/3 of the dominant-looking offspring are homozygous.</p></div>
+  </section>
+  <section class="gen-part gen-step" id="check" aria-labelledby="h-check">
+    <p class="gen-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="gen-step-body"><p class="gen-hint">Anything you miss goes into your review queue.</p><div class="gen-qs" data-set="check"><div class="gen-q" data-qid="gen-one-gene-crosses-5"><p class="gen-q-stem"><span class="gen-q-n">1.</span> What does the law of segregation say?</p><ol class="gen-opts"><li>The two alleles of a gene blend in the F<sub>1</sub> and separate again in the F<sub>2</sub></li><li>The two alleles of a gene separate, so each gamete gets just one</li><li>The dominant allele separates first and goes to more of the gametes</li><li>Dominant and recessive phenotypes separate into different offspring</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>A diploid parent has two alleles of each gene, one on each homolog. Meiosis separates the homologs, so a gamete carries one allele or the other.</p><ul><li>The two alleles of a gene blend in the F<sub>1</sub> and separate again in the F<sub>2</sub>: Alleles never blend. In an F<sub>1</sub> heterozygote both are present and unchanged.</li><li><b>Correct:</b> The two alleles of a gene separate, so each gamete gets just one: Right: one allele per gene in each gamete, and half the gametes get each allele.</li><li>The dominant allele separates first and goes to more of the gametes: A heterozygote puts the two alleles into equal numbers of gametes. Dominance has no part in meiosis.</li><li>Dominant and recessive phenotypes separate into different offspring: Segregation is about alleles going into gametes, before any offspring exist.</li></ul></details></div><div class="gen-q" data-qid="gen-one-gene-crosses-6"><p class="gen-q-stem"><span class="gen-q-n">2.</span> A pea plant is <i>Rr</i>, and there is no crossing over between this gene and the centromere. Which event puts <i>R</i> and <i>r</i> into different cells?</p><ol class="gen-opts"><li>DNA replicates before meiosis begins</li><li>A pollen nucleus fuses with an egg</li><li>Homologous chromosomes separate in anaphase I</li><li>Sister chromatids separate in anaphase II</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>The two alleles of a heterozygote sit on two homologs. Homologs go to opposite poles in anaphase I, and that is segregation.</p><ul><li>DNA replicates before meiosis begins: Replication copies each allele onto a sister chromatid. It does not separate anything.</li><li>A pollen nucleus fuses with an egg: Fertilization brings alleles together. Segregation happened earlier, when the gametes formed.</li><li><b>Correct:</b> Homologous chromosomes separate in anaphase I: Right: <i>R</i> is on one homolog and <i>r</i> is on the other, so they part when the homologs part.</li><li>Sister chromatids separate in anaphase II: Without crossing over, sister chromatids carry the same allele. By anaphase II, <i>R</i> and <i>r</i> are already in different cells.</li></ul></details></div><div class="gen-q" data-qid="gen-one-gene-crosses-9"><p class="gen-q-stem"><span class="gen-q-n">3.</span> In guinea pigs, black coat (<i>B</i>) is dominant to white (<i>b</i>). Two black guinea pigs have a litter of three black pups and one white pup. What are the parents' genotypes?</p><ol class="gen-opts"><li><i>Bb</i> and <i>bb</i></li><li><i>Bb</i> and <i>Bb</i></li><li><i>BB</i> and <i>Bb</i></li><li><i>BB</i> and <i>bb</i></li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>Start from the recessive offspring. A white pup must be <i>bb</i>, one <i>b</i> from each parent. Black parents that each carry a <i>b</i> are <i>Bb</i>. One white pup is enough to settle it; you do not need a 3:1 count.</p><ul><li><i>Bb</i> and <i>bb</i>: A <i>bb</i> parent would be white, and both parents are black.</li><li><b>Correct:</b> <i>Bb</i> and <i>Bb</i>: Right: the white pup is <i>bb</i>, so it got a <i>b</i> from each parent. Both parents are black, so each also has a <i>B</i>.</li><li><i>BB</i> and <i>Bb</i>: A <i>BB</i> parent gives <i>B</i> to every pup, so this pair could not have a white one.</li><li><i>BB</i> and <i>bb</i>: A <i>bb</i> parent would be white, and both parents are black.</li></ul></details></div><div class="gen-set"><section class="gen-stim" data-stim="one-gene-crosses-s2" aria-labelledby="stim-one-gene-crosses-s2"><p class="gen-stim-k">Data</p><h3 id="stim-one-gene-crosses-s2">Breeding records for five guinea pigs</h3><div class="gen-stim-text">Black coat (<i>B</i>) is dominant to white (<i>b</i>). Animals V, W and X are black; Y and Z are white.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Pups from five pairs, several litters each (invented data for practice)"><table class="gen-data"><caption>Pups from five pairs, several litters each (invented data for practice)</caption><thead><tr><th scope="col">Pair</th><th scope="col">Parents</th><th scope="col">Black pups</th><th scope="col">White pups</th></tr></thead><tbody><tr><th scope="row">1</th><td>V (black) × Y (white)</td><td>11</td><td>10</td></tr><tr><th scope="row">2</th><td>W (black) × Y (white)</td><td>22</td><td>0</td></tr><tr><th scope="row">3</th><td>V (black) × X (black)</td><td>23</td><td>8</td></tr><tr><th scope="row">4</th><td>W (black) × X (black)</td><td>29</td><td>0</td></tr><tr><th scope="row">5</th><td>Y (white) × Z (white)</td><td>0</td><td>19</td></tr></tbody></table></div><p class="gen-small gen-stim-src">Data made up for practice.</p></section><div class="gen-q" data-qid="gen-one-gene-crosses-11"><p class="gen-q-stem"><span class="gen-q-n">4.</span> What is the genotype of V, and which evidence shows it?</p><ol class="gen-opts"><li><i>BB</i>, because V is black itself</li><li><i>bb</i>, because V has ten white pups with Y</li><li><i>Bb</i>, because V has more black pups than white</li><li><i>Bb</i>, because V has white pups</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>Phenotype gives one allele (<i>B</i>, because V is black). The white pups give the other (<i>b</i>).</p><ul><li><i>BB</i>, because V is black itself: A black coat fits <i>BB</i> or <i>Bb</i>. The white pups rule out <i>BB</i>.</li><li><i>bb</i>, because V has ten white pups with Y: A <i>bb</i> animal is white, and V is black.</li><li><i>Bb</i>, because V has more black pups than white: A <i>BB</i> animal would have more black pups too. The white pups are the evidence.</li><li><b>Correct:</b> <i>Bb</i>, because V has white pups: Right: each white pup is <i>bb</i> and got one <i>b</i> from V. V is black, so V also has a <i>B</i>.</li></ul></details></div><div class="gen-q" data-qid="gen-one-gene-crosses-12"><p class="gen-q-stem"><span class="gen-q-n">5.</span> Which pair shows that X is heterozygous?</p><ol class="gen-opts"><li>Pair 3, V × X</li><li>Pair 4, W × X</li><li>Pair 1, V × Y</li><li>Pair 2, W × Y</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>Look for a pair that includes X and has recessive offspring. In pair 3, eight pups are <i>bb</i>, and each got one <i>b</i> from X.</p><ul><li><b>Correct:</b> Pair 3, V × X: Right: a white pup needs a <i>b</i> from both parents, so X must have one.</li><li>Pair 4, W × X: All these pups are black because W gives each one a <i>B</i>. That hides whatever X gives.</li><li>Pair 1, V × Y: X is not a parent here, so this pair says nothing about X.</li><li>Pair 2, W × Y: X is not a parent here. This pair is evidence about W.</li></ul></details></div><div class="gen-q" data-qid="gen-one-gene-crosses-13"><p class="gen-q-stem"><span class="gen-q-n">6.</span> W is <i>BB</i> and X is <i>Bb</i>. Pick one of the 29 black pups of pair 4. What is the chance that it is heterozygous?</p><p class="gen-small">Type a fraction, a decimal or a percent.</p><details class="gen-q-key"><summary>Show the answer</summary><p>Every pup gets <i>B</i> from W. From X it gets <i>B</i> or <i>b</i>, each with chance 1/2. So half the black pups are <i>Bb</i>. The 2/3 rule holds only when both parents are heterozygous.</p><ul><li>Answer: 1/2 (0.5)</li></ul></details></div><div class="gen-q" data-qid="gen-one-gene-crosses-14"><p class="gen-q-stem"><span class="gen-q-n">7.</span> Two black pups from pair 1 grow up and mate with each other. What do you expect among their offspring?</p><ol class="gen-opts"><li>Black pups, no white</li><li>2 black : 1 white</li><li>3 black : 1 white</li><li>1 black : 1 white</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>Y is <i>bb</i>, so each of its pups has a <i>b</i>. A black pup from pair 1 is therefore <i>Bb</i>, and <i>Bb</i> × <i>Bb</i> gives 3 black to 1 white.</p><ul><li>Black pups, no white: That would need at least one <i>BB</i> parent. Y is <i>bb</i>, so none of its pups can be <i>BB</i>.</li><li>2 black : 1 white: The 2 and 1 are genotypes among the black pups. Counting phenotypes gives 3 black to 1 white.</li><li><b>Correct:</b> 3 black : 1 white: Right: both are <i>Bb</i>, because Y could give them only <i>b</i>, so this is <i>Bb</i> × <i>Bb</i>.</li><li>1 black : 1 white: That needs one <i>Bb</i> and one white parent. Both of these parents are black.</li></ul></details></div></div><div class="gen-q" data-qid="gen-one-gene-crosses-18"><p class="gen-q-stem"><span class="gen-q-n">8.</span> You have one pea plant grown from a round seed and no other plants. What is the best way to find out whether it is true-breeding for round seeds?</p><ol class="gen-opts"><li>Check that it grew from a smooth, heavy seed</li><li>Count how many seeds it makes in each pod</li><li>Let it self-fertilize and look for wrinkled seeds</li><li>Check the plant for small traces of the wrinkled form</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>True-breeding means homozygous, so the test is the offspring. Self-fertilization of <i>Rr</i> gives 3 round to 1 wrinkled, and with a few dozen seeds a wrinkled one is very likely to turn up.</p><ul><li>Check that it grew from a smooth, heavy seed: The seed was round either way. Its looks cannot separate <i>RR</i> from <i>Rr</i>.</li><li>Count how many seeds it makes in each pod: The number of seeds says nothing about which alleles they carry.</li><li><b>Correct:</b> Let it self-fertilize and look for wrinkled seeds: Right: an <i>Rr</i> plant gives about 1/4 wrinkled seeds, and an <i>RR</i> plant gives none.</li><li>Check the plant for small traces of the wrinkled form: With complete dominance <i>Rr</i> looks just like <i>RR</i>, so there is no trace to find.</li></ul></details></div></div></div>
+  </section>
+  <section class="gen-part gen-step" id="summary" aria-labelledby="h-summary">
+    <p class="gen-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="gen-step-body">A <a class="gl" href="../notes/ploidy-homologs.html" data-c="diploid">diploid</a> parent has two alleles of a gene, one on each homolog. Meiosis separates them, so each gamete gets one. Two heterozygotes give genotypes 1 : 2 : 1 and phenotypes 3 : 1. Recessive offspring tell you what both parents carry. Of the dominant-looking offspring, 2/3 are heterozygous.</div>
+  </section>
+  <section class="gen-part gen-step" id="next" aria-labelledby="h-next">
+    <p class="gen-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="gen-step-body"><nav class="gen-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="testcrosses.html">Testcrosses and working backward &rarr;</a></p></nav></div>
+  </section>
+  <section class="gen-part gen-step" id="connections" aria-labelledby="h-connections">
+    <p class="gen-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="gen-step-body"><ul class="gen-links gen-nav-ref"><li><a href="../notes/genes-alleles-chromosomes.html">Back: Genes, alleles and chromosomes (1.1)</a></li><li><a href="../notes/meiosis.html">Back: Meiosis (1.4)</a></li><li><a href="testcrosses.html">Next: Testcrosses and working backward (2.2)</a></li></ul></div>
+  </section>
+    <div class="gen-ls-actions gen-nav-ref"><button type="button" class="gen-ls-back">&larr; Previous</button><button type="button" class="gen-ls-go">Continue &rarr;</button><a class="gen-ls-go" hidden href="testcrosses.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.gen-ls'),p=s&&s.querySelectorAll('.gen-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.gen-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('genetics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="gen-foot xshell">
+  <p class="gen-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="gen-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="genetics" data-report-question="lesson:one-gene-crosses">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="gen-page-data">{"topic":"one-gene-crosses","unit":"mendel-probability","free":true,"prereq":[{"id":"one-gene-crosses-pre-1","type":"single","unit":"mendel-probability","topic":"one-gene-crosses","q":"A plant has one \u003ci>R\u003c/i> allele and one \u003ci>r\u003c/i> allele. What is it called?","options":["Heterozygous","Homozygous","Haploid"],"correct":0,"why":{"correct":"Two different alleles of a gene make a genotype heterozygous.","options":["","",""]},"reviewHref":"../notes/genes-alleles-chromosomes.html","reviewTitle":"Genes, alleles and chromosomes"},{"id":"one-gene-crosses-pre-2","type":"single","unit":"mendel-probability","topic":"one-gene-crosses","q":"How many alleles of each gene does a gamete normally carry?","options":["One","Two","Four"],"correct":0,"why":{"correct":"Gametes are haploid: one copy of each chromosome, so one allele of each gene.","options":["","",""]},"reviewHref":"../notes/meiosis.html","reviewTitle":"Meiosis"}],"check":[{"id":"gen-one-gene-crosses-5","type":"single","unit":"mendel-probability","topic":"one-gene-crosses","practice":"1","level":"recall","diff":1,"q":"What does the law of segregation say?","options":["The two alleles of a gene blend in the F\u003csub>1\u003c/sub> and separate again in the F\u003csub>2\u003c/sub>","The two alleles of a gene separate, so each gamete gets just one","The dominant allele separates first and goes to more of the gametes","Dominant and recessive phenotypes separate into different offspring"],"correct":1,"why":{"correct":"A diploid parent has two alleles of each gene, one on each homolog. Meiosis separates the homologs, so a gamete carries one allele or the other.","options":["Alleles never blend. In an F\u003csub>1\u003c/sub> heterozygote both are present and unchanged.","Right: one allele per gene in each gamete, and half the gametes get each allele.","A heterozygote puts the two alleles into equal numbers of gametes. Dominance has no part in meiosis.","Segregation is about alleles going into gametes, before any offspring exist."]}},{"id":"gen-one-gene-crosses-6","type":"single","unit":"mendel-probability","topic":"one-gene-crosses","practice":"1","level":"apply","diff":2,"q":"A pea plant is \u003ci>Rr\u003c/i>, and there is no crossing over between this gene and the centromere. Which event puts \u003ci>R\u003c/i> and \u003ci>r\u003c/i> into different cells?","options":["DNA replicates before meiosis begins","A pollen nucleus fuses with an egg","Homologous chromosomes separate in anaphase I","Sister chromatids separate in anaphase II"],"correct":2,"why":{"correct":"The two alleles of a heterozygote sit on two homologs. Homologs go to opposite poles in anaphase I, and that is segregation.","options":["Replication copies each allele onto a sister chromatid. It does not separate anything.","Fertilization brings alleles together. Segregation happened earlier, when the gametes formed.","Right: \u003ci>R\u003c/i> is on one homolog and \u003ci>r\u003c/i> is on the other, so they part when the homologs part.","Without crossing over, sister chromatids carry the same allele. By anaphase II, \u003ci>R\u003c/i> and \u003ci>r\u003c/i> are already in different cells."]}},{"id":"gen-one-gene-crosses-9","type":"single","unit":"mendel-probability","topic":"one-gene-crosses","practice":"3","level":"apply","diff":2,"q":"In guinea pigs, black coat (\u003ci>B\u003c/i>) is dominant to white (\u003ci>b\u003c/i>). Two black guinea pigs have a litter of three black pups and one white pup. What are the parents' genotypes?","options":["\u003ci>Bb\u003c/i> and \u003ci>bb\u003c/i>","\u003ci>Bb\u003c/i> and \u003ci>Bb\u003c/i>","\u003ci>BB\u003c/i> and \u003ci>Bb\u003c/i>","\u003ci>BB\u003c/i> and \u003ci>bb\u003c/i>"],"correct":1,"why":{"correct":"Start from the recessive offspring. A white pup must be \u003ci>bb\u003c/i>, one \u003ci>b\u003c/i> from each parent. Black parents that each carry a \u003ci>b\u003c/i> are \u003ci>Bb\u003c/i>. One white pup is enough to settle it; you do not need a 3:1 count.","options":["A \u003ci>bb\u003c/i> parent would be white, and both parents are black.","Right: the white pup is \u003ci>bb\u003c/i>, so it got a \u003ci>b\u003c/i> from each parent. Both parents are black, so each also has a \u003ci>B\u003c/i>.","A \u003ci>BB\u003c/i> parent gives \u003ci>B\u003c/i> to every pup, so this pair could not have a white one.","A \u003ci>bb\u003c/i> parent would be white, and both parents are black."]}},{"id":"gen-one-gene-crosses-11","type":"single","unit":"mendel-probability","topic":"one-gene-crosses","practice":"3","level":"apply","diff":1,"stimulus":"one-gene-crosses-s2","q":"What is the genotype of V, and which evidence shows it?","options":["\u003ci>BB\u003c/i>, because V is black itself","\u003ci>bb\u003c/i>, because V has ten white pups with Y","\u003ci>Bb\u003c/i>, because V has more black pups than white","\u003ci>Bb\u003c/i>, because V has white pups"],"correct":3,"why":{"correct":"Phenotype gives one allele (\u003ci>B\u003c/i>, because V is black). The white pups give the other (\u003ci>b\u003c/i>).","options":["A black coat fits \u003ci>BB\u003c/i> or \u003ci>Bb\u003c/i>. The white pups rule out \u003ci>BB\u003c/i>.","A \u003ci>bb\u003c/i> animal is white, and V is black.","A \u003ci>BB\u003c/i> animal would have more black pups too. The white pups are the evidence.","Right: each white pup is \u003ci>bb\u003c/i> and got one \u003ci>b\u003c/i> from V. V is black, so V also has a \u003ci>B\u003c/i>."]}},{"id":"gen-one-gene-crosses-12","type":"single","unit":"mendel-probability","topic":"one-gene-crosses","practice":"3","level":"analyze","diff":2,"stimulus":"one-gene-crosses-s2","q":"Which pair shows that X is heterozygous?","options":["Pair 3, V × X","Pair 4, W × X","Pair 1, V × Y","Pair 2, W × Y"],"correct":0,"why":{"correct":"Look for a pair that includes X and has recessive offspring. In pair 3, eight pups are \u003ci>bb\u003c/i>, and each got one \u003ci>b\u003c/i> from X.","options":["Right: a white pup needs a \u003ci>b\u003c/i> from both parents, so X must have one.","All these pups are black because W gives each one a \u003ci>B\u003c/i>. That hides whatever X gives.","X is not a parent here, so this pair says nothing about X.","X is not a parent here. This pair is evidence about W."]}},{"id":"gen-one-gene-crosses-13","type":"numeric","unit":"mendel-probability","topic":"one-gene-crosses","practice":"4","level":"analyze","diff":2,"stimulus":"one-gene-crosses-s2","q":"W is \u003ci>BB\u003c/i> and X is \u003ci>Bb\u003c/i>. Pick one of the 29 black pups of pair 4. What is the chance that it is heterozygous?","numeric":{"from":{"fn":"crossProb","args":["BB","Bb","Bb"]},"mistakes":[{"from":{"fn":"div","args":[2,3]},"why":"2/3 is for black pups of two heterozygous parents. Here W is BB, so every pup gets B from W, and X decides the rest.","value":0.666666666667},{"value":0.25,"why":"Half of X's gametes carry b, and every pup is black, so the chance is 1/2."}],"answer":0.5},"why":{"correct":"Every pup gets \u003ci>B\u003c/i> from W. From X it gets \u003ci>B\u003c/i> or \u003ci>b\u003c/i>, each with chance 1/2. So half the black pups are \u003ci>Bb\u003c/i>. The 2/3 rule holds only when both parents are heterozygous."}},{"id":"gen-one-gene-crosses-14","type":"single","unit":"mendel-probability","topic":"one-gene-crosses","practice":"2","level":"analyze","diff":2,"stimulus":"one-gene-crosses-s2","q":"Two black pups from pair 1 grow up and mate with each other. What do you expect among their offspring?","options":["Black pups, no white","2 black : 1 white","3 black : 1 white","1 black : 1 white"],"correct":2,"why":{"correct":"Y is \u003ci>bb\u003c/i>, so each of its pups has a \u003ci>b\u003c/i>. A black pup from pair 1 is therefore \u003ci>Bb\u003c/i>, and \u003ci>Bb\u003c/i> × \u003ci>Bb\u003c/i> gives 3 black to 1 white.","options":["That would need at least one \u003ci>BB\u003c/i> parent. Y is \u003ci>bb\u003c/i>, so none of its pups can be \u003ci>BB\u003c/i>.","The 2 and 1 are genotypes among the black pups. Counting phenotypes gives 3 black to 1 white.","Right: both are \u003ci>Bb\u003c/i>, because Y could give them only \u003ci>b\u003c/i>, so this is \u003ci>Bb\u003c/i> × \u003ci>Bb\u003c/i>.","That needs one \u003ci>Bb\u003c/i> and one white parent. Both of these parents are black."]}},{"id":"gen-one-gene-crosses-18","type":"single","unit":"mendel-probability","topic":"one-gene-crosses","practice":"3","level":"apply","diff":2,"q":"You have one pea plant grown from a round seed and no other plants. What is the best way to find out whether it is true-breeding for round seeds?","options":["Check that it grew from a smooth, heavy seed","Count how many seeds it makes in each pod","Let it self-fertilize and look for wrinkled seeds","Check the plant for small traces of the wrinkled form"],"correct":2,"why":{"correct":"True-breeding means homozygous, so the test is the offspring. Self-fertilization of \u003ci>Rr\u003c/i> gives 3 round to 1 wrinkled, and with a few dozen seeds a wrinkled one is very likely to turn up.","options":["The seed was round either way. Its looks cannot separate \u003ci>RR\u003c/i> from \u003ci>Rr\u003c/i>.","The number of seeds says nothing about which alleles they carry.","Right: an \u003ci>Rr\u003c/i> plant gives about 1/4 wrinkled seeds, and an \u003ci>RR\u003c/i> plant gives none.","With complete dominance \u003ci>Rr\u003c/i> looks just like \u003ci>RR\u003c/i>, so there is no trace to find."]}}],"stimuli":{"one-gene-crosses-s2":{"kind":"quantitative","title":"Breeding records for five guinea pigs","html":"\u003cdiv class=\"gen-stim-text\">Black coat (\u003ci>B\u003c/i>) is dominant to white (\u003ci>b\u003c/i>). Animals V, W and X are black; Y and Z are white.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Pups from five pairs, several litters each (invented data for practice)\">\u003ctable class=\"gen-data\">\u003ccaption>Pups from five pairs, several litters each (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Pair\u003c/th>\u003cth scope=\"col\">Parents\u003c/th>\u003cth scope=\"col\">Black pups\u003c/th>\u003cth scope=\"col\">White pups\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">1\u003c/th>\u003ctd>V (black) × Y (white)\u003c/td>\u003ctd>11\u003c/td>\u003ctd>10\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">2\u003c/th>\u003ctd>W (black) × Y (white)\u003c/td>\u003ctd>22\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">3\u003c/th>\u003ctd>V (black) × X (black)\u003c/td>\u003ctd>23\u003c/td>\u003ctd>8\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">4\u003c/th>\u003ctd>W (black) × X (black)\u003c/td>\u003ctd>29\u003c/td>\u003ctd>0\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">5\u003c/th>\u003ctd>Y (white) × Z (white)\u003c/td>\u003ctd>0\u003c/td>\u003ctd>19\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"gen-small gen-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.GenSection = 'learn'; window.GenBase = '../';</script>
+<script src="../assets/gen-curriculum.js" defer></script>
+<script src="../assets/gen-core.js" defer></script>
+<script src="../assets/gen-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/gen-expr.js" defer></script>
+<script src="../assets/gen-math.js" defer></script>
+<script src="../assets/gen-calc.js" defer></script>
+<script src="../assets/gen-grade.js" defer></script>
+<script src="../assets/gen-questions.js" defer></script>
+<script src="../assets/gen-lesson.js" defer></script>
+<script src="../assets/gen-toc.js" defer></script>
+</body>
+</html>

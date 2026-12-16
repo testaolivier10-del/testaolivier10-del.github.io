@@ -1,0 +1,58 @@
+<p>Retinoblastoma is a rare cancer of the eye in young children. Some children have tumors in both eyes, often before the age of two. Others have one tumor in one eye, usually a little later, and nobody else in the family is affected. In 1971 Alfred Knudson compared 48 cases and proposed one rule for both groups: a tumor needs two mutations. Children in the first group are born with one of them. This page is about that rule and about the genes behind it.</p>
+
+<h2>Cancer is a genetic disease of cells</h2>
+<p>Cancer is common. About 39% of people in the United States will be diagnosed with it at some time in life (National Cancer Institute, data from 2018 to 2021). A cancer starts when one cell collects mutations that let it divide when it should not. Its descendants form the tumor.</p>
+<ul>
+<li>A <b>somatic mutation</b> happens in a body cell. It is passed to the descendants of that cell and never to children. Most mutations in tumors are somatic.</li>
+<li>A <b>germline mutation</b> is in an egg or a sperm. The child has it in every cell and can pass it on.</li>
+</ul>
+<p>A tumor has many mutations, and few matter. <b>Driver mutations</b> help the cell to grow. A typical tumor has about two to eight. The others are passenger mutations, which were there by chance when a driver arose.</p>
+
+<h2>Oncogenes: one copy is enough</h2>
+<p>A <b>proto-oncogene</b> is a normal gene whose product tells the cell to divide or survive at the right time. A <b>gain of function</b> mutation turns it into an <b>oncogene</b>, which gives the signal all the time. One mutant copy does it, whatever the other copy says. So at the level of the cell the change is dominant.</p>
+<p>There are several ways to get there: an exact missense mutation, many extra copies of the gene, or a translocation. In chronic myeloid leukemia, parts of chromosomes 9 and 22 trade places in one blood stem cell. The joined gene <i>BCR-ABL1</i> makes an enzyme that is always on. It is a somatic change and is not inherited.</p>
+
+<h2>Tumor suppressors: both copies have to go</h2>
+<p>A <b>tumor suppressor</b> gene slows division, repairs DNA or makes damaged cells die. One working copy is usually enough, so a <b>loss of function</b> has to hit both. At the level of the cell the change is recessive. This is the <b>two-hit hypothesis</b>.</p>
+<figure id="fig-hits" data-fig="cancer-genetics-two-hits"><figcaption>The rule is the same in both rows. What differs is the start.</figcaption></figure>
+
+<h2>Recessive in the cell, dominant in the family</h2>
+<p>A person who inherits one lost copy of such a gene has it in every cell. Each cell still works. But a tissue has millions of cells, and the second hit has to happen in just one of them. It nearly always does, or often does. So most people who inherit the mutation get tumors, and the pedigree looks autosomal dominant: affected people in every generation, 1/2 of the children. What is dominant is the risk. The tumor itself has lost both copies.</p>
+<div class="worked">
+<p><b>Worked problem: why penetrance is high but not complete.</b> Knudson found about 3 tumors on average in a child who inherits the mutation. If second hits are independent and rare, what share of these children get no tumor?</p>
+<p><b>1. Use the Poisson rule for zero events:</b> with a mean of $m$, the chance of none is $e^{-m}$.</p>
+<p><b>2. Calculate.</b> $e^{-3} = 0.05$. About 5% would have no tumor, and 95% would have one or more.</p>
+<p><b>3. Read it as genetics.</b> The unaffected 5% still carry the mutation and pass it to half of their children. In a pedigree that is a skipped generation.</p>
+</div>
+
+<h2>Finding the second hit: loss of heterozygosity</h2>
+<p>The second hit is often a large event that removes the working copy together with its neighbors. Markers show it. Choose a marker near the gene at which the person is heterozygous in blood. If the tumor has only one of the two alleles, there is <b>loss of heterozygosity</b>.</p>
+<figure id="fig-loh" data-fig="cancer-genetics-loh"><figcaption>The allele that disappears travels with the working copy of the gene.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: read the markers.</b> A woman inherited a lost copy of a tumor suppressor from her father. Three markers lie on that chromosome in the order P, Q, R, and the gene is next to Q. Blood: P 1/2, Q 3/3, R 4/5. Tumor: P 1/2, Q 3, R 5. She got allele 5 of R from her father. What happened?</p>
+<p><b>1. Q tells nothing.</b> Blood is homozygous, so a loss would not show.</p>
+<p><b>2. R has lost allele 4,</b> the allele from her mother. The mother's chromosome carried the working copy.</p>
+<p><b>3. P is still heterozygous.</b> So the whole chromosome was not lost. A part that includes R is gone.</p>
+<p><b>4. Conclude.</b> The simplest reading is one event that started between P and the gene, a deletion or a crossover in mitosis. It removed the working copy together with R. The inherited copy with the mutation stayed.</p>
+</div>
+
+<h2>Real numbers for inherited risk</h2>
+<p>An inherited mutation raises a risk. How much depends on the gene and on the mutation.</p>
+<table class="compare">
+<thead><tr><th>Inherited change in</th><th>Risk</th><th>Without the change</th></tr></thead>
+<tbody>
+<tr><th><i>BRCA1</i>, women</th><td>breast cancer 72%, ovarian cancer 44%, by age 80</td><td>about 13% and 1.1% in a lifetime</td></tr>
+<tr><th><i>BRCA2</i>, women</th><td>breast cancer 69%, ovarian cancer 17%, by age 80</td><td>about 13% and 1.1% in a lifetime</td></tr>
+<tr><th><i>APC</i>, classic form</th><td>colon cancer in at least 90% by age 50, if the colon is not removed</td><td>far lower</td></tr>
+</tbody>
+</table>
+<p>The <i>BRCA</i> figures come from a 2017 study of nearly 10,000 women. The comparison figures are from the National Cancer Institute (2024) and the <i>APC</i> figure from MedlinePlus. Men can inherit and pass on all of these changes too. Most cancers, including most breast cancers, occur in people with no such mutation.</p>
+<p><i>BRCA1</i> and <i>BRCA2</i> repair double-strand breaks. A tumor that lost its second copy cannot copy the sister chromatid to fix them. Drugs called PARP inhibitors block another repair route. Many of the tumor cells die, and the person's other cells, with one working copy, mostly survive.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>"Tumor suppressor mutations are dominant, since the pedigree is."</b> Say which level you mean. Dominant in the family, recessive in the cell.</li>
+<li><b>"People inherit cancer."</b> They inherit a higher chance of it.</li>
+<li><b>"A somatic mutation can be passed to children."</b> Only changes in eggs and sperm, or in the cells that make them, can.</li>
+<li><b>"An oncogene is a gene for cancer."</b> Its normal form has a job in every healthy cell.</li>
+</ul>

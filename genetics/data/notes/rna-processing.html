@@ -1,0 +1,45 @@
+<p>The human dystrophin gene is about 2.3 million bp long. Its mRNA has about 14,000 nucleotides. RNA polymerase spends some 16 hours copying this gene, and then the cell throws away more than 99% of what it copied. The parts it keeps are scattered over 79 places, and they have to be joined in the right order without losing a single base. This page is about that editing, and about reading what happens when a mutation disturbs it.</p>
+
+<h2>The first transcript is a draft</h2>
+<p>In eukaryotes the RNA that comes off a protein gene is a <b>pre-mRNA</b>. Three changes in the nucleus turn it into mRNA.</p>
+<ul>
+<li><b>A 5′ cap.</b> A modified G is attached to the 5′ end while the RNA is still short. It protects that end and helps start translation.</li>
+<li><b>Splicing.</b> Parts called <b>introns</b> are cut out, and the parts that stay, the <b>exons</b>, are joined in their original order.</li>
+<li><b>A poly(A) tail.</b> The RNA is cut near its 3′ end, usually just after a signal AAUAAA, and an enzyme adds about 200 A. The tail is not copied from the DNA. It protects the 3′ end and helps translation.</li>
+</ul>
+<figure id="fig-splicing" data-fig="rna-processing-splicing"><figcaption>Exons keep their order. The ends of the mRNA are not translated, though they are made of exons.</figcaption></figure>
+<p>Exon does not mean "codes for protein". The mRNA has an <b>untranslated region</b> (UTR) at each end. Both are parts of exons. So for any gene: gene &gt; mRNA &gt; translated part.</p>
+<div class="worked">
+<p><b>Worked problem: three lengths.</b> A gene has exons of 150, 220 and 380 bp and introns of 900 and 1,300 bp. The 5′ UTR is 45 nucleotides and the 3′ UTR is 165. The tail has 200 A. Find the length of the pre-mRNA before processing, of the finished mRNA and of the translated part.</p>
+<p><b>1. Pre-mRNA:</b> exons and introns. $150 + 220 + 380 + 900 + 1300 = 2950$.</p>
+<p><b>2. Finished mRNA:</b> exons and tail. $150 + 220 + 380 = 750$, and $750 + 200 = 950$.</p>
+<p><b>3. Translated part:</b> exons without the UTRs. $750 - 45 - 165 = 540$.</p>
+<p>The promoter is in none of these. It is DNA upstream of the first exon.</p>
+</div>
+
+<h2>How the cell finds an intron</h2>
+<p>Nearly every intron starts with GU and ends with AG. A short distance before the AG is a branch point, an A in a loosely conserved sequence. The <b>spliceosome</b>, a machine made of proteins and small RNAs, recognizes these signals. Its RNAs pair with the splice site and the branch point. It cuts at the GU, ties that end to the branch point A to make a loop, then cuts after the AG and joins the exons. The middle of the intron is mostly free to vary.</p>
+<p>GU and AG are short, so they also turn up by chance inside exons and introns. Those copies are normally ignored, because the sequence around them fits poorly. That explains why a mutation can create a splice site as well as destroy one.</p>
+
+<h2>When a splice site changes</h2>
+<p>If a splice site is lost, the cell does one of three things, and the length of the mRNA tells you which.</p>
+<figure id="fig-outcomes" data-fig="rna-processing-outcomes"><figcaption>Compare each total with the normal 410. The difference names the event.</figcaption></figure><div class="worked">
+<p><b>Worked problem: read a mutant.</b> A gene has exons of 160, 75, 110 and 290 bp and introns of 240, 88 and 510 bp. Wild-type mRNA is 635 nucleotides without its tail. Mutant X makes 525 and mutant Y makes 723. What happened?</p>
+<p><b>1. Differences.</b> X: $525 - 635 = -110$. Y: $723 - 635 = +88$.</p>
+<p><b>2. Match them to parts.</b> −110 is exon 3, so X skips exon 3. +88 is intron 2, so Y keeps intron 2.</p>
+<p><b>3. Propose the change.</b> In X, a splice site beside exon 3 is damaged: the AG that ends intron 2 or the GU that starts intron 3. In Y, the GU or the AG of intron 2 is damaged. One lost site can have either result, so the length shows the event and the sequence shows the cause.</p>
+<p><b>4. Check the alternative.</b> A difference that matches no whole exon or intron suggests a new site inside one of them.</p>
+</div>
+<p>A common allele behind β-thalassemia, an inherited anemia, works this way. A single G to A change deep inside the first intron of the β-globin gene makes a new AG, about 20 nucleotides before the real one. Most of the RNA is now cut at the new site, so a piece of intron stays in the mRNA. A change in an intron can matter a great deal, if it touches a splicing signal.</p>
+
+<h2>One gene, several mRNAs</h2>
+<p>Many genes have exons that are kept in some cells and skipped in others. This is <b>alternative splicing</b>. Over 90% of human genes with several exons do it. If a gene has two optional exons that are chosen independently, it can make $2 \times 2 = 4$ mRNAs. The DNA is the same in every tissue. The choice is made on the RNA, so a mutation in an optional exon affects just the tissues that use it.</p>
+<p>Bacteria are different. They have no spliceosome and hardly any introns, and they start to translate an mRNA while it is still being made. A human gene placed in a bacterium needs its introns removed first.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Expecting a mutation in the middle of an intron to shorten the mRNA.</b> The intron is cut out, whatever its length.</li>
+<li><b>Counting the tail as part of the gene.</b> It is added to the RNA.</li>
+<li><b>Treating exon and translated sequence as the same.</b> UTRs are in exons.</li>
+<li><b>Saying splicing changes the gene.</b> It cuts RNA. The DNA stays whole.</li>
+</ul>

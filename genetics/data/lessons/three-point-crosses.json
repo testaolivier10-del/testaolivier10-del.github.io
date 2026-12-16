@@ -1,0 +1,72 @@
+{
+ "topic": "three-point-crosses",
+ "hook": "Eight classes, three genes, one page of numbers: this is the problem many students dread. It is also one of the most mechanical in the course. The same five steps solve every one of them, with any organism, any arrangement of alleles, and even with classes missing.",
+ "prereq": [
+  {
+   "q": "Two genes have 9% recombinant testcross offspring. How far apart are they?",
+   "options": [
+    "9 cM",
+    "18 cM",
+    "4.5 cM"
+   ],
+   "correct": 0,
+   "why": "1% recombinants is 1 cM.",
+   "review": "two-point-mapping"
+  },
+  {
+   "q": "In a testcross with linked genes, which classes are parental?",
+   "options": [
+    "The two largest",
+    "The two smallest",
+    "The ones with two dominant traits"
+   ],
+   "correct": 0,
+   "why": "Size tells you. Dominance does not, because the alleles may be in repulsion.",
+   "review": "linkage-recombination"
+  }
+ ],
+ "figure": {
+  "figure": "three-point-crosses-products",
+  "caption": "A double crossover returns the outer alleles to their old partners. Only the middle gene changes."
+ },
+ "chain": [
+  {
+   "cause": "A chromatid has crossovers in both intervals",
+   "effect": "its outer alleles are back in the parental combination"
+  },
+  {
+   "cause": "The middle gene has changed partners",
+   "effect": "the double crossover class differs from a parental class at one gene"
+  },
+  {
+   "cause": "You compare the largest and smallest classes",
+   "effect": "the gene that differs is the middle one"
+  },
+  {
+   "cause": "You know the order",
+   "effect": "each remaining pair belongs to one interval, and distances follow"
+  }
+ ],
+ "ideas": [
+  "<b>Step 1.</b> Pair the classes. Largest pair: parental. Smallest pair: double crossovers. A missing pair counts as zero, so it is the smallest.",
+  "<b>Step 2.</b> Compare a parental class with the double crossover most like it. The gene that differs is in the middle.",
+  "<b>Step 3.</b> Rewrite the classes in map order and sort the two single crossover pairs.",
+  "<b>Step 4.</b> Distance = (single crossovers in that interval + <b>all doubles</b>) ÷ total.",
+  "<b>Map to offspring:</b> multiply. Crossover here, 0.10; none there, 0.80. Then split between two classes."
+ ],
+ "misconception": {
+  "wrong": "The gene written in the middle of the table is the middle gene.",
+  "right": "Tables often list genes alphabetically or at random. The double crossovers tell you the order: the gene that has switched is the middle one."
+ },
+ "check": [
+  "gen-three-point-crosses-1",
+  "gen-three-point-crosses-2",
+  "gen-three-point-crosses-3",
+  "gen-three-point-crosses-4",
+  "gen-three-point-crosses-5",
+  "gen-three-point-crosses-6",
+  "gen-three-point-crosses-15",
+  "gen-three-point-crosses-16"
+ ],
+ "summary": "In a three-point testcross the largest pair of classes is parental and the smallest is the double crossovers. The gene that differs between them is in the middle. Put the classes in map order, then for each interval add its single crossovers and all the doubles and divide by the total. To predict offspring from a map, multiply the chances for the two intervals and split each result between two classes."
+}

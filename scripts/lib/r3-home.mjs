@@ -1,4 +1,4 @@
-/* The course home: one layout for all fifteen courses. Round 3 (docs/site-redesign.md) gave it the tall cover
+/* The course home: one layout for all sixteen courses. Round 3 (docs/site-redesign.md) gave it the tall cover
    band; course redesign round 4 (docs/course-redesign-r4.md, decision 2; mockups docs/redesign-r4/mockups/Main and
    HomeReturning) made the guided path the home.
 
@@ -25,7 +25,7 @@ const ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const DATA = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'course-homes.json'), 'utf8'));
 const strip = (s) => String(s).replace(/<[^>]+>/g, '');
 const attr = (s) => String(s).replace(/&(?![a-z]+;|#\d+;)/g, '&amp;').replace(/"/g, '&quot;');
-const DIR = { nremt: 'nremt', ochem: 'ochem', anp: 'anatomy-physiology', apbio: 'bio', apchem: 'chem', apphys: 'physics', apcalc: 'calculus', apcalcbc: 'calculus-bc', apstat: 'statistics', apenv: 'environmental-science', appsych: 'psychology', apprecalc: 'precalculus', apmacro: 'macroeconomics', apmicro: 'microeconomics', aphug: 'human-geography' };
+const DIR = { nremt: 'nremt', ochem: 'ochem', anp: 'anatomy-physiology', apbio: 'bio', apchem: 'chem', apphys: 'physics', apcalc: 'calculus', apcalcbc: 'calculus-bc', apstat: 'statistics', apenv: 'environmental-science', appsych: 'psychology', apprecalc: 'precalculus', apmacro: 'macroeconomics', apmicro: 'microeconomics', aphug: 'human-geography', genetics: 'genetics' };
 
 /* The tool covers: index.json per course gives each cover's real tool title. */
 function toolCovers(key) {
@@ -82,7 +82,7 @@ function pathSkeleton(key, up, primaryHref) {
   const ret = `<script>try{if(localStorage.getItem(${JSON.stringify(`${key}_path_v1`)})||localStorage.getItem(${JSON.stringify(D.progress || 'x')}))document.getElementById('lpHome').classList.add('lp-ret')}catch(e){}</script>`;
   const side = `<div class="lp-card lp-selc lp-static" id="lpSel" aria-live="polite"><p class="lp-k">Up next</p><h3>${tName(t0)}</h3><div class="act"><a class="lp-btn gold" href="${open(t0) || primaryHref}">Start</a></div></div>
 <div id="lpSetup" class="lp-static"></div>`;
-  const path = `<div class="lp-card lp-phead"><div><h2 class="lp-h2" id="lpTitle">The <span>path</span> through ${name}</h2></div><button type="button" class="lp-all" data-act="allunits" aria-pressed="false">Show every unit</button></div>
+  const path = `<div class="lp-card lp-phead"><div><h2 class="lp-h2" id="lpTitle">The <span>path</span> through ${name}</h2></div><button type="button" class="lp-all" data-act="allunits" aria-pressed="false">Show every ${D.x3 ? 'chapter' : 'unit'}</button></div>
 <div id="lpUnits">${units}</div>`; // the "jump anywhere" note was removed as clutter (owner 2026-12-12)
   return { side, path, ret };
 }
@@ -191,7 +191,8 @@ export function r3HomeMain(key, ctx) {
   /* The home shows the course's three lead tools and links to the rest (Olivier, 2026-10-26: "you dont need
      to show all tools just the top 3 best ones and then the link to all tools"). The full list, its intro and
      the extra tool lines live on the Tools page. */
-  const top = d.tools.slice(0, 3);
+  // tools_live (Genetics, whose tools arrive one at a time): only tools that are built.
+  const top = (d.tools_live ? d.tools.filter(([nm]) => findTool(key, nm, tools)) : d.tools).slice(0, 3);
   // The count is the builder's own live list, the same one the Tools page counts (design pass 2026-12-12: the home
   // said "All 10 tools" while AP® Bio's Tools page listed 19).
   const allN = tools.length || d.tools.length;
@@ -220,7 +221,8 @@ export function r3HomeMain(key, ctx) {
 
   /* ---- the course's Premium card, the one on the Premium page (scripts/lib/pricing-section.mjs), shown open ---- */
   const { COURSES } = premiumData();
-  const prem = COURSES[key] ? `<section class="lp-prem" aria-labelledby="pp-${key}">${courseSection(key, { up, open: true, start: ctx.primaryHref, source: 'course-home', h: 'h2', split: true })}</section>${SECTION_SCRIPT}` : '';
+  // A course that is not on sale (onSale: false) shows no Premium card.
+  const prem = COURSES[key] && COURSES[key].onSale !== false ? `<section class="lp-prem" aria-labelledby="pp-${key}">${courseSection(key, { up, open: true, start: ctx.primaryHref, source: 'course-home', h: 'h2', split: true })}</section>${SECTION_SCRIPT}` : '';
 
   /* ---- FAQ: the four questions Olivier kept for the home (course redesign r4, decision 2), the rest on About ---- */
   const AP = /^ap/.test(key);
@@ -228,7 +230,7 @@ export function r3HomeMain(key, ctx) {
   qa.push(['Is this course free?', d.trust[0] === 'note' ? d.trust[1] : `All notes are free forever. ${d.deal.free[0]}.`]);
   qa.push([AP || key === 'nremt' ? 'What&rsquo;s on the exam?' : 'What does the course cover?', d.covers.join(' ')]);
   if (d.beta) qa.push(['Has it been reviewed?', `${d.beta_note} <a href="${up}about.html#report">Report a problem</a>.`]);
-  qa.push([AP ? 'Is LevlPrep affiliated with the College Board?' : 'Is LevlPrep affiliated with the exam?', d.foot.join(' ')]);
+  if (d.foot.length) qa.push([AP ? 'Is LevlPrep affiliated with the College Board?' : 'Is LevlPrep affiliated with the exam?', d.foot.join(' ')]);
   const faq = `<section class="home-faq" aria-labelledby="faq-h"><h2 id="faq-h">Questions</h2><div class="hub-faq">${qa.map(([q, a]) => `<details class="faq-item"><summary>${q}</summary><div class="ans">${a}</div></details>`).join('')}<p class="lp-faqmore">More questions, about who makes LevlPrep and how the questions are written, are answered on <a href="${up}about.html">About</a>.</p></div></section>`;
 
   /* Who makes this, how the questions are written and what changes are FAQ items now, not a row of cards
@@ -253,7 +255,7 @@ export function r3HomeMain(key, ctx) {
   /* Owner 2026-11-03: videos and tools in their own rows again (up to three videos, then three tools), each
      with a plain heading and its "all" link, no kicker rule. */
   const media = (vids.length ? `<section class="media" aria-labelledby="media-v"><div class="media-h"><h2 id="media-v">Video <span>lessons</span></h2><p><a class="go" href="https://www.youtube.com/@LevlPrep">All videos &rarr;</a></p></div><div class="vstrip">${vcards}</div></section>` : '')
-    + `<section class="media" aria-labelledby="media-t"><div class="media-h"><h2 id="media-t">Tools</h2><p>${toolsMore}</p></div><div class="dept">${top.map(toolRow).join('')}</div>${credit}</section>`;
+    + (d.tools_live && !top.length ? '' : `<section class="media" aria-labelledby="media-t"><div class="media-h"><h2 id="media-t">Tools</h2><p>${toolsMore}</p></div><div class="dept">${top.map(toolRow).join('')}</div>${credit}</section>`);
 
   const P = pathSkeleton(key, up, ctx.primaryHref);
   const home = P ? `<div class="lp-home" id="lpHome">${P.ret}

@@ -1,0 +1,72 @@
+{
+ "topic": "aneuploidy-nondisjunction",
+ "hook": "A child has three copies of chromosome 21. Where did the third one come from? Four answers are possible: the mother or the father, in the first or the second division of meiosis. One small DNA marker next to the centromere can tell you which.",
+ "prereq": [
+  {
+   "q": "What separates in meiosis I?",
+   "options": [
+    "Homologous chromosomes",
+    "Sister chromatids",
+    "Both at once"
+   ],
+   "correct": 0,
+   "why": "Homologs separate in meiosis I, and sister chromatids in meiosis II.",
+   "review": "meiosis"
+  },
+  {
+   "q": "What does X inactivation do in a cell with two X chromosomes?",
+   "options": [
+    "Leaves one X mostly silent",
+    "Removes one X from the cell",
+    "Doubles the output of both"
+   ],
+   "correct": 0,
+   "why": "One X is shut down for most of its genes, so the dose is close to one X.",
+   "review": "dosage-compensation"
+  }
+ ],
+ "figure": {
+  "figure": "aneuploidy-nondisjunction-stages",
+  "caption": "An error in meiosis I spoils all four products. An error in meiosis II spoils two, and its extra chromosome is a copy of one homolog."
+ },
+ "chain": [
+  {
+   "cause": "Chromosomes fail to separate in a division",
+   "effect": "one cell gets an extra copy and another gets none"
+  },
+  {
+   "cause": "A gamete with <i>n</i> + 1 or <i>n</i> − 1 chromosomes is fertilized",
+   "effect": "the embryo has three copies or one copy of that chromosome"
+  },
+  {
+   "cause": "Hundreds of genes are present in the wrong dose",
+   "effect": "most such embryos do not survive"
+  },
+  {
+   "cause": "Chromosome 21 carries few genes, and extra X chromosomes are inactivated",
+   "effect": "people can live with an extra copy of these"
+  }
+ ],
+ "ideas": [
+  "<b>Nondisjunction</b> is a failure to separate. It can happen in meiosis I or II, in eggs or sperm, and also in mitosis.",
+  "<b>Meiosis I error:</b> products <i>n</i>+1, <i>n</i>+1, <i>n</i>−1, <i>n</i>−1. The extra chromosome is the <b>other homolog</b>.",
+  "<b>Meiosis II error</b> in one cell: <i>n</i>+1, <i>n</i>−1, <i>n</i>, <i>n</i>. The extra chromosome is a <b>second copy</b> of one homolog.",
+  "To find the origin: whose allele is extra? Then: both of that parent's alleles (I) or one of them twice (II)?",
+  "<b>Aneuploidy</b> is the wrong number of one chromosome: monosomy is one copy, trisomy is three."
+ ],
+ "misconception": {
+  "wrong": "Nondisjunction happens in meiosis I, and in the mother.",
+  "right": "That is the most common origin of trisomy 21, about 72% of typed cases in one large study. The rest came from the mother's meiosis II or from the father, in either division."
+ },
+ "check": [
+  "gen-aneuploidy-nondisjunction-1",
+  "gen-aneuploidy-nondisjunction-2",
+  "gen-aneuploidy-nondisjunction-3",
+  "gen-aneuploidy-nondisjunction-4",
+  "gen-aneuploidy-nondisjunction-5",
+  "gen-aneuploidy-nondisjunction-6",
+  "gen-aneuploidy-nondisjunction-11",
+  "gen-aneuploidy-nondisjunction-12"
+ ],
+ "summary": "When chromosomes fail to separate, gametes get one too many or one too few. A meiosis I error puts both homologs of a pair in one gamete, and a meiosis II error puts two copies of one homolog there. A marker by the centromere shows which parent and which division. Most aneuploid embryos are lost, because many genes are in the wrong dose. Trisomy 21 and changes in the sex chromosomes are the main exceptions."
+}

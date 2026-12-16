@@ -1,0 +1,72 @@
+{
+ "topic": "genomic-imprinting",
+ "hook": "A man carries a changed gene and is healthy. So are all of his children, though half of them have it too. Then his daughters' children start to fall ill, and his sons' children do not. The DNA sequence is the same all the way through. What changes is who handed it on.",
+ "prereq": [
+  {
+   "q": "For a maternal effect gene, whose genotype sets the phenotype of the young?",
+   "options": [
+    "The mother's",
+    "Their own",
+    "The father's"
+   ],
+   "correct": 0,
+   "why": "She stocks the egg with products of her own genes.",
+   "review": "maternal-effect-mitochondrial"
+  },
+  {
+   "q": "In which cells does a person pass on chromosomes from both of their parents, one of each pair at a time?",
+   "options": [
+    "Eggs or sperm",
+    "Skin cells",
+    "All body cells"
+   ],
+   "correct": 0,
+   "why": "Meiosis puts one homolog of each pair in a gamete, from either parent.",
+   "review": "meiosis"
+  }
+ ],
+ "figure": {
+  "figure": "genomic-imprinting-reset",
+  "caption": "Marks are removed and set again when gametes form. Each gamete carries the pattern of the person who made it."
+ },
+ "chain": [
+  {
+   "cause": "Eggs and sperm mark certain genes differently",
+   "effect": "in the child only one parent's copy works"
+  },
+  {
+   "cause": "A changed allele comes from the parent whose copy is silent anyway",
+   "effect": "nothing happens, and the child passes it on unseen"
+  },
+  {
+   "cause": "It comes from the parent whose copy should work",
+   "effect": "the child has no working copy and is affected"
+  },
+  {
+   "cause": "The marks are erased and reset in the next gametes",
+   "effect": "the same allele can be silent in one generation and matter in the next"
+  }
+ ],
+ "ideas": [
+  "<b>Genomic imprinting:</b> for some genes only the mother's or only the father's copy works.",
+  "The mark is often <b>DNA methylation</b>. The sequence stays the same.",
+  "Ask who the <b>last parent</b> was. The mark is reset in each generation.",
+  "Sons and daughters are affected equally. What counts is the sex of the parent who gave the allele.",
+  "<b>Uniparental disomy</b> can remove the only working copies without any change in the DNA sequence."
+ ],
+ "misconception": {
+  "wrong": "An imprinted allele that is silent in a man is also silent in his children.",
+  "right": "Marks are erased when he makes sperm and set in the male pattern. If the father's copy is the one that works, it works again in his children."
+ },
+ "check": [
+  "gen-genomic-imprinting-1",
+  "gen-genomic-imprinting-2",
+  "gen-genomic-imprinting-5",
+  "gen-genomic-imprinting-6",
+  "gen-genomic-imprinting-7",
+  "gen-genomic-imprinting-9",
+  "gen-genomic-imprinting-10",
+  "gen-genomic-imprinting-14"
+ ],
+ "summary": "Imprinted genes work from one parent's copy only, because of marks such as DNA methylation that are set in the egg or sperm and reset every generation. A changed allele shows when it comes from the parent whose copy should work. Crosses over two generations separate imprinting from maternal effect, mitochondrial and X-linked inheritance."
+}

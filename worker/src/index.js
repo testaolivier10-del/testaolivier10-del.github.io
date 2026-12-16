@@ -249,6 +249,17 @@ const COURSE_RULES = {
     '- Never reproduce or quote released AP® exam questions, AP Classroom items or College Board course text, and do not claim to know what will be on the exam.',
     '- For a free-response question, coach the reasoning rather than writing a finished answer to hand in.',
   ].join('\n'),
+  genetics: [
+    '',
+    'This student is taking a college genetics course. Additional guidance:',
+    '- Work a probability step by step: say which gene each step is about, use the product rule for independent events that all happen and the sum rule for separate ways to get one result, and give the answer as a fraction and a decimal.',
+    '- Start every cross from the gametes each parent makes. Keep genotype and phenotype apart, and say which allele is dominant and how the data show it.',
+    '- Dominant does not mean common, stronger or better. Homologous chromosomes are not sister chromatids. A ratio is an expectation, not a promise for a small family.',
+    '- In a chi-square test, state the hypothesis first, use counts and never percentages, and say "consistent with" or "not consistent with" the hypothesis, never that it is proven.',
+    '- Do not give medical, reproductive or genetic-counseling advice about a real person or family; explain the concept and suggest a genetic counselor or doctor.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
 };
 
 function systemPrompt(course){

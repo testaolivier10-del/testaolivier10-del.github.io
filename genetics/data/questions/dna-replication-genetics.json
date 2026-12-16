@@ -1,0 +1,717 @@
+{
+ "stimuli": {
+  "dna-replication-genetics-s1": {
+   "kind": "quantitative",
+   "title": "From heavy to light",
+   "invented": true,
+   "text": "Bacteria grew for many generations with heavy nitrogen, so both strands of their DNA were heavy. At time 0 they were moved to light nitrogen. DNA was taken at each time and spun in a density gradient, which separates molecules by density. All the cells divide together.",
+   "table": {
+    "caption": "Share of the DNA in each band (invented data for practice)",
+    "cols": [
+     "Minutes",
+     "Heavy",
+     "Halfway",
+     "Light"
+    ],
+    "rows": [
+     [
+      "0",
+      "100%",
+      "0",
+      "0"
+     ],
+     [
+      "35",
+      "0",
+      "100%",
+      "0"
+     ],
+     [
+      "70",
+      "0",
+      "50%",
+      "50%"
+     ],
+     [
+      "105",
+      "0",
+      "25%",
+      "75%"
+     ]
+    ]
+   }
+  },
+  "dna-replication-genetics-s2": {
+   "kind": "visual",
+   "title": "A replication fork",
+   "figure": "dna-replication-genetics-fork",
+   "text": "The parental double helix is still closed on the left and has opened on the right. New DNA is not drawn. The ends of the old strands are labeled."
+  },
+  "dna-replication-genetics-s3": {
+   "kind": "quantitative",
+   "title": "Four mutants that cannot grow at 42 °C",
+   "invented": true,
+   "text": "Four bacterial strains each carry a temperature-sensitive allele of a different replication gene. They copy DNA well at 30 °C. All were moved to 42 °C while many cells were in the middle of copying their chromosome.",
+   "table": {
+    "caption": "New DNA after the move to 42 °C (invented data for practice)",
+    "cols": [
+     "Strain",
+     "First 2 minutes",
+     "Next hour",
+     "What the new DNA looks like"
+    ],
+    "rows": [
+     [
+      "Wild type",
+      "made",
+      "made",
+      "short pieces that soon become long"
+     ],
+     [
+      "1",
+      "none",
+      "none",
+      "nothing to see"
+     ],
+     [
+      "2",
+      "made",
+      "slows, then stops after about 40 minutes",
+      "long"
+     ],
+     [
+      "3",
+      "made",
+      "made for a while",
+      "many short DNA pieces, with no RNA left on them"
+     ],
+     [
+      "4",
+      "made",
+      "made for a while",
+      "many short DNA pieces, each with RNA at its 5′ end"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-dna-replication-genetics-1",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "dna-replication-genetics-s1",
+   "q": "Which model of replication does the 35 minute sample rule out on its own?",
+   "options": [
+    "The dispersive model, which needs a light band at 35 minutes",
+    "The conservative model, which needs a heavy band at 35 minutes",
+    "The dispersive and semiconservative models, which need a heavy band",
+    "The semiconservative model, which needs two bands at 35 minutes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "After one round, conservative replication gives two bands, heavy and light. One band halfway fits both other models, so the next sample is needed to choose between them.",
+    "options": [
+     "It predicts one band, halfway, after the first round. This sample fits it.",
+     "Right: the old double helix would stay whole, so half of the DNA would still be heavy.",
+     "Both predict that every molecule is half old after one round, so neither has a heavy band.",
+     "It predicts one band, halfway: each molecule has one old heavy strand and one new light one."
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-2",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "dna-replication-genetics-s1",
+   "q": "What would the dispersive model predict for the 70 minute sample?",
+   "options": [
+    "One band, between the halfway and the light positions",
+    "One band, at the halfway position, as at 35 minutes",
+    "Two bands, one halfway and one light, in equal amounts",
+    "Two bands, one heavy and one light, in a 1 to 3 ratio"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In the dispersive model old DNA is spread evenly over all strands, so there is one band, and it drifts toward light with each round. Two separate bands rule it out.",
+    "options": [
+     "Right: every strand would be a mix of old and new, so all molecules would be one quarter heavy.",
+     "More light DNA was made, so the average density has to fall.",
+     "That is the semiconservative prediction, and it is what was seen.",
+     "That is the conservative prediction: one old helix among four."
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-3",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "dna-replication-genetics-s1",
+   "q": "What percent of the DNA will be in the halfway band at 175 minutes?",
+   "why": {
+    "correct": "One generation takes 35 minutes, so 175 minutes is 5 generations. One starting molecule has become $2^5 = 32$. Its two heavy strands are still whole, each in a different molecule: 2 of 32 is 6.25%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        2,
+        {
+         "fn": "pow",
+         "args": [
+          2,
+          5
+         ]
+        }
+       ]
+      },
+      100
+     ]
+    },
+    "unit": "%",
+    "places": 2,
+    "mistakes": [
+     {
+      "value": 3.125,
+      "why": "You counted one heavy strand. The starting molecule had two, and each is now in its own molecule."
+     },
+     {
+      "value": 12.5,
+      "why": "12.5% is the share at 140 minutes, after 4 generations."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-4",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "dna-replication-genetics-s1",
+   "q": "The 70 minute DNA is heated until the strands separate, then spun again. What fraction of the <b>single strands</b> is heavy?",
+   "why": {
+    "correct": "Start with one molecule. After two generations there are 4 molecules, or 8 strands. Two of them are the original heavy strands: 2/8 = 1/4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      8
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "Half of the molecules contain a heavy strand. Each of those also has a light one, so a quarter of the strands are heavy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-5",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "dna-replication-genetics-s1",
+   "q": "You have the 35 minute sample and no other. Which test could still separate the semiconservative model from the dispersive one?",
+   "options": [
+    "Count its bases, and look for A equal to T and G equal to C",
+    "Heat it to separate the strands, and look for heavy and light strands",
+    "Spin it for longer, and look for the halfway band to split in two",
+    "Measure its length, and look for molecules of double size"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The models differ in what one strand looks like. In the semiconservative model a strand is all old or all new. Meselson and Stahl (1958) heated their halfway DNA and found the two kinds.",
+    "options": [
+     "Both models make complementary strands, so both pass this test.",
+     "Right: semiconservative gives two kinds of strand, and dispersive gives one kind of middle density.",
+     "Molecules of equal density stay together however long they spin.",
+     "Neither model predicts longer molecules."
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-6",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "dna-replication-genetics-s2",
+   "q": "Which old strand is the template for the leading strand?",
+   "options": [
+    "The lower one, since its 5′ end is on the right",
+    "Either, since it depends on which primer is made first",
+    "Both, since each is copied as the fork moves",
+    "The upper one, since its 3′ end is on the right"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The fork moves left. DNA grows 5′ to 3′ and so reads its template 3′ to 5′. On the upper strand, 3′ to 5′ runs from right to left, the way the fork moves.",
+    "options": [
+     "A new strand on the lower template runs left to right, away from the fork.",
+     "The labeled ends decide it. The order of priming does not.",
+     "Both are copied, but just one can be copied in the direction the fork moves.",
+     "Right: a new strand on it starts at the right and grows to the left, toward the fork."
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-7",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "dna-replication-genetics-s2",
+   "q": "On the lower strand, new DNA covers positions X and Y, which are 10,000 bases apart. Which was copied first?",
+   "options": [
+    "X, because its piece is joined to the next one sooner",
+    "Y, because it was exposed earlier than X",
+    "Neither, because both lie on one continuous strand",
+    "X, because it is closer to the fork"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "As the fork moves left it exposes Y, then X. The fragment at Y is made, and later a new fragment starts nearer the fork and runs back toward it.",
+    "options": [
+     "Pieces are joined after they are made. Joining does not set the order.",
+     "Right: the fork passed Y before it reached X, and each new piece starts close to the fork.",
+     "The lower strand is copied in separate Okazaki fragments.",
+     "Closer to the fork means opened more recently, so copied later."
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-8",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "dna-replication-genetics-s2",
+   "q": "An Okazaki fragment has just been made across X. Where is its RNA primer?",
+   "options": [
+    "At its left end, the end nearer the fork",
+    "At its right end, the end farther from the fork",
+    "At both ends, one to start and one to stop",
+    "In its middle, where the two halves are joined"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "On the lower strand the new DNA runs 5′ to 3′ from left to right. The primer is at the 5′ end, which is on the left, beside the fork.",
+    "options": [
+     "Right: that is the 5′ end of the fragment, and a primer is the first part made.",
+     "That is the 3′ end, where the last nucleotide was added.",
+     "One primer starts a fragment. It ends where it meets the one before.",
+     "A fragment grows in one direction from one start."
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-9",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "stimulus": "dna-replication-genetics-s2",
+   "q": "The next stretch of the <b>upper</b> strand to open reads, from left to right, <code style=\"white-space:nowrap\">5′-TGACC-3′</code>. What will the leading strand gain, written in the order the bases are added?",
+   "options": [
+    "<code style=\"white-space:nowrap\">5′-CCAGT-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-TGACC-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-GGTCA-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-ACTGG-3′</code>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The fork opens from the right, so the template is read right to left, 3′ to 5′. The new strand is the reverse complement: GGTCA.",
+    "options": [
+     "This is the template read backward, with no pairing.",
+     "This copies the template without pairing. The new strand is complementary to it.",
+     "Right: the template is read from its 3′ end: C, C, A, G, T, which calls for G, G, T, C, A.",
+     "These are the right partners in the wrong order. The first base read is the C next to the open part."
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-10",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "dna-replication-genetics-s3",
+   "q": "You are looking for a drug that stops DNA copying at once, at any stage of a round. Which strain has lost the kind of protein that the drug should block?",
+   "options": [
+    "Strain 4, since RNA stays in its new DNA",
+    "Strain 3, since its new DNA stays in short pieces",
+    "Strain 2, since its copying ends after about 40 minutes",
+    "Strain 1, since its copying ends as soon as the protein fails"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An immediate stop means the protein is needed at each moment while a fork moves. Helicase is one such protein, because nothing can be copied until the strands are apart.",
+    "options": [
+     "New DNA is still made, though it keeps its RNA.",
+     "The forks keep moving and leave pieces behind them.",
+     "Forks that are already running finish their round, so this drug would act late.",
+     "Right: the forks stop where they are, whatever stage the round has reached."
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-11",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "dna-replication-genetics-s3",
+   "q": "Why does strain 2 go on making DNA for about 40 minutes?",
+   "options": [
+    "The protein loses its function slowly over the 40 minutes",
+    "Rounds already under way finish, but no new round starts",
+    "The leading strand is finished while the lagging strand is not made",
+    "The cells use up their last primers and then stop"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cells differ in how far their forks have traveled. All of them complete the round they are in, and then replication fades out. That pattern points to starting a round.",
+    "options": [
+     "Then forks would slow from the start, and strain 2 shows normal DNA in the first minutes.",
+     "Right: the missing protein is needed at the origin and not at a moving fork.",
+     "Then half of the new DNA would be missing, and the parental strands would not both be copied.",
+     "Primers are made fresh for each fragment. A cell has no 40 minute supply."
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-12",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "dna-replication-genetics-s3",
+   "q": "What is the difference between the missing steps in strains 3 and 4?",
+   "options": [
+    "Strain 3 fails to copy the leading strand, and strain 4 fails to copy the lagging strand",
+    "Strain 3 fails to make primers, and strain 4 makes too many of them",
+    "Strain 3 fails to seal the gaps between pieces, and strain 4 fails to replace the RNA",
+    "Strain 3 fails to replace the RNA, and strain 4 fails to seal the gaps between pieces"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The order on the lagging strand is primer, DNA, RNA replaced by DNA, gap sealed by ligase. Strain 4 is stuck at the third step and strain 3 at the fourth.",
+    "options": [
+     "Both make short pieces, which come from the lagging strand.",
+     "Without primers strain 3 would make no pieces at all.",
+     "Right: the pieces of strain 3 are pure DNA, so the RNA step worked, and sealing comes after it.",
+     "This is reversed. RNA remains in strain 4."
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-13",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "dna-replication-genetics-s3",
+   "q": "Why were temperature-sensitive alleles used here and not deletions of the genes?",
+   "options": [
+    "A deletion would make the bacteria copy their DNA too fast",
+    "A deletion would change the DNA density in the gradient",
+    "A cell with no working copy could not be grown to be studied",
+    "A deletion would be repaired from the other homolog"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A conditional mutant lives at one temperature and shows its defect at another. It is the standard way to study a gene that a cell cannot live without.",
+    "options": [
+     "Losing a replication protein does not speed replication up.",
+     "No gradient was used here, and one missing gene would not shift it.",
+     "Right: these genes are needed in each division, so a deletion strain would die.",
+     "These bacteria have one main chromosome, so there is no homolog."
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-14",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells with light DNA grow for exactly two generations with heavy nitrogen, and then for exactly one generation with light nitrogen. What fraction of the DNA molecules now has one heavy and one light strand?",
+   "why": {
+    "correct": "Start with one light molecule. After two heavy generations there are 4 molecules: 2 hold an old light strand and a heavy one, and 2 are heavy in both strands. Copy all 8 strands once in light nitrogen. The 6 heavy strands each get a light partner, and the 2 light strands get one too. So 6 of 8 molecules are mixed, and 2 are light."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      8
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "Half is the share after the two heavy generations. One more round in light nitrogen gives every heavy strand a light partner."
+     },
+     {
+      "value": 1,
+      "why": "The two original light strands also get light partners, so 2 of the 8 molecules are light in both strands."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-15",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A circular bacterial chromosome has 3,900,000 bp and one origin. Each fork copies 650 bp per second. How many minutes does one round take?",
+   "why": {
+    "correct": "Two forks leave the origin in opposite directions and share the work: 2 × 650 = 1,300 bp per second. 3,900,000 ÷ 1,300 = 3,000 seconds = 50 minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        3900000,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          650
+         ]
+        }
+       ]
+      },
+      60
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "You used one fork. Two forks leave the origin, so the time is half of that."
+     },
+     {
+      "value": 3000,
+      "why": "3,000 is in seconds. Divide by 60."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-16",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "On one chromosome the origins are 1,200,000 bp apart and start together. Each fork copies 3,000 bp per minute. In one cell every second origin stays silent. How many minutes does it take to copy the DNA between two working origins?",
+   "why": {
+    "correct": "Working origins are now 2 × 1,200,000 = 2,400,000 bp apart. Two forks move toward each other and together copy 6,000 bp per minute: 2,400,000 ÷ 6,000 = 400 minutes. With every origin at work it would be 200. Fewer origins make S phase longer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        1200000
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        3000
+       ]
+      }
+     ]
+    },
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "That is the time when all the origins work. With every second one silent, working origins are twice as far apart."
+     },
+     {
+      "value": 800,
+      "why": "You let one fork copy the whole stretch. Two forks come from the two ends and meet in the middle."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-17",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "DNA polymerase and all four DNA nucleotides are added to each of these molecules. Which one will be extended?<span role=\"group\" tabindex=\"0\" aria-label=\"Four DNA molecules\" style=\"display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace\">1  5′-ACGT-3′\n   3′-TGCAGGCT-5′\n\n2      5′-CCGA-3′\n   3′-TGCAGGCT-5′\n\n3  5′-ACGTCCGA-3′\n   3′-TGCAGGCT-5′\n\n4  3′-TGCAGGCT-5′</span>",
+   "options": [
+    "Molecule 4",
+    "Molecule 3",
+    "Molecule 1",
+    "Molecule 2"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Polymerase needs two things: a template, and a paired strand whose 3′ end it can extend.",
+    "options": [
+     "A lone template has no 3′ end to add to. Polymerase cannot start a strand.",
+     "Both strands are complete, so there is no template left to copy.",
+     "Right: the short strand has a free 3′ end with template beyond it, so CCGA is added.",
+     "The unpaired template lies past the 5′ end of the short strand. Polymerase adds to a 3′ end, and here that end has no template left."
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-18",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a cell line without telomerase, the telomeres are 9,600 bp long and lose 75 bp at each division. The cells stop dividing when telomeres reach 5,100 bp. After how many divisions is that? (The numbers are made up, but of a realistic size.)",
+   "why": {
+    "correct": "The telomeres can lose 9,600 − 5,100 = 4,500 bp. At 75 bp a division that takes 4,500 ÷ 75 = 60 divisions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        9600,
+        5100
+       ]
+      },
+      75
+     ]
+    },
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 128,
+      "why": "You divided the full 9,600 bp. The cells stop while 5,100 bp are still left."
+     },
+     {
+      "value": 68,
+      "why": "You divided 5,100 by 75. Use the length lost: 9,600 − 5,100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-19",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A yeast strain with a mutation in a telomerase gene grows like wild type at first. After some 50 to 100 generations most of its cells stop dividing. Why does the defect show so late?",
+   "options": [
+    "The origins are lost one by one, so S phase gets longer with each division",
+    "Each division trims the ends a little, and trouble starts when they get too short",
+    "The mutation is recessive, and it takes many generations to become homozygous",
+    "The leading strand keeps the ends whole until its primers run out"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Telomerase adds repeats to chromosome ends. Without it the chromosome still copies well, apart from a short stretch at each end. Real yeast mutants of this kind (the <i>EST1</i> gene) behave this way.",
+    "options": [
+     "Origins lie inside the chromosome. The loss is at the ends.",
+     "Right: the telomeres act as a reserve that takes many rounds to use up.",
+     "The cells divide by mitosis, so their genotype stays the same from the start.",
+     "Primers are made fresh in each round and do not run out."
+    ]
+   }
+  },
+  {
+   "id": "gen-dna-replication-genetics-20",
+   "unit": "dna-to-protein",
+   "topic": "dna-replication-genetics",
+   "type": "order",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the events at one place on the lagging strand template in order.",
+   "options": [
+    "Helicase separates the two old strands",
+    "Primase lays down a short RNA primer",
+    "DNA polymerase extends the 3′ end of the primer until it meets the fragment before",
+    "The RNA is removed and replaced with DNA",
+    "Ligase joins the fragment to its neighbor"
+   ],
+   "why": {
+    "correct": "Each step makes what the next one needs: a single strand to copy, a 3′ end to extend, a fragment, a piece of pure DNA, and then one unbroken strand."
+   }
+  }
+ ]
+}

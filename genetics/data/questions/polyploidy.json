@@ -1,0 +1,688 @@
+{
+ "stimuli": {
+  "polyploidy-s1": {
+   "kind": "quantitative",
+   "title": "Five plants from one genus",
+   "invented": true,
+   "text": "All five plants belong to one genus with a base number of <i>x</i> = 8. Pollen was stained to see what percent looks able to function.",
+   "table": {
+    "caption": "Chromosome counts and pollen (invented data for practice)",
+    "cols": [
+     "Plant",
+     "Chromosomes in a root cell",
+     "Working pollen"
+    ],
+    "rows": [
+     [
+      "1",
+      "16",
+      "97%"
+     ],
+     [
+      "2",
+      "24",
+      "5%"
+     ],
+     [
+      "3",
+      "32",
+      "88%"
+     ],
+     [
+      "4",
+      "40",
+      "9%"
+     ],
+     [
+      "5",
+      "48",
+      "91%"
+     ]
+    ]
+   }
+  },
+  "polyploidy-s2": {
+   "kind": "quantitative",
+   "title": "A hybrid and its descendant",
+   "invented": true,
+   "text": "Species P and species Q are related grasses. They were crossed to make plant H. Later a fertile shoot on H gave seeds that grew into plant F. Cells in meiosis I were examined under a microscope.",
+   "table": {
+    "caption": "Pairing in meiosis I (invented data for practice)",
+    "cols": [
+     "Plant",
+     "Chromosomes",
+     "Pairs in meiosis I",
+     "Single chromosomes",
+     "Seed set"
+    ],
+    "rows": [
+     [
+      "P",
+      "12",
+      "6",
+      "0",
+      "good"
+     ],
+     [
+      "Q",
+      "20",
+      "10",
+      "0",
+      "good"
+     ],
+     [
+      "H",
+      "16",
+      "0",
+      "16",
+      "almost none"
+     ],
+     [
+      "F",
+      "32",
+      "16",
+      "0",
+      "good"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-polyploidy-1",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a genus of daisies, species have 18, 36 or 54 chromosomes in their body cells, all multiples of a base number <i>x</i> = 9. How many sets does the species with 54 have?",
+   "why": {
+    "correct": "$54/9 = 6$ sets. It is hexaploid, 2<i>n</i> = 6<i>x</i> = 54. Its gametes carry <i>n</i> = 27, which is three sets. <i>n</i> means \"in a gamete\" and <i>x</i> means \"in one set\"."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      54,
+      9
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "You divided by 18, the diploid number. One set is 9 chromosomes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-2",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "How does an allopolyploid differ from an autopolyploid?",
+   "options": [
+    "It has an odd number of sets, and an autopolyploid has an even number",
+    "Its sets come from two or more species, not from one",
+    "It has one extra chromosome, and an autopolyploid has an extra set",
+    "It is found in animals, and an autopolyploid is found in plants"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Auto means self: extra sets from the same species. Allo means other: sets from different species brought together by a hybrid.",
+    "options": [
+     "Either kind can have an even or an odd number of sets.",
+     "Right: that is the meaning of the two prefixes.",
+     "One extra chromosome is aneuploidy. Both kinds of polyploid have extra sets.",
+     "Both kinds are known in plants, and polyploid animals exist too."
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-3",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "polyploidy-s1",
+   "q": "What do the two plants with poor pollen have in common?",
+   "options": [
+    "They have an odd number of chromosome sets",
+    "They have an odd number of chromosomes",
+    "They have more chromosomes than the plants with good pollen",
+    "They have one chromosome too many for their species"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Divide by 8: the plants have 2, 3, 4, 5 and 6 sets. With 3 or 5 sets, chromosomes cannot all pair two by two, so most pollen grains get an unbalanced mix.",
+    "options": [
+     "Right: 24 is three sets and 40 is five.",
+     "24 and 40 are even numbers. The number of <b>sets</b> is odd.",
+     "Plant 5 has the most, 48, and 91% working pollen.",
+     "24 and 40 are exact multiples of 8, so whole sets were added."
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-4",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "polyploidy-s1",
+   "q": "Plant 3 is crossed with plant 1. How many chromosomes should the offspring have?",
+   "why": {
+    "correct": "Plant 3 gives 16 (two sets) and plant 1 gives 8 (one set). $16 + 8 = 24$, a triploid."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      16,
+      8
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 48,
+      "why": "That adds the body cell counts. Gametes carry half of them."
+     },
+     {
+      "value": 32,
+      "why": "A gamete of plant 1 adds only 8 chromosomes, and plant 3 gives 16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-5",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "polyploidy-s1",
+   "q": "A gardener wants a plant like plant 2 every year. How can it be kept going?",
+   "options": [
+    "Self-fertilize it and plant the seeds",
+    "Cross it with plant 1 and keep the seeds",
+    "Grow it from cuttings, or repeat the cross of plants 1 and 3",
+    "Cross it with plant 4 and keep the seeds"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A triploid can grow well. Its problem is meiosis. Anything that avoids its meiosis works: cuttings, grafts, bulbs, or making the triploid again from a tetraploid and a diploid.",
+    "options": [
+     "It makes very few working gametes, so it sets almost no seed.",
+     "Its gametes are mostly unbalanced, so seeds are rare and would not be triploid.",
+     "Right: cuttings need no meiosis, and the cross makes new triploids.",
+     "Both parents have poor pollen and unbalanced gametes."
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-6",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "polyploidy-s1",
+   "q": "In plant 2, suppose that each of the eight trios of chromosomes sends two to one pole and one to the other at random. What is the chance that a meiosis gives balanced gametes, with one or two full sets?",
+   "why": {
+    "correct": "All eight trios must split the same way. For one pole the chance is $(1/2)^8 = 1/256$. There are two poles, so $2/256 = 1/128 = 0.0078$. The rest of the gametes have extra copies of some chromosomes and not others."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "pow",
+       "args": [
+        0.5,
+        8
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.5,
+        8
+       ]
+      },
+      "why": "That is the chance that all eight trios send two to one named pole. They could also all send two to the other pole, so double it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        8
+       ]
+      },
+      "why": "The trios act independently, so the halves multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-7",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "polyploidy-s2",
+   "q": "Why does plant H set almost no seed?",
+   "options": [
+    "Its chromosomes have no homologs, so they are dealt out unevenly",
+    "It has an even number of chromosomes, so it fails to make <i>n</i> gametes",
+    "Its chromosomes were not copied before meiosis",
+    "It received no chromosomes from species Q"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "H has one set from each species. In meiosis I, 16 single chromosomes wander to either pole. A gamete with a full set of both is rare, so almost no seeds form.",
+    "options": [
+     "Right: 6 from P and 10 from Q, with no partners.",
+     "An even number is normal in fertile plants. The partners are what is missing.",
+     "They are copied. They have no partners to pair with.",
+     "$6 + 10 = 16$, so it has a full set from each species."
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-8",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "polyploidy-s2",
+   "q": "What happened in the fertile shoot?",
+   "options": [
+    "It was pollinated by species Q and gained 16 chromosomes",
+    "It lost the chromosomes of species P and doubled those of Q",
+    "Crossing over made the two sets similar enough to pair",
+    "All 16 chromosomes doubled, so each one gained a partner"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If a cell copies its chromosomes and fails to divide, the count doubles from 16 to 32. Now each chromosome has an identical partner, 16 pairs form, and meiosis works. F is an allotetraploid.",
+    "options": [
+     "Pollen of Q carries 10 chromosomes, not 16.",
+     "That would give 20 chromosomes, like species Q.",
+     "Then there would be 16 chromosomes in 8 pairs. The count went up to 32.",
+     "Right: 32 chromosomes in 16 pairs."
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-9",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "polyploidy-s2",
+   "q": "Plant F is crossed with species P. How many pairs of chromosomes would you expect to see in meiosis I of the offspring, if only homologs from the same species pair?",
+   "why": {
+    "correct": "F gives 16 chromosomes: 6 from P and 10 from Q. Species P gives 6. The offspring has 22. The two P sets pair, making 6 pairs, and the 10 chromosomes from Q stay single. So it is largely sterile."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the number in F itself. The offspring gets one copy of the Q set, which has no partners."
+     },
+     {
+      "value": 11,
+      "why": "That is half of the 22 chromosomes. They cannot all pair, because the 10 from Q come once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-10",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "polyploidy-s2",
+   "q": "Plants F and P grow side by side, and their hybrids are sterile. Why do some biologists call F a new species?",
+   "options": [
+    "It has more chromosomes than any other plant in the genus",
+    "It is fertile with its own kind, not with its parents",
+    "It carries genes that are found in neither parent species",
+    "It looks different from both of its parent species"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "F breeds true and crosses with itself, but crosses with P or Q give sterile plants. That barrier arose in a few generations. One large survey found that about 15% of new species of flowering plants arose with an increase in ploidy.",
+    "options": [
+     "A high count alone does not make a species.",
+     "Right: it is cut off from its parents in one or two generations.",
+     "Its genes came from P and Q. What is new is the combination and the number of sets.",
+     "Many plants of one species look different from one another."
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-11",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A diploid plant with 2<i>n</i> = 20 makes an egg in which meiosis I failed for the whole set. A normal sperm of the same species fertilizes it. What is the offspring?",
+   "options": [
+    "A triploid with 30 chromosomes",
+    "A trisomic with 21 chromosomes",
+    "A tetraploid with 40 chromosomes",
+    "A diploid with 20 chromosomes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An egg that keeps all 20 chromosomes is called unreduced. $20 + 10 = 30$, which is three sets of 10.",
+    "options": [
+     "Right: 20 from the egg and 10 from the sperm.",
+     "That needs one extra chromosome, not a whole extra set.",
+     "That needs both gametes to carry 20.",
+     "That needs both gametes to carry 10."
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-12",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Many plants with a whole extra set look healthy, while plants with one extra chromosome are often weak. What best explains this?",
+   "options": [
+    "A full extra set is silenced, and one extra chromosome is not",
+    "One extra chromosome carries harmful mutations",
+    "One extra chromosome blocks mitosis, and a full set does not",
+    "A full extra set keeps the genes in the same proportions"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In a triploid each gene has three copies, so the products stay in proportion. In a trisomic, genes on one chromosome have three copies and the rest have two. That upsets the balance.",
+    "options": [
+     "The extra sets in a polyploid are active.",
+     "It is an ordinary chromosome. The trouble is dose.",
+     "Both kinds of plant can grow, so mitosis works in both.",
+     "Right: balance matters more than the total."
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-13",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An autotetraploid is <i>AAaa</i> for a gene near the centromere. Its four homologs go two to each pole at random. What fraction of its gametes are <i>aa</i>?",
+   "why": {
+    "correct": "There are $C(4, 2) = 6$ ways to pick two copies of four. One is <i>aa</i>, one is <i>AA</i> and four are <i>Aa</i>. So <i>aa</i> is 1/6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      6
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "That is for drawing with replacement. After one <i>a</i> is taken, one <i>a</i> is left among three."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "Each gamete gets two of the four copies. List the six pairs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-14",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "A tetraploid <i>AAaa</i> plant makes 1/6 <i>AA</i>, 4/6 <i>Aa</i> and 1/6 <i>aa</i> gametes. It self-fertilizes, and one <i>A</i> is enough for the dominant phenotype. Write the setup for the chance that an offspring shows the dominant phenotype, then give the answer.",
+   "why": {
+    "correct": "Recessive offspring are <i>aaaa</i>: $\\frac{1}{6} \\times \\frac{1}{6} = \\frac{1}{36}$. All the others show the dominant phenotype: 35/36. Recessive traits are much rarer in tetraploids."
+   },
+   "setup": {
+    "answer": "1 - 1/6 * 1/6",
+    "mistakes": [
+     {
+      "expr": "1/6 * 1/6",
+      "why": "That is the chance of the recessive phenotype, <i>aaaa</i>. Subtract it from 1."
+     },
+     {
+      "expr": "1 - 1/4 * 1/4",
+      "why": "1/4 is not a gamete frequency of this plant. <i>aa</i> gametes are 1/6."
+     },
+     {
+      "expr": "5/6 * 5/6",
+      "why": "That needs an <i>A</i> from both gametes. One is enough."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       35,
+       36
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         3,
+         4
+        ]
+       },
+       "why": "That is for <i>Aa</i> × <i>Aa</i> in a diploid."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-polyploidy-15",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An autotetraploid is <i>AAAa</i>. It is testcrossed to <i>aaaa</i>. Its homologs go two to each pole at random, and the gene is near the centromere. What do the offspring look like?",
+   "options": [
+    "All show the dominant phenotype",
+    "Three quarters show the dominant phenotype",
+    "Half show the dominant phenotype",
+    "Five sixths show the dominant phenotype"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two copies are drawn from <i>A</i>, <i>A</i>, <i>A</i>, <i>a</i>. With one <i>a</i> in the plant, no gamete can be <i>aa</i>. Gametes are 1/2 <i>AA</i> and 1/2 <i>Aa</i>, so each offspring has at least one <i>A</i>.",
+    "options": [
+     "Right: every gamete gets at least one <i>A</i>.",
+     "3/4 is the share of <i>A</i> among the four copies. A gamete takes two of them.",
+     "Half of the gametes are <i>AA</i> and half <i>Aa</i>. Both carry <i>A</i>.",
+     "That is the result for <i>AAaa</i>."
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-16",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Colchicine stops spindle fibers from forming. How does it turn a diploid shoot into a tetraploid one?",
+   "options": [
+    "It makes the cell copy its DNA twice in one S phase",
+    "It makes two neighboring cells join into one",
+    "It blocks meiosis, so gametes carry the full number",
+    "Copied chromosomes are not pulled apart and stay in one nucleus"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In mitosis the chromosomes are copied and then pulled to two poles. With no spindle, the sister chromatids come apart but stay in one nucleus. The cell now has four sets, and so do its descendants.",
+    "options": [
+     "DNA is copied once. What fails is the separation.",
+     "The change takes place inside one dividing cell.",
+     "The shoot grows by mitosis, and that is where the drug acts.",
+     "Right: one cell ends up with twice the usual number."
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-17",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Bread wheat has 42 chromosomes. It has three pairs of sets, <i>AABBDD</i>, all with the same number of chromosomes in a set. Durum wheat is <i>AABB</i>. How many chromosomes does a durum wheat gamete carry?",
+   "why": {
+    "correct": "Bread wheat has six sets: $42/6 = 7$ chromosomes in each. Durum has four sets, 28 chromosomes. Its gametes carry <i>A</i> and <i>B</i>: $7 + 7 = 14$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      28,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That is the number in a body cell of durum wheat. A gamete has half."
+     },
+     {
+      "value": 21,
+      "why": "That is a gamete of bread wheat, <i>ABD</i>."
+     },
+     {
+      "value": 7,
+      "why": "That is one set. A durum gamete carries two, <i>A</i> and <i>B</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-18",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which plants should have mostly balanced gametes? Select all that apply.",
+   "options": [
+    "An allotetraploid with sets <i>AABB</i>",
+    "A hybrid with sets <i>AB</i>",
+    "A triploid with sets <i>AAA</i>",
+    "A hybrid with sets <i>ABD</i>",
+    "A pentaploid with sets <i>AABBD</i>"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Balanced gametes need partners. Ask of each set: does it come in pairs? In <i>AABB</i> both do. In the others at least one kind of chromosome is without a partner, or has two.",
+    "options": [
+     "Yes: each chromosome has one homolog of its own kind.",
+     "No: no chromosome has a homolog.",
+     "No: each trio splits 2 to 1 at random.",
+     "No: no chromosome has a homolog.",
+     "No: the <i>D</i> chromosomes have no partners."
+    ]
+   }
+  },
+  {
+   "id": "gen-polyploidy-19",
+   "unit": "chromosome-changes",
+   "topic": "polyploidy",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the steps in the origin of a fertile allotetraploid in order.",
+   "options": [
+    "Pollen of one species lands on a flower of another",
+    "A hybrid grows with one set from each species",
+    "Its chromosomes fail to pair in meiosis, and it is sterile",
+    "The chromosomes of one shoot double",
+    "Each chromosome has a partner, and the shoot sets seed"
+   ],
+   "why": {
+    "correct": "The hybrid comes first and the doubling second here. In nature it often goes another way: unreduced gametes of the two species meet and give the same plant in one step."
+   }
+  }
+ ]
+}

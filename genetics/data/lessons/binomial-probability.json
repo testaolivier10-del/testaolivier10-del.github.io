@@ -1,0 +1,72 @@
+{
+ "topic": "binomial-probability",
+ "hook": "Two parents are heterozygous for a recessive condition and have four children. You would guess that one of the four is affected. In fact fewer than half of such families have exactly one. Where does that number come from, and what do the other families look like?",
+ "prereq": [
+  {
+   "q": "Two <i>Aa</i> parents: what is the chance that the first child is <i>aa</i> and the second is not?",
+   "options": [
+    "3/16",
+    "1/4",
+    "1"
+   ],
+   "correct": 0,
+   "why": "Multiply: $\\frac{1}{4} \\times \\frac{3}{4} = \\frac{3}{16}$.",
+   "review": "probability-multi-gene"
+  },
+  {
+   "q": "When may you add two probabilities?",
+   "options": [
+    "When the two outcomes cannot happen together",
+    "When the two events are independent",
+    "When both events must happen"
+   ],
+   "correct": 0,
+   "why": "That is the sum rule. Two birth orders cannot both be true of one family, so their chances add.",
+   "review": "probability-multi-gene"
+  }
+ ],
+ "figure": {
+  "figure": "binomial-probability-orders",
+  "caption": "Every row is one birth order. The three orders with one affected child have the same chance, so you add them."
+ },
+ "chain": [
+  {
+   "cause": "Each child is independent",
+   "effect": "the chance of one birth order is a product"
+  },
+  {
+   "cause": "Orders with the same total have the same factors",
+   "effect": "they all have the same chance"
+  },
+  {
+   "cause": "A total can happen in several orders",
+   "effect": "count them with $\\frac{n!}{k!(n-k)!}$"
+  },
+  {
+   "cause": "Number of orders × chance of one order",
+   "effect": "the chance of the total"
+  }
+ ],
+ "ideas": [
+  "Ask first: does the question name the order, or only a total? A named order is one product.",
+  "<b>Binomial formula:</b> $\\frac{n!}{k!(n-k)!}\\,p^k(1-p)^{n-k}$, the number of orders times the chance of each.",
+  "A <b>factorial</b> multiplies down to 1: $4! = 4 \\times 3 \\times 2 \\times 1 = 24$, and $0! = 1$.",
+  "For \"at least two\", add the rows you need, or subtract the ones you do not need from 1.",
+  "Children have no memory. The next child has the same chance as the first."
+ ],
+ "misconception": {
+  "wrong": "The chance that one of four children is affected is 1/4 × 3/4 × 3/4 × 3/4.",
+  "right": "That is the chance for one order, such as \"the oldest is the affected one\". Four orders give one affected child, so the chance is four times as large: 27/64."
+ },
+ "check": [
+  "gen-binomial-probability-1",
+  "gen-binomial-probability-2",
+  "gen-binomial-probability-4",
+  "gen-binomial-probability-5",
+  "gen-binomial-probability-6",
+  "gen-binomial-probability-9",
+  "gen-binomial-probability-15",
+  "gen-binomial-probability-19"
+ ],
+ "summary": "The chance of a birth order is a product. The chance of a total is that product times the number of orders, which is what the binomial formula works out. Use it when the number of offspring is fixed, each has two outcomes with the same chance, and they are independent."
+}

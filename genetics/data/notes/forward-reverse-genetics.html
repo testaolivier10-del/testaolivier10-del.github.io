@@ -1,0 +1,49 @@
+<p>There are two ways to connect a gene to a job. You can start from a broken phenotype and work toward the gene that caused it, or start from a gene and work toward the phenotype you get when you break it. Both are routine now, and which one you pick decides the whole shape of the experiment, including how many generations you have to wait.</p>
+
+<h2>The two directions</h2>
+<p><b>Forward genetics</b> starts with the phenotype. Treat a population with a mutagen, look through the offspring for individuals that do the interesting wrong thing, then find the gene. The appeal is that you do not have to guess which genes matter: the screen finds them, including ones nobody expected. The cost is that you are at the mercy of what turns up, and every interesting mutant then has to be mapped and identified.</p>
+<p><b>Reverse genetics</b> starts with the gene. Take a sequence you are curious about, break it or lower its output on purpose, and look at what the organism does. The appeal is that you choose the gene, so no mapping is needed. The cost is that a gene with a backup, or one used in several processes, can give you nothing to look at, and a gene you never thought of is never tested.</p>
+<p>Both depend on a <b>model organism</b>: a species chosen because it is easy to keep, breeds quickly in large numbers, and already has a toolkit of markers, stocks and sequence behind it. Working in one means your result can be compared with thousands of others, which is often worth more than the organism being a perfect match for the question.</p>
+
+<h2>Screening for recessive mutations takes three generations</h2>
+<p>Most new mutations that break a gene are recessive, and a mutagenized animal is heterozygous for whatever it has just acquired. So a screen cannot see the phenotype in the generation it treated. The standard scheme is this:</p>
+<ol>
+<li><b>Treat the parents</b> and cross each treated individual to an untreated partner. Each F<sub>1</sub> individual carries its own new mutations, one copy each, and looks normal.</li>
+<li><b>Make a family from each F<sub>1</sub>.</b> Within one F<sub>1</sub>'s family, half the F<sub>2</sub> carry the new mutation and half do not. They all look normal too.</li>
+<li><b>Cross F<sub>2</sub> siblings with each other.</b> A pair that happens to be two carriers gives 1/4 affected offspring in the F<sub>3</sub>, and that is where the phenotype first appears.</li>
+</ol>
+<figure id="fig-screen" data-fig="forward-reverse-genetics-screen"><figcaption>The phenotype cannot appear before the third generation, because the mutagenized parent made it heterozygous. Each F<sub>1</sub> family is a separate lottery.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: how much work is a screen?</b> In one F<sub>1</sub> family carrying a new recessive mutation, you pick two F<sub>2</sub> siblings at random and cross them. What is the chance that this cross shows the phenotype, and what share of all the F<sub>3</sub> offspring you raise from such crosses are affected?</p>
+<p><b>1. One sibling.</b> The F<sub>1</sub> parent was heterozygous and the partner was homozygous for the normal allele, so each F<sub>2</sub> has a 1/2 chance of carrying the mutation.</p>
+<p><b>2. Both siblings.</b> They are picked independently, so the chance that both carry it is $\frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$. Only those crosses can give an affected animal at all.</p>
+<p><b>3. Inside a carrier cross.</b> Two carriers give 1/4 affected offspring, so 3 of every 4 crosses show nothing and the fourth shows roughly one in four.</p>
+<p><b>4. Pooled.</b> Across all the crosses together, the share of affected F<sub>3</sub> is $\frac{1}{4} \times \frac{1}{4} = \frac{1}{16}$. That is the arithmetic behind the size of a real screen: to find a handful of genes you raise tens of thousands of animals.</p>
+</div>
+<p>Fruit flies avoid most of that lottery with a <b>balancer chromosome</b>. A balancer carries several overlapping inversions, so a chromosome that crosses over with it gives gametes with duplications and deletions that do not survive, and no recombinant chromosome is recovered. It also carries a dominant visible marker, so you can see who has it, and a recessive lethal allele, so a stock can never become homozygous for the balancer itself. Put a mutagenized chromosome opposite a balancer and it is kept intact and trackable, generation after generation, and two such flies can be crossed on purpose instead of in hope.</p>
+
+<h2>Modifier screens</h2>
+<p>Once you have one mutant, you can screen in its background instead of in a normal one. An <b>enhancer screen</b> looks for a second mutation that makes the first phenotype worse; a suppressor screen looks for one that makes it better. Either way the genes found are usually in the same process as the original, which is exactly what you want when the question is "what else works with this gene". The weakness is that a suppressor can also work by some unrelated route, so each one needs checking before it joins the pathway.</p>
+
+<h2>Ordering genes in a pathway</h2>
+<p>Suppose two genes affect the same process and you want to know which acts first. Make the double mutant and see which single mutant it resembles. The reading depends on what kind of pathway it is, so say which one you are assuming.</p>
+<ul>
+<li><b>A pathway that builds something.</b> If each gene codes for one step, blocking an earlier step stops the pathway regardless of what happens later. So the double mutant resembles the mutant blocked earlier, and the earlier block is epistatic.</li>
+<li><b>A switch, with on and off states.</b> Here the useful pairs are one mutant that is stuck off and one that is stuck on. The double mutant resembles whichever gene acts later, so the epistatic mutant is the downstream one. Negative regulators make this concrete: losing an inhibitor turns the process on, and if a loss further down turns it off again, the downstream gene is the one that was lost further down.</li>
+</ul>
+<figure id="fig-order" data-fig="forward-reverse-genetics-order"><figcaption>Decide which kind of pathway you have before reading a double mutant. The two kinds point in opposite directions.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: order three genes.</b> A fungus makes spores when nitrogen runs out. In rich nitrogen a wild-type strain makes none; when starved, it does. Three mutants, each a loss of function: <i>sns1</i> makes no spores even when starved; <i>spk1</i> makes no spores even when starved; <i>neg1</i> makes spores even in rich nitrogen. The double mutant <i>sns1 neg1</i> makes spores in rich nitrogen. The double mutant <i>neg1 spk1</i> makes none in either condition. Put the three genes in order.</p>
+<p><b>1. Label each single mutant.</b> <i>sns1</i> and <i>spk1</i> are stuck off. <i>neg1</i> is stuck on, so <i>NEG1</i> normally holds sporulation back: it is an inhibitor, and starvation must switch it off.</p>
+<p><b>2. First double mutant.</b> <i>sns1 neg1</i> looks like <i>neg1</i>, the stuck-on one. In a switch, the epistatic mutant is the downstream one, so <i>NEG1</i> acts after <i>SNS1</i>. That fits <i>SNS1</i> being the part that senses the nitrogen and reports to <i>NEG1</i>.</p>
+<p><b>3. Second double mutant.</b> <i>neg1 spk1</i> looks like <i>spk1</i>, so <i>SPK1</i> acts after <i>NEG1</i>. Removing the inhibitor does nothing if the thing it was inhibiting is gone.</p>
+<p><b>4. Write the pathway and predict.</b> Nitrogen is sensed by <i>SNS1</i>, which controls the inhibitor <i>NEG1</i>, which holds back <i>SPK1</i>, which drives sporulation. Prediction: an <i>sns1 spk1</i> double mutant should make no spores in either condition, because the last step is missing whatever the sensor does. Testing a prediction like that is what turns an order into a model worth keeping.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Expecting a recessive phenotype in the F<sub>1</sub>.</b> The treated individual's offspring are heterozygous, so the earliest a recessive phenotype can appear is two generations later.</li>
+<li><b>Reading epistasis the same way in every pathway.</b> In a pathway that builds something, the epistatic block is the earlier one; in a switch, the epistatic mutant is the later one. Decide which kind you have first.</li>
+<li><b>Treating a quiet reverse-genetics result as "no function".</b> A gene with a close relative doing the same job, or one needed only under a condition you did not test, looks silent.</li>
+<li><b>Calling a balancer a marker.</b> It carries a marker, but its real work is suppressing the recovery of crossovers, which is what keeps the mutagenized chromosome intact.</li>
+</ul>

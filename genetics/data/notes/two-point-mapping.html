@@ -1,0 +1,45 @@
+<p>You testcross a sesame plant that is heterozygous for two linked genes: branched stem (<i>B</i>) over single stem (<i>b</i>), and hairy pods (<i>H</i>) over smooth (<i>h</i>). Among 1,240 offspring you count 575 branched smooth, 569 single hairy, 47 branched hairy and 49 single smooth (invented numbers). The genes are linked: two classes are large and two are small. This page turns those counts into a distance, and several distances into a map.</p>
+
+<h2>From recombinants to a distance</h2>
+<p>A crossover can fall at many places along a chromosome. The more chromosome there is between two genes, the more often a crossover lands there, and the more recombinant gametes you get. So the share of recombinants can serve as a measure of distance. It is called the <b>recombination frequency</b>, often written <i>r</i>:</p>
+<p>$$r = \frac{\text{recombinant offspring}}{\text{all offspring}}$$</p>
+<p>By definition, 1% recombinants is one <b>map unit</b>, also called a centimorgan (cM) after Thomas Hunt Morgan.</p>
+<div class="worked"><p><b>Worked problem: the distance from a testcross.</b> Use the sesame counts above.</p>
+<p><b>1. Parental types:</b> the largest classes, branched smooth (<i>Bh</i>) and single hairy (<i>bH</i>). The plant was <i>Bh</i>/<i>bH</i>.</p>
+<p><b>2. Recombinants:</b> branched hairy and single smooth, $47 + 49 = 96$.</p>
+<p><b>3. Divide by everything:</b> $96/1240 = 0.077$.</p>
+<p><b>4. Answer:</b> 7.7% recombinants, so the genes are 7.7 cM apart.</p></div>
+<p>A testcross is the cleanest source of these numbers, because each offspring shows one gamete. In a self-fertilization both parents make recombinants and dominant alleles hide some of them, so the count takes more work.</p>
+
+<h2>From distances to a map</h2>
+<p>Test genes two at a time and you can put them in a line. Alfred Sturtevant did this with fruit flies and published the first such map in 1913. The logic takes two steps.</p>
+<ol><li>The pair with the <b>largest</b> recombination frequency sits on the outside.</li><li>Every other gene goes between them, at the place that fits its distances.</li></ol>
+<p>The result is a <b>genetic map</b>: genes in a line, with distances measured by recombination.</p>
+<figure id="fig-line" data-fig="two-point-mapping-line"><figcaption><i>K</i> and <i>M</i> have the most recombinants, so <i>L</i> lies between them.</figcaption></figure>
+<div class="worked"><p><b>Worked problem: placing a gene.</b> Genes <i>E</i> and <i>G</i> are 18 cM apart. Gene <i>V</i> shows 4% recombinants with <i>G</i>. What do you need to know to place it, and what would each answer mean?</p>
+<p><b>1. Two places fit.</b> <i>V</i> is 4 cM from <i>G</i>, either between <i>E</i> and <i>G</i> or beyond <i>G</i>.</p>
+<p><b>2. Predict the third pair.</b> If <i>V</i> lies between them, <i>E</i> to <i>V</i> is $18 - 4 = 14$ cM. If it lies beyond <i>G</i>, <i>E</i> to <i>V</i> is $18 + 4 = 22$ cM, and a direct count would give a little less than 22%.</p>
+<p><b>3. Decide.</b> Testcross a plant heterozygous for <i>E</i> and <i>V</i>. About 14% recombinants puts <i>V</i> inside, and about 21 or 22% puts it outside.</p></div>
+
+<h2>Why long distances come out short</h2>
+<p>In the figure, <i>K</i> to <i>L</i> is 6 and <i>L</i> to <i>M</i> is 15, but the direct count for <i>K</i> and <i>M</i> is 19.6%, not 21%. Nothing is wrong. In a few gametes there were two crossovers between <i>K</i> and <i>M</i>. The second one put the end genes back together in the parental combination, so the gamete was counted as nonrecombinant.</p>
+<p>In short intervals two crossovers are very rare, and recombination frequency is a good ruler. In long ones it falls behind, and it levels off at 50%. So do not read long distances from one pair. <b>Add the short intervals between neighboring genes.</b> Added up this way, a map can be 100 cM long or more, even though no single pair ever shows more than about 50% recombinants.</p>
+
+<h2>Using a map to predict</h2>
+<p>A map also runs forward. Turn the distance into a fraction, then split it.</p>
+<div class="worked"><p><b>Worked problem: from a map to a count.</b> Two genes are 12 cM apart. You testcross an <i>Ab</i>/<i>aB</i> plant and grow 600 offspring. How many should show both recessive traits?</p>
+<p><b>1. Recombinant share:</b> 12 cM is 0.12.</p>
+<p><b>2. Which type is <i>ab</i>?</b> The plant's homologs carry <i>Ab</i> and <i>aB</i>, so <i>ab</i> is recombinant.</p>
+<p><b>3. One of two types:</b> $0.12/2 = 0.06$.</p>
+<p><b>4. Count:</b> $0.06 \times 600 = 36$ offspring. (Each parental class should have $0.44 \times 600 = 264$, and $264 + 264 + 36 + 36 = 600$.)</p></div>
+
+<h2>Genetic maps and physical maps</h2>
+<p>A genetic map counts crossovers. A <b>physical map</b> gives positions in the DNA itself, usually in millions of DNA letters (Mb). The two list genes in the same order. The spacing can be very different, because crossovers are not spread evenly. They are rare near the centromere and frequent at certain other places.</p>
+<figure id="fig-physical" data-fig="two-point-mapping-physical"><figcaption>An invented chromosome. Where crossovers are rare, a lot of DNA makes a short genetic distance.</figcaption></figure>
+<p>As a rough average for humans, 1 cM is close to 1 Mb. But the rate even differs between the sexes. One widely used study (Broman and others, 1998) found a total map of about 4,400 cM in women and 2,700 cM in men, with the same genes and the same DNA counted. Women's meioses have more crossovers.</p>
+
+<h2>Slips to watch for</h2>
+<ul><li><b>Dividing by the parental types.</b> Divide the recombinants by <b>all</b> the offspring.</li>
+<li><b>Averaging percentages.</b> To combine two crosses, add the recombinants and add the totals, then divide.</li>
+<li><b>Believing a distance from a handful of offspring.</b> Two recombinants in 30 offspring could come from genes 2 cM apart or 20.</li>
+<li><b>Expecting more than 50% recombinants.</b> If you get 80%, you have called the parental types recombinant.</li></ul>

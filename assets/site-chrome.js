@@ -140,6 +140,7 @@
     { key: 'apmacro', short: 'Macroeconomics', dir: 'macroeconomics' },
     { key: 'apmicro', short: 'Microeconomics', dir: 'microeconomics' },
     { key: 'aphug', short: 'Human Geography', dir: 'human-geography' },
+    { key: 'genetics', short: 'Genetics', dir: 'genetics' },
   ];
   // courses:end
   var COURSE_SHORT = {};
@@ -1125,7 +1126,7 @@
   /* Teacher classes (docs/teacher-classes.md): on a course page (AP®, NREMT, ochem, A&P), for someone
      signed in, fetch the student's side of classes. It does nothing for a
      student in no class of this course beyond one cached read. */
-  var CLASS_DIRS = /^\/(bio|chem|physics|calculus|calculus-bc|statistics|environmental-science|psychology|precalculus|macroeconomics|microeconomics|human-geography|nremt|ochem|anatomy-physiology)\//;
+  var CLASS_DIRS = /^\/(bio|chem|physics|calculus|calculus-bc|statistics|environmental-science|psychology|precalculus|macroeconomics|microeconomics|human-geography|genetics|nremt|ochem|anatomy-physiology)\//;
   function classBoot(){
     if(!CLASS_DIRS.test(location.pathname)) return;
     var signedIn = false;

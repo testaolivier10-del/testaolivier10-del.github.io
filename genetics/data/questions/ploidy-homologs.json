@@ -1,0 +1,746 @@
+{
+ "stimuli": {
+  "ploidy-homologs-s1": {
+   "kind": "visual",
+   "title": "Four cells of one animal",
+   "figure": "ploidy-homologs-cells",
+   "text": "The four cells come from one animal with 2n = 6. Purple chromosomes came from its mother and orange ones from its father. Chromosomes of the same length are homologs."
+  },
+  "ploidy-homologs-s2": {
+   "kind": "quantitative",
+   "title": "Chromosome numbers of four mammals",
+   "source": "Chromosome list of the University of Cambridge Department of Veterinary Medicine",
+   "text": "Each number is the count in a body cell that has not copied its DNA.",
+   "table": {
+    "caption": "Diploid chromosome numbers",
+    "cols": [
+     "Animal",
+     "2n"
+    ],
+    "rows": [
+     [
+      "Cat",
+      "38"
+     ],
+     [
+      "Horse",
+      "64"
+     ],
+     [
+      "Donkey",
+      "62"
+     ],
+     [
+      "Dog",
+      "78"
+     ]
+    ]
+   }
+  },
+  "ploidy-homologs-s3": {
+   "kind": "visual",
+   "title": "A karyotype to read",
+   "figure": "ploidy-homologs-karyotype",
+   "text": "This karyotype is invented. The animal is a mammal with X and Y chromosomes. The cell was photographed after it had copied its DNA. The gray stain does not show which parent a chromosome came from."
+  }
+ },
+ "items": [
+  {
+   "id": "gen-ploidy-homologs-1",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A person is heterozygous, <i>Bb</i>, at a locus on chromosome 5. The cell has just copied its DNA. Where are the alleles?",
+   "options": [
+    "Each homolog has <i>B</i> on one sister chromatid and <i>b</i> on the other",
+    "Each of the four chromatids carries both <i>B</i> and <i>b</i>, side by side",
+    "The homologs merge, so <i>B</i> and <i>b</i> share one centromere",
+    "Both sisters of one homolog carry <i>B</i>, and both of the other <i>b</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Sister chromatids are copies of one DNA molecule, so they match. The two homologs came from two parents, so they can differ.",
+    "options": [
+     "The sisters of one chromosome are copies of a single molecule, so before any exchange they carry the same allele.",
+     "One chromatid is one DNA molecule, and it has one allele at each locus.",
+     "Homologs are separate chromosomes with a centromere each. Sharing a centromere is what sister chromatids do.",
+     "Right: copying turns one <i>B</i> into two, and one <i>b</i> into two."
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-2",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which pair of structures is a pair of homologous chromosomes?",
+   "options": [
+    "Your mother's chromosome 9 and your father's, in one of your cells",
+    "The two halves of a copied chromosome 9, joined at the centromere",
+    "A chromosome 9 and a chromosome 10 that are about the same length",
+    "The chromosome 9 in a skin cell and the same one in a liver cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Homologs carry the same genes in the same order, and one came from each parent. Their alleles can differ.",
+    "options": [
+     "Right: same loci, one from each parent.",
+     "These are sister chromatids: two copies of one DNA molecule.",
+     "Length alone is not enough. Different chromosomes carry different genes.",
+     "These are copies of one chromosome in two cells. Homologs are two partners in one cell."
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-3",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A human skin cell has 46 chromosomes. It copies its DNA and has not yet divided. How many chromatids does it contain?",
+   "why": {
+    "correct": "Each of the 46 chromosomes is now two sister chromatids: $46 \\times 2 = 92$. The number of chromosomes is still 46, because there are still 46 centromeres."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      46,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That is the number of chromosomes. After copying, each one is made of two chromatids."
+     },
+     {
+      "value": 184,
+      "why": "Copying doubles the DNA once. Each chromosome has two chromatids, not four."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-4",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of the cells are haploid? Select all that are.",
+   "stimulus": "ploidy-homologs-s1",
+   "options": [
+    "Cell W",
+    "Cell X",
+    "Cell Y",
+    "Cell Z"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask one question: does the cell have homologous partners? Cells X and Z have one chromosome of each length, so they are haploid, with n = 3. The number of threads does not matter.",
+    "options": [
+     "It has two chromosomes of each length, so it is diploid.",
+     "Haploid: one long, one medium, one short. Each one has been copied, and copying does not make it diploid.",
+     "It has two chromosomes of each length. Six centromeres make it diploid.",
+     "Haploid: one chromosome of each length."
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-5",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which two cells hold the same amount of DNA?",
+   "stimulus": "ploidy-homologs-s1",
+   "options": [
+    "Cells W and X",
+    "Cells W and Y",
+    "Cells X and Z",
+    "Cells X and Y"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Count threads, because each thread is one DNA molecule. Cell W has 6. Cell X has 3 chromosomes of 2 threads, also 6, with the same lengths. Cell Y has 12 and cell Z has 3.",
+    "options": [
+     "Right: both are 2C, one as six single threads and one as three doubled ones.",
+     "Both have 6 chromosomes, but in cell Y each one is doubled, so it has twice the DNA.",
+     "Both have 3 chromosomes, but in cell X each one is doubled.",
+     "Both have doubled chromosomes, but cell Y has twice as many of them."
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-6",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cell Z holds 1C of DNA. How many C does cell Y hold?",
+   "stimulus": "ploidy-homologs-s1",
+   "why": {
+    "correct": "Cell Y has 6 chromosomes of 2 chromatids: 12 threads. Cell Z has 3. $\\frac{12}{3} = 4$, so cell Y holds 4C."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12,
+      3
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That counts chromosomes: 6 against 3. Each chromosome of cell Y is also doubled, so double again."
+     },
+     {
+      "value": 12,
+      "why": "That is the number of threads. C compares DNA with one haploid uncopied set, which is 3 threads here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-7",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In cell Y, what is the relation between the long purple chromosome and the long orange one?",
+   "stimulus": "ploidy-homologs-s1",
+   "options": [
+    "They are sister chromatids of one chromosome",
+    "They are copies made when the cell copied its DNA",
+    "They are unrelated chromosomes of similar size",
+    "They are homologs, with the same loci"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "They are the same length and came from different parents, so they carry the same loci and may carry different alleles. Each one is made of two sister chromatids.",
+    "options": [
+     "Sister chromatids share a centromere. These have one each.",
+     "Copying made the two purple threads from one purple thread. It did not make orange from purple.",
+     "In this animal, equal length marks a homologous pair.",
+     "Right: same kind of chromosome, one from each parent."
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-8",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cell W copies its DNA. What does it look like afterwards, and which cell is that?",
+   "stimulus": "ploidy-homologs-s1",
+   "options": [
+    "Twelve chromosomes of one chromatid each, a cell not shown",
+    "Six chromosomes of two chromatids each, like cell Y",
+    "Three chromosomes of two chromatids each, like cell X",
+    "Six chromosomes of one chromatid each, so it still looks like cell W"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Copying turns each single thread into two sisters joined at the centromere. The number of centromeres stays at 6, and the DNA goes from 2C to 4C.",
+    "options": [
+     "The copies stay joined at the centromere, so the count is still six chromosomes.",
+     "Right: 2n stays 2n, and 2C becomes 4C.",
+     "Copying cannot halve the number of chromosomes.",
+     "Then nothing was copied. Copying doubles the threads."
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-9",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which change happens to a diploid cell when it copies all of its DNA?",
+   "options": [
+    "It goes from 2C to 4C and stays 2n",
+    "It goes from 2n to 4n and stays 2C",
+    "It goes from 2n to 4n and from 2C to 4C",
+    "It stays at 2n and at 2C, since the copies are identical"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Keep the two counts apart. n counts sets of chromosomes by their centromeres. C measures DNA.",
+    "options": [
+     "Right: twice the DNA, the same number of chromosomes.",
+     "This swaps the two. The DNA doubles, and the sisters still count as one chromosome.",
+     "The DNA does double, but copied chromosomes keep one centromere each until the sisters part.",
+     "Identical copies are still extra DNA. The amount doubles."
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-10",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A sperm cell from one of the animals in the table has 31 chromosomes. How many chromatids does a skin cell of the same animal have after it has copied its DNA?",
+   "stimulus": "ploidy-homologs-s2",
+   "why": {
+    "correct": "A sperm is haploid, so n = 31 and 2n = 62: the animal is the donkey. Copying turns each of the 62 chromosomes of a skin cell into two sister chromatids: 62 × 2 = 124."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      62,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 62,
+      "why": "That is the number of chromosomes in the skin cell. After copying, each one is two chromatids."
+     },
+     {
+      "value": 31,
+      "why": "That is the haploid number, the count in the sperm. A skin cell has two sets, and here they have been copied."
+     },
+     {
+      "value": 128,
+      "why": "That is right for a horse. A horse sperm has 32 chromosomes, and this one has 31."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-11",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a dog, how many autosomes does one sperm cell carry? (Dogs have X and Y chromosomes, as humans do.)",
+   "stimulus": "ploidy-homologs-s2",
+   "why": {
+    "correct": "A sperm is haploid: 78 ÷ 2 = 39 chromosomes. One of them is an X or a Y, so 39 − 1 = 38 are autosomes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        78,
+        2
+       ]
+      },
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 39,
+      "why": "That counts every chromosome in the sperm. One of them is a sex chromosome."
+     },
+     {
+      "value": 76,
+      "why": "That is the number of autosomes in a diploid cell. A sperm has half."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-12",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many more pairs of homologous chromosomes does a horse body cell have than a cat body cell?",
+   "stimulus": "ploidy-homologs-s2",
+   "why": {
+    "correct": "Homologous pairs are half of 2n: 64 ÷ 2 = 32 in the horse and 38 ÷ 2 = 19 in the cat. 32 − 19 = 13. (In a male, the X and the Y are counted here as one pair.)"
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        64,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        38,
+        2
+       ]
+      }
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 26,
+      "why": "That is the difference in chromosomes. Two chromosomes make one pair, so halve it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-13",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student reads the table and says that a dog must have about twice as many genes as a cat. What is wrong with that?",
+   "stimulus": "ploidy-homologs-s2",
+   "options": [
+    "The table gives diploid numbers, and genes are counted in haploid cells",
+    "Dogs have twice as many genes, but half of them are not in use",
+    "Most dog chromosomes are copies of each other, so the true number is 39",
+    "The number of chromosomes says how the DNA is divided up, not how many genes it has"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A chromosome number says how many pieces the DNA is divided into, not how much there is or how many genes it carries. Dogs and cats have similar numbers of genes, on many small chromosomes in the dog and fewer larger ones in the cat.",
+    "options": [
+     "Halving both numbers leaves the dog with about twice as many chromosomes, so the same mistake would remain.",
+     "Nothing in the table is about gene use, and dogs do not have twice as many genes.",
+     "A dog does have 39 pairs, but a cat has 19 pairs, so the comparison does not change.",
+     "Right: the same genes can be packed into many small chromosomes or a few large ones."
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-14",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one species of fish, a sperm cell holds 1.4 picograms of DNA. A sample has 10 skin cells: 6 have not started to copy their DNA, and 4 have finished copying it and have not divided. How many picograms of DNA do the 10 cells hold together?",
+   "why": {
+    "correct": "A sperm is 1C, 1.4 pg. A skin cell is diploid: 2C before copying, $2 \\times 1.4 = 2.8$ pg, and 4C after it, $4 \\times 1.4 = 5.6$ pg. So $6 \\times 2.8 + 4 \\times 5.6 = 16.8 + 22.4 = 39.2$ pg."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          1.4
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          1.4
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "unit": "pg",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That treats all 10 cells as 2C. Four of them have copied their DNA and hold 4C."
+     },
+     {
+      "value": 56,
+      "why": "That treats all 10 cells as 4C. Six of them have not copied their DNA yet."
+     },
+     {
+      "value": 19.6,
+      "why": "That uses 1C and 2C. A skin cell has two sets, so it is 2C before copying and 4C after."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-15",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In humans, most males have one X and one Y chromosome. How do the X and the Y differ from a pair of autosomes?",
+   "options": [
+    "They carry the same loci but with different alleles at each one",
+    "They are found in egg and sperm cells but not in skin cells",
+    "They differ in size and carry mostly different genes",
+    "They are two sister chromatids that have come apart"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Homologous autosomes match along their whole length. The X and the Y share only short regions at their ends, so a male has one copy, not two, of most genes on the X.",
+    "options": [
+     "That would make them ordinary homologs. Most loci on the X have no match on the Y.",
+     "Every body cell with a nucleus has the sex chromosomes too.",
+     "Right: the X has many more genes, and most of them are missing from the Y.",
+     "Sisters are identical copies. The X and the Y are different chromosomes from different parents."
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-16",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the diploid number of this animal?",
+   "stimulus": "ploidy-homologs-s3",
+   "why": {
+    "correct": "Count centromeres: 4 pairs of autosomes is 8, plus the X and the Y makes 10. So 2n = 10."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That counts chromatids. Two chromatids on one centromere are one chromosome."
+     },
+     {
+      "value": 8,
+      "why": "That counts the autosomes. The X and the Y belong to the diploid number too."
+     },
+     {
+      "value": 5,
+      "why": "That is n, the number in a haploid set."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-17",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How does the karyotype show that this cell had already copied its DNA?",
+   "stimulus": "ploidy-homologs-s3",
+   "options": [
+    "Each chromosome is made of two sister chromatids",
+    "Each autosome has a partner of the same length",
+    "The X is longer than the Y",
+    "There are two threads in each pair of homologs"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An uncopied chromosome is one thread. In the picture every chromosome has two threads joined at one centromere.",
+    "options": [
+     "Right: two chromatids on one centromere appear only after copying.",
+     "Homologs are there before and after copying. They come from the two parents.",
+     "The X is longer at any time.",
+     "Count again: there are four in each pair, two for each homolog."
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-18",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many DNA molecules does this one cell contain in its chromosomes?",
+   "stimulus": "ploidy-homologs-s3",
+   "why": {
+    "correct": "Each chromatid is one DNA molecule. 10 chromosomes × 2 chromatids = 20 molecules."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That was the number before copying. Each chromosome now holds two DNA molecules, one for each chromatid."
+     },
+     {
+      "value": 40,
+      "why": "Each chromatid is one long double-stranded DNA molecule, so count chromatids: 20."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-19",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A male honeybee grows from an egg that was never fertilized, so its body cells are haploid, with 16 chromosomes. One of these cells copies its DNA. How many C does it hold now?",
+   "why": {
+    "correct": "A haploid cell before copying is 1C. Copying doubles the DNA to 2C, in 16 chromosomes of two chromatids. It is still haploid, because no chromosome has a homolog."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "tol": 0,
+    "places": 0,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "4C is a diploid cell after copying. This cell started with one set, 1C."
+     },
+     {
+      "value": 32,
+      "why": "That is the number of chromatids. C compares the DNA with one uncopied haploid set."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-ploidy-homologs-20",
+   "unit": "genes-cell-division",
+   "topic": "ploidy-homologs",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A diploid cell with 2n = 12 has copied its DNA. Complete the description.",
+   "why": {
+    "correct": "Count centromeres for chromosomes and threads for DNA: 12 centromeres and 24 threads. Sisters are copies, so they match. Homologs come from two parents."
+   },
+   "specific": {
+    "frame": "The cell has ___ chromosomes and ___ chromatids. The two chromatids of one chromosome carry ___ alleles, and two homologs carry ___ alleles.",
+    "slots": {
+     "c": {
+      "label": "Chromosomes",
+      "options": [
+       "12",
+       "24",
+       "6"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "24 is the number of chromatids. Each chromosome keeps one centromere, so there are still 12.",
+       "2": "6 is the number of pairs, or n. A diploid cell has both members of each pair."
+      }
+     },
+     "d": {
+      "label": "Chromatids",
+      "options": [
+       "24",
+       "12",
+       "48"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "12 was the number of threads before copying. Each one is now two.",
+       "2": "DNA is copied once, so each chromosome has two chromatids, not four."
+      }
+     },
+     "s": {
+      "label": "Sister chromatids",
+      "options": [
+       "the same",
+       "possibly different"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sisters are two copies of one DNA molecule, so they start out the same."
+      }
+     },
+     "h": {
+      "label": "Homologs",
+      "options": [
+       "possibly different",
+       "always the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One homolog came from each parent, and the parents may have given different alleles."
+      }
+     }
+    },
+    "model": "The cell has 12 chromosomes and 24 chromatids. The two chromatids of one chromosome carry the same alleles, and two homologs carry possibly different alleles."
+   }
+  }
+ ]
+}

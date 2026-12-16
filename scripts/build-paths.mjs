@@ -6,6 +6,8 @@
      AP® courses  <dir>/assets/<pfx>-curriculum.js   order, units, free flags
                   docs/<ap>-dependency-map.json      concepts -> prerequisites
      A&P          anatomy-physiology/assets/anp-curriculum.js, docs/anp-dependency-map.json
+     Genetics     genetics/assets/gen-curriculum.js, docs/genetics-dependency-map.json (x3: Organic Chemistry's
+                  three exams; wp: the chapters that have written problems)
      Ochem        ochem/assets/curriculum.js (topic dependsOn)
      NREMT        nremt/assets/study-notes.json chapters (no prerequisite map yet)
      Free parts   assets/premium.js freeChapters; exam dates assets/exam-date.js DEFAULTS
@@ -191,6 +193,28 @@ function buildAnp(c) {
   };
 }
 
+/* Genetics: a college course on the AP® engine. Chapters like A&P, the exam links like Org Chem (x3). */
+function buildGenetics(c) {
+  const cur = runBrowser('genetics/assets/gen-curriculum.js').GenCurriculum;
+  const free = freeChapters('genetics');
+  const units = cur.units.filter((u) => cur.topics.some((t) => t.unit === u.id && t.built));
+  const uIdx = {}; units.forEach((u, i) => { uIdx[u.id] = i; });
+  const topics = cur.topics.filter((t) => t.built);
+  const order = {}; topics.forEach((t, i) => { order[t.id] = i; });
+  const concepts = json('docs/genetics-dependency-map.json').concepts || [];
+  const pre = prereqsFromConcepts(concepts, order);
+  const words = wordsFromConcepts(concepts);
+  const frqs = has('genetics/assets/frq/index.json') ? json('genetics/assets/frq/index.json') : [];
+  return {
+    kind: 'anp', x3: 1, wp: units.map((u) => u.id).filter((id) => frqs.some((f) => f.units.includes(id))),
+    exam: { date: null, label: 'final exam' }, progress: 'genetics_progress_v1',
+    units: units.map((u) => ({ id: u.id, label: `Chapter ${u.n}`, title: u.title, w: '', f: free.includes(u.id) ? 1 : 0 })),
+    topics: topics.map((t) => ({ id: t.id, n: t.ced || '', t: t.title, u: uIdx[t.unit], f: t.free ? 1 : 0,
+      l: page(c.dir, `lessons/${t.id}.html`), o: page(c.dir, `notes/${t.id}.html`), p: pre[t.id] || [], s: words[t.id] || [] })),
+    tests: {},
+  };
+}
+
 function buildOchem(c) {
   const MODULES = loadModules(ROOT);
   const pos = positions(MODULES);
@@ -232,7 +256,7 @@ function buildNremt(c) {
 
 let stale = 0;
 for (const c of COURSES) {
-  const body = c.key in AP ? buildAp(c) : c.key === 'anp' ? buildAnp(c) : c.key === 'ochem' ? buildOchem(c) : c.key === 'nremt' ? buildNremt(c) : null;
+  const body = c.key in AP ? buildAp(c) : c.key === 'anp' ? buildAnp(c) : c.key === 'genetics' ? buildGenetics(c) : c.key === 'ochem' ? buildOchem(c) : c.key === 'nremt' ? buildNremt(c) : null;
   if (!body) throw new Error(`build-paths: no builder for course ${c.key}`);
   const data = { v: 1, key: c.key, name: c.name, dir: c.dir, prefix: c.storagePrefix, ...body,
     review: page(c.dir, 'review.html'), exams: page(c.dir, 'exams.html'), practice: page(c.dir, 'practice.html') };

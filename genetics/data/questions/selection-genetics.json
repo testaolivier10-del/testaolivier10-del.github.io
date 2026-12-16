@@ -1,0 +1,1024 @@
+{
+ "stimuli": {
+  "selection-genetics-s1": {
+   "kind": "quantitative",
+   "title": "Salt on a beach plant",
+   "invented": true,
+   "text": "A gene with two alleles, <i>T</i> and <i>t</i>, affects how a beach plant copes with salt spray. All three genotypes can be told apart. Fitness here is survival to flowering times seeds per plant that flowers. Each genotype does as well as a pollen parent as it does as a seed parent, and mating is random.",
+   "table": {
+    "caption": "One generation on a beach with heavy salt spray (invented data for practice)",
+    "cols": [
+     "Genotype",
+     "Share of seedlings",
+     "Survive to flower",
+     "Seeds per plant"
+    ],
+    "rows": [
+     [
+      "<i>TT</i>",
+      "0.16",
+      "0.50",
+      "60"
+     ],
+     [
+      "<i>Tt</i>",
+      "0.48",
+      "0.60",
+      "40"
+     ],
+     [
+      "<i>tt</i>",
+      "0.36",
+      "0.30",
+      "40"
+     ]
+    ]
+   }
+  },
+  "selection-genetics-s2": {
+   "kind": "quantitative",
+   "title": "Immune gene in wild voles",
+   "invented": true,
+   "text": "One gene has two codominant alleles. <i>PP</i> voles catch a blood parasite easily. <i>RR</i> voles resist it but are often anemic. <i>PR</i> voles do best. The vole population is large and mates at random.",
+   "table": {
+    "caption": "Relative fitness where the parasite is present (invented data for practice)",
+    "cols": [
+     "Genotype",
+     "Relative fitness"
+    ],
+    "rows": [
+     [
+      "<i>PP</i>",
+      "0.80"
+     ],
+     [
+      "<i>PR</i>",
+      "1.00"
+     ],
+     [
+      "<i>RR</i>",
+      "0.40"
+     ]
+    ]
+   }
+  },
+  "selection-genetics-s3": {
+   "kind": "quantitative",
+   "title": "Two harmful alleles",
+   "invented": true,
+   "text": "Two large populations start with a harmful allele at a frequency of 0.30. In each, every individual that shows the harmful phenotype has a relative fitness of 0.6, and all others have 1. In one population the harmful allele is dominant. In the other it is recessive. Mating is random.",
+   "plot": {
+    "kind": "line",
+    "label": "Frequency of a harmful allele over 20 generations in two populations, both starting at 0.30. Population X falls to 0.05 by generation 5 and is close to zero by generation 10. Population Y falls to 0.20 by generation 5, 0.15 by generation 10 and 0.10 by generation 20.",
+    "x": [
+     0,
+     20
+    ],
+    "y": [
+     0,
+     0.4
+    ],
+    "xStep": 5,
+    "yStep": 0.1,
+    "xLabel": "Generation",
+    "yLabel": "Frequency of the harmful allele",
+    "series": [
+     {
+      "name": "Population X",
+      "points": [
+       [
+        0,
+        0.3
+       ],
+       [
+        1,
+        0.2261
+       ],
+       [
+        2,
+        0.1616
+       ],
+       [
+        3,
+        0.11
+       ],
+       [
+        4,
+        0.072
+       ],
+       [
+        5,
+        0.0458
+       ],
+       [
+        6,
+        0.0285
+       ],
+       [
+        7,
+        0.0175
+       ],
+       [
+        8,
+        0.0106
+       ],
+       [
+        9,
+        0.0064
+       ],
+       [
+        10,
+        0.0039
+       ],
+       [
+        11,
+        0.0023
+       ],
+       [
+        12,
+        0.0014
+       ],
+       [
+        13,
+        0.0008
+       ],
+       [
+        14,
+        0.0005
+       ],
+       [
+        15,
+        0.0003
+       ],
+       [
+        16,
+        0.0002
+       ],
+       [
+        17,
+        0.0001
+       ],
+       [
+        18,
+        0.0001
+       ],
+       [
+        19,
+        0.0
+       ],
+       [
+        20,
+        0.0
+       ]
+      ]
+     },
+     {
+      "name": "Population Y",
+      "points": [
+       [
+        0,
+        0.3
+       ],
+       [
+        1,
+        0.2739
+       ],
+       [
+        2,
+        0.2514
+       ],
+       [
+        3,
+        0.232
+       ],
+       [
+        4,
+        0.2151
+       ],
+       [
+        5,
+        0.2003
+       ],
+       [
+        6,
+        0.1872
+       ],
+       [
+        7,
+        0.1757
+       ],
+       [
+        8,
+        0.1654
+       ],
+       [
+        9,
+        0.1562
+       ],
+       [
+        10,
+        0.1478
+       ],
+       [
+        11,
+        0.1403
+       ],
+       [
+        12,
+        0.1335
+       ],
+       [
+        13,
+        0.1273
+       ],
+       [
+        14,
+        0.1216
+       ],
+       [
+        15,
+        0.1164
+       ],
+       [
+        16,
+        0.1115
+       ],
+       [
+        17,
+        0.1071
+       ],
+       [
+        18,
+        0.103
+       ],
+       [
+        19,
+        0.0992
+       ],
+       [
+        20,
+        0.0956
+       ]
+      ],
+      "dashed": true
+     }
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-selection-genetics-1",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the relative fitness of <i>tt</i> plants?",
+   "stimulus": "selection-genetics-s1",
+   "why": {
+    "correct": "Multiply survival by seeds: <i>TT</i> $0.50 \\times 60 = 30$, <i>Tt</i> $0.60 \\times 40 = 24$, <i>tt</i> $0.30 \\times 40 = 12$. Divide by the highest: $\\frac{12}{30} = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.3,
+        40
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        60
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.3,
+        0.6
+       ]
+      },
+      "why": "You compared survival alone. Fitness also counts the seeds that each surviving plant makes."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        40,
+        60
+       ]
+      },
+      "why": "You compared seeds alone. Only 30% of <i>tt</i> seedlings live to make any."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        0.4
+       ]
+      },
+      "why": "That is the selection coefficient, $s = 1 - w$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-selection-genetics-2",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "<i>T</i> has a frequency of 0.40 among these seedlings. What is its frequency among the seedlings of the next generation?",
+   "stimulus": "selection-genetics-s1",
+   "why": {
+    "correct": "The relative fitnesses are 1, 0.8 and 0.4. Shares times fitness: $0.16$, $0.48 \\times 0.8 = 0.384$ and $0.36 \\times 0.4 = 0.144$, which add to 0.688. $p' = \\frac{0.16 + 0.192}{0.688} = 0.512$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "selectNext",
+     "args": [
+      0.4,
+      [
+       1,
+       0.8,
+       0.4
+      ]
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.16,
+        0.192
+       ]
+      },
+      "why": "Divide by the sum of the three products, 0.688, so that the shares add to 1 again."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          0.16,
+          0.384
+         ]
+        },
+        0.688
+       ]
+      },
+      "why": "That is the share contributed by all plants with a <i>T</i>. Half of the alleles in <i>Tt</i> plants are <i>t</i>."
+     },
+     {
+      "value": 0.4,
+      "why": "That is the value before selection. The genotypes did not contribute equally, so it has changed."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-selection-genetics-3",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Behind the dune there is no salt spray, and all three genotypes survive equally well. Seeds per plant are the same as in the table. What is the relative fitness of <i>Tt</i> there?",
+   "stimulus": "selection-genetics-s1",
+   "why": {
+    "correct": "With equal survival, only seeds differ: $\\frac{40}{60} = 0.67$. It was 0.80 on the beach. Fitness belongs to a genotype in an environment."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      40,
+      60
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "That is the value with salt spray, where <i>Tt</i> plants survive better than <i>TT</i> plants. Here survival is equal."
+     },
+     {
+      "value": 1,
+      "why": "Survival is equal, but a <i>TT</i> plant makes 60 seeds and a <i>Tt</i> plant 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-selection-genetics-4",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Selection on the beach stays the same for many generations. What happens to allele <i>t</i> once it is rare?",
+   "stimulus": "selection-genetics-s1",
+   "why": {
+    "correct": "When <i>t</i> is rare, nearly all of its copies are in <i>Tt</i> plants. Those have a fitness of 0.8 against 1 for <i>TT</i>, so selection still reaches the allele.",
+    "options": [
+     "Right: the cost in heterozygotes is $1 - 0.8 = 0.2$, and that is where the copies are.",
+     "That is the pattern for a fully recessive allele. Here one copy already lowers fitness.",
+     "A fitness value is not a resting frequency. Nothing favors <i>t</i>, so it keeps falling.",
+     "Being rare gives no protection by itself. These genotypes have the same fitness however common they are."
+    ]
+   },
+   "options": [
+    "It keeps losing about a fifth of its copies each generation",
+    "It hides in <i>Tt</i> plants, so its fall almost stops",
+    "It settles at 0.40, the relative fitness of <i>tt</i> plants",
+    "It becomes more common again, since rare alleles are protected"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-selection-genetics-5",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "At what frequency of <i>P</i> does the population come to rest?",
+   "stimulus": "selection-genetics-s2",
+   "why": {
+    "correct": "$s = 1 - 0.80 = 0.2$ against <i>PP</i> and $t = 1 - 0.40 = 0.6$ against <i>RR</i>. $p = \\frac{t}{s + t} = \\frac{0.6}{0.8} = 0.75$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hetAdvantage",
+     "args": [
+      0.2,
+      0.6
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hetAdvantage",
+       "args": [
+        0.6,
+        0.2
+       ]
+      },
+      "why": "That is the frequency of <i>R</i>. The allele whose homozygote suffers less is the more common one."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.8,
+        1.2
+       ]
+      },
+      "why": "You used the fitness values. The formula uses the selection coefficients, 0.2 and 0.6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-selection-genetics-6",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What is the mean fitness of the population at that point?",
+   "stimulus": "selection-genetics-s2",
+   "why": {
+    "correct": "$0.75^2 \\times 0.80 + 2 \\times 0.75 \\times 0.25 \\times 1 + 0.25^2 \\times 0.40 = 0.45 + 0.375 + 0.025 = 0.85$. It is below 1, because random mating keeps making both homozygotes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "meanFitness",
+     "args": [
+      {
+       "fn": "hetAdvantage",
+       "args": [
+        0.2,
+        0.6
+       ]
+      },
+      [
+       0.8,
+       1,
+       0.4
+      ]
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Only the heterozygotes have a fitness of 1. The population also has <i>PP</i> and <i>RR</i> voles."
+     },
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         0.8,
+         1,
+         0.4
+        ]
+       ]
+      },
+      "why": "You took a plain average. Weight each fitness by its genotype frequency: $p^2$, $2pq$, $q^2$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-selection-genetics-7",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A group of voles starts with <i>P</i> at 0.90 in the same place. What happens to <i>P</i>?",
+   "stimulus": "selection-genetics-s2",
+   "why": {
+    "correct": "With heterozygote advantage the equilibrium is stable: the population returns to it from above and from below.",
+    "options": [
+     "Right: above 0.75, <i>P</i> copies sit in <i>PP</i> voles more often than is good for them.",
+     "That would need <i>PP</i> to be the best genotype. The heterozygote is best, so neither allele is lost.",
+     "Heterozygotes are most common at 0.50, but <i>RR</i> voles suffer more than <i>PP</i> voles, which shifts the resting point.",
+     "The resting point does not depend on the start. Selection moves the frequency toward 0.75 from either side."
+    ]
+   },
+   "options": [
+    "It falls toward 0.75",
+    "It rises toward 1.00",
+    "It falls toward 0.50",
+    "It stays at 0.90"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-selection-genetics-8",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The parasite dies out, and <i>PP</i> voles become as fit as <i>PR</i> voles. <i>RR</i> voles are still anemic. What happens next?",
+   "stimulus": "selection-genetics-s2",
+   "why": {
+    "correct": "A balance lasts only as long as its cause. Without the parasite, the benefit of one <i>R</i> copy is gone and its cost in <i>RR</i> remains.",
+    "options": [
+     "Right: selection is now directional against a recessive harmful allele.",
+     "Most copies of <i>R</i> are in healthy <i>PR</i> voles, which go on passing it along.",
+     "Heterozygotes no longer do better than <i>PP</i>, so nothing holds <i>R</i> up.",
+     "Resistance has no value now, and <i>RR</i> voles still have low fitness."
+    ]
+   },
+   "options": [
+    "<i>R</i> declines, fast at first and slowly once it is rare",
+    "<i>R</i> disappears in the next generation",
+    "<i>R</i> stays at 0.25, held by the heterozygotes",
+    "<i>R</i> rises, since it no longer has to fight the parasite"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-selection-genetics-9",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which population is the harmful allele dominant?",
+   "stimulus": "selection-genetics-s3",
+   "why": {
+    "correct": "A recessive allele can hide in heterozygotes. A dominant one cannot.",
+    "options": [
+     "Right: every copy of a dominant harmful allele shows, so selection acts on all of them.",
+     "The fitness of the harmful phenotype is 0.6 in both. The difference is who shows it.",
+     "Dominance gives an allele no staying power. A harmful dominant allele is fully exposed.",
+     "That is true of Y, and it is the mark of a recessive allele."
+    ]
+   },
+   "options": [
+    "X, because the allele keeps falling fast even when it is rare",
+    "X, because a dominant allele lowers fitness more than a recessive one",
+    "Y, because the allele lasts longer, and dominant alleles tend to persist",
+    "Y, because the allele is still passed on by parents that look healthy"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-selection-genetics-10",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Calculate the frequency of the recessive harmful allele after one generation of selection, starting from 0.30. Give at least two decimals.",
+   "stimulus": "selection-genetics-s3",
+   "why": {
+    "correct": "After selection: <i>AA</i> 0.49, <i>Aa</i> 0.42, <i>aa</i> $0.09 \\times 0.6 = 0.054$, total 0.964. $q' = \\frac{0.21 + 0.054}{0.964} = 0.274$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1,
+      {
+       "fn": "selectNext",
+       "args": [
+        0.7,
+        [
+         1,
+         1,
+         0.6
+        ]
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.21,
+        0.054
+       ]
+      },
+      "why": "Divide by what is left after selection, 0.964, so that the frequencies add to 1."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.054,
+        0.964
+       ]
+      },
+      "why": "That is the share of <i>aa</i> survivors. Half of the alleles in <i>Aa</i> individuals are <i>a</i> as well, so add 0.21."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-selection-genetics-11",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In Population Y the allele eventually falls to 0.01. Then what fraction of its copies are in heterozygotes, just after random mating?",
+   "stimulus": "selection-genetics-s3",
+   "why": {
+    "correct": "Copies in heterozygotes: half of $2pq$, or $pq = 0.0099$. All copies: $q = 0.01$. The share is $\\frac{pq}{q} = p = 0.99$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "hw",
+         "args": [
+          0.99
+         ],
+         "pick": "Aa"
+        },
+        2
+       ]
+      },
+      0.01
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "hw",
+       "args": [
+        0.99
+       ],
+       "pick": "Aa"
+      },
+      "why": "That is the share of individuals that are heterozygous. The question is about copies of the allele."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-selection-genetics-12",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Animals homozygous for a recessive allele die before they breed. Then after <i>t</i> generations $\\frac{1}{q_t} = \\frac{1}{q_0} + t$. How many generations does it take for the allele to fall from 0.05 to 0.025?",
+   "why": {
+    "correct": "$\\frac{1}{0.025} - \\frac{1}{0.05} = 40 - 20 = 20$ generations. The next halving takes 40."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        0.025
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        0.05
+       ]
+      }
+     ]
+    },
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Halving in one generation would need half of all copies to be lost. At $q = 0.05$ only 5% of them are in homozygotes."
+     },
+     {
+      "value": 40,
+      "why": "That is $1/0.025$. Subtract the starting value, $1/0.05 = 20$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-selection-genetics-13",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A recessive allele is lethal before breeding age. New copies arise by mutation at a rate of 0.000004 per gamete. In a large, randomly mating population, what allele frequency do you expect at mutation-selection balance?",
+   "why": {
+    "correct": "For a recessive allele, $q = \\sqrt{\\mu / s} = \\sqrt{0.000004 / 1} = 0.002$. Affected individuals are $q^2 = 0.000004$, equal to the mutation rate."
+   },
+   "numeric": {
+    "from": {
+     "fn": "balanceRecessive",
+     "args": [
+      4e-06,
+      1
+     ]
+    },
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "value": 4e-06,
+      "why": "That is the frequency of affected individuals, $q^2$. Take the square root for the allele."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-selection-genetics-14",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A dominant allele lowers the fitness of heterozygotes by 20%. It arises by mutation at 0.000006 per gamete. What allele frequency do you expect at mutation-selection balance?",
+   "why": {
+    "correct": "For a dominant harmful allele, $q = \\mu / s = \\frac{0.000006}{0.2} = 0.00003$. A recessive allele with the same numbers would reach 0.0055, about 180 times more."
+   },
+   "numeric": {
+    "from": {
+     "fn": "balanceDominant",
+     "args": [
+      6e-06,
+      0.2
+     ]
+    },
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "balanceRecessive",
+       "args": [
+        6e-06,
+        0.2
+       ]
+      },
+      "why": "The square root is for a recessive allele. Heterozygotes are exposed here, so use $\\mu / s$."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        6e-06,
+        0.2
+       ]
+      },
+      "why": "Divide by <i>s</i>. Weaker selection lets more copies build up, so the result is larger than the mutation rate."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-selection-genetics-15",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Genotypes <i>AA</i>, <i>Aa</i> and <i>aa</i> have relative fitness 1, 0.9 and 0.5, and <i>A</i> has a frequency of 0.8. Mating is random. Write the setup for the mean fitness, then give the answer.",
+   "why": {
+    "correct": "Weight each fitness by its genotype frequency: $0.64 \\times 1 + 0.32 \\times 0.9 + 0.04 \\times 0.5 = 0.64 + 0.288 + 0.02 = 0.948$."
+   },
+   "setup": {
+    "answer": "0.8^2 * 1 + 2 * 0.8 * 0.2 * 0.9 + 0.2^2 * 0.5",
+    "then": {
+     "from": {
+      "fn": "meanFitness",
+      "args": [
+       0.8,
+       [
+        1,
+        0.9,
+        0.5
+       ]
+      ]
+     }
+    },
+    "mistakes": [
+     {
+      "expr": "(1 + 0.9 + 0.5) / 3",
+      "why": "A plain average treats the genotypes as equally common. Weight each one by $p^2$, $2pq$ or $q^2$."
+     },
+     {
+      "expr": "0.8^2 * 1 + 0.8 * 0.2 * 0.9 + 0.2^2 * 0.5",
+      "why": "The share of heterozygotes is $2pq$. You left out the 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-selection-genetics-16",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which animal has the highest fitness in the sense used in population genetics?",
+   "why": {
+    "correct": "Fitness is the average contribution of a genotype to the next generation. Size, strength and a long life count only through offspring.",
+    "options": [
+     "Right: fitness is counted in offspring that reach breeding age.",
+     "Strength matters only as far as it leads to more surviving offspring.",
+     "A long life counts through the offspring it brings. Four is fewer than nine.",
+     "Survival without offspring passes on nothing."
+    ]
+   },
+   "options": [
+    "A small doe that raises nine fawns that survive to breed",
+    "A large buck that wins each of its fights but fathers two fawns",
+    "A doe that lives to twenty and raises four surviving fawns",
+    "A fast buck that has escaped each hunter and has no offspring yet"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-selection-genetics-17",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A rare recessive metabolic condition used to be fatal in childhood. A treatment now gives affected people a typical life, and many have children. What happens to the allele frequency over the next few generations?",
+   "why": {
+    "correct": "Take $q = 0.005$ as an example. Selection against affected people removed a share $q$ of all copies, 0.5% per generation. Ending it slows the loss by the same tiny amount.",
+    "options": [
+     "Right: the copies once lost in affected people were a tiny share of the total.",
+     "Without selection an allele keeps its frequency. Only new mutations add copies, very slowly.",
+     "Treatment helps the body. Their gametes carry the allele as before.",
+     "Equal fitness means no push in either direction. It does not pull frequencies to 0.5."
+    ]
+   },
+   "options": [
+    "It hardly changes, because almost all copies were in carriers already",
+    "It doubles in each generation, because the allele is no longer selected against",
+    "It falls, because the people who are treated no longer pass the allele on",
+    "It rises to the frequency of the working allele, because both are now equal"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-selection-genetics-18",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dominant allele for resistance to a poison arises in rats. While the poison is used, the allele spreads quickly from 0.01 to 0.80, and then its rise slows down. Why the slowdown?",
+   "why": {
+    "correct": "A helpful dominant allele rises fast and fixes slowly, because the last copies of the recessive allele are masked.",
+    "options": [
+     "Right: few homozygous sensitive rats are left for the poison to act on.",
+     "Alleles are not used up. The other allele is hard to remove once it is rare.",
+     "Poison selects among existing alleles. It does not direct mutation.",
+     "Genotypes can fit Hardy-Weinberg proportions at birth while selection goes on."
+    ]
+   },
+   "options": [
+    "The sensitive allele is now rare and hides in resistant heterozygotes",
+    "The resistance allele is used up, since each rat can have two copies",
+    "The poison has made the rats mutate back to the sensitive form",
+    "The resistant rats have reached Hardy-Weinberg, which stops selection"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-selection-genetics-19",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these would let a harmful recessive allele stay above the level that mutation alone can keep up? Select all that apply.",
+   "why": {
+    "correct": "Balance between mutation and selection gives a low level. A higher one needs another cause, such as heterozygote advantage or drift.",
+    "options": [
+     "True: heterozygote advantage holds both alleles in the population.",
+     "True: the founder effect can make a harmful allele common, and selection needs many generations to lower it.",
+     "Early death means strong selection, which lowers the frequency.",
+     "That is already part of the mutation-selection balance for a recessive allele.",
+     "Inbreeding makes more homozygotes, which exposes the allele to selection."
+    ]
+   },
+   "options": [
+    "Heterozygotes are more fertile than both homozygotes",
+    "The population was founded recently by a few carriers",
+    "Homozygotes die at birth and not in old age",
+    "The allele is recessive, so carriers are healthy",
+    "Mates are often relatives"
+   ],
+   "correct": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "gen-selection-genetics-20",
+   "unit": "population-quantitative",
+   "topic": "selection-genetics",
+   "type": "order",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps for one generation of selection in order.",
+   "why": {
+    "correct": "Selection changes the genotype shares, dividing by the mean makes them add to 1 again, and counting alleles gives the next generation's starting point."
+   },
+   "options": [
+    "Find the genotype frequencies at birth: $p^2$, $2pq$ and $q^2$",
+    "Multiply each by its relative fitness",
+    "Add the three products to get the mean fitness",
+    "Divide each product by the mean fitness",
+    "Add the homozygotes to half of the heterozygotes to get the new allele frequency"
+   ]
+  }
+ ]
+}

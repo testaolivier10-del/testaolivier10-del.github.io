@@ -1,0 +1,72 @@
+{
+ "topic": "x-linked-crosses",
+ "hook": "Morgan counted more than four thousand grandchildren of one white-eyed fly. About a fifth had white eyes, and every single one of those was male. A gene that cares about sex had to be sitting on a chromosome that does too.",
+ "prereq": [
+  {
+   "q": "In an XX/XY species, what does a father give to his daughters?",
+   "options": [
+    "His X",
+    "His Y",
+    "His X or his Y, 1/2 each"
+   ],
+   "correct": 0,
+   "why": "A child that gets his X is XX, a daughter. A child that gets his Y is a son.",
+   "review": "sex-determination"
+  },
+  {
+   "q": "Two genes assort independently. How do you find the chance of one phenotype for each?",
+   "options": [
+    "Multiply the two chances",
+    "Add the two chances",
+    "Take the larger chance"
+   ],
+   "correct": 0,
+   "why": "Both must happen in one offspring, so use the product rule.",
+   "review": "two-gene-crosses"
+  }
+ ],
+ "figure": {
+  "figure": "x-linked-crosses-reciprocal",
+  "caption": "The same two phenotypes, crossed both ways. The sons follow their mother, because she gave them their only X."
+ },
+ "chain": [
+  {
+   "cause": "The gene is on the X and the Y has no copy",
+   "effect": "a male has one allele, and it shows even if it is recessive"
+  },
+  {
+   "cause": "A son gets his X from his mother",
+   "effect": "sons of a recessive mother are all recessive"
+  },
+  {
+   "cause": "A daughter gets her father's X",
+   "effect": "daughters of a dominant father are all dominant"
+  },
+  {
+   "cause": "Swap which parent is recessive",
+   "effect": "the F<sub>1</sub> changes, which an autosomal gene would not do"
+  }
+ ],
+ "ideas": [
+  "<b>X-linked</b> genes are on the X. Write X<sup><i>A</i></sup>, X<sup><i>a</i></sup> and a blank Y.",
+  "<b>Hemizygous:</b> one copy. A male shows whatever allele his X carries.",
+  "Test with <b>reciprocal crosses</b>. Different results in the two directions point to the X.",
+  "Count daughters and sons separately. A 3:1 total can hide 1:1 in sons and no recessive daughters.",
+  "With an autosomal gene too: solve the X-linked gene by sex, then multiply."
+ ],
+ "misconception": {
+  "wrong": "A son can inherit an X-linked trait from his father.",
+  "right": "A father gives his son a Y. The son's X, with every X-linked allele on it, comes from his mother."
+ },
+ "check": [
+  "gen-x-linked-crosses-1",
+  "gen-x-linked-crosses-2",
+  "gen-x-linked-crosses-4",
+  "gen-x-linked-crosses-6",
+  "gen-x-linked-crosses-7",
+  "gen-x-linked-crosses-10",
+  "gen-x-linked-crosses-13",
+  "gen-x-linked-crosses-14"
+ ],
+ "summary": "An X-linked gene has no copy on the Y, so males are hemizygous and show recessive alleles. Sons get their X from their mother and daughters get one from each parent, which makes reciprocal crosses differ. Always split the offspring by sex. With a second, autosomal gene, multiply as before."
+}

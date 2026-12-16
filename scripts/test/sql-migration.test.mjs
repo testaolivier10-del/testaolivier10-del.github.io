@@ -24,7 +24,10 @@ const blocks = (sql) => new Map([...sql.matchAll(FN)].map((m) => [m[1], m[0]]));
 // The schema before AP® Human Geography (2026-11j), which adds 'aphug' after 'apmicro', then before
 // AP® Microeconomics (2026-11i), which adds 'apmicro' after 'apmacro' in every course list and the class
 // course checks.
-const PRE_HUG = SCHEMA.replaceAll(", 'apmicro', 'aphug')", ", 'apmicro')").replaceAll('apmicro|aphug|nremt', 'apmicro|nremt').replaceAll('|apmacro|aphug)', '|apmacro)');
+// Genetics (2026-12d) adds 'genetics' after 'aphug', and after 'anp' in the class course checks.
+const PRE_GEN = SCHEMA.replaceAll(", 'aphug', 'genetics')", ", 'aphug')").replaceAll('|anp|genetics)', '|anp)')
+  .replace('-- The AP® courses, EMT (nremt), organic chemistry (ochem), A&P (anp) and genetics.', '-- The ten AP® courses, EMT (nremt), organic chemistry (ochem) and A&P (anp).');
+const PRE_HUG = PRE_GEN.replaceAll(", 'apmicro', 'aphug')", ", 'apmicro')").replaceAll('apmicro|aphug|nremt', 'apmicro|nremt').replaceAll('|apmacro|aphug)', '|apmacro)');
 const PRE_MIC = PRE_HUG.replaceAll(", 'apmacro', 'apmicro')", ", 'apmacro')").replaceAll('apmacro|apmicro|nremt', 'apmacro|nremt');
 const PRE_MAC = PRE_MIC.replaceAll(", 'apcalcbc', 'apmacro')", ", 'apcalcbc')");
 const PRE_BC = PRE_MAC.replaceAll(", 'apprecalc', 'apcalcbc')", ", 'apprecalc')");
@@ -325,10 +328,10 @@ test('2026-11a-apmacro.sql adds apmacro to every course check and course list, r
   assert.match(mig, /NOT APPLIED/);
 });
 
-test('2026-11j-aphug.sql adds aphug to every course check and course list, runs last (after AP® Microeconomics), matches schema.sql, and is not granted to browsers where it must not be', () => {
+test('2026-11j-aphug.sql adds aphug to every course check and course list, runs after AP® Microeconomics and before Genetics, matches schema.sql, and is not granted to browsers where it must not be', () => {
   const files = readdirSync('scripts/sql/migrations').filter((x) => x.endsWith('.sql')).sort();
-  // The last course migration: anything after it must not redefine a course list.
-  for (const f of files.slice(files.indexOf('2026-11j-aphug.sql') + 1))
+  // Only Genetics (2026-12d, its own test) redefines a course list after it.
+  for (const f of files.slice(files.indexOf('2026-11j-aphug.sql') + 1).filter((x) => x !== '2026-12e-genetics.sql'))
     for (const fn of ['report_question', 'join_waitlist', 'count_premium_step', 'premium_add_pass', 'record_exam_completion', 'count_premium_paid', 'teach_create_class', 'teach_save_question'])
       assert.ok(!blocks(readFileSync(join('scripts/sql/migrations', f), 'utf8')).has(fn), `${f} must not redefine ${fn} after the last course migration`);
   assert.ok(files.indexOf('2026-11j-aphug.sql') > files.indexOf('2026-11i-apmicro.sql'), 'runs after AP® Microeconomics');
@@ -337,7 +340,7 @@ test('2026-11j-aphug.sql adds aphug to every course check and course list, runs 
   const LIST = "('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug')";
   for (const t of ['premium_passes', 'premium_funnel', 'exam_completions'])
     assert.ok(mig.includes(`add constraint ${t}_course_check check (course in ${LIST})`), `${t} check lists aphug`);
-  const fns = blocks(mig), schema = blocks(SCHEMA);
+  const fns = blocks(mig), schema = blocks(PRE_GEN);
   for (const f of ['report_question', 'join_waitlist', 'count_premium_step', 'premium_add_pass', 'record_exam_completion', 'count_premium_paid']) {
     assert.ok(fns.has(f), `${f} is redefined`);
     assert.ok(fns.get(f).includes(LIST), `${f} accepts aphug`);
@@ -351,7 +354,39 @@ test('2026-11j-aphug.sql adds aphug to every course check and course list, runs 
   }
   assert.match(fns.get('premium_add_pass'), /p_until timestamptz default null/, 'the fixed-date pass parameter is kept');
   for (const f of ['premium_add_pass', 'count_premium_paid']) assert.doesNotMatch(mig, new RegExp(`grant execute on function public\\.${f}\\([^)]*\\) to [^;]*(anon|authenticated)`));
-  assert.doesNotMatch(mig + SCHEMA, /'apcalcbc'\)|'apmacro'\)|'apmicro'\)|apmacro\)\$'|apmicro\)\$'/, 'no course list stops at apcalcbc, apmacro or apmicro');
+  assert.doesNotMatch(mig + PRE_GEN, /'apcalcbc'\)|'apmacro'\)|'apmicro'\)|apmacro\)\$'|apmicro\)\$'/, 'no course list stops at apcalcbc, apmacro or apmicro');
+  assert.match(mig, /NOT APPLIED/);
+});
+
+test('2026-12e-genetics.sql adds genetics to every course check and course list, runs last (after AP® Human Geography), matches schema.sql, and is not granted to browsers where it must not be', () => {
+  const files = readdirSync('scripts/sql/migrations').filter((x) => x.endsWith('.sql')).sort();
+  // The last course migration: anything after it must not redefine a course list.
+  for (const f of files.slice(files.indexOf('2026-12e-genetics.sql') + 1))
+    for (const fn of ['report_question', 'join_waitlist', 'count_premium_step', 'premium_add_pass', 'record_exam_completion', 'count_premium_paid', 'teach_create_class', 'teach_save_question'])
+      assert.ok(!blocks(readFileSync(join('scripts/sql/migrations', f), 'utf8')).has(fn), `${f} must not redefine ${fn} after the last course migration`);
+  assert.ok(files.indexOf('2026-12e-genetics.sql') > files.indexOf('2026-11j-aphug.sql'), 'runs after AP® Human Geography');
+  assert.ok(files.indexOf('2026-12e-genetics.sql') > files.indexOf('2026-11e-classes-courses.sql'), 'runs after the class course checks');
+  const mig = readFileSync('scripts/sql/migrations/2026-12e-genetics.sql', 'utf8');
+  const LIST = "('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug', 'genetics')";
+  for (const t of ['premium_passes', 'premium_funnel', 'exam_completions'])
+    assert.ok(mig.includes(`add constraint ${t}_course_check check (course in ${LIST})`), `${t} check lists genetics`);
+  const fns = blocks(mig), schema = blocks(SCHEMA);
+  for (const f of ['report_question', 'join_waitlist', 'count_premium_step', 'premium_add_pass', 'record_exam_completion', 'count_premium_paid']) {
+    assert.ok(fns.has(f), `${f} is redefined`);
+    assert.ok(fns.get(f).includes(LIST), `${f} accepts genetics`);
+    assert.equal(fns.get(f).trim(), schema.get(f).trim(), `${f} matches schema.sql`);
+  }
+  for (const f of ['teach_create_class', 'teach_save_question']) {
+    assert.ok(fns.has(f), `${f} is redefined`);
+    assert.ok(fns.get(f).includes('|nremt|ochem|anp|genetics)$'), `${f} accepts genetics`);
+    assert.equal(fns.get(f).trim(), schema.get(f).trim(), `${f} matches schema.sql`);
+    assert.match(mig, new RegExp(`grant execute on function public\\.${f}\\([^)]*\\) to authenticated;`));
+  }
+  assert.match(fns.get('premium_add_pass'), /p_until timestamptz default null/, 'the fixed-date pass parameter is kept');
+  for (const f of ['premium_add_pass', 'count_premium_paid']) assert.doesNotMatch(mig, new RegExp(`grant execute on function public\\.${f}\\([^)]*\\) to [^;]*(anon|authenticated)`));
+  assert.ok(fns.get('free_usage_course_ok').includes("'aphug', 'genetics')"), 'the free-usage list accepts genetics');
+  assert.equal(fns.get('free_usage_course_ok').trim(), schema.get('free_usage_course_ok').trim());
+  assert.doesNotMatch(mig + SCHEMA, /'aphug'\)|\|anp\)\$'/, 'no course list stops at aphug or anp');
   assert.match(mig, /NOT APPLIED/);
 });
 
@@ -510,8 +545,8 @@ test('2026-11f-classes-google-ids.sql: Classroom matches by Google sign-in id, W
 
 test('2026-11i-apmicro.sql adds apmicro to every course check, course list, class check and free-usage list, runs before AP® Human Geography, matches schema.sql', () => {
   const files = readdirSync('scripts/sql/migrations').filter((x) => x.endsWith('.sql')).sort();
-  // The newest course list before 2026-11j-aphug.sql (which has its own test).
-  assert.equal(files.indexOf('2026-11i-apmicro.sql'), files.filter((f) => f !== '2026-11j-aphug.sql').findLastIndex((f) => /'apmacro'|apmacro\|/.test(readFileSync(join('scripts/sql/migrations', f), 'utf8'))), 'the newest migration with a course list');
+  // The newest course list before 2026-11j-aphug.sql and 2026-12e-genetics.sql (which have their own tests).
+  assert.equal(files.indexOf('2026-11i-apmicro.sql'), files.filter((f) => f !== '2026-11j-aphug.sql' && f !== '2026-12e-genetics.sql').findLastIndex((f) => /'apmacro'|apmacro\|/.test(readFileSync(join('scripts/sql/migrations', f), 'utf8'))), 'the newest migration with a course list');
   const mig = readFileSync('scripts/sql/migrations/2026-11i-apmicro.sql', 'utf8'), fns = blocks(mig), schema = blocks(PRE_HUG);
   const LIST = "('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro')";
   for (const t of ['premium_passes', 'premium_funnel', 'exam_completions'])

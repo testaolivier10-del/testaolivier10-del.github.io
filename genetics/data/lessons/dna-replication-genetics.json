@@ -1,0 +1,73 @@
+{
+ "topic": "dna-replication-genetics",
+ "hook": "Every time one of your cells divides, it copies about 6 billion base pairs, and it does so with an enzyme that can neither start a strand nor build one backward. The way around these two limits explains most of what you see at a replication fork.",
+ "prereq": [
+  {
+   "q": "Which strand pairs with 5′-AAGC-3′?",
+   "options": [
+    "5′-GCTT-3′",
+    "5′-TTCG-3′",
+    "5′-AAGC-3′"
+   ],
+   "correct": 0,
+   "why": "Pair the bases, then turn the strand around so that it reads 5′ to 3′.",
+   "review": "dna-structure"
+  },
+  {
+   "q": "When in the cell cycle is nuclear DNA copied?",
+   "options": [
+    "In S phase",
+    "In G1 phase",
+    "In mitosis"
+   ],
+   "correct": 0,
+   "why": "S stands for synthesis. Mitosis then shares out copies that already exist.",
+   "review": "mitosis-cell-cycle"
+  }
+ ],
+ "figure": {
+  "figure": "dna-replication-genetics-bubble",
+  "caption": "One origin gives two forks. Each has a leading and a lagging strand."
+ },
+ "chain": [
+  {
+   "cause": "Helicase separates the old strands",
+   "effect": "each one can serve as a template"
+  },
+  {
+   "cause": "New DNA grows 5′ to 3′, and the templates run in opposite directions",
+   "effect": "one copy follows the fork and the other is made in pieces away from it"
+  },
+  {
+   "cause": "Polymerase cannot start a strand",
+   "effect": "every piece begins with an RNA primer, which is later replaced"
+  },
+  {
+   "cause": "Ligase seals the pieces",
+   "effect": "each daughter molecule has one old strand and one new, unbroken strand"
+  }
+ ],
+ "ideas": [
+  "<b>Semiconservative:</b> every daughter molecule has one old strand and one new one.",
+  "After <i>n</i> generations in new food, 2 of the $2^n$ molecules still hold an original strand.",
+  "New DNA grows <b>5′ to 3′</b>, on the leading and on the lagging strand alike.",
+  "To find the leading template, read 3′ to 5′ and ask whether that goes the way the fork moves.",
+  "A mutant that stops at once is broken at the fork. One that stops late is broken at the start of a round.",
+  "Telomeres take the loss at chromosome ends, and telomerase can add it back."
+ ],
+ "misconception": {
+  "wrong": "The lagging strand is built 3′ to 5′, opposite to the leading strand.",
+  "right": "Both grow 5′ to 3′. The lagging strand points away from the fork, so it is made in short pieces, each started near the fork."
+ },
+ "check": [
+  "gen-dna-replication-genetics-1",
+  "gen-dna-replication-genetics-2",
+  "gen-dna-replication-genetics-3",
+  "gen-dna-replication-genetics-6",
+  "gen-dna-replication-genetics-7",
+  "gen-dna-replication-genetics-10",
+  "gen-dna-replication-genetics-11",
+  "gen-dna-replication-genetics-19"
+ ],
+ "summary": "DNA replication is semiconservative: the strands separate, and each gets a new partner. Polymerase extends primers 5′ to 3′, so at each fork one strand is made continuously and the other in Okazaki fragments that ligase joins. Origins start the process, and telomeres protect the ends that it cannot finish."
+}

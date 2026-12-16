@@ -1,0 +1,53 @@
+<p>Two sisters share both parents. They may have different hair, different heights and different blood types. Each got half of her mother's alleles and half of her father's, but not the same halves. Where does the difference come from? Two separate events in meiosis shuffle the alleles. Most students remember one of them. You need both.</p>
+
+<h2>Shuffle 1: homologs swap pieces</h2>
+<p>In prophase I the two homologs of a pair lie side by side, matched gene by gene. This close pairing is called <b>synapsis</b>, and a zipper-like protein structure, the synaptonemal complex, holds the partners in place.</p>
+<p>While they are paired, a chromatid from one homolog and a chromatid from the other break at the same point and join to each other. They have swapped ends. This is <b>crossing over</b>. No DNA is gained or lost, since each partner gives a piece and gets the matching one.</p>
+<figure id="fig-crossover" data-fig="meiosis-variation-crossover"><figcaption>Two chromatids take part in a crossover and two do not. The allele next to <i>A</i> has changed on one chromatid.</figcaption></figure>
+<p>Look at the two middle chromatids on the right. One has <i>A</i> from the mother's homolog and <i>b</i> from the father's. A chromatid with DNA from both homologs is a <b>recombinant chromatid</b>. One crossover makes two of them, because it is a swap. The other two chromatids of the bivalent are unchanged.</p>
+<p>Under a microscope the crossovers show up later in prophase I as cross-shaped links between homologs. Each link is a <b>chiasma</b> (plural <b>chiasmata</b>). In humans there are about 50 crossovers in a cell that makes sperm and about 70 in a cell that makes an egg, spread over 23 bivalents. Nearly every bivalent has at least one.</p>
+<p>That is no accident. A chiasma, together with the cohesin beside it, holds the homologs together until anaphase I. A pair without one may come apart too early, and then its members can go to the same pole. So crossing over mixes alleles and also helps the division work.</p>
+
+<h2>Shuffle 2: each pair faces the poles at random</h2>
+<p>In metaphase I each bivalent has one homolog facing each pole. Which one faces which pole is a matter of chance, and the pairs do not affect each other. This is <b>random alignment</b>.</p>
+<figure id="fig-alignment" data-fig="meiosis-variation-alignment"><figcaption>Purple chromosomes came from the mother and orange ones from the father. The small set beside each side of the plate is what the gametes from that side get. Crossovers are left out here.</figcaption></figure>
+<p>With one pair there are 2 kinds of gamete. A second pair doubles that to 4, and a third to 8. With n pairs:</p>
+<p>$$\text{combinations from alignment} = 2^{n}$$</p>
+<p>Use n, the number of <b>pairs</b>, not 2n. For humans it is $2^{23}$, about 8.4 million, for each parent. An egg from 8.4 million kinds meets a sperm from 8.4 million kinds, and that is before any crossover is counted.</p>
+<div class="worked">
+<p><b>Worked problem: combinations and chances.</b> A mosquito has 2n = 6. Ignore crossing over. How many combinations can its gametes carry? What is the chance that a gamete gets the mother's copy of pair 1 and the father's copies of pairs 2 and 3?</p>
+<p><b>1. Pairs.</b> $\frac{6}{2} = 3$ pairs.</p>
+<p><b>2. Combinations.</b> Two choices for each pair: $2^{3} = 8$.</p>
+<p><b>3. One particular combination.</b> "Mother, father, father" is 1 of the 8 equally likely ones, so the chance is $\frac{1}{8}$.</p>
+<p><b>4. Another way.</b> Half of the gametes get the mother's copy of pair 1. Half of those get the father's copy of pair 2, and half of those his copy of pair 3: $\frac{1}{2} \times \frac{1}{2} \times \frac{1}{2} = \frac{1}{8}$.</p>
+</div>
+
+<h2>The two shuffles do different jobs</h2>
+<table class="compare">
+<thead><tr><th></th><th>Crossing over</th><th>Random alignment</th></tr></thead>
+<tbody>
+<tr><th>When</th><td>prophase I</td><td>metaphase I</td></tr>
+<tr><th>What is mixed</th><td>pieces of two homologs</td><td>whole chromosomes of different pairs</td></tr>
+<tr><th>Alleles it can separate</th><td>two loci on one chromosome</td><td>two loci on different chromosomes</td></tr>
+<tr><th>Count</th><td>no simple limit, because a crossover can fall almost anywhere</td><td>2<sup>n</sup> combinations</td></tr>
+</tbody>
+</table>
+<p>Fertilization adds a third chance event, since any egg may meet any sperm. New mutations add new alleles, but they are rare. Nearly all the difference between brothers and sisters comes from shuffling alleles that their parents already had.</p>
+
+<h2>When a shuffle changes nothing</h2>
+<div class="worked">
+<p><b>Worked problem: does the crossover show?</b> Two loci sit on one chromosome. Plant 1 has homologs <i>K m</i> and <i>k M</i>. Plant 2 has homologs <i>K m</i> and <i>K M</i>. In each plant a crossover falls between the loci. What new combinations appear?</p>
+<p><b>1. Plant 1.</b> Swap the ends of <i>K m</i> and <i>k M</i>. The recombinant chromatids are <i>K M</i> and <i>k m</i>. Both are new.</p>
+<p><b>2. Plant 2.</b> Swap the ends of <i>K m</i> and <i>K M</i>. The products are <i>K M</i> and <i>K m</i>. Neither is new.</p>
+<p><b>3. Compare.</b> Plant 1 is heterozygous at both loci. Plant 2 is heterozygous at only one, so the crossover happens and leaves no trace for these two loci.</p>
+</div>
+<p>So to see a crossover in the offspring, you need a parent that is heterozygous at two loci or more. Keep that in mind for later chapters, where counting such offspring tells you how far apart two genes are.</p>
+<p>A swap between two sister chromatids is invisible for the same reason: both have the same DNA.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Naming one source of variety.</b> Crossing over and random alignment are different events, at different times.</li>
+<li><b>Saying that crossing over changes all four chromatids.</b> One crossover changes two.</li>
+<li><b>Using 2n in the exponent.</b> The choices are one for each pair, so the exponent is n.</li>
+<li><b>Saying that meiosis makes new alleles.</b> It makes new combinations of old ones.</li>
+</ul>

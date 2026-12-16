@@ -217,6 +217,16 @@ export function counts() {
     }
   }
   const hugNotes = join(ROOT, 'human-geography', 'assets', 'notes-index.json');
+  const genBank = join(ROOT, 'genetics', 'assets', 'bank');
+  let genetics = 0;
+  if (existsSync(genBank)) {
+    for (const f of readdirSync(genBank)) {
+      if (!f.endsWith('.json') || f.endsWith('-why.json') || f === 'index.json') continue;
+      const d = read(join('genetics', 'assets', 'bank', f));
+      genetics += Array.isArray(d.items) ? d.items.length : 0;
+    }
+  }
+  const genNotes = join(ROOT, 'genetics', 'assets', 'notes-index.json');
   // AP® Calculus BC: its own bank (AB's topics and its own, built by build-apcalcbc.mjs).
   const cbcBank = join(ROOT, 'calculus-bc', 'assets', 'bank');
   let apcalcbc = 0, apcalcbcOwn = 0;
@@ -245,6 +255,7 @@ export function counts() {
     apmacro, apmacroTopics: existsSync(macNotes) ? read('macroeconomics/assets/notes-index.json').length : 0,
     apmicro, apmicroTopics: existsSync(micNotes) ? read('microeconomics/assets/notes-index.json').length : 0,
     aphug, aphugTopics: existsSync(hugNotes) ? read('human-geography/assets/notes-index.json').length : 0,
+    genetics, geneticsTopics: existsSync(genNotes) ? read('genetics/assets/notes-index.json').length : 0,
     apcalcbc, apcalcbcOwn, apcalcbcTopics: existsSync(cbcNotes) ? read('calculus-bc/assets/notes-index.json').length : 0,
   };
   return countsCache;

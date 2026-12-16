@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RNA processing — Genetics Lesson | LevlPrep</title>
+<meta name="description" content="A eukaryotic pre-mRNA gets a cap, loses its introns and gains a poly(A) tail. Splice sites, GU and AG, tell the spliceosome where to cut.">
+<link rel="canonical" href="https://levlprep.com/genetics/lessons/rna-processing.html">
+<meta property="og:title" content="RNA processing — Genetics Lesson | LevlPrep">
+<meta property="og:description" content="A eukaryotic pre-mRNA gets a cap, loses its introns and gains a poly(A) tail. Splice sites, GU and AG, tell the spliceosome where to cut.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/genetics/lessons/rna-processing.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/genetics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/gen.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/genetics/lessons/rna-processing.html#lesson",
+      "name": "RNA processing",
+      "url": "https://levlprep.com/genetics/lessons/rna-processing.html",
+      "description": "A eukaryotic pre-mRNA gets a cap, loses its introns and gains a poly(A) tail. Splice sites, GU and AG, tell the spliceosome where to cut.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".gen-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "intron"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "exon"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "splicing"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "alternative splicing"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "5' cap"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "poly(A) tail"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "untranslated region"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "pre-mRNA"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/genetics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Genetics",
+          "item": "https://levlprep.com/genetics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "DNA to protein",
+          "item": "https://levlprep.com/genetics/chapters/dna-to-protein.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "RNA processing",
+          "item": "https://levlprep.com/genetics/lessons/rna-processing.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="gen" data-topic="rna-processing" data-unit="dna-to-protein">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="genetics">
+<section class="band short r3-lband" aria-label="Genetics: Learn"><div class="hwrap"><div>
+<nav class="gen-crumb gen-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Genetics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/dna-to-protein.html">DNA to protein</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">RNA processing</span></nav>
+<p class="issue">Genetics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/genetics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="genetics">
+<button type="button" class="tb-toc-btn" aria-controls="gen-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail gen-nav-ref" id="gen-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="gen-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 65 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#genes-cell-division"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Genes, chromosomes and cell division</span><span class="tb-toc-count" data-toc-ch="genes-cell-division">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#mendel-probability"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Mendel, probability and chi-square</span><span class="tb-toc-count" data-toc-ch="mendel-probability">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#pedigrees"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Pedigrees</span><span class="tb-toc-count" data-toc-ch="pedigrees">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#beyond-mendel"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Beyond Mendel</span><span class="tb-toc-count" data-toc-ch="beyond-mendel">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#sex-linkage"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Sex linkage and other non-Mendelian inheritance</span><span class="tb-toc-count" data-toc-ch="sex-linkage">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linkage-mapping"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Linkage and mapping</span><span class="tb-toc-count" data-toc-ch="linkage-mapping">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#chromosome-changes"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Chromosome changes</span><span class="tb-toc-count" data-toc-ch="chromosome-changes">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#bacteria-phage"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Bacterial and phage genetics</span><span class="tb-toc-count" data-toc-ch="bacteria-phage">0/4</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#dna-to-protein"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">DNA to protein</span><span class="tb-toc-count" data-toc-ch="dna-to-protein">0/6</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/dna-structure.html" data-toc-t="dna-structure"><span class="tb-toc-tick"></span>DNA structure and chromatin</a><a class="tb-toc-topic" href="../lessons/dna-replication-genetics.html" data-toc-t="dna-replication-genetics"><span class="tb-toc-tick"></span>DNA replication</a><a class="tb-toc-topic" href="../lessons/transcription-genetics.html" data-toc-t="transcription-genetics"><span class="tb-toc-tick"></span>Transcription</a><a class="tb-toc-topic on" href="../lessons/rna-processing.html" data-toc-t="rna-processing" aria-current="page"><span class="tb-toc-tick"></span>RNA processing</a><a class="tb-toc-topic" href="../lessons/genetic-code.html" data-toc-t="genetic-code"><span class="tb-toc-tick"></span>The genetic code</a><a class="tb-toc-topic" href="../lessons/translation-genetics.html" data-toc-t="translation-genetics"><span class="tb-toc-tick"></span>Translation</a></div></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#mutation-repair-cancer"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Mutation, repair and cancer</span><span class="tb-toc-count" data-toc-ch="mutation-repair-cancer">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#regulation-tools"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Gene regulation and genetic tools</span><span class="tb-toc-count" data-toc-ch="regulation-tools">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#population-quantitative"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Population and quantitative genetics</span><span class="tb-toc-count" data-toc-ch="population-quantitative">0/6</span></a></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="gen-ls cx-ls gen-stepped" data-course="genetics" data-next-title="The genetic code" data-next-unit="dna-to-protein">
+  <main id="main" class="gen-ls-main gen-lesson ls-main">
+  <header class="gen-ls-hero">
+    <div class="eyebrow">Chapter 9 · Topic 9.4</div>
+    <h1>RNA processing</h1>
+    <p class="lede">A eukaryotic pre-mRNA gets a cap, loses its introns and gains a poly(A) tail.</p>
+    <p class="gen-tags gen-nav-ref"><span class="gen-tag">Reason about molecules</span></p>
+  </header>
+  <aside class="gen-ls-rail gen-nav-ref" aria-label="Lesson parts">
+    <p class="gen-ls-k cx-ls-k">Chapter 9 · DNA to protein</p>
+    <p class="gen-ls-links"><a href="../chapters/dna-to-protein.html">&larr; Back to the chapter</a><a href="../notes/rna-processing.html">Read the notes</a></p>
+    <div class="gen-ls-prog cx-ls-prog"><div class="gen-ls-track"><div class="gen-ls-fill"></div></div><span class="gen-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="gen-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="gen-ls-card">
+  <section class="gen-part gen-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="gen-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="gen-step-body gen-hook">A mutant <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="allele">allele</a> differs from the normal one by a single base. Its <a class="gl" href="../notes/transcription-genetics.html" data-c="mrna">mRNA</a> is 110 <a class="gl" href="../notes/dna-structure.html" data-c="nucleotide">nucleotides</a> shorter. No DNA is missing. The change sits at the border of an <span class="gl" tabindex="0" data-c="exon">exon</span>, and it makes the cell throw that exon away. Lengths of mRNA can tell you this before you have read any sequence.</div>
+  </section>
+  <section class="gen-part gen-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="gen-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="gen-step-body"><nav class="gen-nav-ref" aria-label="Earlier topics"><ul class="gen-links"><li><a href="../notes/transcription-genetics.html">Transcription</a></li></ul></nav></div>
+  </section>
+  <section class="gen-part gen-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="gen-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="gen-step-body"><div class="gen-qs" data-set="prereq"><div class="gen-q" data-qid="rna-processing-pre-1"><p class="gen-q-stem"><span class="gen-q-n">1.</span> Which DNA is copied into RNA?</p><ol class="gen-opts"><li>From +1 through the terminator</li><li>From the promoter to the terminator</li><li>The whole chromosome</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>The promoter lies upstream of +1 and is not copied.</p><ul><li><b>Correct:</b> From +1 through the terminator: </li><li>From the promoter to the terminator: </li><li>The whole chromosome: </li></ul></details></div><div class="gen-q" data-qid="rna-processing-pre-2"><p class="gen-q-stem"><span class="gen-q-n">2.</span> A change in the promoter usually alters which feature of the RNA?</p><ol class="gen-opts"><li>Its amount</li><li>Its sequence</li><li>Its length</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>The promoter decides how often transcription starts. It is not part of the RNA.</p><ul><li><b>Correct:</b> Its amount: </li><li>Its sequence: </li><li>Its length: </li></ul></details></div></div></div>
+  </section>
+  <section class="gen-part gen-step" id="figure" aria-labelledby="h-figure">
+    <p class="gen-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="gen-step-body"><figure class="gen-figure gen-lesson-fig"><div class="gen-figimg" data-fig="rna-processing-splicing"><img src="../figures/rna-processing-splicing.svg" alt="A pre-mRNA with three exons and two introns. Each intron begins with GU and ends with AG. A cap is added at the 5 prime end, the introns are removed, and a poly(A) tail is added at the 3 prime end. The finished mRNA has the cap, the 5 prime untranslated region, the translated part spread over the exons, the 3 prime untranslated region and the tail." width="640" height="563" loading="lazy" decoding="async"></div><figcaption><span class="gl" tabindex="0" data-c="intron">Introns</span> leave, exons are joined in order, and both ends are protected. <span class="gen-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="gen-part gen-step" id="chain" aria-labelledby="h-chain">
+    <p class="gen-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="gen-step-body"><ol class="gen-chain"><li><span class="gen-cause">A <span class="gl" tabindex="0" data-c="pre-mrna">pre-mRNA</span> has exons and introns, and each intron begins with GU and ends with AG</span><span class="gen-arrow" aria-hidden="true">→</span><span class="gen-effect">the <span class="gl" tabindex="0" data-c="splicing">spliceosome</span> can find the introns</span></li><li><span class="gen-cause">Introns are cut out and exons joined</span><span class="gen-arrow" aria-hidden="true">→</span><span class="gen-effect">the mRNA is shorter than the gene and keeps the order of the exons</span></li><li><span class="gen-cause">A mutation destroys or creates a splice site</span><span class="gen-arrow" aria-hidden="true">→</span><span class="gen-effect">an exon is skipped, an intron is kept, or part of an exon is lost</span></li><li><span class="gen-cause">Cells keep or skip optional exons</span><span class="gen-arrow" aria-hidden="true">→</span><span class="gen-effect">one gene can give different mRNAs in different tissues</span></li></ol></div>
+  </section>
+  <section class="gen-part gen-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="gen-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="gen-step-body"><ul class="gen-ideas"><li>Pre-mRNA = exons + introns. mRNA = exons + tail. <a class="gl" href="../notes/transcription-genetics.html" data-c="translation">Translated</a> part = exons − both <span class="gl" tabindex="0" data-c="untranslated-region">UTRs</span>.</li><li>Introns run from <b>GU</b> to <b>AG</b>, with a branch point shortly before the AG.</li><li>Compare mutant and normal mRNA lengths. The difference names the exon skipped or the intron kept.</li><li>Length points to splicing. Amount points to the <a class="gl" href="../notes/transcription-genetics.html" data-c="promoter">promoter</a> or to how long the RNA lasts.</li><li><b><span class="gl" tabindex="0" data-c="alternative-splicing">Alternative splicing</span></b> changes the mRNA, not the gene.</li><li>The cap and the tail are added to the RNA. They are not in the DNA.</li></ul></div>
+  </section>
+  <section class="gen-part gen-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="gen-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="gen-step-body gen-misconception"><p class="gen-wrong"><b>The wrong idea:</b> Introns are junk, so a mutation in an intron has no effect.</p><p class="gen-right"><b>What actually happens:</b> Most changes inside an intron do nothing visible. A change in a splice site, or one that creates a new site, can alter the mRNA and cause disease.</p></div>
+  </section>
+  <section class="gen-part gen-step" id="check" aria-labelledby="h-check">
+    <p class="gen-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="gen-step-body"><p class="gen-hint">Anything you miss goes into your review queue.</p><div class="gen-qs" data-set="check"><div class="gen-set"><section class="gen-stim" data-stim="rna-processing-s1" aria-labelledby="stim-rna-processing-s1"><p class="gen-stim-k">Data</p><h3 id="stim-rna-processing-s1">A gene with four exons</h3><div class="gen-stim-text">The first 62 nucleotides of exon 1 and the last 322 nucleotides of exon 4 are untranslated. Everything between them in the mRNA is translated or marks the end of the protein.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Parts of the gene in order, 5′ to 3′ (invented data for practice)"><table class="gen-data"><caption>Parts of the gene in order, 5′ to 3′ (invented data for practice)</caption><thead><tr><th scope="col">Part</th><th scope="col">Length (bp)</th></tr></thead><tbody><tr><th scope="row">Exon 1</th><td>180</td></tr><tr><th scope="row">Intron 1</th><td>1,420</td></tr><tr><th scope="row">Exon 2</th><td>144</td></tr><tr><th scope="row">Intron 2</th><td>630</td></tr><tr><th scope="row">Exon 3</th><td>255</td></tr><tr><th scope="row">Intron 3</th><td>2,875</td></tr><tr><th scope="row">Exon 4</th><td>501</td></tr></tbody></table></div><p class="gen-small gen-stim-src">Data made up for practice.</p></section><div class="gen-q" data-qid="gen-rna-processing-1"><p class="gen-q-stem"><span class="gen-q-n">1.</span> How many nucleotides long is the pre-mRNA before any splicing? Leave out the cap and the tail.</p><p class="gen-small">Type a number.</p><details class="gen-q-key"><summary>Show the answer</summary><p>The pre-mRNA has every exon and every intron: exons 180 + 144 + 255 + 501 = 1,080, introns 1,420 + 630 + 2,875 = 4,925, together 6,005.</p><ul><li>Answer: 6005</li></ul></details></div><div class="gen-q" data-qid="gen-rna-processing-3"><p class="gen-q-stem"><span class="gen-q-n">2.</span> How many nucleotides of the mRNA lie between the two untranslated regions?</p><p class="gen-small">Type a number.</p><details class="gen-q-key"><summary>Show the answer</summary><p>The exons add to 1,080. Take off the 5′ untranslated region (62) and the 3′ untranslated region (322): 696.</p><ul><li>Answer: 696</li></ul></details></div><div class="gen-q" data-qid="gen-rna-processing-4"><p class="gen-q-stem"><span class="gen-q-n">3.</span> A deletion removes 300 bp from the middle of intron 3. What happens to the mRNA?</p><ol class="gen-opts"><li>It most likely keeps intron 3</li><li>It most likely stays the same</li><li>It most likely loses exon 4</li><li>It most likely gets 300 nucleotides shorter</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>Splicing depends on short signals: GU at the start of the intron, a branch point near its end and AG at the end. The middle of a long intron is usually free to change.</p><ul><li>It most likely keeps intron 3: The signals for cutting lie near the ends of the intron, and those are intact.</li><li><b>Correct:</b> It most likely stays the same: Right: both ends of the intron are intact, so it is still recognized and cut out whole.</li><li>It most likely loses exon 4: Exon 4 is joined as long as the splice site at the end of intron 3 is there.</li><li>It most likely gets 300 nucleotides shorter: The pre-mRNA does. The lost part would have been cut out anyway.</li></ul></details></div></div><div class="gen-set"><section class="gen-stim" data-stim="rna-processing-s2" aria-labelledby="stim-rna-processing-s2"><p class="gen-stim-k">Data</p><h3 id="stim-rna-processing-s2">Four mutant alleles of a gene with three exons</h3><div class="gen-stim-text">The wild-type gene has exon 1 (210 bp), intron 1 (95 bp), exon 2 (126 bp), intron 2 (340 bp) and exon 3 (414 bp). The mRNA was measured in cells homozygous for each allele. Lengths leave out the tail.</div><div class="table-wrap" tabindex="0" role="region" aria-label="mRNA from five alleles (invented data for practice)"><table class="gen-data"><caption>mRNA from five alleles (invented data for practice)</caption><thead><tr><th scope="col">Allele</th><th scope="col">mRNA length</th><th scope="col">Amount (wild type = 100)</th></tr></thead><tbody><tr><th scope="row">Wild type</th><td>750</td><td>100</td></tr><tr><th scope="row"><i>m1</i></th><td>845</td><td>90</td></tr><tr><th scope="row"><i>m2</i></th><td>624</td><td>95</td></tr><tr><th scope="row"><i>m3</i></th><td>710</td><td>92</td></tr><tr><th scope="row"><i>m4</i></th><td>750</td><td>4</td></tr></tbody></table></div><p class="gen-small gen-stim-src">Data made up for practice.</p></section><div class="gen-q" data-qid="gen-rna-processing-5"><p class="gen-q-stem"><span class="gen-q-n">4.</span> What happened to the RNA of allele <i>m1</i>?</p><ol class="gen-opts"><li>Exon 2 was used twice</li><li>The RNA ran past its usual 3′ end</li><li>Intron 1 was left in</li><li>Intron 2 was left in</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>Compare each length with 750 and look for the part that explains the difference. 845 is 95 too long.</p><ul><li>Exon 2 was used twice: That would add 126 and give 876.</li><li>The RNA ran past its usual 3′ end: This could add any length, but here the extra 95 nucleotides match intron 1 exactly.</li><li><b>Correct:</b> Intron 1 was left in: Right: 845 − 750 = 95, the length of intron 1.</li><li>Intron 2 was left in: That would add 340 and give 1,090.</li></ul></details></div><div class="gen-q" data-qid="gen-rna-processing-6"><p class="gen-q-stem"><span class="gen-q-n">5.</span> Which single change in the gene best explains allele <i>m2</i>?</p><ol class="gen-opts"><li>A change of one base in the middle of exon 2</li><li>A change of one base in the middle of intron 1</li><li>A change of the GU at the start of intron 2</li><li>A change of one base in the promoter</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>750 − 624 = 126, so exon 2 is missing. An exon is recognized by the splice sites at its two ends. When one is lost, the cell often skips the whole exon.</p><ul><li>A change of one base in the middle of exon 2: This would change one base of an mRNA that is still 750 long.</li><li>A change of one base in the middle of intron 1: Intron 1 is cut out as long as its ends and branch point work.</li><li><b>Correct:</b> A change of the GU at the start of intron 2: Right: without that site exon 2 is not recognized, and exon 1 is joined to exon 3.</li><li>A change of one base in the promoter: This would change the amount. Here the length changed and the amount did not.</li></ul></details></div><div class="gen-q" data-qid="gen-rna-processing-8"><p class="gen-q-stem"><span class="gen-q-n">6.</span> Where is the change in allele <i>m4</i> most likely to be?</p><ol class="gen-opts"><li>In the terminator</li><li>In the promoter</li><li>In the splice site at the end of intron 1</li><li>In the middle of exon 3</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>Length tells you about splicing and the ends. Amount tells you about the promoter, or about how long the RNA lasts. Here the length is normal and the amount is 4%.</p><ul><li>In the terminator: This would give an RNA that runs on past its usual end.</li><li><b>Correct:</b> In the promoter: Right: the RNA has the right length, and there is little of it.</li><li>In the splice site at the end of intron 1: This would change which parts are joined, and so the length.</li><li>In the middle of exon 3: A changed base there is copied into an mRNA of normal length, and usually of normal amount.</li></ul></details></div></div><div class="gen-q" data-qid="gen-rna-processing-13"><p class="gen-q-stem"><span class="gen-q-n">7.</span> This short pre-mRNA has one intron. It starts with GU, ends with AG and has the branch point sequence UACUAAC.<span role="group" tabindex="0" aria-label="Sequence" style="display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">5′-AUGCCAGGUA AGUCUACUAA CCUUUUCCAG GACUGA-3′</span>What is the spliced RNA?</p><ol class="gen-opts"><li><code>5′‑GUAAGUCUAC UAACCUUUUC CAG‑3′</code></li><li><code style="white-space:nowrap">5′-AUGCCAGGACUGA-3′</code></li><li><code style="white-space:nowrap">5′-AUGCCAGGUAGGACUGA-3′</code></li><li><code>5′‑AUGCCAGUCU ACUAACCUUU UCCAGGACUG A‑3′</code></li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>Find GU, then the branch point, then the first AG after it. Take out everything from G of GU to G of AG, and join the two sides.</p><ul><li><code>5′‑GUAAGUCUAC UAACCUUUUC CAG‑3′</code>: This is the intron, the part that is thrown away.</li><li><b>Correct:</b> <code style="white-space:nowrap">5′-AUGCCAGGACUGA-3′</code>: Right: the intron runs from GUAAGU to the AG after the run of U and C.</li><li><code style="white-space:nowrap">5′-AUGCCAGGUAGGACUGA-3′</code>: GU and AG belong to the intron and leave with it.</li><li><code>5′‑AUGCCAGUCU ACUAACCUUU UCCAGGACUG A‑3′</code>: This cuts at the first AG after GU. That leaves the branch point in, and the real end of the intron comes after the branch point.</li></ul></details></div><div class="gen-q" data-qid="gen-rna-processing-16"><p class="gen-q-stem"><span class="gen-q-n">8.</span> The mRNA of a gene ends with about 200 A. The DNA of the gene and the region around it has no run of 200 A–T pairs. Why not?</p><ol class="gen-opts"><li>The A nucleotides are copied from a second gene and joined on by splicing</li><li>An enzyme adds the A nucleotides to the RNA after it is cut, without a template</li><li>The A nucleotides come from the introns, which are reused at the 3′ end</li><li>The run of T in the template is removed from the gene after transcription</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>The RNA is cut a little downstream of a signal, usually AAUAAA. Then an enzyme adds the tail. The signal is in the gene, and the tail is not.</p><ul><li>The A nucleotides are copied from a second gene and joined on by splicing: Splicing joins exons of a pre-mRNA. The tail is not an exon.</li><li><b>Correct:</b> An enzyme adds the A nucleotides to the RNA after it is cut, without a template: Right: the tail is not copied from DNA.</li><li>The A nucleotides come from the introns, which are reused at the 3′ end: Introns are broken down. The tail is built from single nucleotides.</li><li>The run of T in the template is removed from the gene after transcription: The DNA stays as it is when a gene is transcribed.</li></ul></details></div></div></div>
+  </section>
+  <section class="gen-part gen-step" id="summary" aria-labelledby="h-summary">
+    <p class="gen-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="gen-step-body">A eukaryotic pre-mRNA gets a cap, loses its introns and gains a <span class="gl" tabindex="0" data-c="poly-a-tail">poly(A) tail</span>. Splice sites, GU and AG, tell the spliceosome where to cut. When a mutation changes a site, the length of the mRNA shows what went wrong: an exon skipped, an intron kept or a new site used. Alternative splicing lets one gene make several mRNAs.</div>
+  </section>
+  <section class="gen-part gen-step" id="next" aria-labelledby="h-next">
+    <p class="gen-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="gen-step-body"><nav class="gen-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="genetic-code.html">The genetic code &rarr;</a></p></nav></div>
+  </section>
+  <section class="gen-part gen-step" id="connections" aria-labelledby="h-connections">
+    <p class="gen-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="gen-step-body"><ul class="gen-links gen-nav-ref"><li><a href="../notes/transcription-genetics.html">Back: Transcription (9.3)</a></li><li><a href="genetic-code.html">Next: The genetic code (9.5)</a></li></ul></div>
+  </section>
+    <div class="gen-ls-actions gen-nav-ref"><button type="button" class="gen-ls-back">&larr; Previous</button><button type="button" class="gen-ls-go">Continue &rarr;</button><a class="gen-ls-go" hidden href="genetic-code.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.gen-ls'),p=s&&s.querySelectorAll('.gen-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.gen-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('genetics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="gen-foot xshell">
+  <p class="gen-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="gen-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="genetics" data-report-question="lesson:rna-processing">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="gen-page-data">{"topic":"rna-processing","unit":"dna-to-protein","free":false,"prereq":[{"id":"rna-processing-pre-1","type":"single","unit":"dna-to-protein","topic":"rna-processing","q":"Which DNA is copied into RNA?","options":["From +1 through the terminator","From the promoter to the terminator","The whole chromosome"],"correct":0,"why":{"correct":"The promoter lies upstream of +1 and is not copied.","options":["","",""]},"reviewHref":"../notes/transcription-genetics.html","reviewTitle":"Transcription"},{"id":"rna-processing-pre-2","type":"single","unit":"dna-to-protein","topic":"rna-processing","q":"A change in the promoter usually alters which feature of the RNA?","options":["Its amount","Its sequence","Its length"],"correct":0,"why":{"correct":"The promoter decides how often transcription starts. It is not part of the RNA.","options":["","",""]},"reviewHref":"../notes/transcription-genetics.html","reviewTitle":"Transcription"}],"check":[{"id":"gen-rna-processing-1","type":"numeric","unit":"dna-to-protein","topic":"rna-processing","practice":"4","level":"apply","diff":1,"stimulus":"rna-processing-s1","q":"How many nucleotides long is the pre-mRNA before any splicing? Leave out the cap and the tail.","numeric":{"from":{"fn":"add","args":[{"fn":"add","args":[180,144,255,501]},{"fn":"add","args":[1420,630,2875]}]},"tol":0,"mistakes":[{"value":1080,"why":"That is the exons alone, the length after splicing."},{"value":4925,"why":"That is the introns alone. The pre-mRNA has the exons as well."}],"answer":6005},"why":{"correct":"The pre-mRNA has every exon and every intron: exons 180 + 144 + 255 + 501 = 1,080, introns 1,420 + 630 + 2,875 = 4,925, together 6,005."}},{"id":"gen-rna-processing-3","type":"numeric","unit":"dna-to-protein","topic":"rna-processing","practice":"4","level":"apply","diff":2,"stimulus":"rna-processing-s1","q":"How many nucleotides of the mRNA lie between the two untranslated regions?","numeric":{"from":{"fn":"sub","args":[1080,{"fn":"add","args":[62,322]}]},"tol":0,"mistakes":[{"value":1080,"why":"Exons and translated sequence are not the same thing. Exon 1 and exon 4 each hold an untranslated part."},{"from":{"fn":"sub","args":[1080,322]},"why":"You took off the 3′ untranslated region and left the 62 nucleotides at the 5′ end.","value":758}],"answer":696},"why":{"correct":"The exons add to 1,080. Take off the 5′ untranslated region (62) and the 3′ untranslated region (322): 696."}},{"id":"gen-rna-processing-4","type":"single","unit":"dna-to-protein","topic":"rna-processing","practice":"6","level":"apply","diff":2,"stimulus":"rna-processing-s1","q":"A deletion removes 300 bp from the middle of intron 3. What happens to the mRNA?","options":["It most likely keeps intron 3","It most likely stays the same","It most likely loses exon 4","It most likely gets 300 nucleotides shorter"],"correct":1,"why":{"correct":"Splicing depends on short signals: GU at the start of the intron, a branch point near its end and AG at the end. The middle of a long intron is usually free to change.","options":["The signals for cutting lie near the ends of the intron, and those are intact.","Right: both ends of the intron are intact, so it is still recognized and cut out whole.","Exon 4 is joined as long as the splice site at the end of intron 3 is there.","The pre-mRNA does. The lost part would have been cut out anyway."]}},{"id":"gen-rna-processing-5","type":"single","unit":"dna-to-protein","topic":"rna-processing","practice":"3","level":"analyze","diff":1,"stimulus":"rna-processing-s2","q":"What happened to the RNA of allele \u003ci>m1\u003c/i>?","options":["Exon 2 was used twice","The RNA ran past its usual 3′ end","Intron 1 was left in","Intron 2 was left in"],"correct":2,"why":{"correct":"Compare each length with 750 and look for the part that explains the difference. 845 is 95 too long.","options":["That would add 126 and give 876.","This could add any length, but here the extra 95 nucleotides match intron 1 exactly.","Right: 845 − 750 = 95, the length of intron 1.","That would add 340 and give 1,090."]}},{"id":"gen-rna-processing-6","type":"single","unit":"dna-to-protein","topic":"rna-processing","practice":"3","level":"analyze","diff":3,"stimulus":"rna-processing-s2","q":"Which single change in the gene best explains allele \u003ci>m2\u003c/i>?","options":["A change of one base in the middle of exon 2","A change of one base in the middle of intron 1","A change of the GU at the start of intron 2","A change of one base in the promoter"],"correct":2,"why":{"correct":"750 − 624 = 126, so exon 2 is missing. An exon is recognized by the splice sites at its two ends. When one is lost, the cell often skips the whole exon.","options":["This would change one base of an mRNA that is still 750 long.","Intron 1 is cut out as long as its ends and branch point work.","Right: without that site exon 2 is not recognized, and exon 1 is joined to exon 3.","This would change the amount. Here the length changed and the amount did not."]}},{"id":"gen-rna-processing-8","type":"single","unit":"dna-to-protein","topic":"rna-processing","practice":"3","level":"analyze","diff":2,"stimulus":"rna-processing-s2","q":"Where is the change in allele \u003ci>m4\u003c/i> most likely to be?","options":["In the terminator","In the promoter","In the splice site at the end of intron 1","In the middle of exon 3"],"correct":1,"why":{"correct":"Length tells you about splicing and the ends. Amount tells you about the promoter, or about how long the RNA lasts. Here the length is normal and the amount is 4%.","options":["This would give an RNA that runs on past its usual end.","Right: the RNA has the right length, and there is little of it.","This would change which parts are joined, and so the length.","A changed base there is copied into an mRNA of normal length, and usually of normal amount."]}},{"id":"gen-rna-processing-13","type":"single","unit":"dna-to-protein","topic":"rna-processing","practice":"6","level":"apply","diff":2,"q":"This short pre-mRNA has one intron. It starts with GU, ends with AG and has the branch point sequence UACUAAC.\u003cspan role=\"group\" tabindex=\"0\" aria-label=\"Sequence\" style=\"display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace\">5′-AUGCCAGGUA AGUCUACUAA CCUUUUCCAG GACUGA-3′\u003c/span>What is the spliced RNA?","options":["\u003ccode>5′‑GUAAGUCUAC UAACCUUUUC CAG‑3′\u003c/code>","\u003ccode style=\"white-space:nowrap\">5′-AUGCCAGGACUGA-3′\u003c/code>","\u003ccode style=\"white-space:nowrap\">5′-AUGCCAGGUAGGACUGA-3′\u003c/code>","\u003ccode>5′‑AUGCCAGUCU ACUAACCUUU UCCAGGACUG A‑3′\u003c/code>"],"correct":1,"why":{"correct":"Find GU, then the branch point, then the first AG after it. Take out everything from G of GU to G of AG, and join the two sides.","options":["This is the intron, the part that is thrown away.","Right: the intron runs from GUAAGU to the AG after the run of U and C.","GU and AG belong to the intron and leave with it.","This cuts at the first AG after GU. That leaves the branch point in, and the real end of the intron comes after the branch point."]}},{"id":"gen-rna-processing-16","type":"single","unit":"dna-to-protein","topic":"rna-processing","practice":"6","level":"apply","diff":2,"q":"The mRNA of a gene ends with about 200 A. The DNA of the gene and the region around it has no run of 200 A–T pairs. Why not?","options":["The A nucleotides are copied from a second gene and joined on by splicing","An enzyme adds the A nucleotides to the RNA after it is cut, without a template","The A nucleotides come from the introns, which are reused at the 3′ end","The run of T in the template is removed from the gene after transcription"],"correct":1,"why":{"correct":"The RNA is cut a little downstream of a signal, usually AAUAAA. Then an enzyme adds the tail. The signal is in the gene, and the tail is not.","options":["Splicing joins exons of a pre-mRNA. The tail is not an exon.","Right: the tail is not copied from DNA.","Introns are broken down. The tail is built from single nucleotides.","The DNA stays as it is when a gene is transcribed."]}}],"stimuli":{"rna-processing-s1":{"kind":"quantitative","title":"A gene with four exons","html":"\u003cdiv class=\"gen-stim-text\">The first 62 nucleotides of exon 1 and the last 322 nucleotides of exon 4 are untranslated. Everything between them in the mRNA is translated or marks the end of the protein.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Parts of the gene in order, 5′ to 3′ (invented data for practice)\">\u003ctable class=\"gen-data\">\u003ccaption>Parts of the gene in order, 5′ to 3′ (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Part\u003c/th>\u003cth scope=\"col\">Length (bp)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Exon 1\u003c/th>\u003ctd>180\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Intron 1\u003c/th>\u003ctd>1,420\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Exon 2\u003c/th>\u003ctd>144\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Intron 2\u003c/th>\u003ctd>630\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Exon 3\u003c/th>\u003ctd>255\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Intron 3\u003c/th>\u003ctd>2,875\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Exon 4\u003c/th>\u003ctd>501\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"gen-small gen-stim-src\">Data made up for practice.\u003c/p>"},"rna-processing-s2":{"kind":"quantitative","title":"Four mutant alleles of a gene with three exons","html":"\u003cdiv class=\"gen-stim-text\">The wild-type gene has exon 1 (210 bp), intron 1 (95 bp), exon 2 (126 bp), intron 2 (340 bp) and exon 3 (414 bp). The mRNA was measured in cells homozygous for each allele. Lengths leave out the tail.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"mRNA from five alleles (invented data for practice)\">\u003ctable class=\"gen-data\">\u003ccaption>mRNA from five alleles (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Allele\u003c/th>\u003cth scope=\"col\">mRNA length\u003c/th>\u003cth scope=\"col\">Amount (wild type = 100)\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Wild type\u003c/th>\u003ctd>750\u003c/td>\u003ctd>100\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">\u003ci>m1\u003c/i>\u003c/th>\u003ctd>845\u003c/td>\u003ctd>90\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">\u003ci>m2\u003c/i>\u003c/th>\u003ctd>624\u003c/td>\u003ctd>95\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">\u003ci>m3\u003c/i>\u003c/th>\u003ctd>710\u003c/td>\u003ctd>92\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">\u003ci>m4\u003c/i>\u003c/th>\u003ctd>750\u003c/td>\u003ctd>4\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"gen-small gen-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.GenSection = 'learn'; window.GenBase = '../';</script>
+<script src="../assets/gen-curriculum.js" defer></script>
+<script src="../assets/gen-core.js" defer></script>
+<script src="../assets/gen-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/gen-expr.js" defer></script>
+<script src="../assets/gen-math.js" defer></script>
+<script src="../assets/gen-calc.js" defer></script>
+<script src="../assets/gen-grade.js" defer></script>
+<script src="../assets/gen-questions.js" defer></script>
+<script src="../assets/gen-lesson.js" defer></script>
+<script src="../assets/gen-toc.js" defer></script>
+</body>
+</html>

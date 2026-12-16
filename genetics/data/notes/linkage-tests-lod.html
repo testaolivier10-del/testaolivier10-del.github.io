@@ -1,0 +1,45 @@
+<p>You testcross a flax plant that got both dominant alleles, <i>A</i> and <i>B</i>, from one parent. Of 200 offspring, 71 are <i>A B</i>, 66 <i>a b</i>, 34 <i>A b</i> and 29 <i>a B</i> (invented numbers). Is that linkage, or luck? With people the question is harder, because families are small and nobody plans the crosses. This page gives a test for each case.</p>
+
+<h2>Testcrosses: chi-square against 1:1:1:1</h2>
+<p>The null hypothesis is independent assortment, which predicts four equal classes.</p>
+<div class="worked"><p><b>Worked problem: are the flax genes linked?</b></p>
+<p><b>1. Expected:</b> $200/4 = 50$ in each class.</p>
+<p><b>2. Chi-square:</b> the differences are 21, 16, −16 and −21. $(441 + 256 + 256 + 441)/50 = 1394/50 = 27.9$.</p>
+<p><b>3. Compare:</b> 4 classes give 3 degrees of freedom, and the critical value at 0.05 is 7.815. Since 27.9 is larger, reject 1:1:1:1.</p>
+<p><b>4. Find the reason.</b> Check each gene alone. <i>A</i> to <i>a</i> is $105 : 95$, and <i>B</i> to <i>b</i> is $100 : 100$. Both fit 1:1, so neither gene is the problem.</p>
+<p><b>5. Parentals and recombinants:</b> $71 + 66 = 137$ against $34 + 29 = 63$. Too many parental types: the genes are linked, about $63/200 = 31.5$ cM apart.</p></div>
+<p>Step 4 matters. The test rejects 1:1:1:1 for <b>any</b> reason. If <i>bb</i> seedlings die early, the classes are uneven even when the genes are on different chromosomes. Linkage has its own signature: each gene is 1:1, and the parental types outnumber the recombinants.</p>
+
+<h2>Human families: follow a marker</h2>
+<p>To map a human condition, you need something to map it against. A <b>molecular marker</b> is a place in the DNA where people differ and where a lab test can read which version, or allele, each person has. The difference may be a single DNA letter, or the number of times that a short sequence is repeated. A marker does not have to do anything. It is a signpost on the chromosome.</p>
+<p>The plan is to ask whether the condition and the marker travel together. Only one kind of parent can answer: a parent who is heterozygous for the condition <b>and</b> for the marker.</p>
+<figure id="fig-family" data-fig="linkage-tests-lod-family"><figcaption>The mother gives <i>d</i> and 3 to every child, so the other marker allele and the condition show the father's chromosome.</figcaption></figure>
+<p>You also need to know which alleles started out on the same chromosome. When the grandparents show it, the <b>phase is known</b>. In the figure, the father got <i>D</i> with 1 from his own affected parent. Children with <i>D</i> and 1, or <i>d</i> and 2, are nonrecombinant. A child with <i>D</i> and 2 is recombinant.</p>
+
+<h2>The LOD score</h2>
+<p>Five nonrecombinants and one recombinant looks like linkage. But unlinked loci give that now and then. The <b>LOD score</b> compares two explanations. Call the recombination frequency $\theta$ (theta).</p>
+<p>$$\text{LOD} = \log_{10}\frac{\text{chance at } \theta}{\text{chance at } 0.5}$$</p>
+<p>Each chance is the chance of getting exactly these children. At $\theta$, each recombinant child has chance $\theta$ and each nonrecombinant $1 - \theta$. With no linkage, every child has chance 0.5 either way.</p>
+<div class="worked"><p><b>Worked problem: two families by hand.</b> Both are phase known. Family 1 has 6 nonrecombinant children. Family 2 has 6 nonrecombinants and 1 recombinant. Find the combined score at $\theta = 0.1$.</p>
+<p><b>1. Family 1.</b> Linked: $0.9^6 = 0.531$. Unlinked: $0.5^6 = 0.0156$. Ratio: 34.0. LOD: $\log_{10} 34.0 = 1.53$.</p>
+<p><b>2. Family 2.</b> Linked: $0.9^6 \times 0.1 = 0.0531$. Unlinked: $0.5^7 = 0.0078$. Ratio: 6.80. LOD: 0.83.</p>
+<p><b>3. Add.</b> $1.53 + 0.83 = 2.36$.</p>
+<p><b>4. Try other values of $\theta$.</b> At 0.05 the total is 2.35, and at 0.2 it is 2.05. The best is near $\theta = 1/13$, the share of recombinants among all 13 children, where it is 2.38.</p>
+<p><b>5. Read it.</b> Good, but below 3. More families are needed.</p></div>
+<p>Why add? The families are independent, so their chances multiply, and logarithms turn multiplying into adding. A family that argues against linkage has a negative score, and it counts as well. Add only scores for the same $\theta$.</p>
+
+<h2>What 3 means</h2>
+<p>A LOD score of 3 means that the data are $10^3 = 1000$ times more likely at that $\theta$ than with no linkage. By convention:</p>
+<ul><li><b>3 or more:</b> accept linkage.</li><li><b>−2 or less:</b> rule out linkage at that $\theta$.</li><li><b>In between:</b> undecided. Collect more families.</li></ul>
+<figure id="fig-curve" data-fig="linkage-tests-lod-curve"><figcaption>The height of the peak is the strength of the evidence. Its position is the best estimate of the distance.</figcaption></figure>
+<p>Why ask for 1,000 to 1? Because most pairs of loci are not linked. Geneticists often take the prior odds as about 1 to 50. Multiply: $\frac{1}{50} \times 1000 = 20$. So at a LOD score of 3 the odds for linkage are about 20 to 1, and roughly 1 such claim in 20 is a false alarm. Studies that test many markers at once ask for a higher score.</p>
+<p>If the phase is unknown, you do not know which children to call recombinant. Work out the ratio for each of the two phases, average them, and then take the logarithm. The score drops by up to 0.30. That is why a blood sample from a grandparent can be worth as much as another child.</p>
+
+<h2>From linkage to a gene</h2>
+<p>In 1983 a marker on chromosome 4 was found to be linked to Huntington disease, the first time a disease gene was placed on a human chromosome with a DNA marker. The gene was isolated in 1993. Linkage gives a neighborhood, not an address: 1 cM of human DNA is about a million letters long and can hold many genes.</p>
+
+<h2>Slips to watch for</h2>
+<ul><li><b>Calling a LOD of 3 a p value.</b> It is the logarithm of a ratio between two explanations.</li>
+<li><b>Testing $\theta = 0$ with a recombinant in the family.</b> One recombinant makes 0 impossible.</li>
+<li><b>Counting children of an uninformative parent.</b> A parent who is homozygous for the marker shows you nothing.</li>
+<li><b>Choosing the recombinants after seeing the counts.</b> Use the known parents or grandparents.</li></ul>

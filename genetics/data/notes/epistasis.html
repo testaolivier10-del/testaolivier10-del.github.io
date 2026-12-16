@@ -1,0 +1,57 @@
+<p>A grower crosses a true-breeding yellow poppy with a true-breeding white one. Every F<sub>1</sub> plant is orange. The F<sub>1</sub> plants are selfed, and 320 F<sub>2</sub> plants flower: 181 orange, 59 yellow and 80 white (invented counts). Orange is in neither parent, and the counts are not 9 : 3 : 3 : 1. Divide by 20, though, and they are close to 9, 3 and 4. Sixteen parts means two genes.</p>
+
+<h2>Let the pathway tell you the colors</h2>
+<p>Suppose the petals start with a white compound. Enzyme A, made by allele <i>A</i>, turns it yellow. Enzyme B, made by allele <i>B</i>, turns yellow into orange. Alleles <i>a</i> and <i>b</i> make no working enzyme. The parents were <i>AA bb</i> (yellow) and <i>aa BB</i> (white), and the F<sub>1</sub> is <i>Aa Bb</i>.</p>
+<p>The genes assort independently, so the F<sub>2</sub> has the usual four groups. Walk each one along the pathway.</p>
+<figure id="fig-pathway" data-fig="epistasis-pathway"><figcaption>A plant gets as far as its enzymes take it. Plants without enzyme A stop at white, whether or not they have enzyme B.</figcaption></figure>
+<p><i>aa B_</i> plants have enzyme B, but there is no yellow compound for it to work on. They look the same as <i>aa bb</i>. So the last two groups are added: 9 orange : 3 yellow : (3 + 1) white.</p>
+<p>This is <b>epistasis</b>: the genotype at one gene hides the effect of another. Here <i>aa</i> is epistatic to gene <i>B</i>, and gene <i>B</i> is <b>hypostatic</b>, the one that is hidden. Dominance is different. It is between two alleles of one gene. Epistasis is between genes.</p>
+
+<h2>The method</h2>
+<ol>
+<li>Write the four groups with their parts: 9 <i>A_ B_</i>, 3 <i>A_ bb</i>, 3 <i>aa B_</i>, 1 <i>aa bb</i>.</li>
+<li>For each group, say what the genes do and write the phenotype.</li>
+<li>Add the parts of groups that look alike. Check that the total is 16.</li>
+</ol>
+<p>There is no list to memorize. Each ratio below is the same four groups, added in a different way. Any such joint action of genes on one trait is called <b>gene interaction</b>.</p>
+<figure id="fig-regroup" data-fig="epistasis-regrouped"><figcaption>One set of sixteen parts, six ways to look alike. Boxes of one shade share a phenotype.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>What the genes do</th><th>Groups that look alike</th><th>F<sub>2</sub></th><th>Testcross</th></tr></thead>
+<tbody>
+<tr><th><i>A</i> acts first, <i>B</i> acts on its product</th><td><i>aa B_</i> with <i>aa bb</i></td><td>9:3:4</td><td>1:1:2</td></tr>
+<tr><th>Both are needed for one product</th><td><i>A_ bb</i>, <i>aa B_</i> and <i>aa bb</i></td><td>9:7</td><td>1:3</td></tr>
+<tr><th>Either one is enough</th><td><i>A_ B_</i>, <i>A_ bb</i> and <i>aa B_</i></td><td>15:1</td><td>3:1</td></tr>
+<tr><th><i>B</i> covers whatever <i>A</i> does</th><td><i>A_ B_</i> with <i>aa B_</i></td><td>12:3:1</td><td>2:1:1</td></tr>
+<tr><th><i>A</i> makes a product, <i>B</i> blocks it</th><td>all but <i>A_ bb</i></td><td>13:3</td><td>3:1</td></tr>
+<tr><th>Each adds the same amount</th><td><i>A_ bb</i> with <i>aa B_</i></td><td>9:6:1</td><td>1:2:1</td></tr>
+</tbody>
+</table>
+<p>Two of these have names you will meet. When both genes are needed, it is <b>complementary gene action</b>. William Bateson and Reginald Punnett found it in sweet peas: two white lines gave colored F<sub>1</sub> plants, and the F<sub>2</sub> was 9 colored : 7 white. When either gene is enough, it is <b>duplicate gene action</b>.</p>
+
+<h2>Working backward</h2>
+<div class="worked">
+<p><b>Worked problem: from counts to mechanism.</b> A true-breeding purple-podded pepper is crossed with a true-breeding green-podded one. The F<sub>1</sub> is green. The F<sub>2</sub> is 259 green and 61 purple. What do the genes do?</p>
+<p><b>1. Parts.</b> The total is 320, so one part is 20. The classes are $259 \div 20 = 12.95$ and $61 \div 20 = 3.05$. That is 13 : 3. (3 : 1 would be 240 to 80.)</p>
+<p><b>2. Groups.</b> Purple is 3 parts, so it is one of the groups with one dominant allele. Call it <i>A_ bb</i>.</p>
+<p><b>3. Mechanism.</b> <i>A</i> makes purple pigment. Plants with <i>B</i> are green even when they have <i>A</i>, so <i>B</i> blocks the pigment.</p>
+<p><b>4. Check the F<sub>1</sub>.</b> <i>Aa Bb</i> has the blocker, so it is green. It fits. The parents were <i>AA bb</i> (purple) and <i>aa BB</i> (green).</p>
+</div>
+<p>A ratio supports a mechanism. It does not prove it, because two mechanisms can give one ratio. Here is a second way to get 13 : 3. Suppose <i>mm</i> plants look mutant, but a recessive allele <i>s</i> of another gene cancels the effect. Then the mutants are <i>mm S_</i> alone, 3 parts of 16. A mutation in one gene that cancels the effect of a mutation in another gene is a <b>suppressor</b>.</p>
+<p>A <b>modifier gene</b> has a milder effect. It changes how strongly another gene’s phenotype shows, for example dark or pale brown, and hides nothing.</p>
+
+<h2>Testcrosses regroup too</h2>
+<p>Cross the F<sub>1</sub> with <i>aa bb</i>, and the four groups are equal: 1 <i>Aa Bb</i> : 1 <i>Aa bb</i> : 1 <i>aa Bb</i> : 1 <i>aa bb</i>. The same groups look alike, so add quarters in place of 9, 3, 3 and 1.</p>
+<div class="worked">
+<p><b>Worked problem: predict, then use it.</b> You testcross the orange F<sub>1</sub> poppies and raise 120 plants. What do you expect? A friend thinks that the F<sub>2</sub> was 9 : 6 : 1, with white the rare class. What would the testcross look like then?</p>
+<p><b>1. Pathway idea.</b> <i>Aa Bb</i> is orange and <i>Aa bb</i> is yellow. <i>aa Bb</i> and <i>aa bb</i> are white. That is 1 : 1 : 2, or 30 orange, 30 yellow and 60 white.</p>
+<p><b>2. Friend’s idea.</b> <i>Aa Bb</i> is orange, and the two groups with one dominant allele are both yellow. That is 1 : 2 : 1, or 30 orange, 60 yellow and 30 white.</p>
+<p><b>3. Use it.</b> The commonest color tells the two ideas apart: white under yours, yellow under your friend’s.</p>
+</div>
+<p>Look at the table again and you will see that 15 : 1 and 13 : 3 both give a 3 : 1 testcross, and that 9 : 7 gives 1 : 3. Always ask what the F<sub>1</sub> looks like and which class is the larger one.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Blaming the way the genes are passed on.</b> Ratios in sixteenths show that the genes assorted independently. Only the phenotypes were regrouped.</li>
+<li><b>Stopping at 3 : 1.</b> 9 : 7 is 56% to 44%, and 13 : 3 is 81% to 19%. Compare the counts with 75% before you settle on one gene.</li>
+<li><b>Using F<sub>2</sub> parts in a testcross.</b> 9, 3, 3 and 1 belong to <i>Aa Bb</i> × <i>Aa Bb</i>. In a testcross each group is 1/4.</li>
+</ul>

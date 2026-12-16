@@ -1,0 +1,73 @@
+{
+ "topic": "rna-processing",
+ "hook": "A mutant allele differs from the normal one by a single base. Its mRNA is 110 nucleotides shorter. No DNA is missing. The change sits at the border of an exon, and it makes the cell throw that exon away. Lengths of mRNA can tell you this before you have read any sequence.",
+ "prereq": [
+  {
+   "q": "Which DNA is copied into RNA?",
+   "options": [
+    "From +1 through the terminator",
+    "From the promoter to the terminator",
+    "The whole chromosome"
+   ],
+   "correct": 0,
+   "why": "The promoter lies upstream of +1 and is not copied.",
+   "review": "transcription-genetics"
+  },
+  {
+   "q": "A change in the promoter usually alters which feature of the RNA?",
+   "options": [
+    "Its amount",
+    "Its sequence",
+    "Its length"
+   ],
+   "correct": 0,
+   "why": "The promoter decides how often transcription starts. It is not part of the RNA.",
+   "review": "transcription-genetics"
+  }
+ ],
+ "figure": {
+  "figure": "rna-processing-splicing",
+  "caption": "Introns leave, exons are joined in order, and both ends are protected."
+ },
+ "chain": [
+  {
+   "cause": "A pre-mRNA has exons and introns, and each intron begins with GU and ends with AG",
+   "effect": "the spliceosome can find the introns"
+  },
+  {
+   "cause": "Introns are cut out and exons joined",
+   "effect": "the mRNA is shorter than the gene and keeps the order of the exons"
+  },
+  {
+   "cause": "A mutation destroys or creates a splice site",
+   "effect": "an exon is skipped, an intron is kept, or part of an exon is lost"
+  },
+  {
+   "cause": "Cells keep or skip optional exons",
+   "effect": "one gene can give different mRNAs in different tissues"
+  }
+ ],
+ "ideas": [
+  "Pre-mRNA = exons + introns. mRNA = exons + tail. Translated part = exons − both UTRs.",
+  "Introns run from <b>GU</b> to <b>AG</b>, with a branch point shortly before the AG.",
+  "Compare mutant and normal mRNA lengths. The difference names the exon skipped or the intron kept.",
+  "Length points to splicing. Amount points to the promoter or to how long the RNA lasts.",
+  "<b>Alternative splicing</b> changes the mRNA, not the gene.",
+  "The cap and the tail are added to the RNA. They are not in the DNA."
+ ],
+ "misconception": {
+  "wrong": "Introns are junk, so a mutation in an intron has no effect.",
+  "right": "Most changes inside an intron do nothing visible. A change in a splice site, or one that creates a new site, can alter the mRNA and cause disease."
+ },
+ "check": [
+  "gen-rna-processing-1",
+  "gen-rna-processing-3",
+  "gen-rna-processing-4",
+  "gen-rna-processing-5",
+  "gen-rna-processing-6",
+  "gen-rna-processing-8",
+  "gen-rna-processing-13",
+  "gen-rna-processing-16"
+ ],
+ "summary": "A eukaryotic pre-mRNA gets a cap, loses its introns and gains a poly(A) tail. Splice sites, GU and AG, tell the spliceosome where to cut. When a mutation changes a site, the length of the mRNA shows what went wrong: an exon skipped, an intron kept or a new site used. Alternative splicing lets one gene make several mRNAs."
+}

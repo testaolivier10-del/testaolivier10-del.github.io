@@ -1,0 +1,877 @@
+{
+ "stimuli": {
+  "lethal-alleles-s1": {
+   "kind": "quantitative",
+   "title": "Stub-tailed fish",
+   "invented": true,
+   "text": "In a small fish, allele <i>T</i> gives a stub tail and <i>t</i> gives a long tail. All the eggs counted as fertilized had started to divide.",
+   "table": {
+    "caption": "Three kinds of mating (invented data for practice)",
+    "cols": [
+     "Mating",
+     "Fertilized eggs",
+     "Hatched",
+     "Stub tail",
+     "Long tail"
+    ],
+    "rows": [
+     [
+      "A: stub × long",
+      "200",
+      "196",
+      "99",
+      "97"
+     ],
+     [
+      "B: stub × stub",
+      "240",
+      "178",
+      "120",
+      "58"
+     ],
+     [
+      "C: long × long",
+      "150",
+      "148",
+      "0",
+      "148"
+     ]
+    ]
+   }
+  },
+  "lethal-alleles-s2": {
+   "kind": "quantitative",
+   "title": "Dwarf rabbits with long or short hair",
+   "invented": true,
+   "text": "In rabbits, one dwarfing allele (here <i>D</i>) gives a small rabbit. Kits with two copies, <i>DD</i>, die within days of birth. Long hair is recessive (<i>ll</i>). Treat the genes as assorting independently. Many pairs of <i>Dd Ll</i> × <i>Dd Ll</i> rabbits were mated, and the kits were counted at eight weeks.",
+   "table": {
+    "caption": "144 kits alive at eight weeks (invented counts for practice)",
+    "cols": [
+     "Kit",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Dwarf, short hair",
+      "70"
+     ],
+     [
+      "Dwarf, long hair",
+      "26"
+     ],
+     [
+      "Full size, short hair",
+      "37"
+     ],
+     [
+      "Full size, long hair",
+      "11"
+     ]
+    ]
+   }
+  },
+  "lethal-alleles-s3": {
+   "kind": "quantitative",
+   "title": "White seedlings in barley",
+   "invented": true,
+   "text": "Barley seedlings that are <i>gg</i> make no chlorophyll. They are white and die once the food in the seed runs out. Four green plants self-fertilized.",
+   "table": {
+    "caption": "Seedlings from four selfed plants (invented data for practice)",
+    "cols": [
+     "Plant",
+     "Green seedlings",
+     "White seedlings"
+    ],
+    "rows": [
+     [
+      "1",
+      "118",
+      "0"
+     ],
+     [
+      "2",
+      "91",
+      "29"
+     ],
+     [
+      "3",
+      "104",
+      "0"
+     ],
+     [
+      "4",
+      "88",
+      "32"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-lethal-alleles-1",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In one mouse strain, matings between wild-type mice give 8.0 live pups a litter on average. A recessive allele kills homozygous embryos early, and nothing else about the litter changes. What is the average number of live pups when two heterozygotes mate?",
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      {
+       "fn": "complement",
+       "args": [
+        {
+         "fn": "crossProb",
+         "args": [
+          "Aa",
+          "Aa",
+          "aa"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the number expected to be lost, 1/4 of 8. Subtract it from 8."
+     },
+     {
+      "value": 4,
+      "why": "That removes half the litter. Two heterozygotes give 1/4 homozygous recessive embryos."
+     }
+    ]
+   },
+   "why": {
+    "correct": "<i>Aa</i> × <i>Aa</i> gives 1/4 <i>aa</i>, and those embryos die. The share that lives is 3/4, so $\\frac{3}{4} \\times 8 = 6$ pups. A smaller litter is one of the signs of a recessive lethal allele."
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-2",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Achondroplasia, a form of short stature, is caused by one altered copy of the gene <i>FGFR3</i>. With two altered copies, babies die before or soon after birth. Two parents both have achondroplasia. What is the chance that a child of theirs who survives infancy has achondroplasia?",
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa",
+        "Aa",
+        "Aa"
+       ]
+      },
+      {
+       "fn": "complement",
+       "args": [
+        {
+         "fn": "crossProb",
+         "args": [
+          "Aa",
+          "Aa",
+          "AA"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That is the chance for each pregnancy. The question is about children who survive, so leave out the 1/4 with two altered copies."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        4
+       ]
+      },
+      "why": "That counts children with two altered copies, who do not survive infancy."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Each pregnancy: 1/4 two altered copies, 1/2 one altered copy, 1/4 none. Among survivors, the parts are 2 : 1, so the chance is $\\frac{1/2}{3/4} = \\frac{2}{3}$. The other 1/3 have average stature."
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-3",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dominant allele kills each carrier in early childhood. Why are families with many affected generations not seen?",
+   "options": [
+    "Carriers die before they can have children",
+    "The allele becomes recessive after one generation",
+    "Unaffected parents pass on the allele without a sign",
+    "A dominant allele is lost in half of the meioses of a carrier"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "To be passed on, an allele has to be in a person who lives long enough to have children. A fully dominant allele that kills early is removed with each person who has it.",
+    "options": [
+     "Right: so each new case comes from a new mutation in an egg or sperm.",
+     "An allele does not change its relation to others over time. The carriers die.",
+     "If one copy kills in childhood, an adult parent does not carry the allele.",
+     "Each allele goes into half of the gametes. That is true of alleles that do no harm, too, and they stay in families."
+    ]
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-4",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Huntington disease is dominant and fatal, yet it is passed on for many generations. Which fact explains this?",
+   "options": [
+    "People who are homozygous for the allele are protected from the disease",
+    "New mutations replace the alleles that are lost each generation",
+    "The allele is hidden in most heterozygotes, as a recessive allele would be",
+    "Signs usually start in the thirties or forties, often after people have had children"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "What matters for inheritance is whether an allele acts before or after reproduction. A dominant lethal that acts late can stay in families.",
+    "options": [
+     "Homozygotes also develop the disease. Homozygosity gives no protection.",
+     "Most people with the disease got the allele from a parent. New mutations are a small part.",
+     "The disease is dominant. Heterozygotes develop it, though late.",
+     "Right: the allele has been passed on before it does harm."
+    ]
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-5",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two heterozygotes for a dominant fur allele are mated many times. You count 88 pups with the dominant fur and 32 without. If homozygotes for the allele die as embryos, what is chi-square for the counts you expect?",
+   "numeric": {
+    "from": {
+     "fn": "chiSquare",
+     "args": [
+      [
+       88,
+       32
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "prob": false,
+    "places": 2,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         88,
+         32
+        ],
+        [
+         3,
+         1
+        ]
+       ]
+      },
+      "why": "That tests 3 : 1. If homozygotes die, the living pups should be 2 : 1, so expect 80 and 40."
+     },
+     {
+      "value": 0.8,
+      "why": "That is one term. Add the term for the other class, 64/40."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Two thirds of 120 is 80, and one third is 40. $\\frac{(88 - 80)^2}{80} + \\frac{(32 - 40)^2}{40} = 0.8 + 1.6 = 2.4$. That is below 3.841, so you fail to reject 2 : 1. (3 : 1 gives 0.18 here, so these counts do not separate the two ideas. More pups would.)"
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-6",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A mouse allele gives a yellow coat, obesity and a higher risk of tumors. What is the name for one allele affecting several traits?",
+   "options": [
+    "Codominance",
+    "Pleiotropy",
+    "Multiple alleles",
+    "Independent assortment"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A gene product is often used in more than one place in the body. A change in it can then affect traits that look unrelated. The same idea explains how an allele can change color and also cause death in homozygotes.",
+    "options": [
+     "Codominance is about two alleles of one gene that both show in a heterozygote.",
+     "Right: one allele, several effects.",
+     "That means three or more alleles of one gene in a population.",
+     "That is how alleles of different genes go into gametes."
+    ]
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-7",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two yellow mice give yellow and nonyellow pups, about 2 : 1. Which extra observation best shows that yellow homozygotes are formed and then die?",
+   "options": [
+    "Yellow × nonyellow gives a 1 : 1 ratio",
+    "About a quarter of the embryos stop growing early",
+    "Some small litters turn out to have no yellow pups",
+    "Nonyellow mice mated together have nonyellow pups"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A missing class could mean that the homozygotes die, or that <i>A<sup>y</sup></i> eggs are not fertilized by <i>A<sup>y</sup></i> sperm. Finding dying embryos in the right proportion settles it.",
+    "options": [
+     "This shows that yellow mice are heterozygous. It says nothing about what happens to the homozygotes.",
+     "Right: it shows fertilized eggs that started and then died, in the share that segregation predicts.",
+     "Small litters vary by chance. This does not show any deaths.",
+     "This shows that nonyellow mice do not carry the yellow allele. It says nothing about homozygotes."
+    ]
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-8",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Genes <i>A</i> and <i>B</i> assort independently. Embryos that are <i>aa</i> die, and so do embryos that are <i>bb</i>. Two <i>Aa Bb</i> animals mate. Write the setup for the chance that an embryo survives, then give the answer.",
+   "setup": {
+    "answer": "3/4 * 3/4",
+    "mistakes": [
+     {
+      "expr": "1 - 1/4 - 1/4",
+      "why": "Embryos that are both aa and bb are subtracted twice. Multiply the two chances of surviving instead."
+     },
+     {
+      "expr": "1 - 1/4 * 1/4",
+      "why": "That removes only the embryos that are aa and bb together. Either one is enough to kill."
+     },
+     {
+      "expr": "1/4 * 1/4",
+      "why": "That is the chance of being aa and bb, not of surviving."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "crossProb",
+      "args": [
+       "Aa Bb",
+       "Aa Bb",
+       "A_ B_"
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         7,
+         16
+        ]
+       },
+       "why": "That is the chance of dying: 1 minus 9/16."
+      }
+     ]
+    }
+   },
+   "why": {
+    "correct": "To survive, an embryo must not be <i>aa</i> (chance 3/4) and must not be <i>bb</i> (chance 3/4). $\\frac{3}{4} \\times \\frac{3}{4} = \\frac{9}{16}$."
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-9",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In mating B, 62 of the 240 fertilized eggs did not hatch. What explains this best?",
+   "stimulus": "lethal-alleles-s1",
+   "options": [
+    "Stub-tailed females lay eggs of poor quality",
+    "About a quarter of the embryos were <i>tt</i> and died",
+    "A quarter of the eggs were not fertilized by any sperm",
+    "About a quarter of the embryos were <i>TT</i> and died"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both parents are <i>Tt</i>. Their embryos are 1/4 <i>TT</i>, 1/2 <i>Tt</i>, 1/4 <i>tt</i>. If <i>TT</i> embryos die, 3/4 hatch, and the hatched fish are 2 stub : 1 long. The counts 120 and 58 fit.",
+    "options": [
+     "A stub-tailed parent is also in mating A, where 196 of 200 hatched. The loss needs two stub-tailed parents.",
+     "<i>tt</i> fish have long tails and hatch well, as mating C shows.",
+     "The counted eggs had started to divide, so they were fertilized.",
+     "Right: 1/4 of 240 is 60, close to 62."
+    ]
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-10",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Is <i>T</i> dominant or recessive?",
+   "stimulus": "lethal-alleles-s1",
+   "options": [
+    "Dominant for tail shape and recessive for death",
+    "Dominant for tail shape and dominant for death",
+    "Recessive for tail shape and recessive for death",
+    "Incompletely dominant for tail shape and for death"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask the question separately for each phenotype. Tail: the heterozygote is stub, so <i>T</i> is dominant. Survival: the heterozygote lives, so the lethal effect is recessive.",
+    "options": [
+     "Right: one copy changes the tail, and two copies are needed to kill.",
+     "If one copy killed, the <i>Tt</i> fish in mating A would not hatch.",
+     "<i>Tt</i> fish have stub tails, so one copy is enough to change the tail.",
+     "<i>Tt</i> fish hatch as well as <i>tt</i> fish (mating A against C), so one copy has no partial effect on survival."
+    ]
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-11",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You take one stub-tailed fish that hatched in mating B and cross it with a long-tailed fish. What fraction of the offspring should have stub tails?",
+   "stimulus": "lethal-alleles-s1",
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Tt",
+      "tt",
+      "Tt"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "That assumes that a third of the stub-tailed fish are TT. Here TT fish died as embryos, so each stub-tailed fish is Tt."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        4
+       ]
+      },
+      "why": "That is the dominant share when both parents are Tt and nothing dies."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Each living stub-tailed fish is <i>Tt</i>, because <i>TT</i> embryos do not hatch. <i>Tt</i> × <i>tt</i> gives 1/2 <i>Tt</i>. This is why a stub-tailed line cannot breed true."
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-12",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two stub-tailed fish produce 300 fertilized eggs. Write the setup for the number of stub-tailed fish you expect to hatch, then give the answer. Assume that only <i>TT</i> embryos die.",
+   "stimulus": "lethal-alleles-s1",
+   "setup": {
+    "answer": "300 * 1/2",
+    "mistakes": [
+     {
+      "expr": "300 * 3/4",
+      "why": "That is the number of embryos with at least one T, or the number that hatch. Stub-tailed fish that hatch are Tt, 1/2 of the eggs."
+     },
+     {
+      "expr": "300 * 2/3",
+      "why": "2/3 is the share among the fish that hatch. You started from fertilized eggs, so use 1/2."
+     },
+     {
+      "expr": "300 * 1/4",
+      "why": "That is the number of TT embryos, the ones that die."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       300,
+       {
+        "fn": "crossProb",
+        "args": [
+         "Tt",
+         "Tt",
+         "Tt"
+        ]
+       }
+      ]
+     },
+     "tol": 0,
+     "mistakes": [
+      {
+       "value": 200,
+       "why": "2/3 applies to the 225 fish that hatch, not to the 300 eggs."
+      }
+     ]
+    }
+   },
+   "why": {
+    "correct": "Of 300 eggs, 1/4 are <i>TT</i> and die, 1/2 are <i>Tt</i> and 1/4 are <i>tt</i>. Stub-tailed: $300 \\times \\frac{1}{2} = 150$. Check: 225 hatch, and 2/3 of 225 is 150."
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-13",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which ratio do you expect among the living kits, in the order of the table?",
+   "stimulus": "lethal-alleles-s2",
+   "options": [
+    "9 : 3 : 3 : 1",
+    "2 : 2 : 1 : 1",
+    "6 : 2 : 3 : 1",
+    "3 : 1 : 3 : 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Do one gene at a time. Size among living kits: 2 dwarf : 1 full size. Hair: 3 short : 1 long. Multiply: $2 \\times 3$, $2 \\times 1$, $1 \\times 3$, $1 \\times 1$. From 144 kits expect 72, 24, 36 and 12.",
+    "options": [
+     "That needs 3 dwarf to 1 full size. The <i>DD</i> kits are gone, so size is 2 : 1.",
+     "That has the hair gene as 1 : 1. Both parents are <i>Ll</i>, so hair is 3 : 1.",
+     "Right: it is 2 : 1 for size times 3 : 1 for hair.",
+     "That has dwarf and full size in equal numbers, as from <i>Dd</i> × <i>dd</i>."
+    ]
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-14",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What fraction of the kits alive at eight weeks should be dwarf with long hair?",
+   "stimulus": "lethal-alleles-s2",
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "crossProb",
+       "args": [
+        "Dd Ll",
+        "Dd Ll",
+        "Dd ll"
+       ]
+      },
+      {
+       "fn": "complement",
+       "args": [
+        {
+         "fn": "crossProb",
+         "args": [
+          "Dd",
+          "Dd",
+          "DD"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        16
+       ]
+      },
+      "why": "That is the 9:3:3:1 share, which still counts the DD kits."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        8
+       ]
+      },
+      "why": "That is the share of all kits born. Divide by 3/4, the share still alive."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Among living kits, 2/3 are dwarf and 1/4 have long hair: $\\frac{2}{3} \\times \\frac{1}{4} = \\frac{1}{6}$. Or count all births: $\\frac{1/8}{3/4} = \\frac{1}{6}$."
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-15",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "About how many kits were born in all, if the 144 living kits are the ones that were not <i>DD</i>?",
+   "stimulus": "lethal-alleles-s2",
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      144,
+      0.75
+     ]
+    },
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "That adds 1/4 of 144. The kits that died are 1/4 of all births, which is 1/3 of the survivors."
+     },
+     {
+      "value": 216,
+      "why": "That divides by 2/3. The share of kits that are not DD is 3/4."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Living kits are 3/4 of all births, so births number $144 \\div \\frac{3}{4} = 192$. About 48 kits were <i>DD</i>."
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-16",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A breeder wants dwarf kits with no early deaths from this allele. Which mating does that?",
+   "stimulus": "lethal-alleles-s2",
+   "options": [
+    "Dwarf × dwarf, keeping small litters",
+    "Dwarf × dwarf from unrelated lines",
+    "Dwarf × full size",
+    "Full size × full size from dwarf parents"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>Dd</i> × <i>dd</i> gives 1/2 <i>Dd</i> and 1/2 <i>dd</i>. Fewer kits are dwarf than among the survivors of dwarf × dwarf (1/2 against 2/3), but none die of <i>DD</i>.",
+    "options": [
+     "Both parents are <i>Dd</i>, so 1/4 of the kits are <i>DD</i> whatever the litter size.",
+     "Two copies of <i>D</i> are lethal wherever they come from. Both parents carry one.",
+     "Right: no kit can be <i>DD</i>, and half are dwarf.",
+     "Full size rabbits are <i>dd</i> and have no dwarf kits."
+    ]
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-17",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which plants are heterozygous, and why were all four green?",
+   "stimulus": "lethal-alleles-s3",
+   "options": [
+    "2 and 4; one working allele makes enough chlorophyll",
+    "1 and 3; their seedlings are green like the parent",
+    "1 to 4; each plant that lives has one copy of each allele",
+    "2 and 4; they lost the working allele after they had grown up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Selfed <i>Gg</i> gives 3 green : 1 white, and 91 : 29 and 88 : 32 fit. The allele is recessive for color and for death, so the survivors give no 2 : 1 ratio. They are all green.",
+    "options": [
+     "Right: <i>G</i> is dominant for color, so <i>Gg</i> plants are green and carry the lethal allele unseen.",
+     "Plants 1 and 3 have no white seedlings in over 100, so they are <i>GG</i>.",
+     "A <i>GG</i> plant lives too. Plants 1 and 3 fit <i>GG</i>.",
+     "The plants carried one <i>g</i> from the start. It came from one parent."
+    ]
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-18",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction of the green seedlings from plant 2 carry <i>g</i>?",
+   "stimulus": "lethal-alleles-s3",
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "crossProb",
+       "args": [
+        "Gg",
+        "Gg",
+        "Gg"
+       ]
+      },
+      {
+       "fn": "crossProb",
+       "args": [
+        "Gg",
+        "Gg",
+        "G_"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That is the share among all the seedlings. You are told that these are green, so divide by 3/4."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      },
+      "why": "That is the share of GG among the green seedlings."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Green seedlings are <i>GG</i> or <i>Gg</i> in the ratio 1 : 2. So 2/3 of the green ones are <i>Gg</i>. Deaths of <i>gg</i> do not change this."
+   }
+  },
+  {
+   "id": "gen-lethal-alleles-19",
+   "unit": "beyond-mendel",
+   "topic": "lethal-alleles",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You grow one green seedling of plant 2 to maturity, self it and plant one of its seeds. Write the setup for the chance that this seed gives a white seedling, then give the answer.",
+   "stimulus": "lethal-alleles-s3",
+   "setup": {
+    "answer": "2/3 * 1/4",
+    "mistakes": [
+     {
+      "expr": "1/2 * 1/4",
+      "why": "Among the green seedlings, 2/3 are Gg, not 1/2."
+     },
+     {
+      "expr": "2/3 * 1/2",
+      "why": "A selfed Gg plant gives 1/4 gg. 1/2 is for a cross with gg, and gg plants do not live to be crossed."
+     },
+     {
+      "expr": "1 * 1/4",
+      "why": "That is right only if you know that the plant is Gg. A third of the green plants are GG."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "product",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         2,
+         3
+        ]
+       },
+       0.25
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         4
+        ]
+       },
+       "why": "That skips the first step, the chance that the plant is Gg."
+      }
+     ]
+    }
+   },
+   "why": {
+    "correct": "Two things must happen: the plant is <i>Gg</i> (2/3 of green seedlings), and the seed gets <i>g</i> from both sides (1/4). $\\frac{2}{3} \\times \\frac{1}{4} = \\frac{1}{6}$."
+   }
+  }
+ ]
+}

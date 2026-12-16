@@ -1,0 +1,72 @@
+{
+ "topic": "probability-multi-gene",
+ "hook": "A breeder crosses two pepper plants that are heterozygous for five genes and wants an offspring that is homozygous recessive for all five. The Punnett square for that cross has 1,024 boxes. The calculation takes one line and about twenty seconds. The difference is knowing when to multiply and when to add.",
+ "prereq": [
+  {
+   "q": "What fraction of the offspring of <i>Aa Bb</i> × <i>Aa Bb</i> are <i>aa bb</i>?",
+   "options": [
+    "1/16",
+    "1/4",
+    "3/16"
+   ],
+   "correct": 0,
+   "why": "$\\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{16}$.",
+   "review": "two-gene-crosses"
+  },
+  {
+   "q": "What fraction of the offspring of <i>Bb</i> × <i>bb</i> are <i>bb</i>?",
+   "options": [
+    "1/2",
+    "1/4",
+    "3/4"
+   ],
+   "correct": 0,
+   "why": "The <i>Bb</i> parent gives <i>b</i> half the time, and the other parent gives nothing else.",
+   "review": "one-gene-crosses"
+  }
+ ],
+ "figure": {
+  "figure": "probability-multi-gene-branches",
+  "caption": "Multiply along each path. The ends are the offspring classes, and they add to 1."
+ },
+ "chain": [
+  {
+   "cause": "The genes are on different chromosomes",
+   "effect": "what happens at one gene does not change the chances at another"
+  },
+  {
+   "cause": "Each gene is its own small cross",
+   "effect": "you read its fraction from 3:1, 1:1 or 1:2:1"
+  },
+  {
+   "cause": "All the genes must come out right in one offspring (\"and\")",
+   "effect": "multiply the fractions"
+  },
+  {
+   "cause": "Several different offspring would count (\"or\")",
+   "effect": "add their chances"
+  }
+ ],
+ "ideas": [
+  "<b>Product rule:</b> the chance that independent events all happen is the product of their chances. Listen for \"and\".",
+  "<b>Sum rule:</b> the chance that one or another happens is the sum, if they cannot happen together. Listen for \"or\".",
+  "<b>At least one</b> = 1 minus the chance of none.",
+  "With <i>n</i> heterozygous genes: $2^n$ kinds of gametes. Self-fertilize, and there are $3^n$ genotypes and $2^n$ phenotypes.",
+  "A probability above 1 means you added where you should have multiplied."
+ ],
+ "misconception": {
+  "wrong": "With a 1/4 chance for each child, a couple with four children will have one affected child.",
+  "right": "The chance of at least one affected child in four is $1 - \\left(\\frac{3}{4}\\right)^{4}$, about 68%. Nearly a third of such families have none."
+ },
+ "check": [
+  "gen-probability-multi-gene-1",
+  "gen-probability-multi-gene-2",
+  "gen-probability-multi-gene-4",
+  "gen-probability-multi-gene-5",
+  "gen-probability-multi-gene-6",
+  "gen-probability-multi-gene-3",
+  "gen-probability-multi-gene-10",
+  "gen-probability-multi-gene-16"
+ ],
+ "summary": "Split a many-gene cross into one-gene crosses and write the fraction for each. Multiply for \"and\", and add for \"or\" when the outcomes cannot overlap. For \"at least one\", take 1 minus the chance of none. Check that every answer is between 0 and 1, and that all the classes together add to 1."
+}

@@ -1,0 +1,46 @@
+<p>Cross a pea plant from a tall line with one from a short line, and every F<sub>2</sub> plant is clearly tall or short. Now cross two lines of millet, one flowering after 50 days and one after 80. The F<sub>1</sub> flowers at about 65 days. In the F<sub>2</sub> plants flower on almost every day from 50 to 80, with most in the middle. No ratio is in sight. Yet the genes behind it follow the same rules as Mendel's. There are simply several of them, and the environment blurs the edges.</p>
+
+<h2>From classes to a curve</h2>
+<p>A <b>quantitative trait</b> is measured on a scale: height, weight, yield, days to flower. It is usually <b>polygenic</b>, affected by many genes, and most such traits are <b>multifactorial</b>, which means that genes and environment both matter.</p>
+<p>Take the simplest model. Several genes assort independently. At each one, an allele either adds a fixed amount or adds nothing, and there is no dominance. These are <b>additive alleles</b>. All you need to do is count them.</p>
+<div class="worked">
+<p><b>Worked problem: three additive genes.</b> A true-breeding millet line <i>aa bb cc</i> flowers at 50 days, and <i>AA BB CC</i> at 80. The allele effects are equal. Predict the F<sub>1</sub> and the F<sub>2</sub>.</p>
+<p><b>1. Effect of one allele.</b> Six adding alleles make 30 days of difference: $\frac{80 - 50}{6} = 5$ days each.</p>
+<p><b>2. F<sub>1</sub>.</b> <i>Aa Bb Cc</i> has three: $50 + 3 \times 5 = 65$ days.</p>
+<p><b>3. F<sub>2</sub>, the extremes.</b> Only <i>aa bb cc</i> flowers at 50 days: $(\frac{1}{4})^3 = \frac{1}{64}$. The same holds for 80.</p>
+<p><b>4. F<sub>2</sub>, the middle.</b> Each F<sub>2</sub> plant draws 6 alleles, each an adding one with chance 1/2. Three of six: $\frac{6!}{3! 3!} \times (\frac{1}{2})^6 = \frac{20}{64}$ flower at 65 days.</p>
+<p><b>5. All classes.</b> 1 : 6 : 15 : 20 : 15 : 6 : 1, out of 64.</p>
+</div>
+<p>You can turn this around. If a share $\frac{1}{4^n}$ of the F<sub>2</sub> is as extreme as one parent, about $n$ genes differ. With 1 in 64, that is three. The estimate assumes equal additive effects and little effect of the environment, so treat it as rough.</p>
+<figure id="fig-groups" data-fig="quantitative-traits-groups"><figcaption>The parents and the F<sub>1</sub> vary only because of the environment. The F<sub>2</sub> varies because of genes as well.</figcaption></figure>
+
+<h2>Measuring spread: the variance</h2>
+<p>The mean says where a group is centered. The <b>variance</b> says how spread out it is. Take each value's distance from the mean, square it, add up the squares and divide by $n - 1$:</p>
+<p>$$V = \frac{\sum (x - \overline{x})^2}{n - 1}$$</p>
+<p>For 4, 6 and 8 the mean is 6, the squares are 4, 0 and 4, and the variance is $8 / 2 = 4$. Its square root, 2, is the <b>standard deviation</b>, in the same units as the trait. In a bell-shaped (normal) distribution about 68% of values lie within 1 standard deviation of the mean and about 95% within 2.</p>
+
+<h2>Splitting the variance</h2>
+<p>Why use variances and not standard deviations? Because variances from independent causes add up. The <b>phenotypic variance</b>, what you measure, is the <b>genetic variance</b> plus the <b>environmental variance</b>:</p>
+<p>$$V_P = V_G + V_E$$</p>
+<p>This assumes that good genotypes are not given the better places. A cross between two true-breeding lines lets you separate the parts. Plants within a parent line all have one genotype. So do the plants of the F<sub>1</sub>. Whatever varies within these groups is the environment. Only the F<sub>2</sub> has both.</p>
+<div class="worked">
+<p><b>Worked problem: partition the variance.</b> Ear length in two lines of barley and their cross, all in one field. Variances: line 1, 3.9; line 2, 4.5; F<sub>1</sub>, 4.2; F<sub>2</sub>, 13.0 (square millimeters, invented data).</p>
+<p><b>1. Environment.</b> Average the three uniform groups: $V_E = \frac{3.9 + 4.5 + 4.2}{3} = 4.2$.</p>
+<p><b>2. Phenotype.</b> $V_P = 13.0$, from the F<sub>2</sub>.</p>
+<p><b>3. Genes.</b> $V_G = 13.0 - 4.2 = 8.8$.</p>
+<p><b>4. In words.</b> About two thirds of the variance in this F<sub>2</sub>, in this field, comes from genetic differences between the plants.</p>
+</div>
+<p>Genetic variance has parts of its own. <b>Additive variance</b>, $V_A$, comes from the summed effects of single alleles. Dominance variance, $V_D$, comes from how the two alleles of a gene combine. Interaction variance, $V_I$, comes from epistasis. A parent passes on single alleles, not pairs, so $V_A$ is the part that makes offspring resemble their parents. The next page depends on it.</p>
+
+<h2>Threshold traits</h2>
+<p>Some conditions are present or absent and still polygenic. The idea is that everyone has a risk made of many small genetic and environmental parts. Those above a limit have the condition. This is a <b>threshold trait</b>.</p>
+<figure id="fig-threshold" data-fig="quantitative-traits-threshold"><figcaption>Siblings of an affected person have, on average, more of the risk factors. Their curve is shifted, so more of it lies past the threshold.</figcaption></figure>
+<p>Cleft lip is an example. In Danish records for people born from 1936 to 2004, about 1 child in 870 had a cleft lip, with or without a cleft palate. Among the siblings of an affected child it was about 3 in 100. That is some 28 times the usual risk, and far below the 1 in 4 of a recessive condition. Threshold traits have two more marks: the risk drops quickly from close relatives to distant ones, and it rises with the number of affected relatives.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing by the number of genes.</b> Each gene has two alleles. Three genes means six adding alleles.</li>
+<li><b>Using the F<sub>2</sub> to estimate $V_E$.</b> Only genetically uniform groups will do.</li>
+<li><b>Subtracting standard deviations.</b> Variances add and subtract. Standard deviations do not.</li>
+<li><b>Thinking that no genetic variance means no genes.</b> Clones have genes for every trait. They just do not differ.</li>
+</ul>

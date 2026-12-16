@@ -1,0 +1,765 @@
+{
+ "stimuli": {
+  "mutagens-repair-s1": {
+   "kind": "quantitative",
+   "title": "Three textile dyes in an Ames test",
+   "invented": true,
+   "text": "Two strains of bacteria that cannot make His were spread on plates with very little His, 2 × 10<sup>8</sup> cells a plate. Strain S has a substitution in its His gene, and strain F has a frameshift. Some plates also had liver enzymes.",
+   "table": {
+    "caption": "Colonies per plate (invented data for practice)",
+    "cols": [
+     "Dye",
+     "Dose (µg)",
+     "S",
+     "S + enzymes",
+     "F",
+     "F + enzymes"
+    ],
+    "rows": [
+     [
+      "none",
+      "0",
+      "18",
+      "21",
+      "30",
+      "33"
+     ],
+     [
+      "X",
+      "10",
+      "19",
+      "96",
+      "31",
+      "35"
+     ],
+     [
+      "X",
+      "100",
+      "17",
+      "402",
+      "29",
+      "38"
+     ],
+     [
+      "Y",
+      "10",
+      "20",
+      "23",
+      "148",
+      "151"
+     ],
+     [
+      "Y",
+      "100",
+      "2",
+      "3",
+      "5",
+      "4"
+     ],
+     [
+      "Z",
+      "10",
+      "21",
+      "19",
+      "28",
+      "34"
+     ],
+     [
+      "Z",
+      "100",
+      "16",
+      "22",
+      "33",
+      "31"
+     ]
+    ]
+   }
+  },
+  "mutagens-repair-s2": {
+   "kind": "quantitative",
+   "title": "Skin cells from five people",
+   "invented": true,
+   "text": "Cells were grown in the lab. Survival was measured after a dose of UV light and after a dose of gamma rays. Two kinds of mutation were counted after many cell divisions without any treatment, as a multiple of the number in the control cells.",
+   "table": {
+    "caption": "Four cell lines compared with a control (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Survive UV",
+     "Survive gamma rays",
+     "Changes in runs of A",
+     "G–C to T–A"
+    ],
+    "rows": [
+     [
+      "Control",
+      "64%",
+      "71%",
+      "1×",
+      "1×"
+     ],
+     [
+      "Line 1",
+      "3%",
+      "70%",
+      "1×",
+      "1×"
+     ],
+     [
+      "Line 2",
+      "61%",
+      "9%",
+      "1×",
+      "1×"
+     ],
+     [
+      "Line 3",
+      "63%",
+      "69%",
+      "45×",
+      "2×"
+     ],
+     [
+      "Line 4",
+      "62%",
+      "72%",
+      "1×",
+      "14×"
+     ]
+    ]
+   }
+  },
+  "mutagens-repair-s3": {
+   "kind": "text",
+   "title": "One C becomes U",
+   "source": "Invented example for practice",
+   "passage": "In one cell, one C in a gene loses its amino group and becomes U. The pair was G–C and is now G–U. The cell has no enzyme that removes U, and nothing else goes wrong. It divides three times, so there are 8 descendants, each with one copy of this double-stranded DNA. DNA polymerase treats U as if it were T."
+  }
+ },
+ "items": [
+  {
+   "id": "gen-mutagens-repair-1",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "mutagens-repair-s1",
+   "q": "What does the table show about dye X?",
+   "why": {
+    "correct": "Compare each number with the control in the same column. Strain S with enzymes goes 21, 96, 402 as the dose rises. The other three columns stay flat.",
+    "options": [
+     "More colonies means that more cells reverted and grew.",
+     "Strain F stays near its control counts at both doses.",
+     "It is the other way around. Without the enzymes the counts stay at 17 to 19.",
+     "Right: the count rises with dose in strain S, and only with the enzymes."
+    ]
+   },
+   "options": [
+    "It kills strain S in the presence of liver enzymes",
+    "It causes frameshifts, and liver enzymes make no difference",
+    "It causes substitutions until liver enzymes destroy it",
+    "Once changed by liver enzymes, it causes substitutions"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "gen-mutagens-repair-2",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "mutagens-repair-s1",
+   "q": "Dye Y at 100 µg gives fewer colonies than no dye at all. What is the most likely reason?",
+   "why": {
+    "correct": "Controls have 18 to 33 colonies from spontaneous reversion. With 2 to 5 colonies, cells must have died before they could grow. That is why several doses are tested.",
+    "options": [
+     "Repairing the mutation would let cells make His and would give more colonies.",
+     "The 10 µg plates show that Y causes mutations. A lower rate would not remove colonies in strain S too.",
+     "Then the plate would be covered with colonies.",
+     "Right: even the spontaneous revertants are missing, in both strains."
+    ]
+   },
+   "options": [
+    "At this dose the dye repairs the mutations",
+    "At this dose the dye lowers the mutation rate",
+    "At this dose the cells no longer need His",
+    "At this dose the dye kills most of the cells"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "gen-mutagens-repair-3",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "mutagens-repair-s1",
+   "q": "Dye X at 100 µg with enzymes: how many revertants for every million plated cells of strain S are due to the dye?",
+   "why": {
+    "correct": "Colonies due to the dye: $402 - 21 = 381$. The plate holds $2 \\times 10^8$ cells, which is 200 million: $\\frac{381}{200} = 1.9$ for every million cells."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        402,
+        21
+       ]
+      },
+      200
+     ]
+    },
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 2.01,
+      "why": "402 counts all the colonies. Subtract the 21 that grow with enzymes but without the dye."
+     },
+     {
+      "value": 381,
+      "why": "That is the number for the whole plate, which holds 200 million cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-mutagens-repair-4",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "mutagens-repair-s1",
+   "q": "Which kind of molecule would behave like dye Y at 10 µg?",
+   "why": {
+    "correct": "Y raises the count in strain F, with and without enzymes, and leaves strain S at its control level. So it adds or removes base pairs and acts directly.",
+    "options": [
+     "Right: that leads to added or lost pairs, which can undo a frameshift in strain F.",
+     "That changes pairing and gives substitutions. Strain S would respond.",
+     "Y gives the same counts with and without the enzymes.",
+     "That gives C–G to T–A substitutions, which strain F does not detect."
+    ]
+   },
+   "options": [
+    "A flat molecule that slides between base pairs",
+    "A molecule that adds a small group to G",
+    "A molecule that liver enzymes have to change first",
+    "A molecule that turns C into U"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-mutagens-repair-5",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "mutagens-repair-s1",
+   "q": "Which conclusions about dye Z does the table support? Select all that apply.",
+   "why": {
+    "correct": "A negative result means \"no effect seen in this test\". Other strains, higher doses or other kinds of DNA damage could still give one.",
+    "options": [
+     "All of its counts are near the controls.",
+     "The test looks at two mutations in bacteria. It says nothing about other kinds of harm.",
+     "16 to 22 is within the ordinary spread around 18 and 21.",
+     "The plates still have their spontaneous revertants, so the cells are alive."
+    ]
+   },
+   "options": [
+    "Z does not raise the number of revertants in these two strains at these doses",
+    "Z is safe for people at these doses",
+    "Z lowers the mutation rate of strain S",
+    "Z has killed most of the cells at 100 µg"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "id": "gen-mutagens-repair-6",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "mutagens-repair-s2",
+   "q": "Which repair pathway has failed in line 1?",
+   "why": {
+    "correct": "UV light joins neighboring T bases and bends the helix. Nucleotide excision repair cuts out that stretch. Without it the cells are normal until light hits them.",
+    "options": [
+     "Then gamma rays, which break both strands, would kill the cells.",
+     "Right: the cells die from UV light alone, which makes thymine dimers.",
+     "Then copying errors, such as changes in runs of A, would pile up.",
+     "Then G–C to T–A changes would rise without any UV light."
+    ]
+   },
+   "options": [
+    "End joining",
+    "Nucleotide excision repair",
+    "Mismatch repair",
+    "Base excision repair of oxidized G"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "gen-mutagens-repair-7",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "mutagens-repair-s2",
+   "q": "Why do runs of A change length so often in line 3?",
+   "why": {
+    "correct": "In a run such as AAAAAAAA the two strands can shift by one and still pair. The new strand then has one A too many or too few. Without mismatch repair the loop stays and becomes a mutation.",
+    "options": [
+     "Line 3 survives gamma rays as well as the control, and these cells were not treated.",
+     "Line 3 survives UV light. Dimers are repaired in these cells.",
+     "Right: small loops of unpaired bases are a job for mismatch repair.",
+     "Deamination of C gives U. And it would replace bases, not change the length of a run."
+    ]
+   },
+   "options": [
+    "Runs of A absorb gamma rays and break",
+    "Runs of A form thymine dimers, which stay in the DNA of these cells",
+    "DNA polymerase slips there, and the loops it leaves are not removed",
+    "A bases lose their amino group and become U"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "gen-mutagens-repair-8",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "mutagens-repair-s2",
+   "q": "The enzyme missing in line 4 normally removes one kind of damaged base. Which one fits?",
+   "why": {
+    "correct": "Follow the pair: damaged G–C, then damaged G–A, then T–A. The result is G–C to T–A, the change that line 4 piles up. Base excision repair usually stops it.",
+    "options": [
+     "That is bulky damage made by UV light, and line 4 survives UV light.",
+     "Copying U puts in A, so C–G would become T–A, which is the same as G–C to A–T.",
+     "Right: A is put opposite the damaged G, and in the next round T goes opposite that A.",
+     "Then changes would be seen at A–T pairs too, and not this one kind."
+    ]
+   },
+   "options": [
+    "A thymine joined to its neighbor",
+    "A C that has become U",
+    "A G damaged by oxygen",
+    "A site where A or G has fallen off"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "gen-mutagens-repair-9",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "mutagens-repair-s2",
+   "q": "Line 2 still has working end joining. It fails at the other way to fix a double-strand break. When do its cells miss that pathway most?",
+   "why": {
+    "correct": "Line 2 dies from gamma rays, which break both strands. The pathway it lacks is homology-directed repair. That needs an identical copy, and the sister chromatid exists from S phase until mitosis.",
+    "options": [
+     "In G1 there is no sister chromatid, so normal cells mostly use end joining as well.",
+     "Then the intact strand serves as template, in the excision pathways.",
+     "Right: homology-directed repair uses the sister as its template.",
+     "Line 2 survives UV light as well as the control does."
+    ]
+   },
+   "options": [
+    "In G1, before the DNA has been copied",
+    "When damage affects one strand and leaves the other whole",
+    "After S phase, when a sister chromatid is there to copy",
+    "When a thymine dimer blocks DNA polymerase"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "gen-mutagens-repair-10",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "mutagens-repair-s3",
+   "q": "How many of the 8 double helices have the normal G–C pair at this place?",
+   "why": {
+    "correct": "The two strands of the damaged helix separate. The strand with G gives normal G–C helices: half of all descendants, 4 of 8."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      8,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "The strand with U is copied in each round too, and its partner strands have A."
+     },
+     {
+      "value": 0,
+      "why": "The strand with G was never damaged. All of its copies are normal."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-mutagens-repair-11",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "mutagens-repair-s3",
+   "q": "How many of the 8 have a T–A pair at this place?",
+   "why": {
+    "correct": "Four helices descend from the strand with U. The U strand itself is never destroyed, so one helix has U–A. The other three were copied from strands with A: T–A."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      4,
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Half of the helices come from the strand with U. One of those four still contains the original U strand, paired with A."
+     },
+     {
+      "value": 1,
+      "why": "That is the number with a U. The old strand with U ends up in one helix."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-mutagens-repair-12",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "mutagens-repair-s3",
+   "q": "How would you describe the final mutation?",
+   "why": {
+    "correct": "U is copied as T would be. So the strand that had C ends with T, and its partner has A. Both changes stay within a group: a transition.",
+    "options": [
+     "The base was changed and not lost, so the length stays the same.",
+     "The strand with G keeps its G. No copy has G where C was.",
+     "U pairs with A, so the C strand ends with T, not A.",
+     "Right: C and T both have one ring, and the partner goes from G to A."
+    ]
+   },
+   "options": [
+    "The loss of one base pair, a frameshift",
+    "C–G to G–C, a transversion",
+    "C–G to A–T, a transversion",
+    "C–G to T–A, a transition"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "gen-mutagens-repair-13",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "mutagens-repair-s3",
+   "q": "In a cell with normal repair, the U is usually removed before S phase. Why would the enzyme be of no use after two rounds of replication?",
+   "why": {
+    "correct": "Before S phase the partner strand still has G, so repair puts C back. After one round A stands opposite the U. After two rounds one changed helix is T–A, with no U at all. In the other the U can still be cut out, but A is now the template.",
+    "options": [
+     "The old strand keeps its U. Replication copies strands without changing them.",
+     "Right: the G that could bring back C is now in other helices.",
+     "The enzyme works on DNA. U is normal in RNA and is left alone there.",
+     "Transcription of the gene has no effect on whether U can be found."
+    ]
+   },
+   "options": [
+    "Replication removes the U from its strand",
+    "The partner strand has A by then, so repair would put in T",
+    "The enzyme removes U from RNA and does not work on DNA at all",
+    "The gene is no longer transcribed by then"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "gen-mutagens-repair-14",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell line has no mismatch repair. Its DNA polymerase puts in a wrong base once in $10^5$ bases, and proofreading misses 1 in 100 of these. How many errors stay when it makes 3 × 10<sup>8</sup> bases of new DNA? Write the setup, then the answer.",
+   "why": {
+    "correct": "Chance that an error is made and missed: $\\frac{1}{10^5} \\times \\frac{1}{100} = 10^{-7}$ per base. Over $3 \\times 10^8$ bases: 30 errors. Mismatch repair would leave about 1 in 1,000 of them."
+   },
+   "setup": {
+    "answer": "3 * 10^8 * 1/10^5 * 1/100",
+    "mistakes": [
+     {
+      "expr": "3 * 10^8 * 1/10^5",
+      "why": "Those are the errors made. Proofreading fixes 99 of every 100."
+     },
+     {
+      "expr": "3 * 10^8 * 1/10^5 * 99/100",
+      "why": "99/100 is the share that proofreading fixes. The share it misses is 1/100."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       300000000.0,
+       {
+        "fn": "mul",
+        "args": [
+         1e-05,
+         0.01
+        ]
+       }
+      ]
+     },
+     "tol": 3
+    }
+   }
+  },
+  {
+   "id": "gen-mutagens-repair-15",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "An invented dominant condition has complete penetrance. Among 600,000 births, 9 affected children have two unaffected parents. How many new mutations is that for every million gametes?",
+   "why": {
+    "correct": "Each birth tests two copies of the gene: $2 \\times 600000 = 1200000$ gametes. Nine carried a new mutation: $\\frac{9}{1.2} = 7.5$ per million. This works because the mutation is dominant and always shows."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "div",
+       "args": [
+        9,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          600000
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "Each child comes from two gametes, so 600,000 children are 1,200,000 copies of the gene."
+     },
+     {
+      "value": 9,
+      "why": "9 is the number among 1.2 million gametes. Scale it to one million."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-mutagens-repair-16",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Some C bases in human DNA carry a methyl group. They mutate to T many times more often than other C bases. Why?",
+   "why": {
+    "correct": "Both kinds of C lose the amino group at times. U in DNA is an obvious fault. T opposite G is two normal bases in a wrong pair, and the cell often repairs it the wrong way or too late.",
+    "options": [
+     "Dimers come from UV light and occur in skin cells. These mutations are found in all tissues.",
+     "Methylated C pairs with G as usual. It mutates after it loses its amino group.",
+     "Right: ordinary C becomes U, which an enzyme finds and removes from DNA.",
+     "The change is a substitution. The length of the DNA stays the same."
+    ]
+   },
+   "options": [
+    "Methylated C joins its neighbors into dimers as soon as the cell makes DNA",
+    "Methylated C pairs with A when it is copied, so it turns into T within two rounds",
+    "Without its amino group, methylated C is T, a normal base that is harder to spot",
+    "The methyl group makes DNA polymerase skip the C, so a base is lost"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "gen-mutagens-repair-17",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Skin cells from two unrelated people with xeroderma pigmentosum are fused. The fused cells repair UV damage at a normal rate. What does this show?",
+   "why": {
+    "correct": "This is a complementation test in human cells. The condition is recessive, and at least eight genes can cause it. That is why two affected parents could have an unaffected child.",
+    "options": [
+     "Right: each cell supplies the protein that the other lacks, so they complement each other.",
+     "A dominant mutation would keep the fused cell from repairing its DNA.",
+     "Fusion puts two sets of genes into one cell. It does not change their sequence.",
+     "Then the fused cell would still lack a working copy of that gene."
+    ]
+   },
+   "options": [
+    "The two people have mutations in different genes",
+    "The mutations are dominant",
+    "Fusion changed the mutant genes back",
+    "The two people have the same mutation in the same gene"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-mutagens-repair-18",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these faults are repaired by base excision repair? Select all that are.",
+   "why": {
+    "correct": "Base excision repair takes care of single bases that are damaged, foreign to DNA or missing.",
+    "options": [
+     "One small wrong base, taken out by its own enzyme.",
+     "One damaged base that does not bend the helix much.",
+     "It is bulky and bends the helix: nucleotide excision repair.",
+     "Both bases are normal, and the pair is wrong: mismatch repair.",
+     "The pathway makes such gaps itself and then fills them.",
+     "End joining or homology-directed repair."
+    ]
+   },
+   "options": [
+    "A U that came from C",
+    "A G damaged by oxygen",
+    "A thymine dimer",
+    "A T put opposite G by DNA polymerase",
+    "A place where G has fallen off",
+    "A break through both strands"
+   ],
+   "correct": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "gen-mutagens-repair-19",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In <i>E. coli</i> the old DNA strand carries methyl groups, and a new strand gets them a little later. A mutant cannot add methyl groups. Its mismatch repair proteins work, but its mutation rate is higher. Why?",
+   "why": {
+    "correct": "A mismatch has two normal bases. Which one is wrong depends on which strand is new. Without the mark, the choice is a guess, and about half of the guesses fix the mutation in place.",
+    "options": [
+     "Right: then the error is kept and the correct base is replaced.",
+     "New DNA is always without methyl groups for a while, and it is stable.",
+     "The polymerase is unchanged, and so is its error rate.",
+     "The proteins recognize the bad pair itself. The methyl groups show which strand is old."
+    ]
+   },
+   "options": [
+    "Repair often corrects the old strand instead of the new one",
+    "The DNA breaks where methyl groups are missing",
+    "DNA polymerase makes more errors on bare DNA",
+    "Repair does not find the mismatches, because they are not marked"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-mutagens-repair-20",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a skin tumor, the sequence TCCA on one strand of a gene has become TTTA. Which cause fits best?",
+   "why": {
+    "correct": "UV light joins neighboring pyrimidines, the bases with one ring. The polymerase that copies past the damage often puts A opposite each C. The result is CC to TT, and it is so typical that it marks UV damage in tumors.",
+    "options": [
+     "Such errors are scattered single changes. Two neighbors changing together is rare.",
+     "That changes one base. Here two neighbors changed at once.",
+     "They break both strands, which leads to deletions and rearrangements.",
+     "Right: neighboring C bases were joined, then copied as if they were T. CC to TT is typical of UV light."
+    ]
+   },
+   "options": [
+    "An error of DNA polymerase",
+    "Loss of an amino group from one C",
+    "X-rays",
+    "Ultraviolet light"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "gen-mutagens-repair-21",
+   "unit": "mutation-repair-cancer",
+   "topic": "mutagens-repair",
+   "type": "order",
+   "practice": "6",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put the steps of nucleotide excision repair in order.",
+   "why": {
+    "correct": "Find, open, cut out, fill, seal. The intact strand holds the information, so nothing is lost."
+   },
+   "options": [
+    "Proteins find a place where the helix is bent",
+    "The two strands are opened around the damage",
+    "The damaged strand is cut on both sides, and the piece is removed",
+    "DNA polymerase fills the gap, with the other strand as template",
+    "DNA ligase joins the new piece to the old strand"
+   ]
+  }
+ ]
+}

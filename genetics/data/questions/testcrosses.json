@@ -1,0 +1,715 @@
+{
+ "stimuli": {
+  "testcrosses-s1": {
+   "kind": "quantitative",
+   "title": "Testcrosses of four tomato plants",
+   "invented": true,
+   "text": "Purple stem (<i>A</i>) is dominant to green stem (<i>a</i>) in tomatoes. Plants P, Q, R and S all have purple stems. Each was crossed with a green-stemmed plant.",
+   "table": {
+    "caption": "Offspring of each testcross (invented data for practice)",
+    "cols": [
+     "Plant tested",
+     "Purple-stemmed offspring",
+     "Green-stemmed offspring"
+    ],
+    "rows": [
+     [
+      "P",
+      "24",
+      "0"
+     ],
+     [
+      "Q",
+      "13",
+      "11"
+     ],
+     [
+      "R",
+      "4",
+      "0"
+     ],
+     [
+      "S",
+      "5",
+      "1"
+     ]
+    ]
+   }
+  },
+  "testcrosses-s2": {
+   "kind": "quantitative",
+   "title": "Mendel tests his F₂ plants",
+   "source": "Mendel 1866, Experiments on Plant Hybrids",
+   "text": "Mendel took F<sub>2</sub> peas with the dominant form and let each plant self-fertilize. He recorded how many plants gave only the dominant form and how many gave both forms.",
+   "table": {
+    "caption": "Offspring of F<sub>2</sub> peas that showed the dominant form (Mendel, 1866)",
+    "cols": [
+     "Dominant form",
+     "Plants tested",
+     "Gave only the dominant form",
+     "Gave both forms"
+    ],
+    "rows": [
+     [
+      "Round seeds",
+      "565",
+      "193",
+      "372"
+     ],
+     [
+      "Yellow seeds",
+      "519",
+      "166",
+      "353"
+     ]
+    ]
+   }
+  },
+  "testcrosses-s3": {
+   "kind": "quantitative",
+   "title": "Four cat crosses",
+   "invented": true,
+   "text": "In cats, short hair (<i>L</i>) is dominant to long hair (<i>l</i>). Every cross uses a different pair of parents.",
+   "table": {
+    "caption": "Kittens from four pairs, several litters each (invented data for practice)",
+    "cols": [
+     "Cross",
+     "Parents",
+     "Short-haired kittens",
+     "Long-haired kittens"
+    ],
+    "rows": [
+     [
+      "1",
+      "short × short",
+      "31",
+      "10"
+     ],
+     [
+      "2",
+      "short × long",
+      "18",
+      "0"
+     ],
+     [
+      "3",
+      "short × long",
+      "12",
+      "13"
+     ],
+     [
+      "4",
+      "short × short",
+      "27",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-testcrosses-1",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which plants are shown to be heterozygous by these results?",
+   "stimulus": "testcrosses-s1",
+   "options": [
+    "P and R",
+    "Q and S",
+    "Q, and no other plant",
+    "Q, R and S"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A green offspring is <i>aa</i>. One <i>a</i> came from the green parent and the other from the plant being tested. A 1:1 count is not needed.",
+    "options": [
+     "These are the two plants with no green offspring, so nothing here shows an <i>a</i> allele in them.",
+     "Right: each has at least one green offspring, which is <i>aa</i> and got one <i>a</i> from the tested plant.",
+     "Plant S has one green offspring. One is enough, because it must carry an <i>a</i> from S.",
+     "R has no green offspring. It may be heterozygous, but four purple offspring do not show it."
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-2",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose plant R is <i>Aa</i>. What is the chance that all four of its testcross offspring are purple?",
+   "stimulus": "testcrosses-s1",
+   "why": {
+    "correct": "Each offspring has chance 1/2 of getting <i>A</i> from an <i>Aa</i> plant. Four in a row: $\\left(\\frac{1}{2}\\right)^{4} = \\frac{1}{16}$, about 6%. That is too large to rule out <i>Aa</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "product",
+       "args": [
+        0.75,
+        0.75,
+        0.75,
+        0.75
+       ]
+      },
+      "why": "3/4 is the chance of a dominant offspring when both parents are heterozygous. In a testcross of Aa the chance is 1/2 each time."
+     },
+     {
+      "value": 0.5,
+      "why": "That is the chance for one offspring. All four have to be purple, so multiply 1/2 by itself four times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-3",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You want the chance of missing a heterozygote to be below 1%. What is the smallest number of testcross offspring that does this?",
+   "stimulus": "testcrosses-s1",
+   "options": [
+    "4",
+    "5",
+    "50",
+    "7"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The chance that an <i>Aa</i> plant gives no recessive offspring in <i>n</i> testcross offspring is $\\left(\\frac{1}{2}\\right)^{n}$. It is 1/64 at 6 and 1/128 at 7.",
+    "options": [
+     "With 4 offspring the chance of seeing only the dominant phenotype is 1/16, about 6%.",
+     "With 5 offspring the chance is 1/32, about 3%. That is below 5% but not below 1%.",
+     "Fifty is far more than you need. The chance halves with each offspring, so it falls below 1% at 7.",
+     "Right: $\\left(\\frac{1}{2}\\right)^{7} = \\frac{1}{128}$, or 0.8%. With 6 it is still 1/64, or 1.6%."
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-4",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which conclusion about plant P is worded correctly?",
+   "stimulus": "testcrosses-s1",
+   "options": [
+    "P is very likely <i>AA</i>, because <i>Aa</i> would almost surely have given green offspring",
+    "P is <i>AA</i> for certain, because 24 offspring is more than the 7 that are needed",
+    "P could as well be <i>Aa</i> as <i>AA</i>, because it has a purple stem in both cases",
+    "P is <i>Aa</i>, because its offspring got <i>A</i> from P and <i>a</i> from the green parent"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Recessive offspring prove that the tested plant is heterozygous. Their absence only makes <i>AA</i> more and more likely.",
+    "options": [
+     "Right: 24 purple in a row from an <i>Aa</i> plant has a chance of about 1 in 17 million.",
+     "More offspring make a miss less likely, but the chance does not reach zero. No count proves <i>AA</i>.",
+     "The stem alone cannot tell them apart, but the offspring can. An <i>Aa</i> plant gives about half green.",
+     "That is the genotype of the offspring. They all carry <i>A</i> because P gives <i>A</i> to each one."
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-5",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What is a testcross?",
+   "options": [
+    "A cross that is repeated several times to check that a count is right",
+    "A cross between the individual in question and a homozygous recessive one",
+    "A cross between two individuals that are both known to be heterozygous",
+    "A cross between the individual in question and a homozygous dominant one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "You test an individual of dominant phenotype and unknown genotype by crossing it with a homozygous recessive partner.",
+    "options": [
+     "Repeating a cross gives more data, but \"testcross\" names the kind of partner used.",
+     "Right: the recessive partner gives only recessive alleles, so the offspring show what the other parent gave.",
+     "That cross gives a 3:1 ratio. It is used to make an F<sub>2</sub>, not to test an unknown.",
+     "Every offspring would show the dominant phenotype, so you would learn nothing."
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-6",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is the partner in a testcross homozygous recessive?",
+   "options": [
+    "Recessive individuals have more offspring, so the count is larger",
+    "It gives a 3:1 ratio, which is easier to recognize than 1:1",
+    "Each offspring's phenotype then shows which allele the tested parent gave",
+    "It makes the tested parent give its recessive allele more often"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An offspring of a testcross is <i>A</i> from the tested parent plus <i>a</i>, or <i>a</i> from the tested parent plus <i>a</i>. Dominant offspring mean <i>A</i> was given, and recessive ones mean <i>a</i> was given.",
+    "options": [
+     "The recessive phenotype has no general link to the number of offspring.",
+     "A testcross of a heterozygote gives 1:1. A 3:1 ratio comes from two heterozygotes.",
+     "Right: the partner adds only a recessive allele, which hides nothing.",
+     "The partner has no effect on meiosis in the other parent. Half the gametes of a heterozygote carry each allele."
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-7",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A heterozygous black guinea pig (<i>Bb</i>) is mated with a white one (<i>bb</i>). What is the chance that a litter of five has at least one white pup?",
+   "why": {
+    "correct": "The only way to fail is five black pups: $\\left(\\frac{1}{2}\\right)^{5} = \\frac{1}{32}$. So the chance of at least one white pup is $1 - \\frac{1}{32} = \\frac{31}{32}$, about 97%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atLeastOne",
+     "args": [
+      0.5,
+      5
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "product",
+       "args": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+       ]
+      },
+      "why": "That is the chance of no white pup at all. At least one white pup is everything else: 1 - 1/32."
+     },
+     {
+      "value": 0.5,
+      "why": "That is the chance that one given pup is white. With five pups the chance that at least one is white is much larger."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-8",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You pick a purple-flowered plant at random from the offspring of <i>Pp</i> × <i>Pp</i>, testcross it and grow one seed. Write the setup for the chance that the new plant has white flowers, then give the answer.",
+   "why": {
+    "correct": "Two things must happen. The plant you picked must be <i>Pp</i>, which is true of 2/3 of the purple plants. Then it must give <i>p</i> to this seed, with chance 1/2. So $\\frac{2}{3} \\times \\frac{1}{2} = \\frac{1}{3}$."
+   },
+   "setup": {
+    "answer": "2/3 * 1/2",
+    "mistakes": [
+     {
+      "expr": "1/2 * 1/2",
+      "why": "Half of ALL the offspring of Pp × Pp are heterozygous. You picked a purple one, and 2/3 of those are Pp."
+     },
+     {
+      "expr": "2/3 * 1/4",
+      "why": "1/4 is the recessive share when a Pp plant self-fertilizes. In a testcross it is 1/2."
+     },
+     {
+      "expr": "3/4 * 1/2",
+      "why": "3/4 is the chance that an offspring of Pp × Pp is purple. You already know that it is. What you need is the chance that a purple plant is Pp."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "product",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         2,
+         3
+        ]
+       },
+       0.5
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 0.5,
+       "why": "That would be right if you knew the plant was Pp. A third of the purple plants are PP and never give a white offspring."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-testcrosses-9",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A black guinea pig has eight black pups in a testcross. A student says, \"The chance that it is heterozygous is 1/256.\" What is wrong?",
+   "options": [
+    "The chance is 1/2 whatever the pups look like, because it is either <i>BB</i> or <i>Bb</i>",
+    "1/256 is the chance of eight black pups if it is heterozygous, which is a different question",
+    "The chance should be $\\left(\\frac{3}{4}\\right)^{8}$, because black is dominant to white in guinea pigs",
+    "The pups give no information, because a black pup can come from either genotype"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The chance of the data if a genotype is true is not the chance that the genotype is true. Here the safe wording is: \"If it were <i>Bb</i>, a result like this would be very unlikely, so it is probably <i>BB</i>.\"",
+    "options": [
+     "Two possibilities need not be equally likely, and each black pup makes <i>BB</i> more likely.",
+     "Right: the number starts by assuming <i>Bb</i>. How likely <i>Bb</i> is also depends on what you knew before the cross.",
+     "3/4 would fit a partner that is <i>Bb</i>. The partner in a testcross is <i>bb</i>, so 1/2 is right.",
+     "Both genotypes can give black pups, but <i>Bb</i> gives eight in a row only once in 256 tries. That is information."
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-10",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pea plant has purple flowers (dominant). Which findings prove that it is heterozygous? Select all that fit.",
+   "options": [
+    "A testcross gives 19 purple and 1 white",
+    "One of its parents had white flowers",
+    "It self-fertilizes and gives some white offspring",
+    "Another plant from the same cross has white flowers",
+    "A testcross gives 6 purple and 0 white",
+    "Both of its parents had purple flowers"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Proof means the plant must have received, or must have passed on, a recessive allele.",
+    "options": [
+     "Proves it: the white offspring got a recessive allele from this plant.",
+     "Proves it: that parent could give only the recessive allele, and the plant is purple, so it has both.",
+     "Proves it: white offspring need a recessive allele from both sides, and this plant is both sides.",
+     "Does not prove it: this shows that both parents carry the recessive allele. The plant itself may be <i>PP</i> or <i>Pp</i>.",
+     "Does not prove it: this points toward homozygous, though a heterozygote does it once in 64.",
+     "Does not prove it: purple parents can have <i>PP</i> or <i>Pp</i> offspring."
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-11",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the 565 plants grown from round seeds would you expect to give only round seeds? Round to the nearest whole plant.",
+   "stimulus": "testcrosses-s2",
+   "why": {
+    "correct": "Among round F<sub>2</sub> seeds, <i>RR</i> : <i>Rr</i> is 1 : 2. So $\\frac{1}{3} \\times 565 = 188$ plants should be true-breeding. Mendel found 193."
+   },
+   "numeric": {
+    "tol": 0.5,
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      565,
+      [
+       1,
+       2
+      ],
+      0
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 141,
+      "why": "That is 1/4. One quarter of all the F₂ is RR, but wrinkled seeds were left out here. Among round seeds the share is 1/3."
+     },
+     {
+      "value": 377,
+      "why": "That is the expected number of heterozygotes, 2/3 of 565. Plants that give only round seeds are the other third."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-12",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What was the genotype of the 372 plants that gave both round and wrinkled seeds?",
+   "stimulus": "testcrosses-s2",
+   "options": [
+    "<i>Rr</i>",
+    "<i>RR</i>",
+    "<i>rr</i>",
+    "Some <i>RR</i> and some <i>Rr</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Self-fertilization works as a test too. Wrinkled offspring show that the plant carries <i>r</i>.",
+    "options": [
+     "Right: the plant grew from a round seed, so it had <i>R</i>, and it made wrinkled seeds, so it also had <i>r</i>.",
+     "An <i>RR</i> plant that self-fertilizes gives only <i>RR</i> seeds, which are round.",
+     "These plants grew from round seeds, so each has at least one <i>R</i>.",
+     "Any plant with wrinkled offspring must carry <i>r</i>, so none of the 372 can be <i>RR</i>."
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-13",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In some tests Mendel grew only 10 offspring from each plant. What is the chance that a heterozygous plant that self-fertilizes gives 10 offspring that all show the dominant form?",
+   "stimulus": "testcrosses-s2",
+   "why": {
+    "correct": "Each offspring shows the dominant form with chance 3/4. Ten in a row: $\\left(\\frac{3}{4}\\right)^{10} = 0.056$, close to 6%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      0.75,
+      10
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.5,
+        10
+       ]
+      },
+      "why": "1/2 belongs to a testcross. Here the plant self-fertilizes, so each offspring is dominant with chance 3/4."
+     },
+     {
+      "value": 0.75,
+      "why": "That is the chance for one offspring. Ten in a row is 3/4 multiplied by itself ten times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-14",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "With only 10 offspring per plant, how would the number of plants scored as true-breeding compare with the true number?",
+   "stimulus": "testcrosses-s2",
+   "options": [
+    "About right, because the two kinds of mistake cancel each other",
+    "Far too high, because most heterozygotes give no recessive offspring",
+    "A little too high, because some heterozygotes give no recessive offspring",
+    "A little too low, because some true-breeding plants give recessive offspring"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A test that depends on seeing a recessive offspring can miss heterozygotes, but it never mislabels a homozygous dominant plant.",
+    "options": [
+     "Only one kind of mistake is possible: missing a heterozygote.",
+     "Most do give some. The chance of missing is $\\left(\\frac{3}{4}\\right)^{10}$, about 6%.",
+     "Right: about 6% of heterozygotes are scored as true-breeding by mistake.",
+     "A homozygous dominant plant that self-fertilizes has no recessive allele to pass on."
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-15",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You can raise six offspring from a purple-flowered pea plant. Which plan gives the better chance of exposing a hidden white allele?",
+   "options": [
+    "Let it self-fertilize: each offspring is white with chance 1/4",
+    "Cross it with a true-breeding purple plant and look for white",
+    "Cross it with a heterozygous purple plant: white has chance 1/4",
+    "Cross it with a white plant: each offspring is white with chance 1/2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The more often a heterozygote shows itself, the fewer offspring you need. A testcross shows it in half the offspring, and self-fertilizing in only a quarter.",
+    "options": [
+     "This works, but a heterozygote escapes with chance $\\left(\\frac{3}{4}\\right)^{6}$, or 18%.",
+     "Every offspring gets a purple allele from the partner, so a white allele stays hidden.",
+     "This is no better than self-fertilizing. A heterozygote escapes with chance $\\left(\\frac{3}{4}\\right)^{6}$, or 18%.",
+     "Right: a heterozygote escapes with chance $\\left(\\frac{1}{2}\\right)^{6}$, or 1.6%."
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-16",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which genotypes fit the parents of cross 3?",
+   "stimulus": "testcrosses-s3",
+   "options": [
+    "<i>Ll</i> × <i>ll</i>",
+    "<i>LL</i> × <i>ll</i>",
+    "<i>Ll</i> × <i>Ll</i>",
+    "<i>LL</i> × <i>Ll</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The 12 : 13 count is close to 1 : 1, the mark of a heterozygote crossed with a homozygous recessive.",
+    "options": [
+     "Right: the long-haired parent is <i>ll</i>, and long-haired kittens need an <i>l</i> from the short-haired parent too.",
+     "An <i>LL</i> parent gives <i>L</i> to every kitten, so there would be no long-haired kittens.",
+     "A long-haired parent is <i>ll</i>. Two <i>Ll</i> parents would both be short-haired.",
+     "Both of these parents would be short-haired, and so would every kitten."
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-17",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What can you say about the parents of cross 4?",
+   "stimulus": "testcrosses-s3",
+   "options": [
+    "One is <i>LL</i> and the other is <i>ll</i>, since the kittens are short-haired",
+    "At least one is very likely <i>LL</i>; the other may be <i>LL</i> or <i>Ll</i>",
+    "Both are <i>LL</i>, since a heterozygous parent would give long-haired kittens",
+    "Both are <i>Ll</i>, since two short-haired parents were used in cross 1 as well"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Offspring that all show the dominant phenotype tell you about one parent, not two.",
+    "options": [
+     "Both parents are short-haired, so neither is <i>ll</i>.",
+     "Right: one <i>LL</i> parent is enough to make every kitten short-haired, and it hides what the other parent gives.",
+     "A heterozygous parent gives long-haired kittens only if the other parent also gives <i>l</i>. <i>LL</i> × <i>Ll</i> has none.",
+     "Two <i>Ll</i> parents give 1/4 long-haired. Having none among 27 has a chance of about 0.04%."
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-18",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many of the 31 short-haired kittens in cross 1 do you expect to be <i>Ll</i>? Round to the nearest whole kitten.",
+   "stimulus": "testcrosses-s3",
+   "why": {
+    "correct": "Long-haired kittens show that both parents are <i>Ll</i>. Among their short-haired kittens, <i>LL</i> : <i>Ll</i> is 1 : 2, so $\\frac{2}{3} \\times 31 = 21$."
+   },
+   "numeric": {
+    "tol": 0.4,
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      31,
+      [
+       1,
+       2
+      ],
+      1
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        31,
+        0.5
+       ]
+      },
+      "why": "Half of ALL the kittens are Ll. Among the short-haired ones the share is 2/3."
+     },
+     {
+      "value": 10,
+      "why": "That is the expected number of LL kittens, 1/3 of 31. The Ll kittens are the other 2/3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-testcrosses-19",
+   "unit": "mendel-probability",
+   "topic": "testcrosses",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You testcross a tall corn plant of unknown genotype (tall is dominant), and no short offspring appear. Put the steps of your reasoning in order.",
+   "options": [
+    "Write what you know: the plant is <i>D_</i>",
+    "Cross it with a short plant, which is <i>dd</i>",
+    "Grow the offspring and count tall and short plants",
+    "Find the chance that a <i>Dd</i> plant would give no short offspring, $\\left(\\frac{1}{2}\\right)^{n}$",
+    "State that the plant is very likely <i>DD</i>, and give that chance"
+   ],
+   "why": {
+    "correct": "Start from the known allele, choose the recessive partner, and count. A short offspring would have settled it as <i>Dd</i>. With none, work out how surprising that would be for a heterozygote, and only then word the conclusion."
+   }
+  }
+ ]
+}
