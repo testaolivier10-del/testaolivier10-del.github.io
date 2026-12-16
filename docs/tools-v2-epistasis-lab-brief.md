@@ -67,7 +67,19 @@ flower, set on the picture). Two hints, "Show the answer" after one try, full wo
 `scripts/test/genetics-tool-epistasis-lab.test.mjs`, `assets/covers/tools/genetics/epistasis-lab.svg`.
 
 ## Checks run (2026-12-15)
-Being finished; see the next commit.
+- Model: 24 pathways (6 arrangements, 4 color sets) with all 81 pairs of parents against a separate enumeration of
+  every egg with every pollen grain, each offspring walked along the pathway. 300 seeded problems of each of the 4
+  types; one right answer each, no other answer fits the counts (statistic 12 or more).
+- Playwright sweep of every job, middle color, gene setting and cross, and 12 problems solved to the end: no text
+  overlap, nothing outside the picture or its box, flower, words, boxes and molecules agree with the enumeration, no
+  sideways scroll, no console errors. 320, 360, 390, 430, 600, 768, 1024, 1440, 1920 light; 390, 768 dark; 390, 1440
+  reduced motion. Dark 1440 and a phone on its side: looked at, not swept.
+- Keyboard (order, Enter, Space, arrows), names, live text, 40 quick presses, leaving mid animation, hints, tour, "?".
+- Work per frame of a job change at 1440: about 1 ms on the main thread (Cross Builder 3, Water pollution 8, same
+  machine). Frame times there were uneven (CPU slowed 4 times: median 17 ms, 95th percentile 100 ms), but the machine
+  was overloaded by other work and has no GPU, so smoothness is not proven.
 
 ## Open
+- At 320 px, "no blocker" touches the middle color's button by 1 px in "Blocks".
+- The first visit cue covers part of the cross button until the first tap.
 - No real phone, no screen reader program, no students yet. The sweep scripts are not in the repo.
