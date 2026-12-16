@@ -883,3 +883,4 @@ in each tool's brief.
 | 2026-12-15 | Genetics Three-Point Mapper | An invented plant with petal color (R), center (D) and petal edge (T) | All three traits must show in one small flower | `GENES` |
 | 2026-12-15 | Genetics Three-Point Mapper | Problems use 500 or 1,000 offspring, never 2,000 | One drawn flower is one offspring, and 2,000 were too small to see | `makeCounts` |
 | 2026-12-15 | Genetics Three-Point Mapper | The registered blurb now says slide, watch, read | It described sorting, which the tool does not ask | `genetics/data/pages.json` |
+| 2026-12-15 | Genetics Three-Point Mapper | A distance typed as a whole number (20 for 20.4) is asked again for one decimal, not marked wrong | Forgiving input; the method was right | `gradeDist` |

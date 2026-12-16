@@ -1,7 +1,8 @@
 # Tools v2: Genetics Three-Point Mapper (brief and build notes)
 
 Status file for `genetics/tools/three-point-mapper.html` (Chapter 6, topic three-point-crosses, Premium). Standard:
-`docs/tools-v2-standard.md`. Built 2026-12-15, waiting for the independent review.
+`docs/tools-v2-standard.md`. Built 2026-12-15. Review PASS 2026-12-15:
+`docs/genetics-reviews/three-point-mapper.md`.
 
 ## The one main idea
 **The rarest offspring show which gene is in the middle, and the counts show how far apart the genes are.**
@@ -25,7 +26,7 @@ The gap: none links where a gene sits to which offspring are rare.
   to drag, eight jars of flowers. Each offspring keeps its own random draws, so sliding a gene re-sorts the same
   offspring and the piles change smoothly. The rarest pair is marked amber only when it really is the rarest; if chance
   or a small sample says otherwise the cause line says so.
-- **Distances are counted from the jars.** The outer pair has its own line: "R and T alone: 28.0 cM, misses 3.6".
+- **Distances are counted from the jars.** The outer pair has its own line: "R and T alone: 28.0 cM, 3.6 too short".
 - **+1 offspring:** the crossovers happen, one chromatid leaves in an egg, the tester's pollen joins, the flower
   lands. +100 is the same faster. At most 1,000.
 - **Traits:** petal color (R), center (D), petal edge (T): each flower shows its three alleles. The plant is invented.
@@ -36,7 +37,8 @@ The gap: none links where a gene sits to which offspring are rare.
 One step at a time (six steps), Find the middle gene, Whole problem, From a map to offspring. Mixed by default.
 - Wrong answers name the slip (doubles left out, the other interval, coincidence given for interference, ...). Two
   hints, the answer after one try, full working at every step, earlier steps kept in a list.
-- 12.4, 12.4 cM, 12.4% and 0.124 are all read as the same distance.
+- 12.4, 12.4 cM, 12.4% and 0.124 are all read as the same distance. A typed unit is believed (0.124% is not 12.4), and
+  a whole number that only needs its decimal is asked again without counting as a miss.
 - All four phases, every middle gene, about one problem in five with a missing pair. 500 or 1,000 offspring.
 - Data rules: no two classes tie, the smallest single is at least 1.8 times the largest double, and the right order
   needs clearly the fewest crossovers.
@@ -55,10 +57,8 @@ One step at a time (six steps), Find the middle gene, Whole problem, From a map 
   all right. Text overlap, text and buttons outside the picture and sideways scroll at 12 window sizes from 320 to
   1920, in reduced motion. All flows at 390, 768 and 1440; light and dark across them (dark: Explore at 1440, Test
   yourself at 768 and 1440). No console errors. Keyboard order and names, leaving mid animation.
-- Frames: no GPU and a busy machine, so only a comparison is fair. Sliding and raining cost more than Cross Builder's
-  pour at 1440, about the same or a little more at 390.
+- Frames: see the review. What stands still (chromatids, jars, labels) is kept as a picture and copied, the flowers' canvas
+  covers only the jars, and the page's text is written once a frame, last.
 
 ## Open
 - No real phone, Safari, Firefox, screen reader program or students yet. The browser scripts are not in the repo.
-- At 320 px the letters on the jars are 10 px.
-- Opening a Test yourself link directly, the picture can settle to its height just after it first appears.

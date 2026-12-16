@@ -19,6 +19,7 @@
   function mix(a, b, t){ return a + (b - a) * t; }
   function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
   function dark(){ return document.documentElement.getAttribute('data-theme') === 'dark'; }
+  function readI(raw){ var v = readN(raw); return v != null && /%\s*$/.test(raw) ? v / 100 : v; }
   function readN(raw){ return X.readNum(raw, window.GenQuestions && window.GenQuestions.parseNumber); }
 
   /* ================================================================ colors: one per idea
@@ -97,7 +98,7 @@
         valuetext: function(v){ var o = X.orderOf(S.at); return v + ' centimorgans along' + (o[1] === i ? ', in the middle' : ', ' + (o[0] === i ? 'left end' : 'right end')); },
         onStart: function(){ cue.hide(true); killOne(); },
         onInput: function(v){ S.at[i] = v; slid(); },
-        onEnd: function(){ tour.did('slide'); saySlide(); } });
+        onEnd: function(){ settle(); tour.did('slide'); saySlide(); } });
       h.knob.querySelector('.tk2-dot').innerHTML = '<b class="tpm-kb">' + g.L + '</b>' + K.icon('arrows', 'tk2-ar');
       h.el.classList.add('tpm-gene');
       return h;
@@ -160,10 +161,10 @@
       else { g.x0 = g.c0 + (w ? 176 : 92); g.x1 = g.c1 - (w ? 64 : 26); g.xl = g.x0 - (w ? 34 : 17); g.xr = g.x1 + (w ? 34 : 17); g.xc = g.xl + (w ? 12 : 5); }
       g.barY = g.cb + 8; g.hd = (v === 'quiz' ? g.cb + 6 : g.barY + 50) + 14;
       g.jarT = g.hd + (w ? 25 : 22); g.leg = 20; g.plate = w ? 56 : 46; g.jarB = H - g.leg - g.plate;
-      g.slot = Math.min((W - 2 * g.side - (w ? 20 : 8)) / 8, 168); g.jw = g.slot - (w ? 12 : 5);
+      g.slot = Math.min((W - 2 * g.side - (w ? 20 : 8)) / 8, 168); g.jw = g.slot - (w ? 12 : W < 380 ? 2.5 : 5);
       g.jx = []; for(var i = 0; i < 8; i++) g.jx.push(W / 2 + (i - 3.5) * g.slot);
-      g.cw = w ? Math.min(26, (g.jw - 8) / 3) : Math.min(14.5, (g.jw - 3) / 3); g.ch = w ? 21 : 17;
-      g.mx = w ? W / 2 + 232 : W - 62; g.my = g.barY + 22;
+      g.cw = w ? Math.min(26, (g.jw - 8) / 3) : Math.min(14.5, (g.jw - (W < 380 ? 1 : 3)) / 3); g.ch = w ? 21 : 17;
+      g.mx = w ? W / 2 + 232 : W - (W < 340 ? 46 : 62); g.my = g.barY + 22;
       return g;
     }
     function fitHeight(){
@@ -181,11 +182,12 @@
       if(!force && G && G.W === W && G.H === H && G.v === S.view) return;
       var was = G; G = geo(W, H); P = PAL[dark() ? 'dark' : 'light'];
       dpr = Math.min(2.5, (window.devicePixelRatio || 1) * z); font = getComputedStyle(scene).fontFamily || 'sans-serif';
-      [cv, air, cm].forEach(function(v){ var h = v === cm ? G.cb + 4 : H; v.width = Math.round(W * dpr); v.height = Math.round(h * dpr); v.style.width = W + 'px'; v.style.height = h + 'px'; }); mKey = '';
+      G.cvT = Math.round(G.cb - 34); cv.style.top = G.cvT + 'px';
+      [cv, air, cm].forEach(function(v){ var h = v === cm ? G.cb + 4 : v === cv ? H - G.cvT : H; v.width = Math.round(W * dpr); v.height = Math.round(h * dpr); v.style.width = W + 'px'; v.style.height = h + 'px'; }); mKey = '';
       back.setAttribute('viewBox', '0 0 ' + W + ' ' + H); back.setAttribute('width', W); back.setAttribute('height', H);
-      SPR = {}; TWC = {}; pile = null; old = null; drawBg();
+      SPR = {}; BEAD = {}; TWC = {}; pile = null; old = null; still = {}; drawBg();
       if(!was || !E.gx || was.W !== W || was.v !== S.view) E.gx = geneTo();
-      genes.forEach(function(h){ h.hide(S.view !== 'slide'); h.place(); });
+      gxAt = []; genes.forEach(function(h){ h.hide(S.view !== 'slide'); h.place(); });
       [[bar1, 'slide'], [bar2, 'read']].forEach(function(b){ b[0].hidden = S.view !== b[1]; b[0].style.top = G.barY + 'px'; b[0].classList.toggle('is-mid', G.wide || b[1] === 'read'); });
       paintJars(); if(cue.active()) cue.place(); go();
     }
@@ -265,7 +267,7 @@
     }
 
     /* ================================================================ drawing */
-    var SPR = {}, TWC = {}, pile = null, old = null, scale = null, drawn = [], boxes = null;
+    var SPR = {}, BEAD = {}, TWC = {}, still = {}, pile = null, old = null, scale = null, drawn = [], boxes = null;
     function txt(c, t, x, y, size, o){
       o = o || {}; c.font = (o.it ? 'italic ' : '') + (o.w || 800) + ' ' + size + 'px ' + font; c.textAlign = o.al || 'center'; c.textBaseline = 'alphabetic';
       if(o.halo){ c.lineWidth = 4; c.lineJoin = 'round'; c.strokeStyle = P.halo; c.strokeText(t, x, y); }
@@ -300,8 +302,13 @@
       c.globalAlpha = 1; return yAt;
     }
     function bead(c, x, y, t, q, a, r){
-      c.globalAlpha = a; c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = G.wide ? 2.2 : 1.8; c.strokeStyle = q.m; c.stroke();
-      c.font = (t === '?' ? '' : 'italic ') + '900 ' + (r * 1.42) + 'px ' + font; c.textAlign = 'center'; c.fillStyle = q === GRAY ? '#4C585F' : q.ink; c.fillText(t, x, y + r * 0.48); c.globalAlpha = 1;
+      var k = t + q.m + r.toFixed(1), v = BEAD[k], sz = Math.ceil((2 * r + 4) * dpr);
+      if(!v){ v = BEAD[k] = document.createElement('canvas'); v.width = v.height = sz; var p = v.getContext('2d'); p.scale(dpr, dpr); beadNow(p, sz / dpr / 2, sz / dpr / 2, t, q, r); }
+      c.globalAlpha = a; c.drawImage(v, Math.round((x - v.width / dpr / 2) * dpr) / dpr, Math.round((y - v.height / dpr / 2) * dpr) / dpr, v.width / dpr, v.height / dpr); c.globalAlpha = 1;
+    }
+    function beadNow(c, x, y, t, q, r){
+      c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = G.wide ? 2.2 : 1.8; c.strokeStyle = q.m; c.stroke();
+      c.font = (t === '?' ? '' : 'italic ') + '900 ' + (r * 1.42) + 'px ' + font; c.textAlign = 'center'; c.fillStyle = q === GRAY ? '#4C585F' : q.ink; c.fillText(t, x, y + r * 0.48);
     }
     function origin(c){ return [0, 1, 2].map(function(g){ return X.bit(c, g) === X.bit(S.pA, g) ? 0 : 1; }); }
 
@@ -315,6 +322,12 @@
         var sw = function(dir){ return !xo.length || !vx ? null : function(x){ var n = 0, j; for(j = 0; j < xo.length; j++){ var t = clamp((x - xo[j]) / (G.wide ? 22 : 15) + 0.5, 0, 1); t = t * t * (3 - 2 * t); n = j % 2 ? n - t : n + t; } return dir * n * vx * (G.rows[2] - G.rows[1]); }; };
         // once the exchange is done each of the two keeps its row, and only the one that went into the egg is gone
         var up = !!o1 && o1.t > o1.T.lift, bk = o1 ? clamp((o1.t - o1.T.end + 0.45) / 0.4, 0, 1) : 0, lv = up ? (o1.o.s ? 2 : 1) : -1;
+        if(!o1){
+          // nothing crosses over: the four chromatids stand still while the genes slide along them
+          keep(c, 'cords', 'slide', 0, G.cb, function(q){ for(var w = 0; w < 4; w++){ var h = w > 1 ? 1 : 0; strand(q, w, [h, h, h], 1, 1); } kinet(q, 0); kinet(q, 3); });
+          for(i = 0; i < 4; i++) for(g = 0; g < 3; g++) bead(c, E.gx[g], G.rows[i] + wob(E.gx[g], i) + pinch(E.gx[g], i), X.al(i < 2 ? 7 : 0, g), HOM[i < 2 ? 0 : 1], 1, G.r);
+          brackets(c); return;
+        }
         var ys = [strand(c, 0, [0, 0, 0], 1, 1), null, null, strand(c, 3, [1, 1, 1], 1, 1)];
         function inner(row, a, mixed){
           if(a <= 0) return; var h = row - 1, xs = mixed ? xo : [], y = strand(c, row, [h, h, h], 1, a, up ? null : sw(h ? -1 : 1), mixed ? { xs: xs, s: h } : null);
@@ -359,7 +372,7 @@
       if(v === 'slide'){
         var nm = GN[o[0]].L + ' and ' + GN[o[2]].L, miss = d.n ? d.d1 + d.d2 - d.out : 0;
         c.strokeStyle = P.soft; c.lineWidth = 1.6; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(xl, y - 5); c.lineTo(xl, y + 5); c.moveTo(xl, y); c.lineTo(xr, y); c.moveTo(xr, y - 5); c.lineTo(xr, y + 5); c.stroke(); c.setLineDash([]);
-        pill(c, d.n ? nm + ' alone: ' + X.cm(d.out) + ' cM' + (miss > 0.00049 ? ', misses ' + X.cm(miss) : '') : nm + ' alone: ?', (xl + xr) / 2, y, G.wide ? 14 : 12, { bg: dark() ? '#DDE6EA' : '#F1F4F6', c: '#33424D', s: '#8593A0', lo: G.c0 + 8, hi: G.c1 - 8 });
+        pill(c, d.n ? nm + ' alone: ' + X.cm(d.out) + ' cM' + (miss > 0.00049 ? ', ' + X.cm(miss) + ' too short' : '') : nm + ' alone: ?', (xl + xr) / 2, y, G.wide ? 14 : 12, { bg: dark() ? '#DDE6EA' : '#F1F4F6', c: '#33424D', s: '#8593A0', lo: G.c0 + 8, hi: G.c1 - 8 });
       } else if(E.k.intf > 0.02){ c.globalAlpha = E.k.intf; pill(c, 'interference ' + S.p.ix, (xl + xr) / 2, y, sz, { bg: '#EFE8F2', c: '#574A5E', s: '#574A5E' }); c.globalAlpha = 1; }
     }
 
@@ -379,7 +392,7 @@
     function spot(k){ var c = scale.cols, row = Math.floor(k / c), col = row % 2 ? c - 1 - k % c : k % c, pad = (scale.w - c * scale.d) / 2, sh = c > 1 ? Math.min(pad, scale.d * 0.25) * (row % 2 ? 1 : -1) : 0; return [-scale.w / 2 + pad + (col + 0.5) * scale.d + sh, G.jarB - 4 - scale.d * 0.5 - row * scale.d * 0.88]; }
     function piles(){
       var sc = scaleFor(), c, k;
-      if(!scale || !pile || Math.abs(sc.d - scale.d) > 1e-6 || sc.cols !== scale.cols){ if(pile && !K.reduced()) old = { c: pile, t: 0 }; scale = sc; pile = []; drawn = []; }
+      if(!scale || !pile || Math.abs(sc.d - scale.d) > 1e-6 || sc.cols !== scale.cols){ if(pile && !K.reduced()) old = { c: pile, n: drawn, s: scale, t: 0 }; scale = sc; pile = []; drawn = []; }
       for(c = 0; c < 8; c++){
         var n = Math.round(E.cnt[c]); if(drawn[c] === n && pile[c]) continue;
         var v = pile[c], h = G.jarB - G.jarT + 4, from = drawn[c] || 0;
@@ -391,13 +404,22 @@
         drawn[c] = n;
       }
     }
+    function keep(c, name, key, y, h, draw){
+      var k = still[name] || (still[name] = {}), v = k.v;
+      if(boxes || k.key !== key){ k.key = key; k.ok = false; draw(c); return; }
+      if(!k.ok){
+        if(!v) v = k.v = document.createElement('canvas');
+        v.width = Math.round(G.W * dpr); v.height = Math.ceil(h * dpr); var q = v.getContext('2d'); q.setTransform(dpr, 0, 0, dpr, 0, -y * dpr); draw(q); k.ok = true;
+      }
+      c.drawImage(v, 0, y, v.width / dpr, v.height / dpr);
+    }
     function jarX(c){ var u = E.sx[c], i = clamp(Math.floor(u), 0, 7), f = u - i; return i >= 7 ? G.jx[7] : mix(G.jx[i], G.jx[i + 1], f); }
     function cells(c, x, y, cls, k, cw, ch, a){
       // the gamete's chromosome as a short label: three alleles, each in the color of the homolog it came from
       var or = origin(cls), f = Math.min(ch * 0.74, cw * 1.02), g;
       c.globalAlpha = a; rr(c, x - cw * 1.5, y - ch / 2, cw * 3, ch, ch * 0.4); c.fillStyle = '#E6EBEE'; c.fill();
       if(k > 0){ c.save(); rr(c, x - cw * 1.5, y - ch / 2, cw * 3, ch, ch * 0.4); c.clip(); for(g = 0; g < 3; g++){ c.globalAlpha = a * k; c.fillStyle = HOM[or[g]].m; c.fillRect(x + (E.lab[g] - 1) * cw - cw / 2 - 0.3, y - ch / 2, cw + 0.6, ch); } c.restore(); }
-      for(g = 0; g < 3; g++){ c.globalAlpha = a; txt(c, X.al(cls, g), x + (E.lab[g] - 1) * cw, y + f * 0.36, f, { it: true, w: 900, c: k > 0.5 ? '#fff' : '#1F2A33' }); }
+      for(g = 0; g < 3; g++){ c.globalAlpha = a; txt(c, X.al(cls, g), x + (E.lab[g] - 1) * cw - f * 0.07, y + f * 0.36, f, { it: true, w: 900, c: k > 0.5 ? '#fff' : '#1F2A33' }); }
       c.globalAlpha = 1;
     }
     function heads(){
@@ -407,29 +429,42 @@
       if(S.kn.mid) return [['parental', 'no crossover'], [L(o[0]) + ' to ' + L(o[1]), '1 crossover'], [L(o[1]) + ' to ' + L(o[2]), '1 crossover'], ['doubles', '2 crossovers']];
       return [S.kn.par ? ['parental', 'most common'] : null, null, null, S.kn.dco ? ['doubles', 'rarest'] : null];
     }
+    // only the filled part of a pile is copied
+    function pileAt(c, v, x, n, sc){
+      if(!v || !n) return; var h = G.jarB - G.jarT + 4, t = Math.min(h, Math.ceil(n / sc.cols) * sc.d * 0.88 + sc.d * 0.3 + 10), sy = Math.max(0, Math.floor((h - t) * dpr)), sh = v.height - sy;
+      c.drawImage(v, 0, sy, v.width, sh, x - G.slot / 2, G.jarT + sy / dpr, v.width / dpr, sh / dpr);
+    }
     function drawJars(c){
       var i, k, h = G.jarB - G.jarT, w = G.jw, hd = heads();
-      if(E.rare > 0.02){ var x0 = mix(G.jx[0], G.jx[6], E.rx / 3) - G.slot / 2 + 1; c.globalAlpha = E.rare; rr(c, x0, G.hd - 17, G.slot * 2 - 2, G.H - G.leg - G.hd + 18, 12); c.fillStyle = P.amBg; c.fill(); c.lineWidth = 2.5; c.strokeStyle = P.amS; c.stroke(); c.globalAlpha = 1; }
-      hd.forEach(function(q, j){
-        if(!q) return; var hx = (G.jx[2 * j] + G.jx[2 * j + 1]) / 2, am = S.view === 'slide' && rarePair() === j, col = am ? '#3A2400' : P.ink;
-        c.globalAlpha = E.hd == null ? 1 : E.hd; txt(c, q[0], hx, G.hd, G.wide ? 16 : 13.5, { w: 900, c: col, halo: !am }); txt(c, q[1], hx, G.hd + (G.wide ? 17 : 15), G.wide ? 13.5 : 11.5, { w: 800, c: am ? '#3A2400' : P.soft, halo: !am }); c.globalAlpha = 1;
+      var am = S.view === 'slide' ? rarePair() : -1, key = [hd.map(function(q){ return q && q.join(); }), am, [E.rare, E.rx].concat(E.sx, E.dim, E.col, E.lab).map(function(v){ return v.toFixed(3); }), S.pA].join('|');
+      // the jars, their names and labels change only now and then; the flowers and the counts change all the time
+      keep(c, 'jars', key, G.cvT, G.H - G.cvT, function(c){
+        if(E.rare > 0.02){ var x0 = mix(G.jx[0], G.jx[6], E.rx / 3) - G.slot / 2 + 1; c.globalAlpha = E.rare; rr(c, x0, G.hd - 17, G.slot * 2 - 2, G.H - G.leg - G.hd + 18, 12); c.fillStyle = P.amBg; c.fill(); c.lineWidth = 2.5; c.strokeStyle = P.amS; c.stroke(); c.globalAlpha = 1; }
+        hd.forEach(function(q, j){
+          if(!q) return; var hx = (G.jx[2 * j] + G.jx[2 * j + 1]) / 2, on = am === j, col = on ? '#3A2400' : P.ink;
+          txt(c, q[0], hx, G.hd, G.wide ? 16 : 13.5, { w: 900, c: col, halo: !on }); txt(c, q[1], hx, G.hd + (G.wide ? 17 : 15), G.wide ? 13.5 : 11.5, { w: 800, c: on ? '#3A2400' : P.soft, halo: !on });
+        });
+        for(var i = 0; i < 8; i++){
+          var x = jarX(i), l = x - w / 2, rd = Math.min(12, w / 4), a = 1 - 0.5 * E.dim[i];
+          c.globalAlpha = a; rr(c, l, G.jarT + 5, w, h - 5, rd); c.fillStyle = P.glass; c.fill();
+          c.strokeStyle = P.glassS; c.lineWidth = 2; c.beginPath(); c.moveTo(l, G.jarT + 5); c.lineTo(l, G.jarB - rd); c.quadraticCurveTo(l, G.jarB, l + rd, G.jarB); c.lineTo(l + w - rd, G.jarB); c.quadraticCurveTo(l + w, G.jarB, l + w, G.jarB - rd); c.lineTo(l + w, G.jarT + 5); c.stroke();
+          rr(c, l - 1.5, G.jarT + 1, w + 3, 6, 3); c.fillStyle = P.glass; c.fill(); c.lineWidth = 1.5; c.stroke();
+          var py = G.jarB + 6, ph = G.plate - 8; rr(c, l, py, w, ph, 6); c.fillStyle = P.plate; c.fill(); c.lineWidth = 1.2; c.strokeStyle = P.wood2; c.stroke();
+          cells(c, x, py + 4 + G.ch / 2, i, E.col[i], G.cw, G.ch, a);
+        }
+        c.globalAlpha = 1;
       });
       for(i = 0; i < 8; i++){
-        var x = jarX(i), l = x - w / 2, rd = Math.min(12, w / 4), a = 1 - 0.5 * E.dim[i];
-        c.globalAlpha = a; rr(c, l, G.jarT + 5, w, h - 5, rd); c.fillStyle = P.glass; c.fill();
-        if(old){ c.globalAlpha = a * (1 - old.t); if(old.c[i]) c.drawImage(old.c[i], x - G.slot / 2, G.jarT, old.c[i].width / dpr, old.c[i].height / dpr); c.globalAlpha = a * old.t; }
-        if(pile && pile[i]) c.drawImage(pile[i], x - G.slot / 2, G.jarT, pile[i].width / dpr, pile[i].height / dpr); c.globalAlpha = a;
-        c.strokeStyle = P.glassS; c.lineWidth = 2; c.beginPath(); c.moveTo(l, G.jarT + 5); c.lineTo(l, G.jarB - rd); c.quadraticCurveTo(l, G.jarB, l + rd, G.jarB); c.lineTo(l + w - rd, G.jarB); c.quadraticCurveTo(l + w, G.jarB, l + w, G.jarB - rd); c.lineTo(l + w, G.jarT + 5); c.stroke();
-        rr(c, l - 1.5, G.jarT + 1, w + 3, 6, 3); c.fillStyle = P.glass; c.fill(); c.lineWidth = 1.5; c.stroke();
-        c.strokeStyle = '#fff'; c.globalAlpha = a * (dark() ? 0.2 : 0.55); c.lineCap = 'round'; c.lineWidth = G.wide ? 3 : 2; c.beginPath(); c.moveTo(l + w * 0.13 + 1, G.jarT + 16); c.lineTo(l + w * 0.13 + 1, G.jarB - 14); c.stroke(); c.lineCap = 'butt';
-        c.globalAlpha = a; var py = G.jarB + 6, ph = G.plate - 8; rr(c, l, py, w, ph, 6); c.fillStyle = P.plate; c.fill(); c.lineWidth = 1.2; c.strokeStyle = P.wood2; c.stroke();
-        cells(c, x, py + 4 + G.ch / 2, i, E.col[i], G.cw, G.ch, a);
-        var n = S.hide ? '?' : X.num(Math.round(E.cnt[i])); c.globalAlpha = a; txt(c, n, x, py + ph - (G.wide ? 6 : 4.5), G.wide ? 19 : 14.5, { w: 900, c: P.plateInk });
+        var x = jarX(i), l = x - w / 2, a = 1 - 0.5 * E.dim[i];
+        if(old){ c.globalAlpha = a * (1 - old.t); pileAt(c, old.c[i], x, old.n[i], old.s); c.globalAlpha = a * old.t; } else c.globalAlpha = a;
+        pileAt(c, pile && pile[i], x, drawn[i], scale);
+        c.globalAlpha = a * (dark() ? 0.2 : 0.55); c.strokeStyle = '#fff'; c.lineCap = 'round'; c.lineWidth = G.wide ? 3 : 2; c.beginPath(); c.moveTo(l + w * 0.13 + 1, G.jarT + 16); c.lineTo(l + w * 0.13 + 1, G.jarB - 14); c.stroke(); c.lineCap = 'butt';
+        c.globalAlpha = a; txt(c, S.hide ? '?' : X.num(Math.round(E.cnt[i])), x, G.jarB + G.plate - 2 - (G.wide ? 6 : 4.5), G.wide ? 19 : 14.5, { w: 900, c: P.plateInk });
         if(S.hl && S.hl.indexOf(i) > -1){ rr(c, x - G.slot / 2 + 1, G.jarT - 4, G.slot - 2, G.H - G.leg - G.jarT + 3, 10); c.lineWidth = 3; c.strokeStyle = dark() ? '#8FB4FF' : P.blue; c.stroke(); }
         c.globalAlpha = 1;
       }
       if(S.view === 'slide' && E.rare > 0.5){ var rx = (G.jx[0] * (1 - E.rx / 3) + G.jx[6] * E.rx / 3) + G.slot / 2; pill(c, 'rarest', rx, G.jarT + (G.wide ? 26 : 22), G.wide ? 14 : 12.5, { bg: P.amS, c: '#2A1800' }); }
-      txt(c, S.hide ? X.num(S.p.N) + ' offspring expected' : X.num(E.cnt.reduce(function(u, v){ return u + Math.round(v); }, 0)) + ' offspring' + (S.view === 'slide' && S.N >= MAXN ? ', full' : ''), G.W / 2, G.H - 6, 12.5, { c: P.leg });
+      txt(c, S.view === 'quiz' && S.p.type === 'back' ? X.num(S.p.N) + ' offspring expected' : X.num(E.cnt.reduce(function(u, v){ return u + Math.round(v); }, 0)) + ' offspring' + (S.view === 'slide' && S.N >= MAXN ? ', full' : ''), G.W / 2, G.H - 6, 12.5, { c: P.leg });
       if(G.side){ txt(c, 'parent', G.side / 2 + 2, G.H - 40, 14, { c: P.leg, w: 900 }); txt(c, 'tester', G.W - G.side / 2 - 2, G.H - 40, 14, { c: P.leg, w: 900 }); txt(c, 'r d t / r d t', G.W - G.side / 2 - 2, G.H - 22, 13, { c: P.leg, it: true }); if(S.view === 'slide') txt(c, 'R D T / r d t', G.side / 2 + 2, G.H - 22, 13, { c: P.leg, it: true }); }
       else if(S.view === 'slide' && !one){ flower(c, G.mx, G.my - 8, 13, 0); txt(c, 'tester rdt', G.mx, G.my + 19, 12, { halo: true }); }
     }
@@ -444,7 +479,7 @@
       c.restore();
       gs.forEach(function(g, i){ bead(c, p[i], 0, X.al(cls, g), gr ? GRAY : HOM[or[g]], a, mix(G.r, 8.2, u)); }); c.restore(); c.globalAlpha = 1;
     }
-    function killOne(){ if(one){ var o = one; one = null; E.xo = 0; if(!o.landed){ EX.off.push(o.o); recount(true); } } }
+    function killOne(){ settle(); if(one){ var o = one; one = null; E.xo = 0; if(!o.landed){ EX.off.push(o.o); recount(true); } } }
     function makeOne(){
       if(EX.off.length + queue + fly.length >= MAXN) return;
       killOne(); var m = X.mapOf(S.at), o = X.draw(EX.rnd), c = X.classAt(o, m), r = EX.rnd, xs = [];
@@ -479,16 +514,18 @@
     function drawTok(c){ tok.forEach(function(k){ if(k.t < 0) return; var u = ease(k.t), x = mix(k.x0, k.x1, u), y = mix(k.y0, k.y1, u) - Math.sin(u * Math.PI) * 18; c.globalAlpha = u > 0.85 ? (1 - u) / 0.15 : 1; pill(c, k.s, x, y, G.wide ? 15 : 13, { bg: k.bg || P.blueBg, c: k.c || P.blue, s: k.c || P.blue }); c.globalAlpha = 1; }); }
 
     /* ================================================================ the loop: every shown value eases to its true one */
-    var raf = 0, last = 0;
+    var raf = 0, last = 0, moved = false, words = false, gxAt = [];
     function go(){ if(!raf){ last = 0; raf = requestAnimationFrame(tick); } }
     function tick(now){
       raf = 0; if(!G || !E.gx) return;
       var dt = last ? Math.min(one ? 0.05 : 0.1, (now - last) / 1000) : 0.016, mv = false, i, red = K.reduced(); last = now;
       function to(v, t, sp, eps){ if(red) return t; if(Math.abs(t - v) < (eps || 0.004)) return t; mv = true; return v + (t - v) * (1 - Math.exp(-dt * sp)); }
-      var sl = slots(), gt = geneTo(), li = listed(), rp = rarePair();
+      // several moves of a finger in one frame are one count
+      if(moved){ moved = false; if(S.view === 'slide') recount(true, true); }
       if(queue){ gap -= dt; while(queue && gap <= 0){ fly.push({ o: X.draw(EX.rnd), t: 0, T: 0.55 + EX.rnd() * 0.15, x: (EX.rnd() - 0.5) * G.slot * 3 }); queue--; gap += rain; } mv = true; }
       if(fly.length){ var nl = 0; fly = fly.filter(function(f){ f.t += dt; if(f.t >= f.T){ EX.off.push(f.o); nl++; return false; } return true; }); mv = true; if(nl) recount(true, true); if(!fly.length && !queue){ saySlide(); paintBar(); } }
       if(one){ mv = true; one.t += dt; var T1 = one.T; E.xo = one.xs.length ? clamp((one.t - 0.12) / 0.5, 0, 1) * (one.t > T1.end - 0.5 ? 1 - clamp((one.t - T1.end + 0.5) / 0.2, 0, 1) : 1) : 0; if(one.t >= T1.land && !one.landed){ one.landed = true; EX.off.push(one.o); recount(true, true); } if(one.t >= T1.end){ one = null; E.xo = 0; } }
+      var sl = slots(), gt = geneTo(), li = listed(), rp = rarePair();
       tok = tok.filter(function(k){ k.t += dt / 0.75; return k.t < 1; }); if(tok.length) mv = true;
       for(i = 0; i < 8; i++){
         E.cnt[i] = Math.abs(S.counts[i] - E.cnt[i]) < 1.01 ? S.counts[i] : to(E.cnt[i], S.counts[i], 11, 0.5); E.sx[i] = to(E.sx[i], sl.indexOf(i), 8); E.col[i] = to(E.col[i], colTo(i), 9); E.dim[i] = to(E.dim[i], S.hl && S.hl.indexOf(i) < 0 ? 1 : 0, 9);
@@ -496,13 +533,16 @@
       for(i = 0; i < 3; i++){ E.gx[i] = to(E.gx[i], gt[i], genes[i].dragging() ? 40 : 14, 0.2); E.lab[i] = to(E.lab[i], li.indexOf(i), 10); }
       ['par', 'dco', 'mid', 'd1', 'd2', 'intf'].forEach(function(k){ var t = S.kn[k] ? 1 : 0; if(t && tok.some(function(q){ return q.k === k && q.t < 0.8; })) t = 0; E.k[k] = to(E.k[k], t, 7); });
       E.rare = to(E.rare, rp > -1 ? 1 : 0, 9); if(rp > -1) E.rx = E.rare < 0.05 ? rp : to(E.rx, rp, 10);
-      if(S.view === 'slide') genes.forEach(function(h){ h.place(); });
+      if(S.view === 'slide') genes.forEach(function(h, i){ if(gxAt[i] !== E.gx[i]){ gxAt[i] = E.gx[i]; h.place(); } });
       if(old){ old.t += dt / 0.2; if(old.t >= 1 || red) old = null; else mv = true; }
       piles(); if(old) mv = true;
-      paint(); if(mv) raf = requestAnimationFrame(tick);
+      paint();
+      // text on the page last, so nothing above has to lay the page out twice
+      if(words){ words = false; paintBar(); causeSlide(); }
+      if(mv && !raf) raf = requestAnimationFrame(tick);
     }
     function paint(){
-      cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.setTransform(dpr, 0, 0, dpr, 0, -G.cvT * dpr);
       if(boxes) boxes.length = 0;
       // the map has its own canvas, drawn again only when something on it changed
       var d = S.view === 'slide' ? dists() : null, k = [S.view, S.title, S.pA, S.order, d && [d.n, d.d1, d.d2, d.D], E.gx.map(n1), Object.keys(E.k).map(function(q){ return E.k[q].toFixed(2); }), one ? one.t : ''].join('|');
@@ -512,14 +552,15 @@
     }
     // reduced motion: a change is a short fade
     function soft(){ if(K.reduced()) [cv, cm].forEach(function(v){ v.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 240 }); }); }
-    var sayT = 0; function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 160); }
+    var sayT = 0, ariaT = 0; function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 160); }
 
     /* ================================================================ tab 1: slide the genes */
     function recount(quiet, inLoop){
       var m = X.mapOf(S.at), c = [0, 0, 0, 0, 0, 0, 0, 0]; EX.off.forEach(function(o){ c[X.classAt(o, m)]++; });
-      S.counts = c; S.N = EX.off.length; S.order = m.order; S.pA = 7; paintBar(); causeSlide(); aria(); refLater(); if(!inLoop) go();
+      S.counts = c; S.N = EX.off.length; S.order = m.order; S.pA = 7; if(inLoop) words = true; else { paintBar(); causeSlide(); } clearTimeout(ariaT); ariaT = setTimeout(aria, 150); refLater(); if(!inLoop) go();
     }
-    function slid(){ recount(true); }
+    function slid(){ moved = true; go(); }
+    function settle(){ if(moved){ moved = false; recount(true); } }
     function paintBar(){
       var left = MAXN - EX.off.length - queue - fly.length;
       bar1.querySelectorAll('button').forEach(function(b){ var k = +b.getAttribute('data-k'); b.setAttribute('aria-disabled', String(k ? left < 1 : !EX.off.length && !queue && !fly.length)); });
@@ -528,7 +569,7 @@
     function setCause(h){ if(cause.innerHTML !== h) cause.innerHTML = h; }
     function causeSlide(){
       if(S.view !== 'slide') return; var g = GN[S.order[1]].L, r = rarePair(), n = S.counts[X.flip(7, S.order[1])] + S.counts[X.flip(0, S.order[1])];
-      setCause(chips([['<b><i>' + g + '</i></b> in the middle', 'mid'], ['2 crossovers swap only <i>' + g + '</i>', 'x'], [S.N < 20 ? 'make more offspring to see it' : r === 1 + S.order[1] ? 'rarest: <b>' + n + '</b> of ' + X.num(S.N) : 'not the rarest by chance: make more', 'rare']]));
+      setCause(chips([['<b><i>' + g + '</i></b> in the middle', 'mid'], ['2 crossovers swap only <i>' + g + '</i>', 'x'], [S.N < 20 ? 'make more offspring to see it' : r === 1 + S.order[1] ? 'rarest: <b>' + n + '</b> of ' + X.num(S.N) : S.N < MAXN ? 'not the rarest by chance: make more' : 'not the rarest here, by chance', 'rare']]));
     }
     function saySlide(){ var d = X.analyse(S.counts), o = S.order, R1 = 0, R2 = 0; if(S.view !== 'slide') return; S.counts.forEach(function(x, c){ var k = X.kind(c, 7, o); if(k & 1) R1 += x; if(k & 2) R2 += x; }); say('Order ' + o.map(function(g){ return GN[g].L; }).join(', ') + '. ' + (S.N ? S.N + ' offspring. ' + GN[o[0]].L + ' to ' + GN[o[1]].L + ' ' + X.cm(R1 / S.N) + ', ' + GN[o[1]].L + ' to ' + GN[o[2]].L + ' ' + X.cm(R2 / S.N) + ' centimorgans. ' + 'Only ' + GN[o[1]].L + ' swapped: ' + (S.counts[X.flip(7, o[1])] + S.counts[X.flip(0, o[1])]) + '.' : 'No offspring yet.')); }
 
@@ -560,7 +601,7 @@
         [['<b>' + X.num(p.N) + '</b> offspring', 'x'], ['8 classes', 'x'], ['1 map', 'd']],
         [['no crossover is most common', 'x'], ['<b>' + p.counts[a.par[0]] + ' + ' + p.counts[a.par[1]] + '</b> are parental', 'mid']],
         [['two crossovers are rare', 'x'], ['<b>' + p.counts[a.dco[0]] + ' + ' + p.counts[a.dco[1]] + '</b> are doubles', 'rare']],
-        [['parental ' + X.html(a.pA), 'x'], ['double ' + X.html(near), 'rare', 'and'], ['<b>' + X.gene(a.mid) + '</b> moved, so it is in the middle', 'mid']],
+        [['parental ' + X.html(a.pA), 'x'], ['double ' + X.html(near), 'rare', 'and'], ['<b>' + X.gene(a.mid) + '</b> changed, so it is in the middle', 'mid']],
         [['1 crossover + doubles', 'x'], ['<b>' + X.distLine(p, 1).replace(/ = .* = /, ' = ') + '</b>', 'd']],
         [['1 crossover + doubles', 'x'], ['<b>' + X.distLine(p, 2).replace(/ = .* = /, ' = ') + '</b>', 'd']],
         [['expected ' + X.dec(a.r1, 4) + ' × ' + X.dec(a.r2, 4) + ' × ' + X.num(a.N) + ' = <b>' + X.dec(a.expD, 1) + '</b>', 'x'], ['seen <b>' + a.D + '</b>', 'rare'], ['1 − ' + a.D + ' ÷ ' + X.dec(a.expD, 1) + ' = <b>' + p.ix + '</b>', 'i']]
@@ -580,6 +621,7 @@
     function snapSlots(){ var sl = slots(), li = listed(); E.sx = E.sx.map(function(x, c){ return sl.indexOf(c); }); E.lab = E.lab.map(function(x, g){ return li.indexOf(g); }); E.col = E.col.map(function(x, c){ return colTo(c); }); E.gx = geneTo(); ['par', 'dco', 'mid', 'd1', 'd2', 'intf'].forEach(function(k){ E.k[k] = S.kn[k] ? 1 : 0; }); E.rare = 0; E.dim = E.dim.map(function(){ return 0; }); go(); }
 
     function aria(){
+      clearTimeout(ariaT); if(S.view !== 'slide' && !S.p) return;
       var t; if(S.view === 'slide') t = 'A chromosome pair of one parent with the genes in the order ' + S.order.map(function(g){ return GN[g].L; }).join(', ') + '. ';
       else t = 'A notebook page for the map. ' + (S.kn.mid ? 'Order ' + S.order.map(function(g){ return GN[g].L; }).join(', ') + '. ' : 'The gene order is not known yet. ') + (S.kn.d1 ? 'First distance ' + X.cm(S.p.r1x) + ' centimorgans. ' : '') + (S.kn.d2 ? 'Second distance ' + X.cm(S.p.r2x) + ' centimorgans. ' : '') + (S.p.type === 'back' ? 'The parent carries ' + X.text(S.pA, S.order) + ' on one homolog and ' + X.text(7 - S.pA, S.order) + ' on the other. Interference ' + S.p.ix + '. ' : '');
       t += 'Offspring in the jars: ' + slots().map(function(c){ return X.text(c, listed()) + ' ' + (S.hide ? 'not known' : S.counts[c]); }).join('; ') + '.'; back.setAttribute('aria-label', t);
@@ -657,14 +699,14 @@
       function verdict(){
         if(step === 'par' || step === 'dco') return X.gradePair(p, step, S.pick);
         if(step === 'mid') return X.gradeMid(p, mid);
-        if(step === 'd1' || step === 'd2') return X.gradeDist(p, step === 'd1' ? 1 : 2, readN(F[step].i.value));
-        if(step === 'intf') return X.gradeIntf(p, readN(F.i.i.value));
-        if(step === 'whole') return X.gradeWhole(p, { mid: mid, d1: readN(F.d1.i.value), d2: readN(F.d2.i.value), i: readN(F.i.i.value) });
+        if(step === 'd1' || step === 'd2') return X.gradeDist(p, step === 'd1' ? 1 : 2, readN(F[step].i.value), X.hasUnit(F[step].i.value));
+        if(step === 'intf') return X.gradeIntf(p, readI(F.i.i.value));
+        if(step === 'whole') return X.gradeWhole(p, { mid: mid, d1: readN(F.d1.i.value), d2: readN(F.d2.i.value), u1: X.hasUnit(F.d1.i.value), u2: X.hasUnit(F.d2.i.value), i: readI(F.i.i.value) });
         return X.gradeBack(p, inputs.map(function(x){ return readN(x.value); }));
       }
       form.addEventListener('submit', function(e){
         e.preventDefault(); if(q.ok) return; var v = verdict();
-        if(v.blank){ msg.innerHTML = '<div class="tk2-note is-info">' + v.why[0] + '</div>'; see(msg); return; }
+        if(v.blank){ msg.innerHTML = '<div class="tk2-note is-info">' + v.why.join('<br>') + '</div>'; see(msg); return; }
         if(q.first == null) q.first = v.ok;
         if(v.ok){ finish(false); return; }
         lad.attempt(); msg.innerHTML = '<div class="tk2-note">' + (v.why.length > 1 ? '<ul>' + v.why.map(function(w){ return '<li>' + w + '</li>'; }).join('') + '</ul>' : v.why[0]) + '</div>';
@@ -721,7 +763,7 @@
     pick = s.picker({ label: 'What to practice', value: '', items: [{ value: '', label: 'Mixed problems' }].concat(X.TYPES), onChange: function(v){ Z.type = v; newProblem(); } }, 'quiz');
     s.modes({ items: [{ value: 'explore', label: 'Explore' }, { value: 'quiz', label: 'Test yourself' }], value: 'explore', onChange: function(v){ if(v !== S.mode) modeTo(v, true); } });
     var sd = /[?&]seed=(\d+)/.exec(location.search), ty = /[?&]type=([a-z]+)/.exec(location.search);
-    s.mode('explore'); setTab('slide');
+    if(!sd && !/^#(quiz|practice)\b/.test(location.hash)){ s.mode('explore'); setTab('slide'); }
     if(sd){ if(ty && X.TYPES.some(function(t){ return t.value === ty[1]; })){ Z.type = ty[1]; pick.value(ty[1]); } modeTo('quiz', false, +sd[1]); }
     else if(/^#(quiz|practice)\b/.test(location.hash)) modeTo('quiz', false);
     refHtml();

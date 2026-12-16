@@ -64,10 +64,10 @@
       outer: rec(counts, pA, out[0], out[1]) / N, D: D, expD: e, coin: D / e, interf: 1 - D / e,
       clear: p[0].n > p[1].n && p[2].n > p[3].n };
   }
-  // the classes with a crossover in interval k (1 or 2), doubles included, most common first
+  // the classes with a crossover in interval k (1 or 2), singles then doubles, in the order their jars stand
   function recClasses(counts, a, k){
-    var out = []; for(var c = 0; c < 8; c++) if(kind(c, a.pA, a.order) & k) out.push(c);
-    return out.sort(function(x, y){ return counts[y] - counts[x] || y - x; });
+    var s = classOf(k === 1, k === 2, 0, a.pA, a.order), d = classOf(1, 1, 0, a.pA, a.order);
+    return [Math.max(s, 7 - s), Math.min(s, 7 - s), Math.max(d, 7 - d), Math.min(d, 7 - d)];
   }
   function cm(r){ return M.fixed(100 * r, 1); }
   function num(n){ return String(n).replace(/\B(?=(\d{3})+$)/g, ','); }
@@ -200,6 +200,8 @@
   /* ---------------------------------------------------------------- grading */
   // "12.4", "12.4 cM", "12.4%", "0.124" all say the same distance
   function readNum(raw, parse){ var t = String(raw == null ? '' : raw).trim().replace(/\s*(cm|centimorgans?|map units?|m\.?u\.?|%|offspring)\s*$/i, '').replace(/,(?=\d{3}\b)/g, ''); if(!t) return null; var v = parse ? parse(t) : Number(t); return v == null || !isFinite(v) ? null : v; }
+  // a typed unit settles it: "0.5 cM" is half a centimorgan, never 50
+  function hasUnit(raw){ return /(cm|centimorgans?|map units?|m\.?u\.?|%)\s*$/i.test(String(raw == null ? '' : raw).trim()); }
   function same(a, b, tol){ return Math.abs(a - b) <= tol + 1e-9; }
   function gradePair(p, step, pick){
     if(!pick || pick.length !== 2) return { ok: false, blank: true, why: ['Tap two jars first.'] };
@@ -216,17 +218,18 @@
     var a = p.a; if(g === a.mid) return { ok: true, why: [] };
     return { ok: false, why: ['If ' + gene(g) + ' were in the middle, ' + html(flip(a.pA, g)) + ' and ' + html(7 - flip(a.pA, g)) + ' would be the rarest classes. Here they are ' + p.counts[flip(a.pA, g)] + ' and ' + p.counts[7 - flip(a.pA, g)] + '.'] };
   }
-  function gradeDist(p, k, x){
+  function gradeDist(p, k, x, unit){
     var a = p.a, R = k === 1 ? a.R1 : a.R2, N = a.N, v = 100 * R / N, t = 0.051;
     if(x == null) return { ok: false, blank: true, why: ['Type a number in cM.'] };
-    if(same(x, v, t) || same(100 * x, v, t)) return { ok: true, why: [] };
-    var y = x < 1 ? 100 * x : x;
+    if(same(x, v, t) || (!unit && same(100 * x, v, t))) return { ok: true, why: [] };
+    var y = x < 1 && !unit ? 100 * x : x;
     if(a.D && same(y, 100 * (R - a.D) / N, t)) return { ok: false, why: ['You left out the double crossovers. Each one had a crossover here too, so add them.'] };
     if(same(y, 100 * (k === 1 ? a.R2 : a.R1) / N, t)) return { ok: false, why: ['That is the other interval. Here, look for classes where the alleles of ' + gene(iv(a, k)[0]) + ' and ' + gene(iv(a, k)[1]) + ' are no longer together.'] };
     if(same(y, 100 * a.outer, t)) return { ok: false, why: ['That is the distance between the two outer genes. Use only ' + ivText(a, k) + '.'] };
     if(same(x, R, 0.5)) return { ok: false, why: ['That is the number of recombinants. Divide it by ' + num(N) + ' and multiply by 100.'] };
     if(same(y, 50 * R / N, t)) return { ok: false, why: ['That is half of them. Each kind of crossover makes two mirror classes.'] };
     if(same(y, 100 - v, t)) return { ok: false, why: ['That is the share that kept the parent’s combination. Count the recombinants instead.'] };
+    if(y !== v && same(y, Math.round(v), 1e-6)) return { ok: false, blank: true, why: ['Close. Give one decimal, such as 8.3.'] };
     return { ok: false, why: ['Not this one. Add the four classes where ' + gene(iv(a, k)[0]) + ' and ' + gene(iv(a, k)[1]) + ' were separated, then divide by ' + num(N) + '.'] };
   }
   function gradeIntf(p, x){
@@ -245,9 +248,10 @@
   function gradeWhole(p, x){
     if(x.mid == null || x.d1 == null || x.d2 == null || x.i == null) return { ok: false, blank: true, why: ['Pick the middle gene and fill in all three numbers.'] };
     var m = gradeMid(p, x.mid); if(!m.ok) return { ok: false, why: m.why, bad: ['mid'] };
-    var w = [], bad = [], q = [['d1', gradeDist(p, 1, x.d1)], ['d2', gradeDist(p, 2, x.d2)], ['i', gradeIntf(p, x.i)]];
+    var w = [], bad = [], q = [['d1', gradeDist(p, 1, x.d1, x.u1)], ['d2', gradeDist(p, 2, x.d2, x.u2)], ['i', gradeIntf(p, x.i)]];
     q.forEach(function(y, i){ if(!y[1].ok){ bad.push(y[0]); w.push('<b>' + (i < 2 ? ivText(p.a, i + 1) : 'Interference') + ':</b> ' + y[1].why[0]); } });
-    return { ok: !w.length, why: w, bad: bad };
+    var soft = q.filter(function(y){ return !y[1].ok; }).every(function(y){ return y[1].blank; });
+    return { ok: !w.length, blank: !!w.length && soft, why: w, bad: bad };
   }
   function gradeBack(p, l){
     if(l.some(function(x){ return x == null; })) return { ok: false, blank: true, why: ['Type a number for all four classes.'] };
@@ -283,6 +287,6 @@
 
   M.register('threePointMapper', { GENES: GENES, TYPES: TYPES, STEPS: STEPS, MAX: MAX, GAP: GAP, bit: bit, al: al, text: text, html: html, gene: gene, looks: looks, flip: flip, diff: diff, kind: kind,
     classOf: classOf, kindProbs: kindProbs, expected: expected, sum: sum, pairs: pairs, analyse: analyse, recClasses: recClasses, cm: cm, num: num, dec: dec, generate: generate,
-    ask: ask, why: why, answer: answer, hints: hints, distLine: distLine, iv: iv, ivText: ivText, readNum: readNum, gradePair: gradePair, gradeMid: gradeMid, gradeDist: gradeDist, gradeIntf: gradeIntf, gradeWhole: gradeWhole, gradeBack: gradeBack,
+    ask: ask, why: why, answer: answer, hints: hints, distLine: distLine, iv: iv, ivText: ivText, readNum: readNum, hasUnit: hasUnit, gradePair: gradePair, gradeMid: gradeMid, gradeDist: gradeDist, gradeIntf: gradeIntf, gradeWhole: gradeWhole, gradeBack: gradeBack,
     orderOf: orderOf, mapOf: mapOf, place: place, draw: draw, classAt: classAt });
 })(typeof window !== 'undefined' ? window : globalThis);

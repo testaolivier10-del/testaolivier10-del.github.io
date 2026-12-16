@@ -99,6 +99,19 @@ test('wrong answers name the slip; any sensible way to write a distance is read'
   for (const [t, v] of [['12.4', 12.4], ['12.4 cM', 12.4], ['12.4%', 12.4], ['1,200', 1200], ['12 map units', 12], ['', null]]) assert.equal(X.readNum(t), v);
 });
 
+test('a typed unit is believed, and a rounded distance is asked again, not marked wrong', () => {
+  let n = 0;
+  for (let sd = 1; sd <= 60; sd++) {
+    const p = X.generate(M.rng(sd), 'steps'), v = 100 * p.a.R1 / p.a.N;
+    assert.ok(X.gradeDist(p, 1, v / 100, false).ok); assert.ok(!X.gradeDist(p, 1, v / 100, true).ok); assert.ok(X.gradeDist(p, 1, v, true).ok);
+    if (v % 1 && X.gradeDist(p, 1, Math.round(v)).blank) n++;
+    const jars = X.recClasses(p.counts, p.a, 1); // in the order of the jars: the singles, then the doubles
+    assert.deepEqual(arr(jars.map(c => X.kind(c, p.a.pA, p.a.order))), [1, 1, 3, 3]); assert.ok(jars[0] > jars[1] && jars[2] > jars[3]);
+  }
+  assert.ok(n > 30);
+  for (const [t, u] of [['0.5 cM', true], ['12%', true], ['0.124', false], ['12 map units', true]]) assert.equal(X.hasUnit(t), u);
+});
+
 test('the page script parses, and the tool is registered on its topic', () => {
   assert.doesNotThrow(() => new Function(readFileSync(join(ROOT, 'genetics', 'assets', 'tools', 'three-point-mapper.js'), 'utf8')));
   const t = JSON.parse(readFileSync(join(ROOT, 'genetics', 'data', 'pages.json'), 'utf8')).tools.find(x => x.slug === 'three-point-mapper');
