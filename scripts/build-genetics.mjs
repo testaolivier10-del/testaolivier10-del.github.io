@@ -379,8 +379,10 @@ ${tail({ depth, section: 'learn', extra: ['gen-toc.js'] })}
      teaches; a free-response question to every unit it lists. */
   const TOOL_KIND_NAME = { simulator: 'Trainers', skill: 'Skills tools', drill: 'Drills' };
   function unitTools(chId) {
-    const live = (C.pages.tools || []).filter(t => toolLive(t) && (map.topicById(t.topic) || {}).chapter === chId);
-    const groups = Object.entries(TOOL_KIND_NAME).map(([k, name]) => [name, live.filter(t => t.kind === k).map(t => ({ href: `../tools/${t.slug}.html`, title: t.name }))]);
+    // a tool sits on its own chapter's page; `also` ([{ topic, query }]) lists it on another chapter's too, opened in that chapter's mode
+    const inCh = id => (map.topicById(id) || {}).chapter === chId;
+    const live = (C.pages.tools || []).filter(toolLive).map(t => inCh(t.topic) ? { ...t, query: '' } : (a => a && { ...t, query: a.query || '' })((t.also || []).find(a => inCh(a.topic)))).filter(Boolean);
+    const groups = Object.entries(TOOL_KIND_NAME).map(([k, name]) => [name, live.filter(t => t.kind === k).map(t => ({ href: `../tools/${t.slug}.html${t.query}`, title: t.name }))]);
     groups.push(['Written problems', frqs.filter(f => f.units.includes(chId)).map(f => ({ href: `../frq/${f.id}.html`, title: frqTitle(f) }))]);
     return groups.filter(([, items]) => items.length);
   }

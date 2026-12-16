@@ -167,7 +167,7 @@ are drawn on white and keep their true colors in dark mode (a light card, no inv
 
 ## Tools
 
-Pre-registered in `data/pages.json`; free or Premium is set only there. A tool page is built once
+Pre-registered in `data/pages.json`; free or Premium is set only there. `also` (`[{ topic, query }]`) lists a tool on another chapter's page as well, opened in that mode (Pedigree Solver on Chapter 5). A tool page is built once
 `data/tools/<slug>.json` exists and its topic's chapter is published. A builder owns: `assets/tools/<slug>.js` (and
 `.css`), `assets/tools/math/<slug>.js` (`GenMath.<camelSlug>`), the data file,
 `scripts/lib/genetics-tool-checks/<slug>.mjs` (exports `check(data, map)`), and
