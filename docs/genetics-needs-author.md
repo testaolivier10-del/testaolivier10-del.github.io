@@ -47,3 +47,20 @@ Add an entry here instead of guessing (contested science, scope doubts, identity
   `lac-mutants-s2` row 3 and the first worked problem in the notes are its mirror image, with `Z-` where it has `Y-`). With five alleles and
   two structural genes the genotype space is small, so some overlap cannot be avoided; no stem, table or task matches a published one, and
   the data are ours. Left unchanged, but a person may want to decide whether that counts as close enough to rewrite.
+- `notes-data-epistasis-running-example` (notes-data pass 2026-12-16): the `epistasis` notes teach the 9:3:4 case with a poppy pathway
+  (enzyme A makes yellow, enzyme B turns it orange), and `epistasis-s1` applies the same mechanism to a snail (enzyme A makes amber
+  pigment, enzyme B turns it dark). The counts were almost the same (181/59/80 of 320 against 183/57/80 of 320), so the notes' counts were
+  changed to 136/43/61 of 240 and the worked problem's 13:3 data to 322/78 of 400. The mechanism is still the same one, which is what
+  makes `gen-epistasis-8`, `-9` and `-10` ask what the notes explain in general (clear = `aa B_` with `aa bb`; `aa` epistatic to gene B;
+  parents `AA bb` × `aa BB`). Teaching the pathway case and then asking it is normal practice, so nothing else was changed, but a person
+  may want to move `epistasis-s1` to a different mechanism (12:3:1 or 9:6:1) so the stimulus is not the notes' example in another animal.
+- `notes-data-binomial-coincidence` (notes-data pass 2026-12-16): the `binomial-probability` notes open with three children at p = 1/4 and
+  get 27/64 for exactly one affected child. `gen-binomial-probability-4` asks for exactly one of **four** children at p = 1/4, and that is
+  also 27/64 (108/256). The two are different questions whose answers happen to be equal, and both are generic forms the guide allows, so
+  the opening example was left as it is; the worked problem and the bar chart, which did repeat the stimulus's data, were moved to six
+  offspring. A person may still prefer to reword that item (for example "exactly two of the four") so no number on the page matches it.
+- `notes-data-interrupted-mating-strains` (notes-data pass 2026-12-16): the `interrupted-mating` notes' second worked problem builds a
+  circle from four Hfr strains and concludes that strain 3 runs the way strain 1 does while 2 and 4 run the other way;
+  `gen-interrupted-mating-6` asks the same question of `interrupted-mating-s2` and the key is also "strain 3 alone". The entry times,
+  genes and circle are completely different, so no arithmetic is pre-solved, and the figure would have to be redrawn to change it. Left
+  alone. A person may want the worked problem's strains renumbered so the two answers do not coincide.
