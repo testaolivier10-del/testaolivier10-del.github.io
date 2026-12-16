@@ -367,6 +367,7 @@ window.LevlTeachGrading = function(T){
     });
     return [['Student', 'Overall mastery'].concat(cols.map(function(c){ return c.h; }))].concat(D().members.map(function(m){ return [m.name, n(x.all(m))].concat(cols.map(function(c){ return n(c.f(m)); })); }));
   }
+  function canTry(a){ return a.kind === 'exam' || (a.kind === 'practice' && M.isAp(T.S.rep.class.course)); }
   function closePop(focus){ if(!POP) return; var b = POP.btn; POP.el.remove(); POP = null; if(focus && b.isConnected) b.focus(); }
   function openPop(btn){
     var same = POP && POP.btn === btn; closePop(); if(same) return;
@@ -376,6 +377,8 @@ window.LevlTeachGrading = function(T){
       (gr.why === 'changed' || gr.why === 'excused' ? '<button type="button" data-do="undo">Undo your change</button>' : '') + (gr.why !== 'excused' ? '<button type="button" data-do="excuse">Excuse</button>' : '') +
       '<button type="button" data-do="time">' + (ch.due_at ? 'More time until ' + day(Date.parse(ch.due_at)) : 'Give more time') + '</button>' +
       '<form data-f="time" hidden><input class="lv-in" type="date" required aria-label="New due date"><button class="lp-btn sm gold" type="submit">Save</button></form>' + (ch.due_at ? '<button type="button" data-do="untime">Take the extra time back</button>' : '') +
+      // One more try for this student (exams, and practice on the AP® courses where the class runner keeps each try).
+      (canTry(a) ? '<button type="button" data-do="try">' + (ch.tries ? 'Give another try (' + plural(ch.tries, 'extra try', 'extra tries') + ' so far)' : 'Give another try') + '</button>' + (ch.tries ? '<button type="button" data-do="untry">Take the extra tries back</button>' : '') : '') +
       (w ? '<button type="button" data-do="open">' + (w.graded ? 'Open the answer' : 'Grade the answer') + '</button>' : '') + '<p class="lv-msg is-bad" role="alert" hidden></p>';
     document.body.appendChild(el); POP = { el: el, btn: btn };
     var place = function(){
@@ -392,6 +395,7 @@ window.LevlTeachGrading = function(T){
         if('f' in patch){ row.f = patch.f; if(patch.f != null) row.excused = false; }
         if('excused' in patch){ row.excused = patch.excused; if(patch.excused) row.f = null; }
         if('due_at' in patch) row.due_at = patch.due_at;
+        if('tries' in patch) row.tries = patch.tries;
         T.compute(); gradebook(); say(text);
         var b = $('[data-a="' + a.id + '"][data-m="' + m.id + '"]'); if(b) b.focus({ preventScroll: true });
       }).catch(function(){ var p = $('.lv-msg', el); p.hidden = false; p.textContent = 'Not saved. Try again.'; });
@@ -411,6 +415,8 @@ window.LevlTeachGrading = function(T){
       if(k === 'undo') change({ f: null, excused: false }, 'Your change is undone.');
       else if(k === 'excuse') change({ excused: true }, first(m.name) + ' is excused. It no longer counts.');
       else if(k === 'untime') change({ due_at: null }, 'The due date is back to the class’s.');
+      else if(k === 'try') change({ tries: Math.min(10, (ch.tries | 0) + 1) }, first(m.name) + ' can take it ' + plural(Math.min(10, (ch.tries | 0) + 1), 'more time', 'more times') + '.');
+      else if(k === 'untry') change({ tries: 0 }, first(m.name) + ' has the class’s tries again.');
       else if(k === 'open'){ closePop(); location.hash = '#grade/' + a.id + '/' + m.id; }
       else if(k === 'time'){
         var f = $('[data-f="time"]', el), inp = $('[type="date"]', f), d = new Date(Math.max(Date.now(), ch.due_at ? Date.parse(ch.due_at) : Date.parse(a.due_at) || 0) + (ch.due_at ? 0 : 2 * DAY)), iso = function(x){ return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); };

@@ -27,9 +27,9 @@ test('find: the assignment and its class, in the cache or a bare list', () => {
 
 test('controls: time limit times extra time, defaults, bad values', () => {
   const c = R.controls(a1, cache.list[0]);
-  assert.deepEqual(plain(c), { timeLimit: 20, limitMs: 30 * MIN, extra: 1.5, shuffle: true, release: 'after_due', same: false, pick: [], questions: ['7'] });
+  assert.deepEqual(plain(c), { timeLimit: 20, limitMs: 30 * MIN, extra: 1.5, shuffle: true, release: 'after_due', same: false, noBack: false, pick: [], draw: 0, questions: ['7'] });
   const d = R.controls({ spec: {} }, {});
-  assert.deepEqual(plain(d), { timeLimit: 0, limitMs: 0, extra: 1, shuffle: false, release: 'now', same: false, pick: [], questions: [] });
+  assert.deepEqual(plain(d), { timeLimit: 0, limitMs: 0, extra: 1, shuffle: false, release: 'now', same: false, noBack: false, pick: [], draw: 0, questions: [] });
   assert.equal(R.controls({ spec: { controls: { release: 'whenever', timeLimit: -3 } } }, { extra_time: 'x' }).release, 'now');
   assert.equal(R.controls({ spec: { controls: { timeLimit: -3 } } }, { extra_time: 0 }).limitMs, 0);
 });
@@ -70,7 +70,7 @@ test('attempt records', () => {
   R.attStart(s, 'a1', NOW); R.attStart(s, 'a1', NOW + 5);
   R.attAnswer(s, 'a1', 'q1', 2, true); R.attAnswer(s, 'a1', 'q1', 0, false); R.attAnswer(s, 'a1', 'q2', [0, 1], false);
   R.attTab(s, 'a1'); R.attTab(s, 'a1');
-  assert.deepEqual(plain(s.a1), { start: NOW, end: 0, n: 2, c: 1, tabs: 2, answers: { q1: 2, q2: [0, 1] } });
+  assert.deepEqual(plain(s.a1), { start: NOW, end: 0, n: 2, c: 1, tabs: 2, answers: { q1: 2, q2: [0, 1] }, ok: { q1: 1 } });
   R.attEnd(s, 'a1', NOW + 9, { n: 20, c: 14 });
   assert.equal(s.a1.end, NOW + 9); assert.equal(s.a1.n, 20); assert.equal(s.a1.c, 14);
   const big = {};

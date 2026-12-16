@@ -20,9 +20,9 @@ assigns is graded by the teacher, not the student. Practice gets tries and the s
 | 1 | Grading box in the builder: points, accuracy or completion, tries and best/latest/average on practice (AP courses) and exams, late penalty with a floor, missing work as 0 or left out | Done |
 | 2 | Teacher graded free response and a grading screen (answer next to rubric, by student or by question, post grades) | Done 2026-12-15 (mockup approved by the owner the same day: artifact MXy5NsUaLQPJbZHwKEVC2e) |
 | 3 | Gradebook: categories and weights, drop lowest, excused, override, letter grades; Settings > Grades | Done 2026-12-15 (same artifact) |
-| 4 | Per student: more time (also reopens), excuse, change a grade | Done 2026-12-15 from the gradebook; an extra try on one exam is still open |
-| 5 | Question pools, one at a time with or without going back, partial credit, fix a wrong question and regrade | Next |
-| 6 | Preview as a student, settings sentence (done in step 1), assign to several classes with own due dates | Next |
+| 4 | Per student: more time (also reopens), excuse, change a grade, another try | Done 2026-12-15; another try 2026-12-16 |
+| 5 | Question pools, one at a time with or without going back, partial credit, fix a wrong question and regrade | Done 2026-12-16 except partial credit (see below) |
+| 6 | Preview as a student, settings sentence (done in step 1), assign to several classes with own due dates | Done 2026-12-16 |
 
 ## Step 1, how it works
 
@@ -72,3 +72,27 @@ Live 2026-12-15: migration applied, PR #262.
 Open: grade history; hiding grades of work the site
 scores itself (students see those as they finish); a teacher's own questions still release answers by the class's due date
 for a student with more time.
+
+## Steps 4 to 6, the rest (owner 2026-12-16)
+
+- **Another try** (`2026-12f-class-tries.sql`, applied 2026-12-16 as `2026_12f_class_tries`): `class_grade_changes.extra_tries`
+  (0 to 10); `teach_grade_set` takes `tries`; `teach_grades` and `class_mine` carry it as `change.tries`. The gradebook
+  cell menu (`teach-grading.js`) has Give another try and Take the extra tries back, on exams and AP® practice.
+  `status` and the class runner add the extra tries to the limit (a one try practice becomes a practice with tries).
+- **Question pools**: in "I'll pick them" mode, "Each student gets N of the M, at random" (`controls.draw`; `spec.count`
+  becomes N). The class runner draws each student's own N with a seed of the assignment and the student's id.
+- **No going back** (exams): `controls.noBack`; the runner hides the exam pages' `*-ex-prev` button and `*-ex-navwrap`
+  question list. Practice was already one question at a time with no going back.
+- **Fix a wrong question**: the assignment's Questions tab has Give everyone credit and Don't count it per question
+  (`spec.regrade { id: 'credit' | 'drop' }`; kept through edits). `status` regrades practice from the course rows and
+  every try from its own record: tries record the questions right (`att.ok`, past tries `qs` and `ok`) from 2026-12-16;
+  an older try uses the course's last answer to that question.
+- **Preview as a student** (AP® courses, not free response): a button under Assign in the builder and in an
+  assignment's ... menu. The teacher page leaves the assignment (and the teacher's own questions in it) in
+  `levlprep_class_preview_v1` and opens the student link with `&preview=1`; the runner shows a band, keeps tries in
+  memory, sends nothing and the course page records nothing.
+- **Several classes with their own due dates**: each ticked class under Also assign to gets its own due date (late window
+  kept the same length).
+- **Partial credit**: not built. The questions that have parts already score each part: free response by rubric point,
+  question sets one point per question. Multiple choice items have one answer. It needs a question type with several
+  right answers (select all that apply) in the teacher's own questions first.

@@ -190,8 +190,9 @@
         var x = attAll[k], ans = {};
         Object.keys(x.answers || {}).slice(0, 60).forEach(function(q){ ans[q] = x.answers[q]; });
         att[k] = { start: +x.start || 0, end: +x.end || 0, n: x.n | 0, c: x.c | 0, tabs: x.tabs | 0, answers: ans };
+        if(x.ok && typeof x.ok === 'object') att[k].ok = Object.keys(x.ok).slice(0, 60);
         // Earlier tries of an exam (class-run.js attRetake), so the teacher sees every try that counts.
-        if(Array.isArray(x.past) && x.past.length) att[k].past = x.past.slice(-20).map(function(p){ return { start: +p.start || 0, end: +p.end || 0, n: p.n | 0, c: p.c | 0, tabs: p.tabs | 0 }; });
+        if(Array.isArray(x.past) && x.past.length) att[k].past = x.past.slice(-20).map(function(p){ var o = { start: +p.start || 0, end: +p.end || 0, n: p.n | 0, c: p.c | 0, tabs: p.tabs | 0 }; if(Array.isArray(p.qs)) o.qs = p.qs.slice(0, 60).map(String); if(Array.isArray(p.ok)) o.ok = p.ok.slice(0, 60).map(String); return o; });
       });
     return { v: 1, at: now, items: items, picks: picks, flags: part.flags || {}, exams: (part.exams || []).slice(-15), frq: part.frq || {},
              lessons: part.lessons | 0, done: done, att: att };
@@ -305,6 +306,22 @@
   /* An exam's tries: 1 by default, 0 for no limit. */
   function tries(spec){ var t = spec && spec.tries; return t === 0 || t === '0' ? 0 : Math.max(1, Math.min(20, parseInt(t, 10) || 1)); }
   /* The score that counts among finished tries [{ s, x }], oldest first: the best (default) or the latest. */
+  /* One try after the teacher's regrade (spec.regrade { id: 'credit' | 'drop' }). A try knows its questions (answers or qs)
+     and the ones right (ok, recorded since 2026-12-16); for an older try, the course's last answer to that question stands in. */
+  function regradeTry(p, rg, sum){
+    if(!rg || !p) return p;
+    var ids = Object.keys(rg); if(!ids.length) return p;
+    var asked = p.answers ? Object.keys(p.answers) : (p.qs || []), ok = {}, items = (sum && sum.items) || {}, n = p.n, c = p.c;
+    (p.ok || []).forEach(function(id){ ok[id] = 1; });
+    ids.forEach(function(id){
+      if(asked.indexOf(id) === -1) return;
+      var right = p.ok ? !!ok[id] : !!(items[id] && items[id][4]);
+      if(rg[id] === 'drop'){ n--; if(right) c--; }
+      else if(rg[id] === 'credit' && !right) c++;
+    });
+    n = Math.max(0, n); c = Math.max(0, Math.min(n, c));
+    return Object.assign({}, p, { n: n, c: c });
+  }
   function pickScore(list, rule){
     if(rule === 'latest') return list[list.length - 1];
     if(rule === 'avg'){ var ok = list.filter(function(t){ return t.s != null; }); return { s: ok.length ? ok.reduce(function(n, t){ return n + t.s; }, 0) / ok.length : null, x: list[list.length - 1].x }; }
@@ -320,8 +337,13 @@
       var rs = rows(sum).filter(inScope);
       // Review counts only questions missed at some point and redone since it opened; practice counts any answer.
       var after = rs.filter(function(r){ return r.seen >= opens && (a.kind === 'practice' || (r.n >= 2 && r.c < r.n)); }).sort(function(x, y){ return x.seen - y.seen; });
+      // A teacher's regrade (spec.regrade): a dropped question leaves the set, a credited one counts as right.
+      var RG = spec.regrade || {}, dropped = 0;
+      if(Object.keys(RG).length){
+        after = after.filter(function(r){ if(RG[r.id] === 'drop'){ dropped++; return false; } return true; }).map(function(r){ return RG[r.id] === 'credit' && !r.right ? Object.assign({}, r, { right: true }) : r; });
+      }
       if(a.kind === 'practice'){
-        out.total = Math.max(1, spec.count || 10);
+        out.total = Math.max(1, (spec.count || 10) - dropped);
       } else {
         var pending = rs.filter(function(r){ return r.seen < opens && !r.right; }).length;
         out.total = Math.min(spec.count || 25, pending + after.length);  // 0: nothing to redo, so it counts as done
@@ -382,12 +404,15 @@
     // Timed work: the engine's own record of the attempt beats the answers' times (the clock and tab leaves live there).
     // Class exams on the AP® runner always keep this record; earlier tries are in at.past.
     // Practice with more than one try (grading, owner 2026-12-12) is kept the same way: each hand in is one try.
-    var multi = a.kind === 'practice' && tries(spec) !== 1;
+    // a.change.tries: extra tries the teacher gave this student (teach_grade_set, 2026-12f-class-tries.sql).
+    var extra = a.change ? Math.max(0, a.change.tries | 0) : 0;
+    var multi = a.kind === 'practice' && (tries(spec) !== 1 || extra > 0);
     var ctl = spec.controls || {}, at = (ctl.timeLimit || a.kind === 'exam' || multi) && sum && sum.att && a.id ? sum.att[a.id] : null;
     var past = at && Array.isArray(at.past) ? at.past.filter(function(p){ return p && p.end; }) : [];
     if(at && (at.start || past.length)){
-      var fin = past.concat(at.end ? [at] : []), limA = a.kind === 'exam' || multi ? tries(spec) : 0;
+      var fin = past.concat(at.end ? [at] : []), limA = a.kind === 'exam' || multi ? (tries(spec) === 0 ? 0 : tries(spec) + extra) : 0;
       if(limA) fin = fin.slice(0, limA);
+      fin = fin.map(function(p){ return regradeTry(p, spec.regrade, sum); });
       out.att = at; out.tabs = fin.concat(at.end ? [] : [at]).reduce(function(n, p){ return n + (p.tabs || 0); }, 0);
       out.used = at.end || !at.start ? (fin.length ? fin[fin.length - 1].end - fin[fin.length - 1].start : 0) : now - at.start;
       if(fin.length){

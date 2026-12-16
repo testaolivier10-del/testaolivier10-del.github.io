@@ -236,7 +236,7 @@
         case 'teach_grade_set':
           var gp = a.p_patch || {}, gc = changes.filter(function(c){ return c.a === a.p_assignment && c.s === a.p_student; })[0];
           if(!gc) changes.push(gc = { a: a.p_assignment, s: a.p_student, f: null, excused: false, due_at: null });
-          if('f' in gp){ gc.f = gp.f; if(gp.f != null) gc.excused = false; } if('excused' in gp){ gc.excused = gp.excused; if(gp.excused) gc.f = null; } if('due_at' in gp) gc.due_at = gp.due_at;
+          if('f' in gp){ gc.f = gp.f; if(gp.f != null) gc.excused = false; } if('excused' in gp){ gc.excused = gp.excused; if(gp.excused) gc.f = null; } if('due_at' in gp) gc.due_at = gp.due_at; if('tries' in gp) gc.tries = gp.tries;
           return true;
         case 'demo_frq_ai':
           var nm = rep.members.filter(function(m){ return m.id === a.p_student; })[0], ea = earned(nm.name);
