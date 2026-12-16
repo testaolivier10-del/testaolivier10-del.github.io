@@ -1,0 +1,242 @@
+{
+ "id": "frq-genomic-imprinting-chromosome-15",
+ "type": "problem",
+ "points": 10,
+ "title": "A changed allele that some children show and others do not",
+ "units": [
+  "sex-linkage"
+ ],
+ "topics": [
+  "genomic-imprinting",
+  "maternal-effect-mitochondrial",
+  "x-linked-pedigrees"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "pedigree",
+  "title": "A family with Angelman syndrome",
+  "invented": true,
+  "text": "<i>UBE3A</i> is on chromosome 15. Nerve cells of the brain use only the copy that came from the mother. Everyone in the drawing was tested. A \"v\" marks a person with one copy of a changed allele that makes no working product. People without a \"v\" have two working alleles.",
+  "pedigree": {
+   "trait": "Angelman syndrome",
+   "people": [
+    {
+     "id": "I-1",
+     "sex": "m",
+     "label": "v"
+    },
+    {
+     "id": "I-2",
+     "sex": "f"
+    },
+    {
+     "id": "II-1",
+     "sex": "f"
+    },
+    {
+     "id": "II-2",
+     "sex": "m",
+     "label": "v",
+     "parents": [
+      "I-1",
+      "I-2"
+     ]
+    },
+    {
+     "id": "II-3",
+     "sex": "f",
+     "label": "v",
+     "parents": [
+      "I-1",
+      "I-2"
+     ]
+    },
+    {
+     "id": "II-4",
+     "sex": "m"
+    },
+    {
+     "id": "III-1",
+     "sex": "m",
+     "label": "v",
+     "parents": [
+      "II-2",
+      "II-1"
+     ]
+    },
+    {
+     "id": "III-2",
+     "sex": "f",
+     "label": "v",
+     "parents": [
+      "II-2",
+      "II-1"
+     ]
+    },
+    {
+     "id": "III-3",
+     "sex": "m",
+     "affected": true,
+     "label": "v",
+     "parents": [
+      "II-4",
+      "II-3"
+     ]
+    },
+    {
+     "id": "III-4",
+     "sex": "f",
+     "parents": [
+      "II-4",
+      "II-3"
+     ]
+    },
+    {
+     "id": "III-5",
+     "sex": "f",
+     "affected": true,
+     "label": "v",
+     "parents": [
+      "II-4",
+      "II-3"
+     ]
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "II-3 has the changed allele. Who gave it to her, and why is she unaffected?",
+   "rubric": [
+    {
+     "point": "Her father, I-1. He has the allele and her mother does not.",
+     "accept": [
+      "I-1"
+     ]
+    },
+    {
+     "point": "Her nerve cells use the copy from her mother, which works. The copy from her father is silent there anyway.",
+     "accept": [
+      "the changed copy is the silent one"
+     ]
+    }
+   ],
+   "sample": "I-1 has the allele and I-2 does not, so it came from her father. In nerve cells only the mother's copy of <i>UBE3A</i> is used. Her mother gave her a working allele, so she is unaffected. The changed copy would have been silent in any case."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "III-1 and III-3 both have the allele. Why is one affected and not the other?",
+   "rubric": [
+    {
+     "point": "III-3 got it from his mother, so the copy that his nerve cells use is the changed one.",
+     "accept": [
+      "no working copy in use"
+     ]
+    },
+    {
+     "point": "III-1 got it from his father, so it is silent, and his mother's working copy is used.",
+     "accept": [
+      "the father's copy is silent"
+     ]
+    }
+   ],
+   "sample": "III-3 got the changed allele from his mother, II-3. His nerve cells use only the mother's copy, and it does not work. III-1 got the allele from his father, II-2. His mother's copy works and is the one used. The genotypes are the same. The parent of origin differs."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Use the family to rule out (i) mitochondrial inheritance and (ii) a recessive allele on the X.",
+   "rubric": [
+    {
+     "point": "Not mitochondrial: I-1, a man, passed the allele to his children, and II-2 passed it to his.",
+     "accept": [
+      "fathers do not pass on mitochondrial DNA"
+     ]
+    },
+    {
+     "point": "Not X-linked recessive: III-5 is an affected female whose father is unaffected. Or: I-1, II-2 and III-1 are males with the allele and are unaffected. Or: II-2 got it from his father.",
+     "accept": [
+      "any one of these"
+     ]
+    }
+   ],
+   "sample": "(i) Mitochondrial DNA comes from mothers. Here I-1 gave the allele to II-2 and II-3, so it is not mitochondrial. (ii) If the gene were on the X, a male with the allele would be affected, and I-1, II-2 and III-1 are not. II-2 also got the allele from his father, who would have given him a Y."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "III-1 and his sister III-2 each want to have a child with a partner who does not have the allele. What is the chance, for each of them, that the child has Angelman syndrome?",
+   "rubric": [
+    {
+     "point": "III-2: 1/2. Her egg carries the allele with chance 1/2, and in her child it comes from a mother.",
+     "accept": [
+      "0.5",
+      "50%"
+     ]
+    },
+    {
+     "point": "III-1: 0. His child may get the allele, but from a father it is silent.",
+     "accept": [
+      "zero"
+     ]
+    }
+   ],
+   "sample": "III-2 passes the allele to half of her eggs. In her child it would come from the mother, so the risk is 1/2, although she is unaffected herself. III-1 passes it to half of his children too, but in them it comes from the father and is silent. His risk is 0. His daughters who have it would face the 1/2 risk later.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       2
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         4
+        ]
+       },
+       "why": "This is the number for III-2. She has one changed allele and gives it to half of her eggs. Nothing else is needed."
+      },
+      {
+       "value": 0,
+       "why": "That is the answer for III-1. The check is for III-2, whose copy would come from a mother."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "In another family, a child with Angelman syndrome has no changed allele and no missing DNA. Tests show that both of his copies of chromosome 15 came from his father. Name this and explain why he is affected.",
+   "rubric": [
+    {
+     "point": "Uniparental disomy (both copies from the father).",
+     "accept": [
+      "paternal uniparental disomy"
+     ]
+    },
+    {
+     "point": "Both copies have the father's mark and are silent in nerve cells. There is no copy from a mother, so no working <i>UBE3A</i> product there.",
+     "accept": [
+      "two copies but none active"
+     ]
+    }
+   ],
+   "sample": "This is uniparental disomy: he has two copies of chromosome 15 from one parent and none from the other. Both copies carry the father's mark, so <i>UBE3A</i> is silent on both in his nerve cells. The sequence is normal, but without a copy from his mother none is active."
+  }
+ ]
+}

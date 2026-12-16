@@ -10,3 +10,5 @@ Add an entry here instead of guessing (contested science, scope doubts, identity
   `penetrance-expressivity-s1` carries no `mode`. An optional flag would let the check cover it.
 - `ch4-sickling-level` (Chapter 4): the notes call *AS* cells "in between" for sickling at very low oxygen. Standard, but the
   accuracy reviewer should attach a source.
+- `ch5-pedigree-modes` (Chapter 5): three pedigrees (male-limited, imprinted twice) carry no `mode`, as the engine has none that fits.
+- `ch5-dsd-wording` (Chapter 5, sex-determination): a person should read the paragraph on differences in sex development.
