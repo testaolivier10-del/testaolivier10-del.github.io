@@ -225,7 +225,7 @@
     function placeCtl(){
       var c = G.cell, p = G.pill;
       pills.forEach(function(b, i){ b.style.width = p.w + 'px'; b.style.height = p.h + 'px'; b.style.left = n1(G.cx - p.w / 2) + 'px'; b.style.top = n1(i ? c.y + c.h - 9 - p.h : c.y + 9) + 'px'; });
-      midB.style.left = n1(px(0.5)) + 'px'; midB.style.top = n1(G.cy + G.pool + (G.big ? 8 : 14)) + 'px';
+      midB.style.left = n1(px(0.5)) + 'px'; midB.style.top = n1(Math.min(G.cy + G.pool + (G.big ? 8 : 14), c.y + c.h - 9 - p.h - (G.big ? 37 : 33))) + 'px';
       crB.style.left = n1(G.wide ? G.W / 2 + 6 : G.W / 2 + 6) + 'px'; crB.style.top = n1(G.chipY) + 'px';
       if(cue.active()) cue.place();
     }
@@ -348,7 +348,7 @@
         sv('path', { 'class': 'ep-gh', d: ENZ, stroke: col.f }, g);
         L.enz[k] = sv('g', { 'class': 'ep-enz' }, g, enzSvg(col, i < 0 ? '' : k));
         // its label, on the side away from the gene's arrow
-        var par = c.job === 'same' || c.job === 'own', ey = par ? (i ? E[k][1] + er + (G.big ? 17 : 14) : E[k][1] - er - (G.big ? 8 : 6)) : i === 1 ? E[k][1] - er - 8 : E[k][1] + er + (G.big ? 20 : 11);
+        var par = c.job === 'same' || c.job === 'own', ey = par ? (i ? E[k][1] + er + (G.big ? 17 : 14) : E[k][1] - er - (G.big ? 8 : 6)) : i === 1 ? E[k][1] - er - (G.big ? 8 : 3) : E[k][1] + er + (G.big ? 20 : 11);
         if(par && G.big) ey = E[k][1] + (i ? 27 : -16); if(k === '0') ey = E[k][1] - er - 9;
         L.lab[k] = sv('text', { 'class': 'ep-ln', x: n1(E[k][0] + (par ? (G.big ? er + 8 : 9) : G.big ? 0 : i === 0 && c.job === 'next' ? -5 : i === 1 ? 6 : 0)), y: n1(ey), 'text-anchor': par ? 'start' : 'middle' }, gLane);
       }
@@ -356,7 +356,7 @@
         var pg = sv('g', { transform: 'translate(' + n1(p.plug[0]) + ' ' + n1(p.plug[1]) + ') scale(' + n1(er * 0.62) + ')' }, gLane);
         sv('path', { 'class': 'ep-gh', d: PLUG, stroke: GC[1].f }, pg);
         L.enz.B = sv('g', { 'class': 'ep-enz' }, pg, '<path d="' + PLUG + '" fill="' + GC[1].f + '" stroke="' + GC[1].d + '" stroke-width=".1"/><path d="M-.4 -.55C-.1 -.8 .1 -.8 .2 -.66" fill="none" stroke="' + GC[1].l + '" stroke-width=".13" stroke-linecap="round"/><text x="0" y=".36" class="ep-el is-p">B</text>');
-        L.lab.B = sv('text', { 'class': 'ep-ln', x: n1(p.plug[0]), y: n1(p.plug[1] + er * 0.62 + (G.big ? 18 : 14)), 'text-anchor': 'middle' }, gLane);
+        L.lab.B = sv('text', { 'class': 'ep-ln', x: n1(p.plug[0]), y: n1(p.plug[1] + er * 0.62 + (G.big ? 18 : 12)), 'text-anchor': 'middle' }, gLane);
       }
       // from each gene to what it makes
       var top = G.cell.y + 9 + G.pill.h + 2, bot = G.cell.y + G.cell.h - 9 - G.pill.h - 2;
@@ -611,7 +611,7 @@
     function spell(g){ return (g < 2 ? 'with A' : 'without A') + (g % 2 ? ' and without B' : ' and with B'); }
 
     /* ---- the cue, the tour, "?" */
-    var cue = K.cue(layer, { key: 'gen-epi-gene', text: 'Break a gene', side: 'below', at: function(){ return [G.cx, G.cell.y + G.pill.h - 11]; } });
+    var cue = K.cue(layer, { key: 'gen-epi-gene', text: 'Break a gene', side: 'below', at: function(){ return [G.cx, G.cell.y + G.pill.h - 13]; } });
     var tour = K.tour({ key: 'gen-epi', label: 'Show me how', steps: [
       { id: 'gene', text: 'Tap a gene to break it. See where the pathway stops and what color the flower gets.', target: function(){ return pills[0]; } },
       { id: 'job', text: 'Give gene B another job. The pathway changes, and so do the groups that look alike.', target: function(){ return tabs.el; } },
