@@ -11,7 +11,9 @@ Add an entry here instead of guessing (contested science, scope doubts, identity
 - `ch4-sickling-level` (Chapter 4): the notes call *AS* cells "in between" for sickling at very low oxygen. Standard, but the
   accuracy reviewer should attach a source.
 - `ch5-pedigree-modes` (Chapter 5): three pedigrees (male-limited, imprinted twice) carry no `mode`, as the engine has none that fits.
-- `ch5-dsd-wording` (Chapter 5, sex-determination): a person should read the paragraph on differences in sex development.
+- `ch5-dsd-wording` (Chapter 5, sex-determination): a person should read the paragraph on differences in sex development
+  (revised in the accuracy review; text and sources in `genetics-reviews/sex-linkage-accuracy.md`).
+- `ch5-tortoiseshell` (Chapter 5): "male orange and black cats are usually XXY" was confirmed only in a secondary source.
 - `ch7-carrier-father-risk` (Chapter 7): sources differ on the risk for a father with a 14;21 translocation (2.5% and about 5%). The
   notes say "about 2 to 5%". A person should choose the figure and its source.
 - `ch7-adjacent-segregation` (Chapter 7): "adjacent-1 is about as common as alternate, adjacent-2 is rarer" is the textbook

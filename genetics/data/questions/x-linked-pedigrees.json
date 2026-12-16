@@ -107,7 +107,7 @@
    "kind": "pedigree",
    "title": "Low phosphate in three generations",
    "invented": true,
-   "text": "Filled symbols show people with lifelong low blood phosphate, a rare trait in this family. Assume complete penetrance. I-2, II-7 and II-8 come from families without it.",
+   "text": "Filled symbols show people with lifelong low blood phosphate, a rare trait in this family. Assume complete penetrance. I-2 and II-7 come from families without it.",
    "pedigree": {
     "trait": "low blood phosphate",
     "mode": "XD",
@@ -385,10 +385,10 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "III-3 is the daughter of II-2. She plans to have a child. What is the chance that her first child is an <b>affected son</b>? Use 1/5 for the chance that II-2 is a carrier.",
+   "q": "III-3 is the daughter of II-2. She plans to have a child. What is the chance that her first child is an <b>affected son</b>? Take her two unaffected brothers into account.",
    "stimulus": "x-linked-pedigrees-s1",
    "why": {
-    "correct": "Follow the allele: II-2 is a carrier (1/5), III-3 gets it (1/2), and a child is a son with the allele (1/2 × 1/2 = 1/4). Together $\\frac{1}{5} \\times \\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{40}$."
+    "correct": "Follow the allele: II-2 is a carrier (1/5, after two unaffected sons), III-3 gets it (1/2), and a child is a son with the allele (1/2 × 1/2 = 1/4). Together $\\frac{1}{5} \\times \\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{40}$."
    },
    "numeric": {
     "from": {
@@ -766,20 +766,19 @@
    "diff": 3,
    "q": "Select the observations that X-linked recessive inheritance <b>cannot</b> explain. Assume complete penetrance, no new mutations and correct parentage.",
    "options": [
-    "An affected mother with an unaffected son",
+    "An affected mother with an unaffected daughter",
     "An affected woman whose father is unaffected",
     "An affected father with an affected son",
     "An affected man with an unaffected mother",
     "Two unaffected parents with three affected sons"
    ],
    "correct": [
-    0,
     1
    ],
    "why": {
     "correct": "Check which X each person received. Sons get one from their mother. Daughters get one from each parent, and a father's X always shows in him.",
     "options": [
-     "Cannot: she has the allele on both X chromosomes, and each son gets one.",
+     "Can: the daughter gets a working allele on the X from her unaffected father. An unaffected <b>son</b> is what this mode cannot explain.",
      "Cannot: one of her X chromosomes is his, and it would have made him affected.",
      "Can: the son's allele came from his mother, who may be a carrier.",
      "Can: that is the usual case, a carrier mother.",
@@ -872,7 +871,7 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "A woman's <b>grandmother</b> is an obligate carrier of an X-linked recessive condition. The woman's mother has not been tested and has no sons. The woman has one son, who is unaffected. What is the chance that the woman is a carrier?",
+   "q": "A woman's <b>mother's mother</b> is an obligate carrier of an X-linked recessive condition. The woman's father and her mother's father do not have it. Her mother has not been tested and has no sons. The woman has one son, who is unaffected. What is the chance that the woman is a carrier?",
    "why": {
     "correct": "The prior is $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$. One unaffected son has chance 1/2 if she is a carrier and 1 if she is not. Carrier: $\\frac{1}{4} \\times \\frac{1}{2} = \\frac{1}{8}$. Not: 3/4 = 6/8. So $\\frac{1}{8} \\div \\frac{7}{8} = \\frac{1}{7}$."
    },

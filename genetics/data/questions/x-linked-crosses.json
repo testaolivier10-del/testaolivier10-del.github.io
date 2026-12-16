@@ -53,36 +53,46 @@
   },
   "x-linked-crosses-s2": {
    "kind": "quantitative",
-   "title": "Eye color and wing shape in flies",
+   "title": "One cricket, two mates",
    "invented": true,
-   "text": "Two wild-looking flies, with red eyes and long wings, were mated. Raspberry eyes (<i>r</i>) and dumpy wings (<i>d</i>) are both recessive to the wild-type alleles <i>R</i> and <i>D</i>.",
+   "text": "In a cricket, females have two X chromosomes and males have one X and no Y. Tan body (<i>b</i>) is recessive to black (<i>B</i>), and short wings (<i>l</i>) are recessive to long (<i>L</i>). One black, long-winged female was mated first with a tan, short-winged male and later with a black, short-winged male. The two broods were kept apart.",
    "table": {
-    "caption": "398 offspring (invented data for practice)",
+    "caption": "Offspring of one female (invented data for practice)",
     "cols": [
      "Phenotype",
-     "Females",
-     "Males"
+     "Brood 1 ♀",
+     "Brood 1 ♂",
+     "Brood 2 ♀",
+     "Brood 2 ♂"
     ],
     "rows": [
      [
-      "Red eyes, long wings",
-      "148",
-      "76"
+      "Black, long",
+      "24",
+      "25",
+      "52",
+      "23"
      ],
      [
-      "Red eyes, dumpy wings",
-      "51",
-      "24"
-     ],
-     [
-      "Raspberry eyes, long wings",
-      "0",
-      "73"
-     ],
-     [
-      "Raspberry eyes, dumpy wings",
-      "0",
+      "Black, short",
+      "27",
+      "22",
+      "48",
       "26"
+     ],
+     [
+      "Tan, long",
+      "26",
+      "27",
+      "0",
+      "27"
+     ],
+     [
+      "Tan, short",
+      "23",
+      "26",
+      "0",
+      "24"
      ]
     ]
    }
@@ -216,7 +226,7 @@
         3
        ]
       },
-      "why": "2/3 is the rule for an autosomal F<sub>2</sub>, where 1/4 of the offspring are recessive and drop out. No F<sub>2</sub> daughter of cross 1 is plain."
+      "why": "2/3 is the rule for an autosomal F2, where 1/4 of the offspring are recessive and drop out. No F2 daughter of cross 1 is plain."
      },
      {
       "from": {
@@ -226,7 +236,7 @@
         4
        ]
       },
-      "why": "1/4 is the share among all F<sub>2</sub> beetles. You already know that this one is a female."
+      "why": "1/4 is the share among all F2 beetles. You already know that this one is a female."
      }
     ]
    }
@@ -262,11 +272,11 @@
     "mistakes": [
      {
       "value": 100.5,
-      "why": "That is a quarter of all 402 F<sub>2</sub> beetles. The question asks about the 204 females."
+      "why": "That is a quarter of all 402 F2 beetles. The question asks about the 204 females."
      },
      {
       "value": 102,
-      "why": "One half is the share of plain sons for the X-linked gene. An autosomal F<sub>2</sub> has 1/4 recessive."
+      "why": "One half is the share of plain sons for the X-linked gene. An autosomal F2 has 1/4 recessive."
      }
     ]
    }
@@ -306,22 +316,22 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "Which gene is X-linked, and how can you tell?",
+   "q": "Which gene is X-linked, and which brood shows it?",
    "stimulus": "x-linked-crosses-s2",
    "options": [
-    "Eye color: raspberry eyes appear in half the males and in no female",
-    "Wing shape: dumpy wings appear in both sexes, at about 1/4 of each",
-    "Both genes: the males have four phenotypes",
-    "Neither gene: both parents look wild-type"
+    "Body color, shown by brood 2: half the sons are tan and no daughter is",
+    "Body color, shown by brood 1: about half of the sons are tan",
+    "Wing length, shown by brood 2: short wings turn up in both sexes",
+    "Wing length, shown by brood 1: long and short wings are about 1:1"
    ],
    "correct": 0,
    "why": {
-    "correct": "Eye color: females 199 red to 0 raspberry, males 100 to 99. Wing shape: females 148 long to 51 dumpy, males 149 to 50, so 3:1 in each sex.",
+    "correct": "Compare daughters with sons, one gene at a time. Brood 2, body color: daughters 100 black to 0 tan, sons 49 to 51. In brood 1 both sexes are about 1:1, which an autosomal testcross would give too.",
     "options": [
-     "Right: each daughter gets the father's X<sup><i>R</i></sup>, while sons depend on the mother.",
-     "Equal shares in both sexes are the mark of an autosomal gene.",
-     "Four kinds of sons come from one X-linked and one autosomal gene. Check each gene on its own.",
-     "Parents can both look wild-type in either case. The split between the sexes tells you."
+     "Right: each daughter of brood 2 got X<sup><i>B</i></sup> from her black father, and the sons got no X from him.",
+     "Half of the daughters of brood 1 are tan as well, so that brood looks the same for an autosomal gene.",
+     "Equal shares in the two sexes, with a father who is recessive, do not point to the X.",
+     "A heterozygous mother and a recessive father give 1:1 wherever the gene is. Brood 2 gives wing length the same ratio in both sexes."
     ]
    }
   },
@@ -333,22 +343,22 @@
    "practice": "3",
    "level": "apply",
    "diff": 2,
-   "q": "What are the parents' genotypes?",
+   "q": "What are the genotypes of the female and of her <b>second</b> mate?",
    "stimulus": "x-linked-crosses-s2",
    "options": [
-    "X<sup><i>R</i></sup>X<sup><i>R</i></sup> <i>Dd</i> and X<sup><i>r</i></sup>Y <i>Dd</i>",
-    "X<sup><i>R</i></sup>X<sup><i>r</i></sup> <i>Dd</i> and X<sup><i>R</i></sup>Y <i>dd</i>",
-    "X<sup><i>R</i></sup>X<sup><i>r</i></sup> <i>Dd</i> and X<sup><i>R</i></sup>Y <i>Dd</i>",
-    "X<sup><i>R</i></sup>X<sup><i>r</i></sup> <i>DD</i> and X<sup><i>R</i></sup>Y <i>Dd</i>"
+    "X<sup><i>B</i></sup>X<sup><i>B</i></sup> <i>Ll</i> and X<sup><i>b</i></sup>0 <i>ll</i>",
+    "X<sup><i>B</i></sup>X<sup><i>b</i></sup> <i>Ll</i> and X<sup><i>b</i></sup>0 <i>ll</i>",
+    "X<sup><i>B</i></sup>X<sup><i>b</i></sup> <i>Ll</i> and X<sup><i>B</i></sup>0 <i>ll</i>",
+    "X<sup><i>B</i></sup>X<sup><i>b</i></sup> <i>LL</i> and X<sup><i>B</i></sup>0 <i>Ll</i>"
    ],
    "correct": 2,
    "why": {
-    "correct": "Take one gene at a time. Raspberry-eyed sons need X<sup><i>r</i></sup> from the mother, and red daughters need X<sup><i>R</i></sup> from the father. A 3:1 ratio for wings in both sexes needs two <i>Dd</i> parents.",
+    "correct": "She has tan sons, so she has X<sup><i>b</i></sup>, and she is black, so she also has X<sup><i>B</i></sup>. She has short-winged young, so she is <i>Ll</i>. Her second mate is black, X<sup><i>B</i></sup>0, and short-winged, <i>ll</i>.",
     "options": [
-     "The father had red eyes, so he is X<sup><i>R</i></sup>Y. This mother could not have raspberry-eyed sons.",
-     "The father had long wings, so he has a <i>D</i>. With <i>dd</i>, half the offspring would be dumpy.",
-     "Right: half the sons get X<sup><i>r</i></sup> from the mother, and <i>Dd</i> × <i>Dd</i> gives 1/4 dumpy.",
-     "Then no offspring could be <i>dd</i>, but 101 were dumpy."
+     "Then no son could be tan. She gave a tan allele to about half of her sons in both broods.",
+     "That is her first mate. The second one is black, and a male shows the one allele he has.",
+     "Right: the tan sons and short-winged young show what she carries, and his own phenotype shows what he has.",
+     "Then every offspring would have an <i>L</i> from her and long wings. About half have short ones."
     ]
    }
   },
@@ -360,10 +370,10 @@
    "practice": "2",
    "level": "apply",
    "diff": 2,
-   "q": "What fraction of the <b>sons</b> should have raspberry eyes and dumpy wings?",
+   "q": "What fraction of the <b>sons</b> of brood 2 should be tan with short wings?",
    "stimulus": "x-linked-crosses-s2",
    "why": {
-    "correct": "Among sons, 1/2 get X<sup><i>r</i></sup> and 1/4 are <i>dd</i>: $\\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{8}$. Here that is about 25 of 199, and 26 were seen."
+    "correct": "A son's X comes from his mother: 1/2 get X<sup><i>b</i></sup>. The wing gene is <i>Ll</i> × <i>ll</i>: 1/2 are <i>ll</i>. Multiply: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$. That is 25 of 100 sons, and 24 were seen."
    },
    "numeric": {
     "from": {
@@ -380,7 +390,7 @@
        "fn": "div",
        "args": [
         1,
-        4
+        2
        ]
       }
      ]
@@ -391,20 +401,20 @@
        "fn": "div",
        "args": [
         1,
-        16
+        8
        ]
       },
-      "why": "1/16 is the share among all offspring. The question is about the sons only."
+      "why": "1/8 is the share among all offspring of brood 2. The question is about the sons only."
      },
      {
       "from": {
        "fn": "div",
        "args": [
         1,
-        4
+        2
        ]
       },
-      "why": "1/4 is the share of sons with dumpy wings. Half of those have raspberry eyes."
+      "why": "1/2 is the share of sons that are tan. Half of those have short wings."
      }
     ]
    }
@@ -417,21 +427,21 @@
    "practice": "4",
    "level": "analyze",
    "diff": 3,
-   "q": "One red-eyed, long-winged daughter is picked at random. Write the setup for the chance that she is heterozygous for <b>both</b> genes, then give the answer.",
+   "q": "A black, long-winged daughter of brood 2 is picked at random and mated with a tan, short-winged male. Write the setup for the chance that her first offspring is tan with short wings, then give the answer.",
    "stimulus": "x-linked-crosses-s2",
    "why": {
-    "correct": "Eye gene: all daughters are red, and 1/2 are X<sup><i>R</i></sup>X<sup><i>r</i></sup>. Wing gene: among long-winged flies 2/3 are <i>Dd</i>. The genes are independent, so $\\frac{1}{2} \\times \\frac{2}{3} = \\frac{1}{3}$."
+    "correct": "She got X<sup><i>B</i></sup> from her father and X<sup><i>b</i></sup> from her mother with chance 1/2. If she has X<sup><i>b</i></sup>, half of her young are tan, sons and daughters alike, because the male is tan. She is <i>Ll</i> for certain, since her father was <i>ll</i>, so half are short-winged: $\\frac{1}{2} \\times \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{8}$."
    },
    "setup": {
-    "answer": "1/2 * 2/3",
+    "answer": "1/2 * 1/2 * 1/2",
     "mistakes": [
      {
       "expr": "1/2 * 1/2",
-      "why": "1/2 is the share of Dd among all offspring. She has long wings, so dd is ruled out and the chance is 2/3."
+      "why": "That takes it as certain that she carries the tan allele. Only half of the brood 2 daughters do, so multiply by another 1/2."
      },
      {
-      "expr": "2/3 * 2/3",
-      "why": "2/3 fits the wing gene. For the eye gene no daughter is left out, so half of the red-eyed daughters are carriers of r."
+      "expr": "1/2 * 1/2 * 2/3 * 1/2",
+      "why": "2/3 is for a child of two heterozygous parents. Her father had short wings, so a long-winged daughter is Ll for certain."
      }
     ],
     "then": {
@@ -448,8 +458,15 @@
        {
         "fn": "div",
         "args": [
-         2,
-         3
+         1,
+         2
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         1,
+         2
         ]
        }
       ]
@@ -463,7 +480,7 @@
          4
         ]
        },
-       "why": "Half of the red-eyed daughters have r, and two thirds of the long-winged ones have d. Multiply those."
+       "why": "That is the chance if she is known to carry the tan allele. She does with chance 1/2."
       }
      ]
     }
@@ -564,7 +581,7 @@
         8
        ]
       },
-      "why": "No third factor is needed: the hen gives Z to half her chicks, and the cock gives Z<sup><i>l</i></sup> to half of them."
+      "why": "No third factor is needed: the hen gives Z to half her chicks, and the cock gives a Z with l to half of them."
      }
     ]
    }
@@ -729,7 +746,7 @@
         ]
        ]
       },
-      "why": "That tests 3:1, the prediction for an autosomal gene. X-linked F<sub>2</sub> sons should be 1:1."
+      "why": "That tests 3:1, the prediction for an autosomal gene. X-linked F2 sons should be 1:1."
      },
      {
       "value": 2.88,
@@ -783,7 +800,7 @@
         16
        ]
       },
-      "why": "9/16 belongs to two autosomal genes with both parents heterozygous. Here the father gives X<sup><i>A</i></sup> to each daughter."
+      "why": "9/16 belongs to two autosomal genes with both parents heterozygous. Here the father gives an X with A to each daughter."
      }
     ]
    }
@@ -796,7 +813,7 @@
    "practice": "3",
    "level": "analyze",
    "diff": 3,
-   "q": "A true-breeding mutant female is crossed with a wild-type male. All the offspring of both sexes look wild-type. What can you conclude?",
+   "q": "In a species with XX females and XY males, a true-breeding mutant female is crossed with a wild-type male. All the offspring of both sexes look wild-type. What can you conclude?",
    "options": [
     "The gene is X-linked, because the mother's trait disappeared",
     "The mutant allele is recessive and not X-linked",

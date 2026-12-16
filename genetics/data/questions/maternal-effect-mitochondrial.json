@@ -270,7 +270,7 @@
     "mistakes": [
      {
       "value": 0,
-      "why": "All the F<sub>2</sub> are dark themselves, since their mothers are Dd. Their broods follow the F<sub>2</sub> females' own genotypes, and a quarter of them are dd."
+      "why": "All the F2 are dark themselves, since their mothers are Dd. Their broods follow the F2 females' own genotypes, and a quarter of them are dd."
      },
      {
       "value": 54,
@@ -512,10 +512,10 @@
    "practice": "5",
    "level": "analyze",
    "diff": 3,
-   "q": "Suppose instead that the trait were <b>autosomal</b> dominant and both I-2 and II-2 were heterozygous. What is the chance that all six of their children together would be affected?",
+   "q": "Suppose instead that the trait were <b>autosomal</b> dominant and I-2 were heterozygous. What is the chance that her three children and then the three children of II-2 would all be affected?",
    "stimulus": "maternal-effect-mitochondrial-s3",
    "why": {
-    "correct": "Each child would be affected with chance 1/2. Six out of six: $\\left(\\frac{1}{2}\\right)^{6} = \\frac{1}{64}$. The three unaffected children of II-4 would add another factor of 1/8."
+    "correct": "Each child of I-2 would be affected with chance 1/2. If II-2 is affected she is heterozygous too, so the same holds for each of hers. Six out of six: $\\left(\\frac{1}{2}\\right)^{6} = \\frac{1}{64}$. The three unaffected children of II-4 would add another factor of 1/8."
    },
    "numeric": {
     "from": {
@@ -540,7 +540,7 @@
         8
        ]
       },
-      "why": "That covers one family of three. There are two families, so multiply by 1/8 again."
+      "why": "That covers one family of three. There are two families of three, so multiply by 1/8 again."
      },
      {
       "from": {
@@ -589,33 +589,33 @@
    "practice": "2",
    "level": "apply",
    "diff": 3,
-   "q": "In a crop plant, a mitochondrial gene makes plants unable to form pollen (male-sterile). A dominant nuclear allele <i>R</i> restores the pollen. A male-sterile plant, <i>rr</i>, is pollinated by a plant that is <i>Rr</i>. What fraction of the offspring will make pollen?",
+   "q": "In a crop plant, a mitochondrial gene makes plants unable to form pollen (male-sterile). A dominant nuclear allele <i>R</i> restores the pollen. A male-sterile plant, <i>rr</i>, is pollinated by a plant that is <i>Rr</i>. One of the offspring does make pollen, and it is self-fertilized. What fraction of <b>its</b> offspring will make pollen?",
    "why": {
-    "correct": "All offspring get the mother's mitochondria, so each needs an <i>R</i> to make pollen. <i>rr</i> × <i>Rr</i> gives 1/2 <i>Rr</i>."
+    "correct": "The plant has its mother's mitochondria and makes pollen, so it must have an <i>R</i>. Its mother gave <i>r</i>, so it is <i>Rr</i>. Selfing passes on the same mitochondria and gives 3/4 with an <i>R</i>."
    },
    "numeric": {
     "from": {
      "fn": "crossProb",
      "args": [
-      "rr",
       "Rr",
-      "Rr"
+      "Rr",
+      "R_"
      ]
     },
     "mistakes": [
      {
-      "value": 0,
-      "why": "That would be right if the mitochondria were the whole story. Offspring with R can make pollen again."
+      "value": 1,
+      "why": "Having pollen does not cure the mitochondria. All the offspring inherit them, and the 1/4 that are rr cannot make pollen."
      },
      {
       "from": {
        "fn": "div",
        "args": [
-        3,
-        4
+        1,
+        2
        ]
       },
-      "why": "3/4 fits two heterozygous parents. The mother is rr."
+      "why": "1/2 is the share in the first cross, rr × Rr. The question is about the next generation, from selfing an Rr plant."
      }
     ]
    }
@@ -662,21 +662,21 @@
    "practice": "2",
    "level": "analyze",
    "diff": 3,
-   "q": "In a fly, females that are <i>gg</i> are healthy but every egg they lay dies, whatever the father is. A healthy <i>Gg</i> female is mated with a <i>gg</i> male. What happens?",
+   "q": "In a fly, <i>gg</i> females are healthy, but every egg they lay dies, whatever the father is. <i>gg</i> males are healthy and fertile. One pair has 60 healthy daughters. Later 29 of them lay only eggs that die, and the other 31 have living young. What were the parents?",
    "options": [
-    "All embryos live, and half of the daughters will be unable to have living young",
-    "Half the embryos die, since half are <i>gg</i>",
-    "The embryos die, since their father is <i>gg</i>",
-    "Half the embryos die, and the rest have living young"
+    "A <i>Gg</i> mother and a <i>gg</i> father",
+    "A <i>Gg</i> mother and a <i>Gg</i> father",
+    "A <i>gg</i> mother and a <i>Gg</i> father",
+    "A <i>GG</i> mother and a <i>gg</i> father"
    ],
    "correct": 0,
    "why": {
-    "correct": "Ask two questions. Do these eggs live? Look at the mother: <i>Gg</i>, so yes. Will the daughters have living young? Look at the daughters: 1/2 are <i>Gg</i> and 1/2 are <i>gg</i>.",
+    "correct": "About half of the daughters are <i>gg</i>, so the cross is <i>Gg</i> × <i>gg</i>. The pair has living daughters, so the mother cannot be the <i>gg</i> parent.",
     "options": [
-     "Right: the mother's <i>G</i> supplies every egg. The <i>gg</i> daughters are the ones with a problem.",
-     "The embryo's genotype does not matter here. The mother stocked the egg, and she has <i>G</i>.",
-     "The father adds nothing to the egg's stock.",
-     "The <i>gg</i> embryos live. Half of the daughters, the <i>gg</i> ones, will lose their own eggs later."
+     "Right: half of the daughters are <i>gg</i>, and her <i>G</i> stocked every egg, so all of them lived.",
+     "Then about 1/4 of the daughters, 15 of 60, would be <i>gg</i>. With 29, that does not fit.",
+     "The ratio would fit, but all the eggs of a <i>gg</i> mother die. She would have no daughters.",
+     "Then all the daughters would be <i>Gg</i> and have living young."
     ]
    }
   },
