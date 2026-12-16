@@ -1,0 +1,46 @@
+<p>Go back to the buckwheat cross from the last topic. The order was <i>E</i>, <i>R</i>, <i>K</i>, with 12% recombinants in the first interval and 20% in the second. Among 2,000 offspring, 29 were double crossovers. Is 29 what you would expect? This page answers that with two short calculations, and then uses the same idea to fix long map distances.</p>
+
+<h2>How many doubles to expect</h2>
+<p>Suppose a crossover in one interval had no effect on the other. Then the product rule applies. The chance of a crossover in both is the chance in the first times the chance in the second:</p>
+<p>$$\text{expected doubles} = r_1 \times r_2 \times \text{offspring}$$</p>
+<p>Here <i>r</i><sub>1</sub> and <i>r</i><sub>2</sub> are the two recombination frequencies, with the double crossovers included in each.</p>
+<div class="worked"><p><b>Worked problem: interference in the buckwheat cross.</b></p>
+<p><b>1. Expected doubles:</b> $0.12 \times 0.20 \times 2000 = 48$.</p>
+<p><b>2. Seen:</b> $15 + 14 = 29$.</p>
+<p><b>3. Seen over expected:</b> $29/48 = 0.60$. This is the <b>coefficient of coincidence</b>.</p>
+<p><b>4. One minus that:</b> $1 - 0.60 = 0.40$. This is the <b>interference</b>.</p>
+<p><b>In words:</b> 60% of the expected double crossovers took place, and 40% are missing.</p></div>
+<figure id="fig-crowding" data-fig="interference-crowding"><figcaption>Interference is about crossovers close together. Far enough away, a second crossover is no longer affected.</figcaption></figure>
+
+<h2>What the number means</h2>
+<table class="compare"><thead><tr><th>Interference</th><th>Doubles seen</th><th>Meaning</th></tr></thead><tbody>
+<tr><th>1</th><td>None</td><td>Complete: one crossover shuts out another nearby</td></tr><tr><th>Between 0 and 1</th><td>Fewer than expected</td><td>The usual case</td></tr><tr><th>0</th><td>As many as expected</td><td>Crossovers in the two intervals are independent</td></tr><tr><th>Below 0</th><td>More than expected</td><td>Uncommon; first suspect a small sample</td></tr></tbody></table>
+<p>Most species show interference, and it is stronger for intervals that lie close together. In the worm <i>Caenorhabditis elegans</i> it is nearly complete: each pair of homologs usually has just one crossover. How one crossover signals to the rest of the chromosome is still being studied.</p>
+<p>Do not read much into a value that rests on two or three double crossovers. If 2 are expected and 1 is seen, interference comes out as 0.5, but seeing 1 or 3 could be luck.</p>
+
+<h2>Predicting offspring with interference</h2>
+<p>The last topic predicted eight classes from a map by multiplying. That gives the right answer only when interference is 0. With interference, work from the doubles outward.</p>
+<div class="worked"><p><b>Worked problem: from a map and an interference.</b> The map is <i>A</i>, 10 cM, <i>B</i>, 20 cM, <i>C</i>, and interference is 0.4. How many offspring of each kind do you expect among 1,000 from a testcross?</p>
+<p><b>1. Doubles first.</b> With no interference: $0.10 \times 0.20 \times 1000 = 20$. Only 60% happen: $0.6 \times 20 = 12$.</p>
+<p><b>2. Singles, first interval.</b> The 10 cM means 100 recombinants, doubles included. Singles: $100 - 12 = 88$.</p>
+<p><b>3. Singles, second interval.</b> $200 - 12 = 188$.</p>
+<p><b>4. Parentals are the rest.</b> $1000 - 12 - 88 - 188 = 712$.</p>
+<p><b>5. Split each into two classes:</b> 6 and 6, 44 and 44, 94 and 94, 356 and 356. They add to 1,000.</p></div>
+<p>Compare the answer with the prediction for zero interference: 20, 80, 180 and 720. The map distances are the same in both. Interference changes how the recombinants are divided between singles and doubles.</p>
+
+<h2>Long distances and mapping functions</h2>
+<p>Doubles also explain why recombination frequency stops being a good ruler over long distances. When only two genes are scored, a gamete with two crossovers between them looks parental. Both exchanges go uncounted.</p>
+<figure id="fig-curve" data-fig="interference-curve"><figcaption>Up to about 10 cM the curves follow the line, and 1% means 1 cM. Farther apart, counts fall behind the true distance.</figcaption></figure>
+<p>A <b>mapping function</b> is a formula that estimates how many crossovers were hidden and turns a recombination frequency into a better distance. Two are in common use:</p>
+<ul><li><b>Haldane's</b> assumes no interference: distance in cM $= -50 \ln(1 - 2r)$.</li><li><b>Kosambi's</b> assumes interference that is strong at short range and fades with distance: distance in cM $= 25 \ln\frac{1 + 2r}{1 - 2r}$.</li></ul>
+<div class="worked"><p><b>Worked problem: correcting a long distance.</b> Two genes show 32% recombinants. What does each function say?</p>
+<p><b>1. Haldane:</b> $1 - 2(0.32) = 0.36$. The natural logarithm of 0.36 is $-1.022$. Distance: $-50 \times (-1.022) = 51$ cM.</p>
+<p><b>2. Kosambi:</b> $1.64/0.36 = 4.56$. The natural logarithm is 1.516. Distance: $25 \times 1.516 = 38$ cM.</p>
+<p><b>3. Compare.</b> Both are more than 32. Kosambi's is smaller, because with interference fewer doubles were hidden.</p></div>
+<p>If a gene between the two is available, use it. Adding two short intervals measures what a function can only estimate.</p>
+
+<h2>Slips to watch for</h2>
+<ul><li><b>Stopping at the coefficient of coincidence.</b> Interference is 1 minus it. Check your words: a high interference goes with few doubles.</li>
+<li><b>Leaving the doubles out of <i>r</i><sub>1</sub> and <i>r</i><sub>2</sub>.</b> Then the expected number is too small and the interference too low.</li>
+<li><b>Using percents.</b> Multiply 0.12 by 0.20, not 12 by 20.</li>
+<li><b>Expecting a whole number.</b> 2.4 expected doubles is fine. It is an average over many samples.</li></ul>

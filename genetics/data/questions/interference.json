@@ -1,0 +1,869 @@
+{
+ "stimuli": {
+  "interference-s1": {
+   "kind": "quantitative",
+   "title": "Four regions of a plant genome",
+   "invented": true,
+   "text": "Each row is a three-point testcross in one region. The recombination frequencies are for the two neighboring intervals, with double crossovers included.",
+   "table": {
+    "caption": "Double crossovers in four regions (invented data for practice)",
+    "cols": [
+     "Region",
+     "Interval 1",
+     "Interval 2",
+     "Offspring",
+     "Double crossovers seen"
+    ],
+    "rows": [
+     [
+      "A",
+      "0.10",
+      "0.15",
+      "2,000",
+      "30"
+     ],
+     [
+      "B",
+      "0.08",
+      "0.25",
+      "1,500",
+      "12"
+     ],
+     [
+      "C",
+      "0.06",
+      "0.10",
+      "4,000",
+      "36"
+     ],
+     [
+      "D",
+      "0.05",
+      "0.04",
+      "5,000",
+      "0"
+     ]
+    ]
+   }
+  },
+  "interference-s2": {
+   "kind": "quantitative",
+   "title": "A testcross in safflower",
+   "invented": true,
+   "text": "A safflower plant heterozygous for three linked genes, <i>J</i>, <i>M</i> and <i>T</i>, was testcrossed. The genes are in alphabetical order, not map order.",
+   "table": {
+    "caption": "2,500 testcross offspring (invented data for practice)",
+    "cols": [
+     "Gamete",
+     "Offspring"
+    ],
+    "rows": [
+     [
+      "<i>J M t</i>",
+      "941"
+     ],
+     [
+      "<i>j m T</i>",
+      "923"
+     ],
+     [
+      "<i>J m T</i>",
+      "195"
+     ],
+     [
+      "<i>j M t</i>",
+      "191"
+     ],
+     [
+      "<i>J m t</i>",
+      "121"
+     ],
+     [
+      "<i>j M T</i>",
+      "115"
+     ],
+     [
+      "<i>J M T</i>",
+      "8"
+     ],
+     [
+      "<i>j m t</i>",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-interference-1",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does an interference of 0.3 between two intervals tell you?",
+   "options": [
+    "30% of the offspring are double crossovers",
+    "30% of the gametes had no crossover in either interval",
+    "30% of the expected double crossovers did not happen",
+    "Crossovers are 30% less common in the second interval than in the first"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Interference is 1 minus (doubles seen ÷ doubles expected). At 0.3, 70% of the expected doubles were seen and 30% were missing.",
+    "options": [
+     "Double crossovers are usually a few percent at most. Interference is a share of the expected number.",
+     "That would describe the parental types.",
+     "Right: it compares the number seen with the number expected from independent crossovers.",
+     "It compares doubles with their expected number, not one interval with the other."
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-2",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "interference-s1",
+   "q": "How many double crossovers are expected in region B if the two intervals are independent?",
+   "why": {
+    "correct": "Multiply the two recombination frequencies and the number of offspring: $0.08 \\times 0.25 \\times 1500 = 30$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "expectedDco",
+     "args": [
+      1500,
+      0.08,
+      0.25
+     ]
+    },
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 495,
+      "why": "That adds the frequencies, 0.33, and multiplies by 1,500. A double needs both, so multiply them."
+     },
+     {
+      "value": 12,
+      "why": "That is the number seen. The question asks for the number expected."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-3",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "interference-s1",
+   "q": "What is the interference in region B?",
+   "why": {
+    "correct": "Expected: 30. Seen: 12. Coincidence: $12/30 = 0.4$. Interference: $1 - 0.4 = 0.6$. So 60% of the expected doubles are missing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "interference",
+     "args": [
+      12,
+      1500,
+      0.08,
+      0.25
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "value": 0.4,
+      "why": "That is the coefficient of coincidence, the share that did happen. Subtract it from 1."
+     },
+     {
+      "value": 18,
+      "why": "That is the number of missing doubles. Divide it by the 30 expected."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-4",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "interference-s1",
+   "q": "What is unusual about region C?",
+   "options": [
+    "Crossovers block each other there more strongly than in the other regions",
+    "The genes there assort independently, so doubles are common",
+    "Its double crossovers were counted twice, which makes 36 impossible",
+    "One crossover there goes with more crossovers nearby than chance predicts"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Expected: $0.06 \\times 0.10 \\times 4000 = 24$. Seen: 36. Coincidence is 1.5 and interference is $1 - 1.5 = -0.5$. Negative interference is uncommon, and small samples can imitate it, but the arithmetic allows it.",
+    "options": [
+     "Then fewer doubles than expected would be seen. Region C has more.",
+     "The intervals are 6 and 10 cM, so the genes are linked.",
+     "More doubles than expected is possible. It means a negative value of interference.",
+     "Right: 36 seen against 24 expected gives negative interference."
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-5",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "interference-s1",
+   "q": "Regions A and D have interference of 0 and 1. Which statement is right?",
+   "options": [
+    "In A crossovers do not take place; in D each gamete has at least one",
+    "In A one crossover shuts out the other; in D the two are independent",
+    "In A crossovers are independent; in D one shuts out the other",
+    "In both regions the intervals are too short for a double crossover"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In A, $0.10 \\times 0.15 \\times 2000 = 30$ were expected and 30 were seen. In D, $0.05 \\times 0.04 \\times 5000 = 10$ were expected and none were seen. With 10 expected, zero is very unlikely to be chance.",
+    "options": [
+     "A has 10% and 15% recombinants. Interference does not measure how many crossovers there are.",
+     "The two are switched. Zero interference means independence.",
+     "Right: 30 of 30 expected were seen in A, and 0 of 10 in D.",
+     "Region A had 30 double crossovers."
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-6",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "interference-s2",
+   "q": "How many double crossovers would you expect if crossovers in the two intervals were independent?",
+   "why": {
+    "correct": "The doubles are <i>J M T</i> and <i>j m t</i>, so the order is <i>J</i>, <i>T</i>, <i>M</i>. <i>J</i> to <i>T</i>: $(195 + 191 + 14)/2500 = 0.16$. <i>T</i> to <i>M</i>: $(121 + 115 + 14)/2500 = 0.10$. Expected: $0.16 \\times 0.10 \\times 2500 = 40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "threePoint",
+     "args": [
+      [
+       [
+        "J M t",
+        941
+       ],
+       [
+        "j m T",
+        923
+       ],
+       [
+        "J m T",
+        195
+       ],
+       [
+        "j M t",
+        191
+       ],
+       [
+        "J m t",
+        121
+       ],
+       [
+        "j M T",
+        115
+       ],
+       [
+        "J M T",
+        8
+       ],
+       [
+        "j m t",
+        6
+       ]
+      ]
+     ],
+     "pick": "expectedDco"
+    },
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2500,
+        {
+         "fn": "div",
+         "args": [
+          386,
+          2500
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          236,
+          2500
+         ]
+        }
+       ]
+      },
+      "why": "You left the double crossovers out of the two recombination frequencies. Add the 14 to each interval."
+     },
+     {
+      "value": 14,
+      "why": "That is the number seen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-7",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "interference-s2",
+   "q": "What is the interference?",
+   "why": {
+    "correct": "14 doubles were seen and 40 expected. Coincidence is $14/40 = 0.35$, and interference is $1 - 0.35 = 0.65$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "threePoint",
+     "args": [
+      [
+       [
+        "J M t",
+        941
+       ],
+       [
+        "j m T",
+        923
+       ],
+       [
+        "J m T",
+        195
+       ],
+       [
+        "j M t",
+        191
+       ],
+       [
+        "J m t",
+        121
+       ],
+       [
+        "j M T",
+        115
+       ],
+       [
+        "J M T",
+        8
+       ],
+       [
+        "j m t",
+        6
+       ]
+      ]
+     ],
+     "pick": "interference"
+    },
+    "prob": false,
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "threePoint",
+       "args": [
+        [
+         [
+          "J M t",
+          941
+         ],
+         [
+          "j m T",
+          923
+         ],
+         [
+          "J m T",
+          195
+         ],
+         [
+          "j M t",
+          191
+         ],
+         [
+          "J m t",
+          121
+         ],
+         [
+          "j M T",
+          115
+         ],
+         [
+          "J M T",
+          8
+         ],
+         [
+          "j m t",
+          6
+         ]
+        ]
+       ],
+       "pick": "coincidence"
+      },
+      "why": "That is the coefficient of coincidence. Interference is 1 minus it."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "div",
+         "args": [
+          14,
+          2500
+         ]
+        }
+       ]
+      },
+      "why": "You subtracted the share of all offspring. Compare the 14 doubles with the 40 expected, not with 2,500."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-8",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "interference-s2",
+   "q": "Suppose the map distances stayed the same but interference were 0. How would the classes change?",
+   "options": [
+    "More doubles, more singles in both intervals, fewer parentals",
+    "More doubles, with the other three kinds unchanged",
+    "Fewer doubles, fewer singles in both intervals, more parentals",
+    "More doubles, fewer singles in both intervals, more parentals"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The recombinants in the first interval stay at 400. If 40 of them are doubles instead of 14, only 360 are singles. The second interval goes from 236 to 210. Parentals: $2500 - 40 - 360 - 210 = 1890$, up from 1,864.",
+    "options": [
+     "More singles would raise the map distances, and those are fixed.",
+     "The total is fixed at 2,500, so something has to give.",
+     "Without interference the doubles rise to the expected 40.",
+     "Right: 40 doubles, 360 and 210 singles, and 1,890 parentals."
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-9",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "interference-s2",
+   "q": "A second testcross of the same plant gives 5,000 offspring with the same distances and the same interference. How many double crossovers should there be?",
+   "why": {
+    "correct": "Independent crossovers would give $0.16 \\times 0.10 \\times 5000 = 80$. With interference 0.65, 35% of them happen: $0.35 \\times 80 = 28$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      5000,
+      0.16,
+      0.1,
+      0.35
+     ]
+    },
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 80,
+      "why": "That is the number expected with no interference. Only 35% of those happen."
+     },
+     {
+      "value": 52,
+      "why": "That multiplies 80 by the interference. Interference is the share that is missing."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-10",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A map has intervals of 12 cM and 10 cM, with an interference of 0.5. Among 1,000 testcross offspring, how many have a crossover in the 12 cM interval only?",
+   "why": {
+    "correct": "Expected doubles: $0.12 \\times 0.10 \\times 1000 = 12$. With interference 0.5, 6 happen. All recombinants in the 12 cM interval: 120. Singles: $120 - 6 = 114$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      120,
+      6
+     ]
+    },
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That is every offspring with a crossover in that interval, doubles included. Subtract the doubles."
+     },
+     {
+      "value": 108,
+      "why": "That subtracts 12 doubles, the number expected with no interference. Only half of them happen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-11",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Interference is complete across two neighboring intervals of 7 cM and 9 cM. What percent of testcross offspring are recombinant for the two outer genes?",
+   "why": {
+    "correct": "With no double crossovers, none of the recombinants are hidden. Every crossover in either interval makes the outer genes recombinant: $7 + 9 = 16\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      7,
+      9
+     ]
+    },
+    "unit": "%",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        16,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          0.63
+         ]
+        }
+       ]
+      },
+      "why": "That removes the doubles expected with no interference. With complete interference there are none to remove."
+     },
+     {
+      "value": 0.63,
+      "why": "That is the product of the two frequencies, the doubles expected with no interference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-12",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two intervals have recombination frequencies of 0.20 and 0.15. Among 1,200 offspring, 18 are double crossovers. Write the setup for the coefficient of coincidence, then give the answer.",
+   "why": {
+    "correct": "Expected doubles: $0.20 \\times 0.15 \\times 1200 = 36$. Coincidence: $18/36 = 0.5$. Half of the expected doubles took place."
+   },
+   "setup": {
+    "answer": "18/(0.20 * 0.15 * 1200)",
+    "mistakes": [
+     {
+      "expr": "(0.20 * 0.15 * 1200)/18",
+      "why": "That is upside down. Seen goes over expected."
+     },
+     {
+      "expr": "18/((0.20 + 0.15) * 1200)",
+      "why": "The expected frequency of both is a product, not a sum."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "coincidence",
+      "args": [
+       18,
+       1200,
+       0.2,
+       0.15
+      ]
+     },
+     "prob": false,
+     "mistakes": [
+      {
+       "value": 2,
+       "why": "That is expected over seen. Turn it over."
+      }
+     ]
+    },
+    "units": [
+     "offspring"
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-13",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student works out each recombination frequency from the single crossovers alone and forgets the doubles. What happens to the interference?",
+   "options": [
+    "It comes out too high, because the expected number of doubles is too large",
+    "It does not change, because the same slip is made in both intervals",
+    "It comes out too low, because the expected number of doubles is too small",
+    "It becomes exactly zero, because the doubles are no longer counted"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Both frequencies are too small, so their product is too small. Then doubles seen ÷ doubles expected is too large, and 1 minus it is too low.",
+    "options": [
+     "Leaving out offspring makes both frequencies smaller, not larger.",
+     "Both slips push the expected number the same way, down.",
+     "Right: a smaller expected number makes seen ÷ expected too large.",
+     "The doubles are still on top of the fraction. Nothing makes it 1."
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-14",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Two genes show 35% recombinants in a testcross. Haldane's mapping function assumes no interference: distance in cM is $-50 \\ln(1 - 2r)$. What distance does it give?",
+   "why": {
+    "correct": "$1 - 2(0.35) = 0.30$. The natural logarithm of 0.30 is $-1.204$. Then $-50 \\times (-1.204) = 60.2$ cM. The direct count misses a large share of the crossovers."
+   },
+   "numeric": {
+    "from": {
+     "fn": "haldane",
+     "args": [
+      0.35
+     ]
+    },
+    "unit": "cM",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 35,
+      "why": "That reads 35% as 35 cM. At this range many crossovers are hidden, which is what the function corrects."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -50,
+        {
+         "fn": "div",
+         "args": [
+          -0.4307829160924543,
+          1
+         ]
+        }
+       ]
+      },
+      "why": "You used $1 - r$ inside the logarithm. The formula has $1 - 2r$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-15",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "Two genes are 40 cM apart on a map built from short intervals. With no interference, Haldane's function gives $r = \\frac{1}{2}(1 - e^{-2d})$, with <i>d</i> = 0.40. What percent of testcross offspring should be recombinant?",
+   "why": {
+    "correct": "$e^{-0.80} = 0.449$. Then $\\frac{1}{2}(1 - 0.449) = 0.275$. So about 27.5% of offspring are recombinant, well below 40%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "haldaneR",
+       "args": [
+        40
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is the map distance. Double crossovers hide some recombinants, so the count is lower."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        200,
+        {
+         "fn": "haldaneR",
+         "args": [
+          40
+         ]
+        }
+       ]
+      },
+      "why": "You left out the factor of 1/2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-16",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "For the same 30% recombinants, Kosambi's function gives 34.7 cM and Haldane's gives 45.8 cM. Why is Kosambi's distance shorter?",
+   "options": [
+    "It assumes that crossovers are more frequent near the centromere",
+    "It counts recombinant offspring, while Haldane's counts meioses",
+    "It is meant for physical distance, which is shorter than genetic distance",
+    "It assumes interference, so fewer crossovers are hidden in double exchanges"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A mapping function adds back the crossovers that a direct count misses. If one crossover makes another less likely, as in most species, there are fewer doubles to add back.",
+    "options": [
+     "Neither function uses the position on the chromosome.",
+     "Both start from the same 30% recombinant offspring.",
+     "Both give genetic distances in cM.",
+     "Right: fewer hidden crossovers need a smaller correction."
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-17",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a small cross, 1.5 double crossovers are expected and 3 are seen. A student reports strong negative interference. What is the best reply?",
+   "options": [
+    "The report is right, since 3 is twice the expected number",
+    "The report is wrong, since interference has no negative values",
+    "The numbers are too small to tell that from chance",
+    "The student should use the single crossovers to find the value instead"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Interference from a handful of doubles is unreliable. With 1.5 expected, seeing 3 or more happens in about one sample in five. Score far more offspring before making a claim.",
+    "options": [
+     "The ratio is 2, but with so few offspring a ratio of 2 is ordinary luck.",
+     "It can be negative when more doubles are seen than expected.",
+     "Right: 3 when 1.5 are expected happens often.",
+     "The singles set the expected number. The doubles are what is being tested."
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-18",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about the coefficient of coincidence are true? Select all that apply.",
+   "options": [
+    "It is 0 when no double crossovers are seen",
+    "It can be greater than 1",
+    "It is the share of offspring that are double crossovers",
+    "It is the sum of the two map distances",
+    "It rises as interference gets stronger"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The coefficient of coincidence is doubles seen ÷ doubles expected. Interference is 1 minus it.",
+    "options": [
+     "True: 0 divided by the expected number is 0, and interference is 1.",
+     "True: that means more doubles than expected and negative interference.",
+     "False: it compares the doubles seen with the doubles expected.",
+     "False: that is the length of the region.",
+     "False: the two add to 1, so one falls as the other rises."
+    ]
+   }
+  },
+  {
+   "id": "gen-interference-19",
+   "unit": "linkage-mapping",
+   "topic": "interference",
+   "type": "order",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the steps for finding interference in order.",
+   "options": [
+    "Find both recombination frequencies, with the doubles in each",
+    "Multiply the two frequencies",
+    "Multiply by the number of offspring to get the expected doubles",
+    "Divide the doubles seen by the doubles expected",
+    "Subtract the result from 1"
+   ],
+   "why": {
+    "correct": "The most common slip is in the first step. If the doubles are left out of the frequencies, every later number is off."
+   }
+  }
+ ]
+}
