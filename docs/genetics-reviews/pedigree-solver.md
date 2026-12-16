@@ -56,4 +56,6 @@ difference I could tell from noise, so neither was kept. Measure again on a quie
 ## Left
 - **No way in from Chapter 5:** the tool is listed on the Chapter 3 page only, and nothing links to `?x=1`. Not this tool's files.
 - Test yourself on a phone on its side still has to be scrolled.
+- Not compared side by side with Water pollution: the preview shows its Premium card. Compared at 390 and 1440 with Cross
+  Builder, which its own review matched to Water pollution.
 - Not tested: a real phone, Safari, Firefox, a real screen reader, students. The review scripts are not in the repo.
