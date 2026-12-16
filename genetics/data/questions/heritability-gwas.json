@@ -67,12 +67,11 @@
    "kind": "quantitative",
    "title": "An association study in horses",
    "invented": true,
-   "text": "A genome-wide association study compared 2,500 horses with an itchy skin condition (cases) and 2,500 without it (controls). One million SNPs were tested, with a significance threshold of $5 \\times 10^{-8}$. Four of them are shown.",
+   "text": "A genome-wide association study compared 2,500 horses with an itchy skin condition (cases) and 2,500 without it (controls). One million SNPs were tested, with a significance threshold of $5 \\times 10^{-8}$. Four of them are shown. SNPs 1 and 2 are on chromosome 4, at bases 41,200,000 and 41,236,000. SNP 3 is on chromosome 9 and SNP 4 on chromosome 15.",
    "table": {
     "caption": "Frequency of one allele of each SNP (invented data for practice)",
     "cols": [
      "SNP",
-     "Chromosome and position",
      "Cases",
      "Controls",
      "p value"
@@ -80,28 +79,24 @@
     "rows": [
      [
       "1",
-      "4: 41,200,000",
       "0.360",
       "0.300",
       "$2 \\times 10^{-10}$"
      ],
      [
       "2",
-      "4: 41,236,000",
       "0.355",
       "0.300",
       "$5 \\times 10^{-9}$"
      ],
      [
       "3",
-      "9: 8,750,000",
       "0.120",
       "0.100",
       "0.001"
      ],
      [
       "4",
-      "15: 60,100,000",
       "0.481",
       "0.479",
       "0.84"
@@ -111,31 +106,31 @@
   },
   "heritability-gwas-s4": {
    "kind": "quantitative",
-   "title": "Twins and three conditions",
+   "title": "Twins and other siblings",
    "invented": true,
-   "text": "For each condition, researchers found twins with it and asked how often the other twin had it as well. That share is the concordance. All pairs grew up together.",
+   "text": "For each condition, researchers found children with it and asked how often a twin had it as well. They then asked the same about a sibling born at least three years earlier or later. All of the children grew up with their own families.",
    "table": {
-    "caption": "Concordance in twin pairs (invented data for practice)",
+    "caption": "Share of co-twins or siblings who also have the condition (invented data for practice)",
     "cols": [
-     "Condition",
-     "Identical twins",
-     "Fraternal twins"
+     "Relative of an affected child",
+     "Condition X",
+     "Condition Y"
     ],
     "rows": [
      [
-      "1",
-      "46%",
+      "Identical twin",
+      "48%",
+      "74%"
+     ],
+     [
+      "Fraternal twin",
+      "11%",
+      "70%"
+     ],
+     [
+      "Sibling born 3 or more years apart",
+      "10%",
       "9%"
-     ],
-     [
-      "2",
-      "91%",
-      "89%"
-     ],
-     [
-      "3",
-      "12%",
-      "11%"
      ]
     ]
    }
@@ -653,23 +648,23 @@
    "type": "single",
    "practice": "3",
    "level": "analyze",
-   "diff": 1,
-   "q": "For which condition is there the best evidence that genetic differences matter?",
+   "diff": 2,
+   "q": "Which comparison is the best evidence that genetic differences matter for Condition X?",
    "stimulus": "heritability-gwas-s4",
    "why": {
-    "correct": "Compare identical with fraternal twins. A high value alone can come from a shared environment.",
+    "correct": "Change one thing at a time. Both kinds of twin share a pregnancy, a home and an age. They differ in how many alleles they share.",
     "options": [
-     "Right: identical twins share all of their alleles and match far more often than fraternal twins do.",
-     "Concordance is high for both kinds of twin. Sharing more alleles made almost no difference.",
-     "Concordance is low and nearly equal in both kinds of twin.",
-     "What counts is the gap between the two kinds of twin. It is 37 points for one and 2 for the other."
+     "Right: the surroundings are similar for both, so the extra matches point to the extra shared alleles.",
+     "These differ in two ways at once: in shared alleles, and in sharing an age and a pregnancy.",
+     "Both share half of their alleles on average, so this pair tests the effect of being the same age.",
+     "Two conditions can differ for many reasons. The test is between kinds of relative for one condition."
     ]
    },
    "options": [
-    "Condition 1",
-    "Condition 2",
-    "Condition 3",
-    "Conditions 1 and 2 about equally"
+    "Identical twins with fraternal twins, 48% against 11%",
+    "Identical twins with siblings born years apart, 48% against 10%",
+    "Fraternal twins with siblings born years apart, 11% against 10%",
+    "Condition X with Condition Y in identical twins, 48% against 74%"
    ],
    "correct": 0
   },
@@ -681,22 +676,22 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "What is the most likely explanation for Condition 2?",
+   "q": "For Condition Y, fraternal twins match in 70% of cases and siblings born years apart in 9%. What is the most likely explanation?",
    "stimulus": "heritability-gwas-s4",
    "why": {
-    "correct": "High and equal concordance points to something twins share whatever their genes: here, the home.",
+    "correct": "Fraternal twins and other siblings are alike in shared alleles, one half on average. What sets twins apart is timing: the same womb, the same age, the same exposures.",
     "options": [
-     "Right: both kinds of twin share the exposure, so both match.",
-     "Fraternal twins would then match in about half of the pairs, not 89%.",
-     "Fraternal twins would then match in about a quarter of the pairs.",
-     "Separate rare events would almost never hit both twins."
+     "Right: an exposure that strikes at one age hits both twins, and misses a sibling of another age.",
+     "Each fraternal twin comes from its own egg and sperm, so they share half on average, like any siblings.",
+     "Then about half of the siblings of any age would be affected, not 70% and 9%.",
+     "New mutations are rare events. Two separate ones in the same pair would almost never happen."
     ]
    },
    "options": [
-    "An infection that spreads easily to children in the same home",
-    "A dominant allele with complete penetrance in those who have it",
-    "A recessive allele for which both of the parents are carriers",
-    "A new mutation that arises separately in each affected twin"
+    "Twins meet the same exposures at the same age, as with an infection",
+    "Fraternal twins share more of their alleles than other siblings do",
+    "A dominant allele with complete penetrance came from one parent",
+    "A new mutation arises in both members of most fraternal pairs"
    ],
    "correct": 0
   },
@@ -708,12 +703,12 @@
    "practice": "1",
    "level": "analyze",
    "diff": 3,
-   "q": "The identical twins' concordance for Condition 1 is 46%. What follows from its being below 100%?",
+   "q": "The figure for identical twins and Condition X is 48%. What follows from its being below 100%?",
    "stimulus": "heritability-gwas-s4",
    "why": {
     "correct": "Identical twins who differ show the effect of environment and chance, with the genotype held constant.",
     "options": [
-     "Right: the twins have the same alleles, and more than half of the co-twins are unaffected.",
+     "Right: the twins inherited the same alleles, and more than half of the co-twins are unaffected.",
      "Concordance is a share of pairs. It does not split the cause within one person.",
      "Heritability is estimated by comparing the two kinds of twin, not read off one of them.",
      "Identical twins come from one zygote, so all pairs share their alleles."
@@ -721,8 +716,8 @@
    },
    "options": [
     "Something other than inherited DNA sequence affects who becomes ill",
-    "The genes account for 46% of the illness in each person who has it",
-    "The heritability of the condition is 0.46 in this group of twins",
+    "The genes account for 48% of the illness in each person who has it",
+    "The heritability of the condition is 0.48 in this group of twins",
     "Fewer than half of the identical pairs inherited the same alleles"
    ],
    "correct": 0

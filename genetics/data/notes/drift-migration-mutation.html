@@ -21,11 +21,11 @@
 <p>The number that matters is not how many animals you can count. The <b>effective population size</b>, $N_e$, is the size of an ideal population that would drift as fast as the real one. It is smaller than the head count when few animals breed, when one sex is rare, or when numbers crash now and then. With unequal numbers of breeding males and females:</p>
 <p>$$N_e = \frac{4 N_m N_f}{N_m + N_f}$$</p>
 <div class="worked">
-<p><b>Worked problem: an elk herd.</b> In a fenced reserve, 4 bulls father all the calves of 60 cows. Heterozygosity is 0.40. What do you expect after 5 generations?</p>
-<p><b>1. Effective size.</b> $N_e = \frac{4 \times 4 \times 60}{64} = 15$. The 64 adults drift like 15.</p>
-<p><b>2. Kept each generation.</b> $1 - \frac{1}{30} = 0.967$.</p>
-<p><b>3. Five generations.</b> $0.40 \times 0.967^5 = 0.40 \times 0.844 = 0.34$.</p>
-<p><b>4. Compare.</b> With 32 bulls and 32 cows, $N_e$ would be 64 and the value 0.38.</p>
+<p><b>Worked problem: how many males?</b> A hatchery breeds a rare river fish. It keeps 36 females and wants to lose no more than 1% of heterozygosity in a generation. How many males must breed?</p>
+<p><b>1. Size needed.</b> The loss is $\frac{1}{2N_e}$. For 0.01, $N_e$ must be 50.</p>
+<p><b>2. Solve for males.</b> $\frac{4 \times N_m \times 36}{N_m + 36} = 50$, so $144 N_m = 50 N_m + 1800$ and $N_m = \frac{1800}{94} = 19.1$. Round up to 20.</p>
+<p><b>3. Check.</b> $\frac{4 \times 20 \times 36}{56} = 51.4$, a loss of 0.97%. Good.</p>
+<p><b>4. What if only 6 males breed?</b> $N_e = \frac{4 \times 6 \times 36}{42} = 20.6$, and each generation keeps $1 - \frac{1}{41.1} = 0.976$. Over 8 generations, heterozygosity of 0.30 falls to $0.30 \times 0.976^8 = 0.25$.</p>
 </div>
 
 <h2>Migration: gene flow</h2>
@@ -40,7 +40,7 @@
 <p>Drift and gene flow pull in opposite directions. Drift makes separate populations different. Gene flow makes them alike, and it can bring back alleles that a small population has lost.</p>
 
 <h2>Mutation: the slow source</h2>
-<p>Every allele began as a mutation. In people, a 2012 study of families in Iceland found about $1.2 \times 10^{-8}$ changes per base per generation, around 60 new ones in each child. For a whole gene, a typical chance of a harmful new change is of the order of 1 in 100,000 gametes, with wide differences between genes.</p>
+<p>Every allele began as a mutation. In people, a 2012 study of families in Iceland found about $1.2 \times 10^{-8}$ changes per base per generation, around 60 new ones in each child. For a whole gene, the chance of a harmful new change is usually put at about 1 in 100,000 to 1 in 1,000,000 gametes. A few genes, such as the very large one behind Duchenne muscular dystrophy, reach about 1 in 10,000.</p>
 <p>As a force on frequencies, that is weak. If 1 in 100,000 copies of <i>A</i> turns into <i>a</i> each generation, then <i>A</i> goes from 1 to 0.99999. It would take about 69,000 generations to bring it down to one half. So mutation supplies variation, and other forces decide what becomes of it.</p>
 
 <h2>Three forces side by side</h2>
