@@ -1,0 +1,692 @@
+{
+ "stimuli": {
+  "epigenetics-rna-interference-s1": {
+   "kind": "quantitative",
+   "title": "Methylation, mRNA and a drug",
+   "invented": true,
+   "text": "Five mouse cell lines are scored for how much of one gene’s promoter CpG island is methylated, and for that gene’s mRNA, in relative units. Each line is then grown for eight divisions with a drug that blocks new methylation, so an existing pattern is diluted out, and the mRNA is measured again.",
+   "table": {
+    "caption": "Five cell lines, before and after the drug (invented data for practice)",
+    "cols": [
+     "Line",
+     "Island methylated",
+     "mRNA before",
+     "mRNA after"
+    ],
+    "rows": [
+     [
+      "1",
+      "3%",
+      "100",
+      "104"
+     ],
+     [
+      "2",
+      "8%",
+      "92",
+      "96"
+     ],
+     [
+      "3",
+      "71%",
+      "6",
+      "58"
+     ],
+     [
+      "4",
+      "88%",
+      "3",
+      "49"
+     ],
+     [
+      "5",
+      "46%",
+      "38",
+      "71"
+     ]
+    ]
+   }
+  },
+  "epigenetics-rna-interference-s2": {
+   "kind": "quantitative",
+   "title": "Testing one microRNA against one message",
+   "invented": true,
+   "text": "A luciferase reporter is tested with nothing extra attached, with the 3&prime; untranslated region of a candidate target gene attached after it, and with the same region carrying seven changed bases at the predicted pairing site. Each construct is measured in normal cells and in cells whose microRNA gene has been deleted.",
+   "table": {
+    "caption": "Reporter light, relative units (invented data for practice)",
+    "cols": [
+     "Construct",
+     "Normal cells",
+     "microRNA gene deleted"
+    ],
+    "rows": [
+     [
+      "Reporter alone",
+      "100",
+      "100"
+     ],
+     [
+      "Reporter + wild-type 3&prime; UTR",
+      "28",
+      "94"
+     ],
+     [
+      "Reporter + 3&prime; UTR, pairing site changed",
+      "96",
+      "95"
+     ],
+     [
+      "Reporter + 3&prime; UTR, a different 7 bases changed",
+      "31",
+      "93"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-epigenetics-rna-interference-1",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "epigenetics-rna-interference-s1",
+   "q": "Across the five lines, methylation and mRNA move in opposite directions. Why is the drug column stronger evidence than that correlation?",
+   "options": [
+    "It changes the proposed cause and shows the outcome move with it",
+    "It rules out any contribution from histone marks to the silencing",
+    "It measures more cell lines than the correlation does",
+    "It shows that the silenced lines carry a different DNA sequence"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A correlation leaves the direction open: silence could draw methylation in rather than the other way round. Removing the methylation and watching the mRNA rise in exactly the lines that had methylation to lose is an intervention, which settles the direction in a way that a correlation cannot.",
+    "options": [
+     "Right: intervene on the cause, watch the outcome, in the lines where the intervention applies.",
+     "Blocking methylation can change histone marks downstream, so this does not rule them out.",
+     "Both columns cover the same five lines.",
+     "The sequence is the same in all of them, which is what makes the change epigenetic."
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-2",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "epigenetics-rna-interference-s1",
+   "q": "By how many times does the drug raise the mRNA in line 4?",
+   "why": {
+    "correct": "$\\frac{49}{3} \\approx 16.3$. Line 4 started with the heaviest methylation and the least mRNA, so it had the most to gain, and it still ends up below line 1."
+   },
+   "numeric": {
+    "prob": false,
+    "places": 1,
+    "from": {
+     "fn": "div",
+     "args": [
+      49,
+      3
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 46,
+      "why": "That is the difference in relative units. \"By how many times\" asks for a ratio, so divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        58,
+        6
+       ]
+      },
+      "why": "About 9.7 is the ratio for the line at 71%. The question asks about the line at 88%."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-3",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "epigenetics-rna-interference-s1",
+   "q": "The two lines at 3% and 8% barely move with the drug. What is the best reading of that?",
+   "options": [
+    "They had little methylation to lose",
+    "They are resistant to the drug and would need a higher dose",
+    "Their promoters lack a CpG island altogether",
+    "Their mRNA is already at the highest value the assay can report"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The drug acts on methylation. A line at 3% or 8% is close to unmethylated already, so removing methylation changes almost nothing and the mRNA stays where it was. This is the internal control for the lines that do respond.",
+    "options": [
+     "Right: a treatment can only remove what is there.",
+     "Resistance would be expected to show in the three lines that do respond as well.",
+     "They are scored for methylation across an island, so the island is there.",
+     "One line reaches 49 and another reaches 104, so values above 100 are measurable."
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-4",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "epigenetics-rna-interference-s1",
+   "q": "Select every statement that this experiment supports.",
+   "options": [
+    "Methylation of this island is part of what keeps the gene silent",
+    "Removing methylation is not enough to restore the active level",
+    "The line at 46% is partly methylated and partly expressed, which fits a mixed population of cells",
+    "The gene is mutated in the lines with low mRNA",
+    "The drug works by adding acetyl groups to histones",
+    "The eight divisions were needed because the drug removes marks one at a time"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The drug raises mRNA in the methylated lines, which supports a causal role. It raises the most methylated line only to 49 against the least methylated line’s 104, so it is not sufficient on its own. The line at 46% and 38 units is the kind of intermediate you would get if some cells in the dish were methylated and others were not. The other two options are not tested here.",
+    "options": [
+     "Supported: removing the methylation raises the mRNA.",
+     "Supported: the rescued lines stay well below the unmethylated lines.",
+     "Supported as a fit: an intermediate average is what a mixture of two states looks like.",
+     "Nothing here looks at sequence, and an epigenetic account is the one being tested.",
+     "The drug blocks methylation. Acetylation is a separate mark with its own drugs.",
+     "The drug blocks new marking rather than removing marks, so the divisions matter because they dilute the pattern."
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-5",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "epigenetics-rna-interference-s1",
+   "q": "The drug is washed out of the line that started at 71% and the cells are grown for another twenty divisions. Methylation returns to 68%. What does that return show?",
+   "options": [
+    "That line still has the enzymes that place methylation on this island",
+    "The drug damaged the island so that it now attracts methylation to itself",
+    "Methylation is written into the DNA sequence of that line",
+    "The maintenance enzyme alone can rebuild a pattern that was fully erased"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A pattern that was diluted out and then comes back has to be written again, which means the machinery that targets this island in this cell line is still present and still pointed at it. That is a different job from maintenance, which only completes a pair that is already half marked.",
+    "options": [
+     "Right: re-establishing a pattern takes the enzymes that place marks, not just the one that copies them.",
+     "The drug blocks an enzyme; nothing in the data points to damage to the DNA.",
+     "If it were in the sequence it would not have been removed by a drug in the first place.",
+     "Maintenance works on half-methylated pairs, so a fully erased island gives it nothing to read."
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-6",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these is epigenetic in the strict sense used here?",
+   "options": [
+    "A promoter island that stays methylated and silent through many cell divisions",
+    "A transcription factor that binds an enhancer for as long as a hormone is present in the medium",
+    "A point mutation in a promoter that lowers transcription in each descendant cell",
+    "A microRNA that lowers a message in the cells where it is transcribed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The definition asks for two things: the change in expression is passed to daughter cells, and the DNA sequence is unchanged. Only the methylated island meets both. The hormone response is not passed on, the point mutation is a sequence change, and the microRNA is ordinary regulation in the cells that make it.",
+    "options": [
+     "Right: inherited through division, with the sequence untouched.",
+     "It disappears when the hormone does, so nothing is carried across replication.",
+     "This is heritable, but it is a change in sequence, which is mutation.",
+     "This lowers the message in those cells and is not carried to daughters by itself."
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-7",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A news article reports that a famine changed gene expression in the grandchildren of the people who lived through it. How should that claim be weighed?",
+   "options": [
+    "Treat it cautiously: most marks are reset in germ cells and in the early embryo, and the human evidence is still thin",
+    "Treat it as established: passing marks down through the generations is the main route by which any epigenetic mark travels",
+    "Reject it outright: no organism passes marks between generations",
+    "Treat it as a sequence change, since effects lasting two generations have to be genetic"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Inheritance through cell division is solid. Inheritance through the germ line to grandchildren in people is a separate claim, and reviewers of the field report that animal evidence is stronger than human evidence while most marks are stripped and reset twice on the way to the next generation. Imprinted genes are a narrow exception that is reset each generation anyway.",
+    "options": [
+     "Right: a real question, weak human evidence, and two rounds of resetting to get past.",
+     "The main well-supported route is from a cell to its daughters, not from a person to a grandchild.",
+     "Animal studies do report transmission in some systems, so a flat rejection goes too far.",
+     "A sequence change is one alternative explanation, but it is not required by an effect lasting two generations."
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-8",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the chemistry of CpG make a methylation pattern easy to copy at replication?",
+   "options": [
+    "A methylated CpG is a matched pair, so each new helix is half marked and an enzyme completes it",
+    "Methyl groups are copied directly by DNA polymerase along with the bases of the new strand",
+    "CpG islands are replicated last in the cell cycle, after the methylating enzymes have finished their work",
+    "Methylated cytosine pairs with a different base, so the new strand records the mark"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "CG read on one strand faces CG read on the other, so the two methylated cytosines sit across from each other. Replication leaves each daughter helix half marked, and that half-marked state is exactly what the maintenance enzyme recognizes.",
+    "options": [
+     "Right: half-methylated pairs are the signal, and an enzyme completes them.",
+     "DNA polymerase copies bases. Modifications are added by other enzymes afterwards.",
+     "The order of replication within the genome does not carry the information.",
+     "Methylated cytosine still pairs with guanine, which is why the pattern is invisible to ordinary copying."
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-9",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A promoter island holds 48 CpG pairs. In one cell line 42 of them are methylated. What percentage of the island’s CpG pairs are methylated? Give your answer as a percent.",
+   "why": {
+    "correct": "$\\frac{42}{48} = 0.875$, which is 87.5%. Methylation of a promoter island is usually quoted this way, because what matters is the fraction of available sites that carry the mark rather than the raw count."
+   },
+   "numeric": {
+    "unit": "%",
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        42,
+        48
+       ]
+      },
+      100
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 42,
+      "why": "That is the count of methylated pairs. A percentage divides it by the 48 pairs in the island."
+     },
+     {
+      "value": 12.5,
+      "why": "That is the percentage left unmethylated. The question asks for the methylated share."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-10",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "epigenetics-rna-interference-s2",
+   "q": "Two different changes each bring the reporter back to about 95 in normal cells. Which pair of changes are they?",
+   "options": [
+    "Changing the predicted pairing site, and deleting the microRNA gene",
+    "Changing any seven bases anywhere in the attached region, and deleting the microRNA gene from the cells",
+    "Attaching the region, and deleting the microRNA gene",
+    "Changing the predicted pairing site, and removing the reporter’s own promoter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The site change gives 96 in normal cells and deleting the microRNA gives 94 with the wild-type region. Each removes one half of the proposed interaction, and either one is enough to abolish the effect, which is what a direct pairing predicts.",
+    "options": [
+     "Right: break the site or remove the partner, and the effect goes.",
+     "The row with a different seven bases changed still reads 31, so not any seven bases will do.",
+     "Attaching the region is what lowers the reporter to 28 in the first place.",
+     "Removing the promoter would abolish the signal, not restore it."
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-11",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "epigenetics-rna-interference-s2",
+   "q": "What job does the row with a different seven bases changed do in this experiment?",
+   "options": [
+    "It shows the rescue needed that site, not just any edit",
+    "It measures how much of the effect comes from the reporter’s promoter",
+    "It shows that the microRNA gene is still present in the normal cells",
+    "It gives the baseline that the other rows are scaled against"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without it, a critic could say that any seven changed bases in that region would restore the signal, perhaps by changing the mRNA’s folding. Changing seven bases elsewhere leaves the reporter at 31, close to the untouched 28, so the rescue is specific to the predicted site.",
+    "options": [
+     "Right: it controls for the act of mutating rather than for the site itself.",
+     "The promoter is the same in every construct.",
+     "That is what the two columns do, by comparing normal with deleted cells.",
+     "The reporter with nothing attached, at 100, is the baseline."
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-12",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "epigenetics-rna-interference-s2",
+   "q": "In normal cells, what fraction of the reporter’s signal is lost when the wild-type 3&prime; UTR is attached? Give your answer as a percent.",
+   "why": {
+    "correct": "The signal falls from 100 to 28, so the loss is 72 of 100, or 72%. A microRNA site in a 3&prime; UTR commonly costs a message a share of its output like this rather than removing it."
+   },
+   "numeric": {
+    "unit": "%",
+    "tol": 0,
+    "from": {
+     "fn": "sub",
+     "args": [
+      100,
+      28
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 28,
+      "why": "That is the share of the signal that survives. The question asks for the share that is lost."
+     },
+     {
+      "value": 3.57,
+      "why": "That is the fold drop, 100 divided by 28. The question asks for a percentage lost."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-13",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "multi",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "epigenetics-rna-interference-s2",
+   "q": "Select every conclusion this table supports about how the microRNA acts here.",
+   "options": [
+    "It acts through a short site in the 3&prime; untranslated region",
+    "Its effect needs the microRNA gene to be present",
+    "It silences the reporter down to nothing",
+    "It cuts the reporter mRNA at the pairing site",
+    "It works through the reporter’s promoter rather than its 3&prime; UTR"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Moving seven bases at one site in the 3&prime; UTR removes the effect, and so does deleting the microRNA gene. Those two results fix where it acts and what it needs. Silencing is partial, 28 rather than near zero, and nothing in a reporter assay of this kind shows whether the message was cut or merely blocked.",
+    "options": [
+     "Supported: the site change restores the signal.",
+     "Supported: the deletion restores the signal too.",
+     "The reporter keeps 28 of 100, so the silencing is partial.",
+     "This assay measures light, which does not distinguish cutting from blocked translation.",
+     "The promoter is the same in every row, and the row with the reporter alone reads 100."
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-14",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "An siRNA matching a gene along its full length and a microRNA matching the same message over seven bases are both loaded into RISC. What differs in the outcome?",
+   "options": [
+    "The full match leads Argonaute to cut the message; the short match blocks translation and shortens its life",
+    "The full match blocks translation and shortens the life of the message; the short match leads to cutting",
+    "The full match acts on the message in the nucleus, while the short match acts on it in the cytoplasm",
+    "The full match needs Dicer; the short match does not"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both small RNAs use the same complex. The extent of pairing is what tells Argonaute what to do: a match along the whole length positions the target for cutting, while a short match near the 5&prime; end of the small RNA holds the complex there and interferes with translation instead.",
+    "options": [
+     "Right: full pairing cuts, partial pairing tunes.",
+     "This reverses the two.",
+     "Both act on mRNA in the cytoplasm.",
+     "Dicer processes the hairpin precursor of a microRNA as well."
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-15",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A lab lowers a gene’s mRNA to 35% of normal with an siRNA and sees no change in cell growth. What is the fair conclusion?",
+   "options": [
+    "The result is weak evidence: 35% of normal protein may be plenty for this job",
+    "The gene has no role in the growth of these cells, because lowering its message made no difference here",
+    "The siRNA failed, since a working siRNA wipes the message out",
+    "The gene is controlled by a microRNA instead"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "RNA interference lowers output; it rarely removes it. Many genes give a normal phenotype at a third of their usual level, so a partial knockdown with no visible effect does not show that the gene is dispensable. A complete loss, by removing the gene itself, is the stronger test.",
+    "options": [
+     "Right: a partial reduction that does nothing is a weak negative.",
+     "This treats a partial knockdown as a complete loss.",
+     "Partial reduction is the normal result for an siRNA, not a failure.",
+     "Nothing in the result points at a microRNA."
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-16",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "order",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps in order for an experimenter silencing a gene with double-stranded RNA.",
+   "options": [
+    "Double-stranded RNA matching the gene is delivered into the cells",
+    "Dicer cuts it into duplexes of about 21 to 23 nucleotides",
+    "One strand of a duplex is loaded into RISC and the other is discarded",
+    "The loaded strand pairs with the matching mRNA",
+    "Argonaute cuts that mRNA, so less protein is made from it"
+   ],
+   "why": {
+    "correct": "Cutting comes before loading, and loading before pairing. Keeping the order straight also explains why the silencing is partial: every step is a competition, and new mRNA keeps being made while this is going on."
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-17",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gene’s mRNA is at 2,400 copies per cell. After an siRNA treatment it is at 2,400 minus 1,776 copies. Write the setup for the treated level as a percentage of the starting level, then give the number.",
+   "why": {
+    "correct": "The treated level is $2400 - 1776 = 624$ copies, and $\\frac{624}{2400} \\times 100 = 26$%. Reporting a knockdown as a percentage of the starting level, rather than as a number of copies, is what makes two experiments comparable."
+   },
+   "setup": {
+    "answer": "(2400 - 1776)/2400 * 100",
+    "units": [
+     "copies"
+    ],
+    "mistakes": [
+     {
+      "expr": "1776/2400 * 100",
+      "why": "That is the percentage removed, 74%. The question asks for the percentage left."
+     },
+     {
+      "expr": "2400/1776 * 100",
+      "why": "That divides the start by the amount removed, which is neither share."
+     }
+    ],
+    "then": {
+     "unit": "%",
+     "tol": 0,
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           2400,
+           1776
+          ]
+         },
+         2400
+        ]
+       },
+       100
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 74,
+       "why": "That is the share removed rather than the share left."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-18",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What does Dicer do, and what is RISC?",
+   "options": [
+    "Dicer cuts to about 22 nucleotides; RISC is loaded with one strand",
+    "Dicer loads a strand into a complex; RISC cuts long double-stranded RNA into pieces",
+    "Dicer is the enzyme that cuts the target mRNA; RISC holds the microRNA hairpin until it is needed",
+    "Dicer methylates CpG islands; RISC strips acetyl groups from histone tails"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Dicer is the cutter that sets the length of the small RNA. RISC is the complex that is then loaded with one of the two strands and uses it to find RNA by base pairing, with an Argonaute protein at its core.",
+    "options": [
+     "Right: Dicer cuts, RISC carries and silences.",
+     "This swaps the two jobs.",
+     "The target is cut by Argonaute inside RISC, not by Dicer.",
+     "Both of those are chromatin enzymes, and neither is part of this pathway."
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-19",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A promoter CpG island in a cell line is 90% methylated. Cells are treated with a drug that blocks new methylation and allowed eight divisions. What happens to the island, and why?",
+   "options": [
+    "Methylation falls, because each round of replication leaves new strands bare",
+    "Methylation stays at 90%, because the existing marks are not removed by the drug",
+    "Methylation rises, because the cell compensates for the block",
+    "Methylation falls to zero within one division"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The drug stops marks from being added, and replication keeps making bare new strands. With maintenance blocked, the share of methylated strands is roughly halved each division, so eight divisions dilute a pattern a long way down without ever actively stripping it.",
+    "options": [
+     "Right: dilution by replication, not removal.",
+     "Existing marks do survive, but the new strands made at each division do not get any.",
+     "Nothing in this system raises methylation when the enzyme is blocked.",
+     "One division halves it at most, since the old strands keep their marks."
+    ]
+   }
+  },
+  {
+   "id": "gen-epigenetics-rna-interference-20",
+   "unit": "regulation-tools",
+   "topic": "epigenetics-rna-interference",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does one microRNA usually affect many genes?",
+   "options": [
+    "Its pairing site is six to eight bases long, so the same site turns up in many messages",
+    "It is transcribed from many separate places in the genome at the same time",
+    "RISC is loaded with several microRNA strands at once and works through them one after another",
+    "Dicer cuts it into several pieces, each with its own target"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A match of six to eight bases is short enough to occur by chance in a large fraction of the 3&prime; untranslated regions in a genome. So a microRNA tends to lower a large set of messages somewhat, which is a different kind of effect from a single large change.",
+    "options": [
+     "Right: short sites are common sites.",
+     "Where it is transcribed from has no bearing on how many messages it matches.",
+     "RISC is loaded with one strand.",
+     "Dicer makes one duplex from the hairpin, not several guides with different targets."
+    ]
+   }
+  }
+ ]
+}

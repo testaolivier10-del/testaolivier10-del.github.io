@@ -1,0 +1,71 @@
+{
+ "topic": "epigenetics-rna-interference",
+ "hook": "A liver cell divides and both daughters are liver cells. Nobody re-reads the whole decision each time: the pattern of which genes are on is copied along with the DNA. There is also a second system, built on RNA molecules about 22 bases long, that can shut a chosen gene down after it has been transcribed. Both are easy to overclaim, so this page is careful about what the evidence actually shows.",
+ "prereq": [
+  {
+   "q": "What does histone acetylation go with?",
+   "options": [
+    "Open, accessible chromatin",
+    "Tightly packed, silent chromatin",
+    "A change in the DNA sequence"
+   ],
+   "correct": 0,
+   "why": "Acetyl groups weaken the grip of histones on DNA and mark the region for proteins that open it further, so acetylated regions are generally accessible.",
+   "review": "eukaryotic-regulation"
+  },
+  {
+   "q": "In genomic imprinting, what decides whether a gene is expressed?",
+   "options": [
+    "Which parent it came through",
+    "Which chromosome of the pair carries it",
+    "How many copies of it the cell holds"
+   ],
+   "correct": 0,
+   "why": "An imprinted gene is marked during the making of eggs or sperm, and the mark says which parent it passed through. The marks are erased and reset each generation.",
+   "review": "genomic-imprinting"
+  }
+ ],
+ "figure": {
+  "figure": "epigenetics-rna-interference-maintenance",
+  "caption": "A CpG pair methylated on one strand after replication is the signal a maintenance enzyme reads. That geometry is why the pattern survives cell division."
+ },
+ "chain": [
+  {
+   "cause": "A methyl group sits on the C of a CG, and CG faces CG across the helix",
+   "effect": "every methylated CpG is a matched pair on the two strands"
+  },
+  {
+   "cause": "Replication gives each daughter helix a marked old strand and a bare new one",
+   "effect": "a maintenance enzyme recognizes that half-marked state and completes it"
+  },
+  {
+   "cause": "Proteins that bind methylated CpG recruit histone deacetylases",
+   "effect": "the chromatin closes further and the gene stays silent in the daughters"
+  },
+  {
+   "cause": "Separately, Dicer cuts double-stranded RNA into 21 to 23 nucleotide duplexes",
+   "effect": "one strand in RISC finds matching mRNA and either cuts it or blocks its translation"
+  }
+ ],
+ "ideas": [
+  "<b>Epigenetic</b> means passed to daughter cells through cell division with no change in the DNA sequence. Regulation that stops when a signal stops does not count.",
+  "Transmission to children and grandchildren in people is a separate, much weaker claim: most marks are reset in germ cells and in the early embryo.",
+  "A <b>CpG island</b> at a promoter is usually unmethylated when the gene is active; heavy methylation of the island goes with silence, and the pattern is copied at replication.",
+  "<b>RNA interference:</b> <b>Dicer</b> cuts, one strand goes into RISC, and base pairing finds the target.",
+  "A full match (an <b>siRNA</b>) leads to cutting. A six to eight base match (a <b>microRNA</b>, usually in a 3&prime; UTR) blocks translation and shortens the message's life, across many target genes."
+ ],
+ "misconception": {
+  "wrong": "A methylated promoter is a mutated promoter, since the gene no longer works.",
+  "right": "The sequence is identical. Sequencing a methylated island and an unmethylated one gives the same letters, and methods have to be designed specially to see the difference. That is exactly what makes the change epigenetic rather than genetic, and it is why a drug can reverse it."
+ },
+ "check": [
+  "gen-epigenetics-rna-interference-6",
+  "gen-epigenetics-rna-interference-7",
+  "gen-epigenetics-rna-interference-8",
+  "gen-epigenetics-rna-interference-14",
+  "gen-epigenetics-rna-interference-15",
+  "gen-epigenetics-rna-interference-1",
+  "gen-epigenetics-rna-interference-4"
+ ],
+ "summary": "An epigenetic change is a change in gene expression passed to daughter cells with the DNA sequence untouched. The clearest case is methylation of a CpG island at a promoter, which goes with silence and is copied at each replication because a methylated CpG is a matched pair that leaves a half-marked signal behind. Transmission to later generations of people is a much weaker claim. RNA interference is a separate system: Dicer cuts double-stranded RNA, one strand enters RISC, and the extent of pairing decides whether the target is cut or merely tuned down."
+}

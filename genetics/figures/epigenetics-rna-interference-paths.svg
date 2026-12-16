@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="640" height="416" role="img" aria-labelledby="epi-paths-t epi-paths-d" font-family="Arial, Helvetica, sans-serif">
+<title id="epi-paths-t">Two routes into RISC: siRNA and microRNA</title>
+<desc id="epi-paths-d">Two parallel paths. On the left, long double-stranded RNA from a virus, a transposable element or an experimenter is cut by Dicer into a short duplex; one strand is loaded into RISC, which finds a target messenger RNA that matches along its whole length, and Argonaute cuts the message in two. On the right, a microRNA gene is transcribed into a hairpin, processed by Dicer to the same size, and loaded into RISC, which pairs with only six to eight bases near its five prime end, usually in the three prime untranslated region, and blocks translation and shortens the message's life rather than cutting it.</desc>
+<rect width="400" height="260" fill="#FFFFFF"/>
+<g font-size="9" fill="#1F2A28">
+<text x="6" y="14" font-size="11" font-weight="bold" fill="#0065A0">siRNA: a long double strand from outside the gene set</text>
+<text x="212" y="14" font-size="11" font-weight="bold" fill="#6F3A8E">microRNA: a hairpin from the genome</text>
+
+<rect x="10" y="24" width="170" height="26" rx="4" fill="#D9E8F4" stroke="#0065A0"/>
+<text x="95" y="34" text-anchor="middle">long double-stranded RNA: a virus,</text>
+<text x="95" y="45" text-anchor="middle">a transposable element, an experiment</text>
+<rect x="216" y="24" width="170" height="26" rx="4" fill="#E6DCEE" stroke="#6F3A8E"/>
+<text x="301" y="34" text-anchor="middle">a gene of the organism, transcribed</text>
+<text x="301" y="45" text-anchor="middle">and folded into a hairpin</text>
+
+<path d="M95 52 L95 68" stroke="#56605C" stroke-width="1.4" marker-end="url(#eh)"/>
+<path d="M301 52 L301 68" stroke="#56605C" stroke-width="1.4" marker-end="url(#eh)"/>
+<defs><marker id="eh" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#56605C"/></marker></defs>
+
+<rect x="120" y="70" width="156" height="22" rx="4" fill="#FBE2CC" stroke="#C65300"/>
+<text x="198" y="85" text-anchor="middle" fill="#C65300" font-weight="bold">Dicer cuts to 21 to 23 nucleotides</text>
+<path d="M95 68 L140 70" stroke="#56605C" stroke-width="1" fill="none"/>
+<path d="M301 68 L258 70" stroke="#56605C" stroke-width="1" fill="none"/>
+<path d="M198 94 L198 110" stroke="#56605C" stroke-width="1.4" marker-end="url(#eh)"/>
+<rect x="128" y="112" width="140" height="22" rx="4" fill="#D7EFE4" stroke="#007A57"/>
+<text x="198" y="127" text-anchor="middle" fill="#007A57" font-weight="bold">one strand loaded into RISC</text>
+
+<path d="M160 136 L100 158" stroke="#0065A0" stroke-width="1.4" marker-end="url(#eh)"/>
+<path d="M240 136 L300 158" stroke="#6F3A8E" stroke-width="1.4" marker-end="url(#eh)"/>
+
+<rect x="10" y="160" width="170" height="40" rx="4" fill="#D9E8F4" stroke="#0065A0"/>
+<text x="95" y="174" text-anchor="middle">matches the target along</text>
+<text x="95" y="186" text-anchor="middle">its whole length</text>
+<text x="95" y="197" text-anchor="middle" font-weight="bold">Argonaute cuts the mRNA</text>
+
+<rect x="216" y="160" width="170" height="52" rx="4" fill="#E6DCEE" stroke="#6F3A8E"/>
+<text x="301" y="174" text-anchor="middle">pairs over 6 to 8 bases near its</text>
+<text x="301" y="186" text-anchor="middle">5&#8242; end, usually in the 3&#8242; UTR</text>
+<text x="301" y="198" text-anchor="middle" font-weight="bold">translation blocked, mRNA</text>
+<text x="301" y="209" text-anchor="middle" font-weight="bold">broken down sooner</text>
+
+<text x="6" y="232" fill="#56605C">Short pairing means many targets: one microRNA tunes a large set of genes a little.</text>
+<text x="6" y="246" fill="#56605C">Blue is the siRNA route, purple the microRNA route, orange the step they share.</text>
+</g>
+</svg>
