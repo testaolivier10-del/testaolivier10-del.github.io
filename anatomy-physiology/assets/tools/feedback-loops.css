@@ -210,6 +210,9 @@ a.fl-tag:hover{text-decoration:underline;}
 
 /* ---- Tool Studio (docs/tools-calm.md; feedback-loops.js studioLoop) ---- */
 .fl-ls .ls-stage-body > .fl-title{flex:none;margin:0 0 6px;font:900 var(--ls-m)/1.3 var(--font-ui);color:var(--ink);}
+/* The loop's name is the chooser's, just above; the heading under it said it again (new user audit 2026-12). Kept
+   for screen readers and as the focus target after a change of loop. */
+.fl-ls .ls-stage-body > .fl-title{position:absolute !important;width:1px;height:1px;margin:-1px !important;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 .fl-ls-stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:6px;}
 .fl-ls-stage .fl-gaugefig{flex:none;width:100%;max-width:480px;}
 .fl-ls-stage .fl-ringfig{flex:1;min-height:150px;width:100%;display:flex;justify-content:center;}
@@ -360,6 +363,8 @@ a.fl-tag:hover{text-decoration:underline;}
 
 /* Studio, Test yourself: the loop on the stage, the bank first in the bottom sheet */
 .fl-ls .ls-dock .fl-poolwrap{order:-1;}
+/* the Build it / Watch it work switch stays at the top, above the cards (new user audit 2026-12) */
+.fl-ls .ls-dock .fl-sub{order:-2;}
 .fl-ls .ls-dock .fl-pool{max-height:30vh;max-height:30dvh;overflow:auto;padding:2px;}
 .fl-ls .ls-dock .fl-stepper{gap:4px;}
 .fl-ls .ls-dock .fl-stepper li{padding:3px 9px;font-size:11.5px;}
