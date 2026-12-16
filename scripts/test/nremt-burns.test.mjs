@@ -123,3 +123,17 @@ test('every estimate answer and choice is a whole number or a quarter', () => {
 test('articles: "an 18 month old", "an 80 year old"', () => {
   for (let s = 1; s <= 5000; s++) for (const t of [P.genEstimate(s).text, P.genMark(s).text]) assert.ok(!/\bA (8|11|18|8\d) /.test(t) && !/\bAn (?!8|11|18)\d/.test(t), t);
 });
+
+test('a scald, steam or oil story goes only with small burns on the front and top of the body (review 2026-12-16)', () => {
+  const FRONT = new Set(['head-f', 'chest', 'abdomen', 'rarm-f', 'larm-f']);
+  let splash = 0;
+  for (let s = 1; s <= SEEDS; s++) for (const q of [P.genEstimate(s), P.genMark(s)]) {
+    if (!/coffee|hot water|hot tea|steam|cooking oil/.test(q.text)) continue;
+    splash++;
+    assert.ok(Object.keys(q.marks).every(k => FRONT.has(k)), q.text);
+    assert.ok(!q.palms, q.text);
+    assert.ok(sum(q.marks, q.child) <= (q.child ? 10 : 18), q.text);
+  }
+  assert.ok(splash > 100, 'splash stories still appear: ' + splash);
+  assert.ok(!P.AREAS.some(a => /upper half of the back/.test(a.t)), 'the upper back is the upper half of the back: 9%, not 4.5%');
+});

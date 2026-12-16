@@ -73,3 +73,28 @@ test('the lines a variation adds have no dash punctuation and are not empty', ()
 test('seed 0 is the call as written', () => {
   for (const c of S) assert.equal(JSON.stringify(V.vary(c, 0)), JSON.stringify(c));
 });
+
+/* Review 2026-12-16: the simulator's own monitor (scenario-monitor.js judge) shows the same normal, high or low flag
+   for every vital of every step before and after the shift, at the same age (a value on a band's edge stays there). */
+test('the monitor flags no vital differently after the shift', () => {
+  const ctx = { window: {}, document: { currentScript: null, createElement(){ return { style: {} }; }, querySelector(){ return null; }, addEventListener(){} } };
+  vm.runInNewContext(readFileSync('nremt/assets/scenario-monitor.js', 'utf8'), ctx);
+  const M = ctx.window.NremtSim.pure, bad = []; let n = 0;
+  for (const c of S) {
+    const mo = M.ageMonths(c.nodes[c.startNode].text);
+    for (let s = 1; s <= SEEDS; s++) {
+      const v = V.vary(c, s);
+      for (const k of Object.keys(c.nodes)) {
+        const a = c.nodes[k].vitals; if (!a) continue;
+        const pa = M.parseVitals(a), pb = M.parseVitals(v.nodes[k].vitals);
+        for (const [key, f] of [['hr', 'hr'], ['rr', 'rr'], ['spo2', 'spo2'], ['sbp', 'sys']]) {
+          if (pa[f] == null) continue;
+          n++;
+          if (M.judge(key, pa[f], mo) !== M.judge(key, pb[f], mo)) bad.push(`${c.id} ${k} ${key} ${pa[f]} -> ${pb[f]}`);
+        }
+      }
+    }
+  }
+  assert.ok(n > 100000, 'vitals compared: ' + n);
+  assert.equal(bad.length, 0, [...new Set(bad)].slice(0, 5).join('; '));
+});

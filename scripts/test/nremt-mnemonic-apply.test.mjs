@@ -34,6 +34,7 @@ test('every question has one right answer among distinct choices', () => {
     for (let k = 0; k < 20; k++) {
       const ch = A.choices(C, q);
       assert.ok(ch.includes(q.ans), q.id);
+      assert.ok(!(q.not || []).some(i => ch.includes(i)), q.id + ' offers a row it must not');
       const lab = ch.map(i => q.kind === 'reverse' ? C[q.card].rows[i].letter : C[q.card].rows[i].letter + C[q.card].rows[i].name);
       assert.equal(new Set(lab).size, ch.length, q.id + ' distinct choices');
       assert.ok(ch.length >= 3, q.id + ' at least three choices');

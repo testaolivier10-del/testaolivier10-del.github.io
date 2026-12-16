@@ -2,7 +2,7 @@
    "Depth"). A mnemonic is fixed by nature: reciting the same 19 cards again is memorizing a list. What does not run out
    is using it: a patient says or shows something, and the student names the letter it belongs to. Three kinds of
    question, ten to a round, drawn at random from the cards on the page (nothing here repeats a card's words):
-     apply    a finding or a patient's words -> which letter (authored below, about 90 items over 12 mnemonics)
+     apply    a finding or a patient's words -> which letter (authored below, 71 items over 12 mnemonics)
      letter   "In OPQRST, R stands for" -> the row (generated from every card's rows)
      reverse  "In SAMPLE, which letter is Last oral intake?" -> the letter (generated; skipped where a card repeats a
               letter, as PERRL and APGAR do)
@@ -88,7 +88,7 @@
     ['m-rpm', 2, 'Breathing 20 a minute, radial pulse present, but she cannot follow "squeeze my hand."'],
     ['m-perrl', 1, 'The right pupil is 6 mm and the left is 3 mm.'],
     ['m-perrl', 2, 'One pupil is shaped like a keyhole after eye surgery.'],
-    ['m-perrl', 3, 'Neither pupil gets smaller when you shine your penlight in it.']
+    ['m-perrl', 3, 'Neither pupil gets smaller when you shine your penlight in it.', [4]]
   ];
 
   function readCards(cards){
@@ -109,7 +109,8 @@
   /* Every question the cards allow: [{ id, kind, card, ans (row index), text }] */
   function pool(C){
     var out = [];
-    APPLY.forEach(function(a, i){ if(C[a[0]] && C[a[0]].rows[a[1]]) out.push({ id: 'ap' + i, kind: 'apply', card: a[0], ans: a[1], text: a[2] }); });
+    // a fourth field lists rows never offered as choices (PERRL's "to Light" would also fit the pupils not reacting)
+    APPLY.forEach(function(a, i){ if(C[a[0]] && C[a[0]].rows[a[1]]) out.push({ id: 'ap' + i, kind: 'apply', card: a[0], ans: a[1], text: a[2], not: a[3] || [] }); });
     Object.keys(C).forEach(function(k){
       var c = C[k];
       c.rows.forEach(function(r, i){
@@ -121,7 +122,7 @@
   }
   /* Four choices from the same card (the answer and three others; all of them when the card has fewer). */
   function choices(C, q){
-    var rows = C[q.card].rows, idx = rows.map(function(_, i){ return i; }).filter(function(i){ return i !== q.ans; });
+    var rows = C[q.card].rows, idx = rows.map(function(_, i){ return i; }).filter(function(i){ return i !== q.ans && (q.not || []).indexOf(i) < 0; });
     var pick = shuffle(idx).slice(0, 3).concat([q.ans]);
     if(q.kind === 'reverse'){
       // letters must differ (a card with a repeated letter has no reverse questions)

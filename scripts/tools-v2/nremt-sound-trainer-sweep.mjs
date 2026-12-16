@@ -261,8 +261,8 @@ async function sweepWidth(w) {
         if (hasPlay) { played++; await p2.waitForTimeout(150); }
         await p2.evaluate(k => document.querySelectorAll('.scl-c')[k % 4].click(), i);
         await p2.waitForTimeout(60);
-        const r = await p2.evaluate(() => { const n = document.querySelector('.scl-next'), r = n.getBoundingClientRect(); return { next: !n.hidden && r.bottom <= innerHeight + 1 && r.top >= 0, fb: document.querySelector('.scl-fb').textContent.length > 10 }; });
-        ok(r.next && r.fb, `${w} ${th} call ${i + 1}: feedback and Next on screen (${JSON.stringify(r)})`);
+        const r = await p2.evaluate(() => { const n = document.querySelector('.scl-next'), r = n.getBoundingClientRect(); const cue = document.querySelector('.tk2-qcue'), cr = cue && cue.getBoundingClientRect(); return { next: !n.hidden && r.bottom <= innerHeight + 1 && r.top >= 0 && !(cr && cr.width && cr.top < r.bottom && cr.bottom > r.top && cr.left < r.right && cr.right > r.left), fb: document.querySelector('.scl-fb').textContent.length > 10 }; });
+        ok(r.next && r.fb, `${w} ${th} call ${i + 1}: feedback and Next on screen, not under a cue (${JSON.stringify(r)})`);
         await p2.click('.scl-next'); await p2.waitForTimeout(60);
       }
       const end = await p2.evaluate(() => ({ k: document.querySelector('.scl-k').textContent, nb: document.querySelector('.scl-next').textContent }));

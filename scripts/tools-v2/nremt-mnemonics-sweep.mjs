@@ -186,7 +186,7 @@ if (arg('--width', null)) {
         await page.evaluate(k => { const c = [...document.querySelectorAll('.mna-c')]; c[k % c.length].click(); }, i);
         await page.waitForTimeout(80);
         const r = await page.evaluate(() => { const n = document.querySelector('.mna-next'), r = n.getBoundingClientRect(), on = document.querySelector('.mna-t.is-on i');
-          return { next: !n.hidden && r.bottom <= innerHeight + 1 && r.top >= 0, lit: !!(on && on.textContent), ok: !!document.querySelector('.mna-fb.ok') }; });
+          const cue = document.querySelector('.tk2-qcue'), cr = cue && cue.getBoundingClientRect(); return { next: !n.hidden && r.bottom <= innerHeight + 1 && r.top >= 0 && !(cr && cr.width && cr.top < r.bottom && cr.bottom > r.top && cr.left < r.right && cr.right > r.left), lit: !!(on && on.textContent), ok: !!document.querySelector('.mna-fb.ok') }; });
         if (r.ok) right++;
         ok(r.next && r.lit, `${tag0} apply ${i + 1}: Next on screen and the answer's letter lit (${JSON.stringify(r)})`);
         await page.click('.mna-next'); await page.waitForTimeout(80);

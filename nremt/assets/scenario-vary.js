@@ -38,7 +38,7 @@
   var VARY = {
     s1: { age: [18, 45], swap: true,
       say: ['He keeps shouting, \'It hurts, it really hurts!\'', 'He is shouting for someone to call his sister.'],
-      hx: ['A bystander says a car pulled out in front of him.', 'His friend says they were riding home from a soccer game.', 'A bystander says he went down at low speed.'],
+      hx: ['A bystander says a car pulled out in front of him.', 'His friend says they were riding home from a soccer game.'],
       see: ['His motorcycle jacket is scuffed along one sleeve.', 'There is road grit all over his jacket.'] },
     s2: { age: [48, 74],
       say: ['She says, \'It feels like someone is sitting on my chest.\'', 'She describes it as a tight squeezing that goes up into her jaw.', 'She says, \'It\'s a heavy pressure, and I feel sick to my stomach.\''],
@@ -52,7 +52,7 @@
       say: ['His wife says, \'He just isn\'t making sense.\'', 'His wife says he mowed the lawn after his last meal.'],
       hx: ['His wife says he takes insulin twice a day.', 'His wife says he also takes a pill for his blood pressure.'],
       see: ['His work boots are by the door.'] },
-    s5: { age: [14, 19], swap: true,
+    s5: { age: [14, 17], swap: true,
       say: ['He says, \'My throat feels weird and my lips are tingling.\'', 'He keeps scratching at the hives.'],
       hx: ['His friend says he has had a peanut allergy since he was little.', 'He says he had a reaction like this once before, years ago.'],
       see: ['A paper plate of cookies is on the table next to him.'] },
@@ -115,12 +115,12 @@
       hx: ['A bystander says he was at a party down the street earlier.'],
       see: ['One of his shoes is lying in the road.'] },
     s22: { age: [30, 62], swap: true,
-      hx: ['Staff say he has had a cough for a few days.', 'Staff say he has lived at the home for six years.'],
+      hx: ['Staff say he has lived at the home for six years.', 'Staff say he likes to watch the news every evening.'],
       see: ['His room is tidy and his bed is made.'] },
     s23: { age: [25, 62], swap: true,
       hx: ['A volunteer says he ran past the last water station without stopping.', 'His race bib says this is his first marathon.'],
       see: ['His race bib is soaked through.'] },
-    s24: { age: [76, 94], hr: false,
+    s24: { age: [76, 94], hr: false, bp: false,
       hx: ['Her daughter says she still drives herself to church every Sunday.', 'Her daughter says she has lived alone since her husband died.'],
       see: ['A dish towel is on the floor near the wet patch.'] },
     s25: { hx: ['The father says the family dog has been sleeping all day.', 'The father says they have had the windows shut all week because of the cold.'],
@@ -129,16 +129,18 @@
 
   /* ---- vitals: one shift per measure, kept only if no value crosses a cutoff ---- */
   var CUT = {
-    hr: [40, 50, 60, 80, 100, 110, 120, 130, 140, 150, 160, 180, 200, 220],
+    hr: [40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 180, 200, 220],
     sys: [70, 80, 90, 100, 110, 120, 140, 160, 180, 200],
     dia: [40, 50, 60, 80, 90, 100, 110, 120],
-    rr: [6, 8, 10, 12, 16, 20, 24, 30, 40, 50, 60],
+    rr: [6, 8, 10, 12, 15, 16, 20, 24, 25, 30, 40, 50, 60],
     spo2: [85, 88, 90, 92, 94, 95, 96, 100.5],
     temp: [97, 100.4, 102, 103, 104, 105, 106]
   };
   var STEPS = { hr: [2, 4, 6], sys: [2, 4, 6, 8], dia: [2, 4], rr: [1, 2], spo2: [1], temp: [0.2, 0.4] };
   function fits(vals, d, cuts){
-    return vals.every(function(v){ var w = v + d; return cuts.every(function(t){ return (v < t) === (w < t); }) && w > 0; });
+    // the same side of every cutoff, and a value sitting exactly on one stays on it (the monitor calls HR and RR high
+    // only above its band's top, so 20 and 21 differ on screen)
+    return vals.every(function(v){ var w = v + d; return cuts.every(function(t){ return (v < t) === (w < t) && (v <= t) === (w <= t); }) && w > 0; });
   }
   function chooseShift(r, vals, k){
     if(!vals.length) return 0;
@@ -239,7 +241,7 @@
     });
     var kid = months != null && months < 144, d = {};
     Object.keys(vals).forEach(function(k){
-      d[k] = (k === 'hr' && sp.hr === false) || (kid && (k === 'sys' || k === 'dia')) ? 0 : chooseShift(r, vals[k], k);
+      d[k] = (k === 'hr' && sp.hr === false) || ((kid || sp.bp === false) && (k === 'sys' || k === 'dia')) ? 0 : chooseShift(r, vals[k], k);
     });
     var put = function(k, v){ return k === 'temp' ? T1(v + d.temp) : String(v + d[k]); };
     walk(c, function(s, kind){

@@ -223,3 +223,6 @@
 [data-theme="dark"] .mna-t.is-on{background:var(--accent,#2bb39a);color:#05201b;}
 [data-theme="dark"] .mna-fb.ok b{color:#5fd38e;} [data-theme="dark"] .mna-fb.no b{color:#ff8a72;}
 @media (prefers-reduced-motion: reduce){ .mna-t{transition:none;} .mna-t.is-on{transform:none;} }
+
+/* the question is on the stage in this part: the frame's "Question below" cue has nothing to point at */
+.ls-root[data-q-on-stage] .tk2-qcue{display:none !important;}

@@ -16,6 +16,7 @@ test('calls: four distinct choices, filled for any patient, no dashes', () => {
   let n = 0;
   for (const c of P.CALLS) {
     assert.ok(P.NAMES[c.s], c.s);
+    assert.ok(c.whyM && c.whyM !== c.why, c.s + ': the meaning question has its own explanation');
     for (const set of [c.means, c.act]) {
       assert.equal(set.length, 4);
       assert.equal(new Set(set).size, 4);
@@ -23,7 +24,7 @@ test('calls: four distinct choices, filled for any patient, no dashes', () => {
     }
     for (let k = 0; k < 30; k++) {
       const p = P.person(c.age[0] + Math.floor(Math.random() * (c.age[1] - c.age[0] + 1)));
-      const all = [c.t, c.why, ...c.means, ...c.act].map(t => P.fill(t, p)).join(' ');
+      const all = [c.t, c.why, c.whyM, ...c.means, ...c.act].map(t => P.fill(t, p)).join(' ');
       assert.ok(!/[{}]/.test(all), all);
       assert.ok(!/[—–]| - /.test(all), all);
     }

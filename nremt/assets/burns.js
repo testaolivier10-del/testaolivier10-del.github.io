@@ -146,8 +146,7 @@
     { t:'the lower back and buttocks', m:{ lowback:1 }, mark:true },
     { t:'the entire back from the shoulders to the buttocks', m:{ upback:1, lowback:1 }, mark:true },
     { t:'the genitals', m:{ genitals:1 }, mark:true },
-    { t:'the lower half of the chest', m:{ chest:0.5 } },
-    { t:'the upper half of the back', m:{ upback:0.5 } }
+    { t:'the lower half of the chest', m:{ chest:0.5 } }
   ];
   [['right','r'],['left','l']].forEach(function(s){
     var S = s[0], k = s[1];
@@ -167,13 +166,18 @@
   function mkh(ids){ var m = {}; ids.forEach(function(i){ m[i] = 0.5; }); return m; }
   var ADULT_WHO = [['man','He'],['woman','She']];
   var CHILD_AGE = ['18 month old','2 year old','3 year old','4 year old'], INFANT_AGE = ['6 month old','9 month old','11 month old'];
-  var HOW_ADULT = ['was caught in a house fire','was burned when a gas grill flared up','was burned by a flash fire in a garage',
-    'was burned when a pan of cooking oil caught fire','was burned when a brush pile {he} was lighting flared','was scalded by steam from a broken radiator hose',
-    'was burned when {his} clothing caught fire at a campfire','was pulled from a car fire'];
-  var HOW_CHILD = ['pulled a pot of hot water off the stove','was caught in a house fire','was burned by a space heater that tipped over',
-    'pulled a cup of hot coffee off a table'];
-  var HOW_INFANT = ['was caught in a house fire','was burned when a pot of hot water was knocked off the stove onto {him}',
-    'was burned when a space heater tipped over next to {his} crib'];
+  /* How they were burned, fitted to where (review 2026-12-16): a spill or a splash burns what faces it, so a scald,
+     steam or cooking oil story goes only with burns on the front and top of the body (the face, chest, abdomen, the
+     fronts of the arms) and a small total. Burns of the genitals, buttocks, back or backs of the legs with a scald story
+     are the pattern EMTs are taught to recognize as possible abuse, so every other case gets a flame story. */
+  var FLAME_ADULT = ['was caught in a house fire','was burned when a gas grill flared up','was burned by a flash fire in a garage',
+    'was burned when a brush pile {he} was lighting flared','was burned when {his} clothing caught fire at a campfire','was pulled from a car fire'];
+  var SPLASH_ADULT = ['was burned when a pan of cooking oil caught fire and splashed','was scalded by steam from a broken radiator hose'];
+  var FLAME_CHILD = ['was caught in a house fire','was burned by a space heater that tipped over','was burned when {his} clothing caught fire near a fire pit'];
+  var SPLASH_CHILD = ['pulled a cup of hot coffee off a table onto {him}self','pulled a pot of hot water off the stove onto {him}self'];
+  var FLAME_INFANT = ['was caught in a house fire','was burned when a space heater tipped over next to {his} crib'];
+  var SPLASH_INFANT = ['was burned when a cup of hot tea spilled onto {him}'];
+  var FRONT = { 'head-f':1, chest:1, abdomen:1, 'rarm-f':1, 'larm-f':1 };
   var PALMS = ['', 'one', 'two', 'three', 'four', 'five'];
   function joinList(a){ return a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + (a.length > 2 ? ',' : '') + ' and ' + a[a.length - 1]; }
   function overlaps(m, n){ for(var k in n) if(m[k]) return true; return false; }
@@ -188,9 +192,12 @@
     var w = pickOf(r, ADULT_WHO), age = 18 + Math.floor(r() * 63);
     return { who:art(age + ' year old') + ' ' + w[0], he:w[1] };
   }
-  function how(r, child, p){
-    var h = pickOf(r, child ? (p.inf ? HOW_INFANT : HOW_CHILD) : HOW_ADULT), m = p.he === 'He';
-    return h.replace('{he}', m ? 'he' : 'she').replace('{his}', m ? 'his' : 'her').replace('{him}', m ? 'him' : 'her');
+  function how(r, child, p, m){
+    var front = Object.keys(m).every(function(k){ return FRONT[k]; }), small = total(m, child) <= (child ? 10 : 18);
+    var splash = front && small && r() < 0.5;
+    var list = child ? (p.inf ? (splash ? SPLASH_INFANT : FLAME_INFANT) : (splash ? SPLASH_CHILD : FLAME_CHILD)) : (splash ? SPLASH_ADULT : FLAME_ADULT);
+    var h = pickOf(r, list), he = p.he === 'He';
+    return h.replace('{he}', he ? 'he' : 'she').replace('{his}', he ? 'his' : 'her').replace('{him}', he ? 'him' : 'her');
   }
   function areasFor(r, n, markOnly, child){
     // a child's thigh would be 3.375%: not a number anyone estimates, so the thigh is adult only
@@ -206,7 +213,8 @@
     var r = rng(seed), child = r() < 0.35, p = person(r, child), n = 1 + Math.floor(r() * (child ? 3 : 4));
     var A = areasFor(r, n, false, child), palms = r() < 0.3 ? 1 + Math.floor(r() * 5) : 0;
     var parts = A.used.map(function(a){ return a.t; });
-    var text = p.who + ' ' + how(r, child, p) + '. ' + p.he + ' has partial-thickness burns to ' + joinList(parts) + '.' +
+    // scattered patches could be anywhere, so a case with them is a flame story
+    var text = p.who + ' ' + how(r, child, p, palms ? { genitals:1 } : A.m) + '. ' + p.he + ' has partial-thickness burns to ' + joinList(parts) + '.' +
       (palms ? ' ' + p.he + ' also has small scattered burns elsewhere that together are about the size of ' + PALMS[palms] + ' of ' + (p.he === 'He' ? 'his' : 'her') + ' own palms, fingers included.' : '');
     return { id:'ge' + seed, gen:true, child:child, text:text, marks:A.m, palms:palms, areas:parts };
   }
@@ -218,7 +226,7 @@
     var r = rng(seed), child = r() < 0.3, p = person(r, child), n = 1 + Math.floor(r() * 3), A = areasFor(r, n, true);
     var parts = A.used.map(function(a){ return a.t; });
     return { id:'gm' + seed, gen:true, child:child, marks:A.m, areas:parts,
-      text: p.who + ' ' + how(r, child, p) + '. ' + p.he + ' has partial-thickness burns to ' + joinList(parts) + '.' };
+      text: p.who + ' ' + how(r, child, p, A.m) + '. ' + p.he + ' has partial-thickness burns to ' + joinList(parts) + '.' };
   }
   /* Rebuild a question from its id: generated, or one of the 16 authored ones (kept for old Review links). */
   function byId(id){

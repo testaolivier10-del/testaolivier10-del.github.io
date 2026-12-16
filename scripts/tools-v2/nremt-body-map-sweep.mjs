@@ -390,11 +390,11 @@ async function runFrames() {
     await until(page, () => !!document.querySelector('.bn-check'), null, 100);
     await page.evaluate(() => { document.querySelector('.bm2-qstage svg[data-view="front"] [data-region="larm-f"]').dispatchEvent(new MouseEvent('click', { bubbles: true })); document.querySelector('.bn-check').click(); });
     T(await page.evaluate(() => /patient’s own/.test(document.querySelector('.bn-qpanel')?.textContent || '')), `frames ${w}: mark question wrong side says right and left are the patient's`);
-    // an estimate with palm patches (ge27: 6.5%)
+    // an estimate with palm patches (ge27: 20%)
     await page.goto(URL0 + '?mode=burns&q=ge27');
     await until(page, () => !!document.querySelector('.bn-choices button'), null, 100);
-    await page.evaluate(() => [...document.querySelectorAll('.bn-choices button')].find(b => b.dataset.ans === '6.5').click());
-    T(await page.evaluate(() => /Right: 6\.5%/.test(document.querySelector('.bn-verdict')?.textContent || '') && /palms 2/.test(document.querySelector('.bn-qpanel')?.textContent || '')), `frames ${w}: generated estimate with palms right, palms in the sum`);
+    await page.evaluate(() => [...document.querySelectorAll('.bn-choices button')].find(b => b.dataset.ans === '20').click());
+    T(await page.evaluate(() => /Right: 20%/.test(document.querySelector('.bn-verdict')?.textContent || '') && /palms 2/.test(document.querySelector('.bn-qpanel')?.textContent || '')), `frames ${w}: generated estimate with palms right, palms in the sum`);
     T(!errs.length, `frames ${w}: console errors: ${errs.join(' | ')}`);
     await browser.close();
   }

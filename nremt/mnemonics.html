@@ -603,6 +603,8 @@ document.addEventListener('DOMContentLoaded', function(){
         mode = m; if(part) qpart = part; placeGo();
         // the card picker belongs to Fill the letters only
         if(mnPick && mnPick.el) mnPick.el.hidden = m === 'quiz' && part === 'apply';
+        // Use it on a patient keeps its question on the stage: no "Question below" cue for it
+        s.root.toggleAttribute('data-q-on-stage', m === 'quiz' && part === 'apply');
         if(m === 'quiz' && part === 'apply'){ ex.hidden(); ap.shown(); if(user && history.replaceState) history.replaceState(null, '', '#apply'); return; }
         // back from Test yourself on one of the four: Explore opens on that mnemonic's tab
         if(m === 'explore'){ var tb = user ? ex.tabOf(cards[cur].id) : null; if(tb && tb !== ex.tab()) ex.tab(tb); acted = false; ex.shown(); }

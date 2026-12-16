@@ -1160,6 +1160,8 @@ if (studio && v2) (function(){
       if (m === 'explore') { window.LevlSoundBank.stop(); ex.shown(); return; }
       ex.hidden();
       window.LevlSoundBank.stop();
+      // On a call keeps its question on the stage, so the frame's "Question below" cue would point at nothing
+      studio.root.toggleAttribute('data-q-on-stage', part === 'call');
       if (part === 'call') { if (call) call.shown(); return; }
       if (call) call.stop();
       if (part !== shownPart) {
