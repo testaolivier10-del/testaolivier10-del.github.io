@@ -66,3 +66,56 @@ test('every paint target is reachable with whole and half regions', () => {
     assert.ok(reach.has(q.target * 4), q.id);
   }
 });
+
+/* Generated questions (depth round 2026-12): every answer recomputed here from the course's own chart, written out
+   again (not read from burns.js), and the pools are hundreds of distinct cases. */
+const ADULT = { 'head-f':4.5,'head-b':4.5, chest:9, abdomen:9, upback:9, lowback:9, genitals:1,
+  'rarm-f':4.5,'rarm-b':4.5,'larm-f':4.5,'larm-b':4.5,'rleg-f':9,'rleg-b':9,'lleg-f':9,'lleg-b':9 };
+const CHILD = { ...ADULT, 'head-f':9, 'head-b':9, 'rleg-f':6.75,'rleg-b':6.75,'lleg-f':6.75,'lleg-b':6.75 };
+const sum = (m, child) => Object.entries(m).reduce((a, [k, f]) => a + (child ? CHILD : ADULT)[k] * f, 0);
+const SEEDS = 20000;
+
+test('generated estimates: the key is the chart sum plus the palms, and it is among four distinct choices', () => {
+  const seen = new Set();
+  for (let s = 1; s <= SEEDS; s++) {
+    const q = P.genEstimate(s);
+    const want = Math.round((sum(q.marks, q.child) + q.palms) * 1000) / 1000;
+    assert.equal(P.qAnswer(q), want, q.text);
+    const ch = P.choicesG(q);
+    assert.equal(ch.length, 4, q.text);
+    assert.equal(new Set(ch).size, 4);
+    assert.ok(ch.includes(want));
+    assert.ok(want > 0 && want <= 100);
+    assert.ok(!/[—–]| - /.test(q.text), 'no dash punctuation: ' + q.text);
+    seen.add((q.child ? 'c' : 'a') + JSON.stringify(Object.entries(q.marks).sort()) + q.palms);
+    assert.deepEqual(P.byId('ge' + s).q, q, 'rebuilt from its id');
+  }
+  console.log('distinct estimate cases (burn patterns x chart x palms):', seen.size);
+  assert.ok(seen.size >= 500);
+});
+
+test('generated paint targets are reachable and marks questions use whole regions only', () => {
+  const targets = new Set(), marks = new Set();
+  for (let s = 1; s <= SEEDS; s++) {
+    const p = P.genPaint(s);
+    assert.ok(p.target > 0 && p.target <= 100);
+    targets.add((p.child ? 'c' : 'a') + p.target);
+    const m = P.genMark(s);
+    assert.ok(Object.values(m.marks).every(v => v === 1), m.text);
+    assert.ok(Object.keys(m.marks).every(k => k in ADULT));
+    marks.add((m.child ? 'c' : 'a') + Object.keys(m.marks).sort().join());
+  }
+  console.log('distinct paint targets:', targets.size, 'distinct mark patterns:', marks.size);
+  assert.ok(targets.size >= 40);
+  assert.ok(marks.size >= 300);
+});
+
+test('the authored questions still open from their ids', () => {
+  for (const q of P.ESTIMATE) assert.equal(P.qAnswer(P.byId(q.id).q), P.scenarioAnswer(q));
+  for (const q of P.PAINT) assert.equal(P.byId(q.id).kind, 'paint');
+  assert.equal(P.byId('nope'), null);
+});
+
+test('every estimate answer and choice is a whole number or a quarter', () => {
+  for (let s = 1; s <= SEEDS; s++) for (const v of P.choicesG(P.genEstimate(s))) assert.ok(Number.isInteger(v * 4), s + ': ' + v);
+});

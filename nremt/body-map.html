@@ -445,7 +445,7 @@
    model, ../assets/body3d/viewer.js with assets/body-content.js: tap a part, its card opens on the picture) and Burns
    (assets/burns.js: paint the Rule of Nines on the front and back figures). TEST YOURSELF: "Find it on the body"
    (the ten question round this page always had: hint, Show me, try again, Drill my misses) and "Rule of Nines quiz"
-   (burns.js's own estimate and paint questions). Both go through NremtStudio.kit2 (assets/nremt-kit2.js).
+   (burns.js's generated estimate, mark and paint questions). Both go through NremtStudio.kit2 (assets/nremt-kit2.js).
    Deep links, unchanged: ?focus=<name> opens Explore on that part, ?hunt=<name> the find quiz on it, ?mode=burns the
    Burns tab, ?mode=burns&q=<id> that burns question; #test opens Test yourself, #test-burns its burns quiz.
    Records, unchanged: tool 'body-map', id = the structure's key (find) or 'burns-<question id>'.
@@ -740,7 +740,7 @@ document.addEventListener('DOMContentLoaded', function(){
       const kind = qpanel.querySelector(':scope > .bn-k'), tally = qpanel.querySelector('.bn-tally'), qs = qpanel.querySelector(':scope > strong');
       const paintQ = !!qpanel.querySelector('.bn-check') || /paint/i.test(kind ? kind.textContent : '');
       qTask('burns', { kicker: (kind ? kind.textContent : 'Rule of Nines') + (tally ? ' · ' + tally.textContent : ''), title: qs ? qs.innerHTML : 'Rule of Nines',
-        todo: qpanel.querySelector('.bn-verdict') ? '' : paintQ ? 'Paint the regions, then Check.' : 'Pick the total.' });
+        todo: qpanel.querySelector('.bn-verdict') ? '' : /mark/i.test(kind ? kind.textContent : '') ? 'Tap each burned region, then Check.' : paintQ ? 'Paint the regions, then Check.' : 'Pick the total.' });
       const v = qpanel.querySelector('.bn-verdict');
       qPills('burns', v ? [{ html: v.textContent, tone: v.classList.contains('ok') ? 'good' : 'bad' }] : []);
     };
@@ -863,7 +863,7 @@ document.addEventListener('DOMContentLoaded', function(){
   window.NremtStudio.kit2(studio, { stage: ex.stage, ref: ex.ref,
     parts: [
       { value: 'find', label: 'Find it on the body', stage: qStage, dock: findDock, task: () => QS.find.task || { kicker: 'Find it', title: 'Find the part named.', todo: 'Tap it on the body.' } },
-      { value: 'burns', label: 'Rule of Nines quiz', stage: qbStage, dock: qbDock, task: () => QS.burns.task || { kicker: 'Rule of Nines', title: 'Estimate or paint a burn.', todo: '' } }
+      { value: 'burns', label: 'Rule of Nines quiz', stage: qbStage, dock: qbDock, task: () => QS.burns.task || { kicker: 'Rule of Nines', title: 'Estimate, mark or paint a burn.', todo: '' } }
     ],
     start(h){
       if (params.get('hunt')) return { mode: 'quiz', part: 'find' };

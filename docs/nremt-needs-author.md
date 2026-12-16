@@ -247,3 +247,9 @@ No case text, number or care rule changed. Drawing choices a person should check
   father. The side pose is one recovery position (upper hip and knee bent, upper hand by the face, lower arm forward),
   also used for the pregnant patients on their left side (s16, s17) and for the toddler after her seizure (s9). Fine?
 - (Review round 1) Thresholds for "Better / Worse": HR 10 a minute or 10%, systolic 10, RR 4, SpO2 2 points. Reasonable?
+
+## Burns: superficial burns and the TBSA (2026-12-16, tools v2 depth)
+Standard EMT texts count only partial and full thickness burns in the TBSA estimate (superficial, first degree burns
+are left out). The course notes do not say so. The body map's generated burn questions avoid the point by saying
+"partial-thickness" in every case. If the notes gain the sentence, the quiz could add a superficial area as a
+distractor.

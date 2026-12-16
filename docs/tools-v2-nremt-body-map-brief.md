@@ -240,3 +240,32 @@ frames 32 passed, 0 failed (390: 164 frames, 67 mid fade; 1440: 156, 48 mid fade
 no assertion failing, and were rerun alone; the machine restarted twice during the runs.) Preview and shots refreshed
 in `/mnt/user-data/outputs/nremt-body-map-v2/` (new: `sweep-body-liver-*x*`, `sweep-body-small_intestine-*x*`,
 `sweep-burns-cross-360x640`).
+
+## Depth (2026-12-16, branch `claude/tools-v2-depth-nremt`)
+The depth audit (`docs/tools-v2-depth-audit-2026-12.md`) found the Rule of Nines quiz thin: 16 fixed questions (11
+estimate, 5 paint), learned as answers after a few rounds. Burns is a skill that needs practice that does not run out,
+so the quiz is now generated (`nremt/assets/burns.js`, "Generated questions"); every number still comes from the
+`REGIONS` table, and the 16 authored questions still open from their ids (old Review links).
+- **Estimate the TBSA** (`ge<seed>`, half the questions): a patient (adult 18 to 80, or a child of 18 months to 4
+  years or an infant of 6 to 11 months on the child chart), how they were burned, one to four burned areas from 30
+  (whole parts, the front or back of a limb or the head, chest, abdomen, upper or lower back, the whole lower half
+  of a limb front and back, the front of an adult thigh, the lower half of the chest), and in about a third of cases
+  scattered patches sized by the palm rule (one to five of the patient's own palms, fingers included, about 1% each).
+  Choices: the answer and the classic slips (the other age's chart, a half area counted whole, the palms left out, a
+  nine or half a nine off); all are whole numbers or quarters, so no odd decimal gives itself away. A child's thigh
+  (3.375%) is left out for that reason. **9,459 distinct cases** in 20,000 seeds.
+- **Mark the burns** (`gm<seed>`, a quarter): the areas in words (whole regions only, since the quiz has the full
+  brush); mark exactly those. A total cannot test front against back or the patient's right against left; this
+  does. A miss names what is missing and extra and, for a mirror or front/back swap, says why. **2,455 distinct
+  region sets.**
+- **Paint a total** (`gp<seed>`, a quarter): a target that one to four whole regions add up to. **77 distinct
+  targets** (adult and child); the totals are few by nature, the ways to reach them many.
+- A missed question comes back once, three questions later (the old weighted pick did this for the fixed 16).
+- Sources: the course notes (chapter 30, Rule of Nines adult and child chart); AAOS *Emergency Care and
+  Transportation of the Sick and Injured*, 12th ed., chapter on soft tissue injuries and burns (rule of nines, the
+  child chart, the palmar method); National EMS Education Standards (2021), Trauma: Soft Tissue Trauma (burns,
+  estimating extent). Not added: "superficial burns are not counted in the TBSA" (standard teaching, but not in
+  the course notes; every case says partial-thickness instead): listed in `docs/nremt-needs-author.md`.
+- Checks: `scripts/test/nremt-burns.test.mjs` recomputes every generated answer from its own copy of the chart
+  (20,000 seeds per kind), four distinct choices, quarters only, no dash punctuation, rebuild from id. The sweep's
+  frames run opens `gm6` (right, then the mirror side wrong) and `ge27` (palms in the sum).
