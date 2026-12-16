@@ -10,18 +10,18 @@
 <figure id="fig-maintenance" data-fig="epigenetics-rna-interference-maintenance"><figcaption>A half-methylated CpG pair after replication is the signal the maintenance enzyme reads. That is why the pattern survives cell division.</figcaption></figure>
 <p>Methylation and the histone marks from the last topic are linked. Proteins that bind methylated CpG recruit the enzymes that strip acetyl groups off histones, which closes the chromatin further. That is why treatments that block methylation and treatments that block deacetylases often move the same genes.</p>
 <div class="worked">
-<p><b>Worked problem: does the methylation cause the silencing?</b> Five cell lines are scored for methylation across one gene's promoter island and for that gene's mRNA, before and after a drug that stops new methylation so that the pattern is diluted out over several divisions. Three of the five are shown here.</p>
+<p><b>Worked problem: does the methylation cause the silencing?</b> Three cultured cell lines are scored for methylation across one gene's promoter island and for that gene's mRNA, before and after a drug that stops new methylation so that the pattern is diluted out over several divisions.</p>
 <table class="compare">
 <thead><tr><th>Line</th><th>Island methylated</th><th>mRNA</th><th>mRNA after the drug</th></tr></thead>
 <tbody>
-<tr><th>1</th><td>3%</td><td>100</td><td>104</td></tr>
-<tr><th>3</th><td>71%</td><td>6</td><td>58</td></tr>
-<tr><th>5</th><td>46%</td><td>38</td><td>71</td></tr>
+<tr><th>A</th><td>6%</td><td>100</td><td>103</td></tr>
+<tr><th>B</th><td>58%</td><td>14</td><td>52</td></tr>
+<tr><th>C</th><td>89%</td><td>3</td><td>36</td></tr>
 </tbody>
 </table>
 <p><b>1. The correlation.</b> More methylation goes with less mRNA across the three lines. A correlation on its own would not settle the direction: silence could cause methylation rather than the other way round.</p>
-<p><b>2. What the drug adds.</b> The drug removes methylation and nothing else about the gene. In the two methylated lines the mRNA rises; in the line at 3%, which had little methylation to lose, it does not move. An intervention that changes the proposed cause and moves the outcome is much stronger evidence than the correlation.</p>
-<p><b>3. Read the size of the effect.</b> The line at 71% goes from 6 to 58, a rise of about tenfold, and still falls short of the 100 in the line at 3%. Removing methylation is not the same as restoring the active state, so something else differs too.</p>
+<p><b>2. What the drug adds.</b> The drug removes methylation and nothing else about the gene. In the two methylated lines the mRNA rises; in line A, at 6%, which had little methylation to lose, it does not move. An intervention that changes the proposed cause and moves the outcome is much stronger evidence than the correlation.</p>
+<p><b>3. Read the size of the effect.</b> Line C goes from 3 to 36, a rise of twelvefold, and still falls short of the 100 in line A. Removing methylation is not the same as restoring the active state, so something else differs too.</p>
 <p><b>4. State the limit.</b> The drug blocks methylation everywhere in the genome, so part of the rise could be indirect, through some other gene it reactivated. Targeting the methylation of this island alone would close that gap.</p>
 </div>
 
@@ -36,11 +36,11 @@
 <figure id="fig-paths" data-fig="epigenetics-rna-interference-paths"><figcaption>Two sources, one shared middle. The difference in pairing at the end is what decides cutting against tuning.</figcaption></figure>
 <p>What happens next depends on how good the match is. A <b>siRNA</b> comes from a long double-stranded RNA, often one introduced by a virus, a transposable element, or an experimenter, and it matches its target along its whole length. A perfect match tells Argonaute to cut the target mRNA, which destroys it. A <b>microRNA</b> is coded in the organism's own genome, transcribed as a hairpin, and processed to the same size, but it pairs with its targets over only a short stretch, usually six to eight nucleotides near its 5&prime; end, and usually in the 3&prime; untranslated region of the mRNA. That partial pairing blocks translation and shortens the mRNA's life rather than cutting it in one place. Because the matched stretch is short, one microRNA has many target genes.</p>
 <div class="worked">
-<p><b>Worked problem: is this microRNA acting on this mRNA?</b> A reporter gene is tested with no extra sequence, with the 3&prime; untranslated region of a candidate target gene attached, and with the same region carrying seven changed bases at the predicted pairing site. Each is measured in normal cells and in cells whose microRNA gene has been deleted.</p>
+<p><b>Worked problem: is this microRNA acting on this mRNA?</b> A reporter gene is tested with no extra sequence, with the 3&prime; untranslated region of a candidate target gene attached, and with the same region carrying six changed bases at the predicted pairing site. Each is measured in normal cells and in cells whose microRNA gene has been deleted.</p>
 <p><b>1. Set the baseline.</b> The reporter with no added sequence gives 100 in both kinds of cell. Everything else is read against that.</p>
-<p><b>2. The effect.</b> With the wild-type region attached, normal cells give 28. So that sequence costs the reporter about three quarters of its signal.</p>
-<p><b>3. Two controls, two ways to remove the effect.</b> Changing seven bases at the pairing site brings the signal back to 96 in normal cells. Deleting the microRNA gene brings the wild-type construct back to 94. Each change on its own removes the effect, which is what a direct interaction predicts.</p>
-<p><b>4. What would have broken the case.</b> If the changed site had stayed at 28, the effect would come from some other part of that region. If deleting the microRNA had changed nothing, the effect would come from a different protein or RNA binding there.</p>
+<p><b>2. The effect.</b> With the wild-type region attached, normal cells give 35. So that sequence costs the reporter about two thirds of its signal.</p>
+<p><b>3. Two controls, two ways to remove the effect.</b> Changing six bases at the pairing site brings the signal back to 97 in normal cells. Deleting the microRNA gene brings the wild-type construct back to 91. Each change on its own removes the effect, which is what a direct interaction predicts.</p>
+<p><b>4. What would have broken the case.</b> If the changed site had stayed at 35, the effect would come from some other part of that region. If deleting the microRNA had changed nothing, the effect would come from a different protein or RNA binding there.</p>
 </div>
 
 <h2>Slips to watch for</h2>

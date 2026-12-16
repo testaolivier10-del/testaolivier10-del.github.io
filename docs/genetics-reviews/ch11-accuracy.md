@@ -93,8 +93,30 @@ methylation drug series, the fish screen counts, the off-target site list.
 ## Teaching
 
 Notes run 1,217 to 1,421 words, against 1,072 to 1,348 in the chapters already reviewed, so this chapter is at the top of the
-range but not outside it (Chapter 2's `one-gene-crosses` is 1,348). One sentence that only repeated the sentence before it was merged into it
-along with the fixes above; nothing else read as filler, and the length is carried by worked problems, which the guide asks for.
-One thing worth an author's eye rather than a reviewer's edit: in four topics the notes' worked problem uses a subset of the same
-data the practice set then uses (the deletion series, the methylation lines, the 120 bp target, the 78 bp target), so those items
-are partly pre-solved on the notes page. It is consistent across the chapter and may be deliberate.
+range but not outside it (Chapter 2's `one-gene-crosses` is 1,348). One sentence that only repeated the sentence before it was
+merged into it along with the fixes above; nothing else read as filler, and the length is carried by worked problems, which the
+guide asks for.
+
+## Follow-up: worked problems given their own data (2026-12-15)
+
+In four topics the notes' worked problem used a subset of the data the practice set then uses, so those items were partly
+pre-solved on the notes page. Each worked problem now has its own data and the practice sets are untouched. New numbers and
+sequences were generated and checked with my own script (`/tmp/rev11b/`), not `GenCalc`.
+
+| Topic | Was | Now |
+|---|---|---|
+| `eukaryotic-regulation` | mouse liver and kidney, −2,400 / −1,100 / −700 / −120, 100 / 96 / 12 / 6 and 4 / 62 / 9 / 5; flip and move 96 / 92 / 88 | a rat gene in a muscle line and a skin fibroblast line, −3,200 / −1,900 / −800 / −150 to +60, muscle 100 / 94 / 9 / 5 and fibroblast 3 / 48 / 7 / 4; flip and move 94 / 97 / 85. The silencer is now found at the first step and the enhancer at the second, the other way round from the practice set |
+| `epigenetics-rna-interference` | three rows lifted from the five-line practice table (3%, 71%, 46%) | three lines of its own, A 6% / 100 / 103, B 58% / 14 / 52, C 89% / 3 / 36 (a twelvefold rise in C). The reporter problem now runs 100 / 35 / 97 / 91 with six changed bases, against the practice set's 100 / 28 / 96 / 31 with seven |
+| `cloning-pcr-sequencing` | the practice set's 120 bp target and its primers W, X and Y under other names; the product was the whole fragment | a 90 bp target of its own with three 20-base primers. The working pair is P2 + P3, the product is 80 bp, and the last 10 bases are not copied, so the arithmetic is no longer "the product is the fragment". The decoy P1 is the same stretch as P3 on the other strand. The lesson's misconception box was moved to the new numbers (20-base primers, 80 bp product) |
+| `genome-editing` | the practice set's 78-base target, PAM 43 to 45, guide 23 to 42, cut between 39 and 40, clones −1, −3, +1 | a 69-base coding region of its own, PAM 38 to 40 (TGG), guide bases 18 to 37, cut between 34 and 35, which falls **inside** codon 12 rather than between codons. Clones: −9 (in frame, three residues gone), +1 T and −2 (both frameshifts). Gaining one base and losing two land in the same register, so clones 2 and 3 share a tail, which is a new point the practice set does not make |
+
+Checked afterwards: every sequence re-derived on both strands (the new 90 bp primers each occur once, P3 is nowhere on the top
+strand, the 69-base region translates to the protein quoted, and all three clones were translated again); every arithmetic claim
+recomputed (36 ÷ 3 = 12, 100 → 35 is about two thirds lost, 85 of 94 survives the move); every practice item in the four topics
+re-solved against the new notes, each still with exactly one answer and none of them now worked through on its notes page; no
+figure or alt text carries any of the changed data, so none needed changing. Content check and map check clean, the map check run
+against the built preview so the notes prose is scanned too (36 pages). The four pages were previewed again at 390 and 1,280 px in
+light and dark: no sideways scroll, no console error, every figure loads. Originality: the four new 20-base sequences return no
+web hits at all, and no teaching problem was found for the muscle-against-fibroblast deletion series or the edited-allele trio.
+`genome-editing` is now 1,482 words and `cloning-pcr-sequencing` 1,447, up from 1,418 and 1,419, because the new worked problems
+carry more explicit sequence; four sentences that repeated a slip bullet or an item were cut to hold the rise down.

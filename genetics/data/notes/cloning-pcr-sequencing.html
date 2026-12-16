@@ -2,7 +2,7 @@
 
 <h2>Cutting at chosen sequences</h2>
 <p>A <b>restriction enzyme</b> is a bacterial enzyme that cuts double-stranded DNA wherever a short sequence appears. Most recognition sites are 4 or 6 bp and read the same 5&prime; to 3&prime; on both strands, so one site is one cut through the double helix. GGATCC is such a site: its partner strand, read 5&prime; to 3&prime;, is also GGATCC. A given enzyme cuts a given piece of DNA into a fixed set of fragments, so the fragment sizes are a fingerprint of the sequence. An inherited difference that changes the number or spacing of sites, and so the fragment sizes, is an <b>RFLP</b>, a restriction fragment length polymorphism, and RFLPs were the first widely used DNA markers.</p>
-<p><b>Gel electrophoresis</b> sorts the fragments. DNA is negatively charged, so it moves toward the positive electrode through a gel mesh, and short fragments slip through faster. Run fragments of known size alongside and you can read a size off any band. A gel lane is a measurement of length and nothing else.</p>
+<p><b>Gel electrophoresis</b> sorts the fragments. DNA is negatively charged, so it moves toward the positive electrode through a gel mesh, and short fragments slip through faster. Run fragments of known size alongside and you can read a size off any band.</p>
 
 <h2>Copying one stretch: PCR</h2>
 <p><b>PCR</b>, the polymerase chain reaction, copies the stretch of DNA that lies between two primers. Each cycle has three steps: heat the DNA so the strands separate, cool it so the primers anneal to their matching sequences, then let a heat-stable DNA polymerase extend each primer. Since each cycle doubles the number of copies of the region between the primers, 25 cycles turn one molecule into something on the order of 2<sup>25</sup>, which is about 34 million.</p>
@@ -14,12 +14,12 @@
 </ul>
 <figure id="fig-primers" data-fig="cloning-pcr-sequencing-primers"><figcaption>Two primers that point toward each other give a product. Two taken from the same strand point the same way and give nothing.</figcaption></figure>
 <div class="worked">
-<p><b>Worked problem: pick the pair.</b> The top strand of a 120 bp fragment begins 5&prime;-GACTTCAGGTACCATGAG and ends CCAGTAGCTTGACCAATG-3&prime;. Which pair of primers gives a product, and how long is it?</p>
-<p><b>Candidates:</b> P1 5&prime;-GACTTCAGGTACCATGAG-3&prime;, P2 5&prime;-CATTGGTCAAGCTACTGG-3&prime;, P3 5&prime;-CCAGTAGCTTGACCAATG-3&prime;.</p>
-<p><b>1. Place each one.</b> P1 is the first 18 bases of the top strand. P3 is the last 18 bases of the top strand. P2 is not on the top strand at all; reverse and complement it and you get CCAGTAGCTTGACCAATG, so P2 is the last 18 bases read along the bottom strand.</p>
-<p><b>2. Ask which strand each one anneals to.</b> P1 and P3 are both top-strand sequences, so both anneal to the bottom strand, and both polymerases set off in the same direction. No product. P1 and P2 sit on opposite strands.</p>
-<p><b>3. Check that they face each other.</b> P1 extends rightward from base 1. P2 anneals at the right-hand end and extends leftward. They converge, so the region between them is copied.</p>
-<p><b>4. Length.</b> From the 5&prime; end of P1 (base 1) to the 5&prime; end of P2 (base 120) is the whole fragment: 120 bp. The product includes both primer sequences.</p>
+<p><b>Worked problem: pick the pair.</b> The top strand of a 90 bp fragment begins 5&prime;-TCGAGCATTCAGCCTAGGAT, and its bases 61 to 80 read AGGTCATTACGGTCAAGTCA. Which pair of primers gives a product, and how long is it?</p>
+<p><b>Candidates:</b> P1 5&prime;-AGGTCATTACGGTCAAGTCA-3&prime;, P2 5&prime;-TCGAGCATTCAGCCTAGGAT-3&prime;, P3 5&prime;-TGACTTGACCGTAATGACCT-3&prime;.</p>
+<p><b>1. Place each one.</b> P2 is the first 20 bases of the top strand. P1 is bases 61 to 80 of the top strand. P3 is nowhere on the top strand; reverse and complement it and you get AGGTCATTACGGTCAAGTCA, which is bases 61 to 80, so P3 is that same stretch read along the bottom strand.</p>
+<p><b>2. Ask which strand each one anneals to.</b> P1 and P2 are both top-strand sequences, so both anneal to the bottom strand, and both polymerases set off in the same direction. No product. P2 and P3 sit on opposite strands.</p>
+<p><b>3. Check that they face each other.</b> P2 extends rightward from base 1. P3 anneals at bases 61 to 80 and extends leftward. They converge, so the region between them is copied. P1 and P3 are the same stretch on opposite strands, so that pair only copies itself.</p>
+<p><b>4. Length.</b> From the 5&prime; end of P2 (base 1) to the 5&prime; end of P3 (base 80) is 80 bp, both primer sequences included. The last 10 bases of the fragment are not in the product, because nothing primes beyond base 80: a PCR product is set by the primers, not by the piece of DNA you started with.</p>
 </div>
 
 <h2>Mapping sites from digests</h2>
@@ -37,7 +37,7 @@
 <p>What you put in matters. A genomic clone is a piece of chromosomal DNA, introns and all. A <b>cDNA</b> clone is made by copying mRNA back into DNA with reverse transcriptase, so it holds the exons joined, with no introns, and it exists only for genes the source tissue was transcribing. If you want to know where an intron is, use the genomic clone. If you want a bacterium to make the protein, use the cDNA, because a bacterium cannot splice.</p>
 
 <h2>Reading the bases</h2>
-<p><b>Sanger sequencing</b> copies a template with a small share of dideoxy nucleotides mixed in. A dideoxy nucleotide has no 3&prime; OH, so whenever one is added the chain stops. The result is a population of fragments, one ending at every position, and sorting them by size gives the sequence: the shortest fragment ended at the base nearest the primer, so reading from the small end upward gives the new strand 5&prime; to 3&prime;. Remember that what you read is the new strand, which is the complement of the template.</p>
+<p><b>Sanger sequencing</b> copies a template with a small share of dideoxy nucleotides mixed in. A dideoxy nucleotide has no 3&prime; OH, so whenever one is added the chain stops. The result is a population of fragments, one ending at every position, and sorting them by size gives the sequence: the shortest fragment ended at the base nearest the primer, so reading from the small end upward gives the new strand 5&prime; to 3&prime;.</p>
 <p><b>Next-generation sequencing</b> replaced Sanger for anything large. Millions of short fragments are sequenced in parallel and the reads are assembled by computer. Reads are shorter and less accurate one by one, but the sequence per run is larger by many orders of magnitude, which is what made whole genomes and RNA-seq routine.</p>
 <p>One more tool rests on the same methods. An <b>STR</b>, a short tandem repeat, is a stretch where a unit of two to five bases is repeated, and people differ in how many repeats they carry. PCR across an STR gives a product whose length reports the repeat number, so a person's two alleles show up as two band positions. A child received one allele at each locus from each parent, which is what makes a panel of STRs useful for identity and parentage.</p>
 
