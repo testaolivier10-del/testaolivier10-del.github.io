@@ -348,7 +348,7 @@
         sv('path', { 'class': 'ep-gh', d: ENZ, stroke: col.f }, g);
         L.enz[k] = sv('g', { 'class': 'ep-enz' }, g, enzSvg(col, i < 0 ? '' : k));
         // its label, on the side away from the gene's arrow
-        var par = c.job === 'same' || c.job === 'own', ey = par ? (i ? E[k][1] + er + (G.big ? 17 : 14) : E[k][1] - er - (G.big ? 8 : 6)) : i === 1 ? E[k][1] - er - 8 : E[k][1] + er + (G.big ? 20 : 16);
+        var par = c.job === 'same' || c.job === 'own', ey = par ? (i ? E[k][1] + er + (G.big ? 17 : 14) : E[k][1] - er - (G.big ? 8 : 6)) : i === 1 ? E[k][1] - er - 8 : E[k][1] + er + (G.big ? 20 : 11);
         if(par && G.big) ey = E[k][1] + (i ? 27 : -16); if(k === '0') ey = E[k][1] - er - 9;
         L.lab[k] = sv('text', { 'class': 'ep-ln', x: n1(E[k][0] + (par ? (G.big ? er + 8 : 9) : G.big ? 0 : i === 0 && c.job === 'next' ? -5 : i === 1 ? 6 : 0)), y: n1(ey), 'text-anchor': par ? 'start' : 'middle' }, gLane);
       }
@@ -611,7 +611,7 @@
     function spell(g){ return (g < 2 ? 'with A' : 'without A') + (g % 2 ? ' and without B' : ' and with B'); }
 
     /* ---- the cue, the tour, "?" */
-    var cue = K.cue(layer, { key: 'gen-epi-gene', text: 'Tap a gene to break it', side: 'below', at: function(){ return [G.cx, G.cell.y + G.cell.h - 11]; } });
+    var cue = K.cue(layer, { key: 'gen-epi-gene', text: 'Break a gene', side: 'below', at: function(){ return [G.cx, G.cell.y + G.pill.h - 11]; } });
     var tour = K.tour({ key: 'gen-epi', label: 'Show me how', steps: [
       { id: 'gene', text: 'Tap a gene to break it. See where the pathway stops and what color the flower gets.', target: function(){ return pills[0]; } },
       { id: 'job', text: 'Give gene B another job. The pathway changes, and so do the groups that look alike.', target: function(){ return tabs.el; } },
@@ -626,7 +626,7 @@
       ref.innerHTML = '<p><button type="button" class="tk2-link" data-how>Show me how</button></p><h3 class="ls-title-l">This pathway, group by group</h3><p>' + X.tell(c) + '</p>' +
         T.dataTable(['Group', 'Parts', 'What happens'], X.order(c).filter(function(g){ return w[g]; }).map(function(g){ var t = X.why(c, g); return [X.grp(g), String(w[g]), cap(t) + '.']; }), (isTest() ? 'Testcross' : 'F₂') + ': ' + X.classes(c, w).map(function(k){ return k.n + ' ' + k.col; }).join(' : ')) +
         '<h3 class="ls-title-l">Real examples</h3><ul><li><b>9 : 3 : 4</b> Coat color in Labrador retrievers: black, chocolate and yellow.</li><li><b>9 : 7</b> Sweet peas: both genes are needed for a colored flower.</li><li><b>15 : 1</b> Shepherd’s purse: either gene gives a heart-shaped seed pod.</li><li><b>12 : 3 : 1</b> Summer squash: white covers yellow and green.</li></ul>' +
-        '<h3 class="ls-title-l">A ratio does not prove a pathway</h3><p>Two pathways can give one ratio. The letters are only names, too: in a table the gene that covers the other may be called <i>A</i>. Here it is always <i>B</i>.</p>' + facts;
+        '<h3 class="ls-title-l">A ratio does not prove a pathway</h3><p>Two pathways can give one ratio. The letters are only names, too: in another book the gene that covers the other may be called <i>A</i>.</p>' + facts;
     }
     ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ s.close(); setTimeout(startTour, 280); } });
 

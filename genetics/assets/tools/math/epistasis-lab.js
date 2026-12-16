@@ -145,6 +145,8 @@
     }
     return null;
   }
+  // dividing each count by a sixteenth of the total must round to its true part, since that is the method taught
+  function wholeParts(p){ return classes(p.c, p.w).every(function(k){ return Math.round(p.counts[k.col] * 16 / p.N) === k.n; }); }
   function expected(sh, N){ var T = sum(Object.keys(sh).map(function(k){ return sh[k]; })), o = {}; Object.keys(sh).forEach(function(k){ o[k] = N * sh[k] / T; }); return o; }
   function list(o, cols, round){ return and((cols || Object.keys(o)).filter(function(k){ return o[k]; }).map(function(k){ return (round ? Math.round(o[k]) : o[k]) + ' ' + k; })); }
 
@@ -180,7 +182,7 @@
     } else if(type === 'job'){
       var all = configs('yellow', 'orange');
       c = r.pick(all); p.c = c; p.A = [1, 1]; p.B = [1, 1]; p.w = parts(p.A, p.B); p.cols = ['orange', 'yellow', 'pink', 'white'];
-      do { p.N = r.int(14, 30) * 16 + r.int(-7, 7); p.counts = sample(r, shares(c, p.A, p.B), p.N, all.filter(function(x){ return key(x) !== key(c); }).map(function(x){ return shares(x, p.A, p.B); })); } while(!p.counts && ++guard < 200);
+      do { p.N = r.int(14, 30) * 16 + r.int(-7, 7); p.counts = sample(r, shares(c, p.A, p.B), p.N, all.filter(function(x){ return key(x) !== key(c); }).map(function(x){ return shares(x, p.A, p.B); })); if(p.counts && !wholeParts(p)) p.counts = null; } while(!p.counts && ++guard < 400);
       p.start = key(c) === 'next:c' ? { job: 'same', mid: 'yellow', end: 'orange' } : { job: 'next', mid: 'yellow', end: 'orange' };
       p.practice = '3';
       p.text = 'Two ' + color(c, 1, 1) + ' <i>Aa Bb</i> plants gave these ' + p.N + ' offspring. What does gene B do?';
@@ -215,8 +217,9 @@
   /* ---------------------------------------------------------------- grading */
   function gradeRatio(p, l){
     if(l.some(function(x){ return x == null || !isFinite(x) || x < 0; }) || !sum(l)) return { ok: false, blank: true, why: ['Type a number for every color. Use 0 for a color that does not appear.'] };
+    // 0.0075 takes parts typed as 0.56 or 56%; a real slip is off by a sixteenth (0.06) or more
     var T = sum(l), K = sum(p.key), off = [];
-    l.forEach(function(x, i){ if(Math.abs(x / T - p.key[i] / K) > 0.002) off.push(i); });
+    l.forEach(function(x, i){ if(Math.abs(x / T - p.key[i] / K) > 0.0075) off.push(i); });
     if(!off.length) return { ok: true, why: [] };
     // a whole group in the wrong color is the usual slip: name the group
     if(Math.abs(T - K) < 1e-9){
