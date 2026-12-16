@@ -126,3 +126,14 @@ Plans (owner 2026-11-23): every remaining tool has a ready plan in `docs/tools-v
 Simpler tools first; Psych has its adapter now (the brain map, integrated); the first tool of a course without kit2 adds its adapter.
 
 Next by use (rollout table): rows 20 to 26 are all integrated; next comes from the plans above.
+
+## Batch 2 (owner said continue, 2026-12-16)
+
+Owner: tools meant to feel unlimited must have depth in every kind of problem, not one example each (arrow pusher has
+only a few SN1 problems). Rule added to the builder brief ("Depth, not just breadth"). Order:
+1. Arrow pusher: a generated pool per mechanism type (dozens to hundreds each), then review plus ochem accuracy check.
+2. Depth audit of every live tool that is skill practice: count problems per kind, list the thin ones, fix them.
+3. Reviews waiting from batch 1: nav fix round 2 (`claude/tools-v2-nav-fix`, 2717863c), A&P audit fixes
+   (`claude/tools-v2-fix-anp`, a45adf1e), NREMT sound trainer recheck (`claude/tools-v2-fix-nremt`, dae8ab06).
+   Then integrate and release (PR #244 holds p-value explorer and accumulation; refresh it from main).
+4. Bio and Chem audit fixes (docs/tools-v2-audit-2026-12.md sections 3, 4, 10, 14, 15 and the rest), then new tools.
