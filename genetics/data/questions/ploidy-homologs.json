@@ -309,40 +309,32 @@
    "practice": "4",
    "level": "apply",
    "diff": 1,
-   "q": "A mule gets a full haploid set from a horse and a full haploid set from a donkey. How many chromosomes does a mule's body cell have?",
+   "q": "A sperm cell from one of the animals in the table has 31 chromosomes. How many chromatids does a skin cell of the same animal have after it has copied its DNA?",
    "stimulus": "ploidy-homologs-s2",
    "why": {
-    "correct": "The horse gives 64 ÷ 2 = 32 and the donkey gives 62 ÷ 2 = 31. Together 32 + 31 = 63. An odd number means that at least one chromosome has no exact partner."
+    "correct": "A sperm is haploid, so n = 31 and 2n = 62: the animal is the donkey. Copying turns each of the 62 chromosomes of a skin cell into two sister chromatids: 62 × 2 = 124."
    },
    "numeric": {
     "from": {
-     "fn": "add",
+     "fn": "mul",
      "args": [
-      {
-       "fn": "div",
-       "args": [
-        64,
-        2
-       ]
-      },
-      {
-       "fn": "div",
-       "args": [
-        62,
-        2
-       ]
-      }
+      62,
+      2
      ]
     },
     "tol": 0,
     "mistakes": [
      {
-      "value": 126,
-      "why": "That adds two diploid numbers. An egg or a sperm carries a haploid set, which is half."
+      "value": 62,
+      "why": "That is the number of chromosomes in the skin cell. After copying, each one is two chromatids."
      },
      {
-      "value": 32,
-      "why": "That is the set from the horse. Add the 31 from the donkey."
+      "value": 31,
+      "why": "That is the haploid number, the count in the sperm. A skin cell has two sets, and here they have been copied."
+     },
+     {
+      "value": 128,
+      "why": "That is right for a horse. A horse sperm has 32 chromosomes, and this one has 31."
      }
     ]
    }
@@ -464,28 +456,56 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "In one species of fish, a sperm cell holds 1.4 picograms of DNA. How many picograms does a skin cell hold after it has copied its DNA and before it divides?",
+   "q": "In one species of fish, a sperm cell holds 1.4 picograms of DNA. A sample has 10 skin cells: 6 have not started to copy their DNA, and 4 have finished copying it and have not divided. How many picograms of DNA do the 10 cells hold together?",
    "why": {
-    "correct": "A sperm is 1C. A skin cell is diploid, 2C, and copying takes it to 4C: $4 \\times 1.4 = 5.6$ pg."
+    "correct": "A sperm is 1C, 1.4 pg. A skin cell is diploid: 2C before copying, $2 \\times 1.4 = 2.8$ pg, and 4C after it, $4 \\times 1.4 = 5.6$ pg. So $6 \\times 2.8 + 4 \\times 5.6 = 16.8 + 22.4 = 39.2$ pg."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "add",
      "args": [
-      4,
-      1.4
+      {
+       "fn": "mul",
+       "args": [
+        6,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          1.4
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        4,
+        {
+         "fn": "mul",
+         "args": [
+          4,
+          1.4
+         ]
+        }
+       ]
+      }
      ]
     },
     "unit": "pg",
-    "tol": 0.05,
+    "tol": 0.2,
     "mistakes": [
      {
-      "value": 2.8,
-      "why": "That is 2C, a skin cell before copying. Copying doubles it."
+      "value": 28,
+      "why": "That treats all 10 cells as 2C. Four of them have copied their DNA and hold 4C."
      },
      {
-      "value": 1.4,
-      "why": "That is the haploid amount. A skin cell has two sets, and here both have been copied."
+      "value": 56,
+      "why": "That treats all 10 cells as 4C. Six of them have not copied their DNA yet."
+     },
+     {
+      "value": 19.6,
+      "why": "That uses 1C and 2C. A skin cell has two sets, so it is 2C before copying and 4C after."
      }
     ]
    }

@@ -2,7 +2,7 @@
  "id": "frq-ploidy-homologs-ledger",
  "type": "problem",
  "points": 10,
- "title": "Keep the books on one snail: chromosomes and DNA",
+ "title": "Keep the books on one lizard: chromosomes and DNA",
  "units": [
   "genes-cell-division"
  ],
@@ -17,9 +17,9 @@
  ],
  "stimulus": {
   "kind": "quantitative",
-  "title": "One pond snail",
+  "title": "One male lizard",
   "invented": true,
-  "text": "A pond snail has 2n = 28. It is heterozygous, <i>Rr</i>, at a locus on one of its chromosomes. A researcher follows one skin cell through mitosis and one cell in the testis through meiosis.",
+  "text": "A male lizard has 2n = 28. He is heterozygous, <i>Rr</i>, at a locus on one pair of his chromosomes. A researcher follows one skin cell through mitosis and one cell in his testis through meiosis.",
   "table": {
    "caption": "What was measured (invented data for practice)",
    "cols": [
@@ -32,8 +32,8 @@
      "28"
     ],
     [
-     "DNA in one sperm cell",
-     "0.9 pg"
+     "DNA in a skin cell that has finished S phase",
+     "3.6 pg"
     ]
    ]
   }
@@ -42,66 +42,66 @@
   {
    "label": "a",
    "points": 2,
-   "prompt": "How much DNA does the skin cell hold in G1? Give the value in picograms and the state in terms of n and C.",
+   "prompt": "Work back from the table. How much DNA does one of his sperm cells hold? Give the sperm's state in terms of n and C, and the amount in picograms.",
    "rubric": [
     {
-     "point": "The state is 2n and 2C.",
+     "point": "The state is n and 1C.",
      "accept": [
-      "diploid, not yet copied"
+      "haploid, not copied"
      ]
     },
     {
-     "point": "The amount is 2 × 0.9 = 1.8 pg.",
+     "point": "The skin cell after S phase is 4C, so 1C is 3.6 ÷ 4 = 0.9 pg.",
      "accept": [
-      "1.8 pg"
+      "0.9 pg"
      ]
     }
    ],
-   "sample": "A sperm is haploid and uncopied, so 1C is 0.9 pg. A skin cell in G1 is diploid and has not copied its DNA: 2n and 2C. It holds 2 × 0.9 = 1.8 pg."
-  },
-  {
-   "label": "b",
-   "points": 2,
-   "prompt": "The skin cell finishes S phase. How many chromosomes and how many chromatids does it have? How much DNA?",
-   "rubric": [
-    {
-     "point": "28 chromosomes and 56 chromatids.",
-     "accept": [
-      "28 centromeres, 56 threads"
-     ]
-    },
-    {
-     "point": "4C, which is 3.6 pg.",
-     "accept": [
-      "3.6 pg"
-     ]
-    }
-   ],
-   "sample": "Copying turns every chromosome into two sister chromatids on one centromere. There are still 28 chromosomes, now with 56 chromatids. The DNA has doubled to 4C, or 4 × 0.9 = 3.6 pg.",
+   "sample": "A skin cell that has finished S phase is 2n and 4C, so 4C is 3.6 pg. A sperm has one uncopied set: n and 1C. It holds 3.6 ÷ 4 = 0.9 pg.",
    "check": {
     "type": "numeric",
     "numeric": {
      "from": {
-      "fn": "mul",
+      "fn": "div",
       "args": [
-       4,
-       0.9
+       3.6,
+       4
       ]
      },
      "unit": "pg",
-     "tol": 0.03,
+     "tol": 0.01,
      "mistakes": [
       {
        "value": 1.8,
-       "why": "That is 2C, the amount before S phase. Copying doubles it."
+       "why": "That is 2C, a skin cell in G1. A sperm has one set, not two."
       },
       {
-       "value": 7.2,
-       "why": "The DNA is copied once. 4C is 4 × 0.9 pg."
+       "value": 1.2,
+       "why": "The cell after S phase is 4C, so divide by 4."
       }
      ]
     }
    }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Compare the skin cell in G1 with the same cell after S phase. Give the chromosomes, the chromatids and the DNA at each time.",
+   "rubric": [
+    {
+     "point": "G1: 28 chromosomes of one chromatid each. After S phase: still 28 chromosomes, with 56 chromatids.",
+     "accept": [
+      "28 centromeres both times, 28 and then 56 threads"
+     ]
+    },
+    {
+     "point": "The DNA goes from 2C (1.8 pg) to 4C (3.6 pg).",
+     "accept": [
+      "it doubles from 1.8 pg"
+     ]
+    }
+   ],
+   "sample": "In G1 there are 28 chromosomes, each a single thread, so 28 chromatids. Copying turns every chromosome into two sister chromatids on one centromere: still 28 chromosomes, now with 56 chromatids. The DNA doubles from 2C, 2 × 0.9 = 1.8 pg, to 4C, 3.6 pg."
   },
   {
    "label": "c",

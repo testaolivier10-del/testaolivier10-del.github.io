@@ -296,17 +296,29 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "Sperm 3 has all three centromeres from his father. What is the chance of that for a randomly chosen sperm?",
+   "q": "Sperm 3 has all three centromeres from the same grandparent. What is the chance of that for a randomly chosen sperm, whichever grandparent it is?",
    "stimulus": "meiosis-variation-s1",
    "why": {
-    "correct": "Each bivalent has chance 1/2 of sending his father's centromere to this sperm. Half of the sperm get it for chromosome 1, half of those for chromosome 2, and half of those for chromosome 3: $\\frac{1}{2} \\times \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{8}$."
+    "correct": "All three from his father has chance $\\frac{1}{2} \\times \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{8}$, because the bivalents face the poles at random. All three from his mother has the same chance. A sperm cannot be both, so add: $\\frac{1}{8} + \\frac{1}{8} = \\frac{1}{4}$."
    },
    "numeric": {
     "from": {
-     "fn": "pow",
+     "fn": "sum",
      "args": [
-      "1/2",
-      3
+      {
+       "fn": "pow",
+       "args": [
+        "1/2",
+        3
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        "1/2",
+        3
+       ]
+      }
      ]
     },
     "mistakes": [
@@ -315,20 +327,20 @@
        "fn": "div",
        "args": [
         1,
-        2
+        8
        ]
       },
-      "why": "That is the chance for one chromosome. All three have to match."
+      "why": "That is the chance for one named grandparent. Three centromeres from the other one count as well."
      },
      {
       "from": {
        "fn": "div",
        "args": [
         1,
-        4
+        2
        ]
       },
-      "why": "That is 2 × 2 = 4 outcomes for two chromosomes, or the chance that all three match from either parent. Here all three must be F."
+      "why": "That is the chance that two of the chromosomes match. The third has to match them too."
      }
     ]
    }
@@ -370,7 +382,7 @@
    "q": "What is the mean number of chiasmata per bivalent in species K?",
    "stimulus": "meiosis-variation-s2",
    "why": {
-    "correct": "Species K has 22 ÷ 2 = 11 bivalents: $13.\\frac{2}{11} = 1.2$ chiasmata in each, on average."
+    "correct": "Species K has 22 ÷ 2 = 11 bivalents: 13.2 ÷ 11 = 1.2 chiasmata in each, on average."
    },
    "numeric": {
     "from": {
@@ -696,7 +708,7 @@
       ],
       "correct": 0,
       "why": {
-       "1": "A crossover on a chromatid leaves DNA from both. Humans have about one to three on each bivalent."
+       "1": "A crossover leaves DNA from both grandparents on a chromatid. In humans nearly every bivalent has at least one crossover."
       }
      },
      "c": {

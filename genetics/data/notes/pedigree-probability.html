@@ -23,23 +23,23 @@
 <h2>Multiply along the path</h2>
 <p>For the child to be affected, several things must all happen. Each one is a step, and "and" means multiply.</p>
 <figure id="fig-chain" data-fig="pedigree-probability-chain"><figcaption>Start at the affected person and walk down to the child. Each uncertain step gets a fraction.</figcaption></figure>
-<p>In the figure the affected person is the uncle of the father. His sister is a carrier with chance 2/3. If she is, she gave the allele to her son with chance 1/2. The son's partner is a carrier by a test, so her chance is 1. If both parents are carriers, their child is affected with chance 1/4.</p>
+<p>In the figure the affected person is the uncle of the father. His sister is a carrier with chance 2/3. Her husband comes from outside and is taken as <i>AA</i>. If she is a carrier, she gave the allele to her son with chance 1/2. The son's partner is a carrier by a test, so her chance is 1. If both parents are carriers, their child is affected with chance 1/4.</p>
 <p>$$\frac{2}{3} \times \frac{1}{2} \times 1 \times \frac{1}{4} = \frac{1}{12}$$</p>
 <div class="worked">
-<p><b>Worked problem: both sides at once.</b> Canavan disease is autosomal recessive and affects the brain from early childhood. Noor's sister has it. So does Adam's uncle, the brother of his father. Noor, Adam and all their parents and grandparents are unaffected, and Adam's mother does not carry the allele. What is the chance that Noor and Adam's child has Canavan disease?</p>
-<p><b>1. What is certain?</b> Noor's parents are both carriers. So are Adam's grandparents on his father's side.</p>
-<p><b>2. Noor.</b> Unaffected sister of an affected person: 2/3.</p>
-<p><b>3. Adam's father.</b> Unaffected brother of an affected person: 2/3.</p>
-<p><b>4. Adam.</b> His father is a carrier and passed it on: $\frac{2}{3} \times \frac{1}{2} = \frac{1}{3}$.</p>
-<p><b>5. The child.</b> Both are carriers, and both pass it on: $\frac{2}{3} \times \frac{1}{3} \times \frac{1}{4} = \frac{1}{18}$.</p>
+<p><b>Worked problem: both sides at once.</b> One form of albinism, with very little pigment in skin, hair and eyes, is autosomal recessive. Noor's aunt, the sister of her mother, has it. So did Adam's grandfather, the father of his father. Nobody else in either family is affected. Noor's father, Adam's mother and that grandfather's wife do not carry the allele. What is the chance that Noor and Adam's child has the condition?</p>
+<p><b>1. What is certain?</b> Noor's grandparents on her mother's side are both carriers. Adam's father got an <i>a</i> from his affected father and is unaffected, so he is a carrier: 1.</p>
+<p><b>2. Noor's mother.</b> Unaffected sister of an affected person: 2/3.</p>
+<p><b>3. Noor.</b> Her mother is a carrier and passed it on: $\frac{2}{3} \times \frac{1}{2} = \frac{1}{3}$.</p>
+<p><b>4. Adam.</b> His father passed it on: $1 \times \frac{1}{2} = \frac{1}{2}$.</p>
+<p><b>5. The child.</b> Both are carriers, and both pass it on: $\frac{1}{3} \times \frac{1}{2} \times \frac{1}{4} = \frac{1}{24}$.</p>
 <p><b>6. Check the size.</b> Two known carriers would have 1/4. This is smaller, as it should be, because neither parent is known to carry it.</p>
 </div>
 
 <h2>When a relative's health adds nothing</h2>
-<p>Why is it 2/3 for Noor and plain 1/2 for the step to Adam? Noor had two carrier parents, so she could have been affected, and her health ruled something out. Adam had one parent without the allele. He could not have been affected, so "Adam is healthy" tells you nothing new. Ask each time: <b>could this person have been <i>aa</i>?</b> If yes, take out that quarter. If no, leave the 1/2 alone.</p>
+<p>Why is it 2/3 for Noor's mother and plain 1/2 for the step to Noor? Noor's mother had two carrier parents, so she could have been affected, and her health ruled something out. Noor had one parent without the allele. She could not have been affected, so "Noor is healthy" tells you nothing new. Ask each time: <b>could this person have been <i>aa</i>?</b> If yes, take out that quarter. If no, leave the 1/2 alone.</p>
 
 <h2>Partners from outside the family</h2>
-<p>A partner with no family history may still carry the allele. If you are told the share of carriers in the population, use it. About 1 in 25 people of northern European descent carry an allele for cystic fibrosis. If you are told to assume that outsiders do not carry a rare allele, use 0.</p>
+<p>A partner with no family history may still carry the allele. If you are told the share of carriers in the population, use it. The share depends on ancestry. For cystic fibrosis it is about 1 in 25 in people of northern European descent and lower in most other groups. If you are told to assume that outsiders do not carry a rare allele, use 0.</p>
 <p>When the parents are related, the partner is not an outsider. The same allele may have come down two paths from one ancestor, so follow each path.</p>
 
 <h2>Dominant conditions</h2>

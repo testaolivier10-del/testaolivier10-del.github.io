@@ -8,26 +8,36 @@
   },
   "meiosis-s2": {
    "kind": "quantitative",
-   "title": "Sperm and eggs from a mouse",
+   "title": "One meiosis in a male and a female mouse",
    "invented": true,
-   "text": "In mice 2n = 40. The table counts cells that start meiosis in samples from one male and one female. In a male, all four products of a meiosis become sperm. In a female, each division is very uneven: one product keeps nearly all of the cell material, and the others are tiny cells called polar bodies. Assume that every cell finishes meiosis.",
+   "text": "In mice 2n = 40. In a male, all four products of a meiosis become sperm. In a female, one product becomes the egg, and the others are tiny cells called polar bodies. In this female the first polar body, which forms in meiosis I, did not divide again. The table shows how the material of the starting cell was shared out.",
    "table": {
-    "caption": "Cells that start meiosis (invented data for practice)",
+    "caption": "Where the cell material goes (invented data for practice)",
     "cols": [
-     "Sample",
-     "Cells that start meiosis",
-     "DNA in each one after copying"
+     "Sex",
+     "Product",
+     "Share of the starting cell"
     ],
     "rows": [
      [
       "Male",
-      "240",
-      "4C"
+      "Each of the 4 cells that become sperm",
+      "25%"
      ],
      [
       "Female",
-      "60",
-      "4C"
+      "Egg",
+      "96%"
+     ],
+     [
+      "Female",
+      "First polar body",
+      "3%"
+     ],
+     [
+      "Female",
+      "Second polar body",
+      "1%"
      ]
     ]
    }
@@ -273,29 +283,39 @@
    "type": "numeric",
    "practice": "4",
    "level": "apply",
-   "diff": 1,
-   "q": "How many sperm will the 240 cells in the male sample make?",
+   "diff": 2,
+   "q": "A laboratory needs 120 sperm and 120 eggs from these mice. How many cells have to start meiosis in all? Assume that every cell finishes meiosis.",
    "stimulus": "meiosis-s2",
    "why": {
-    "correct": "Two divisions turn each cell into 4 products, and in a male all become sperm: 240 × 4 = 960."
+    "correct": "In a male one starting cell gives 4 sperm, so 120 sperm take 120 ÷ 4 = 30 cells. In a female one starting cell gives 1 egg, so 120 eggs take 120 cells. Together 30 + 120 = 150."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "add",
      "args": [
-      240,
-      4
+      {
+       "fn": "div",
+       "args": [
+        120,
+        4
+       ]
+      },
+      120
      ]
     },
     "tol": 0,
     "mistakes": [
      {
-      "value": 480,
-      "why": "That is the number of cells after meiosis I. Each of them divides once more."
+      "value": 60,
+      "why": "That gives four eggs to each female cell. One product of a female meiosis is the egg, and the others are polar bodies."
      },
      {
       "value": 240,
-      "why": "Each cell that starts meiosis divides twice and gives four products."
+      "why": "That gives one sperm to each male cell. All four products become sperm in a male."
+     },
+     {
+      "value": 30,
+      "why": "That is enough cells for the sperm. Add the cells for the eggs."
      }
     ]
    }
@@ -306,30 +326,31 @@
    "topic": "meiosis",
    "type": "numeric",
    "practice": "4",
-   "level": "apply",
-   "diff": 2,
-   "q": "How many eggs will the 60 cells in the female sample make?",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Each chromatid is one DNA molecule. How many DNA molecules do the chromosomes of the egg and the two polar bodies hold together?",
    "stimulus": "meiosis-s2",
    "why": {
-    "correct": "Each meiosis gives one egg and polar bodies, so 60 cells give 60 eggs."
+    "correct": "The egg and the second polar body each have 20 chromosomes of one chromatid: 20 + 20. The first polar body stopped after meiosis I, so it has 20 chromosomes of two chromatids: 40. The sum is 80. Check: the starting cell had 40 chromosomes of two chromatids after copying, which is also 80. Nothing was lost."
    },
    "numeric": {
     "from": {
-     "fn": "mul",
+     "fn": "add",
      "args": [
-      60,
-      1
+      20,
+      20,
+      40
      ]
     },
     "tol": 0,
     "mistakes": [
      {
-      "value": 240,
-      "why": "Four products would form only if all became eggs. In a female one product of each meiosis is the egg."
+      "value": 60,
+      "why": "That counts 20 in each of the three cells. The first polar body did not divide again, so its 20 chromosomes still have two chromatids each."
      },
      {
-      "value": 120,
-      "why": "The first division also gives one large cell and one polar body, so there is one future egg for each starting cell."
+      "value": 40,
+      "why": "That is the diploid number of chromosomes. The DNA was copied before meiosis, so there are twice as many molecules to share out."
      }
     ]
    }
@@ -369,7 +390,7 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "The egg and the polar bodies get equal sets of chromosomes. Why is it useful that the rest of the cell is shared so unevenly?",
+   "q": "The egg and the polar bodies each get 20 chromosomes. Why is it useful that the rest of the cell is shared so unevenly?",
    "stimulus": "meiosis-s2",
    "options": [
     "The egg keeps the better allele of each gene",
@@ -489,7 +510,7 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "Why does the guard protein matter in meiosis and not in mitosis?",
+   "q": "In this yeast the guard protein matters in meiosis and not in mitosis. Why?",
    "stimulus": "meiosis-s3",
    "options": [
     "Mitosis has no cohesin, so there is nothing to guard",
@@ -499,7 +520,7 @@
    ],
    "correct": 3,
    "why": {
-    "correct": "In mitosis all the cohesin can go at once, because the sisters separate in the only anaphase. Meiosis has two anaphases, so some cohesin has to survive the first.",
+    "correct": "Meiosis has two anaphases, so some cohesin has to survive the first one. This yeast can cut all its cohesin at once in mitosis, because the sisters separate in the only anaphase.",
     "options": [
      "Sister chromatids are held by cohesin in mitosis too.",
      "The DNA is copied once, before meiosis I.",
@@ -585,7 +606,7 @@
    "diff": 2,
    "q": "In a frog, a cell has finished S phase and is about to start meiosis I. It holds 12.4 pg of DNA. How much DNA will one of its sperm hold?",
    "why": {
-    "correct": "The starting cell is 4C and a sperm is 1C: $12.\\frac{4}{4} = 3.1$ pg. Two divisions, each halving the DNA, give the same answer."
+    "correct": "The starting cell is 4C and a sperm is 1C: 12.4 ÷ 4 = 3.1 pg. Two divisions, each halving the DNA, give the same answer."
    },
    "numeric": {
     "from": {

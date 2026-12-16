@@ -142,23 +142,20 @@
   },
   "pedigree-probability-s3": {
    "kind": "pedigree",
-   "title": "Cousins whose grandfather had alkaptonuria",
+   "title": "Cousins, and one cousin's affected brother",
    "invented": true,
-   "text": "Alkaptonuria is autosomal recessive. I-1 had it. His wife I-2 did not, and tests show that she, II-1 and II-4 do not carry the allele. III-2 and III-3 are first cousins and are expecting a child.",
+   "text": "Hereditary fructose intolerance is autosomal recessive: the body cannot break down fruit sugar safely. III-1 has it. His sister III-2 was tested and is a carrier. She and her first cousin III-3 are planning a child. The allele is rare, so assume that exactly one of I-1 and I-2 carried it and that II-4 does not.",
    "pedigree": {
-    "trait": "alkaptonuria",
+    "trait": "hereditary fructose intolerance",
     "mode": "AR",
     "people": [
      {
       "id": "I-1",
-      "sex": "m",
-      "affected": true,
-      "deceased": true
+      "sex": "m"
      },
      {
       "id": "I-2",
-      "sex": "f",
-      "deceased": true
+      "sex": "f"
      },
      {
       "id": "II-1",
@@ -187,6 +184,7 @@
      {
       "id": "III-1",
       "sex": "m",
+      "affected": true,
       "parents": [
        "II-1",
        "II-2"
@@ -195,6 +193,7 @@
      {
       "id": "III-2",
       "sex": "f",
+      "carrier": true,
       "proband": true,
       "parents": [
        "II-1",
@@ -526,7 +525,7 @@
      "2/3 is for an unaffected brother or sister of an affected animal. I-2 is the father.",
      "His foal proves it. No chance is involved.",
      "Right: an unaffected parent of an affected foal.",
-     "One healthy foal is expected from a carrier at least half of the time."
+     "II-2 has a different mother, I-3, who has no <i>f</i> to give. He would be healthy even with a carrier sire."
     ]
    }
   },
@@ -629,16 +628,16 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the chance that III-2 is a carrier?",
+   "q": "What is the chance that III-3 is a carrier?",
    "stimulus": "pedigree-probability-s3",
    "why": {
-    "correct": "I-1 was <i>aa</i>, so his unaffected daughter II-2 is <i>Aa</i> for certain. She passes <i>a</i> to III-2 with chance 1/2. III-2's father does not carry it. So the chance is 1 × 1/2 = 1/2."
+    "correct": "Go up, then down. III-1 is <i>aa</i>, so his mother II-2 is <i>Aa</i> for certain. She got <i>a</i> from I-1 or I-2, whichever one carried it. That person gave it to her brother II-3 with chance 1/2, and II-3 gave it to III-3 with chance 1/2: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$."
    },
    "numeric": {
     "from": {
      "fn": "product",
      "args": [
-      1,
+      "1/2",
       "1/2"
      ]
     },
@@ -647,21 +646,31 @@
       "from": {
        "fn": "div",
        "args": [
-        2,
-        3
+        1,
+        2
        ]
       },
-      "why": "2/3 is for an unaffected child of two carriers. III-2's father is not a carrier."
+      "why": "That is the chance for his father, II-3. There is one more step down to III-3."
      },
      {
       "from": {
        "fn": "div",
        "args": [
         1,
-        4
+        3
        ]
       },
-      "why": "II-2 is a carrier for certain, so there is one uncertain step, not two."
+      "why": "That uses 2/3 for II-3, which needs two carrier parents. Only one of I-1 and I-2 carried the allele, so II-3 could not have been affected and his chance is 1/2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "2/3 is for an unaffected child of two carriers. II-4 does not carry the allele."
      }
     ]
    }
@@ -674,17 +683,17 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "What is the chance that the child of III-2 and III-3 has alkaptonuria?",
+   "q": "What is the chance that the first child of III-2 and III-3 has the condition?",
    "stimulus": "pedigree-probability-s3",
    "why": {
-    "correct": "Each cousin is a carrier with chance 1/2, by a separate path from I-1. If both are, the child is affected with chance 1/4: $\\frac{1}{2} \\times \\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{16}$."
+    "correct": "III-2 is a carrier by a test: 1. III-3 is one with chance 1/4. If both are, the child is affected with chance 1/4: $1 \\times \\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{16}$."
    },
    "numeric": {
     "from": {
      "fn": "product",
      "args": [
-      "1/2",
-      "1/2",
+      1,
+      "1/4",
       "1/4"
      ]
     },
@@ -697,17 +706,17 @@
         4
        ]
       },
-      "why": "That is for two known carriers. Each of them is a carrier with chance 1/2."
+      "why": "That is for two known carriers. III-3 is one with chance 1/4."
      },
      {
       "from": {
        "fn": "div",
        "args": [
         1,
-        9
+        24
        ]
       },
-      "why": "That uses 2/3 for each parent. Here each one has one carrier parent, so the chance is 1/2."
+      "why": "That uses 2/3 for III-2, as if she had not been tested. She is a carrier for certain."
      },
      {
       "from": {
@@ -717,7 +726,7 @@
         8
        ]
       },
-      "why": "That counts the chance for one cousin. Both have to be carriers."
+      "why": "That uses 1/2 for III-3. 1/2 is the chance for his father."
      }
     ]
    }
@@ -730,22 +739,22 @@
    "practice": "1",
    "level": "analyze",
    "diff": 2,
-   "q": "Suppose III-2 had a child with an unrelated man instead. Carriers of alkaptonuria are rare in their country. How would the chance of an affected child change, and why?",
+   "q": "Suppose III-2 had a child with an unrelated man instead. Carriers are rare in his family's country. How would the chance of an affected child change, and why?",
    "stimulus": "pedigree-probability-s3",
    "options": [
     "It would rise, because a stranger may bring in a different allele",
     "It would fall close to 0, because a stranger is unlikely to carry the allele",
     "It would stay at 1/16, because III-2 is the same person",
-    "It would become 1/8, because one parent is at risk"
+    "It would become 1/4, because one parent is a known carrier"
    ],
    "correct": 1,
    "why": {
-    "correct": "The child needs <i>a</i> from both sides. An unrelated man from a population where the allele is rare almost surely has none. Her cousin has a 1 in 2 chance of carrying the same allele as she does.",
+    "correct": "The child needs <i>a</i> from both sides. An unrelated man from a population where the allele is rare almost surely has none. Her cousin has a 1 in 4 chance of carrying the same allele as she does.",
     "options": [
      "A stranger may carry other rare alleles, but this condition needs two copies for this gene.",
      "Right: relatives can share a rare allele from one ancestor.",
-     "Her own chance stays at 1/2. The chance for the other parent changes.",
-     "With one parent at risk and the other without the allele, the child cannot be <i>aa</i>."
+     "She is the same, but the other parent is not, and the child needs an allele from him too.",
+     "1/4 needs two known carriers. If the other parent has no <i>a</i>, the child cannot be <i>aa</i>."
     ]
    }
   },
@@ -757,15 +766,16 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A woman's sister has cystic fibrosis, an autosomal recessive condition. The woman and her parents are unaffected. Her partner has no family history, and in his population about 1 person in 25 is a carrier. What is the chance that their child has cystic fibrosis?",
+   "q": "A woman's uncle, her mother's brother, has cystic fibrosis, an autosomal recessive condition. His parents and her mother are unaffected, and her father was tested and does not carry an allele for it. Her partner has no family history, and in his population about 1 person in 25 is a carrier. What is the chance that their child has cystic fibrosis?",
    "why": {
-    "correct": "She is a carrier with chance 2/3, and he is with chance 1/25. If both are, the child is affected with chance 1/4: $\\frac{2}{3} \\times \\frac{1}{25} \\times \\frac{1}{4} = \\frac{1}{150}$."
+    "correct": "Her mother is the unaffected sister of an affected man: 2/3. She passed the allele to the woman with chance 1/2, so the woman is a carrier with chance 1/3. Her partner is one with chance 1/25. If both are, the child is affected with chance 1/4: $\\frac{1}{3} \\times \\frac{1}{25} \\times \\frac{1}{4} = \\frac{1}{300}$."
    },
    "numeric": {
     "from": {
      "fn": "product",
      "args": [
       "2/3",
+      "1/2",
       "1/25",
       "1/4"
      ]
@@ -776,7 +786,7 @@
        "fn": "div",
        "args": [
         1,
-        6
+        12
        ]
       },
       "why": "That treats her partner as a known carrier. He is one with chance 1/25."
@@ -786,10 +796,10 @@
        "fn": "div",
        "args": [
         1,
-        200
+        150
        ]
       },
-      "why": "That uses 1/2 for the woman. She is unaffected, so it is 2/3."
+      "why": "That uses 2/3 for the woman. 2/3 is her mother's chance, and there is one more step down."
      },
      {
       "from": {
@@ -799,7 +809,7 @@
         100
        ]
       },
-      "why": "That leaves out the woman's own chance of 2/3."
+      "why": "That leaves out the woman's own chance of 1/3."
      }
     ]
    }
@@ -900,7 +910,7 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "For which person is \"2/3\" the right chance of being a carrier of an autosomal recessive condition?",
+   "q": "In each case below, nobody else in the family is affected. For which person is \"2/3\" the right chance of being a carrier of an autosomal recessive condition?",
    "options": [
     "An unaffected man whose sister is affected",
     "An unaffected man whose father is affected",
@@ -911,7 +921,7 @@
    "why": {
     "correct": "The 2/3 rule needs three things: both parents are carriers, the person is unaffected, and nothing else is known about the person.",
     "options": [
-     "Right: if their parents are unaffected, both are carriers, and the man is one of the three parts that are not affected.",
+     "Right: his parents are unaffected, so both are carriers, and he is one of the three parts that are not affected.",
      "He is a carrier for certain, because his father has nothing else to give.",
      "His sibling is a carrier for certain. That says that one of his parents probably carries it, and he has it with chance 1/2.",
      "He is a carrier for certain, because he gave her one of her two copies."
