@@ -53,7 +53,7 @@
     c.beginPath(); c.ellipse(-0.06, 0.28, 0.54, 0.42, 0, 0, 7); c.fill(); c.stroke(); c.beginPath(); c.arc(0.24, -0.26, 0.36, 0, 7); c.fill(); c.stroke(); c.fillStyle = g; c.beginPath(); c.ellipse(0.06, 0.04, 0.3, 0.2, -0.7, 0, 7); c.fill();
     c.beginPath(); c.moveTo(-0.34, 0.2); c.quadraticCurveTo(-0.1, 0.5, 0.1, 0.22); c.stroke();
     c.fillStyle = '#F08A24'; c.beginPath(); c.moveTo(0.57, -0.34); c.lineTo(0.8, -0.24); c.lineTo(0.56, -0.16); c.closePath(); c.fill(); c.fillStyle = '#111'; c.beginPath(); c.arc(0.36, -0.32, 0.05, 0, 7); c.fill();
-    if(ring){ c.strokeStyle = '#1D4ED8'; c.lineWidth = 0.13; c.beginPath(); c.arc(0, 0.12, 0.88, 0, 7); c.stroke(); }
+    if(ring){ c.beginPath(); c.arc(0, 0.12, 0.88, 0, 7); c.strokeStyle = '#fff'; c.lineWidth = 0.26; c.stroke(); c.strokeStyle = '#1D4ED8'; c.lineWidth = 0.14; c.stroke(); }
   }
   function iconOf(d, kind){ var v = document.createElement('canvas'), c = v.getContext('2d'); v.width = v.height = 72; v.className = 'af-ic'; v.setAttribute('aria-hidden', 'true'); c.translate(39, 37); c.scale(33, 33); if(kind) chick(c, d, kind === 'ring'); else bird(c, d); return v; }
 
@@ -273,7 +273,7 @@
       var q = S.q, hid = hidden(), c = tally(st.birds), n, list, t2 = PH.act + PH.egg;
       if(A){ if(A.t < PH.act){ c = [0, 0, 0]; st.birds.forEach(function(d, i){ var gone = A.o.hit[i] && (st.tab === 'select' ? A.t > SL[i].gone + 0.16 : st.tab === 'migrate' && A.t > 0.4); if(!gone) c[2 - d]++; }); if(st.tab === 'migrate') A.fly.forEach(function(f, k){ if(A.t > 0.5 + k * 0.5 / A.fly.length) c[2 - f.d]++; }); } else if(A.t > t2 + 0.2) c = tally(A.o.birds); else c = A.lastC || c; A.lastC = c; }
       n = st.N; var p = A && A.t > t2 + 0.2 ? A.o.p : st.p, e = X.hw(p).map(function(v){ return v * n; });
-      if(hid) list = [{ i: [1, 'chick'], a: 'healthy', b: c[0] + c[1] }, { i: [0, 'chick'], a: 'affected <i>dd</i>', b: c[2] }, { i: [1, 'ring'], a: 'carriers <i>Dd</i>', b: q.done ? c[1] : '?' }];
+      if(hid) list = [{ i: [1, 'chick'], a: 'healthy', b: c[0] + c[1] }, { i: [0, 'chick'], a: 'affected <i>dd</i>', b: c[2] }, { i: [1, 'ring'], a: 'carriers <i>Dd</i>', b: q.done ? c[1] : '?', e: 'of those' }];
       else list = X.GENO.map(function(g, i){ return { i: [g.d], a: g.name + ' <i>' + g.g + '</i>', b: q && q.p.type === 'expected' && !q.done ? '?' : c[i], e: q ? '' : (st.gen === 0 && st.split) || (A && A.t < PH.act) ? '&nbsp;' : 'expected ' + X.num(e[i], 1), w: st.tab === 'select' ? X.num(fit()[i]) : '' }; });
       var key = (hid ? 'h' : 'b') + st.tab + (q ? 'q' : '');
       if(signs.getAttribute('data-k') !== key){ signs.setAttribute('data-k', key); signs.innerHTML = ''; list.forEach(function(x){ var d = el('div', 'af-card'); d.appendChild(iconOf(x.i[0], x.i[1])); d.appendChild(el('span', 'af-ct', '<span class="af-cn"></span><b></b><span class="af-ce"></span>')); signs.appendChild(d); }); }
@@ -352,7 +352,7 @@
       if(A){ A.t += dt; cards(); if(A.t >= PH.act + PH.egg + PH.hatch){ var d = A.done; take(A.o); A = null; after(1); if(d) d(); } }
       if(fast){ fast.gap -= dt; if(fast.gap <= 0){ fast.gap += fast.every; var old = st.birds, o = push1(); o.birds = settle(old, o.birds); take(o); o.birds.forEach(function(b, i){ if(b !== old[i]) pops[i] = 0; }); cards(); lines(); if(--fast.k <= 0){ var n = fast.n; fast = null; var keep = pops; after(n); pops = keep; } else if(!S.q) paintCause(); } }
       Object.keys(pops).forEach(function(i){ pops[i] += dt / 0.22; if(pops[i] >= 1) delete pops[i]; });
-      paint(); if(A || fast || Object.keys(pops).length || draw10) raf = requestAnimationFrame(tick);
+      if(!draw10 || A || fast || Object.keys(pops).length) paint(); if(A || fast || Object.keys(pops).length || draw10) raf = requestAnimationFrame(tick);
       if(draw10) grow(dt);
     }
     /* Ten flocks at once, all from the same start: their lines grow together, then stay. */
@@ -371,7 +371,7 @@
     function all(){ stopTen(); if(G && SL.length !== st.birds.length){ SPR = {}; place(); } cards(); lines(); paintBar(); paintCause(); paint(); aria(); refLater(); }
     function aria(){
       var c = tally(st.birds), q = S.q;
-      svg.setAttribute('aria-label', hidden() ? 'A hundred chicks on an island, ' + c[2] + ' of them affected.' + (q.done ? ' ' + c[1] + ' are carriers.' : '') : q && q.p.type === 'expected' && !q.done ? st.N + ' eggs on an island.' : 'A flock of chickens on an island: ' + c.map(function(k, i){ return k + ' ' + X.GENO[i].name; }).join(', ') + '.');
+      svg.setAttribute('aria-label', hidden() ? 'A hundred chicks on an island, ' + c[2] + ' of them affected.' + (q.done ? ' ' + c[1] + ' of the healthy ones are carriers.' : '') : q && q.p.type === 'expected' && !q.done ? st.N + ' eggs on an island.' : 'A flock of chickens on an island: ' + c.map(function(k, i){ return k + ' ' + X.GENO[i].name; }).join(', ') + '.');
     }
     var sayT = 0; function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 160); }
     function setTab(v){ finish(); st = TB[v]; if(!st.tag) st.tag = tagNow(); tabs.value(v); head.purpose(PURP[v]); paintCtl(); signs.removeAttribute('data-k'); layout(true); all(); var t = takeaway(); if(t) cause.take(t); if(!K.reduced()) [scene, graph, ctl].forEach(function(e){ e.animate([{ opacity: 0.15 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }); }); say(PURP[v] + '.'); }

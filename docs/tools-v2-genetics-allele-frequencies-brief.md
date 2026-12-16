@@ -51,3 +51,15 @@ Records: `allele-frequencies:<type>[-<case>]:answer`.
 - Mutation as a push: at 1 in 100,000 it moves p from 0.50 to 0.49975 in 50 generations, so there is nothing to see. "?" says so.
 - Two pushes at once, bottlenecks, effective population size, inbreeding and the chi-square fit test: other ideas; the notes
   and the written problems have them.
+
+## Checks run (2026-12-15)
+- Tests: 8 pass; 300 seeded problems of each of the 6 types, one right answer each, keys found again by counting copies.
+- Playwright, Explore on all four tabs and settings: 320, 390, 768, 844 by 390, 1024, 1440, 1920; dark at 390 and
+  1440. Cards equal the birds drawn, p equals the copies in the flock (Drift), no overlap, no sideways scroll, no page errors.
+- Test yourself, all six types answered wrong then right at 390 (dark), 768 and 1440. Keyboard order, names, live text, reduced
+  motion, fast presses, leaving mid animation.
+- Script time a frame with the CPU slowed 4 times, 160 birds: median 1 to 6 ms, 95th percentile 19 to 66 ms on a busy machine.
+
+## Open
+- No real phone, no screen reader program, no students, and no smooth frame measurement on a quiet machine yet.
+- At 390 px with Selection the graph starts low on the screen, so a first time student scrolls to see the line move.
