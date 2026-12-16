@@ -220,8 +220,9 @@
     function run(){ if(K.reduced()){ if(raf) cancelAnimationFrame(raf); raf = 0; paint(); return; } if(!raf){ last = 0; raf = requestAnimationFrame(tick); } }
     function geneX(u){ return mix(cX('P'), G.x.A[1] + 4, u); }
     function tick(now){
-      raf = 0; if(!G || !N) return; var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016, mv = false, i; last = now; tnow += dt;
-      if(pend){ mv = true; pend.t -= dt; if(pend.shrink) A.two = clamp(pend.t / 0.45, 0, 1); if(pend.t <= 0) commit(); if(A.two < 1 && A.two > 0){ stat = null; place(); targets(); } }
+      raf = 0; if(!G || !N) return; var real = last ? Math.min(0.3, (now - last) / 1000) : 0.016, dt = Math.min(0.05, real), mv = false, i; last = now; tnow += dt;
+      if(pend){ mv = true; pend.t -= real; // on a slow device the change still lands on time
+        if(pend.shrink) A.two = clamp(pend.t / 0.45, 0, 1); if(pend.t <= 0) commit(); if(A.two < 1 && A.two > 0){ stat = null; place(); targets(); } }
       var tt = S.st.two ? 1 : 0; if(!pend && A.two !== tt){ A.two = clamp(A.two + (tt ? dt : -dt) / 0.6, 0, 1); stat = null; place(); targets(); mv = true; if(A.two === tt) paintParts(); }
       A.reps.forEach(function(r){ if(r.dead){ r.a -= dt * 3; mv = true; return; } if(r.a < 1){ r.a = Math.min(1, r.a + dt * 2.5); mv = true; } if(Math.abs(r.ind - r.ti) > 0.01){ r.ind += clamp(r.ti - r.ind, -dt * 4, dt * 4); mv = true; } if(lerpTo(r, dt, 3.6)) mv = true; }); A.reps = A.reps.filter(function(r){ return !r.dead || r.a > 0; });
       A.caps.concat(A.wait).forEach(function(q){ if(q.ton != null && Math.abs(q.on - q.ton) > 0.01){ q.on += clamp(q.ton - q.on, -dt * 4, dt * 4); mv = true; } if(lerpTo(q, dt, 4)) mv = true; });
