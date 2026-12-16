@@ -2,6 +2,8 @@
 
 Add an entry here instead of guessing (contested science, scope doubts, identity choices).
 
+- `ch8-phage-genetics` (Chapter 8, topic 8.5 `phage-genetics`): TO DO, asked for by the owner 2026-12-15. A person writes it: Claude's writing of it was
+  stopped by an automated safety check and is not retried. The course launches without it; its place stays in the map.
 - `identity`: accent color, cover art, headline and rank names are provisional until Olivier has seen them.
 - `ch2-tomato-symbols` (Chapter 2 accuracy review, 2026-12-15): the tomato sets use *A* for purple stem and *D* for tall. Several tomato
   genes can remove stem pigment and we did not find a source for the chromosome of each, so the data set now says only
