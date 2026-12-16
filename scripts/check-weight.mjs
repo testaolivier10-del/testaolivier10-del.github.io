@@ -69,7 +69,7 @@ const check = process.argv.includes('--check');
    commit can move. */
 // AP® Human Geography's course shell budget (see its entry below): measured 77.1 KB in Phase 0.
 const HUG_SHELL = 80;
-const GEN_SHELL = 80;
+const GEN_SHELL = 92;
 const SHELL_BUDGETS = [
   /* The video lesson block's stylesheet and player (assets/video/), loaded
      only by pages that show a video; measured 3.5 KB. Thumbnails are images,

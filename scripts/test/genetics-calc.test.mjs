@@ -76,7 +76,7 @@ test('chi-square: Mendel\'s 315, 108, 101 and 32, the table values and p', () =>
 test('arithmetic nests; an unknown recipe or a non-number is an error, never a silent key', () => {
   near(ev('mul', [{ fn: 'crossProb', args: ['Aa', 'Aa', 'aa'] }, 200]), 50);
   near(ev('round', [2.3456, 2]), 2.35);
-  for (const fn of ['mapDistance', 'lod', 'hardyWeinberg', 'toString', 'constructor']) assert.throws(() => ev(fn, [1]), /unknown recipe/);
+  for (const fn of ['mapDistanceX', 'hardyWeinberg', 'toString', 'constructor']) assert.throws(() => ev(fn, [1]), /unknown recipe/);
   assert.throws(() => ev('offspring', ['Aa', 'Aa']), /pick/);
   assert.throws(() => ev('product', ['half', 1]), /finite number/);
 });
@@ -114,4 +114,67 @@ test('the usual slips are named: the complement, and a percent typed without its
 test('a key shows as a fraction with its decimal', () => {
   assert.equal(G.formatKey({ answer: 1 / 8 }), '1/8 (0.125)');
   assert.match(G.formatKey({ answer: 60 }), /^60$/);
+});
+
+test('linkage: map distance, classes, three-point crosses, mapping functions and LOD', () => {
+  near(ev('mapDistance', [180, 1000]), 18);
+  near(ev('linkedClass', [1000, 0.18, 'parental']), 410);
+  near(ev('linkedClass', [1000, 0.18, 'recombinant']), 90);
+  // Order A-B-C: 800 parental, 100 single between A and B, 80 between B and C, 20 doubles.
+  const cls = [['A B C', 410], ['a b c', 390], ['A b c', 52], ['a B C', 48], ['A B c', 38], ['a b C', 42], ['A b C', 11], ['a B c', 9]];
+  near(ev('threePoint', [cls], 'middle'), 1);
+  near(ev('threePoint', [cls], 'd1'), 12);
+  near(ev('threePoint', [cls], 'd2'), 10);
+  near(ev('threePoint', [cls], 'outer'), 18); // the doubles are missed
+  near(ev('threePoint', [cls], 'expectedDco'), 12);
+  near(ev('threePoint', [cls], 'interference'), 1 - 20 / 12);
+  // The same plants written with the middle gene last.
+  const turned = cls.map(([g, n]) => { const [a, b, c] = g.split(' '); return [`${a} ${c} ${b}`, n]; });
+  near(ev('threePoint', [turned], 'middle'), 2);
+  near(ev('threePoint', [turned], 'length'), 22);
+  near(ev('coincidence', [6, 1000, 0.12, 0.1]), 0.5);
+  near(ev('interference', [6, 1000, 0.12, 0.1]), 0.5);
+  near(ev('haldane', [ev('haldaneR', [30])]), 30, 1e-6);
+  near(ev('kosambi', [0.2]), 25 * Math.log(1.4 / 0.6));
+  near(ev('lod', [1, 9, 0.1]), Math.log10((0.1 * 0.9 ** 9) / 0.5 ** 10)); // 1.599
+  near(ev('lod', [0, 10, 0]), 10 * Math.log10(2)); // 3.01
+  near(ev('lodPhaseUnknown', [0, 10, 0.1]), Math.log10((0.9 ** 10 + 0.1 ** 10) / 2 / 0.5 ** 10));
+  assert.throws(() => ev('mapDistance', [600, 1000]), /between 0 and 0.5/);
+  assert.throws(() => ev('lod', [1, 9, 0]), /impossible/);
+});
+
+test('bacteria, phage and molecules', () => {
+  near(ev('titer', [45, 1e-6, 0.1]), 4.5e8, 1);
+  near(ev('cotransduction', [30, 200]), 0.15);
+  near(ev('phageRf', [25, 1000]), 0.05);
+  near(ev('poisson', [0, 2]), Math.exp(-2));
+  near(ev('pcrCopies', [10, 5]), 320);
+});
+
+test('populations and quantitative traits', () => {
+  near(ev('alleleFreq', [50, 40, 10]), 0.7);
+  near(ev('hw', [0.7], 'Aa'), 0.42);
+  near(ev('hwQ', [1 / 2500]), 0.02);
+  near(ev('hwCarrier', [1 / 2500]), 0.0392);
+  near(ev('hwCarrierUnaffected', [1 / 2500]), 0.0392 / 0.9996);
+  near(ev('hwChiSquare', [[50, 40, 10]]), 1 / 49 + 4 / 42 + 1 / 9); // expected 49, 42, 9
+  near(ev('inbredHet', [0.6, 0.25]), 0.36);
+  near(ev('inbredHom', [0.4, 0.25]), 0.22);
+  near(ev('inbreedingF', [[5, 5]]), 1 / 16); // first cousins
+  near(ev('fFromHet', [0.36, 0.48]), 0.25);
+  near(ev('selfingHet', [1, 3]), 0.125);
+  near(ev('migrate', [0.8, 0.2, 0.1]), 0.74);
+  near(ev('driftHet', [0.5, 10, 2]), 0.5 * 0.95 ** 2);
+  near(ev('effectiveN', [10, 90]), 36);
+  near(ev('selectNext', [0.5, [1, 1, 0]]), 2 / 3);
+  near(ev('meanFitness', [0.5, [1, 1, 0]]), 0.75);
+  near(ev('hetAdvantage', [0.1, 0.4]), 0.8);
+  near(ev('balanceRecessive', [1e-6, 1]), 0.001);
+  near(ev('balanceDominant', [1e-5, 0.5]), 2e-5);
+  near(ev('variance', [[2, 4, 6]]), 4);
+  near(ev('sd', [[2, 4, 6]]), 2);
+  near(ev('broadH', [30, 20]), 0.6);
+  near(ev('response', [0.4, 10]), 4);
+  near(ev('extremeFraction', [3]), 1 / 64);
+  near(ev('ldD', [0.4, 0.5, 0.6]), 0.1);
 });

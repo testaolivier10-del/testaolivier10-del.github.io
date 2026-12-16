@@ -107,7 +107,7 @@ test('tools: built only with a data file and a published topic, the model after 
 });
 
 test('a TeX typo, an unknown recipe or a broken family in a built topic stops the build', () => {
-  for (const [file, from, to, re] of [[`lessons/${T}.json`, 'three genotypes are possible', '$\\\\frak{1}{2}$', /frak/], [`questions/${T}.json`, '"fn": "crossProb"', '"fn": "mapDistance"', /mapDistance/], [`questions/${T}.json`, '"sex": "u"', '"sex": "q"', /sex/]]) {
+  for (const [file, from, to, re] of [[`lessons/${T}.json`, 'three genotypes are possible', '$\\\\frak{1}{2}$', /frak/], [`questions/${T}.json`, '"fn": "crossProb"', '"fn": "noSuchRecipe"', /noSuchRecipe/], [`questions/${T}.json`, '"sex": "u"', '"sex": "q"', /sex/]]) {
     const data = copy(), p = join(data, file), s = readFileSync(p, 'utf8');
     assert.ok(s.includes(from), from); writeFileSync(p, s.replace(from, to));
     assert.throws(() => build(CH, data), re);

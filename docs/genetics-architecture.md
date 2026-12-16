@@ -127,9 +127,18 @@ stops the build.
 | `df`, `criticalValue`, `pValue` | `classes, estimated = 0`; `df, alpha` (3 decimals); `chi, df` |
 | `add sub mul div pow round min max` | arithmetic |
 
-**Not written yet** (add each with hand-checked tests before its chapter needs it): map distance, three-point order,
-coincidence and interference, LOD (Chapter 6); Hardy-Weinberg, selection, inbreeding coefficient, broad and narrow
-heritability, the breeder's equation (Chapter 12); Bayesian carrier odds can use `conditional` and `product` today.
+Linkage (Chapter 6): `mapDistance(recombinants, total)` in cM; `linkedClass(total, r, "parental"|"recombinant")`, one of the
+two classes; `threePoint([["A B C", n], ...])` with `pick` `middle` (0, 1 or 2), `d1`, `d2`, `length`, `outer` (cM), `r1`, `r2`,
+`parental`, `dco`, `expectedDco`, `coincidence`, `interference`; `expectedDco(n, r1, r2)`; `coincidence` and
+`interference(seen, n, r1, r2)`; `haldane(r)`, `haldaneR(cM)`, `kosambi(r)`; `lod(recombinants, nonrecombinants, theta)`,
+`lodPhaseUnknown`. Bacteria, phage, molecules (8, 11): `titer(count, dilution, mL)`, `cotransduction(both, all)`,
+`phageRf(wildOnSelective, allOnPermissive)`, `poisson(k, mean)`, `pcrCopies(start, cycles)`. Populations (12):
+`alleleFreq(AA, Aa, aa)`, `hw(p)` with `pick`, `hwQ(aa)`, `hwCarrier(aa)`, `hwCarrierUnaffected(aa)`, `hwChiSquare([AA, Aa,
+aa])` (df 1), `inbredHet(p, F)`, `inbredHom(q, F)`, `inbreedingF([people in each loop])`, `fFromHet(seen, expected)`,
+`selfingHet(h0, generations)`, `migrate(p, pMigrants, m)`, `driftHet(h0, N, generations)`, `effectiveN(males, females)`,
+`meanFitness(p, [wAA, wAa, waa])`, `selectNext(p, [w...])`, `hetAdvantage(s, t)`, `balanceRecessive(mu, s)`,
+`balanceDominant(mu, s)`. Quantitative: `mean`, `variance` (n - 1), `sd` of a list, `broadH(VG, VE)`, `narrowH(VA, VP)`,
+`response(h2, S)`, `realizedH(R, S)`, `extremeFraction(genes)`, `ldD(pAB, pA, pB)`. Need another: ask the lead.
 
 ## Written problems: `data/frq/<id>.json`
 

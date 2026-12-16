@@ -33,8 +33,8 @@
      pValue(chi, df)                    the chance of a deviation this large or larger if the hypothesis is true
      add sub mul div pow round min max  arithmetic, for nesting
 
-   To add (named in the architecture doc, not here yet, so an unknown name throws): map distance, coincidence and
-   interference, LOD, Hardy-Weinberg, selection, inbreeding, heritability. */
+     Linkage, bacteria and phage, populations and quantitative traits: the second block of F below; each line says
+     what it gives, and docs/genetics-architecture.md lists them by chapter. */
 (function(root){
   'use strict';
 
@@ -214,6 +214,94 @@
     min: function(){ return Math.min.apply(null, flat(arguments).map(function(x){ return num(x); })); },
     max: function(){ return Math.max.apply(null, flat(arguments).map(function(x){ return num(x); })); }
   };
+
+  /* ------------------------------------------------------------ linkage (Chapter 6) */
+  function rf(r){ num(r, 'recombination frequency'); if(r < 0 || r > 0.5) fail('a recombination frequency is between 0 and 0.5, got ' + r); return r; }
+  // Testcross classes [["A B C", 412], ...] (the gamete from the heterozygous parent) for exactly three genes.
+  // Parental = the largest reciprocal pair, double crossovers = the smallest; the gene that switches is in the middle.
+  function threePoint(classes){
+    if(!Array.isArray(classes) || !classes.length) fail('threePoint: give [["A B C", count], ...]');
+    var by = {}, n = 0;
+    classes.forEach(function(c){
+      var g = String(c[0]).trim().split(/\s+/), k = whole(c[1], 'count');
+      if(g.length !== 3) fail('threePoint: "' + c[0] + '" is not three alleles');
+      by[g.join(' ')] = (by[g.join(' ')] || 0) + k; n += k;
+    });
+    var al = [0, 1, 2].map(function(i){ var s = {}; Object.keys(by).forEach(function(x){ s[x.split(' ')[i]] = 1; }); var a = Object.keys(s); if(a.length !== 2) fail('threePoint: gene ' + (i + 1) + ' needs two alleles'); return a; });
+    function flip(x){ return x.split(' ').map(function(a, i){ return al[i][0] === a ? al[i][1] : al[i][0]; }).join(' '); }
+    var pairs = [], seen = {};
+    [0, 1].forEach(function(b){ [0, 1].forEach(function(c){ var x = [al[0][0], al[1][b], al[2][c]].join(' '); if(!seen[x]){ seen[x] = 1; pairs.push([x, (by[x] || 0) + (by[flip(x)] || 0)]); } }); });
+    pairs.sort(function(a, b){ return b[1] - a[1]; });
+    if(pairs[0][1] === pairs[1][1] || pairs[2][1] === pairs[3][1]) fail('threePoint: the parental or double crossover pair is tied');
+    var P = pairs[0][0].split(' '), D = pairs[3][0].split(' '), d = [0, 1, 2].filter(function(i){ return P[i] !== D[i]; });
+    var mid = d.length === 1 ? d[0] : [0, 1, 2].filter(function(i){ return d.indexOf(i) < 0; })[0];
+    var out = [0, 1, 2].filter(function(i){ return i !== mid; });
+    function rec(i, j){ var s = 0; pairs.forEach(function(p){ var x = p[0].split(' '); if((x[i] === P[i]) !== (x[j] === P[j])) s += p[1]; }); return s / n; }
+    var r1 = rec(out[0], mid), r2 = rec(mid, out[1]), dco = pairs[3][1], exp = r1 * r2 * n;
+    return { total: n, middle: mid, r1: r1, r2: r2, d1: 100 * r1, d2: 100 * r2, length: 100 * (r1 + r2), outer: 100 * rec(out[0], out[1]), parental: pairs[0][1], dco: dco, expectedDco: exp, coincidence: dco / exp, interference: 1 - dco / exp };
+  }
+  function lod(rec, non, t){
+    whole(rec, 'recombinants'); whole(non, 'nonrecombinants'); rf(t);
+    if(t === 0 && rec > 0) fail('lod: theta 0 is impossible once a recombinant is seen');
+    return (rec ? rec * Math.log(t) : 0) / Math.LN10 + non * Math.log(1 - t) / Math.LN10 + (rec + non) * Math.log(2) / Math.LN10;
+  }
+  /* ------------------------------------------------------------ populations (Chapter 12) */
+  function three(c, name){ list(c, name); if(c.length !== 3) fail(name + ': three genotype values, in the order AA, Aa, aa'); return c; }
+  function freqA(c){ three(c, 'genotype counts'); return (2 * c[0] + c[1]) / (2 * total(c)); }
+  function hw(p){ prob(p, 'p'); return { AA: p * p, Aa: 2 * p * (1 - p), aa: (1 - p) * (1 - p) }; }
+  function wbar(p, w){ three(w, 'fitness'); var h = hw(p); return h.AA * w[0] + h.Aa * w[1] + h.aa * w[2]; }
+  function mean(a){ list(a, 'values'); return total(a) / a.length; }
+  function variance(a){ var m = mean(a); if(a.length < 2) fail('variance needs two values or more'); return total(a.map(function(x){ return (x - m) * (x - m); })) / (a.length - 1); }
+
+  var G = {
+    /* linkage */
+    mapDistance: function(rec, n){ whole(rec, 'recombinants'); whole(n, 'total'); return 100 * rf(rec / n); },                // cM by the plain count
+    linkedClass: function(n, r, kind){ rf(r); if(kind !== 'parental' && kind !== 'recombinant') fail('linkedClass: kind is "parental" or "recombinant"'); return num(n) * (kind === 'parental' ? (1 - r) / 2 : r / 2); }, // ONE of the two classes; n = 1 gives its chance
+    threePoint: threePoint,                                                                                                  // object: use pick
+    expectedDco: function(n, r1, r2){ return num(n) * rf(r1) * rf(r2); },
+    coincidence: function(seen, n, r1, r2){ return num(seen) / (num(n) * rf(r1) * rf(r2)); },
+    interference: function(seen, n, r1, r2){ return 1 - num(seen) / (num(n) * rf(r1) * rf(r2)); },
+    haldane: function(r){ rf(r); if(r === 0.5) fail('haldane: 0.5 has no finite distance'); return -50 * Math.log(1 - 2 * r); },          // r to cM
+    haldaneR: function(cM){ return 0.5 * (1 - Math.exp(-2 * num(cM) / 100)); },                                              // cM to r
+    kosambi: function(r){ rf(r); if(r === 0.5) fail('kosambi: 0.5 has no finite distance'); return 25 * Math.log((1 + 2 * r) / (1 - 2 * r)); },
+    lod: lod,                                                                                                                // phase known
+    lodPhaseUnknown: function(a, b, t){ return Math.log((Math.pow(10, lod(a, b, t)) + Math.pow(10, lod(b, a, t))) / 2) / Math.LN10; },
+    /* bacteria, phage, molecules */
+    titer: function(count, dilution, mL){ if(!(num(dilution) > 0 && dilution <= 1)) fail('titer: the dilution is a fraction such as 0.000001'); return num(count) / (dilution * num(mL)); },
+    cotransduction: function(both, all){ if(num(both) > num(all)) fail('cotransduction: the order is both, all selected'); return both / all; },
+    phageRf: function(wildOnSelective, allOnPermissive){ return 2 * num(wildOnSelective) / num(allOnPermissive); },           // double mutants are not seen, so × 2
+    poisson: function(k, m){ whole(k, 'k'); return Math.exp(-num(m, 'mean')) * Math.pow(m, k) / factorial(k); },
+    pcrCopies: function(start, cycles){ return num(start) * Math.pow(2, whole(cycles, 'cycles')); },
+    /* populations */
+    alleleFreq: function(AA, Aa, aa){ return freqA([AA, Aa, aa]); },                                                         // frequency of A from counts
+    hw: function(p){ return hw(p); },                                                                                        // { AA, Aa, aa }: use pick
+    hwQ: function(aa){ return Math.sqrt(prob(aa, 'the frequency of aa')); },
+    hwCarrier: function(aa){ var q = Math.sqrt(prob(aa)); return 2 * q * (1 - q); },
+    hwCarrierUnaffected: function(aa){ var q = Math.sqrt(prob(aa)); return 2 * q / (1 + q); },                               // carrier chance once known to be unaffected
+    hwChiSquare: function(counts){ var p = freqA(counts), n = total(counts), h = hw(p); return chiSquare(counts, [h.AA * n, h.Aa * n, h.aa * n]); }, // df 1
+    inbredHet: function(p, f){ prob(p); prob(f, 'F'); return 2 * p * (1 - p) * (1 - f); },
+    inbredHom: function(q, f){ prob(q); prob(f, 'F'); return q * q + q * (1 - q) * f; },
+    inbreedingF: function(paths){ return total(list(paths, 'paths').map(function(n){ return Math.pow(0.5, whole(n)); })); },   // people in each loop, the inbred child left out; ancestors not inbred
+    fFromHet: function(seen, expected){ return 1 - num(seen) / num(expected); },
+    selfingHet: function(h0, g){ return prob(h0) * Math.pow(0.5, whole(g, 'generations')); },
+    migrate: function(p, pm, m){ return prob(p) * (1 - prob(m, 'm')) + prob(pm) * m; },
+    driftHet: function(h0, N, g){ return prob(h0) * Math.pow(1 - 1 / (2 * num(N)), whole(g, 'generations')); },
+    effectiveN: function(males, females){ return 4 * num(males) * num(females) / (males + females); },
+    meanFitness: function(p, w){ return wbar(p, w); },                                                                       // w = [wAA, wAa, waa]
+    selectNext: function(p, w){ var h = hw(p); return (h.AA * w[0] + h.Aa * w[1] / 2) / wbar(p, w); },                        // next frequency of A
+    hetAdvantage: function(s, t){ return prob(t, 't') / (prob(s, 's') + t); },                                               // equilibrium A when wAA = 1 - s, waa = 1 - t
+    balanceRecessive: function(mu, s){ return Math.sqrt(prob(mu) / prob(s)); },
+    balanceDominant: function(mu, s){ return prob(mu) / prob(s); },
+    /* quantitative traits */
+    mean: mean, variance: variance, sd: function(a){ return Math.sqrt(variance(a)); },                                       // sample variance, n - 1
+    broadH: function(vg, ve){ return num(vg) / (num(vg) + num(ve)); },
+    narrowH: function(va, vp){ return num(va) / num(vp); },
+    response: function(h2, S){ return prob(h2, 'heritability') * num(S); },
+    realizedH: function(R, S){ return num(R) / num(S); },
+    extremeFraction: function(genes){ return Math.pow(0.25, whole(genes, 'genes')); },                                       // F2 like one parent, additive genes
+    ldD: function(pAB, pA, pB){ return prob(pAB) - prob(pA) * prob(pB); }
+  };
+  Object.keys(G).forEach(function(k){ if(F[k]) fail('recipe name used twice: ' + k); F[k] = G[k]; });
   var FNS = Object.keys(F);
 
   function isRecipe(x){ return x && typeof x === 'object' && !Array.isArray(x) && typeof x.fn === 'string'; }
