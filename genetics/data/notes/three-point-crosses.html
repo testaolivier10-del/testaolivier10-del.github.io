@@ -32,15 +32,15 @@
 
 <h2>From a map to the offspring</h2>
 <p>Exams also run this backward: here is the map, predict the eight classes. Treat each interval as a yes or no question and multiply. This assumes that a crossover in one interval does not affect the other. The next topic shows how to correct for that.</p>
-<div class="worked"><p><b>Worked problem: predict eight classes.</b> The map is <i>A</i>, 10 cM, <i>B</i>, 20 cM, <i>C</i>. An <i>A b C</i>/<i>a B c</i> plant is testcrossed, with 1,000 offspring.</p>
+<div class="worked"><p><b>Worked problem: predict eight classes.</b> The map is <i>A</i>, 12 cM, <i>B</i>, 25 cM, <i>C</i>. An <i>A b C</i>/<i>a B c</i> plant is testcrossed, with 1,200 offspring.</p>
 <table class="compare"><thead><tr><th>Crossover</th><th>Chance and number</th><th>Classes</th></tr></thead><tbody>
-<tr><th>None</th><td>0.90 × 0.80 = 0.72, so 720</td><td><i>A b C</i> 360, <i>a B c</i> 360</td></tr><tr><th><i>A</i> to <i>B</i></th><td>0.10 × 0.80 = 0.08, so 80</td><td><i>A B c</i> 40, <i>a b C</i> 40</td></tr><tr><th><i>B</i> to <i>C</i></th><td>0.90 × 0.20 = 0.18, so 180</td><td><i>A b c</i> 90, <i>a B C</i> 90</td></tr><tr><th>Both</th><td>0.10 × 0.20 = 0.02, so 20</td><td><i>A B C</i> 10, <i>a b c</i> 10</td></tr></tbody></table>
-<p><b>Check 1:</b> the chances add to $0.72 + 0.08 + 0.18 + 0.02 = 1$.</p>
-<p><b>Check 2:</b> recombinants between <i>A</i> and <i>B</i> are $0.08 + 0.02 = 0.10$. That returns the 10 cM you started with.</p></div>
+<tr><th>None</th><td>0.88 × 0.75 = 0.66, so 792</td><td><i>A b C</i> 396, <i>a B c</i> 396</td></tr><tr><th><i>A</i> to <i>B</i></th><td>0.12 × 0.75 = 0.09, so 108</td><td><i>A B c</i> 54, <i>a b C</i> 54</td></tr><tr><th><i>B</i> to <i>C</i></th><td>0.88 × 0.25 = 0.22, so 264</td><td><i>A b c</i> 132, <i>a B C</i> 132</td></tr><tr><th>Both</th><td>0.12 × 0.25 = 0.03, so 36</td><td><i>A B C</i> 18, <i>a b c</i> 18</td></tr></tbody></table>
+<p><b>Check 1:</b> the chances add to $0.66 + 0.09 + 0.22 + 0.03 = 1$.</p>
+<p><b>Check 2:</b> recombinants between <i>A</i> and <i>B</i> are $0.09 + 0.03 = 0.12$. That returns the 12 cM you started with.</p></div>
 <p>To write the classes, start from the plant's two homologs and swap. After a crossover between <i>A</i> and <i>B</i>, join the left end of one homolog to the rest of the other. For a double, swap the middle gene alone.</p>
 
 <h2>Slips to watch for</h2>
 <ul><li><b>Leaving the doubles out of the distances.</b> This is the most common lost point. Add them to both intervals.</li>
 <li><b>Expecting the parentals to be <i>A B C</i> and <i>a b c</i>.</b> They are whatever the two largest classes are.</li>
-<li><b>Using 0.10 for "single crossovers between <i>A</i> and <i>B</i>".</b> The 10 cM includes the doubles. Singles alone are $0.10 \times 0.80$.</li>
+<li><b>Using 0.12 for "single crossovers between <i>A</i> and <i>B</i>".</b> The 12 cM includes the doubles. Singles alone are $0.12 \times 0.75$.</li>
 <li><b>Comparing the wrong pair in step 3.</b> If two genes differ, you picked the mirror image. Use the other double crossover class.</li></ul>
