@@ -1,0 +1,723 @@
+{
+ "stimuli": {
+  "biochemical-pathways-s1": {
+   "kind": "quantitative",
+   "title": "Five molds that need compound E",
+   "invented": true,
+   "text": "A haploid mold makes compound E in a linear pathway with intermediates D, F and G. The letters are not in pathway order. Five mutant strains were grown on minimal medium with one compound added. Each has one mutation.",
+   "table": {
+    "caption": "+ means growth, − means no growth (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Nothing added",
+     "D",
+     "E",
+     "F",
+     "G"
+    ],
+    "rows": [
+     [
+      "1",
+      "−",
+      "+",
+      "+",
+      "−",
+      "+"
+     ],
+     [
+      "2",
+      "−",
+      "−",
+      "+",
+      "−",
+      "−"
+     ],
+     [
+      "3",
+      "−",
+      "+",
+      "+",
+      "+",
+      "+"
+     ],
+     [
+      "4",
+      "−",
+      "−",
+      "+",
+      "−",
+      "+"
+     ],
+     [
+      "5",
+      "−",
+      "+",
+      "+",
+      "−",
+      "+"
+     ]
+    ]
+   }
+  },
+  "biochemical-pathways-s2": {
+   "kind": "quantitative",
+   "title": "A pathway with a fork",
+   "invented": true,
+   "text": "A haploid yeast needs two compounds, X and Y. Both are made from T: T → U → X and T → W → Y. T itself is made from P, which is in the medium. Four strains with one mutation each were tested on minimal medium with the supplements shown.",
+   "table": {
+    "caption": "+ means growth, − means no growth (invented data for practice)",
+    "cols": [
+     "Strain",
+     "T",
+     "U",
+     "W",
+     "X",
+     "Y",
+     "X and Y"
+    ],
+    "rows": [
+     [
+      "a",
+      "+",
+      "−",
+      "−",
+      "−",
+      "−",
+      "+"
+     ],
+     [
+      "b",
+      "−",
+      "+",
+      "−",
+      "+",
+      "−",
+      "+"
+     ],
+     [
+      "c",
+      "−",
+      "−",
+      "−",
+      "+",
+      "−",
+      "+"
+     ],
+     [
+      "d",
+      "−",
+      "−",
+      "+",
+      "−",
+      "+",
+      "+"
+     ]
+    ]
+   }
+  },
+  "biochemical-pathways-s3": {
+   "kind": "quantitative",
+   "title": "Color shows what builds up",
+   "invented": true,
+   "text": "A bacterium makes a red pigment by the pathway M (colorless) → N (yellow) → O (orange) → red. A colony takes the color of the compound that builds up in it.",
+   "table": {
+    "caption": "Colonies of the wild type and three single mutants (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Colony color"
+    ],
+    "rows": [
+     [
+      "Wild type",
+      "red"
+     ],
+     [
+      "p",
+      "yellow"
+     ],
+     [
+      "q",
+      "orange"
+     ],
+     [
+      "r",
+      "colorless"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-biochemical-pathways-1",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A mold strain grows on complete medium. On minimal medium it does not grow, but it does grow on minimal medium with histidine added. What is this strain?",
+   "options": [
+    "An auxotroph that cannot make histidine",
+    "A prototroph that can make histidine",
+    "An auxotroph that cannot take up histidine",
+    "A strain that is poisoned by histidine"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Minimal medium has only what the wild type needs. A strain that needs something extra is an auxotroph, named for what it needs.",
+    "options": [
+     "Right: it needs one thing that the wild type makes for itself.",
+     "A prototroph grows on minimal medium with nothing added.",
+     "If it could not take up histidine, adding it would not help.",
+     "Histidine lets this strain grow. It does no harm."
+    ]
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-2",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a linear pathway, why does a strain blocked at an early step grow on more of the intermediates than a strain blocked late?",
+   "options": [
+    "An early block leaves more of the first compound",
+    "The later enzymes can also do the job of the missing one",
+    "Compounds before the block can flow backward to other steps",
+    "More of the intermediates come after an early block"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Feeding a compound gets a strain past its block if the compound comes after it. An early block has many compounds after it. A block at the last step has one, the end product.",
+    "options": [
+     "The first compound builds up before the block, but the strain cannot use it.",
+     "Each enzyme does its own step. If the later ones could replace it, the strain would not need a supplement.",
+     "Compounds before the block are the ones that do not help.",
+     "Right: any compound past the block can be turned into the end product by the enzymes that still work."
+    ]
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-3",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell needs compound V, made by the pathway Q → R → S → V. A mutant cannot turn R into S. Which supplements to minimal medium let it grow? Select each one that does.",
+   "options": [
+    "S",
+    "V",
+    "R and S together",
+    "R",
+    "Q",
+    "Q and R together"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Put a bar across the arrow R → S. Anything to the right of it helps, and anything to the left does not.",
+    "options": [
+     "Works: S comes after the block, and the enzyme for S → V is fine.",
+     "Works: V is what the cell needs.",
+     "Works: S is enough. The extra R does nothing.",
+     "Does not work: R is the compound that the mutant cannot use.",
+     "Does not work: Q is turned into R and stops there.",
+     "Does not work: both come before the block."
+    ]
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-4",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A haploid yeast strain has mutations in three genes that assort independently. Each mutation alone makes it unable to grow on minimal medium. It is mated to a wild-type strain, and the diploid goes through meiosis. What fraction of the haploid spores can grow on minimal medium?",
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That is the chance of one working allele. A spore needs the working allele of all three genes."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        27,
+        64
+       ]
+      },
+      "why": "That is (3/4)³, for a cross between two diploid heterozygotes. Spores are haploid, so each gene has chance 1/2."
+     }
+    ]
+   },
+   "why": {
+    "correct": "A haploid spore gets one allele of each gene, the working one with chance 1/2. It needs all three: $\\left(\\frac{1}{2}\\right)^{3} = \\frac{1}{8}$."
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-5",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Beadle and Tatum’s idea was \"one gene, one enzyme\". Some enzymes are built from two different protein chains. How should the idea be restated for them?",
+   "options": [
+    "One gene codes for two enzymes, each with one protein chain",
+    "One gene codes for one protein chain, so two genes make such an enzyme",
+    "One enzyme is made by one gene, and the second chain copies the first",
+    "One gene codes for one step, and it makes each chain the step needs"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The idea was right in spirit: genes work by way of the proteins they specify. Many proteins are not enzymes, and many enzymes have chains from more than one gene. Later topics add that one gene can also make more than one version of a protein.",
+    "options": [
+     "Each gene still codes for its own chain. The two chains join into one enzyme.",
+     "Right: a mutation in either gene can stop the same step.",
+     "The chains are different, so each needs its own gene.",
+     "Two different chains have two different sequences, so they come from two genes."
+    ]
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-6",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "In phenylketonuria (PKU), the enzyme that turns the amino acid phenylalanine into tyrosine does not work. What follows for a person with untreated PKU?",
+   "options": [
+    "Tyrosine builds up, and phenylalanine has to come from food",
+    "Phenylalanine builds up, and tyrosine has to come from food",
+    "Both amino acids build up, because neither can be used",
+    "Neither amino acid builds up, because the pathway has stopped"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A blocked step has two effects: too much before the block, too little after it. That is why the PKU diet is low in phenylalanine and supplies tyrosine.",
+    "options": [
+     "This swaps the two sides of the block. Tyrosine comes after it.",
+     "Right: the compound before the block piles up, and the one after it is no longer made.",
+     "Tyrosine is after the block and is not made from phenylalanine, so it does not pile up.",
+     "The step has stopped, but phenylalanine keeps coming in with food, and it has nowhere to go."
+    ]
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-7",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "order",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to find molds that cannot make the amino acid lysine. Put the steps in order.",
+   "options": [
+    "Treat spores with X-rays to cause mutations",
+    "Grow each spore into its own culture on complete medium",
+    "Move a sample of each culture to minimal medium",
+    "Keep the cultures that do not grow on minimal medium",
+    "Test those on minimal medium with one amino acid added at a time"
+   ],
+   "why": {
+    "correct": "The complete medium keeps every mutant alive long enough to be tested. Minimal medium shows which cultures need something. The last step shows what they need."
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-8",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the order of the compounds in the pathway?",
+   "stimulus": "biochemical-pathways-s1",
+   "options": [
+    "E → G → D → F",
+    "D → F → G → E",
+    "F → G → D → E",
+    "F → D → G → E"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Count the strains each compound rescues: F 1, D 3, G 4, E 5. The later a compound is, the more blocks it gets past. So the order is F, D, G, E.",
+    "options": [
+     "This runs backward. E rescues each strain, so it is the last compound, not the first.",
+     "D rescues strains 1 and 5, and F does not. So D comes after their block and F before it.",
+     "Strain 4 grows on G and not on D, so D comes before its block and G after it.",
+     "Right: F rescues one strain, D three, G four and E all five."
+    ]
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-9",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which step is blocked in strain 4, and which compound should build up in it?",
+   "stimulus": "biochemical-pathways-s1",
+   "options": [
+    "D → G is blocked, and D builds up",
+    "D → G is blocked, and G builds up",
+    "G → E is blocked, and G builds up",
+    "F → D is blocked, and F builds up"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The block lies between D, the last compound that fails, and G, the first that works. D is made and cannot be used, so it builds up.",
+    "options": [
+     "Right: G gets past the block and D does not.",
+     "G is made after the block, so it runs short. The compound just before the block builds up.",
+     "Then G would not help, and strain 4 grows on G. This fits strain 2.",
+     "Then D would help. This fits strains 1 and 5."
+    ]
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-10",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A double mutant has the mutations of strains 1 and 2. On which single supplements will it grow?",
+   "stimulus": "biochemical-pathways-s1",
+   "options": [
+    "D, G and E",
+    "G and E",
+    "E",
+    "F and E"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Strain 1 is blocked at F → D and strain 2 at G → E. A supplement must come after both. For growth, the double mutant behaves like the strain with the later block.",
+    "options": [
+     "These get past the block of strain 1. D and G still run into the block at G → E.",
+     "G comes after the first block, but the step G → E is also blocked.",
+     "Right: it must get past both blocks, and only E comes after the second one.",
+     "F comes before both blocks, so it does not help at all."
+    ]
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-11",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Strain 1 is mated to strain 2. Their genes assort independently. The diploid goes through meiosis, and 320 haploid spores are placed on minimal medium. How many should grow?",
+   "stimulus": "biochemical-pathways-s1",
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      320,
+      {
+       "fn": "product",
+       "args": [
+        0.5,
+        0.5
+       ]
+      }
+     ]
+    },
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "That is 9/16, for an F<sub>2</sub> of diploids. These spores are haploid."
+     },
+     {
+      "value": 160,
+      "why": "That is the share with a working allele of one of the genes. A spore needs both."
+     },
+     {
+      "value": 240,
+      "why": "That is the number that do not grow, 3/4 of the spores."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Each spore gets one allele of each gene. Both working: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$, and $\\frac{1}{4} \\times 320 = 80$. The other three kinds, with one mutation, the other or both, are 80 each."
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-12",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Strains 1 and 5 have the same growth pattern. What can you conclude?",
+   "stimulus": "biochemical-pathways-s1",
+   "options": [
+    "They have the same mutation, since the pattern is the same",
+    "They are blocked at two steps that are next to each other",
+    "They are blocked at the same step, in one gene or in two",
+    "They have mutations in one gene, since each step has one gene"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Growth tests place a block on the pathway. To ask whether two mutations are in one gene you need a cross, which is the next topic.",
+    "options": [
+     "Many different mutations can knock out one enzyme. Growth shows the step, not the mutation.",
+     "Then some compound would rescue one strain and not the other. None does.",
+     "Right: if the enzyme has two different chains, two genes serve one step.",
+     "Often true, but an enzyme built from two different chains needs two genes. Growth cannot tell."
+    ]
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-13",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Where is strain a blocked?",
+   "stimulus": "biochemical-pathways-s2",
+   "options": [
+    "At P → T, before the fork",
+    "At T → U, on the way to X",
+    "At T → W, on the way to Y",
+    "At U → X and at W → Y"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A strain that needs both end products has lost something that both branches use. T gets it past the block, so the block is just before T.",
+    "options": [
+     "Right: T restores both branches, and neither X nor Y alone is enough.",
+     "Then X alone would let it grow, and it does not.",
+     "Then Y alone would let it grow, and it does not.",
+     "Then T would not help, because both branches would still be blocked. Each strain also has one mutation."
+    ]
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-14",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which steps are blocked in strains b and c?",
+   "stimulus": "biochemical-pathways-s2",
+   "options": [
+    "b at U → X and c at T → U",
+    "b at T → U and c at T → W",
+    "b and c both at T → U",
+    "b at T → U and c at U → X"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both grow when X is added, so both blocks are on the X branch. U gets past the block in b but not the one in c.",
+    "options": [
+     "If b were blocked at U → X, adding U would not help it.",
+     "Strain c grows on X and not on Y, so its block is on the X branch.",
+     "They differ on U: b grows and c does not.",
+     "Right: U rescues b and does not rescue c, so U lies between the two blocks."
+    ]
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-15",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new strain is blocked at W → Y. Which supplements in the table let it grow?",
+   "stimulus": "biochemical-pathways-s2",
+   "options": [
+    "W, or Y, or X and Y together",
+    "Y, or X and Y together",
+    "T, or Y, or X and Y together",
+    "X, or X and Y together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The cell can still make X. It lacks Y. On the Y branch there is nothing after W except Y itself.",
+    "options": [
+     "W comes just before the block, so the cell cannot turn it into Y.",
+     "Right: Y is the one compound after its block, and adding X as well does no harm.",
+     "T would have to go through W → Y, the step that is blocked.",
+     "The X branch works in this strain. X alone does not supply Y."
+    ]
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-16",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A double mutant has the mutations of strains b and d. Which of these lets it grow?",
+   "stimulus": "biochemical-pathways-s2",
+   "options": [
+    "T with nothing else",
+    "U and W together",
+    "U and X together",
+    "W with nothing else"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Strain b is blocked at T → U and strain d at T → W. The double mutant can make neither X nor Y, so each branch needs its own supplement. X and Y together would also work.",
+    "options": [
+     "Both steps that use T are blocked, so T leads nowhere.",
+     "Right: U gets past the block on the X branch and W gets past the one on the Y branch.",
+     "Both of these serve the X branch. The cell still has no Y.",
+     "W leads to Y, but the cell still has no X."
+    ]
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-17",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which step is blocked in strain q?",
+   "stimulus": "biochemical-pathways-s3",
+   "options": [
+    "N → O",
+    "M → N",
+    "No step; q makes extra orange pigment",
+    "O → red"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The compound that builds up is the one just before the block.",
+    "options": [
+     "Then yellow N would build up. That is strain p.",
+     "Then the colony would stay colorless. That is strain r.",
+     "Then red pigment would still be made from it. A block after O explains the color.",
+     "Right: orange O is made and cannot be used."
+    ]
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-18",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What color is a colony of the double mutant with the mutations of p and q?",
+   "stimulus": "biochemical-pathways-s3",
+   "options": [
+    "Yellow",
+    "Orange",
+    "A mix of yellow and orange",
+    "Red"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For the compound that builds up, the earlier block decides. The p mutation is epistatic to the q mutation: in a p strain you cannot see whether q works.",
+    "options": [
+     "Right: the pathway stops at N, so it never reaches the second block.",
+     "Orange O is made from N, and that step is blocked by the p mutation.",
+     "No O is made, so there is nothing orange to mix in.",
+     "Both steps after N are blocked, so no red pigment can form."
+    ]
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-19",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Cells of strain q leak O into the medium. Strains p and q are streaked side by side. What happens where they meet?",
+   "stimulus": "biochemical-pathways-s3",
+   "options": [
+    "Strain q turns red near strain p",
+    "Both strains turn red where they meet",
+    "Strain p turns red near strain q",
+    "Both strains keep their own colors"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A strain with a later block can feed a strain with an earlier block, because the compound it piles up lies past the other strain’s block. This is called cross-feeding, and it also shows the order of the blocks.",
+    "options": [
+     "Strain q lacks the last enzyme. Yellow N from p could become O in q, but not red.",
+     "Strain p can finish the pathway from O. Strain q cannot, whatever it is given.",
+     "Right: p still has the enzyme for O → red, and q supplies the O that it lacks.",
+     "That would be so if nothing leaked out. Here p receives a compound from beyond its block."
+    ]
+   }
+  },
+  {
+   "id": "gen-biochemical-pathways-20",
+   "unit": "beyond-mendel",
+   "topic": "biochemical-pathways",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A colorless strain turns out to have two mutations. One is the r mutation. What can its color tell you about the second?",
+   "stimulus": "biochemical-pathways-s3",
+   "options": [
+    "It is at N → O, because yellow is missing",
+    "It is at O → red, because orange is missing",
+    "Nothing, because the block at M → N hides it",
+    "It is in the same gene as r, because the color is the same"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The first block decides the color. To find the second mutation, cross the strain with the wild type and look at the progeny that lack r.",
+    "options": [
+     "Yellow is missing because M → N is blocked. That says nothing about later steps.",
+     "Orange is missing for the same reason, the first block.",
+     "Right: r is epistatic to the mutations at later steps.",
+     "A second block at any later step would also leave the colony colorless."
+    ]
+   }
+  }
+ ]
+}
