@@ -191,7 +191,7 @@
       // its bare symbol; a group (CH₂, CH₃, NH₂) is never lettered as a bare atom ("C" for CH₃ would disagree with the
       // board): the ball keeps only its colour (the board names it)
       function fits(t){ return 0.62 * 11 * t.length <= 2 * r * 0.98; }
-      if(fs < 11){ if(fits(lab)) fs = 11; else if((a.hImplicit || 0) < 2 && fits(a.el)){ lab = a.el; fs = 11; } else lab = ''; }
+      if(fs < 11){ if(fits(lab)) fs = 11; else if((a.hImplicit || 0) < 2 && a.el && fits(a.el)){ lab = a.el; fs = 11; } else lab = ''; }
       put('at', k, '<circle class="rs2-ball is-' + (BALL[a.el] || 'x') + '" data-k="' + esc(k) + '" cx="' + f1(p.x) + '" cy="' + f1(p.y) + '" r="' + f1(r) + '" fill="url(#rs2g-' + (BALL[a.el] || 'x') + ')"/>' +
         '<ellipse class="rs2-shine" cx="' + f1(p.x - r * 0.32) + '" cy="' + f1(p.y - r * 0.38) + '" rx="' + f1(r * 0.34) + '" ry="' + f1(r * 0.22) + '"/>' +
         '<text class="rs2-al is-' + (BALL[a.el] || 'x') + '" x="' + f1(p.x) + '" y="' + f1(p.y + fs * 0.36) + '" font-size="' + f1(fs) + '" text-anchor="middle">' + esc(lab) + '</text>');

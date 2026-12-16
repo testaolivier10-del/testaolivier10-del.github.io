@@ -693,7 +693,7 @@
     tme:       { n: '(CH₃)₂C=C(CH₃)₂', p: ['Me', 'Me'], q: ['Me', 'Me'], d: function(x){ return '(CH₃)₂C' + x + 'C' + x + '(CH₃)₂'; }, hh: function(x, o){ return '(CH₃)₂C(' + x + ')C(CH₃)₂' + o; } },
     cyh:       { n: 'C₆H₁₀', ring: 6, d: function(x){ return 'C₆H₁₀' + x + '₂'; }, hh: function(x, o){ return 'C₆H₁₀(' + x + ')' + o; }, xb: [250, 20], up: true },
     cpe:       { n: 'C₅H₈', ring: 5, d: function(x){ return 'C₅H₈' + x + '₂'; }, hh: function(x, o){ return 'C₅H₈(' + x + ')' + o; }, xb: [250, 20], up: true },
-    sty:       { n: 'C₆H₅CH=CH₂', q: ['Ph', ''], d: function(x){ return 'C₆H₅CH' + x + 'CH₂' + x; }, hh: function(x, o){ return x + 'CH₂CH(' + o + ')C₆H₅'; }, xb: [70, 196], up: true },
+    sty:       { n: 'C₆H₅CH=CH₂', q: ['', 'Ph'], d: function(x){ return 'C₆H₅CH' + x + 'CH₂' + x; }, hh: function(x, o){ return x + 'CH₂CH(' + o + ')C₆H₅'; }, xa: 30 },
     dmb3:      { n: '(CH₃)₃CCH=CH₂', q: ['tBu', ''], d: function(x){ return '(CH₃)₃CCH' + x + 'CH₂' + x; }, hh: function(x, o){ return x + 'CH₂CH(' + o + ')C(CH₃)₃'; } },
     pen1:      { n: 'CH₂=CHCH₂CH₂CH₃', q: ['Pr', ''], d: function(x){ return 'CH₃CH₂CH₂CH' + x + 'CH₂' + x; }, hh: function(x, o){ return x + 'CH₂CH(' + o + ')CH₂CH₂CH₃'; }, up: true }
   };
@@ -707,7 +707,7 @@
   function(c){
     var a = FLAT[c[0]], x = c[1], s = new Sk(), ion = x === 'Br' ? 'Bromonium ion' : 'Chloronium ion';
     flatAlkene(s, a);
-    s.a('xa', x, 148, 46, { lp: 3 }).t('xa', 'xb', x, -90, { lp: 3 });
+    s.a('xa', x, 148, a.xa || 46, { lp: 3 }).t('xa', 'xb', x, -90, { lp: 3 });
     return { mol: s.mol(a.n + ' + ' + x + '₂'), take: a.ring ? 'Anti addition on a ring: the two halogens end up trans.' : c[0] === 'dmb3' ? 'No carbocation, so no methyl shift: a halonium ion does not rearrange.' : null,
       names: [a.n + ' + ' + x + '₂', ion + ' + ' + x + '⁻', a.d(x)],
       roles: { c1: 'Nucleophile', xa: 'Electrophile' },
@@ -778,7 +778,7 @@
     var y = ACY[c[0]], rx = ACY_RX[c[1]], s = new Sk(), yn = (c[0] ? y.l : 'H') + 'C≡CH', ide = y.l + 'C≡C⁻';
     s.a('c1', 'C', 150, 96).t('c1', 'c2', 'C', 0, { n: 3 }).R('c2', 'c3', y.R, 0, -60).t('c1', 'h', 'H', 180);
     s.a('b', 'N', 82, 44, { lp: 2, q: -1 });
-    s.a('ce', 'C', 104, 176).t('ce', 'xe', rx.x, 150, { lp: 3 }).R('ce', 'cr', rx.R, 30);
+    s.a('ce', 'C', 104, rx.R === 'Ph' ? 204 : 176).t('ce', 'xe', rx.x, 150, { lp: 3 }).R('ce', 'cr', rx.R, 30);
     return { mol: s.mol(yn + ' + NH₂⁻ + ' + c[1]),
       names: [yn + ' + NH₂⁻ + ' + c[1], ide + ' + NH₃ + ' + c[1], y.l + 'C≡C' + rx.r + ' + NH₃ + ' + rx.x + '⁻'],
       roles: { b: 'Base', h: 'Acidic H', ce: 'Electrophile' },
@@ -959,7 +959,7 @@
       var right = NU[c[1]].right;
       names = [sub0 + ' + ' + c[1], r + 'C(O⁻)(' + lg + ')' + right, r + 'CO' + right + ' + ' + ion];
     } else {
-      s.a('nu', 'N', 180, 188, { lp: 1 }).t('nu', 'hn', 'H', 150);
+      s.a('nu', 'N', A.R === 'Ph' ? 204 : 180, 188, { lp: 1 }).t('nu', 'hn', 'H', 150);
       if(am.c) s.t('nu', 'nc', 'C', 40); if(am.c === 2) s.t('nu', 'nd', 'C', 100); if(am.e) s.t('nc', 'ne', 'C', 100);
       s.a('b', 'N', 290, 200, { lp: 1 }); if(am.c) s.t('b', 'bc', 'C', -20); if(am.c === 2) s.t('b', 'bd', 'C', 40); if(am.e) s.t('bc', 'be', 'C', 40);
       names = [sub0 + ' + 2 ' + c[1], r + 'C(O⁻)(' + lg + ')' + am.nh + ' + ' + c[1], r + 'CO' + am.nh + ' + ' + ion + ' + ' + c[1], r + 'CO' + am.am + ' + ' + am.conj + ' + ' + ion];
@@ -981,7 +981,7 @@
   pool(sap, 'sap', deck([['Me', 'Me'], ['Me', 'Et'], ['Et', 'Me'], ['H', 'Me']], cross([Object.keys(SAP_R), Object.keys(SAP_OR)]), 101),
   function(c){
     var s = new Sk(), r = SAP_R[c[0]], R = SAP_OR[c[1]];
-    s.a('c', 'C', 180, 100).t('c', 'o', 'O', -90, { n: 2, lp: 2 }).R('c', 'g1', c[0] === 'H' ? '' : c[0], 150, -60).t('c', 'or', 'O', 30, { lp: 2 }).R('or', 'orr', c[1], -30, 60);
+    s.a('c', 'C', 180, 100).t('c', 'o', 'O', -90, { n: 2, lp: 2 }).R('c', 'g1', c[0] === 'H' ? '' : c[0], 150, 60).t('c', 'or', 'O', 30, { lp: 2 }).R('or', 'orr', c[1], -30, 60);
     s.a('nu', 'O', 180, 190, { lp: 3, q: -1 }).t('nu', 'hh', 'H', 150);
     var est = (r === 'H' ? 'HCOO' : r + 'COO') + R[0], acid = (r === 'H' ? 'HCOOH' : r + 'COOH');
     return { mol: s.mol(est + ' + HO⁻'), take: c[1] === 'Ph' ? 'Phenoxide leaves, then takes the acid’s H (phenol pKa 10, the acid about 5).' : null,

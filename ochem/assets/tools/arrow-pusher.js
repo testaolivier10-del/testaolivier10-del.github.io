@@ -1625,7 +1625,7 @@
     var n = TYPES.reduce(function(a, t){ return a + t.examples.length; }, 0);
     el.innerHTML = '<p>' + TYPES.length + ' mechanism types, ' + n + ' problems. Pick a type under Mechanism; New molecule shows the same mechanism on another molecule or reagent. Test yourself, Draw each step, draws from all of them.</p>' +
       gs.map(function(g){ return '<p><b>' + esc(g) + ':</b> ' + TYPES.filter(function(t){ return t.group === g; }).map(function(t){ return esc(t.label) + ' (' + t.examples.length + ')'; }).join(', ') + '.</p>'; }).join('') +
-      '<p><b>Not here:</b> radical mechanisms (a fishhook arrow moves one electron; this board moves pairs), and mechanisms whose reagents hold metals the board cannot draw as atoms (oxymercuration, hydroboration, ozonolysis). Where a textbook leaves the metal out, so does this: H⁻ stands for NaBH₄ or LiAlH₄, CH₃⁻ for CH₃MgBr.</p>';
+      '<p><b>Not here:</b> radical mechanisms (a fishhook arrow moves one electron; this board moves pairs), and mechanisms whose reagents hold metals the board cannot draw as atoms (oxymercuration, hydroboration, ozonolysis). Where a textbook leaves the metal out, so does this: H⁻ stands for NaBH₄ or LiAlH₄, and CH₃⁻, CH₃CH₂⁻ and C₆H₅⁻ for Grignard reagents. Tosylates are not drawn as leaving groups (the board draws OTs as one group).</p>';
   })();
   /* "?" is filled after the frame (it is behind a button; the formal charge table and the 3D link need a little work) */
   var refT = 0;

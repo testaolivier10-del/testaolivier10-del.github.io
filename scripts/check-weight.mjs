@@ -1205,8 +1205,11 @@ const DATA_BUDGETS = [
   ['ochem/assets/tools/reagent-roadmap-data.js', 22],
   /* The Arrow Pusher's mechanism library (tools v2 range, docs/tools-v2-arrow-pusher-brief.md "Range"): one template
      per mechanism type and the tables it fills its slots from; the problems are made in the page, not stored.
-     Measured 19.6 KB gzipped for 28 types and 204 problems. A new type is about 0.8 KB. */
-  ['ochem/assets/tools/arrow-pusher-mechs.js', 23],
+     Measured 19.6 KB gzipped for 28 types and 204 problems. A new type is about 0.8 KB. Depth round (owner
+     2026-12-16: every type a pool of dozens to hundreds, 1,601 problems, built in the page on demand): 32.8 KB with
+     the wider tables (substrates, rings, reagents) and the rules that keep the combinations real; 37 is that plus the
+     usual tenth and room for a few more tables. */
+  ['ochem/assets/tools/arrow-pusher-mechs.js', 37],
 ];
 
 const REF_RE = /(?:href|src)="([^"]+)"/g;
