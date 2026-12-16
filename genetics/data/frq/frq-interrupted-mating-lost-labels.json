@@ -1,0 +1,223 @@
+{
+ "id": "frq-interrupted-mating-lost-labels",
+ "type": "problem",
+ "points": 10,
+ "title": "Four tubes without labels, and a circular map",
+ "units": [
+  "bacteria-phage"
+ ],
+ "topics": [
+  "interrupted-mating",
+  "conjugation",
+  "bacterial-mutants"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Which strain gives, and which receives?",
+  "invented": true,
+  "text": "The labels have come off four strains of one lake bacterium. The notebook says that one is Hfr, one is F<sup>+</sup> and two are F<sup>−</sup>. Each strain was first tested alone. Then pairs were mixed for 10 minutes and spread on minimal medium with biotin and streptomycin. Each strain alone gives no colonies on that medium. The Str<sup>R</sup> cells of each mixture were also tested as donors in a new mating.",
+  "table": {
+   "caption": "Table 1. Growth of strains 1 to 4 alone, with glucose as the sugar in every minimal medium (invented data for practice)",
+   "cols": [
+    "Medium",
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "rows": [
+    [
+     "Minimal",
+     "no",
+     "yes",
+     "yes",
+     "no"
+    ],
+    [
+     "Minimal + glycine",
+     "no",
+     "yes",
+     "yes",
+     "yes"
+    ],
+    [
+     "Minimal + biotin",
+     "no",
+     "yes",
+     "yes",
+     "no"
+    ],
+    [
+     "Minimal + glycine + biotin",
+     "yes",
+     "yes",
+     "yes",
+     "yes"
+    ],
+    [
+     "Complete + streptomycin",
+     "yes",
+     "no",
+     "no",
+     "yes"
+    ]
+   ]
+  },
+  "html": "<table class=\"gen-data\" style=\"margin-top:20px\"><caption>Table 2. Results of the 10-minute matings (invented data for practice)</caption><thead><tr><th scope=\"col\">Mixture</th><th scope=\"col\">Colonies on the selective medium</th><th scope=\"col\">Str<sup>R</sup> cells that can now donate DNA</th></tr></thead><tbody><tr><th scope=\"row\">1 and 2</th><td>214</td><td>none</td></tr><tr><th scope=\"row\">1 and 3</th><td>0</td><td>nearly all</td></tr><tr><th scope=\"row\">2 and 4</th><td>198</td><td>none</td></tr><tr><th scope=\"row\">3 and 4</th><td>0</td><td>nearly all</td></tr><tr><th scope=\"row\">2 and 3</th><td>0</td><td>no Str<sup>R</sup> cells</td></tr></tbody></table><table class=\"gen-data\" style=\"margin-top:20px\"><caption>Table 3. Hfr matings: minute at which each donor gene first appears; a dash means not within 40 minutes (invented data for practice)</caption><thead><tr><th scope=\"col\">Gene</th><th scope=\"col\">Strain 2</th><th scope=\"col\">Strain 5</th><th scope=\"col\">Strain 6</th></tr></thead><tbody><tr><th scope=\"row\"><i>bio</i></th><td>36</td><td>38</td><td>–</td></tr><tr><th scope=\"row\"><i>fuc</i></th><td>–</td><td>5</td><td>19</td></tr><tr><th scope=\"row\"><i>gly</i></th><td>4</td><td>–</td><td>38</td></tr><tr><th scope=\"row\"><i>mtl</i></th><td>–</td><td>17</td><td>7</td></tr><tr><th scope=\"row\"><i>rha</i></th><td>13</td><td>–</td><td>–</td></tr><tr><th scope=\"row\"><i>trp</i></th><td>29</td><td>–</td><td>–</td></tr></tbody></table>"
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Give the phenotype of each strain for glycine, biotin and streptomycin.",
+   "rubric": [
+    {
+     "point": "Strain 1 is Gly<sup>−</sup> Bio<sup>−</sup> Str<sup>R</sup>, and strain 4 is Gly<sup>−</sup> Bio<sup>+</sup> Str<sup>R</sup>.",
+     "accept": [
+      "strain 1 needs both supplements, strain 4 needs only glycine, and both resist the drug"
+     ]
+    },
+    {
+     "point": "Strains 2 and 3 are Gly<sup>+</sup> Bio<sup>+</sup> Str<sup>S</sup>.",
+     "accept": [
+      "both make glycine and biotin, and the drug stops both"
+     ]
+    }
+   ],
+   "sample": "Strain 1 grows on minimal medium only when glycine and biotin are both added, so it is Gly<sup>−</sup> Bio<sup>−</sup>. Strain 4 grows with glycine alone, so it is Gly<sup>−</sup> Bio<sup>+</sup>. Both grow with streptomycin: Str<sup>R</sup>. Strains 2 and 3 need no supplement, and neither grows with the drug. They are Gly<sup>+</sup> Bio<sup>+</sup> Str<sup>S</sup>."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Say which strain is Hfr, which is F<sup>+</sup> and which two are F<sup>−</sup>. Use table 2 and give the evidence.",
+   "rubric": [
+    {
+     "point": "Strain 3 is F<sup>+</sup>, and strains 1 and 4 are F<sup>−</sup>: after mating with strain 3, cells of strains 1 and 4 can donate, but no chromosomal gene has moved.",
+     "accept": [
+      "strain 3 passes on the F factor without <i>gly</i>"
+     ]
+    },
+    {
+     "point": "Strain 2 is Hfr: its partners gain <i>gly</i><sup>+</sup> but do not become donors.",
+     "accept": [
+      "strain 2 gives a chromosomal gene but not a whole F factor"
+     ]
+    }
+   ],
+   "sample": "Cells of strains 1 and 4 become donors when they are mixed with strain 3. They received an F factor, so they were F<sup>−</sup>, and strain 3 is the F<sup>+</sup> strain. It moved no <i>gly</i><sup>+</sup> gene. With strain 2, some cells of strains 1 and 4 become Gly<sup>+</sup>, and none become donors. A chromosomal gene moved and the whole F factor did not, so strain 2 is Hfr."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Explain two things about the selective medium. Why does it contain biotin? Why does the mixture of strains 2 and 3 give no colonies on it?",
+   "rubric": [
+    {
+     "point": "Biotin: strain 1 is Bio<sup>−</sup>. A cell of strain 1 that has received only <i>gly</i><sup>+</sup> still needs biotin, and without it would not be counted.",
+     "accept": [
+      "biotin lets Gly<sup>+</sup> Bio<sup>−</sup> exconjugants grow"
+     ]
+    },
+    {
+     "point": "Strains 2 and 3 are both Str<sup>S</sup>, so the streptomycin stops every cell in that mixture.",
+     "accept": [
+      "neither strain has a resistance allele to give"
+     ]
+    }
+   ],
+   "sample": "The medium selects cells that are Gly<sup>+</sup> and Str<sup>R</sup>. Strain 1 also needs biotin, and most of its exconjugants have received <i>gly</i><sup>+</sup> without <i>bio</i><sup>+</sup>. Biotin in the medium lets them grow. Strains 2 and 3 make glycine and biotin, but both are sensitive to streptomycin. Neither has a resistance allele, so no cell in their mixture can grow."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Strain 2 and two more Hfr strains of this species, 5 and 6, were each mated for 40 minutes with an F<sup>−</sup> strain that has mutations in six genes. Draw the circular map with all distances, and give its total length in minutes. Use table 3.",
+   "rubric": [
+    {
+     "point": "Order around the circle: <i>gly</i>, <i>rha</i>, <i>trp</i>, <i>bio</i>, <i>mtl</i>, <i>fuc</i>, and back to <i>gly</i>.",
+     "accept": [
+      "the same circle read from any gene or in the other direction"
+     ]
+    },
+    {
+     "point": "Distances: 9, 16, 7, 21, 12 and 19 minutes, 84 minutes in all.",
+     "accept": [
+      "84 minutes, with the six distances between neighbors"
+     ]
+    }
+   ],
+   "sample": "Subtract within each strain. Strain 2: <i>gly</i> 9 <i>rha</i> 16 <i>trp</i> 7 <i>bio</i>. Strain 5: <i>fuc</i> 12 <i>mtl</i> 21 <i>bio</i>. Strain 6: <i>mtl</i> 12 <i>fuc</i> 19 <i>gly</i>. Strains 5 and 6 share <i>mtl</i> and <i>fuc</i>, 12 minutes apart, in opposite directions. Turn strain 5 around and join: <i>gly</i> 9 <i>rha</i> 16 <i>trp</i> 7 <i>bio</i> 21 <i>mtl</i> 12 <i>fuc</i> 19, and back to <i>gly</i>. The total is 9 + 16 + 7 + 21 + 12 + 19 = 84 minutes.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       9,
+       16,
+       7,
+       21,
+       12,
+       19
+      ]
+     },
+     "unit": "min",
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 65,
+       "why": "That leaves one gap open. Six genes on a circle have six gaps, and strain 6 gives the one from <i>fuc</i> to <i>gly</i>."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Compare strains 2 and 5. Between which two genes is the F factor inserted in each, and how do the two directions of transfer compare? How many minutes of chromosome lie between the two points of insertion?",
+   "rubric": [
+    {
+     "point": "In both strains the F factor lies between <i>fuc</i> and <i>gly</i>, and the two transfer in opposite directions.",
+     "accept": [
+      "same gap, inserted the other way around"
+     ]
+    },
+    {
+     "point": "19 − 4 − 5 = 10 minutes apart.",
+     "accept": [
+      "10 minutes"
+     ]
+    }
+   ],
+   "sample": "Strain 2 starts 4 minutes before <i>gly</i> and moves away from <i>fuc</i>. Strain 5 starts 5 minutes before <i>fuc</i> and moves away from <i>gly</i>. Both starting points lie in the gap between <i>fuc</i> and <i>gly</i>, and the two strains transfer in opposite directions. The gap is 19 minutes, so the points are 19 − 4 − 5 = 10 minutes apart.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       19,
+       9
+      ]
+     },
+     "unit": "min",
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 1,
+       "why": "Entry times of two strains cannot be subtracted. Their clocks start at different places."
+      },
+      {
+       "value": 9,
+       "why": "That is 4 + 5, the part of the gap outside the two points. Take it away from 19."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
