@@ -142,9 +142,23 @@ if (arg('--width', null)) {
     // panel, and the last card's Finish shows the end card, whose Start again goes back to card 1 with empty boxes
     { const { browser, page, errs } = await open(w, dark, { noCue: true, hash: '#test' });
       await page.waitForTimeout(500);
-      const t0 = await page.evaluate(() => { const g = document.querySelector('.mn-go'), r = g.getBoundingClientRect(), c = document.querySelector('.mn-stage .card:not([hidden])');
-        return { go: !g.hidden && r.bottom <= innerHeight && r.top >= 0, boxes: [...c.querySelectorAll('.mn-in')].filter(i => !i.hidden).length }; });
-      ok(t0.go && t0.boxes > 0, `${tag0} test: the card is not its test, or Check my answers is off screen (${JSON.stringify(t0)})`);
+      // desktop: Check my answers is on screen in the panel. Phone and tablet (the stage at its natural height, the panel
+      // after it): Check sits on the card right under the last box, and is on screen when the last box has focus
+      const t0 = await page.evaluate(async () => { const g = document.querySelector('.mn-go'), c = document.querySelector('.mn-stage .card:not([hidden])');
+        const ins = [...c.querySelectorAll('.mn-in')].filter(i => !i.hidden), last = ins[ins.length - 1];
+        if (innerWidth >= 1000) { const r = g.getBoundingClientRect(); return { go: !g.hidden && r.bottom <= innerHeight && r.top >= 0, boxes: ins.length }; }
+        last.focus(); await new Promise(f => setTimeout(f, 250));
+        const r = g.getBoundingClientRect(), lb = last.getBoundingClientRect();
+        return { go: !g.hidden && c.contains(g) && r.top >= lb.bottom - 1 && r.top - lb.bottom < 60 && r.bottom <= innerHeight && r.top >= 0, boxes: ins.length }; });
+      if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: join(SHOTS, `sweep-test-${w}${dark ? '-dark' : ''}.png`) }); }
+      ok(t0.go && t0.boxes > 0, `${tag0} test: the card is not its test, or Check my answers is not reachable by the boxes (${JSON.stringify(t0)})`);
+      // Check, then Try it again, from where Check is
+      await page.evaluate(() => document.querySelector('.mn-go').click()); await page.waitForTimeout(250);
+      const t1 = await page.evaluate(() => /Try it again/.test(document.querySelector('.mn-go').textContent) && !!document.querySelector('.mn-go').offsetParent);
+      ok(t1, `${tag0} test: Check my answers did not turn into Try it again`);
+      await page.evaluate(() => document.querySelector('.mn-go').click()); await page.waitForTimeout(250);
+      const t2 = await page.evaluate(() => { const c = document.querySelector('.mn-stage .card:not([hidden])'); return /Check my answers/.test(document.querySelector('.mn-go').textContent) && [...c.querySelectorAll('.mn-in')].every(i => !i.hidden && !i.value); });
+      ok(t2, `${tag0} test: Try it again did not give empty boxes`);
       await page.evaluate(() => { const sel = document.querySelector('.ls-pick:not([hidden]) select'); sel.value = sel.options[sel.options.length - 1].value;
         const o = [...sel.options].reduce((a, x) => +x.value > +a.value ? x : a); sel.value = o.value; sel.dispatchEvent(new Event('change')); });
       await page.waitForTimeout(300);
