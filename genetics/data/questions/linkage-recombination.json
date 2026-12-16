@@ -536,20 +536,26 @@
    "practice": "4",
    "level": "analyze",
    "diff": 2,
-   "q": "In a plant, 36% of meioses have one crossover between two linked genes and the other 64% have none there. What percent of all gametes are recombinant for these genes?",
+   "q": "You examine 200 cells in meiosis. In 56 of them one crossover lies between two linked genes. In 10 more, the same two chromatids cross over twice between the genes. The rest have none there. What percent of the 800 products are recombinant for these genes?",
    "why": {
-    "correct": "A meiosis with one crossover between the genes gives 2 recombinant products out of 4. So $36\\% \\times \\frac{1}{2} = 18\\%$ of the gametes are recombinant."
+    "correct": "Each cell with one crossover between the genes gives 2 recombinant products: $56 \\times 2 = 112$. In the 10 cells where the same two chromatids cross over twice, the second exchange restores the parental combinations, so they add none. $112/800 = 14\\%$."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      36,
+      100,
       {
        "fn": "div",
        "args": [
-        1,
-        2
+        {
+         "fn": "mul",
+         "args": [
+          56,
+          2
+         ]
+        },
+        800
        ]
       }
      ]
@@ -558,12 +564,16 @@
     "tol": 0.1,
     "mistakes": [
      {
-      "value": 36,
-      "why": "36% of meioses have the crossover, but only two of the four products of each are recombinant."
+      "value": 28,
+      "why": "28% of the cells have one crossover, but only two of the four products of each are recombinant."
      },
      {
-      "value": 9,
-      "why": "Two of the four products are recombinant, not one."
+      "value": 16.5,
+      "why": "That counts the 10 cells with two crossovers as well. There the second exchange puts the original alleles back together."
+     },
+     {
+      "value": 7,
+      "why": "Each cell with one crossover gives two recombinant products, not one."
      }
     ]
    }

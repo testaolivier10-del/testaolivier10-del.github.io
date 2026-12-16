@@ -2,46 +2,41 @@
  "stimuli": {
   "inversions-translocations-s1": {
    "kind": "quantitative",
-   "title": "Two lines of a flowering plant",
+   "title": "Three hybrids under the microscope",
    "invented": true,
-   "text": "Line 1 and line 2 are both true-breeding and fertile. Six genes were mapped in line 1 and in the hybrid between the two lines. The centromere is far to the left of <i>a</i>.",
+   "text": "A reed has a standard line, S. Three plants, H1, H2 and H3, each got one set of chromosomes from S and one set from a different wild plant. All are healthy. Cells in meiosis and ripe pollen were examined. A bridge is a chromatid stretched between the two poles. Every cell with a bridge also had a loose fragment.",
    "table": {
-    "caption": "Map distances and pollen (invented data for practice)",
+    "caption": "Meiosis and pollen in four plants (invented data for practice)",
     "cols": [
-     "Interval",
-     "Line 1 (cM)",
-     "Hybrid (cM)"
+     "Plant",
+     "Pairing",
+     "Cells with bridge",
+     "Empty pollen"
     ],
     "rows": [
      [
-      "<i>a</i> to <i>b</i>",
-      "9",
-      "9"
+      "S",
+      "Straight pairs",
+      "0%",
+      "3%"
      ],
      [
-      "<i>b</i> to <i>c</i>",
-      "6",
-      "0.1"
+      "H1",
+      "One loop",
+      "18%",
+      "12%"
      ],
      [
-      "<i>c</i> to <i>d</i>",
-      "11",
-      "0"
+      "H2",
+      "One loop",
+      "0%",
+      "10%"
      ],
      [
-      "<i>d</i> to <i>e</i>",
-      "8",
-      "0.2"
-     ],
-     [
-      "<i>e</i> to <i>f</i>",
-      "10",
-      "10"
-     ],
-     [
-      "Working pollen",
-      "96%",
-      "84%"
+      "H3",
+      "Cross of four",
+      "0%",
+      "52%"
      ]
     ]
    }
@@ -129,21 +124,21 @@
    "level": "apply",
    "diff": 2,
    "stimulus": "inversions-translocations-s1",
-   "q": "Which genes lie inside the region that differs between the lines?",
+   "q": "Which change fits plant H1?",
    "options": [
-    "<i>a</i> and <i>b</i>",
-    "<i>c</i> and <i>d</i>",
-    "<i>e</i> and <i>f</i>",
-    "<i>b</i> and <i>e</i>"
+    "A reciprocal translocation",
+    "A paracentric inversion",
+    "A pericentric inversion",
+    "A deletion on one homolog"
    ],
    "correct": 1,
    "why": {
-    "correct": "Recombinants have almost vanished between <i>b</i> and <i>e</i> and are as usual outside. The line 2 chromosome has an inversion whose ends lie just inside <i>b</i> and <i>e</i>. It holds <i>c</i> and <i>d</i>.",
+    "correct": "A loop with a bridge and a fragment is the mark of a paracentric inversion. A crossover in the loop makes one chromatid with two centromeres, which is stretched into a bridge, and one with none, which is left behind as the loose fragment.",
     "options": [
-     "The distance from <i>a</i> to <i>b</i> is unchanged.",
-     "Right: every interval that touches them has lost its recombinants.",
-     "The distance from <i>e</i> to <i>f</i> is unchanged.",
-     "They mark the outside. Each is also in an interval that is unchanged."
+     "That gives a cross of four chromosomes, as in H3.",
+     "Right: the centromere is outside the loop, so a crossover joins two centromeres.",
+     "That also gives a loop, but each recombinant chromatid has one centromere, so no bridge forms.",
+     "The unpaired piece makes a loop, but no chromatid gets two centromeres."
     ]
    }
   },
@@ -156,21 +151,21 @@
    "level": "analyze",
    "diff": 2,
    "stimulus": "inversions-translocations-s1",
-   "q": "Why are there almost no recombinants between <i>b</i> and <i>e</i> in the hybrid?",
+   "q": "H2 also forms a loop, and it has more empty pollen than S. Why does it show no bridges?",
    "options": [
-    "Crossovers in the loop give gametes that do not work",
-    "The two homologs repel each other in that region",
-    "The genes in that region have moved to another chromosome",
-    "The region is too short for a crossover to take place"
+    "Its centromere is inside the loop, so each recombinant chromatid has one",
+    "No crossover ever takes place inside its loop",
+    "It has a deletion, and all pollen with the shorter homolog is empty",
+    "Its crossovers are repaired before the chromosomes are pulled apart"
    ],
    "correct": 0,
    "why": {
-    "correct": "The hybrid has one normal and one inverted homolog. A crossover in the loop makes chromatids with missing and extra pieces. The pollen data agree: more pollen fails in the hybrid than in line 1.",
+    "correct": "H2 fits a pericentric inversion. After a crossover in the loop each recombinant chromatid has one centromere and moves normally. But it carries one end twice and lacks the other, so the pollen that gets it is empty.",
     "options": [
-     "Right: they happen, but their products are not seen among the offspring.",
-     "Matching regions attract. The chromosomes loop so that they can pair.",
-     "They are still between <i>b</i> and <i>e</i>.",
-     "It is 25 cM long in line 1."
+     "Right: no chromatid has two centromeres, so nothing is stretched between the poles.",
+     "Then no unbalanced chromatids would form, and H2 would have about 3% empty pollen, like S.",
+     "Half of the pollen gets the shorter homolog, so about half would be empty, not 10%.",
+     "Then the pollen would be as good as in S."
     ]
    }
   },
@@ -183,21 +178,21 @@
    "level": "analyze",
    "diff": 2,
    "stimulus": "inversions-translocations-s1",
-   "q": "Another true-breeding line with the same chromosome order as line 2 is crossed with it. The offspring are heterozygous for all six genes. What does mapping in these offspring show?",
+   "q": "In H1, genes inside the loop show almost no recombinants. One offspring of H1 has the inverted order on both homologs and is heterozygous for those genes. What do you expect in its meiosis?",
    "options": [
-    "<i>a b c d e f</i>, with almost no recombinants",
-    "<i>a b d c e f</i>, with almost no recombinants",
-    "<i>a e d c b f</i>, with normal numbers of recombinants",
-    "<i>a b d c e f</i>, with normal numbers of recombinants"
+    "A loop, and almost no recombinants for those genes",
+    "No loop, but still almost no recombinants for those genes",
+    "A loop in each homolog, and twice as many bridges",
+    "No loop, and the usual number of recombinants"
    ],
    "correct": 3,
    "why": {
-    "correct": "In line 2 both homologs have the order <i>a b d c e f</i>. They match from end to end, so crossovers give good gametes. An inversion lowers recombination only when it faces a normal homolog.",
+    "correct": "Its two homologs have the same order from end to end, so they pair in a straight line. Crossovers then give whole chromatids with one centromere each. An inversion lowers the number of recombinants only when it faces a homolog with the standard order.",
     "options": [
-     "Low recombination comes from having one of each order, not from the inversion itself.",
-     "Both homologs have the same order, so they pair along their length.",
-     "<i>b</i> and <i>e</i> are outside the inverted piece.",
-     "Right: two inverted homologs pair with no loop."
+     "A loop forms only when the two homologs differ in order.",
+     "The inversion itself does not block crossovers. Low recombination comes from having one of each order.",
+     "Two matching homologs have no need to loop, and their crossovers give no bridges.",
+     "Right: two inverted homologs match each other."
     ]
    }
   },
@@ -210,34 +205,38 @@
    "level": "analyze",
    "diff": 3,
    "stimulus": "inversions-translocations-s1",
-   "q": "Suppose that 24% of meioses in the hybrid have one crossover in the loop and the rest have none. What percent of gametes are unbalanced because of it?",
+   "q": "Suppose that the empty pollen of H2 above the 3% seen in S comes from single crossovers in the loop. In what percent of its meioses did a crossover fall in the loop?",
    "why": {
-    "correct": "A crossover makes two unbalanced chromatids and leaves two whole. $24\\% \\times \\frac{1}{2} = 12\\%$. That matches the pollen: working grains fall from 96% to 84%."
+    "correct": "The loop accounts for $10 - 3 = 7\\%$ of the pollen. One crossover in the loop spoils two of the four products of that meiosis. So the share of meioses is twice the share of pollen: $2 \\times 7\\% = 14\\%$. H1 fits the same rule: 18% of cells with a bridge, and 9% extra empty pollen."
    },
    "numeric": {
     "from": {
      "fn": "mul",
      "args": [
-      24,
+      2,
       {
-       "fn": "div",
+       "fn": "sub",
        "args": [
-        1,
-        2
+        10,
+        3
        ]
       }
      ]
     },
     "unit": "%",
-    "tol": 0.1,
+    "tol": 0.5,
     "mistakes": [
      {
-      "value": 24,
-      "why": "Each crossover spoils two of the four chromatids. The other two are whole."
+      "value": 7,
+      "why": "7% is the share of pollen that is empty because of the loop. Each crossover spoils only two of the four products, so the share of meioses is twice as large."
      },
      {
-      "value": 6,
-      "why": "Two of the four products are unbalanced, not one."
+      "value": 20,
+      "why": "You doubled the whole 10%. Take away the 3% that is empty even without a loop."
+     },
+     {
+      "value": 3.5,
+      "why": "Going from pollen back to meioses, you double the number. You halved it."
      }
     ]
    }
@@ -473,7 +472,7 @@
    "practice": "2",
    "level": "analyze",
    "diff": 3,
-   "q": "The same plant self-fertilizes. Plants with two normal sets or with two translocated sets are fully fertile; heterozygotes are semisterile. Write the setup for the fraction of offspring that are fully fertile, then give the answer.",
+   "q": "A plant heterozygous for a reciprocal translocation self-fertilizes. Gametes with extra and missing pieces do not work. Plants with two normal sets or with two translocated sets are fully fertile; heterozygotes are semisterile. Write the setup for the fraction of offspring that are fully fertile, then give the answer.",
    "why": {
     "correct": "Each working gamete is normal or translocated, 1/2 each. Normal with normal: 1/4. Translocated with translocated: 1/4. In both, homologs match and pair as usual. Together: 1/2. The other half are semisterile."
    },
