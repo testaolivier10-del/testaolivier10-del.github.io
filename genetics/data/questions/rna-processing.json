@@ -1,0 +1,758 @@
+{
+ "stimuli": {
+  "rna-processing-s1": {
+   "kind": "quantitative",
+   "title": "A gene with four exons",
+   "invented": true,
+   "text": "The first 62 nucleotides of exon 1 and the last 322 nucleotides of exon 4 are untranslated. Everything between them in the mRNA is translated or marks the end of the protein.",
+   "table": {
+    "caption": "Parts of the gene in order, 5′ to 3′ (invented data for practice)",
+    "cols": [
+     "Part",
+     "Length (bp)"
+    ],
+    "rows": [
+     [
+      "Exon 1",
+      "180"
+     ],
+     [
+      "Intron 1",
+      "1,420"
+     ],
+     [
+      "Exon 2",
+      "144"
+     ],
+     [
+      "Intron 2",
+      "630"
+     ],
+     [
+      "Exon 3",
+      "255"
+     ],
+     [
+      "Intron 3",
+      "2,875"
+     ],
+     [
+      "Exon 4",
+      "501"
+     ]
+    ]
+   }
+  },
+  "rna-processing-s2": {
+   "kind": "quantitative",
+   "title": "Four mutant alleles of a gene with three exons",
+   "invented": true,
+   "text": "The wild-type gene has exon 1 (210 bp), intron 1 (95 bp), exon 2 (126 bp), intron 2 (340 bp) and exon 3 (414 bp). The mRNA was measured in cells homozygous for each allele. Lengths leave out the tail.",
+   "table": {
+    "caption": "mRNA from five alleles (invented data for practice)",
+    "cols": [
+     "Allele",
+     "mRNA length",
+     "Amount (wild type = 100)"
+    ],
+    "rows": [
+     [
+      "Wild type",
+      "750",
+      "100"
+     ],
+     [
+      "<i>m1</i>",
+      "845",
+      "90"
+     ],
+     [
+      "<i>m2</i>",
+      "624",
+      "95"
+     ],
+     [
+      "<i>m3</i>",
+      "710",
+      "92"
+     ],
+     [
+      "<i>m4</i>",
+      "750",
+      "4"
+     ]
+    ]
+   }
+  },
+  "rna-processing-s3": {
+   "kind": "quantitative",
+   "title": "One gene, four tissues",
+   "invented": true,
+   "text": "A gene has four exons: 1 (210 bp), 2 (96 bp), 3 (135 bp) and 4 (300 bp). Every mRNA found so far has both exon 1 and exon 4. Lengths leave out the tail.",
+   "table": {
+    "caption": "Length of the mRNA in four tissues (invented data for practice)",
+    "cols": [
+     "Tissue",
+     "mRNA length"
+    ],
+    "rows": [
+     [
+      "Brain",
+      "741"
+     ],
+     [
+      "Muscle",
+      "645"
+     ],
+     [
+      "Liver",
+      "606"
+     ],
+     [
+      "Skin",
+      "510"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-rna-processing-1",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "rna-processing-s1",
+   "q": "How many nucleotides long is the pre-mRNA before any splicing? Leave out the cap and the tail.",
+   "why": {
+    "correct": "The pre-mRNA has every exon and every intron: exons 180 + 144 + 255 + 501 = 1,080, introns 1,420 + 630 + 2,875 = 4,925, together 6,005."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        180,
+        144,
+        255,
+        501
+       ]
+      },
+      {
+       "fn": "add",
+       "args": [
+        1420,
+        630,
+        2875
+       ]
+      }
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 1080,
+      "why": "That is the exons alone, the length after splicing."
+     },
+     {
+      "value": 4925,
+      "why": "That is the introns alone. The pre-mRNA has the exons as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-2",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "rna-processing-s1",
+   "q": "A poly(A) tail of 200 nucleotides is added. Write the setup for the length of the finished mRNA, then give the length.",
+   "why": {
+    "correct": "Introns are gone, so add the four exons, 1,080, and the tail, 200: 1,280 nucleotides. The tail is added after transcription and has no counterpart in the table."
+   },
+   "setup": {
+    "answer": "180 + 144 + 255 + 501 + 200",
+    "mistakes": [
+     {
+      "expr": "180 + 144 + 255 + 501",
+      "why": "The exons are right. Add the 200 nucleotides of the tail."
+     },
+     {
+      "expr": "180 + 144 + 255 + 501 + 1420 + 630 + 2875 + 200",
+      "why": "The introns are cut out of the finished mRNA."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       180,
+       144,
+       255,
+       501,
+       200
+      ]
+     },
+     "tol": 0
+    }
+   }
+  },
+  {
+   "id": "gen-rna-processing-3",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "rna-processing-s1",
+   "q": "How many nucleotides of the mRNA lie between the two untranslated regions?",
+   "why": {
+    "correct": "The exons add to 1,080. Take off the 5′ untranslated region (62) and the 3′ untranslated region (322): 696."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      1080,
+      {
+       "fn": "add",
+       "args": [
+        62,
+        322
+       ]
+      }
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 1080,
+      "why": "Exons and translated sequence are not the same thing. Exon 1 and exon 4 each hold an untranslated part."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1080,
+        322
+       ]
+      },
+      "why": "You took off the 3′ untranslated region and left the 62 nucleotides at the 5′ end."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-4",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "rna-processing-s1",
+   "q": "A deletion removes 300 bp from the middle of intron 3. What happens to the mRNA?",
+   "options": [
+    "It most likely keeps intron 3",
+    "It most likely stays the same",
+    "It most likely loses exon 4",
+    "It most likely gets 300 nucleotides shorter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Splicing depends on short signals: GU at the start of the intron, a branch point near its end and AG at the end. The middle of a long intron is usually free to change.",
+    "options": [
+     "The signals for cutting lie near the ends of the intron, and those are intact.",
+     "Right: both ends of the intron are intact, so it is still recognized and cut out whole.",
+     "Exon 4 is joined as long as the splice site at the end of intron 3 is there.",
+     "The pre-mRNA does. The lost part would have been cut out anyway."
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-5",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 1,
+   "stimulus": "rna-processing-s2",
+   "q": "What happened to the RNA of allele <i>m1</i>?",
+   "options": [
+    "Exon 2 was used twice",
+    "The RNA ran past its usual 3′ end",
+    "Intron 1 was left in",
+    "Intron 2 was left in"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare each length with 750 and look for the part that explains the difference. 845 is 95 too long.",
+    "options": [
+     "That would add 126 and give 876.",
+     "This could add any length, but here the extra 95 nucleotides match intron 1 exactly.",
+     "Right: 845 − 750 = 95, the length of intron 1.",
+     "That would add 340 and give 1,090."
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-6",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "rna-processing-s2",
+   "q": "Which single change in the gene best explains allele <i>m2</i>?",
+   "options": [
+    "A change of one base in the middle of exon 2",
+    "A change of one base in the middle of intron 1",
+    "A change of the GU at the start of intron 2",
+    "A change of one base in the promoter"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "750 − 624 = 126, so exon 2 is missing. An exon is recognized by the splice sites at its two ends. When one is lost, the cell often skips the whole exon.",
+    "options": [
+     "This would change one base of an mRNA that is still 750 long.",
+     "Intron 1 is cut out as long as its ends and branch point work.",
+     "Right: without that site exon 2 is not recognized, and exon 1 is joined to exon 3.",
+     "This would change the amount. Here the length changed and the amount did not."
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-7",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "rna-processing-s2",
+   "q": "Which change best explains allele <i>m3</i>?",
+   "options": [
+    "The loss of a splice site, which makes the cell skip one exon",
+    "A new terminator in intron 2, which ends the RNA early",
+    "A new splice site inside an exon, which cuts 40 nucleotides off that exon",
+    "The loss of a splice site, which makes the cell keep one intron"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A change can destroy a site or create one. A new GU or AG inside an exon may be used in place of the real one, and then part of that exon is thrown out with the intron.",
+    "options": [
+     "The exons are 210, 126 and 414. None of them is 40 long.",
+     "The RNA would lack all of exon 3, not 40 nucleotides.",
+     "Right: the RNA is 40 short, less than any whole exon or intron.",
+     "Keeping an intron makes the mRNA longer."
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-8",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "rna-processing-s2",
+   "q": "Where is the change in allele <i>m4</i> most likely to be?",
+   "options": [
+    "In the terminator",
+    "In the promoter",
+    "In the splice site at the end of intron 1",
+    "In the middle of exon 3"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Length tells you about splicing and the ends. Amount tells you about the promoter, or about how long the RNA lasts. Here the length is normal and the amount is 4%.",
+    "options": [
+     "This would give an RNA that runs on past its usual end.",
+     "Right: the RNA has the right length, and there is little of it.",
+     "This would change which parts are joined, and so the length.",
+     "A changed base there is copied into an mRNA of normal length, and usually of normal amount."
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-9",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "rna-processing-s3",
+   "q": "Which exons are in the muscle mRNA?",
+   "options": [
+    "1, 2 and 4",
+    "1, 2, 3 and 4",
+    "1, 3 and 4",
+    "1 and 4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Exons 1 and 4 make 510. Muscle has 135 more, which is exon 3.",
+    "options": [
+     "210 + 96 + 300 = 606, the liver mRNA.",
+     "210 + 96 + 135 + 300 = 741, the brain mRNA.",
+     "Right: 210 + 135 + 300 = 645.",
+     "210 + 300 = 510, the skin mRNA."
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-10",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "rna-processing-s3",
+   "q": "Suppose exons 2 and 3 are each kept or skipped independently, and exons 1 and 4 are always kept. How many different mRNAs can this gene make?",
+   "why": {
+    "correct": "Two choices for exon 2 and two for exon 3: 2 × 2 = 4. These are the four lengths in the table. Three optional exons would give 8."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "Count the combinations of both exons. For each choice about exon 2 there are two choices about exon 3."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        2,
+        4
+       ]
+      },
+      "why": "Exons 1 and 4 are in every mRNA, so they give no choice."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-11",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "rna-processing-s3",
+   "q": "A person is homozygous for a deletion of exon 2 from the gene. Nothing else has changed. Which tissues make a different mRNA?",
+   "options": [
+    "Brain, muscle, liver and skin",
+    "Brain and liver",
+    "Liver alone",
+    "Muscle and skin"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "One mutation can affect some tissues and spare others because of alternative splicing. Brain would now make 645 and liver 510.",
+    "options": [
+     "The deletion is in the DNA of each tissue. It shows in the mRNA where exon 2 would have been used.",
+     "Right: these are the two whose mRNA normally includes exon 2.",
+     "Brain mRNA, 741, has exon 2 as well as exon 3.",
+     "Their mRNA leaves out exon 2 in any case."
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-12",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "rna-processing-s3",
+   "q": "How does the DNA of this gene differ between skin cells and brain cells of one person?",
+   "options": [
+    "It does not: both have the four exons and the introns",
+    "Skin cells have exons 2 and 3 in a different order",
+    "Skin cells have lost exons 2 and 3 from the gene",
+    "Skin cells have exons 2 and 3 on the other homolog"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Nearly all cells of a body have the same genes. Different tissues can still make different mRNAs from one gene.",
+    "options": [
+     "Right: the choice of exons is made on the RNA.",
+     "Order is fixed in the gene, and the mRNA keeps that order.",
+     "Splicing cuts RNA. The gene stays whole.",
+     "Both homologs have the whole gene in both tissues."
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-13",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "This short pre-mRNA has one intron. It starts with GU, ends with AG and has the branch point sequence UACUAAC.<span role=\"group\" tabindex=\"0\" aria-label=\"Sequence\" style=\"display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace\">5′-AUGCCAGGUA AGUCUACUAA CCUUUUCCAG GACUGA-3′</span>What is the spliced RNA?",
+   "options": [
+    "<code>5′‑GUAAGUCUAC UAACCUUUUC CAG‑3′</code>",
+    "<code style=\"white-space:nowrap\">5′-AUGCCAGGACUGA-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-AUGCCAGGUAGGACUGA-3′</code>",
+    "<code>5′‑AUGCCAGUCU ACUAACCUUU UCCAGGACUG A‑3′</code>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Find GU, then the branch point, then the first AG after it. Take out everything from G of GU to G of AG, and join the two sides.",
+    "options": [
+     "This is the intron, the part that is thrown away.",
+     "Right: the intron runs from GUAAGU to the AG after the run of U and C.",
+     "GU and AG belong to the intron and leave with it.",
+     "This cuts at the first AG after GU. That leaves the branch point in, and the real end of the intron comes after the branch point."
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-14",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The mRNA of a gene is mixed with single-stranded template DNA of the whole gene. They pair wherever they can. Under the electron microscope, six loops of unpaired DNA stick out of the hybrid. How many exons does the gene have?",
+   "why": {
+    "correct": "The mRNA pairs with the exons. Each intron in the DNA has no partner and loops out, so there are six introns. Six introns lie between seven exons."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6,
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "Six is the number of introns. Introns sit between exons, so there is one more exon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-15",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A human gene with two introns is placed in a bacterium behind a bacterial promoter. RNA is made, but the protein is wrong. What is the best fix?",
+   "options": [
+    "Use a stronger bacterial promoter",
+    "Use a version of the gene made of its exons alone",
+    "Use the other strand of the gene as template",
+    "Use the gene with its human promoter"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In the bacterium the introns stay in the mRNA and are translated as if they were exons. Copies of genes without introns are the standard way to make human proteins in bacteria.",
+    "options": [
+     "This gives more of the same unspliced RNA.",
+     "Right: bacteria have no spliceosome, so the introns have to be gone beforehand.",
+     "This gives an RNA with an unrelated sequence.",
+     "Bacterial RNA polymerase does not recognize it, and the introns would still be there."
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-16",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The mRNA of a gene ends with about 200 A. The DNA of the gene and the region around it has no run of 200 A–T pairs. Why not?",
+   "options": [
+    "The A nucleotides are copied from a second gene and joined on by splicing",
+    "An enzyme adds the A nucleotides to the RNA after it is cut, without a template",
+    "The A nucleotides come from the introns, which are reused at the 3′ end",
+    "The run of T in the template is removed from the gene after transcription"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The RNA is cut a little downstream of a signal, usually AAUAAA. Then an enzyme adds the tail. The signal is in the gene, and the tail is not.",
+    "options": [
+     "Splicing joins exons of a pre-mRNA. The tail is not an exon.",
+     "Right: the tail is not copied from DNA.",
+     "Introns are broken down. The tail is built from single nucleotides.",
+     "The DNA stays as it is when a gene is transcribed."
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-17",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The human dystrophin gene is about 2,300,000 bp long and its mRNA about 14,000 nucleotides. What percent of the gene ends up in the mRNA?",
+   "why": {
+    "correct": "14,000 ÷ 2,300,000 = 0.0061, or 0.61%. More than 99% of this gene is intron."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        14000,
+        2300000
+       ]
+      },
+      100
+     ]
+    },
+    "unit": "%",
+    "prob": false,
+    "places": 2,
+    "mistakes": [
+     {
+      "value": 0.0061,
+      "why": "That is the fraction. Multiply by 100 for a percent."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        100,
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "div",
+           "args": [
+            14000,
+            2300000
+           ]
+          },
+          100
+         ]
+        }
+       ]
+      },
+      "why": "That is the share that is cut out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-18",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these happen to a pre-mRNA in a human cell but not to an mRNA in a bacterium? Select all that do.",
+   "options": [
+    "A modified G is added to the 5′ end",
+    "Introns are cut out by a spliceosome",
+    "U is put in place of T",
+    "It moves from the nucleus to the cytoplasm before translation",
+    "It is built 5′ to 3′ on a template strand",
+    "It is started by RNA polymerase at a promoter"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Cap, splicing, tail and export are features of eukaryotes. The chemistry of transcription itself is shared.",
+    "options": [
+     "Does: the 5′ cap protects the end and helps start translation.",
+     "Does: bacteria have no spliceosome.",
+     "Does not set them apart: RNA polymerase uses U in both.",
+     "Does: a bacterium has no nucleus, so translation starts while the RNA is being made.",
+     "Does not set them apart: all RNA polymerases work this way.",
+     "Does not set them apart: both use promoters."
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-19",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A person has one normal allele of a gene and one allele in which the AG at the end of the only intron is changed. The exons are 400 and 500 bp and the intron is 150 bp. The altered allele keeps its intron. Which mRNAs, without tail, do you expect in this person's cells?",
+   "options": [
+    "1,050 nucleotides alone",
+    "900 and 1,050 nucleotides",
+    "975 nucleotides, halfway between the two",
+    "900 nucleotides alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Normal: 400 + 500 = 900. Intron kept: 400 + 150 + 500 = 1,050. At the level of RNA you see both alleles of a heterozygote.",
+    "options": [
+     "The normal allele still makes a normal mRNA.",
+     "Right: each allele is transcribed, and each RNA is spliced by its own sites.",
+     "Each RNA is spliced as a whole molecule. Lengths do not average.",
+     "The altered allele is transcribed too. Being recessive, if it is, concerns the phenotype."
+    ]
+   }
+  },
+  {
+   "id": "gen-rna-processing-20",
+   "unit": "dna-to-protein",
+   "topic": "rna-processing",
+   "type": "order",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps from gene to finished mRNA in order, for a gene with one intron.",
+   "options": [
+    "RNA polymerase II starts at the promoter",
+    "A cap is added to the 5′ end of the growing RNA",
+    "The spliceosome cuts at the GU and forms a loop at the branch point",
+    "The two exons are joined and the intron is released",
+    "The finished mRNA leaves the nucleus"
+   ],
+   "why": {
+    "correct": "The cap comes first, when the RNA is only some 20 to 30 nucleotides long. The cut at the GU end of the intron comes before the cut at the AG end."
+   }
+  }
+ ]
+}

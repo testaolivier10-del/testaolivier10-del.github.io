@@ -1,0 +1,199 @@
+{
+ "id": "frq-rna-processing-zebrafish",
+ "type": "problem",
+ "points": 10,
+ "title": "One splice site, three kinds of embryo",
+ "units": [
+  "dna-to-protein"
+ ],
+ "topics": [
+  "rna-processing",
+  "genetic-code"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A gene for tail shape in a fish",
+  "invented": true,
+  "text": "A gene has four exons. Two fish with straight tails were crossed. Each of 100 embryos was scored for its tail, and its mRNA from this gene was measured. Lengths leave out the poly(A) tail. Each exon lies fully within the translated part, apart from the two ends of the mRNA in exons 1 and 4.",
+  "table": {
+   "caption": "The gene and the embryos (invented data for practice)",
+   "cols": [
+    "Item",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Exons 1, 2, 3, 4",
+     "130, 84, 201, 365 bp"
+    ],
+    [
+     "Introns 1, 2, 3",
+     "300, 1,120, 95 bp"
+    ],
+    [
+     "Straight tail, mRNA of 780",
+     "24 embryos"
+    ],
+    [
+     "Straight tail, mRNAs of 780 and 696",
+     "51 embryos"
+    ],
+    [
+     "Curved tail, mRNA of 696",
+     "25 embryos"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How long is the normal pre-mRNA before processing? How long is the normal mRNA with a tail of 150 A?",
+   "rubric": [
+    {
+     "point": "Pre-mRNA: 130 + 84 + 201 + 365 + 300 + 1,120 + 95 = 2,295 nucleotides.",
+     "accept": [
+      "2,295"
+     ]
+    },
+    {
+     "point": "mRNA: 780 + 150 = 930 nucleotides.",
+     "accept": [
+      "930"
+     ]
+    }
+   ],
+   "sample": "The pre-mRNA has all exons (780) and all introns (1,515): 2,295 nucleotides. The finished mRNA has the exons and the tail: 780 + 150 = 930.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       780,
+       1515
+      ]
+     },
+     "tol": 0,
+     "mistakes": [
+      {
+       "value": 780,
+       "why": "That is the exons alone. The pre-mRNA still has its introns."
+      },
+      {
+       "value": 1515,
+       "why": "That is the introns alone."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What happened to the RNA that is 696 nucleotides long? Name one place in the gene where a single base change could cause this.",
+   "rubric": [
+    {
+     "point": "Exon 2 is skipped: 780 − 696 = 84.",
+     "accept": [
+      "exon 2 is missing"
+     ]
+    },
+    {
+     "point": "A splice site next to exon 2: the GU that starts intron 2 or the AG that ends intron 1.",
+     "accept": [
+      "either site",
+      "the branch point of intron 1"
+     ]
+    }
+   ],
+   "sample": "The difference is 84 nucleotides, exactly exon 2, so exon 2 is skipped. The likely cause is a damaged splice site beside this exon: the GU at the start of intron 2 or the AG at the end of intron 1."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Give the genotypes of the two parents and explain the three classes of embryos. Is the mutant allele dominant or recessive for tail shape?",
+   "rubric": [
+    {
+     "point": "Both parents are heterozygous. The classes fit 1 : 2 : 1: homozygous normal, heterozygous, homozygous mutant.",
+     "accept": [
+      "24 : 51 : 25 is close to 1 : 2 : 1"
+     ]
+    },
+    {
+     "point": "Recessive for tail shape: heterozygotes have straight tails, although both mRNAs are present.",
+     "accept": [
+      "curved tails appear in homozygous mutants, about 1/4"
+     ]
+    }
+   ],
+   "sample": "Both parents are heterozygous. The embryos fit 1 : 2 : 1 (24 : 51 : 25). Those with both mRNAs are heterozygous. They have straight tails, so the mutant allele is recessive for tail shape. At the level of mRNA both alleles can be seen."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "How does the protein made from the 696 nucleotide mRNA differ from the normal one? Is the reading frame after the missing part changed?",
+   "rubric": [
+    {
+     "point": "84 ÷ 3 = 28, so 28 amino acids are missing from the middle of the protein.",
+     "accept": [
+      "28 amino acids fewer",
+      "28 codons, if a codon at the join may also change"
+     ]
+    },
+    {
+     "point": "The frame is not changed, because 84 is a multiple of 3, so the amino acids after the gap are normal.",
+     "accept": [
+      "the start and the end of the protein are normal"
+     ]
+    }
+   ],
+   "sample": "84 is a multiple of 3, so the mRNA lacks 28 codons and the frame after the join is the same as before. The protein is 28 amino acids shorter in the middle, with its front and its end normal. If the exon does not begin at the border of a codon, one amino acid at the join may differ as well.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       84,
+       3
+      ]
+     },
+     "tol": 0,
+     "mistakes": [
+      {
+       "value": 84,
+       "why": "84 is the number of nucleotides. Three code for one amino acid."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Another mutant allele keeps intron 3 in its mRNA. Give the length of this mRNA without its tail. Would you expect its protein to be closer to or farther from normal than the protein in the last part? Explain.",
+   "rubric": [
+    {
+     "point": "780 + 95 = 875 nucleotides.",
+     "accept": [
+      "875"
+     ]
+    },
+    {
+     "point": "Farther from normal: 95 is not a multiple of 3, so the frame changes after the intron and a stop codon is likely to come early. An intron can also hold a stop codon itself.",
+     "accept": [
+      "the rest of the protein, coded by exon 4, is wrong or missing"
+     ]
+    }
+   ],
+   "sample": "The mRNA has 780 + 95 = 875 nucleotides. 95 is not a multiple of 3, so everything translated after the intron is in the wrong frame, and a stop codon soon appears. The protein loses its normal end. That is usually worse than losing 28 amino acids with the frame intact, though it also depends on what those parts do."
+  }
+ ]
+}

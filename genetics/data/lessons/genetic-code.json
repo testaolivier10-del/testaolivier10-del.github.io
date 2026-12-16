@@ -1,0 +1,73 @@
+{
+ "topic": "genetic-code",
+ "hook": "THEBIGREDDOGATE. Start at the T and you can read it. Drop the first letter, keep cutting in threes, and it turns to noise: HEB IGR EDD. A gene has the same weakness. Nothing in it marks where one word ends and the next begins, except the place where reading starts.",
+ "prereq": [
+  {
+   "q": "The template strand reads 3′-TACGGT-5′. What is the mRNA?",
+   "options": [
+    "5′-AUGCCA-3′",
+    "5′-UACGGU-3′",
+    "5′-ACCGUA-3′"
+   ],
+   "correct": 0,
+   "why": "RNA is complementary to the template and runs the opposite way.",
+   "review": "transcription-genetics"
+  },
+  {
+   "q": "Where are the untranslated regions of a finished mRNA?",
+   "options": [
+    "At its two ends",
+    "In its introns",
+    "In its promoter"
+   ],
+   "correct": 0,
+   "why": "They are parts of exons, before and after the translated part.",
+   "review": "rna-processing"
+  }
+ ],
+ "figure": {
+  "figure": "genetic-code-frames",
+  "caption": "Three ways to cut one mRNA. The start codon decides which one is used."
+ },
+ "chain": [
+  {
+   "cause": "An mRNA is read in threes with no gaps",
+   "effect": "the place where reading starts decides every codon that follows"
+  },
+  {
+   "cause": "The start codon AUG sets the frame",
+   "effect": "reading goes on to the first stop codon in that frame"
+  },
+  {
+   "cause": "There are 61 codons for 20 amino acids",
+   "effect": "one protein can be coded by many mRNAs, but one mRNA gives one protein"
+  },
+  {
+   "cause": "One base pair is added or removed",
+   "effect": "the frame shifts for everything after it, until a second change restores it"
+  }
+ ],
+ "ideas": [
+  "Codons are read <b>5′ to 3′</b>, in threes, without overlap or gaps.",
+  "Double-stranded DNA has <b>six reading frames</b>. Look for ATG on both strands, then for a stop in the same frame.",
+  "Start and stop codons act in <b>translation</b>. The promoter and the terminator act in transcription.",
+  "The code is <b>degenerate</b>: many codons for one amino acid, one meaning for each codon.",
+  "In random RNA, the chance of a codon is the product of the chances of its bases.",
+  "DNA can vary without the mRNA changing, and mRNA without the protein changing."
+ ],
+ "misconception": {
+  "wrong": "A stop codon stops transcription, so an early stop codon gives a short mRNA.",
+  "right": "RNA polymerase copies a stop codon like any other three bases. The mRNA is transcribed to the terminator. The protein is short."
+ },
+ "check": [
+  "gen-genetic-code-1",
+  "gen-genetic-code-2",
+  "gen-genetic-code-3",
+  "gen-genetic-code-4",
+  "gen-genetic-code-5",
+  "gen-genetic-code-6",
+  "gen-genetic-code-19",
+  "gen-genetic-code-18"
+ ],
+ "summary": "mRNA is read in codons of three bases, 5′ to 3′, from the start codon to the first stop codon in the same frame. To find a gene in double-stranded DNA, search both strands for ATG and an open frame. The code is degenerate, so protein varies less than mRNA, and mRNA less than DNA. Start and stop codons are signals for translation, not for transcription."
+}
