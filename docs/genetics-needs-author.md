@@ -11,8 +11,9 @@ Add an entry here instead of guessing (contested science, scope doubts, identity
 - `ch4-yellow-mouse-gene` (Chapter 4): *Eif2s2* as the cause of death in yellow homozygotes rests on the title and search extract of Heaney 2009;
   the paper itself could not be opened. Older texts name *Raly*.
 - `ch5-pedigree-modes` (Chapter 5): three pedigrees (male-limited, imprinted twice) carry no `mode`, as the engine has none that fits.
-- `ch5-dsd-wording` (Chapter 5, sex-determination): a person should read the paragraph on differences in sex development
-  (revised in the accuracy review; text and sources in `genetics-reviews/sex-linkage-accuracy.md`).
+- `ch5-dsd-wording` (Chapter 5, sex-determination): settled 2026-12-15 by research the owner asked for. Sources: NIH Style Guide (variations in
+  sex characteristics and intersex for the public, DSD in clinical settings), Johnson 2017 (survey of affected people and caregivers: "disorder"
+  not preferred), the Hormone Research in Paediatrics multi-stakeholder statement (person first, name the precise diagnosis). "Intersex" is no longer used for flies.
 - `ch5-tortoiseshell` (Chapter 5): "male orange and black cats are usually XXY" was confirmed only in a secondary source.
 - `ch7-carrier-father-risk` (Chapter 7, accuracy review 2026-12-15): risk of Down syndrome in a child of a father with a 14;21 translocation.
   Mayo Clinic Laboratories gives 0 to 2%, the University of Birmingham 2.5%, the MSD Manual 1 in 20. The notes now say that sources
