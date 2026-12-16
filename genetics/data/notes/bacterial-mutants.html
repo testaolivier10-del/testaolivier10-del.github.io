@@ -1,0 +1,65 @@
+<p>In 1952 Joshua and Esther Lederberg pressed a plate of bacterial colonies onto a piece of velvet, then pressed the velvet onto fresh plates. The colonies came up again in the same pattern. That simple copy settled an argument: are bacteria resistant to a drug before they meet it, or because they meet it? This page shows how to read such plates, and how to count cells that you cannot see.</p>
+
+<h2>Why bacteria suit genetics</h2>
+<p>A bacterium has one main chromosome, usually a circle, and so one copy of most genes. A recessive mutation has nothing to hide behind and shows at once. One cell dividing on a plate makes a colony, a clone of millions of cells. And a small tube holds a billion cells, so you can find events that happen once in ten million.</p>
+<p>Many cells also carry <b>plasmids</b>: small DNA circles, copied separately from the chromosome. A plasmid carries extras, such as a gene for resistance to a drug. Cells can lose it and live on.</p>
+
+<h2>Phenotypes are growth</h2>
+<p>You rarely see a bacterial phenotype. You test it. Three kinds are used all the time.</p>
+<table class="compare"><thead><tr><th>Phenotype</th><th>Meaning</th><th>Test</th></tr></thead>
+<tbody>
+<tr><th>Pro<sup>+</sup> or Pro<sup>−</sup></th><td>makes proline, or needs it in the food</td><td>minimal medium with and without proline</td></tr>
+<tr><th>Lac<sup>+</sup> or Lac<sup>−</sup></th><td>can or cannot use lactose as its sugar</td><td>lactose as the only sugar</td></tr>
+<tr><th>Str<sup>R</sup> or Str<sup>S</sup></th><td>resists streptomycin, or is killed by it</td><td>medium with and without the drug</td></tr>
+</tbody>
+</table>
+<p>The phenotype has a capital letter and no italics. The genes are written small and in italics: a Pro<sup>−</sup> strain may have a mutation in <i>proA</i>, <i>proB</i> or another gene of the pathway.</p>
+<p>Be careful with the second kind. A Pro<sup>−</sup> strain needs proline <b>added</b>. A Lac<sup>−</sup> strain does not need lactose. It cannot live on it, and it does well on glucose.</p>
+<p>Complete medium feeds nearly everyone. A <b>selective medium</b> lets some genotypes grow and stops the others. Minimal medium without proline selects Pro<sup>+</sup> cells. Medium with streptomycin selects Str<sup>R</sup> cells.</p>
+<div class="worked">
+<p><b>Worked problem: read a growth table.</b> A strain was tested on five plates (invented data). What is its phenotype for serine, thymine, lactose and streptomycin?</p>
+<table class="compare"><thead><tr><th>Plate</th><th>Growth</th></tr></thead>
+<tbody>
+<tr><th>1. Minimal, glucose</th><td>no</td></tr>
+<tr><th>2. Minimal, glucose + serine</th><td>yes</td></tr>
+<tr><th>3. Minimal, glucose + thymine</th><td>no</td></tr>
+<tr><th>4. Minimal, lactose + serine</th><td>no</td></tr>
+<tr><th>5. Complete + streptomycin</th><td>yes</td></tr>
+</tbody>
+</table>
+<p><b>1. Plates 1 and 2 differ only in serine.</b> Serine makes it grow, so it is Ser<sup>−</sup>. It is Thy<sup>+</sup>, because it grows on plate 2 without thymine.</p>
+<p><b>2. Plates 2 and 4 differ only in the sugar.</b> Serine is present on both. It fails with lactose, so it is Lac<sup>−</sup>.</p>
+<p><b>3. Plate 5.</b> It grows with the drug: Str<sup>R</sup>.</p>
+<p><b>Answer:</b> Ser<sup>−</sup> Thy<sup>+</sup> Lac<sup>−</sup> Str<sup>R</sup>. If plate 4 had lacked serine, it would have told you nothing about lactose.</p>
+</div>
+
+<h2>Replica plating</h2>
+<p>An auxotroph dies on the plate that would identify it. <b>Replica plating</b> gets around this. Colonies grow first on complete medium, the master plate. A sterile velvet cloth picks up some cells of each colony and prints them onto other plates in the same pattern. A colony that is missing from minimal medium is an auxotroph, and it is still alive on the master.</p>
+<figure id="fig-replica" data-fig="bacterial-mutants-replica"><figcaption>Seven colonies, copied three times. Colony 6 needs proline.</figcaption></figure>
+<p>To find what it needs, copy onto minimal medium with one supplement at a time. A colony that fails on every single supplement either needs something you did not add or needs two things at once.</p>
+
+<h2>Before the drug or because of it?</h2>
+<p>Suppose the drug itself made some cells resistant. Then two copies of one master plate, both with the drug, would show resistant colonies at different, random places. Suppose the resistant cells were there already. Then both copies would show the same places.</p>
+<figure id="fig-preexist" data-fig="bacterial-mutants-preexist"><figcaption>The places match, so the resistance was on the master plate, which never met the drug.</figcaption></figure>
+<p>The Lederbergs found the same places. They could even go back to those places on the master and grow a resistant strain that had never been exposed. Mutations happen at random with respect to need. The drug selects.</p>
+<p>So <b>antibiotic resistance</b> has two genetic sources. A chromosomal gene can change, which is rare, often less than one cell in a million. Or a cell can receive a working resistance gene from another cell, often on a plasmid. Several resistance genes can sit on one plasmid and move together. The next topics show how.</p>
+
+<h2>Counting cells you cannot see</h2>
+<p>A culture may have 10<sup>9</sup> cells in each mL, far too many to count. So you dilute, spread a small volume and count colonies. Each colony stands for one living cell.</p>
+<p>$$\text{cells per mL} = \frac{\text{colonies}}{\text{dilution} \times \text{mL spread}}$$</p>
+<p>Here the dilution is a fraction: 10<sup>−4</sup> means that one part in 10,000 is culture. A plate with about 30 to 300 colonies is best. Fewer is too much chance, and more run together.</p>
+<div class="worked">
+<p><b>Worked problem: how common are the mutants?</b> From one culture, 0.1 mL of a 10<sup>−5</sup> dilution gives 225 colonies on complete medium. Then 0.5 mL of undiluted culture gives 18 colonies on complete medium with nalidixic acid. What fraction of the cells is resistant?</p>
+<p><b>1. All cells:</b> $\frac{225}{10^{-5} \times 0.1} = 2.25 \times 10^{8}$ per mL.</p>
+<p><b>2. Resistant cells:</b> $\frac{18}{1 \times 0.5} = 36$ per mL.</p>
+<p><b>3. Divide:</b> $\frac{36}{2.25 \times 10^{8}} = 1.6 \times 10^{-7}$, about 1 cell in 6 million.</p>
+<p>Do not divide 18 by 225. The two plates got very different amounts of culture.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading "no growth" too quickly.</b> Ask whether every other need of the strain was met on that plate.</li>
+<li><b>Mixing up the two minus signs.</b> Ser<sup>−</sup> needs serine. Lac<sup>−</sup> cannot use lactose.</li>
+<li><b>Dividing by the dilution and forgetting the volume.</b> Spreading 0.1 mL is another factor of ten.</li>
+<li><b>Saying that the drug causes resistance.</b> It removes the cells that are not resistant.</li>
+</ul>

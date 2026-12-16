@@ -1,0 +1,745 @@
+{
+ "stimuli": {
+  "transformation-transduction-s1": {
+   "kind": "quantitative",
+   "title": "DNA in the growth medium",
+   "invented": true,
+   "text": "Cells of a soil bacterium that are Met<sup>−</sup> Ser<sup>−</sup> Lip<sup>−</sup> were given free DNA. In \"one strain\" experiments the DNA came from a donor with both working genes. In \"mixed\" experiments, equal amounts of DNA came from two donors, each with one of the two working genes.",
+   "table": {
+    "caption": "Transformants among 1,000,000 cells (invented data for practice)",
+    "cols": [
+     "Genes followed",
+     "DNA source",
+     "First gene only",
+     "Second gene only",
+     "Both genes"
+    ],
+    "rows": [
+     [
+      "<i>met</i> and <i>lip</i>",
+      "one strain",
+      "240",
+      "230",
+      "160"
+     ],
+     [
+      "<i>met</i> and <i>lip</i>",
+      "mixed",
+      "390",
+      "380",
+      "0"
+     ],
+     [
+      "<i>met</i> and <i>ser</i>",
+      "one strain",
+      "400",
+      "350",
+      "0"
+     ],
+     [
+      "<i>met</i> and <i>ser</i>",
+      "mixed",
+      "395",
+      "355",
+      "0"
+     ]
+    ]
+   }
+  },
+  "transformation-transduction-s2": {
+   "kind": "quantitative",
+   "title": "How often do two genes travel together?",
+   "invented": true,
+   "text": "Phage grown on a wild-type donor infected recipients with mutations in four genes. Transductants were selected for one donor gene and then tested for the others.",
+   "table": {
+    "caption": "Percent of the selected transductants that also have each other donor gene (invented data for practice)",
+    "cols": [
+     "Selected gene",
+     "<i>nad</i>",
+     "<i>fol</i>",
+     "<i>rps</i>",
+     "<i>glt</i>"
+    ],
+    "rows": [
+     [
+      "<i>nad</i>",
+      "–",
+      "62",
+      "18",
+      "0"
+     ],
+     [
+      "<i>rps</i>",
+      "17",
+      "41",
+      "–",
+      "35"
+     ],
+     [
+      "<i>fol</i>",
+      "60",
+      "–",
+      "43",
+      "6"
+     ]
+    ]
+   }
+  },
+  "transformation-transduction-s3": {
+   "kind": "quantitative",
+   "title": "One selected gene, two that were not",
+   "invented": true,
+   "text": "Phage grown on a donor infected a recipient that differs from it at three close genes. All 400 colonies were selected for the donor allele of <i>aroE</i>. Then each was tested for <i>mtr</i> and <i>envC</i>.",
+   "table": {
+    "caption": "400 transductants with the donor allele of <i>aroE</i> (invented data for practice)",
+    "cols": [
+     "Allele of <i>mtr</i>",
+     "Allele of <i>envC</i>",
+     "Colonies"
+    ],
+    "rows": [
+     [
+      "donor",
+      "donor",
+      "152"
+     ],
+     [
+      "donor",
+      "recipient",
+      "118"
+     ],
+     [
+      "recipient",
+      "donor",
+      "4"
+     ],
+     [
+      "recipient",
+      "recipient",
+      "126"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-transformation-transduction-1",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "transformation-transduction-s1",
+   "q": "Why do 160 cells gain both <i>met</i> and <i>lip</i> when the DNA comes from one strain, and none when it is mixed?",
+   "options": [
+    "DNA from one strain enters more cells than mixed DNA does",
+    "The two genes sit on separate plasmids in that strain",
+    "The two genes help each other to enter the cell",
+    "The two genes are close, so one fragment can carry both"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "DNA breaks into fragments when it is prepared, and a cell takes up few of them. Gaining two genes together, far more often than two separate pieces would allow, means that they arrive on one piece.",
+    "options": [
+     "Count all the cells that gained <i>met</i>: 400 and 390. The uptake is the same.",
+     "Separate pieces would have to enter separately, as in the mixed experiment.",
+     "Then they would do so in the mixed experiment too.",
+     "Right: in the mixture, no fragment has both working genes."
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-2",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "transformation-transduction-s1",
+   "q": "In the first experiment, what fraction of the cells that gained <i>met</i> also gained <i>lip</i>?",
+   "why": {
+    "correct": "All cells that gained <i>met</i>: $240 + 160 = 400$. Of these, 160 also gained <i>lip</i>: $\\frac{160}{400} = \\frac{2}{5}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cotransduction",
+     "args": [
+      160,
+      {
+       "fn": "add",
+       "args": [
+        240,
+        160
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        160,
+        240
+       ]
+      },
+      "why": "240 counts the cells that gained met alone. Add the 160 that gained both before you divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        160,
+        630
+       ]
+      },
+      "why": "630 counts every transformant. The question starts from those that gained met."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-3",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "transformation-transduction-s1",
+   "q": "Suppose that <i>met</i> and <i>ser</i> always enter on separate fragments. How many cells in 1,000,000 should gain both by chance? Use the third experiment.",
+   "why": {
+    "correct": "The two events are independent: $\\frac{400}{10^6} \\times \\frac{350}{10^6} = 1.4 \\times 10^{-7}$. Out of $10^6$ cells that is $0.14$, so finding none is no surprise."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          400,
+          1000000.0
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          350,
+          1000000.0
+         ]
+        }
+       ]
+      },
+      1000000.0
+     ]
+    },
+    "prob": false,
+    "places": 2,
+    "mistakes": [
+     {
+      "value": 750,
+      "why": "You added. For both events in the same cell, multiply the two chances."
+     },
+     {
+      "value": 140000,
+      "why": "You multiplied the counts. Turn them into fractions of 1,000,000 first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-4",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "transformation-transduction-s1",
+   "q": "What do the third and fourth experiments together show about <i>met</i> and <i>ser</i>?",
+   "options": [
+    "They are closely linked, because the results are the same",
+    "They are too far apart to travel on one fragment",
+    "They are alleles of one gene",
+    "One of them is on a plasmid and the other on the chromosome"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When the double donor gives no more doubles than the mixture, the genes do not arrive together. The fragments used here are too short to reach from one to the other.",
+    "options": [
+     "Closely linked genes give a difference between the two experiments, as <i>met</i> and <i>lip</i> do.",
+     "Right: one donor or two makes no difference.",
+     "Alleles would replace each other at one place. Here a cell could gain both, and both needs are separate.",
+     "That would fit, but so does a long distance on one chromosome. The data cannot tell."
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-5",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "transformation-transduction-s2",
+   "q": "What is the order of the four genes?",
+   "options": [
+    "<i>nad fol rps glt</i>",
+    "<i>nad fol glt rps</i>",
+    "<i>fol nad rps glt</i>",
+    "<i>nad rps fol glt</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The lowest figure marks the ends: <i>nad</i> and <i>glt</i>, 0%. From <i>nad</i>, the others follow in falling order: <i>fol</i> 62, <i>rps</i> 18, <i>glt</i> 0.",
+    "options": [
+     "Right: each neighbor pair has a higher figure than any pair that skips a gene.",
+     "Then <i>glt</i> would be nearer to <i>fol</i> than <i>rps</i> is. It is 6% against 43%.",
+     "Then <i>nad</i> and <i>rps</i> would be nearer to each other than <i>fol</i> and <i>rps</i>. The table says 18% against 41%.",
+     "Then <i>rps</i> would be nearer to <i>nad</i> than <i>fol</i> is. It is 18% against 62%."
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-6",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "transformation-transduction-s2",
+   "q": "Not one transductant has both <i>nad</i> and <i>glt</i>. What is the best conclusion?",
+   "options": [
+    "The distance between them is longer than the DNA in one phage head",
+    "They are on two different chromosomes",
+    "One of the two genes is missing from the donor",
+    "A cell that takes up one of them destroys the other"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A phage head holds a fixed length of DNA. Genes farther apart than that have a cotransduction frequency of zero, even on the same chromosome.",
+    "options": [
+     "Right: no single particle can carry both.",
+     "This bacterium has one. And both are linked to the genes between them.",
+     "The donor is wild type, and each gene moved when tested with <i>rps</i>.",
+     "The wild-type donor has both genes in one cell. They are missing together here because no particle delivered both."
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-7",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "transformation-transduction-s2",
+   "q": "A fifth gene, <i>hem</i>, is cotransduced with <i>glt</i> 30% of the time, with <i>rps</i> 3% and with <i>fol</i> 0%. Where does it lie?",
+   "options": [
+    "Between <i>rps</i> and <i>glt</i>",
+    "Beyond <i>nad</i>, on the side away from <i>fol</i>",
+    "Between <i>fol</i> and <i>rps</i>",
+    "Beyond <i>glt</i>, on the side away from <i>rps</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The frequencies fall from <i>glt</i> to <i>rps</i> to <i>fol</i>, the order in which you leave the far end. So <i>hem</i> extends the map past <i>glt</i>.",
+    "options": [
+     "Then it would be nearer to <i>rps</i> than <i>glt</i> is, so more than 35% with <i>rps</i>.",
+     "Then it would travel with <i>nad</i> and <i>fol</i>, not with <i>glt</i>.",
+     "Then it would go with <i>fol</i> more than 43% of the time.",
+     "Right: near <i>glt</i> and farther from all the others."
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-8",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "transformation-transduction-s2",
+   "q": "The table gives 18% for <i>rps</i> when <i>nad</i> is selected, and 17% for <i>nad</i> when <i>rps</i> is selected. How should you read this?",
+   "options": [
+    "As an error, since the two should add to 100%",
+    "As a sign that <i>rps</i> enters before <i>nad</i>",
+    "As two estimates of the same closeness, different by chance",
+    "As proof that <i>nad</i> lies a little nearer the end"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Cotransduction depends on how often one piece contains both genes. It is nearly the same whichever gene you select, apart from sampling.",
+    "options": [
+     "They are shares of two different groups of cells. Nothing makes them add up.",
+     "Order of entry belongs to conjugation. A phage injects one short piece.",
+     "Right: samples vary, and either gene can be the selected one.",
+     "One percentage point between two samples says nothing about position."
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-9",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "transformation-transduction-s3",
+   "q": "What fraction of the transductants carries the donor allele of <i>mtr</i>?",
+   "why": {
+    "correct": "Add both classes with the donor allele of <i>mtr</i>: $152 + 118 = 270$. Then $\\frac{270}{400} = 0.675$. This is the cotransduction frequency of <i>aroE</i> and <i>mtr</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "cotransduction",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        152,
+        118
+       ]
+      },
+      400
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        118,
+        400
+       ]
+      },
+      "why": "These carry mtr without envC. The cells that carry both also have the donor allele of mtr."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        152,
+        400
+       ]
+      },
+      "why": "These carry both. Add the 118 that carry mtr alone."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-10",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "transformation-transduction-s3",
+   "q": "Which gene is in the middle?",
+   "options": [
+    "<i>mtr</i>",
+    "<i>envC</i>",
+    "<i>aroE</i>",
+    "The table does not say, because one gene was selected"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The rarest class, with 4 colonies, is donor at <i>aroE</i>, recipient at <i>mtr</i> and donor at <i>envC</i>. Taking both outer genes and not the one between them needs four crossovers, so <i>mtr</i> is in the middle.",
+    "options": [
+     "Right: the rarest class differs from the donor only at the middle gene.",
+     "Then the rarest class would be recipient for <i>envC</i> and donor for <i>mtr</i>. That class has 118 colonies.",
+     "If the selected gene were in the middle, two crossovers would be enough for every class. Then no class would be as rare as 4 in 400.",
+     "The selected gene is fixed as donor. The four classes of the other two still show the order."
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-11",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "transformation-transduction-s3",
+   "q": "Which check, with the same 400 colonies, supports that order?",
+   "options": [
+    "<i>envC</i> travels with <i>aroE</i> more often than <i>mtr</i> does",
+    "<i>envC</i> travels with <i>aroE</i> less often than <i>mtr</i> does",
+    "The two largest classes are about equally common",
+    "The four classes add up to 400 colonies"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For <i>envC</i>: $\\frac{152 + 4}{400} = 0.39$. For <i>mtr</i>: 0.675. The farther gene has the lower figure, which fits <i>aroE</i>, <i>mtr</i>, <i>envC</i>.",
+    "options": [
+     "The counts say the opposite: 156 against 270.",
+     "Right: 39% against 67.5%, so <i>envC</i> is the farther one.",
+     "That says nothing about which gene lies between the others.",
+     "They must, whatever the order is."
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-12",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "transformation-transduction-s3",
+   "q": "Why does a class that needs four crossovers turn up so rarely?",
+   "options": [
+    "Two extra crossovers have to fall in two short intervals",
+    "A cell with four crossovers has a broken chromosome",
+    "Four crossovers use up the whole donor fragment",
+    "A phage head is too small for a fragment with four crossovers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The piece is short and its genes are close. Two crossovers are needed to swap anything in. Two more, both between neighboring genes, are a rare extra. This is the same logic as the double crossover class of a three-point cross.",
+    "options": [
+     "Right: each added event in a short stretch is unlikely.",
+     "Four is an even number, so the circle stays closed. An odd number would break it.",
+     "Crossovers exchange parts. They do not use DNA up.",
+     "The crossovers happen after the DNA has entered. They need no extra room in the phage."
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-13",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cotransduction frequency of 80% and a recombination frequency of 80%: one of them cannot exist. Which statement is right?",
+   "options": [
+    "High cotransduction means far apart, like high recombination",
+    "Cotransduction stops at 50%, and 80% recombination means unlinked",
+    "Both measure the share of recombinants, so both stop at 50%",
+    "High cotransduction means close, and recombination frequency stops at 50%"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Recombination frequency rises with distance, up to 50%. Cotransduction falls with distance, from near 100% to zero.",
+    "options": [
+     "It is the reverse. Genes that travel together often are near each other.",
+     "Cotransduction can approach 100% for neighbors. Unlinked genes give 50% recombinants.",
+     "Cotransduction measures how often two genes arrive together, not how often they are separated.",
+     "Right: the two scales run in opposite directions."
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-14",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Cells of one species take up free DNA only during a few hours of their growth. What has changed in those hours?",
+   "options": [
+    "The cells have lost their chromosome",
+    "The cells have turned into F<sup>+</sup> cells",
+    "The cells have become competent",
+    "The cells have been infected by a phage"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A competent cell can take up DNA from its surroundings. Some species become competent by themselves at certain times, and others do so only after treatment in the laboratory.",
+    "options": [
+     "They could not live without it.",
+     "The F factor is for giving DNA through contact. It is not needed to take up free DNA.",
+     "Right: they make the proteins that bind DNA and bring it in.",
+     "Then DNA would arrive in a phage head and not free from the medium."
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-15",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is true of a particle that carries out generalized transduction? Select all that apply.",
+   "options": [
+    "It holds a piece of the donor chromosome in place of the phage DNA",
+    "It makes new phages in the recipient",
+    "It carries genes from next to one fixed site",
+    "It turns the recipient into an Hfr strain"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "The particle has a normal coat and the wrong contents. It can attach and inject, and what it injects is bacterial DNA.",
+    "options": [
+     "True: the head was filled by mistake.",
+     "False: it has no phage genes to do so. The recipient survives.",
+     "False: that is specialized transduction. Here any part of the chromosome can be packed.",
+     "False: that takes an F factor built into the chromosome."
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-16",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "One phage moves any gene of the host, each in about 1 transductant per million. A second phage moves just two genes, <i>gal</i> and <i>bio</i>, and moves them often. How does the second phage work?",
+   "options": [
+    "It cuts the chromosome at random and fills its head with the pieces",
+    "It inserts its DNA between those two genes and takes a neighbor when it leaves",
+    "It attacks just those cells that have lost the two genes",
+    "It carries a plasmid on which those two genes sit"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In generalized transduction a random piece is packed, so any gene can move. In specialized transduction the phage DNA sits at one place in the chromosome and now and then comes out with a neighboring gene attached.",
+    "options": [
+     "That is how the first phage works. It would move each gene.",
+     "Right: this is specialized transduction.",
+     "The genes come from the donor, so the donor must have them.",
+     "Both are chromosomal genes of the host. The place where the phage inserts explains the choice."
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-17",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Transductants were selected for the donor allele of one gene. Of 350 colonies, 84 also had the donor allele of a second gene. Write the setup for the cotransduction frequency, then give the answer.",
+   "why": {
+    "correct": "Both donor alleles over all selected colonies: $\\frac{84}{350} = 0.24$, or 24%."
+   },
+   "setup": {
+    "answer": "84 / 350",
+    "mistakes": [
+     {
+      "expr": "84 / (350 - 84)",
+      "why": "This divides by the colonies without the second allele. Divide by all the selected colonies."
+     },
+     {
+      "expr": "84 / (350 + 84)",
+      "why": "The 84 are part of the 350. Do not count them twice."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "cotransduction",
+      "args": [
+       84,
+       350
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-18",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A phage head holds about 92 kb. In this species one minute of the map is 46 kb. What is the greatest distance, in minutes, at which two genes can still be cotransduced?",
+   "why": {
+    "correct": "Both genes must fit into one head: $\\frac{92}{46} = 2$ minutes. Close to this limit the frequency is near zero, because the piece would have to be cut exactly at the two genes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      92,
+      46
+     ]
+    },
+    "unit": "min",
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is upside down. Divide the kb in a head by the kb in a minute."
+     },
+     {
+      "value": 4232,
+      "why": "Dividing kb by kb per minute gives minutes. You multiplied."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-19",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a tank of fish, a resistance gene from dead bacteria turns up in living ones of another strain. The two strains never touched, and no phages were present. How did it move?",
+   "options": [
+    "By transformation, as free DNA from the dead cells",
+    "By transduction, in a head filled by mistake",
+    "By a new mutation that copied the dead strain",
+    "By conjugation, through a pilus between the strains"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Ask what carries the DNA. Contact: conjugation. A phage: transduction. Nothing at all: transformation. Dead donors point to free DNA.",
+    "options": [
+     "Right: cells that burst release DNA, and competent cells can take it up.",
+     "Transduction needs a phage.",
+     "A mutation does not copy a gene from another strain.",
+     "Conjugation needs living cells in contact."
+    ]
+   }
+  },
+  {
+   "id": "gen-transformation-transduction-20",
+   "unit": "bacteria-phage",
+   "topic": "transformation-transduction",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the steps of generalized transduction in order.",
+   "options": [
+    "A phage infects the donor, and the donor DNA is cut into pieces",
+    "A new phage head is filled with a piece of donor DNA",
+    "The donor cell bursts and releases the particles",
+    "One particle injects the donor DNA into a recipient",
+    "Two crossovers swap the piece into the chromosome of the recipient"
+   ],
+   "why": {
+    "correct": "The mistake happens in the donor, when the heads are filled. The genetic result appears in the recipient, after crossing over."
+   }
+  }
+ ]
+}

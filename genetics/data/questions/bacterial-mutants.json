@@ -1,0 +1,701 @@
+{
+ "stimuli": {
+  "bacterial-mutants-s1": {
+   "kind": "quantitative",
+   "title": "Five strains on six media",
+   "invented": true,
+   "text": "Each strain was spread on six media. Minimal medium has salts and one sugar: glucose, unless the column says lactose. Every strain grows on complete medium without a drug.",
+   "table": {
+    "caption": "Growth (+) or no growth (−) (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Minimal",
+     "Minimal + arginine",
+     "Minimal + biotin",
+     "Minimal + arginine + biotin",
+     "Minimal, lactose instead of glucose",
+     "Complete + streptomycin"
+    ],
+    "rows": [
+     [
+      "K1",
+      "+",
+      "+",
+      "+",
+      "+",
+      "+",
+      "−"
+     ],
+     [
+      "K2",
+      "−",
+      "+",
+      "−",
+      "+",
+      "−",
+      "−"
+     ],
+     [
+      "K3",
+      "+",
+      "+",
+      "+",
+      "+",
+      "−",
+      "+"
+     ],
+     [
+      "K4",
+      "−",
+      "−",
+      "−",
+      "+",
+      "−",
+      "+"
+     ],
+     [
+      "K5",
+      "−",
+      "−",
+      "+",
+      "+",
+      "−",
+      "−"
+     ]
+    ]
+   }
+  },
+  "bacterial-mutants-s2": {
+   "kind": "visual",
+   "title": "Nine colonies, three copies",
+   "invented": true,
+   "figure": "bacterial-mutants-nine",
+   "text": "Nine colonies on a master plate were copied onto three other plates with a piece of sterile velvet. Colonies keep their position and their number."
+  },
+  "bacterial-mutants-s3": {
+   "kind": "quantitative",
+   "title": "Counting resistant cells",
+   "invented": true,
+   "text": "One culture was plated on two media. The dilution is the fraction of the culture left in the tube that was spread: 10<sup>−6</sup> means diluted one million times.",
+   "table": {
+    "caption": "Colonies the next day (invented data for practice)",
+    "cols": [
+     "Plate",
+     "Medium",
+     "Dilution",
+     "Volume spread",
+     "Colonies"
+    ],
+    "rows": [
+     [
+      "1",
+      "Complete",
+      "10<sup>−6</sup>",
+      "0.1 mL",
+      "84"
+     ],
+     [
+      "2",
+      "Complete + rifampicin",
+      "none",
+      "0.2 mL",
+      "42"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-bacterial-mutants-1",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "bacterial-mutants-s1",
+   "q": "What does the table show about strain K4?",
+   "options": [
+    "It is a prototroph that grows slowly unless it is fed",
+    "It needs both arginine and biotin, and streptomycin kills it",
+    "It needs arginine or biotin, whichever is added, and it is resistant to streptomycin",
+    "It needs both arginine and biotin, and it is resistant to streptomycin"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Read the supplements first. Arginine alone fails and biotin alone fails, but both together work, so K4 is Arg<sup>−</sup> Bio<sup>−</sup>: it has two separate needs. Then read the drug column: growth means Str<sup>R</sup>.",
+    "options": [
+     "A prototroph grows on minimal medium. K4 does not.",
+     "K4 grows on complete medium with streptomycin, so the drug does not stop it.",
+     "Then one of the two would be enough, and K4 fails on arginine alone and on biotin alone.",
+     "Right: only the plate with both supplements lets it grow, and it grows with the drug."
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-2",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "bacterial-mutants-s1",
+   "q": "For which strains does the table fail to show whether the strain can use lactose? Select all that apply.",
+   "options": [
+    "K1",
+    "K3",
+    "K2",
+    "K4",
+    "K5"
+   ],
+   "correct": [
+    2,
+    3,
+    4
+   ],
+   "why": {
+    "correct": "A strain can fail on the lactose plate for two reasons: it cannot use lactose, or the plate lacks something else it needs. Only strains that grow on plain minimal medium give a clear result.",
+    "options": [
+     "Shown: it grows with lactose as the only sugar, so it can use it.",
+     "Shown: it needs no supplement, and it grows with glucose but not with lactose. It cannot use lactose.",
+     "Unknown: the lactose plate has no arginine, so K2 fails there whatever it does with lactose.",
+     "Unknown: the lactose plate lacks the arginine and the biotin that it needs.",
+     "Unknown: the lactose plate has no biotin, so K5 could not grow there in any case."
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-3",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "bacterial-mutants-s1",
+   "q": "Which plate would show whether K2 can use lactose?",
+   "options": [
+    "Minimal medium with glucose and lactose, plus arginine",
+    "Minimal medium with lactose as the sole sugar, plus biotin",
+    "Minimal medium with lactose as the sole sugar, plus arginine",
+    "Complete medium with extra lactose added"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Change one thing at a time. Meet every need you know about (arginine), and make lactose the only source of carbon and energy. Now growth depends on lactose alone.",
+    "options": [
+     "K2 would grow on the glucose, so growth would say nothing about lactose.",
+     "K2 needs arginine, not biotin. It would fail here even if it could use lactose.",
+     "Right: the one known need is met, so lactose decides whether it grows.",
+     "Complete medium already has other foods. K2 grows there with or without lactose."
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-4",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "bacterial-mutants-s1",
+   "q": "A tube holds a mixture of all five strains. Which single plate lets K1 form colonies and stops the other four?",
+   "options": [
+    "Complete medium with streptomycin",
+    "Minimal medium with lactose in place of glucose",
+    "Minimal medium with arginine and biotin",
+    "Minimal medium with glucose"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Go down each column and look for one with a plus for K1 only. That is a selective medium for K1 in this mixture.",
+    "options": [
+     "This does the opposite: it stops K1 and lets K3 and K4 grow.",
+     "Right: in that column K1 is the only strain with a plus.",
+     "All five strains grow here.",
+     "K3 grows here too."
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-5",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "bacterial-mutants-s2",
+   "q": "What does colony 7 need that the wild type does not?",
+   "options": [
+    "Both methionine and uracil",
+    "Uracil, because it is missing from the uracil plate",
+    "Nothing: it grew on the master plate",
+    "Methionine, because it grows only where methionine was added"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Colony 7 is absent from minimal medium, so it is an auxotroph. Of the two supplements, only methionine rescues it. It is Met<sup>−</sup>.",
+    "options": [
+     "Then methionine alone would not have been enough, and it was.",
+     "Missing from that plate means that uracil did not help it.",
+     "The master is complete medium, which feeds every auxotroph. It hides the need.",
+     "Right: it fails on minimal medium and on uracil, and grows with methionine."
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-6",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "bacterial-mutants-s2",
+   "q": "Colony 5 grows only on the master plate. Which explanations fit? Select all that apply.",
+   "options": [
+    "It is a prototroph",
+    "It needs uracil or methionine, and either one will do",
+    "It was dead when the copies were pressed",
+    "It needs both uracil and methionine",
+    "It needs some other compound, such as a vitamin"
+   ],
+   "correct": [
+    3,
+    4
+   ],
+   "why": {
+    "correct": "Complete medium has many compounds that the three copies lack. Failure on one supplement at a time leaves two possibilities: two needs at once, or a need that was not tested.",
+    "options": [
+     "Does not fit: a prototroph grows on minimal medium.",
+     "Does not fit: it would have grown on both supplemented plates.",
+     "Does not fit: it formed a living colony on the master, like the others.",
+     "Fits: neither plate has both, so it fails on each.",
+     "Fits: the master has that compound and the three copies do not."
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-7",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "bacterial-mutants-s2",
+   "q": "You want to keep working with colony 3. Where can you pick living cells of it?",
+   "options": [
+    "From the plate with minimal medium",
+    "From the master plate or the plate with uracil",
+    "Nowhere, because the test destroys the mutants",
+    "From the plate with methionine"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Replica plating tests a copy and keeps the original. A mutant that dies on the test plate is still alive at the same place on the master.",
+    "options": [
+     "It did not grow there.",
+     "Right: those are the two plates where it formed a colony.",
+     "That is the point of replica plating: the colony stays alive on the master.",
+     "It did not grow there. Methionine does not meet its need."
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-8",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "bacterial-mutants-s2",
+   "q": "Colonies 3 and 9 both need uracil. What can you say about their mutations?",
+   "options": [
+    "They are in different genes, because the two colonies are separate",
+    "They are in the same gene, because the two needs are the same",
+    "They block the making of uracil, in one gene or in two",
+    "They were caused by the minimal medium, which lacks uracil"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The need for the end product says that one step of its pathway is blocked. To learn which step, test earlier compounds of the pathway. To learn whether the two share a gene, use a complementation test.",
+    "options": [
+     "Separate colonies can carry mutations in one gene, and even the same change.",
+     "Several enzymes work one after another to make uracil. Losing any one of them leaves the same need.",
+     "Right: the need shows the pathway, not the gene.",
+     "The mutants were there before the test. The medium only reveals them."
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-9",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "bacterial-mutants-s3",
+   "q": "How many living cells were in each mL of the culture?",
+   "why": {
+    "correct": "Divide the count by the amount of culture that was really spread. Plate 1 got 0.1 mL of a 10<sup>−6</sup> dilution, which holds $10^{-7}$ mL of culture. So $\\frac{84}{10^{-6} \\times 0.1} = 8.4 \\times 10^{8}$ cells per mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "titer",
+     "args": [
+      84,
+      1e-06,
+      0.1
+     ]
+    },
+    "unit": "cells/mL",
+    "mistakes": [
+     {
+      "value": 84000000.0,
+      "why": "You corrected for the dilution and not for the volume. Only 0.1 mL was spread, so divide by 0.1 as well."
+     },
+     {
+      "value": 8400000.0,
+      "why": "Multiplying by 0.1 goes the wrong way. A tenth of a mL was spread, so a whole mL holds ten times more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-10",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "bacterial-mutants-s3",
+   "q": "How many rifampicin-resistant cells were in each mL of the culture?",
+   "why": {
+    "correct": "Plate 2 was not diluted, so only the volume matters: $\\frac{42}{0.2} = 210$ resistant cells per mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "titer",
+     "args": [
+      42,
+      1,
+      0.2
+     ]
+    },
+    "unit": "cells/mL",
+    "mistakes": [
+     {
+      "value": 42,
+      "why": "42 is the number in 0.2 mL. A whole mL holds five times as many."
+     },
+     {
+      "value": 8.4,
+      "why": "You multiplied by 0.2. Divide, because 0.2 mL is less than 1 mL."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-11",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "bacterial-mutants-s3",
+   "q": "How many cells in every billion (10<sup>9</sup>) were resistant?",
+   "why": {
+    "correct": "Divide the two concentrations: $\\frac{210}{8.4 \\times 10^{8}} = 2.5 \\times 10^{-7}$. Out of $10^9$ cells that is $2.5 \\times 10^{-7} \\times 10^{9} = 250$, or 1 cell in 4 million."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        210,
+        840000000.0
+       ]
+      },
+      1000000000.0
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 500000000.0,
+      "why": "You divided 42 by 84 as if both plates held the same amount of culture. Turn each count into cells per mL first."
+     },
+     {
+      "value": 25,
+      "why": "Check the powers of ten: 210 divided by 8.4 × 10⁸ is 2.5 × 10⁻⁷."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-12",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "bacterial-mutants-s3",
+   "q": "In the same species, about 1 cell in 10<sup>8</sup> is resistant to a second drug, through a change in a different gene. A culture of 10<sup>10</sup> cells is spread on medium with both drugs. What do you expect?",
+   "options": [
+    "No colonies, because a cell with both changes is far too rare",
+    "About 2,600 colonies, because the two kinds of resistant cell add up",
+    "A full plate, because the drugs cause the resistance that cells need",
+    "About 100 colonies, set by the rarer kind of resistant cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The two changes are independent, so multiply: $2.5 \\times 10^{-7} \\times 10^{-8} = 2.5 \\times 10^{-15}$. In $10^{10}$ cells you expect $2.5 \\times 10^{-5}$ such cells, which means none. This is a genetic reason for giving two drugs together.",
+    "options": [
+     "Right: the chance is the product, about 1 in 4 × 10<sup>14</sup>.",
+     "A cell resistant to one drug is killed by the other. Each cell needs both changes.",
+     "The drugs do not produce the changes. They leave alive the cells that already have them.",
+     "Those 100 cells resist the second drug, and nearly all of them are killed by rifampicin."
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-13",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A master plate that never met a drug is copied onto two plates with the drug. Colonies appear at the same four positions on both copies. What does this show?",
+   "options": [
+    "The drug turned cells at those four positions resistant",
+    "The velvet pressed harder at those four positions",
+    "The cells at those four positions were resistant before they met the drug",
+    "The drug was too weak to kill cells at those positions"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Compare the two ideas. If the drug caused resistance, each copy would show its own random places. If resistant cells were already there, both copies show the places they have on the master.",
+    "options": [
+     "Then each copy would get its own random set of positions. Matching positions point back to the master.",
+     "Pressure would move more cells, but sensitive cells die with the drug however many there are.",
+     "Right: both copies inherited the positions from the master.",
+     "A weak drug would let colonies through all over the plates, and not at four matching spots."
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-14",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A student says: \"The bacteria became resistant because they needed to survive the antibiotic.\" What is the best correction?",
+   "options": [
+    "Each cell slowly got used to the drug and passed the habit to its offspring",
+    "Cells that needed resistance more urgently changed their DNA faster",
+    "The drug changed the right gene in the cells that were strong enough",
+    "Random changes made a few cells resistant, and the drug removed the rest"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two steps, in this order: a rare change in DNA by chance, then selection. The medium with the drug shows which cells were already resistant.",
+    "options": [
+     "The data show a few fully resistant cells among millions of sensitive ones, not a slow change in all of them.",
+     "Need has no effect on which change happens.",
+     "A change in DNA does not aim at what the cell needs.",
+     "Right: the change comes first, and the drug selects."
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-15",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A recessive mutation in a bacterial gene shows in the phenotype at once. In a diploid plant the same kind of mutation is usually hidden. Why?",
+   "options": [
+    "Bacterial mutations are larger and destroy more than one gene at a time",
+    "Bacteria divide fast, so a mutation reaches both of its gene copies soon",
+    "The bacterium has one copy of the gene, so no working copy can cover for it",
+    "Bacterial genes have no recessive alleles, so each mutation acts as dominant"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Bacteria are haploid for most genes. \"Recessive\" needs a second copy to hide behind. You will meet bacteria with two copies of a few genes in the next topic, and there the mutation is hidden again.",
+    "options": [
+     "Most change one gene, as in plants.",
+     "There is one copy to begin with. Speed has nothing to do with it.",
+     "Right: one copy means that what it carries is what you see.",
+     "The allele is recessive: add a second, working copy and the cell is wild type again."
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-16",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 2,
+   "q": "Which statements about plasmids are true? Select all that apply.",
+   "options": [
+    "A cell that loses a plasmid loses its chromosome too",
+    "A plasmid is copied separately from the chromosome",
+    "Cells of one species carry the same set of plasmids",
+    "A plasmid carries the genes for making ordinary amino acids"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A plasmid is a small DNA molecule, usually a circle, that is copied apart from the chromosome. Its genes are useful in some conditions and not needed in others.",
+    "options": [
+     "False: they are separate DNA circles. Many cells live well without the plasmid.",
+     "True: it carries its own starting point for copying.",
+     "False: cells of one species differ in which plasmids they have, if any.",
+     "False: those are usually on the chromosome. Plasmids carry extras, such as drug resistance."
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-17",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A culture has 3 × 10<sup>8</sup> cells per mL. You want about 150 colonies from 0.1 mL. How many times must the culture be diluted first?",
+   "why": {
+    "correct": "Undiluted, 0.1 mL holds $3 \\times 10^{8} \\times 0.1 = 3 \\times 10^{7}$ cells. To bring that to 150, dilute $\\frac{3 \\times 10^{7}}{150} = 200{,}000$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        300000000.0,
+        0.1
+       ]
+      },
+      150
+     ]
+    },
+    "unit": "times",
+    "mistakes": [
+     {
+      "value": 2000000.0,
+      "why": "You left out the volume. Only 0.1 mL is spread, which is already ten times fewer cells than in a mL."
+     },
+     {
+      "value": 20000000.0,
+      "why": "The 0.1 went in the wrong way. 0.1 mL holds a tenth of 3 × 10⁸ cells, not ten times as many."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-18",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "After a 10<sup>−5</sup> dilution, 0.2 mL is spread on complete medium and 63 colonies grow. Write the setup for the number of cells in each mL of the culture, then give the answer.",
+   "why": {
+    "correct": "Count over (dilution times volume): $\\frac{63}{10^{-5} \\times 0.2} = 3.15 \\times 10^{7}$ cells per mL."
+   },
+   "setup": {
+    "answer": "63 / (10^-5 * 0.2)",
+    "mistakes": [
+     {
+      "expr": "63 / 10^-5",
+      "why": "This corrects for the dilution and leaves out the 0.2 mL that was spread."
+     },
+     {
+      "expr": "63 * 10^-5 * 0.2",
+      "why": "Multiplying makes the number smaller. The culture holds far more cells than the plate, so divide."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "titer",
+      "args": [
+       63,
+       1e-05,
+       0.2
+      ]
+     },
+     "unit": "cells/mL"
+    }
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-19",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "You want to find a mutant that cannot make the amino acid serine. Put the steps in order.",
+   "options": [
+    "Spread diluted cells on complete medium so that each cell makes a separate colony",
+    "Press the plate onto sterile velvet to pick up cells of each colony",
+    "Press the velvet onto minimal medium, and then onto minimal medium with serine",
+    "Compare the plates for a colony that is missing only where serine is missing",
+    "Pick that colony from a plate on which it grew"
+   ],
+   "why": {
+    "correct": "The complete medium comes first because an auxotroph must be able to grow somewhere. The comparison of the two copies shows what it needs, and the original colony is still alive."
+   }
+  },
+  {
+   "id": "gen-bacterial-mutants-20",
+   "unit": "bacteria-phage",
+   "topic": "bacterial-mutants",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A strain resists two drugs. After many generations without drugs, 12 of 300 colonies are sensitive to both drugs, and none is sensitive to only one. What explains this best?",
+   "options": [
+    "Both resistance genes are on one plasmid, which some cells have lost",
+    "Without the drugs, cells switch off the genes that they do not need",
+    "The two genes are on different plasmids, and each was lost at random",
+    "Each gene is on the chromosome, and both changed back in the same 12 cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two traits that always leave together are probably carried together. 4% is also far too often for a mutation in a given gene, but it is ordinary for the loss of a plasmid.",
+    "options": [
+     "Right: one loss removes both traits together.",
+     "Sensitive colonies would then become resistant again when the drug returns. These stay sensitive, and the other 288 kept resistance.",
+     "Then some colonies would be sensitive to one drug only.",
+     "Two separate rare events would hardly ever fall together, and single losses would be far more common."
+    ]
+   }
+  }
+ ]
+}

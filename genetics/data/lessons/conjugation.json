@@ -1,0 +1,83 @@
+{
+ "topic": "conjugation",
+ "hook": "Two strains of bacteria, each missing something the other has, are mixed for an hour. A few cells come out that need nothing. In 1946 this was news: bacteria can exchange genes. The exchange is odd, though. One cell gives, the other receives, and what is given depends on where one small circle of DNA happens to sit.",
+ "prereq": [
+  {
+   "q": "What is a plasmid?",
+   "options": [
+    "A small DNA circle copied separately from the chromosome",
+    "A part of the cell wall",
+    "A copy of the whole chromosome"
+   ],
+   "correct": 0,
+   "why": "It carries extra genes, and cells can have it or lack it.",
+   "review": "bacterial-mutants"
+  },
+  {
+   "q": "Minimal medium plus streptomycin grows which cells?",
+   "options": [
+    "Prototrophs that are resistant to streptomycin",
+    "All prototrophs",
+    "All cells that are resistant to streptomycin"
+   ],
+   "correct": 0,
+   "why": "A colony has to meet both demands.",
+   "review": "bacterial-mutants"
+  },
+  {
+   "q": "What does a crossover do?",
+   "options": [
+    "It changes one allele into a new one",
+    "It copies a chromosome",
+    "It swaps matching parts of two DNA molecules"
+   ],
+   "correct": 2,
+   "why": "Two matching molecules break and rejoin with each other.",
+   "review": "meiosis-variation"
+  }
+ ],
+ "figure": {
+  "figure": "conjugation-donors",
+  "caption": "The same F factor in three places: free, built into the chromosome, or free with a chromosomal gene on it."
+ },
+ "chain": [
+  {
+   "cause": "The F factor carries genes for a pilus and for transfer",
+   "effect": "a cell that has it can donate DNA"
+  },
+  {
+   "cause": "The F factor is a separate circle (F+)",
+   "effect": "only the F factor moves, and the recipient becomes F+"
+  },
+  {
+   "cause": "The F factor is built into the chromosome (Hfr)",
+   "effect": "chromosomal genes are pulled in behind it, in a fixed order"
+  },
+  {
+   "cause": "The F factor has come out with a neighboring gene (F')",
+   "effect": "the recipient gets that gene and has two copies of it"
+  }
+ ],
+ "ideas": [
+  "<b>F<sup>+</sup></b>: recipients become F<sup>+</sup>, and chromosomal genes hardly ever move.",
+  "<b>Hfr</b>: chromosomal genes move often, early ones most. Recipients stay F<sup>−</sup>.",
+  "<b>F'</b>: one or a few genes move with the F factor, and recipients become partial diploids (merodiploids).",
+  "A linear fragment must be swapped in by two crossovers. A plasmid needs none.",
+  "To see exconjugants, kill the donor with a drug and starve the recipient of the compound you are testing."
+ ],
+ "misconception": {
+  "wrong": "In conjugation two bacteria swap genes with each other.",
+  "right": "DNA moves one way, from donor to recipient. The donor passes on a copy and loses nothing."
+ },
+ "check": [
+  "gen-conjugation-1",
+  "gen-conjugation-2",
+  "gen-conjugation-3",
+  "gen-conjugation-6",
+  "gen-conjugation-7",
+  "gen-conjugation-13",
+  "gen-conjugation-14",
+  "gen-conjugation-15"
+ ],
+ "summary": "Conjugation is one-way transfer of DNA through cell contact, run by the F factor. An F<sup>+</sup> cell gives the F factor alone, an Hfr cell gives chromosomal genes in a fixed order, and an F' cell gives the F factor with a few genes attached. Tell them apart by what moves and by what the recipient becomes."
+}

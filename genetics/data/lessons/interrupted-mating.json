@@ -1,0 +1,72 @@
+{
+ "topic": "interrupted-mating",
+ "hook": "In the 1950s you could map bacterial genes with a kitchen blender. Mix donor and recipient, wait nine minutes, switch on the blender. Wait ten minutes, blend another sample. The list of genes that had made it across grew longer with every minute, always in the same order.",
+ "prereq": [
+  {
+   "q": "What does an Hfr strain transfer?",
+   "options": [
+    "A complete F factor, and nothing else",
+    "A random handful of genes",
+    "Chromosomal genes, in a fixed order from a fixed point"
+   ],
+   "correct": 2,
+   "why": "The inserted F factor pulls the chromosome behind it in one direction.",
+   "review": "conjugation"
+  },
+  {
+   "q": "Which genes of an Hfr reach the most recipients?",
+   "options": [
+    "Those farthest from the starting point",
+    "Those nearest to the starting point",
+    "Those that are dominant"
+   ],
+   "correct": 1,
+   "why": "Pairs come apart at random times, so late genes often do not make it.",
+   "review": "conjugation"
+  }
+ ],
+ "figure": {
+  "figure": "interrupted-mating-curves",
+  "caption": "Read the minute at which each line leaves zero. That is the time of entry."
+ },
+ "chain": [
+  {
+   "cause": "Transfer starts at one point and moves at a steady speed",
+   "effect": "each gene enters at its own minute"
+  },
+  {
+   "cause": "Samples are shaken apart at different times",
+   "effect": "a gene is found only in samples taken after it entered"
+  },
+  {
+   "cause": "Entry times are subtracted",
+   "effect": "you get distances between genes in minutes"
+  },
+  {
+   "cause": "Strains start at different points on one circle",
+   "effect": "their overlapping pieces join into a circular map"
+  }
+ ],
+ "ideas": [
+  "<b>Time of entry</b> is where the line leaves zero, not where it levels off.",
+  "Distance = the difference between two entry times. It is the same in every strain.",
+  "Each Hfr strain has its own <b>origin of transfer</b> and direction.",
+  "To join strains, look for shared genes and flip the strains that run backward.",
+  "The <i>E. coli</i> map is about 100 minutes long, about 46 kb a minute."
+ ],
+ "misconception": {
+  "wrong": "If a gene enters at 5 minutes from one strain and at 30 from another, one measurement is wrong.",
+  "right": "Both can be right. Time counts from the starting point of each strain. Only the distances between genes should agree."
+ },
+ "check": [
+  "gen-interrupted-mating-1",
+  "gen-interrupted-mating-3",
+  "gen-interrupted-mating-10",
+  "gen-interrupted-mating-11",
+  "gen-interrupted-mating-12",
+  "gen-interrupted-mating-13",
+  "gen-interrupted-mating-14",
+  "gen-interrupted-mating-19"
+ ],
+ "summary": "Interrupted mating turns time into a map. The minute at which a donor gene first appears is its distance from the origin of transfer, and the difference between two times is the distance between two genes. Strains that start at different points, in both directions, join into one circle."
+}
