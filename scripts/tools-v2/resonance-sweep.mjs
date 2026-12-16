@@ -15,7 +15,8 @@
      - on a phone the cause line is at most two rows and keeps one height; no sideways scroll; no console errors;
      - on a first visit the cue is whole and covers no ball, name, picker or Undo.
 
-     node scripts/tools-v2/resonance-sweep.mjs [widths, comma separated] [--shots dir]
+     node scripts/tools-v2/resonance-sweep.mjs [widths, comma separated] [--shots dir]   (THEME=dark for the dark theme,
+     SPECIES=a,b for a subset)
 
    Needs Playwright and a Chromium (CHROME or /opt/pw-browsers/chromium-1243/chrome-linux64/chrome). It serves the
    repo itself on a free port and blocks service workers. Exit code 1 on any failure. Not part of CI; run it after any
@@ -50,6 +51,8 @@ async function open(o) {
   page.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
   await page.route(/supabase|umami|api\.levlprep|polar/, r => r.abort());
   if (!o.cue) await page.addInitScript(() => { try { localStorage.setItem('tk2c:ochem-res-push', '1'); } catch (e) {} });
+  // THEME=dark runs the whole sweep in the dark theme (the site's own switch)
+  if (process.env.THEME) await page.addInitScript(t => { try { localStorage.setItem('nremt_theme', t); } catch (e) {} }, process.env.THEME);
   await page.goto(BASE + '/ochem/tools/resonance.html' + (o.q || ''), { waitUntil: 'load' });
   await page.waitForTimeout(600);
   return { page, errs };
