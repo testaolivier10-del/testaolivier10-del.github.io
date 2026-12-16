@@ -224,3 +224,24 @@ same run): 1440 Close in on sin(1/x) median 33 ms, p95 67 ms, 5.7 ms main thread
 ms (4.2), Drive out 33 / 50 ms (4.7); 390 Close in on sin(1/x) 33 / 50 ms (5.1), drag in 16.7 / 33 ms (3.5); flagship
 33 / 67 to 83 ms (8.0 to 8.8). AB 156 and BC 71 tests pass; content check, `build-apcalc`, `build-apcalcbc`,
 `build-apmacro --check`, `check-site` and `check-weight` clean.
+
+## Depth (2026-12-16, owner: practice that does not run out)
+The depth audit found "Limits from a table" thin: 10 fixed functions. The table's function is now drawn from
+families with random constants and centers (`TFAM` in the model), weighted so a student meets every behavior:
+- removable hole (4 in 10): sin(k(x − a))/(x − a), sin(kx)/(mx), (e^(kx) − 1)/x, (b^x − 1)/x (limit ln b),
+  (√(x + c²) − c)/x, (√x − q)/(x − q²), (x² − a²)/(x − a), (x³ − a³)/(x − a), (x − a)(x + b)/(x − a) expanded,
+  (1 − cos kx)/x², tan(kx)/x, ln(1 + kx)/x and ln x/(x − 1);
+- jump (2 in 10): k|x − a|/(x − a) + b, k|x − a|/(x − a) + mx, (x² − a²)/|x − a|;
+- infinite (2 in 10): c/(x − a)² (both sides the same sign: the limit is written ∞ or −∞) and c/(x − a) (opposite
+  signs: does not exist);
+- oscillating (1 in 10): sin(k/x) and cos(k/x), only the k whose three table values on each side clearly do not
+  settle (spread over 1), so the table itself shows it;
+- squeezed (1 in 10): x sin(k/x), x² sin(k/x) and the cosines, which swing but settle on 0.
+Finite sides keep the typed estimate; an unbounded or oscillating side is a choice (∞, −∞, no limit, or the
+nearest table value as the trap), and the two-sided step follows. A table of big whole values is written without
+decimals. The validator recomputes each side from the function at a ± 10⁻¹ … 10⁻⁶ (growth for ∞, 60 points for an
+oscillation) and checks the table shows the oscillation. Record ids unchanged (`limit-explorer:table:<step>`).
+
+Pool size: table 457 different tables in 6000 draws (was 10): removable 40%, jump 19%, infinite 21%, oscillating
+10%, squeezed 10% (`scripts/test/apcalc-tool-limit-explorer.test.mjs`). The other eleven kinds were already deep and
+are unchanged.

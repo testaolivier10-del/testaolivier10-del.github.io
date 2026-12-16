@@ -127,9 +127,21 @@ export function check(data, map) {
         break;
       }
       case 'table': {
-        const L = K.f(K.a - 1e-4), R = K.f(K.a + 1e-4);
-        num('left', L, 1e-3); num('right', R, 1e-3);
-        limitChoice('two', close(L, R, 1e-3, 1e-3) ? R : null, 1e-3);
+        // each side's behavior recomputed from the function itself: values at a ± 10^-1 ... 10^-6
+        const side = sg => {
+          const v = [1, 2, 3, 4, 5, 6].map(k => K.f(K.a + sg * 10 ** -k)), far = v.slice(0, 3), near = v.slice(3);
+          if (Math.abs(v[5]) > 1e5 && Math.abs(v[5]) > Math.abs(v[4]) && Math.abs(v[4]) > Math.abs(v[3]) && v.every(y => Math.sign(y) === Math.sign(v[5]))) return Math.sign(v[5]) * Infinity;
+          // oscillating: 60 points between a ± 10^-3 and a ± 10^-6 still span most of [-1, 1]
+          const many = Array.from({ length: 60 }, (_, i) => K.f(K.a + sg * 10 ** (-3 - 3 * i / 59)));
+          if (Math.max(...many) - Math.min(...many) > 1) { if (Math.max(...far) - Math.min(...far) < 1) errs.push(`${w}: the table's own values hardly move, so it does not show the oscillation`); return NaN; }
+          return v[3];
+        };
+        const L = side(-1), R = side(1), GROW = { up: /grows without bound/, down: /decreases without bound/, osc: /never settle/ };
+        const sideIs = (k, v) => st(k).kind === 'num' ? num(k, v, 1e-3) : choiceIs(k, t => (Number.isNaN(v) ? GROW.osc : v > 0 ? GROW.up : GROW.down).test(t), Number.isNaN(v) ? 'no limit' : String(v));
+        if (Number.isFinite(L) !== (st('left').kind === 'num') || Number.isFinite(R) !== (st('right').kind === 'num')) errs.push(`${w}: a finite side needs a number step, an unbounded or oscillating side a choice`);
+        sideIs('left', L); sideIs('right', R);
+        if (Number.isFinite(L) && Number.isFinite(R)) limitChoice('two', close(L, R, 1e-3, 1e-3) ? R : null, 1e-3);
+        else choiceIs('two', t => Number.isNaN(L) || Number.isNaN(R) ? /never settle/.test(t) : L === R ? new RegExp(L > 0 ? 'grows without bound on both' : 'decreases without bound on both').test(t) : /does not exist: one side/.test(t), 'the right two-sided conclusion');
         const xs = p.fig.table.cols.slice(1).map(s => Expr.number(s.replace(/\$/g, '')));
         p.fig.table.rows[0].slice(1).forEach((s, i) => { const y = K.f(xs[i]); if (!close(Number(s.replace('−', '-')), y, 0, 6e-6)) errs.push(`${w}: table cell ${i} reads ${s}, f gives ${y}`); });
         break;
