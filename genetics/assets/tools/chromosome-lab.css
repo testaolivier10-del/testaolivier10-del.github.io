@@ -52,7 +52,7 @@
 .cl-op:has(input:checked){border-color:var(--cink);background:var(--ctint);}
 .cl-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
 .cl-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
-.cl-op.is-no{border-color:var(--bad);} .cl-op.is-ok{border-color:var(--good);background:var(--white);} .cl-op.is-off{opacity:.55;cursor:default;}
+.cl-op.is-no,.cl-op.is-no:has(input:checked){border-color:var(--bad);} .cl-op.is-ok,.cl-op.is-ok:has(input:checked){border-color:var(--good);background:var(--white);} .cl-op.is-off{opacity:.55;cursor:default;}
 .cl-opt{min-width:0;}
 .cl-l{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;margin:1px;border-radius:50%;border:2.2px solid #4E2479;background:#fff;color:#4E2479;font:italic 900 15px/1 var(--font-ui);box-sizing:border-box;}
 .cl-l.is-1{border-color:#B04A05;color:#8F3C00;background:#FFF1E4;}
@@ -75,5 +75,5 @@
 }
 @media (max-width:379px){ .cl-bar2 .cl-b.is-seg{padding:0 4px;font-size:13px;} .cl-bar.is-kinds .cl-b{font-size:13px;} }
 @media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }
-/* answered on a small screen: the verdict sits under the picture, then only the right option */
-@media (max-width:999.98px){ .cl-form.is-done .cl-op.is-off{display:none;} }
+/* answered on a small screen: the verdict, which names the answer, sits right under the picture */
+@media (max-width:999.98px){ .cl-form.is-done{display:none;} }

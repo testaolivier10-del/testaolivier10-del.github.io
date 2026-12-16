@@ -2,7 +2,7 @@
 
 Status file for `genetics/tools/chromosome-lab.html` (Premium; topic aneuploidy-nondisjunction, used from Chapters 1
 and 7). Standard: `docs/tools-v2-standard.md`. Pattern: `docs/tools-v2-cross-builder-brief.md`. Built 2026-12-15;
-waiting for its independent review.
+independent review PASS the same day (`docs/genetics-reviews/chromosome-lab.md`).
 
 ## The ideas, one a tab
 1. **Meiosis:** where each chromatid goes decides the gametes.
@@ -26,7 +26,7 @@ The AP® Biology tool has not been rebuilt to v2 and its level is different, so 
 - **Signs** under the gametes are counted from what is in them: n, n + 1, n − 1, and "n + 1 − 1" for one extra and
   one missing.
 - **Rearrangements:** pick a carrier (paracentric, pericentric, translocation). Its chromosomes lie apart, whole, with
-  the turned or traded piece shown. "Pair them up" folds them into the loop or the cross. Then tap a ring to put a
+  the turned or traded piece shown. "Pair them up" folds them into the loop or the cross. Then tap an × to put a
   crossover there, or pick alternate, adjacent-1 or adjacent-2. The four chromatids leave the picture as gametes, each
   with its sign: balanced, "A twice, no D", "two centromeres: breaks", "no centromere: lost".
 - **The letters and orders are the notes' own** (○ A B C D E with B C D turned; A B ○ C D with B ○ C turned; N1, N2, T1,
@@ -37,11 +37,13 @@ The AP® Biology tool has not been rebuilt to v2 and its level is different, so 
 Read the line-up (Chapter 1); Make the mistake; Find where it went wrong; Follow the strand; Fate of the recombinants;
 Read a translocation gamete. "Mixed" by default. Every wrong option has its own reason, two hints, "Show the answer"
 after one try, a worked solution, and the hidden gametes play out. `?seed=12345&type=strand` opens one problem;
-`#rearrangements` and `#translocation` open that tab. On a phone the answers sit right under the picture.
+`#rearrangements` and `#translocation` open that tab. On a phone the answers sit right under the picture;
+once answered, the verdict takes their place.
 - "Find where it went wrong" has a fifth option, "These alleles cannot tell". About one problem in five needs it.
 - "Make the mistake": which pole a stuck pair goes to is chance, so either pole is accepted.
 
 ## Left out, on purpose
+- Deletions and duplications as carriers: they are in the notes. Here they appear only as what an unbalanced gamete holds.
 - Crossing over in tab 1 (as in the notes' figure); said behind "?", with why the marker must be near the centromere.
 - Crossovers in the translocation cross. Near a tip they change no balance; between a centromere and the break they can.
   Said behind "?". The notes do not teach it.

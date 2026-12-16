@@ -858,6 +858,7 @@ in each tool's brief.
 | 2026-12-15 | Genetics Chromosome Lab | The four gametes of a carrier show right after pairing, before any crossover | They are all balanced, which is the point to compare with | `pairUp` |
 | 2026-12-15 | Genetics Chromosome Lab | One problem type for Chapter 1, five for Chapter 7; mixed by default, with the chapters named | The tool is linked from both chapters | `TYPES` |
 | 2026-12-15 | Genetics Chromosome Lab | On a phone the answers sit under the picture for every problem type | Every problem is read from the picture | `q.place` |
+| 2026-12-15 | Genetics Chromosome Lab | Review: below 1000 px the answer options fold away once answered and the verdict takes their place | The result is seen without hunting | `.cl-form.is-done` |
 | 2026-12-15 | Genetics Epistasis Lab | The student never picks a ratio: gene B gets a job (Next step, Same step, Blocks, Own color) and the middle compound a color, and the ratio follows | Brief: each ratio out of a cause, never a menu | `JOBS`, `tapMid` |
 | 2026-12-15 | Genetics Epistasis Lab | "Own color" (9 : 3 : 3 : 1 unchanged) added to the three arrangements asked for | Shows that the ratio changes only when groups look alike | Drop it from `JOBS` |
 | 2026-12-15 | Genetics Epistasis Lab | No complementation tab; suggested as its own small tool | Another question and another picture; it would need a second row of tabs | Build `complementation-tester` |

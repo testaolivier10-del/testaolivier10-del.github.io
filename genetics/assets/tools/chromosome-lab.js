@@ -427,7 +427,7 @@
     function setKind(k){ ER = { kind: k, conf: k === 'trans' ? X.TRANS : k === 'peri' ? X.PERI : X.PARA, paired: false, g: null, seg: null }; cue2b.hide(false); show(reV(ER)); changed(); refLater(); cue.show(); say(kindName() + ' carrier. The chromosomes are not paired yet.'); }
     function kindName(){ return ER.kind === 'trans' ? 'Translocation' : X.peri(ER.conf) ? 'Pericentric inversion' : 'Paracentric inversion'; }
     function pairUp(on){
-      cue.hide(true); cue2b.hide(false); ER.paired = on; ER.g = null; ER.seg = null; V = reV(ER); V.fold = on ? 0 : 1; V.fly = 0; V.show = on && ER.kind !== 'trans'; V.fate = 0; build(); place(); see(); changed();
+      cue.hide(true); cue2b.hide(false); ER.paired = on; ER.g = null; ER.seg = null; V = reV(ER); V.fold = on ? 0 : 1; V.fly = 0; V.show = on && ER.kind !== 'trans'; V.fate = 0; build(); place(); var bx = scene.getBoundingClientRect(); if(bx.height < window.innerHeight) see(); else if(on) window.scrollBy({ top: bx.top - 4, behavior: K.reduced() ? 'auto' : 'smooth' }); changed(); // a phone on its side: the loop itself, where the next tap is
       to('fold', on ? 1 : 0, on ? 1.5 : 0.8, { done: function(){ if(!on){ place(); return; } if(V.show) flyOut(null); place(); cue2b.show(); } });
       say(on ? (ER.kind === 'trans' ? 'All four chromosomes pair in a cross.' : 'The two homologs pair in a loop, so every gene lies beside its match. Four balanced gametes.') : 'The chromosomes are apart again.');
     }
@@ -518,7 +518,7 @@
     var cue = { show: function(){ if(S.q) return; if(S.tab === 'mei'){ if(!EM.ran) return cueM.show(); } else if(!ER.paired) return cueR.show(); }, hide: function(u){ (S.tab === 'mei' ? cueM : cueR).hide(u); (S.tab === 'mei' ? cueR : cueM).hide(false); }, place: function(){ cueM.active() && cueM.place(); cueR.active() && cueR.place(); }, active: function(){ return cueM.active() || cueR.active(); } };
     var cue2 = K.cue(layer, { key: 'gen-chr-stick', text: 'Tap a pair', side: 'right', at: function(){ return G ? [G.t.xt + G.t.dx + G.t.w * 2 - 14, G.t.yt + G.t.row[0]] : [0, 0]; } });
     function cueAct(key, text, sd, at){ return K.cue(layer, { key: key, text: text, side: sd, at: at }); }
-    var cX = cueAct('gen-chr-x', 'Tap an ×', 'right', function(){ var b = [].slice.call(taps.querySelectorAll('.is-x')).filter(function(x){ return /inside/.test(x.getAttribute('aria-label')); }).sort(function(p, q){ return q.w.x - p.w.x; })[0]; return b ? side(b) : [G.W / 2, 100]; }), cS = cueAct('gen-chr-seg', 'Pick one', 'below', function(){ var p = mid(segs[0]); return [p[0], p[1] - 24]; });
+    var cX = cueAct('gen-chr-x', window.innerWidth < 370 ? 'Tap' : 'Tap an ×', 'right', function(){ var b = [].slice.call(taps.querySelectorAll('.is-x')).filter(function(x){ return /inside/.test(x.getAttribute('aria-label')); }).sort(function(p, q){ return q.w.x - p.w.x; })[0]; return b ? side(b) : [G.W / 2, 100]; }), cS = cueAct('gen-chr-seg', 'Pick one', 'below', function(){ var p = mid(segs[0]); return [p[0], p[1] - 24]; });
     var cue2b = { show: function(){ return ER.kind === 'trans' ? cS.show() : cX.show(); }, hide: function(u){ cS.hide(u); cX.hide(u); }, place: function(){ cS.active() && cS.place(); cX.active() && cX.place(); }, active: function(){ return cS.active() || cX.active(); } };
     function firstTap(i){ return function(){ return taps.children[i] || scene; }; }
     var tourM = K.tour({ key: 'gen-chr-m', label: 'Show me how', steps: [
