@@ -1,0 +1,72 @@
+{
+ "topic": "two-point-mapping",
+ "hook": "In 1911 a college student named Alfred Sturtevant worked through a pile of fruit fly counts from his professor's lab. He saw that the share of recombinants could work as a ruler: the farther apart two genes are, the more often a crossover falls between them. With nothing but numbers of flies, he drew the first map of genes on a chromosome.",
+ "prereq": [
+  {
+   "q": "A plant is <i>AB</i>/<i>ab</i>. Which gametes are recombinant?",
+   "options": [
+    "<i>Ab</i> and <i>aB</i>",
+    "<i>AB</i> and <i>ab</i>",
+    "<i>AB</i> and <i>Ab</i>"
+   ],
+   "correct": 0,
+   "why": "The plant's homologs carry <i>AB</i> and <i>ab</i>. The other two combinations are new.",
+   "review": "linkage-recombination"
+  },
+  {
+   "q": "Why is a testcross a good way to see gametes?",
+   "options": [
+    "The recessive partner hides nothing",
+    "It gives more offspring than other crosses",
+    "It makes crossovers more frequent"
+   ],
+   "correct": 0,
+   "why": "The partner adds only recessive alleles, so each offspring shows what the other parent's gamete carried.",
+   "review": "testcrosses"
+  }
+ ],
+ "figure": {
+  "figure": "two-point-mapping-line",
+  "caption": "Test genes two at a time. The pair with the most recombinants is on the outside. Add the short intervals to get the long one."
+ },
+ "chain": [
+  {
+   "cause": "Crossovers fall at many places along a chromosome",
+   "effect": "a longer stretch between two genes catches more of them"
+  },
+  {
+   "cause": "More crossovers fall between the genes",
+   "effect": "more offspring are recombinant in a testcross"
+  },
+  {
+   "cause": "1% recombinants is called 1 map unit (1 cM)",
+   "effect": "counts of offspring become distances"
+  },
+  {
+   "cause": "Two crossovers in one long stretch cancel each other",
+   "effect": "direct counts over long distances are too small, so short distances are added instead"
+  }
+ ],
+ "ideas": [
+  "<b>Recombination frequency</b> = recombinant offspring ÷ all offspring of a testcross.",
+  "<b>1% recombinants = 1 map unit = 1 cM.</b> This works well for short distances.",
+  "To put genes in a line, find the pair with the most recombinants. They are the outer genes.",
+  "Add short intervals to get long ones. A map can be longer than 50 cM, but the count for one pair cannot pass 50%.",
+  "A <b>genetic map</b> counts crossovers. A <b>physical map</b> counts DNA. The genes are in the same order, but the spacing differs."
+ ],
+ "misconception": {
+  "wrong": "Genes 70 cM apart give 70% recombinant offspring.",
+  "right": "The count for any one pair levels off at 50%, because two crossovers between the genes restore the parental combination. A 70 cM distance comes from adding short intervals."
+ },
+ "check": [
+  "gen-two-point-mapping-1",
+  "gen-two-point-mapping-2",
+  "gen-two-point-mapping-3",
+  "gen-two-point-mapping-4",
+  "gen-two-point-mapping-5",
+  "gen-two-point-mapping-6",
+  "gen-two-point-mapping-14",
+  "gen-two-point-mapping-15"
+ ],
+ "summary": "Count the recombinants in a testcross and divide by the total: that percentage is the map distance in centimorgans. Test genes in pairs, put the pair with the most recombinants on the outside, and add the short intervals. Genetic maps count crossovers and physical maps count DNA, so they agree on order and differ in spacing."
+}
