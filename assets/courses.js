@@ -160,12 +160,10 @@
     },
     {
       // A college course beside Organic Chemistry and A&P (docs/genetics-spec.md).
-      // Hidden until the owner approves it: nothing on the hub, search,
-      // premium.html or the sitemap names it. Its place in the lists (beside
-      // ochem and anp, or last) is a launch decision.
+      // Live since 2026-12-16 on the owner's word; order 16, last in the lists.
       key: 'genetics', short: 'Genetics', name: 'Genetics', productName: 'Genetics',
       path: '/genetics/', dir: 'genetics', storagePrefix: 'genetics_', rankLabel: 'Genetics rank',
-      searchLabel: 'Genetics', aliases: ['genetic', 'gen'], paid: true, status: 'hidden', order: 16,
+      searchLabel: 'Genetics', aliases: ['genetic', 'gen'], paid: true, status: 'live', order: 16,
     },
   ];
 

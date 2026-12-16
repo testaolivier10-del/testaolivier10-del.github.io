@@ -71,9 +71,10 @@ test('the curriculum: 12 chapters, the first two free, the same two in premium.j
   assert.deepEqual([...P.passes].map(p => [p.id, p.price]), [['genetics-semester', 29], ['genetics-year', 49]]);
 });
 
-test('hidden: nothing is listed, and with nothing published every page is noindex', () => {
-  assert.equal(byKey('genetics').status, 'hidden'); assert.equal(isOpen(byKey('genetics')), false);
-  for (const f of ['index.html', '404.html', 'premium.html', 'search.html', 'sitemap.xml', 'llms.txt']) assert.doesNotMatch(readFileSync(f, 'utf8'), /["'/]genetics\//, `${f} does not link the course`);
+test('live: listed everywhere it is registered; with nothing published every page is noindex', () => {
+  assert.equal(byKey('genetics').status, 'live'); assert.equal(isOpen(byKey('genetics')), true);
+  for (const f of ['index.html', '404.html', 'premium.html', 'search.html', 'llms.txt']) assert.match(readFileSync(f, 'utf8'), /["'/]genetics\//, `${f} links the course`);
+  assert.doesNotMatch(readFileSync('sitemap.xml', 'utf8'), /levlprep\.com\/genetics\//, 'held out of the sitemap (scripts/sitemap-hold.json)');
   const none = build('');
   assert.ok(none.html.length > 5);
   assert.ok(!none.rel.some(f => /\/(lessons|notes|chapters)\//.test(f)));

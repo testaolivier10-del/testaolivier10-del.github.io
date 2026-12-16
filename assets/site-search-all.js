@@ -39,7 +39,7 @@
     { key: 'apmacro', searchLabel: 'Macroeconomics', name: 'AP® Macroeconomics', dir: 'macroeconomics', aliases: ['macroeconomics', 'macro', 'mac'], status: 'live' },
     { key: 'apmicro', searchLabel: 'Microeconomics', name: 'AP® Microeconomics', dir: 'microeconomics', aliases: ['microeconomics', 'micro', 'mic'], status: 'live' },
     { key: 'aphug', searchLabel: 'Human Geography', name: 'AP® Human Geography', dir: 'human-geography', aliases: ['human-geography', 'geography', 'humangeo', 'hug'], status: 'live' },
-    { key: 'genetics', searchLabel: 'Genetics', name: 'Genetics', dir: 'genetics', aliases: ['genetic', 'gen'], status: 'hidden' },
+    { key: 'genetics', searchLabel: 'Genetics', name: 'Genetics', dir: 'genetics', aliases: ['genetic', 'gen'], status: 'live' },
   ];
   // courses:end
   var COURSES = COURSE_LIST.filter(function (c) { return c.status !== 'hidden'; }).map(function (c) {

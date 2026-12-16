@@ -1,4 +1,4 @@
-/* The course home: one layout for all fifteen courses. Round 3 (docs/site-redesign.md) gave it the tall cover
+/* The course home: one layout for all sixteen courses. Round 3 (docs/site-redesign.md) gave it the tall cover
    band; course redesign round 4 (docs/course-redesign-r4.md, decision 2; mockups docs/redesign-r4/mockups/Main and
    HomeReturning) made the guided path the home.
 

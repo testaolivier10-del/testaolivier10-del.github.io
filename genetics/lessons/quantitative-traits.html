@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantitative traits and variance — Genetics | LevlPrep</title>
+<meta name="description" content="Quantitative traits depend on many genes and the environment. With equal additive alleles you can predict an F 2 by counting.">
+<link rel="canonical" href="https://levlprep.com/genetics/lessons/quantitative-traits.html">
+<meta property="og:title" content="Quantitative traits and variance — Genetics | LevlPrep">
+<meta property="og:description" content="Quantitative traits depend on many genes and the environment. With equal additive alleles you can predict an F 2 by counting.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/genetics/lessons/quantitative-traits.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/genetics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/course/lesson.css">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../assets/gen.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/genetics/lessons/quantitative-traits.html#lesson",
+      "name": "Quantitative traits and variance",
+      "url": "https://levlprep.com/genetics/lessons/quantitative-traits.html",
+      "description": "Quantitative traits depend on many genes and the environment. With equal additive alleles you can predict an F 2 by counting.",
+      "learningResourceType": "Lesson",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": false,
+      "hasPart": {
+        "@type": "WebPageElement",
+        "isAccessibleForFree": false,
+        "cssSelector": ".gen-ls-card"
+      },
+      "teaches": [
+        {
+          "@type": "DefinedTerm",
+          "name": "quantitative trait"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "multifactorial"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "threshold trait"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "phenotypic variance"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "genetic variance"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "environmental variance"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "variance"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "standard deviation"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "additive variance"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://levlprep.com/genetics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Genetics",
+          "item": "https://levlprep.com/genetics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Population and quantitative genetics",
+          "item": "https://levlprep.com/genetics/chapters/population-quantitative.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Quantitative traits and variance",
+          "item": "https://levlprep.com/genetics/lessons/quantitative-traits.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="gen" data-topic="quantitative-traits" data-unit="population-quantitative">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-learn-top" data-cover="genetics">
+<section class="band short r3-lband" aria-label="Genetics: Learn"><div class="hwrap"><div>
+<nav class="gen-crumb gen-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Genetics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/population-quantitative.html">Population and quantitative genetics</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Quantitative traits and variance</span></nav>
+<p class="issue">Genetics <i></i></p>
+<p class="deck">Learn</p>
+<nav class="lswitch" aria-label="Learn"><a href="../learn.html" aria-current="page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg><span>Textbook</span></a><a href="../glossary.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span>Glossary</span></a><a href="../videos.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Videos</span></a></nav>
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/genetics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-book r3 r3-read lap ls-book" data-cover="genetics">
+<button type="button" class="tb-toc-btn" aria-controls="gen-rail" aria-expanded="false">&#9776; Contents</button>
+<aside class="tb-rail gen-nav-ref" id="gen-rail">
+    <p class="tb-rail-title">Contents</p>
+    <div class="gen-toc-prog" data-toc-prog=""><div class="tb-progress-row"><span><b>0</b> of 65 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <form class="bk-toc-search" action="../search.html" method="get" role="search"><input type="search" name="q" class="tb-filter" placeholder="Search the notes&hellip;" aria-label="Search the notes"></form>
+    <nav class="tb-contents" aria-label="Course contents"><p class="bk-toc-group">Chapters</p><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#genes-cell-division"><span class="tb-toc-num">1</span><span class="tb-toc-modtitle">Genes, chromosomes and cell division</span><span class="tb-toc-count" data-toc-ch="genes-cell-division">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#mendel-probability"><span class="tb-toc-num">2</span><span class="tb-toc-modtitle">Mendel, probability and chi-square</span><span class="tb-toc-count" data-toc-ch="mendel-probability">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#pedigrees"><span class="tb-toc-num">3</span><span class="tb-toc-modtitle">Pedigrees</span><span class="tb-toc-count" data-toc-ch="pedigrees">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#beyond-mendel"><span class="tb-toc-num">4</span><span class="tb-toc-modtitle">Beyond Mendel</span><span class="tb-toc-count" data-toc-ch="beyond-mendel">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#sex-linkage"><span class="tb-toc-num">5</span><span class="tb-toc-modtitle">Sex linkage and other non-Mendelian inheritance</span><span class="tb-toc-count" data-toc-ch="sex-linkage">0/7</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#linkage-mapping"><span class="tb-toc-num">6</span><span class="tb-toc-modtitle">Linkage and mapping</span><span class="tb-toc-count" data-toc-ch="linkage-mapping">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#chromosome-changes"><span class="tb-toc-num">7</span><span class="tb-toc-modtitle">Chromosome changes</span><span class="tb-toc-count" data-toc-ch="chromosome-changes">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#bacteria-phage"><span class="tb-toc-num">8</span><span class="tb-toc-modtitle">Bacterial and phage genetics</span><span class="tb-toc-count" data-toc-ch="bacteria-phage">0/4</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#dna-to-protein"><span class="tb-toc-num">9</span><span class="tb-toc-modtitle">DNA to protein</span><span class="tb-toc-count" data-toc-ch="dna-to-protein">0/6</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#mutation-repair-cancer"><span class="tb-toc-num">10</span><span class="tb-toc-modtitle">Mutation, repair and cancer</span><span class="tb-toc-count" data-toc-ch="mutation-repair-cancer">0/5</span></a></div><div class="tb-toc-mod"><a class="tb-toc-modhead" href="../learn.html#regulation-tools"><span class="tb-toc-num">11</span><span class="tb-toc-modtitle">Gene regulation and genetic tools</span><span class="tb-toc-count" data-toc-ch="regulation-tools">0/7</span></a></div><div class="tb-toc-mod open"><a class="tb-toc-modhead" href="../learn.html#population-quantitative"><span class="tb-toc-num">12</span><span class="tb-toc-modtitle">Population and quantitative genetics</span><span class="tb-toc-count" data-toc-ch="population-quantitative">0/6</span></a><div class="tb-toc-topics"><a class="tb-toc-topic" href="../lessons/hardy-weinberg-genetics.html" data-toc-t="hardy-weinberg-genetics"><span class="tb-toc-tick"></span>Allele frequencies and Hardy-Weinberg</a><a class="tb-toc-topic" href="../lessons/inbreeding.html" data-toc-t="inbreeding"><span class="tb-toc-tick"></span>Inbreeding</a><a class="tb-toc-topic" href="../lessons/drift-migration-mutation.html" data-toc-t="drift-migration-mutation"><span class="tb-toc-tick"></span>Drift, migration and mutation</a><a class="tb-toc-topic" href="../lessons/selection-genetics.html" data-toc-t="selection-genetics"><span class="tb-toc-tick"></span>Natural selection on one gene</a><a class="tb-toc-topic on" href="../lessons/quantitative-traits.html" data-toc-t="quantitative-traits" aria-current="page"><span class="tb-toc-tick"></span>Quantitative traits and variance</a><a class="tb-toc-topic" href="../lessons/heritability-gwas.html" data-toc-t="heritability-gwas"><span class="tb-toc-tick"></span>Heritability and association studies</a></div></div></nav>
+  </aside>
+<div class="tb-main ls-col">
+<div class="gen-ls cx-ls gen-stepped" data-course="genetics" data-next-title="Heritability and association studies" data-next-unit="population-quantitative">
+  <main id="main" class="gen-ls-main gen-lesson ls-main">
+  <header class="gen-ls-hero">
+    <div class="eyebrow">Chapter 12 · Topic 12.5</div>
+    <h1>Quantitative traits and variance</h1>
+    <p class="lede">Quantitative traits depend on many genes and the environment.</p>
+    <p class="gen-tags gen-nav-ref"><span class="gen-tag">Explain a concept</span><span class="gen-tag">Calculate</span></p>
+  </header>
+  <aside class="gen-ls-rail gen-nav-ref" aria-label="Lesson parts">
+    <p class="gen-ls-k cx-ls-k">Chapter 12 · Population and quantitative genetics</p>
+    <p class="gen-ls-links"><a href="../chapters/population-quantitative.html">&larr; Back to the chapter</a><a href="../notes/quantitative-traits.html">Read the notes</a></p>
+    <div class="gen-ls-prog cx-ls-prog"><div class="gen-ls-track"><div class="gen-ls-fill"></div></div><span class="gen-ls-count">Step 1 / 11</span></div>
+    <button type="button" class="cx-ls-toggle" aria-expanded="false" aria-controls="lesson-steps"><span class="cx-ls-now">Step 1 of 11</span><span class="cx-ls-all">All steps</span></button>
+    <ol class="gen-ls-steps cx-ls-steps" id="lesson-steps"><li><a href="#hook"><span class="n">1</span><span class="t">Why this matters</span></a></li><li><a href="#builds-on"><span class="n">2</span><span class="t">What this builds on</span></a></li><li><a href="#prereq"><span class="n">3</span><span class="t">Quick check</span></a></li><li><a href="#figure"><span class="n">4</span><span class="t">See it</span></a></li><li><a href="#chain"><span class="n">5</span><span class="t">How it works</span></a></li><li><a href="#ideas"><span class="n">6</span><span class="t">Key ideas</span></a></li><li><a href="#misconception"><span class="n">7</span><span class="t">A common mistake</span></a></li><li><a href="#check"><span class="n">8</span><span class="t">Check yourself</span></a></li><li><a href="#summary"><span class="n">9</span><span class="t">Summary</span></a></li><li><a href="#next"><span class="n">10</span><span class="t">What comes next</span></a></li><li><a href="#connections"><span class="n">11</span><span class="t">Connections</span></a></li></ol>
+  </aside>
+  <div class="gen-ls-card">
+  <section class="gen-part gen-step is-on" id="hook" aria-labelledby="h-hook">
+    <p class="gen-step-k">Part 1 · Hook</p>
+    <h2 id="h-hook" tabindex="-1">Why this matters</h2>
+    <div class="gen-step-body gen-hook">Cross a millet line that flowers after 50 days with one that flowers after 80. The F<sub>2</sub> flowers on almost every day in between. There is no 3:1 to be found. Yet three ordinary genes, each following Mendel's rules, are enough to explain it.</div>
+  </section>
+  <section class="gen-part gen-step" id="builds-on" aria-labelledby="h-builds-on">
+    <p class="gen-step-k">Part 2 · Before you start</p>
+    <h2 id="h-builds-on" tabindex="-1">What this builds on</h2>
+    <div class="gen-step-body"><nav class="gen-nav-ref" aria-label="Earlier topics"><ul class="gen-links"><li><a href="../notes/genes-alleles-chromosomes.html">Genes, alleles and chromosomes</a></li></ul></nav></div>
+  </section>
+  <section class="gen-part gen-step" id="prereq" aria-labelledby="h-prereq">
+    <p class="gen-step-k">Part 3 · Prerequisite check</p>
+    <h2 id="h-prereq" tabindex="-1">Quick check before you start</h2>
+    <div class="gen-step-body"><div class="gen-qs" data-set="prereq"><div class="gen-q" data-qid="quantitative-traits-pre-1"><p class="gen-q-stem"><span class="gen-q-n">1.</span> What is the chance of exactly 2 successes in 4 tries when each has a chance of 1/2?</p><ol class="gen-opts"><li>6/16</li><li>2/4</li><li>1/16</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>There are 6 orders, each with a chance of <math class="gen-m"><semantics><mrow><mo stretchy="false">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mo stretchy="false">)</mo><mn>4</mn></msup></mrow><annotation encoding="application/x-tex">(\frac{1}{2})^4</annotation></semantics></math>.</p><ul><li><b>Correct:</b> 6/16: </li><li>2/4: </li><li>1/16: </li></ul></details></div><div class="gen-q" data-qid="quantitative-traits-pre-2"><p class="gen-q-stem"><span class="gen-q-n">2.</span> With incomplete dominance, where does the heterozygote lie?</p><ol class="gen-opts"><li>Between the two homozygotes</li><li>With the dominant homozygote</li><li>Outside the range of both</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>One copy of the allele gives part of the effect, two give all of it.</p><ul><li><b>Correct:</b> Between the two homozygotes: </li><li>With the dominant homozygote: </li><li>Outside the range of both: </li></ul></details></div></div></div>
+  </section>
+  <section class="gen-part gen-step" id="figure" aria-labelledby="h-figure">
+    <p class="gen-step-k">Part 4 · See it</p>
+    <h2 id="h-figure" tabindex="-1">See it first</h2>
+    <div class="gen-step-body"><figure class="gen-figure gen-lesson-fig"><div class="gen-figimg" data-fig="quantitative-traits-groups"><img src="../figures/quantitative-traits-groups.svg" alt="Three graphs of days to flower, from 40 to 90. The two parent lines give narrow curves at 50 and 80 days. The F1 gives one narrow curve at 65 days and has one genotype. The F2 is centered at 65 days and spreads from about 45 to 85 days; it has 27 genotypes. Narrow curves show the environment only, and the wide curve shows genes as well." width="640" height="714" loading="lazy" decoding="async"></div><figcaption>The F<sub>1</sub> is as narrow as its parents. The F<sub>2</sub> has the same center and a much wider spread. <span class="gen-credit">LevlPrep original diagram.</span></figcaption></figure></div>
+  </section>
+  <section class="gen-part gen-step" id="chain" aria-labelledby="h-chain">
+    <p class="gen-step-k">Part 5 · Step by step</p>
+    <h2 id="h-chain" tabindex="-1">How it works, step by step</h2>
+    <div class="gen-step-body"><ol class="gen-chain"><li><span class="gen-cause">Several genes each add a little</span><span class="gen-arrow" aria-hidden="true">→</span><span class="gen-effect">many <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="genotype">genotypes</a> give many values in between</span></li><li><span class="gen-cause">The environment shifts each plant a bit</span><span class="gen-arrow" aria-hidden="true">→</span><span class="gen-effect">the steps blur into a smooth curve</span></li><li><span class="gen-cause">Parent lines and the F<sub>1</sub> are each uniform in genotype</span><span class="gen-arrow" aria-hidden="true">→</span><span class="gen-effect">their <span class="gl" tabindex="0" data-c="variance">variance</span> is environmental only: <math class="gen-m"><semantics><mrow><msub><mi>V</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">V_E</annotation></semantics></math></span></li><li><span class="gen-cause">F<sub>1</sub> <a class="gl" href="../notes/meiosis.html" data-c="gamete">gametes</a> mix the <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="allele">alleles</a></span><span class="gen-arrow" aria-hidden="true">→</span><span class="gen-effect">the F<sub>2</sub> has both parts, so <math class="gen-m"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub><mo>=</mo><msub><mi>V</mi><mi>P</mi></msub><mo>−</mo><msub><mi>V</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">V_G = V_P - V_E</annotation></semantics></math></span></li></ol></div>
+  </section>
+  <section class="gen-part gen-step" id="ideas" aria-labelledby="h-ideas">
+    <p class="gen-step-k">Part 6 · Key ideas</p>
+    <h2 id="h-ideas" tabindex="-1">Key ideas</h2>
+    <div class="gen-step-body"><ul class="gen-ideas"><li>With <b><span class="gl" tabindex="0" data-c="additive-variance">additive alleles</span></b>, count them: value = base + number × effect.</li><li>With <math class="gen-m"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math> genes, <math class="gen-m"><semantics><mrow><mo stretchy="false">(</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">(\frac{1}{4})^n</annotation></semantics></math> of the F<sub>2</sub> matches one parent.</li><li><b>Variance</b>: the average squared distance from the mean (divide by <math class="gen-m"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math>). Its square root is the <b><span class="gl" tabindex="0" data-c="standard-deviation">standard deviation</span></b>.</li><li><math class="gen-m"><semantics><mrow><msub><mi>V</mi><mi>P</mi></msub><mo>=</mo><msub><mi>V</mi><mi>G</mi></msub><mo>+</mo><msub><mi>V</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">V_P = V_G + V_E</annotation></semantics></math>. Estimate <math class="gen-m"><semantics><mrow><msub><mi>V</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">V_E</annotation></semantics></math> from the parent lines and the F<sub>1</sub>.</li><li>A <b><span class="gl" tabindex="0" data-c="threshold-trait">threshold trait</span></b> is all or none to look at, with many small causes beneath.</li></ul></div>
+  </section>
+  <section class="gen-part gen-step" id="misconception" aria-labelledby="h-misconception">
+    <p class="gen-step-k">Part 7 · Misconception</p>
+    <h2 id="h-misconception" tabindex="-1">A common mistake</h2>
+    <div class="gen-step-body gen-misconception"><p class="gen-wrong"><b>The wrong idea:</b> A trait with a smooth range of values cannot follow Mendel's rules.</p><p class="gen-right"><b>What actually happens:</b> Each gene segregates as usual. With several genes and some effect of the environment, the classes merge into a curve.</p></div>
+  </section>
+  <section class="gen-part gen-step" id="check" aria-labelledby="h-check">
+    <p class="gen-step-k">Part 8 · Check yourself</p>
+    <h2 id="h-check" tabindex="-1">Check yourself</h2>
+    <div class="gen-step-body"><p class="gen-hint">Anything you miss goes into your review queue.</p><div class="gen-qs" data-set="check"><div class="gen-set"><section class="gen-stim" data-stim="quantitative-traits-s1" aria-labelledby="stim-quantitative-traits-s1"><p class="gen-stim-k">Data</p><h3 id="stim-quantitative-traits-s1">Sugar in melons</h3><div class="gen-stim-text">Two true-breeding melon lines were crossed, and the F<sub>1</sub> was selfed to give the F<sub>2</sub>. Sugar was measured in one melon from each plant. All plants grew in the same field in the same season.</div><div class="table-wrap" tabindex="0" role="region" aria-label="Sugar content, percent by weight (invented data for practice)"><table class="gen-data"><caption>Sugar content, percent by weight (invented data for practice)</caption><thead><tr><th scope="col">Group</th><th scope="col">Plants</th><th scope="col">Mean</th><th scope="col">Variance</th></tr></thead><tbody><tr><th scope="row">Line 1</th><td>60</td><td>6.0</td><td>0.9</td></tr><tr><th scope="row">Line 2</th><td>60</td><td>14.0</td><td>1.3</td></tr><tr><th scope="row">F<sub>1</sub></th><td>60</td><td>10.1</td><td>1.1</td></tr><tr><th scope="row">F<sub>2</sub></th><td>400</td><td>10.0</td><td>3.5</td></tr></tbody></table></div><p class="gen-small gen-stim-src">Data made up for practice.</p></section><div class="gen-q" data-qid="gen-quantitative-traits-1"><p class="gen-q-stem"><span class="gen-q-n">1.</span> Estimate the environmental variance. Use the average of the three uniform groups.</p><p class="gen-small">Type a number.</p><details class="gen-q-key"><summary>Show the answer</summary><p>Plants within Line 1, within Line 2 and within the F<sub>1</sub> are genetically alike, so all their variation is environmental: <math class="gen-m"><semantics><mrow><mfrac><mrow><mn>0.9</mn><mo>+</mo><mn>1.3</mn><mo>+</mo><mn>1.1</mn></mrow><mn>3</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{0.9 + 1.3 + 1.1}{3}</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">=</mo><mn>1.1</mn></mrow><annotation encoding="application/x-tex">= 1.1</annotation></semantics></math>.</p><ul><li>Answer: 1.1</li></ul></details></div><div class="gen-q" data-qid="gen-quantitative-traits-2"><p class="gen-q-stem"><span class="gen-q-n">2.</span> Estimate the genetic variance in the F<sub>2</sub>.</p><p class="gen-small">Type a number.</p><details class="gen-q-key"><summary>Show the answer</summary><p><math class="gen-m"><semantics><mrow><msub><mi>V</mi><mi>P</mi></msub><mo>=</mo><msub><mi>V</mi><mi>G</mi></msub><mo>+</mo><msub><mi>V</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">V_P = V_G + V_E</annotation></semantics></math>, so <math class="gen-m"><semantics><mrow><msub><mi>V</mi><mi>G</mi></msub><mo>=</mo><mn>3.5</mn><mo>−</mo><mn>1.1</mn><mo>=</mo><mn>2.4</mn></mrow><annotation encoding="application/x-tex">V_G = 3.5 - 1.1 = 2.4</annotation></semantics></math>.</p><ul><li>Answer: 2.4</li></ul></details></div><div class="gen-q" data-qid="gen-quantitative-traits-3"><p class="gen-q-stem"><span class="gen-q-n">3.</span> The F<sub>1</sub> and the F<sub>2</sub> have nearly the same mean. Why is the F<sub>2</sub> variance three times as large?</p><ol class="gen-opts"><li>F<sub>2</sub> plants differ in genotype, and F<sub>1</sub> plants do not</li><li>The F<sub>2</sub> is a larger sample, and variance grows with sample size</li><li>The F<sub>2</sub> grew in a more variable field than the F<sub>1</sub> did</li><li>New mutations build up quickly when plants are self-fertilized</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>All F<sub>1</sub> plants have one genotype. Segregation in the F<sub>1</sub> gametes gives many genotypes in the F<sub>2</sub>.</p><ul><li><b>Correct:</b> F<sub>2</sub> plants differ in genotype, and F<sub>1</sub> plants do not: Right: the F<sub>1</sub> plants are all heterozygous for the same genes, and their gametes mix those alleles in the F<sub>2</sub>.</li><li>The F<sub>2</sub> is a larger sample, and variance grows with sample size: A larger sample estimates the variance better. It does not make it larger.</li><li>The F<sub>2</sub> grew in a more variable field than the F<sub>1</sub> did: All plants shared one field and season, so <math class="gen-m"><semantics><mrow><msub><mi>V</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">V_E</annotation></semantics></math> should be about the same.</li><li>New mutations build up quickly when plants are self-fertilized: One generation adds almost no mutations. The alleles came from the two lines.</li></ul></details></div><div class="gen-q" data-qid="gen-quantitative-traits-4"><p class="gen-q-stem"><span class="gen-q-n">4.</span> What is the standard deviation of sugar content in the F<sub>2</sub>?</p><p class="gen-small">Type a number.</p><details class="gen-q-key"><summary>Show the answer</summary><p>The standard deviation is the square root of the variance: <math class="gen-m"><semantics><mrow><msqrt><mn>3.5</mn></msqrt><mo>=</mo><mn>1.87</mn></mrow><annotation encoding="application/x-tex">\sqrt{3.5} = 1.87</annotation></semantics></math> percent sugar.</p><ul><li>Answer: 1.871</li></ul></details></div></div><div class="gen-q" data-qid="gen-quantitative-traits-12"><p class="gen-q-stem"><span class="gen-q-n">5.</span> Five leaves from one bean plant are 8, 10, 11, 12 and 14 cm long. What is the sample variance?</p><p class="gen-small">Type a number.</p><details class="gen-q-key"><summary>Show the answer</summary><p>The mean is 11. Squared differences: <math class="gen-m"><semantics><mrow><mn>9</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>0</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>9</mn><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">9 + 1 + 0 + 1 + 9 = 20</annotation></semantics></math>. Divide by <math class="gen-m"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n - 1 = 4</annotation></semantics></math>: <math class="gen-m"><semantics><mrow><mn>20</mn><mo>/</mo><mn>4</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">20 / 4 = 5</annotation></semantics></math> square centimeters.</p><ul><li>Answer: 5</li></ul></details></div><div class="gen-q" data-qid="gen-quantitative-traits-14"><p class="gen-q-stem"><span class="gen-q-n">6.</span> Two true-breeding lines of beans are both 60 cm tall. Their F<sub>1</sub> is 60 cm tall. In the F<sub>2</sub> some plants are 40 cm and some are 80 cm. What is the best explanation?</p><ol class="gen-opts"><li>The lines have different height alleles that add up to the same total</li><li>The lines have the same height alleles, and the F<sub>2</sub> spread comes from soil</li><li>One gene with incomplete dominance sets the height in both of the lines</li><li>The F<sub>1</sub> plants were not true hybrids, so some lines were mixed up</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>The same phenotype can come from different genotypes. F<sub>2</sub> plants outside the range of both parents show that each line had adding alleles the other lacked.</p><ul><li><b>Correct:</b> The lines have different height alleles that add up to the same total: Right: for example <i>AA bb</i> and <i>aa BB</i>. The F<sub>2</sub> can collect all or none of the adding alleles.</li><li>The lines have the same height alleles, and the F<sub>2</sub> spread comes from soil: Then the F<sub>1</sub> would vary as much as the F<sub>2</sub>. New heights appeared only after segregation.</li><li>One gene with incomplete dominance sets the height in both of the lines: With one gene, two true-breeding lines of equal height would have one genotype, and the F<sub>2</sub> would not spread.</li><li>The F<sub>1</sub> plants were not true hybrids, so some lines were mixed up: Nothing in the F<sub>1</sub> suggests it. The wide F<sub>2</sub> is what segregation predicts.</li></ul></details></div><div class="gen-q" data-qid="gen-quantitative-traits-17"><p class="gen-q-stem"><span class="gen-q-n">7.</span> Cuttings of a single potato plant are grown in a hillside field, and their yields differ a lot. What is the genetic variance among these plants?</p><ol class="gen-opts"><li>Zero, because all the plants have the same genotype</li><li>High, because yield in potatoes depends on many genes</li><li>Equal to the environmental variance in that field</li><li>Impossible to know without first crossing the plants</li></ol><details class="gen-q-key"><summary>Show the answer</summary><p>Genetic variance measures differences in genotype between individuals. A trait can depend on many genes and still have no genetic variance in a group of clones.</p><ul><li><b>Correct:</b> Zero, because all the plants have the same genotype: Right: they are clones, so every difference between them is environmental.</li><li>High, because yield in potatoes depends on many genes: The number of genes does not matter if no plant differs from another in any of them.</li><li>Equal to the environmental variance in that field: The two parts need not be equal. Here the genetic part is absent.</li><li>Impossible to know without first crossing the plants: Cuttings are copies of one plant. No cross is needed to know that they match.</li></ul></details></div></div></div>
+  </section>
+  <section class="gen-part gen-step" id="summary" aria-labelledby="h-summary">
+    <p class="gen-step-k">Part 9 · Summary</p>
+    <h2 id="h-summary" tabindex="-1">Summary</h2>
+    <div class="gen-step-body"><span class="gl" tabindex="0" data-c="quantitative-trait">Quantitative traits</span> depend on many genes and the environment. With equal additive alleles you can predict an F<sub>2</sub> by counting. Variance measures spread, and variances add: <math class="gen-m"><semantics><mrow><msub><mi>V</mi><mi>P</mi></msub><mo>=</mo><msub><mi>V</mi><mi>G</mi></msub><mo>+</mo><msub><mi>V</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">V_P = V_G + V_E</annotation></semantics></math>. Uniform groups give <math class="gen-m"><semantics><mrow><msub><mi>V</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">V_E</annotation></semantics></math>, and the F<sub>2</sub> gives <math class="gen-m"><semantics><mrow><msub><mi>V</mi><mi>P</mi></msub></mrow><annotation encoding="application/x-tex">V_P</annotation></semantics></math>. Threshold traits use the same idea for conditions that are present or absent.</div>
+  </section>
+  <section class="gen-part gen-step" id="next" aria-labelledby="h-next">
+    <p class="gen-step-k">Part 10 · Up next</p>
+    <h2 id="h-next" tabindex="-1">What comes next</h2>
+    <div class="gen-step-body"><nav class="gen-nav-ref" aria-label="Next topic"><p><a class="btn-press sm" href="heritability-gwas.html">Heritability and association studies &rarr;</a></p></nav></div>
+  </section>
+  <section class="gen-part gen-step" id="connections" aria-labelledby="h-connections">
+    <p class="gen-step-k">Part 11 · Connections</p>
+    <h2 id="h-connections" tabindex="-1">Connections</h2>
+    <div class="gen-step-body"><ul class="gen-links gen-nav-ref"><li><a href="../notes/genes-alleles-chromosomes.html">Back: Genes, alleles and chromosomes (1.1)</a></li><li><a href="heritability-gwas.html">Next: Heritability and association studies (12.6)</a></li></ul></div>
+  </section>
+    <div class="gen-ls-actions gen-nav-ref"><button type="button" class="gen-ls-back">&larr; Previous</button><button type="button" class="gen-ls-go">Continue &rarr;</button><a class="gen-ls-go" hidden href="heritability-gwas.html">Next lesson &rarr;</a></div>
+  </div>
+  <div class="cx-ls-end">
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
+  </div>
+  </main>
+</div>
+</div>
+</div>
+<script>(function(){var s=document.querySelector('.gen-ls'),p=s&&s.querySelectorAll('.gen-step');if(!p||p.length<2)return;var i=0;try{var h=location.hash.slice(1),e=h&&document.getElementById(decodeURIComponent(h)),q=e&&e.closest('.gen-step');if(q)i=[].indexOf.call(p,q);else i=Math.max(0,Math.min((JSON.parse(localStorage.getItem('genetics_step_'+document.body.getAttribute('data-topic')))||{}).step|0,p.length-1));}catch(x){}for(var k=0;k<p.length;k++)p[k].classList.toggle('is-on',k===i);})();</script>
+<footer class="gen-foot xshell">
+  <p class="gen-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="gen-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="genetics" data-report-question="lesson:quantitative-traits">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script type="application/json" id="gen-page-data">{"topic":"quantitative-traits","unit":"population-quantitative","free":false,"prereq":[{"id":"quantitative-traits-pre-1","type":"single","unit":"population-quantitative","topic":"quantitative-traits","q":"What is the chance of exactly 2 successes in 4 tries when each has a chance of 1/2?","options":["6/16","2/4","1/16"],"correct":0,"why":{"correct":"There are 6 orders, each with a chance of \u003cmath class=\"gen-m\">\u003csemantics>\u003cmrow>\u003cmo stretchy=\"false\">(\u003c/mo>\u003cmfrac>\u003cmn>1\u003c/mn>\u003cmn>2\u003c/mn>\u003c/mfrac>\u003cmsup>\u003cmo stretchy=\"false\">)\u003c/mo>\u003cmn>4\u003c/mn>\u003c/msup>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">(\\frac{1}{2})^4\u003c/annotation>\u003c/semantics>\u003c/math>.","options":["","",""]},"reviewHref":"../notes/binomial-probability.html","reviewTitle":"Binomial probability"},{"id":"quantitative-traits-pre-2","type":"single","unit":"population-quantitative","topic":"quantitative-traits","q":"With incomplete dominance, where does the heterozygote lie?","options":["Between the two homozygotes","With the dominant homozygote","Outside the range of both"],"correct":0,"why":{"correct":"One copy of the allele gives part of the effect, two give all of it.","options":["","",""]},"reviewHref":"../notes/dominance-multiple-alleles.html","reviewTitle":"Dominance types and multiple alleles"}],"check":[{"id":"gen-quantitative-traits-1","type":"numeric","unit":"population-quantitative","topic":"quantitative-traits","practice":"4","level":"apply","diff":1,"stimulus":"quantitative-traits-s1","q":"Estimate the environmental variance. Use the average of the three uniform groups.","numeric":{"from":{"fn":"mean","args":[[0.9,1.3,1.1]]},"prob":false,"tol":0.02,"mistakes":[{"from":{"fn":"mean","args":[[0.9,1.3,1.1,3.5]]},"why":"Leave the F\u003csub>2\u003c/sub> out. Its plants differ in genotype, so its variance is not only environmental.","value":1.7},{"value":3.5,"why":"That is the phenotypic variance of the F\u003csub>2\u003c/sub>, which includes genetic differences."}],"answer":1.1},"why":{"correct":"Plants within Line 1, within Line 2 and within the F\u003csub>1\u003c/sub> are genetically alike, so all their variation is environmental: \u003cmath class=\"gen-m\">\u003csemantics>\u003cmrow>\u003cmfrac>\u003cmrow>\u003cmn>0.9\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>1.3\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>1.1\u003c/mn>\u003c/mrow>\u003cmn>3\u003c/mn>\u003c/mfrac>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\frac{0.9 + 1.3 + 1.1}{3}\u003c/annotation>\u003c/semantics>\u003c/math>\u003cwbr>\u003cmath class=\"gen-m\">\u003csemantics>\u003cmrow>\u003cmo form=\"infix\">=\u003c/mo>\u003cmn>1.1\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">= 1.1\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"gen-quantitative-traits-2","type":"numeric","unit":"population-quantitative","topic":"quantitative-traits","practice":"4","level":"apply","diff":2,"stimulus":"quantitative-traits-s1","q":"Estimate the genetic variance in the F\u003csub>2\u003c/sub>.","numeric":{"from":{"fn":"sub","args":[3.5,{"fn":"mean","args":[[0.9,1.3,1.1]]}]},"prob":false,"tol":0.02,"mistakes":[{"value":3.5,"why":"That is the whole phenotypic variance. Subtract the environmental part, 1.1."},{"from":{"fn":"add","args":[3.5,1.1]},"why":"The F\u003csub>2\u003c/sub> variance already includes the environment. Subtract, do not add.","value":4.6}],"answer":2.4},"why":{"correct":"\u003cmath class=\"gen-m\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmi>V\u003c/mi>\u003cmi>P\u003c/mi>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmsub>\u003cmi>V\u003c/mi>\u003cmi>G\u003c/mi>\u003c/msub>\u003cmo>+\u003c/mo>\u003cmsub>\u003cmi>V\u003c/mi>\u003cmi>E\u003c/mi>\u003c/msub>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">V_P = V_G + V_E\u003c/annotation>\u003c/semantics>\u003c/math>, so \u003cmath class=\"gen-m\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmi>V\u003c/mi>\u003cmi>G\u003c/mi>\u003c/msub>\u003cmo>=\u003c/mo>\u003cmn>3.5\u003c/mn>\u003cmo>−\u003c/mo>\u003cmn>1.1\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>2.4\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">V_G = 3.5 - 1.1 = 2.4\u003c/annotation>\u003c/semantics>\u003c/math>."}},{"id":"gen-quantitative-traits-3","type":"single","unit":"population-quantitative","topic":"quantitative-traits","practice":"3","level":"analyze","diff":2,"stimulus":"quantitative-traits-s1","q":"The F\u003csub>1\u003c/sub> and the F\u003csub>2\u003c/sub> have nearly the same mean. Why is the F\u003csub>2\u003c/sub> variance three times as large?","options":["F\u003csub>2\u003c/sub> plants differ in genotype, and F\u003csub>1\u003c/sub> plants do not","The F\u003csub>2\u003c/sub> is a larger sample, and variance grows with sample size","The F\u003csub>2\u003c/sub> grew in a more variable field than the F\u003csub>1\u003c/sub> did","New mutations build up quickly when plants are self-fertilized"],"correct":0,"why":{"correct":"All F\u003csub>1\u003c/sub> plants have one genotype. Segregation in the F\u003csub>1\u003c/sub> gametes gives many genotypes in the F\u003csub>2\u003c/sub>.","options":["Right: the F\u003csub>1\u003c/sub> plants are all heterozygous for the same genes, and their gametes mix those alleles in the F\u003csub>2\u003c/sub>.","A larger sample estimates the variance better. It does not make it larger.","All plants shared one field and season, so \u003cmath class=\"gen-m\">\u003csemantics>\u003cmrow>\u003cmsub>\u003cmi>V\u003c/mi>\u003cmi>E\u003c/mi>\u003c/msub>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">V_E\u003c/annotation>\u003c/semantics>\u003c/math> should be about the same.","One generation adds almost no mutations. The alleles came from the two lines."]}},{"id":"gen-quantitative-traits-4","type":"numeric","unit":"population-quantitative","topic":"quantitative-traits","practice":"4","level":"apply","diff":2,"stimulus":"quantitative-traits-s1","q":"What is the standard deviation of sugar content in the F\u003csub>2\u003c/sub>?","numeric":{"from":{"fn":"pow","args":[3.5,0.5]},"prob":false,"tol":0.03,"mistakes":[{"value":3.5,"why":"That is the variance, in squared units. Take the square root."},{"from":{"fn":"div","args":[3.5,2]},"why":"Take the square root of the variance. Do not halve it.","value":1.75}],"answer":1.87082869339},"why":{"correct":"The standard deviation is the square root of the variance: \u003cmath class=\"gen-m\">\u003csemantics>\u003cmrow>\u003cmsqrt>\u003cmn>3.5\u003c/mn>\u003c/msqrt>\u003cmo>=\u003c/mo>\u003cmn>1.87\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">\\sqrt{3.5} = 1.87\u003c/annotation>\u003c/semantics>\u003c/math> percent sugar."}},{"id":"gen-quantitative-traits-12","type":"numeric","unit":"population-quantitative","topic":"quantitative-traits","practice":"4","level":"apply","diff":2,"q":"Five leaves from one bean plant are 8, 10, 11, 12 and 14 cm long. What is the sample variance?","numeric":{"from":{"fn":"variance","args":[[8,10,11,12,14]]},"prob":false,"tol":0.02,"mistakes":[{"value":4,"why":"You divided by 5. For a sample, divide by \u003cmath class=\"gen-m\">\u003csemantics>\u003cmrow>\u003cmi>n\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>4\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">n - 1 = 4\u003c/annotation>\u003c/semantics>\u003c/math>."},{"from":{"fn":"sd","args":[[8,10,11,12,14]]},"why":"That is the standard deviation. The variance is its square.","value":2.2360679775},{"value":20,"why":"That is the sum of the squared differences. Divide it by \u003cmath class=\"gen-m\">\u003csemantics>\u003cmrow>\u003cmi>n\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">n - 1\u003c/annotation>\u003c/semantics>\u003c/math>."}],"answer":5},"why":{"correct":"The mean is 11. Squared differences: \u003cmath class=\"gen-m\">\u003csemantics>\u003cmrow>\u003cmn>9\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>0\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>+\u003c/mo>\u003cmn>9\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>20\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">9 + 1 + 0 + 1 + 9 = 20\u003c/annotation>\u003c/semantics>\u003c/math>. Divide by \u003cmath class=\"gen-m\">\u003csemantics>\u003cmrow>\u003cmi>n\u003c/mi>\u003cmo>−\u003c/mo>\u003cmn>1\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>4\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">n - 1 = 4\u003c/annotation>\u003c/semantics>\u003c/math>: \u003cmath class=\"gen-m\">\u003csemantics>\u003cmrow>\u003cmn>20\u003c/mn>\u003cmo>/\u003c/mo>\u003cmn>4\u003c/mn>\u003cmo>=\u003c/mo>\u003cmn>5\u003c/mn>\u003c/mrow>\u003cannotation encoding=\"application/x-tex\">20 / 4 = 5\u003c/annotation>\u003c/semantics>\u003c/math> square centimeters."}},{"id":"gen-quantitative-traits-14","type":"single","unit":"population-quantitative","topic":"quantitative-traits","practice":"3","level":"analyze","diff":3,"q":"Two true-breeding lines of beans are both 60 cm tall. Their F\u003csub>1\u003c/sub> is 60 cm tall. In the F\u003csub>2\u003c/sub> some plants are 40 cm and some are 80 cm. What is the best explanation?","options":["The lines have different height alleles that add up to the same total","The lines have the same height alleles, and the F\u003csub>2\u003c/sub> spread comes from soil","One gene with incomplete dominance sets the height in both of the lines","The F\u003csub>1\u003c/sub> plants were not true hybrids, so some lines were mixed up"],"correct":0,"why":{"correct":"The same phenotype can come from different genotypes. F\u003csub>2\u003c/sub> plants outside the range of both parents show that each line had adding alleles the other lacked.","options":["Right: for example \u003ci>AA bb\u003c/i> and \u003ci>aa BB\u003c/i>. The F\u003csub>2\u003c/sub> can collect all or none of the adding alleles.","Then the F\u003csub>1\u003c/sub> would vary as much as the F\u003csub>2\u003c/sub>. New heights appeared only after segregation.","With one gene, two true-breeding lines of equal height would have one genotype, and the F\u003csub>2\u003c/sub> would not spread.","Nothing in the F\u003csub>1\u003c/sub> suggests it. The wide F\u003csub>2\u003c/sub> is what segregation predicts."]}},{"id":"gen-quantitative-traits-17","type":"single","unit":"population-quantitative","topic":"quantitative-traits","practice":"1","level":"apply","diff":2,"q":"Cuttings of a single potato plant are grown in a hillside field, and their yields differ a lot. What is the genetic variance among these plants?","options":["Zero, because all the plants have the same genotype","High, because yield in potatoes depends on many genes","Equal to the environmental variance in that field","Impossible to know without first crossing the plants"],"correct":0,"why":{"correct":"Genetic variance measures differences in genotype between individuals. A trait can depend on many genes and still have no genetic variance in a group of clones.","options":["Right: they are clones, so every difference between them is environmental.","The number of genes does not matter if no plant differs from another in any of them.","The two parts need not be equal. Here the genetic part is absent.","Cuttings are copies of one plant. No cross is needed to know that they match."]}}],"stimuli":{"quantitative-traits-s1":{"kind":"quantitative","title":"Sugar in melons","html":"\u003cdiv class=\"gen-stim-text\">Two true-breeding melon lines were crossed, and the F\u003csub>1\u003c/sub> was selfed to give the F\u003csub>2\u003c/sub>. Sugar was measured in one melon from each plant. All plants grew in the same field in the same season.\u003c/div>\u003cdiv class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Sugar content, percent by weight (invented data for practice)\">\u003ctable class=\"gen-data\">\u003ccaption>Sugar content, percent by weight (invented data for practice)\u003c/caption>\u003cthead>\u003ctr>\u003cth scope=\"col\">Group\u003c/th>\u003cth scope=\"col\">Plants\u003c/th>\u003cth scope=\"col\">Mean\u003c/th>\u003cth scope=\"col\">Variance\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\u003ctr>\u003cth scope=\"row\">Line 1\u003c/th>\u003ctd>60\u003c/td>\u003ctd>6.0\u003c/td>\u003ctd>0.9\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">Line 2\u003c/th>\u003ctd>60\u003c/td>\u003ctd>14.0\u003c/td>\u003ctd>1.3\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">F\u003csub>1\u003c/sub>\u003c/th>\u003ctd>60\u003c/td>\u003ctd>10.1\u003c/td>\u003ctd>1.1\u003c/td>\u003c/tr>\u003ctr>\u003cth scope=\"row\">F\u003csub>2\u003c/sub>\u003c/th>\u003ctd>400\u003c/td>\u003ctd>10.0\u003c/td>\u003ctd>3.5\u003c/td>\u003c/tr>\u003c/tbody>\u003c/table>\u003c/div>\u003cp class=\"gen-small gen-stim-src\">Data made up for practice.\u003c/p>"}}}</script>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/lesson.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script src="../../assets/premium.js" defer></script>
+<script>window.GenSection = 'learn'; window.GenBase = '../';</script>
+<script src="../assets/gen-curriculum.js" defer></script>
+<script src="../assets/gen-core.js" defer></script>
+<script src="../assets/gen-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/gen-expr.js" defer></script>
+<script src="../assets/gen-math.js" defer></script>
+<script src="../assets/gen-calc.js" defer></script>
+<script src="../assets/gen-grade.js" defer></script>
+<script src="../assets/gen-questions.js" defer></script>
+<script src="../assets/gen-lesson.js" defer></script>
+<script src="../assets/gen-toc.js" defer></script>
+</body>
+</html>

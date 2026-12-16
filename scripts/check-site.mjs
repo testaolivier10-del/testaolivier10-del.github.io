@@ -12,6 +12,7 @@ import { premiumCourse } from './vault/rules.mjs';
 import { isSearchHidden } from './lib/app-pages.mjs';
 import { COURSES as COURSE_REGISTRY } from './lib/courses.mjs';
 
+const SITEMAP_HOLD = new Set(JSON.parse(readFileSync(new URL('./sitemap-hold.json', import.meta.url), 'utf8')).hold);
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 let failures = 0;
 
@@ -807,6 +808,11 @@ if (existsSync(sitemapForCoverage)) {
     }
     if (premiumCourse(path.slice(1), body)) {
       if (listed.has(path)) fail(`sitemap.xml: lists ${path}, a Premium lesson served as a noindex stub. Run scripts/build-sitemap.mjs`);
+      continue;
+    }
+    // Nor a new course held out until its pages have depth (scripts/sitemap-hold.json, read by build-sitemap.mjs).
+    if (SITEMAP_HOLD.has(path.split('/')[1])) {
+      if (listed.has(path)) fail(`sitemap.xml: lists ${path}, held out by scripts/sitemap-hold.json. Run scripts/build-sitemap.mjs`);
       continue;
     }
     if (!listed.has(path) && !listed.has(path.replace(/index\.html$/, ''))) {

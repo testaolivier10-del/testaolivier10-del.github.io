@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Updating the odds: conditional… — Genetics Notes | LevlPrep</title>
+<meta name="description" content="On the last page you worked out that the healthy sister of an affected man is a carrier with chance 2/3. Now add a fact.">
+<link rel="canonical" href="https://levlprep.com/genetics/notes/conditional-probability.html">
+<meta property="og:title" content="Updating the odds: conditional… — Genetics Notes | LevlPrep">
+<meta property="og:description" content="On the last page you worked out that the healthy sister of an affected man is a carrier with chance 2/3. Now add a fact.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/genetics/notes/conditional-probability.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/genetics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/gen.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/genetics/notes/conditional-probability.html#reading",
+      "name": "Updating the odds: conditional probability",
+      "url": "https://levlprep.com/genetics/notes/conditional-probability.html",
+      "description": "On the last page you worked out that the healthy sister of an affected man is a carrier with chance 2/3. Now add a fact.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "updating the odds: conditional probability explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/genetics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Genetics",
+          "item": "https://levlprep.com/genetics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Pedigrees",
+          "item": "https://levlprep.com/genetics/chapters/pedigrees.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Updating the odds: conditional probability: notes",
+          "item": "https://levlprep.com/genetics/notes/conditional-probability.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="gen" data-topic="conditional-probability" data-unit="pedigrees">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="genetics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="gen-crumb gen-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Genetics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/pedigrees.html">Pedigrees</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">Updating the odds: conditional probability: notes</span></nav>
+<p class="issue">Chapter 3 <i></i> Topic 3.4</p>
+<h1 class="deck bk-title" id="r3Title">Updating the odds: <span>conditional probability</span></h1>
+<p class="hand gen-nav-ref">work every cross yourself</p>
+<div class="hero-ctas"><a class="btn-chan" href="../lessons/conditional-probability.html">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/genetics/notes/conditional-probability.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta gen-nav-ref"><span class="bk-small">5 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="conditional-probability">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/genetics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="genetics">
+  <button type="button" class="tb-toc-btn" aria-controls="gen-rail" aria-expanded="false">&#9776; Chapter 3 contents</button>
+  <aside class="tb-rail gen-nav-ref bk-rail" id="gen-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/mendel-probability.html"><span class="bk-toc-n">2</span>Mendel, probability and chi-square</a>
+    <a class="bk-toc-chap" href="../chapters/pedigrees.html"><span class="bk-toc-chap-n">3</span><span><b>Pedigrees</b><small>4 topics</small></span></a>
+    <div class="gen-toc-prog" data-toc-prog="pedigrees"><div class="tb-progress-row"><span><b>0</b> of 4 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li data-toc-t="reading-pedigrees"><a href="reading-pedigrees.html"><span class="bk-toc-n">3.1</span>Reading a pedigree</a></li><li data-toc-t="autosomal-pedigrees"><a href="autosomal-pedigrees.html"><span class="bk-toc-n">3.2</span>Autosomal recessive and dominant pedigrees</a></li><li data-toc-t="pedigree-probability"><a href="pedigree-probability.html"><span class="bk-toc-n">3.3</span>Probability in pedigrees</a></li><li class="current" data-toc-t="conditional-probability"><a href="#main" aria-current="page"><span class="bk-toc-n">3.4</span>Updating the odds: conditional probability</a><div class="bk-toc-onpage"><p>On this page</p><a href="#count-women-not-fractions">Count women, not fractions</a><a href="#the-same-thing-as-a-table">The same thing as a table</a><a href="#more-children-more-evidence">More children, more evidence</a><a href="#tests-that-are-not-perfect">Tests that are not perfect</a><a href="#conditions-that-start-late">Conditions that start late</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/beyond-mendel.html"><span class="bk-toc-n">4</span>Beyond Mendel</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="gen-prose bk-prose">
+<p>On the last page you worked out that the healthy sister of an affected man is a <a class="gl" href="../notes/reading-pedigrees.html" data-c="carrier">carrier</a> with chance 2/3. Now add a fact. Her partner is a known carrier, and they have two healthy children. Is the chance still 2/3? Most people say yes, since her <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="genotype">genotype</a> has not changed. But what you <b>know</b> has changed, and a chance describes what you know. This page shows how to update it.</p>
+
+<h2 id="count-women-not-fractions">Count women, not fractions</h2>
+<p>Picture 48 women in her position. Each one is the healthy sister of an affected man, and each has two children with a known carrier.</p>
+<figure id="fig-women"  class="gen-figure"><div class="gen-figimg" data-fig="conditional-probability-women"><img src="../figures/conditional-probability-women.svg" alt="Forty eight women, each the healthy sister of an affected man and each with two children by a known carrier. Thirty two are carriers and sixteen are not. Of the thirty two carriers, eighteen have two healthy children and fourteen, drawn in dashed gray, have an affected child. All sixteen others have two healthy children. Among the thirty four women left, eighteen are carriers, which is nine seventeenths." width="640" height="563" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> The healthy children remove 14 carriers from the picture, and none of the women who are not carriers. <span class="gen-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>Of the 48, 32 are carriers. A carrier and her carrier partner have two healthy children with chance <math class="gen-m"><semantics><mrow><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>×</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>=</mo><mfrac><mn>9</mn><mn>16</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{3}{4} \times \frac{3}{4} = \frac{9}{16}</annotation></semantics></math>, so that is 18 of the 32. The 16 women who are not carriers all have healthy children. Our woman has two healthy children, so she is one of the 18 + 16 = 34. Of those, 18 are carriers: <math class="gen-m"><semantics><mrow><mfrac><mn>18</mn><mn>34</mn></mfrac><mo>=</mo><mfrac><mn>9</mn><mn>17</mn></mfrac></mrow><annotation encoding="application/x-tex">\frac{18}{34} = \frac{9}{17}</annotation></semantics></math>, about 0.53.</p>
+<p>The evidence fits both explanations, and it fits "not a carrier" better. So the chance has moved from 0.67 to 0.53.</p>
+
+<h2 id="the-same-thing-as-a-table">The same thing as a table</h2>
+<p>A table does this with fractions in place of women. It has one column for each explanation and four rows.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th></th><th>Carrier</th><th>Not a carrier</th></tr></thead>
+<tbody>
+<tr><th>Prior: the chance before the new evidence</th><td>2/3</td><td>1/3</td></tr>
+<tr><th>Conditional: the chance of the evidence if this is true</th><td>3/4 × 3/4 = 9/16</td><td>1</td></tr>
+<tr><th>Joint: prior × conditional</th><td>2/3 × 9/16 = 3/8</td><td>1/3 × 1 = 1/3</td></tr>
+<tr><th>Posterior: joint ÷ sum of the joints</th><td>(9/24) ÷ (17/24) = 9/17</td><td>(8/24) ÷ (17/24) = 8/17</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>The <b><span class="gl" tabindex="0" data-c="prior-probability">prior probability</span></b> is what you knew before. The priors add to 1.</li>
+<li>The <b><span class="gl" tabindex="0" data-c="conditional-probability">conditional probability</span></b> is the chance of the evidence, supposing that the explanation at the top of the column is true. This row does not have to add to 1.</li>
+<li>The joint probability is the chance that both are true, so multiply.</li>
+<li>The <b><span class="gl" tabindex="0" data-c="posterior-probability">posterior probability</span></b> is the updated chance. Dividing by the sum makes the last row add to 1 again.</li>
+</ul>
+<p>The rule behind the table is called <b><span class="gl" tabindex="0" data-c="bayes-theorem">Bayes' theorem</span></b>. You have used it once already: the 2/3 itself came from dividing 1/2 by 3/4, after "she is healthy" ruled out <i>aa</i>.</p>
+
+<h2 id="more-children-more-evidence">More children, more evidence</h2>
+<figure id="fig-curve"  class="gen-figure"><div class="gen-figimg" data-fig="conditional-probability-curve"><img src="../figures/conditional-probability-curve.svg" alt="A graph for a woman whose brother is affected and whose partner is a known carrier. The chance that she is a carrier starts at two thirds with no children. It falls with each healthy child: 0.60 after one, 0.53 after two, 0.46 after three, and about 0.10 after ten. It never reaches zero." width="640" height="542" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> The chance falls with each healthy child and never reaches zero. One affected child would send it straight to 1. <span class="gen-credit">LevlPrep original diagram.</span></figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: five healthy children.</b> Same woman, same partner, five children, all healthy. What is the chance that she is a carrier? What is the chance that a sixth child is affected?</p>
+<p><b>1. Prior.</b> 2/3 and 1/3.</p>
+<p><b>2. Conditional.</b> Carrier: <math class="gen-m"><semantics><mrow><mo stretchy="false">(</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><msup><mo stretchy="false">)</mo><mn>5</mn></msup><mo>=</mo><mfrac><mn>243</mn><mn>1024</mn></mfrac></mrow><annotation encoding="application/x-tex">(\frac{3}{4})^{5} = \frac{243}{1024}</annotation></semantics></math>, about 0.237. Not a carrier: 1.</p>
+<p><b>3. Joint.</b> <math class="gen-m"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>×</mo><mn>0.237</mn><mo>=</mo><mn>0.158</mn></mrow><annotation encoding="application/x-tex">\frac{2}{3} \times 0.237 = 0.158</annotation></semantics></math> and <math class="gen-m"><semantics><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>×</mo><mn>1</mn><mo>=</mo><mn>0.333</mn></mrow><annotation encoding="application/x-tex">\frac{1}{3} \times 1 = 0.333</annotation></semantics></math>.</p>
+<p><b>4. Posterior.</b> <math class="gen-m"><semantics><mrow><mn>0.158</mn><mo>÷</mo><mo stretchy="false">(</mo><mn>0.158</mn><mo>+</mo><mn>0.333</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">0.158 \div (0.158 + 0.333)</annotation></semantics></math><wbr><math class="gen-m"><semantics><mrow><mo form="infix">=</mo><mn>0.32</mn></mrow><annotation encoding="application/x-tex">= 0.32</annotation></semantics></math>.</p>
+<p><b>5. The sixth child.</b> She has to be a carrier, and then the child has to get both copies: <math class="gen-m"><semantics><mrow><mn>0.32</mn><mo>×</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mn>0.08</mn></mrow><annotation encoding="application/x-tex">0.32 \times \frac{1}{4} = 0.08</annotation></semantics></math>.</p>
+<p>Without the update you would have said <math class="gen-m"><semantics><mrow><mfrac><mn>2</mn><mn>3</mn></mfrac><mo>×</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mn>0.17</mn></mrow><annotation encoding="application/x-tex">\frac{2}{3} \times \frac{1}{4} = 0.17</annotation></semantics></math>, twice as high.</p>
+</div>
+<p>If the partner were affected, <i>aa</i>, each healthy child would count for more. A carrier would then have a healthy child with chance 1/2, not 3/4. This is a <a class="gl" href="../notes/testcrosses.html" data-c="testcross">testcross</a>, read as evidence.</p>
+
+<h2 id="tests-that-are-not-perfect">Tests that are not perfect</h2>
+<p>Many carrier tests look for the common <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="allele">alleles</a> of a gene and miss the rare ones. A negative result then lowers the chance without removing it.</p>
+<div class="worked">
+<p><b>Worked problem: a negative test.</b> In one population 1 person in 30 is a carrier of a <a class="gl" href="../notes/one-gene-crosses.html" data-c="recessive-allele">recessive</a> condition. A test finds 85% of carriers. It is never positive in a person who is not a carrier. Lena has no family history, and her test is negative. What is the chance that she is a carrier?</p>
+<p><b>1. Prior.</b> Carrier 1/30, not a carrier 29/30.</p>
+<p><b>2. Conditional.</b> The evidence is a negative result. Carrier: 15% are missed, so 0.15. Not a carrier: 1.</p>
+<p><b>3. Joint.</b> <math class="gen-m"><semantics><mrow><mfrac><mn>1</mn><mn>30</mn></mfrac><mo>×</mo><mn>0.15</mn><mo>=</mo><mn>0.005</mn></mrow><annotation encoding="application/x-tex">\frac{1}{30} \times 0.15 = 0.005</annotation></semantics></math> and <math class="gen-m"><semantics><mrow><mfrac><mn>29</mn><mn>30</mn></mfrac><mo>×</mo><mn>1</mn><mo>=</mo><mn>0.967</mn></mrow><annotation encoding="application/x-tex">\frac{29}{30} \times 1 = 0.967</annotation></semantics></math>.</p>
+<p><b>4. Posterior.</b> <math class="gen-m"><semantics><mrow><mn>0.005</mn><mo>÷</mo><mn>0.972</mn><mo>=</mo><mn>0.0051</mn></mrow><annotation encoding="application/x-tex">0.005 \div 0.972 = 0.0051</annotation></semantics></math>, about 1 in 194.</p>
+</div>
+<p>Note what the 15% is. It is the chance of a negative result <b>if</b> she is a carrier. It is not the chance that she is a carrier if the result is negative. Turning a conditional probability around like this is the most common mistake on this topic.</p>
+
+<h2 id="conditions-that-start-late">Conditions that start late</h2>
+<p>Huntington disease is <a class="gl" href="../notes/autosomal-pedigrees.html" data-c="autosomal-dominant">autosomal dominant</a>, and signs usually begin in the thirties or forties. A child of an affected parent has the allele with chance 1/2 at birth. Each year without signs is evidence against it, because some people with the allele would have shown signs by then. The table is the same. The conditional probability in the first column is the share of people with the allele who have no signs at that age. (A genetic test can answer the question directly, and some people choose not to have it.)</p>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Stopping at the joint probability.</b> Divide by the sum. Check that the posteriors add to 1.</li>
+<li><b>Putting 3/4 in the "not a carrier" column.</b> If she is not a carrier, no child can be affected, so the chance of healthy children is 1.</li>
+<li><b>Updating when both parents are known carriers.</b> There is nothing left to learn. The next child has a chance of 1/4.</li>
+<li><b>Giving the posterior as the risk for the child.</b> Multiply by the chance of passing the allele on.</li>
+</ul>
+
+    </article>
+    <p class="gen-report-page gen-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="genetics" data-report-question="notes:conditional-probability">Report a problem</button></p>
+    <nav class="tb-chapter-nav gen-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="pedigree-probability.html"><span>&larr; Previous topic</span><b>Probability in pedigrees</b></a><a class="tb-chapter-link next" href="dominance-multiple-alleles.html"><span>Next topic &rarr;</span><b>Dominance types and multiple alleles</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/conditional-probability.html">Practice this lesson &rarr;</a></div></aside>
+</div>
+<footer class="gen-foot xshell">
+  <p class="gen-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="gen-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="genetics" data-report-question="notes:conditional-probability">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.GenSection = 'learn'; window.GenBase = '../';</script>
+<script src="../assets/gen-curriculum.js" defer></script>
+<script src="../assets/gen-core.js" defer></script>
+<script src="../assets/gen-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/gen-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>
