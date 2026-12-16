@@ -48,8 +48,8 @@ covering gene *A*.
   agreed with my own solver every time once the motion ended.
 - Wrong answer, hints and "Show the answer" for each type at 390 and 1440: the result is in view, and the boxes open above it.
 - Keyboard order, Enter and Space, spoken names, live text, the picture's description.
-- CPU slowed 4 times, every job and a broken gene: median frame 17 ms; 95th percentile 17 ms at 390 and 17 to 33 ms at
-  1440; longest single frame 67 ms. No GPU here.
+- CPU slowed 4 times, every job and a broken gene: median frame 17 ms; 95th percentile 17 to 33 ms at 390 and
+  1440; longest single frame 100 ms, over two runs. No GPU here.
 
 ## Left
 - Not tested: a real phone, Safari or Firefox, a real screen reader, students.
