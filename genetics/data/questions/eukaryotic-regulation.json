@@ -1,0 +1,728 @@
+{
+ "stimuli": {
+  "eukaryotic-regulation-s1": {
+   "kind": "quantitative",
+   "title": "A deletion series in two cell lines",
+   "invented": true,
+   "text": "The mouse gene <i>Ggt4</i> is transcribed in liver and not in kidney. Pieces of the DNA upstream of it, each ending at +50, are fused to a luciferase reporter and put into a mouse liver cell line and a mouse kidney cell line. Light is reported in relative units, scaled so that the longest construct gives 100 in liver. Two extra constructs change where one interval sits instead of removing it.",
+   "table": {
+    "caption": "Reporter light from eight constructs, relative units (invented data for practice)",
+    "cols": [
+     "Construct",
+     "Liver line",
+     "Kidney line"
+    ],
+    "rows": [
+     [
+      "&minus;2,400 to +50",
+      "100",
+      "4"
+     ],
+     [
+      "&minus;1,600 to +50",
+      "98",
+      "5"
+     ],
+     [
+      "&minus;1,100 to +50",
+      "96",
+      "62"
+     ],
+     [
+      "&minus;700 to +50",
+      "12",
+      "9"
+     ],
+     [
+      "&minus;120 to +50",
+      "6",
+      "5"
+     ],
+     [
+      "Full, with &minus;1,100 to &minus;700 flipped end for end",
+      "92",
+      "5"
+     ],
+     [
+      "Full, with &minus;1,100 to &minus;700 moved 3 kb past the reporter",
+      "88",
+      "6"
+     ],
+     [
+      "Full, with the promoter at &minus;120 to +50 flipped end for end",
+      "3",
+      "3"
+     ]
+    ]
+   }
+  },
+  "eukaryotic-regulation-s2": {
+   "kind": "quantitative",
+   "title": "Opening the chromatin in the wrong cell",
+   "invented": true,
+   "text": "Both cell lines carry the full &minus;2,400 to +50 construct. Each is grown with and without a drug that blocks histone deacetylases, so acetyl groups build up on histone tails. Access at the &minus;1,100 to &minus;700 interval is scored by how readily a nuclease cuts there.",
+   "table": {
+    "caption": "Light, access and acetylation, with and without the drug (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Light",
+     "Nuclease access at &minus;1,100 to &minus;700",
+     "Histone acetylation there"
+    ],
+    "rows": [
+     [
+      "Liver, untreated",
+      "100",
+      "easy",
+      "high"
+     ],
+     [
+      "Liver, with the drug",
+      "105",
+      "easy",
+      "high"
+     ],
+     [
+      "Kidney, untreated",
+      "4",
+      "poor",
+      "low"
+     ],
+     [
+      "Kidney, with the drug",
+      "48",
+      "easy",
+      "high"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-eukaryotic-regulation-1",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "eukaryotic-regulation-s1",
+   "q": "Which interval holds the enhancer that makes this gene liver-specific?",
+   "options": [
+    "&minus;1,100 to &minus;700",
+    "&minus;2,400 to &minus;1,600",
+    "&minus;1,600 to &minus;1,100",
+    "&minus;120 to +50"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Compare neighboring rows. Dropping from &minus;1,100 to &minus;700 is the step where the liver signal falls from 96 to 12, so the piece that was removed, &minus;1,100 to &minus;700, is what was raising it in liver cells.",
+    "options": [
+     "Right: the step that costs the liver signal names the interval that was supplying it.",
+     "Removing this interval leaves liver at 98 and kidney at 5, so it does little in either cell.",
+     "Removing this interval raises kidney from 5 to 62 and leaves liver alone, which is what a silencer does.",
+     "This is the promoter, and on its own it gives only 6 and 5."
+    ]
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-2",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "eukaryotic-regulation-s1",
+   "q": "In kidney cells the longest construct gives 4 units and the &minus;1,100 construct gives 62. What does that comparison identify?",
+   "options": [
+    "A silencer somewhere between &minus;1,600 and &minus;1,100",
+    "An enhancer somewhere between &minus;1,600 and &minus;1,100",
+    "A second promoter near &minus;1,600 used in kidney cells",
+    "An insulator that keeps the liver enhancer away from the promoter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Taking a piece of DNA away made the gene go up in kidney cells, so that piece was holding transcription down there. The rise appears at the step from &minus;1,600 to &minus;1,100, which places the element in that interval.",
+    "options": [
+     "Right: removing it raises expression, which is the signature of a silencer.",
+     "Removing an enhancer lowers expression. This removal raised it.",
+     "A second promoter would add light, not remove it, and the construct with the promoter alone is low in both lines.",
+     "An insulator blocks an enhancer from reaching a promoter, so removing one would raise the liver signal, not the kidney signal."
+    ]
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-3",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "eukaryotic-regulation-s1",
+   "q": "In the liver line, by how many times does the light fall when the construct is shortened from &minus;1,100 to &minus;700?",
+   "why": {
+    "correct": "Divide the larger reading by the smaller: $\\frac{96}{12} = 8$. The enhancer in that interval is worth about eightfold in liver cells, measured against what is left behind."
+   },
+   "numeric": {
+    "prob": false,
+    "from": {
+     "fn": "div",
+     "args": [
+      96,
+      12
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 84,
+      "why": "That is the difference in relative units. \"By how many times\" asks for a ratio, so divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        96,
+        6
+       ]
+      },
+      "why": "16 compares the enhancer construct with the bare promoter. The question asks about one step of the series, from 96 to 12."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-4",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "eukaryotic-regulation-s1",
+   "q": "Select every conclusion supported by the three constructs in which a piece was moved or flipped rather than removed.",
+   "options": [
+    "The &minus;1,100 to &minus;700 piece works in either orientation",
+    "The &minus;1,100 to &minus;700 piece works from past the end of the reporter",
+    "The promoter at &minus;120 to +50 depends on its orientation",
+    "The &minus;1,100 to &minus;700 piece is itself a promoter",
+    "The silencer stops working once the upstream piece is flipped",
+    "The promoter at &minus;120 to +50 raises the kidney line when it is flipped"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Flipping the upstream piece costs almost nothing (92 against 96) and moving it 3 kb past the reporter costs almost nothing (88). Flipping the promoter drops the signal to 3 in both lines. Those three results are the standard way of telling an enhancer from a promoter, and the same data rule out calling the upstream piece a promoter.",
+    "options": [
+     "Supported: 92 against 96 is no real difference.",
+     "Supported: 88 of 96 survives the move past the reporter.",
+     "Supported: flipping the promoter leaves 3 units in both lines.",
+     "Ruled out by the same data: a promoter loses its activity when flipped, and this piece does not.",
+     "The kidney readings stay at 5 and 6 in those constructs, so the silencer is still working.",
+     "The flipped-promoter construct gives 3 in kidney, which is lower than 4, not higher."
+    ]
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-5",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "eukaryotic-regulation-s1",
+   "q": "The &minus;120 to +50 construct still gives 6 units in liver and 5 in kidney. Why is it not zero?",
+   "options": [
+    "A promoter gets a low, untargeted level of transcription without help from other elements",
+    "The reporter protein is made in these cells from a gene of their own",
+    "Luciferase light is measured against a background that the instrument leaves in",
+    "The flipped-promoter construct shows that 6 units is the limit of the assay"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A promoter is where polymerase starts, so some transcription happens there whatever the distant elements are doing. That low level is the baseline the rest of the series is read against, which is why 12 units counts as low and 96 as high.",
+    "options": [
+     "Right: the promoter supplies a floor, and enhancers and silencers move the gene away from it.",
+     "Luciferase is a firefly enzyme, which is the reason it is used as a reporter in mouse cells.",
+     "The flipped-promoter construct reaches 3, below 6, so 6 is not a floor set by the instrument.",
+     "The flipped construct gives 3, which shows that readings below 6 are measurable."
+    ]
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-6",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which test most directly separates an enhancer from a promoter?",
+   "options": [
+    "Flip the piece end for end and see whether it still works",
+    "Delete the piece from the construct and see whether transcription of the reporter falls in both cell lines",
+    "Put the piece into two cell types and compare the signal",
+    "Measure whether a transcription factor binds the piece"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A promoter points: polymerase sets off from it in one direction, so reversing it destroys its function. An enhancer gathers proteins that loop to a promoter, so reversing it changes nothing. Deleting either one lowers transcription, so deletion alone does not separate them.",
+    "options": [
+     "Right: orientation matters to a promoter and not to an enhancer.",
+     "Both kinds of element lower transcription when deleted.",
+     "Enhancers and promoters can both be tissue-specific, so this does not separate them.",
+     "Factors bind both, and binding does not say which role the sequence plays."
+    ]
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-7",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why do eukaryotes rarely coordinate genes the way a bacterial operon does?",
+   "options": [
+    "Protein genes have their own promoter and mRNA, so coordination comes from shared transcription factors",
+    "Eukaryotic RNA polymerase transcribes one gene per cell cycle",
+    "Eukaryotic genes are too far apart in the genome for one mRNA to reach",
+    "Eukaryotic mRNA is spliced, so a transcript covering two genes would lose one of them"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One promoter per gene means one switch per gene. Genes that have to come on together, such as a set used in red blood cell precursors, share binding sites for the same activators instead of sharing a promoter.",
+    "options": [
+     "Right: shared factors, not a shared transcript.",
+     "A gene can be transcribed many times in one cell cycle.",
+     "Distance is not the obstacle; enhancers act across far greater distances than that.",
+     "Splicing removes introns and joins exons; it would not single out a gene from a two-gene transcript."
+    ]
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-8",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A strong enhancer sits 40 kb from gene A and 60 kb from gene B, and it raises only gene A. An insulator has been mapped in the region. Where is it?",
+   "options": [
+    "Between the enhancer and gene B",
+    "Between the enhancer and gene A",
+    "Inside the promoter of gene B",
+    "On the far side of gene A from the enhancer"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An insulator blocks an enhancer from reaching across it. Gene B is the one that fails to respond, so the block has to lie on the path from the enhancer to gene B.",
+    "options": [
+     "Right: the blocked gene is the one with the insulator in the way.",
+     "Gene A does respond, so nothing is blocking that path.",
+     "An insulator works by sitting between an enhancer and a promoter, not by occupying the promoter.",
+     "Past gene A there is nothing left between the enhancer and either gene."
+    ]
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-9",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does a coactivator do that an activator does not?",
+   "options": [
+    "It bridges from the bound activator to the machinery at the promoter without binding DNA sequence itself",
+    "It binds a second DNA sequence beside the activator’s site",
+    "It cuts the DNA so that the loop can form",
+    "It carries the activator from the cytoplasm into the nucleus"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The activator supplies the sequence specificity by binding the enhancer. The coactivator is a large complex with no sequence of its own to recognize; it is recruited by the bound activator and reaches the promoter machinery, often bringing histone-acetylating enzymes with it.",
+    "options": [
+     "Right: specificity from the activator, reach from the coactivator.",
+     "If it bound its own sequence it would be a transcription factor in its own right.",
+     "No cutting is involved. The DNA bends and loops.",
+     "Import into the nucleus is a separate job done by other proteins."
+    ]
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-10",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "order",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put these events in order for a gene switched on by an enhancer in one cell type.",
+   "options": [
+    "The cell makes an activator that recognizes a sequence in the enhancer",
+    "Remodeling and acetylation leave that sequence accessible in this cell type",
+    "The activator binds its site in the enhancer",
+    "A coactivator complex is recruited to the bound activator",
+    "The DNA loops so that the complex reaches the promoter, and transcription rises"
+   ],
+   "why": {
+    "correct": "Two things have to be true before binding: the protein has to be present in that cell, and the site has to be reachable. Binding then brings the coactivator, and the loop puts it in contact with the promoter. Reversing the first two steps is tempting, but a factor cannot open a site it has not bound, and the opening here comes first."
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-11",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 3,
+   "q": "A sequence matches an activator’s binding site perfectly, and that activator is present in the cell, yet the nearby gene is silent. What is the most likely explanation?",
+   "options": [
+    "The sequence is wrapped in closed chromatin, so the activator has no access to it",
+    "The activator binds the sequence but fails to recruit a coactivator anywhere in this organism",
+    "The sequence is too close to the promoter to work as an enhancer",
+    "The gene has no promoter of its own"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Packaging decides what is available. A sequence buried in a nucleosome-dense, unacetylated region is not reachable, however good the match and however much factor is around. Testing it means asking whether a nuclease cuts there.",
+    "options": [
+     "Right: access comes before binding.",
+     "Coactivators are general, so a failure of that kind would silence a great many genes at once.",
+     "Enhancers work close to a promoter as well as far from it.",
+     "A gene that is transcribed in some other cell type has a promoter."
+    ]
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-12",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The human gene <i>BCL11A</i> holds its own enhancer inside its second intron, used in red blood cell precursors and not in other cells (Bauer et al., <i>Science</i> 342:253, 2013). What does that tell you about where enhancers can sit?",
+   "options": [
+    "An enhancer can lie inside an intron of the gene it controls",
+    "An enhancer has to lie upstream of the promoter it acts on",
+    "An enhancer inside an intron is transcribed into the mRNA and acts there",
+    "An enhancer inside an intron works in each cell type that transcribes the gene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Position is loose. Enhancers turn up upstream, downstream and inside introns, including introns of their own target gene, because what matters is that the loop can bring their proteins to the promoter.",
+    "options": [
+     "Right: inside its own intron is a real and common position.",
+     "Downstream and intronic enhancers are both well documented.",
+     "The intron is removed from the mRNA, and the enhancer acts as DNA, not as RNA.",
+     "This one works in red cell precursors and not in other cells, which is the point of it."
+    ]
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-13",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "eukaryotic-regulation-s2",
+   "q": "What does the kidney row with the drug add to the picture?",
+   "options": [
+    "Access at the enhancer was part of what kept the gene low in kidney cells",
+    "The drug supplies the kidney cells with an activator that they do not make for themselves",
+    "The silencer in this construct is removed by the drug",
+    "Kidney cells use a different promoter for this gene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The drug changes acetylation, access turns from poor to easy, and the light rises twelvefold. Acetylation is not an activator, so the result says that closed chromatin at the enhancer was part of the reason kidney cells kept the gene low.",
+    "options": [
+     "Right: open the region and expression rises, so access was limiting.",
+     "A deacetylase inhibitor changes histone marks, not the set of transcription factors a cell makes.",
+     "The construct is unchanged. Drugs do not delete DNA from it.",
+     "Both lines carry the same construct with one promoter in it."
+    ]
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-14",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "eukaryotic-regulation-s2",
+   "q": "By how many times does the drug raise the light in the kidney line?",
+   "why": {
+    "correct": "$\\frac{48}{4} = 12$. The rise is large but it still leaves the kidney line at about half the liver level, which is the detail that matters for the next question."
+   },
+   "numeric": {
+    "prob": false,
+    "from": {
+     "fn": "div",
+     "args": [
+      48,
+      4
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 44,
+      "why": "That is the difference in relative units. \"By how many times\" asks for a ratio, so divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        105,
+        100
+       ]
+      },
+      "why": "That is what the drug does in the liver line, which is almost nothing. The question asks about kidney."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-15",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "eukaryotic-regulation-s2",
+   "q": "With the drug, the kidney line reaches 48 while the liver line sits at 105. What does the gap of about half suggest?",
+   "options": [
+    "Access was one limit in kidney cells and something else, such as a missing activator, is a second",
+    "The drug has not finished working, and a longer treatment would close the gap",
+    "The liver line carries more copies of the construct than the kidney line",
+    "Luciferase is less stable in kidney cells than in liver cells"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Removing one limit moved the kidney line a long way and not the whole way. The straightforward reading is that two things differ between the cell types: how open the enhancer is, and which proteins are available to bind it once it is open.",
+    "options": [
+     "Right: a partial rescue points to more than one difference.",
+     "Possible in principle, but the data give no support for it and the access score is already as high as the liver line’s.",
+     "Copy number would change the untreated readings in proportion too, and the liver line is 25 times the kidney line untreated, not 2 times.",
+     "Protein stability would lower every kidney reading by the same factor, including the drug-treated one."
+    ]
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-16",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "eukaryotic-regulation-s2",
+   "q": "Select every statement these four rows support.",
+   "options": [
+    "Histone acetylation at this interval goes with easy nuclease access",
+    "The liver line already has this interval open, so the drug adds little",
+    "Acetylation is sufficient on its own to give the full liver level in any cell",
+    "The drug removes the silencer from the construct in kidney cells"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The two go together in all four rows: high acetylation with easy access, low with poor. The liver line starts open and barely moves, from 100 to 105. The third statement is contradicted, since the treated kidney line reaches 48 rather than about 100.",
+    "options": [
+     "Supported: the two columns agree in every row.",
+     "Supported: 100 to 105 is a small change in a line that was open to begin with.",
+     "Contradicted: the treated kidney line stops at 48.",
+     "The construct is the same throughout; a drug that changes histone marks does not cut DNA out of it."
+    ]
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-17",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes firefly luciferase a useful reporter in mouse cells?",
+   "options": [
+    "Mouse cells do not make it, and its light is easy to measure",
+    "It is the enzyme whose promoter is under study",
+    "Mouse cells make it at a steady, known rate of their own",
+    "It changes color when a transcription factor binds the construct"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A reporter has to come from the construct and nowhere else, so that the signal measures the piece of DNA fused to it, and it has to be easy to read out. A firefly enzyme in a mouse cell meets both conditions.",
+    "options": [
+     "Right: no background from the cell, and a signal you can read in seconds.",
+     "The promoter under study is fused to the reporter; the reporter itself is a foreign gene.",
+     "If mouse cells made it at a steady rate, their own signal would swamp the construct’s.",
+     "The light comes from the amount of enzyme made, not from a color change on binding."
+    ]
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-18",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A deletion series gives 80 units for the &minus;3,000 construct, 240 for the &minus;2,000 construct and 30 for the &minus;900 construct, all in the same cell line. Make the interpretation specific.",
+   "specific": {
+    "frame": "The interval from &minus;3,000 to &minus;2,000 holds ___, because removing it ___. The interval from &minus;2,000 to &minus;900 holds ___, because removing it ___.",
+    "slots": {
+     "first": {
+      "label": "What the far interval holds",
+      "options": [
+       "a silencer",
+       "an enhancer",
+       "a second promoter"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Removing an enhancer lowers the reading, and this removal raised it.",
+       "2": "A second promoter would add signal, so removing it would lower the reading."
+      }
+     },
+     "firstWhy": {
+      "label": "The evidence for it",
+      "options": [
+       "raised the reading from 80 to 240",
+       "lowered the reading from 240 to 30",
+       "left the reading unchanged"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the next step of the series, not this one.",
+       "2": "The reading changed by a factor of three, which is not unchanged."
+      }
+     },
+     "second": {
+      "label": "What the near interval holds",
+      "options": [
+       "an enhancer",
+       "a silencer",
+       "an insulator"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Removing a silencer raises the reading, and this removal lowered it.",
+       "2": "An insulator would be shown by a change in which gene an enhancer reaches, which this series does not test."
+      }
+     },
+     "secondWhy": {
+      "label": "The evidence for it",
+      "options": [
+       "lowered the reading from 240 to 30",
+       "raised the reading from 80 to 240",
+       "lowered the reading from 80 to 30"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is the first step of the series.",
+       "2": "Compare neighboring constructs: the step before this one ends at 240, not 80."
+      }
+     }
+    },
+    "model": "The interval from &minus;3,000 to &minus;2,000 holds a silencer, because removing it raised the reading from 80 to 240. The interval from &minus;2,000 to &minus;900 holds an enhancer, because removing it lowered the reading from 240 to 30."
+   },
+   "why": {
+    "correct": "Each row is compared with the row just above it, so each change belongs to the interval that was dropped at that step. Reading the longest construct against the shortest hides the silencer completely, since 80 and 30 differ only a little."
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-19",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In the kidney line of the first data set, the full construct gives 4 units and the construct starting at &minus;1,100 gives 62. Write the setup for the factor by which the silencer lowers the reading, then give the number.",
+   "why": {
+    "correct": "The silencer is present in the 4-unit construct and absent from the 62-unit one, so it divides the reading by $\\frac{62}{4} = 15.5$. Quoting a silencer as a divider rather than a difference lets you compare it with elements measured in other cell lines and other assays."
+   },
+   "setup": {
+    "answer": "62/4",
+    "mistakes": [
+     {
+      "expr": "62-4",
+      "why": "That is the gap in relative units, which depends on how the assay was scaled. A factor is a ratio."
+     },
+     {
+      "expr": "4/62",
+      "why": "That is the reading with the silencer as a fraction of the reading without it. For \"the factor by which it lowers\", divide the larger by the smaller."
+     }
+    ],
+    "then": {
+     "prob": false,
+     "places": 2,
+     "from": {
+      "fn": "div",
+      "args": [
+       62,
+       4
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 58,
+       "why": "That subtracts rather than divides, so it reports units of light instead of a factor."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-eukaryotic-regulation-20",
+   "unit": "regulation-tools",
+   "topic": "eukaryotic-regulation",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You have narrowed a liver enhancer to 400 bp and want to know which activator binds it. Select every experiment that would help.",
+   "options": [
+    "Change a few bases in each candidate site and retest",
+    "Test whether the piece still works when it is flipped end for end in the construct and put back",
+    "Compare the 400 bp with known binding sequences of liver activators",
+    "Move the piece 3 kb past the reporter and retest"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "Mutating candidate sites asks which part of the sequence the liver signal depends on, and comparing the sequence with known binding preferences gives candidates to mutate. Flipping and moving the piece test whether it is an enhancer at all, which you already know.",
+    "options": [
+     "Helps: the site whose loss costs the signal is the one being used.",
+     "This re-tests a conclusion you already have and says nothing about which protein binds.",
+     "Helps: it narrows the list of proteins worth testing.",
+     "Also a re-test of what kind of element it is rather than of which protein binds it."
+    ]
+   }
+  }
+ ]
+}

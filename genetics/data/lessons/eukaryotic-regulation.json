@@ -1,0 +1,72 @@
+{
+ "topic": "eukaryotic-regulation",
+ "hook": "Every cell in your body carries the same DNA, and a liver cell transcribes a very different set of genes from a red blood cell precursor. There is no operon doing that. The work is done by control sequences scattered around each gene, by the proteins that read them, and by how tightly the DNA is packed, and all three can be found with one kind of experiment.",
+ "prereq": [
+  {
+   "q": "What is a nucleosome?",
+   "options": [
+    "DNA wrapped around a core of histone proteins",
+    "A loop of DNA holding a gene and its promoter",
+    "The protein complex that splices pre-mRNA"
+   ],
+   "correct": 0,
+   "why": "About 147 bp of DNA wound around an octamer of histones is the repeating unit of chromatin. How closely these units are packed decides what is reachable.",
+   "review": "dna-structure"
+  },
+  {
+   "q": "In the <i>lac</i> operon, does the operator work on its own copy of the DNA or on both copies in a partial diploid?",
+   "options": [
+    "On its own copy, because it is a site rather than a product",
+    "On both copies, because it makes a diffusible protein",
+    "On neither copy until an inducer arrives"
+   ],
+   "correct": 0,
+   "why": "A binding site acts where it sits. Enhancers and silencers are sites too, which is why a reporter construct carrying one reports on that construct.",
+   "review": "lac-mutants"
+  }
+ ],
+ "figure": {
+  "figure": "eukaryotic-regulation-loop",
+  "caption": "An enhancer gathers activators and reaches the promoter by looping. An insulator between the two blocks the reach."
+ },
+ "chain": [
+  {
+   "cause": "A cell type makes its own set of transcription factors",
+   "effect": "only some enhancers in the genome have their activators available"
+  },
+  {
+   "cause": "Remodeling and histone acetylation open some regions and leave others packed",
+   "effect": "only some sequences are reachable, however good a match they are"
+  },
+  {
+   "cause": "An activator binds an open enhancer and recruits a coactivator",
+   "effect": "the DNA loops and the complex reaches the machinery at the promoter"
+  },
+  {
+   "cause": "Silencers and insulators act on the same loop",
+   "effect": "a strong enhancer raises its target gene and not its neighbors"
+  }
+ ],
+ "ideas": [
+  "A <b>transcription factor</b> binds a sequence and changes transcription nearby. An <b>activator</b> raises it, usually through a coactivator complex.",
+  "An <b>enhancer</b> works at a distance, from either side, in either orientation. A promoter does not: flip a promoter and it fails.",
+  "A <b>silencer</b> lowers transcription at a distance; an insulator between an enhancer and a promoter blocks the reach.",
+  "<b>Chromatin remodeling</b> and histone acetylation decide what is reachable. An unreachable site is unused however well it matches.",
+  "A <b>reporter gene</b> turns all of this into numbers. Read a deletion series by comparing neighboring constructs, not by reading one row."
+ ],
+ "misconception": {
+  "wrong": "Any sequence upstream of a gene that raises transcription is part of its promoter.",
+  "right": "A promoter is where polymerase starts and it points in one direction, so flipping it destroys it. An enhancer gathers proteins and reaches the promoter by looping, so flipping it, or moving it past the end of the gene, changes almost nothing. That test is how the two are told apart."
+ },
+ "check": [
+  "gen-eukaryotic-regulation-6",
+  "gen-eukaryotic-regulation-7",
+  "gen-eukaryotic-regulation-8",
+  "gen-eukaryotic-regulation-11",
+  "gen-eukaryotic-regulation-18",
+  "gen-eukaryotic-regulation-1",
+  "gen-eukaryotic-regulation-3",
+  "gen-eukaryotic-regulation-4"
+ ],
+ "summary": "Eukaryotic genes are controlled by sequences that can sit far from the promoter: enhancers that gather activators and raise transcription, silencers that lower it, and insulators that block an enhancer from reaching across them. Enhancers work at a distance and in either orientation, which is how they are told from promoters. On top of that, chromatin remodeling and histone acetylation decide which sequences are reachable at all. Reporter constructs with pieces deleted, flipped or moved are the standard way to map every one of these."
+}
