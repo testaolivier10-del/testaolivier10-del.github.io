@@ -51,3 +51,4 @@ Batch 2 (2026-12-16): budget 6,000,000 agent tokens, stop line 5,200,000.
 | 2026-12-16 | NREMT depth review (BLOCK: upper back 9%, scald stories, monitor flags) | 267,912 | 4,741,518 |
 | 2026-12-16 | AP depth review fixes (builder, resumed; counted in full) | 522,763 | 5,264,281 |
 | 2026-12-16 | Bio/APES/Psych depth review (BLOCK: whole animals, realistic counts, a/an, neuron labels) | 261,285 | 5,525,566 |
+| 2026-12-16 | AP depth targeted recheck (PASS; resumed, counted in full) | 258,933 | 5,784,499 |
