@@ -1,0 +1,731 @@
+{
+ "stimuli": {
+  "forward-reverse-genetics-s1": {
+   "kind": "quantitative",
+   "title": "One screen, counted",
+   "invented": true,
+   "text": "A lab screens a small freshwater fish for recessive mutations that disturb fin shape. Treated males are crossed to untreated females, each F<sub>1</sub> founds a family, and within each family pairs of F<sub>2</sub> siblings are crossed. Broods are scored at the F<sub>3</sub> stage.",
+   "table": {
+    "caption": "Numbers from one round of screening (invented data for practice)",
+    "cols": [
+     "Stage",
+     "Count"
+    ],
+    "rows": [
+     [
+      "Treated males crossed",
+      "240"
+     ],
+     [
+      "F<sub>1</sub> families founded",
+      "240"
+     ],
+     [
+      "F<sub>2</sub> sibling pairs crossed",
+      "1,440"
+     ],
+     [
+      "F<sub>3</sub> broods with an abnormal class",
+      "34"
+     ],
+     [
+      "Mean brood size scored",
+      "96"
+     ],
+     [
+      "Abnormal fish in one such brood",
+      "23"
+     ]
+    ]
+   }
+  },
+  "forward-reverse-genetics-s2": {
+   "kind": "quantitative",
+   "title": "Sporulation mutants in a fungus",
+   "invented": true,
+   "text": "A fungus makes spores when nitrogen runs out. Three loss-of-function mutants and two double mutants were scored in rich nitrogen and after nitrogen was withdrawn.",
+   "table": {
+    "caption": "Spores formed by each strain (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Rich nitrogen",
+     "Nitrogen withdrawn"
+    ],
+    "rows": [
+     [
+      "Wild type",
+      "none",
+      "spores"
+     ],
+     [
+      "<i>sns1</i>",
+      "none",
+      "none"
+     ],
+     [
+      "<i>neg1</i>",
+      "spores",
+      "spores"
+     ],
+     [
+      "<i>spk1</i>",
+      "none",
+      "none"
+     ],
+     [
+      "<i>sns1 neg1</i>",
+      "spores",
+      "spores"
+     ],
+     [
+      "<i>neg1 spk1</i>",
+      "none",
+      "none"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-forward-reverse-genetics-1",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "forward-reverse-genetics-s1",
+   "q": "Why does the abnormal class first appear in the F<sub>3</sub> rather than in the F<sub>1</sub>?",
+   "options": [
+    "The treated male was heterozygous for each new mutation, and they are recessive",
+    "The mutagen needs two generations to finish acting on the DNA",
+    "The F<sub>1</sub> and F<sub>2</sub> were not scored carefully enough",
+    "Fin shape is scored in a way that works in the third generation of a line and not before"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A mutagen changes one copy of a gene in one germ cell, so every F<sub>1</sub> that inherits a new mutation has it opposite a normal allele. Two more crosses are needed to bring two copies of the same new mutation together, which happens for the first time in the F<sub>3</sub>.",
+    "options": [
+     "Right: one new copy, a recessive phenotype, so two generations of crossing are needed.",
+     "The change is made in the treated germ cells; nothing is pending afterwards.",
+     "The F<sub>1</sub> and F<sub>2</sub> genuinely look normal, so better scoring would change nothing.",
+     "Fin shape is scored in every generation of these fish."
+    ]
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-2",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "forward-reverse-genetics-s1",
+   "q": "In a family founded by a carrier F<sub>1</sub>, what is the chance that a randomly chosen pair of F<sub>2</sub> siblings are both carriers?",
+   "why": {
+    "correct": "The F<sub>1</sub> was heterozygous and its partner was homozygous normal, so each F<sub>2</sub> is a carrier with chance 1/2. The two are picked independently: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$. Three pairs in four can give no abnormal offspring at all."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      "1/2",
+      "1/2"
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "One half is the chance for a single sibling. Both siblings have to be carriers, so multiply the two chances."
+     },
+     {
+      "from": {
+       "fn": "product",
+       "args": [
+        "1/4",
+        "1/4"
+       ]
+      },
+      "why": "1/16 is the pooled share of abnormal F3 across all pairs. This question asks only about the pair, not about their offspring."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-3",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "forward-reverse-genetics-s1",
+   "q": "Write the setup for the share of all the F<sub>3</sub> fish raised from these sibling pairs that should be abnormal, then give the number.",
+   "why": {
+    "correct": "Two things have to go right: the pair must both be carriers (1/4) and a given offspring of such a pair must get two copies (1/4). Multiplying gives $\\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{16}$, about 6%. That number is why screens are counted in tens of thousands of animals."
+   },
+   "setup": {
+    "answer": "1/4 * 1/4",
+    "mistakes": [
+     {
+      "expr": "1/4 + 1/4",
+      "why": "Adding gives 1/2, which would mean half of all offspring. Both conditions must hold for one fish, so multiply."
+     },
+     {
+      "expr": "1/2 * 1/4",
+      "why": "One half is the chance for one sibling. Both siblings have to be carriers, which is 1/4."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "product",
+      "args": [
+       "1/4",
+       "1/4"
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 0.25,
+       "why": "One quarter is the share inside a carrier pair’s brood. Across all pairs, three quarters of the broods have no abnormal fish."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-4",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "forward-reverse-genetics-s1",
+   "q": "One brood scored 96 fish, of which 23 were abnormal. What fraction of that brood was abnormal? Give a decimal.",
+   "why": {
+    "correct": "$\\frac{23}{96} = 0.24$, which is close to the 1/4 expected from a cross of two carriers for one recessive mutation. Finding 0.24 rather than, say, 0.12 is the first check that the phenotype is caused by a single recessive gene."
+   },
+   "numeric": {
+    "places": 2,
+    "from": {
+     "fn": "div",
+     "args": [
+      23,
+      96
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        23,
+        73
+       ]
+      },
+      "why": "That divides the abnormal fish by the normal ones. A fraction of the brood divides by the whole brood of 96."
+     },
+     {
+      "value": 0.06,
+      "why": "About 6% is the pooled share across every sibling pair. Inside one brood that segregates, the share is near 1/4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-5",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "forward-reverse-genetics-s1",
+   "q": "Select every statement these counts support.",
+   "options": [
+    "Most sibling pairs were not two carriers, which fits the expected 1 in 4",
+    "The brood with 23 of 96 abnormal fits a single recessive gene",
+    "The screen found at most 34 candidate mutations, before any are checked",
+    "Each treated male carried a mutation affecting fin shape",
+    "The mutagen dose was too low, since fewer than half the broods segregated",
+    "The 34 broods carry mutations in 34 different genes"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "1,440 pairs giving 34 segregating broods is far below what you would see if most pairs were carrier pairs, which is expected. A brood at 0.24 abnormal fits one recessive gene. And 34 broods is an upper bound on the number of candidate genes, since two broods can carry the same mutation and some will not survive checking.",
+    "options": [
+     "Supported: a small share of segregating broods is what the 1 in 4 pairing predicts.",
+     "Supported: 23 of 96 is 0.24, close to one quarter.",
+     "Supported: it is a starting count of candidates, not of confirmed genes.",
+     "Nothing here shows that, and most treated males will carry nothing that affects fin shape.",
+     "The fraction of segregating broods is set mainly by the 1 in 4 pairing, so it is not a read-out of dose.",
+     "Two broods from different families can carry mutations in the same gene, so the count is an upper bound rather than a tally of genes."
+    ]
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-6",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A lab has a sequence it finds interesting and wants to know what the gene does. Which approach is that, and what is its main weakness?",
+   "options": [
+    "Reverse genetics; a gene with a backup or a condition-specific job can look silent",
+    "Reverse genetics; each mutant found has to be mapped before it can be named",
+    "Forward genetics; the screen finds just the genes someone already suspected",
+    "Forward genetics; the phenotype appears no sooner than the third generation"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Starting from the gene is reverse genetics, and no mapping is needed because you know which gene you broke. The risk is a quiet result: a close relative of the gene may cover for it, or its job may show only under a condition you did not test.",
+    "options": [
+     "Right: chosen gene, no mapping, and a real risk of seeing nothing.",
+     "Mapping is the cost of the forward approach, not this one.",
+     "Forward screens are the ones that find unsuspected genes, which is their strength.",
+     "The three-generation delay belongs to a recessive screen, not to breaking a chosen gene."
+    ]
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-7",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is a balancer chromosome mainly for?",
+   "options": [
+    "Keeping a mutagenized chromosome intact: no crossover product with it survives",
+    "Marking which flies in a bottle carry a mutation, using a dominant visible allele",
+    "Making a recessive mutation show its phenotype in the heterozygote",
+    "Carrying a wild-type copy of each gene on the chromosome it balances"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Its overlapping inversions mean a chromosome that crosses over with it yields gametes carrying duplications and deletions, which do not survive. So the mutagenized chromosome is recovered unchanged, generation after generation. The dominant marker and the recessive lethal are useful extras rather than the point.",
+    "options": [
+     "Right: suppressing the recovery of crossovers is the job.",
+     "It does carry a marker, but a marker alone would not keep the chromosome from recombining.",
+     "A recessive mutation stays recessive opposite a balancer.",
+     "A balancer carries alleles of those genes, and often mutant ones; it is not a wild-type reference."
+    ]
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-8",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You have one mutant with a mild wing defect and want to find other genes in the same process. Which screen fits, and what has to be checked afterwards?",
+   "options": [
+    "A modifier screen in that mutant background; a suppressor may act by an unrelated route",
+    "A modifier screen in a wild-type background; the first mutation would otherwise confuse the scoring",
+    "A reverse-genetics screen of each wing gene in turn; a modifier screen finds no new genes",
+    "A complementation test against the first mutant; modifiers are alleles of the same gene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Screening in the mutant background is the point: an enhancer screen looks for a second mutation that makes the phenotype worse and a suppressor screen for one that makes it better, and both tend to find genes in the same process. The catch is that a suppressor can work by some route that has nothing to do with the pathway, so each one needs checking.",
+    "options": [
+     "Right: the background is the whole method, and suppressors need checking.",
+     "A wild-type background would show nothing to modify.",
+     "A modifier screen does find new genes, which is why it is used.",
+     "A complementation test asks whether two mutations are in one gene, which is a different question."
+    ]
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-9",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "forward-reverse-genetics-s2",
+   "q": "What does the <i>neg1</i> single mutant tell you about what <i>NEG1</i> normally does?",
+   "options": [
+    "It holds sporulation back, and starvation switches it off",
+    "It drives sporulation, and nitrogen withdrawal normally switches it on",
+    "It senses nitrogen directly and reports to the rest of the pathway",
+    "It is needed for assembling the spore wall, at a stage after the decision to sporulate has been made"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Losing <i>NEG1</i> gives spores in rich nitrogen, a condition where the wild type makes none. A loss of function that turns a process on means the product was holding it off. Starvation must therefore work, at least in part, by taking that brake away.",
+    "options": [
+     "Right: a loss that switches the process on identifies an inhibitor.",
+     "Losing something that drives a process would stop it, not start it.",
+     "The sensor is the gene whose loss leaves the strain unable to respond, which is <i>sns1</i>.",
+     "A structural role would not explain spores appearing in the wrong condition."
+    ]
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-10",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "forward-reverse-genetics-s2",
+   "q": "The double mutant <i>neg1 spk1</i> makes no spores in either condition. What does that place where?",
+   "options": [
+    "<i>SPK1</i> acts downstream of <i>NEG1</i>",
+    "<i>NEG1</i> acts downstream of <i>SPK1</i>",
+    "<i>SPK1</i> and <i>NEG1</i> act in separate pathways",
+    "<i>SPK1</i> is the sensor and <i>NEG1</i> the driver"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The double mutant looks like <i>spk1</i>, the one stuck off, not like <i>neg1</i>, the one stuck on. In a switch the epistatic mutant is the downstream one, so <i>SPK1</i> acts after <i>NEG1</i>. In words: removing a brake does nothing if the thing it was braking is gone.",
+    "options": [
+     "Right: the stuck-off mutant wins, so it acts later.",
+     "If <i>NEG1</i> acted later, removing it would still give spores in the double mutant.",
+     "Genes in separate pathways would give a double mutant combining both effects, not one of them.",
+     "<i>sns1</i> is the strain that cannot respond to starvation, which is the sensor behavior."
+    ]
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-11",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "forward-reverse-genetics-s2",
+   "q": "Predict the <i>sns1 spk1</i> double mutant in both conditions.",
+   "options": [
+    "No spores in either condition",
+    "Spores in both conditions",
+    "No spores in rich nitrogen, spores when starved",
+    "Spores in rich nitrogen, and no spores when starved"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The order from the other two doubles is sensor <i>SNS1</i>, then the inhibitor <i>NEG1</i>, then the driver <i>SPK1</i>. Losing <i>SPK1</i> removes the last step, so nothing downstream can run whatever the sensor reports, and each single mutant is already spore-free in both conditions.",
+    "options": [
+     "Right: the last step is gone, so the switch has no output.",
+     "Spores would need the driver, which this strain lacks.",
+     "That is the wild-type pattern, and both of these mutations block the response.",
+     "Nothing here makes the strain sporulate in rich nitrogen; neither gene is an inhibitor."
+    ]
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-12",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "forward-reverse-genetics-s2",
+   "q": "Select every claim this table supports.",
+   "options": [
+    "<i>SNS1</i> is needed for the response to nitrogen withdrawal",
+    "<i>NEG1</i> acts downstream of <i>SNS1</i>",
+    "<i>SPK1</i> is the most downstream of the three",
+    "<i>SNS1</i> and <i>SPK1</i> code for the same protein",
+    "<i>NEG1</i> is transcribed just in the strains grown with plenty of nitrogen",
+    "Withdrawing nitrogen acts, at least in part, by taking a brake off"
+   ],
+   "correct": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "why": {
+    "correct": "The <i>sns1</i> strain fails to sporulate when starved, so <i>SNS1</i> is needed for the response. The <i>sns1 neg1</i> double looks like <i>neg1</i>, which in a switch places <i>NEG1</i> after <i>SNS1</i>. The <i>neg1 spk1</i> double looks like <i>spk1</i>, which places <i>SPK1</i> last. Nothing in the table is about transcript levels or protein identity.",
+    "options": [
+     "Supported: the starved column shows no spores for this strain.",
+     "Supported: the double mutant looks like the stuck-on mutant.",
+     "Supported: it wins over the inhibitor in the double mutant.",
+     "Their mutants behave alike here, which does not make them one gene.",
+     "The table scores spores, not transcription of <i>NEG1</i>.",
+     "Supported: losing <i>NEG1</i> gives spores in rich nitrogen, so the normal signal has a brake to release."
+    ]
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-13",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A screen mutagenizes 600 males and founds one family from each. Suppose one male in fifty carries a new recessive mutation that would be caught by this screen. How many of the 600 families are expected to carry such a mutation?",
+   "why": {
+    "correct": "$600 \\times \\frac{1}{50} = 12$ families. Only those can yield anything, and inside each one just 1 sibling pair in 4 is a carrier pair, which is why the number of broods that finally segregate is far smaller than the number of crosses set up."
+   },
+   "numeric": {
+    "tol": 0,
+    "from": {
+     "fn": "mul",
+     "args": [
+      600,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        50
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is the denominator of the rate. Multiply the number of males by the rate to get a count."
+     },
+     {
+      "value": 3,
+      "why": "That applies the 1 in 4 carrier-pair chance as well. The question asks only how many families carry a mutation."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-14",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A gene is broken in a mouse and the mice look entirely normal. Which follow-up best tests whether the gene has a job at all?",
+   "options": [
+    "Break its closest relative in the genome as well and look at the double mutant",
+    "Repeat the experiment in more mice of the same line",
+    "Measure how much of the gene’s mRNA is left in the broken line",
+    "Give up on the gene and screen for mutants with a phenotype instead"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A quiet result most often means something else covers the job. Breaking the closest relative too, and asking whether the double mutant has a phenotype, tests that directly. Testing the mice under conditions the gene might matter for is the other standard move.",
+    "options": [
+     "Right: it tests the most likely reason for the silence.",
+     "More mice of a line with no phenotype gives more mice with no phenotype.",
+     "Worth checking that the gene really is broken, but it says nothing about whether it has a job.",
+     "That abandons the question rather than answering it."
+    ]
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-15",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A suppressor of a mutant phenotype turns out to lower the amount of the mutant protein made. Why is that worth knowing before the gene joins the pathway?",
+   "options": [
+    "Lowering a mutant protein can hide a phenotype even when the gene is outside the pathway",
+    "Suppressors that act on protein amount are alleles of the gene they suppress",
+    "A suppressor has to be in the same complex as the first gene to count",
+    "Protein amount is not inherited, so the result would not breed true"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "If the original phenotype depends on a faulty protein being present, anything that reduces the amount of it will soften the phenotype: a change in transcription, in translation, in protein stability. That tells you about the suppressor, not about the process the first gene serves, which is why suppressors are sorted before being placed.",
+    "options": [
+     "Right: a general reduction can mimic a pathway interaction.",
+     "A suppressor lowering another gene’s output is usually a separate gene.",
+     "Genes in the same pathway need not be in one complex.",
+     "The amount made is set by inherited sequence, so such a suppressor does breed true."
+    ]
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-16",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a plant pathway that builds a blue pigment from a colorless precursor, mutant <i>w1</i> is white and mutant <i>y1</i> is yellow, because it piles up a yellow intermediate. The double mutant <i>w1 y1</i> is white. Which step is blocked earlier?",
+   "options": [
+    "The step blocked in <i>w1</i>, since the double mutant is white",
+    "The step blocked in <i>y1</i>, since yellow is an intermediate colour",
+    "They act at the same step, since the double mutant has one phenotype",
+    "This is undecidable without a third mutant"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In a pathway that builds something, blocking an earlier step means nothing reaches the later one, so the earlier block decides the phenotype. The double mutant is white like <i>w1</i>, so <i>w1</i> blocks the earlier step and the yellow intermediate never accumulates.",
+    "options": [
+     "Right: in a building pathway, the epistatic phenotype is the earlier block.",
+     "The colour of an intermediate says nothing about where its step sits.",
+     "Two mutations at one step would be in the same gene or in one complex, and this test does not show that.",
+     "Two single mutants and the double are enough to order two steps."
+    ]
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-17",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Select every statement that is true of a forward genetic screen but not of a reverse genetic experiment.",
+   "options": [
+    "The gene behind an interesting phenotype has to be mapped and identified afterwards",
+    "A mutagen is needed to create variation",
+    "The organism has to be a species with a sequenced genome",
+    "The phenotype of interest is chosen before the experiment begins"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Mapping is the part that belongs to the forward approach alone, because a screen hands you a phenotype and leaves the gene unknown. Mutagens are also used in reverse work, a sequenced genome helps both, and both approaches start from something chosen in advance, a phenotype in one case and a gene in the other.",
+    "options": [
+     "True of forward work alone: a reverse experiment already knows the gene.",
+     "Mutagens are used to make reverse-genetics alleles too, and screens of existing variation use none.",
+     "Sequence helps both, and screens were run for decades before any genome was sequenced.",
+     "Both start from a choice: a phenotype to screen for, or a gene to break."
+    ]
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-18",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of a forward genetic screen in order.",
+   "options": [
+    "Treat a population with a mutagen and cross the treated individuals to untreated partners",
+    "Found a family from each F<sub>1</sub>, each carrying its own new mutations",
+    "Cross F<sub>2</sub> siblings and look through the F<sub>3</sub> broods for the phenotype",
+    "Keep each candidate as a line and check that the phenotype segregates as one gene",
+    "Map the mutation and identify the gene"
+   ],
+   "why": {
+    "correct": "The three crosses come first because a recessive phenotype cannot appear sooner. Everything after that is checking: a brood with an odd class is a candidate, not a result, until it breeds true as one gene and the gene itself is found."
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-19",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a moss, mutant <i>a1</i> has no rhizoids and mutant <i>b1</i> has extra rhizoids. The double mutant <i>a1 b1</i> has no rhizoids. Make the interpretation specific.",
+   "specific": {
+    "frame": "This behaves like ___, so the epistatic mutant is ___, which means ___ acts ___ the other gene.",
+    "slots": {
+     "kind": {
+      "label": "What kind of pathway this looks like",
+      "options": [
+       "a switch, with a stuck-on mutant and a stuck-off mutant",
+       "a pathway that builds something step by step",
+       "two unrelated pathways that happen to meet"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In a building pathway both single mutants lose the product; here one mutant has more rhizoids, not fewer.",
+       "2": "Unrelated pathways would give a double mutant combining both effects rather than one of them."
+      }
+     },
+     "which": {
+      "label": "Which single mutant the double resembles",
+      "options": [
+       "<i>a1</i>, with no rhizoids",
+       "<i>b1</i>, with extra rhizoids",
+       "neither, since the double is new"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The double mutant has no rhizoids, which is the <i>a1</i> phenotype.",
+       "2": "No rhizoids is exactly the <i>a1</i> phenotype, so the double is not a new class."
+      }
+     },
+     "gene": {
+      "label": "The gene named by that result",
+      "options": [
+       "<i>A1</i>",
+       "<i>B1</i>",
+       "both equally"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The epistatic mutant is the one whose phenotype the double shows, which is <i>a1</i>.",
+       "2": "One phenotype appeared, so the two are not equivalent here."
+      }
+     },
+     "place": {
+      "label": "Where that gene acts",
+      "options": [
+       "downstream of",
+       "upstream of",
+       "in parallel with"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In a switch the epistatic mutant is the downstream one, so this is the wrong direction.",
+       "2": "A parallel arrangement would not give a clean single phenotype in the double mutant."
+      }
+     }
+    },
+    "model": "This behaves like a switch, with <i>b1</i> stuck on and <i>a1</i> stuck off. The double mutant has no rhizoids, which is the <i>a1</i> phenotype, so <i>a1</i> is the epistatic mutant and <i>A1</i> acts downstream of <i>B1</i>. In words, removing whatever <i>B1</i> was holding back is no help once the gene that does the work is gone."
+   },
+   "why": {
+    "correct": "Naming the kind of pathway first is what keeps the direction straight. In a switch the epistatic mutant is downstream, which is the opposite of a pathway that builds something, where the epistatic block is the earlier step."
+   }
+  },
+  {
+   "id": "gen-forward-reverse-genetics-20",
+   "unit": "regulation-tools",
+   "topic": "forward-reverse-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "What makes a species a useful model organism?",
+   "options": [
+    "It breeds fast in numbers and already has markers, stocks and sequence",
+    "Its genome is close in size to the human genome",
+    "It has a short list of genes, so results are simple to interpret",
+    "It is studied by few enough laboratories that published results rarely come into conflict"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "What matters is throughput and accumulated tools. Large numbers of offspring make screens possible, and existing markers, mutant stocks and sequence mean a new result can be compared with everything already known in that species.",
+    "options": [
+     "Right: numbers plus an existing toolkit.",
+     "Useful models range from bacteria to mice, so genome size is not the criterion.",
+     "Gene number is not what makes a model tractable, and the popular models are not the smallest.",
+     "A large community is an advantage, because it is what builds the stocks and the sequence."
+    ]
+   }
+  }
+ ]
+}

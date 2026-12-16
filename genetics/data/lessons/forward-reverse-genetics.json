@@ -1,0 +1,71 @@
+{
+ "topic": "forward-reverse-genetics",
+ "hook": "There are two ways to tie a gene to a job. Start from a broken phenotype and work toward the gene, or start from a gene and break it to see what happens. Which one you choose decides the whole shape of the experiment, including how many generations you wait before anything shows, and how you read a double mutant at the end.",
+ "prereq": [
+  {
+   "q": "In a cross of two heterozygotes for a recessive allele, what fraction of the offspring show the recessive phenotype?",
+   "options": [
+    "1/4",
+    "1/2",
+    "3/4"
+   ],
+   "correct": 0,
+   "why": "Each parent passes the recessive allele with chance 1/2, so a quarter of the offspring receive two copies. That 1/4 is the last step of every three-generation screen.",
+   "review": "one-gene-crosses"
+  },
+  {
+   "q": "Why does a chromosome carrying several overlapping inversions yield no recombinant offspring with its normal partner?",
+   "options": [
+    "Crossover products carry duplications and deletions and do not survive",
+    "Crossing over does not happen inside an inversion",
+    "The inverted region does not pair with its partner at all"
+   ],
+   "correct": 0,
+   "why": "Crossing over happens, but a crossover inside an inversion loop gives chromatids with duplicated and missing segments, so those gametes give no viable offspring and only the parental chromosomes are recovered.",
+   "review": "inversions-translocations"
+  }
+ ],
+ "figure": {
+  "figure": "forward-reverse-genetics-screen",
+  "caption": "A recessive phenotype cannot appear before the third generation, and each F<sub>1</sub> family is a separate lottery. The fractions multiply out to 1/16."
+ },
+ "chain": [
+  {
+   "cause": "A mutagen changes one copy of a gene in one germ cell",
+   "effect": "every F<sub>1</sub> carrying a new mutation is heterozygous and looks normal"
+  },
+  {
+   "cause": "Half the F<sub>2</sub> of that family carry it, and they look normal too",
+   "effect": "one F<sub>2</sub> sibling pair in four is a carrier pair"
+  },
+  {
+   "cause": "A carrier pair gives 1/4 affected offspring",
+   "effect": "the phenotype first appears in the F<sub>3</sub>, in 1/16 of all the fish raised"
+  },
+  {
+   "cause": "A balancer chromosome yields no recombinant products",
+   "effect": "a mutagenized chromosome can be kept intact and crossed on purpose instead of in hope"
+  }
+ ],
+ "ideas": [
+  "<b>Forward genetics</b> goes phenotype to gene: it finds genes nobody suspected, and every mutant then has to be mapped.",
+  "<b>Reverse genetics</b> goes gene to phenotype: no mapping, but a gene with a backup or a condition-specific job can look silent.",
+  "A recessive screen needs three generations, and the fractions are 1/2, then 1/4 for the sibling pair, then 1/4 inside the brood.",
+  "A <b>balancer chromosome</b> keeps a mutagenized chromosome intact because no crossover product with it survives; its marker and recessive lethal are useful extras.",
+  "Reading a double mutant: in a pathway that builds something, the earlier block is epistatic; in a switch, the epistatic mutant is the downstream one."
+ ],
+ "misconception": {
+  "wrong": "The epistatic mutant in a double mutant is always the one acting earlier in the pathway.",
+  "right": "That holds in a pathway that builds something, where blocking an early step starves every later one. In a switch it is the other way round: losing an inhibitor turns the process on, and if losing a gene further down turns it off again, the downstream gene is the epistatic one. So name the kind of pathway before reading the direction."
+ },
+ "check": [
+  "gen-forward-reverse-genetics-6",
+  "gen-forward-reverse-genetics-7",
+  "gen-forward-reverse-genetics-8",
+  "gen-forward-reverse-genetics-14",
+  "gen-forward-reverse-genetics-17",
+  "gen-forward-reverse-genetics-2",
+  "gen-forward-reverse-genetics-3"
+ ],
+ "summary": "Forward genetics starts from a phenotype and ends at a gene; reverse genetics starts from a gene and asks what breaking it does. A screen for recessive mutations needs three generations, because the mutagenized animal's offspring are heterozygous, and the chances multiply to about one affected animal in sixteen. Balancer chromosomes remove most of that lottery in flies. Once two mutants are in hand, the double mutant orders the genes, in a direction that depends on whether the pathway builds something or acts as a switch."
+}
