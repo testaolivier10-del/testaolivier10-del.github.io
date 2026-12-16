@@ -1,0 +1,71 @@
+{
+ "topic": "inbreeding",
+ "hook": "In the early 1990s about 20 to 30 Florida panthers were left, and many had kinked tails and heart defects. Managers released eight female pumas from Texas. In the years that followed the defects became less common. No gene was repaired. So what did the newcomers change?",
+ "prereq": [
+  {
+   "q": "What share of a population is heterozygous if $p = 0.7$ and mating is random?",
+   "options": [
+    "0.42",
+    "0.21",
+    "0.49"
+   ],
+   "correct": 0,
+   "why": "$2pq = 2 \\times 0.7 \\times 0.3 = 0.42$.",
+   "review": "hardy-weinberg-genetics"
+  },
+  {
+   "q": "What does a double line between two people in a pedigree mean?",
+   "options": [
+    "They are related by descent",
+    "They have twins",
+    "They are both carriers"
+   ],
+   "correct": 0,
+   "why": "A double line marks a couple who share an ancestor.",
+   "review": "reading-pedigrees"
+  }
+ ],
+ "figure": {
+  "figure": "inbreeding-loop",
+  "caption": "One loop through the shared stallion, three horses long: the chance that the foal has two copies of one allele is 1/8."
+ },
+ "chain": [
+  {
+   "cause": "Two parents share an ancestor",
+   "effect": "both may carry a copy of the same allele"
+  },
+  {
+   "cause": "Each passes that copy on",
+   "effect": "the child is homozygous for an allele identical by descent"
+  },
+  {
+   "cause": "This happens at a share <i>F</i> of genes",
+   "effect": "heterozygotes drop to $2pq(1 - F)$, and both homozygotes gain $pqF$"
+  },
+  {
+   "cause": "Harmful recessive alleles are no longer masked",
+   "effect": "survival and fertility fall: inbreeding depression"
+  }
+ ],
+ "ideas": [
+  "<b><i>F</i></b> is the chance that an individual's two alleles at a gene are identical by descent.",
+  "One loop for each shared ancestor. Count everyone in it but the child: add $(\\frac{1}{2})^n$.",
+  "Inbreeding changes <b>genotype</b> frequencies. <b>Allele</b> frequencies stay the same.",
+  "Risk for a recessive condition: $q^2 + pqF$. For a rare allele the second part is the larger one.",
+  "Hybrid vigor is inbreeding depression in reverse, and half of it is gone after one generation of selfing."
+ ],
+ "misconception": {
+  "wrong": "Inbreeding makes harmful alleles more common.",
+  "right": "It makes homozygotes more common, of both kinds. The harmful alleles were there before, hidden in heterozygotes."
+ },
+ "check": [
+  "gen-inbreeding-5",
+  "gen-inbreeding-6",
+  "gen-inbreeding-7",
+  "gen-inbreeding-13",
+  "gen-inbreeding-14",
+  "gen-inbreeding-17",
+  "gen-inbreeding-19"
+ ],
+ "summary": "Relatives can pass on copies of the same ancestral allele. The chance, <i>F</i>, is the sum of $(\\frac{1}{2})^n$ over all loops through shared ancestors. Inbreeding turns heterozygotes into homozygotes and leaves allele frequencies alone. It exposes harmful recessives, and crossing to unrelated mates hides them again."
+}

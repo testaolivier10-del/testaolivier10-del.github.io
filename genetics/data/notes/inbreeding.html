@@ -1,0 +1,65 @@
+<p>By the early 1990s, only about 20 to 30 Florida panthers were left in the wild. Many had kinked tails, heart defects or undescended testicles. Nothing new had poisoned them. The panthers were mating with relatives, because there was nobody else. In 1995, managers released eight female pumas from Texas. In the years after, the defects became less common, survival rose and the population grew more than fourfold. This page explains what mating between relatives does to genotypes, and why unrelated mates undo it.</p>
+
+<h2>Two copies of one allele</h2>
+<p><b>Inbreeding</b> is mating between relatives. Relatives may both have received a copy of the same allele from an ancestor they share. If each passes it on, their child has two alleles that are copies of one original. The two are <b>identical by descent</b>.</p>
+<p>The chance of this at any one gene is the <b>inbreeding coefficient</b>, <i>F</i>. It runs from 0 for unrelated parents to 1 for a fully inbred line.</p>
+
+<h2>Finding <i>F</i> from a pedigree</h2>
+<figure id="fig-loop" data-fig="inbreeding-loop"><figcaption>Half siblings share one parent, so there is one loop. Count the animals in it, leaving out the foal.</figcaption></figure>
+<p>Start at one parent of the child, go up to the shared ancestor, and come down to the other parent. Let $n$ be the number of individuals on that path: both parents and the ancestor count, the child does not. Each shared ancestor gives a loop, and each loop adds $(\frac{1}{2})^n$.</p>
+<p>Why halves? Take the half siblings in the figure. The stallion gives each of them one of his two alleles. The chance that he gives both the same one is $\frac{1}{2}$. Each then passes that allele on with chance $\frac{1}{2}$. So $F = (\frac{1}{2})^3 = \frac{1}{8}$.</p>
+<table class="compare">
+<thead><tr><th>Parents are</th><th>Loops</th><th>In each loop</th><th><i>F</i> of the child</th></tr></thead>
+<tbody>
+<tr><th>Parent and offspring</th><td>1</td><td>2</td><td>1/4</td></tr>
+<tr><th>Full siblings</th><td>2</td><td>3</td><td>1/4</td></tr>
+<tr><th>Half siblings</th><td>1</td><td>3</td><td>1/8</td></tr>
+<tr><th>Uncle and niece</th><td>2</td><td>4</td><td>1/8</td></tr>
+<tr><th>First cousins</th><td>2</td><td>5</td><td>1/16</td></tr>
+</tbody>
+</table>
+<p>This holds when the shared ancestors are not inbred themselves. If one is, multiply its loop by $1 + F$ of that ancestor.</p>
+<div class="worked">
+<p><b>Worked problem: a buck and his relative.</b> A breeder mates a buck goat to a doe who is the daughter of his full sister. What is <i>F</i> for the kid?</p>
+<p><b>1. Shared ancestors.</b> The buck's parents. They are also the doe's grandparents. That makes two loops.</p>
+<p><b>2. One loop.</b> Buck, his mother, his sister, the doe: 4 animals.</p>
+<p><b>3. Add.</b> $(\frac{1}{2})^4 + (\frac{1}{2})^4 = \frac{1}{8}$.</p>
+<p><b>4. Check.</b> This is an uncle and his niece, and 1/8 is in the table.</p>
+</div>
+
+<h2>What inbreeding does to a population</h2>
+<p>If a share <i>F</i> of individuals have two alleles identical by descent, those individuals are all homozygous. The rest follow Hardy-Weinberg. Putting them together:</p>
+<table class="compare">
+<thead><tr><th>Genotype</th><th>Random mating</th><th>With inbreeding</th></tr></thead>
+<tbody>
+<tr><th><i>AA</i></th><td>$p^2$</td><td>$p^2 + pqF$</td></tr>
+<tr><th><i>Aa</i></th><td>$2pq$</td><td>$2pq(1 - F)$</td></tr>
+<tr><th><i>aa</i></th><td>$q^2$</td><td>$q^2 + pqF$</td></tr>
+</tbody>
+</table>
+<p>Heterozygotes fall by $2pqF$, and each homozygote gains half of that. So the allele frequencies stay exactly where they were. Inbreeding by itself repackages alleles. It does not make any allele more common.</p>
+<figure id="fig-selfing" data-fig="inbreeding-selfing"><figcaption>Selfing halves the heterozygotes each generation. The share of the <i>A</i> allele stays at one half throughout.</figcaption></figure>
+<p>You can also run the formula backward. From a sample, $F = 1 - \frac{\text{observed heterozygotes}}{2pq}$.</p>
+
+<h2>Recessive conditions and cousins</h2>
+<div class="worked">
+<p><b>Worked problem.</b> A recessive condition is caused by an allele with a frequency of 1/130. Compare the risk for a child of unrelated parents with the risk for a child of first cousins. Neither family has a history of the condition.</p>
+<p><b>1. Unrelated.</b> $q^2 = (\frac{1}{130})^2 = \frac{1}{16900}$, or 0.000059.</p>
+<p><b>2. Cousins.</b> $F = \frac{1}{16}$. The extra part is $pqF = 0.992 \times 0.00769 \times 0.0625 = 0.000477$.</p>
+<p><b>3. Add.</b> $0.000059 + 0.000477 = 0.000536$, about 1 in 1,870.</p>
+<p><b>4. Compare.</b> The risk is 9 times higher, and still about 1 in 1,900.</p>
+</div>
+<p>The rarer the allele, the larger the factor, because unrelated parents would almost never both have it. Over all conditions together, a 2002 review for genetic counselors put the added risk of a serious birth defect for children of first cousins at 1.7 to 2.8 percentage points above the risk every couple has. Most such children are healthy.</p>
+
+<h2>Inbreeding depression and hybrid vigor</h2>
+<p>Most individuals carry some harmful recessive alleles, hidden by working ones. Inbreeding makes more genes homozygous, and the hidden alleles show. The resulting drop in survival, fertility or yield is <b>inbreeding depression</b>.</p>
+<p>The reverse is <b>hybrid vigor</b>. Cross two inbred lines, and the F<sub>1</sub> is often larger and more fertile than either. Each line is homozygous for different harmful alleles, and the F<sub>1</sub> is heterozygous at all those genes. That masking is thought to be the main cause in crops such as corn. At some genes the heterozygote may be better than both homozygotes, and how much this adds is still studied.</p>
+<p>The gain does not last if F<sub>1</sub> plants self. Half of the heterozygosity is lost in the F<sub>2</sub>. That is why growers buy new hybrid seed each year. The Florida panthers show the same effect: offspring of a Florida and a Texas parent were heterozygous at many more genes.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Counting the child in the loop.</b> Leave it out. The ancestor counts once.</li>
+<li><b>Forgetting the second ancestor.</b> Full siblings and cousins share two ancestors, half siblings one.</li>
+<li><b>Saying that inbreeding raises the frequency of recessive alleles.</b> It raises the frequency of recessive <b>homozygotes</b>, and of dominant ones by the same amount.</li>
+<li><b>Reading <i>F</i> as a risk of disease.</b> It is the chance that two alleles are copies of one. Whether that matters depends on the allele.</li>
+</ul>
