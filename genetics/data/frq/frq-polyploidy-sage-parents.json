@@ -1,0 +1,213 @@
+{
+ "id": "frq-polyploidy-sage-parents",
+ "type": "problem",
+ "points": 10,
+ "title": "Which species made this plant? Reading pairs in meiosis",
+ "units": [
+  "chromosome-changes"
+ ],
+ "topics": [
+  "polyploidy"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A fertile plant of unknown origin",
+  "invented": true,
+  "text": "Plant Z is a fertile sage with 52 chromosomes. Three diploid species grow nearby. Each was crossed with Z, and cells of the hybrids were examined in meiosis I. Assume that only homologs from the same species pair.",
+  "table": {
+   "caption": "Hybrids between plant Z and three diploid species (invented data for practice)",
+   "cols": [
+    "Species crossed with Z",
+    "Its body cell number",
+    "Pairs in the hybrid",
+    "Single chromosomes in the hybrid"
+   ],
+   "rows": [
+    [
+     "A",
+     "18",
+     "0",
+     "35"
+    ],
+    [
+     "B",
+     "22",
+     "11",
+     "15"
+    ],
+    [
+     "C",
+     "30",
+     "15",
+     "11"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How many chromosomes does a gamete of Z carry? Show that the chromosome counts of the three hybrids fit.",
+   "rubric": [
+    {
+     "point": "26, half of 52.",
+     "accept": [
+      "<i>n</i> = 26"
+     ]
+    },
+    {
+     "point": "Hybrids: 26 + 9 = 35, 26 + 11 = 37 and 26 + 15 = 41. These match 35 singles; 22 + 15 = 37; and 30 + 11 = 41.",
+     "accept": [
+      "at least two of the three shown to match"
+     ]
+    }
+   ],
+   "sample": "Z gives 26 chromosomes. With A (9) the hybrid has 35, all single. With B (11) it has 37: 11 pairs are 22, plus 15 singles. With C (15) it has 41: 15 pairs are 30, plus 11 singles. All three fit."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which two species are the ancestors of Z? Give the evidence.",
+   "rubric": [
+    {
+     "point": "B and C.",
+     "accept": [
+      "species with 22 and 30 chromosomes"
+     ]
+    },
+    {
+     "point": "In the cross with B all 11 B chromosomes find partners, and with C all 15 do. With A none do. Also 11 + 15 = 26, the gamete of Z.",
+     "accept": [
+      "pairing shows that Z carries a set of B and a set of C"
+     ]
+    }
+   ],
+   "sample": "B and C. A gamete of Z pairs with the whole set of B (11 pairs) and with the whole set of C (15 pairs), so Z carries both sets. It shares nothing with A. The numbers agree: 11 + 15 = 26."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Describe how Z could have formed. Include the chromosome number and the fertility of each stage.",
+   "rubric": [
+    {
+     "point": "A hybrid of B and C with 11 + 15 = 26 chromosomes, sterile because no chromosome has a homolog.",
+     "accept": [
+      "26 single chromosomes"
+     ]
+    },
+    {
+     "point": "Its chromosomes doubled to 52, so each has a partner and the plant is fertile: an allotetraploid.",
+     "accept": [
+      "unreduced gametes of both species meeting gives the same result"
+     ]
+    }
+   ],
+   "sample": "Pollen of one species fertilized the other, giving a hybrid with 11 + 15 = 26 chromosomes. None had a homolog, so meiosis failed and the plant was sterile. Then its chromosomes doubled to 52. Each chromosome now has a partner, 26 pairs form, and the plant is fertile. It is an allotetraploid, <i>BBCC</i>."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In the hybrid of Z and species B, suppose that each of the 15 single chromosomes goes to either pole at random. What is the chance that one given pole gets all 15? What does this mean for the hybrid's fertility?",
+   "rubric": [
+    {
+     "point": "(1/2)<sup>15</sup> = 1/32,768.",
+     "accept": [
+      "about 0.00003"
+     ]
+    },
+    {
+     "point": "Nearly all gametes have some of the 15 and not others, so they are unbalanced and the hybrid is almost sterile.",
+     "accept": [
+      "balanced gametes need all 15 or none"
+     ]
+    }
+   ],
+   "sample": "Each single chromosome has a chance of 1/2, so all 15 go to one given pole with chance (1/2)<sup>15</sup>, about 1 in 33,000. Getting none of them is just as rare. Nearly all gametes are unbalanced, so the hybrid sets almost no seed. Z is cut off from its parent species.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       0.5,
+       15
+      ]
+     },
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         30
+        ]
+       },
+       "why": "The 15 chromosomes move independently, so multiply 1/2 by itself 15 times."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A breeder doubles the chromosomes of species B alone. The new plant is <i>AAaa</i> for a gene near the centromere. Name this kind of polyploid, and find the fraction of its offspring that show the recessive phenotype after self-fertilization.",
+   "rubric": [
+    {
+     "point": "An autotetraploid.",
+     "accept": [
+      "autopolyploid with four sets from one species"
+     ]
+    },
+    {
+     "point": "<i>aa</i> gametes are 1/6, so recessive offspring are 1/6 × 1/6 = 1/36.",
+     "accept": [
+      "1/36, about 0.028"
+     ]
+    }
+   ],
+   "sample": "All four sets come from one species, so it is an autotetraploid. Picking two copies from <i>A</i>, <i>A</i>, <i>a</i>, <i>a</i> gives <i>aa</i> in 1 of 6 ways. Recessive offspring need <i>aa</i> from both gametes: 1/6 × 1/6 = 1/36.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       36
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         4
+        ]
+       },
+       "why": "That is for <i>Aa</i> in a diploid."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         6
+        ]
+       },
+       "why": "That is the chance for one gamete. The offspring needs two."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
