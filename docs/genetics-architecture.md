@@ -177,7 +177,7 @@ Pre-registered in `data/pages.json`; free or Premium is set only there. `also` (
 ## At launch (only on the owner's word)
 
 1. `published.json`, then the builds above; `status: 'live'` in `assets/courses.js` (and its `order`), `build-courses`.
-2. Owner or lead: run `scripts/sql/migrations/2026-12d-genetics.sql`, create two Polar products, add
+2. Owner or lead: run `scripts/sql/migrations/2026-12e-genetics.sql`, create two Polar products, add
    `genetics-semester` and `genetics-year` to `POLAR_PRODUCTS`, deploy the Worker. Then remove `onSale: false` in
    `assets/premium.js` and its assertion in `genetics-build.test.mjs`.
 3. Left out on purpose while hidden: the hub card and its cover CSS in `index.html`, the 404 card, `search.html` colors

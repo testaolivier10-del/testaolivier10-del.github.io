@@ -701,7 +701,7 @@
     genetics: {
       name: 'Genetics',
       // Not on sale (docs/genetics-spec.md): the course is hidden. Before
-      // removing the flag: the migration 2026-12d-genetics.sql, two Polar
+      // removing the flag: the migration 2026-12e-genetics.sql, two Polar
       // products and the Worker's POLAR_PRODUCTS.
       onSale: false,
       dailyFree: 15,

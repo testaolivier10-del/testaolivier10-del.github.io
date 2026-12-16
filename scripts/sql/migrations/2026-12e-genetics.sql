@@ -1,5 +1,5 @@
 -- Genetics (course key genetics): the database half of registering the course
--- (docs/genetics-spec.md, Phase 0). Named 2026-12d-genetics.sql so it sorts after
+-- (docs/genetics-spec.md, Phase 0). Named 2026-12e-genetics.sql so it sorts after
 -- every migration before it: migrations run, and are compared with schema.sql, in
 -- file-name order. Every course list here is the one in 2026-11j-aphug.sql with
 -- 'genetics' added at the end, the same lists as schema.sql.
