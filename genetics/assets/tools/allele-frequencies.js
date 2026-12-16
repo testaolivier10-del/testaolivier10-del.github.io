@@ -124,7 +124,14 @@
       var end = st.gen >= GENS; finish(); if(end){ if(k === 1) renew(true); return; }
       // a press that comes in while the last generations play only finishes them
       if(st.gen >= GENS){ after(0); return; }
-      go1(Math.min(k, GENS - st.gen));
+      go1(Math.min(k, GENS - st.gen)); showLine();
+    }
+    // a short phone: scroll just enough to see the line move, never past the cards
+    function showLine(){
+      if(window.innerWidth > 640) return;
+      var top = s.root.querySelector('.ls-bar'), h = top && /sticky|fixed/.test(getComputedStyle(top).position) ? top.getBoundingClientRect().bottom : 0;
+      var d = Math.min(graph.getBoundingClientRect().bottom + 6 - window.innerHeight, signs.getBoundingClientRect().top - h - 6);
+      if(d > 4) window.scrollBy({ top: d, behavior: K.reduced() ? 'auto' : 'smooth' });
     }
     function paintBar(){ bar.querySelector('.is-pri').textContent = st.gen >= GENS ? 'New flock' : 'Next generation'; bar.querySelector('[data-k="10"]').setAttribute('aria-disabled', String(st.gen >= GENS)); }
 
@@ -169,7 +176,10 @@
       if(stage.hidden || !scene.isConnected) return;
       var ph = window.innerWidth < 1000, only = S.q && S.q.p.type === 'name';
       scene.hidden = only; graph.hidden = !!S.q && !only;
-      scene.style.height = ph ? (window.innerWidth < 640 ? (S.q ? 300 : 344) : 400) + 'px' : '';
+      // a phone: the graph right under the picture, so the line that moves is on the screen; the settings follow it
+      var phone = window.innerWidth <= 640, side = !phone && ph && window.innerHeight <= 540;
+      if((ctl.previousSibling === graph) !== phone) stage.insertBefore(phone ? graph : ctl, phone ? ctl : graph);
+      scene.style.height = ph ? (phone ? (S.q ? 300 : 330) : side ? (S.q ? 300 : 272) : 400) + 'px' : '';
       lines();
       if(only) return;
       var z = parseFloat(getComputedStyle(scene).getPropertyValue('--ls-zoom')) || 1, W = Math.round(scene.clientWidth), H = Math.round(scene.clientHeight);
@@ -179,7 +189,7 @@
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
       bar.hidden = !!S.q; var y = 8;
       if(G.wide && !S.q){ bar.style.cssText = 'right:16px;top:16px'; signs.style.cssText = 'left:16px;top:12px'; y = 88; }
-      else { bar.style.cssText = 'left:50%;top:8px;transform:translateX(-50%)'; if(!S.q) y += 50; signs.style.cssText = 'left:50%;top:' + y + 'px;transform:translateX(-50%);' + (G.wide ? '' : 'width:' + (W - 12) + 'px'); y += G.wide ? 78 : 62; }
+      else { signs.style.cssText = 'left:50%;top:' + y + 'px;transform:translateX(-50%);' + (G.wide ? '' : 'width:' + (W - 12) + 'px'); y += G.wide ? 78 : 62; if(!S.q){ bar.style.cssText = 'left:50%;top:' + (y - 3) + 'px;transform:translateX(-50%)'; y += 50; } }
       G.top = y; G.hz = y - (G.wide ? 18 : 8); G.poolH = G.wide ? 46 : 42;
       var boat = st.tab === 'migrate'; G.cx = G.wide ? W * (boat ? 0.55 : 0.5) : W * 0.5; G.rx = G.wide ? W * (boat ? 0.4 : 0.445) : W * 0.46; G.y0 = y + (G.wide ? 14 : 8); G.y1 = H - G.poolH - (G.wide ? 22 : 16); G.cy = (G.y0 + G.y1) / 2; G.ry = (G.y1 - G.y0) / 2;
       SPR = {}; place(); drawBg(); paint(); if(cue.active()) cue.place();
@@ -296,10 +306,12 @@
       function ln(p, c){ return '<path class="' + c + '" d="' + p.map(function(v, g){ return (g ? 'L' : 'M') + n1(GR.x(g)) + ' ' + n1(GR.y(v)); }).join('') + '"/>'; }
       if(q){ o += q.p.lines.map(function(l, k){ return ln(l, 'af-ln is-k' + k); }).join(''); gsvg.innerHTML = o; if(knob) knob.hide(true); gsvg.setAttribute('aria-label', 'Six lines of p over 50 generations. ' + q.p.lines.map(function(l, k){ return 'Line ' + (k + 1) + ': ' + [0, 10, 20, 30, 40, 50].map(function(g){ return f2(l[g]); }).join(', '); }).join('. ') + '.'); return; }
       var ref1 = st.tab === 'migrate' ? ['mainland ' + X.num(st.pm), st.pm] : st.tab === 'select' && st.who === 'ends' ? ['balance ' + f2(X.balance(fit())), X.balance(fit())] : null;
-      if(ref1) o += '<path class="af-ref" d="M' + x0 + ' ' + n1(GR.y(ref1[1])) + 'H' + x1 + '"/>' + t(x1, GR.y(ref1[1]) - 6, ref1[0], 'af-rt', 'end');
-      o += st.runs.map(function(r){ return ln(r.pts, 'af-old'); }).join('') + ln(st.pts, 'af-now-c') + ln(st.pts, 'af-now');
+      // its name stands under it when the line of p runs close above it at the right end
+      var rl = 0; if(ref1){ rl = GR.y(ref1[1]); rl += st.pts.slice(36).concat(st.gen < 36 ? [] : [st.p]).some(function(v){ var u = GR.y(v); return u < rl + 2 && u > rl - 24; }) ? 14 : -6; }
+      if(ref1) o += '<path class="af-ref" d="M' + x0 + ' ' + n1(GR.y(ref1[1])) + 'H' + x1 + '"/>';
+      o += st.runs.map(function(r){ return ln(r.pts, 'af-old'); }).join('') + ln(st.pts, 'af-now-c') + ln(st.pts, 'af-now') + (ref1 ? t(x1, rl, ref1[0], 'af-rt', 'end') : '');
       // name the earlier lines where they are far enough apart to be told apart
-      if(st.tab !== 'drift' && st.tab !== 'none'){ var used = [st.pts.length > 1 ? GR.y(st.p) : -99]; if(ref1) used.push(GR.y(ref1[1]) - 6); st.runs.slice().reverse().forEach(function(r){ if(r.pts.length < 4 || !r.tag) return; var g = r.pts.length - 1, full = g > 38, y = GR.y(r.pts[g]) + (full ? 15 : 4); if(used.some(function(u){ return Math.abs(u - y) < 15; })) return; used.push(y); o += t(GR.x(g) + (full ? -4 : 8), y, r.tag, 'af-rt is-old', full ? 'end' : 'start'); }); }
+      if(st.tab !== 'drift' && st.tab !== 'none'){ var used = [st.pts.length > 1 ? GR.y(st.p) : -99]; if(ref1) used.push(rl); st.runs.slice().reverse().forEach(function(r){ if(r.pts.length < 4 || !r.tag) return; var g = r.pts.length - 1, full = g > 38, y = GR.y(r.pts[g]) + (full ? 15 : 4); if(used.some(function(u){ return Math.abs(u - y) < 15; })) return; used.push(y); o += t(GR.x(g) + (full ? -4 : 8), y, r.tag, 'af-rt is-old', full ? 'end' : 'start'); }); }
       o += '<circle class="af-dot" cx="' + n1(GR.x(st.gen)) + '" cy="' + n1(GR.y(st.p)) + '" r="6"/>';
       gsvg.innerHTML = o;
       gsvg.setAttribute('aria-label', 'p over the generations. Now generation ' + st.gen + ', p ' + f2(st.p) + '. ' + (st.runs.length ? st.runs.length + ' earlier flock' + (st.runs.length > 1 ? 's' : '') + '.' : ''));
@@ -312,19 +324,20 @@
     /* ================================================================ the cause line, and what a run showed */
     function paintCause(){
       if(S.q) return;
-      var t = st.tab, w = fit(), one = st.was == null, mv = { t: one ? 'p = ' + f2(st.p) : 'p ' + f2(st.was) + ' → ' + f2(st.p), role: 'p' }, L;
-      if(t === 'none') L = [{ t: st.split && st.gen === 0 ? 'no gray birds yet' : 'p², 2pq, q² of each color', role: 'hw' }, { t: 'no push', role: 'ink' }, { t: 'p stays ' + f2(st.p), role: 'p' }];
+      var t = st.tab, sm = window.innerWidth <= 640, one = st.was == null, mv = { t: one ? 'p = ' + f2(st.p) : 'p ' + f2(st.was) + ' → ' + f2(st.p), role: 'p' }, L;
+      if(t === 'none') L = [{ t: st.split && st.gen === 0 ? 'no gray birds yet' : 'p², 2pq, q²' + (sm ? '' : ' of each color'), role: 'hw' }, { t: 'no push', role: 'ink' }, { t: 'p stays ' + f2(st.p), role: 'p' }];
       else if(t === 'select') L = [{ t: st.who === 'white' ? 'white caught' : st.who === 'both' ? 'gray and white caught' : 'black and white caught', role: 'bad1' }, { t: st.who === 'ends' ? 'both alleles lose copies' : 'W loses copies', role: 'ink' }, mv];
-      else if(t === 'drift') L = [{ t: st.N + ' birds', role: 'ink' }, { t: 2 * st.N + ' copies drawn by chance', role: 'hw' }, mv];
-      else L = [{ t: X.num(st.m * 100) + '% newcomers', role: 'bad1' }, { t: 'most of their copies are W', role: 'ink' }, mv];
-      cause.set(L); void w;
+      else if(t === 'drift') L = [{ t: st.N + ' birds', role: 'ink' }, { t: 2 * st.N + (sm ? ' chance draws' : ' copies drawn by chance'), role: 'hw' }, mv];
+      else L = [{ t: X.num(st.m * 100) + '% newcomers', role: 'bad1' }, { t: sm ? 'mostly W' : 'most of their copies are W', role: 'ink' }, mv];
+      cause.set(L);
     }
     function takeaway(){
       var t = st.tab, q = 1 - st.p;
-      var l = t === 'drift' ? st.runs.filter(function(r){ return r.pts.length > GENS; }).map(function(r){ return r.pts[GENS]; }) : []; if(l.length >= 10){ l = l.concat(st.gen >= GENS ? [st.p] : []); var lost = l.filter(function(v){ return v <= 0 || v >= 1; }).length; return lost + ' of ' + l.length + ' flocks of ' + st.N + ' ended with one allele only. ' + (st.N === 160 ? 'Large flocks drift slowly.' : 'Chance picked which one.'); }
+      var l = t === 'drift' ? st.runs.filter(function(r){ return r.pts.length > GENS; }).map(function(r){ return r.pts[GENS]; }) : []; if(l.length >= 10){ l = l.concat(st.gen >= GENS ? [st.p] : []); var lost = l.filter(function(v){ return v <= 0 || v >= 1; }).length; return lost + ' of ' + l.length + ' flocks of ' + st.N + ' ended with one allele only. ' + (!lost || st.N === 160 ? 'Larger flocks drift more slowly.' : 'Chance picked which one.'); }
       if(st.gen < GENS) return null;
       if(t === 'none') return 'Fifty generations and p is still ' + f2(st.p) + '. Nothing pushed it.';
-      if(t === 'select') return st.who === 'white' ? 'W is rare but not gone (' + f2(q) + '): most of its copies are in gray birds, who lose nothing.' : st.who === 'both' ? (q < 0.005 ? 'W is gone or nearly gone. It shows in gray birds too, so every copy is exposed.' : 'W fell fast to ' + f2(q) + '. It shows in gray birds too, so every copy is exposed.') : 'Both alleles stay. Gray birds do best, so p rests near ' + f2(X.balance(fit())) + '.';
+      if(t === 'select') return st.who === 'white' ? 'W is down to ' + f2(q) + ', but not gone: most of its copies are in gray birds, who lose nothing.' : st.who === 'both' ? (q < 0.005 ? 'W is gone or nearly gone. It shows in gray birds too, so every copy is exposed.' : 'W fell fast to ' + f2(q) + '. It shows in gray birds too, so every copy is exposed.') : 'Both alleles stay. Gray birds do best, so p rests near ' + f2(X.balance(fit())) + '.';
+      if(t === 'migrate' && Math.abs(st.start - st.pm) < 0.001) return 'p began at the mainland’s ' + X.num(st.pm) + ', so newcomers change nothing.';
       if(t === 'migrate') return 'p moved ' + (Math.abs(st.p - st.pm) < 0.02 ? 'to' : 'toward') + ' the mainland’s ' + X.num(st.pm) + '. The gap closes by ' + X.num(st.m * 100) + '% each generation.';
       return st.p <= 0 || st.p >= 1 ? 'Only ' + (st.p >= 1 ? 'B' : 'W') + ' is left, and drift cannot bring the other allele back. Start a new flock.' : 'Chance moved p from ' + f2(st.pts[0]) + ' to ' + f2(st.p) + '. Run more flocks: each goes its own way.';
     }
