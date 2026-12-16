@@ -103,3 +103,4 @@ lethal X allele. A search cannot rule out print-only or paywalled problems, or o
   text. Fixed here in the content. Other chapters still have about 95 such slips and 31 such lines. One fix in the engine
   (`gen-questions.js` and the written-problem page), or plain text in each chapter, would clear it.
 - The floating "Contents" button covers the small heading above each lesson step at 390 px (shared lesson page).
+- 2026-12-15 (lead): the three unaffected sons worked problem in x-linked-pedigrees matched an example in PMC1867463; replaced by a two-step update (1/3, 1/6, 1/11), checked by writing out the joint chances.
