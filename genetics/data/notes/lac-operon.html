@@ -1,8 +1,8 @@
 <p>Grow <i>E. coli</i> on glycerol and you will find almost no &beta;-galactosidase in the cells, maybe a handful of molecules. Add lactose and within a few minutes the amount climbs by a factor of about a thousand. Take the lactose away and it falls again. The cell is running a switch built into its DNA, and the switch has two inputs: is there lactose, and is there glucose. This page is about how that switch is wired, because the same wiring diagram explains a whole family of bacterial genes.</p>
 
 <h2>One promoter, three genes</h2>
-<p>An <b>operon</b> is a group of genes transcribed from one promoter into one mRNA. The lactose operon of <i>E. coli</i> holds three: <i>lacZ</i> for &beta;-galactosidase, which splits lactose; <i>lacY</i> for a permease that carries lactose into the cell; and <i>lacA</i>, a transferase. One mRNA, three proteins, made or not made together. That is the point of an operon: genes that are useful at the same moment are switched together.</p>
-<p>Just upstream of the promoter sits a short piece of DNA called the <b>operator</b>. It codes for nothing; it is a landing site. Upstream of that, with its own small promoter, is <i>lacI</i>, which codes for the <b>repressor</b>, a protein of four identical subunits that binds the operator.</p>
+<p>An <b>operon</b> is a group of genes transcribed from one promoter into one mRNA. The lactose operon of <i>E. coli</i> holds three: <i>lacZ</i> for &beta;-galactosidase, which splits lactose; <i>lacY</i> for a permease that carries lactose into the cell; and <i>lacA</i>, a transferase. One mRNA, three proteins, made or not made together: genes that are useful at the same moment are switched together.</p>
+<p>Just downstream of the promoter, between it and the start of <i>lacZ</i>, sits a short piece of DNA called the <b>operator</b>. It codes for nothing; it is a landing site. Upstream of that, with its own small promoter, is <i>lacI</i>, which codes for the <b>repressor</b>, a protein of four identical subunits that binds the operator.</p>
 <figure id="fig-switch" data-fig="lac-operon-switch"><figcaption>Two inputs, read at two places. The repressor sits on the operator and blocks transcription; CAP sits upstream of the promoter and helps start it.</figcaption></figure>
 
 <h2>Input one: lactose, read as a release signal</h2>
@@ -36,14 +36,14 @@
 <p>What decides the pairing is a ribosome. In bacteria translation starts while the RNA is still being made. The leader contains a tiny open reading frame with two tryptophan codons in a row inside region 1.</p>
 <ul>
 <li><b>Tryptophan scarce.</b> Charged tRNA<sup>Trp</sup> is rare, so the ribosome stalls at the two Trp codons, parked on region 1. Region 2 stays free, pairs with 3, no terminator forms, and the operon is transcribed.</li>
-<li><b>Tryptophan plentiful.</b> The ribosome runs through the Trp codons to the leader's stop codon, which sits in region 2, covering it. Region 3 is left to pair with 4, the terminator forms, and transcription stops before the genes.</li>
+<li><b>Tryptophan plentiful.</b> The ribosome runs through the Trp codons to the leader's stop codon, just past region 1, and sitting there it covers part of region 2. Region 3 is left to pair with 4, the terminator forms, and transcription stops before the genes.</li>
 </ul>
 <figure id="fig-attenuation" data-fig="lac-operon-attenuation"><figcaption>Region 3 pairs with 2 or with 4, never both. Where the ribosome stalls decides which, and so whether a terminator forms.</figcaption></figure>
 <p>So attenuation asks a different question. The repressor asks whether tryptophan is in the cell; attenuation asks whether the cell can charge its tRNA fast enough. The two multiply, so removing both raises expression much more than removing either.</p>
 <div class="worked">
 <p><b>Worked problem: a changed leader.</b> In a mutant, both tryptophan codons in the leader are changed to arginine codons. Nothing else differs. What happens to the operon in high tryptophan, and in low tryptophan with plenty of arginine?</p>
 <p><b>1. What was the sensor?</b> The stall depended on tryptophan tRNA being scarce at those two codons. Arginine codons make the leader report on arginine instead.</p>
-<p><b>2. High tryptophan.</b> Arginine is not limiting, so the ribosome does not stall. It reaches the stop codon in region 2, 3 pairs with 4, and transcription stops early. The repressor is also active. The operon is off, as before.</p>
+<p><b>2. High tryptophan.</b> Arginine is not limiting, so the ribosome does not stall. It reaches the leader's stop codon and covers part of region 2, 3 pairs with 4, and transcription stops early. The repressor is also active. The operon is off, as before.</p>
 <p><b>3. Low tryptophan, plenty of arginine.</b> The repressor lets go, so the coarse switch is open. But the ribosome still does not stall, so the terminator still forms and most transcripts end in the leader. The cell makes far less of the enzymes than it should, even though it needs tryptophan.</p>
 <p><b>4. A test.</b> Starve that mutant for arginine instead: the attenuator should open while the repressor stays on, so expect a small rise, not a large one.</p>
 </div>

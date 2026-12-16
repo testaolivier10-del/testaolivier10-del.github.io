@@ -154,7 +154,7 @@
     "Both recognition sequences read the same 5&prime; to 3&prime; on either strand",
     "KpnI cuts the top strand and leaves the bottom strand intact",
     "BamHI leaves the product in three pieces",
-    "The two KpnI sites lie within the first 40 bases of the top strand"
+    "The two KpnI sites lie within the last 40 bases of the top strand"
    ],
    "correct": [
     0,
@@ -169,7 +169,7 @@
      "True: both are their own reverse complements.",
      "A restriction enzyme of this kind cuts both strands at the site.",
      "One cut in a linear piece gives two pieces.",
-     "True of the sequence, since the sites are at bases 8 and 28, but it is a position rather than a statement about cutting."
+     "The sites begin at bases 8 and 28, which is the first 40 bases, not the last 40."
     ]
    }
   },
@@ -337,7 +337,7 @@
     "3&prime;-CTAAGCGTTACGAT-5&prime;",
     "5&prime;-GATTCGCAATGCTA-3&prime;",
     "5&prime;-CTAAGCGTTACGAT-3&prime;",
-    "3&prime;-TAGCATTGCGAATC-5&prime;"
+    "5&prime;-ATCGTAACGCTTAG-3&prime;"
    ],
    "correct": 0,
    "why": {
@@ -346,7 +346,7 @@
      "Right: complement of the read, written antiparallel.",
      "That is the read itself, the new strand rather than the template.",
      "The bases are the complement but the ends are labeled the wrong way round, so this strand is written backwards.",
-     "That is the read reversed, which is neither the read nor its complement in register."
+     "That is the read written backwards. A template is the complement of the read, not the read in reverse."
     ]
    }
   },
@@ -592,7 +592,7 @@
     "correct": "A gel separates by length. A band says that fragments of that length are present in the sample, and that is the whole of what the position reports. Anything else, including which gene it is, has to come from a separate experiment.",
     "options": [
      "Yes: position against a size standard gives length.",
-     "The gel has no way to know, which is why hybridisation or sequencing is needed to identify a band.",
+     "The gel has no way to know, which is why hybridization or sequencing is needed to identify a band.",
      "Both run as bands, and the position alone does not say which.",
      "A double-stranded fragment carries both strands, and the gel does not separate them."
     ]

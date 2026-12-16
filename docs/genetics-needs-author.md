@@ -19,7 +19,28 @@ Add an entry here instead of guessing (contested science, scope doubts, identity
   disagree ("2% or less" to "about 5%"). A person with a counseling textbook could settle it. Mothers: 10 to 15%, no dispute.
 - `ch9-tail-length` (Chapter 9 accuracy review): we say "about 200 A"; one review gives about 250. Either is a round figure; a person may choose.
 - `ch8-p1-limit` (Chapter 8 accuracy review): we say P1 reaches "roughly 2 minutes" (100 kb); Griffiths gives 1.5 minutes as the practical limit.
-- `ch11-attenuation-depth` (Chapter 11): the <i>trp</i> attenuation account uses four leader regions, 2-3 against 3-4 pairing and the position of the ribosome. The 1-2 pairing that forms before the ribosome arrives is left out on purpose. An accuracy reviewer should confirm that the simplification is safe at this level.
-- `ch11-crispr-dates` (Chapter 11): the genome-editing notes date the Casgevy approvals to 8 December 2023 (sickle cell disease) and 16 January 2024 (transfusion-dependent beta thalassemia), from FDA announcements. Re-check before the chapter is published, and add any newer approved editing therapy.
-- `ch11-seed-region` (Chapter 11): the off-target rule is taught as "mismatches in the roughly ten bases nearest the PAM are poorly tolerated". The exact span quoted varies between sources; a reviewer should attach one source and fix the number we use.
-- `ch11-epigenetic-strictness` (Chapter 11): epigenetic is defined strictly (passed through cell division, no sequence change), so an activator bound while a hormone is present does not count. Some textbooks use the word more loosely. Confirm this is the definition the course keeps.
+- `ch11-attenuation-depth` (Chapter 11, settled in the accuracy review 2026-12-15): the simplification is safe. The standard account
+  (Yanofsky, as given in the operon and attenuation chapters on ScienceDirect) is the one the notes use: with tryptophan plentiful the
+  ribosome reaches the leader's stop codon and covers part of region 2, so 2 cannot pair with 3 and the 3-4 terminator forms. The notes
+  said the stop codon "sits in region 2"; that was corrected to "just past region 1", and the figure alt and SVG description with it.
+  Some accounts (Khan Academy) instead have the ribosome release and regions 1 and 2 pair; both give the same terminator, and the 1-2
+  pairing is still left out on purpose. No change needed unless the owner wants the second account mentioned.
+- `ch11-crispr-dates` (Chapter 11, settled 2026-12-15): the two dates hold (FDA, 8 December 2023 for sickle cell disease; 16 January 2024
+  for transfusion-dependent beta thalassemia), but the age limit had moved: on 1 July 2026 the FDA widened both uses to patients aged 2
+  and older (FDA 2026 BLA supplement approvals; "FDA Approves First Gene Therapy for Young Children with Sickle Cell Disease"). The notes
+  now say so and are dated. No other approved CRISPR therapy was found in the FDA novel-approval lists for 2025 and 2026; the notes say
+  "as of December 2026" rather than claiming it is the only one.
+- `ch11-seed-region` (Chapter 11, settled 2026-12-15): "the ten or so bases nearest the PAM" is sound as a rule of thumb and the notes now
+  say that sources draw the line anywhere from 8 to 14 bases. Sources: Hsu et al. 2013 (Nat. Biotechnol.) define the seed as 8 to 14
+  PAM-proximal bases; Cong et al. 2013 found a single mismatch in the 11 PAM-proximal positions abolished cleavage; the review at
+  PMC7938333 defines it as the 10 PAM-proximal positions. The off-target item (mismatches at 16 and 18, and at 20, of 20) is inside every
+  one of those spans, so no item depends on the exact figure.
+- `ch11-epigenetic-strictness` (Chapter 11): epigenetic is defined strictly (passed through cell division, no sequence change), so an
+  activator bound while a hormone is present does not count. Some textbooks use the word more loosely. Still for the owner to confirm, but
+  the strict definition is what the chapter teaches consistently (notes, glossary and `gen-epigenetics-rna-interference-6`), and the
+  cross-generation wording is cautious and sourced (Bird 2024, Front. Epigenet. Epigenom. 2:1434253, verified).
+- `ch11-lac-genotype-overlap` (Chapter 11 accuracy review 2026-12-15): the partial-diploid genotype strings overlap widely circulated
+  textbook multiple-choice items (for example `I+ P+ O+ Z+ Y-` / `I+ P- O+ Z+ Y+`, which appears on Chegg and several flashcard sets; our
+  `lac-mutants-s2` row 3 and the first worked problem in the notes are its mirror image, with `Z-` where it has `Y-`). With five alleles and
+  two structural genes the genotype space is small, so some overlap cannot be avoided; no stem, table or task matches a published one, and
+  the data are ours. Left unchanged, but a person may want to decide whether that counts as close enough to rewrite.

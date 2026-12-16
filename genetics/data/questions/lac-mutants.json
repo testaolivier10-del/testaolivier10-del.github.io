@@ -4,7 +4,7 @@
    "kind": "quantitative",
    "title": "Six single-copy strains",
    "invented": true,
-   "text": "Six strains of <i>E. coli</i>, each carrying one copy of the <i>lac</i> region, are grown without glucose and assayed for &beta;-galactosidase and for lactose permease, in arbitrary units. Every strain has a break somewhere in the region or in <i>lacI</i>.",
+   "text": "Six strains of <i>E. coli</i>, each carrying one copy of the <i>lac</i> region, are grown without glucose and assayed for &beta;-galactosidase and for lactose permease, in arbitrary units. Five of them carry a break somewhere in the region or in <i>lacI</i>; one behaves as the wild type does.",
    "table": {
     "caption": "Enzyme and permease in six strains, arbitrary units (invented data for practice)",
     "cols": [
@@ -107,7 +107,7 @@
    "level": "analyze",
    "diff": 3,
    "stimulus": "lac-mutants-s1",
-   "q": "Select every strain whose break has to be in a site on the DNA rather than in a diffusible protein.",
+   "q": "Select every strain whose break this table identifies on its own, with no second copy needed.",
    "options": [
     "Strain 2",
     "Strain 3",
@@ -116,17 +116,16 @@
     "Strain 6"
    ],
    "correct": [
-    2,
-    3
+    4
    ],
    "why": {
-    "correct": "Strain 4 is one of the two strains that are expressed with no lactose, and strain 5 one of the two that are silent in both conditions. In each pair, one member is a changed site (<i>O<sup>c</sup></i> or <i>P<sup>−</sup></i>) and the other a changed protein. These readings do not say which member is which, so the strains that must be sites can be named with certainty.",
+    "correct": "Only strain 6 can be named from these readings. Its switch works, since the permease is inducible, and the one protein missing in both conditions is &beta;-galactosidase, which means <i>Z<sup>−</sup></i>. The other four fall into two pairs that read alike: strains 2 and 4 are constitutive, which fits either <i>I<sup>−</sup></i> or <i>O<sup>c</sup></i>, and strains 3 and 5 are silent, which fits either <i>I<sup>s</sup></i> or <i>P<sup>−</sup></i>. Telling the members of a pair apart takes a partial diploid.",
     "options": [
-     "The readings fit a missing repressor as well as a changed operator, so this strain cannot be assigned from the table alone.",
-     "The readings fit a superrepressor as well as a dead promoter, so this strain cannot be assigned from the table alone.",
-     "Correct for this pair: one of strains 2 and 4 is the changed operator.",
-     "Correct for this pair: one of strains 3 and 5 is the dead promoter.",
-     "A dead <i>Z<sup>−</sup></i> gene is a broken protein, not a site, and the switch itself still works here."
+     "Constitutive in a single cell fits a missing repressor and a changed operator equally, so this strain cannot be assigned from the table alone.",
+     "Silent in both conditions fits a superrepressor and a dead promoter equally, so this strain cannot be assigned from the table alone.",
+     "It reads exactly like strain 2, so the table cannot say which of the two is the changed operator.",
+     "It reads exactly like strain 3, so the table cannot say which of the two is the dead promoter.",
+     "Correct: an inducible permease shows the switch is working, and the missing enzyme points at a dead <i>Z</i> gene."
     ]
    }
   },
@@ -504,7 +503,7 @@
    "level": "analyze",
    "diff": 3,
    "stimulus": "lac-mutants-s2",
-   "q": "Select every row of this table that shows an <i>I</i> allele acting on a copy other than its own.",
+   "q": "Select every row whose scores can only be explained by an <i>I</i> allele acting on a copy other than its own.",
    "options": [
     "Row 1, with <i>O</i><sup>c</sup> on the plasmid",
     "Row 2, with <i>I</i><sup>s</sup> on the chromosome",
@@ -520,7 +519,7 @@
      "Both copies here behave as their own sites dictate, so nothing has crossed between them.",
      "Correct: a wild-type plasmid copy is silenced by a repressor encoded on the chromosome.",
      "The dead promoter is a site acting in cis, and the <i>I</i> alleles are both normal.",
-     "The superrepressor here fails to reach the <i>O</i><sup>c</sup> copy, which is the opposite of what the question asks for."
+     "The superrepressor does reach the wild-type copy here, but the scores come from the <i>O</i><sup>c</sup> copy either way, so they do not show it."
     ]
    }
   },
