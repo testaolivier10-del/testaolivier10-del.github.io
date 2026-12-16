@@ -35,3 +35,4 @@ Batch 2 (2026-12-16): budget 6,000,000 agent tokens, stop line 5,200,000.
 
 | Date | Agent (task) | Tokens | Batch 2 total |
 |---|---|---|---|
+| 2026-12-16 | depth audit of 51 live tools (18 thin) | not reported (est. 250,000) | 250,000 |
