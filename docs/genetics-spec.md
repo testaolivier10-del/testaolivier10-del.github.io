@@ -114,16 +114,15 @@ Done on the owner's word ("Make it live so do all the steps necessary"):
 - Out of the sitemap (`scripts/sitemap-hold.json`) until the pages have depth, and out of the ChatGPT app
   (`APP_COURSE_KEYS` and a filter in `build-chatgpt-app.mjs`) until the listing is reviewed again.
 
-**Left for the owner, so Premium can go on sale:**
+**Premium on sale since 2026-12-16** (the owner asked for these steps and watched the last one):
 
-1. Create two Polar products, "Genetics Premium, semester (5 months)" at $29 and "Genetics Premium, full year" at
-   $49, with the Founding member discount.
-2. Add `"genetics-semester"` and `"genetics-year"` with their Polar product ids to `POLAR_PRODUCTS` in the
-   Cloudflare Worker's settings, and deploy the Worker.
-3. Then remove `onSale: false` from `COURSES.genetics` in `assets/premium.js` and its assertion in
-   `scripts/test/genetics-build.test.mjs`, rebuild and bump `sw.js`.
-
-Until then the course is free to use in full and the Premium page shows it without a buy button.
+1. Polar products created: "Genetics Premium, semester" $29 (`4d95268e-e61d-4876-8998-d6ed4f751ef4`) and
+   "Genetics Premium, full year" $49 (`85d29433-ccad-48cd-88a1-0ec044080ca7`), both one-time and public. The
+   Founding member discount (30%, no code, no product list) covers them, as it does every product.
+2. Both ids added to `POLAR_PRODUCTS` in the `levlprep-ask` Worker's settings and the Worker deployed from the
+   Cloudflare dashboard. `keep_vars = true` keeps them on later deploys.
+3. `onSale: false` removed from `COURSES.genetics` in `assets/premium.js`; its assertion in
+   `scripts/test/genetics-build.test.mjs` now checks the opposite; `sw.js` v133.
 
 ## 7. Decisions
 

@@ -143,8 +143,7 @@ storage `genetics_`), with Organic Chemistry's three tests instead of AP® exams
 `docs/genetics-dependency-map.json`; open points: `docs/genetics-needs-author.md`; reviews: `docs/genetics-reviews/`.
 Live since 2026-12-16 (owner's word): registered `live`, migration `2026-12e-genetics.sql` applied to the live
 database that day as Supabase migration `2026_12e_genetics` (its header still reads NOT APPLIED, as every applied
-migration's does). Premium is not on sale yet: it needs two Polar products and the Worker's `POLAR_PRODUCTS`
-(spec section 8). Out of the sitemap (`scripts/sitemap-hold.json`) and out of the ChatGPT app (`docs/chatgpt-app.md`).
+migration's does). Premium on sale since 2026-12-16 (spec section 8: Polar products, Worker setting and the flag all done). Out of the sitemap (`scripts/sitemap-hold.json`) and out of the ChatGPT app (`docs/chatgpt-app.md`).
 Topic 8.5 `phage-genetics` is not written: see `docs/genetics-needs-author.md`.
 
 ## AI FRQ grader (AP® courses)
