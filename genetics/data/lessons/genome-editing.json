@@ -1,0 +1,72 @@
+{
+ "topic": "genome-editing",
+ "hook": "Before 2012, changing one chosen base in one chosen gene in one chosen organism was slow, expensive work. Then a bacterial defense system was turned into a tool that cuts wherever you point it. The cutting is the easy part. What makes a problem here worth thinking about is where the cut lands, how the cell repairs it, and what else in the genome looks enough like your target to be cut by mistake.",
+ "prereq": [
+  {
+   "q": "What does a frameshift do to a protein?",
+   "options": [
+    "Every codon after the change is read in a different register, so the sequence downstream is wrong",
+    "Only the codon containing the change is altered",
+    "Transcription stops at the site of the change"
+   ],
+   "correct": 0,
+   "why": "Adding or losing a number of bases that is not a multiple of three moves the reading frame, so the ribosome reads a different set of codons from that point on, usually until a stop codon turns up by chance.",
+   "review": "point-mutations"
+  },
+  {
+   "q": "Which repair pathway needs a template with the same sequence?",
+   "options": [
+    "Homology-directed repair",
+    "Non-homologous end joining",
+    "Mismatch repair"
+   ],
+   "correct": 0,
+   "why": "Homology-directed repair copies sequence from a matching molecule, normally the sister chromatid. End joining pushes the two ends together with nothing to copy from.",
+   "review": "mutagens-repair"
+  }
+ ],
+ "figure": {
+  "figure": "genome-editing-guide",
+  "caption": "Find the PAM first, then count back 20 bases for the guide and 3 bases for the cut. A PAM can lie on either strand."
+ },
+ "chain": [
+  {
+   "cause": "Cas9 scans for a short PAM, which is NGG for the common form",
+   "effect": "it tests the 20-base guide match only next to a PAM, so a site with no PAM is never cut"
+  },
+  {
+   "cause": "When the guide matches, Cas9 makes a blunt break 3 bp from the PAM",
+   "effect": "the cut position is fixed, so you can say in advance which codon it falls in"
+  },
+  {
+   "cause": "With no template supplied, end joining eventually leaves a few bases lost or gained",
+   "effect": "an indel that is not a multiple of three shifts the frame and knocks the gene out"
+  },
+  {
+   "cause": "With a matching donor supplied, some cells copy the change in",
+   "effect": "a knock-in: exactly the change you designed, at a much lower rate"
+  }
+ ],
+ "ideas": [
+  "<b>CRISPR</b> editing is one nuclease plus one RNA. The <b>guide RNA</b>'s 20 bases are yours to choose; the <b>PAM</b> requirement belongs to the protein.",
+  "No NGG beside a site means no cut, however perfect the 20-base match. The cut is blunt and 3 bp from the PAM.",
+  "End joining gives small indels, which is how a <b>knockout</b> is made. Check whether the indel is a multiple of three before calling a clone null.",
+  "A <b>knock-in</b> needs a donor template and homology-directed repair, so it is much less efficient and favors dividing cells.",
+  "For <b>off-target</b> risk, ask in order: is there an NGG, how many mismatches, and how near the PAM do they sit. Then sequence the candidates rather than trusting the prediction."
+ ],
+ "misconception": {
+  "wrong": "The guide RNA includes the PAM, so a 23-base guide is designed to match target plus NGG.",
+  "right": "The guide carries only the 20 bases. The PAM is in the DNA, read by the protein, and it is not paired by the RNA at all. This matters in practice: the PAM requirement is what limits which sites in a gene can be targeted, and when you choose a different nuclease with a different PAM, the set of usable sites changes while the way guides are written does not."
+ },
+ "check": [
+  "gen-genome-editing-6",
+  "gen-genome-editing-7",
+  "gen-genome-editing-8",
+  "gen-genome-editing-14",
+  "gen-genome-editing-17",
+  "gen-genome-editing-1",
+  "gen-genome-editing-2",
+  "gen-genome-editing-3"
+ ],
+ "summary": "Cas9 is pointed at a target by 20 bases of guide RNA, but only where an NGG PAM lies immediately beside the match, and it cuts bluntly 3 bp from that PAM. End joining closes the break and eventually leaves a small insertion or deletion, which knocks a gene out when it is not a multiple of three; a supplied donor template gives a precise knock-in instead, much less often. Off-target risk depends on whether a PAM is present and where the mismatches sit, not on a mismatch count, and is checked by sequencing rather than assumed."
+}

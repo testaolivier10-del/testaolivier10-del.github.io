@@ -1,0 +1,48 @@
+<p>Before 2012 you could add a gene to a genome, but changing a chosen base in a chosen gene in a chosen organism was slow and expensive work. Then a bacterial defense system was turned into a tool that cuts wherever you tell it to. The cutting is the easy part. What makes a problem in this topic worth thinking about is where the cut lands, how the cell repairs it, and what else in the genome looks enough like your target to be cut by mistake.</p>
+
+<h2>What the tool is</h2>
+<p><b>CRISPR</b> is a bacterial system that stores short pieces of past invaders' DNA and uses them to recognize and cut the same sequences again. In the lab the useful part is one nuclease, Cas9, plus one RNA. The <b>guide RNA</b> carries about 20 bases that pair with one strand of the target DNA, and you choose those 20 bases, which is why the tool can be pointed anywhere.</p>
+<p>Cas9 does not search the whole genome by base pairing. It first looks for a <b>PAM</b>, a protospacer adjacent motif, which for the common Cas9 is NGG: any base, then two G, on the strand that matches the guide. Only next to a PAM does Cas9 open the helix and test the guide against it. Two consequences follow, and both show up in problems:</p>
+<ul>
+<li><b>A target without a nearby PAM cannot be cut,</b> however perfect the match. The PAM is not part of the guide, and it has to lie immediately 3&prime; of the 20 matched bases.</li>
+<li><b>The cut site is fixed relative to the PAM.</b> Cas9 makes a blunt double-strand break 3 bp from the PAM, between the 17th and 18th base of the 20.</li>
+</ul>
+<figure id="fig-guide" data-fig="genome-editing-guide"><figcaption>Find the PAM first, then count back 20 bases for the guide and 3 bases for the cut. A PAM can be on either strand.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: place the guide and the cut.</b> The first 78 bases of a coding region, numbered from the A of its ATG, are 5&prime;-ATGGCTCAAGTTCGGACCTTAAGCGGTGCAAGTCCTGATTACAGGCATTGCGAATCTTCAGGCTGGACGTTGCCGTAC-3&prime;. Bases 43 to 45 are AGG. Give the guide that uses this PAM and say where the cut falls.</p>
+<p><b>1. Check the PAM.</b> AGG fits NGG, and it reads this way on the top strand, so the guide matches the top strand.</p>
+<p><b>2. Count back 20 bases from it.</b> Bases 23 to 42 are GCGGTGCAAGTCCTGATTAC. That is the guide.</p>
+<p><b>3. Cut site.</b> Three base pairs from the PAM means between bases 39 and 40.</p>
+<p><b>4. Where that sits in the protein.</b> Codon 13 is bases 37 to 39 and codon 14 is bases 40 to 42, so the break falls exactly between two codons. That matters for the next step: a 3 bp loss here removes one whole codon, while a 1 bp loss shifts everything from codon 14 on.</p>
+</div>
+
+<h2>Two repairs, two outcomes</h2>
+<p>Cas9 cuts; the cell repairs. Which repair pathway acts decides what you get.</p>
+<p><b>Non-homologous end joining</b> pushes the two ends back together without a template. Usually it restores the sequence, and then Cas9 cuts again, so the cycle repeats until the joining is imperfect and a few base pairs are lost or added. That small insertion or deletion is the product. If it is not a multiple of three it shifts the reading frame, which almost always destroys the protein, and that is how a <b>knockout</b>, a cell or organism with a gene made nonfunctional, is usually made. One cell gives one allele, so a population of edited cells is a mixture of several different small changes at the same site.</p>
+<p><b>Homology-directed repair</b> uses a template. Supply a piece of DNA matching the region but carrying the change you want, and some cells copy the change in. This is how a <b>knock-in</b> is made, whether that is one changed base or a whole new sequence dropped into a chosen place. It is far less efficient than end joining, and it works mainly in cells that are dividing, because the pathway is at its most active when a sister chromatid would normally be available.</p>
+<figure id="fig-repair" data-fig="genome-editing-repair"><figcaption>The cut is the same either way. Which repair pathway acts decides whether you get a knockout or a knock-in.</figcaption></figure>
+<p>Both of these change a gene in place. A <b>transgene</b> is different: a gene added to a genome, usually inserted somewhere that was chosen by the method rather than by you, and carried along with its own promoter. Editing changes what is there; a transgene adds something new.</p>
+
+<h2>Predicting the alleles</h2>
+<div class="worked">
+<p><b>Worked problem: read three edited alleles.</b> Using the guide above, three clones are recovered. Clone 1 has lost base 39. Clone 2 has lost bases 37 to 39. Clone 3 has one extra base between 39 and 40. The normal protein begins Met-Ala-Gln-Val-Arg-Thr-Leu-Ser-Gly-Ala-Ser-Pro-Asp-Tyr-Arg-His. What does each clone make?</p>
+<p><b>1. Clone 2 first, because it is in frame.</b> Three bases gone is one codon gone. Bases 37 to 39 are GAT, codon 13, which is Asp. The protein is the normal one with that one Asp missing and everything downstream unchanged. A protein like this often keeps some function, which is why a 3 bp allele is a poor knockout.</p>
+<p><b>2. Clone 1 and clone 3 shift the frame.</b> One base lost or gained is not a multiple of three, so every codon from the break onward is read in the wrong register. The first twelve amino acids are normal and the rest is a different sequence, usually ending at a stop codon that turns up by chance in the new frame.</p>
+<p><b>3. Note what does not change.</b> Clone 1 lost base 39, a T, but bases 37 and 38 are GA and the next base along is also a T, so codon 13 still reads GAT. The loss shows up at codon 14, not codon 13. Reading the new sequence base by base is the only safe way.</p>
+<p><b>4. Which clone is the knockout.</b> Clones 1 and 3. Clone 2 is a one-amino-acid deletion, not a null allele, and it would need a separate test before being called one.</p>
+</div>
+
+<h2>Off-target cuts</h2>
+<p>An <b>off-target</b> cut is a cut somewhere in the genome other than the intended site. A 20-base match is long enough to be unique in a human genome most of the time, but Cas9 tolerates some mismatches, and whether it does depends on where they are. Mismatches in the ten or so bases nearest the PAM are poorly tolerated; mismatches at the far end of the guide often are tolerated. And no site is cut without an NGG beside it. So to judge a candidate site you ask three questions in order: is there an NGG PAM, how many mismatches are there, and how close to the PAM do they sit.</p>
+<p>Off-target effects are checked, not assumed. The usual approach is to predict candidate sites from the genome sequence, then sequence those sites in the edited cells, and separately to use a method that reports breaks across the whole genome without a prediction.</p>
+
+<h2>Where this stands, with a date</h2>
+<p>Approvals and figures in this field move, so take these with their dates and check for newer ones. In December 2023 the United States Food and Drug Administration approved exagamglogene autotemcel, sold as Casgevy, for sickle cell disease in people 12 and older with recurrent vaso-occlusive crises, and in January 2024 for transfusion-dependent beta thalassemia (FDA announcements, 8 December 2023 and 16 January 2024). It was the first approved therapy using CRISPR-Cas9. The treatment is done outside the body: a person's own blood stem cells are taken, Cas9 with one guide RNA disrupts a binding site in the <i>BCL11A</i> erythroid enhancer, and the cells are returned. Lowering <i>BCL11A</i> in red cell precursors raises fetal hemoglobin, which lessens the anemia. Note what it is not: nothing is edited in eggs or sperm, so nothing is passed to children.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Putting the PAM in the guide.</b> The guide is the 20 bases next to the PAM; the PAM is in the DNA and not in the RNA.</li>
+<li><b>Assuming end joining always breaks a gene.</b> A 3 bp change is in frame. Check whether the change is a multiple of three before calling a clone a knockout.</li>
+<li><b>Expecting one allele from one edit.</b> End joining gives a different small change in each cell, so edited cells are a mixture until single clones are grown and sequenced.</li>
+<li><b>Treating a perfect 20-base match as a guarantee.</b> With no NGG beside it, that site is not cut.</li>
+</ul>
