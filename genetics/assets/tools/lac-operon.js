@@ -5,7 +5,7 @@
 
    Two layers of state: S (what the student set) and N (what the picture shows now). A change of sugar first reaches the
    proteins, then N = S ("commit"): the on / off signs, the cause lines and the proteins change together, at that moment.
-   The DNA and the cell are one still picture (stat); everything that moves is drawn over it. The loop stops when nothing
+   The cell (bg) and each copy of the DNA (stat) are still pictures; everything that moves is drawn over it. The loop stops when nothing
    moves. Model: GenMath.lacOperon. Kit: LevlKit2 on the Tool Studio. */
 (function(){
   'use strict';
@@ -70,7 +70,7 @@
     var s = T.studioOf(app);
     if(!s || !K) return;
     function fresh(){ return { c: [X.wt(), X.wt()], two: false, lac: false, glu: false }; }
-    var EX = fresh(), S = { mode: 'explore', q: null, st: EX }, N = null, G = null, dpr = 1, font = 'sans-serif', stat = null;
+    var EX = fresh(), S = { mode: 'explore', q: null, st: EX }, N = null, G = null, dpr = 1, font = 'sans-serif', stat = null, bg = null;
     function cells(st){ return st.two ? st.c : [st.c[0]]; }
     function sug(st){ return { lac: st.lac, glu: st.glu }; }
 
@@ -92,7 +92,7 @@
     var bL = tog('lac', '<svg class="lo-ic" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10l4-7h8l4 7-4 7H5z" fill="#F2B84B" stroke="#7A4A06" stroke-width="1.5"/><path d="M14 8l4-7h7l4 7-4 7h-7z" fill="#F7D28A" stroke="#7A4A06" stroke-width="1.5"/></svg><span>Lactose</span>' + sw, 'Lactose'), bG = tog('glu', '<svg class="lo-ic is-g" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9l4-7h8l4 7-4 7H5z" fill="#F08BB4" stroke="#8C1D4F" stroke-width="1.5"/></svg><span>Glucose</span>' + sw, 'Glucose'), bF = tog('two', '<span>F′ copy</span>' + sw, 'Second copy on an F′ plasmid');
     var bR = el('button', 'lo-b is-ic', K.icon('again')); bR.type = 'button'; bR.setAttribute('aria-label', 'Repair everything'); bR.title = 'Repair everything'; bR.addEventListener('click', function(){ reset(); }); bar.appendChild(bR);
     // one button for each part of each copy
-    var parts = []; [0, 1].forEach(function(k){ var g = el('div', 'lo-row'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', k ? 'F′ plasmid' : 'Chromosome'); layer.el.appendChild(g); PARTS.forEach(function(p){ var b = el('button', 'lo-p is-' + p); b.type = 'button'; b.addEventListener('click', function(){ tapPart(k, p); }); g.appendChild(b); parts.push({ el: b, k: k, p: p, row: g }); }); });
+    var parts = []; [0, 1].forEach(function(k){ var g = el('div', 'lo-row' + (k ? ' is-f' : '')); g.setAttribute('role', 'group'); g.setAttribute('aria-label', k ? 'F′ plasmid' : 'Chromosome'); layer.el.appendChild(g); PARTS.forEach(function(p){ var b = el('button', 'lo-p is-' + p); b.type = 'button'; b.addEventListener('click', function(){ tapPart(k, p); }); g.appendChild(b); parts.push({ el: b, k: k, p: p, row: g }); }); });
     var SHORT = { I: 'repressor', P: 'promoter', O: 'operator', Z: 'β-galactosidase', Y: 'permease' };
     function locked(k){ var q = S.q; return !!q && (q.done || q.p.type !== 'make' || k === 1); }
     function paintParts(pop){
@@ -129,19 +129,26 @@
       ['I', 'g1', 'cap', 'P', 'O', 'Z', 'Y', 'A'].forEach(function(k){ g.x[k] = [x, x + U * RL[k]]; x += U * RL[k]; });
       g.x0 = (W - U) / 2; g.k = clamp(U * RL.P / 50, 0.92, nar ? 1 : 1.5); g.hh = nar ? 11 : 15;
       g.top = S.q ? 14 : 62; g.trayH = nar ? 74 : 84; g.bot = H - (nar ? 13 : 17); g.ty = g.bot - g.trayH - (nar ? 10 : 14);
-      var lab = nar ? 46 : 60, up = nar ? 92 : Math.max(96, 34 + 52 * g.k), room = g.ty - g.top, one = g.top + up + Math.max(0, (room - up - lab) * 0.4), yb = g.ty - g.hh - lab - (nar ? 15 : 22);
-      g.y1 = one; g.y = [g.top + up + Math.max(0, (yb - 2 * up - g.hh - lab - g.top) / 2), yb]; g.lab = lab; g.up = up;
-      G = g; stat = null; SPR = {}; SCL = dpr; place(); if(!N) commit(true); else { targets(true); paint(); }
+      var lab = nar ? 46 : 60, lab2 = lab, ring = nar ? 15 : 22, up = nar ? 92 : Math.max(96, 34 + 52 * g.k);
+      // a short screen (a small laptop, a phone on its side): two copies must still fit, so everything draws closer and the F' row leaves out the words that stand right above it
+      g.tight = !nar && 2 * (up + g.hh + lab) + ring > g.ty - g.top;
+      if(g.tight){ g.hh = 13; g.trayH = 64; g.ty = g.bot - g.trayH - 10; lab = 56; lab2 = 38; ring = 16; g.k = clamp((g.ty - g.top - 222) / 80, 0.7, g.k); up = 43 + 40 * g.k; }
+      scene.classList.toggle('is-tight', g.tight);
+      var room = g.ty - g.top, one = g.top + up + Math.max(0, (room - up - lab) * 0.4), yb = g.ty - g.hh - lab2 - ring;
+      g.y1 = one; g.y = [g.top + up + Math.max(0, (yb - 2 * up - g.hh - lab - g.top) / 2), yb]; g.lab = lab; g.lab2 = lab2; g.up = up;
+      G = g; stat = bg = null; SPR = {}; SCL = dpr; place(); if(!N) commit(true); else { targets(true); paint(); }
     }
     function rowY(k){ return k ? G.y[1] : mix(G.y1, G.y[0], ease(A.two)); }
     function cX(k){ return (G.x[k][0] + G.x[k][1]) / 2; }
     function place(){
-      if(!G) return; parts.forEach(function(b){ var a = G.x[b.p], w = Math.max(a[1] - a[0] - 2, 40), y = rowY(b.k); b.el.style.left = ((a[0] + a[1]) / 2 - w / 2).toFixed(1) + 'px'; b.el.style.width = w.toFixed(1) + 'px'; b.el.style.top = (y - G.hh - 3).toFixed(1) + 'px'; b.el.style.height = (G.hh * 2 + G.lab).toFixed(1) + 'px'; b.el.style.paddingTop = (G.hh * 2 + 7) + 'px'; if(b.k) b.el.style.opacity = ease(A.two); });
+      if(!G) return; parts.forEach(function(b){ var a = G.x[b.p], w = Math.max(a[1] - a[0] - 2, 40), y = rowY(b.k); b.el.style.left = ((a[0] + a[1]) / 2 - w / 2).toFixed(1) + 'px'; b.el.style.width = w.toFixed(1) + 'px'; b.el.style.top = (y - G.hh - 3).toFixed(1) + 'px'; b.el.style.height = (G.hh * 2 + (b.k ? G.lab2 : G.lab)).toFixed(1) + 'px'; b.el.style.paddingTop = (G.hh * 2 + 7) + 'px'; if(b.k) b.el.style.opacity = ease(A.two); });
       [cue, cue2].forEach(function(c){ if(c.active()) c.place(); });
     }
 
     /* ================================================================ the still picture: medium, cell, DNA */
-    function drawStat(){
+    // the cell is drawn once per size, each copy of the DNA once per change; a copy that slides is only moved
+    function dnaRow(k){ var v = document.createElement('canvas'), c = v.getContext('2d'); v.width = cv.width; v.height = Math.ceil((G.hh * 2 + G.lab + 34) * dpr); c.scale(dpr, dpr); dna(c, k, G.hh + 8, N.c[k], N.mask && !k); return v; }
+    function drawCell(){
       var v = document.createElement('canvas'), c = v.getContext('2d'), W = G.W, H = G.H, r = M.rng(5), i; v.width = cv.width; v.height = cv.height; c.scale(dpr, dpr);
       var g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, P.m0); g.addColorStop(1, P.m1); c.fillStyle = g; c.fillRect(0, 0, W, H);
       // the cell: its envelope runs along the top and the bottom of the picture
@@ -149,14 +156,12 @@
       c.save(); c.shadowColor = 'rgba(40,30,0,.3)'; c.shadowBlur = 14; shape(0); g = c.createLinearGradient(0, t, 0, b); g.addColorStop(0, P.cy1); g.addColorStop(0.35, P.cy0); g.addColorStop(1, P.cy2); c.fillStyle = g; c.fill(); c.restore();
       c.save(); shape(0); c.clip(); c.fillStyle = P.dot; for(i = 0; i < (G.nar ? 130 : 420); i++){ c.globalAlpha = 0.16 + r() * 0.26; c.beginPath(); c.ellipse(r() * W, t + r() * (b - t), 1 + r() * 2.6, 0.9 + r() * 1.8, r() * 3, 0, 7); c.fill(); } c.restore();
       shape(0); c.lineWidth = 7; c.strokeStyle = P.mem; c.stroke(); c.lineWidth = 2.6; c.strokeStyle = P.mem2; c.stroke();
-      var a2 = ease(A.two), cs = N.c, hid = N.mask;
-      [0, 1].forEach(function(k){ if(k && a2 <= 0) return; c.save(); if(k) c.globalAlpha = a2; dna(c, k, rowY(k), cs[k], hid && !k); c.restore(); });
       // the two trays
       [0, 1].forEach(function(k){ var q = tray(k); rr(c, q.x, q.y, q.w, q.h, 14); c.fillStyle = P.tray; c.fill(); c.lineWidth = 1.5; c.strokeStyle = P.trayS; c.stroke(); });
       return v;
     }
     function tray(k){ var m = G.nar ? 8 : Math.max(24, G.x0), gap = G.nar ? 8 : 22, w = (G.W - 2 * m - gap) / 2; return { x: m + k * (w + gap), y: G.ty, w: w, h: G.trayH }; }
-    function slot(q, j){ return [q.x + q.w / (G.nar ? 11 : 11.5) * (j + 1) - (G.nar ? 1 : 2), q.y + q.h * 0.64 + (j % 2 ? 4 : -3)]; } // the place of protein j in its tray
+    function slot(q, j){ return [q.x + q.w / (G.nar ? 11 : 11.5) * (j + 1) - (G.nar ? 1 : 2), q.y + q.h * (G.tight ? 0.7 : 0.64) + (j % 2 ? 4 : -3)]; } // the place of protein j in its tray
     function helix(c, x0, x1, y, h, col, lite){
       var n, x, per = G.nar ? 21 : 30; c.lineWidth = 1.2; c.strokeStyle = lite; c.beginPath(); for(x = Math.ceil(x0 / 5) * 5; x <= x1; x += 5){ var d = Math.sin(x / per * PI) * h; if(Math.abs(d) > 2.5){ c.moveTo(x, y - d); c.lineTo(x, y + d); } } c.stroke();
       c.lineCap = 'round'; c.lineWidth = G.nar ? 2.2 : 2.8; c.strokeStyle = col; for(n = -1; n < 2; n += 2){ c.beginPath(); for(x = x0; x <= x1; x += 2) c.lineTo(x, y + n * Math.sin(x / per * PI) * h); c.stroke(); }
@@ -164,7 +169,7 @@
     function dna(c, k, y, g, hid){
       var W = G.W, h = G.hh, xE = G.x.A[1], i;
       if(k){ // a plasmid: the DNA closes into a ring under the labels
-        var yb = y + G.hh + G.lab + (G.nar ? 9 : 14), x0 = G.x.I[0] - (G.nar ? 1 : 16), x1 = xE + (G.nar ? 1 : 18), R = (yb - y) / 2; [[4.6, P.dna], [1.8, P.dnaL]].forEach(function(q){ c.beginPath(); c.moveTo(x0 + R * 0.4, y); c.bezierCurveTo(x0 - R * 0.55, y, x0 - R * 0.55, yb, x0 + R * 0.6, yb); c.lineTo(x1 - R * 0.6, yb); c.bezierCurveTo(x1 + R * 0.55, yb, x1 + R * 0.55, y, x1 - R * 0.4, y); c.lineWidth = q[0]; c.strokeStyle = q[1]; c.stroke(); });
+        var yb = y + G.hh + G.lab2 + (G.nar ? 9 : G.tight ? 9 : 14), x0 = G.x.I[0] - (G.nar ? 1 : 16), x1 = xE + (G.nar ? 1 : 18), R = (yb - y) / 2; [[4.6, P.dna], [1.8, P.dnaL]].forEach(function(q){ c.beginPath(); c.moveTo(x0 + R * 0.4, y); c.bezierCurveTo(x0 - R * 0.55, y, x0 - R * 0.55, yb, x0 + R * 0.6, yb); c.lineTo(x1 - R * 0.6, yb); c.bezierCurveTo(x1 + R * 0.55, yb, x1 + R * 0.55, y, x1 - R * 0.4, y); c.lineWidth = q[0]; c.strokeStyle = q[1]; c.stroke(); });
         helix(c, G.x.I[0], xE, y, h * 0.72, P.dna, P.dnaL);
       } else helix(c, 0, W, y, h * 0.72, P.dna, P.dnaL);
       ['I', 'cap', 'P', 'O', 'Z', 'Y', 'A'].forEach(function(p){
@@ -193,7 +198,7 @@
       want.forEach(function(w){ var r = A.reps.filter(function(q){ return q.id === w.id; })[0]; if(!r){ r = { id: w.id, x: cX('I'), y: rowY(w.i) - 8, a: 0, ind: 0, fresh: 1 }; A.reps.push(r); } r.dead = false; r.sup = w.sup; r.i = w.i; r.j = w.j; r.at = null; });
       // each covered operator takes a repressor that can hold it: its own copy's first, else the other copy's
       cs.forEach(function(c, i){ var by = R.copies[i].by; if(!by || N.hide) return; var f = A.reps.filter(function(r){ return !r.dead && r.at == null && r.sup === (by === 'sup'); }).sort(function(p, q){ return (p.i === i ? 0 : 1) - (q.i === i ? 0 : 1) || p.j - q.j; })[0]; if(f) f.at = i; });
-      A.reps.forEach(function(r){ if(r.dead) return; r.ti = N.lac && !r.sup ? 1 : 0; if(r.at != null){ r.tx = cX('O'); r.ty = rowY(r.at) - G.hh - 5 * k; } else { r.tx = cX('I') + (r.j ? 1 : -1) * (G.nar ? 17 : 26 * k); r.ty = rowY(r.i) - G.hh - (G.nar ? 30 : 27 * k) - r.j * (G.nar ? 6 : 8); } });
+      A.reps.forEach(function(r){ if(r.dead) return; r.ti = N.lac && !r.sup ? 1 : 0; if(r.at != null){ r.tx = cX('O'); r.ty = rowY(r.at) - G.hh - 5 * k; } else { r.tx = cX('I') + (r.j ? 1 : -1) * (G.nar ? 17 : 26 * k); r.ty = rowY(r.i) - G.hh - (G.nar ? 30 : G.tight ? 2 + 20 * k : 27 * k) - r.j * (G.nar ? 6 : G.tight ? 3 : 8); } });
       [0, 1].forEach(function(i){
         var ca = A.caps[i] || (A.caps[i] = { x: cX('cap'), y: rowY(i) - 60, on: 0 }), w = A.wait[i] || (A.wait[i] = { x: cX('P'), y: rowY(i) - 60, a: 1 });
         ca.ton = R.cap ? 1 : 0; ca.tx = cX('cap'); ca.ty = rowY(i) - G.hh - (R.cap ? 2 * k : (G.nar ? 38 : 34 * k)); 
@@ -223,8 +228,8 @@
     function tick(now){
       raf = 0; if(!G || !N) return; var real = last ? Math.min(0.3, (now - last) / 1000) : 0.016, dt = Math.min(0.05, real), mv = false, i; last = now; tnow += dt;
       if(pend){ mv = true; pend.t -= real; // on a slow device the change still lands on time
-        if(pend.shrink) A.two = clamp(pend.t / 0.45, 0, 1); if(pend.t <= 0) commit(); if(A.two < 1 && A.two > 0){ stat = null; place(); targets(); } }
-      var tt = S.st.two ? 1 : 0; if(!pend && A.two !== tt){ A.two = clamp(A.two + (tt ? dt : -dt) / 0.6, 0, 1); stat = null; place(); targets(); mv = true; if(A.two === tt) paintParts(); }
+        if(pend.shrink) A.two = clamp(pend.t / 0.45, 0, 1); if(pend.t <= 0) commit(); if(A.two < 1 && A.two > 0){ place(); targets(); } }
+      var tt = S.st.two ? 1 : 0; if(!pend && A.two !== tt){ A.two = clamp(A.two + (tt ? dt : -dt) / 0.6, 0, 1); place(); targets(); mv = true; if(A.two === tt) paintParts(); }
       A.reps.forEach(function(r){ if(r.dead){ r.a -= dt * 3; mv = true; return; } if(r.a < 1){ r.a = Math.min(1, r.a + dt * 2.5); mv = true; } if(Math.abs(r.ind - r.ti) > 0.01){ r.ind += clamp(r.ti - r.ind, -dt * 4, dt * 4); mv = true; } if(lerpTo(r, dt, 3.6)) mv = true; }); A.reps = A.reps.filter(function(r){ return !r.dead || r.a > 0; });
       A.caps.concat(A.wait).forEach(function(q){ if(q.ton != null && Math.abs(q.on - q.ton) > 0.01){ q.on += clamp(q.ton - q.on, -dt * 4, dt * 4); mv = true; } if(lerpTo(q, dt, 4)) mv = true; });
       A.sug.forEach(function(o){ if(o.w > 0){ o.w -= dt; mv = true; return; } var t = o.on ? 1 : 0; if(o.a !== t){ o.a = clamp(o.a + (t ? dt * 3 : -dt * 2.4), 0, 1); mv = true; } if(o.a > 0 && lerpTo(o, dt, 3)) mv = true; });
@@ -246,7 +251,8 @@
     function txt(c, x, y, t, o){ c.save(); c.globalAlpha *= o.a == null ? 1 : o.a; c.font = (o.w || 800) + ' ' + (o.s || 13) + 'px ' + font; c.textAlign = o.al || 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = P.halo; c.strokeText(t, x, y); c.fillStyle = P.lab; c.fillText(t, x, y); var w = c.measureText(t).width; c.restore(); return w; }
     function lev(l){ return l === 2 ? { bg: P.on, fg: '#fff' } : l === 1 ? { bg: '#DDF3E4', fg: '#14592F', st: '#1B6E3C' } : { bg: '#E7E9E8', fg: '#3D4643', st: '#8A9490' }; }
     function paint(){
-      if(!G || !N) return; if(!stat) stat = drawStat(); var c = cx, k = G.k, R = N.res; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.drawImage(stat, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if(!G || !N) return; if(!bg) bg = drawCell(); if(!stat) stat = []; var c = cx, k = G.k, R = N.res; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.drawImage(bg, 0, 0);
+      [0, 1].forEach(function(i){ var a = i ? ease(A.two) : 1; if(a <= 0) return; if(!stat[i]) stat[i] = dnaRow(i); c.globalAlpha = a; c.drawImage(stat[i], 0, Math.round((rowY(i) - G.hh - 8) * dpr)); }); c.globalAlpha = 1; c.setTransform(dpr, 0, 0, dpr, 0, 0);
       A.sug.forEach(function(o){ if(o.a <= 0) return; c.save(); c.globalAlpha = o.a; if(o.k === 'lac') lactose(c, o.x, o.y, G.nar ? 4.6 : 5.6); else hex(c, o.x, o.y, G.nar ? 5.4 : 6.4, '#F08BB4', '#8C1D4F'); c.restore(); });
       [0, 1].forEach(function(i){
         var al = i ? ease(A.two) : 1; if(al <= 0 || i && !R.copies[1]) return; c.save(); c.globalAlpha = al; var y = rowY(i), ca = A.caps[i], w = A.wait[i];
@@ -256,15 +262,15 @@
           if(!A.pols[i].some(function(p){ return p.u < 0.13; })) pol(c, w.x, w.y, k * 0.92);
         }
         // the copy's name and whether it is on
-        var tx = G.nar ? 8 : G.x.I[0], ty = y - G.up + (G.nar ? 3 : 4), wn = txt(c, tx, ty, i ? 'F′ plasmid' : 'Chromosome', { al: 'left', s: G.nar ? 13.5 : 16, w: 900 }), L = R.copies[i].level, q = lev(L); if(!N.hide) pillT(c, tx + wn + 8, ty, L === 2 ? 'ON, high' : L ? 'ON, low' : 'OFF', { al: 'left', s: G.nar ? 12.5 : 14, bg: q.bg, fg: q.fg, st: q.st });
+        var tx = G.nar ? 8 : G.x.I[0], ty = y - G.up + (G.nar ? 3 : G.tight ? 12 : 4), wn = txt(c, tx, ty, i ? 'F′ plasmid' : 'Chromosome', { al: 'left', s: G.nar ? 13.5 : 16, w: 900 }), L = R.copies[i].level, q = lev(L); if(!N.hide) pillT(c, tx + wn + 8, ty, L === 2 ? 'ON, high' : L ? 'ON, low' : 'OFF', { al: 'left', s: G.nar ? 12.5 : 14, bg: q.bg, fg: q.fg, st: q.st });
         c.restore();
       });
       A.reps.slice().sort(function(a, b){ return (a.at == null ? 0 : 1) - (b.at == null ? 0 : 1); }).forEach(function(r){ c.save(); c.globalAlpha = clamp(r.a, 0, 1) * (r.i ? ease(A.two) : 1); repressor(c, r.x, r.y, k * (G.nar ? 0.86 : 0.84), r.sup, r.ind); c.restore(); });
       A.mr.forEach(function(m){ rna(c, m.x, m.y - m.t * 14, m.len, G.nar ? 0.9 : 1.2, clamp((1.5 - m.t) * 2, 0, 1), m.ph); });
       A.fly.forEach(function(f){ if(f.t < 0) return; var q = tray(f.k === 'Z' ? 0 : 1), u = ease(f.t), full = f.sl >= A.want[f.k], to = slot(q, full ? A.want[f.k] / 2 : f.sl), x = mix(f.x0, to[0], u), y = mix(f.y0, to[1], u) - Math.sin(u * PI) * 12, z = G.nar ? 0.85 : 1.05; if(f.dead){ c.save(); c.globalAlpha = 1 - f.t; dud(c, f.x0 + f.t * 8, f.y0 + f.t * 34, z); c.restore(); } else { c.save(); c.globalAlpha = full ? clamp((0.9 - f.t) * 5, 0, 1) : 1; if(f.k === 'Z') enzyme(c, x, y, z); else permease(c, x, y, z); c.restore(); } });
       [0, 1].forEach(function(i){
-        var q = tray(i), key = i ? 'Y' : 'Z', L = R[key], n = A.n[key], z = G.nar ? 0.74 : 1.02, l = lev(L);
-        txt(c, q.x + (G.nar ? 9 : 16), q.y + (G.nar ? 15 : 19), i ? 'permease' : 'β-galactosidase', { al: 'left', s: G.nar ? 13 : 15.5, w: 900 }); 
+        var q = tray(i), key = i ? 'Y' : 'Z', L = R[key], n = A.n[key], z = G.nar ? 0.74 : G.tight ? 0.82 : 1.02, l = lev(L);
+        txt(c, q.x + (G.nar ? 9 : 16), q.y + (G.nar ? 15 : 19), i ? 'permease' : q.w < 155 ? 'β-gal' : 'β-galactosidase', { al: 'left', s: G.nar ? 13 : 15.5, w: 900 }); 
         // the tray says what it holds: the level stands once the first protein is in, or the old ones are gone
         var t = L && n < 1 ? 'rising' : n > A.want[key] + 0.5 ? 'falling' : X.LEVEL[L]; if(t !== X.LEVEL[L]) l = lev(0);
         if(!N.hide) pillT(c, q.x + q.w - (G.nar ? 5 : 16), q.y + (G.nar ? 15 : 19), t, { al: 'right', s: G.nar ? 12 : 14, bg: l.bg, fg: l.fg, st: l.st });
@@ -293,7 +299,7 @@
       { id: 'lac', text: 'Add lactose. The repressor lets go of the operator, and the genes are read.', target: function(){ return bL; } },
       { id: 'part', text: 'Tap a part of the DNA to break it. Tap again for the next change, or to repair it.', target: function(){ return parts[2].el; } },
       { id: 'two', text: 'Add a second copy on an F′ plasmid. See which breaks reach both copies and which act only on their own.', target: function(){ return bF; } }], onClose: function(had){ if(had) try{ head.how && head.how.focus(); }catch(e){} } });
-    function startTour(){ cue.hide(false); cue2.hide(false); tour.start(true); }
+    function startTour(){ cue.hide(false); cue2.hide(false); if(!S.q && (S.st.lac || S.st.two)){ S.st.lac = S.st.two = false; paintParts(); change(0.1, { grow: A.two > 0 }); } tour.start(true); } // its steps add lactose and the second copy, so both start off
     var ref = el('div', 'lo-ref'), refT = 0; function refLater(){ clearTimeout(refT); refT = setTimeout(refHtml, 150); }
     function lvl(l){ return '<span class="lo-lv is-' + l + '">' + X.LEVEL[l] + '</span>'; }
     function refHtml(){
@@ -350,7 +356,7 @@
         Z.n++; if(q.first && !shown) Z.right++;
         var ans = p.type === 'predict' ? 'β-galactosidase ' + X.LEVEL[p.key.Z] + ', permease ' + X.LEVEL[p.key.Y] : p.type === 'diploid' ? X.words(X.tableOf(p.cells)) : make ? X.html(S.st.c[0]) : p.options.filter(function(o){ return o.key === p.answer; })[0].t;
         msg.innerHTML = '<p class="tk2-ok-t" tabindex="-1">' + K.icon('check') + '<span><b>' + (shown ? 'The answer: ' : 'Right. ') + '</b>' + ans + '.</span></p>';
-        var so = p.solution; if(make && !shown) so = X.diff(S.st.c[0]).map(function(k){ return X.partHtml(k, S.st.c[0][k]) + ': ' + X.WORD[k][S.st.c[0][k]] + '.'; }).concat(so[3]); sol.innerHTML = so.map(function(x){ return '<li>' + X.cap(x) + '</li>'; }).join('');
+        var so = p.solution; if(make && !shown) so = X.explain(S.st.c).concat(so[3]); sol.innerHTML = so.map(function(x){ return '<li>' + X.cap(x) + '</li>'; }).join('');
         act.innerHTML = ''; act.appendChild(btn('Next problem', 'tk2-btn-pri', function(){ newProblem(); focusTask(); }));
         act.appendChild(btn('Open this cell in Explore', 'lo-quiet', function(){ EX = { c: [X.clone(S.st.c[0]), X.clone(S.st.c[1])], two: two, lac: S.st.lac, glu: S.st.glu }; go('explore', true); }));
         if(Z.n > 1) act.appendChild(el('p', 'lo-tally', Z.right + ' of ' + Z.n + ' right on the first try'));

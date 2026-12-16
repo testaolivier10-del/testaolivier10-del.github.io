@@ -54,6 +54,13 @@ test('the problems vary: over 60 different of each type that can, in 300 seeds',
   }
 });
 
+test('a stem and its answers agree, and every reason belongs to the copy it names', () => {
+  for (let i = 1; i <= 300; i++) assert.ok(!arr(X.generate(M.rng(seedOf(i)), 'twin')).options.some(o => o.key === 'wt'), '"one mutation" never offers the wild type');
+  const p = { type: 'diploid', cells: [g('+-+++'), g('+++++')], key: { Z: [0, 1], Y: [0, 1] } }, w = X.check(p, { Z: [1, 1], Y: [0, 1] }).why[0];
+  assert.match(w, /promoter broken.* on the chromosome; repressor on the operator.* on the F′/);
+  for (let i = 1; i <= 300; i++) { const q = arr(X.generate(M.rng(seedOf(i)), 'predict')), c = q.cells[0]; assert.equal(/promoter is broken/.test(q.solution[1]), c.P === '-'); if (c.P === '+' && c.O === 'c') assert.match(q.solution[1], /no repressor can bind/); }
+});
+
 test('the page script parses, and the tool is registered on its topic', () => {
   assert.doesNotThrow(() => new Function(readFileSync(join(ROOT, 'genetics', 'assets', 'tools', 'lac-operon.js'), 'utf8')));
   const t = JSON.parse(readFileSync(join(ROOT, 'genetics', 'data', 'pages.json'), 'utf8')).tools.find(x => x.slug === 'lac-operon');

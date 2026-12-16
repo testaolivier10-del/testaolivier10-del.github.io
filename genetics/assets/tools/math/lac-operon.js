@@ -180,5 +180,6 @@
   }
 
   M.register('lacOperon', { PARTS: PARTS, AL: AL, NAME: NAME, WORD: WORD, LEVEL: LEVEL, KIND: KIND, PN: PN, MUT: MUT, TYPES: TYPES, wt: wt, clone: clone, withA: withA, next: next, pool: pool, state: state, pattern: pattern, kind: kind, html: html, cellHtml: cellHtml, partHtml: partHtml, say: say, sugarText: sugarText, diff: diff,
-    chain: chain, words: words, tableOf: tableOf, genos: genos, ofMut: ofMut, mutName: mutName, generate: generate, check: check, cap: cap });
+    chain: chain, words: words, tableOf: tableOf, genos: genos, ofMut: ofMut, mutName: mutName, generate: generate, check: check, cap: cap,
+    explain: function(cs){ return [poolText(cs)].concat(cs.map(function(c, k){ return copyText(cs, k); })); } });
 })(typeof window !== 'undefined' ? window : globalThis);
