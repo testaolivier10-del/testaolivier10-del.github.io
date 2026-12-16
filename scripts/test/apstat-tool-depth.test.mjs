@@ -33,3 +33,19 @@ test('design randomizer depth: every kind has 100 or more different studies, fro
     assert.ok(n.stories >= 50, `${type}: only ${n.stories} different sentences`);
   }
 });
+
+test('chi-square lab depth: "Choose and set up the test" has 80 studies whose right test changes, in balance', () => {
+  const { M, model } = runtime('chi-square-lab'), data = load('chi-square-lab'), studies = new Set(), withCond = new Set(), tests = {};
+  assert.ok(data.contexts.length >= 20);
+  for (let i = 1; i <= 6000; i++) {
+    const r = M.rng(i * 7919 + 13), p = model.generate(r, r.pick(data.contexts), 'chooser'), right = s => s.options[s.correct];
+    const t = right(p.steps[0]); tests[t] = (tests[t] || 0) + 1;
+    studies.add(p.text + '|' + t); withCond.add(p.text + '|' + t + '|' + right(p.steps[2]).slice(0, 3));
+  }
+  assert.ok(studies.size >= 80, `only ${studies.size} studies`);
+  assert.ok(withCond.size >= 150, `only ${withCond.size} studies with the condition met or not`);
+  assert.equal(Object.keys(tests).length, 4, 'goodness of fit, homogeneity, independence and the z test all appear');
+  for (const [t, n] of Object.entries(tests)) assert.ok(n > 6000 / 4 * 0.8, `${t} only ${n} of 6000`);
+  const n = pool('chi-square-lab', 'expected', 4000);
+  assert.ok(n.stories >= 20, `carry out the test: only ${n.stories} stories`);
+});
