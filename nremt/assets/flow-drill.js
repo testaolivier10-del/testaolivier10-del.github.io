@@ -176,7 +176,7 @@
       kind: 'branch',
       title: d.title,
       anchor: d.anchor,
-      lead: 'The decision goes this way — now what?',
+      lead: 'The decision goes this way. Now what?',
       context: [b.from],
       path: b.path.slice(-4), more: b.path.length > 4,
       branchLabel: arm.label,

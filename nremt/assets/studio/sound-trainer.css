@@ -125,3 +125,34 @@
 .nx-sound-trainer.ls-std .ls-pills{left:12px;right:64px;justify-content:space-between;}
 .nx-sound-trainer.ls-std .ls-pills-r:empty{display:none;}
 .nx-sound-trainer.ls-std[data-mode=test] .st-side .st-q{display:none;}
+
+/* Audit 2026-12 (docs/tools-v2-audit-2026-12.md, section 5). Test yourself: the part picker heads the stage (it
+   floated over the last answer on a phone); the answers are every sound in the set, in two labelled rows; the
+   result, its why and Next clip are in the side panel, so the stage's own Next and verdict step aside. */
+.nx-sound-trainer.tk2[data-mode=quiz] .ls-pills{position:static;padding:8px 12px 0;justify-content:flex-start;pointer-events:auto;}
+.nx-sound-trainer .st-choices{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;}
+.nx-sound-trainer .st-cset{margin:4px 0 0;font:800 var(--ls-s) var(--font-ui);color:var(--muted);}
+:root[data-theme="dark"] .nx-sound-trainer .st-cset{color:#B4C6C0;}
+.nx-sound-trainer .st-choices .quiz-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:600px;margin:0 auto;gap:8px;}
+.nx-sound-trainer .st-choices .choice-btn{min-height:48px;padding:4px 8px;font-size:var(--ls-s);}
+@media (min-width:700px){ .nx-sound-trainer .st-choices .choice-btn{font-size:var(--ls-m);} }
+.nx-sound-trainer .st-qgroup{flex-wrap:wrap;}
+.nx-sound-trainer .st-qgroup button{min-height:40px;}
+.nx-sound-trainer.tk2 #quizFeedback .next-btn{display:none;}
+.nx-sound-trainer .st-ndock{display:flex;flex-direction:column;gap:12px;}
+.nx-sound-trainer .st-ndock [hidden]{display:none;}
+.nx-sound-trainer .st-nwhy{margin:0;font-size:var(--ls-m);line-height:1.5;}
+.nx-sound-trainer .st-nact .ls-btn{width:100%;}
+@media (max-width:640px){
+  .nx-sound-trainer.tk2[data-mode=quiz] .quiz-box{gap:8px;justify-content:flex-start;}
+  .nx-sound-trainer.tk2[data-mode=quiz] .big-play-btn{width:60px;height:60px;font-size:22px;}
+}
+.nx-sound-trainer .st-nstrip{display:none;}
+@media (max-width:640px){
+  .nx-sound-trainer.tk2 #quizFeedback .fb-strip{display:none;}
+  .nx-sound-trainer.tk2 .st-nstrip:not([hidden]){display:block;}
+  /* three answers a row: the right one keeps its tick, without the word, so the row keeps its size */
+  .nx-sound-trainer .st-choices .choice-btn.correct::before{content:"\2713";content:"\2713" / "";padding:0 6px;}
+}
+/* the playing (Stop) state reads in dark too: it was a dark square on navy */
+:root[data-theme="dark"] .nx-sound-trainer .big-play-btn.playing{background:var(--surface2);color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}

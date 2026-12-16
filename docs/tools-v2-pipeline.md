@@ -136,4 +136,5 @@ only a few SN1 problems). Rule added to the builder brief ("Depth, not just brea
 3. Done 2026-12-16: nav fix (recheck PASS, should fixes in, integrated) and A&P fixes (PASS, integrated). Waiting: nav fix round 2 (`claude/tools-v2-nav-fix`, 2717863c), A&P audit fixes
    (`claude/tools-v2-fix-anp`, a45adf1e), NREMT sound trainer recheck (`claude/tools-v2-fix-nremt`, dae8ab06).
    Then integrate and release (PR #244 holds p-value explorer and accumulation; refresh it from main).
+Open after merging the NREMT fixes with the nav fix (2026-12-16): in mnemonics Test yourself at 360 and 390 the "Check my answers" button sits below the screen (the nav fix's natural height stage pushes the panel down); the mnemonics sweep fails 2 checks at 360 and 390. Assigned to the NREMT depth builder.
 4. Bio and Chem audit fixes (docs/tools-v2-audit-2026-12.md sections 3, 4, 10, 14, 15 and the rest), then new tools.
