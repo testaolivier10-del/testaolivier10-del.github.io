@@ -81,11 +81,17 @@
   function minus(s){ return String(s).replace(/^-/, '−'); }
   function F(x, d){ return minus(M.fixed(x, d)); }
   /* x to n significant figures: plain from 0.001 to 9999, else a × 10ⁿ. */
+  /* Rounds to n significant figures, half up on the decimal value: 327.95 (stored as 327.9499…) gives 328.0 and
+     2.315 gives 2.32, as a person rounding the written number would (depth review, 2026-12-16). */
+  function sigSafe(x, n){
+    var a = Math.abs(x), k = Math.floor(Math.log10(a)) - n + 1, sc = Number((a / Math.pow(10, k)).toPrecision(12)), r = Math.floor(sc + 0.5);
+    return (x < 0 ? -1 : 1) * Number((r * Math.pow(10, k)).toPrecision(n));
+  }
   function fmt(x, n){
     n = n || 3;
     if(!isFinite(x)) return String(x);
     if(x === 0) return '0';
-    var v = M.sig(x, n), e = Math.floor(Math.log10(Math.abs(v)) + 1e-12);
+    var v = sigSafe(x, n), e = Math.floor(Math.log10(Math.abs(v)) + 1e-12);
     if(e < -3 || e >= 4 || e >= n){
       var c = v / Math.pow(10, e);
       return minus(c.toFixed(n - 1)) + ' × 10' + sup(e);
@@ -842,7 +848,7 @@
   function ulp(ans, sf){ return Math.pow(10, Math.floor(Math.log10(Math.abs(ans))) - sf + 1); }
   /* The key written with sf significant figures can be read back with sf
      figures (no ambiguous trailing zeros such as "20"). */
-  function clean(ans, sf){ var s = Math.abs(M.sig(ans, sf)).toPrecision(sf); return s.indexOf('e') < 0 && sfOf(s) === sf; }
+  function clean(ans, sf){ var s = Math.abs(sigSafe(ans, sf)).toPrecision(sf); return s.indexOf('e') < 0 && sfOf(s) === sf; }
   function unGenerate(r, ctx){
     for(var t = 0; t < 200; t++){ var p = unTry(r, ctx); if(p) return p; }
     throw new Error('units: no problem for ' + ctx.id);
@@ -867,7 +873,6 @@
   ];
   var RENERGY = [
     { q: 'You are finding ΔG° in joules per mole from an equilibrium constant with ΔG° = −RT ln K. Which value of R goes in the equation?', why: 'Energy in joules goes with R = 8.314 J/(mol·K).' },
-    { q: 'You are finding ΔG in joules per mole for a reaction that is not at equilibrium, with ΔG = ΔG° + RT ln Q. Which value of R goes in the equation?', why: 'Energy in joules goes with R = 8.314 J/(mol·K).' },
     { q: 'You are finding K from ΔG° (given in joules per mole) with K = e^(−ΔG°/RT). Which value of R goes in the equation?', why: 'ΔG° in joules per mole needs R in joules: 8.314 J/(mol·K).' }
   ];
   var ROPTS = ['0.08206 L·atm/(mol·K)', '8.314 J/(mol·K)', '62.36 L·torr/(mol·K)', '1.987 cal/(mol·K)'];
@@ -901,8 +906,8 @@
         setup = { target: 'mol/L', factors: [{ label: 'moles', v: a, u: 'mol', place: 1, sf: sfOf(a) }, { label: 'volume', v: b, u: st === 'molarity-L' ? 'L' : 'mL', place: -1, sf: sfOf(b) }]
           .concat(st === 'molarity-mL' ? [{ label: 'mL per L', v: '1000 mL / 1 L', u: 'mL/L', n: 1000, place: 1, sf: null }] : [{ label: 'molar mass', v: cp[2], u: 'g/mol', place: 0, sf: sfOf(cp[2]), why: 'The amount is already in moles: the molar mass is not needed.' }]) };
         q = { q: a + ' mol of ' + cp[0] + ' is dissolved in water to make ' + b + (st === 'molarity-L' ? ' L' : ' mL') + ' of solution. What is the molarity of the solution?',
-          numeric: num(q, ans, sf, 'mol/L', { units: ['M'], mistakes: st === 'molarity-mL' ? [{ value: +a / +b, why: 'Molarity is moles per liter: convert ' + b + ' mL to ' + fmt(+b / 1000, 4) + ' L first.' }] : [{ value: +b / +a, why: 'Molarity is moles ÷ liters, not liters ÷ moles.' }] }),
-          why: { correct: 'M = n / V = ' + a + ' mol ÷ ' + (st === 'molarity-L' ? b + ' L' : fmt(+b / 1000, 4) + ' L (' + b + ' mL × 1 L/1000 mL, an exact factor)') + ' = ' + fmt(ans, sf) + ' mol/L. Keep the fewest significant figures in the data: ' + sfOf(a) + ' and ' + sfOf(b) + ', so ' + sf + '.' } };
+          numeric: num(q, ans, sf, 'mol/L', { units: ['M'], mistakes: st === 'molarity-mL' ? [{ value: +a / +b, why: 'Molarity is moles per liter: convert ' + b + ' mL to ' + fmt(+b / 1000, sfOf(b)) + ' L first.' }] : [{ value: +b / +a, why: 'Molarity is moles ÷ liters, not liters ÷ moles.' }] }),
+          why: { correct: 'M = n / V = ' + a + ' mol ÷ ' + (st === 'molarity-L' ? b + ' L' : fmt(+b / 1000, sfOf(b)) + ' L (' + b + ' mL × 1 L/1000 mL, an exact factor, keeps ' + sfOf(b) + ' significant figures)') + ' = ' + fmt(ans, sf) + ' mol/L. Keep the fewest significant figures in the data: ' + sfOf(a) + ' and ' + sfOf(b) + ', so ' + sf + '.' } };
         data = { story: st, values: { n: a, V: b } };
       } else {
         cp = r.pick(COMPOUNDS);
@@ -976,9 +981,12 @@
     } else if(ctx.kind === 'calorimetry'){
       var sc = r.pick(['dissolving', 'neutralization', 'heat-J', 'heat-kJ', 'specific-heat']);
       var mass = meas(r, 50, 150, 1), dT = meas(r, 2, 9, 2), mol = meas(r, 0.02, 0.09, 4), ans4, sf4, unit4, qJ;
+      // neutralization of a strong acid by a strong base releases about 56 kJ per mole of water: the moles are
+      // chosen so the result lands between −50 and −58 kJ/mol
+      if(sc === 'neutralization'){ mol = (+mass * 4.18 * +dT / 1000 / (50 + 8 * r())).toFixed(4); if(sfOf(mol) < 3 || +mol < 0.005) return null; }
       if(sc === 'dissolving' || sc === 'neutralization'){
         qJ = +mass * 4.18 * +dT; ans4 = -qJ / 1000 / +mol; sf4 = Math.min(sfOf(mass), sfOf(dT), sfOf(mol), 3); unit4 = 'kJ/mol';
-        if(!clean(ans4, sf4)) return null;
+        if(!clean(ans4, sf4) || (sc === 'neutralization' && !(ans4 <= -50 && ans4 >= -58))) return null;
         setup = { target: 'kJ/mol', sign: true, signWhy: sc === 'dissolving' ? 'The water warmed, so dissolving released heat: ΔH is negative.' : 'The solution warmed, so neutralization released heat: ΔH is negative.', factors: [{ label: 'mass', v: mass, u: 'g', place: 1, sf: sfOf(mass) }, { label: 'c', v: '4.18', u: 'J/(g·°C)', place: 1, sf: 3 },
           { label: 'ΔT', v: dT, u: '°C', place: 1, sf: sfOf(dT) }, { label: 'kJ per J', v: '1 kJ / 1000 J', u: 'kJ/J', n: 0.001, place: 1, sf: null }, { label: 'moles', v: mol, u: 'mol', place: -1, sf: sfOf(mol) }] };
         q = { q: sc === 'dissolving' ? 'Dissolving ' + mol + ' mol of a salt in ' + mass + ' g of water raises the temperature by ' + dT + ' °C. Take c = 4.18 J/(g·°C) for the solution and ignore the heat absorbed by the cup. What is ΔH of dissolution in kJ/mol?'
@@ -1023,7 +1031,7 @@
         q = { q: (sp === 'pH-from-H' ? 'A strong acid solution has ' : 'A strong base solution has ') + ion + ' = ' + coef + ' × 10<sup>−' + ex + '</sup> M. What is its ' + what + (sp === 'pH-from-OH' ? ' at 25 °C' : '') + '?',
           numeric: { answer: ans5, tol: Math.pow(10, -sf5), places: sf5, mistakes: sp === 'pH-from-OH' ? [{ value: pv, why: 'That is the pOH. At 25 °C, pH = 14.00 − pOH.' }, { value: 14 + Math.log(c5), why: 'pOH uses the base-10 log, not ln.' }]
             : [{ value: -Math.log(c5), why: what + ' uses the base-10 log, not ln.' }, { value: 14 - pv, why: 'That is the ' + (what === 'pH' ? 'pOH' : 'pH') + '. ' + what + ' = −log' + ion + '.' }] },
-          why: { correct: (sp === 'pH-from-OH' ? 'pOH = −log(' + coef + ' × 10⁻' + ex + ') = ' + pv.toFixed(sf5) + ', so pH = 14.00 − ' + pv.toFixed(sf5) + ' = ' + ans5.toFixed(sf5) + '.' : what + ' = −log(' + coef + ' × 10⁻' + ex + ') = ' + ans5.toFixed(sf5) + '.') + ' For a logarithm, the number of decimal places equals the significant figures in the concentration (' + sf5 + ').' } };
+          why: { correct: (sp === 'pH-from-OH' ? 'pOH = −log(' + coef + ' × 10' + sup(-ex) + ') = ' + pv.toFixed(sf5) + ', so pH = 14.00 − ' + pv.toFixed(sf5) + ' = ' + ans5.toFixed(sf5) + '.' : what + ' = −log(' + coef + ' × 10' + sup(-ex) + ') = ' + ans5.toFixed(sf5) + '.') + ' For a logarithm, the number of decimal places equals the significant figures in the concentration (' + sf5 + ').' } };
         data = { story: sp, values: { coef: coef, ex: ex } };
       }
     } else {

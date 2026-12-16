@@ -44,6 +44,8 @@
   "contexts": [
     {
       "id": "fertilizer",
+      "chooser": "the workers",
+      "selfLurk": "how healthy the plants looked at the start",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "plant",
@@ -77,6 +79,8 @@
     },
     {
       "id": "caffeine",
+      "chooser": null,
+      "selfLurk": "age",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "person",
@@ -111,6 +115,8 @@
     },
     {
       "id": "tutoring",
+      "chooser": null,
+      "selfLurk": "how motivated the students are",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "person",
@@ -134,9 +140,9 @@
       "pairsHow": "students with the same previous math grade",
       "pairsHows": ["students with the same previous math grade","students with the same score on a placement test"],
       "lurk": "how motivated the students are",
-      "obs": "Students sign up for {tA} if they want it; the rest get {tB}.",
+      "obs": "Students sign up for {tA} if they want it; the rest get {tB}. Most who sign up already do extra practice on their own.",
       "obsWhy": "students who sign up for {tA} are likely more motivated, and motivated students tend to score higher anyway.",
-      "lurks": [{"lurk":"how motivated the students are","obs":"Students sign up for {tA} if they want it; the rest get {tB}.","obsWhy":"students who sign up for {tA} are likely more motivated, and motivated students tend to score higher anyway."},{"lurk":"which math teacher the students have","obs":"The school compares two classes: one teacher already uses {tA}, the other uses {tB}.","obsWhy":"the two classes also have different teachers, and a teacher can change scores whatever the treatment."}],
+      "lurks": [{"lurk":"how motivated the students are","obs":"Students sign up for {tA} if they want it; the rest get {tB}. Most who sign up already do extra practice on their own.","obsWhy":"students who sign up for {tA} are likely more motivated, and motivated students tend to score higher anyway."},{"lurk":"which math teacher the students have","obs":"The school compares two classes: one teacher already uses {tA}, the other uses {tB}.","obsWhy":"the two classes also have different teachers, and a teacher can change scores whatever the treatment."}],
       "population": "students at the school",
       "sampleRandom": "The school randomly selects {N} students from its list of all students.",
       "sampleVol": "The school asks for volunteers, and {N} students sign up.",
@@ -145,6 +151,8 @@
     },
     {
       "id": "shoes",
+      "chooser": null,
+      "selfLurk": "how far each runner runs",
       "topic": "experimental-design",
       "types": ["design","variables","scope","confound"],
       "icon": "person",
@@ -169,9 +177,9 @@
       "blockWhy": "runners who run farther wear out both soles faster.",
       "pairsHow": "the two feet of one runner",
       "lurk": "how far each runner runs",
-      "obs": "The company compares runners who bought shoes with {tA} in its stores with runners who bought shoes with {tB}.",
-      "obsWhy": "runners who choose one shoe may run farther than those who choose the other, and distance changes sole wear.",
-      "lurks": [{"lurk":"how far each runner runs","obs":"The company compares runners who bought shoes with {tA} in its stores with runners who bought shoes with {tB}.","obsWhy":"runners who choose one shoe may run farther than those who choose the other, and distance changes sole wear."},{"lurk":"the surface each runner runs on","obs":"The company compares runners who bought shoes with {tA} with runners who bought shoes with {tB}; most of the first group run on trails, most of the second on roads.","obsWhy":"trails and roads wear soles at different rates, whatever the sole."}],
+      "obs": "The company compares runners who bought shoes with {tA} in its stores with runners who bought shoes with {tB}. Most of the first group run fewer than 10 miles a week.",
+      "obsWhy": "the runners with {tA} run fewer miles, and fewer miles means less wear whatever the sole.",
+      "lurks": [{"lurk":"how far each runner runs","obs":"The company compares runners who bought shoes with {tA} in its stores with runners who bought shoes with {tB}. Most of the first group run fewer than 10 miles a week.","obsWhy":"the runners with {tA} run fewer miles, and fewer miles means less wear whatever the sole."},{"lurk":"the surface each runner runs on","obs":"The company compares runners who bought shoes with {tA} with runners who bought shoes with {tB}; most of the first group run on trails, most of the second on roads.","obsWhy":"trails and roads wear soles at different rates, whatever the sole."}],
       "population": "running club members on the company’s list",
       "sampleRandom": "The company randomly selects {N} runners from its list of running club members.",
       "sampleVol": "The company recruits {N} runners who answer an ad.",
@@ -179,6 +187,8 @@
     },
     {
       "id": "sleep",
+      "chooser": null,
+      "selfLurk": "how much caffeine the adults drink",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "person",
@@ -213,6 +223,8 @@
     },
     {
       "id": "seeds",
+      "chooser": "the students",
+      "selfLurk": "how healthy the seeds looked",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "plant",
@@ -247,6 +259,8 @@
     },
     {
       "id": "reading",
+      "chooser": null,
+      "selfLurk": "reading ability",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "person",
@@ -281,6 +295,8 @@
     },
     {
       "id": "headache",
+      "chooser": null,
+      "selfLurk": "how severe the headaches are",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "person",
@@ -316,6 +332,8 @@
     },
     {
       "id": "bakery",
+      "chooser": "the bakers",
+      "selfLurk": "how carefully each loaf was kneaded and shaped",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "item",
@@ -350,6 +368,8 @@
     },
     {
       "id": "blood-pressure",
+      "chooser": null,
+      "selfLurk": "how eager the adults are to get healthy",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "person",
@@ -384,6 +404,8 @@
     },
     {
       "id": "hens",
+      "chooser": "the farmer",
+      "selfLurk": "how healthy the hens looked",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "animal",
@@ -418,6 +440,8 @@
     },
     {
       "id": "keyboard",
+      "chooser": null,
+      "selfLurk": "how much each person texts",
       "topic": "experimental-design",
       "types": ["design","variables","scope","confound"],
       "icon": "person",
@@ -452,6 +476,8 @@
     },
     {
       "id": "corn",
+      "chooser": "the farm manager",
+      "selfLurk": "soil quality",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "plant",
@@ -486,6 +512,8 @@
     },
     {
       "id": "stores",
+      "chooser": "the store managers",
+      "selfLurk": "the size of the store",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "item",
@@ -520,6 +548,8 @@
     },
     {
       "id": "cars",
+      "chooser": "the drivers",
+      "selfLurk": "how much highway driving each car does",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "item",
@@ -554,6 +584,8 @@
     },
     {
       "id": "mice",
+      "chooser": "the lab assistant",
+      "selfLurk": "how active the mice looked",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "animal",
@@ -588,6 +620,8 @@
     },
     {
       "id": "classes",
+      "chooser": "the teachers",
+      "selfLurk": "how experienced the teachers are",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "person",
@@ -622,6 +656,8 @@
     },
     {
       "id": "puppies",
+      "chooser": "the owners",
+      "selfLurk": "how much the owners practice at home",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "animal",
@@ -656,6 +692,8 @@
     },
     {
       "id": "sunscreen",
+      "chooser": null,
+      "selfLurk": "skin type",
       "topic": "experimental-design",
       "types": ["design","variables","scope","confound"],
       "icon": "person",
@@ -683,14 +721,16 @@
       "obs": "The company compares customers who bought {tA} with customers who bought {tB}. Most of the second group work outdoors.",
       "obsWhy": "the customers with {tB} spend more time in the sun, and more sun means more redness anyway.",
       "lurks": [{"lurk":"how much time each person spends in the sun","obs":"The company compares customers who bought {tA} with customers who bought {tB}. Most of the second group work outdoors.","obsWhy":"the customers with {tB} spend more time in the sun, and more sun means more redness anyway."},{"lurk":"skin type","obs":"The company compares customers who bought {tA} with customers who bought {tB}. Most customers with very fair skin bought {tB}.","obsWhy":"fair skin reddens more easily, and most fair skinned customers used {tB}."}],
-      "population": "registered voters in the city",
-      "sampleRandom": "The company randomly selects {N} adults from the city’s list of registered voters, and all agree to take part.",
+      "population": "members of the company’s customer panel",
+      "sampleRandom": "The company randomly selects {N} adults from its customer panel, and all agree to take part.",
       "sampleVol": "The company recruits {N} adults at a beach.",
       "selfSelect": "Each volunteer chooses one sunscreen and uses it on both arms.",
       "blind": {"kind":"double","placebo":false,"text":"The two sunscreens come in identical plain tubes, and the doctor rating the redness does not know which arm got which.","who":"the volunteers and the doctor","why":"neither the volunteers nor the doctor knows which arm got which sunscreen, so expectations cannot change the redness ratings"}
     },
     {
       "id": "checkout",
+      "chooser": null,
+      "selfLurk": "whether the visitor has bought there before",
       "topic": "experimental-design",
       "types": ["design","variables","scope","procedure","confound"],
       "icon": "person",

@@ -58,7 +58,7 @@ export function check(data, map) {
 
   for (const c of data.contexts || []) {
     const w = `context ${c.id}`;
-    for (const k of ['lead', 'units', 'unit', 'tA', 'tB', 'measure', 'explanatory', 'response', 'blockVar', 'blockWhy', 'pairsHow', 'lurk', 'population', 'obs', 'obsWhy', 'sampleRandom', 'sampleVol', 'selfSelect']) if (!c[k]) errs.push(`${w}: "${k}" is required`);
+    for (const k of ['lead', 'units', 'unit', 'tA', 'tB', 'measure', 'explanatory', 'response', 'blockVar', 'blockWhy', 'pairsHow', 'lurk', 'selfLurk', 'population', 'obs', 'obsWhy', 'sampleRandom', 'sampleVol', 'selfSelect']) if (!c[k]) errs.push(`${w}: "${k}" is required`);
     if (!c.N || c.N % 2) errs.push(`${w}: N must be even`);
     if (!Array.isArray(c.blocks) || c.blocks.length < 2) errs.push(`${w}: name at least two blocks`);
     if (c.blind && !['single', 'double'].includes(c.blind.kind)) errs.push(`${w}: blind.kind must be single or double`);

@@ -237,12 +237,19 @@ setup and slips:
   kJ, specific heat of a metal.
 - pH (4): pH from [H₃O⁺], pOH from [OH⁻], pH from [OH⁻] at 25 °C (2 significant figures, to match 14.00),
   [H₃O⁺] from pH (significant figures from the decimal places).
-- Which R (51 stems, was 3): 6 vessels x 8 unit pairs (atm, kPa, torr, mmHg with L or mL; Pa with m³) and 3 energy
-  equations (ΔG° = −RT ln K, ΔG = ΔG° + RT ln Q, K from ΔG°); each of 0.08206, 8.314 and 62.36 is the answer.
+- Which R (was 3): 10 genuinely different problems, 8 unit pairs (atm, kPa, torr, mmHg with L or mL; Pa with m³)
+  and 2 energy equations on the equation sheet (ΔG° = −RT ln K, K from ΔG°), shown in 50 stems (the vessel only
+  changes the sentence); each of 0.08206, 8.314 and 62.36 is the answer. ΔG = ΔG° + RT ln Q was dropped (beyond the
+  exam's equation sheet).
 
 Pool size per kind (4000 draws; different problems / different sentences): multiplying and dividing 3970 / 30,
-adding and subtracting 3999 / 5, gas law 4000 / 5, calorimetry 3996 / 5, pH 2565 / 4, Which R 51 / 51. Every item
+adding and subtracting 3999 / 5, gas law 4000 / 5, calorimetry 3996 / 5, pH 2565 / 4, Which R 50 stems / 10 problems. Every item
 carries `data` (its story and values); the validator recomputes the answer and its significant figures with its own
 formula per story, checks every value is written in the stem, and checks the setup cancels to the answer's unit and
 gives the answer (`scripts/test/apchem-tools.test.mjs` has the depth test). Record ids unchanged
 (`units-sig-figs:<context>:<kind>`).
+
+Depth review (2026-12-16, BLOCK, fixed): every shown result rounds half up on the decimal value (`sigSafe` in
+`fmt`): 54.8 °C + 273.15 = 328.0 K, 92.6 / 40.00 = 2.32; a test scans thousands of draws with exact BigInt arithmetic
+for exact halves. Liters from milliliters keep the data's significant figures (223 mL = 0.223 L). Neutralization
+data give −50 to −58 kJ/mol (strong acid and strong base, about −56). pH explanations write 10⁻³.

@@ -1011,7 +1011,7 @@
     var hl = function(k){ return (o.focus === k ? ' is-ask' : '') + (o.yours === k ? ' is-yours' : ''); };
     g.push('<g class="dq-grp' + hl('units') + '"><rect class="dq-frame" x="8" y="8" width="384" height="124" rx="14"/>');
     for(var i = 0; i < n; i++){ var cx = 34 + (i % cols) * 37, cy = 46 + Math.floor(i / cols) * 44; g.push(iconSvg(ctx, cx, cy, s, o.selfSort ? (i % 3 ? 'is-b' : 'is-a') : '')); }
-    g.push('<text class="dq-t" x="200" y="124" text-anchor="middle">' + esc(ctx.N + ' ' + ctx.units + (ctx.N > n ? ' (20 shown)' : '')) + '</text></g>');
+    g.push('<text class="dq-t" x="200" y="124" text-anchor="middle">' + esc(ctx.N + ' ' + ctx.units + (ctx.N > n && (ctx.N + ' ' + ctx.units).length <= 24 ? ' (20 shown)' : '')) + '</text></g>');
     g.push('<path class="dq-arrow" d="M200 136 V 166"/>');
     g.push('<text class="dq-k" x="200" y="' + (164 + dy) + '" text-anchor="middle">' + esc(o.selfSort ? 'They choose their own group' : 'Split into two groups') + '</text>');
     g.push('<g class="dq-grp' + hl('tr') + '"><rect class="dq-frame" x="8" y="196" width="384" height="104" rx="14"/>' +

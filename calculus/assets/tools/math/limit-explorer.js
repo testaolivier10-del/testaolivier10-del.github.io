@@ -268,16 +268,16 @@
     removable: [
       function(r){ var k = r.int(2, 6), a = r.int(-2, 3), u = shift(a); return { tex: '\\frac{\\sin(' + k + (a ? '(' + u + ')' : 'x') + ')}{' + u + '}', a: a, f: function(x){ return Math.sin(k * (x - a)) / (x - a); }, L: k }; },
       function(r){ var k = r.int(1, 5), m = r.int(2, 4); if(k % m === 0) k++; return { tex: '\\frac{\\sin(' + KF(k) + 'x)}{' + m + 'x}', a: 0, f: function(x){ return Math.sin(k * x) / (m * x); }, L: k / m }; },
-      function(r){ var k = r.pick([1, 2, 3, -1, -2, 0.5]); return { tex: '\\frac{e^{' + (k === 0.5 ? 'x/2' : KF(k) + 'x') + '} - 1}{x}', a: 0, f: function(x){ return (Math.exp(k * x) - 1) / x; }, L: k }; },
-      function(r){ var b = r.pick([2, 3, 5, 10]); return { tex: '\\frac{' + b + '^{x} - 1}{x}', a: 0, f: function(x){ return (Math.pow(b, x) - 1) / x; }, L: Math.log(b) }; },
+      function(r){ var k = r.pick([1, 2, 3, 4, -1, -2, -3, 0.5]), a = r.int(-2, 3), u = shift(a), arg = a ? (k === 0.5 ? '(' + u + ')/2' : KF(k) + '(' + u + ')') : (k === 0.5 ? 'x/2' : KF(k) + 'x'); return { tex: '\\frac{e^{' + arg + '} - 1}{' + u + '}', a: a, f: function(x){ return (Math.exp(k * (x - a)) - 1) / (x - a); }, L: k }; },
+      function(r){ var b = r.pick([2, 3, 4, 5, 6, 7, 8, 10]); return { tex: '\\frac{' + b + '^{x} - 1}{x}', a: 0, f: function(x){ return (Math.pow(b, x) - 1) / x; }, L: Math.log(b) }; },
       function(r){ var c = r.int(1, 5); return { tex: '\\frac{\\sqrt{x + ' + c * c + '} - ' + c + '}{x}', a: 0, f: function(x){ return (Math.sqrt(x + c * c) - c) / x; }, L: 1 / (2 * c) }; },
       function(r){ var q = r.int(1, 5), a = q * q; return { tex: '\\frac{\\sqrt{x} - ' + q + '}{x - ' + a + '}', a: a, f: function(x){ return (Math.sqrt(x) - q) / (x - a); }, L: 1 / (2 * q) }; },
       function(r){ var a = r.nonzero(-5, 5); return { tex: '\\frac{x^2 - ' + a * a + '}{' + shift(a) + '}', a: a, f: function(x){ return (x * x - a * a) / (x - a); }, L: 2 * a }; },
       function(r){ var a = r.nonzero(-3, 3), c = a * a * a; return { tex: '\\frac{x^3 ' + (c < 0 ? '+ ' + (-c) : '- ' + c) + '}{' + shift(a) + '}', a: a, f: function(x){ return (x * x * x - c) / (x - a); }, L: 3 * a * a }; },
       function(r){ var a = r.int(-3, 4), b = r.int(-5, 5); if(b === -a) b++; return { tex: '\\frac{' + poly([-a * b, b - a, 1]) + '}{' + shift(a) + '}', a: a, f: function(x){ return (x * x + (b - a) * x - a * b) / (x - a); }, L: a + b }; },
       function(r){ var k = r.int(1, 4); return { tex: '\\frac{1 - \\cos(' + KF(k) + 'x)}{x^2}', a: 0, f: function(x){ return (1 - Math.cos(k * x)) / (x * x); }, L: k * k / 2 }; },
-      function(r){ var k = r.int(1, 4); return { tex: '\\frac{\\tan(' + KF(k) + 'x)}{x}', a: 0, f: function(x){ return Math.tan(k * x) / x; }, L: k }; },
-      function(r){ var k = r.pick([1, 2, 3, 0.5]); return k === 1 && r() < 0.5 ? { tex: '\\frac{\\ln x}{x - 1}', a: 1, f: function(x){ return Math.log(x) / (x - 1); }, L: 1 }
+      function(r){ var k = r.int(1, 5), a = r.int(-2, 3), u = shift(a); return { tex: '\\frac{\\tan(' + KF(k) + (a ? '(' + u + ')' : 'x') + ')}{' + u + '}', a: a, f: function(x){ return Math.tan(k * (x - a)) / (x - a); }, L: k }; },
+      function(r){ var k = r.pick([1, 2, 3, 4, 5, 0.5]); return k === 1 && r() < 0.5 ? { tex: '\\frac{\\ln x}{x - 1}', a: 1, f: function(x){ return Math.log(x) / (x - 1); }, L: 1 }
         : { tex: '\\frac{\\ln(1 + ' + (k === 0.5 ? 'x/2' : KF(k) + 'x') + ')}{x}', a: 0, f: function(x){ return Math.log(1 + k * x) / x; }, L: k }; }
     ],
     jump: [
@@ -294,7 +294,8 @@
       function(r){ var pk = r.pick([['sin', 1], ['sin', 2], ['sin', 3], ['sin', 4], ['sin', 8], ['sin', 10], ['cos', 1], ['cos', 3], ['cos', 5], ['cos', 6], ['cos', 7], ['cos', 10]]), k = pk[1], cos = pk[0] === 'cos'; return { tex: '\\' + (cos ? 'cos' : 'sin') + '\\left(\\frac{' + k + '}{x}\\right)', a: 0, f: function(x){ return cos ? Math.cos(k / x) : Math.sin(k / x); }, L: NaN, R: NaN }; }
     ],
     squeezed: [
-      function(r){ var n = r.pick([1, 2]), k = r.pick([1, 2, 3]), cos = r() < 0.5; return { tex: (n === 1 ? 'x' : 'x^2') + '\\' + (cos ? 'cos' : 'sin') + '\\left(\\frac{' + k + '}{x}\\right)', a: 0, f: function(x){ return Math.pow(x, n) * (cos ? Math.cos(k / x) : Math.sin(k / x)); }, L: 0 }; }
+      // x times the swing only: with x² the table reads 0.00000 and the shrinking swings cannot be seen
+      function(r){ var n = 1, k = r.pick([1, 2, 3, 4, 5]), cos = r() < 0.5; return { tex: (n === 1 ? 'x' : 'x^2') + '\\' + (cos ? 'cos' : 'sin') + '\\left(\\frac{' + k + '}{x}\\right)', a: 0, f: function(x){ return Math.pow(x, n) * (cos ? Math.cos(k / x) : Math.sin(k / x)); }, L: 0 }; }
     ]
   };
   var TKINDS = ['removable', 'removable', 'removable', 'removable', 'jump', 'jump', 'infinite', 'infinite', 'oscillating', 'squeezed'];

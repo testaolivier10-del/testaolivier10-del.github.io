@@ -165,7 +165,7 @@
       sol.push('Observational: ' + ctx.lurk + ' is a possible confounding variable, so no cause and effect conclusion.');
     } else {
       steps.push(choiceStep('purpose', 'What does random assignment do here?', '2.B', [
-        { t: 'It makes the groups roughly alike in every other variable, so a difference in ' + ctx.response + ' can be attributed to the treatment', ok: true, why: 'Chance spreads ' + ctx.lurk + ' and everything else evenly between the groups, on average.' },
+        { t: 'It makes the groups roughly alike in every other variable, so a difference in ' + ctx.response + ' can be attributed to the treatment', ok: true, why: 'Chance spreads ' + (ctx.selfLurk || ctx.lurk) + ' and everything else evenly between the groups, on average.' },
         { t: 'It lets the results generalize to all ' + ctx.population, ok: false, why: 'That needs random SAMPLING. Random assignment allows cause and effect.' },
         { t: 'It guarantees the two groups are identical', ok: false, why: 'Chance gives groups that are similar on average, not identical.' },
         { t: 'It removes the need to measure ' + ctx.response, ok: false, why: 'The response is still measured in both groups.' }
@@ -207,6 +207,14 @@
       solution: ['Explanatory variable: ' + ctx.explanatory + '.', 'Response variable: ' + ctx.response + '.', 'Experimental units: the ' + ctx.N + ' ' + ctx.units + '.', 'Treatments: ' + ctx.tA + ' and ' + ctx.tB + '.'] };
   }
 
+  /* Why a study without random assignment cannot show cause: a person chose (ctx.chooser: the workers, the
+     drivers) and may have given the treatment to units that differ, or the units chose for themselves; the lurking
+     variable is the one that fits this experiment's story (ctx.selfLurk), not the observational version's. */
+  function notRandom(ctx){
+    var lk = ctx.selfLurk || ctx.lurk;
+    return ctx.chooser ? cap(ctx.chooser) + ' chose which ' + ctx.units + ' got ' + ctx.tA + ', so they may have given it to ' + ctx.units + ' that differ in ' + lk + ', and that could explain the difference.'
+      : 'The ' + ctx.units + ' chose their own group, so ' + lk + ' could explain the difference.';
+  }
   function genScope(r, ctx){
     var sampled = r() < 0.5, assigned = r() < 0.6;
     var who = sampled ? ctx.sampleRandom : ctx.sampleVol;
@@ -214,7 +222,7 @@
     var text = '<p>' + ctx.lead + ' ' + who + ' ' + how + ' ' + result(ctx) + '</p>';
     var cause = choiceStep('cause', 'Can we conclude that ' + ctx.tA + ' caused the difference?', '4.B', [
       { t: 'Yes, because the treatments were randomly assigned', ok: assigned, why: assigned ? 'Random assignment makes the groups alike in other variables, so the treatment is the likely cause.' : 'There was no random assignment here.' },
-      { t: 'No, because the treatments were not randomly assigned', ok: !assigned, why: !assigned ? 'The ' + ctx.units + ' chose their group, so ' + ctx.lurk + ' could explain the difference.' : 'They were randomly assigned here.' },
+      { t: 'No, because the treatments were not randomly assigned', ok: !assigned, why: !assigned ? notRandom(ctx) : 'They were randomly assigned here.' },
       { t: 'Yes, because the ' + ctx.units + ' were randomly selected', ok: false, why: 'Random selection allows generalizing, not cause and effect. Cause needs random ASSIGNMENT.' },
       { t: 'No, because the ' + ctx.units + ' were not randomly selected', ok: false, why: 'Random selection is about generalizing. Cause and effect depends on random assignment.' }
     ], { fixed: true });
@@ -225,7 +233,7 @@
       { t: 'To no one, because the study is too small', ok: false, why: 'Scope depends on how units were chosen, not on size alone.' }
     ], { fixed: true });
     return { ctx: ctx.id, topic: 'investigative-questions', type: 'scope', text: text, steps: [cause, gen],
-      solution: [(assigned ? 'Random assignment, so a cause and effect conclusion is reasonable.' : 'No random assignment, so no cause and effect: ' + ctx.lurk + ' could be confounding.'), (sampled ? 'Random sampling, so the result generalizes to all ' + ctx.population + '.' : 'No random sampling, so the result applies only to ' + ctx.units + ' like these.')],
+      solution: [(assigned ? 'Random assignment, so a cause and effect conclusion is reasonable.' : 'No random assignment, so no cause and effect: ' + notRandom(ctx)), (sampled ? 'Random sampling, so the result generalizes to all ' + ctx.population + '.' : 'No random sampling, so the result applies only to ' + ctx.units + ' like these.')],
       figure: { sampled: sampled, assigned: assigned } };
   }
 
@@ -252,14 +260,14 @@
           : { t: 'The first ' + h + ' ' + U + ' on the list get ' + ctx.tA + '.', ok: false, why: 'The order of a list is not random: whatever put those ' + U + ' first could also affect ' + ctx.response + '.' }
       ]),
       choiceStep('why', 'Why randomize at all?', '2.B', [
-        { t: 'To make the groups roughly alike in other variables, such as ' + ctx.lurk + ', so the treatment can be called the cause', ok: true, why: 'That is the purpose of random assignment.' },
+        { t: 'To make the groups roughly alike in other variables, such as ' + (ctx.selfLurk || ctx.lurk) + ', so the treatment can be called the cause', ok: true, why: 'That is the purpose of random assignment.' },
         { t: 'So the results apply to all ' + ctx.population, ok: false, why: 'That is random SAMPLING. Random assignment is about cause and effect.' },
         { t: 'To make the experiment double blind', ok: false, why: 'Blinding is about who knows the treatments, not how they are assigned.' },
         { t: 'To get more ' + U + ' into the study', ok: false, why: 'Randomizing does not change how many units there are.' }
       ])
     ];
     return { ctx: ctx.id, topic: ctx.topic, type: 'procedure', text: '<p>' + ctx.lead + ' The researchers have ' + N + ' ' + U + ' and want ' + h + ' in each treatment group: ' + ctx.tA + ' and ' + ctx.tB + '. Build the random assignment one step at a time.</p>', steps: steps,
-      solution: ['Label the ' + U + ' from 1 to ' + N + '.', 'Generate ' + h + ' different random integers from 1 to ' + N + ' (ignore repeats).', 'Those ' + U + ' get ' + ctx.tA + '; the remaining ' + h + ' get ' + ctx.tB + '.', 'Randomizing balances other variables, like ' + ctx.lurk + ', between the groups.'] };
+      solution: ['Label the ' + U + ' from 1 to ' + N + '.', 'Generate ' + h + ' different random integers from 1 to ' + N + ' (ignore repeats).', 'Those ' + U + ' get ' + ctx.tA + '; the remaining ' + h + ' get ' + ctx.tB + '.', 'Randomizing balances other variables, like ' + (ctx.selfLurk || ctx.lurk) + ', between the groups.'] };
   }
 
   function result(ctx){ return ctx.result || 'The group that got ' + ctx.tA + ' shows a clearly greater ' + ctx.response + '.'; }
@@ -287,7 +295,7 @@
       { t: 'It lets the results generalize to all ' + ctx.population, ok: false, why: 'Generalizing needs random sampling.' },
       { t: 'It replaces random assignment', ok: false, why: 'Blinding and random assignment do different jobs; good experiments use both.' }
     ]));
-    return { ctx: ctx.id, topic: ctx.topic, type: 'confound', text: '<p>' + ctx.lead + ' ' + studyText(ctx, 'cr', r) + ' ' + b.text + '</p>', steps: steps,
+    return { ctx: ctx.id, topic: ctx.topic, type: 'confound', text: '<p>' + ctx.lead + ' ' + studyText(ctx, ctx.selfPairs ? 'pairs' : 'cr', r) + ' ' + b.text + '</p>', steps: steps,
       solution: [(b.kind === 'double' ? 'Double blind' : 'Single blind') + ': ' + b.why + '.', b.placebo ? 'The placebo pill looks the same as the real one, so taking a pill is not what differs between the groups.' : 'Blinding keeps expectations from mixing with the treatment effect.'] };
   }
 

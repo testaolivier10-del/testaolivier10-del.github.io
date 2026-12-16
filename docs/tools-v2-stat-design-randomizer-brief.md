@@ -224,7 +224,7 @@ Pool size per kind (different problems: the text and every step's right answer; 
 | Name the design | 13 | 884 | all different |
 | Variables and units | 4 | 180 | 180 |
 | Cause and effect, or generalize | 16 | 719 | 4 settings of sampling and assignment per study |
-| Random assignment, step by step | 3 | 306 | 153 |
+| Random assignment, step by step | 3 | 153 | 153 |
 | Confounding and blinding | 6 | 165 | 165 |
 
 Science fixes on the way: the fertilizer "observational" study had the gardener choose the treatment, which is an
@@ -233,3 +233,10 @@ scope keys generalized past the sampling frame (registered voters, running club 
 the frame. The figure draws each context's own unit (a person, a seedling, an animal or an object) instead of a
 seedling for every non human unit. The validator checks every key against the drawn study, no placeholder left
 unfilled and no option repeated.
+
+Depth review (2026-12-16, BLOCK, fixed): a study without random assignment now names who chose (`chooser`: the
+workers, drivers, teachers, owners, store managers) or says the units chose for themselves, and its lurking variable
+is the experiment's own (`selfLurk`, also used by the purpose and procedure steps), never the observational version's
+(no "the tomato plants chose", no garden sunlight for greenhouse plants). Sunscreen samples its own customer panel;
+a blinded self paired study keeps its arms or feet in the text; the shoes and tutoring observational texts carry a
+cue tying the lurking variable to the groups. Arms or feet as units: in `docs/apstat-needs-author.md`.

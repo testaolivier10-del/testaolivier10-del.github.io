@@ -89,6 +89,7 @@ export function check(data, map) {
         else if (st === 'pH-from-OH') { ans = 14 + Math.log10(x('coef') * 10 ** -x('ex')); sig = sf(String(V.coef)); if (sig !== 2) errs.push(`${w}: pH from [OH-] uses 2 significant figures, to match 14.00`); }
         else if (st === 'H-from-pH') { ans = 10 ** -x('pH'); sig = dec(String(V.pH)); }
         else { errs.push(`${w}: unknown story ${st}`); break; }
+        if (st === 'neutralization' && !(ans <= -50 && ans >= -58)) errs.push(`${w}: a strong acid and strong base neutralization is about −56 kJ/mol, not ${ans}`);
         if (/^p/.test(st) && st !== 'P-atm' && st !== 'P-kPa' && st !== 'P-torr' && !/[\d.]+ × 10<sup>−\d+/.test(q.q)) errs.push(`${w}: the concentration is not written in the stem`);
         if (Math.abs(ans - N.answer) > 1e-9 * Math.abs(ans)) errs.push(`${w}: answer ${N.answer}, the stem's numbers give ${ans}`);
         if ((N.sigfigs ?? N.places) !== sig) errs.push(`${w}: ${N.sigfigs != null ? 'sigfigs' : 'places'} is ${N.sigfigs ?? N.places}, the data support ${sig}`);

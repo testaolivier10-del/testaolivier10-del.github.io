@@ -236,12 +236,14 @@ families with random constants and centers (`TFAM` in the model), weighted so a 
   signs: does not exist);
 - oscillating (1 in 10): sin(k/x) and cos(k/x), only the k whose three table values on each side clearly do not
   settle (spread over 1), so the table itself shows it;
-- squeezed (1 in 10): x sin(k/x), x² sin(k/x) and the cosines, which swing but settle on 0.
+- squeezed (1 in 10): x sin(k/x) and x cos(k/x), which swing but settle on 0 (x² versions dropped: their tables read
+  0.00000 and the shrinking swings cannot be seen).
 Finite sides keep the typed estimate; an unbounded or oscillating side is a choice (∞, −∞, no limit, or the
 nearest table value as the trap), and the two-sided step follows. A table of big whole values is written without
 decimals. The validator recomputes each side from the function at a ± 10⁻¹ … 10⁻⁶ (growth for ∞, 60 points for an
 oscillation) and checks the table shows the oscillation. Record ids unchanged (`limit-explorer:table:<step>`).
 
-Pool size: table 457 different tables in 6000 draws (was 10): removable 40%, jump 19%, infinite 21%, oscillating
+Pool size: table 529 different tables in 6000 draws (was 10; the e^(kx) and tan families gained centers and the
+b^x, ln and e families more constants after the depth review): removable 40%, jump 19%, infinite 21%, oscillating
 10%, squeezed 10% (`scripts/test/apcalc-tool-limit-explorer.test.mjs`). The other eleven kinds were already deep and
 are unchanged.
