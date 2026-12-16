@@ -34,7 +34,14 @@ const DRUG_KEY = {
 const CLASS_NAME = { agonist: 'Agonist', antagonist: 'Antagonist', reuptake: 'Reuptake inhibitor' };
 const CASE_NT = { naloxone: 'endorphins', runner: 'endorphins', parkinson: 'dopamine', reward: 'dopamine', ssri: 'serotonin', myasthenia: 'acetylcholine',
   alzheimer: 'acetylcholine', seizure: 'gaba', alcohol: 'gaba', learning: 'glutamate', migraine: 'glutamate', alert: 'norepinephrine', pain: 'substanceP' };
-const CASE_PART = { ms: 'Myelin sheath', receive: 'Dendrites', release: 'Axon terminals', carry: 'Axon', support: 'Glial cells', sum: 'Cell body (soma)' };
+const CASE_PART = { ms: 'Myelin sheath', receive: 'Dendrites', release: 'Axon terminals', carry: 'Axon', support: 'Glial cells', sum: 'Cell body (soma)',
+  grow: 'Dendrites', nucleus: 'Cell body (soma)', meter: 'Axon', jump: 'Myelin sheath', baby: 'Myelin sheath', botox: 'Axon terminals', vesicle: 'Axon terminals',
+  makemyelin: 'Glial cells', gap: 'Synapse (synaptic gap)', ssri: 'Synapse (synaptic gap)', cross: 'Synapse (synaptic gap)', lock: 'Receptor sites',
+  antagonist: 'Receptor sites', morphine: 'Receptor sites' };
+// the kind of neuron each route is (sensory in, motor out, interneuron within the brain and spinal cord)
+const KIND_CASE = { toe: 'Sensory neuron', finger: 'Sensory neuron', tongue: 'Sensory neuron', stretch: 'Sensory neuron', calf: 'Motor neuron', sweat: 'Motor neuron',
+  hand: 'Motor neuron', diaphragm: 'Motor neuron', link: 'Interneuron', cortex: 'Interneuron', relay: 'Interneuron' };
+const PART_NAME = { dendrite: 'Dendrites', soma: 'Cell body (soma)', axon: 'Axon', myelin: 'Myelin sheath', terminal: 'Axon terminals', glia: 'Glial cells', synapse: 'Synapse (synaptic gap)', receptor: 'Receptor sites' };
 const EM = /—/;
 
 const stepOf = (p, k) => p.steps.find(s => s.key === k);
@@ -97,8 +104,17 @@ export function recheck(p, c, w, errs) {
     need(rightText(stepOf(p, 'nt')) === N.NT[nt].name, 'the neurotransmitter key is not the case’s');
     need(rightText(stepOf(p, 'drugnt')) === CLASS_NAME[g.cls], 'the drug class key is wrong');
   } else if (p.type === 'parts') {
-    need(rightText(stepOf(p, 'part')) === CASE_PART[g.case], `case ${g.case} is ${CASE_PART[g.case]}`);
-    need(/spinal cord/.test(rightText(stepOf(p, 'next'))), 'the reflex arc key is not through the spinal cord');
+    const a = g.angle;
+    if (a === 'part') need(rightText(stepOf(p, 'part')) === CASE_PART[g.case], `case ${g.case} is ${CASE_PART[g.case]}`);
+    else if (a === 'point') { need(rightText(stepOf(p, 'part')) === PART_NAME[g.part], 'the lit part key'); need(p.figure.point && p.figure.part === g.part, 'the drawing does not light the asked part'); need(['dendrite', 'soma', 'axon', 'myelin', 'terminal'].includes(g.part), 'only drawn parts can be lit'); }
+    else if (a === 'job') need(rightText(stepOf(p, 'job')).toLowerCase() === N.PARTS[g.part].does.replace(/^is |^are /, '').toLowerCase(), 'the job key');
+    else if (a === 'damage') { need(rightText(stepOf(p, 'damage')) === N.PARTS[g.part].hurt, 'the damage key'); need(!!N.PARTS[g.part].hurt, 'a part with no damage line'); }
+    else if (a === 'kind') need(rightText(stepOf(p, 'kind')) === KIND_CASE[g.kindCase], `route ${g.kindCase} is ${KIND_CASE[g.kindCase]}`);
+    else errs.push(`${w}: unknown parts angle ${a}`);
+    const nx = rightText(stepOf(p, 'next'));
+    if (g.reflex === 0) need(/spinal cord/.test(nx) && /^Sensory/.test(nx), 'the reflex arc key is not sensory, then through the spinal cord');
+    else need(nx === { inter: 'Interneuron', sensory: 'Sensory neuron', motor: 'Motor neuron' }[g.reflexAt], 'the neuron at that point of the reflex');
+    for (const st of p.steps) { const k = st.options.map(String); need(new Set(k).size === k.length, `step ${st.key} repeats an option`); }
   } else errs.push(`${w}: unknown type ${p.type}`);
 }
 

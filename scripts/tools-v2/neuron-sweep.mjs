@@ -129,6 +129,13 @@ const probe = () => {
   if (document.documentElement.scrollWidth > innerWidth) out.push('sideways scroll');
   return { out, causeH: vis(causeEl) ? Math.round(R(causeEl).h) : null, tab };
 };
+// seeds whose drill problem is Parts of a neuron, one per angle (the drill picks the context, then the problem)
+const PSEEDS = await (async () => {
+  const { runtime } = await import('../lib/appsych-tool-checks/_shared.mjs');
+  const { model: N, M } = runtime('neuron'), cs = JSON.parse(readFileSync(join(ROOT, 'psychology/assets/tool-data/neuron.json'), 'utf8')).contexts, out = {};
+  for (let seed = 1; seed < 20000 && Object.keys(out).length < 5; seed++) { const r = M.rng(seed), c = r.pick(cs), p = N.generate(r, c, undefined); if (p.type === 'parts' && !out[p.given.angle] && (p.given.angle !== 'part' || ['gap', 'botox', 'morphine'].includes(p.given.case))) out[p.given.angle] = { seed, angle: p.given.angle }; }
+  return Object.values(out);
+})();
 async function layout(theme) {
   const { page, ctx, errs } = await open({ theme });
   const st = async (name, fn) => {
@@ -163,6 +170,15 @@ async function layout(theme) {
   await page.evaluate(() => { const b = [...document.querySelectorAll('.ls-modes button, [role="tab"], button')].find(x => /Test yourself/.test(x.textContent)); b && b.click(); });
   await page.waitForTimeout(400);
   await st('quiz');
+  // practice depth (2026-12-16): Parts of a neuron from each angle, before and after its first step is answered
+  for (const ps of PSEEDS) {
+    await page.goto(BASE + '/psychology/tools/neuron.html?seed=' + ps.seed, { waitUntil: 'load' }); await page.waitForTimeout(500);
+    const h = await page.evaluate(() => (document.querySelector('.bt-prob-head h2') || {}).textContent || '');
+    if (h !== 'Parts of a neuron') { fails.push(`${W} ${theme} parts ${ps.angle}: seed ${ps.seed} opened "${h}"`); continue; }
+    await st('parts ' + ps.angle);
+    if (ps.angle === 'point') { const lit = await page.evaluate(() => !!document.querySelector('.ls-drill-stage .is-hi, .cd-fig .is-hi')); checks++; if (!lit) fails.push(`${W} ${theme} parts point: nothing lit before the answer`); }
+    if (SHOTS && (ps.angle === 'point' || ps.angle === 'part')) await page.screenshot({ path: join(SHOTS, `${W}-${theme}-parts-${ps.angle}.png`) });
+  }
   if (errs.length) fail(theme, errs);
   await ctx.close();
 }

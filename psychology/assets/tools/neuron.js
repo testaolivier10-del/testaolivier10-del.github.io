@@ -1293,8 +1293,11 @@
       label = 'A synapse: the axon terminal above, receptors on the receiving neuron below, neurotransmitter in the cleft.' + (st.cls && g.cls !== 'none' ? ' The drug is drawn: ' + N.CLASSES[g.cls].name.toLowerCase() + '.' : '');
     } else {
       H = phone ? 200 : 240;
-      out = FIG ? FIG('neuron', { part: st.part ? g.part : null, labels: !!st.part }, Wd, H) : neuronArt(8, 8, Wd - 16, H - 16, { part: st.part ? g.part : null, labels: !!st.part, id: 'nrq' }).svg;
-      label = 'A neuron: dendrites, cell body, myelinated axon and axon terminals' + (st.part ? '; highlighted: ' + N.PARTS[g.part].name + '.' : '.');
+      // the part lights once its step is answered (part, job, damage); a "point" problem lights it from the start and
+      // names the parts only once answered
+      var said = !!(st.part || st.job || st.damage), lit = g.part && (said || g.point) ? g.part : null;
+      out = FIG ? FIG('neuron', { part: lit, labels: said }, Wd, H) : neuronArt(8, 8, Wd - 16, H - 16, { part: lit, labels: said, id: 'nrq' }).svg;
+      label = 'A neuron: dendrites, cell body, myelinated axon and axon terminals' + (lit ? (said ? '; highlighted: ' + N.PARTS[g.part].name + '.' : '; one part is lit up.') : '.');
     }
     var v2 = FIG && g.kind !== 'trace';
     el.innerHTML = '<figure class="cd-fig nr-qfig' + (v2 ? ' nr2-figbox' : '') + '"><svg class="' + (v2 ? 'nr2-svg nr2-isfig' : 'nr-svg') + '" viewBox="0 0 ' + Wd + ' ' + H + '" role="img" aria-label="' + esc(label) + '">' + out + '</svg></figure>';

@@ -395,14 +395,22 @@
       given: { case: cs.id, nt: nt, cls: cls }, figure: { kind: 'synapse', nt: nt, cls: 'none' } };
   }
 
-  /* parts: the neuron's parts, glia, myelin and the reflex arc. */
+  /* parts: the neuron's parts, glia, the synapse and receptors, the three kinds of neuron and the reflex arc
+     (practice depth, owner 2026-12-16; docs/tools-v2-neuron-brief.md, "Practice depth"). Asked from five angles: a
+     case names a job or a condition and asks for the part (part); the drawing lights a part and asks which (point);
+     a part is named and its job asked (job); a part is damaged or blocked and the result asked (damage); a neuron's
+     route asks sensory, motor or interneuron (kind). A second step asks a withdrawal reflex's path or which neuron
+     carries the signal at one point in it (next). Facts as introductory psychology teaches them (no myths: no
+     "glia outnumber neurons ten to one", no "10% of the brain"). */
   var PARTS = {
-    dendrite: { name: 'Dendrites', does: 'receive messages from other neurons' },
-    soma: { name: 'Cell body (soma)', does: 'holds the nucleus and keeps the cell alive; sums up incoming signals' },
-    axon: { name: 'Axon', does: 'carries the action potential away from the cell body' },
-    myelin: { name: 'Myelin sheath', does: 'insulates the axon and speeds the action potential along' },
-    terminal: { name: 'Axon terminals', does: 'release neurotransmitter into the synapse' },
-    glia: { name: 'Glial cells', does: 'support, nourish and protect neurons (and make myelin)' }
+    dendrite: { name: 'Dendrites', does: 'receive messages from other neurons', hurt: 'The neuron would take in fewer messages from the neurons around it.' },
+    soma: { name: 'Cell body (soma)', does: 'holds the nucleus and keeps the cell alive; sums up incoming signals', hurt: 'The whole neuron would die, because the cell body holds the nucleus that keeps it alive.' },
+    axon: { name: 'Axon', does: 'carries the action potential away from the cell body', hurt: 'The action potential could not travel past the damage, so the message would never reach the terminals.' },
+    myelin: { name: 'Myelin sheath', does: 'insulates the axon and speeds the action potential along', hurt: 'Signals would travel slowly or fail along the axon, as in multiple sclerosis.' },
+    terminal: { name: 'Axon terminals', does: 'release neurotransmitter into the synapse', hurt: 'No neurotransmitter could be released, so the next cell would not get the message.' },
+    glia: { name: 'Glial cells', does: 'support, nourish and protect neurons (and make myelin)', hurt: 'Neurons would lose their support: less nourishment, less cleanup and less myelin.' },
+    synapse: { name: 'Synapse (synaptic gap)', does: 'is the tiny gap that neurotransmitter crosses from one neuron to the next', hurt: '' },
+    receptor: { name: 'Receptor sites', does: 'are where neurotransmitter binds on the receiving neuron, like a key in a lock', hurt: 'Neurotransmitter could not bind, so the receiving neuron would not respond to it.' }
   };
   var PART_CASES = [
     { id: 'ms', part: 'myelin', text: 'In multiple sclerosis (MS), the immune system damages a part of neurons, so signals travel slowly and patients have numbness and weakness. Which part is damaged?' },
@@ -410,20 +418,86 @@
     { id: 'release', part: 'terminal', text: 'An action potential reaches the end of a neuron, and neurotransmitter is released into the synapse. From which part?' },
     { id: 'carry', part: 'axon', text: 'An action potential travels from a motor neuron in the spinal cord all the way to a muscle in the foot. Along which part does it travel?' },
     { id: 'support', part: 'glia', text: 'About half the cells in the brain are not neurons. They hold neurons in place, supply nutrients, clean up waste and form myelin. What are they called?' },
-    { id: 'sum', part: 'soma', text: 'Signals from many dendrites meet in one part of the neuron, which also contains the nucleus. Which part?' }
+    { id: 'sum', part: 'soma', text: 'Signals from many dendrites meet in one part of the neuron, which also contains the nucleus. Which part?' },
+    { id: 'grow', part: 'dendrite', text: 'When an animal learns a new skill, some of its neurons grow new branches on their receiving end, making room for more synapses. Which part grows?' },
+    { id: 'nucleus', part: 'soma', text: 'A drawing of a neuron shows its nucleus. In which part of the neuron is it found?' },
+    { id: 'meter', part: 'axon', text: 'In a tall adult, one part of a single motor neuron can be about a meter long, running from the lower spine to the toes. Which part?' },
+    { id: 'jump', part: 'myelin', text: 'Along some axons the action potential seems to jump from gap to gap, which makes it many times faster. Which fatty covering makes this possible?' },
+    { id: 'baby', part: 'myelin', text: 'In infants, the fatty insulation on many axons is still forming, one reason their movements are slow and clumsy at first. What is this insulation called?' },
+    { id: 'botox', part: 'terminal', text: 'Botulinum toxin (Botox) stops a muscle from contracting by preventing acetylcholine from being released by the motor neuron. Which part of the motor neuron does it act on?' },
+    { id: 'vesicle', part: 'terminal', text: 'Tiny sacs (vesicles) filled with neurotransmitter wait at the knob-like ends of a neuron. Which part holds them?' },
+    { id: 'makemyelin', part: 'glia', text: 'The myelin around axons in the brain and spinal cord is not made by the neurons themselves. Which cells make it?' },
+    { id: 'gap', part: 'synapse', text: 'Between the axon terminal of one neuron and the dendrite of the next there is a tiny space; the neurons do not touch. What is this space called?' },
+    { id: 'ssri', part: 'synapse', text: 'An SSRI blocks reuptake, so serotonin stays longer in the space between two neurons. Which space?' },
+    { id: 'cross', part: 'synapse', text: 'After it is released, neurotransmitter drifts across a gap to reach the next neuron. Which gap?' },
+    { id: 'lock', part: 'receptor', text: 'A neurotransmitter molecule fits into a spot on the receiving neuron the way a key fits a lock. What are these spots called?' },
+    { id: 'antagonist', part: 'receptor', text: 'An antagonist drug blocks a neurotransmitter\'s effect by sitting where the neurotransmitter would bind, without activating anything. Where does it sit?' },
+    { id: 'morphine', part: 'receptor', text: 'Morphine relieves pain by binding to the same spots on neurons that the body\'s own endorphins bind to. What are these spots?' }
   ];
+  // the part the drawing can light (point): the five drawn on the neuron
+  var POINT = ['dendrite', 'soma', 'axon', 'myelin', 'terminal'];
+  var KINDS = { sensory: 'Sensory neuron', motor: 'Motor neuron', inter: 'Interneuron' };
+  var KIND_WHY = { sensory: 'carries messages from the body\'s tissues and sense receptors in to the brain and spinal cord', motor: 'carries commands out from the brain and spinal cord to muscles and glands', inter: 'passes messages between neurons inside the brain and spinal cord' };
+  var KIND_CASES = [
+    { id: 'toe', kind: 'sensory', text: 'A neuron carries a message from pain receptors in your toe to your spinal cord.' },
+    { id: 'finger', kind: 'sensory', text: 'A neuron carries a message from touch receptors in a fingertip toward the spinal cord.' },
+    { id: 'tongue', kind: 'sensory', text: 'A neuron carries a message from taste receptors on the tongue toward the brain.' },
+    { id: 'stretch', kind: 'sensory', text: 'A neuron carries a message from stretch receptors in a thigh muscle to the spinal cord.' },
+    { id: 'calf', kind: 'motor', text: 'A neuron carries a command from the spinal cord out to the muscles of your calf.' },
+    { id: 'sweat', kind: 'motor', text: 'A neuron carries a signal from the spinal cord out to a sweat gland in the skin.' },
+    { id: 'hand', kind: 'motor', text: 'A neuron in the spinal cord sends its axon out to a muscle that closes your hand.' },
+    { id: 'diaphragm', kind: 'motor', text: 'A neuron carries the command to breathe in from the spinal cord to the diaphragm muscle.' },
+    { id: 'link', kind: 'inter', text: 'A neuron inside the spinal cord connects an incoming pain signal to the outgoing command that pulls the hand away.' },
+    { id: 'cortex', kind: 'inter', text: 'A neuron in the cortex takes messages from some neurons and passes them on to other neurons, never leaving the brain.' },
+    { id: 'relay', kind: 'inter', text: 'A neuron in the spinal cord receives a signal from a sensory neuron and passes it to a motor neuron.' }
+  ];
+  var REFLEX = ['You touch a hot pan', 'You step on a tack', 'You grab a thorny rose stem', 'You brush against a hot iron', 'Your bare foot lands on a sharp shell'];
   function genParts(r, c){
-    var cs = r.pick(PART_CASES.filter(function(x){ return !c.cases || c.cases.indexOf(x.id) > -1; })), key = cs.part;
-    var wrong = M.shuffle(r, Object.keys(PARTS).filter(function(k){ return k !== key; })).slice(0, 3);
-    var steps = [choice('part', cs.text, [[PARTS[key].name, 'Right. The ' + PARTS[key].name.toLowerCase().replace(' (soma)', '') + ' ' + PARTS[key].does + '.']].concat(wrong.map(function(k){ return [PARTS[k].name, 'The ' + PARTS[k].name.toLowerCase().replace(' (soma)', '') + ' ' + PARTS[k].does + '. Here the part that fits ' + PARTS[key].does + '.']; })))];
-    steps.push(choice('next', 'You touch a hot pan and pull your hand back before you feel the pain. Which path does this reflex take?', [
-      ['Sensory neuron to an interneuron in the spinal cord to a motor neuron.', 'Right. The reflex arc loops through the spinal cord, so the hand moves before the message reaches the brain.'],
+    var angle = r.pick(c.angles || ['part', 'part', 'point', 'job', 'damage', 'kind']), steps = [], given = { angle: angle }, fig = { kind: 'neuron', part: null };
+    var wrong3 = function(key, pool){ return M.shuffle(r, pool.filter(function(k){ return k !== key; })).slice(0, 3); };
+    var low = function(k){ return PARTS[k].name.toLowerCase().replace(' (soma)', '').replace(' (synaptic gap)', ''); };
+    var why = function(k){ return 'The ' + low(k) + ' ' + PARTS[k].does + '.'; };
+    if(angle === 'part'){
+      var cs = r.pick(PART_CASES.filter(function(x){ return !c.cases || c.cases.indexOf(x.id) > -1; })), key = cs.part;
+      steps.push(choice('part', cs.text, [[PARTS[key].name, 'Right. ' + why(key)]].concat(wrong3(key, Object.keys(PARTS)).map(function(k){ return [PARTS[k].name, why(k) + ' Reread the case: which part does what it describes?']; }))));
+      given.case = cs.id; given.part = key;
+      fig = key === 'synapse' || key === 'receptor' ? { kind: 'synapse', nt: 'dopamine', cls: 'none', neutral: true } : { kind: 'neuron', part: POINT.indexOf(key) > -1 ? key : null };
+    } else if(angle === 'point'){
+      var pk = r.pick(POINT);
+      steps.push(choice('part', 'One part of this neuron is lit up on the drawing. Which part is it?', [[PARTS[pk].name, 'Right. ' + why(pk)]].concat(wrong3(pk, POINT).map(function(k){ return [PARTS[k].name, 'Look at where the lit part sits: ' + (pk === 'dendrite' ? 'the branches around the cell body' : pk === 'soma' ? 'the round body in the middle' : pk === 'axon' ? 'the long fiber leaving the cell body' : pk === 'myelin' ? 'the segments wrapped around the axon' : 'the knobs at the far end') + '.']; }))));
+      given.part = pk; fig = { kind: 'neuron', part: pk, point: true };
+    } else if(angle === 'job'){
+      var jk = r.pick(Object.keys(PARTS));
+      var cap = function(s){ return s.charAt(0).toUpperCase() + s.slice(1); };
+      steps.push(choice('job', 'What is the job of the ' + low(jk) + '?', [[cap(PARTS[jk].does.replace(/^is |^are /, '')), 'Right. ' + why(jk)]].concat(wrong3(jk, Object.keys(PARTS)).map(function(k){ return [cap(PARTS[k].does.replace(/^is |^are /, '')), 'That is the job of the ' + low(k) + '. ' + why(jk)]; }))));
+      given.part = jk;
+      fig = jk === 'synapse' || jk === 'receptor' ? { kind: 'synapse', nt: 'dopamine', cls: 'none', neutral: true } : { kind: 'neuron', part: POINT.indexOf(jk) > -1 ? jk : null };
+    } else if(angle === 'damage'){
+      var dpool = Object.keys(PARTS).filter(function(k){ return PARTS[k].hurt; }), dk = r.pick(dpool);
+      var verb = dk === 'receptor' ? 'were blocked by a drug' : dk === 'myelin' ? 'were destroyed' : dk === 'axon' ? 'were cut halfway along' : dk === 'glia' ? 'stopped working' : 'were damaged';
+      steps.push(choice('damage', 'Suppose a neuron\'s ' + low(dk) + ' ' + verb + '. What would most likely happen?', [[PARTS[dk].hurt, 'Right. ' + why(dk)]].concat(wrong3(dk, dpool).map(function(k){ return [PARTS[k].hurt, 'That would follow damage to the ' + low(k) + '. ' + why(dk)]; }))));
+      given.part = dk; fig = dk === 'receptor' ? { kind: 'synapse', nt: 'dopamine', cls: 'none', neutral: true } : { kind: 'neuron', part: POINT.indexOf(dk) > -1 ? dk : null };
+    } else {
+      var kc = r.pick(KIND_CASES);
+      steps.push(choice('kind', kc.text + ' What kind of neuron is it?', [[KINDS[kc.kind], 'Right. A ' + KINDS[kc.kind].toLowerCase() + ' ' + KIND_WHY[kc.kind] + '.']].concat(Object.keys(KINDS).filter(function(k){ return k !== kc.kind; }).map(function(k){ return [KINDS[k], 'A ' + KINDS[k].toLowerCase() + ' ' + KIND_WHY[k] + '. This one ' + KIND_WHY[kc.kind] + '.']; })).concat([['Glial cell', 'Glial cells support neurons; they do not carry these messages.']])));
+      given.kindCase = kc.id; given.kind = kc.kind;
+    }
+    // the second step: the withdrawal reflex (its path, or which neuron carries the signal at one point)
+    var rx = r.pick(REFLEX), q = r.int(0, 2);
+    if(q === 0) steps.push(choice('next', rx + ' and pull away before you feel the pain. Which path does this reflex take?', [
+      ['Sensory neuron to an interneuron in the spinal cord to a motor neuron.', 'Right. The reflex arc loops through the spinal cord, so you move before the message reaches the brain.'],
       ['Sensory neuron to the brain, which decides, then to a motor neuron.', 'That would be slower. A reflex is handled in the spinal cord; the brain learns about the pain a moment later.'],
       ['Motor neuron to an interneuron to a sensory neuron.', 'That runs backwards: the message starts in a sensory neuron and ends in a motor neuron.'],
-      ['Straight from the skin to the muscle, with no neurons.', 'Neurons carry every step: sensory, interneuron, motor.']
-    ]));
-    return { ctx: c.id, topic: c.topic, type: 'parts', text: '<p>' + (c.lead ? c.lead + ' ' : '') + 'Read the case, then name the part.</p>', steps: steps, solution: [PARTS[key].name + ': ' + PARTS[key].does + '.', 'A reflex arc: sensory neuron, interneuron in the spinal cord, motor neuron.'],
-      given: { case: cs.id, part: key }, figure: { kind: 'neuron', part: key } };
+      ['Straight from the skin to the muscle, with no neurons.', 'Neurons carry every step: sensory, interneuron, motor.']]));
+    else {
+      var at = q === 1 ? { k: 'inter', t: 'inside the spinal cord, between the incoming and the outgoing signal' } : r() < 0.5 ? { k: 'sensory', t: 'from the skin to the spinal cord' } : { k: 'motor', t: 'from the spinal cord to the arm or leg muscle' };
+      steps.push(choice('next', rx + ' and pull away before you feel the pain. Which neuron carries the signal ' + at.t + '?', [[KINDS[at.k], 'Right. In this spinal reflex a sensory neuron carries the signal in, an interneuron in the spinal cord passes it on, and a motor neuron carries the command out.']].concat(Object.keys(KINDS).filter(function(k){ return k !== at.k; }).map(function(k){ return [KINDS[k], 'The path is sensory neuron in, interneuron in the spinal cord, motor neuron out; the ' + KINDS[k].toLowerCase() + ' works at another point.']; }))));
+      given.reflexAt = at.k;
+    }
+    given.reflex = q;
+    var sol = angle === 'kind' ? [KINDS[given.kind] + ': it ' + KIND_WHY[given.kind] + '.'] : angle === 'damage' ? [PARTS[given.part].name + ': ' + PARTS[given.part].does + '. ' + PARTS[given.part].hurt] : [PARTS[given.part].name + ': ' + PARTS[given.part].does + '.'];
+    sol.push('A withdrawal reflex: sensory neuron, interneuron in the spinal cord, motor neuron.');
+    return { ctx: c.id, topic: c.topic, type: 'parts', text: '<p>' + (c.lead || 'A neuron, its parts and a reflex.') + '</p>', steps: steps, solution: sol, given: given, figure: fig };
   }
 
   var GEN = { trace: genTrace, drug: genDrug, transmitter: genTransmitter, parts: genParts };
@@ -432,7 +506,7 @@
     simulate: simulate, wave: wave, NSEG: NSEG, JUMP: JUMP, CRAWL: CRAWL, conduction: conduction, travelAt: travelAt, threshAt: threshAt, needed: needed, rate: rate, series: series,
     NT: NT, NT_KEYS: NT_KEYS, CLASSES: CLASSES, DRUGS: DRUGS, drugById: drugById, exampleOf: exampleOf,
     SYN: SYN, synapse: synapse, signalPct: signalPct,
-    NT_CASES: NT_CASES, PARTS: PARTS, PART_CASES: PART_CASES,
+    NT_CASES: NT_CASES, PARTS: PARTS, PART_CASES: PART_CASES, KIND_CASES: KIND_CASES, KINDS: KINDS,
     TYPES: Object.keys(GEN),
     generate: function(r, ctx, type){
       var types = ctx.types || Object.keys(GEN);
