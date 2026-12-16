@@ -9,7 +9,7 @@
    to the model.
 
    Modes, the same four as the virtual lab practical:
-     Explore  tap any structure: its name on the model, and in Why what it is,
+     Explore  tap any structure: its name on the model, and in Explanation what it is,
               where it is, its key features, related structures and the lesson
               and notes that teach it. Tapping one piece of a group (a carpal,
               a vertebra, a rib) also says which piece it is.

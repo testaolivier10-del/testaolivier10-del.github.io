@@ -1425,10 +1425,10 @@
      the calm frame after each render (the old copies are cleared first, so
      the render's own lookups find the new ones). Route: the map on the stage,
      start, target and the skeleton switch in the dock, the routes with every
-     reagent in Why. Reagent: what it does on the stage, the search and the
-     reagents in the dock. Groups: the map to pick from, the group in Why.
+     reagent in Explanation. Reagent: what it does on the stage, the search and the
+     reagents in the dock. Groups: the map to pick from, the group in Explanation.
      Puzzle: the map and your trail on the stage, the reagent tiles in the
-     dock, each step's card in Why. */
+     dock, each step's card in Explanation. */
   var studio = window.OchemStudio || null, ls = null;
   if(studio){
     var Kit = window.OchemStudioKit;

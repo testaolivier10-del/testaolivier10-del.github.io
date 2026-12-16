@@ -113,6 +113,11 @@
      s.done({ kicker, title, text, next: { label, onClick }, links: [{ label, onClick | href | open,
                 focus }] } | false, mode?)   the finished card in the side panel's place (the rest
                                     steps aside, untouched); not for the landing screen
+                                    count: 'Question 2 of 6' beside the kicker (s.task takes count too). A link with
+                                    open: is left off while that sheet is empty (no button opens a blank panel)
+     s.back({ label: 'Back to Find every form', onClick } | null, mode?)   the way back at the top of the side
+                                    panel (and over the finished card) for a part reached from a link
+                                    (docs/tools-v2-standard.md, Test yourself navigation)
      s.add('foot', els, { mode })   Undo / Reset at the stage's foot, clear of Enlarge
      .ls-push on a dock child       it sits at the dock's foot on a desktop (the actions)
    LevlStudio.searchSelect(select, host?, { label }) -> { sync(), open(), close(), el }
@@ -367,7 +372,7 @@
         (std ? '<div class="ls-tblock">' + h1 + (opts.lede ? '<p class="ls-lede">' + esc(opts.lede) + '</p>' : '') + '</div>' : h1) +
         '<span class="ls-sp"></span>' +
         (menuO.tutor === false ? '' : '<button type="button" class="ls-tutor-btn" data-ls-act="tutor"><span class="ls-tutor-dot">' + icon('bot') + '</span>Ask the tutor</button>') +
-        (std && menuO.copyLink ? '<button type="button" class="ls-ib ls-share" data-ls-act="copy" aria-label="Share: copy a link to this setup">' + icon('share') + '</button>' : '') +
+        (std && menuO.copyLink ? '<button type="button" class="ls-ib ls-share" data-ls-act="copy" aria-label="Share: copy a link to this tool">' + icon('share') + '</button>' : '') +
         (slim ? '' : std ? '<button type="button" class="ls-ib ls-help" aria-label="Help and reference" aria-controls="' + ids.det + '">' + icon('help') + '</button>'
           : '<button type="button" class="ls-ib ls-help" aria-label="Explanation of what is on screen" aria-controls="' + ids.why + '">' + icon('help') + '</button>') +
         '<div class="ls-menu-wrap"><button type="button" class="ls-ib ls-more" aria-label="More" aria-haspopup="true" aria-expanded="false" aria-controls="' + ids.menu + '">' + icon('more') + '</button>' +
@@ -388,7 +393,7 @@
         '</section>' +
         '<section class="ls-dock" aria-label="Controls">' +
           '<div class="ls-modes"></div>' +
-          (std ? '<div class="ls-task" hidden><p class="ls-task-k"></p><h2 class="ls-task-t" tabindex="-1"></h2><p class="ls-task-d"></p></div><div class="ls-donew" hidden></div>' : '') +
+          (std ? '<div class="ls-tback" hidden><button type="button" class="ls-tback-b">' + icon('back') + '<span></span></button></div><div class="ls-task" hidden><p class="ls-task-k"></p><h2 class="ls-task-t" tabindex="-1"></h2><p class="ls-task-d"></p></div><div class="ls-donew" hidden></div>' : '') +
           '<div class="ls-cap"><div class="ls-capw"><p class="ls-caption" id="' + ids.cap + '" aria-live="polite"></p>' +
             '<button type="button" class="ls-capmore" aria-controls="' + ids.cap + '" aria-expanded="false" hidden>More</button></div>' +
             '<button type="button" class="ls-why" aria-controls="' + ids.why + '">' + icon('bulb') + '<span>' + esc(opts.whyTitle || 'Explanation') + '</span></button></div>' +
@@ -516,7 +521,7 @@
       if(modeBtns) modeBtns.forEach(function(b){ var on = b.getAttribute('data-v') === v; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); });
       paintMode();
       if(capEl){ showCap(); showPills(); }
-      if(std){ showTask(); showDone(); paintWhy(); placeWhy(); }
+      if(std){ showTask(); showBack(); showDone(); paintWhy(); placeWhy(); }
       if(current === s){ fitN = 0; fitRevUntil = Date.now() + 2500; queueFit(30); queueTidy(true); }
       return s;
     };
@@ -604,7 +609,21 @@
       taskEl.className = 'ls-task' + (t.tone ? ' is-' + t.tone : '');
       taskEl.querySelector('.ls-task-t').innerHTML = t.title || '';
       var d = taskEl.querySelector('.ls-task-d'); d.innerHTML = t.todo || ''; d.hidden = !t.todo;
+      // "Question n of m" (or the item's own word) where the part is a set (Test yourself navigation, 2026-12-07)
+      if(t.count){ var c = document.createElement('span'); c.className = 'ls-task-n'; c.textContent = t.count; k.appendChild(c); k.hidden = false; }
     }
+    /* s.back({ label, onClick } | null, mode?): "Back to <part>" at the top of the side panel, kept per mode like the
+       task, and shown on the finished card too. A part reached from another part's finished card link carries one, so
+       no screen is a one way door (docs/tools-v2-standard.md, Test yourself navigation). */
+    var backBy = {}, backEl = q('.ls-tback');
+    function showBack(){
+      if(!backEl) return;
+      var b = backBy[key()] || backBy['*'];
+      backEl.hidden = !b;
+      if(b) backEl.querySelector('span').textContent = b.label || 'Back';
+    }
+    if(backEl) backEl.querySelector('button').addEventListener('click', function(){ var b = backBy[key()] || backBy['*']; if(b && b.onClick) b.onClick(); });
+    s.back = function(b, m){ backBy[key(m)] = b || null; if(key(m) === key() || key(m) === '*') showBack(); return s; };
     s.task = function(t, m){ taskBy[key(m)] = t || null; if(key(m) === key() || key(m) === '*'){ showTask(); placeWhy(); } return s; };
     // std: the dock's Explanation button shows only while Why holds something.
     function paintWhy(){
@@ -714,10 +733,14 @@
       s.dockEl.classList.toggle('is-done', !!d);
       doneW.innerHTML = '';
       if(!d) return;
-      var h = '<p class="ls-task-k">' + icon('check') + esc(d.kicker || 'Solved') + '</p><h2 class="ls-task-t" tabindex="-1">' + (d.title || '') + '</h2>' +
+      // No button opens an empty panel (owner 2026-12-07: a blank "Full explanation"): a link to a sheet with
+      // nothing in it is left off, and comes back by itself once that sheet fills (the observer below).
+      var links = (d.links || []).filter(function(l){ return !l.open || sheetHas(l.open); });
+      doneLinks = links;
+      var h = '<p class="ls-task-k">' + icon('check') + esc(d.kicker || 'Solved') + (d.count ? '<span class="ls-task-n">' + esc(d.count) + '</span>' : '') + '</p><h2 class="ls-task-t" tabindex="-1">' + (d.title || '') + '</h2>' +
         (d.text ? '<p class="ls-done-x">' + d.text + '</p>' : '') + '<span class="ls-done-sp"></span>' +
         (d.next ? '<button type="button" class="ls-btn ls-pri ls-done-next">' + esc(d.next.label || 'Next') + '</button>' : '') +
-        ((d.links || []).length ? '<div class="ls-done-l">' + d.links.map(function(l, i){
+        (links.length ? '<div class="ls-done-l">' + links.map(function(l, i){
           return (l.href ? '<a class="ls-done-a" href="' + esc(l.href) + '"' : '<button type="button" class="ls-done-a" data-i="' + i + '"') + '><span>' + esc(l.label) + '</span>' + icon('chev') + (l.href ? '</a>' : '</button>');
         }).join('') + '</div>' : '');
       doneW.innerHTML = h;
@@ -726,12 +749,25 @@
       if(nb) nb.addEventListener('click', function(){ d.next.onClick(); });
       Array.prototype.forEach.call(doneW.querySelectorAll('button[data-i]'), function(b){
         b.addEventListener('click', function(){
-          var l = d.links[+b.getAttribute('data-i')];
+          var l = links[+b.getAttribute('data-i')];
           if(l.onClick) l.onClick();
           else if(l.open){ s.open(l.open, l.focus || null); if(l.focus && l.focus.scrollIntoView) setTimeout(function(){ l.focus.scrollIntoView({ block: 'start' }); }, 60); }
         });
       });
     }
+    var doneLinks = [];
+    // what a sheet shows: Why (the explanation) or the second tab ('details' | 'about'); true when it has visible text
+    function sheetHas(t){
+      var p = t === 'why' ? whyP : q('.ls-det-panel');
+      if(!p) return false;
+      return Array.prototype.some.call(p.children, function(c){ return !c.hidden && !c.classList.contains('ls-off') && c.textContent.trim(); });
+    }
+    if(std && window.MutationObserver && doneW) new MutationObserver(function(){
+      var d = doneBy[key()];
+      if(!d || doneW.hidden) return;
+      var want = (d.links || []).filter(function(l){ return !l.open || sheetHas(l.open); }).length;
+      if(want !== doneLinks.length) showDone();
+    }).observe(whyP, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
     s.done = function(d, m){
       var a = document.activeElement, inDock = !a || a === document.body || s.dockEl.contains(a);
       doneBy[key(m)] = d || null;
@@ -739,6 +775,19 @@
         showDone();
         // The Check that had focus is gone: focus the takeaway, so a screen reader reads it next.
         if(d && inDock){ var t = doneW.querySelector('.ls-task-t'); if(t) try{ t.focus({ preventScroll: true }); }catch(e){} }
+        // a phone stacks the side panel above the picture: a finish made on the picture puts the card out of view,
+        // so bring its head (and its Next) up to the top of the screen. A tool may still be scrolling its picture into
+        // view (smooth), which would carry the card off again: check once now and again when the page stops scrolling
+        // (scrollend, or a timed check where the browser has no scrollend).
+        if(d && root.classList.contains('ls-phone')){
+          var cardUp = function(){
+            var r = doneW.getBoundingClientRect();
+            if(!doneW.hidden && doneBy[key()] === d && r.top < 0) window.scrollBy({ top: r.top - 12, behavior: reduced() ? 'auto' : 'smooth' });
+          }, settle = function(){ clearTimeout(settleT); settleT = setTimeout(cardUp, 40); }, settleT = 0;
+          setTimeout(cardUp, 80);
+          window.addEventListener('scrollend', settle);
+          setTimeout(function(){ window.removeEventListener('scrollend', settle); cardUp(); }, 900);
+        }
       }
       return s;
     };
@@ -780,6 +829,8 @@
       requestAnimationFrame(function(){
         sheet.classList.add('is-open');
         var f = focusEl || (t === 'about' ? q('.ls-about .ls-h') : null) || root.querySelector('.ls-tabs [aria-selected=true]');
+        // std hides the tabs: focus a thing that shows (the sheet's title), so Esc and Tab work from the sheet
+        if(f && !f.getClientRects().length){ f = q('.ls-sheet-t') || sheet; if(!f.hasAttribute('tabindex')) f.setAttribute('tabindex', '-1'); }
         if(stay && !modal) f = null;
         if(f){ try{ f.focus({ preventScroll: t !== 'about' }); }catch(e){ f.focus(); } }
         if(t === 'about' && aboutS.scrollIntoView) aboutS.scrollIntoView({ block: 'start' });
@@ -1142,6 +1193,9 @@
           clearTimeout(fitRevT);
           fitRevT = setTimeout(function(){
             if(window.scrollY > 4 || Date.now() > fitRevUntil) return;
+            // a tool whose question waits under a tall picture of data shows its own cue ([data-ls-qcue], "Question
+            // below"): the student sees the data first and goes down when ready, instead of being carried past it
+            if(shown(root.querySelector('[data-ls-qcue]:not([hidden])'))) return;
             var t = answerEl() || Array.prototype.filter.call(dockBody.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=range]):not([type=search]), select, textarea'), function(el){ return shown(el) && !el.closest('details:not([open])'); })[0];
             if(!t) return;
             if(t.type === 'radio' && t.name){ var g = Array.prototype.filter.call(dockBody.querySelectorAll('input[type=radio]'), function(r){ return r.name === t.name && shown(r); }); if(g[1]) t = g[1]; }
@@ -1405,7 +1459,7 @@
     [200, 900, 1800].forEach(function(t){ setTimeout(function(){ queueTidy(true); }, t); });
 
     /* The worked solution opens by itself when a quiz problem ends: a
-       .bt-solution (or [data-ls-solution]) put in Why while a quiz shows.
+       .bt-solution (or [data-ls-solution]) put in Explanation while a quiz shows.
        opts.autoSolution false turns it off. */
     var solLast = '';
     if(window.MutationObserver && opts.autoSolution !== false) new MutationObserver(function(recs){
@@ -1443,7 +1497,7 @@
       // Start over (consistency audit 2026-11, C2): every full tool has it, first in the menu. A locked tool has
       // nothing to start over.
       if(!slim && menuO.startOver !== false && !locked){ h += item('restart', 'restart', 'Start over'); acts.restart = startOver; }
-      if(menuO.copyLink && !locked){ h += item('copy', 'link', 'Copy link to this setup'); acts.copy = copyLink; }
+      if(menuO.copyLink && !locked){ h += item('copy', 'link', 'Copy link'); acts.copy = copyLink; }
       if(!slim){ h += item('about', 'info', 'About this tool'); acts.about = function(){ s.open('about'); }; }
       if(menuO.report){
         var r = menuO.report;
@@ -1491,7 +1545,11 @@
     function copyLink(){
       var url = typeof menuO.copyLink === 'function' ? menuO.copyLink() : window.location.href;
       function fallback(){ try{ window.prompt('Copy this link', url); }catch(e){} }
-      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ say('Link copied. It reopens exactly this.'); }, fallback);
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){
+        // honest about what it carries: only a link with the setup in it (a query or a #part) reopens that setup
+        var setup = /[?#]./.test(String(url).replace(/^[^?#]*/, ''));
+        say(setup ? 'Link copied. It reopens this setup.' : 'Link copied. It opens this tool.');
+      }, fallback);
       else fallback();
     }
     function setMenu(open){
@@ -1787,7 +1845,9 @@
     head.className = 'ls-step-head';
     head.innerHTML = '<p class="ls-step-n" aria-live="polite"></p><span class="ls-dots" aria-hidden="true"></span>';
     nav.className = 'ls-step-nav ls-act';
-    nav.innerHTML = '<button type="button" class="ls-btn ls-step-back">Back</button><button type="button" class="ls-btn ls-step-next">Next</button>';
+    // say what they move between ("Previous step", "Next question"): a bare "Back" read as leaving the part
+    // (Test yourself navigation, owner 2026-12-07)
+    nav.innerHTML = '<button type="button" class="ls-btn ls-step-back">Previous ' + esc(label.toLowerCase()) + '</button><button type="button" class="ls-btn ls-step-next">Next ' + esc(label.toLowerCase()) + '</button>';
     container.classList.add('ls-stepper');
     container.insertBefore(head, container.firstChild);
     container.appendChild(nav);

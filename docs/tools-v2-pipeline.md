@@ -94,6 +94,9 @@ stops and reports. A new batch starts only when the owner says so in chat after 
   every screen, no empty panels, the same flow everywhere); (2) the new user test and the range check on the live
   tools, fixing only what fails (start with the arrow pusher's range and the resonance explorer's Test yourself);
   (3) new tools by use, under the new rules in the builder brief.
+- (1) done 2026-12-07 on `claude/tools-v2-nav-fix`: the map is in `docs/tools-v2-standard.md` ("Test yourself
+  navigation"); the frame drops links to empty sheets, adds `s.back` and `count`; ochem's quiz is "Quiz: 6 questions"
+  with a way back; decisions in the owner log. Walked: resonance (to the end and back), one tool per adapter.
 - Unfinished from 2026-11-30: AP Stats p-value explorer (`claude/tools-v2-stat-p-value-explorer`, d9a5f8dd, round 1
   fixes done, recheck 1 not done); AP Calc accumulation (review 1 fixes done 2026-12-07, waiting for recheck 1).
 
@@ -130,7 +133,7 @@ Owner: tools meant to feel unlimited must have depth in every kind of problem, n
 only a few SN1 problems). Rule added to the builder brief ("Depth, not just breadth"). Order:
 1. Arrow pusher: a generated pool per mechanism type (dozens to hundreds each), then review plus ochem accuracy check.
 2. Depth audit of every live tool that is skill practice: count problems per kind, list the thin ones, fix them.
-3. Reviews waiting from batch 1: nav fix round 2 (`claude/tools-v2-nav-fix`, 2717863c), A&P audit fixes
+3. Done 2026-12-16: nav fix (recheck PASS, should fixes in, integrated) and A&P fixes (PASS, integrated). Waiting: nav fix round 2 (`claude/tools-v2-nav-fix`, 2717863c), A&P audit fixes
    (`claude/tools-v2-fix-anp`, a45adf1e), NREMT sound trainer recheck (`claude/tools-v2-fix-nremt`, dae8ab06).
    Then integrate and release (PR #244 holds p-value explorer and accumulation; refresh it from main).
 4. Bio and Chem audit fixes (docs/tools-v2-audit-2026-12.md sections 3, 4, 10, 14, 15 and the rest), then new tools.

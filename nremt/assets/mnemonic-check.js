@@ -83,7 +83,7 @@
       r._input.classList.toggle('no', !ok);
       r._done = true;
       var n = rows.filter(function(x){ return x._done; }).length, right = rows.filter(function(x){ return x._input.classList.contains('ok'); }).length;
-      score.textContent = n + ' of ' + rows.length + ' answered' + (n === rows.length ? ', now show the answers' : '');
+      score.textContent = n + ' of ' + rows.length + ' answered' + (n === rows.length ? ', now check your answers' : '');
       paintMeter(false);
     }
 
@@ -93,7 +93,7 @@
         state = 'testing';
         card.classList.add('is-testing');
         rows.forEach(function(r){ if(r._mark) r._mark.hidden = true; r._input.hidden = false; r._input.readOnly = false; r._input.value = ''; r._input.className = 'mn-in'; r._done = false; });
-        btn.textContent = 'Show the answers';
+        btn.textContent = 'Check my answers';
         score.textContent = '0 / ' + rows.length;
         tools.classList.add('is-on'); paintMeter(false);
         rows[0]._input.focus();
@@ -126,6 +126,9 @@
         rows.forEach(function(r){ r.classList.remove('mn-r-ok', 'mn-r-no'); });
       }
       btn.setAttribute('aria-pressed', state === 'off' ? 'false' : 'true');
+      // the page's side panel follows the card (Test yourself navigation: it says what to do now)
+      var rr = rows.filter(function(x){ return x._input.classList.contains('ok'); }).length;
+      try{ card.dispatchEvent(new CustomEvent('mn-state', { bubbles: true, detail: { state: state, right: rr, total: rows.length } })); }catch(e){}
     });
   });
 

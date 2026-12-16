@@ -999,7 +999,7 @@
         s.done(lastDone, m);
         return;
       }
-      s.caption((mm ? '<b>' + mm[1] + ' of ' + mm[2] + ' parts right the first time.</b> ' : '') + 'The worked solution is under Why.', m);
+      s.caption((mm ? '<b>' + mm[1] + ' of ' + mm[2] + ' parts right the first time.</b> ' : '') + 'The worked solution is under Explanation.', m);
     }
     if(window.MutationObserver) new MutationObserver(fresh).observe(area, { childList: true });
     area.addEventListener('bt-skill-done', function(){ setTimeout(checked, 0); });

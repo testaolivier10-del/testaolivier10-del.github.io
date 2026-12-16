@@ -326,7 +326,7 @@
      steps go one at a time in the dock (Check my graph on the last);
      "Plot the data | Free plot" is the mode switch; the data table stays
      in sight on the stage under the grid (a disclosure that can be
-     closed for a bigger grid); after Check, the feedback is under Why; the
+     closed for a bigger grid); after Check, the feedback is under Explanation; the
      data set choice is at the top of the dock. Every render of the steps (a new data set) is re-arranged. */
   function studio(app, s, slug){
     var form = app.querySelector('form.gb-steps'), body = form.querySelector('.gb-body'), fb = app.querySelector('.gb-feedback');
@@ -402,7 +402,7 @@
               .concat(les ? [{ label: 'Read the lesson: ' + les.textContent.replace(/^\s*Lesson\s*/, '').trim(), href: les.getAttribute('href') }] : []) }, 'data');
           return;
         }
-        s.caption((m ? '<b>' + m[1] + ' of ' + m[2] + ' criteria met.</b> ' : '') + 'What to fix is under Why.');
+        s.caption((m ? '<b>' + m[1] + ' of ' + m[2] + ' criteria met.</b> ' : '') + 'What to fix is under Explanation.');
         s.open('why', fb.querySelector('h2'));
       }).observe(fb, { attributes: true, attributeFilter: ['hidden'], childList: true, subtree: true });
     }

@@ -1732,8 +1732,8 @@
         task: function(){ return { kicker:'Test yourself', title: chal.def ? esc(chal.def.goal) : 'Draw each step', todo:'Drag each electron pair of this step to where it goes, then Check.' }; } },
       { value:'any', label:'Any molecule', dock: anyBox,
         task: function(){ return { kicker:'Test yourself', title:'Push electrons on any molecule', todo:'Drag a lone pair or a bond to where it goes.' }; } }],
-    check: { label:'Check yourself: 6 questions',
-      task: { kicker:'Test yourself', title:'Check yourself', todo:'Six quick questions on formal charge and octets. The picture stays live, so use it.' } }
+    check: { label:'Quiz: 6 questions',
+      task: { kicker:'Test yourself', title:'Quiz: 6 questions', todo:'Six quick questions on formal charge and octets. The picture stays live, so use it.' } }
   });
   view.kit = kitApi;
   /* "?" on a phone covers the whole stage: a step still moving stops there (the board keeps the last state it fully
