@@ -564,3 +564,17 @@ Why some pools are under 30:
 - Unchanged from the first round's list (Accuracy above): Markovnikov, hydride and methyl shifts, acyl substitution,
   saponification, keto enol tautomerism, enolates, EAS directors.
 - Open points: `docs/ochem-needs-author.md`, "ap-depth".
+
+### Checks run (depth, 2026-12-16)
+- Unit tests: tool-content (every problem of every pool through the engine: arrows apply, octets, held first arrows,
+  names against drawn formulas (over 5,000), no overlaps; pool sizes; no repeated problem in a type; Markovnikov,
+  Zaitsev and Hofmann, epoxides, LDA, SN1 and SN2 substrates, para and meta), ochem-*, tool-use: 118 pass.
+- Sweep `--all` at the ten widths, light and `--dark`: 7,428 to 7,429 states and 89,195 to 89,199 checks per run,
+  **0 failures in all 20 runs**, with the default walk (first problem of every type dragged by mouse, Draw each step,
+  Any molecule, replays) in each run as well.
+- Resonance sweep at 390 (shared `push-board.js` changed): 44 states, 397 checks, 0 failures.
+- `check-tool-use` with a local copy of its list holding the arrow pusher, and as committed: pass.
+  `build-tool-pages --check`, `check-weight` (mechs 32.8 of 37 KB), `check-site`: pass.
+
+### Left (depth)
+- The ochem accuracy review of the library (first round and this one) and the independent tools v2 review.
