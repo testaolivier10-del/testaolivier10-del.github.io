@@ -319,7 +319,7 @@
       if(q){ o += q.p.lines.map(function(l, k){ return ln(l, 'af-ln is-k' + k); }).join(''); gsvg.innerHTML = o; if(knob) knob.hide(true); gsvg.setAttribute('aria-label', 'Six lines of p over 50 generations. ' + q.p.lines.map(function(l, k){ return 'Line ' + (k + 1) + ': ' + [0, 10, 20, 30, 40, 50].map(function(g){ return f2(l[g]); }).join(', '); }).join('. ') + '.'); return; }
       var ref1 = st.tab === 'migrate' ? ['mainland ' + X.num(st.pm), st.pm] : st.tab === 'select' && st.who === 'ends' ? ['balance ' + f2(X.balance(fit())), X.balance(fit())] : null;
       // its name stands under it when the line of p runs close above it at the right end
-      var rl = 0; if(ref1){ rl = GR.y(ref1[1]); rl += st.pts.slice(36).concat(st.gen < 36 ? [] : [st.p]).some(function(v){ var u = GR.y(v); return u < rl + 2 && u > rl - 24; }) ? 14 : -6; }
+      var rl = 0; if(ref1){ rl = GR.y(ref1[1]); rl += st.pts.slice(36).concat(st.gen < 36 ? [] : [st.p]).some(function(v){ var u = GR.y(v); return u < rl - 3 && u > rl - 24; }) ? 14 : -6; }
       if(ref1) o += '<path class="af-ref" d="M' + x0 + ' ' + n1(GR.y(ref1[1])) + 'H' + x1 + '"/>';
       o += st.runs.map(function(r){ return ln(r.pts, 'af-old'); }).join('') + ln(st.pts, 'af-now-c') + ln(st.pts, 'af-now') + (ref1 ? t(x1, rl, ref1[0], 'af-rt', 'end') : '');
       // name the earlier lines where they are far enough apart to be told apart

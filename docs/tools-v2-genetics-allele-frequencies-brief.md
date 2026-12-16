@@ -1,7 +1,7 @@
 # Tools v2: Genetics Allele Frequencies (brief and build notes)
 
 Status file for `genetics/tools/allele-frequencies.html` (Chapter 12, topic hardy-weinberg-genetics, Premium). Standard:
-`docs/tools-v2-standard.md`. Built 2026-12-15; waiting for the independent review. Not published (the course is hidden).
+`docs/tools-v2-standard.md`. Built 2026-12-15; independent review PASS 2026-12-15 (`docs/genetics-reviews/allele-frequencies.md`). Not published (the course is hidden).
 
 ## The one main idea
 **Allele frequencies stay put unless something pushes them.** One push at a time, each on its own tab, always against the
@@ -28,6 +28,11 @@ research table included). No new outside tool was looked at for this one.
   flocks"). Migration (1, 5 or 20% newcomers; the mainland's p is 0.1). Each tab keeps its own flock, settings and lines.
 - **Cause line:** "white caught → W loses copies → p 0.50 → 0.57". At generation 50, or after ten flocks, a takeaway.
 - **Colors:** amber = p; blue = expected, or where p is heading; red = the push. The birds keep their own colors.
+
+- **Small screens** (review): up to 640 px the graph stands right under the picture and the settings follow it; a press scrolls
+  just enough to show the line. On a phone on its side the two stand next to each other. Below 1000 px the cards are above the
+  time buttons, so the first cue covers no count. In Test yourself below 1000 px the picture stands under the verdict and
+  answers there; the six lines of "Name the push" stand over the choices (`seat`).
 
 ## Test yourself (same picture, seeded, no limit)
 Count the alleles; Expected genotypes (eggs that hatch when you are right); Carriers (chicks that all look healthy, carriers
@@ -61,5 +66,4 @@ Records: `allele-frequencies:<type>[-<case>]:answer`.
 - Script time a frame with the CPU slowed 4 times, 160 birds: median 1 to 6 ms, 95th percentile 19 to 66 ms on a busy machine.
 
 ## Open
-- No real phone, no screen reader program, no students, and no smooth frame measurement on a quiet machine yet.
-- At 390 px with Selection the graph starts low on the screen, so a first time student scrolls to see the line move.
+- No real phone, no screen reader program, no students; frames at a CPU slowed 4 times are only measured on a shared machine (see the review).

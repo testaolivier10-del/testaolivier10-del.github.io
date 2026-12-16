@@ -850,6 +850,7 @@ in each tool's brief.
 | 2026-12-15 | Genetics Allele Frequencies | Only Drift is random; elsewhere the 100 birds stand for a very large flock | Otherwise chance would blur every push | `push1` |
 | 2026-12-15 | Genetics Allele Frequencies | "Black and white" catches black half as hard as white | With equal losses p would start at its balance, 0.5, and nothing would move | `fitness` |
 | 2026-12-15 | Genetics Allele Frequencies | Runs end at generation 50; the main button then starts a new flock and keeps the old line | Fits a phone and shows every push but the slowest | `GENS` |
+| 2026-12-15 | Genetics Allele Frequencies (review) | On a phone the settings come after the graph; in Test yourself below 1000 px the picture comes after the verdict, before the working | The line that moves and the picture's answer were below the screen | `layout`, `seat` |
 | 2026-12-15 | Genetics Chromosome Lab | Two tabs, Meiosis and Rearrangements (Chapter 7); the carrier is picked inside the second tab | One idea a tab; a Chapter 1 student sees that the rest comes later | `tabs`, `kinds` |
 | 2026-12-15 | Genetics Chromosome Lab | A mistake is made by tapping the chromosomes that stick, not from a menu | The student does it, and sees which thing stayed together | `tapPair`, `tapSis` |
 | 2026-12-15 | Genetics Chromosome Lab | Any mix of mistakes is allowed in Explore; a gamete with one extra and one missing reads n + 1 − 1 | Free play; counting chromosomes alone would call it normal | `nLabel` |
