@@ -1,0 +1,734 @@
+{
+ "stimuli": {
+  "aneuploidy-nondisjunction-s1": {
+   "kind": "quantitative",
+   "title": "Four children with trisomy 21",
+   "invented": true,
+   "text": "A marker right beside the centromere of chromosome 21 was read in four families. Each child has three copies of chromosome 21, so three marker alleles are listed.",
+   "table": {
+    "caption": "Marker alleles (invented data for practice)",
+    "cols": [
+     "Family",
+     "Mother",
+     "Father",
+     "Child"
+    ],
+    "rows": [
+     [
+      "A",
+      "5 8",
+      "6 7",
+      "5 6 8"
+     ],
+     [
+      "B",
+      "2 4",
+      "1 4",
+      "1 1 2"
+     ],
+     [
+      "C",
+      "3 6",
+      "2 6",
+      "2 3 6"
+     ],
+     [
+      "D",
+      "1 7",
+      "3 5",
+      "3 7 7"
+     ]
+    ]
+   }
+  },
+  "aneuploidy-nondisjunction-s2": {
+   "kind": "quantitative",
+   "title": "Where the extra chromosome 21 came from",
+   "source": "Allen and others, 2009, Human Genetics (Atlanta and National Down Syndrome Projects)",
+   "text": "Researchers in the United States typed infants born with Down syndrome and their parents. The table gives the cases in which both the parent and the division could be worked out.",
+   "table": {
+    "caption": "Infants with Down syndrome, by origin of the extra chromosome 21",
+    "cols": [
+     "Parent of origin",
+     "Meiosis I",
+     "Meiosis II"
+    ],
+    "rows": [
+     [
+      "Mother",
+      "730",
+      "230"
+     ],
+     [
+      "Father",
+      "22",
+      "29"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-aneuploidy-nondisjunction-1",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "One pair of homologs fails to separate in meiosis I, and everything else goes normally. What are the four products?",
+   "options": [
+    "One with an extra copy, one missing it and two normal",
+    "One with an extra copy and three normal",
+    "Two with an extra copy and two missing that chromosome",
+    "Four normal products, since meiosis II corrects the error"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "After the error, one cell has both homologs and the other has neither. Meiosis II then splits sister chromatids as usual. Both daughters of the first cell have an extra chromosome, and both daughters of the second lack it.",
+    "options": [
+     "That is the result of an error in meiosis II in one of the two cells.",
+     "An extra copy in one product means a missing copy in another.",
+     "Right: the mistake affects both cells made in meiosis I.",
+     "Meiosis II separates sister chromatids. It does not move homologs back."
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-2",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a plant with 2*n* = 14, an <i>n</i> − 1 egg is fertilized by a normal sperm. How many chromosomes does the offspring have?",
+   "why": {
+    "correct": "<i>n</i> is 7, so the egg has 6 chromosomes. $6 + 7 = 13$. The plant is monosomic: one chromosome has no partner."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      6,
+      7
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 15,
+      "why": "That is the result of an <i>n</i> + 1 egg."
+     },
+     {
+      "value": 12,
+      "why": "That would need both gametes to lack a chromosome."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-3",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "aneuploidy-nondisjunction-s1",
+   "q": "Where did nondisjunction happen in family A?",
+   "options": [
+    "In the mother, in meiosis I",
+    "In the mother, in meiosis II",
+    "In the father, in meiosis I",
+    "In the father, in meiosis II"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Allele 6 came from the father. Alleles 5 and 8 both came from the mother. They are on different homologs, and different homologs end up in one egg when they fail to separate in meiosis I.",
+    "options": [
+     "Right: the child has both of her alleles, 5 and 8.",
+     "Then the child would have one of her alleles twice, 5 5 or 8 8.",
+     "Then the child would have both 6 and 7.",
+     "Then the child would have 6 6 or 7 7."
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-4",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "aneuploidy-nondisjunction-s1",
+   "q": "Where did it happen in family D?",
+   "options": [
+    "In the mother, in meiosis I",
+    "In the father, in meiosis II",
+    "In the father, in meiosis I",
+    "In the mother, in meiosis II"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The child has 3 from the father and 7 twice from the mother. Two copies of one allele at the centromere are sister chromatids that failed to separate in meiosis II.",
+    "options": [
+     "Then the child would have both 1 and 7.",
+     "He gave one allele, 3. A father's error in meiosis II would give 3 3 or 5 5.",
+     "Then the child would have both 3 and 5.",
+     "Right: allele 7 appears twice, and it is hers."
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-5",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "aneuploidy-nondisjunction-s1",
+   "q": "What can you conclude about family C?",
+   "options": [
+    "The error was in the mother, in meiosis I",
+    "The error was in the father, in meiosis II",
+    "The error was in meiosis I, but the parent cannot be told",
+    "The error was in meiosis II, but the parent is uncertain"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Allele 3 is from the mother and 2 from the father. Allele 6 could be from either. If the mother gave 3 and 6, or the father gave 2 and 6, two different homologs came from one parent. Both are meiosis I. A second marker would settle which parent.",
+    "options": [
+     "That fits, but so does an error in the father that gave the child 2 and 6.",
+     "Then the child would have 2 2 or 6 6 with one of the mother's alleles.",
+     "Right: 3 6 from the mother and 2 6 from the father both fit.",
+     "An error in meiosis II gives one allele twice. All three alleles here are different."
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-6",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "aneuploidy-nondisjunction-s1",
+   "q": "In which families did the error take place in meiosis II? Select all that apply.",
+   "options": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Look for one allele present twice that came from one parent. In family B the child is 1 1 2: the father gave 1 twice, and the mother gave 2. In family D the mother gave 7 twice. Either parent, and either division, can be the source.",
+    "options": [
+     "No: the child has two different alleles from one parent.",
+     "Yes: the father's allele 1 appears twice.",
+     "No: the child has three different alleles.",
+     "Yes: the mother's allele 7 appears twice."
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-7",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "aneuploidy-nondisjunction-s2",
+   "q": "Of the cases that began in the mother, what percent were errors in meiosis II?",
+   "why": {
+    "correct": "The mother's cases total $730 + 230 = 960$. $230/960 = 24\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        230,
+        960
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          230,
+          1011
+         ]
+        }
+       ]
+      },
+      "why": "That divides by every case in the table. The question is about the mother's cases alone."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          230,
+          730
+         ]
+        }
+       ]
+      },
+      "why": "That divides by the meiosis I cases. Divide by both together."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-8",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "aneuploidy-nondisjunction-s2",
+   "q": "A friend says, \"Down syndrome comes from an egg in which meiosis I went wrong.\" What do these data show?",
+   "options": [
+    "That is right, since errors in meiosis II give normal gametes",
+    "That is wrong, since most cases come from errors in meiosis II",
+    "That is wrong, since most cases come from the father",
+    "That is the most common origin, but about 3 in 10 cases are something else"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Meiosis I in the mother accounts for $730/1011 = 72\\%$. The other 28% began in her meiosis II or in the father, in either division. Nondisjunction can happen in meiosis I or II, and in eggs or sperm.",
+    "options": [
+     "An error in meiosis II gives an <i>n</i> + 1 gamete too. The table has 259 of them.",
+     "Meiosis I accounts for 752 of the 1,011 cases.",
+     "The father is the source in 51 of 1,011 cases, about 5%.",
+     "Right: 730 of 1,011 cases fit the friend's statement."
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-9",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "aneuploidy-nondisjunction-s2",
+   "q": "Among the cases that arose in meiosis II, what percent came from the father?",
+   "why": {
+    "correct": "Meiosis II cases total $230 + 29 = 259$. $29/259 = 11.2\\%$. Notice the two directions: most of the father's cases are meiosis II, but most meiosis II cases are the mother's."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        29,
+        259
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          29,
+          51
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of the father's cases that arose in meiosis II. The group here is all meiosis II cases."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          29,
+          1011
+         ]
+        }
+       ]
+      },
+      "why": "That divides by every case. The group here is the meiosis II cases."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-10",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "aneuploidy-nondisjunction-s2",
+   "q": "Which question can this table <b>not</b> answer?",
+   "options": [
+    "Whether fathers can be the source of the extra chromosome",
+    "How often trisomy 21 occurs at conception",
+    "Whether meiosis II errors occur in both parents",
+    "Which origin is most common among infants born with the condition"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The table covers live births. Many embryos with trisomy 21 are lost before birth, and they are not counted here. Data on births cannot give the rate of errors in eggs or sperm by themselves.",
+    "options": [
+     "It can: 51 cases came from the father.",
+     "Right: the study typed infants who were born, and many trisomic conceptions are lost.",
+     "It can: 230 in mothers and 29 in fathers.",
+     "It can: meiosis I in the mother, with 730 cases."
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-11",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man has the chromosomes XYY. In which division did nondisjunction take place?",
+   "options": [
+    "The father's meiosis II",
+    "The father's meiosis I",
+    "The mother's meiosis I",
+    "The mother's meiosis II"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A man has one Y. The only way to get two Y chromosomes into one sperm is for the two sister chromatids of the Y to stay together in meiosis II.",
+    "options": [
+     "Right: the two Y sister chromatids went into one sperm.",
+     "That would give a sperm with both X and Y, and a son who is XXY.",
+     "She has no Y chromosome to give.",
+     "She has no Y chromosome. An error there can give an egg with two X chromosomes."
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-12",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A boy is XXY. At a marker on the X chromosome his mother is 2 3 and his father is 1. The boy has alleles 1 and 2. What happened?",
+   "options": [
+    "The X chromosomes failed to separate in the mother's meiosis I",
+    "The X chromatids failed to separate in the mother's meiosis II",
+    "X chromatids failed to separate in the father's meiosis II",
+    "X and Y failed to separate in the father's meiosis I"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Allele 1 is the father's, so one X came from him. The Y must come from him too. A sperm with X and Y is made when they fail to separate in meiosis I. The mother gave one X with allele 2.",
+    "options": [
+     "Then the boy would have both 2 and 3 and no allele 1.",
+     "Then both X chromosomes would carry the same allele, 2 2 or 3 3.",
+     "That gives a sperm with two X chromosomes and no Y. The boy has a Y.",
+     "Right: the boy got X with 1 <b>and</b> Y from his father."
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-13",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why should a marker used to tell meiosis I from meiosis II lie close to the centromere?",
+   "options": [
+    "Markers near the centromere are the ones that people inherit from both parents",
+    "Nondisjunction takes place at the centromere, so other markers are lost",
+    "A crossover between marker and centromere can make sister chromatids differ",
+    "Markers far from the centromere are not copied before meiosis"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Near the centromere, sister chromatids carry the same allele. Farther out, a crossover may have put the other homolog's allele on one of them. Then two sister chromatids that stay together carry two different alleles there, which looks like meiosis I.",
+    "options": [
+     "Autosomal markers anywhere on the chromosome come from both parents.",
+     "Whole chromosomes fail to separate. Nothing is lost from the arms.",
+     "Right: then a meiosis II error can look like a meiosis I error.",
+     "The whole chromosome is copied in S phase."
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-14",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A trisomic plant is <i>AAa</i> for a gene near the centromere. Its three homologs go two to one pole and one to the other at random. What fraction of its gametes carry <i>a</i> and nothing else?",
+   "why": {
+    "correct": "The single homolog is <i>a</i> in 1/3 of meioses. Then half of the gametes get <i>a</i> and half get <i>AA</i>: $\\frac{1}{3} \\times \\frac{1}{2} = \\frac{1}{6}$. In full, <i>AA</i> : <i>Aa</i> : <i>A</i> : <i>a</i> is 1 : 2 : 2 : 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      6
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      },
+      "why": "1/3 of the time <i>a</i> is the single one, but only half of those products get it. The other half get <i>AA</i>."
+     },
+     {
+      "value": 0.5,
+      "why": "That is the share of gametes with one copy of the chromosome, whichever allele it carries."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-15",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The <i>AAa</i> trisomic plant makes <i>a</i> gametes with chance 1/6. Gametes with one or two copies all work, in eggs and in pollen. It self-fertilizes. Write the setup for the chance that an offspring shows the recessive phenotype, then give the answer.",
+   "why": {
+    "correct": "A recessive offspring carries no <i>A</i>. Since the only gametes without <i>A</i> are <i>a</i>, both gametes must be <i>a</i>: $\\frac{1}{6} \\times \\frac{1}{6} = \\frac{1}{36}$. The ratio is 35 : 1 in place of 3 : 1, which is a sign that a gene is on the trisomic chromosome."
+   },
+   "setup": {
+    "answer": "1/6 * 1/6",
+    "mistakes": [
+     {
+      "expr": "1/4 * 1/4",
+      "why": "1/4 is not a gamete frequency of this plant. Use the chance of an <i>a</i> gamete."
+     },
+     {
+      "expr": "1/6 + 1/6",
+      "why": "The offspring needs <i>a</i> from the egg <b>and</b> from the pollen. Multiply."
+     },
+     {
+      "expr": "1/2 * 1/2",
+      "why": "That is for an ordinary heterozygote, <i>Aa</i>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       1,
+       36
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         4
+        ]
+       },
+       "why": "That is for <i>Aa</i> × <i>Aa</i>. A trisomic plant makes fewer <i>a</i> gametes."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-16",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A trisomic plant is crossed with a normal one. Half of the embryos are trisomic, but 60% of trisomic embryos die. All of the others live. What fraction of the surviving offspring are trisomic?",
+   "why": {
+    "correct": "Trisomic and alive: $0.5 \\times 0.4 = 0.2$. Normal and alive: 0.5. Among survivors: $0.2/(0.2 + 0.5) = 2/7 = 0.286$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      0.2,
+      0.7
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.2,
+      "why": "That is the share of all embryos that are trisomic and live. Divide by the share of all embryos that live, 0.7."
+     },
+     {
+      "value": 0.5,
+      "why": "That is the fraction before any deaths."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-17",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A child can be born with one X and no second sex chromosome, but a child with one copy of chromosome 1 is not seen. What best explains the difference?",
+   "options": [
+    "The X chromosome carries few genes, and the Y carries most of the others",
+    "Nondisjunction takes place for the X chromosome and not for autosomes",
+    "Cells normally run on one active X, but they need two copies of chromosome 1",
+    "Chromosome 1 is too long to be lost in meiosis"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The harm in aneuploidy comes from the wrong dose of many genes at once. Because one X is inactive in XX cells, a single X is near the usual dose. Even so, most 45,X pregnancies are lost, since some genes are active on both sex chromosomes.",
+    "options": [
+     "The X carries several hundred genes. The Y carries few.",
+     "It can happen to any chromosome. Most of the embryos are lost early.",
+     "Right: X inactivation makes the usual dose close to one.",
+     "Length does not prevent nondisjunction. The embryos do not survive."
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-18",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The chance of having a child with Down syndrome is about 1 in 350 at age 35 and 1 in 85 at age 40. Yet most children with Down syndrome have mothers under 35. How can both be true?",
+   "options": [
+    "The risk falls again after age 40, so older mothers have few cases",
+    "Most births are to women under 35, so a small risk gives many cases",
+    "Cases in younger women come from the father, which balances the numbers",
+    "The figures for older women count pregnancies, not births"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A risk says how likely one birth is to be affected. The number of cases also depends on how many births there are. Far more babies are born to women under 35.",
+    "options": [
+     "The risk keeps rising with age.",
+     "Right: the number of cases is the risk times the number of births.",
+     "The mother is the usual source at every age.",
+     "Both figures are per birth."
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-19",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a blood test, 70% of a child's cells have 46 chromosomes and 30% have three copies of chromosome 21. What most likely happened?",
+   "options": [
+    "Nondisjunction in a mitosis after fertilization",
+    "Nondisjunction in the mother's meiosis I, then normal mitosis",
+    "Nondisjunction in the father's meiosis II, then normal mitosis",
+    "Fertilization of one egg by two sperm"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "An error in meiosis affects the gamete, so all cells of the child inherit it. Two cell lines in one person, a mosaic, point to a change after fertilization. (An embryo that starts with three copies can also lose one in some cells.)",
+    "options": [
+     "Right: the embryo ended up with two cell lines.",
+     "Then each cell of the child would start with three copies.",
+     "Then each cell of the child would start with three copies.",
+     "That would add a full set of chromosomes, not one."
+    ]
+   }
+  },
+  {
+   "id": "gen-aneuploidy-nondisjunction-20",
+   "unit": "chromosome-changes",
+   "topic": "aneuploidy-nondisjunction",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which fertilization gives a 45,X embryo? Select all that apply.",
+   "options": [
+    "A normal egg and a sperm with no sex chromosome",
+    "A normal egg and a sperm with X and Y",
+    "An egg with two X chromosomes and a sperm with Y",
+    "An egg with two X chromosomes and a sperm with X",
+    "A normal egg and a sperm with two Y chromosomes"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "One sex chromosome in total means one parent gave an X and the other gave none. In about 80% of people with 45,X, the missing one is the father's.",
+    "options": [
+     "Yes: the single X comes from the mother. This is the more common origin.",
+     "No: that is XXY.",
+     "No: that is XXY.",
+     "No: that is XXX.",
+     "No: that is XYY."
+    ]
+   }
+  }
+ ]
+}
