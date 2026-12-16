@@ -1,0 +1,853 @@
+{
+ "stimuli": {
+  "linkage-tests-lod-s1": {
+   "kind": "quantitative",
+   "title": "Three testcrosses in oilseed plants",
+   "invented": true,
+   "text": "In each cross a plant heterozygous for two genes was testcrossed, and 160 offspring were scored. In all three crosses the heterozygote got both dominant alleles from one parent. The critical value for 3 degrees of freedom at 0.05 is 7.815.",
+   "table": {
+    "caption": "160 offspring in each testcross (invented data for practice)",
+    "cols": [
+     "Offspring type",
+     "Genes <i>A</i>, <i>B</i>",
+     "Genes <i>C</i>, <i>D</i>",
+     "Genes <i>E</i>, <i>F</i>"
+    ],
+    "rows": [
+     [
+      "Both dominant",
+      "45",
+      "58",
+      "61"
+     ],
+     [
+      "First dominant, second recessive",
+      "43",
+      "22",
+      "19"
+     ],
+     [
+      "First recessive, second dominant",
+      "37",
+      "28",
+      "57"
+     ],
+     [
+      "Both recessive",
+      "35",
+      "52",
+      "23"
+     ]
+    ]
+   }
+  },
+  "linkage-tests-lod-s2": {
+   "kind": "pedigree",
+   "title": "Hearing loss and a DNA marker",
+   "invented": true,
+   "text": "This form of hearing loss is autosomal dominant, and everyone with the allele <i>D</i> is affected. All affected people here are <i>Dd</i>. The numbers under each person are the two alleles at a marker on chromosome 1.",
+   "pedigree": {
+    "trait": "an inherited form of hearing loss",
+    "mode": "AD",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m",
+      "affected": true,
+      "label": "1 3"
+     },
+     {
+      "id": "I-2",
+      "sex": "f",
+      "label": "2 2"
+     },
+     {
+      "id": "II-1",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ],
+      "label": "1 2"
+     },
+     {
+      "id": "II-2",
+      "sex": "m",
+      "label": "4 4"
+     },
+     {
+      "id": "III-1",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "II-2",
+       "II-1"
+      ],
+      "label": "1 4"
+     },
+     {
+      "id": "III-2",
+      "sex": "m",
+      "parents": [
+       "II-2",
+       "II-1"
+      ],
+      "label": "2 4"
+     },
+     {
+      "id": "III-3",
+      "sex": "f",
+      "parents": [
+       "II-2",
+       "II-1"
+      ],
+      "label": "2 4"
+     },
+     {
+      "id": "III-4",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "II-2",
+       "II-1"
+      ],
+      "label": "1 4"
+     },
+     {
+      "id": "III-5",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "II-2",
+       "II-1"
+      ],
+      "label": "2 4"
+     },
+     {
+      "id": "III-6",
+      "sex": "m",
+      "parents": [
+       "II-2",
+       "II-1"
+      ],
+      "label": "2 4"
+     },
+     {
+      "id": "III-7",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "II-2",
+       "II-1"
+      ],
+      "label": "1 4"
+     }
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-linkage-tests-lod-1",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why do geneticists use LOD scores rather than one testcross to map human genes?",
+   "options": [
+    "Human chromosomes do not cross over often enough to give any recombinants",
+    "Human genes are too far apart to show linkage in a family",
+    "Human families are small, so evidence must be added across many",
+    "A LOD score works without knowing who is affected in the family"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Nobody arranges testcrosses between people, and a family with eight children is large. One family rarely settles anything. LOD scores put each family on the same scale, so the evidence can be added.",
+    "options": [
+     "Human meioses have dozens of crossovers.",
+     "Human genes can be close together or far apart, as in other species.",
+     "Right: LOD scores from separate families can be summed.",
+     "The score comes from counting recombinants, so you need the phenotypes."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-2",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "linkage-tests-lod-s1",
+   "q": "Test the <i>C</i>, <i>D</i> cross against 1:1:1:1. What is the chi-square value?",
+   "why": {
+    "correct": "Expected: $160/4 = 40$ in each class. The differences are 18, −18, −12 and 12. $(324 + 324 + 144 + 144)/40 = 936/40 = 23.4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chiSquare",
+     "args": [
+      [
+       58,
+       22,
+       28,
+       52
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chiTerm",
+       "args": [
+        58,
+        40
+       ]
+      },
+      "why": "That is one term. Add the terms of all four classes."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        936,
+        160
+       ]
+      },
+      "why": "You divided by the total. Divide each squared difference by the expected count, 40."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-3",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "linkage-tests-lod-s1",
+   "q": "For the <i>A</i>, <i>B</i> cross chi-square is 1.7. What do you conclude?",
+   "options": [
+    "The data fit independent assortment; they do not show linkage",
+    "The genes are proved to be on two different chromosomes",
+    "The genes are linked, because the four classes are not equal",
+    "The genes are linked in repulsion, since both dominant is the largest"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "1.7 is below the critical value, so the deviation is the kind chance often gives. \"Fail to reject\" is the right wording. Loose linkage could still be there and need more offspring to show.",
+    "options": [
+     "Right: 1.7 is far below 7.815, so you fail to reject 1:1:1:1.",
+     "A test does not prove a hypothesis. The genes could also be far apart on one chromosome.",
+     "Chance alone makes classes this uneven most of the time.",
+     "The largest class is ahead by two offspring, which means little."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-4",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "linkage-tests-lod-s1",
+   "q": "In the <i>E</i>, <i>F</i> cross chi-square is 36.5, so 1:1:1:1 is rejected. Are <i>E</i> and <i>F</i> linked?",
+   "options": [
+    "Yes, because any large chi-square in this test means linkage",
+    "Yes, because the two largest classes are the parental types",
+    "No, because chi-square is above the critical value",
+    "No sign of it: the odd result is that <i>F</i> itself is not 1:1"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Take one gene at a time. <i>E</i>: $61 + 19 = 80$ to 80. <i>F</i>: $61 + 57 = 118$ to 42, far from 1:1. Parental types are $61 + 23 = 84$ and recombinants 76, about half. The cause is gene <i>F</i>, perhaps poor survival of <i>ff</i> plants, not linkage.",
+    "options": [
+     "The test rejects 1:1:1:1 for any reason. Look at which classes are off.",
+     "The largest classes are one parental type and one recombinant type.",
+     "Above the critical value means reject. The question is what to blame.",
+     "Right: 118 dominant to 42 recessive, with equal parentals and recombinants."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-5",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "linkage-tests-lod-s1",
+   "q": "What is the map distance between <i>C</i> and <i>D</i>, in cM?",
+   "why": {
+    "correct": "The heterozygote was <i>CD</i>/<i>cd</i>, so the recombinants have one dominant and one recessive trait: $22 + 28 = 50$. $50/160 = 31.25\\%$, or about 31 cM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mapDistance",
+     "args": [
+      50,
+      160
+     ]
+    },
+    "unit": "cM",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          110,
+          160
+         ]
+        }
+       ]
+      },
+      "why": "That is the parental share. Both dominant and both recessive are the parental types here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-6",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "linkage-tests-lod-s2",
+   "q": "Which two haplotypes does II-1 carry?",
+   "options": [
+    "<i>D</i> with 2, and <i>d</i> with 1",
+    "<i>D</i> with 1, and <i>d</i> with 2",
+    "<i>D</i> with 1, and <i>d</i> with 4",
+    "<i>D</i> with 3, and <i>d</i> with 2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "II-1 is affected and 1 2. Her unaffected mother is 2 2 and gave <i>d</i> with 2. So <i>D</i> and 1 both came from her father on one chromosome. Because the grandparents were typed, the phase is known.",
+    "options": [
+     "Her mother is unaffected and 2 2, so 2 came in with <i>d</i>.",
+     "Right: her father gave her both <i>D</i> and 1, so they share a chromosome.",
+     "4 is her partner's allele. She is 1 2.",
+     "3 is her father's other allele. She did not get it."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-7",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "linkage-tests-lod-s2",
+   "q": "Which child got a recombinant chromosome from II-1?",
+   "options": [
+    "III-5",
+    "III-2",
+    "III-4",
+    "III-7"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Every child got 4 from II-2, so the other marker allele came from II-1. Nonrecombinants are <i>D</i> with 1 (affected) or <i>d</i> with 2 (unaffected). III-5 has <i>D</i> with 2.",
+    "options": [
+     "Right: affected, so <i>D</i>, but with marker allele 2.",
+     "He got <i>d</i> with 2, one of his mother's haplotypes.",
+     "She got <i>D</i> with 1, one of her mother's haplotypes.",
+     "She got <i>D</i> with 1, one of her mother's haplotypes."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-8",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "stimulus": "linkage-tests-lod-s2",
+   "q": "Work out the LOD score for this sibship at $\\theta = 0.10$. Give two decimals.",
+   "why": {
+    "correct": "With linkage at 0.10: $0.10 \\times 0.90^6 = 0.0531$. With no linkage: $0.5^7 = 0.0078$. The ratio is $0.0531/0.0078 = 6.80$, and $\\log_{10} 6.80 = 0.83$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "lod",
+     "args": [
+      1,
+      6,
+      0.1
+     ]
+    },
+    "prob": false,
+    "places": 2,
+    "tol": 0.011,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "lod",
+       "args": [
+        0,
+        7,
+        0.1
+       ]
+      },
+      "why": "That treats all seven children as nonrecombinant. III-5 is a recombinant."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        -1,
+        {
+         "fn": "lod",
+         "args": [
+          1,
+          6,
+          0.1
+         ]
+        }
+       ]
+      },
+      "why": "The ratio is upside down. Linkage goes on top, and 0.5 on the bottom."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        10,
+        {
+         "fn": "lod",
+         "args": [
+          1,
+          6,
+          0.1
+         ]
+        }
+       ]
+      },
+      "why": "That is the ratio of the two chances. Take its logarithm to base 10."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-9",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "linkage-tests-lod-s2",
+   "q": "The highest LOD score for this family is 0.86, at $\\theta = 1/7$. What should the researchers do next?",
+   "options": [
+    "Report linkage, because the score is above zero",
+    "Drop the marker, because the score is below 3",
+    "Score more families and add the results",
+    "Report a distance of 14 cM as settled"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Between −2 and 3 the answer is \"not decided yet\". The score is positive, so the marker is worth following in more families. If other families have the same gene involved, their scores can be added.",
+    "options": [
+     "Above zero means the data lean toward linkage. The usual bar is 3.",
+     "Dropping is for scores of −2 or less. This one leans the other way.",
+     "Right: 0.86 is in favor of linkage but far from 3.",
+     "One recombinant in seven could come from a wide range of distances."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-10",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A study reports a LOD score of 3.0 at $\\theta = 0.05$. What does that say?",
+   "options": [
+    "The chance that the genes are unlinked is 1 in 1,000",
+    "The data are 1,000 times more likely at 5 cM than with no linkage",
+    "The genes recombine in 3% of meioses in these families",
+    "The data are 3 times more likely at 5 cM than with no linkage"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "LOD stands for logarithm of the odds. $\\log_{10}$(chance of the data at $\\theta$ ÷ chance of the data at 0.5) = 3 means that the ratio is 1,000.",
+    "options": [
+     "That turns the statement around. The score compares how well two hypotheses predict the data.",
+     "Right: the score is the logarithm of that ratio, and $10^3 = 1000$.",
+     "The recombination frequency tested is $\\theta = 0.05$.",
+     "3 is the logarithm. The ratio itself is 1,000."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-11",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Before any data, about 1 pair of loci in 50 is close enough to be linked, so the prior odds are about 1 to 50. A LOD score of 3 multiplies the odds by 1,000. What are the odds in favor of linkage afterward, as a number to 1?",
+   "why": {
+    "correct": "Posterior odds are prior odds times the ratio: $\\frac{1}{50} \\times 1000 = 20$. So the odds are 20 to 1, or about 95%. This is why the bar is as high as 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      50
+     ]
+    },
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 1000,
+      "why": "That leaves out the prior odds. Most pairs of loci are not linked, so you start from 1 to 50."
+     },
+     {
+      "value": 50,
+      "why": "That is the starting odds against linkage."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-12",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a phase-known family, all nine children are nonrecombinant for a condition and a marker. What is the LOD score at $\\theta = 0$? Give two decimals.",
+   "why": {
+    "correct": "At $\\theta = 0$ the chance of nine nonrecombinants is 1. With no linkage it is $0.5^9$. The ratio is $2^9 = 512$ and $\\log_{10} 512 = 2.71$. Each nonrecombinant child adds 0.30, so ten are needed to pass 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "lod",
+     "args": [
+      0,
+      9,
+      0
+     ]
+    },
+    "prob": false,
+    "places": 2,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That is the number of children. Each one adds $\\log_{10} 2$, which is 0.30."
+     },
+     {
+      "value": 512,
+      "why": "That is the ratio, $2^9$. Take its logarithm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-13",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A phase-known family has 1 recombinant and 5 nonrecombinant children. For $\\theta = 0.2$, write the setup for the ratio of the two chances (linkage over no linkage), before taking the logarithm. Then give the ratio.",
+   "why": {
+    "correct": "Each nonrecombinant has chance 0.8 and the recombinant 0.2: $0.2 \\times 0.8^5 = 0.0655$. With no linkage each child has chance 0.5: $0.5^6 = 0.0156$. The ratio is 4.19, so the LOD score is 0.62."
+   },
+   "setup": {
+    "answer": "(0.2 * 0.8^5)/(0.5^6)",
+    "mistakes": [
+     {
+      "expr": "(0.2^5 * 0.8)/(0.5^6)",
+      "why": "The powers are switched. There are 5 nonrecombinants, so 0.8 is used five times."
+     },
+     {
+      "expr": "0.8^5/0.5^5",
+      "why": "The recombinant child is part of the data too. Include 0.2 on top and six factors of 0.5 below."
+     },
+     {
+      "expr": "(0.5^6)/(0.2 * 0.8^5)",
+      "why": "That is upside down. Linkage goes on top."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       10,
+       {
+        "fn": "lod",
+        "args": [
+         1,
+         5,
+         0.2
+        ]
+       }
+      ]
+     },
+     "prob": false,
+     "tol": 0.05,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "lod",
+        "args": [
+         1,
+         5,
+         0.2
+        ]
+       },
+       "why": "That is the LOD score, the logarithm of the ratio. This question asks for the ratio."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-14",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Four families are tested with the same marker at $\\theta = 0.05$. Their LOD scores are 1.4, 0.9, −0.3 and 1.2. What is the combined score?",
+   "why": {
+    "correct": "The families are independent, so their chances multiply and the logarithms add: $1.4 + 0.9 - 0.3 + 1.2 = 3.2$. That passes 3. Scores can be added only when they are for the same $\\theta$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1.4,
+      0.9,
+      -0.3,
+      1.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "That is the average. Logarithms of independent chances add."
+     },
+     {
+      "value": 3.5,
+      "why": "That leaves out the family with a negative score. Evidence against linkage counts too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-15",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The LOD scores for a marker are −0.8 at $\\theta = 0.01$, 2.1 at 0.05, 3.1 at 0.10, 3.4 at 0.15, 3.0 at 0.20 and 1.9 at 0.30. What is the best reading?",
+   "options": [
+    "Linkage is supported, with a best estimate near 15 cM",
+    "Linkage is ruled out, since the score at 0.01 is negative",
+    "Linkage is supported, with a best estimate of 3.4 cM",
+    "Linkage is undecided, since the score changes with the distance tested"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read two things from a LOD curve. The height of the peak is the strength of the evidence: 3.4. The position of the peak is the best estimate of the recombination frequency: 0.15.",
+    "options": [
+     "Right: the top score is above 3, and its position gives the distance.",
+     "That argues against a distance of 1 cM. It says little about 15 cM.",
+     "3.4 is the strength of the evidence. The distance is read from $\\theta$.",
+     "The score depends on $\\theta$ in every family. Look at the highest one."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-16",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One child in a family is a clear recombinant. Why can $\\theta = 0$ be ruled out for that family?",
+   "options": [
+    "At a recombination frequency of 0, half of the children are recombinant",
+    "The LOD score at 0 is below 3 in families with few children",
+    "The recombinant child makes the marker useless in that family",
+    "At a recombination frequency of 0, a recombinant child could not exist"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With one recombinant, the chance of the data includes a factor of $\\theta$. At $\\theta = 0$ that factor is 0. The marker can still be close to the gene, but it is not the gene.",
+    "options": [
+     "Half are recombinant when there is no linkage, at 0.5.",
+     "Being below 3 does not rule anything out.",
+     "The marker still works. The child shows that the two loci can be separated.",
+     "Right: the chance of the data is 0, so no ratio can save it."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-17",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A family has five children. If the affected parent's phase is one way, all five are nonrecombinant; if it is the other way, all five are recombinant. Nobody tested the grandparents, so the two phases are equally likely. What is the LOD score at $\\theta = 0.10$? Give two decimals.",
+   "why": {
+    "correct": "Phase one: $0.9^5/0.5^5 = 18.90$. Phase two: $0.1^5/0.5^5 = 0.0003$. The average is 9.45, and $\\log_{10} 9.45 = 0.98$. With the phase known it would be 1.28. Not knowing costs about 0.30, the same as one child."
+   },
+   "numeric": {
+    "from": {
+     "fn": "lodPhaseUnknown",
+     "args": [
+      0,
+      5,
+      0.1
+     ]
+    },
+    "prob": false,
+    "places": 2,
+    "tol": 0.012,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "lod",
+       "args": [
+        0,
+        5,
+        0.1
+       ]
+      },
+      "why": "That assumes that the phase is known. Average the two ratios, then take the logarithm."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          {
+           "fn": "lod",
+           "args": [
+            0,
+            5,
+            0.1
+           ]
+          },
+          {
+           "fn": "lod",
+           "args": [
+            5,
+            0,
+            0.1
+           ]
+          }
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That averages the two logarithms. Average the ratios first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-18",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which parents can give a recombinant gamete that you can recognize, for a condition locus (<i>D</i>, <i>d</i>) and a marker with numbered alleles? Select all that apply.",
+   "options": [
+    "<i>Dd</i>, marker 1 2",
+    "<i>Dd</i>, marker 2 3",
+    "<i>Dd</i>, marker 1 1",
+    "<i>dd</i>, marker 1 2",
+    "<i>DD</i>, marker 1 3",
+    "<i>dd</i>, marker 2 2"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "To see a new combination, the two chromosomes must differ at both loci. Only a parent who is heterozygous for the condition and for the marker is informative.",
+    "options": [
+     "Yes: heterozygous at both loci.",
+     "Yes: heterozygous at both loci.",
+     "No: both chromosomes carry 1, so a crossover changes nothing you can see.",
+     "No: both chromosomes carry <i>d</i>.",
+     "No: both chromosomes carry <i>D</i>.",
+     "No: this parent is homozygous at both loci."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-tests-lod-19",
+   "unit": "linkage-mapping",
+   "topic": "linkage-tests-lod",
+   "type": "order",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps for finding a LOD score by hand in order.",
+   "options": [
+    "Use the grandparents to find the affected parent's haplotypes",
+    "Count recombinant and nonrecombinant children",
+    "Choose a value of θ and work out the chance of those children",
+    "Divide by the chance with θ = 0.5",
+    "Take the logarithm to base 10"
+   ],
+   "why": {
+    "correct": "Phase comes first, because you cannot call a child recombinant until you know which alleles started out together."
+   }
+  }
+ ]
+}
