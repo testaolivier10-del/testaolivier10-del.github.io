@@ -6,3 +6,7 @@ Add an entry here instead of guessing (contested science, scope doubts, identity
 - `ch2-tomato-symbols` (Chapter 2 accuracy review, 2026-12-15): the tomato sets use *A* for purple stem and *D* for tall. Several tomato
   genes can remove stem pigment and we did not find a source for the chromosome of each, so the data set now says only
   that the genes assort independently. Data are invented and marked so.
+- `ch4-pedigree-mode` (Chapter 4): the pedigree check has no way to say "dominant with incomplete penetrance", so
+  `penetrance-expressivity-s1` carries no `mode`. An optional flag would let the check cover it.
+- `ch4-sickling-level` (Chapter 4): the notes call *AS* cells "in between" for sickling at very low oxygen. Standard, but the
+  accuracy reviewer should attach a source.
