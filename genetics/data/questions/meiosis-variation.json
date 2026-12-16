@@ -1,0 +1,765 @@
+{
+ "stimuli": {
+  "meiosis-variation-s1": {
+   "kind": "quantitative",
+   "title": "Where four sperm got their chromosomes",
+   "invented": true,
+   "text": "A male mouse had parents from two different strains, so the DNA of his mother and of his father can be told apart along each chromosome. Four of his sperm are tested at three chromosomes. \"M then F\" means that the DNA is his mother's from the top to some point and his father's from there to the bottom.",
+   "table": {
+    "caption": "Source of the DNA along three chromosomes (invented data for practice)",
+    "cols": [
+     "Sperm",
+     "Chromosome 1",
+     "Chromosome 2",
+     "Chromosome 3"
+    ],
+    "rows": [
+     [
+      "1",
+      "all M",
+      "all F",
+      "M then F"
+     ],
+     [
+      "2",
+      "F then M",
+      "all M",
+      "all M"
+     ],
+     [
+      "3",
+      "all F",
+      "all F",
+      "all F"
+     ],
+     [
+      "4",
+      "all M",
+      "M then F then M",
+      "all F"
+     ]
+    ]
+   }
+  },
+  "meiosis-variation-s2": {
+   "kind": "quantitative",
+   "title": "Counting chiasmata in three insects",
+   "invented": true,
+   "text": "A student counts chiasmata in cells at metaphase I from the males of three insect species and takes the mean. In species J, every bivalent in every cell has exactly one chiasma. In species L, homologs pair in males but do not cross over.",
+   "table": {
+    "caption": "Chiasmata in male cells (invented data for practice)",
+    "cols": [
+     "Species",
+     "2n",
+     "Mean chiasmata per cell"
+    ],
+    "rows": [
+     [
+      "J",
+      "10",
+      "5.0"
+     ],
+     [
+      "K",
+      "22",
+      "13.2"
+     ],
+     [
+      "L",
+      "8",
+      "0"
+     ]
+    ]
+   }
+  },
+  "meiosis-variation-s3": {
+   "kind": "quantitative",
+   "title": "Typing single sperm at two loci",
+   "invented": true,
+   "text": "A bull is heterozygous at two loci on one chromosome. The homolog from his mother carries <i>D</i> and <i>H</i>. The homolog from his father carries <i>d</i> and <i>h</i>. A laboratory reads both loci in 600 of his sperm, one sperm at a time.",
+   "table": {
+    "caption": "Alleles in 600 single sperm (invented data for practice)",
+    "cols": [
+     "Alleles",
+     "Sperm"
+    ],
+    "rows": [
+     [
+      "<i>D H</i>",
+      "261"
+     ],
+     [
+      "<i>d h</i>",
+      "255"
+     ],
+     [
+      "<i>D h</i>",
+      "43"
+     ],
+     [
+      "<i>d H</i>",
+      "41"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-meiosis-variation-1",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which events in meiosis make one parent's gametes differ from each other? Select all that do.",
+   "options": [
+    "Homologs swap matching pieces in prophase I",
+    "Each bivalent faces the poles at random in metaphase I",
+    "Each DNA molecule is copied in S phase",
+    "Cohesin holds sister chromatids at the centromere",
+    "Spindle fibers shorten in anaphase II"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Two events shuffle the parent's alleles. Random alignment mixes whole chromosomes, and crossing over mixes pieces of homologs.",
+    "options": [
+     "Yes: this is crossing over, which makes chromosomes that neither grandparent had.",
+     "Yes: this is random alignment, which mixes whole chromosomes from the two grandparents.",
+     "No: copying makes identical sisters. It adds no new combination.",
+     "No: this keeps the count right. It does not mix alleles.",
+     "No: they move chromosomes whose content is already settled."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-2",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "When does crossing over happen?",
+   "options": [
+    "In metaphase I, as bivalents turn to face the poles",
+    "In prophase I, while homologs are paired",
+    "In S phase, while the DNA is being copied",
+    "In anaphase II, as sister chromatids move apart"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "It needs homologs lying side by side, and that happens in prophase I, after the DNA has been copied. By metaphase I the swaps are done.",
+    "options": [
+     "The swaps are finished by then. Metaphase I is when the bivalents line up.",
+     "Right: synapsis brings matching DNA together, and the swap follows.",
+     "Homologs are not paired in S phase. Crossing over comes after copying.",
+     "The homologs are already in different cells by meiosis II."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-3",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Garden peas have 2n = 14. Count only random alignment, with no crossing over. How many different combinations of chromosomes can one plant put in its gametes?",
+   "why": {
+    "correct": "There are 7 pairs, and each gives one of two homologs: $2^{7} = 128$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      7
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "That is 2 × 7. The choices multiply: 2 for the first pair, times 2 for the second, and so on."
+     },
+     {
+      "value": 16384,
+      "why": "That is 2 to the power 14. The choices are one for each pair, and there are 7 pairs."
+     },
+     {
+      "value": 49,
+      "why": "That is 7 squared. Each of 7 pairs has 2 choices, so it is 2 to the power 7."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-4",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many of the 12 chromosomes in the table are recombinant chromatids?",
+   "stimulus": "meiosis-variation-s1",
+   "why": {
+    "correct": "A recombinant chromatid carries DNA from both homologs: chromosome 3 in sperm 1, chromosome 1 in sperm 2 and chromosome 2 in sperm 4. That is 3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1,
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Count chromosomes, not changes of source. Chromosome 2 in sperm 4 changes twice, but it is one chromosome."
+     },
+     {
+      "value": 9,
+      "why": "That is the number that are all M or all F."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-5",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Sperm 1 has chromosome 1 from his mother and chromosome 2 from his father. What explains this?",
+   "stimulus": "meiosis-variation-s1",
+   "options": [
+    "Chromosomes 1 and 2 crossed over with each other",
+    "The two bivalents faced the poles without regard to each other",
+    "The sister chromatids of both chromosomes separated in meiosis I",
+    "His mother's chromosome 2 was lost during the division"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both chromosomes are whole, so no crossover is needed. The two bivalents faced the poles in opposite ways, which happens half of the time.",
+    "options": [
+     "They are not homologs, so they do not pair. Neither one carries mixed DNA.",
+     "Right: how pair 1 faces has no effect on how pair 2 faces.",
+     "Sisters separate in meiosis II. That would not decide which homolog goes where.",
+     "It went to the other cell in meiosis I. Every cell got one chromosome 2."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-6",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Chromosome 2 in sperm 4 reads M, then F, then M. What is the simplest explanation?",
+   "stimulus": "meiosis-variation-s1",
+   "options": [
+    "This chromatid took part in one crossover in the middle",
+    "Two sister chromatids from his mother crossed over",
+    "Chromosome 2 lined up twice, once in each division",
+    "This chromatid took part in two crossovers"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Every change of source marks a crossover on this chromatid. There are two changes, so there were two.",
+    "options": [
+     "One crossover gives one change: M then F, or F then M.",
+     "Sisters carry the same DNA, so the swap would not show and no F could appear.",
+     "The line-up in each division moves whole chromosomes. It does not change the DNA inside one.",
+     "Right: one swap at each change of source."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-7",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Sperm 3 has all three centromeres from his father. What is the chance of that for a randomly chosen sperm?",
+   "stimulus": "meiosis-variation-s1",
+   "why": {
+    "correct": "Each bivalent has chance 1/2 of sending his father's centromere to this sperm. Half of the sperm get it for chromosome 1, half of those for chromosome 2, and half of those for chromosome 3: $\\frac{1}{2} \\times \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{8}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      "1/2",
+      3
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That is the chance for one chromosome. All three have to match."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "That is 2 × 2 = 4 outcomes for two chromosomes, or the chance that all three match from either parent. Here all three must be F."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-8",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Besides mixing alleles, what does a crossover do for the bivalent?",
+   "options": [
+    "It holds the sister chromatids together until anaphase II",
+    "It holds the homologs together until anaphase I",
+    "It tells the enzyme where to start copying the DNA",
+    "It joins the two kinetochores of each homolog into one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "With sister cohesion next to it, a crossover ties the homologs together. Without that link, partners can drift apart and go to the poles at random.",
+    "options": [
+     "Cohesin at the centromere does that.",
+     "Right: the chiasma is a physical link between partners.",
+     "Copying was finished before the homologs paired.",
+     "Kinetochores sit at the centromere and are not made by crossovers."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-9",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the mean number of chiasmata per bivalent in species K?",
+   "stimulus": "meiosis-variation-s2",
+   "why": {
+    "correct": "Species K has 22 ÷ 2 = 11 bivalents: $13.\\frac{2}{11} = 1.2$ chiasmata in each, on average."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      13.2,
+      {
+       "fn": "div",
+       "args": [
+        22,
+        2
+       ]
+      }
+     ]
+    },
+    "tol": 0.01,
+    "prob": false,
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That divides by 22 chromosomes. Two chromosomes make one bivalent, so divide by 11."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-10",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In species J, what fraction of the chromatids in a cell at metaphase I carry DNA from both homologs?",
+   "stimulus": "meiosis-variation-s2",
+   "why": {
+    "correct": "One crossover involves 2 of the 4 chromatids in a bivalent. Every bivalent has exactly one, so $\\frac{2}{4} = \\frac{1}{2}$ of all chromatids are recombinant chromatids."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      4
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "A crossover is a swap, so two chromatids change, one from each homolog."
+     },
+     {
+      "value": 1,
+      "why": "The crossover involves one chromatid of each homolog. The other sister of each stays as it was."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-11",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Males of species L have no crossing over. How many different combinations of chromosomes can one male put in his sperm?",
+   "stimulus": "meiosis-variation-s2",
+   "why": {
+    "correct": "Random alignment still works. With 4 pairs there are $2^{4} = 16$ combinations. With no crossing over, that is all of them."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      4
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Sperm would all be alike only if alignment were fixed too. Each of the 4 pairs still faces the poles at random."
+     },
+     {
+      "value": 8,
+      "why": "That is 2 × 4, or the number of chromosomes. The choices for the four pairs multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-12",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In many animals, an egg-making cell whose homologs fail to cross over often gives eggs with a wrong number of chromosomes. Males of species L have no crossovers and normal sperm. What must be true of species L?",
+   "stimulus": "meiosis-variation-s2",
+   "options": [
+    "Its homologs go to the same pole and separate in meiosis II",
+    "Its sperm are diploid, so no homologs have to separate",
+    "Something other than chiasmata holds its homologs together",
+    "Its chromosomes have no centromeres for the spindle to pull"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In most species chiasmata hold homologs together until anaphase I. If a species does without them and still divides correctly, something else must do that job. Male fruit flies are a real example.",
+    "options": [
+     "Then half of the sperm would have two copies and half none. The sperm are normal.",
+     "Normal sperm are haploid.",
+     "Right: the link is needed, but it need not be a crossover.",
+     "Without centromeres no chromosome would move to a pole."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-13",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A plant is <i>RR ee</i>, and the two loci are on the same chromosome. A crossover falls between them. What do its gametes carry?",
+   "options": [
+    "Half carry <i>R e</i> and half carry <i>R E</i>",
+    "All of them carry <i>R e</i>",
+    "Half carry <i>RR</i> and half carry <i>ee</i>",
+    "A quarter each of <i>R e</i>, <i>R E</i>, <i>r e</i> and <i>r E</i>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Both homologs read <i>R e</i>. Swapping their ends gives <i>R e</i> again. Crossing over makes new combinations only where the homologs differ.",
+    "options": [
+     "There is no <i>E</i> in this plant to pass on. Crossing over moves alleles and does not make new ones.",
+     "Right: the swap happens, but both partners have the same alleles.",
+     "A gamete gets one allele of each gene, not two of one.",
+     "That would need a plant that is heterozygous at both loci."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-14",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction of the sperm carry a recombinant chromatid for these two loci?",
+   "stimulus": "meiosis-variation-s3",
+   "why": {
+    "correct": "The homologs were <i>D H</i> and <i>d h</i>. The new combinations are <i>D h</i> and <i>d H</i>: 43 + 41 = 84, and $\\frac{84}{600} = 0.14$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        43,
+        41
+       ]
+      },
+      600
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.86,
+      "why": "Those sperm have the combinations that were already on the two homologs."
+     },
+     {
+      "value": 0.0717,
+      "why": "That counts only <i>D h</i>. The same swaps also make <i>d H</i>, so count both."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-15",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Every crossover between the loci makes 2 recombinant chromatids out of 4. Why do far fewer than half of the sperm carry one here?",
+   "stimulus": "meiosis-variation-s3",
+   "options": [
+    "In most cells the bivalent lined up with <i>D</i> facing one pole",
+    "In most cells no crossover fell between these two loci",
+    "In most cells the sister chromatids crossed over instead",
+    "In most sperm the recombinant chromatid was lost"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Crossovers fall at different places in different cells. If two loci are close together, most cells have no crossover between them, and those cells give no recombinant chromatids for this pair of loci.",
+    "options": [
+     "Which way the bivalent faces does not change which alleles share a chromatid.",
+     "Right: cells with a crossover elsewhere give only the original combinations for this pair.",
+     "Even if they did, the result would be invisible. It would not explain the size of the number.",
+     "Every chromatid goes into some sperm. None is discarded."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-16",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The counts for <i>D h</i> and <i>d H</i> are close to each other. Why would you expect that?",
+   "stimulus": "meiosis-variation-s3",
+   "options": [
+    "The alleles <i>D</i> and <i>d</i> are equally common in this breed of cattle",
+    "The bull has equal numbers of sperm and body cells",
+    "One crossover makes one chromatid of each kind",
+    "Sperm that carry <i>D h</i> turn into <i>d H</i> at a steady rate"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A crossover is a swap between two chromatids. One leaves with <i>D h</i> and the other with <i>d H</i>, so they are made in pairs.",
+    "options": [
+     "How common an allele is in the population has no effect on this bull's sperm. He has one of each.",
+     "Numbers of body cells have nothing to do with it.",
+     "Right: they are the two products of the same swap.",
+     "A sperm does not change its alleles after meiosis."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-17",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "An animal has 2n = 8. Count only random alignment. How many chromosome combinations are possible in the offspring of one female and one male? (Count every pairing of an egg combination with a sperm combination.)",
+   "why": {
+    "correct": "Each parent can make $2^{4} = 16$ kinds of gamete. Any egg can meet any sperm: 16 × 16 = 256."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        4
+       ]
+      },
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        4
+       ]
+      }
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "That is the number of kinds of gamete from one parent. Multiply by the 16 kinds from the other."
+     },
+     {
+      "value": 32,
+      "why": "That adds the two parents. Each of 16 eggs can meet each of 16 sperm, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-18",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student says: \"With random alignment, my gametes carry whole chromosomes from my mother or from my father. Nothing else can happen.\" Complete the correction.",
+   "why": {
+    "correct": "Random alignment deals out whole chromosomes. Crossing over changes what is on them. Real gametes show the effect of both."
+   },
+   "specific": {
+    "frame": "Before the homologs line up, they ___. So most chromosomes in a gamete are ___, and the number of possible gametes is ___.",
+    "slots": {
+     "a": {
+      "label": "What homologs do first",
+      "options": [
+       "swap matching pieces",
+       "copy their DNA a second time",
+       "join into one chromosome"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The DNA is copied once, before prophase I. A second copying never happens in meiosis.",
+       "2": "Homologs pair, swap pieces and part again. They do not fuse."
+      }
+     },
+     "b": {
+      "label": "Chromosomes in a gamete",
+      "options": [
+       "mixtures of both grandparents' DNA",
+       "exact copies from one grandparent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A crossover on a chromatid leaves DNA from both. Humans have about one to three on each bivalent."
+      }
+     },
+     "c": {
+      "label": "Possible gametes",
+      "options": [
+       "far more than the number from alignment alone",
+       "equal to the number from alignment alone"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A crossover can fall at very many places, and each place gives different chromosomes."
+      }
+     }
+    },
+    "model": "Before the homologs line up, they swap matching pieces. So most chromosomes in a gamete are mixtures of both grandparents' DNA, and the number of possible gametes is far more than the number from alignment alone."
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-19",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A couple has two daughters. Genetic tests show that on one copy of chromosome 9, each daughter has DNA from both of her mother's parents, but the switch from one to the other is at a different place. What does this show?",
+   "options": [
+    "The bivalents of chromosome 9 faced different poles",
+    "Crossovers fell at different places in the two meioses",
+    "The mother's chromosome 9 has two different loci for each gene",
+    "One daughter has a new mutation at the place of the switch"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The mother passed on a recombinant chromatid each time. The two eggs came from different meioses, and the crossovers fell at different places.",
+    "options": [
+     "Facing decides which chromosome a cell gets. It does not create a switch inside one.",
+     "Right: the point of a switch marks a crossover, and it varies from cell to cell.",
+     "A gene keeps one locus. What differs is which grandparent the DNA came from.",
+     "A switch from one grandparent's DNA to the other's is a swap of existing DNA, not a new change."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-variation-20",
+   "unit": "genes-cell-division",
+   "topic": "meiosis-variation",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the events that shuffle alleles in order, from the start of meiosis to a fertilized egg.",
+   "options": [
+    "Homologs pair along their length",
+    "Matching pieces of two homologs are swapped",
+    "Bivalents line up, each facing the poles at random",
+    "Homologs go to opposite poles",
+    "Sister chromatids, which may now differ, go to opposite poles",
+    "A sperm meets an egg"
+   ],
+   "why": {
+    "correct": "The swaps come first, while homologs are paired. Alignment follows, then the two separations, and fertilization is last."
+   }
+  }
+ ]
+}

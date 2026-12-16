@@ -1,0 +1,692 @@
+{
+ "stimuli": {
+  "meiosis-s1": {
+   "kind": "visual",
+   "title": "Name the division",
+   "figure": "meiosis-cells",
+   "text": "Four cells from one male animal with 2n = 4. Long and short chromosomes are two different kinds. Purple came from the mother and orange from the father. Swaps of pieces between homologs are left out."
+  },
+  "meiosis-s2": {
+   "kind": "quantitative",
+   "title": "Sperm and eggs from a mouse",
+   "invented": true,
+   "text": "In mice 2n = 40. The table counts cells that start meiosis in samples from one male and one female. In a male, all four products of a meiosis become sperm. In a female, each division is very uneven: one product keeps nearly all of the cell material, and the others are tiny cells called polar bodies. Assume that every cell finishes meiosis.",
+   "table": {
+    "caption": "Cells that start meiosis (invented data for practice)",
+    "cols": [
+     "Sample",
+     "Cells that start meiosis",
+     "DNA in each one after copying"
+    ],
+    "rows": [
+     [
+      "Male",
+      "240",
+      "4C"
+     ],
+     [
+      "Female",
+      "60",
+      "4C"
+     ]
+    ]
+   }
+  },
+  "meiosis-s3": {
+   "kind": "quantitative",
+   "title": "A fission yeast that loses its centromere guard",
+   "invented": true,
+   "text": "Cohesin holds sister chromatids together. A second protein guards the cohesin at the centromere during meiosis I. A team follows one chromosome in wild-type yeast and in a mutant without the guard protein.",
+   "table": {
+    "caption": "What the team sees (invented data for practice)",
+    "cols": [
+     "Measurement",
+     "Wild-type",
+     "No guard protein"
+    ],
+    "rows": [
+     [
+      "Cells where homologs separate normally in anaphase I",
+      "98%",
+      "95%"
+     ],
+     [
+      "Cells with cohesin at the centromere after anaphase I",
+      "96%",
+      "3%"
+     ],
+     [
+      "Final products with exactly one copy of the chromosome",
+      "97%",
+      "52%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-meiosis-1",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A cell with 2n = 4 goes through meiosis. At which step does the number of chromosomes per cell fall from 4 to 2?",
+   "options": [
+    "The first division, when homologs separate",
+    "The second division, when sister chromatids separate",
+    "S phase, when the DNA is copied before meiosis",
+    "Fertilization, when the egg and sperm fuse"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Count centromeres. In anaphase I whole chromosomes, each with two sisters on one centromere, go to opposite poles, so each new cell has 2. Meiosis II splits sisters and gives cells with 2 again.",
+    "options": [
+     "Right: this is why meiosis I is called the reductional division.",
+     "The cells that enter meiosis II already have 2 chromosomes, and their daughters have 2 as well. The DNA halves there, not the chromosome number.",
+     "Copying leaves the number at 4 and doubles the DNA.",
+     "Fertilization raises the number, from n back to 2n."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-2",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A plant is <i>Gg</i>. What does a single one of its gametes carry at this locus?",
+   "options": [
+    "Either <i>G</i> or <i>g</i>",
+    "Both <i>G</i> and <i>g</i>",
+    "Either <i>GG</i> or <i>gg</i>",
+    "Half of <i>G</i> and half of <i>g</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A gamete is haploid. It has one homolog of each pair, so it has one allele at each locus.",
+    "options": [
+     "Right: one homolog, one allele. About half of the gametes get each.",
+     "That is the plant's own genotype. Meiosis separates the two homologs, so no gamete normally gets both.",
+     "Two copies would mean that the sister chromatids had stayed together. They separate in meiosis II.",
+     "An allele is not cut in two. A gamete gets one whole allele."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-3",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which cell is in metaphase of meiosis I?",
+   "stimulus": "meiosis-s1",
+   "options": [
+    "Cell 1",
+    "Cell 2",
+    "Cell 3",
+    "Cell 4"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In metaphase I homologs sit side by side on the plate, one facing each pole. In mitosis the chromosomes stand in single file.",
+    "options": [
+     "Its chromosomes have left the middle and are moving to the poles, so it is in an anaphase.",
+     "Its four chromosomes stand in single file with no partners. That is metaphase of mitosis.",
+     "It has single threads moving apart. Sister chromatids have already separated.",
+     "Right: the two long homologs are partners across the plate, and so are the two short ones."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-4",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which description fits cell 1?",
+   "stimulus": "meiosis-s1",
+   "options": [
+    "Anaphase II: sister chromatids are moving apart",
+    "Anaphase I: homologs are moving apart",
+    "Anaphase of mitosis: sister chromatids are moving apart",
+    "Metaphase II: chromosomes are lining up in the middle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Each chromosome that moves still has two sister chromatids. The chromosomes moving apart are homologs: one long to each side, one short to each side. That is anaphase I.",
+    "options": [
+     "In anaphase II each moving chromosome is a single thread, as in cell 3.",
+     "Right: whole chromosomes with two sisters each go to the poles.",
+     "In mitosis single threads move, and each pole gets four of them in this animal.",
+     "They are well away from the middle, on their way to the poles."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-5",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many chromosomes does cell 3 contain in all?",
+   "stimulus": "meiosis-s1",
+   "why": {
+    "correct": "Count centromeres. Two threads move toward each pole, and each has its own centromere: 2 + 2 = 4. When the cell divides, each daughter gets 2, which is n."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That is the number going to one pole. The question asks about the whole cell."
+     },
+     {
+      "value": 8,
+      "why": "Each chromosome here is a single thread with one centromere. There are four threads."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-6",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The animal is <i>Aa</i>, with <i>A</i> on the long purple chromosomes and <i>a</i> on the long orange ones. Which cell will give two daughter cells that each carry both alleles?",
+   "stimulus": "meiosis-s1",
+   "options": [
+    "Cell 2",
+    "Cell 1",
+    "Cell 3",
+    "Cell 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A daughter has both alleles only if it gets both long homologs. Mitosis does that. In both divisions of meiosis, each daughter ends up with one long homolog.",
+    "options": [
+     "Right: it is in mitosis, so each daughter gets a copy of both long homologs.",
+     "Its two long homologs are going to different daughters. One gets <i>A</i> and the other <i>a</i>.",
+     "It holds one kind of long homolog, the purple one, so it has no <i>a</i> to give.",
+     "Both alleles are in this cell now, but the homologs are about to go to different daughters."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-7",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which things happen in meiosis but not in mitosis? Select all that fit.",
+   "options": [
+    "Homologs pair up",
+    "Homologs separate to opposite poles",
+    "The DNA is copied once before dividing",
+    "Sister chromatids separate",
+    "Two divisions follow one copying",
+    "Spindle fibers attach to kinetochores"
+   ],
+   "correct": [
+    0,
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Both start with one round of DNA copying, and in both sisters end up apart. Pairing of homologs and a second division belong to meiosis.",
+    "options": [
+     "Meiosis: each chromosome finds its partner before metaphase I. In mitosis homologs ignore each other.",
+     "Meiosis: this is anaphase I, and it halves the chromosome number.",
+     "Both do this. A cell copies its DNA in S phase before either kind of division.",
+     "Both do this, in anaphase of mitosis and in anaphase II.",
+     "Meiosis: that is how cells get from 4C to 1C.",
+     "Both do this. No chromosome moves without it."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-8",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many sperm will the 240 cells in the male sample make?",
+   "stimulus": "meiosis-s2",
+   "why": {
+    "correct": "Two divisions turn each cell into 4 products, and in a male all become sperm: 240 × 4 = 960."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      240,
+      4
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 480,
+      "why": "That is the number of cells after meiosis I. Each of them divides once more."
+     },
+     {
+      "value": 240,
+      "why": "Each cell that starts meiosis divides twice and gives four products."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-9",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many eggs will the 60 cells in the female sample make?",
+   "stimulus": "meiosis-s2",
+   "why": {
+    "correct": "Each meiosis gives one egg and polar bodies, so 60 cells give 60 eggs."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      60,
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 240,
+      "why": "Four products would form only if all became eggs. In a female one product of each meiosis is the egg."
+     },
+     {
+      "value": 120,
+      "why": "The first division also gives one large cell and one polar body, so there is one future egg for each starting cell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-10",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The first polar body forms at the end of meiosis I. What does it contain?",
+   "stimulus": "meiosis-s2",
+   "options": [
+    "20 chromosomes of one chromatid each: n and 1C",
+    "40 chromosomes of one chromatid each: 2n and 2C",
+    "Very few chromosomes, because it is discarded",
+    "20 chromosomes of two chromatids each: n and 2C"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Meiosis I separates homologs, so each product has one chromosome of each pair, n = 20. The sisters are still together, so the DNA is 2C.",
+    "options": [
+     "That is the state after meiosis II, when the sisters have separated.",
+     "Meiosis I has already separated the homologs, so no product is diploid.",
+     "It gets a full haploid set. That is how the egg cell gets rid of the chromosomes it must lose.",
+     "Right: it is the mirror image of what the future egg cell keeps."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-11",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The egg and the polar bodies get equal sets of chromosomes. Why is it useful that the rest of the cell is shared so unevenly?",
+   "stimulus": "meiosis-s2",
+   "options": [
+    "The egg keeps the better allele of each gene",
+    "The egg can keep both homologs of each pair",
+    "One cell keeps the stores that an early embryo needs",
+    "The polar bodies become sperm later on"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An embryo must live on what is in the egg at first: food reserves, RNA and cell machinery. Four equal cells would each have a quarter of it.",
+    "options": [
+     "Which homolog goes to the egg does not depend on how well its alleles work.",
+     "The egg is haploid like any gamete. The split is uneven in cell material, not in chromosomes.",
+     "Right: the chromosomes are shared evenly and the supplies are not.",
+     "Polar bodies have no further role in most animals and break down."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-12",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose a species with 2n = 12 made gametes by mitosis instead of meiosis. Two such gametes fuse, and the offspring do the same for two more generations. How many chromosomes would a body cell have after 3 generations?",
+   "why": {
+    "correct": "Each gamete would carry the full body number, so the number would double every generation: 12, 24, 48, 96."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      12,
+      {
+       "fn": "pow",
+       "args": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "That is 12 × 3. Two full sets join each time, so the number doubles each generation."
+     },
+     {
+      "value": 48,
+      "why": "That is after 2 generations. Double once more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-13",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the mutant, when are the sister chromatids likely to come apart?",
+   "stimulus": "meiosis-s3",
+   "options": [
+    "Early, before they are attached for anaphase II",
+    "On time, in anaphase II, as in the wild-type",
+    "Late, after anaphase II is over",
+    "Before meiosis I, so that homologs do not pair"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "After anaphase I only the centromere cohesin is left to join the sisters. In the mutant it is gone by then, so nothing holds them once meiosis I is over.",
+    "options": [
+     "Right: with no cohesin left after anaphase I, the sisters drift apart too soon.",
+     "In the wild-type the sisters are joined until then by centromere cohesin. The mutant has almost none.",
+     "Losing the protein that holds them together does not make them stay together longer.",
+     "Homologs separate normally in 95% of mutant cells, so meiosis I goes well."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-14",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two loose sisters that are no longer joined move to the poles at random in meiosis II. What fraction of final products should have exactly one copy, and does the mutant agree?",
+   "stimulus": "meiosis-s3",
+   "options": [
+    "About 1/4, so the mutant's 52% is too high",
+    "About 3/4, so the mutant's 52% is too low",
+    "About 1/2, and the mutant's 52% agrees",
+    "About 1, because each pole pulls one sister"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The first sister goes to either pole. The second goes to the other pole half of the time. So half of the cells split them one and one, and their products each have one copy. The other half give one product with 2 copies and one with 0.",
+    "options": [
+     "1/4 is the chance that both sisters go to one named pole.",
+     "Random movement splits the sisters in 1/2 of the cells, not in 3/4.",
+     "Right: the sisters go to different poles in half of the cells.",
+     "That is true when the sisters are held together and face opposite poles. Loose sisters have no such arrangement."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-15",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the guard protein matter in meiosis and not in mitosis?",
+   "stimulus": "meiosis-s3",
+   "options": [
+    "Mitosis has no cohesin, so there is nothing to guard",
+    "Meiosis copies the DNA twice, so it needs twice the cohesin",
+    "Mitosis separates homologs, which are not held by cohesin",
+    "Meiosis has two anaphases, and sisters must stay joined through the first"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In mitosis all the cohesin can go at once, because the sisters separate in the only anaphase. Meiosis has two anaphases, so some cohesin has to survive the first.",
+    "options": [
+     "Sister chromatids are held by cohesin in mitosis too.",
+     "The DNA is copied once, before meiosis I.",
+     "Mitosis separates sisters. Homologs do not pair in mitosis.",
+     "Right: cohesin is cut in two steps, arms first and centromere second."
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-16",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison of the two meiotic divisions.",
+   "why": {
+    "correct": "Meiosis I separates homologs and halves the chromosome number. Meiosis II separates sisters and halves the DNA again without changing the chromosome number per cell."
+   },
+   "specific": {
+    "frame": "In anaphase I, ___ separate, and each new cell is ___. In anaphase II, ___ separate, and each new cell is ___.",
+    "slots": {
+     "a": {
+      "label": "Separate in anaphase I",
+      "options": [
+       "homologs",
+       "sister chromatids"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Sisters stay joined at the centromere until anaphase II."
+      }
+     },
+     "b": {
+      "label": "State after meiosis I",
+      "options": [
+       "n and 2C",
+       "2n and 2C",
+       "n and 1C"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each cell has one homolog of each pair, so it is haploid.",
+       "2": "Each chromosome still has two chromatids, so the DNA is 2C."
+      }
+     },
+     "c": {
+      "label": "Separate in anaphase II",
+      "options": [
+       "sister chromatids",
+       "homologs"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The homologs are already in different cells."
+      }
+     },
+     "d": {
+      "label": "State after meiosis II",
+      "options": [
+       "n and 1C",
+       "n and 2C",
+       "2n and 1C"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The sisters have been split between two cells, so the DNA has halved to 1C.",
+       "2": "No cell is diploid after meiosis I."
+      }
+     }
+    },
+    "model": "In anaphase I, homologs separate, and each new cell is n and 2C. In anaphase II, sister chromatids separate, and each new cell is n and 1C."
+   }
+  },
+  {
+   "id": "gen-meiosis-17",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a frog, a cell has finished S phase and is about to start meiosis I. It holds 12.4 pg of DNA. How much DNA will one of its sperm hold?",
+   "why": {
+    "correct": "The starting cell is 4C and a sperm is 1C: $12.\\frac{4}{4} = 3.1$ pg. Two divisions, each halving the DNA, give the same answer."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      12.4,
+      4
+     ]
+    },
+    "unit": "pg",
+    "tol": 0.04,
+    "mistakes": [
+     {
+      "value": 6.2,
+      "why": "That is the DNA after meiosis I, 2C. Meiosis II halves it again."
+     },
+     {
+      "value": 12.4,
+      "why": "The DNA is shared among four products."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-18",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Under the microscope, a pollen mother cell in metaphase I shows 11 bivalents. What is the diploid number of the plant?",
+   "why": {
+    "correct": "A bivalent is two homologous chromosomes joined as a pair, so $11 \\times 2 = 22$. The 11 bivalents hold 44 chromatids, which is not the diploid number."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      11,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is n, the number of kinds of chromosome. Each bivalent holds two chromosomes."
+     },
+     {
+      "value": 44,
+      "why": "That is the number of chromatids. Count two chromosomes for each bivalent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-meiosis-19",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Follow one pair of homologs in an <i>Aa</i> cell through meiosis. Put the events in order.",
+   "options": [
+    "The <i>A</i> homolog and the <i>a</i> homolog are each copied",
+    "The two homologs join as a bivalent",
+    "The <i>A</i> homolog and the <i>a</i> homolog go to opposite poles",
+    "Chromosomes line up in single file in two haploid cells",
+    "Matching sister chromatids go to opposite poles"
+   ],
+   "why": {
+    "correct": "Copying comes first. The homologs, and with them <i>A</i> and <i>a</i>, part in the first division. The matching copies part in the second."
+   }
+  },
+  {
+   "id": "gen-meiosis-20",
+   "unit": "genes-cell-division",
+   "topic": "meiosis",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A cell in G1 and a cell that has just finished meiosis I come from the same animal. Both hold 2C of DNA. How do their chromosomes differ?",
+   "options": [
+    "The G1 cell has sister chromatids, and the other cell has homologs",
+    "They have the same chromosomes, because the amount of DNA is the same",
+    "The G1 cell has half as many chromosomes as the other cell",
+    "The G1 cell has homologs, and the other cell has sister chromatids"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "2C can be made in two ways: two sets of single threads (2n) or one set of doubled chromosomes (n).",
+    "options": [
+     "This is the wrong way round. In G1 the DNA has not been copied, and meiosis I sends homologs to different cells.",
+     "The same amount of DNA can be packed as 2n single threads or n doubled ones.",
+     "It has twice as many: 2n against n.",
+     "Right: two sets uncopied against one set copied."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "id": "frq-ploidy-homologs-ledger",
+ "type": "problem",
+ "points": 10,
+ "title": "Keep the books on one snail: chromosomes and DNA",
+ "units": [
+  "genes-cell-division"
+ ],
+ "topics": [
+  "ploidy-homologs",
+  "mitosis-cell-cycle",
+  "meiosis"
+ ],
+ "practices": [
+  "1",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "One pond snail",
+  "invented": true,
+  "text": "A pond snail has 2n = 28. It is heterozygous, <i>Rr</i>, at a locus on one of its chromosomes. A researcher follows one skin cell through mitosis and one cell in the testis through meiosis.",
+  "table": {
+   "caption": "What was measured (invented data for practice)",
+   "cols": [
+    "Measurement",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Chromosomes in a skin cell in G1",
+     "28"
+    ],
+    [
+     "DNA in one sperm cell",
+     "0.9 pg"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "How much DNA does the skin cell hold in G1? Give the value in picograms and the state in terms of n and C.",
+   "rubric": [
+    {
+     "point": "The state is 2n and 2C.",
+     "accept": [
+      "diploid, not yet copied"
+     ]
+    },
+    {
+     "point": "The amount is 2 × 0.9 = 1.8 pg.",
+     "accept": [
+      "1.8 pg"
+     ]
+    }
+   ],
+   "sample": "A sperm is haploid and uncopied, so 1C is 0.9 pg. A skin cell in G1 is diploid and has not copied its DNA: 2n and 2C. It holds 2 × 0.9 = 1.8 pg."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The skin cell finishes S phase. How many chromosomes and how many chromatids does it have? How much DNA?",
+   "rubric": [
+    {
+     "point": "28 chromosomes and 56 chromatids.",
+     "accept": [
+      "28 centromeres, 56 threads"
+     ]
+    },
+    {
+     "point": "4C, which is 3.6 pg.",
+     "accept": [
+      "3.6 pg"
+     ]
+    }
+   ],
+   "sample": "Copying turns every chromosome into two sister chromatids on one centromere. There are still 28 chromosomes, now with 56 chromatids. The DNA has doubled to 4C, or 4 × 0.9 = 3.6 pg.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       4,
+       0.9
+      ]
+     },
+     "unit": "pg",
+     "tol": 0.03,
+     "mistakes": [
+      {
+       "value": 1.8,
+       "why": "That is 2C, the amount before S phase. Copying doubles it."
+      },
+      {
+       "value": 7.2,
+       "why": "The DNA is copied once. 4C is 4 × 0.9 pg."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "In anaphase of mitosis the whole cell briefly has 56 chromosomes. Explain why, and say what has happened to the amount of DNA.",
+   "rubric": [
+    {
+     "point": "The sister chromatids have separated, so each has its own centromere and counts as a chromosome.",
+     "accept": [
+      "56 centromeres"
+     ]
+    },
+    {
+     "point": "The DNA is unchanged at 4C (3.6 pg), because the cell has not divided yet.",
+     "accept": [
+      "still 4C"
+     ]
+    }
+   ],
+   "sample": "Chromosomes are counted by centromeres. When the sisters part, each has its own, so 28 chromosomes become 56. No DNA was made or lost. It is still 4C until the cell divides into two cells of 2C."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "A cell in the testis has just finished meiosis I. It holds 1.8 pg of DNA, the same as the skin cell in G1. Describe two ways in which its chromosomes differ from those of the skin cell.",
+   "rubric": [
+    {
+     "point": "It has 14 chromosomes, not 28: it is haploid and has no homologs.",
+     "accept": [
+      "n = 14"
+     ]
+    },
+    {
+     "point": "Each of its chromosomes has two sister chromatids. In G1 each is a single thread.",
+     "accept": [
+      "copied against uncopied"
+     ]
+    }
+   ],
+   "sample": "The cell after meiosis I has 14 chromosomes, one of each pair, so it is haploid. The skin cell has 28, in 14 homologous pairs. In the meiotic cell every chromosome is two sister chromatids, and in the G1 cell each one is a single thread. Both add up to 2C."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Leave out crossing over. Say which step of meiosis puts <i>R</i> and <i>r</i> into different cells, and what alleles the four sperm from one cell carry.",
+   "rubric": [
+    {
+     "point": "Anaphase I (meiosis I), when the homologs go to opposite poles.",
+     "accept": [
+      "separation of homologs"
+     ]
+    },
+    {
+     "point": "Two sperm carry <i>R</i> and two carry <i>r</i>.",
+     "accept": [
+      "half and half"
+     ]
+    }
+   ],
+   "sample": "<i>R</i> is on one homolog and <i>r</i> is on the other. They part in anaphase I, when homologs go to opposite poles. Meiosis II then separates matching sister chromatids. So two of the four sperm carry <i>R</i> and two carry <i>r</i>."
+  }
+ ]
+}

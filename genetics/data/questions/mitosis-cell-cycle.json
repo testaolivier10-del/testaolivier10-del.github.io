@@ -1,0 +1,710 @@
+{
+ "stimuli": {
+  "mitosis-cell-cycle-s1": {
+   "kind": "quantitative",
+   "title": "Two drugs and the DNA content of growing cells",
+   "invented": true,
+   "text": "Human cells are growing and dividing in a dish. After one day with no drug, with drug K or with drug L, a machine measures the DNA in 1,000 cells from each dish.",
+   "table": {
+    "caption": "Cells with each amount of DNA (invented data for practice)",
+    "cols": [
+     "Dish",
+     "2C",
+     "Between 2C and 4C",
+     "4C"
+    ],
+    "rows": [
+     [
+      "No drug",
+      "560",
+      "240",
+      "200"
+     ],
+     [
+      "Drug K",
+      "905",
+      "45",
+      "50"
+     ],
+     [
+      "Drug L",
+      "70",
+      "60",
+      "870"
+     ]
+    ]
+   }
+  },
+  "mitosis-cell-cycle-s2": {
+   "kind": "quantitative",
+   "title": "Fill in the cell cycle table",
+   "invented": true,
+   "text": "A small plant has 2n = 10. The table follows one cell. Four entries are replaced by letters. All counts are for a whole cell.",
+   "table": {
+    "caption": "One body cell through its cycle (invented plant)",
+    "cols": [
+     "Stage",
+     "Chromosomes",
+     "Chromatids or single threads",
+     "DNA"
+    ],
+    "rows": [
+     [
+      "G1",
+      "10",
+      "10",
+      "2C"
+     ],
+     [
+      "G2",
+      "<i>P</i>",
+      "20",
+      "4C"
+     ],
+     [
+      "Metaphase",
+      "10",
+      "<i>Q</i>",
+      "4C"
+     ],
+     [
+      "Anaphase, sisters apart",
+      "<i>R</i>",
+      "20",
+      "<i>S</i>"
+     ],
+     [
+      "Each daughter cell",
+      "10",
+      "10",
+      "2C"
+     ]
+    ]
+   }
+  },
+  "mitosis-cell-cycle-s3": {
+   "kind": "quantitative",
+   "title": "A yeast strain that does not wait",
+   "invented": true,
+   "text": "Yeast cells are treated for three hours with a drug that takes spindle fibers apart. Then the drug is washed out and the cells are left to grow. Strain 1 is wild-type. Strain 2 has a mutation in one gene.",
+   "table": {
+    "caption": "Yeast with and without a spindle drug (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Drug",
+     "Cells with separated sister chromatids after 3 hours",
+     "Cells that form a colony afterwards"
+    ],
+    "rows": [
+     [
+      "1",
+      "no",
+      "not scored",
+      "97%"
+     ],
+     [
+      "1",
+      "yes",
+      "4%",
+      "91%"
+     ],
+     [
+      "2",
+      "no",
+      "not scored",
+      "95%"
+     ],
+     [
+      "2",
+      "yes",
+      "86%",
+      "12%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-mitosis-cell-cycle-1",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A body cell goes through one cell cycle. Put the events in order.",
+   "options": [
+    "The cell grows in G1",
+    "Each DNA molecule is copied in S phase",
+    "Chromosomes shorten and spindle fibers attach to them",
+    "Chromosomes line up at the metaphase plate",
+    "Sister chromatids separate and move to opposite poles",
+    "The cell divides in two"
+   ],
+   "why": {
+    "correct": "The DNA is copied first, so that each chromosome has two sister chromatids. Then the spindle attaches, the chromosomes line up, the sisters part and the cell divides."
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-2",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A skin cell is <i>Dd</i>. It goes through mitosis. What are the genotypes of the two daughter cells?",
+   "options": [
+    "Both are <i>Dd</i>",
+    "One is <i>DD</i> and the other is <i>dd</i>",
+    "One is <i>D</i> and the other is <i>d</i>",
+    "Both are <i>DD dd</i>, with two copies of each allele"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "S phase copies both homologs, so there are two <i>D</i> chromatids and two <i>d</i> chromatids. Anaphase sends one of each to each pole. Both daughters are <i>Dd</i>.",
+    "options": [
+     "Right: each daughter gets one copy of the <i>D</i> homolog and one of the <i>d</i> homolog.",
+     "That would need both <i>D</i> sisters to go to one pole. Sisters go to opposite poles.",
+     "That would leave each daughter with one homolog. Mitosis keeps both, so the daughters stay diploid.",
+     "That is the state after copying and before division. The division halves it again."
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-3",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "What fraction of the cells in the dish without a drug were in S phase when they were measured?",
+   "stimulus": "mitosis-cell-cycle-s1",
+   "why": {
+    "correct": "Cells with more than 2C and less than 4C are partway through copying their DNA, which is S phase: $\\frac{240}{1000} = 0.24$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      240,
+      1000
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.56,
+      "why": "These cells have 2C. They are in G1, before copying starts."
+     },
+     {
+      "value": 0.2,
+      "why": "These cells have 4C. They have finished copying and are in G2 or in mitosis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-4",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Without a drug, one whole cycle takes 20 hours. Assume that the fraction of cells in a phase equals the fraction of the cycle spent there. About how many hours does S phase last?",
+   "stimulus": "mitosis-cell-cycle-s1",
+   "why": {
+    "correct": "0.24 of the cells are in S phase, so S phase takes about $0.24 \\times 20 = 4.8$ hours."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        240,
+        1000
+       ]
+      },
+      20
+     ]
+    },
+    "unit": "hours",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 11.2,
+      "why": "That uses the 2C cells, so it is the length of G1."
+     },
+     {
+      "value": 8.8,
+      "why": "That counts every cell past G1. S phase is only the cells between 2C and 4C."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-5",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Nearly all cells with drug K have 2C. Where in the cycle does this drug most likely stop them?",
+   "stimulus": "mitosis-cell-cycle-s1",
+   "options": [
+    "In S phase, halfway through copying",
+    "In G2, after the DNA is copied",
+    "In G1, before S phase starts",
+    "In mitosis, before the sisters part"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The cells hold 2C, so they have not started to copy their DNA. Cells already past that point finished their division and then stopped in the next G1.",
+    "options": [
+     "Those cells would lie between 2C and 4C, and few do.",
+     "Cells in G2 have 4C.",
+     "Right: 2C means that no DNA has been copied yet.",
+     "These cells have copied DNA too, so they would have 4C."
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-6",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The team wants to know whether drug L stops cells in G2 or in mitosis. What should they do next?",
+   "stimulus": "mitosis-cell-cycle-s1",
+   "options": [
+    "Measure the DNA of 10,000 cells instead of 1,000",
+    "Count how many cells have between 2C and 4C",
+    "Give drug K and drug L together to the same dish",
+    "Look for condensed chromosomes under a microscope"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Both G2 cells and cells in mitosis before division have 4C, so the DNA measurement cannot separate them. Chromosomes that are short, thick and visible mean mitosis.",
+    "options": [
+     "More cells give a more exact percentage of 4C. They still do not separate two phases that share 4C.",
+     "Those are the S phase cells. The question is about the cells at 4C.",
+     "The cells would stop at the first block they reach, so this says nothing about where L acts.",
+     "Right: condensed chromosomes are there in mitosis and not in G2."
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-7",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A spindle fiber pulls on a chromosome. Where does it attach?",
+   "options": [
+    "At the ends of the chromosome arms, farthest from the centromere",
+    "At the metaphase plate, which holds the chromosome",
+    "At the nuclear envelope, which then pulls the chromosome",
+    "At the kinetochore, a protein structure on the centromere"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The kinetochore is a protein structure that forms on the centromere. Each sister chromatid has one, and in mitosis the two face opposite poles.",
+    "options": [
+     "The arms trail behind as the chromosome moves. The pull is at the centromere.",
+     "The plate is a position in the middle of the cell, not a structure that holds anything.",
+     "In animal and plant cells the envelope breaks down before the chromosomes line up.",
+     "Right: one on each sister chromatid."
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-8",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "During anaphase of mitosis, a cell with 2n = 8 briefly has 16 chromosomes. Why?",
+   "options": [
+    "The DNA was copied again at the start of anaphase",
+    "Each homolog was joined by a partner from a nearby cell",
+    "The homologs paired and then came apart in two steps",
+    "Each separated sister now counts as a chromosome"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A chromosome is counted by its centromere. When sisters part, each has its own, so 8 chromosomes become 16 until the cell divides.",
+    "options": [
+     "DNA is copied once, in S phase. The amount stays at 4C until the cell divides.",
+     "Cells do not trade chromosomes in mitosis.",
+     "Homologs do not pair in mitosis. Each chromosome lines up by itself.",
+     "Right: no DNA was added. The sisters stopped sharing a centromere."
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-9",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What number belongs at <i>P</i>?",
+   "stimulus": "mitosis-cell-cycle-s2",
+   "why": {
+    "correct": "Copying does not add chromosomes. The sisters still share a centromere, so there are 10."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      5,
+      5
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is the number of chromatids. Two sisters on one centromere are one chromosome."
+     },
+     {
+      "value": 5,
+      "why": "That is the number of homologous pairs. Each pair is two chromosomes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-10",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What number belongs at <i>Q</i>?",
+   "stimulus": "mitosis-cell-cycle-s2",
+   "why": {
+    "correct": "In metaphase each of the 10 chromosomes is still two sister chromatids: 10 × 2 = 20."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the number of chromosomes. Each one still has two sisters at this stage."
+     },
+     {
+      "value": 40,
+      "why": "DNA is copied once, so each chromosome has two chromatids."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-11",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What number belongs at <i>R</i>?",
+   "stimulus": "mitosis-cell-cycle-s2",
+   "why": {
+    "correct": "Once the sisters are apart, each has its own centromere and counts as a chromosome: 20 in the whole cell, 10 on the way to each pole."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 10,
+      "why": "That is the number going to one pole. The table counts the whole cell."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-12",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What belongs at <i>S</i>, and why?",
+   "stimulus": "mitosis-cell-cycle-s2",
+   "options": [
+    "2C, because the sister chromatids have separated",
+    "4C, because the DNA is still all in one cell",
+    "8C, because the number of chromosomes has doubled",
+    "1C, because each pole gets one sister of each chromosome"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The sisters have moved apart, but the cell has not divided. All the DNA is still in one cell.",
+    "options": [
+     "Moving DNA apart inside a cell does not remove any. The drop comes with division.",
+     "Right: the amount per cell falls when the cell divides, not when the sisters part.",
+     "The chromosome number doubled because of how we count. No DNA was made.",
+     "Each pole gets a full diploid set, which is 2C. The whole cell still holds both sets."
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-13",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which things are true of mitosis in a diploid cell? Select all that are true.",
+   "options": [
+    "Homologs line up without pairing",
+    "Sister chromatids go to opposite poles",
+    "The daughter cells are diploid",
+    "The two homologs of a pair go to opposite poles",
+    "The daughters have half the alleles of the first cell",
+    "DNA is copied between metaphase and anaphase"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Mitosis copies once and divides once, so the daughters match the cell that made them. Homologs take no notice of each other.",
+    "options": [
+     "True: every chromosome takes its own place on the plate.",
+     "True: this is what makes the daughters alike.",
+     "True: each gets both homologs of every pair.",
+     "False: both daughters get a copy of each homolog.",
+     "False: they have the same alleles, two at each locus.",
+     "False: copying is finished in S phase, before mitosis starts."
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-14",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the spindle drug show about the gene that is mutated in strain 2?",
+   "stimulus": "mitosis-cell-cycle-s3",
+   "options": [
+    "It is needed to build the spindle fibers that the drug destroys",
+    "It is needed to copy the DNA before the cell enters mitosis",
+    "It is needed to pump the spindle drug out of the yeast cell",
+    "It is needed to delay anaphase until the chromosomes attach"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "With no spindle fibers attached, wild-type cells hold their sister chromatids together and wait. Strain 2 lets go anyway. So the normal gene is needed for the checkpoint that makes a cell wait.",
+    "options": [
+     "Strain 2 grows well without the drug, so it can build a spindle.",
+     "A strain that could not copy its DNA would not form colonies without the drug.",
+     "If more drug stayed in, the spindle would be gone, as it is in strain 1. Strain 1 waits and strain 2 does not.",
+     "Right: without it, 86% of the cells separated their sisters with no spindle in place."
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-15",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why do most cells of strain 2 die after the drug is washed out?",
+   "stimulus": "mitosis-cell-cycle-s3",
+   "options": [
+    "Their DNA was copied twice while the drug was present",
+    "Their spindle fails to form again after the drug is washed out",
+    "Their chromosomes were shared out unevenly between daughter cells",
+    "They stay in metaphase for good and no longer divide"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Sisters that part with no spindle drift at random. When the cell divides, some daughters miss a chromosome and others have too many. Strain 1 waited, so its chromosomes were shared out correctly once the spindle came back.",
+    "options": [
+     "Nothing in the table measures copying, and the mutation affects the wait before anaphase.",
+     "The spindle grows back in strain 1, and strain 2 can build one as well.",
+     "Right: sisters that part with no spindle to pull them end up anywhere.",
+     "Staying in metaphase is what a working checkpoint does. Strain 2 left metaphase too early."
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-16",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Without the drug, strain 2 grows almost as well as the wild-type. What is the best explanation?",
+   "stimulus": "mitosis-cell-cycle-s3",
+   "options": [
+    "The mutation is present in strain 2 just while the drug is in the dish",
+    "Yeast cells without the drug divide without using a spindle",
+    "The drug gives strain 2 a mutation that it did not have before",
+    "The spindle usually attaches in time, so few cells need to wait"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A checkpoint matters when something goes wrong. In most divisions the spindle attaches in time, so a cell that cannot wait is usually safe.",
+    "options": [
+     "A mutation is a change in the DNA. It is there with or without the drug.",
+     "Yeast need a spindle for every mitosis.",
+     "The strain had its mutation from the start. The drug takes spindle fibers apart.",
+     "Right: the fault shows when attachment is slow or blocked."
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-17",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A student says: \"Mitosis makes new combinations of alleles, which is why tissues differ.\" What is wrong?",
+   "options": [
+    "Mitosis makes new combinations, but tissues differ in gene use",
+    "The daughters carry the same alleles, so tissues differ in the amount of DNA",
+    "Mitosis makes new combinations in some tissues and not in others",
+    "The daughters carry the same alleles, and tissues differ in gene use"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Mitosis hands each daughter a copy of every chromosome, so the alleles stay the same. Tissues differ because cells use different genes.",
+    "options": [
+     "The second half is right. The first is not: each daughter gets the full set of the first cell.",
+     "The first half is right. Tissues do not differ in their amount of DNA. They use different genes.",
+     "Apart from rare errors, mitosis keeps the genotype in every tissue.",
+     "Right: both halves of the statement needed fixing."
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-18",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell of one kind of bean has 2n = 22. How many kinetochores does it have in metaphase of mitosis?",
+   "why": {
+    "correct": "Each sister chromatid has its own kinetochore, so that the two can be pulled to opposite poles. 22 chromosomes × 2 sisters = 44."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      22,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "That would be one for each chromosome. Each chromosome needs two, one for each sister, facing opposite poles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-19",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose a diploid cell skipped S phase and still went through mitosis, with its chromosomes shared out between the two poles. What would be the problem?",
+   "options": [
+    "Each daughter would get a full set, but with half the usual number of alleles per gene",
+    "The sister chromatids would go to the same pole instead of opposite poles",
+    "Each chromosome would end up in one daughter and be missing from the other",
+    "The homologs would have to separate twice to make up for the missing step"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Without copying, each chromosome is a single thread with one kinetochore. There is one copy and two daughters, so for each chromosome one daughter goes without.",
+    "options": [
+     "Nothing makes uncopied chromosomes divide up neatly into one homolog each. Homologs do not pair in mitosis.",
+     "There would be no sister chromatids. S phase is what makes them.",
+     "Right: with no sister to send the other way, one daughter always loses.",
+     "Homologs do not separate from each other in mitosis, with or without copying."
+    ]
+   }
+  },
+  {
+   "id": "gen-mitosis-cell-cycle-20",
+   "unit": "genes-cell-division",
+   "topic": "mitosis-cell-cycle",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "One cell divides by mitosis, and all its descendants divide at the same pace. How many cells are there after 6 rounds of division?",
+   "why": {
+    "correct": "Every round doubles the number: $2^{6} = 64$. All 64 have the genotype of the first cell."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      6
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "That is 2 × 6. Each round doubles what is already there, so multiply 2 by itself 6 times."
+     },
+     {
+      "value": 32,
+      "why": "That is 5 rounds. The first round gives 2 cells, not 1."
+     }
+    ]
+   }
+  }
+ ]
+}

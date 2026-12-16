@@ -1,0 +1,174 @@
+{
+ "id": "frq-mitosis-cell-cycle-compounds",
+ "type": "problem",
+ "points": 9,
+ "title": "Two compounds that stop dividing cells",
+ "units": [
+  "genes-cell-division"
+ ],
+ "topics": [
+  "mitosis-cell-cycle",
+  "ploidy-homologs"
+ ],
+ "practices": [
+  "1",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "DNA content and chromosome condensation",
+  "invented": true,
+  "text": "Human cells (2n = 46) grow in three dishes for 24 hours. In the dish with no compound, one cell cycle takes 24 hours. For 500 cells from each dish, the team measures the DNA and then looks for condensed (short, thick) chromosomes.",
+  "table": {
+   "caption": "500 cells from each dish (invented data for practice)",
+   "cols": [
+    "Dish",
+    "2C",
+    "Between 2C and 4C",
+    "4C",
+    "Cells with condensed chromosomes"
+   ],
+   "rows": [
+    [
+     "No compound",
+     "270",
+     "130",
+     "100",
+     "22"
+    ],
+    [
+     "Compound V",
+     "31",
+     "24",
+     "445",
+     "19"
+    ],
+    [
+     "Compound W",
+     "28",
+     "17",
+     "455",
+     "431"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Use the dish with no compound to estimate how many hours S phase lasts. Show the fraction you use.",
+   "rubric": [
+    {
+     "point": "The fraction in S phase is 130/500 = 0.26.",
+     "accept": [
+      "cells between 2C and 4C"
+     ]
+    },
+    {
+     "point": "0.26 × 24 is about 6.2 hours.",
+     "accept": [
+      "6.24 hours"
+     ]
+    }
+   ],
+   "sample": "Cells between 2C and 4C are copying their DNA, so they are in S phase. That is 130 of 500, or 0.26. If the fraction of cells equals the fraction of the cycle, S phase lasts about 0.26 × 24 = 6.2 hours.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         130,
+         500
+        ]
+       },
+       24
+      ]
+     },
+     "unit": "hours",
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 12.96,
+       "why": "That uses the 2C cells, which are in G1."
+      },
+      {
+       "value": 4.8,
+       "why": "That uses the 4C cells, which have finished S phase."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "Both compounds leave most cells with 4C. In which phase does each one stop the cells? Give the evidence.",
+   "rubric": [
+    {
+     "point": "Compound V stops cells in G2.",
+     "accept": [
+      "after S phase and before mitosis"
+     ]
+    },
+    {
+     "point": "Compound W stops cells in mitosis, before anaphase is completed.",
+     "accept": [
+      "prophase or metaphase"
+     ]
+    },
+    {
+     "point": "Evidence: with W most cells (431 of 500) have condensed chromosomes, and with V very few do (19 of 500).",
+     "accept": [
+      "condensed chromosomes mean mitosis"
+     ]
+    }
+   ],
+   "sample": "4C means that the DNA has been copied and the cell has not divided, so the cells are in G2 or in mitosis. Condensed chromosomes tell them apart. With compound V only 19 of 500 cells have them, so the cells are stopped in G2. With compound W 431 of 500 have them, so the cells are stopped in mitosis."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Under the microscope, the cells with compound W have chromosomes scattered in the cell and no spindle fibers. How many chromosomes and how many chromatids does one of these cells have?",
+   "rubric": [
+    {
+     "point": "46 chromosomes.",
+     "accept": [
+      "46 centromeres"
+     ]
+    },
+    {
+     "point": "92 chromatids.",
+     "accept": [
+      "2 for each chromosome"
+     ]
+    }
+   ],
+   "sample": "The cell has copied its DNA, and the sisters have not separated. It has 46 chromosomes, each with two sister chromatids, so 92 chromatids."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Another line of human cells has lost the metaphase checkpoint. Predict what compound W will do to those cells, and explain the result for their daughters.",
+   "rubric": [
+    {
+     "point": "The cells will not wait: the sisters separate although no spindle fibers are attached.",
+     "accept": [
+      "they leave mitosis too early"
+     ]
+    },
+    {
+     "point": "The chromosomes are shared out unevenly, so daughter cells have missing or extra chromosomes (or one cell keeps them all).",
+     "accept": [
+      "wrong chromosome numbers"
+     ]
+    }
+   ],
+   "sample": "The checkpoint normally holds the sisters together until every chromosome is attached to both poles. Without it, these cells go on even though compound W has removed the spindle. The sisters separate with nothing to pull them to the right poles, so the daughters get uneven sets, with some chromosomes missing and others in extra copies. Many of them will die."
+  }
+ ]
+}
