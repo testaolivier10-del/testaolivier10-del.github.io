@@ -1,0 +1,874 @@
+{
+ "stimuli": {
+  "cancer-genetics-s1": {
+   "kind": "quantitative",
+   "title": "Markers lost in five tumors",
+   "invented": true,
+   "text": "Five unrelated patients have the same kind of kidney tumor. Seven markers on one chromosome were tested in blood and tumor. Position is in millions of base pairs (Mb) from one end. \"Both\" means that the tumor still has both alleles, \"lost\" that one allele is missing, and \"same\" that the blood is homozygous. All the tumors are thought to have lost the same tumor suppressor gene.",
+   "table": {
+    "caption": "Tumor DNA compared with blood (invented data for practice)",
+    "cols": [
+     "Marker",
+     "Position (Mb)",
+     "Pt. 1",
+     "Pt. 2",
+     "Pt. 3",
+     "Pt. 4",
+     "Pt. 5"
+    ],
+    "rows": [
+     [
+      "M1",
+      "2",
+      "both",
+      "both",
+      "lost",
+      "both",
+      "same"
+     ],
+     [
+      "M2",
+      "9",
+      "both",
+      "lost",
+      "lost",
+      "both",
+      "both"
+     ],
+     [
+      "M3",
+      "17",
+      "lost",
+      "lost",
+      "lost",
+      "both",
+      "same"
+     ],
+     [
+      "M4",
+      "24",
+      "lost",
+      "lost",
+      "lost",
+      "lost",
+      "lost"
+     ],
+     [
+      "M5",
+      "31",
+      "lost",
+      "both",
+      "lost",
+      "lost",
+      "lost"
+     ],
+     [
+      "M6",
+      "40",
+      "lost",
+      "both",
+      "both",
+      "same",
+      "lost"
+     ],
+     [
+      "M7",
+      "52",
+      "lost",
+      "both",
+      "both",
+      "lost",
+      "both"
+     ]
+    ]
+   }
+  },
+  "cancer-genetics-s2": {
+   "kind": "pedigree",
+   "title": "A family with a tumor syndrome",
+   "invented": true,
+   "text": "The syndrome in this invented family comes from one inherited lost copy of a tumor suppressor gene. 80% of people who inherit it have tumors by age 50. II-3 is 50 years old and has no tumors. His partner has no family history.",
+   "pedigree": {
+    "trait": "tumor syndrome",
+    "mode": "AD",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m",
+      "affected": true
+     },
+     {
+      "id": "I-2",
+      "sex": "f"
+     },
+     {
+      "id": "II-1",
+      "sex": "m"
+     },
+     {
+      "id": "II-2",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "m",
+      "parents": [
+       "I-1",
+       "I-2"
+      ],
+      "label": "age 50"
+     },
+     {
+      "id": "II-4",
+      "sex": "f"
+     },
+     {
+      "id": "III-1",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "f",
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-3",
+      "sex": "f",
+      "parents": [
+       "II-3",
+       "II-4"
+      ]
+     }
+    ]
+   }
+  },
+  "cancer-genetics-s3": {
+   "kind": "quantitative",
+   "title": "Mutations in three genes",
+   "invented": true,
+   "text": "Three genes were sequenced in 500 bladder tumors and in blood from the same patients. Only somatic mutations are listed. \"Other copy lost\" is the share of the mutated tumors in which the second copy of the gene is missing or also broken.",
+   "table": {
+    "caption": "Somatic mutations found (invented data for practice)",
+    "cols": [
+     "",
+     "Gene J",
+     "Gene K",
+     "Gene L"
+    ],
+    "rows": [
+     [
+      "Tumors with a mutation",
+      "120",
+      "96",
+      "14"
+     ],
+     [
+      "Missense at one same codon",
+      "108",
+      "3",
+      "0"
+     ],
+     [
+      "Missense elsewhere",
+      "8",
+      "22",
+      "9"
+     ],
+     [
+      "Nonsense or frameshift",
+      "2",
+      "71",
+      "1"
+     ],
+     [
+      "Silent",
+      "2",
+      "0",
+      "4"
+     ],
+     [
+      "Other copy lost",
+      "3%",
+      "93%",
+      "0%"
+     ]
+    ]
+   }
+  },
+  "cancer-genetics-s4": {
+   "kind": "text",
+   "title": "Counting second hits",
+   "source": "Invented numbers for practice",
+   "passage": "A tissue is built from 4 million cells. During growth, the chance that a given cell loses one given copy of tumor suppressor gene <i>T</i> is 7 in 10 million. Losses in different cells, and of different copies, are independent. A cell with no working copy of <i>T</i> starts a tumor. (Real tissues are less simple, since cells with a first hit also multiply.)"
+  }
+ },
+ "items": [
+  {
+   "id": "gen-cancer-genetics-1",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "cancer-genetics-s1",
+   "q": "How long, in Mb, is the smallest region that must contain the gene? Measure between the nearest markers on each side that are still heterozygous in a tumor.",
+   "why": {
+    "correct": "M4 is lost in all five. On the left, patient 4 keeps both alleles at M3 (17 Mb). On the right, patient 2 keeps both at M5 (31 Mb). So the gene lies between them: $31 - 17 = 14$ Mb."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      31,
+      17
+     ]
+    },
+    "unit": "Mb",
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 22,
+      "why": "Patient 4 still has both alleles at M3 (17 Mb), so the gene lies beyond M3."
+     },
+     {
+      "value": 29,
+      "why": "That uses patient 2 alone (2 to 31 Mb). Patient 4 narrows the left side to M3."
+     },
+     {
+      "value": 7,
+      "why": "M4 is the one marker lost in every tumor, but the loss may reach as far as the next marker that is still there on each side."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-cancer-genetics-2",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "cancer-genetics-s1",
+   "q": "Why do M1 and M3 give no information in patient 5?",
+   "why": {
+    "correct": "Loss of heterozygosity can be seen only where there is heterozygosity to lose. Geneticists therefore use many markers.",
+    "options": [
+     "Then no allele would be found in the tumor. The table says that the blood is homozygous.",
+     "Every marker has two alleles in blood. Here the two are the same.",
+     "M3 is next to the region of interest. Distance is not the problem.",
+     "Right: the tumor would look the same with one copy or two."
+    ]
+   },
+   "options": [
+    "The tumor has lost both alleles at these places",
+    "The patient did not inherit any allele at these places",
+    "These markers are too far away from the gene to be affected by its loss",
+    "Blood has two identical alleles, so the loss of one would not show"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "gen-cancer-genetics-3",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "cancer-genetics-s1",
+   "q": "The tumor cells of patient 1 have two complete, normal-looking copies of this chromosome. Which event explains the pattern in the table?",
+   "why": {
+    "correct": "M1 and M2 keep both alleles, and everything from M3 on has one. With two full-length copies the missing part was replaced, not removed. A crossover in mitosis can make the end of a chromosome homozygous.",
+    "options": [
+     "Then M1 and M2 would be lost too, and the cells would have one copy.",
+     "Then all the markers would still have both alleles.",
+     "The markers would fit, but one copy would be visibly shorter.",
+     "Right: the part from M3 to the end is now the same on both copies, and nothing is missing."
+    ]
+   },
+   "options": [
+    "The loss of one whole copy of the chromosome",
+    "A new point mutation in the working copy of the gene",
+    "A deletion of everything from M3 to the end of one of the copies",
+    "A crossover between homologs in mitosis, between M2 and M3"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "gen-cancer-genetics-4",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "cancer-genetics-s1",
+   "q": "Patient 2 inherited a lost copy of the gene from his mother. At M4 his blood has allele 6 from his mother and allele 8 from his father. What do you expect in the tumor?",
+   "why": {
+    "correct": "The tumor has to get rid of the working copy. That copy came from the father, and the marker allele beside it goes along.",
+    "options": [
+     "Then the copy with the mutation would be gone and the working copy would remain.",
+     "Right: the second hit removed the father's working copy with allele 8 next to it.",
+     "The table shows that M4 is lost in this tumor.",
+     "Losing one copy is the second hit. The inherited copy stays."
+    ]
+   },
+   "options": [
+    "Allele 8 alone",
+    "Allele 6 alone",
+    "Alleles 6 and 8",
+    "Neither allele"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "gen-cancer-genetics-5",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "cancer-genetics-s2",
+   "q": "Compare the gene in III-1's skin and in his tumor. What do you expect?",
+   "why": {
+    "correct": "The first hit is inherited and is in every cell. The second is somatic and is found in the tumor and its descendants.",
+    "options": [
+     "He inherited a lost copy, so each of his cells started with one.",
+     "Right: he inherited one lost copy, and the tumor lost the other.",
+     "Then the second hit would have to be in every cell. He would have inherited two lost copies.",
+     "With a working copy the cells would behave normally."
+    ]
+   },
+   "options": [
+    "Skin has two working copies, and the tumor has one",
+    "Skin has one working copy, and the tumor has none",
+    "Skin and tumor both have no working copy",
+    "Skin and tumor both have one working copy"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "gen-cancer-genetics-6",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "cancer-genetics-s2",
+   "q": "What is the chance that II-3 carries the mutation, given that he has no tumors at age 50?",
+   "why": {
+    "correct": "Carrier without tumors: $\\frac{1}{2} \\times \\frac{1}{5} = \\frac{1}{10}$. Not a carrier: $\\frac{1}{2}$. Chance of being a carrier among people without tumors: $\\frac{1/10}{1/10 + 1/2} = \\frac{1}{6}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "product",
+       "args": [
+        "1/2",
+        "1/5"
+       ]
+      },
+      {
+       "fn": "sum",
+       "args": [
+        {
+         "fn": "product",
+         "args": [
+          "1/2",
+          "1/5"
+         ]
+        },
+        "1/2"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "1/2 is his chance before you use his good health at age 50."
+     },
+     {
+      "value": 0.1,
+      "why": "1/10 is the chance of both carrying the mutation and having no tumors. Divide by the total chance of having no tumors, 6/10."
+     },
+     {
+      "value": 0.2,
+      "why": "1/5 is the chance that a carrier has no tumors by 50. The question runs the other way."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-cancer-genetics-7",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "cancer-genetics-s2",
+   "q": "What is the chance that III-3 carries the mutation? She is a young child, so her own health says nothing yet.",
+   "why": {
+    "correct": "Her father carries it with chance 1/6 and would pass it on with chance 1/2: $\\frac{1}{6} \\times \\frac{1}{2} = \\frac{1}{12}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        6
+       ]
+      },
+      "1/2"
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That uses 1/2 for her father. At 50 and healthy, he has a chance of 1/6."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        6
+       ]
+      },
+      "why": "That is her father's chance. He passes on one of his two alleles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-cancer-genetics-8",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "cancer-genetics-s2",
+   "q": "The mutation is a loss of function that is recessive in a cell. Why does the pedigree look dominant?",
+   "why": {
+    "correct": "For one cell the second hit is very unlikely. For a tissue of millions of cells it is likely. So most people who inherit one lost copy are affected, and each of their children has a 1/2 chance to inherit it.",
+    "options": [
+     "Cells with one working copy behave normally here. The tumor has none.",
+     "Right: what is inherited as a dominant trait is the high chance of a tumor.",
+     "The child gets a working copy from the other parent. The second hit is somatic.",
+     "Then cells with one lost copy would already grow wrongly, and the whole tissue would be affected."
+    ]
+   },
+   "options": [
+    "One working copy makes too little protein for a healthy cell",
+    "One of the millions of cells is likely to lose its second copy",
+    "The second copy is lost in the egg or sperm of the affected parent",
+    "The mutant protein blocks the normal protein in each cell"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "gen-cancer-genetics-9",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "cancer-genetics-s3",
+   "q": "What is gene J most likely to be?",
+   "why": {
+    "correct": "Few changes can make a protein overactive, so they repeat. One mutant copy is enough, so the other copy is normally still there.",
+    "options": [
+     "Right: the same exact change in 108 tumors points to a gain of function.",
+     "Passengers are scattered along a gene. Here nine of ten mutations hit one codon.",
+     "Then broken copies of many kinds would be common, and the other copy would be lost too.",
+     "Loss of repair comes from many different mutations that break the gene."
+    ]
+   },
+   "options": [
+    "A proto-oncogene",
+    "A gene in which mutations are passengers",
+    "A tumor suppressor gene",
+    "A mismatch repair gene"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-cancer-genetics-10",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "cancer-genetics-s3",
+   "q": "A rule of thumb from a 2013 review calls a gene a tumor suppressor if more than 20% of its mutations destroy the protein. What percent of the tumors with a mutation in gene K have a nonsense or frameshift mutation?",
+   "why": {
+    "correct": "$\\frac{71}{96} = 0.74$, or 74%. That is far above 20%. And 93% of these tumors have lost the other copy, as the two-hit hypothesis predicts."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        71,
+        96
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          71,
+          500
+         ]
+        }
+       ]
+      },
+      "unit": "%",
+      "why": "Divide by the 96 tumors with a mutation in gene K, not by all 500 tumors."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-cancer-genetics-11",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "cancer-genetics-s3",
+   "q": "What is the best reading of gene L?",
+   "why": {
+    "correct": "Each tumor cell had ordinary somatic mutations before a driver arose. They are copied along with it. A passenger shows no pattern: any place, any type, silent ones included.",
+    "options": [
+     "Broken copies are rare here, and silent changes would not matter for a tumor suppressor.",
+     "An oncogene would show the same exact changes again and again.",
+     "Right: they are few and scattered, and a good share of them are silent.",
+     "14 mutated genes among 500 tumors cannot show protection, and nothing in the table suggests it."
+    ]
+   },
+   "options": [
+    "It is a tumor suppressor that needs one hit",
+    "It is an oncogene with a low mutation rate",
+    "Its mutations are probably passengers",
+    "It protects the bladder from tumors when mutated"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "gen-cancer-genetics-12",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "cancer-genetics-s3",
+   "q": "A drug is designed to block the protein of one of these genes. For which gene does that make sense?",
+   "why": {
+    "correct": "Gain of function can be treated with an inhibitor. Imatinib, which blocks BCR-ABL1 in chronic myeloid leukemia, works this way.",
+    "options": [
+     "Right: blocking an overactive protein removes the signal to divide.",
+     "Its mutations do not seem to drive the tumor, so blocking it would not help.",
+     "There is nothing left to block. A missing protein would have to be replaced.",
+     "These tumors make little or no working protein, so a blocker has no target."
+    ]
+   },
+   "options": [
+    "Gene J, because its protein is too active in the tumors",
+    "Gene L, because few tumors have a mutation in it",
+    "Gene K, because its protein is missing in the tumors",
+    "Gene K, because it is mutated in most of its tumors by nonsense mutations"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-cancer-genetics-13",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "cancer-genetics-s4",
+   "q": "A person inherits one lost copy of <i>T</i>. How many tumors do you expect on average?",
+   "why": {
+    "correct": "Each of 4 million cells has one working copy left. $4 \\times 10^6 \\times 7 \\times 10^{-7} = 2.8$ tumors on average."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4000000.0,
+      7e-07
+     ]
+    },
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 5.6,
+      "why": "Each cell has one working copy left to lose, not two."
+     },
+     {
+      "value": 0.28,
+      "why": "7 in 10 million is 0.0000007. Multiply it by 4,000,000 and check the zeros."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-cancer-genetics-14",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "cancer-genetics-s4",
+   "q": "What fraction of people who inherit one lost copy get no tumor in this tissue? Use the Poisson rule: the chance of zero events is $e^{-m}$ when the mean is $m$.",
+   "why": {
+    "correct": "$e^{-2.8} = 0.061$. About 6% have no tumor, so the penetrance is about 94%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "poisson",
+     "args": [
+      0,
+      2.8
+     ]
+    },
+    "tol": 0.002,
+    "mistakes": [
+     {
+      "value": 0.939,
+      "why": "That is the share with one or more tumors, the penetrance."
+     },
+     {
+      "value": 0.357,
+      "why": "That is 1 divided by 2.8. The chance of zero events is e to the power of minus 2.8."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-cancer-genetics-15",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "cancer-genetics-s4",
+   "q": "Now take people who inherit two working copies. Among one million of them, how many would you expect to get a tumor in this tissue?",
+   "why": {
+    "correct": "Both copies in one cell: $(7 \\times 10^{-7})^2 = 4.9 \\times 10^{-13}$. Times 4 million cells: $1.96 \\times 10^{-6}$ for each person, about 2 in a million. One inherited hit turns a risk of 2 in a million into 94%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000000.0,
+      {
+       "fn": "mul",
+       "args": [
+        4000000.0,
+        {
+         "fn": "pow",
+         "args": [
+          7e-07,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 2.8,
+      "why": "2.8 is the number of tumors in one person who starts with one lost copy. Here both copies have to be lost in the same cell."
+     },
+     {
+      "value": 3.92,
+      "why": "The order of the two losses does not matter here, so do not multiply by 2. The chance that both copies are lost is the product."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-cancer-genetics-16",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these mutations can the person pass on to a child? Select all that can be passed on.",
+   "why": {
+    "correct": "Only changes in the cells that lead to eggs or sperm reach a child. Test blood as well as the tumor to tell the two kinds apart.",
+    "options": [
+     "It is somatic. It stays in the descendants of that lung cell.",
+     "It is somatic, and blood cells do not make gametes.",
+     "It is in all the cells, the germ line included. Each child has a 1/2 chance to get it.",
+     "Normal blood shows that the change arose in the colon.",
+     "The second hit is somatic. The first one, if it was inherited, could be passed on."
+    ]
+   },
+   "options": [
+    "A change in <i>TP53</i> that arose in a lung cell",
+    "The joined <i>BCR-ABL1</i> gene in a blood stem cell",
+    "A change in <i>RB1</i> that the person inherited from a parent",
+    "A change in <i>APC</i> in a colon polyp, with normal <i>APC</i> in the blood",
+    "A second hit in <i>BRCA1</i> found in a breast tumor"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "id": "gen-cancer-genetics-17",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 14% of people who had retinoblastoma in one eye, with one tumor and no family history, carry a germline change in <i>RB1</i>. Before any test, what is the chance that a child of such a person inherits the change? Treat the person as a carrier in all cells or not at all.",
+   "why": {
+    "correct": "$0.14 \\times \\frac{1}{2} = 0.07$, or 7%. A blood test of the parent can settle it. That is why testing is offered even when one eye is affected and nobody else in the family is."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.14,
+      "1/2"
+     ]
+    },
+    "tol": 0.001,
+    "mistakes": [
+     {
+      "value": 0.14,
+      "why": "That is the chance for the parent. A carrier passes the change to half of the children."
+     },
+     {
+      "value": 0.5,
+      "why": "1/2 is right only if the parent is known to carry the change in the germ line."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-cancer-genetics-18",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a lung tumor, one copy of <i>KRAS</i> has a mutation that keeps its protein switched on. The other copy is normal. Why does the normal copy not protect the cell?",
+   "why": {
+    "correct": "A gain of function is dominant in the cell. That is the contrast with tumor suppressors, where one normal copy usually protects.",
+    "options": [
+     "Oncogenes do not need a second hit, and the normal copy is usually still there.",
+     "It acts on its own. Destroying the normal protein is not needed.",
+     "<i>KRAS</i> protein promotes division. The trouble is too much signal, not too little.",
+     "Right: a normal switch beside it cannot turn the stuck one off."
+    ]
+   },
+   "options": [
+    "The normal copy is usually lost soon after the first mutation happens",
+    "The mutant protein destroys the normal protein in the cell",
+    "One normal copy does not make enough protein to stop division",
+    "The overactive protein keeps signaling, whatever the normal one does"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "gen-cancer-genetics-19",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A woman inherited one lost copy of <i>BRCA1</i>. A drug that blocks a second DNA repair route kills her tumor cells and spares most of her other cells. Why?",
+   "why": {
+    "correct": "Loss of one route alone is survivable, and so is blocking the other. Losing both is not. The second hit that made the tumor also makes it vulnerable.",
+    "options": [
+     "The tumor has lost the protein. It is not more active.",
+     "The drug blocks an enzyme. It does not change the sequence of any gene.",
+     "All cells repair DNA. Her other cells can still use the route that needs <i>BRCA1</i>.",
+     "Right: the tumor depends on the second route, and the other cells still have both."
+    ]
+   },
+   "options": [
+    "The tumor has a more active <i>BRCA1</i> protein, which the drug turns against it",
+    "The drug repairs the mutation in her other cells and not in the tumor",
+    "The other cells do not repair their DNA, so the drug has no effect on them",
+    "The tumor has no working <i>BRCA1</i> left, and her other cells have one working copy"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "gen-cancer-genetics-20",
+   "unit": "mutation-repair-cancer",
+   "topic": "cancer-genetics",
+   "type": "order",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A child inherits one lost copy of <i>RB1</i>. Put the events in order.",
+   "why": {
+    "correct": "The first hit comes before birth and is in every cell. The second is somatic, in one cell. All the cells of the tumor descend from that one."
+   },
+   "options": [
+    "A sperm or egg with a lost copy of <i>RB1</i> takes part in fertilization",
+    "Every retinal cell forms with one working copy",
+    "One retinal cell loses its working copy",
+    "That cell divides without its normal brake",
+    "A tumor grows in which no cell has a working copy"
+   ]
+  }
+ ]
+}
