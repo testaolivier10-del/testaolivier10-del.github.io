@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="640" height="480" role="img" aria-labelledby="lac-operon-switch-t lac-operon-switch-d" font-family="Arial, Helvetica, sans-serif">
+<title id="lac-operon-switch-t">The two switches on the lac operon</title>
+<desc id="lac-operon-switch-d">The lac region drawn three times. In every copy the DNA runs left to right with the lacI gene, the CAP site, the promoter, the operator and then lacZ, lacY and lacA. Top: no lactose and no glucose. A four-part repressor sits on the operator and blocks RNA polymerase, so there is no messenger RNA. Middle: lactose and no glucose. Allolactose is bound to the repressor, which has left the operator, CAP with cyclic AMP sits on the CAP site, and a long messenger RNA is made. Bottom: lactose and glucose. The operator is clear but cyclic AMP is low, the CAP site is empty, and only a short thin messenger RNA is made.</desc>
+<rect width="400" height="300" fill="#FFFFFF"/>
+
+<g font-size="9" fill="#1F2A28">
+<!-- ROW 1 -->
+<text x="4" y="14" font-size="11" font-weight="bold">No lactose, no glucose: off</text>
+<rect x="8" y="22" width="52" height="13" fill="#EDEAE2" stroke="#56605C"/>
+<rect x="68" y="22" width="34" height="13" fill="#D9E8F4" stroke="#0065A0"/>
+<rect x="102" y="22" width="34" height="13" fill="#E6DCEE" stroke="#6F3A8E"/>
+<rect x="136" y="22" width="30" height="13" fill="#FBE2CC" stroke="#C65300"/>
+<rect x="166" y="22" width="72" height="13" fill="#D7EFE4" stroke="#007A57"/>
+<rect x="238" y="22" width="60" height="13" fill="#D7EFE4" stroke="#007A57"/>
+<rect x="298" y="22" width="48" height="13" fill="#D7EFE4" stroke="#007A57"/>
+<text x="34" y="32" text-anchor="middle" font-style="italic">lacI</text>
+<text x="85" y="32" text-anchor="middle">CAP site</text>
+<text x="119" y="32" text-anchor="middle">promoter</text>
+<text x="151" y="32" text-anchor="middle">operator</text>
+<text x="202" y="32" text-anchor="middle" font-style="italic">lacZ</text>
+<text x="268" y="32" text-anchor="middle" font-style="italic">lacY</text>
+<text x="322" y="32" text-anchor="middle" font-style="italic">lacA</text>
+<!-- repressor on operator -->
+<g>
+<rect x="139" y="42" width="11" height="11" rx="2" fill="#C65300"/><rect x="152" y="42" width="11" height="11" rx="2" fill="#C65300"/>
+<rect x="139" y="55" width="11" height="11" rx="2" fill="#C65300"/><rect x="152" y="55" width="11" height="11" rx="2" fill="#C65300"/>
+<text x="172" y="54" fill="#C65300">repressor, bound</text>
+</g>
+<path d="M118 78 L118 44" stroke="#0065A0" stroke-width="1.4" fill="none"/>
+<circle cx="118" cy="84" r="7" fill="#D9E8F4" stroke="#0065A0"/>
+<text x="112" y="100" fill="#0065A0">RNA polymerase stopped</text>
+<text x="300" y="60" text-anchor="middle" fill="#56605C">no mRNA</text>
+
+<!-- ROW 2 -->
+<text x="4" y="124" font-size="11" font-weight="bold">Lactose, no glucose: high</text>
+<rect x="8" y="132" width="52" height="13" fill="#EDEAE2" stroke="#56605C"/>
+<rect x="68" y="132" width="34" height="13" fill="#D9E8F4" stroke="#0065A0"/>
+<rect x="102" y="132" width="34" height="13" fill="#E6DCEE" stroke="#6F3A8E"/>
+<rect x="136" y="132" width="30" height="13" fill="#FFFFFF" stroke="#C65300" stroke-dasharray="3 2"/>
+<rect x="166" y="132" width="72" height="13" fill="#D7EFE4" stroke="#007A57"/>
+<rect x="238" y="132" width="60" height="13" fill="#D7EFE4" stroke="#007A57"/>
+<rect x="298" y="132" width="48" height="13" fill="#D7EFE4" stroke="#007A57"/>
+<text x="34" y="142" text-anchor="middle" font-style="italic">lacI</text>
+<text x="85" y="142" text-anchor="middle">CAP site</text>
+<text x="119" y="142" text-anchor="middle">promoter</text>
+<text x="151" y="142" text-anchor="middle">clear</text>
+<text x="202" y="142" text-anchor="middle" font-style="italic">lacZ</text>
+<text x="268" y="142" text-anchor="middle" font-style="italic">lacY</text>
+<text x="322" y="142" text-anchor="middle" font-style="italic">lacA</text>
+<!-- CAP bound -->
+<rect x="76" y="112" width="18" height="12" rx="3" fill="#0065A0"/>
+<text x="56" y="106" fill="#0065A0">CAP + cAMP</text>
+<!-- repressor off, with inducer -->
+<g>
+<rect x="196" y="152" width="11" height="11" rx="2" fill="#C65300" opacity="0.5"/><rect x="209" y="152" width="11" height="11" rx="2" fill="#C65300" opacity="0.5"/>
+<circle cx="202" cy="172" r="5" fill="#8A4B00"/>
+<text x="228" y="162" fill="#C65300">repressor + allolactose,</text>
+<text x="228" y="174" fill="#C65300">off the DNA</text>
+</g>
+<path d="M136 150 L352 150" stroke="#007A57" stroke-width="3.2" fill="none"/>
+<text x="244" y="124" text-anchor="middle" fill="#007A57">long mRNA, fast</text>
+
+<!-- ROW 3 -->
+<text x="4" y="212" font-size="11" font-weight="bold">Lactose and glucose: low</text>
+<rect x="8" y="220" width="52" height="13" fill="#EDEAE2" stroke="#56605C"/>
+<rect x="68" y="220" width="34" height="13" fill="#FFFFFF" stroke="#0065A0" stroke-dasharray="3 2"/>
+<rect x="102" y="220" width="34" height="13" fill="#E6DCEE" stroke="#6F3A8E"/>
+<rect x="136" y="220" width="30" height="13" fill="#FFFFFF" stroke="#C65300" stroke-dasharray="3 2"/>
+<rect x="166" y="220" width="72" height="13" fill="#D7EFE4" stroke="#007A57"/>
+<rect x="238" y="220" width="60" height="13" fill="#D7EFE4" stroke="#007A57"/>
+<rect x="298" y="220" width="48" height="13" fill="#D7EFE4" stroke="#007A57"/>
+<text x="34" y="230" text-anchor="middle" font-style="italic">lacI</text>
+<text x="85" y="230" text-anchor="middle">empty</text>
+<text x="119" y="230" text-anchor="middle">promoter</text>
+<text x="151" y="230" text-anchor="middle">clear</text>
+<text x="202" y="230" text-anchor="middle" font-style="italic">lacZ</text>
+<text x="268" y="230" text-anchor="middle" font-style="italic">lacY</text>
+<text x="322" y="230" text-anchor="middle" font-style="italic">lacA</text>
+<text x="8" y="206" fill="#0065A0">cAMP low, so no CAP here</text>
+<path d="M136 238 L352 238" stroke="#007A57" stroke-width="1" fill="none" stroke-dasharray="7 4"/>
+<text x="244" y="256" text-anchor="middle" fill="#007A57">few mRNA molecules, slow start</text>
+<text x="4" y="278" fill="#56605C">Ask the operator first, then the CAP site. A blocked operator cannot be rescued by CAP.</text>
+<text x="4" y="292" fill="#56605C">Colors repeat the labels: orange operator, blue CAP site, purple promoter, green genes.</text>
+</g>
+</svg>

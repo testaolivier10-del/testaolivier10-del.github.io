@@ -1,0 +1,71 @@
+{
+ "topic": "lac-mutants",
+ "hook": "A strain of <i>E. coli</i> is full of &beta;-galactosidase with no lactose anywhere near it. Six different breaks in the switch can do that, and two of them look identical in a single cell. The way out was to build bacteria carrying two copies of the <i>lac</i> region at once, and the reasoning behind it is one method you can use on every problem of this kind.",
+ "prereq": [
+  {
+   "q": "In the <i>lac</i> operon, which part does the repressor bind?",
+   "options": [
+    "The operator",
+    "The promoter",
+    "The CAP site"
+   ],
+   "correct": 0,
+   "why": "The repressor lands on the operator, just downstream of the promoter, and blocks RNA polymerase from moving on.",
+   "review": "lac-operon"
+  },
+  {
+   "q": "What does an F&prime; plasmid let a bacterium carry?",
+   "options": [
+    "A second copy of a piece of the chromosome",
+    "A second complete chromosome",
+    "A copy of a bacteriophage genome"
+   ],
+   "correct": 0,
+   "why": "An F&prime; plasmid picked up a stretch of chromosome when it looped out, so a cell holding one has two copies of that stretch and one copy of everything else.",
+   "review": "conjugation"
+  }
+ ],
+ "figure": {
+  "figure": "lac-mutants-two-copies",
+  "caption": "Repressor protein is shared by both copies, while an operator or a promoter belongs to one copy. That single picture settles every dominance question in this topic."
+ },
+ "chain": [
+  {
+   "cause": "<i>lacI</i> codes for a protein that diffuses through the cytoplasm",
+   "effect": "an <i>I</i> allele reaches the operators of every copy of the <i>lac</i> region in that cell"
+  },
+  {
+   "cause": "The operator and the promoter are places on the DNA, not products",
+   "effect": "a change there alters the genes beside it and leaves the other copy alone"
+  },
+  {
+   "cause": "So the repressor pool is settled once for the whole cell",
+   "effect": "and then each copy is read on its own terms"
+  },
+  {
+   "cause": "A cell can have one copy transcribed and the other silent",
+   "effect": "it can be constitutive for one protein and inducible for the other"
+  }
+ ],
+ "ideas": [
+  "<b>Trans-acting:</b> <i>I</i> makes a diffusible repressor, so its alleles act on every copy. <b>Cis-acting:</b> the operator and promoter are sites, so they act on their own copy.",
+  "<b>Constitutive</b> means expressed with or without the signal. Both <i>I</i><sup>&minus;</sup> and <i>O</i><sup>c</sup> give it, and a partial diploid tells them apart.",
+  "A <b>superrepressor</b> (<i>I</i><sup>s</sup>) binds the operator but not the inducer, so it is dominant to the normal allele.",
+  "The method: settle the repressor pool for the cell, then ask each copy about its promoter, its operator and its own <i>Z</i> and <i>Y</i> genes.",
+  "Two mutations on one copy show which acts later. <i>O</i><sup>c</sup> beating <i>I</i><sup>s</sup> is <b>epistasis analysis</b>, and it places the repressor's action at the operator."
+ ],
+ "misconception": {
+  "wrong": "<i>O</i><sup>c</sup> is a dominant allele, so one copy of it makes the whole cell constitutive.",
+  "right": "<i>O</i><sup>c</sup> turns on the genes that sit beside it and leaves the other copy under normal control. In <i>I</i><sup>+</sup> <i>P</i><sup>+</sup> <i>O</i><sup>c</sup> <i>Z</i><sup>+</sup> <i>Y</i><sup>&minus;</sup> / <i>I</i><sup>+</sup> <i>P</i><sup>+</sup> <i>O</i><sup>+</sup> <i>Z</i><sup>&minus;</sup> <i>Y</i><sup>+</sup> the enzyme is constitutive and the permease is inducible, in one cell."
+ },
+ "check": [
+  "gen-lac-mutants-6",
+  "gen-lac-mutants-7",
+  "gen-lac-mutants-8",
+  "gen-lac-mutants-9",
+  "gen-lac-mutants-10",
+  "gen-lac-mutants-13",
+  "gen-lac-mutants-14"
+ ],
+ "summary": "Write a lac genotype as I P O Z Y, with a slash between the two copies of a partial diploid. Mutations in lacI act in trans, because the repressor diffuses; mutations in the operator and the promoter act in cis, because they are sites. So settle the repressor pool for the whole cell first, then read each copy on its own, then take the best result for each protein. That order explains why I plus is dominant to I minus, why I superscript s is dominant to both, and why O superscript c acts on its own copy only."
+}

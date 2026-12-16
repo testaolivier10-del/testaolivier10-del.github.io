@@ -1,0 +1,724 @@
+{
+ "stimuli": {
+  "lac-mutants-s1": {
+   "kind": "quantitative",
+   "title": "Six single-copy strains",
+   "invented": true,
+   "text": "Six strains of <i>E. coli</i>, each carrying one copy of the <i>lac</i> region, are grown without glucose and assayed for &beta;-galactosidase and for lactose permease, in arbitrary units. Every strain has a break somewhere in the region or in <i>lacI</i>.",
+   "table": {
+    "caption": "Enzyme and permease in six strains, arbitrary units (invented data for practice)",
+    "cols": [
+     "Strain",
+     "&beta;-gal, no lactose",
+     "&beta;-gal, + lactose",
+     "Permease, no lactose",
+     "Permease, + lactose"
+    ],
+    "rows": [
+     [
+      "1",
+      "1",
+      "1,000",
+      "1",
+      "1,000"
+     ],
+     [
+      "2",
+      "1,000",
+      "1,000",
+      "1,000",
+      "1,000"
+     ],
+     [
+      "3",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     [
+      "4",
+      "1,000",
+      "1,000",
+      "1,000",
+      "1,000"
+     ],
+     [
+      "5",
+      "1",
+      "1",
+      "1",
+      "1"
+     ],
+     [
+      "6",
+      "1",
+      "1",
+      "1",
+      "1,000"
+     ]
+    ]
+   }
+  },
+  "lac-mutants-s2": {
+   "kind": "quantitative",
+   "title": "Four partial diploids",
+   "invented": true,
+   "text": "Each strain carries one <i>lac</i> region on its chromosome and a second on an F&prime; plasmid, written chromosome first. Cultures are grown without glucose. C means the protein is present with and without lactose, I means it appears with lactose and not without it, and &ndash; means it is absent in both.",
+   "table": {
+    "caption": "Four partial diploids, scored for each protein (invented data for practice)",
+    "cols": [
+     "Genotype",
+     "&beta;-galactosidase",
+     "Permease"
+    ],
+    "rows": [
+     [
+      "<i>I<sup>+</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>−</sup> Y<sup>+</sup></i> / <i>I<sup>+</sup> P<sup>+</sup> O<sup>c</sup> Z<sup>+</sup> Y<sup>−</sup></i>",
+      "C",
+      "I"
+     ],
+     [
+      "<i>I<sup>s</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>+</sup></i> / <i>I<sup>+</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>+</sup></i>",
+      "&ndash;",
+      "&ndash;"
+     ],
+     [
+      "<i>I<sup>+</sup> P<sup>−</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>+</sup></i> / <i>I<sup>+</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>−</sup> Y<sup>+</sup></i>",
+      "&ndash;",
+      "I"
+     ],
+     [
+      "<i>I<sup>s</sup> P<sup>+</sup> O<sup>c</sup> Z<sup>+</sup> Y<sup>+</sup></i> / <i>I<sup>+</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>+</sup></i>",
+      "C",
+      "C"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-lac-mutants-1",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "lac-mutants-s1",
+   "q": "Select every strain whose break has to be in a site on the DNA rather than in a diffusible protein.",
+   "options": [
+    "Strain 2",
+    "Strain 3",
+    "Strain 4",
+    "Strain 5",
+    "Strain 6"
+   ],
+   "correct": [
+    2,
+    3
+   ],
+   "why": {
+    "correct": "Strain 4 is one of the two strains that are expressed with no lactose, and strain 5 one of the two that are silent in both conditions. In each pair, one member is a changed site (<i>O<sup>c</sup></i> or <i>P<sup>−</sup></i>) and the other a changed protein. These readings do not say which member is which, so the strains that must be sites can be named with certainty.",
+    "options": [
+     "The readings fit a missing repressor as well as a changed operator, so this strain cannot be assigned from the table alone.",
+     "The readings fit a superrepressor as well as a dead promoter, so this strain cannot be assigned from the table alone.",
+     "Correct for this pair: one of strains 2 and 4 is the changed operator.",
+     "Correct for this pair: one of strains 3 and 5 is the dead promoter.",
+     "A dead <i>Z<sup>−</sup></i> gene is a broken protein, not a site, and the switch itself still works here."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-2",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "lac-mutants-s1",
+   "q": "For &beta;-galactosidase in strain 2, divide the value with lactose by the value without it. What is the induction ratio?",
+   "why": {
+    "correct": "$\\frac{1000}{1000} = 1$. An induction ratio of 1 is what constitutive means in numbers: adding the signal changes nothing, because the operon was already on."
+   },
+   "numeric": {
+    "prob": false,
+    "tol": 0,
+    "from": {
+     "fn": "div",
+     "args": [
+      1000,
+      1000
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 1000,
+      "why": "That is the induction ratio of strain 1, where the enzyme rises from 1 unit to 1,000. In strain 2 both readings are 1,000."
+     },
+     {
+      "value": 0,
+      "why": "A ratio of equal numbers is 1, not 0. Zero would mean the enzyme disappeared on induction."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-3",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "lac-mutants-s1",
+   "q": "Strain 6 makes permease normally but no &beta;-galactosidase in either condition. What is its genotype?",
+   "options": [
+    "<i>I<sup>+</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>−</sup> Y<sup>+</sup></i>",
+    "<i>I<sup>+</sup> P<sup>−</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>+</sup></i>",
+    "<i>I<sup>s</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>+</sup></i>",
+    "<i>I<sup>+</sup> P<sup>+</sup> O<sup>c</sup> Z<sup>−</sup> Y<sup>+</sup></i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The permease is inducible, so the repressor, the promoter and the operator are all working and the cell is reading lactose correctly. The one protein missing is &beta;-galactosidase, which points at a dead <i>Z<sup>−</sup></i> gene.",
+    "options": [
+     "Right: a working switch with one dead structural gene.",
+     "A dead promoter would silence the permease too.",
+     "A superrepressor would silence the permease too.",
+     "This would make permease with no lactose, and the table shows 1 unit there."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-4",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "lac-mutants-s1",
+   "q": "Strains 2 and 4 give identical readings. Which experiment separates them, and what result would name each one?",
+   "options": [
+    "Add a wild-type <i>lac</i> region on an F&prime;: the strain that becomes inducible had no working repressor",
+    "Add a wild-type <i>lac</i> region on an F&prime;: the strain that becomes silent in both conditions had a changed operator",
+    "Grow both with glucose: the strain whose activity falls had a changed operator",
+    "Grow both with IPTG instead of lactose: the strain that responds had no working repressor"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A missing repressor is trans-acting, so repressor supplied from the added copy covers both operators and the strain turns inducible. A changed operator is cis-acting, so the added copy cannot help it and the strain stays expressed without lactose.",
+    "options": [
+     "Right: the trans defect is rescued and the cis defect is not.",
+     "Neither strain goes silent in both conditions. Added repressor restores control, which is inducible, not silent.",
+     "Glucose lowers cyclic AMP in both strains alike, so both fall by the same factor.",
+     "Both strains are already expressed without any inducer, so neither one needs IPTG to respond."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-5",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "lac-mutants-s1",
+   "q": "Strains 3 and 5 also read alike. A wild-type <i>lac</i> region is added to each on an F&prime;. What is predicted?",
+   "options": [
+    "One strain stays silent in both conditions and the other becomes inducible",
+    "Both strains stay silent in both conditions, since a second copy adds nothing",
+    "Both strains become inducible, since the added copy is under normal control",
+    "One strain becomes inducible and the other is expressed without lactose"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A superrepressor is a diffusible protein that covers every operator in the cell, including the one on the added copy, so that strain stays silent. A dead promoter acts only on its own copy, so the added copy is transcribed normally and the strain becomes inducible.",
+    "options": [
+     "Right: the trans defect spreads to the new copy and the cis defect does not.",
+     "The added copy is wild type, so in at least the cis case it behaves normally.",
+     "A superrepressor made in the cell binds the added copy’s operator as well.",
+     "Nothing here removes an operator, so no copy is expressed without lactose."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-6",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does it mean to say that <i>O<sup>c</sup></i> is cis-acting?",
+   "options": [
+    "It changes the behavior of the genes on its own piece of DNA and no others",
+    "It is dominant to the normal operator wherever the two sit together in one cell, on either molecule",
+    "It makes a protein that reaches part of the cytoplasm and not the rest",
+    "It acts on the operon downstream of it but not on <i>lacI</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The operator is a binding site, not a gene for a product. Changing it changes whether a repressor can sit there, on that molecule of DNA. A second copy in the same cell keeps its own normal operator and its own normal control.",
+    "options": [
+     "Right: a site acts where it sits.",
+     "In a partial diploid the other copy stays inducible, which is what \"cis\" rather than \"dominant\" captures.",
+     "The operator makes no product at all, which is the whole reason it acts in cis.",
+     "It does not act on <i>lacI</i>, but that is also true of the normal operator, so it does not define cis."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-7",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is <i>I<sup>s</sup></i> dominant to <i>I<sup>+</sup></i> while <i>I<sup>+</sup></i> is dominant to <i>I<sup>−</sup></i>?",
+   "options": [
+    "A repressor that does not release still occupies operators; a missing repressor is replaced by any good copy",
+    "The superrepressor is made in larger amounts than the normal repressor",
+    "The superrepressor binds the operator of the other copy and the normal repressor binds its own copy",
+    "Dominance follows the order of the alleles on the DNA, and <i>I</i> sits upstream"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both relations come from one picture of a shared protein pool. Normal repressor supplied by a good copy covers both operators, so a missing repressor is hidden. Superrepressor in the same pool covers both operators and never lets go, so its effect cannot be hidden by a protein that behaves well.",
+    "options": [
+     "Right: the pool is shared, so the protein that holds on sets the behavior.",
+     "The amount is normal. What changed is the site where the inducer binds.",
+     "Repressor from either gene reaches both operators, so neither is limited to one copy.",
+     "Position on the DNA has nothing to do with it."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-8",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "order",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of the standard method in order for working out a partial diploid.",
+   "options": [
+    "List the <i>I</i> alleles in the cell and settle what repressor the cell holds",
+    "Decide whether that repressor covers an operator in each sugar condition",
+    "Take the first copy alone: promoter working, operator blocked or not, which of <i>Z</i> and <i>Y</i> is good",
+    "Repeat those questions for the second copy, using the same repressor pool",
+    "Read the cell as the best result from either copy, protein by protein"
+   ],
+   "why": {
+    "correct": "The repressor pool is a property of the whole cell, so it is settled once, first. Everything after that is read off one copy at a time, and the cell is the union of what the copies manage. Reversing the order leads to the common mistake of applying a cis change to both copies."
+   }
+  },
+  {
+   "id": "gen-lac-mutants-9",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A partial diploid is <i>I<sup>+</sup> P<sup>−</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>+</sup></i> / <i>I<sup>+</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>−</sup> Y<sup>+</sup></i>. Why does it make no &beta;-galactosidase even with lactose?",
+   "options": [
+    "The copy with a good <i>Z</i> gene has a dead promoter, and the transcribed copy has a dead <i>Z</i>",
+    "The dead promoter on one copy stops transcription of both copies",
+    "Repressor from the first copy covers the operator of the second copy with or without lactose",
+    "A partial diploid needs both copies intact before either one is transcribed"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Step two of the method is asked of each copy separately. The chromosome has <i>Z<sup>+</sup></i> but no working promoter, so that gene is never transcribed. The plasmid is transcribed with lactose, but its <i>Z<sup>−</sup></i> gene makes a dead enzyme. Permease, which both copies can make, does appear.",
+    "options": [
+     "Right: a good gene behind a dead promoter contributes nothing.",
+     "A promoter is a site, so it acts on its own copy and leaves the other alone.",
+     "Both <i>I</i> alleles are normal, so the operators are covered without lactose and free with it.",
+     "Each copy is transcribed on its own terms; there is no such requirement."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-10",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Select every genotype that makes &beta;-galactosidase with no lactose present. Glucose is absent.",
+   "options": [
+    "<i>I<sup>−</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>+</sup></i>",
+    "<i>I<sup>+</sup> P<sup>+</sup> O<sup>c</sup> Z<sup>+</sup> Y<sup>−</sup></i>",
+    "<i>I<sup>s</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>+</sup></i>",
+    "<i>I<sup>−</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>+</sup></i> / <i>I<sup>+</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>+</sup></i>",
+    "<i>I<sup>+</sup> P<sup>+</sup> O<sup>c</sup> Z<sup>+</sup> Y<sup>+</sup></i> / <i>I<sup>+</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>−</sup> Y<sup>+</sup></i>"
+   ],
+   "correct": [
+    0,
+    1,
+    4
+   ],
+   "why": {
+    "correct": "Three of these have no covered operator in front of a good <i>Z<sup>+</sup></i> gene when lactose is absent: the strain with no repressor, the strain whose only operator is changed, and the diploid whose <i>O<sup>c</sup></i> copy also carries <i>Z<sup>+</sup></i>. The superrepressor strain is silent, and in the diploid with one <i>I<sup>+</sup></i> the supplied repressor restores control.",
+    "options": [
+     "Yes: no repressor in the cell, so the operator is free in both conditions.",
+     "Yes: the operator cannot bind the repressor, and this copy has a good <i>Z</i> gene.",
+     "No: the superrepressor sits on the operator with or without lactose.",
+     "No: repressor from the plasmid copy covers both operators, so the strain is inducible.",
+     "Yes: the <i>O</i><sup>c</sup> copy carries <i>Z</i><sup>+</sup>, so enzyme appears without lactose."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-11",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Strain Q reads 4 units of &beta;-galactosidase without lactose and 3,600 units with it. Strain R reads 2,600 without and 2,730 with. Give strain R’s induction ratio to two decimal places.",
+   "why": {
+    "correct": "$\\frac{2730}{2600} = 1.05$. A ratio near 1 means the signal is adding almost nothing, so strain R is constitutive. Strain Q, at 900 fold, is the inducible one. The raw numbers do not tell you this; the ratios do."
+   },
+   "numeric": {
+    "places": 2,
+    "from": {
+     "fn": "div",
+     "args": [
+      2730,
+      2600
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 130,
+      "why": "That is the difference in units. An induction ratio divides the induced value by the uninduced one."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3600,
+        4
+       ]
+      },
+      "why": "That is strain Q’s ratio. The question asks about strain R."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-12",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A classmate says <i>I<sup>s</sup></i> strains are silent because they make extra repressor. What is the better account?",
+   "options": [
+    "The amount is normal, but the protein no longer binds the inducer, so it stays on the operator",
+    "The amount is normal, but the protein binds a second site inside <i>lacZ</i> as well",
+    "The amount is larger, and the extra protein covers the CAP site too",
+    "The amount is larger, and the operator has room for just one repressor at a time, so the rest pile up nearby"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The mutation is in the part of the repressor that binds allolactose. The DNA-binding part still works, so the protein lands on the operator and stays there in every condition. Nothing about the quantity has changed.",
+    "options": [
+     "Right: a broken inducer site, not extra protein.",
+     "The repressor binds the operator, and no new site inside <i>lacZ</i> is involved.",
+     "CAP binds the CAP site; the repressor does not compete for it.",
+     "Occupancy is not the issue; releasing is."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-13",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "lac-mutants-s2",
+   "q": "The first diploid makes &beta;-galactosidase in both conditions but permease with lactose only. How does one cell manage both behaviors at once?",
+   "options": [
+    "The enzyme comes from the <i>O</i><sup>c</sup> copy and the permease from the normally controlled copy",
+    "The enzyme is more stable than the permease, so it lingers after induction",
+    "The repressor covers the <i>lacY</i> part of the operon and leaves <i>lacZ</i> free",
+    "The plasmid is transcribed faster than the chromosome, so its genes stay on"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read the copies separately. The plasmid has <i>O<sup>c</sup></i> with <i>Z<sup>+</sup></i> and <i>Y<sup>−</sup></i>, so it gives enzyme in both conditions and no permease. The chromosome has a normal operator with <i>Z<sup>−</sup></i> and <i>Y<sup>+</sup></i>, so it gives permease with lactose only. One protein from each copy, each under its own control.",
+    "options": [
+     "Right: each protein is coming from a different copy with different control.",
+     "Protein stability does not produce a steady reading with no lactose ever added.",
+     "The repressor blocks transcription at the operator, which is upstream of both genes.",
+     "The two copies use the same promoter sequence; the difference here is the operator."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-14",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "lac-mutants-s2",
+   "q": "The fourth diploid carries <i>I<sup>s</sup></i> and is still expressed in both conditions. What does that show about how the repressor works?",
+   "options": [
+    "It acts by binding the operator, since a copy with no usable operator escapes it",
+    "It acts by binding the promoter rather than the operator, since the promoter is intact on both of these copies",
+    "It is made in too small an amount to cover two operators at once",
+    "It needs the inducer bound to it before it can reach the DNA and settle on a site"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Superrepressor is present and covers every operator it can bind. The <i>O<sup>c</sup></i> copy is expressed anyway, so the repressor has no other way to reach those genes. Putting the two mutations on one copy and seeing which one decides the phenotype is epistasis analysis.",
+    "options": [
+     "Right: the operator mutation decides the outcome on its own copy, so the operator is the repressor’s target.",
+     "If the repressor worked at the promoter, an operator change would not rescue anything.",
+     "The second diploid shows that the same protein silences two operators, so amount is not the problem.",
+     "The inducer takes a normal repressor off the DNA; it is not needed to put it on."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-15",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "lac-mutants-s2",
+   "q": "Select every row of this table that shows an <i>I</i> allele acting on a copy other than its own.",
+   "options": [
+    "Row 1, with <i>O</i><sup>c</sup> on the plasmid",
+    "Row 2, with <i>I</i><sup>s</sup> on the chromosome",
+    "Row 3, with a dead promoter on the chromosome",
+    "Row 4, with <i>I</i><sup>s</sup> and <i>O</i><sup>c</sup> on the chromosome"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "Row 2 is the clean case: the chromosome’s superrepressor silences the plasmid copy, which is wild type and would otherwise be inducible. That can happen only if the protein leaves its own DNA molecule.",
+    "options": [
+     "Both copies here behave as their own sites dictate, so nothing has crossed between them.",
+     "Correct: a wild-type plasmid copy is silenced by a repressor encoded on the chromosome.",
+     "The dead promoter is a site acting in cis, and the <i>I</i> alleles are both normal.",
+     "The superrepressor here fails to reach the <i>O</i><sup>c</sup> copy, which is the opposite of what the question asks for."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-16",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "lac-mutants-s2",
+   "q": "Predict the scores for a fifth strain, <i>I<sup>−</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>−</sup></i> / <i>I<sup>s</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>−</sup> Y<sup>+</sup></i>.",
+   "options": [
+    "&beta;-galactosidase absent in both conditions; permease absent in both conditions",
+    "&beta;-galactosidase present in both conditions; permease with lactose but not without it",
+    "&beta;-galactosidase with lactose but not without it; permease absent in both conditions",
+    "&beta;-galactosidase present in both conditions; permease absent in both conditions"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Step one: an <i>I<sup>s</sup></i> allele is present, so the cell holds superrepressor and every normal operator stays covered in both conditions. Step two: neither copy has <i>O<sup>c</sup></i>, so neither is transcribed, and the good <i>Z<sup>+</sup></i> and <i>Y<sup>+</sup></i> genes are never read. Both proteins are missing.",
+    "options": [
+     "Right: the superrepressor silences both copies, whatever structural genes they carry.",
+     "The <i>I<sup>−</sup></i> allele does not help: a cell with any <i>I<sup>s</sup></i> allele holds superrepressor.",
+     "Lactose changes nothing when the repressor cannot bind the inducer.",
+     "There is no <i>O<sup>c</sup></i> here, so nothing escapes the superrepressor."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-17",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "IPTG is added to a culture of <i>I<sup>s</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>+</sup></i> growing without glucose. What happens?",
+   "options": [
+    "Nothing changes",
+    "The operon turns on, because IPTG binds the repressor at a different site from allolactose",
+    "The operon turns on more slowly than in a wild-type strain, since IPTG has to be carried in by the permease first",
+    "The operon turns on and stays on, because IPTG is not broken down by the cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The <i>I<sup>s</sup></i> repressor has lost the site that binds the inducer, and IPTG uses that same site. So IPTG has nothing to grip, the repressor stays on the operator, and the readings do not move.",
+    "options": [
+     "Right: an inducer needs a working inducer site on the repressor.",
+     "IPTG binds the same pocket as allolactose, and that pocket is what the mutation changed.",
+     "IPTG does enter through the permease, but speed is not the issue when the repressor cannot respond.",
+     "Being stable matters in a strain that can respond; this one cannot."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-18",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Select every statement that is true of a cis-acting mutation in this system.",
+   "options": [
+    "It changes a place on the DNA rather than a product that leaves the DNA",
+    "Its effect is limited to the genes on the same molecule of DNA",
+    "A good copy elsewhere in the cell can replace what it has lost",
+    "It is found in <i>lacI</i>, the gene for the repressor protein"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Cis-acting mutations hit sites: the operator and the promoter. A site works where it sits, so its effect stops at the end of that DNA molecule and no copy elsewhere can stand in for it. A mutation in <i>lacI</i> changes a diffusible protein, which is the trans case.",
+    "options": [
+     "True: sites, not products.",
+     "True: that is what cis means here.",
+     "This describes a trans-acting mutation, which a supplied protein can cover.",
+     "<i>lacI</i> makes the repressor, so mutations there act in trans."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-mutants-19",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Make the method specific for the strain <i>I<sup>+</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>−</sup></i> / <i>I<sup>−</sup> P<sup>+</sup> O<sup>c</sup> Z<sup>−</sup> Y<sup>+</sup></i> grown without lactose or glucose.",
+   "specific": {
+    "frame": "The repressor pool in this cell is ___. The chromosome copy is therefore ___, and the plasmid copy is ___. So the cell makes ___.",
+    "slots": {
+     "pool": {
+      "label": "The repressor pool",
+      "options": [
+       "normal repressor, from the chromosome’s <i>I</i><sup>+</sup>",
+       "no repressor, since one <i>I</i> allele is dead",
+       "superrepressor, since the alleles differ"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "One good <i>I</i><sup>+</sup> gene supplies repressor for the whole cell.",
+       "2": "A superrepressor comes only from an <i>I</i><sup>s</sup> allele, and there is none here."
+      }
+     },
+     "chrom": {
+      "label": "The chromosome copy, without lactose",
+      "options": [
+       "silent, because its normal operator is covered",
+       "transcribed, because its promoter is intact",
+       "silent, because its <i>Y</i> gene is dead"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An intact promoter is not enough while the operator is blocked.",
+       "2": "A dead structural gene removes one protein; it does not stop transcription."
+      }
+     },
+     "plasmid": {
+      "label": "The plasmid copy, without lactose",
+      "options": [
+       "transcribed, because <i>O</i><sup>c</sup> cannot bind the repressor",
+       "silent, because the pool covers every operator",
+       "transcribed, because it carries <i>I</i><sup>−</sup>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An <i>O</i><sup>c</sup> operator has no place for the repressor to sit, so this copy escapes the pool.",
+       "2": "The <i>I</i><sup>−</sup> allele on this copy changes nothing, since the other copy supplies repressor to the whole cell."
+      }
+     },
+     "output": {
+      "label": "What the cell makes",
+      "options": [
+       "permease but no &beta;-galactosidase",
+       "&beta;-galactosidase but no permease",
+       "neither protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The transcribed copy is the plasmid, and its <i>Z</i> gene is dead while its <i>Y</i> gene is good.",
+       "2": "The plasmid copy is transcribed, so at least one protein is made."
+      }
+     }
+    },
+    "model": "The cell holds normal repressor from the chromosome’s <i>I</i><sup>+</sup> gene. Without lactose that repressor covers the chromosome’s normal operator, so the chromosome copy is silent and its good <i>Z</i> gene is not read. The plasmid copy has <i>O</i><sup>c</sup>, so it is transcribed anyway, and it carries a dead <i>Z</i> and a good <i>Y</i>. The cell makes permease and no &beta;-galactosidase."
+   },
+   "why": {
+    "correct": "Settling the pool first and then reading each copy gives the answer without any memorized dominance rules. The surprise is that the cell has a perfectly good <i>Z</i><sup>+</sup> gene and makes no enzyme, because that gene is on the silent copy."
+   }
+  },
+  {
+   "id": "gen-lac-mutants-20",
+   "unit": "regulation-tools",
+   "topic": "lac-mutants",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A strain reads 5 units of &beta;-galactosidase with no lactose and 3,000 units with lactose. Write the setup for its induction ratio, then give the number.",
+   "why": {
+    "correct": "An induction ratio is the induced value divided by the uninduced one: $\\frac{3000}{5} = 600$. A few hundredfold is the normal range for an intact switch, so this strain’s repressor, operator and promoter are all working."
+   },
+   "setup": {
+    "answer": "3000/5",
+    "mistakes": [
+     {
+      "expr": "3000-5",
+      "why": "Subtracting gives the extra units. A ratio divides, so that the answer does not depend on the units of the assay."
+     },
+     {
+      "expr": "5/3000",
+      "why": "That is the uninduced level as a fraction of the induced one. For a fold increase, divide the larger by the smaller."
+     }
+    ],
+    "then": {
+     "prob": false,
+     "tol": 0,
+     "from": {
+      "fn": "div",
+      "args": [
+       3000,
+       5
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 2995,
+       "why": "That is the difference in units rather than the ratio."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

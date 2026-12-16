@@ -1,0 +1,783 @@
+{
+ "stimuli": {
+  "lac-operon-s1": {
+   "kind": "quantitative",
+   "title": "Five cultures, four sugar conditions",
+   "invented": true,
+   "text": "A lab grows <i>E. coli</i> in a defined medium and measures &beta;-galactosidase activity in arbitrary units. Every strain carries a normal <i>lacI</i> gene, a normal operator and normal <i>lacZ</i> and <i>lacY</i> genes. The strains differ only outside the operon: one makes no adenylate cyclase, so it makes no cyclic AMP, and one makes no CAP protein. Cyclic AMP added to the medium enters the cell.",
+   "table": {
+    "caption": "&beta;-galactosidase activity, arbitrary units (invented data for practice)",
+    "cols": [
+     "Culture",
+     "No lactose, no glucose",
+     "Lactose, no glucose",
+     "No lactose, glucose",
+     "Lactose and glucose"
+    ],
+    "rows": [
+     [
+      "1 wild type",
+      "2",
+      "1,800",
+      "2",
+      "150"
+     ],
+     [
+      "2 no adenylate cyclase",
+      "2",
+      "150",
+      "2",
+      "150"
+     ],
+     [
+      "3 no adenylate cyclase, cyclic AMP added",
+      "2",
+      "1,800",
+      "2",
+      "1,800"
+     ],
+     [
+      "4 no CAP protein",
+      "2",
+      "150",
+      "2",
+      "150"
+     ],
+     [
+      "5 no CAP protein, cyclic AMP added",
+      "2",
+      "150",
+      "2",
+      "150"
+     ]
+    ]
+   }
+  },
+  "lac-operon-s2": {
+   "kind": "quantitative",
+   "title": "Taking the two trp controls apart",
+   "invented": true,
+   "text": "A lab measures the first enzyme of the tryptophan pathway in four <i>E. coli</i> strains, grown with little tryptophan and with plenty of it. One strain has <i>trpR</i> deleted, so it makes no trp repressor. One has the four pairing regions of the leader deleted, so no terminator can form there. One has both deletions.",
+   "table": {
+    "caption": "Enzyme activity, arbitrary units (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Little tryptophan",
+     "Plenty of tryptophan"
+    ],
+    "rows": [
+     [
+      "Wild type",
+      "1,120",
+      "2"
+     ],
+     [
+      "<i>trpR</i> deleted",
+      "1,120",
+      "140"
+     ],
+     [
+      "Leader regions deleted",
+      "1,120",
+      "16"
+     ],
+     [
+      "Both deleted",
+      "1,120",
+      "1,120"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-lac-operon-1",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "lac-operon-s1",
+   "q": "Cultures 2 and 4 behave alike on their own. What separates them in this experiment?",
+   "options": [
+    "Adding cyclic AMP restores high activity in culture 2 but not in culture 4",
+    "Culture 2 responds to lactose and culture 4 does not respond to it",
+    "Culture 4 keeps some activity without lactose and culture 2 does not",
+    "Adding cyclic AMP lowers the activity of culture 4 and raises that of culture 2"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A strain with no adenylate cyclase lacks the signal, so supplying cyclic AMP from outside fixes it: culture 3 reaches 1,800. A strain with no CAP protein lacks the receiver, so cyclic AMP has nothing to bind: culture 5 stays at 150.",
+    "options": [
+     "Right: a missing signal can be replaced from the medium, a missing protein cannot.",
+     "Both rise from 2 to 150 when lactose is added, so both respond to lactose.",
+     "Both sit at 2 in the two rows without lactose, so neither keeps activity there.",
+     "Culture 5 shows 150, the same as culture 4, so cyclic AMP does not lower it."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-operon-2",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "lac-operon-s1",
+   "q": "In the wild type, how many times higher is the activity with lactose alone than with lactose and glucose?",
+   "why": {
+    "correct": "Divide the two measured numbers: 1,800 with lactose alone and 150 with lactose and glucose, so the ratio is 12. Glucose does not close the operator; it lowers cyclic AMP, so the promoter works slowly."
+   },
+   "numeric": {
+    "prob": false,
+    "from": {
+     "fn": "div",
+     "args": [
+      1800,
+      150
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1800,
+        2
+       ]
+      },
+      "why": "That compares lactose alone with no lactose at all. The question asks about the two rows that both contain lactose."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        1800,
+        150
+       ]
+      },
+      "why": "That is the difference in units. \"How many times higher\" asks for a ratio, so divide."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-operon-3",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "lac-operon-s1",
+   "q": "Write the setup for how many times the activity of culture 2 rises when lactose is added to a glucose-free medium, then give the number.",
+   "why": {
+    "correct": "Culture 2 goes from 2 units to 150 units, so the rise is $\\frac{150}{2} = 75$ fold. All of that comes from the operator clearing. CAP never acts in this strain, which is why the ceiling is 150 and not 1,800."
+   },
+   "setup": {
+    "answer": "150/2",
+    "mistakes": [
+     {
+      "expr": "1800/2",
+      "why": "Those are the wild-type numbers. Read along row 2 of the table for this strain."
+     },
+     {
+      "expr": "150-2",
+      "why": "Subtracting gives the extra units. \"How many times\" asks for a ratio, so divide."
+     }
+    ],
+    "then": {
+     "prob": false,
+     "from": {
+      "fn": "div",
+      "args": [
+       150,
+       2
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 12,
+       "why": "Twelve is the wild-type gap between lactose alone and lactose with glucose, a different comparison."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-lac-operon-4",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "lac-operon-s1",
+   "q": "Every culture reads 2 units in the column \"no lactose, glucose\". What holds the activity down there in the wild type?",
+   "options": [
+    "The repressor is on the operator, since no inducer has been made",
+    "Cyclic AMP is low, so CAP is off its site upstream of the promoter",
+    "Glucose binds the repressor and makes it grip the operator harder",
+    "The permease is missing, so lactose stays outside the cell"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Without lactose there is no allolactose, the repressor stays bound and RNA polymerase is blocked. The CAP site matters, but a blocked operator leaves nothing for CAP to speed up. Compare the first column, where cyclic AMP is high and the activity is still 2.",
+    "options": [
+     "Right: no inducer means a bound repressor, whatever the CAP site is doing.",
+     "Cyclic AMP is indeed low here, but the first column has high cyclic AMP and also reads 2, so that is not what holds it down.",
+     "Glucose is sensed as low cyclic AMP. It does not touch the repressor.",
+     "There is no lactose in this medium, so a permease would have nothing to carry."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-operon-5",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "lac-operon-s1",
+   "q": "Select every conclusion this table supports.",
+   "options": [
+    "Lactose and glucose are read at two different places in the operon",
+    "Cyclic AMP acts through CAP rather than through the repressor",
+    "The operon can sit at three levels, not two",
+    "Glucose lowers the amount of lac mRNA by raising cyclic AMP",
+    "A strain lacking CAP protein has lost its response to lactose",
+    "Cyclic AMP enters the cell from the medium when it is supplied there"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "The first three follow. Lactose changes the operator rows and glucose changes the size of the rise, so they are separate inputs. Cyclic AMP helps culture 2 and does nothing for culture 4, which places its action at CAP. And three values appear: 2, 150 and 1,800.",
+    "options": [
+     "Supported: the rows without lactose read 2 whatever the glucose, and the rows with lactose differ by glucose.",
+     "Supported: added cyclic AMP rescues the strain that lacks the signal and not the one that lacks CAP.",
+     "Supported: 2, 150 and 1,800 are three distinct levels in one strain.",
+     "Backwards. Glucose lowers cyclic AMP, and low cyclic AMP is what keeps activity at 150.",
+     "Culture 4 still rises from 2 to 150 with lactose, so it responds; it just has a lower ceiling.",
+     "True of the experiment, and stated in the setup, but it is a method detail rather than a conclusion drawn from these numbers."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-operon-6",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A student says the <i>lac</i> operator is \"the site where RNA polymerase binds to begin transcription\". What is wrong?",
+   "options": [
+    "That describes the promoter; the operator is where the repressor binds",
+    "That describes the CAP site; the operator is where cyclic AMP binds",
+    "Nothing is wrong, but the operator also codes for the first part of the mRNA",
+    "The operator is inside <i>lacZ</i>, not upstream of the promoter"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Polymerase binds the promoter. The operator is a separate short stretch beside it that the repressor binds, and it codes for no protein. Mixing the two makes the whole set of mutant predictions come out wrong.",
+    "options": [
+     "Right: promoter for polymerase, operator for the repressor.",
+     "Cyclic AMP binds CAP, a protein, not a piece of DNA.",
+     "The operator is not translated; the mRNA starts downstream of the promoter.",
+     "Both the promoter and the operator sit upstream of <i>lacZ</i>."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-operon-7",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A mutant &beta;-galactosidase still splits lactose but no longer makes the isomer allolactose from it. Lactose is added to a glucose-free medium. What happens to <i>lacY</i> transcription?",
+   "options": [
+    "It stays near its resting trickle, because no inducer is made",
+    "It rises to the usual high level, since lactose itself frees the repressor",
+    "It rises higher than usual, since lactose is not being used up",
+    "Transcription halts, because the permease depends on allolactose to work"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Allolactose is the inducer, and lactose itself does not free the repressor well. With no allolactose the repressor stays on the operator and <i>lacY</i> is transcribed at the resting trickle. Adding IPTG would get around this, since IPTG binds the repressor directly.",
+    "options": [
+     "Right: no allolactose means no release, so the operator stays blocked.",
+     "Lactose has to be converted inside the cell first; that is the step this mutant has lost.",
+     "The amount of lactose is not the signal. The amount of allolactose is.",
+     "The permease carries lactose whether or not allolactose is around."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-operon-8",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is CAP called an example of positive control while the <i>lac</i> repressor is an example of negative control?",
+   "options": [
+    "Losing CAP leaves the operon off, and losing the repressor leaves it on",
+    "CAP binds DNA and the repressor binds RNA, so they act at different steps",
+    "CAP responds to a sugar and the repressor responds to a protein signal",
+    "CAP works in bacteria and repressors of this kind work in eukaryotes"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The labels are about what a loss does. A protein whose presence is needed to transcribe is positive control, so losing it leaves the genes silent. A protein whose presence blocks transcription is negative control, so losing it leaves the genes expressed.",
+    "options": [
+     "Right: the direction of the loss defines the label.",
+     "Both bind DNA. The repressor binds the operator and CAP binds its own site.",
+     "Both respond to small molecules: CAP to cyclic AMP, the repressor to allolactose.",
+     "Both are bacterial, and both kinds of control appear in every group of organisms."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-operon-9",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A culture holds 3 units of &beta;-galactosidase before induction and 2,700 units after IPTG is added to a glucose-free medium. By how many times did the activity rise?",
+   "why": {
+    "correct": "Divide after by before: $\\frac{2700}{3} = 900$. A rise of several hundredfold is normal for this operon, because the resting level is a trickle rather than zero."
+   },
+   "numeric": {
+    "prob": false,
+    "from": {
+     "fn": "div",
+     "args": [
+      2700,
+      3
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        2700,
+        3
+       ]
+      },
+      "why": "That is the extra activity in units. \"How many times\" asks for a ratio, so divide."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        2700
+       ]
+      },
+      "why": "That is the resting level as a fraction of the induced level. Put the larger number on top for a fold increase."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-operon-10",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "order",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put these events in order, starting from the moment lactose reaches a cell growing without glucose.",
+   "options": [
+    "A few permease molecules already in the membrane carry lactose into the cell",
+    "&beta;-galactosidase molecules already present turn some lactose into allolactose",
+    "Allolactose binds the repressor and changes its shape",
+    "The repressor lets go of the operator",
+    "RNA polymerase, helped by CAP with cyclic AMP, transcribes <i>lacZ</i>, <i>lacY</i> and <i>lacA</i>"
+   ],
+   "why": {
+    "correct": "The response starts from the resting trickle: a little permease and a little &beta;-galactosidase are in every cell. They make the inducer, the inducer frees the operator, and only then can polymerase run. CAP is already in place, because cyclic AMP is high without glucose."
+   }
+  },
+  {
+   "id": "gen-lac-operon-11",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Tryptophan is called a corepressor and allolactose an inducer. What does that difference mean for the two repressors?",
+   "options": [
+    "Tryptophan lets its repressor bind DNA; allolactose makes its repressor let go",
+    "Tryptophan binds DNA itself; allolactose binds a protein",
+    "The trp repressor uses positive control and the lac repressor uses negative control",
+    "Tryptophan is made by the operon it controls; allolactose is made by the cell from glucose"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Both are small molecules that bind a repressor and change its shape. Tryptophan switches its repressor into the shape that binds the operator, turning genes off. Allolactose switches its repressor out of that shape, turning genes on.",
+    "options": [
+     "Right: one puts a repressor on the DNA and the other takes one off.",
+     "Neither small molecule binds DNA. Each binds its repressor protein.",
+     "Both act through a bound protein that blocks transcription, which is negative control.",
+     "Tryptophan is indeed the product of its operon, but allolactose comes from lactose, not glucose."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-operon-12",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the <i>trp</i> leader, why does a ribosome stalled at the two tryptophan codons lead to transcription continuing into the genes?",
+   "options": [
+    "The stalled ribosome leaves region 2 free to pair with region 3, so no terminator forms",
+    "The stalled ribosome pushes RNA polymerase forward past the terminator",
+    "The stalled ribosome covers region 4, so region 3 has no partner",
+    "The stalled ribosome blocks the repressor from reaching the operator"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Region 3 can pair with region 2 or with region 4, and the terminator is the 3-4 hairpin. A ribosome parked on region 1 covers neither 2 nor 3, so 2 and 3 pair and 3 is used up. No hairpin forms, and polymerase reads on.",
+    "options": [
+     "Right: the 2-3 pair uses up region 3, so the 3-4 terminator has no chance to form.",
+     "Ribosomes do not push polymerase past a terminator. They change which regions pair.",
+     "A ribosome stalled on the Trp codons sits on region 1, far upstream of region 4.",
+     "The operator is DNA and lies upstream of the transcription start, out of a ribosome’s reach."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-operon-13",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A mutant <i>trp</i> leader has both tryptophan codons changed to histidine codons, with nothing else altered. The cells are starved for tryptophan but given plenty of histidine. What is predicted?",
+   "options": [
+    "Most transcripts still end in the leader, so the enzymes stay well below normal",
+    "The enzymes reach their normal starved level, since the repressor is off the operator",
+    "The enzymes go above the normal starved level, since the leader is now longer",
+    "Transcription of the operon halts, since the leader goes untranslated"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The repressor does leave the operator when tryptophan is scarce, so transcription starts. But the attenuator now reports on histidine, which is plentiful, so the ribosome runs to the leader stop codon, region 3 pairs with region 4, and the terminator forms. The coarse switch opened and the fine one stayed shut.",
+    "options": [
+     "Right: an open operator with a working terminator still gives little finished mRNA.",
+     "The normal starved level needs both controls relieved. Here the attenuator is reading the wrong amino acid.",
+     "Changing two codons does not lengthen the leader, and a terminator still forms.",
+     "The leader is translated normally; the His codons just do not cause a stall."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-operon-14",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "lac-operon-s2",
+   "q": "With plenty of tryptophan, by how many times does deleting <i>trpR</i> alone raise the enzyme level?",
+   "why": {
+    "correct": "Compare the two strains in the same column: 140 units for the <i>trpR</i> deletion against 2 units for the wild type, so $\\frac{140}{2} = 70$ fold. That number measures the repressor alone, because the leader is intact in both strains."
+   },
+   "numeric": {
+    "prob": false,
+    "from": {
+     "fn": "div",
+     "args": [
+      140,
+      2
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        16,
+        2
+       ]
+      },
+      "why": "Eight is what the leader deletion alone gives. Read the row for the trpR deletion."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1120,
+        2
+       ]
+      },
+      "why": "560 is the rise when both controls are removed. The question asks about trpR on its own."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-operon-15",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "lac-operon-s2",
+   "q": "Treat the two controls as independent and each as a multiplier on the fully controlled level of 2 units. Write the setup that predicts the double mutant in plenty of tryptophan, then give the number.",
+   "why": {
+    "correct": "The repressor alone is worth 70 fold ($140 \\div 2$) and the leader alone 8 fold ($16 \\div 2$). If they act independently, removing both multiplies: $2 \\times 70 \\times 8 = 1120$, which is what the table shows. Agreement is the evidence that the two controls act on separate steps."
+   },
+   "setup": {
+    "answer": "2 * 70 * 8",
+    "mistakes": [
+     {
+      "expr": "2 * (70 + 8)",
+      "why": "Adding the two factors treats them as sharing one path. Independent multipliers multiply."
+     },
+     {
+      "expr": "140 * 16",
+      "why": "That multiplies the two measured levels, so the baseline of 2 units is counted twice."
+     }
+    ],
+    "then": {
+     "prob": false,
+     "tol": 0,
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "mul",
+        "args": [
+         2,
+         70
+        ]
+       },
+       8
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 156,
+       "why": "That adds the two single-mutant levels. Removing both controls at once multiplies their effects, so the answer is far larger."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-lac-operon-16",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "lac-operon-s2",
+   "q": "Every strain reads 1,120 units when tryptophan is scarce. Why does that column tell you nothing about which control each strain has lost?",
+   "options": [
+    "Scarce tryptophan already relieves both controls, so the deletions remove nothing extra",
+    "Scarce tryptophan kills the cells, so the measurements come from dead cultures",
+    "The enzyme is unstable without tryptophan, so the readings drift to one value",
+    "The two deletions happen to cancel each other out when tryptophan is scarce"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With little tryptophan there is no corepressor, so the repressor is off the DNA, and the ribosome stalls on the Trp codons, so no terminator forms. Both switches are already open in the wild type. A deletion can only open what is already open, so the values match.",
+    "options": [
+     "Right: a mutation that removes a control shows itself in the condition where that control is normally active.",
+     "The cultures grow and are measured; starvation for a product the cells can make does not kill them.",
+     "The same enzyme preparation gives 2 units in one strain and 1,120 in another, so it is not drifting.",
+     "Deletions of two separate controls do not cancel. The double mutant is high in both columns."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-operon-17",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "lac-operon-s2",
+   "q": "A classmate predicts that a strain with the leader deleted will behave like the wild type when tryptophan is scarce. Select every statement in the table that bears on this prediction.",
+   "options": [
+    "Both strains read 1,120 units in the left column, which fits the prediction",
+    "The leader deletion reads 16 units with plenty of tryptophan, so its defect shows in the other condition",
+    "The double mutant reads 1,120 in both columns, which rules the prediction out",
+    "The wild type reads 2 units with plenty of tryptophan, which rules the prediction out"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "The prediction is about the column with little tryptophan, so the direct test is the pair of 1,120 readings there, and the prediction holds. The reading of 16 units bears on it too, by showing where the deletion does matter. The statements about the double mutant and about the wild type compare other strains or other conditions, so they cannot settle a claim about the leader deletion when tryptophan is scarce.",
+    "options": [
+     "Bears on it: this is the comparison the prediction makes, and the numbers agree.",
+     "Bears on it: it shows the deletion is real and acts in the other condition.",
+     "This compares the double mutant, not the leader deletion, so it does not test this claim.",
+     "This is the wild type in the other condition, which the prediction says nothing about."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-operon-18",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Make this account of the two <i>lac</i> inputs specific.",
+   "specific": {
+    "frame": "Lactose is sensed as ___, which acts on ___. Glucose is sensed as ___, which acts on ___.",
+    "slots": {
+     "lactoseSignal": {
+      "label": "What the cell actually senses for lactose",
+      "options": [
+       "allolactose made inside the cell",
+       "lactose bound at the operator",
+       "lactose bound to CAP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Lactose does not bind DNA, and the operator binds a protein, not a sugar.",
+       "2": "CAP binds cyclic AMP. Lactose is not its ligand."
+      }
+     },
+     "lactoseTarget": {
+      "label": "What that signal acts on",
+      "options": [
+       "the repressor, taking it off the operator",
+       "RNA polymerase, speeding it up",
+       "the promoter, changing its sequence"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Polymerase speed is the CAP side of the story.",
+       "2": "A signal molecule does not change a DNA sequence."
+      }
+     },
+     "glucoseSignal": {
+      "label": "What the cell actually senses for glucose",
+      "options": [
+       "a low concentration of cyclic AMP",
+       "glucose bound to the repressor",
+       "a high concentration of cyclic AMP"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Glucose does not touch the repressor.",
+       "2": "Cyclic AMP is high when glucose is scarce, not when it is plentiful."
+      }
+     },
+     "glucoseTarget": {
+      "label": "What that signal acts on",
+      "options": [
+       "CAP, which then leaves its site upstream of the promoter",
+       "the operator, which then binds the repressor",
+       "the permease, which then stops carrying lactose"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The operator is controlled by the repressor and its inducer.",
+       "2": "The permease is made less when the operon slows, but it is not the sensor."
+      }
+     }
+    },
+    "model": "Lactose is sensed as allolactose, which pulls the repressor off the operator. Glucose is sensed as a low level of cyclic AMP, which leaves CAP off its site upstream of the promoter, so the promoter is weak."
+   },
+   "why": {
+    "correct": "Each input has a sensed molecule and a protein target, and they are different molecules and different targets. Keeping them apart is what makes the four-row table predictable."
+   }
+  },
+  {
+   "id": "gen-lac-operon-19",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A cell is starved of both lactose and glucose. Cyclic AMP is high and CAP sits on its site. How much <i>lac</i> mRNA is made?",
+   "options": [
+    "Just the resting trickle, because the repressor is still on the operator",
+    "A high amount, because CAP is bound and the promoter is strong",
+    "Nothing, because a promoter without polymerase makes no RNA",
+    "A middling amount, because one of the two inputs is satisfied"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "CAP speeds up a promoter that polymerase can reach. With no lactose there is no inducer, the repressor is bound, and the operon sits at its resting trickle. This is the clearest case against treating the two inputs as a simple sum.",
+    "options": [
+     "Right: a bound repressor sets the level, whatever CAP is doing.",
+     "A strong promoter is useless while the operator is blocked.",
+     "Polymerase is present; the operator is what stops it, and a small trickle still gets through.",
+     "The inputs are not added. The operator question is settled first, and it comes out blocked."
+    ]
+   }
+  },
+  {
+   "id": "gen-lac-operon-20",
+   "unit": "regulation-tools",
+   "topic": "lac-operon",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a glucose-free medium a culture reaches 2,400 units of &beta;-galactosidase. Glucose is then added, and the activity settles at one eighth of that. What is the new activity in units?",
+   "why": {
+    "correct": "Glucose lowers cyclic AMP, so CAP leaves and the promoter fires slowly: $2400 \\times \\frac{1}{8} = 300$ units. The operator is still clear, which is why the activity falls to a low level instead of to the resting trickle."
+   },
+   "numeric": {
+    "tol": 0,
+    "from": {
+     "fn": "mul",
+     "args": [
+      2400,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        8
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 2392,
+      "why": "That subtracts eight units. \"One eighth of that\" means multiply by 1/8."
+     },
+     {
+      "value": 19200,
+      "why": "That multiplies by 8. Adding glucose lowers the activity, so the answer is smaller."
+     }
+    ]
+   }
+  }
+ ]
+}
