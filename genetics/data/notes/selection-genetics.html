@@ -1,0 +1,61 @@
+<p>The peppered moth has a pale form and a black one. The black form is caused by a dominant allele. In a six-year study that ended in 2007, Michael Majerus released 4,864 moths near Cambridge, England, and watched which ones birds ate. Black moths survived each day only about 91% as well as pale ones. From 2001 to 2007, black moths at the site fell from 12% of the catch to 1%. This page shows how a difference in survival turns into a change in allele frequency.</p>
+
+<h2>Fitness and the selection coefficient</h2>
+<p><b>Fitness</b> is how much a genotype contributes to the next generation: survival to breeding age times the number of offspring. Only comparisons matter, so give the best genotype a <b>relative fitness</b> $w = 1$ and divide the others by it. The <b>selection coefficient</b> $s = 1 - w$ is what a genotype loses. If 90 of 100 <i>AA</i> seedlings survive and 63 of 100 <i>aa</i> seedlings do, then $w_{aa} = \frac{0.63}{0.90} = 0.7$ and $s = 0.3$.</p>
+
+<h2>One generation of selection</h2>
+<p>Use the same steps every time: frequencies at birth, times fitness, divided by the total.</p>
+<div class="worked">
+<p><b>Worked problem: selection against a recessive phenotype.</b> In a large population of wild mustard, <i>a</i> has a frequency of 0.5. The fitnesses are <i>AA</i> 1, <i>Aa</i> 1 and <i>aa</i> 0.2. Find $q$ in the next generation.</p>
+<table class="compare">
+<thead><tr><th></th><th><i>AA</i></th><th><i>Aa</i></th><th><i>aa</i></th><th>Sum</th></tr></thead>
+<tbody>
+<tr><th>Birth</th><td>0.25</td><td>0.50</td><td>0.25</td><td>1</td></tr>
+<tr><th>× <i>w</i></th><td>0.25</td><td>0.50</td><td>0.05</td><td>0.80</td></tr>
+<tr><th>÷ 0.8</th><td>0.3125</td><td>0.625</td><td>0.0625</td><td>1</td></tr>
+</tbody>
+</table>
+<p><b>New allele frequency.</b> $q' = 0.0625 + \frac{1}{2} \times 0.625 = 0.375$. It fell from 0.5 to 0.375 in one generation.</p>
+<p><b>The same again from $q = 0.05$.</b> The total is $1 - 0.8 \times 0.0025 = 0.998$, and $q' = \frac{0.0475 + 0.0005}{0.998} = 0.0481$. The selection is just as strong, and the allele has barely moved.</p>
+</div>
+<p>The total, 0.80, is the <b>mean fitness</b> of the population.</p>
+
+<h2>Why recessive alleles linger</h2>
+<p>When selection pushes a frequency steadily one way, it is <b>directional selection</b>. How fast it works depends on dominance.</p>
+<figure id="fig-race" data-fig="selection-genetics-race"><figcaption>Both alleles cut fitness in half in those who show them. The dominant one is gone in a few generations.</figcaption></figure>
+<p>A dominant harmful allele shows in everyone who has it, so selection acts on each copy. A recessive one shows only in homozygotes, and those become very rare long before the allele does.</p>
+<figure id="fig-hide" data-fig="selection-genetics-hide"><figcaption>In 10,000 calves with $q$ = 0.01, one shows the recessive trait. The other 198 copies of the allele are out of sight.</figcaption></figure>
+<p>If homozygotes always die before breeding, then $\frac{1}{q_t} = \frac{1}{q_0} + t$. Going from 0.01 to 0.005 takes $200 - 100 = 100$ generations. Breeders who want to remove a recessive allele do not wait for that. They use DNA tests to find the carriers.</p>
+
+<h2>When the heterozygote does best</h2>
+<p>If <i>Aa</i> is fitter than both homozygotes, selection keeps both alleles. This is <b>heterozygote advantage</b>, and the lasting mixture is a <b>balanced polymorphism</b>. Write the fitnesses as $1 - s$ for <i>AA</i>, 1 for <i>Aa</i> and $1 - t$ for <i>aa</i>. The resting frequency of <i>A</i> is</p>
+<p>$$p = \frac{t}{s + t}$$</p>
+<p>The allele whose homozygote suffers less ends up more common.</p>
+<p>Wild Soay sheep in Scotland are a good example. One gene has a strong effect on horn size. An allele for big horns goes with more lambs, and an allele for small horns goes with a longer life. Sheep with one of each had the highest fitness overall (a 2013 study), so neither allele takes over.</p>
+<p>The sickle cell allele is the best known human case. People with two copies have sickle cell disease. People with one copy are largely protected against severe malaria: a 2012 review of many studies found their odds of it to be about a tenth of those of other people.</p>
+<div class="worked">
+<p><b>Worked problem: a balance.</b> Suppose that in a region with much malaria, the relative fitness of <i>AA</i> is 0.88, of <i>AS</i> 1 and of <i>SS</i> 0.2 (invented values). What frequency of <i>S</i> is stable?</p>
+<p><b>1. Selection coefficients.</b> $s = 0.12$ against <i>AA</i>, $t = 0.8$ against <i>SS</i>.</p>
+<p><b>2. Frequency of <i>A</i>.</b> $p = \frac{0.8}{0.12 + 0.8} = 0.87$.</p>
+<p><b>3. Frequency of <i>S</i>.</b> $1 - 0.87 = 0.13$.</p>
+<p><b>4. Children.</b> $2pq = 0.23$ have the protected genotype, and $q^2 = 0.017$ have sickle cell disease. Where there is no malaria, <i>AA</i> loses nothing, and selection lowers <i>S</i>.</p>
+</div>
+
+<h2>Mutation-selection balance</h2>
+<p>If harmful alleles are always being removed, why are there any? New ones keep arising. The frequency settles where the copies added by mutation equal the copies removed by selection. That is <b>mutation-selection balance</b>. With mutation rate $\mu$ per gamete:</p>
+<table class="compare">
+<thead><tr><th>Harmful allele</th><th>Frequency at balance</th><th>With $\mu$ = 0.00001 and $s$ = 1</th></tr></thead>
+<tbody>
+<tr><th>Recessive</th><td>$q = \sqrt{\mu / s}$</td><td>0.0032, or 1 in 316</td></tr>
+<tr><th>Dominant</th><td>$q = \mu / s$, with $s$ for the heterozygote</td><td>0.00001, or 1 in 100,000</td></tr>
+</tbody>
+</table>
+<p>A fully recessive lethal allele is about 300 times more common than a dominant lethal one with the same mutation rate. If a recessive condition is much more common than this predicts, look for another cause, such as a founder effect or an advantage in heterozygotes.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Forgetting to divide by the mean fitness.</b> After selection the shares must add to 1 again.</li>
+<li><b>Mixing up $w$ and $s$.</b> A lethal genotype has $w = 0$ and $s = 1$.</li>
+<li><b>Putting the wrong coefficient on top.</b> For the frequency of <i>A</i>, the top is the cost to <i>aa</i>.</li>
+<li><b>Saying that selection gives a population what it needs.</b> It only changes how common existing alleles are.</li>
+</ul>

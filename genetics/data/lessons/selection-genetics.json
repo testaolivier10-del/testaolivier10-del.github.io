@@ -1,0 +1,71 @@
+{
+ "topic": "selection-genetics",
+ "hook": "Near Cambridge, England, black peppered moths fell from 12% of the moths caught in 2001 to 1% in 2007. Birds were eating more of the black ones than of the pale ones. The black allele is dominant. Had it been recessive, it would have lingered for a very long time. Why should dominance make such a difference?",
+ "prereq": [
+  {
+   "q": "The recessive allele has a frequency of 0.1 and mating is random. What share of individuals are carriers?",
+   "options": [
+    "0.18",
+    "0.01",
+    "0.09"
+   ],
+   "correct": 0,
+   "why": "$2pq = 2 \\times 0.9 \\times 0.1 = 0.18$.",
+   "review": "hardy-weinberg-genetics"
+  },
+  {
+   "q": "Which force changes allele frequencies with no fixed direction?",
+   "options": [
+    "Genetic drift",
+    "Gene flow from a steady source",
+    "Inbreeding"
+   ],
+   "correct": 0,
+   "why": "Drift is chance. Gene flow moves toward the source, and inbreeding does not change allele frequencies.",
+   "review": "drift-migration-mutation"
+  }
+ ],
+ "figure": {
+  "figure": "selection-genetics-hide",
+  "caption": "With $q$ = 0.01, 10,000 calves hold 200 copies of the recessive allele. Selection can act on the 2 in the homozygote."
+ },
+ "chain": [
+  {
+   "cause": "Genotypes differ in survival or offspring",
+   "effect": "the fitter ones are a larger share of the parents"
+  },
+  {
+   "cause": "Parents pass on their alleles",
+   "effect": "allele frequencies shift: directional selection"
+  },
+  {
+   "cause": "A harmful recessive allele becomes rare",
+   "effect": "nearly all copies are in healthy heterozygotes, and selection almost stops"
+  },
+  {
+   "cause": "New harmful alleles keep arising by mutation",
+   "effect": "the frequency settles where gain equals loss: mutation-selection balance"
+  }
+ ],
+ "ideas": [
+  "<b>Relative fitness</b> compares each genotype with the best one. $s = 1 - w$.",
+  "One generation: $p^2$, $2pq$, $q^2$ × fitness, divide by the total, then count alleles.",
+  "Harmful <b>dominant</b> alleles go quickly. Harmful <b>recessive</b> ones linger in heterozygotes.",
+  "Heterozygote advantage keeps both alleles: $p = \\frac{t}{s + t}$, where $t$ is the cost to <i>aa</i>.",
+  "Balance with mutation: $q = \\sqrt{\\mu / s}$ if recessive, $q = \\mu / s$ if dominant."
+ ],
+ "misconception": {
+  "wrong": "Natural selection soon removes every harmful allele.",
+  "right": "It removes dominant ones quickly. Recessive ones hide in healthy heterozygotes, new copies arise by mutation, and some are held up by an advantage in heterozygotes."
+ },
+ "check": [
+  "gen-selection-genetics-1",
+  "gen-selection-genetics-2",
+  "gen-selection-genetics-3",
+  "gen-selection-genetics-4",
+  "gen-selection-genetics-9",
+  "gen-selection-genetics-12",
+  "gen-selection-genetics-16"
+ ],
+ "summary": "Multiply the genotype frequencies by relative fitness, divide by the mean, and count alleles again. Dominance sets the speed: a recessive harmful allele is hidden in heterozygotes when it is rare. If heterozygotes are the fittest, both alleles stay. Mutation keeps every harmful allele at a low level."
+}
