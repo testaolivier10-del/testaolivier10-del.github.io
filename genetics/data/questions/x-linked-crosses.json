@@ -1,0 +1,874 @@
+{
+ "stimuli": {
+  "x-linked-crosses-s1": {
+   "kind": "quantitative",
+   "title": "Striped and plain beetles, crossed both ways",
+   "invented": true,
+   "text": "In a beetle, females are XX and males are XY. One line breeds true for striped wing covers and another for plain. Each cross was followed by mating F<sub>1</sub> males with F<sub>1</sub> females from the same cross. Use <i>S</i> and <i>s</i>.",
+   "table": {
+    "caption": "Offspring by sex (invented data for practice)",
+    "cols": [
+     "Cross",
+     "Generation",
+     "Striped females",
+     "Plain females",
+     "Striped males",
+     "Plain males"
+    ],
+    "rows": [
+     [
+      "1: striped ♀ × plain ♂",
+      "F<sub>1</sub>",
+      "88",
+      "0",
+      "91",
+      "0"
+     ],
+     [
+      "1",
+      "F<sub>2</sub>",
+      "204",
+      "0",
+      "101",
+      "97"
+     ],
+     [
+      "2: plain ♀ × striped ♂",
+      "F<sub>1</sub>",
+      "95",
+      "0",
+      "0",
+      "97"
+     ],
+     [
+      "2",
+      "F<sub>2</sub>",
+      "52",
+      "49",
+      "50",
+      "53"
+     ]
+    ]
+   }
+  },
+  "x-linked-crosses-s2": {
+   "kind": "quantitative",
+   "title": "Eye color and wing shape in flies",
+   "invented": true,
+   "text": "Two wild-looking flies, with red eyes and long wings, were mated. Raspberry eyes (<i>r</i>) and dumpy wings (<i>d</i>) are both recessive to the wild-type alleles <i>R</i> and <i>D</i>.",
+   "table": {
+    "caption": "398 offspring (invented data for practice)",
+    "cols": [
+     "Phenotype",
+     "Females",
+     "Males"
+    ],
+    "rows": [
+     [
+      "Red eyes, long wings",
+      "148",
+      "76"
+     ],
+     [
+      "Red eyes, dumpy wings",
+      "51",
+      "24"
+     ],
+     [
+      "Raspberry eyes, long wings",
+      "0",
+      "73"
+     ],
+     [
+      "Raspberry eyes, dumpy wings",
+      "0",
+      "26"
+     ]
+    ]
+   }
+  },
+  "x-linked-crosses-s3": {
+   "kind": "quantitative",
+   "title": "Three pairs of cockatiels",
+   "invented": true,
+   "text": "Cockatiels are birds, so hens are ZW and cocks are ZZ. Lutino (pale yellow, <i>l</i>) is recessive to gray (<i>L</i>), and the gene is on the Z.",
+   "table": {
+    "caption": "Chicks over several seasons (invented data for practice)",
+    "cols": [
+     "Pair",
+     "Parents",
+     "Gray cocks",
+     "Lutino cocks",
+     "Gray hens",
+     "Lutino hens"
+    ],
+    "rows": [
+     [
+      "1",
+      "gray cock × lutino hen",
+      "9",
+      "0",
+      "11",
+      "0"
+     ],
+     [
+      "2",
+      "lutino cock × gray hen",
+      "12",
+      "0",
+      "0",
+      "10"
+     ],
+     [
+      "3",
+      "gray cock × gray hen",
+      "14",
+      "0",
+      "6",
+      "8"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-x-linked-crosses-1",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observation shows that this gene is X-linked?",
+   "stimulus": "x-linked-crosses-s1",
+   "options": [
+    "Striped beetles outnumber plain ones in the F<sub>2</sub> of cross 1",
+    "Both lines bred true before they were crossed",
+    "Plain is seen again in the F<sub>2</sub> after vanishing in an F<sub>1</sub>",
+    "The F<sub>1</sub> males differ between the two crosses"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For an autosomal gene both F<sub>1</sub> generations would be <i>Ss</i> and striped. In cross 2 the sons are plain like their mothers, because their one X came from her.",
+    "options": [
+     "They do, about 3 to 1, but an autosomal dominant allele would give that too.",
+     "That means the parents were homozygous. It says nothing about which chromosome.",
+     "That shows plain is recessive. It happens with autosomal genes as well.",
+     "Right: swapping the parents changed the sons, from all striped to all plain."
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-2",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are the genotypes of the F<sub>1</sub> beetles of cross 1?",
+   "stimulus": "x-linked-crosses-s1",
+   "options": [
+    "Females X<sup><i>S</i></sup>X<sup><i>s</i></sup> and males X<sup><i>S</i></sup>Y",
+    "Females X<sup><i>S</i></sup>X<sup><i>S</i></sup> and males X<sup><i>S</i></sup>Y",
+    "Females X<sup><i>S</i></sup>X<sup><i>s</i></sup> and males X<sup><i>s</i></sup>Y",
+    "Females X<sup><i>S</i></sup>X<sup><i>s</i></sup> and males X<sup><i>S</i></sup>X<sup><i>s</i></sup>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Parents: X<sup><i>S</i></sup>X<sup><i>S</i></sup> and X<sup><i>s</i></sup>Y. Daughters get one X from each parent, X<sup><i>S</i></sup>X<sup><i>s</i></sup>. Sons get X<sup><i>S</i></sup> from the mother and the Y from the father.",
+    "options": [
+     "Right: each son got X<sup><i>S</i></sup> from the striped mother, and each daughter got X<sup><i>S</i></sup> from her and X<sup><i>s</i></sup> from the father.",
+     "The father was plain, X<sup><i>s</i></sup>Y. He gave X<sup><i>s</i></sup> to each daughter.",
+     "These males would be plain. All 91 F<sub>1</sub> males were striped.",
+     "In this species males have one X and one Y."
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-3",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Take one <b>striped F<sub>2</sub> female</b> from cross 1. What is the chance that she is heterozygous?",
+   "stimulus": "x-linked-crosses-s1",
+   "why": {
+    "correct": "Her father was X<sup><i>S</i></sup>Y, so she has one X<sup><i>S</i></sup> for certain. Her mother, X<sup><i>S</i></sup>X<sup><i>s</i></sup>, gave X<sup><i>S</i></sup> or X<sup><i>s</i></sup>, 1/2 each. For an autosomal gene the answer would be 2/3, but here no plain daughters exist to leave out."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "2/3 is the rule for an autosomal F<sub>2</sub>, where 1/4 of the offspring are recessive and drop out. No F<sub>2</sub> daughter of cross 1 is plain."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "1/4 is the share among all F<sub>2</sub> beetles. You already know that this one is a female."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-4",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many plain <b>females</b> would you expect in the F<sub>2</sub> of cross 1 if the gene were autosomal? The F<sub>2</sub> has 204 females.",
+   "stimulus": "x-linked-crosses-s1",
+   "why": {
+    "correct": "An autosomal <i>Ss</i> × <i>Ss</i> cross gives 1/4 recessive in each sex: $\\frac{1}{4} \\times 204 = 51$. None was seen, which is far too few to blame on chance."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      204,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      }
+     ]
+    },
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 100.5,
+      "why": "That is a quarter of all 402 F<sub>2</sub> beetles. The question asks about the 204 females."
+     },
+     {
+      "value": 102,
+      "why": "One half is the share of plain sons for the X-linked gene. An autosomal F<sub>2</sub> has 1/4 recessive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-5",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose one more F<sub>1</sub> beetle from cross 2 had turned up: a <b>striped male</b>. Why would that be a surprise for an X-linked gene?",
+   "stimulus": "x-linked-crosses-s1",
+   "options": [
+    "His mother is X<sup><i>s</i></sup>X<sup><i>s</i></sup>, so she has no X<sup><i>S</i></sup> to give him",
+    "His father is X<sup><i>s</i></sup>Y, so there is no striped allele in the family",
+    "Striped males do not survive in this species",
+    "His father gives X<sup><i>S</i></sup> to half of his sons"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A plain mother is X<sup><i>s</i></sup>X<sup><i>s</i></sup>. Every son gets X<sup><i>s</i></sup> from her and shows plain. A striped son would need a new mutation, a mix-up of parents, or an unusual set of chromosomes.",
+    "options": [
+     "Right: his X has to come from her, and both of her X chromosomes carry <i>s</i>.",
+     "The father is striped, X<sup><i>S</i></sup>Y. He has the allele, but gives it to daughters.",
+     "There are 91 of them in the F<sub>1</sub> of cross 1.",
+     "A father gives his sons a Y, not an X."
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-6",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which gene is X-linked, and how can you tell?",
+   "stimulus": "x-linked-crosses-s2",
+   "options": [
+    "Eye color: raspberry eyes appear in half the males and in no female",
+    "Wing shape: dumpy wings appear in both sexes, at about 1/4 of each",
+    "Both genes: the males have four phenotypes",
+    "Neither gene: both parents look wild-type"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Eye color: females 199 red to 0 raspberry, males 100 to 99. Wing shape: females 148 long to 51 dumpy, males 149 to 50, so 3:1 in each sex.",
+    "options": [
+     "Right: each daughter gets the father's X<sup><i>R</i></sup>, while sons depend on the mother.",
+     "Equal shares in both sexes are the mark of an autosomal gene.",
+     "Four kinds of sons come from one X-linked and one autosomal gene. Check each gene on its own.",
+     "Parents can both look wild-type in either case. The split between the sexes tells you."
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-7",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What are the parents' genotypes?",
+   "stimulus": "x-linked-crosses-s2",
+   "options": [
+    "X<sup><i>R</i></sup>X<sup><i>R</i></sup> <i>Dd</i> and X<sup><i>r</i></sup>Y <i>Dd</i>",
+    "X<sup><i>R</i></sup>X<sup><i>r</i></sup> <i>Dd</i> and X<sup><i>R</i></sup>Y <i>dd</i>",
+    "X<sup><i>R</i></sup>X<sup><i>r</i></sup> <i>Dd</i> and X<sup><i>R</i></sup>Y <i>Dd</i>",
+    "X<sup><i>R</i></sup>X<sup><i>r</i></sup> <i>DD</i> and X<sup><i>R</i></sup>Y <i>Dd</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Take one gene at a time. Raspberry-eyed sons need X<sup><i>r</i></sup> from the mother, and red daughters need X<sup><i>R</i></sup> from the father. A 3:1 ratio for wings in both sexes needs two <i>Dd</i> parents.",
+    "options": [
+     "The father had red eyes, so he is X<sup><i>R</i></sup>Y. This mother could not have raspberry-eyed sons.",
+     "The father had long wings, so he has a <i>D</i>. With <i>dd</i>, half the offspring would be dumpy.",
+     "Right: half the sons get X<sup><i>r</i></sup> from the mother, and <i>Dd</i> × <i>Dd</i> gives 1/4 dumpy.",
+     "Then no offspring could be <i>dd</i>, but 101 were dumpy."
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-8",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction of the <b>sons</b> should have raspberry eyes and dumpy wings?",
+   "stimulus": "x-linked-crosses-s2",
+   "why": {
+    "correct": "Among sons, 1/2 get X<sup><i>r</i></sup> and 1/4 are <i>dd</i>: $\\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{8}$. Here that is about 25 of 199, and 26 were seen."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        16
+       ]
+      },
+      "why": "1/16 is the share among all offspring. The question is about the sons only."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "1/4 is the share of sons with dumpy wings. Half of those have raspberry eyes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-9",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "One red-eyed, long-winged daughter is picked at random. Write the setup for the chance that she is heterozygous for <b>both</b> genes, then give the answer.",
+   "stimulus": "x-linked-crosses-s2",
+   "why": {
+    "correct": "Eye gene: all daughters are red, and 1/2 are X<sup><i>R</i></sup>X<sup><i>r</i></sup>. Wing gene: among long-winged flies 2/3 are <i>Dd</i>. The genes are independent, so $\\frac{1}{2} \\times \\frac{2}{3} = \\frac{1}{3}$."
+   },
+   "setup": {
+    "answer": "1/2 * 2/3",
+    "mistakes": [
+     {
+      "expr": "1/2 * 1/2",
+      "why": "1/2 is the share of Dd among all offspring. She has long wings, so dd is ruled out and the chance is 2/3."
+     },
+     {
+      "expr": "2/3 * 2/3",
+      "why": "2/3 fits the wing gene. For the eye gene no daughter is left out, so half of the red-eyed daughters are carriers of r."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "product",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         1,
+         2
+        ]
+       },
+       {
+        "fn": "div",
+        "args": [
+         2,
+         3
+        ]
+       }
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         4
+        ]
+       },
+       "why": "Half of the red-eyed daughters have r, and two thirds of the long-winged ones have d. Multiply those."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-10",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the genotype of the gray cock in pair 3?",
+   "stimulus": "x-linked-crosses-s3",
+   "options": [
+    "Z<sup><i>L</i></sup>Z<sup><i>L</i></sup>",
+    "Z<sup><i>L</i></sup>W",
+    "Z<sup><i>l</i></sup>Z<sup><i>l</i></sup>",
+    "Z<sup><i>L</i></sup>Z<sup><i>l</i></sup>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Hens get their one Z from their father. Pair 3 gave 6 gray and 8 lutino hens, so he carries both alleles. All his sons are gray because the gray hen gave each of them Z<sup><i>L</i></sup>.",
+    "options": [
+     "Then every chick would have Z<sup><i>L</i></sup>, and no hen would be lutino.",
+     "A cock is ZZ. The ZW bird is the hen.",
+     "That bird would be lutino. This one is gray.",
+     "Right: his daughters get their only Z from him, and about half of them are lutino."
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-11",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A breeder wants to know the sex of each chick from its color. Which pair should she use?",
+   "stimulus": "x-linked-crosses-s3",
+   "options": [
+    "Pair 1, since the chicks come out gray",
+    "Pair 2, since the recessive parent is the cock",
+    "Pair 3, since both parents are gray",
+    "Pairs 1 and 2, since they are reciprocal crosses"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Choose the parent with two copies (the cock) to be recessive and the parent with one copy (the hen) to be dominant. Then the sexes come out in different colors.",
+    "options": [
+     "If the chicks all look the same, color tells you nothing about sex.",
+     "Right: sons get Z<sup><i>L</i></sup> from the hen and are gray, and daughters get Z<sup><i>l</i></sup> from the cock and are lutino.",
+     "Lutino chicks are hens here, but gray chicks can be cocks or hens.",
+     "They are reciprocal, and that shows the gene is on the Z. Color separates the sexes in pair 2 alone."
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-12",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A gray cock and a lutino hen from <b>pair 2</b> are mated. What fraction of all their chicks should be lutino cocks?",
+   "stimulus": "x-linked-crosses-s3",
+   "why": {
+    "correct": "The son of pair 2 is Z<sup><i>L</i></sup>Z<sup><i>l</i></sup> and the daughter is Z<sup><i>l</i></sup>W. A lutino cock needs Z<sup><i>l</i></sup> from each: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$ of all chicks."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "ZL/Zl",
+      "Zl/W",
+      "Zl/Zl"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "Half of the cocks are lutino. Cocks are half of the chicks, so the share of all chicks is 1/4."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        8
+       ]
+      },
+      "why": "No third factor is needed: the hen gives Z to half her chicks, and the cock gives Z<sup><i>l</i></sup> to half of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-13",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why does a recessive X-linked allele show in a male fly that has one copy of it?",
+   "options": [
+    "His Y carries the dominant allele, which is switched off",
+    "Recessive alleles act more strongly in males",
+    "He is hemizygous, so no second allele can mask it",
+    "Males receive two copies of it from their mother"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Recessive means hidden in a heterozygote. A male with one X cannot be a heterozygote for such a gene.",
+    "options": [
+     "The Y has no copy of most X-linked genes, so there is nothing to switch off.",
+     "The allele does the same thing in both sexes. The number of copies differs.",
+     "Right: his phenotype follows the one copy he has.",
+     "An egg carries one X, so he gets one copy."
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-14",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A student writes: \"The father has a recessive X-linked trait, so half his sons will have it.\" The mother is homozygous for the dominant allele. What is wrong?",
+   "options": [
+    "Each of his sons will have it, because they share his Y",
+    "A quarter of his sons will have it, since it is recessive",
+    "His daughters will not receive the allele, but his sons will",
+    "His sons get his Y and their X comes from their mother"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Father X<sup><i>a</i></sup>Y, mother X<sup><i>A</i></sup>X<sup><i>A</i></sup>. Sons are X<sup><i>A</i></sup>Y and show the dominant trait. Daughters are X<sup><i>A</i></sup>X<sup><i>a</i></sup>: none shows it, and all carry it.",
+    "options": [
+     "The Y does not carry the allele. His sons get their X from their mother.",
+     "No son can get the allele from him, and the mother has none to give.",
+     "It is the other way round. He gives his X, with the allele, to each daughter.",
+     "Right: the father's X goes to his daughters, who become heterozygous."
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-15",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A female mouse is heterozygous for a recessive X-linked allele that kills male embryos with it (and would kill homozygous females). She mates with a healthy male, and over several litters 240 pups are born. How many should be males?",
+   "why": {
+    "correct": "Before any deaths the embryos are 1/4 X<sup><i>+</i></sup>X<sup><i>+</i></sup>, 1/4 X<sup><i>+</i></sup>X<sup><i>l</i></sup>, 1/4 X<sup><i>+</i></sup>Y and 1/4 X<sup><i>l</i></sup>Y. The last group dies. That leaves 2 females for each male, so $\\frac{1}{3} \\times 240 = 80$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      240,
+      [
+       2,
+       1
+      ],
+      1
+     ]
+    },
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 120,
+      "why": "That is half of the pups. Half of the male embryos died before birth, so males are fewer."
+     },
+     {
+      "value": 60,
+      "why": "1/4 is the share of all embryos. Only 3/4 of them are born, so divide by that group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-16",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Select every grandparent who could have been the source of the allele on a man's X (outside the regions that match the Y).",
+   "options": [
+    "His mother's mother",
+    "His mother's father",
+    "His father's mother",
+    "His father's father"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "His X came from his mother. Her two X chromosomes came from her own two parents. Nothing on his X passed through his father.",
+    "options": [
+     "Yes: she gave his mother an X, and his mother may have passed that one on.",
+     "Yes: he gave his one X to his mother, and she may have passed it on.",
+     "No: her X went to his father, who gave this man a Y instead.",
+     "No: the man has this grandfather's Y, not his X."
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-17",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A female from a true-breeding wild-type line is crossed with a male that has a new recessive trait. The F<sub>2</sub> sons are 62 wild-type and 38 mutant. Test the X-linked prediction for sons. What is chi-square?",
+   "why": {
+    "correct": "An X-linked gene predicts 1:1 in the F<sub>2</sub> sons, so 50 and 50. Chi-square is $\\frac{12^{2}}{50} + \\frac{12^{2}}{50} = 5.76$. That is above 3.841, so 1:1 is rejected at the 0.05 level. Before dropping X linkage, check whether mutant males survive as well as the others."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chiSquare",
+     "args": [
+      [
+       62,
+       38
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         62,
+         38
+        ],
+        [
+         3,
+         1
+        ]
+       ]
+      },
+      "why": "That tests 3:1, the prediction for an autosomal gene. X-linked F<sub>2</sub> sons should be 1:1."
+     },
+     {
+      "value": 2.88,
+      "why": "That is one of the two terms. Add the term for the mutant sons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-18",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In flies, a female X<sup><i>a</i></sup>X<sup><i>a</i></sup> <i>Bb</i> is crossed with a male X<sup><i>A</i></sup>Y <i>Bb</i>. The two genes are independent. What fraction of the <b>daughters</b> show both dominant phenotypes?",
+   "why": {
+    "correct": "Every daughter gets X<sup><i>A</i></sup> from her father, so all show <i>A</i>. For the autosomal gene <i>Bb</i> × <i>Bb</i> gives 3/4. So 3/4 of the daughters show both."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      1,
+      {
+       "fn": "div",
+       "args": [
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        8
+       ]
+      },
+      "why": "That is the share among all offspring. The question asks about the daughters."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        16
+       ]
+      },
+      "why": "9/16 belongs to two autosomal genes with both parents heterozygous. Here the father gives X<sup><i>A</i></sup> to each daughter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-19",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A true-breeding mutant female is crossed with a wild-type male. All the offspring of both sexes look wild-type. What can you conclude?",
+   "options": [
+    "The gene is X-linked, because the mother's trait disappeared",
+    "The mutant allele is recessive and not X-linked",
+    "The mutant allele is dominant and autosomal",
+    "Nothing yet, because the reciprocal cross was not done"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A recessive mother is the half of the reciprocal pair that tells you something. If the gene were on the X, her sons would be mutant. They are not, so the gene is autosomal (or in the region shared by X and Y).",
+    "options": [
+     "A recessive X-linked trait of the mother would show in each of her sons.",
+     "Right: her sons got their X from her, and they look wild-type.",
+     "A dominant allele from a true-breeding mother would show in all her offspring.",
+     "This direction is the informative one. A recessive mother already tests her sons."
+    ]
+   }
+  },
+  {
+   "id": "gen-x-linked-crosses-20",
+   "unit": "sex-linkage",
+   "topic": "x-linked-crosses",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Reciprocal crosses with a new recessive trait in mice gave these results. Trait mother × wild-type father: the trait appeared in all sons and no daughters. Wild-type mother × trait father: no offspring had the trait. Complete the conclusion.",
+   "why": {
+    "correct": "Compare the sons. They follow their mother in both crosses, as expected if their only copy comes from her X."
+   },
+   "specific": {
+    "frame": "The results of the two crosses ___, so the gene is ___. The daughters of the second cross are ___.",
+    "slots": {
+     "cmp": {
+      "label": "Comparison",
+      "options": [
+       "differ",
+       "are the same"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In the first cross the sons show the trait, and in the second they do not."
+      }
+     },
+     "loc": {
+      "label": "Location",
+      "options": [
+       "autosomal",
+       "Y-linked",
+       "X-linked"
+      ],
+      "correct": 2,
+      "why": {
+       "0": "An autosomal gene would give the same offspring in both directions.",
+       "1": "A Y-linked trait would pass from a father with the trait to all his sons."
+      }
+     },
+     "gen": {
+      "label": "Daughters",
+      "options": [
+       "heterozygous",
+       "homozygous for the wild-type allele",
+       "hemizygous"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Their father gave each of them his X, with the recessive allele.",
+       "2": "Hemizygous means one copy. A daughter has two X chromosomes."
+      }
+     }
+    },
+    "model": "The results of the two crosses differ, so the gene is X-linked. The daughters of the second cross are heterozygous."
+   }
+  }
+ ]
+}
