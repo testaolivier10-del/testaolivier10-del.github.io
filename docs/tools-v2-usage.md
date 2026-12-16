@@ -39,3 +39,6 @@ Batch 2 (2026-12-16): budget 6,000,000 agent tokens, stop line 5,200,000.
 | 2026-12-16 | nav fix recheck (PASS; three should fixes) | 239,981 | 495,134 |
 | 2026-12-16 | A&P audit fixes review (PASS) | 243,008 | 738,142 |
 | 2026-12-16 | nav fix should fixes (builder) | 196,306 | 934,448 |
+| 2026-12-16 | ochem depth builder: reaction predictor, resonance, 3D viewer | 511,863 | 1,446,311 |
+| 2026-12-16 | NREMT fixes recheck (PASS) | 156,942 | 1,603,253 |
+| 2026-12-16 | ochem depth review (BLOCK: resonance pairs, neopentyl, solvents) | 299,002 | 1,902,255 |
