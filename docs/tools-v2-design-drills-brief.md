@@ -258,3 +258,31 @@ neighbours. Fixed now, since "−200" next to "0" read as "−2000":
 The sweep now checks every setup and results chart: no two texts collide (side by side on one row at least 4 px
 apart, otherwise no ink overlap; each line of a two line label on its own) and a word on a box stays inside it. It
 fails on the old code (experiments 12 and 13); 360 (3552), 390 (3552) and 768 (3522) pass, 0 failed.
+
+## Practice depth (2026-12-16)
+
+Owner rule "Depth, not just breadth" (builder brief). The depth audit found 16 experiments, so 16 problems per drill
+kind. This pass adds **26 quick experiments** (`data.quick` in `bio/data/tools/design-drills.json`), each a real lab
+experiment written as a spec (setup, independent and dependent variable, four kept variables, the groups, a
+directional alternative hypothesis, a hypothesis about something not measured, a "prove" claim). `ApBioDesignGen.build`
+(top of `bio/assets/tools/design-drills.js`, pure) turns a spec into a scenario with only the **Variables** and the
+**Null and alternative hypotheses** drills (three of the four kept variables in the options, order fixed by the id).
+They follow the 16 authored experiments in the same Experiment list, marked "(variables and hypotheses)"; each shows a
+short group sketch (one tray per level), the setup text open, and no results switch (no data). With the Drills filter on
+a kind they lack, a note sends the student to experiments 1 to 16. Record ids `design-drills:quick-<id>:<row>`. Units
+gate them like the authored ones (`requires`).
+
+Experiments: catalase and temperature, amylase and pH, yeast and sucrose, Elodea and lamp distance, potato and salt,
+Daphnia and caffeine, barley and gibberellin, coleoptiles and auxin, isopods and light, radish and salt, duckweed and
+detergent, antibiotic disks, fruit fly development, cricket chirps, leaf disks and light color, potometer and wind, brine
+shrimp and salinity, planarian regeneration, corn and nitrogen, mealworm respiration, bread mold and humidity, lactase
+amount, bean beetle hosts, tadpoles and thyroxine, beet membranes and ethanol, wheat seedlings and side light.
+
+Pool size per kind: Variables 42 (16 + 26), Null and alternative 42 (16 + 26); Controls, Claim evidence reasoning and
+Prediction and mechanism stay 16: each needs an authored control, paragraph and mechanism per experiment (writing, left
+for a later pass). The content check (`checkQuick` in `scripts/lib/apbio-tool-checks/design-drills.mjs`) builds every
+spec with the page's own code and checks options, keys, the null slots, the alternative (states an effect), positions
+in explanations, dashes, and the right option being the longest (42% of rows, limit 50%).
+
+Checks: sweep at 390 and 1440 light and dark now walks all 42 experiments (quick ones: 3 drills, no results switch,
+setup open, drawing text at least 11 px, nothing cut).
