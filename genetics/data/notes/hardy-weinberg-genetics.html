@@ -1,0 +1,52 @@
+<p>A ranger takes blood from 400 wild horses. One protein gene has two codominant alleles, <i>S</i> and <i>F</i>, and a gel shows all three genotypes: 148 <i>SS</i>, 164 <i>SF</i> and 88 <i>FF</i> (invented data). Up to now you have predicted the offspring of two parents. Here nobody knows the parents. The question is about the whole herd: how common is each allele, and do the genotypes look as if the horses mate at random?</p>
+
+<h2>Count the alleles</h2>
+<p>An <b>allele frequency</b> is the share of all copies of a gene that are one allele. A <b>genotype frequency</b> is the share of individuals with one genotype. The 400 horses hold 800 copies. All the copies in a population make up its <b>gene pool</b>.</p>
+<p>Each <i>SS</i> horse has two copies of <i>S</i> and each <i>SF</i> horse has one:</p>
+<p>$$p = \frac{2 \times 148 + 164}{800} = \frac{460}{800} = 0.575$$</p>
+<p>The frequency of <i>F</i> is $q = 1 - 0.575 = 0.425$. This is plain counting. It assumes nothing about how the horses mate, so it is the method to use whenever you can tell all the genotypes apart.</p>
+
+<h2>What random mating predicts</h2>
+<p>Suppose mates pair up without regard to this gene. That is <b>random mating</b>. Then each foal is two draws from the gene pool, one through the egg and one through the sperm, and you multiply as in any cross.</p>
+<figure id="fig-square" data-fig="hardy-weinberg-genetics-square"><figcaption>A cross square for a whole population. The sides are allele frequencies, and the areas are genotype frequencies.</figcaption></figure>
+<p>$$p^2 + 2pq + q^2 = 1$$</p>
+<p>These are the <b>Hardy-Weinberg</b> proportions. One round of random mating produces them, and they then stay the same from generation to generation as long as the population is very large and there is no selection, mutation or migration. Dominance is not in the list. A dominant allele does not become more common because it is dominant.</p>
+
+<h2>Testing the fit</h2>
+<div class="worked">
+<p><b>Worked problem: do the horses fit?</b></p>
+<p><b>1. Expected frequencies.</b> $p^2 = 0.3306$, $2pq = 0.4888$, $q^2 = 0.1806$.</p>
+<p><b>2. Expected counts.</b> Times 400: 132.25 <i>SS</i>, 195.5 <i>SF</i>, 72.25 <i>FF</i>.</p>
+<p><b>3. Chi-square.</b> $\frac{(148 - 132.25)^2}{132.25} + \frac{(164 - 195.5)^2}{195.5} + \frac{(88 - 72.25)^2}{72.25} = 1.88 + 5.08 + 3.43 = 10.4$.</p>
+<p><b>4. Degrees of freedom.</b> Three classes, minus 1, minus 1 more because $p$ was estimated from these same horses: 1. The critical value at the 0.05 level is 3.841.</p>
+<p><b>5. Conclusion.</b> 10.4 is larger, so reject Hardy-Weinberg. There are fewer heterozygotes than random mating predicts. The horses may belong to two herds that rarely mix.</p>
+</div>
+<p>Why does an estimated frequency cost a degree of freedom? You built the expected counts so that their allele frequencies match the sample exactly. That forces the fit to look better than it should, so you must ask for less deviation before you reject. A 1:2:1 test in an F<sub>2</sub> has 2 degrees of freedom because that ratio comes from Mendel's rules, not from the data.</p>
+
+<h2>When heterozygotes are hidden</h2>
+<p>With a recessive condition you see two groups, not three. Unaffected people may be <i>AA</i> or <i>Aa</i>, so you cannot count alleles. The one genotype you can recognize is <i>aa</i>. If the population is in Hardy-Weinberg proportions, its frequency is $q^2$, and $q$ is the square root.</p>
+<p>MCAD deficiency, a recessive condition in using fat for energy, affects about 1 in 17,000 people in the United States. So $q = \sqrt{1/17000} = 0.0077$, or 1 in 130. Carriers are $2pq = 0.0152$, about 1 in 66. There are some 260 carriers for each affected person. This is true of every rare recessive allele: nearly all copies sit in heterozygotes.</p>
+<figure id="fig-curves" data-fig="hardy-weinberg-genetics-curves"><figcaption>At the left, where the recessive allele is rare, heterozygotes far outnumber recessive homozygotes.</figcaption></figure>
+<p>Compare the two methods on the horses. The square root of the <i>FF</i> share gives $\sqrt{88/400} = 0.47$, but the count is 0.425. The square root is wrong here because this herd does not fit Hardy-Weinberg. Use it only when you must, and say that you are assuming random mating.</p>
+
+<h2>Couples, with and without family history</h2>
+<div class="worked">
+<p><b>Worked problem.</b> Biotinidase deficiency is autosomal recessive and affects about 1 in 60,000 newborns. A healthy woman has a brother with it. Her partner is unrelated and has no family history. What is the chance that their child is affected?</p>
+<p><b>1. Her, from the pedigree.</b> Both her parents are carriers, and she is unaffected: 2/3.</p>
+<p><b>2. Him, from the population.</b> $q = \sqrt{1/60000} = 0.00408$. Carriers are $2pq = 0.0081$, about 1 in 123.</p>
+<p><b>3. Child.</b> $\frac{2}{3} \times \frac{1}{123} \times \frac{1}{4} = \frac{1}{738}$.</p>
+<p><b>4. Compare.</b> With no family history on either side, the chance is $\frac{1}{123} \times \frac{1}{123} \times \frac{1}{4}$, about 1 in 60,000, which is where we started. Her family history raises the chance about 80 times, and it is still small.</p>
+</div>
+<p>One detail: he is known to be unaffected, so his exact chance is $\frac{2pq}{1 - q^2}$. For a rare allele this hardly differs from $2pq$. For a common one it does, so divide.</p>
+
+<h2>X-linked genes and three alleles</h2>
+<p><b>X-linked.</b> A male has one X, so the share of affected males <b>is</b> $q$. No square root, and no assumption. Among females the recessive phenotype has frequency $q^2$. X-linked ichthyosis, a skin condition, is found in 1 in 2,500 to 1 in 6,000 males. Take the lower figure. Then $q$ is 1/6,000, about 1 in 3,000 females is a carrier, and an affected female is expected once in 36 million.</p>
+<p><b>Three alleles.</b> With frequencies $p$, $q$ and $r$, the homozygotes are $p^2$, $q^2$ and $r^2$, and the heterozygotes are $2pq$, $2pr$ and $2qr$. To count one allele, take its homozygotes twice and every heterozygote that has it once. A test has 6 classes and 2 estimated frequencies, so $6 - 1 - 2 = 3$ degrees of freedom.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Taking a square root when you can count.</b> If all genotypes are visible, count.</li>
+<li><b>Using 2 degrees of freedom.</b> For two alleles with $p$ estimated from the sample, it is 1.</li>
+<li><b>Calling the disease frequency $q$.</b> For a recessive autosomal condition it is $q^2$.</li>
+<li><b>Saying that the test proves random mating.</b> A good fit means no departure was found. Some causes leave little trace in one sample.</li>
+</ul>

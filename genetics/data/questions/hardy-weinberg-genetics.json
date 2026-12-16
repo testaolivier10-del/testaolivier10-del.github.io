@@ -1,0 +1,950 @@
+{
+ "stimuli": {
+  "hardy-weinberg-genetics-s1": {
+   "kind": "quantitative",
+   "title": "An enzyme gene in limpets",
+   "invented": true,
+   "text": "A gene in a shore limpet has two codominant alleles, <i>A</i> and <i>B</i>, so all three genotypes can be read from a gel. Critical values at the 0.05 level: 3.841 for 1 degree of freedom, 5.991 for 2.",
+   "table": {
+    "caption": "Genotypes of 500 limpets from one shore (invented data for practice)",
+    "cols": [
+     "Genotype",
+     "Limpets"
+    ],
+    "rows": [
+     [
+      "<i>AA</i>",
+      "192"
+     ],
+     [
+      "<i>AB</i>",
+      "216"
+     ],
+     [
+      "<i>BB</i>",
+      "92"
+     ]
+    ]
+   }
+  },
+  "hardy-weinberg-genetics-s2": {
+   "kind": "quantitative",
+   "title": "Three alleles of one blood protein gene",
+   "invented": true,
+   "text": "Alpha-1 antitrypsin protects the lungs. Its gene has several alleles; three are typed here. <i>M</i> gives a typical level of the protein, <i>S</i> a lower one and <i>Z</i> very little. All six genotypes can be told apart.",
+   "table": {
+    "caption": "Genotypes of 1,000 blood donors (invented data for practice)",
+    "cols": [
+     "Genotype",
+     "Donors"
+    ],
+    "rows": [
+     [
+      "<i>MM</i>",
+      "860"
+     ],
+     [
+      "<i>MS</i>",
+      "95"
+     ],
+     [
+      "<i>MZ</i>",
+      "38"
+     ],
+     [
+      "<i>SS</i>",
+      "3"
+     ],
+     [
+      "<i>SZ</i>",
+      "3"
+     ],
+     [
+      "<i>ZZ</i>",
+      "1"
+     ]
+    ]
+   }
+  },
+  "hardy-weinberg-genetics-s3": {
+   "kind": "quantitative",
+   "title": "Cinnamon pheasants",
+   "invented": true,
+   "text": "In birds, males are <i>ZZ</i> and females are <i>ZW</i>. In this flock, cinnamon feathers are recessive, and the gene is on the Z chromosome with no copy on the W. Birds mate at random for this gene.",
+   "table": {
+    "caption": "Feather color of 600 adult pheasants (invented data for practice)",
+    "cols": [
+     "Sex",
+     "Brown",
+     "Cinnamon",
+     "Total"
+    ],
+    "rows": [
+     [
+      "Hens (<i>ZW</i>)",
+      "216",
+      "84",
+      "300"
+     ],
+     [
+      "Cocks (<i>ZZ</i>)",
+      "277",
+      "23",
+      "300"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-hardy-weinberg-genetics-1",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the frequency of allele <i>A</i> in this sample?",
+   "stimulus": "hardy-weinberg-genetics-s1",
+   "why": {
+    "correct": "Count copies. Each <i>AA</i> limpet has two and each <i>AB</i> has one: $\\frac{2 \\times 192 + 216}{2 \\times 500} = \\frac{600}{1000} = 0.60$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "alleleFreq",
+     "args": [
+      192,
+      216,
+      92
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        192,
+        500
+       ]
+      },
+      "why": "That is the frequency of the <i>AA</i> genotype. Allele <i>A</i> is also in the heterozygotes, so add their copies."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        408,
+        500
+       ]
+      },
+      "why": "That is the share of limpets that carry <i>A</i>. Count copies instead, out of $2 \\times 500$."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          192,
+          500
+         ]
+        },
+        0.5
+       ]
+      },
+      "why": "You took a square root. Every genotype is visible here, so count alleles; the square root would assume Hardy-Weinberg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-2",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many <i>AB</i> limpets does Hardy-Weinberg predict in a sample of 500?",
+   "stimulus": "hardy-weinberg-genetics-s1",
+   "why": {
+    "correct": "With $p = 0.6$ and $q = 0.4$, $2pq = 2 \\times 0.6 \\times 0.4 = 0.48$, and $0.48 \\times 500 = 240$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      500,
+      {
+       "fn": "hw",
+       "args": [
+        {
+         "fn": "alleleFreq",
+         "args": [
+          192,
+          216,
+          92
+         ]
+        }
+       ],
+       "pick": "Aa"
+      }
+     ]
+    },
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        500,
+        {
+         "fn": "mul",
+         "args": [
+          0.6,
+          0.4
+         ]
+        }
+       ]
+      },
+      "why": "You left out the 2. A heterozygote can get <i>A</i> from either parent."
+     },
+     {
+      "value": 250,
+      "why": "Half is what a cross of two heterozygotes gives. In a population the share is $2pq$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-3",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Calculate chi-square for the fit to Hardy-Weinberg proportions.",
+   "stimulus": "hardy-weinberg-genetics-s1",
+   "why": {
+    "correct": "Expected: 180, 240 and 80. $\\frac{12^2}{180} + \\frac{24^2}{240} + \\frac{12^2}{80} = 0.8 + 2.4 + 1.8 = 5.0$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hwChiSquare",
+     "args": [
+      [
+       192,
+       216,
+       92
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         192,
+         216,
+         92
+        ],
+        [
+         1,
+         2,
+         1
+        ]
+       ]
+      },
+      "why": "You tested 1:2:1. That is the ratio from a cross of two heterozygotes. Here the expected counts come from $p = 0.6$."
+     },
+     {
+      "value": 2.4,
+      "why": "That is the heterozygote term alone. Add the terms for the two homozygotes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-4",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Chi-square for these data is 5.0. What is the right conclusion at the 0.05 level?",
+   "stimulus": "hardy-weinberg-genetics-s1",
+   "why": {
+    "correct": "Three genotype classes, minus 1, minus 1 for the estimated allele frequency, leaves 1 degree of freedom. The critical value is 3.841.",
+    "options": [
+     "Right: the heterozygotes are too few for chance alone to be a good explanation.",
+     "Two degrees of freedom forgets that <i>p</i> was estimated from the same counts, which costs one more.",
+     "Hardy-Weinberg predicts 1:2:1 for $p = 0.5$. Here $p = 0.6$, so the expected counts are 180, 240 and 80.",
+     "The expected counts are built from the observed <i>p</i>, so the allele frequencies match by design. The test is about genotypes."
+    ]
+   },
+   "options": [
+    "Reject Hardy-Weinberg, because 5.0 is above 3.841 with 1 degree of freedom",
+    "Fail to reject, because 5.0 is below 5.991 with 2 degrees of freedom",
+    "Reject, because the three observed counts are not in a 1:2:1 ratio",
+    "Fail to reject, because allele <i>A</i> has the same frequency in both lists"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-5",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which finding would best explain the shortage of heterozygotes on this shore?",
+   "stimulus": "hardy-weinberg-genetics-s1",
+   "why": {
+    "correct": "Too few heterozygotes means that mates or samples are not a random mix. Hidden groups are the first thing to check.",
+    "options": [
+     "Right: pooling two groups always gives fewer heterozygotes than the pooled allele frequency predicts.",
+     "The alleles are codominant, and each genotype has its own pattern on the gel.",
+     "A rare allele lowers the expected number too. The count is low compared with that expectation.",
+     "A sample of 500 easily holds 240. Chance could move the count, but the test says not by this much."
+    ]
+   },
+   "options": [
+    "The sample mixes two groups with different allele frequencies",
+    "Allele <i>A</i> is dominant, so some heterozygotes were counted as <i>AA</i>",
+    "Allele <i>B</i> is the rarer one, so few limpets can be heterozygous",
+    "The sample is 500 limpets, too small to contain 240 heterozygotes"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-6",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the frequency of allele <i>S</i>?",
+   "stimulus": "hardy-weinberg-genetics-s2",
+   "why": {
+    "correct": "Copies of <i>S</i>: $2 \\times 3$ from <i>SS</i>, 95 from <i>MS</i> and 3 from <i>SZ</i>, which is 104. Out of 2,000 copies: $\\frac{104}{2000} = 0.052$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          3
+         ]
+        },
+        95,
+        3
+       ]
+      },
+      2000
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          95,
+          3,
+          3
+         ]
+        },
+        1000
+       ]
+      },
+      "why": "That is the share of donors who carry <i>S</i>. Count copies, out of 2,000, and count <i>SS</i> twice."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.003,
+        0.5
+       ]
+      },
+      "why": "You took the square root of the <i>SS</i> frequency. All genotypes are visible, so count copies."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        101,
+        2000
+       ]
+      },
+      "why": "You counted each <i>SS</i> donor once. A homozygote has two copies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-7",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What fraction of all copies of <i>Z</i> in this sample are in heterozygotes?",
+   "stimulus": "hardy-weinberg-genetics-s2",
+   "why": {
+    "correct": "<i>Z</i> copies: 2 in the <i>ZZ</i> donor, 38 in <i>MZ</i> and 3 in <i>SZ</i>. That is 43, and $\\frac{41}{43} = 0.95$ are in heterozygotes. A rare allele is almost always paired with a different one."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      41,
+      43
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        41,
+        1000
+       ]
+      },
+      "why": "That is the share of donors who are <i>Z</i> heterozygotes. The question asks about copies of <i>Z</i>."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        38,
+        43
+       ]
+      },
+      "why": "Both <i>MZ</i> and <i>SZ</i> are heterozygous, so add the 3 <i>SZ</i> copies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-8",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "With Hardy-Weinberg proportions, how many of 1,000 donors would be <i>MZ</i>? The allele frequencies are <i>M</i> 0.9265, <i>S</i> 0.052 and <i>Z</i> 0.0215.",
+   "stimulus": "hardy-weinberg-genetics-s2",
+   "why": {
+    "correct": "Each pair of different alleles has its own $2 \\times$ product: $2 \\times 0.9265 \\times 0.0215 = 0.0398$, so about 40 donors. The 38 seen are close."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      2,
+      0.9265,
+      0.0215
+     ]
+    },
+    "tol": 0.6,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1000,
+        0.9265,
+        0.0215
+       ]
+      },
+      "why": "A heterozygote forms in two ways: <i>M</i> from the mother and <i>Z</i> from the father, or the reverse. Multiply by 2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-9",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "You test all six genotype classes against Hardy-Weinberg. How many degrees of freedom are there?",
+   "stimulus": "hardy-weinberg-genetics-s2",
+   "why": {
+    "correct": "Degrees of freedom are classes minus 1 minus the number of independent values estimated from the data: $6 - 1 - 2 = 3$.",
+    "options": [
+     "Right: once <i>M</i> and <i>S</i> are estimated, <i>Z</i> is fixed, so two frequencies are estimated.",
+     "One is the value for two alleles, with 3 classes and 1 estimated frequency.",
+     "That would hold if the expected ratio came from outside. Here the allele frequencies come from the same data.",
+     "The three frequencies add to 1, so the third one is not estimated separately."
+    ]
+   },
+   "options": [
+    "3, from 6 classes minus 1 minus 2 estimated allele frequencies",
+    "1, because a Hardy-Weinberg test has 1 degree of freedom",
+    "5, from 6 classes minus 1, as in a test of a Mendelian ratio",
+    "2, from 6 classes minus 1 minus 3 estimated allele frequencies"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-10",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Use the hens alone. What is the frequency of the cinnamon allele?",
+   "stimulus": "hardy-weinberg-genetics-s3",
+   "why": {
+    "correct": "A hen has one Z, so each cinnamon hen is one copy of the allele: $\\frac{84}{300} = 0.28$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      84,
+      300
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          84,
+          300
+         ]
+        },
+        0.5
+       ]
+      },
+      "why": "The square root is for a genotype with two copies. A hen has one Z, so her phenotype shows her only allele."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        107,
+        600
+       ]
+      },
+      "why": "That is the share of cinnamon birds of both sexes. Hens and cocks have different numbers of Z chromosomes, so do not pool their phenotypes."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        84,
+        600
+       ]
+      },
+      "why": "Each hen has one Z, so 300 hens hold 300 copies, not 600."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-11",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "From the hens' value of 0.28, what fraction of cocks should carry the allele without showing it?",
+   "stimulus": "hardy-weinberg-genetics-s3",
+   "why": {
+    "correct": "Brown cocks that carry cinnamon are heterozygous: $2pq = 2 \\times 0.72 \\times 0.28 = 0.40$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hw",
+     "args": [
+      0.72
+     ],
+     "pick": "Aa"
+    },
+    "mistakes": [
+     {
+      "value": 0.28,
+      "why": "That is the allele frequency. A carrier cock has one copy of each allele, so use $2pq$."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.28,
+        0.28
+       ]
+      },
+      "why": "That is $q^2$, the cinnamon cocks."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.28,
+        0.72
+       ]
+      },
+      "why": "Multiply by 2: the cinnamon allele can come from either parent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-12",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which of these statements rests on the assumption of random mating?",
+   "stimulus": "hardy-weinberg-genetics-s3",
+   "why": {
+    "correct": "Counting alleles needs no assumption. Going from allele frequencies to genotype frequencies, or back by a square root, does.",
+    "options": [
+     "Right: squaring the allele frequency assumes that the two alleles in a cock come together at random.",
+     "That is a plain count of 84 alleles among 300. It needs no assumption about mating.",
+     "A son gets his mother's only Z. That is inheritance, and holds for any mating pattern.",
+     "She has one Z, and it carries brown. Her phenotype settles it."
+    ]
+   },
+   "options": [
+    "About 8% of cocks should be cinnamon, because 0.28² is 0.078",
+    "The cinnamon allele has a frequency of 0.28 among the hens",
+    "A cinnamon hen passes her allele to each of her sons",
+    "A brown hen has no copy of the cinnamon allele"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-13",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why is cinnamon over three times as common in hens as in cocks?",
+   "stimulus": "hardy-weinberg-genetics-s3",
+   "why": {
+    "correct": "With $q = 0.28$, the expected shares are 0.28 for hens and $0.28^2 = 0.078$ for cocks, a ratio of $1/q$.",
+    "options": [
+     "Right: the chance is $q$ for a hen and $q^2$ for a cock.",
+     "The allele frequency is the same in both sexes here. The number of copies per bird differs.",
+     "Dominance compares two alleles. A hen has one, so the question does not arise.",
+     "Her Z comes from her father. Her mother gives her the W, which has no copy."
+    ]
+   },
+   "options": [
+    "A hen shows it with one copy; a cock needs two",
+    "Hens have the allele at a higher frequency than cocks",
+    "The cinnamon allele acts as a dominant one in hens",
+    "A hen gets a copy of the gene from each of her parents"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-14",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a large cattle breed that mates at random, 4 calves in every 10,000 are born hairless, a recessive trait. How many carriers would you expect among 10,000 calves?",
+   "why": {
+    "correct": "$q^2 = 0.0004$, so $q = 0.02$ and $p = 0.98$. Carriers: $2 \\times 0.98 \\times 0.02 = 0.0392$, or 392 of 10,000. That is 98 carriers for each hairless calf."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      10000,
+      {
+       "fn": "hwCarrier",
+       "args": [
+        0.0004
+       ]
+      }
+     ]
+    },
+    "tol": 10,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "That is $q$ times 10,000. Carriers are $2pq$."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        10000,
+        2,
+        0.0004,
+        0.9996
+       ]
+      },
+      "why": "You used 0.0004 as the allele frequency. It is the frequency of the homozygotes, $q^2$, so take the square root first."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-15",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A healthy man has a sister with an autosomal recessive condition; their parents are healthy. His partner is unrelated, with no family history, and 1 in 60 healthy people in her population are carriers. Write the setup for the chance that their first child is affected, then give the answer.",
+   "why": {
+    "correct": "He is healthy with two carrier parents, so he is a carrier with chance $\\frac{2}{3}$. She has the population chance, $\\frac{1}{60}$. Two carriers have an affected child with chance $\\frac{1}{4}$: $\\frac{2}{3} \\times \\frac{1}{60} \\times \\frac{1}{4} = \\frac{1}{360}$."
+   },
+   "setup": {
+    "answer": "2/3 * 1/60 * 1/4",
+    "then": {
+     "from": {
+      "fn": "product",
+      "args": [
+       "2/3",
+       "1/60",
+       "1/4"
+      ]
+     }
+    },
+    "mistakes": [
+     {
+      "expr": "1/2 * 1/60 * 1/4",
+      "why": "He is known to be unaffected, which rules out one of the four outcomes. His chance of being a carrier is 2/3."
+     },
+     {
+      "expr": "1/60 * 1/60 * 1/4",
+      "why": "That is a couple with no family history. He has an affected sister, so his chance is 2/3."
+     },
+     {
+      "expr": "2/3 * 1/60",
+      "why": "That is the chance that both are carriers. Multiply by 1/4 for an affected child."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-16",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a wild population of corn snakes, 4% lack black pigment, a recessive trait. Mating is random. You catch a snake with black pigment. What is the chance that it is a carrier?",
+   "why": {
+    "correct": "$q = \\sqrt{0.04} = 0.2$. Carriers are $2 \\times 0.8 \\times 0.2 = 0.32$ of all snakes, and pigmented snakes are 0.96 of them. $\\frac{0.32}{0.96} = \\frac{1}{3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "hwCarrierUnaffected",
+     "args": [
+      0.04
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.32,
+      "why": "That is the share of carriers among all snakes. You know that this one has pigment, so divide by 0.96."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "2/3 is for the offspring of two carriers. This snake comes from a population, so use $2pq$ over the pigmented share."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-17",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which of these can you find the allele frequency without assuming Hardy-Weinberg?",
+   "why": {
+    "correct": "If each genotype can be recognized, counting is enough. If heterozygotes are hidden, the only route is the square root, and it assumes Hardy-Weinberg.",
+    "options": [
+     "Right: with every genotype visible, you count copies.",
+     "Carriers look like the other homozygote, so you need $\\sqrt{q^2}$, which assumes Hardy-Weinberg.",
+     "The colored plants hide two genotypes. The square root of the white share assumes random mating.",
+     "Taking the square root of the <i>ii</i> share assumes that alleles pair at random."
+    ]
+   },
+   "options": [
+    "80 moose typed by a DNA test that shows all genotypes",
+    "The share of newborns with a recessive metabolic condition",
+    "The share of white-flowered plants, when white is recessive",
+    "The share of people with type O blood, the <i>ii</i> genotype"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-18",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A dominant allele for spotted shells has a frequency of 0.1 in a snail population that stays in Hardy-Weinberg equilibrium. What should you see in ten generations?",
+   "why": {
+    "correct": "In equilibrium neither allele nor genotype frequencies change. Dominance affects what you see, not how the frequency moves.",
+    "options": [
+     "Right: the allele stays at 0.1, and $1 - 0.9^2 = 0.19$ show it.",
+     "A 3:1 ratio comes from a cross of two heterozygotes. A population has its own allele frequencies.",
+     "Dominance says how a heterozygote looks. It does not make an allele spread.",
+     "Being rare does not push an allele down. With no force acting, its frequency stays put."
+    ]
+   },
+   "options": [
+    "About 19% spotted snails, the same as now",
+    "About 75% spotted snails, a 3:1 ratio",
+    "More spotted snails, since the allele is dominant",
+    "Fewer spotted snails, since the allele is rare"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-19",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which conditions must hold for a gene to stay in Hardy-Weinberg equilibrium? Select all that apply.",
+   "why": {
+    "correct": "The model assumes random mating, no selection, no mutation, no migration and a very large population. It says nothing about which allele is common or dominant.",
+    "options": [
+     "True: genotype frequencies are built by pairing alleles at random.",
+     "True: otherwise some alleles are passed on more than others.",
+     "Any frequencies will do. With 0.9 and 0.1 the proportions are 0.81, 0.18 and 0.01.",
+     "A dominant allele can be rare. Dominance is not part of the model.",
+     "That holds for $p = 0.5$. In general the share is $2pq$."
+    ]
+   },
+   "options": [
+    "Mates pair at random with respect to this gene",
+    "The three genotypes survive and reproduce equally well",
+    "The two alleles are equally common in the population",
+    "The dominant phenotype is the more common one",
+    "Heterozygotes make up half of the population"
+   ],
+   "correct": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-20",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two valleys hold equal numbers of wild goats. One allele has a frequency of 0.9 in the first valley and 0.1 in the second, and each valley is in Hardy-Weinberg proportions. Someone pools the two samples. What fraction of the pooled goats are heterozygous?",
+   "why": {
+    "correct": "Each valley has $2 \\times 0.9 \\times 0.1 = 0.18$ heterozygotes, so the pool does too. The pooled allele frequency is 0.5, which would predict 0.50. The shortage comes from mixing two groups."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       {
+        "fn": "hw",
+        "args": [
+         0.9
+        ],
+        "pick": "Aa"
+       },
+       {
+        "fn": "hw",
+        "args": [
+         0.1
+        ],
+        "pick": "Aa"
+       }
+      ]
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is what $2pq$ predicts from the pooled frequency. The goats were not mating as one group, so use each valley's own value."
+     },
+     {
+      "value": 0.36,
+      "why": "You added the two valleys. Each is half of the pool, so take the average."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-hardy-weinberg-genetics-21",
+   "unit": "population-quantitative",
+   "topic": "hardy-weinberg-genetics",
+   "type": "order",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of a Hardy-Weinberg test in order.",
+   "why": {
+    "correct": "Allele frequency first, then genotype frequencies, then counts. Chi-square always uses counts, and one degree of freedom is lost for the estimated frequency."
+   },
+   "options": [
+    "Count the copies of one allele and divide by twice the number of individuals",
+    "Work out $p^2$, $2pq$ and $q^2$",
+    "Multiply each by the sample size to get the expected counts",
+    "Add (observed − expected)² / expected over the three classes",
+    "Compare the sum with 3.841, the critical value for 1 degree of freedom"
+   ]
+  }
+ ]
+}
