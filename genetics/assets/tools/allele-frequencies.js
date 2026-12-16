@@ -17,6 +17,7 @@
   function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
   function dark(){ return document.documentElement.getAttribute('data-theme') === 'dark'; }
   function f2(v){ return v.toFixed(2); }
+  function q2(p){ return (1 - f2(p)).toFixed(2); } // so that the p and q on the screen add up to 1
   function nb(t){ return t.replace(/(\d) × /g, '$1 × ').replace(/ = /g, ' = '); }
   function numOf(raw){ raw = String(raw || '').trim(); if(!raw) return null; var v = window.GenQuestions.parseNumber(raw); return v == null || !isFinite(v) ? null : /%\s*$/.test(raw) ? v / 100 : v; }
 
@@ -126,11 +127,15 @@
       if(st.gen >= GENS){ after(0); return; }
       go1(Math.min(k, GENS - st.gen)); showLine();
     }
-    // a short phone: scroll just enough to see the line move, never past the cards
+    // a short phone, or one on its side: scroll just enough to see the line move, never past the cards
     function showLine(){
-      if(window.innerWidth > 640) return;
+      if(window.innerWidth > 640 && window.innerHeight > 540) return;
+      toShow(graph, signs);
+    }
+    // scrolls until el's foot is on the screen, but never takes keep off it
+    function toShow(el, keep){
       var top = s.root.querySelector('.ls-bar'), h = top && /sticky|fixed/.test(getComputedStyle(top).position) ? top.getBoundingClientRect().bottom : 0;
-      var d = Math.min(graph.getBoundingClientRect().bottom + 6 - window.innerHeight, signs.getBoundingClientRect().top - h - 6);
+      var d = Math.min(el.getBoundingClientRect().bottom + 6 - window.innerHeight, keep.getBoundingClientRect().top - h - 6);
       if(d > 4) window.scrollBy({ top: d, behavior: K.reduced() ? 'auto' : 'smooth' });
     }
     function paintBar(){ bar.querySelector('.is-pri').textContent = st.gen >= GENS ? 'New flock' : 'Next generation'; bar.querySelector('[data-k="10"]').setAttribute('aria-disabled', String(st.gen >= GENS)); }
@@ -172,13 +177,20 @@
     /* ================================================================ layout */
     var G = null, dpr = 1, font = 'sans-serif', SL = [];
     function narrow(){ return window.innerWidth < 1000; }
+    /* Test yourself below 1000 px: the picture stands under the verdict, so the student sees it answer; the six lines
+       stand over the choices they decide. Otherwise both are on the stage. */
+    function seat(only){
+      var f = S.q && narrow() ? card.querySelector('.af-form') : null, so = f && card.querySelector('.af-sol');
+      if(f && only){ if(graph.parentNode !== card) card.insertBefore(graph, f); } else if(graph.parentNode !== stage) stage.insertBefore(graph, cause.el);
+      if(f && !only){ if(scene.parentNode !== card) card.insertBefore(scene, so); } else if(scene.parentNode !== stage) stage.insertBefore(scene, head.el.nextSibling);
+    }
     function layout(force){
       if(stage.hidden || !scene.isConnected) return;
       var ph = window.innerWidth < 1000, only = S.q && S.q.p.type === 'name';
-      scene.hidden = only; graph.hidden = !!S.q && !only;
+      seat(only); scene.hidden = only; graph.hidden = !!S.q && !only;
       // a phone: the graph right under the picture, so the line that moves is on the screen; the settings follow it
       var phone = window.innerWidth <= 640, side = !phone && ph && window.innerHeight <= 540;
-      if((ctl.previousSibling === graph) !== phone) stage.insertBefore(phone ? graph : ctl, phone ? ctl : graph);
+      if(graph.parentNode === stage && (ctl.previousSibling === graph) !== phone) stage.insertBefore(phone ? graph : ctl, phone ? ctl : graph);
       scene.style.height = ph ? (phone ? (S.q ? 300 : 330) : side ? (S.q ? 300 : 272) : 400) + 'px' : '';
       lines();
       if(only) return;
@@ -289,7 +301,7 @@
       if(signs.getAttribute('data-k') !== key){ signs.setAttribute('data-k', key); signs.innerHTML = ''; list.forEach(function(x){ var d = el('div', 'af-card'); d.appendChild(iconOf(x.i[0], x.i[1])); d.appendChild(el('span', 'af-ct', '<span class="af-cn"></span><b></b><span class="af-ce"></span>')); signs.appendChild(d); }); }
       list.forEach(function(x, i){ var d = signs.children[i]; function set(s1, h){ var y = d.querySelector(s1); if(y.innerHTML !== String(h)) y.innerHTML = h; y.hidden = h === ''; } set('.af-cn', x.a); set('b', x.b); set('.af-ce', (x.w ? '<em>fitness ' + x.w + '</em>' : x.e || '')); });
       // the gene pool
-      var hideP = hid || (q && ((q.p.type === 'count' && !q.done))); pool.hidden = hideP; pool.querySelector('.af-pb').innerHTML = '<i>B</i> p = ' + f2(p); pool.querySelector('.af-pq').innerHTML = '<i>W</i> q = ' + f2(1 - p); pool.querySelector('.af-bar2 i').style.width = (p * 100).toFixed(2) + '%';
+      var hideP = hid || (q && ((q.p.type === 'count' && !q.done))); pool.hidden = hideP; pool.querySelector('.af-pb').innerHTML = '<i>B</i> p = ' + f2(p); pool.querySelector('.af-pq').innerHTML = '<i>W</i> q = ' + q2(p); pool.querySelector('.af-bar2 i').style.width = (p * 100).toFixed(2) + '%';
     }
 
     /* ================================================================ the graph */
@@ -332,11 +344,11 @@
       cause.set(L);
     }
     function takeaway(){
-      var t = st.tab, q = 1 - st.p;
+      var t = st.tab, q = 1 - st.p, qt = q2(st.p);
       var l = t === 'drift' ? st.runs.filter(function(r){ return r.pts.length > GENS; }).map(function(r){ return r.pts[GENS]; }) : []; if(l.length >= 10){ l = l.concat(st.gen >= GENS ? [st.p] : []); var lost = l.filter(function(v){ return v <= 0 || v >= 1; }).length; return lost + ' of ' + l.length + ' flocks of ' + st.N + ' ended with one allele only. ' + (!lost || st.N === 160 ? 'Larger flocks drift more slowly.' : 'Chance picked which one.'); }
       if(st.gen < GENS) return null;
       if(t === 'none') return 'Fifty generations and p is still ' + f2(st.p) + '. Nothing pushed it.';
-      if(t === 'select') return st.who === 'white' ? 'W is down to ' + f2(q) + ', but not gone: most of its copies are in gray birds, who lose nothing.' : st.who === 'both' ? (q < 0.005 ? 'W is gone or nearly gone. It shows in gray birds too, so every copy is exposed.' : 'W fell fast to ' + f2(q) + '. It shows in gray birds too, so every copy is exposed.') : 'Both alleles stay. Gray birds do best, so p rests near ' + f2(X.balance(fit())) + '.';
+      if(t === 'select') return st.who === 'white' ? 'W is down to ' + qt + ', but not gone: most of its copies are in gray birds, who lose nothing.' : st.who === 'both' ? (q < 0.005 ? 'W is gone or nearly gone. It shows in gray birds too, so every copy is exposed.' : 'W fell fast to ' + qt + '. It shows in gray birds too, so every copy is exposed.') : 'Both alleles stay. Gray birds do best, so p rests near ' + f2(X.balance(fit())) + '.';
       if(t === 'migrate' && Math.abs(st.start - st.pm) < 0.001) return 'p began at the mainland’s ' + X.num(st.pm) + ', so newcomers change nothing.';
       if(t === 'migrate') return 'p moved ' + (Math.abs(st.p - st.pm) < 0.02 ? 'to' : 'toward') + ' the mainland’s ' + X.num(st.pm) + '. The gap closes by ' + X.num(st.m * 100) + '% each generation.';
       return st.p <= 0 || st.p >= 1 ? 'Only ' + (st.p >= 1 ? 'B' : 'W') + ' is left, and drift cannot bring the other allele back. Start a new flock.' : 'Chance moved p from ' + f2(st.pts[0]) + ' to ' + f2(st.p) + '. Run more flocks: each goes its own way.';
@@ -428,9 +440,10 @@
     }
     function openQ(){
       var q = S.q, p = q.p, TY = X.TYPES.filter(function(t){ return t.value === p.type; })[0];
+      stage.insertBefore(scene, head.el.nextSibling); stage.insertBefore(graph, cause.el); card.innerHTML = '';
       loadPic(); s.done(false, 'quiz'); s.task({ kicker: TY.label, title: nb(p.text), todo: p.todo }, 'quiz'); s.caption('', 'quiz');
       det.innerHTML = '<p class="bt-code">Problem code <b>' + q.seed + '</b> <a href="?seed=' + q.seed + (Z.type ? '&amp;type=' + Z.type : '') + '">Link to this problem</a></p>';
-      card.innerHTML = ''; s.root.classList.remove('af-done');
+      s.root.classList.remove('af-done');
       var form = el('form', 'af-form'), msg = el('div', 'af-msg'), sol = el('ol', 'af-sol'), act = el('div', 'af-act'), inputs = [], opts = [], chk = null;
       form.setAttribute('novalidate', ''); msg.setAttribute('role', 'status');
       if(p.options){ var ol = el('div', 'af-opts'); ol.setAttribute('role', 'group'); ol.setAttribute('aria-label', 'Answers'); p.options.forEach(function(o){ var b = el('button', 'af-ch', '<span>' + nb(o.t) + '</span>'); b.type = 'button'; b.setAttribute('data-id', o.id); b.addEventListener('click', function(){ if(!q.done && !b.disabled) answer(o.id, b); }); ol.appendChild(b); opts.push(b); }); form.appendChild(ol); }
@@ -440,7 +453,7 @@
         form.appendChild(row); chk = el('button', 'tk2-btn tk2-btn-pri af-check', 'Check'); chk.type = 'submit'; form.appendChild(chk);
       }
       var lad = s.hints({ hints: p.hints.map(nb), answer: { label: 'Show the answer', onShow: function(){ if(!q.done){ q.first = false; end(true); } return ''; } } });
-      [form, msg, lad.card, lad.row, sol, act].forEach(function(x){ card.appendChild(x); });
+      [form, msg, lad.card, lad.row, sol, act].forEach(function(x){ card.appendChild(x); }); layout(true);
       function answer(a, b){
         var v = X.grade(p, a); if(v.blank){ msg.innerHTML = '<div class="tk2-note is-info">' + v.why[0] + '</div>'; return; }
         if(q.first == null) q.first = v.ok; if(v.ok){ end(false); return; }
@@ -463,6 +476,8 @@
         // the picture answers too: the eggs hatch, the carriers are ringed, the push is played
         if(p.type === 'select' || p.type === 'migrate') go1(1); else { if(!K.reduced() && (p.type === 'expected' || p.type === 'carrier')){ st.birds.forEach(function(d, i){ if(p.type === 'expected' || d === 1) pops[i] = -SL[i].t * 2.4; }); run(); } cards(); paint(); aria(); }
         var f = msg.querySelector('.tk2-ok-t'); try{ f.focus({ preventScroll: true }); }catch(e){}
+        // below 1000 px: just enough scroll to see the picture answer under the verdict
+        if(scene.parentNode === card) toShow(scene, f);
       }
     }
     function focusTask(){ var t = s.root.querySelector('.ls-task-t'); if(t){ t.tabIndex = -1; try{ t.focus({ preventScroll: true }); }catch(e){} var tp = s.root.querySelector('.ls-dock'); if(narrow() && tp && tp.scrollIntoView) tp.scrollIntoView({ block: 'start', behavior: K.reduced() ? 'auto' : 'smooth' }); } }
