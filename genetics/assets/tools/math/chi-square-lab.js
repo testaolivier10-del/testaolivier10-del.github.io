@@ -50,7 +50,11 @@
   /* ---- words */
   // a p value as "about 27 in 100"
   function inWords(v){ return v < 0.001 ? 'fewer than 1 in 1,000' : v < 0.00995 ? 'about ' + Math.max(1, Math.round(v * 1000)) + ' in 1,000' : 'about ' + Math.round(v * 100) + ' in 100'; }
-  function pText(v){ return v < 0.001 ? '< 0.001' : v < 0.00995 ? v.toFixed(3) : v.toFixed(2); }
+  // close to 0.05 it keeps the digits that show which side of it p is on
+  function pText(v){
+    if(v >= 0.045 && v < 0.055) return Math.abs(v - 0.05) < 0.0005 ? v.toFixed(4) : v.toFixed(3);
+    return v < 0.001 ? '< 0.001' : v < 0.00995 ? v.toFixed(3) : v.toFixed(2);
+  }
   function num(x, d){ return String(+x.toFixed(d == null ? 2 : d)); }
 
   /* ---- problems */
@@ -99,7 +103,7 @@ q.text = 'You test ' + h(d) + '. What does each kind add to chi-square?';
       q.todo = 'The critical value for ' + d.df + (d.df === 1 ? ' degree' : ' degrees') + ' of freedom at the 0.05 level is ' + d.crit.toFixed(3) + '.';
       q.options = M.shuffle(r, [
         { id: 'fail', t: 'Fail to reject ' + h(d) + '. The counts are consistent with it.', ok: !d.reject, why: 'χ² is ' + d.chi.toFixed(2) + ', above ' + d.crit.toFixed(3) + '. A large chi-square is a poor fit.' },
-        { id: 'reject', t: 'Reject ' + h(d) + '. The miss is larger than chance would usually give.', ok: d.reject, why: 'χ² is ' + d.chi.toFixed(2) + ', below ' + d.crit.toFixed(3) + '. A miss of this size is common when the hypothesis is true.' },
+        { id: 'reject', t: 'Reject ' + h(d) + '. The miss is larger than chance would usually give.', ok: d.reject, why: 'χ² is ' + d.chi.toFixed(2) + ', below ' + d.crit.toFixed(3) + '. When the hypothesis is true, chance misses by this much or more in over 5 of 100 ears.' },
         { id: 'accept', t: 'Accept ' + h(d) + '. The counts prove that it is true.', ok: false, why: d.reject ? 'χ² is above ' + d.crit.toFixed(3) + ', so the counts do not fit. A test never proves a ratio either.' : 'It does fit, but other ratios close to ' + h(d) + ' would fit these counts too. A test never proves a ratio.' },
         { id: 'prove', t: 'Reject ' + h(d) + '. The counts prove that the true ratio is ' + d.obs.join(' : ') + '.', ok: false, why: d.reject ? 'You can reject ' + h(d) + ', but the test does not tell you which ratio is the true one.' : 'χ² is below ' + d.crit.toFixed(3) + ', and a test never proves a ratio.' }
       ]);
@@ -117,7 +121,7 @@ q.text = 'You test ' + h(d) + '. What does each kind add to chi-square?';
       ]).slice(0, 3);
       q.options = M.shuffle(r, [{ id: 'right', t: 'If ' + h(d) + ' is true, ' + w + ' ears would miss it by this much or more.', ok: true }].concat(wrong.map(function(o){ o.ok = false; return o; })));
       q.hints = ['The calculation begins by assuming that ' + h(d) + ' is true.', 'It counts the ears that chance puts this far out, or further.'];
-      q.solution = ['<b>Assume</b> that ' + h(d) + ' is true and count ear after ear.', '<b>Then</b> ' + w + ' of them would miss the expected counts by this much or more. ' + (d.reject ? 'That is rare enough to reject ' + h(d) + '.' : 'That is common, so you fail to reject ' + h(d) + '.')];
+      q.solution = ['<b>Assume</b> that ' + h(d) + ' is true and count ear after ear.', '<b>Then</b> ' + w + ' of them would miss the expected counts by this much or more. ' + (d.reject ? 'That is rare enough to reject ' + h(d) + '.' : 'That is not rare enough to reject it, so you fail to reject ' + h(d) + '.')];
     }
     return q;
   }

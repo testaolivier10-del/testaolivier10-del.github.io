@@ -67,7 +67,7 @@
     var hit = el('button', 'cs-hit'); hit.type = 'button'; hit.tabIndex = -1; hit.setAttribute('aria-hidden', 'true'); layer.el.appendChild(hit);
     hit.addEventListener('click', function(){ press(1); });
     var ctl = el('div', 'cs-ctl'), cause = K.cause({ label: 'What this ear says' }), live = el('p', 'tk2-sr'); live.setAttribute('aria-live', 'polite');
-    [tabs.el, head.el, scene, ctl, cause.el, live].forEach(function(x){ stage.appendChild(x); });
+    [tabs.el, head.el, scene, cause.el, ctl, live].forEach(function(x){ stage.appendChild(x); });
 
     /* ---- the controls */
     function seg(label, items, on){
@@ -103,14 +103,16 @@
     /* ================================================================ layout */
     var G = null, dpr = 1, font = 'sans-serif';
     // the first three questions need the ear and the sheet, not the trough
+    // Explore on a phone held sideways: the sheet beside the ear, and a lower scene
+    function flat(W){ return !S.q && W >= 740 && window.innerWidth < 1000 && window.innerHeight < 540; }
     function bare(t){ return t === 'expected' || t === 'terms' || t === 'df'; }
     function geo(W, H){
-      var q = S.q, wide = W >= 860, four = set().kinds.length > 2, pile = !!q && q.p.type === 'pile', noT = !!q && bare(q.p.type), g = { W: W, H: H, wide: wide, pile: pile, noT: noT };
+      var q = S.q, wide = W >= 860 || flat(W), four = set().kinds.length > 2, pile = !!q && q.p.type === 'pile', noT = !!q && bare(q.p.type), g = { W: W, H: H, wide: wide, pile: pile, noT: noT };
       g.barY = wide ? 14 : 8; var top = q ? 10 : g.barY + (wide ? 56 : 50);
       if(wide){
         g.cols = 40; g.rows = 8; g.sheetW = clamp(W * 0.32, 372, 430); g.sheetX = W - g.sheetW - 18; g.sheetY = top;
-        g.x0 = 46; g.x1 = g.sheetX - 92; g.R = Math.min((g.x1 - g.x0) / 7.4, 94, H * 0.17); g.cy = top + Math.max(g.R + 26, 100);
-        g.ty = pile ? Math.max(90, H * 0.24) : Math.max(g.cy + g.R + 26, top + (four ? 206 : 150) + 10);
+        g.x0 = 46; g.x1 = g.sheetX - 92; g.R = Math.min((g.x1 - g.x0) / 7.4, 94, H * 0.17); var low = H < 520; g.cy = low ? top + g.R + 12 : top + Math.max(g.R + 26, 100); g.low = low;
+        g.ty = pile ? Math.max(90, H * 0.24) : low ? Math.max(g.cy + g.R + 14, top + (four ? 172 : 128)) : Math.max(g.cy + g.R + 26, top + (four ? 206 : 150) + 10);
         if(noT){ g.x0 = 60; g.x1 = W - 150; g.sheetW = Math.min(620, W - 120); g.sheetX = (W - g.sheetW) / 2; var sh = four ? 240 : 176, rest = Math.max(230, H - sh - 30); g.R = Math.min((g.x1 - g.x0) / 5.6, rest * 0.4); g.cy = 8 + rest / 2; g.sheetY = H - sh - 18; g.ty = H + 40; }
       } else {
         g.cols = 32; g.rows = 10; g.x0 = 26; g.x1 = W - Math.max(44, W * 0.15); g.R = clamp((g.x1 - g.x0) / 6.2, 40, 84); g.cy = top + g.R + 10;
@@ -119,7 +121,7 @@
       }
       // the trough
       g.tx0 = wide ? 18 : 5; g.tx1 = W - g.tx0; g.fr = wide ? 12 : 8; g.shelf = H - 36; g.px0 = g.tx0 + g.fr; g.px1 = g.tx1 - g.fr; g.sw = (g.px1 - g.px0) / CAP;
-      g.rowH = wide ? 19 : 17; g.top = g.ty + g.fr + (pile ? 30 : 4 + 4 * g.rowH + 4);
+      g.rowH = wide ? 19 : 17; g.rows2 = wide ? 2 : 3; g.top = g.ty + g.fr + (pile ? 30 : 8 + (g.rows2 + 1) * g.rowH); // lines of text over the trays
       var pm = 0; for(var i = 0; i < 3; i++) pm = Math.max(pm, X.share(i, df())); if(df() === 3) pm = Math.max(pm, 0.242 * X.width(3)); g.K = Math.max(60, g.shelf - g.top) / (pm * 1.07);
       return g;
     }
@@ -133,10 +135,10 @@
       G = geo(W, H); dpr = Math.min(2.5, (window.devicePixelRatio || 1) * z); font = getComputedStyle(scene).fontFamily || 'sans-serif';
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
       [back, front].forEach(function(v){ v.setAttribute('viewBox', '0 0 ' + W + ' ' + H); v.setAttribute('width', W); v.setAttribute('height', H); });
-      var host = G.W >= 1060 && !S.q ? layer.el : stage; if(ctl.parentNode !== host){ if(host === stage) stage.insertBefore(ctl, cause.el); else layer.el.insertBefore(ctl, bar); }
+      var host = G.W >= 1060 && !S.q ? layer.el : stage; if(ctl.parentNode !== host){ if(host === stage) stage.insertBefore(ctl, live); else layer.el.insertBefore(ctl, bar); }
       ctl.classList.toggle('is-on', host === layer.el); ctl.hidden = !!S.q; bar.hidden = !!S.q;
       bar.style.top = G.barY + 'px'; bar.style.left = G.wide ? '' : '50%'; bar.classList.toggle('is-r', G.wide);
-      sheet.style.left = G.sheetX + 'px'; sheet.style.top = G.sheetY + 'px'; sheet.style.width = G.sheetW + 'px'; sheet.hidden = G.pile; sheet.classList.toggle('is-big', G.noT && G.wide);
+      sheet.style.left = G.sheetX + 'px'; sheet.style.top = G.sheetY + 'px'; sheet.style.width = G.sheetW + 'px'; sheet.hidden = G.pile; sheet.classList.toggle('is-big', G.noT && G.wide); sheet.classList.toggle('is-low', !!G.low && !G.noT);
       hit.style.left = G.x0 - 14 + 'px'; hit.style.top = n1(G.cy - G.R) + 'px'; hit.style.width = G.x1 - G.x0 + 60 + 'px'; hit.style.height = 2 * G.R + 'px'; hit.hidden = !!S.q;
       EAR = {}; SPR = {}; drawBg(); drawFront(); rescale(true); paintSheet(true); labels(); paint(); if(cue.active()) cue.place();
     }
@@ -146,11 +148,11 @@
     function fitHeight(){
       var vw = window.innerWidth || 1024, vh = window.innerHeight || 800, four = set().kinds.length > 2, ph = vw < 640;
       if(vw >= 1000){ scene.style.height = ''; return; }
-      var pile = S.q && S.q.p.type === 'pile', W = scene.clientWidth, base = W >= 860 ? 540 : (S.q ? 0 : 42) + 2 * clamp((W - 70) / 6.2, 40, 84) + shH(four) + (S.q && bare(S.q.p.type) ? 46 : 290);
+      var pile = S.q && S.q.p.type === 'pile', W = scene.clientWidth, base = flat(W) ? (four ? 440 : 400) : W >= 860 ? 540 : (S.q ? 0 : 42) + 2 * clamp((W - 70) / 6.2, 40, 84) + shH(four) + (S.q && bare(S.q.p.type) ? 46 : 290);
       scene.style.height = Math.round(pile ? (ph ? 300 : 380) : base) + 'px';
     }
-    // a first press on a phone: bring the trough into view when it is cut off
-    function see(){ if(!narrow()) return; requestAnimationFrame(function(){ var r = scene.getBoundingClientRect(), d = r.bottom + 8 - window.innerHeight; if(d > 1 && r.height < window.innerHeight) window.scrollBy({ top: d, behavior: K.reduced() ? 'auto' : 'smooth' }); }); }
+    // a press on a phone: bring the trough and the conclusion under it into view when they are cut off, never hiding the buttons
+    function see(){ if(!narrow()) return; requestAnimationFrame(function(){ var r = scene.getBoundingClientRect(), d = Math.min(cause.el.getBoundingClientRect().bottom + 8 - window.innerHeight, r.top); if(d > 1) window.scrollBy({ top: d, behavior: K.reduced() ? 'auto' : 'smooth' }); }); }
 
     /* ---- the scenery */
     function drawBg(){
@@ -191,9 +193,9 @@
     function drawFront(){
       var D = df(), c = X.crit(D), xc = xOf(c), o = '', i, w = X.width(D), step = D === 1 ? 2 : 5, y0 = G.ty + G.fr;
       o += '<path class="cs-curve-c" clip-path="url(#' + id + 'cl)" d="' + curve() + '"/><path class="cs-curve" clip-path="url(#' + id + 'cl)" d="' + curve() + '"/>';
-      o += '<g class="cs-crit"><path d="M' + n1(xc) + ' ' + n1(y0 + 4) + 'V' + n1(G.shelf) + '" class="cs-crit-l"/>' + tx(xc + 7, y0 + G.rowH - 2, 'critical value ' + c.toFixed(3), 'cs-ct') + tx(xc + 7, y0 + 2 * G.rowH - 2, '', 'cs-ct cs-past') + '</g>';
+      o += '<g class="cs-crit"><path d="M' + n1(xc) + ' ' + n1(y0 + 4) + 'V' + n1(G.shelf) + '" class="cs-crit-l"/>' + tx(xc + 7, y0 + G.rowH - 2, 'critical value ' + c.toFixed(3), 'cs-ct') + (G.wide ? tx(xc + 7 + textW('critical value ' + c.toFixed(3), 14) + 14, y0 + G.rowH - 2, '', 'cs-ct cs-past') : tx(xc + 7, y0 + 2 * G.rowH - 2, '', 'cs-ct cs-past')) + '</g>';
       o += '<g class="cs-cur" visibility="hidden"><path class="cs-cur-c" d="M0 ' + n1(G.top - 8) + 'V' + n1(G.shelf) + '"/><path class="cs-cur-l" d="M0 ' + n1(G.top - 8) + 'V' + n1(G.shelf) + '"/><path class="cs-cur-t" d="M-7 ' + n1(G.shelf + 9) + 'L0 ' + n1(G.shelf) + 'L7 ' + n1(G.shelf + 9) + 'Z"/></g><g class="cs-pill" visibility="hidden"><rect height="23" rx="11.5"/><text y="16"></text></g>';
-      o += tx(xc + 7, y0 + 3 * G.rowH - 2, '', 'cs-far');
+      o += tx(xc + 7, y0 + G.rows2 * G.rowH - 2, '', 'cs-far');
       for(i = 0; i * step <= X.TRAYS * w - 0.5; i++) o += tx(xOf(i * step) + (i ? 0 : 5), G.H - 14, i * step, 'cs-ax', 'middle');
       o += tx(G.px0 + (X.TRAYS + 0.5) * G.sw, G.H - 14, 'more', 'cs-ax', 'middle') + tx(xOf(step * (D === 1 ? 2.5 : 1.5)), G.H - 14, G.wide ? 'χ² (how far off)' : 'χ²', 'cs-ax cs-axn', 'middle') + '<g class="cs-cnt"></g>';
       front.innerHTML = G.noT ? '<g class="cs-crit"></g><text class="cs-past"></text><g class="cs-cur"></g><g class="cs-pill"></g><text class="cs-far"></text><g class="cs-cnt"></g>' : o;
@@ -256,6 +258,16 @@
       c.restore();
     }
 
+    // the ear at rest while others fall: drawn once, then copied
+    var EC = {};
+    function earStill(){
+      if(EC.g !== G || EC.open !== V.open || EC.img !== V.img){
+        var v = document.createElement('canvas'), main = cx; v.width = cv.width; v.height = Math.min(cv.height, Math.ceil((G.cy + 2 * G.R) * dpr));
+        cx = v.getContext('2d'); cx.scale(dpr, dpr); drawEar(V.open, V.img, 0); cx = main; EC = { g: G, open: V.open, img: V.img, c: v };
+      }
+      cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(EC.c, 0, 0); cx.restore();
+    }
+
     /* ================================================================ the pile: one small ear for each ear counted */
     var sc = null, pileCv = null, old = null, gone = null;
     // the curve never moves: it holds n* ears (at least 100), and an ear is drawn at 1/n* of the area under it
@@ -269,9 +281,9 @@
     }
     function spot(t, k, lone){ if(lone != null) return [Math.min(xOf(lone) + sc.d * LONE * 0.6, G.px1 - sc.d), G.shelf - sc.d * LONE * 0.42]; var c = sc.c, row = Math.floor(k / c), col = row % 2 ? c - 1 - k % c : k % c; return [G.px0 + t * G.sw + (col + 0.5) * sc.w, G.shelf - (row + 0.5) * sc.h]; }
     var LONE = 2.2; // the first ear, alone in the trough, is drawn larger beside its line
-    function mini(far){ // a small ear of corn; pale when it misses by less than the ear on the table
-      var k = (far ? 'f' : 'n') + sc.d.toFixed(2) + dark(); if(SPR[k]) return SPR[k];
-      var v = document.createElement('canvas'), d = sc.d, c = v.getContext('2d'); v.width = v.height = Math.ceil((d + 2) * dpr); c.scale(dpr, dpr); c.translate(d / 2 + 1, d / 2 + 1); c.rotate(-0.5);
+    function mini(far, big){ // a small ear of corn; pale when it misses by less than the ear on the table
+      var D = sc.d * (big || 1), k = (far ? 'f' : 'n') + D.toFixed(2) + dark(); if(SPR[k]) return SPR[k];
+      var v = document.createElement('canvas'), d = D, c = v.getContext('2d'); v.width = v.height = Math.ceil((d + 2) * dpr); c.scale(dpr, dpr); c.translate(d / 2 + 1, d / 2 + 1); c.rotate(-0.5);
       var a = d * 0.47, b = d * 0.3; c.fillStyle = '#7FAE45'; c.beginPath(); c.ellipse(a * 0.42, 0, a * 0.62, b * 1.02, 0, 0, 7); c.fill();
       c.fillStyle = '#F2C230'; c.strokeStyle = '#85600A'; c.lineWidth = Math.max(0.5, d * 0.05); c.beginPath(); c.ellipse(-a * 0.16, 0, a * 0.82, b, 0, 0, 7); c.fill(); c.stroke();
       if(d > 5){ c.fillStyle = '#6E35A3'; [[-0.6, -0.1], [-0.3, 0.42], [-0.16, -0.5], [0.1, 0.1], [0.36, -0.36], [0.36, 0.46], [-0.4, -0.42]].forEach(function(q){ c.beginPath(); c.arc(a * q[0], b * q[1], Math.max(0.6, d * 0.07), 0, 7); c.fill(); }); }
@@ -279,19 +291,20 @@
       return (SPR[k] = v);
     }
     function put(c, v, x, y, z){ z = (z || 1) / dpr; c.drawImage(v, x - v.width * z / 2, y - v.height * z / 2, v.width * z, v.height * z); }
-    function farOf(v){ return mark == null || v >= mark - 1e-9; }
+    // with a false hypothesis the pile's share is not p, so no ear goes pale
+    function farOf(v){ return mark == null || st.alt || v >= mark - 1e-9; }
     function repile(){
       pileCv = document.createElement('canvas'); pileCv.width = cv.width; pileCv.height = cv.height; var c = pileCv.getContext('2d'); c.scale(dpr, dpr);
       var by = []; for(var i = 0; i < CAP; i++) by.push([]); st.pile.forEach(function(e){ by[e.t].push(e.v); });
       // inside a tray the ears lie in order from left to right, so the blue line cuts it where it stands
-      by.forEach(function(l, t){ var q = l.map(function(v, k){ return spot(t, k, st.pile.length === 1 ? v : null); }).sort(function(a, b){ return a[0] - b[0] || b[1] - a[1]; }); l.sort(function(a, b){ return a - b; }).forEach(function(v, k){ put(c, mini(farOf(v)), q[k][0], q[k][1], st.pile.length === 1 ? LONE : 1); }); });
+      by.forEach(function(l, t){ var q = l.map(function(v, k){ return spot(t, k, st.pile.length === 1 ? v : null); }).sort(function(a, b){ return a[0] - b[0] || b[1] - a[1]; }); l.sort(function(a, b){ return a - b; }).forEach(function(v, k){ put(c, mini(farOf(v), st.pile.length === 1 ? LONE : 1), q[k][0], q[k][1]); }); });
       tc = by.map(function(l){ return l.length; });
     }
     var tc = [], mark = null, shown = null; // mark: chi-square of the ear the blue line stands on
     function land(v){
       var lone = !st.pile.length && waiting() <= 1;
       var t = X.tray(v, df()); st.pile.push({ v: v, t: t }); if(v > X.crit(df())) st.past++;
-      var c = pileCv.getContext('2d'), q = spot(t, tc[t]++, lone ? v : null); put(c, mini(true), q[0], q[1], lone ? LONE : 1);
+      var c = pileCv.getContext('2d'), q = spot(t, tc[t]++, lone ? v : null); put(c, mini(true, lone ? LONE : 1), q[0], q[1]);
     }
 
     /* ================================================================ the count sheet */
@@ -324,14 +337,14 @@
       if(G.noT){ gSh.innerHTML = ''; return; }
       var q = S.q, pq = q && q.p.type === 'pile', n = st.pile.length, hideC = pq && !q.done, c = X.crit(df());
       FR.crit.style.display = hideC ? 'none' : '';
-      FR.past.textContent = n && !q ? 'past it: ' + st.past + ' of ' + n : '';
+      FR.past.textContent = n && !q ? 'past it: ' + st.past + ' of ' + n + (n >= MAXN ? ', full' : '') : '';
       var m = mark, on = m != null;
       FR.cur.setAttribute('visibility', on ? 'visible' : 'hidden'); FR.pill.setAttribute('visibility', on ? 'visible' : 'hidden');
       var far = on ? st.pile.filter(function(e){ return e.v >= m - 1e-9; }).length : 0;
-      FR.far.textContent = on && n > 1 && !q ? 'this far or further: ' + far + ' of ' + n : '';
+      FR.far.textContent = on && n > 1 && !q && !st.alt ? 'this far or further: ' + far + ' of ' + n : '';
       if(on){
         var x = xOf(m); FR.cur.setAttribute('transform', 'translate(' + n1(x) + ' 0)');
-        var t = FR.pill.querySelector('text'), s1 = pq ? 'your ear, χ² = ' + m.toFixed(2) : 'χ² = ' + m.toFixed(2) + ', ' + pText(X.p(m, df())); t.textContent = s1; var w = textW(s1, 13) + 20, px = clamp(x - w / 2, G.px0 + 3, G.px1 - w - 3), y = pq ? G.ty + G.fr + 4 : G.ty + G.fr + 3 * G.rowH + 1;
+        var t = FR.pill.querySelector('text'), s1 = pq ? 'your ear, χ² = ' + m.toFixed(2) : 'χ² = ' + m.toFixed(2) + ', ' + pText(X.p(m, df())); t.textContent = s1; var w = textW(s1, 13) + 20, px = clamp(x - w / 2, G.px0 + 3, G.px1 - w - 3), y = pq ? G.ty + G.fr + 4 : G.ty + G.fr + G.rows2 * G.rowH + 2;
         FR.pill.setAttribute('transform', 'translate(' + n1(px) + ' ' + n1(y) + ')'); FR.pill.querySelector('rect').setAttribute('width', n1(w)); t.setAttribute('x', n1(w / 2));
         gSh.innerHTML = '<path clip-path="url(#' + id + 'cl)" class="cs-tail" d="' + (m >= X.TRAYS * X.width(df()) ? '' : curve(m) + 'L' + n1(G.px0 + X.TRAYS * G.sw) + ' ' + G.shelf + 'L' + n1(x) + ' ' + G.shelf + 'Z') + '"/><rect class="cs-tail-b" x="' + n1(x) + '" y="' + n1(G.shelf) + '" width="' + n1(G.px1 - x) + '" height="5"/>';
       } else gSh.innerHTML = '';
@@ -342,8 +355,8 @@
     function paintCause(take){
       if(S.q) return;
       var e = shown && shown.full ? shown : null, k = set().kinds, E = X.expected(st.N, set().hyp);
-      if(!e){ cause.set([{ t: 'expected ' + E.map(fx).join(' and ').replace(/ and (?=.* and )/g, ', '), role: 'ink' }, { t: 'peel an ear to compare', role: 'ink' }], rs(set().hyp) + ' of ' + st.N + ' kernels:'); return; }
-      var rej = e.chi > X.crit(df()), L = k.length > 2 ? [{ t: '4 misses', role: 'ink' }] : e.obs.map(function(o, i){ var d = o - E[i]; return { t: k[i].name + ' ' + (d > 0 ? '+' : d < 0 ? '−' : '±') + fx(Math.abs(d)), role: i ? 'yel' : 'pur', join: '+' }; });
+      if(!e){ cause.set([{ t: 'expected ' + E.map(fx).join(' and ').replace(/ and (?=.* and )/g, ', '), role: 'ink' }, { t: job || jobs.length ? 'counting the kernels' : 'peel an ear to compare', role: 'ink' }], rs(set().hyp) + ' of ' + st.N + ' kernels:'); return; }
+      var rej = e.chi > X.crit(df()), L = k.length > 2 ? [{ t: '4 terms added up', role: 'ink' }] : e.obs.map(function(o, i){ var d = o - E[i]; return { t: k[i].name + ' ' + (d > 0 ? '+' : d < 0 ? '−' : '±') + fx(Math.abs(d)), role: i ? 'yel' : 'pur', join: '+' }; });
       cause.set(L.concat([{ t: 'χ² = ' + e.chi.toFixed(2), role: 'chi' }, { t: pText(e.p), role: 'chi' }, { t: (rej ? 'reject ' : 'fail to reject ') + rs(set().hyp), role: rej ? 'rej' : 'ok' }]));
       if(take) cause.take(take);
     }
@@ -398,7 +411,7 @@
       if(gone){ gone.t += dt / 0.3; if(gone.t >= 1) gone = null; }
       if(old){ old.t += dt / 0.3; if(old.t >= 1) old = null; }
       if(prev){ prev.t += dt / (prev.close ? 0.45 : ONE.slide); if(prev.t >= 1) prev = null; }
-      if(!job && jobs.length && !(prev && prev.close)){ job = jobs.shift(); job.t = 0; if(job.one){ job.e = sample(); st.ear = job.e; if(V.img || V.open) prev = { img: V.img, open: V.open, t: 0 }; V.img = null; V.open = 0; V.sx = 1; shown = { obs: set().kinds.map(function(){ return 0; }), full: false }; job.img = earCv(job.e.list); paintSheet(); cause.el.classList.remove('is-take'); } else if(mark != null){ mark = null; repile(); labels(); } }
+      if(!job && jobs.length && !(prev && prev.close)){ job = jobs.shift(); job.t = 0; if(job.one){ job.e = sample(); st.ear = job.e; if(V.img || V.open) prev = { img: V.img, open: V.open, t: 0 }; V.img = null; V.open = 0; V.sx = 1; shown = { obs: set().kinds.map(function(){ return 0; }), full: false }; job.img = earCv(job.e.list); paintSheet(); paintCause(); } if(mark != null){ mark = null; repile(); labels(); } }
       if(job && job.one){
         job.t += dt; var a = job.t, t1 = ONE.slide, t2 = t1 + ONE.peel, t3 = t2 + ONE.add, t4 = t3 + ONE.fall;
         V.sx = 1 - ease(a / t1);
@@ -408,7 +421,7 @@
         if(a >= t4){ var e1 = job.e; job = null; fly.filter(function(x){ return x.v === e1.chi; }).forEach(function(x){ land(x.v); }); fly = []; mark = e1.chi; repile(); changed = true; settled(1); }
       } else if(job){
         job.t += dt; job.gap -= dt; var many = job.n > 10, g = many ? 0.024 : 0.26;
-        while(job.k > 0 && job.gap <= 0){ var e = sample(); job.k--; job.gap += g; job.e = e; drop(e, [G.x1 - (G.x1 - G.x0) * 0.4 * rnd(), G.cy + G.R * 0.6], many ? 0.5 : 0.6); if(!many || !(job.k % 8)){ st.ear = e; shown = e; V.img = earCv(e.list); V.open = frac(); V.sx = 0; paintSheet(); } }
+        while(job.k > 0 && job.gap <= 0){ var e = sample(); job.k--; job.gap += g; job.e = e; drop(e, [G.x1 - (G.x1 - G.x0) * 0.4 * rnd(), G.cy + G.R * 0.6], many ? 0.5 : 0.6); if(!many || !(job.k % 8)){ st.ear = e; shown = e; V.img = earCv(e.list); V.open = frac(); V.sx = 0; paintSheet(); paintCause(); } }
         if(job.k <= 0 && !fly.length){ var n = job.n, le = job.e; job = null; if(!jobs.length){ mark = le.chi; repile(); changed = true; settled(n); } }
       }
       for(i = fly.length - 1; i >= 0; i--){ f = fly[i]; f.t += dt; if(f.t >= f.d && !(job && job.one)){ fly.splice(i, 1); land(f.v); changed = true; } }
@@ -428,14 +441,15 @@
         var go = G.x1 + G.W * 0.2;
         if(prev && !prev.close) drawEar(prev.open, prev.img, -go * ease(prev.t), 1 - prev.t * 0.6);
         if(prev && prev.close) drawEar(prev.open * (1 - ease(prev.t)), prev.img, 0);
+        else if(!V.sx && !prev && fly.length) earStill();
         else drawEar(V.open, V.img, V.sx ? G.W * 0.75 * V.sx : 0, V.sx ? 1 - V.sx * 0.8 : 1);
       }
       c.setTransform(1, 0, 0, 1, 0, 0);
       if(gone){ c.globalAlpha = 1 - gone.t; c.drawImage(gone.c, 0, gone.t * gone.t * 50 * dpr); }
       if(old){ c.globalAlpha = 1 - old.t; c.drawImage(old.c, 0, 0); c.globalAlpha = old.t; }
-      if(pileCv && !G.noT) c.drawImage(pileCv, 0, 0); c.globalAlpha = 1; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if(pileCv && !G.noT){ var py = Math.max(0, Math.floor(G.ty * dpr)); if(cv.height > py) c.drawImage(pileCv, 0, py, cv.width, cv.height - py, 0, py, cv.width, cv.height - py); } c.globalAlpha = 1; c.setTransform(dpr, 0, 0, dpr, 0, 0);
       var seen = {};
-      fly.forEach(function(f){ var t = X.tray(f.v, df()), k = tc[t] + (seen[t] = (seen[t] || 0) + 1) - 1, al = !st.pile.length && waiting() <= 1, q = spot(t, k, al ? f.v : null), u = clamp(f.t / f.d, 0, 1), x = f.x + (q[0] - f.x) * ease(Math.min(1, u * 1.35)), y = u < 0.3 ? f.y - Math.sin(u / 0.3 * Math.PI / 2) * 14 : f.y - 14 + (q[1] - f.y + 14) * Math.pow((u - 0.3) / 0.7, 2), v = mini(true), z = al ? LONE : 1 + (1 - u) * clamp(22 / sc.d - 1, 0, 2.4); c.drawImage(v, x - v.width * z / dpr / 2, y - v.height * z / dpr / 2, v.width * z / dpr, v.height * z / dpr); });
+      fly.forEach(function(f){ var t = X.tray(f.v, df()), k = tc[t] + (seen[t] = (seen[t] || 0) + 1) - 1, al = !st.pile.length && waiting() <= 1, q = spot(t, k, al ? f.v : null), u = clamp(f.t / f.d, 0, 1), x = f.x + (q[0] - f.x) * ease(Math.min(1, u * 1.35)), y = u < 0.3 ? f.y - Math.sin(u / 0.3 * Math.PI / 2) * 14 : f.y - 14 + (q[1] - f.y + 14) * Math.pow((u - 0.3) / 0.7, 2), v = mini(true, al ? LONE : 1), z = al ? 1 : 1 + (1 - u) * clamp(22 / sc.d - 1, 0, 2.4); c.drawImage(v, x - v.width * z / dpr / 2, y - v.height * z / dpr / 2, v.width * z / dpr, v.height * z / dpr); });
     }
     function aria(){
       var n = st.pile.length, e = st.ear, t = G && G.pile ? 'A trough with a pile of ' + n + ' ears by chi-square. ' + tc.map(function(k, i){ return 'Tray ' + (i + 1) + ': ' + k; }).join(', ') + '. Your line stands after tray ' + (S.q ? S.q.p.wall : 0) + '.'
@@ -454,7 +468,7 @@
     var cue = K.cue(layer, { key: 'gen-chi-ear', text: 'Tap to peel an ear', side: 'below', at: function(){ return [G.x0 + (G.x1 - G.x0) * 0.34, G.cy - 4]; } });
     var tour = K.tour({ key: 'gen-chi', label: 'Show me how', steps: [
       { id: 'make', text: 'Peel an ear. Every kernel is one offspring. The sheet compares the counts with the expected ones.', target: function(){ return bar; } },
-      { id: 'pile', text: 'Each ear drops in at its χ². The blue side is p: how often chance misses by this much or more.', target: function(){ var r = scene.getBoundingClientRect(), k = r.width / G.W; return { left: r.left + G.tx0 * k, top: r.top + G.ty * k, right: r.left + G.tx1 * k, bottom: r.bottom, width: (G.tx1 - G.tx0) * k, height: (G.H - G.ty) * k }; } },
+      { id: 'pile', text: 'Each ear drops in at its χ². The blue side is p: if the hypothesis is true, how often chance misses by this much or more.', target: function(){ var r = scene.getBoundingClientRect(), k = r.width / G.W; return { left: r.left + G.tx0 * k, top: r.top + G.ty * k, right: r.left + G.tx1 * k, bottom: r.bottom, width: (G.tx1 - G.tx0) * k, height: (G.H - G.ty) * k }; } },
       { id: 'truth', text: 'Make the hypothesis false, add 100 ears and see how many pass the red line. Then count more kernels.', target: function(){ return ctl; } }], onClose: function(had){ if(had) try{ head.how && head.how.focus(); }catch(e){} } });
     function startTour(){ cue.hide(false); tour.start(true); }
     var ref = el('div', 'cs-ref'), refT = 0;
@@ -466,7 +480,7 @@
       o += '<p><button type="button" class="tk2-link" data-how>Show me how</button></p>';
       if(e) o += '<h3 class="ls-title-l">This ear, worked out</h3>' + T.dataTable(['Kind', 'O', 'E', 'O − E', '(O − E)² / E'], k.map(function(x, i){ return [x.name, String(e.obs[i]), fx(E[i]), (e.obs[i] - E[i] < 0 ? '−' : '') + fx(Math.abs(e.obs[i] - E[i])), e.terms[i].toFixed(3)]; }), 'Hypothesis ' + h) + '<p>χ² = ' + e.chi.toFixed(2) + '. There are ' + k.length + ' kinds, so ' + df() + (df() === 1 ? ' degree' : ' degrees') + ' of freedom, and the critical value is ' + X.crit(df()).toFixed(3) + '. ' + (e.chi > X.crit(df()) ? 'χ² is larger, so reject ' + h + '.' : 'χ² is smaller, so fail to reject ' + h + '.') + '</p>';
       o += '<h3 class="ls-title-l">What p means</h3><p>Suppose ' + h + ' is true and you count ear after ear. p is the share of them that miss the expected counts by this much or more. It is not the chance that ' + h + ' is true.</p><p>The curve assumes ' + h + ' is true. When the plants give another ratio, the pile moves away from the curve.</p>';
-      o += '<h3 class="ls-title-l">Words to use</h3><p>Past the critical value: reject ' + h + '. Before it: fail to reject ' + h + '. The counts are then consistent with it, but other ratios close to it would fit too. A test does not prove a ratio.</p>' + critTable();
+      o += '<h3 class="ls-title-l">Words to use</h3><p>Past the critical value: reject ' + h + '. Before it: fail to reject ' + h + '. The counts are then consistent with it, but other ratios close to it would fit too. A test does not prove a ratio.</p>' + critTable() + '<p>A common rule: use this test only when every expected count is at least 5. Here the smallest is ' + fx(Math.min.apply(null, E)) + '. If one is under 5, count more offspring.</p>';
       o += '<h3 class="ls-title-l">Behind the picture</h3><p>The kernels are drawn at random, one by one, from the ratio the plants really give. You count the side of the ear that you see.</p><p>Counts are whole numbers and the curve is smooth, so the share of the pile and p differ a little, mostly with few kernels. With two kinds the share past the line is between 4 and 6 in 100, not exactly 5.</p><p>Purple and smooth are dominant. ' + (st.set === 'four' ? '19 : 5 : 5 : 3 still gives 3 : 1 for color alone and for shape alone. What is off is the combination, as when two genes sit near each other on one chromosome.' : '2 : 1 would leave you with fewer purple kernels than 3 : 1, but the two are close enough that a small sample often misses the difference.') + '</p>';
       ref.innerHTML = o;
     }

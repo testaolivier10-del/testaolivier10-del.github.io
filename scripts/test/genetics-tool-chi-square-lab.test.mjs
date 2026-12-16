@@ -78,3 +78,11 @@ test('the page script parses, and the tool is registered free on its topic', () 
   const t = JSON.parse(readFileSync(join(ROOT, 'genetics', 'data', 'pages.json'), 'utf8')).tools.find(x => x.slug === 'chi-square-lab');
   assert.equal(t.topic, data.topic); assert.ok(!t.premium && t.kit2 && t.studio);
 });
+
+test('a printed p never reads 0.05 on both sides of the critical value', () => {
+  for (const [v, t] of [[0.0528, '0.053'], [0.0496, '0.0496'], [0.0504, '0.0504'], [0.0448, '0.04'], [0.056, '0.06'], [0.0004, '< 0.001'], [1, '1.00']]) assert.equal(X.pText(v), t);
+  for (const id of ['two', 'four']) for (let i = 0; i < 3000; i++) {
+    const S = X.SETS[id], x = X.chi(X.tally(X.draw(M.rng(i + 1), [80, 160, 320][i % 3], i % 2 ? S.alt : S.hyp), S.kinds.length), S.hyp), df = S.kinds.length - 1, shown = X.pText(X.p(x, df));
+    if (shown !== '< 0.001') assert.equal(+shown < 0.05, x > X.crit(df), `${x} prints p ${shown}`);
+  }
+});
