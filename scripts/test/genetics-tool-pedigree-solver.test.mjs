@@ -60,6 +60,18 @@ test('known risks come out', () => {
   assert.deepEqual(s('bayes'), ['1/10', '1/4', '1/6']); assert.deepEqual(s('dom'), ['1/2', '3/4']); assert.ok(seen.xbayes.has('1/36') && seen.xbayes.has('1/8'));
 });
 
+test('every question states its assumptions, and a tie for a rare trait still names the less likely modes', () => {
+  let tie = 0;
+  for (const t of X.TYPES) for (const x of [false, true]) for (let i = 1; i <= 60; i++) {
+    const p = X.generate(M.rng(seedOf(i)), t.value, x);
+    assert.ok(p.todo.includes(X.ASSUME), `${t.value} ${i}`);
+    if (t.value !== 'modes' || p.key.length < 2) continue;
+    const v = X.verdict(p.P, p.key); for (const m of p.key) assert.ok(v.includes(X.modeName(m)) || /not/.test(v), v);
+    if (/settle which/.test(v)) { tie++; for (const m of p.key) assert.ok(v.includes(X.modeName(m)), v); }
+  }
+  assert.ok(tie > 0);
+});
+
 test('the same seed gives the same problem, and planted mistakes are caught', () => {
   for (const t of X.TYPES) for (const x of [false, true]) assert.deepEqual(arr(X.generate(M.rng(77), t.value, x)), arr(X.generate(M.rng(77), t.value, x)));
   const planted = (t, f) => { const p = arr(X.generate(M.rng(seedOf(3)), t, false)), e = []; f(p); recheck(p, 'planted', e); return e.length; };

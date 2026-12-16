@@ -1,7 +1,7 @@
 # Tools v2: Genetics Pedigree Solver (brief and build notes)
 
 Status file for `genetics/tools/pedigree-solver.html` (Chapters 3 and 5, topic autosomal-pedigrees, Premium). Standard:
-`docs/tools-v2-standard.md`. Built 2026-12-15, waiting for the independent review.
+`docs/tools-v2-standard.md`. Built 2026-12-15. Independent review PASS 2026-12-15: `docs/genetics-reviews/pedigree-solver.md`.
 
 ## The one main idea
 **You find the mode of inheritance by ruling modes out, one family member at a time.** Give everyone the genotypes a
@@ -32,6 +32,8 @@ The gap: none was found where you change the family yourself and see a mode brea
 - **Tap a person** to change whether they are affected. The mode on show is worked out again at once. Undo goes back.
 - **Two or more modes fit:** the card says which is likelier if the trait is rare (fewer people bring the allele in),
   or that the family does not settle it. Same method as step 3 in the notes.
+- **Small screens:** under 378 px wide the five modes take two rows; on a phone on its side the modes stand in a column on
+  the left; trying a mode scrolls the card into view when it is cut off.
 - **Chapters:** opens with the two autosomal modes. The second tab, "With X-linked (Chapter 5)", adds X-linked
   recessive and dominant and Y-linked. `?x=1` opens on it. Autosomal problems never mention the X.
 - **Outside the picture in Explore:** two tabs, one purpose line, "Show me how".
@@ -39,9 +41,9 @@ The gap: none was found where you change the family yourself and see a mode brea
 
 ## Test yourself (same picture, seeded, no limit, autosomal or with X-linked)
 - **Which modes fit:** mark every mode "Fits" or "Ruled out", so an open family has an exact answer. Afterward any mode
-  can be shown on the picture.
+  can be shown on the picture, with a label that names it.
 - **Who rules it out:** tap the people. Two for X-linked and Y-linked modes, three for autosomal ones, since there it
-  takes both parents and the child. Only families with exactly one such group are asked.
+  takes both parents and the child (the question asks for "parents and child", and the answer says why both are needed). Only families with exactly one such group are asked.
 - **Find a genotype:** with "Cannot tell" as a choice.
 - **Risk for the next child:** past children do not matter, 2/3, one generation on, unaffected children as evidence,
   dominant; X-linked carriers, carriers updated by unaffected sons, X-linked dominant fathers. A fraction, decimal or
@@ -50,7 +52,8 @@ The gap: none was found where you change the family yourself and see a mode brea
 - `?seed=12345&type=risk&x=1` opens one problem. Records: `pedigree-solver:<type>-<a or x>:answer`.
 
 ## Accuracy
-- Assumed, said behind "?": full penetrance, no new mutation, parents as drawn. In risk problems people who joined the
+- Assumed: complete penetrance and no new mutation, said on the opening card, on the card when a mode is ruled out
+  (once the "Tap a person" hint has done its job) and in every question (`ASSUME`); parents as drawn, behind "?". In risk problems people who joined the
   family carry the allele only if the family shows it; the question says so when it matters.
 - For these families every misfit sits in one person, one parent and child, or one couple and child, and the steps
   reach every genotype that can be known. Both were checked against full enumeration, not assumed.
@@ -73,7 +76,9 @@ people with its own code: tool pages do not load `gen-pedigree.js`. The validato
   nothing overlaps, is cut off or scrolls sideways.
 
 ## Not done
-- Mitochondrial inheritance: not taught by Chapter 5; could be added to `MODES` for the later chapter.
+- Mitochondrial inheritance: Chapter 5 teaches it (5.6, after X-linked pedigrees, 5.3). The tool leaves it out, says so
+  behind "?" with the pattern to look for, and asks about "these five modes". Could be added to `MODES`.
 - Related parents, deceased and proband marks: the drawing and the generator have none.
-- No real phone, Safari, Firefox, screen reader program or students yet. Frame rate not measured.
+- No real phone, Safari, Firefox, screen reader program or students yet. Frame rate measured only on a busy shared
+  machine without a GPU (see the review).
 - The browser sweep scripts are not in the repo.
