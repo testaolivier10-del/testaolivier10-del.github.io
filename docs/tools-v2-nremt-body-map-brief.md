@@ -253,7 +253,10 @@ so the quiz is now generated (`nremt/assets/burns.js`, "Generated questions"); e
   scattered patches sized by the palm rule (one to five of the patient's own palms, fingers included, about 1% each).
   Choices: the answer and the classic slips (the other age's chart, a half area counted whole, the palms left out, a
   nine or half a nine off); all are whole numbers or quarters, so no odd decimal gives itself away. A child's thigh
-  (3.375%) is left out for that reason. **9,459 distinct cases** in 20,000 seeds.
+  (3.375%) is left out for that reason. The story fits the pattern (review 2026-12-16): a scald, steam or cooking oil
+  story only with a small burn on the front and top of the body; burns of the genitals, buttocks, back or backs of the
+  legs get a flame story, since that pattern with a scald story is taught as possible abuse. "The upper half of the
+  back" was dropped (it is the whole upper back, 9%). **9,158 distinct cases** in 20,000 seeds.
 - **Mark the burns** (`gm<seed>`, a quarter): the areas in words (whole regions only, since the quiz has the full
   brush); mark exactly those. A total cannot test front against back or the patient's right against left; this
   does. A miss names what is missing and extra and, for a mirror or front/back swap, says why. **2,455 distinct

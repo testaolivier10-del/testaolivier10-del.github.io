@@ -186,7 +186,7 @@ EMT knows which letter it answers. So Test yourself has a second part, **"Use it
 - **Apply** (71 items over 12 mnemonics): a finding or the patient's own words, pick the letter ("It goes up into my
   jaw and down my left arm" → R · Radiation; "Normal vital signs now, but she fell 15 feet from a roof" → P ·
   Potentially unstable; "Capillary refill takes 4 seconds" → P · Perfusion). Each written against the card's own
-  row.
+  row; the PERRL pupils item never offers "L · to Light", which would also fit (review 2026-12-16).
 - **Letter** (67, generated from every card's rows): "In OPQRST, R stands for what?"
 - **Reverse** (48, generated): "In SAMPLE, which letter is Last oral intake?" (left out for cards that repeat a letter:
   PERRL, APGAR, AEIOU-TIPS).
@@ -194,7 +194,7 @@ EMT knows which letter it answers. So Test yourself has a second part, **"Use it
   pool is used. Choices are rows of the same card shown as "R · Radiation", so a repeated letter still has one answer.
   After an answer the mnemonic's letter tiles light the right one with its word; the round card lists the misses with
   their answers and New round draws new questions. Everything a student taps (choices, Next) is on the stage, under
-  the question, so a phone never scrolls to the panel to answer.
+  the question, so a phone never scrolls to the panel to answer, and the frame's "Question below" cue is off in this part.
 - The 7 cards with no letters to fill (the Rule of Nines charts, GCS, the triangle, scene size-up, Cincinnati, the
   palm rule) are scales or tables, not letter sets, so they have no apply items; the body map's burns quiz and the
   study notes cover the numbers.

@@ -244,13 +244,14 @@ the EMT does first change with the patient. Ten questions a round:
   short of breath tonight"); play the recording and name it. The story cannot give it away, so the ear decides. Only
   the three recordings (wheeze, crackles, stridor); 5 stories, 10 story and sound pairs.
 - **What it means** and **What you do first**: 15 calls over the six EMT sounds (wheeze: asthma, anaphylaxis, COPD;
-  crackles: pulmonary edema, pneumonia; stridor: croup, possible epiglottitis, a swallowed grape with a working cough,
-  anaphylaxis; snoring: after a seizure, after a fall (jaw thrust); gurgling: vomit, blood; diminished: tension
-  pneumothorax after a stab wound, the silent chest in asthma), 30 questions. Snoring, gurgling and diminished have no
+  crackles: pulmonary edema, pneumonia; stridor: croup, possible epiglottitis, anaphylaxis; snoring: after a seizure, after a fall (jaw thrust); gurgling: vomit, blood; diminished: tension
+  pneumothorax after a stab wound, the silent chest in asthma), 14 calls and 28 questions; each meaning question has its
+  own explanation. (The choking toddler call was dropped in review: a high noise on each breath is a sign of severe
+  obstruction, which does not fit "let him keep coughing".) Snoring, gurgling and diminished have no
   recording here: the question says so and describes the sound in words; nothing is played for them.
 - Every patient's age (inside the call's range) and sex vary each time. Choices are four of similar length and kind;
   the feedback says why the right one is right. Play, the choices and Next are on the stage under the call.
-- **Pool**: 45 distinct questions (30 means and act, 15 listen as stories with each fitting recording), each with a
+- **Pool**: 38 distinct questions (28 means and act, 10 listen story and recording pairs), each with a
   varied patient. A small pool by design: every call is a real teaching case, and more would be the same decisions
   reworded.
 - **Sources**: the course notes (respiratory emergencies: wheeze, crackles, stridor, croup, epiglottitis, the silent

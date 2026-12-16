@@ -367,12 +367,13 @@ and why the clinical logic cannot change:
   s10, s13, s22, s23 and the croup call's father who becomes a mother); every male word becomes its female word. The
   other way round is not done: "her" can be "his" or "him", and no rule picks right every time.
 - **Vitals**: one shift per measure for the whole call (HR 2 to 6, SBP 2 to 8 and DBP 2 to 4 in adults, RR 1 to 2,
-  SpO2 1, temperature 0.2 to 0.4 °F), kept only if no value in any step crosses a clinical cutoff (HR 60, 100, 120,
+  SpO2 1, temperature 0.2 to 0.4 °F), kept only if no value in any step crosses a clinical cutoff or leaves one it sits on, so the monitor's flag never
+  changes (review 2026-12-16; tested against the monitor's own judge) (HR 60, 70, 90, 100, 120,
   140...; SBP 90, 100, 140, 160...; DBP 90, 110; SpO2 90, 94, 95; temperature 100.4, 104, 105). So every difference
   between steps is exactly as written (the monitor's drift and "better or worse" are unchanged) and every number keeps
   its meaning (a severe range pressure stays severe, a low saturation stays low). Numbers quoted in the words ("a
   pulse of 118", "178/112") follow the same shift. Children keep their blood pressure (the low cutoff depends on age);
-  the hip fracture keeps its pulse (the words say "the low fifties").
+  the hip fracture keeps its pulse (the words say "the low fifties") and its lying and sitting pressures.
 - **Words at the start**: one way of saying the complaint ("It feels like someone is sitting on my chest", "a tight
   squeezing that goes up into her jaw"), one piece of history and one thing around the patient, each fitting the
   condition and changing nothing in the care: no medicine an EMT gives, no position, no limb in a bleeding or
@@ -383,9 +384,10 @@ and why the clinical logic cannot change:
   80 or 100, and a word about the mother turns the picture into the birth); the choices, branches and endings.
 - "Try this call again" keeps the same patient; "Next call" and a new start give a new one; `?v=<seed>` opens a given
   patient, `?v=0` the call as written. Record ids for Review are unchanged (`<scenario>:<node>`).
-- **Pool**: distinct patients (opening words and first vitals) in 400 seeds per call: s1 362, s2 347, s3 79, s4 292,
-  s5 175, s6 343, s7 396, s8 323, s9 47, s10 152, s11 69, s12 242, s13 93, s14 36, s15 385, s16 296, s17 313, s18 1,
-  s19 112, s20 338, s21 79, s22 379, s23 347, s24 225, s25 6 (about 5,000 in all).
+- **Pool**: distinct patients (opening words and first vitals) in 400 seeds per call: s1 350, s2 347, s3 79, s4 292,
+  s5 134, s6 343, s7 344, s8 323, s9 47, s10 69, s11 69, s12 197, s13 93, s14 36, s15 380, s16 165, s17 130, s18 1,
+  s19 112, s20 241, s21 79, s22 310, s23 263, s24 187, s25 6 (about 4,500 in all). Review fixes: s5 capped at 17, the
+  s1 "low speed" and the s22 cough lines dropped (the cough is the call's reveal).
 - **Sources**: the calls' own clinical logic as reviewed in this brief; normal and abnormal vital sign cutoffs from
   AAOS *Emergency Care and Transportation of the Sick and Injured* (12th ed., vital signs and pediatric chapters) and
   the AHA guidelines (SpO2 target 94% and above; severe range pressure in pregnancy 160/110); age bands for croup,
