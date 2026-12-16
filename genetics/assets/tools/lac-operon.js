@@ -33,15 +33,15 @@
   function hex(c, x, y, r, f, st){ c.beginPath(); for(var i = 0; i < 6; i++) c.lineTo(x + r * Math.cos(i * PI / 3), y + r * Math.sin(i * PI / 3)); c.closePath(); c.fillStyle = f; c.fill(); c.lineWidth = 1.3; c.strokeStyle = st; c.stroke(); }
   function lactose(c, x, y, r){ hex(c, x - r * 0.95, y + r * 0.2, r, '#F2B84B', '#7A4A06'); hex(c, x + r * 0.95, y - r * 0.2, r, '#F7D28A', '#7A4A06'); }
   // the repressor: four subunits, the lower two grip the DNA; a pocket for the inducer in the upper two
-  function repressor(c, x, y, s, sup, ind){
+  function repressor0(c, x, y, s, sup, ind){
     c.save(); c.translate(x, y); c.scale(s, s); var a = sup ? '#E58A4B' : '#FFC08E', b = sup ? '#8E2F00' : '#D9610C', st = sup ? '#5A1C00' : '#8A3600', sp = ind * 3.4;
     c.save(); c.translate(-9 - sp, 8); c.rotate(-0.25 - ind * 0.5); ball(c, 0, 0, 9, 11.5, a, b, st); c.restore(); c.save(); c.translate(9 + sp, 8); c.rotate(0.25 + ind * 0.5); ball(c, 0, 0, 9, 11.5, a, b, st); c.restore();
     ball(c, -9.5, -9, 11, 11.5, a, b, st); ball(c, 9.5, -9, 11, 11.5, a, b, st);
     [-9.5, 9.5].forEach(function(px){ c.beginPath(); c.arc(px, -11, 4.6, 0, 7); c.fillStyle = sup ? '#5A1C00' : '#FFF3E6'; c.fill(); c.lineWidth = 1.1; c.strokeStyle = st; c.stroke(); if(sup){ c.beginPath(); c.moveTo(px - 2.6, -13.6); c.lineTo(px + 2.6, -8.4); c.moveTo(px + 2.6, -13.6); c.lineTo(px - 2.6, -8.4); c.strokeStyle = '#FFD9C2'; c.lineWidth = 1.5; c.stroke(); } else if(ind > 0.5) lactose(c, px, -11, 3.1); });
     c.restore();
   }
-  function capP(c, x, y, s, on){ c.save(); c.translate(x, y); c.scale(s, s); ball(c, -7.5, 0, 9.5, 12, '#BFE0F8', '#1C7CC0', '#084B7A'); ball(c, 7.5, 0, 9.5, 12, '#BFE0F8', '#1C7CC0', '#084B7A'); [-7.5, 7.5].forEach(function(px){ c.beginPath(); c.arc(px, -4, 3.6, 0, 7); c.fillStyle = on > 0.5 ? '#FFD83D' : '#E8F4FD'; c.fill(); c.lineWidth = 1; c.strokeStyle = on > 0.5 ? '#7A5B00' : '#084B7A'; c.stroke(); }); c.restore(); }
-  function pol(c, x, y, s){
+  function capP0(c, x, y, s, on){ c.save(); c.translate(x, y); c.scale(s, s); ball(c, -7.5, 0, 9.5, 12, '#BFE0F8', '#1C7CC0', '#084B7A'); ball(c, 7.5, 0, 9.5, 12, '#BFE0F8', '#1C7CC0', '#084B7A'); [-7.5, 7.5].forEach(function(px){ c.beginPath(); c.arc(px, -4, 3.6, 0, 7); c.fillStyle = on > 0.5 ? '#FFD83D' : '#E8F4FD'; c.fill(); c.lineWidth = 1; c.strokeStyle = on > 0.5 ? '#7A5B00' : '#084B7A'; c.stroke(); }); c.restore(); }
+  function pol0(c, x, y, s){
     c.save(); c.translate(x, y); c.scale(s, s); c.beginPath(); c.moveTo(-23, 9); c.bezierCurveTo(-29, -12, -14, -25, 3, -22); c.bezierCurveTo(20, -23, 29, -9, 24, 3); c.bezierCurveTo(23, 8, 16, 7, 13, 3); c.bezierCurveTo(8, -2, 0, -1, -3, 5); c.bezierCurveTo(-5, 11, 3, 14, 9, 13); c.bezierCurveTo(16, 13, 17, 21, 8, 21); c.bezierCurveTo(-6, 24, -20, 20, -23, 9); c.closePath();
     c.fillStyle = grad(c, 26, '#F2E4D2', '#A98560'); c.fill(); c.lineWidth = 1.7; c.strokeStyle = '#5E4428'; c.stroke(); c.restore();
   }
@@ -50,8 +50,18 @@
     c.beginPath(); p.forEach(function(q){ c.lineTo(q[0], q[1]); }); c.strokeStyle = '#0B5A34'; c.lineWidth = 4.6 * s; c.stroke(); c.strokeStyle = '#4BC27C'; c.lineWidth = 2.7 * s; c.stroke();
     c.strokeStyle = '#0B5A34'; c.lineWidth = 1.3; c.beginPath(); for(i = 1; i < p.length; i += 2){ c.moveTo(p[i][0], p[i][1] - 1.5 * s); c.lineTo(p[i][0] + 1, p[i][1] - 6 * s); } c.stroke(); c.restore();
   }
-  function enzyme(c, x, y, s){ c.save(); c.translate(x, y); c.scale(s, s); [[-5, -5], [5, -5], [-5, 5], [5, 5]].forEach(function(q){ ball(c, q[0], q[1], 6.4, 6.4, '#CFF3DA', '#2C9658', '#0E5730', 1.3); }); c.restore(); }
-  function permease(c, x, y, s){ c.save(); c.translate(x, y); c.scale(s, s); ball(c, -5.2, 0, 5.2, 12, '#C6F0F0', '#1D8F95', '#0B4F54', 1.3); ball(c, 5.2, 0, 5.2, 12, '#C6F0F0', '#1D8F95', '#0B4F54', 1.3); c.restore(); }
+  function enzyme0(c, x, y, s){ c.save(); c.translate(x, y); c.scale(s, s); [[-5, -5], [5, -5], [-5, 5], [5, 5]].forEach(function(q){ ball(c, q[0], q[1], 6.4, 6.4, '#CFF3DA', '#2C9658', '#0E5730', 1.3); }); c.restore(); }
+  function permease0(c, x, y, s){ c.save(); c.translate(x, y); c.scale(s, s); ball(c, -5.2, 0, 5.2, 12, '#C6F0F0', '#1D8F95', '#0B4F54', 1.3); ball(c, 5.2, 0, 5.2, 12, '#C6F0F0', '#1D8F95', '#0B4F54', 1.3); c.restore(); }
+  // each of these is drawn once per size and state, then copied; only a change of shape is drawn live
+  var SPR = {}, SCL = 1;
+  function spr(c, key, x, y, s, half, live, draw){
+    if(live || s !== s){ draw(c, x, y); return; } var k = key + s.toFixed(3), v = SPR[k], h = half * s + 3; if(!v){ v = SPR[k] = document.createElement('canvas'); v.width = v.height = Math.ceil(h * 2 * SCL); var p = v.getContext('2d'); p.scale(SCL, SCL); draw(p, h, h); } c.drawImage(v, x - h, y - h, h * 2, h * 2);
+  }
+  function repressor(c, x, y, s, sup, ind){ spr(c, 'r' + (sup ? 's' : '') + Math.round(ind), x, y, s, 28, ind > 0.01 && ind < 0.99, function(q, a, b){ repressor0(q, a, b, s, sup, ind); }); }
+  function capP(c, x, y, s, on){ spr(c, 'c' + Math.round(on), x, y, s, 20, false, function(q, a, b){ capP0(q, a, b, s, on); }); }
+  function pol(c, x, y, s){ spr(c, 'p', x, y, s, 31, false, function(q, a, b){ pol0(q, a, b, s); }); }
+  function enzyme(c, x, y, s){ spr(c, 'e', x, y, s, 14, false, function(q, a, b){ enzyme0(q, a, b, s); }); }
+  function permease(c, x, y, s){ spr(c, 'm', x, y, s, 15, false, function(q, a, b){ permease0(q, a, b, s); }); }
   function dud(c, x, y, s){ c.save(); c.translate(x, y); c.scale(s, s); c.beginPath(); for(var i = 0; i < 9; i++){ var r = i % 2 ? 4.4 : 8.4, a = i / 9 * 2 * PI; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); c.fillStyle = '#CFC8C2'; c.fill(); c.lineWidth = 1.4; c.strokeStyle = '#6E645C'; c.stroke(); c.restore(); }
   function rr(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 
@@ -88,7 +98,7 @@
     function paintParts(pop){
       var q = S.q, hide = q && !q.done && /find|twin/.test(q.p.type);
       parts.forEach(function(b){
-        var on = !b.k || S.st.two || (N && N.two), v = S.st.c[b.k][b.p], h = '<b>' + (hide && !b.k ? '<i>' + b.p + '</i><sup>?</sup>' : X.partHtml(b.p, v)) + '</b><span>' + SHORT[b.p] + '</span>';
+        var on = !b.k || S.st.two || (N && N.two), v = S.st.c[b.k][b.p], h = '<b>' + (hide && !b.k ? '<i>' + b.p + '</i><sup>?</sup>' : X.partHtml(b.p, v)) + '</b><span>' + (b.p === 'Z' && window.innerWidth <= 640 ? 'β-gal' : SHORT[b.p]) + '</span>';
         b.el.hidden = !on; if(b.el.innerHTML !== h) b.el.innerHTML = h;
         b.el.disabled = locked(b.k); b.el.classList.toggle('is-lock', locked(b.k)); b.el.classList.toggle('is-bad', v !== '+' && !(hide && !b.k));
         b.el.setAttribute('aria-label', (b.k ? 'F′: ' : 'Chromosome: ') + X.NAME[b.p] + (hide && !b.k ? ', not known' : ', ' + X.WORD[b.p][v]) + (locked(b.k) ? '' : '. Press to change'));
@@ -108,20 +118,20 @@
       var h = S.q ? (ph ? (two ? 480 : 372) : 560) : vh - Math.min(top, vh * 0.36) - (ph ? 92 : 64);
       scene.style.height = clamp(Math.round(h), ph ? (S.q ? (two ? 480 : 372) : 540) : 560, ph ? 640 : 800) + 'px';
     }
-    var REL = { lead: 0.012, I: 0.15, g1: 0.028, cap: 0.092, P: 0.128, O: 0.118, Z: 0.232, Y: 0.152, A: 0.07 };
+    var REL = { lead: 0.012, I: 0.15, g1: 0.028, cap: 0.092, P: 0.128, O: 0.118, Z: 0.232, Y: 0.152, A: 0.07 }, REN = { lead: 0.012, I: 0.15, g1: 0.025, cap: 0.085, P: 0.152, O: 0.148, Z: 0.2, Y: 0.152, A: 0.06 };
     function layout(force){
       if(stage.hidden || !scene.isConnected) return; fitHeight();
       var z = parseFloat(getComputedStyle(scene).getPropertyValue('--ls-zoom')) || 1, W = Math.round(scene.clientWidth), H = Math.round(scene.clientHeight); if(W < 240 || H < 240) return;
       if(!force && G && G.W === W && G.H === H) return;
       P = C[dark() ? 'dark' : 'light']; font = getComputedStyle(scene).fontFamily || 'sans-serif'; dpr = Math.min(2.5, (window.devicePixelRatio || 1) * z);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px'; size.setAttribute('viewBox', '0 0 ' + W + ' ' + H); size.setAttribute('width', W); size.setAttribute('height', H);
-      var nar = W < 560, U = Math.min(W - (nar ? 10 : 90), 1180), x = (W - U) / 2 + U * REL.lead, g = { W: W, H: H, nar: nar, wide: W >= 860, U: U, x: {} };
-      ['I', 'g1', 'cap', 'P', 'O', 'Z', 'Y', 'A'].forEach(function(k){ g.x[k] = [x, x + U * REL[k]]; x += U * REL[k]; });
-      g.x0 = (W - U) / 2; g.k = clamp(U * REL.P / 50, 0.92, nar ? 1 : 1.75); g.hh = nar ? 11 : 15;
+      var nar = W < 560, U = Math.min(W - (nar ? 10 : 90), 1180), RL = nar ? REN : REL, x = (W - U) / 2 + U * RL.lead, g = { W: W, H: H, nar: nar, wide: W >= 860, U: U, x: {} };
+      ['I', 'g1', 'cap', 'P', 'O', 'Z', 'Y', 'A'].forEach(function(k){ g.x[k] = [x, x + U * RL[k]]; x += U * RL[k]; });
+      g.x0 = (W - U) / 2; g.k = clamp(U * RL.P / 50, 0.92, nar ? 1 : 1.5); g.hh = nar ? 11 : 15;
       g.top = S.q ? 14 : 62; g.trayH = nar ? 74 : 84; g.bot = H - (nar ? 13 : 17); g.ty = g.bot - g.trayH - (nar ? 10 : 14);
-      var lab = nar ? 46 : 52, up = Math.min(nar ? 96 : 116, 30 + 52 * g.k), room = g.ty - g.top, one = g.top + up + Math.max(0, (room - up - lab) * 0.42), r2 = room / 2;
-      g.y1 = one; g.y = [g.top + Math.max(up, r2 - lab - 18), g.top + r2 + Math.max(up, r2 - lab - 22) - 2]; g.lab = lab; g.up = up;
-      G = g; stat = null; place(); if(!N) commit(true); else { targets(true); paint(); }
+      var lab = nar ? 46 : 60, up = nar ? 92 : Math.max(96, 34 + 52 * g.k), room = g.ty - g.top, one = g.top + up + Math.max(0, (room - up - lab) * 0.4), yb = g.ty - g.hh - lab - (nar ? 15 : 22);
+      g.y1 = one; g.y = [g.top + up + Math.max(0, (yb - 2 * up - g.hh - lab - g.top) / 2), yb]; g.lab = lab; g.up = up;
+      G = g; stat = null; SPR = {}; SCL = dpr; place(); if(!N) commit(true); else { targets(true); paint(); }
     }
     function rowY(k){ return k ? G.y[1] : mix(G.y1, G.y[0], ease(A.two)); }
     function cX(k){ return (G.x[k][0] + G.x[k][1]) / 2; }
@@ -182,10 +192,10 @@
       want.forEach(function(w){ var r = A.reps.filter(function(q){ return q.id === w.id; })[0]; if(!r){ r = { id: w.id, x: cX('I'), y: rowY(w.i) - 8, a: 0, ind: 0, fresh: 1 }; A.reps.push(r); } r.dead = false; r.sup = w.sup; r.i = w.i; r.j = w.j; r.at = null; });
       // each covered operator takes a repressor that can hold it: its own copy's first, else the other copy's
       cs.forEach(function(c, i){ var by = R.copies[i].by; if(!by || N.hide) return; var f = A.reps.filter(function(r){ return !r.dead && r.at == null && r.sup === (by === 'sup'); }).sort(function(p, q){ return (p.i === i ? 0 : 1) - (q.i === i ? 0 : 1) || p.j - q.j; })[0]; if(f) f.at = i; });
-      A.reps.forEach(function(r){ if(r.dead) return; r.ti = N.lac && !r.sup ? 1 : 0; if(r.at != null){ r.tx = cX('O'); r.ty = rowY(r.at) - G.hh - 5 * k; } else { r.tx = cX('I') + (r.j ? 1 : -1) * (G.nar ? 18 : 26 * k) + (G.nar ? 4 : 0); r.ty = rowY(r.i) - G.hh - (G.nar ? 30 : 30 * k) - r.j * 8; } });
+      A.reps.forEach(function(r){ if(r.dead) return; r.ti = N.lac && !r.sup ? 1 : 0; if(r.at != null){ r.tx = cX('O'); r.ty = rowY(r.at) - G.hh - 5 * k; } else { r.tx = cX('I') + (r.j ? 1 : -1) * (G.nar ? 17 : 26 * k); r.ty = rowY(r.i) - G.hh - (G.nar ? 30 : 27 * k) - r.j * (G.nar ? 6 : 8); } });
       [0, 1].forEach(function(i){
         var ca = A.caps[i] || (A.caps[i] = { x: cX('cap'), y: rowY(i) - 60, on: 0 }), w = A.wait[i] || (A.wait[i] = { x: cX('P'), y: rowY(i) - 60, a: 1 });
-        ca.ton = R.cap ? 1 : 0; ca.tx = cX('cap'); ca.ty = rowY(i) - G.hh - (R.cap ? 2 * k : (G.nar ? 38 : 34 * k)); if(!R.cap) ca.tx -= G.nar ? 6 : 10;
+        ca.ton = R.cap ? 1 : 0; ca.tx = cX('cap'); ca.ty = rowY(i) - G.hh - (R.cap ? 2 * k : (G.nar ? 38 : 34 * k)); 
         var po = R.copies[i] ? R.copies[i].pol : 'none'; w.tx = cX('P') + (G.nar ? -1 : 0); w.ty = rowY(i) - G.hh - (po === 'none' ? (G.nar ? 44 : 40 * k) : 4 * k);
       });
       A.want = { Z: [0, 3, 10][R.Z], Y: [0, 3, 9][R.Y] }; if(N.hide) A.want = { Z: 0, Y: 0 };
@@ -204,7 +214,7 @@
     // sugar molecules outside and inside; they stream in when a switch is turned on and leave when it is turned off
     function sugars(){
       if(!G) return; var st = S.st, r = M.rng(9), n = G.nar ? 5 : 9, show = !(S.q && S.q.p.type !== 'predict' && !S.q.done);
-      ['lac', 'glu'].forEach(function(k, q){ for(var i = 0; i < n; i++){ var id = k + i, o = A.sug.filter(function(z){ return z.id === id; })[0], hx = (i + 0.2 + r() * 0.6) / n, inY = G.ty - 14 - r() * 16, x = G.x0 + hx * (G.W - 2 * G.x0); if(!o){ o = { id: id, k: k, x: x, y: -14, a: 0 }; A.sug.push(o); } o.on = st[k] && show; o.tx = clamp(x + (q ? 14 : -6), 12, G.W - 12); o.ty = o.on ? (i % 3 === 0 && !S.q ? G.top + 16 : inY) : -16; o.w = i * 0.05; } });
+      ['lac', 'glu'].forEach(function(k, q){ for(var i = 0; i < n; i++){ var id = k + i, o = A.sug.filter(function(z){ return z.id === id; })[0], hx = (i + 0.2 + r() * 0.6) / n, inY = G.ty - 14 - r() * 16, x = G.x0 + (G.nar ? 4 : 0) + hx * (G.W - 2 * G.x0); if(st.two && !G.nar) x = G.W * 0.28 + hx * G.W * 0.66; if(st.two && G.nar) x = G.W * 0.5 + hx * G.W * 0.46; if(!o){ o = { id: id, k: k, x: x, y: -14, a: 0 }; A.sug.push(o); } o.on = st[k] && show; o.tx = clamp(x + (q ? 14 : -6), 12, G.W - 12); o.ty = o.on ? (st.two || i % 3 === 0 ? G.top + (G.nar ? 13 : 24) + (i % 2) * (G.nar ? 5 : 9) : inY) : -16; o.w = i * 0.05; } });
       if(K.reduced()) A.sug.forEach(function(o){ o.x = o.tx; o.y = o.ty; });
     }
     function run(){ if(!raf){ last = 0; raf = requestAnimationFrame(tick); } }
@@ -260,7 +270,7 @@
 
     /* ---- words */
     function words(){
-      var cs = cells(S.st), sg = sug(S.st), m = X.chain(cs, sg, 0), two = cs.length > 1; if(!S.q){ c1.set(m, two ? 'Chromosome:' : ''); c2.el.hidden = !two; if(two) c2.set(X.chain(cs, sg, 1), 'F′:'); }
+      var cs = cells(S.st), sg = sug(S.st), m = X.chain(cs, sg, 0), two = cs.length > 1; var few = function(x){ return two && narrow() && window.innerWidth < 700 ? x.filter(function(z, i){ return !i || i === x.length - 1; }) : x; }; if(!S.q){ c1.set(few(m), two ? 'Chromosome:' : ''); c2.el.hidden = !two; if(two) c2.set(few(X.chain(cs, sg, 1)), 'F′:'); }
       var r = N.res, t = ''; cs.forEach(function(c, i){ t += (i ? 'F′: ' : 'Chromosome: ') + (N.hide && !i && S.q && /find|twin/.test(S.q.p.type) ? 'alleles not known. ' : X.say(c) + '. '); }); t += cap1(X.sugarText(sg)) + '. ';
       if(!N.hide) t += r.copies.map(function(q, i){ return (i ? 'F′' : 'Chromosome') + ' ' + (q.level ? 'on, ' + X.LEVEL[q.level] : 'off') + (q.by ? ', repressor on the operator' : ''); }).join('; ') + '. β-galactosidase ' + X.LEVEL[r.Z] + ', permease ' + X.LEVEL[r.Y] + '.';
       cv.setAttribute('aria-label', 'A cell with the lac region. ' + t); if(!S.q || S.q.show) say((two ? c1.text() + ' ' + c2.text() : S.q ? '' : c1.text()) + ' β-galactosidase ' + X.LEVEL[r.Z] + ', permease ' + X.LEVEL[r.Y] + '.'); refLater();
@@ -366,7 +376,7 @@
     if(sd){ if(ty && X.TYPES.some(function(t){ return t.value === ty[1]; })){ Z.type = ty[1]; pick.value(ty[1]); } Z.cur = { p: X.generate(M.rng(+sd[1]), Z.type || undefined), seed: +sd[1], done: false, show: false, tries: 0, first: null }; go('quiz', false); }
     else if(/^#(quiz|practice)\b/.test(location.hash)) go('quiz', false); else cue.show();
     if(window.ResizeObserver){ var rt = 0; new ResizeObserver(function(){ cancelAnimationFrame(rt); rt = requestAnimationFrame(function(){ layout(); }); }).observe(scene); }
-    window.addEventListener('resize', function(){ setTimeout(function(){ if(S.q && S.q.place) S.q.place(); layout(); }, 60); });
+    window.addEventListener('resize', function(){ setTimeout(function(){ if(S.q && S.q.place) S.q.place(); paintParts(); layout(); }, 60); });
     new MutationObserver(function(){ layout(true); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ layout(true); });
     document.addEventListener('visibilitychange', function(){ if(!document.hidden){ last = 0; run(); } });

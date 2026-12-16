@@ -51,9 +51,9 @@
   /* ---- why */
   function chain(cs, s, k){
     var st = state(cs, s), c = cs[k], me = st.copies[k], out = [];
-    if(c.P === '-') return [{ t: 'promoter broken', role: 'bad' }, { t: 'polymerase cannot bind', role: 'pro' }, { t: 'off', role: 'off' }];
-    if(c.O === 'c') out.push({ t: 'repressor cannot bind this operator', role: 'rep' });
-    else if(me.by === 'sup') out.push({ t: 'superrepressor stays on the operator', role: 'rep' });
+    if(c.P === '-') return [{ t: 'promoter broken', role: 'brk' }, { t: 'polymerase cannot bind', role: 'pro' }, { t: 'off', role: 'off' }];
+    if(c.O === 'c') out.push({ t: 'no repressor can bind here', role: 'rep' });
+    else if(me.by === 'sup') out.push({ t: 'superrepressor won’t let go', role: 'rep' });
     else if(me.by) out.push({ t: 'repressor on the operator', role: 'rep' });
     else if(!st.pool.normal && !st.pool.sup) out.push({ t: 'no repressor in the cell', role: 'rep' });
     else out.push({ t: 'lactose frees the operator', role: 'rep' });
