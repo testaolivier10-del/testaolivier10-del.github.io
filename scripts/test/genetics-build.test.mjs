@@ -67,7 +67,7 @@ test('the curriculum: 12 chapters, the first two free, the same two in premium.j
   assert.ok(CU.topics.every(t => !!t.free === FREE_CHAPTERS.includes(t.unit)));
   const P = premiumData().COURSES.genetics;
   assert.deepEqual([...P.freeChapters], FREE_CHAPTERS);
-  assert.equal(P.onSale, false, 'not on sale before the launch');
+  assert.equal(P.onSale, undefined, 'on sale since 2026-12-16');
   assert.deepEqual([...P.passes].map(p => [p.id, p.price]), [['genetics-semester', 29], ['genetics-year', 49]]);
 });
 
