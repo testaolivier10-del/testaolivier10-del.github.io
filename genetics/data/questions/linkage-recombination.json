@@ -1,0 +1,738 @@
+{
+ "stimuli": {
+  "linkage-recombination-s1": {
+   "kind": "quantitative",
+   "title": "Two testcrosses in poppies",
+   "invented": true,
+   "text": "Spotted petals (<i>S</i>) are dominant to plain (<i>s</i>), and a hairy stem (<i>H</i>) is dominant to a smooth one (<i>h</i>). Two different true-breeding pairs were crossed to make two F<sub>1</sub> plants. Both F<sub>1</sub> plants were spotted and hairy. Each was testcrossed to a plain, smooth plant.",
+   "table": {
+    "caption": "Testcross offspring, 400 from each F<sub>1</sub> plant (invented data for practice)",
+    "cols": [
+     "Offspring",
+     "F<sub>1</sub> plant 1",
+     "F<sub>1</sub> plant 2"
+    ],
+    "rows": [
+     [
+      "Spotted, hairy",
+      "183",
+      "22"
+     ],
+     [
+      "Plain, smooth",
+      "177",
+      "20"
+     ],
+     [
+      "Spotted, smooth",
+      "19",
+      "176"
+     ],
+     [
+      "Plain, hairy",
+      "21",
+      "182"
+     ]
+    ]
+   }
+  },
+  "linkage-recombination-s2": {
+   "kind": "quantitative",
+   "title": "The same cross, both ways, in fruit flies",
+   "invented": true,
+   "text": "In <i>Drosophila</i>, cinnabar eyes (<i>cn</i>) and curved wings (<i>c</i>) are recessive, and both genes are on chromosome 2. A fly from a wild-type line was crossed with a cinnabar, curved fly. All F<sub>1</sub> flies had red eyes and straight wings. F<sub>1</sub> females and F<sub>1</sub> males were then testcrossed separately to cinnabar, curved flies.",
+   "table": {
+    "caption": "500 offspring from each testcross (invented counts; the pattern is real)",
+    "cols": [
+     "Offspring",
+     "From F<sub>1</sub> females",
+     "From F<sub>1</sub> males"
+    ],
+    "rows": [
+     [
+      "Red eyes, straight wings",
+      "207",
+      "251"
+     ],
+     [
+      "Cinnabar eyes, curved wings",
+      "203",
+      "249"
+     ],
+     [
+      "Red eyes, curved wings",
+      "44",
+      "0"
+     ],
+     [
+      "Cinnabar eyes, straight wings",
+      "46",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-linkage-recombination-1",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two genes sit close together on one chromosome. Why does a plant that is heterozygous for both make unequal numbers of its four gamete types?",
+   "options": [
+    "The chromosome that carries the dominant alleles moves to a pole first",
+    "The two genes are copied at different times during S phase",
+    "Linked alleles stay together unless a crossover separates them",
+    "Gametes with two recessive alleles fail more often than the others"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Independent assortment comes from separate pairs of homologs lining up on their own. Two genes on one chromosome are not on separate pairs. They travel together, and only a crossover between them makes a new combination.",
+    "options": [
+     "Dominance is about phenotype. It has no effect on how chromosomes move.",
+     "Both genes are copied before meiosis starts, so the timing changes nothing.",
+     "Right: no crossover between them, no new combination.",
+     "Nothing here says that any gamete fails. With linkage, <i>ab</i> can be one of the most common types."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-2",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "A plant has the genotype <i>Kd</i>/<i>kD</i> for two linked genes. Which of its gametes are recombinant?",
+   "options": [
+    "<i>Kd</i> and <i>kD</i>",
+    "<i>KD</i> and <i>kd</i>",
+    "<i>KD</i> and <i>Kd</i>",
+    "<i>kd</i> and <i>kD</i>"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read the two homologs: one carries <i>Kd</i>, the other <i>kD</i>. Those are the parental types. The other two combinations, <i>KD</i> and <i>kd</i>, need a crossover between the genes.",
+    "options": [
+     "These are the two combinations the plant already has, so they are parental.",
+     "Right: neither combination was on a homolog of this plant.",
+     "<i>Kd</i> is already on one of the homologs. Recombinants come as a matched pair.",
+     "<i>kD</i> is already on one of the homologs."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-3",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plant is <i>DE</i>/<i>de</i>. In its meioses, 14% of all gametes are recombinant. What is the chance that one gamete is <i>De</i>?",
+   "why": {
+    "correct": "<i>De</i> and <i>dE</i> are the two recombinant types, and they are equally common because one crossover makes one of each. Half of 14% is 7%, or 0.07."
+   },
+   "numeric": {
+    "from": {
+     "fn": "linkedClass",
+     "args": [
+      1,
+      0.14,
+      "recombinant"
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.14,
+      "why": "14% is both recombinant types together. <i>De</i> is one of two equally common ones, so take half."
+     },
+     {
+      "from": {
+       "fn": "linkedClass",
+       "args": [
+        1,
+        0.14,
+        "parental"
+       ]
+      },
+      "why": "That is the chance of one parental type, <i>DE</i> or <i>de</i>. <i>De</i> is recombinant here."
+     },
+     {
+      "value": 0.25,
+      "why": "1/4 is right only when the genes assort independently."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-4",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A plant is <i>GH</i>/<i>gh</i>, and 20% of its gametes are recombinant. It self-fertilizes. Write the setup for the chance that an offspring shows both recessive phenotypes, then give the answer.",
+   "why": {
+    "correct": "The offspring must be <i>gh</i>/<i>gh</i>, so both gametes must be <i>gh</i>. Parental gametes are 80% of the total and <i>gh</i> is half of them, 0.40. Then $0.40 \\times 0.40 = 0.16$. With independent assortment it would be only 1/16, about 0.06."
+   },
+   "setup": {
+    "answer": "0.4 * 0.4",
+    "mistakes": [
+     {
+      "expr": "1/4 * 1/4",
+      "why": "That assumes independent assortment. Here <i>gh</i> is a parental type and makes up 40% of gametes."
+     },
+     {
+      "expr": "0.1 * 0.1",
+      "why": "10% is the share of each recombinant type. With <i>GH</i>/<i>gh</i>, the <i>gh</i> gamete is parental."
+     },
+     {
+      "expr": "0.8 * 0.8",
+      "why": "80% is both parental types together. Only half of those gametes are <i>gh</i>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "linkedClass",
+        "args": [
+         1,
+         0.2,
+         "parental"
+        ]
+       },
+       {
+        "fn": "linkedClass",
+        "args": [
+         1,
+         0.2,
+         "parental"
+        ]
+       }
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 0.4,
+       "why": "That is the chance for one gamete. The offspring needs a <i>gh</i> gamete from the egg and from the pollen."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-5",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "linkage-recombination-s1",
+   "q": "For F<sub>1</sub> plant 2, what percent of the offspring are recombinant?",
+   "why": {
+    "correct": "In a testcross the offspring show the F<sub>1</sub> gametes directly. The two rare classes are the recombinants: $22 + 20 = 42$. Then $42/400 = 10.5\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mapDistance",
+     "args": [
+      42,
+      400
+     ]
+    },
+    "unit": "%",
+    "tol": 0.06,
+    "mistakes": [
+     {
+      "value": 89.5,
+      "why": "That is the share of parental types. The two rare classes are the recombinants."
+     },
+     {
+      "value": 5.5,
+      "why": "That counts only the spotted, hairy offspring. The plain, smooth ones are recombinant as well."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-6",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "linkage-recombination-s1",
+   "q": "Spotted, hairy offspring are common from plant 1 and rare from plant 2. What explains the difference?",
+   "options": [
+    "The genes are linked in plant 1 and assort independently in plant 2",
+    "<i>S</i> and <i>H</i> share a homolog in plant 1 but sit on opposite homologs in plant 2",
+    "Crossing over is far more frequent in plant 2 than in plant 1",
+    "Plant 2 carries an allele that hides spots in hairy plants"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The two plants have the same alleles in a different arrangement. Plant 1 is <i>SH</i>/<i>sh</i> (coupling) and plant 2 is <i>Sh</i>/<i>sH</i> (repulsion). The arrangement sets which classes are large. The distance between the genes sets how small the other classes are.",
+    "options": [
+     "Independent assortment would give about 100 in every class. Plant 2 has two large classes and two small ones.",
+     "Right: <i>SH</i> is a parental gamete in plant 1 and a recombinant one in plant 2.",
+     "The recombinant share is nearly the same: 40 of 400 and 42 of 400.",
+     "Plain, hairy plants are then expected in excess, but spotted, smooth ones are just as common."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-7",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "linkage-recombination-s1",
+   "q": "You testcross plant 2 again and score 1,200 offspring. With 10.5% recombinants, how many should be spotted and hairy?",
+   "why": {
+    "correct": "Spotted, hairy offspring come from <i>SH</i> gametes, which are recombinant in plant 2. Recombinants are $0.105 \\times 1200 = 126$, split evenly between two classes: 63."
+   },
+   "numeric": {
+    "from": {
+     "fn": "linkedClass",
+     "args": [
+      1200,
+      0.105,
+      "recombinant"
+     ]
+    },
+    "tol": 1,
+    "mistakes": [
+     {
+      "value": 126,
+      "why": "That is both recombinant classes together. Spotted, hairy is one of the two."
+     },
+     {
+      "value": 300,
+      "why": "That is 1/4 of 1,200, the number for genes that assort independently."
+     },
+     {
+      "value": 537,
+      "why": "That is one parental class. In plant 2, <i>S</i> and <i>H</i> are on opposite homologs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-8",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "linkage-recombination-s1",
+   "q": "A third F<sub>1</sub> plant is spotted and hairy, but its label is lost. Its testcross gives 91 spotted smooth, 93 plain hairy, 9 spotted hairy and 7 plain smooth. Which true-breeding parents did it have?",
+   "options": [
+    "Spotted hairy × plain smooth",
+    "Spotted hairy × spotted smooth",
+    "Plain hairy × plain smooth",
+    "Spotted smooth × plain hairy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The two largest classes copy the F<sub>1</sub> plant's homologs: <i>Sh</i> and <i>sH</i>. One parent gave <i>Sh</i> (spotted, smooth) and the other gave <i>sH</i> (plain, hairy).",
+    "options": [
+     "That F<sub>1</sub> would be <i>SH</i>/<i>sh</i>, and spotted hairy and plain smooth would be the large classes.",
+     "That F<sub>1</sub> would be <i>SS</i>, so no offspring could be plain.",
+     "That F<sub>1</sub> would have plain petals.",
+     "Right: the common classes show which combinations came in together."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-9",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "linkage-recombination-s2",
+   "q": "What percent of the offspring of the F<sub>1</sub> females are recombinant?",
+   "why": {
+    "correct": "The F<sub>1</sub> flies got one chromosome with both wild-type alleles and one with <i>cn</i> and <i>c</i>. The recombinants have one wild-type trait and one mutant trait: $44 + 46 = 90$, and $90/500 = 18\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mapDistance",
+     "args": [
+      90,
+      500
+     ]
+    },
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 9.2,
+      "why": "That counts one recombinant class, 46 of 500. Add the other one, 44."
+     },
+     {
+      "value": 9,
+      "why": "That averages over all 1,000 flies. The question is about the 500 from F<sub>1</sub> females."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-10",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "linkage-recombination-s2",
+   "q": "What best explains the result from the F<sub>1</sub> males?",
+   "options": [
+    "The two genes are on different chromosomes in males",
+    "Homologs do not cross over in male fruit flies",
+    "The genes are X-linked, so F<sub>1</sub> males pass on one allele of each",
+    "F<sub>1</sub> males are homozygous, so they make one kind of gamete"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The males gave two classes, both parental, and nothing else in 500 flies. Meiosis in male <i>Drosophila</i> has no crossing over. That is why fly geneticists map genes with heterozygous females.",
+    "options": [
+     "Both sexes carry both genes on chromosome 2.",
+     "Right: this is a real feature of <i>Drosophila</i> males.",
+     "Both genes are on chromosome 2. The F<sub>1</sub> males also passed on two kinds of chromosome in equal numbers.",
+     "They make two kinds in equal numbers, so they are heterozygous for both genes."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-11",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "linkage-recombination-s2",
+   "q": "You cross an F<sub>1</sub> female with an F<sub>1</sub> male. Use 18% recombinant gametes for the female and none for the male. What is the chance that an offspring has cinnabar eyes and curved wings?",
+   "why": {
+    "correct": "The offspring needs <i>cn c</i> from both parents. In the female it is a parental type: $(1 - 0.18)/2 = 0.41$. In the male half of the gametes carry it: 0.5. Then $0.41 \\times 0.5 = 0.205$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "linkedClass",
+       "args": [
+        1,
+        0.18,
+        "parental"
+       ]
+      },
+      0.5
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.41,
+        0.41
+       ]
+      },
+      "why": "That uses 0.41 for both parents. The male makes no recombinants, so half of his gametes carry <i>cn c</i>."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        16
+       ]
+      },
+      "why": "1/16 needs independent assortment, and these genes are linked."
+     },
+     {
+      "value": 0.41,
+      "why": "That is the chance for the egg alone. The sperm must carry <i>cn c</i> too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-12",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "linkage-recombination-s2",
+   "q": "A classmate says the males do make recombinant sperm, but flies that inherit recombinant chromosomes die. Which result argues against this?",
+   "options": [
+    "The two parental classes from F<sub>1</sub> males are close to equal",
+    "The F<sub>1</sub> males had red eyes and straight wings",
+    "Both testcrosses were counted to a total of 500 flies",
+    "Offspring with the same recombinant genotypes live when the mother is the F<sub>1</sub> fly"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A red-eyed, curved fly has the genotype <i>cn</i><sup>+</sup> <i>c</i>/<i>cn c</i> whichever parent made the recombinant gamete. These flies survive in the first cross, so their absence in the second means the gametes were never made.",
+    "options": [
+     "That shows equal segregation. It says nothing about flies that might have died.",
+     "That shows dominance in the F<sub>1</sub>. It does not test survival of recombinants.",
+     "The totals were chosen by the person who counted.",
+     "Right: the same two genotypes appear 90 times in the other cross."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-13",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "One crossover falls between genes <i>A</i> and <i>B</i> in a cell that is <i>AB</i>/<i>ab</i>. What do the four products of that meiosis carry?",
+   "options": [
+    "Two <i>Ab</i> and two <i>aB</i>",
+    "Two <i>AB</i> and two <i>ab</i>",
+    "One each of <i>AB</i>, <i>Ab</i>, <i>aB</i> and <i>ab</i>",
+    "Three parental products and one recombinant one"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A crossover joins one chromatid of each homolog. Those two become <i>Ab</i> and <i>aB</i>. The other two chromatids are untouched and stay <i>AB</i> and <i>ab</i>. So one crossover gives half recombinant products, not all.",
+    "options": [
+     "That would need all four chromatids to exchange between the genes. One crossover involves two.",
+     "That is a meiosis with no crossover between the genes.",
+     "Right: two chromatids took part and two did not.",
+     "One exchange changes two chromatids, so recombinants come in pairs."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-14",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In a plant, 36% of meioses have one crossover between two linked genes and the other 64% have none there. What percent of all gametes are recombinant for these genes?",
+   "why": {
+    "correct": "A meiosis with one crossover between the genes gives 2 recombinant products out of 4. So $36\\% \\times \\frac{1}{2} = 18\\%$ of the gametes are recombinant."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      36,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 36,
+      "why": "36% of meioses have the crossover, but only two of the four products of each are recombinant."
+     },
+     {
+      "value": 9,
+      "why": "Two of the four products are recombinant, not one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-15",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two genes lie at opposite ends of a long chromosome, with several crossovers between them in nearly every meiosis. About what share of gametes is recombinant, and why?",
+   "options": [
+    "About 50%, because extra exchanges undo as many new combinations as they make",
+    "Near 100%, because each meiosis has at least one crossover between them",
+    "About 75%, because one chromatid in four escapes the crossovers",
+    "Near 0%, because crossovers at many sites cancel each other"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A chromatid is recombinant for the two end genes only if it took part in an odd number of exchanges between them. With many crossovers, odd and even are equally likely, so the share settles at 1/2. That is what independent assortment gives too.",
+    "options": [
+     "Right: an odd number of exchanges on a chromatid recombines the genes and an even number does not.",
+     "Even one crossover leaves two of the four chromatids parental.",
+     "Escaping is not what keeps a chromatid parental. Two exchanges also restore the parental combination.",
+     "They cancel in part, not in full. The balance ends at half and half."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-16",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "In which of these plants can an <i>ab</i> gamete form with no crossover between the two linked genes? Select all that apply.",
+   "options": [
+    "<i>AB</i>/<i>ab</i>",
+    "<i>Ab</i>/<i>ab</i>",
+    "<i>aB</i>/<i>ab</i>",
+    "<i>Ab</i>/<i>aB</i>",
+    "<i>AB</i>/<i>Ab</i>",
+    "<i>AB</i>/<i>aB</i>"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Without a crossover between the genes, each gamete gets one homolog's combination as it is. So look for a homolog that already carries <i>ab</i>.",
+    "options": [
+     "Yes: <i>ab</i> is on one homolog.",
+     "Yes: <i>ab</i> is on one homolog.",
+     "Yes: <i>ab</i> is on one homolog.",
+     "No: <i>a</i> and <i>b</i> are on opposite homologs, so a crossover between the genes is needed.",
+     "No: this plant has no <i>a</i> allele.",
+     "No: this plant has no <i>b</i> allele."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-17",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Rosa got the haplotype <i>A1 B2</i> from her mother and <i>A2 B1</i> from her father for two linked loci. Her son got <i>A1 B1</i> from her. What happened?",
+   "options": [
+    "A crossover between the two loci took place in her mother's meiosis",
+    "Rosa's two homologs both went into the egg that became her son",
+    "A crossover between the loci in one of Rosa's meioses",
+    "The two homologs lined up with <i>A1</i> and <i>B1</i> facing one pole"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A haplotype is the set of alleles on one homolog. Rosa's homologs are <i>A1 B2</i> and <i>A2 B1</i>. A chromosome with <i>A1 B1</i> is recombinant, made by a crossover between the loci in Rosa.",
+    "options": [
+     "Rosa's mother passed on <i>A1 B2</i>. The new combination first appears in Rosa's egg.",
+     "He received one allele of each locus from her, so one homolog.",
+     "Right: she had <i>A1</i> and <i>B1</i> on different homologs.",
+     "Loci on one chromosome do not line up separately. The whole homolog moves as a unit."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-18",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Genes <i>M</i> and <i>N</i> are known to be on the same chromosome, yet a testcross of <i>MN</i>/<i>mn</i> gives 1:1:1:1. Which conclusion fits?",
+   "options": [
+    "They are on different chromosomes, so the earlier work is wrong",
+    "They are far enough apart that crossovers shuffle them fully",
+    "They are very close, so crossovers between them are rare",
+    "The plant that was testcrossed was homozygous for one gene"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Being on one chromosome is about location. Linkage is about behavior in crosses. When genes are far apart, half of the gametes are recombinant, and the testcross cannot tell them from genes on different chromosomes.",
+    "options": [
+     "1:1:1:1 shows that they assort independently. Distant genes on one chromosome do that too.",
+     "Right: genes far apart on one chromosome behave like genes on different ones.",
+     "Close genes give two large classes and two small ones.",
+     "A plant homozygous for one gene would give two classes, not four."
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-19",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A plant that is <i>AB</i>/<i>ab</i> is testcrossed. The sheet is torn, and you can read only this: 84 of the 1,200 offspring show the dominant <i>A</i> trait and the recessive <i>b</i> trait. About what percent of all the offspring are recombinant?",
+   "why": {
+    "correct": "<i>Ab</i> is recombinant in an <i>AB</i>/<i>ab</i> plant. The other recombinant class, <i>aB</i>, is made by the same crossovers, so expect about 84 of it too. Then $168/1200 = 14\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mapDistance",
+     "args": [
+      168,
+      1200
+     ]
+    },
+    "unit": "%",
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 7,
+      "why": "That is one recombinant class. The matching class, <i>aB</i>, should be about as large."
+     },
+     {
+      "value": 86,
+      "why": "That is the parental share. <i>Ab</i> is a recombinant type here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-linkage-recombination-20",
+   "unit": "linkage-mapping",
+   "topic": "linkage-recombination",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "You have the four class counts of a testcross of a plant heterozygous for two linked genes. Put the steps in order.",
+   "options": [
+    "Find the two largest classes",
+    "Write them as the two homologs of the heterozygous parent",
+    "Name the other two classes as the recombinants",
+    "Add the two recombinant counts",
+    "Divide that sum by the total number of offspring"
+   ],
+   "why": {
+    "correct": "The data tell you the arrangement, so start from the largest classes. Do not assume that the recombinants are the plants with one dominant and one recessive trait. That is true only in coupling."
+   }
+  }
+ ]
+}
