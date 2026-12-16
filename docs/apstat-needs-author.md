@@ -218,3 +218,10 @@ From `docs/apstat-reviews/tools.md`. Every drill key passed an independent SciPy
   proves H₀" is in "?". (5) The recycling study's story now says "Is there convincing evidence that fewer than 30% of all
   households ... recycle every week?" and the bond's "more than half of all registered voters"; confirm these match
   the studies' Hₐ. (6) A typed n for a proportion must be at least 10 / min(p₀, 1 − p₀) (large counts with p₀).
+
+## Design randomizer: units in self paired arm and foot designs (2026-12-16)
+In the sunscreen (one sunscreen on each arm) and shoes (one sole on each foot) studies, Test yourself keys the
+experimental units as the volunteers or runners (each person is a matched pair of two arms or feet). Some teachers
+would call the 40 arms or feet the units, since each treatment is applied to an arm or a foot. The drill offers only
+one units answer. Decide: keep the person as the unit (the pair), or key the arms and feet and call each person a
+pair (the drill would need a units answer per design). Until then the solution names the person.

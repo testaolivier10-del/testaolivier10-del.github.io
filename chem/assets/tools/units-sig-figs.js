@@ -855,7 +855,7 @@
         top.forEach(function(a){ var b = bot.filter(function(c){ return !c.cancel && c.u === a.u; })[0]; if(b){ a.cancel = b.cancel = true; a.pair = b.pair = (pair++ % 4) + 1; } });
         var chip = function(c){ return '<span class="us-chip' + (c.cancel ? ' is-cancel us-p' + c.pair : '') + '">' + esc(c.u) + '</span>'; };
         var left = M.unitText(M.unitMul(used.map(function(x){ return { u: x.f.u, p: x.p }; })));
-        var val = used.reduce(function(v, x){ var n = x.f.u === 'kJ/J' ? 1 / 1000 : +x.f.v; return x.p > 0 ? v * n : v / n; }, 1);
+        var val = used.reduce(function(v, x){ var n = x.f.n != null ? x.f.n : x.f.u === 'kJ/J' ? 1 / 1000 : +x.f.v; return x.p > 0 ? v * n : v / n; }, 1);
         var bad = used.filter(function(x){ return !x.f.place || x.f.place !== x.p; });
         var meas = used.filter(function(x){ return x.f.sf; }), sf = meas.length ? Math.min.apply(null, meas.map(function(x){ return x.f.sf; })) : 0;
         var WHERE = { '1': 'on top', '-1': 'on the bottom', '0': 'left out' }, NEXT = { '0': 'top', '1': 'bottom', '-1': 'out' };
@@ -873,8 +873,8 @@
         else if(ok){
           var shown = (SP.sign ? -1 : 1) * val;
           html = '<p class="tx-where us-ok"><b>Units cancel to ' + esc(SP.target) + '. ✓</b> The setup gives ' + esc(String(+val.toPrecision(6))) + ' on a calculator.' +
-            ' Significant figures: ' + meas.map(function(x){ return esc(x.f.label) + ' ' + x.f.sf; }).join(', ') + (used.some(function(x){ return !x.f.sf; }) ? ' (1000 J per kJ is exact, so it does not count)' : '') + ', so ' + sf + '. Report <b>' + esc(M.fmt(shown, sf)) + ' ' + esc(SP.target) + '</b>.' +
-            (SP.sign ? ' The water warmed, so dissolving released heat: ΔH is negative.' : '') + '</p>';
+            ' Significant figures: ' + meas.map(function(x){ return esc(x.f.label) + ' ' + x.f.sf; }).join(', ') + (used.some(function(x){ return !x.f.sf; }) ? ' (' + used.filter(function(x){ return !x.f.sf; }).map(function(x){ return esc(x.f.v); }).join(', ') + ' is exact, so it does not count)' : '') + ', so ' + sf + '. Report <b>' + esc(M.fmt(shown, sf)) + ' ' + esc(SP.target) + '</b>.' +
+            (SP.sign ? ' ' + esc(SP.signWhy || 'The water warmed, so dissolving released heat: ΔH is negative.') : '') + '</p>';
         } else {
           var msg = bad.length ? bad.map(function(x){ var f = x.f; return f.why ? esc(f.why) : esc(f.label) + ' goes ' + (f.place > 0 ? 'on top' : 'on the bottom') + '.'; })[0] : '';
           var miss = SP.factors.filter(function(f, i){ return f.place && !place[i]; });
@@ -887,12 +887,13 @@
         var p = sp.p, a = p.setup.addsub, pl = p.setup.places, dp = Math.min(pl[0], pl[1]), w = Math.max(pl[0], pl[1]);
         var row = function(s, lab){ var d = s.split('.'), dec = (d[1] || ''), pad = w - dec.length;
           return '<div class="us-row"><span class="us-lab">' + lab + '</span><span class="us-int">' + d[0] + '</span><span class="us-dot">.</span><span class="us-dec">' + dec.split('').map(function(ch, k){ return '<span class="' + (k < dp ? 'us-k' : 'us-x') + '">' + ch + '</span>'; }).join('') + '<span class="us-pad">' + '0'.repeat(pad).replace(/0/g, '?') + '</span></span></div>'; };
-        var res = p.setup.result.split('.');
-        $s('.us-build').innerHTML = '<div class="us-col" role="img" aria-label="' + esc(a[0] + ' grams minus ' + a[1] + ' grams; ' + a[0] + ' has ' + pl[0] + ' decimal places and ' + a[1] + ' has ' + pl[1] + ', so the difference keeps ' + dp + ': ' + p.setup.result + ' grams') + '">' + row(a[0], 'beaker + sample') + row(a[1], '− empty beaker') +
-          '<div class="us-row us-sum"><span class="us-lab">= sample</span><span class="us-int">' + res[0] + '</span><span class="us-dot">' + (res[1] ? '.' : '') + '</span><span class="us-dec">' + (res[1] || '') + '</span></div></div><div class="us-live" role="status" aria-live="polite"></div>';
+        var res = p.setup.result.split('.'), SU = p.setup.unit || 'g', LB = p.setup.labels || ['beaker + sample', '− empty beaker'], plus = p.setup.op === '+';
+        var word = { g: 'grams', mL: 'milliliters', '°C': 'degrees Celsius' }[SU] || SU;
+        $s('.us-build').innerHTML = '<div class="us-col" role="img" aria-label="' + esc(a[0] + ' ' + word + (plus ? ' plus ' : ' minus ') + a[1] + ' ' + word + '; ' + a[0] + ' has ' + pl[0] + ' decimal places and ' + a[1] + ' has ' + pl[1] + ', so the ' + (plus ? 'sum' : 'difference') + ' keeps ' + dp + ': ' + p.setup.result + ' ' + word) + '">' + row(a[0], LB[0]) + row(a[1], LB[1]) +
+          '<div class="us-row us-sum"><span class="us-lab">' + esc(p.setup.sumLabel || '= sample') + '</span><span class="us-int">' + res[0] + '</span><span class="us-dot">' + (res[1] ? '.' : '') + '</span><span class="us-dec">' + (res[1] || '') + '</span></div></div><div class="us-live" role="status" aria-live="polite"></div>';
         sDock.querySelector('.us3-salt').innerHTML = '<p class="bt-small us-how">Line the numbers up on the decimal point. A place one of them does not report is unknown (?), so the answer stops at the last place both share.</p>';
-        $s('.us-live').innerHTML = '<p class="tx-where us-ok"><b>' + p.setup.result + ' g, to ' + dp + ' decimal place' + (dp === 1 ? '' : 's') + '.</b> Adding and subtracting keeps the fewest decimal places (' + pl[0] + ' and ' + pl[1] + '), not the fewest significant figures; the answer has ' + U.sigFigsOf(p.setup.result) + ' significant figures.</p>';
-        if(ctx.studio) ctx.studio.pills([{ k: 'Goal', html: 'g', tone: 'ghost' }], 'left', 'quiz');
+        $s('.us-live').innerHTML = '<p class="tx-where us-ok"><b>' + p.setup.result + ' ' + esc(SU) + ', to ' + dp + ' decimal place' + (dp === 1 ? '' : 's') + '.</b> Adding and subtracting keeps the fewest decimal places (' + pl[0] + ' and ' + pl[1] + '), not the fewest significant figures; the answer has ' + U.sigFigsOf(p.setup.result) + ' significant figures.</p>';
+        if(ctx.studio) ctx.studio.pills([{ k: 'Goal', html: esc(SU), tone: 'ghost' }], 'left', 'quiz');
       }
 
       /* ---- the parts of Test yourself, and the two modes (the adapter calls shown) */

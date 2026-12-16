@@ -244,3 +244,24 @@ purple arrow end on the parts bar when χ² runs past the axis; the wide plot ma
 Kept sweep, all ten widths, one process each, light and dark: **789 passed, 0 failed** (360: 82, 390: 87, 430: 76,
 600: 76, 768: 76, 820: 76, 1024: 78, 1280: 78, 1440: 84, 1920: 76); frames **50 passed, 0 failed**; AP Stats tests 166
 pass; content check, `build-apstat`, `build-apcalc`, `build-apmacro --check`, `check-site`, `check-weight --check`.
+
+## Depth (2026-12-16, owner: practice that does not run out)
+The depth audit found "Choose and set up the test" thin: 5 studies, so the counts changed and the answers never did
+(each study was always homogeneity or always independence). Now every context is a setting with four framings, each
+its own study and story: its main two-way study (the one "Carry out the test" uses, unchanged for the five original
+contexts) plus `alt` studies of the other designs: goodness of fit (one sample against a claimed distribution; a
+one-way table on the stage with the counts the claim predicts), the other two-way design (homogeneity or
+independence), and two separate samples or treatment groups with a yes or no outcome and a one sided claim ("more
+often", "greater"), which only a two-sample z test for a difference of proportions can test (a chi-square test has
+no direction). The chooser now offers all four tests, and its condition step follows the test: expected counts of at
+least 5 for chi-square (from the claim for goodness of fit), at least 10 successes and 10 failures in each group for
+the z test. 20 contexts (15 new: phones, park, drinks, candy, blood, exercise, formats, accidents, flavors, sports,
+streaming, bedtime, colds, school trip, seasons); no chi-square study is 2 by 2 (it would also fit a z test).
+Record ids stay `chi-square-lab:<context>:<step>`.
+
+Pool size per kind (`scripts/test/apstat-tool-depth.test.mjs`, 6000 draws as the drill draws):
+
+| Kind | Before | Now |
+|---|---|---|
+| Choose and set up the test | 5 studies, one answer each | 80 studies (20 settings x 4 designs), 160 with the condition met or not; each of the four tests is the answer about a quarter of the time; every table differs |
+| Carry out the test | 400 problems, 5 stories | every draw different (6000 of 6000), 20 stories |

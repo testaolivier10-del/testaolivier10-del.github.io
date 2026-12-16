@@ -113,7 +113,7 @@
       curves = [{ fn: function(t){ return Math.abs(t - a) < 1e-9 ? NaN : f(t); }, domain: x, cls: 's1' }];
       if(isFinite(Lh)) pts.push({ at: [a, Lh], open: true, cls: 's1' });
       y = win([[f, a - 3, a - 0.01], [f, a + 0.01, a + 3]], x, [Lh]);
-      lab = 'Graph of f near x = ' + a + ', with the hole at x = ' + a;
+      lab = 'Graph of f near x = ' + a + (p.type === 'table' && k.kind && k.kind !== 'removable' ? '' : ', with the hole at x = ' + a);
     } else if(p.type === 'remove' && k.kind === 'join'){
       var lf = function(t){ return k.k * t + k.b; }, rf = function(t){ return t * t + k.c; };
       x = [a - 3, a + 3];

@@ -138,17 +138,31 @@ test('units and significant figures: the grader marks the key right and each sli
   const src = readFileSync(join(ROOT, 'chem', 'assets', 'chem-questions.js'), 'utf8');
   new Function('window', 'document', src)(Q, Q.document);
   const G = Q.ApChemQuestions;
-  const gas = M.units.generate(M.rng(3), ctx('units-sig-figs', 'gas-pressure')).item, N = gas.numeric;
+  // each kind draws one of several stories (depth, 2026-12-16): take the first seed that gives the story under test
+  const story = (id, st) => { for (let s = 1; ; s++) { const it = M.units.generate(M.rng(s), ctx('units-sig-figs', id)).item; if (it.data.story === st) return it; } };
+  const gas = story('gas-pressure', 'P-atm'), N = gas.numeric;
   const key = G.formatKey({ answer: N.answer, sigfigs: N.sigfigs }).replace(' × 10^', 'e');
   assert.equal(G.grade(gas, { value: key, unit: 'atm' }).correct, true);
   const celsius = N.mistakes.find(m => /kelvin/.test(m.why));
   assert.ok(celsius, 'a °C slip is anticipated');
   assert.match(G.grade(gas, { value: String(celsius.value), unit: 'atm' }).notes[0], /kelvin/);
-  const cal = M.units.generate(M.rng(4), ctx('units-sig-figs', 'dissolving-heat')).item;
+  const cal = story('dissolving-heat', 'dissolving');
   const inJ = cal.numeric.mistakes.find(m => /J\/mol/.test(m.why));
   assert.match(G.grade(cal, { value: String(inJ.value), unit: 'kJ/mol' }).notes[0], /J\/mol|1000/);
-  const add = M.units.generate(M.rng(5), ctx('units-sig-figs', 'mass-by-difference')).item;
+  const add = story('mass-by-difference', 'mass-by-difference');
   assert.ok(/decimal places/.test(add.why.correct));
+});
+
+/* Depth (owner 2026-12-16, docs/tools-v2-units-sig-figs-brief.md "Depth"): every kind draws from several stories, so
+   the sentence changes and not only the numbers; Which R has dozens of different stems. */
+test('units and significant figures depth: 4 or more stories per kind, 40 or more Which R stems', () => {
+  const MIN = { muldiv: 6, addsub: 5, gas: 5, calorimetry: 5, pH: 4 };
+  for (const c of data('units-sig-figs').contexts) {
+    const stories = new Set(), stems = new Set(), problems = new Set();
+    for (let i = 1; i <= 3000; i++) { const it = M.units.generate(M.rng(i * 7919 + 13), Object.assign({ slug: 'units-sig-figs' }, c)).item; stories.add(it.data.story); stems.add(it.q); problems.add(it.q + '|' + (it.numeric ? it.numeric.answer : it.correct)); }
+    if (c.kind === 'rchoice') { assert.ok(stems.size >= 40, `Which R: only ${stems.size} stems`); assert.ok(new Set([...problems].map(x => x.split('|')[1])).size === 3, 'atm, joules and torr are each the answer'); }
+    else { assert.ok(stories.size >= MIN[c.kind], `${c.kind}: only ${stories.size} stories`); assert.ok(problems.size >= 2000, `${c.kind}: only ${problems.size} problems`); }
+  }
 });
 
 test('every tool data file passes its validator', async () => {
@@ -195,4 +209,41 @@ test('tool content is served only for published units', () => {
   assert.match(page, /data-premium="tools"/);
   assert.match(page, /noindex/);
   assert.doesNotMatch(readFileSync(join(out, 'tools', 'particle-diagrams.html'), 'utf8'), /data-premium/);
+});
+
+/* Half-way cases (depth review 2026-12-16): a shown result on an exact half rounds up, as a person rounding the
+   written number would (92.6 / 40.00 = 2.315 → 2.32; 54.8 °C + 273.15 = 327.95 → 328.0 K), never down from the
+   binary float. Exact decimal arithmetic with BigInt, over thousands of draws. */
+test('units and significant figures: results on an exact half are shown rounded up', () => {
+  const dec = s => { const [i, f = ''] = String(s).replace(/\.$/, '').split('.'); return { n: BigInt(i + f), d: 10n ** BigInt(f.length) }; };
+  const round = (num, den, sf) => { // num/den > 0, half up to sf significant figures, written as fmt writes it
+    const P = 40n, q = num * 10n ** P / den, digits = q.toString(), e = digits.length - 1 - Number(P);
+    if (e < -3) return null;
+    let head = BigInt(digits.slice(0, sf)); if (+digits[sf] >= 5) head += 1n;
+    let hs = head.toString(), ee = e; if (hs.length > sf) { ee += 1; hs = hs.slice(0, sf); }
+    if (ee >= sf) return null;
+    const places = Math.max(0, sf - 1 - ee), all = hs.padEnd(sf, '0'), intLen = ee + 1;
+    return intLen > 0 ? all.slice(0, intLen).padEnd(intLen, '0') + (places ? '.' + all.slice(intLen) : '') : '0.' + '0'.repeat(-intLen) + all;
+  };
+  let ties = 0, checked = 0;
+  const half = (num, den, sf) => { const q = num * 10n ** 40n / den; return /^50*$/.test(q.toString().slice(sf)); };
+  for (const id of ['density', 'gas-pressure']) for (let i = 1; i <= 4000; i++) {
+    const c = data('units-sig-figs').contexts.find(x => x.id === id), it = M.units.generate(M.rng(i * 104729 + 7), Object.assign({ slug: 'units-sig-figs' }, c)).item, V = it.data.values, st = it.data.story, sf = it.numeric.sigfigs;
+    let num, den;
+    if (st === 'metal-density' || st === 'liquid-density') { const a = dec(V.m), b = dec(V.V); num = a.n * b.d; den = a.d * b.n; }
+    else if (st === 'molarity-L') { const a = dec(V.n), b = dec(V.V); num = a.n * b.d; den = a.d * b.n; }
+    else if (st === 'molarity-mL') { const a = dec(V.n), b = dec(V.V); num = a.n * b.d * 1000n; den = a.d * b.n; }
+    else if (st === 'moles-from-mass') { const a = dec(V.m), b = dec(V.MM); num = a.n * b.d; den = a.d * b.n; }
+    else if (st === 'mass-from-moles') { const a = dec(V.n), b = dec(V.MM); num = a.n * b.n; den = a.d * b.d; }
+    if (V.T !== undefined) { // the kelvin temperature in the explanation, to 4 significant figures
+      const t = dec(V.T), k = t.n * 100n / t.d + 27315n, want = round(k, 100n, 4);
+      if (/[\d.]+ K/.test(it.why.correct)) { checked++; if (half(k, 100n, 4)) ties++; assert.ok(it.why.correct.includes(want + ' K'), `${V.T} °C should show ${want} K: ${it.why.correct}`); }
+    }
+    if (num === undefined) continue;
+    const want = round(num, den, sf);
+    if (want === null) continue;
+    checked++; if (half(num, den, sf)) ties++;
+    assert.ok(it.why.correct.includes('= ' + want + ' '), `${st} ${JSON.stringify(V)}: should show ${want}: ${it.why.correct}`);
+  }
+  assert.ok(checked > 3000 && ties > 20, `checked ${checked}, of which ${ties} exact halves`);
 });
