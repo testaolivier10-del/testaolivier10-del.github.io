@@ -86,7 +86,7 @@
     var sayT = 0; function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 160); }
 
     /* ---- controls on the picture */
-    var bar = el('div', 'lo-bar'); layer.el.appendChild(bar);
+    var cueT = 0, bar = el('div', 'lo-bar'); layer.el.appendChild(bar);
     function tog(k, html, aria){ var b = el('button', 'lo-b is-' + k, html); b.type = 'button'; b.setAttribute('aria-label', aria); b.addEventListener('click', function(){ toggle(k); }); bar.appendChild(b); return b; }
     var sw = '<i class="lo-sw" aria-hidden="true"></i>';
     var bL = tog('lac', '<svg class="lo-ic" viewBox="0 0 30 18" aria-hidden="true"><path d="M1 10l4-7h8l4 7-4 7H5z" fill="#F2B84B" stroke="#7A4A06" stroke-width="1.5"/><path d="M14 8l4-7h7l4 7-4 7h-7z" fill="#F7D28A" stroke="#7A4A06" stroke-width="1.5"/></svg><span>Lactose</span>' + sw, 'Lactose'), bG = tog('glu', '<svg class="lo-ic is-g" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 9l4-7h8l4 7-4 7H5z" fill="#F08BB4" stroke="#8C1D4F" stroke-width="1.5"/></svg><span>Glucose</span>' + sw, 'Glucose'), bF = tog('two', '<span>F′ copy</span>' + sw, 'Second copy on an F′ plasmid');
@@ -107,7 +107,7 @@
       [[bL, 'lac'], [bG, 'glu'], [bF, 'two']].forEach(function(q2){ q2[0].setAttribute('aria-pressed', String(!!S.st[q2[1]])); });
       bR.disabled = !q && cells(S.st).every(function(c){ return !X.diff(c).length; }); bar.hidden = !!q;
     }
-    function toggle(k){ if(S.q) return; S.st[k] = !S.st[k]; cue.hide(true); if(k === 'lac') tour.did('lac'); if(k === 'two') tour.did('two'); paintParts(); change(k === 'two' ? 0 : 0.55, { grow: k === 'two' }); see(); }
+    function toggle(k){ if(S.q) return; S.st[k] = !S.st[k]; cue.hide(true); if(k === 'lac'){ tour.did('lac'); clearTimeout(cueT); cueT = setTimeout(function(){ if(!S.q && !tour.active()) cue2.show(); }, 3200); } if(k === 'two'){ clearTimeout(cueT); cue2.hide(false); tour.did('two'); } paintParts(); change(k === 'two' ? 0 : 0.55, { grow: k === 'two' }); see(); }
     function tapPart(k, p){ if(locked(k)) return; S.st.c[k][p] = X.next(p, S.st.c[k][p]); cue.hide(true); cue2.hide(true); paintParts({ k: k, p: p }); if(S.q) S.q.touched(); tour.did('part'); change(0.12, { part: p, k: k }); }
     function reset(){ var b = S.st; b.c = [X.wt(), X.wt()]; paintParts(); change(0.1, {}); say('Every part works again.'); try{ bL.focus(); }catch(e){} }
 
@@ -215,9 +215,9 @@
     function sugars(){
       if(!G) return; var st = S.st, r = M.rng(9), n = G.nar ? 5 : 9, show = !(S.q && S.q.p.type !== 'predict' && !S.q.done);
       ['lac', 'glu'].forEach(function(k, q){ for(var i = 0; i < n; i++){ var id = k + i, o = A.sug.filter(function(z){ return z.id === id; })[0], hx = (i + 0.2 + r() * 0.6) / n, inY = G.ty - 14 - r() * 16, x = G.x0 + (G.nar ? 4 : 0) + hx * (G.W - 2 * G.x0); if(st.two && !G.nar) x = G.W * 0.28 + hx * G.W * 0.66; if(st.two && G.nar) x = G.W * 0.5 + hx * G.W * 0.46; if(!o){ o = { id: id, k: k, x: x, y: -14, a: 0 }; A.sug.push(o); } o.on = st[k] && show; o.tx = clamp(x + (q ? 14 : -6), 12, G.W - 12); o.ty = o.on ? (st.two || i % 3 === 0 ? G.top + (G.nar ? 13 : 24) + (i % 2) * (G.nar ? 5 : 9) : inY) : -16; o.w = i * 0.05; } });
-      if(K.reduced()) A.sug.forEach(function(o){ o.x = o.tx; o.y = o.ty; });
+      if(K.reduced()) A.sug.forEach(function(o){ o.x = o.tx; o.y = o.ty; o.a = o.on ? 1 : 0; o.w = 0; });
     }
-    function run(){ if(!raf){ last = 0; raf = requestAnimationFrame(tick); } }
+    function run(){ if(K.reduced()){ if(raf) cancelAnimationFrame(raf); raf = 0; paint(); return; } if(!raf){ last = 0; raf = requestAnimationFrame(tick); } }
     function geneX(u){ return mix(cX('P'), G.x.A[1] + 4, u); }
     function tick(now){
       raf = 0; if(!G || !N) return; var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016, mv = false, i; last = now; tnow += dt;
@@ -359,7 +359,7 @@
 
     /* ---- the two modes */
     function go(m, user){
-      var quiz = m === 'quiz'; if(S.mode === m && !user) return; cue.hide(false); cue2.hide(false); tour.stop && tour.stop(); S.mode = m; if(s.mode() !== m) s.mode(m);
+      var quiz = m === 'quiz'; if(S.mode === m && !user) return; clearTimeout(cueT); cue.hide(false); cue2.hide(false); tour.stop && tour.stop(); S.mode = m; if(s.mode() !== m) s.mode(m);
       s.root.classList.toggle('tk2-qs', quiz); [head.el, why].forEach(function(x){ x.hidden = quiz; }); below.hidden = !quiz;
       if(quiz){ if(Z.cur && !Z.cur.done){ var keep = Z.cur.p.type === 'make' && Z.cur.st ? X.clone(Z.cur.st.c[0]) : null; S.q = Z.cur; S.q.show = false; openQ(); if(keep){ S.st.c[0] = keep; paintParts(); commit(true); } } else newProblem(); }
       else { S.q = null; S.st = EX; wipe(); A.two = EX.two ? 1 : 0; N = null; paintParts(); layout(true); cue.show(); }

@@ -866,3 +866,11 @@ in each tool's brief.
 | 2026-12-15 | Genetics Epistasis Lab | Gene B is always the gene with the extra job, so in 12 : 3 : 1 the covering gene is B where the notes' table has A | Genes A and B never change places on the picture; said in "?" | `color`, `refHtml` |
 | 2026-12-15 | Genetics Epistasis Lab | F2 or testcross is a small button on the picture | The notes teach both with the same groups | `tapCross` |
 | 2026-12-15 | Genetics Epistasis Lab | Problems are asked only when the counts fit one answer far better than every other | Every problem needs one right answer | `NEAR`, `FAR` |
+| 2026-12-15 | Genetics Lac Operon | One screen, no tabs: two sugar switches, an F′ switch and "repair everything" | One idea; every control acts on the same picture | `bar` |
+| 2026-12-15 | Genetics Lac Operon | A part is broken by tapping it; taps go round its alleles (I: plus, minus, superrepressor) | Direct, and the way back is the same tap | `tapPart`, `AL` |
+| 2026-12-15 | Genetics Lac Operon | Lactose counts as inducer in every strain, also Z− and Y− | The standard tables do; said in every problem it matters for and behind "?" | `state` |
+| 2026-12-15 | Genetics Lac Operon | Three levels only (off, low, high); two working copies do not add up | The notes use these three words | `state` |
+| 2026-12-15 | Genetics Lac Operon | "Find the mutation" never lists two strains that fit the table; "Tell two mutations apart" lists the twin and adds an F′ table that decides | One table of one copy cannot tell I− from Oc, or Is from P− | `genFind`, `genTwin` |
+| 2026-12-15 | Genetics Lac Operon | "Build the cell" accepts every chromosome that does it and says how many there are | Several genotypes give the same cell | `genMake`, `check` |
+| 2026-12-15 | Genetics Lac Operon | trp operon, attenuation and lacA mutants left out; lacA is drawn but cannot be tapped | A different idea; the notes' genotypes are I P O Z Y | Could be a second tool |
+| 2026-12-15 | Genetics Lac Operon | On a phone lacZ is labeled "β-gal" | The full word does not fit under its gene at 390 px; the tray below spells it out | `paintParts` |
