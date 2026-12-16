@@ -1,0 +1,77 @@
+/* Chromosome Lab (genetics/assets/tools/chromosome-lab.js). OWNED BY THIS TOOL ONLY.
+   Purple: the mother's, or the normal, chromosome. Orange and striped: the father's, or the inverted, one. Red: what
+   stayed together, and a gamete with a wrong set. Green: balanced. */
+.cl-stage{display:flex;flex-direction:column;gap:8px;min-height:0;}
+.ls-root .cl-stage{flex:1;}
+.cl-stage [hidden]{display:none !important;}
+.cl-tabs .tk2-tab-n{display:none;}
+@media (min-width:641px){ .cl-tabs.is-big{justify-content:flex-start;} .cl-tabs.is-big .tk2-tab{flex:0 0 auto;min-width:128px;justify-content:center;padding:0 22px;} }
+.cl-scene{position:relative;flex:1 1 auto;min-height:480px;border-radius:18px;overflow:hidden;background:#DCD4E7;font-family:var(--font-ui);}
+:root[data-theme="dark"] .cl-scene{background:#1F1928;}
+.cl-size{position:absolute;left:0;top:0;pointer-events:none;}
+.cl-cv{position:absolute;left:0;top:0;display:block;pointer-events:none;}
+/* buttons on the picture */
+.cl-bar{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:7px;width:max-content;max-width:calc(100% - 10px);z-index:2;}
+.cl-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 17px;margin:0;border:2px solid #574A5E;border-radius:999px;background:#fff;color:#574A5E;font:900 15.5px/1.1 var(--font-ui);white-space:nowrap;cursor:pointer;box-shadow:0 3px 8px rgba(11,27,51,.2);touch-action:manipulation;}
+.cl-b:hover{background:#F0EBF2;}
+.cl-b:active{transform:translateY(1px);}
+.cl-b.is-pri,.cl-b[aria-pressed="true"]{background:#574A5E;color:#fff;}
+.cl-b.is-pri:hover{background:#463B4C;}
+.cl-b.is-ic{padding:0;flex:none;width:44px;}
+.cl-b .tk2-i{width:19px;height:19px;}
+.cl-b:focus-visible,.cl-tap:focus-visible{outline:3px solid #0B1B33;outline-offset:2px;box-shadow:0 0 0 2px #fff;}
+:root[data-theme="dark"] .cl-tap:focus-visible{outline-color:#fff;box-shadow:none;}
+@media (min-width:1200px){ .cl-bar.is-kinds{left:12px;transform:none;} .cl-bar2{left:606px;transform:none;} }
+@media (max-width:1199.98px){ .cl-bar2{top:58px;} }
+/* what can be tapped on the chromosomes */
+.cl-tap{position:absolute;margin:0;padding:0;border:2px dashed rgba(87,74,94,.6);border-radius:16px;background:transparent;cursor:pointer;touch-action:manipulation;}
+.cl-tap:hover{border-style:solid;}
+.cl-taps{transition:opacity .2s;}
+.cl-taps.is-off .cl-tap{border-color:transparent;}
+:root[data-theme="dark"] .cl-tap{border-color:rgba(240,232,246,.6);}
+.cl-tap[aria-pressed="true"]{border-color:transparent;}
+.cl-tap.is-x{border:0;border-radius:50%;background:transparent;display:grid;place-items:center;}
+.cl-tap.is-x i{position:relative;width:27px;height:27px;border-radius:50%;border:2.4px dashed #574A5E;background:rgba(255,255,255,.93);box-shadow:0 2px 5px rgba(11,27,51,.28);}
+.cl-tap.is-x i::before,.cl-tap.is-x i::after{content:"";position:absolute;left:50%;top:50%;width:15px;height:3px;margin:-1.5px 0 0 -7.5px;border-radius:2px;background:#574A5E;transform:rotate(45deg);}
+.cl-tap.is-x i::after{transform:rotate(-45deg);}
+.cl-tap.is-x:hover i{border-style:solid;background:#F0EBF2;}
+.cl-tap.is-x[aria-pressed="true"] i{border-color:transparent;background:transparent;box-shadow:none;}
+.cl-tap.is-x[aria-pressed="true"] i::before,.cl-tap.is-x[aria-pressed="true"] i::after{display:none;}
+/* the cause line */
+.cl-stage .tk2-cause{flex:none;}
+.tk2-cz.is-one{--cz:#F1ECF4;--cz-ink:#574A5E;} .tk2-cz.is-stuck,.tk2-cz.is-bad2{--cz:#FBE7E4;--cz-ink:#A32018;} .tk2-cz.is-good{--cz:#E3F3E8;--cz-ink:#1B6E3C;}
+.tk2-cz.is-stuck,.tk2-cz.is-bad2,.tk2-cz.is-good,.tk2-cz.is-one{background:var(--cz);}
+:root[data-theme="dark"] .cl-stage .is-one{--cz:rgba(226,214,236,.12);--cz-ink:#E0D5EA;} :root[data-theme="dark"] .cl-stage .is-stuck,:root[data-theme="dark"] .cl-stage .is-bad2{--cz:rgba(242,184,178,.14);--cz-ink:#F5BDB7;} :root[data-theme="dark"] .cl-stage .is-good{--cz:rgba(150,220,175,.14);--cz-ink:#A4E0B8;}
+/* Test yourself */
+.cl-q,.cl-form,.cl-msg,.cl-act{display:flex;flex-direction:column;gap:12px;}
+.cl-msg:empty,.cl-act:empty,.cl-sol:empty,.cl-q:empty,.cl-below:empty{display:none;}
+.cl-below{display:flex;flex-direction:column;gap:12px;padding:6px 8px 18px;}
+.cl-ops{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px;min-width:0;}
+.cl-op{display:flex;align-items:center;gap:10px;min-height:48px;padding:7px 12px;border:2px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font:700 15px/1.35 var(--font-ui);cursor:pointer;}
+.cl-op:hover{border-color:var(--cink);}
+.cl-op:has(input:checked){border-color:var(--cink);background:var(--ctint);}
+.cl-op:has(input:focus-visible){outline:3px solid var(--cink);outline-offset:2px;}
+.cl-op input{flex:none;width:19px;height:19px;margin:0;accent-color:var(--cink);}
+.cl-op.is-no{border-color:var(--bad);} .cl-op.is-ok{border-color:var(--good);background:var(--white);} .cl-op.is-off{opacity:.55;cursor:default;}
+.cl-opt{min-width:0;}
+.cl-l{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;margin:1px;border-radius:50%;border:2.2px solid #4E2479;background:#fff;color:#4E2479;font:italic 900 15px/1 var(--font-ui);box-sizing:border-box;}
+.cl-l.is-1{border-color:#B04A05;color:#8F3C00;background:#FFF1E4;}
+.cl-o{display:inline-block;width:13px;height:13px;margin:0 2px;border-radius:50%;border:2.6px solid #4E2479;background:#fff;box-sizing:border-box;} .cl-o.is-1{border-color:#B04A05;}
+.cl-seq{display:inline-flex;align-items:center;flex-wrap:nowrap;vertical-align:middle;}
+.cl-check{align-self:flex-start;min-width:130px;}
+.cl-check[hidden]{display:none;}
+.cl-msg .tk2-ok-t{margin:0;}
+.cl-sol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px;font:600 14.5px/1.45 var(--font-ui);color:var(--ink);}
+.cl-act .tk2-btn{align-self:stretch;}
+.cl-quiet{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px var(--cink);}
+.cl-tally{margin:0;font:700 13.5px var(--font-ui);color:var(--muted);text-align:center;}
+.cl-ref p{margin:0 0 10px;} .cl-ref h3{margin:16px 0 8px;}
+@media (min-width:1000px){ .ls-root .cl-scene{min-height:430px;} .tk2-qs .cl-scene{min-height:520px;} }
+@media (max-width:640px){
+  .cl-scene{border-radius:14px;}
+  .cl-w{display:none;}
+  .cl-bar.is-kinds{width:calc(100% - 10px);gap:5px;} .cl-bar.is-kinds .cl-b{flex:1 1 0;padding:0 4px;font-size:14px;}
+  .cl-bar2 .cl-b.is-seg{padding:0 11px;font-size:14px;} .cl-bar2{gap:5px;}
+}
+@media (max-width:379px){ .cl-bar2 .cl-b.is-seg{padding:0 8px;font-size:13px;} .cl-bar.is-kinds .cl-b{font-size:13px;} }
+@media (max-width:999.98px) and (max-height:540px) and (orientation:landscape){ .ls-root.tk2 .ls-main{display:flex;flex-direction:column;} .ls-root.tk2 .ls-dock{height:auto;} }

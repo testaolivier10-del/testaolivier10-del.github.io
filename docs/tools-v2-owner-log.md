@@ -842,3 +842,17 @@ in each tool's brief.
 | 2026-12-15 | Genetics Chi-Square Lab | Changing the true ratio or the sample size empties the trough; the takeaway line names the last result | Ears from two setups in one pile would mean nothing | `emptied`, `takeaway` |
 | 2026-12-15 | Genetics Chi-Square Lab | The curve never moves; the small ears shrink as more come in | The pile can then always be compared with the same curve | `rescale` |
 | 2026-12-15 | Genetics Chi-Square Lab | Test yourself opens on the whole test: one ear, five questions | The notes teach five steps on one set of counts | `steps` |
+| 2026-12-15 | Genetics Allele Frequencies | The population is a flock of chickens, black, blue-gray and white, on an island | Every genotype can be seen and counted, and newcomers and hawks make sense there | `KOL`, `drawBg` |
+| 2026-12-15 | Genetics Allele Frequencies | Four tabs, one push each; no screen with two pushes at once | One idea per screen; the notes compare the pushes one by one | `TAB` |
+| 2026-12-15 | Genetics Allele Frequencies | Mutation is not a tab; its size is stated behind "?" | It would move p by 0.00025 in 50 generations, so the line would look flat | `refHtml` |
+| 2026-12-15 | Genetics Allele Frequencies | Only Drift is random; elsewhere the 100 birds stand for a very large flock | Otherwise chance would blur every push | `push1` |
+| 2026-12-15 | Genetics Allele Frequencies | "Black and white" catches black half as hard as white | With equal losses p would start at its balance, 0.5, and nothing would move | `fitness` |
+| 2026-12-15 | Genetics Allele Frequencies | Runs end at generation 50; the main button then starts a new flock and keeps the old line | Fits a phone and shows every push but the slowest | `GENS` |
+| 2026-12-15 | Genetics Chromosome Lab | Two tabs, Meiosis and Rearrangements (Chapter 7); the carrier is picked inside the second tab | One idea a tab; a Chapter 1 student sees that the rest comes later | `tabs`, `kinds` |
+| 2026-12-15 | Genetics Chromosome Lab | A mistake is made by tapping the chromosomes that stick, not from a menu | The student does it, and sees which thing stayed together | `tapPair`, `tapSis` |
+| 2026-12-15 | Genetics Chromosome Lab | Any mix of mistakes is allowed in Explore; a gamete with one extra and one missing reads n + 1 − 1 | Free play; counting chromosomes alone would call it normal | `nLabel` |
+| 2026-12-15 | Genetics Chromosome Lab | "Run again" turns pairs at random; there is no button to flip a pair | Line-up is chance; fewer controls | `runAgain` |
+| 2026-12-15 | Genetics Chromosome Lab | Crossing over is not drawn in the Meiosis tab, and crossovers in the translocation cross are left out | The notes leave them out too; both are explained behind "?" | `refHtml` |
+| 2026-12-15 | Genetics Chromosome Lab | The four gametes of a carrier show right after pairing, before any crossover | They are all balanced, which is the point to compare with | `pairUp` |
+| 2026-12-15 | Genetics Chromosome Lab | One problem type for Chapter 1, five for Chapter 7; mixed by default, with the chapters named | The tool is linked from both chapters | `TYPES` |
+| 2026-12-15 | Genetics Chromosome Lab | On a phone the answers sit under the picture for every problem type | Every problem is read from the picture | `q.place` |
