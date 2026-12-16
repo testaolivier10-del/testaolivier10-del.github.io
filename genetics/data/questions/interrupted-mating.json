@@ -394,44 +394,42 @@
    "level": "analyze",
    "diff": 3,
    "stimulus": "interrupted-mating-s2",
-   "q": "Write the setup for the length of the whole chromosome as a sum of distances between neighbors, starting <i>pur</i> to <i>met</i> and going around the circle. Then give the total in minutes.",
+   "q": "A fifth strain brings in <i>xyl</i> at 3 minutes and <i>his</i> at 13 minutes. Write the setup for the minute at which <i>met</i> enters from this strain, if the pairs hold together. Then give the minute.",
    "why": {
-    "correct": "Strain 1 gives <i>pur</i> to <i>met</i> 12, <i>met</i> to <i>rif</i> 9, <i>rif</i> to <i>arg</i> 16. Strain 3 gives <i>arg</i> to <i>gal</i> 12, <i>gal</i> to <i>xyl</i> 12, <i>xyl</i> to <i>his</i> 10. Strain 4 closes the circle: <i>his</i> to <i>pur</i> 9. Total: $12 + 9 + 16 + 12 + 12 + 10 + 9 = 80$ minutes."
+    "correct": "The new strain goes from <i>xyl</i> to <i>his</i>, the same way as strain 3. After <i>his</i> the circle goes on to <i>pur</i> and then <i>met</i>. Strain 4 gives <i>his</i> to <i>pur</i>, $14 - 5 = 9$. Strain 1 gives <i>pur</i> to <i>met</i>, $16 - 4 = 12$. So <i>met</i> enters at $13 + 9 + 12 = 34$ minutes."
    },
    "setup": {
-    "answer": "(16 - 4) + (25 - 16) + (41 - 25) + (18 - 6) + (30 - 18) + (40 - 30) + (14 - 5)",
+    "answer": "13 + (14 - 5) + (16 - 4)",
     "mistakes": [
      {
-      "expr": "(16 - 4) + (25 - 16) + (41 - 25) + (18 - 6) + (30 - 18) + (40 - 30)",
-      "why": "The circle is not closed. Strain 4 gives the last gap, from his to pur."
+      "expr": "13 + (16 - 4)",
+      "why": "The stretch from <i>his</i> to <i>pur</i> is missing. Strain 4 gives it."
+     },
+     {
+      "expr": "13 + 16",
+      "why": "The 16 minutes of strain 1 count from its own start. Use the distances from <i>his</i> to <i>pur</i> and from <i>pur</i> to <i>met</i>."
      }
     ],
     "then": {
      "from": {
       "fn": "add",
       "args": [
-       {
-        "fn": "sub",
-        "args": [
-         41,
-         4
-        ]
-       },
+       13,
        {
         "fn": "add",
         "args": [
          {
           "fn": "sub",
           "args": [
-           40,
-           6
+           14,
+           5
           ]
          },
          {
           "fn": "sub",
           "args": [
-           14,
-           5
+           16,
+           4
           ]
          }
         ]
@@ -441,12 +439,12 @@
      "unit": "min",
      "mistakes": [
       {
-       "value": 71,
-       "why": "You left out the gap between his and pur, 9 minutes, so the circle is still open."
+       "value": 25,
+       "why": "You left out the 9 minutes between <i>his</i> and <i>pur</i>."
       },
       {
-       "value": 81,
-       "why": "41 + 40 adds times that start at different points. Add distances between neighbors."
+       "value": 22,
+       "why": "That is when <i>pur</i> enters. <i>met</i> comes 12 minutes later."
       }
      ]
     }
@@ -488,26 +486,20 @@
    "level": "analyze",
    "diff": 3,
    "stimulus": "interrupted-mating-s2",
-   "q": "If no pair ever came apart, at what minute would <i>gal</i> enter from strain 2? The chromosome is 80 minutes long.",
+   "q": "A sixth strain was timed in a hurry: <i>pur</i> at 7, <i>met</i> at 23, <i>rif</i> at 28 and <i>arg</i> at 44 minutes. One of these four times was written down wrong. What should it be?",
    "why": {
-    "correct": "Strain 2 goes <i>arg rif met pur</i> and then on to <i>his</i>, <i>xyl</i> and <i>gal</i>. From <i>pur</i> at 43 add 9, 10 and 12: $43 + 9 + 10 + 12 = 74$. Check: <i>gal</i> is 12 minutes from <i>arg</i> on the far side, and $80 - 12 + 6 = 74$."
+    "correct": "Distances are the same in every strain, so compare them with strain 1. <i>pur</i> to <i>rif</i> is $28 - 7 = 21$ in both, and <i>rif</i> to <i>arg</i> is 16 in both. But <i>pur</i> to <i>met</i> comes out as 16 and should be 12. So <i>met</i> is the wrong one: $7 + 12 = 19$. Check: $28 - 19 = 9$, as in strain 1."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
-      43,
+      7,
       {
-       "fn": "add",
+       "fn": "sub",
        "args": [
-        9,
-        {
-         "fn": "add",
-         "args": [
-          10,
-          12
-         ]
-        }
+        16,
+        4
        ]
       }
      ]
@@ -516,16 +508,12 @@
     "tol": 0.5,
     "mistakes": [
      {
-      "value": 18,
-      "why": "That is the time for strain 3, which goes the other way. From strain 2, gal is the last gene."
+      "value": 23,
+      "why": "23 puts <i>met</i> 16 minutes from <i>pur</i> and 5 from <i>rif</i>. In strain 1 these distances are 12 and 9."
      },
      {
-      "value": 31,
-      "why": "You added the distances 9, 10 and 12 but left out the 43 minutes that it takes to reach pur."
-     },
-     {
-      "value": 86,
-      "why": "You added 80 to the time of arg. gal comes 12 minutes before the circle is complete."
+      "value": 16,
+      "why": "That is the time of <i>met</i> in strain 1, which starts at another point. Add the distance from <i>pur</i> to the 7 minutes of this strain."
      }
     ]
    }

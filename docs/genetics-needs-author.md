@@ -14,12 +14,13 @@ Add an entry here instead of guessing (contested science, scope doubts, identity
 - `ch5-dsd-wording` (Chapter 5, sex-determination): a person should read the paragraph on differences in sex development
   (revised in the accuracy review; text and sources in `genetics-reviews/sex-linkage-accuracy.md`).
 - `ch5-tortoiseshell` (Chapter 5): "male orange and black cats are usually XXY" was confirmed only in a secondary source.
-- `ch7-carrier-father-risk` (Chapter 7): sources differ on the risk for a father with a 14;21 translocation (2.5% and about 5%). The
-  notes say "about 2 to 5%". A person should choose the figure and its source.
-- `ch7-adjacent-segregation` (Chapter 7): "adjacent-1 is about as common as alternate, adjacent-2 is rarer" is the textbook
-  statement for plants; the accuracy reviewer should attach a source.
+- `ch7-carrier-father-risk` (Chapter 7, accuracy review 2026-12-15): risk of Down syndrome in a child of a father with a 14;21 translocation.
+  Mayo Clinic Laboratories gives 0 to 2%, the University of Birmingham 2.5%, the MSD Manual 1 in 20. The notes now say that sources
+  disagree ("2% or less" to "about 5%"). A person with a counseling textbook could settle it. Mothers: 10 to 15%, no dispute.
 - `ch12-score-transfer` (Chapter 12): the notes say polygenic scores were "between 4 and 5 times less accurate" in people of African ancestry
   (Martin 2019). The copy we read gives 4.9; other versions of the paper may give 4.5. Confirm against the journal version.
 - `ch12-cousin-risk` (Chapter 12): the added risk for children of first cousins (1.7 to 2.8 points, 2002) is from a university news page on the
   review. A person should confirm it and see whether a newer recommendation replaces it.
 - `ch12-gene-mutation-rate` (Chapter 12): "of the order of 1 in 100,000 gametes" for harmful changes in a whole gene needs a source.
+- `ch9-tail-length` (Chapter 9 accuracy review): we say "about 200 A"; one review gives about 250. Either is a round figure; a person may choose.
+- `ch8-p1-limit` (Chapter 8 accuracy review): we say P1 reaches "roughly 2 minutes" (100 kb); Griffiths gives 1.5 minutes as the practical limit.

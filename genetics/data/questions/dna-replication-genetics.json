@@ -295,7 +295,7 @@
    "level": "analyze",
    "diff": 2,
    "stimulus": "dna-replication-genetics-s2",
-   "q": "On the lower strand, new DNA covers positions X and Y. Which was copied first?",
+   "q": "On the lower strand, new DNA covers positions X and Y, which are 10,000 bases apart. Which was copied first?",
    "options": [
     "X, because its piece is joined to the next one sooner",
     "Y, because it was exposed earlier than X",
@@ -376,21 +376,21 @@
    "level": "analyze",
    "diff": 2,
    "stimulus": "dna-replication-genetics-s3",
-   "q": "Strain 1 has lost one of these. Which loss fits best?",
+   "q": "You are looking for a drug that stops DNA copying at once, at any stage of a round. Which strain has lost the kind of protein that the drug should block?",
    "options": [
-    "Ligase",
-    "The enzyme that swaps RNA primers for DNA",
-    "The protein that opens the origin to begin a round",
-    "Helicase"
+    "Strain 4, since RNA stays in its new DNA",
+    "Strain 3, since its new DNA stays in short pieces",
+    "Strain 2, since its copying ends after about 40 minutes",
+    "Strain 1, since its copying ends as soon as the protein fails"
    ],
    "correct": 3,
    "why": {
-    "correct": "An immediate stop means the protein is needed at each moment while a fork moves. Helicase is, because nothing can be copied until the strands are apart.",
+    "correct": "An immediate stop means the protein is needed at each moment while a fork moves. Helicase is one such protein, because nothing can be copied until the strands are apart.",
     "options": [
-     "Forks would keep moving and leave unjoined pieces, as in strain 3.",
-     "New DNA would still be made, with RNA left in it, as in strain 4.",
-     "Forks already running would finish, as in strain 2.",
-     "Right: without it the strands ahead of the fork stay paired, so every fork stops at once."
+     "New DNA is still made, though it keeps its RNA.",
+     "The forks keep moving and leave pieces behind them.",
+     "Forks that are already running finish their round, so this drug would act late.",
+     "Right: the forks stop where they are, whatever stage the round has reached."
     ]
    }
   },
@@ -565,39 +565,39 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A chromosome has 90,000,000 bp. Each fork copies 3,000 bp per minute. Suppose the origins are evenly spaced and all start together. How many origins are needed to copy the chromosome in 5 hours?",
+   "q": "On one chromosome the origins are 1,200,000 bp apart and start together. Each fork copies 3,000 bp per minute. In one cell every second origin stays silent. How many minutes does it take to copy the DNA between two working origins?",
    "why": {
-    "correct": "In 300 minutes one fork copies 3,000 × 300 = 900,000 bp. An origin sends out two forks, so it covers 1,800,000 bp. 90,000,000 ÷ 1,800,000 = 50 origins. With one origin it would take more than 10 days."
+    "correct": "Working origins are now 2 × 1,200,000 = 2,400,000 bp apart. Two forks move toward each other and together copy 6,000 bp per minute: 2,400,000 ÷ 6,000 = 400 minutes. With every origin at work it would be 200. Fewer origins make S phase longer."
    },
    "numeric": {
     "from": {
      "fn": "div",
      "args": [
-      90000000,
       {
        "fn": "mul",
        "args": [
-        {
-         "fn": "mul",
-         "args": [
-          2,
-          3000
-         ]
-        },
-        300
+        2,
+        1200000
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        3000
        ]
       }
      ]
     },
-    "tol": 0.5,
+    "tol": 1,
     "mistakes": [
      {
-      "value": 100,
-      "why": "You gave each origin one fork. It has two, moving apart."
+      "value": 200,
+      "why": "That is the time when all the origins work. With every second one silent, working origins are twice as far apart."
      },
      {
-      "value": 3000,
-      "why": "You used 5 minutes. Five hours is 300 minutes."
+      "value": 800,
+      "why": "You let one fork copy the whole stretch. Two forks come from the two ends and meet in the middle."
      }
     ]
    }

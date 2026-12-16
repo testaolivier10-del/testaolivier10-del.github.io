@@ -89,7 +89,7 @@
    "kind": "quantitative",
    "title": "One selected gene, two that were not",
    "invented": true,
-   "text": "Phage grown on a donor infected a recipient that differs from it at three close genes. All 400 colonies were selected for the donor allele of <i>aroE</i>. Then each was tested for <i>mtr</i> and <i>envC</i>.",
+   "text": "Phage grown on a donor infected a recipient that differs from it at three close genes. All 400 colonies were selected for the donor allele of <i>aroE</i>. Then each was tested for <i>mtr</i> and <i>envC</i>. Two maps have been proposed. Map 1: <i>aroE</i>, <i>mtr</i>, <i>envC</i>. Map 2: <i>aroE</i>, <i>envC</i>, <i>mtr</i>.",
    "table": {
     "caption": "400 transductants with the donor allele of <i>aroE</i> (invented data for practice)",
     "cols": [
@@ -132,21 +132,21 @@
    "level": "apply",
    "diff": 2,
    "stimulus": "transformation-transduction-s1",
-   "q": "Why do 160 cells gain both <i>met</i> and <i>lip</i> when the DNA comes from one strain, and none when it is mixed?",
+   "q": "What is the job of the two \"mixed\" experiments?",
    "options": [
-    "DNA from one strain enters more cells than mixed DNA does",
-    "The two genes sit on separate plasmids in that strain",
-    "The two genes help each other to enter the cell",
-    "The two genes are close, so one fragment can carry both"
+    "They show whether free DNA can enter these cells",
+    "They give each cell more DNA, so that more of the cells change",
+    "They show which of the two donors has the better working genes",
+    "They show how often a cell gains both genes on two fragments"
    ],
    "correct": 3,
    "why": {
-    "correct": "DNA breaks into fragments when it is prepared, and a cell takes up few of them. Gaining two genes together, far more often than two separate pieces would allow, means that they arrive on one piece.",
+    "correct": "In mixed DNA no fragment carries both working genes, so a double transformant needs two fragments. None turned up. So the 160 doubles of the first experiment come from single fragments that carry <i>met</i> and <i>lip</i> together: the two genes are close.",
     "options": [
-     "Count all the cells that gained <i>met</i>: 400 and 390. The uptake is the same.",
-     "Separate pieces would have to enter separately, as in the mixed experiment.",
-     "Then they would do so in the mixed experiment too.",
-     "Right: in the mixture, no fragment has both working genes."
+     "The cells that gained one gene show this in every experiment.",
+     "About as many cells gained <i>met</i> either way: 400 with one strain and 390 with the mixture.",
+     "The donors are not compared. Each was chosen because it lacks one of the two working genes.",
+     "Right: it is the control for two lucky entries into one cell."
     ]
    }
   },
@@ -449,21 +449,21 @@
    "level": "analyze",
    "diff": 2,
    "stimulus": "transformation-transduction-s3",
-   "q": "Which gene is in the middle?",
+   "q": "If map 2 were right, which class of colonies should be the rarest?",
    "options": [
-    "<i>mtr</i>",
-    "<i>envC</i>",
-    "<i>aroE</i>",
-    "The table does not say, because one gene was selected"
+    "<i>mtr</i> donor and <i>envC</i> recipient",
+    "<i>mtr</i> recipient and <i>envC</i> donor",
+    "<i>mtr</i> donor and <i>envC</i> donor",
+    "<i>mtr</i> recipient and <i>envC</i> recipient"
    ],
    "correct": 0,
    "why": {
-    "correct": "The rarest class, with 4 colonies, is donor at <i>aroE</i>, recipient at <i>mtr</i> and donor at <i>envC</i>. Taking both outer genes and not the one between them needs four crossovers, so <i>mtr</i> is in the middle.",
+    "correct": "In map 2 the outer genes are <i>aroE</i> and <i>mtr</i>. Donor alleles at both, with the recipient allele of <i>envC</i> between them, take four crossovers. But that class has 118 colonies, so map 2 fails. The class with 4 colonies is the one that map 1 says is rare.",
     "options": [
-     "Right: the rarest class differs from the donor only at the middle gene.",
-     "Then the rarest class would be recipient for <i>envC</i> and donor for <i>mtr</i>. That class has 118 colonies.",
-     "If the selected gene were in the middle, two crossovers would be enough for every class. Then no class would be as rare as 4 in 400.",
-     "The selected gene is fixed as donor. The four classes of the other two still show the order."
+     "Right: donor at both ends and recipient in the middle takes four crossovers.",
+     "This is the rare class if <i>mtr</i> is in the middle, as in map 1.",
+     "Two crossovers, one beyond each outer gene, swap in all three donor alleles.",
+     "Two crossovers, one on each side of <i>aroE</i>, are enough for this class."
     ]
    }
   },
@@ -476,7 +476,7 @@
    "level": "analyze",
    "diff": 2,
    "stimulus": "transformation-transduction-s3",
-   "q": "Which check, with the same 400 colonies, supports that order?",
+   "q": "Which second check, with the same 400 colonies, also favors map 1?",
    "options": [
     "<i>envC</i> travels with <i>aroE</i> more often than <i>mtr</i> does",
     "<i>envC</i> travels with <i>aroE</i> less often than <i>mtr</i> does",
@@ -485,7 +485,7 @@
    ],
    "correct": 1,
    "why": {
-    "correct": "For <i>envC</i>: $\\frac{152 + 4}{400} = 0.39$. For <i>mtr</i>: 0.675. The farther gene has the lower figure, which fits <i>aroE</i>, <i>mtr</i>, <i>envC</i>.",
+    "correct": "For <i>envC</i>: $\\frac{152 + 4}{400} = 0.39$. For <i>mtr</i>: 0.675. The farther gene has the lower figure, which fits map 1: <i>aroE</i>, <i>mtr</i>, <i>envC</i>.",
     "options": [
      "The counts say the opposite: 156 against 270.",
      "Right: 39% against 67.5%, so <i>envC</i> is the farther one.",

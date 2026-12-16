@@ -95,21 +95,21 @@
    "level": "analyze",
    "diff": 2,
    "stimulus": "translation-genetics-s1",
-   "q": "Which anticodon can the next tRNA have?",
+   "q": "The ribosome has just moved, and one empty tRNA has left through the E site. Which anticodon can that tRNA have?",
    "options": [
-    "<code style=\"white-space:nowrap\">5′-CUG-3′</code>",
-    "<code style=\"white-space:nowrap\">5′-GAC-3′</code>",
-    "<code style=\"white-space:nowrap\">5′-GUC-3′</code>",
-    "<code style=\"white-space:nowrap\">5′-CAG-3′</code>"
+    "<code style=\"white-space:nowrap\">5′-GUU-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-CAA-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-UUG-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-AAC-3′</code>"
    ],
    "correct": 2,
    "why": {
-    "correct": "Write the partner under the codon, 3′-CUG-5′, then turn it around to the standard direction: 5′-GUC-3′.",
+    "correct": "Before UUC, the P site held the codon CAA. The tRNA that read it passed on the chain and left. Write the partner under the codon, 3′-GUU-5′, then turn it around to the standard direction: 5′-UUG-3′.",
     "options": [
-     "These bases pair with GAC only if both run the same way. Codon and anticodon are antiparallel.",
+     "These bases pair with CAA only if both run the same way. Codon and anticodon are antiparallel.",
      "This is the codon itself.",
-     "Right: turned around it reads 3′-CUG-5′, which pairs with 5′-GAC-3′.",
-     "This is the codon read backward, so G would face G."
+     "Right: turned around it reads 3′-GUU-5′, which pairs with 5′-CAA-3′.",
+     "This is the codon read backward, so each base would face its own kind."
     ]
    }
   },
@@ -529,31 +529,31 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "Arg has six codons: CGU, CGC, CGA, CGG, AGA and AGG. By the wobble rules (anticodon 5′ base: C reads G; A reads U; G reads C or U; U reads A or G; I reads U, C or A), what is the smallest number of different tRNAs that can read all six?",
+   "q": "Arg has six codons: CGU, CGC, CGA, CGG, AGA and AGG. A bacterium has lost all its tRNAs for Arg but two, with the anticodons <code style=\"white-space:nowrap\">5′-ICG-3′</code> and <code style=\"white-space:nowrap\">5′-UCU-3′</code>. By the wobble rules (anticodon 5′ base: C reads G; A reads U; G reads C or U; U reads A or G; I reads U, C or A), how many of the six codons can it still read?",
    "why": {
-    "correct": "The first two bases of the codon pair strictly, so CG_ and AG_ need separate tRNAs. No single base reads all four of U, C, A and G, so CG_ needs two tRNAs (for example G for C and U, and U for A and G). AG_ needs one with U. Total 3."
+    "correct": "Turn each anticodon around. 3′-GCI-5′ pairs with CG_, and I reads three of the four bases: CGU, CGC and CGA. 3′-UCU-5′ pairs with AG_, and U reads A or G: AGA and AGG. Together that is 5. No tRNA is left for CGG, so translation would stall there."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
-      2,
-      1
+      3,
+      2
      ]
     },
     "tol": 0,
     "mistakes": [
      {
       "value": 6,
-      "why": "That is one tRNA for each codon. Wobble lets one tRNA read two or three."
+      "why": "One codon is left out. I does not read G, so CGG has no tRNA."
      },
      {
       "value": 2,
-      "why": "One tRNA cannot read the four codons CGU, CGC, CGA and CGG. Even I reads just three."
+      "why": "That is one codon for each tRNA. Wobble lets one tRNA read two or three."
      },
      {
-      "value": 1,
-      "why": "The first two bases differ between CG_ and AG_, and wobble does not apply to them."
+      "value": 3,
+      "why": "Those are the codons of the first tRNA. Add the ones that the second tRNA reads."
      }
     ]
    }

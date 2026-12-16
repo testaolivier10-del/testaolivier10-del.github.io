@@ -542,23 +542,27 @@
    "practice": "3",
    "level": "analyze",
    "diff": 2,
-   "q": "The mRNA of a gene is mixed with single-stranded template DNA of the whole gene. They pair wherever they can. Under the electron microscope, six loops of unpaired DNA stick out of the hybrid. How many exons does the gene have?",
+   "q": "A gene has seven exons. Its mRNA from liver cells is mixed with single-stranded template DNA of the whole gene, and they pair wherever they can. Under the electron microscope, five loops of unpaired DNA stick out of the hybrid. One loop is longer than any intron of this gene. How many of the exons are in the liver mRNA?",
    "why": {
-    "correct": "The mRNA pairs with the exons. Each intron in the DNA has no partner and loops out, so there are six introns. Six introns lie between seven exons."
+    "correct": "The mRNA pairs with the exons that it contains, and the DNA between them loops out. Five loops lie between six exons. The long loop is the skipped exon together with the intron on each side of it. This is alternative splicing, seen directly."
    },
    "numeric": {
     "from": {
      "fn": "add",
      "args": [
-      6,
+      5,
       1
      ]
     },
     "tol": 0,
     "mistakes": [
      {
-      "value": 6,
-      "why": "Six is the number of introns. Introns sit between exons, so there is one more exon."
+      "value": 7,
+      "why": "An mRNA with all seven exons would leave six loops, one for each intron. Here there are five."
+     },
+     {
+      "value": 5,
+      "why": "Five is the number of loops. Loops lie between exons, so there is one more exon."
      }
     ]
    }
