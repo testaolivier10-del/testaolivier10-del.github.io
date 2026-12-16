@@ -17,7 +17,7 @@
      - on a phone the cause line is at most two rows and keeps one height; no sideways scroll; no console errors;
      - on a first visit the cue is whole and covers no ball, name, picker or Undo.
 
-     node scripts/tools-v2/arrow-pusher-sweep.mjs [widths, comma separated] [--shots dir] [--dark] [--all [--shard i/n]] [--only id,id]
+     node scripts/tools-v2/arrow-pusher-sweep.mjs [widths, comma separated] [--shots dir] [--dark] [--all [--shard i/n] [--ids id,id]] [--only id,id]
 
    Needs Playwright and a Chromium (CHROME or /opt/pw-browsers/chromium-1243/chrome-linux64/chrome). It serves the
    repo itself on a free port and blocks service workers. Exit code 1 on any failure. Not part of CI; run it after any
@@ -178,6 +178,7 @@ async function goMech(page, id) {
 }
 const DARK = args.includes('--dark'), ALLX = args.includes('--all'), oi = args.indexOf('--only'), ONLY = oi >= 0 ? args[oi + 1].split(',') : null;
 const shi = args.indexOf('--shard'), SHARD = shi >= 0 ? args[shi + 1].split('/').map(Number) : null;
+const idi = args.indexOf('--ids'), IDS = idi >= 0 ? args[idi + 1].split(',') : null;   // --all limited to these problems
 const part = async (page, v) => { await page.locator('select.ls-pick-sel').selectOption(v); await page.waitForTimeout(220); };
 for (const w of WIDTHS) {
   const h = w <= 430 ? 844 : w <= 820 ? 1024 : w >= 1920 ? 1080 : 900, tag = String(w).padStart(4, '0');
@@ -215,12 +216,14 @@ for (const w of WIDTHS) {
     await page.evaluate('window.__probe = ' + probe.toString());
     let ids = await page.evaluate(() => window.OchemArrowModel.TYPES.reduce((a, t) => a.concat(t.examples), []));
     if (SHARD) ids = ids.filter((x, i) => i % SHARD[1] === SHARD[0]);
+    if (IDS) ids = ids.filter(x => IDS.includes(x));
     for (let i0 = 0; i0 < ids.length; i0 += 25) {
       const res = await page.evaluate(async (chunk) => {
         const M = window.OchemArrowModel, v = M.view, out = [];
         const frame = () => new Promise(r => requestAnimationFrame(r));
-        // with reduced motion a change lands at once (the probe's reads lay the page out); wait only if something still moves
-        const settle = async () => { for (let k = 0; k < 90 && document.querySelector('.rs2-labs.is-wait, .tk2-cause.is-wait, .rs2-fly *'); k++) await frame(); };
+        // one frame (what a person sees: a name the browser enlarged after the first layout is placed again), then wait
+        // while something still moves
+        const settle = async () => { await frame(); for (let k = 0; k < 90 && document.querySelector('.rs2-labs.is-wait, .tk2-cause.is-wait, .rs2-fly *'); k++) await frame(); };
         for (const id of chunk) {
           if (!v.open(id)) { out.push([id, ['could not open']]); continue; }
           await settle(); out.push([id + ' start', window.__probe().out]);

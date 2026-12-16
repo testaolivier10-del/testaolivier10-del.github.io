@@ -959,7 +959,7 @@
      (nucleophile, electrophile, leaving group), each species once a step has split or joined them, an atom's count
      when it is over its octet. Each goes in the first spot clear of every ball, badge, name and control. */
   var ROLE = { 'nucleophile': 'Nucleophile', 'electrophile': 'Electrophile', 'leaving-group': 'Leaving group', 'pi-nucleophile': 'Nucleophile', 'acidic-h': 'Acidic H' };
-  var labs = [];
+  var labs = [], labTok = 0;
   function boardNames(){
     var st = shown(), out = [];
     if(!st || !mainA) return out;
@@ -1012,7 +1012,19 @@
         for(var m = 0; m <= n; m++){ var px = sg[0] + (sg[2] - sg[0]) * m / n, py = sg[1] + (sg[3] - sg[1]) * m / n; if(px > r.l - 3 && px < r.r + 3 && py > r.t - 3 && py < r.b + 3) return false; } }
       return true;
     }
-    var sizes = names.map(function(l, i){ var e = els[out.length + i]; return { w: e.offsetWidth, h: e.offsetHeight }; });
+    // (a little wider than measured: a name's text can render a few per cent larger after the first layout)
+    var sizes = names.map(function(l, i){ var e = els[out.length + i]; return { w: e.offsetWidth * 1.06 + 2, h: e.offsetHeight + 1 }; });
+    /* A phone browser can enlarge small text after the first layout (text autosizing: 11.5 px names became 12 px), so
+       a name measured now may grow a few px into a ball: the next frame measures again and places the names again if
+       any grew. */
+    if(window.requestAnimationFrame){
+      var tok = ++labTok;
+      requestAnimationFrame(function(){
+        if(tok !== labTok) return;
+        var grew = names.some(function(l, i){ var e = labsEl.children[out.length + i]; return e && (e.offsetWidth > sizes[i].w || e.offsetHeight > sizes[i].h); });
+        if(grew && labsEl.children.length === out.length + names.length) placeLabels();
+      });
+    }
     names.forEach(function(l, i){
       var e = els[out.length + i], tries = [], z = sizes[i];
       if(l.atom){
