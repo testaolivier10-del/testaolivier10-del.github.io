@@ -372,10 +372,78 @@
     return { kind: 'simpson', species: sp, text: c.text };
   }
 
+
+  /* -------------------------------------------- 8. energy flow (the 10% rule; practice depth 2026-12-16)
+     Energy flow simulator, Test yourself "10% rule practice" (docs/tools-v2-bio-energy-flow-brief.md, "Practice
+     depth"). One food chain per context (organisms bottom up, kcal/m²/yr). Modes, picked at random per problem:
+       up     energy stored by the producers; the energy at a level n transfers up (× 0.1 per transfer)
+       down   what a top level needs; what the producers must store (× 10 per transfer down)
+       npp    GPP and the producers' respiration; NPP, then the primary consumers' share (10% of NPP, not GPP)
+       eff    two measured levels; the transfer efficiency in percent, and above or below the 10% rule
+       level  the producers' energy and an amount; which level receives that amount (choice) */
+  var EF_LEVELS = ['producers', 'primary consumers', 'secondary consumers', 'tertiary consumers', 'quaternary consumers'];
+  var EF_U = 'kcal/m²/yr';
+  function big(x){ var s = String(M.round(x, 6)); var p = s.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return p.join('.'); }
+  function efName(c, k){ return c.chain[k] + ' (' + EF_LEVELS[k] + ')'; }
+  function genEf(r, c){
+    var mode = r.pick(c.modes || ['up', 'down', 'npp', 'eff', 'level']), top = c.chain.length - 1;
+    if(mode === 'up') return { kind: 'ef', mode: mode, chain: c.chain.slice(), e0: r.pick([1000, 2000, 2500, 4000, 5000, 8000, 10000, 12000, 15000, 20000, 25000, 40000, 50000]), n: r.int(1, top) };
+    if(mode === 'down') return { kind: 'ef', mode: mode, chain: c.chain.slice(), need: r.pick([2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50]), n: r.int(2, top) };
+    if(mode === 'npp') return { kind: 'ef', mode: mode, chain: c.chain.slice(), gpp: r.pick([4000, 5000, 6000, 8000, 10000, 12000, 15000, 20000, 24000, 30000]), rPct: r.pick([35, 40, 45, 55, 60, 65]) };
+    if(mode === 'eff'){
+      var k = r.int(0, top - 1), ea = r.pick([2000, 2500, 4000, 5000, 6000, 8000, 10000, 12000]) / Math.pow(10, k), pct = r.pick([4, 5, 6, 8, 12, 14, 15, 16, 18, 20]);
+      return { kind: 'ef', mode: mode, chain: c.chain.slice(), k: k, ea: ea, eb: M.round(ea * pct / 100, 6) };
+    }
+    return { kind: 'ef', mode: 'level', chain: c.chain.slice(), e0: r.pick([1000, 5000, 10000, 20000, 50000, 100000]), n: r.int(1, top) };
+  }
+  function ef(x){
+    var C = x.chain, Fk = function(v){ return big(v); };
+    if(x.mode === 'up'){
+      var n = x.n, ans = x.e0 * Math.pow(0.1, n);
+      return { parts: [
+        help(num('t', 'Number of transfers from the ' + C[0] + ' to the ' + C[n], n, 0, '', '6.A', { exact: true }), 'Count the feeding steps (the arrows), not the levels.', [slip(n + 1, 'That counts the levels. Count the arrows between them: ' + n + '.')]),
+        help(num('e', 'Energy reaching the ' + C[n], ans, 2, EF_U, '6.C', { rel: 0.001 }), 'Multiply the producers\' energy by 0.1 once for each transfer.', [slip(x.e0 * Math.pow(0.1, n + 1), 'One factor of 0.1 too many: ' + n + ' transfers, ' + n + ' factors.'), slip(n > 1 ? x.e0 * Math.pow(0.1, n - 1) : x.e0, 'One transfer short.'), slip(x.e0 * Math.pow(0.9, n), 'The 90% is what is lost at each step. Keep 10% (× 0.1).')])],
+        steps: ['The energy passes ' + n + ' feeding step' + (n > 1 ? 's' : '') + ': ' + C.slice(0, n + 1).join(' → ') + '.', Fk(x.e0) + ' × ' + Array(n + 1).join('0.1 × ').slice(0, -3) + ' = <b>' + Fk(ans) + ' ' + EF_U + '</b>.', 'That is ' + M.round(100 * Math.pow(0.1, n), 4) + '% of the producers\' energy; the rest left the chain, mostly as heat from cellular respiration.'] };
+    }
+    if(x.mode === 'down'){
+      var m = x.n, need = x.need * Math.pow(10, m);
+      return { parts: [
+        help(num('e', 'Energy the ' + C[0] + ' must store', need, 0, EF_U, '6.C', { rel: 0.001 }), 'Going down the chain, each level must hold 10 times the energy of the level above it. Multiply by 10 once per transfer.', [slip(x.need * Math.pow(10, m + 1), 'One factor of 10 too many: count the transfers, not the levels.'), slip(x.need * Math.pow(0.1, m), 'That multiplies by 0.1, as if energy went up. Going down to the producers, multiply by 10 per step.'), slip(x.need * Math.pow(10, m - 1), 'One transfer short.')])],
+        steps: ['The ' + C[m] + ' are ' + m + ' feeding steps above the ' + C[0] + '.', 'Each level below holds 10 times the level above: ' + Fk(x.need) + ' × ' + Array(m + 1).join('10 × ').slice(0, -3) + ' = <b>' + Fk(need) + ' ' + EF_U + '</b>.'] };
+    }
+    if(x.mode === 'npp'){
+      var resp = x.gpp * x.rPct / 100, npp = x.gpp - resp, c1 = npp * 0.1;
+      return { parts: [
+        help(num('npp', 'Net primary productivity (NPP) of the ' + C[0], npp, 0, EF_U, '6.C', { rel: 0.001 }), 'NPP = GPP − the producers\' own respiration.', [slip(x.gpp + resp, 'Respiration is used up, not added: NPP = GPP − respiration.'), slip(resp, 'That is the energy used in respiration. NPP is what is left: GPP − respiration.')]),
+        help(num('c1', 'Energy reaching the ' + C[1] + ' (10% rule)', c1, 0, EF_U, '6.C', { rel: 0.001 }), 'Consumers get only what the producers store: 10% of the NPP.', [slip(x.gpp * 0.1, 'Consumers can only eat what the producers stored: take 10% of the NPP, not of the GPP.'), slip(npp, 'That is the NPP itself. Take 10% of it.')])],
+        steps: ['Respiration = ' + x.rPct + '% of ' + Fk(x.gpp) + ' = ' + Fk(resp) + ' ' + EF_U + '.', 'NPP = GPP − respiration = ' + Fk(x.gpp) + ' − ' + Fk(resp) + ' = <b>' + Fk(npp) + ' ' + EF_U + '</b>.', C[1].charAt(0).toUpperCase() + C[1].slice(1) + ': ' + Fk(npp) + ' × 0.1 = <b>' + Fk(c1) + ' ' + EF_U + '</b>. The energy used in respiration left as heat; it never reaches consumers.'] };
+    }
+    if(x.mode === 'eff'){
+      var pc = x.eb / x.ea * 100, above = pc > 10;
+      return { parts: [
+        help(num('pct', 'Transfer efficiency from the ' + C[x.k] + ' to the ' + C[x.k + 1], pc, 1, '%', '6.C', { rel: 0.002 }), 'Efficiency = energy in the higher level ÷ energy in the lower level × 100.', [slip(x.ea / x.eb * 100, 'Upside down: divide the higher level\'s energy by the lower level\'s.'), slip(x.eb / x.ea, 'That is the fraction; multiply by 100 for a percent.')]),
+        help(choice('cmp', 'Compared with the 10% rule, this transfer is', ['more efficient than 10%', 'less efficient than 10%'], above ? 0 : 1, '6.D'), 'Compare your percent with 10.')],
+        steps: ['Efficiency = ' + Fk(x.eb) + ' ÷ ' + Fk(x.ea) + ' × 100 = <b>' + F(pc, 1) + '%</b>.', F(pc, 1) + '% is ' + (above ? 'above' : 'below') + ' 10%. The 10% rule is an average; real transfers range from about 5% to 20%.'] };
+    }
+    var e = x.e0 * Math.pow(0.1, x.n), opts = C.slice(1).map(function(o, i){ return o + ' (' + EF_LEVELS[i + 1] + ')'; });
+    return { parts: [
+      help(choice('lvl', 'Which organisms receive about ' + Fk(e) + ' ' + EF_U + '?', opts, x.n - 1, '6.A'), 'Each transfer keeps a tenth: count how many times you divide ' + Fk(x.e0) + ' by 10 to reach ' + Fk(e) + '.')],
+      steps: [Fk(x.e0) + ' → ' + C.slice(1, x.n + 1).map(function(o, i){ return Fk(x.e0 * Math.pow(0.1, i + 1)) + ' (' + o + ')'; }).join(' → ') + '.', 'So ' + Fk(e) + ' ' + EF_U + ' reaches the <b>' + efName(x, x.n) + '</b>, ' + x.n + ' transfer' + (x.n > 1 ? 's' : '') + ' above the producers.'] };
+  }
+  function efText(x){
+    var C = x.chain;
+    if(x.mode === 'up') return '<p>In a food chain of ' + C.join(' → ') + ', the ' + C[0] + ' store ' + big(x.e0) + ' ' + EF_U + ' in new tissue. Use the 10% rule: about 10% of the energy stored at one level is stored by the level that eats it.</p>';
+    if(x.mode === 'down') return '<p>In a food chain of ' + C.join(' → ') + ', the ' + C[x.n] + ' (' + EF_LEVELS[x.n] + ') must store ' + big(x.need) + ' ' + EF_U + ' to survive. If 10% of the energy passes up each level, how much energy must the ' + C[0] + ' store?</p>';
+    if(x.mode === 'npp') return '<p>The ' + C[0] + ' at the base of a food chain (' + C.join(' → ') + ') capture ' + big(x.gpp) + ' ' + EF_U + ' in photosynthesis (gross primary productivity, GPP) and use ' + x.rPct + '% of it in their own cellular respiration.</p>';
+    if(x.mode === 'eff') return '<p>In a food chain of ' + C.join(' → ') + ', researchers measured the energy stored each year: the ' + C[x.k] + ' store ' + big(x.ea) + ' ' + EF_U + ' and the ' + C[x.k + 1] + ' that eat them store ' + big(x.eb) + ' ' + EF_U + '.</p>';
+    return '<p>In a food chain of ' + C.join(' → ') + ', the ' + C[0] + ' store ' + big(x.e0) + ' ' + EF_U + '. About 10% of the energy stored at each level passes to the level above.</p>';
+  }
+  function genEfT(r, c){ var x = genEf(r, c); x.text = efText(x); return x; }
+
   root.ApBioProblems = {
     F: F, fill: fill, tableHtml: tableHtml, CI_OVERLAP: CI_OVERLAP, CI_CONCLUDE: CI_CONCLUDE, CHI_DECIDE: CHI_DECIDE, TREND: TREND, DIRS: DIRS,
-    solve: { descriptive: descriptive, ci: ci, chi: chi, rates: rates, wp: wp, hw: hw, simpson: simpson },
-    generate: { descriptive: genDescriptive, ci: genCi, chi: genChi, rates: genRates, wp: genWp, hw: genHw, simpson: genSimpson },
+    solve: { descriptive: descriptive, ci: ci, chi: chi, rates: rates, wp: wp, hw: hw, simpson: simpson, ef: ef },
+    generate: { descriptive: genDescriptive, ci: genCi, chi: genChi, rates: genRates, wp: genWp, hw: genHw, simpson: genSimpson, ef: genEfT },
     ciBorderline: ciBorderline
   };
 })(typeof window !== 'undefined' ? window : globalThis);

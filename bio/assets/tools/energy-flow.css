@@ -87,3 +87,20 @@
 /* "?" */
 .ef2-ref .bt-readout{margin:6px 0 10px;}
 .ef2-howref{margin:0 0 6px;font:600 14.5px/1.4 var(--font-ui);color:var(--muted);}
+/* Test yourself, 10% rule practice: the problem's chain as tiers (practice depth, 2026-12-16) */
+.efp{margin:0 auto;padding:8px 6px 4px;max-width:660px;}
+.efp svg{display:block;max-width:100%;height:auto;margin:0 auto;}
+.efp-tier rect{stroke-width:2;}
+.efp-tier.l1 rect{fill:#DDEFD3;stroke:#4E8A3A;} .efp-tier.l2 rect{fill:#EFEBC9;stroke:#8C7F1E;} .efp-tier.l3 rect{fill:#F6E2C4;stroke:#B0701E;}
+.efp-tier.l4 rect{fill:#F6D7CC;stroke:#B04A2A;} .efp-tier.l5 rect{fill:#EBDDF0;stroke:#7A4F93;}
+.efp-tier.is-mark rect{stroke-width:4;}
+.efp-n{font-family:var(--font-ui);font-weight:800;fill:#1F2A1A;} .efp-l{font-family:var(--font-ui);font-weight:600;fill:#4A5246;}
+.efp-v{font-family:var(--font-ui);font-weight:800;fill:#1F2A1A;} .efp-v.is-ask{fill:#B04A2A;}
+.efp-up path{stroke:var(--muted);stroke-width:3;fill:none;} .efp-up marker path, #efp-ar path{fill:var(--muted);stroke:none;}
+.efp-up text{font-family:var(--font-ui);font-weight:800;fill:var(--muted);}
+.efp-tag rect{fill:var(--surface2, #F2F4EF);stroke:var(--muted);stroke-width:1.5;} .efp-tag text{font-family:var(--font-ui);font-weight:700;fill:var(--ink);}
+:root[data-theme="dark"] .efp-tier.l1 rect{fill:#24391F;stroke:#7CC46A;} :root[data-theme="dark"] .efp-tier.l2 rect{fill:#3A3718;stroke:#D8C64C;}
+:root[data-theme="dark"] .efp-tier.l3 rect{fill:#3F2E17;stroke:#E7A250;} :root[data-theme="dark"] .efp-tier.l4 rect{fill:#40231B;stroke:#EE8466;}
+:root[data-theme="dark"] .efp-tier.l5 rect{fill:#33243B;stroke:#C89BE0;}
+:root[data-theme="dark"] .efp-n, :root[data-theme="dark"] .efp-v{fill:#F1F3EE;} :root[data-theme="dark"] .efp-l{fill:#C3C9BE;}
+:root[data-theme="dark"] .efp-v.is-ask{fill:#FFA97C;}
