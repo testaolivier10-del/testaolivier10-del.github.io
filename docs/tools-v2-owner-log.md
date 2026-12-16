@@ -874,3 +874,10 @@ in each tool's brief.
 | 2026-12-15 | Genetics Lac Operon | "Build the cell" accepts every chromosome that does it and says how many there are | Several genotypes give the same cell | `genMake`, `check` |
 | 2026-12-15 | Genetics Lac Operon | trp operon, attenuation and lacA mutants left out; lacA is drawn but cannot be tapped | A different idea; the notes' genotypes are I P O Z Y | Could be a second tool |
 | 2026-12-15 | Genetics Lac Operon | On a phone lacZ is labeled "β-gal" | The full word does not fit under its gene at 390 px; the tray below spells it out | `paintParts` |
+| 2026-12-15 | Genetics Three-Point Mapper | Two tabs: Slide the genes (map to offspring) and Read the counts (offspring to map) | They are two ideas; one screen for both was crowded | `setTab` |
+| 2026-12-15 | Genetics Three-Point Mapper | Sliding a gene re-sorts the same offspring instead of emptying the jars | The student sees the piles change, not a new sample | `classAt`, `recount` |
+| 2026-12-15 | Genetics Three-Point Mapper | The rarest pair is marked only when it is the rarest in the sample | Chance can hide it, and the label must never be wrong | `rarePair` |
+| 2026-12-15 | Genetics Three-Point Mapper | Explore has no interference control; interference is worked out in Read the counts and Test yourself | One idea per tab | Add a setting to `mapOf` (`coin`) |
+| 2026-12-15 | Genetics Three-Point Mapper | An invented plant with petal color (R), center (D) and petal edge (T) | All three traits must show in one small flower | `GENES` |
+| 2026-12-15 | Genetics Three-Point Mapper | Problems use 500 or 1,000 offspring, never 2,000 | One drawn flower is one offspring, and 2,000 were too small to see | `makeCounts` |
+| 2026-12-15 | Genetics Three-Point Mapper | The registered blurb now says slide, watch, read | It described sorting, which the tool does not ask | `genetics/data/pages.json` |

@@ -385,8 +385,8 @@
         var v = pile[c], h = G.jarB - G.jarT + 4, from = drawn[c] || 0;
         if(!v){ v = pile[c] = document.createElement('canvas'); v.width = Math.ceil(G.slot * dpr); v.height = Math.ceil(h * dpr); from = 0; }
         var p = v.getContext('2d'); p.setTransform(dpr, 0, 0, dpr, G.slot / 2 * dpr, -G.jarT * dpr);
-        // a shorter pile: wipe down to its new top row, and draw that row and the one under it again
-        if(n < from){ var rw = Math.floor(n / scale.cols); p.clearRect(-G.slot / 2, G.jarT, G.slot, n ? G.jarB - 4 - rw * scale.d * 0.88 - G.jarT : h); from = Math.max(0, (rw - 1) * scale.cols); }
+        // a shorter pile: wipe its top rows and draw the two that stay again
+        if(n < from){ var rw = Math.floor(n / scale.cols); p.clearRect(-G.slot / 2, G.jarT, G.slot, rw > 1 ? G.jarB - 4 - scale.d - (rw - 2) * scale.d * 0.88 - G.jarT : h); from = Math.max(0, (rw - 1) * scale.cols); }
         var sp = sprite(c, scale.d * 0.5); for(k = from; k < n; k++){ var q = spot(k); blit(p, sp, q[0], q[1]); }
         drawn[c] = n;
       }
@@ -435,7 +435,7 @@
     }
 
     /* ---- what flies: one offspring made slowly, many made fast, numbers on their way to the map */
-    var one = null, fly = [], queue = 0, gap = 0, tok = [];
+    var one = null, fly = [], queue = 0, gap = 0, rain = 0.011, tok = [];
     function mini(c, x, y, w, h, cls, gr, a, u){
       // a chromatid leaving the cell (u = 0, full length) becomes the short chromosome in the egg (u = 1)
       var gs = S.order, or = origin(cls), L = mix(G.xr - G.xl, w, u), hh = mix(G.th, h, u), p = gs.map(function(g, i){ return mix((E.gx[g] - (G.xl + G.xr) / 2), (i - 1) * w / 3.1, u); }), l = -L / 2, j;
@@ -457,7 +457,7 @@
     function makeMany(k){
       k = Math.min(k, MAXN - EX.off.length - queue - fly.length - (one ? 1 : 0)); if(k <= 0) return;
       if(K.reduced()){ while(k--) EX.off.push(X.draw(EX.rnd)); recount(true); soft(); saySlide(); return; }
-      queue += k; gap = 0; paintBar(); go();
+      queue += k; gap = 0; rain = Math.min(0.011, 1.1 / queue); paintBar(); go();
     }
     function drawOne(c){
       var o = one, t = o.t, Q = o.T, w = G.wide ? 78 : 66, y1 = G.rows[o.o.s ? 2 : 1], x0 = (G.xl + G.xr) / 2;
@@ -483,10 +483,10 @@
     function go(){ if(!raf){ last = 0; raf = requestAnimationFrame(tick); } }
     function tick(now){
       raf = 0; if(!G || !E.gx) return;
-      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016, mv = false, i, red = K.reduced(); last = now;
+      var dt = last ? Math.min(one ? 0.05 : 0.1, (now - last) / 1000) : 0.016, mv = false, i, red = K.reduced(); last = now;
       function to(v, t, sp, eps){ if(red) return t; if(Math.abs(t - v) < (eps || 0.004)) return t; mv = true; return v + (t - v) * (1 - Math.exp(-dt * sp)); }
       var sl = slots(), gt = geneTo(), li = listed(), rp = rarePair();
-      if(queue){ gap -= dt; while(queue && gap <= 0){ fly.push({ o: X.draw(EX.rnd), t: 0, T: 0.55 + EX.rnd() * 0.15, x: (EX.rnd() - 0.5) * G.slot * 3 }); queue--; gap += 0.011; } mv = true; }
+      if(queue){ gap -= dt; while(queue && gap <= 0){ fly.push({ o: X.draw(EX.rnd), t: 0, T: 0.55 + EX.rnd() * 0.15, x: (EX.rnd() - 0.5) * G.slot * 3 }); queue--; gap += rain; } mv = true; }
       if(fly.length){ var nl = 0; fly = fly.filter(function(f){ f.t += dt; if(f.t >= f.T){ EX.off.push(f.o); nl++; return false; } return true; }); mv = true; if(nl) recount(true, true); if(!fly.length && !queue){ saySlide(); paintBar(); } }
       if(one){ mv = true; one.t += dt; var T1 = one.T; E.xo = one.xs.length ? clamp((one.t - 0.12) / 0.5, 0, 1) * (one.t > T1.end - 0.5 ? 1 - clamp((one.t - T1.end + 0.5) / 0.2, 0, 1) : 1) : 0; if(one.t >= T1.land && !one.landed){ one.landed = true; EX.off.push(one.o); recount(true, true); } if(one.t >= T1.end){ one = null; E.xo = 0; } }
       tok = tok.filter(function(k){ k.t += dt / 0.75; return k.t < 1; }); if(tok.length) mv = true;
