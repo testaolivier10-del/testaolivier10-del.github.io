@@ -1,7 +1,7 @@
 # Chapter 8 accuracy review, topics 8.1 to 8.4 (independent, 2026-12-15)
 
-Topics `bacterial-mutants`, `conjugation`, `interrupted-mating`, `transformation-transduction`. Topic 8.5 (phage genetics) and the
-chapter's written problems do not exist. They were not reviewed and not written.
+Topics `bacterial-mutants`, `conjugation`, `interrupted-mating`, `transformation-transduction`. Topic 8.5 (phage genetics) does
+not exist and was not written. The two written problems came later; they are reviewed in the last section.
 
 ## Checked
 
@@ -63,3 +63,21 @@ circle from entry times, which the notes teach with their own data, is the stand
 - The wording of the 1952 paper itself, and which drug gave the matching places.
 - The design "one donor against two mixed donors" is a standard control and also appears in a published problem. Data and questions are ours.
 - Problems printed as pictures, in print only or behind a paywall.
+
+## Written problems (second pass, same day)
+
+`frq-interrupted-mating-lost-labels` and `frq-transformation-transduction-two-selections`, 10 parts, 20 rubric points. Every part was solved
+from the prompt before the rubric and sample were read.
+
+- **Wrong answers: none.** All rubric points, samples and number checks agree with the cold solutions.
+- Circular map, searched over all lengths from 30 to 200 minutes and all directions: one solution, *gly* 9 *rha* 16 *trp* 7 *bio* 21 *mtl*
+  12 *fuc* 19, 84 minutes. Every dash in the 40 minute window is right. The starts of strains 2 and 5 are 10 minutes apart.
+- Three-gene order, crossovers counted for all three orders: only *pdx nal ura* makes the class of 4 the one that needs four. All
+  classes of experiment 2 need two. *pdx* with *nal* is 0.71 in one experiment and 0.70 in the other, as it should be.
+- **Changed:** lost labels, part c. The sample said "most" exconjugants lack *bio*+. Table 3 has *bio* entering at 36 minutes, so after 10
+  minutes none has it. The sample now says so, and the rubric accepts that reason.
+- **Originality:** no match found for the unlabeled tubes or for one DNA selected in two ways. Also compared: MIT 20.106 problem set 3, the
+  Griffiths solved problems and a second Portland State exam. Part d of lost labels (map and total length from entry times) has the same
+  task as Sanders 6.18 and Griffiths, with other strains, genes and times. It was kept as the standard method.
+- **Pages:** both at 390 and 1280 px in light and dark by script, no sideways scroll or error. Looked at, each width in one mode per
+  problem: fine. The opened rubric view was not looked at.
