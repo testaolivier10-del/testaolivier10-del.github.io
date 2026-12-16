@@ -207,3 +207,37 @@ two performance checks (load average 10 to 14); NREMT and kit tests 71 passed.
 - The trauma station stays upright, so on a wide screen the mat shows as a band with floor either side.
 - Long stations (trauma 16 steps) make the phone page long: the sheet sits under the picture and a tap there
   scrolls the picture back into view.
+
+## Depth (2026-12-16, branch `claude/tools-v2-depth-nremt`)
+The depth audit found 10 stations with one fixed patient each. On the real psychomotor exam the two assessment
+stations are the ones run on different patients (the examiner reads a new scenario each time); the other eight are
+procedures on a set injury, where the sheet's actions are the same whoever the patient is. So:
+- **Patient Assessment, Trauma: 4 cases** (`TCASES` in `nremt/assets/station-patient.js`): the 12 foot ladder fall
+  (as before), a bicycle rider thrown into a car (deformed right thigh, early shock), a restrained driver with seat belt
+  bruising of the chest and lower belly (shock), a fall down concrete stairs on a blood thinner (swelling behind the
+  ear, slow answers, tender pelvis not rocked, deformed ankle). Each is a significant mechanism, so each is a priority
+  patient on high-concentration oxygen, as the sheet's critical criteria expect; the findings at each step, the
+  vitals, the drawn injuries and the words on the patient are the case's. Ages from each case's range.
+- **Patient Assessment, Medical: 6 cases** (`MCASES`): chest pain (as before; aspirin), an asthma attack with the
+  patient's own inhaler (SpO2 89%: oxygen; inhaler assisted per protocol and medical direction), anaphylaxis after a
+  bee sting (SpO2 92%, BP 88/56: oxygen; epinephrine auto-injector), a confused diabetic who can swallow (SpO2 97%:
+  no oxygen; glucose 46; oral glucose), lower right belly pain (stable: not a priority patient, position of comfort,
+  nothing by mouth), and slurred speech for an hour (SpO2 96%: no oxygen; positive stroke scale, last known well
+  noted, stroke center alerted). Oxygen only where the case is hypoxic, which the test checks.
+- **The sheet never changes**: the same steps, wording, order rules and critical items in every case (the step "Field
+  impression, then interventions per protocol" lost its "(aspirin)", and Explore's "Heart and lungs" is "Focused
+  exam"); a clean run leaves nothing marked in every case. Explore and the scored run each pick a new patient when the
+  station opens (`NremtStationPatient.variant`); the cause line names the case ("asthma attack, short of breath").
+- **Not varied**: bleeding control, BVM, oxygen, AED, long bone, joint and both spinal stations. Their drawn patient,
+  the tourniquet's landmarks and the splints are built for one injury, and a different patient would change nothing
+  the student does on the sheet: variety there would be decoration, not practice.
+- **Pool**: trauma 4 cases x age (102 distinct patients in 300 seeds); medical 6 cases x age (137 in 300 seeds).
+- **Sources**: the National Registry psychomotor sheets E201 (Patient Assessment/Management: Trauma) and E202
+  (Medical), as read for this tool on 2026-11-10; AAOS *Emergency Care and Transportation of the Sick and Injured*,
+  12th ed. (patient assessment; respiratory, cardiovascular, neurologic, endocrine, allergy and abdominal chapters);
+  AHA guidelines for oxygen (SpO2 under 94%) and aspirin in suspected ACS; National EMS Education Standards (2021),
+  Assessment and Medicine. What an EMT may give is protocol dependent, which the station's notes say.
+- **Checks**: `scripts/test/nremt-station-patient.test.mjs` (every seed: same sheet, every step has a finding, a
+  clean run is clean, every case comes up, oxygen only for hypoxia, no dash punctuation). Sweep 390 (5,892 passed) and
+  1440 (6,092 passed), light and dark; frames run 140 passed, the CPU throttled perf line failing under the machine's
+  load as it does on the base (see the scenario simulator brief).
