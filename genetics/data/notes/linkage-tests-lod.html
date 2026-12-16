@@ -18,8 +18,8 @@
 
 <h2>The LOD score</h2>
 <p>Five nonrecombinants and one recombinant looks like linkage. But unlinked loci give that now and then. The <b>LOD score</b> compares two explanations. Call the recombination frequency $\theta$ (theta).</p>
-<p>$$\text{LOD} = \log_{10}\frac{\text{chance of these children at } \theta}{\text{chance of these children at } 0.5}$$</p>
-<p>At $\theta$, each recombinant child has chance $\theta$ and each nonrecombinant $1 - \theta$. With no linkage, every child has chance 0.5 either way.</p>
+<p>$$\text{LOD} = \log_{10}\frac{\text{chance at } \theta}{\text{chance at } 0.5}$$</p>
+<p>Each chance is the chance of getting exactly these children. At $\theta$, each recombinant child has chance $\theta$ and each nonrecombinant $1 - \theta$. With no linkage, every child has chance 0.5 either way.</p>
 <div class="worked"><p><b>Worked problem: two families by hand.</b> Both are phase known. Family 1 has 6 nonrecombinant children. Family 2 has 6 nonrecombinants and 1 recombinant. Find the combined score at $\theta = 0.1$.</p>
 <p><b>1. Family 1.</b> Linked: $0.9^6 = 0.531$. Unlinked: $0.5^6 = 0.0156$. Ratio: 34.0. LOD: $\log_{10} 34.0 = 1.53$.</p>
 <p><b>2. Family 2.</b> Linked: $0.9^6 \times 0.1 = 0.0531$. Unlinked: $0.5^7 = 0.0078$. Ratio: 6.80. LOD: 0.83.</p>
