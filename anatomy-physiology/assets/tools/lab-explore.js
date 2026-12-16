@@ -202,7 +202,7 @@
       var t = topic(cur.topic);
       ref.innerHTML = '<h3 class="ls-h">' + esc(cur.title) + '</h3>' +
         '<p>Each dot sits where the figure’s own label pointed. Tap a dot, use the arrow keys between dots, or type a name in “Find a part”. The name opens on the picture; the line under it says what the part does.</p>' +
-        '<p class="ls-sub">The printed labels are hidden, so the figure is a specimen to name. Every label of all 83 image sets, the masked Study view, the scored quiz (name it or point to it) and the timed practical with its stations are in Test yourself.</p>' +
+        '<p class="ls-sub">The printed labels are hidden, so the figure is a specimen to name. Every label of all 83 image sets, the Study view with every label hidden, the scored quiz (name it or point to it) and the timed practical with its stations are in Test yourself.</p>' +
         '<p><button type="button" class="btn-outline lx-ref-q" data-s="' + esc(cur.set) + '">Quiz me on this set</button></p>' +
         (t && t.built ? '<p>Topic: <a href="' + esc(B + 'lessons/' + t.id + '.html') + '">' + esc(t.title) + '</a> · <a href="' + esc(B + 'notes/' + t.id + '.html') + '">notes</a></p>' : '') +
         '<p class="ls-sub lx-ref-credit">' + cur.attribution + '</p>' +

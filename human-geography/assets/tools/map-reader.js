@@ -13,7 +13,7 @@
    Explore: one invented data set, six map types.
      Type chips: reference, choropleth, dot density, graduated symbol,
      isoline, cartogram. Read chips: Legend, Pattern, Limit (each adds a
-     mark or a note and its explanation under Why). Choropleth only: class
+     mark or a note and its explanation under Explanation). Choropleth only: class
      breaks Even, Uneven, Totals (the misleading maps). Tap a place to read
      its invented value. More options: the base (Country A, the world, four
      regions). Isoline and cartogram are drawn on Country A.
@@ -225,8 +225,8 @@
     var r = api.firsts, st = studioOf(host);
     api.firsts = 0;
     setTimeout(function(){
-      var msg = r === n ? '<b>All ' + n + ' steps right the first time.</b> The worked solution is under Why.'
-        : '<b>Done: every answer is now in.</b> First tries: ' + r + ' of ' + n + ' right (the misses go to your review queue). The worked solution is under Why.';
+      var msg = r === n ? '<b>All ' + n + ' steps right the first time.</b> The worked solution is under Explanation.'
+        : '<b>Done: every answer is now in.</b> First tries: ' + r + ' of ' + n + ' right (the misses go to your review queue). The worked solution is under Explanation.';
       if(st){ st.caption(msg, 'quiz'); st.pills([{ html: r + ' of ' + n + ' first try', tone: r === n ? 'good' : 'warn' }], 'left', 'quiz'); }
     }, 0);
   }

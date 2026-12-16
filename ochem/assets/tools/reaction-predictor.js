@@ -1907,7 +1907,7 @@
   var kitApi = Kit.kit2({
     stage: stage, ref: ref, onShow: onShow,
     parts: [{ value: 'call', label: 'Call the path', dock: callBox, task: function(){ return callTask(); } }],
-    check: { label: 'Check yourself: 6 questions', task: { kicker: 'Test yourself', title: 'Check yourself', todo: 'Six flasks, one call each. The picture stays live, so try a flask there first if you like.' } }
+    check: { label:'Quiz: 6 questions', task: { kicker: 'Test yourself', title:'Quiz: 6 questions', todo: 'Six flasks, one call each. The picture stays live, so try a flask there first if you like.' } }
   });
   void kitApi;
   byId('rpRefHow').addEventListener('click', function(){ studio.close(); if(MODE.mode === 'explore') startTour(); });

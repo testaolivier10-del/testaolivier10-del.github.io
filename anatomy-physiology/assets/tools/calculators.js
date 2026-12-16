@@ -1042,7 +1042,7 @@
     if(work) work.open = true;
     own('details', [more, work, body.querySelector(':scope > .kg')]);
     if(pic){
-      // the picture's own caption explains it: in Why, kept current
+      // the picture's own caption explains it: in Explanation, kept current
       var live = document.createElement('div');
       live.className = 'ls-sec calc-ls-piccap';
       var sync = function(){ var cp = pic.querySelector('.calc-pic-cap'); live.innerHTML = '<h3 class="ls-h">What the picture shows</h3><p>' + (cp ? cp.innerHTML : '') + '</p>'; };

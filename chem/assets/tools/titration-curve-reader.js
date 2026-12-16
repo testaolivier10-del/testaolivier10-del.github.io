@@ -203,7 +203,7 @@
     /* Tool Studio arrangement (modes({ studio })): the flask and the curve on
        the stage; the slider, Run, +1 drop and (once titrant is in) Start over
        in the dock; +1 mL with the setup in Details;
-       what is happening and the indicator in Why; the numbers, the kind of
+       what is happening and the indicator in Explanation; the numbers, the kind of
        titration, the indicator and New numbers in Details. */
     function studio(pane, s){
       LS = s;

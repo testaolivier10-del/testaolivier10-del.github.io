@@ -314,7 +314,7 @@
       T.explain($('.cc-say'), '<b>' + esc(head) + '</b>' + (sub ? ' ' + esc(sub) : ''), why);
       nums();
       if(LS){
-        // a phone shows the first line whole; the second sentence is under Why
+        // a phone shows the first line whole; the second sentence is under Explanation
         var narrow = (window.innerWidth || 1280) <= 640;
         LS.caption('<b>' + esc(head) + '</b>' + (sub && !narrow ? ' ' + esc(sub) : ''), 'explore');
         if(view === 'air'){

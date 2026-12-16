@@ -19,7 +19,7 @@
    curve, shift versus movement.
 
    Test yourself: a step drill like ApMacroTools.drill (seeded, first try
-   recorded as graph-studio:<context>:<step>, worked solution in Why, Keep
+   recorded as graph-studio:<context>:<step>, worked solution in Explanation, Keep
    going), with graph steps: the graph is remounted for each rubric point
    (labels, shift, E2, point) so only that point's controls are live, and the
    rubric strip on the stage ticks each point the way a reader scores it. The

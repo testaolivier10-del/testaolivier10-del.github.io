@@ -26,6 +26,37 @@ behind each rule, is `docs/tools-v2-water-pollution-brief.md`. The shared kit is
 
 The test: a student who reads almost nothing knows what to do within 5 seconds, and doing it shows them the idea.
 
+## Test yourself navigation (owner 2026-12-07, the same in every tool)
+
+The owner's complaint on the resonance explorer: a finished card with "Next molecule", "Start over", "Full
+explanation" (opened a blank panel) and "Check yourself, 6 questions" (nobody knew what it meant), and no way back
+after Check yourself. Every tool's Test yourself follows this map; the shared frame (`assets/course/tool-studio.js`,
+std frame) enforces the parts marked "frame", so a tool cannot get them wrong.
+
+Screens and how you get between them:
+
+| Screen | What is on it | Where each thing leads | How you get back |
+| --- | --- | --- | --- |
+| Explore (opens here) | the picture and its controls | "Test yourself" (top bar) to screen 2; "?" to the help sheet; the back arrow leaves the tool | |
+| 2. Test yourself, a question | "What to practice" dropdown on the stage (only with two or more parts); the side panel: "Test yourself" with "Question n of m" (or "Molecule n of m") where the part is a set, the task, one line on what to do, the part's own buttons (Check, Hint, Next question) | the dropdown switches part; the part's buttons stay in it | "Explore" (top bar, every screen, a phone's second row) back to the picture as you left it |
+| 3. Finished card | what happened, the takeaway, ONE main button that names what comes next ("Next question", "Next molecule"), then links that each name where they go | "Try this one again" (same item, fresh); "Full explanation" / "Worked solution" opens the explanation sheet (frame: shown only when that sheet has something in it); "Quiz: 6 questions" opens the quiz part; "Read the lesson: X" leaves the tool | "Explore" (top bar); the dropdown; a part reached from a link shows "Back to <part>" at the top of its side panel (frame) |
+| 4. The quiz (a part, where the course has one) | start screen: "Quiz", what it covers, how many questions, Start; then "Question n of 6" with Next question; then the results | "Another round" starts again | results: "Back to <part you came from>" (or "Back to Explore"); every quiz screen: "Back to <part>" at the top when reached from a link, and "Explore" |
+| "?" help sheet | reference, "Show me how" | | its close button or Esc returns to the same screen |
+
+Rules (blocking in the new user test):
+- Every button and link names what happens or where it goes ("Quiz: 6 questions", never "Check yourself, 6
+  questions"; "Try this molecule again", never a bare "Start over" on a finished card, where it could mean the whole
+  tool).
+- Where a part is a set, the side panel says "Question n of m" (or the item's own word: Molecule, Problem).
+- No button opens an empty panel: the frame drops a finished card link that opens an empty sheet.
+- Every screen has a way back: "Explore" in the top bar always; a part reached from a finished card link carries
+  "Back to <part>" (frame: `s.back`); the quiz results lead back to the part it came from.
+- The same flow everywhere: a tool adds its own parts and buttons inside this map, never its own way around it.
+- The same words everywhere on a finished card: "Full explanation" (opens the Explanation sheet), "Review your steps"
+  (or "answers"), "Read the lesson: X", "Read the notes: X". Captions name the button as it reads ("under Explanation").
+- Nothing a question needs is hidden in a scroll box: on a phone the stage takes its natural height; where a desktop
+  stage scrolls inside itself, the frame fades its foot and shows "More below".
+
 ## Process per tool
 
 Design brief with research on the best existing versions; build; look at it on desktop and phone; count what is on
@@ -115,3 +146,4 @@ decision made on the owner's behalf, so he can skim it later and reverse any of 
 | AP® Biology, Phylogenetic tree reading | Built 2026-11-24; review round 1 and recheck 1 blocked, each fixed the same day. Review PASS 2026-11-24 (recheck 2); integrated on the collecting branch `claude/tools-v2-all` (not on main); a drawn living tree with 19 drawn organisms, tap tips for the common ancestor, tap a node to swing it, trait ticks climb to their branch; Place the traits and Build a tree in Test yourself | `docs/tools-v2-bio-tree-reading-brief.md` |
 | AP® Statistics, Data explorer | Built 2026-11-24; review round 1 and rechecks 1 and 2 blocked, each fixed the same day. Review PASS 2026-11-24 (recheck 3); integrated on the collecting branch `claude/tools-v2-all` (not on main); people on a plank that balances on a wedge at the mean, a flag at the median; the boxplot tab draws a crate, fence posts and rings on the outliers | `docs/tools-v2-stat-data-explorer-brief.md` |
 | AP® Statistics, p-value explorer | Integrated 2026-12-08 (recheck 3 PASS); fifth AP® Statistics tool on the kit (`ApStatTools.studioKit2`); the null distribution as a heap of ballots, cards or batteries on a table with our result as a flag, the lit share the p-value; Errors and power as two shelves under one red rejection band | `docs/tools-v2-stat-p-value-explorer-brief.md` |
+| AP® Calculus AB, Accumulation | Built 2026-11-30, finished 2026-12-07 (Opus); review round 1 blocked, fixed the same day; recheck 1 PASS, integrated 2026-12-08; fifth calculus tool on the adapter `ApCalcTools.studioKit2`; a garden with two pinned sheets on one x scale, the area under f as water, a pen drawing g and a rain barrel whose level is g; Net change with from and to knobs and a bracket on g | `docs/tools-v2-calc-accumulation-brief.md` |

@@ -507,7 +507,7 @@
       window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
     });
     // The Tool Studio: scene and bars on the stage; scene, system, slider and
-    // Play in the dock; the reasoning in Why; numbers and settings in Details.
+    // Play in the dock; the reasoning in Explanation; numbers and settings in Details.
     function studio(p, s){
       LS = s;
       T.studioPane(pane, s, { stage: [$('.eb-stage')], dock: [ctl], moreLabel: 'Track, friction, mass, g and time', why: [start.el, $('.eb-say')], details: [$('.eb-nums')] });

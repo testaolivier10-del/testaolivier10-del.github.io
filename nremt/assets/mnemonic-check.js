@@ -101,7 +101,7 @@
         state = 'testing';
         card.classList.add('is-testing');
         rows.forEach(function(r){ if(r._mark) r._mark.hidden = true; r._input.hidden = false; r._input.readOnly = false; r._input.value = ''; r._input.className = 'mn-in'; r._done = false; });
-        btn.textContent = 'Show the answers';
+        btn.textContent = 'Check my answers';
         score.textContent = '0 / ' + rows.length;
         tools.classList.add('is-on'); paintMeter(false);
         if(focus) rows[0]._input.focus();

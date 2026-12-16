@@ -7,7 +7,7 @@
 
    Explore: four classic situations, each a scene you change and a graph of
    the published result it came from (the source under the graph; what
-   later research found is in Why):
+   later research found is in Explanation):
      Conformity   Asch's line task: a row of people at a table, a card with
                   a standard line and three choices. Change how many give
                   the wrong answer first, or add one partner who answers

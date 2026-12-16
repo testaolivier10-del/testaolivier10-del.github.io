@@ -138,13 +138,13 @@ if (arg('--width', null)) {
       if (SHOTS && !dark) { mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: join(SHOTS, `sweep-opening-${w}.png`) }); }
       ok(!errs.length, `${tag0} first visit: console errors: ${errs.join(' | ')}`);
       await browser.close(); }
-    // Test yourself (audit and recheck 2026-12): a letter card opens as its test, Show the answers is on screen in the
+    // Test yourself (audit and recheck 2026-12): a letter card opens as its test, Check my answers is on screen in the
     // panel, and the last card's Finish shows the end card, whose Start again goes back to card 1 with empty boxes
     { const { browser, page, errs } = await open(w, dark, { noCue: true, hash: '#test' });
       await page.waitForTimeout(500);
       const t0 = await page.evaluate(() => { const g = document.querySelector('.mn-go'), r = g.getBoundingClientRect(), c = document.querySelector('.mn-stage .card:not([hidden])');
         return { go: !g.hidden && r.bottom <= innerHeight && r.top >= 0, boxes: [...c.querySelectorAll('.mn-in')].filter(i => !i.hidden).length }; });
-      ok(t0.go && t0.boxes > 0, `${tag0} test: the card is not its test, or Show the answers is off screen (${JSON.stringify(t0)})`);
+      ok(t0.go && t0.boxes > 0, `${tag0} test: the card is not its test, or Check my answers is off screen (${JSON.stringify(t0)})`);
       await page.evaluate(() => { const sel = document.querySelector('.ls-pick:not([hidden]) select'); sel.value = sel.options[sel.options.length - 1].value;
         const o = [...sel.options].reduce((a, x) => +x.value > +a.value ? x : a); sel.value = o.value; sel.dispatchEvent(new Event('change')); });
       await page.waitForTimeout(300);

@@ -111,7 +111,7 @@
   .mn-stage{flex:1;min-height:0;overflow:auto;padding:12px 8px;}
   .mn-stage .mnemonics-grid{display:block;max-width:560px;margin:0 auto;}
   .mn-stage .card[hidden]{display:none;}
-  /* Test yourself (v2): the card's own button and score step aside; Show the answers and the count are in the side
+  /* Test yourself (v2): the card's own button and score step aside; Check my answers and the count are in the side
      panel (audit 2026-12) */
   .tk2 .mn-stage .mn-test,.tk2 .mn-stage .mn-score{display:none;}
   .mn-go[hidden]{display:none;}
@@ -470,8 +470,8 @@ document.addEventListener('DOMContentLoaded', function(){
   dock.className = 'mn-dock';
   dock.innerHTML = '<label class="mn-pick-l" for="mnPick">Mnemonic</label><select id="mnPick" class="mn-pick">' +
     cards.map(function(c, i){ return '<option value="' + i + '">' + name(c).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</option>'; }).join('') + '</select>' +
-    '<div class="mn-nav ls-act"><button type="button" class="ls-btn mn-prev">Back</button><span class="mn-at" aria-hidden="true"></span>' +
-    '<button type="button" class="ls-btn ls-pri mn-go" hidden>Show the answers</button><button type="button" class="ls-btn mn-next">Next</button></div>';
+    '<div class="mn-nav ls-act"><button type="button" class="ls-btn mn-prev">Previous</button><span class="mn-at" aria-hidden="true"></span>' +
+    '<button type="button" class="ls-btn ls-pri mn-go" hidden>Check my answers</button><button type="button" class="ls-btn mn-next">Next</button></div>';
   var runGo = dock.querySelector('.mn-go');
   var pick = dock.querySelector('#mnPick'), prev = dock.querySelector('.mn-prev'), next = dock.querySelector('.mn-next'), at = dock.querySelector('.mn-at');
   var cur = -1, ex = null, mode = v2 ? 'explore' : 'quiz';
@@ -480,7 +480,7 @@ document.addEventListener('DOMContentLoaded', function(){
   /* The standard frame: the card is one dropdown at the stage's top left ("3 of 19"); the dock's own list stays in
      the page, out of sight, and Back / Next stay at the dock's foot. */
   /* Test yourself (audit 2026-12): a card with letters opens as the test itself (the letters, a box for each, and
-     Show the answers in the side panel, never under the fold of the card); a card with no letters to fill (a scale or
+     Check my answers in the side panel, never under the fold of the card); a card with no letters to fill (a scale or
      a chart) is read and recalled, and the list says which is which. */
   var fillable = function(c){ return !!(c && c.mnCheck); };
   var items = function(f){ return cards.map(function(c, i){ return { value: String(i), label: name(c), sub: (i + 1) + ' of ' + cards.length }; }).filter(function(x){ return fillable(cards[+x.value]) === f; }); };
@@ -498,12 +498,12 @@ document.addEventListener('DOMContentLoaded', function(){
     var st = c.mnCheck.state(), sc = c._mnScore;
     if(st === 'shown') return { kicker: 'Recalled ' + sc.right + ' of ' + sc.total, tone: sc.right === sc.total ? 'good' : 'bad', title: t,
       todo: sc.right === sc.total ? 'Every letter. Next for another mnemonic.' : 'The answers are on the card: read the ones you missed, then Try it again or Next.' };
-    return { kicker: 'Fill the letters' + (sc && sc.answered ? ' · ' + sc.answered + ' of ' + sc.total + ' filled' : ''), title: t, todo: u + ' Type what each letter stands for, then Show the answers.' };
+    return { kicker: 'Fill the letters' + (sc && sc.answered ? ' · ' + sc.answered + ' of ' + sc.total + ' filled' : ''), title: t, todo: u + ' Type what each letter stands for, then Check my answers.' };
   }
   function paintRun(){
     var c = cards[cur], on = v2 && fillable(c);
     runGo.hidden = !on; dock.classList.toggle('mn-has-go', on);
-    if(on) runGo.textContent = c.mnCheck.state() === 'shown' ? 'Try it again' : 'Show the answers';
+    if(on) runGo.textContent = c.mnCheck.state() === 'shown' ? 'Try it again' : 'Check my answers';
   }
   if(v2){
     cards.forEach(function(c){
@@ -553,7 +553,7 @@ document.addEventListener('DOMContentLoaded', function(){
     var right = tried.reduce(function(n, c){ return n + c._mnScore.right; }, 0), total = tried.reduce(function(n, c){ return n + c._mnScore.total; }, 0);
     var nFill = cards.filter(fillable).length;
     s.done({ kicker: 'All ' + cards.length + ' cards done', title: tried.length ? 'Recalled ' + right + ' of ' + total + ' letters.' : 'You reached the last card.',
-      text: tried.length ? 'You checked ' + tried.length + ' of the ' + nFill + ' letter cards. Start again for a clean run, or pick any card above.' : 'No letter card was checked yet: Start again and press Show the answers on each.',
+      text: tried.length ? 'You checked ' + tried.length + ' of the ' + nFill + ' letter cards. Start again for a clean run, or pick any card above.' : 'No letter card was checked yet: Start again and press Check my answers on each.',
       next: { label: 'Start again', onClick: function(){
         cards.forEach(function(c){ if(!fillable(c)) return; var st = c.mnCheck.state(); if(st === 'testing'){ c.mnCheck.step(false); st = 'shown'; } if(st === 'shown') c.mnCheck.step(false); });
         go(0, true);
@@ -596,7 +596,7 @@ document.addEventListener('DOMContentLoaded', function(){
     if(tab){ ex.tab(tab); if(s.kit2) s.kit2.go('explore'); return; }
     if(k >= 0){ if(k !== cur) go(k, false); if(s.kit2 && mode !== 'quiz') s.kit2.go('quiz'); }
   });
-  s.hint(v2 ? { target: '.mn-nav .mn-go', text: 'Type each word, then Show the answers' } : { target: '.mn-stage .card:not([hidden]) .mn-test', text: 'Fill the letters to test yourself' });
+  s.hint(v2 ? { target: '.mn-nav .mn-go', text: 'Type each word, then Check my answers' } : { target: '.mn-stage .card:not([hidden]) .mn-test', text: 'Fill the letters to test yourself' });
 });
 </script>
 </body>

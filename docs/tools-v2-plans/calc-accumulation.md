@@ -63,3 +63,47 @@ pattern; the tool's own tank SVG (redrawn as a barrel). AB build byte-identical.
 - Barrel level, pen height and the swept area derived from the drawn frame, including fast drags back past a.
 - Two knobs a and b crossing in tab 2: the area turns negative and says so; the knobs never swap silently.
 - Equal axis scales make some windows tall; on a phone keep the semicircle round without labels under 11 px.
+
+## Range (builder, 2026-12-07)
+Explore needs a few well chosen cases, not an endless supply: the idea (g is the signed area so far, its slope is f,
+the area between two points is the change in g) shows fully on any one curve, so each case is picked to show a part
+of it. Segments and a semicircle (exact areas, a peak of g, a corner of f), a semicircle below the axis (g falling
+with a curve), line segments only (straight and quadratic pieces of g), two formulas (a cosine, a parabola: the
+same idea without geometry), the Unit 8 tank (the context and its units) and "Type your own…" for any other f.
+Both knobs are continuous on the curve's whole domain, a has the stops of the old select. Test yourself is where
+range must not run out: `ApCalcMath.accumulation.generate` makes every problem from a seed (new graphs, limits,
+upper limit functions and tank rates each time) across the six kinds, so practice never repeats a fixed list.
+
+## Navigation map (builder, 2026-12-07; written before the last UI pass)
+Every screen, every button, where it leads and how you get back. Nothing is a one way door.
+
+| Screen | Control | Leads to | Back |
+|---|---|---|---|
+| Top bar (all screens) | Back arrow | All tools | browser back |
+| | Explore / Test yourself | the other mode; each keeps its state (curve, tab, x; the current problem) | the same toggle |
+| | "?" (Help and reference) | the panel beside or over the stage: in Explore the numbers at this point, the integral, shapes, why, values table, reading g from f, tank table, Your own f, how it is drawn, keys, notes; in Test yourself This problem (code, link), More options, About this drill | X, Esc, or "?" again |
+| | "…" | Start over (first curve, a = 0, x = 3.1, Area so far), Copy link, About this tool (opens "?" there), Report a problem, Ask the tutor, Course home, All tools | Esc or a click outside |
+| Explore, Area so far (opens here) | x knob on the rate sheet (drag, arrows, Home/End, or press anywhere on either sheet) | the water, pen, barrel and cause line follow | drag back; Start over |
+| | a knob (white ring on the axis) | g, the pen and the barrel shift by a constant | drag back |
+| | Curve picker | the water drains and the new curve fills | pick the old curve again |
+| | "Type your own…" | "?" opens at Your own f with the box focused; Use it closes "?" and draws "Your function" | closing "?" without Use it leaves the curve as it was |
+| | Show me how | three steps (drag x, Sweep across, the picker), each pointing at its control; Next and Close | Close, Esc; it ends on the same screen |
+| | Sweep across | x runs from a to the end (Pause, Sweep again), then the takeaway | Pause; drag x |
+| Explore, Net change | from and to knobs | the water between them, the bracket on g, the barrel's mark | drag back; the Area so far tab |
+| | Sweep across | "to" runs from "from" to the end, then the takeaway | Pause |
+| | Show me how | switches to Area so far, then the tour | the Net change tab |
+| Test yourself | Kind of problem (Any kind and the six kinds) | a new problem of that kind | pick Any kind |
+| | Check, Hint, Show the answer, Back (to the step before) | feedback drawn on the figure; at the end New problem and Keep going | Back; New problem |
+| | Enlarge the picture | the figure full screen | X or Esc |
+| Locked (no Premium) | the Premium card, as before | Premium | Back arrow |
+
+## New user test (builder, 2026-12-07)
+Opened cold at 390, 768 and 1440, light and dark. What to do first: the cue "Drag x along the axis" points at the
+knob, and dragging it fills the water at once. Each option says what it does on the screen it changes (the purpose
+line changes with the tab; the picker names each curve; Sweep across moves the knob you would drag). Found and
+fixed: on a phone the Test yourself figure was squeezed under long problem text (tick numbers ran together, the
+tank's graph shrank to a strip and its caption was cut); the help panel showed raw TeX ("$g(x) = \int…$") in
+About this drill; "a = 0" was missing under the a knob on phones, so the white ring had no name; "how much g rose"
+and "the barrel and the pen rise" were wrong where f < 0 (now "changed", "rise or fall"). Open, shared frame (not
+this tool's to change): "Copy link to this setup" copies the bare page in Explore while its message says it reopens
+exactly this.
