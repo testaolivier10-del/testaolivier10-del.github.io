@@ -45,3 +45,4 @@ Batch 2 (2026-12-16): budget 6,000,000 agent tokens, stop line 5,200,000.
 | 2026-12-16 | ochem depth review fixes (builder, resumed; counted in full) | 554,261 | 2,456,516 |
 | 2026-12-16 | ochem depth recheck (PASS; resumed, counted in full) | 329,222 | 2,785,738 |
 | 2026-12-16 | AP depth builder: design randomizer, chi-square, limit tables, units sig figs (resumed after restart) | 484,530 | 3,270,268 |
+| 2026-12-16 | AP depth review (BLOCK: chooser wording, rounding, mL to L) | 246,810 | 3,517,078 |
