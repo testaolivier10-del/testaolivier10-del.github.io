@@ -6,7 +6,7 @@
    next?: { parents: [dad, mom], sex: null | 'm' | 'f' } }. An id is the person's place in the drawing.
    A genotype is the number of copies of the TRAIT allele (recessive modes: a; dominant modes: A; Y-linked: the Y that
    carries it): 0, 1, 2; a male has one X and one Y, so 0 or 1 there. A set is a sorted list of genotypes still open.
-   Full penetrance, no new mutation, parentage as drawn.
+   Complete penetrance, no new mutation, parentage as drawn: every question says so (ASSUME).
 
      MODES, AUTO (the two of Chapter 3), ALL (with X and Y, Chapter 5), modeName(m)
      toks(m, sex, set)       the two alleles to draw; gt(m, sex, set) -> html; gtText -> plain text
@@ -32,6 +32,7 @@
     XD: { name: 'X-linked dominant', chr: 'X-linked', how: 'dominant', x: true },
     Y: { name: 'Y-linked', chr: 'Y-linked', how: '', y: true }
   };
+  var ASSUME = 'Assume complete penetrance and no new mutation.';
   function modeName(m){ return MODES[m].name; }
   function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
   function join(a, w){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' ' + (w || 'and') + ' ' + a[a.length - 1]; }
@@ -237,9 +238,12 @@
     var f = tried.filter(function(m){ return fits(P, m); }).map(function(m){ return { m: m, n: founders(P, m) }; });
     if(f.length < 2) return '';
     var min = Math.min.apply(null, f.map(function(x){ return x.n; })), top = f.filter(function(x){ return x.n === min; }), rest = f.filter(function(x){ return x.n > min; });
-    if(top.length > 1 || !rest.length) return 'The family does not settle it between ' + join(top.map(function(x){ return modeName(x.m); })) + '.';
+    if(top.length > 1){
+      var t = top.map(function(x){ return modeName(x.m); });
+      return rest.length ? 'For a rare trait, ' + join(t, 'or') + ' is more likely than ' + join(rest.map(function(x){ return modeName(x.m); }), 'or') + '. The family does not settle which.' : 'The family does not settle it between ' + join(t) + '.';
+    }
     var r = Math.min.apply(null, rest.map(function(x){ return x.n; }));
-    return 'If the trait is rare, ' + modeName(top[0].m) + ' is more likely: ' + people(min) + (min === 1 ? ' brings' : ' bring') + ' the allele in, not ' + people(r).split(' ')[0] + (rest.some(function(x){ return x.n !== r; }) ? ' or more' : '') + '.';
+    return 'If the trait is rare, ' + modeName(top[0].m) + ' is more likely: it needs ' + people(min) + ' to bring in the allele, not ' + people(r).split(' ')[0] + (rest.some(function(x){ return x.n !== r; }) ? ' or more' : '') + '.';
   }
 
   /* ------------------------------------------------------------ the drawing: x of everyone, in slots */
@@ -455,9 +459,9 @@
       var want = x ? null : r.pick(['AR', 'AD', 'AR,AD']), src = x ? r.pick(['XR', 'XR', 'XD', 'XD', 'AR', 'AD', 'Y']) : want === 'AR' ? 'AR' : 'AD';
       P = roll(r, src, function(Q){ var f = fitSet(Q, list); return x ? f.length <= 4 && (f.length <= 3 || r() < 0.1) : f.join() === want; });
       p.P = P; p.key = fitSet(P, list);
-      p.text = x ? 'Which modes fit this family?' : 'Is the trait recessive, dominant, or could it be either?';
-      p.todo = x ? 'Mark each mode. More than one can fit.' : 'Mark both modes. Both can fit. The gene is on an autosome.';
-      p.solution = list.map(function(q){ var w = walk(P, q); return '<b>' + cap(modeName(q)) + (w.fits ? ' fits.</b> ' + cap(people(founders(P, q))) + (founders(P, q) === 1 ? ' brings' : ' bring') + ' the allele into the family.' : ' is out.</b> ' + breakText(P, q, w.conflict)); });
+      p.text = x ? 'Which of these five modes fit this family?' : 'Is the trait recessive, dominant, or could it be either?';
+      p.todo = (x ? 'More than one can fit. ' : 'The gene is on an autosome. Both modes can fit. ') + ASSUME;
+      p.solution = list.map(function(q){ var w = walk(P, q); return '<b>' + cap(modeName(q)) + (w.fits ? ' fits.</b> At least ' + people(founders(P, q)) + ' must bring in the allele.' : ' is out.</b> ' + breakText(P, q, w.conflict)); });
       if(p.key.length > 1) p.solution.push(verdict(P, p.key));
       p.hints = ['Look for a child who differs from both parents.', x ? 'Then check each affected father’s daughters, each affected mother’s sons, and each affected daughter’s father.' : 'Unaffected parents with an affected child: not dominant. Affected parents with an unaffected child: not recessive. No such child: both fit.'];
       p.show = p.key[0]; p.practice = '3';
@@ -465,9 +469,9 @@
       m = r.pick(x ? ['XR', 'XR', 'XD', 'XD', 'Y'] : AUTO);
       P = roll(r, r.pick(x ? (m === 'XR' ? ['XD', 'AD', 'AR'] : m === 'XD' ? ['XR', 'AR', 'AD'] : ['AR', 'AD']) : [m === 'AR' ? 'AD' : 'AR']), function(Q){ var b = breaks(Q, m); return b.length === 1 && b[0].ids.length === (x ? 2 : 3); });
       p.P = P; p.mode = m; p.key = breaks(P, m)[0].ids;
-      p.text = 'This family rules out <b>' + modeName(m) + '</b>. Who shows it?';
-      p.todo = x ? 'Tap the parent and the child on the picture, then check.' : 'Tap the two parents and their child on the picture, then check.';
-      p.solution = [breakText(P, m, breaks(P, m)[0]), 'Every other parent and child can be given genotypes that work.'];
+      p.text = 'This family rules out <b>' + modeName(m) + '</b>. Which ' + (x ? 'parent' : 'parents') + ' and child prove it?';
+      p.todo = (x ? 'Tap the two of them on the picture, then check. ' : 'Tap all three on the picture, then check. ') + ASSUME;
+      p.solution = [breakText(P, m, breaks(P, m)[0]), x ? 'Every other parent and child can be given genotypes that work.' : 'It takes both parents. If one of them had an <i>A</i>, the child could have got it.'];
       p.hints = [m === 'AR' ? 'If recessive, affected people are <i>aa</i>. Which couple could only have affected children?' : m === 'AD' ? 'If dominant, unaffected people are <i>aa</i>. Which couple could never have an affected child?' : m === 'XR' ? 'Check each affected mother and her sons, and each affected daughter and her father.' : m === 'XD' ? 'Check each affected father and his daughters, and each affected son and his mother.' : 'Follow the Y: from a father to every son.',
         'Take one family at a time: parents, then each child.'];
       p.show = m; p.practice = '5';
@@ -486,7 +490,7 @@
       p.choices = big.map(function(g){ return { value: String(g), label: gt(m, sx, [g]), say: gtText(m, sx, [g]) }; });
       p.choices.push({ value: 'open', label: 'Cannot tell: ' + gt(m, sx, [big[0]]) + ' or ' + gt(m, sx, [1]), say: 'Cannot tell: ' + gtText(m, sx, [big[0]]) + ' or ' + gtText(m, sx, [1]) });
       p.text = 'The trait is <b>' + modeName(m) + '</b>. What is ' + who + '’s genotype?';
-      p.todo = 'Use the symbols, the parents and the children.';
+      p.todo = 'Use the symbols, the parents and the children. ' + ASSUME;
       var mine = W.steps.filter(function(s){ return s.who.indexOf(who) > -1 && (s.k === 'up' || s.k === 'down'); });
       var vis = byId(P)[who].affected ? (MODES[m].rec ? who + ' is affected, so ' + gt(m, sx, [2]) + '.' : who + ' is affected, so ' + gt(m, sx, [1, 2]) + ': at least one ' + al(m, 1) + '.') : MODES[m].rec ? who + ' is unaffected, so ' + gt(m, sx, [0, 1]) + ': at least one ' + al(m, 0) + '.' : who + ' is unaffected, so ' + gt(m, sx, [0]) + '.';
       var last = mine.filter(function(s){ return s.sets[who].length === 1; })[0];
@@ -500,7 +504,7 @@
       p.key = z.v; p.num = z.num; p.den = z.den;
       var c = n.sex === 'm' ? 'son' : n.sex === 'f' ? 'daughter' : 'child';
       p.text = 'The trait is <b>' + modeName(t.m) + '</b>. What is the chance that the next ' + c + ' of ' + lr(b.P, n.parents).join(' and ') + ' is ' + (ev === 'carrier' ? 'a carrier' : 'affected') + '?';
-      p.todo = 'A fraction, decimal or percent all work.' + (z.open ? ' People who joined the family carry the allele only if the family shows it.' : '');
+      p.todo = 'A fraction, decimal or percent all work. ' + ASSUME + (z.open ? ' People who joined the family carry the allele only if the family shows it.' : '');
       p.solution = t.sol(b.id); p.hints = t.hints; p.topic = t.topic; p.show = t.m; p.practice = '4';
       p.slips = t.slips.filter(function(s){ return Math.abs(s[0] - z.v) > 1e-9; });
     }
@@ -552,7 +556,7 @@
     return { ok: false, why: ['Not this one. First find the chance of each parent’s genotype, then multiply by what they pass on.'] };
   }
 
-  M.register('pedigreeSolver', { MODES: MODES, AUTO: AUTO, ALL: ALL, TYPES: TYPES, modeName: modeName, cap: cap, join: join, frac: frac, letter: letter, al: al, toks: toks, gt: gt, gtText: gtText, byId: byId, order: order, couples: couples, lr: lr, people: people,
+  M.register('pedigreeSolver', { MODES: MODES, ASSUME: ASSUME, AUTO: AUTO, ALL: ALL, TYPES: TYPES, modeName: modeName, cap: cap, join: join, frac: frac, letter: letter, al: al, toks: toks, gt: gt, gtText: gtText, byId: byId, order: order, couples: couples, lr: lr, people: people,
     options: options, shows: shows, sight: sight, ways: ways, breaks: breaks, breakText: breakText, seeText: seeText, walk: walk, received: received, fits: fits, fitSet: fitSet, exact: exact, founders: founders, verdict: verdict, place: place, build: build, starter: starter, family: family,
     roll: roll, risk: risk, generate: generate, gradeModes: gradeModes, gradeBreaker: gradeBreaker, gradeGeno: gradeGeno, gradeRisk: gradeRisk });
 })(typeof window !== 'undefined' ? window : globalThis);

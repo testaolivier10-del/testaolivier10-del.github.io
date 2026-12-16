@@ -87,6 +87,17 @@
     }
     bar.addEventListener('click', function(e){ var b = e.target.closest('.ps-mode'); if(!b) return; cue.hide(true); tryMode(b.getAttribute('data-m')); tour.did('mode'); });
 
+    /* ---- after "Which modes fit": the mode whose genotypes hang on the picture, on the side the first couple leaves free */
+    var tag = el('p', 'ps-tag'); tag.hidden = true; layer.el.appendChild(tag);
+    function paintTag(){
+      var on = !!(S.q && S.q.done && S.q.p.type === 'modes' && S.W && G); tag.hidden = !on;
+      dock.parentNode && [dock, below].forEach(function(h){ h.querySelectorAll('.ps-watch').forEach(function(b){ b.setAttribute('aria-pressed', String(on && b._m === S.m)); }); });
+      if(!on) return;
+      var xs = S.P.rows[0].map(function(k){ return G.x[k]; }), left = Math.min.apply(null, xs) > G.W - Math.max.apply(null, xs);
+      tag.innerHTML = '<b>' + X.cap(X.modeName(S.m)) + '</b> ' + (S.W.fits ? 'fits' : 'is out'); tag.className = 'ps-tag ' + (S.W.fits ? 'is-good' : 'is-bad') + (left ? ' is-l' : ' is-r');
+      tag.style.maxWidth = Math.round(clamp((left ? Math.min.apply(null, xs) : G.W - Math.max.apply(null, xs)) - G.s / 2 - (G.ph ? 11 : 24), 70, G.ph ? 108 : 200)) + 'px';
+    }
+
     /* ---- the card on the panelling: what is happening, and the way back */
     var card = el('div', 'ps-card');
     card.innerHTML = '<p class="ps-say"></p><div class="ps-nav"><span class="ps-steps"><button type="button" class="ps-b" data-a="back" aria-label="Step back">' + ARW('M14.5 6L8.5 12l6 6') + '</button><span class="ps-cnt"></span><button type="button" class="ps-b" data-a="next" aria-label="Next step">' + ARW('M9.5 6l6 6-6 6') + '</button></span><span class="ps-fam"><button type="button" class="ps-b is-t" data-a="undo">Undo</button><button type="button" class="ps-b is-t" data-a="new">New family</button></span></div>';
@@ -99,13 +110,14 @@
     });
     function paintCard(){
       var W = S.W, st = W && W.steps[S.k], t, tone = '';
-      if(!W) t = 'Filled means affected. Pick a mode to see if everyone fits.';
+      if(!W) t = 'Filled means affected. Pick a mode to see if everyone fits. ' + X.ASSUME;
       else {
         t = st.text;
         if(st.k === 'end'){ tone = 'good'; var v = X.verdict(S.P, list().filter(function(m){ return known()[m]; })); if(v){ t = t.replace(' Everyone has a genotype that works.', ' ') + v; tone = 'good2'; } }
         if(st.k === 'break') tone = 'bad';
         // until it has been done once: the family can be changed
-        if((tone === 'good' || tone === 'bad') && known()[S.m] != null && !K.used('gen-ped-who')) t += ' <span class="ps-hint">Tap a person to change them.</span>';
+        if(tone && tone !== 'good2' && known()[S.m] != null && !K.used('gen-ped-who')) t += ' <span class="ps-hint">Tap a person to change them.</span>';
+        else if(tone === 'bad') t += ' <span class="ps-as">' + X.ASSUME.replace('Assume', 'Assumes') + '</span>';
       }
       if(sayEl.innerHTML !== t){ sayEl.innerHTML = t; if(!K.reduced()) sayEl.animate([{ opacity: 0.1 }, { opacity: 1 }], { duration: 260 }); }
       card.classList.toggle('is-good', tone.slice(0, 4) === 'good'); card.classList.toggle('is-bad', tone === 'bad'); card.classList.toggle('is-idle', !W);
@@ -119,15 +131,20 @@
     /* ================================================================ layout */
     var G = null, N = {}, L = null;
     function narrow(){ return window.innerWidth < 1000; }
+    // a phone on its side: the modes stand in a column on the left, so family, modes and card fit on one screen;
+    // on the narrowest phones five modes take two rows
+    function sideways(){ return S.view === 'explore' && narrow() && window.innerWidth >= 600 && window.innerHeight <= 500; }
+    function twoRows(w){ return S.view === 'explore' && S.x && w < 370; }
     function geo(W, H){
       var quiz = S.view === 'quiz', ph = W < 600, g = { W: W, H: H, ph: ph, quiz: quiz };
-      g.top = quiz ? (ph ? 8 : 18) : ph ? (H >= 580 ? 97 : 71) : 74; g.bot = quiz ? (ph ? 12 : 40) : ph ? 144 : 96;
+      g.top = quiz ? (ph ? 8 : 18) : ph ? (H >= 580 ? 97 : 71) : 74; if(twoRows(W)) g.top += 40; g.bot = quiz ? (ph ? 12 : 40) : ph ? (W < 370 ? 153 : 144) : W < 950 ? 126 : 96;
+      g.side = sideways(); if(g.side){ g.top = 12; g.bot = W < 720 ? 98 : 88; } var lp = g.side ? 178 : 0;
       g.plH = ph ? 27 : 30; g.rows = L.rows.length; g.rowH = (H - g.top - g.bot) / g.rows;
-      var pad = ph ? 8 : 24, cap = quiz ? 170 : 190, sz = clamp(g.rowH - g.plH - 4 - (ph ? 22 : 30), 36, ph ? 62 : 104);
-      for(var i = 0; i < 6; i++){ g.slot = Math.min((W - 2 * pad - Math.max(sz, 52)) / Math.max(1, L.span), cap); sz = Math.min(sz, Math.max(36, g.slot - 10)); }
+      var pad = ph ? 8 : 24, cap = quiz ? 170 : 190, sz = clamp(g.rowH - g.plH - 4 - (g.side ? 17 : ph ? 22 : 30), 36, ph ? 62 : 104);
+      for(var i = 0; i < 6; i++){ g.slot = Math.min((W - lp - 2 * pad - Math.max(sz, 52)) / Math.max(1, L.span), cap); sz = Math.min(sz, Math.max(36, g.slot - 10)); }
       g.s = Math.floor(sz); g.plW = Math.min(g.slot - 5, ph ? 58 : 70); g.tw = Math.min(24, (g.plW - 8) / 2); g.unit = g.s + 4 + g.plH;
       g.x = {}; g.y = {};
-      var off = (W - L.span * g.slot) / 2, gapT = Math.max(0, g.rowH - g.unit);
+      var off = lp + (W - lp - L.span * g.slot) / 2, gapT = Math.max(0, g.rowH - g.unit);
       L.rows.forEach(function(r, j){ r.forEach(function(k){ g.x[k] = off + L.x[k] * g.slot; g.y[k] = g.top + j * g.rowH + (j ? gapT * 0.72 : Math.min(gapT * 0.5, 22)); }); });
       return g;
     }
@@ -136,7 +153,8 @@
       if(vw >= 1000){ scene.style.height = ''; return; }
       var top = scene.getBoundingClientRect().top + (window.scrollY || 0), ph = vw < 600, rows = L ? L.rows.length : 3;
       var h = quiz ? (ph ? 20 + rows * 112 : 60 + rows * 160) : vh - Math.min(top, vh * 0.36) - (ph ? 24 : 40);
-      scene.style.height = clamp(Math.round(h), quiz ? 230 : ph ? 516 : 600, 860) + 'px';
+      scene.style.height = clamp(Math.round(h), quiz ? 230 : ph ? (twoRows(scene.clientWidth) ? 572 : 516) : 600, 860) + 'px';
+      if(sideways()) scene.style.height = Math.max(330, vh - 16) + 'px';
     }
     function layout(force){
       if(stage.hidden || !scene.isConnected) return;
@@ -144,7 +162,7 @@
       var W = Math.round(scene.clientWidth), H = Math.round(scene.clientHeight);
       if(W < 240 || H < 160) return;
       if(!force && G && G.W === W && G.H === H) return;
-      G = geo(W, H); scene.classList.toggle('is-ph', G.ph);
+      G = geo(W, H); scene.classList.toggle('is-ph', G.ph); scene.classList.toggle('is-side', G.side);
       [back, air].forEach(function(v){ v.setAttribute('viewBox', '0 0 ' + W + ' ' + H); v.setAttribute('width', W); v.setAttribute('height', H); });
       drawRoom(); drawFamily(); paint(false); if(cue.active()) cue.place();
     }
@@ -172,7 +190,7 @@
       }
       // a lamp and a plant where the wall is free
       var xs = Object.keys(G.x).map(function(k){ return G.x[k]; }), free = Math.min.apply(null, xs) - G.s / 2, fy = G.quiz ? wy : H - 8;
-      if(!G.ph && free > 118){ var lx = Math.min(free / 2, 130), ps = Math.min(1, (free - 24) / 240), ty = fy - Math.min(430, (H - G.top) * 0.82);
+      if(!G.ph && !G.side && free > 118){ var lx = Math.min(free / 2, 130), ps = Math.min(1, (free - 24) / 240), ty = fy - Math.min(430, (H - G.top) * 0.82);
         o += '<circle cx="' + n1(lx) + '" cy="' + n1(ty + 40) + '" r="170" fill="url(#' + id + '-lamp)"/><path d="M' + n1(lx) + ' ' + n1(ty + 60) + 'V' + n1(fy - 6) + '" stroke="' + P.pole + '" stroke-width="7" stroke-linecap="round"/><path d="M' + n1(lx - 1.5) + ' ' + n1(ty + 62) + 'V' + n1(fy - 8) + '" stroke="#fff" stroke-width="1.6" opacity=".35"/><ellipse cx="' + n1(lx) + '" cy="' + n1(fy - 3) + '" rx="36" ry="7" fill="' + P.pole + '"/>' +
           '<path d="M' + n1(lx - 26) + ' ' + n1(ty) + 'H' + n1(lx + 26) + 'L' + n1(lx + 48) + ' ' + n1(ty + 64) + 'H' + n1(lx - 48) + 'Z" fill="url(#' + id + '-shade)" stroke="#B98A3A" stroke-width="1.6" stroke-linejoin="round"/><path d="M' + n1(lx - 12) + ' ' + n1(ty + 3) + 'L' + n1(lx - 22) + ' ' + n1(ty + 61) + 'M' + n1(lx + 12) + ' ' + n1(ty + 3) + 'L' + n1(lx + 22) + ' ' + n1(ty + 61) + '" stroke="#fff" stroke-width="2" opacity=".4"/>';
         var px = 0, pt = -74; o += '<g transform="translate(' + n1(W - lx) + ' ' + n1(fy) + ') scale(' + ps.toFixed(3) + ')"><g>';
@@ -263,7 +281,7 @@
         N[p.id].g.classList.toggle('is-on', !!p.affected);
         plate(p.id, bad ? X.received(S.P, S.m, S.W.conflict) : !S.W && q && q.p.who === p.id ? [{ t: '?', s: '', v: null }, { t: '?', s: '', v: null }] : toksOf(p.id, st), anim, bad);
       });
-      mark(st); names(); paintModes(); if(S.view === 'explore') paintCard(); refLater(); void B;
+      mark(st); names(); paintModes(); paintTag(); if(S.view === 'explore') paintCard(); refLater(); void B;
     }
     function names(){
       var st = S.W && S.W.steps[S.k], q = S.q, B = X.byId(S.P), can = canTap();
@@ -329,7 +347,7 @@
       if(S.view === 'explore'){ var t = paintCard(); if(/rare|settle/.test(t)) say(t); }
     }
     function tryMode(m){
-      halt(); S.m = m; S.W = X.walk(S.P, m); S.k = 0;
+      halt(); S.m = m; S.W = X.walk(S.P, m); S.k = 0; see(card);
       if(K.reduced()){ S.k = S.W.steps.length - 1; known()[m] = S.W.fits; paint(true); say(S.W.steps[S.k].text); return; }
       paintModes(); auto(0);
       T.event('genetics-tool-try', { tool: 'pedigree-solver', mode: m });
@@ -385,14 +403,17 @@
     function setX(x, user){
       if(S.x === x && user) return; S.x = EX.x = x; halt(); if(tabs.value() !== (x ? 'x' : 'a')) tabs.value(x ? 'x' : 'a');
       if(S.m && list().indexOf(S.m) < 0){ S.m = null; S.W = null; S.k = 0; } else if(S.W) S.k = S.W.steps.length - 1;
+      if(G && G.W < 370) layout(true);
       paint(true); if(user){ say(x ? 'X-linked and Y-linked modes added. They come in Chapter 5.' : 'Autosomal modes only.'); if(!K.reduced()) bar.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 300 }); }
     }
 
     /* ---- the cues, the tour, "?" */
     var cueO = { key: 'gen-ped-mode', text: 'Try a mode', side: 'below', at: function(){
-      var e = bar.querySelector('.ps-mode'), a = scene.getBoundingClientRect(), b = e.getBoundingClientRect(), z = a.width / (G ? G.W : a.width) || 1;
-      return G && !G.ph ? [(b.left - a.left) / z + 16, (b.top - a.top + b.height / 2) / z] : [(b.left - a.left + b.width / 2) / z, (b.bottom - a.top) / z - 19]; } };
-    var cueK = K.cue(layer, cueO), cue = { show: function(){ cueO.side = G && !G.ph ? 'left' : 'below'; return cueK.show(); }, hide: cueK.hide, place: cueK.place, active: cueK.active };
+      // beside the first mode when there is room; else under the modes, right of the first couple, so it hides nobody
+      var e = bar.querySelector('.ps-mode'), a = scene.getBoundingClientRect(), b = e.getBoundingClientRect();
+      if(G && G.side) return [b.right - a.left - 16, b.top - a.top + b.height / 2];
+      return cueO.side === 'left' ? [b.left - a.left + 16, b.top - a.top + b.height / 2] : [a.width * (G && G.ph ? 0.79 : 0.76), b.bottom - a.top - 19]; } };
+    var cueK = K.cue(layer, cueO), cue = { show: function(){ cueO.side = G && G.side ? 'right' : bar.querySelector('.ps-mode').getBoundingClientRect().left - scene.getBoundingClientRect().left > 160 ? 'left' : 'below'; return cueK.show(); }, hide: cueK.hide, place: cueK.place, active: cueK.active };
     var tour = K.tour({ key: 'gen-ped', label: 'Show me how', steps: [
       { id: 'mode', text: 'Pick a mode to try. Each person gets the genotypes it allows.', target: function(){ return bar.querySelector('.ps-mode'); } },
       { id: 'step', text: 'Read why here. Step back or forward at your own pace.', target: function(){ return card; } },
@@ -405,7 +426,8 @@
       if(!S.q) o += '<p><button type="button" class="tk2-link" data-how>Show me how</button></p>';
       if(W && st && (!S.q || S.q.done)) o += '<h3 class="ls-title-l">' + X.cap(X.modeName(S.m)) + ': everyone’s genotype</h3>' + (W.fits ? '' : '<p>' + W.steps[W.steps.length - 1].text + '</p>') + T.dataTable(['Person', 'Genotype', 'Why'], X.order(S.P).filter(function(k){ return W.sets[k]; }).map(function(k){ return [k, X.gt(S.m, X.byId(S.P)[k].sex, W.sets[k]), W.why[k]]; }), '');
       o += '<h3 class="ls-title-l">What rules a mode out</h3>' + T.dataTable(['You see', 'It rules out'], [['Unaffected parents, affected child', x ? 'Every dominant mode' : 'Dominant'], ['Affected parents, unaffected child', x ? 'Every recessive mode' : 'Recessive']].concat(x ? [['Affected mother, unaffected son', 'X-linked recessive'], ['Affected daughter, unaffected father', 'X-linked recessive'], ['Affected father, unaffected daughter', 'X-linked dominant'], ['Affected son, unaffected mother', 'X-linked dominant'], ['An affected female', 'Y-linked'], ['Father and son who differ', 'Y-linked']] : []), '');
-      o += '<h3 class="ls-title-l">What is assumed</h3><p>Everyone with the genotype shows the trait (full penetrance), no allele is a new mutation, and the parents are as drawn.</p>' +
+      o += '<h3 class="ls-title-l">What is assumed</h3><p>Everyone with the genotype shows the trait (complete penetrance), no allele is a new mutation, and the parents are as drawn. Without that, a family could never rule a mode out for sure.</p>' +
+        (x ? '<h3 class="ls-title-l">What is left out</h3><p>Mitochondrial inheritance, also in Chapter 5. An affected mother passes it to all of her children, an affected father to none. If a family looks like that, keep it in mind beside these five.</p>' : '') +
         '<h3 class="ls-title-l">How to read the picture</h3><ul><li>Square: male. Circle: female. Filled: affected.</li><li>The plate under a person holds the two alleles. Purple is the allele that causes the trait.</li><li>' + (x ? '<i>A_</i> and X<sup><i>A</i></sup>X_ mean that one allele is not settled.' : '<i>A_</i> means <i>AA</i> or <i>Aa</i>.') + '</li>' + (S.q && S.P.next ? '<li>Dashed, with a question mark: the next child.</li>' : '') + '</ul>' + (x ? '' : '<p>Genes on the X chromosome follow other patterns. They come in Chapter 5.</p>');
       ref.innerHTML = o;
     }
@@ -421,7 +443,7 @@
     }
     function openQ(q, anim){
       var p = q.p, ans = {}, inputs = [], choice = null;
-      halt(); S.q = q; S.P = p.P; S.x = p.x; S.m = null; S.W = null; S.k = 0; S.pick = [];
+      halt(); tag.hidden = true; S.q = q; S.P = p.P; S.x = p.x; S.m = null; S.W = null; S.k = 0; S.pick = [];
       s.done(false, 'quiz');
       var ty = X.TYPES.filter(function(t){ return t.value === p.type; })[0];
       s.task({ kicker: ty.label, title: nb(p.text), todo: p.todo }, 'quiz'); s.caption('', 'quiz');
@@ -474,12 +496,12 @@
         form.querySelectorAll('.ps-ch .ps-opt').forEach(function(b){ var on = b._v === p.key; b.setAttribute('aria-pressed', String(on)); b.classList.remove('is-no'); b.classList.toggle('is-ok', on); b.disabled = true; });
         S.pick = [];
         if(p.type === 'risk'){ var nq = N.next.g.querySelector('.ps-nq'); nq.textContent = X.frac(p.num, p.den); nq.setAttribute('font-size', G.ph ? 17 : 22); if(!K.reduced()) N.next.g.querySelector('.ps-in').animate([{ transform: 'scale(.8)' }, { transform: 'scale(1.1)' }, { transform: 'none' }], { duration: 380 }); }
-        var a = p.type === 'modes' ? (p.key.length > 1 ? (p.key.length === 2 && !p.x ? 'Both fit' : X.cap(X.join(p.key.map(X.modeName))) + ' fit') : X.cap(X.modeName(p.key[0])) + ' is the only one that fits')
+        var a = p.type === 'modes' ? (p.key.length > 1 ? (p.key.length === 2 && !p.x ? 'Both fit' : X.cap(X.join(p.key.map(X.modeName))) + ' fit') : X.cap(X.modeName(p.key[0])) + ' is the only one ' + (p.x ? 'of the five ' : '') + 'that fits')
           : p.type === 'breaker' ? X.join(X.lr(p.P, p.key)) : p.type === 'geno' ? (p.key === 'open' ? 'The family does not settle it' : p.who + ' is ' + p.choices.filter(function(c){ return c.value === p.key; })[0].label) : X.frac(p.num, p.den) + (p.den > 1 ? ' (' + M.fmt(p.key, 3) + ')' : '');
         msg.innerHTML = '<p class="tk2-ok-t" tabindex="-1">' + K.icon('check') + '<span><b>' + (shown ? 'The answer: ' : 'Right. ') + '</b>' + a + '.</span></p>';
         sol.innerHTML = p.solution.map(function(x){ return '<li>' + nb(x) + '</li>'; }).join('');
         // each mode can be watched on the picture
-        if(p.type === 'modes') sol.querySelectorAll('li').forEach(function(li, i){ var m = p.modes[i]; if(!m) return; var b = el('button', 'ps-watch', 'Show it'); b.type = 'button'; b.setAttribute('aria-label', 'Show ' + X.modeName(m) + ' on the picture'); b.addEventListener('click', function(){ showOn(m); seeTop(); }); li.appendChild(document.createTextNode(' ')); li.appendChild(b); });
+        if(p.type === 'modes') sol.querySelectorAll('li').forEach(function(li, i){ var m = p.modes[i]; if(!m) return; var b = el('button', 'ps-watch', 'Show it'); b.type = 'button'; b._m = m; b.setAttribute('aria-label', 'Show ' + X.modeName(m) + ' on the picture'); b.addEventListener('click', function(){ showOn(m); seeTop(); }); li.appendChild(document.createTextNode(' ')); li.appendChild(b); });
         showOn(p.show);
         act.innerHTML = ''; act.appendChild(btn('Next problem', 'tk2-btn-pri', function(){ newProblem(); focusTask(); }));
         act.appendChild(btn('Open this family in Explore', 'ps-quiet', function(){ var P = clone(p.P); delete P.next; EX.hist.push(clone(EX.P)); EX.P = P; EX.x = p.x; go('explore', true); }));
@@ -491,7 +513,7 @@
     }
     // after an answer: the mode's plates fill in, or the break shows
     function showOn(m){
-      halt(); S.m = m; S.W = X.walk(S.P, m); var n = S.W.steps.length - 1;
+      halt(); S.m = m; S.W = X.walk(S.P, m); var n = S.W.steps.length - 1; paintTag();
       if(K.reduced()){ S.k = n; paint(true); return; }
       play(0, function(){ wait(200, function(){ S.k = n; if(S.W.fits){ paint(true); X.order(S.P).forEach(function(q, i){ wait(i * 40, function(){ pop(q); }); }); } else play(n); }); });
     }
@@ -507,7 +529,7 @@
       s.root.classList.toggle('tk2-qs', quiz); [tabs.el, head.el].forEach(function(e){ e.hidden = quiz; }); below.hidden = !quiz; bar.hidden = card.hidden = quiz;
       if(quiz){ if(Z.cur && !Z.cur.done) openQ(Z.cur); else newProblem(); }
       else {
-        S.q = null; S.pick = []; S.P = EX.P; S.x = EX.x; tabs.value(S.x ? 'x' : 'a'); S.m = EX.m && list().indexOf(EX.m) > -1 && known()[EX.m] != null ? EX.m : null; S.W = S.m ? X.walk(S.P, S.m) : null; S.k = S.W ? S.W.steps.length - 1 : 0; EX.m = null;
+        tag.hidden = true; S.q = null; S.pick = []; S.P = EX.P; S.x = EX.x; tabs.value(S.x ? 'x' : 'a'); S.m = EX.m && list().indexOf(EX.m) > -1 && known()[EX.m] != null ? EX.m : null; S.W = S.m ? X.walk(S.P, S.m) : null; S.k = S.W ? S.W.steps.length - 1 : 0; EX.m = null;
         layout(true); cue.show();
       }
       if(user) T.event('genetics-tool-mode', { tool: 'pedigree-solver', mode: v });
