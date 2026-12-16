@@ -176,6 +176,8 @@ Pre-registered in `data/pages.json`; free or Premium is set only there. `also` (
 
 ## At launch (only on the owner's word)
 
+Done 2026-12-16, except the Polar and Worker steps in `docs/genetics-spec.md` section 8.
+
 1. `published.json`, then the builds above; `status: 'live'` in `assets/courses.js` (and its `order`), `build-courses`.
 2. Owner or lead: run `scripts/sql/migrations/2026-12e-genetics.sql`, create two Polar products, add
    `genetics-semester` and `genetics-year` to `POLAR_PRODUCTS`, deploy the Worker. Then remove `onSale: false` in

@@ -96,7 +96,34 @@ Free: `cross-builder`, `chi-square-lab`.
 | 1 | Chapters 1 and 3 to 12, one author a chapter group | started 2026-12-15 (owner: "build the entire course"). Briefs: `docs/genetics-briefs/`. Groups: A = 1, 3; B = 4; C = 5; D = 6, 7; E = 8; F = 9; G = 10; H = 11; I = 12. A chapter is written when `self-<chapter>.md` exists and reviewed when `<chapter>-accuracy.md` exists |
 | 2 | The other tools | |
 | 3 | Independent accuracy check per chapter group | |
-| L | Launch on his word: registry live, migration, Polar products, Worker setting, sitemap hold, PR | |
+| L | Launch on his word: registry live, migration, Polar products, Worker setting, sitemap hold, PR | **2026-12-16** (owner: "Make it live"): published, registered live, migration applied, merged. Premium not on sale: section 8 |
+
+## 8. Launch (2026-12-16)
+
+Done on the owner's word ("Make it live so do all the steps necessary"):
+
+- `genetics/data/published.json` lists all 12 chapters; `status: 'live'` in `assets/courses.js` (order 16); every
+  generator rerun twice.
+- Hand-written lists: hub card (between `hub-genetics` markers in `index.html`, written by `build-pricing.mjs`),
+  404 card, `search.html` colors and noscript link, `llms.txt`, `sources.html` ("The Genetics course"),
+  `changelog.html` (16 December 2026), `ORDER` in `assets/class/class-model.js` so teachers can make a class,
+  `check-a11y.mjs` and `check-console.mjs` pages, `sw.js` v132, counts ("sixteen courses").
+- Migration `2026-12e-genetics.sql` applied to the live database 2026-12-16 as Supabase migration
+  `2026_12e_genetics`; every course check and the nine functions now accept `genetics` (verified). The file's header
+  still reads NOT APPLIED, as every applied migration's does (`sql-migration.test.mjs` asserts it).
+- Out of the sitemap (`scripts/sitemap-hold.json`) until the pages have depth, and out of the ChatGPT app
+  (`APP_COURSE_KEYS` and a filter in `build-chatgpt-app.mjs`) until the listing is reviewed again.
+
+**Left for the owner, so Premium can go on sale:**
+
+1. Create two Polar products, "Genetics Premium, semester (5 months)" at $29 and "Genetics Premium, full year" at
+   $49, with the Founding member discount.
+2. Add `"genetics-semester"` and `"genetics-year"` with their Polar product ids to `POLAR_PRODUCTS` in the
+   Cloudflare Worker's settings, and deploy the Worker.
+3. Then remove `onSale: false` from `COURSES.genetics` in `assets/premium.js` and its assertion in
+   `scripts/test/genetics-build.test.mjs`, rebuild and bump `sw.js`.
+
+Until then the course is free to use in full and the Premium page shows it without a buy button.
 
 ## 7. Decisions
 
