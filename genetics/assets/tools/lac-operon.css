@@ -62,7 +62,9 @@
 .lo-op.is-no{border-color:var(--bad);} .lo-op.is-ok{border-color:var(--good);} .lo-op.is-off{opacity:.55;cursor:default;}
 .lo-ts{display:flex;flex-direction:column;gap:10px;}
 .lo-t{width:100%;border-collapse:separate;border-spacing:4px;font:700 13.5px/1.2 var(--font-ui);color:var(--ink);background:var(--ctint);border-radius:14px;padding:6px;box-sizing:border-box;}
-.lo-t caption{font:900 14px var(--font-ui);text-align:left;padding:0 0 5px 2px;} .lo-t th{font-weight:800;text-align:left;} .lo-t th[scope=col]{text-align:center;} .lo-t td{text-align:center;}
+.lo-t caption{font:900 14px var(--font-ui);text-align:left;padding:0 0 5px 2px;} .lo-t th{font-weight:800;text-align:left;} .lo-t th[scope=col]{text-align:center;} .lo-t td{text-align:center;} .lo-t th,.lo-t td{padding:1px 4px;}
+/* on a phone an answered problem keeps its tables; the verdict above them names the answer */
+.lo-below .tk2-ok-t{margin-top:4px;} .lo-below .lo-msg:has(.tk2-ok-t) ~ .lo-form .lo-ops{display:none;}
 .lo-lv{display:block;padding:6px 4px;border-radius:8px;background:#E7E9E8;color:#3D4643;font-weight:800;} .lo-lv.is-1{background:#DDF3E4;color:#14592F;} .lo-lv.is-2{background:#1B6E3C;color:#fff;}
 .lo-check{align-self:flex-start;min-width:130px;} .lo-check[hidden]{display:none;}
 .lo-msg ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;} .lo-msg .tk2-ok-t{margin:0;}
@@ -72,7 +74,7 @@
 .lo-ref p{margin:0 0 10px;} .lo-ref h3{margin:16px 0 8px;} .lo-ref .lo-lv{display:inline-block;min-width:44px;text-align:center;padding:3px 8px;}
 @media (min-width:1000px){ .ls-root .lo-scene{min-height:430px;} .tk2-qs .lo-scene{min-height:520px;} }
 @media (max-width:640px){
-  .lo-scene{border-radius:14px;}
+  .lo-scene{border-radius:14px;min-height:0;}
   .lo-bar{gap:5px;} .lo-b{padding:0 8px;font-size:14px;gap:5px;} .lo-ic{width:21px;height:14px;} .lo-ic.is-g{width:13px;} .lo-sw{display:none;} .lo-b{padding:0 11px;}
   .lo-p span{font-size:11px;letter-spacing:-.25px;} .lo-p b{font-size:16px;min-width:36px;padding:1px 3px 1px;}
 }

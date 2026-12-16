@@ -116,7 +116,7 @@
       var vw = window.innerWidth || 1024, vh = window.innerHeight || 800; if(vw >= 1000){ scene.style.height = ''; return; }
       var top = scene.getBoundingClientRect().top + (window.scrollY || 0), ph = vw < 600, two = S.st.two;
       var h = S.q ? (ph ? (two ? 480 : 372) : 560) : vh - Math.min(top, vh * 0.36) - (ph ? 92 : 64);
-      scene.style.height = clamp(Math.round(h), ph ? (S.q ? (two ? 480 : 372) : 540) : 560, ph ? 640 : 800) + 'px';
+      scene.style.height = clamp(Math.round(h), ph ? (S.q ? (two ? 480 : 372) : 540) : 560, ph ? 580 : 800) + 'px';
     }
     var REL = { lead: 0.012, I: 0.15, g1: 0.028, cap: 0.092, P: 0.128, O: 0.118, Z: 0.232, Y: 0.152, A: 0.07 }, REN = { lead: 0.012, I: 0.15, g1: 0.025, cap: 0.085, P: 0.152, O: 0.148, Z: 0.2, Y: 0.152, A: 0.06 };
     function layout(force){
@@ -156,6 +156,7 @@
       return v;
     }
     function tray(k){ var m = G.nar ? 8 : Math.max(24, G.x0), gap = G.nar ? 8 : 22, w = (G.W - 2 * m - gap) / 2; return { x: m + k * (w + gap), y: G.ty, w: w, h: G.trayH }; }
+    function slot(q, j){ return [q.x + q.w / (G.nar ? 11 : 11.5) * (j + 1) - (G.nar ? 1 : 2), q.y + q.h * 0.64 + (j % 2 ? 4 : -3)]; } // the place of protein j in its tray
     function helix(c, x0, x1, y, h, col, lite){
       var n, x, per = G.nar ? 21 : 30; c.lineWidth = 1.2; c.strokeStyle = lite; c.beginPath(); for(x = Math.ceil(x0 / 5) * 5; x <= x1; x += 5){ var d = Math.sin(x / per * PI) * h; if(Math.abs(d) > 2.5){ c.moveTo(x, y - d); c.lineTo(x, y + d); } } c.stroke();
       c.lineCap = 'round'; c.lineWidth = G.nar ? 2.2 : 2.8; c.strokeStyle = col; for(n = -1; n < 2; n += 2){ c.beginPath(); for(x = x0; x <= x1; x += 2) c.lineTo(x, y + n * Math.sin(x / per * PI) * h); c.stroke(); }
@@ -233,7 +234,7 @@
         if(on){ A.next[k] -= dt; if(A.next[k] <= 0){ A.pols[k].push({ u: 0, g: N.c[k] }); A.next[k] = c.level === 2 ? 1.05 : 3.4; } }
         A.pols[k].forEach(function(p){ p.u += dt / 3.1; if(p.u >= 1 && !p.end){ p.end = 1; A.mr.push({ x: geneX(1), y: rowY(k) - G.hh - 8, len: rlen(1), t: 0, g: p.g, ph: k }); } }); A.pols[k] = A.pols[k].filter(function(p){ return p.u < 1.12; }); if(A.pols[k].length || on) mv = true;
       });
-      A.mr.forEach(function(m){ var was = m.t; m.t += dt; [['Z', 0.35], ['Y', 0.7]].forEach(function(q){ if(was < q[1] && m.t >= q[1]){ var dead = m.g[q[0]] !== '+', n = dead ? 1 : N.res[q[0]] === 2 ? 2 : 1; for(var j = 0; j < n; j++) A.fly.push({ k: q[0], dead: dead, x0: m.x - m.len * (q[0] === 'Z' ? 0.7 : 0.25) + j * 10, y0: m.y - 18 - m.t * 14, t: -j * 0.15 }); } }); mv = true; }); A.mr = A.mr.filter(function(m){ return m.t < 1.5; });
+      A.mr.forEach(function(m){ var was = m.t; m.t += dt; [['Z', 0.35], ['Y', 0.7]].forEach(function(q){ if(was < q[1] && m.t >= q[1]){ var dead = m.g[q[0]] !== '+', n = dead ? 1 : N.res[q[0]] === 2 ? 2 : 1; for(var j = 0; j < n; j++) A.fly.push({ k: q[0], sl: dead ? 0 : Math.floor(A.n[q[0]]) + A.fly.filter(function(f){ return f.k === q[0] && !f.dead; }).length, dead: dead, x0: m.x - m.len * (q[0] === 'Z' ? 0.7 : 0.25) + j * 10, y0: m.y - 18 - m.t * 14, t: -j * 0.15 }); } }); mv = true; }); A.mr = A.mr.filter(function(m){ return m.t < 1.5; });
       A.fly.forEach(function(f){ f.t += dt / (f.dead ? 0.9 : 1.1); if(f.t >= 1 && !f.dead){ f.ok = 1; if(A.n[f.k] < A.want[f.k]) A.n[f.k] = Math.min(A.want[f.k], Math.floor(A.n[f.k]) + 1); } mv = true; }); A.fly = A.fly.filter(function(f){ return f.t < 1; });
       ['Z', 'Y'].forEach(function(k){ if(A.n[k] > A.want[k]){ A.n[k] = Math.max(A.want[k], A.n[k] - dt * 3.2); mv = true; } });
       paint(); var go = mv || runs();
@@ -260,15 +261,15 @@
       });
       A.reps.slice().sort(function(a, b){ return (a.at == null ? 0 : 1) - (b.at == null ? 0 : 1); }).forEach(function(r){ c.save(); c.globalAlpha = clamp(r.a, 0, 1) * (r.i ? ease(A.two) : 1); repressor(c, r.x, r.y, k * (G.nar ? 0.86 : 0.84), r.sup, r.ind); c.restore(); });
       A.mr.forEach(function(m){ rna(c, m.x, m.y - m.t * 14, m.len, G.nar ? 0.9 : 1.2, clamp((1.5 - m.t) * 2, 0, 1), m.ph); });
-      A.fly.forEach(function(f){ if(f.t < 0) return; var q = tray(f.k === 'Z' ? 0 : 1), u = ease(f.t), x = mix(f.x0, q.x + q.w * 0.5, u), y = mix(f.y0, q.y + q.h * 0.6, u) - Math.sin(u * PI) * 12, z = G.nar ? 0.85 : 1.05; if(f.dead){ c.save(); c.globalAlpha = 1 - f.t; dud(c, f.x0 + f.t * 8, f.y0 + f.t * 34, z); c.restore(); } else if(f.k === 'Z') enzyme(c, x, y, z); else permease(c, x, y, z); });
+      A.fly.forEach(function(f){ if(f.t < 0) return; var q = tray(f.k === 'Z' ? 0 : 1), u = ease(f.t), full = f.sl >= A.want[f.k], to = slot(q, full ? A.want[f.k] / 2 : f.sl), x = mix(f.x0, to[0], u), y = mix(f.y0, to[1], u) - Math.sin(u * PI) * 12, z = G.nar ? 0.85 : 1.05; if(f.dead){ c.save(); c.globalAlpha = 1 - f.t; dud(c, f.x0 + f.t * 8, f.y0 + f.t * 34, z); c.restore(); } else { c.save(); c.globalAlpha = full ? clamp((0.9 - f.t) * 5, 0, 1) : 1; if(f.k === 'Z') enzyme(c, x, y, z); else permease(c, x, y, z); c.restore(); } });
       [0, 1].forEach(function(i){
-        var q = tray(i), key = i ? 'Y' : 'Z', L = R[key], n = A.n[key], z = G.nar ? 0.74 : 1.02, st = q.w / (G.nar ? 11 : 11.5), l = lev(L);
+        var q = tray(i), key = i ? 'Y' : 'Z', L = R[key], n = A.n[key], z = G.nar ? 0.74 : 1.02, l = lev(L);
         txt(c, q.x + (G.nar ? 9 : 16), q.y + (G.nar ? 15 : 19), i ? 'permease' : 'β-galactosidase', { al: 'left', s: G.nar ? 13 : 15.5, w: 900 }); 
         // the tray says what it holds: the level stands once the first protein is in, or the old ones are gone
         var t = L && n < 1 ? 'rising' : n > A.want[key] + 0.5 ? 'falling' : X.LEVEL[L]; if(t !== X.LEVEL[L]) l = lev(0);
         if(!N.hide) pillT(c, q.x + q.w - (G.nar ? 5 : 16), q.y + (G.nar ? 15 : 19), t, { al: 'right', s: G.nar ? 12 : 14, bg: l.bg, fg: l.fg, st: l.st });
         if(N.hide) txt(c, q.x + q.w / 2, q.y + q.h * 0.66, '?', { s: 26, w: 900 });
-        for(var j = 0; j < Math.ceil(n); j++){ c.save(); c.globalAlpha = clamp(n - j, 0, 1); var x = q.x + st * (j + 1) - (G.nar ? 1 : 2), y = q.y + q.h * (G.nar ? 0.64 : 0.64) + (j % 2 ? 4 : -3); if(i) permease(c, x, y, z); else enzyme(c, x, y, z * 0.95); c.restore(); }
+        for(var j = 0; j < Math.ceil(n); j++){ c.save(); c.globalAlpha = clamp(n - j, 0, 1); var p = slot(q, j); if(i) permease(c, p[0], p[1], z); else enzyme(c, p[0], p[1], z * 0.95); c.restore(); }
       });
     }
 
@@ -331,7 +332,7 @@
       form.addEventListener('change', clear);
       var chk = el('button', 'tk2-btn tk2-btn-pri lo-check', 'Check'); chk.type = 'submit'; form.appendChild(chk);
       var lad = s.hints({ hints: p.hints, answer: { label: 'Show the answer', onShow: function(){ if(!q.done){ q.first = false; finish(true); } return ''; } } });
-      q.place = function(){ var on = narrow() && (!p.options || q.done); [form, msg, lad.card, lad.row, sol, act].forEach(function(x){ var h = on ? below : card; if(!x._gone && x.parentNode !== h) h.appendChild(x); }); };
+      q.place = function(){ var on = narrow() && (!p.options || q.done); var h = on ? below : card, l = (on && q.done ? [msg, form, sol, act] : [form, msg, lad.card, lad.row, sol, act]).filter(function(x){ return !x._gone; }); if(!l.every(function(x, i){ return h.children[i] === x; })) l.forEach(function(x){ h.appendChild(x); }); }; // once answered, the verdict stands right under the picture
       q.place(); q.touched = function(){ msg.innerHTML = ''; if(q.show && !q.done) q.show = false; };
       function answer(){ if(p.type === 'predict') return { Z: F.Z.get(), Y: F.Y.get() }; if(p.type === 'diploid') return { Z: [F.Z0.get(), F.Z1.get()], Y: [F.Y0.get(), F.Y1.get()] }; if(make) return S.st.c[0]; var k = ops.filter(function(l){ return l.inp.checked; })[0]; return k ? k.o.key : null; }
       form.addEventListener('submit', function(e){
