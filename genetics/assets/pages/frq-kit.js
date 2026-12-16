@@ -36,10 +36,12 @@
      any $...$ left is rendered with GenTex, and every other character is
      escaped, so a stray < in the words cannot become markup. */
   var MATH_SPLIT = /(<math[\s\S]*?<\/math>|\$\$[\s\S]+?\$\$|\$[^$]+?\$)/;
+  // Bare <i>, <b>, <em>, <strong>, <sub>, <sup> (genotypes, F2) and entities are let back in after the escape.
+  function tags(x){ return esc(x).replace(/&lt;(\/?(?:i|b|em|strong|sub|sup))&gt;/g, '<$1>').replace(/&amp;(#?\w+;)/g, '&$1'); }
   function richText(s){
     var T = typeof window !== 'undefined' && window.GenTex;
     return String(s == null ? '' : s).replace(/\\\$/g, '\u0000').split(MATH_SPLIT).map(function(x, i){
-      if(i % 2 === 0) return esc(x);
+      if(i % 2 === 0) return tags(x);
       if(x.charAt(0) === '<') return x;
       var display = x.slice(0, 2) === '$$', tex = x.slice(display ? 2 : 1, display ? -2 : -1).replace(/\u0000/g, '\\$');
       return T ? T.render(tex, { display: display }) : esc(x);
@@ -120,7 +122,7 @@
       var c = p.check, v = box.querySelector('input').value, out = box.querySelector('[role="status"]');
       var g = c.type === 'setup' ? (window.GenExpr ? window.GenExpr.gradeSetup({ setup: c.setup }, v) : { valid: false, notes: ['The checker did not load.'] }) : G.numeric(c.numeric, v);
       if(g.error) g.notes = [g.error];
-      out.textContent = !g.valid ? (g.notes[0] || 'Type a number.') : (g.correct ? 'That matches.' : 'That does not match yet.') + (g.notes && g.notes.length ? ' ' + g.notes.join(' ') : '');
+      out.innerHTML = !g.valid ? tags(g.notes[0] || 'Type a number.') : (g.correct ? 'That matches.' : 'That does not match yet.') + (g.notes && g.notes.length ? ' ' + tags(g.notes.join(' ')) : '');
       out.className = 'gen-small ' + (!g.valid ? '' : g.correct ? 'is-right' : 'is-wrong');
     }
     document.addEventListener('click', function(e){ var b = e.target.closest && e.target.closest('.gen-fq-numchk button'); if(b) go(b.closest('.gen-fq-numchk')); });

@@ -55,3 +55,9 @@ test('sets: consecutive items sharing a stimulus, authored order kept; the kind 
   assert.deepEqual(JSON.parse(JSON.stringify(g.map(x => [x.stimulus, x.items.map(i => i.id)]))), [['s', [1, 2]], [null, [3]], ['t', [4]]]);
   for (const [kind, re] of [['quantitative', /Data/], ['pedigree', /Pedigree|Family/i], ['text', /The case|Passage/]]) assert.match(Q.stimulusPanel('s', { kind, title: 'T', html: '<p>x</p>' }), re, kind);
 });
+
+test('an authored slip keeps its genotype markup; anything else stays text', () => {
+  assert.equal(Q.rich('That is <i>X<sup>A</sup>X<sup>a</sup></i>, not F<sub>2</sub>.'), 'That is <i>X<sup>A</sup>X<sup>a</sup></i>, not F<sub>2</sub>.');
+  assert.equal(Q.rich('3 < 4 <img src=x onerror=alert(1)> <i onclick="x">'), '3 &lt; 4 &lt;img src=x onerror=alert(1)&gt; &lt;i onclick=&quot;x&quot;&gt;');
+  assert.equal(Q.rich('A &times; a'), 'A &times; a');
+});

@@ -25,6 +25,9 @@
    or position (check-genetics-content enforces it). An item marked "fixed" (a
    find-the-error list, options that are a scale) is never shuffled. */
 (function(){
+  // An authored slip may hold <i>, <b>, <em>, <strong>, <sub>, <sup> (genotypes, F2) and entities; a note can also
+  // quote what the student typed, so everything is escaped first and only those bare tags are let back in.
+  function rich(x){ return esc(x).replace(/&lt;(\/?(?:i|b|em|strong|sub|sup))&gt;/g, '<$1>').replace(/&amp;(#?\w+;)/g, '&$1'); }
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function html(s){ return String(s == null ? '' : s); }   // our own authored markup (<i>, <sub>)
   function shuffle(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -280,7 +283,7 @@
       [input, unitIn].forEach(function(el){ if(el) el.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); if(el === input && unitIn && !unitIn.value.trim() && !G().readNumber(input.value || '0').unit) unitIn.focus(); else go(); } }); });
     }
 
-    function notesHtml(list){ return list && list.length ? '<ul class="gen-num-notes">' + list.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : ''; }
+    function notesHtml(list){ return list && list.length ? '<ul class="gen-num-notes">' + list.map(function(n){ return '<li>' + rich(n) + '</li>'; }).join('') + '</ul>' : ''; }
     function lockMark(input, g){ input.readOnly = true; if(!opts.exam) input.parentNode.insertAdjacentHTML('beforeend', '<span class="gen-mark ' + (g.correct ? 'ok">Correct' : 'no">Your answer') + '</span>'); }
 
     /* A calculation, as the exam's readers grade it: the setup typed as on
@@ -352,7 +355,7 @@
       if(area) area.addEventListener('blur', function(){
         if(!area.value.trim()) return;
         var fl = G().flags(SP, area.value).filter(function(f){ return !f.ok; });
-        body.querySelector('.gen-cl-flags').innerHTML = fl.length ? '<ul class="gen-num-notes">' + fl.map(function(f){ return '<li>' + esc(f.hint) + '</li>'; }).join('') + '</ul>' : '<p class="gen-small">No flags. Compare it with the full answer after you check.</p>';
+        body.querySelector('.gen-cl-flags').innerHTML = fl.length ? '<ul class="gen-num-notes">' + fl.map(function(f){ return '<li>' + rich(f.hint) + '</li>'; }).join('') + '</ul>' : '<p class="gen-small">No flags. Compare it with the full answer after you check.</p>';
       });
       check.addEventListener('click', function(){
         if(done || busy) return;
@@ -431,5 +434,5 @@
     return out;
   }
 
-  window.GenQuestions = { render: render, hydrate: hydrate, grade: grade, parseNumber: parseNumber, formatKey: formatKey, group: group, shuffle: shuffle, displayOrder: displayOrder, orderStart: orderStart, stimulusPanel: stimulusPanel };
+  window.GenQuestions = { rich: rich, render: render, hydrate: hydrate, grade: grade, parseNumber: parseNumber, formatKey: formatKey, group: group, shuffle: shuffle, displayOrder: displayOrder, orderStart: orderStart, stimulusPanel: stimulusPanel };
 })();
