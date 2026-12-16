@@ -876,6 +876,9 @@ in each tool's brief.
 | 2026-12-15 | Genetics Lac Operon | "Build the cell" accepts every chromosome that does it and says how many there are | Several genotypes give the same cell | `genMake`, `check` |
 | 2026-12-15 | Genetics Lac Operon | trp operon, attenuation and lacA mutants left out; lacA is drawn but cannot be tapped | A different idea; the notes' genotypes are I P O Z Y | Could be a second tool |
 | 2026-12-15 | Genetics Lac Operon | On a phone lacZ is labeled "β-gal" | The full word does not fit under its gene at 390 px; the tray below spells it out | `paintParts` |
+| 2026-12-15 | Genetics Lac Operon (review) | "Tell two mutations apart" never offers "no mutation" | The stem says there is one | `genTwin` |
+| 2026-12-15 | Genetics Lac Operon (review) | On a short screen the F′ row leaves out the words under its parts | They stand right above it on the chromosome; two copies did not fit | `G.tight` |
+| 2026-12-15 | Genetics Lac Operon (review) | "Show me how" switches lactose and the F′ copy off first; broken parts stay | Its steps switch them on | `startTour` |
 | 2026-12-15 | Genetics Three-Point Mapper | Two tabs: Slide the genes (map to offspring) and Read the counts (offspring to map) | They are two ideas; one screen for both was crowded | `setTab` |
 | 2026-12-15 | Genetics Three-Point Mapper | Sliding a gene re-sorts the same offspring instead of emptying the jars | The student sees the piles change, not a new sample | `classAt`, `recount` |
 | 2026-12-15 | Genetics Three-Point Mapper | The rarest pair is marked only when it is the rarest in the sample | Chance can hide it, and the label must never be wrong | `rarePair` |
