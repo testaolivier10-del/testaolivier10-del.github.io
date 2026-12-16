@@ -1,0 +1,695 @@
+{
+ "stimuli": {
+  "transposable-elements-s1": {
+   "kind": "text",
+   "title": "One element in two genes",
+   "source": "Invented sequences for practice",
+   "passage": "The same transposable element was found in two genes of a fungus. One strand of each site is shown before and after the insertion. The dots stand for 2,900 bp.<span role=\"group\" tabindex=\"0\" aria-label=\"Two sites before and after insertion\" style=\"display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace\">gene 1\nbefore  5′-GCATTCGTCCAGATTGGCAA-3′\nafter   5′-GCATTCGTCCAGATCAGGGTACTTC … GCAGTACCCTGGTCCAGATTGGCAA-3′\n\ngene 2\nbefore  5′-AATCCGTTAGCATGACCTG-3′\nafter   5′-AATCCGTTAGCATCAGGGTACTTC … GCAGTACCCTGGTTAGCATGACCTG-3′</span>In gene 1 the element sits in an exon, in codons that the protein can do without."
+  },
+  "transposable-elements-s2": {
+   "kind": "visual",
+   "title": "Spotted flowers",
+   "figure": "transposable-elements-flowers",
+   "text": "In an invented garden flower, allele <i>W</i> gives red petals. In allele <i>w</i> an element without its own transposase sits in the color gene. On another chromosome, allele <i>A</i> is a place that holds an element with a working transposase gene, and <i>a</i> is the same place without it. Assume that <i>A</i> stays where it is."
+  },
+  "transposable-elements-s3": {
+   "kind": "quantitative",
+   "title": "Two families of elements in a mold",
+   "invented": true,
+   "text": "The positions of two families of elements were mapped in a mold and again in a descendant after 300 generations. The P element is 1,800 bp long. The original R element is 5,250 bp long, and 430 bp of that is an intron.",
+   "table": {
+    "caption": "Positions of the elements, as map numbers (invented data for practice)",
+    "cols": [
+     "Family",
+     "At the start",
+     "After 300 generations"
+    ],
+    "rows": [
+     [
+      "P",
+      "3, 11, 20",
+      "3, 14, 20"
+     ],
+     [
+      "R",
+      "5, 16",
+      "5, 8, 16, 22"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-transposable-elements-1",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "transposable-elements-s1",
+   "q": "How many base pairs of gene 1 were duplicated when the element inserted?",
+   "why": {
+    "correct": "On the left, GCATTCGTCCAGAT matches the original. On the right, GTCCAGATTGGCAA matches. The overlap is GTCCAGAT: 8 bp, once before and twice after."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      6
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "14 bases match on the left, but GCATTC occurs once after the insertion. Only the part that stands on both sides was doubled."
+     },
+     {
+      "value": 9,
+      "why": "9 is the length of the inverted repeat, which belongs to the element."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-transposable-elements-2",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "transposable-elements-s1",
+   "q": "Which sequence is the inverted repeat at the ends of the element?",
+   "why": {
+    "correct": "The element starts CAGGGTACTTC and ends GCAGTACCCTG. Read the end on the opposite strand, 5′ to 3′: CAGGGTACTGC. The first nine bases agree.",
+    "options": [
+     "That is the duplicated part of gene 1. In gene 2 a different sequence stands there.",
+     "Right: the right end, AGTACCCTG, reads CAGGGTACT on the other strand.",
+     "The tenth bases do not match: T at this end, and G when the other end is read on the opposite strand.",
+     "The first G is the last base of the element, and the rest belongs to gene 1."
+    ]
+   },
+   "options": [
+    "<code style=\"white-space:nowrap\">5′-GTCCAGAT-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-CAGGGTACT-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-CAGGGTACTTC-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-GGTCCAGAT-3′</code>"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "gen-transposable-elements-3",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "transposable-elements-s1",
+   "q": "How do the two genes show which repeat belongs to the host?",
+   "why": {
+    "correct": "Whatever comes along with the element is part of it. Whatever was there before is host DNA. The duplicated 8 bp were there before, once.",
+    "options": [
+     "GTCCAGAT and GTTAGCAT share a few bases but are different.",
+     "It is 8 bp in both. The enzyme makes cuts at a fixed distance.",
+     "Right: GTCCAGAT in gene 1 and GTTAGCAT in gene 2. The element itself is the same.",
+     "Both copies start with CAGGGTACT and end with AGTACCCTG."
+    ]
+   },
+   "options": [
+    "The sequence next to the element is the same in both genes",
+    "The duplication is longer in gene 2 than in gene 1",
+    "The sequence next to the element differs between the genes",
+    "The ends of the element differ between the genes"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "gen-transposable-elements-4",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "transposable-elements-s1",
+   "q": "The element leaves gene 1 in several cell lines, and extra base pairs stay behind. Assume that they do not create a stop codon. In which lines is the normal reading frame restored after the site? Select all that apply.",
+   "why": {
+    "correct": "A footprint is a small insertion. The frame holds if its length is a multiple of 3, and 0 counts. That is why excision restores some genes and not others.",
+    "options": [
+     "8 is not a multiple of 3, so the frame is shifted.",
+     "7 leaves one base over after two codons.",
+     "Two extra codons, and then the normal frame.",
+     "5 is one codon and two bases.",
+     "The original sequence is back."
+    ]
+   },
+   "options": [
+    "Line with 8 extra base pairs",
+    "Line with 7 extra base pairs",
+    "Line with 6 extra base pairs",
+    "Line with 5 extra base pairs",
+    "Line with no extra base pairs"
+   ],
+   "correct": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "gen-transposable-elements-5",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "transposable-elements-s2",
+   "q": "A <i>ww aa</i> plant has plain white petals, and a <i>ww Aa</i> plant has spots. What happens in the spots?",
+   "why": {
+    "correct": "The <i>w</i> allele is a good gene with an extra piece in it. Remove the piece and it can work again. Each red spot is a group of cells that descend from one such event.",
+    "options": [
+     "Cells of a petal descend from one zygote. No gene comes in from outside.",
+     "Right: transposase from <i>A</i> cut it out, and the descendants can make pigment.",
+     "Transposase cuts and joins DNA. The pigment comes from the repaired color gene.",
+     "Without <i>A</i> the element would stay in the gene, and the cells would be white."
+    ]
+   },
+   "options": [
+    "The cells have received a <i>W</i> allele from a neighboring plant",
+    "The element has left the color gene in an ancestor of those cells",
+    "Transposase makes red pigment in place of the missing enzyme",
+    "The cells have lost the <i>A</i> allele that the rest of the petal has"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "gen-transposable-elements-6",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "transposable-elements-s2",
+   "q": "A true-breeding red plant without any of these transposase genes is crossed with a spotted <i>ww AA</i> plant, and the F<sub>1</sub> is selfed. What fraction of the F<sub>2</sub> has spotted flowers?",
+   "why": {
+    "correct": "The red parent is <i>WW aa</i>, so the F<sub>1</sub> is <i>Ww Aa</i>. Spots need <i>ww</i> (1/4) and at least one <i>A</i> (3/4): $\\frac{1}{4} \\times \\frac{3}{4} = \\frac{3}{16}$. The full ratio is 12 red : 3 spotted : 1 white."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Ww Aa",
+      "Ww Aa",
+      "ww A_"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "1/4 are ww. A quarter of those have no A, and they are white."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        16
+       ]
+      },
+      "why": "9/16 is the class W_ A_, which is red."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        16
+       ]
+      },
+      "why": "That is ww aa, plain white."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-transposable-elements-7",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "transposable-elements-s2",
+   "q": "One flower has a few large red patches. Another, of the same genotype, has hundreds of tiny dots. What is the difference?",
+   "why": {
+    "correct": "A spot is a clone. If the element leaves when the petal has few cells, each event colors a large area. If it leaves near the end of growth, each event colors a few cells.",
+    "options": [
+     "With <i>W</i> the petals would be red all over.",
+     "Going back would end the color in those cells and make patches smaller.",
+     "Both are <i>ww</i>. The number of copies is the same.",
+     "Right: an early cell has many descendants, a late one has few."
+    ]
+   },
+   "options": [
+    "The second flower has a working <i>W</i> allele",
+    "In the first petal the element went back into the color gene",
+    "The first plant has more copies of the color gene",
+    "The element left early in one petal and late in the other"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "gen-transposable-elements-8",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "transposable-elements-s2",
+   "q": "In one petal cell the element leaves the gene. From then on this cell and its descendants go through 7 rounds of division. How many red cells does the spot have?",
+   "why": {
+    "correct": "One cell gives 2, then 4, and so on: $2^7 = 128$ cells. So the size of a spot tells you how many divisions were left when the element moved."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      2,
+      7
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 14,
+      "why": "Each division doubles the number. Multiply by 2 seven times."
+     },
+     {
+      "value": 64,
+      "why": "64 is the number after six divisions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-transposable-elements-9",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "transposable-elements-s2",
+   "q": "A spotted <i>ww Aa</i> plant is crossed with a <i>ww aa</i> plant. Among 4,000 offspring, 3 are solid red. What is the best explanation?",
+   "why": {
+    "correct": "The same event in a different cell has a different result. In a petal cell it gives a spot. In the line of cells that leads to eggs or pollen it gives a new, heritable red allele.",
+    "options": [
+     "<i>A</i> supplies transposase. <i>ww Aa</i> plants are spotted.",
+     "Right: such a gamete carries a working color gene, and the whole offspring is red.",
+     "Petal cells do not form gametes, so their change is not passed on.",
+     "Both parents have the same <i>w</i> allele, and <i>w/w</i> offspring are not red."
+    ]
+   },
+   "options": [
+    "Allele <i>A</i> makes petals red when it is inherited alone",
+    "The element left the gene in cells that formed gametes",
+    "The element left the gene in petal cells of the parent",
+    "Two recessive alleles complemented each other"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "gen-transposable-elements-10",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "transposable-elements-s3",
+   "q": "How does family P move?",
+   "why": {
+    "correct": "Look at the old place. Position 11 was lost when position 14 was gained. Family R kept 5 and 16 and added 8 and 22.",
+    "options": [
+     "Then position 11 would still be filled, and there would be four copies.",
+     "Crossing over trades matching parts. It does not move a sequence to a new position.",
+     "Conjugation is found in bacteria. And a new arrival would not empty position 11.",
+     "Right: position 11 is empty and position 14 is new, so the number stays at three."
+    ]
+   },
+   "options": [
+    "By copy and paste, through RNA",
+    "By crossing over between the homologs",
+    "By conjugation with another mold",
+    "By cut and paste, with transposase"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "gen-transposable-elements-11",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "transposable-elements-s3",
+   "q": "How long is the R element at position 8, if it was inserted in full?",
+   "why": {
+    "correct": "R moves through RNA. Splicing removes the intron, and reverse transcriptase copies what is left: $5250 - 430 = 4820$ bp."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      5250,
+      430
+     ]
+    },
+    "unit": "bp",
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 5250,
+      "why": "That is the length of the original. The new copy was made from RNA, and the intron had been spliced out."
+     },
+     {
+      "value": 430,
+      "why": "That is the length of the intron, the part that is missing from the new copy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-transposable-elements-12",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "transposable-elements-s3",
+   "q": "The mold is grown with a drug that blocks reverse transcriptase. What do you expect?",
+   "why": {
+    "correct": "Each family depends on its own enzyme. Blocking the copy of RNA into DNA stops the retrotransposon and leaves the DNA transposon alone.",
+    "options": [
+     "Right: P needs transposase, and R needs reverse transcriptase.",
+     "P never passes through RNA, so the drug has no effect on it.",
+     "The drug blocks the making of new copies. Nothing removes the old ones.",
+     "P uses transposase, which cuts and joins DNA."
+    ]
+   },
+   "options": [
+    "P goes on moving, and R gets no new copies",
+    "R goes on moving, and P gets no new positions",
+    "R elements are cut out of positions 5 and 16",
+    "Both families stop moving"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-transposable-elements-13",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "transposable-elements-s3",
+   "q": "The R element at position 5 has a frameshift in its reverse transcriptase gene. Later, new copies with the same frameshift appear. How is that possible?",
+   "why": {
+    "correct": "The broken element still makes RNA. If a working copy elsewhere supplies the enzyme, that RNA can be turned into DNA and inserted. <i>Ds</i> depends on <i>Ac</i> in a similar way.",
+    "options": [
+     "Its RNA is intact and has one changed place. New copies need that RNA.",
+     "Transposase recognizes the ends of its own family. And it would move the element, not copy it.",
+     "Right: the enzyme can act on RNA from another copy, as <i>Alu</i> uses the enzymes of <i>L1</i>.",
+     "Codons after the shift are wrong, and the protein usually ends early."
+    ]
+   },
+   "options": [
+    "It moves as DNA, since its RNA is damaged",
+    "It is moved to new positions by the transposase of family P",
+    "It uses the reverse transcriptase made by the R element at 16",
+    "A frameshift does not affect an enzyme"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "gen-transposable-elements-14",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The human genome has about 1.1 million <i>Alu</i> elements of about 300 bp each. What percent of the 3.1 × 10<sup>9</sup> bp is that?",
+   "why": {
+    "correct": "$1.1 \\times 10^6 \\times 300 = 3.3 \\times 10^8$ bp, and $\\frac{3.3 \\times 10^8}{3.1 \\times 10^9} = 0.106$. About 11% of the genome is one short element. All protein-coding sequence together is below 2%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          1100000.0,
+          300
+         ]
+        },
+        3100000000.0
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 0.035,
+      "why": "That leaves out the 300 bp: you divided the number of elements by the length of the genome."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-transposable-elements-15",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "About 1 child in 20 is born with a new <i>Alu</i> insertion. A family has three children. What is the chance that at least one of them has a new insertion? Treat births as independent.",
+   "why": {
+    "correct": "None has one: $\\left(\\frac{19}{20}\\right)^3 = 0.857$. At least one: $1 - 0.857 = 0.143$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atLeastOne",
+     "args": [
+      "1/20",
+      3
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.15,
+      "why": "Adding counts families with two such children twice. Use 1 minus the chance of none."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        "1/20",
+        3
+       ]
+      },
+      "why": "That is the chance that all three have one."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        "19/20",
+        3
+       ]
+      },
+      "why": "That is the chance that none of them has one. Subtract it from 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-transposable-elements-16",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A boy has hemophilia A. His factor VIII gene has an <i>L1</i> element in an exon. Neither his mother nor his mother's parents have it there. What is the best explanation?",
+   "why": {
+    "correct": "A new mutation explains a condition that is absent from both parents. Cases like this, reported in 1988, showed that human <i>L1</i> elements still move.",
+    "options": [
+     "The gene is on the X chromosome, and a son gets his X from his mother.",
+     "<i>L1</i> moves by copying its RNA. The source element stays where it was.",
+     "She was tested and does not have it. And he shows the X that she did pass on.",
+     "Right: this is a new insertion, and the rest of his family never had it."
+    ]
+   },
+   "options": [
+    "His father passed on the changed gene",
+    "An <i>L1</i> element was cut out of another gene and pasted into this one",
+    "His mother carries the insertion on the X that she did not pass on",
+    "A new insertion in his mother's germ line or in the early embryo"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "gen-transposable-elements-17",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two <i>Alu</i> elements lie 9,000 bp apart on one chromosome and point the same way. Homologs pair out of register, and a crossover takes place between the first <i>Alu</i> of one and the second <i>Alu</i> of the other. What are the products?",
+   "why": {
+    "correct": "Nearly identical sequences at different places can mislead the pairing. The segment between them is then deleted from one product and doubled in the other. Such events cause some inherited conditions.",
+    "options": [
+     "Right: this is unequal crossing over, with the repeats as the matching parts.",
+     "What one product loses, the other gains.",
+     "That is the result of a crossover between matching copies, in register.",
+     "An inversion forms when two copies on one chromosome point in opposite directions and recombine."
+    ]
+   },
+   "options": [
+    "One chromosome without the 9,000 bp, and one with them twice",
+    "Two chromosomes that have each lost the 9,000 bp between the copies",
+    "Two chromosomes with the normal order and length",
+    "One chromosome with the 9,000 bp turned around"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-transposable-elements-18",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "multi",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which of these elements need an enzyme from another element in order to move? Select all that do.",
+   "why": {
+    "correct": "Ask what the element codes for. Elements that lost their enzyme, or never had one, depend on relatives.",
+    "options": [
+     "It has the ends but no working transposase gene.",
+     "It codes for its own transposase.",
+     "It codes for no protein and uses the enzymes of <i>L1</i>.",
+     "It codes for its own reverse transcriptase.",
+     "It makes what it needs. Other genes, such as one for drug resistance, only travel along."
+    ]
+   },
+   "options": [
+    "<i>Ds</i> in corn",
+    "<i>Ac</i> in corn",
+    "<i>Alu</i> in humans",
+    "A complete <i>L1</i> in humans",
+    "A bacterial transposon with a working transposase gene"
+   ],
+   "correct": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "gen-transposable-elements-19",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "order",
+   "practice": "6",
+   "level": "recall",
+   "diff": 1,
+   "q": "Put the steps by which a retrotransposon makes a new copy in order.",
+   "why": {
+    "correct": "DNA to RNA to DNA. The old copy is untouched, so each round adds one."
+   },
+   "options": [
+    "The element is transcribed into RNA",
+    "Its introns, if it has any, are spliced out",
+    "Reverse transcriptase makes DNA from the RNA",
+    "The DNA is inserted at a new place in a chromosome"
+   ]
+  },
+  {
+   "id": "gen-transposable-elements-20",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A gene for resistance to an antibiotic sits in a transposon on a bacterial chromosome. Within a year, unrelated species in the same hospital have it. What is the most likely route?",
+   "why": {
+    "correct": "A transposon makes a gene mobile within a genome. Once it lands on a plasmid that can transfer itself, the gene can travel between species.",
+    "options": [
+     "Antibiotics select cells that are already resistant. The same whole gene would not arise again and again.",
+     "Right: transposons move within a cell, and plasmids move between cells.",
+     "Transposase moves DNA within a cell. Going to another cell needs a plasmid, a phage or free DNA.",
+     "Bacteria have no meiosis."
+    ]
+   },
+   "options": [
+    "The antibiotic caused the same mutation in each of the bacterial species",
+    "The transposon moved to a plasmid, and conjugation spread the plasmid",
+    "The transposon jumped directly from one species to another",
+    "The species mated and exchanged whole chromosomes by meiosis"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "gen-transposable-elements-21",
+   "unit": "mutation-repair-cancer",
+   "topic": "transposable-elements",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "About 1 birth in 20 brings a new <i>Alu</i> insertion. Why do few of them cause a condition?",
+   "why": {
+    "correct": "Less than 2% of the genome is protein-coding. A random insertion usually misses it. Those in an exon or at a splice site are the dangerous ones.",
+    "options": [
+     "Their insertion does make a duplication. And its absence would not remove them.",
+     "<i>Alu</i> codes for no protein, and an insertion in an exon usually breaks the gene.",
+     "Right: exons are a small part of the genome.",
+     "<i>Alu</i> has no transposase, and its copies are not cut out."
+    ]
+   },
+   "options": [
+    "Most are lost because they lack a target site duplication",
+    "Most land in exons but code for a useful protein",
+    "Most land between genes or in introns",
+    "Most are removed again by transposase"
+   ],
+   "correct": 2
+  }
+ ]
+}

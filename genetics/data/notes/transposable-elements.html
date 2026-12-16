@@ -1,0 +1,52 @@
+<p>Mendel's wrinkled peas are wrinkled because something jumped. Round peas have a working gene for an enzyme that builds branched starch. In the wrinkled allele, an extra piece of about 800 base pairs sits inside that gene. It looks like a transposable element, a stretch of DNA that can move to a new place. Your own genome is about 45% such elements and their remains. Less than 2% codes for protein.</p>
+
+<h2>DNA that moves</h2>
+<p>A <b>transposable element</b>, or transposon, is a DNA sequence that can insert itself, or a copy of itself, elsewhere in the genome. It needs no matching sequence at the new place. There are two ways to do it.</p>
+<figure id="fig-ways" data-fig="transposable-elements-two-ways"><figcaption>The test is the old place. Is it empty after the move, or still filled?</figcaption></figure>
+<ul>
+<li><b>DNA transposons</b> cut and paste. Their enzyme, <b>transposase</b>, binds the two ends of the element, cuts it out and joins it to a new site. The ends are <b>inverted repeats</b>: the sequence at one end is the same as at the other end, read on the opposite strand.</li>
+<li><b>Retrotransposons</b> copy and paste through RNA. The element is transcribed, and <b>reverse transcriptase</b> makes DNA from that RNA. The DNA is inserted at a new site, and the old copy stays. So their numbers grow.</li>
+</ul>
+<p>An experiment from 1985 proved the RNA step. Jef Boeke and others put an intron into a yeast element called Ty. After it had moved, the new copies had no intron. Introns are removed from RNA, so the element had passed through RNA.</p>
+
+<h2>The mark of an insertion</h2>
+<p>The enzyme cuts the two strands of the target a few base pairs apart. When the gaps are filled, those few base pairs stand on both sides of the element. This is the target site duplication. It belongs to the host DNA and differs from place to place. The inverted repeats belong to the element and are the same everywhere.</p>
+<figure id="fig-dup" data-fig="transposable-elements-duplication"><figcaption>A short target, doubled. Real targets are often 8 bp long in plants.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: find the two repeats.</b> Below is a site before and after an insertion. Which bases are the duplication, and which are the inverted repeats?</p>
+<span role="group" tabindex="0" aria-label="Sequence before and after insertion" style="display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">before  5′-TTGACCTAAGGGTCA-3′
+after   5′-TTGACCTAAGCACTGTC … GACAGTGCTAAGGGTCA-3′</span>
+<p><b>1. Match the left side.</b> Both start TTGACCTAAG. After that they differ, so the element starts with CACTGTC.</p>
+<p><b>2. Match the right side.</b> Both end with CTAAGGGTCA. The element ends just before it, with GACAGTG.</p>
+<p><b>3. Find the overlap.</b> CTAAG is in both matched parts. It occurs once before and twice after. The duplication is 5 bp.</p>
+<p><b>4. Compare the ends of the element.</b> Read GACAGTG on the other strand, 5′ to 3′: CACTGTC. That is the same as the start. The inverted repeats are the 7 bp shown.</p>
+</div>
+
+<h2>Two elements in corn: <i>Ac</i> and <i>Ds</i></h2>
+<p>In the 1940s Barbara McClintock studied corn kernels with colored spots on a pale background. She worked out that a piece of chromosome had moved into a color gene and, in some cells, out again. She received the Nobel Prize in 1983.</p>
+<p>Two related elements, <b><i>Ac</i> and <i>Ds</i></b>, are behind it. <i>Ac</i> is about 4,600 bp long and codes for transposase. It is autonomous: it can move by itself. Many <i>Ds</i> elements are <i>Ac</i> elements with a piece missing. They have the ends and no enzyme. <i>Ds</i> moves only if an <i>Ac</i> somewhere in the genome supplies the transposase.</p>
+<p>Put <i>Ds</i> in a color gene and the kernel is pale. Add <i>Ac</i>, and <i>Ds</i> leaves the gene in some cells while the kernel grows. Each such cell and its descendants make color again: a spot. An early departure gives a large spot, a late one a small spot.</p>
+<div class="worked">
+<p><b>Worked problem: count the <i>Ac</i> elements.</b> A corn plant is homozygous for a color gene with <i>Ds</i> in it and has spotted kernels. It is crossed to a plant with the same color alleles and no <i>Ac</i>. The kernels are 151 spotted and 49 pale. How many <i>Ac</i> elements did the spotted plant have?</p>
+<p><b>1. What makes a pale kernel?</b> All the kernels have <i>Ds</i> in both copies of the gene. A pale one received no <i>Ac</i>.</p>
+<p><b>2. One <i>Ac</i></b> goes to half the gametes: 1 spotted : 1 pale. That does not fit.</p>
+<p><b>3. Two unlinked <i>Ac</i> elements:</b> a gamete misses both with chance $\frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$. So 3 spotted : 1 pale, or 150 : 50 of 200. This fits.</p>
+</div>
+
+<h2>What an element does to a gene</h2>
+<ul>
+<li><b>Insertion in an exon</b> usually destroys the gene. Two of 240 people with hemophilia A in a 1988 study had a new piece of a human element in the gene for factor VIII.</li>
+<li><b>Excision</b> can restore the gene. Often a few base pairs of the duplication stay behind, a footprint. If their number is not a multiple of 3, the frame stays shifted.</li>
+<li><b>Two copies can recombine.</b> Elements of one family are nearly identical. A crossover between copies at different places deletes or duplicates the DNA between them.</li>
+</ul>
+
+<h2>Elements in people and in bacteria</h2>
+<p>Two families are still active in humans. <i>L1</i> is about 6,000 bp long and codes for reverse transcriptase. There are over 500,000 copies, and fewer than 100 are intact. <i>Alu</i> is about 300 bp long, has over a million copies and codes for nothing. It uses the enzymes of <i>L1</i>. About 1 child in 20 is born with a new <i>Alu</i> insertion. Nearly all are harmless, because most of the genome is not genes.</p>
+<p>In bacteria, transposons often carry genes for resistance to antibiotics. They hop from the chromosome to a plasmid, and conjugation takes the plasmid to other cells. And sometimes a host puts an element to work: the enzymes that cut and join your antibody genes very likely descend from a transposase.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the two repeats.</b> Inverted repeats are the ends of the element. The duplication lies outside it, in host DNA, and reads the same way on both sides.</li>
+<li><b>Thinking that all elements leave.</b> Retrotransposons stay and send copies.</li>
+<li><b>Calling spots a mixture of two genotypes from the parents.</b> The spots come from changes in body cells during growth.</li>
+</ul>

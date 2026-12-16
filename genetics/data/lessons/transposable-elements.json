@@ -1,0 +1,72 @@
+{
+ "topic": "transposable-elements",
+ "hook": "Why is a wrinkled pea wrinkled? Mendel could not have guessed. About 800 extra base pairs sit inside a starch gene, and they look like a piece of DNA that moves around in the genome. Nearly half of your own DNA has a history like that.",
+ "prereq": [
+  {
+   "q": "One G is added to an exon. What happens to the codons after it?",
+   "options": [
+    "They are read in a new frame",
+    "One of them changes",
+    "None of them changes"
+   ],
+   "correct": 0,
+   "why": "One added pair is not a multiple of 3.",
+   "review": "point-mutations"
+  },
+  {
+   "q": "Where are introns removed?",
+   "options": [
+    "From RNA",
+    "From DNA",
+    "From the finished protein"
+   ],
+   "correct": 0,
+   "why": "Splicing acts on the transcript. The gene keeps its introns.",
+   "review": "rna-processing"
+  }
+ ],
+ "figure": {
+  "figure": "transposable-elements-two-ways",
+  "caption": "After cut and paste the old place is free. After copy and paste it is still filled."
+ },
+ "chain": [
+  {
+   "cause": "An element inserts in a color gene",
+   "effect": "the gene is broken, and the tissue is pale"
+  },
+  {
+   "cause": "An element elsewhere in the genome makes transposase",
+   "effect": "the first element can be cut out of the gene"
+  },
+  {
+   "cause": "It leaves the gene in one cell of a growing petal or kernel",
+   "effect": "that cell and all its descendants make color: a spot"
+  },
+  {
+   "cause": "It leaves in a cell that forms gametes",
+   "effect": "the restored gene is inherited, and offspring are colored all over"
+  }
+ ],
+ "ideas": [
+  "<b>DNA transposons</b> cut and paste with transposase. <b>Retrotransposons</b> copy and paste through RNA.",
+  "To tell them apart, look at the old place: empty or still filled.",
+  "<b>Inverted repeats</b> are the ends of the element. The <b>target site duplication</b> is host DNA outside it.",
+  "<i>Ds</i> needs <i>Ac</i>, and <i>Alu</i> needs <i>L1</i>. The enzyme can come from another element.",
+  "A footprint of 3, 6 or 0 bp keeps the reading frame. Other lengths shift it."
+ ],
+ "misconception": {
+  "wrong": "When a transposon leaves a gene, the gene is always as good as new.",
+  "right": "A few base pairs of the duplicated target often stay. If their number is not a multiple of 3, the frame is shifted and the gene stays broken."
+ },
+ "check": [
+  "gen-transposable-elements-1",
+  "gen-transposable-elements-3",
+  "gen-transposable-elements-10",
+  "gen-transposable-elements-11",
+  "gen-transposable-elements-14",
+  "gen-transposable-elements-18",
+  "gen-transposable-elements-19",
+  "gen-transposable-elements-21"
+ ],
+ "summary": "Transposable elements are DNA that moves. DNA transposons are cut out and pasted by transposase, and retrotransposons are copied through RNA. Both leave a short duplication of the target. An element can break a gene, leave it again with a footprint, or cause deletions by recombining with a relative. In humans <i>L1</i> and <i>Alu</i> still make new copies, and most of them do no harm."
+}
