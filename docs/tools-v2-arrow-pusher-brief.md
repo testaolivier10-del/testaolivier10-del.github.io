@@ -469,7 +469,13 @@ just breadth").
   drawn states are matched only against molecules.js records, never against library problems (so a layout does not
   depend on which problems were opened before); the "2° C⁺: borderline" note is not given for a benzylic or allylic
   cation; on a phone, two small species that reach the board's largest scale spread apart (up to 2.4 bonds) to fill
-  the board; `view.open`, `view.go`, `view.hold` for the sweep.
+  the board; names on the board are placed with room for text a few per cent larger than first measured (11.5 px
+  names render at 12 px after the first layout in Chromium at 430 px), and placed again on the next frame if one grew;
+  `view.open`, `view.go`, `view.hold` for the sweep.
+- Sweep: `--all` runs every problem of every pool inside the page (open, every state, the first arrow of each
+  concerted step held; one frame per state, so it measures what a person sees), about 7,400 states per width;
+  `--shard i/n` and `--ids a,b` narrow it. The default run (the first problem of every type, dragged by mouse) and the
+  rest of the sweep are unchanged.
 - `push-board.js` (shared, two lines): the card fit counts the letters of a CH₃ on a ring (it skipped every atom next to
   a ring, so a ring's CH₃ crossed its card edge); a group drawn as one label (iPr, tBu) no longer throws when its
   letters do not fit at 11 px. Resonance's sweep rerun.
