@@ -1,10 +1,10 @@
-import json,os,shutil
-R='/tmp/genetics-preview/'; P='/tmp/pack/site/'
+import json,os,shutil,urllib.parse
+R=os.environ.get('PREVIEW_DIR','/tmp/genetics-preview')+'/'; P='/tmp/pack/site/'
 shutil.rmtree(P,ignore_errors=True)
 for f in json.load(open('/tmp/look/need.json')):
     if f in('index.html',): continue
     os.makedirs(os.path.dirname(P+f) or P,exist_ok=True); shutil.copy(R+f,P+f)
-open(P+'index.html','w').write('''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Genetics preview: Chapter 2</title><meta name="claude:search" content="Preview of a college genetics course chapter on Mendel, probability and chi-square: notes, interactive lessons, practice questions, exams and a cross tool."><meta name="viewport" content="width=device-width"><script>location.replace('genetics/index.html')</script></head><body><p><a href="genetics/index.html">Open the Genetics preview</a></p></body></html>''')
+open(P+'index.html','w').write('''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Genetics preview: full course</title><meta name="claude:search" content="Private preview of the LevlPrep college genetics course: 12 chapters of notes, lessons, practice, tests and eight interactive tools."><meta name="viewport" content="width=device-width"><script>location.replace('genetics/index.html')</script></head><body><p><a href="genetics/index.html">Open the Genetics preview</a></p></body></html>''')
 print(sum(len(x[2]) for x in os.walk(P)))
 import re
 SH='''<script>(function(){var R=new URL("%s",location.href).pathname;window.__R=R;
@@ -21,7 +21,10 @@ for d,_,fs in os.walk(P):
     for x in fs:
         q=os.path.join(d,x); rel='../'*(os.path.relpath(q,P).count('/')) or './'
         if x.endswith('.html') and q!=P+'index.html':
-            s=open(q).read(); s=re.sub(r'((?:src|href)=")/(?!/)',lambda m:m[1]+rel,s)
+            s=open(q).read()
+            # figures go inside their page: fewer files to publish
+            s=re.sub(r'src="(?:\.\./|/genetics/)?figures/([a-z0-9-]+\.svg)"',lambda m:'src="data:image/svg+xml,'+urllib.parse.quote(open(R+'genetics/figures/'+m[1]).read(),safe="/:=;,()' ")+'"',s)
+            s=re.sub(r'((?:src|href)=")/(?!/)',lambda m:m[1]+rel,s)
             s=re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>','',s)
             s=re.sub(r'(<head[^>]*>)',lambda m:m[1]+SH%rel,s,count=1); open(q,'w').write(s)
         elif x.endswith('.css'):
@@ -34,3 +37,8 @@ for d,_,fs in os.walk(P):
             t=re.sub(r'location\.(assign|replace)\(((?:[^()]|\([^()]*\))+)\)',r'location.\1(window.__F(\2))',s)
             t=re.sub(r'location\.href = ([^;=}][^;}]*?)(?=[;}])',r'location.href = window.__F(\1)',t)
             if t!=s: open(q,'w').write(t); print(x, len(re.findall('__F',t)))
+
+# the old path page sends people to the course home by absolute address
+q=P+'genetics/path.html'
+if os.path.exists(q):
+    s=open(q).read().replace('"/genetics/" + location','"index.html" + location').replace('url=/genetics/"','url=index.html"'); open(q,'w').write(s)
