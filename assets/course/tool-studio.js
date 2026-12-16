@@ -776,11 +776,18 @@
         // The Check that had focus is gone: focus the takeaway, so a screen reader reads it next.
         if(d && inDock){ var t = doneW.querySelector('.ls-task-t'); if(t) try{ t.focus({ preventScroll: true }); }catch(e){} }
         // a phone stacks the side panel above the picture: a finish made on the picture puts the card out of view,
-        // so bring its head (and its Next) up to the top of the screen
-        if(d && root.classList.contains('ls-phone')) setTimeout(function(){
-          var r = doneW.getBoundingClientRect();
-          if(!doneW.hidden && r.top < 0) window.scrollBy({ top: r.top - 12, behavior: reduced() ? 'auto' : 'smooth' });
-        }, 80);
+        // so bring its head (and its Next) up to the top of the screen. A tool may still be scrolling its picture into
+        // view (smooth), which would carry the card off again: check once now and again when the page stops scrolling
+        // (scrollend, or a timed check where the browser has no scrollend).
+        if(d && root.classList.contains('ls-phone')){
+          var cardUp = function(){
+            var r = doneW.getBoundingClientRect();
+            if(!doneW.hidden && doneBy[key()] === d && r.top < 0) window.scrollBy({ top: r.top - 12, behavior: reduced() ? 'auto' : 'smooth' });
+          }, settle = function(){ clearTimeout(settleT); settleT = setTimeout(cardUp, 40); }, settleT = 0;
+          setTimeout(cardUp, 80);
+          window.addEventListener('scrollend', settle);
+          setTimeout(function(){ window.removeEventListener('scrollend', settle); cardUp(); }, 900);
+        }
       }
       return s;
     };
@@ -1186,6 +1193,9 @@
           clearTimeout(fitRevT);
           fitRevT = setTimeout(function(){
             if(window.scrollY > 4 || Date.now() > fitRevUntil) return;
+            // a tool whose question waits under a tall picture of data shows its own cue ([data-ls-qcue], "Question
+            // below"): the student sees the data first and goes down when ready, instead of being carried past it
+            if(shown(root.querySelector('[data-ls-qcue]:not([hidden])'))) return;
             var t = answerEl() || Array.prototype.filter.call(dockBody.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=range]):not([type=search]), select, textarea'), function(el){ return shown(el) && !el.closest('details:not([open])'); })[0];
             if(!t) return;
             if(t.type === 'radio' && t.name){ var g = Array.prototype.filter.call(dockBody.querySelectorAll('input[type=radio]'), function(r){ return r.name === t.name && shown(r); }); if(g[1]) t = g[1]; }
@@ -1449,7 +1459,7 @@
     [200, 900, 1800].forEach(function(t){ setTimeout(function(){ queueTidy(true); }, t); });
 
     /* The worked solution opens by itself when a quiz problem ends: a
-       .bt-solution (or [data-ls-solution]) put in Why while a quiz shows.
+       .bt-solution (or [data-ls-solution]) put in Explanation while a quiz shows.
        opts.autoSolution false turns it off. */
     var solLast = '';
     if(window.MutationObserver && opts.autoSolution !== false) new MutationObserver(function(recs){

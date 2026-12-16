@@ -385,7 +385,7 @@
     // Tool Studio (docs/tools-calm.md; bio-tools.js studioSim)
     studio: { sim: true, live: '.pg-explain li', dock: ['.os-play', '.bt-modes', '@primary'], views: [{ sel: '.pg-graphs', label: 'Growth curves' }],
       hint: { target: '.os-play .btn-press', text: 'Press Play the years' },
-      // A short caption (the full working is under Why): where the population is now.
+      // A short caption (the full working is under Explanation): where the population is now.
       caption: function(g){
         var K = g.$('#pg-model-log') && g.$('#pg-model-log').checked ? g.ro(2) : '';
         return T.esc('Year ' + g.ro(0) + ': N = ' + g.ro(1) + (K ? ' of K = ' + K : '') + '. Change a setting and play again.');

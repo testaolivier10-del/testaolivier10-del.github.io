@@ -120,7 +120,7 @@
     var k = keepGoing(q);
     if(!k.lesson && !k.term) return '';
     return '<p class="tquiz__next"><span class="tquiz__next-k">Keep going</span>' +
-      (k.lesson ? '<a href="' + esc(k.lesson.href) + '">Lesson: ' + esc(k.lesson.name) + '</a>' : '') +
+      (k.lesson ? '<a href="' + esc(k.lesson.href) + '">Read the lesson: ' + esc(k.lesson.name) + '</a>' : '') +
       (k.term ? '<a href="' + esc(k.term.href) + '">Glossary: ' + esc(k.term.name) + '</a>' : '') +
     '</p>';
   }
@@ -271,7 +271,7 @@
                   var l = r.next && r.next.lesson;
                   if(l && seen[l.href]) l = null; else if(l) seen[l.href] = 1;
                   return '<li>' + r.prompt +
-                    (l ? ' <a class="tquiz__missed-go" href="' + esc(l.href) + '">' + esc(l.name) + ' lesson</a>' : '') +
+                    (l ? ' <a class="tquiz__missed-go" href="' + esc(l.href) + '">Read the lesson: ' + esc(l.name) + '</a>' : '') +
                     '</li>';
                 }).join('') +
               '</ul>'

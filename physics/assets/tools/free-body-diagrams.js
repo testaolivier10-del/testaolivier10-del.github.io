@@ -500,7 +500,7 @@
     function tell(){ /* the caption already carries the tapped force */ }
 
     /* Tool Studio: the picture on the stage; scene, sliders, Run and
-       Components in the dock; Newton's law in Why; settings and the force
+       Components in the dock; Newton's law in Explanation; settings and the force
        table in Details. */
     function studio(pane, s){
       LS = s;

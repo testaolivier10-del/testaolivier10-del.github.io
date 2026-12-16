@@ -203,11 +203,22 @@
     var b = el('button', 'tk2-more', '<svg class="tk2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>More below</span>');
     b.type = 'button'; b.hidden = true;
     st.appendChild(b);
+    /* On a phone or tablet the side panel (the question) comes after that natural height stage, and can start a whole
+       screen down: while its head is below the screen, "Question below" floats at the foot of the screen (on entering
+       Test yourself and on every new question). The picture stays first, since the question needs it. */
+    var qb = el('button', 'tk2-more tk2-qcue', '<svg class="tk2-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>Question below</span>'), dk = s.dockEl;
+    qb.type = 'button'; qb.hidden = true; qb.setAttribute('data-ls-qcue', '');
+    s.root.appendChild(qb);
+    qb.addEventListener('click', function(){ window.scrollBy({ top: dk.getBoundingClientRect().top - 8, behavior: K.reduced() ? 'auto' : 'smooth' }); });
     var q = 0;
     function paint(){
       q = 0;
       var cs = getComputedStyle(sb), more = cs.overflowY !== 'visible' && cs.display !== 'none' && sb.scrollHeight - sb.scrollTop - sb.clientHeight > 16;
       if(b.hidden === more){ b.hidden = !more; st.classList.toggle('tk2-scrolls', more); }
+      var r = dk && dk.getBoundingClientRect(), R = s.root,
+        below = !!r && r.height > 0 && r.top > innerHeight - 64 && innerWidth < 1000 && R.getAttribute('data-mode') === 'quiz' &&
+          !R.classList.contains('tk2-qs') && !R.classList.contains('is-sheet') && !st.classList.contains('is-big');
+      if(qb.hidden === below) qb.hidden = !below;
     }
     function queue(){ if(!q) q = requestAnimationFrame(paint); }
     sb.addEventListener('scroll', queue, { passive: true });
@@ -220,6 +231,7 @@
     }
     if(window.MutationObserver) new MutationObserver(queue).observe(s.root, { attributes: true, attributeFilter: ['data-mode', 'class'] });
     window.addEventListener('resize', queue);
+    window.addEventListener('scroll', queue, { passive: true });
     queue();
   }
 

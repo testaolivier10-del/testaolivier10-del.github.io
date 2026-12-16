@@ -1029,7 +1029,7 @@
     }
     s.add('dock', dock, only);
     // The "Start here" cue reads as the first line of Why.
-    // Standard frame: the cue is the task's one line on what to do (so it is not repeated in Why).
+    // Standard frame: the cue is the task's one line on what to do (so it is not repeated in Explanation).
     var cueEl = pane.querySelector('.bt-cue');
     if(std){
       if(cueEl) cueEl.hidden = true;

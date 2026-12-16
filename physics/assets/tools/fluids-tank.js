@@ -574,7 +574,7 @@
     P1in.addEventListener('input', P1show); sl.P1.el.querySelectorAll('.bt-step').forEach(function(b){ b.addEventListener('click', P1show); }); P1show();
 
     /* Tool Studio: the tank and the graph on the stage; scene, fluid and the
-       scene's controls in the dock; the reasoning in Why; numbers in Details. */
+       scene's controls in the dock; the reasoning in Explanation; numbers in Details. */
     function studio(pane, s){
       LS = s;
       T.studioPane(pane, s, { stage: [view], dock: [dock], why: [host.querySelector('.ft-say')], details: [] });

@@ -21,7 +21,7 @@
    each curve, the named areas.
 
    Test yourself: a step drill like ApMicroTools.drill (seeded, first try
-   recorded as graph-studio:<context>:<step>, worked solution in Why, Keep
+   recorded as graph-studio:<context>:<step>, worked solution in Explanation, Keep
    going). The graph is remounted for each rubric point (labels, shift, E2,
    line, point, shade) so only that point's controls are live, and the rubric
    strip on the stage ticks each point as a reader scores it. The PPC and

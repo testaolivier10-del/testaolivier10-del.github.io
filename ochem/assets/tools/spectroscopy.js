@@ -1292,12 +1292,12 @@
      With the studio on (registry `studio: true`), the same elements move into
      the calm frame. Read a spectrum: one spectrum at a time on the stage (IR,
      or the NMR beside the structure), chosen in the dock with the compounds;
-     the band or signal you tapped in the caption and in Why; every band and
+     the band or signal you tapped in the caption and in Explanation; every band and
      signal as tables, and the degrees of unsaturation, in Details. Identify
      it: both spectra on the stage with the formula and counts as pills, the
      four candidates (or Draw it) in the dock, the answer and its peak by peak
-     reasoning in Why, the peak lists in Details. Reference: the band and zone
-     charts on the stage, the formula box in the dock, its working in Why. */
+     reasoning in Explanation, the peak lists in Details. Reference: the band and zone
+     charts on the stage, the formula box in the dock, its working in Explanation. */
   var studio = window.OchemStudio || null, ls = null;
   if(studio){
     var Kit = window.OchemStudioKit;
@@ -1392,7 +1392,7 @@
   function studioPredict(){
     if(!ls) return;
     markAxisTitle(document.getElementById('spIR'));
-    // The tapped band's note is the caption; its sentence is in Why too.
+    // The tapped band's note is the caption; its sentence is in Explanation too.
     var old = ls.whyPeak.querySelector('.sp-ls-irnote'); if(old) old.remove();
     var irP = document.querySelector('#spIRNote > p.sp-linknote');
     if(irP){ irP.classList.add('sp-ls-irnote'); ls.whyPeak.insertBefore(irP, ls.whyPeak.firstChild); }

@@ -60,7 +60,7 @@
   /* Tool Studio (docs/tools-calm.md; pages.json studio: true puts
      data-studio on #app). One prompt: the prompt and the answer box are the
      stage, Check my answer is the dock; after the check, the rubric to tick,
-     Save my check and the two model answers are under Why, How it works and
+     Save my check and the two model answers are under Explanation, How it works and
      the follow-up links under Details. The list: the prompts on the stage,
      the two filters in the dock. */
   var LS = null;
@@ -223,7 +223,7 @@
         ta.focus();
       });
       if(S){
-        /* The verdict on the stage (a pill), the rubric to tick under Why;
+        /* The verdict on the stage (a pill), the rubric to tick under Explanation;
            Save my check stays with the ticks, Rewrite and Next go to the dock. */
         var a2 = box.querySelector('.bio-pr-actions'), save = a2.querySelector('[data-act="save"]');
         box.querySelector('.bio-fq-total').insertAdjacentElement('afterend', lsBox('bio-pr-actions', [save]));

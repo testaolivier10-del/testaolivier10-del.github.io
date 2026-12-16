@@ -449,7 +449,7 @@
      and the term you are building are the stage, the part cards and Check
      the dock. Part bank: the list is the stage, its search the dock. After
      an answer: the verdict, the meaning and Next term in the dock, every
-     part's origin in Why, Keep going in Details with the topic filter. */
+     part's origin in Explanation, Keep going in Details with the topic filter. */
   function studioCard(){
     var card = app.querySelector('.wr-card'), stage = [], dock = [], cap = '';
     steps = null;

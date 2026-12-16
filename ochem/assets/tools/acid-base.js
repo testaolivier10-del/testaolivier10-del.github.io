@@ -569,7 +569,7 @@
 
   /* Landing (owner brief 2026-10-09): the mode switch and one plain first
      step above the tool, then two acids and one question. The verdict is a
-     line; the reasoning, the factor table and the caveats open under Why?. */
+     line; the reasoning, the factor table and the caveats open under Explanation. */
   root.innerHTML =
     '<div class="tool-modes">' +
       '<div class="tseg" id="abMode" role="group" aria-label="Mode">' +
@@ -1013,11 +1013,11 @@
   /* ---- Tool Studio (docs/tools-calm.md) -----------------------------------
      With the studio on (registry `studio: true`), the same elements move into
      the calm frame. Compare two: both acids as cards on the stage, the two
-     picks and your call in the dock, the verdict and the factor walk in Why.
+     picks and your call in the dock, the verdict and the factor walk in Explanation.
      Rank four: the pKa line over the four cards on the stage (drag or tap to
-     swap), the check and New set in the dock, the gaps explained in Why.
+     swap), the check and New set in the dock, the gaps explained in Explanation.
      Which proton: the molecule on the stage (tap a hydrogen), the molecule
-     and the sites in the dock, the order and reasons in Why. */
+     and the sites in the dock, the order and reasons in Explanation. */
   var studio = window.OchemStudio || null, ls = null;
   if(studio){
     var Kit = window.OchemStudioKit;

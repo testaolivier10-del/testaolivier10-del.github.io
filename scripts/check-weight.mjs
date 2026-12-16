@@ -101,7 +101,8 @@ const SHELL_BUDGETS = [
   /* 34.6 -> 35 (tools v2 AP Psych brain map merged on top, 2026-11-24): K.spots under(), the part drawn under the
      finger; measured 34.6 KB with both. */
   /* 35 -> 36 (tools v2 Test yourself navigation review, 2026-12-07): the "More below" cue and the natural height
-     Test yourself stage on phones (tools audit 2026-12, data hidden in the stage); measured 35.5 KB. */
+     Test yourself stage on phones (tools audit 2026-12, data hidden in the stage); measured 35.5 KB. 35.8 KB with the
+     "Question below" cue on phones and tablets (nav fix recheck, 2026-12-16). */
   ['assets/course/kit2', 36],
   /* A&P Predict the change's Explore, tools/predict-explore.js and .css (docs/tools-v2-anp-predict-brief.md): loaded only
      by that tool's page (its landing), so it is its own shell, not part of every A&P page's (review round 1). Four drawn
