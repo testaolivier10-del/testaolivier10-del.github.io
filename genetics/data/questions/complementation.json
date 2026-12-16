@@ -1,0 +1,778 @@
+{
+ "stimuli": {
+  "complementation-s1": {
+   "kind": "quantitative",
+   "title": "Six strains without root hairs",
+   "invented": true,
+   "text": "Six true-breeding strains of a small plant have no root hairs. Each has one recessive mutation. Every pair was crossed. + means that the F<sub>1</sub> had root hairs, and − means that it had none.",
+   "table": {
+    "caption": "F<sub>1</sub> phenotypes (invented data for practice)",
+    "cols": [
+     "",
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "h5",
+     "h6"
+    ],
+    "rows": [
+     [
+      "h1",
+      "−",
+      "+",
+      "+",
+      "−",
+      "+",
+      "+"
+     ],
+     [
+      "h2",
+      "",
+      "−",
+      "+",
+      "+",
+      "−",
+      "−"
+     ],
+     [
+      "h3",
+      "",
+      "",
+      "−",
+      "+",
+      "+",
+      "+"
+     ],
+     [
+      "h4",
+      "",
+      "",
+      "",
+      "−",
+      "+",
+      "+"
+     ],
+     [
+      "h5",
+      "",
+      "",
+      "",
+      "",
+      "−",
+      "−"
+     ],
+     [
+      "h6",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "−"
+     ]
+    ]
+   }
+  },
+  "complementation-s2": {
+   "kind": "quantitative",
+   "title": "Four glossy cabbages",
+   "invented": true,
+   "text": "Wild-type cabbage leaves have a dull coat of wax. Four true-breeding strains have glossy leaves with no wax. Each strain has one mutation.",
+   "table": {
+    "caption": "F<sub>1</sub> leaves (invented data for practice)",
+    "cols": [
+     "Strain",
+     "× wild type",
+     "× g1",
+     "× g2",
+     "× g3",
+     "× g4"
+    ],
+    "rows": [
+     [
+      "g1",
+      "waxy",
+      "glossy",
+      "waxy",
+      "glossy",
+      "glossy"
+     ],
+     [
+      "g2",
+      "waxy",
+      "",
+      "glossy",
+      "glossy",
+      "waxy"
+     ],
+     [
+      "g3",
+      "glossy",
+      "",
+      "",
+      "glossy",
+      "glossy"
+     ],
+     [
+      "g4",
+      "waxy",
+      "",
+      "",
+      "",
+      "glossy"
+     ]
+    ]
+   }
+  },
+  "complementation-s3": {
+   "kind": "quantitative",
+   "title": "Fusing cells that lack peroxisomes",
+   "invented": true,
+   "text": "Peroxisomes are small compartments that break down some fats. In a group of recessive conditions, cells do not build working peroxisomes. Skin cells from four people were grown in dishes and fused in pairs, so that one cell held two nuclei. In each line, both copies of one gene are broken.",
+   "table": {
+    "caption": "Cells with working peroxisomes, percent (invented data for practice)",
+    "cols": [
+     "Cells",
+     "Percent"
+    ],
+    "rows": [
+     [
+      "Each line alone",
+      "0 to 2"
+     ],
+     [
+      "1 fused with 2",
+      "88"
+     ],
+     [
+      "1 fused with 3",
+      "1"
+     ],
+     [
+      "1 fused with 4",
+      "91"
+     ],
+     [
+      "2 fused with 3",
+      "86"
+     ],
+     [
+      "2 fused with 4",
+      "2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-complementation-1",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two true-breeding strains have the same recessive mutant phenotype. Their F<sub>1</sub> is wild type. Why?",
+   "options": [
+    "Each strain supplies the working copy of the gene that is broken in the other",
+    "Crossing over in the parents repaired both of the broken genes before mating",
+    "The two broken copies of one gene add up to the work of one good copy",
+    "One of the two mutations is dominant, so the wild-type allele shows"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Write the cross as <i>aa BB</i> × <i>AA bb</i>. The F<sub>1</sub> is <i>Aa Bb</i>. Both mutations are there, but each one is covered by a working copy from the other parent. The mutations complement each other.",
+    "options": [
+     "Right: the mutations are in different genes, so the F<sub>1</sub> has one working copy of each.",
+     "Each parent is homozygous for its mutation, so it has no working copy to repair from.",
+     "Two broken copies of one gene give the mutant phenotype, in most cases. Here two genes are involved.",
+     "Both mutations are recessive. That is why one working copy of each gene is enough."
+    ]
+   }
+  },
+  {
+   "id": "gen-complementation-2",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "You have eight recessive mutants with the same phenotype. How many different crosses do you need to test each pair of mutants once?",
+   "numeric": {
+    "from": {
+     "fn": "choose",
+     "args": [
+      8,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 64,
+      "why": "That counts each pair twice and adds crosses of a mutant with itself."
+     },
+     {
+      "value": 56,
+      "why": "That counts each pair twice, once in each order. Divide by 2."
+     },
+     {
+      "value": 7,
+      "why": "That is the number of crosses for one mutant against the others."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Choose 2 of 8: $C(8, 2) = \\frac{8 \\times 7}{2} = 28$. In practice you can stop early, because one member of each group stands for the rest."
+   }
+  },
+  {
+   "id": "gen-complementation-3",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two recessive mutations fail to complement. The F<sub>1</sub> is crossed on a large scale, and about 1 gamete in 10,000 carries a fully wild-type copy of the region. What does this show?",
+   "options": [
+    "The mutations are in two genes, because a wild-type gamete can be made from the F<sub>1</sub>",
+    "The complementation test was wrong, and the two mutations do complement each other",
+    "The mutations are at the same site, and 1 gamete in 10,000 is a new mutation to wild type",
+    "The mutations are at two sites in one gene, and a crossover between them made a good copy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The two tests ask different questions. Complementation asks whether the F<sub>1</sub> works: do the two mutations hit one gene? Crossing over asks where the mutations are: can a gamete get the good part of each copy?",
+    "options": [
+     "Two genes would have complemented. Sites within one gene can also be separated by a crossover.",
+     "The test looks at the F<sub>1</sub> phenotype, and that was mutant. A few rare gametes do not change it.",
+     "A change back is possible but far rarer in most genes. A crossover between two sites is the simpler account.",
+     "Right: failure to complement means one gene. The rare good copy means two sites."
+    ]
+   }
+  },
+  {
+   "id": "gen-complementation-4",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does a complementation test not work with a dominant mutation?",
+   "options": [
+    "The F<sub>1</sub> is wild type whether the two mutations are in one gene or in two",
+    "The F<sub>1</sub> is mutant whether the two mutations are in one gene or in two",
+    "A dominant mutation is not passed on to the F<sub>1</sub> in half of the crosses",
+    "A dominant mutation turns the other strain’s mutation into a dominant one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The test reads the F<sub>1</sub>: wild type means two genes, mutant means one. With a dominant mutation the F<sub>1</sub> is mutant either way, so the result says nothing. Cross each mutant with the wild type first to see which mutations are recessive.",
+    "options": [
+     "A dominant mutation shows in a heterozygote, so the F<sub>1</sub> is mutant.",
+     "Right: one copy of the dominant mutation is enough to show.",
+     "A homozygous mutant strain passes its mutation to each F<sub>1</sub> plant or animal.",
+     "One mutation does not change how another behaves."
+    ]
+   }
+  },
+  {
+   "id": "gen-complementation-5",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two parents both have hearing loss that is autosomal recessive. They have four children, and all four have typical hearing. What is the likely explanation?",
+   "options": [
+    "The parents have two different mutations in one gene",
+    "The parents have mutations in two different genes",
+    "The children inherited the dominant allele from grandparents",
+    "Each child happened to get a new mutation back to wild type"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is complementation in a family. More than 150 genes have been linked to hearing loss that occurs without other signs. One condition caused by changes in any of several genes is called genetic heterogeneity.",
+    "options": [
+     "Then each child would have two altered copies of that gene and hearing loss.",
+     "Right: each child has one working copy of both genes.",
+     "Alleles come from the parents. With one gene involved, these parents would have no working allele to pass on.",
+     "One such mutation is very rare, and four in a row is far less likely than two genes."
+    ]
+   }
+  },
+  {
+   "id": "gen-complementation-6",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two people with typical hearing are both <i>Aa Bb</i>. <i>aa</i> causes hearing loss, and so does <i>bb</i>. The genes assort independently. What is the chance that their child has hearing loss?",
+   "numeric": {
+    "from": {
+     "fn": "complement",
+     "args": [
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa Bb",
+        "Aa Bb",
+        "A_ B_"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That adds 1/4 and 1/4 and counts a child who is both aa and bb twice. Use 1 minus the chance of A_ B_."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        16
+       ]
+      },
+      "why": "That is the chance of aa bb. Either one alone is enough."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Typical hearing needs <i>A_ B_</i>, which has chance $\\frac{3}{4} \\times \\frac{3}{4} = \\frac{9}{16}$. So hearing loss has chance $1 - \\frac{9}{16} = \\frac{7}{16}$. It is the 9 : 7 ratio again: both genes are needed."
+   }
+  },
+  {
+   "id": "gen-complementation-7",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A student makes an animal with two recessive mutations on the same homolog. The other homolog is wild type throughout. The animal looks wild type. Does this show that the mutations are in different genes?",
+   "options": [
+    "Yes, because a wild-type phenotype is what complementation looks like",
+    "No, because two mutations on one homolog turn into a dominant mutation",
+    "Yes, because two mutations in one gene would give a mutant phenotype here",
+    "No, because the wild-type homolog would hide them in either case"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "For the test, each homolog must carry one of the two mutations. Then a wild-type phenotype means that each homolog has a good copy of the gene the other one lacks.",
+    "options": [
+     "In a complementation test the mutations come from different parents, one on each homolog. Here one homolog has no mutation.",
+     "They are still recessive. That is why the animal looks wild type.",
+     "The wild-type homolog has a good copy of that gene, so the phenotype would still be wild type.",
+     "Right: it would look wild type in either case."
+    ]
+   }
+  },
+  {
+   "id": "gen-complementation-8",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two haploid yeast strains are both blocked at the same step of a pathway. Mated to each other, they form a diploid that grows on minimal medium. What does this show?",
+   "options": [
+    "Two genes are needed for that one step",
+    "The two strains were blocked at different steps",
+    "One gene is needed, and the diploid has two copies of it",
+    "One mutation is dominant, so the other one is hidden"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One step can need two genes, for example when the enzyme has two different chains. Growth tables tell you the step. Complementation tells you the gene.",
+    "options": [
+     "Right: the diploid has a working copy of each, so the mutations complement.",
+     "The stem says that the step is the same. Growth tests place the step, and this test counts genes.",
+     "Both copies would be broken if the mutations were in one gene, and the diploid would not grow.",
+     "A dominant mutation would stop growth in the diploid. This diploid grows."
+    ]
+   }
+  },
+  {
+   "id": "gen-complementation-9",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You have ten new mutants with the same phenotype. Put the steps of sorting them into genes in order.",
+   "options": [
+    "Cross each mutant with the wild type",
+    "Set aside the mutants whose F<sub>1</sub> is mutant, because they are dominant",
+    "Cross the rest with each other in pairs",
+    "Score each F<sub>1</sub> as wild type or mutant",
+    "Join the mutants that gave a mutant F<sub>1</sub> with each other into groups"
+   ],
+   "why": {
+    "correct": "The cross with the wild type comes first, because the test means something for recessive mutations alone. Grouping comes last, from the mutant F<sub>1</sub> results."
+   }
+  },
+  {
+   "id": "gen-complementation-10",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "How do the strains sort into complementation groups?",
+   "stimulus": "complementation-s1",
+   "options": [
+    "Two groups: h1 and h4; h2, h3, h5 and h6",
+    "Four groups: h1 and h4; h2 and h5; h6; h3",
+    "Three groups: h1 and h4; h2, h5 and h6; h3",
+    "Three groups: h1, h2 and h3; h4 and h5; h6"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read the minus signs off the diagonal: h1 with h4, h2 with h5, h2 with h6, h5 with h6. That makes three groups, so at least three genes are needed for root hairs.",
+    "options": [
+     "h3 complements h2, h5 and h6, so it is not in their group.",
+     "h6 fails to complement both h2 and h5, so it belongs with them.",
+     "Right: each minus joins two strains, and h3 has a minus with itself alone.",
+     "h1 × h2 has root hairs, a plus. Strains go together when the F<sub>1</sub> is a minus."
+    ]
+   }
+  },
+  {
+   "id": "gen-complementation-11",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why does the F<sub>1</sub> of h1 × h4 have no root hairs?",
+   "stimulus": "complementation-s1",
+   "options": [
+    "One copy each of two different genes is broken",
+    "The h1 mutation is dominant over the h4 mutation",
+    "Both copies of one gene are broken in it",
+    "Both parents are homozygous, so the F<sub>1</sub> is too"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "h1 and h4 are alleles of one gene. The F<sub>1</sub> gets a broken copy from each side. The two mutations may be at different sites, but neither copy makes a working product.",
+    "options": [
+     "Then there would be a working copy of each, and the F<sub>1</sub> would have root hairs.",
+     "Both are recessive to wild type. h1 gives root hairs in crosses with h2 and h3.",
+     "Right: nothing in the F<sub>1</sub> makes that gene’s product.",
+     "Two different mutations in one gene make the F<sub>1</sub> a heterozygote for them. What matters is that neither copy works."
+    ]
+   }
+  },
+  {
+   "id": "gen-complementation-12",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The F<sub>1</sub> of h1 × h3 is selfed. The genes assort independently. What fraction of the F<sub>2</sub> should have root hairs?",
+   "stimulus": "complementation-s1",
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Aa Bb",
+      "Aa Bb",
+      "A_ B_"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        4
+       ]
+      },
+      "why": "That is for one gene. Two genes are segregating here, and a plant needs a working copy of each."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7,
+        16
+       ]
+      },
+      "why": "That is the fraction without root hairs."
+     }
+    ]
+   },
+   "why": {
+    "correct": "h1 and h3 complement, so they are in different genes and the F<sub>1</sub> is <i>Aa Bb</i>. Root hairs need <i>A_ B_</i>: $\\frac{3}{4} \\times \\frac{3}{4} = \\frac{9}{16}$. A 9 : 7 ratio and complementation are two views of one fact."
+   }
+  },
+  {
+   "id": "gen-complementation-13",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You find a seventh recessive strain, h7. What is the smallest number of crosses that will test it against each gene found so far?",
+   "stimulus": "complementation-s1",
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1,
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "You do not need all six. Strains in one group have mutations in the same gene, so one of them stands for the group."
+     },
+     {
+      "value": 15,
+      "why": "That is the number of crosses among the first six strains."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Three groups, so three crosses: h7 with one strain from each, for example h1, h2 and h3. If it complements all three, it marks a fourth gene."
+   }
+  },
+  {
+   "id": "gen-complementation-14",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "multi",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "h7 gives no root hairs when crossed with h3, and root hairs when crossed with h1. Which of these crosses should give an F<sub>1</sub> with root hairs? Select each one that should.",
+   "stimulus": "complementation-s1",
+   "options": [
+    "h7 × h2",
+    "h7 × h4",
+    "h7 × h6",
+    "h7 × h7",
+    "h3 × h3",
+    "h2 × h6"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "h7 fails with h3, so it is in the h3 gene. It should then behave as h3 does: plus with h1, h2, h4, h5 and h6, minus with h3 and with itself.",
+    "options": [
+     "Should: h7 is in the gene of h3, and h2 is in another gene.",
+     "Should: h4 is in the gene of h1, which h7 complements.",
+     "Should: h6 is in the gene of h2 and h5, not in the gene of h3.",
+     "Should not: a strain does not complement itself.",
+     "Should not: both copies of the same gene are broken.",
+     "Should not: the table gives a minus for h2 × h6."
+    ]
+   }
+  },
+  {
+   "id": "gen-complementation-15",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which strain cannot be placed in a group by these crosses, and why?",
+   "stimulus": "complementation-s2",
+   "options": [
+    "g3, because its mutation is dominant",
+    "g2, because it is waxy with g1 and with g4",
+    "g1, because it is glossy in two of its crosses",
+    "g4, because its F<sub>1</sub> with the wild type is waxy"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Check the first column before you read the rest. A glossy F<sub>1</sub> with the wild type marks a dominant mutation, and then each cross with that strain is glossy whatever the genes are.",
+    "options": [
+     "Right: its F<sub>1</sub> with the wild type is glossy.",
+     "That places it: g2 is in a different gene from g1 and g4.",
+     "Its cross with g4 is informative: both are recessive and the F<sub>1</sub> is glossy, so they share a gene.",
+     "Waxy with the wild type shows that the mutation is recessive, which is what the test needs."
+    ]
+   }
+  },
+  {
+   "id": "gen-complementation-16",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many genes do these four mutations mark?",
+   "stimulus": "complementation-s2",
+   "options": [
+    "One, because g3 gives glossy F<sub>1</sub> plants with each of the other strains",
+    "Three for certain, because g3 differs from the rest by being dominant",
+    "Four, because each of the strains has a mutation of its own",
+    "Two for certain, and three if g3 is in a gene of its own"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Use crosses between recessive strains alone: g1 × g2 waxy, g2 × g4 waxy, g1 × g4 glossy. That gives two groups. g3 may be in either gene or in a third.",
+    "options": [
+     "Those glossy plants come from dominance. And g1 × g2 is waxy, so there are at least two genes.",
+     "A dominant and a recessive mutation can be in the same gene. These data do not say.",
+     "g1 × g4 is glossy and both are recessive, so those two are in one gene.",
+     "Right: g1 and g4 share one gene, g2 has another, and g3 is unknown."
+    ]
+   }
+  },
+  {
+   "id": "gen-complementation-17",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "To place g3, you cross the F<sub>1</sub> of g1 × g3 back to g1. Suppose g1 and g3 are in different genes that assort independently. What fraction of the offspring should be waxy?",
+   "stimulus": "complementation-s2",
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Aa Dd",
+      "aa dd",
+      "Aa dd"
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "That is what you expect if g1 and g3 are in the same gene. Here they are in different genes, so some offspring escape both."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "Half the offspring get the working allele of the g1 gene, but half of those also get the dominant mutation."
+     }
+    ]
+   },
+   "why": {
+    "correct": "Let <i>a</i> be the g1 mutation and <i>D</i> the g3 mutation. The F<sub>1</sub> is <i>Aa Dd</i> and g1 is <i>aa dd</i>. Waxy needs <i>Aa</i> and <i>dd</i>: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$. If both mutations were in one gene, each offspring would get a g1 or a g3 allele from the F<sub>1</sub> and a g1 allele from the other parent, and none would be waxy."
+   }
+  },
+  {
+   "id": "gen-complementation-18",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Why do fused cells of lines 1 and 2 have peroxisomes when neither line does alone?",
+   "stimulus": "complementation-s3",
+   "options": [
+    "The fused cell has twice as much of the same damaged product",
+    "Each nucleus supplies the product that the other one lacks",
+    "Fusion itself makes cells start to build their peroxisomes",
+    "The mutation in line 1 is dominant over the mutation in line 2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A fused cell stands in for an F<sub>1</sub>: two sets of genes in one cell. If it works, the mutations complement.",
+    "options": [
+     "Doubling a product that does not work gives no peroxisomes. Lines 1 and 3 show that.",
+     "Right: the two lines have mutations in different genes.",
+     "Then 1 with 3 and 2 with 4 would build them too, and they do not.",
+     "The mutations are recessive, and what returns is the wild-type phenotype, not a mutant one."
+    ]
+   }
+  },
+  {
+   "id": "gen-complementation-19",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Lines 3 and 4 were not fused. What do you predict for them?",
+   "stimulus": "complementation-s3",
+   "options": [
+    "About 1 percent, because neither line has peroxisomes when it is alone",
+    "About 90 percent, because 3 goes with 1 and 4 goes with 2",
+    "About 45 percent, because each line supplies half of what is needed",
+    "No prediction is possible until the two lines have been fused"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Line 1 fails with 3, so they share a gene. Line 2 fails with 4, so they share another. Lines 3 and 4 are then in different genes and should complement.",
+    "options": [
+     "The same is true of lines 1 and 2, and they complement.",
+     "Right: the two lines are in different groups.",
+     "Pairs in this table are near 0 or near 90. Nothing in between appears.",
+     "The groups allow one: 1 and 3 fail together, 2 and 4 fail together, and 1 complements 4."
+    ]
+   }
+  },
+  {
+   "id": "gen-complementation-20",
+   "unit": "beyond-mendel",
+   "topic": "complementation",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You add a working copy of one gene to cells of line 1, and peroxisomes appear. Which other line should the same gene restore?",
+   "stimulus": "complementation-s3",
+   "options": [
+    "Line 2",
+    "Line 4",
+    "Lines 2 and 4",
+    "Line 3"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A group marks a gene. The gene that restores one member should restore the others. This is how groups of patient cells were matched to genes.",
+    "options": [
+     "Line 2 complements line 1, so a different gene is broken in it. It already has a working copy of this one.",
+     "Line 4 complements line 1, so its broken gene is a different one.",
+     "These two share a gene with each other, not with line 1.",
+     "Right: it is in the same group, so the same gene is broken."
+    ]
+   }
+  }
+ ]
+}

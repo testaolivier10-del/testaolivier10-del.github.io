@@ -1,0 +1,72 @@
+{
+ "topic": "complementation",
+ "hook": "In 1952 an eye doctor described a couple who both had albinism, a recessive condition. They had children with typical pigment. If one gene were involved, that could not happen. The family had done an experiment that geneticists do on purpose: combine two mutations in one individual, and see whether it works.",
+ "prereq": [
+  {
+   "q": "What F<sub>2</sub> ratio do you get when two genes are both needed for color?",
+   "options": [
+    "9 colored : 7 white",
+    "15 colored : 1 white",
+    "3 colored : 1 white"
+   ],
+   "correct": 0,
+   "why": "Only <i>A_ B_</i> plants have both. The other 3 + 3 + 1 parts are white.",
+   "review": "epistasis"
+  },
+  {
+   "q": "Two strains fail to make the same vitamin at the same step. What does that tell you about the genes?",
+   "options": [
+    "They may be in one gene or in two",
+    "They are in one gene",
+    "They are in two genes"
+   ],
+   "correct": 0,
+   "why": "A growth test shows the step. An enzyme with two different chains needs two genes.",
+   "review": "biochemical-pathways"
+  }
+ ],
+ "figure": {
+  "figure": "complementation-two-cases",
+  "caption": "Look for a gene with no working copy. If there is one, the offspring is mutant."
+ },
+ "chain": [
+  {
+   "cause": "Two recessive mutants with the same phenotype are crossed",
+   "effect": "the F<sub>1</sub> gets one mutation from each parent"
+  },
+  {
+   "cause": "The mutations are in different genes",
+   "effect": "each gene still has one working copy, and the F<sub>1</sub> is wild type: they complement"
+  },
+  {
+   "cause": "The mutations are in the same gene",
+   "effect": "that gene has no working copy, and the F<sub>1</sub> is mutant: they do not complement"
+  },
+  {
+   "cause": "All pairs are tested",
+   "effect": "mutations that fail to complement form a group, and each group marks one gene"
+  }
+ ],
+ "ideas": [
+  "<b>Wild-type F<sub>1</sub>:</b> different genes. <b>Mutant F<sub>1</sub>:</b> same gene.",
+  "In a matrix, join strains that give a minus. Each joined set is a <b>complementation group</b>, and each group marks one gene.",
+  "Test each mutant against the wild type first. The test works for recessive mutations only.",
+  "Complementation reads the F<sub>1</sub> phenotype. It asks about function. Crossing over is a different test, and it asks about position.",
+  "If two mutants complement, selfing the F<sub>1</sub> gives 9 : 7 when the genes assort independently."
+ ],
+ "misconception": {
+  "wrong": "If two mutants complement, a crossover has put the genes right again.",
+  "right": "Nothing was repaired. Both mutations are still in the F<sub>1</sub>, one on each homolog. The F<sub>1</sub> works because each homolog has a good copy of the gene that is broken on the other."
+ },
+ "check": [
+  "gen-complementation-1",
+  "gen-complementation-4",
+  "gen-complementation-5",
+  "gen-complementation-8",
+  "gen-complementation-10",
+  "gen-complementation-11",
+  "gen-complementation-15",
+  "gen-complementation-18"
+ ],
+ "summary": "To ask whether two recessive mutations are in one gene, combine them in one individual, one on each homolog. If the phenotype is wild type, they complement and are in different genes. If it is mutant, they are in the same gene. Mutations that fail to complement form a group, and each group marks a gene. A dominant mutation cannot be tested this way."
+}
