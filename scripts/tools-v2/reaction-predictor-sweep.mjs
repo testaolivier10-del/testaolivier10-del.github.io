@@ -132,8 +132,17 @@ const PLAYS = [
   ['mebr', 'oh'], ['mebr', 'h2o'], ['mebr', 'otbu'], ['prbr', 'oet'], ['prbr', 'otbu'], ['prbr', 'cn'], ['prbr', 'h2o'], ['neopentyl', 'oet'],
   ['bubr2', 'oet'], ['bubr2', 'otbu'], ['bubr2', 'n3'], ['bubr2', 'nh3'], ['bubr2', 'etoh'], ['bubr2', 'etoh', 1], ['cyhexbr', 'oet'], ['cyhexbr', 'sh'],
   ['cyhexbr', 'h2o', 1], ['tbubr', 'oet'], ['tbubr', 'h2o'], ['tbubr', 'h2o', 1], ['tbubr', 'i', 1], ['mebubr', 'oet'], ['mebubr', 'otbu'], ['mebubr', 'dbu'],
-  ['mebubr', 'i', 1], ['mebubr', 'etoh'], ['bnbr', 'cn'], ['bnbr', 'h2o'], ['bnbr', 'dbu'], ['bnbr', 'otbu'], ['bubr2', 'oet', 0, 'aprotic'], ['tbubr', 'h2o', 0, 'aprotic']
+  ['mebubr', 'i', 1], ['mebubr', 'etoh'], ['bnbr', 'cn'], ['bnbr', 'h2o'], ['bnbr', 'dbu'], ['bnbr', 'otbu'], ['bubr2', 'oet', 0, 'aprotic'], ['tbubr', 'h2o', 0, 'aprotic'],
+  // the depth round's skeletons and reagents (docs/tools-v2-reaction-predictor-brief.md, "Depth")
+  ['etbr', 'oet'], ['bubr1', 'otbu'], ['allylbr', 'h2o'], ['allylbr', 'sme'], ['iprbr', 'ome'], ['pentbr2', 'otbu'], ['pentbr3', 'oet'],
+  ['cypbr', 'h2o', 1], ['cypbr', 'cn'], ['phetbr', 'meoh'], ['phetbr', 'oet'], ['cyhexenbr', 'acoh'], ['cyhexenbr', 'oet'], ['imbbr', 'h2o'],
+  ['imbbr', 'etoh', 1], ['imbbr', 'otbu'], ['tbmebr', 'meoh'], ['tbmebr', 'acoh', 1], ['tbmebr', 'oet'], ['mepentbr', 'otbu'], ['mepentbr', 'oet'],
+  ['mecyhexbr', 'otbu'], ['mecyhexbr', 'h2o'], ['mecypbr', 'oet'], ['mecypbr', 'etoh', 1], ['cumbr', 'meoh'], ['cumbr', 'oet'],
+  ['mebr', 'acet', 0, 'aprotic'], ['prbr', 'acet'], ['bubr2', 'oac']
 ];
+// other leaving groups, opened from a link (the picker lists the skeletons as bromides)
+const LINKS = ['?sub=bubr2.ots&rgt=h2o', '?sub=cyhexbr.ots&rgt=oet&heat=1', '?sub=tbubr.cl&rgt=meoh&heat=1', '?sub=mebr.i&rgt=cn&solv=aprotic',
+  '?sub=imbbr.ots&rgt=acoh', '?sub=bnbr.ots&rgt=h2o', '?sub=prbr.cl&rgt=i&solv=aprotic', '?sub=mecypbr.i&rgt=otbu'];
 // on a phone's first screen the whole result is in view after a run: the tray's cards and the cause line (recheck 1)
 const FOLD = { 360: [740], 390: [844, 667], 430: [932] };   // 390 also stands for a short phone (375×667, recheck 2)
 for (const w of WIDTHS) {
@@ -182,9 +191,19 @@ for (const w of WIDTHS) {
     await check(page, errs, T + ' call: before');
     await page.locator('.rp2-call').first().click();
     await check(page, errs, T + ' call: after');
-    await page.click('#rpNext');
-    await check(page, errs, T + ' call: next flask');
+    // several flasks from the pool: each new one, before and after its call
+    for (let i = 0; i < 6; i++) {
+      await page.click('#rpNext');
+      await check(page, errs, T + ' call: next flask ' + i);
+      await page.locator('.rp2-call').nth(i % 5).click();
+      await check(page, errs, T + ' call: after ' + i);
+    }
     await ctx.close();
+    for (const q of LINKS) {
+      ({ page, errs, ctx } = await open({ w, h, theme, q }));
+      await check(page, errs, T + ' link ' + q);
+      await ctx.close();
+    }
     // a first visit: the cue, whole, on nothing
     ({ page, errs, ctx } = await open({ w, h, theme, cue: true }));
     const cueOk = await page.evaluate(() => { const c = document.querySelector('.tk2-cue'); if (!c) return 'no cue'; const r = c.getBoundingClientRect(), s = document.querySelector('.rp2-scene').getBoundingClientRect();
