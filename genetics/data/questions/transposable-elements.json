@@ -497,39 +497,39 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "About 1 child in 20 is born with a new <i>Alu</i> insertion. A family has three children. What is the chance that at least one of them has a new insertion? Treat births as independent.",
+   "q": "About 1 child in 40 is born with a new <i>Alu</i> insertion. Twelve unrelated children are born in a hospital in one week. What is the chance that at least one of them has a new insertion?",
    "why": {
-    "correct": "None has one: $\\left(\\frac{19}{20}\\right)^3 = 0.857$. At least one: $1 - 0.857 = 0.143$."
+    "correct": "None has one: $\\left(\\frac{39}{40}\\right)^{12} = 0.738$. At least one: $1 - 0.738 = 0.262$."
    },
    "numeric": {
     "from": {
      "fn": "atLeastOne",
      "args": [
-      "1/20",
-      3
+      "1/40",
+      12
      ]
     },
     "mistakes": [
      {
-      "value": 0.15,
-      "why": "Adding counts families with two such children twice. Use 1 minus the chance of none."
+      "value": 0.3,
+      "why": "Adding 1/40 twelve times counts weeks with two such children twice. Use 1 minus the chance of none."
+     },
+     {
+      "from": {
+        "fn": "div",
+        "args": [
+         1,
+         40
+        ]
+       },
+       "why": "That is the chance for one child. Twelve children give twelve chances."
      },
      {
       "from": {
        "fn": "pow",
        "args": [
-        "1/20",
-        3
-       ]
-      },
-      "why": "That is the chance that all three have one."
-     },
-     {
-      "from": {
-       "fn": "pow",
-       "args": [
-        "19/20",
-        3
+        "39/40",
+        12
        ]
       },
       "why": "That is the chance that none of them has one. Subtract it from 1."
@@ -673,7 +673,7 @@
    "practice": "1",
    "level": "apply",
    "diff": 1,
-   "q": "About 1 birth in 20 brings a new <i>Alu</i> insertion. Why do few of them cause a condition?",
+   "q": "About 1 birth in 40 brings a new <i>Alu</i> insertion. Why do few of them cause a condition?",
    "why": {
     "correct": "Less than 2% of the genome is protein-coding. A random insertion usually misses it. Those in an exon or at a splice site are the dangerous ones.",
     "options": [

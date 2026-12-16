@@ -19,7 +19,3 @@ Add an entry here instead of guessing (contested science, scope doubts, identity
   disagree ("2% or less" to "about 5%"). A person with a counseling textbook could settle it. Mothers: 10 to 15%, no dispute.
 - `ch9-tail-length` (Chapter 9 accuracy review): we say "about 200 A"; one review gives about 250. Either is a round figure; a person may choose.
 - `ch8-p1-limit` (Chapter 8 accuracy review): we say P1 reaches "roughly 2 minutes" (100 kb); Griffiths gives 1.5 minutes as the practical limit.
-- `ch10-rb-heritable-share` (Chapter 10): sources differ on the share of retinoblastoma that is heritable (about one third, MedlinePlus;
-  about 40% of cases are bilateral, GeneReviews). The notes give no share. A person may choose one.
-- `ch10-new-alu-rate` (Chapter 10): "1 birth in 20" for new *Alu* insertions is an estimate from a 2009 to 2010 review (PMC2884099). The
-  accuracy reviewer should look for a newer count from family sequencing.

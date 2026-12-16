@@ -48,15 +48,15 @@
 <ul>
 <li><b>Mismatch repair</b> follows replication and fixes wrong pairs and small loops. It must know which strand is new. In <i>E. coli</i> the old strand carries methyl groups and the new one does not yet. People who inherit one broken copy of a mismatch repair gene have Lynch syndrome, about 1 in 279 in the US. Their risk of colon cancer and some other cancers is higher.</li>
 <li><b>Base excision repair</b> handles one small fault: U in DNA, an oxidized G, a missing base.</li>
-<li><b>Nucleotide excision repair</b> handles damage that bends the helix, such as thymine dimers. People with xeroderma pigmentosum, a recessive condition, cannot do this. Sunlight is dangerous for them. Their first skin cancer comes at a median age of 9, against 67 in the general population.</li>
+<li><b>Nucleotide excision repair</b> handles damage that bends the helix, such as thymine dimers. Most people with xeroderma pigmentosum, a recessive condition, cannot do this. Sunlight is dangerous for them. Their first skin cancer comes at a median age of 9, against 67 in the general population.</li>
 <li>A <b>double-strand break</b> has no intact strand to copy. <b>Nonhomologous end joining</b> glues the ends together, at any time, and often adds or loses a few base pairs. <b>Homology-directed repair</b> copies the sister chromatid. It is accurate, but a sister exists only after S phase. The proteins of <i>BRCA1</i> and <i>BRCA2</i> work here.</li>
 </ul>
 
 <div class="worked">
-<p><b>Worked problem: how errors shrink.</b> DNA polymerase puts in a wrong base about once in $10^5$. Its own proofreading misses about 1 in 100 of those. Mismatch repair misses about 1 in 1,000 of the rest. How many errors remain when a cell copies 6.4 × 10<sup>9</sup> bp?</p>
-<p><b>1. Multiply the chances.</b> An error stays only if all three steps fail: $10^{-5} \times 10^{-2} \times 10^{-3} = 10^{-10}$ per base pair.</p>
-<p><b>2. Multiply by the length.</b> $6.4 \times 10^{9} \times 10^{-10} = 0.64$, less than one error per division.</p>
-<p><b>3. See what one step is worth.</b> Without mismatch repair there would be 1,000 times as many, about 640.</p>
+<p><b>Worked problem: how errors shrink.</b> DNA polymerase puts in a wrong base about once in $10^5$. Its own proofreading misses about 1 in 100 of those. Mismatch repair misses about 1 in 1,000 of the rest. How many errors remain when a cell copies its 6.4 × 10<sup>9</sup> bp once?</p>
+<p><b>1. Multiply the chances.</b> An error stays only if all three steps fail: $10^{-5} \times 10^{-2} \times 10^{-3} = 10^{-10}$ per new base.</p>
+<p><b>2. Count the new bases.</b> Both strands are copied, so the cell makes $2 \times 6.4 \times 10^{9} = 1.28 \times 10^{10}$ of them. Times $10^{-10}$, that is 1.28: about one error per division, shared between two cells.</p>
+<p><b>3. See what one step is worth.</b> Without mismatch repair there would be 1,000 times as many, about 1,280.</p>
 </div>
 
 <h2>Slips to watch for</h2>

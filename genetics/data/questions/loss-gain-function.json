@@ -49,31 +49,47 @@
   },
   "loss-gain-function-s2": {
    "kind": "quantitative",
-   "title": "Three strains that swim again",
+   "title": "What one suppressor can rescue",
    "invented": true,
-   "text": "A haploid green alga with mutation <i>f</i> cannot swim. Three swimming strains were found in cultures of the mutant. Each was crossed to wild type, and the haploid offspring were tested. The second mutations do no harm on their own.",
+   "text": "A haploid green alga needs genes F and G to swim. Mutation <i>s</i> was found in a strain with <i>f1</i> that could swim again. Crosses then put <i>s</i> together with other mutations in F (<i>f2</i>, <i>f3</i>) and G (<i>g1</i>, <i>g2</i>). F, G and the gene with <i>s</i> are on three different chromosomes. Cells with <i>s</i> and no other mutation swim.",
    "table": {
-    "caption": "Offspring of each strain × wild type (invented data for practice)",
+    "caption": "Can the cells swim? (invented data for practice)",
     "cols": [
-     "Strain",
-     "Can swim",
-     "Cannot swim"
+     "Mutation",
+     "Change in the mRNA",
+     "Without <i>s</i>",
+     "With <i>s</i>"
     ],
     "rows": [
      [
-      "1",
-      "1,500",
-      "0"
+      "<i>f1</i>",
+      "codon 88, CAG to UAG",
+      "no",
+      "yes"
      ],
      [
-      "2",
-      "612",
-      "204"
+      "<i>f2</i>",
+      "codon 88, CAG to UAA",
+      "no",
+      "no"
      ],
      [
-      "3",
-      "1,494",
-      "6"
+      "<i>f3</i>",
+      "none made, gene deleted",
+      "no",
+      "no"
+     ],
+     [
+      "<i>g1</i>",
+      "codon 40, UGG to UAG",
+      "no",
+      "yes"
+     ],
+     [
+      "<i>g2</i>",
+      "codon 152, GGC to GAC",
+      "no",
+      "no"
      ]
     ]
    }
@@ -275,23 +291,23 @@
    "level": "analyze",
    "diff": 2,
    "stimulus": "loss-gain-function-s2",
-   "q": "What is the best explanation for strain 1?",
-   "why": {
-    "correct": "In 1,500 offspring the mutant trait never came back. Either <i>f</i> is gone (reversion), or the second change is too close to be separated from it by crossing over.",
-    "options": [
-     "Offspring get DNA, and a quarter or so would have shown the trait if <i>f</i> were separable.",
-     "Right: with nothing to separate, no offspring get <i>f</i> alone.",
-     "Then about 1/4 of the offspring would get <i>f</i> without the suppressor and would not swim.",
-     "The offspring are haploid. Each has one allele, so dominance plays no role."
-    ]
-   },
+   "q": "What does the gene with <i>s</i> most likely make?",
    "options": [
-    "Strain 1 still has <i>f</i> and has learned to swim without the protein",
-    "The <i>f</i> codon has changed back, or a second change sits right next to it",
-    "A suppressor in a gene on another chromosome",
-    "The wild-type allele is dominant, so the offspring all look like the wild-type parent"
+    "The same protein as gene F",
+    "A tRNA that now adds an amino acid at UAG",
+    "A repair enzyme that turns UAG back into CAG",
+    "A release factor that now acts faster at UAG"
    ],
-   "correct": 1
+   "correct": 1,
+   "why": {
+    "correct": "Look for what the rescued mutations share. <i>f1</i> and <i>g1</i> are in different genes, and both have UAG. Another stop codon, a missense mutation and a deletion are not helped. So <i>s</i> acts on the codon UAG, and not on one gene.",
+    "options": [
+     "Then <i>f2</i> and <i>f3</i> would be rescued too, and <i>g1</i> would not.",
+     "Right: the ribosome can pass UAG and finish the protein, in any gene.",
+     "No enzyme can know which base stood there before. And <i>g1</i> started from UGG, not CAG.",
+     "Then even more proteins would end early at UAG."
+    ]
+   }
   },
   {
    "id": "gen-loss-gain-function-7",
@@ -302,16 +318,17 @@
    "level": "apply",
    "diff": 2,
    "stimulus": "loss-gain-function-s2",
-   "q": "In strain 2 the suppressor is in a gene on another chromosome. Write the setup for the chance that an offspring has <i>f</i> but not the suppressor, then give it.",
-   "why": {
-    "correct": "The cross is <i>f s</i> × <i>+ +</i>. An offspring gets <i>f</i> with chance 1/2 and the normal allele of the other gene with chance 1/2: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$. The data agree: 204 of 816 is 1/4."
-   },
+   "q": "An <i>f1 s</i> strain is crossed to a <i>g1</i> strain without <i>s</i>. Cells with <i>f1</i>, <i>g1</i> and <i>s</i> swim. Write the setup for the chance that an offspring cannot swim, then give it.",
    "setup": {
-    "answer": "1/2 * 1/2",
+    "answer": "1/2 * 3/4",
     "mistakes": [
      {
-      "expr": "1/2 + 1/2",
-      "why": "That is 1. Both things must be true of one offspring, so multiply."
+      "expr": "1/2 * 1/4",
+      "why": "1/4 is the chance of having neither f1 nor g1, and those cells swim. You need the other 3/4."
+     },
+     {
+      "expr": "1/2 * 1/2",
+      "why": "That counts one of the two mutations. Without s, either f1 or g1 is enough to stop a cell from swimming."
      }
     ],
     "then": {
@@ -319,10 +336,13 @@
       "fn": "product",
       "args": [
        "1/2",
-       "1/2"
+       "3/4"
       ]
      }
     }
+   },
+   "why": {
+    "correct": "A cell cannot swim if two things are true. It has no <i>s</i> (1/2), and it has <i>f1</i> or <i>g1</i> or both ($1 - \\frac{1}{2} \\times \\frac{1}{2} = \\frac{3}{4}$). The genes are unlinked, so multiply: $\\frac{1}{2} \\times \\frac{3}{4} = \\frac{3}{8}$."
    }
   },
   {
@@ -334,33 +354,40 @@
    "level": "analyze",
    "diff": 3,
    "stimulus": "loss-gain-function-s2",
-   "q": "In strain 3 the suppressor is linked to <i>f</i>. How far apart are the two mutations, in cM?",
-   "why": {
-    "correct": "Offspring that cannot swim are <i>f +</i>, one of the two recombinant classes. The other, <i>+ s</i>, swims and is hidden among the rest, in about equal number. So there are about 12 recombinants in 1,500: 0.8 cM."
-   },
+   "q": "In the same cross, what fraction of the offspring that <b>can</b> swim carry <i>s</i>?",
    "numeric": {
     "from": {
-     "fn": "mapDistance",
+     "fn": "conditional",
      "args": [
-      12,
-      1500
+      "1/2",
+      "5/8"
      ]
     },
-    "unit": "cM",
-    "tol": 0.02,
     "mistakes": [
      {
       "from": {
-       "fn": "mapDistance",
+       "fn": "div",
        "args": [
-        6,
-        1500
+        1,
+        2
        ]
       },
-      "unit": "cM",
-      "why": "The 6 offspring that cannot swim are half of the recombinants. The other half, + s, can swim and were not noticed."
+      "why": "Half of all the offspring carry s. The question is about the swimmers, and fewer of those lack s."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        8
+       ]
+      },
+      "why": "5/8 is the fraction that can swim. Divide the swimmers with s by it."
      }
     ]
+   },
+   "why": {
+    "correct": "All offspring with <i>s</i> swim: 1/2. Without <i>s</i>, only <i>+ +</i> swims: $\\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{8}$. Swimmers: $\\frac{1}{2} + \\frac{1}{8} = \\frac{5}{8}$. The share with <i>s</i> is $\\frac{1/2}{5/8} = \\frac{4}{5}$."
    }
   },
   {
@@ -372,23 +399,23 @@
    "level": "analyze",
    "diff": 2,
    "stimulus": "loss-gain-function-s2",
-   "q": "An offspring of strain 2 swims. Which genotypes could it have?",
-   "why": {
-    "correct": "204 of 816 cannot swim, which is 1/4, so three of the four genotypes swim. If <i>+ s</i> could not swim, half of the offspring would fail.",
-    "options": [
-     "<i>f +</i> is the original mutant, which cannot swim.",
-     "<i>+ s</i> also swims: it has no <i>f</i> to suppress, and the second mutation does no harm on its own.",
-     "Right: every combination but <i>f</i> without its suppressor can swim.",
-     "Strain 2 itself is <i>f s</i> and it swims."
-    ]
-   },
+   "q": "Mutation <i>f4</i> takes one base pair out of codon 10 of gene F. In the new frame the ribosome soon meets UAG. What do you expect of cells with <i>f4</i> and <i>s</i>?",
    "options": [
-    "<i>f +</i> or <i>f s</i>",
-    "<i>+ +</i> or <i>f s</i>, the two parental types",
-    "<i>+ +</i>, <i>+ s</i> or <i>f s</i>",
-    "<i>+ +</i> and no other"
+    "They swim, because the ribosome now gets past UAG",
+    "They swim, because the changed tRNA brings back the normal frame",
+    "They do not swim, because the amino acids after UAG are still wrong",
+    "They do not swim, because a frameshift stops transcription"
    ],
-   "correct": 2
+   "correct": 2,
+   "why": {
+    "correct": "Passing the stop codon does not repair the frame. The ribosome goes on in the wrong frame until it meets another stop codon.",
+    "options": [
+     "It may get past, but what follows is still read in the wrong frame.",
+     "The tRNA reads three bases like any other, so the frame stays shifted.",
+     "Right: <i>s</i> helps only when the stop codon is the one thing that is wrong.",
+     "The gene is still transcribed. The trouble comes in translation."
+    ]
+   }
   },
   {
    "id": "gen-loss-gain-function-10",
@@ -565,7 +592,7 @@
     "correct": "Breaking a gene is easy, and the mutations scatter. A repeated exact change points to a gain of function. Here it makes the receptor signal too much, which slows bone growth.",
     "options": [
      "Then you would see many different nonsense, frameshift and missense mutations in the gene.",
-     "More than 80% of cases come from new mutations in families without the condition.",
+     "About 80% of cases come from new mutations in families without the condition.",
      "The amino acid changes from Gly to Arg, so it is a missense mutation.",
      "Right: few exact changes can raise activity, so the same one is found again and again."
     ]
@@ -690,39 +717,40 @@
    "practice": "6",
    "level": "analyze",
    "diff": 3,
-   "q": "A mutant has the stop codon UAG where the normal gene has UGG (Trp). Revertants with a full-length protein are collected, each with one more substitution in this codon. How many different amino acids can be found at this place? Use: UAU, UAC = Tyr; AAG = Lys; CAG = Gln; GAG = Glu; UUG = Leu; UCG = Ser; UAA = stop.",
-   "why": {
-    "correct": "First base: AAG, CAG, GAG. Second base: UGG (Trp), UUG, UCG. Third base: UAU, UAC, UAA. UAA is a stop, and UAU and UAC are both Tyr. That leaves Lys, Gln, Glu, Trp, Leu, Ser and Tyr: 7."
-   },
+   "q": "The normal codon is CGA (Arg), and a mutant has the stop codon UGA. Strains that make a full-length protein again are collected, each with one more substitution in this codon. All substitutions are equally likely. What fraction of these strains has the normal amino acid? Arg is CGN, AGA and AGG.",
    "numeric": {
     "from": {
-     "fn": "sub",
+     "fn": "div",
      "args": [
-      {
-       "fn": "mul",
-       "args": [
-        3,
-        3
-       ]
-      },
-      2
+      2,
+      8
      ]
     },
-    "tol": 0,
     "mistakes": [
      {
-      "value": 9,
-      "why": "There are nine single substitutions, but UAA is a stop codon, and UAU and UAC both mean Tyr."
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        9
+       ]
+      },
+      "why": "One of the nine substitutions gives UAA, which is still a stop. That strain makes no full-length protein and is not collected."
      },
      {
-      "value": 8,
-      "why": "Eight of the nine codons are sense codons. UAU and UAC mean the same amino acid."
-     },
-     {
-      "value": 1,
-      "why": "Going back to Trp is one way. Any amino acid here gives a full-length protein."
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        8
+       ]
+      },
+      "why": "CGA is not the only way back. AGA also means Arg."
      }
     ]
+   },
+   "why": {
+    "correct": "First base: AGA, CGA, GGA. Second base: UAA, UCA, UUA. Third base: UGC, UGG, UGU. UAA is a stop, so 8 codons give a full-length protein. AGA and CGA mean Arg: $\\frac{2}{8} = \\frac{1}{4}$. The other strains have a different amino acid there, and it may or may not work as well."
    }
   }
  ]

@@ -500,17 +500,17 @@
    "stimulus": "mutagens-repair-s3",
    "q": "In a cell with normal repair, the U is usually removed before S phase. Why would the enzyme be of no use after two rounds of replication?",
    "why": {
-    "correct": "U stands out in DNA because DNA normally has T. Once the U has been copied, the new helix has A and then T. Everything in it is normal except its history.",
+    "correct": "Before S phase the partner strand still has G, so repair puts C back. After one round A stands opposite the U. After two rounds one changed helix is T–A, with no U at all. In the other the U can still be cut out, but A is now the template.",
     "options": [
      "The old strand keeps its U. Replication copies strands without changing them.",
-     "Right: T–A is a normal pair, and only the one old strand still has U.",
+     "Right: the G that could bring back C is now in other helices.",
      "The enzyme works on DNA. U is normal in RNA and is left alone there.",
      "Transcription of the gene has no effect on whether U can be found."
     ]
    },
    "options": [
     "Replication removes the U from its strand",
-    "Most changed copies have T–A by then, with no U to find",
+    "The partner strand has A by then, so repair would put in T",
     "The enzyme removes U from RNA and does not work on DNA at all",
     "The gene is no longer transcribed by then"
    ],
@@ -524,7 +524,7 @@
    "practice": "4",
    "level": "apply",
    "diff": 2,
-   "q": "A cell line has no mismatch repair. Its DNA polymerase puts in a wrong base once in $10^5$ bases, and proofreading misses 1 in 100 of these. How many errors stay when it copies a gene region of 3 × 10<sup>8</sup> bp? Write the setup, then the answer.",
+   "q": "A cell line has no mismatch repair. Its DNA polymerase puts in a wrong base once in $10^5$ bases, and proofreading misses 1 in 100 of these. How many errors stay when it makes 3 × 10<sup>8</sup> bases of new DNA? Write the setup, then the answer.",
    "why": {
     "correct": "Chance that an error is made and missed: $\\frac{1}{10^5} \\times \\frac{1}{100} = 10^{-7}$ per base. Over $3 \\times 10^8$ bases: 30 errors. Mismatch repair would leave about 1 in 1,000 of them."
    },
