@@ -105,7 +105,7 @@
     [bar, bar2, taps].forEach(function(x){ layer.el.appendChild(x); });
     function mk(t, cls, fn, aria){ var b = el('button', 'cl-b ' + (cls || ''), t); b.type = 'button'; if(aria){ b.setAttribute('aria-label', aria); b.title = aria; } b.addEventListener('click', fn); return b; }
     var runB = mk(K.icon('play') + '<span>Run meiosis</span>', 'is-pri', function(){ runAgain(); tour.did('run'); });
-    var freeB = mk(K.icon('again'), 'is-ic', function(){ EM.mi = [0, 0]; EM.mii = [0, 0, 0, 0]; EM.ran = true; play(0); changed(); say('No mistakes.'); }, 'Undo every mistake');
+    var freeB = mk(K.icon('again'), 'is-ic', function(){ EM.mi = [0, 0]; EM.mii = [0, 0, 0, 0]; EM.ran = true; V = keep(EM); play(0); changed(); see(); say('No mistakes. ' + gamSay()); try{ runB.focus({ preventScroll: true }); }catch(e){} }, 'Undo every mistake');
     var kinds = [['para', 'Paracentric<span class="cl-w"> inversion</span>', 'Paracentric inversion'], ['peri', 'Pericentric<span class="cl-w"> inversion</span>', 'Pericentric inversion'], ['trans', 'Translocation', 'Translocation']].map(function(k){
       var b = mk(k[1], 'is-seg', function(){ setKind(k[0]); }, k[2]); b.k = k[0]; b.removeAttribute('title'); return b;
     });
@@ -562,7 +562,7 @@
       return { kind: 'loop', conf: p.conf, g: p.g, fold: 1, fly: 0, show: false, fate: 0, ask: true };
     }
     function openQ(){
-      var q = S.q, p = q.p; show(viewFor(q)); s.done(false, 'quiz');
+      var q = S.q, p = q.p; show(viewFor(q)); aria(); s.done(false, 'quiz');
       var ty = X.TYPES.filter(function(t){ return t.value === p.type; })[0];
       s.task({ kicker: ty.label, title: p.type === 'make' ? 'Make a gamete with ' + p.target.map(function(h){ return chip(p.tags[h], h % 2); }).join('') : p.text, todo: ring(p.todo) }, 'quiz'); s.caption('', 'quiz');
       det.innerHTML = '<p class="bt-code">Problem code <b>' + q.seed + '</b> <a href="?seed=' + q.seed + (Z.type ? '&amp;type=' + Z.type : '') + '">Link to this problem</a></p>';
