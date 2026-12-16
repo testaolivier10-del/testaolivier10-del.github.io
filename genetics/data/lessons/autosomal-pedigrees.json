@@ -1,0 +1,72 @@
+{
+ "topic": "autosomal-pedigrees",
+ "hook": "Two parents have a trait, and their son does not. Two other parents do not have a trait, and their daughter does. Those two couples look like opposites. They are the same cross. Once you see why, you can settle most pedigree questions by finding a single family of three.",
+ "prereq": [
+  {
+   "q": "Two parents are both <i>Aa</i>. What fraction of their children are expected to be <i>aa</i>?",
+   "options": [
+    "1/4",
+    "1/2",
+    "3/4"
+   ],
+   "correct": 0,
+   "why": "Each parent gives <i>a</i> with chance 1/2, and 1/2 × 1/2 = 1/4.",
+   "review": "one-gene-crosses"
+  },
+  {
+   "q": "An unaffected woman has a father with a recessive condition. What is she?",
+   "options": [
+    "An obligate carrier",
+    "<i>AA</i>",
+    "Not settled"
+   ],
+   "correct": 0,
+   "why": "Her father is <i>aa</i> and gave her an <i>a</i>. She is unaffected, so she is <i>Aa</i>.",
+   "review": "reading-pedigrees"
+  }
+ ],
+ "figure": {
+  "figure": "autosomal-pedigrees-tests",
+  "caption": "In both families the child who differs from both parents is the recessive one."
+ },
+ "chain": [
+  {
+   "cause": "A child is affected and both parents are not",
+   "effect": "the allele was present in a parent and did not show: recessive"
+  },
+  {
+   "cause": "A child is unaffected and both parents are affected",
+   "effect": "each parent has an allele without the trait and still shows it: dominant"
+  },
+  {
+   "cause": "No child differs from both parents",
+   "effect": "both kinds may fit, so write genotypes for each"
+  },
+  {
+   "cause": "The trait is rare",
+   "effect": "the kind that needs fewer carriers from outside is more likely"
+  }
+ ],
+ "ideas": [
+  "<b>Find a child who differs from both parents.</b> That couple settles it.",
+  "Unaffected parents, affected child: <b>recessive</b>. Affected parents, unaffected child: <b>dominant</b>.",
+  "For a dominant trait, the unaffected people are <i>aa</i>, so start with them.",
+  "Skipped generations and \"half of the children\" are signs. They lean one way and do not prove it.",
+  "The tests assume complete penetrance and no new mutation. Say so in your answer."
+ ],
+ "misconception": {
+  "wrong": "A trait that shows up in many members of a family is dominant, and a rare one is recessive.",
+  "right": "How many people have it does not decide. A recessive trait can fill a family when an affected person has children with a carrier, and many rare conditions are dominant. Look at couples and their children."
+ },
+ "check": [
+  "gen-autosomal-pedigrees-1",
+  "gen-autosomal-pedigrees-2",
+  "gen-autosomal-pedigrees-3",
+  "gen-autosomal-pedigrees-5",
+  "gen-autosomal-pedigrees-7",
+  "gen-autosomal-pedigrees-8",
+  "gen-autosomal-pedigrees-14",
+  "gen-autosomal-pedigrees-17"
+ ],
+ "summary": "To tell dominant from recessive, look for a child who differs from both parents. Unaffected parents with an affected child mean recessive. Affected parents with an unaffected child mean dominant. If no couple settles it, write genotypes for both kinds and compare how many outsiders would need to carry a rare allele. The tests assume complete penetrance and no new mutation."
+}

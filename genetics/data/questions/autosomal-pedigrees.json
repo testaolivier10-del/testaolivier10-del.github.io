@@ -1,0 +1,966 @@
+{
+ "stimuli": {
+  "autosomal-pedigrees-s1": {
+   "kind": "pedigree",
+   "title": "A family with nail-patella syndrome",
+   "invented": true,
+   "text": "Nail-patella syndrome changes the nails, knees and elbows. It is rare, about 1 person in 50,000. In this family everyone was examined. Suppose at first that you do not know how it is inherited.",
+   "pedigree": {
+    "trait": "nail-patella syndrome",
+    "mode": "AD",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m",
+      "affected": true
+     },
+     {
+      "id": "I-2",
+      "sex": "f"
+     },
+     {
+      "id": "II-1",
+      "sex": "m"
+     },
+     {
+      "id": "II-2",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "m",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-4",
+      "sex": "f"
+     },
+     {
+      "id": "II-5",
+      "sex": "m",
+      "affected": true,
+      "proband": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-6",
+      "sex": "f"
+     },
+     {
+      "id": "III-1",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "m",
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-3",
+      "sex": "f",
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-4",
+      "sex": "m",
+      "parents": [
+       "II-3",
+       "II-4"
+      ]
+     },
+     {
+      "id": "III-5",
+      "sex": "f",
+      "parents": [
+       "II-3",
+       "II-4"
+      ]
+     },
+     {
+      "id": "III-6",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "II-5",
+       "II-6"
+      ]
+     },
+     {
+      "id": "III-7",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "II-5",
+       "II-6"
+      ]
+     },
+     {
+      "id": "III-8",
+      "sex": "m",
+      "parents": [
+       "II-5",
+       "II-6"
+      ]
+     }
+    ]
+   }
+  },
+  "autosomal-pedigrees-s2": {
+   "kind": "pedigree",
+   "title": "A family with MCAD deficiency",
+   "invented": true,
+   "text": "In MCAD deficiency the body cannot use some fats for energy during a long fast. With early diagnosis and regular meals, most people with it do well. Everyone in this family was tested, so you can rely on who is affected. Use <i>M</i> and <i>m</i>.",
+   "pedigree": {
+    "trait": "MCAD deficiency",
+    "mode": "AR",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m"
+     },
+     {
+      "id": "I-2",
+      "sex": "f"
+     },
+     {
+      "id": "II-1",
+      "sex": "f"
+     },
+     {
+      "id": "II-2",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "f",
+      "affected": true,
+      "proband": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-4",
+      "sex": "f",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-5",
+      "sex": "m"
+     },
+     {
+      "id": "III-1",
+      "sex": "m",
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "f",
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-3",
+      "sex": "m",
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-4",
+      "sex": "f",
+      "parents": [
+       "II-4",
+       "II-5"
+      ]
+     },
+     {
+      "id": "III-5",
+      "sex": "m",
+      "parents": [
+       "II-4",
+       "II-5"
+      ]
+     }
+    ]
+   }
+  },
+  "autosomal-pedigrees-s3": {
+   "kind": "quantitative",
+   "title": "Four families, four traits",
+   "invented": true,
+   "text": "Each family has a different rare trait caused by one autosomal gene. Everyone with the genotype for a trait shows it. No new mutations took place.",
+   "table": {
+    "caption": "One couple and its children in each family (invented data for practice)",
+    "cols": [
+     "Family",
+     "Parents",
+     "Affected children",
+     "Unaffected children"
+    ],
+    "rows": [
+     [
+      "P",
+      "both unaffected",
+      "1",
+      "5"
+     ],
+     [
+      "Q",
+      "both affected",
+      "4",
+      "2"
+     ],
+     [
+      "R",
+      "one affected, one unaffected",
+      "3",
+      "3"
+     ],
+     [
+      "S",
+      "both affected",
+      "5",
+      "0"
+     ]
+    ]
+   }
+  },
+  "autosomal-pedigrees-s4": {
+   "kind": "pedigree",
+   "title": "A family that does not settle it",
+   "invented": true,
+   "text": "This trait is caused by one autosomal gene. Everyone with the genotype for it shows it. You do not know whether it is dominant or recessive, or whether it is rare.",
+   "pedigree": {
+    "trait": "the trait",
+    "mode": "AD",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m"
+     },
+     {
+      "id": "I-2",
+      "sex": "f",
+      "affected": true
+     },
+     {
+      "id": "II-1",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-2",
+      "sex": "m",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "m",
+      "affected": true,
+      "proband": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-4",
+      "sex": "f",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-autosomal-pedigrees-1",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a pedigree for a one-gene trait, two unaffected parents have an affected child. Every person with the genotype for the trait shows it, and there is no new mutation. What can you conclude?",
+   "options": [
+    "The trait is dominant, and one parent is heterozygous",
+    "The trait is recessive, and one parent is homozygous for it",
+    "Nothing yet, because one affected child is too few",
+    "The trait is recessive, and both parents are heterozygous"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If the trait were dominant, the child's allele would have come from a parent, and that parent would be affected. Neither is. So the allele was hidden in both, which means recessive.",
+    "options": [
+     "A heterozygous parent would then show the trait.",
+     "That parent would be affected.",
+     "One is enough here. A dominant allele does not pass through an unaffected parent under these conditions.",
+     "Right: each parent gave one copy of an allele that did not show in them."
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-2",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two parents with achondroplasia, a dominant condition that affects bone growth, have a child of average height. What are the parents' genotypes?",
+   "options": [
+    "Both are <i>DD</i>",
+    "One is <i>DD</i> and the other is <i>Dd</i>",
+    "Both are <i>Dd</i>",
+    "Both are <i>dd</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The child of average height is <i>dd</i>, so each parent gave a <i>d</i>. Both parents are affected, so each also has a <i>D</i>.",
+    "options": [
+     "They would have no <i>d</i> to pass on, and the child would be affected.",
+     "Every child would get a <i>D</i> from the first parent and be affected.",
+     "Right: each has one allele for the condition and one without it.",
+     "A <i>dd</i> person does not have a dominant condition."
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-3",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which kind of inheritance fits this family best, and why?",
+   "stimulus": "autosomal-pedigrees-s1",
+   "options": [
+    "Autosomal recessive, since some children of affected parents are unaffected",
+    "Autosomal recessive, since I-2 and II-3 are unaffected",
+    "Autosomal dominant, since each affected child has an affected parent",
+    "Autosomal dominant, since more than a quarter of the family is affected"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Every affected child has an affected parent, the condition appears in all three generations, and about half of the children of affected parents have it. For a rare condition, that is the pattern of a dominant allele.",
+    "options": [
+     "That happens with dominant conditions too, when the affected parent is <i>Aa</i>.",
+     "Unaffected people fit either kind. Look at who the parents of the affected people are.",
+     "Right: the allele shows in each person it passes through.",
+     "The share of affected people in a small family does not decide it. Who passes it to whom does."
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-4",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "If the condition were recessive instead, some people who joined this family from outside would have to be carriers. How many of them?",
+   "stimulus": "autosomal-pedigrees-s1",
+   "why": {
+    "correct": "If recessive, each affected person is <i>aa</i>, and the unaffected parent of an affected child has to be <i>Aa</i>. Those people are I-2, II-1 and II-6: 3 unrelated carriers of a rare allele. That is very unlikely."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      1,
+      1,
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "II-4 joined the family too, but II-3 is unaffected and neither of their children is affected, so nothing requires her to carry the allele."
+     },
+     {
+      "value": 2,
+      "why": "Count I-2 as well. Her children II-2 and II-5 are affected, so she would have given each one an <i>a</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-5",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The condition is dominant, with alleles <i>N</i> and <i>n</i>. What is the genotype of II-2, and what proves it?",
+   "stimulus": "autosomal-pedigrees-s1",
+   "options": [
+    "<i>Nn</i>, because her mother is unaffected and gave her an <i>n</i>",
+    "<i>NN</i>, because she is affected and so is her father",
+    "<i>N_</i>, because an affected person may be <i>NN</i> or <i>Nn</i>",
+    "<i>nn</i>, because two of her children are unaffected"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "She is affected, so she has an <i>N</i>. Her mother I-2 is unaffected, <i>nn</i>, and gave her an <i>n</i>.",
+    "options": [
+     "Right: an affected child of an unaffected parent is heterozygous.",
+     "Her father gave her the <i>N</i>. Her mother had no <i>N</i> to give.",
+     "True before you look at her mother. An <i>nn</i> mother settles the blank.",
+     "An <i>nn</i> person does not have a dominant condition."
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-6",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "II-3 and II-4 have a third child. What is the chance that the child has the condition?",
+   "stimulus": "autosomal-pedigrees-s1",
+   "why": {
+    "correct": "II-3 is unaffected, so he is <i>nn</i>. II-4 is unaffected too. Neither has an <i>N</i> to give, so the chance is 0 (apart from a rare new mutation)."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "nn",
+      "nn",
+      "N_"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "1/4 is for two carriers of a recessive condition. For a dominant one, an unaffected person does not have the allele."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "1/2 is for a child of an affected <i>Nn</i> parent. II-3 is unaffected although his father is not."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-7",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which people rule out dominant inheritance in this family?",
+   "stimulus": "autosomal-pedigrees-s2",
+   "options": [
+    "I-1 and I-2, with II-2 and II-3",
+    "II-1 and II-2, with their three children",
+    "II-4 and II-5, with their two children",
+    "II-2 and II-3, because they are brother and sister"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "I-1 and I-2 are unaffected and have two affected children. With a dominant allele, at least one parent of an affected child is affected.",
+    "options": [
+     "Right: two unaffected parents with an affected child.",
+     "An affected and an unaffected parent can have three unaffected children with either kind of inheritance.",
+     "Nobody in that branch is affected, so it fits both kinds.",
+     "Two affected siblings appear with both kinds. It is the parents who settle it."
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-8",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the chance that III-1 is a carrier?",
+   "stimulus": "autosomal-pedigrees-s2",
+   "why": {
+    "correct": "His father II-2 is <i>mm</i> and gave him an <i>m</i> for certain. He is unaffected, so the other allele is <i>M</i>. He is <i>Mm</i> with chance 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      "1/2",
+      "1/2"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "1/2 is the chance for a child of a carrier and a person without the allele. His father is affected and has no <i>M</i> to give."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "2/3 is for an unaffected child of two carriers. One of his parents is <i>mm</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-9",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Generation II has affected people, and generations I and III do not. Why is this common with recessive conditions?",
+   "stimulus": "autosomal-pedigrees-s2",
+   "options": [
+    "The allele is lost in one generation and comes back by mutation",
+    "The allele is carried without showing by people who have one copy",
+    "The condition can appear in each second generation",
+    "The allele becomes dominant in one generation and recessive in the next"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The allele is in all three generations. It shows only in people who got it from both parents. The parents of those people, and usually their children, have one copy.",
+    "options": [
+     "The allele passes down the whole time. Losing and regaining it would be very rare.",
+     "Right: I-1, I-2 and the children of II-2 are carriers.",
+     "There is no such timetable. It appears whenever a child gets two copies.",
+     "Whether the condition is recessive does not change from parent to child."
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-10",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "II-1 has a test that shows she carries <i>m</i>. She and II-2 plan a fourth child. Write the setup for the chance that the child is affected, as the chance of an <i>m</i> from II-2 times the chance of an <i>m</i> from II-1. Then give the answer.",
+   "stimulus": "autosomal-pedigrees-s2",
+   "why": {
+    "correct": "II-2 is <i>mm</i>, so he gives <i>m</i> with chance 1. II-1 is <i>Mm</i>, so she gives <i>m</i> with chance 1/2: $1 \\times \\frac{1}{2} = \\frac{1}{2}$."
+   },
+   "setup": {
+    "answer": "1 * 1/2",
+    "mistakes": [
+     {
+      "expr": "1/2 * 1/2",
+      "why": "That is for two carriers. II-2 is affected, so both of his alleles are m."
+     },
+     {
+      "expr": "1 * 1",
+      "why": "II-1 is a carrier. She also has an M, and gives it half of the time."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "crossProb",
+      "args": [
+       "mm",
+       "Mm",
+       "mm"
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         4
+        ]
+       },
+       "why": "One quarter is for two carriers. II-2 is homozygous."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-11",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which two families settle whether the trait is dominant or recessive?",
+   "stimulus": "autosomal-pedigrees-s3",
+   "options": [
+    "P and Q",
+    "P and S",
+    "Q and R",
+    "R and S"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Family P: unaffected parents with an affected child means recessive. Family Q: affected parents with unaffected children means dominant. Families R and S fit both.",
+    "options": [
+     "Right: in each one, a child differs from both parents.",
+     "P settles it. In S all the children look like their parents, which fits both kinds.",
+     "Q settles it. In R one parent has the trait, so affected and unaffected children fit either kind.",
+     "Neither has a child who differs from both parents."
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-12",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If the trait in family R is recessive, what are the parents?",
+   "stimulus": "autosomal-pedigrees-s3",
+   "options": [
+    "<i>aa</i> and <i>AA</i>",
+    "<i>aa</i> and <i>Aa</i>",
+    "<i>Aa</i> and <i>Aa</i>",
+    "<i>Aa</i> and <i>aa</i>, with <i>Aa</i> the affected one"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The affected parent is <i>aa</i>. Three children are affected, so the unaffected parent gave them an <i>a</i> and is <i>Aa</i>. <i>aa</i> × <i>Aa</i> gives half affected, as in the table.",
+    "options": [
+     "All the children would then be unaffected carriers.",
+     "Right: the unaffected parent has to carry the allele.",
+     "Neither would be affected, but one parent in family R is.",
+     "That is the pair if the trait is dominant."
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-13",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In family S both parents and all five children are affected. Suppose the trait is dominant and both parents are heterozygous. What is the chance that five children in a row are affected, and what does it suggest?",
+   "stimulus": "autosomal-pedigrees-s3",
+   "options": [
+    "About 0.001, so the trait is almost surely recessive",
+    "Exactly 0, so the trait is recessive",
+    "About 0.24, so a dominant trait is still quite possible",
+    "Exactly 1, so the trait is dominant"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Each child of <i>Aa</i> × <i>Aa</i> is affected with chance 3/4 for a dominant trait: $(\\frac{3}{4})^{5}$ is about 0.24. That is not rare, so the family does not rule this out.",
+    "options": [
+     "That is 1/4 multiplied by itself five times, the chance of five unaffected children in a row.",
+     "Two <i>Aa</i> parents can have five affected children. Each child is a new chance of 3/4.",
+     "Right: five of five happens in about one such family out of four.",
+     "That would need a homozygous parent. Even then, a recessive trait fits as well."
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-14",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statement about this family is correct?",
+   "stimulus": "autosomal-pedigrees-s4",
+   "options": [
+    "Dominant inheritance alone fits it, since the trait is in both generations",
+    "Recessive inheritance alone fits it, since I-1 is unaffected",
+    "Neither fits it, because half of the children are affected",
+    "Both dominant and recessive inheritance fit it"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Dominant: I-2 is <i>Aa</i> and I-1 is <i>aa</i>. Recessive: I-2 is <i>aa</i> and I-1 is <i>Aa</i>. Both give half affected children, so both fit.",
+    "options": [
+     "It is in both generations under recessive inheritance too, if I-1 is a carrier.",
+     "An unaffected father fits a dominant trait as well: he would be <i>aa</i>.",
+     "Half is what both kinds predict here.",
+     "Right: each gives a 1:1 cross between these parents."
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-15",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "II-1 and II-2 each marry and have children. Which result would settle the question?",
+   "stimulus": "autosomal-pedigrees-s4",
+   "options": [
+    "II-1 and an unaffected partner have an affected child",
+    "II-2 and an unaffected partner have an affected child",
+    "II-1 and an unaffected partner have an unaffected child",
+    "II-2 and an affected partner have an affected child"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Look for a child who differs from both parents. If II-2 and his partner are both unaffected and have an affected child, the trait is recessive.",
+    "options": [
+     "This fits a dominant trait, and a recessive one if the partner is a carrier.",
+     "Right: unaffected parents with an affected child means recessive.",
+     "This fits both kinds. One affected parent and one unaffected child is no test.",
+     "The child has an affected parent, so both kinds still fit."
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-16",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Now you learn that the trait is very rare and that I-1 is not related to I-2. How does that change your view?",
+   "stimulus": "autosomal-pedigrees-s4",
+   "options": [
+    "Recessive is now more likely, because recessive traits are the rare ones",
+    "Dominant is now more likely, but recessive is still possible",
+    "Dominant is now certain, because I-1 has no allele for the trait",
+    "Nothing changes, because rarity has no effect on a family"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "For a recessive trait, I-1 would have to be a carrier. If the trait is rare, carriers are uncommon. A dominant trait needs only one copy, from I-2. So dominant becomes more likely, though not certain.",
+    "options": [
+     "Rare and recessive are different things. Many dominant conditions are very rare.",
+     "Right: a dominant trait needs one copy of a rare allele. A recessive one needs three.",
+     "It is unlikely that I-1 carries the allele, not impossible.",
+     "Rarity changes how likely it is that a person from outside carries the allele."
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-17",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A condition is autosomal dominant with complete penetrance. Whose complete genotype do you know on sight?",
+   "options": [
+    "The unaffected people",
+    "The affected people",
+    "The parents of affected people",
+    "The carriers"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "With a dominant condition, anyone with the allele is affected. An unaffected person has none, so is <i>aa</i>. An affected person may be <i>AA</i> or <i>Aa</i>.",
+    "options": [
+     "Right: they are all <i>aa</i>.",
+     "An affected person has at least one <i>A</i>. The second allele needs more evidence.",
+     "At least one of them is affected, but that person may be <i>AA</i> or <i>Aa</i>.",
+     "With a dominant condition and complete penetrance, nobody has the allele without being affected."
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-18",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "order",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You have a pedigree for a trait of one autosomal gene and do not know how it is inherited. Put the steps in a sensible order.",
+   "options": [
+    "Look for a child who differs from both parents",
+    "If there is none, write genotypes for dominant and for recessive inheritance",
+    "Reject a kind that does not fit every couple",
+    "If both still fit, count the outsiders who would need to carry the allele",
+    "State the more likely kind, and say that it is not proved"
+   ],
+   "why": {
+    "correct": "Search for the decisive evidence first. Only if there is none do you need to compare the two explanations by how likely they are."
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-19",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Piebaldism, patches of skin and hair without pigment from birth, is an autosomal dominant condition. A man with it has an unaffected mother. His wife is unaffected. They plan three children. What is the chance that none of the three is affected?",
+   "why": {
+    "correct": "His mother is unaffected, so he is <i>Bb</i>, and his wife is <i>bb</i>. Each child is unaffected with chance 1/2, so for three children it is $\\frac{1}{2} \\times \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{8}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      "1/2",
+      3
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That is the chance for one child. All three have to be unaffected, so multiply."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7,
+        8
+       ]
+      },
+      "why": "That is the chance that at least one is affected."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-autosomal-pedigrees-20",
+   "unit": "pedigrees",
+   "topic": "autosomal-pedigrees",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two unaffected people have a son with a one-gene condition. The gene is on an autosome, and everyone with the genotype shows the condition. Complete the argument.",
+   "why": {
+    "correct": "Assume the opposite and look for a contradiction. If the condition were dominant, a parent would show it."
+   },
+   "specific": {
+    "frame": "If the condition were dominant, the son's allele would have come from ___. Both parents are ___, so the condition is ___.",
+    "slots": {
+     "a": {
+      "label": "Where a dominant allele would come from",
+      "options": [
+       "an affected parent",
+       "an unaffected carrier parent"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "With a dominant condition, a person with the allele is affected. There are no unaffected carriers here."
+      }
+     },
+     "b": {
+      "label": "The parents",
+      "options": [
+       "unaffected",
+       "affected"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The question says that they are unaffected."
+      }
+     },
+     "c": {
+      "label": "Conclusion",
+      "options": [
+       "autosomal recessive",
+       "autosomal dominant",
+       "not possible to settle"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The argument just ruled this out.",
+       "2": "An affected child of two unaffected parents does settle it under these conditions."
+      }
+     }
+    },
+    "model": "If the condition were dominant, the son's allele would have come from an affected parent. Both parents are unaffected, so the condition is autosomal recessive."
+   }
+  }
+ ]
+}

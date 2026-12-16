@@ -1,0 +1,72 @@
+{
+ "topic": "pedigree-probability",
+ "hook": "Nadia's brother had a recessive condition. Her partner has an uncle who had the same one. Both of them are healthy, and no one in either family has been tested. They ask what the risk is for their child. It is 1 in 18. By the end of this lesson you will be able to show them each step.",
+ "prereq": [
+  {
+   "q": "Two things must both happen, with chances 1/2 and 1/4, and one does not affect the other. What is the chance of both?",
+   "options": [
+    "1/8",
+    "3/4",
+    "1/2"
+   ],
+   "correct": 0,
+   "why": "For \"and\", multiply: 1/2 × 1/4 = 1/8.",
+   "review": "probability-multi-gene"
+  },
+  {
+   "q": "An unaffected couple has a child with an autosomal recessive condition. What are the parents?",
+   "options": [
+    "Both carriers, for certain",
+    "Both carriers with chance 2/3",
+    "One carrier and one not"
+   ],
+   "correct": 0,
+   "why": "The child got one copy from each parent.",
+   "review": "reading-pedigrees"
+  }
+ ],
+ "figure": {
+  "figure": "pedigree-probability-chain",
+  "caption": "Each uncertain step gets a fraction. Multiply down the path."
+ },
+ "chain": [
+  {
+   "cause": "A sibling is <i>aa</i> and the parents are unaffected",
+   "effect": "both parents are carriers for certain"
+  },
+  {
+   "cause": "The person is unaffected",
+   "effect": "<i>aa</i> is ruled out, and 2 of the 3 parts left are carriers: 2/3"
+  },
+  {
+   "cause": "A carrier passes on one of two alleles",
+   "effect": "each step down to a child multiplies by 1/2"
+  },
+  {
+   "cause": "Both parents have to be carriers and both have to pass the allele on",
+   "effect": "multiply the two chances, then multiply by 1/4"
+  }
+ ],
+ "ideas": [
+  "<b>Start with what is certain.</b> Parents and unaffected children of an affected person are carriers with chance 1.",
+  "An unaffected child of two carriers is a carrier with chance <b>2/3</b>.",
+  "Each step from a carrier to a child multiplies by <b>1/2</b>.",
+  "Ask: could this person have been affected? If not, being healthy tells you nothing.",
+  "End with <b>1/4</b>: two carriers, affected child."
+ ],
+ "misconception": {
+  "wrong": "Half of the children of two carriers are carriers, so a healthy sister of an affected man is a carrier with chance 1/2.",
+  "right": "Half of <b>all</b> the children are carriers. She is healthy, so she is in the 3/4 that are not affected. Of those, 2/3 are carriers."
+ },
+ "check": [
+  "gen-pedigree-probability-1",
+  "gen-pedigree-probability-2",
+  "gen-pedigree-probability-3",
+  "gen-pedigree-probability-4",
+  "gen-pedigree-probability-5",
+  "gen-pedigree-probability-14",
+  "gen-pedigree-probability-15",
+  "gen-pedigree-probability-17"
+ ],
+ "summary": "To find the risk for a child, start with the people whose genotype is certain. The unaffected child of two carriers is a carrier with chance 2/3. Each step down from a carrier multiplies by 1/2. Multiply the chances for the two parents, then multiply by 1/4 for an affected child. Take out the <i>aa</i> quarter only for a person who could have been affected."
+}

@@ -1,0 +1,1040 @@
+{
+ "stimuli": {
+  "pedigree-probability-s1": {
+   "kind": "pedigree",
+   "title": "Two families with cystinosis, one couple",
+   "invented": true,
+   "text": "Cystinosis is autosomal recessive: crystals of the amino acid cystine build up in cells. III-1 and III-2 are planning a child. Both are unaffected. II-3 comes from a family without the condition. Assume that he does not carry the allele. Nobody has been tested.",
+   "pedigree": {
+    "trait": "cystinosis",
+    "mode": "AR",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m"
+     },
+     {
+      "id": "I-2",
+      "sex": "f"
+     },
+     {
+      "id": "I-3",
+      "sex": "m"
+     },
+     {
+      "id": "I-4",
+      "sex": "f"
+     },
+     {
+      "id": "II-1",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-2",
+      "sex": "f",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "m"
+     },
+     {
+      "id": "II-4",
+      "sex": "m",
+      "parents": [
+       "I-3",
+       "I-4"
+      ]
+     },
+     {
+      "id": "II-5",
+      "sex": "f"
+     },
+     {
+      "id": "III-1",
+      "sex": "m",
+      "proband": true,
+      "parents": [
+       "II-2",
+       "II-3"
+      ],
+      "partners": [
+       "III-2"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "f",
+      "parents": [
+       "II-4",
+       "II-5"
+      ]
+     },
+     {
+      "id": "III-3",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "II-4",
+       "II-5"
+      ]
+     }
+    ]
+   }
+  },
+  "pedigree-probability-s2": {
+   "kind": "pedigree",
+   "title": "An Arabian stallion and his half brother",
+   "invented": true,
+   "text": "Severe combined immunodeficiency (SCID) in Arabian horses is autosomal recessive. Affected foals cannot fight infections and die young. The sire I-2 had a foal with each of two mares. Mare I-3 was tested and does not carry the allele. Use <i>F</i> and <i>f</i>. Nobody else was tested.",
+   "pedigree": {
+    "trait": "SCID",
+    "mode": "AR",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "f"
+     },
+     {
+      "id": "I-2",
+      "sex": "m"
+     },
+     {
+      "id": "I-3",
+      "sex": "f"
+     },
+     {
+      "id": "II-1",
+      "sex": "m",
+      "affected": true,
+      "deceased": true,
+      "parents": [
+       "I-2",
+       "I-1"
+      ]
+     },
+     {
+      "id": "II-2",
+      "sex": "m",
+      "proband": true,
+      "parents": [
+       "I-2",
+       "I-3"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "f",
+      "partners": [
+       "II-2"
+      ]
+     }
+    ]
+   }
+  },
+  "pedigree-probability-s3": {
+   "kind": "pedigree",
+   "title": "Cousins whose grandfather had alkaptonuria",
+   "invented": true,
+   "text": "Alkaptonuria is autosomal recessive. I-1 had it. His wife I-2 did not, and tests show that she, II-1 and II-4 do not carry the allele. III-2 and III-3 are first cousins and are expecting a child.",
+   "pedigree": {
+    "trait": "alkaptonuria",
+    "mode": "AR",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m",
+      "affected": true,
+      "deceased": true
+     },
+     {
+      "id": "I-2",
+      "sex": "f",
+      "deceased": true
+     },
+     {
+      "id": "II-1",
+      "sex": "m"
+     },
+     {
+      "id": "II-2",
+      "sex": "f",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "m",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-4",
+      "sex": "f"
+     },
+     {
+      "id": "III-1",
+      "sex": "m",
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "f",
+      "proband": true,
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-3",
+      "sex": "m",
+      "parents": [
+       "II-3",
+       "II-4"
+      ],
+      "partners": [
+       "III-2"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-pedigree-probability-1",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A woman's brother has a recessive condition. She and both of their parents are unaffected. Why is the chance that she is a carrier 2/3 and not 1/2?",
+   "options": [
+    "Her brother took one of the four combinations, so three are left for her, and two of those are carriers",
+    "Two of the three people who are known to have the allele, her parents and her brother, are carriers",
+    "She is unaffected, so she is one of the three parts that are not <i>aa</i>, and two of those are carriers",
+    "Women are carriers more often than men for conditions of autosomal genes, so the usual 1/2 is raised for her"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Children of two carriers are 1/4 <i>AA</i>, 1/2 <i>Aa</i> and 1/4 <i>aa</i>. She is unaffected, so <i>aa</i> is out. That leaves 3 parts, and 2 of them are <i>Aa</i>.",
+    "options": [
+     "Children do not use up combinations. Each child is a new draw from all four. It is her own health that rules out <i>aa</i>.",
+     "The fraction is about her possible genotypes, not about a head count in the family.",
+     "Right: knowing that she is unaffected removes a quarter of the cases.",
+     "Autosomal alleles pass to sons and daughters alike."
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-2",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A man's mother has a recessive condition. His father does not have it and has no family history of it. The man is unaffected. What is the chance that he is a carrier?",
+   "why": {
+    "correct": "His mother is <i>aa</i>, so he got an <i>a</i> from her for certain. He is unaffected, so he is <i>Aa</i>. The chance is 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "complement",
+     "args": [
+      0
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "2/3 is for an unaffected person whose parents are both carriers. His mother is homozygous and has no <i>A</i> to give."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "1/2 is the chance for a child of a carrier and a person without the allele. His mother has two copies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-3",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the chance that II-2 is a carrier?",
+   "stimulus": "pedigree-probability-s1",
+   "why": {
+    "correct": "Her sister II-1 is affected and her parents are not, so both parents are carriers. II-2 is unaffected, so she is a carrier with chance 2/3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      "1/2",
+      "3/4"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "1/2 is the share of carriers among all children of two carriers. You know that II-2 is unaffected, so leave out the affected quarter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-4",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that III-1 is a carrier?",
+   "stimulus": "pedigree-probability-s1",
+   "why": {
+    "correct": "Two things must be true: his mother is a carrier (2/3) and she passed the allele to him (1/2). $\\frac{2}{3} \\times \\frac{1}{2} = \\frac{1}{3}$. His father is assumed not to carry it, so III-1 could not be affected, and his health adds no information."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      "2/3",
+      "1/2"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "That is the chance for his mother. She passes the allele on only half of the time."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That would be right if his mother were a carrier for certain. She is one with chance 2/3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-5",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "Write the setup for the chance that the first child of III-1 and III-2 has cystinosis. Then give the answer.",
+   "stimulus": "pedigree-probability-s1",
+   "why": {
+    "correct": "III-1 is a carrier with chance $\\frac{2}{3} \\times \\frac{1}{2} = \\frac{1}{3}$. III-2 has an affected brother, so she is a carrier with chance 2/3. If both are, the child is affected with chance 1/4. $\\frac{1}{3} \\times \\frac{2}{3} \\times \\frac{1}{4} = \\frac{1}{18}$."
+   },
+   "setup": {
+    "answer": "2/3 * 1/2 * 2/3 * 1/4",
+    "mistakes": [
+     {
+      "expr": "2/3 * 2/3 * 1/4",
+      "why": "That treats III-1 as the brother of an affected person. The affected person is his aunt, so one more step of 1/2 is needed."
+     },
+     {
+      "expr": "2/3 * 1/2 * 2/3",
+      "why": "That is the chance that both are carriers. Their child is then affected with chance 1/4."
+     },
+     {
+      "expr": "1/2 * 1/2 * 1/2 * 1/4",
+      "why": "II-2 and III-2 are unaffected children of two carriers, so each is a carrier with chance 2/3."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "product",
+      "args": [
+       "2/3",
+       "1/2",
+       "2/3",
+       "1/4"
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         9
+        ]
+       },
+       "why": "That leaves out the step from II-2 to III-1."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         2,
+         9
+        ]
+       },
+       "why": "That is the chance that both are carriers. Multiply by 1/4."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-6",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "III-1 has a test that shows he is a carrier. III-2 has not been tested. What is the chance now that their child is affected?",
+   "stimulus": "pedigree-probability-s1",
+   "why": {
+    "correct": "His chance is now 1. Hers is still 2/3. $1 \\times \\frac{2}{3} \\times \\frac{1}{4} = \\frac{1}{6}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      1,
+      "2/3",
+      "1/4"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "1/4 is for two people who are both known to be carriers. III-2 is one with chance 2/3."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        18
+       ]
+      },
+      "why": "That used 1/3 for III-1. The test replaces it with 1."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-7",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose the test had shown that III-1 is not a carrier. What is the chance that their child has cystinosis?",
+   "stimulus": "pedigree-probability-s1",
+   "options": [
+    "1/6, because III-2 may still be a carrier",
+    "1/4, because III-2 has an affected brother",
+    "1/18, because the family history is the same",
+    "0, apart from a rare new mutation"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An affected child needs the allele from both parents. With no allele from III-1, the child cannot be <i>aa</i>, whatever III-2 carries.",
+    "options": [
+     "She may be. Her allele alone gives a carrier child, not an affected one.",
+     "1/4 is for two carrier parents.",
+     "The history is the same, but the test has replaced the estimate for III-1 with a fact.",
+     "Right: one parent without the allele is enough to prevent it."
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-8",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does foal II-1 show about the sire, I-2?",
+   "stimulus": "pedigree-probability-s2",
+   "options": [
+    "He is a carrier with chance 2/3",
+    "He is a carrier with chance 1/2",
+    "He is a carrier for certain",
+    "He does not carry it, because II-2 is healthy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "II-1 is <i>ff</i>, so each parent gave an <i>f</i>. The sire is healthy, so he is <i>Ff</i> for certain.",
+    "options": [
+     "2/3 is for an unaffected brother or sister of an affected animal. I-2 is the father.",
+     "His foal proves it. No chance is involved.",
+     "Right: an unaffected parent of an affected foal.",
+     "One healthy foal is expected from a carrier at least half of the time."
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-9",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that the stallion II-2 is a carrier?",
+   "stimulus": "pedigree-probability-s2",
+   "why": {
+    "correct": "His sire is <i>Ff</i> for certain, and his dam I-3 is <i>FF</i> by a test. Their foals are 1/2 <i>FF</i> and 1/2 <i>Ff</i>. None can be affected, so his health does not change this: 1/2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Ff",
+      "FF",
+      "Ff"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "2/3 needs two carrier parents, so that an affected quarter can be left out. Here only the sire is a carrier."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "1/4 is the chance of an affected foal from two carriers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-10",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Mare II-3 is tested and is a carrier. II-2 is still untested. What is the chance that their first foal has SCID?",
+   "stimulus": "pedigree-probability-s2",
+   "why": {
+    "correct": "II-2 is a carrier with chance 1/2. If he is, a foal of two carriers is affected with chance 1/4: $\\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{8}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      "1/2",
+      "1/4"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "That is for two known carriers. II-2 is one with chance 1/2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        6
+       ]
+      },
+      "why": "That uses 2/3 for II-2. He is a half brother of the affected foal, and only his sire is a carrier."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-11",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that III-2 is a carrier?",
+   "stimulus": "pedigree-probability-s3",
+   "why": {
+    "correct": "I-1 was <i>aa</i>, so his unaffected daughter II-2 is <i>Aa</i> for certain. She passes <i>a</i> to III-2 with chance 1/2. III-2's father does not carry it. So the chance is 1 × 1/2 = 1/2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      1,
+      "1/2"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "2/3 is for an unaffected child of two carriers. III-2's father is not a carrier."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "II-2 is a carrier for certain, so there is one uncertain step, not two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-12",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that the child of III-2 and III-3 has alkaptonuria?",
+   "stimulus": "pedigree-probability-s3",
+   "why": {
+    "correct": "Each cousin is a carrier with chance 1/2, by a separate path from I-1. If both are, the child is affected with chance 1/4: $\\frac{1}{2} \\times \\frac{1}{2} \\times \\frac{1}{4} = \\frac{1}{16}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      "1/2",
+      "1/2",
+      "1/4"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "That is for two known carriers. Each of them is a carrier with chance 1/2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        9
+       ]
+      },
+      "why": "That uses 2/3 for each parent. Here each one has one carrier parent, so the chance is 1/2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        8
+       ]
+      },
+      "why": "That counts the chance for one cousin. Both have to be carriers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-13",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Suppose III-2 had a child with an unrelated man instead. Carriers of alkaptonuria are rare in their country. How would the chance of an affected child change, and why?",
+   "stimulus": "pedigree-probability-s3",
+   "options": [
+    "It would rise, because a stranger may bring in a different allele",
+    "It would fall close to 0, because a stranger is unlikely to carry the allele",
+    "It would stay at 1/16, because III-2 is the same person",
+    "It would become 1/8, because one parent is at risk"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The child needs <i>a</i> from both sides. An unrelated man from a population where the allele is rare almost surely has none. Her cousin has a 1 in 2 chance of carrying the same allele as she does.",
+    "options": [
+     "A stranger may carry other rare alleles, but this condition needs two copies for this gene.",
+     "Right: relatives can share a rare allele from one ancestor.",
+     "Her own chance stays at 1/2. The chance for the other parent changes.",
+     "With one parent at risk and the other without the allele, the child cannot be <i>aa</i>."
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-14",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A woman's sister has cystic fibrosis, an autosomal recessive condition. The woman and her parents are unaffected. Her partner has no family history, and in his population about 1 person in 25 is a carrier. What is the chance that their child has cystic fibrosis?",
+   "why": {
+    "correct": "She is a carrier with chance 2/3, and he is with chance 1/25. If both are, the child is affected with chance 1/4: $\\frac{2}{3} \\times \\frac{1}{25} \\times \\frac{1}{4} = \\frac{1}{150}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      "2/3",
+      "1/25",
+      "1/4"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        6
+       ]
+      },
+      "why": "That treats her partner as a known carrier. He is one with chance 1/25."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        200
+       ]
+      },
+      "why": "That uses 1/2 for the woman. She is unaffected, so it is 2/3."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        100
+       ]
+      },
+      "why": "That leaves out the woman's own chance of 2/3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-15",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nail-patella syndrome is autosomal dominant with complete penetrance. A man is affected, and his mother is not. His partner is unaffected. What is the chance that their first two children are both affected?",
+   "why": {
+    "correct": "He is heterozygous, because his unaffected mother gave him an allele without the condition. Each child is affected with chance 1/2: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      "1/2",
+      2
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That is for one child. Both have to be affected."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        16
+       ]
+      },
+      "why": "That uses 3/4 for each child, which needs two heterozygous parents. His partner is unaffected."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-16",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two people each have a sibling with the same autosomal recessive condition. Both of them and all four of their parents are unaffected. They plan three children. If both are carriers, what is the chance that at least one of the three children is affected?",
+   "why": {
+    "correct": "The question gives you that both are carriers, so use 1/4 for each child. None affected: $(\\frac{3}{4})^{3} = \\frac{27}{64}$. At least one: $1 - \\frac{27}{64} = \\frac{37}{64}$, about 0.58."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atLeastOne",
+     "args": [
+      "1/4",
+      3
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        27,
+        64
+       ]
+      },
+      "why": "That is the chance that none is affected. Subtract it from 1."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        4
+       ]
+      },
+      "why": "Adding 1/4 three times counts families with two affected children twice. Use 1 minus the chance of none."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-17",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which person is \"2/3\" the right chance of being a carrier of an autosomal recessive condition?",
+   "options": [
+    "An unaffected man whose sister is affected",
+    "An unaffected man whose father is affected",
+    "An unaffected man whose niece is affected",
+    "An unaffected man whose daughter is affected"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The 2/3 rule needs three things: both parents are carriers, the person is unaffected, and nothing else is known about the person.",
+    "options": [
+     "Right: if their parents are unaffected, both are carriers, and the man is one of the three parts that are not affected.",
+     "He is a carrier for certain, because his father has nothing else to give.",
+     "His sibling is a carrier for certain. That says that one of his parents probably carries it, and he has it with chance 1/2.",
+     "He is a carrier for certain, because he gave her one of her two copies."
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-18",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A couple are both known carriers of PKU, which is autosomal recessive. The man also has piebaldism, which is autosomal dominant, and he is heterozygous for it. The woman does not have it. The two genes assort independently, and both conditions show completely. What is the chance that a child has neither condition?",
+   "why": {
+    "correct": "No PKU: 3/4. No piebaldism: 1/2. The genes are independent, so multiply: $\\frac{3}{4} \\times \\frac{1}{2} = \\frac{3}{8}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      "3/4",
+      "1/2"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        8
+       ]
+      },
+      "why": "That is the chance of having both conditions: 1/4 × 1/2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        8
+       ]
+      },
+      "why": "That is the chance of at least one of the two conditions."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-19",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two healthy men ask about a recessive condition. Ravi's parents are both known carriers. Paul's mother is a known carrier, and his father was tested and does not have the allele. Complete the comparison.",
+   "why": {
+    "correct": "Being healthy is news only for a person who could have been affected. Ravi could have been <i>aa</i>. Paul could not."
+   },
+   "specific": {
+    "frame": "Being healthy rules out <i>aa</i> for ___. So Ravi is a carrier with chance ___, and Paul is one with chance ___.",
+    "slots": {
+     "a": {
+      "label": "Who could have been <i>aa</i>",
+      "options": [
+       "Ravi, but not Paul",
+       "both of them",
+       "Paul, but not Ravi"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Paul's father has no <i>a</i> to give, so Paul could not have been <i>aa</i>.",
+       "2": "An <i>aa</i> child needs an <i>a</i> from each parent. Only Ravi has two parents who carry it."
+      }
+     },
+     "b": {
+      "label": "Ravi",
+      "options": [
+       "2/3",
+       "1/2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "1/2 counts the affected quarter too. He is healthy, so leave it out: 2/4 out of 3/4."
+      }
+     },
+     "c": {
+      "label": "Paul",
+      "options": [
+       "1/2",
+       "2/3"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "2/3 needs two carrier parents. His parents can have only <i>AA</i> and <i>Aa</i> children, half and half."
+      }
+     }
+    },
+    "model": "Being healthy rules out aa for Ravi, but not Paul. So Ravi is a carrier with chance 2/3, and Paul is one with chance 1/2."
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-20",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "order",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want the chance that a couple's child has an autosomal recessive condition that runs in both families. Put the steps in order.",
+   "options": [
+    "Mark affected people <i>aa</i> and find the obligate carriers",
+    "Find the chance that each person on the path to the couple is a carrier",
+    "Multiply along each path to get the chance for each parent",
+    "Multiply the two parents' chances together",
+    "Multiply by 1/4 for an affected child of two carriers"
+   ],
+   "why": {
+    "correct": "The genotypes you are sure of come first. From them follow the chances for the people between them and the couple, and the cross comes last."
+   }
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+<p>On the last page you worked out that the healthy sister of an affected man is a carrier with chance 2/3. Now add a fact. Her partner is a known carrier, and they have two healthy children. Is the chance still 2/3? Most people say yes, since her genotype has not changed. But what you <b>know</b> has changed, and a chance describes what you know. This page shows how to update it.</p>
+
+<h2>Count women, not fractions</h2>
+<p>Picture 48 women in her position. Each one is the healthy sister of an affected man, and each has two children with a known carrier.</p>
+<figure id="fig-women" data-fig="conditional-probability-women"><figcaption>The healthy children remove 14 carriers from the picture, and none of the women who are not carriers.</figcaption></figure>
+<p>Of the 48, 32 are carriers. A carrier and her carrier partner have two healthy children with chance $\frac{3}{4} \times \frac{3}{4} = \frac{9}{16}$, so that is 18 of the 32. The 16 women who are not carriers all have healthy children. Our woman has two healthy children, so she is one of the 18 + 16 = 34. Of those, 18 are carriers: $\frac{18}{34} = \frac{9}{17}$, about 0.53.</p>
+<p>The evidence fits both explanations, and it fits "not a carrier" better. So the chance has moved from 0.67 to 0.53.</p>
+
+<h2>The same thing as a table</h2>
+<p>A table does this with fractions in place of women. It has one column for each explanation and four rows.</p>
+<table class="compare">
+<thead><tr><th></th><th>Carrier</th><th>Not a carrier</th></tr></thead>
+<tbody>
+<tr><th>Prior: the chance before the new evidence</th><td>2/3</td><td>1/3</td></tr>
+<tr><th>Conditional: the chance of the evidence if this is true</th><td>3/4 × 3/4 = 9/16</td><td>1</td></tr>
+<tr><th>Joint: prior × conditional</th><td>2/3 × 9/16 = 3/8</td><td>1/3 × 1 = 1/3</td></tr>
+<tr><th>Posterior: joint ÷ sum of the joints</th><td>(9/24) ÷ (17/24) = 9/17</td><td>(8/24) ÷ (17/24) = 8/17</td></tr>
+</tbody>
+</table>
+<ul>
+<li>The <b>prior probability</b> is what you knew before. The priors add to 1.</li>
+<li>The <b>conditional probability</b> is the chance of the evidence, supposing that the explanation at the top of the column is true. This row does not have to add to 1.</li>
+<li>The joint probability is the chance that both are true, so multiply.</li>
+<li>The <b>posterior probability</b> is the updated chance. Dividing by the sum makes the last row add to 1 again.</li>
+</ul>
+<p>The rule behind the table is called <b>Bayes' theorem</b>. You have used it once already: the 2/3 itself came from dividing 1/2 by 3/4, after "she is healthy" ruled out <i>aa</i>.</p>
+
+<h2>More children, more evidence</h2>
+<figure id="fig-curve" data-fig="conditional-probability-curve"><figcaption>The chance falls with each healthy child and never reaches zero. One affected child would send it straight to 1.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: five healthy children.</b> Same woman, same partner, five children, all healthy. What is the chance that she is a carrier? What is the chance that a sixth child is affected?</p>
+<p><b>1. Prior.</b> 2/3 and 1/3.</p>
+<p><b>2. Conditional.</b> Carrier: $(\frac{3}{4})^{5} = \frac{243}{1024}$, about 0.237. Not a carrier: 1.</p>
+<p><b>3. Joint.</b> $\frac{2}{3} \times 0.237 = 0.158$ and $\frac{1}{3} \times 1 = 0.333$.</p>
+<p><b>4. Posterior.</b> $0.158 \div (0.158 + 0.333) = 0.32$.</p>
+<p><b>5. The sixth child.</b> She has to be a carrier, and then the child has to get both copies: $0.32 \times \frac{1}{4} = 0.08$.</p>
+<p>Without the update you would have said $\frac{2}{3} \times \frac{1}{4} = 0.17$, twice as high.</p>
+</div>
+<p>If the partner were affected, <i>aa</i>, each healthy child would count for more. A carrier would then have a healthy child with chance 1/2, not 3/4. This is a testcross, read as evidence.</p>
+
+<h2>Tests that are not perfect</h2>
+<p>Many carrier tests look for the common alleles of a gene and miss the rare ones. A negative result then lowers the chance without removing it.</p>
+<div class="worked">
+<p><b>Worked problem: a negative test.</b> In one population 1 person in 30 is a carrier of a recessive condition. A test finds 85% of carriers. It is never positive in a person who is not a carrier. Lena has no family history, and her test is negative. What is the chance that she is a carrier?</p>
+<p><b>1. Prior.</b> Carrier 1/30, not a carrier 29/30.</p>
+<p><b>2. Conditional.</b> The evidence is a negative result. Carrier: 15% are missed, so 0.15. Not a carrier: 1.</p>
+<p><b>3. Joint.</b> $\frac{1}{30} \times 0.15 = 0.005$ and $\frac{29}{30} \times 1 = 0.967$.</p>
+<p><b>4. Posterior.</b> $0.005 \div 0.972 = 0.0051$, about 1 in 194.</p>
+</div>
+<p>Note what the 15% is. It is the chance of a negative result <b>if</b> she is a carrier. It is not the chance that she is a carrier if the result is negative. Turning a conditional probability around like this is the most common mistake on this topic.</p>
+
+<h2>Conditions that start late</h2>
+<p>Huntington disease is autosomal dominant, and signs usually begin in the thirties or forties. A child of an affected parent has the allele with chance 1/2 at birth. Each year without signs is evidence against it, because some people with the allele would have shown signs by then. The table is the same. The conditional probability in the first column is the share of people with the allele who have no signs at that age. (A genetic test can answer the question directly, and some people choose not to have it.)</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Stopping at the joint probability.</b> Divide by the sum. Check that the posteriors add to 1.</li>
+<li><b>Putting 3/4 in the "not a carrier" column.</b> If she is not a carrier, no child can be affected, so the chance of healthy children is 1.</li>
+<li><b>Updating when both parents are known carriers.</b> There is nothing left to learn. The next child has a chance of 1/4.</li>
+<li><b>Giving the posterior as the risk for the child.</b> Multiply by the chance of passing the allele on.</li>
+</ul>

@@ -1,0 +1,1073 @@
+{
+ "stimuli": {
+  "conditional-probability-s1": {
+   "kind": "pedigree",
+   "title": "Three healthy children",
+   "invented": true,
+   "text": "Phenylketonuria (PKU) is autosomal recessive, and newborns are tested for it. II-2 has a brother with PKU. A test shows that her partner II-3 is a carrier. II-2 has not been tested. None of their three children has PKU.",
+   "pedigree": {
+    "trait": "PKU",
+    "mode": "AR",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m"
+     },
+     {
+      "id": "I-2",
+      "sex": "f"
+     },
+     {
+      "id": "II-1",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-2",
+      "sex": "f",
+      "proband": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "m",
+      "carrier": true
+     },
+     {
+      "id": "III-1",
+      "sex": "f",
+      "parents": [
+       "II-2",
+       "II-3"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "f",
+      "parents": [
+       "II-2",
+       "II-3"
+      ]
+     },
+     {
+      "id": "III-3",
+      "sex": "m",
+      "parents": [
+       "II-2",
+       "II-3"
+      ]
+     }
+    ]
+   }
+  },
+  "conditional-probability-s2": {
+   "kind": "quantitative",
+   "title": "A condition that starts late",
+   "invented": true,
+   "text": "An autosomal dominant condition starts in adult life. Everyone who has the allele gets it in the end. The table gives the share of people with the allele who already show signs at each age. Karim's father has the condition and is heterozygous. His mother does not have the allele. Karim is 50 and has no signs. He has a son who is 20.",
+   "table": {
+    "caption": "People with the allele who show signs by a given age (invented data for practice)",
+    "cols": [
+     "Age",
+     "Show signs by this age"
+    ],
+    "rows": [
+     [
+      "20",
+      "0%"
+     ],
+     [
+      "30",
+      "10%"
+     ],
+     [
+      "40",
+      "35%"
+     ],
+     [
+      "50",
+      "60%"
+     ],
+     [
+      "60",
+      "80%"
+     ],
+     [
+      "70",
+      "95%"
+     ]
+    ]
+   }
+  },
+  "conditional-probability-s3": {
+   "kind": "quantitative",
+   "title": "A carrier test that misses some carriers",
+   "invented": true,
+   "text": "A laboratory tests for carriers of an autosomal recessive condition by looking for its common alleles. The test finds 90% of carriers and misses 10%. It never gives a positive result for a person who is not a carrier. Three unrelated people have a negative result.",
+   "table": {
+    "caption": "Chance of being a carrier before the test (invented data for practice)",
+    "cols": [
+     "Person",
+     "Family history",
+     "Before the test"
+    ],
+    "rows": [
+     [
+      "Aiko",
+      "none",
+      "1/40"
+     ],
+     [
+      "Ben",
+      "brother has the condition, parents do not",
+      "2/3"
+     ],
+     [
+      "Carla",
+      "one parent is a known carrier, the other is not one",
+      "1/2"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-conditional-probability-1",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A woman has a chance of 2/3 of being a carrier of a recessive condition. Her partner is a known carrier. They now have four healthy children. What has happened to the 2/3?",
+   "options": [
+    "It is still 2/3, because her genotype was fixed before the children were born",
+    "It has gone up, because an affected child is now overdue",
+    "It is now 0, because a carrier would have had an affected child by now",
+    "It has gone down, because healthy children fit \"not a carrier\" better"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "If she were a carrier, each child would have had a 1/4 chance of being affected, and four healthy ones in a row would be less likely. If she were not, healthy children are certain. So the evidence points away from \"carrier\".",
+    "options": [
+     "Her genotype has not changed. What you know about it has, and the chance describes what you know.",
+     "Nothing becomes overdue. Each child of two carriers has the same chance of 1/4.",
+     "Two carriers have four healthy children with chance 81/256, about 1 in 3. That is not rare.",
+     "Right: the evidence fits one explanation better than the other."
+    ]
+   }
+  },
+  {
+   "id": "gen-conditional-probability-2",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a table for updating the odds, what does the row \"conditional probability\" hold?",
+   "options": [
+    "The chance of the evidence if each explanation is true",
+    "The chance of each explanation before the evidence",
+    "The chance of each explanation once the evidence is used",
+    "The chance that the evidence and the explanation are both true"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "It takes each explanation in turn, supposes that it is true, and asks how likely the evidence would be. The numbers in this row need not add to 1.",
+    "options": [
+     "Right: for example, the chance of two healthy children if she is a carrier.",
+     "That is the prior probability.",
+     "That is the posterior probability, the last row.",
+     "That is the joint probability, the product of the first two rows."
+    ]
+   }
+  },
+  {
+   "id": "gen-conditional-probability-3",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the prior probability that II-2 is a carrier, before you use her children?",
+   "stimulus": "conditional-probability-s1",
+   "why": {
+    "correct": "She is the unaffected sister of an affected man with unaffected parents: 2/3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      "1/2",
+      "3/4"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That includes the affected quarter of the children of I-1 and I-2. She is unaffected."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-conditional-probability-4",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "If II-2 is a carrier, what is the chance that all three children are without PKU?",
+   "stimulus": "conditional-probability-s1",
+   "why": {
+    "correct": "Both parents would be carriers, so each child is unaffected with chance 3/4: $(\\frac{3}{4})^{3} = \\frac{27}{64}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      "3/4",
+      3
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        64
+       ]
+      },
+      "why": "That is the chance that all three are affected."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        4
+       ]
+      },
+      "why": "That is for one child. All three are unaffected, so multiply three times."
+     },
+     {
+      "value": 1,
+      "why": "It is 1 if she is not a carrier. If she is, each child could have been affected."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-conditional-probability-5",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the posterior probability that II-2 is a carrier, now that you know about the three children?",
+   "stimulus": "conditional-probability-s1",
+   "why": {
+    "correct": "Carrier: $\\frac{2}{3} \\times \\frac{27}{64} = \\frac{9}{32}$. Not a carrier: $\\frac{1}{3} \\times 1 = \\frac{1}{3}$. Put both over 96: 27/96 and 32/96. Posterior: 27 ÷ (27 + 32) = 27/59, about 0.46."
+   },
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "product",
+       "args": [
+        "2/3",
+        "27/64"
+       ]
+      },
+      {
+       "fn": "sum",
+       "args": [
+        {
+         "fn": "product",
+         "args": [
+          "2/3",
+          "27/64"
+         ]
+        },
+        "1/3"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        32
+       ]
+      },
+      "why": "That is the joint probability for \"carrier\". Divide it by the sum of the two joint probabilities."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        27,
+        64
+       ]
+      },
+      "why": "That is the chance of three unaffected children if she is a carrier. You want the reverse."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-conditional-probability-6",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Use that posterior. What is the chance that their fourth child has PKU?",
+   "stimulus": "conditional-probability-s1",
+   "why": {
+    "correct": "She is a carrier with chance 27/59, and then the child is affected with chance 1/4: $\\frac{27}{59} \\times \\frac{1}{4} = \\frac{27}{236}$, about 0.11."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      {
+       "fn": "conditional",
+       "args": [
+        {
+         "fn": "product",
+         "args": [
+          "2/3",
+          "27/64"
+         ]
+        },
+        {
+         "fn": "sum",
+         "args": [
+          {
+           "fn": "product",
+           "args": [
+            "2/3",
+            "27/64"
+           ]
+          },
+          "1/3"
+         ]
+        }
+       ]
+      },
+      "1/4"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        6
+       ]
+      },
+      "why": "That is 2/3 × 1/4, the chance before any children were born. Use the updated chance, 27/59."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "That is right only if she is known to be a carrier."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-conditional-probability-7",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Instead, suppose that their third child had PKU. What would the chance be that II-2 is a carrier?",
+   "stimulus": "conditional-probability-s1",
+   "options": [
+    "Higher than 27/59 but below 1, because two children are healthy",
+    "1, because an affected child needs a copy from her",
+    "2/3, because the affected child cancels the healthy ones",
+    "1/4, because that is the chance of an affected child"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An affected child got one copy from each parent. The evidence would be impossible if she were not a carrier, so the joint probability for \"not a carrier\" would be 0.",
+    "options": [
+     "The two healthy children no longer matter. \"Not a carrier\" has become impossible.",
+     "Right: one affected child settles it, whatever came before.",
+     "Evidence does not cancel like that. An affected child rules out one explanation.",
+     "1/4 is the chance of an affected child if both parents are carriers. The question is about her."
+    ]
+   }
+  },
+  {
+   "id": "gen-conditional-probability-8",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "If Karim has the allele, what is the chance that he shows no signs at 50?",
+   "stimulus": "conditional-probability-s2",
+   "why": {
+    "correct": "By 50, 60% of people with the allele show signs, so 40% do not: $1 - 0.6 = 0.4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "complement",
+     "args": [
+      0.6
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.6,
+      "why": "That is the share who do show signs by 50. Karim has none."
+     },
+     {
+      "value": 0.5,
+      "why": "That is the chance that he got the allele. The question supposes that he has it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-conditional-probability-9",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the chance that Karim has the allele, given that he is 50 and has no signs?",
+   "stimulus": "conditional-probability-s2",
+   "why": {
+    "correct": "Has it: $\\frac{1}{2} \\times 0.4 = 0.2$. Does not have it: $\\frac{1}{2} \\times 1 = 0.5$. Posterior: 0.2 ÷ 0.7 = 2/7, about 0.29."
+   },
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "product",
+       "args": [
+        "1/2",
+        0.4
+       ]
+      },
+      {
+       "fn": "sum",
+       "args": [
+        {
+         "fn": "product",
+         "args": [
+          "1/2",
+          0.4
+         ]
+        },
+        "1/2"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That was his chance at birth. Reaching 50 without signs is evidence against the allele."
+     },
+     {
+      "value": 0.2,
+      "why": "That is the joint probability. Divide by 0.2 + 0.5."
+     },
+     {
+      "value": 0.4,
+      "why": "That is the chance of no signs if he has the allele. The question asks the reverse."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-conditional-probability-10",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the chance that Karim's son has the allele?",
+   "stimulus": "conditional-probability-s2",
+   "why": {
+    "correct": "Karim has it with chance 2/7 and would pass it on with chance 1/2: $\\frac{2}{7} \\times \\frac{1}{2} = \\frac{1}{7}$, about 0.14. The son has no signs at 20, but nobody does at that age, so it adds nothing."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      {
+       "fn": "conditional",
+       "args": [
+        {
+         "fn": "product",
+         "args": [
+          "1/2",
+          0.4
+         ]
+        },
+        {
+         "fn": "sum",
+         "args": [
+          {
+           "fn": "product",
+           "args": [
+            "1/2",
+            0.4
+           ]
+          },
+          "1/2"
+         ]
+        }
+       ]
+      },
+      "1/2"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "That uses Karim's chance at birth, 1/2. At 50 with no signs it is 2/7."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        7
+       ]
+      },
+      "why": "That is Karim's chance. He passes the allele on half of the time."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-conditional-probability-11",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Karim's sister is 70 and has no signs. How does her chance of having the allele compare with his?",
+   "stimulus": "conditional-probability-s2",
+   "options": [
+    "It is the same, 2/7, because they have the same parents",
+    "It is much lower, about 0.05, because few with the allele have no signs at 70",
+    "It is higher, about 0.95, because most people with the allele show signs by 70",
+    "It is still 1/2, because each child of an affected parent has that chance"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Only 5% of people with the allele are free of signs at 70. Her joint probabilities are 1/2 × 0.05 = 0.025 and 0.5, so her chance is 0.025 ÷ 0.525, about 0.05.",
+    "options": [
+     "They started with the same prior. Their evidence differs, since she is 20 years older.",
+     "Right: the less the evidence fits \"has the allele\", the further the chance falls.",
+     "95% is the share with signs among people who have the allele. She has no signs.",
+     "1/2 was her chance at birth. Being 70 without signs is strong evidence against the allele."
+    ]
+   }
+  },
+  {
+   "id": "gen-conditional-probability-12",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that Ben is a carrier after his negative result?",
+   "stimulus": "conditional-probability-s3",
+   "why": {
+    "correct": "Carrier: $\\frac{2}{3} \\times \\frac{1}{10} = \\frac{1}{15}$. Not a carrier: $\\frac{1}{3} \\times 1 = \\frac{5}{15}$. Posterior: 1 ÷ (1 + 5) = 1/6."
+   },
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "product",
+       "args": [
+        "2/3",
+        "1/10"
+       ]
+      },
+      {
+       "fn": "sum",
+       "args": [
+        {
+         "fn": "product",
+         "args": [
+          "2/3",
+          "1/10"
+         ]
+        },
+        "1/3"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        10
+       ]
+      },
+      "why": "That is the share of carriers whom the test misses. It is not the share of negative people who are carriers."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        15
+       ]
+      },
+      "why": "That is the joint probability for \"carrier\". Divide by 1/15 + 5/15."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-conditional-probability-13",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that Carla is a carrier after her negative result?",
+   "stimulus": "conditional-probability-s3",
+   "why": {
+    "correct": "Carrier: $\\frac{1}{2} \\times \\frac{1}{10} = \\frac{1}{20}$. Not a carrier: $\\frac{1}{2} \\times 1 = \\frac{10}{20}$. Posterior: 1 ÷ 11 = 1/11, about 0.09."
+   },
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "product",
+       "args": [
+        "1/2",
+        "1/10"
+       ]
+      },
+      {
+       "fn": "sum",
+       "args": [
+        {
+         "fn": "product",
+         "args": [
+          "1/2",
+          "1/10"
+         ]
+        },
+        "1/2"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        20
+       ]
+      },
+      "why": "That is the joint probability. Divide by the sum, 1/20 + 10/20."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        6
+       ]
+      },
+      "why": "That is the answer for a prior of 2/3. Carla's is 1/2, because only one of her parents is a carrier."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-conditional-probability-14",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "All three people had the same test and the same result. Why does Ben end with the highest chance of being a carrier?",
+   "stimulus": "conditional-probability-s3",
+   "options": [
+    "His test result is less accurate than the other two",
+    "His brother's condition makes the test miss more alleles",
+    "He started with the highest chance before the test",
+    "He is unaffected, and the other two might not be"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The test result counts equally for everyone. Ben started far higher than Aiko, so he ends higher: 1/6 against 1/391.",
+    "options": [
+     "The test misses 10% of carriers whoever is tested.",
+     "The table gives one figure, 10%, for all carriers.",
+     "Right: the posterior depends on the prior as well as on the evidence.",
+     "His being unaffected was already used, in the 2/3."
+    ]
+   }
+  },
+  {
+   "id": "gen-conditional-probability-15",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "A healthy dog has two known carrier parents for a recessive eye disease, so it is a carrier (<i>Ee</i>) with chance 2/3. It is mated with an affected dog (<i>ee</i>), and all four pups are healthy. Write the setup for the joint probability that the dog is a carrier <b>and</b> all four pups are healthy. Then give the value.",
+   "why": {
+    "correct": "An <i>Ee</i> dog mated with <i>ee</i> gives a healthy pup with chance 1/2, so four healthy pups have chance $(\\frac{1}{2})^{4} = \\frac{1}{16}$. Joint: $\\frac{2}{3} \\times \\frac{1}{16} = \\frac{1}{24}$. For the other explanation it is $\\frac{1}{3} \\times 1 = \\frac{1}{3}$, so the posterior would be 1/9."
+   },
+   "setup": {
+    "answer": "2/3 * (1/2)^4",
+    "mistakes": [
+     {
+      "expr": "2/3 * (3/4)^4",
+      "why": "3/4 is for two carriers. The mate is ee, so a pup is healthy only if the tested dog gives E."
+     },
+     {
+      "expr": "1/2 * (1/2)^4",
+      "why": "The dog is healthy and both parents are carriers, so the prior is 2/3."
+     },
+     {
+      "expr": "2/3 * 1/2",
+      "why": "That is for one pup. There are four, so use 1/2 four times."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "product",
+      "args": [
+       "2/3",
+       {
+        "fn": "pow",
+        "args": [
+         "1/2",
+         4
+        ]
+       }
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         9
+        ]
+       },
+       "why": "That is the posterior probability. The question asks for the joint probability, before you divide."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-conditional-probability-16",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A test misses 10% of carriers. A man with a negative result says, \"So there is a 10% chance that I am a carrier.\" What is wrong?",
+   "options": [
+    "He should have said 90%, because the test finds 90% of carriers",
+    "He should have said 0%, because the result was negative",
+    "He has turned a conditional probability around, and left out his prior",
+    "Nothing is wrong, because the test misses the same share of everyone"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "10% is the chance of a negative result if he is a carrier. He wants the chance that he is a carrier if the result is negative. Those two are different, and the second one also depends on his chance before the test.",
+    "options": [
+     "90% is the chance of a positive result if he is a carrier. His result was negative.",
+     "The test misses some carriers, so a negative result lowers the chance but does not remove it.",
+     "Right: the chance of A if B is not the chance of B if A.",
+     "It misses 10% of carriers. For a person who is not a carrier there is nothing to miss."
+    ]
+   }
+  },
+  {
+   "id": "gen-conditional-probability-17",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "order",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps for updating a chance with new evidence in order.",
+   "options": [
+    "List the possible explanations, such as carrier and not a carrier",
+    "Write the prior probability of each one",
+    "Find the chance of the evidence if each one is true",
+    "Multiply down each column to get the joint probabilities",
+    "Divide each joint probability by their sum"
+   ],
+   "why": {
+    "correct": "Prior, conditional, joint, posterior. The last step divides by the sum, so that the chances add to 1 again."
+   }
+  },
+  {
+   "id": "gen-conditional-probability-18",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "specific",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man is a carrier of a recessive condition with prior probability 1/2. His partner is a known carrier, and their one child is unaffected. Fill in the table in words.",
+   "why": {
+    "correct": "Joint probabilities: 1/2 × 3/4 = 3/8 and 1/2 × 1 = 4/8. Posterior for carrier: 3 ÷ 7."
+   },
+   "specific": {
+    "frame": "If he is a carrier, the chance of an unaffected child is ___. If he is not, it is ___. After the child is born, his chance of being a carrier is ___.",
+    "slots": {
+     "a": {
+      "label": "If he is a carrier",
+      "options": [
+       "3/4",
+       "1/4",
+       "1/2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "1/4 is the chance of an affected child. The child is unaffected.",
+       "2": "1/2 is the chance of an unaffected child when the partner is affected. She is a carrier."
+      }
+     },
+     "b": {
+      "label": "If he is not a carrier",
+      "options": [
+       "1",
+       "3/4"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "With one parent who does not have the allele, no child can be affected."
+      }
+     },
+     "c": {
+      "label": "After the child",
+      "options": [
+       "3/7",
+       "3/8",
+       "1/2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "3/8 is the joint probability. Divide it by 3/8 + 4/8.",
+       "2": "1/2 was his prior. The healthy child is weak evidence against \"carrier\", so the chance drops a little."
+      }
+     }
+    },
+    "model": "If he is a carrier, the chance of an unaffected child is 3/4. If he is not, it is 1. After the child is born, his chance of being a carrier is 3/7."
+   }
+  },
+  {
+   "id": "gen-conditional-probability-19",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A woman is a carrier of a recessive condition with prior probability 2/3. Her partner is affected (<i>aa</i>). They have two unaffected children. What is the chance now that she is a carrier?",
+   "why": {
+    "correct": "If she is a carrier, each child of <i>Aa</i> × <i>aa</i> is unaffected with chance 1/2, so two are with chance 1/4. Joint: $\\frac{2}{3} \\times \\frac{1}{4} = \\frac{1}{6}$ and $\\frac{1}{3} \\times 1 = \\frac{2}{6}$. Posterior: 1 ÷ 3 = 1/3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "product",
+       "args": [
+        "2/3",
+        "1/4"
+       ]
+      },
+      {
+       "fn": "sum",
+       "args": [
+        {
+         "fn": "product",
+         "args": [
+          "2/3",
+          "1/4"
+         ]
+        },
+        "1/3"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        17
+       ]
+      },
+      "why": "That uses 3/4 for each child, which is for two carriers. Her partner is affected, so use 1/2."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        6
+       ]
+      },
+      "why": "That is the joint probability for \"carrier\". Divide by 1/6 + 2/6."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-conditional-probability-20",
+   "unit": "pedigrees",
+   "topic": "conditional-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A man is the unaffected brother of a woman with a recessive condition, and their parents are unaffected. His partner is also the unaffected sister of an affected man, with unaffected parents. They have one child, who is unaffected. What is the chance that both of them are carriers?",
+   "why": {
+    "correct": "Prior for \"both carriers\": $\\frac{2}{3} \\times \\frac{2}{3} = \\frac{4}{9}$, so 5/9 for \"not both\". An unaffected child has chance 3/4 if both are carriers and 1 if not. Joint: $\\frac{4}{9} \\times \\frac{3}{4} = \\frac{3}{9}$ and 5/9. Posterior: 3 ÷ 8 = 3/8."
+   },
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "product",
+       "args": [
+        "4/9",
+        "3/4"
+       ]
+      },
+      {
+       "fn": "sum",
+       "args": [
+        {
+         "fn": "product",
+         "args": [
+          "4/9",
+          "3/4"
+         ]
+        },
+        "5/9"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4,
+        9
+       ]
+      },
+      "why": "That is the prior, before the child. One unaffected child lowers it a little."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        3
+       ]
+      },
+      "why": "That is the joint probability for \"both carriers\". Divide by 3/9 + 5/9."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        5
+       ]
+      },
+      "why": "That starts from a prior of 2/3, for one person. Both have to be carriers, so start from 4/9."
+     }
+    ]
+   }
+  }
+ ]
+}

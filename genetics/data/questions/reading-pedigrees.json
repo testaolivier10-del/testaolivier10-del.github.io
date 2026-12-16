@@ -1,0 +1,812 @@
+{
+ "stimuli": {
+  "reading-pedigrees-s1": {
+   "kind": "pedigree",
+   "title": "A family with alkaptonuria",
+   "invented": true,
+   "text": "Alkaptonuria is a recessive condition of one autosomal gene. The body cannot finish breaking down one amino acid, and the urine turns dark when it stands in air. Use <i>A</i> for the common allele and <i>a</i> for the allele that causes the condition. People who are not shown as affected were checked and do not have it.",
+   "pedigree": {
+    "trait": "alkaptonuria",
+    "mode": "AR",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m"
+     },
+     {
+      "id": "I-2",
+      "sex": "f"
+     },
+     {
+      "id": "II-1",
+      "sex": "m"
+     },
+     {
+      "id": "II-2",
+      "sex": "f",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-4",
+      "sex": "f"
+     },
+     {
+      "id": "II-5",
+      "sex": "m",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "III-1",
+      "sex": "f",
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "m",
+      "affected": true,
+      "proband": true,
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-3",
+      "sex": "m",
+      "parents": [
+       "II-3",
+       "II-4"
+      ]
+     },
+     {
+      "id": "III-4",
+      "sex": "f",
+      "parents": [
+       "II-3",
+       "II-4"
+      ]
+     },
+     {
+      "id": "III-5",
+      "sex": "f",
+      "parents": [
+       "II-3",
+       "II-4"
+      ]
+     }
+    ]
+   }
+  },
+  "reading-pedigrees-s2": {
+   "kind": "pedigree",
+   "title": "A kennel of Labrador retrievers with cystinuria",
+   "invented": true,
+   "text": "In Labrador retrievers, one form of cystinuria (stones in the bladder) is a recessive condition of one autosomal gene. The breeder drew the pedigree after two pups of the last litter became ill. Use <i>C</i> and <i>c</i>. Squares are males and circles are females.",
+   "pedigree": {
+    "trait": "cystinuria",
+    "mode": "AR",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m"
+     },
+     {
+      "id": "I-2",
+      "sex": "f"
+     },
+     {
+      "id": "II-1",
+      "sex": "f"
+     },
+     {
+      "id": "II-2",
+      "sex": "m",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "f",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-4",
+      "sex": "m"
+     },
+     {
+      "id": "III-1",
+      "sex": "m",
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "f",
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-3",
+      "sex": "m",
+      "parents": [
+       "II-3",
+       "II-4"
+      ]
+     },
+     {
+      "id": "III-4",
+      "sex": "f",
+      "parents": [
+       "II-3",
+       "II-4"
+      ]
+     },
+     {
+      "id": "IV-1",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "III-2",
+       "III-3"
+      ]
+     },
+     {
+      "id": "IV-2",
+      "sex": "f",
+      "parents": [
+       "III-2",
+       "III-3"
+      ]
+     },
+     {
+      "id": "IV-3",
+      "sex": "m",
+      "parents": [
+       "III-2",
+       "III-3"
+      ]
+     },
+     {
+      "id": "IV-4",
+      "sex": "f",
+      "affected": true,
+      "proband": true,
+      "parents": [
+       "III-2",
+       "III-3"
+      ]
+     }
+    ]
+   }
+  },
+  "reading-pedigrees-s3": {
+   "kind": "text",
+   "title": "From a conversation to a pedigree",
+   "source": "Invented passage for practice",
+   "passage": "<p>Notes from a genetic counseling visit. Ines is 29 and healthy. She has asked about classic galactosemia, a recessive condition of one autosomal gene, and the pedigree starts with her. Her older brother Tomas is healthy and has no children. Her younger sister Lucia had galactosemia and died as a baby. Both of their parents are living and healthy. Their father has one brother, who is healthy and has no children. Ines and her partner Sam, who is healthy and not related to her, have no children yet.</p>"
+  }
+ },
+ "items": [
+  {
+   "id": "gen-reading-pedigrees-1",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a pedigree, III-2 is drawn as a filled circle with a slash through it. What does that tell you?",
+   "options": [
+    "An unaffected female carrier of the third generation, deceased",
+    "An affected female of the third generation, deceased",
+    "An affected male of the second generation, deceased",
+    "An affected female who was the first person studied"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read each part. Circle: female. Filled: affected. Slash: deceased. III-2: the second person in the third generation.",
+    "options": [
+     "A carrier, if shown, is half filled or has a dot. A filled symbol is an affected person.",
+     "Right: shape, fill and slash each say one thing.",
+     "A male is a square. The Roman numeral III is the third generation.",
+     "The first person studied, the proband, is marked by an arrow. The slash means deceased."
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-2",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "How is III-2, the proband, related to III-4?",
+   "stimulus": "reading-pedigrees-s1",
+   "options": [
+    "They are brother and sister",
+    "They are first cousins",
+    "He is her uncle",
+    "They are related by marriage and not by descent"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Go up from each one. III-2 is the son of II-2, and III-4 is the daughter of II-3. II-2 and II-3 are sister and brother, so their children are first cousins.",
+    "options": [
+     "Brothers and sisters hang from one line. These two hang from two different couples.",
+     "Right: their parents II-2 and II-3 hang from the same line.",
+     "An uncle would be in the generation above. Both are in generation III.",
+     "Both descend from I-1 and I-2."
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-3",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "I-1 and I-2 are both unaffected. What are their genotypes?",
+   "stimulus": "reading-pedigrees-s1",
+   "options": [
+    "One is <i>AA</i> and the other is <i>Aa</i>",
+    "Both are <i>AA</i>",
+    "One is <i>aa</i> and the other is <i>Aa</i>",
+    "Both are <i>Aa</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "II-3 is affected, so he is <i>aa</i> and got one <i>a</i> from each parent. Both parents are unaffected, so each also has an <i>A</i>. Both are <i>Aa</i>.",
+    "options": [
+     "Then every child would get an <i>A</i> from the <i>AA</i> parent, and II-3 could not be <i>aa</i>.",
+     "Neither would have an <i>a</i> to give to II-3.",
+     "An <i>aa</i> person has the condition, and both are unaffected.",
+     "Right: an <i>aa</i> child needs an <i>a</i> from each side."
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-4",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "How many unaffected people in this family are obligate carriers? Count all three generations.",
+   "stimulus": "reading-pedigrees-s1",
+   "why": {
+    "correct": "Parents of an affected child: I-1, I-2, II-1 and II-2. Unaffected children of an affected parent: III-3, III-4 and III-5. That is 4 + 3 = 7. II-4, II-5 and III-1 could each be <i>AA</i> or <i>Aa</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      4,
+      3
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Those are the parents of affected children. The three unaffected children of II-3 each got an <i>a</i> from him as well."
+     },
+     {
+      "value": 10,
+      "why": "That is every unaffected person. II-4, II-5 and III-1 may be carriers, but the family does not prove it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-5",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What can you say about the genotype of II-5?",
+   "stimulus": "reading-pedigrees-s1",
+   "options": [
+    "He is <i>Aa</i>, because both of his parents are carriers",
+    "He is <i>A_</i>: he could be <i>AA</i> or <i>Aa</i>",
+    "He is <i>AA</i>, because he does not have the condition",
+    "He is <i>Aa</i>, because his brother is affected"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "He is unaffected, so he has at least one <i>A</i>. His parents are both <i>Aa</i>, so his other allele may be either one. Nothing below him in the pedigree settles it.",
+    "options": [
+     "Carrier parents can give an <i>A</i> each, so he may be <i>AA</i>.",
+     "Right: unaffected tells you about one allele and not about the other.",
+     "A heterozygote does not have it either.",
+     "His brother's genotype shows what the parents carry. It does not fix what II-5 received."
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-6",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does it mean to say that a person is a carrier of a recessive condition?",
+   "options": [
+    "The person has a mild form of the condition",
+    "The person will develop the condition later in life",
+    "The person is heterozygous and unaffected",
+    "The person has the condition and passes it to each child"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A carrier is heterozygous. One working copy is enough to avoid the condition, and the other allele can still be passed on.",
+    "options": [
+     "Carriers of a recessive condition are called carriers because they are unaffected.",
+     "Having one copy of a recessive allele does not become two copies with age.",
+     "Right: one allele for the condition, hidden by the other.",
+     "An affected person is homozygous, not a carrier, and the children's condition depends on both parents."
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-7",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A girl's father has two brothers and a sister. Her mother has one brother. Each of these four aunts and uncles has three children. How many first cousins does the girl have?",
+   "why": {
+    "correct": "First cousins are the children of a parent's brothers and sisters, on both sides: 4 × 3 = 12."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      4,
+      3
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 9,
+      "why": "That counts only her father's side. Her mother's brother has three children too."
+     },
+     {
+      "value": 4,
+      "why": "That is the number of aunts and uncles. Cousins are their children."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-8",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why is there a double line between III-2 and III-3?",
+   "stimulus": "reading-pedigrees-s2",
+   "options": [
+    "They have had two affected pups together",
+    "They are related: they share two grandparents, I-1 and I-2",
+    "They are both known to be carriers of the condition",
+    "They have been mated twice, with two litters"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "III-2 is a daughter of II-2, and III-3 is a son of II-3. II-2 and II-3 are littermates or full siblings, so the parents of the last litter are first cousins.",
+    "options": [
+     "The number of affected pups does not change the line.",
+     "Right: a double line marks a consanguineous mating.",
+     "They are carriers, but a half filled symbol would show that. The line shows how they are related.",
+     "The pedigree does not show how many litters there were."
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-9",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which dogs are obligate carriers, on the evidence of the affected pups alone?",
+   "stimulus": "reading-pedigrees-s2",
+   "options": [
+    "IV-2 and IV-3",
+    "III-2 and III-3",
+    "I-1 and I-2",
+    "II-1 and II-4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "An affected pup is <i>cc</i> and got one <i>c</i> from each parent. Both parents are healthy, so both are <i>Cc</i>. Higher up, the pedigree shows that some ancestors carried <i>c</i>, but not which.",
+    "options": [
+     "They are unaffected pups of two carriers, so each may be <i>CC</i> or <i>Cc</i>.",
+     "Right: unaffected parents of a <i>cc</i> pup have to be <i>Cc</i>.",
+     "One of them probably carried <i>c</i>. The pups do not prove that both did.",
+     "They joined from other lines. The simplest explanation does not need either one to be a carrier."
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-10",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The breeder asks how a rare allele could reach both III-2 and III-3. What is the simplest explanation?",
+   "stimulus": "reading-pedigrees-s2",
+   "options": [
+    "II-1 and II-4 each brought in a separate copy of <i>c</i>",
+    "New mutations to <i>c</i> arose in both III-2 and III-3",
+    "One dog in generation I carried <i>c</i> and passed it to both II-2 and II-3",
+    "Mating between relatives changed <i>C</i> into <i>c</i> in the pups"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The allele is rare, so one copy entering the family once is more likely than two separate copies. II-2 and II-3 both have I-1 and I-2 as parents, so one <i>c</i> in generation I could pass down both sides.",
+    "options": [
+     "Possible, but it needs a rare allele twice. One ancestor is enough.",
+     "New mutations are very rare, and two of the same kind in one couple would be more so.",
+     "Right: the two copies in each affected pup may be copies of one ancestor's allele.",
+     "Relatedness does not change alleles. It makes it more likely that two parents carry the same one."
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-11",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "III-2 and III-3 have one more pup. What is the chance that it is affected?",
+   "stimulus": "reading-pedigrees-s2",
+   "why": {
+    "correct": "Both parents are <i>Cc</i>, so a pup is <i>cc</i> with chance $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$. The earlier pups do not change it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Cc",
+      "Cc",
+      "cc"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That is the share of affected pups so far, 2 of 4. The chance for a new pup comes from the parents' genotypes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-12",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You draw everyone in the notes. How many symbols are in the same row as Ines?",
+   "stimulus": "reading-pedigrees-s3",
+   "why": {
+    "correct": "Her row holds the three children, Tomas, Ines and Lucia, and her partner Sam, who is joined to her by a line: 3 + 1 = 4. Her parents and her father's brother are one row up."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 3,
+      "why": "Sam is drawn too. A partner stands in the same row as the family member."
+     },
+     {
+      "value": 2,
+      "why": "Lucia is drawn although she has died, with a slash, and Sam is drawn beside Ines."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-13",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Who gets the arrow in this pedigree?",
+   "stimulus": "reading-pedigrees-s3",
+   "options": [
+    "Lucia, because she had the condition",
+    "Ines, because the family is being studied through her",
+    "Their mother, because she is a carrier",
+    "Tomas, because he is the oldest child"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The notes say that the pedigree starts with Ines. The arrow marks the person through whom the family came to be studied.",
+    "options": [
+     "The proband is often affected, but the arrow marks where the study starts. Lucia gets a filled symbol and a slash.",
+     "Right: the proband is where the study starts, affected or not.",
+     "Carriers may be half filled. That is not what the arrow is for.",
+     "Order of birth goes from left to right. It has nothing to do with the arrow."
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-14",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which people in the notes are certain to be carriers?",
+   "stimulus": "reading-pedigrees-s3",
+   "options": [
+    "Ines and Tomas",
+    "Ines's father and his brother",
+    "Ines's mother and father",
+    "Ines and Sam"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Lucia was <i>gg</i>, so each of her parents gave her a <i>g</i>. Both are healthy, so both are <i>Gg</i>. For all the others, the notes leave two genotypes open.",
+    "options": [
+     "Each is healthy with carrier parents, so each could be <i>GG</i> or <i>Gg</i>.",
+     "The father is. His brother may be, since the allele may have come from one of their parents, but nothing proves it.",
+     "Right: healthy parents of an affected child.",
+     "Ines might be a carrier. Nothing in the notes is about Sam's alleles."
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-15",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which facts can you read directly from the symbols of a pedigree, with no reasoning? Select all that fit.",
+   "options": [
+    "Whether an unaffected person is homozygous",
+    "Whether a person is affected",
+    "Whether the allele is dominant",
+    "Whether a new mutation took place",
+    "Whether a partner from outside carries the allele"
+   ],
+   "correct": [
+    1
+   ],
+   "why": {
+    "correct": "A pedigree records sex, relation, generation and who is affected. Genotypes and the kind of inheritance have to be worked out from who has which children.",
+    "options": [
+     "No: an open symbol may be <i>AA</i> or <i>Aa</i>.",
+     "Yes: a filled symbol says so.",
+     "No: you work this out from couples and their children.",
+     "No: this is a conclusion from several facts, not a symbol.",
+     "No: an open symbol does not tell you, unless the drawing marks carriers."
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-16",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You have a pedigree for a recessive condition and want to fill in genotypes. Put the steps in an order that works.",
+   "options": [
+    "Write <i>aa</i> for every affected person",
+    "Write <i>A_</i> for every unaffected person",
+    "Give an <i>a</i> to each parent of an affected person",
+    "Give an <i>a</i> to each child of an affected person",
+    "Leave the blank in <i>A_</i> for the people who are still not settled"
+   ],
+   "why": {
+    "correct": "Start with the people whose whole genotype you know, then use them to fix their parents and children. Leave a blank where nothing settles the second allele."
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-17",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A couple, both unaffected, have an affected daughter and an unaffected son. The daughter has two unaffected children with an unaffected man, and the son has one unaffected child with an unaffected woman. The condition is recessive. How many of the nine people are obligate carriers?",
+   "why": {
+    "correct": "The couple (2) are parents of an affected child. The daughter's two children each got an <i>a</i> from her (2). That is 4. The son, his partner, his child and the daughter's partner are not settled, and the daughter is <i>aa</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      2,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "That counts the parents of the daughter. Her own children each received an <i>a</i> from her, so they are obligate carriers too."
+     },
+     {
+      "value": 5,
+      "why": "The unaffected son may be <i>AA</i> or <i>Aa</i>. He has no child who settles it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-18",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pedigree marks carriers with half filled symbols. In it, two parents are both half filled, and one of their four children is filled. How should the pedigree of the same family look if carriers are not marked?",
+   "options": [
+    "The parents have open symbols, and the one child is filled",
+    "The parents have filled symbols, because they carry the allele",
+    "The parents are left out, because their genotype is not shown",
+    "The child has an open symbol, because no carriers are marked"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The marking is a choice of the person who draws. Without it, carriers look like everyone else who is unaffected.",
+    "options": [
+     "Right: an open symbol then stands for <i>AA</i> and <i>Aa</i> alike.",
+     "Filled means affected. Carriers of a recessive condition are not.",
+     "Everyone in the family is drawn, whatever is known about the genotype.",
+     "The child is affected, so the symbol is filled in both drawings."
+    ]
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-19",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "specific",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man with a recessive condition has a daughter who is unaffected. Complete the reasoning about the daughter.",
+   "why": {
+    "correct": "An affected person is homozygous recessive and can pass on only that allele. An unaffected child of such a person has to be heterozygous."
+   },
+   "specific": {
+    "frame": "The father is ___, so each of his gametes carries ___. The daughter is unaffected, so she is ___.",
+    "slots": {
+     "a": {
+      "label": "Father's genotype",
+      "options": [
+       "<i>aa</i>",
+       "<i>Aa</i>",
+       "<i>A_</i>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "An <i>Aa</i> person does not have a recessive condition.",
+       "2": "<i>A_</i> stands for an unaffected person. He is affected."
+      }
+     },
+     "b": {
+      "label": "His gametes",
+      "options": [
+       "<i>a</i>",
+       "<i>A</i> or <i>a</i>"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "He has no <i>A</i> to give."
+      }
+     },
+     "c": {
+      "label": "Daughter's genotype",
+      "options": [
+       "<i>Aa</i>, an obligate carrier",
+       "<i>AA</i> or <i>Aa</i>, not settled"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "She got <i>a</i> from her father for certain, so <i>AA</i> is ruled out."
+      }
+     }
+    },
+    "model": "The father is aa, so each of his gametes carries a. The daughter is unaffected, so she is Aa, an obligate carrier."
+   }
+  },
+  {
+   "id": "gen-reading-pedigrees-20",
+   "unit": "pedigrees",
+   "topic": "reading-pedigrees",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A pedigree for a recessive condition shows an affected child whose parents, grandparents, aunts and uncles are all unaffected. A student says that it cannot be inherited, because \"nobody else has it\". What is the best reply?",
+   "options": [
+    "The child probably has a new mutation in both copies of the gene",
+    "The parents will turn out to be affected when they are tested",
+    "The allele can pass through unaffected carriers for many generations",
+    "The condition skips the people who have it and shows in their children"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In recessive conditions the allele can pass through carriers for generations without showing. An affected child with no affected relatives is common.",
+    "options": [
+     "Two new mutations in one child would be extremely unlikely. Two carrier parents explain it simply.",
+     "They are unaffected. A test would show that each carries one copy of the allele.",
+     "Right: it shows when two carriers have an <i>aa</i> child.",
+     "Affected people do show it. The people who are passed over are carriers."
+    ]
+   }
+  }
+ ]
+}
