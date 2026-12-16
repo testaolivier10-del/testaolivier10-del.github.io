@@ -1,0 +1,66 @@
+<p>On the island of Sardinia, about 96% of the alleles behind β-thalassemia, an inherited anemia, carry the same change. One C–G pair in the gene for β-globin has become T–A. Codon 39 used to be CAG, which means Gln. Now it is UAG in the mRNA, a stop codon. The protein should have 146 amino acids, and it ends after 38. One pair out of 3 billion decided that. This page shows how to read such a change and say what it does.</p>
+
+<h2>A mutation is a change in the DNA</h2>
+<p>A mutation is any lasting change in a DNA sequence. It does not have to change a protein, a trait or anyone's health. Most of the human genome does not code for protein, so most new mutations are never noticed. They are mutations all the same.</p>
+<p>A <b>point mutation</b> replaces one base pair with another (a base substitution). An <b>indel</b> adds or removes base pairs: the name joins insertion and deletion. Both kinds always change both strands. If the coding strand goes from A to G, the template strand goes from T to C, and the pair changes from A–T to G–C.</p>
+
+<h2>Two ways to swap a pair</h2>
+<p>A and G have two rings. C and T have one. A <b>transition mutation</b> swaps bases within a group: A with G, or C with T. A <b>transversion</b> swaps between groups.</p>
+<figure id="fig-subs" data-fig="point-mutations-substitutions"><figcaption>Each base has one transition and two transversions open to it.</figcaption></figure>
+<p>It does not matter which strand you read. A to G on one strand is T to C on the other, and both are transitions. By chance alone, one substitution in three would be a transition. In real genomes transitions are more common than transversions, about two to one in humans. The reason is in the kinds of damage that DNA suffers, which comes later in this chapter.</p>
+
+<h2>What a substitution does to the protein</h2>
+<figure id="fig-types" data-fig="point-mutations-types"><figcaption>The same short gene, changed in four ways. The lines show the coding strand.</figcaption></figure>
+<ul>
+<li>A <b>silent mutation</b> gives another codon for the same amino acid. Most are in the third base, because the code is degenerate there.</li>
+<li>A <b>missense mutation</b> gives a codon for a different amino acid. The effect runs from none to severe. It depends on where the amino acid sits and how different the new one is.</li>
+<li>A <b>nonsense mutation</b> gives a stop codon. The protein is cut short.</li>
+</ul>
+<p>Two more are easy to forget. A changed start codon can prevent translation or move its start. A changed stop codon lets the ribosome read on into the 3′ untranslated region, so the protein gets a tail.</p>
+
+<div class="worked">
+<p><b>Worked problem: classify from the template strand.</b> Part of a coding region is below, already cut into codons. Three alleles each have one change in the <b>template</b> strand, in the codon numbered here. What kind of mutation is each?</p>
+<span role="group" tabindex="0" aria-label="Sequence" style="display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">codon        1   2   3   4   5&#10;coding    5′-ATG TCA TGC CAA GGT-3′&#10;template  3′-TAC AGT ACG GTT CCA-5′</span>
+<p>Allele 1: codon 2, T to C. Allele 2: codon 4, G to A. Allele 3: codon 3, C to G.</p>
+<p><b>1. Move the change to the coding strand.</b> Allele 1: T to C is A to G on the coding strand. TCA becomes TCG.</p>
+<p><b>2. Read both codons.</b> UCA is Ser and UCG is Ser. Allele 1 is silent, and a transition.</p>
+<p><b>3. Allele 2.</b> G to A on the template is C to T on the coding strand. CAA (Gln) becomes TAA, which is a stop codon in the mRNA. It is a nonsense mutation, and a transition.</p>
+<p><b>4. Allele 3.</b> C to G on the template is G to C on the coding strand. TGC (Cys) becomes TCC (Ser). It is a missense mutation, and a transversion.</p>
+<p>Two names for one change: one compares the bases, the other compares the codons. Give both when you are asked to classify.</p>
+</div>
+
+<h2>Frameshifts</h2>
+<p>If the number of added or removed base pairs is not a multiple of 3, every codon after the change is read in a new frame. This is a <b>frameshift</b>. The amino acids from there on are unrelated to the normal ones.</p>
+<p>A frameshift does not add a stop codon. It exposes the ones that the normal frame skips over. In a random sequence 3 of 64 codons are stops, so the ribosome usually meets one soon, and the protein is short. Sometimes it does not, and the protein is longer than normal. If the number is a multiple of 3, the frame holds. Then amino acids are added or lost, and the rest stays the same.</p>
+
+<div class="worked">
+<p><b>Worked problem: from protein back to DNA.</b> A normal protein starts Met-Trp-Glu-Lys-Phe-His-Trp. A mutant protein starts Met-Trp-Val-Lys-Val-Ser-Leu. One base pair was added or removed. Which?</p>
+<p><b>1. Find where they part.</b> Met and Trp match, so the change is in the third codon or at its edge.</p>
+<p><b>2. Write what you know of the normal mRNA.</b> Met and Trp have one codon each: AUG UGG GAR AAR UUY CAY UGG, where R is A or G, and Y is U or C.</p>
+<p><b>3. Try the mutant.</b> Val is GUN. The normal sequence has GAR here, so a U added after its G gives GUA. One base is now left over, and each later codon starts with it.</p>
+<p><b>4. Check the rest.</b> The next codon is R, AA. It means Lys, so it is AAA. Then comes R, UU, which must mean Val, so it is GUU. With GAA AAG UUU CAU UGG as the normal codons, the mutant reads GUA AAA GUU UCA UUG: Val-Lys-Val-Ser-Leu. It fits. One T–A pair was added, with T on the coding strand.</p>
+<p><b>5. Use what it tells you about the normal codons.</b> Glu is GAA and Lys is AAG. The normal protein alone could not have told you that.</p>
+</div>
+
+<h2>Mutations outside the codons</h2>
+<p>A <b>splice site mutation</b> damages the GU at the start of an intron, the AG at its end or the bases close by. An exon is skipped, an intron is kept or a new site is used. If an exon of 91 bp is skipped, 91 is not a multiple of 3, so the frame shifts as well. Changes in the promoter alter how much mRNA is made. Changes deep in an intron or between genes usually do nothing that anyone can see.</p>
+<table class="compare">
+<thead><tr><th>Change</th><th>mRNA length</th><th>Protein length</th></tr></thead>
+<tbody>
+<tr><th>Silent or missense</th><td>same</td><td>same</td></tr>
+<tr><th>Nonsense</th><td>same</td><td>shorter</td></tr>
+<tr><th>Stop codon lost</th><td>same</td><td>longer</td></tr>
+<tr><th>1 bp added or removed</th><td>changes by 1</td><td>usually shorter, sometimes longer</td></tr>
+<tr><th>3 bp removed, frame kept</th><td>shorter by 3</td><td>one less</td></tr>
+</tbody>
+</table>
+<p>The table is about the length that is transcribed. Many human cells also break down an mRNA that has an early stop codon, so there may be little of it.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Saying "no change in the protein, so no mutation".</b> The DNA changed. That is the definition.</li>
+<li><b>Saying a nonsense mutation stops transcription.</b> RNA polymerase copies a stop codon like any other three bases. Only the ribosome stops there.</li>
+<li><b>Expecting a frameshift to run to the normal stop codon.</b> The normal stop is out of frame. Look for the first stop in the new frame.</li>
+<li><b>Reading the template strand with the codon table.</b> Convert to mRNA first.</li>
+<li><b>Calling every third base change silent.</b> UGG (Trp) to UGA is a stop.</li>
+</ul>

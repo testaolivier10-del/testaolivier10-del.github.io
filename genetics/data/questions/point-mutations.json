@@ -1,0 +1,762 @@
+{
+ "stimuli": {
+  "point-mutations-s1": {
+   "kind": "text",
+   "title": "Five alleles of a small gene",
+   "source": "Invented sequence for practice",
+   "passage": "The top strand is the coding strand. Base 1 is the A of the start codon, and the normal protein has 11 amino acids.<span role=\"group\" tabindex=\"0\" aria-label=\"Double-stranded DNA in two blocks\" style=\"display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace\">         1\n5′-GCTAC ATGCACTGGA GAGTCCTTAA\n3′-CGATG TACGTGACCT CTCAGGAATT\n\n   21                    41\n   CGAATGTACC CGGTAGCTGA CGTGATTAC-3′\n   GCTTACATGG GCCATCGACT GCACTAATG-5′</span>Each allele has one change. The base given is the one on the coding strand. <b>Allele a:</b> base 10, A to C. <b>Allele b:</b> base 22, G to T. <b>Allele c:</b> base 20, A to G. <b>Allele d:</b> base 36, G to C. <b>Allele e:</b> base 9, a G, is missing.",
+   "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Codon table\"><table class=\"gen-data\"><caption>The genetic code: mRNA codons, read 5′ to 3′</caption><thead><tr><th scope=\"col\">1st base</th><th scope=\"col\">2nd: U</th><th scope=\"col\">2nd: C</th><th scope=\"col\">2nd: A</th><th scope=\"col\">2nd: G</th></tr></thead><tbody><tr><th scope=\"row\">U</th><td style=\"white-space:nowrap\">UUU Phe<br>UUC Phe<br>UUA Leu<br>UUG Leu</td><td style=\"white-space:nowrap\">UCU Ser<br>UCC Ser<br>UCA Ser<br>UCG Ser</td><td style=\"white-space:nowrap\">UAU Tyr<br>UAC Tyr<br>UAA Stop<br>UAG Stop</td><td style=\"white-space:nowrap\">UGU Cys<br>UGC Cys<br>UGA Stop<br>UGG Trp</td></tr><tr><th scope=\"row\">C</th><td style=\"white-space:nowrap\">CUU Leu<br>CUC Leu<br>CUA Leu<br>CUG Leu</td><td style=\"white-space:nowrap\">CCU Pro<br>CCC Pro<br>CCA Pro<br>CCG Pro</td><td style=\"white-space:nowrap\">CAU His<br>CAC His<br>CAA Gln<br>CAG Gln</td><td style=\"white-space:nowrap\">CGU Arg<br>CGC Arg<br>CGA Arg<br>CGG Arg</td></tr><tr><th scope=\"row\">A</th><td style=\"white-space:nowrap\">AUU Ile<br>AUC Ile<br>AUA Ile<br>AUG Met</td><td style=\"white-space:nowrap\">ACU Thr<br>ACC Thr<br>ACA Thr<br>ACG Thr</td><td style=\"white-space:nowrap\">AAU Asn<br>AAC Asn<br>AAA Lys<br>AAG Lys</td><td style=\"white-space:nowrap\">AGU Ser<br>AGC Ser<br>AGA Arg<br>AGG Arg</td></tr><tr><th scope=\"row\">G</th><td style=\"white-space:nowrap\">GUU Val<br>GUC Val<br>GUA Val<br>GUG Val</td><td style=\"white-space:nowrap\">GCU Ala<br>GCC Ala<br>GCA Ala<br>GCG Ala</td><td style=\"white-space:nowrap\">GAU Asp<br>GAC Asp<br>GAA Glu<br>GAG Glu</td><td style=\"white-space:nowrap\">GGU Gly<br>GGC Gly<br>GGA Gly<br>GGG Gly</td></tr></tbody></table></div>"
+  },
+  "point-mutations-s2": {
+   "kind": "quantitative",
+   "title": "Four mutants, read from the protein",
+   "invented": true,
+   "text": "The first seven amino acids of a normal protein and of four mutants are shown. Each mutant has one change in its DNA: one base pair replaced, or one base pair or three neighboring pairs added or removed. The normal protein goes on after Tyr.",
+   "table": {
+    "caption": "Start of each protein (invented data for practice)",
+    "cols": [
+     "Protein",
+     "Amino acids, in the order made"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "Met-Trp-Ile-Lys-Phe-Gln-Tyr…"
+     ],
+     [
+      "Mutant 1",
+      "Met-Trp-Asn-Gln-Ile-Pro-Ile…"
+     ],
+     [
+      "Mutant 2",
+      "Met-Trp-Ile-Lys-Phe (ends here)"
+     ],
+     [
+      "Mutant 3",
+      "Met-Trp-Ile-Arg-Phe-Gln-Tyr…"
+     ],
+     [
+      "Mutant 4",
+      "Met-Trp-Lys-Phe-Gln-Tyr…"
+     ]
+    ]
+   },
+   "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Codon table\"><table class=\"gen-data\"><caption>The genetic code: mRNA codons, read 5′ to 3′</caption><thead><tr><th scope=\"col\">1st base</th><th scope=\"col\">2nd: U</th><th scope=\"col\">2nd: C</th><th scope=\"col\">2nd: A</th><th scope=\"col\">2nd: G</th></tr></thead><tbody><tr><th scope=\"row\">U</th><td style=\"white-space:nowrap\">UUU Phe<br>UUC Phe<br>UUA Leu<br>UUG Leu</td><td style=\"white-space:nowrap\">UCU Ser<br>UCC Ser<br>UCA Ser<br>UCG Ser</td><td style=\"white-space:nowrap\">UAU Tyr<br>UAC Tyr<br>UAA Stop<br>UAG Stop</td><td style=\"white-space:nowrap\">UGU Cys<br>UGC Cys<br>UGA Stop<br>UGG Trp</td></tr><tr><th scope=\"row\">C</th><td style=\"white-space:nowrap\">CUU Leu<br>CUC Leu<br>CUA Leu<br>CUG Leu</td><td style=\"white-space:nowrap\">CCU Pro<br>CCC Pro<br>CCA Pro<br>CCG Pro</td><td style=\"white-space:nowrap\">CAU His<br>CAC His<br>CAA Gln<br>CAG Gln</td><td style=\"white-space:nowrap\">CGU Arg<br>CGC Arg<br>CGA Arg<br>CGG Arg</td></tr><tr><th scope=\"row\">A</th><td style=\"white-space:nowrap\">AUU Ile<br>AUC Ile<br>AUA Ile<br>AUG Met</td><td style=\"white-space:nowrap\">ACU Thr<br>ACC Thr<br>ACA Thr<br>ACG Thr</td><td style=\"white-space:nowrap\">AAU Asn<br>AAC Asn<br>AAA Lys<br>AAG Lys</td><td style=\"white-space:nowrap\">AGU Ser<br>AGC Ser<br>AGA Arg<br>AGG Arg</td></tr><tr><th scope=\"row\">G</th><td style=\"white-space:nowrap\">GUU Val<br>GUC Val<br>GUA Val<br>GUG Val</td><td style=\"white-space:nowrap\">GCU Ala<br>GCC Ala<br>GCA Ala<br>GCG Ala</td><td style=\"white-space:nowrap\">GAU Asp<br>GAC Asp<br>GAA Glu<br>GAG Glu</td><td style=\"white-space:nowrap\">GGU Gly<br>GGC Gly<br>GGA Gly<br>GGG Gly</td></tr></tbody></table></div>"
+  },
+  "point-mutations-s3": {
+   "kind": "quantitative",
+   "title": "Lengths of mRNA and protein",
+   "invented": true,
+   "text": "A gene without introns was studied in cells that each have one mutant allele. The length of the mRNA is counted without its tail. The start codon is normal in every allele.",
+   "table": {
+    "caption": "Products of one normal and five mutant alleles (invented data for practice)",
+    "cols": [
+     "Allele",
+     "mRNA (nucleotides)",
+     "Protein (amino acids)",
+     "Protein works?"
+    ],
+    "rows": [
+     [
+      "Normal",
+      "1,640",
+      "412",
+      "yes"
+     ],
+     [
+      "<i>p</i>",
+      "1,640",
+      "412",
+      "no"
+     ],
+     [
+      "<i>q</i>",
+      "1,640",
+      "156",
+      "no"
+     ],
+     [
+      "<i>r</i>",
+      "1,637",
+      "411",
+      "yes"
+     ],
+     [
+      "<i>t</i>",
+      "1,641",
+      "188",
+      "no"
+     ],
+     [
+      "<i>u</i>",
+      "1,640",
+      "437",
+      "partly"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-point-mutations-1",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "point-mutations-s1",
+   "q": "Which allele makes the normal protein?",
+   "why": {
+    "correct": "Find the codon: base 10 is the first base of codon 4. AGA and CGA both mean Arg, so the mutation is silent. A silent change is usually in the third base, but Arg and Leu have codons that differ in the first.",
+    "options": [
+     "Base 36 is the last base of the stop codon. UAG becomes UAC (Tyr).",
+     "Base 22 is the first base of codon 8. GAA becomes UAA, a stop codon.",
+     "Base 20 is the middle of codon 7. AAC (Asn) becomes AGC (Ser).",
+     "Right: codon 4 goes from AGA to CGA, and both mean Arg."
+    ]
+   },
+   "options": [
+    "Allele d",
+    "Allele b",
+    "Allele c",
+    "Allele a"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "gen-point-mutations-2",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "point-mutations-s1",
+   "q": "How many amino acids does the protein of allele b have?",
+   "why": {
+    "correct": "Base 22 is the first base of codon 8, because codons 1 to 7 use bases 1 to 21. GAA becomes UAA, a stop. Seven amino acids are made before it."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        24,
+        3
+       ]
+      },
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "Codon 8 is now the stop codon, and a stop codon adds no amino acid."
+     },
+     {
+      "value": 11,
+      "why": "That is the normal length. The new stop codon ends translation early."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-point-mutations-3",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "point-mutations-s1",
+   "q": "How many amino acids does the protein of allele d have?",
+   "why": {
+    "correct": "UAG becomes UAC (Tyr), so the ribosome reads on: UAC CUG ACG UGA. Three amino acids follow the normal 11, and then comes a stop: $11 + 3 = 14$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        45,
+        3
+       ]
+      },
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "The lost stop codon now adds Tyr, and the ribosome then reads on to the next stop in the same frame."
+     },
+     {
+      "value": 11,
+      "why": "That is the normal length. Without the stop codon at 34 to 36 the ribosome does not end there."
+     },
+     {
+      "value": 15,
+      "why": "The fifteenth codon is the stop codon UGA, which adds no amino acid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-point-mutations-4",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "point-mutations-s1",
+   "q": "What does allele e make?",
+   "why": {
+    "correct": "Without base 9 the mRNA reads AUG CAC UGA GAG… The third codon is UGA, a stop. So a frameshift can end a protein at once.",
+    "options": [
+     "The promoter is untouched. The mRNA is made and is one nucleotide shorter.",
+     "A missing base pair shifts every codon after it, so more than one codon changes.",
+     "In the new frame the normal stop codon is not read as a codon. Here a stop comes right away.",
+     "Right: the new third codon is UGA, so only Met and His are made."
+    ]
+   },
+   "options": [
+    "No protein, because the gene can no longer be transcribed",
+    "A protein of 11 amino acids with one of them changed",
+    "A protein that is wrong from the third amino acid to the normal stop codon",
+    "A protein of 2 amino acids"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "gen-point-mutations-5",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "multi",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "point-mutations-s1",
+   "q": "Which of the alleles are transitions? Select all that are.",
+   "why": {
+    "correct": "A and G have two rings, C and T have one. A transition stays within one of these groups. What happens to the protein plays no part in the name.",
+    "options": [
+     "A to C goes from a base with two rings to one with one ring: a transversion.",
+     "G to T changes the number of rings: a transversion.",
+     "A to G stays among the bases with two rings: a transition.",
+     "G to C changes the number of rings: a transversion.",
+     "A base pair was lost, so this is not a substitution at all."
+    ]
+   },
+   "options": [
+    "Allele a",
+    "Allele b",
+    "Allele c",
+    "Allele d",
+    "Allele e"
+   ],
+   "correct": [
+    2
+   ]
+  },
+  {
+   "id": "gen-point-mutations-6",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "point-mutations-s2",
+   "q": "What happened in the gene of mutant 1?",
+   "why": {
+    "correct": "Everything after Trp is new, so the frame shifted. Write the normal mRNA as AUG UGG AUH AAR UUY CAR UAY. With an extra A before AUC the codons are AAU CAA AUU CCA AUA: Asn-Gln-Ile-Pro-Ile.",
+    "options": [
+     "Right: an added A turns AUC AAA UUC CAA UAY into AAU CAA AUU CCA AUA.",
+     "That would add one amino acid and keep Ile-Lys-Phe-Gln-Tyr in order.",
+     "A substitution would change one amino acid. Here every one after Trp is different.",
+     "Losing a base from AUH AAR gives UHA, AHA or AUA as the third codon (H is A, C or U). None of these means Asn."
+    ]
+   },
+   "options": [
+    "One base pair was added near the start of codon 3",
+    "Three base pairs were added after codon 2",
+    "One base pair of codon 3 was replaced",
+    "One base pair was removed near the start of codon 3"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-point-mutations-7",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "point-mutations-s2",
+   "q": "The normal and mutant 1 proteins together show which codon the normal mRNA uses for its Ile. Which is it?",
+   "why": {
+    "correct": "In the mutant the last base of the Ile codon becomes the first base of the next codon, followed by AA from the Lys codon. ?AA must mean Gln, so ? is C: CAA. The Ile codon is AUC.",
+    "options": [
+     "Then the second new codon would be UAA, a stop, and mutant 1 would end there.",
+     "Right: the mutant needs a codon for Gln next, and CAA can only start with the C that ends AUC.",
+     "Then the second new codon would be AAA, which means Lys. The mutant has Gln.",
+     "AUG means Met, so it cannot code for Ile in the normal protein."
+    ]
+   },
+   "options": [
+    "AUU",
+    "AUC",
+    "AUA",
+    "AUG"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "gen-point-mutations-8",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "point-mutations-s2",
+   "q": "Which single change on the coding strand explains mutant 2?",
+   "why": {
+    "correct": "Five amino acids are normal, so codon 6 is now a stop. Codon 6 is for Gln: CAA or CAG. One change makes each a stop: C to T in the first base.",
+    "options": [
+     "That would change the codon for Trp (TGG to TAG or TGA) and end the protein after Met.",
+     "Right: CAA or CAG becomes TAA or TAG, which is a stop codon.",
+     "Codon 7 comes after Gln. The mutant protein ends before Gln.",
+     "The frame would shift from codon 3 on, but Ile, Lys and Phe are still normal."
+    ]
+   },
+   "options": [
+    "G to A in codon 2",
+    "C to T in codon 6",
+    "T to A in codon 7",
+    "The loss of one base in codon 3"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "gen-point-mutations-9",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "point-mutations-s2",
+   "q": "In mutant 3, which base changed on the <b>template</b> strand?",
+   "why": {
+    "correct": "Lys is AAA or AAG. Arg by one change is AGA or AGG: A to G on the coding strand. The template strand has the partner of each base, so it changes from T to C.",
+    "options": [
+     "Right: the coding strand went from A to G in the middle of the Lys codon, so its partner went from T to C.",
+     "Then the coding strand would go from A to T. AUA or AUG is Ile or Met, not Arg.",
+     "That is the change on the coding strand: AAA to AGA.",
+     "Then the coding strand would go from G to A, but the middle base of a Lys codon is A."
+    ]
+   },
+   "options": [
+    "T to C",
+    "T to A",
+    "A to G",
+    "C to T"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-point-mutations-10",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "point-mutations-s3",
+   "q": "For which alleles could a single base pair substitution explain the table? Select all that apply.",
+   "why": {
+    "correct": "A substitution swaps one pair for another, so the mRNA keeps its 1,640 nucleotides. That leaves <i>p</i>, <i>q</i> and <i>u</i>. Their proteins show which codon was hit: an inner one, one that became a stop, and the stop itself.",
+    "options": [
+     "A missense mutation keeps both lengths and can ruin the protein.",
+     "A nonsense mutation keeps the length of the mRNA and shortens the protein.",
+     "The mRNA is 3 nucleotides shorter. A substitution does not change its length.",
+     "The mRNA is 1 nucleotide longer, so a base pair was added.",
+     "A change in the stop codon keeps the length of the mRNA and lets the ribosome read on."
+    ]
+   },
+   "options": [
+    "<i>p</i>",
+    "<i>q</i>",
+    "<i>r</i>",
+    "<i>t</i>",
+    "<i>u</i>"
+   ],
+   "correct": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "id": "gen-point-mutations-11",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "point-mutations-s3",
+   "q": "If allele <i>q</i> has a single substitution, which codon became a stop codon? Count the start codon as 1.",
+   "why": {
+    "correct": "156 amino acids use codons 1 to 156. The ribosome stops at the next one, codon 157."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      156,
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 156,
+      "why": "Codon 156 still adds the last amino acid. The stop codon comes right after it."
+     },
+     {
+      "value": 412,
+      "why": "That is the last amino acid of the normal protein. The mutant protein ends far earlier."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-point-mutations-12",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "point-mutations-s3",
+   "q": "What best explains why the protein of allele <i>r</i> still works?",
+   "why": {
+    "correct": "$1640 - 1637 = 3$ and $412 - 411 = 1$. Three base pairs make one codon. If the missing amino acid is in an unimportant spot, the protein can work.",
+    "options": [
+     "Right: three pairs were lost and the frame was kept, so 411 amino acids remain in order.",
+     "The protein has 411 amino acids instead of 412, so it did change.",
+     "There is one change in the gene, and losing 3 pairs does not shift the frame.",
+     "Then the protein would keep all of its 412 amino acids."
+    ]
+   },
+   "options": [
+    "One amino acid is missing, and all the others are normal",
+    "The change is silent, so the protein is normal",
+    "The frame shifted and then shifted back",
+    "The lost base pairs were in an untranslated region"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-point-mutations-13",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "point-mutations-s3",
+   "q": "Allele <i>u</i> has a changed stop codon. How many nucleotides lie between the old stop codon and the new one?",
+   "why": {
+    "correct": "The protein has $437 - 412 = 25$ extra amino acids. The first is coded by the old stop codon, which now means an amino acid. The other 24 are coded between the old stop and the new stop: $24 \\times 3 = 72$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3,
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        0
+       ]
+      }
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 75,
+      "why": "One of the 25 extra amino acids comes from the old stop codon itself. The other 24 lie between the two stops."
+     },
+     {
+      "value": 25,
+      "why": "25 is the number of extra amino acids. Each needs three nucleotides, and one of them is coded by the old stop codon."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-point-mutations-14",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "point-mutations-s3",
+   "q": "A student says that allele <i>t</i> must also have a nonsense mutation, because its protein is short. What is the best answer?",
+   "why": {
+    "correct": "Any long sequence has stop triplets in its other two frames. After an added pair the ribosome reads one of those frames and stops at the first stop it meets. No second mutation is needed.",
+    "options": [
+     "One lost codon would cost one amino acid, and the mRNA would be 3 shorter.",
+     "One added pair does both. The lengths of mRNA and protein are set by different signals.",
+     "The mRNA is 1 nucleotide longer than normal. It was copied to its end.",
+     "Right: stop triplets that the normal frame skips are read once the frame has moved."
+    ]
+   },
+   "options": [
+    "The protein is short because one codon was lost",
+    "Yes, a longer mRNA and a shorter protein need two separate mutations",
+    "The added pair blocks RNA polymerase, so the mRNA ends early",
+    "The added pair shifts the frame, and the new frame runs into a stop codon"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "gen-point-mutations-15",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "A pair deep inside an intron changes from C–G to A–T. The gene makes the same amount of the same mRNA and protein as before. Is this a mutation?",
+   "why": {
+    "correct": "A mutation is any lasting change in DNA. This one is a transversion in an intron with no visible effect, and it can be inherited like any other.",
+    "options": [
+     "Many mutations leave the protein alone. Silent ones even sit inside codons.",
+     "A trait is a possible effect of a mutation. It is not part of the definition.",
+     "Introns are cut out of the RNA. They stay in the DNA and are copied and passed on.",
+     "Right: a mutation is defined by the DNA, and an effect is not required."
+    ]
+   },
+   "options": [
+    "No, because the protein is the same",
+    "It depends on whether the person has a trait because of it",
+    "No, because introns are cut out of the gene",
+    "Yes, because the sequence of the DNA has changed"
+   ],
+   "correct": 3
+  },
+  {
+   "id": "gen-point-mutations-16",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The codon CGA can change by one substitution into nine other codons. What fraction of the nine still mean Arg? Use: CGN, AGA and AGG mean Arg, and no others do.",
+   "why": {
+    "correct": "Third base: CGU, CGC, CGG, all Arg. First base: AGA is Arg, UGA is a stop, GGA is Gly. Second base: CUA, CCA and CAA are not Arg. That is $3 + 1 = 4$ of 9."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      4,
+      9
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        9
+       ]
+      },
+      "why": "CGU, CGC and CGG come from the third base. The first base gives one more: AGA."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        9
+       ]
+      },
+      "why": "That is the share that do not mean Arg: UGA, GGA, CUA, CCA and CAA."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-point-mutations-17",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Suppose that every possible substitution were equally likely. What fraction of substitutions would be transitions?",
+   "why": {
+    "correct": "Take any base, for example A. It can become G (a transition), C or T (transversions). One of three is a transition. Real genomes have more than 1/3, so the substitutions are not equally likely."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      3
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "Two names do not mean equal chances. Each base has one transition and two transversions open to it."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "That is the fraction of transversions. Each base can become two bases of the other group."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-point-mutations-18",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gene has exons of 140, 87, 100 and 215 bp, all translated except at the two ends. Which splice site mutation leaves the reading frame unchanged after the affected exon?",
+   "why": {
+    "correct": "Only a change by a multiple of 3 keeps the frame. $87 = 3 \\times 29$, while 100, 95 and 10 are not multiples of 3.",
+    "options": [
+     "95 added nucleotides shift the frame, and the intron may also contain a stop codon.",
+     "Right: 87 is 3 times 29, so 29 amino acids are missing and the rest is in frame.",
+     "Adding or losing 10 nucleotides is not a multiple of 3, so the frame shifts.",
+     "100 is not a multiple of 3, so exon 4 would be read in another frame."
+    ]
+   },
+   "options": [
+    "One that keeps an intron of 95 bp",
+    "One that makes the cell skip exon 2",
+    "One that moves the end of exon 2 by 10 bp",
+    "One that makes the cell skip exon 3"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "gen-point-mutations-19",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A nonsense mutation lies in the middle of a bacterial gene. Compared with the normal gene, what is made?",
+   "why": {
+    "correct": "Stop codons are read by the ribosome with the help of release factors. RNA polymerase starts at the promoter and ends at the terminator, so it copies the early stop codon and goes on.",
+    "options": [
+     "RNA polymerase does not respond to stop codons. The terminator ends transcription.",
+     "Right: transcription passes the stop codon, and translation ends there.",
+     "The ribosome ends the chain at the first stop codon in its frame.",
+     "Transcription starts at the promoter, which has not changed."
+    ]
+   },
+   "options": [
+    "A short mRNA and a short protein",
+    "An mRNA of normal length and a short protein",
+    "An mRNA of normal length and a normal protein",
+    "No mRNA and no protein"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "gen-point-mutations-20",
+   "unit": "mutation-repair-cancer",
+   "topic": "point-mutations",
+   "type": "specific",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "The 7 base pairs at positions 301 to 307 of a coding region are deleted. Complete the statement.",
+   "why": {
+    "correct": "Count first, then read. The number of lost pairs settles the frame, and the sequence after the deletion settles where the protein ends."
+   },
+   "specific": {
+    "frame": "Seven is ___ of 3, so the codons after the deletion are read ___. The protein ends at ___.",
+    "slots": {
+     "a": {
+      "label": "The number",
+      "options": [
+       "not a multiple",
+       "a multiple"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "$7 = 2 \\times 3 + 1$, so one base is left over and the frame moves."
+      }
+     },
+     "b": {
+      "label": "Reading after the deletion",
+      "options": [
+       "in a new frame",
+       "in the normal frame",
+       "from the next start codon"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The frame is kept only when the number of lost pairs is a multiple of 3.",
+       "2": "The ribosome is already translating. It goes on in threes from where it is."
+      }
+     },
+     "c": {
+      "label": "Where the protein ends",
+      "options": [
+       "the first stop codon in the new frame",
+       "the normal stop codon",
+       "the place of the deletion"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "In the new frame the bases of the normal stop codon are split between two codons.",
+       "2": "The mRNA is continuous across the deletion, so the ribosome reads on."
+      }
+     }
+    },
+    "model": "Seven is not a multiple of 3, so the codons after the deletion are read in a new frame. The protein ends at the first stop codon in the new frame."
+   }
+  }
+ ]
+}
