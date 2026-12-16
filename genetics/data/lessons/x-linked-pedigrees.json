@@ -1,0 +1,83 @@
+{
+ "topic": "x-linked-pedigrees",
+ "hook": "A family has a condition in four men and one woman. It looks X-linked, and a quick guess would say so. Then you notice that the woman's father does not have it. That single fact is worth more than all four men together.",
+ "prereq": [
+  {
+   "q": "In a pedigree, what is an obligate carrier?",
+   "options": [
+    "An unaffected person whose relatives show that they must have the allele",
+    "A person with a 1/2 chance of having the allele",
+    "Any parent of an affected child"
+   ],
+   "correct": 0,
+   "why": "The family leaves no other explanation, so the chance is 1.",
+   "review": "reading-pedigrees"
+  },
+  {
+   "q": "A woman has a prior chance of 1/2 of being a carrier. What do you do with new evidence?",
+   "options": [
+    "Multiply each prior by the chance of the evidence, then divide by the total",
+    "Multiply the prior by 1/2 for each child",
+    "Keep the prior, since genotypes do not change"
+   ],
+   "correct": 0,
+   "why": "That is Bayes' rule. The genotype does not change, but what you know about it does.",
+   "review": "conditional-probability"
+  },
+  {
+   "q": "A man is X<sup><i>a</i></sup>Y. Which children get his X?",
+   "options": [
+    "His daughters",
+    "His sons",
+    "Half of each"
+   ],
+   "correct": 0,
+   "why": "A child who gets his X is XX. Sons get his Y.",
+   "review": "x-linked-crosses"
+  }
+ ],
+ "figure": {
+  "figure": "x-linked-pedigrees-affected-father",
+  "caption": "An affected father is the most useful person in a pedigree. Look at his daughters first, then his sons."
+ },
+ "chain": [
+  {
+   "cause": "A father gives his X to every daughter and to no son",
+   "effect": "his daughters and sons come out differently if the allele is on the X"
+  },
+  {
+   "cause": "The allele is recessive",
+   "effect": "daughters carry it unseen, and it shows again in some of their sons"
+  },
+  {
+   "cause": "The allele is dominant",
+   "effect": "every daughter of an affected man is affected, and no son is"
+  },
+  {
+   "cause": "A possible carrier has an unaffected son",
+   "effect": "her chance of being a carrier goes down"
+  }
+ ],
+ "ideas": [
+  "Rule modes out with one parent and one child at a time.",
+  "An affected woman with an unaffected father rules out <b>X-linked recessive</b>. So does an affected mother with an unaffected son.",
+  "<b>X-linked dominant:</b> an affected father has all daughters affected and no sons affected.",
+  "A condition seen only in women is not shown to be X-linked by that fact.",
+  "Each unaffected son lowers a woman's carrier risk. Unaffected daughters of an unaffected father do not."
+ ],
+ "misconception": {
+  "wrong": "If more men than women are affected, the trait is X-linked recessive.",
+  "right": "Small families are uneven by chance, and some autosomal conditions show more in one sex. Look for a parent and child that the X cannot explain."
+ },
+ "check": [
+  "gen-x-linked-pedigrees-5",
+  "gen-x-linked-pedigrees-6",
+  "gen-x-linked-pedigrees-7",
+  "gen-x-linked-pedigrees-9",
+  "gen-x-linked-pedigrees-10",
+  "gen-x-linked-pedigrees-11",
+  "gen-x-linked-pedigrees-13",
+  "gen-x-linked-pedigrees-14"
+ ],
+ "summary": "In X-linked recessive inheritance affected males inherit from carrier mothers, and affected fathers have carrier daughters. In X-linked dominant inheritance an affected father has affected daughters and unaffected sons. Test each mode against single parent and child pairs, and use unaffected sons to update a carrier risk."
+}
