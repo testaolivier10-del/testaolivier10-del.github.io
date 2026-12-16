@@ -188,3 +188,38 @@
   .mn2-pinch-i{transform:none !important;}
   .mn2-ring{display:none;}
 }
+
+/* Test yourself, "Use it on a patient" (mnemonic-apply.js, depth round 2026-12-16): the question, the mnemonic's
+   letters as tiles (the answer's lights with its word), the choices and Next, all on the stage so a phone never has
+   to scroll to the panel to answer or go on. */
+.mna{display:flex;flex-direction:column;gap:14px;padding:18px clamp(14px,3vw,32px) 22px;max-width:760px;margin:0 auto;width:100%;box-sizing:border-box;}
+.mna-k{margin:0;font:800 12px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.mna-tiles{display:flex;flex-wrap:wrap;gap:8px;}
+.mna-t{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:46px;min-height:52px;padding:4px 8px;border-radius:12px;
+  border:1.5px solid var(--line,#d5dbe5);background:var(--white,#fff);color:var(--ink);transition:background .25s ease,border-color .25s ease,transform .25s ease;}
+.mna-t b{font:800 22px var(--font-display,var(--font-ui));line-height:1;}
+.mna-t i{font:700 11px var(--font-ui);font-style:normal;max-width:120px;text-align:center;line-height:1.2;}
+.mna-t i:empty{display:none;}
+.mna-t.is-on{background:var(--accent,#0b6e60);border-color:var(--accent,#0b6e60);color:#fff;transform:translateY(-2px);}
+.mna-q{margin:0;font:700 clamp(18px,2.4vw,22px)/1.35 var(--font-ui);color:var(--ink);}
+.mna-ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;}
+.mna-c{min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line,#d5dbe5);background:var(--white,#fff);color:var(--ink);
+  font:700 15px var(--font-ui);text-align:left;cursor:pointer;}
+.mna-c:hover:not(:disabled){border-color:var(--accent,#0b6e60);}
+.mna-c:focus-visible,.mna-next:focus-visible{outline:3px solid var(--accent,#0b6e60);outline-offset:2px;}
+.mna-c.ok{border-color:#1f8a4c;background:rgba(31,138,76,.12);}
+.mna-c.no{border-color:#c2412a;background:rgba(194,65,42,.10);}
+.mna-c:disabled{cursor:default;}
+.mna-fb{margin:0;font:600 15px/1.45 var(--font-ui);color:var(--ink);}
+.mna-fb:empty{display:none;}
+.mna-fb.ok b{color:#1f8a4c;} .mna-fb.no b{color:#c2412a;}
+.mna-acts .mna-next{min-height:48px;min-width:180px;}
+.mna-acts .mna-next[hidden]{display:none;}
+.mna-miss{margin:0;padding-left:18px;font:500 14px/1.5 var(--font-ui);color:var(--ink);}
+.mna-miss li{margin:0 0 6px;}
+.mna-dock p{margin:0 0 8px;font:500 14px/1.45 var(--font-ui);color:var(--ink);}
+.mna-tally:empty{display:none;}
+[data-theme="dark"] .mna-t,[data-theme="dark"] .mna-c{background:var(--card,#16223a);border-color:rgba(255,255,255,.18);color:var(--ink);}
+[data-theme="dark"] .mna-t.is-on{background:var(--accent,#2bb39a);color:#05201b;}
+[data-theme="dark"] .mna-fb.ok b{color:#5fd38e;} [data-theme="dark"] .mna-fb.no b{color:#ff8a72;}
+@media (prefers-reduced-motion: reduce){ .mna-t{transition:none;} .mna-t.is-on{transform:none;} }

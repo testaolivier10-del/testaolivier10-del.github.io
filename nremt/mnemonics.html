@@ -444,6 +444,7 @@
 </div>
 <script src="assets/nav.js" defer></script>
 <script src="assets/mnemonic-check.js" defer></script>
+<script src="assets/mnemonic-apply.js" defer></script>
 <script src="assets/body-figures.js" defer></script>
 <script src="assets/mnemonics.js" defer></script>
 <script>
@@ -476,7 +477,7 @@ document.addEventListener('DOMContentLoaded', function(){
     '<button type="button" class="ls-btn ls-pri mn-go" hidden>Check my answers</button><button type="button" class="ls-btn mn-next">Next</button></div>';
   var runGo = dock.querySelector('.mn-go');
   var pick = dock.querySelector('#mnPick'), prev = dock.querySelector('.mn-prev'), next = dock.querySelector('.mn-next'), at = dock.querySelector('.mn-at');
-  var cur = -1, ex = null, mode = v2 ? 'explore' : 'quiz';
+  var cur = -1, ex = null, mode = v2 ? 'explore' : 'quiz', qpart = 'cards', ap = null;
   if(!v2){ s.add('stage', stage); s.add('dock', dock); if(cue) s.add('why', cue); }
   else if(cue) cue.remove();
   /* The standard frame: the card is one dropdown at the stage's top left ("3 of 19"); the dock's own list stays in
@@ -529,7 +530,7 @@ document.addEventListener('DOMContentLoaded', function(){
         c._mnScore = e.detail;
         if(c !== cards[cur]) return;
         paintRun();
-        if(mode === 'quiz') s.task(task(), 'quiz');
+        if(mode === 'quiz' && qpart === 'cards') s.task(task(), 'quiz');
       });
     });
     runGo.addEventListener('click', function(){
@@ -585,17 +586,24 @@ document.addEventListener('DOMContentLoaded', function(){
       if(user) acted = true;
       if(user && history.replaceState){ var t = window.NremtMnemonics.TABS.filter(function(x){ return x.id === id; })[0]; history.replaceState(null, '', '#' + t.card); }
     } });
+    // a second part: use each mnemonic on a patient (mnemonic-apply.js: generated, ten a round, new each round)
+    ap = window.NremtMnemonicApply ? window.NremtMnemonicApply.build({ cards: cards, studio: s, back: function(){ s.kit2.go('quiz', 'cards'); } }) : null;
     window.NremtStudio.kit2(s, { stage: ex.stage, ref: ex.ref,
-      parts: [{ value: 'cards', label: 'Fill the letters', stage: stage, dock: dock, task: task }],
+      parts: [{ value: 'cards', label: 'Fill the letters', stage: stage, dock: dock, task: task }]
+        .concat(ap ? [{ value: 'apply', label: 'Use it on a patient', stage: ap.stage, dock: ap.dock, task: ap.task }] : []),
       start: function(h){
         var id = idOf(h), tab = ex.tabOf(id);
-        if(/^#test/.test(h || '')) return { mode: 'quiz' };
+        if(/^#apply\b/.test(h || '') && ap) return { mode: 'quiz', part: 'apply' };
+        if(/^#test/.test(h || '')) return { mode: 'quiz', part: 'cards' };
         if(tab){ ex.tab(tab); return { mode: 'explore' }; }
         if(id && cardAt(id) >= 0) return { mode: 'quiz' };
         return null;
       },
       onShow: function(m, part, user){
-        mode = m; placeGo();
+        mode = m; if(part) qpart = part; placeGo();
+        // the card picker belongs to Fill the letters only
+        if(mnPick && mnPick.el) mnPick.el.hidden = m === 'quiz' && part === 'apply';
+        if(m === 'quiz' && part === 'apply'){ ex.hidden(); ap.shown(); if(user && history.replaceState) history.replaceState(null, '', '#apply'); return; }
         // back from Test yourself on one of the four: Explore opens on that mnemonic's tab
         if(m === 'explore'){ var tb = user ? ex.tabOf(cards[cur].id) : null; if(tb && tb !== ex.tab()) ex.tab(tb); acted = false; ex.shown(); }
         else {
@@ -603,6 +611,7 @@ document.addEventListener('DOMContentLoaded', function(){
           // if the student changed tab or played a letter there)
           ex.hidden();
           if(user && acted){ var tc = cardAt(window.NremtMnemonics.TABS.filter(function(x){ return x.id === ex.tab(); })[0].card); if(tc >= 0) cur = tc; }
+          if(s.pills) s.pills([], 'left', 'quiz');
           go(cur, !!user);
         }
       } });

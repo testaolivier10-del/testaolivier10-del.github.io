@@ -177,3 +177,31 @@ DCAP-BTLS). Now it switches the card only if the student changed tab or played a
 showed (`onLetter` hook in `mnemonics.js`, an `acted` flag on the page); otherwise the card they were on stays. The
 sweep's `--frames` run checks a glance (from `#m-cincinnati` and `#test-m-apgar`), a letter and a tab change: 178
 passed, 0 failed (the glance checks fail on the old code); widths 360 (1276) and 1440 (1216) pass; NREMT tests 71 pass.
+
+## Depth (2026-12-16, branch `claude/tools-v2-depth-nremt`)
+The depth audit found 19 fixed cards, the same each time. A mnemonic is fixed by nature: more cards would be more
+lists to recite, not more practice. What does not run out is using one: a patient says or shows something, and the
+EMT knows which letter it answers. So Test yourself has a second part, **"Use it on a patient"**
+(`nremt/assets/mnemonic-apply.js`), beside Fill the letters (unchanged):
+- **Apply** (71 items over 12 mnemonics): a finding or the patient's own words, pick the letter ("It goes up into my
+  jaw and down my left arm" → R · Radiation; "Normal vital signs now, but she fell 15 feet from a roof" → P ·
+  Potentially unstable; "Capillary refill takes 4 seconds" → P · Perfusion). Each written against the card's own
+  row.
+- **Letter** (67, generated from every card's rows): "In OPQRST, R stands for what?"
+- **Reverse** (48, generated): "In SAMPLE, which letter is Last oral intake?" (left out for cards that repeat a letter:
+  PERRL, APGAR, AEIOU-TIPS).
+- **186 questions**, ten a round, about half of them apply, a different card each question, none repeated until the
+  pool is used. Choices are rows of the same card shown as "R · Radiation", so a repeated letter still has one answer.
+  After an answer the mnemonic's letter tiles light the right one with its word; the round card lists the misses with
+  their answers and New round draws new questions. Everything a student taps (choices, Next) is on the stage, under
+  the question, so a phone never scrolls to the panel to answer.
+- The 7 cards with no letters to fill (the Rule of Nines charts, GCS, the triangle, scene size-up, Cincinnati, the
+  palm rule) are scales or tables, not letter sets, so they have no apply items; the body map's burns quiz and the
+  study notes cover the numbers.
+- **Sources**: the course's own cards (`nremt/mnemonics.html`, each item checked against its row); AAOS *Emergency
+  Care and Transportation of the Sick and Injured*, 12th ed. (patient assessment: SAMPLE, OPQRST, AVPU, DCAP-BTLS,
+  PERRL; neurologic emergencies: FAST and BE-FAST; toxicology: SLUDGEM; obstetrics: APGAR; MCI: START and RPM);
+  National EMS Education Standards (2021), Assessment.
+- **Checks**: `scripts/test/nremt-mnemonic-apply.test.mjs` (every item on a real row, distinct choices with the answer,
+  no dash punctuation; pool by kind). Sweep 360, 390 and 1440, light and dark: a question with choices, ten answers
+  with Next on screen and the right letter lit, the round card, New round, the picker back to Fill the letters.
