@@ -195,6 +195,8 @@
       if(s){ s.task(task(), 'quiz'); s.pills([{ html: ok ? 'Right' : 'Not quite', tone: ok ? 'good' : 'bad' }], 'left', 'quiz'); }
       tally();
       nb.focus({ preventScroll: true });
+      // the feedback and Next in view (a long call on a phone can push them below the screen)
+      var rb = nb.getBoundingClientRect(); if(rb.bottom > (window.innerHeight || 800) || rb.top < 0) nb.scrollIntoView({ block: 'nearest' });
     }
     function finish(){
       var miss = st.res.filter(function(x){ return !x.ok; });

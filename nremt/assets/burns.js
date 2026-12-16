@@ -178,13 +178,15 @@
   function joinList(a){ return a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + (a.length > 2 ? ',' : '') + ' and ' + a[a.length - 1]; }
   function overlaps(m, n){ for(var k in n) if(m[k]) return true; return false; }
   function addM(m, n){ for(var k in n) m[k] = n[k]; }
+  // "an 18 month old", "an 80 year old", "a 9 month old"
+  function art(t){ return (/^(8|11|18|8\d)\b/.test(t) ? 'An ' : 'A ') + t; }
   function person(r, child){
     if(child){
       var boy = r() < 0.5, inf = r() < 0.3;
-      return { who:'A ' + pickOf(r, inf ? INFANT_AGE : CHILD_AGE) + ' ' + (inf ? 'infant' : boy ? 'boy' : 'girl'), he: boy ? 'He' : 'She', inf:inf };
+      return { who:art(pickOf(r, inf ? INFANT_AGE : CHILD_AGE)) + ' ' + (inf ? 'infant' : boy ? 'boy' : 'girl'), he: boy ? 'He' : 'She', inf:inf };
     }
     var w = pickOf(r, ADULT_WHO), age = 18 + Math.floor(r() * 63);
-    return { who:'A ' + age + ' year old ' + w[0], he:w[1] };
+    return { who:art(age + ' year old') + ' ' + w[0], he:w[1] };
   }
   function how(r, child, p){
     var h = pickOf(r, child ? (p.inf ? HOW_INFANT : HOW_CHILD) : HOW_ADULT), m = p.he === 'He';

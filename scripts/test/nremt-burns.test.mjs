@@ -119,3 +119,7 @@ test('the authored questions still open from their ids', () => {
 test('every estimate answer and choice is a whole number or a quarter', () => {
   for (let s = 1; s <= SEEDS; s++) for (const v of P.choicesG(P.genEstimate(s))) assert.ok(Number.isInteger(v * 4), s + ': ' + v);
 });
+
+test('articles: "an 18 month old", "an 80 year old"', () => {
+  for (let s = 1; s <= 5000; s++) for (const t of [P.genEstimate(s).text, P.genMark(s).text]) assert.ok(!/\bA (8|11|18|8\d) /.test(t) && !/\bAn (?!8|11|18)\d/.test(t), t);
+});
