@@ -219,7 +219,7 @@
     /* Select all that apply: checkboxes; the record is right only when the
        whole set is right, partial credit is said in words. */
     function multi(){
-      body.innerHTML = '<p class="gen-small">Select all that apply.</p><div class="gen-opt-btns cx-opts" role="group" aria-labelledby="' + stemId + '">' + displayOrder(q).map(function(i){
+      body.innerHTML = '<p class="gen-small">One or more answers may be right.</p><div class="gen-opt-btns cx-opts" role="group" aria-labelledby="' + stemId + '">' + displayOrder(q).map(function(i){
         return '<button type="button" class="gen-opt cx-opt" role="checkbox" aria-checked="false" data-i="' + i + '">' + '<span class="gen-opt-t">' + html(q.options[i]) + '</span></button>';
       }).join('') + '</div>';
       arrowGroup(body.querySelector('.gen-opt-btns'));

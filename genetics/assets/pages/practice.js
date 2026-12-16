@@ -333,7 +333,7 @@
       key = q.options.map(function(o, i){ return (i + 1) + '. ' + strip(o); }).join(' ');
     } else {
       var ord = Q.displayOrder(q), keyIdx = [].concat(q.correct);
-      body = (q.type === 'multi' ? '<p class="gen-small">Select all that apply.</p>' : '') + '<ol class="gen-ws-opts" type="A">' + ord.map(function(i){ return '<li>' + q.options[i] + '</li>'; }).join('') + '</ol>';
+      body = (q.type === 'multi' ? '<p class="gen-small">One or more answers may be right.</p>' : '') + '<ol class="gen-ws-opts" type="A">' + ord.map(function(i){ return '<li>' + q.options[i] + '</li>'; }).join('') + '</ol>';
       key = ord.map(function(i, k){ return keyIdx.indexOf(i) > -1 ? LETTERS[k] : ''; }).filter(Boolean).join(', ');
     }
     return { html: '<div class="gen-ws-q"><p class="gen-ws-stem"><b>' + n + '.</b> ' + q.q + '</p>' + body + '</div>', key: '<li value="' + n + '">' + (keyHtml || esc(key)) + '</li>' };
