@@ -35,7 +35,7 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const BASE = 'http://127.0.0.1:' + server.address().port;
 const launch = () => chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome' });
 async function open(browser, o) {
-  const ctx = await browser.newContext({ viewport: { width: o.w, height: o.h }, serviceWorkers: 'block', deviceScaleFactor: 1, colorScheme: o.dark ? 'dark' : 'light' });
+  const ctx = await browser.newContext({ viewport: { width: o.w, height: o.h }, bypassCSP: true, serviceWorkers: 'block', deviceScaleFactor: 1, colorScheme: o.dark ? 'dark' : 'light' });
   const page = await ctx.newPage(), errs = [];
   page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   page.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
@@ -226,7 +226,8 @@ for (const w of WIDTHS) {
   // Name the shape: the question hides the answer, then shows it
   await page.locator('.tk2-tab[data-v="shape"]').click(); await page.waitForTimeout(300);
   await page.getByRole('button', { name: 'Test yourself' }).click(); await page.waitForTimeout(500);
-  for (let k = 0; k < 3; k++) {
+  // ten questions (the depth round: every central atom of the library can come up; DRILLS= for more)
+  for (let k = 0; k < (+process.env.DRILLS || 10); k++) {
     const srBad = await page.evaluate(() => { const V = window.OchemViewer3DModel, st = V.view.state(), m = window.OchemMol3DLibrary.get(st.mol), r = V.readAtom(m, st.sel);
       const t = (document.querySelector('.tk2-sr').textContent + ' ' + (document.querySelector('.v3-turn').getAttribute('aria-label') || '')).toLowerCase();
       return [r.shape.m.toLowerCase(), m.name.toLowerCase(), 'lone pair', 'groups'].filter(w => t.indexOf(w) >= 0); });

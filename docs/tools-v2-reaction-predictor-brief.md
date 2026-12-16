@@ -295,3 +295,108 @@ Checks after the last change, with `origin/claude/tools-v2-all` merged in:
   - Frames script: 5,683 frames, 0 failures.
   - No ball overlaps in any in-between frame of the 352 flasks.
   - Unit tests: 105 pass. `build-tool-pages --check` passes.
+
+## Depth (2026-12-16, owner: "practice that feels infinite"; branch `claude/tools-v2-depth-ochem`)
+
+Why: `docs/tools-v2-depth-audit-2026-12.md` found SN1 and E1 at about 6 to 10 flasks each, every substrate a bromide
+(`docs/tools-v2-builder-brief.md`, "Depth, not just breadth"). The rules (`predict`, `mixture`) are unchanged for
+every old flask; the old ids (`<sub>/<rgt>/<solvent>[/h]`) still mean the same flask.
+
+What changed
+- **Substrates: 23 skeletons x leaving group = 86 substrates** (was 8 bromides). Skeletons: methyl; primary (ethyl,
+  propyl, butyl, neopentyl); allyl, benzyl; secondary (isopropyl, 2-butyl, 2-pentyl, 3-pentyl, cyclohexyl,
+  cyclopentyl, 1-phenylethyl, cyclohex-2-enyl); two that rearrange (2-bromo-3-methylbutane, a 1,2-hydride shift;
+  3-bromo-2,2-dimethylbutane, a 1,2-methyl shift, and SN2 walled off like neopentyl); tertiary (tert-butyl,
+  2-methyl-2-butyl, 3-methyl-3-pentyl, 1-methylcyclohexyl, 1-methylcyclopentyl, cumyl). Leaving groups Cl, Br, I and
+  OTs; a tertiary skeleton takes no tosylate (decision 1 below). Ids: the skeleton id for the bromide (the old ids),
+  `<skeleton>.cl`, `.i`, `.ots` for the others.
+- **Reagents: 17** (was 11): NaOMe, NaC≡CH (an acetylide), NaSCH₃, NaOAc, MeOH and AcOH added.
+- **The leaving group is one sentence** on the substrate's argument (how fast, not which path). The 3D sketch draws
+  it: green Cl, Br or I, or a tosylate's oxygen with the rest of it as one "Ts" ball; the names read Cl⁻, Br⁻, I⁻,
+  TsO⁻.
+- **1,2-shifts are played**: after the leaving group leaves, the group anti to it on the next carbon (along the empty
+  p orbital) moves over with its pair, alpha goes tetrahedral, the tertiary carbon goes flat and positive ("3°
+  carbocation", "H shifted" or "CH₃ shifted"), and the nucleophile adds there (SN1) or a proton leaves alpha (E1, the
+  Zaitsev alkene of the new cation). Products in the tray: "rearranged alcohol", "rearranged alkene" and so on.
+- **New rules, each a course rule:** allylic is a class like benzylic (both substitutions open, no elimination); an
+  acetylide in a protic solvent is protonated before it reacts ("No reaction", "solvent protonates it"); NaI on an
+  alkyl iodide is an identity swap (shown, never graded); 3-bromo-2,2-dimethylbutane: SN2 very slow, a strong base
+  gives the one alkene (3,3-dimethylbut-1-ene), a weak nucleophile gives the methyl shift.
+- **Contested flasks are shown in Explore but never graded** (`predict().contested`): a weakly basic nucleophile on a
+  tertiary carbon (`rp-v2-tert-weak-base`), a good nucleophile on 3-bromo-2,2-dimethylbutane, NaI on an iodide.
+- **Practice: a pool per path** (`pool()`, `drawFlask()`): every flask the tool calls with confidence, grouped by the
+  path that wins, less a weak nucleophile in an aprotic solvent and any graded ionization in an aprotic solvent. Call
+  the path and Check yourself draw the path first (SN1, SN2, E1, E2 each 22.5%, No reaction 10%; Check yourself the
+  four only), then a flask not among the last 40, then a named solvent (the solvolysis reagent is its own solvent; an
+  alkoxide in its alcohol; KOtBu in tert-butanol; NaI in acetone; aprotic DMSO, DMF, acetone or acetonitrile). The
+  task reads e.g. "2-Chloropentane + NaSCH₃ in ethanol (polar protic), room temperature" or "Iodocyclopentane in
+  ethanol (EtOH, the solvent, is the nucleophile), heated".
+- **Explore's substrate picker** lists the 23 skeletons as bromides in five groups (Methyl and primary, Secondary,
+  Secondary that can rearrange, Tertiary, Benzylic and allylic); a flask opened with another leaving group (a link)
+  is listed under "This flask". The picker is 310 px wide at most (was 240) so the longest names fit.
+
+### Pool size per kind (counted by `scripts/test/ochem-tools-upgrade.test.mjs`, "depth")
+| Path | Flasks | Substrates | Skeletons | Leaving groups (Br / Cl / I / OTs) | Rearranging flasks |
+|---|---|---|---|---|---|
+| SN1 | 296 | 66 | 18 | 80 / 80 / 80 / 56 | 32 |
+| SN2 | 2004 | 60 | 15 | 516 / 516 / 456 / 516 | 0 (both skeletons' SN2 flasks are unrearranged) |
+| E1 | 232 | 58 | 16 | 64 / 64 / 64 / 40 | 32 |
+| E2 | 1316 | 70 | 19 | see review fixes below | 0 |
+| No reaction | 560 | 86 | 23 | see review fixes below | 0 |
+Each flask then gets one of several solvent names, so the text varies further. 300 seeded draws with the page's memory
+of 40 never repeat inside the window and bring up every answer (test).
+
+### Sources (each rule above checked; read as text)
+- Master Organic Chemistry, "SN1/SN2/E1/E2 Decision" series (the substrate, nucleophile/base, solvent and temperature
+  posts and the wrap up): heat favours elimination; tertiary with a weak base gives SN1 at low temperature and E1 with
+  heat; secondary with a strong base gives E2.
+  https://www.masterorganicchemistry.com/2012/12/19/deciding-sn1sn2e1e2-4-the-temperature/ and
+  https://www.masterorganicchemistry.com/2013/01/18/wrapup-the-quick-n-dirty-guide-to-sn1sn2e1e2
+- Master Organic Chemistry, "E1 reaction: rearrangements" (a secondary cation next to a tertiary carbon: hydride shift
+  from C3 to C2, then the Zaitsev alkene; a methyl shift then deprotonation; the cited Feit and Saunders and Winstein
+  work is on 3-methyl-2-butyl tosylate). https://www.masterorganicchemistry.com/2012/11/09/e1-reaction-rearrangement/
+- LibreTexts (Wade), 7.10 "Rearrangements of the carbocation and SN1 reactions" (hydride and methyl shifts to a more
+  stable cation; neopentyl). LibreTexts (Morsch), 11.12 "A summary of reactivity: SN1, SN2, E1, E1cB and E2".
+- LibreTexts (Smith), 9.04 "Tosylate: another good leaving group"; Master Organic Chemistry, "Tosylates and
+  mesylates" (https://www.masterorganicchemistry.com/tag/ts/): a tosylate is about as good a leaving group as a halide
+  or better, made from the alcohol with retention.
+- OpenStax Organic Chemistry 11.7 (Zaitsev), 11.9 (E2 needs the anti periplanar H; the ring's axial H) and 9.8 (an
+  acetylide alkylates a methyl or primary halide by SN2; on a secondary or tertiary halide it eliminates; acetylides
+  are made with NaNH₂ in liquid ammonia, since an alcohol or water, pKa about 16, protonates them).
+- Leaving group order I⁻ > Br⁻ > Cl⁻, and allylic and benzylic cations stabilized by resonance: OpenStax 11.5.
+
+### Decisions made for the owner (one line each in `docs/tools-v2-owner-log.md`)
+1. No tertiary tosylates: they are not made or used in a course (a tertiary alcohol is turned into a halide), so the
+   tertiary skeletons take Cl, Br and I only.
+2. Contested flasks (above) stay in Explore with their verdicts and are never graded.
+3. Explore's picker lists the skeletons as bromides, not all 86 substrates; other leaving groups come from Test
+   yourself and links. One more picker on a crowded bar was not worth it: the path does not change with the leaving
+   group, which is the lesson a student takes from the pool.
+4. No graded ionization in an aprotic solvent, and no weak nucleophile in an aprotic solvent in the pool (Explore
+   still shows both, with the verdict's warning).
+5. The shift's 3D sketch is a sketch: alpha leans tetrahedral with the moved group behind it, the new cation flat
+   about its own p orbital (not the C–leaving group axis); "?" says two substrates rearrange.
+
+### Checks (2026-12-16)
+- `node --test scripts/test/ochem-tools-upgrade.test.mjs`: every frame of every flask of all 86 x 17 x 2 x 2 (5848
+  flasks, every path and SN1 face) is a real structure; the nucleophile bonds to the cation carbon after a shift; no
+  two balls overlap by more than 0.03 bond lengths in the page's view (each new skeleton's view found by a search over
+  yaw, pitch, the turn of its arms and the reagent's tail); products have the right formula; the depth test above.
+- `scripts/tools-v2/reaction-predictor-sweep.mjs` with 30 more Explore flasks (every new skeleton and reagent), 8
+  links with other leaving groups and six Call the path flasks each before and after the call: see the last line of
+  this section for the widths run.
+- Run 2026-12-16 at all ten widths (360 to 1920), light and dark: 0 failures (178 to 190 states and 2136 to 2172 checks
+  a width; 1280 was run again after the browser was closed under load the first time). `check-site`, `check-weight`,
+  `build-tool-pages --check` and `check-tool-use` pass.
+
+### Review 1 (2026-12-16, `/home/claude/review-depth-ochem/REVIEW.md`: BLOCK; every item done in one pass)
+- Must fix: neopentyl with a weak nucleophile, heated, protic (the forcing conditions its own verdict describes, a
+  methyl shift) is now contested, never graded. The solvent names never put a strong base in acetone or acetonitrile:
+  an acetylide in DMSO, DMF, THF or liquid ammonia; KOtBu and DBU in DMSO, DMF or THF; hydroxide and alkoxides in
+  DMSO or DMF; DBU's protic solvent is ethanol (never water or methanol). Tested over 300 draws.
+- Should fix: the cyclohexyl ring bonus now reads the skeleton (`skOf`), so the Cl, I and OTs cyclohexyl substrates get
+  it too (tested). DBU now gives the Zaitsev alkene (its own product note says why); only KOtBu (`hofmann: true`)
+  forces Hofmann, in the verdict, the tray and the 3D run. 3-Bromocyclohexene with a small strong base (allylic
+  secondary: much substitution with alkoxides) is contested, never graded. 3-Methylpent-2-ene has an (E)/(Z) note. The
+  quiz's null check comes before the flask is used. The three sweeps set `bypassCSP: true`.
+- Pools after the fixes: SN1 296, SN2 2004, E1 232, E2 1316, No reaction 560.

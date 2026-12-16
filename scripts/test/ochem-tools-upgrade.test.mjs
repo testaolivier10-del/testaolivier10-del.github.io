@@ -67,9 +67,15 @@ test('reaction predictor: the meter never marks the winner blocked, and its shar
 test('reaction predictor: every substrate is drawn with its leaving group, class and beta hydrogens', () => {
   const s = load(...CORE, 'ochem/assets/tools/reaction-predictor.js');
   const R = s.OchemReactionPredictor;
-  const WANT = { mebr:[0,0], prbr:[1,2], neopentyl:[1,0], bubr2:[2,5], cyhexbr:[2,4], tbubr:[3,9], mebubr:[3,8], bnbr:[1,0] };
-  for(const sub of R.SUBSTRATES){
-    const st = R.build(R.DRAW[sub.id], 'Br');
+  // every skeleton (the same skeleton with Cl, I or OTs is the same carbon framework)
+  const WANT = { mebr:[0,0], prbr:[1,2], neopentyl:[1,0], bubr2:[2,5], cyhexbr:[2,4], tbubr:[3,9], mebubr:[3,8], bnbr:[1,0],
+    etbr:[1,3], bubr1:[1,2], allylbr:[1,1], iprbr:[2,6], pentbr2:[2,5], pentbr3:[2,4], cypbr:[2,4], phetbr:[2,3], cyhexenbr:[2,3],
+    imbbr:[2,4], tbmebr:[2,3], mepentbr:[3,7], mecyhexbr:[3,7], mecypbr:[3,7], cumbr:[3,6] };
+  // no beta hydrogen a base can take: benzyl's ring CH's are aromatic, allyl's only beta H is on its double bond
+  const NOELIM = { bnbr: 1, allylbr: 1 };
+  assert.equal(R.SUBSTRATES.filter(s => s.lg === 'Br').length, Object.keys(WANT).length, 'a skeleton without a WANT row');
+  for(const sub of R.SUBSTRATES.filter(s => s.lg === 'Br')){
+    const st = R.build(R.DRAW[sub.sk], 'Br');
     assert.ok(st, `${sub.id} did not draw`);
     assert.equal(s.OchemChem.formula(st).replace(/[^\w]/g, '').length > 0, true);
     const at = R.sites(st);
@@ -78,8 +84,8 @@ test('reaction predictor: every substrate is drawn with its leaving group, class
     assert.equal(at.betas.length, carbons, `${sub.id}: ${at.betas.length} carbons on the alpha carbon`);
     // Benzyl's ring neighbours carry no H that can be eliminated: the ring CH's
     // are aromatic, and the tool rightly blocks E1/E2 there.
-    if(sub.id !== 'bnbr') assert.equal(at.betaH, betaH, `${sub.id}: ${at.betaH} beta hydrogens`);
-    assert.equal(!!sub.zaitsev, betaH > 0, `${sub.id}: drawing and record disagree on whether it can eliminate`);
+    assert.equal(at.betaH, betaH, `${sub.id}: ${at.betaH} beta hydrogens`);
+    assert.equal(!!sub.zaitsev, betaH > 0 && !NOELIM[sub.id], `${sub.id}: drawing and record disagree on whether it can eliminate`);
   }
 });
 
@@ -96,15 +102,16 @@ test('reaction predictor: the drawn product has the formula the reaction gives',
     const p = R.predict(c);
     const mol = R.productDrawing(c.sub, c.rgt, p);
     if(!mol) continue;
-    const sub = count(R.build(R.DRAW[c.sub.id], 'Br'));
+    const sub = count(R.build(R.DRAW[c.sub.sk], 'Br'));
     const got = fromMol(mol);
     const want = { ...sub }; delete want.Br;
     if(p.major === 'E1' || p.major === 'E2'){ want.H -= 1; }
     else {
       // substitution: Br out, the nucleophile's group in
-      const g = { OH:{O:1,H:1}, OCH2CH3:{O:1,C:2,H:5}, 'OC(CH3)3':{O:1,C:4,H:9}, SH:{S:1,H:1}, 'C#N':{C:1,N:1},
-                  'N=N+=N-':{N:3}, I:{I:1}, NH2:{N:1,H:2} };
-      const key = { oh:'OH', h2o:'OH', oet:'OCH2CH3', etoh:'OCH2CH3', otbu:'OC(CH3)3', sh:'SH', cn:'C#N', n3:'N=N+=N-', i:'I', nh3:'NH2' }[c.rgt.id];
+      const g = { OH:{O:1,H:1}, OCH2CH3:{O:1,C:2,H:5}, OCH3:{O:1,C:1,H:3}, 'OC(CH3)3':{O:1,C:4,H:9}, SH:{S:1,H:1}, SCH3:{S:1,C:1,H:3}, 'C#N':{C:1,N:1},
+                  'N=N+=N-':{N:3}, I:{I:1}, NH2:{N:1,H:2}, OAc:{O:2,C:2,H:3}, 'C#CH':{C:2,H:1} };
+      const key = { oh:'OH', h2o:'OH', oet:'OCH2CH3', etoh:'OCH2CH3', ome:'OCH3', meoh:'OCH3', otbu:'OC(CH3)3', sh:'SH', sme:'SCH3', cn:'C#N',
+                    n3:'N=N+=N-', i:'I', nh3:'NH2', oac:'OAc', acoh:'OAc', acet:'C#CH' }[c.rgt.id];
       for(const [el, k] of Object.entries(g[key])) want[el] = (want[el] || 0) + k;
     }
     for(const el of new Set([...Object.keys(want), ...Object.keys(got)])){
@@ -285,11 +292,13 @@ test('reaction predictor: a substrate with one possible alkene is not labelled Z
     const p = R.predict(c);
     if(!/E/.test(p.major || '') || !c.sub.zaitsev) continue;
     const tag = `${c.sub.id}/${c.rgt.id}`;
+    // an E1 after a 1,2-shift makes the alkene of the rearranged cation: not called Zaitsev or Hofmann of the substrate
+    if(c.sub.shift && p.major === 'E1'){ assert.equal(p.alkene, null, tag); continue; }
     if(c.sub.zaitsev === c.sub.hofmann){
       assert.equal(p.alkene, null, `${tag}: one alkene, labelled ${p.alkene}`);
       assert.doesNotMatch(p.productNote, /small enough/, `${tag}`);
     } else {
-      assert.equal(p.alkene, p.major === 'E2' && c.rgt.bulky ? 'Hofmann' : 'Zaitsev', tag);
+      assert.equal(p.alkene, p.major === 'E2' && c.rgt.hofmann ? 'Hofmann' : 'Zaitsev', tag);
     }
   }
 });
@@ -301,9 +310,9 @@ test('reaction predictor: a substrate with one possible alkene is not labelled Z
 test('reaction predictor v2: every frame of every flask is a real structure, and the path is the verdict', () => {
   const s = load(...CORE, 'ochem/assets/tools/reaction-predictor.js');
   const R = s.OchemReactionPredictor;
-  const VAL = { C: 4, N: 5, O: 6, S: 6, Br: 7, I: 7, H: 1 };
+  const VAL = { C: 4, N: 5, O: 6, S: 6, Cl: 7, Br: 7, I: 7, H: 1 };
   const nH = (lab) => { const m = /^CH([₁-₃]?)$/.exec(lab); return m ? (m[1] ? '₀₁₂₃'.indexOf(m[1]) : 1) : 0; };
-  const RAD = { C: 1, O: 0.95, N: 0.95, S: 1.12, H: 0.6, Br: 1.18, I: 1.28 };
+  const RAD = { C: 1, O: 0.95, N: 0.95, S: 1.12, H: 0.6, Cl: 1.08, Br: 1.18, I: 1.28 };
   const proj = (p0, v) => { const w = v[3], p = [p0[0], p0[1] * w, p0[2] * w], y = v[0] * Math.PI / 180, q = v[1] * Math.PI / 180;
     const x = p[0] * Math.cos(y) + p[2] * Math.sin(y), z = -p[0] * Math.sin(y) + p[2] * Math.cos(y), yy = p[1] * Math.cos(q) - z * Math.sin(q), z2 = p[1] * Math.sin(q) + z * Math.cos(q), k = 1 / (1 - z2 * 0.07);
     return [x * k, yy * k, k]; };
@@ -331,9 +340,12 @@ test('reaction predictor v2: every frame of every flask is a real structure, and
       const brOn = last.B[k2('a', 'lg')] > 0;
       if (path === 'No reaction') { assert.ok(brOn, tag + ': bromine left in a flask that does not react'); continue; }
       assert.ok(!brOn && last.Q.lg === -1, tag + ': bromide did not leave');
-      if (path === 'SN1' || path === 'SN2') assert.equal(last.B[k2('a', 'r0')], 1, tag + ': the nucleophile is not bonded to the carbon');
+      // after a 1,2-shift the nucleophile bonds to the carbon the cation moved to (S.site), not to alpha
+      if (path === 'SN1' || path === 'SN2') assert.equal(last.B[k2(S.site, 'r0')], 1, tag + ': the nucleophile is not bonded to the cation carbon');
+      if (S.shift) assert.ok(path === 'SN1' || path === 'E1', tag + ': a shift outside SN1 or E1');
+      if (c.sub.shift && (path === 'SN1' || path === 'E1')) assert.ok(S.shift && S.site !== 'a', tag + ': the cation did not shift');
       // the umbrella turns each branch rigidly: a drawn beta H keeps its tetrahedral angle to the alpha carbon (recheck 1)
-      if ((path === 'SN1' || path === 'SN2') && !S.m.fixed) { for (const b of ['b1', 'b2']) { const be = S.m.beta[b]; if (!be) continue;
+      if ((path === 'SN1' || path === 'SN2') && !S.m.fixed && !S.shift) { for (const b of ['b1', 'b2']) { const be = S.m.beta[b]; if (!be) continue;
         const u = [0, 1, 2].map(i => last.P[be.h][i] - last.P[be.c][i]), v = [0, 1, 2].map(i => last.P.a[i] - last.P[be.c][i]);
         const deg = Math.acos((u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / Math.hypot(...u) / Math.hypot(...v)) * 180 / Math.PI;
         assert.ok(Math.abs(deg - 109.47) < 3, `${tag}: H–C–C at the beta carbon ends at ${deg.toFixed(1)}°`); } } else if (path === 'SN1' || path === 'SN2') { /* the ring: no branch turns */ }
@@ -341,11 +353,60 @@ test('reaction predictor v2: every frame of every flask is a real structure, and
         assert.equal(last.B[k2('a', S.beta.c)], 2, tag + ': no double bond to the beta carbon');
         const pr = R.productOf(c.sub, c.rgt, path);
         if (path === p.major && p.alkene) assert.equal(pr.kind, p.alkene, tag + ': the tray alkene is not the verdict alkene');
-        if (path === 'E2' && c.rgt.bulky && S.m.beta.b2) assert.equal(S.beta, S.m.beta.b2, tag + ': a bulky base took the inner hydrogen');
+        if (path === 'E2' && c.rgt.hofmann && S.m.beta.b2) assert.equal(S.beta, S.m.beta.b2, tag + ': tert-butoxide took the inner hydrogen');
       }
       n++;
     }
   }
   assert.ok(n > 300, `only ${n} flasks played`);
   assert.ok(worst > -0.03, `two balls overlap by ${worst.toFixed(3)} bond lengths in some frame (${worstAt})`);
+});
+
+/* Depth (owner 2026-12-16, docs/tools-v2-builder-brief.md): every path a student is asked to call has its own deep
+   pool, drawn over every leaving group and many skeletons, so practising one path never repeats the same few. */
+test('reaction predictor depth: every path has a deep pool over every leaving group, and practice does not repeat', () => {
+  const s = load(...CORE, 'ochem/assets/tools/reaction-predictor.js');
+  const R = s.OchemReactionPredictor, P = R.pool();
+  const MIN = { SN1: 200, SN2: 500, E1: 200, E2: 500, 'No reaction': 100 };
+  for (const [path, min] of Object.entries(MIN)) {
+    const list = P[path];
+    assert.ok(list.length >= min, `${path}: only ${list.length} flasks`);
+    assert.equal(new Set(list.map(c => c.id)).size, list.length, `${path}: a flask twice`);
+    assert.ok(new Set(list.map(c => c.sub.sk)).size >= 12, `${path}: too few skeletons`);
+    for (const lg of ['Cl', 'Br', 'I', 'OTs']) assert.ok(list.some(c => c.sub.lg === lg), `${path}: no ${lg}`);
+    for (const c of list) {
+      const p = R.predict(c);
+      assert.equal(p.major, path, c.id);
+      assert.ok(!p.contested, c.id + ' is contested');
+      if (path === 'SN1' || path === 'E1') assert.equal(c.solvent.id, 'protic', c.id + ': an ionization graded in an aprotic solvent');
+      if (path !== 'No reaction') assert.ok(R.productOf(c.sub, c.rgt, path), c.id + ': no product drawn');
+    }
+  }
+  // review 2026-12-16: forcing neopentyl solvolysis and an allylic secondary halide with an alkoxide are not graded
+  for (const c of [].concat(...Object.values(P))) {
+    assert.ok(!(c.sub.sk === 'neopentyl' && c.rgt.nu <= 1 && c.rgt.base <= 1 && c.heat), c.id + ': forcing neopentyl solvolysis graded');
+    assert.ok(!(c.sub.sk === 'cyhexenbr' && c.rgt.base >= 3 && !c.rgt.bulky && R.predict(c).major !== 'No reaction'), c.id + ': allylic secondary + alkoxide graded');
+  }
+  // the ring bonus for every leaving group on cyclohexyl
+  const rg = id => R.REAGENTS.find(r => r.id === id), aprot = R.SOLVENTS.find(x => x.id === 'aprotic');
+  for (const lg of ['', '.cl', '.i', '.ots']) { const c = { sub: R.findSub('cyhexbr' + lg), rgt: rg('ome'), solvent: aprot, heat: false }; assert.equal(R.mixture(c, R.predict(c))[0].pct, 95, 'cyhexbr' + lg); }
+  // the rearranging skeletons are in the SN1 and E1 pools, with their rearranged products
+  for (const path of ['SN1', 'E1']) for (const sk of ['imbbr', 'tbmebr']) {
+    const c = P[path].find(x => x.sub.sk === sk); assert.ok(c, `${sk} not in ${path}`);
+    assert.ok(R.productOf(c.sub, c.rgt, path).rearranged, `${sk} ${path}: product not rearranged`);
+  }
+  // 300 draws with the page's memory of 40: no repeat inside the window, and all five answers come up
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const recent = [], seen = {};
+  for (let i = 0; i < 300; i++) {
+    const f = R.drawFlask(recent, null, rnd);
+    assert.ok(!recent.includes(f.id), `repeat inside 40: ${f.id}`);
+    assert.ok(f.sname, f.id + ': no solvent named');
+    // a strong base is never named in acetone or acetonitrile, DBU never in water or methanol
+    if (f.rgt.base >= 3) assert.ok(!/acetone|acetonitrile/.test(f.sname), f.id + ' in ' + f.sname);
+    if (f.rgt.id === 'dbu') assert.ok(!/water|methanol/.test(f.sname), f.id + ' in ' + f.sname);
+    recent.push(f.id); if (recent.length > 40) recent.shift();
+    seen[R.predict(f).major] = (seen[R.predict(f).major] || 0) + 1;
+  }
+  for (const path of Object.keys(MIN)) assert.ok(seen[path] > 10, `${path} drawn ${seen[path] || 0} times in 300`);
 });

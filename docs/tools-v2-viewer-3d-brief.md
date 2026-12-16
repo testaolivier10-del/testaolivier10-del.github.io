@@ -293,3 +293,28 @@ view shows the focus atom's arc plane less than 35% facing the viewer, adding ho
 that already face are unchanged. Checked: every molecule's opening view shows its number at all ten widths. Sweep at
 390, 1024 and 1440: 0 failures; unit tests pass.
 
+
+## Depth (2026-12-16, branch `claude/tools-v2-depth-ochem`)
+
+`docs/tools-v2-depth-audit-2026-12.md` counted Name the shape at 15 molecules (each one's focus atom) and no R or S in
+Test yourself.
+- **Name the shape: 26 questions** (was 15): every central atom of every library molecule, one per kind (element,
+  lone pairs, neighbours, bond orders), so methanol's carbon as well as its oxygen, acetonitrile's CH₃ carbon,
+  dimethyl ether's carbons, ethane, benzene, the chiral carbon, the cyclohexane chair and boat, cyclopropane and
+  formamide's carbon come up; formamide's nitrogen is still left out (its lone pair is delocalized). The molecule is
+  ringed and turned at the asked atom; the angle is asked only for a molecule's own focus atom (the textbook values);
+  not one of the last eight, never the same molecule twice running (`shapeTasks()`, `nextTask()`). Shapes in the pool:
+  tetrahedral 9, trigonal planar 6, linear 3, trigonal pyramidal 3, bent 3, trigonal bipyramidal 1, octahedral 1.
+- **Not done: R or S in Test yourself.** The library has one stereocenter (the chiral carbon), so a drill would be
+  one molecule turned at random with two answers; it needs more chiral molecules in `mol3d-library.js` first
+  (2-butanol, alanine, glyceraldehyde, 2-bromobutane), each checked for its CIP priorities. Next step, logged in
+  `docs/ochem-needs-author.md` (v3-depth-rs).
+- **Not done: more library molecules.** A bigger shape pool means new molecules with VSEPR geometry in the library,
+  which also enter Explore's picker (and its sweep). Candidates: phosphine, chloromethane, acetone, acetic acid,
+  acetaldehyde, methylamine, propene, I₃⁻ / XeF₂ style linear and square planar shapes if the course wants them.
+- Sources: OpenStax Chemistry 2e 7.6 "Molecular structure and polarity" (electron group geometry against molecular
+  shape; lone pairs counted for the arrangement, not named in the shape); OpenStax Organic Chemistry 1.6 to 1.10
+  (sp³, sp², sp carbons and the heteroatoms in methanol, methylamine and ethers).
+- Checks: `node --test scripts/test/tool-content.test.mjs` (the pool: 26 atoms, each with a shape, formamide's N not
+  asked); `scripts/tools-v2/viewer-3d-sweep.mjs` now answers ten Name the shape questions per width (40 at 390 passed:
+  0 failures).

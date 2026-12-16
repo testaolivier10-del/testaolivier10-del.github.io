@@ -15,7 +15,8 @@
      - on a phone the cause line is at most two rows and keeps one height; no sideways scroll; no console errors;
      - on a first visit the cue is whole and covers no ball, name, picker or Undo.
 
-     node scripts/tools-v2/resonance-sweep.mjs [widths, comma separated] [--shots dir]
+     node scripts/tools-v2/resonance-sweep.mjs [widths, comma separated] [--shots dir]   (THEME=dark for the dark theme,
+     SPECIES=a,b for a subset)
 
    Needs Playwright and a Chromium (CHROME or /opt/pw-browsers/chromium-1243/chrome-linux64/chrome). It serves the
    repo itself on a free port and blocks service workers. Exit code 1 on any failure. Not part of CI; run it after any
@@ -40,15 +41,18 @@ const BASE = 'http://127.0.0.1:' + server.address().port;
 const args = process.argv.slice(2), si = args.indexOf('--shots'), SHOTS = si >= 0 ? args[si + 1] : null;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const WIDTHS = (args[0] && !args[0].startsWith('--') ? args[0] : '360,390,430,600,768,820,1024,1280,1440,1920').split(',').map(Number);
-const SPECIES = ['acetate-ion', 'formate', 'allyl-cation', 'allyl-anion', 'enolate', 'acetamide', 'nitromethane', 'carbonate', 'benzene', 'phenoxide', 'benzyl-cation', 'nitrate', 'ozone'];
+// every species the picker offers (the depth round added 48 to the first 13)
+const SPECIES = process.env.SPECIES ? process.env.SPECIES.split(',') : ['acetate-ion', 'formate', 'allyl-cation', 'allyl-anion', 'enolate', 'acetamide', 'nitromethane', 'carbonate', 'benzene', 'phenoxide', 'benzyl-cation', 'nitrate', 'ozone', 'propanoate', 'bicarbonate', 'nitrite', 'cyanate', 'acetone-enolate', 'butanone-enolate', 'propanal-enolate', 'cyclohexanone-enolate', 'ester-enolate', 'acac-anion', 'nitronate', 'cyanomethyl-anion', 'methallyl-cation', 'crotyl-cation', 'prenyl-cation', 'crotyl-anion', 'pentadienyl-cation', 'pentadienyl-anion', 'cyclohexenyl-cation', 'cyclohexenyl-anion', 'methoxymethyl-cation', 'aminomethyl-cation', 'dimethylaminomethyl-cation', 'benzyl-anion', 'anisole', 'phenol', 'cyclopentadienyl-anion', 'formamide', 'n-methylformamide', 'dmf', 'n-methylacetamide', 'dimethylacetamide', 'urea', 'methyl-carbamate', 'methyl-acetate-res', 'methyl-formate', 'acetic-acid-res', 'enol', 'vinyl-ether', 'enamine', 'diazomethane', 'guanidinium', 'acetamidinium', 'ethoxide', 'methoxide', 'tert-butyl-cation', 'isopropyl-cation'];
 const b = await chromium.launch({ executablePath: process.env.CHROME || '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome' });
 async function open(o) {
-  const ctx = await b.newContext({ viewport: { width: o.w, height: o.h }, serviceWorkers: 'block', deviceScaleFactor: 1, reducedMotion: o.motion ? 'no-preference' : 'reduce' });
+  const ctx = await b.newContext({ viewport: { width: o.w, height: o.h }, bypassCSP: true, serviceWorkers: 'block', deviceScaleFactor: 1, reducedMotion: o.motion ? 'no-preference' : 'reduce' });
   const page = await ctx.newPage(), errs = [];
   page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   page.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
   await page.route(/supabase|umami|api\.levlprep|polar/, r => r.abort());
   if (!o.cue) await page.addInitScript(() => { try { localStorage.setItem('tk2c:ochem-res-push', '1'); } catch (e) {} });
+  // THEME=dark runs the whole sweep in the dark theme (the site's own switch)
+  if (process.env.THEME) await page.addInitScript(t => { try { localStorage.setItem('nremt_theme', t); } catch (e) {} }, process.env.THEME);
   await page.goto(BASE + '/ochem/tools/resonance.html' + (o.q || ''), { waitUntil: 'load' });
   await page.waitForTimeout(600);
   return { page, errs };
