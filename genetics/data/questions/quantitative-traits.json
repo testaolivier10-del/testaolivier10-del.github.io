@@ -1,0 +1,869 @@
+{
+ "stimuli": {
+  "quantitative-traits-s1": {
+   "kind": "quantitative",
+   "title": "Sugar in melons",
+   "invented": true,
+   "text": "Two true-breeding melon lines were crossed, and the F<sub>1</sub> was selfed to give the F<sub>2</sub>. Sugar was measured in one melon from each plant. All plants grew in the same field in the same season.",
+   "table": {
+    "caption": "Sugar content, percent by weight (invented data for practice)",
+    "cols": [
+     "Group",
+     "Plants",
+     "Mean",
+     "Variance"
+    ],
+    "rows": [
+     [
+      "Line 1",
+      "60",
+      "6.0",
+      "0.9"
+     ],
+     [
+      "Line 2",
+      "60",
+      "14.0",
+      "1.3"
+     ],
+     [
+      "F<sub>1</sub>",
+      "60",
+      "10.1",
+      "1.1"
+     ],
+     [
+      "F<sub>2</sub>",
+      "400",
+      "10.0",
+      "3.5"
+     ]
+    ]
+   }
+  },
+  "quantitative-traits-s2": {
+   "kind": "quantitative",
+   "title": "Oil in a seed crop",
+   "invented": true,
+   "text": "Two true-breeding lines have 12% and 28% oil in their seeds. Four genes that assort independently control the difference. Each has an allele that adds oil and an allele that adds none, the added amounts are equal, and there is no dominance. Plants are grown in uniform conditions, so ignore the environment.",
+   "plot": {
+    "kind": "bar",
+    "label": "Expected number of plants among 2,560 F2 plants in each oil class from 12 to 28 percent in steps of 2: 10, 80, 280, 560, 700, 560, 280, 80 and 10.",
+    "categories": [
+     "12",
+     "14",
+     "16",
+     "18",
+     "20",
+     "22",
+     "24",
+     "26",
+     "28"
+    ],
+    "values": [
+     10,
+     80,
+     280,
+     560,
+     700,
+     560,
+     280,
+     80,
+     10
+    ],
+    "xLabel": "Oil (%)",
+    "yLabel": "Plants out of 2,560"
+   }
+  },
+  "quantitative-traits-s3": {
+   "kind": "quantitative",
+   "title": "Navel hernia in piglets",
+   "invented": true,
+   "text": "Some piglets are born with a hernia at the navel. The records of a large breeding farm were sorted by how each piglet was related to an affected piglet. Litters were raised the same way.",
+   "table": {
+    "caption": "Risk of hernia by relationship to an affected piglet (invented data for practice)",
+    "cols": [
+     "Relationship",
+     "Share affected"
+    ],
+    "rows": [
+     [
+      "Unrelated (whole herd)",
+      "1.2%"
+     ],
+     [
+      "Half sibling",
+      "2.5%"
+     ],
+     [
+      "Full sibling",
+      "6.0%"
+     ],
+     [
+      "Full sibling, when two littermates are affected",
+      "11%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-quantitative-traits-1",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Estimate the environmental variance. Use the average of the three uniform groups.",
+   "stimulus": "quantitative-traits-s1",
+   "why": {
+    "correct": "Plants within Line 1, within Line 2 and within the F<sub>1</sub> are genetically alike, so all their variation is environmental: $\\frac{0.9 + 1.3 + 1.1}{3} = 1.1$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mean",
+     "args": [
+      [
+       0.9,
+       1.3,
+       1.1
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         0.9,
+         1.3,
+         1.1,
+         3.5
+        ]
+       ]
+      },
+      "why": "Leave the F<sub>2</sub> out. Its plants differ in genotype, so its variance is not only environmental."
+     },
+     {
+      "value": 3.5,
+      "why": "That is the phenotypic variance of the F<sub>2</sub>, which includes genetic differences."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-quantitative-traits-2",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Estimate the genetic variance in the F<sub>2</sub>.",
+   "stimulus": "quantitative-traits-s1",
+   "why": {
+    "correct": "$V_P = V_G + V_E$, so $V_G = 3.5 - 1.1 = 2.4$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      3.5,
+      {
+       "fn": "mean",
+       "args": [
+        [
+         0.9,
+         1.3,
+         1.1
+        ]
+       ]
+      }
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 3.5,
+      "why": "That is the whole phenotypic variance. Subtract the environmental part, 1.1."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        3.5,
+        1.1
+       ]
+      },
+      "why": "The F<sub>2</sub> variance already includes the environment. Subtract, do not add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-quantitative-traits-3",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The F<sub>1</sub> and the F<sub>2</sub> have nearly the same mean. Why is the F<sub>2</sub> variance three times as large?",
+   "stimulus": "quantitative-traits-s1",
+   "why": {
+    "correct": "All F<sub>1</sub> plants have one genotype. Segregation in the F<sub>1</sub> gametes gives many genotypes in the F<sub>2</sub>.",
+    "options": [
+     "Right: the F<sub>1</sub> plants are all heterozygous for the same genes, and their gametes mix those alleles in the F<sub>2</sub>.",
+     "A larger sample estimates the variance better. It does not make it larger.",
+     "All plants shared one field and season, so $V_E$ should be about the same.",
+     "One generation adds almost no mutations. The alleles came from the two lines."
+    ]
+   },
+   "options": [
+    "F<sub>2</sub> plants differ in genotype, and F<sub>1</sub> plants do not",
+    "The F<sub>2</sub> is a larger sample, and variance grows with sample size",
+    "The F<sub>2</sub> grew in a more variable field than the F<sub>1</sub> did",
+    "New mutations build up quickly when plants are self-fertilized"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-quantitative-traits-4",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the standard deviation of sugar content in the F<sub>2</sub>?",
+   "stimulus": "quantitative-traits-s1",
+   "why": {
+    "correct": "The standard deviation is the square root of the variance: $\\sqrt{3.5} = 1.87$ percent sugar."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      3.5,
+      0.5
+     ]
+    },
+    "prob": false,
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 3.5,
+      "why": "That is the variance, in squared units. Take the square root."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3.5,
+        2
+       ]
+      },
+      "why": "Take the square root of the variance. Do not halve it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-quantitative-traits-5",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "How much oil, in percentage points, does each adding allele contribute?",
+   "stimulus": "quantitative-traits-s2",
+   "why": {
+    "correct": "The high line has all 8 adding alleles (4 genes, 2 copies each) and the low line has none: $\\frac{28 - 12}{8} = 2$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        28,
+        12
+       ]
+      },
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "You divided by 4 genes. Each gene has two copies, so 8 alleles make the difference."
+     },
+     {
+      "value": 3.5,
+      "why": "You divided the whole 28% by 8. The low line has 12% with no adding alleles, so use the difference."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-quantitative-traits-6",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction of the F<sub>2</sub> should have 28% oil, like the high line?",
+   "stimulus": "quantitative-traits-s2",
+   "why": {
+    "correct": "Such a plant is homozygous for the adding allele at all four genes: $(\\frac{1}{4})^4 = \\frac{1}{256}$, which is 10 of 2,560."
+   },
+   "numeric": {
+    "from": {
+     "fn": "extremeFraction",
+     "args": [
+      4
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.5,
+        4
+       ]
+      },
+      "why": "A quarter of the F<sub>2</sub> is homozygous for a given allele at each gene, not a half."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.75,
+        4
+       ]
+      },
+      "why": "3/4 counts the heterozygotes too. Without dominance a heterozygote has less oil."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-quantitative-traits-7",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "What fraction of the F<sub>2</sub> should have 22% oil?",
+   "stimulus": "quantitative-traits-s2",
+   "why": {
+    "correct": "22% is $\\frac{22 - 12}{2} = 5$ adding alleles of 8. $\\frac{8!}{5! 3!} \\times (\\frac{1}{2})^8 = \\frac{56}{256} = 0.219$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomial",
+     "args": [
+      8,
+      5,
+      "1/2"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "binomial",
+       "args": [
+        8,
+        4,
+        "1/2"
+       ]
+      },
+      "why": "That is for 4 adding alleles, or 20% oil."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.5,
+        8
+       ]
+      },
+      "why": "That is one order of the 8 alleles. There are 56 ways to have 5 adding alleles."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-quantitative-traits-8",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two F<sub>2</sub> plants with 20% oil are crossed, and their offspring range from 12% to 28%. What were the parents?",
+   "stimulus": "quantitative-traits-s2",
+   "why": {
+    "correct": "Many genotypes give 20%. The spread of the offspring tells which: the extremes need gametes with 0 and with 4 adding alleles from both parents.",
+    "options": [
+     "Right: only then can a gamete carry none or all four of the adding alleles.",
+     "Homozygous parents make one kind of gamete each, so their offspring would all be alike.",
+     "A homozygous parent gives the same gamete each time, so the full range could not appear.",
+     "The difference between the lines depends on four genes, as stated."
+    ]
+   },
+   "options": [
+    "Both were heterozygous for all four genes",
+    "Both were homozygous for two genes and lacked the adding allele of the others",
+    "One was heterozygous for four genes and the other was homozygous for those four",
+    "They carried adding alleles at eight genes, four in each of the two parents"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-quantitative-traits-9",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which model fits this pattern best?",
+   "stimulus": "quantitative-traits-s3",
+   "why": {
+    "correct": "Relatives share part of the risk. The more genes they share with an affected piglet, the more likely they are to cross the threshold.",
+    "options": [
+     "Right: risk climbs with relatedness, stays well below 25%, and rises when more siblings are affected.",
+     "Then 25% of full siblings would be affected, and a second affected piglet would not change that.",
+     "About half of full siblings would be affected.",
+     "Litters were raised the same way, yet risk follows relatedness."
+    ]
+   },
+   "options": [
+    "A threshold trait with many genes and the environment involved",
+    "One recessive allele, with both parents of each litter as carriers",
+    "One dominant allele with complete penetrance in the affected litters",
+    "An environmental cause shared by the pens, with no genetic part"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-quantitative-traits-10",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many times higher is the risk for a full sibling than for the herd as a whole?",
+   "stimulus": "quantitative-traits-s3",
+   "why": {
+    "correct": "$\\frac{6.0}{1.2} = 5$ times."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      6,
+      1.2
+     ]
+    },
+    "prob": false,
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4.8,
+      "why": "That is the difference in percentage points. The question asks for a ratio."
+     },
+     {
+      "value": 0.2,
+      "why": "You divided the wrong way round."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-quantitative-traits-11",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Why does the risk for the next piglet rise from 6% to 11% once two littermates are affected?",
+   "stimulus": "quantitative-traits-s3",
+   "why": {
+    "correct": "For a single recessive allele the risk stays at 1/4 whatever the count. For a threshold trait each affected relative raises the estimate.",
+    "options": [
+     "Right: the second case is evidence about the parents, so the estimate for all their piglets goes up.",
+     "Each piglet is a new event. What changed is what you know about the parents.",
+     "Their genotypes did not change. Your estimate of them did.",
+     "Then the figure would be 25% after the first case, and would stay there."
+    ]
+   },
+   "options": [
+    "Two affected piglets suggest that the parents carry more risk alleles",
+    "The second case uses up the healthy outcomes of that particular cross",
+    "The parents gained new risk alleles between one litter and the next one",
+    "Two affected piglets prove that the trait is caused by one recessive allele"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-quantitative-traits-12",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Five leaves from one bean plant are 8, 10, 11, 12 and 14 cm long. What is the sample variance?",
+   "why": {
+    "correct": "The mean is 11. Squared differences: $9 + 1 + 0 + 1 + 9 = 20$. Divide by $n - 1 = 4$: $20 / 4 = 5$ square centimeters."
+   },
+   "numeric": {
+    "from": {
+     "fn": "variance",
+     "args": [
+      [
+       8,
+       10,
+       11,
+       12,
+       14
+      ]
+     ]
+    },
+    "prob": false,
+    "tol": 0.02,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "You divided by 5. For a sample, divide by $n - 1 = 4$."
+     },
+     {
+      "from": {
+       "fn": "sd",
+       "args": [
+        [
+         8,
+         10,
+         11,
+         12,
+         14
+        ]
+       ]
+      },
+      "why": "That is the standard deviation. The variance is its square."
+     },
+     {
+      "value": 20,
+      "why": "That is the sum of the squared differences. Divide it by $n - 1$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-quantitative-traits-13",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Days to flower in an F<sub>2</sub> of millet have a variance of 41. The two parent lines have variances of 8 and 12, and the F<sub>1</sub> has 10. Write the setup for the genetic variance in the F<sub>2</sub>, using the average of the three uniform groups, then give the answer.",
+   "why": {
+    "correct": "The uniform groups estimate $V_E = \\frac{8 + 12 + 10}{3} = 10$. Then $V_G = 41 - 10 = 31$."
+   },
+   "setup": {
+    "answer": "41 - (8 + 12 + 10) / 3",
+    "then": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       41,
+       {
+        "fn": "mean",
+        "args": [
+         [
+          8,
+          12,
+          10
+         ]
+        ]
+       }
+      ]
+     },
+     "tol": 0.05
+    },
+    "mistakes": [
+     {
+      "expr": "41 - (8 + 12 + 10)",
+      "why": "Average the three estimates of $V_E$. Do not add them up."
+     },
+     {
+      "expr": "41 - (41 + 8 + 12 + 10) / 4",
+      "why": "The F<sub>2</sub> is not uniform, so it cannot be used to estimate $V_E$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-quantitative-traits-14",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two true-breeding lines of beans are both 60 cm tall. Their F<sub>1</sub> is 60 cm tall. In the F<sub>2</sub> some plants are 40 cm and some are 80 cm. What is the best explanation?",
+   "why": {
+    "correct": "The same phenotype can come from different genotypes. F<sub>2</sub> plants outside the range of both parents show that each line had adding alleles the other lacked.",
+    "options": [
+     "Right: for example <i>AA bb</i> and <i>aa BB</i>. The F<sub>2</sub> can collect all or none of the adding alleles.",
+     "Then the F<sub>1</sub> would vary as much as the F<sub>2</sub>. New heights appeared only after segregation.",
+     "With one gene, two true-breeding lines of equal height would have one genotype, and the F<sub>2</sub> would not spread.",
+     "Nothing in the F<sub>1</sub> suggests it. The wide F<sub>2</sub> is what segregation predicts."
+    ]
+   },
+   "options": [
+    "The lines have different height alleles that add up to the same total",
+    "The lines have the same height alleles, and the F<sub>2</sub> spread comes from soil",
+    "One gene with incomplete dominance sets the height in both of the lines",
+    "The F<sub>1</sub> plants were not true hybrids, so some lines were mixed up"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-quantitative-traits-15",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a cross between two true-breeding lines, 7 of 1,792 F<sub>2</sub> plants were as short as the short line. Assume equal additive genes and a uniform field. What share of the F<sub>2</sub> should be as short as the short line <i>or</i> as tall as the tall line?",
+   "why": {
+    "correct": "$\\frac{7}{1792} = \\frac{1}{256} = (\\frac{1}{4})^4$, so four genes differ. The tall extreme is just as rare: $2 \\times \\frac{1}{256} = \\frac{1}{128}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2,
+      {
+       "fn": "div",
+       "args": [
+        7,
+        1792
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7,
+        1792
+       ]
+      },
+      "why": "That is one extreme. The other one, all adding alleles, is equally likely, so double it."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          7,
+          1792
+         ]
+        },
+        2
+       ]
+      },
+      "why": "Multiplying is for both at once. A plant is at one extreme <i>or</i> the other, so add."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-quantitative-traits-16",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Milk yield in a herd is close to a normal distribution, with a mean of 30 kg a day and a standard deviation of 4 kg. About what share of cows give between 22 and 38 kg?",
+   "why": {
+    "correct": "$30 \\pm 2 \\times 4$ is 22 to 38. In a normal distribution about 95% lie within 2 standard deviations.",
+    "options": [
+     "Right: 22 and 38 are 2 standard deviations from the mean.",
+     "That is the share within 1 standard deviation, from 26 to 34 kg.",
+     "That is the share above the mean, or below it.",
+     "That is the share within 3 standard deviations, from 18 to 42 kg."
+    ]
+   },
+   "options": [
+    "95%",
+    "68%",
+    "50%",
+    "99.7%"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-quantitative-traits-17",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cuttings of a single potato plant are grown in a hillside field, and their yields differ a lot. What is the genetic variance among these plants?",
+   "why": {
+    "correct": "Genetic variance measures differences in genotype between individuals. A trait can depend on many genes and still have no genetic variance in a group of clones.",
+    "options": [
+     "Right: they are clones, so every difference between them is environmental.",
+     "The number of genes does not matter if no plant differs from another in any of them.",
+     "The two parts need not be equal. Here the genetic part is absent.",
+     "Cuttings are copies of one plant. No cross is needed to know that they match."
+    ]
+   },
+   "options": [
+    "Zero, because all the plants have the same genotype",
+    "High, because yield in potatoes depends on many genes",
+    "Equal to the environmental variance in that field",
+    "Impossible to know without first crossing the plants"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-quantitative-traits-18",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these describe the additive variance? Select all that apply.",
+   "why": {
+    "correct": "Genetic variance has an additive part, a dominance part and a part from interactions between genes. Only the additive part is passed on in a simple, predictable way.",
+    "options": [
+     "True: each allele adds its own amount, whatever its partner is.",
+     "That is environmental variance.",
+     "That is dominance variance.",
+     "The total also has dominance, interaction and environmental parts."
+    ]
+   },
+   "options": [
+    "It comes from the separate, summed effects of alleles",
+    "It is the part caused by differences in soil and weather",
+    "It is the part caused by one allele masking another",
+    "It is the same as the total phenotypic variance"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "id": "gen-quantitative-traits-19",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison of three groups in a cross between two true-breeding lines.",
+   "why": {
+    "correct": "Only the F<sub>2</sub> has genetic variance. The other groups show the effect of the environment alone."
+   },
+   "specific": {
+    "frame": "Plants within a parent line have ___ genotype. Plants of the F<sub>1</sub> have ___. Plants of the F<sub>2</sub> have ___, so their variance is the ___ of the three.",
+    "slots": {
+     "a": {
+      "label": "Parent line",
+      "options": [
+       "one homozygous",
+       "many different"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A true-breeding line is homozygous, and all its plants are alike."
+      }
+     },
+     "b": {
+      "label": "F1",
+      "options": [
+       "one heterozygous genotype",
+       "many different genotypes"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Each parent line makes one kind of gamete, so all F1 plants are alike."
+      }
+     },
+     "c": {
+      "label": "F2",
+      "options": [
+       "many different genotypes",
+       "one heterozygous genotype"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "The F1 makes many kinds of gamete, which meet at random."
+      }
+     },
+     "d": {
+      "label": "Variance",
+      "options": [
+       "largest",
+       "smallest"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Genetic differences add to the environmental ones, so the variance goes up."
+      }
+     }
+    },
+    "model": "Plants within a parent line have one homozygous genotype. Plants of the F1 have one heterozygous genotype. Plants of the F2 have many different genotypes, so their variance is the largest of the three."
+   }
+  },
+  {
+   "id": "gen-quantitative-traits-20",
+   "unit": "population-quantitative",
+   "topic": "quantitative-traits",
+   "type": "order",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want the genetic variance of an F<sub>2</sub>. Put the steps in order.",
+   "why": {
+    "correct": "The groups must share one environment, or the $V_E$ from the uniform groups would not apply to the F<sub>2</sub>."
+   },
+   "options": [
+    "Grow both parent lines, the F<sub>1</sub> and the F<sub>2</sub> together in one place",
+    "Measure the trait in each plant and find the variance of each group",
+    "Average the variances of the parent lines and the F<sub>1</sub> to estimate $V_E$",
+    "Subtract $V_E$ from the variance of the F<sub>2</sub>"
+   ]
+  }
+ ]
+}
