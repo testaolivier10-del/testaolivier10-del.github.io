@@ -1,0 +1,62 @@
+<p>Around 1775 a typhoon struck Pingelap, a small island in the Pacific. About 20 people survived the storm and the hunger that followed, and their descendants rebuilt the community. One of the survivors carried a recessive allele for achromatopsia, which means seeing no color and being very sensitive to light. In recent counts 4% to 10% of people on the island have it, against fewer than 1 in 30,000 worldwide. The allele does not help anyone. It became common by chance. This page covers three forces that change allele frequencies without favoring any allele: drift, migration and mutation.</p>
+
+<h2>Genetic drift: sampling error every generation</h2>
+<p>A population of $N$ diploid parents makes an almost endless pool of gametes, but only $2N$ of them become the next generation. That is a sample, and samples differ from what they are drawn from. If <i>A</i> is at 0.50 and you draw 20 gametes, getting 13 <i>A</i> is no surprise. Now the frequency is 0.65, and the next draw starts from there. This change by chance is <b>genetic drift</b>.</p>
+<figure id="fig-runs" data-fig="drift-migration-mutation-runs"><figcaption>Simulated data. Each line is one population. Nothing differs between the two panels except the number of individuals.</figcaption></figure>
+<p>Four facts follow:</p>
+<ul>
+<li><b>Small populations drift faster.</b> A sample of 16 gametes varies more than one of 400.</li>
+<li><b>Drift has no direction.</b> Up and down are equally likely, so nobody can say which allele will win.</li>
+<li><b>It ends at 0 or 1.</b> An allele that reaches 1 is at <b>fixation</b>, and without new alleles nothing can change after that. A neutral allele's chance of fixation equals its frequency now. For a new mutation that is $\frac{1}{2N}$.</li>
+<li><b>It uses up variation.</b> On average, heterozygosity falls by $\frac{1}{2N}$ of its value each generation:</li>
+</ul>
+<p>$$H_t = H_0 (1 - \frac{1}{2N})^t$$</p>
+
+<h2>Bottlenecks and founders</h2>
+<p>Drift is strongest when numbers are lowest. In a <b>bottleneck</b> a population shrinks and then recovers. Northern elephant seals were hunted down to fewer than 25 animals by about 1900. There are now about 225,000, and they carry very little variation, because growth only copies the alleles that got through.</p>
+<figure id="fig-neck" data-fig="drift-migration-mutation-bottleneck"><figcaption>The survivors are a small sample. Some alleles are lost, and others are now common by chance.</figcaption></figure>
+<p>In the <b>founder effect</b> a few individuals start a new population. Pingelap had both: a crash, and then growth from a few founders. One carrier among 20 people is 1 copy in 40, a frequency of 0.025. If 5% are affected now and mating is close to random, the frequency is about $\sqrt{0.05} = 0.22$. (Some couples there are relatives, so the true value is a little lower.)</p>
+
+<h2>Effective population size</h2>
+<p>The number that matters is not how many animals you can count. The <b>effective population size</b>, $N_e$, is the size of an ideal population that would drift as fast as the real one. It is smaller than the head count when few animals breed, when one sex is rare, or when numbers crash now and then. With unequal numbers of breeding males and females:</p>
+<p>$$N_e = \frac{4 N_m N_f}{N_m + N_f}$$</p>
+<div class="worked">
+<p><b>Worked problem: an elk herd.</b> In a fenced reserve, 4 bulls father all the calves of 60 cows. Heterozygosity is 0.40. What do you expect after 5 generations?</p>
+<p><b>1. Effective size.</b> $N_e = \frac{4 \times 4 \times 60}{64} = 15$. The 64 adults drift like 15.</p>
+<p><b>2. Kept each generation.</b> $1 - \frac{1}{30} = 0.967$.</p>
+<p><b>3. Five generations.</b> $0.40 \times 0.967^5 = 0.40 \times 0.844 = 0.34$.</p>
+<p><b>4. Compare.</b> With 32 bulls and 32 cows, $N_e$ would be 64 and the value 0.38.</p>
+</div>
+
+<h2>Migration: gene flow</h2>
+<p>Migrants bring their alleles with them. This is <b>gene flow</b>. If a share $m$ of the parents are newcomers from a population where the allele has frequency $p_m$, the next generation starts at</p>
+<p>$$p' = (1 - m) p + m p_m$$</p>
+<div class="worked">
+<p><b>Worked problem: stocked trout.</b> An allele has a frequency of 0.05 in wild trout and 0.80 in hatchery trout. Each generation, 10% of the breeding fish are stocked. What is the frequency in the river after one and two generations?</p>
+<p><b>1. First generation.</b> $0.90 \times 0.05 + 0.10 \times 0.80 = 0.045 + 0.080 = 0.125$.</p>
+<p><b>2. Second generation.</b> Start from 0.125: $0.90 \times 0.125 + 0.10 \times 0.80 = 0.1925$.</p>
+<p><b>3. Check with the gap.</b> The gap to the hatchery value was 0.75. After two generations it is $0.75 \times 0.90^2 = 0.6075$, and $0.80 - 0.6075 = 0.1925$. The gap closes by 10% each time.</p>
+</div>
+<p>Drift and gene flow pull in opposite directions. Drift makes separate populations different. Gene flow makes them alike, and it can bring back alleles that a small population has lost.</p>
+
+<h2>Mutation: the slow source</h2>
+<p>Every allele began as a mutation. In people, a 2012 study of families in Iceland found about $1.2 \times 10^{-8}$ changes per base per generation, around 60 new ones in each child. For a whole gene, a typical chance of a harmful new change is of the order of 1 in 100,000 gametes, with wide differences between genes.</p>
+<p>As a force on frequencies, that is weak. If 1 in 100,000 copies of <i>A</i> turns into <i>a</i> each generation, then <i>A</i> goes from 1 to 0.99999. It would take about 69,000 generations to bring it down to one half. So mutation supplies variation, and other forces decide what becomes of it.</p>
+
+<h2>Three forces side by side</h2>
+<table class="compare">
+<thead><tr><th></th><th>Variation within</th><th>Gap between groups</th><th>Goes toward</th></tr></thead>
+<tbody>
+<tr><th>Drift</th><td>Falls</td><td>Grows</td><td>Nowhere fixed</td></tr>
+<tr><th>Gene flow</th><td>Usually rises</td><td>Shrinks</td><td>The source</td></tr>
+<tr><th>Mutation</th><td>Rises slowly</td><td>Grows slowly</td><td>Set by the rates</td></tr>
+</tbody>
+</table>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using $N$ in place of $2N$.</b> A diploid population of 50 has 100 copies of each autosomal gene.</li>
+<li><b>Saying that drift favors the common allele.</b> The common allele wins more often, because it starts closer to 1. At each step the chances of up and down are equal.</li>
+<li><b>Thinking that recovery restores variation.</b> Numbers come back in decades. Lost alleles do not.</li>
+<li><b>Calling every change drift.</b> If many separate populations change in the same direction, look for another cause.</li>
+</ul>

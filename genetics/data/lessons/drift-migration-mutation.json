@@ -1,0 +1,72 @@
+{
+ "topic": "drift-migration-mutation",
+ "hook": "Around 1775 a typhoon left about 20 survivors on the Pacific island of Pingelap. One of them carried a recessive allele for total color blindness. Today at least 1 islander in 25 has the condition, against fewer than 1 person in 30,000 worldwide. The allele gives no advantage. How did it become so common?",
+ "prereq": [
+  {
+   "q": "A population has 50 diploid individuals. How many copies of an autosomal gene does it hold?",
+   "options": [
+    "100",
+    "50",
+    "25"
+   ],
+   "correct": 0,
+   "why": "Each individual has two copies.",
+   "review": "hardy-weinberg-genetics"
+  },
+  {
+   "q": "Mating between relatives goes on for some generations. What happens to allele frequencies because of it?",
+   "options": [
+    "They do not change",
+    "The recessive allele becomes more common",
+    "The dominant allele becomes more common"
+   ],
+   "correct": 0,
+   "why": "Inbreeding changes how alleles are paired, not how common they are.",
+   "review": "inbreeding"
+  }
+ ],
+ "figure": {
+  "figure": "drift-migration-mutation-runs",
+  "caption": "Simulated data: six populations of 8 individuals and six of 200. Chance alone moves every line."
+ },
+ "chain": [
+  {
+   "cause": "Only $2N$ gametes form the next generation",
+   "effect": "its allele frequencies differ a little from the last one, by chance"
+  },
+  {
+   "cause": "The population is small",
+   "effect": "the differences are large, and they add up over generations"
+  },
+  {
+   "cause": "A frequency reaches 0 or 1",
+   "effect": "one allele is lost and the other is fixed"
+  },
+  {
+   "cause": "A few migrants arrive",
+   "effect": "lost alleles can come back, and the populations become more alike"
+  }
+ ],
+ "ideas": [
+  "<b>Drift</b> is chance in which gametes are used. It is fastest when $N$ is small, and it has no direction.",
+  "A neutral allele is fixed with a chance equal to its present frequency: $\\frac{1}{2N}$ for a new mutation.",
+  "Heterozygosity falls by $\\frac{1}{2N}$ of its value each generation. Use the <b>effective</b> size.",
+  "<b>Gene flow:</b> $p' = (1 - m)p + m p_m$. The gap between two populations shrinks by $m$ each generation.",
+  "<b>Mutation</b> is the source of new alleles, but it changes frequencies very slowly."
+ ],
+ "misconception": {
+  "wrong": "An allele that became common must have been useful.",
+  "right": "In a small population an allele can become common, or be lost, by chance alone. The Pingelap allele is harmful and reached about 0.2."
+ },
+ "check": [
+  "gen-drift-migration-mutation-1",
+  "gen-drift-migration-mutation-2",
+  "gen-drift-migration-mutation-3",
+  "gen-drift-migration-mutation-4",
+  "gen-drift-migration-mutation-9",
+  "gen-drift-migration-mutation-10",
+  "gen-drift-migration-mutation-11",
+  "gen-drift-migration-mutation-12"
+ ],
+ "summary": "Three forces change allele frequencies without favoring the better allele. Drift is sampling error, strongest in small populations, and it removes variation. Gene flow moves a population toward the source of its migrants. Mutation makes new alleles at a very low rate. Work with the effective size, which is set by the rarer sex and by the worst generations."
+}

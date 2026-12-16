@@ -1,0 +1,874 @@
+{
+ "stimuli": {
+  "drift-migration-mutation-s1": {
+   "kind": "quantitative",
+   "title": "One hundred simulated populations of each size",
+   "invented": true,
+   "text": "A computer followed one neutral gene in 200 separate populations for 30 generations: 100 populations of one size and 100 of another. One size was 10 individuals and the other was 100. Allele <i>A</i> started at 0.30 in every population. No selection, migration or mutation was allowed.",
+   "table": {
+    "caption": "State of the gene after 30 generations (simulated data)",
+    "cols": [
+     "",
+     "Set X",
+     "Set Y"
+    ],
+    "rows": [
+     [
+      "Populations with <i>A</i> only",
+      "17",
+      "0"
+     ],
+     [
+      "Populations with <i>A</i> lost",
+      "67",
+      "1"
+     ],
+     [
+      "Populations with both alleles",
+      "16",
+      "99"
+     ],
+     [
+      "Mean frequency of <i>A</i> over all 100",
+      "0.24",
+      "0.31"
+     ]
+    ]
+   }
+  },
+  "drift-migration-mutation-s2": {
+   "kind": "quantitative",
+   "title": "Three herds of wild sheep",
+   "invented": true,
+   "text": "In each herd, every adult listed has the same chance of being a parent as any other of its sex.",
+   "table": {
+    "caption": "Breeding adults in three herds (invented data for practice)",
+    "cols": [
+     "Herd",
+     "Rams",
+     "Ewes"
+    ],
+    "rows": [
+     [
+      "Cliff",
+      "50",
+      "50"
+     ],
+     [
+      "Valley",
+      "5",
+      "95"
+     ],
+     [
+      "Summit",
+      "20",
+      "20"
+     ]
+    ]
+   }
+  },
+  "drift-migration-mutation-s3": {
+   "kind": "quantitative",
+   "title": "Dark lizards on an island",
+   "invented": true,
+   "text": "An allele for dark scales has a frequency of 0.90 on a lava island and 0.20 on the pale mainland. Each generation, 5% of the parents on the island are new arrivals from the mainland. The mainland frequency does not change.",
+   "table": {
+    "caption": "Frequency of the dark allele on the island (invented data for practice)",
+    "cols": [
+     "Generation",
+     "Predicted from migration alone",
+     "Observed"
+    ],
+    "rows": [
+     [
+      "0",
+      "0.90",
+      "0.90"
+     ],
+     [
+      "1",
+      "?",
+      "0.89"
+     ],
+     [
+      "5",
+      "0.74",
+      "0.86"
+     ],
+     [
+      "10",
+      "0.62",
+      "0.85"
+     ],
+     [
+      "20",
+      "0.45",
+      "0.85"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-drift-migration-mutation-1",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 1,
+   "q": "Which set had 10 individuals in each population, and how can you tell?",
+   "stimulus": "drift-migration-mutation-s1",
+   "why": {
+    "correct": "The smaller the population, the larger the change by chance in each generation, and the sooner one allele is lost.",
+    "options": [
+     "Right: in a small population chance moves the frequency far in each generation, so it soon hits 0 or 1.",
+     "A mean a little off 0.30 is chance. The size shows in how widely the populations spread.",
+     "It is the reverse. Small populations lose alleles faster.",
+     "With 10 or with 100 individuals, the expected mean is 0.30. What differs is the scatter."
+    ]
+   },
+   "options": [
+    "Set X, because most of its populations have only one allele left",
+    "Set X, because its mean frequency is the lower of the two sets",
+    "Set Y, because both alleles last longer in smaller populations",
+    "Set Y, because its mean frequency is closer to the starting value"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-drift-migration-mutation-2",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The computer now starts 100 new populations of 10, again with <i>A</i> at 0.30, and runs them until each has one allele left. In how many would you expect that allele to be <i>A</i>?",
+   "stimulus": "drift-migration-mutation-s1",
+   "why": {
+    "correct": "A neutral allele reaches fixation with a chance equal to its frequency at the start: $0.30 \\times 100 = 30$. Any one run will differ from 30 by chance."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      0.3
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "One half would hold if both alleles started at 0.5. The chance equals the starting frequency, 0.30."
+     },
+     {
+      "value": 17,
+      "why": "17 is the count after 30 generations in the first run, when 16 populations still had both alleles. The new run starts at 0.30 and goes on to the end."
+     },
+     {
+      "value": 70,
+      "why": "70 is the expected number that lose <i>A</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-drift-migration-mutation-3",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What share of heterozygotes do you expect, on average, in the populations of 10 after 30 generations?",
+   "stimulus": "drift-migration-mutation-s1",
+   "why": {
+    "correct": "At the start $2pq = 0.42$. Each generation keeps $1 - \\frac{1}{2N} = \\frac{19}{20}$ of it: $0.42 \\times 0.95^{30} = 0.090$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "driftHet",
+     "args": [
+      0.42,
+      10,
+      30
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "driftHet",
+       "args": [
+        0.42,
+        5,
+        30
+       ]
+      },
+      "why": "You lost 1/10 a generation. The loss is $\\frac{1}{2N}$, which is 1/20 for 10 diploid individuals."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        1,
+        {
+         "fn": "pow",
+         "args": [
+          0.95,
+          30
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of the starting heterozygosity that is left. Multiply by the starting value, 0.42."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-drift-migration-mutation-4",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Over all 100 populations of Set X, the mean frequency of <i>A</i> is 0.24, and 67 of them lost it. What does this say about drift?",
+   "stimulus": "drift-migration-mutation-s1",
+   "why": {
+    "correct": "Within one population drift has no direction. Across populations the mean stays near the start while the populations spread apart.",
+    "options": [
+     "Right: the expected mean stays at 0.30, and a mean of 0.24 is within chance for 100 small populations.",
+     "The gene is neutral here. The rarer allele is lost more often because it starts closer to 0.",
+     "Each step is as likely to go up as down. In 17 populations the rarer allele took over.",
+     "Drift ends at 0 or 1. At 0.5 nothing holds it in place."
+    ]
+   },
+   "options": [
+    "It gives <i>A</i> no push up or down, and it makes populations differ",
+    "It removes the rarer allele because that allele is harmful",
+    "It favors the more common allele, which spreads in each population",
+    "It moves each population toward equal frequencies of the two alleles"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-drift-migration-mutation-5",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the effective population size of the Valley herd?",
+   "stimulus": "drift-migration-mutation-s2",
+   "why": {
+    "correct": "$N_e = \\frac{4 N_m N_f}{N_m + N_f} = \\frac{4 \\times 5 \\times 95}{100} = 19$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "effectiveN",
+     "args": [
+      5,
+      95
+     ]
+    },
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "That is the number of adults. Half of all genes come from only 5 rams, so the herd drifts like a much smaller one."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        475,
+        100
+       ]
+      },
+      "why": "You left out the 4 in $\\frac{4 N_m N_f}{N_m + N_f}$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-drift-migration-mutation-6",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In which herd does drift remove variation fastest?",
+   "stimulus": "drift-migration-mutation-s2",
+   "why": {
+    "correct": "Compare effective sizes, not head counts. The rarer sex sets the limit.",
+    "options": [
+     "Right: the effective sizes are 100, 19 and 40, and the smallest one loses the most each generation.",
+     "Summit has the fewest adults, but its sexes are balanced, so its effective size is 40.",
+     "More breeding rams raise the effective size. Cliff is the slowest, at 100.",
+     "The head count is the same, but in Valley half of all genes pass through 5 rams."
+    ]
+   },
+   "options": [
+    "Valley, with an effective size of 19",
+    "Summit, with 40 adults in total",
+    "Cliff, with the most rams",
+    "Valley and Cliff equally, at 100 adults"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-drift-migration-mutation-7",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Heterozygosity in the Summit herd is 0.50 now. What do you expect after 10 generations at the same size?",
+   "stimulus": "drift-migration-mutation-s2",
+   "why": {
+    "correct": "$N_e = \\frac{4 \\times 20 \\times 20}{40} = 40$, so each generation keeps $1 - \\frac{1}{80}$: $0.50 \\times (\\frac{79}{80})^{10} = 0.44$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "driftHet",
+     "args": [
+      0.5,
+      {
+       "fn": "effectiveN",
+       "args": [
+        20,
+        20
+       ]
+      },
+      10
+     ]
+    },
+    "tol": 0.004,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "driftHet",
+       "args": [
+        0.5,
+        20,
+        10
+       ]
+      },
+      "why": "You used 20 as the population size. Both sexes count: the effective size is 40."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.5,
+        {
+         "fn": "div",
+         "args": [
+          10,
+          80
+         ]
+        }
+       ]
+      },
+      "why": "You subtracted 1/80 ten times from 0.50. The loss is a share of what is left, so multiply by 79/80 ten times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-drift-migration-mutation-8",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Managers can move 5 adults into the Valley herd. Which choice raises its effective size the most?",
+   "stimulus": "drift-migration-mutation-s2",
+   "why": {
+    "correct": "Add to the rarer sex. Doubling the rams nearly doubles the effective size.",
+    "options": [
+     "Right: $\\frac{4 \\times 10 \\times 95}{105} = 36$. Rams are the limiting sex.",
+     "Five more ewes give $\\frac{4 \\times 5 \\times 100}{105} = 19$. There are plenty of ewes already.",
+     "This gives $\\frac{4 \\times 8 \\times 97}{105} = 30$, less than 5 rams would.",
+     "The effective size does not rise by one for each animal. It depends on the rarer sex."
+    ]
+   },
+   "options": [
+    "5 rams, which brings it to about 36",
+    "5 ewes, which brings it to about 24",
+    "3 rams and 2 ewes, which brings it to about 36",
+    "Any 5 adults, which brings it to 24"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-drift-migration-mutation-9",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What frequency does migration alone predict for generation 1?",
+   "stimulus": "drift-migration-mutation-s3",
+   "why": {
+    "correct": "$p' = 0.95 \\times 0.90 + 0.05 \\times 0.20 = 0.855 + 0.010 = 0.865$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "migrate",
+     "args": [
+      0.9,
+      0.2,
+      0.05
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.95,
+        0.9
+       ]
+      },
+      "why": "The newcomers carry the allele too, at 0.20. Add $0.05 \\times 0.20$."
+     },
+     {
+      "from": {
+       "fn": "mean",
+       "args": [
+        [
+         0.9,
+         0.2
+        ]
+       ]
+      },
+      "why": "You averaged the two places as equals. Only 5% of the parents are newcomers."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-drift-migration-mutation-10",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "If migration were the only force, where would the island frequency end up?",
+   "stimulus": "drift-migration-mutation-s3",
+   "why": {
+    "correct": "After $t$ generations the gap to the mainland is $0.70 \\times 0.95^t$, which goes to 0.",
+    "options": [
+     "Right: the gap shrinks by 5% each generation until none is left.",
+     "That would happen if both populations exchanged migrants equally. Here the mainland does not change.",
+     "The prediction is still falling at generation 20. It levels off when the gap to the mainland is gone.",
+     "The newcomers bring the dark allele at 0.20, so it cannot fall below that."
+    ]
+   },
+   "options": [
+    "At 0.20, the mainland value",
+    "At 0.55, halfway between the two",
+    "At 0.45, the value at generation 20",
+    "At 0, as the dark allele is swamped"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-drift-migration-mutation-11",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The observed frequency stays near 0.85. The island holds thousands of lizards. What is the best explanation?",
+   "stimulus": "drift-migration-mutation-s3",
+   "why": {
+    "correct": "Gene flow pulls the island toward the mainland. Something with a steady direction must pull back, and that is natural selection.",
+    "options": [
+     "Right: a steady force that favors the local allele can balance gene flow.",
+     "Drift is weak in thousands of lizards, and it has no fixed direction.",
+     "Mutation is far too rare. Migrants change 5% of the parents every generation.",
+     "A recessive allele is passed on as often as a dominant one. Dominance changes looks only."
+    ]
+   },
+   "options": [
+    "Dark lizards survive better on lava, which offsets the arriving alleles",
+    "Genetic drift holds the frequency in place against the migrants",
+    "New mutations make dark alleles as fast as the pale ones arrive",
+    "The dark allele is dominant, so the pale alleles are not passed on"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-drift-migration-mutation-12",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A new mutation with no effect on survival appears as one copy in a population of 250 diploid frogs. What is the chance that it ever reaches fixation?",
+   "why": {
+    "correct": "The chance equals its frequency now: 1 copy of $2 \\times 250 = 500$, or $\\frac{1}{500}$. The other 499 times in 500 it is lost."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        250
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        250
+       ]
+      },
+      "why": "Each frog has two copies of the gene, so there are 500 copies in all."
+     },
+     {
+      "value": 0.5,
+      "why": "A new allele is not as likely to win as to lose. Its chance is its starting frequency."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-drift-migration-mutation-13",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Twelve birds start a colony on a new island. One of them is heterozygous for a rare recessive allele, and the rest lack it. In the source population the allele has a frequency of 0.002. How many times higher is its frequency among the founders?",
+   "why": {
+    "correct": "One copy among $2 \\times 12 = 24$ is $\\frac{1}{24} = 0.042$. Divided by 0.002, that is about 21 times higher. This is the founder effect."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        24
+       ]
+      },
+      0.002
+     ]
+    },
+    "prob": false,
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          1,
+          12
+         ]
+        },
+        0.002
+       ]
+      },
+      "why": "Twelve diploid birds have 24 copies of the gene, so one copy is 1/24."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        24
+       ]
+      },
+      "why": "That is the frequency among the founders. Divide it by 0.002 to compare."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-drift-migration-mutation-14",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "When the size changes from one generation to the next, the long-run effective size is the number of generations divided by the sum of 1/N. A rabbit population has 200, 20 and 200 breeding adults in three generations. Write the setup for its effective size, then give the answer.",
+   "why": {
+    "correct": "$\\frac{3}{0.005 + 0.05 + 0.005} = \\frac{3}{0.06} = 50$. The ordinary average is 140. One bad generation counts far more than its share, because the variation lost in it does not come back."
+   },
+   "setup": {
+    "answer": "3 / (1/200 + 1/20 + 1/200)",
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       3,
+       {
+        "fn": "add",
+        "args": [
+         0.005,
+         0.05,
+         0.005
+        ]
+       }
+      ]
+     },
+     "tol": 0.5
+    },
+    "mistakes": [
+     {
+      "expr": "(200 + 20 + 200) / 3",
+      "why": "That is the ordinary average, 140. Drift depends on $1/N$, so add the reciprocals and divide 3 by the sum."
+     },
+     {
+      "expr": "1/200 + 1/20 + 1/200",
+      "why": "That is the sum of the reciprocals. Divide the number of generations, 3, by it."
+     }
+    ],
+    "units": [
+     "rabbits",
+     "adults"
+    ]
+   }
+  },
+  {
+   "id": "gen-drift-migration-mutation-15",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "For one gene, 1 in 100,000 copies mutates to a nonworking allele each generation. In a population of 400,000 seals, how many new nonworking copies arise per generation?",
+   "why": {
+    "correct": "There are 800,000 copies, and $\\frac{800000}{100000} = 8$ new ones arise. Their share, 0.00001, hardly moves the allele frequency."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        400000
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        100000
+       ]
+      }
+     ]
+    },
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "Each seal has two copies of the gene, so count 800,000 copies."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-drift-migration-mutation-16",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Northern elephant seals were hunted to fewer than 25 animals by about 1900 and now number roughly 225,000. Why do they still have little genetic variation?",
+   "why": {
+    "correct": "A bottleneck can end in a few generations, but the variation it removed takes thousands of generations to build up again.",
+    "options": [
+     "Right: growth copies the alleles that survived. It does not bring back the lost ones.",
+     "Drift is weak in a large population. The loss came while the numbers were small.",
+     "Drift is strong in small populations and weak in large ones.",
+     "The mutation rate per gene does not depend on the size of the population."
+    ]
+   },
+   "options": [
+    "Alleles lost at the low point return only by mutation, which is slow",
+    "Growth to 225,000 animals removed alleles faster than the hunting did",
+    "A large population has strong drift, so the remaining alleles are lost",
+    "The seals stopped mutating once the population was down to a few animals"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-drift-migration-mutation-17",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two fish populations in separate lakes slowly become different at many neutral genes. Then a canal joins the lakes. What happens to the differences?",
+   "why": {
+    "correct": "Drift makes populations differ, and gene flow makes them alike. A few migrants in each generation are enough to keep neutral differences small.",
+    "options": [
+     "Right: each generation of exchange closes part of the gap.",
+     "Drift pushes populations apart. Gene flow works against it.",
+     "A migrating fish brings all of its alleles, neutral ones included.",
+     "Drift goes on in any finite population. The exchange of fish is what closes the gap."
+    ]
+   },
+   "options": [
+    "They shrink, because gene flow makes the two populations more alike",
+    "They grow, because gene flow adds to the changes that drift has made",
+    "They stay, because neutral genes are not affected by migrating fish",
+    "They shrink, because drift stops once two populations are connected"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-drift-migration-mutation-18",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about genetic drift are true? Select all that apply.",
+   "why": {
+    "correct": "Drift is chance in which gametes make the next generation. It happens in every finite population and is strongest in small ones.",
+    "options": [
+     "True: when numbers are small, chance can outweigh a small disadvantage.",
+     "It weakens as numbers rise, but every finite population drifts.",
+     "That is natural selection. Drift has no direction.",
+     "New alleles come from mutation or from migrants. Drift can only lose them."
+    ]
+   },
+   "options": [
+    "It can fix a slightly harmful allele in a small population",
+    "It stops when a population has more than 1,000 individuals",
+    "It raises the frequency of alleles that help survival",
+    "It creates new alleles when a population is small"
+   ],
+   "correct": [
+    0
+   ]
+  },
+  {
+   "id": "gen-drift-migration-mutation-19",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Compare what three forces do to the variation within one population.",
+   "why": {
+    "correct": "Drift removes variation, gene flow brings in alleles from elsewhere, and mutation is the source of all new alleles but acts slowly."
+   },
+   "specific": {
+    "frame": "Drift ___ variation within a population, at a rate that depends on ___. Gene flow from a different population ___ it. Mutation adds new alleles, ___.",
+    "slots": {
+     "a": {
+      "label": "Drift",
+      "options": [
+       "lowers",
+       "raises"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Drift loses alleles and never makes one, so variation falls."
+      }
+     },
+     "b": {
+      "label": "What sets the rate",
+      "options": [
+       "the effective population size",
+       "which allele is dominant"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Dominance does not matter. The loss per generation is 1 in 2N of what is left."
+      }
+     },
+     "c": {
+      "label": "Gene flow",
+      "options": [
+       "can raise",
+       "has no effect on"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Migrants bring alleles that the population may lack."
+      }
+     },
+     "d": {
+      "label": "Mutation",
+      "options": [
+       "slowly",
+       "quickly"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "For a typical gene the rate is of the order of 1 in 100,000 gametes, so this takes many generations."
+      }
+     }
+    },
+    "model": "Drift lowers variation within a population, at a rate that depends on the effective population size. Gene flow from a different population can raise it. Mutation adds new alleles, slowly."
+   }
+  },
+  {
+   "id": "gen-drift-migration-mutation-20",
+   "unit": "population-quantitative",
+   "topic": "drift-migration-mutation",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A breeder keeps a rare goat breed in two ways. Plan 1: one herd of 40 for ten generations. Plan 2: four closed herds of 10 for ten generations. Which comparison is right?",
+   "why": {
+    "correct": "Splitting makes each group smaller, so each loses variation faster. Moving a few animals between herds would slow the loss.",
+    "options": [
+     "Right: each small herd drifts four times as fast, and different herds may keep different alleles.",
+     "Drift depends on the size of each breeding group. Closed herds of 10 drift as herds of 10.",
+     "A single herd of 40 loses about 1/80 of its heterozygosity per generation, against 1/20 in a herd of 10.",
+     "The time is equal, but the loss in each generation is 1 in 2N, and N differs."
+    ]
+   },
+   "options": [
+    "Plan 2 loses more variation inside each herd, and its herds become different",
+    "Plan 2 loses no more than Plan 1, because there are 40 goats in both",
+    "Plan 1 loses more variation, because one herd has one set of alleles",
+    "Both lose the same share, since ten generations pass in each of the plans"
+   ],
+   "correct": 0
+  }
+ ]
+}
