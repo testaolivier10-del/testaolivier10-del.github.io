@@ -119,6 +119,151 @@
     return set.sort(function(a, b){ return a - b; });
   }
 
+  /* ---- Generated questions (depth round 2026-12, docs/tools-v2-nremt-body-map-brief.md "Depth") ---------------
+     Three kinds, each rebuilt from a seed so a missed case comes back the same and ?q=<id> opens it again:
+       ge<seed>  estimate: a patient, how they were burned, one to four burned areas (whole parts, front or back
+                 halves, "the lower half all the way around") and sometimes scattered patches by the palm rule;
+                 pick the TBSA from four choices.
+       gp<seed>  paint a total: a target that some set of whole regions adds up to, on the adult or child chart.
+       gm<seed>  mark it: burned areas named in words (the patient's right and left, front and back); mark exactly
+                 those regions. Tests front against back and the patient's side, which a total cannot.
+     Every number comes from REGIONS above; nothing here holds a percentage of its own (the palm rule's 1% aside). */
+  function rng(seed){
+    var a = seed >>> 0;
+    return function(){ a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  function pickOf(r, a){ return a[Math.floor(r() * a.length)]; }
+  /* Areas a call can name. m: region -> share of it burned (1 whole, 0.5 half). mark: true when the area is whole
+     regions only, so it can be marked with the full brush. */
+  var AREAS = [
+    { t:'the entire head and neck', m:{ 'head-f':1, 'head-b':1 }, mark:true },
+    { t:'the face and the front of the neck', m:{ 'head-f':1 }, mark:true },
+    { t:'the back of the head and neck', m:{ 'head-b':1 }, mark:true },
+    { t:'the chest', m:{ chest:1 }, mark:true },
+    { t:'the abdomen', m:{ abdomen:1 }, mark:true },
+    { t:'the entire front of the trunk (chest and abdomen)', m:{ chest:1, abdomen:1 }, mark:true },
+    { t:'the upper back', m:{ upback:1 }, mark:true },
+    { t:'the lower back and buttocks', m:{ lowback:1 }, mark:true },
+    { t:'the entire back from the shoulders to the buttocks', m:{ upback:1, lowback:1 }, mark:true },
+    { t:'the genitals', m:{ genitals:1 }, mark:true },
+    { t:'the lower half of the chest', m:{ chest:0.5 } }
+  ];
+  [['right','r'],['left','l']].forEach(function(s){
+    var S = s[0], k = s[1];
+    AREAS.push(
+      { t:'the entire ' + S + ' arm', m:mk([k + 'arm-f', k + 'arm-b']), mark:true },
+      { t:'the front of the ' + S + ' arm', m:mk([k + 'arm-f']), mark:true },
+      { t:'the back of the ' + S + ' arm', m:mk([k + 'arm-b']), mark:true },
+      { t:'the whole lower half of the ' + S + ' arm (front and back)', m:mkh([k + 'arm-f', k + 'arm-b']) },
+      { t:'the entire ' + S + ' leg', m:mk([k + 'leg-f', k + 'leg-b']), mark:true },
+      { t:'the front of the ' + S + ' leg', m:mk([k + 'leg-f']), mark:true },
+      { t:'the back of the ' + S + ' leg', m:mk([k + 'leg-b']), mark:true },
+      { t:'the whole lower half of the ' + S + ' leg (front and back)', m:mkh([k + 'leg-f', k + 'leg-b']) },
+      { t:'the front of the ' + S + ' thigh', m:mkh([k + 'leg-f']), adultOnly:true }
+    );
+  });
+  function mk(ids){ var m = {}; ids.forEach(function(i){ m[i] = 1; }); return m; }
+  function mkh(ids){ var m = {}; ids.forEach(function(i){ m[i] = 0.5; }); return m; }
+  var ADULT_WHO = [['man','He'],['woman','She']];
+  var CHILD_AGE = ['18 month old','2 year old','3 year old','4 year old'], INFANT_AGE = ['6 month old','9 month old','11 month old'];
+  /* How they were burned, fitted to where (review 2026-12-16): a spill or a splash burns what faces it, so a scald,
+     steam or cooking oil story goes only with burns on the front and top of the body (the face, chest, abdomen, the
+     fronts of the arms) and a small total. Burns of the genitals, buttocks, back or backs of the legs with a scald story
+     are the pattern EMTs are taught to recognize as possible abuse, so every other case gets a flame story. */
+  var FLAME_ADULT = ['was caught in a house fire','was burned when a gas grill flared up','was burned by a flash fire in a garage',
+    'was burned when a brush pile {he} was lighting flared','was burned when {his} clothing caught fire at a campfire','was pulled from a car fire'];
+  var SPLASH_ADULT = ['was burned when a pan of cooking oil caught fire and splashed','was scalded by steam from a broken radiator hose'];
+  var FLAME_CHILD = ['was caught in a house fire','was burned by a space heater that tipped over','was burned when {his} clothing caught fire near a fire pit'];
+  var SPLASH_CHILD = ['pulled a cup of hot coffee off a table onto {him}self','pulled a pot of hot water off the stove onto {him}self'];
+  var FLAME_INFANT = ['was caught in a house fire','was burned when a space heater tipped over next to {his} crib'];
+  var SPLASH_INFANT = ['was burned when a cup of hot tea spilled onto {him}'];
+  var FRONT = { 'head-f':1, chest:1, abdomen:1, 'rarm-f':1, 'larm-f':1 };
+  var DIAPER = { genitals:1, lowback:1 };
+  var PALMS = ['', 'one', 'two', 'three', 'four', 'five'];
+  function joinList(a){ return a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + (a.length > 2 ? ',' : '') + ' and ' + a[a.length - 1]; }
+  function overlaps(m, n){ for(var k in n) if(m[k]) return true; return false; }
+  function addM(m, n){ for(var k in n) m[k] = n[k]; }
+  // "an 18 month old", "an 80 year old", "a 9 month old"
+  function art(t){ return (/^(8|11|18|8\d)\b/.test(t) ? 'An ' : 'A ') + t; }
+  function person(r, child){
+    if(child){
+      var boy = r() < 0.5, inf = r() < 0.3;
+      return { who:art(pickOf(r, inf ? INFANT_AGE : CHILD_AGE)) + ' ' + (inf ? 'infant' : boy ? 'boy' : 'girl'), he: boy ? 'He' : 'She', inf:inf };
+    }
+    var w = pickOf(r, ADULT_WHO), age = 18 + Math.floor(r() * 63);
+    return { who:art(age + ' year old') + ' ' + w[0], he:w[1] };
+  }
+  function how(r, child, p, m){
+    var front = Object.keys(m).every(function(k){ return FRONT[k]; }), small = total(m, child) <= (child ? 10 : 18);
+    var splash = front && small && r() < 0.5;
+    var list = child ? (p.inf ? (splash ? SPLASH_INFANT : FLAME_INFANT) : (splash ? SPLASH_CHILD : FLAME_CHILD)) : (splash ? SPLASH_ADULT : FLAME_ADULT);
+    var h = pickOf(r, list), he = p.he === 'He';
+    return h.replace('{he}', he ? 'he' : 'she').replace('{his}', he ? 'his' : 'her').replace('{him}', he ? 'him' : 'her');
+  }
+  function areasFor(r, n, markOnly, child){
+    // a child's thigh would be 3.375%: not a number anyone estimates, so the thigh is adult only
+    var m = {}, used = [], pool = AREAS.filter(function(a){ return (!markOnly || a.mark) && !(child && a.adultOnly); }), tries = 0;
+    while(used.length < n && tries++ < 200){
+      var a = pickOf(r, pool);
+      if(overlaps(m, a.m)) continue;
+      addM(m, a.m); used.push(a);
+    }
+    // a child burned only on the genitals or the lower back and buttocks is the inflicted-injury pattern whatever the
+    // story (a house fire does not burn only there), so a child's case always names another area too (recheck 2026-12-17)
+    while(child && Object.keys(m).every(function(k){ return DIAPER[k]; }) && tries++ < 400){
+      var b = pickOf(r, pool);
+      if(overlaps(m, b.m) || Object.keys(b.m).every(function(k){ return DIAPER[k]; })) continue;
+      addM(m, b.m); used.push(b);
+    }
+    return { m: m, used: used };
+  }
+  function genEstimate(seed){
+    var r = rng(seed), child = r() < 0.35, p = person(r, child), n = 1 + Math.floor(r() * (child ? 3 : 4));
+    var A = areasFor(r, n, false, child), palms = r() < 0.3 ? 1 + Math.floor(r() * 5) : 0;
+    var parts = A.used.map(function(a){ return a.t; });
+    // scattered patches could be anywhere, so a case with them is a flame story
+    var text = p.who + ' ' + how(r, child, p, palms ? { genitals:1 } : A.m) + '. ' + p.he + ' has partial-thickness burns to ' + joinList(parts) + '.' +
+      (palms ? ' ' + p.he + ' also has small scattered burns elsewhere that together are about the size of ' + PALMS[palms] + ' of ' + (p.he === 'He' ? 'his' : 'her') + ' own palms, fingers included.' : '');
+    return { id:'ge' + seed, gen:true, child:child, text:text, marks:A.m, palms:palms, areas:parts };
+  }
+  function genPaint(seed){
+    var r = rng(seed), child = r() < 0.35, n = 1 + Math.floor(r() * 4), A = areasFor(r, n, true);
+    return { id:'gp' + seed, gen:true, child:child, target: total(A.m, child) };
+  }
+  function genMark(seed){
+    var r = rng(seed), child = r() < 0.3, p = person(r, child), n = 1 + Math.floor(r() * 3), A = areasFor(r, n, true, child);
+    var parts = A.used.map(function(a){ return a.t; });
+    return { id:'gm' + seed, gen:true, child:child, marks:A.m, areas:parts,
+      text: p.who + ' ' + how(r, child, p, A.m) + '. ' + p.he + ' has partial-thickness burns to ' + joinList(parts) + '.' };
+  }
+  /* Rebuild a question from its id: generated, or one of the 16 authored ones (kept for old Review links). */
+  function byId(id){
+    var m = /^g([epm])(\d{1,9})$/.exec(id || '');
+    if(m){ var s = +m[2]; return m[1] === 'e' ? { id:id, kind:'estimate', q:genEstimate(s) } : m[1] === 'p' ? { id:id, kind:'paint', q:genPaint(s) } : { id:id, kind:'mark', q:genMark(s) }; }
+    var e = ESTIMATE.filter(function(q){ return q.id === id; })[0]; if(e) return { id:id, kind:'estimate', q:e };
+    var p = PAINT.filter(function(q){ return q.id === id; })[0]; if(p) return { id:id, kind:'paint', q:p };
+    return null;
+  }
+  function newSeed(){ return 1 + Math.floor(Math.random() * 999999); }
+  /* A generated estimate's marks and answer; an authored one's from its regions. */
+  function qMarks(q){ if(q.marks) return q.marks; var m = {}; scenarioRegions(q).forEach(function(id){ m[id] = 1; }); return m; }
+  function qAnswer(q, child){ var c = child == null ? q.child : child; return Math.round((total(qMarks(q), c) + (q.palms || 0)) * 1000) / 1000; }
+  /* Choices for any estimate: the answer and the classic mistakes: the other age's chart, a half area counted whole,
+     the palm patches left out, one nine (or half a nine) off. */
+  function choicesG(q){
+    var ans = qAnswer(q), set = [ans], m = qMarks(q), whole = {};
+    for(var k in m) whole[k] = 1;
+    var cands = [qAnswer(q, !q.child), Math.round((total(whole, q.child) + (q.palms || 0)) * 1000) / 1000, q.palms ? ans - q.palms : null,
+      ans + 9, ans - 9, ans + 4.5, ans - 4.5, ans * 2, ans + 18];
+    cands.forEach(function(v){
+      if(v == null) return;
+      v = Math.round(v * 1000) / 1000;
+      // quarters only, as every answer is: an odd decimal would mark itself as a wrong choice
+      if(v > 0 && v <= 100 && Math.abs(v * 4 - Math.round(v * 4)) < 1e-9 && set.indexOf(v) < 0 && set.length < 4) set.push(v);
+    });
+    return set.sort(function(a, b){ return a - b; });
+  }
+
   /* ---- Drawing ------------------------------------------------------------
      The figures are the body map's own 3D model (BodyParts3D), rendered flat
      by scripts/build-body-figures.mjs into assets/body-figs/ with each Rule of
@@ -207,7 +352,7 @@
   function mount(root, opts){
     opts = opts || {};
     var record = opts.record || function(){};
-    var st = { child:false, brush:1, marks:{}, quiz:null, answered:false, misses:Object.create(null), tally:[0,0], last:null, show:null };
+    var st = { child:false, brush:1, marks:{}, quiz:null, answered:false, misses:Object.create(null), tally:[0,0], last:null, show:null, again:[], n:0 };
 
     root.innerHTML =
       '<div class="bn-bar">' +
@@ -305,13 +450,14 @@
         var m = opts.anim ? (f ? lvlOf[r.id] || mk || 1 : 0) : mk;
         if(!x) return;
         x.shape.style.opacity = opts.anim && m ? Math.max(0, Math.min(1, f / m)).toFixed(3) : '';
-        var shown = st.show && st.show.indexOf(r.id) >= 0;
+        var shown = st.show && st.show[r.id];
         [x.g, x.shape, x.t].forEach(function(n){
           n.classList.toggle('is-full', m === 1);
           n.classList.toggle('is-half', m === 0.5);
           n.classList.toggle('is-shown', !!shown);
         });
-        x.shape.style.fill = m === 0.5 ? 'url(#' + x.g.ownerSVGElement._half + ')' : '';
+        // half burned, or half of a region named in an estimate question: hatched
+        x.shape.style.fill = m === 0.5 || (!m && shown === 0.5) ? 'url(#' + x.g.ownerSVGElement._half + ')' : '';
         x.shape.style.filter = m ? 'url(#' + x.g.ownerSVGElement._burn + ')' : '';
         var p = pct(r.id, st.child);
         var hideNum = st.quiz && st.quiz.kind === 'estimate' && !st.answered;
@@ -432,41 +578,49 @@
       lockAge(false); info.innerHTML = ''; paint();
     }
     function nextQ(forceId){
-      var pool = ESTIMATE.map(function(q){ return { id:q.id, kind:'estimate', q:q }; })
-        .concat(PAINT.map(function(q){ return { id:q.id, kind:'paint', q:q }; }));
-      var p = forceId ? pool.filter(function(x){ return x.id === forceId; })[0] : null;
-      p = p || pick(pool, st.misses, st.quiz && st.quiz.id);
+      var p = forceId ? byId(forceId) : null;
+      st.n++;
+      if(!p){
+        // a missed case comes back once, three questions later; otherwise a new one: half estimates, a quarter each
+        // mark it and paint a total
+        var due = st.again.filter(function(a){ return a.at <= st.n; })[0];
+        if(due){ st.again.splice(st.again.indexOf(due), 1); p = byId(due.id); }
+        else { var x = Math.random(); p = byId('g' + (x < 0.5 ? 'e' : x < 0.75 ? 'm' : 'p') + newSeed()); }
+      }
       st.quiz = p; st.answered = false; st.show = null; st.marks = {}; shownF = {}; cue.hidden = true;
       st.child = p.q.child; lockAge(true);
       quizBtn.setAttribute('aria-pressed', 'true'); quizBtn.textContent = 'Stop the quiz';
       info.innerHTML = '';
-      if(p.kind === 'estimate') st.show = scenarioRegions(p.q);
+      if(p.kind === 'estimate') st.show = qMarks(p.q);
       renderQ();
       paint();
       say('Question. ' + qText(p));
     }
     function qText(p){
       return p.kind === 'estimate' ? p.q.text + ' Estimate the total body surface area burned.'
-        : 'Paint a ' + p.q.target + '% burn on ' + (p.q.child ? 'a small child' : 'an adult') + '. Any regions that add up to it.';
+        : p.kind === 'mark' ? p.q.text + ' Mark exactly those regions on the body.'
+        : 'Paint a ' + fmt(p.q.target) + '% burn on ' + (p.q.child ? 'a small child' : 'an adult') + '. Any regions that add up to it.';
     }
     function renderQ(result){
       var p = st.quiz;
-      var head = '<span class="bn-k">' + (p.kind === 'estimate' ? 'Estimate the TBSA' : 'Paint it') + ' · ' + (p.q.child ? 'child' : 'adult') + '</span>' +
+      var head = '<span class="bn-k">' + (p.kind === 'estimate' ? 'Estimate the TBSA' : p.kind === 'mark' ? 'Mark the burns' : 'Paint it') + ' · ' + (p.q.child ? 'child' : 'adult') + '</span>' +
         '<strong>' + esc(qText(p)) + '</strong>' + (st.tally[1] ? '<div class="bn-tally">' + st.tally[0] + ' of ' + st.tally[1] + ' right</div>' : '');
       var body = '';
       if(p.kind === 'estimate'){
-        body = '<div class="bn-choices">' + choices(p.q).map(function(v){ return '<button type="button" data-ans="' + v + '">' + fmt(v) + '%</button>'; }).join('') + '</div>';
+        body = '<div class="bn-choices">' + choicesG(p.q).map(function(v){ return '<button type="button" data-ans="' + v + '">' + fmt(v) + '%</button>'; }).join('') + '</div>';
       } else if(!st.answered){
-        body = '<p class="bn-hint">Tap or drag over regions, adding up the numbers yourself; the total shows when you check.</p><button type="button" class="bn-check">Check</button>';
+        body = p.kind === 'mark'
+          ? '<p class="bn-hint">Tap each burned region. On the front figure the patient’s right is on your left; on the back figure it is on your right.</p><button type="button" class="bn-check">Check</button>'
+          : '<p class="bn-hint">Tap or drag over regions, adding up the numbers yourself; the total shows when you check.</p><button type="button" class="bn-check">Check</button>';
       }
       qpanel.innerHTML = head + body + (result || '');
       qpanel.hidden = false;
       qpanel.querySelectorAll('[data-ans]').forEach(function(b){ b.addEventListener('click', function(){ answerEstimate(+b.dataset.ans, b); }); });
-      var c = qpanel.querySelector('.bn-check'); if(c) c.addEventListener('click', answerPaint);
+      var c = qpanel.querySelector('.bn-check'); if(c) c.addEventListener('click', p.kind === 'mark' ? answerMark : answerPaint);
       var n = qpanel.querySelector('.bn-next'); if(n) n.addEventListener('click', function(){ nextQ(); });
     }
     function done(ok, label){
-      st.tally[1]++; if(ok) st.tally[0]++; else st.misses[st.quiz.id] = (st.misses[st.quiz.id] || 0) + 1;
+      st.tally[1]++; if(ok) st.tally[0]++; else { st.misses[st.quiz.id] = (st.misses[st.quiz.id] || 0) + 1; st.again.push({ id: st.quiz.id, at: st.n + 3 }); }
       if(window.LevlSound) window.LevlSound.answer(ok);
       record({ tool:'body-map', id:'burns-' + st.quiz.id, correct: ok, label: label, href:'body-map.html?mode=burns&q=' + st.quiz.id });
     }
@@ -483,17 +637,38 @@
       ids.forEach(function(i){ if(!used[i]) parts.push([R[i].name, pct(i, child)]); });
       return parts.map(function(p){ return esc(p[0]) + ' ' + fmt(p[1]); }).join(' + ');
     }
+    /* A sum for any marks: whole parts first ("Right arm 9"), then a part's lower half all the way around, then
+       single regions (a half one says so), then the palm patches. */
+    function breakdownM(m, child, palms){
+      var used = {}, parts = [];
+      Object.keys(PARTS).forEach(function(name){
+        var ids2 = PARTS[name]; if(ids2.length < 2) return;
+        var lv = m[ids2[0]];
+        if(lv && ids2.every(function(i){ return m[i] === lv; })){
+          ids2.forEach(function(i){ used[i] = 1; });
+          var v = ids2.reduce(function(a, i){ return a + pct(i, child) * lv; }, 0);
+          var nm = lv === 1 ? name : (/arm|leg/.test(name) ? 'lower half of the ' + name : 'half of the ' + name);
+          parts.push([nm.replace(/^./, function(c){ return c.toUpperCase(); }), v]);
+        }
+      });
+      Object.keys(m).forEach(function(i){ if(!used[i] && R[i]) parts.push([R[i].name + (m[i] === 0.5 ? ' (half)' : ''), pct(i, child) * m[i]]); });
+      if(palms) parts.push([PALMS[palms].replace(/^./, function(c){ return c.toUpperCase(); }) + (palms === 1 ? ' palm' : ' palms'), palms]);
+      return parts.map(function(p){ return esc(p[0]) + ' ' + fmt(p[1]); }).join(' + ');
+    }
     function answerEstimate(v, btn){
       if(st.answered) return;
       st.answered = true;
-      var q = st.quiz.q, ans = scenarioAnswer(q), ok = Math.abs(v - ans) < 0.01;
-      var ids = scenarioRegions(q);
-      ids.forEach(function(id){ st.marks[id] = 1; shownF[id] = 1; });
+      var q = st.quiz.q, ans = qAnswer(q), ok = Math.abs(v - ans) < 0.01, m = qMarks(q);
+      for(var id in m){ st.marks[id] = m[id]; shownF[id] = m[id]; }
       st.show = null;
-      var alt = scenarioAnswer(q, !q.child);
-      var why = breakdown(ids, q.child) + ' = <b>' + fmt(ans) + '%</b>.';
-      var trap = !ok && Math.abs(v - alt) < 0.01 ? ' ' + fmt(v) + '% is the ' + (q.child ? 'adult' : 'child') + ' chart: ' + (q.child ? 'a child’s head is 18% and each leg 13.5%.' : 'in an adult the head is 9% and each leg 18%.') : '';
-      if(!ok && !trap && Math.abs(v - ans / 2) < 0.01) trap = ' Half the answer: each limb counts front and back together.';
+      var alt = qAnswer(q, !q.child), whole = {}; for(var k in m) whole[k] = 1;
+      var asWhole = Math.round((total(whole, q.child) + (q.palms || 0)) * 1000) / 1000;
+      var why = breakdownM(m, q.child, q.palms) + ' = <b>' + fmt(ans) + '%</b>.';
+      var trap = '';
+      if(!ok && Math.abs(v - alt) < 0.01) trap = ' ' + fmt(v) + '% is the ' + (q.child ? 'adult' : 'child') + ' chart: ' + (q.child ? 'a child’s head is 18% and each leg 13.5%.' : 'in an adult the head is 9% and each leg 18%.');
+      else if(!ok && asWhole !== ans && Math.abs(v - asWhole) < 0.01) trap = ' ' + fmt(v) + '% counts each half area as the whole region: a lower half or the front of the thigh is half its region.';
+      else if(!ok && q.palms && Math.abs(v - (ans - q.palms)) < 0.01) trap = ' That leaves out the scattered burns: each of the patient’s own palms, fingers included, is about 1%.';
+      else if(!ok && Math.abs(v - ans / 2) < 0.01) trap = ' Half the answer: each limb counts front and back together.';
       done(ok, 'Burn estimate: ' + q.text.replace(/\.$/, ''));
       renderQ('<div class="bn-verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? 'Right: ' : 'Not quite: ') + fmt(ans) + '%.</div><p>' + why + trap + '</p>' +
         '<div class="bn-actions"><button type="button" class="bn-next">Next question</button></div>');
@@ -503,7 +678,36 @@
         else if(Math.abs(+b.dataset.ans - v) < 0.01) b.classList.add('no');
       });
       paint();
-      if(window.LevlAnnounce) window.LevlAnnounce.answer(ok, breakdown(ids, q.child).replace(/<[^>]+>/g, '') + ' equals ' + fmt(ans) + ' percent.');
+      if(window.LevlAnnounce) window.LevlAnnounce.answer(ok, breakdownM(m, q.child, q.palms).replace(/<[^>]+>/g, '') + ' equals ' + fmt(ans) + ' percent.');
+      var n = qpanel.querySelector('.bn-next'); if(n) n.focus({ preventScroll:true });
+    }
+    /* Mark it: exactly the named regions. A miss names what is missing and what is extra, and says why when the
+       mistake is the patient's side or front against back. */
+    function answerMark(){
+      if(st.answered) return;
+      var q = st.quiz.q, want = q.marks, got = st.marks;
+      if(!Object.keys(got).length){ qpanel.querySelector('.bn-hint').textContent = 'Mark some regions first: tap them on the body.'; return; }
+      st.answered = true;
+      var missing = Object.keys(want).filter(function(i){ return !got[i]; }), extra = Object.keys(got).filter(function(i){ return !want[i]; });
+      var ok = !missing.length && !extra.length;
+      var side = function(i){ return i.replace(/^r(arm|leg)/, 'L$1').replace(/^l(arm|leg)/, 'r$1').replace(/^L/, 'l'); };
+      var face = function(i){ return i.replace(/-f$/, '-X').replace(/-b$/, '-f').replace(/-X$/, '-b'); };
+      var swapSide = extra.some(function(i){ return missing.indexOf(side(i)) >= 0 && side(i) !== i; });
+      var swapFace = extra.some(function(i){ return missing.indexOf(face(i)) >= 0 && face(i) !== i; });
+      var names = function(a){ return a.map(function(i){ return esc(R[i].name); }).join(', '); };
+      var msg = ok ? 'Every burned region marked, and nothing else.' :
+        (missing.length ? '<b>Missed:</b> ' + names(missing) + '. ' : '') + (extra.length ? '<b>Not burned:</b> ' + names(extra) + '. ' : '') +
+        (swapSide ? 'Right and left are always the patient’s own: on the front figure the patient’s right arm is on your left. ' : '') +
+        (swapFace ? 'Front and back: the front figure is the patient facing you, the back figure is seen from behind. ' : '');
+      var t = total(want, q.child);
+      // what was asked is drawn: the right regions burned, so the student sees the answer on the body
+      done(ok, 'Mark the burns: ' + q.text.replace(/\.$/, ''));
+      st.marks = {}; for(var k in want) st.marks[k] = 1;
+      renderQ('<div class="bn-verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? 'Right: all of them.' : 'Not quite.') + '</div><p>' + msg +
+        ' The burns shown: ' + breakdownM(want, q.child, 0) + ' = <b>' + fmt(t) + '%</b>.</p>' +
+        '<div class="bn-actions"><button type="button" class="bn-next">Next question</button></div>');
+      kick();
+      if(window.LevlAnnounce) window.LevlAnnounce.answer(ok, (ok ? 'All the burned regions marked.' : msg.replace(/<[^>]+>/g, '')) + ' Total ' + fmt(t) + ' percent.');
       var n = qpanel.querySelector('.bn-next'); if(n) n.focus({ preventScroll:true });
     }
     function answerPaint(){
@@ -521,13 +725,14 @@
       if(!ok){
         var a = Math.abs(diff);
         fix = ' You are ' + fmt(a) + '% ' + (diff > 0 ? 'over' : 'under') + '. ' +
-          (a === 9 ? 'One nine: an arm, the chest, the abdomen, or the front of an adult leg.' :
+          (q.child ? 'On the child chart each side of the head is 9, each side of a leg 6.75, each side of an arm 4.5, the chest, abdomen, upper back and lower back 9 each, and the genitals 1.' :
+           a === 9 ? 'One nine: an arm, the chest, the abdomen, or the front of an adult leg.' :
            a === 18 ? 'Two nines: an adult leg, or the whole front of the trunk.' :
            a === 4.5 ? 'Half a nine: the front or back of an arm, or of an adult head.' :
            a === 1 ? 'That is the genitals.' : 'Adult regions come in 9s and 4.5s, plus the 1% genitals.');
       }
-      done(ok, 'Paint a ' + q.target + '% burn' + (q.child ? ' on a child' : ''));
-      renderQ('<div class="bn-verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? 'Right: exactly ' + q.target + '%.' : 'You painted ' + fmt(t) + '%, not ' + q.target + '%.') + '</div>' +
+      done(ok, 'Paint a ' + fmt(q.target) + '% burn' + (q.child ? ' on a child' : ''));
+      renderQ('<div class="bn-verdict ' + (ok ? 'ok' : 'no') + '">' + (ok ? 'Right: exactly ' + fmt(q.target) + '%.' : 'You painted ' + fmt(t) + '%, not ' + fmt(q.target) + '%.') + '</div>' +
         '<p>' + sum + ' = <b>' + fmt(t) + '%</b>.' + fix + (ok ? ' Many combinations work; what matters is knowing each region’s share.' : '') + '</p>' +
         '<div class="bn-actions"><button type="button" class="bn-next">Next question</button></div>');
       paint();
@@ -539,7 +744,7 @@
     // the figures' data is fetched on first use; paint again when it lands
     if(window.LevlBodyFigs) window.LevlBodyFigs.load('body', function(){ paint(); });
     info.innerHTML = '<p>Each number is that region’s share of the body.</p>';
-    if(opts.q && (ESTIMATE.concat(PAINT)).some(function(x){ return x.id === opts.q; })) nextQ(opts.q);
+    if(opts.q && byId(opts.q)) nextQ(opts.q);
     return { quiz: nextQ, stop: stopQuiz, figs: figsEl, setChild: setChild, clear: clearAll,
       setBrush: function(b){ st.brush = b; paint(); },
       brush: function(){ return st.brush; }, child: function(){ return st.child; },
@@ -555,6 +760,7 @@
   window.NremtBurns = {
     mount: mount,
     pure: { REGIONS: REGIONS, WHOLE: WHOLE, PARTS: PARTS, ESTIMATE: ESTIMATE, PAINT: PAINT, total: total,
-      scenarioAnswer: scenarioAnswer, choices: choices }
+      scenarioAnswer: scenarioAnswer, choices: choices, AREAS: AREAS, genEstimate: genEstimate, genPaint: genPaint,
+      genMark: genMark, byId: byId, qAnswer: qAnswer, qMarks: qMarks, choicesG: choicesG }
   };
 })();

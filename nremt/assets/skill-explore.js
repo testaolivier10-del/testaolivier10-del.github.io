@@ -91,7 +91,7 @@
     medical: { bsi: GLOVES, scene: ['Scene size-up', 'safe; chest pain', 'eye'], gi: ['General impression', 'alert, anxious', 'eye'],
       airway: ['Airway, breathing', 'SpO2 91%: oxygen on', 'mask'], circ: ['Circulation', 'pulse 104, pale, sweaty', 'pulse'],
       priority: ['Priority, transport', 'transport now', 'ambulance'], opqrst: ['OPQRST', 'pressure into the left arm', 'clipboard'],
-      sample: ['SAMPLE history', 'takes BP pills', 'clipboard'], focused: ['Heart and lungs', 'lungs clear', 'steth'], vitals: ['Vital signs', 'pulse 104, BP 152/94', 'cuff'],
+      sample: ['SAMPLE history', 'takes BP pills', 'clipboard'], focused: ['Focused exam', 'lungs clear', 'steth'], vitals: ['Vital signs', 'pulse 104, BP 152/94', 'cuff'],
       treat: ['Treat', 'aspirin per protocol', 'pill'], reassess: ['Reassess', 'every 5 minutes', 'clock'], report: ['Report', 'handoff to the next unit', 'report'] }
   };
   // what the patient shows from the order, by the patient's miss keys: [what was done, what it means]
@@ -172,7 +172,7 @@
   function build(o){
     var K = window.LevlKit2, SP = window.NremtStationPatient, studio = o.studio;
     var St = { key: 'bleeding', done: [], at: [], order: 0, on: false, sec: 0, cued: false, prevLive: {} };
-    var DEFS = {}; SP.pure.DEFS.forEach(function(d){ DEFS[d.key] = d; });
+    var DEFS = {}, BASE = {}; SP.pure.DEFS.forEach(function(d){ DEFS[d.key] = d; BASE[d.key] = d; });
     function def(){ return DEFS[St.key]; }
     function row(key){
       var rows = (o.guide || document).querySelectorAll('.sheets-table tbody tr');
@@ -215,13 +215,15 @@
     var patient = null, timers = [], tickT = 0, causeT = 0, lastBreath = null;
     function later(fn, ms){ var t = setTimeout(function(){ timers = timers.filter(function(x){ return x !== t; }); fn(); }, ms); timers.push(t); return t; }
     function clearTimers(){ timers.forEach(clearTimeout); timers = []; clearTimeout(causeT); causeT = 0; }
-    function info(i){ var s = def().steps[i], t = (STEP[St.key] || {})[s.id] || [s.text, '', 'check']; return { s: s, name: t[0], eff: t[1], ic: t[2] }; }
+    function info(i){ var s = def().steps[i], t = (STEP[St.key] || {})[s.id] || [s.text, '', 'check']; return { s: s, name: t[0], eff: (def().eff && def().eff[s.id]) || t[1], ic: t[2] }; }
     function doneMap(){ var m = {}; def().steps.forEach(function(s, i){ if(St.done[i]) m[s.id] = St.at[i]; }); return m; }
     function next(){ for(var i = 0; i < St.done.length; i++) if(!St.done[i]) return i; return -1; }
 
     function station(key, user){
       if(!DEFS[key]) return;
       clearTimers();
+      // the assessment stations: a new patient each time the station opens (the steps and what is critical stay)
+      if(SP.variant && (key === 'trauma' || key === 'medical')) DEFS[key] = SP.variant(BASE[key]);
       St.key = key; St.done = def().steps.map(function(){ return false; }); St.at = def().steps.map(function(){ return 0; }); St.order = 0; St.sec = 0;
       St.prevLive = {}; lastBreath = null; St.pend = null;
       var r = row(key);
@@ -255,7 +257,7 @@
       });
       paintRows();
       exam.hidden = true;
-      cause.set([{ t: 'The patient', role: 'pt' }, { t: CASE[key], role: 'ink' }]);
+      cause.set([{ t: 'The patient', role: 'pt' }, { t: def().summary || CASE[key], role: 'ink' }]);
       if(user && o.onAct) o.onAct('station', key);
       if(St.on){ startTick(); if(cue && cue.active()) placeCue(); }
     }
@@ -454,7 +456,7 @@
       if(patient){ patient.st.breaths = { n: 0, fast: 0, slow: 0, long: 0, short: 0, gaps: [] }; patient.st.gastric = 0; patient.set({}); patient.live(null); patient.current(0); }
       paintRows(); examLine();
       clearTimeout(causeT);
-      cause.set([{ t: 'The patient', role: 'pt' }, { t: CASE[St.key], role: 'ink' }]);
+      cause.set([{ t: 'The patient', role: 'pt' }, { t: def().summary || CASE[St.key], role: 'ink' }]);
       say('Started over.');
     });
     box.addEventListener('pointerdown', function(e){ if(cue && cue.active() && e.target.closest('.ssx-pt, .ssx-board')) cue.hide(true); });

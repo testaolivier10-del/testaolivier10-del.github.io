@@ -115,6 +115,8 @@
      panel (audit 2026-12) */
   .tk2 .mn-stage .mn-test,.tk2 .mn-stage .mn-score{display:none;}
   .mn-go[hidden]{display:none;}
+  .mn-goslot{margin:14px 0 4px;}
+  .mn-goslot .mn-go{width:100%;min-height:48px;}
   .mn-has-go .mn-at{display:none;}
   .mn-dock.mn-has-go .mn-nav .mn-go{flex:1.6 1 0;min-width:0;}
   .mn-dock.mn-has-go .mn-nav .mn-prev,.mn-dock.mn-has-go .mn-nav .mn-next{flex:1 1 0;min-width:0;padding:0 8px;}
@@ -442,6 +444,7 @@
 </div>
 <script src="assets/nav.js" defer></script>
 <script src="assets/mnemonic-check.js" defer></script>
+<script src="assets/mnemonic-apply.js" defer></script>
 <script src="assets/body-figures.js" defer></script>
 <script src="assets/mnemonics.js" defer></script>
 <script>
@@ -474,7 +477,7 @@ document.addEventListener('DOMContentLoaded', function(){
     '<button type="button" class="ls-btn ls-pri mn-go" hidden>Check my answers</button><button type="button" class="ls-btn mn-next">Next</button></div>';
   var runGo = dock.querySelector('.mn-go');
   var pick = dock.querySelector('#mnPick'), prev = dock.querySelector('.mn-prev'), next = dock.querySelector('.mn-next'), at = dock.querySelector('.mn-at');
-  var cur = -1, ex = null, mode = v2 ? 'explore' : 'quiz';
+  var cur = -1, ex = null, mode = v2 ? 'explore' : 'quiz', qpart = 'cards', ap = null;
   if(!v2){ s.add('stage', stage); s.add('dock', dock); if(cue) s.add('why', cue); }
   else if(cue) cue.remove();
   /* The standard frame: the card is one dropdown at the stage's top left ("3 of 19"); the dock's own list stays in
@@ -500,9 +503,23 @@ document.addEventListener('DOMContentLoaded', function(){
       todo: sc.right === sc.total ? 'Every letter. Next for another mnemonic.' : 'The answers are on the card: read the ones you missed, then Try it again or Next.' };
     return { kicker: 'Fill the letters' + (sc && sc.answered ? ' · ' + sc.answered + ' of ' + sc.total + ' filled' : ''), title: t, todo: u + ' Type what each letter stands for, then Check my answers.' };
   }
+  /* Phones and tablets (under 1000 px): the stage takes its natural height and the side panel comes after it, so
+     Check my answers moves onto the card, right under the last box, where a student typing the letters already is.
+     On a desktop it stays in the panel beside the card. One button, moved, never copied. */
+  var narrow = window.matchMedia ? window.matchMedia('(max-width:999.98px)') : { matches: false };
+  var goHome = runGo.nextSibling, goSlot = document.createElement('div');
+  goSlot.className = 'mn-goslot';
+  function placeGo(){
+    var c = cards[cur], inCard = v2 && mode === 'quiz' && narrow.matches && fillable(c);
+    if(inCard){ var bd = c.querySelector('.breakdown') || c; if(goSlot.parentNode !== bd.parentNode || goSlot.previousSibling !== bd) bd.parentNode.insertBefore(goSlot, bd.nextSibling); if(runGo.parentNode !== goSlot) goSlot.appendChild(runGo); }
+    else if(runGo.parentNode !== goHome.parentNode){ goHome.parentNode.insertBefore(runGo, goHome); if(goSlot.parentNode) goSlot.parentNode.removeChild(goSlot); }
+    dock.classList.toggle('mn-go-out', inCard);
+  }
+  if(narrow.addEventListener) narrow.addEventListener('change', function(){ placeGo(); });
   function paintRun(){
     var c = cards[cur], on = v2 && fillable(c);
-    runGo.hidden = !on; dock.classList.toggle('mn-has-go', on);
+    placeGo();
+    runGo.hidden = !on; dock.classList.toggle('mn-has-go', on && runGo.parentNode !== goSlot);
     if(on) runGo.textContent = c.mnCheck.state() === 'shown' ? 'Try it again' : 'Check my answers';
   }
   if(v2){
@@ -513,7 +530,7 @@ document.addEventListener('DOMContentLoaded', function(){
         c._mnScore = e.detail;
         if(c !== cards[cur]) return;
         paintRun();
-        if(mode === 'quiz') s.task(task(), 'quiz');
+        if(mode === 'quiz' && qpart === 'cards') s.task(task(), 'quiz');
       });
     });
     runGo.addEventListener('click', function(){
@@ -569,17 +586,26 @@ document.addEventListener('DOMContentLoaded', function(){
       if(user) acted = true;
       if(user && history.replaceState){ var t = window.NremtMnemonics.TABS.filter(function(x){ return x.id === id; })[0]; history.replaceState(null, '', '#' + t.card); }
     } });
+    // a second part: use each mnemonic on a patient (mnemonic-apply.js: generated, ten a round, new each round)
+    ap = window.NremtMnemonicApply ? window.NremtMnemonicApply.build({ cards: cards, studio: s, back: function(){ s.kit2.go('quiz', 'cards'); } }) : null;
     window.NremtStudio.kit2(s, { stage: ex.stage, ref: ex.ref,
-      parts: [{ value: 'cards', label: 'Fill the letters', stage: stage, dock: dock, task: task }],
+      parts: [{ value: 'cards', label: 'Fill the letters', stage: stage, dock: dock, task: task }]
+        .concat(ap ? [{ value: 'apply', label: 'Use it on a patient', stage: ap.stage, dock: ap.dock, task: ap.task }] : []),
       start: function(h){
         var id = idOf(h), tab = ex.tabOf(id);
-        if(/^#test/.test(h || '')) return { mode: 'quiz' };
+        if(/^#apply\b/.test(h || '') && ap) return { mode: 'quiz', part: 'apply' };
+        if(/^#test/.test(h || '')) return { mode: 'quiz', part: 'cards' };
         if(tab){ ex.tab(tab); return { mode: 'explore' }; }
         if(id && cardAt(id) >= 0) return { mode: 'quiz' };
         return null;
       },
       onShow: function(m, part, user){
-        mode = m;
+        mode = m; if(part) qpart = part; placeGo();
+        // the card picker belongs to Fill the letters only
+        if(mnPick && mnPick.el) mnPick.el.hidden = m === 'quiz' && part === 'apply';
+        // Use it on a patient keeps its question on the stage: no "Question below" cue for it
+        s.root.toggleAttribute('data-q-on-stage', m === 'quiz' && part === 'apply');
+        if(m === 'quiz' && part === 'apply'){ ex.hidden(); ap.shown(); if(user && history.replaceState) history.replaceState(null, '', '#apply'); return; }
         // back from Test yourself on one of the four: Explore opens on that mnemonic's tab
         if(m === 'explore'){ var tb = user ? ex.tabOf(cards[cur].id) : null; if(tb && tb !== ex.tab()) ex.tab(tb); acted = false; ex.shown(); }
         else {
@@ -587,6 +613,7 @@ document.addEventListener('DOMContentLoaded', function(){
           // if the student changed tab or played a letter there)
           ex.hidden();
           if(user && acted){ var tc = cardAt(window.NremtMnemonics.TABS.filter(function(x){ return x.id === ex.tab(); })[0].card); if(tc >= 0) cur = tc; }
+          if(s.pills) s.pills([], 'left', 'quiz');
           go(cur, !!user);
         }
       } });
@@ -596,7 +623,7 @@ document.addEventListener('DOMContentLoaded', function(){
     if(tab){ ex.tab(tab); if(s.kit2) s.kit2.go('explore'); return; }
     if(k >= 0){ if(k !== cur) go(k, false); if(s.kit2 && mode !== 'quiz') s.kit2.go('quiz'); }
   });
-  s.hint(v2 ? { target: '.mn-nav .mn-go', text: 'Type each word, then Check my answers' } : { target: '.mn-stage .card:not([hidden]) .mn-test', text: 'Fill the letters to test yourself' });
+  s.hint(v2 ? { target: '.mn-go', text: 'Type each word, then Check my answers' } : { target: '.mn-stage .card:not([hidden]) .mn-test', text: 'Fill the letters to test yourself' });
 });
 </script>
 </body>

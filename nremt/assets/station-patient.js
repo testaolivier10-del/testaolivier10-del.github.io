@@ -30,6 +30,7 @@
      p.review()         the end: the camera pulls back, misses are marked
      p.misses()         [{ x, y, text, sev: 'bad'|'warn', key }]
      NremtStationPatient.find(stationName) -> def | null
+     NremtStationPatient.variant(def, seed?) -> the def with this run's patient (trauma and medical; others as is)
      NremtStationPatient.pure  the rules, for scripts/test/nremt-station-patient.test.mjs */
 (function(){
   'use strict';
@@ -1208,100 +1209,266 @@
     el('text', { x:gx + 7, y:y + 5, class:'sp-find-t' }, pl).textContent = text;
     return g;
   }
-  var TRAUMA = station({
-    key:'trauma', stay:true, match:/assessment.*trauma/i, scene:'grass',
-    intro:'This run’s case: a 34-year-old who fell about 12 feet from a ladder, lying on their back.',
-    full:[-140, -40, 760, 1390],
-    focus:{ full:[-140, -40, 760, 1390], upper:[-80, -40, 640, 640], lower:[-80, 420, 640, 800] },
+  /* ---- The two assessment stations play a different patient each run (tools v2 depth round, 2026-12-16;
+     docs/tools-v2-nremt-skillsheets-brief.md "Depth"). The sheet's steps, their order and which are critical never
+     change (the Registry's trauma and medical sheets are the same whatever the patient); what each step finds, what
+     the picture shows and, on the medical sheet, the field impression and its care, come from the case. Case 0 is
+     the patient these stations always had. NremtStationPatient.variant(def, seed) picks one (seed 0: case 0). */
+  function caseFind(P, f){ finding(P.lay[f[0]], f[1], f[2], f[3], f[4], f[5]); }
+  function caseMark(P, u, m){
+    var g = P.lay[m[1]];
+    if(m[0] === 'bruise') bruise(g, u, m[2], m[3], m[4], m[5]);
+    else if(m[0] === 'scrape') el('ellipse', { cx:m[2], cy:m[3], rx:m[4], ry:m[5], fill:'#b3523f', opacity:0.55, filter:'url(#' + u + 'Soft)' }, g);
+    else if(m[0] === 'swell') el('ellipse', { cx:m[2], cy:m[3], rx:m[4], ry:m[5], fill:'#fff2e6', opacity:0.6, filter:'url(#' + u + 'Soft)' }, g);
+    else if(m[0] === 'glow') el('ellipse', { cx:m[2], cy:m[3], rx:m[4], ry:m[5], fill:'#d1594a', opacity:0.25, filter:'url(#' + u + 'Soft)' }, g);
+    else if(m[0] === 'radiate') el('path', { d:m[2], stroke:'#d1594a', 'stroke-width':6, opacity:0.35, fill:'none', 'stroke-linecap':'round', filter:'url(#' + u + 'Soft)' }, g);
+  }
+  function ageIn(r, a){ return a[0] + Math.floor(r() * (a[1] - a[0] + 1)); }
+  function rngS(seed){
+    var a = seed >>> 0;
+    return function(){ a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+
+  /* Trauma cases: a significant mechanism, so each is a priority patient on high-concentration oxygen (the sheet's
+     critical criteria); the injuries, the vitals and what each region shows differ. did: what each step finds; eff:
+     the few words Explore shows for it; find and mark: what is drawn, in the figure's pixels (patient's left is the
+     viewer's right). */
+  var TCASES = [
+    { age:[34, 34], who:'fell about 12 feet from a ladder', sum:'fell 12 feet from a ladder',
+      did:{ scene:'Scene safe; a 12-foot fall; one patient; help requested; manual stabilization of the head.', gi:'Responds to voice, groaning; complains of pain on the left side.',
+        breath:'Breathing fast and shallow; non-rebreather at 15 L/min.', circ:'No major bleeding; radial pulse fast and weak; skin pale, cool and sweaty.',
+        priority:'Signs of shock after a significant fall: priority patient, transport now.', vitals:'Pulse 124, BP 96/60, respirations 26.',
+        history:'No allergies, no medications, healthy, ate at noon, fell reaching for a gutter.', head:'Scalp abrasion at the back of the head; pupils equal and reactive.',
+        neck:'Trachea midline, neck veins flat, tender at the back of the neck: collar on.', chest:'Bruising and tenderness over the left lower ribs; breath sounds present and equal.',
+        abd:'Tender in the upper left; pelvis stable.', legs:'Left wrist swollen and tender; all four limbs move and feel, pulses present.', back:'No findings on the back.' },
+      eff:{ scene:'safe; a 12 ft fall', gi:'groaning, left side pain', breath:'fast, shallow: oxygen on', circ:'pulse fast, skin pale', vitals:'pulse 124, BP 96/60',
+        head:'scalp scrape at the back', neck:'tender neck: collar on', chest:'left lower ribs tender', abd:'upper left tender', legs:'left wrist swollen', back:'nothing found' },
+      find:[['gi', 240, 40, 'Responds to voice', 1], ['airway', 240, 124, 'Airway clear', 1], ['breath', 300, 290, 'RR 26, shallow', 1],
+        ['circ', 70, 640, 'Pale, cool, sweaty', -1, true], ['circ', 60, 600, 'Radial fast, weak', -1, true], ['head', 222, 30, 'Scalp abrasion', -1],
+        ['chest', 330, 350, 'Bruised, tender ribs', 1, true], ['abd', 300, 420, 'Tender, upper left', 1, true], ['abd', 240, 560, 'Pelvis stable', -1],
+        ['legs', 432, 618, 'Wrist swollen', 1], ['legs', 304, 1150, 'Pulses present', 1], ['back', 150, 520, 'Back: nothing', -1]],
+      mark:[['scrape', 'head', 240, 22, 20, 10], ['bruise', 'chest', 312, 350, 34, 22], ['swell', 'legs', 430, 618, 14, 18]], badge:'P 124  BP 96/60  R 26' },
+    { age:[17, 45], who:'was thrown from a bicycle into a parked car', sum:'thrown from a bicycle into a car',
+      did:{ scene:'Scene safe; thrown from a bicycle; one patient; help requested; manual stabilization of the head.', gi:'Alert, moaning, holding the right leg; complains of right thigh pain.',
+        breath:'Breathing fast; non-rebreather at 15 L/min.', circ:'No major external bleeding; radial pulse fast; skin pale and cool.',
+        priority:'A possible femur fracture and early signs of shock: priority patient, transport now.', vitals:'Pulse 116, BP 104/68, respirations 22.',
+        history:'Allergic to penicillin, no medications, healthy, had breakfast, hit a car door that opened.', head:'Helmet cracked; abrasion on the forehead; pupils equal and reactive.',
+        neck:'Trachea midline, neck veins flat, tender at the back of the neck: collar on.', chest:'No bruising; breath sounds present and equal.',
+        abd:'Soft and not tender; pelvis stable.', legs:'Right thigh swollen and deformed; motor, sensation and pulses present in all four limbs.', back:'Abrasions across the shoulders.' },
+      eff:{ scene:'safe; bicycle crash', gi:'moaning, right thigh pain', breath:'fast: oxygen on', circ:'pulse fast, skin pale', vitals:'pulse 116, BP 104/68',
+        head:'forehead scrape, helmet cracked', neck:'tender neck: collar on', chest:'nothing found', abd:'soft, pelvis stable', legs:'right thigh deformed', back:'scraped shoulders' },
+      find:[['gi', 240, 40, 'Alert, moaning', 1], ['airway', 240, 124, 'Airway clear', 1], ['breath', 300, 290, 'RR 22', 1],
+        ['circ', 70, 640, 'Pale, cool', -1, true], ['circ', 60, 600, 'Radial fast', -1, true], ['head', 222, 40, 'Forehead abrasion', -1],
+        ['chest', 330, 350, 'Breath sounds equal', 1], ['abd', 300, 420, 'Soft, not tender', 1], ['abd', 240, 560, 'Pelvis stable', -1],
+        ['legs', 186, 780, 'Thigh deformed', -1, true], ['legs', 304, 1150, 'Pulses present', 1], ['back', 150, 520, 'Back: abrasions', -1]],
+      mark:[['scrape', 'head', 240, 44, 22, 9], ['swell', 'legs', 186, 780, 26, 44]], badge:'P 116  BP 104/68  R 22' },
+    { age:[19, 70], who:'was the restrained driver in a car crash and walked a few steps before lying down on the grass', sum:'car crash, then lay down on the grass',
+      did:{ scene:'Scene safe, traffic stopped; car crash; one patient; help requested; manual stabilization of the head.', gi:'Alert but anxious; complains of belly pain and trouble breathing.',
+        breath:'Breathing fast and shallow; non-rebreather at 15 L/min.', circ:'No external bleeding; radial pulse fast and weak; skin pale, cool and sweaty.',
+        priority:'Signs of shock after a crash: priority patient, transport now.', vitals:'Pulse 128, BP 92/58, respirations 28.',
+        history:'No allergies, takes a cholesterol pill, ate lunch an hour ago, a car pulled out in front of them.', head:'No injury to the head; pupils equal and reactive.',
+        neck:'Trachea midline, neck veins flat, not tender: collar per protocol.', chest:'Seat belt bruise across the chest; tender; breath sounds present and equal.',
+        abd:'Seat belt bruise across the lower belly; tender and firm; pelvis stable.', legs:'No injuries; motor, sensation and pulses present in all four limbs.', back:'No findings on the back.' },
+      eff:{ scene:'safe; car crash', gi:'anxious, belly pain', breath:'fast, shallow: oxygen on', circ:'pulse weak, skin pale', vitals:'pulse 128, BP 92/58',
+        head:'nothing found', neck:'not tender', chest:'seat belt bruise', abd:'belly bruised and firm', legs:'nothing found', back:'nothing found' },
+      find:[['gi', 240, 40, 'Alert, anxious', 1], ['airway', 240, 124, 'Airway clear', 1], ['breath', 300, 290, 'RR 28, shallow', 1],
+        ['circ', 70, 640, 'Pale, cool, sweaty', -1, true], ['circ', 60, 600, 'Radial fast, weak', -1, true], ['head', 222, 30, 'Head: nothing', -1],
+        ['chest', 330, 330, 'Belt bruise, tender', 1, true], ['abd', 300, 470, 'Bruised, firm belly', 1, true], ['abd', 240, 560, 'Pelvis stable', -1],
+        ['legs', 304, 1150, 'Pulses present', 1], ['back', 150, 520, 'Back: nothing', -1]],
+      mark:[['radiate', 'chest', 'M170 230 L320 380'], ['bruise', 'abd', 240, 470, 70, 16]], badge:'P 128  BP 92/58  R 28' },
+    { age:[45, 80], who:'fell down a flight of concrete stairs', sum:'fell down concrete stairs',
+      did:{ scene:'Scene safe; a fall down stairs; one patient; help requested; manual stabilization of the head.', gi:'Responds to voice, slow to answer; complains of hip and ankle pain.',
+        breath:'Breathing adequate but fast; non-rebreather at 15 L/min.', circ:'No major bleeding; radial pulse fast; skin pale and cool.',
+        priority:'A fall with a head strike, slow answers and a tender pelvis: priority patient, transport now.', vitals:'Pulse 112, BP 108/70, respirations 22.',
+        history:'No allergies, takes a blood thinner, ate dinner, missed the last step in the dark.', head:'Swelling behind the right ear; pupils equal and reactive.',
+        neck:'Trachea midline, neck veins flat, tender at the back of the neck: collar on.', chest:'Right lower ribs tender; breath sounds present and equal.',
+        abd:'Soft; pelvis tender on gentle pressure, not rocked.', legs:'Left ankle swollen and deformed; motor, sensation and pulses present in all four limbs.', back:'Bruising over the lower back.' },
+      eff:{ scene:'safe; fall down stairs', gi:'slow to answer, hip pain', breath:'fast: oxygen on', circ:'pulse fast, skin pale', vitals:'pulse 112, BP 108/70',
+        head:'swelling behind the ear', neck:'tender neck: collar on', chest:'right ribs tender', abd:'pelvis tender', legs:'left ankle deformed', back:'lower back bruised' },
+      find:[['gi', 240, 40, 'Slow to answer', 1], ['airway', 240, 124, 'Airway clear', 1], ['breath', 300, 290, 'RR 22', 1],
+        ['circ', 70, 640, 'Pale, cool', -1, true], ['circ', 60, 600, 'Radial fast', -1, true], ['head', 206, 70, 'Swelling behind ear', -1, true],
+        ['chest', 168, 350, 'Right ribs tender', -1], ['abd', 300, 420, 'Belly soft', 1], ['abd', 240, 560, 'Pelvis tender', -1, true],
+        ['legs', 300, 1110, 'Ankle deformed', 1, true], ['legs', 186, 1150, 'Pulses present', -1], ['back', 150, 520, 'Back: bruised', -1]],
+      mark:[['swell', 'head', 206, 70, 14, 14], ['bruise', 'chest', 168, 350, 28, 18], ['swell', 'legs', 300, 1110, 18, 24]], badge:'P 112  BP 108/70  R 22' }
+  ];
+  var TBASE = {
     steps:[
       { id:'bsi', text:'Take or verbalize BSI / PPE precautions', critical:true, focus:'full', at:[420, 400], did:'Gloves on, eye protection verbalized.' },
-      { id:'scene', text:'Scene size-up: safety, mechanism, number of patients, more help, spinal precautions', critical:true, focus:'full', at:[420, 460], chip:'Scene safe', did:'Scene safe; a 12-foot fall; one patient; help requested; manual stabilization of the head.' },
-      { id:'gi', touch:true, text:'General impression, responsiveness, chief complaint, life threats', critical:false, focus:'upper', at:[240, 40], did:'Responds to voice, groaning; complains of pain on the left side.' },
+      { id:'scene', text:'Scene size-up: safety, mechanism, number of patients, more help, spinal precautions', critical:true, focus:'full', at:[420, 460], chip:'Scene safe' },
+      { id:'gi', touch:true, text:'General impression, responsiveness, chief complaint, life threats', critical:false, focus:'upper', at:[240, 40] },
       { id:'airway', touch:true, text:'Airway: open and assess', critical:true, focus:'upper', at:[240, 124], did:'Airway open and clear.' },
-      { id:'breath', touch:true, text:'Breathing: assess; give high-concentration oxygen', critical:true, focus:'upper', at:[240, 280], chip:'O₂ by NRB', did:'Breathing fast and shallow; non-rebreather at 15 L/min.', miss:'No high-concentration oxygen (a critical criterion).' },
-      { id:'circ', touch:true, text:'Circulation: bleeding, pulse, skin', critical:true, focus:'upper', at:[60, 640], did:'No major bleeding; radial pulse fast and weak; skin pale, cool and sweaty.' },
-      { id:'priority', text:'Identify a priority patient; call for transport', critical:true, focus:'upper', at:[420, 520], chip:'Priority: transport', did:'Signs of shock after a significant fall: priority patient, transport now.', go:true },
-      { id:'vitals', text:'Baseline vital signs', critical:false, focus:'upper', at:[420, 640], chip:'Vitals', did:'Pulse 124, BP 96/60, respirations 26.' },
-      { id:'history', text:'History: SAMPLE', critical:false, focus:'upper', at:[420, 580], did:'No allergies, no medications, healthy, ate at noon, fell reaching for a gutter.' },
-      { id:'head', touch:true, text:'Head: inspect and palpate (DCAP-BTLS)', critical:false, focus:'upper', at:[200, 60], did:'Scalp abrasion at the back of the head; pupils equal and reactive.' },
-      { id:'neck', touch:true, text:'Neck: trachea, veins, cervical spine; apply a collar', critical:false, focus:'upper', at:[240, 190], chip:'Collar', did:'Trachea midline, neck veins flat, tender at the back of the neck: collar on.' },
-      { id:'chest', touch:true, text:'Chest: inspect, palpate, listen', critical:false, focus:'upper', at:[320, 340], did:'Bruising and tenderness over the left lower ribs; breath sounds present and equal.' },
-      { id:'abd', touch:true, text:'Abdomen and pelvis: inspect, palpate', critical:false, focus:'lower', at:[290, 420], did:'Tender in the upper left; pelvis stable.' },
-      { id:'legs', touch:true, text:'Legs and arms: DCAP-BTLS, then motor, sensation, circulation', critical:false, focus:'lower', at:[300, 880], did:'Left wrist swollen and tender; all four limbs move and feel, pulses present.' },
-      { id:'back', touch:true, text:'Back and buttocks (on the log-roll)', critical:false, focus:'lower', at:[160, 520], did:'No findings on the back.' },
+      { id:'breath', touch:true, text:'Breathing: assess; give high-concentration oxygen', critical:true, focus:'upper', at:[240, 280], chip:'O₂ by NRB', miss:'No high-concentration oxygen (a critical criterion).' },
+      { id:'circ', touch:true, text:'Circulation: bleeding, pulse, skin', critical:true, focus:'upper', at:[60, 640] },
+      { id:'priority', text:'Identify a priority patient; call for transport', critical:true, focus:'upper', at:[420, 520], chip:'Priority: transport', go:true },
+      { id:'vitals', text:'Baseline vital signs', critical:false, focus:'upper', at:[420, 640], chip:'Vitals' },
+      { id:'history', text:'History: SAMPLE', critical:false, focus:'upper', at:[420, 580] },
+      { id:'head', touch:true, text:'Head: inspect and palpate (DCAP-BTLS)', critical:false, focus:'upper', at:[200, 60] },
+      { id:'neck', touch:true, text:'Neck: trachea, veins, cervical spine; apply a collar', critical:false, focus:'upper', at:[240, 190], chip:'Collar' },
+      { id:'chest', touch:true, text:'Chest: inspect, palpate, listen', critical:false, focus:'upper', at:[320, 340] },
+      { id:'abd', touch:true, text:'Abdomen and pelvis: inspect, palpate', critical:false, focus:'lower', at:[290, 420] },
+      { id:'legs', touch:true, text:'Legs and arms: DCAP-BTLS, then motor, sensation, circulation', critical:false, focus:'lower', at:[300, 880] },
+      { id:'back', touch:true, text:'Back and buttocks (on the log-roll)', critical:false, focus:'lower', at:[160, 520] },
       { id:'reassess', text:'Reassess on the way', critical:false, focus:'upper', at:[420, 700], chip:'Reassessing', did:'Every 5 minutes: unstable patient.' }
-    ],
-    order:[['breath', 'head', 'The head-to-toe exam began before oxygen: threats to breathing come first (a critical criterion).', 'bad'],
-           ['circ', 'head', 'The head-to-toe exam began before circulation was assessed.', 'bad']],
-    notes:[
-      '<b>Phases, not the sheet’s points.</b> The trauma sheet scores many separate items (each body region, each check); this run groups them by phase.',
-      '<b>Rapid or focused.</b> A significant mechanism gets a full rapid exam; an isolated injury gets a focused one. Programs differ on how much of the secondary is done on scene.',
-      '<b>Spinal precautions.</b> Many systems use selective spinal motion restriction now; the sheet still expects you to consider it in the size-up.',
-      COMMON_NOTE
-    ],
-    draw:function(P){
-      var u = P.uid;
-      finding(P.lay.gi, 240, 40, 'Responds to voice', 1);
-      finding(P.lay.airway, 240, 124, 'Airway clear', 1);
-      nrb(P.lay.breath, u); finding(P.lay.breath, 300, 290, 'RR 26, shallow', 1);
-      finding(P.lay.circ, 70, 640, 'Pale, cool, sweaty', -1, true);
-      finding(P.lay.circ, 60, 600, 'Radial fast, weak', -1, true);
-      el('ellipse', { cx:240, cy:22, rx:20, ry:10, fill:'#b3523f', opacity:0.55, filter:'url(#' + u + 'Soft)' }, P.lay.head);
-      finding(P.lay.head, 222, 30, 'Scalp abrasion', -1);
-      el('path', { d:'M206 146 Q240 160 274 146 L282 204 Q240 218 198 204 Z', fill:'#e8c77a', stroke:'#9a7a2e', 'stroke-width':1.6 }, P.lay.neck);
-      bruise(P.lay.chest, u, 312, 350, 34, 22);
-      finding(P.lay.chest, 330, 350, 'Bruised, tender ribs', 1, true);
-      finding(P.lay.abd, 300, 420, 'Tender, upper left', 1, true);
-      finding(P.lay.abd, 240, 560, 'Pelvis stable', -1);
-      el('ellipse', { cx:430, cy:618, rx:14, ry:18, fill:'#fff2e6', opacity:0.6, filter:'url(#' + u + 'Soft)' }, P.lay.legs);
-      finding(P.lay.legs, 432, 618, 'Wrist swollen', 1);
-      finding(P.lay.legs, 304, 1150, 'Pulses present', 1);
-      finding(P.lay.back, 150, 520, 'Back: nothing', -1);
-      badge(P.lay.vitals, 240, 470, 'P 124  BP 96/60  R 26', 'warn');
-    }
-  });
-  var MEDICAL = station({
-    key:'medical', upright:true, match:/assessment.*medical/i, scene:'room', seat:true,
-    intro:'This run’s case: a 62-year-old with chest pain for 30 minutes, sitting up.',
-    full:[-140, -40, 760, 1110],
-    focus:{ full:[-140, -40, 760, 1110], upper:[-80, -40, 640, 560] },
-    steps:[
-      { id:'bsi', text:'Take or verbalize BSI / PPE precautions', critical:true, focus:'full', at:[420, 400], did:'Gloves on.' },
-      { id:'scene', text:'Scene size-up: safety, nature of illness, number of patients, more help', critical:true, focus:'full', at:[420, 460], chip:'Scene safe', did:'Scene safe; chest pain; one patient.' },
-      { id:'gi', touch:true, text:'General impression, responsiveness, chief complaint, life threats', critical:false, focus:'upper', at:[240, 40], did:'Alert, anxious, holding the chest.' },
-      { id:'airway', touch:true, text:'Airway and breathing: assess; oxygen if indicated', critical:true, focus:'upper', at:[240, 124], chip:'O₂', did:'Airway open; breathing fast, SpO₂ 91%: oxygen.', miss:'No oxygen for a hypoxic patient (a critical criterion).' },
-      { id:'circ', touch:true, text:'Circulation: pulse, skin, bleeding', critical:false, focus:'upper', at:[60, 640], did:'Radial pulse regular, 104; skin pale and sweaty.' },
-      { id:'priority', text:'Identify a priority patient; call for transport', critical:true, focus:'upper', at:[420, 520], chip:'Priority: transport', did:'Chest pain with pale, sweaty skin: priority, transport.', go:true },
-      { id:'opqrst', text:'History of the complaint: OPQRST', critical:false, focus:'upper', at:[420, 580], did:'Pressure, center of the chest, into the left arm, 8 of 10, came on at rest.' },
-      { id:'sample', text:'Past history: SAMPLE', critical:false, focus:'upper', at:[420, 620], did:'No allergies; takes blood pressure pills; no nitroglycerin of their own.' },
-      { id:'focused', touch:true, text:'Secondary: the body system involved (heart and lungs)', critical:false, focus:'upper', at:[300, 300], did:'Lungs clear on both sides; no leg swelling.' },
-      { id:'vitals', text:'Vital signs', critical:false, focus:'upper', at:[420, 660], chip:'Vitals', did:'Pulse 104, BP 152/94, respirations 22, SpO₂ 94% on oxygen.' },
-      { id:'treat', text:'Field impression, then interventions per protocol (aspirin)', critical:false, focus:'upper', at:[200, 124], chip:'Aspirin', did:'Possible heart attack. Aspirin chewed, per protocol, after checking for allergy and bleeding.', miss:'No field impression or interventions named (scored steps; giving a dangerous or wrong one is a critical criterion).' },
-      { id:'reassess', text:'Reassess', critical:false, focus:'upper', at:[420, 700], did:'Every 5 minutes.' },
-      { id:'report', text:'Verbal report to the arriving unit', critical:true, focus:'upper', at:[420, 740], chip:'Report given', did:'Age, complaint, findings, vitals, care given.', miss:'No report to the arriving unit (a critical criterion on the medical sheet).' }
-    ],
-    order:[['airway', 'focused', 'The secondary exam began before airway and breathing were treated (a critical criterion).', 'bad']],
-    notes:[
-      '<b>History or exam first.</b> For a responsive medical patient most programs take the history first; the sheet lets either come first. Verify yours.',
-      '<b>Oxygen.</b> Current practice gives oxygen to a hypoxic patient (SpO₂ under about 94%) or one in distress, not routinely; the sheet fails withholding it when it is needed.',
-      '<b>Aspirin and nitroglycerin.</b> What an EMT may give, and whether it needs online medical direction, depends on the protocol.',
-      COMMON_NOTE
-    ],
-    draw:function(P){
-      var u = P.uid;
-      finding(P.lay.gi, 240, 40, 'Alert, anxious', 1);
-      nrb(P.lay.airway, u); finding(P.lay.airway, 300, 250, 'SpO₂ 91%, fast', 1, true);
-      finding(P.lay.circ, 70, 640, 'Pale, sweaty', -1, true);
-      finding(P.lay.circ, 60, 600, 'Radial 104', -1);
-      el('ellipse', { cx:240, cy:290, rx:46, ry:30, fill:'#d1594a', opacity:0.25, filter:'url(#' + u + 'Soft)' }, P.lay.opqrst);
-      el('path', { d:'M260 300 C320 330 360 380 400 450', stroke:'#d1594a', 'stroke-width':6, opacity:0.35, fill:'none', 'stroke-linecap':'round', filter:'url(#' + u + 'Soft)' }, P.lay.opqrst);
-      finding(P.lay.opqrst, 240, 290, 'Pressure, into left arm', -1, true);
-      finding(P.lay.focused, 330, 340, 'Lungs clear', 1);
-      badge(P.lay.vitals, 240, 470, 'P 104  BP 152/94  R 22', 'warn');
-      finding(P.lay.treat, 222, 140, 'Aspirin chewed', -1);
-      badge(P.lay.report, 240, 500, 'Report handed over', 'go');
-    }
-  });
+    ]
+  };
+  function traumaDef(c, age){
+    return station({
+      key:'trauma', stay:true, match:/assessment.*trauma/i, scene:'grass', caseIx:TCASES.indexOf(c), cases:TCASES.length,
+      intro:'This run’s case: a ' + age + '-year-old who ' + c.who + ', lying on their back.', summary:c.sum, eff:c.eff,
+      full:[-140, -40, 760, 1390],
+      focus:{ full:[-140, -40, 760, 1390], upper:[-80, -40, 640, 640], lower:[-80, 420, 640, 800] },
+      steps:TBASE.steps.map(function(st){ var o = {}; for(var k in st) o[k] = st[k]; if(c.did[st.id]) o.did = c.did[st.id]; return o; }),
+      order:[['breath', 'head', 'The head-to-toe exam began before oxygen: threats to breathing come first (a critical criterion).', 'bad'],
+             ['circ', 'head', 'The head-to-toe exam began before circulation was assessed.', 'bad']],
+      notes:[
+        '<b>Phases, not the sheet’s points.</b> The trauma sheet scores many separate items (each body region, each check); this run groups them by phase.',
+        '<b>Rapid or focused.</b> A significant mechanism gets a full rapid exam; an isolated injury gets a focused one. Programs differ on how much of the secondary is done on scene.',
+        '<b>Spinal precautions.</b> Many systems use selective spinal motion restriction now; the sheet still expects you to consider it in the size-up.',
+        '<b>A new patient each run.</b> The steps and what is critical never change; the injuries, the vital signs and what each region shows do, as an examiner’s cases do.',
+        COMMON_NOTE
+      ],
+      draw:function(P){
+        var u = P.uid;
+        nrb(P.lay.breath, u);
+        c.mark.forEach(function(m){ caseMark(P, u, m); });
+        c.find.forEach(function(f){ caseFind(P, f); });
+        el('path', { d:'M206 146 Q240 160 274 146 L282 204 Q240 218 198 204 Z', fill:'#e8c77a', stroke:'#9a7a2e', 'stroke-width':1.6 }, P.lay.neck);
+        badge(P.lay.vitals, 240, 470, c.badge, 'warn');
+      }
+    });
+  }
+  var TRAUMA = traumaDef(TCASES[0], 34);
+
+  /* Medical cases: a responsive adult sitting up, each a different complaint the medical sheet is run on. Oxygen
+     only for hypoxia or distress (SpO2 under 94%: current practice; the notes say so); the field impression and the
+     care are the case's, each one an EMT gives per protocol. o2: oxygen indicated. */
+  var MCASES = [
+    { age:[62, 62], who:'with chest pain for 30 minutes', sum:'chest pain for 30 minutes', o2:true,
+      did:{ scene:'Scene safe; chest pain; one patient.', gi:'Alert, anxious, holding the chest.', airway:'Airway open; breathing fast, SpO₂ 91%: oxygen.',
+        circ:'Radial pulse regular, 104; skin pale and sweaty.', priority:'Chest pain with pale, sweaty skin: priority, transport.',
+        opqrst:'Pressure, center of the chest, into the left arm, 8 of 10, came on at rest.', sample:'No allergies; takes blood pressure pills; no nitroglycerin of their own.',
+        focused:'Lungs clear on both sides; no leg swelling.', vitals:'Pulse 104, BP 152/94, respirations 22, SpO₂ 94% on oxygen.',
+        treat:'Possible heart attack. Aspirin chewed, per protocol, after checking for allergy and bleeding.' },
+      eff:{ scene:'safe; chest pain', gi:'alert, anxious', airway:'SpO2 91%: oxygen on', circ:'pulse 104, pale, sweaty', opqrst:'pressure into the left arm',
+        sample:'takes BP pills', focused:'lungs clear', vitals:'pulse 104, BP 152/94', treat:'aspirin per protocol' },
+      chip:{ airway:'O₂', treat:'Aspirin' },
+      find:[['gi', 240, 40, 'Alert, anxious', 1], ['airway', 300, 250, 'SpO₂ 91%, fast', 1, true], ['circ', 70, 640, 'Pale, sweaty', -1, true], ['circ', 60, 600, 'Radial 104', -1],
+        ['opqrst', 240, 290, 'Pressure, into left arm', -1, true], ['focused', 330, 340, 'Lungs clear', 1], ['treat', 222, 140, 'Aspirin chewed', -1]],
+      mark:[['glow', 'opqrst', 240, 290, 46, 30], ['radiate', 'opqrst', 'M260 300 C320 330 360 380 400 450']], badge:'P 104  BP 152/94  R 22' },
+    { age:[18, 45], who:'with asthma who is short of breath', sum:'asthma attack, short of breath', o2:true,
+      did:{ scene:'Scene safe; trouble breathing; one patient.', gi:'Alert, sitting forward, speaking in short phrases.', airway:'Airway open; breathing fast with wheezes, SpO₂ 89%: oxygen.',
+        circ:'Radial pulse regular, 118; skin pink and dry.', priority:'Respiratory distress, speaking in phrases: priority, transport.',
+        opqrst:'Started an hour ago after mowing the lawn, tight chest, worse lying down, 7 of 10 short of breath.', sample:'Allergic to grass pollen; prescribed albuterol inhaler, two puffs an hour ago with little help.',
+        focused:'Wheezes on both sides; working neck muscles to breathe.', vitals:'Pulse 118, BP 138/86, respirations 28, SpO₂ 93% on oxygen.',
+        treat:'Asthma attack. Assisted with the patient’s own prescribed inhaler, per protocol and medical direction.' },
+      eff:{ scene:'safe; trouble breathing', gi:'short phrases, sitting forward', airway:'SpO2 89%: oxygen on', circ:'pulse 118', opqrst:'after mowing, chest tight',
+        sample:'own inhaler, little help', focused:'wheezes both sides', vitals:'pulse 118, RR 28', treat:'own inhaler, assisted' },
+      chip:{ airway:'O₂', treat:'Inhaler assisted' },
+      find:[['gi', 240, 40, 'Short phrases', 1], ['airway', 300, 250, 'SpO₂ 89%, wheezes', 1, true], ['circ', 70, 640, 'Pink, dry', -1], ['circ', 60, 600, 'Radial 118', -1],
+        ['opqrst', 240, 290, 'Chest tight', -1, true], ['focused', 330, 340, 'Wheezes both sides', 1, true], ['treat', 222, 140, 'Inhaler assisted', -1]],
+      mark:[['glow', 'opqrst', 240, 300, 60, 36]], badge:'P 118  BP 138/86  R 28' },
+    { age:[18, 60], who:'with hives and a swollen face after a bee sting', sum:'bee sting: hives, swollen face', o2:true,
+      did:{ scene:'Scene safe, no more bees; an allergic reaction; one patient.', gi:'Alert, anxious, scratching; face and lips swelling.', airway:'Airway open but voice hoarse; wheezes, SpO₂ 92%: oxygen.',
+        circ:'Radial pulse weak, 124; skin flushed with hives.', priority:'Swelling, wheezes and low blood pressure after a sting: priority, transport now.',
+        opqrst:'Stung on the hand 10 minutes ago; itching, then throat tightness, getting worse fast.', sample:'Allergic to bees; carries an epinephrine auto-injector, not used yet.',
+        focused:'Hives on the chest and arms; wheezes on both sides.', vitals:'Pulse 124, BP 88/56, respirations 26, SpO₂ 94% on oxygen.',
+        treat:'Anaphylaxis. The epinephrine auto-injector into the outer thigh, per protocol.' },
+      eff:{ scene:'safe; allergic reaction', gi:'face and lips swelling', airway:'hoarse, SpO2 92%: oxygen on', circ:'pulse weak, hives', opqrst:'stung 10 min ago',
+        sample:'own auto-injector, unused', focused:'hives, wheezes', vitals:'pulse 124, BP 88/56', treat:'epinephrine per protocol' },
+      chip:{ airway:'O₂', treat:'Epinephrine' },
+      find:[['gi', 240, 40, 'Face swelling', 1, true], ['airway', 300, 250, 'Hoarse, SpO₂ 92%', 1, true], ['circ', 70, 640, 'Hives, flushed', -1, true], ['circ', 60, 600, 'Radial weak', -1, true],
+        ['opqrst', 240, 190, 'Throat tight', -1, true], ['focused', 330, 340, 'Wheezes, hives', 1, true], ['treat', 222, 140, 'Auto-injector given', -1]],
+      mark:[['glow', 'gi', 240, 70, 40, 46], ['glow', 'opqrst', 240, 300, 70, 40]], badge:'P 124  BP 88/56  R 26' },
+    { age:[25, 70], who:'with diabetes who is confused and sweaty', sum:'diabetic, confused and sweaty', o2:false,
+      did:{ scene:'Scene safe; a diabetic acting strangely; one patient.', gi:'Awake but confused, sweaty and shaky; can swallow and follow simple commands.', airway:'Airway open; breathing normal, SpO₂ 97%: no oxygen needed.',
+        circ:'Radial pulse regular, 108; skin pale, cool and sweaty.', priority:'Altered mental status: priority, transport.',
+        opqrst:'A family member says it came on over half an hour, after insulin and no lunch.', sample:'No allergies; takes insulin; last meal was breakfast.',
+        focused:'Mental status: oriented to person only; no weakness on one side; glucose 46 mg/dL by meter.', vitals:'Pulse 108, BP 134/82, respirations 16, SpO₂ 97%.',
+        treat:'Low blood sugar. Oral glucose between the cheek and gum, per protocol, with the airway watched.' },
+      eff:{ scene:'safe; diabetic, confused', gi:'confused, sweaty, can swallow', airway:'SpO2 97%: no oxygen', circ:'pulse 108, sweaty', opqrst:'insulin, no lunch',
+        sample:'takes insulin', focused:'glucose 46', vitals:'pulse 108, BP 134/82', treat:'oral glucose per protocol' },
+      chip:{ airway:'No O₂ needed', treat:'Oral glucose' },
+      miss:{ airway:'Airway and breathing were never assessed (a critical criterion).' },
+      find:[['gi', 240, 40, 'Confused, sweaty', 1, true], ['airway', 300, 250, 'SpO₂ 97%', 1], ['circ', 70, 640, 'Pale, cool, sweaty', -1, true], ['circ', 60, 600, 'Radial 108', -1],
+        ['opqrst', 240, 60, 'Insulin, no lunch', -1], ['focused', 330, 340, 'Glucose 46', 1, true], ['treat', 222, 140, 'Oral glucose', -1]],
+      mark:[], badge:'P 108  BP 134/82  R 16' },
+    { age:[18, 60], who:'with belly pain since last night', sum:'belly pain since last night', o2:false,
+      did:{ scene:'Scene safe; abdominal pain; one patient.', gi:'Alert, guarding the belly, sitting still.', airway:'Airway open; breathing normal, SpO₂ 98%: no oxygen needed.',
+        circ:'Radial pulse regular, 96; skin warm and dry.', priority:'Stable for now: transport without delay, not a priority patient.',
+        opqrst:'Began around the belly button last night, now in the lower right, sharp, worse when walking, 7 of 10.', sample:'No allergies or medications; nausea; last ate yesterday at lunch.',
+        focused:'Tender in the lower right; belly soft elsewhere.', vitals:'Pulse 96, BP 128/80, respirations 18, SpO₂ 98%, temperature 100.6 °F.',
+        treat:'Possible appendicitis. Position of comfort, nothing by mouth, transport.' },
+      eff:{ scene:'safe; belly pain', gi:'alert, guarding', airway:'SpO2 98%: no oxygen', circ:'pulse 96, warm', opqrst:'moved to the lower right',
+        sample:'nausea, nothing taken', focused:'lower right tender', vitals:'pulse 96, BP 128/80', treat:'comfort, nothing by mouth' },
+      chip:{ airway:'No O₂ needed', treat:'Comfort, nothing by mouth', priority:'Transport' },
+      miss:{ airway:'Airway and breathing were never assessed (a critical criterion).' },
+      find:[['gi', 240, 40, 'Alert, guarding', 1], ['airway', 300, 250, 'SpO₂ 98%', 1], ['circ', 70, 640, 'Warm, dry', -1], ['circ', 60, 600, 'Radial 96', -1],
+        ['opqrst', 210, 420, 'Pain, lower right', -1, true], ['focused', 330, 400, 'Soft elsewhere', 1], ['treat', 222, 140, 'Nothing by mouth', -1]],
+      mark:[['glow', 'opqrst', 210, 420, 34, 30]], badge:'P 96  BP 128/80  R 18' },
+    { age:[55, 85], who:'whose speech became slurred an hour ago', sum:'slurred speech for an hour', o2:false,
+      did:{ scene:'Scene safe; possible stroke; one patient.', gi:'Awake, speech slurred, right arm weak.', airway:'Airway open, swallowing well; breathing normal, SpO₂ 96%: no oxygen needed.',
+        circ:'Radial pulse irregular, 88; skin warm and dry.', priority:'Possible stroke inside the treatment window: priority, rapid transport to a stroke center.',
+        opqrst:'A spouse says they were last seen normal at breakfast, an hour ago; it came on suddenly; no headache.', sample:'No allergies; takes blood pressure pills; no injury.',
+        focused:'Face droops on the right; right arm drifts down; speech slurred: positive stroke scale. Glucose normal.', vitals:'Pulse 88 irregular, BP 178/96, respirations 16, SpO₂ 96%.',
+        treat:'Possible stroke. Last known well time noted, stroke center alerted, nothing by mouth, rapid transport per protocol.' },
+      eff:{ scene:'safe; possible stroke', gi:'slurred, right arm weak', airway:'SpO2 96%: no oxygen', circ:'pulse 88, irregular', opqrst:'last normal an hour ago',
+        sample:'takes BP pills', focused:'positive stroke scale', vitals:'pulse 88, BP 178/96', treat:'stroke center alerted' },
+      chip:{ airway:'No O₂ needed', treat:'Stroke alert' },
+      miss:{ airway:'Airway and breathing were never assessed (a critical criterion).' },
+      find:[['gi', 240, 40, 'Slurred speech', 1, true], ['airway', 300, 250, 'SpO₂ 96%', 1], ['circ', 70, 640, 'Warm, dry', -1], ['circ', 60, 600, 'Radial irregular', -1],
+        ['opqrst', 240, 60, 'Last normal 1 h ago', -1, true], ['focused', 150, 340, 'Right arm drifts', -1, true], ['treat', 222, 140, 'Stroke alert', -1]],
+      mark:[], badge:'P 88  BP 178/96  R 16' }
+  ];
+  var MBASE = [
+    { id:'bsi', text:'Take or verbalize BSI / PPE precautions', critical:true, focus:'full', at:[420, 400], did:'Gloves on.' },
+    { id:'scene', text:'Scene size-up: safety, nature of illness, number of patients, more help', critical:true, focus:'full', at:[420, 460], chip:'Scene safe' },
+    { id:'gi', touch:true, text:'General impression, responsiveness, chief complaint, life threats', critical:false, focus:'upper', at:[240, 40] },
+    { id:'airway', touch:true, text:'Airway and breathing: assess; oxygen if indicated', critical:true, focus:'upper', at:[240, 124], miss:'No oxygen for a hypoxic patient (a critical criterion).' },
+    { id:'circ', touch:true, text:'Circulation: pulse, skin, bleeding', critical:false, focus:'upper', at:[60, 640] },
+    { id:'priority', text:'Identify a priority patient; call for transport', critical:true, focus:'upper', at:[420, 520], chip:'Priority: transport', go:true },
+    { id:'opqrst', text:'History of the complaint: OPQRST', critical:false, focus:'upper', at:[420, 580] },
+    { id:'sample', text:'Past history: SAMPLE', critical:false, focus:'upper', at:[420, 620] },
+    { id:'focused', touch:true, text:'Secondary: the body system involved', critical:false, focus:'upper', at:[300, 300] },
+    { id:'vitals', text:'Vital signs', critical:false, focus:'upper', at:[420, 660], chip:'Vitals' },
+    { id:'treat', text:'Field impression, then interventions per protocol', critical:false, focus:'upper', at:[200, 124], miss:'No field impression or interventions named (scored steps; giving a dangerous or wrong one is a critical criterion).' },
+    { id:'reassess', text:'Reassess', critical:false, focus:'upper', at:[420, 700], did:'Every 5 minutes.' },
+    { id:'report', text:'Verbal report to the arriving unit', critical:true, focus:'upper', at:[420, 740], chip:'Report given', did:'Age, complaint, findings, vitals, care given.', miss:'No report to the arriving unit (a critical criterion on the medical sheet).' }
+  ];
+  function medicalDef(c, age){
+    return station({
+      key:'medical', upright:true, match:/assessment.*medical/i, scene:'room', seat:true, caseIx:MCASES.indexOf(c), cases:MCASES.length,
+      intro:'This run’s case: a ' + age + '-year-old ' + c.who + ', sitting up.', summary:c.sum, eff:c.eff,
+      full:[-140, -40, 760, 1110],
+      focus:{ full:[-140, -40, 760, 1110], upper:[-80, -40, 640, 560] },
+      steps:MBASE.map(function(st){ var o = {}; for(var k in st) o[k] = st[k];
+        if(c.did[st.id]) o.did = c.did[st.id]; if(c.chip && c.chip[st.id]) o.chip = c.chip[st.id]; if(c.miss && c.miss[st.id]) o.miss = c.miss[st.id]; return o; }),
+      order:[['airway', 'focused', 'The secondary exam began before airway and breathing were treated (a critical criterion).', 'bad']],
+      notes:[
+        '<b>History or exam first.</b> For a responsive medical patient most programs take the history first; the sheet lets either come first. Verify yours.',
+        '<b>Oxygen.</b> Current practice gives oxygen to a hypoxic patient (SpO₂ under about 94%) or one in distress, not routinely; the sheet fails withholding it when it is needed.',
+        '<b>Medications.</b> What an EMT may give (aspirin, oral glucose, the patient’s own inhaler or auto-injector), and whether it needs online medical direction, depends on the protocol.',
+        '<b>A new patient each run.</b> The steps and what is critical never change; the complaint, the findings and the care do, as an examiner’s cases do.',
+        COMMON_NOTE
+      ],
+      draw:function(P){
+        var u = P.uid;
+        if(c.o2) nrb(P.lay.airway, u);
+        c.mark.forEach(function(m){ caseMark(P, u, m); });
+        c.find.forEach(function(f){ caseFind(P, f); });
+        badge(P.lay.vitals, 240, 470, c.badge, 'warn');
+        badge(P.lay.report, 240, 500, 'Report handed over', 'go');
+      }
+    });
+  }
+  var MEDICAL = medicalDef(MCASES[0], 62);
+  /* A run's patient: a case and an age from the seed (seed 0, or a station with no cases: as written). */
+  function variant(def, seed){
+    if(!def || (def.key !== 'trauma' && def.key !== 'medical')) return def;
+    if(seed == null) seed = 1 + Math.floor(Math.random() * 999999);
+    if(!seed) return def.key === 'trauma' ? TRAUMA : MEDICAL;
+    var r = rngS(seed), C = def.key === 'trauma' ? TCASES : MCASES, c = C[Math.floor(r() * C.length)];
+    return (def.key === 'trauma' ? traumaDef : medicalDef)(c, ageIn(r, c.age));
+  }
 
   var DEFS = [BLEEDING, BVM, LONGBONE, JOINT, SUPINE, SEATED, OXYGEN, AED, TRAUMA, MEDICAL];
 
@@ -1941,7 +2108,8 @@
 
   window.NremtStationPatient = {
     find:function(name){ return DEFS.filter(function(d){ return d.match.test(name); })[0] || null; },
+    variant:variant,
     mount:function(host, def, opts){ return new Patient(host, def, opts); },
-    pure:{ placeTourniquet:placeTourniquet, breath:breath, rateOf:rateOf, DEFS:DEFS, L:L, PX_PER_IN:PX_PER_IN, posePt:posePt }
+    pure:{ placeTourniquet:placeTourniquet, breath:breath, rateOf:rateOf, DEFS:DEFS, TCASES:TCASES, MCASES:MCASES, variant:variant, L:L, PX_PER_IN:PX_PER_IN, posePt:posePt }
   };
 })();

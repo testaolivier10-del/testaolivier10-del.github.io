@@ -247,6 +247,30 @@ async function sweepWidth(w) {
     }
     ok(!errs.length, `${w} ${th}: console errors ${errs.slice(0, 2).join(' | ')}`);
     await browser.close();
+    // Test yourself "On a call" (depth round): a call with its choices, Play where there is a recording, ten answers
+    // with Next on screen under the choices, the round card and New round
+    { const { browser: b2, page: p2, errs: e2 } = await open(w, dark, { noCue: true, q: '#call' });
+      await until(p2, () => !!document.querySelector('.scl-c'));
+      const c0 = await p2.evaluate(() => ({ n: document.querySelectorAll('.scl-c').length, story: document.querySelector('.scl-story').textContent,
+        wide: [...document.querySelectorAll('.scl-c')].every(b => { const r = b.getBoundingClientRect(); return r.height >= 44 && r.right <= innerWidth + 1; }) }));
+      ok(c0.n === 4 && c0.story.length > 20 && c0.wide, `${w} ${th} call: a call with four choices (${JSON.stringify(c0)})`);
+      if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await p2.screenshot({ path: `${SHOTS}/sweep-${w}-${th}-call.png` }); }
+      let played = 0;
+      for (let i = 0; i < 10; i++) {
+        const hasPlay = await p2.evaluate(() => { const b = document.querySelector('.scl-play'); if (b) b.click(); return !!b; });
+        if (hasPlay) { played++; await p2.waitForTimeout(150); }
+        await p2.evaluate(k => document.querySelectorAll('.scl-c')[k % 4].click(), i);
+        await p2.waitForTimeout(60);
+        const r = await p2.evaluate(() => { const n = document.querySelector('.scl-next'), r = n.getBoundingClientRect(); const cue = document.querySelector('.tk2-qcue'), cr = cue && cue.getBoundingClientRect(); return { next: !n.hidden && r.bottom <= innerHeight + 1 && r.top >= 0 && !(cr && cr.width && cr.top < r.bottom && cr.bottom > r.top && cr.left < r.right && cr.right > r.left), fb: document.querySelector('.scl-fb').textContent.length > 10 }; });
+        ok(r.next && r.fb, `${w} ${th} call ${i + 1}: feedback and Next on screen, not under a cue (${JSON.stringify(r)})`);
+        await p2.click('.scl-next'); await p2.waitForTimeout(60);
+      }
+      const end = await p2.evaluate(() => ({ k: document.querySelector('.scl-k').textContent, nb: document.querySelector('.scl-next').textContent }));
+      ok(end.k === 'Round done' && end.nb === 'New round', `${w} ${th} call: round card (${JSON.stringify(end)})`);
+      await p2.click('.scl-next'); await p2.waitForTimeout(60);
+      ok(await p2.evaluate(() => /^Question 1 of 10/.test(document.querySelector('.scl-k').textContent)), `${w} ${th} call: New round`);
+      ok(!e2.length, `${w} ${th} call: console errors ${e2.slice(0, 2).join(' | ')} (played ${played})`);
+      await b2.close(); }
   }
 }
 
