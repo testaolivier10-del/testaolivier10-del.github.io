@@ -598,8 +598,10 @@ four small items). Fixed:
 - New test (tool-content): in every state of every problem no atom of one species is within the two radii of an atom
   of another (every SN1 and aldol condensation state included); isobutyl SN2 only with weak bases; no bracketed group
   written from its far end and no unmerged (CH₃)(CH₃); sn1-secondary out of Practice; no phenol nitration.
-- Checks: tool-content 52 pass; ochem tests and tool-use pass; sweep `--all` at 390 and 1440, light and dark, and the
-  resonance sweep at 390: see the log below. check-site and check-weight pass.
+- Checks: tool-content 52 pass; ochem-* (56) and tool-use (11) pass. Sweep `--all`: 390 light and dark 7,396 states
+  and 88,804 checks each, 1440 light and dark 7,395 states and 88,800 checks each, **0 failures** in all four; resonance
+  sweep at 390: 44 states, 397 checks, 0 failures. check-site, check-weight (mechs 34.1 of 37 KB) and
+  `build-tool-pages --check` pass.
 
 ### Left (depth)
 - The independent tools v2 review.
