@@ -17,7 +17,7 @@
      - on a phone the cause line is at most two rows and keeps one height; no sideways scroll; no console errors;
      - on a first visit the cue is whole and covers no ball, name, picker or Undo.
 
-     node scripts/tools-v2/arrow-pusher-sweep.mjs [widths, comma separated] [--shots dir]
+     node scripts/tools-v2/arrow-pusher-sweep.mjs [widths, comma separated] [--shots dir] [--dark] [--all [--shard i/n] [--ids id,id]] [--only id,id]
 
    Needs Playwright and a Chromium (CHROME or /opt/pw-browsers/chromium-1243/chrome-linux64/chrome). It serves the
    repo itself on a free port and blocks service workers. Exit code 1 on any failure. Not part of CI; run it after any
@@ -48,9 +48,12 @@ async function open(o) {
   page.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   page.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
   await page.route(/supabase|umami|api\.levlprep|polar/, r => r.abort());
+  // the same problems on every run (Draw each step's Mixed and New problem draw at random), and dark with --dark
+  await page.addInitScript((dark) => { let s = 12345; Math.random = () => (s = (s * 16807) % 2147483647) / 2147483647; if (dark) try { localStorage.setItem('nremt_theme', 'dark'); } catch (e) {} }, DARK);
   if (!o.cue) await page.addInitScript(() => { try { localStorage.setItem('tk2c:ochem-ap-push', '1'); } catch (e) {} });
   await page.goto(BASE + '/ochem/tools/arrow-pusher.html' + (o.q || ''), { waitUntil: 'load' });
   await page.waitForTimeout(600);
+  if (DARK && (await page.evaluate(() => document.documentElement.getAttribute('data-theme'))) !== 'dark') fails.push(o.w + ': --dark asked, the page is not dark');
   return { page, errs };
 }
 const shot = (loc, name) => SHOTS ? loc.screenshot({ path: join(SHOTS, name) }) : null;
@@ -90,7 +93,9 @@ const probe = () => {
   // inside each card, no letters on letters and no badge on letters (glyph boxes: cap height, measured width)
   { const svgR = document.querySelector('.ap2-svg').getBoundingClientRect(), vbw = document.querySelector('.ap2-svg').viewBox.baseVal.width || svgR.width, kk = svgR.width / vbw;
     const glyph = q('.rs2-strip .rs2-fal').map(e => { const x = +e.getAttribute('x'), y = +e.getAttribute('y'), fs = +e.getAttribute('font-size'), w = e.getComputedTextLength(); return { t: e.textContent, l: (x - w / 2) * kk, r: (x + w / 2) * kk, t0: (y - fs * 0.72) * kk, b0: (y + fs * 0.04) * kk }; });
-    const badges = q('.rs2-strip .rs2-badge circle').map(e => { const cx = +e.getAttribute('cx'), cy = +e.getAttribute('cy'), r = +e.getAttribute('r'), pv = e.parentNode.previousElementSibling; return { l: (cx - r) * kk, r: (cx + r) * kk, t0: (cy - r) * kk, b0: (cy + r) * kk, own: pv && pv.classList.contains('rs2-fal') ? pv : null }; });
+    // a badge's own letters: the letters of the same atom in the same card (data-k); a bare carbon has none
+    const ownOf = g => { const k = g.getAttribute('data-k'); for (let n = g.previousElementSibling; n && !n.classList.contains('rs2-thumb'); n = n.previousElementSibling) if (n.classList.contains('rs2-fal') && n.getAttribute('data-k') === k) return n; return null; };
+    const badges = q('.rs2-strip .rs2-badge circle').map(e => { const cx = +e.getAttribute('cx'), cy = +e.getAttribute('cy'), r = +e.getAttribute('r'), pv = e.parentNode.previousElementSibling; return { l: (cx - r) * kk, r: (cx + r) * kk, t0: (cy - r) * kk, b0: (cy + r) * kk, own: ownOf(e.parentNode) }; });
     const glyphEl = q('.rs2-strip .rs2-fal');
     const ov = (a, c) => Math.min(a.r, c.r) - Math.max(a.l, c.l) > 0.5 && Math.min(a.b0, c.b0) - Math.max(a.t0, c.t0) > 0.5;
     for (let i = 0; i < glyph.length; i++) { for (let j = i + 1; j < glyph.length; j++) if (ov(glyph[i], glyph[j])) out.push('card letters "' + glyph[i].t + '" and "' + glyph[j].t + '" overlap');
@@ -139,6 +144,8 @@ async function pushArrow(page, ar) {
     if (ar.from.startsWith('bond:')) { const st = v.S.cur, bk = ar.from.slice(5).split('-'), bd = st.bonds.find(x => (x.a === bk[0] && x.b === bk[1]) || (x.a === bk[1] && x.b === bk[0]));
       const key = 'bond:' + bd.a + '-' + bd.b; f = bd.order > 1 ? A.pis[key] : A.bonds[key]; f = { x: f.mx, y: f.my }; }
     else f = A.lps[ar.from][0];
+    // a bond that attacks with one end (a π bond, a shifting σ bond) is grabbed near that end, as a student would
+    if (ar.end && ar.from.startsWith('bond:')) { const bk = ar.from.slice(5).split('-'), e = A.atoms[ar.end], o = A.atoms[bk[0] === ar.end ? bk[1] : bk[0]]; f = { x: e.x + (o.x - e.x) * 0.3, y: e.y + (o.y - e.y) * 0.3 }; }
     let t = ar.to.startsWith('bond:') ? (A.bonds[ar.to] || A.bonds[rev(ar.to)]) : A.atoms[ar.to];
     t = { x: t.mx != null ? t.mx : t.x, y: t.my != null ? t.my : t.y };
     return [r.left + f.x * k, r.top + f.y * k, r.left + t.x * k, r.top + t.y * k];
@@ -153,6 +160,25 @@ async function checkStep(page, what) {
   if (!on) { fails.push(what + ': the pushed arrows did not register (Check is off)'); return false; }
   await page.locator('.ap2-check').click(); return true;
 }
+// a windowed steps row (a long mechanism): tap the end card toward state i until its card is shown
+async function reach(page, i) {
+  for (let g = 0; g < 8 && !(await page.locator(`.rs2-tb[data-i="${i}"]`).count()); g++) {
+    const win = await page.evaluate(() => window.OchemArrowModel.view.S.win);
+    await page.locator(`.rs2-tb[data-i="${i > win.to ? win.to : win.from}"]`).click(); await page.waitForTimeout(200);
+  }
+  if (!(await page.locator(`.rs2-tb[data-i="${i}"]`).count())) { fails.push('state ' + i + ' of ' + (await page.evaluate(() => window.OchemArrowModel.view.S.id)) + ' never came into the row'); return false; }
+  return true;
+}
+// Explore: open a mechanism by id (its type in the picker, then the problem: the pools are too long to step through)
+async function goMech(page, id) {
+  const t = await page.evaluate((id) => { const M = window.OchemArrowModel; return M.mechById(id).typeId; }, id);
+  await page.locator('.rs2-pick select').selectOption(t); await page.waitForTimeout(100);
+  if (!(await page.evaluate((id) => window.OchemArrowModel.view.S.id === id, id))) { await page.evaluate((id) => window.OchemArrowModel.view.open(id), id); await page.waitForTimeout(60); }
+  if (!(await page.evaluate((id) => window.OchemArrowModel.view.S.id === id, id))) fails.push('could not open ' + id);
+}
+const DARK = args.includes('--dark'), ALLX = args.includes('--all'), oi = args.indexOf('--only'), ONLY = oi >= 0 ? args[oi + 1].split(',') : null;
+const shi = args.indexOf('--shard'), SHARD = shi >= 0 ? args[shi + 1].split('/').map(Number) : null;
+const idi = args.indexOf('--ids'), IDS = idi >= 0 ? args[idi + 1].split(',') : null;   // --all limited to these problems
 const part = async (page, v) => { await page.locator('select.ls-pick-sel').selectOption(v); await page.waitForTimeout(220); };
 for (const w of WIDTHS) {
   const h = w <= 430 ? 844 : w <= 820 ? 1024 : w >= 1920 ? 1080 : 900, tag = String(w).padStart(4, '0');
@@ -184,12 +210,48 @@ for (const w of WIDTHS) {
     if (w <= 640) heights.add(r.causeH);
     if (r.share) lo = Math.min(lo, r.share);
   };
-  const MECHS = await page.evaluate(() => window.OchemArrowModel.MECHS.map(m => ({ id: m.id, steps: m.steps })));
+  /* --all: every problem of every pool (some 1,600), in the page: each opened, every state reached, the first arrow
+     of each concerted step held, the same checks at each (--shard i/n takes every n-th problem from the i-th). */
+  if (ALLX) {
+    await page.evaluate('window.__probe = ' + probe.toString());
+    let ids = await page.evaluate(() => window.OchemArrowModel.TYPES.reduce((a, t) => a.concat(t.examples), []));
+    if (SHARD) ids = ids.filter((x, i) => i % SHARD[1] === SHARD[0]);
+    if (IDS) ids = ids.filter(x => IDS.includes(x));
+    for (let i0 = 0; i0 < ids.length; i0 += 25) {
+      const res = await page.evaluate(async (chunk) => {
+        const M = window.OchemArrowModel, v = M.view, out = [];
+        const frame = () => new Promise(r => requestAnimationFrame(r));
+        // one frame (what a person sees: a name the browser enlarged after the first layout is placed again), then wait
+        // while something still moves
+        const settle = async () => { await frame(); for (let k = 0; k < 90 && document.querySelector('.rs2-labs.is-wait, .tk2-cause.is-wait, .rs2-fly *'); k++) await frame(); };
+        for (const id of chunk) {
+          if (!v.open(id)) { out.push([id, ['could not open']]); continue; }
+          await settle(); out.push([id + ' start', window.__probe().out]);
+          const m = M.mechById(id), n = v.S.row.length;
+          for (let i = 1; i < n; i++) { v.go(i); await settle(); if (!M.sameStructure(v.S.cur, v.S.row[i].st)) out.push([id + ' state ' + i, ['not reached']]); out.push([id + ' state ' + i, window.__probe().out]); }
+          for (let s = 0; s < m.steps.length; s++) {
+            if (m.steps[s].length < 2) continue;
+            v.go(s); await settle();
+            const h = v.hold(m.steps[s][0]); await settle();
+            out.push([id + ' step ' + (s + 1) + ' held', h === 'held' ? window.__probe().out : ['the first arrow alone is ' + h]]);
+          }
+        }
+        return out;
+      }, ids.slice(i0, i0 + 25));
+      for (const [what, o] of res) { states++; checks += 12; o.forEach(m => fails.push(`${w} ${what}: ${m}`)); }
+    }
+    console.log(`${w}: --all, ${ids.length} problems`);
+  }
+  /* Every type: its first example (ONLY: the ones named), every state, and each concerted step pushed arrow by arrow
+     with a real mouse (the first arrow held, the step made by the last). */
+  const MECHS = await page.evaluate((ids) => { const M = window.OchemArrowModel; const out = [];
+    (ids || M.TYPES.map(t => t.examples[0])).forEach(id => { const m = M.mechById(id); if (m) out.push({ id: m.id, steps: m.steps }); }); return out; }, ONLY);
   for (const m of MECHS) {
-    await page.locator('.rs2-pick select').selectOption(m.id); await page.waitForTimeout(120);
+    await goMech(page, m.id); await page.waitForTimeout(60);
     await check(`${m.id} start`);
-    const n = await page.locator('.rs2-tb').count();
+    const n = await page.evaluate(() => window.OchemArrowModel.view.S.row.length);
     for (let i = 1; i < n; i++) {
+      if (!(await reach(page, i))) break;
       await page.locator(`.rs2-tb[data-i="${i}"]`).click(); await page.waitForTimeout(80);
       await check(`${m.id} state ${i}`);
       if (i === n - 1) await shot(page.locator('.ap2'), `${tag}-1-${m.id}-${i}.png`);
@@ -197,20 +259,23 @@ for (const w of WIDTHS) {
     // the held push of each step with two arrows: the first arrow alone, then the second completes it
     for (let s = 0; s < m.steps.length; s++) {
       if (m.steps[s].length < 2) continue;
+      if (!(await reach(page, s))) continue;
       await page.locator(`.rs2-tb[data-i="${s}"]`).click(); await page.waitForTimeout(80);
-      await pushArrow(page, { from: m.steps[s][0][0], to: m.steps[s][0][1] });
+      const A0 = m.steps[s][0];
+      await pushArrow(page, { from: A0[0], to: A0[1], end: A0[2] });
       const held = await page.evaluate(() => !!window.OchemArrowModel.view.S.pendingSt);
       checks++; if (!held) fails.push(`${w} ${m.id} step ${s + 1}: the first of two pushes was not held`);
       await check(`${m.id} step ${s + 1} held`);
       if (s === 0 && m.id === 'sn2-bromoethane') await shot(page.locator('.ap2'), `${tag}-2-held.png`);
-      await pushArrow(page, { from: m.steps[s][1][0], to: m.steps[s][1][1] });
+      for (const a of m.steps[s].slice(1)) await pushArrow(page, { from: a[0], to: a[1], end: a[2] });
       const on = await page.evaluate((s) => { const v = window.OchemArrowModel.view; return !v.S.pendingSt && window.OchemArrowModel.sameStructure(v.S.cur, v.S.row[s + 1].st); }, s);
       checks++; if (!on) fails.push(`${w} ${m.id} step ${s + 1}: the two pushes did not make the next state`);
       await check(`${m.id} step ${s + 1} pushed`);
     }
   }
+  if (ONLY) { await page.context().close(); continue; }
   // a push that cannot happen springs back: a carbon with no lone pair dragged onto a hydrogen
-  await page.locator('.rs2-pick select').selectOption('sn2-bromoethane'); await page.waitForTimeout(120);
+  await goMech(page, 'sn2-bromoethane'); await page.waitForTimeout(120);
   {
     const p = await page.evaluate(() => { const v = window.OchemArrowModel.view, A = v.A, r = document.querySelector('.ap2-svg').getBoundingClientRect(), k = r.width / v.L.W; return [r.left + A.atoms.c2.x * k, r.top + A.atoms.c2.y * k, r.left + A.atoms.nucO.x * k, r.top + A.atoms.nucO.y * k]; });
     await page.mouse.click(p[0], p[1]); await page.waitForTimeout(60);
@@ -220,20 +285,25 @@ for (const w of WIDTHS) {
   // Test yourself 1: Draw each step
   await page.getByRole('button', { name: 'Test yourself' }).click(); await page.waitForTimeout(250);
   await part(page, 'chal');
-  const CH = await page.evaluate(() => window.OchemArrowChallenge.CHALLENGES.map(c => ({ id: c.id, steps: c.steps })));
+  /* the seven classic challenges by id, then problems from the library: Mixed (three), and one type's pool (Claisen,
+     the longest), each reached with New problem */
+  const CH = await page.evaluate(() => window.OchemArrowChallenge.CHALLENGES.map(c => ({ id: c.id, steps: c.steps, pool: c.id })));
+  CH.push({ pool: 'mix' }, { pool: 'mix', next: true }, { pool: 'mix', next: true }, { pool: 'type:claisen' }, { pool: 'type:eas', next: true });
   for (const c of CH) {
-    await page.locator('.rs2-pick select').selectOption(c.id); await page.waitForTimeout(150);
+    if (c.next) { await page.locator('.ap2-new').click(); await page.waitForTimeout(150); }
+    else { await page.locator('.rs2-pick select').selectOption(c.pool); await page.waitForTimeout(150); }
+    if (!c.steps) { const d = await page.evaluate(() => { const v = window.OchemArrowModel.view; return { id: v.chal.def.id, steps: v.chal.def.steps }; }); c.id = d.id; c.steps = d.steps; }
     await check(`challenge ${c.id} start`);
     // a wrong check: the second arrow alone (or for a one arrow step, an arrow from the wrong source)
-    const wrong = c.steps[0].length > 1 ? c.steps[0][1] : null;
-    if (wrong) { await pushArrow(page, { from: wrong[0], to: wrong[1] }); await checkStep(page, `${w} challenge ${c.id} wrong`); await page.waitForTimeout(120);
+    const wrong = c.steps[0].length > 1 ? c.steps[0][c.steps[0].length - 1] : null;
+    if (wrong) { await pushArrow(page, { from: wrong[0], to: wrong[1], end: wrong[2] }); await checkStep(page, `${w} challenge ${c.id} wrong`); await page.waitForTimeout(120);
       const say = await page.evaluate(() => document.querySelector('#apChalSay').innerText);
       checks++; if (!/Not this step yet/.test(say)) fails.push(`${w} challenge ${c.id}: a wrong check said "${say.slice(0, 60)}"`);
       await check(`challenge ${c.id} wrong`);
       if (c.id === 'sn2') await shot(page.locator('.ls-root'), `${tag}-3-chal-wrong.png`);
       if (await page.locator('.rs2-undo').isEnabled()) await page.locator('.rs2-undo').click(); await page.waitForTimeout(80); }
     for (let s = 0; s < c.steps.length; s++) {
-      for (const a of c.steps[s]) await pushArrow(page, { from: a[0], to: a[1] });
+      for (const a of c.steps[s]) await pushArrow(page, { from: a[0], to: a[1], end: a[2] });
       if (!(await checkStep(page, `${w} challenge ${c.id} step ${s + 1}`))) break;
       await page.waitForTimeout(150);
       await check(`challenge ${c.id} step ${s + 1} checked`);
@@ -264,7 +334,7 @@ for (const w of WIDTHS) {
   // while it moves, the names and the cause line wait
   {
     const c = await open({ w, h, motion: true });
-    await c.page.locator('.rs2-pick select').selectOption('acetyl-chloride-nu'); await c.page.waitForTimeout(300);
+    await goMech(c.page, 'acetyl-chloride-nu'); await c.page.waitForTimeout(300);
     await c.page.locator('.rs2-tb[data-i="2"]').click(); await c.page.waitForTimeout(450);
     const mid = await c.page.evaluate(() => ({ wait: !!document.querySelector('.tk2-cause.is-wait') && !!document.querySelector('.rs2-labs.is-wait'), fly: document.querySelectorAll('.rs2-fly *').length }));
     states++; checks += 2;
@@ -287,7 +357,7 @@ for (const w of WIDTHS) {
   // "?" opened on a phone (it covers the stage) during a replay: the replay stops on a settled state
   if (w <= 640) {
     const c = await open({ w, h, motion: true });
-    await c.page.locator('.rs2-pick select').selectOption('acetyl-chloride-nu'); await c.page.waitForTimeout(300);
+    await goMech(c.page, 'acetyl-chloride-nu'); await c.page.waitForTimeout(300);
     await c.page.locator('.rs2-tb[data-i="2"]').click(); await c.page.waitForTimeout(400);
     await c.page.locator('.ls-bar button[aria-label*="elp"], .ls-bar .ls-help, .ls-bar button[title*="elp"]').first().click().catch(() => c.page.getByRole('button', { name: /help|reference/i }).first().click());
     await c.page.waitForTimeout(200);
@@ -304,6 +374,6 @@ const uniq = [...new Set(fails)];
 console.log(`states ${states}, checks ${checks}, failures ${uniq.length}`);
 const kinds = {}; uniq.forEach(f => { const k = f.replace(/^\d+ [^:]*: /, '').replace(/".*?"/g, '""').replace(/[-\d.,]+/g, '#'); kinds[k] = (kinds[k] || 0) + 1; });
 console.log(Object.entries(kinds).sort((a, c) => c[1] - a[1]).slice(0, 25).map(([k, n]) => n + ' x ' + k).join('\n'));
-console.log(uniq.slice(0, 60).join('\n'));
+console.log(uniq.slice(0, 400).join('\n'));
 server.close();
 process.exit(uniq.length ? 1 : 0);

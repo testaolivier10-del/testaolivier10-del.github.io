@@ -138,6 +138,27 @@
       take:'Add, then eliminate: C=O opens, then closes and Cl⁻ leaves.', long:'Add, then eliminate: methoxide adds and the C=O opens to the tetrahedral intermediate; then the C=O closes again and pushes out chloride, the best leaving group on that carbon.' }
   ];
   MECHS.forEach(function(m){ if(!m.steps) m.steps = CHALLENGES.filter(function(c){ return c.id === m.chal; })[0].steps; });
+  /* The range (owner 2026-11-30): the library's mechanism types, each with many problems made from templates
+     (arrow-pusher-mechs.js). The five above stay, with their ids, as the first examples of their types. TYPES: the
+     picker's list; each type's examples are mechanism ids, in the order "New molecule" goes through them. */
+  var LIB = window.OchemArrowLibrary || { TYPES: [], PROBLEMS: {}, typeOf: function(){ return null; }, isProblem: function(){ return false; }, get: function(){ return null; } };
+  var TYPES = LIB.TYPES, BUILT = {};
+  MECHS.forEach(function(m){ if(!m.typeId){ var t = LIB.typeOf(m.id); if(t) m.typeId = t.id; } });
+  /* A library problem becomes a mechanism the first time it is asked for (the pools hold some 1,600; building them
+     all would hold up the first picture). */
+  function libMech(id){
+    if(BUILT[id]) return BUILT[id];
+    var p = LIB.isProblem(id) ? LIB.get(id) : null; if(!p) return null;
+    var t = LIB.typeOf(id);
+    var m = BUILT[id] = { id: id, label: t.label, typeId: t.id, names: p.names, tags: p.tags, steps: p.steps, roles: p.roles, pos: p.pos,
+      take: p.take || t.take, long: (p.long ? p.long + ' ' : '') + t.long };
+    MECHS.push(m);
+    return m;
+  }
+  function mechById(id){ for(var i = 0; i < MECHS.length; i++) if(MECHS[i].id === id) return MECHS[i]; return libMech(id); }
+  // every mechanism, the whole library built (the tests and the sweep)
+  function allMechs(){ (LIB.all ? LIB.all() : []).forEach(libMech); return MECHS; }
+  function typeById(id){ for(var i = 0; i < TYPES.length; i++) if(TYPES[i].id === id) return TYPES[i]; return null; }
 
   /* Where a molecule is drawn differently from molecules.js (molecule units). HBr sits next to the CH₂ end of the
      alkene: a π bond attacks with its end nearer the target (chem-core), so the textbook (Markovnikov) arrow is the
@@ -148,7 +169,9 @@
     var st = C.fromMolecule(Mol.get(id)), o = LAYOUT[id];
     if(o) Object.keys(o).forEach(function(k){ if(st.atoms[k]){ st.atoms[k].x = o[k][0]; st.atoms[k].y = o[k][1]; } });
     if(phone == null) phone = PHONE;
-    return phone ? stacked(st) : st;
+    // a library problem whose later states are placed by hand keeps its own layout on a phone too
+    var lm = window.OchemArrowLibrary && window.OchemArrowLibrary.get(id);
+    return phone && !(lm && lm.pos) ? stacked(st) : st;
   }
   /* On a phone (a tall board about 340 by 380 px) two species side by side make a thin band of small atoms: when it
      gains a third or more in scale, the species start one above the other (the left one on top), about a bond and a
@@ -160,6 +183,10 @@
     function bb(keys){ var o = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity }; keys.forEach(function(k){ var a = st.atoms[k]; o.x0 = Math.min(o.x0, a.x); o.x1 = Math.max(o.x1, a.x); o.y0 = Math.min(o.y0, a.y); o.y1 = Math.max(o.y1, a.y); }); return o; }
     var Lb = bondLen(st), m = 70, gap = Lb * 1.2, all = bb(Object.keys(st.atoms)), boxes = fr.map(bb);
     var sw = Math.max.apply(null, boxes.map(function(b){ return b.x1 - b.x0; })), sh = boxes.reduce(function(t, b){ return t + b.y1 - b.y0; }, 0) + gap * (fr.length - 1);
+    /* small species (a proton transfer's H₂O and HBr) reach the board's largest scale with room to spare: the gap
+       grows (to 2.4 bonds at most) to fill the board's height at that scale, so they do not sit as a small knot */
+    var room = 380 / (1.55 * Lb / 56) - m - sh;
+    if(room > 0 && fr.length > 1){ var add = Math.min(room, (Lb * 2.4 - gap) * (fr.length - 1)); gap += add / (fr.length - 1); sh += add; }
     var keep = Math.min(340 / (all.x1 - all.x0 + m), 380 / (all.y1 - all.y0 + m)), stack = Math.min(340 / (sw + m), 380 / (sh + m));
     if(stack < keep * STACK_GAIN) return st;
     var o = C.clone(st), y = all.y0, order = fr.map(function(f, i){ return i; }).sort(function(a, b){ return boxes[a].x0 - boxes[b].x0; });
@@ -175,7 +202,7 @@
   /* ====================================================================== */
   /* The chemistry the picture needs (no page)                               */
   /* ====================================================================== */
-  function arrowsOf(list){ return list.map(function(a){ return { from:a[0], to:a[1] }; }); }
+  function arrowsOf(list){ return list.map(function(a){ var o = { from:a[0], to:a[1] }; if(a[2]) o.end = a[2]; return o; }); }
 
   /* Same atoms, same bonds at the same orders, same lone pairs. */
   function sameStructure(a, b){
@@ -400,7 +427,7 @@
      there, shifted so the part that stays put does not move: a hand drawing beats any automatic one. */
   var recIndex = null;
   function drawnAs(prev, next){
-    if(!recIndex){ recIndex = {}; Object.keys(Mol.ALL || {}).forEach(function(id){ var m = Mol.get(id); if(m && m.atoms) (recIndex[Object.keys(m.atoms).sort().join(',')] = recIndex[Object.keys(m.atoms).sort().join(',')] || []).push(id); }); }
+    if(!recIndex){ recIndex = {}; Object.keys(Mol.ALL || {}).forEach(function(id){ if(LIB.isProblem(id)) return; var m = Mol.get(id); if(m && m.atoms) (recIndex[Object.keys(m.atoms).sort().join(',')] = recIndex[Object.keys(m.atoms).sort().join(',')] || []).push(id); }); }
     var list = recIndex[Object.keys(next.atoms).sort().join(',')] || [];
     for(var i = 0; i < list.length; i++){
       var rs = C.fromMolecule(Mol.get(list[i]));
@@ -419,7 +446,13 @@
   /* The states of a mechanism, from its textbook arrows. */
   function pathOf(m){
     var st = startOf(m.id), out = [{ st: st, name: m.names[0], tag: m.tags[0] }];
-    m.steps.forEach(function(s, i){ st = stepTo(st, arrowsOf(s)); out.push({ st: st, name: m.names[i + 1], tag: m.tags[i + 1], arrows: arrowsOf(s) }); });
+    m.steps.forEach(function(s, i){
+      st = stepTo(st, arrowsOf(s));
+      // atoms a template places by hand in this state (a halonium ring, a new six ring), in the start's frame
+      var hp = m.pos && m.pos[i + 1];
+      if(hp){ var o = {}; Object.keys(hp).forEach(function(k){ o[k] = { x: hp[k][0], y: hp[k][1] }; }); st = withPos(st, o); }
+      out.push({ st: st, name: m.names[i + 1], tag: m.tags[i + 1], arrows: arrowsOf(s) });
+    });
     return out;
   }
 
@@ -441,7 +474,8 @@
           notes.push(subst === 0
             ? { short: 'CH₃⁺: too unstable', pill: true, text: 'That makes a methyl cation. Nothing stabilizes it at all, and it is high enough in energy that reactions simply take another route, which is why there is no SN1 on a methyl halide.' }
             : { short: '1° C⁺: rarely forms', pill: true, text: 'That makes a PRIMARY carbocation. It breaks no rule, but only one alkyl group is donating toward it and the barrier is high enough that primary substrates essentially never ionize. If a mechanism needs this, the mechanism is usually wrong.' });
-        } else if(subst === 2){
+        } else if(subst === 2 && !C.neighbors(after, k).some(function(n){ return after.bonds.some(function(b){ return b.order > 1 && (b.a === n || b.b === n) && b.a !== k && b.b !== k; }); })){
+          // (a benzylic or allylic cation, whose charge a π system next door shares, is not borderline)
           notes.push({ short: '2° C⁺: borderline', text: 'A secondary carbocation: real, but borderline. Whether it forms depends on the solvent and what else is available; a strong nucleophile will usually reach the carbon before it ever ionizes.' });
         }
       }
@@ -507,9 +541,11 @@
   }
   function speciesOf(st){ return C.fragments(st).map(function(f){ return C.formula(st, f); }); }
 
+  // a type's Practice problems: its examples but those kept for Explore (t.exploreOnly)
+  function practiceOf(t){ var x = t.exploreOnly || []; return t.examples.filter(function(id){ return x.indexOf(id) < 0; }); }
   window.OchemArrowModel = { MECHS: MECHS, GROUPS: GROUPS, startOf: startOf, applyArrows: applyArrows, outcome: outcome, completion: completion,
     relax: relax, stepTo: stepTo, pathOf: pathOf, piecesOf: piecesOf, plausibility: plausibility, moveWord: moveWord, sameStructure: sameStructure,
-    arrowsOf: arrowsOf, speciesOf: speciesOf, bondLen: bondLen };
+    arrowsOf: arrowsOf, speciesOf: speciesOf, bondLen: bondLen, TYPES: TYPES, mechById: mechById, typeById: typeById, allMechs: allMechs, practiceOf: practiceOf };
 
   /* ====================================================================== */
   /* Check yourself (the old quiz, unchanged: slug arrow-pusher, ids "<molecule>:fc:<atom>" and ":ec:")       */
@@ -617,7 +653,7 @@
   var boards = { explore: blank('explore'), any: blank('any'), chal: blank('chal') };
   var S = boards.explore;
   var MODE = { mode: 'explore', part: null };
-  var chal = { def: null, i: 0, wrong: 0, verdict: null, shown: 0, states: [], marks: null, showTarget: false };
+  var chal = { pool: 'mix', def: null, i: 0, wrong: 0, verdict: null, shown: 0, states: [], marks: null, showTarget: false };
   var built = null;   // a molecule from Build your own: { st, name, text }
 
   /* ---- the stage */
@@ -639,9 +675,16 @@
   hit.setAttribute('aria-roledescription', 'electron pushing board');
   layer.el.appendChild(hit);
   // the picker and Undo, quiet, on the picture
+  var pickRow = mk('div', 'ap2-pickrow');
   var pick = mk('label', 'rs2-pick', '<span>Mechanism</span><select aria-label="Mechanism"></select>');
-  layer.el.appendChild(pick);
+  pickRow.appendChild(pick);
+  layer.el.appendChild(pickRow);
   var sel = pick.querySelector('select');
+  /* "New molecule" (Explore): the next example of the same mechanism type; "New problem" (Draw each step): another
+     problem from the chosen practice pool. The picker never moves when it is pressed. */
+  var newBtn = mk('button', 'ap2-new', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg><span>New molecule</span>');
+  newBtn.type = 'button';
+  pickRow.appendChild(newBtn);
   var undoBtn = mk('button', 'rs2-undo', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span>');
   undoBtn.type = 'button'; undoBtn.setAttribute('aria-label', 'Undo the last push');
   layer.el.appendChild(undoBtn);
@@ -663,16 +706,30 @@
 
   function picksHtml(){
     function opt(v, l){ return '<option value="' + esc(v) + '">' + esc(l) + '</option>'; }
-    if(S.ctx === 'explore') return MECHS.map(function(m){ return opt(m.id, m.label); }).join('');
-    if(S.ctx === 'chal') return CHALLENGES.map(function(c){ return opt(c.id, c.label + (c.steps.length > 1 ? ', ' + c.steps.length + ' steps' : '')); }).join('');
+    function byGroup(val){
+      var gs = [], out = '';
+      TYPES.forEach(function(t){ if(gs.indexOf(t.group) < 0) gs.push(t.group); });
+      gs.forEach(function(g){ out += '<optgroup label="' + esc(g) + '">' + TYPES.filter(function(t){ return t.group === g; }).map(function(t){ return opt(val(t), t.label); }).join('') + '</optgroup>'; });
+      return out;
+    }
+    if(S.ctx === 'explore') return byGroup(function(t){ return t.id; });
+    if(S.ctx === 'chal') return opt('mix', 'Mixed: all ' + TYPES.length + ' types') + byGroup(function(t){ return 'type:' + t.id; }) +
+      '<optgroup label="Classic challenges">' + CHALLENGES.map(function(c){ return opt(c.id, c.label + (c.steps.length > 1 ? ', ' + c.steps.length + ' steps' : '')); }).join('') + '</optgroup>';
     return GROUPS.map(function(g){ return '<optgroup label="' + esc(g.label) + '">' + g.picks.map(function(p){ return opt(p.id, p.label); }).join('') + '</optgroup>'; }).join('') +
       (built ? '<optgroup label="Yours">' + opt('__built', built.name) + '</optgroup>' : '');
   }
   function syncPicker(){
-    var lab = S.ctx === 'explore' ? 'Mechanism' : S.ctx === 'chal' ? 'Challenge' : 'Molecule';
+    var lab = S.ctx === 'explore' ? 'Mechanism' : S.ctx === 'chal' ? 'Practice' : 'Molecule';
     pick.querySelector('span').textContent = lab; sel.setAttribute('aria-label', lab);
     sel.innerHTML = picksHtml();
-    sel.value = S.id || '';
+    sel.value = S.ctx === 'explore' ? (S.mech && S.mech.typeId) || '' : S.ctx === 'chal' ? chal.pool || '' : S.id || '';
+    // New molecule (Explore) and New problem (Draw each step); Any molecule has no such list
+    newBtn.hidden = S.ctx === 'any';
+    var many = S.ctx === 'explore' ? (S.mech && typeById(S.mech.typeId) ? typeById(S.mech.typeId).examples.length : 1) : poolOf(chal.pool).length;
+    newBtn.querySelector('span').textContent = S.ctx === 'chal' ? 'New problem' : 'New molecule';
+    newBtn.disabled = many < 2;
+    var i = S.ctx === 'explore' && S.mech && typeById(S.mech.typeId) ? typeById(S.mech.typeId).examples.indexOf(S.mech.id) : -1;
+    newBtn.setAttribute('aria-label', S.ctx === 'chal' ? 'New problem (' + many + ' in this set)' : 'New molecule' + (i >= 0 ? ' (this is ' + (i + 1) + ' of ' + many + ')' : ''));
   }
 
   /* ====================================================================== */
@@ -766,7 +823,7 @@
     var st = C.clone(st0), Lb = bondLen(st0);
     var big = full.filter(function(f){ return heavyOf(f).filter(function(k){ return st0.atoms[k].el !== 'H'; }).length > 2; });
     var ions = full.filter(function(f){ return big.indexOf(f) < 0 && f.some(function(k){ return st0.atoms[k].el && C.formalCharge(st0, k) !== 0; }); });
-    if(big.length && ions.length){
+    if(big.length && ions.length && full.length === 2){
       var mb = bb(st0, [].concat.apply([], big.map(heavyOf))), ny = (mb.y0 + mb.y1) / 2, nr = mb.x1 + Lb * 1.1, nl = mb.x0 - Lb * 1.1;
       // only an ion above or below the rest moves (one already beside it, as hydroxide before SN2, stays where it is)
       // beside it, or (when that makes a narrow card draw everything smaller) under its far corner, a bond and a half below
@@ -800,28 +857,94 @@
   }
   // a card's small drawing, kept per state and card size (drawn again only when either changes)
   var cardCache = new WeakMap();
-  function cardHtml(st, inner, room){
-    var key = [inner.x, inner.y, inner.w, inner.h].map(Math.round).join(','), c = cardCache.get(st);
+  var CARD_MIN = 20;
+  /* condensed formulas from a state's name ("CH₃COCH₂COOEt"), matched to the species they name by their atoms */
+  var SUBN = { '₀': 0, '₁': 1, '₂': 2, '₃': 3, '₄': 4, '₅': 5, '₆': 6, '₇': 7, '₈': 8, '₉': 9 };
+  function countsOf(t){
+    t = t.replace(/Et/g, 'C₂H₅').replace(/Me/g, 'CH₃').replace(/[–=≡\s]/g, '');
+    var i = 0, q = 0;
+    function num(){ var n = ''; while(i < t.length && SUBN[t[i]] !== undefined) n += SUBN[t[i++]]; return n ? +n : 1; }
+    function grp(){ var c = {}; while(i < t.length){ var ch = t[i];
+      if(ch === '('){ i++; var g = grp(); i++; var n = num(); for(var k in g) c[k] = (c[k] || 0) + g[k] * n; continue; }
+      if(ch === ')') return c;
+      if(ch === '⁺' || ch === '⁻'){ q += ch === '⁺' ? 1 : -1; i++; continue; }
+      var m = /^[A-Z][a-z]?/.exec(t.slice(i)); if(!m) return null;
+      i += m[0].length; var nn = num(); c[m[0]] = (c[m[0]] || 0) + nn; } return c; }
+    var c = grp(); if(!c) return null;
+    return Object.keys(c).sort().map(function(k){ return k + c[k]; }).join('') + '|' + q;
+  }
+  function cardText(st, inner, name){
+    var toks = String(name || '').split(' + ').map(function(t){ return t.replace(/^\d+ /, ''); }).filter(function(t){ return !/[a-z]{3,}/.test(t); });
+    var keys = toks.map(function(t){ try{ return countsOf(t); }catch(e){ return null; } });
+    var fr = C.fragments(st).map(function(f){ var x = 0; f.forEach(function(k){ x += st.atoms[k].x; }); var hill = C.formula(st, f), kk = countsOf(hill), j = kk ? keys.indexOf(kk) : -1;
+      return { t: j >= 0 && toks[j].length * 8.2 <= inner.w ? toks[j] : hill, x: x / f.length }; })
+      .sort(function(a, b){ return a.x - b.x; });
+    var lh = Math.min(19, (inner.h - 4) / fr.length), fsz = Math.max(11, Math.min(14, lh * 0.78));
+    var wide = Math.max.apply(null, fr.map(function(f){ return f.t.length; }));
+    fsz = Math.max(11, Math.min(fsz, inner.w / (wide * 0.74)));
+    var y0 = inner.y + inner.h / 2 - lh * (fr.length - 1) / 2;
+    return fr.map(function(f, i){ return '<text class="rs2-fal ap2-ftext" x="' + f1(inner.x + inner.w / 2) + '" y="' + f1(y0 + i * lh + fsz * 0.36) + '" font-size="' + f1(fsz) + '" text-anchor="middle">' + esc(f.t) + '</text>'; }).join('');
+  }
+  /* A row whose scenes are too big to draw readably in its cards (a bond under CARD_MIN px in any card: Claisen, EAS
+     or a Michael addition on a phone) is written instead, every card alike: each species' formula on its own line (the
+     formulas the board's names use), in board order. The cards still tap to their states. */
+  function cardFit(st, inner){ var fs = cardSt(st, inner); return { fs: fs, T: PB.fitFlat(fs, fs, inner, { cap: 1.0, groups: true }) }; }
+  // (also when a drawing would leave the second line of a double bond too short to see, under 6.5 px)
+  function shortPi(html){ var re = /class="rs2-fpi" x1="([-\d.]+)" y1="([-\d.]+)" x2="([-\d.]+)" y2="([-\d.]+)"/g, m; while((m = re.exec(html))) if(Math.hypot(m[3] - m[1], m[4] - m[2]) < 6.5) return true; return false; }
+  /* (or when its letters or charge badges would crowd: letters touching, a badge under 2.3 px from a letter, nearer
+     another atom's letters than its own, or between two letters, where it could be read as either one's) */
+  function crowded(html){
+    var G = [], Bg = [], m, re = /<text class="rs2-fal" data-k="([^"]*)" x="([-\d.]+)" y="([-\d.]+)" font-size="([\d.]+)"[^>]*>([^<]*)<\/text>/g;
+    while((m = re.exec(html))){ var fs = +m[4], t = m[5].replace(/&amp;/g, '&'), w = 0; for(var i = 0; i < t.length; i++) w += /[₀-₉⁺⁻]/.test(t[i]) ? 0.52 : /[MW]/.test(t[i]) ? 0.95 : /[a-z]/.test(t[i]) ? 0.6 : 0.85;
+      w *= fs; G.push({ k: m[1], x: +m[2], y: +m[3] - fs * 0.34, l: +m[2] - w / 2, r: +m[2] + w / 2, t: +m[3] - fs * 0.74, b: +m[3] + fs * 0.06 }); }
+    var rb = /<g class="rs2-badge[^"]*" data-k="([^"]*)"><circle cx="([-\d.]+)" cy="([-\d.]+)" r="([\d.]+)"/g;
+    while((m = rb.exec(html))) Bg.push({ k: m[1], x: +m[2], y: +m[3], r: +m[4] });
+    function gap(a, c){ return Math.max(c.l - a.r, a.l - c.r, c.t - a.b, a.t - c.b); }
+    for(var i = 0; i < G.length; i++) for(var j = i + 1; j < G.length; j++) if(gap(G[i], G[j]) < 0.8) return true;
+    return Bg.some(function(b){
+      var bx = { l: b.x - b.r, r: b.x + b.r, t: b.y - b.r, b: b.y + b.r };
+      if(G.some(function(g){ return gap(g, bx) < 2.3; })) return true;
+      var ds = G.map(function(g){ return Math.hypot(b.x - g.x, b.y - g.y); }), own = -1;
+      G.forEach(function(g, i){ if(g.k === b.k) own = i; });
+      if(own >= 0 && ds.some(function(d, i){ return i !== own && d < ds[own] + 2.5; })) return true;
+      var dmin = Math.min.apply(null, ds.concat([Infinity]));
+      for(var i = 0; i < G.length; i++) for(var j = i + 1; j < G.length; j++){
+        var A = G[i], Z = G[j], dx = Z.x - A.x, dy = Z.y - A.y, L2 = dx * dx + dy * dy, L = Math.sqrt(L2); if(L > b.r * 7.5) continue;
+        var tt = ((b.x - A.x) * dx + (b.y - A.y) * dy) / L2, perp = Math.abs((b.x - A.x) * dy - (b.y - A.y) * dx) / L, dA = ds[i], dZ = ds[j];
+        if(tt > 0.18 && tt < 0.82 && perp < b.r * 1.1 && Math.min(dA, dZ) <= dmin + 0.8 && Math.max(dA, dZ) < Math.min(dA, dZ) * 1.4) return true;
+      }
+      return false;
+    });
+  }
+  function rowAsText(inner, room){ return S.row.some(function(r){ if(!r.st) return false; var f = cardFit(r.st, inner); if(bondLen(f.fs) * f.T.s < CARD_MIN) return true; var h = PB.drawFlat(f.fs, f.T, room, { groups: true, clear: true }); return shortPi(h) || crowded(h); }); }
+  function cardHtml(st, inner, room, asText, name){
+    var key = [inner.x, inner.y, inner.w, inner.h, asText ? 1 : 0].map(Math.round).join(','), c = cardCache.get(st);
     if(c && c.key === key) return c.html;
-    var fs = cardSt(st, inner), html = PB.drawFlat(fs, PB.fitFlat(fs, fs, inner, { cap: 1.0, groups: true }), room, { groups: true, clear: true });
+    var f = cardFit(st, inner), html = asText ? cardText(f.fs, inner, name) : PB.drawFlat(f.fs, f.T, room, { groups: true, clear: true });
     cardCache.set(st, { key: key, html: html });
     return html;
   }
   function paintStrip(){
     thumbBoxes = [];
-    var n = S.row.length, gap = L.phone ? 10 : 30, st = L.strip, headH = L.phone ? 16 : 22, tagH = L.phone ? 19 : 24;
-    if(!n){ G.strip.innerHTML = ''; thumbsEl.innerHTML = ''; return; }
+    var all = S.row.length, gap = L.phone ? 10 : 30, st = L.strip, headH = L.phone ? 16 : 22, tagH = L.phone ? 19 : 24;
+    if(!all){ G.strip.innerHTML = ''; thumbsEl.innerHTML = ''; return; }
+    /* A mechanism longer than the row has room for (more than 3 states on a phone, 4 or 5 wider) shows the states
+       around the one on the board; a tap on an end card moves the window, so every state can be reached. */
+    var now = rowNow(), cap = L.phone ? 3 : st.w >= 900 ? 5 : 4, n = Math.min(all, cap);
+    var ws = all > cap ? Math.max(0, Math.min(all - cap, (now >= 0 ? now : S.ws || 0) - Math.floor(cap / 2))) : 0;
+    if(now >= 0 || all <= cap) S.ws = ws;
+    S.win = { from: ws, to: ws + n - 1, all: all };
     var w = Math.min(L.phone ? 150 : 230, (st.w - gap * (n - 1)) / n), x0 = st.x + (st.w - (w * n + gap * (n - 1))) / 2;
-    var now = rowNow(), h = '', btn = '';
-    S.row.forEach(function(r, i){
-      var bx = x0 + i * (w + gap), by = st.y + headH, bh = st.h - headH, on = i === now;
+    var h = '', btn = '', asText = null;
+    S.row.slice(ws, ws + n).forEach(function(r, j){
+      var i = ws + j, bx = x0 + j * (w + gap), by = st.y + headH, bh = st.h - headH, on = i === now;
       var hid = !r.st || r.hidden;
       var room = { x: bx + 2, y: by + 2, w: w - 4, h: bh - 6 - tagH }, pad = L.phone ? 2 : 6;
       var inner = { x: room.x + pad, y: room.y + pad, w: room.w - pad * 2, h: room.h - pad * 2 };
       h += '<rect class="rs2-thumb' + (on ? ' is-on' : '') + (hid ? ' is-hid' : '') + '" x="' + f1(bx) + '" y="' + f1(by) + '" width="' + f1(w) + '" height="' + f1(bh) + '" rx="12"/>';
       if(hid) h += '<text class="rs2-q" x="' + f1(bx + w / 2) + '" y="' + f1(by + (bh - tagH) / 2 + 10) + '" font-size="26" text-anchor="middle">?</text>';
-      else h += cardHtml(r.st, inner, room);
-      if(i < n - 1){
+      else { if(asText === null) asText = rowAsText(inner, room); h += cardHtml(r.st, inner, room, asText, r.name); }
+      if(j < n - 1){
         var ax = bx + w + 4, ay = by + (bh - tagH) / 2, al = gap - 8;
         h += '<path class="ap2-next" d="M' + f1(ax) + ' ' + f1(ay) + 'h' + f1(al - 5) + '"/><path class="ap2-nexth" d="M' + f1(ax + al) + ' ' + f1(ay) + 'l-6 -4.5v9z"/>';
       }
@@ -838,7 +961,7 @@
      (nucleophile, electrophile, leaving group), each species once a step has split or joined them, an atom's count
      when it is over its octet. Each goes in the first spot clear of every ball, badge, name and control. */
   var ROLE = { 'nucleophile': 'Nucleophile', 'electrophile': 'Electrophile', 'leaving-group': 'Leaving group', 'pi-nucleophile': 'Nucleophile', 'acidic-h': 'Acidic H' };
-  var labs = [];
+  var labs = [], labTok = 0;
   function boardNames(){
     var st = shown(), out = [];
     if(!st || !mainA) return out;
@@ -862,7 +985,8 @@
   }
   function placeLabels(){
     var out = [];
-    out.push({ t: S.ctx === 'any' ? 'Your steps' : S.ctx === 'chal' ? 'Steps to the target' : 'Mechanism steps', cls: 'is-sub', x: L.strip.x + L.strip.w / 2, y: L.strip.y + (L.phone ? 7 : 10) });
+    var wn = S.win && S.win.all > S.win.to - S.win.from + 1 ? ', ' + (S.win.from + 1) + '–' + (S.win.to + 1) + ' of ' + S.win.all : '';
+    out.push({ t: (S.ctx === 'any' ? 'Your steps' : S.ctx === 'chal' ? 'Steps to the target' : 'Mechanism steps') + wn, cls: 'is-sub', x: L.strip.x + L.strip.w / 2, y: L.strip.y + (L.phone ? 7 : 10) });
     thumbBoxes.forEach(function(b){ out.push({ t: b.r.tag, cls: 'is-tag is-' + (b.r.tag === 'product' || b.r.tag === 'target' ? 'product' : b.r.tag === 'start' ? 'start' : 'inter') + (b.on ? ' is-on' : ''), x: b.x + b.w / 2, y: b.y + b.h - (L.phone ? 9 : 10) }); });
     var names = boardNames();
     labs = out.concat(names);
@@ -880,7 +1004,7 @@
     Object.keys(mainA.lps).forEach(function(k){ mainA.lps[k].forEach(function(l){ boxes.push({ l: l.x - es, t: l.y - es, r: l.x + es, b: l.y + es }); }); });
     Object.keys(mainA.bonds).forEach(function(k){ var b = mainA.bonds[k]; segs.push([b.x1, b.y1, b.x2, b.y2]); var pi = mainA.pis[k]; var bd = shown().bonds.filter(function(x){ return PB.bondKey(x) === k; })[0]; if(pi && bd && bd.order > 1) segs.push([pi.x1, pi.y1, pi.x2, pi.y2]); });
     [].forEach.call(svg.querySelectorAll('.rs2-ui .rs2-oct, .rs2-arrows path'), function(n){ boxes.push(rel(n.getBoundingClientRect())); });
-    [sel, undoBtn].concat([].slice.call(layer.el.querySelectorAll('.tk2-cue'))).forEach(function(n){ if(n.getClientRects().length) boxes.push(rel(n.getBoundingClientRect())); });
+    [sel, undoBtn, newBtn].concat([].slice.call(layer.el.querySelectorAll('.tk2-cue'))).forEach(function(n){ if(n.getClientRects().length) boxes.push(rel(n.getBoundingClientRect())); });
     for(var o = 0; o < out.length; o++) boxes.push(rel(els[o].getBoundingClientRect()));
     function free(x, y, w, h){
       var r = { l: x - w / 2, r: x + w / 2, t: y - h / 2, b: y + h / 2 };
@@ -890,7 +1014,19 @@
         for(var m = 0; m <= n; m++){ var px = sg[0] + (sg[2] - sg[0]) * m / n, py = sg[1] + (sg[3] - sg[1]) * m / n; if(px > r.l - 3 && px < r.r + 3 && py > r.t - 3 && py < r.b + 3) return false; } }
       return true;
     }
-    var sizes = names.map(function(l, i){ var e = els[out.length + i]; return { w: e.offsetWidth, h: e.offsetHeight }; });
+    // (a little wider than measured: a name's text can render a few per cent larger after the first layout)
+    var sizes = names.map(function(l, i){ var e = els[out.length + i]; return { w: e.offsetWidth * 1.06 + 2, h: e.offsetHeight + 1 }; });
+    /* A phone browser can enlarge small text after the first layout (text autosizing: 11.5 px names became 12 px), so
+       a name measured now may grow a few px into a ball: the next frame measures again and places the names again if
+       any grew. */
+    if(window.requestAnimationFrame){
+      var tok = ++labTok;
+      requestAnimationFrame(function(){
+        if(tok !== labTok) return;
+        var grew = names.some(function(l, i){ var e = labsEl.children[out.length + i]; return e && (e.offsetWidth > sizes[i].w || e.offsetHeight > sizes[i].h); });
+        if(grew && labsEl.children.length === out.length + names.length) placeLabels();
+      });
+    }
     names.forEach(function(l, i){
       var e = els[out.length + i], tries = [], z = sizes[i];
       if(l.atom){
@@ -929,7 +1065,7 @@
     } else { paintStrip(); placeLabels(); }
     undoBtn.disabled = !S.pending.length && !S.hist.length;
     drawn = true;
-    view.L = L; view.A = mainA; view.S = S; view.T = mainT;
+    view.L = L; view.A = mainA; view.S = S; view.T = mainT; view.chal = chal;
   }
   function placeHit(){
     var b = L.main;
@@ -1289,9 +1425,16 @@
     goTo(+b.getAttribute('data-i'));
   });
   undoBtn.addEventListener('click', undo);
+  newBtn.addEventListener('click', function(){
+    hideCue(false);
+    if(S.ctx === 'explore'){
+      var t = S.mech && typeById(S.mech.typeId); if(!t) return;
+      loadMech(mechById(t.examples[(t.examples.indexOf(S.mech.id) + 1) % t.examples.length]));
+    } else if(S.ctx === 'chal') startChal(drawFrom(chal.pool));
+  });
   sel.addEventListener('change', function(){
-    if(S.ctx === 'explore'){ var m = MECHS.filter(function(x){ return x.id === sel.value; })[0]; if(m) loadMech(m); }
-    else if(S.ctx === 'chal'){ var c = CHALLENGES.filter(function(x){ return x.id === sel.value; })[0]; if(c) startChal(c); }
+    if(S.ctx === 'explore'){ var t = typeById(sel.value); if(t) loadMech(mechById(lastOf[t.id] || t.examples[0])); }
+    else if(S.ctx === 'chal'){ var c = CHALLENGES.filter(function(x){ return x.id === sel.value; })[0]; chal.pool = sel.value; startChal(c || drawFrom(sel.value)); }
     else if(sel.value === '__built' && built) loadAny(null);
     else { var p = ALL.filter(function(x){ return x.id === sel.value; })[0]; if(p) loadAny(p); }
   });
@@ -1367,8 +1510,9 @@
     cancelRuns(); tapSrc = null; kb.phase = 'src';
     S.id = id; S.name = name; S.start = st; S.cur = st; S.pending = []; S.pendingSt = null; S.hist = []; S.took = false; S.lastWhy = null; S.notes = [];
   }
+  var lastOf = {};   // the example last shown, per type (picking the type again comes back to it)
   function loadMech(m){
-    S = boards.explore; S.mech = m;
+    S = boards.explore; S.mech = m; if(m.typeId) lastOf[m.typeId] = m.id;
     reset(Mol.get(m.id).name, startOf(m.id), m.id);
     S.row = pathOf(m); S.cur = S.start = S.row[0].st;
     after();
@@ -1447,7 +1591,7 @@
     var r = { left: r0.left - 4, right: r0.right + 4, top: r0.top - 4, bottom: r0.bottom + 4 };
     sc += (Math.max(0, s.left + 2 - r.left) + Math.max(0, r.right - s.right + 2) + Math.max(0, s.top + 2 - r.top) + Math.max(0, r.bottom - s.bottom + 2)) * 1000;
     // the names on the board make way for the cue (they are placed again around it); the row's names do not
-    var things = [].slice.call(svg.querySelectorAll('.rs2-mainA .rs2-ball, .rs2-mainA .rs2-badge circle, .rs2-mainA .rs2-lp, .rs2-thumb')).concat([].slice.call(labsEl.children).filter(function(x){ return !x.hidden && !/is-role|is-sp/.test(x.className); }), [sel, undoBtn]);
+    var things = [].slice.call(svg.querySelectorAll('.rs2-mainA .rs2-ball, .rs2-mainA .rs2-badge circle, .rs2-mainA .rs2-lp, .rs2-thumb')).concat([].slice.call(labsEl.children).filter(function(x){ return !x.hidden && !/is-role|is-sp/.test(x.className); }), [sel, undoBtn, newBtn]);
     things.forEach(function(t){
       var q = t.getBoundingClientRect();
       // the pairs of the atom the cue points at are meant to be next to it
@@ -1481,12 +1625,22 @@
       '<p><span class="rs2-sw is-warn"></span><b>Amber ring:</b> an atom past its octet, with its electron count ("10 e⁻" on carbon, "4 e⁻" on hydrogen). The push is held: in the same step a bond to that atom has to break (draw the second arrow). That is how a one step mechanism such as SN2 or a proton transfer is drawn.</p>' +
       '<p><b>A push that cannot happen springs back</b> (red), with the reason: an atom with no lone pair cannot give one; electrons move only along bonds that connect; a bond has one pair to give. A push that is legal but rarely happens (a primary carbocation, hydroxide leaving) is made, with a note.</p>' +
       '<p><b>The atoms move</b> when a step joins or splits species: a group that has broken away drifts off, a new bond pulls its partner in. Positions are a sketch, not geometry: no angles change, so the backside attack and inversion of an SN2 are not drawn.</p>' +
-      '<p><b>The steps row</b> shows this mechanism’s states, start to product, from the textbook arrows. Tap one to watch its arrows. Pushes of your own that reach a state light its card.</p>' +
+      '<p><b>The steps row</b> shows this mechanism’s states, start to product, from the textbook arrows. Tap one to watch its arrows. Pushes of your own that reach a state light its card. A long mechanism shows the states around the one on the board (“2–4 of 5” in the heading): tap the first or last card to move along.</p>' +
       '<p>The balls and their sizes are a model, not to scale. A ball marked CH₃ stands for the whole group.</p>' +
     '</div></details>' +
+    '<details class="tool-more"><summary>What this tool covers</summary><div class="ap2-ref-p" id="apCover"></div></details>' +
     '<details class="tool-more"><summary>Using the keyboard</summary><p class="ap2-ref-p">On the picture, the arrow keys go through what can move (lone pairs, π bonds, then bonds) and Enter picks one; the arrow keys then go through where it can go and Enter pushes. Esc cancels; Backspace undoes.</p></details>' +
     '<details class="tool-more" id="apBuildBox"><summary>Build your own</summary><div id="apBuilder"></div><div id="apBuildMsg"></div><div id="apSend"></div></details>');
 
+  /* What this tool covers: every type, with its number of problems, and what it leaves out */
+  (function(){
+    var el = ref.querySelector('#apCover'); if(!el) return;
+    var gs = []; TYPES.forEach(function(t){ if(gs.indexOf(t.group) < 0) gs.push(t.group); });
+    var n = TYPES.reduce(function(a, t){ return a + t.examples.length; }, 0);
+    el.innerHTML = '<p>' + TYPES.length + ' mechanism types, ' + n + ' problems. Pick a type under Mechanism; New molecule shows the same mechanism on another molecule or reagent. Test yourself, Draw each step, draws from all of them.</p>' +
+      gs.map(function(g){ return '<p><b>' + esc(g) + ':</b> ' + TYPES.filter(function(t){ return t.group === g; }).map(function(t){ return esc(t.label) + ' (' + t.examples.length + ')'; }).join(', ') + '.</p>'; }).join('') +
+      '<p><b>Not here:</b> radical mechanisms (a fishhook arrow moves one electron; this board moves pairs), and mechanisms whose reagents hold metals the board cannot draw as atoms (oxymercuration, hydroboration, ozonolysis). Where a textbook leaves the metal out, so does this: H⁻ stands for NaBH₄ or LiAlH₄, and CH₃⁻, CH₃CH₂⁻ and C₆H₅⁻ for Grignard reagents. Tosylates are not drawn as leaving groups (the board draws OTs as one group).</p>';
+  })();
   /* "?" is filled after the frame (it is behind a button; the formal charge table and the 3D link need a little work) */
   var refT = 0;
   function refLater(){ if(refT) return; var idle = window.requestIdleCallback || function(f){ return setTimeout(f, 120); }; refT = idle(function(){ refT = 0; refNow(); }, { timeout: 600 }); }
@@ -1572,15 +1726,54 @@
   tgtBtn.addEventListener('click', function(){ chal.showTarget = !chal.showTarget; chalRow(); paintAll(); chalPanel(); });
   againBtn.addEventListener('click', function(){ startChal(chal.def); });
 
+  /* Practice pools for Draw each step: 'mix' (every type), 'type:<id>' (one type's problems) or a classic challenge's
+     id. Mixed picks a type first, then one of its problems, so a type with many problems (SN2) does not crowd out the
+     rest; a new problem is never the one just shown. */
+  function poolOf(pool){
+    if(!pool || pool === 'mix') return TYPES.reduce(function(a, t){ return a.concat(practiceOf(t)); }, []);
+    if(pool.indexOf('type:') === 0){ var t = typeById(pool.slice(5)); return t ? practiceOf(t) : []; }
+    return [pool];
+  }
+  function pickOne(list, not){ var l = list.filter(function(x){ return x !== not; }); if(!l.length) l = list; return l[Math.floor(Math.random() * l.length)]; }
+  /* Each type keeps a shuffled deck of its problems: New problem deals the next, so none comes back until the whole
+     pool has been dealt (Mixed and the type's own pool share it); then it is shuffled again, the one on screen last. */
+  var decks = {};
+  function deal(t, now){
+    var d = decks[t.id];
+    if(!d || !d.length){
+      d = decks[t.id] = practiceOf(t);
+      for(var i = d.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), x = d[i]; d[i] = d[j]; d[j] = x; }
+      var k = d.indexOf(now); if(k >= 0 && d.length > 1){ d.splice(k, 1); d.unshift(now); }
+    }
+    return d.pop();
+  }
+  function drawFrom(pool){
+    var now = chal.def ? chal.def.id : null, id;
+    if(!pool || pool === 'mix') id = deal(pickOne(TYPES.filter(function(x){ return practiceOf(x).length; }), null), now);
+    else if(pool.indexOf('type:') === 0){ var t = typeById(pool.slice(5)); if(!t) return null; id = deal(t, now); }
+    else { var c = CHALLENGES.filter(function(x){ return x.id === pool; })[0]; if(c) return c; id = pool; }
+    return chalDef(mechById(id));
+  }
+  // a library problem (or a curated mechanism) as a challenge: its type's goal and hints, each step's target named
+  function chalDef(m){
+    var t = typeById(m.typeId) || {}, n = m.steps.length;
+    return { id: m.id, label: t.label || m.label, mol: m.id, goal: (t.goal || 'Draw each step.'), steps: m.steps,
+      hints: (t.hints || []).slice(0, n), lib: true,
+      stepGoals: n > 1 ? m.steps.map(function(_, i){ return 'Step ' + (i + 1) + ' of ' + n + ': reach ' + m.names[i + 1] + '.'; }) : null,
+      take: [m.take || t.take || '', m.long || t.long || ''] };
+  }
+
   var whyEl = mk('div', 'ls-sec ap2-why');
   studio.add('why', whyEl, { mode: 'quiz' });
   function startChal(def){
     S = boards.chal;
     whyEl.innerHTML = '';
     chal.def = def; chal.i = 0; chal.wrong = 0; chal.verdict = null; chal.shown = 0; chal.marks = null; chal.showTarget = false;
-    var st0 = startOf(def.mol);
+    var st0 = startOf(def.mol), lm = def.lib ? mechById(def.id) : null;
     chal.states = [st0];
-    def.steps.forEach(function(arr, i){ chal.states.push(stepTo(chal.states[i], arrowsOf(arr))); });
+    // a library problem: its states as Explore draws them (hand placed where the template places them)
+    if(lm){ chal.states = pathOf(lm).map(function(r){ return r.st; }); st0 = chal.states[0]; }
+    else def.steps.forEach(function(arr, i){ chal.states.push(stepTo(chal.states[i], arrowsOf(arr))); });
     reset(Mol.get(def.mol).name, st0, def.id);
     chalRow();
     hintsChal.reset();
@@ -1664,7 +1857,8 @@
       }).join('') + '</ol><p>' + esc(tk[1]) + '</p>';
       studio.done({ kicker: 'Solved', title: esc(tk[0]),
         text: esc(tk[1]) + ' ' + (chal.wrong ? 'You got there with ' + chal.wrong + ' wrong check' + (chal.wrong > 1 ? 's' : '') + '.' : 'First time.'),
-        next: { label: 'Next challenge', onClick: function(){ var i = CHALLENGES.indexOf(def); startChal(CHALLENGES[(i + 1) % CHALLENGES.length]); } },
+        next: def.lib ? { label: 'Next problem', onClick: function(){ startChal(drawFrom(chal.pool)); } }
+          : { label: 'Next challenge', onClick: function(){ var i = CHALLENGES.indexOf(def); chal.pool = CHALLENGES[(i + 1) % CHALLENGES.length].id; startChal(CHALLENGES[(i + 1) % CHALLENGES.length]); } },
         links: [{ label: 'Try it again', onClick: function(){ startChal(def); } }].concat(Kit.extras ? Kit.extras({ topic: def.topic }) : [])
       }, 'quiz');
     } else {
@@ -1711,7 +1905,7 @@
     if(S.ctx !== 'chal' && S.pendingSt && !S.pending.length) S.pendingSt = null;
     if(!S.start){
       if(want === 'explore') loadMech(MECHS[0]);
-      else if(want === 'chal') startChal(CHALLENGES[0]);
+      else if(want === 'chal'){ chal.pool = chal.pool || 'mix'; startChal(drawFrom(chal.pool)); }
       else loadAny(ALL[0]);
     } else { syncPicker(); paintAll(); words(null); }
     if(want === 'chal') chalPanel();
@@ -1736,6 +1930,16 @@
       task: { kicker:'Test yourself', title:'Quiz: 6 questions', todo:'Six quick questions on formal charge and octets. The picture stays live, so use it.' } }
   });
   view.kit = kitApi;
+  /* For the layout sweep (scripts/tools-v2/arrow-pusher-sweep.mjs --all): open a mechanism by id in Explore, go to a
+     state of its row, hold the first arrow of a step as a drag would. */
+  view.open = function(id){ var m = mechById(id); if(m) loadMech(m); return !!m; };
+  view.go = function(j){ goTo(j); };
+  view.hold = function(a){
+    var ar = { from: a[0], to: a[1] }; if(a[2]) ar.end = a[2];
+    var o = outcome(S.cur, [ar]); if(o.kind !== 'held') return o.kind;
+    S.pending = [ar]; S.pendingSt = o.r.structure; paintAll(); words({ kind: 'held' });
+    return 'held';
+  };
   /* "?" on a phone covers the whole stage: a step still moving stops there (the board keeps the last state it fully
      reached), as on a mode change. On a desktop the stage stays in view beside the sheet and carries on. */
   (function(){
@@ -1756,9 +1960,11 @@
   byId('apRefHow').addEventListener('click', function(){ studio.close(); if(MODE.mode === 'explore') startTour(); });
 
   /* ---- start: a mechanism or molecule from the link, a challenge, a structure handed over, or SN2 */
-  var m0 = MECHS.filter(function(m){ return m.id === q.start; })[0];
+  var m0 = q.start ? mechById(q.start) : null;
   var p0 = !m0 && q.start ? ALL.filter(function(p){ return p.id === q.start; })[0] : null;
   var c0 = q.chal ? CHALLENGES.filter(function(c){ return c.id === q.chal; })[0] : null;
+  if(c0) chal.pool = c0.id;
+  else if(q.chal && mechById(q.chal) && mechById(q.chal).typeId){ c0 = chalDef(mechById(q.chal)); chal.pool = 'type:' + mechById(q.chal).typeId; }
   booting = true;
   // the kit opened Explore on the first mechanism while it was built: a linked mechanism replaces it now
   if(m0){ loadMech(m0); if(MODE.mode !== 'explore') onShow(MODE.mode, MODE.part); }

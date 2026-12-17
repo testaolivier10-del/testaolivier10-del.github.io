@@ -249,3 +249,359 @@ from every letter and badge, then as close to its atom as that allows, then on t
 letters. The sweep checks every card badge: at least 2 px from every letter, nearer its own letters than any other,
 and never about equally between two letters. It fails on the old code; 360 and 390 pass (72 states, 814 checks, 0
 failures); the Resonance sweep at 390 passes (44 states, 397 checks).
+
+## Range: practice that does not run out (owner 2026-11-30; plan written 2026-12-07 before building)
+
+Branch `claude/tools-v2-ochem-arrow-range` (from `claude/tools-v2-all`). The owner: Explore has only 5 mechanisms;
+arrow pushing is a skill students need many varied problems for, so this tool should feel like near unlimited
+practice. The one idea does not change (curved arrows move electron pairs, and that makes and breaks bonds); only the
+range does.
+
+### What range, and why
+Arrow pushing is learned by drawing the same few moves (a lone pair to an atom, a bond's pair onto an atom, a π bond as
+the nucleophile, a σ bond shifting with its atom) on many different molecules, until the student sees the move, not the
+molecule. So the range is (1) every mechanism type an Organic Chemistry 1 and 2 course asks students to draw with
+two electron curved arrows, and (2) each type on several molecules and reagents, so the same mechanism is met on
+molecules the student has not seen. A menu of five teaches five pictures; this teaches the moves.
+
+Mechanism types (26; grouped as a textbook orders them):
+- **Acids and bases:** proton transfer.
+- **Substitution and elimination:** SN2; SN1 (ionize, solvent adds, solvent takes the proton); E2 (Zaitsev with a small
+  base, Hofmann with tert-butoxide); E1; alcohol dehydration (acid); alcohol + HX (3° by SN1, 1° by SN2); epoxide
+  opening under base (less substituted carbon) and under acid (more substituted carbon).
+- **Alkenes and alkynes:** HX addition (Markovnikov); acid catalyzed hydration; carbocation rearrangement (1,2 hydride
+  shift and 1,2 methyl shift); halogenation through the halonium ion; halohydrin (water at the more substituted
+  carbon); HX addition to an alkyne (vinyl cation); acetylide alkylation; keto enol tautomerization (acid and base).
+- **Carbonyls:** nucleophilic addition (hydride, a carbanion standing for a Grignard reagent, cyanide, acetylide, then
+  the proton); hemiacetal formation (acid); acyl substitution (acid chloride with an alkoxide, a thiolate or ammonia);
+  ester hydrolysis by base (saponification, with the final proton transfer).
+- **Enolates:** enolate formation (LDA takes the less substituted α H); aldol addition; aldol condensation (E1cB
+  dehydration); Claisen condensation (with the final deprotonation that drives it); Michael (conjugate) addition.
+- **Aromatic and pericyclic:** electrophilic aromatic substitution (nitration; tert-butyl cation from tert-butanol in
+  sulfuric acid; toluene and anisole attacked para, with "ortho too" said); Diels–Alder.
+
+Out of range, said in "?": radical mechanisms (fishhook arrows move one electron; the board moves pairs), and
+mechanisms whose reagents the valence engine cannot hold (metals such as Hg, Al, Fe, Mg drawn as atoms; ozonolysis;
+hydroboration's four centre step). Simplifications a textbook also makes are named where they appear: "H⁻" stands for
+NaBH₄ or LiAlH₄, "CH₃⁻" for CH₃MgBr; anti attack and SN2 inversion are not drawn (positions are a sketch).
+
+### How the problems are made
+- A new file, `ochem/assets/tools/arrow-pusher-mechs.js` (`window.OchemArrowLibrary`), holds one template per type. A
+  template draws the reacting core at fixed places and fills slots with a substrate and a reagent from the template's
+  own tables (alkyl groups, leaving groups, nucleophiles, bases, acids, carbonyls, rings), and gives the textbook
+  arrows for each step, the names of each state, the roles to label, and its hints. Every combination that is real
+  chemistry is a problem (combinations that are not are left out by rule: no SN2 at a 3° carbon, no identity
+  reaction, no SN1 at a 1° carbon). Each problem is registered as a molecule (`OchemMolecules.register`), so the board,
+  the links and the steps row treat it like any other.
+- Nothing in a problem is an answer key the engine does not check: the arrows are applied by chem-core, every state
+  is what the arrows make, and a unit test runs every problem: each step applies with no error, changes the
+  structure, keeps every atom within its octet (a carbocation is under, never over), the first arrow of a concerted
+  step is held, the named formulas match the species drawn (a condensed formula parser counts atoms and charge), and
+  no two atoms overlap. A chemistry fact the engine cannot check (which carbon is attacked, which H is taken) is a
+  choice in the template, each with its source below.
+- The five curated mechanisms and the challenge molecules stay, with their ids, as the first examples of their
+  types (`?start=sn2-bromoethane` and the rest land where they did).
+
+### The navigation map (every screen, every button, where it leads, how you get back)
+- **Explore** (opens on SN2, its first example):
+  - "Mechanism" picker (on the picture, top left): the 26 types under their group names. Choosing one loads its first
+    example (or the one last shown for that type). Back: pick again.
+  - "New molecule" (beside the picker): the next example of the same type; after the last it starts again at the
+    first. The picker does not move. Back: press again until it comes round, or pick the type again.
+  - The board: drag a lone pair or a bond (as before); Undo (top right) steps back one push or step.
+  - The steps row: one card per state; a tap plays the textbook arrows to it, or goes back to it. For a mechanism
+    longer than the row has room for, the row shows the states around the one shown, with "Step 2 of 4" in its
+    heading; the first and last cards stay tappable, so every state is reachable and nothing is a one way door.
+  - "?": this mechanism arrow by arrow (as before), the list of types and what is not covered, formal charges, the
+    key, the keyboard, Build your own.
+- **Test yourself, Draw each step:**
+  - "Practice" picker: "Mixed (all 26 types)" (first, the default), then each type, then the seven classic challenges
+    (ids kept). A choice loads a problem from that pool. Back: pick again.
+  - "New problem" (beside the picker): another problem from the same pool, never the one just shown.
+  - The task card, Check, the hints, Show one arrow, Show the target, Start over: as before. Finished: "Next problem"
+    (the same pool) and "Try it again".
+  - `?chal=<classic id>` opens that challenge; `?chal=<problem id>` opens that problem with its type as the pool.
+- **Any molecule** and **Check yourself: 6 questions**: unchanged.
+
+### Sources (each type checked against at least one; see Accuracy below for what was checked)
+Klein, *Organic Chemistry* (Wiley), the chapters on acids and bases, substitution, elimination, alkene and alkyne
+additions, epoxides, aldehydes and ketones, carboxylic acid derivatives, enolates, aromatic substitution and
+pericyclic reactions; Clayden, Greeves and Warren, *Organic Chemistry* (OUP); OpenStax *Organic Chemistry*
+(McMurry); Master Organic Chemistry's mechanism pages (URLs in the Accuracy list).
+
+### Accuracy (range, 2026-12-07)
+Checked by the engine for every problem (unit tests "arrow pusher v2: every Explore mechanism..." and "arrow pusher
+range: ..."): every step's textbook arrows apply with no error and change the structure; no atom past its octet in any
+state; the first arrow of every concerted step is held and the rest complete it; every formula in a state's name
+(about 600) is a species drawn in that state (a condensed formula parser against chem-core's formula); no two atoms
+overlap. Checked by test for what the engine cannot see: HX, water and HX on an alkyne add to the carbon with more
+carbons; halohydrin and acid epoxide opening put the nucleophile on the more substituted carbon, base opening on the
+less; small bases give the Zaitsev alkene and tert-butoxide the least hindered H; LDA takes the less substituted α H;
+EAS bonds the electrophile para to the group.
+
+Sources, by what was read:
+- Read in full text for this round (Master Organic Chemistry): halogenation and halohydrin formation (water opens the
+  halonium at the more substituted carbon; solvent takes the proton),
+  https://www.masterorganicchemistry.com/2013/03/15/alkene-bromination-mechanism/ ; the Claisen condensation (enolate,
+  addition, collapse, and the final deprotonation of the β keto ester, pKa about 11 against 16, that drives it),
+  https://www.masterorganicchemistry.com/2020/09/14/claisen-condensation-and-dieckmann-condensation/ ; imine formation
+  (PADPED; proton transfers drawn as two steps, not intramolecular), which is why imines were left for a later round,
+  https://www.masterorganicchemistry.com/2022/03/07/imine-formation-reactions-mechanisms/ ; the E2 mechanism page.
+- Seen as search excerpts only (each confirms its type's arrows as drawn): hydrohalogenation and Markovnikov
+  (/2013/02/08/markovnikovs-rule-1/), the SN1 mechanism (/2012/07/13/the-sn1-mechanism/), E1 against E2
+  (/2012/10/10/comparing-the-e1-and-e2-reactions/), hydride shifts (/2012/08/15/rearrangement-reactions-1-hydride-shifts/),
+  nucleophilic acyl substitution (/2011/05/06/nucleophilic-acyl-substitution/), aldol addition and condensation
+  (/2022/04/14/aldol-addition-and-condensation/), keto enol tautomerism (/2022/06/21/keto-enol-tautomerism-key-points/),
+  enolates (/2022/08/16/enolates-properties-reactions/), the Michael addition (/2023/05/24/michael-addition-reaction-conjugate-addition/),
+  the Diels–Alder reaction (/2017/08/30/the-diels-alder-reaction/), ortho, para and meta directors
+  (/2018/01/29/ortho-para-and-meta-directors-in-electrophilic-aromatic-substitution/), all on masterorganicchemistry.com.
+- Checked for this round against a source each (coordinator 2026-12-07; full text read where marked, otherwise the
+  page's mechanism section as returned by the search), all on masterorganicchemistry.com unless named:
+  - Acid catalyzed hydration (read): protonation to the more stable carbocation, water adds, a weak base deprotonates
+    and H₃O⁺ is regenerated; rearrangements can follow. /2023/09/15/hydration-alkenes-acid/
+  - Alcohol dehydration (read): tertiary alcohols go E1 in strong acid; water leaves after protonation; the water
+    formed (or HSO₄⁻) removes the β H. The tool writes the acid as H₃O⁺ (sulfuric acid in water).
+    /2015/04/16/elimination-reactions-of-alcohols/
+  - Alcohol + HX: primary alcohols by SN2, tertiary by SN1, after protonation. /2015/02/27/making-alkyl-halides-from-alcohols/
+    and /2012/11/21/deciding-sn1sn2e1e2-1-the-substrate/
+  - Epoxide opening, base: SN2 at the least substituted carbon, then proton transfer from the solvent (HO⁻, RO⁻, CN⁻,
+    RS⁻ named). /2015/02/10/opening-of-epoxide-with-base/
+  - Epoxide opening, acid (read): the oxygen is protonated first, the nucleophile attacks the more substituted
+    (tertiary) carbon, whose C–O bond is the weaker. /2015/02/02/opening-of-epoxides-with-acid/
+  - Acetylide alkylation: NH₂⁻ forms the acetylide; SN2 with methyl and primary halides only (secondary gives E2).
+    /2013/05/01/acetylide-formation-alkylation/
+  - Hemiacetal (acid): protonate the carbonyl oxygen, the neutral alcohol adds, a weak base deprotonates (three steps,
+    as drawn). /2010/05/28/acetals-hemiacetals-hydrates/
+  - Saponification: hydroxide adds, alkoxide is eliminated, then the carboxylic acid (pKa 4 to 5) is deprotonated.
+    /2022/10/27/saponification-of-esters/
+  - LDA enolate: LDA at low temperature gives the less substituted (kinetic) enolate. /2022/08/19/kinetic-versus-thermodynamic-enolates/
+  - EAS nitration: NO₂⁺ is attacked by a ring π pair (C–N forms, C–C π and N–O π break); a weak base (water or HSO₄⁻)
+    removes the H from the carbon bearing the nitro group. /2018/04/30/electrophilic-aromatic-substitutions-2-nitration-and-sulfonation/
+  - EAS with the tert-butyl cation from tert-butanol and H₂SO₄: Friedel–Crafts alkylation, /2018/05/17/friedel-crafts-alkylation-acylation/
+    (excerpt), and the standard undergraduate lab (sulfuric acid turns tert-butyl alcohol into the tert-butyl cation,
+    which the aromatic ring attacks; seen as a search excerpt of a lab handout only).
+  None of these changed a template: each matched what was drawn.
+- Open points and simplifications: `docs/ochem-needs-author.md`, "ap-range".
+
+### What was built (range)
+- `ochem/assets/tools/arrow-pusher-mechs.js` (new, `window.OchemArrowLibrary`): 28 templates, 204 problems, each
+  registered with `OchemMolecules.register`; `pos` places atoms by hand in a state where the automatic placement
+  crowded them (halonium ring, Diels–Alder ring, rearranged cation, opened epoxide, alkyne product, Claisen chain).
+  Loaded before `arrow-pusher.js` (page script tag); its own check-weight budget (19.6 KB gzipped, budget 23).
+- `arrow-pusher.js`: MECHS = the five curated mechanisms plus the library; `TYPES`, `mechById`, `typeById`; arrows may
+  carry an end (`[from, to, end]`); the picker lists types by group; New molecule and New problem (`.ap2-new`);
+  practice pools (`poolOf`, `drawFrom`, `chalDef`); `?chal=<problem id>`; the windowed steps row; "?", What this tool
+  covers. `arrow-pusher.css`: the picker row and the button; Undo icon only on phones.
+- Tests: `tool-content` (names against formulas for about 600 formulas, the regiochemistry, every problem through the
+  engine). Sweep: `scripts/tools-v2/arrow-pusher-sweep.mjs` now walks the first example of every type, Mixed and type
+  pools in Draw each step with New problem; `--only id,id` and `--all` (every problem).
+
+### Checks run (range, 2026-12-07)
+- Unit tests: tool-content 51 pass (3 new or extended for the range), ochem-tools-upgrade, ochem-url-compat,
+  tool-use, ochem-premium, question-ids, synthesis-trainer: all pass. `build-tool-pages --check`, `check-site`,
+  `check-weight` pass.
+- Sweep, one width per process at the ten widths, light, reduced motion (about 265 states and 3,230 checks per width).
+  Everything about the board, the names, the cause line, clipping, controls, sideways scroll, the held pushes, every
+  state reached through the windowed row, Draw each step solved by the textbook arrows and console errors passes. What
+  fails is only the small drawings in the steps row of a few crowded mechanisms (card letters touching, a badge under
+  2 px from a letter or between two letters, the second line of a double bond under 6 px): 6 to 18 checks at 768 to
+  1920 (mostly Claisen and the rearrangement), 35 to 37 at 430 and 600, 95 at 390 and 196 at 360 (Claisen, EAS,
+  halohydrin, aldol condensation, Michael, on 107 px phone cards). Listed below as left.
+- Dark mode and Test yourself checked by shots at 390 and 1440.
+
+### Steps row cards made clean (coordinator 2026-12-07)
+- The two wider cards idea was dropped (no previous card). Instead each row is checked before it is drawn: if any of
+  its cards would draw a bond under 20 px, a double bond's second line under 6.5 px, letters touching, or a charge
+  badge under 2.3 px from a letter, nearer another atom's letters than its own, or between two letters, the whole row
+  writes each species' formula (the condensed formula from the state's name where it fits the card, else the board's
+  Hill formula), in board order. Three cards stay on a phone, so previous and next are always visible. Types written
+  this way on their first example: 13 of 28 at 360 px, 8 at 768, 4 at 1440.
+- In the cards, ions are set beside the main species only when there are two species (with three or more it put an
+  ion against another small molecule, where its badge read as that molecule's).
+- `push-board.js` (shared): card letters and badges carry `data-k` (the atom), so the sweep pairs a badge with its own
+  letters; a bare carbon's badge has none. Nothing drawn changes; Resonance's sweep rerun.
+- Hand placement where the automatic layout misled: the rearrangement's bromide away from the cation, Claisen's chain.
+- The sweep draws the same problems every run (seeded) and takes `--dark` (and asserts the page is dark).
+
+### Checks after the cards were made clean (2026-12-07)
+- Sweep, one width per process, all ten widths, light and `--dark` (dark asserted): 262 to 263 states and 3,204 to
+  3,208 checks per run, **0 failures in all 20 runs**.
+- Resonance sweep at 390 (shared `push-board.js` changed): 44 states, 397 checks, 0 failures.
+- `check-tool-use` with a local copy of its list holding the arrow pusher: tool-open, tool-touch (explore), tool-mode
+  (quiz), tool-use; nothing sent under automation.
+- Unit tests (tool-content 51, ochem-tools-upgrade, ochem-url-compat, tool-use), `build-tool-pages --check`,
+  `check-weight`, `check-site`: pass.
+
+### Left (range)
+- A separate ochem accuracy review of the library (the usage rules ask for one); the independent tools v2 review.
+
+## Depth: a pool per mechanism type (owner 2026-12-16)
+
+Branch `claude/tools-v2-ochem-arrow-range`. The owner: tools meant to feel unlimited must have depth in every kind of
+problem; SN1 had about three problems (two substrates), most types a handful. A student practising one type must get a
+new problem of that type every time for as long as they keep going (`docs/tools-v2-builder-brief.md`, "Depth, not
+just breadth").
+
+### How the pools are made
+- Each type's template fills its slots from wider tables (substrates with chains, branches, rings, benzylic and allylic
+  carbons; Cl, Br, I; nucleophiles, bases, acids, solvents, carbonyl partners, dienes and dienophiles, ring positions).
+  A type's pool is every combination the type's rules allow, written where the combinations are made
+  (`sn2ok`, `E2_SET`, `enoOk`, `ALD_PAIRS`, `EAS_E`, ...): SN1, E1 and SN1 alcohol + HX only on a carbon that gives a
+  tertiary or benzylic cation; SN2 never at a 3° carbon, at a 2° carbon only with a weakly basic nucleophile,
+  tert-butoxide only on CH₃X, an acetylide not on a hindered carbon; E2 with a small base gives Zaitsev, with
+  tert-butoxide Hofmann, and a primary halide only with tert-butoxide; HX, water and acid opening of an epoxide go
+  Markovnikov (acid opening only where one carbon is tertiary or benzylic); rearrangement only where one 1,2 shift
+  gives a more stable cation and no other shift competes; an ester enolate only with its own alkoxide or LDA; an
+  unsymmetrical ketone only with LDA (the kinetic side); a crossed aldol or Claisen only with a partner that has no
+  α H; no cyanohydrin from a hindered ketone and no cyanide Michael on an aldehyde; Friedel–Crafts alkylation only on
+  neutral or activated rings; Diels–Alder groups placed by the ortho, para rule.
+- The pool is a list of specs; a problem is built and registered only when it is asked for
+  (`OchemArrowLibrary.get`), so the page does not build 1,600 molecules before the first picture (building all of them
+  takes about 50 ms in Node; `all()` does it for the tests and the sweep). The first round's 204 problems lead their
+  pools in their old order, so their ids (and `?chal=` links) open the same problems (200 of 204 start from the same
+  species; some names are now written another way); the four SN2 problems that paired tert-butoxide with a primary
+  halide (E2 in every textbook: sn2-14, 20, 39, 51) now open a new SN2 problem under the same id.
+- Explore: "New molecule" walks the type's whole pool in a fixed shuffle, so nothing repeats until the pool is used up.
+  Draw each step: each type keeps a shuffled deck; New problem deals the next card, Mixed picks a type and deals from
+  that type's deck (shared with the type's own pool), and a deck is shuffled again only when it is empty, with the
+  problem on screen put last.
+- `arrow-pusher.js`: library problems become mechanisms on demand (`libMech`, `allMechs`); the decks (`deal`); hand
+  drawn states are matched only against molecules.js records, never against library problems (so a layout does not
+  depend on which problems were opened before); the "2° C⁺: borderline" note is not given for a benzylic or allylic
+  cation; on a phone, two small species that reach the board's largest scale spread apart (up to 2.4 bonds) to fill
+  the board; names on the board are placed with room for text a few per cent larger than first measured (11.5 px
+  names render at 12 px after the first layout in Chromium at 430 px), and placed again on the next frame if one grew;
+  `view.open`, `view.go`, `view.hold` for the sweep.
+- Sweep: `--all` runs every problem of every pool inside the page (open, every state, the first arrow of each
+  concerted step held; one frame per state, so it measures what a person sees), about 7,400 states per width;
+  `--shard i/n` and `--ids a,b` narrow it. The default run (the first problem of every type, dragged by mouse) and the
+  rest of the sweep are unchanged.
+- `push-board.js` (shared, two lines): the card fit counts the letters of a CH₃ on a ring (it skipped every atom next to
+  a ring, so a ring's CH₃ crossed its card edge); a group drawn as one label (iPr, tBu) no longer throws when its
+  letters do not fit at 11 px. Resonance's sweep rerun.
+
+### Pool size per type
+
+| Type | Problems | What varies |
+| --- | ---: | --- |
+| Proton transfer | 136 | 15 bases × 16 acids, every pair that runs forward by at least 2 pKa units |
+| SN2 | 231 | methyl; ethyl, propyl, butyl, benzyl, allyl; isobutyl, isopropyl and sec-butyl (weakly basic nucleophiles only) × Cl, Br, I × 12 nucleophiles by rule |
+| SN1 | 99 (+ the Explore only lead) | 11 substrates (tert-butyl, tert-amyl, 3-methyl-3-pentyl, triethylmethyl, 2-methyl-2-pentyl, 2,3-dimethyl-2-butyl, 1-methylcyclohexyl, 1-methylcyclopentyl, 1-ethylcyclohexyl, cumyl, 1-phenylethyl) × Cl, Br, I × water, methanol, ethanol |
+| E2 | 150 | 22 substrates and orientations (Zaitsev and Hofmann pairs, cyclohexyl, 1-methylcyclohexyl) × Cl, Br, I × the bases their rule allows |
+| E1 | 99 | the 11 SN1 substrates × Cl, Br, I × water, methanol, ethanol (Zaitsev; in a ring the C=C inside it) |
+| Dehydration | 36 | the 11 plus cyclohexanol × H₃O⁺, H₂SO₄, H₃PO₄ |
+| Alcohol + HX | 43 | the 11 by SN1 × HCl, HBr, HI; 5 primary alcohols by SN2 × HBr, HI |
+| Epoxide, base | 50 | 5 epoxides (ethylene, propylene, 2,2-dimethyl, 1,2-epoxybutane, styrene oxide) × 10 nucleophiles (HO⁻, RO⁻, CN⁻, RS⁻, HS⁻, N₃⁻, acetylide, H⁻, CH₃⁻) |
+| Epoxide, acid | 28 | 4 epoxides with a tertiary or benzylic carbon × water, 3 alcohols, HCl, HBr, HI |
+| HX + alkene | 57 | 19 alkenes (chains, branches, tetrasubstituted, styrenes, 1-methylcyclohexene, methylenecyclohexane, 1-methylcyclopentene) × HCl, HBr, HI |
+| Hydration | 19 | the 19 alkenes |
+| Rearrangement | 24 | 4 alkenes (hydride and methyl shifts) × HBr, HCl, HI, water, methanol, ethanol |
+| Halogenation | 24 | 12 alkenes (cyclohexene and cyclopentene, styrene, 3,3-dimethyl-1-butene) × Br₂, Cl₂ |
+| Halohydrin | 48 | the 12 alkenes × Br₂, Cl₂ × water, methanol (a haloether) |
+| HX + alkyne | 24 | 6 terminal and 2 symmetrical internal alkynes × HCl, HBr, HI |
+| Acetylide + RX | 56 | 7 alkynes × 8 methyl, primary, benzylic and allylic halides |
+| Tautomerization | 36 | 9 enols (aldehyde, ketone, aryl ketone, ring) × acid, HO⁻, CH₃O⁻, CH₃CH₂O⁻ |
+| Addition to C=O | 70 | 12 aldehydes and ketones (rings, aryl) × H⁻, 3 Grignard carbons, CN⁻, acetylide |
+| Hemiacetal | 32 | 8 carbonyls × 4 alcohols |
+| Acyl substitution | 72 | 6 acid chlorides and 2 anhydrides × 5 alkoxides and thiolates, 4 amines |
+| Saponification | 30 | 6 acyl groups × 5 alkoxy and phenoxy groups |
+| Enolate formation | 47 | 15 aldehydes, ketones and esters × the bases their rule allows |
+| Aldol addition | 30 | 15 pairs (4 self, 11 crossed) × HO⁻, CH₃CH₂O⁻ |
+| Aldol condensation | 30 | the same 15 pairs × HO⁻, CH₃CH₂O⁻ |
+| Claisen | 24 | 4 esters × methyl or ethyl (with its alkoxide) × self, benzoate, formate |
+| Michael addition | 33 | 7 acceptors (enones, enals, an acrylate, mesityl oxide, cinnamaldehyde) × 2 thiolates, CN⁻, malonate, acetoacetate |
+| Aromatic (EAS) | 28 | 15 rings nitrated (6 meta directors, attacked meta; not phenol), alkylation of 7 neutral or activated rings by the tert-butyl and isopropyl cations |
+| Diels–Alder | 35 | 5 dienes (butadiene, 2,3-dimethyl, isoprene, piperylene, 2-methoxy) × 7 dienophiles |
+| **All** | **1,591** | plus the 5 curated mechanisms that lead their types |
+
+Why some pools are under 30:
+- **Hydration (19):** the reagent is fixed (water and acid); every alkene that gives one Markovnikov alcohol without a
+  rearrangement and that the board can draw is in.
+- **Rearrangement (24), HX + alkyne (24), Halogenation (24), Claisen (24), Epoxide, acid (28), EAS (28):** the
+  chemistry, not the drawing: few alkenes have exactly one shift to a more stable cation and no competing one
+  (3,3-dimethyl-1-pentene could shift methyl or ethyl); HX adds cleanly only to terminal or symmetrical alkynes; X₂ has
+  two halogens that add cleanly; a Claisen needs an ester with two α H and a partner without competing enolates; acid
+  opening is clean only with a tertiary or benzylic carbon; Friedel–Crafts fails on deactivated rings.
+- **Left out because of the drawing:** tosylates (the board draws OTs as one group, which cannot
+  take the leaving pair); 1-methylcyclohexyl E2 by Hofmann (no clean regular ring at Cα with the leaving group anti);
+  vinylcyclohexane and cyclopentanone enolates (ring placement); allylic SN1 (two products from one cation, not a
+  one answer problem).
+
+### Sources for the new substrate classes (checked 2026-12-16)
+- OpenStax *Organic Chemistry* 11.5: SN1 "best for tertiary, allylic, and benzylic halides"; a secondary benzylic
+  cation is about as stable as a tertiary one (its worked example treats a secondary benzylic substrate as SN1);
+  water and methanol as SN1 solvents. https://openstax.org/books/organic-chemistry/pages/11-5-characteristics-of-the-sn1-reaction
+- LibreTexts (Morsch) 11.12, summary of reactivity: primary halides give E2 with a strong hindered base (tert-butoxide),
+  SN2 with a good nucleophile; secondary give SN2 with a good nucleophile that is a weak base in a polar aprotic
+  solvent, E2 with a strong base; tertiary give E2 with a strong base, SN1 and E1 with a weak one in a protic solvent.
+  https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_I_(Morsch_et_al.)/11%3A_Reactions_of_Alkyl_Halides-_Nucleophilic_Substitutions_and_Eliminations/11.12%3A_A_Summary_of_Reactivity_-_SN1_SN2_E1_E1cB_and_E2
+- Master Organic Chemistry, epoxide opening with base: the least substituted carbon; hydroxide, alkoxides, Grignard
+  reagents, cyanide, thiolate, azide. https://www.masterorganicchemistry.com/?p=8738 . With acid: the more substituted
+  carbon; HCl, HBr and HI open epoxides too. https://www.masterorganicchemistry.com/2015/02/02/opening-of-epoxides-with-acid/
+  (benzylic under acid: the author's note that attack goes to the carbon best able to hold the + ; Klein, epoxides).
+- Master Organic Chemistry, bromination: no shifts (a halonium, not a free cation); alcohol solvents give haloethers by
+  the halohydrin mechanism; cyclohexene gives trans 1,2-dibromide. https://www.masterorganicchemistry.com/2013/03/15/alkene-bromination-mechanism/
+- Master Organic Chemistry, Friedel–Crafts: strongly deactivated rings (CF₃, NO₂, SO₃H) react poorly; halogens are OK
+  (left out here to keep to the clearest cases); a stable cation from protonating an alkene.
+  https://www.masterorganicchemistry.com/2018/05/17/friedel-crafts-alkylation-acylation/
+- Master Organic Chemistry, Claisen: a crossed Claisen with one enolizable ester; the alkoxide matches the ester's OR.
+  https://www.masterorganicchemistry.com/2020/09/14/claisen-condensation-and-dieckmann-condensation/
+- Master Organic Chemistry, Michael: enolates (the malonic ester enolate), amines, thiolates; acceptors include
+  unsaturated esters and nitriles; 1,2 addition competes (faster at the carbonyl).
+  https://www.masterorganicchemistry.com/2023/05/24/michael-addition-reaction-conjugate-addition/ ; OpenStax 23.10:
+  donors include β-keto esters and diethyl malonate, acceptors propenal, 3-buten-2-one, ethyl propenoate.
+  https://openstax.org/books/organic-chemistry/pages/23-10-conjugate-carbonyl-additions-the-michael-reaction
+- Master Organic Chemistry, aldol: a crossed aldol with a non-enolizable partner; Claisen–Schmidt (a ketone enolate
+  and an aldehyde); E1cB with heat. https://www.masterorganicchemistry.com/2022/04/14/aldol-addition-and-condensation/
+- Master Organic Chemistry, kinetic and thermodynamic enolates: LDA at low temperature, the less substituted enolate
+  (2-methylcyclohexanone in its reference 8). https://www.masterorganicchemistry.com/2022/08/19/kinetic-versus-thermodynamic-enolates/
+- Master Organic Chemistry, elimination of alcohols: H₂SO₄, TsOH or H₃PO₄ with a secondary or tertiary alcohol: E1.
+  https://www.masterorganicchemistry.com/2015/04/16/elimination-reactions-of-alcohols/
+- OpenStax 21.5: anhydrides give esters with alcohols and amides with amines; the other half leaves as a carboxylate.
+  https://openstax.org/books/organic-chemistry/pages/21-5-chemistry-of-acid-anhydrides
+- Diels–Alder ortho, para rule (a group on C1 of the diene: "ortho"; on C2: "para"): the regioselectivity section of
+  https://en.wikipedia.org/wiki/Diels%E2%80%93Alder_reaction (Klein and Clayden teach the same rule).
+- Unchanged from the first round's list (Accuracy above): Markovnikov, hydride and methyl shifts, acyl substitution,
+  saponification, keto enol tautomerism, enolates, EAS directors.
+- Open points: `docs/ochem-needs-author.md`, "ap-depth".
+
+### Checks run (depth, 2026-12-16)
+- Unit tests: tool-content (every problem of every pool through the engine: arrows apply, octets, held first arrows,
+  names against drawn formulas (over 5,000), no overlaps; pool sizes; no repeated problem in a type; Markovnikov,
+  Zaitsev and Hofmann, epoxides, LDA, SN1 and SN2 substrates, para and meta), ochem-*, tool-use: 118 pass.
+- Sweep `--all` at the ten widths, light and `--dark`: 7,428 to 7,429 states and 89,195 to 89,199 checks per run,
+  **0 failures in all 20 runs**, with the default walk (first problem of every type dragged by mouse, Draw each step,
+  Any molecule, replays) in each run as well.
+- Resonance sweep at 390 (shared `push-board.js` changed): 44 states, 397 checks, 0 failures.
+- `check-tool-use` with a local copy of its list holding the arrow pusher, and as committed: pass.
+  `build-tool-pages --check`, `check-weight` (mechs 32.8 of 37 KB), `check-site`: pass.
+
+### Ochem accuracy review (2026-12-17) and its fixes
+Review: `/home/claude/review-arrow/REVIEW.md` (not in the repo; the first ochem review of the library, verdict BLOCK on
+four small items). Fixed:
+- **Anhydride names:** the leaving group is written from the carbonyl carbon outward, `(OCOCH₂CH₃)`, not
+  `(OCOCH₃CH₂)`. `center()` now writes every bracketed group that way (`br()`: (CH₂CH₃), (CH₂CH₂CH₃), CH(CH₃)₂,
+  C(CH₃)₃) and merges equal groups: `CH₃CH(CH₂CH₃)OH`, `CH₃CH₂C(CH₃)₂OH`, `(CH₃CH₂)₂C(CH₃)OH`, `C₆H₁₀(CH₂CH₃)OH`.
+- **Isobutyl halides with HO⁻, CH₃O⁻, CH₃CH₂O⁻ are not SN2** (β branched: mostly E2; isobutyl bromide with ethoxide
+  gives about 60% 2-methylpropene, Solomons and Wade). `sn2ok` applies `S.branched` to these bases as it did to
+  acetylide; isobutyl keeps I⁻, Br⁻, CN⁻, N₃⁻, HS⁻, CH₃S⁻ and the other weak bases. SN2 240 to 231.
+- **SN1 with an ethyl on the cation** (tert-amyl, 3-methyl-3-pentyl, triethylmethyl, 1-ethylcyclohexyl; 36 problems):
+  the attacking solvent waits at (118, 178) instead of (106, 150), clear of the ethyl's CH₃ at (94, 124).
+- **Aldol condensation with an acetophenone donor and ethoxide** (3 problems): the base waits at (222, 234) with its
+  chain turned left, out of the phenyl ring.
+- Should fixes: `sn1-secondary` (2-bromopropane, ionization only) is `exploreOnly`: in Explore and Any molecule, out of
+  SN1 Practice and Mixed (`practiceOf` in arrow-pusher.js); the acyl amine waits lower right (204, 198) for an ethyl or
+  propyl acyl group, so the board's names stay apart; phenol is no longer nitrated (dilute HNO₃ alone in textbooks,
+  mixed acid oxidizes it; EAS 29 to 28); the water after LiAlH₄, a Grignard reagent or an acetylide is said to be added
+  in a second step (the problem's take and the type's ?), still drawn from the start so the proton has a source;
+  isopropanol on styrene oxide (acid opening) turned down, clear of the ring.
+- New test (tool-content): in every state of every problem no atom of one species is within the two radii of an atom
+  of another (every SN1 and aldol condensation state included); isobutyl SN2 only with weak bases; no bracketed group
+  written from its far end and no unmerged (CH₃)(CH₃); sn1-secondary out of Practice; no phenol nitration.
+- Checks: tool-content 52 pass; ochem-* (56) and tool-use (11) pass. Sweep `--all`: 390 light and dark 7,396 states
+  and 88,804 checks each, 1440 light and dark 7,395 states and 88,800 checks each, **0 failures** in all four; resonance
+  sweep at 390: 44 states, 397 checks, 0 failures. check-site, check-weight (mechs 34.1 of 37 KB) and
+  `build-tool-pages --check` pass.
+
+### Left (depth)
+- The independent tools v2 review.

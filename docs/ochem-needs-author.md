@@ -1246,6 +1246,51 @@ gives the secondary cation) and, when the student grabs the π stick clearly nea
 the anti-Markovnikov push is possible and gets the "1° C⁺: rarely forms" note.
 - **Status:** decided for the owner.
 
+### ap-range: the mechanism library (2026-12-07, `docs/tools-v2-arrow-pusher-brief.md` "Range")
+28 types, 204 problems made from templates (`ochem/assets/tools/arrow-pusher-mechs.js`). Points a chemist may want to
+look at; each is said in the tool where it applies:
+- **Metals left out.** "H⁻" stands for NaBH₄ or LiAlH₄, "CH₃⁻" for CH₃MgBr (Addition to C=O), as many textbooks draw
+  them; the board cannot draw a metal as an atom. Hydroboration, oxymercuration and ozonolysis are not included for
+  the same reason; radical mechanisms are not included (fishhook arrows move one electron, the board moves pairs).
+- **One resonance form drawn.** The arenium ion (EAS), the allylic and oxocarbenium cations show one form; the long
+  text says the + is shared. Vinyl cations (HX + alkyne) are drawn as on Klein's and Wade's pages.
+- **Ortho and para.** Toluene and anisole are attacked para in the drawing; nitration of toluene gives more ortho than
+  para. The takeaway says "directs ortho and para; para is drawn". A reviewer may prefer an ortho example as well.
+- **E2 regiochemistry.** Small alkoxides take the H that gives the more substituted alkene (Zaitsev); tert-butoxide
+  the least hindered (Hofmann). Anti periplanar geometry is not drawn (2D sketch).
+- **Imine and acetal formation, Fischer esterification, Wittig** are not in this round (each is six or more steps
+  with several proton transfers); they would fit the same template form if wanted.
+- **Status:** decided for the owner; sources in the brief's Accuracy list.
+
+### ap-depth: a pool per mechanism type (2026-12-16, `docs/tools-v2-arrow-pusher-brief.md` "Depth")
+1,591 problems, 19 to 231 per type, made from wider tables by rules in `ochem/assets/tools/arrow-pusher-mechs.js`.
+The ochem accuracy review (2026-12-17) answered each point from the textbooks:
+- **Secondary SN2.** Isopropyl and sec-butyl halides do SN2 only with I⁻, Br⁻, CN⁻, N₃⁻, HS⁻, CH₃S⁻ (polar aprotic
+  solvent implied, not drawn). Review: NaCN in DMSO on a 2° halide gives mainly SN2 (Wade, Klein). Kept.
+- **Isobutyl (β branched primary) halides** do SN2 only with the same weakly basic nucleophiles: with HO⁻ or an
+  alkoxide they give mostly E2 (isobutyl bromide and ethoxide, about 60% 2-methylpropene; Solomons, Wade). Fixed
+  2026-12-17 (`sn2ok`).
+- **Cyanide as a Michael donor** (1,4 to methyl vinyl ketone, ethyl vinyl ketone, pent-3-en-2-one, mesityl oxide,
+  methyl acrylate; never to an aldehyde, which takes it 1,2). Review: real (hydrocyanation of methyl vinyl ketone and
+  mesityl oxide). Kept; "conjugate addition" is the exact word for cyanide.
+- **Isopropyl cation for Friedel–Crafts** (from 2-propanol in H₂SO₄): drawn as textbooks draw it. Halobenzenes are
+  only nitrated (they do alkylate; leaving them out is optional). Kept.
+- **Phenol nitration:** left out (2026-12-17). Textbooks nitrate phenol with dilute HNO₃ alone; mixed acid oxidizes it.
+- **Hemiketals from ketones:** the mechanism is right; the equilibrium lies on the ketone's side. Fine as practice.
+- **Acetone with formaldehyde** (crossed aldol): right (4-hydroxy-2-butanone); a second addition is a side issue.
+- **1-Phenylethyl SN1 and E1** (a secondary benzylic cation): right (OpenStax, Klein). The "2° C⁺: borderline" note is
+  not shown for a benzylic or allylic cation. 2-Bromopropane's ionization (`sn1-secondary`, the borderline case) is
+  kept for Explore and Any molecule, out of the Practice decks.
+- **Ring E1 and dehydration:** the endocyclic, more substituted alkene is the textbook answer, also for
+  1-ethylcyclohexyl.
+- **Proton sources simplified:** after LiAlH₄, a Grignard reagent or an acetylide opens an epoxide (or adds to C=O)
+  the alkoxide is protonated by water or H₃O⁺ added in a second step; water would destroy these reagents (acetylide's
+  conjugate acid has pKa 25 against water's 15.7). The water is drawn from the start so the proton has a source; the
+  problem's take and the type's "?" say it comes in a second step. Review: acceptable as stated.
+- **Left out because of the drawing:** tosylate leaving groups, Hofmann E2 of 1-methylcyclohexyl halides, allylic SN1
+  (two products), vinylcyclohexane rearrangement, cyclopentanone enolates. Review: fine.
+- **Status:** reviewed 2026-12-17; decided for the owner; sources in the brief's "Sources for the new substrate classes".
+
 ### ap-v2-e2: E2 without a base
 `e2-butane` (Any molecule, and the Reaction Predictor's "Draw the E2" link) has no base drawn, as before: the old nudge
 says "two arrows if no base is drawn", which leaves a bare H⁺. Not in Explore for that reason. A version with

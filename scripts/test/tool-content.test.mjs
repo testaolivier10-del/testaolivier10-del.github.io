@@ -1324,7 +1324,7 @@ test('resonance v2: Which is more stabilized grades only settled pairs, each rig
 
 function apModel(){
   return browser({ OchemToolQuiz: { mount(){ return {}; }, shuffle: a => a, esc: x => String(x) }, OchemTools: null })
-    .load(...CORE, 'ochem/assets/tools/arrow-pusher.js');
+    .load(...CORE, 'ochem/assets/tools/arrow-pusher-mechs.js', 'ochem/assets/tools/arrow-pusher.js');
 }
 
 test('arrow pusher v2: the bank keeps every id (challenges, molecules, mechanisms)', () => {
@@ -1339,7 +1339,8 @@ test('arrow pusher v2: the bank keeps every id (challenges, molecules, mechanism
 
 test('arrow pusher v2: every Explore mechanism is real steps, and a concerted step is held after its first arrow', () => {
   const s = apModel(), M = s.OchemArrowModel, C = s.OchemChem;
-  for(const m of M.MECHS){
+  // every problem of every pool (the library builds them on demand; allMechs builds them all)
+  for(const m of M.allMechs()){
     const path = M.pathOf(m);
     assert.equal(path.length, m.steps.length + 1, m.id);
     assert.equal(m.names.length, path.length, `${m.id}: a name per state`);
@@ -1370,6 +1371,124 @@ test('arrow pusher v2: every Explore mechanism is real steps, and a concerted st
   const sn2 = M.pathOf(M.MECHS[0]), a = sn2[0].st.atoms, b = sn2[1].st.atoms, d = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
   assert.ok(d(b.br, b.c1) > d(a.br, a.c1) * 1.5, 'bromide did not leave');
   assert.ok(d(b.nucO, b.c1) < d(a.nucO, a.c1), 'hydroxide did not come in');
+});
+
+/* The range (owner 2026-11-30): the mechanism library, docs/tools-v2-arrow-pusher-brief.md "Range". The test above
+   runs every problem through the engine; these check the names and the chemistry the engine cannot see. */
+const SUBD = { '₀': 0, '₁': 1, '₂': 2, '₃': 3, '₄': 4, '₅': 5, '₆': 6, '₇': 7, '₈': 8, '₉': 9 };
+function condensed(t){
+  // a condensed formula ("CH₃CH(OH)CH₃", "HSO₄⁻", "CH₃COOEt") to element counts and charge
+  t = t.replace(/Et/g, 'C₂H₅').replace(/Me/g, 'CH₃').replace(/[–=≡\s]/g, '');
+  let i = 0, q = 0;
+  const num = () => { let n = ''; while(i < t.length && SUBD[t[i]] !== undefined) n += SUBD[t[i++]]; return n ? +n : 1; };
+  const grp = () => { const c = {}; while(i < t.length){ const ch = t[i];
+    if(ch === '('){ i++; const g = grp(); i++; const n = num(); for(const k in g) c[k] = (c[k] || 0) + g[k] * n; continue; }
+    if(ch === ')') return c;
+    if(ch === '⁺' || ch === '⁻'){ q += ch === '⁺' ? 1 : -1; i++; continue; }
+    const m = /^[A-Z][a-z]?/.exec(t.slice(i)); if(!m) throw new Error('cannot read ' + t);
+    i += m[0].length; const n = num(); c[m[0]] = (c[m[0]] || 0) + n; } return c; };
+  const c = grp();
+  return Object.keys(c).sort().map(k => k + c[k]).join('') + '|' + q;
+}
+test('arrow pusher range: 28 types, every one with several problems; every formula in a name is a species drawn', () => {
+  const s = apModel(), M = s.OchemArrowModel, C = s.OchemChem;
+  assert.ok(M.TYPES.length >= 28, `${M.TYPES.length} types`);
+  // depth in every kind (owner 2026-12-16): each type a pool of at least 19, most of dozens to hundreds
+  for(const t of M.TYPES) assert.ok(t.examples.length >= 19, `${t.id} has ${t.examples.length} problems`);
+  assert.ok(M.TYPES.filter(t => t.examples.length >= 30).length >= 18, 'fewer than 18 types with 30 or more problems');
+  const all = M.allMechs();
+  assert.ok(all.length >= 1500, `${all.length} problems`);
+  assert.equal(new Set(all.map(m => m.id)).size, all.length, 'a problem id repeats');
+  // no two problems of a type are the same reaction (same start and same steps)
+  for(const t of M.TYPES){ const seen = new Set(); for(const id of t.examples){ const m = M.mechById(id); const k = m.names[0] + '|' + JSON.stringify(m.steps); assert.ok(!seen.has(k), `${id} repeats another ${t.id} problem`); seen.add(k); } }
+  let named = 0;
+  for(const m of all.filter(x => x.typeId)){
+    const path = M.pathOf(m);
+    path.forEach((p, i) => {
+      const drawn = C.fragments(p.st).map(f => condensed(C.formula(p.st, f)));
+      m.names[i].split(' + ').forEach(tok => {
+        tok = tok.replace(/^\d+ /, '');
+        if(/[a-z]{3,}/.test(tok) || tok === 'LDA') return;   // a word ("Bromonium ion"), not a formula
+        named++; assert.ok(drawn.includes(condensed(tok)), `${m.id} state ${i}: "${tok}" is not drawn (${C.fragments(p.st).map(f => C.formula(p.st, f)).join(', ')})`);
+      });
+    });
+    for(const w of [m.take].concat(m.names)) assert.ok(!/\s[-—]\s/.test(w || ''), `${m.id}: a dash as punctuation`);
+  }
+  assert.ok(named > 5000, `only ${named} formulas checked`);
+});
+
+test('arrow pusher range: the regiochemistry the engine cannot see (Markovnikov, Zaitsev and Hofmann, epoxides, LDA, para)', () => {
+  const s = apModel(), M = s.OchemArrowModel, C = s.OchemChem;
+  const cN = (st, k) => C.neighbors(st, k).filter(n => st.atoms[n].el === 'C').length;   // carbons on a carbon
+  const ofType = id => M.allMechs().filter(m => m.typeId === id && /-\d+$/.test(m.id)).map(m => ({ m, path: M.pathOf(m) }));
+  const benzylic = (st, k) => C.neighbors(st, k).some(n => st.atoms[n].el === 'C' && C.neighbors(st, n).some(j => j !== k && C.findBond(st, n, j).order > 1));
+  // HX, water, the alkyne: X (or O) bonds to the carbon with more carbons than the one the H went to
+  for(const id of ['hx-add', 'hydration', 'alkyne-hx']) for(const { m, path } of ofType(id)){
+    const end = path[path.length - 1].st, x = m.steps[m.steps.length - 1].map(a => a[0]).find(k => k === 'xa' || k === 'ow') || 'ow';
+    const on = C.neighbors(end, x).find(n => end.atoms[n].el === 'C');
+    assert.equal(on, 'c2', `${m.id}: added to ${on}`);
+    // (as substituted, for a symmetrical alkene or alkyne: either end gives the same cation)
+    const s0 = path[0].st; assert.ok(cN(s0, 'c2') >= cN(s0, 'c1'), `${m.id}: c2 is not the more substituted carbon`);
+  }
+  // halohydrin and acid epoxide opening: the nucleophile at the more substituted carbon; base opening: the less
+  for(const { m, path } of ofType('halohydrin')) assert.ok(cN(path[0].st, 'c2') >= cN(path[0].st, 'c1'), m.id);
+  // acid opening only where one carbon is tertiary or benzylic (primary against secondary goes the other way)
+  for(const { m, path } of ofType('epoxide-acid')){ const st = path[0].st; assert.ok(cN(st, 'c2') > cN(st, 'c1') && (cN(st, 'c2') === 3 || benzylic(st, 'c2')), m.id); }
+  for(const { m, path } of ofType('epoxide-base')) assert.ok(cN(path[0].st, 'c1') <= cN(path[0].st, 'c2'), m.id);
+  // E2: tert-butoxide takes an H on a carbon with no other carbon (Hofmann); a small base, from the most substituted β
+  for(const { m, path } of ofType('e2')){
+    const st = path[0].st, bulky = /\(CH₃\)₃CO⁻/.test(m.names[0]), betas = C.neighbors(st, 'ca').filter(n => st.atoms[n].el === 'C');
+    const most = Math.max(...betas.map(b => cN(st, b))), taken = cN(st, 'cb');
+    if(bulky) assert.equal(taken, Math.min(...betas.map(b => cN(st, b))), `${m.id}: the bulky base does not take the least hindered H`);
+    else assert.equal(taken, most, `${m.id}: the small base does not give the Zaitsev alkene`);
+  }
+  // LDA on an unsymmetrical ketone: the α carbon with fewer carbons (kinetic)
+  // (the α carbon whose H is taken has no more carbons than the carbonyl's other α carbon)
+  for(const { m, path } of ofType('enolate')) if(/LDA/.test(m.names[0])){ const st = path[0].st, al = C.neighbors(st, 'c').filter(n => n !== 'ca' && st.atoms[n].el === 'C');
+    for(const o of al) assert.ok(cN(st, 'ca') <= cN(st, o), m.id); }
+  // SN1, E1, dehydration and alcohol + HX by SN1: the carbon that ionizes is tertiary or benzylic (a 2° only in dehydration)
+  for(const id of ['sn1', 'e1', 'dehydration']) for(const { m, path } of ofType(id)){ const st = path[0].st; assert.ok(cN(st, 'c') === 3 || benzylic(st, 'c') || (id === 'dehydration' && cN(st, 'c') === 2), m.id); }
+  // SN2: never at a 3° carbon; at a 2° carbon only with a weakly basic nucleophile
+  for(const { m, path } of ofType('sn2')){ const st = path[0].st, n = cN(st, 'c'); assert.ok(n <= 2, m.id); if(n === 2) assert.ok(/(I|Br|CN|N₃|HS|CH₃S)⁻$/.test(m.names[0]), m.id); }
+  // a 1,2 shift: the shifting bond grabbed anywhere (no end chosen) moves the group to C2, as the textbook arrow does
+  for(const { m, path } of ofType('rearrangement')) assert.ok(M.sameStructure(M.applyArrows(path[1].st, [{ from: 'bond:c3-g', to: 'c2' }]).structure, path[2].st), m.id);
+  // EAS: the attacked carbon is para to the group (r1 and r4 opposite in the ring)
+  // EAS: para (r1 and r4 opposite in the ring) for an ortho, para director; meta (r5) for a meta director
+  for(const { m, path } of ofType('eas')){ const st = path[1].st, meta = /directs meta/.test(m.take || ''); assert.ok(C.findBond(st, meta ? 'r5' : 'r4', 'e'), m.id); }
+});
+
+test('arrow pusher range: the ochem review fixes (2026-12-17): no species on another, isobutyl not SN2 with a strong base, branches written outward', () => {
+  const s = apModel(), M = s.OchemArrowModel, C = s.OchemChem;
+  // every state of every problem (every SN1 and aldol condensation state included): atoms of two species never touch
+  const seen = {};
+  for(const m of M.allMechs().filter(x => x.typeId)){
+    M.pathOf(m).forEach((p, si) => {
+      const st = p.st, frag = {};
+      C.fragments(st).forEach((f, i) => f.forEach(k => { frag[k] = i; }));
+      const keys = Object.keys(st.atoms);
+      for(let a = 0; a < keys.length; a++) for(let b = a + 1; b < keys.length; b++){
+        if(frag[keys[a]] === frag[keys[b]]) continue;
+        const x = st.atoms[keys[a]], y = st.atoms[keys[b]];
+        assert.ok(Math.hypot(x.x - y.x, x.y - y.y) >= (x.r || 14) + (y.r || 14), `${m.id} state ${si}: ${keys[a]} of one species touches ${keys[b]} of another`);
+      }
+      seen[m.typeId] = (seen[m.typeId] || 0) + 1;
+    });
+  }
+  assert.ok(seen.sn1 >= 99 * 4 && seen['aldol-condensation'] >= 30 * 3, `SN1 ${seen.sn1} and aldol condensation ${seen['aldol-condensation']} states checked`);
+  // a primary halide branched at Cβ (isobutyl) gives mostly E2 with HO⁻ or an alkoxide; it keeps the weakly basic nucleophiles
+  const sn2 = M.typeById('sn2').examples.map(id => M.mechById(id).names[0]), ibu = sn2.filter(n => /^\(CH₃\)₂CHCH₂(Cl|Br|I) \+ /.test(n));
+  assert.ok(!ibu.some(n => /\+ (HO|CH₃O|CH₃CH₂O|\(CH₃\)₃CO|HC≡C)⁻$/.test(n)), ibu.filter(n => /O⁻$|C⁻$/.test(n)).join(', '));
+  for(const nu of ['I⁻', 'CN⁻', 'N₃⁻', 'HS⁻', 'CH₃S⁻']) assert.ok(ibu.some(n => n.endsWith('+ ' + nu)), `isobutyl + ${nu} missing`);
+  // a group in brackets is written from the carbon it hangs on outward, equal groups merged: (OCOCH₂CH₃), (CH₂CH₃), (CH₃)₂
+  for(const m of M.allMechs()) for(const n of m.names){
+    assert.ok(!/\((OCO)?CH₃CH₂(CH₂)?\)(?![₂₃])/.test(n), `${m.id}: "${n}" writes a branch from its far end`);
+    assert.ok(!/\(CH₃\)\(CH₃\)/.test(n), `${m.id}: "${n}" does not merge two methyls`);
+  }
+  // 2-bromopropane's ionization stays in Explore, out of the Practice decks; phenol is not nitrated by mixed acid
+  const sn1 = M.typeById('sn1');
+  assert.ok(sn1.examples.includes('sn1-secondary') && !M.practiceOf(sn1).includes('sn1-secondary'));
+  assert.equal(M.practiceOf(sn1).length, sn1.examples.length - 1);
+  assert.ok(!M.typeById('eas').examples.some(id => /^C₆H₅OH \+ NO₂⁺/.test(M.mechById(id).names[0])), 'phenol with NO₂⁺');
 });
 
 test('arrow pusher v2: HBr adds Markovnikov by default; grabbing the other end gives the primary cation, with its note', () => {
