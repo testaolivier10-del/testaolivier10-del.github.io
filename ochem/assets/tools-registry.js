@@ -135,7 +135,9 @@
       teaches: 'pKa, conjugate base stability',
       topic: ['acidity-factors', 'pka', 'conjugate'],
       terms: ['pka', 'ario', 'conjugate-acid-base-pair', 'inductive-effect'],
-      studio: true
+      studio: true,
+      kit2: true,    // tools v2 (docs/tools-v2-acid-base-brief.md)
+      css: ['push-board']   // the ochem board's look: the wall, shadows, the charge red, the cause line colours
     },
     {
       slug: 'spectroscopy',
