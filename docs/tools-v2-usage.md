@@ -64,3 +64,4 @@ Batch 3 (owner said go, 2026-12-17): budget 6,000,000 agent tokens, stop line 5,
 | 2026-12-17 | NREMT age band fix (builder) | 150,616 | 624,942 |
 | 2026-12-17 | Bio depth review fixes (builder, resumed) | 243,594 | 868,536 |
 | 2026-12-17 | Bio depth targeted recheck (PASS) | 166,367 | 1,034,903 |
+| 2026-12-17 | arrow pusher review fixes (builder) | 247,061 | 1,281,964 |
