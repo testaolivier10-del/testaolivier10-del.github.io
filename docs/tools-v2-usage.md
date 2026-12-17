@@ -59,3 +59,7 @@ Batch 3 (owner said go, 2026-12-17): budget 6,000,000 agent tokens, stop line 5,
 
 | Date | Agent (task) | Tokens | Batch 3 total |
 |---|---|---|---|
+| 2026-12-17 | arrow pusher library review + ochem accuracy (BLOCK: 4 small) | 313,914 | 313,914 |
+| 2026-12-17 | NREMT depth recheck (BLOCK: child age bands) | 160,412 | 474,326 |
+| 2026-12-17 | NREMT age band fix (builder) | 150,616 | 624,942 |
+| 2026-12-17 | Bio depth review fixes (builder, resumed) | 243,594 | 868,536 |
