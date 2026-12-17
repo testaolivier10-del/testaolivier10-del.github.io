@@ -148,7 +148,9 @@
       teaches: 'IR, ¹H NMR, degrees of unsaturation',
       topic: ['ir', 'h-nmr', 'mass-spec'],
       terms: ['wavenumber', 'fingerprint-region', 'chemical-shift', 'degree-of-unsaturation'],
-      studio: true
+      studio: true,
+      kit2: true,    // tools v2 (docs/tools-v2-spectroscopy-brief.md)
+      css: ['push-board']   // the ochem board's look: the wall, shadows, the cause line colours
     },
     {
       slug: 'reagent-roadmap',

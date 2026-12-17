@@ -869,6 +869,7 @@
 
   function syncState(){
     if(!window.OchemToolState) return;
+    if(typeof X !== 'undefined' && X) return;
     var m = document.getElementById('spMode').querySelector('.on');
     var mode = m ? m.getAttribute('data-mode') : 'predict';
     window.OchemToolState.write({
@@ -1288,151 +1289,324 @@
   document.getElementById('spNew').addEventListener('click', newPuzzle);
 
 
-  /* ---- Tool Studio (docs/tools-calm.md) -----------------------------------
-     With the studio on (registry `studio: true`), the same elements move into
-     the calm frame. Read a spectrum: one spectrum at a time on the stage (IR,
-     or the NMR beside the structure), chosen in the dock with the compounds;
-     the band or signal you tapped in the caption and in Explanation; every band and
-     signal as tables, and the degrees of unsaturation, in Details. Identify
-     it: both spectra on the stage with the formula and counts as pills, the
-     four candidates (or Draw it) in the dock, the answer and its peak by peak
-     reasoning in Explanation, the peak lists in Details. Reference: the band and zone
-     charts on the stage, the formula box in the dock, its working in Explanation. */
-  var studio = window.OchemStudio || null, ls = null;
-  if(studio){
-    var Kit = window.OchemStudioKit;
+  /* ---- Tools v2 (docs/tools-v2-spectroscopy-brief.md) ----------------------
+     Explore is the picture in spectroscopy-explore.js (IR: a scan knob, the absorbing bond stretches; ¹H NMR: tap a
+     signal or an atom, its H and the neighbours that split it glow, a splitting tree grows). Test yourself: Identify
+     it (the old unknown, unchanged), Name the band, Read the signal and Degrees of unsaturation (new drills drawn from
+     generated pools), then the quiz. "?" holds the old Reference (band and zone charts), the formula calculator, Draw
+     your own (the builder; a drawn structure becomes the Explore molecule) and the note on the band or signal last
+     tapped. The old mode switch (#spMode) stays in the page, hidden; the dropdown drives it. */
+  var studio = window.OchemStudio || null, ls = null, kitApi = null, X = null;
+  var Kit = window.OchemStudioKit, K2 = window.LevlKit2;
+  function cur(){ return kitApi && kitApi.mode() === 'quiz' ? kitApi.part() : null; }
+  var drill = { band: null, sig: null, dou: null }, MolR = window.OchemMolecules;
+  if(studio && Kit && Kit.kit2 && K2 && window.OchemSpectroExplore){
     var $ = function(id){ return document.getElementById(id); };
     var mk = function(cls, html){ var d = document.createElement('div'); d.className = cls; if(html) d.innerHTML = html; return d; };
     studio.root.classList.add('sp-ls');
-    var spMode = Kit.seg($('spMode'), 'data-mode');
-    // Which spectrum the stage shows in Read a spectrum.
-    var view = mk('sp-ls-view', '<div class="tseg" role="group" aria-label="Spectrum"><button type="button" data-view="ir" class="on" aria-pressed="true">Infrared</button><button type="button" data-view="nmr" aria-pressed="false">¹H NMR</button></div>');
-    view.addEventListener('click', function(e){
-      var b = e.target.closest('[data-view]'); if(!b) return;
-      view.querySelectorAll('[data-view]').forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
-      ls.view = b.getAttribute('data-view');
-      studio.root.classList.toggle('sp-ls-nmr', ls.view === 'nmr');
-      studioPredict();
-    });
-    var predStage = mk('sp-ls-pred'); predStage.appendChild(root.querySelector('.sp-irlink')); predStage.appendChild(root.querySelector('.sp-nmrlink'));
-    var whyPeak = mk('sp-ls-peak');
-    whyPeak.appendChild($('spLinkNote'));
-    var puzStage = mk('sp-ls-puz'), puzDet = mk('ls-sec sp-ls-puzdet');
-    var ansBox = mk('sp-ls-ans'); ansBox.appendChild($('spAnsMode')); ansBox.appendChild($('spPickWrap')); ansBox.appendChild($('spDrawWrap'));
-    var newBtn = $('spNew'); ansBox.appendChild(newBtn);
-    var formula = mk('sp-ls-formula', '<p class="ls-lbl"><label for="spFormula">Degrees of unsaturation from a formula</label></p>');
+    X = window.OchemSpectroExplore(K2, { COMPOUNDS: COMPOUNDS, IR_BANDS: IR_BANDS, irBands: irBands, irTAt: irTAt, nmrMap: nmrMap, irLit: irLit,
+      MULT_NAME: MULT_NAME, binomial: binomial,
+      openBuilder: function(){ openBuilderSheet(); },
+      onPick: function(tab, item, c){ notePick(tab, item, c); },
+      onCompound: function(c){ if(!c.predicted && window.OchemToolState) window.OchemToolState.write({ mode: null, c: c.id }); } });
+    var puzStage = mk('sp2-q sp2-puz'), puzDet = mk('ls-sec sp-ls-puzdet');
+    var ansBox = mk('sp-ls-ans sp2-dock'); ansBox.appendChild($('spAnsMode')); ansBox.appendChild($('spPickWrap')); ansBox.appendChild($('spDrawWrap'));
+    ansBox.appendChild($('spNew'));
+    var bandStage = mk('sp2-q'), bandDock = mk('sp2-dock', '<p class="ls-lbl">Which bond makes the marked band?</p><div class="tchips" id="spBandOpts"></div><button type="button" class="tchip" id="spBandNew">New spectrum</button>');
+    var sigStage = mk('sp2-q'), sigDock = mk('sp2-dock', '<p class="ls-lbl" id="spSigAsk"></p><div class="tchips" id="spSigOpts"></div><button type="button" class="tchip" id="spSigNew">New molecule</button>');
+    var douStage = mk('sp2-q'), douDock = mk('sp2-dock', '<p class="ls-lbl">How many degrees of unsaturation?</p><div class="tchips" id="spDouOpts"></div><button type="button" class="tchip" id="spDouNew">New formula</button>');
+    var bandWhy = mk('sp2-why'), sigWhy = mk('sp2-why'), douWhy = mk('sp2-why');
+    var STAGE = { puzzle: puzStage, band: bandStage, signal: sigStage, dou: douStage };
+    var WHY = { puzzle: [$('spPuzzleVerdict'), $('spDrawMsg')], band: [bandWhy], signal: [sigWhy], dou: [douWhy] };
+    Object.keys(STAGE).forEach(function(k){ X.test.appendChild(STAGE[k]); STAGE[k].hidden = true; });
+    studio.add('why', [$('spPuzzleVerdict'), $('spDrawMsg'), bandWhy, sigWhy, douWhy], { mode: 'quiz' });
+    // "?": what was last tapped, the reference charts, the formula calculator, Draw your own, how far to trust it
+    var ref = mk('sp2-ref');
+    ref.innerHTML = '<p><button type="button" class="tk2-how" id="spRefHow">Show me how</button></p><div id="spPickNote"></div>' +
+      '<h3>Where things absorb: infrared</h3>';
+    ref.appendChild($('spRefIR'));
+    ref.appendChild(mk('', '<h3>Where things appear: ¹H NMR</h3>'));
+    ref.appendChild($('spRefNMR'));
+    var formula = mk('sp-ls-formula', '<h3>Degrees of unsaturation from a formula</h3><p class="ls-lbl"><label for="spFormula">Molecular formula</label></p>');
     var fIn = $('spFormula'), fTry = fIn.nextSibling;
-    formula.appendChild(fIn); if(fTry) formula.appendChild(fTry);
-    var refStage = mk('sp-ls-ref');
-    refStage.appendChild(mk('ls-pane-k', 'Where things absorb: infrared')); refStage.appendChild($('spRefIR'));
-    refStage.appendChild(mk('ls-pane-k', 'Where things appear: ¹H NMR')); refStage.appendChild($('spRefNMR'));
-    studio.add('stage', predStage, { mode: 'predict' });
-    studio.add('stage', puzStage, { mode: 'puzzle' });
-    studio.add('stage', refStage, { mode: 'ref' });
-    studio.add('dock', [view, $('spMore')], { mode: 'predict' });
-    // The standard frame (F1): the compounds in one grouped dropdown on the stage; drawing your own keeps its disclosure.
-    var cItem = function(c){ return { value: c.id, label: c.name }; };
-    cPick = studio.picker({ label: 'Compound', groups: [{ label: 'Start here', items: COMPOUNDS.slice(0, 6).map(cItem) }, { label: 'More compounds', items: COMPOUNDS.slice(6).map(cItem) }],
-      value: COMPOUNDS.indexOf(compound) >= 0 ? compound.id : COMPOUNDS[0].id, onChange: pickCompound }, 'predict');
-    $('spMore').querySelector('summary').textContent = 'Draw your own';
-    studio.add('dock', ansBox, { mode: 'puzzle' });
-    studio.add('dock', formula, { mode: 'ref' });
-    studio.add('why', [$('spPredicted'), whyPeak], { mode: 'predict' });
-    studio.add('why', [$('spPuzzleVerdict'), $('spDrawMsg')], { mode: 'puzzle' });
-    studio.add('why', $('spDouCalc'), { mode: 'ref' });
-    var detFirst = studio.details.firstChild;
-    var nmrNote = $('spNMRNote'), irNote = $('spIRNote'), dou = $('spDouBox');
-    dou.open = true; dou.classList.add('ls-open-h');
-    studio.add('details', [irNote, nmrNote, dou, $('spSend')], { mode: 'predict' });
-    studio.add('details', puzDet, { mode: 'puzzle' });
-    [irNote, nmrNote, dou, $('spSend'), puzDet].forEach(function(el){ studio.details.insertBefore(el, detFirst); });
-    spIROpen = true; spNMROpen = true;
+    formula.appendChild(fIn); if(fTry) formula.appendChild(fTry); formula.appendChild($('spDouCalc'));
+    ref.appendChild(formula);
+    var more = $('spMore'); more.querySelector('summary').textContent = 'Draw your own: predict its spectra';
+    ref.appendChild(more);
+    ref.appendChild(mk('', '<h3>How far to trust the picture</h3><p>Band positions and shapes are the textbook ranges (OpenStax <i>Organic Chemistry</i> 12.8 and 13.4, LibreTexts IR and NMR tables). The fingerprint region below 1500 cm⁻¹ is an illustrative pattern, not measured data. The speed a bond stretches at on the picture is relative only: stronger bonds and lighter atoms vibrate faster (higher wavenumber). In ¹H NMR the n + 1 rule holds for equivalent neighbours with similar coupling constants (about 7 Hz in a chain); O–H and N–H usually appear as broad singlets because the proton exchanges faster than it can couple. A drawn structure’s spectra are predicted by rules (additive shift increments), good to a few tenths of a ppm for ordinary compounds.</p>'));
     root.hidden = true;
-    $('spBuildToggle').addEventListener('click', function(){ Kit.builder($('spBuilder')); });
-    $('spAnsMode').addEventListener('click', function(){ Kit.builder($('spAnswerBuilder')); });
-    // The reference charts pack their labels to their width, known once showing.
-    $('spMode').addEventListener('click', function(){ if(spMode() === 'ref') redrawRef(); });
-    ls = { mode: spMode, view: 'ir', whyPeak: whyPeak, puzStage: puzStage, puzDet: puzDet };
-    var basePredict = renderPredict, basePuzzle = renderPuzzle;
-    /* Each chart is drawn at its box's size in pixels: the box of whichever
-       spectrum is showing (IR and NMR share one layout, so the other's box is
-       the same size). Redrawn when the stage is resized. */
-    var measure = function(){
-      var box = $(ls.view === 'nmr' ? 'spNMR' : 'spIR');
-      var w = box ? box.clientWidth - 8 : 0, h = box ? box.clientHeight - 12 : 0;
-      chartPx = w > 200 && h > 140 ? { w: Math.round(w), h: Math.round(h) } : null;
-    };
-    renderPredict = function(){ measure(); basePredict(); studioPredict(); };
-    if(window.ResizeObserver){
-      var lastPx = '';
-      new ResizeObserver(function(){
-        if(spMode() !== 'predict') return;
-        measure();
-        var k = chartPx ? chartPx.w + 'x' + chartPx.h : '';
-        if(k !== lastPx){ lastPx = k; renderPredict(); }
-      }).observe(predStage);
-    }
+    more.querySelector('#spBuildToggle').addEventListener('click', function(){ Kit.builder(more.querySelector('#spBuilder')); });
+    ansBox.querySelector('#spAnsMode').addEventListener('click', function(){ Kit.builder(ansBox.querySelector('#spAnswerBuilder')); });
+    var helpBtn = studio.root.querySelector('.ls-help');
+    if(helpBtn) helpBtn.addEventListener('click', function(){ setTimeout(redrawRef, 80); });
+    ls = { mode: cur, puzStage: puzStage, puzDet: puzDet };
+    var basePuzzle = renderPuzzle;
     renderPuzzle = function(){ basePuzzle(); studioPuzzle(); };
-  }
-
-  /* The axis title shares the tick labels' line once they are enlarged for
-     a phone, so it gets a class the narrow layout can drop (the unit is in
-     the label under the chart). */
-  function markAxisTitle(scope){
-    (scope || document).querySelectorAll('text.sp-axis').forEach(function(t){
-      if(!/^wavenumber/.test(t.textContent)) return;
-      t.classList.add('sp-ls-irt');
-      var chart = t.closest('.sp-chart');
-      if(chart && !(chart.nextElementSibling && chart.nextElementSibling.classList.contains('sp-ls-unit'))){
-        var u = document.createElement('p'); u.className = 'sp-ls-unit'; u.setAttribute('aria-hidden', 'true'); u.textContent = 'wavenumber (cm⁻¹)';
-        chart.parentNode.insertBefore(u, chart.nextSibling);
-      }
+    var onShow = function(mode, part){
+      X.show(mode);
+      var q = mode === 'quiz';
+      Object.keys(STAGE).forEach(function(k){ STAGE[k].hidden = !(q && part === k); });
+      Object.keys(WHY).forEach(function(k){ WHY[k].forEach(function(e){ if(e) e.hidden = !(q && part === k); }); });
+      if(q && part === 'puzzle'){ if(!puzzle) newPuzzle(); else studioPuzzle(); }
+      if(q && part === 'band'){ if(!drill.band) newBand(); else renderBand(); }
+      if(q && part === 'signal'){ if(!drill.sig) newSig(); else renderSig(); }
+      if(q && part === 'dou'){ if(!drill.dou) newDou(); else renderDou2(); }
+      if(window.OchemToolState) window.OchemToolState.write(q ? { mode: part === 'puzzle' ? 'puzzle' : part, c: null } : { mode: null, c: (X.compound() && !X.compound().predicted) ? X.compound().id : null });
+    };
+    kitApi = Kit.kit2({
+      stage: X.stage, ref: ref, onShow: onShow,
+      parts: [
+        { value: 'puzzle', label: 'Identify it', dock: ansBox, task: function(){ return puzTask(); } },
+        { value: 'band', label: 'Name the band', dock: bandDock, task: function(){ return bandTask(); } },
+        { value: 'signal', label: 'Read the signal', dock: sigDock, task: function(){ return sigTask(); } },
+        { value: 'dou', label: 'Degrees of unsaturation', dock: douDock, task: function(){ return douTask(); } }],
+      check: { label: 'Quiz: 6 questions', task: { kicker: 'Test yourself', title: 'Quiz: 6 questions', todo: 'Peaks to structure, and structure to peaks.' } }
     });
+    $('spBandNew').addEventListener('click', newBand);
+    $('spSigNew').addEventListener('click', newSig);
+    $('spDouNew').addEventListener('click', newDou);
+    $('spRefHow').addEventListener('click', function(){ studio.close(); if(kitApi) kitApi.go('explore'); var h = X.stage.querySelector('.sp2-ex .tk2-how'); if(h) h.click(); });
   }
-  function studioPredict(){
-    if(!ls) return;
-    markAxisTitle(document.getElementById('spIR'));
-    // The tapped band's note is the caption; its sentence is in Explanation too.
-    var old = ls.whyPeak.querySelector('.sp-ls-irnote'); if(old) old.remove();
-    var irP = document.querySelector('#spIRNote > p.sp-linknote');
-    if(irP){ irP.classList.add('sp-ls-irnote'); ls.whyPeak.insertBefore(irP, ls.whyPeak.firstChild); }
-    ['#spIRBox', '#spNMRBox'].forEach(function(sel){ var d = document.querySelector(sel); if(d){ d.open = true; d.classList.add('ls-open-h'); } });
-    var name = esc(compound.name || 'Your molecule'), cap, right = [];
-    if(ls.view === 'ir'){
-      var pk = hlIR !== null && compound.ir[hlIR];
-      cap = pk ? '<b>' + pk.cm + ' cm⁻¹: ' + esc(pk.label) + '.</b> ' + esc(pk.note)
-               : '<b>The infrared spectrum of ' + name + '.</b> Tap a marker to see what that band means.';
-      if(pk) right.push({ html: pk.cm + ' <small>cm⁻¹</small>', k: 'band', tone: 'readout' });
-    } else {
-      var hs = hlNMR !== null && compound.nmr[hlNMR];
-      cap = hs ? '<b>' + hs.ppm.toFixed(2) + ' ppm, ' + hs.h + 'H, ' + esc(MULT_NAME[hs.mult] || hs.mult) + ': ' + esc(hs.label) + '.</b> ' + esc(hs.note)
-               : '<b>The ¹H NMR of ' + name + '.</b> Each signal is one set of equivalent hydrogens. Tap a signal or an atom.';
-      if(hs) right.push({ html: hs.ppm.toFixed(2) + ' <small>ppm</small>', k: hs.h + 'H', tone: 'readout' });
-    }
-    studio.caption(cap, 'predict');
-    studio.pills([{ html: name + (compound.formula ? ' · ' + esc(compound.formula) : ''), tone: 'ghost' }].concat(compound.predicted ? [{ html: 'Predicted', tone: 'warn' }] : []), 'left', 'predict');
-    studio.pills(right, 'right', 'predict');
+  function extras(topic){ return Kit && Kit.extras ? Kit.extras({ topic: topic || 'ir' }) : []; }
+  // a chart drawn at the stage's width in pixels (the fixed 640 unit chart shrank its words under 11 px on a phone)
+  function sized(fn, c, i){
+    var w = X && X.stage.clientWidth ? X.stage.clientWidth - 48 : 600, old = chartPx;
+    chartPx = { w: Math.max(280, Math.min(900, Math.round(w))), h: w < 500 ? 230 : 260 };
+    var out = fn(c, i, true); chartPx = old; return out;
+  }
+  function openBuilderSheet(){
+    if(!studio) return;
+    var m = document.getElementById('spMore'); if(m) m.open = true;
+    var t = document.getElementById('spBuildToggle'); if(t && document.getElementById('spBuilder').hidden) t.click();
+    studio.open('details');
+    setTimeout(function(){ if(m && m.scrollIntoView) m.scrollIntoView({ block: 'start' }); }, 120);
+  }
+  // "?" carries the full note for the band or signal last tapped in Explore (the old caption)
+  function notePick(tab, item, c){
+    var el = document.getElementById('spPickNote'); if(!el) return;
+    if(!item){ el.innerHTML = ''; return; }
+    el.innerHTML = '<h3>' + (tab === 'ir' ? 'The band you are on' : 'The signal you tapped') + '</h3><p><b>' + esc(c.name || 'Your molecule') + ', ' +
+      (tab === 'ir' ? item.cm + ' cm⁻¹, ' + esc(item.label) : item.ppm.toFixed(2) + ' ppm, ' + item.h + ' H, ' + esc(MULT_NAME[item.mult] || item.mult) + ', ' + esc(item.label)) + '.</b> ' + esc(item.note || '') + '</p>';
   }
 
+  /* Identify it (the old unknown). */
+  function puzTask(){
+    if(!puzzle) return { kicker: 'Test yourself', title: 'Identify the unknown', todo: 'Formula first, then the spectra.' };
+    var n = 'Unknown ' + (score.total + (puzzleGuess ? 0 : 1));
+    if(!puzzleGuess) return { kicker: 'Test yourself', count: n, title: 'What is it?', todo: 'Degrees of unsaturation first, then C=O and O–H or N–H, then the NMR. Pick an answer, or draw it.' };
+    var ok = puzzleGuess === puzzle.answer.id;
+    return { kicker: 'Test yourself', count: n, title: ok ? 'Correct.' : 'It was ' + esc(puzzle.answer.name) + '.', todo: esc(puzzle.answer.name) + ', ' + esc(puzzle.answer.structure) + '.', tone: ok ? 'good' : 'bad' };
+  }
   function studioPuzzle(){
     if(!ls || !puzzle) return;
     var data = document.getElementById('spPuzzleData'), c = puzzle.answer;
-    ls.puzStage.innerHTML = ''; ls.puzDet.innerHTML = '<h3 class="ls-h">The data as lists</h3>';
-    data.querySelectorAll('.sp-chart').forEach(function(ch){ ls.puzStage.appendChild(ch); });
-    markAxisTitle(ls.puzStage);
-    var tbl = data.querySelector('.ttable-scroll'); if(tbl) ls.puzDet.appendChild(tbl);
+    ls.puzStage.innerHTML = ''; ls.puzDet.innerHTML = '';
     var d = degreesOfUnsaturation(parseFormula(c.formula));
-    var left = [{ html: esc(c.formula), tone: 'ghost' }, { html: 'DoU ' + d, tone: 'ghost' }, { html: c.nmr.length + ' NMR signals', tone: 'ghost' }], cap;
-    if(!puzzleGuess){
-      cap = '<b>What is it?</b> Formula and degrees of unsaturation first, then C=O and O–H or N–H, then the NMR. Pick an answer.';
-    } else {
+    ls.puzStage.appendChild(Object.assign(document.createElement('p'), { className: 'sp2-qhead', innerHTML: '<b>' + esc(c.formula) + '</b> · degrees of unsaturation ' + d + ' · ' + c.nmr.length + ' NMR signals' }));
+    [irSpectrum, nmrSpectrum].forEach(function(fn){ var ch = document.createElement('div'); ch.className = 'sp-chart'; ch.innerHTML = sized(fn, c, null); ls.puzStage.appendChild(ch); });
+    var tbl = data.querySelector('.ttable-scroll'); if(tbl) ls.puzStage.appendChild(tbl);
+    if(cur() !== 'puzzle') return;
+    studio.task(puzTask(), 'quiz');
+    if(puzzleGuess){
       var ok = puzzleGuess === c.id;
-      left.unshift({ html: ok ? 'Correct' : 'It was ' + esc(c.name), tone: ok ? 'good' : 'bad' });
-      cap = '<b>' + (ok ? 'Correct: ' : 'It was ') + esc(c.name) + ', ' + esc(c.structure) + '.</b> Explanation goes peak by peak.';
-    }
-    studio.caption(cap, 'puzzle');
-    studio.pills(left, 'left', 'puzzle');
-    studio.pills(score.total ? [{ html: score.right + ' of ' + score.total + ' right', tone: 'ghost' }] : [], 'right', 'puzzle');
+      studio.done({ kicker: ok ? 'Correct' : 'Not this time', title: (ok ? 'Correct: ' : 'It was ') + esc(c.name) + '.', text: esc(c.tell || ''),
+        next: { label: 'Next unknown', onClick: newPuzzle },
+        links: [{ label: 'Try this one again', onClick: function(){ puzzleGuess = null; renderPuzzle(); } }].concat(extras('ir')) }, 'quiz');
+    } else studio.done(false, 'quiz');
+  }
+
+  /* ---- The drills' pools --------------------------------------------------
+     The 18 tabulated compounds plus chain molecules whose spectra spectra-predict.js works out from the structure.
+     IR bands come from its functional group lookup (the textbook ranges), so every predicted molecule serves Name
+     the band. Only those whose predicted ¹H splitting is the textbook one serve Read the signal (alkenes, terminal
+     alkynes, formates and N-methyl amides are left out: their real patterns are not plain n + 1). Pool sizes are
+     counted in scripts/test/ochem-spectroscopy-v2.test.mjs. */
+  var EXTRA = [
+    ['1-propanol', 'CH3CH2CH2OH', 1], ['1-butanol', 'CH3CH2CH2CH2OH', 1], ['2-butanol', 'CH3CH(OH)CH2CH3', 1], ['tert-butanol', '(CH3)3COH', 1],
+    ['Propanal', 'CH3CH2CHO', 1], ['Butanal', 'CH3CH2CH2CHO', 1], ['2-butanone', 'CH3CH2COCH3', 1], ['2-pentanone', 'CH3COCH2CH2CH3', 1],
+    ['Propanoic acid', 'CH3CH2COOH', 1], ['Butanoic acid', 'CH3CH2CH2COOH', 1], ['2-methylpropanoic acid', '(CH3)2CHCOOH', 1],
+    ['Methyl acetate', 'CH3COOCH3', 1], ['Ethyl propanoate', 'CH3CH2COOCH2CH3', 1], ['Ethyl formate', 'HCOOCH2CH3', 0],
+    ['Propylamine', 'CH3CH2CH2NH2', 1], ['Diethylamine', 'CH3CH2NHCH2CH3', 1], ['N-methylacetamide', 'CH3CONHCH3', 0],
+    ['Propanenitrile', 'CH3CH2CN', 1], ['1-butyne', 'HC#CCH2CH3', 0], ['1-butene', 'CH2=CHCH2CH3', 0], ['Methyl acrylate', 'CH2=CHCOOCH3', 0],
+    ['Ethyl methyl ether', 'CH3OCH2CH3', 1], ['Butane', 'CH3CH2CH2CH3', 1], ['Bromoethane', 'CH3CH2Br', 1], ['1-chloropropane', 'CH3CH2CH2Cl', 1],
+    ['Nitromethane', 'CH3NO2', 1]
+  ];
+  var extraCache = null;
+  function extras2(){
+    if(extraCache) return extraCache;
+    extraCache = [];
+    if(!window.OchemBuilder || !window.OchemSpectra) return extraCache;
+    EXTRA.forEach(function(e){
+      try{ var r = window.OchemBuilder.parse(e[1]); if(!r || !r.st) return; var p = window.OchemSpectra.predict(r.st, e[0]); p.id = 'x-' + e[1]; p.name = e[0]; p._st = r.st; p.nmrOk = !!e[2]; extraCache.push(p); }catch(x){}
+    });
+    return extraCache;
+  }
+  // a band's kind: what a student should name it (one kind per bond, whatever the compound calls it)
+  var KINDS = [
+    { k: 'O–H (alcohol)', re: /^O–H(?! \(acid)/, lo: 3200, hi: 3600 }, { k: 'O–H (carboxylic acid)', re: /O–H \(acid/, lo: 2500, hi: 3300 },
+    { k: 'N–H', re: /^N–H/, lo: 3150, hi: 3500 }, { k: '≡C–H', re: /≡C–H/, lo: 3270, hi: 3330 }, { k: 'sp² C–H', re: /sp² C–H/, lo: 3000, hi: 3100 },
+    { k: 'sp³ C–H', re: /sp³ C–H/, lo: 2850, hi: 3000 }, { k: 'aldehyde C–H', re: /aldehyde C–H/, lo: 2700, hi: 2830 }, { k: 'C≡N', re: /C≡N/, lo: 2210, hi: 2260 },
+    { k: 'C≡C', re: /C≡C/, lo: 2100, hi: 2260 }, { k: 'C=O', re: /C=O/, lo: 1630, hi: 1750 }, { k: 'C=C (alkene)', re: /^C=C(?! aromatic)| C=C \(vinyl|^C=C stretch|C=C \(vinyl\)/, lo: 1620, hi: 1680 },
+    { k: 'aromatic C=C', re: /aromatic C=C/, lo: 1450, hi: 1620 }, { k: 'C–O', re: /C–O/, lo: 1000, hi: 1300 }, { k: 'N–O (nitro)', re: /N–O/, lo: 1340, hi: 1560 }
+  ];
+  function kindOf(label){ for(var i = 0; i < KINDS.length; i++) if(KINDS[i].re.test(label)) return KINDS[i]; return null; }
+  function bandPool(){
+    var out = [];
+    COMPOUNDS.concat(extras2()).forEach(function(c){ (c.ir || []).forEach(function(b, i){ var k = kindOf(b.label); if(k) out.push({ c: c, i: i, kind: k }); }); });
+    return out;
+  }
+  function sigPool(){
+    var out = [];
+    COMPOUNDS.concat(extras2().filter(function(c){ return c.nmrOk; })).forEach(function(c){
+      if(!nmrMap(c)) return;
+      (c.nmr || []).forEach(function(s, i){ if(/^(s|d|t|q|quint|sext|sept)$/.test(s.mult)) out.push({ c: c, i: i, kind: 'split' }); });
+      out.push({ c: c, i: -1, kind: 'count' });
+    });
+    return out;
+  }
+  /* Degrees of unsaturation: every formula CcHhNnOoXx with 2 to 10 carbons, up to two N and two O, no halogen, one Cl
+     or one Br, and 0 to 5 degrees, H from the formula; left out: formulas with fewer H than C − 2 or more degrees than
+     about 0.7 per carbon (C₆H₃Br, five degrees on six carbons, is not a compound a course would ask about). */
+  function douPool(){
+    var out = [];
+    for(var c = 2; c <= 10; c++) for(var n = 0; n <= 2; n++) for(var o = 0; o <= 2; o++) ['', 'Cl', 'Br'].forEach(function(x){
+      for(var u = 0; u <= Math.min(5, Math.ceil(c * 0.7)); u++){ var h = 2 * c + 2 + n - (x ? 1 : 0) - 2 * u; if(h >= Math.max(2, c - 2)) out.push({ c: c, h: h, n: n, o: o, x: x, u: u }); }
+    });
+    return out;
+  }
+  var SUB = '₀₁₂₃₄₅₆₇₈₉';
+  function sub(n){ return n === 1 ? '' : String(n).split('').map(function(d){ return SUB[+d]; }).join(''); }
+  function fText(f){ return 'C' + sub(f.c) + 'H' + sub(f.h) + (f.n ? 'N' + sub(f.n) : '') + (f.o ? 'O' + sub(f.o) : '') + (f.x || ''); }
+  function shuffle(a){ for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pickFrom(pool, recent, key){ for(var t = 0; t < 60; t++){ var x = pool[Math.floor(Math.random() * pool.length)]; if(recent.indexOf(key(x)) < 0) return x; } return pool[0]; }
+
+  /* Name the band: one band of a spectrum marked; which bond is it? The wrong choices are kinds that do not absorb
+     anywhere near that wavenumber, so the question has one right answer. */
+  var bandRecent = [], bandN = 0;
+  function newBand(){
+    var pool = bandPool(), item;
+    // sp³ C–H is in nearly every spectrum: asked at most one time in five
+    for(var t = 0; t < 30; t++){ item = pickFrom(pool, bandRecent, function(x){ return x.c.id + x.i; }); if(item.kind.k !== 'sp³ C–H' || Math.random() < 0.2) break; }
+    bandRecent.push(item.c.id + item.i); if(bandRecent.length > 25) bandRecent.shift();
+    var b = item.c.ir[item.i], wrong = KINDS.filter(function(k){ return k !== item.kind && (b.cm < k.lo - 60 || b.cm > k.hi + 60); });
+    drill.band = { item: item, opts: shuffle([item.kind.k].concat(shuffle(wrong).slice(0, 3).map(function(k){ return k.k; }))), guess: null };
+    bandN++;
+    renderBand();
+  }
+  function oneMarker(svg, i){
+    return svg.replace(/<g class="sp-peak[^"]*" data-peak="(\d+)"[\s\S]*?<\/g>/g, function(m, k){ return +k === i ? m.replace(/<title>[\s\S]*?<\/title>/, '').replace(/aria-label="[^"]*"/, 'aria-label="the marked band"') : ''; });
+  }
+  function renderBand(){
+    var d = drill.band; if(!d) return;
+    var c = d.item.c, b = c.ir[d.item.i], done = d.guess !== null;
+    bandStage.innerHTML = '<p class="sp2-qhead">' + (done ? '<b>' + esc(c.name) + '</b> · ' : '') + 'The marked band: <b>' + b.cm + ' cm⁻¹</b></p><div class="sp-chart">' + oneMarker(irSpectrum(c, d.item.i), d.item.i) + '</div>';
+    var o = document.getElementById('spBandOpts');
+    o.innerHTML = d.opts.map(function(k){ var cls = done ? (k === d.item.kind.k ? ' sp-opt--right' : (k === d.guess ? ' sp-opt--wrong' : '')) : ''; return '<button type="button" class="tchip' + cls + '" data-k="' + esc(k) + '"' + (done ? ' disabled' : '') + '>' + esc(k) + '</button>'; }).join('');
+    o.querySelectorAll('.tchip').forEach(function(x){ x.addEventListener('click', function(){ if(d.guess !== null) return; d.guess = x.getAttribute('data-k'); renderBand(); }); });
+    var ok = d.guess === d.item.kind.k;
+    bandWhy.innerHTML = done ? '<div class="tnote ' + (ok ? 'tnote--good' : 'tnote--bad') + '"><span class="tnote__k">' + esc(d.item.kind.k) + '</span>' + b.cm + ' cm⁻¹ in ' + esc(c.name) + (c.predicted ? ' (predicted)' : '') + ': ' + esc(b.label) + '. ' +
+      esc(b.note || ('This kind of bond absorbs from about ' + d.item.kind.lo + ' to ' + d.item.kind.hi + ' cm⁻¹.')) + '</div>' : '';
+    studioBand();
+  }
+  function bandTask(){
+    var d = drill.band; if(!d) return { kicker: 'Test yourself', title: 'Name the band', todo: 'Which bond absorbs there?' };
+    var b = d.item.c.ir[d.item.i];
+    if(d.guess === null) return { kicker: 'Test yourself', count: 'Spectrum ' + bandN, title: 'Which bond absorbs at ' + b.cm + ' cm⁻¹?', todo: 'Read where the band is and its shape: broad, sharp, strong or weak.' };
+    var ok = d.guess === d.item.kind.k;
+    return { kicker: 'Test yourself', count: 'Spectrum ' + bandN, title: ok ? 'Right.' : 'Not this time.', todo: 'It is ' + esc(d.item.kind.k) + ' (' + esc(d.item.c.name) + ').', tone: ok ? 'good' : 'bad' };
+  }
+  function studioBand(){
+    if(cur() !== 'band') return;
+    var d = drill.band; studio.task(bandTask(), 'quiz');
+    if(d.guess !== null){ var ok = d.guess === d.item.kind.k, b = d.item.c.ir[d.item.i];
+      studio.done({ kicker: ok ? 'Right' : 'Not this time', title: esc(d.item.kind.k) + ' at ' + b.cm + ' cm⁻¹.', text: esc(d.item.c.name) + ': ' + esc(b.label) + '. This kind absorbs from about ' + d.item.kind.lo + ' to ' + d.item.kind.hi + ' cm⁻¹.',
+        next: { label: 'Next spectrum', onClick: newBand }, links: [{ label: 'Try this one again', onClick: function(){ d.guess = null; renderBand(); } }].concat(extras('ir')) }, 'quiz');
+    } else studio.done(false, 'quiz');
+  }
+
+  /* Read the signal: the highlighted H's splitting (n neighbours give n + 1 lines), or how many signals in all. */
+  var sigRecent = [], sigN = 0, SPLITS = ['s', 'd', 't', 'q', 'quint', 'sext', 'sept'];
+  function newSig(){
+    var item = pickFrom(sigPool(), sigRecent, function(x){ return x.c.id + ':' + x.i; });
+    sigRecent.push(item.c.id + ':' + item.i); if(sigRecent.length > 30) sigRecent.shift();
+    var opts;
+    if(item.kind === 'split'){ var m = item.c.nmr[item.i].mult, at = SPLITS.indexOf(m), near = SPLITS.filter(function(x, j){ return x !== m && Math.abs(j - at) <= 3; });
+      opts = shuffle([m].concat(shuffle(near).slice(0, 3))); }
+    else { var n = item.c.nmr.length, set = [n]; [n + 1, n - 1, n + 2, n - 2].forEach(function(v){ if(v >= 1 && set.length < 4 && set.indexOf(v) < 0) set.push(v); }); opts = shuffle(set.map(String)); }
+    drill.sig = { item: item, opts: opts, guess: null };
+    sigN++;
+    renderSig();
+  }
+  function sigAnswer(d){ return d.item.kind === 'split' ? d.item.c.nmr[d.item.i].mult : String(d.item.c.nmr.length); }
+  function renderSig(){
+    var d = drill.sig; if(!d) return;
+    var c = d.item.c, map = nmrMap(c), done = d.guess !== null, keys = d.item.i >= 0 ? (map.sig[d.item.i] || []) : [];
+    var molSvg = MolR && map ? MolR.svg(Object.assign({}, map.mol), { caption: '', label: c.name, correct: keys }) : '';
+    sigStage.innerHTML = '<p class="sp2-qhead"><b>' + esc(c.name) + '</b>' + (c.predicted ? ' (predicted spectrum)' : '') + '</p><div class="sp2-qmol">' + molSvg + '</div>' +
+      (done ? '<div class="sp-chart">' + sized(nmrSpectrum, c, d.item.i >= 0 ? d.item.i : null) + '</div>' : '');
+    document.getElementById('spSigAsk').textContent = d.item.kind === 'split' ? 'How is the signal of the highlighted H split?' : 'How many ¹H NMR signals does it give?';
+    var o = document.getElementById('spSigOpts');
+    o.innerHTML = d.opts.map(function(k){ var cls = done ? (k === sigAnswer(d) ? ' sp-opt--right' : (k === d.guess ? ' sp-opt--wrong' : '')) : ''; return '<button type="button" class="tchip' + cls + '" data-k="' + esc(k) + '"' + (done ? ' disabled' : '') + '>' + esc(d.item.kind === 'split' ? (MULT_NAME[k] || k) : k) + '</button>'; }).join('');
+    o.querySelectorAll('.tchip').forEach(function(x){ x.addEventListener('click', function(){ if(d.guess !== null) return; d.guess = x.getAttribute('data-k'); renderSig(); }); });
+    var ok = d.guess === sigAnswer(d);
+    if(!done) sigWhy.innerHTML = '';
+    else if(d.item.kind === 'split'){ var s = c.nmr[d.item.i], n = SPLITS.indexOf(s.mult);
+      sigWhy.innerHTML = '<div class="tnote ' + (ok ? 'tnote--good' : 'tnote--bad') + '"><span class="tnote__k">' + esc(MULT_NAME[s.mult]) + '</span>' + esc(s.label) + ' (' + s.h + ' H, ' + s.ppm.toFixed(2) + ' ppm): ' +
+        (/OH|NH|COOH/.test(s.label) && s.mult === 's' ? 'an O–H or N–H proton exchanges between molecules faster than it can couple, so it shows as a singlet with no splitting. ' : n + ' neighbouring H that are not equivalent to it, so ' + n + ' + 1 = ' + (n + 1) + ' line' + (n ? 's' : '') + '. ') + esc(s.note || '') + '</div>'; }
+    else sigWhy.innerHTML = '<div class="tnote ' + (ok ? 'tnote--good' : 'tnote--bad') + '"><span class="tnote__k">' + c.nmr.length + ' signals</span>One signal for each set of equivalent H: ' + c.nmr.map(function(s){ return esc(s.label) + ' (' + s.h + ' H)'; }).join(', ') + '. H related by symmetry, or on a freely turning CH₃, are one set.</div>';
+    studioSig();
+  }
+  function sigTask(){
+    var d = drill.sig; if(!d) return { kicker: 'Test yourself', title: 'Read the signal', todo: '' };
+    var q = d.item.kind === 'split' ? 'How is the highlighted H’s signal split?' : 'How many ¹H signals?';
+    if(d.guess === null) return { kicker: 'Test yourself', count: 'Molecule ' + sigN, title: q, todo: d.item.kind === 'split' ? 'Count the H on the neighbouring atoms that are not equivalent to it: n neighbours give n + 1 lines.' : 'Group the H into sets that are equivalent by symmetry.' };
+    var ok = d.guess === sigAnswer(d);
+    return { kicker: 'Test yourself', count: 'Molecule ' + sigN, title: ok ? 'Right.' : 'Not this time.', todo: d.item.kind === 'split' ? 'A ' + esc(MULT_NAME[sigAnswer(d)]) + '.' : sigAnswer(d) + ' signals.', tone: ok ? 'good' : 'bad' };
+  }
+  function studioSig(){
+    if(cur() !== 'signal') return;
+    var d = drill.sig; studio.task(sigTask(), 'quiz');
+    if(d.guess !== null){ var ok = d.guess === sigAnswer(d);
+      studio.done({ kicker: ok ? 'Right' : 'Not this time', title: d.item.kind === 'split' ? 'A ' + esc(MULT_NAME[sigAnswer(d)]) + '.' : sigAnswer(d) + ' signals.', text: 'The spectrum is drawn on the picture now. Full explanation says why.',
+        next: { label: 'Next molecule', onClick: newSig }, links: [{ label: 'Try this one again', onClick: function(){ d.guess = null; renderSig(); } }].concat(extras('h-nmr')) }, 'quiz');
+    } else studio.done(false, 'quiz');
+  }
+
+  /* Degrees of unsaturation from a formula. */
+  var douRecent = [], douN = 0, DOU = null;
+  function newDou(){
+    DOU = DOU || douPool();
+    var f = pickFrom(DOU, douRecent, fText); douRecent.push(fText(f)); if(douRecent.length > 40) douRecent.shift();
+    var set = [f.u]; [f.u + 1, f.u - 1, f.u + 2, f.u + 3].forEach(function(v){ if(v >= 0 && set.length < 4 && set.indexOf(v) < 0) set.push(v); });
+    drill.dou = { f: f, opts: shuffle(set), guess: null };
+    douN++;
+    renderDou2();
+  }
+  function douMeans(u){ return u === 0 ? 'no rings and no π bonds' : u === 1 ? 'one ring or one π bond (a C=O or a C=C)' : u === 2 ? 'two π bonds, a ring and a π bond, or one triple bond' : u === 3 ? 'three rings or π bonds' : 'often a benzene ring (one ring and three C=C) and ' + (u - 4 ? (u - 4) + ' more' : 'nothing more'); }
+  function renderDou2(){
+    var d = drill.dou; if(!d) return;
+    var f = d.f, done = d.guess !== null;
+    douStage.innerHTML = '<p class="sp2-qhead">Molecular formula</p><div class="sp2-formula">' + fText(f) + '</div>';
+    var o = document.getElementById('spDouOpts');
+    o.innerHTML = d.opts.map(function(v){ var cls = done ? (v === f.u ? ' sp-opt--right' : (v === d.guess ? ' sp-opt--wrong' : '')) : ''; return '<button type="button" class="tchip' + cls + '" data-v="' + v + '"' + (done ? ' disabled' : '') + '>' + v + '</button>'; }).join('');
+    o.querySelectorAll('.tchip').forEach(function(x){ x.addEventListener('click', function(){ if(d.guess !== null) return; d.guess = +x.getAttribute('data-v'); renderDou2(); }); });
+    var ok = d.guess === f.u, X0 = f.x ? 1 : 0;
+    douWhy.innerHTML = done ? '<div class="tnote ' + (ok ? 'tnote--good' : 'tnote--bad') + '"><span class="tnote__k">' + f.u + '</span>(2C + 2 + N − H − X) / 2 = (2 × ' + f.c + ' + 2 + ' + f.n + ' − ' + f.h + ' − ' + X0 + ') / 2 = ' + f.u + '. Oxygen does not count. ' + f.u + ' means ' + douMeans(f.u) + '.</div>' : '';
+    studioDou();
+  }
+  function douTask(){
+    var d = drill.dou; if(!d) return { kicker: 'Test yourself', title: 'Degrees of unsaturation', todo: '' };
+    if(d.guess === null) return { kicker: 'Test yourself', count: 'Formula ' + douN, title: 'How many degrees of unsaturation?', todo: '(2C + 2 + N − H − X) / 2. Halogens count like H; oxygen does not count.' };
+    var ok = d.guess === d.f.u;
+    return { kicker: 'Test yourself', count: 'Formula ' + douN, title: ok ? 'Right.' : 'Not this time.', todo: fText(d.f) + ' has ' + d.f.u + '.', tone: ok ? 'good' : 'bad' };
+  }
+  function studioDou(){
+    if(cur() !== 'dou') return;
+    var d = drill.dou; studio.task(douTask(), 'quiz');
+    if(d.guess !== null){ var ok = d.guess === d.f.u;
+      studio.done({ kicker: ok ? 'Right' : 'Not this time', title: fText(d.f) + ': ' + d.f.u + '.', text: d.f.u + ' means ' + douMeans(d.f.u) + '.',
+        next: { label: 'Next formula', onClick: newDou }, links: [{ label: 'Try this one again', onClick: function(){ d.guess = null; renderDou2(); } }].concat(extras('ir')) }, 'quiz');
+    } else studio.done(false, 'quiz');
   }
 
   /* The compound in the address bar, read before the first render: that
@@ -1491,6 +1665,7 @@
           compound = p;
           hlIR = null; hlNMR = null;
           renderPredict();
+          if(X) X.setCompound(p);
         }
       });
     }
@@ -1603,18 +1778,19 @@
     }
     var hit = COMPOUNDS.filter(function(c){ return c.id === q.c; })[0];
     if(hit){ compound = hit; hlIR = null; hlNMR = null; renderPredict(); }
-    if(q.mode === 'puzzle' || q.mode === 'ref'){
+    if(kitApi){
+      // tools v2: ?c= opens Explore on that compound, ?mode=puzzle (or band, signal, dou) a part, ?mode=ref the "?" sheet
+      X.start({ c: hit ? hit.id : null });
+      if(/^(puzzle|band|signal|dou)$/.test(q.mode || '')) kitApi.go('quiz', q.mode);
+      else if(q.mode === 'ref'){ studio.open('details'); setTimeout(redrawRef, 80); }
+      if(q.build) openBuilderSheet();
+    } else if(q.mode === 'puzzle' || q.mode === 'ref'){
       var mb = document.getElementById('spMode').querySelector('[data-mode="' + q.mode + '"]');
       if(mb) mb.click();
     }
-  }
+  } else if(kitApi) X.start({});
 
-  if(ls){
-    studio.caption('Where each kind of bond and hydrogen shows up. <b>Tap a band or a zone</b> to read what it is.', 'ref');
-    if(ls.mode() === 'predict') studio.hint({ target: document.querySelector('#spIR .sp-peak'), text: 'Tap a peak' });
-  }
-
-  window.OchemSpectroscopy = { COMPOUNDS: COMPOUNDS, NMR_ATOMS: NMR_ATOMS, nmrMap: nmrMap };
+  window.OchemSpectroscopy = { COMPOUNDS: COMPOUNDS, NMR_ATOMS: NMR_ATOMS, nmrMap: nmrMap, IR_BANDS: IR_BANDS, KINDS: KINDS, kindOf: kindOf, EXTRA: EXTRA, extras: extras2, bandPool: bandPool, sigPool: sigPool, douPool: douPool, degreesOfUnsaturation: degreesOfUnsaturation, parseFormula: parseFormula };
 
   /* ---- Check yourself ---------------------------------------------------
      Two directions, because spectroscopy is learned in one and examined in

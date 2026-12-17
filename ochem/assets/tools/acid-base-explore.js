@@ -343,7 +343,7 @@
       var head = r.horiz ? { x: r.x0 - 16, y: r.y + 5, a: 'end', t: 'pKa', c: 'is-rhead' } : { x: r.x, y: r.y0 - 30, a: 'middle', t: 'pKa', c: 'is-rhead' };
       labs.push(head);
       labs.push(r.horiz ? { x: r.x1, y: r.y - 16, a: 'end', t: 'stronger acid →', c: 'is-rsub' } : { x: r.x, y: r.y0 - 14, a: 'middle', t: '↑ stronger', c: 'is-rsub' });
-      labs.push(r.horiz ? { x: wp[0], y: wp[1] + 36, a: 'middle', t: 'Water 15.7', c: 'is-water' } : { x: wp[0] - 16, y: wp[1] + 4, a: 'end', t: 'Water 15.7', c: 'is-water' });
+      labs.push(r.horiz ? { x: wp[0], y: wp[1] + 40, a: 'middle', t: 'Water 15.7', c: 'is-water' } : { x: wp[0] - 16, y: wp[1] + 4, a: 'end', t: 'Water 15.7', c: 'is-water' });
       if(!A) labs.push(r.horiz ? { x: mp[0], y: mp[1] - 16, a: 'middle', t: B.pKaText || fmt(B.pKa), c: 'is-mark' } : { x: mp[0] + 16, y: mp[1] + 5, a: 'start', t: B.pKaText || fmt(B.pKa), c: 'is-mark' });
       return labs;
     }
@@ -367,7 +367,7 @@
       // no two words overlap: a word that would is dropped, the least needed first (the "stronger" hint, then a
       // series tick's name; never the marker's number, the name or where the charge is)
       var els = [].slice.call(gL.querySelectorAll('text')), bb = els.map(function(e){ try{ return e.getBBox(); }catch(x){ return null; } });
-      function pri(e){ var c = e.getAttribute('class'); return /is-rsub/.test(c) ? 0 : /is-tick/.test(c) && !/is-on/.test(c) ? 1 : /is-rnum/.test(c) ? 1.5 : /is-water/.test(c) ? 2 : /is-rhead/.test(c) ? 3 : /is-name/.test(c) ? 6 : 5; }
+      function pri(e){ var c = e.getAttribute('class'); return /is-rsub/.test(c) ? 0 : /is-tick/.test(c) && !/is-on/.test(c) ? 1 : /is-rnum/.test(c) ? 1.5 : /is-water/.test(c) ? 2 : /is-rhead/.test(c) ? 3 : /is-name/.test(c) ? 6 : /is-mark/.test(c) ? 7 : 5; }
       for(var i = 0; i < els.length; i++) for(var j = i + 1; j < els.length; j++){
         var a = bb[i], b = bb[j]; if(!a || !b || els[i].style.display === 'none' || els[j].style.display === 'none') continue;
         if(a.x < b.x + b.width + 4 && b.x < a.x + a.width + 4 && a.y < b.y + b.height + 2 && b.y < a.y + a.height + 2){
@@ -388,7 +388,7 @@
         if(best) return;
         var a = d * Math.PI / 180, x = c[0] + Math.cos(a) * (rr + w / 2 * Math.abs(Math.cos(a))), y = c[1] + Math.sin(a) * (rr + 10);
         var bx = { l: x - w / 2, r: x + w / 2, t: y - hgt + 4, b: y + 4 };
-        if(bx.l < L.reg.x0 || bx.r > (L.phone ? L.W - 8 : L.rul.x - 60) || bx.t < 6 || bx.b > L.H - 70) return;
+        if(bx.l < L.reg.x0 || bx.r > (L.phone ? L.W - 8 : L.rul.x - 100) || bx.t < 6 || bx.b > L.H - 70) return;
         var hit = Object.keys(L.pos).some(function(k){ var q = P(L.pos[k][0], L.pos[k][1]), r0 = (k === 'Ha' ? R.H : (B.atoms[k] ? R[B.atoms[k][0]] : 0)) * L.s + 3; return q[0] + r0 > bx.l && q[0] - r0 < bx.r && q[1] + r0 > bx.t && q[1] - r0 < bx.b; });
         if(!hit && L.hp){ var hr = L.hr + 12; if(L.hp[0] + hr > bx.l && L.hp[0] - hr < bx.r && L.hp[1] + hr > bx.t && L.hp[1] - hr < bx.b) hit = true; }
         if(!hit) hit = labs.some(function(l){ if(!/is-name/.test(l.c)) return false; var lw = l.t.length * 8; return l.x + lw / 2 > bx.l && l.x - lw / 2 < bx.r && l.y + 4 > bx.t && l.y - 14 < bx.b; });
@@ -492,7 +492,9 @@
     /* ---- the one first-visit cue, at the H */
     function showCue(){
       if(cue || !L) return;
-      cue = K.cue(layer, { key: 'ochem-ab-pull', text: 'Pull the H off', side: 'right', at: function(){ return L && L.hp ? [L.hp[0] + L.hr + 6, L.hp[1]] : [0, 0]; } });
+      // beside the H, on the side with room (never over the molecule or a word)
+      var left = L.hp[0] > L.W * 0.55;
+      cue = K.cue(layer, { key: 'ochem-ab-pull', text: 'Pull the H off', side: left ? 'left' : 'right', at: function(){ return L && L.hp ? [L.hp[0] + (left ? -1 : 1) * (L.hr + 6), L.hp[1]] : [0, 0]; } });
       if(!cue.show()) cue = null;
     }
     function hideCue(){ if(cue){ cue.hide(true); cue = null; } }
@@ -504,6 +506,8 @@
       setTimeout(function(){ animOff(1, function(){ setTimeout(function(){ if(S.i < S.tab.series.length - 1){ knob.value(S.i + 1); step(S.i + 1); } }, 700); }); }, 200);
     }
 
+    // what the picture shows now (the sweep checks the words against it)
+    stage.abState = function(){ var B = sp(); return { name: B.name, cb: B.cb, off: S.off >= 1, pk: B.pKaText || fmt(B.pKa) }; };
     if(window.ResizeObserver) new ResizeObserver(function(){ if(!stage.hidden && box.clientWidth) layout(); }).observe(box);
     else window.addEventListener('resize', layout);
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if(L) layout(); });
