@@ -837,7 +837,7 @@
   /* ========================================================= TEST YOURSELF (unchanged) */
   function quiz(host, data){
     var ctxs = {}; (data.contexts || []).forEach(function(c){ ctxs[c.id] = c; });
-    function redraw(api){ var p = api.problem, ctx = ctxs[p.ctx], st = api.qs; if(!ctx) return; qfig(api.fig, p, ctx, st); }
+    function redraw(api){ var p = api.problem, ctx = p.study || ctxs[p.ctx], st = api.qs; if(!ctx) return; qfig(api.fig, p, ctx, st); }
     T.drill(host, data, { slug: 'design-randomizer', noun: 'drill', generate: D.generate,
       types: [{ value: 'design', label: 'Name the design' }, { value: 'variables', label: 'Variables and units' }, { value: 'scope', label: 'Cause and effect, or generalize?' }, { value: 'procedure', label: 'Random assignment, step by step' }, { value: 'confound', label: 'Confounding and blinding' }],
       typeLabel: 'Kind of problem',
@@ -996,9 +996,13 @@
     }
     el.innerHTML = '';
   }
-  /* A small unit icon: a potted seedling, or a person. */
+  /* A small unit icon: a potted seedling, a person, an animal or an object (ctx.icon; by default a person for
+     people and a seedling otherwise). */
   function iconSvg(ctx, x, y, s, cls){
-    if(!ctx.human) return '<g class="dq-u ' + (cls || '') + '"><path class="dq-pot" d="M' + (x - s * 0.32) + ' ' + (y + s * 0.05) + ' h ' + (s * 0.64) + ' l -' + (s * 0.08) + ' ' + (s * 0.42) + ' h -' + (s * 0.48) + ' Z"/><path class="dq-stem" d="M' + x + ' ' + (y + s * 0.05) + ' V ' + (y - s * 0.4) + '"/><path class="dq-leaf" d="M' + x + ' ' + (y - s * 0.18) + ' q ' + (s * 0.22) + ' -' + (s * 0.18) + ' ' + (s * 0.3) + ' -' + (s * 0.02) + ' q -' + (s * 0.16) + ' ' + (s * 0.12) + ' -' + (s * 0.3) + ' ' + (s * 0.02) + ' Z M' + x + ' ' + (y - s * 0.3) + ' q -' + (s * 0.22) + ' -' + (s * 0.18) + ' -' + (s * 0.3) + ' -' + (s * 0.02) + ' q ' + (s * 0.16) + ' ' + (s * 0.12) + ' ' + (s * 0.3) + ' ' + (s * 0.02) + ' Z"/></g>';
+    var ic = ctx.icon || (ctx.human ? 'person' : 'plant');
+    if(ic === 'animal') return '<g class="dq-u ' + (cls || '') + '"><ellipse class="dq-body" cx="' + (x - s * 0.06) + '" cy="' + (y + s * 0.12) + '" rx="' + (s * 0.3) + '" ry="' + (s * 0.19) + '"/><circle class="dq-head" cx="' + (x + s * 0.26) + '" cy="' + (y - s * 0.1) + '" r="' + (s * 0.14) + '"/><path class="dq-stem" d="M' + (x - s * 0.24) + ' ' + (y + s * 0.26) + ' v ' + (s * 0.16) + ' M' + (x + s * 0.12) + ' ' + (y + s * 0.26) + ' v ' + (s * 0.16) + '"/></g>';
+    if(ic === 'item') return '<g class="dq-u ' + (cls || '') + '"><rect class="dq-body" x="' + (x - s * 0.32) + '" y="' + (y - s * 0.3) + '" width="' + (s * 0.64) + '" height="' + (s * 0.64) + '" rx="' + (s * 0.12) + '"/></g>';
+    if(ic === 'plant') return '<g class="dq-u ' + (cls || '') + '"><path class="dq-pot" d="M' + (x - s * 0.32) + ' ' + (y + s * 0.05) + ' h ' + (s * 0.64) + ' l -' + (s * 0.08) + ' ' + (s * 0.42) + ' h -' + (s * 0.48) + ' Z"/><path class="dq-stem" d="M' + x + ' ' + (y + s * 0.05) + ' V ' + (y - s * 0.4) + '"/><path class="dq-leaf" d="M' + x + ' ' + (y - s * 0.18) + ' q ' + (s * 0.22) + ' -' + (s * 0.18) + ' ' + (s * 0.3) + ' -' + (s * 0.02) + ' q -' + (s * 0.16) + ' ' + (s * 0.12) + ' -' + (s * 0.3) + ' ' + (s * 0.02) + ' Z M' + x + ' ' + (y - s * 0.3) + ' q -' + (s * 0.22) + ' -' + (s * 0.18) + ' -' + (s * 0.3) + ' -' + (s * 0.02) + ' q ' + (s * 0.16) + ' ' + (s * 0.12) + ' ' + (s * 0.3) + ' ' + (s * 0.02) + ' Z"/></g>';
     return '<g class="dq-u ' + (cls || '') + '"><circle class="dq-head" cx="' + x + '" cy="' + (y - s * 0.22) + '" r="' + (s * 0.18) + '"/><path class="dq-body" d="M' + (x - s * 0.3) + ' ' + (y + s * 0.4) + ' q 0 -' + (s * 0.42) + ' ' + (s * 0.3) + ' -' + (s * 0.42) + ' q ' + (s * 0.3) + ' 0 ' + (s * 0.3) + ' ' + (s * 0.42) + ' Z"/></g>';
   }
   /* The study as a flow, top to bottom: the units, the two treatments, the response. */
@@ -1007,7 +1011,7 @@
     var hl = function(k){ return (o.focus === k ? ' is-ask' : '') + (o.yours === k ? ' is-yours' : ''); };
     g.push('<g class="dq-grp' + hl('units') + '"><rect class="dq-frame" x="8" y="8" width="384" height="124" rx="14"/>');
     for(var i = 0; i < n; i++){ var cx = 34 + (i % cols) * 37, cy = 46 + Math.floor(i / cols) * 44; g.push(iconSvg(ctx, cx, cy, s, o.selfSort ? (i % 3 ? 'is-b' : 'is-a') : '')); }
-    g.push('<text class="dq-t" x="200" y="124" text-anchor="middle">' + esc(ctx.N + ' ' + ctx.units + (ctx.N > n ? ' (20 shown)' : '')) + '</text></g>');
+    g.push('<text class="dq-t" x="200" y="124" text-anchor="middle">' + esc(ctx.N + ' ' + ctx.units + (ctx.N > n && (ctx.N + ' ' + ctx.units).length <= 24 ? ' (20 shown)' : '')) + '</text></g>');
     g.push('<path class="dq-arrow" d="M200 136 V 166"/>');
     g.push('<text class="dq-k" x="200" y="' + (164 + dy) + '" text-anchor="middle">' + esc(o.selfSort ? 'They choose their own group' : 'Split into two groups') + '</text>');
     g.push('<g class="dq-grp' + hl('tr') + '"><rect class="dq-frame" x="8" y="196" width="384" height="104" rx="14"/>' +

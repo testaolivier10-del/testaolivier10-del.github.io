@@ -9,7 +9,9 @@
    procedure the text describes, a scope answer follows from whether the
    text says random sampling and random assignment, the explanatory and
    response keys are the context's, a blinding key is the authored kind, and
-   the random assignment steps name N and N / 2. Student-facing text has no
+   the random assignment steps name N and N / 2. Each problem is checked against the study drawn from its
+   context (problem.study: its N, treatments, lurking and blocking variables), with no placeholder left unfilled
+   and no option repeated within a step. Student-facing text has no
    em or en dashes and no hyphen used as punctuation. */
 import { frame, sweep } from './_drills.mjs';
 import { runtime } from './_shared.mjs';
@@ -56,16 +58,27 @@ export function check(data, map) {
 
   for (const c of data.contexts || []) {
     const w = `context ${c.id}`;
-    for (const k of ['lead', 'units', 'unit', 'tA', 'tB', 'measure', 'explanatory', 'response', 'blockVar', 'blockWhy', 'pairsHow', 'lurk', 'population', 'obs', 'obsWhy', 'sampleRandom', 'sampleVol', 'selfSelect']) if (!c[k]) errs.push(`${w}: "${k}" is required`);
+    for (const k of ['lead', 'units', 'unit', 'tA', 'tB', 'measure', 'explanatory', 'response', 'blockVar', 'blockWhy', 'pairsHow', 'lurk', 'selfLurk', 'population', 'obs', 'obsWhy', 'sampleRandom', 'sampleVol', 'selfSelect']) if (!c[k]) errs.push(`${w}: "${k}" is required`);
     if (!c.N || c.N % 2) errs.push(`${w}: N must be even`);
     if (!Array.isArray(c.blocks) || c.blocks.length < 2) errs.push(`${w}: name at least two blocks`);
     if (c.blind && !['single', 'double'].includes(c.blind.kind)) errs.push(`${w}: blind.kind must be single or double`);
     if (c.selfPairs && (c.types || []).includes('procedure')) errs.push(`${w}: a self-paired study has no two-group procedure`);
+    for (const n of c.Ns || []) if (!n || n % 2) errs.push(`${w}: every N in Ns must be even`);
+    for (const v of c.treat || []) for (const k of ['tA', 'tB', 'explanatory']) if (!v[k]) errs.push(`${w}: every treatment variant needs "${k}"`);
+    for (const v of c.lurks || []) for (const k of ['lurk', 'obs', 'obsWhy']) if (!v[k]) errs.push(`${w}: every lurking variable needs "${k}"`);
+    for (const v of c.blocking || []) if (!v.blockVar || !v.blockWhy || !Array.isArray(v.blocks) || v.blocks.length < 2) errs.push(`${w}: every blocking variant needs blockVar, blockWhy and two blocks`);
+    for (const v of c.treat || []) if (v.blind && !['single', 'double'].includes(v.blind.kind)) errs.push(`${w}: blind.kind must be single or double`);
+    if (c.icon && !['plant', 'person', 'animal', 'item'].includes(c.icon)) errs.push(`${w}: icon must be plant, person, animal or item`);
   }
   if (errs.length) return errs;
 
-  sweep(data, errs, (r, c, t) => model.generate(r, c, t), (p, c, w) => {
+  sweep(data, errs, (r, c, t) => model.generate(r, c, t), (p, c0, w) => {
+    // every key is checked against the study actually drawn from the context (its N, treatments, lurking variable)
+    const c = p.study || c0;
     const plain = p.text.replace(/<[^>]+>/g, '');
+    for (const t of texts([p.text, p.steps.map(s => [s.label, s.options, s.why]), p.solution])) if (/[{}]/.test(t)) errs.push(`${w}: an unfilled placeholder: "${t.slice(0, 60)}"`);
+    for (const s of p.steps) if (new Set(s.options).size !== s.options.length) errs.push(`${w}: step ${s.key} repeats an option`);
+    if (c0.Ns && !c0.Ns.includes(c.N)) errs.push(`${w}: N ${c.N} is not one of the context's sizes`);
     const step = k => p.steps.find(s => s.key === k), right = s => s.options[s.correct];
     if (p.type === 'design') {
       const looks = c.selfPairs && plain.includes(c.selfPairs) ? 'pairs' : /into \d+ pairs/.test(plain) ? 'pairs' : /first separate/.test(plain) ? 'block' : /randomly assign \d+ of the/.test(plain) ? 'cr' : plain.includes(c.obs) ? 'obs' : '?';

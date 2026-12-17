@@ -135,14 +135,20 @@ test('units setup: the right placement cancels to the asked unit and reproduces 
     const p = M.units.generate(M.rng(k * 13), { id: 'x', topic: 'math-sig-figs', kind });
     const S = p.setup, used = S.factors.filter(f => f.place);
     assert.equal(M.unitText(M.unitMul(used.map(f => ({ u: f.u, p: f.place })))), S.target, `${kind} units`);
-    const val = used.reduce((x, f) => { const v = f.u === 'kJ/J' ? 1 / 1000 : +f.v; return f.place > 0 ? x * v : x / v; }, 1);
+    const val = used.reduce((x, f) => { const v = f.n != null ? f.n : f.u === 'kJ/J' ? 1 / 1000 : +f.v; return f.place > 0 ? x * v : x / v; }, 1);
     const key = p.item.numeric.answer;
     close(S.sign ? -val : val, key, Math.abs(key) * 2e-4, `${kind} value`);
     const minSf = Math.min(...used.filter(f => f.sf).map(f => f.sf));
     assert.equal(minSf, p.item.numeric.sigfigs, `${kind} sig figs`);
     for (const f of S.factors.filter(f => !f.place)) {
-      const swap = used.map(g => (g.label === f.label.replace(' in °C', '') || (g.label === 'R' && f.label === 'R')) ? { u: f.u, p: g.place } : { u: g.u, p: g.place });
-      assert.notEqual(M.unitText(M.unitMul(swap)), S.target, `${kind}: the distractor ${f.u} must not cancel`);
+      const twin = used.some(g => g.label === f.label.replace(' in °C', '') || (g.label === 'R' && f.label === 'R'));
+      if (twin) {
+        const swap = used.map(g => (g.label === f.label.replace(' in °C', '') || (g.label === 'R' && f.label === 'R')) ? { u: f.u, p: g.place } : { u: g.u, p: g.place });
+        assert.notEqual(M.unitText(M.unitMul(swap)), S.target, `${kind}: the distractor ${f.u} must not cancel`);
+      } else for (const pl of [1, -1]) {
+        // a quantity that belongs nowhere (a molar mass when moles are given): put anywhere, it breaks the units
+        assert.notEqual(M.unitText(M.unitMul(used.map(g => ({ u: g.u, p: g.place })).concat([{ u: f.u, p: pl }]))), S.target, `${kind}: the extra ${f.u} must not cancel`);
+      }
     }
   }
   const a = M.units.generate(M.rng(5), { id: 'y', topic: 'math-sig-figs', kind: 'addsub' }).setup;

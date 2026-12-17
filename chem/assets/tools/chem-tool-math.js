@@ -81,11 +81,17 @@
   function minus(s){ return String(s).replace(/^-/, '−'); }
   function F(x, d){ return minus(M.fixed(x, d)); }
   /* x to n significant figures: plain from 0.001 to 9999, else a × 10ⁿ. */
+  /* Rounds to n significant figures, half up on the decimal value: 327.95 (stored as 327.9499…) gives 328.0 and
+     2.315 gives 2.32, as a person rounding the written number would (depth review, 2026-12-16). */
+  function sigSafe(x, n){
+    var a = Math.abs(x), k = Math.floor(Math.log10(a)) - n + 1, sc = Number((a / Math.pow(10, k)).toPrecision(12)), r = Math.floor(sc + 0.5);
+    return (x < 0 ? -1 : 1) * Number((r * Math.pow(10, k)).toPrecision(n));
+  }
   function fmt(x, n){
     n = n || 3;
     if(!isFinite(x)) return String(x);
     if(x === 0) return '0';
-    var v = M.sig(x, n), e = Math.floor(Math.log10(Math.abs(v)) + 1e-12);
+    var v = sigSafe(x, n), e = Math.floor(Math.log10(Math.abs(v)) + 1e-12);
     if(e < -3 || e >= 4 || e >= n){
       var c = v / Math.pow(10, e);
       return minus(c.toFixed(n - 1)) + ' × 10' + sup(e);
@@ -842,70 +848,207 @@
   function ulp(ans, sf){ return Math.pow(10, Math.floor(Math.log10(Math.abs(ans))) - sf + 1); }
   /* The key written with sf significant figures can be read back with sf
      figures (no ambiguous trailing zeros such as "20"). */
-  function clean(ans, sf){ var s = Math.abs(M.sig(ans, sf)).toPrecision(sf); return s.indexOf('e') < 0 && sfOf(s) === sf; }
+  function clean(ans, sf){ var s = Math.abs(sigSafe(ans, sf)).toPrecision(sf); return s.indexOf('e') < 0 && sfOf(s) === sf; }
   function unGenerate(r, ctx){
     for(var t = 0; t < 200; t++){ var p = unTry(r, ctx); if(p) return p; }
     throw new Error('units: no problem for ' + ctx.id);
   }
+  /* Depth (owner 2026-12-16): each kind draws one of several stories, so the sentence changes, not just the
+     numbers (docs/tools-v2-units-sig-figs-brief.md, "Depth"). Every item carries data: { story, values } for the
+     validator, which recomputes the answer and its significant figures from those values with its own formulas and
+     checks each value is written in the stem. */
+  var R_TORR = 62.36;
+  var COMPOUNDS = [['sodium chloride', 'NaCl', '58.44'], ['water', 'H₂O', '18.02'], ['carbon dioxide', 'CO₂', '44.01'], ['potassium chloride', 'KCl', '74.55'],
+    ['sodium hydroxide', 'NaOH', '40.00'], ['glucose', 'C₆H₁₂O₆', '180.16'], ['calcium carbonate', 'CaCO₃', '100.09'], ['ammonia', 'NH₃', '17.03']];
+  var VESSELS = ['A sealed flask', 'A weather balloon', 'A glass syringe', 'A steel tank', 'A bicycle tire', 'A gas collection tube'];
+  var RSETS = [
+    { p: 'atm', v: 'liters', k: 0, why: 'Atmospheres and liters go with R = 0.08206 L·atm/(mol·K).' },
+    { p: 'kPa', v: 'liters', k: 1, why: '1 kPa·L = 1 J, so R = 8.314 J/(mol·K) is also 8.314 L·kPa/(mol·K).' },
+    { p: 'torr', v: 'liters', k: 2, why: 'Torr and liters go with R = 62.36 L·torr/(mol·K).' },
+    { p: 'mmHg', v: 'liters', k: 2, why: '1 mmHg = 1 torr, so millimeters of mercury and liters go with R = 62.36 L·torr/(mol·K).' },
+    { p: 'atm', v: 'milliliters', k: 0, why: 'Convert milliliters to liters first; then atmospheres and liters go with R = 0.08206 L·atm/(mol·K).' },
+    { p: 'kPa', v: 'milliliters', k: 1, why: 'Convert milliliters to liters first; then 1 kPa·L = 1 J, so R = 8.314 J/(mol·K) is also 8.314 L·kPa/(mol·K).' },
+    { p: 'torr', v: 'milliliters', k: 2, why: 'Convert milliliters to liters first; then torr and liters go with R = 62.36 L·torr/(mol·K).' },
+    { p: 'pascals', v: 'cubic meters', k: 1, why: '1 Pa·m³ = 1 J, so pascals and cubic meters go with R = 8.314 J/(mol·K).' }
+  ];
+  var RENERGY = [
+    { q: 'You are finding ΔG° in joules per mole from an equilibrium constant with ΔG° = −RT ln K. Which value of R goes in the equation?', why: 'Energy in joules goes with R = 8.314 J/(mol·K).' },
+    { q: 'You are finding K from ΔG° (given in joules per mole) with K = e^(−ΔG°/RT). Which value of R goes in the equation?', why: 'ΔG° in joules per mole needs R in joules: 8.314 J/(mol·K).' }
+  ];
+  var ROPTS = ['0.08206 L·atm/(mol·K)', '8.314 J/(mol·K)', '62.36 L·torr/(mol·K)', '1.987 cal/(mol·K)'];
+  var ROPT_WHY = ['This value fits pressure in atm and volume in L.', 'This value fits energy in joules, and L·kPa, since 1 L·kPa = 1 J (and 1 Pa·m³ = 1 J).', 'This value fits pressure in torr (or mmHg) and volume in L.', 'Calories are not used on the exam; energy is in joules.'];
+  function num(q, ans, sf, unit, extra){ var n = { answer: ans, tol: ulp(ans, sf), unit: unit, askUnit: true, sigfigs: sf, mistakes: [] }; for(var k in extra || {}) n[k] = extra[k]; return n; }
   function unTry(r, ctx){
-    var q, slug = ctx.slug || 'units-sig-figs', setup = null;
+    var q, slug = ctx.slug || 'units-sig-figs', setup = null, data;
     // setup (tools upgrade): the quantities a student multiplies or divides,
     // as written in the stem, with units and significant figures, so the page
     // can let them build the setup and cancel units. place: 1 on top, -1 below,
-    // 0 a distractor that belongs nowhere. sf null for exact numbers.
+    // 0 a distractor that belongs nowhere. sf null for exact numbers (n: their value).
     if(ctx.kind === 'muldiv'){
-      var m = meas(r, 10, 99, r.pick([1, 2, 3])), v = meas(r, 5, 49, r.pick([1, 2])), sf = Math.min(sfOf(m), sfOf(v)), ans = +m / +v;
-      if(!clean(ans, sf)) return null;
-      setup = { target: 'g/mL', factors: [{ label: 'mass', v: m, u: 'g', place: 1, sf: sfOf(m) }, { label: 'volume', v: v, u: 'mL', place: -1, sf: sfOf(v) }] };
-      q = { q: 'A metal sample has a mass of ' + m + ' g and a volume of ' + v + ' mL. What is its density?',
-        numeric: { answer: ans, tol: ulp(ans, sf), unit: 'g/mL', units: ['g/cm^3'], askUnit: true, sigfigs: sf, mistakes: [{ value: +v / +m, why: 'Density is mass ÷ volume, not volume ÷ mass.' }] },
-        why: { correct: 'd = m / V = ' + m + ' g ÷ ' + v + ' mL = ' + fmt(ans, sf) + ' g/mL. When you multiply or divide, keep the fewest significant figures in the data: ' + sfOf(m) + ' and ' + sfOf(v) + ', so ' + sf + '.' } };
+      var st = r.pick(['metal-density', 'liquid-density', 'molarity-L', 'molarity-mL', 'moles-from-mass', 'mass-from-moles']), ans, sf, a, b, cp;
+      if(st === 'metal-density' || st === 'liquid-density'){
+        if(st === 'metal-density'){ a = meas(r, 10, 99, r.pick([1, 2, 3])); b = meas(r, 5, 49, r.pick([1, 2])); }
+        else { b = meas(r, 5, 25, r.pick([1, 2])); a = meas(r, +b * 0.7, +b * 1.6, r.pick([2, 3])); }
+        sf = Math.min(sfOf(a), sfOf(b)); ans = +a / +b;
+        if(!clean(ans, sf)) return null;
+        setup = { target: 'g/mL', factors: [{ label: 'mass', v: a, u: 'g', place: 1, sf: sfOf(a) }, { label: 'volume', v: b, u: 'mL', place: -1, sf: sfOf(b) }] };
+        q = { q: st === 'metal-density' ? 'A metal sample has a mass of ' + a + ' g and a volume of ' + b + ' mL. What is its density?' : 'A student delivers ' + b + ' mL of an unknown liquid into a beaker and finds its mass is ' + a + ' g. What is the density of the liquid?',
+          numeric: num(q, ans, sf, 'g/mL', { units: ['g/cm^3'], mistakes: [{ value: +b / +a, why: 'Density is mass ÷ volume, not volume ÷ mass.' }] }),
+          why: { correct: 'd = m / V = ' + a + ' g ÷ ' + b + ' mL = ' + fmt(ans, sf) + ' g/mL. When you multiply or divide, keep the fewest significant figures in the data: ' + sfOf(a) + ' and ' + sfOf(b) + ', so ' + sf + '.' } };
+        data = { story: st, values: { m: a, V: b } };
+      } else if(st === 'molarity-L' || st === 'molarity-mL'){
+        cp = r.pick(COMPOUNDS.filter(function(c){ return c[1] !== 'CO₂' && c[1] !== 'CaCO₃'; }));
+        a = meas(r, 0.01, 0.9, r.pick([3, 4])); if(sfOf(a) < 2) return null;
+        b = st === 'molarity-L' ? meas(r, 0.1, 2, r.pick([2, 3])) : meas(r, 50, 500, r.pick([0, 1]));
+        if(st === 'molarity-mL' && b.indexOf('.') < 0 && /0$/.test(b)) b = b + '.';
+        sf = Math.min(sfOf(a), sfOf(b)); ans = st === 'molarity-L' ? +a / +b : +a / (+b / 1000);
+        if(!clean(ans, sf)) return null;
+        setup = { target: 'mol/L', factors: [{ label: 'moles', v: a, u: 'mol', place: 1, sf: sfOf(a) }, { label: 'volume', v: b, u: st === 'molarity-L' ? 'L' : 'mL', place: -1, sf: sfOf(b) }]
+          .concat(st === 'molarity-mL' ? [{ label: 'mL per L', v: '1000 mL / 1 L', u: 'mL/L', n: 1000, place: 1, sf: null }] : [{ label: 'molar mass', v: cp[2], u: 'g/mol', place: 0, sf: sfOf(cp[2]), why: 'The amount is already in moles: the molar mass is not needed.' }]) };
+        q = { q: a + ' mol of ' + cp[0] + ' is dissolved in water to make ' + b + (st === 'molarity-L' ? ' L' : ' mL') + ' of solution. What is the molarity of the solution?',
+          numeric: num(q, ans, sf, 'mol/L', { units: ['M'], mistakes: st === 'molarity-mL' ? [{ value: +a / +b, why: 'Molarity is moles per liter: convert ' + b + ' mL to ' + fmt(+b / 1000, sfOf(b)) + ' L first.' }] : [{ value: +b / +a, why: 'Molarity is moles ÷ liters, not liters ÷ moles.' }] }),
+          why: { correct: 'M = n / V = ' + a + ' mol ÷ ' + (st === 'molarity-L' ? b + ' L' : fmt(+b / 1000, sfOf(b)) + ' L (' + b + ' mL × 1 L/1000 mL, an exact factor, keeps ' + sfOf(b) + ' significant figures)') + ' = ' + fmt(ans, sf) + ' mol/L. Keep the fewest significant figures in the data: ' + sfOf(a) + ' and ' + sfOf(b) + ', so ' + sf + '.' } };
+        data = { story: st, values: { n: a, V: b } };
+      } else {
+        cp = r.pick(COMPOUNDS);
+        if(st === 'moles-from-mass'){ a = meas(r, 1, 99, r.pick([1, 2, 3])); ans = +a / +cp[2]; }
+        else { a = meas(r, 0.05, 2.5, r.pick([2, 3])); if(sfOf(a) < 2) return null; ans = +a * +cp[2]; }
+        sf = Math.min(sfOf(a), sfOf(cp[2]));
+        if(!clean(ans, sf)) return null;
+        setup = st === 'moles-from-mass' ? { target: 'mol', factors: [{ label: 'mass', v: a, u: 'g', place: 1, sf: sfOf(a) }, { label: 'molar mass', v: cp[2], u: 'g/mol', place: -1, sf: sfOf(cp[2]) }] }
+          : { target: 'g', factors: [{ label: 'moles', v: a, u: 'mol', place: 1, sf: sfOf(a) }, { label: 'molar mass', v: cp[2], u: 'g/mol', place: 1, sf: sfOf(cp[2]) }] };
+        q = { q: st === 'moles-from-mass' ? 'How many moles are in ' + a + ' g of ' + cp[0] + ' (' + cp[1] + ', molar mass ' + cp[2] + ' g/mol)?' : 'What is the mass of ' + a + ' mol of ' + cp[0] + ' (' + cp[1] + ', molar mass ' + cp[2] + ' g/mol)?',
+          numeric: num(q, ans, sf, st === 'moles-from-mass' ? 'mol' : 'g', { mistakes: st === 'moles-from-mass' ? [{ value: +a * +cp[2], why: 'Multiplying gives g²/mol. Divide the mass by the molar mass so grams cancel.' }] : [{ value: +a / +cp[2], why: 'Dividing gives mol²/g. Multiply the moles by the molar mass so moles cancel.' }] }),
+          why: { correct: (st === 'moles-from-mass' ? 'n = m ÷ M = ' + a + ' g ÷ ' + cp[2] + ' g/mol = ' + fmt(ans, sf) + ' mol.' : 'm = n × M = ' + a + ' mol × ' + cp[2] + ' g/mol = ' + fmt(ans, sf) + ' g.') + ' The data have ' + sfOf(a) + ' and ' + sfOf(cp[2]) + ' significant figures, so ' + sf + '.' } };
+        data = { story: st, values: st === 'moles-from-mass' ? { m: a, MM: cp[2] } : { n: a, MM: cp[2] } };
+      }
     } else if(ctx.kind === 'addsub'){
-      var p1 = r.pick([1, 2, 3]), p2 = r.pick([1, 2, 3]);
-      if(p1 === p2) return null;
-      var tot = meas(r, 40, 99, p1), beak = meas(r, +tot - 9.5, +tot - 1.2, p2), dp = Math.min(p1, p2), ans2 = +tot - +beak, shown = M.fixed(ans2, dp), sf2 = sfOf(shown);
-      if(Math.min(sfOf(tot), sfOf(beak)) === sf2) return null;
-      setup = { addsub: [tot, beak], places: [p1, p2], result: shown };
-      q = { q: 'A beaker with a sample in it has a mass of ' + tot + ' g. The empty beaker is ' + beak + ' g. What is the mass of the sample?',
-        numeric: { answer: ans2, tol: Math.pow(10, -dp) / 2, unit: 'g', askUnit: true, sigfigs: sf2, mistakes: [] },
-        why: { correct: tot + ' g − ' + beak + ' g = ' + shown + ' g. When you add or subtract, keep the fewest decimal places (' + p1 + ' and ' + p2 + ', so ' + dp + '), not the fewest significant figures. Here that leaves ' + sf2 + ' significant figures.' } };
+      var sa = r.pick(['mass-by-difference', 'temperature-change', 'solution-mass', 'combined-samples', 'buret']), p1, p2, x1, x2, sum, shown, sf2, dp, lab, unit, op;
+      if(sa === 'buret'){ p1 = 2; p2 = 2; x1 = meas(r, 15, 45, 2); x2 = meas(r, 0.1, 9.9, 2); op = '−'; unit = 'mL'; lab = ['final reading', '− initial reading']; }
+      else {
+        p1 = r.pick([1, 2, 3]); p2 = r.pick([1, 2, 3]);
+        if(p1 === p2) return null;
+        if(sa === 'mass-by-difference'){ x1 = meas(r, 40, 99, p1); x2 = meas(r, +x1 - 9.5, +x1 - 1.2, p2); op = '−'; unit = 'g'; lab = ['beaker + sample', '− empty beaker']; }
+        else if(sa === 'temperature-change'){ x1 = meas(r, 24, 40, p1); x2 = meas(r, 18, +x1 - 2, p2); op = '−'; unit = '°C'; lab = ['final temperature', '− initial temperature']; }
+        else if(sa === 'solution-mass'){ x1 = meas(r, 40, 99, p1); x2 = meas(r, 0.5, 9.9, p2); op = '+'; unit = 'g'; lab = ['water', '+ solute']; }
+        else { x1 = meas(r, 10, 60, p1); x2 = meas(r, 10, 60, p2); op = '+'; unit = 'g'; lab = ['first sample', '+ second sample']; }
+      }
+      dp = Math.min(p1, p2); sum = op === '+' ? +x1 + +x2 : +x1 - +x2; shown = M.fixed(sum, dp); sf2 = sfOf(shown);
+      if(!(sum > 0) || Math.min(sfOf(x1), sfOf(x2)) === sf2) return null;
+      setup = { addsub: [x1, x2], places: [decOf(x1), decOf(x2)], result: shown, op: op, unit: unit, labels: lab, sumLabel: { 'mass-by-difference': '= sample', 'temperature-change': '= change', 'solution-mass': '= solution', 'combined-samples': '= total', buret: '= delivered' }[sa] };
+      var STEM = {
+        'mass-by-difference': 'A beaker with a sample in it has a mass of ' + x1 + ' g. The empty beaker is ' + x2 + ' g. What is the mass of the sample?',
+        'temperature-change': 'A digital probe reads the starting temperature of a solution as ' + x2 + ' °C. After a reaction, a thermometer reads ' + x1 + ' °C. What is the temperature change?',
+        'solution-mass': 'A student weighs ' + x1 + ' g of water on one balance and ' + x2 + ' g of a salt on another, then dissolves the salt in the water. What is the mass of the solution?',
+        'combined-samples': 'Two pieces of the same metal have masses of ' + x1 + ' g and ' + x2 + ' g, measured on different balances. What is their total mass?',
+        'buret': 'A buret reads ' + x2 + ' mL before a titration and ' + x1 + ' mL after it. What volume was delivered?'
+      };
+      q = { q: STEM[sa],
+        numeric: { answer: sum, tol: Math.pow(10, -dp) / 2, unit: unit, askUnit: true, sigfigs: sf2, mistakes: [] },
+        why: { correct: x1 + ' ' + unit + ' ' + op + ' ' + x2 + ' ' + unit + ' = ' + shown + ' ' + unit + '. When you add or subtract, keep the fewest decimal places (' + decOf(x1) + ' and ' + decOf(x2) + ', so ' + dp + '), not the fewest significant figures. Here that leaves ' + sf2 + ' significant figures.' } };
+      data = { story: sa, values: { a: x1, b: x2 }, op: op };
     } else if(ctx.kind === 'gas'){
-      var n = meas(r, 0.1, 0.9, 3), T = meas(r, 15, 95, 1), V = meas(r, 1, 9, 2), Tk = +T + M.C.T0, P = +n * M.C.R_LATM * Tk / +V, sf3 = Math.min(sfOf(n), sfOf(V));
-      if(!clean(P, sf3)) return null;
-      setup = { target: 'atm', factors: [{ label: 'n', v: n, u: 'mol', place: 1, sf: sfOf(n) }, { label: 'R', v: '0.08206', u: 'L·atm/(mol·K)', place: 1, sf: 4, constant: true },
-        { label: 'T', v: M.fixed(Tk, 2), u: 'K', place: 1, sf: 4, note: T + ' + 273.15; the sum keeps one decimal place, so it counts as 4 significant figures (the extra digit is carried)' }, { label: 'V', v: V, u: 'L', place: -1, sf: sfOf(V) },
-        { label: 'T in °C', v: T, u: '°C', place: 0, sf: sfOf(T), why: 'Gas laws need kelvin; °C does not cancel the K in R.' }, { label: 'R', v: '8.314', u: 'J/(mol·K)', place: 0, sf: 4, constant: true, why: 'This R is in joules: with L and atm the units do not cancel to atm.' }] };
-      q = { q: 'A ' + V + ' L flask holds ' + n + ' mol of an ideal gas at ' + T + ' °C. What is the pressure in atmospheres?',
-        numeric: { answer: P, tol: ulp(P, sf3), unit: 'atm', askUnit: true, sigfigs: sf3, mistakes: [
-          { value: +n * M.C.R_LATM * +T / +V, why: 'Gas laws need kelvin: T = ' + T + ' + 273.15 = ' + fmt(Tk, 4) + ' K. With degrees Celsius the pressure comes out wrong.' },
-          { value: +n * M.C.R_J * Tk / +V, why: 'With P in atm and V in L, use R = 0.08206 L·atm/(mol·K). R = 8.314 J/(mol·K) gives kilopascals here, not atmospheres.' }] },
-        why: { correct: 'P = nRT / V = (' + n + ' mol)(0.08206 L·atm/(mol·K))(' + fmt(Tk, 4) + ' K) ÷ ' + V + ' L = ' + fmt(P, sf3) + ' atm. Convert to kelvin first (273.15 is exact). The amount and the volume have ' + sfOf(n) + ' and ' + sfOf(V) + ' significant figures and the kelvin temperature has 4, so ' + sf3 + '.' } };
+      var sg = r.pick(['P-atm', 'V-L', 'n-mol', 'P-kPa', 'P-torr']);
+      var n = meas(r, 0.1, 0.9, 3), T = meas(r, 15, 95, 1), Tk = +T + M.C.T0, V = meas(r, 1, 9, r.pick([1, 2])), P = meas(r, 0.5, 2.5, r.pick([2, 3]));
+      var Rv = sg === 'P-kPa' ? M.C.R_J : sg === 'P-torr' ? R_TORR : M.C.R_LATM, Rs = sg === 'P-kPa' ? '8.314' : sg === 'P-torr' ? '62.36' : '0.08206', Ru = sg === 'P-kPa' ? 'L·kPa/(mol·K)' : sg === 'P-torr' ? 'L·torr/(mol·K)' : 'L·atm/(mol·K)';
+      var pU = sg === 'P-kPa' ? 'kPa' : sg === 'P-torr' ? 'torr' : 'atm', wrongR = sg === 'P-atm' || sg === 'V-L' || sg === 'n-mol' ? { v: '8.314', u: 'J/(mol·K)', n: M.C.R_J, why: 'This R is in joules: with L and atm the units do not cancel to ' + (sg === 'V-L' ? 'L' : sg === 'n-mol' ? 'mol' : 'atm') + '.' } : { v: '0.08206', u: 'L·atm/(mol·K)', n: M.C.R_LATM, why: 'This R is for atmospheres: it does not give ' + pU + '.' };
+      var Tf = { label: 'T', v: M.fixed(Tk, 2), u: 'K', sf: 4, note: T + ' + 273.15; the sum keeps one decimal place, so it counts as 4 significant figures (the extra digit is carried)' };
+      var ans3, sf3, unit3, qs, fac, mk = [], wr;
+      if(sg === 'V-L'){
+        ans3 = +n * Rv * Tk / +P; sf3 = Math.min(sfOf(n), sfOf(P)); unit3 = 'L';
+        fac = [{ label: 'n', v: n, u: 'mol', place: 1, sf: sfOf(n) }, { label: 'R', v: Rs, u: Ru, place: 1, sf: 4, constant: true }, Object.assign({ place: 1 }, Tf), { label: 'P', v: P, u: 'atm', place: -1, sf: sfOf(P) }];
+        qs = 'A gas sample of ' + n + ' mol is at ' + P + ' atm and ' + T + ' °C. What volume does it occupy, in liters?';
+        mk = [{ value: +n * Rv * +T / +P, why: 'Gas laws need kelvin: T = ' + T + ' + 273.15 = ' + fmt(Tk, 4) + ' K.' }, { value: +n * M.C.R_J * Tk / +P, why: 'With P in atm and V in L, use R = 0.08206 L·atm/(mol·K).' }];
+      } else if(sg === 'n-mol'){
+        ans3 = +P * +V / (Rv * Tk); sf3 = Math.min(sfOf(P), sfOf(V)); unit3 = 'mol';
+        fac = [{ label: 'P', v: P, u: 'atm', place: 1, sf: sfOf(P) }, { label: 'V', v: V, u: 'L', place: 1, sf: sfOf(V) }, { label: 'R', v: Rs, u: Ru, place: -1, sf: 4, constant: true }, Object.assign({ place: -1 }, Tf)];
+        qs = 'A ' + V + ' L tank holds a gas at ' + P + ' atm and ' + T + ' °C. How many moles of gas are in the tank?';
+        mk = [{ value: +P * +V / (Rv * +T), why: 'Gas laws need kelvin: T = ' + T + ' + 273.15 = ' + fmt(Tk, 4) + ' K.' }, { value: +P * +V / (M.C.R_J * Tk), why: 'With P in atm and V in L, use R = 0.08206 L·atm/(mol·K).' }];
+      } else {
+        ans3 = +n * Rv * Tk / +V; sf3 = Math.min(sfOf(n), sfOf(V)); unit3 = pU;
+        fac = [{ label: 'n', v: n, u: 'mol', place: 1, sf: sfOf(n) }, { label: 'R', v: Rs, u: Ru, place: 1, sf: 4, constant: true }, Object.assign({ place: 1 }, Tf), { label: 'V', v: V, u: 'L', place: -1, sf: sfOf(V) }];
+        qs = sg === 'P-atm' ? 'A ' + V + ' L flask holds ' + n + ' mol of an ideal gas at ' + T + ' °C. What is the pressure in atmospheres?'
+          : sg === 'P-kPa' ? n + ' mol of nitrogen gas fills a ' + V + ' L container at ' + T + ' °C. What is the pressure in kilopascals?'
+          : 'A ' + V + ' L bulb contains ' + n + ' mol of neon at ' + T + ' °C. What is the pressure in torr?';
+        mk = [{ value: +n * Rv * +T / +V, why: 'Gas laws need kelvin: T = ' + T + ' + 273.15 = ' + fmt(Tk, 4) + ' K. With degrees Celsius the pressure comes out wrong.' },
+          { value: +n * wrongR.n * Tk / +V, why: sg === 'P-atm' ? 'With P in atm and V in L, use R = 0.08206 L·atm/(mol·K). R = 8.314 J/(mol·K) gives kilopascals here, not atmospheres.' : 'That R gives atmospheres. For ' + pU + ', use R = ' + Rs + ' ' + Ru + '.' }];
+      }
+      if(!clean(ans3, sf3)) return null;
+      setup = { target: unit3, factors: fac.concat([{ label: 'T in °C', v: T, u: '°C', place: 0, sf: sfOf(T), why: 'Gas laws need kelvin; °C does not cancel the K in R.' }, { label: 'R', v: wrongR.v, u: wrongR.u, place: 0, sf: 4, constant: true, why: wrongR.why }]) };
+      q = { q: qs, numeric: num(q, ans3, sf3, unit3, { mistakes: mk }),
+        why: { correct: (sg === 'V-L' ? 'V = nRT / P' : sg === 'n-mol' ? 'n = PV / (RT)' : 'P = nRT / V') + ', with R = ' + Rs + ' ' + Ru + ' and T = ' + T + ' + 273.15 = ' + fmt(Tk, 4) + ' K (273.15 is exact), gives ' + fmt(ans3, sf3) + ' ' + unit3 + '. The measured data have ' + (sg === 'n-mol' ? sfOf(P) + ' and ' + sfOf(V) : sg === 'V-L' ? sfOf(n) + ' and ' + sfOf(P) : sfOf(n) + ' and ' + sfOf(V)) + ' significant figures and the kelvin temperature has 4, so ' + sf3 + '.' } };
+      data = { story: sg, values: sg === 'V-L' ? { n: n, T: T, P: P } : sg === 'n-mol' ? { P: P, V: V, T: T } : { n: n, T: T, V: V } };
     } else if(ctx.kind === 'calorimetry'){
-      var mass = meas(r, 50, 150, 1), dT = meas(r, 2, 9, 2), mol = meas(r, 0.02, 0.09, 4);
-      var qJ = +mass * 4.18 * +dT, dH = -qJ / 1000 / +mol, sf4 = Math.min(sfOf(mass), sfOf(dT), sfOf(mol), 3);
-      if(!clean(dH, sf4)) return null;
-      setup = { target: 'kJ/mol', sign: true, factors: [{ label: 'mass', v: mass, u: 'g', place: 1, sf: sfOf(mass) }, { label: 'c', v: '4.18', u: 'J/(g·°C)', place: 1, sf: 3 },
-        { label: 'ΔT', v: dT, u: '°C', place: 1, sf: sfOf(dT) }, { label: 'kJ per J', v: '1 kJ / 1000 J', u: 'kJ/J', place: 1, sf: null }, { label: 'moles', v: mol, u: 'mol', place: -1, sf: sfOf(mol) }] };
-      q = { q: 'Dissolving ' + mol + ' mol of a salt in ' + mass + ' g of water raises the temperature by ' + dT + ' °C. Take c = 4.18 J/(g·°C) for the solution and ignore the heat absorbed by the cup. What is ΔH of dissolution in kJ/mol?',
-        numeric: { answer: dH, tol: ulp(dH, sf4), unit: 'kJ/mol', askUnit: true, sigfigs: sf4, mistakes: [
-          { value: -qJ / +mol, why: 'That is in J/mol. Divide by 1000 to report kJ/mol.' },
-          { value: qJ / 1000 / +mol, why: 'The water warmed up, so dissolving released heat: ΔH is negative (exothermic).' },
-          { value: -qJ / 1000, why: 'ΔH is per mole: divide the heat by the moles dissolved.' }] },
-        why: { correct: 'q = mcΔT = ' + mass + ' g × 4.18 J/(g·°C) × ' + dT + ' °C = ' + fmt(qJ, 4) + ' J = ' + fmt(qJ / 1000, 4) + ' kJ released. ΔH = −' + fmt(qJ / 1000, 4) + ' kJ ÷ ' + mol + ' mol = ' + fmt(dH, sf4) + ' kJ/mol, to ' + sf4 + ' significant figures (c has 3).' } };
+      var sc = r.pick(['dissolving', 'neutralization', 'heat-J', 'heat-kJ', 'specific-heat']);
+      var mass = meas(r, 50, 150, 1), dT = meas(r, 2, 9, 2), mol = meas(r, 0.02, 0.09, 4), ans4, sf4, unit4, qJ;
+      // neutralization of a strong acid by a strong base releases about 56 kJ per mole of water: the moles are
+      // chosen so the result lands between −50 and −58 kJ/mol
+      if(sc === 'neutralization'){ mol = (+mass * 4.18 * +dT / 1000 / (50 + 8 * r())).toFixed(4); if(sfOf(mol) < 3 || +mol < 0.005) return null; }
+      if(sc === 'dissolving' || sc === 'neutralization'){
+        qJ = +mass * 4.18 * +dT; ans4 = -qJ / 1000 / +mol; sf4 = Math.min(sfOf(mass), sfOf(dT), sfOf(mol), 3); unit4 = 'kJ/mol';
+        if(!clean(ans4, sf4) || (sc === 'neutralization' && !(ans4 <= -50 && ans4 >= -58))) return null;
+        setup = { target: 'kJ/mol', sign: true, signWhy: sc === 'dissolving' ? 'The water warmed, so dissolving released heat: ΔH is negative.' : 'The solution warmed, so neutralization released heat: ΔH is negative.', factors: [{ label: 'mass', v: mass, u: 'g', place: 1, sf: sfOf(mass) }, { label: 'c', v: '4.18', u: 'J/(g·°C)', place: 1, sf: 3 },
+          { label: 'ΔT', v: dT, u: '°C', place: 1, sf: sfOf(dT) }, { label: 'kJ per J', v: '1 kJ / 1000 J', u: 'kJ/J', n: 0.001, place: 1, sf: null }, { label: 'moles', v: mol, u: 'mol', place: -1, sf: sfOf(mol) }] };
+        q = { q: sc === 'dissolving' ? 'Dissolving ' + mol + ' mol of a salt in ' + mass + ' g of water raises the temperature by ' + dT + ' °C. Take c = 4.18 J/(g·°C) for the solution and ignore the heat absorbed by the cup. What is ΔH of dissolution in kJ/mol?'
+            : 'Mixing an acid and a base forms ' + mol + ' mol of water and raises the temperature of the ' + mass + ' g of solution by ' + dT + ' °C. Take c = 4.18 J/(g·°C) and ignore the heat absorbed by the cup. What is ΔH of neutralization in kJ per mole of water formed?',
+          numeric: num(q, ans4, sf4, unit4, { mistakes: [
+            { value: -qJ / +mol, why: 'That is in J/mol. Divide by 1000 to report kJ/mol.' },
+            { value: qJ / 1000 / +mol, why: 'The solution warmed up, so the process released heat: ΔH is negative (exothermic).' },
+            { value: -qJ / 1000, why: 'ΔH is per mole: divide the heat by the moles.' }] }),
+          why: { correct: 'q = mcΔT = ' + mass + ' g × 4.18 J/(g·°C) × ' + dT + ' °C = ' + fmt(qJ, 4) + ' J = ' + fmt(qJ / 1000, 4) + ' kJ released. ΔH = −' + fmt(qJ / 1000, 4) + ' kJ ÷ ' + mol + ' mol = ' + fmt(ans4, sf4) + ' kJ/mol, to ' + sf4 + ' significant figures (c has 3).' } };
+        data = { story: sc, values: { m: mass, dT: dT, n: mol } };
+      } else if(sc === 'heat-J' || sc === 'heat-kJ'){
+        qJ = +mass * 4.18 * +dT; ans4 = sc === 'heat-J' ? qJ : qJ / 1000; sf4 = Math.min(sfOf(mass), sfOf(dT), 3); unit4 = sc === 'heat-J' ? 'J' : 'kJ';
+        if(!clean(ans4, sf4)) return null;
+        setup = { target: unit4, factors: [{ label: 'mass', v: mass, u: 'g', place: 1, sf: sfOf(mass) }, { label: 'c', v: '4.18', u: 'J/(g·°C)', place: 1, sf: 3 }, { label: 'ΔT', v: dT, u: '°C', place: 1, sf: sfOf(dT) }]
+          .concat(sc === 'heat-kJ' ? [{ label: 'kJ per J', v: '1 kJ / 1000 J', u: 'kJ/J', n: 0.001, place: 1, sf: null }] : [{ label: 'kJ per J', v: '1 kJ / 1000 J', u: 'kJ/J', n: 0.001, place: 0, sf: null, why: 'The answer is asked in joules: no conversion to kJ.' }]) };
+        q = { q: sc === 'heat-J' ? 'A hot plate warms ' + mass + ' g of water by ' + dT + ' °C. Take c = 4.18 J/(g·°C). How much heat did the water absorb, in joules?' : 'A reaction in a coffee cup calorimeter warms ' + mass + ' g of water by ' + dT + ' °C. Take c = 4.18 J/(g·°C). How much heat did the water absorb, in kilojoules?',
+          numeric: num(q, ans4, sf4, unit4, { mistakes: [{ value: sc === 'heat-J' ? qJ / 1000 : qJ, why: sc === 'heat-J' ? 'That is in kJ; the question asks for joules.' : 'That is in J. Divide by 1000 to report kJ.' }, { value: +mass * +dT / 4.18 / (sc === 'heat-J' ? 1 : 1000), why: 'q = mcΔT: multiply by c, do not divide.' }] }),
+          why: { correct: 'q = mcΔT = ' + mass + ' g × 4.18 J/(g·°C) × ' + dT + ' °C = ' + fmt(qJ, sf4) + ' J' + (sc === 'heat-kJ' ? ' = ' + fmt(ans4, sf4) + ' kJ (1 kJ = 1000 J exactly)' : '') + '. The mass and ΔT have ' + sfOf(mass) + ' and ' + sfOf(dT) + ' significant figures and c has 3, so ' + sf4 + '.' } };
+        data = { story: sc, values: { m: mass, dT: dT } };
+      } else {
+        var mm = meas(r, 10, 99, r.pick([1, 2])), qq = meas(r, 100, 999, r.pick([0, 1])); if(qq.indexOf('.') < 0 && /0$/.test(qq)) qq += '.';
+        var dT2 = meas(r, 5, 40, 1);
+        ans4 = +qq / (+mm * +dT2); sf4 = Math.min(sfOf(mm), sfOf(qq), sfOf(dT2)); unit4 = 'J/(g·°C)';
+        if(!(ans4 > 0.1 && ans4 < 1.5) || !clean(ans4, sf4)) return null;
+        setup = { target: 'J/(g·°C)', factors: [{ label: 'heat', v: qq, u: 'J', place: 1, sf: sfOf(qq) }, { label: 'mass', v: mm, u: 'g', place: -1, sf: sfOf(mm) }, { label: 'ΔT', v: dT2, u: '°C', place: -1, sf: sfOf(dT2) }] };
+        q = { q: 'A ' + mm + ' g piece of metal absorbs ' + qq + ' J of heat, and its temperature rises by ' + dT2 + ' °C. What is the specific heat of the metal?',
+          numeric: num(q, ans4, sf4, unit4, { units: ['J/(g·K)'], mistakes: [{ value: +qq * +mm * +dT2, why: 'c = q ÷ (mΔT): divide the heat by the mass and the temperature change.' }, { value: +qq / +mm, why: 'Divide by the temperature change too: c = q ÷ (mΔT).' }] }),
+          why: { correct: 'c = q ÷ (mΔT) = ' + qq + ' J ÷ (' + mm + ' g × ' + dT2 + ' °C) = ' + fmt(ans4, sf4) + ' J/(g·°C). The data have ' + sfOf(qq) + ', ' + sfOf(mm) + ' and ' + sfOf(dT2) + ' significant figures, so ' + sf4 + '.' } };
+        data = { story: sc, values: { q: qq, m: mm, dT: dT2 } };
+      }
     } else if(ctx.kind === 'pH'){
-      var sf5 = r.pick([2, 3]), coef = (1 + 8.9 * r()).toFixed(sf5 - 1), ex = r.int(2, 5), h = +coef * Math.pow(10, -ex), ph = -Math.log10(h);
-      q = { q: 'A strong acid solution has [H₃O⁺] = ' + coef + ' × 10<sup>−' + ex + '</sup> M. What is its pH?',
-        numeric: { answer: ph, tol: Math.pow(10, -sf5), places: sf5, mistakes: [{ value: -Math.log(h), why: 'pH uses the base-10 log, not ln.' }, { value: 14 - ph, why: 'That is the pOH. pH = −log[H₃O⁺].' }] },
-        why: { correct: 'pH = −log(' + coef + ' × 10⁻' + ex + ') = ' + ph.toFixed(sf5) + '. For a logarithm, the number of decimal places equals the significant figures in the concentration (' + sf5 + ').' } };
+      var sp = r.pick(['pH-from-H', 'pOH-from-OH', 'pH-from-OH', 'H-from-pH']), sf5 = sp === 'pH-from-OH' ? 2 : r.pick([2, 3]), ex = r.int(2, 5);
+      if(sp === 'H-from-pH'){
+        var phs = (r.int(2, 5) + r()).toFixed(sf5), h5 = Math.pow(10, -phs);
+        q = { q: 'A solution has a pH of ' + phs + '. What is its [H₃O⁺]?',
+          numeric: { answer: h5, tol: ulp(h5, sf5), unit: 'M', units: ['mol/L'], sigfigs: sf5, mistakes: [{ value: Math.pow(10, -(14 - phs)), why: 'That is [OH⁻]. [H₃O⁺] = 10<sup>−pH</sup>.' }, { value: Math.exp(-phs), why: 'Use 10<sup>−pH</sup>, not e<sup>−pH</sup>.' }] },
+          why: { correct: '[H₃O⁺] = 10<sup>−' + phs + '</sup> = ' + fmt(h5, sf5) + ' M. The pH has ' + sf5 + ' decimal places, so the concentration has ' + sf5 + ' significant figures (the digits before the decimal point only set the power of ten).' } };
+        data = { story: sp, values: { pH: phs } };
+      } else {
+        var coef = (1 + 8.9 * r()).toFixed(sf5 - 1), c5 = +coef * Math.pow(10, -ex), pv = -Math.log10(c5), ans5 = sp === 'pH-from-OH' ? 14 - pv : pv;
+        var ion = sp === 'pH-from-H' ? '[H₃O⁺]' : '[OH⁻]', what = sp === 'pOH-from-OH' ? 'pOH' : 'pH';
+        q = { q: (sp === 'pH-from-H' ? 'A strong acid solution has ' : 'A strong base solution has ') + ion + ' = ' + coef + ' × 10<sup>−' + ex + '</sup> M. What is its ' + what + (sp === 'pH-from-OH' ? ' at 25 °C' : '') + '?',
+          numeric: { answer: ans5, tol: Math.pow(10, -sf5), places: sf5, mistakes: sp === 'pH-from-OH' ? [{ value: pv, why: 'That is the pOH. At 25 °C, pH = 14.00 − pOH.' }, { value: 14 + Math.log(c5), why: 'pOH uses the base-10 log, not ln.' }]
+            : [{ value: -Math.log(c5), why: what + ' uses the base-10 log, not ln.' }, { value: 14 - pv, why: 'That is the ' + (what === 'pH' ? 'pOH' : 'pH') + '. ' + what + ' = −log' + ion + '.' }] },
+          why: { correct: (sp === 'pH-from-OH' ? 'pOH = −log(' + coef + ' × 10' + sup(-ex) + ') = ' + pv.toFixed(sf5) + ', so pH = 14.00 − ' + pv.toFixed(sf5) + ' = ' + ans5.toFixed(sf5) + '.' : what + ' = −log(' + coef + ' × 10' + sup(-ex) + ') = ' + ans5.toFixed(sf5) + '.') + ' For a logarithm, the number of decimal places equals the significant figures in the concentration (' + sf5 + ').' } };
+        data = { story: sp, values: { coef: coef, ex: ex } };
+      }
     } else {
-      var which = r.int(0, 2), unitP = ['atm', 'kPa', 'torr'][which];
-      q = { type: 'single', q: 'A gas sample is measured with its pressure in ' + unitP + ' and its volume in liters. Which value of R goes in PV = nRT?', options: ['0.08206 L·atm/(mol·K)', '8.314 J/(mol·K)', '62.36 L·torr/(mol·K)', '1.987 cal/(mol·K)'], correct: which, fixed: true,
-        why: { correct: ['Atmospheres and liters go with R = 0.08206 L·atm/(mol·K).', '1 kPa·L = 1 J, so R = 8.314 J/(mol·K) is also 8.314 L·kPa/(mol·K).', 'Torr and liters go with R = 62.36 L·torr/(mol·K).'][which],
-          options: ['This value fits pressure in atm and volume in L.', 'This value fits energy in joules, and L·kPa, since 1 L·kPa = 1 J.', 'This value fits pressure in torr and volume in L.', 'Calories are not used on the exam; energy is in joules.'] } };
+      if(r() < 0.75){
+        var rs = r.pick(RSETS), vs = r.pick(VESSELS);
+        q = { type: 'single', q: vs + ' holds a gas. Its pressure is measured in ' + rs.p + ' and its volume in ' + rs.v + '. Which value of R goes in PV = nRT?', options: ROPTS.slice(), correct: rs.k, fixed: true, why: { correct: rs.why, options: ROPT_WHY.slice() } };
+        data = { story: 'gas-units', values: { p: rs.p, v: rs.v } };
+      } else {
+        var re = r.pick(RENERGY);
+        q = { type: 'single', q: re.q, options: ROPTS.slice(), correct: 1, fixed: true, why: { correct: re.why, options: ROPT_WHY.slice() } };
+        data = { story: 'energy', values: {} };
+      }
     }
     q.id = slug + ':' + ctx.id + ':' + ctx.kind;
     q.type = q.type || 'numeric'; q.topic = ctx.topic; q.practice = ctx.kind === 'rchoice' ? '5.B' : '5.F'; q.level = 'apply'; q.diff = 2;
     if(q.numeric) q.numeric.mistakes = q.numeric.mistakes.filter(function(mk){ return Math.abs(mk.value - q.numeric.answer) > 2.5 * q.numeric.tol; });
+    q.data = data;
     return { kind: 'units', ctx: ctx.id, topic: ctx.topic, item: q, setup: setup };
   }
 

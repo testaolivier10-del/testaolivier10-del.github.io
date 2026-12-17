@@ -47,7 +47,7 @@
      rowVar, colVar } -> { svg, cells: [{ i, j, x, y, w, h }], tableH } */
   function figure(v){
     var obs = v.obs, R = obs.length, C = obs[0].length, W = v.W, H = v.H, small = W < 520;
-    var t = CS.table(obs), all = R * C;
+    var t = CS.table(obs), all = R * C, EE = v.E || t.expected;
     var labW = Math.min(small ? 92 : 170, Math.max(70, W * 0.24)), totW = small ? 44 : 64, pad = small ? 4 : 12;
     var cw = (W - pad * 2 - labW - totW) / C, headH = small ? 34 : 38, ch = (small ? 46 : Math.min(58, Math.max(46, (H * 0.5 - headH) / (R + 1)))) + (v.compText ? 12 : 0);
     // Without the curve the table has the stage: bigger cells, centered.
@@ -69,11 +69,11 @@
       for(j = 0; j < C; j++){
         var x = x0 + j * cw, shown = order < v.showE, comp = t.components[i][j], sg = t.signs[i][j];
         var heat = v.showComp && shown ? Math.min(1, comp / scale) : 0, sel = v.sel && v.sel[0] === i && v.sel[1] === j;
-        out.push('<g class="cs-cell' + (sel ? ' is-sel' : '') + '" data-i="' + i + '" data-j="' + j + '"' + (v.interactive ? ' tabindex="0" role="button" aria-pressed="' + sel + '" aria-label="' + esc(v.rows[i] + ', ' + v.cols[j] + ': observed ' + obs[i][j] + (shown ? ', expected ' + F(t.expected[i][j], 1) : '') + (v.showComp && shown ? ', component ' + F(comp, 2) : '')) + '"' : '') + '>' +
+        out.push('<g class="cs-cell' + (sel ? ' is-sel' : '') + '" data-i="' + i + '" data-j="' + j + '"' + (v.interactive ? ' tabindex="0" role="button" aria-pressed="' + sel + '" aria-label="' + esc(v.rows[i] + ', ' + v.cols[j] + ': observed ' + obs[i][j] + (shown ? ', expected ' + F(EE[i][j], 1) : '') + (v.showComp && shown ? ', component ' + F(comp, 2) : '')) + '"' : '') + '>' +
           '<rect class="cs-box" x="' + f2(x + 2) + '" y="' + f2(y + 2) + '" width="' + f2(cw - 4) + '" height="' + f2(ch - 4) + '" rx="8"/>' +
           (heat > 0 ? '<rect class="cs-heat ' + (sg > 0 ? 'is-up' : 'is-down') + '" x="' + f2(x + 2) + '" y="' + f2(y + 2) + '" width="' + f2(cw - 4) + '" height="' + f2(ch - 4) + '" rx="8" style="fill-opacity:' + (0.12 + 0.6 * heat).toFixed(2) + '"/>' : '') +
           txt(x + cw / 2, y + ch / 2 + (shown ? (v.compText && v.showComp ? -7 : -1) : 6), String(obs[i][j]), 'cs-o') +
-          (shown ? txt(x + cw / 2, y + ch / 2 + (v.compText && v.showComp ? 9 : 15), (small ? '' : 'E ') + F(t.expected[i][j], 2), 'cs-e') : '') +
+          (shown ? txt(x + cw / 2, y + ch / 2 + (v.compText && v.showComp ? 9 : 15), (small ? '' : 'E ') + F(EE[i][j], 2), 'cs-e') : '') +
           (shown && v.compText && v.showComp ? txt(x + cw / 2, y + ch / 2 + 22, (small ? '' : 'part ') + F(comp, 3), 'cs-cmp') : '') +
           (sel ? '<rect class="cs-selr" x="' + f2(x + 1) + '" y="' + f2(y + 1) + '" width="' + f2(cw - 2) + '" height="' + f2(ch - 2) + '" rx="9"/>' : '') + '</g>');
         cells.push({ i: i, j: j, x: x, y: y, w: cw, h: ch });
@@ -84,6 +84,8 @@
       out.push(txt(x0 + C * cw + totW / 2, y + ch / 2 + 5, String(t.rowTotals[i]), 'cs-t' + (hlR ? ' is-hl' : '')));
     }
     var yT = y0 + headH + R * ch;
+    // A one-way table (goodness of fit) has no column totals to show: its row total is the sample size.
+    if(v.oneWay) return { svg: out.join(''), cells: cells, tableH: yT };
     out.push('<line class="cs-rule" x1="' + f2(pad) + '" y1="' + f2(yT + 2) + '" x2="' + f2(W - pad) + '" y2="' + f2(yT + 2) + '"/>');
     out.push(txt(pad + labW - 8, yT + ch / 2 + 6, 'Total', 'cs-rh cs-tot', 'end'));
     for(j = 0; j < C; j++){
@@ -875,10 +877,10 @@
     var all = fg.obs.length * fg.obs[0].length, st = { showE: 0, comp: false, curve: false, hideObs: false, hlTotals: false, hlHeads: false, yours: null, yoursX: null };
     function draw(w, h){
       svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h); svg.setAttribute('width', w); svg.setAttribute('height', h);
-      var f = figure({ obs: fg.obs, rows: fg.rows, cols: fg.cols, sel: fg.i >= 0 ? [fg.i, fg.j] : null, showE: st.showE, showComp: st.comp, curve: st.curve, hideObs: st.hideObs, W: w, H: Math.max(160, h - 44), alpha: p.data && p.data.alpha || 0.05, compText: true,
+      var f = figure({ obs: fg.obs, rows: fg.rows, cols: fg.cols, sel: fg.i >= 0 ? [fg.i, fg.j] : null, showE: fg.noE ? 0 : st.showE, E: fg.E || null, oneWay: !!fg.oneWay, showComp: st.comp, curve: st.curve, hideObs: st.hideObs, W: w, H: Math.max(160, h - 44), alpha: p.data && p.data.alpha || 0.05, compText: true,
         hlTotals: st.hlTotals, hlHeads: st.hlHeads, yours: st.yours, yoursX: st.yoursX });
       layer.innerHTML = f.svg;
-      title.textContent = 'Two-way table of observed counts' + (st.showE ? ' with expected counts' : '') + (st.curve ? ' and the chi-square distribution' : '') + (st.yours ? '. Your answer: ' + st.yours.text : '');
+      title.textContent = (fg.oneWay ? 'One-way table of observed counts' : 'Two-way table of observed counts') + (st.showE && !fg.noE ? (fg.E ? ' with the counts the claim predicts' : ' with expected counts') : '') + (st.curve ? ' and the chi-square distribution' : '') + (st.yours ? '. Your answer: ' + st.yours.text : '');
     }
     var sized = fit(box, draw);
     api.csFig = {
@@ -918,9 +920,10 @@
       // The method with this problem's own numbers.
       method: function(s, p){
         var d = p.data, f = p.fig;
-        var CH = { test: 'Ask how the data were collected: one sample classified on two variables is independence; separate samples or groups compared on one variable is homogeneity.',
-          hyp: tx('$H_0$ is the "nothing going on" claim: no association (independence) or the same distribution in every group (homogeneity).'),
-          cond: 'The condition is about expected counts, the small numbers in each cell: every one must be at least 5.',
+        var two = d && d.design === 'twoprop', gof = d && d.design === 'gof';
+        var CH = { test: 'Ask how the data were collected: one sample and one variable against a claim is goodness of fit; one sample classified on two variables is independence; separate samples or groups compared on one variable is homogeneity; a one sided claim about two proportions needs a z test.',
+          hyp: tx(two ? '$H_0$ is "no difference": the two population proportions are equal.' : gof ? '$H_0$ is the claimed distribution for the population.' : '$H_0$ is the "nothing going on" claim: no association (independence) or the same distribution in every group (homogeneity).'),
+          cond: two ? 'For two proportions, count the successes and the failures in each group: every one of the four counts must be at least 10.' : gof ? 'The expected counts come from the claim: sample size times each claimed proportion. Every one must be at least 5.' : 'The condition is about expected counts, the small numbers in each cell: every one must be at least 5.',
           decide: 'Reject $H_0$ only when the p-value is less than α.', conclude: tx('Use evidence language ("convincing evidence"), state $H_a$ in context, and talk about the population, not the sample.') };
         if(CH[s.key]) return s.key === 'decide' ? tx(CH.decide) : CH[s.key];
         if(!d || !d.obs || f.i < 0) return null;

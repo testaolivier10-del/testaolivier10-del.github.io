@@ -44,3 +44,13 @@ Batch 2 (2026-12-16): budget 6,000,000 agent tokens, stop line 5,200,000.
 | 2026-12-16 | ochem depth review (BLOCK: resonance pairs, neopentyl, solvents) | 299,002 | 1,902,255 |
 | 2026-12-16 | ochem depth review fixes (builder, resumed; counted in full) | 554,261 | 2,456,516 |
 | 2026-12-16 | ochem depth recheck (PASS; resumed, counted in full) | 329,222 | 2,785,738 |
+| 2026-12-16 | AP depth builder: design randomizer, chi-square, limit tables, units sig figs (resumed after restart) | 484,530 | 3,270,268 |
+| 2026-12-16 | AP depth review (BLOCK: chooser wording, rounding, mL to L) | 246,810 | 3,517,078 |
+| 2026-12-16 | Bio/APES/Psych depth builder (tree reading, energy flow x2, design drills, neuron; HuG FRQ coach left) | 467,654 | 3,984,732 |
+| 2026-12-16 | NREMT depth builder (burns, scenario sim, skill sheets, mnemonics, sound trainer; mnemonics phone Check) | 488,874 | 4,473,606 |
+| 2026-12-16 | NREMT depth review (BLOCK: upper back 9%, scald stories, monitor flags) | 267,912 | 4,741,518 |
+| 2026-12-16 | AP depth review fixes (builder, resumed; counted in full) | 522,763 | 5,264,281 |
+| 2026-12-16 | Bio/APES/Psych depth review (BLOCK: whole animals, realistic counts, a/an, neuron labels) | 261,285 | 5,525,566 |
+| 2026-12-16 | AP depth targeted recheck (PASS; resumed, counted in full) | 258,933 | 5,784,499 |
+| 2026-12-16 | NREMT depth review fixes (builder, resumed; counted in full) | 517,918 | 6,302,417 |
+| 2026-12-16 | arrow pusher depth builder (1,601 problems over 28 types; SN1 99) | 625,303 | 6,927,720 |

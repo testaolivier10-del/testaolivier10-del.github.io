@@ -23,6 +23,19 @@ yourself, "?" and the same Test yourself navigation, but each is built for what 
 work like any other. Do not follow a checklist; reason out for THIS concept what a student needs to see, do and
 practice, and build that as well as it can be built.
 
+Lean process (owner 2026-12-16: "make it take less usage"). Same quality bar, less spent per tool:
+- One builder per course group: two to four tools of the same course and adapter in one session, so the course's
+  docs, kit and adapter are read once. Plans in docs/tools-v2-plans/ are the starting point; no new research pass
+  unless the plan lacks something the build needs.
+- Read only what the build needs: the plan, the adapter, one finished tool of the same course as the pattern. No
+  reading whole specs or banks.
+- The builder runs the full ten width sweep and the checks; the reviewer does not repeat them. The reviewer checks
+  at 390 and 1440 only, light and dark, plus the content and the new user test, with at most a few screenshots.
+- One review. Must fixes go back to the same builder in one pass; a recheck happens only for a must fix that
+  touched content (science, math, clinical) and checks only that. Should fixes never get a recheck.
+- Science tools (ochem, A&P, chem, bio, NREMT clinical) keep a content accuracy check inside that one review.
+- Builders use the strongest model; mechanical checks (sweeps, weight, links) can run on a cheaper model.
+
 Range: give each tool the range its concept needs. Some concepts need a few well chosen cases (water pollution);
 others need practice that does not run out (arrow pushing needs every mechanism type in the course, generated or
 built by the student, not a menu of 5). Decide this in the plan and say why.

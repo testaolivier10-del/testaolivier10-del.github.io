@@ -6,8 +6,10 @@
    through the model or chi2table): each expected count from the margins,
    the cell's component, df = (r - 1)(c - 1), χ² as the sum of components,
    the upper-tail p-value with ApStatDist.chi2Sf, the decision against
-   alpha, and for the chooser the test that fits the design, its null
-   hypothesis and the expected counts condition. */
+   alpha, and for the chooser (found among the context's framings by its
+   story) the test that fits the design (goodness of fit, homogeneity,
+   independence, or a two-sample z test for a one sided claim), its null
+   hypothesis and that test's large counts condition. */
 import { frame, sweep, close } from './_drills.mjs';
 import { runtime } from './_shared.mjs';
 
@@ -28,11 +30,11 @@ export function recheck(p, c, w, errs) {
   const { Dist } = runtime();
   const d = p.data, bad = m => errs.push(`${w}: ${m}`);
   if (!d || !Array.isArray(d.obs)) return bad('no table on the problem');
-  if (d.obs.length !== c.rows.length || d.obs[0].length !== c.cols.length) bad('table shape does not match the labels');
   if (d.obs.some(r => r.some(x => !Number.isInteger(x) || x < 0))) bad('a count is not a whole number');
-  const m = margins(d.obs);
-  if (d.design !== c.design) bad('design');
   if (p.type === 'expected') {
+    if (d.obs.length !== c.rows.length || d.obs[0].length !== c.cols.length) bad('table shape does not match the labels');
+    if (d.design !== c.design) bad('design');
+    const m = margins(d.obs);
     const E = m.E[d.i][d.j], O = d.obs[d.i][d.j];
     if (!close(key(step(p, 'E')), E)) bad('expected count key');
     if (!close(key(step(p, 'comp')), (O - E) ** 2 / E)) bad('component key');
@@ -47,11 +49,36 @@ export function recheck(p, c, w, errs) {
     if (!ck.options[ck.correct].startsWith(reject ? 'There is convincing' : 'There is not convincing')) bad('conclusion key');
     if (!ck.options[ck.correct].includes(c.design === 'independence' ? 'association' : 'distribution')) bad('conclusion wording does not match the design');
   } else if (p.type === 'chooser') {
+    // the framing the problem came from: the context itself or one of its alt studies, found by its story
+    const fr = [c, ...(c.alt || [])].find(f => p.text.includes(f.story));
+    if (!fr) return bad('the story is not one of the context\'s framings');
+    const design = fr.design, cols = fr.cols || c.cols;
+    if (d.design !== design) bad('design');
+    if (d.obs[0].length !== cols.length) bad('table shape does not match the categories');
     const t = step(p, 'test'), h = step(p, 'hyp'), co = step(p, 'cond');
-    if (!t.options[t.correct].endsWith(c.design === 'independence' ? 'for independence' : 'for homogeneity')) bad('test key');
-    if (!h.options[h.correct].includes(c.design === 'independence' ? 'no association' : 'is the same for')) bad('hypothesis key');
-    if (!close(d.minE, m.minE)) bad('smallest expected count');
-    if (!co.options[co.correct].startsWith(m.minE >= 5 ? 'Yes' : 'No')) bad('condition key');
+    const want = { gof: 'for goodness of fit', homogeneity: 'for homogeneity', independence: 'for independence', twoprop: 'difference of proportions' }[design];
+    if (!t.options[t.correct].endsWith(want)) bad('test key');
+    let minE;
+    if (design === 'gof') {
+      if (d.obs.length !== 1) bad('a goodness of fit table has one row');
+      const n = d.obs[0].reduce((a, b) => a + b, 0), sum = fr.claim.reduce((a, b) => a + b, 0);
+      if (Math.abs(sum - 1) > 1e-9) bad('the claimed proportions do not add to 1');
+      minE = Math.min(...fr.claim.map(q => n * q));
+      if (!h.options[h.correct].includes(`is ${fr.claimText}.`) || /different from/.test(h.options[h.correct])) bad('hypothesis key');
+    } else if (design === 'twoprop') {
+      if (d.obs.length !== 2 || cols.length !== 2) bad('a two-proportion table is two groups by yes and no');
+      minE = Math.min(...d.obs.flat());
+      if (!/^\$H_0\$: \$p_1 = p_2\$/.test(h.options[h.correct])) bad('hypothesis key');
+      if (!/greater|more often|higher|more likely/.test(fr.story)) bad('a two-proportion story must make a one sided claim');
+    } else {
+      if (d.obs.length !== fr.rows.length) bad('table shape does not match the labels');
+      if (fr.rows.length === 2 && cols.length === 2) bad('a 2 by 2 chi-square study also fits a z test: give it a third category');
+      minE = margins(d.obs).minE;
+      if (!h.options[h.correct].includes(design === 'independence' ? 'no association' : 'is the same for')) bad('hypothesis key');
+    }
+    if (!close(d.minE, minE)) bad('smallest expected count');
+    const cut = design === 'twoprop' ? 10 : 5;
+    if (!co.options[co.correct].startsWith(minE >= cut ? 'Yes' : 'No')) bad('condition key');
   } else bad(`unknown type ${p.type}`);
 }
 
@@ -63,6 +90,15 @@ export function check(data, map) {
   for (const c of data.contexts || []) {
     for (const t of c.types || []) if (!TYPES.includes(t)) errs.push(`context ${c.id}: unknown type ${t}`);
     if (!['homogeneity', 'independence'].includes(c.design)) errs.push(`context ${c.id}: design must be homogeneity or independence`);
+    for (const a of c.alt || []) {
+      const w = `context ${c.id} framing ${a.design}`;
+      if (!['gof', 'homogeneity', 'independence', 'twoprop'].includes(a.design)) errs.push(`${w}: unknown design`);
+      if (!a.story) errs.push(`${w}: a story is required`);
+      if (a.design === 'gof' && (!a.claim || a.claim.length !== (a.cols || c.cols).length || !a.claimText || !a.Ns)) errs.push(`${w}: claim (one proportion per category), claimText and Ns are required`);
+      if (a.design === 'twoprop' && (!a.ps || a.ps.length !== 2 || !a.rows || a.rows.length !== 2 || !a.groups || !a.success || !a.rowNs || !a.cols || a.cols.length !== 2)) errs.push(`${w}: two rows, two groups, two columns, ps, rowNs and success are required`);
+      if ((a.design === 'homogeneity' || a.design === 'independence') && (!a.rows || !a.base || a.base.length !== (a.cols || c.cols).length || !a.rowVar)) errs.push(`${w}: rows, rowVar and base (one per category) are required`);
+    }
+    if (new Set([c.story, ...(c.alt || []).map(a => a.story)]).size !== 1 + (c.alt || []).length) errs.push(`context ${c.id}: two framings share a story`);
     if (c.base && c.base.length !== c.cols.length) errs.push(`context ${c.id}: base has ${c.base.length} proportions for ${c.cols.length} columns`);
   }
   for (const s of (data.explore && data.explore.studies) || []) {
