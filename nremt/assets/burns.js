@@ -178,6 +178,7 @@
   var FLAME_INFANT = ['was caught in a house fire','was burned when a space heater tipped over next to {his} crib'];
   var SPLASH_INFANT = ['was burned when a cup of hot tea spilled onto {him}'];
   var FRONT = { 'head-f':1, chest:1, abdomen:1, 'rarm-f':1, 'larm-f':1 };
+  var DIAPER = { genitals:1, lowback:1 };
   var PALMS = ['', 'one', 'two', 'three', 'four', 'five'];
   function joinList(a){ return a.length < 2 ? a[0] : a.slice(0, -1).join(', ') + (a.length > 2 ? ',' : '') + ' and ' + a[a.length - 1]; }
   function overlaps(m, n){ for(var k in n) if(m[k]) return true; return false; }
@@ -207,6 +208,13 @@
       if(overlaps(m, a.m)) continue;
       addM(m, a.m); used.push(a);
     }
+    // a child burned only on the genitals or the lower back and buttocks is the inflicted-injury pattern whatever the
+    // story (a house fire does not burn only there), so a child's case always names another area too (recheck 2026-12-17)
+    while(child && Object.keys(m).every(function(k){ return DIAPER[k]; }) && tries++ < 400){
+      var b = pickOf(r, pool);
+      if(overlaps(m, b.m) || Object.keys(b.m).every(function(k){ return DIAPER[k]; })) continue;
+      addM(m, b.m); used.push(b);
+    }
     return { m: m, used: used };
   }
   function genEstimate(seed){
@@ -223,7 +231,7 @@
     return { id:'gp' + seed, gen:true, child:child, target: total(A.m, child) };
   }
   function genMark(seed){
-    var r = rng(seed), child = r() < 0.3, p = person(r, child), n = 1 + Math.floor(r() * 3), A = areasFor(r, n, true);
+    var r = rng(seed), child = r() < 0.3, p = person(r, child), n = 1 + Math.floor(r() * 3), A = areasFor(r, n, true, child);
     var parts = A.used.map(function(a){ return a.t; });
     return { id:'gm' + seed, gen:true, child:child, marks:A.m, areas:parts,
       text: p.who + ' ' + how(r, child, p, A.m) + '. ' + p.he + ' has partial-thickness burns to ' + joinList(parts) + '.' };

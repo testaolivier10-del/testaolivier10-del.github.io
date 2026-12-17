@@ -10,7 +10,8 @@
    What changes, and why each is safe for the clinical logic (every branch, every choice and every ending stay as
    written; the right care never changes):
    - Age, inside a range the condition and the picture's age group allow (a choking toddler stays a toddler, a hip
-     fracture stays an older adult). "28-year-old" is rewritten everywhere it appears, and a spelled title age with it.
+     fracture stays an older adult), and always inside the written age's row of the monitor's table (toddler 1 to 2,
+     preschool 3 to 5, school age 6 to 11...), so the monitor flags the same. "28-year-old" is rewritten everywhere it appears, and a spelled title age with it.
    - Sex, only in calls whose words name no woman or girl (so every he/him/his is the patient or a man the case can
      turn into a woman with no clash: a father becomes a mother) and whose condition does not depend on it.
    - Vitals: one shift per measure for the whole call (HR, BP, RR, SpO2, temperature), so every difference between
@@ -31,6 +32,10 @@
     return function(){ a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   }
   function pick(r, a){ return a[Math.floor(r() * a.length)]; }
+  /* The age rows of the monitor's reference table (scenario-monitor.js REF, in months): newborn, infant, toddler,
+     preschool, school age, adolescent, adult. A varied age stays in its written row. */
+  var BANDS = [1, 12, 36, 72, 144, 216];
+  function band(mo){ var i = 0; while(i < BANDS.length && mo >= BANDS[i]) i++; return i; }
 
   /* Per call: age [min, max] in years (or months with unit 'month'), swap (may become a woman or girl), hr false
      (the words name the pulse in decades), and the lines: say (how the complaint is said), hx (history), see (what is
@@ -44,7 +49,7 @@
       say: ['She says, \'It feels like someone is sitting on my chest.\'', 'She describes it as a tight squeezing that goes up into her jaw.', 'She says, \'It\'s a heavy pressure, and I feel sick to my stomach.\''],
       hx: ['She says she takes a pill for high cholesterol.', 'She says she was told her blood pressure was high last year.', 'She says she has never had pain like this before.'],
       see: ['Her shopping cart is half full beside the bench.', 'Her reading glasses have fallen to the floor.'] },
-    s3: { age: [1, 3],
+    s3: { age: [1, 2],
       say: ['Her father says, \'She just started coughing and won\'t stop!\'', 'Her father says she grabbed a handful off the table.'],
       hx: ['Her father says she has no medical problems.', 'Her father says they were having lunch at the park.'],
       see: ['She is wearing a bib stained with grape juice.', 'A bowl of fruit has spilled on the bench.'] },
@@ -68,15 +73,15 @@
       say: ['A bystander says, \'He was fine twenty minutes ago.\'', 'A bystander says he went behind the store a while ago and never came back.'],
       hx: ['A bystander says he finished a treatment program last week.'],
       see: ['His backpack is open on the ground beside him.', 'A phone in his pocket keeps buzzing.'] },
-    s9: { age: [1, 4],
+    s9: { age: [1, 2],
       say: ['Her mother says, \'Her eyes rolled back and she was jerking all over.\''],
       hx: ['Her mother says she has been pulling at her ear since yesterday.', 'Her mother says this has never happened before.'],
       see: ['A sippy cup is on the floor beside her.'] },
-    s10: { age: [2, 4], swap: true,
+    s10: { age: [3, 4], swap: true,
       say: ['His father says the cough got worse when he lay down for bed.'],
       hx: ['His father says his older sister had a cold last week.', 'His father says he has no medical problems and takes no medicines.'],
       see: ['A stuffed dinosaur is on the bed next to him.'] },
-    s11: { age: [5, 10],
+    s11: { age: [6, 10],
       say: ['She manages a few words at a time: \'Can\'t... catch... my breath.\''],
       hx: ['Her mother says she was playing outside with the dog before this started.', 'Her mother says she has been in the hospital for asthma once before.'],
       see: ['Her schoolbag is on the floor by the chair.'] },
@@ -87,7 +92,7 @@
     s13: { age: [5, 8], unit: 'month', swap: true,
       hx: ['The caregiver says the baby has been fussy all day.'],
       see: ['A pacifier is on the couch cushion.', 'A baby bottle is on the coffee table.'] },
-    s14: { age: [3, 6],
+    s14: { age: [3, 5],
       hx: ['Her father says she cannot swim yet.', 'Her father says he went inside for only a minute.'],
       see: ['A pool toy floats near the edge of the pool.', 'A towel and a pair of sandals are on a deck chair.'] },
     s15: { age: [23, 38],
@@ -213,6 +218,8 @@
     var months = am ? (am[2] === 'month' ? +am[1] : +am[1] * 12) : null;
     if(sp.age && am){
       var n = sp.age[0] + Math.floor(r() * (sp.age[1] - sp.age[0] + 1)), unit = am[2], old = +am[1];
+      // never leave the written age's row of the monitor's table (scenario-monitor.js REF), or its flags would change
+      if(band(unit === 'month' ? n : n * 12) !== band(months)) n = old;
       if(n !== old){
         var re = new RegExp('\\b' + old + '-' + unit + '-old\\b', 'g');
         var wre = WORDS[old] ? new RegExp('\\b' + cap(WORDS[old]) + '-' + cap(unit) + '-Old\\b', 'g') : null;

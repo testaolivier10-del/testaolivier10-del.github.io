@@ -137,3 +137,14 @@ test('a scald, steam or oil story goes only with small burns on the front and to
   assert.ok(splash > 100, 'splash stories still appear: ' + splash);
   assert.ok(!P.AREAS.some(a => /upper half of the back/.test(a.t)), 'the upper back is the upper half of the back: 9%, not 4.5%');
 });
+
+test('a child is never burned only on the genitals or only the lower back and buttocks (recheck 2026-12-17)', () => {
+  const DIAPER = new Set(['genitals', 'lowback']);
+  let kids = 0;
+  for (let s = 1; s <= 20000; s++) for (const q of [P.genEstimate(s), P.genMark(s)]) {
+    if (!q.child) continue;
+    kids++;
+    assert.ok(!Object.keys(q.marks).every(k => DIAPER.has(k)), q.id + ': ' + q.text);
+  }
+  assert.ok(kids > 5000, 'child cases: ' + kids);
+});

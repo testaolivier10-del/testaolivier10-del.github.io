@@ -75,7 +75,8 @@ test('seed 0 is the call as written', () => {
 });
 
 /* Review 2026-12-16: the simulator's own monitor (scenario-monitor.js judge) shows the same normal, high or low flag
-   for every vital of every step before and after the shift, at the same age (a value on a band's edge stays there). */
+   for every vital of every step before and after the shift: the written call at its written age, the varied call at its
+   varied age (the age stays in its row of the table, and a child's systolic floor 70 + 2 x age is checked too). */
 test('the monitor flags no vital differently after the shift', () => {
   const ctx = { window: {}, document: { currentScript: null, createElement(){ return { style: {} }; }, querySelector(){ return null; }, addEventListener(){} } };
   vm.runInNewContext(readFileSync('nremt/assets/scenario-monitor.js', 'utf8'), ctx);
@@ -84,13 +85,15 @@ test('the monitor flags no vital differently after the shift', () => {
     const mo = M.ageMonths(c.nodes[c.startNode].text);
     for (let s = 1; s <= SEEDS; s++) {
       const v = V.vary(c, s);
+      // the monitor judges the varied call at its varied age (scenario-sim.html buildCallView), so judge it there too
+      const vmo = M.ageMonths(v.nodes[v.startNode].text);
       for (const k of Object.keys(c.nodes)) {
         const a = c.nodes[k].vitals; if (!a) continue;
         const pa = M.parseVitals(a), pb = M.parseVitals(v.nodes[k].vitals);
         for (const [key, f] of [['hr', 'hr'], ['rr', 'rr'], ['spo2', 'spo2'], ['sbp', 'sys']]) {
           if (pa[f] == null) continue;
           n++;
-          if (M.judge(key, pa[f], mo) !== M.judge(key, pb[f], mo)) bad.push(`${c.id} ${k} ${key} ${pa[f]} -> ${pb[f]}`);
+          if (M.judge(key, pa[f], mo) !== M.judge(key, pb[f], vmo)) bad.push(`${c.id} ${k} ${key} ${pa[f]} -> ${pb[f]}`);
         }
       }
     }
