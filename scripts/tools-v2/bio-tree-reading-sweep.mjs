@@ -288,11 +288,41 @@ if (ONE) {
     await page.evaluate(() => document.querySelector('.tr2-pdock [data-c="check"]').click()); await still(page);
     ok(/2 of 5 placed/.test(await page.evaluate(() => document.querySelector('.tr2-pfb').textContent)), `${tag}: Place the traits grades 2 of 5`);
     { const L = await page.evaluate(LAYOUT, [w]); L.out.forEach(f => fails.push(`${tag} place checked: ${f}`)); if (!L.out.length) pass++; }
+    // practice depth (2026-12-16): generated trees in Place the traits, every kind, several draws each; every trait
+    // placed right grades all right, the layout stays clean, and "Another tree" brings a different tree
+    for (const kind of ['gen:animals', 'gen:plants', 'gen:invented']) {
+      const seen = new Set();
+      for (let i = 0; i < 3; i++) {
+        if (i === 0) await page.selectOption('.tr2-ppick select', kind);
+        else await page.evaluate(() => document.querySelector('.tr2-pdock [data-c="new"]').click());
+        await still(page);
+        const t = await page.evaluate(() => { const t = window.__tr2.tree(); return { id: t.id, nw: t.newick, n: t.characters.length, tips: t.taxa.length }; });
+        seen.add(t.nw + t.n);
+        await page.evaluate(() => { const X = window.__tr2, t = X.tree(); t.characters.forEach(c => X.place(c.id, c.has.slice().sort().join(','))); });
+        await still(page);
+        { const L = await page.evaluate(LAYOUT, [w]); L.out.forEach(f => fails.push(`${tag} place ${kind} ${t.tips} tips: ${f}`)); if (!L.out.length) pass++; }
+        if (SHOTS && i === 0 && (w === 390 || w === 1440)) await page.screenshot({ path: `${SHOTS}/sweep-${w}-${dark ? 'dark' : 'light'}-place-${kind.slice(4)}.png` });
+        await page.evaluate(() => document.querySelector('.tr2-pdock [data-c="check"]').click()); await still(page);
+        const fb = await page.evaluate(() => document.querySelector('.tr2-pfb').textContent);
+        ok(new RegExp(`${t.n} of ${t.n} placed`).test(fb), `${tag} place ${kind}: all right grades ${t.n} of ${t.n} (${fb.slice(0, 40)})`);
+        ok(await page.evaluate(() => !!document.querySelector('.tr2-pfb [data-c="new"]')), `${tag} place ${kind}: "Another tree" after the check`);
+        { const L = await page.evaluate(LAYOUT, [w]); L.out.forEach(f => fails.push(`${tag} place ${kind} checked: ${f}`)); if (!L.out.length) pass++; }
+      }
+      ok(seen.size >= 2, `${tag} place ${kind}: "Another tree" changes the tree (${seen.size} of 3 differ)`);
+    }
     // Build a tree and the questions: no sideways scroll, text readable
     for (const h of ['#build', '#questions']) {
       await page.goto('about:blank'); await page.goto(URL0 + h); await page.waitForTimeout(900);
       const r = await page.evaluate(() => ({ sx: document.documentElement.scrollWidth > innerWidth + 1, small: [...document.querySelectorAll('.ls-root text, .tr2-still text')].filter(e => e.getBoundingClientRect().height > 0 && parseFloat(getComputedStyle(e).fontSize) * (e.ownerSVGElement.getBoundingClientRect().width / e.ownerSVGElement.viewBox.baseVal.width) < 10.4).length, drawn: document.querySelectorAll('.tr-draw2 svg, .tr2-bstage table').length }));
       ok(!r.sx, `${tag} ${h}: sideways scroll`); ok(r.drawn > 0, `${tag} ${h}: drawings or table shown`);
+      if (h === '#build') for (const kind of ['gen:animals', 'gen:plants', 'gen:invented']) {
+        await page.selectOption('.tb-pick select', kind); await page.waitForTimeout(200);
+        const a = await page.evaluate(() => document.querySelector('.tb-table table').textContent);
+        await page.click('.tb-new'); await page.waitForTimeout(200);
+        const b = await page.evaluate(() => ({ t: document.querySelector('.tb-table table').textContent, sx: document.documentElement.scrollWidth > innerWidth + 1, rows: document.querySelectorAll('.tb-pieces input').length }));
+        ok(!b.sx && b.rows >= 4, `${tag} build ${kind}: table and pieces shown, no sideways scroll`);
+        if (kind === 'gen:invented') ok(a !== b.t, `${tag} build ${kind}: "Another table" changes the table`);
+      }
       if (h === '#questions') ok(r.small === 0, `${tag} ${h}: ${r.small} question drawing words under 11 px`);
       if (SHOTS && (w === 390 || w === 1440)) await page.screenshot({ path: `${SHOTS}/sweep-${w}-${dark ? 'dark' : 'light'}-${h.slice(1)}.png` });
     }

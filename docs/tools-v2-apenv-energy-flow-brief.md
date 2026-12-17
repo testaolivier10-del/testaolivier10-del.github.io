@@ -182,3 +182,31 @@ the frog sits a little lower and the snake higher, and the grass a little right 
 4 px between labels, pills and badges, between cues or tags and labels, and between animals and labels (chapter 1),
 and no cue on an animal. The stage reports busy from the moment a change starts. Merged `claude/tools-v2-all` again.
 Sweep at 360, 390, 1440 (one per process): 12,677 passed, 0 failed; APES tests 186 pass, content and build checks pass.
+
+## Practice depth (2026-12-16)
+
+Owner rule "Depth, not just breadth" (builder brief). The depth audit (`docs/tools-v2-depth-audit-2026-12.md`) found
+the pyramid kind had 2 problems (the pond's biomass, the forest's numbers, always the same); the other kinds were
+already deep (ten percent 63, reverse 77, NPP 241, efficiency 322, web 93). The pyramid kind is now generated
+(`genPyramid` in `environmental-science/assets/tools/math/energy-flow.js`), renamed "Pyramids" ("Read a pyramid"):
+
+- Places: the pond context draws water food chains (pond, lake, open ocean, bay), the forest context land ones (oak,
+  maple and birch woods, prairie, meadow). Quantity: energy, biomass or numbers; 3 or 4 levels; each value a rounded
+  figure the drawing shows exactly.
+- Only the textbook shapes: energy always upright; water biomass inverted at the base (fast phytoplankton turnover);
+  land biomass upright (standing crops: a wood about 150 to 400 t/ha of trees, insects a few g/m²); numbers inverted
+  at the base under trees (one tree feeds thousands of caterpillars), upright under grass. Parasite pyramids
+  (inverted at the top) were left out: the figure has no drawing for fleas or ticks.
+- Steps: the shape (read from the values), a number (how many times greater or more numerous one level is than
+  another; for energy, the percent of the producers' energy that reaches the top), then why it can be inverted
+  (only when it is) and whether the energy pyramid could be (biomass and numbers) or where the lost energy went
+  (energy). Record ids keep the step keys `why` and `energy`; `shape`, `ratio` and `heat` are new.
+- The drill figure draws the problem's own levels (`figure.levels`); the validator
+  (`scripts/lib/apenv-tool-checks/energy-flow.mjs`) recomputes the shape from the values, the textbook shape for the
+  quantity and place, the ratio with ApEnvCalc, and that the figure and text carry every value.
+
+Pool size, pyramid kind: pond context 1709 distinct of 2000 draws, forest context 1611 of 2000 (place, quantity and
+values). Other kinds unchanged.
+
+Checks: sweep at 390 and 1440 (light and dark) with six generated pyramids per width (every label inside the figure,
+no overlap, no text under 11 px, the levels drawn), APES tests, content check, `build-apenv --check`.

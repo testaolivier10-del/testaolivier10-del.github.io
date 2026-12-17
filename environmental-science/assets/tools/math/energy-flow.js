@@ -189,7 +189,7 @@
   var TYPES = ['tenpct', 'reverse', 'npp', 'efficiency', 'pyramid', 'web'];
   var UNIT = 'kcal/m^2/yr', UNIT_T = 'kcal/m²/yr';
   // Commas, never "5.00000e+6" (tool review 2026-11): up to 10^15 a sig-6 value prints as plain digits.
-  function big(x){ var s = String(M.fmt(x, 6)); if(/e/.test(s)){ var v = M.sig(x, 6); if(Math.abs(v) >= 1 && Math.abs(v) < 1e15) s = String(v); else return s; } var p = s.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return p.join('.'); }
+  function big(x){ var s = String(M.fmt(x, 6)); if(/e/.test(s)){ var v = M.sig(x, 6); if((Math.abs(v) >= 1 && Math.abs(v) < 1e15) || (Math.abs(v) >= 1e-6 && Math.abs(v) < 1)) s = String(v); else return s; } var p = s.split('.'); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return p.join('.'); }
   function tenths(n){ var a = []; for(var i = 0; i < n; i++) a.push('0.1'); return a.join(' * '); }
   function tenthsT(n){ var a = []; for(var i = 0; i < n; i++) a.push('0.1'); return a.join(' × '); }
   function tens(n){ var a = []; for(var i = 0; i < n; i++) a.push('10'); return a.join(' * '); }
@@ -319,7 +319,7 @@
 
   function genEfficiency(r, ctx){
     var E = ecoOf(ctx), Cc = C(), k = r.int(0, E.chain.length - 2);
-    var ea = r.pick([2000, 2500, 4000, 5000, 6000, 8000, 10000, 12000]), pct = r.pick([4, 5, 6, 8, 12, 14, 15, 16, 18, 20]);
+    var ea = r.pick([2000, 2500, 4000, 5000, 6000, 8000, 10000, 12000]), pct = r.pick([5, 6, 8, 12, 14, 15, 16, 18, 20]);
     if(k > 0) ea = ea / 10;
     var eb = Cc.evaluate({ fn: 'percentOf', args: [pct, ea] });
     var ans = Cc.evaluate({ fn: 'fractionOf', args: [eb, ea] });
@@ -344,35 +344,126 @@
     };
   }
 
-  var INV = {
-    pond: { key: 'biomass', what: 'biomass', opts: [
-      ['Phytoplankton reproduce so fast that a small standing biomass can feed a larger biomass of zooplankton', 'Right. A biomass pyramid shows what is there at one moment. Phytoplankton are eaten and replaced within days, so a small standing crop feeds more zooplankton. Energy over a year still drops at each step.'],
-      ['Zooplankton make their own food by photosynthesis', 'Zooplankton are consumers: they eat the phytoplankton.'],
-      ['Energy increases as it moves up a pond food chain', 'Energy always decreases up a food chain; about 90% leaves each level, mostly as heat.'],
-      ['The 10% rule does not apply in water', 'The rule applies in every ecosystem: about 10% of the energy passes each step.']] },
-    forest: { key: 'number', what: 'numbers', opts: [
-      ['One large oak tree feeds thousands of small caterpillars', 'Right. A pyramid of numbers counts individuals, not their size. One oak holds enough energy for thousands of tiny caterpillars, so that level is wider than the producer level.'],
-      ['Caterpillars are producers, so they outnumber the trees', 'Caterpillars are primary consumers; they eat oak leaves.'],
-      ['Energy increases as it moves up a forest food chain', 'Energy always decreases up a food chain; about 90% leaves each level, mostly as heat.'],
-      ['Oak trees eat caterpillars', 'The arrows point from food to eater: caterpillars eat oak leaves.']] }
-  };
+  /* Pyramids (practice depth, owner 2026-12-16; docs/tools-v2-apenv-energy-flow-brief.md, "Practice depth"). Each
+     problem is a pyramid of energy, biomass or numbers for a real kind of place, with its own numbers: the pond context
+     draws water food chains (pond, lake, open ocean, bay), the forest context land ones (oak, maple and birch woods,
+     prairie, meadow). The textbook shapes, and only those: energy is always upright (energy is lost at each
+     transfer); water biomass is inverted at the base (phytoplankton are replaced within days, so a small standing
+     crop feeds a larger one of zooplankton); land biomass is upright; numbers are inverted at the base under a tree
+     (one tree feeds thousands of insects) and upright under grass. Every value is a rounded figure that the drawing
+     shows exactly; the shape, the ratio and every key are worked out from those values. */
+  var PYR_WATER = [
+    { place: 'pond', chain: [['phyto', 'phytoplankton'], ['zoo', 'zooplankton'], ['minnow', 'minnows'], ['bass', 'bass']] },
+    { place: 'lake', chain: [['phyto', 'phytoplankton'], ['zoo', 'zooplankton'], ['sunfish', 'sunfish'], ['bass', 'bass']] },
+    { place: 'stretch of open ocean', chain: [['phyto', 'phytoplankton'], ['zoo', 'zooplankton'], ['minnow', 'herring'], ['bass', 'tuna']] },
+    { place: 'bay', chain: [['phyto', 'phytoplankton'], ['zoo', 'zooplankton'], ['minnow', 'anchovies'], ['heron', 'herons']] }
+  ];
+  var PYR_LAND = [
+    { place: 'oak wood', tree: true, chain: [['oak', 'oak trees'], ['caterpillar', 'caterpillars'], ['warbler', 'warblers'], ['owl', 'owls']] },
+    { place: 'maple wood', tree: true, chain: [['oak', 'maple trees'], ['caterpillar', 'caterpillars'], ['warbler', 'warblers'], ['hawk', 'hawks']] },
+    { place: 'birch wood', tree: true, chain: [['oak', 'birch trees'], ['caterpillar', 'caterpillars'], ['warbler', 'warblers'], ['owl', 'owls']] },
+    { place: 'prairie', tree: false, chain: [['grass', 'grass plants'], ['grasshopper', 'grasshoppers'], ['frog', 'frogs'], ['snake', 'snakes']] },
+    { place: 'meadow', tree: false, chain: [['grass', 'grass plants'], ['mouse', 'mice'], ['snake', 'snakes'], ['hawk', 'hawks']] }
+  ];
+  var PYR_KEY = { energy: { what: 'energy', unit: UNIT_T }, biomass: { what: 'biomass', unit: 'g/m²' }, number: { what: 'numbers', unit: 'per hectare' } };
+  function s2(x){ return M.sig(x, 2); }
+  // the top level's share of the fish below it: wading birds and open ocean tuna are spread thin over a bay or ocean
+  var TOP_SHARE = { herons: [0.002, 0.005, 0.01], tuna: [0.01, 0.02, 0.05] };
+  function pyrValues(r, key, water, tree, n, chain){
+    var ids = chain.map(function(o){ return o[0]; }), names = chain.map(function(o){ return o[1]; });
+    var v = [], i, f;
+    if(key === 'energy'){
+      v[0] = r.pick([8000, 10000, 12000, 15000, 20000, 24000, 30000]);
+      for(i = 1; i < n; i++) v[i] = s2(v[i - 1] * r.pick([0.05, 0.08, 0.1, 0.12, 0.15, 0.2]));
+    } else if(key === 'biomass' && water){
+      // fish stay below the phytoplankton's standing crop; a wading bird is a tiny biomass over a whole bay
+      v[0] = r.pick([4, 5, 6, 8, 10, 12, 15, 20]); v[1] = s2(v[0] * r.pick([1.5, 2, 2.5, 3, 4, 5]));
+      f = [0.1, 0.2, 0.25, 0.3, 0.4].filter(function(x){ return v[1] * x < v[0]; });
+      if(n > 2) v[2] = s2(v[1] * r.pick(f));
+      if(n > 3) v[3] = s2(v[2] * r.pick(TOP_SHARE[names[3]] || [0.05, 0.1, 0.2]));
+    } else if(key === 'biomass'){
+      // standing crops: a temperate wood about 150 to 400 t/ha of trees, a prairie 5 to 15 t/ha of grass; insects a few
+      // g/m², meadow mice about 0.1 to 1 g/m², vertebrate predators far less (illustrative, upright as every land
+      // biomass pyramid in the course)
+      v[0] = tree ? r.pick([15000, 20000, 25000, 30000, 40000]) : r.pick([500, 600, 800, 1000, 1200, 1500]);
+      v[1] = ids[1] === 'mouse' ? r.pick([0.1, 0.2, 0.3, 0.5, 0.8, 1]) : s2(v[0] * (tree ? r.pick([0.0001, 0.0002, 0.0003]) : r.pick([0.005, 0.01])));
+      // a few warblers per hectare weigh about 0.01 g/m², so the birds sit far below the caterpillars, and the
+      // predator above them lower still
+      var F2 = ids[1] === 'mouse' ? [0.05, 0.1, 0.2] : tree ? [0.001, 0.002, 0.005] : [0.02, 0.05, 0.1];
+      if(n > 2) v[2] = s2(v[1] * r.pick(F2));
+      if(n > 3) v[3] = s2(v[2] * r.pick(ids[1] === 'mouse' ? [0.05, 0.1, 0.2] : [0.1, 0.2, 0.3]));
+    } else if(tree){
+      // per hectare: about 20 to 200 trees, tens of thousands of caterpillars, a few warblers, one owl or hawk
+      v[0] = r.pick([20, 40, 50, 80, 100, 150, 200]); v[1] = r.pick([20000, 50000, 80000, 100000, 200000, 400000]);
+      v[2] = r.pick([2, 3, 4, 5, 6, 8, 10, 12, 15, 20]); v[3] = 1;
+    } else if(ids[1] === 'mouse'){
+      // meadow, per hectare: millions of grass plants, 10 to 200 mice, a few snakes, one hawk
+      v[0] = r.pick([1000000, 2000000, 3000000, 5000000]); v[1] = r.pick([20, 30, 50, 80, 100, 150, 200]);
+      v[2] = r.pick([2, 3, 4, 5, 8, 10, 15].filter(function(x){ return x < v[1]; })); v[3] = 1;
+    } else {
+      // prairie, per hectare: millions of grass plants, tens of thousands of grasshoppers, 20 to 500 frogs, a few snakes
+      v[0] = r.pick([1000000, 2000000, 3000000, 5000000]); v[1] = r.pick([10000, 20000, 50000, 100000, 200000]);
+      v[2] = r.pick([20, 30, 50, 80, 100, 200, 300, 500]); v[3] = r.pick([2, 3, 4, 5, 8, 10, 15, 20].filter(function(x){ return x < v[2] / 2; }));
+    }
+    if(key === 'number') v = v.map(function(x){ return Math.round(x); }); // a count of animals is a whole number
+    return v.slice(0, n);
+  }
+  function aPlace(p){ return (/^[aeiou]/i.test(p) ? 'an ' : 'a ') + p; }
+  function poss(w){ return /s$/.test(w) ? w + '\'' : w + '\'s'; }
+  var SHAPES = ['Upright: every level is narrower than the level below it', 'Inverted at the base: the second level is wider than the producers', 'Inverted at the top: the top level is wider than the level below it'];
+  function shapeOf(v){ if(v[1] > v[0]) return 1; if(v[v.length - 1] > v[v.length - 2]) return 2; for(var i = 1; i < v.length; i++) if(v[i] > v[i - 1]) return -1; return 0; }
   function genPyramid(r, ctx){
-    var E = INV[(ctx || {}).eco] ? ecoOf(ctx) : ECOS.pond, I = INV[E.id];
-    var text = '<p>The figure shows the pyramid of ' + I.what + ' for a ' + E.name + '. The second level is wider than the first: the pyramid is inverted at its base.</p>';
-    var ewhy = ['Right. Energy is lost at every transfer (mostly as heat from respiration), so each level gets less energy than the one below. An energy pyramid is never inverted.',
-      'No. A level cannot receive more energy than the level below it holds; energy is lost at every transfer.',
-      'No. Even with fast turnover, the energy flowing through each level per year still drops at each step.'];
+    var water = !(ctx && ctx.eco === 'forest'), S = r.pick(water ? PYR_WATER : PYR_LAND), tree = !!S.tree;
+    var key = water ? r.pick(['biomass', 'biomass', 'energy']) : r.pick(tree ? ['number', 'number', 'biomass', 'energy'] : ['number', 'biomass', 'energy']);
+    var n = r.pick([3, 4]), v = pyrValues(r, key, water, tree, n, S.chain), K = PYR_KEY[key];
+    var lv = S.chain.slice(0, n).map(function(o, k){ return { id: o[0], plural: o[1], level: LEVEL_NAMES[k], levelShort: LEVEL_SHORT[k], value: v[k] }; });
+    var shape = shapeOf(v), inv = shape === 1, Cc = C();
+    var text = '<p>The figure shows the pyramid of ' + K.what + ' for ' + aPlace(S.place) + ' food chain: ' + lv.map(function(l){ return l.plural + ' (' + big(l.value) + ' ' + K.unit + ')'; }).join(', ') + '.</p>';
+    var shapeWhy = SHAPES.map(function(o, i){
+      if(i === shape) return 'Right. ' + (inv ? 'The ' + lv[1].plural + ' (' + big(v[1]) + ') outweigh the ' + lv[0].plural + ' (' + big(v[0]) + ') below them.' : 'Each level holds less than the one below it, from ' + big(v[0]) + ' down to ' + big(v[n - 1]) + ' ' + K.unit + '.');
+      if(i === 0) return 'Compare the bottom two levels: the ' + lv[1].plural + ' have ' + big(v[1]) + ', more than the ' + lv[0].plural + ' (' + big(v[0]) + ').';
+      if(i === 1) return 'Compare the bottom two levels: the ' + lv[1].plural + ' have ' + big(v[1]) + ', less than the ' + lv[0].plural + ' (' + big(v[0]) + ').';
+      return 'Compare the top two levels: the ' + lv[n - 1].plural + ' (' + big(v[n - 1]) + ') are fewer than the ' + lv[n - 2].plural + ' (' + big(v[n - 2]) + ').';
+    });
+    var steps = [choiceStep('shape', 'Describe the shape of this pyramid.', SHAPES.slice(), shape, shapeWhy, '2.B', { fixed: true })];
+    if(key === 'energy'){
+      var k = n - 1, pct = Cc.evaluate({ fn: 'fractionOf', args: [v[k], v[0]] });
+      steps.push({ key: 'ratio', kind: 'num', practice: '6.C', d: 2, unit: '%', label: 'What percent of the producers\' energy reaches the ' + lv[k].plural + '?', hint: 'Energy at that level ÷ energy of the producers × 100.',
+        cell: M.cell(pct, 0.005, [{ value: Cc.evaluate({ fn: 'fractionOf', args: [v[0], v[k]] }), why: 'Upside down: divide the ' + poss(lv[k].plural) + ' energy by the producers\' energy.' }, { value: Cc.evaluate({ fn: 'div', args: [v[k], v[0]] }), why: 'That is the fraction; multiply by 100 for a percent.' }], 0.005) });
+      steps.push(choiceStep('heat', 'Where did most of the energy that was not passed up go?', ['It left as heat from cellular respiration', 'It was stored in the top level', 'It was recycled to the producers', 'It became biomass of the decomposers only'], 0,
+        ['Right. Most of the energy at each level is used in cellular respiration and leaves as heat; that is why an energy pyramid is always upright.', 'The top level holds the least energy of all.', 'Energy flows one way; it is never recycled. Nutrients are recycled.', 'Decomposers get the dead matter, but most energy at each level has already left as heat.'], '1.B'));
+    } else {
+      var a = inv ? 1 : 0, b = inv ? 0 : 1, ratio = Cc.evaluate({ fn: 'div', args: [v[a], v[b]] });
+      steps.push({ key: 'ratio', kind: 'num', practice: '6.C', d: 1, label: 'How many times ' + (key === 'number' ? 'more numerous' : 'greater') + ' are the ' + lv[a].plural + ' than the ' + lv[b].plural + '?', hint: 'Divide the larger value by the smaller one.',
+        cell: M.cell(ratio, 0.01, [{ value: Cc.evaluate({ fn: 'div', args: [v[b], v[a]] }), why: 'Upside down: divide the larger value (' + big(v[a]) + ') by the smaller (' + big(v[b]) + ').' }, { value: Cc.evaluate({ fn: 'sub', args: [v[a], v[b]] }), why: 'That is the difference. "How many times" means divide.' }], 0.05) });
+      if(inv){
+        var opts = key === 'biomass' ? [
+          ['Phytoplankton reproduce so fast that a small standing biomass can feed a larger biomass of zooplankton', 'Right. A biomass pyramid shows what is there at one moment. Phytoplankton are eaten and replaced within days, so a small standing crop feeds more zooplankton. Energy over a year still drops at each step.'],
+          ['Zooplankton make their own food by photosynthesis', 'Zooplankton are consumers: they eat the phytoplankton.'],
+          ['Energy increases as it moves up a water food chain', 'Energy always decreases up a food chain; about 90% leaves each level, mostly as heat.'],
+          ['The 10% rule does not apply in water', 'The rule applies in every ecosystem: about 10% of the energy passes each step.']] : [
+          ['One large ' + lv[0].plural.replace(/s$/, '').replace(/ trees?$/, ' tree') + ' feeds thousands of small ' + lv[1].plural, 'Right. A pyramid of numbers counts individuals, not their size. One tree holds enough energy for thousands of tiny ' + lv[1].plural + ', so that level is wider than the producer level.'],
+          [cap(lv[1].plural) + ' are producers, so they outnumber the trees', cap(lv[1].plural) + ' are primary consumers; they feed on the trees.'],
+          ['Energy increases as it moves up this food chain', 'Energy always decreases up a food chain; about 90% leaves each level, mostly as heat.'],
+          ['The trees eat the ' + lv[1].plural, 'The arrows point from food to eater: the ' + lv[1].plural + ' feed on the trees.']];
+        steps.push(choiceStep('why', 'Why can this pyramid be inverted?', opts.map(function(o){ return o[0]; }), 0, opts.map(function(o){ return o[1]; }), '2.B'));
+      }
+      steps.push(choiceStep('energy', 'Could the energy pyramid of this ' + S.place + ' be inverted?', ['No, never', 'Yes, whenever the ' + K.what + ' pyramid is', 'Yes, when the producers reproduce quickly'], 0,
+        ['Right. Energy is lost at every transfer (mostly as heat from respiration), so each level gets less energy than the one below. An energy pyramid is never inverted.',
+          'No. A level cannot receive more energy than the level below it holds; energy is lost at every transfer.',
+          'No. Even with fast turnover, the energy flowing through each level per year still drops at each step.'], '2.B'));
+    }
+    var sol = [inv ? 'The second level is wider than the first: this pyramid of ' + K.what + ' is inverted at its base.' : 'Every level is narrower than the one below: this pyramid is upright.'];
+    if(key === 'energy') sol.push('The ' + lv[n - 1].plural + ' get ' + big(v[n - 1]) + ' ÷ ' + big(v[0]) + ' × 100 = ' + M.fmt(Cc.evaluate({ fn: 'fractionOf', args: [v[n - 1], v[0]] }), 3) + '% of the producers\' energy; the rest left as heat along the way.');
+    else sol.push('Pyramids of biomass and numbers show what is there at one moment, so they can be inverted; an energy pyramid shows the energy flowing through each level, and energy is lost at every transfer, so it is always upright.');
     return {
       type: 'pyramid', ctx: ctx.id, topic: ctx.topic, text: text,
-      givens: { eco: E.id, key: I.key },
-      figure: { kind: 'pyramid', eco: E.id, key: I.key },
-      steps: [
-        choiceStep('why', 'Why can this pyramid be inverted?', I.opts.map(function(o){ return o[0]; }), 0, I.opts.map(function(o){ return o[1]; }), '2.B'),
-        choiceStep('energy', 'Could the energy pyramid of this ' + E.name + ' be inverted?', ['No, never', 'Yes, whenever the ' + I.what + ' pyramid is', 'Yes, when the producers reproduce quickly'], 0, ewhy, '2.B')
-      ],
-      solution: ['Pyramids of biomass and numbers show what is there at one moment, so they can be inverted.', 'An energy pyramid shows the energy flowing through each level per year. Energy is lost at each transfer, so it is always upright.']
+      givens: { eco: water ? 'pond' : 'forest', key: key, place: S.place, values: v.slice(), names: lv.map(function(l){ return l.plural; }) },
+      figure: { kind: 'pyramid', eco: water ? 'pond' : 'forest', key: key, levels: lv, place: S.place },
+      steps: steps, solution: sol
     };
   }
+  function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
 
   var EFFECT_OPTS = ['Increase', 'Decrease', 'Die out', 'Stay about the same'];
   var EFFECT_IDX = { up: 0, down: 1, gone: 2, same: 3 };

@@ -494,10 +494,50 @@
         prev = null; gest = false; took = false; stopTween(); snap(); wKey = ''; syncWords(); refHtml();
         setTimeout(function(){ layoutNow(); if(!tour.active()) cue.show(); }, 30);
       }
-      ctx.kit2 = { stage: stage, ref: ref, questionsLabel: 'Food chain questions', onShow: function(m){ shown(m); } };
+      // Test yourself: the 10% rule practice (practice depth, 2026-12-16): a new problem every time from real food
+      // chains (bio-skill-problems.js kind "ef"; data.practice.contexts), then the page's stimulus questions.
+      var prac = !!(data.practice && window.ApBioProblems && window.ApBioProblems.generate.ef);
+      ctx.kit2 = { stage: stage, ref: ref, questionsLabel: 'Food chain questions', practiceLabel: '10% rule practice',
+        parts: prac ? [{ value: 'practice', label: '10% rule practice', practice: true }] : [], onShow: function(m){ shown(m); } };
       snap(); words(); refHtml();
       T.questions(app.querySelector('.bt-qs'), data.questions, data.stimuli, SLUG);
       if(data.frq) T.frq(app, data.frq, SLUG);
+      if(prac) T.skillTool(app, { contexts: data.practice.contexts }, { slug: SLUG, kind: 'ef', stage: efStage });
+      /* The practice problem's picture: the chain as stacked tiers from the producers up (widths on a log scale of the
+         energy, so every tier stays readable), the known energies written in, the asked one as "?" until the problem is
+         finished; every number drawn is the problem's own. */
+      function efStage(host, st){
+        var x = st.input, sol = st.sol, done = st.phase === 'checked', C = x.chain, U0 = 'kcal/m²/yr';
+        var LV = ['Producers', 'Primary consumers', 'Secondary consumers', 'Tertiary consumers', 'Quaternary consumers'];
+        var big = function(v){ var s0 = String(M.round(v, 6)).split('.'); s0[0] = s0[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return s0.join('.'); };
+        var ans = function(k){ var q = sol.parts.filter(function(p){ return p.key === k; })[0]; return q ? q.answer : null; };
+        var rows = [], i, n = x.n, arrow = '10%';
+        if(x.mode === 'up'){ for(i = 0; i <= n; i++) rows.push({ k: i, v: i === 0 ? x.e0 : i === n ? (done ? ans('e') : null) : null, ask: i === n, e: x.e0 * Math.pow(0.1, i) }); }
+        else if(x.mode === 'down'){ for(i = 0; i <= n; i++) rows.push({ k: i, v: i === n ? x.need : i === 0 ? (done ? ans('e') : null) : null, ask: i === 0, e: x.need * Math.pow(10, n - i) }); }
+        else if(x.mode === 'npp'){ rows.push({ k: 0, v: done ? ans('npp') : null, ask: true, e: x.gpp, sub: 'GPP ' + big(x.gpp) + ', ' + x.rPct + '% to respiration' }); rows.push({ k: 1, v: done ? ans('c1') : null, ask: true, e: x.gpp * 0.05 }); }
+        else if(x.mode === 'eff'){ rows.push({ k: x.k, v: x.ea, e: x.ea }); rows.push({ k: x.k + 1, v: x.eb, e: x.eb }); arrow = done ? M.fixed(ans('pct'), 1) + '%' : '? %'; }
+        else { for(i = 0; i < C.length; i++) rows.push({ k: i, v: i === 0 ? x.e0 : done && i === n ? x.e0 * Math.pow(0.1, n) : null, ask: false, mark: done && i === n, e: x.e0 * Math.pow(0.1, i) }); }
+        // drawn at the host's own width (1 unit = 1 px), so text keeps its CSS size on a phone
+        var W = Math.max(330, Math.min(640, Math.floor(host.clientWidth || (host.parentNode && host.parentNode.clientWidth) || 640) - 12)), ph = W < 520;
+        var fN = ph ? 16 : 19, fL = ph ? 13.5 : 15, fV = ph ? 17 : 21, th = ph ? 50 : 58, gap = ph ? 24 : 28, rh = th + gap;
+        var top = x.mode === 'level' ? (ph ? 52 : 60) : 8, H = top + rows.length * rh - gap + 10, room = W - 64;
+        var tw = function(t, f, wt){ return String(t).length * f * (wt > 700 ? 0.6 : 0.54); };
+        var need = Math.max.apply(null, rows.map(function(r){ return Math.max(tw(C[r.k], fN, 800), tw(r.sub || LV[r.k], fL, 600)) + tw(r.v != null ? big(r.v) : '?', fV, 800) + 44; }));
+        var es = rows.map(function(r){ return r.e; }), hi = Math.max.apply(null, es), lo = Math.min.apply(null, es), wMin = Math.min(room, need);
+        var width = function(e){ return hi / lo < 1.0001 ? room : wMin + (room - wMin) * (Math.log(e) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)); };
+        var cx = (W - 44) / 2, out = [];
+        if(x.mode === 'level'){ var tt = 'Which tier gets about ' + big(x.e0 * Math.pow(0.1, n)) + ' ' + U0 + '?', ttw = Math.min(W - 8, tw(tt, fL + 1, 700) + 30); out.push('<g class="efp-tag"><rect x="' + ((W - ttw) / 2).toFixed(1) + '" y="4" width="' + ttw.toFixed(1) + '" height="' + (ph ? 34 : 40) + '" rx="17"/><text x="' + (W / 2) + '" y="' + (ph ? 26 : 30) + '" text-anchor="middle" style="font-size:' + (fL + 1) + 'px">' + esc(tt) + '</text></g>'); }
+        rows.forEach(function(r, j){
+          var y = top + (rows.length - 1 - j) * rh, w = width(r.e), x0 = cx - w / 2;
+          out.push('<g class="efp-tier l' + (r.k + 1) + (r.mark ? ' is-mark' : '') + '"><rect x="' + x0.toFixed(1) + '" y="' + y + '" width="' + w.toFixed(1) + '" height="' + th + '" rx="10"/>' +
+            '<text class="efp-n" style="font-size:' + fN + 'px" x="' + (x0 + 12).toFixed(1) + '" y="' + (y + th * 0.44).toFixed(1) + '">' + esc(C[r.k].charAt(0).toUpperCase() + C[r.k].slice(1)) + '</text>' +
+            '<text class="efp-l" style="font-size:' + fL + 'px" x="' + (x0 + 12).toFixed(1) + '" y="' + (y + th * 0.8).toFixed(1) + '">' + esc(r.sub || LV[r.k]) + '</text>' +
+            '<text class="efp-v' + (r.v == null && r.ask ? ' is-ask' : '') + '" style="font-size:' + (r.v == null && r.ask ? fV + 5 : fV) + 'px" x="' + (x0 + w - 12).toFixed(1) + '" y="' + (y + th * 0.62).toFixed(1) + '" text-anchor="end">' + (r.v != null ? big(r.v) : r.ask ? '?' : '') + '</text></g>');
+          // the step up: an arrow in the gap right of the tiers, its share beside it
+          if(j < rows.length - 1) out.push('<g class="efp-up"><path d="M' + (W - 16) + ' ' + (y - 3) + 'V' + (y - gap + 9) + '" marker-end="url(#efp-ar)"/>' + (x.mode === 'npp' ? '' : '<text style="font-size:' + fL + 'px" x="' + (W - 24) + '" y="' + (y - gap / 2 + 5).toFixed(1) + '" text-anchor="end">' + arrow + '</text>') + '</g>');
+        });
+        host.innerHTML = '<figure class="efp"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc('The food chain as tiers from the producers up, energy in ' + U0 + ': ' + rows.map(function(r){ return C[r.k] + ' ' + (r.v != null ? big(r.v) : r.ask ? 'unknown' : 'not given'); }).join(', ')) + '"><defs><marker id="efp-ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>' + out.join('') + '</svg><figcaption class="bt-small">Energy stored, ' + U0 + '; tier widths on a log scale.</figcaption></figure>';
+      }
       // Without the frame (no Tool Studio on the page) the stage still works on its own, above the questions.
       if(!ctx.studio){ app.insertBefore(stage, app.firstChild); app.insertBefore(ref, stage.nextSibling); shown('explore'); }
       if(window.ResizeObserver){ var tm = null; new ResizeObserver(function(){ clearTimeout(tm); tm = setTimeout(layoutNow, 50); }).observe(sceneBox); }

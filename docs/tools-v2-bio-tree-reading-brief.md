@@ -252,3 +252,34 @@ Checks after the fixes: sweep at 360 (92), 390 (104, with 375 x 667 and 360 x 74
 and dark, **372 passed, 0 failed**; frames **37 passed, 0 failed** (then 22 of 22 again at 390 after the name rows
 change; real touch taps 0 wrong); AP Bio tests 74 pass, content check 0 failing, `build-apbio`, `build-apcalc`,
 `build-apmacro --check`, `check-site`, `check-weight`.
+
+## Practice depth (2026-12-16)
+
+Owner rule "Depth, not just breadth" (builder brief): Place the traits had 3 trees and Build a tree 4 tables, so a
+student ran out after a few tries. Both now offer generated trees beside the authored ones (record ids of the authored
+trees unchanged). The generator is `ApBioTreeGen` at the top of `bio/assets/tools/tree-reading.js` (pure, no DOM);
+the content check (`scripts/lib/apbio-tool-checks/tree-reading.mjs`, `checkGenerated`) draws 300 trees of each kind
+and checks each like an authored one (tips and taxa match, 4 to 7 tips, outgroup lacks every trait, each trait marks
+one clade, the trait table rebuilds exactly the drawn tree with no conflicts, real traits match the authored table).
+
+| Kind (picker option) | How it is made | Distinct problems (topology plus trait sets) |
+|---|---|---|
+| A new animal tree / table | a random 4 to 7 of the seven chordates, the authored characters cut down to them (a trait all kept tips share, or none, is dropped), nodes rotated at random | 64 (every subset with 2 or more traits; up to 64 drawings of each by rotation) |
+| A new plant tree / table | the same over the six plants | 22 (up to 32 drawings of each) |
+| A new tree / table of invented species | 5 to 7 species, one outgroup, a random branching of the rest; one invented trait per ingroup clade plus up to two found in one species only; 16 trait names | 2000 of 2000 draws differ (957 topologies) |
+| Authored (kept) | Seven chordates, Six plants (place); plus Six invented species P to U (build) | 3 and 4, unchanged |
+
+Record ids: authored trees as before; generated real trees `tree-reading:gen-animals:char-<character>` and
+`gen-plants`, invented `tree-reading:gen-invented:characters` (one item: all traits right); builds
+`tree-reading:build-gen-<kind>:tree`. "Another tree" (Place the traits) and "Another table" (Build a tree) draw a new
+one of the same kind; only the first check of each tree is recorded, so every new tree counts.
+
+Why real organisms are only subsets: every real tree must be right, and the chordate and plant trees are ladders
+whose characters are standard AP shared derived traits; cutting a clade down to a subset keeps it a clade, so subsets
+stay correct without new science. Adding organisms would need new drawings and new characters checked for
+convergence (four chambered hearts, placenta in marsupials) and contested placements (turtles), so that was not done
+in this pass; the invented trees carry the varied shapes.
+
+Checks: sweep at 390 and 1440 light and dark with the new states (every kind, three draws each, all traits placed,
+graded n of n, layout clean, "Another tree" changes the tree; Build a tree: every generated kind shows its table and
+pieces, "Another table" changes it); AP Bio tests, content check, `build-apbio --check`.

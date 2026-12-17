@@ -9,6 +9,38 @@
    the stimulus tables and the numeric answer is recomputed from the model. */
 import { runtime, base, question, frq } from './_shared.mjs';
 
+/* 10% rule practice (practice depth, 2026-12-16): 400 problems per context drawn as the page draws them
+   (ApBioProblems kind "ef"); every key recomputed here from the givens, never through the solver; distinct problems
+   per mode counted (numbers and chain, option order aside). */
+export function checkPractice(data, n = 400) {
+  const errs = [], count = {};
+  const { M, P } = runtime();
+  const pr = data.practice;
+  if (!pr) return { errs, count };
+  if (!P.generate.ef || !P.solve.ef) return { errs: ['ApBioProblems has no "ef" kind'], count };
+  const seen = {};
+  for (const c of pr.contexts || []) {
+    if (!c.id || !c.topic || !Array.isArray(c.chain) || c.chain.length < 4 || c.chain.length > 5) { errs.push(`practice context ${c.id}: id, topic and a chain of 4 or 5 organisms`); continue; }
+    for (let s = 1; s <= n; s++) {
+      const r = M.rng(s * 7919 + c.id.length), x = P.generate.ef(r, c), sol = P.solve.ef(x), w = `practice ${c.id} seed ${s} (${x.mode})`;
+      const key = k => (sol.parts.find(p => p.key === k) || {}).answer;
+      const near = (a, b) => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b));
+      if (!x.text || !sol.parts.length || !sol.steps.length) errs.push(`${w}: text, parts and steps are required`);
+      if (x.mode === 'up') { if (!near(key('e'), x.e0 / Math.pow(10, x.n)) || key('t') !== x.n) errs.push(`${w}: keys`); }
+      else if (x.mode === 'down') { if (!near(key('e'), x.need * Math.pow(10, x.n))) errs.push(`${w}: key`); }
+      else if (x.mode === 'npp') { const npp = x.gpp * (100 - x.rPct) / 100; if (!near(key('npp'), npp) || !near(key('c1'), npp / 10)) errs.push(`${w}: keys`); }
+      else if (x.mode === 'eff') { const pc = x.eb / x.ea * 100; if (!near(key('pct'), pc) || Math.abs(pc - 10) < 1e-9) errs.push(`${w}: key or a 10% transfer`); const cmp = sol.parts.find(p => p.key === 'cmp'); if (cmp.correct !== (pc > 10 ? 0 : 1)) errs.push(`${w}: comparison key`); }
+      else if (x.mode === 'level') { const ch = sol.parts[0]; if (!ch.options[ch.correct].startsWith(x.chain[x.n] + ' (')) errs.push(`${w}: level key`); }
+      else errs.push(`${w}: unknown mode`);
+      for (const p of sol.parts) for (const sl of p.slips || []) if (p.type === 'num' && Math.abs(sl.value - p.answer) <= p.tol) errs.push(`${w}: a slip is graded right in ${p.key}`);
+      if (/ - |—/.test(x.text)) errs.push(`${w}: a dash used as punctuation`);
+      (seen[x.mode] = seen[x.mode] || new Set()).add(JSON.stringify({ ...x, text: undefined }));
+    }
+  }
+  for (const k in seen) count[k] = seen[k].size;
+  return { errs, count };
+}
+
 const SLUG = 'energy-flow';
 
 export function conditions(data, ck) {
@@ -73,5 +105,8 @@ export function check(data, map) {
     if (Math.abs(q1.numeric.answer - want) > 1e-9) errs.push(`${SLUG}:chain:1: answer ${q1.numeric.answer}, the land table gives ${want}`);
   } else errs.push(`${SLUG}:chain:1 (the numeric item) and the table with id "land" are required`);
   if (!data.frq) errs.push('a simulator ends with a mini FRQ'); else frq(data.frq, SLUG, map, errs);
+  const pr = checkPractice(data, 300);
+  errs.push(...pr.errs.slice(0, 10));
+  if (data.practice && Object.values(pr.count).some(v => v < 20)) errs.push(`10% rule practice too thin: ${JSON.stringify(pr.count)}`);
   return errs;
 }

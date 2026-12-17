@@ -46,6 +46,13 @@ const wi = process.argv.indexOf('--width'), WIDTHS = wi > 0 ? [+process.argv[wi 
 const DARK = new Set([390, 768, 1440]);
 // [name, share passed on (%), sunlight (GPP)]
 const STATES = [['default', 10, 20000], ['share-5', 5, 20000], ['share-20', 20, 20000], ['sun-low', 10, 10000], ['sun-high', 10, 30000], ['least', 5, 10000], ['most', 20, 30000], ['one-snake-edge', 15, 15000]];
+// seeds whose practice problem is each mode (the drill picks the context and then the problem from the seed)
+const PSEEDS = await (async () => {
+  const { runtime } = await import('../lib/apbio-tool-checks/_shared.mjs');
+  const { M, P } = runtime(), cs = JSON.parse(readFileSync(join(ROOT, 'bio/data/tools/energy-flow.json'), 'utf8')).practice.contexts, out = {};
+  for (let seed = 10; seed < 5000 && Object.keys(out).length < 5; seed++) { const r = M.rng(seed), c = r.pick(cs), x = P.generate.ef(r, c); if (!out[x.mode] && (x.mode !== 'up' || x.n >= 3) && c.chain.length === 5) out[x.mode] = { seed, mode: x.mode }; }
+  return Object.values(out);
+})();
 let fails = 0, checks = 0;
 const bad = (where, msg) => { fails++; console.log('FAIL ' + where + ': ' + msg); };
 
@@ -68,7 +75,8 @@ for (const w of WIDTHS) for (const dark of DARK.has(w) ? [false, true] : [false]
       const ins = document.querySelectorAll('.ef2 .tk2-in');
       [[ins[0], eff], [ins[1], gpp]].forEach(([i, v]) => { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); i.dispatchEvent(new Event('change', { bubbles: true })); });
     }, [eff, gpp]);
-    await page.waitForFunction(() => document.querySelectorAll('.ef2 .tk2-cause .tk2-cz').length === 4, null, { timeout: 8000 }).catch(() => bad(where, 'the cause line never got its result'));
+    // polled with evaluate: the site's CSP blocks the string eval behind waitForFunction (2026-12-16)
+    { let got = false; for (let i = 0; i < 100 && !got; i++) { got = await page.evaluate(() => document.querySelectorAll('.ef2 .tk2-cause .tk2-cz').length === 4); if (!got) await page.waitForTimeout(80); } if (!got) bad(where, 'the cause line never got its result'); }
     await page.waitForTimeout(380);
     const r = await page.evaluate(() => {
       const out = { issues: [] }, scene = document.querySelector('.ef2-scene').getBoundingClientRect();
@@ -152,6 +160,30 @@ for (const w of WIDTHS) for (const dark of DARK.has(w) ? [false, true] : [false]
     if (!t.take) bad(`${w} takeaway ${eff}%`, 'Watch it happen did not end on the takeaway');
     if (w <= 640 && t.lines > 2) bad(`${w} takeaway ${eff}%`, 'the takeaway runs to ' + t.lines + ' rows');
     if (w <= 640 && heights.size && Math.abs(t.h - Math.max(...heights)) > 1) bad(`${w} takeaway ${eff}%`, 'the takeaway is not the cause line\'s height (' + t.h + ' against ' + [...heights] + ')');
+  }
+  // practice depth (2026-12-16): Test yourself, 10% rule practice: one problem of each mode, its figure drawn with every
+  // label inside, none overlapping, no text under 11 px, no sideways scroll; the asked value is "?"
+  for (const ps of PSEEDS) {
+    const where = `${w}${dark ? ' dark' : ''} practice ${ps.mode}`;
+    await page.goto(ORIGIN + '/bio/tools/energy-flow.html?seed=' + ps.seed); await page.waitForTimeout(900);
+    await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => /Test yourself/.test(x.textContent)); if (b) b.click(); });
+    await page.waitForSelector('.efp svg', { timeout: 8000 }).catch(() => bad(where, 'no practice figure'));
+    await page.waitForTimeout(300);
+    const q = await page.evaluate(() => {
+      const svg = document.querySelector('.efp svg'); if (!svg) return null;
+      const sb = svg.getBoundingClientRect(), k = sb.width / svg.viewBox.baseVal.width;
+      const T = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim()).map(t => { const b = t.getBoundingClientRect(); return { t: t.textContent, l: b.left, t0: b.top, r: b.right, b: b.bottom, fs: parseFloat(getComputedStyle(t).fontSize) * k }; });
+      const R = [...svg.querySelectorAll('.efp-tier')].map(g => { const rc = g.querySelector('rect').getBoundingClientRect(); return { l: rc.left, r: rc.right, texts: [...g.querySelectorAll('text')].map(t => { const b = t.getBoundingClientRect(); return { l: b.left, r: b.right, e: !t.textContent }; }) }; });
+      return { sb: { l: sb.left, t: sb.top, r: sb.right, b: sb.bottom }, T, R, ask: [...svg.querySelectorAll('.efp-v.is-ask')].length, sx: document.documentElement.scrollWidth > innerWidth + 1 };
+    });
+    if (!q) continue;
+    checks += 4;
+    if (q.sx) bad(where, 'sideways scroll');
+    for (const t of q.T) { checks++; if (t.l < q.sb.l - 0.5 || t.r > q.sb.r + 0.5 || t.t0 < q.sb.t - 0.5 || t.b > q.sb.b + 0.5) bad(where, `"${t.t}" clipped`); if (t.fs < 10.9) bad(where, `"${t.t}" at ${t.fs.toFixed(1)} px`); }
+    for (let i = 0; i < q.T.length; i++) for (let j = i + 1; j < q.T.length; j++) { const a = q.T[i], c = q.T[j]; if (!(a.r <= c.l + 1 || c.r <= a.l + 1 || a.b <= c.t0 + 3 || c.b <= a.t0 + 3)) bad(where, `"${a.t}" overlaps "${c.t}"`); }
+    for (const r of q.R) for (const t of r.texts) if (!t.e && (t.l < r.l - 0.5 || t.r > r.r + 0.5)) bad(where, 'a tier label runs out of its tier');
+    if (ps.mode !== 'level' && ps.mode !== 'eff' && q.ask < 1) bad(where, 'the asked value is not shown as "?"');
+    if (SHOTS) await page.screenshot({ path: join(SHOTS, `sweep-${String(w).padStart(4, '0')}${dark ? '-dark' : ''}-practice-${ps.mode}.png`) });
   }
   errs.forEach(e => bad(`${w}`, 'console: ' + e));
   await ctx.close();

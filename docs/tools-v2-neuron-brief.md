@@ -198,3 +198,31 @@ and 1440 (7650 and 7379 frames): 0 failures; AP Psych tests 153 pass; content ch
   and `check-site`: pass. Perf at CPU x4: every neuron run and drag median 16.7 ms, p95 16.8 to 50 ms at 390 and
   1440 (the Synapse run 33.3 at 1440); the flagship in the same process median 33.3, p95 67 to 83. One 1440 run went
   over while the machine's load average was 10.9; a rerun was clean.
+
+## Practice depth (2026-12-16)
+
+Owner rule "Depth, not just breadth" (builder brief). The depth audit found the "Parts of a neuron" kind had 6 cases
+(one per part) and the same reflex question every time. It is rebuilt in `genParts`
+(`psychology/assets/tools/math/neuron.js`), same context, type and record id pattern (`neuron:anatomy:<step>`):
+
+- Eight parts: dendrites, cell body, axon, myelin sheath, axon terminals, glial cells, the synapse (synaptic gap) and
+  receptor sites, each with its job and what goes wrong when it is damaged or blocked.
+- Five angles for the first step: a case names a job or condition and asks the part (20 cases: MS, Botox at the
+  terminals, morphine at the receptors, SSRIs and the gap, infant myelination, a meter long axon...); the drawing lights
+  one part and asks which (5 drawn parts; the part is lit from the start, the labels come only once answered); a part
+  is named and its job asked (8); a part is damaged or blocked and the result asked (7); a neuron's route asks
+  sensory, motor or interneuron (11 routes, with glial cell as a fourth option).
+- Second step: a withdrawal reflex (five situations: hot pan, tack, thorny stem, hot iron, sharp shell) asks its path,
+  or which neuron carries the signal at one point (in, within the spinal cord, out). Knee jerk is left out: it has no
+  interneuron.
+- The figure: synapse cases draw the synapse; neuron cases light the part once answered (any of the part, job or
+  damage steps).
+- No myths: no "glia outnumber neurons ten to one" (the case says about half the brain's cells), no "10% of the brain".
+- The validator recomputes every key from its own tables (cases, routes, the part's job and damage lines, the reflex).
+
+Pool size, parts kind: 51 distinct first questions (part 20, point 5, job 8, damage 7, kind 11) and 20 reflex second
+steps; 833 distinct problems in 2000 draws (questions and keys, option order and distractors aside). Other kinds
+unchanged (trace 196, drug 192, transmitter 52).
+
+Checks: neuron sweep at 390 and 1440 light and dark with one Parts problem of each angle (figure labels clear, no
+text under 11 px, the lit part drawn before the answer for "point"); psych tests, content check, `build-appsych --check`.
