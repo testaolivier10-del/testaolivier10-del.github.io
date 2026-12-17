@@ -359,7 +359,7 @@
       });
       if(!A){
         // the name under the molecule; with the H off, the conjugate base and where its charge is
-        var nx = L.reg.x0 + (L.reg.x1 - L.reg.x0) / 2, ny = Math.min(L.molB + 22, L.reg.y1 + (L.phone ? 30 : 40));
+        var nx = L.reg.x0 + (L.reg.x1 - L.reg.x0) / 2, ny = Math.min(L.molB + 22, L.reg.y1 + (L.phone ? 12 : 40));
         labs.push({ x: nx, y: ny, a: 'middle', t: fr.pull > 0.95 ? B.cb : B.name, c: 'is-name is-state' });
         if(fr.pull > 0.95) qLabel(B, labs);
       }

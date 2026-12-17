@@ -537,7 +537,7 @@
     var maxH = Math.max.apply(null, c.nmr.map(function(s){ return s.h; }));
 
     /* Each label (integration over multiplicity) is lifted clear of a
-       neighbour's when two signals sit close together. */
+       neighbor's when two signals sit close together. */
     var lab = {}, labX = {}, placed = [];
     c.nmr.map(function(s, i){ return i; }).sort(function(a, b){ return c.nmr[b].ppm - c.nmr[a].ppm; }).forEach(function(i){
       var s = c.nmr[i], x = nmX(s.ppm), y = base - (30 + (s.h / maxH) * 110) * kH - 14;
@@ -547,7 +547,7 @@
         y -= 36;
       }
       y = Math.max(NM_T + 44, y);   // below the key row
-      // Pinned under the key row and still on a neighbour's label: step sideways instead.
+      // Pinned under the key row and still on a neighbor's label: step sideways instead.
       for(var g2 = 0; g2 < 6 && placed.some(function(q){ return Math.abs(q.x - x) < 30 && Math.abs(q.y - y) < 30; }); g2++) x += 30;
       placed.push({ x:x, y:y }); lab[i] = y; labX[i] = x;
     });
@@ -1291,7 +1291,7 @@
 
   /* ---- Tools v2 (docs/tools-v2-spectroscopy-brief.md) ----------------------
      Explore is the picture in spectroscopy-explore.js (IR: a scan knob, the absorbing bond stretches; ¹H NMR: tap a
-     signal or an atom, its H and the neighbours that split it glow, a splitting tree grows). Test yourself: Identify
+     signal or an atom, its H and the neighbors that split it glow, a splitting tree grows). Test yourself: Identify
      it (the old unknown, unchanged), Name the band, Read the signal and Degrees of unsaturation (new drills drawn from
      generated pools), then the quiz. "?" holds the old Reference (band and zone charts), the formula calculator, Draw
      your own (the builder; a drawn structure becomes the Explore molecule) and the note on the band or signal last
@@ -1333,7 +1333,7 @@
     ref.appendChild(formula);
     var more = $('spMore'); more.querySelector('summary').textContent = 'Draw your own: predict its spectra';
     ref.appendChild(more);
-    ref.appendChild(mk('', '<h3>How far to trust the picture</h3><p>Band positions and shapes are the textbook ranges (OpenStax <i>Organic Chemistry</i> 12.8 and 13.4, LibreTexts IR and NMR tables). The fingerprint region below 1500 cm⁻¹ is an illustrative pattern, not measured data. The speed a bond stretches at on the picture is relative only: stronger bonds and lighter atoms vibrate faster (higher wavenumber). In ¹H NMR the n + 1 rule holds for equivalent neighbours with similar coupling constants (about 7 Hz in a chain); O–H and N–H usually appear as broad singlets because the proton exchanges faster than it can couple. A drawn structure’s spectra are predicted by rules (additive shift increments), good to a few tenths of a ppm for ordinary compounds.</p>'));
+    ref.appendChild(mk('', '<h3>How far to trust the picture</h3><p>Band positions and shapes are the textbook ranges (OpenStax <i>Organic Chemistry</i> 12.8 and 13.4, LibreTexts IR and NMR tables). The fingerprint region below 1500 cm⁻¹ is an illustrative pattern, not measured data. The speed a bond stretches at on the picture is relative only: stronger bonds and lighter atoms vibrate faster (higher wavenumber). In ¹H NMR the n + 1 rule holds for equivalent neighbors with similar coupling constants (about 7 Hz in a chain); O–H and N–H usually appear as broad singlets because the proton exchanges faster than it can couple. A drawn structure’s spectra are predicted by rules (additive shift increments), good to a few tenths of a ppm for ordinary compounds.</p>'));
     root.hidden = true;
     more.querySelector('#spBuildToggle').addEventListener('click', function(){ Kit.builder(more.querySelector('#spBuilder')); });
     ansBox.querySelector('#spAnsMode').addEventListener('click', function(){ Kit.builder(ansBox.querySelector('#spAnswerBuilder')); });
@@ -1524,7 +1524,7 @@
     } else studio.done(false, 'quiz');
   }
 
-  /* Read the signal: the highlighted H's splitting (n neighbours give n + 1 lines), or how many signals in all. */
+  /* Read the signal: the highlighted H's splitting (n neighbors give n + 1 lines), or how many signals in all. */
   var sigRecent = [], sigN = 0, SPLITS = ['s', 'd', 't', 'q', 'quint', 'sext', 'sept'];
   function newSig(){
     var item = pickFrom(sigPool(), sigRecent, function(x){ return x.c.id + ':' + x.i; });
@@ -1552,14 +1552,14 @@
     if(!done) sigWhy.innerHTML = '';
     else if(d.item.kind === 'split'){ var s = c.nmr[d.item.i], n = SPLITS.indexOf(s.mult);
       sigWhy.innerHTML = '<div class="tnote ' + (ok ? 'tnote--good' : 'tnote--bad') + '"><span class="tnote__k">' + esc(MULT_NAME[s.mult]) + '</span>' + esc(s.label) + ' (' + s.h + ' H, ' + s.ppm.toFixed(2) + ' ppm): ' +
-        (/OH|NH|COOH/.test(s.label) && s.mult === 's' ? 'an O–H or N–H proton exchanges between molecules faster than it can couple, so it shows as a singlet with no splitting. ' : n + ' neighbouring H that are not equivalent to it, so ' + n + ' + 1 = ' + (n + 1) + ' line' + (n ? 's' : '') + '. ') + esc(s.note || '') + '</div>'; }
+        (/OH|NH|COOH/.test(s.label) && s.mult === 's' ? 'an O–H or N–H proton exchanges between molecules faster than it can couple, so it shows as a singlet with no splitting. ' : n + ' neighboring H that are not equivalent to it, so ' + n + ' + 1 = ' + (n + 1) + ' line' + (n ? 's' : '') + '. ') + esc(s.note || '') + '</div>'; }
     else sigWhy.innerHTML = '<div class="tnote ' + (ok ? 'tnote--good' : 'tnote--bad') + '"><span class="tnote__k">' + c.nmr.length + ' signals</span>One signal for each set of equivalent H: ' + c.nmr.map(function(s){ return esc(s.label) + ' (' + s.h + ' H)'; }).join(', ') + '. H related by symmetry, or on a freely turning CH₃, are one set.</div>';
     studioSig();
   }
   function sigTask(){
     var d = drill.sig; if(!d) return { kicker: 'Test yourself', title: 'Read the signal', todo: '' };
     var q = d.item.kind === 'split' ? 'How is the highlighted H’s signal split?' : 'How many ¹H signals?';
-    if(d.guess === null) return { kicker: 'Test yourself', count: 'Molecule ' + sigN, title: q, todo: d.item.kind === 'split' ? 'Count the H on the neighbouring atoms that are not equivalent to it: n neighbours give n + 1 lines.' : 'Group the H into sets that are equivalent by symmetry.' };
+    if(d.guess === null) return { kicker: 'Test yourself', count: 'Molecule ' + sigN, title: q, todo: d.item.kind === 'split' ? 'Count the H on the neighboring atoms that are not equivalent to it: n neighbors give n + 1 lines.' : 'Group the H into sets that are equivalent by symmetry.' };
     var ok = d.guess === sigAnswer(d);
     return { kicker: 'Test yourself', count: 'Molecule ' + sigN, title: ok ? 'Right.' : 'Not this time.', todo: d.item.kind === 'split' ? 'A ' + esc(MULT_NAME[sigAnswer(d)]) + '.' : sigAnswer(d) + ' signals.', tone: ok ? 'good' : 'bad' };
   }

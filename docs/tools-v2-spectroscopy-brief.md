@@ -7,7 +7,7 @@ from `claude/tools-v2-all`. NOT merged: one independent review with an ochem acc
 
 ## The one idea
 **Each feature of a spectrum comes from one part of the molecule.** Two tabs: IR (each kind of bond absorbs at its own
-wavenumber) and ¹H NMR (each set of equivalent H gives one signal, split by its neighbours into n + 1 lines). The plan
+wavenumber) and ¹H NMR (each set of equivalent H gives one signal, split by its neighbors into n + 1 lines). The plan
 scopes IR and ¹H NMR; ¹³C NMR and mass spectrometry are not in this tool (a later separate tool if wanted).
 
 ## Navigation map (written before the UI)
@@ -32,12 +32,12 @@ Outside the picture: purpose line (9 or 10 words), "Show me how", 2 tabs, the ca
 picker, the molecule, the spectrum, the knob (IR), 1 to 3 word labels (the name, the band's bond or the splitting,
 "more light through", "wavenumber (cm⁻¹)" or "chemical shift (ppm)", axis numbers). One cue on a first visit per tab
 ("Slide to scan", "Tap a signal"). No side panel.
-- Cause lines: IR "C=O stretches → absorbs at 1715 cm⁻¹ → sharp, strong"; NMR "2 neighbour H → 2 + 1 = 3 lines →
+- Cause lines: IR "C=O stretches → absorbs at 1715 cm⁻¹ → sharp, strong"; NMR "2 neighbor H → 2 + 1 = 3 lines →
   triplet at 1.22 ppm", "OH H swaps fast → no splitting → singlet at 2.60 ppm", "2 H across C≡C → ... (hexyne)",
-  "unequal neighbours → lines overlap → multiplet". Between bands: "Slide the scan → stop on a dip → see which bond absorbs".
+  "unequal neighbors → lines overlap → multiplet". Between bands: "Slide the scan → stop on a dip → see which bond absorbs".
 - Vibration: the two atoms of the lit bond move apart and together; an X–H stretch draws the H out on its bond and
   moves it. Rate rises with the wavenumber (relative only, said in "?"). Reduced motion: no motion, the bond lit.
-- Neighbours (amber) are the H on atoms next to one atom of the signal, not in the same signal and not O–H or N–H;
+- Neighbors (amber) are the H on atoms next to one atom of the signal, not in the same signal and not O–H or N–H;
   where that count is not the signal's n (1-hexyne's ≡C–H, a 4 bond coupling across the triple bond) the atoms one
   further are used.
 

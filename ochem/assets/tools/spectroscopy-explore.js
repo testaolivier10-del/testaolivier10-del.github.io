@@ -5,7 +5,7 @@
              there stretches on the molecule (faster for higher wavenumbers) and the band fills; between bands nothing
              moves. A tap on the spectrum jumps the knob to the band nearest the finger.
      ¹H NMR  the molecule above its ¹H spectrum, each signal with its H drawn as dots above it (the integration). Tap a
-             signal or an atom: its equivalent H glow, the neighbours that split it glow faintly, and a splitting tree
+             signal or an atom: its equivalent H glow, the neighbors that split it glow faintly, and a splitting tree
              grows down from one line into the n + 1 lines of the signal.
    Every band and signal is the course's own record (spectroscopy.js COMPOUNDS, or the prediction for a drawn
    structure, spectra-predict.js); the molecule and the H on each atom come from nmrMap() (the builder's layout). */
@@ -24,7 +24,7 @@
     function mk(tag, cls, html){ var d = document.createElement(tag); if(cls) d.className = cls; if(html != null) d.innerHTML = html; return d; }
     var C = api.COMPOUNDS, byId = {}; C.forEach(function(c){ byId[c.id] = c; });
     var stage = mk('div', 'sp2 pb2'), ex = mk('div', 'sp2-ex');
-    var PURPOSE = { ir: 'Each kind of bond absorbs IR light at its own wavenumber.', nmr: 'Each set of equal H gives one signal, split by its neighbours.' };
+    var PURPOSE = { ir: 'Each kind of bond absorbs IR light at its own wavenumber.', nmr: 'Each set of equal H gives one signal, split by its neighbors.' };
     var head = K.head({ purpose: PURPOSE.ir, how: { label: 'Show me how', onClick: function(){ demo(); } } });
     var tabs = K.tabs({ label: 'Spectrum', items: [{ value: 'ir', label: 'IR', short: 'IR' }, { value: 'nmr', label: '¹H NMR', short: '¹H NMR' }], value: 'ir', onChange: function(v){ setTab(v); } });
     ex.appendChild(head.el); ex.appendChild(tabs.el);
@@ -239,11 +239,11 @@
       var c = cur(), m = L.m; lit = { atoms: [], bonds: [], nbr: [] };
       if(!m) return;
       if(S.tab === 'ir' && S.band != null){ var r = api.irLit(m.map, c.ir[S.band]); lit.atoms = r.atoms; lit.bonds = r.bonds; }
-      if(S.tab === 'nmr' && S.sig != null){ lit.atoms = (m.map.sig[S.sig] || []).slice(); lit.nbr = neighbours(S.sig).atoms; }
+      if(S.tab === 'nmr' && S.sig != null){ lit.atoms = (m.map.sig[S.sig] || []).slice(); lit.nbr = neighbors(S.sig).atoms; }
     }
     // the H that split a signal: on the atoms next to one of its atoms (not in the same signal, not O–H or N–H, which
     // exchange); when that count is not the signal's n (a ≡C–H coupling across the triple bond), one atom further
-    function neighbours(i){
+    function neighbors(i){
       var c = cur(), m = L.m, s = c.nmr[i], own = m.map.sig[i] || [], a0 = own[0], want = s.mult === 'dd' ? 2 : NEIGH[s.mult];
       if(!a0 || /^(O|N)$/.test(m.atoms[a0] && m.atoms[a0].el)) return { atoms: [], n: 0, far: false };
       function ok(k){ return m.atoms[k] && m.H[k] > 0 && own.indexOf(k) < 0 && !/^(O|N)$/.test(m.atoms[k].el); }
@@ -262,7 +262,7 @@
       var amp = K.reduced() ? 0 : Math.max(2.2, L.mr * 0.16), ph = b ? Math.sin(t * 2 * Math.PI * (b.cm / 1000) * 1.1) : 0;
       Object.keys(m.atoms).forEach(function(k){ pos[k] = P(m.atoms[k]); });
       if(b) lit.bonds.forEach(function(bd){ var A = pos[bd[0]], Z = pos[bd[1]], dx = Z[0] - A[0], dy = Z[1] - A[1], d = Math.hypot(dx, dy) || 1; pos[bd[0]] = [A[0] - dx / d * amp * ph * 0.5, A[1] - dy / d * amp * ph * 0.5]; pos[bd[1]] = [Z[0] + dx / d * amp * ph * 0.5, Z[1] + dy / d * amp * ph * 0.5]; });
-      // NMR glows: the signal's H (teal) and its neighbours (amber)
+      // NMR glows: the signal's H (teal) and its neighbors (amber)
       if(S.tab === 'nmr'){ lit.nbr.forEach(function(k){ var p = pos[k]; h += '<circle class="sp2-nglow" cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="' + f1(L.mr * 1.7) + '"/>'; });
         lit.atoms.forEach(function(k){ var p = pos[k]; if(p) h += '<circle class="sp2-hglow" cx="' + f1(p[0]) + '" cy="' + f1(p[1]) + '" r="' + f1(L.mr * 1.9) + '"/>'; }); }
       m.bonds.forEach(function(bd){
@@ -357,10 +357,10 @@
         if(!s){ cause.set([{ t: 'Tap a signal or an atom', role: 'hh' }, { t: 'see which H make it', role: 'ink' }]); say(c.name + ': ' + c.nmr.length + ' signals.'); return; }
         var name = api.MULT_NAME[s.mult] || s.mult, at = s.ppm.toFixed(2) + ' ppm';
         if(s.mult === 's' && /O–?H|N–?H|NH|OH|COOH/.test(s.label)){ cause.set([{ t: s.label + ' H swaps fast', role: 'hh' }, { t: 'no splitting', role: 'nb' }, { t: 'singlet at ' + at, role: 'ink' }]); }
-        else if(s.mult === 'm'){ cause.set([{ t: s.h + ' H, unequal neighbours', role: 'hh' }, { t: 'lines overlap', role: 'nb' }, { t: 'multiplet at ' + at, role: 'ink' }]); }
-        else if(s.mult === 'dd'){ cause.set([{ t: '2 different neighbours', role: 'nb' }, { t: '2 × 2 = 4 lines', role: 'hh' }, { t: 'dd at ' + at, role: 'ink' }]); }
-        else { var nb = neighbours(S.sig), n = NEIGH[s.mult];
-          cause.set([{ t: n ? (nb.far ? n + ' H across C≡C' : n + ' neighbour H') : 'No neighbour H', role: 'nb' }, { t: n + ' + 1 = ' + (n + 1) + (n ? ' lines' : ' line'), role: 'hh' }, { t: name + ' at ' + at, role: 'ink' }]); }
+        else if(s.mult === 'm'){ cause.set([{ t: s.h + ' H, unequal neighbors', role: 'hh' }, { t: 'lines overlap', role: 'nb' }, { t: 'multiplet at ' + at, role: 'ink' }]); }
+        else if(s.mult === 'dd'){ cause.set([{ t: '2 different neighbors', role: 'nb' }, { t: '2 × 2 = 4 lines', role: 'hh' }, { t: 'dd at ' + at, role: 'ink' }]); }
+        else { var nb = neighbors(S.sig), n = NEIGH[s.mult];
+          cause.set([{ t: n ? (nb.far ? n + ' H across C≡C' : n + ' neighbor H') : 'No neighbor H', role: 'nb' }, { t: n + ' + 1 = ' + (n + 1) + (n ? ' lines' : ' line'), role: 'hh' }, { t: name + ' at ' + at, role: 'ink' }]); }
         say(s.label + ', ' + s.h + ' H, ' + name + ' at ' + at + '. ' + (s.note || ''));
       }
       if(api.onPick) api.onPick(S.tab, S.tab === 'ir' ? (S.band != null ? c.ir[S.band] : null) : (S.sig != null ? c.nmr[S.sig] : null), c);
