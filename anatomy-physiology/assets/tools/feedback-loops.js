@@ -43,6 +43,9 @@
      the quiz mode and shows only the parts of the chosen inner mode. */
   var V2 = !!(S && window.LevlKit2 && window.AnpLoopExplore && window.AnpToolKit.kit2), KIT = null, EX = null, SS = S, qChosen = false;
   if(V2) S = subStudio(SS);
+  /* v2: Test yourself opens on its test, Build it (new user audit 2026-12); Watch it work played the loop the way
+     Explore does. It stays, second, and ?mode=live still opens it. */
+  if(V2) startTab = param('mode') === 'live' ? 'live' : 'test';
   function subStudio(real){
     var sub = 'live', capBy = {}, pillBy = {}, doneBy = {}, seg = null, segO = null, f = {}, LBL = { live: 'Watch it work', test: 'Build it' };
     function paint(){
@@ -63,9 +66,10 @@
     f.reset = function(){ real.reset(); doneBy = {}; return f; };
     f.modes = function(m){
       segO = m; sub = m.value || m.items[0].value;
+      var items = m.items.filter(function(it){ return it.value === 'test'; }).concat(m.items.filter(function(it){ return it.value !== 'test'; }));
       seg = document.createElement('div');
       seg.className = 'fl-sub kt-seg'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'How to practice this loop');
-      seg.innerHTML = m.items.map(function(it){ return '<button type="button" class="fl-subb" data-v="' + esc(it.value) + '" aria-pressed="false">' + esc(LBL[it.value] || it.label) + '</button>'; }).join('');
+      seg.innerHTML = items.map(function(it){ return '<button type="button" class="fl-subb" data-v="' + esc(it.value) + '" aria-pressed="false">' + esc(LBL[it.value] || it.label) + '</button>'; }).join('');
       seg.addEventListener('click', function(e){ var b = e.target.closest('button[data-v]'); if(!b) return; var v = b.getAttribute('data-v'); if(v === sub) return; sub = v; paint(); if(segO.onChange) segO.onChange(v); quizUrl(); });
       real.add('dock', seg, { mode: 'quiz' });
       real.dock.insertBefore(seg, real.dock.firstChild);
@@ -148,7 +152,7 @@
        list as before); with none: Test yourself. No link: Explore. */
     var h = (location.hash || '').replace(/^#/, '').split('/'), tab = null, quiz = false;
     if(V2){
-      if(direct || param('mode') === 'test'){ quiz = true; qChosen = true; }
+      if(direct || param('mode') === 'test' || param('mode') === 'live'){ quiz = true; qChosen = true; }
       else if(h[0] === 'explore') tab = EX.tabFor({ tab: h[1] });
       else if(tp || ch){ tab = EX.tabFor({ topic: tp, chapter: ch, topicOf: topicOf }); quiz = !tab; qChosen = quiz; }
       if(tab) EX.tab(tab);
@@ -164,7 +168,7 @@
   function quizUrl(){
     if(!V2) return;
     var l = queue[qi];
-    try{ history.replaceState(null, '', location.pathname + (l ? '?id=' + encodeURIComponent(l.id) + (startTab === 'test' ? '&mode=test' : '') : '')); }catch(e){}
+    try{ history.replaceState(null, '', location.pathname + (l ? '?id=' + encodeURIComponent(l.id) + (startTab === 'test' ? '&mode=test' : '&mode=live') : '')); }catch(e){}
   }
   // The first loop in the list not yet built fully right, else the first.
   function nextUnfinished(list){

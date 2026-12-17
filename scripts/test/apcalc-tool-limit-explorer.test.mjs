@@ -97,3 +97,16 @@ test('limit-explorer: zoom windows, table rows and labels', () => {
   assert.ok(model.view(inf, 3).x[1] > model.view(inf, 0).x[1] * 100);
   assert.equal(model.rows(inf, 2)[3].xr, 1000);
 });
+
+/* Depth (owner 2026-12-16, docs/tools-v2-calc-limit-explorer-brief.md "Depth"): "Limits from a table" draws its
+   function from families with random constants and centers (was 10 fixed functions), with every behavior near a. */
+test('limit-explorer depth: the table kind has 300 or more different tables, with holes, jumps, infinite, oscillating and squeezed limits', () => {
+  const { M, model } = runtime('limit-explorer'), c = data.contexts.find(x => x.id === 'table'), seen = new Set(), kinds = {};
+  for (let i = 1; i <= 6000; i++) {
+    const p = model.generate(M.rng(i * 7919 + 13), c, 'table');
+    seen.add(p.text); kinds[p.key.kind] = (kinds[p.key.kind] || 0) + 1;
+    if (p.key.kind === 'infinite' || p.key.kind === 'oscillating') assert.ok(p.steps.every(s => s.kind === 'choice'), 'an unbounded or oscillating side is a choice, not a number to type');
+  }
+  assert.ok(seen.size >= 300, `only ${seen.size} different tables`);
+  for (const k of ['removable', 'jump', 'infinite', 'oscillating', 'squeezed']) assert.ok(kinds[k] > 6000 * 0.05, `${k}: ${kinds[k] || 0} of 6000`);
+});

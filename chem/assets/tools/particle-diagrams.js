@@ -181,7 +181,7 @@
     }
     function fb(h){ $('.pb-fb').innerHTML = h; if(LS) studioFb(); }
     /* Tool Studio: the verdict lands on the stage (a pill and the caption);
-       the full message stays in Why, and Show the answer moves to the dock. */
+       the full message stays in Explanation, and Show the answer moves to the dock. */
     function studioFb(){
       var el = $('.pb-fb'), mark = el.querySelector('.chem-mark'), btn = el.querySelector('.pb-show');
       showSlot.innerHTML = '';

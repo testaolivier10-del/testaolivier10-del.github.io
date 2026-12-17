@@ -173,7 +173,23 @@
   .nx-body-map .bm2-burn .bn-pct{font-size:46px;stroke-width:8px;}
   .nx-body-map .bm2-burn .bn-pct--sm{font-size:38px;}
 }
-.bm2-q3d .bm2-find{top:62px;}
+/* Find it has no list of names (audit 2026-12): the keyboard points instead (body-map.html) */
+.bm2-q3d .bm2-find{display:none;}
+.bm2-spot{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);z-index:5;}
+@media (min-width:1024px){ .bm2-spot{left:auto;right:16px;bottom:16px;transform:none;} }
+.bm2-spot-go:not(:focus){position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;}
+.bm2-spot-go,.bm2-spot-c{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--cink);color:var(--white);font:800 var(--ls-m, 15px) var(--font-ui);cursor:pointer;}
+.bm2-spot-go:focus-visible,.bm2-spot-bar button:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.bm2-spot-bar{display:flex;align-items:center;gap:6px;padding:4px;border-radius:999px;background:var(--white);box-shadow:var(--elev-1, 0 2px 8px rgba(20,40,35,.12));}
+.bm2-spot-bar[hidden]{display:none;}
+:root[data-theme="dark"] .bm2-spot-bar{background:var(--surface2);}
+.bm2-spot-b,.bm2-spot-x{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:var(--surface2, #eef2f1);color:var(--ink);cursor:pointer;}
+:root[data-theme="dark"] .bm2-spot-b,:root[data-theme="dark"] .bm2-spot-x{background:var(--surface);}
+.bm2-spot-bar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
+.bm2-spot-n{font:800 var(--ls-s, 13px) var(--font-ui);color:var(--muted);white-space:nowrap;padding:0 2px;}
+.bm2-spot-ring{position:absolute;left:0;top:0;border-radius:50%;border:3px solid var(--cink);box-shadow:0 0 0 3px rgba(255,255,255,.85);pointer-events:none;z-index:4;}
+.bm2-spot-ring[hidden]{display:none;}
+:root[data-theme="dark"] .bm2-spot-ring{box-shadow:0 0 0 3px rgba(0,0,0,.6);}
 
 /* a wide screen (tools v2 review round 1): the body is the owner's favourite picture, so it gets the height. The tabs
    (regular height) share one row with the purpose line, the picture runs to the stage's foot, and the cause line

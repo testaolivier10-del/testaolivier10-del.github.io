@@ -180,9 +180,10 @@ const RESONANCE_FORMS = {
 
 test('every species the Resonance Explorer offers actually exists', () => {
   const s = browser().load(...CORE);
+  // the library's species (mol: 1) are molecules.js records; the rest are built from a formula or a ring (resModel below)
   const species = extract('ochem/assets/tools/resonance.js', 'var SPECIES = [', '];')
-    .match(/id:'([\w-]+)'/g).map(x => x.slice(4, -1));
-  assert.ok(species.length >= 11);
+    .match(/id:'([\w-]+)',\s*label:'[^']*', mol: 1/g).map(x => x.match(/id:'([\w-]+)'/)[1]);
+  assert.ok(species.length >= 13);
   for(const id of species){
     assert.ok(s.OchemMolecules.get(id), `the picker offers "${id}" and molecules.js has no such molecule`);
   }
@@ -1218,7 +1219,7 @@ test('the spectrum predictor reads splitting, anhydrides, para rings and condens
 
 function resModel(){
   return browser({ OchemToolQuiz: { mount(){ return {}; }, shuffle: a => a, esc: x => String(x) }, OchemTools: null })
-    .load(...CORE, 'ochem/assets/tools/resonance.js');
+    .load(...CORE, 'ochem/assets/mol-builder.js', 'ochem/assets/tools/resonance.js');
 }
 
 test('resonance v2: majors, minors and equal forms, with the reason a minor form ranks lower', () => {
@@ -1263,7 +1264,7 @@ test('resonance v2: the real molecule shares charge exactly only where every for
 test('resonance v2: every form of every species is reachable by pushes, and a first push that overfills an atom is held', () => {
   const s = resModel(), M = s.OchemResonanceModel, C = s.OchemChem, R = s.OchemResonance, Mol = s.OchemMolecules;
   for(const sp of M.SPECIES){
-    const start = C.fromMolecule(Mol.get(sp.id)), forms = R.contributors(start);
+    const start = M.stOf(sp), forms = R.contributors(start);
     for(const f of forms){
       if(R.key(f) === R.key(start)) continue;
       const path = M.pathTo(start, f, forms);
@@ -1283,14 +1284,38 @@ test('resonance v2: every form of every species is reachable by pushes, and a fi
   assert.notEqual(R.validate(ac, bad).code, 'octet');
 });
 
-test('resonance v2: Which is more stabilized keeps the old verdicts', () => {
-  const s = resModel(), M = s.OchemResonanceModel, C = s.OchemChem, Mol = s.OchemMolecules;
-  const j = (a, b) => M.judge(M.stabilization(C.fromMolecule(Mol.get(a))), M.stabilization(C.fromMolecule(Mol.get(b))));
-  assert.equal(j('acetate-ion', 'phenoxide').winner, 'a');
+test('resonance v2: Which is more stabilized grades only settled pairs, each right', () => {
+  const s = resModel(), M = s.OchemResonanceModel;
+  const sp = id => M.SPECIES.find(x => x.id === id);
+  const j = (a, b) => M.vetted(sp(a), sp(b));
+  /* 30 textbook pairs, the answer pinned here from the sources (OpenStax 2.5, 20.2, 22.5; MOC on octets and
+     resonance; conjugate acid pKa where the question is an anion), not from the tool's rules */
+  const PAIRS = [
+    ['acetate-ion', 'phenoxide', 'a'], ['acetate-ion', 'enolate', 'a'], ['enolate', 'allyl-anion', 'a'], ['nitrate', 'acetate-ion', 'a'],
+    ['nitrate', 'formate', 'a'], ['phenoxide', 'acetone-enolate', 'a'], ['phenoxide', 'enolate', 'a'], ['acac-anion', 'acetone-enolate', 'a'],
+    ['acetone-enolate', 'ester-enolate', 'a'], ['cyclohexanone-enolate', 'ester-enolate', 'a'], ['ester-enolate', 'allyl-anion', 'a'],
+    ['phenoxide', 'benzyl-anion', 'a'], ['nitronate', 'acetone-enolate', 'a'], ['acetate-ion', 'ethoxide', 'a'],
+    ['benzyl-cation', 'allyl-cation', 'a'], ['methoxymethyl-cation', 'allyl-cation', 'a'], ['aminomethyl-cation', 'methoxymethyl-cation', 'a'],
+    ['aminomethyl-cation', 'benzyl-cation', 'a'], ['guanidinium', 'aminomethyl-cation', 'a'], ['guanidinium', 'acetamidinium', 'a'],
+    ['acetamidinium', 'dimethylaminomethyl-cation', 'a'], ['guanidinium', 'prenyl-cation', 'a'], ['guanidinium', 'tert-butyl-cation', 'a'],
+    ['pentadienyl-cation', 'allyl-cation', 'a'],
+    ['acetamide', 'methyl-acetate-res', 'a'], ['acetamide', 'enol', 'a'], ['dmf', 'vinyl-ether', 'a'], ['urea', 'anisole', 'a'],
+    ['methyl-carbamate', 'phenol', 'a'], ['enamine', 'vinyl-ether', 'a'], ['acetamide', 'enamine', 'a']
+  ];
+  for (const [a, b, w] of PAIRS) {
+    const v = j(a, b), v2 = j(b, a);
+    assert.ok(v && v2, `${a} vs ${b} is not graded`);
+    assert.equal(v.winner, w, `${a} vs ${b}`); assert.equal(v2.winner, w === 'a' ? 'b' : 'a', `${b} vs ${a}`);
+    assert.doesNotMatch(v.text, /—/, 'an em dash in student text');
+  }
   assert.equal(j('acetate-ion', 'phenoxide').rule, 'What the charge lands on');
-  assert.equal(j('enolate', 'allyl-anion').winner, 'a');
-  assert.equal(j('allyl-cation', 'acetate-ion').winner, 'tie');
-  assert.equal(j('benzyl-cation', 'allyl-cation').winner, 'a');
+  // not graded: textbooks do not settle these by resonance alone
+  for (const [a, b] of [['allyl-cation', 'acetate-ion'], ['crotyl-cation', 'allyl-cation'], ['prenyl-cation', 'allyl-cation'], ['benzene', 'acetamide'],
+      ['bicarbonate', 'acetate-ion'], ['carbonate', 'nitrate'], ['acetate-ion', 'formate'], ['ozone', 'nitromethane'], ['ethoxide', 'methoxide'], ['allyl-anion', 'ethoxide'], ['acetone-enolate', 'methoxide'], ['allyl-cation', 'tert-butyl-cation'],
+      ['cyclopentadienyl-anion', 'allyl-anion'], ['methyl-acetate-res', 'enol']]) assert.equal(j(a, b), null, `${a} vs ${b} should not be graded`);
+  const G = M.gradedPairs();
+  assert.ok(G.length >= 280, `only ${G.length} graded pairs`);
+  for (let i = 0; i < 100; i++) { const [a, b] = M.randomPair(); assert.notEqual(a, b); assert.ok(j(a, b), `${a} vs ${b} drawn but not graded`); }
 });
 
 /* ====================================================================== */
@@ -1483,4 +1508,64 @@ test('viewer-3d v2: R or S read off the drawn frame agrees with the 3D configura
     }
   }
   assert.ok(n > 200, `only ${n} orientations had the H at the back`);
+});
+
+/* Depth (owner 2026-12-16): dozens of species, each with the forms, the major form and the charges the sources give
+   (docs/tools-v2-resonance-brief.md, "Depth"). Counts include a benzene ring's two Kekulé forms, as phenoxide's do. */
+const RES_DEPTH = {
+  'propanoate': [2, 'equal,equal'], 'bicarbonate': [3, 'major,major,minor'], 'nitrite': [2, 'equal,equal'], 'cyanate': [3, 'major,minor,minor'],
+  'acetone-enolate': [2, 'major,minor'], 'propanal-enolate': [2, 'major,minor'], 'cyclohexanone-enolate': [2, 'major,minor'],
+  'ester-enolate': [3, 'major,minor,minor'], 'acac-anion': [3, 'major,major,minor'], 'nitronate': [3, 'major,minor,minor'],
+  'cyanomethyl-anion': [2, 'major,minor'], 'methallyl-cation': [2, 'equal,equal'], 'crotyl-cation': [2, 'major,minor'],
+  'prenyl-cation': [2, 'major,minor'], 'crotyl-anion': [2, 'major,minor'], 'pentadienyl-cation': [3, 'equal,equal,equal'],
+  'pentadienyl-anion': [3, 'equal,equal,equal'], 'cyclohexenyl-cation': [2, 'equal,equal'], 'cyclohexenyl-anion': [2, 'equal,equal'],
+  'methoxymethyl-cation': [2, 'major,minor'], 'aminomethyl-cation': [2, 'major,minor'], 'dimethylaminomethyl-cation': [2, 'major,minor'],
+  'benzyl-anion': [5, 'major,major,minor,minor,minor'], 'anisole': [5, 'major,major,minor,minor,minor'],
+  'phenol': [5, 'major,major,minor,minor,minor'], 'cyclopentadienyl-anion': [5, 'equal,equal,equal,equal,equal'],
+'formamide': [2, 'major,minor'], 'n-methylformamide': [2, 'major,minor'], 'butanone-enolate': [2, 'major,minor'], 'dmf': [2, 'major,minor'],
+  'n-methylacetamide': [2, 'major,minor'], 'dimethylacetamide': [2, 'major,minor'], 'urea': [3, 'major,minor,minor'],
+  'methyl-carbamate': [3, 'major,minor,minor'], 'methyl-acetate-res': [2, 'major,minor'], 'methyl-formate': [2, 'major,minor'],
+  'acetic-acid-res': [2, 'major,minor'], 'enol': [2, 'major,minor'], 'vinyl-ether': [2, 'major,minor'], 'enamine': [2, 'major,minor'],
+  'diazomethane': [2, 'major,minor'], 'guanidinium': [3, 'equal,equal,equal'],
+  'acetamidinium': [2, 'equal,equal'], 'ethoxide': [1, 'equal'], 'methoxide': [1, 'equal'], 'tert-butyl-cation': [1, 'equal'], 'isopropyl-cation': [1, 'equal']
+};
+test('resonance depth: 60 species or more, each with the forms, major form and charges the sources give', () => {
+  const s = resModel(), M = s.OchemResonanceModel, C = s.OchemChem, R = s.OchemResonance;
+  assert.ok(M.SPECIES.length >= 60, `only ${M.SPECIES.length} species`);
+  assert.equal(new Set(M.SPECIES.map(x => x.id)).size, M.SPECIES.length, 'a species id twice');
+  for(const sp of M.SPECIES){
+    assert.ok(sp.g >= 0 && sp.g < M.GROUPS.length, sp.id + ': no group');
+    const st = M.stOf(sp), net = Object.keys(st.atoms).reduce((n, k) => n + C.formalCharge(st, k), 0);
+    const rk = M.rankForms(M.formsOf(sp));
+    for(const f of rk) assert.equal(Object.keys(f.st.atoms).reduce((n, k) => n + C.formalCharge(f.st, k), 0), net, sp.id + ': a form changes the net charge');
+    if(RES_DEPTH[sp.id]){
+      assert.equal(rk.length, RES_DEPTH[sp.id][0], sp.id + ': forms');
+      assert.equal(rk.map(f => f.tag).join(','), RES_DEPTH[sp.id][1], sp.id + ': tags');
+    } else assert.ok(RESONANCE_FORMS[sp.id], sp.id + ': no expected count');
+  }
+  const pos = (id) => { const f = M.rankForms(M.formsOf(M.SPECIES.find(x => x.id === id)))[0].st; return Object.keys(f.atoms).filter(k => C.formalCharge(f, k)).map(k => ({ k, el: f.atoms[k].el, q: C.formalCharge(f, k), alk: M.alkylFit({ atoms: f.atoms, bonds: f.bonds }) })); };
+  // the more substituted cation, the less substituted anion
+  assert.equal(M.alkylFit(M.rankForms(M.formsOf(M.SPECIES.find(x => x.id === 'prenyl-cation')))[0].st), 2);
+  assert.equal(M.alkylFit(M.rankForms(M.formsOf(M.SPECIES.find(x => x.id === 'crotyl-cation')))[0].st), 1);
+  assert.equal(M.alkylFit(M.rankForms(M.formsOf(M.SPECIES.find(x => x.id === 'crotyl-anion')))[0].st), 0);
+  assert.equal(M.rankForms(M.formsOf(M.SPECIES.find(x => x.id === 'crotyl-cation')))[1].rule, 'alkyl');
+  // the charge in the major form: oxygen for the enolates, the octet form for the oxocarbenium and iminium ions
+  for(const id of ['acetone-enolate', 'ester-enolate', 'cyclohexanone-enolate']) assert.deepEqual(pos(id).map(x => x.el + x.q), ['O-1'], id);
+  assert.deepEqual(pos('methoxymethyl-cation').map(x => x.el + x.q), ['O1']);
+  assert.deepEqual(pos('aminomethyl-cation').map(x => x.el + x.q), ['N1']);
+});
+
+/* Depth (2026-12-16): Name the shape asks about every kind of central atom in the library, not 15 focus atoms. */
+test('viewer-3d depth: Name the shape draws from every kind of central atom, each with a shape', () => {
+  const { M, LIB, M3 } = viewerModel();
+  const T = M.shapeTasks();
+  assert.ok(T.length >= 25, `only ${T.length} atoms to name`);
+  assert.equal(new Set(T.map(t => t.key)).size, T.length);
+  for (const t of T) {
+    const m = LIB.get(t.id), r = M3.analyse(m, t.at);
+    assert.ok(r && r.shape && r.bonds >= 2, t.key);
+    assert.ok(!(t.id === 'formamide' && m.atoms[t.at].el === 'N'), 'formamide N is asked');
+  }
+  // the new ones include a second atom of a molecule (methanol's carbon, acetonitrile's CH₃ carbon, dimethyl ether's carbon)
+  for (const k of ['methanol#0', 'acetonitrile#0', 'dimethyl-ether#1']) assert.ok(T.some(t => t.key === k), k);
 });

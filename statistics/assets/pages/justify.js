@@ -106,7 +106,7 @@
   /* Tool Studio (docs/tools-calm.md; pages.json studio: true puts
      data-studio on #app). One prompt: the prompt and the answer box are the
      stage, Check my answer is the dock; after the check, the rubric to tick,
-     Save my check and the two model answers are under Why, How it works and
+     Save my check and the two model answers are under Explanation, How it works and
      the follow-up links under Details. The list: the prompts on the stage,
      the two filters in the dock. */
   var LS = null;
@@ -271,7 +271,7 @@
         ta.focus();
       });
       if(S){
-        /* The verdict on the stage (a pill), the rubric to tick under Why;
+        /* The verdict on the stage (a pill), the rubric to tick under Explanation;
            Save my check stays with the ticks, Rewrite and Next go to the dock. */
         var a2 = box.querySelector('.stat-pr-actions'), save = a2.querySelector('[data-act="save"]');
         box.querySelector('.stat-fq-total').insertAdjacentElement('afterend', lsBox('stat-pr-actions', [save]));
@@ -280,7 +280,7 @@
         save.classList.add('ls-btn', 'ls-pri');
         var pts = function(){ var n = box.querySelectorAll('.stat-fq-point input:checked').length; S.pills([{ html: n + ' of ' + p.checklist.length + ' points', tone: n === p.checklist.length ? 'good' : n ? 'warn' : 'ghost' }], 'left'); };
         box.addEventListener('change', pts); pts();
-        S.caption('<b>Check your answer under Why.</b> Tick each point it makes, then save.');
+        S.caption('<b>Check your answer under Explanation.</b> Tick each point it makes, then save.');
         S.open('why', box.querySelector('#stat-js-ch'));
       } else box.querySelector('#stat-js-ch').focus();
     });

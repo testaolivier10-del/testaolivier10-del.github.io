@@ -951,7 +951,7 @@
             next: again ? { label: again.textContent, onClick: function(){ again.click(); } } : null, links: links }, m);
           return;
         }
-        s.caption('<b>' + head + '</b> The worked solution is under Why.', m);
+        s.caption('<b>' + head + '</b> The worked solution is under Explanation.', m);
         if(again){ again.classList.add('ls-btn', 'ls-pri'); again.focus(); }
       }
     };

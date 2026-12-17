@@ -16,6 +16,44 @@ Speed rules (owner 2026-11-23: faster, same quality):
 
 ## The goal (owner 2026-11-30, read first)
 
+Scope of a tool: one concept, or a small group of closely related concepts; one idea per screen (a related idea gets
+its own screen or tab); Explore (free play, no gates) and Test yourself (quiz). The water pollution flagship sets the
+QUALITY level (craft, clarity, working everywhere), not a template: tools share the LevlPrep frame, Explore and Test
+yourself, "?" and the same Test yourself navigation, but each is built for what its concept needs and need not look or
+work like any other. Do not follow a checklist; reason out for THIS concept what a student needs to see, do and
+practice, and build that as well as it can be built.
+
+Lean process (owner 2026-12-16: "make it take less usage"). Same quality bar, less spent per tool:
+- One builder per course group: two to four tools of the same course and adapter in one session, so the course's
+  docs, kit and adapter are read once. Plans in docs/tools-v2-plans/ are the starting point; no new research pass
+  unless the plan lacks something the build needs.
+- Read only what the build needs: the plan, the adapter, one finished tool of the same course as the pattern. No
+  reading whole specs or banks.
+- The builder runs the full ten width sweep and the checks; the reviewer does not repeat them. The reviewer checks
+  at 390 and 1440 only, light and dark, plus the content and the new user test, with at most a few screenshots.
+- One review. Must fixes go back to the same builder in one pass; a recheck happens only for a must fix that
+  touched content (science, math, clinical) and checks only that. Should fixes never get a recheck.
+- Science tools (ochem, A&P, chem, bio, NREMT clinical) keep a content accuracy check inside that one review.
+- Builders use the strongest model; mechanical checks (sweeps, weight, links) can run on a cheaper model.
+
+Range: give each tool the range its concept needs. Some concepts need a few well chosen cases (water pollution);
+others need practice that does not run out (arrow pushing needs every mechanism type in the course, generated or
+built by the student, not a menu of 5). Decide this in the plan and say why.
+
+Depth, not just breadth (owner 2026-12-16): where a concept needs practice that does not run out, every kind of
+problem in it must have that depth on its own. Many mechanism types with one or three examples each is still a menu:
+a student practising SN1 must get a new SN1 problem every time for as long as they keep going (different substrates,
+leaving groups, nucleophiles, solvents, rings), drawn from a generated pool of dozens to hundreds per kind, never the
+same few. The plan states the pool size per kind, and the review counts it.
+
+The new user test (blocking in every build and review): a tester who has never seen the tool opens it cold and must
+be able to answer, for every screen and every state: what do I do first; what does each option do; does the layout
+make sense; can I get anywhere and back without getting stuck. Any "I don't know", unclear label ("Check yourself,
+6 questions"), empty panel (a blank "Full explanation"), dead end or one way door (no way back after a button) blocks.
+Write a navigation map (every screen, every button, where it leads, how you get back) before building.
+
+
+
 Each tool is built to teach its one idea as well as possible. The standard's rules serve that goal; they are not a
 checklist to pass for its own sake. Build from "what does a student need to see and do to get this idea", and judge
 every choice by whether it helps the student learn.

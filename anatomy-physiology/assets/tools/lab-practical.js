@@ -322,7 +322,7 @@
   /* ---------------------------------------------------------------- shell */
   var MODES = [
     { key: 'explore', label: 'Explore', blurb: 'Labels shown. Tap any structure to see what it is, what it does and where it is taught.' },
-    { key: 'study', label: 'Study', blurb: 'Labels hidden. Tap a mask to reveal its label, at your own pace.' },
+    { key: 'study', label: 'Study', blurb: 'Labels hidden. Tap a blank box to show its label, at your own pace.' },
     { key: 'quiz', label: 'Quiz', blurb: 'Name the highlighted structure, or point to a named one. Scored, with hints and a retry round.' },
     { key: 'practical', label: 'Timed practical', blurb: 'A bell-ringer practical: fixed stations, a timer at each, no going back, full review at the end.' }
   ];
@@ -342,6 +342,21 @@
     app.classList.add('is-ready');
     if(ST) studioPaint();
     if(document.querySelector('canvas.lp-lines')) fitLoad(function(F){ F.eraseLeaders(Q()); });
+    sureTaps();
+  }
+  // Phone boxes are 8 px tall: an unsure tap opens the loupe (AnpToolKit.tapPick; new user audit 2026-12)
+  function sureTaps(){
+    var K = window.AnpToolKit;
+    if(!K || !K.tapPick) return;
+    Q().querySelectorAll('.lp-fig').forEach(function(fig){
+      K.tapPick(fig, {
+        targets: function(){
+          return [].slice.call(fig.querySelectorAll('button.lp-box:not(:disabled):not([data-off])')).map(function(b){ return { el: b, rect: b.getBoundingClientRect() }; })
+            .filter(function(t){ return t.rect.width > 0; });
+        },
+        pick: function(t){ t.el.click(); }
+      });
+    });
   }
   /* Tool Studio: the figure (with its zoom and credit) is the stage, under
      the set's name; the prompt or first-step line is the caption; the
@@ -644,7 +659,7 @@
   function setHeader(s, mode){
     setPref('lastSet', s.id);
     return '<div class="lp-pickhost"></div>' +
-      '<h2 class="lp-title" tabindex="-1">' + esc(s.title) + '</h2>' +
+      '<h2 class="lp-title lp-title-set" tabindex="-1">' + esc(s.title) + '</h2>' +
       '<p class="lp-meta anp-small">' + esc(chapterTitle(s.chapter)) + (topicInfo(s.topic) ? ' · Taught in ' + topicLink(s.topic) : '') + '</p>' +
       modeTabs(mode, s.id);
   }
@@ -676,7 +691,7 @@
       var body = setHeader(s, mode) +
         '<p class="kt-first lp-lead">' + (mode === 'explore'
           ? 'Tap any label on the figure to see what that structure is and does.'
-          : 'Name each masked label in your head, then tap it to check.') + '</p>' +
+          : 'Name each hidden label in your head, then tap its blank box to check.') + '</p>' +
         stationTabs(s, n, mode) +
         (mode === 'study' && window.AnpToolKit && window.AnpToolKit.more ? window.AnpToolKit.more('<div class="lp-actions"><button type="button" class="btn-outline sm lp-all" data-v="1">Reveal all</button><button type="button" class="btn-outline sm lp-all" data-v="0">Hide all</button><a class="btn-press sm" href="#quiz/' + s.id + '">Quiz me on this set</a></div>', { open: !!studyOpen, cls: 'lp-studymore' })
           : mode === 'study' ? '<div class="lp-actions"><button type="button" class="btn-outline sm lp-all" data-v="1">Reveal all</button><button type="button" class="btn-outline sm lp-all" data-v="0">Hide all</button><a class="btn-press sm" href="#quiz/' + s.id + '">Quiz me on this set</a></div>' : '') +
@@ -787,7 +802,7 @@
       function draw(){
         var prompt, body = '';
         if(r.kind === 'point'){
-          prompt = 'Tap the label for: <b>' + esc(it.lab.name) + '</b>';
+          prompt = 'Tap the blank box for: <b>' + esc(it.lab.name) + '</b>';
         } else prompt = 'Type the name of the highlighted structure.';
         var fig = figureHtml(st, r.kind === 'point'
           ? { mode: 'point', zoom: z, result: answered ? { pick: answered.pick, right: it.lab } : null }
@@ -799,7 +814,7 @@
               '<div class="lp-row lp-sub"><button type="button" class="lp-link lp-hint"' + (hinted ? ' disabled' : '') + '>Hint</button><button type="button" class="lp-link lp-idk">I don\'t know</button></div>' +
               (hinted ? '<p class="lp-hinttext" aria-live="polite">Starts: <span class="lp-mono">' + esc(hintOf(it.lab.name)) + '</span></p>' : '') + '</form>';
         }
-        if(r.kind === 'point' && !answered) body = '<p class="anp-small">Select the mask that covers this label. On a small screen, zoom in first. <button type="button" class="lp-link lp-idk">I don\'t know</button></p>';
+        if(r.kind === 'point' && !answered) body = '<p class="anp-small">Each blank box hides one printed label. Find this part on the figure and tap the box that names it. <button type="button" class="lp-link lp-idk">I don\'t know</button></p>';
         var fb = answered ? feedbackHtml(it, answered) : '';
         paint(header() +
           '<div class="lp-progress"><span class="anp-small">Item ' + (k + 1) + ' of ' + run.length + ' · ' + right + ' right</span><span class="lp-bar"><span style="width:' + (100 * k / run.length) + '%"></span></span></div>' +
@@ -861,7 +876,7 @@
       else if(g.ok && g.exact) v = '<p class="lp-verdict ok" tabindex="-1"><b>Correct:</b> ' + esc(lab.name) + '.</p>';
       else if(g.ok) v = '<p class="lp-verdict ok" tabindex="-1"><b>Accepted.</b> Spelling: <b>' + esc(lab.name) + '</b>.</p>';
       else {
-        var why = g.gaveUp ? '' : g.side ? ' Right structure, but the side or position word is missing or wrong.' : g.near ? ' “' + esc(g.near.name) + '” is a different label on this figure.' : g.pick ? ' That mask covers <b>' + esc(g.pick.name) + '</b>.' : '';
+        var why = g.gaveUp ? '' : g.side ? ' Right structure, but the side or position word is missing or wrong.' : g.near ? ' “' + esc(g.near.name) + '” is a different label on this figure.' : g.pick ? ' That box hides <b>' + esc(g.pick.name) + '</b>.' : '';
         v = '<p class="lp-verdict no" tabindex="-1"><b>Not quite.</b> It is <b>' + esc(lab.name) + '</b>.' + why + '</p>';
       }
       return v + see3d(lab) + (lab.fn ? '<p class="lp-fn">' + lab.fn + '</p>' : '') +

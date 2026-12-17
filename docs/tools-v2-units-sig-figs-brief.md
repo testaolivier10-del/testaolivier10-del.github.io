@@ -221,3 +221,35 @@ the pour as drawn above (2.6 s); the cue on the magnifier with a grip; `ML` not 
    show together (`crossSvg`).
 Checks: sweep at 390, 1440 and 1920 (one width per process), chem unit tests, content check, `build-apchem
 --check`; preview regenerated.
+
+## Depth (2026-12-16, owner: practice that does not run out)
+The depth audit found Which R with 3 problems and every other kind one sentence with only the numbers changing. Each
+kind now draws a story first (`unTry` in `chem/assets/tools/chem-tool-math.js`), with its own sentence, units,
+setup and slips:
+- Multiplying and dividing (6 stories, 30 sentences with the compounds): metal density, liquid density, molarity
+  from liters, molarity from milliliters (the exact 1000 mL/1 L factor in the setup, not counted for significant
+  figures), moles from a mass and a molar mass, mass from moles (8 compounds with their molar masses).
+- Adding and subtracting (5): mass by difference, temperature change, solution mass (addition), two samples
+  combined (addition), buret volume delivered. The setup shows each story's own labels, sign and unit.
+- Gas law (5): P in atm, V in L, n in mol, P in kPa (R = 8.314 L·kPa/(mol·K)), P in torr (R = 62.36); the setup
+  keeps the °C and wrong R distractors for each.
+- Calorimetry (5): ΔH of dissolution, ΔH of neutralization per mole of water, heat absorbed in J, heat absorbed in
+  kJ, specific heat of a metal.
+- pH (4): pH from [H₃O⁺], pOH from [OH⁻], pH from [OH⁻] at 25 °C (2 significant figures, to match 14.00),
+  [H₃O⁺] from pH (significant figures from the decimal places).
+- Which R (was 3): 10 genuinely different problems, 8 unit pairs (atm, kPa, torr, mmHg with L or mL; Pa with m³)
+  and 2 energy equations on the equation sheet (ΔG° = −RT ln K, K from ΔG°), shown in 50 stems (the vessel only
+  changes the sentence); each of 0.08206, 8.314 and 62.36 is the answer. ΔG = ΔG° + RT ln Q was dropped (beyond the
+  exam's equation sheet).
+
+Pool size per kind (4000 draws; different problems / different sentences): multiplying and dividing 3970 / 30,
+adding and subtracting 3999 / 5, gas law 4000 / 5, calorimetry 3996 / 5, pH 2565 / 4, Which R 50 stems / 10 problems. Every item
+carries `data` (its story and values); the validator recomputes the answer and its significant figures with its own
+formula per story, checks every value is written in the stem, and checks the setup cancels to the answer's unit and
+gives the answer (`scripts/test/apchem-tools.test.mjs` has the depth test). Record ids unchanged
+(`units-sig-figs:<context>:<kind>`).
+
+Depth review (2026-12-16, BLOCK, fixed): every shown result rounds half up on the decimal value (`sigSafe` in
+`fmt`): 54.8 °C + 273.15 = 328.0 K, 92.6 / 40.00 = 2.32; a test scans thousands of draws with exact BigInt arithmetic
+for exact halves. Liters from milliliters keep the data's significant figures (223 mL = 0.223 L). Neutralization
+data give −50 to −58 kJ/mol (strong acid and strong base, about −56). pH explanations write 10⁻³.

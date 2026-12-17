@@ -1,7 +1,9 @@
 /* Validator for chem/data/tools/units-sig-figs.json. 300 seeded items per
    context from ApChemMath.units.generate. Each item is a bank-format item
-   (_shared.mjs question()); its answer is recomputed here from the numbers
-   in its own stem; its significant figures are recomputed from the data by
+   (_shared.mjs question()); its answer is recomputed here, with this file's own
+   formula for its story, from the values it carries (item.data), each of which
+   must be written in its stem; the setup the page lets students build must cancel
+   to the answer's unit and give the answer; its significant figures are recomputed from the data by
    the multiply/divide or add/subtract rule; and the runtime grader
    (chem-questions.js, loaded in a sandbox) must mark the key, written to the
    item's significant figures with its unit, fully right and every authored
@@ -48,27 +50,65 @@ export function check(data, map) {
   for (const c of data.contexts || []) {
     for (let i = 1; i <= SEEDS; i++) {
       const w = `context ${c.id} seed ${seedOf(i)}`, before = errs.length;
-      let q;
-      try { q = M.units.generate(M.rng(seedOf(i)), c).item; } catch (e) { errs.push(`${w}: ${e.message}`); break; }
+      let q, item;
+      try { item = M.units.generate(M.rng(seedOf(i)), c); q = item.item; } catch (e) { errs.push(`${w}: ${e.message}`); break; }
       question(q, 'units-sig-figs', map, errs, w);
+      const D = q.data || {}, V = D.values || {}, plain = String(q.q).replace(/<[^>]+>/g, '');
+      for (const [k, v] of Object.entries(V)) if (typeof v === 'string' && !plain.includes(v)) errs.push(`${w}: value ${k} = ${v} is not written in the stem`);
       if (q.type === 'single') {
-        const unitP = /pressure in (\w+)/.exec(q.q)[1], want = { atm: 0, kPa: 1, torr: 2 }[unitP];
-        if (q.correct !== want) errs.push(`${w}: the R for ${unitP} is keyed wrong`);
+        let want;
+        if (D.story === 'energy') { want = 1; if (!/joules/.test(q.q)) errs.push(`${w}: an energy item must say the energy is in joules`); }
+        else {
+          const m = /pressure is measured in (\w+) and its volume in ([\w ]+?)\./.exec(q.q);
+          if (!m) { errs.push(`${w}: the units cannot be read from the stem`); break; }
+          // which R: the pressure unit decides (mL converts to L first); Pa with m³ is joules
+          want = { atm: 0, kPa: 1, torr: 2, mmHg: 2, pascals: 1 }[m[1]];
+          if (m[1] === 'pascals' && m[2] !== 'cubic meters') errs.push(`${w}: pascals only with cubic meters`);
+        }
+        if (q.correct !== want) errs.push(`${w}: the R is keyed wrong`);
       } else {
-        const N = q.numeric, x = nums(q.q);
+        const N = q.numeric, x = k => +V[k], S = k => sf(String(V[k]));
         let ans, sig;
-        if (c.kind === 'muldiv') { ans = +x[0] / +x[1]; sig = Math.min(sf(x[0]), sf(x[1])); }
-        if (c.kind === 'addsub') { ans = +x[0] - +x[1]; sig = sf((+x[0] - +x[1]).toFixed(Math.min(dec(x[0]), dec(x[1])))); }
-        if (c.kind === 'gas') { ans = (+x[1] * 0.08206 * (+x[2] + 273.15)) / +x[0]; sig = Math.min(sf(x[0]), sf(x[1])); }
-        if (c.kind === 'calorimetry') { ans = -(+x[1] * 4.18 * +x[2]) / 1000 / +x[0]; sig = Math.min(sf(x[0]), sf(x[1]), sf(x[2]), 3); }
-        if (c.kind === 'pH') { const m = /= ([\d.]+) × 10<sup>−(\d+)/.exec(q.q); ans = -Math.log10(+m[1] * 10 ** -+m[2]); sig = sf(m[1]); }
+        const st = D.story;
+        if (st === 'metal-density' || st === 'liquid-density') { ans = x('m') / x('V'); sig = Math.min(S('m'), S('V')); }
+        else if (st === 'molarity-L') { ans = x('n') / x('V'); sig = Math.min(S('n'), S('V')); }
+        else if (st === 'molarity-mL') { ans = x('n') / (x('V') / 1000); sig = Math.min(S('n'), S('V')); }
+        else if (st === 'moles-from-mass') { ans = x('m') / x('MM'); sig = Math.min(S('m'), S('MM')); }
+        else if (st === 'mass-from-moles') { ans = x('n') * x('MM'); sig = Math.min(S('n'), S('MM')); }
+        else if (c.kind === 'addsub') { ans = D.op === '+' ? x('a') + x('b') : x('a') - x('b'); sig = sf(ans.toFixed(Math.min(dec(V.a), dec(V.b)))); if (!(ans > 0)) errs.push(`${w}: a negative result`); }
+        else if (st === 'P-atm') { ans = x('n') * 0.08206 * (x('T') + 273.15) / x('V'); sig = Math.min(S('n'), S('V')); }
+        else if (st === 'P-kPa') { ans = x('n') * 8.314 * (x('T') + 273.15) / x('V'); sig = Math.min(S('n'), S('V')); }
+        else if (st === 'P-torr') { ans = x('n') * 62.36 * (x('T') + 273.15) / x('V'); sig = Math.min(S('n'), S('V')); }
+        else if (st === 'V-L') { ans = x('n') * 0.08206 * (x('T') + 273.15) / x('P'); sig = Math.min(S('n'), S('P')); }
+        else if (st === 'n-mol') { ans = x('P') * x('V') / (0.08206 * (x('T') + 273.15)); sig = Math.min(S('P'), S('V')); }
+        else if (st === 'dissolving' || st === 'neutralization') { ans = -(x('m') * 4.18 * x('dT')) / 1000 / x('n'); sig = Math.min(S('m'), S('dT'), S('n'), 3); }
+        else if (st === 'heat-J') { ans = x('m') * 4.18 * x('dT'); sig = Math.min(S('m'), S('dT'), 3); }
+        else if (st === 'heat-kJ') { ans = x('m') * 4.18 * x('dT') / 1000; sig = Math.min(S('m'), S('dT'), 3); }
+        else if (st === 'specific-heat') { ans = x('q') / (x('m') * x('dT')); sig = Math.min(S('q'), S('m'), S('dT')); }
+        else if (st === 'pH-from-H' || st === 'pOH-from-OH') { ans = -Math.log10(x('coef') * 10 ** -x('ex')); sig = sf(String(V.coef)); }
+        else if (st === 'pH-from-OH') { ans = 14 + Math.log10(x('coef') * 10 ** -x('ex')); sig = sf(String(V.coef)); if (sig !== 2) errs.push(`${w}: pH from [OH-] uses 2 significant figures, to match 14.00`); }
+        else if (st === 'H-from-pH') { ans = 10 ** -x('pH'); sig = dec(String(V.pH)); }
+        else { errs.push(`${w}: unknown story ${st}`); break; }
+        if (st === 'neutralization' && !(ans <= -50 && ans >= -58)) errs.push(`${w}: a strong acid and strong base neutralization is about −56 kJ/mol, not ${ans}`);
+        if (/^p/.test(st) && st !== 'P-atm' && st !== 'P-kPa' && st !== 'P-torr' && !/[\d.]+ × 10<sup>−\d+/.test(q.q)) errs.push(`${w}: the concentration is not written in the stem`);
         if (Math.abs(ans - N.answer) > 1e-9 * Math.abs(ans)) errs.push(`${w}: answer ${N.answer}, the stem's numbers give ${ans}`);
         if ((N.sigfigs ?? N.places) !== sig) errs.push(`${w}: ${N.sigfigs != null ? 'sigfigs' : 'places'} is ${N.sigfigs ?? N.places}, the data support ${sig}`);
+        // the setup the page lets students build: the right placement cancels to the target and gives the answer
+        const SP = item.setup;
+        if (SP && SP.factors) {
+          const used = SP.factors.filter(f => f.place), left = M.unitText(M.unitMul(used.map(f => ({ u: f.u, p: f.place }))));
+          if (left !== SP.target) errs.push(`${w}: the setup cancels to ${left}, not ${SP.target}`);
+          const val = used.reduce((v, f) => { const n = f.n != null ? f.n : +f.v; return f.place > 0 ? v * n : v / n; }, 1) * (SP.sign ? -1 : 1);
+          if (Math.abs(val - N.answer) > 1e-6 * Math.abs(N.answer)) errs.push(`${w}: the setup gives ${val}, the answer is ${N.answer}`);
+          if (SP.target !== N.unit) errs.push(`${w}: the setup's goal ${SP.target} is not the answer's unit ${N.unit}`);
+        } else if (SP && SP.addsub) {
+          if (SP.addsub[0] !== V.a || SP.addsub[1] !== V.b || SP.unit !== N.unit) errs.push(`${w}: the add or subtract setup does not match the stem`);
+        }
         const typed = N.places != null ? N.answer.toFixed(N.places) : G.formatKey({ answer: N.answer, sigfigs: N.sigfigs }).replace(' × 10^', 'e');
         const g = G.grade(q, N.askUnit ? { value: typed, unit: N.unit } : typed);
         if (!g.correct) errs.push(`${w}: the key typed as "${typed}" is not graded fully right`);
         for (const mk of N.mistakes) if (G.grade(q, N.askUnit ? { value: String(mk.value), unit: N.unit } : String(mk.value)).parts.value) errs.push(`${w}: mistake ${mk.value} is graded right on value`);
-        if (N.askUnit && G.grade(q, { value: typed, unit: 'J' }).parts.unit) errs.push(`${w}: a wrong unit is accepted`);
+        if (N.askUnit && G.grade(q, { value: typed, unit: N.unit === 'J' ? 'K' : 'J' }).parts.unit) errs.push(`${w}: a wrong unit is accepted`);
       }
       if (errs.length > before) break;
     }

@@ -861,7 +861,7 @@
     var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
     function say(t){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 40); }
     // Start over: always there (rule 8)
-    var reset = document.createElement('button'); reset.type = 'button'; reset.className = 'pe-reset';
+    var reset = document.createElement('button'); reset.type = 'button'; reset.className = 'pe-reset'; reset.setAttribute('aria-label', 'Start over');
     reset.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg><span>Start over</span>';
     over.appendChild(reset);
 

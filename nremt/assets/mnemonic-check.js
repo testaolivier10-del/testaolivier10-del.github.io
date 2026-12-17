@@ -88,15 +88,23 @@
     }
 
     var state = 'off';   // off -> testing -> shown -> off
-    btn.addEventListener('click', function(){
+    function tell(){ card.dispatchEvent(new CustomEvent('mn-state', { detail: { state: state, answered: rows.filter(function(x){ return x._done; }).length,
+      right: rows.filter(function(x){ return x._input.classList.contains('ok'); }).length, total: rows.length } })); }
+    /* card.mnCheck: a page that drives the check from its own buttons (Test yourself, nremt/mnemonics.html).
+       step(focus): the next state, as the card's button does; focus false starts a test without moving focus (no
+       phone keyboard pops up on its own). Every change fires 'mn-state' on the card. */
+    card.mnCheck = { state: function(){ return state; }, step: function(focus){ step(focus !== false); } };
+    btn.addEventListener('click', function(){ step(true); });
+    rows.forEach(function(r){ r._input.addEventListener('change', tell); r._input.addEventListener('blur', function(){ setTimeout(tell, 0); }); });
+    function step(focus){
       if(state === 'off'){
         state = 'testing';
         card.classList.add('is-testing');
         rows.forEach(function(r){ if(r._mark) r._mark.hidden = true; r._input.hidden = false; r._input.readOnly = false; r._input.value = ''; r._input.className = 'mn-in'; r._done = false; });
-        btn.textContent = 'Show the answers';
+        btn.textContent = 'Check my answers';
         score.textContent = '0 / ' + rows.length;
         tools.classList.add('is-on'); paintMeter(false);
-        rows[0]._input.focus();
+        if(focus) rows[0]._input.focus();
       } else if(state === 'testing'){
         state = 'shown';
         rows.forEach(function(r){
@@ -126,7 +134,8 @@
         rows.forEach(function(r){ r.classList.remove('mn-r-ok', 'mn-r-no'); });
       }
       btn.setAttribute('aria-pressed', state === 'off' ? 'false' : 'true');
-    });
+      tell();
+    }
   });
 
   window.NremtMnemonicCheck = { accepts: accepts };

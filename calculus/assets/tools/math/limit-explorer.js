@@ -257,42 +257,120 @@
   }
 
   /* ---------------------------------------------- 2. table (1.4) */
-  var TABLE_FNS = [
-    { tex: '\\frac{\\sin(2x)}{x}', a: 0, f: function(x){ return Math.sin(2 * x) / x; }, L: 2, R: 2 },
-    { tex: '\\frac{\\sin(3x)}{x}', a: 0, f: function(x){ return Math.sin(3 * x) / x; }, L: 3, R: 3 },
-    { tex: '\\frac{e^{x} - 1}{x}', a: 0, f: function(x){ return (Math.exp(x) - 1) / x; }, L: 1, R: 1 },
-    { tex: '\\frac{1 - \\cos x}{x^2}', a: 0, f: function(x){ return (1 - Math.cos(x)) / (x * x); }, L: 0.5, R: 0.5 },
-    { tex: '\\frac{\\sqrt{x + 4} - 2}{x}', a: 0, f: function(x){ return (Math.sqrt(x + 4) - 2) / x; }, L: 0.25, R: 0.25 },
-    { tex: '\\frac{x^3 - 8}{x - 2}', a: 2, f: function(x){ return (x * x * x - 8) / (x - 2); }, L: 12, R: 12 },
-    { tex: '\\frac{x^2 - 9}{x - 3}', a: 3, f: function(x){ return (x * x - 9) / (x - 3); }, L: 6, R: 6 },
-    { tex: '\\frac{|x - 1|}{x - 1} + 2', a: 1, f: function(x){ return Math.abs(x - 1) / (x - 1) + 2; }, L: 1, R: 3 },
-    { tex: '\\frac{2|x|}{x} + x', a: 0, f: function(x){ return 2 * Math.abs(x) / x + x; }, L: -2, R: 2 },
-    { tex: '\\frac{\\ln x}{x - 1}', a: 1, f: function(x){ return Math.log(x) / (x - 1); }, L: 1, R: 1 }
-  ];
-  function cellText(y){ var s = M.fixed(y, 5); return s.charAt(0) === '-' ? '−' + s.slice(1) : s; }
+  /* Depth (owner 2026-12-16): the table's function is drawn from families with random constants and centers, so
+     every table differs, and the families behave differently near a: a removable hole (the sides agree), a jump
+     (the sides settle on different numbers), an infinite limit (the values grow without bound, from both sides with
+     one sign or with opposite signs), an oscillation that never settles, and an oscillation squeezed to 0. Each
+     family returns { tex, a, f, L, R, kind } with L and R the true one-sided limits (Infinity, -Infinity, or NaN
+     when the values do not settle). */
+  var KF = function(k){ return k === 1 ? '' : k === -1 ? '-' : tn(k); };
+  var TFAM = {
+    removable: [
+      function(r){ var k = r.int(2, 6), a = r.int(-2, 3), u = shift(a); return { tex: '\\frac{\\sin(' + k + (a ? '(' + u + ')' : 'x') + ')}{' + u + '}', a: a, f: function(x){ return Math.sin(k * (x - a)) / (x - a); }, L: k }; },
+      function(r){ var k = r.int(1, 5), m = r.int(2, 4); if(k % m === 0) k++; return { tex: '\\frac{\\sin(' + KF(k) + 'x)}{' + m + 'x}', a: 0, f: function(x){ return Math.sin(k * x) / (m * x); }, L: k / m }; },
+      function(r){ var k = r.pick([1, 2, 3, 4, -1, -2, -3, 0.5]), a = r.int(-2, 3), u = shift(a), arg = a ? (k === 0.5 ? '(' + u + ')/2' : KF(k) + '(' + u + ')') : (k === 0.5 ? 'x/2' : KF(k) + 'x'); return { tex: '\\frac{e^{' + arg + '} - 1}{' + u + '}', a: a, f: function(x){ return (Math.exp(k * (x - a)) - 1) / (x - a); }, L: k }; },
+      function(r){ var b = r.pick([2, 3, 4, 5, 6, 7, 8, 10]); return { tex: '\\frac{' + b + '^{x} - 1}{x}', a: 0, f: function(x){ return (Math.pow(b, x) - 1) / x; }, L: Math.log(b) }; },
+      function(r){ var c = r.int(1, 5); return { tex: '\\frac{\\sqrt{x + ' + c * c + '} - ' + c + '}{x}', a: 0, f: function(x){ return (Math.sqrt(x + c * c) - c) / x; }, L: 1 / (2 * c) }; },
+      function(r){ var q = r.int(1, 5), a = q * q; return { tex: '\\frac{\\sqrt{x} - ' + q + '}{x - ' + a + '}', a: a, f: function(x){ return (Math.sqrt(x) - q) / (x - a); }, L: 1 / (2 * q) }; },
+      function(r){ var a = r.nonzero(-5, 5); return { tex: '\\frac{x^2 - ' + a * a + '}{' + shift(a) + '}', a: a, f: function(x){ return (x * x - a * a) / (x - a); }, L: 2 * a }; },
+      function(r){ var a = r.nonzero(-3, 3), c = a * a * a; return { tex: '\\frac{x^3 ' + (c < 0 ? '+ ' + (-c) : '- ' + c) + '}{' + shift(a) + '}', a: a, f: function(x){ return (x * x * x - c) / (x - a); }, L: 3 * a * a }; },
+      function(r){ var a = r.int(-3, 4), b = r.int(-5, 5); if(b === -a) b++; return { tex: '\\frac{' + poly([-a * b, b - a, 1]) + '}{' + shift(a) + '}', a: a, f: function(x){ return (x * x + (b - a) * x - a * b) / (x - a); }, L: a + b }; },
+      function(r){ var k = r.int(1, 4); return { tex: '\\frac{1 - \\cos(' + KF(k) + 'x)}{x^2}', a: 0, f: function(x){ return (1 - Math.cos(k * x)) / (x * x); }, L: k * k / 2 }; },
+      function(r){ var k = r.int(1, 5), a = r.int(-2, 3), u = shift(a); return { tex: '\\frac{\\tan(' + KF(k) + (a ? '(' + u + ')' : 'x') + ')}{' + u + '}', a: a, f: function(x){ return Math.tan(k * (x - a)) / (x - a); }, L: k }; },
+      function(r){ var k = r.pick([1, 2, 3, 4, 5, 0.5]); return k === 1 && r() < 0.5 ? { tex: '\\frac{\\ln x}{x - 1}', a: 1, f: function(x){ return Math.log(x) / (x - 1); }, L: 1 }
+        : { tex: '\\frac{\\ln(1 + ' + (k === 0.5 ? 'x/2' : KF(k) + 'x') + ')}{x}', a: 0, f: function(x){ return Math.log(1 + k * x) / x; }, L: k }; }
+    ],
+    jump: [
+      function(r){ var k = r.int(1, 3), b = r.int(-2, 3), a = r.int(-2, 3); return { tex: '\\frac{' + KF(k) + '|' + shift(a) + '|}{' + shift(a) + '}' + (b ? (b > 0 ? ' + ' : ' - ') + Math.abs(b) : ''), a: a, f: function(x){ return k * Math.abs(x - a) / (x - a) + b; }, L: b - k, R: b + k }; },
+      function(r){ var k = r.int(1, 3), m = r.pick([1, 2, -1]), a = r.int(-2, 2); return { tex: '\\frac{' + KF(k) + '|' + shift(a) + '|}{' + shift(a) + '} ' + (m < 0 ? '- ' : '+ ') + KF(Math.abs(m)) + 'x', a: a, f: function(x){ return k * Math.abs(x - a) / (x - a) + m * x; }, L: -k + m * a, R: k + m * a }; },
+      function(r){ var a = r.nonzero(-4, 4); return { tex: '\\frac{x^2 - ' + a * a + '}{|' + shift(a) + '|}', a: a, f: function(x){ return (x * x - a * a) / Math.abs(x - a); }, L: -2 * a, R: 2 * a }; }
+    ],
+    infinite: [
+      function(r){ var c = r.nonzero(-5, 5), a = r.int(-2, 3); return { tex: '\\frac{' + c + '}{(' + shift(a) + ')^2}', a: a, f: function(x){ return c / ((x - a) * (x - a)); }, L: c > 0 ? Infinity : -Infinity, R: c > 0 ? Infinity : -Infinity }; },
+      function(r){ var c = r.nonzero(-5, 5), a = r.int(-2, 3); return { tex: '\\frac{' + c + '}{' + shift(a) + '}', a: a, f: function(x){ return c / (x - a); }, L: c > 0 ? -Infinity : Infinity, R: c > 0 ? Infinity : -Infinity }; }
+    ],
+    oscillating: [
+      // only the (function, k) pairs whose three table values on each side clearly do not settle (spread over 1)
+      function(r){ var pk = r.pick([['sin', 1], ['sin', 2], ['sin', 3], ['sin', 4], ['sin', 8], ['sin', 10], ['cos', 1], ['cos', 3], ['cos', 5], ['cos', 6], ['cos', 7], ['cos', 10]]), k = pk[1], cos = pk[0] === 'cos'; return { tex: '\\' + (cos ? 'cos' : 'sin') + '\\left(\\frac{' + k + '}{x}\\right)', a: 0, f: function(x){ return cos ? Math.cos(k / x) : Math.sin(k / x); }, L: NaN, R: NaN }; }
+    ],
+    squeezed: [
+      // x times the swing only: with x² the table reads 0.00000 and the shrinking swings cannot be seen
+      function(r){ var n = 1, k = r.pick([1, 2, 3, 4, 5]), cos = r() < 0.5; return { tex: (n === 1 ? 'x' : 'x^2') + '\\' + (cos ? 'cos' : 'sin') + '\\left(\\frac{' + k + '}{x}\\right)', a: 0, f: function(x){ return Math.pow(x, n) * (cos ? Math.cos(k / x) : Math.sin(k / x)); }, L: 0 }; }
+    ]
+  };
+  var TKINDS = ['removable', 'removable', 'removable', 'removable', 'jump', 'jump', 'infinite', 'infinite', 'oscillating', 'squeezed'];
+  function tableFn(r, kind){
+    var T = r.pick(TFAM[kind])(r);
+    if(T.R === undefined) T.R = T.L;
+    T.kind = kind;
+    return T;
+  }
+  // A table of big whole values (an infinite limit) is written without decimals, every cell alike, so it stays narrow.
+  function cellText(y, whole){ var s = whole ? String(Math.round(y)) : M.fixed(y, 5); return s.charAt(0) === '-' ? '−' + s.slice(1) : s; }
+  var GROW = { up: '$f(x)$ grows without bound: the limit is $\\infty$', down: '$f(x)$ decreases without bound: the limit is $-\\infty$', jump: 'The values keep jumping around and never settle: no limit' };
+  function sideStep(key, label, v, near, a, side){
+    var right = v === Infinity ? 'up' : v === -Infinity ? 'down' : 'jump', nearT = $(tn(+M.fixed(near, 3)));
+    var opts = ['up', 'down', 'jump'].map(function(k){
+      return { t: GROW[k], ok: k === right, why: k === right ? (k === 'jump' ? 'The values swing between positive and negative and do not head toward any one number as x gets closer to ' + a + '.' : 'As x gets closer to ' + a + ' from the ' + side + ', the values get ' + (k === 'up' ? 'larger and larger (positive)' : 'more and more negative') + ' without stopping.')
+        : k === 'jump' ? 'These values are not jumping around: they ' + (right === 'up' ? 'keep growing.' : 'keep getting more negative.') : right === 'jump' ? 'The values do not keep growing in one direction: they swing back and forth.' : 'Check the signs: the values here are ' + (right === 'up' ? 'positive.' : 'negative.') };
+    });
+    opts.push({ t: 'It is about ' + nearT, why: 'That is only the value closest to ' + a + ' in the table. ' + (right === 'jump' ? 'The values do not settle near it.' : 'The values do not settle; they keep growing in size.') });
+    return choiceStep(key, label, opts, '2.B', true);
+  }
   function genTable(r){
-    var T = r.pick(TABLE_FNS), a = T.a, hs = [0.1, 0.01, 0.001], xs = [];
+    var T = tableFn(r, r.pick(TKINDS)), a = T.a, hs = [0.1, 0.01, 0.001], xs = [];
     hs.forEach(function(h){ xs.push(a - h); });
     hs.slice().reverse().forEach(function(h){ xs.push(a + h); });
-    var tab = { a: a, cols: ['$x$'].concat(xs.map(function(x){ return $(x < 0 ? '{' + M.fixed(x, 3) + '}' : M.fixed(x, 3)); })), rows: [['$f(x)$'].concat(xs.map(function(x){ return cellText(T.f(x)); }))] };
-    var two = Math.abs(T.L - T.R) < 1e-12 ? T.L : null;
-    var est = function(v){ return M.cell(v, 0, [], 0.011); };
-    var steps = [
-      { key: 'left', kind: 'num', label: 'Estimate $' + limTex(a, '^-') + '$.', cell: est(T.L), practice: '2.B', hint: 'Read the values as x comes up toward ' + a + ' from below.' },
-      { key: 'right', kind: 'num', label: 'Estimate $' + limTex(a, '^+') + '$.', cell: est(T.R), practice: '2.B' },
-      choiceStep('two', 'What does the table suggest about $' + limTex(a) + '$?', [
-        { t: two != null ? 'It is about ' + $(tn(two)) : 'It does not exist', ok: true, why: two != null ? 'Both sides settle on ' + tn(two) + ', so the limit appears to be ' + tn(two) + '.' : 'The left side settles on ' + tn(T.L) + ' and the right on ' + tn(T.R) + ': different numbers, so no two-sided limit.' },
-        { t: two != null ? 'It does not exist' : 'It is about ' + $(tn((T.L + T.R) / 2)), why: two != null ? 'Both sides settle on the same number, so the limit exists even though f(' + a + ') is not in the table (it is not defined).' : 'Averaging the two sides is not a limit: each side must head to the same number.' },
-        { t: 'It is ' + $('0') + ', because the bottom is ' + $('0') + ' at ' + $('x = ' + tn(a)), why: 'The bottom is 0 only at x = ' + a + ' itself. A limit looks at the values near ' + a + ', which the table shows.' },
-        { t: 'It cannot be estimated without ' + $('f(' + tn(a) + ')'), why: 'A limit never needs f(' + a + '). The values near ' + a + ' are enough.' }
-      ], '2.B')
-    ];
-    return { text: 'The table gives values of $f(x) = ' + T.tex + '$ for $x$ near $' + tn(a) + '$.', fig: { table: tab }, steps: steps, key: { a: a, f: T.f, L: T.L, R: T.R },
-      solution: [
-        'From the left ($x = ' + tn(a) + ' - 0.1, -0.01, -0.001$) the values settle near ' + tn(T.L) + '.',
+    var ys = xs.map(function(x){ return T.f(x); });
+    var tab = { a: a, cols: ['$x$'].concat(xs.map(function(x){ return $(x < 0 ? '{' + M.fixed(x, 3) + '}' : M.fixed(x, 3)); })), rows: [['$f(x)$'].concat(ys.map(function(y){ return cellText(y, ys.every(function(v){ return Math.abs(v - Math.round(v)) < 5e-6; }) && ys.some(function(v){ return Math.abs(v) >= 100; })); }))] };
+    var finite = isFinite(T.L) && isFinite(T.R), two = finite && Math.abs(T.L - T.R) < 1e-12 ? T.L : null;
+    var est = function(v){ return M.cell(v, 0, [], 0.011); }, steps, sol;
+    if(finite){
+      steps = [
+        { key: 'left', kind: 'num', label: 'Estimate $' + limTex(a, '^-') + '$.', cell: est(T.L), practice: '2.B', hint: 'Read the values as x comes up toward ' + a + ' from below.' },
+        { key: 'right', kind: 'num', label: 'Estimate $' + limTex(a, '^+') + '$.', cell: est(T.R), practice: '2.B' },
+        choiceStep('two', 'What does the table suggest about $' + limTex(a) + '$?', [
+          { t: two != null ? 'It is about ' + $(tn(two)) : 'It does not exist', ok: true, why: two != null ? 'Both sides settle on ' + tn(two) + ', so the limit appears to be ' + tn(two) + '.' : 'The left side settles on ' + tn(T.L) + ' and the right on ' + tn(T.R) + ': different numbers, so no two-sided limit.' },
+          { t: two != null ? 'It does not exist' : 'It is about ' + $(tn((T.L + T.R) / 2)), why: two != null ? 'Both sides settle on the same number, so the limit exists even though f(' + a + ') is not in the table (it is not defined).' : 'Averaging the two sides is not a limit: each side must head to the same number.' },
+          T.kind === 'squeezed' ? { t: 'It does not exist, because the ' + (/cos/.test(T.tex) ? 'cosine' : 'sine') + ' part keeps swinging', why: 'The swings are multiplied by ' + (/x\^2/.test(T.tex) ? 'x²' : 'x') + ', which shrinks to 0, so the product is squeezed toward 0: the table shows the values getting smaller.' }
+            : { t: 'It is ' + $('0') + ', because the bottom is ' + $('0') + ' at ' + $('x = ' + tn(a)), why: 'The bottom is 0 only at x = ' + a + ' itself. A limit looks at the values near ' + a + ', which the table shows.' },
+          { t: 'It cannot be estimated without ' + $('f(' + tn(a) + ')'), why: 'A limit never needs f(' + a + '). The values near ' + a + ' are enough.' }
+        ], '2.B')
+      ];
+      sol = [
+        'From the left ($x = ' + tn(a) + ' - 0.1, -0.01, -0.001$) the values settle near ' + tn(T.L) + (T.kind === 'squeezed' ? ': they swing back and forth, but less and less, squeezed toward 0.' : '.'),
         'From the right they settle near ' + tn(T.R) + '.',
         two != null ? 'Both sides agree: $' + limTex(a) + ' \\approx ' + tn(two) + '$.' : 'The sides disagree, so $' + limTex(a) + '$ does not exist.'
-      ] };
+      ];
+    } else {
+      var osc = T.kind === 'oscillating', same = T.L === T.R;
+      var twoRight = osc ? 'It does not exist: the values never settle on one number' : same ? 'The limit is ' + $(tn(T.L)) + ': f ' + (T.L > 0 ? 'grows' : 'decreases') + ' without bound on both sides' : 'It does not exist: one side goes to ' + $('-\\infty') + ' and the other to ' + $('\\infty');
+      var twoOpts = [
+        { t: twoRight, ok: true, why: osc ? 'Neither side heads toward a single number, so there is no limit.' : same ? 'Both sides grow without bound with the same sign, so the limit is written ' + tn(T.L) + ' (it is not a number, so the limit does not exist as a number).' : 'The two sides head off in opposite directions, so there is no two-sided limit, not even ∞.' },
+        { t: 'It is about ' + $(tn(+M.fixed(ys[3], 3))), why: 'That is only one table value. The values do not settle near it.' },
+        { t: 'It is ' + $('0') + ', because the table cannot reach ' + $('x = ' + tn(a)), why: 'A table shows the values near ' + a + '; here they ' + (osc ? 'swing back and forth' : 'grow without bound') + ', which is not 0.' }
+      ];
+      if(osc) twoOpts.push({ t: 'The limit is ' + $('\\infty'), why: 'The values stay between −1 and 1: they never grow without bound.' });
+      else if(same) twoOpts.push({ t: 'It does not exist: one side goes to ' + $('-\\infty') + ' and the other to ' + $('\\infty'), why: 'Look at the signs: both sides have the same sign here.' });
+      else twoOpts.push({ t: 'The limit is ' + $('\\infty'), why: 'Only one side grows toward ∞; the other side goes to −∞.' });
+      steps = [
+        sideStep('left', 'What does the table suggest about $' + limTex(a, '^-') + '$?', T.L, ys[2], a, 'left'),
+        sideStep('right', 'What does the table suggest about $' + limTex(a, '^+') + '$?', T.R, ys[3], a, 'right'),
+        choiceStep('two', 'So what does the table suggest about $' + limTex(a) + '$?', twoOpts, '2.B')
+      ];
+      var word = function(v){ return v === Infinity ? 'grow without bound (toward ∞)' : 'decrease without bound (toward −∞)'; };
+      sol = osc ? [
+        'From each side the values swing between positive and negative ($' + tab.rows[0][1].replace('−', '-') + '$, $' + tab.rows[0][2].replace('−', '-') + '$, $' + tab.rows[0][3].replace('−', '-') + '$ from the left) and do not settle.',
+        'Closer to ' + a + ' the function keeps taking every value between −1 and 1, so neither one-sided limit exists.',
+        '$' + limTex(a) + '$ does not exist.'
+      ] : [
+        'From the left the values ' + word(T.L) + '.',
+        'From the right the values ' + word(T.R) + '.',
+        same ? 'Both sides go the same way: $' + limTex(a) + ' = ' + tn(T.L) + '$ (unbounded, not a number).' : 'The sides go opposite ways, so $' + limTex(a) + '$ does not exist.'
+      ];
+    }
+    return { text: 'The table gives values of $f(x) = ' + T.tex + '$ for $x$ near $' + tn(a) + '$.', fig: { table: tab }, steps: steps, key: { a: a, f: T.f, L: finite ? T.L : NaN, R: finite ? T.R : NaN, kind: T.kind },
+      solution: sol };
   }
 
   /* ---------------------------------------------- 3. one-sided, formula (1.5) */

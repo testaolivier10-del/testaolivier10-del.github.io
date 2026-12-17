@@ -101,7 +101,10 @@ const SHELL_BUDGETS = [
      line); measured 34.1 KB. */
   /* 34.6 -> 35 (tools v2 AP Psych brain map merged on top, 2026-11-24): K.spots under(), the part drawn under the
      finger; measured 34.6 KB with both. */
-  ['assets/course/kit2', 35],
+  /* 35 -> 36 (tools v2 Test yourself navigation review, 2026-12-07): the "More below" cue and the natural height
+     Test yourself stage on phones (tools audit 2026-12, data hidden in the stage); measured 35.5 KB. 35.8 KB with the
+     "Question below" cue on phones and tablets (nav fix recheck, 2026-12-16). */
+  ['assets/course/kit2', 36],
   /* A&P Predict the change's Explore, tools/predict-explore.js and .css (docs/tools-v2-anp-predict-brief.md): loaded only
      by that tool's page (its landing), so it is its own shell, not part of every A&P page's (review round 1). Four drawn
      body systems and the chain engine. Measured 32.8 KB in review round 1; 33.3 KB after recheck 1 (the adaptive ambient rate, the keep-out for the "before" word, arrows held until the shown number moves). */
@@ -494,7 +497,10 @@ const SHELL_BUDGETS = [
   /* 61 -> 68 (tools v2, docs/tools-v2-anp-lab-practical-brief.md): the Lab practical's Explore (tools/lab-explore.js
      and .css, 6.7 KB gzipped) beside the old engine it keeps for Test yourself (1.6 KB more in lab-practical.js).
      Measured 67.4 KB; 68.7 KB after review round 1 (blank picture taps, the fade order on a tab change). */
-  ['anatomy-physiology', 69],
+  /* 69 -> 70 (new user audit fixes 2026-12, docs/tools-v2-audit-2026-12.md sections 1, 11, 13, 17): sure finger taps
+     on the pathway and lab figures (AnpToolKit.tapPick; the loupe itself is tools/loupe.js, loaded on first use), Test
+     yourself opening on its test, plain words for the blank label boxes. Lab practical measured 69.9 KB. */
+  ['anatomy-physiology', 70],
   /* AP® Biology (bio/, a fork of the A&P runtime): bio-core, questions, nav,
      glossary tooltips, bio.css, the generated curriculum, plus the app script
      a page loads (exams.js, the largest, with pages.css and frq-kit.js).

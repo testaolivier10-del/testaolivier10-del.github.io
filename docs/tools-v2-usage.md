@@ -1,0 +1,61 @@
+# Tools v2 usage ledger
+
+Each batch may spend about 20% of the owner's weekly usage (owner 2026-11-30). Claude cannot read the account
+meter, so it counts the token totals each finished agent reports (the "subagent_tokens" figure) plus a share for the
+orchestrating session.
+
+Calibration: a full tool (build plus 2 to 4 review rounds) has cost about 0.8 to 1.2 million agent tokens. Last week's
+limit ran out after work worth roughly 25 to 35 such tools, so 20% is taken as about 6 million agent tokens until the
+owner reports his meter. Update this line after each batch with the % he reports.
+
+Budget for batch 1: 6,000,000 agent tokens. Stop starting new agents at about 5,200,000 so running ones can finish.
+
+| Date | Agent (task) | Tokens | Batch total |
+|---|---|---|---|
+| 2026-12-08 | p-value explorer recheck 1 (BLOCK: one sided true p range) | 188,611 | 188,611 |
+| 2026-12-08 | p-value explorer recheck 1 fixes (builder) | 190,088 | 378,699 |
+| 2026-12-08 | p-value explorer recheck 2 (BLOCK: takeaways, svg title, Start over blend) | 180,983 | 559,682 |
+| 2026-12-08 | shared Test yourself navigation fix (builder) | 293,489 | 853,171 |
+| 2026-12-08 | p-value explorer recheck 2 fixes (builder, resumed; counted in full to be safe) | 222,877 | 1,076,048 |
+| 2026-12-08 | accumulation build finished (builder) | 278,822 | 1,354,870 |
+| 2026-12-08 | p-value explorer recheck 3 (PASS; resumed, counted in full) | 197,510 | 1,552,380 |
+| 2026-12-08 | accumulation review round 1 (BLOCK: reduced motion scale, poles in typed f, phone labels) | 216,443 | 1,768,823 |
+| 2026-12-08 | new user and range audit of the 50 live tools | 304,870 | 2,073,693 |
+| 2026-12-08 | accumulation round 1 fixes (builder, resumed; counted in full) | 348,593 | 2,422,286 |
+| 2026-12-08 | accumulation recheck 1 (PASS; resumed, counted in full) | 241,171 | 2,663,457 |
+| 2026-12-08 | nav fix review (BLOCK: "under Why" label; should fixes) | 287,325 | 2,950,782 |
+| 2026-12-08 | arrow pusher range rebuild (28 types, 209 problems; step cards on phones left) | 554,387 | 3,505,169 |
+| 2026-12-08 | NREMT audit fixes: body map, sound trainer, mnemonics, flows (builder) | 323,280 | 3,828,449 |
+| 2026-12-08 | NREMT fixes review (3 PASS, sound trainer BLOCK; resumed audit agent, counted in full) | 350,870 | 4,179,319 |
+| 2026-12-08 | A&P audit fixes: pathways, feedback loops, lab practical, graphs (builder) | 317,603 | 4,496,922 |
+| 2026-12-08 | arrow pusher phone step cards and sources (builder, resumed; counted in full) | 670,835 | 5,167,757 |
+| 2026-12-08 | NREMT review fixes: sound trainer end of round, body map ring, mnemonics end (builder, resumed; counted in full) | 357,494 | 5,525,251 |
+
+Batch 2 (2026-12-16): budget 6,000,000 agent tokens, stop line 5,200,000.
+
+| Date | Agent (task) | Tokens | Batch 2 total |
+|---|---|---|---|
+| 2026-12-16 | depth audit of 51 live tools (18 thin) | 255,153 | 255,153 |
+| 2026-12-16 | nav fix recheck (PASS; three should fixes) | 239,981 | 495,134 |
+| 2026-12-16 | A&P audit fixes review (PASS) | 243,008 | 738,142 |
+| 2026-12-16 | nav fix should fixes (builder) | 196,306 | 934,448 |
+| 2026-12-16 | ochem depth builder: reaction predictor, resonance, 3D viewer | 511,863 | 1,446,311 |
+| 2026-12-16 | NREMT fixes recheck (PASS) | 156,942 | 1,603,253 |
+| 2026-12-16 | ochem depth review (BLOCK: resonance pairs, neopentyl, solvents) | 299,002 | 1,902,255 |
+| 2026-12-16 | ochem depth review fixes (builder, resumed; counted in full) | 554,261 | 2,456,516 |
+| 2026-12-16 | ochem depth recheck (PASS; resumed, counted in full) | 329,222 | 2,785,738 |
+| 2026-12-16 | AP depth builder: design randomizer, chi-square, limit tables, units sig figs (resumed after restart) | 484,530 | 3,270,268 |
+| 2026-12-16 | AP depth review (BLOCK: chooser wording, rounding, mL to L) | 246,810 | 3,517,078 |
+| 2026-12-16 | Bio/APES/Psych depth builder (tree reading, energy flow x2, design drills, neuron; HuG FRQ coach left) | 467,654 | 3,984,732 |
+| 2026-12-16 | NREMT depth builder (burns, scenario sim, skill sheets, mnemonics, sound trainer; mnemonics phone Check) | 488,874 | 4,473,606 |
+| 2026-12-16 | NREMT depth review (BLOCK: upper back 9%, scald stories, monitor flags) | 267,912 | 4,741,518 |
+| 2026-12-16 | AP depth review fixes (builder, resumed; counted in full) | 522,763 | 5,264,281 |
+| 2026-12-16 | Bio/APES/Psych depth review (BLOCK: whole animals, realistic counts, a/an, neuron labels) | 261,285 | 5,525,566 |
+| 2026-12-16 | AP depth targeted recheck (PASS; resumed, counted in full) | 258,933 | 5,784,499 |
+| 2026-12-16 | NREMT depth review fixes (builder, resumed; counted in full) | 517,918 | 6,302,417 |
+| 2026-12-16 | arrow pusher depth builder (1,601 problems over 28 types; SN1 99) | 625,303 | 6,927,720 |
+
+Batch 3 (owner said go, 2026-12-17): budget 6,000,000 agent tokens, stop line 5,200,000.
+
+| Date | Agent (task) | Tokens | Batch 3 total |
+|---|---|---|---|
