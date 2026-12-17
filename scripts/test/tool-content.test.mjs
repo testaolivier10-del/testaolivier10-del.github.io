@@ -1432,6 +1432,40 @@ test('arrow pusher range: the regiochemistry the engine cannot see (Markovnikov,
   for(const { m, path } of ofType('eas')){ const st = path[1].st, meta = /directs meta/.test(m.take || ''); assert.ok(C.findBond(st, meta ? 'r5' : 'r4', 'e'), m.id); }
 });
 
+test('arrow pusher range: the ochem review fixes (2026-12-17): no species on another, isobutyl not SN2 with a strong base, branches written outward', () => {
+  const s = apModel(), M = s.OchemArrowModel, C = s.OchemChem;
+  // every state of every problem (every SN1 and aldol condensation state included): atoms of two species never touch
+  const seen = {};
+  for(const m of M.allMechs().filter(x => x.typeId)){
+    M.pathOf(m).forEach((p, si) => {
+      const st = p.st, frag = {};
+      C.fragments(st).forEach((f, i) => f.forEach(k => { frag[k] = i; }));
+      const keys = Object.keys(st.atoms);
+      for(let a = 0; a < keys.length; a++) for(let b = a + 1; b < keys.length; b++){
+        if(frag[keys[a]] === frag[keys[b]]) continue;
+        const x = st.atoms[keys[a]], y = st.atoms[keys[b]];
+        assert.ok(Math.hypot(x.x - y.x, x.y - y.y) >= (x.r || 14) + (y.r || 14), `${m.id} state ${si}: ${keys[a]} of one species touches ${keys[b]} of another`);
+      }
+      seen[m.typeId] = (seen[m.typeId] || 0) + 1;
+    });
+  }
+  assert.ok(seen.sn1 >= 99 * 4 && seen['aldol-condensation'] >= 30 * 3, `SN1 ${seen.sn1} and aldol condensation ${seen['aldol-condensation']} states checked`);
+  // a primary halide branched at Cβ (isobutyl) gives mostly E2 with HO⁻ or an alkoxide; it keeps the weakly basic nucleophiles
+  const sn2 = M.typeById('sn2').examples.map(id => M.mechById(id).names[0]), ibu = sn2.filter(n => /^\(CH₃\)₂CHCH₂(Cl|Br|I) \+ /.test(n));
+  assert.ok(!ibu.some(n => /\+ (HO|CH₃O|CH₃CH₂O|\(CH₃\)₃CO|HC≡C)⁻$/.test(n)), ibu.filter(n => /O⁻$|C⁻$/.test(n)).join(', '));
+  for(const nu of ['I⁻', 'CN⁻', 'N₃⁻', 'HS⁻', 'CH₃S⁻']) assert.ok(ibu.some(n => n.endsWith('+ ' + nu)), `isobutyl + ${nu} missing`);
+  // a group in brackets is written from the carbon it hangs on outward, equal groups merged: (OCOCH₂CH₃), (CH₂CH₃), (CH₃)₂
+  for(const m of M.allMechs()) for(const n of m.names){
+    assert.ok(!/\((OCO)?CH₃CH₂(CH₂)?\)(?![₂₃])/.test(n), `${m.id}: "${n}" writes a branch from its far end`);
+    assert.ok(!/\(CH₃\)\(CH₃\)/.test(n), `${m.id}: "${n}" does not merge two methyls`);
+  }
+  // 2-bromopropane's ionization stays in Explore, out of the Practice decks; phenol is not nitrated by mixed acid
+  const sn1 = M.typeById('sn1');
+  assert.ok(sn1.examples.includes('sn1-secondary') && !M.practiceOf(sn1).includes('sn1-secondary'));
+  assert.equal(M.practiceOf(sn1).length, sn1.examples.length - 1);
+  assert.ok(!M.typeById('eas').examples.some(id => /^C₆H₅OH \+ NO₂⁺/.test(M.mechById(id).names[0])), 'phenol with NO₂⁺');
+});
+
 test('arrow pusher v2: HBr adds Markovnikov by default; grabbing the other end gives the primary cation, with its note', () => {
   const s = apModel(), M = s.OchemArrowModel, C = s.OchemChem;
   const st = M.startOf('propene-hbr');

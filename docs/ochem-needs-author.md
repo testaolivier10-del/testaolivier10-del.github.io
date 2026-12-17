@@ -1263,28 +1263,33 @@ look at; each is said in the tool where it applies:
 - **Status:** decided for the owner; sources in the brief's Accuracy list.
 
 ### ap-depth: a pool per mechanism type (2026-12-16, `docs/tools-v2-arrow-pusher-brief.md` "Depth")
-1,601 problems, 19 to 240 per type, made from wider tables by rules in `ochem/assets/tools/arrow-pusher-mechs.js`.
-Points a chemist may want to look at:
-- **Secondary SN2.** Isopropyl and sec-butyl halides do SN2 only with I⁻, Br⁻, CN⁻, N₃⁻, HS⁻, CH₃S⁻ (good
-  nucleophiles, weak bases; polar aprotic solvent implied, not drawn). Cyanide is the most basic of these; some
-  courses would expect some E2 with it.
+1,591 problems, 19 to 231 per type, made from wider tables by rules in `ochem/assets/tools/arrow-pusher-mechs.js`.
+The ochem accuracy review (2026-12-17) answered each point from the textbooks:
+- **Secondary SN2.** Isopropyl and sec-butyl halides do SN2 only with I⁻, Br⁻, CN⁻, N₃⁻, HS⁻, CH₃S⁻ (polar aprotic
+  solvent implied, not drawn). Review: NaCN in DMSO on a 2° halide gives mainly SN2 (Wade, Klein). Kept.
+- **Isobutyl (β branched primary) halides** do SN2 only with the same weakly basic nucleophiles: with HO⁻ or an
+  alkoxide they give mostly E2 (isobutyl bromide and ethoxide, about 60% 2-methylpropene; Solomons, Wade). Fixed
+  2026-12-17 (`sn2ok`).
 - **Cyanide as a Michael donor** (1,4 to methyl vinyl ketone, ethyl vinyl ketone, pent-3-en-2-one, mesityl oxide,
-  methyl acrylate; never to an aldehyde, which takes it 1,2). Kept from the first round; the sources read for this
-  round name thiolates, amines and enolates as Michael donors, not cyanide.
-- **Isopropyl cation for Friedel–Crafts** (from 2-propanol in H₂SO₄): a secondary cation; drawn as the electrophile as
-  textbooks draw it. Halobenzenes are only nitrated (Friedel–Crafts works on them; left out to keep to clear cases).
-- **Hemiketals from ketones** (acetone, butanone, cyclohexanone with an alcohol in acid): the mechanism is right; the
-  equilibrium lies on the ketone's side.
-- **Acetone with formaldehyde** (crossed aldol): real (4-hydroxy-2-butanone), though formaldehyde can add more than once.
-- **1-Phenylethyl SN1 and E1** (a secondary benzylic cation): OpenStax treats a secondary benzylic substrate as SN1.
-  The "2° C⁺: borderline" note is not shown for a benzylic or allylic cation.
-- **Ring E1 and dehydration:** the H is taken from a ring carbon (the endocyclic alkene, Zaitsev); for
-  1-ethylcyclohexyl the exocyclic ethylidene alkene is also trisubstituted; the endocyclic one is drawn.
-- **Proton sources simplified:** after LiAlH₄ or a Grignard reagent opens an epoxide (or adds to C=O) the alkoxide is
-  protonated by water or H₃O⁺ added afterward, drawn in the same picture.
+  methyl acrylate; never to an aldehyde, which takes it 1,2). Review: real (hydrocyanation of methyl vinyl ketone and
+  mesityl oxide). Kept; "conjugate addition" is the exact word for cyanide.
+- **Isopropyl cation for Friedel–Crafts** (from 2-propanol in H₂SO₄): drawn as textbooks draw it. Halobenzenes are
+  only nitrated (they do alkylate; leaving them out is optional). Kept.
+- **Phenol nitration:** left out (2026-12-17). Textbooks nitrate phenol with dilute HNO₃ alone; mixed acid oxidizes it.
+- **Hemiketals from ketones:** the mechanism is right; the equilibrium lies on the ketone's side. Fine as practice.
+- **Acetone with formaldehyde** (crossed aldol): right (4-hydroxy-2-butanone); a second addition is a side issue.
+- **1-Phenylethyl SN1 and E1** (a secondary benzylic cation): right (OpenStax, Klein). The "2° C⁺: borderline" note is
+  not shown for a benzylic or allylic cation. 2-Bromopropane's ionization (`sn1-secondary`, the borderline case) is
+  kept for Explore and Any molecule, out of the Practice decks.
+- **Ring E1 and dehydration:** the endocyclic, more substituted alkene is the textbook answer, also for
+  1-ethylcyclohexyl.
+- **Proton sources simplified:** after LiAlH₄, a Grignard reagent or an acetylide opens an epoxide (or adds to C=O)
+  the alkoxide is protonated by water or H₃O⁺ added in a second step; water would destroy these reagents (acetylide's
+  conjugate acid has pKa 25 against water's 15.7). The water is drawn from the start so the proton has a source; the
+  problem's take and the type's "?" say it comes in a second step. Review: acceptable as stated.
 - **Left out because of the drawing:** tosylate leaving groups, Hofmann E2 of 1-methylcyclohexyl halides, allylic SN1
-  (two products), vinylcyclohexane rearrangement, cyclopentanone enolates.
-- **Status:** decided for the owner; sources in the brief's "Sources for the new substrate classes".
+  (two products), vinylcyclohexane rearrangement, cyclopentanone enolates. Review: fine.
+- **Status:** reviewed 2026-12-17; decided for the owner; sources in the brief's "Sources for the new substrate classes".
 
 ### ap-v2-e2: E2 without a base
 `e2-butane` (Any molecule, and the Reaction Predictor's "Draw the E2" link) has no base drawn, as before: the old nudge

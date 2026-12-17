@@ -485,8 +485,8 @@ just breadth").
 | Type | Problems | What varies |
 | --- | ---: | --- |
 | Proton transfer | 136 | 15 bases × 16 acids, every pair that runs forward by at least 2 pKa units |
-| SN2 | 240 | methyl; ethyl, propyl, butyl, isobutyl, benzyl, allyl; isopropyl and sec-butyl (weakly basic nucleophiles only) × Cl, Br, I × 12 nucleophiles by rule |
-| SN1 | 99 | 11 substrates (tert-butyl, tert-amyl, 3-methyl-3-pentyl, triethylmethyl, 2-methyl-2-pentyl, 2,3-dimethyl-2-butyl, 1-methylcyclohexyl, 1-methylcyclopentyl, 1-ethylcyclohexyl, cumyl, 1-phenylethyl) × Cl, Br, I × water, methanol, ethanol |
+| SN2 | 231 | methyl; ethyl, propyl, butyl, benzyl, allyl; isobutyl, isopropyl and sec-butyl (weakly basic nucleophiles only) × Cl, Br, I × 12 nucleophiles by rule |
+| SN1 | 99 (+ the Explore only lead) | 11 substrates (tert-butyl, tert-amyl, 3-methyl-3-pentyl, triethylmethyl, 2-methyl-2-pentyl, 2,3-dimethyl-2-butyl, 1-methylcyclohexyl, 1-methylcyclopentyl, 1-ethylcyclohexyl, cumyl, 1-phenylethyl) × Cl, Br, I × water, methanol, ethanol |
 | E2 | 150 | 22 substrates and orientations (Zaitsev and Hofmann pairs, cyclohexyl, 1-methylcyclohexyl) × Cl, Br, I × the bases their rule allows |
 | E1 | 99 | the 11 SN1 substrates × Cl, Br, I × water, methanol, ethanol (Zaitsev; in a ring the C=C inside it) |
 | Dehydration | 36 | the 11 plus cyclohexanol × H₃O⁺, H₂SO₄, H₃PO₄ |
@@ -510,14 +510,14 @@ just breadth").
 | Aldol condensation | 30 | the same 15 pairs × HO⁻, CH₃CH₂O⁻ |
 | Claisen | 24 | 4 esters × methyl or ethyl (with its alkoxide) × self, benzoate, formate |
 | Michael addition | 33 | 7 acceptors (enones, enals, an acrylate, mesityl oxide, cinnamaldehyde) × 2 thiolates, CN⁻, malonate, acetoacetate |
-| Aromatic (EAS) | 29 | 16 rings nitrated (6 meta directors, attacked meta), alkylation of 7 neutral or activated rings by the tert-butyl and isopropyl cations |
+| Aromatic (EAS) | 28 | 15 rings nitrated (6 meta directors, attacked meta; not phenol), alkylation of 7 neutral or activated rings by the tert-butyl and isopropyl cations |
 | Diels–Alder | 35 | 5 dienes (butadiene, 2,3-dimethyl, isoprene, piperylene, 2-methoxy) × 7 dienophiles |
-| **All** | **1,601** | plus the 5 curated mechanisms that lead their types |
+| **All** | **1,591** | plus the 5 curated mechanisms that lead their types |
 
 Why some pools are under 30:
 - **Hydration (19):** the reagent is fixed (water and acid); every alkene that gives one Markovnikov alcohol without a
   rearrangement and that the board can draw is in.
-- **Rearrangement (24), HX + alkyne (24), Halogenation (24), Claisen (24), Epoxide, acid (28), EAS (29):** the
+- **Rearrangement (24), HX + alkyne (24), Halogenation (24), Claisen (24), Epoxide, acid (28), EAS (28):** the
   chemistry, not the drawing: few alkenes have exactly one shift to a more stable cation and no competing one
   (3,3-dimethyl-1-pentene could shift methyl or ethyl); HX adds cleanly only to terminal or symmetrical alkynes; X₂ has
   two halogens that add cleanly; a Claisen needs an ester with two α H and a partner without competing enolates; acid
@@ -576,5 +576,30 @@ Why some pools are under 30:
 - `check-tool-use` with a local copy of its list holding the arrow pusher, and as committed: pass.
   `build-tool-pages --check`, `check-weight` (mechs 32.8 of 37 KB), `check-site`: pass.
 
+### Ochem accuracy review (2026-12-17) and its fixes
+Review: `/home/claude/review-arrow/REVIEW.md` (not in the repo; the first ochem review of the library, verdict BLOCK on
+four small items). Fixed:
+- **Anhydride names:** the leaving group is written from the carbonyl carbon outward, `(OCOCH₂CH₃)`, not
+  `(OCOCH₃CH₂)`. `center()` now writes every bracketed group that way (`br()`: (CH₂CH₃), (CH₂CH₂CH₃), CH(CH₃)₂,
+  C(CH₃)₃) and merges equal groups: `CH₃CH(CH₂CH₃)OH`, `CH₃CH₂C(CH₃)₂OH`, `(CH₃CH₂)₂C(CH₃)OH`, `C₆H₁₀(CH₂CH₃)OH`.
+- **Isobutyl halides with HO⁻, CH₃O⁻, CH₃CH₂O⁻ are not SN2** (β branched: mostly E2; isobutyl bromide with ethoxide
+  gives about 60% 2-methylpropene, Solomons and Wade). `sn2ok` applies `S.branched` to these bases as it did to
+  acetylide; isobutyl keeps I⁻, Br⁻, CN⁻, N₃⁻, HS⁻, CH₃S⁻ and the other weak bases. SN2 240 to 231.
+- **SN1 with an ethyl on the cation** (tert-amyl, 3-methyl-3-pentyl, triethylmethyl, 1-ethylcyclohexyl; 36 problems):
+  the attacking solvent waits at (118, 178) instead of (106, 150), clear of the ethyl's CH₃ at (94, 124).
+- **Aldol condensation with an acetophenone donor and ethoxide** (3 problems): the base waits at (222, 234) with its
+  chain turned left, out of the phenyl ring.
+- Should fixes: `sn1-secondary` (2-bromopropane, ionization only) is `exploreOnly`: in Explore and Any molecule, out of
+  SN1 Practice and Mixed (`practiceOf` in arrow-pusher.js); the acyl amine waits lower right (204, 198) for an ethyl or
+  propyl acyl group, so the board's names stay apart; phenol is no longer nitrated (dilute HNO₃ alone in textbooks,
+  mixed acid oxidizes it; EAS 29 to 28); the water after LiAlH₄, a Grignard reagent or an acetylide is said to be added
+  in a second step (the problem's take and the type's ?), still drawn from the start so the proton has a source;
+  isopropanol on styrene oxide (acid opening) turned down, clear of the ring.
+- New test (tool-content): in every state of every problem no atom of one species is within the two radii of an atom
+  of another (every SN1 and aldol condensation state included); isobutyl SN2 only with weak bases; no bracketed group
+  written from its far end and no unmerged (CH₃)(CH₃); sn1-secondary out of Practice; no phenol nitration.
+- Checks: tool-content 52 pass; ochem tests and tool-use pass; sweep `--all` at 390 and 1440, light and dark, and the
+  resonance sweep at 390: see the log below. check-site and check-weight pass.
+
 ### Left (depth)
-- The ochem accuracy review of the library (first round and this one) and the independent tools v2 review.
+- The independent tools v2 review.

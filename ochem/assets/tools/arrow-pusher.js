@@ -541,9 +541,11 @@
   }
   function speciesOf(st){ return C.fragments(st).map(function(f){ return C.formula(st, f); }); }
 
+  // a type's Practice problems: its examples but those kept for Explore (t.exploreOnly)
+  function practiceOf(t){ var x = t.exploreOnly || []; return t.examples.filter(function(id){ return x.indexOf(id) < 0; }); }
   window.OchemArrowModel = { MECHS: MECHS, GROUPS: GROUPS, startOf: startOf, applyArrows: applyArrows, outcome: outcome, completion: completion,
     relax: relax, stepTo: stepTo, pathOf: pathOf, piecesOf: piecesOf, plausibility: plausibility, moveWord: moveWord, sameStructure: sameStructure,
-    arrowsOf: arrowsOf, speciesOf: speciesOf, bondLen: bondLen, TYPES: TYPES, mechById: mechById, typeById: typeById, allMechs: allMechs };
+    arrowsOf: arrowsOf, speciesOf: speciesOf, bondLen: bondLen, TYPES: TYPES, mechById: mechById, typeById: typeById, allMechs: allMechs, practiceOf: practiceOf };
 
   /* ====================================================================== */
   /* Check yourself (the old quiz, unchanged: slug arrow-pusher, ids "<molecule>:fc:<atom>" and ":ec:")       */
@@ -1728,8 +1730,8 @@
      id. Mixed picks a type first, then one of its problems, so a type with many problems (SN2) does not crowd out the
      rest; a new problem is never the one just shown. */
   function poolOf(pool){
-    if(!pool || pool === 'mix') return TYPES.reduce(function(a, t){ return a.concat(t.examples); }, []);
-    if(pool.indexOf('type:') === 0){ var t = typeById(pool.slice(5)); return t ? t.examples.slice() : []; }
+    if(!pool || pool === 'mix') return TYPES.reduce(function(a, t){ return a.concat(practiceOf(t)); }, []);
+    if(pool.indexOf('type:') === 0){ var t = typeById(pool.slice(5)); return t ? practiceOf(t) : []; }
     return [pool];
   }
   function pickOne(list, not){ var l = list.filter(function(x){ return x !== not; }); if(!l.length) l = list; return l[Math.floor(Math.random() * l.length)]; }
@@ -1739,7 +1741,7 @@
   function deal(t, now){
     var d = decks[t.id];
     if(!d || !d.length){
-      d = decks[t.id] = t.examples.slice();
+      d = decks[t.id] = practiceOf(t);
       for(var i = d.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), x = d[i]; d[i] = d[j]; d[j] = x; }
       var k = d.indexOf(now); if(k >= 0 && d.length > 1){ d.splice(k, 1); d.unshift(now); }
     }
@@ -1747,7 +1749,7 @@
   }
   function drawFrom(pool){
     var now = chal.def ? chal.def.id : null, id;
-    if(!pool || pool === 'mix') id = deal(pickOne(TYPES.filter(function(x){ return x.examples.length; }), null), now);
+    if(!pool || pool === 'mix') id = deal(pickOne(TYPES.filter(function(x){ return practiceOf(x).length; }), null), now);
     else if(pool.indexOf('type:') === 0){ var t = typeById(pool.slice(5)); if(!t) return null; id = deal(t, now); }
     else { var c = CHALLENGES.filter(function(x){ return x.id === pool; })[0]; if(c) return c; id = pool; }
     return chalDef(mechById(id));
