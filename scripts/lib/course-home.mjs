@@ -151,7 +151,7 @@ export function apHomeCtx(o) {
     sample,
     links: {
       btn2: 'learn.html', btn3: heroTool ? heroTool.href : 'tools.html',
-      toc: d.units.map(([, t]) => { const ch = byTitle(t); return ch && o.chapterBuilt(ch) ? `units/${ch.id}.html` : ''; }),
+      toc: d.units.map(([, t]) => { const ch = byTitle(t); return ch && o.chapterBuilt(ch) ? `${o.key === 'genetics' ? 'chapters' : 'units'}/${ch.id}.html` : ''; }),
       notes: 'learn.html',
       chips: d.notes.chips.map(([t]) => (t === 'Glossary' ? 'glossary.html' : app(t) ? `${app(t).slug}.html` : '')),
       steps: [firstHref, 'practice.html', 'exams.html'],

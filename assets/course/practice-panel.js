@@ -11,16 +11,8 @@
                                    the bottom of the viewport while the card is on screen.
    The last mode and each mode's settings are kept on this device (localStorage levl_practice_v3_<course>).
 
-   Start runs the mode's existing engine with the settings in the URL and go=1 (the v2 contract, kept):
-     set     practice.html?go=1&from=&units=&topic=&practice=|core=&type=&diff=&level=&n=&timer=&expl= (AP® and
-             A&P: run here through window.<Glob>PracticeHook; ochem: from=&chapters=&topic=&tier=&type=&n=;
-             NREMT: from=&area=&diff=&n=)
-     rev     AP® and A&P: practice.html?go=1&from=due&units=&topic=&n=; ochem review.html?go=1&chapter=&n=;
-             NREMT review.html?go=1&domain=&n=
-     fc      flashcards.html?go=1&deck=&kinds=&new= (ochem chapter=&scope=&types=; NREMT domain=&scope=&types=)
-     exam    exams.html?go=1&... (each course's own contract, docs/course-redesign-r4.md decision 5)
-     frq     frq.html?go=1&type=&unit= or frq/<id>.html      jus  justify.html?go=1&unit=&topic=&skill= or ?p=
-     cram    cram.html?date=&weeks=(&print=1)                cat  exams.html?go=1&exam=cat    scen scenario-sim.html
+   Start runs the mode's existing engine with the settings in the URL and go=1 (the v2 contract, kept; every
+   course's parameters are in docs/practice-panel-contracts.md).
    The timer for a question set is this file's (a clock over the running session that ends it when time is
    up); explanations at the end are the engine's (pp-defer hides feedback until the summary).
    Config: <script type="application/json" id="ppConfig"> (scripts/lib/practice-panel.mjs panelConfig). */
@@ -56,6 +48,8 @@
   /* ---------------------------------------------------------------- the course's data */
   var A = { ready: Promise.resolve() };
   var AP = fam === 'ap', ANP = fam === 'anp', BANK = AP || ANP;
+  /* A college course on the AP® engine (Genetics, C.ex3): chapters, and Organic Chemistry's three exams. */
+  var X3 = !!C.ex3, APX = AP && !X3, OEX = fam === 'ochem' || X3, NUM = ANP || X3;
   var CUR = {}, Core = null, META = (C.glob && W[C.glob + 'PracticeMeta']) || {};
   var UW = C.unitWord === 'Units' ? 'unit' : C.unitWord === 'Domains' ? 'domain' : 'chapter';
   if(BANK){
@@ -63,9 +57,9 @@
     var UNITS = (ANP ? CUR.chapters : CUR.units) || [], TOPICS = CUR.topics || [];
     var uOf = function(t){ return ANP ? t.chapter : t.unit; };
     A.units = function(){ var h = {}; TOPICS.forEach(function(t){ if(t.built && t.qn) h[uOf(t)] = 1; }); return UNITS.filter(function(u){ return h[u.id]; }).map(function(u){
-      return { id: u.id, chip: ANP ? String(u.n) : (u.part === 'course' ? String(u.n) : u.title), name: ANP ? u.n + '. ' + u.title : (u.part === 'course' ? 'Unit ' + u.n + ': ' : '') + u.title, short: ANP ? 'Chapter ' + u.n : (u.part === 'course' ? 'Unit ' + u.n : u.title), course: !ANP && u.part === 'course' };
+      return { id: u.id, n: u.n, chip: NUM ? String(u.n) : (u.part === 'course' ? String(u.n) : u.title), name: NUM ? u.n + '. ' + u.title : (u.part === 'course' ? 'Unit ' + u.n + ': ' : '') + u.title, short: NUM ? 'Chapter ' + u.n : (u.part === 'course' ? 'Unit ' + u.n : u.title), course: !ANP && u.part === 'course' };
     }); };
-    A.allUnits = function(){ return UNITS.map(function(u){ return { id: u.id, name: ANP ? u.n + '. ' + u.title : (u.part === 'course' ? 'Unit ' + u.n + ': ' : '') + u.title, short: ANP ? 'Chapter ' + u.n : (u.part === 'course' ? 'Unit ' + u.n : u.title) }; }); };
+    A.allUnits = function(){ return UNITS.map(function(u){ return { id: u.id, name: NUM ? u.n + '. ' + u.title : (u.part === 'course' ? 'Unit ' + u.n + ': ' : '') + u.title, short: NUM ? 'Chapter ' + u.n : (u.part === 'course' ? 'Unit ' + u.n : u.title) }; }); };
     A.topics = function(uids, all){ return TOPICS.filter(function(t){ return t.built && (all || t.qn) && (!uids.length || has(uids, uOf(t))); }).map(function(t){ return { id: t.id, unit: uOf(t), name: (t.ced ? t.ced + ' ' : (ANP && t.n ? t.n + '. ' : '')) + t.title, title: t.title }; }); };
     A.practices = function(){ return ANP ? (CUR.core || []).map(function(c){ return { id: c.id, name: c.name }; }) : (CUR.practices || []).map(function(p){ return { id: String(p.id), name: p.id + '. ' + p.name }; }); };
     A.qcount = function(){ return TOPICS.reduce(function(n, t){ return n + (t.built ? (t.qn || 0) : 0); }, 0); };
@@ -100,6 +94,8 @@
     A.missed = function(){ var m = readJson('nremt_exam100_missed', []); return Array.isArray(m) ? m.length : 0; };
     A.weak = function(){ return [1]; };
   }
+  /* Flagged questions, for Review's second source (owner 2026-12-12). */
+  A.flagged = function(){ if(BANK) return W.LevlFlags ? W.LevlFlags.count(C.course) : 0; var f = readJson(fam === 'ochem' ? 'ochem_flagged_v1' : 'nremt_exam100_flagged', []); return Array.isArray(f) ? f.length : Object.keys(f || {}).length; };
   /* New flashcards left today: the deck's daily allowance less the cards already introduced today (the
      schedulers' own store, { fresh: { day, n } }). */
   A.newToday = function(){
@@ -151,12 +147,14 @@
   /* ---------------------------------------------------------------- state */
   var MODES = [].map.call(root.querySelectorAll('.pp-tile'), function(t){ return t.getAttribute('data-mode'); });
   var EK0 = C.examKinds[0][0];
+  /* Settings > Studying (owner 2026-12-14, docs/settings.md): how a new question set starts. */
+  var PREF = {}; try{ PREF = JSON.parse(localStorage.getItem('levl_prefs_v1') || '{}') || {}; }catch(e){}
   function defaultsOf(m){
     if(m === 'set') return { from: 'new', units: [], topic: '', practice: '', qt: ANP ? [] : '', diff: fam === 'nremt' ? 'all' : '', level: '',
-      n: C.counts.indexOf(10) > -1 ? 10 : C.counts[0], timer: 'off', expl: 'each' };
-    if(m === 'rev') return { units: [], topic: '', n: 0 };
+      n: C.counts.indexOf(10) > -1 ? 10 : C.counts[0], timer: PREF.timer === 'pace' ? 'pace' : 'off', expl: PREF.expl === 'end' ? 'end' : 'each' };
+    if(m === 'rev') return { src: 'due', units: [], topic: '', n: 0 };
     if(m === 'fc') return { src: 'all', units: [], topic: '', nw: BANK ? 20 : 20, kinds: (C.kinds || []).map(function(k){ return k[0]; }) };
-    if(m === 'exam') return { ek: AP ? 'full' : EK0, units: [], n: AP ? 20 : ANP ? 20 : fam === 'ochem' ? 20 : 0, timing: 'std', qt: ANP ? [] : '', diff: fam === 'nremt' ? 'all' : '', practice: '', level: '' };
+    if(m === 'exam') return { ek: APX ? 'full' : EK0, units: [], n: AP ? 20 : ANP ? 20 : fam === 'ochem' ? 20 : 0, timing: 'std', qt: ANP ? [] : '', diff: fam === 'nremt' ? 'all' : '', practice: '', level: '' };
     if(m === 'frq') return { type: '', unit: '', id: '' };
     if(m === 'jus') return { skill: '', unit: '', topic: '', id: '' };
     if(m === 'cram') return { weeks: 3 };
@@ -168,9 +166,12 @@
     var saved = readJson(STORE, null);
     if(!saved || typeof saved !== 'object') return;
     if(has(MODES, saved.m)) S.m = saved.m;
+    // A newer choice in Settings wins over this course's remembered timer and explanations.
+    var stale = PREF.at && !(saved.at > PREF.at);
+    if(stale && saved.set){ delete saved.set.timer; delete saved.set.expl; }
     MODES.forEach(function(m){ var o = saved[m]; if(o && typeof o === 'object') Object.keys(S[m]).forEach(function(k){ if(o[k] !== undefined && typeof o[k] === typeof S[m][k] && Array.isArray(o[k]) === Array.isArray(S[m][k])) S[m][k] = o[k]; }); });
   })();
-  function save(){ try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
+  function save(){ S.at = Date.now(); try{ localStorage.setItem(STORE, JSON.stringify(S)); }catch(e){} }
   function readDate(){ var D = W.LevlExamDate, v = D && D.read ? D.read(C.course) : null; return /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : ''; }
 
   /* The settings in the address: the panel's own go=1 links and the old deep links other pages still make
@@ -235,7 +236,7 @@
     }
     if(m === 'exam'){
       var ek = s.ek;
-      if(AP){
+      if(APX){
         if(cell === 'units') return ek === 'unit' ? '' : 'Only for a unit test';
         if(cell === 'n') return ek === 'full' ? 'The full exam is fixed' : '';
         if(cell === 'timing') return '';
@@ -248,7 +249,7 @@
         if(cell === 'date') return '';
         return custom ? '' : 'Only for a custom exam';
       }
-      if(fam === 'ochem'){
+      if(OEX){
         if(cell === 'units') return ek === 'final' ? 'The final covers every chapter' : '';
         if(cell === 'n') return ek === 'final' ? 'The final is 50 questions' : '';
         return '';
@@ -268,12 +269,13 @@
     if(m === 'set') return fam === 'nremt' ? 'single' : 'multi';
     if(m === 'rev') return BANK ? 'multi' : 'single';
     if(m === 'fc') return BANK ? 'multi' : 'single';
-    if(m === 'exam') return ANP && s.ek === 'custom' ? 'multi' : fam === 'ochem' && s.ek === 'midterm' ? 'range' : 'single';
+    if(m === 'exam') return ANP && s.ek === 'custom' ? 'multi' : OEX && s.ek === 'midterm' ? 'range' : 'single';
     return 'single';
   }
   function setCounts(){ return C.counts; }
   function examCounts(){
     var ek = S.exam.ek;
+    if(X3) return ek === 'midterm' ? [30, 40] : ek === 'final' ? [50] : [20, 25];
     if(AP) return ek === 'mixed' ? [10, 20, 40, 60] : [5, 10, 20, 40, 0];
     if(ANP) return [10, 20, 40, 0];
     if(fam === 'ochem') return [10, 20, 30, 40, 60];
@@ -296,7 +298,7 @@
       if(um === 'single' && S[m].units.length > 1) S[m].units = S[m].units.slice(0, 1);
       if(S[m].topic !== undefined && S[m].topic && !A.topics(S[m].units).some(function(t){ return t.id === S[m].topic; })) S[m].topic = '';
     });
-    if(!C.examKinds.some(function(k){ return k[0] === ex.ek; })) ex.ek = AP ? 'full' : EK0;
+    if(!C.examKinds.some(function(k){ return k[0] === ex.ek; })) ex.ek = APX ? 'full' : EK0;
     var um = unitsMode('exam');
     if(um === 'single' && !why('exam', 'units') && !ex.units.length && A.units().length){
       var first = A.units().filter(function(u){ return !AP || u.course; })[0];
@@ -403,16 +405,19 @@
   function countChips(k, list, cur, off, allLabel){ return chips(k, list.map(function(n){ return [n, n ? String(n) : (allLabel || 'All')]; }), function(v){ return +v === cur; }, off); }
   function shareRow(m){
     var p = printState(m);
-    return '<div class="pp-share" role="group" aria-label="Share or print"><span class="pp-share-l">Share or print this ' + (m === 'exam' ? 'exam' : 'set') + '</span>' +
+    /* one button, options behind it (docs/design-pass-2026-12.md) */
+    return '<details class="pp-share"' + (shareOpen ? ' open' : '') + '><summary class="pp-share-l">Share or print this ' + (m === 'exam' ? 'exam' : 'set') + '</summary><div class="pp-share-in" role="group" aria-label="Share or print">' +
       '<a class="pp-chip" id="ppClass" href="https://classroom.google.com/" target="_blank" rel="noopener">' + ico(ICO.cls) + ' Google Classroom<span class="sr-only"> (opens in a new tab)</span></a>' +
       '<button type="button" class="pp-chip" id="ppCopy">' + ico(ICO.link) + ' Copy link</button>' +
       '<button type="button" class="pp-chip" id="ppPrint"' + (p.ok ? '' : ' disabled title="' + esc(p.why) + '"') + '>' + ico(ICO.print) + ' Worksheet</button>' +
       '<label class="pp-key"><input type="checkbox" id="ppKey"' + (p.ok ? '' : ' disabled') + (keyOn ? ' checked' : '') + '> Answer key on its own page</label>' +
-      '<span class="pp-share-n" id="ppShareN" aria-live="polite">' + (p.ok ? '' : esc(p.why)) + '</span></div>';
+      '<span class="pp-share-n" id="ppShareN" aria-live="polite">' + (p.ok ? '' : esc(p.why)) + '</span></div></details>';
   }
-  var keyOn = false;
+  var keyOn = false, shareOpen = false;
+  doc.addEventListener('toggle', function(e){ if(e.target && e.target.classList && e.target.classList.contains('pp-share')) shareOpen = e.target.open; }, true);
   function printState(m){
     if(!C.print) return { ok: false, why: 'Worksheets are not available for this course yet' };
+    if(m === 'exam' && X3) return { ok: false, why: 'An exam is not printed; a practice set is' };
     if(m === 'exam' && S.exam.ek === 'full') return { ok: false, why: 'The full exam is not printed; a unit test or mixed set is' };
     return { ok: true, why: '' };
   }
@@ -439,10 +444,12 @@
     }
     if(m === 'rev'){
       var due = A.due();
-      h += cell('from', 'Questions from', '', '<div class="pp-chips">' + chip('rsrc', 'due', 'Due for review · ' + fmt(due), true, false) + '</div>', 'Each comes back right before you would forget it');
+      var fl = s.src === 'flag';
+      h += cell('from', 'Questions from', '', '<div class="pp-chips">' + chip('rsrc', 'due', 'Due for review · ' + fmt(due), !fl, false) + chip('rsrc', 'flag', 'Flagged · ' + fmt(A.flagged()), fl, false) + '</div>', fl ? 'Questions you flagged; they stay until you unflag them' : 'Each comes back right before you would forget it');
+      if(fl && !BANK){ h += cell('units', 'Questions', '', '<p class="pp-why">Every question you flagged, in the order you flagged them</p>'); return col(m, h); }
       h += cell('units', C.unitWord === 'Units' ? 'Unit' : C.unitWord === 'Domains' ? 'Domain' : 'Chapter', '', unitPicker(m, false));
       w = why(m, 'topic'); h += cell('topic', 'Topic', w, BANK ? topicPicker(m, !!w) : select('topic', 'Topic', [{ v: '', t: 'Every topic' }], '', true));
-      h += cell('n', 'How many', '', chips('n', [[0, 'All ' + fmt(due) + ' due'], [10, '10'], [20, '20']], function(v){ return +v === s.n; }, false));
+      h += cell('n', 'How many', '', chips('n', [[0, fl ? 'All ' + fmt(A.flagged()) + ' flagged' : 'All ' + fmt(due) + ' due'], [10, '10'], [20, '20']], function(v){ return +v === s.n; }, false));
       return col(m, h);
     }
     if(m === 'fc'){
@@ -460,7 +467,7 @@
       w = why(m, 'units'); h += cell('units', C.unitWord === 'Units' ? 'Unit' : C.unitWord === 'Domains' ? 'Domain' : 'Chapter', w, w && unitsMode(m) === 'single' ? select('units', 'Unit', [{ v: '', t: 'Every ' + UW }], '', true) : unitPicker(m, !!w, ANP ? 'Every chapter' : '', unitsMode(m) === 'single'));
       w = why(m, 'timing'); h += cell('timing', 'Timing', w, chips('timing', TIMINGS, function(v){ return !w && s.timing === v; }, !!w));
       w = why(m, 'n'); h += cell('n', 'How many', w, countChips('n', examCounts(), w && examCounts().length > 1 ? -1 : s.n, !!w));
-      if(AP){
+      if(APX){
         w = why(m, 'type'); h += cell('type', 'Question type', w, pick('qt', 'Question type', qtypes(), s.qt, !!w));
         h += cell('diff', 'Difficulty', w, pick('diff', 'Difficulty', diffs(), s.diff, !!w));
         if(C.practice) h += cell('practice', C.practice, w, select('practice', C.practice, [{ v: '', t: 'Every ' + C.practice.toLowerCase() }].concat(A.practices().map(function(p){ return { v: p.id, t: p.name }; })), s.practice, !!w));
@@ -472,10 +479,9 @@
       } else if(fam === 'nremt'){
         h += cell('diff', 'Difficulty', '', pick('diff', 'Difficulty', diffs(), s.diff, false));
       }
-      if(!C.cram) h += cell('date', 'Exam date', '', '<input type="date" class="pp-sel" data-k="date" value="' + esc(readDate()) + '" aria-label="Exam date">', 'Optional. Used for your pacing.');
+      h += cell('date', 'Exam date', '', '<input type="date" class="pp-sel" data-k="date" value="' + esc(readDate()) + '" aria-label="Exam date">', 'Optional. Used for your pacing.');
       return col(m, h) +
-        '<details class="pp-info"><summary>What&rsquo;s in the full exam</summary><p>' + esc(C.exam || '') + '</p></details>' +
-        (C.cram ? '<p class="pp-cram">Close to exam day? <a href="cram.html">Make a day by day cram plan</a></p>' : '');
+        '<details class="pp-info"><summary>What&rsquo;s in the full exam</summary><p>' + esc(C.exam || '') + '</p></details>';
     }
     if(m === 'frq'){
       if(!frqData) loadFrq();
@@ -485,7 +491,7 @@
       var us = []; list.forEach(function(f){ (f.units || []).forEach(function(u){ if(!has(us, u)) us.push(u); }); });
       var names = A.allUnits ? A.allUnits() : [];
       us.sort(function(a, b){ return names.findIndex(function(x){ return x.id === a; }) - names.findIndex(function(x){ return x.id === b; }); });
-      h += cell('unit', 'Unit', '', select('unit', 'Unit', [{ v: '', t: 'Every unit' }].concat(us.map(function(u){ var n = names.filter(function(x){ return x.id === u; })[0]; return { v: u, t: n ? n.name : u }; })), s.unit, !frqData));
+      h += cell('unit', UW === 'chapter' ? 'Chapter' : 'Unit', '', select('unit', 'Unit', [{ v: '', t: 'Every ' + UW }].concat(us.map(function(u){ var n = names.filter(function(x){ return x.id === u; })[0]; return { v: u, t: n ? n.name : u }; })), s.unit, !frqData));
       var pool = frqMatches(), sc = K.scores ? safe(K.scores) : {};
       w = why(m, 'id');
       h += cell('id', 'Question', w, select('id', 'Question', [{ v: '', t: frqData ? 'Next unanswered' : 'Loading the questions…' }].concat(pool.map(function(f){ var r = sc[f.id]; return { v: f.id, t: f.title + (r ? ' (best ' + r.best + '/' + r.of + ')' : '') }; })), s.id, !frqData || !!w));
@@ -498,7 +504,7 @@
       var ju = []; ((jusData && jusData.prompts) || []).forEach(function(p){ if(!has(ju, p.unit)) ju.push(p.unit); });
       var jn = A.allUnits ? A.allUnits() : [];
       ju.sort(function(a, b){ return jn.findIndex(function(x){ return x.id === a; }) - jn.findIndex(function(x){ return x.id === b; }); });
-      h += cell('unit', 'Unit', '', select('unit', 'Unit', [{ v: '', t: 'Every unit' }].concat(ju.map(function(u){ var n = jn.filter(function(x){ return x.id === u; })[0]; return { v: u, t: n ? n.name : u }; })), s.unit, !jusData));
+      h += cell('unit', UW === 'chapter' ? 'Chapter' : 'Unit', '', select('unit', 'Unit', [{ v: '', t: 'Every ' + UW }].concat(ju.map(function(u){ var n = jn.filter(function(x){ return x.id === u; })[0]; return { v: u, t: n ? n.name : u }; })), s.unit, !jusData));
       var tps = []; ((jusData && jusData.prompts) || []).forEach(function(p){ if((!s.unit || p.unit === s.unit) && !has(tps, p.topic)) tps.push(p.topic); });
       var tn = A.topics([], true);
       h += cell('topic', 'Topic', '', select('topic', 'Topic', [{ v: '', t: 'Every topic' }].concat(tps.map(function(t){ var x = tn.filter(function(y){ return y.id === t; })[0]; return { v: t, t: x ? x.name : t }; })), s.topic, !jusData));
@@ -592,8 +598,13 @@
     }
     if(m === 'rev'){
       var due = A.due(), href2;
+      if(s.src === 'flag'){
+        var nf = A.flagged();
+        href2 = BANK ? 'practice.html' + query({ go: 1, from: 'flagged', units: s.units.join(','), topic: s.topic, n: s.n }) : 'practice.html' + query(fam === 'ochem' ? { mode: 'flagged' } : { go: 1, from: 'flagged' });
+        return { title: nf ? (s.n && s.n < nf ? s.n + ' of your ' + fmt(nf) : fmt(nf)) + ' flagged questions' : 'Nothing is flagged', line: nf ? 'Every question you flagged, with the answer and explanation after each one.' : 'Flag a question in any session to come back to it here.', cta: 'Start review', href: href2, off: !nf };
+      }
       if(BANK) href2 = 'practice.html' + query({ go: 1, from: 'due', units: s.units.join(','), topic: s.topic, n: s.n });
-      else href2 = 'review.html' + query(fam === 'ochem' ? { go: 1, chapter: s.units[0] || '', n: s.n || '' } : { go: 1, domain: s.units[0] || '', n: s.n || '' });
+      else href2 = fam === 'ochem' ? 'practice.html' + query({ go: 1, from: 'due', chapter: s.units[0] || '', n: s.n || '' }) : 'practice.html' + query({ go: 1, from: 'due', domain: s.units[0] || '', n: s.n || '' });
       var t2 = s.n ? s.n + ' review questions' : 'All ' + fmt(due) + ' due questions';
       var scope = s.units.length || s.topic ? 'From ' + where(s) + '. ' : '';
       return { title: due ? t2 : 'Nothing is due right now', line: due ? scope + 'Each comes back right before you would forget it.' : 'Questions you answer come back here when they are due.', cta: 'Start review', href: href2, off: !due };
@@ -619,7 +630,7 @@
     }
     if(m === 'exam'){
       var ek = s.ek, tm = TIMING_TXT[s.timing], ff = filters(s, AP);
-      if(AP){
+      if(APX){
         var tt = ek === 'full' ? 'Full practice exam' : ek === 'unit' ? unitName(s.units[0]).replace(/:.*/, '') + ' test' : 'Mixed timed set';
         var ln2 = ek === 'full' ? C.exam : ek === 'unit' ? (s.n ? plural(s.n, 'question') : 'Every question') + ' from ' + unitName(s.units[0]) : plural(s.n, 'question') + ' from every unit';
         return { title: tt, line: [ln2].concat(ek === 'full' ? [] : ff).concat([tm]).join(' · '), cta: 'Start the exam',
@@ -634,7 +645,7 @@
           href: 'exams.html' + query({ go: 1, mode: mode, chapter: ek === 'unit' || ek === 'system' ? s.units[0] : '', course: mode === 'final' ? (ek === 'finalI' ? 'I' : 'II') : '',
             chapters: custom ? s.units.join(',') : '', types: custom ? s.qt.join(',') : '', levels: custom ? s.level : '', diffs: custom ? s.diff : '', len: custom ? String(s.n) : '', timing: ek === 'unit' ? '' : timing(s.timing) }) };
       }
-      if(fam === 'ochem'){
+      if(OEX){
         var r = range(s.units);
         var t4 = ek === 'chapter' ? 'Chapter test: ' + unitName(s.units[0]) : ek === 'midterm' ? 'Midterm: chapters ' + r[0] + (r[1] > r[0] ? ' to ' + r[1] : '') : 'Cumulative final';
         return { title: t4, line: (ek === 'final' ? '50 questions from every chapter' : plural(s.n, 'question') + ' from ' + (ek === 'midterm' ? 'chapters ' + r[0] + ' to ' + r[1] : unitName(s.units[0]))) + ' · ' + tm, cta: 'Start the exam',
@@ -693,6 +704,7 @@
     var ids = null, order = null, weakT = null, studied = null, mode = 'build';
     if(s.from === 'due'){ var q = Core.reviewQueue(), rank = {}; q.forEach(function(id, i){ rank[id] = i; }); ids = rank; order = function(steps){ return steps.slice().sort(function(a, b){ return first(a) - first(b); }); function first(b){ return Math.min.apply(null, b.items.map(function(x){ return x.id in rank ? rank[x.id] : 1e9; })); } }; }
     else if(s.from === 'missed'){ ids = {}; Core.missed().forEach(function(id){ ids[id] = 1; }); mode = 'missed'; }
+    else if(s.from === 'flagged'){ ids = {}; (W.LevlFlags ? W.LevlFlags.list(C.course) : []).forEach(function(id){ ids[id] = 1; }); }
     else if(s.from === 'weak'){ weakT = {}; A.weak().forEach(function(x){ weakT[x.id] = 1; }); if(ANP && Core.weakestCore) Core.weakestCore(2).filter(function(x){ return x.value < 0.8; }).forEach(function(x){ weakT['core:' + x.id] = 1; }); }
     else if(s.from === 'studied'){ studied = {}; A.studied().forEach(function(t){ studied[t] = 1; }); }
     var units = s.units, topic = s.topic, prac = s.practice;
@@ -713,18 +725,18 @@
       }
       return true;
     };
-    return { pick: pick, count: s.n, mode: mode, order: order, label: label, defer: s.expl === 'end' };
+    return { pick: pick, count: s.n, mode: mode, order: order, label: label, defer: s.expl === 'end', only: s.from === 'flagged' };
   }
   /* go=1 on practice.html: run it as soon as the engine has its index. */
   function goRun(){
     wrap.classList.add('is-go');
     var s = parseSet(URLP, defaultsOf('set'));
-    if(URLP.get('from') === 'due') s.from = 'due';
+    if(/^(due|flagged)$/.test(URLP.get('from'))) s.from = URLP.get('from');
     hook().then(function(H){
       // A link with topics= is a teacher's assignment: the panel's own summary does not describe it.
       var label = s.topics.length ? (s.from === 'missed' ? 'Assigned review' : 'Assigned practice' + (s.n ? ' · ' + s.n + ' questions' : '')) : current ? current.title + ' · ' + current.line : 'Practice';
       var ok = H.run(runOpts(s, H, label));
-      if(!ok){ wrap.classList.remove('is-go'); H.setup(); clean(); note(s.from === 'missed' ? 'Nothing to redo right now: you have no missed questions here.' : 'No questions match those settings yet. Loosen one of them.'); }
+      if(!ok){ wrap.classList.remove('is-go'); H.setup(); clean(); note(s.from === 'flagged' ? 'Nothing is flagged here yet.' : s.from === 'missed' ? 'Nothing to redo right now: you have no missed questions here.' : 'No questions match those settings yet. Loosen one of them.'); }
       else startClock();
     });
   }
@@ -817,7 +829,7 @@
     if(k === 'qt' && ANP) s.qt = v === '' ? [] : has(s.qt, v) ? s.qt.filter(function(x){ return x !== v; }) : s.qt.concat(v);
     else if(k === 'kinds'){ s.kinds = has(s.kinds, v) ? s.kinds.filter(function(x){ return x !== v; }) : s.kinds.concat(v); if(!s.kinds.length) s.kinds = [v]; }
     else if(k === 'n' || k === 'nw' || k === 'weeks') s[k] = +v;
-    else if(k === 'rsrc') return;
+    else if(k === 'rsrc'){ s.src = v; if(v === 'flag' && !BANK){ s.units = []; s.topic = ''; } }
     else if(k === 'ek'){ s.ek = v; s.units = []; s.n = AP && v === 'unit' ? 0 : 20; }
     else if(k === 'timer'){ s.timer = v; if(v !== 'off' && s.expl === 'each' && BANK) s.expl = 'end'; }   // as the mockup: a timer explains at the end
     else s[k] = v;
@@ -903,7 +915,10 @@
     var box = doc.getElementById('ppFree'), P = W.LevlPremium, q = null;
     if(!box) return;
     try{ q = P && P.quota ? P.quota(C.course) : null; }catch(e){}
-    if(!q || !isFinite(q.limit)){ box.hidden = true; box.innerHTML = ''; return; }
+    if(!q || !isFinite(q.limit)){ box.hidden = true; box.innerHTML = ''; FREEQ = null; paintCount(); return; }
+    /* banner only when few are left (docs/design-pass-2026-12.md) */
+    if(q.left > LOW){ box.hidden = true; box.innerHTML = ''; FREEQ = q; paintCount(); return; }
+    FREEQ = null; paintCount();
     box.setAttribute('role', 'status');
     box.innerHTML = '<span class="pp-free-t">' + (q.left > 0 ? q.left + ' of ' + q.limit + ' free today' : 'Today&rsquo;s ' + q.limit + ' free questions are used') + '</span>' +
       '<span class="pp-free-bar" aria-hidden="true"><i style="width:' + Math.round(q.left / q.limit * 100) + '%"></i></span>' +
@@ -911,7 +926,9 @@
       '<span class="pp-free-n">' + (q.left > 0 ? 'Shared by Practice and Review.' : 'They come back at midnight.') + (C.note ? ' ' + esc(C.note) : '') + '</span>';
     box.hidden = false;
   }
-  function paintCount(){ var sub = doc.getElementById('ppSub'), n = A.qcount(); if(sub && n) sub.textContent = fmt(n) + ' questions · ' + (C.explained || 'every option explained'); }
+  var FREEQ = null, LOW = 5;
+  function paintCount(){ var sub = doc.getElementById('ppSub'), n = A.qcount(); if(!sub || !n) return;
+    sub.textContent = fmt(n) + ' questions · ' + (C.explained || 'every option explained') + (FREEQ ? ' · ' + (FREEQ.left >= FREEQ.limit ? FREEQ.limit + ' free a day' : FREEQ.left + ' free left today') : ''); }
 
   function boot(){
     fromUrl(URLP);
@@ -927,7 +944,33 @@
       if(intro) new MutationObserver(watch).observe(intro, { attributes: true, attributeFilter: ['style'] });
     }
     watch();
-    if(GO && BANK) goRun();
+    if(GO && BANK && URLP.get('ps')){ wrap.classList.add('is-go'); loadScript('/assets/path-run.js').then(function(){ W.LevlPathRun.start({ C: C, hook: hook, engine: engine }); }); }
+    /* NREMT and Org Chem path stops (owner 2026-12-13): the same exact-question run, through each engine's path hook
+       (NremtPathHook, OchemPracticeHook), whose list and run stand in for the BANK engines' H.run. */
+    else if(GO && (fam === 'nremt' || fam === 'ochem') && URLP.get('ps')){
+      var phook = function(){
+        return new Promise(function(res){
+          var tries = 0;
+          (function wait(){
+            var hk = fam === 'nremt' ? W.NremtPathHook : W.OchemPracticeHook;
+            var ready = fam === 'ochem' ? W.OchemPracticeBankReady : null;
+            if(hk && (!ready || ready.__done)) return res(hk);
+            if(hk && ready) return ready.then(function(){ res(hk); }, function(){ res(hk); });
+            if(++tries < 200) setTimeout(wait, 100);
+          })();
+        }).then(function(hk){
+          return { run: function(o){
+            var L = hk.list();
+            if(!o.only){ L.forEach(function(x){ o.pick(x); }); return true; }
+            var c = L.filter(function(x){ return o.pick(x); });
+            if(o.order) c = o.order(c.map(function(x){ return { items: [x] }; })).map(function(st){ return st.items[0]; });
+            return hk.run(c.map(function(x){ return x.id; }), o.label);
+          } };
+        });
+      };
+      loadScript('/assets/path-run.js').then(function(){ W.LevlPathRun.start({ C: C, hook: phook, engine: engine, params: new URLSearchParams(location.search) }); });
+    }
+    else if(GO && BANK) goRun();
     else if(GO && URLP.get('timer')) startClock();
     if(GO && !BANK) A.ready.then(function(){ setTimeout(function(){ if(!running()) clean(); }, 400); });
   }

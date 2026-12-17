@@ -301,8 +301,7 @@ ${parts.map((p, i) => `  <section class="calc-part calc-step${i === 0 ? ' is-on'
     <div class="calc-ls-actions calc-nav-ref"><button type="button" class="calc-ls-back">&larr; Previous</button><button type="button" class="calc-ls-go">Continue &rarr;</button><a class="calc-ls-go" hidden href="${nx ? `${nx.id}.html">Next lesson` : `../units/${ch.id}.html">Back to the unit`} &rarr;</a></div>
   </div>
   <div class="cx-ls-end">
-    ${shareBar(`lessons/${id}.html`, `${t.title}: calculus lesson`, 'lesson')}
-    <p class="calc-small calc-nav-ref"><a href="../practice.html?topic=${id}">Question set for this topic</a></p>
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
   </div>
   </main>
 </div>

@@ -1,0 +1,190 @@
+{
+ "id": "frq-polyploidy-sage-parents",
+ "type": "problem",
+ "points": 10,
+ "title": "Which species made this plant? Chromosome counts and markers",
+ "units": [
+  "chromosome-changes"
+ ],
+ "topics": [
+  "polyploidy"
+ ],
+ "practices": [
+  "1",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A fertile sage of unknown origin",
+  "invented": true,
+  "text": "Plant Z is a fertile sage that grows among three diploid species, A, B and C. A lab counted chromosomes and read three markers on different chromosomes. Each marker shows one allele or two. When Z self-fertilizes, every one of 200 offspring shows the same two alleles as Z at each marker.",
+  "table": {
+   "caption": "Chromosome numbers and marker alleles (invented data for practice)",
+   "cols": [
+    "Plant",
+    "Body cell number",
+    "Marker 1",
+    "Marker 2",
+    "Marker 3"
+   ],
+   "rows": [
+    [
+     "Species A",
+     "14",
+     "1",
+     "3",
+     "5"
+    ],
+    [
+     "Species B",
+     "16",
+     "2",
+     "3",
+     "6"
+    ],
+    [
+     "Species C",
+     "24",
+     "4",
+     "7",
+     "8"
+    ],
+    [
+     "Plant Z",
+     "40",
+     "2 and 4",
+     "3 and 7",
+     "6 and 8"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which two species does the chromosome number of Z point to? Show the arithmetic for all three pairs of species.",
+   "rubric": [
+    {
+     "point": "B and C: 16 + 24 = 40.",
+     "accept": [
+      "a full diploid set of each"
+     ]
+    },
+    {
+     "point": "The other pairs do not fit: 14 + 16 = 30 and 14 + 24 = 38.",
+     "accept": [
+      "gametes: 8 + 12 = 20, doubled is 40; 7 + 8 and 7 + 12 do not give 20"
+     ]
+    }
+   ],
+   "sample": "If Z holds both sets of two species, its number is the sum of their body cell numbers. A and B give 14 + 16 = 30, A and C give 14 + 24 = 38, and B and C give 16 + 24 = 40. Only B and C fit."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Do the markers agree? Name a marker that does not help to choose between A and B, and say why.",
+   "rubric": [
+    {
+     "point": "Yes: at markers 1 and 3 Z has the alleles of B (2, 6) and C (4, 8), and not those of A (1, 5).",
+     "accept": [
+      "either marker 1 or marker 3 used as evidence against A"
+     ]
+    },
+    {
+     "point": "Marker 2 does not separate A from B, because both species have allele 3.",
+     "accept": [
+      "A and B share allele 3"
+     ]
+    }
+   ],
+   "sample": "Yes. At marker 1 Z has 2 (from B) and 4 (from C), and at marker 3 it has 6 (B) and 8 (C). It has neither 1 nor 5, the alleles of A. Marker 2 cannot tell A from B, because both carry allele 3."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Describe how Z could have formed. Give the chromosome number and the fertility of each stage.",
+   "rubric": [
+    {
+     "point": "A hybrid of B and C with 8 + 12 = 20 chromosomes, sterile because no chromosome has a homolog.",
+     "accept": [
+      "20 single chromosomes"
+     ]
+    },
+    {
+     "point": "Its chromosomes doubled to 40, so each has a partner and the plant is fertile: an allotetraploid.",
+     "accept": [
+      "unreduced gametes of the two species meeting give the same result"
+     ]
+    }
+   ],
+   "sample": "A gamete of B (8) met a gamete of C (12) and made a hybrid with 20 chromosomes. None had a homolog, so meiosis failed and the plant was sterile. Then its chromosomes doubled to 40. Now 20 pairs form and the plant is fertile. It is an allotetraploid, <i>BBCC</i>."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Every offspring of Z shows both alleles at marker 1. Why? What would you expect from a diploid plant that is heterozygous for alleles 2 and 4?",
+   "rubric": [
+    {
+     "point": "In Z, <i>B</i> chromosomes pair with <i>B</i> and <i>C</i> with <i>C</i>, so each gamete gets one chromosome with 2 and one with 4.",
+     "accept": [
+      "the two alleles are not on homologs that separate from each other"
+     ]
+    },
+    {
+     "point": "A diploid heterozygote would give 1/4 with 2 alone, 1/2 with both and 1/4 with 4 alone.",
+     "accept": [
+      "only half of the offspring show both"
+     ]
+    }
+   ],
+   "sample": "Allele 2 is on both <i>B</i> homologs and allele 4 is on both <i>C</i> homologs. <i>B</i> pairs with <i>B</i> and <i>C</i> with <i>C</i>, so every gamete gets one copy of each, and every offspring has both alleles. In a diploid heterozygote 2 and 4 are on homologs that separate, so the offspring would be 1/4 with 2 alone, 1/2 with both and 1/4 with 4 alone."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Z is crossed with species B. In the offspring, how many chromosomes have no partner? If each of these goes to either pole at random, what is the chance that one given pole gets all of them?",
+   "rubric": [
+    {
+     "point": "12 have no partner: the offspring has 20 + 8 = 28 chromosomes, 8 pairs of <i>B</i> and 12 single <i>C</i> chromosomes.",
+     "accept": [
+      "12"
+     ]
+    },
+    {
+     "point": "(1/2)<sup>12</sup> = 1/4096.",
+     "accept": [
+      "about 0.00024"
+     ]
+    }
+   ],
+   "sample": "Z gives 8 <i>B</i> and 12 <i>C</i> chromosomes, and species B gives 8 <i>B</i>. The <i>B</i> chromosomes form 8 pairs, and the 12 <i>C</i> chromosomes are single. All 12 go to one given pole with chance (1/2)<sup>12</sup> = 1/4096. Nearly all gametes are unbalanced, so the plant is almost sterile.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       0.5,
+       12
+      ]
+     },
+     "rel": 0.02,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         24
+        ]
+       },
+       "why": "The 12 chromosomes move independently, so multiply 1/2 by itself 12 times."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

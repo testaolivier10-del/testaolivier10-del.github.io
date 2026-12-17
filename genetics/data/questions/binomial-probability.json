@@ -1,0 +1,864 @@
+{
+ "stimuli": {
+  "binomial-probability-s1": {
+   "kind": "quantitative",
+   "title": "Families with four children",
+   "invented": true,
+   "text": "Both parents are heterozygous for the recessive allele that causes phenylketonuria (PKU), so each child has a 1/4 chance of having PKU.",
+   "table": {
+    "caption": "Children with PKU in a family of four",
+    "cols": [
+     "Children with PKU",
+     "Number of birth orders",
+     "Chance of each order"
+    ],
+    "rows": [
+     [
+      "0",
+      "1",
+      "81/256"
+     ],
+     [
+      "1",
+      "4",
+      "27/256"
+     ],
+     [
+      "2",
+      "6",
+      "9/256"
+     ],
+     [
+      "3",
+      "4",
+      "3/256"
+     ],
+     [
+      "4",
+      "1",
+      "1/256"
+     ]
+    ]
+   }
+  },
+  "binomial-probability-s2": {
+   "kind": "quantitative",
+   "title": "White pups in 64 litters",
+   "invented": true,
+   "text": "Heterozygous black guinea pigs (<i>Bb</i>) were mated with white ones (<i>bb</i>). Each pup has a 1/2 chance of being white. The 64 litters below had six pups each.",
+   "table": {
+    "caption": "64 litters of six pups (invented data for practice)",
+    "cols": [
+     "White pups in the litter",
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6"
+    ],
+    "rows": [
+     [
+      "Litters",
+      "2",
+      "5",
+      "14",
+      "22",
+      "15",
+      "5",
+      "1"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-binomial-probability-1",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Two heterozygous parents have four children. Each child has a 1/4 chance of a recessive condition. Which question needs a count of the possible birth orders?",
+   "options": [
+    "What is the chance that the first two children are both affected?",
+    "What is the chance that exactly one of the four children is affected?",
+    "What is the chance that the oldest is affected and the others are not?",
+    "What is the chance that the fourth child is affected, if three are not?"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "If the question names which child, multiply once. If it gives only a total, count the orders that reach that total.",
+    "options": [
+     "The positions are named, so multiply 1/4 × 1/4.",
+     "Right: the affected child could be first, second, third or fourth, so there are four orders to add.",
+     "This fixes the order, so there is one path: 1/4 × 3/4 × 3/4 × 3/4.",
+     "This asks about one child. The earlier children do not matter, so it is 1/4."
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-2",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In how many different birth orders can a family of seven children include exactly three affected children?",
+   "why": {
+    "correct": "The number of orders is $\\frac{7!}{3!\\,4!} = \\frac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1} = 35$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "choose",
+     "args": [
+      7,
+      3
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 21,
+      "why": "That is 7 × 3. The formula is 7! divided by 3! and by 4!."
+     },
+     {
+      "value": 210,
+      "why": "You divided 7! by 4! but not by 3!. The three affected children are interchangeable, so divide by 3! = 6 as well."
+     },
+     {
+      "value": 343,
+      "why": "That is 7 × 7 × 7. It lets the same child be chosen more than once."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-3",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each child of a couple has a 1/4 chance of a recessive condition. Write the setup for the chance that exactly 2 of 3 children are affected, then give the answer.",
+   "why": {
+    "correct": "There are 3 orders with two affected children, and each has chance $\\left(\\frac{1}{4}\\right)^{2} \\times \\frac{3}{4} = \\frac{3}{64}$. So $3 \\times \\frac{3}{64} = \\frac{9}{64}$, about 0.14."
+   },
+   "setup": {
+    "answer": "3 * (1/4)^2 * (3/4)",
+    "mistakes": [
+     {
+      "expr": "(1/4)^2 * (3/4)",
+      "why": "That is one birth order, such as affected, affected, unaffected. There are 3 such orders, so multiply by 3."
+     },
+     {
+      "expr": "3 * (1/4)^2",
+      "why": "The third child has to be unaffected, so include a factor of 3/4."
+     },
+     {
+      "expr": "3 * (1/4) * (3/4)^2",
+      "why": "That is exactly one affected child. Two affected children means 1/4 twice and 3/4 once."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "binomial",
+      "args": [
+       3,
+       2,
+       0.25
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         3,
+         64
+        ]
+       },
+       "why": "That is the chance of one particular order. Three orders have two affected children."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         10,
+         64
+        ]
+       },
+       "why": "That is the chance of two or more, which adds the case of three affected."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-binomial-probability-4",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the chance that exactly one of the four children has PKU?",
+   "stimulus": "binomial-probability-s1",
+   "why": {
+    "correct": "Four orders, each with chance 27/256: $4 \\times \\frac{27}{256} = \\frac{108}{256} = \\frac{27}{64}$, about 0.42."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomial",
+     "args": [
+      4,
+      1,
+      0.25
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        27,
+        256
+       ]
+      },
+      "why": "That is one birth order. The affected child can be in any of four positions, so multiply by 4."
+     },
+     {
+      "value": 0.25,
+      "why": "1/4 is the chance for one child, not the chance of one affected child in four."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-5",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the chance that the oldest child has PKU and the other three do not?",
+   "stimulus": "binomial-probability-s1",
+   "why": {
+    "correct": "The order is fixed, so there is one path: $\\frac{1}{4} \\times \\frac{3}{4} \\times \\frac{3}{4} \\times \\frac{3}{4} = \\frac{27}{256}$, about 0.11."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      0.25,
+      0.75,
+      0.75,
+      0.75
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        108,
+        256
+       ]
+      },
+      "why": "That counts all four orders with one affected child. The question names the oldest, so only one order fits."
+     },
+     {
+      "value": 0.25,
+      "why": "That covers only the oldest child. The other three must also be unaffected."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-6",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that two or more of the four children have PKU?",
+   "stimulus": "binomial-probability-s1",
+   "why": {
+    "correct": "Add the rows: $6 \\times 9 + 4 \\times 3 + 1 \\times 1 = 67$, so the chance is $\\frac{67}{256}$, about 0.26. Or take 1 minus the chances of none and one: $256 - 81 - 108 = 67$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomialRange",
+     "args": [
+      4,
+      2,
+      4,
+      0.25
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        54,
+        256
+       ]
+      },
+      "why": "That is exactly two. Add the chances of three (12/256) and four (1/256)."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        13,
+        256
+       ]
+      },
+      "why": "That is the chance of three or four. \"Two or more\" also includes exactly two."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        175,
+        256
+       ]
+      },
+      "why": "That is the chance of one or more. Leave out the case of exactly one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-7",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "One particular order with no affected child (81/256) is more likely than any one order with one affected child (27/256). Why is a total of one affected child still the most likely result?",
+   "stimulus": "binomial-probability-s1",
+   "options": [
+    "A chance of 1/4 for each child means that one child in four will be affected",
+    "After three unaffected children the fourth has a higher chance of PKU",
+    "An affected child is more likely to be born first than to be born later",
+    "Four different orders give a total of one, and only one order gives none"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A total gathers all of its orders. The chance of a total is (number of orders) × (chance of each order).",
+    "options": [
+     "That is the average over many families. It does not settle any one family, and 148 of 256 do not have exactly one.",
+     "Children are independent. Each has a 1/4 chance whatever came before.",
+     "Each position is equally likely. All four orders have the same chance, 27/256.",
+     "Right: $4 \\times 27 = 108$, which is more than 81."
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-8",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What does the first part of the binomial formula, $\\frac{n!}{k!\\,(n-k)!}$, count?",
+   "options": [
+    "The number of orders in which <i>k</i> of the <i>n</i> offspring can be the kind you want",
+    "The chance that the first <i>k</i> of the <i>n</i> offspring are the kind you want",
+    "The number of offspring you expect to be of the kind you want",
+    "The number of genotypes that can appear among <i>n</i> offspring"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The rest of the formula, $p^k (1-p)^{n-k}$, is the chance of one order. Multiply by the number of orders to get the total.",
+    "options": [
+     "Right: each order has the same chance, so you count the orders and multiply.",
+     "This is a count, not a chance. It is a whole number, usually larger than 1.",
+     "The expected number is <i>n</i> times <i>p</i>, a different quantity.",
+     "Genotypes do not come into it. The formula only needs two outcomes, such as affected and unaffected."
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-9",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pea pod from a self-fertilized <i>Rr</i> plant holds five seeds. What is the chance that exactly four are round?",
+   "why": {
+    "correct": "Orders: 5. Chance of each: $\\left(\\frac{3}{4}\\right)^{4} \\times \\frac{1}{4} = \\frac{81}{1024}$. Total: $5 \\times \\frac{81}{1024} = \\frac{405}{1024}$, about 0.40."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomial",
+     "args": [
+      5,
+      4,
+      0.75
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          0.75,
+          4
+         ]
+        },
+        0.25
+       ]
+      },
+      "why": "That is one order, such as four round and then one wrinkled. The wrinkled seed can be in any of 5 positions."
+     },
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        0.75,
+        4
+       ]
+      },
+      "why": "That leaves out the fifth seed, which must be wrinkled (1/4), and the 5 possible orders."
+     },
+     {
+      "from": {
+       "fn": "binomial",
+       "args": [
+        5,
+        4,
+        0.25
+       ]
+      },
+      "why": "You swapped the chances. Round is 3/4 and wrinkled is 1/4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-10",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Huntington disease is caused by a dominant allele. A parent who is heterozygous and a parent without the allele have three children. What is the chance that at least one child inherits the allele?",
+   "why": {
+    "correct": "Each child inherits the allele with chance 1/2. None: $\\left(\\frac{1}{2}\\right)^{3} = \\frac{1}{8}$. At least one: $1 - \\frac{1}{8} = \\frac{7}{8}$. For \"at least one\" you do not need the whole binomial formula."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atLeastOne",
+     "args": [
+      0.5,
+      3
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        8
+       ]
+      },
+      "why": "That is the chance that no child inherits it. Subtract from 1."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        8
+       ]
+      },
+      "why": "That is the chance of exactly one. \"At least one\" includes two and three."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-11",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "For which question does the binomial formula <b>not</b> fit?",
+   "options": [
+    "What is the chance that exactly 3 of 8 pups are white?",
+    "What is the chance that 2 of 10 seeds are wrinkled?",
+    "What is the chance of 4 girls in a family of 6 children?",
+    "How many pups are born until the first white one appears?"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Check four things: a fixed number of offspring, two outcomes for each, the same chance for each, and independence.",
+    "options": [
+     "It fits: 8 pups, two outcomes, and the same chance each time.",
+     "It fits: 10 seeds, each wrinkled or not with the same chance.",
+     "It fits: 6 children, two outcomes, and close to the same chance each time.",
+     "Right: the number of pups is not fixed in advance, and the formula needs a fixed <i>n</i>."
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-12",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that a litter of six has exactly two white pups?",
+   "stimulus": "binomial-probability-s2",
+   "why": {
+    "correct": "Orders: $\\frac{6!}{2!\\,4!} = 15$. Each order has chance $\\left(\\frac{1}{2}\\right)^{6} = \\frac{1}{64}$. Total: $\\frac{15}{64}$, about 0.23. Among these litters 14 of 64 had two white pups."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomial",
+     "args": [
+      6,
+      2,
+      0.5
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        14,
+        64
+       ]
+      },
+      "why": "That is the observed fraction of litters. The question asks for the chance predicted by the cross."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        64
+       ]
+      },
+      "why": "That is the chance of one order. Two white pups can fall in 15 different orders."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        6
+       ]
+      },
+      "why": "Two out of six is a share of the pups, not the chance of getting that litter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-13",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "How many of the 64 litters would you expect to have exactly three white pups?",
+   "stimulus": "binomial-probability-s2",
+   "why": {
+    "correct": "Orders: $\\frac{6!}{3!\\,3!} = 20$. The chance is $\\frac{20}{64}$, so you expect $64 \\times \\frac{20}{64} = 20$ litters. The table shows 22."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      64,
+      {
+       "fn": "binomial",
+       "args": [
+        6,
+        3,
+        0.5
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "Three white pups of six matches the 1:1 ratio, but that does not mean that half the litters do it. The chance is 20/64."
+     },
+     {
+      "value": 1,
+      "why": "That is one order out of 64. There are 20 orders with three white pups."
+     },
+     {
+      "value": 22,
+      "why": "That is the observed number in the table. The question asks what the cross predicts."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-14",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the chance that a litter of six has five or more white pups?",
+   "stimulus": "binomial-probability-s2",
+   "why": {
+    "correct": "Five white: 6 orders. Six white: 1 order. Add them, since a litter cannot be both: $\\frac{6}{64} + \\frac{1}{64} = \\frac{7}{64}$, about 0.11."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomialRange",
+     "args": [
+      6,
+      5,
+      6,
+      0.5
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        6,
+        64
+       ]
+      },
+      "why": "That is exactly five. Add the one order with six white pups."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        64
+       ]
+      },
+      "why": "That is all six white. Add the six orders with exactly five."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-15",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two of the litters had no white pups. Should you doubt that their black parents are <i>Bb</i>?",
+   "stimulus": "binomial-probability-s2",
+   "options": [
+    "Yes; a <i>Bb</i> × <i>bb</i> cross has to give three white pups out of six",
+    "Yes; a chance of 1/64 is so small that it should not be seen",
+    "No; the number of white pups in a litter tells you nothing about the parents",
+    "No; with 64 litters you expect about one like this, so two is not strange"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Rare results turn up when you look many times. Expected number of litters with no white pups: $64 \\times \\frac{1}{64} = 1$.",
+    "options": [
+     "Three is the average. Single litters vary, as the table shows.",
+     "It is small for one litter, but there were 64 chances for it to happen.",
+     "It does carry information. A white pup would prove a black parent is <i>Bb</i>, and a long run without one counts against it.",
+     "Right: the chance for one litter is 1/64, but there were 64 litters."
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-16",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Families of two <i>Aa</i> parents can match the 3:1 ratio exactly: 3 to 1 among four offspring, or 6 to 2 among eight. Which exact match is more likely?",
+   "options": [
+    "3 to 1 among four, because eight can split in more ways",
+    "6 to 2 among eight, because larger families come closer to 3:1",
+    "Neither, because 6 to 2 and 3 to 1 are the same ratio",
+    "Neither, because each offspring still has a 3/4 chance"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Work out both. Four offspring: $4 \\times \\frac{1}{4} \\times \\left(\\frac{3}{4}\\right)^{3} = 0.42$. Eight offspring: $28 \\times \\left(\\frac{1}{4}\\right)^{2} \\times \\left(\\frac{3}{4}\\right)^{6} = 0.31$. In bigger families the share tends to sit nearer 3/4, but any one exact count gets rarer.",
+    "options": [
+     "Right: eight offspring have nine possible totals instead of five, so the chance is spread more thinly.",
+     "Their share does tend to be closer to 3/4, but close is not exact. 5 to 3 and 7 to 1 are common too.",
+     "The ratio is the same, but the number of orders and the chance of each order are not.",
+     "That is the chance for one offspring. An exact total also depends on how many offspring there are."
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-17",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "multi",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Each child of a couple is affected with chance 1/4. For which results is there more than one birth order to count? Select all that fit; there may be just one.",
+   "options": [
+    "Exactly two of five children are affected",
+    "Five of five children are affected",
+    "The first two children are affected and the next three are not",
+    "No child of the five is affected",
+    "The youngest child is affected and the rest are not"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Orders matter when only the total is given and the total is neither zero nor everyone.",
+    "options": [
+     "Fits: there are 10 orders.",
+     "Does not fit: there is only one way for all five to be affected.",
+     "Does not fit: the order is given, so there is one.",
+     "Does not fit: there is only one way for all five to be unaffected.",
+     "Does not fit: the question says which child, so there is one order."
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-18",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Parents are both <i>Aa Bb</i>, and the genes assort independently. What is the chance that exactly one of their three offspring is <i>aa bb</i>?",
+   "why": {
+    "correct": "First the chance for one offspring: $\\frac{1}{4} \\times \\frac{1}{4} = \\frac{1}{16}$. Then the binomial: $3 \\times \\frac{1}{16} \\times \\left(\\frac{15}{16}\\right)^{2} = \\frac{675}{4096}$, about 0.165."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomial",
+     "args": [
+      3,
+      1,
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa Bb",
+        "Aa Bb",
+        "aa bb"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        16
+       ]
+      },
+      "why": "You multiplied 1/16 by 3 but left out the other two offspring, which must not be aa bb (15/16 each)."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        225,
+        4096
+       ]
+      },
+      "why": "That is one order. The aa bb offspring can be first, second or third, so multiply by 3."
+     },
+     {
+      "from": {
+       "fn": "binomial",
+       "args": [
+        3,
+        1,
+        0.25
+       ]
+      },
+      "why": "You used 1/4. The chance of aa bb needs both genes: 1/4 times 1/4."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-19",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A couple, both heterozygous for a recessive condition, have three affected children in a row. What is the chance that their fourth child is affected?",
+   "options": [
+    "1/256, because four affected in a row is very rare",
+    "Less than 1/4, because the family has had its share",
+    "More than 1/4, because the run shows a higher risk",
+    "1/4, the same as for each child before"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Separate the two questions. Before any births, four affected children has chance 1/256. Once three are born, only the fourth is uncertain, and its chance is 1/4.",
+    "options": [
+     "1/256 is the chance of four affected children, seen before any are born. Three of those events have already happened.",
+     "There is no share to use up. The 3:1 ratio describes many children, not a quota for each family.",
+     "Both parents are known to be heterozygous, so the risk is 1/4. A run of three happens by chance.",
+     "Right: gametes do not know what came before."
+    ]
+   }
+  },
+  {
+   "id": "gen-binomial-probability-20",
+   "unit": "mendel-probability",
+   "topic": "binomial-probability",
+   "type": "order",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two parents are heterozygous for a recessive condition and have four children. Put these totals in order, from the least likely to the most likely.",
+   "options": [
+    "All four children are affected",
+    "Exactly three are affected",
+    "Exactly two are affected",
+    "None is affected",
+    "Exactly one is affected"
+   ],
+   "why": {
+    "correct": "Out of 256: four affected 1, three affected $4 \\times 3 = 12$, two affected $6 \\times 9 = 54$, none 81, one affected $4 \\times 27 = 108$. The last two show why you have to count orders: the single order with none is the most likely order, but four orders together beat it."
+   }
+  }
+ ]
+}

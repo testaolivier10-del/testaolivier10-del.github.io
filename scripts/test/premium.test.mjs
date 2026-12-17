@@ -137,6 +137,27 @@ test('the daily allowance counts down and stops at the limit', () => {
   assert.equal(premium.quota('ochem').take(), true, 'a course without an allowance is unlimited');
 });
 
+test('a question counts once, when it is checked: opening, skipping and coming back are free', () => {
+  const { premium, hooks } = fresh();
+  hooks.setLaunched(true);
+  const q = () => premium.quota('nremt');
+  for (let i = 0; i < 20; i++) assert.equal(q().open('s' + i), true, 'opening costs nothing');
+  assert.equal(q().used, 0);
+  premium.noteAnswer('nremt', true, 's0');
+  assert.equal(q().used, 1);
+  assert.equal(q().open('s0'), true);
+  premium.noteAnswer('nremt', false, 's0');
+  assert.equal(q().used, 1, 'the same question again is not charged twice');
+  premium.noteAnswer('nremt', true, 'exam-1');
+  assert.equal(q().used, 1, 'an answer that was never opened from the allowance (an exam) does not count');
+  for (let i = 1; i < 15; i++) { assert.equal(q().open('s' + i), true); premium.noteAnswer('nremt', true, 's' + i); }
+  assert.equal(q().left, 0);
+  assert.equal(q().open('new'), false, 'the 16th is refused');
+  assert.equal(q().open('s3'), true, 'one already counted today still opens');
+  assert.equal(q().take(1, 's3'), true);
+  assert.equal(q().take(1, 'new'), false);
+});
+
 test('a cached pass belongs to the user it was read for', () => {
   const { b, premium, hooks } = fresh();
   hooks.setLaunched(true);

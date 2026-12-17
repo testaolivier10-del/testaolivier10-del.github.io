@@ -12,7 +12,7 @@
      account.js    remembers the r= a visitor landed with (levlprep_invited_v1)
                    and loads this file when a signed-in visitor has invite work
      premium.js    noteAnswer() hands each answer here while a claim is open
-     account.html  "Invite friends" panel, filled by render()
+     settings.html "Invite friends" panel, filled by render()
      account.js    promptToSave() offers maybeCard() after a good session when
                    it has nothing of its own to say
 
@@ -39,6 +39,7 @@
     { key: 'apmacro', path: '/macroeconomics/', productName: 'AP® Macroeconomics' },
     { key: 'apmicro', path: '/microeconomics/', productName: 'AP® Microeconomics' },
     { key: 'aphug', path: '/human-geography/', productName: 'AP® Human Geography' },
+    { key: 'genetics', path: '/genetics/', productName: 'Genetics' },
   ];
   // courses:end
 
@@ -279,22 +280,25 @@
     share(function(S){
       var code = S.myInvite();
       var link = S.shareUrl('/', location.href, code);
+      // Short version (owner 2026-12-12): the offer in one line, the link, two counts.
       el.innerHTML =
-        '<p>Share your link. A friend who makes a free account gets <strong>' + GIFT_DAYS + ' days of Premium</strong>. ' +
-        'When they’ve answered ' + NEED + ' questions, you get <strong>' + REWARD_DAYS + ' days of Premium</strong> in that course (up to ' + CAP + ' times a year).</p>' +
+        '<p>Give ' + GIFT_DAYS + ' days of Premium, get ' + REWARD_DAYS + '.</p>' +
         '<div class="inv-link"><input type="text" readonly id="invLink" aria-label="Your invite link" value="' + esc(link) + '">' +
-        '<button type="button" class="btn-chan" id="invShare">Share</button></div>' +
-        '<p class="ac-small" id="invStatus">Checking your invites…</p>';
+        '<button type="button" id="invShare">Share</button></div>' +
+        '<div class="ac-stats" id="invStatus" title="A friend gets ' + GIFT_DAYS + ' days when they make a free account; you get ' + REWARD_DAYS + ' days once they answer ' + NEED + ' questions, up to ' + CAP + ' times a year."><div><b>&ndash;</b>joined</div><div><b>&ndash;</b>days earned</div></div>';
       document.getElementById('invShare').addEventListener('click', function(){ shareLink(null, 'account'); });
       document.getElementById('invLink').addEventListener('focus', function(e){ e.target.select(); });
       var A = acct();
       var out = document.getElementById('invStatus');
-      if(!A || !A.rpcData || !user()){ out.textContent = 'Sign in to see who joined and collect rewards.'; return; }
+      if(!A || !A.rpcData || !user()) return;
       // A code made here while signed in is bound on registration; one made
       // earlier while signed out is bound by onUser. Either way, ask after.
       setTimeout(function(){
         A.rpcData('referral_summary', {}).then(function(s){
-          out.textContent = s ? statusText(s) : 'Invite numbers aren’t available right now.';
+          if(!s) return;
+          var days = (s.rewarded | 0) * (s.days_each || REWARD_DAYS);
+          out.innerHTML = '<div><b>' + (s.joined | 0) + '</b>joined</div><div><b>' + days + '</b>days earned</div>';
+          out.setAttribute('aria-label', statusText(s));
         });
       }, 800);
     });

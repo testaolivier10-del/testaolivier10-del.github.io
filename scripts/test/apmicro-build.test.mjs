@@ -223,6 +223,7 @@ test('FRQ pages: long (10 points) then short (5), graph and matrix parts carried
   assert.match(readFileSync(join(root, `${D}/frq/frq-placeholder-short.html`), 'utf8'), /about 12 minutes/);
   for (const p of ['frq/frq-placeholder-long.html', `lessons/${T}.html`, `notes/${T}.html`, 'unit-sheets/unit-6.html']) {
     const h = readFileSync(join(root, D, p), 'utf8');
+    if (String(p).includes('lessons/')) { assert.doesNotMatch(h, /classroom\.google\.com\/share/, `${p}: no share row on lesson steps (owner 2026-11-24)`); continue; }
     const gc = h.match(/href="(https:\/\/classroom\.google\.com\/share\?url=[^"]+)"/);
     assert.ok(gc, `${p}: Share to Google Classroom`);
     const u = new URL(gc[1].replace(/&amp;/g, '&'));

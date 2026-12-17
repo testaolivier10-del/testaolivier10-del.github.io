@@ -69,6 +69,7 @@ const check = process.argv.includes('--check');
    commit can move. */
 // AP® Human Geography's course shell budget (see its entry below): measured 77.1 KB in Phase 0.
 const HUG_SHELL = 80;
+const GEN_SHELL = 92;
 const SHELL_BUDGETS = [
   /* The video lesson block's stylesheet and player (assets/video/), loaded
      only by pages that show a video; measured 3.5 KB. Thumbnails are images,
@@ -246,7 +247,22 @@ const SHELL_BUDGETS = [
      only by profile.html, but every file in /assets counts here) and the Profile entry in both menus. Measured 353.5 KB. */
   /* 353.8 -> 354.3 (Profile v2, owner 2026-11-23, docs/progress-profile.md): assets/profile-badges.js, the badge sets and
      their drawn art (loaded only by profile.html, but every file in /assets counts here). */
-  ['site', 354.3],
+  /* 354.3 -> 354.6 (owner 2026-12-02, docs/teacher-classes.md "Round two"): premium.js has() honours class work assigned
+     during a teacher's trial until its due date, and openCheckoutUrl puts the Class Premium checkout on the page. */
+  /* 354.6 -> 355.2 (owner 2026-12-06, docs/page-switching.md): site-chrome.js adds hover prefetch and the
+     loading bar shown after a slow click; theme.css the bar's style (+0.4 KB measured). */
+  /* 355.2 -> 356.5 (owner 2026-12-11, docs/guided-path.md "Built"): the course path plan, mastery, pace and setup in
+     path.js, path.css and hub.css. */
+  /* 356.5 -> 358 (owner 2026-12-12, "for ranking you should be able drag them"): assets/drag-order.js, loaded only on the
+     first press on a ranking item, and its 8-line loader in site-chrome.js. */
+  /* 358 -> 361.5 (owner 2026-12-13, "go ahead with setting everything up"): the PostHog loader, ph() and the URL cleaning in
+     assets/analytics.js (docs/tracking-plan.md). PostHog's own script loads after idle from /ingest and is not in the shell. */
+  /* 361.5 -> 362.3 (owner 2026-12-14, docs/settings.md): the Settings page script (settings-page.js) and its menu row. */
+  /* 362.3 -> 362.8 (2026-12-15, docs/path-run.md): the free allowance counts a question once, when it is checked
+     (premium.js quota().open and the day's counted ids); measured 362.6. */
+  /* 362.8 -> 363.3 for registering Genetics (docs/genetics-spec.md, Phase 0), the sixteenth course, hidden: its row in
+     each course list, its Premium entry and its two color rules. Measured 363.2 KB. */
+  ['site', 363.3],
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on
@@ -293,7 +309,11 @@ const SHELL_BUDGETS = [
   /* 57.2 -> 57.4 (same change): study.js wire() offers reminders after every score card; measured 57.3 KB. */
   /* 57.4 -> 57.7 (class assignments, owner 2026-11-23): practice-panel.js hides its settings while a teacher's
      assignment card is up and reads topics= for assigned practice; measured 57.5 KB. */
-  ['assets/course', 57.7],
+  /* 57.7 -> 58.1 (Review's Flagged source, owner 2026-12-12): practice-panel.js offers Due or Flagged in every
+     course and runs flagged questions in place; measured 58.0 KB. */
+  /* 58.1 -> 58.6 (owner 2026-12-13): NREMT and Org Chem path stops run themselves (path.js liteUrl and its chapter
+     to topic-area map, practice-panel.js starting path-run in lite mode); measured 58.3 KB. */
+  ['assets/course', 58.6],
   /* 52.1 -> 56.6 (score card v3, 2026-11-07): study.js end() and the .cx-endp3 styles (56.4 measured before this
      branch), plus card-loader.js and the card's Tool Studio fixes for FRQ, justify and NREMT scenarios; measured 56.6. */
   /* 52.1 -> 56.5 (score card v3, owner 2026-11-07, docs/score-card.md): LevlStudy.end, miss and the .cx-endp3 styles; measured 56.4 KB. */
@@ -493,14 +513,14 @@ const SHELL_BUDGETS = [
      and the math chapter out, the generated chem-curriculum.js lists every
      topic as live and the exams page's shell measured 50.2 KB; the extra is
      course data, not code. */
-  ['chem', 53.2], // Score card on exam results (2026-11-07): about 0.1 KB. Forgiving units in chem-questions.js (tools v2, units-sig-figs, 2026-11-18: g/ml, per, KJ, atmospheres, a stray full stop): the shell measured 52.7 KB before and 53.1 KB after (0.4 KB more), so the budget rises 0.4 KB, 52.8 to 53.2
+  ['chem', 53.4], // Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): about 0.1 KB. Forgiving units in chem-questions.js (tools v2, units-sig-figs, 2026-11-18: g/ml, per, KJ, atmospheres, a stray full stop): the shell measured 52.7 KB before and 53.1 KB after (0.4 KB more), so the budget rises 0.4 KB, 52.8 to 53.2
   /* AP® Physics 1 (physics/, a fork of the AP® Chemistry runtime). Before
      any unit is published; Chemistry's 52 is the reference. */
   /* 52 -> 52.2 (consistency audit 2026-11): the shared end panel call and the exam-day reference cards. Measured
      52.0 KB. */
   /* +0.3 (teacher classes v2 A2, 2026-11-04): the ?la= hooks in practice.js and exams.js that hand a class
      assignment to the lazy assets/class/class-run.js (docs/teacher-classes.md). */
-  ['physics', 53.3], // Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
+  ['physics', 53.5], // Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
   /* AP® Calculus AB (calculus/, a fork of the AP® Physics 1 runtime), plus
      the math layer every question page loads: the expression parser
      (calc-expr.js) and the TeX-to-MathML renderer (calc-math.js), 13.8 KB
@@ -522,7 +542,7 @@ const SHELL_BUDGETS = [
      reference cards (D16) in exams.js, and calc-core.js calling the milestones check after a lesson (D4). */
   /* +0.3 (teacher classes v2 A2, 2026-11-04): the ?la= hooks in practice.js and exams.js that hand a class
      assignment to the lazy assets/class/class-run.js (docs/teacher-classes.md). */
-  ['calculus', 71.1], // Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
+  ['calculus', 71.3], // Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
   /* AP® Statistics (statistics/, a fork of the AP® Calculus AB runtime),
      plus what every statistics question page needs (docs/apstat-spec.md
      section 7): the distributions library (stat-dist.js, 6.4 KB gzipped:
@@ -538,7 +558,7 @@ const SHELL_BUDGETS = [
   /* 83.2 -> 83.5 (consistency audit 2026-11): the same end panel and reference cards. Measured 83.2 KB. */
   /* +0.3 (teacher classes v2 A2, 2026-11-04): the ?la= hooks in practice.js and exams.js that hand a class
      assignment to the lazy assets/class/class-run.js (docs/teacher-classes.md). */
-  ['statistics', 84.5], // Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
+  ['statistics', 84.7], // Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
   /* AP® Environmental Science (environmental-science/, a fork of the AP®
      Statistics runtime, docs/apenv-spec.md decision 1): the calculation
      recipes (env-calc.js) in place of the distributions library, and the
@@ -553,7 +573,7 @@ const SHELL_BUDGETS = [
   /* +0.3 (teacher classes v2 A2, 2026-11-04): the ?la= hooks in practice.js and exams.js that hand a class
      assignment to the lazy assets/class/class-run.js (docs/teacher-classes.md). */
   /* 85.8 -> 86 (consistency audit 2026-11 with teacher classes v2): end panel, reference cards and the ?la= hooks. */
-  ['environmental-science', 86.7], // Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
+  ['environmental-science', 86.9], // Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
   /* AP® Psychology (psychology/, a fork of the AP® Environmental Science
      runtime, docs/appsych-spec.md decision 1): ApPsychStats (psy-stats.js,
      descriptive statistics and the normal curve) in place of the calculation
@@ -570,7 +590,7 @@ const SHELL_BUDGETS = [
      curriculum now lists all five chapters, and Phases 3-4 added form-aware
      expr grading (decision 15), the exam config and the "Make it specific"
      builder; measured 70.9 KB. */
-  ['precalculus', 72.3], // Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
+  ['precalculus', 72.5], // Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
   /* AP® Calculus BC (calculus-bc/, docs/apcalcbc-architecture.md): its own files only, the
      curriculum, the accent (cbc.css) and the interval grader (cbc-interval.js); the runtime it
      runs is AB's and counts in the calculus shell above. Measured 8.1 KB before any unit is published
@@ -588,7 +608,7 @@ const SHELL_BUDGETS = [
      gzipped; measured 87.1, with the same room for the curriculum. */
   /* +0.3 (teacher classes v2 A2, 2026-11-04): the ?la= hooks in practice.js and exams.js that hand a class
      assignment to the lazy assets/class/class-run.js (docs/teacher-classes.md). */
-  ['macroeconomics', 90.3], // Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
+  ['macroeconomics', 90.5], // Coming back to an unfinished exam (2026-12-14, docs/exam-resume.md): about 0.2 KB of hooks; the rest is the lazy assets/course/exam-save.js. Score card on exam results (2026-11-07): LevlStudy.end replaces each exam summary; measured about 0.1 KB more
   /* AP® Microeconomics (microeconomics/, a fork of the AP® Macroeconomics runtime, docs/apmicro-spec.md
      decision 1): ApMicroCalc in place of ApMacroCalc, the graph engine extended with areas, curved
      curves, lines and two panels (mic-graph.js), and the payoff matrix (mic-matrix.js). Measured 111.1 KB at Phase 0 (2026-11-09): mic-graph.js alone is
@@ -603,6 +623,10 @@ const SHELL_BUDGETS = [
      they are images, not shell. Measured in Phase 0 before any unit is
      published (HUG_SHELL below). */
   ['human-geography', HUG_SHELL],
+  /* Genetics (genetics/, a fork of the AP® Environmental Science runtime, docs/genetics-spec.md decision 1):
+     GenCalc (gen-calc.js) and the expression parser (gen-expr.js). Pedigrees are drawn at build time, so
+     gen-pedigree.js is not shell. GEN_SHELL above, measured at Phase 0. */
+  ['genetics', GEN_SHELL],
 ];
 
 /* One entry per page whose weight is worth defending, which is not the same as
@@ -712,7 +736,10 @@ const BUDGETS = [
   /* 61.1 -> 62.8 (per-option lines 2026-11-10): the engine loads option-whys.json, maps each line through the
      deal and shows it under its option in practice, the answer list and the score card, plus the list's CSS;
      measured 62.7. */
-  ['nremt/practice.html', 61.5], // 62.8 -> 61.5 (2026-11-13): the readiness card left Practice (docs/progress-profile.md)
+  /* 62.5 -> 63.6 (2026-12-15, docs/path-run.md): hand-picked questions for chapters 1 and 5 to 7, session names and
+     path stops on the resume card, the free allowance counted on Check; measured 63.4. */
+  ['nremt/practice.html', 63.6], // 62.3 -> 62.5 (2026-12-14): the first-paint script reads text size and motion too (docs/settings.md). // 61.5 -> 62.3 (2026-12-12): Review moved here from review.html (levels chart, tool misses, flat session bar; docs/set-step.md). Measured 62.0 KB.
+  // was: // 62.8 -> 61.5 (2026-11-13): the readiness card left Practice (docs/progress-profile.md)
 
   // Long reading pages. study-notes.html was forty chapters of prose in one
   // file — 172 KB gzipped, every reader downloading forty chapters to read
@@ -800,7 +827,7 @@ const BUDGETS = [
   // shift from 0.44 to 0.37, and on the tool pages from 0.85 to 0.10. Eight
   // bytes for that is the right trade. Raised to 11 to leave the page the
   // headroom it had before, not to let it grow.
-  ['ochem/mechanisms/e2.html', 11],
+  ['ochem/mechanisms/e2.html', 11.1], // 11 -> 11.1 (2026-12-14): the first-paint script reads text size and motion too (docs/settings.md).
 
   // The flashcard deck. Its styles are inline, since no other page draws a
   // card; its scripts (flashcards-page.js, flashcard-scheduler.js) sit in
@@ -957,6 +984,12 @@ const BUDGETS = [
      carries those figures. Measured 26.1 KB. */
   ['human-geography/models.html', 27.5],
   ['human-geography/justify.html', 5],
+  ['genetics/index.html', 8.5], // as environmental-science/index.html
+  ['genetics/practice.html', 3.8],
+  ['genetics/exams.html', 3],
+  ['genetics/frq.html', 3],
+  ['genetics/glossary.html', 30],
+  ['genetics/tools.html', 5],
 
   // The privacy policy: the page that has to load well for somebody who has
   // not decided yet whether to trust the site.
@@ -968,7 +1001,8 @@ const BUDGETS = [
   // 15 -> 16: the "For schools" section (docs/apbio-spec.md decision 20).
   /* 16 -> 16.6: the privacy page now describes the analytics added 2026-10-20. */
   /* 16.6 -> 17.3: the "Teacher classes" section, what a teacher sees and how it is deleted (docs/teacher-classes.md). */
-  ['privacy.html', 17.3],
+  /* 17.3 -> 17.8: the AI free-response grader for Premium and Anthropic as its processor (docs/frq-grader.md). */
+  ['privacy.html', 18.4],   // 17.8 -> 18.4: the PostHog paragraph (owner 2026-12-13, docs/tracking-plan.md)
 ];
 
 /* Files fetched at RUNTIME by JavaScript, which the reference walk above
@@ -1451,6 +1485,18 @@ function weigh(pageRel) {
     if (sheet) BUDGETS.push([`human-geography/unit-sheets/${sheet}`, 14]);
   }
 }
+/* The same for Genetics (genetics/assets/notes-index.json, build-genetics.mjs): only once a chapter is published. */
+{
+  const idx = join(ROOT, 'genetics', 'assets', 'notes-index.json');
+  const first = existsSync(idx) ? JSON.parse(readFileSync(idx, 'utf8'))[0] : null;
+  if (first) {
+    const id = String(first.file).replace(/^.*[/]notes[/]/, '').replace(/\.html$/, '');
+    BUDGETS.push([`genetics/lessons/${id}.html`, 22], [`genetics/notes/${id}.html`, 22]);
+    const sheets = join(ROOT, 'genetics', 'chapter-sheets');
+    const sheet = existsSync(sheets) ? readdirSync(sheets).filter((f) => f.endsWith('.html')).sort()[0] : null;
+    if (sheet) BUDGETS.push([`genetics/chapter-sheets/${sheet}`, 14]);
+  }
+}
 /* The same for AP® Calculus AB (calculus/assets/notes-index.json, build-apcalc.mjs).
    Math is MathML on the page, so a calculus page is heavier than its text. */
 {
@@ -1624,6 +1670,13 @@ for (const dir of ['figures/maps', 'figures/base']) {
   const d = join(ROOT, 'human-geography', dir);
   if (existsSync(d)) for (const f of readdirSync(d).filter(f => /\.(svg|json)$/.test(f)).sort()) DATA_BUDGETS.push([`human-geography/${dir}/${f}`, 40]);
 }
+const GEN_BANK_DIR = join(ROOT, 'genetics', 'assets', 'bank');
+if (existsSync(GEN_BANK_DIR)) {
+  for (const f of readdirSync(GEN_BANK_DIR).filter(f => f.endsWith('.json')).sort()) {
+    DATA_BUDGETS.push([`genetics/assets/bank/${f}`, f === 'index.json' ? 8 : f.endsWith('-why.json') ? ANP_BANK_BUDGETS.why : ANP_BANK_BUDGETS.core]);
+  }
+}
+DATA_BUDGETS.push(['genetics/assets/glossary.json', 150], ['genetics/assets/notes-index.json', 4], ['genetics/assets/summaries.json', 40]);
 
 const dataRows = [];
 for (const [rel, budgetKb] of DATA_BUDGETS) {

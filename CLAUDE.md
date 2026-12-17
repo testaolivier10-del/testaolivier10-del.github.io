@@ -134,6 +134,18 @@ points: `docs/aphug-needs-author.md`; briefs (authors A-G, builders T1-T4): `doc
 `hug-2027` in the Worker, migration `2026-11j-aphug.sql` and the owner grant done: spec section 9); merges right after
 AP® Microeconomics, which this branch already contains (fifteen courses, twelve AP® Exams).
 
+## Genetics course (college)
+
+`docs/genetics-spec.md` is the source of truth (owner brief, scope, build plan, status, decisions); read it before
+Genetics work and update it in the same commit. Forked from AP® Environmental Science (`genetics/`, `gen-*`, `Gen*`,
+storage `genetics_`), with Organic Chemistry's three tests instead of AP® exams. Formats and launch list:
+`docs/genetics-architecture.md`; writing rules (originality check included): `docs/genetics-authoring-guide.md`; map:
+`docs/genetics-dependency-map.json`; open points: `docs/genetics-needs-author.md`; reviews: `docs/genetics-reviews/`.
+Live since 2026-12-16 (owner's word): registered `live`, migration `2026-12e-genetics.sql` applied to the live
+database that day as Supabase migration `2026_12e_genetics` (its header still reads NOT APPLIED, as every applied
+migration's does). Premium on sale since 2026-12-16 (spec section 8: Polar products, Worker setting and the flag all done). Out of the sitemap (`scripts/sitemap-hold.json`) and out of the ChatGPT app (`docs/chatgpt-app.md`).
+Topic 8.5 `phage-genetics` is not written: see `docs/genetics-needs-author.md`.
+
 ## AI FRQ grader (AP® courses)
 
 `docs/frq-grader.md` is the status file (owner decisions, design, setup, eval and launch rule). Worker:
@@ -195,6 +207,12 @@ choices on teacher printed tests, Env Sci length cues, tally fixes), live answer
 `docs/analytics-plan.md` is the status file: the Umami proxy and bot filter, first-touch source, question tallies
 (`question_stats`), exam-quit, read depth, tool use (`tool-open`, `tool-touch`, `tool-mode`, `tool-use`) and the rest, plus
 how to verify and read them.
+
+## Tracking plan (2026-12-13)
+
+`docs/tracking-plan.md` is the status file: the 2026-12-14 tracking check, the questions the owner wants answered,
+the PostHog plan (events, recordings Claude reviews, surveys) and owner steps. `docs/chatgpt-app.md`: the LevlPrep
+app inside ChatGPT.
 
 ## Video lessons
 
@@ -259,6 +277,40 @@ from page text in `scripts/sitemap-dates.json`), cache headers, plan limits and 
 `docs/reminders.md` is the status file for who is offered reminders (every course's score card, the all-course due
 scan, the email offer, the one question after a new account) and the owner decisions behind it. How they are sent:
 README "Nothing brought anyone back" and `worker/README.md`.
+
+## Page switching
+
+`docs/page-switching.md` is the status file: instant page switches with a loading bar (owner 2026-12-06), the
+header baked into each deployed page (`scripts/bake-chrome.mjs`, in the deploy workflow), render-blocking page
+scripts, hover prefetch and the `.levl-loadbar`.
+
+## Home page (2026-12-12)
+
+`docs/home-2026-12.md`: the course-naming headline, the answered question and Welcome back (`assets/hub-home.js`),
+grouped course grid, price line and the header search bar.
+
+## Settings and Profile (2026-12-14)
+
+`docs/settings.md` is the status file: Profile shows how you are doing, Settings (`settings.html`,
+`assets/settings-page.js`) holds every switch and took in the old Account page (`account.html` redirects), the
+first-paint script's three keys (theme with auto, text size, motion) and the practice defaults in `levl_prefs_v1`.
+
+## Path stops, question sets, Premium and Account (2026-12-12)
+
+`docs/path-run.md` (path stops that run themselves, exit and resume, `assets/path-run.js`), `docs/set-step.md`
+(centered sessions and sets one question at a time, `assets/set-step.js`), `docs/premium-account-2026-12.md`
+(Premium page and Account page rethink). Practice panel URL contracts: `docs/practice-panel-contracts.md`.
+
+## Coming back to an unfinished exam (2026-12-14)
+
+`docs/exam-resume.md` is the status file: the eleven AP® exam pages and A&P save the exam in progress
+(`assets/course/exam-save.js`) and offer it again; Organic Chemistry and NREMT have their own.
+
+## Grading control for teachers (2026-12-12)
+
+`docs/grading-2026-12.md` is the status file: the six steps toward Canvas level grading control (points, completion,
+tries, late penalty, teacher graded free response, weighted gradebook, per student changes), owner decisions and how
+`spec.grading` works (`LevlClassModel.grade`, `gradePoints` in the Worker).
 
 ## Usage rules (save tokens, keep quality)
 

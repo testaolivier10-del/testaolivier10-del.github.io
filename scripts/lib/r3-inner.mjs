@@ -27,6 +27,7 @@ export const COURSES = {
   apmacro: { label: 'AP&reg; Macroeconomics', name: 'AP&reg; Macroeconomics' },
   apmicro: { label: 'AP&reg; Microeconomics', name: 'AP&reg; Microeconomics' },
   aphug: { label: 'AP&reg; Human Geography', name: 'AP&reg; Human Geography' },
+  genetics: { label: 'Genetics', name: 'Genetics' },
 };
 const AP = new Set(['apbio', 'apchem', 'apphys', 'apcalc', 'apcalcbc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apmacro', 'apmicro', 'aphug']);
 

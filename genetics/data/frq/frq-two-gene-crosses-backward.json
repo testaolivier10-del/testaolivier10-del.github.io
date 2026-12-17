@@ -1,0 +1,183 @@
+{
+ "id": "frq-two-gene-crosses-backward",
+ "type": "problem",
+ "points": 10,
+ "title": "From an F2 back to the parents: flower color and height",
+ "units": [
+  "mendel-probability"
+ ],
+ "topics": [
+  "two-gene-crosses",
+  "testcrosses",
+  "one-gene-crosses"
+ ],
+ "practices": [
+  "2",
+  "3"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "An F₂ with two traits",
+  "invented": true,
+  "table": {
+   "caption": "Phenotypes of 480 F<sub>2</sub> plants (invented data for practice)",
+   "cols": [
+    "Phenotype",
+    "Number of plants"
+   ],
+   "rows": [
+    [
+     "Purple flowers, tall",
+     "268"
+    ],
+    [
+     "Purple flowers, short",
+     "92"
+    ],
+    [
+     "White flowers, tall",
+     "88"
+    ],
+    [
+     "White flowers, short",
+     "32"
+    ]
+   ]
+  },
+  "text": "A true-breeding plant with purple flowers and short stems was crossed with a true-breeding plant with white flowers and tall stems. Every F<sub>1</sub> plant had purple flowers and tall stems. The F<sub>1</sub> plants self-fertilized and gave the F<sub>2</sub> in the table. Use <i>P</i> and <i>p</i> for flower color and <i>T</i> and <i>t</i> for height."
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which flower color and which height are dominant? Give the evidence.",
+   "rubric": [
+    {
+     "point": "Purple and tall are dominant.",
+     "accept": [
+      "<i>P</i> = purple and <i>T</i> = tall"
+     ]
+    },
+    {
+     "point": "Evidence: each F<sub>1</sub> plant is heterozygous and shows purple and tall, so these are the phenotypes of the heterozygote.",
+     "accept": [
+      "white and short vanish in the F<sub>1</sub> and return in the F<sub>2</sub>",
+      "white and short are about 1/4 of the F<sub>2</sub> each"
+     ]
+    }
+   ],
+   "sample": "Purple and tall are dominant. The parents were true-breeding and different, so every F<sub>1</sub> plant is heterozygous for both genes, and all the F<sub>1</sub> plants were purple and tall. White and short were hidden in the F<sub>1</sub> and came back in about a quarter of the F<sub>2</sub>."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Treat each gene on its own. Find the totals for flower color and for height, and say what ratio each one fits.",
+   "rubric": [
+    {
+     "point": "Flower color: 360 purple to 120 white, which is 3:1.",
+     "accept": [
+      "268 + 92 = 360 and 88 + 32 = 120"
+     ]
+    },
+    {
+     "point": "Height: 356 tall to 124 short, which is about 3:1.",
+     "accept": [
+      "268 + 88 = 356 and 92 + 32 = 124",
+      "2.87 to 1"
+     ]
+    }
+   ],
+   "sample": "Flower color: 268 + 92 = 360 purple and 88 + 32 = 120 white, exactly 3:1. Height: 268 + 88 = 356 tall and 92 + 32 = 124 short, or 2.87:1, close to 3:1. Each gene fits a cross between two heterozygotes."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Write the genotypes of the two original parents and of the F<sub>1</sub>.",
+   "rubric": [
+    {
+     "point": "Parents: <i>PP tt</i> (purple, short) and <i>pp TT</i> (white, tall).",
+     "accept": [
+      "the same genotypes with other letters, if the letters are defined"
+     ]
+    },
+    {
+     "point": "F<sub>1</sub>: <i>Pp Tt</i>.",
+     "accept": [
+      "heterozygous for both genes"
+     ]
+    }
+   ],
+   "sample": "The parents were true-breeding, so they were homozygous: <i>PP tt</i> (purple, short) and <i>pp TT</i> (white, tall). The F<sub>1</sub> got <i>Pt</i> from one and <i>pT</i> from the other, so it is <i>Pp Tt</i>."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "If the two genes assort independently, how many of the 480 F<sub>2</sub> plants should be purple and short? Of the purple, short plants, what fraction should be heterozygous for flower color?",
+   "rubric": [
+    {
+     "point": "Expected number: 3/4 × 1/4 = 3/16, and 3/16 × 480 = 90 plants.",
+     "accept": [
+      "90"
+     ]
+    },
+    {
+     "point": "2/3 of the purple, short plants are <i>Pp tt</i>.",
+     "accept": [
+      "0.67",
+      "among purple plants <i>PP</i> : <i>Pp</i> is 1 : 2"
+     ]
+    }
+   ],
+   "sample": "Purple has chance 3/4 and short has chance 1/4, so purple and short is 3/16. Of 480 plants that is 90, close to the 92 observed. A purple plant from <i>Pp</i> × <i>Pp</i> is <i>PP</i> or <i>Pp</i> in the ratio 1 : 2, so 2/3 of the purple, short plants are heterozygous for flower color. All of them are <i>tt</i>.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       480,
+       {
+        "fn": "crossProb",
+        "args": [
+         "Pp Tt",
+         "Pp Tt",
+         "P_ tt"
+        ]
+       }
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 120,
+       "why": "That is all the short plants, 1/4 of 480. Only 3/4 of them are purple."
+      },
+      {
+       "value": 30,
+       "why": "That is 1/16 of 480, the expectation for white and short."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "You pick one purple, short F<sub>2</sub> plant. Describe a testcross that shows its genotype, and give the offspring you expect for each possible genotype.",
+   "rubric": [
+    {
+     "point": "Cross it with a plant that is homozygous recessive for flower color: a white, short plant, <i>pp tt</i>.",
+     "accept": [
+      "any <i>pp</i> plant, if the answer says that only flower color is in question"
+     ]
+    },
+    {
+     "point": "<i>PP tt</i> gives all purple offspring. <i>Pp tt</i> gives about 1 purple to 1 white.",
+     "accept": [
+      "one white offspring proves <i>Pp</i>"
+     ]
+    }
+   ],
+   "sample": "Cross it with a white, short plant, <i>pp tt</i>. If the F<sub>2</sub> plant is <i>PP tt</i>, every offspring is <i>Pp tt</i>, purple and short. If it is <i>Pp tt</i>, about half the offspring are purple and short (<i>Pp tt</i>) and half are white and short (<i>pp tt</i>). One white offspring is enough to show that it is <i>Pp</i>. If the first seven or more offspring are all purple, it is very likely <i>PP</i>."
+  }
+ ]
+}

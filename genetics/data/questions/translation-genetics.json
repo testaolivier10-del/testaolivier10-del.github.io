@@ -1,0 +1,705 @@
+{
+ "stimuli": {
+  "translation-genetics-s1": {
+   "kind": "text",
+   "title": "A ribosome at work",
+   "source": "Invented sequence for practice",
+   "passage": "A ribosome is partway along the mRNA below. At this moment the codon UUC is in its P site and the next codon, GAC, is in its A site. The A site has no tRNA yet.<span role=\"group\" tabindex=\"0\" aria-label=\"mRNA in three lines\" style=\"display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace\">5′-GCUACG AUG GCA CAA\n    UUC GAC CUA CGC AAG\n    UGA CAG-3′</span>Key: AUG Met, GCA Ala, CAA Gln, UUC Phe, GAC Asp, CUA Leu, CGC Arg, AAG Lys, UGA stop."
+  },
+  "translation-genetics-s2": {
+   "kind": "quantitative",
+   "title": "Three early stops and three suppressors",
+   "invented": true,
+   "text": "A bacterium needs enzyme E to grow on minimal medium. Alleles <i>e1</i>, <i>e2</i> and <i>e3</i> each have a different stop codon in the middle of the gene. Strains <i>supA</i>, <i>supB</i> and <i>supC</i> each carry a changed tRNA gene, whose tRNA reads one or more stop codons and adds an amino acid there.",
+   "table": {
+    "caption": "Growth on minimal medium (invented data for practice)",
+    "cols": [
+     "tRNA genes",
+     "<i>e1</i>",
+     "<i>e2</i>",
+     "<i>e3</i>"
+    ],
+    "rows": [
+     [
+      "Wild type",
+      "no",
+      "no",
+      "no"
+     ],
+     [
+      "<i>supA</i>",
+      "yes",
+      "no",
+      "no"
+     ],
+     [
+      "<i>supB</i>",
+      "yes",
+      "yes",
+      "no"
+     ],
+     [
+      "<i>supC</i>",
+      "no",
+      "no",
+      "yes"
+     ]
+    ]
+   }
+  },
+  "translation-genetics-s3": {
+   "kind": "quantitative",
+   "title": "Four changes in one human mRNA",
+   "invented": true,
+   "text": "The normal mRNA codes for a protein of 310 amino acids. Besides the start codon there is another AUG in the same frame, at codon 31, and no AUG between them. Four alleles each have one changed base in this mRNA.",
+   "table": {
+    "caption": "Changes in the mRNA (invented data for practice)",
+    "cols": [
+     "Allele",
+     "Change"
+    ],
+    "rows": [
+     [
+      "1",
+      "Start codon AUG becomes AAG"
+     ],
+     [
+      "2",
+      "A new AUG in the 5′ untranslated region, in another frame, with a stop codon 12 codons after it"
+     ],
+     [
+      "3",
+      "Stop codon UGA becomes CGA; the next stop codon in this frame comes 10 codons after it"
+     ],
+     [
+      "4",
+      "Codon 200, UGG, becomes UGA"
+     ]
+    ]
+   }
+  },
+  "translation-genetics-s4": {
+   "kind": "text",
+   "title": "A yeast that reads one codon differently",
+   "source": "Based on Mühlhausen and others (2021) and earlier work on <i>Candida</i>; the gene is invented",
+   "passage": "In nearly all organisms the codon CUG means Leu. In the yeast <i>Candida albicans</i> it means Ser: a tRNA with the anticodon 5′-CAG-3′ carries Ser. Baker's yeast reads CUG as Leu. Researchers move a baker's yeast gene into <i>Candida albicans</i>. The gene has 34 codons for Leu: 14 are UUG, 9 are CUG and 11 are others."
+  }
+ },
+ "items": [
+  {
+   "id": "gen-translation-genetics-1",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "translation-genetics-s1",
+   "q": "The ribosome has just moved, and one empty tRNA has left through the E site. Which anticodon can that tRNA have?",
+   "options": [
+    "<code style=\"white-space:nowrap\">5′-GUU-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-CAA-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-UUG-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-AAC-3′</code>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Before UUC, the P site held the codon CAA. The tRNA that read it passed on the chain and left. Write the partner under the codon, 3′-GUU-5′, then turn it around to the standard direction: 5′-UUG-3′.",
+    "options": [
+     "These bases pair with CAA only if both run the same way. Codon and anticodon are antiparallel.",
+     "This is the codon itself.",
+     "Right: turned around it reads 3′-GUU-5′, which pairs with 5′-CAA-3′.",
+     "This is the codon read backward, so each base would face its own kind."
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-2",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "translation-genetics-s1",
+   "q": "What is attached to the tRNA in the P site?",
+   "options": [
+    "Asp",
+    "Met-Ala-Gln-Phe",
+    "Met-Ala-Gln",
+    "Phe"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The chain starts at AUG and has one amino acid for each codon up to and including the one in the P site.",
+    "options": [
+     "Asp will come with the next tRNA, in the A site.",
+     "Right: the tRNA in the P site holds the whole chain made so far.",
+     "This chain was there one step ago. Phe has been added since.",
+     "The tRNA brought Phe. By now the older part of the chain has been joined to it."
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-3",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "translation-genetics-s1",
+   "q": "The next tRNA binds and the new peptide bond forms. Just after that, before the ribosome moves, where is the chain?",
+   "options": [
+    "On the tRNA in the P site",
+    "On the mRNA at the next codon",
+    "On the tRNA in the E site",
+    "On the tRNA in the A site"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "At each step the whole chain moves onto the newest amino acid. The new amino acid is thus at the end of the chain. After the ribosome moves, this tRNA is in the P site.",
+    "options": [
+     "This tRNA has just given up the chain. It is now empty and leaves through the E site.",
+     "The chain is joined to a tRNA. It does not touch the mRNA.",
+     "A tRNA in the E site has nothing attached and is about to leave.",
+     "Right: the chain is passed to the amino acid of the new tRNA, and then the ribosome moves on."
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-4",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "translation-genetics-s1",
+   "q": "Counting from this moment, how many more tRNAs will enter the A site before the protein is finished?",
+   "why": {
+    "correct": "Still to come are Asp, Leu, Arg and Lys: 4 tRNAs. At UGA a release factor, which is a protein, enters in place of a tRNA."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      8,
+      4
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 5,
+      "why": "You counted the stop codon. No ordinary tRNA reads UGA. A release factor binds there."
+     },
+     {
+      "value": 8,
+      "why": "8 is the whole protein. Four amino acids are already in the chain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-5",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "translation-genetics-s2",
+   "q": "Use the wobble rules (the first base of the anticodon, 5′ end: C reads G, and U reads A or G). Which stop codon does <i>e2</i> have?",
+   "options": [
+    "UAG",
+    "UGA",
+    "UAA",
+    "UAU"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "UAA and UAG differ in the third base, so one tRNA with U at the wobble position reads both: <i>supB</i>. A tRNA for UAG alone has C there: <i>supA</i>. So <i>e1</i> is UAG, <i>e2</i> is UAA and <i>e3</i> is UGA.",
+    "options": [
+     "An anticodon with C at its 5′ end reads UAG and not UAA. That is <i>supA</i>, and it helps <i>e1</i>.",
+     "UGA differs from the other two in its second base, where wobble is not allowed. It belongs to <i>e3</i>.",
+     "Right: one tRNA reads the stops of both <i>e1</i> and <i>e2</i>, so these are UAA and UAG, and <i>supA</i> can read UAG alone but not UAA alone.",
+     "UAU is a codon for Tyr, not a stop codon."
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-6",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "translation-genetics-s2",
+   "q": "What is the anticodon of the changed tRNA in <i>supB</i>?",
+   "options": [
+    "<code style=\"white-space:nowrap\">5′-UCA-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-CUA-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-UUA-3′</code>",
+    "<code style=\"white-space:nowrap\">5′-AUU-3′</code>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Start from UAA. Its partner is 3′-AUU-5′, or 5′-UUA-3′. The U at the 5′ end is at the wobble position and also accepts G.",
+    "options": [
+     "This reads UGA, which is the pattern of <i>supC</i>.",
+     "This reads UAG and not UAA, which is the pattern of <i>supA</i>.",
+     "Right: it pairs with 5′-UAA-3′, and by wobble with 5′-UAG-3′.",
+     "This is UUA in the other direction. It pairs with 5′-AAU-3′, a codon for Asn."
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-7",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "translation-genetics-s2",
+   "q": "Many normal genes end in a stop codon too. Why do <i>supA</i> cells survive with a tRNA that reads UAG?",
+   "options": [
+    "It is made in cells that have an early stop and is absent from others",
+    "It reads UAG some of the time, and few of the genes end in UAG",
+    "It adds Met at each UAG, so a new protein starts there",
+    "It reads UAG in mutant genes and ignores it at the end of normal genes"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Suppression is partial. Enough of enzyme E is completed for growth, and most normal proteins still end where they should. In <i>E. coli</i>, UAG is the rarest of the three stop codons.",
+    "options": [
+     "The changed tRNA gene is transcribed whether or not another gene has a mutation.",
+     "Right: release factors still win often, and the other stop codons are not affected.",
+     "The changed tRNA adds an amino acid to the growing chain. It does not start a new one.",
+     "A tRNA sees three bases. It has no way to know where in a gene they are."
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-8",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "translation-genetics-s2",
+   "q": "Phage grown on an <i>e1 supA</i> strain carry the <i>e1</i> allele by transduction into a cell with wild-type tRNA genes, where it replaces the normal allele. The <i>supA</i> gene is far away and is not transferred. Can the new strain grow on minimal medium?",
+   "options": [
+    "No, since <i>e1</i> still has its early stop codon and nothing now reads it",
+    "No, since phage DNA takes the place of the tRNA genes",
+    "Yes, since the <i>e1</i> allele was repaired in the <i>supA</i> strain",
+    "Yes, since the enzyme made earlier is carried along by the phage"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is how a suppressor in a second gene is told apart from a true repair: separate the two genes and the mutant phenotype returns.",
+    "options": [
+     "Right: the suppressor was a change in another gene, and it stayed behind.",
+     "The tRNA genes are not touched. They are wild type and read no stop codon.",
+     "The stop codon is still in the gene. The suppressor hid its effect during translation.",
+     "Transduction moves DNA. A few enzyme molecules could not support a growing colony."
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-9",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "translation-genetics-s3",
+   "q": "In allele 1 the ribosome passes the lost start codon and begins at the next AUG. How many amino acids does the protein have?",
+   "why": {
+    "correct": "Codon 31 is now the first. Codons 1 to 30 are not translated: 310 − 30 = 280. Since the frame is the same, the rest of the protein is normal."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      310,
+      30
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 279,
+      "why": "Codon 31 itself is translated, as Met. So 30 codons are lost, not 31."
+     },
+     {
+      "value": 310,
+      "why": "The first 30 codons lie before the new start."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-10",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "translation-genetics-s3",
+   "q": "What do you expect from allele 2?",
+   "options": [
+    "No mRNA, since the new AUG is upstream of the start codon",
+    "The normal protein in normal amounts, since the start codon is intact",
+    "The normal protein with 12 more amino acids at its front end",
+    "Many short chains and little of the normal protein"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In eukaryotes the small subunit binds near the cap and moves along to the first AUG. A new AUG in the 5′ untranslated region can capture most ribosomes.",
+    "options": [
+     "The change affects translation. The mRNA is made as before.",
+     "The ribosome comes from the 5′ end, so it meets the new AUG first.",
+     "The new AUG is in another frame and meets a stop codon, so it does not lead into the normal protein.",
+     "Right: most ribosomes start at the first AUG they meet, which is now the new one."
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-11",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "translation-genetics-s3",
+   "q": "How many amino acids does the protein of allele 3 have?",
+   "why": {
+    "correct": "The old stop codon was codon 311. It now codes for Arg. The next stop codon is 10 codons after it, at 321, so the last amino acid is number 320."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      310,
+      10
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 321,
+      "why": "Codon 321 is the new stop codon, and it adds no amino acid."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-12",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "translation-genetics-s3",
+   "q": "Which of the four alleles gives an mRNA that is shorter or longer than normal when it is transcribed?",
+   "options": [
+    "Allele 4, since its early stop codon ends the mRNA at codon 200",
+    "None of them, since each has the same number of bases as the normal one",
+    "Allele 3, since its mRNA runs on to the next stop codon",
+    "Allele 1, since its mRNA begins at the second AUG"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Protein lengths are 280, about 12, 320 and 199. The length of the transcript is the same in each. Cells may later break down an mRNA with an early stop codon faster, which lowers its amount.",
+    "options": [
+     "The stop codon ends the protein. The mRNA has already been made in full.",
+     "Right: one base was exchanged for another, and RNA polymerase does not read codons.",
+     "The mRNA always had these bases. Now they are translated.",
+     "Transcription begins at +1 in each allele. Only the place where translation starts has moved."
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-13",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "translation-genetics-s4",
+   "q": "At how many places will the protein made in <i>Candida</i> differ from the one made in baker's yeast?",
+   "why": {
+    "correct": "The codons CUG are read as Ser: 9 places. The other 25 Leu codons mean Leu in both yeasts."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      34,
+      {
+       "fn": "add",
+       "args": [
+        14,
+        11
+       ]
+      }
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 34,
+      "why": "Just one of the six Leu codons has changed its meaning. The other Leu codons are read as usual."
+     },
+     {
+      "value": 25,
+      "why": "25 is the number of Leu codons that are not CUG."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-14",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "translation-genetics-s4",
+   "q": "Which molecule makes the difference between the two yeasts?",
+   "options": [
+    "The ribosome, which checks the amino acid on each tRNA",
+    "The enzyme and tRNA pair that puts Ser on a tRNA with anticodon 5′-CAG-3′",
+    "The mRNA, which has other bases in <i>Candida</i>",
+    "The RNA polymerase, which copies CTG as UCG"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The genetic code lives in the tRNAs and the enzymes that load them, the aminoacyl-tRNA synthetases.",
+    "options": [
+     "The ribosome checks how codon and anticodon pair. It accepts whatever the tRNA carries.",
+     "Right: the meaning of a codon is set when a tRNA is loaded with its amino acid.",
+     "The gene was moved unchanged, so the mRNA has the same codons.",
+     "RNA polymerase copies base by base, in both yeasts alike."
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-15",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "translation-genetics-s4",
+   "q": "How should the gene be changed so that <i>Candida</i> makes the baker's yeast protein?",
+   "options": [
+    "Change each UUG codon to CUG",
+    "Change the promoter to a stronger one",
+    "Change each CUG codon to UUG",
+    "Change each CUG codon to UCU"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Use a codon that both cells read in the same way. Genes for <i>Candida</i> experiments are rewritten like this in practice.",
+    "options": [
+     "This would add 14 more places with Ser.",
+     "This makes more of the wrong protein.",
+     "Right: UUG means Leu in both yeasts.",
+     "UCU means Ser in both yeasts, so this fixes the error in place."
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-16",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "numeric",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Arg has six codons: CGU, CGC, CGA, CGG, AGA and AGG. A bacterium has lost all its tRNAs for Arg but two, with the anticodons <code style=\"white-space:nowrap\">5′-ICG-3′</code> and <code style=\"white-space:nowrap\">5′-UCU-3′</code>. By the wobble rules (anticodon 5′ base: C reads G; A reads U; G reads C or U; U reads A or G; I reads U, C or A), how many of the six codons can it still read?",
+   "why": {
+    "correct": "Turn each anticodon around. 3′-GCI-5′ pairs with CG_, and I reads three of the four bases: CGU, CGC and CGA. 3′-UCU-5′ pairs with AG_, and U reads A or G: AGA and AGG. Together that is 5. No tRNA is left for CGG, so translation would stall there."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      3,
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 6,
+      "why": "One codon is left out. I does not read G, so CGG has no tRNA."
+     },
+     {
+      "value": 2,
+      "why": "That is one codon for each tRNA. Wobble lets one tRNA read two or three."
+     },
+     {
+      "value": 3,
+      "why": "Those are the codons of the first tRNA. Add the ones that the second tRNA reads."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-17",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A tRNA has the anticodon <code style=\"white-space:nowrap\">5′-GAA-3′</code>. Which codons can it read by the wobble rules?",
+   "options": [
+    "GAA and GAG",
+    "UUC and UUU",
+    "CUU and UUU",
+    "UUC alone"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Turn the anticodon around: 3′-AAG-5′. Opposite it lies 5′-UUC-3′. The last pair is the loose one: G with C or U. Both codons mean Phe.",
+    "options": [
+     "These look like the anticodon. Codon and anticodon are complementary.",
+     "Right: the A bases pair with U and U, and G at the wobble position accepts C or U.",
+     "This puts the wobble at the first base of the codon. It is at the third base, which faces the 5′ end of the anticodon.",
+     "UUC is the exact match, but G at the 5′ end also pairs with U."
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-18",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "One bacterial mRNA codes for three separate proteins, one after another. Most human mRNAs code for one. What lets the bacterium start in the middle of an mRNA?",
+   "options": [
+    "Each coding part has its own promoter, which the ribosome binds",
+    "The ribosome reads through the stop codons between the three parts",
+    "Each coding part has its own 5′ cap, which the ribosome binds",
+    "Each coding part has its own ribosome binding site just upstream of its AUG"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Human ribosomes usually load at the cap and look for the first AUG. Bacterial ribosomes bind a short sequence, the Shine-Dalgarno sequence, that can lie in front of several start codons on one mRNA.",
+    "options": [
+     "Promoters are bound by RNA polymerase, on DNA.",
+     "Then one long protein would be made. The three proteins are separate.",
+     "Bacterial mRNA has no cap. In human mRNA the cap is at the one 5′ end.",
+     "Right: the ribosome finds it by pairing between mRNA and rRNA, anywhere along the mRNA."
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-19",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A protein has a mass of 45,100 daltons, and an amino acid in a protein averages 110 daltons. How many nucleotides of the mRNA, from the start codon through the stop codon, code for it?",
+   "why": {
+    "correct": "45,100 ÷ 110 = 410 amino acids. With the stop codon there are 411 codons, and 411 × 3 = 1,233 nucleotides. The mRNA is longer, because of its untranslated regions."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          45100,
+          110
+         ]
+        },
+        1
+       ]
+      },
+      3
+     ]
+    },
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 1230,
+      "why": "You left out the stop codon. The question includes it."
+     },
+     {
+      "value": 410,
+      "why": "410 is the number of amino acids. Each takes three nucleotides."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-20",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 1,
+   "q": "A normal protein has 400 amino acids. One allele of its gene has a stop codon in place of codon 20, and another has one in place of codon 396. Which allele is more likely to give a protein that still works, and why?",
+   "options": [
+    "The one with the stop at codon 396, since nearly the whole chain is made",
+    "Neither, since a stop codon anywhere stops the mRNA from being made",
+    "The one with the stop at codon 20, since the rest of the mRNA is translated as before",
+    "The one with the stop at codon 20, since the early part of a protein matters little"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Translation runs 5′ to 3′ along the mRNA, and the protein is built in the same order. The position of an early stop tells you how much of the protein is left.",
+    "options": [
+     "Right: the chain grows from the start codon on, so a late stop removes only the last few amino acids.",
+     "Stop codons act in translation, not in transcription.",
+     "After a stop codon the ribosome lets go. It does not go on with the rest.",
+     "The chain would have 19 amino acids of 400. Nearly the whole protein is missing."
+    ]
+   }
+  },
+  {
+   "id": "gen-translation-genetics-21",
+   "unit": "dna-to-protein",
+   "topic": "translation-genetics",
+   "type": "order",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the events of adding one amino acid in order.",
+   "options": [
+    "A synthetase loads a tRNA with its amino acid",
+    "The loaded tRNA pairs with the codon in the A site",
+    "The chain is moved from the tRNA in the P site to the new amino acid",
+    "The ribosome moves three bases toward the 3′ end of the mRNA",
+    "The empty tRNA leaves from the E site"
+   ],
+   "why": {
+    "correct": "Loading happens first, away from the ribosome. Each round ends with the chain in the P site and the A site free for the next tRNA."
+   }
+  }
+ ]
+}

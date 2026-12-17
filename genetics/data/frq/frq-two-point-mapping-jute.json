@@ -1,0 +1,241 @@
+{
+ "id": "frq-two-point-mapping-jute",
+ "type": "problem",
+ "points": 9,
+ "title": "From six testcrosses to a map, and from the map to offspring",
+ "units": [
+  "linkage-mapping"
+ ],
+ "topics": [
+  "two-point-mapping",
+  "three-point-crosses",
+  "linkage-recombination"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Four linked genes in jute",
+  "invented": true,
+  "text": "Four genes of a jute line, <i>q</i>, <i>r</i>, <i>s</i> and <i>v</i>, were tested two at a time in large testcrosses. In each pair the uppercase allele is dominant.",
+  "table": {
+   "caption": "Recombinant offspring for each pair of genes (invented data for practice)",
+   "cols": [
+    "Genes",
+    "Recombinants"
+   ],
+   "rows": [
+    [
+     "<i>q</i> and <i>r</i>",
+     "4.0%"
+    ],
+    [
+     "<i>q</i> and <i>s</i>",
+     "17.4%"
+    ],
+    [
+     "<i>q</i> and <i>v</i>",
+     "11.0%"
+    ],
+    [
+     "<i>r</i> and <i>s</i>",
+     "20.5%"
+    ],
+    [
+     "<i>r</i> and <i>v</i>",
+     "14.2%"
+    ],
+    [
+     "<i>s</i> and <i>v</i>",
+     "8.0%"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Draw the map, with the order of the four genes and the distances between neighbors.",
+   "rubric": [
+    {
+     "point": "Order: <i>r</i>, <i>q</i>, <i>v</i>, <i>s</i> (or the reverse).",
+     "accept": [
+      "<i>s</i>, <i>v</i>, <i>q</i>, <i>r</i>"
+     ]
+    },
+    {
+     "point": "Distances: 4 cM, 11 cM and 8 cM, 23 cM in all.",
+     "accept": [
+      "the three distances between neighbors"
+     ]
+    }
+   ],
+   "sample": "The largest value is 20.5% for <i>r</i> and <i>s</i>, so they are the outer genes. <i>q</i> is 4 cM from <i>r</i>, and <i>v</i> is 8 cM from <i>s</i>. <i>q</i> and <i>v</i> are 11 cM apart. The map is <i>r</i>, 4, <i>q</i>, 11, <i>v</i>, 8, <i>s</i>, with a length of 23 cM."
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "The direct count for <i>r</i> and <i>s</i> is 20.5%, but your map is 23 cM long. Explain the difference.",
+   "rubric": [
+    {
+     "point": "Some gametes had two crossovers between <i>r</i> and <i>s</i>. These look parental for the outer genes, so the direct count misses them.",
+     "accept": [
+      "double crossovers are counted as nonrecombinant"
+     ]
+    }
+   ],
+   "sample": "A gamete with two crossovers between <i>r</i> and <i>s</i> has its outer alleles back in the parental combination. It is counted as nonrecombinant, so the direct count is too low. The sum of short intervals misses far fewer."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A <i>qV</i>/<i>Qv</i> plant is testcrossed and gives 2,000 offspring. How many should show both dominant traits?",
+   "rubric": [
+    {
+     "point": "<i>QV</i> is a recombinant type in this plant, with frequency 0.11/2 = 0.055.",
+     "accept": [
+      "the plant is in repulsion"
+     ]
+    },
+    {
+     "point": "0.055 × 2000 = 110 offspring.",
+     "accept": [
+      "110"
+     ]
+    }
+   ],
+   "sample": "The plant is in repulsion, so <i>qV</i> and <i>Qv</i> are parental and <i>QV</i> is recombinant. Recombinants are 11% of gametes, and <i>QV</i> is half of them: 0.055. Of 2,000 offspring, 110 should show both dominant traits.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "linkedClass",
+      "args": [
+       2000,
+       0.11,
+       "recombinant"
+      ]
+     },
+     "tol": 0.6,
+     "mistakes": [
+      {
+       "value": 220,
+       "why": "That is both recombinant classes. <i>QV</i> is one of the two."
+      },
+      {
+       "value": 890,
+       "why": "That treats <i>QV</i> as parental. This plant is <i>qV</i>/<i>Qv</i>."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "An <i>RQV</i>/<i>rqv</i> plant is testcrossed and gives 5,000 offspring. If crossovers in the two intervals are independent, how many should come from <i>RqV</i> gametes?",
+   "rubric": [
+    {
+     "point": "<i>RqV</i> is a double crossover. Both classes together: 0.04 × 0.11 = 0.0044.",
+     "accept": [
+      "the middle gene alone has switched"
+     ]
+    },
+    {
+     "point": "One class: 0.0022 × 5000 = 11 offspring.",
+     "accept": [
+      "11"
+     ]
+    }
+   ],
+   "sample": "<i>q</i> lies between <i>r</i> and <i>v</i>. In <i>RqV</i> only the middle gene has switched, so this is a double crossover. The chance of both crossovers is 0.04 × 0.11 = 0.0044, shared by <i>RqV</i> and <i>rQv</i>. Each is 0.0022, and 0.0022 × 5000 = 11.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       5000,
+       0.04,
+       0.11,
+       0.5
+      ]
+     },
+     "tol": 0.1,
+     "mistakes": [
+      {
+       "value": 22,
+       "why": "That is both double crossover classes. Take half."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A <i>QV</i>/<i>qv</i> plant self-fertilizes. What is the chance that an offspring shows both recessive traits? Assume that pollen and eggs have the same recombination frequency.",
+   "rubric": [
+    {
+     "point": "<i>qv</i> gametes are parental, with frequency (1 − 0.11)/2 = 0.445.",
+     "accept": [
+      "0.445"
+     ]
+    },
+    {
+     "point": "Both gametes must be <i>qv</i>: 0.445 × 0.445 = 0.198.",
+     "accept": [
+      "about 0.20"
+     ]
+    }
+   ],
+   "sample": "This plant is in coupling, so <i>qv</i> is a parental type with frequency 0.89/2 = 0.445. The offspring needs <i>qv</i> from both sides: 0.445 × 0.445 = 0.198, about 20%. Independent assortment would give 1/16, about 6%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "linkedClass",
+        "args": [
+         1,
+         0.11,
+         "parental"
+        ]
+       },
+       {
+        "fn": "linkedClass",
+        "args": [
+         1,
+         0.11,
+         "parental"
+        ]
+       }
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 0.445,
+       "why": "That is one gamete. The offspring needs two."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         16
+        ]
+       },
+       "why": "That assumes independent assortment."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

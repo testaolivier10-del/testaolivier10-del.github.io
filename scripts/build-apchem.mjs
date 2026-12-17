@@ -232,8 +232,7 @@ ${parts.map((p, i) => `  <section class="chem-part chem-step${i === 0 ? ' is-on'
     <div class="chem-ls-actions chem-nav-ref"><button type="button" class="chem-ls-back">&larr; Previous</button><button type="button" class="chem-ls-go">Continue &rarr;</button><a class="chem-ls-go" hidden href="${nx ? `${nx.id}.html">Next lesson` : `../units/${ch.id}.html">Back to the unit`} &rarr;</a></div>
   </div>
   <div class="cx-ls-end">
-    ${shareBar(`lessons/${id}.html`, `${t.title}: chemistry lesson`, 'lesson')}
-    <p class="chem-small chem-nav-ref"><a href="../practice.html?topic=${id}">Question set for this topic</a></p>
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
   </div>
   </main>
 </div>

@@ -79,7 +79,7 @@ begin
   -- Validated here rather than trusted from the browser. This function is
   -- reachable by anyone who can open the site, so the only things that stop it
   -- becoming a free text-storage service are these bounds.
-  if p_course not in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug') then
+  if p_course not in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug', 'genetics') then
     raise exception 'unknown course';
   end if;
   if p_reason not in ('wrong-answer', 'unclear', 'typo', 'outdated', 'other') then
@@ -576,7 +576,7 @@ security definer
 set search_path = public
 as $$
 begin
-  if p_course not in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug') then
+  if p_course not in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug', 'genetics') then
     raise exception 'unknown course';
   end if;
   if p_email is null or length(p_email) > 254
@@ -612,7 +612,7 @@ create table if not exists public.premium_passes (
   id          bigint generated always as identity primary key,
   created_at  timestamptz not null default now(),
   user_id     uuid not null references auth.users (id) on delete cascade,
-  course      text not null check (course in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug')),
+  course      text not null check (course in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug', 'genetics')),
   pass        text not null,          -- 'nremt-90', 'ochem-semester', 'grant', …
   starts_at   timestamptz not null default now(),
   expires_at  timestamptz not null,
@@ -741,7 +741,7 @@ alter table public.premium_guarantee_claims enable row level security;
 -- ---------------------------------------------------------------------------
 create table if not exists public.premium_funnel (
   day    date not null default current_date,
-  course text not null check (course in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug')),
+  course text not null check (course in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug', 'genetics')),
   step   text not null check (step in ('gate-shown', 'limit-hit', 'interest', 'signin-for-checkout', 'checkout-start', 'checkout-paid')),
   n      integer not null default 0,
   primary key (day, course, step)
@@ -756,7 +756,7 @@ security definer
 set search_path = public
 as $$
 begin
-  if p_course is null or p_course not in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug')
+  if p_course is null or p_course not in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug', 'genetics')
      or p_step is null or p_step not in ('gate-shown', 'limit-hit', 'interest', 'signin-for-checkout', 'checkout-start') then
     return;
   end if;
@@ -993,7 +993,7 @@ declare
   v_start timestamptz;
   v_end timestamptz;
 begin
-  if p_user is null or p_course is null or p_course not in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug')
+  if p_user is null or p_course is null or p_course not in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug', 'genetics')
      or p_pass is null or p_days is null or p_days < 1 or p_days > 400
      or (p_until is not null and p_until > now() + interval '400 days') then
     raise exception 'bad pass';
@@ -1084,7 +1084,7 @@ $$;
 create table if not exists public.exam_completions (
   id          bigint generated always as identity primary key,
   user_id     uuid not null references auth.users (id) on delete cascade,
-  course      text not null check (course in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug')),
+  course      text not null check (course in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug', 'genetics')),
   questions   integer not null check (questions between 1 and 300),
   finished_at timestamptz not null default now()
 );
@@ -1103,7 +1103,7 @@ as $$
 declare
   v_uid uuid := auth.uid();
 begin
-  if v_uid is null or p_course is null or p_course not in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug')
+  if v_uid is null or p_course is null or p_course not in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug', 'genetics')
      or p_questions is null or p_questions < 1 or p_questions > 300 then
     return false;
   end if;
@@ -1141,7 +1141,7 @@ security definer
 set search_path = public
 as $$
 begin
-  if p_course is null or p_course not in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug') then
+  if p_course is null or p_course not in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug', 'genetics') then
     return;
   end if;
   insert into public.premium_funnel (course, step, n)
@@ -3479,8 +3479,8 @@ declare
 begin
   if auth.uid() is null then return null; end if;
   if not exists (select 1 from public.teacher_profiles where user_id = auth.uid()) then return null; end if;
-  -- The ten AP® courses, EMT (nremt), organic chemistry (ochem) and A&P (anp).
-  if p_course !~ '^(apbio|apchem|apphys|apcalc|apcalcbc|apstat|apenv|appsych|apprecalc|apmacro|apmicro|aphug|nremt|ochem|anp)$' then return null; end if;
+  -- The AP® courses, EMT (nremt), organic chemistry (ochem), A&P (anp) and genetics.
+  if p_course !~ '^(apbio|apchem|apphys|apcalc|apcalcbc|apstat|apenv|appsych|apprecalc|apmacro|apmicro|aphug|nremt|ochem|anp|genetics)$' then return null; end if;
   if p_name is null or length(btrim(p_name)) < 1 or length(p_name) > 60 then return null; end if;
   if (select count(*) from public.classes where teacher_id = auth.uid() and not archived) >= 30 then return null; end if;
   insert into public.classes (teacher_id, course, name, code, unit_order)
@@ -3504,7 +3504,7 @@ declare
 begin
   if auth.uid() is null then return null; end if;
   if not exists (select 1 from public.teacher_profiles where user_id = auth.uid()) then return null; end if;
-  if coalesce(p_data->>'course', '') !~ '^(apbio|apchem|apphys|apcalc|apcalcbc|apstat|apenv|appsych|apprecalc|apmacro|apmicro|aphug|nremt|ochem|anp)$' then return null; end if;
+  if coalesce(p_data->>'course', '') !~ '^(apbio|apchem|apphys|apcalc|apcalcbc|apstat|apenv|appsych|apprecalc|apmacro|apmicro|aphug|nremt|ochem|anp|genetics)$' then return null; end if;
   if length(coalesce(p_data->>'q', '')) not between 1 and 2000 then return null; end if;
   if jsonb_typeof(p_data->'options') <> 'array' then return null; end if;
   n := jsonb_array_length(p_data->'options');
@@ -3606,7 +3606,7 @@ revoke all on public.free_usage from anon, authenticated;
 create or replace function public.free_usage_course_ok(p_course text)
 returns boolean language sql immutable as $$
   select p_course in ('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych',
-                      'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug');
+                      'apprecalc', 'apcalcbc', 'apmacro', 'apmicro', 'aphug', 'genetics');
 $$;
 
 -- A local date the browser may claim: within a day of the server's, either way (time zones).
@@ -3942,6 +3942,926 @@ as $$
                'late_until', a.late_until + make_interval(days => m.extra_days),
                'required', a.required) order by a.due_at nulls last)
              from public.class_assignments a
+            where a.class_id = c.id and a.opens_at <= now()
+              and (a.students is null or a.students ? m.student_id::text)), '[]'::jsonb))
+           order by m.joined_at), '[]'::jsonb)
+    from public.class_members m
+    join public.classes c on c.id = m.class_id and not c.archived
+    left join public.teacher_profiles p on p.user_id = c.teacher_id
+   where m.student_id = auth.uid() and auth.uid() is not null;
+$$;
+
+-- 2026-12a: teacher trial, Class Premium to keep assigning, merged class summaries (scripts/sql/migrations/2026-12a-class-trial.sql).
+create table if not exists public.teacher_trials (
+  teacher_id uuid primary key references auth.users(id) on delete cascade,
+  class_id   uuid references public.classes(id) on delete set null,
+  started_at timestamptz not null default now(),
+  ends_at    timestamptz not null
+);
+alter table public.teacher_trials enable row level security;
+revoke all on public.teacher_trials from anon, authenticated;
+
+-- Students in a class, not counting its teacher.
+create or replace function public.class_student_count(p_class uuid)
+returns integer language sql stable security definer set search_path = public as $$
+  select count(*)::integer from public.class_members m join public.classes c on c.id = m.class_id
+   where m.class_id = p_class and m.student_id <> c.teacher_id;
+$$;
+
+-- Starts the owner's trial when this class has 5 students and the owner never had one.
+create or replace function public.class_trial_maybe_start(p_class uuid)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.teacher_trials (teacher_id, class_id, started_at, ends_at)
+  select c.teacher_id, c.id, now(), now() + interval '30 days'
+    from public.classes c
+   where c.id = p_class and not c.archived and public.class_student_count(c.id) >= 5
+  on conflict (teacher_id) do nothing;
+end;
+$$;
+
+-- For the teacher's page: { state: waiting | active | ended, ends_at, students, needed }.
+create or replace function public.class_trial_state(p_class uuid)
+returns jsonb language sql stable security definer set search_path = public as $$
+  select jsonb_build_object(
+           'state', case when t.teacher_id is null then 'waiting' when t.ends_at > now() then 'active' else 'ended' end,
+           'ends_at', t.ends_at, 'students', public.class_student_count(c.id), 'needed', 5)
+    from public.classes c
+    left join public.teacher_trials t on t.teacher_id = c.teacher_id
+   where c.id = p_class;
+$$;
+
+-- New work may be assigned: paid seats, a running trial, or a trial not started yet.
+create or replace function public.class_can_assign(p_class uuid)
+returns boolean language sql stable security definer set search_path = public as $$
+  select coalesce((public.class_premium_state(p_class)->>'seats')::integer, 0) > 0
+      or coalesce(public.class_trial_state(p_class)->>'state', 'waiting') <> 'ended';
+$$;
+
+-- The latest a class's cover lasts for this user in this course: paid seats (in the order students joined), or
+-- the class owner's running trial (every student, the teacher and co-teachers).
+create or replace function public.class_premium_until(p_user uuid, p_course text)
+returns timestamptz language sql stable security definer set search_path = public as $$
+  select greatest(
+    (select max((st->>'expires_at')::timestamptz)
+       from public.classes c
+      cross join lateral public.class_premium_state(c.id) st
+      where c.course = p_course and not c.archived
+        and (st->>'seats')::integer > 0
+        and (c.teacher_id = p_user
+             or exists (select 1 from public.class_coteachers t where t.class_id = c.id and t.user_id = p_user)
+             or exists (select 1 from public.class_members me
+                         where me.class_id = c.id and me.student_id = p_user
+                           and (select count(*) from public.class_members o
+                                 where o.class_id = c.id
+                                   and (o.joined_at, o.student_id) <= (me.joined_at, me.student_id)) <= (st->>'seats')::integer))),
+    (select max(tt.ends_at)
+       from public.classes c
+       join public.teacher_trials tt on tt.teacher_id = c.teacher_id and tt.ends_at > now()
+      where c.course = p_course and not c.archived
+        and (c.teacher_id = p_user
+             or exists (select 1 from public.class_coteachers t where t.class_id = c.id and t.user_id = p_user)
+             or exists (select 1 from public.class_members me where me.class_id = c.id and me.student_id = p_user))));
+$$;
+
+create or replace function public.my_premium()
+returns table (course text, expires_at timestamptz)
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+#variable_conflict use_column
+declare
+  v_uid uuid := auth.uid();
+  v_course text;
+  v_end timestamptz;
+  v_next timestamptz;
+  v_class timestamptz;
+  i integer;
+begin
+  if v_uid is null then
+    return;
+  end if;
+  for v_course in
+    select distinct p.course from public.premium_passes p
+     where p.user_id = v_uid and p.refunded_at is null
+       and p.starts_at <= now() and p.expires_at > now()
+    union
+    select distinct c.course from public.classes c
+     where not c.archived
+       and (c.teacher_id = v_uid
+            or exists (select 1 from public.class_coteachers t where t.class_id = c.id and t.user_id = v_uid)
+            or exists (select 1 from public.class_members m where m.class_id = c.id and m.student_id = v_uid))
+       and (exists (select 1 from public.class_premium cp
+                     where cp.class_id = c.id and cp.refunded_at is null and cp.expires_at > now())
+            or exists (select 1 from public.teacher_trials tt where tt.teacher_id = c.teacher_id and tt.ends_at > now()))
+  loop
+    select max(p.expires_at) into v_end from public.premium_passes p
+     where p.user_id = v_uid and p.course = v_course and p.refunded_at is null
+       and p.starts_at <= now() and p.expires_at > now();
+    if v_end is not null then
+      for i in 1..50 loop
+        select max(p.expires_at) into v_next from public.premium_passes p
+         where p.user_id = v_uid and p.course = v_course and p.refunded_at is null
+           and p.starts_at <= v_end + interval '1 minute' and p.expires_at > v_end;
+        exit when v_next is null;
+        v_end := v_next;
+      end loop;
+    end if;
+    v_class := public.class_premium_until(v_uid, v_course);
+    if v_class is not null and (v_end is null or v_class > v_end) then v_end := v_class; end if;
+    if v_end is not null then
+      course := v_course;
+      expires_at := v_end;
+      return next;
+    end if;
+  end loop;
+end;
+$$;
+
+create or replace function public.class_join(p_code text, p_name text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  c public.classes;
+begin
+  if auth.uid() is null then return null; end if;
+  if p_name is null or length(btrim(p_name)) < 1 or length(p_name) > 60 then return null; end if;
+  if not exists (select 1 from public.class_members m join public.classes k on k.id = m.class_id where m.student_id = auth.uid() and k.code = upper(btrim(p_code)))
+     and not public.class_code_try() then return null; end if;
+  select * into c from public.classes where code = upper(btrim(p_code)) and not archived;
+  if not found then return null; end if;
+  if (select count(*) from public.class_members where class_id = c.id) >= 400 then return null; end if;
+  if (select count(*) from public.class_members where student_id = auth.uid()) >= 20 then return null; end if;
+  insert into public.class_members (class_id, student_id, name)
+  values (c.id, auth.uid(), btrim(p_name))
+  on conflict (class_id, student_id) do update set name = excluded.name;
+  perform public.class_trial_maybe_start(c.id);
+  return jsonb_build_object('id', c.id, 'course', c.course);
+end;
+$$;
+
+create or replace function public.teach_save_assignment(p_class uuid, p_id uuid, p_data jsonb)
+returns uuid
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_id uuid;
+begin
+  if auth.uid() is null or public.class_role(p_class) is null then return null; end if;
+  if coalesce(p_data->>'kind', '') not in ('practice', 'review', 'mastery', 'exam', 'frq') then return null; end if;
+  if length(coalesce(p_data->>'title', '')) not between 1 and 120 then return null; end if;
+  if octet_length(coalesce(p_data->'spec', '{}'::jsonb)::text) > 20000 then return null; end if;
+  if not public.class_students_ok(p_data->'students') then return null; end if;
+  if p_id is null then
+    -- After the free trial, new work needs Class Premium on this class (edits to existing work stay open).
+    if not public.class_can_assign(p_class) then return null; end if;
+    if (select count(*) from public.class_assignments where class_id = p_class) >= 500 then return null; end if;
+    insert into public.class_assignments (class_id, kind, title, spec, opens_at, due_at, late_until, required, students)
+    values (p_class, p_data->>'kind', p_data->>'title', coalesce(p_data->'spec', '{}'::jsonb),
+            coalesce((p_data->>'opens_at')::timestamptz, now()), (p_data->>'due_at')::timestamptz,
+            (p_data->>'late_until')::timestamptz, coalesce((p_data->>'required')::boolean, true),
+            case when jsonb_typeof(p_data->'students') = 'array' then p_data->'students' else null end)
+    returning id into v_id;
+  else
+    update public.class_assignments
+       set kind = p_data->>'kind', title = p_data->>'title', spec = coalesce(p_data->'spec', '{}'::jsonb),
+           opens_at = coalesce((p_data->>'opens_at')::timestamptz, opens_at), due_at = (p_data->>'due_at')::timestamptz,
+           late_until = (p_data->>'late_until')::timestamptz, required = coalesce((p_data->>'required')::boolean, true),
+           students = case when jsonb_typeof(p_data->'students') = 'array' then p_data->'students' else null end,
+           updated_at = now()
+     where id = p_id and class_id = p_class
+    returning id into v_id;
+  end if;
+  return v_id;
+end;
+$$;
+
+-- Everything the teacher's page needs in one read, for the owner or a co-teacher.
+create or replace function public.teach_class_report(p_class uuid)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select jsonb_build_object(
+           'class', jsonb_build_object('id', c.id, 'course', c.course, 'name', c.name, 'code', c.code,
+                                       'unit_order', c.unit_order, 'current_unit', c.current_unit,
+                                       'archived', c.archived, 'created_at', c.created_at,
+                                       'role', public.class_role(c.id), 'owner_name', op.display_name,
+                                       'coteach_code', case when c.teacher_id = auth.uid() then c.coteach_code end,
+                                       'dept_shared', c.dept_shared, 'hide_scores', c.hide_scores,
+                                       'premium', public.class_premium_state(c.id),
+                                       'trial', public.class_trial_state(c.id),
+                                       'can_assign', public.class_can_assign(c.id)),
+           'coteachers', coalesce((select jsonb_agg(jsonb_build_object('id', t.user_id, 'name', coalesce(tp.display_name, 'Teacher'), 'added_at', t.added_at) order by t.added_at)
+                       from public.class_coteachers t left join public.teacher_profiles tp on tp.user_id = t.user_id where t.class_id = c.id), '[]'::jsonb),
+           'announcements', coalesce((select jsonb_agg(jsonb_build_object('id', n.id, 'body', n.body, 'created_at', n.created_at,
+                         'author', coalesce(np.display_name, 'Teacher'), 'mine', n.author_id = auth.uid()) order by n.created_at desc)
+                       from (select * from public.class_announcements where class_id = c.id order by created_at desc limit 50) n
+                       left join public.teacher_profiles np on np.user_id = n.author_id), '[]'::jsonb),
+           'members', coalesce((select jsonb_agg(jsonb_build_object(
+                         'id', m.student_id, 'name', m.name, 'joined_at', m.joined_at,
+                         'extra_days', m.extra_days, 'extra_time', m.extra_time,
+                         'summary', m.summary, 'summary_at', m.summary_at) order by m.name)
+                       from public.class_members m where m.class_id = c.id), '[]'::jsonb),
+           'assignments', coalesce((select jsonb_agg(jsonb_build_object(
+                         'id', a.id, 'kind', a.kind, 'title', a.title, 'spec', a.spec,
+                         'opens_at', a.opens_at, 'due_at', a.due_at, 'late_until', a.late_until,
+                         'required', a.required, 'students', a.students, 'created_at', a.created_at) order by a.opens_at desc)
+                       from public.class_assignments a where a.class_id = c.id), '[]'::jsonb))
+    from public.classes c
+    left join public.teacher_profiles op on op.user_id = c.teacher_id
+   where c.id = p_class and public.class_role(c.id) is not null;
+$$;
+
+-- An attempt's rank: more finished tries, then handed in, then more answers, then the later hand-in.
+create or replace function public.class_att_rank(x jsonb)
+returns numeric[] language sql immutable as $$
+  select array[
+    case when jsonb_typeof(x->'past') = 'array' then jsonb_array_length(x->'past') else 0 end,
+    case when jsonb_typeof(x->'end') = 'number' and (x->>'end')::numeric > 0 then 1 else 0 end,
+    case when jsonb_typeof(x->'n') = 'number' then (x->>'n')::numeric else 0 end,
+    case when jsonb_typeof(x->'end') = 'number' then (x->>'end')::numeric else 0 end]::numeric[];
+$$;
+
+-- The stored summary and a new one from some device, merged: each attempt's fuller record, the first time each
+-- assignment was seen done, every answered question's larger record, the union of exams and picks. Flags and the
+-- rest come from the new summary (they are synced with the account, so an un-flag is real).
+create or replace function public.class_merge_summary(p_old jsonb, p_new jsonb)
+returns jsonb language plpgsql immutable as $$
+declare
+  o jsonb := p_old;
+  n jsonb := p_new;
+  k text;
+  a jsonb;
+  b jsonb;
+  att jsonb := '{}'::jsonb;
+  done jsonb := '{}'::jsonb;
+  items jsonb := '{}'::jsonb;
+  exams jsonb;
+begin
+  if o is null or jsonb_typeof(o) <> 'object' then return n; end if;
+  for k in select jsonb_object_keys(case when jsonb_typeof(o->'att') = 'object' then o->'att' else '{}'::jsonb end
+                                 || case when jsonb_typeof(n->'att') = 'object' then n->'att' else '{}'::jsonb end) loop
+    a := o->'att'->k; b := n->'att'->k;
+    if a is null or jsonb_typeof(a) <> 'object' then att := att || jsonb_build_object(k, b);
+    elsif b is null or jsonb_typeof(b) <> 'object' then att := att || jsonb_build_object(k, a);
+    elsif public.class_att_rank(b) >= public.class_att_rank(a) then att := att || jsonb_build_object(k, b);
+    else att := att || jsonb_build_object(k, a); end if;
+  end loop;
+  for k in select jsonb_object_keys(case when jsonb_typeof(o->'done') = 'object' then o->'done' else '{}'::jsonb end
+                                 || case when jsonb_typeof(n->'done') = 'object' then n->'done' else '{}'::jsonb end) loop
+    a := o->'done'->k; b := n->'done'->k;
+    if a is null or jsonb_typeof(a) <> 'number' then done := done || jsonb_build_object(k, b);
+    elsif b is null or jsonb_typeof(b) <> 'number' or (a::text)::numeric < (b::text)::numeric then done := done || jsonb_build_object(k, a);
+    else done := done || jsonb_build_object(k, b); end if;
+  end loop;
+  for k in select jsonb_object_keys(case when jsonb_typeof(o->'items') = 'object' then o->'items' else '{}'::jsonb end
+                                 || case when jsonb_typeof(n->'items') = 'object' then n->'items' else '{}'::jsonb end) loop
+    a := o->'items'->k; b := n->'items'->k;
+    if b is not null and (a is null or jsonb_typeof(a) <> 'array' or jsonb_typeof(b) <> 'array'
+                          or coalesce((b->>2)::numeric, 0) >= coalesce((a->>2)::numeric, 0)) then items := items || jsonb_build_object(k, b);
+    else items := items || jsonb_build_object(k, a); end if;
+  end loop;
+  select coalesce(jsonb_agg(e order by (e->>'ts')::numeric), '[]'::jsonb) into exams from (
+    select e from (
+      select distinct on (e->>'ts', coalesce(e->>'kind', ''), coalesce(e->>'unit', '')) e
+        from (select jsonb_array_elements(case when jsonb_typeof(o->'exams') = 'array' then o->'exams' else '[]'::jsonb end) e
+              union all
+              select jsonb_array_elements(case when jsonb_typeof(n->'exams') = 'array' then n->'exams' else '[]'::jsonb end)) u
+       where jsonb_typeof(e) = 'object' and jsonb_typeof(e->'ts') = 'number') d
+    order by (e->>'ts')::numeric desc limit 15) l;
+  return n || jsonb_build_object(
+    'att', att, 'done', done, 'items', items, 'exams', exams,
+    'picks', (case when jsonb_typeof(o->'picks') = 'object' then o->'picks' else '{}'::jsonb end)
+             || (case when jsonb_typeof(n->'picks') = 'object' then n->'picks' else '{}'::jsonb end),
+    'frq', (case when jsonb_typeof(o->'frq') = 'object' then o->'frq' else '{}'::jsonb end)
+           || (case when jsonb_typeof(n->'frq') = 'object' then n->'frq' else '{}'::jsonb end),
+    'lessons', greatest(case when jsonb_typeof(o->'lessons') = 'number' then (o->>'lessons')::numeric else 0 end,
+                        case when jsonb_typeof(n->'lessons') = 'number' then (n->>'lessons')::numeric else 0 end));
+end;
+$$;
+
+-- The student's own summary for one course, into every class of theirs in it, merged with what was stored.
+create or replace function public.class_push(p_course text, p_summary jsonb)
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  n integer := 0;
+  r record;
+  v jsonb;
+begin
+  if auth.uid() is null or p_summary is null or jsonb_typeof(p_summary) <> 'object' then return 0; end if;
+  if octet_length(p_summary::text) > 120000 then return 0; end if;
+  for r in select m.class_id, m.summary from public.class_members m join public.classes c on c.id = m.class_id
+            where m.student_id = auth.uid() and c.course = p_course and not c.archived loop
+    begin
+      v := public.class_merge_summary(r.summary, p_summary);
+    exception when others then
+      v := p_summary;
+    end;
+    if octet_length(v::text) > 120000 then v := p_summary; end if;
+    update public.class_members set summary = v, summary_at = now() where class_id = r.class_id and student_id = auth.uid();
+    n := n + 1;
+  end loop;
+  return n;
+end;
+$$;
+
+revoke all on function public.class_student_count(uuid) from public, anon, authenticated;
+revoke all on function public.class_trial_maybe_start(uuid) from public, anon, authenticated;
+revoke all on function public.class_trial_state(uuid) from public, anon, authenticated;
+revoke all on function public.class_can_assign(uuid) from public, anon, authenticated;
+revoke all on function public.class_att_rank(jsonb) from public, anon, authenticated;
+revoke all on function public.class_merge_summary(jsonb, jsonb) from public, anon, authenticated;
+revoke all on function public.class_premium_until(uuid, text) from public, anon, authenticated;
+grant execute on function public.class_premium_until(uuid, text) to service_role;
+grant execute on function public.my_premium() to authenticated;
+grant execute on function public.class_join(text, text) to authenticated;
+grant execute on function public.teach_save_assignment(uuid, uuid, jsonb) to authenticated;
+grant execute on function public.teach_class_report(uuid) to authenticated;
+grant execute on function public.class_push(text, jsonb) to authenticated;
+
+-- 2026-12b: work assigned during the trial stays unlimited until due (scripts/sql/migrations/2026-12b-trial-work.sql).
+create or replace function public.class_free_until(p_class uuid, p_created timestamptz, p_due timestamptz, p_late timestamptz)
+returns timestamptz language sql stable security definer set search_path = public as $$
+  select case when t.teacher_id is not null and p_created >= t.started_at and p_created < t.ends_at
+              then greatest(t.ends_at, p_due, p_late) end
+    from public.classes c
+    left join public.teacher_trials t on t.teacher_id = c.teacher_id
+   where c.id = p_class;
+$$;
+
+create or replace function public.class_mine()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', c.id, 'course', c.course, 'name', c.name, 'teacher', p.display_name,
+           'unit_order', c.unit_order, 'current_unit', c.current_unit, 'joined_at', m.joined_at,
+           'extra_time', m.extra_time, 'hide_scores', c.hide_scores,
+           'live', exists (select 1 from public.class_live l where l.class_id = c.id),
+           'announcements', coalesce((select jsonb_agg(jsonb_build_object('id', n.id, 'body', n.body, 'created_at', n.created_at) order by n.created_at desc)
+             from (select * from public.class_announcements where class_id = c.id order by created_at desc limit 5) n), '[]'::jsonb),
+           'assignments', coalesce((select jsonb_agg(jsonb_build_object(
+               'id', a.id, 'kind', a.kind, 'title', a.title, 'spec', a.spec, 'opens_at', a.opens_at,
+               'due_at', a.due_at + make_interval(days => m.extra_days),
+               'late_until', a.late_until + make_interval(days => m.extra_days),
+               'required', a.required,
+               'free_until', public.class_free_until(c.id, a.created_at, a.due_at + make_interval(days => m.extra_days),
+                                                     a.late_until + make_interval(days => m.extra_days))) order by a.due_at nulls last)
+             from public.class_assignments a
+            where a.class_id = c.id and a.opens_at <= now()
+              and (a.students is null or a.students ? m.student_id::text)), '[]'::jsonb))
+           order by m.joined_at), '[]'::jsonb)
+    from public.class_members m
+    join public.classes c on c.id = m.class_id and not c.archived
+    left join public.teacher_profiles p on p.user_id = c.teacher_id
+   where m.student_id = auth.uid() and auth.uid() is not null;
+$$;
+
+revoke all on function public.class_free_until(uuid, timestamptz, timestamptz, timestamptz) from public, anon, authenticated;
+grant execute on function public.class_mine() to authenticated;
+
+-- 2026-12c: Class Premium refund window on the teacher card (scripts/sql/migrations/2026-12c-class-refund.sql).
+create or replace function public.class_premium_state(p_class uuid)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select jsonb_build_object(
+           'seats', coalesce(sum(p.seats), 0),
+           'expires_at', max(p.expires_at),
+           'members', (select count(*) from public.class_members m where m.class_id = p_class),
+           'refundable_until', (select max(r.created_at) + interval '7 days' from public.class_premium r
+                                 where r.class_id = p_class and r.refunded_at is null and r.order_id is not null
+                                   and coalesce(r.amount_cents, 0) > 0 and r.created_at > now() - interval '7 days'))
+    from public.class_premium p
+   where p.class_id = p_class and p.refunded_at is null and p.expires_at > now();
+$$;
+
+alter table public.class_premium add column if not exists ending_reminded_at timestamptz;
+
+-- 2026-12a: the LevlPrep app remembers practice across chats (scripts/sql/migrations/2026-12a-app-progress.sql).
+create table if not exists public.app_progress (
+  user_key text not null,
+  course text not null,
+  topic text not null,
+  qid text not null,
+  right_n int not null default 0,
+  wrong_n int not null default 0,
+  last_ok boolean not null,
+  last_at timestamptz not null default now(),
+  primary key (user_key, qid)
+);
+create index if not exists app_progress_user_course on public.app_progress (user_key, course, last_at desc);
+alter table public.app_progress enable row level security;
+revoke all on public.app_progress from anon, authenticated;
+
+-- Record a batch of answers: [{ "course": "...", "topic": "...", "qid": "...", "ok": true }]
+create or replace function public.app_record(p_user text, p_rows jsonb)
+returns void language sql security definer set search_path = public as $$
+  insert into public.app_progress as a (user_key, course, topic, qid, right_n, wrong_n, last_ok, last_at)
+  select p_user, left(r->>'course', 20), left(r->>'topic', 120), left(r->>'qid', 160),
+         case when (r->>'ok')::boolean then 1 else 0 end,
+         case when (r->>'ok')::boolean then 0 else 1 end,
+         (r->>'ok')::boolean, now()
+  from jsonb_array_elements(p_rows) r
+  where length(p_user) between 8 and 64 and r ? 'qid' and r ? 'ok'
+  on conflict (user_key, qid) do update set
+    right_n = a.right_n + excluded.right_n,
+    wrong_n = a.wrong_n + excluded.wrong_n,
+    last_ok = excluded.last_ok,
+    last_at = now();
+$$;
+revoke all on function public.app_record(text, jsonb) from public, anon, authenticated;
+
+-- ---------------------------------------------------------------- grading (2026-12d-grading.sql)
+
+alter table public.classes add column if not exists grade_rules jsonb not null default '{}'::jsonb;
+alter table public.class_frq_work add column if not exists posted_at timestamptz;
+
+-- One row per student and assignment the teacher changed by hand. f: the grade they gave, 0 to 1. due_at: more time
+-- for this student (due_set_at: when it was given, so a graded free response can be turned in again).
+create table if not exists public.class_grade_changes (
+  assignment_id uuid not null references public.class_assignments (id) on delete cascade,
+  class_id      uuid not null,
+  student_id    uuid not null,
+  f             numeric,
+  excused       boolean not null default false,
+  due_at        timestamptz,
+  due_set_at    timestamptz,
+  updated_at    timestamptz not null default now(),
+  primary key (assignment_id, student_id),
+  foreign key (class_id, student_id) references public.class_members (class_id, student_id) on delete cascade
+);
+create index if not exists class_grade_changes_class_idx on public.class_grade_changes (class_id);
+alter table public.class_grade_changes enable row level security;
+revoke all on table public.class_grade_changes from anon, authenticated;
+grant select, insert, update, delete on table public.class_grade_changes to service_role;
+
+-- Everything the gradebook needs beyond teach_class_report: the class's rules, each free response turned in with its
+-- score (not the answers), and the changes made by hand.
+create or replace function public.teach_grades(p_class uuid)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select jsonb_build_object(
+           'rules', c.grade_rules,
+           'work', coalesce((select jsonb_agg(jsonb_build_object('a', w.assignment_id, 's', w.student_id, 'at', w.submitted_at,
+                         'got', w.score->'got', 'of', w.score->'of', 'graded', w.scored_at is not null, 'posted', w.posted_at is not null))
+                       from public.class_frq_work w where w.class_id = c.id), '[]'::jsonb),
+           'changes', coalesce((select jsonb_agg(jsonb_build_object('a', g.assignment_id, 's', g.student_id, 'f', g.f, 'excused', g.excused, 'due_at', g.due_at))
+                       from public.class_grade_changes g where g.class_id = c.id), '[]'::jsonb))
+    from public.classes c
+   where c.id = p_class and public.class_role(c.id) is not null;
+$$;
+
+create or replace function public.teach_grade_set(p_assignment uuid, p_student uuid, p_patch jsonb)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_class uuid;
+  g public.class_grade_changes;
+begin
+  if auth.uid() is null or p_patch is null or jsonb_typeof(p_patch) <> 'object' then return false; end if;
+  select a.class_id into v_class
+    from public.class_assignments a
+    join public.class_members m on m.class_id = a.class_id and m.student_id = p_student
+   where a.id = p_assignment and (a.students is null or a.students ? p_student::text);
+  if v_class is null or public.class_role(v_class) is null then return false; end if;
+  select * into g from public.class_grade_changes where assignment_id = p_assignment and student_id = p_student;
+  g.excused := coalesce(g.excused, false);
+  if p_patch ? 'f' then
+    if jsonb_typeof(p_patch->'f') = 'number' and (p_patch->>'f')::numeric between 0 and 1 then g.f := (p_patch->>'f')::numeric; g.excused := false;
+    elsif jsonb_typeof(p_patch->'f') = 'null' then g.f := null;
+    else return false; end if;
+  end if;
+  if p_patch ? 'excused' then
+    if jsonb_typeof(p_patch->'excused') <> 'boolean' then return false; end if;
+    g.excused := (p_patch->>'excused')::boolean;
+    if g.excused then g.f := null; end if;
+  end if;
+  if p_patch ? 'due_at' then g.due_at := (p_patch->>'due_at')::timestamptz; g.due_set_at := now(); end if;
+  if g.f is null and not g.excused and g.due_at is null then
+    delete from public.class_grade_changes where assignment_id = p_assignment and student_id = p_student;
+    return true;
+  end if;
+  insert into public.class_grade_changes as x (assignment_id, class_id, student_id, f, excused, due_at, due_set_at)
+  values (p_assignment, v_class, p_student, g.f, g.excused, g.due_at, g.due_set_at)
+  on conflict (assignment_id, student_id) do update
+    set f = excluded.f, excused = excluded.excused, due_at = excluded.due_at, due_set_at = excluded.due_set_at, updated_at = now();
+  return true;
+end;
+$$;
+
+-- Show graded free responses to their students: one assignment, or the whole class. Returns how many were new.
+create or replace function public.teach_frq_post(p_class uuid, p_assignment uuid)
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  n integer;
+begin
+  if auth.uid() is null or public.class_role(p_class) is null then return 0; end if;
+  update public.class_frq_work set posted_at = now()
+   where class_id = p_class and (p_assignment is null or assignment_id = p_assignment) and scored_at is not null and posted_at is null;
+  get diagnostics n = row_count;
+  return n;
+end;
+$$;
+
+-- A student turns in a free response. Closed once the late window (or the time they were given) has passed, and once
+-- it is graded, unless the teacher gave more time after grading.
+create or replace function public.class_frq_submit(p_assignment uuid, p_answers jsonb)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  a record;
+begin
+  if auth.uid() is null or p_answers is null or jsonb_typeof(p_answers) <> 'object' then return false; end if;
+  if octet_length(p_answers::text) > 60000 then return false; end if;
+  select x.id, x.class_id, w.scored_at, g.due_at as more, g.due_set_at,
+         greatest(coalesce(x.late_until, x.due_at) + make_interval(days => m.extra_days), g.due_at) as closes into a
+    from public.class_assignments x
+    join public.class_members m on m.class_id = x.class_id and m.student_id = auth.uid()
+    join public.classes c on c.id = x.class_id and not c.archived
+    left join public.class_frq_work w on w.assignment_id = x.id and w.student_id = m.student_id
+    left join public.class_grade_changes g on g.assignment_id = x.id and g.student_id = m.student_id
+   where x.id = p_assignment and x.kind = 'frq' and x.opens_at <= now()
+     and (x.students is null or x.students ? auth.uid()::text);
+  if a.id is null then return false; end if;
+  if a.closes is not null and now() > a.closes then return false; end if;
+  if a.scored_at is not null and not (a.more is not null and a.more > now() and a.due_set_at > a.scored_at) then return false; end if;
+  insert into public.class_frq_work (assignment_id, class_id, student_id, answers)
+    values (a.id, a.class_id, auth.uid(), p_answers)
+  on conflict (assignment_id, student_id) do update
+    set answers = excluded.answers, submitted_at = now(), score = null, scored_at = null, posted_at = null;
+  return true;
+end;
+$$;
+
+-- The student's own free responses; a score only once it is posted.
+create or replace function public.class_frq_mine()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce(jsonb_agg(jsonb_build_object('assignment', w.assignment_id, 'class', w.class_id, 'submitted_at', w.submitted_at,
+                                               'answers', w.answers,
+                                               'score', case when w.posted_at is not null then w.score end,
+                                               'scored_at', case when w.posted_at is not null then w.scored_at end)
+                            order by w.submitted_at desc), '[]'::jsonb)
+    from public.class_frq_work w
+   where w.student_id = auth.uid() and auth.uid() is not null;
+$$;
+
+create or replace function public.teach_frq_work(p_assignment uuid)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce(jsonb_agg(jsonb_build_object('student', w.student_id, 'answers', w.answers, 'submitted_at', w.submitted_at,
+                                               'score', w.score, 'scored_at', w.scored_at, 'posted_at', w.posted_at)
+                            order by w.submitted_at), '[]'::jsonb)
+    from public.class_frq_work w
+    join public.class_assignments a on a.id = w.assignment_id
+    join public.classes c on c.id = a.class_id
+   where w.assignment_id = p_assignment and auth.uid() is not null
+     and (c.teacher_id = auth.uid() or exists (select 1 from public.class_coteachers t where t.class_id = c.id and t.user_id = auth.uid()));
+$$;
+
+-- p_score: { points: { <label>: [bool, ...] }, got, of, comment, marked: [<label>, ...], at, done }. done false keeps a
+-- score half done (grading one part at a time) out of the gradebook. at: when the answer being graded was turned in, so
+-- a score is never put on a newer answer the teacher has not read.
+create or replace function public.teach_frq_score(p_assignment uuid, p_student uuid, p_score jsonb)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  s jsonb;
+  v_done boolean;
+begin
+  if auth.uid() is null or p_score is null or jsonb_typeof(p_score) <> 'object' then return false; end if;
+  if jsonb_typeof(p_score->'points') is distinct from 'object' or jsonb_typeof(p_score->'got') is distinct from 'number' or jsonb_typeof(p_score->'of') is distinct from 'number' then return false; end if;
+  if (p_score->>'got')::numeric < 0 or (p_score->>'got')::numeric > (p_score->>'of')::numeric or (p_score->>'of')::numeric > 100 then return false; end if;
+  if octet_length(p_score::text) > 12000 then return false; end if;
+  v_done := coalesce((p_score->>'done')::boolean, true);
+  s := jsonb_build_object('points', p_score->'points', 'got', p_score->'got', 'of', p_score->'of',
+                          'comment', left(coalesce(p_score->>'comment', ''), 2000),
+                          'marked', case when jsonb_typeof(p_score->'marked') = 'array' then p_score->'marked' else '[]'::jsonb end);
+  update public.class_frq_work w
+     set score = s, scored_at = case when v_done then now() end,
+         posted_at = case when not v_done then null when c.grade_rules->>'post' = 'now' then coalesce(w.posted_at, now()) else w.posted_at end
+    from public.class_assignments a
+    join public.classes c on c.id = a.class_id
+   where w.assignment_id = p_assignment and w.student_id = p_student and a.id = w.assignment_id
+     and (not (p_score ? 'at') or w.submitted_at = (p_score->>'at')::timestamptz)
+     and (c.teacher_id = auth.uid() or exists (select 1 from public.class_coteachers t where t.class_id = c.id and t.user_id = auth.uid()));
+  return found;
+end;
+$$;
+
+-- As before, with the rules, changes and turned in work.
+create or replace function public.class_mine()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', c.id, 'course', c.course, 'name', c.name, 'teacher', p.display_name,
+           'unit_order', c.unit_order, 'current_unit', c.current_unit, 'joined_at', m.joined_at,
+           'extra_time', m.extra_time, 'hide_scores', c.hide_scores,
+           'live', exists (select 1 from public.class_live l where l.class_id = c.id),
+           'announcements', coalesce((select jsonb_agg(jsonb_build_object('id', n.id, 'body', n.body, 'created_at', n.created_at) order by n.created_at desc)
+             from (select * from public.class_announcements where class_id = c.id order by created_at desc limit 5) n), '[]'::jsonb),
+           'assignments', coalesce((select jsonb_agg(jsonb_build_object(
+               'id', a.id, 'kind', a.kind, 'title', a.title, 'spec', a.spec, 'opens_at', a.opens_at,
+               'due_at', coalesce(g.due_at, a.due_at + make_interval(days => m.extra_days)),
+               'late_until', greatest(a.late_until + make_interval(days => m.extra_days), g.due_at),
+               'required', a.required,
+               'change', case when g.f is not null or g.excused then jsonb_build_object('f', g.f, 'excused', g.excused) end,
+               'work', case when a.kind = 'frq' then (select jsonb_build_object('at', w.submitted_at,
+                          'again', w.scored_at is not null and g.due_at > now() and g.due_set_at > w.scored_at,
+                          'score', case when w.posted_at is not null then w.score end)
+                          from public.class_frq_work w where w.assignment_id = a.id and w.student_id = m.student_id) end,
+               'free_until', public.class_free_until(c.id, a.created_at, coalesce(g.due_at, a.due_at + make_interval(days => m.extra_days)),
+                                                     greatest(a.late_until + make_interval(days => m.extra_days), g.due_at))) order by a.due_at nulls last)
+             from public.class_assignments a
+             left join public.class_grade_changes g on g.assignment_id = a.id and g.student_id = m.student_id
+            where a.class_id = c.id and a.opens_at <= now()
+              and (a.students is null or a.students ? m.student_id::text)), '[]'::jsonb))
+           order by m.joined_at), '[]'::jsonb)
+    from public.class_members m
+    join public.classes c on c.id = m.class_id and not c.archived
+    left join public.teacher_profiles p on p.user_id = c.teacher_id
+   where m.student_id = auth.uid() and auth.uid() is not null;
+$$;
+
+create or replace function public.teach_update_class(p_class uuid, p_patch jsonb)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  c public.classes;
+  r text := public.class_role(p_class);
+begin
+  if r is null then return null; end if;
+  select * into c from public.classes where id = p_class;
+  if p_patch ? 'name' and length(btrim(p_patch->>'name')) between 1 and 60 then c.name := btrim(p_patch->>'name'); end if;
+  if p_patch ? 'unit_order' and jsonb_typeof(p_patch->'unit_order') = 'array' and jsonb_array_length(p_patch->'unit_order') <= 40 and octet_length((p_patch->'unit_order')::text) <= 2000 then c.unit_order := p_patch->'unit_order'; end if;
+  if p_patch ? 'current_unit' then c.current_unit := left(p_patch->>'current_unit', 60); end if;
+  if p_patch ? 'hide_scores' and jsonb_typeof(p_patch->'hide_scores') = 'boolean' then c.hide_scores := (p_patch->>'hide_scores')::boolean; end if;
+  if p_patch ? 'grade_rules' and jsonb_typeof(p_patch->'grade_rules') = 'object' and octet_length((p_patch->'grade_rules')::text) <= 2000 then
+    c.grade_rules := p_patch->'grade_rules';
+    -- Grades students see right away: everything already graded shows now too.
+    if c.grade_rules->>'post' = 'now' then
+      update public.class_frq_work set posted_at = now() where class_id = c.id and scored_at is not null and posted_at is null;
+    end if;
+  end if;
+  if r = 'owner' and p_patch ? 'archived' then c.archived := coalesce((p_patch->>'archived')::boolean, c.archived); end if;
+  if r = 'owner' and p_patch ? 'dept_shared' then c.dept_shared := coalesce((p_patch->>'dept_shared')::boolean, c.dept_shared); end if;
+  if p_patch ? 'dept_stats' and jsonb_typeof(p_patch->'dept_stats') = 'object' and octet_length((p_patch->'dept_stats')::text) <= 4000 then
+    c.dept_stats := public.class_clean_stats(p_patch->'dept_stats'); c.dept_stats_at := now();
+  end if;
+  if coalesce((p_patch->>'new_code')::boolean, false) then c.code := public.class_new_code(); end if;
+  update public.classes set name = c.name, unit_order = c.unit_order, current_unit = c.current_unit,
+         archived = c.archived, code = c.code, dept_shared = c.dept_shared, dept_stats = c.dept_stats,
+         dept_stats_at = c.dept_stats_at, hide_scores = c.hide_scores, grade_rules = c.grade_rules, updated_at = now()
+   where id = c.id;
+  return jsonb_build_object('id', c.id, 'code', c.code);
+end;
+$$;
+
+create or replace function public.teach_copy_class(p_class uuid, p_name text, p_shift_days integer)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  src public.classes;
+  c public.classes;
+  d interval := make_interval(days => greatest(-400, least(400, coalesce(p_shift_days, 0))));
+  q public.class_questions;
+  qmap jsonb := '{}'::jsonb;
+  v_id uuid;
+begin
+  if auth.uid() is null or public.class_role(p_class) is null then return null; end if;
+  if not exists (select 1 from public.teacher_profiles where user_id = auth.uid()) then return null; end if;
+  if p_name is null or length(btrim(p_name)) < 1 or length(p_name) > 60 then return null; end if;
+  if (select count(*) from public.classes where teacher_id = auth.uid() and not archived) >= 30 then return null; end if;
+  select * into src from public.classes where id = p_class;
+  insert into public.classes (teacher_id, course, name, code, unit_order, grade_rules)
+  values (auth.uid(), src.course, btrim(p_name), public.class_new_code(), src.unit_order, src.grade_rules)
+  returning * into c;
+  -- Questions another teacher of the source class wrote become the copier's own, so the copy keeps working.
+  for q in select distinct on (cq.id) cq.*
+             from public.class_assignments a
+             cross join lateral jsonb_array_elements_text(case when jsonb_typeof(a.spec->'controls'->'questions') = 'array' then a.spec->'controls'->'questions' else '[]'::jsonb end) qid
+             join public.class_questions cq on cq.id::text = qid
+            where a.class_id = p_class and cq.teacher_id <> auth.uid() and cq.course = src.course
+              and (cq.teacher_id = src.teacher_id or exists (select 1 from public.class_coteachers t where t.class_id = p_class and t.user_id = cq.teacher_id))
+  loop
+    insert into public.class_questions (teacher_id, course, topic, unit, type, q, options, correct, why)
+    values (auth.uid(), q.course, q.topic, q.unit, q.type, q.q, q.options, q.correct, q.why) returning id into v_id;
+    qmap := qmap || jsonb_build_object(q.id::text, v_id::text);
+  end loop;
+  insert into public.class_assignments (class_id, kind, title, spec, opens_at, due_at, late_until, required, students)
+  select c.id, a.kind, a.title,
+         case when jsonb_typeof(a.spec->'controls'->'questions') = 'array'
+              then jsonb_set(a.spec, '{controls,questions}', (select coalesce(jsonb_agg(coalesce(qmap->>e, e)), '[]'::jsonb) from jsonb_array_elements_text(a.spec->'controls'->'questions') e))
+              else a.spec end,
+         a.opens_at + d, a.due_at + d, a.late_until + d, a.required, null
+    from public.class_assignments a where a.class_id = p_class;
+  return jsonb_build_object('id', c.id, 'code', c.code);
+end;
+$$;
+
+create or replace function public.class_report_get(p_hash text)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select jsonb_build_object(
+           'class', jsonb_build_object('name', c.name, 'course', c.course, 'unit_order', c.unit_order,
+                                       'current_unit', c.current_unit),
+           'teacher', p.display_name,
+           'student', m.name,
+           'expires_at', l.expires_at,
+           'summary', case when m.summary is null then null else jsonb_build_object(
+                         'v', m.summary->'v', 'at', m.summary->'at', 'items', m.summary->'items',
+                         'exams', m.summary->'exams', 'frq', m.summary->'frq', 'done', m.summary->'done') end,
+           'assignments', coalesce((select jsonb_agg(jsonb_build_object(
+               'id', a.id, 'kind', a.kind, 'title', a.title, 'spec', a.spec, 'opens_at', a.opens_at,
+               'due_at', coalesce(g.due_at, a.due_at + make_interval(days => m.extra_days)),
+               'late_until', greatest(a.late_until + make_interval(days => m.extra_days), g.due_at),
+               'required', a.required,
+               'change', case when g.f is not null or g.excused then jsonb_build_object('f', g.f, 'excused', g.excused) end,
+               'work', case when a.kind = 'frq' then (select jsonb_build_object('at', w.submitted_at,
+                          'again', w.scored_at is not null and g.due_at > now() and g.due_set_at > w.scored_at,
+                          'score', case when w.posted_at is not null then w.score end)
+                          from public.class_frq_work w where w.assignment_id = a.id and w.student_id = m.student_id) end)
+               order by a.due_at nulls last)
+             from public.class_assignments a
+             left join public.class_grade_changes g on g.assignment_id = a.id and g.student_id = m.student_id
+            where a.class_id = c.id and a.opens_at <= now()
+              and (a.students is null or a.students ? m.student_id::text)), '[]'::jsonb))
+    from public.class_report_links l
+    join public.class_members m on m.class_id = l.class_id and m.student_id = l.student_id
+    join public.classes c on c.id = l.class_id
+    left join public.teacher_profiles p on p.user_id = c.teacher_id
+   where l.token_hash = p_hash and l.expires_at > now();
+$$;
+
+revoke execute on function public.teach_grades(uuid) from public, anon;
+grant execute on function public.teach_grades(uuid) to authenticated;
+revoke execute on function public.teach_grade_set(uuid, uuid, jsonb) from public, anon;
+grant execute on function public.teach_grade_set(uuid, uuid, jsonb) to authenticated;
+revoke execute on function public.teach_frq_post(uuid, uuid) from public, anon;
+grant execute on function public.teach_frq_post(uuid, uuid) to authenticated;
+
+-- One more try for one student (docs/grading-2026-12.md, step 4, owner 2026-12-16): the teacher gives a student extra
+-- tries on one exam or practice with tries, on top of the assignment's own. Kept with the other changes to one grade.
+alter table public.class_grade_changes add column if not exists extra_tries integer not null default 0;
+alter table public.class_grade_changes drop constraint if exists class_grade_changes_extra_tries_check;
+alter table public.class_grade_changes add constraint class_grade_changes_extra_tries_check check (extra_tries between 0 and 10);
+
+-- As in 2026-12d-grading.sql, with extra tries ('tries' in the patch, 0 to 10).
+create or replace function public.teach_grade_set(p_assignment uuid, p_student uuid, p_patch jsonb)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_class uuid;
+  g public.class_grade_changes;
+begin
+  if auth.uid() is null or p_patch is null or jsonb_typeof(p_patch) <> 'object' then return false; end if;
+  select a.class_id into v_class
+    from public.class_assignments a
+    join public.class_members m on m.class_id = a.class_id and m.student_id = p_student
+   where a.id = p_assignment and (a.students is null or a.students ? p_student::text);
+  if v_class is null or public.class_role(v_class) is null then return false; end if;
+  select * into g from public.class_grade_changes where assignment_id = p_assignment and student_id = p_student;
+  g.excused := coalesce(g.excused, false);
+  if p_patch ? 'f' then
+    if jsonb_typeof(p_patch->'f') = 'number' and (p_patch->>'f')::numeric between 0 and 1 then g.f := (p_patch->>'f')::numeric; g.excused := false;
+    elsif jsonb_typeof(p_patch->'f') = 'null' then g.f := null;
+    else return false; end if;
+  end if;
+  if p_patch ? 'excused' then
+    if jsonb_typeof(p_patch->'excused') <> 'boolean' then return false; end if;
+    g.excused := (p_patch->>'excused')::boolean;
+    if g.excused then g.f := null; end if;
+  end if;
+  if p_patch ? 'due_at' then g.due_at := (p_patch->>'due_at')::timestamptz; g.due_set_at := now(); end if;
+  g.extra_tries := coalesce(g.extra_tries, 0);
+  if p_patch ? 'tries' then
+    if jsonb_typeof(p_patch->'tries') <> 'number' or (p_patch->>'tries')::numeric not between 0 and 10 then return false; end if;
+    g.extra_tries := (p_patch->>'tries')::int;
+  end if;
+  if g.f is null and not g.excused and g.due_at is null and g.extra_tries = 0 then
+    delete from public.class_grade_changes where assignment_id = p_assignment and student_id = p_student;
+    return true;
+  end if;
+  insert into public.class_grade_changes as x (assignment_id, class_id, student_id, f, excused, due_at, due_set_at, extra_tries)
+  values (p_assignment, v_class, p_student, g.f, g.excused, g.due_at, g.due_set_at, g.extra_tries)
+  on conflict (assignment_id, student_id) do update
+    set f = excluded.f, excused = excluded.excused, due_at = excluded.due_at, due_set_at = excluded.due_set_at,
+        extra_tries = excluded.extra_tries, updated_at = now();
+  return true;
+end;
+$$;
+
+-- As before, each change carries its extra tries.
+create or replace function public.teach_grades(p_class uuid)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select jsonb_build_object(
+           'rules', c.grade_rules,
+           'work', coalesce((select jsonb_agg(jsonb_build_object('a', w.assignment_id, 's', w.student_id, 'at', w.submitted_at,
+                         'got', w.score->'got', 'of', w.score->'of', 'graded', w.scored_at is not null, 'posted', w.posted_at is not null))
+                       from public.class_frq_work w where w.class_id = c.id), '[]'::jsonb),
+           'changes', coalesce((select jsonb_agg(jsonb_build_object('a', g.assignment_id, 's', g.student_id, 'f', g.f, 'excused', g.excused, 'due_at', g.due_at, 'tries', g.extra_tries))
+                       from public.class_grade_changes g where g.class_id = c.id), '[]'::jsonb))
+    from public.classes c
+   where c.id = p_class and public.class_role(c.id) is not null;
+$$;
+
+-- As before; a student's change also carries extra tries, so the class runner lets them take it again.
+create or replace function public.class_mine()
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce(jsonb_agg(jsonb_build_object(
+           'id', c.id, 'course', c.course, 'name', c.name, 'teacher', p.display_name,
+           'unit_order', c.unit_order, 'current_unit', c.current_unit, 'joined_at', m.joined_at,
+           'extra_time', m.extra_time, 'hide_scores', c.hide_scores,
+           'live', exists (select 1 from public.class_live l where l.class_id = c.id),
+           'announcements', coalesce((select jsonb_agg(jsonb_build_object('id', n.id, 'body', n.body, 'created_at', n.created_at) order by n.created_at desc)
+             from (select * from public.class_announcements where class_id = c.id order by created_at desc limit 5) n), '[]'::jsonb),
+           'assignments', coalesce((select jsonb_agg(jsonb_build_object(
+               'id', a.id, 'kind', a.kind, 'title', a.title, 'spec', a.spec, 'opens_at', a.opens_at,
+               'due_at', coalesce(g.due_at, a.due_at + make_interval(days => m.extra_days)),
+               'late_until', greatest(a.late_until + make_interval(days => m.extra_days), g.due_at),
+               'required', a.required,
+               'change', case when g.f is not null or g.excused or g.extra_tries > 0 then jsonb_build_object('f', g.f, 'excused', g.excused, 'tries', g.extra_tries) end,
+               'work', case when a.kind = 'frq' then (select jsonb_build_object('at', w.submitted_at,
+                          'again', w.scored_at is not null and g.due_at > now() and g.due_set_at > w.scored_at,
+                          'score', case when w.posted_at is not null then w.score end)
+                          from public.class_frq_work w where w.assignment_id = a.id and w.student_id = m.student_id) end,
+               'free_until', public.class_free_until(c.id, a.created_at, coalesce(g.due_at, a.due_at + make_interval(days => m.extra_days)),
+                                                     greatest(a.late_until + make_interval(days => m.extra_days), g.due_at))) order by a.due_at nulls last)
+             from public.class_assignments a
+             left join public.class_grade_changes g on g.assignment_id = a.id and g.student_id = m.student_id
             where a.class_id = c.id and a.opens_at <= now()
               and (a.students is null or a.students ? m.student_id::text)), '[]'::jsonb))
            order by m.joined_at), '[]'::jsonb)

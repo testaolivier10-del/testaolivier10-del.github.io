@@ -1,0 +1,196 @@
+{
+ "id": "frq-biochemical-pathways-two-genes-one-step",
+ "type": "problem",
+ "points": 10,
+ "title": "Four yeast auxotrophs: order, genes and double mutants",
+ "units": [
+  "beyond-mendel"
+ ],
+ "topics": [
+  "biochemical-pathways",
+  "complementation",
+  "epistasis"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "6"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Four strains that need compound H",
+  "invented": true,
+  "text": "A haploid yeast makes compound H in a linear pathway with intermediates Q, R and S (not in order). Four haploid strains, each with one recessive mutation, cannot make H. They were tested on minimal medium with one compound added. All the genes assort independently.",
+  "table": {
+   "caption": "+ means growth, − means no growth (invented data for practice)",
+   "cols": [
+    "Strain",
+    "Q",
+    "R",
+    "S",
+    "H"
+   ],
+   "rows": [
+    [
+     "1",
+     "+",
+     "+",
+     "−",
+     "+"
+    ],
+    [
+     "2",
+     "−",
+     "+",
+     "−",
+     "+"
+    ],
+    [
+     "3",
+     "−",
+     "+",
+     "−",
+     "+"
+    ],
+    [
+     "4",
+     "−",
+     "−",
+     "−",
+     "+"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Give the order of the four compounds, and explain how the table shows it.",
+   "rubric": [
+    {
+     "point": "S → Q → R → H.",
+     "accept": [
+      "S first, then Q, then R, then H"
+     ]
+    },
+    {
+     "point": "Reason: the later a compound is, the more strains it rescues: S none, Q one, R three, H four.",
+     "accept": [
+      "a compound helps only if it comes after the block"
+     ]
+    }
+   ],
+   "sample": "The order is S → Q → R → H. A supplement works only if it comes after the block, so a late compound rescues more strains. S rescues none, Q rescues strain 1, R rescues strains 1, 2 and 3, and H rescues all four."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which step is blocked in each strain?",
+   "rubric": [
+    {
+     "point": "Strain 1 is blocked at S → Q, and strain 4 at R → H.",
+     "accept": [
+      "the block is just before the first compound that works"
+     ]
+    },
+    {
+     "point": "Strains 2 and 3 are both blocked at Q → R.",
+     "accept": [
+      "Q fails and R works"
+     ]
+    }
+   ],
+   "sample": "Strain 1 grows on Q but not on S, so it is blocked at S → Q. Strains 2 and 3 grow on R but not on Q, so both are blocked at Q → R. Strain 4 grows on H alone, so it is blocked at R → H."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Strain 2 is mated to strain 3. The diploid grows on minimal medium. What does this show about the two mutations? How can it fit with your answer to part b?",
+   "rubric": [
+    {
+     "point": "The mutations complement, so they are in different genes.",
+     "accept": [
+      "the diploid has a working copy of each gene"
+     ]
+    },
+    {
+     "point": "One step can need two genes, for example when its enzyme is built from two different protein chains.",
+     "accept": [
+      "two proteins are needed for the step Q → R"
+     ]
+    }
+   ],
+   "sample": "The diploid makes H, so it has a working copy of each gene. The mutations complement and are in different genes. Both genes are needed for the same step. One way is an enzyme made of two different chains, one from each gene: without either chain the step Q → R stops."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Strain 1 is mated to strain 4, and the diploid goes through meiosis. Of 240 haploid spores, how many should grow on minimal medium, and how many on minimal medium with R added?",
+   "rubric": [
+    {
+     "point": "Minimal medium: a spore needs both working alleles, 1/2 × 1/2 × 240 = 60.",
+     "accept": [
+      "1/4 of the spores",
+      "60"
+     ]
+    },
+    {
+     "point": "With R: the strain 1 mutation no longer matters, so a spore needs only the working allele of the strain 4 gene, 1/2 × 240 = 120.",
+     "accept": [
+      "120"
+     ]
+    }
+   ],
+   "sample": "Spores are haploid and get one allele of each gene. On minimal medium a spore needs both working alleles: 1/4 of 240, or 60. R comes after the step blocked in strain 1, so with R added that mutation does no harm. The spore still has to turn R into H, so it needs the working allele of the strain 4 gene: 1/2 of 240, or 120. The check below is for minimal medium.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       240,
+       {
+        "fn": "product",
+        "args": [
+         0.5,
+         0.5
+        ]
+       }
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 135,
+       "why": "That is 9/16, for diploid offspring. Spores have one allele of each gene."
+      },
+      {
+       "value": 120,
+       "why": "That is the answer with R added. On minimal medium a spore needs both working alleles."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Some spores from part d carry both mutations. On which supplement do they grow, and which compound builds up in them?",
+   "rubric": [
+    {
+     "point": "They grow on H alone, because growth follows the later block, R → H.",
+     "accept": [
+      "only H comes after both blocks"
+     ]
+    },
+    {
+     "point": "S builds up, because the pathway stops at the first block, S → Q.",
+     "accept": [
+      "the strain 1 mutation is epistatic to the strain 4 mutation for build-up"
+     ]
+    }
+   ],
+   "sample": "They grow only when H is added, because H is the one compound that comes after both blocks. S builds up, because the pathway stops at S → Q and never reaches the second block. For growth they look like strain 4. For what builds up they look like strain 1."
+  }
+ ]
+}

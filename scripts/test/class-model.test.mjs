@@ -95,7 +95,8 @@ test('every class course points at a curriculum file and a question folder that 
     // No AP® on a course that is not AP.
     if (c.ap === false) assert.doesNotMatch(c.name, /AP/, k);
   }
-  assert.deepEqual([...M.ORDER.slice(-3)], ['nremt', 'ochem', 'anp']);
+  // The non-AP courses come last, in the order they launched.
+  assert.deepEqual([...M.ORDER.slice(-4)], ['nremt', 'ochem', 'anp', 'genetics']);
 });
 
 test('mastery status: every topic at the target with at least min answers since it opened (v2)', () => {
@@ -260,7 +261,7 @@ test('links: each course’s real practice, review and exam pages with the param
   assert.equal(M.href('ochem', { kind: 'exam', spec: { unit: 'substitution-elimination' } }), 'exams.html?go=1&kind=chapter&chapter=substitution-elimination');
   assert.equal(M.href('ochem', { kind: 'exam', spec: {} }), 'exams.html?go=1&kind=final');
   assert.equal(M.href('nremt', pr(['pharmacology'])), 'practice.html?go=1&from=new&area=' + encodeURIComponent('system:Cardiac & Medical') + '&n=10', 'the topic area drill, the teacher’s count');
-  assert.equal(M.href('nremt', { kind: 'review', spec: {} }), 'review.html?start=review');
+  assert.equal(M.href('nremt', { kind: 'review', spec: {} }), 'practice.html?go=1&from=due');
   assert.equal(M.href('nremt', { kind: 'exam', spec: {} }), 'exams.html?go=1&exam=full');
   // The pages really read those parameters.
   assert.match(readFileSync('assets/course/practice-panel.js', 'utf8'), /p\.get\('topics'\)[\s\S]*has\(s\.topics, x\.topic\)/);
@@ -290,4 +291,93 @@ test('answer-pick hooks: one line where each course records an answer', () => {
   assert.match(nr, /updateMastery\(qIdx, correct, answers\[i\]\)/); assert.match(nr, /updateMastery\(qIdx, correct, answers\[current\]\)/);
   assert.match(readFileSync('ochem/assets/diagnostic-engine.js', 'utf8'), /ochem_items_v1[\s\S]*ochem_picks_v1[\s\S]*noteItem\(q, d\.correct, response, tier\)/);
   assert.match(readFileSync('assets/site-chrome.js', 'utf8'), /\|nremt\|ochem\|anatomy-physiology\)/);
+});
+
+test('exam tries: only the allowed tries count, best or latest, done from the first (owner 2026-12-01)', () => {
+  const open = new Date(NOW - 5 * DAY).toISOString(), due = new Date(NOW - 2 * DAY).toISOString();
+  const ex = (ts, c) => ({ ts, kind: 'unit', label: 'U1', unit: 'unit-1', partial: false, c, n: 10, fg: 0, fo: 0 });
+  const sum = { items: {}, exams: [ex(NOW - 4 * DAY, 5), ex(NOW - 3 * DAY, 9), ex(NOW - DAY, 7)] };
+  const a = (spec) => ({ id: 'e1', kind: 'exam', opens_at: open, due_at: due, spec: { unit: 'unit-1', ...spec } });
+  assert.equal(M.status(a({}), sum, NOW).score, 0.5, 'one try by default: the first');
+  assert.equal(M.status(a({ tries: 2 }), sum, NOW).score, 0.9, 'best of the first two');
+  assert.equal(M.status(a({ tries: 2, score: 'latest' }), sum, NOW).score, 0.9, 'latest of the first two');
+  assert.equal(M.status(a({ tries: 0, score: 'latest' }), sum, NOW).score, 0.7, 'no limit: the latest of all');
+  const s = M.status(a({ tries: 0 }), sum, NOW);
+  assert.equal(s.tries, 3); assert.equal(s.late, false, 'a retake after the due date does not make it late');
+});
+
+test('exam tries on the AP runner: past attempts count, a retake in progress keeps the earlier score', () => {
+  const open = new Date(NOW - 5 * DAY).toISOString();
+  const a = { id: 'e2', kind: 'exam', opens_at: open, spec: { unit: 'unit-1', tries: 3 } };
+  const att = { start: NOW - 1000, end: 0, n: 2, c: 1, tabs: 1, answers: {}, past: [{ start: NOW - 3 * DAY, end: NOW - 3 * DAY + 600000, n: 10, c: 6, tabs: 0 }] };
+  let s = M.status(a, { items: {}, exams: [], att: { e2: att } }, NOW);
+  assert.equal(s.state, 'done'); assert.equal(s.score, 0.6); assert.equal(s.tries, 1);
+  att.end = NOW; att.n = 10; att.c = 8;
+  s = M.status(a, { items: {}, exams: [], att: { e2: att } }, NOW);
+  assert.equal(s.score, 0.8); assert.equal(s.tries, 2); assert.equal(s.doneAt, NOW - 3 * DAY + 600000);
+});
+
+test('summarize keeps an exam attempt\'s earlier tries for the teacher', () => {
+  const att = { e3: { start: 5, end: 9, n: 10, c: 7, tabs: 0, answers: {}, past: [{ start: 1, end: 2, n: 10, c: 4, tabs: 1 }] } };
+  const sum = M.summarize('apbio', store({}, { levlprep_class_att_v1: JSON.stringify(att) }), NOW);
+  assert.equal(sum.att.e3.past.length, 1);
+  assert.equal(sum.att.e3.past[0].c, 4);
+});
+
+test('a free response the teacher grades: done when turned in, scored only by the teacher', () => {
+  const a = { id: 'f', kind: 'frq', spec: { frq: 'f1', points: 9 }, opens_at: NOW - 9 * DAY, due_at: NOW - 2 * DAY, late_until: NOW + DAY, required: true };
+  const self = { items: {}, exams: [], frq: { f1: { got: 9, of: 9, ts: NOW - 3 * DAY } }, done: { f: NOW - 8 * DAY } };
+  const none = M.status({ ...a, work: null }, self, NOW);
+  assert.equal(none.state, 'not', 'scoring yourself is not turning it in');
+  const sent = M.status({ ...a, work: { at: new Date(NOW - DAY).toISOString(), score: null } }, self, NOW);
+  assert.deepEqual([sent.state, sent.late, sent.lateDays, sent.score], ['done', true, 1, null], 'late by when it was turned in');
+  assert.equal(M.grade(a, sent).why, 'pending');
+  const back = M.status({ ...a, work: { at: NOW - 3 * DAY, score: { got: 6, of: 9 } } }, self, NOW);
+  assert.equal(M.gradeText(a, M.grade(a, back)), '6 / 9');
+});
+
+test('a changed or excused grade beats the rules', () => {
+  const a = { id: 'p', kind: 'practice', spec: { count: 10, grading: { points: 10, late: 20 } }, required: true };
+  const miss = { state: 'missing' };
+  assert.equal(M.grade(a, miss).f, 0);
+  assert.equal(M.gradeText(a, M.grade(a, miss, null, { f: 0.8 })), '8 / 10');
+  const ex = M.grade(a, miss, null, { f: null, excused: true });
+  assert.deepEqual([ex.f, ex.why], [null, 'excused']);
+});
+
+test('the overall grade: weights, dropped lowest, excused and ungraded work', () => {
+  const A = (id, kind, required = true) => ({ id, kind, required, spec: {} });
+  const G = (got, of) => ({ f: got / of, of });
+  const list = [{ a: A('h1', 'practice'), gr: G(4, 10) }, { a: A('h2', 'review'), gr: G(0, 10) }, { a: A('h3', 'mastery'), gr: G(7, 10) },
+    { a: A('t1', 'exam'), gr: G(52, 100) }, { a: A('t2', 'exam'), gr: G(61, 100) }, { a: A('f1', 'frq'), gr: G(5, 9) }, { a: A('f2', 'frq'), gr: { f: null, of: 9 } },
+    { a: A('o', 'practice', false), gr: G(10, 10) }];
+  const r = M.gradeRules({ cats: { hw: { w: 20, d: 1 }, test: { w: 50 }, frq: { w: 30 } } }, 'apbio');
+  const o = M.overallGrade(r, list);
+  assert.deepEqual(Object.keys(o.drop), ['h2'], 'the missing 0 is the lowest');
+  assert.equal(Math.round(o.f * 1000) / 10, 55.9);
+  assert.equal(M.letter(r, o.f), 'F');
+  assert.equal(Math.round(M.overallGrade({ ...r, weighted: false }, list).f * 1000), Math.round((11 + 113 + 5) / 229 * 1000), 'total points');
+  assert.equal(M.overallGrade(r, list.slice(3, 4)).f, 0.52, 'a category with nothing graded is left out of the weights');
+  assert.equal(M.overallGrade(M.gradeRules({ cats: { hw: { w: 20, d: 2 } } }, 'apbio'), list.slice(0, 1)).f, 0.4, 'the only score is never dropped');
+  assert.equal(M.overallGrade(r, []).f, null);
+  const e = M.gradeRules(null, 'nremt');
+  assert.deepEqual([e.cats.map((c) => c.id + c.w).join(), e.post, e.set], ['hw40,test60', 'post', false]);
+  assert.equal(M.letter(M.gradeRules({}, 'apbio'), 0.895), 'A', 'rounds as it is shown');
+});
+
+test('regrade and extra tries (owner 2026-12-16)', () => {
+  const T0 = Date.UTC(2026, 11, 1), opens = new Date(T0).toISOString();
+  const att = { start: T0 + 1000, end: T0 + 5000, n: 4, c: 2, tabs: 0, answers: { q1: 0, q2: 1, q3: 2, q4: 0 }, ok: ['q1', 'q2'],
+                past: [] };
+  const a = { id: 'x', kind: 'exam', opens_at: opens, spec: { tries: 1 } };
+  const sum = { v: 1, items: {}, att: { x: att }, exams: [] };
+  assert.equal(M.status(a, sum, T0 + 9000).score, 0.5);
+  // Credit for q3 (wrong), drop q1 (right): 3 counted, 2 right.
+  const st = M.status(Object.assign({}, a, { spec: { tries: 1, regrade: { q3: 'credit', q1: 'drop' } } }), sum, T0 + 9000);
+  assert.equal(st.answered, 3); assert.ok(Math.abs(st.score - 2 / 3) < 1e-9);
+  // An extra try: a second finished try counts once the teacher gives one.
+  const two = { v: 1, items: {}, exams: [], att: { x: Object.assign({}, att, { c: 4, ok: ['q1', 'q2', 'q3', 'q4'],
+                past: [{ start: T0 + 1000, end: T0 + 2000, n: 4, c: 1, tabs: 0, qs: ['q1', 'q2', 'q3', 'q4'], ok: ['q1'] }] }) } };
+  assert.equal(M.status(a, two, T0 + 9000).score, 0.25, 'one try: only the first counts');
+  assert.equal(M.status(Object.assign({}, a, { change: { tries: 1 } }), two, T0 + 9000).score, 1, 'best of two with the extra try');
 });

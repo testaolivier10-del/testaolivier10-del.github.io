@@ -35,7 +35,7 @@ import {
   clsLine, clsEsc, clsSign, clsVerify, clsRandom, clsB64u, clsB64uJson, clsUnB64u, clsUnB64uJson, clsPage, clsRedirect,
   clsMail, clsMailReady,
 } from './class-common.js';
-import { cleanGrades } from './class-google.js';
+import { cleanGrades, gradePoints, asPoints } from './class-google.js';
 
 const LTI_CLAIM = 'https://purl.imsglobal.org/spec/lti/claim/';
 const LTI_DL = 'https://purl.imsglobal.org/spec/lti-dl/claim/';
@@ -332,6 +332,10 @@ export async function ltiLaunch(request, env, now = Date.now()) {
   await sb(env, `lti_nonces?expires_at=lt.${encodeURIComponent(new Date(now).toISOString())}`, { method: 'DELETE' });
 
   const type = c[`${LTI_CLAIM}message_type`];
+  // The page names the LMS ("press Save in Canvas"); from the platform claim, else the issuer.
+  const fam = `${(c[`${LTI_CLAIM}tool_platform`] || {}).product_family_code || ''} ${platform.issuer}`;
+  const lms = /canvas/i.test(fam) ? 'Canvas' : /schoology/i.test(fam) ? 'Schoology' : '';
+  const tail = lms ? `&lms=${lms}` : '';
   const ctx = c[`${LTI_CLAIM}context`] || {};
   const base = { p: platform.id, sub: String(c.sub), dep: c[`${LTI_CLAIM}deployment_id`], ctx: clsLine(ctx.id, 200), ctxTitle: clsLine(ctx.title, 100), instr: ltiInstructor(c) };
   if (type === 'LtiDeepLinkingRequest') {
@@ -340,7 +344,7 @@ export async function ltiLaunch(request, env, now = Date.now()) {
     const ret = ltiHttps(dl.deep_link_return_url);
     if (!ret) return ltiError('Launch failed', 'The LMS did not say where to send the assignment back.');
     const ticket = await clsSign(env, 'lti-dl', { ...base, ret, data: dl.data == null ? null : String(dl.data).slice(0, 2000) }, 1800, now);
-    return clsRedirect(`${siteUrl(env)}/teach/lti.html#dl=${ticket}`, 303);
+    return clsRedirect(`${siteUrl(env)}/teach/lti.html#dl=${ticket}${tail}`, 303);
   }
   if (type === 'LtiResourceLinkRequest') {
     const custom = c[`${LTI_CLAIM}custom`] || {};
@@ -349,7 +353,7 @@ export async function ltiLaunch(request, env, now = Date.now()) {
       ...base, la: clsUuid(custom.la) ? custom.la : null, cls: clsUuid(custom.class) ? custom.class : null,
       li: ltiHttps(ags.lineitem), name: clsLine(c.given_name || c.name, 60),
     }, 1800, now);
-    return clsRedirect(`${siteUrl(env)}/teach/lti.html#go=${ticket}`, 303);
+    return clsRedirect(`${siteUrl(env)}/teach/lti.html#go=${ticket}${tail}`, 303);
   }
   return ltiError('Not supported', 'LevlPrep does not handle this kind of LMS launch.');
 }
@@ -372,7 +376,7 @@ export async function ltiDeepLink(request, env, now = Date.now()) {
   if (!platform) return { status: 404, body: { error: 'This LMS is no longer registered.' } };
   if (!t.ctx) return { status: 400, body: { error: 'Add LevlPrep from inside an LMS course.' } };
   const item = { type: 'ltiResourceLink', title: clsLine(a.title, 120), url: `${apiUrl(env)}/lti/launch`, custom: { la: a.id, class: cls.id } };
-  if (a.required) item.lineItem = { scoreMaximum: 100, label: clsLine(a.title, 120), resourceId: a.id, tag: 'levlprep' };
+  if (a.required) item.lineItem = { scoreMaximum: gradePoints(a), label: clsLine(a.title, 120), resourceId: a.id, tag: 'levlprep' };
   const s = Math.floor(now / 1000);
   const payload = {
     iss: platform.client_id, aud: platform.issuer, iat: s, exp: s + 600, nonce: clsRandom(16),
@@ -478,7 +482,7 @@ export async function ltiGrades(request, env, now = Date.now()) {
     if (!tok) { skipped.push({ student, why: 'lms-refused' }); continue; }
     const res = await timedFetch(ltiScoresUrl(item.external_id), {
       method: 'POST', headers: { Authorization: `Bearer ${tok}`, 'Content-Type': 'application/vnd.ims.lis.v1.score+json' },
-      body: JSON.stringify({ userId: m.external_user, scoreGiven: grade, scoreMaximum: 100, activityProgress: 'Completed', gradingProgress: 'FullyGraded', timestamp: new Date(now).toISOString() }),
+      body: JSON.stringify({ userId: m.external_user, scoreGiven: asPoints(a, grade), scoreMaximum: gradePoints(a), activityProgress: 'Completed', gradingProgress: 'FullyGraded', timestamp: new Date(now).toISOString() }),
     });
     if (res.ok) sent++; else skipped.push({ student, why: `lms-${res.status}` });
   }

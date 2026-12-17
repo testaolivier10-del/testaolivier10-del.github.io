@@ -9,7 +9,10 @@ import { join, dirname, extname, relative, sep, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { premiumCourse } from './vault/rules.mjs';
+import { isSearchHidden } from './lib/app-pages.mjs';
+import { COURSES as COURSE_REGISTRY } from './lib/courses.mjs';
 
+const SITEMAP_HOLD = new Set(JSON.parse(readFileSync(new URL('./sitemap-hold.json', import.meta.url), 'utf8')).hold);
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 let failures = 0;
 
@@ -28,7 +31,7 @@ function walk(dir, exts, out = []) {
     // The A&P, AP Biology and AP Chemistry notes sources are HTML fragments that
     // build-anp.mjs, build-apbio.mjs, build-apchem.mjs, build-apphys.mjs and build-apcalc.mjs wrap into pages; the
     // built pages are what get checked.
-    if (st.isDirectory()) { if (!(exts.includes('.html') && ['anatomy-physiology/data', 'bio/data', 'chem/data', 'physics/data', 'calculus/data', 'statistics/data', 'environmental-science/data', 'psychology/data', 'precalculus/data', 'macroeconomics/data', 'microeconomics/data', 'human-geography/data', 'calculus-bc/data'].includes(relative(ROOT, full).split(sep).join('/')))) walk(full, exts, out); }
+    if (st.isDirectory()) { if (!(exts.includes('.html') && ['anatomy-physiology/data', 'bio/data', 'chem/data', 'physics/data', 'calculus/data', 'statistics/data', 'environmental-science/data', 'psychology/data', 'precalculus/data', 'macroeconomics/data', 'microeconomics/data', 'human-geography/data', 'genetics/data', 'calculus-bc/data'].includes(relative(ROOT, full).split(sep).join('/')))) walk(full, exts, out); }
     else if (exts.includes(extname(name))) out.push(full);
   }
   return out;
@@ -746,7 +749,7 @@ if (Array.isArray(bank)) {
     if (rel === 'changelog.html' || rel === 'premium.html') continue;
     const isOchem = rel.split(/[\\/]/)[0] === 'ochem';
     // A&P question counts come from its own bank, written by build-anp.mjs.
-    if (['anatomy-physiology', 'bio', 'chem', 'physics', 'calculus', 'statistics', 'environmental-science', 'psychology', 'precalculus', 'calculus-bc', 'macroeconomics', 'microeconomics', 'human-geography'].includes(rel.split(/[\\/]/)[0])) continue;
+    if (['anatomy-physiology', 'bio', 'chem', 'physics', 'calculus', 'statistics', 'environmental-science', 'psychology', 'precalculus', 'calculus-bc', 'macroeconomics', 'microeconomics', 'human-geography', 'genetics'].includes(rel.split(/[\\/]/)[0])) continue;
     for (const m of body.matchAll(COUNT_RE)) {
       const n = m[1];
       // Session lengths (a 100-question exam, a 20-question drill) and badge
@@ -797,8 +800,19 @@ if (existsSync(sitemapForCoverage)) {
     const path = '/' + relative(ROOT, file).split(sep).join('/');
     // Nor a Premium lesson: the public copy is a noindex stub (build-deploy.mjs),
     // so it must not be listed (docs/site-health.md).
+    // Nor a course app screen kept out of Google (scripts/lib/app-pages.mjs, owner 2026-12-12):
+    // the deploy marks it noindex, so it must not be listed.
+    if (isSearchHidden(path.slice(1), COURSE_REGISTRY.map((c) => c.dir))) {
+      if (listed.has(path)) fail(`sitemap.xml: lists ${path}, a course app screen kept out of Google. Run scripts/build-sitemap.mjs`);
+      continue;
+    }
     if (premiumCourse(path.slice(1), body)) {
       if (listed.has(path)) fail(`sitemap.xml: lists ${path}, a Premium lesson served as a noindex stub. Run scripts/build-sitemap.mjs`);
+      continue;
+    }
+    // Nor a new course held out until its pages have depth (scripts/sitemap-hold.json, read by build-sitemap.mjs).
+    if (SITEMAP_HOLD.has(path.split('/')[1])) {
+      if (listed.has(path)) fail(`sitemap.xml: lists ${path}, held out by scripts/sitemap-hold.json. Run scripts/build-sitemap.mjs`);
       continue;
     }
     if (!listed.has(path) && !listed.has(path.replace(/index\.html$/, ''))) {
@@ -857,7 +871,7 @@ if (existsSync(curriculumPath)) {
     if (rel.startsWith('nremt/')) continue;
     // The A&P course's counts are written by build-anp.mjs from its own map
     // and data, and `build-anp.mjs --check` keeps them current.
-    if (rel.startsWith('anatomy-physiology/') || rel.startsWith('bio/') || rel.startsWith('chem/') || rel.startsWith('physics/') || rel.startsWith('calculus/') || rel.startsWith('statistics/') || rel.startsWith('environmental-science/') || rel.startsWith('psychology/') || rel.startsWith('precalculus/') || rel.startsWith('macroeconomics/') || rel.startsWith('microeconomics/') || rel.startsWith('human-geography/') || rel.startsWith('calculus-bc/')) continue; // each generated from its own map
+    if (rel.startsWith('anatomy-physiology/') || rel.startsWith('bio/') || rel.startsWith('chem/') || rel.startsWith('physics/') || rel.startsWith('calculus/') || rel.startsWith('statistics/') || rel.startsWith('environmental-science/') || rel.startsWith('psychology/') || rel.startsWith('precalculus/') || rel.startsWith('macroeconomics/') || rel.startsWith('microeconomics/') || rel.startsWith('human-geography/') || rel.startsWith('genetics/') || rel.startsWith('calculus-bc/')) continue; // each generated from its own map
     // The changelog is a dated record, not a claim about now. "audited across
     // all 62 sections" under a September date was true in September, and
     // rewriting it to today's number would make the entry a lie about what

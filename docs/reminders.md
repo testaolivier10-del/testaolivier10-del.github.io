@@ -37,3 +37,8 @@ and email (the only channel on most iPhones) was offered nowhere but privacy.htm
 - `select count(*) from push_subscriptions; select count(*) from email_reminders;` a week later.
 - Umami: `reminder-prompt-shown` by `at` and `via`, against `reminders-enabled`.
 - Email sending: see the PR for what was verified.
+
+## Weekly goal first (owner 2026-12-09)
+The course home (assets/course/path.js) writes `levlprep_pathweek_v1` (per course: topics left this week, next stop,
+Monday). `compose()` in assets/reminders.js says "N topics left this week / <course>: up next, <stop>." before any due
+count, only for this week and only while the goal is not met.

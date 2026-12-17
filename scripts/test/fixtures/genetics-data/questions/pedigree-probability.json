@@ -1,0 +1,281 @@
+{
+ "stimuli": {
+  "pedigree-probability-s1": {
+   "kind": "pedigree",
+   "title": "Placeholder: a family with cystic fibrosis",
+   "invented": true,
+   "text": "Placeholder: filled symbols are people with the condition.",
+   "pedigree": {
+    "trait": "cystic fibrosis",
+    "mode": "AR",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m"
+     },
+     {
+      "id": "I-2",
+      "sex": "f"
+     },
+     {
+      "id": "II-1",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-2",
+      "sex": "m",
+      "parents": [
+       "I-1",
+       "I-2"
+      ],
+      "proband": true
+     },
+     {
+      "id": "II-3",
+      "sex": "f"
+     },
+     {
+      "id": "III-1",
+      "sex": "u",
+      "parents": [
+       "II-2",
+       "II-3"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-pedigree-probability-1",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Placeholder: II-2 is unaffected. What is the chance that he is a carrier?",
+   "why": {
+    "correct": "Placeholder: of the three unaffected genotypes, two are carriers, so the chance is 2/3."
+   },
+   "stimulus": "pedigree-probability-s1",
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      "1/2",
+      "3/4"
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "Placeholder: 1/2 counts the affected genotype too. He is unaffected, so leave it out."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-2",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Placeholder: which fact shows that the condition is recessive?",
+   "why": {
+    "correct": "Placeholder: two unaffected parents had an affected child.",
+    "options": [
+     "Placeholder: the parents carry the allele without showing it.",
+     "Placeholder: one affected child of either sex would fit both.",
+     "Placeholder: family size does not tell you the mode.",
+     "Placeholder: the proband mark only says who was seen first."
+    ]
+   },
+   "stimulus": "pedigree-probability-s1",
+   "options": [
+    "Unaffected parents have an affected child",
+    "The affected person is a daughter",
+    "The couple has two children",
+    "One person is marked with an arrow"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-pedigree-probability-3",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Placeholder: which people must be carriers?",
+   "why": {
+    "correct": "Placeholder: both parents of an affected child carry the allele.",
+    "options": [
+     "Placeholder: he gave II-1 an allele.",
+     "Placeholder: she gave II-1 an allele.",
+     "Placeholder: he is a carrier with chance 2/3.",
+     "Placeholder: nothing is known about her."
+    ]
+   },
+   "stimulus": "pedigree-probability-s1",
+   "options": [
+    "I-1",
+    "I-2",
+    "II-2",
+    "II-3"
+   ],
+   "correct": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "gen-pedigree-probability-4",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Placeholder: two carriers plan two children. Write the setup for the chance that both are unaffected, then give the answer.",
+   "why": {
+    "correct": "Placeholder: each child is unaffected with chance 3/4, so multiply."
+   },
+   "setup": {
+    "answer": "3/4 * 3/4",
+    "mistakes": [
+     {
+      "expr": "3/4 + 3/4",
+      "why": "Placeholder: both must happen, so multiply, not add."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "product",
+      "args": [
+       "3/4",
+       "3/4"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-5",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "order",
+   "practice": "2",
+   "level": "recall",
+   "diff": 1,
+   "q": "Placeholder: put the steps in order.",
+   "why": {
+    "correct": "Placeholder: genotypes, then gametes, then chances."
+   },
+   "options": [
+    "Write the parents' genotypes",
+    "List each parent's gametes",
+    "Multiply the gamete chances"
+   ]
+  },
+  {
+   "id": "gen-pedigree-probability-6",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Placeholder: build the sentence about the carrier chance.",
+   "why": {
+    "correct": "Placeholder: name the group the fraction is out of."
+   },
+   "specific": {
+    "frame": "___ of the ___ children are carriers.",
+    "slots": {
+     "f": {
+      "label": "Fraction",
+      "options": [
+       "2/3",
+       "1/2"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Placeholder: 1/2 is out of all children."
+      }
+     },
+     "g": {
+      "label": "Group",
+      "options": [
+       "unaffected",
+       "affected"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Placeholder: an affected child has two copies."
+      }
+     }
+    },
+    "model": "Two thirds of the unaffected children are carriers."
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-7",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Placeholder: two carriers have a child. What is the chance that the child is affected?",
+   "why": {
+    "correct": "Placeholder: 1/2 times 1/2 is 1/4."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Aa",
+      "Aa",
+      "aa"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-pedigree-probability-8",
+   "unit": "pedigrees",
+   "topic": "pedigree-probability",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Placeholder: what does a filled square mean in a pedigree?",
+   "why": {
+    "correct": "Placeholder: square for male, filled for affected.",
+    "options": [
+     "Placeholder: filled means affected.",
+     "Placeholder: females are circles.",
+     "Placeholder: an open square.",
+     "Placeholder: a diagonal line marks death."
+    ]
+   },
+   "options": [
+    "An affected male",
+    "An affected female",
+    "An unaffected male",
+    "A person who died"
+   ],
+   "correct": 0
+  }
+ ]
+}

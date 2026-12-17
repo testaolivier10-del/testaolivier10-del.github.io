@@ -173,7 +173,6 @@
           (work ? '<button type="button" class="btn-press" id="fcStart">Study ' + plural(work, 'card') + '</button>' : '<p class="cx-caught">' + (sel.length ? 'You are caught up on this deck.' : 'No cards in this selection.') + '</p>') +
           (sel.length ? '<button type="button" class="btn-outline" id="fcAhead">Study ahead</button>' : '') +
         '</div>' +
-        '<p class="cx-how">Grade yourself honestly: <b>Again</b> if you did not know it, <b>Hard</b> if it took effort, <b>Good</b> if you knew it, <b>Easy</b> if it was instant. Each card comes back just before you would forget it.</p>' +
       '</section>' + renderDomains() + '</div>';
 
     homeEl.innerHTML = html;
@@ -363,6 +362,7 @@
           label + '<small>' + esc(pv[g]) + '</small></button>';
       }).join('') +
     '</div>' +
+    '<p class="cx-how cx-how-g">Grade yourself honestly: <b>Again</b> if you did not know it, <b>Hard</b> if it took effort, <b>Good</b> if you knew it, <b>Easy</b> if it was instant. Each card comes back just before you would forget it.</p>' +
     '<p class="fc-keys"><kbd>1</kbd> Again · <kbd>2</kbd> Hard · <kbd>3</kbd> Good · <kbd>4</kbd> Easy · <kbd>Space</kbd> flip back</p>' +
     '<p class="fc-keys fc-swipe-hint">Swipe the card: right for Good, left for Again</p>';
   }

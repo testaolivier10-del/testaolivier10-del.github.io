@@ -1,0 +1,773 @@
+{
+ "stimuli": {
+  "two-point-mapping-s1": {
+   "kind": "quantitative",
+   "title": "Six testcrosses in snapdragons",
+   "invented": true,
+   "text": "Four genes of a snapdragon line, <i>d</i>, <i>f</i>, <i>n</i> and <i>w</i>, were tested two at a time. Each row is one testcross of a double heterozygote with more than 2,000 offspring.",
+   "table": {
+    "caption": "Recombinants for each pair of genes (invented data for practice)",
+    "cols": [
+     "Genes tested",
+     "Recombinant offspring"
+    ],
+    "rows": [
+     [
+      "<i>d</i> and <i>f</i>",
+      "7.0%"
+     ],
+     [
+      "<i>d</i> and <i>n</i>",
+      "26.1%"
+     ],
+     [
+      "<i>d</i> and <i>w</i>",
+      "18.2%"
+     ],
+     [
+      "<i>f</i> and <i>n</i>",
+      "20.0%"
+     ],
+     [
+      "<i>f</i> and <i>w</i>",
+      "12.0%"
+     ],
+     [
+      "<i>n</i> and <i>w</i>",
+      "9.0%"
+     ]
+    ]
+   }
+  },
+  "two-point-mapping-s2": {
+   "kind": "quantitative",
+   "title": "Two maps of one beetle chromosome",
+   "invented": true,
+   "text": "Five genes of a beetle were placed on a genetic map with crosses and on a physical map with DNA sequence. Mb means one million letters of DNA.",
+   "table": {
+    "caption": "Four neighboring intervals (invented data for practice)",
+    "cols": [
+     "Interval",
+     "Genetic map (cM)",
+     "Physical map (Mb)"
+    ],
+    "rows": [
+     [
+      "<i>P</i> to <i>Q</i>",
+      "12",
+      "4"
+     ],
+     [
+      "<i>Q</i> to <i>R</i>",
+      "3",
+      "15"
+     ],
+     [
+      "<i>R</i> to <i>S</i>",
+      "10",
+      "8"
+     ],
+     [
+      "<i>S</i> to <i>T</i>",
+      "18",
+      "6"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-two-point-mapping-1",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Two genes are 1 cM apart. What does that mean?",
+   "options": [
+    "One meiosis in a hundred has a crossover somewhere on the chromosome",
+    "The two genes are separated by 1% of the chromosome's DNA",
+    "On average, 1% of a double heterozygote's gametes are recombinant",
+    "One offspring in a hundred is homozygous recessive for both genes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A map unit, or centimorgan, is the distance that gives 1% recombinant gametes. It is measured by counting offspring, not by measuring DNA.",
+    "options": [
+     "The unit is about the stretch between the two genes, and it counts gametes, not meioses.",
+     "That would be a physical measure. A centimorgan is measured with crosses.",
+     "Right: the unit is defined by recombinant gametes.",
+     "Offspring phenotypes also depend on the other parent and the arrangement of alleles."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-2",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A plant heterozygous for two linked genes is testcrossed. The gametes that reached the offspring were 228 <i>Rt</i>, 232 <i>rT</i>, 19 <i>RT</i> and 21 <i>rt</i>. What is the map distance in cM?",
+   "why": {
+    "correct": "The large classes, <i>Rt</i> and <i>rT</i>, are parental. Recombinants: $19 + 21 = 40$. Total: 500. $40/500 = 0.08$, so 8 cM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mapDistance",
+     "args": [
+      40,
+      500
+     ]
+    },
+    "unit": "cM",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 92,
+      "why": "That uses the two large classes. They are parental; the recombinants are the small ones."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          40,
+          460
+         ]
+        }
+       ]
+      },
+      "why": "That divides by the parentals. Divide by all the offspring."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-3",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "two-point-mapping-s1",
+   "q": "Which two genes are at the ends of this map?",
+   "options": [
+    "<i>d</i> and <i>n</i>",
+    "<i>f</i> and <i>n</i>",
+    "<i>d</i> and <i>w</i>",
+    "<i>n</i> and <i>w</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "More recombinants means farther apart. The pair with the largest value, <i>d</i> and <i>n</i> at 26.1%, must be the two outer genes. The others lie between them.",
+    "options": [
+     "Right: this pair has the most recombinants, 26.1%.",
+     "Their 20.0% is the second largest value. <i>d</i> lies outside <i>f</i>.",
+     "18.2% is less than the value for another pair with <i>d</i>.",
+     "They have only 9.0% recombinants, so they are neighbors."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-4",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "two-point-mapping-s1",
+   "q": "What is the best estimate of the map distance from <i>d</i> to <i>n</i>, in cM?",
+   "why": {
+    "correct": "The line is <i>d</i>, <i>f</i>, <i>w</i>, <i>n</i>. Short intervals are the most accurate, so add them: $7 + 12 + 9 = 28$ cM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      7,
+      12,
+      9
+     ]
+    },
+    "unit": "cM",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 26.1,
+      "why": "That is the direct count for the outer pair. It misses gametes in which two crossovers fell between them. Add the short intervals."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        7,
+        20
+       ]
+      },
+      "why": "That adds <i>d</i> to <i>f</i> and <i>f</i> to <i>n</i>. The <i>f</i> to <i>n</i> interval can be split further at <i>w</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-5",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "two-point-mapping-s1",
+   "q": "The direct count for <i>d</i> and <i>n</i> is 26.1%, less than the sum of the short intervals. Why?",
+   "options": [
+    "Crossovers are less frequent when the two genes tested are far apart",
+    "The offspring that carry both outer alleles are less likely to survive",
+    "Two crossovers between <i>d</i> and <i>n</i> give a gamete that looks parental",
+    "The short intervals were measured with fewer offspring than the long one"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "When a chromatid takes part in two crossovers between <i>d</i> and <i>n</i>, its ends are back in the parental combination and it is counted as nonrecombinant. The longer the interval, the more of these are missed, so long direct counts come out too small.",
+    "options": [
+     "Crossovers happen whether or not a gene nearby is being scored.",
+     "Then one class would be missing. Two-gene crosses fall short of the sum even when all classes survive.",
+     "Right: these gametes had crossovers that the two-gene count cannot see.",
+     "Every cross had more than 2,000 offspring, and small samples err in both directions."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-6",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "two-point-mapping-s1",
+   "q": "A fifth gene, <i>h</i>, shows 5% recombinants with <i>w</i> and 14% with <i>n</i>. On the map, how many cM is <i>h</i> from <i>d</i>?",
+   "why": {
+    "correct": "On the map <i>w</i> is at $7 + 12 = 19$ cM from <i>d</i>, and <i>n</i> is at 28. Gene <i>h</i> is 5 cM from <i>w</i> and 14 from <i>n</i>. Since $9 + 5 = 14$, <i>h</i> lies on the side of <i>w</i> away from <i>n</i>: $19 - 5 = 14$ cM from <i>d</i>, between <i>f</i> and <i>w</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      19,
+      5
+     ]
+    },
+    "unit": "cM",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "That puts <i>h</i> on the far side of <i>w</i>, toward <i>n</i>. Then <i>h</i> and <i>n</i> would be only 4 cM apart, not 14."
+     },
+     {
+      "value": 5,
+      "why": "That is the distance from <i>h</i> to <i>w</i>. The question asks for the distance from <i>d</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-7",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "two-point-mapping-s1",
+   "q": "In a testcross of a <i>d f</i>/<i>D F</i> plant, which result would fit the map?",
+   "options": [
+    "About 46 or 47% of offspring in each of two classes",
+    "About 25% of the offspring in each of the four classes",
+    "About 7% of offspring in each of two classes",
+    "About 93% of offspring in one large class"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "At 7 cM, 7% of gametes are recombinant and 93% are parental. The parental share is split between <i>d f</i> and <i>D F</i>, 46.5% each. The recombinants are 3.5% each.",
+    "options": [
+     "Right: 93% parental, split between two classes.",
+     "That is independent assortment. These genes are 7 cM apart.",
+     "7% is both recombinant classes together, so 3.5% each.",
+     "The 93% parental types are two kinds of gamete, not one."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-8",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "two-point-mapping-s2",
+   "q": "How many cM are there per Mb between <i>R</i> and <i>S</i>?",
+   "why": {
+    "correct": "$10 \\text{ cM} \\div 8 \\text{ Mb} = 1.25$ cM per Mb."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      10,
+      8
+     ]
+    },
+    "prob": false,
+    "tol": 0.01,
+    "unit": "cM/Mb",
+    "mistakes": [
+     {
+      "value": 0.8,
+      "why": "That is Mb per cM. Divide the genetic distance by the physical one."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-9",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "two-point-mapping-s2",
+   "q": "Where is the centromere most likely to be?",
+   "options": [
+    "Between <i>P</i> and <i>Q</i>",
+    "Between <i>R</i> and <i>S</i>",
+    "Between <i>Q</i> and <i>R</i>",
+    "Between <i>S</i> and <i>T</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Crossovers are rare around the centromere. There, a long piece of DNA covers few centimorgans. <i>Q</i> to <i>R</i> has 15 Mb but 3 cM, or 0.2 cM per Mb.",
+    "options": [
+     "3 cM per Mb is a high rate of crossing over.",
+     "1.25 cM per Mb is more than six times the rate of the lowest interval.",
+     "Right: 0.2 cM per Mb is by far the lowest rate.",
+     "3 cM per Mb is a high rate of crossing over."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-10",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "two-point-mapping-s2",
+   "q": "A student reads the genetic map and says, \"<i>Q</i> and <i>R</i> are the closest neighbors, so little DNA lies between them.\" What is the best reply?",
+   "options": [
+    "The genetic map is wrong here and should be redone with more offspring",
+    "They are close by crossovers, but they have the most DNA between them",
+    "They are close on both maps, since the two maps list genes in the same order",
+    "The physical map changes from cross to cross, so a comparison fails"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A genetic map shows how often crossovers separate genes. A physical map shows how much DNA lies between them. The order of genes agrees, but the spacing does not, because crossovers are not spread evenly along a chromosome.",
+    "options": [
+     "Both maps can be right. They measure different things.",
+     "Right: 3 cM, yet 15 Mb.",
+     "The order is the same. The spacing is not.",
+     "The amount of DNA between two genes does not depend on the cross."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-11",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "two-point-mapping-s2",
+   "q": "A new mutation maps 6 cM from <i>S</i>, between <i>S</i> and <i>T</i>. If crossovers are spread evenly in that interval, how many Mb from <i>S</i> is it?",
+   "why": {
+    "correct": "The interval has $18/6 = 3$ cM per Mb. So 6 cM is $6/3 = 2$ Mb. The even spread is an assumption, so treat this as the place to start searching."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      6,
+      {
+       "fn": "div",
+       "args": [
+        6,
+        18
+       ]
+      }
+     ]
+    },
+    "unit": "Mb",
+    "tol": 0.03,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That multiplies by 3 cM per Mb. Divide: each Mb gives 3 cM."
+     },
+     {
+      "value": 6,
+      "why": "That treats 1 cM as 1 Mb. In this interval 1 Mb is 3 cM."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-12",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two genes are 24 cM apart. An <i>AB</i>/<i>ab</i> plant is testcrossed and gives 850 offspring. How many should show both dominant traits?",
+   "why": {
+    "correct": "Parental gametes are $1 - 0.24 = 0.76$ of the total, and <i>AB</i> is half of them: 0.38. Then $0.38 \\times 850 = 323$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "linkedClass",
+     "args": [
+      850,
+      0.24,
+      "parental"
+     ]
+    },
+    "tol": 2,
+    "mistakes": [
+     {
+      "value": 646,
+      "why": "That is both parental classes. Both dominant is one of the two."
+     },
+     {
+      "value": 102,
+      "why": "That is one recombinant class. In an <i>AB</i>/<i>ab</i> plant, <i>AB</i> is parental."
+     },
+     {
+      "value": 212.5,
+      "why": "That is 1/4 of 850, for genes that assort independently."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-13",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "On a genetic map, two genes on one chromosome are 150 cM apart. What does a testcross of the double heterozygote show?",
+   "options": [
+    "All offspring recombinant, because 1 cM is 1% recombinants",
+    "About 1% recombinants, since so many crossovers cancel out",
+    "About 50% recombinants, as for genes on different chromosomes",
+    "About 75% recombinants, half of the distance in cM"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A distance of 150 cM is built by adding short intervals. The recombinants you can count for one pair level off at 50%, because two exchanges hide each other. So maps can be longer than 50 cM, and counts for one pair cannot.",
+    "options": [
+     "The 1% rule holds for short distances. Recombinants do not pass half.",
+     "They cancel in part. An even and an odd number of exchanges are about equally likely, which gives half.",
+     "Right: the count of recombinants levels off at half.",
+     "Recombinants never pass half on average, so no share of 150 can be read off this way."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-14",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two genes are 8 cM apart. Assume that no meiosis has more than one crossover between them. In what percent of meioses does a crossover fall between the genes?",
+   "why": {
+    "correct": "Each meiosis with one crossover gives half recombinant products. So the share of meioses is twice the share of recombinant gametes: $2 \\times 8\\% = 16\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      8,
+      2
+     ]
+    },
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "8% is the share of recombinant gametes. Each crossover makes only two recombinant products out of four."
+     },
+     {
+      "value": 4,
+      "why": "That halves the number. Going from gametes back to meioses, you double it."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-15",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "setup",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Genes <i>M</i> and <i>Y</i> are 30 cM apart. An <i>My</i>/<i>mY</i> plant is testcrossed to <i>my</i>/<i>my</i>. Write the setup for the chance that an offspring shows both dominant traits, then give the answer.",
+   "why": {
+    "correct": "30 cM means 30% recombinant gametes. The plant is in repulsion, so <i>MY</i> and <i>my</i> are the recombinants, half each: $0.30/2 = 0.15$. The testcross parent hides nothing, so 15% of offspring show both dominant traits."
+   },
+   "setup": {
+    "answer": "0.30 / 2",
+    "mistakes": [
+     {
+      "expr": "0.70 / 2",
+      "why": "That is one parental type. Here <i>My</i> and <i>mY</i> are parental, so <i>MY</i> is recombinant."
+     },
+     {
+      "expr": "1/2 * 1/2",
+      "why": "That assumes independent assortment. The genes are 30 cM apart."
+     },
+     {
+      "expr": "0.30 * 0.30",
+      "why": "One gamete carries both alleles together, so do not multiply two recombinant shares."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "linkedClass",
+      "args": [
+       1,
+       0.3,
+       "recombinant"
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 0.3,
+       "why": "That is both recombinant types. <i>MY</i> is one of the two."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-16",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "An <i>AB</i>/<i>ab</i> plant self-fertilizes. Of 1,600 offspring, 256 show both recessive traits. Assume that pollen and eggs have the same recombinant share. What is the map distance in cM?",
+   "why": {
+    "correct": "Both gametes must be <i>ab</i>. The share of offspring is $256/1600 = 0.16$, so <i>ab</i> gametes are $\\sqrt{0.16} = 0.40$. <i>ab</i> is one of two parental types, so parentals are 0.80 and recombinants 0.20: 20 cM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        {
+         "fn": "mul",
+         "args": [
+          2,
+          {
+           "fn": "pow",
+           "args": [
+            {
+             "fn": "div",
+             "args": [
+              256,
+              1600
+             ]
+            },
+            0.5
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "unit": "cM",
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 16,
+      "why": "16% is the share of <i>ab</i>/<i>ab</i> offspring. Take the square root to get the share of <i>ab</i> gametes first."
+     },
+     {
+      "value": 40,
+      "why": "40% is the share of <i>ab</i> gametes, which is one parental type. Double it and subtract from 100%."
+     },
+     {
+      "value": 60,
+      "why": "You subtracted one parental type from 100%. There are two parental types, <i>AB</i> and <i>ab</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-17",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two students map the same pair of genes. One finds 90 recombinants among 800 testcross offspring, the other 48 among 500. Use all of the data. What is the distance in cM, to one decimal?",
+   "why": {
+    "correct": "Pool the counts: $90 + 48 = 138$ recombinants among $800 + 500 = 1300$ offspring. $138/1300 = 10.6\\%$, so 10.6 cM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mapDistance",
+     "args": [
+      138,
+      1300
+     ]
+    },
+    "unit": "cM",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "add",
+         "args": [
+          11.25,
+          9.6
+         ]
+        },
+        2
+       ]
+      },
+      "why": "That averages the two percentages as if the samples were the same size. Add the counts first."
+     },
+     {
+      "value": 11.25,
+      "why": "That uses the first student only. The second student's offspring count too."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-18",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In humans, the genetic map measured in women is about 4,400 cM long, and in men about 2,700 cM. The chromosomes counted carry the same amount of DNA. What follows?",
+   "options": [
+    "Women carry more genes on each of these chromosomes",
+    "Eggs come from meioses with more crossovers than sperm do",
+    "Genes lie in a different order in women and in men",
+    "One of the maps is wrong, since DNA length fixes the length of a map"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Map length in cM is a count of crossovers. The same DNA with more crossovers per meiosis gives more centimorgans. This is why a distance in cM should say which sex, or that it is an average.",
+    "options": [
+     "The chromosomes are the same in both sexes. The number of genes does not differ.",
+     "Right: more crossovers on the same DNA make a longer genetic map.",
+     "The order of genes is the same. Only the rate of crossing over differs.",
+     "A genetic map counts crossovers, and the number of crossovers can differ between sexes."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-19",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which statements about map units are true? Select all that apply.",
+   "options": [
+    "Distances of neighboring short intervals can be added",
+    "1 cM can cover more DNA in one species than in another",
+    "Genes 60 cM apart give 60% recombinant offspring",
+    "The distance changes when the cross is in repulsion",
+    "1 cM is a fixed number of DNA letters"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "A centimorgan counts crossovers. Short distances add up, but the percentage for one pair stops at 50, and the amount of DNA per centimorgan varies.",
+    "options": [
+     "True: that is how long maps are built.",
+     "True: crossovers per letter of DNA differ between species, and between regions of one chromosome.",
+     "False: recombinants level off at 50%.",
+     "False: the arrangement changes which classes are large, not how many recombinants there are.",
+     "False: that would make it a physical unit."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-point-mapping-20",
+   "unit": "linkage-mapping",
+   "topic": "two-point-mapping",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A testcross of a double heterozygote gives 40 offspring, all of them parental types. What can you say?",
+   "options": [
+    "The distance between them is 0 cM, so they are the same gene",
+    "The genes assort independently, because no new types appeared",
+    "No crossover can take place between these two genes",
+    "The genes are probably linked, but how close is unknown"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Independent assortment predicts about 20 recombinants in 40, so zero is strong evidence for linkage. But at 2 cM the chance of no recombinant is $0.98^{40}$, about 45%. The data say \"close\", not \"how close\".",
+    "options": [
+     "If they are, say, 2 cM apart, 40 offspring would often show no recombinant.",
+     "Independent assortment would give about 20 recombinants.",
+     "Forty offspring are too few to rule out rare crossovers.",
+     "Right: zero recombinants in 40 fits any short distance."
+    ]
+   }
+  }
+ ]
+}

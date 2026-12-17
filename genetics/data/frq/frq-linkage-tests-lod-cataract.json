@@ -1,0 +1,261 @@
+{
+ "id": "frq-linkage-tests-lod-cataract",
+ "type": "problem",
+ "points": 10,
+ "title": "Is this the gene? Testing a candidate in a family with cataracts",
+ "units": [
+  "linkage-mapping"
+ ],
+ "topics": [
+  "linkage-tests-lod",
+  "linkage-recombination"
+ ],
+ "practices": [
+  "4",
+  "5"
+ ],
+ "stimulus": {
+  "kind": "pedigree",
+  "title": "Childhood cataracts and a marker inside a candidate gene",
+  "invented": true,
+  "text": "In this family childhood cataracts are autosomal dominant. Everyone with the allele <i>D</i> has cataracts by age 3, and all the children here are older than that. All affected people are <i>Dd</i>. A team suspects a gene that makes a lens protein. They read a marker that lies inside that gene. The numbers are each person's two marker alleles.",
+  "pedigree": {
+   "trait": "childhood cataracts",
+   "mode": "AD",
+   "people": [
+    {
+     "id": "I-1",
+     "sex": "m",
+     "affected": true,
+     "label": "4 5"
+    },
+    {
+     "id": "I-2",
+     "sex": "f",
+     "label": "2 2"
+    },
+    {
+     "id": "II-1",
+     "sex": "f",
+     "affected": true,
+     "parents": [
+      "I-1",
+      "I-2"
+     ],
+     "label": "2 5"
+    },
+    {
+     "id": "II-2",
+     "sex": "m",
+     "label": "3 3"
+    },
+    {
+     "id": "III-1",
+     "sex": "f",
+     "affected": true,
+     "parents": [
+      "II-2",
+      "II-1"
+     ],
+     "label": "3 5"
+    },
+    {
+     "id": "III-2",
+     "sex": "m",
+     "parents": [
+      "II-2",
+      "II-1"
+     ],
+     "label": "2 3"
+    },
+    {
+     "id": "III-3",
+     "sex": "m",
+     "affected": true,
+     "parents": [
+      "II-2",
+      "II-1"
+     ],
+     "label": "2 3"
+    },
+    {
+     "id": "III-4",
+     "sex": "f",
+     "parents": [
+      "II-2",
+      "II-1"
+     ],
+     "label": "2 3"
+    },
+    {
+     "id": "III-5",
+     "sex": "f",
+     "parents": [
+      "II-2",
+      "II-1"
+     ],
+     "label": "3 5"
+    },
+    {
+     "id": "III-6",
+     "sex": "m",
+     "affected": true,
+     "parents": [
+      "II-2",
+      "II-1"
+     ],
+     "label": "3 5"
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Write the two haplotypes of II-1 and explain how you know them.",
+   "rubric": [
+    {
+     "point": "<i>D</i> with 5, and <i>d</i> with 2.",
+     "accept": [
+      "<i>D5</i>/<i>d2</i>"
+     ]
+    },
+    {
+     "point": "Her father is affected and gave her 5, so <i>D</i> and 5 came in together. Her unaffected mother is 2 2 and gave <i>d</i> with 2.",
+     "accept": [
+      "either half of the argument, if it fixes the phase"
+     ]
+    }
+   ],
+   "sample": "II-1 is <i>Dd</i> and 2 5. Her mother is unaffected and 2 2, so she gave <i>d</i> with 2. Her father gave <i>D</i> with 5. The haplotypes are <i>D5</i> and <i>d2</i>, so the phase is known."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which of the six children are recombinant? Say what each recombinant child got from II-1.",
+   "rubric": [
+    {
+     "point": "III-3: affected, but with marker allele 2, so <i>D2</i>.",
+     "accept": [
+      "<i>D</i> with 2"
+     ]
+    },
+    {
+     "point": "III-5: unaffected, but with marker allele 5, so <i>d5</i>. The other four are nonrecombinant.",
+     "accept": [
+      "<i>d</i> with 5",
+      "2 recombinant and 4 nonrecombinant"
+     ]
+    }
+   ],
+   "sample": "Every child got 3 from II-2, so the other allele came from II-1. III-1 and III-6 got <i>D5</i>, and III-2 and III-4 got <i>d2</i>: nonrecombinant. III-3 got <i>D2</i> and III-5 got <i>d5</i>. These two are recombinant."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Calculate the LOD score at $\\theta = 0.01$, and say what it means for a condition gene 1 cM from the marker.",
+   "rubric": [
+    {
+     "point": "LOD = log<sub>10</sub>[(0.01<sup>2</sup> × 0.99<sup>4</sup>)/0.5<sup>6</sup>] = −2.21.",
+     "accept": [
+      "−2.20 to −2.22"
+     ]
+    },
+    {
+     "point": "It is below −2, so linkage at 1 cM is ruled out.",
+     "accept": [
+      "the data are about 160 times more likely with no linkage"
+     ]
+    }
+   ],
+   "sample": "With $\\theta = 0.01$ the chance of these children is 0.01<sup>2</sup> × 0.99<sup>4</sup> = 0.000096. With no linkage it is 0.5<sup>6</sup> = 0.0156. The ratio is 0.0061 and its logarithm is −2.21. That is below −2, so a condition gene this close to the marker is ruled out.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "lod",
+      "args": [
+       2,
+       4,
+       0.01
+      ]
+     },
+     "prob": false,
+     "places": 2,
+     "tol": 0.015,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "lod",
+        "args": [
+         1,
+         5,
+         0.01
+        ]
+       },
+       "why": "That counts one recombinant. There are two: one affected child with 2 and one unaffected child with 5."
+      },
+      {
+       "from": {
+        "fn": "mul",
+        "args": [
+         -1,
+         {
+          "fn": "lod",
+          "args": [
+           2,
+           4,
+           0.01
+          ]
+         }
+        ]
+       },
+       "why": "The ratio is upside down. Linkage goes on top. A negative score is evidence against linkage."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "The marker lies inside the candidate gene. If that gene caused the cataracts, how many recombinant children would you expect, and why? Name one mistake in the data that could make a child look recombinant.",
+   "rubric": [
+    {
+     "point": "None, or almost none: the condition and the marker would be at the same place, so $\\theta$ is close to 0 and no crossover falls between them.",
+     "accept": [
+      "a crossover inside one gene is very rare"
+     ]
+    },
+    {
+     "point": "A possible mistake, such as a swapped blood sample, a wrong marker reading, a wrong diagnosis, or a parent who is not the biological parent.",
+     "accept": [
+      "any one realistic mistake"
+     ]
+    }
+   ],
+   "sample": "If this gene were the cause, the marker and the change that causes cataracts would be a tiny distance apart. Crossovers between them would almost never happen, so you would expect no recombinant children. Two in six speaks against this gene. Before dropping it, the team should repeat the tests of III-3 and III-5, because a swapped sample or a wrong diagnosis would look the same."
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "At $\\theta = 0.30$ the score for this family is +0.14. A student says, \"It is positive, so the condition gene is on this chromosome, about 30 cM away.\" Correct the student.",
+   "rubric": [
+    {
+     "point": "0.14 is far below 3: the data are only about 1.4 times more likely at 30 cM than with no linkage.",
+     "accept": [
+      "10<sup>0.14</sup> = 1.4"
+     ]
+    },
+    {
+     "point": "So linkage at that distance is undecided. The gene could be far away on this chromosome or on another one. More families or other markers are needed.",
+     "accept": [
+      "between −2 and 3 means undecided"
+     ]
+    }
+   ],
+   "sample": "A score of 0.14 means a ratio of 10<sup>0.14</sup>, about 1.4. That is almost no evidence either way, and the usual bar is 3. The family rules out a gene close to the marker. It does not show where the gene is: it could be far along this chromosome or on a different one. The team should test other markers and add families."
+  }
+ ]
+}

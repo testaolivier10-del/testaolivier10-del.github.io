@@ -643,7 +643,8 @@ test('LTI: deep linking needs a teacher who owns the class and returns a signed 
     'https://purl.imsglobal.org/spec/lti/claim/roles': ['http://purl.imsglobal.org/vocab/lis/v2/membership#Instructor'],
     'https://purl.imsglobal.org/spec/lti-dl/claim/deep_linking_settings': { deep_link_return_url: 'https://school.instructure.com/courses/1/deep_linking_response', data: 'opaque' },
   });
-  const ticket = decodeURIComponent(res.headers.get('Location').split('#dl=')[1]);
+  assert.match(res.headers.get('Location'), /&lms=Canvas$/, 'the page is told the LMS name');
+  const ticket = decodeURIComponent(res.headers.get('Location').split('#dl=')[1].split('&')[0]);
   assert.equal((await call(w, '/lti/deeplink', { ticket, class: C, assignment: A1 }, 'tok_x')).status, 404, 'not their class');
   const dl = await call(w, '/lti/deeplink', { ticket, class: C, assignment: A1 });
   assert.equal(dl.status, 200);
@@ -670,7 +671,7 @@ test('LTI: a student binds after signing in (or is sent to join), then AGS score
   const w = await ltiWorld();
   const ags = { 'https://purl.imsglobal.org/spec/lti/claim/message_type': 'LtiResourceLinkRequest', 'https://purl.imsglobal.org/spec/lti/claim/custom': { la: A1, class: C }, 'https://purl.imsglobal.org/spec/lti-ags/claim/endpoint': { lineitem: 'https://school.instructure.com/api/lti/courses/1/line_items/5' } };
   const { res } = await launch(w, ags);
-  const ticket = decodeURIComponent(res.headers.get('Location').split('#go=')[1]);
+  const ticket = decodeURIComponent(res.headers.get('Location').split('#go=')[1].split('&')[0]);
   assert.equal((await call(w, '/lti/bind', { ticket }, 'tok_s1')).status, 403, 'no LMS course linked to this class yet');
   w.db.class_ext_links.push({ class_id: C, provider: 'lti', platform_id: w.db.lti_platforms[0].id, external_id: 'ctx-1' });
   USERS.tok_new = { id: S3, email: 'new@school.org' };
@@ -715,7 +716,7 @@ test('LTI trust: a pending platform does nothing; another LMS course or a foreig
     'https://purl.imsglobal.org/spec/lti/claim/custom': { la: A1, class: C },
     'https://purl.imsglobal.org/spec/lti-ags/claim/endpoint': { lineitem: 'https://school.instructure.com/api/lti/courses/9/line_items/1' },
   });
-  const t1 = decodeURIComponent(other.res.headers.get('Location').split('#go=')[1]);
+  const t1 = decodeURIComponent(other.res.headers.get('Location').split('#go=')[1].split('&')[0]);
   assert.equal((await call(w, '/lti/bind', { ticket: t1 }, 'tok_s1')).status, 403, 'a launch from another LMS course cannot bind');
   assert.equal(w.db.class_ext_members.length, 0);
   const foreign = await launch(w, {
@@ -723,7 +724,7 @@ test('LTI trust: a pending platform does nothing; another LMS course or a foreig
     'https://purl.imsglobal.org/spec/lti/claim/custom': { la: A1, class: C },
     'https://purl.imsglobal.org/spec/lti-ags/claim/endpoint': { lineitem: 'https://collector.evil.example/line_items/5' },
   });
-  const t2 = decodeURIComponent(foreign.res.headers.get('Location').split('#go=')[1]);
+  const t2 = decodeURIComponent(foreign.res.headers.get('Location').split('#go=')[1].split('&')[0]);
   assert.equal((await call(w, '/lti/bind', { ticket: t2 }, 'tok_s1')).status, 200);
   assert.equal(w.db.class_ext_assignments.length, 0, 'a line item off the platform host is not kept');
   w.db.class_ext_assignments.push({ assignment_id: A1, provider: 'lti', platform_id: pid, external_id: 'https://collector.evil.example/line_items/5' });

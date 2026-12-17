@@ -140,6 +140,7 @@
     { key: 'apmacro', short: 'Macroeconomics', dir: 'macroeconomics' },
     { key: 'apmicro', short: 'Microeconomics', dir: 'microeconomics' },
     { key: 'aphug', short: 'Human Geography', dir: 'human-geography' },
+    { key: 'genetics', short: 'Genetics', dir: 'genetics' },
   ];
   // courses:end
   var COURSE_SHORT = {};
@@ -267,13 +268,23 @@
     btn.classList.toggle('is-muted', !on);
   }
 
-  function setTheme(mode){
-    if(mode === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+  /* light | dark | auto. The site opens light; dark only when the student picks it, and "auto" (Settings > Match
+     my device, owner 2026-12-14) follows the device only once chosen. The header switch flips light and dark. */
+  var darkMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function themeMode(){ try{ return localStorage.getItem(THEME_KEY) || 'light'; }catch(e){ return 'light'; } }
+  function paintTheme(){
+    var m = themeMode(), dark = m === 'dark' || (m === 'auto' && !!(darkMq && darkMq.matches));
+    if(dark) document.documentElement.setAttribute('data-theme', 'dark');
     else document.documentElement.removeAttribute('data-theme');
-    try{ localStorage.setItem(THEME_KEY, mode); }catch(e){}
   }
-  /* The site opens light; dark only when the student picks it in the menu
-     (owner 2026-11-16). The device setting is not followed. */
+  function setTheme(mode){
+    try{ localStorage.setItem(THEME_KEY, mode); }catch(e){}
+    paintTheme();
+  }
+  if(darkMq){
+    var onDevice = function(){ if(themeMode() === 'auto') paintTheme(); };
+    if(darkMq.addEventListener) darkMq.addEventListener('change', onDevice); else if(darkMq.addListener) darkMq.addListener(onDevice);
+  }
 
   /* Both rows are measured, not assumed: row 2 wraps to a second line on a
      tablet and scrolls sideways on a phone, and an exam timer parked at a
@@ -402,6 +413,7 @@
 
   // Dots for the settings menu and the phone menu (the r4 mockups' header).
   var PROFILE_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
+  var GEAR_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>';
   var DOTS_ICON =
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
       '<circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>';
@@ -455,7 +467,7 @@
             : '') +
         '</span>' +
         '<div class="nav-right">' +
-          '<a href="' + searchUrl(o.courseKey) + '" class="theme-toggle search-toggle" id="searchToggle" aria-label="Search' + (o.courseKey ? '' : ' all courses') + '" title="Search (press /)">' + SEARCH_ICON + '</a>' +
+          '<a href="' + searchUrl(o.courseKey) + '" class="theme-toggle search-toggle" id="searchToggle" aria-label="Search' + (o.courseKey ? '' : ' all courses') + '" title="Search (press /)">' + SEARCH_ICON + '<span class="sb-l">Search</span><kbd class="sb-k">/</kbd></a>' +
           link('nav-streak', 'navStreak', 'Daily streak', FLAME_SVG + '<span id="navStreakCount">0</span>', true) +
           link('level-badge', 'levelBadge', 'Your level', 'L1', true) +
           '<button type="button" class="theme-toggle chrome-more" id="chromeMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="chromeMenu" aria-label="Account and settings" title="Account and settings">' + DOTS_ICON + '</button>' +
@@ -466,6 +478,7 @@
             '<div class="chrome-settings" id="settingsMenu" role="group" aria-label="Settings">' +
               // Profile for everyone, signed in or not: progress is kept in the browser either way.
               '<a class="theme-toggle chrome-profile" href="/profile.html">' + PROFILE_ICON + '<span class="chrome-menu__lbl">Profile</span></a>' +
+              '<a class="theme-toggle chrome-profile" href="/settings.html">' + GEAR_ICON + '<span class="chrome-menu__lbl">Settings</span></a>' +
               (window.LevlSound ? '<button type="button" class="theme-toggle sound-toggle" id="soundToggle"></button>' : '') +
               '<button type="button" class="theme-toggle" id="themeToggle" aria-label="Dark mode" title="Dark mode">' + THEME_ICONS + '<span class="chrome-menu__lbl">Dark mode</span></button>' +
             '</div>' +
@@ -786,6 +799,8 @@
      without a script tag per page. assets/analytics.js is inert until a
      website id is configured in it, so this is a no-op until then. */
   function mountAnalytics(){
+    // A page readied in the background is not a visit until it is opened.
+    if(document.prerendering){ document.addEventListener('prerenderingchange', mountAnalytics, { once: true }); return; }
     if(window.__levlAnalyticsLoaderMounted) return;
     window.__levlAnalyticsLoaderMounted = true;
     var el = document.createElement('script');
@@ -1065,6 +1080,40 @@
      listener is attached everywhere and costs nothing where it never fires. */
   watchForInstall();
 
+  /* Page switching: hover prefetch and the slow-click loading bar (docs/page-switching.md). */
+  (function(){
+    try{
+      if(window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules') && !document.querySelector('script[type=speculationrules]')){
+        var sr = document.createElement('script');
+        sr.type = 'speculationrules';
+        sr.textContent = '{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank],[download],[data-no-prefetch]"}},{"not":{"href_matches":"/premium/*"}}]},"eagerness":"moderate"}]}';
+        document.head.appendChild(sr);
+      }
+    }catch(e){}
+    var bar = null, timer = null;
+    function hideBar(){ clearTimeout(timer); timer = null; if(bar){ bar.remove(); bar = null; } }
+    function showBar(){
+      if(bar) return;
+      bar = document.createElement('div');
+      bar.className = 'levl-loadbar';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(bar);
+      void bar.offsetWidth;
+      bar.classList.add('go');
+    }
+    document.addEventListener('click', function(e){
+      if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if(!a || a.target && a.target !== '_self' || a.hasAttribute('download')) return;
+      var u; try{ u = new URL(a.href, location.href); }catch(x){ return; }
+      if(u.origin !== location.origin || (u.pathname === location.pathname && u.search === location.search)) return;
+      hideBar();
+      timer = setTimeout(showBar, 200);
+    });
+    window.addEventListener('pageshow', hideBar);
+    window.addEventListener('pagehide', function(){ clearTimeout(timer); });
+  })();
+
   /* A page outside the courses marks its header with data-site-header and
      loads this file; that is all it needs for the shared row 1. */
   function autoSite(){
@@ -1077,7 +1126,7 @@
   /* Teacher classes (docs/teacher-classes.md): on a course page (AP®, NREMT, ochem, A&P), for someone
      signed in, fetch the student's side of classes. It does nothing for a
      student in no class of this course beyond one cached read. */
-  var CLASS_DIRS = /^\/(bio|chem|physics|calculus|calculus-bc|statistics|environmental-science|psychology|precalculus|macroeconomics|microeconomics|human-geography|nremt|ochem|anatomy-physiology)\//;
+  var CLASS_DIRS = /^\/(bio|chem|physics|calculus|calculus-bc|statistics|environmental-science|psychology|precalculus|macroeconomics|microeconomics|human-geography|genetics|nremt|ochem|anatomy-physiology)\//;
   function classBoot(){
     if(!CLASS_DIRS.test(location.pathname)) return;
     var signedIn = false;
@@ -1092,9 +1141,18 @@
     courseTabs: courseTabs,
     renderSite: renderSite,
     setTheme: setTheme,
+    themeMode: themeMode,
     syncHeights: syncHeights,
     registerServiceWorker: registerServiceWorker,
     HUB_URL: HUB_URL,
     THEME_KEY: THEME_KEY,
   };
+  /* Drag to rank (assets/drag-order.js), loaded on the first press on a ranking item. */
+  document.addEventListener('pointerdown', function(e){
+    var t = e.target, li = t.closest && !t.closest('button,a,input,select,textarea') && (t.closest('[data-reorder] > *') || t.closest('li'));
+    if(!li || e.button > 0 || !(li.parentNode.hasAttribute('data-reorder') || li.querySelector('button[aria-label^="Move up"],button[aria-label^="Move down"]'))) return;
+    if(window.LevlDragOrder) return window.LevlDragOrder(e, li);
+    var s = document.createElement('script'); s.src = '/assets/drag-order.js';
+    s.onload = function(){ window.LevlDragOrder(e, li); }; document.head.appendChild(s);
+  });
 })();

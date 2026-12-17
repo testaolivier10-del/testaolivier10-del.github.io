@@ -22,7 +22,7 @@
     if(!H || !D || !A || !CU || !root) return;
     var esc = H.esc, plural = H.plural, BASE = cfg.base || '', key = cfg.key;
     function pct(v){ return Math.round((v || 0) * 100); }
-    var STRONG = 0.6;
+    var STRONG = 0.8;
     var built = CU.topics.filter(function(t){ return t.built; });
     var store = A.load(), answeredIds = Object.keys(store.q || {}), lessons = Object.keys(store.lessons || {});
     var isNew = !answeredIds.length && !lessons.length;
@@ -36,14 +36,19 @@
     })();
     var HP = window.HubProgress, st = HP ? HP.streak() : null, lvl = HP ? HP.levelInfo(key) : null, myXp = HP ? HP.subjectXp(key) : 0;
     var analytics = A.allowed('analytics'), pill = A.badge ? A.badge() : '';
-    var topicM = {}; built.forEach(function(t){ topicM[t.id] = A.topicMastery(t.id); });
+    /* One mastery number everywhere (owner 2026-12-09): the same formula as the course path (assets/course/path.js
+       mastery()): each question's latest answer, harder questions weigh more, full credit at 6 questions, 100% needs
+       right answers on 2 separate days. Strong is 80% and up, as on the path. */
+    var MS = {}; Object.keys(store.q || {}).forEach(function(k){ var r = store.q[k]; if(!r || !r.t || !(r.n > 0 || r.seen)) return; var a = MS[r.t] || (MS[r.t] = { w: 0, s: 0, n: 0, lo: Infinity, hi: 0 }), w = r.d >= 3 ? 1.2 : r.d <= 1 ? 0.8 : 1; a.w += w; a.s += w * (r.right ? 1 : 0); a.n++; if(r.seen){ a.lo = Math.min(a.lo, r.seen); a.hi = Math.max(a.hi, r.seen); } });
+    function mastery(id){ var x = MS[id]; if(!x) return { value: 0, answered: 0 }; var m = (x.s / x.w) * (0.6 + 0.4 * Math.min(1, x.n / 6)); if(x.hi - x.lo < 20 * 36e5) m = Math.min(m, 0.9); return { value: x.n < 3 ? Math.min(m, 0.5) : m, answered: x.n }; }
+    var topicM = {}; built.forEach(function(t){ topicM[t.id] = mastery(t.id); });
     var startedTopics = built.filter(function(t){ return topicM[t.id].answered > 0; });
     var strongTopics = built.filter(function(t){ return topicM[t.id].value >= STRONG; }).length;
     var weak = A.weakest(5);
 
     // ---- groups (units or chapters) and coverage ----
     var groups = cfg.groups.map(function(g){
-      var ts = built.filter(function(t){ return (cfg.group === 'unit' ? t.unit : t.chapter) === g.id; });
+      var ts = built.filter(function(t){ return (cfg.group === 'unit' ? t.unit : t.chapter || t.unit) === g.id; });
       if(!ts.length) return null;
       var m = cfg.groupMastery(g.id);
       // A unit's exam weight is the middle of its College Board range; units outside the exam (skills units) weigh
@@ -89,8 +94,8 @@
     var facts = [{ big: examIso ? plural(daysLeft, 'day') : 'Set date', label: examIso ? 'to your exam, ' + D.shortDate(examT) : 'exam day', button: 'd5ExamCard' }];
     if(isAP) facts.push(proj ? { big: proj.lo === proj.hi ? String(proj.band) : proj.band + ' <small class="d5-mut">(' + proj.lo + '&ndash;' + proj.hi + ')</small>', label: 'projected AP&reg; score' + (proj.low ? ', rough' : '') }
       : { big: '&mdash;', label: 'AP&reg; score, after ' + (30 - allN > 0 ? (30 - allN) + ' more answers' : 'a few answers') });
-    if(cfg.frqStats) facts.push(cfg.frqStats.n ? { big: cfg.frqStats.got + '/' + cfg.frqStats.of, label: 'free response, ' + plural(cfg.frqStats.n, 'scored'), href: BASE + 'frq.html' }
-      : { big: '&mdash;', label: 'free response, none yet', href: BASE + 'frq.html' });
+    if(cfg.frqStats) facts.push(cfg.frqStats.n ? { big: cfg.frqStats.got + '/' + cfg.frqStats.of, label: (cfg.frqWord || 'free response') + ', ' + plural(cfg.frqStats.n, 'scored'), href: BASE + 'frq.html' }
+      : { big: '&mdash;', label: (cfg.frqWord || 'free response') + ', none yet', href: BASE + 'frq.html' });
     if(examIso && leftTopics) facts.push({ big: Math.ceil(leftTopics / Math.max(1, daysLeft)) + ' a day', label: 'topics to Strong' });
     var ready = { value: isNew ? null : coverage, unit: '%', label: 'of ' + ofWhat + ' at Strong', facts: facts, slot: 'd5ExamCard',
       empty: 'Every topic you bring to Strong fills this in. Start with a lesson or a few practice questions.',
@@ -99,6 +104,18 @@
       ready.scale = paceGoal != null ? { zones: false, goal: paceGoal, goalText: 'on pace for ' + D.shortDate(examT), lo: '0%', hi: '100%' } : { zones: false, lo: '0%', hi: '100%' };
       if(paceGoal != null) ready.pill = coverage >= paceGoal + 5 ? { text: 'Ahead of pace', tier: 'good' } : coverage >= paceGoal - 5 ? { text: 'On pace', tier: 'good' } : coverage >= paceGoal - 20 ? { text: 'A little behind', tier: 'mid' } : { text: 'Behind pace', tier: 'low' };
       ready.explain = (accAll != null ? 'You get <b>' + accAll + '%</b> right; a topic counts here once it is Strong' : 'A topic counts here once it is Strong') + (cfg.group === 'unit' ? ', weighted by the exam' : '') + '.';
+    }
+    /* Progress option A (owner 2026-12-06, docs/progress-profile.md): the likely AP score is the big number, the bar
+       is the composite out of 100 with the 3, 4 and 5 cutoffs marked, and the line says how far the next score is. */
+    if(isAP && proj && !isNew){
+      var cut = window.LevlReady.CUT[key];
+      ready.value = proj.composite; ready.show = String(proj.band); ready.unit = '';
+      ready.label = 'likely AP&reg; score' + (proj.lo !== proj.hi ? ' <span class="d5-mut">(' + proj.lo + ' to ' + proj.hi + ')</span>' : '') + (proj.low ? ', rough' : '');
+      ready.pill = null;
+      ready.scale = { zones: false, range: [proj.cLo, proj.cHi], marks: [{ at: cut.c[0], text: '3' }, { at: cut.c[1], text: '4' }, { at: cut.c[2], text: '5' }], aria: 'About ' + proj.composite + ' out of 100; 3 starts at ' + cut.c[0] + ', 4 at ' + cut.c[1] + ', 5 at ' + cut.c[2] };
+      var nb = proj.band >= 5 ? null : proj.band < 3 ? 0 : proj.band - 2, need = nb == null ? 0 : Math.max(1, cut.c[nb] - proj.composite);
+      ready.explain = nb == null ? 'That is a <b>5</b>. Keep it there with mixed reviews.' : '<b>' + need + ' more point' + (need > 1 ? 's' : '') + '</b> out of 100 on the exam would make it a ' + (nb + 3) + '.';
+      facts[1] = { big: coverage + '%', label: 'of ' + ofWhat + ' at Strong' };
     }
     if(isAP && pastDays !== null && pastDays <= 120 && !isNew) ready.outcome = { course: key, title: 'How did your AP&reg; exam go?', choices: [['5', '5'], ['4', '4'], ['3', '3'], ['2', '2'], ['1', '1'], ['later', 'No score yet']],
       predicted: proj ? { value: proj.composite, lo: proj.cLo, hi: proj.cHi, band: proj.band } : { value: coverage }, n: allN, days: pastDays };
@@ -113,7 +130,7 @@
     };
 
     var progress = { weeks: weeks, exams: exams, examWord: cfg.examWord || 'exams', firstExamWord: 'first exam',
-      examDate: examT ? { t: examT } : null, allHref: exams.length ? BASE + 'practice.html?m=exam' : (cfg.cram ? BASE + 'cram.html' : null), allText: exams.length ? 'Exams' : 'Cram plan',
+      examDate: examT ? { t: examT } : null, allHref: exams.length ? BASE + 'practice.html?m=exam' : null, allText: 'Exams',
       recent: cfg.recent || [],
       empty: isNew ? 'Your line starts with your first answers.' : 'Your weekly line starts now: each week with 5 or more answers adds a point.' };
 
@@ -147,7 +164,7 @@
         return { name: (x.it.short && x.it.short !== x.it.name ? x.it.short + '. ' : '') + x.it.name, pct: pct(x.m), word: '', cost: plural(x.n, 'answer'), bar: x.m, tier: tierOf(x.m), href: sec.href(x.it.id), cta: 'Practice' };
       });
     var views = [
-      { label: cfg.group === 'unit' ? 'Units' : 'Chapters', rows: gstarted.length ? grows : [], empty: 'Answer a few questions and your ' + cfg.group + 's line up here, the most expensive first.' },
+      { label: cfg.group === 'unit' ? 'Units' : 'Chapters', rows: gstarted.length ? grows : [], empty: 'Answer a few questions and your ' + cfg.group + 's line up here, ' + (cfg.noWeight ? 'weakest first.' : 'the most expensive first.') },
       { label: 'Topics', cols: { name: 'Topic, weakest first' }, rows: trowsT, empty: 'Topics you have started show up here, weakest first.' },
       { label: sec.label, cols: { name: sec.label + ', weakest first' }, rows: srows, empty: 'Answer questions tagged with a ' + sec.word + ' and they line up here, weakest first.' }
     ];
@@ -173,6 +190,8 @@
 
   /* The six AP® courses share everything but their words. */
   function ap(o){
+    // unitWord: 'chapter' for a college course on this engine (Genetics): chapters, no exam weights, no AP® score.
+    var UW = o.unitWord || 'unit', UC = UW.charAt(0).toUpperCase() + UW.slice(1);
     var A = o.A, CU = o.CU, BASE = o.base || '', H = window.LevlHub;
     var esc = H ? H.esc : function(s){ return String(s); };
     function pct(v){ return Math.round((v || 0) * 100); }
@@ -182,29 +201,29 @@
     var hist = all.filter(function(x){ return x.mcq.n >= 5; }); // chart points: a 2-question quiz is not a point
     var full = hist.filter(function(x){ return x.kind === 'full' && x.band; });
     var frqScores = prefs.frqScores || {}, fids = Object.keys(frqScores).sort(function(a, b){ return (frqScores[b].ts || 0) - (frqScores[a].ts || 0); });
-    var exHtml = !H ? '' : !all.length ? H.panel({ id: o.key + '-db-ex', title: 'Exam history', body: '<p class="cx-emptynote">No exams yet. <a href="' + esc(BASE + 'practice.html?m=exam') + '">Take a unit test or a practice exam</a>.</p>' }) : (H ? H.panel({ id: o.key + '-db-ex', title: 'Exam history', body: '<ul class="' + o.cls + '-db-list">' + all.slice().reverse().slice(0, 8).map(function(x){
-        return '<li><b>' + esc(x.label) + '</b> <span class="' + o.cls + '-small">' + esc(new Date(x.ts).toLocaleDateString()) + '</span><br>Multiple choice ' + x.mcq.c + '/' + x.mcq.n + ' (' + pct(x.mcq.c / x.mcq.n) + '%)' +
+    var exHtml = !H ? '' : !all.length ? H.panel({ id: o.key + '-db-ex', title: 'Exam history', body: '<p class="cx-emptynote">No exams yet. <a href="' + esc(BASE + 'practice.html?m=exam') + '">' + (o.unitWord ? 'Take a chapter test' : 'Take a unit test or a practice exam') + '</a>.</p>' }) : (H ? H.panel({ id: o.key + '-db-ex', title: 'Exam history', body: '<ul class="' + o.cls + '-db-list">' + all.slice().reverse().slice(0, 8).map(function(x){
+        return '<li><b>' + esc(x.label) + '</b> <span class="' + o.cls + '-small">' + esc(new Date(x.ts).toLocaleDateString()) + '</span><br>' + (o.unitWord ? '' : 'Multiple choice ') + x.mcq.c + '/' + x.mcq.n + ' (' + pct(x.mcq.c / x.mcq.n) + '%)' +
           (x.frq ? ' &middot; free response ' + x.frq.got + '/' + x.frq.of : '') + (o.band && x.band ? ' &middot; rough band ' + x.band + ' of 5 <span class="' + o.cls + '-small">(not calibrated)</span>' : '') + '</li>';
       }).join('') + '</ul>' }) : '');
-    var frqHtml = H ? H.panel({ id: o.key + '-db-f', title: 'Free-response self-scores', body: fids.length ? fids.slice(0, 8).map(function(id){
+    var frqHtml = H ? H.panel({ id: o.key + '-db-f', title: o.frqLabel ? o.frqLabel + ', your scores' : 'Free-response self-scores', body: fids.length ? fids.slice(0, 8).map(function(id){
         var s = frqScores[id];
         return H.row({ label: s.title || id, href: BASE + 'frq/' + id + '.html', value: s.of ? s.got / s.of : 0, text: s.got + '/' + s.of, note: esc(o.frqTypes[s.type] || '') + (s.tries > 1 ? ' &middot; best ' + s.best + ' over ' + s.tries + ' tries' : '') });
-      }).join('') + '<p class="cx-hint" style="margin:8px 0 0">Scores you gave yourself with the rubrics.</p>' : '<p class="cx-emptynote">Score a <a href="' + esc(BASE + 'frq.html') + '">free-response question</a> with its rubric and it shows up here.</p>' }) : '';
+      }).join('') + '<p class="cx-hint" style="margin:8px 0 0">Scores you gave yourself with the rubrics.</p>' : '<p class="cx-emptynote">Score a <a href="' + esc(BASE + 'frq.html') + '">' + (o.frqLabel ? 'written problem' : 'free-response question') + '</a> with its rubric and it shows up here.</p>' }) : '';
     var skills = function(){
       var d = A.load(), seen = {};
       Object.keys(d.q || {}).forEach(function(k){ var p = d.q[k].p; if(p && /\./.test(p)) seen[p] = 1; });
       return Object.keys(seen).sort().map(function(s){ var m = A.practiceMastery(s); return { id: s, value: m.value, answered: m.answered }; });
     };
     build({
-      key: o.key, name: o.name, A: A, CU: CU, base: BASE, root: o.root, group: 'unit',
+      key: o.key, name: o.name, A: A, CU: CU, base: BASE, root: o.root, group: UW,
       groups: CU.units.filter(function(u){ return u.part === 'course' || u.weight; }).map(function(u){
-        return { id: u.id, n: u.n, icon: u.part === 'course' ? 'U' + u.n : initials(u.title), label: (u.part === 'course' ? 'Unit ' + u.n + ': ' : '') + u.title, short: u.part === 'course' ? 'Unit ' + u.n : u.title, weight: u.weight || null };
+        return { id: u.id, n: u.n, icon: u.part === 'course' ? UC.charAt(0) + u.n : initials(u.title), label: (u.part === 'course' ? UC + ' ' + u.n + ': ' : '') + u.title, short: u.part === 'course' ? UC + ' ' + u.n : u.title, weight: u.weight || null };
       }).concat(CU.units.filter(function(u){ return !(u.part === 'course' || u.weight); }).map(function(u){ return { id: u.id, icon: initials(u.title), label: u.title, short: u.title, weight: null }; })),
       groupMastery: function(id){ return A.unitMastery(id); },
       second: { label: o.practiceLabel, title: 'Mastery by ' + o.practiceWord, word: o.practiceWord,
         items: (CU.practices || []).map(function(p){ return { id: p.id, short: p.id, name: p.name, full: p.id + '. ' + p.name }; }),
         mastery: function(id){ return A.practiceMastery(id); }, href: function(id){ return BASE + 'practice.html?practice=' + id; } },
-      exams: hist.map(function(x){ return { t: x.ts, pct: pct(x.mcq.c / x.mcq.n) }; }), examWord: 'exams and unit tests',
+      exams: hist.map(function(x){ return { t: x.ts, pct: pct(x.mcq.c / x.mcq.n) }; }), examWord: o.unitWord ? 'exams' : 'exams and unit tests',
       recent: all.slice().reverse().slice(0, 3).map(function(x){ return { big: pct(x.mcq.c / x.mcq.n) + '%' + (o.band && x.band ? ' (' + x.band + ')' : ''), sub: esc(new Date(x.ts).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })) + (x.frq ? ', FRQ ' + x.frq.got + '/' + x.frq.of : '') }; }),
       frqStats: (function(){
         var n = 0, got = 0, of = 0; fids.forEach(function(id){ var f = frqScores[id]; if(f && f.of){ n++; got += f.got; of += f.of; } });
@@ -212,8 +231,9 @@
         all.forEach(function(x){ if(x.frq && x.frq.of){ n++; got += x.frq.got; of += x.frq.of; } });
         return n ? { n: n, pct: Math.round(got / of * 100), got: Math.round(got / n * 10) / 10, of: Math.round(of / n * 10) / 10 } : { n: 0 };
       })(),
-      cram: true, gate: A.gate ? A.gate('analytics', 'dashboard') : '',
-      skillRows: function(tierOf){ return skills().filter(function(s){ return s.answered; }).sort(function(a, b){ return a.value - b.value; }).map(function(s){
+      cram: !o.unitWord, noWeight: !!o.unitWord, frqWord: o.frqLabel ? 'written problems' : '', gate: A.gate ? A.gate('analytics', 'dashboard') : '',
+      // A chapter course's tags are its skills already (the tab before this one).
+      skillRows: o.unitWord ? null : function(tierOf){ return skills().filter(function(s){ return s.answered; }).sort(function(a, b){ return a.value - b.value; }).map(function(s){
         return { name: 'Skill ' + s.id, pct: pct(s.value), word: 'mastery', cost: plural(s.answered, 'item') + ' answered', bar: s.value, tier: tierOf(s.value), href: BASE + 'practice.html', cta: 'Practice' }; }); }
     });
   }

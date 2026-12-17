@@ -331,7 +331,7 @@
   }
 
   function freeExamHtml(fe){
-    if(fe.unlimited) return '';
+    if(fe.unlimited || (SV && SV.saved())) return '';
     if(!fe.available) return Core.gate('exam', 'exams', '', 'Practice, review and flashcards stay open, and Foundations questions are unlimited in practice.');
     return '<p class="cx-notice anp-ex-free"><b>Your free exam.</b> One full exam is free: starting any exam below uses it, and once started you can always finish it. ' + (Core.badge ? Core.badge() : '') + '</p>';
   }
@@ -375,7 +375,7 @@
     var form = app.querySelector('form');
     function refresh(){
       app.querySelector('.anp-pr-avail').textContent = planSummary();
-      var ok = fe.available && !/^(No |Pick )/.test(app.querySelector('.anp-pr-avail').textContent);
+      var ok = !(SV && SV.saved()) && fe.available && !/^(No |Pick )/.test(app.querySelector('.anp-pr-avail').textContent);
       app.querySelector('.anp-pr-start').disabled = !ok;
       app.querySelector('.anp-pr-start').textContent = START_LABEL[cfg.kind];
     }
@@ -401,6 +401,7 @@
     });
     form.addEventListener('submit', function(e){ e.preventDefault(); begin(); });
     refresh();
+    if(SV) SV.card();
   }
 
   /* ------------------------------------------------------ building an exam */
@@ -504,7 +505,7 @@
   }
   // A flag set or cleared mid exam repaints the question map (assets/course/flags.js).
   document.addEventListener('levl:flag', function(){ if(run && !run.done && run.qs && app.querySelector('.anp-ex-navcount')) status(); });
-  function guard(e){ if(run && !run.done){ e.preventDefault(); e.returnValue = ''; } }
+  function guard(e){ if(run && !run.done && !(SV && SV.kept())){ e.preventDefault(); e.returnValue = ''; } }
 
   function tick(){
     if(!run || run.done) return;
@@ -564,6 +565,7 @@
       var ctl = Q.render(q, box, { n: i + 1, exam: true, record: false, onAnswer: function(res){ locked(q, box, res); } });
       var chk = ctl.el.querySelector('.anp-check');
       if(chk) chk.textContent = 'Lock in answer';
+      if(SV && run.res[q.id]) SV.lock(q, box, run.res[q.id].pick);
     }
     run.els[q.id].hidden = false;
     status();
@@ -782,10 +784,25 @@
     if(/^\d+$/.test(p.get('len') || '') && +p.get('len') <= 200) c.len = +p.get('len');   // Practice v2: any length
   }
 
+  /* Come back to an unfinished exam: docs/exam-resume.md. */
+  var SV = null;
+  function saver(){
+    return new Promise(function(res){
+      var s = document.createElement('script');
+      s.src = '/assets/course/exam-save.js';
+      s.onload = function(){ try{ SV = window.LevlExamSave({ ck: 'anp', px: 'anp', app: app, core: Core, base: BASE, run: function(){ return run; }, off: function(){ return false; },
+        bank: function(){ return bank; },
+        start: function(qs, fs, s){ start(qs, s.label, s.limit || 0, s.meta); }, go: go, setup: renderSetup }); }catch(e){} res(); };
+      s.onerror = function(){ res(); };
+      document.head.appendChild(s);
+    });
+  }
+
   function boot(){
     if(!Q || !Core){ app.innerHTML = '<p>Exams could not start. Reload the page to try again.</p>'; return; }
     app.innerHTML = '<p class="anp-small">Loading the question bank…</p>';
-    loadBank().then(function(b){
+    Promise.all([loadBank(), saver()]).then(function(r){
+      var b = r[0];
       bank = b;
       if(!bank.length || !builtChapters().length){ app.innerHTML = '<p>No exam questions are built yet.</p>'; return; }
       var p = new URLSearchParams(location.search);

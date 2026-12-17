@@ -14,6 +14,7 @@
 [data-cover="apmacro"]{--accent:#355A0A;--ctint:#EEF4E0;--bac:#C8F07A}
 [data-cover="apmicro"]{--accent:#7E1A5E;--ctint:#F8E6F1;--bac:#FF9BDF}
 [data-cover="aphug"]{--accent:#094953;--ctint:#E1F1F4;--bac:#8FE3EE}
+[data-cover="genetics"]{--accent:#574A5E;--ctint:#F0EBF2;--bac:#FFD0A1}
 :root[data-theme="dark"] [data-cover]{--accent:var(--bac);--ctint:rgba(255,255,255,.06)}
 
 /* ---- shared pieces ---- */
@@ -207,6 +208,7 @@
 .lvt-prev .card{background:var(--white);color:var(--ink);border-radius:16px;padding:16px;margin-top:10px;}
 .lvt-prev .card b{display:block;font:900 18px var(--display);letter-spacing:-.02em;margin:8px 0 2px;}
 .lvt-order{display:flex;flex-direction:column;gap:8px;}
+.lvt-order[data-reorder] > .lvt-ou{cursor:grab;user-select:none;-webkit-user-select:none;}
 .lvt-ou{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--white);}
 .lvt-ou.is-now{border-color:var(--accent);background:var(--ctint);}
 .lvt-ou .mv{display:flex;flex-direction:column;}
@@ -239,3 +241,4 @@
 .lv-live-o.is-ok .l{background:#2D6A1F;color:#fff}
 .lv-live-o.is-bad{border-color:#B4412F;background:#FCE8E3;color:#5C1E14}
 .lv-live-o:disabled{cursor:default}
+.lvx-gw{font-size:12.5px;color:var(--muted,#5B6B7F);font-weight:600}

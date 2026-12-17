@@ -1,0 +1,71 @@
+{
+ "topic": "quantitative-traits",
+ "hook": "Cross a millet line that flowers after 50 days with one that flowers after 80. The F<sub>2</sub> flowers on almost every day in between. There is no 3:1 to be found. Yet three ordinary genes, each following Mendel's rules, are enough to explain it.",
+ "prereq": [
+  {
+   "q": "What is the chance of exactly 2 successes in 4 tries when each has a chance of 1/2?",
+   "options": [
+    "6/16",
+    "2/4",
+    "1/16"
+   ],
+   "correct": 0,
+   "why": "There are 6 orders, each with a chance of $(\\frac{1}{2})^4$.",
+   "review": "binomial-probability"
+  },
+  {
+   "q": "With incomplete dominance, where does the heterozygote lie?",
+   "options": [
+    "Between the two homozygotes",
+    "With the dominant homozygote",
+    "Outside the range of both"
+   ],
+   "correct": 0,
+   "why": "One copy of the allele gives part of the effect, two give all of it.",
+   "review": "dominance-multiple-alleles"
+  }
+ ],
+ "figure": {
+  "figure": "quantitative-traits-groups",
+  "caption": "The F<sub>1</sub> is as narrow as its parents. The F<sub>2</sub> has the same center and a much wider spread."
+ },
+ "chain": [
+  {
+   "cause": "Several genes each add a little",
+   "effect": "many genotypes give many values in between"
+  },
+  {
+   "cause": "The environment shifts each plant a bit",
+   "effect": "the steps blur into a smooth curve"
+  },
+  {
+   "cause": "Parent lines and the F<sub>1</sub> are each uniform in genotype",
+   "effect": "their variance is environmental only: $V_E$"
+  },
+  {
+   "cause": "F<sub>1</sub> gametes mix the alleles",
+   "effect": "the F<sub>2</sub> has both parts, so $V_G = V_P - V_E$"
+  }
+ ],
+ "ideas": [
+  "With <b>additive alleles</b>, count them: value = base + number × effect.",
+  "With $n$ genes, $(\\frac{1}{4})^n$ of the F<sub>2</sub> matches one parent.",
+  "<b>Variance</b>: the average squared distance from the mean (divide by $n - 1$). Its square root is the <b>standard deviation</b>.",
+  "$V_P = V_G + V_E$. Estimate $V_E$ from the parent lines and the F<sub>1</sub>.",
+  "A <b>threshold trait</b> is all or none to look at, with many small causes beneath."
+ ],
+ "misconception": {
+  "wrong": "A trait with a smooth range of values cannot follow Mendel's rules.",
+  "right": "Each gene segregates as usual. With several genes and some effect of the environment, the classes merge into a curve."
+ },
+ "check": [
+  "gen-quantitative-traits-1",
+  "gen-quantitative-traits-2",
+  "gen-quantitative-traits-3",
+  "gen-quantitative-traits-4",
+  "gen-quantitative-traits-12",
+  "gen-quantitative-traits-14",
+  "gen-quantitative-traits-17"
+ ],
+ "summary": "Quantitative traits depend on many genes and the environment. With equal additive alleles you can predict an F<sub>2</sub> by counting. Variance measures spread, and variances add: $V_P = V_G + V_E$. Uniform groups give $V_E$, and the F<sub>2</sub> gives $V_P$. Threshold traits use the same idea for conditions that are present or absent."
+}

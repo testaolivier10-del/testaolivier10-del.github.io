@@ -1,0 +1,763 @@
+{
+ "stimuli": {
+  "sex-determination-s1": {
+   "kind": "quantitative",
+   "title": "Two fish, one hormone test",
+   "invented": true,
+   "text": "Species P and species Q each have one pair of sex chromosomes. Young genetic females of both species were fed a hormone. They grew up with testes and made sperm, but their chromosomes did not change. Each was mated with an ordinary, untreated female of its own species. In both species all chromosome combinations survive.",
+   "table": {
+    "caption": "Offspring raised without hormone (invented data for practice)",
+    "cols": [
+     "Species",
+     "Cross",
+     "Female offspring",
+     "Male offspring"
+    ],
+    "rows": [
+     [
+      "P",
+      "treated genetic female × untreated female",
+      "212",
+      "0"
+     ],
+     [
+      "Q",
+      "treated genetic female × untreated female",
+      "151",
+      "49"
+     ]
+    ]
+   }
+  },
+  "sex-determination-s2": {
+   "kind": "quantitative",
+   "title": "Fruit flies with unusual chromosome sets",
+   "invented": true,
+   "text": "Five lines of fruit flies were made in a lab. Most wild flies have two sets of autosomes.",
+   "table": {
+    "caption": "Chromosomes in five fly lines (made up for practice)",
+    "cols": [
+     "Line",
+     "X chromosomes",
+     "Y chromosomes",
+     "Sets of autosomes"
+    ],
+    "rows": [
+     [
+      "1",
+      "2",
+      "1",
+      "2"
+     ],
+     [
+      "2",
+      "1",
+      "0",
+      "2"
+     ],
+     [
+      "3",
+      "2",
+      "0",
+      "3"
+     ],
+     [
+      "4",
+      "3",
+      "0",
+      "3"
+     ],
+     [
+      "5",
+      "1",
+      "2",
+      "2"
+     ]
+    ]
+   }
+  },
+  "sex-determination-s3": {
+   "kind": "quantitative",
+   "title": "Incubation temperature in a turtle",
+   "invented": true,
+   "text": "Eggs from many nests of one turtle species were mixed and kept at five steady temperatures. Nearly all of them hatched.",
+   "table": {
+    "caption": "Share of hatchlings that were female (invented data for practice)",
+    "cols": [
+     "Temperature",
+     "Hatchlings",
+     "Female"
+    ],
+    "rows": [
+     [
+      "26 °C",
+      "200",
+      "0%"
+     ],
+     [
+      "28 °C",
+      "200",
+      "12%"
+     ],
+     [
+      "29 °C",
+      "200",
+      "48%"
+     ],
+     [
+      "30 °C",
+      "200",
+      "83%"
+     ],
+     [
+      "31 °C",
+      "200",
+      "100%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-sex-determination-1",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What does the result for species P show?",
+   "stimulus": "sex-determination-s1",
+   "options": [
+    "Females are homogametic: both parents were XX",
+    "Females are heterogametic: both parents were ZW",
+    "The hormone in the father's sperm fed his offspring",
+    "The treated parent had gained a Y chromosome"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Mating two animals with the same chromosomes tests whether that sex makes one kind of gamete. All daughters means XX × XX, so the female is homogametic and the male is XY.",
+    "options": [
+     "Right: if both parents carry two alike, every offspring gets the same pair.",
+     "Then a quarter of the offspring would be ZZ, which are males. There were no males among 212.",
+     "The offspring were raised without hormone. Their sex follows from the chromosomes they received.",
+     "A hormone changes how gonads develop. It does not add a chromosome, and a Y would have given sons."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-2",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Species Q gave about 3 females to 1 male. Which parents explain that?",
+   "stimulus": "sex-determination-s1",
+   "options": [
+    "XX × XY, with some sons lost",
+    "ZZ × ZW, with some sons lost",
+    "XX × XX, with a few sons by chance",
+    "ZW × ZW, and WW lives"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Each parent gives Z or W with chance 1/2. ZZ is 1/4 and is male. ZW (1/2) and WW (1/4) are female, so 3 females to 1 male.",
+    "options": [
+     "Both parents were genetic females, so neither has a Y in an XY species. All combinations survive.",
+     "ZZ × ZW is an ordinary mating and gives 1:1. The treated parent was a genetic female, not ZZ.",
+     "This cross has no way to make a son, and 49 of 200 is far from a few.",
+     "Right: 1/4 ZZ males, 1/2 ZW females and 1/4 WW females."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-3",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Among the <b>female</b> offspring of species Q, what fraction should be WW?",
+   "stimulus": "sex-determination-s1",
+   "why": {
+    "correct": "WW is 1/4 of all offspring, and females are 3/4 of them. Among the females: $\\frac{1}{4} \\div \\frac{3}{4} = \\frac{1}{3}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "1/4 is the share of all offspring. The question is about the females only, and they are 3/4 of the total."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "1/2 is the share of ZW among all offspring. Divide the WW share by the share of females."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-4",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A WW female of species Q is mated with an ordinary male. What will her offspring be?",
+   "stimulus": "sex-determination-s1",
+   "options": [
+    "Half female and half male",
+    "Three quarters female",
+    "All female",
+    "Mostly male"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "An ordinary male is ZZ and gives Z. A WW female gives W. Every offspring is ZW, which is female. A breeder who wants only females can use such mothers.",
+    "options": [
+     "That needs a mother who gives Z to half her offspring. A WW mother has no Z.",
+     "That was the result of ZW × ZW. Here neither parent makes two kinds of gametes.",
+     "Right: she gives W and he gives Z, so each offspring is ZW.",
+     "Males are ZZ. The mother has no Z to give, so no offspring can be ZZ."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-5",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the X to autosome ratio of line 3?",
+   "stimulus": "sex-determination-s2",
+   "why": {
+    "correct": "Two X chromosomes and three sets of autosomes: $\\frac{2}{3} = 0.67$. That is between 0.5 (male) and 1.0 (female), and such flies develop with a mix of male and female traits."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      2,
+      3
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        2
+       ]
+      },
+      "why": "That is autosome sets divided by X chromosomes. Put the X number on top."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        6
+       ]
+      },
+      "why": "Count sets of autosomes, not single autosomes: there are 3 sets."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-6",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which lines develop as females?",
+   "stimulus": "sex-determination-s2",
+   "options": [
+    "Line 4 and line 5",
+    "Line 1 and line 4",
+    "Line 2 and line 4",
+    "Line 3 and line 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Ignore the Y. Line 1 is 2/2 = 1.0 and line 4 is 3/3 = 1.0, so both are female. Lines 2 and 5 are 0.5 and male. Line 3 is 0.67 and mixed.",
+    "options": [
+     "Line 5 has one X for two sets of autosomes, a ratio of 0.5. It is male, and its two Y chromosomes do not change that.",
+     "Right: both have a ratio of 1.0, with 2 X for 2 sets and 3 X for 3 sets.",
+     "Line 2 lacks a Y, but that does not make a fly female. It has one X for two sets, so it is male.",
+     "Line 3 also has no Y, but its ratio is 2/3, which gives a mixed result."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-7",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A person with the sex chromosomes of line 1 (XXY) usually develops testes, but a line 1 fly is female. Why?",
+   "stimulus": "sex-determination-s2",
+   "options": [
+    "A fly's Y is too small to pair with an X, so it is lost",
+    "In people the second X is the one that starts testis development",
+    "People read whether <i>SRY</i> is present, and flies read the number of X chromosomes",
+    "Fly sex is set by the mother's diet and human sex by chromosomes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The chromosomes are the same and the rule is different. Human gonads follow <i>SRY</i> on the Y. The fly's signal is the amount of X.",
+    "options": [
+     "XXY flies keep their Y. Its size is not what decides.",
+     "An XX person has a second X and usually develops ovaries. The Y makes the difference.",
+     "Right: the human embryo responds to the Y, and the fly embryo to two X chromosomes.",
+     "Both are set by chromosomes. The two species use different signals."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-8",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Line 2 flies look and court like males, but they leave no offspring. What does that tell you about the fly's Y?",
+   "stimulus": "sex-determination-s2",
+   "options": [
+    "It carries genes needed to make working sperm",
+    "It carries the gene that makes a fly male",
+    "It carries genes that a fly needs in order to survive",
+    "It holds a second copy of most genes on the X"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Take away a chromosome and see what stops working. Line 2 is male and alive but sterile, so the Y is needed for sperm and not for sex or survival.",
+    "options": [
+     "Right: the fly is male without it, but its sperm do not work.",
+     "Line 2 has no Y and is male, so the Y is not what makes a fly male.",
+     "Female flies have no Y, and line 2 males live without one.",
+     "The Y has few genes. Wild males have one copy of most genes on the X."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-9",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A conservation team incubates 150 eggs at 28 °C. About how many <b>male</b> hatchlings should they expect if all the eggs hatch?",
+   "stimulus": "sex-determination-s3",
+   "why": {
+    "correct": "At 28 °C, 12% are female, so 88% are male: $0.88 \\times 150 = 132$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      150,
+      0.88
+     ]
+    },
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 18,
+      "why": "That is 12% of 150, the expected number of females."
+     },
+     {
+      "value": 176,
+      "why": "That is 88% of the 200 hatchlings in the table. This team has 150 eggs."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-10",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A classmate says that male and female hatchlings of this species must differ in their sex chromosomes. Which fact speaks most directly against that?",
+   "stimulus": "sex-determination-s3",
+   "options": [
+    "Nearly 100% of the eggs hatched, both at 26 °C and at 31 °C",
+    "The eggs came from many nests and were mixed together",
+    "Eggs from one mixed batch gave 0% or 100% females, depending on temperature",
+    "The share of females rises smoothly with temperature"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The eggs were mixed, so each group started with the same chromosomes. If chromosomes decided, every group would be about half female. Instead, nearly all the eggs lived and their sex followed the temperature.",
+    "options": [
+     "Hatching matters, but by itself it says nothing about sex. The sexes of those hatchlings are the point.",
+     "Mixing makes the groups alike, which is needed for the test. It is not the evidence itself.",
+     "Right: with sex chromosomes, each group should have had about the same share of females.",
+     "That shows temperature has an effect, but a species with sex chromosomes could be partly sensitive too."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-11",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Nests of this species warm by 2 °C, from 28 °C to 30 °C. What happens to the hatchlings?",
+   "stimulus": "sex-determination-s3",
+   "options": [
+    "The share of females rises from 12% to 83%",
+    "The share of females rises by about 7%, like the temperature",
+    "The share of males rises from 12% to 83%",
+    "The sex ratio stays near 1:1, since parents do not change"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read the two rows: 12% female at 28 °C and 83% at 30 °C. Small changes matter near the temperature that gives half and half, about 29 °C here.",
+    "options": [
+     "Right: two degrees cross the narrow range in which the sex ratio turns over.",
+     "The response is not in proportion. It is steep around 29 °C and flat at the ends.",
+     "The table lists females. Warm nests of this species give more females, not more males.",
+     "In this species temperature decides, not a 1:1 split of a parent's gametes."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-12",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A man who has testes is found to have two X chromosomes and no Y. Which event in his father best explains this?",
+   "options": [
+    "Two X-bearing sperm joined the same egg",
+    "The father's Y was lost after fertilization",
+    "The father's sperm carried an unusual hormone",
+    "A crossover just outside the matching tips moved <i>SRY</i> to an X"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "<i>SRY</i> lies close to the region where X and Y cross over. If the crossover falls just past it, the X gains <i>SRY</i>. A child who gets that X and an X from the mother is XX with <i>SRY</i>, and testes form. About 80% of XX people with testes have <i>SRY</i>.",
+    "options": [
+     "A father's X normally has no <i>SRY</i>, so extra X chromosomes would not start testis development. He has two in total, not three.",
+     "Losing a Y would leave one X, not two, and <i>SRY</i> would be lost with it.",
+     "Sperm do not bring a hormone supply. Testis development starts from a gene in the embryo's own cells.",
+     "Right: the sperm carried an X with <i>SRY</i> on it."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-13",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The human X and Y share few genes. Why do they still separate properly in most meioses?",
+   "options": [
+    "They attach to the spindle as sister chromatids do",
+    "They pair and cross over where their tips match",
+    "The Y pairs with an autosome of similar size",
+    "The X folds in two and pairs with itself"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Homologs need a crossover to line up and separate. For X and Y it happens in the pseudoautosomal region at the tips, and nearly every sperm-forming meiosis has one there.",
+    "options": [
+     "In meiosis I the X and Y act as a pair of homologs. Sister chromatids separate in meiosis II.",
+     "Right: one crossover in the pseudoautosomal region holds them together until anaphase I.",
+     "Pairing needs matching DNA, not similar size.",
+     "An X that paired with itself would leave the Y without a partner, and the two would often go to the same pole."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-14",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In a grasshopper, females have 24 chromosomes including two X. Males have one X and no Y. How many chromosomes does a sperm carry if it produces a <b>son</b>?",
+   "why": {
+    "correct": "A female has 22 autosomes and 2 X. Autosomes give 11 to each gamete. A son gets no X from his father, so that sperm has 11 chromosomes. Sperm that give daughters have 12."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        24,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "A sperm with 12 carries an X. Joined with an X egg it gives a daughter."
+     },
+     {
+      "value": 23,
+      "why": "That is the number in the son's body cells: 11 from the sperm and 12 from the egg."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-15",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which of these animals are heterogametic? Select all that apply.",
+   "options": [
+    "A human with XY chromosomes",
+    "A hen (ZW)",
+    "A rooster (ZZ)",
+    "A male grasshopper (X0)",
+    "A female fruit fly (XX)",
+    "A male butterfly (ZZ)"
+   ],
+   "correct": [
+    0,
+    1,
+    3
+   ],
+   "why": {
+    "correct": "Ask whether the animal makes two kinds of gametes. XY, ZW and X0 do. XX and ZZ make one kind.",
+    "options": [
+     "Yes: half the sperm carry X and half carry Y.",
+     "Yes: half her eggs carry Z and half carry W.",
+     "No: every sperm carries a Z.",
+     "Yes: half his sperm carry an X and half carry no sex chromosome.",
+     "No: every egg carries an X.",
+     "No: in butterflies, as in birds, the female is the heterogametic sex."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-16",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "In honeybees, females develop from fertilized eggs and males from unfertilized eggs. Pale eyes (<i>e</i>) are recessive to dark (<i>E</i>). A queen that is <i>Ee</i> mates with one dark-eyed male. She lays 300 eggs that are fertilized and 100 that are not. How many of the 400 offspring should have pale eyes?",
+   "why": {
+    "correct": "Daughters get <i>E</i> from their father, whose only copy is <i>E</i>, so none has pale eyes. Sons come from eggs alone: half get <i>e</i> and show it, since they have no second allele. Half of 100 is 50."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      0.5
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 200,
+      "why": "That applies 1/2 to all 400. Every daughter has E from her father and is dark-eyed."
+     },
+     {
+      "value": 75,
+      "why": "That is a quarter of the 300 daughters. Their father gives E to all of them."
+     },
+     {
+      "value": 100,
+      "why": "That is all the sons. Half of them received E from the queen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-17",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A woman has XY chromosomes, a working copy of <i>SRY</i>, testes inside her abdomen and no uterus. Her body developed along the female pattern. Which step worked differently?",
+   "options": [
+    "Too little <i>SRY</i> protein was made in the cells of the early gonads",
+    "Her cells could not respond to androgens from the testes",
+    "The egg she grew from was fertilized by a sperm carrying an X",
+    "<i>SRY</i> had moved from the Y to an X"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Work forward: Y present, <i>SRY</i> working, testes formed. The next step is the response of the body's cells to testosterone and related hormones. If the receptor for them does not work, the outside of the body follows the female pattern. This is complete androgen insensitivity.",
+    "options": [
+     "Then testes would not have formed. She has testes, so <i>SRY</i> did its job.",
+     "Right: the testes made the hormone, but the body's cells did not react to it.",
+     "Then she would be XX. Her chromosomes are XY, so the sperm carried a Y.",
+     "That explains testes in an XX person. Her <i>SRY</i> is in its usual place."
+    ]
+   }
+  },
+  {
+   "id": "gen-sex-determination-18",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Complete the statement about birds.",
+   "why": {
+    "correct": "Females are ZW and make Z eggs and W eggs. Sperm all carry Z. A Z egg gives a ZZ male and a W egg gives a ZW female."
+   },
+   "specific": {
+    "frame": "In birds the ___ is heterogametic. About half the ___ carry a W, so the ___ decides the sex of a chick.",
+    "slots": {
+     "sex": {
+      "label": "Heterogametic sex",
+      "options": [
+       "female",
+       "male"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Male birds are ZZ, two alike, so they make one kind of sperm."
+      }
+     },
+     "gam": {
+      "label": "Gametes that vary",
+      "options": [
+       "sperm",
+       "eggs"
+      ],
+      "correct": 1,
+      "why": {
+       "0": "Sperm come from a ZZ male, and each one carries a Z."
+      }
+     },
+     "par": {
+      "label": "Deciding gamete",
+      "options": [
+       "egg",
+       "sperm",
+       "nest temperature"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "All the sperm are alike, so they cannot make the difference.",
+       "2": "Temperature decides in many turtles. Birds have sex chromosomes."
+      }
+     }
+    },
+    "model": "In birds the female is heterogametic. About half the eggs carry a W, so the egg decides the sex of a chick."
+   }
+  },
+  {
+   "id": "gen-sex-determination-19",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps of testis development in an XY human embryo in order.",
+   "options": [
+    "A sperm carrying a Y fertilizes the egg",
+    "The gonads form and look the same as in an XX embryo",
+    "Cells of the gonads make <i>SRY</i> protein",
+    "The gonads develop into testes",
+    "Hormones from the testes act on the rest of the body"
+   ],
+   "why": {
+    "correct": "The chromosomes are set at fertilization, but for weeks nothing looks different. <i>SRY</i> acts in the early gonad. Testes come next, and then their hormones."
+   }
+  },
+  {
+   "id": "gen-sex-determination-20",
+   "unit": "sex-linkage",
+   "topic": "sex-determination",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A human gene lies in the pseudoautosomal region. How is it inherited?",
+   "options": [
+    "Like an autosomal gene, since X and Y both carry it",
+    "From father to sons, since the region is part of the Y",
+    "From mother to sons, since it lies on the X",
+    "It is passed on by eggs, since sperm lack it"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "XX and XY people both have two copies. In a father the region crosses over, so his allele can end up on the X or on the Y. The pattern looks autosomal, which is what \"pseudoautosomal\" means.",
+    "options": [
+     "Right: each person has two copies, and crossing over can move an allele between X and Y.",
+     "It lies on the X too. A father can pass an allele from this region to sons or daughters.",
+     "It lies on the Y too, so sons also get a copy from their father.",
+     "Sperm carry an X or a Y, and both have this region."
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "topic": "ploidy-homologs",
+ "hook": "A cell has 46 chromosomes. It copies every bit of its DNA. How many chromosomes does it have now? If you said 92, you are in good company, and this lesson is for you. The answer is 46. Two ways of counting are at work, and mixing them up causes more lost points in this chapter than anything else.",
+ "prereq": [
+  {
+   "q": "What is a locus?",
+   "options": [
+    "The place of a gene on a chromosome",
+    "One version of a gene",
+    "The protein that a gene codes for"
+   ],
+   "correct": 0,
+   "why": "The locus is the place. The version found there is the allele.",
+   "review": "genes-alleles-chromosomes"
+  },
+  {
+   "q": "A person got different alleles of a gene from the two parents. What is the person at that locus?",
+   "options": [
+    "Heterozygous",
+    "Homozygous",
+    "Wild-type"
+   ],
+   "correct": 0,
+   "why": "Two different alleles at a locus make a person heterozygous there.",
+   "review": "genes-alleles-chromosomes"
+  }
+ ],
+ "figure": {
+  "figure": "ploidy-homologs-sisters",
+  "caption": "Four threads, two centromeres: two chromosomes. Sisters match. Homologs may not."
+ },
+ "chain": [
+  {
+   "cause": "One set of chromosomes came from each parent",
+   "effect": "every chromosome in a diploid cell has a homolog: 2n, 2C"
+  },
+  {
+   "cause": "The cell copies its DNA",
+   "effect": "each chromosome becomes two sister chromatids: still 2n, now 4C"
+  },
+  {
+   "cause": "The sisters stay joined at one centromere",
+   "effect": "they still count as one chromosome"
+  },
+  {
+   "cause": "The sisters come apart",
+   "effect": "each one has its own centromere and counts as a chromosome"
+  }
+ ],
+ "ideas": [
+  "<b>Count chromosomes by centromeres.</b> An X-shaped chromosome is one chromosome.",
+  "<b>Count DNA by chromatids.</b> Each chromatid is one DNA molecule.",
+  "<b>n</b> is about sets of chromosomes. <b>C</b> is about the amount of DNA. Copying changes C and leaves n alone.",
+  "<b>Homologs</b> come from two parents and may have different alleles. <b>Sister chromatids</b> are copies and start out identical.",
+  "Diploid means that each chromosome has a homolog in the cell. It does not mean \"two threads\"."
+ ],
+ "misconception": {
+  "wrong": "An X-shaped chromosome is a pair of homologs, one half from each parent.",
+  "right": "It is one chromosome, made of two sister chromatids. Both came from the same parent, because one was copied from the other. Its homolog is a separate chromosome with its own centromere."
+ },
+ "check": [
+  "gen-ploidy-homologs-1",
+  "gen-ploidy-homologs-2",
+  "gen-ploidy-homologs-3",
+  "gen-ploidy-homologs-4",
+  "gen-ploidy-homologs-5",
+  "gen-ploidy-homologs-6",
+  "gen-ploidy-homologs-9",
+  "gen-ploidy-homologs-14"
+ ],
+ "summary": "Homologs are two chromosomes with the same loci, one from each parent. Sister chromatids are two copies of one chromosome, joined at a centromere. Count centromeres to get the chromosome number and chromatids to get the DNA. A diploid cell goes from 2C to 4C when it copies its DNA, and it stays 2n."
+}

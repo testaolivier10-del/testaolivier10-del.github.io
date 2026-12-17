@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#16332E">
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The lac operon — Genetics Notes | LevlPrep</title>
+<meta name="description" content="Grow E. coli on glycerol and you will find almost no &amp;beta;-galactosidase in the cells, maybe a handful of molecules.">
+<link rel="canonical" href="https://levlprep.com/genetics/notes/lac-operon.html">
+<meta property="og:title" content="The lac operon — Genetics Notes | LevlPrep">
+<meta property="og:description" content="Grow E. coli on glycerol and you will find almost no &amp;beta;-galactosidase in the cells, maybe a handful of molecules.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://levlprep.com/genetics/notes/lac-operon.html">
+<meta property="og:site_name" content="LevlPrep">
+<meta property="og:image" content="https://levlprep.com/genetics/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/theme.css">
+<script src="../../assets/errors.js" defer></script>
+<script src="../../assets/account.js" defer></script>
+<script src="../../assets/hub-progress.js" defer></script>
+<script src="../../assets/chime.js" defer></script>
+<script src="../../assets/site-chrome.js" defer></script>
+<link rel="stylesheet" href="../../assets/course/base.css">
+<link rel="stylesheet" href="../../assets/course/book.css">
+<link rel="stylesheet" href="../assets/gen.css">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<!-- levlprep-structured-data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LearningResource",
+      "@id": "https://levlprep.com/genetics/notes/lac-operon.html#reading",
+      "name": "The lac operon",
+      "url": "https://levlprep.com/genetics/notes/lac-operon.html",
+      "description": "Grow E. coli on glycerol and you will find almost no &beta;-galactosidase in the cells, maybe a handful of molecules.",
+      "learningResourceType": "Reading",
+      "educationalLevel": "College",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "keywords": "the lac operon explained",
+      "isPartOf": {
+        "@id": "https://levlprep.com/genetics/#course"
+      },
+      "provider": {
+        "@id": "https://levlprep.com/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "LevlPrep",
+          "item": "https://levlprep.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Genetics",
+          "item": "https://levlprep.com/genetics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Gene regulation and genetic tools",
+          "item": "https://levlprep.com/genetics/chapters/regulation-tools.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "The lac operon: notes",
+          "item": "https://levlprep.com/genetics/notes/lac-operon.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="../../assets/course/r3.css">
+<link rel="stylesheet" href="../../assets/course/r3-reading.css">
+</head>
+<body class="gen" data-topic="lac-operon" data-unit="regulation-tools">
+<header id="site-header"></header>
+<div class="course-nav"></div>
+<div class="r3 r3-read-top" data-cover="genetics">
+<section class="band short r3-rband" aria-labelledby="r3Title"><div class="hwrap"><div>
+<nav class="gen-crumb gen-nav-ref" aria-label="Breadcrumb"><a href="../../index.html">LevlPrep</a> <span aria-hidden="true">&rsaquo;</span> <a href="../index.html">Genetics</a> <span aria-hidden="true">&rsaquo;</span> <a href="../chapters/regulation-tools.html">Gene regulation and genetic tools</a> <span aria-hidden="true">&rsaquo;</span> <span aria-current="page">The lac operon: notes</span></nav>
+<p class="issue">Chapter 11 <i></i> Topic 11.1</p>
+<h1 class="deck bk-title" id="r3Title">The lac <span>operon</span></h1>
+<p class="hand gen-nav-ref">work every cross yourself</p>
+<div class="hero-ctas"><a class="btn-chan" href="../lessons/lac-operon.html">Practice this lesson</a><div class="lmore"><button type="button" class="lmore-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Share, copy link or print"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button><div class="lmore-menu" role="menu" hidden><button role="menuitem" type="button" class="bk-action lmore-item" data-copy="https://levlprep.com/genetics/notes/lac-operon.html">Copy link</button><button role="menuitem" type="button" class="bk-action lmore-item" data-print>Print</button></div></div></div>
+<p class="r3-chips bk-meta gen-nav-ref"><span class="bk-small">7 min read</span><span class="bk-small">free</span><span class="bk-chip" data-chip-topic="lac-operon">Not practiced</span></p>
+
+</div><div class="art" aria-hidden="true"><img src="../../assets/covers/art/genetics.svg" alt="" width="640" height="400" decoding="async"></div></div></section>
+</div>
+<div class="tb-shell bk bk-notes r3 r3-read" data-cover="genetics">
+  <button type="button" class="tb-toc-btn" aria-controls="gen-rail" aria-expanded="false">&#9776; Chapter 11 contents</button>
+  <aside class="tb-rail gen-nav-ref bk-rail" id="gen-rail">
+    <p class="tb-rail-title">Contents</p>
+    <a class="bk-toc-other" href="../chapters/mutation-repair-cancer.html"><span class="bk-toc-n">10</span>Mutation, repair and cancer</a>
+    <a class="bk-toc-chap" href="../chapters/regulation-tools.html"><span class="bk-toc-chap-n">11</span><span><b>Gene regulation and genetic tools</b><small>7 topics</small></span></a>
+    <div class="gen-toc-prog" data-toc-prog="regulation-tools"><div class="tb-progress-row"><span><b>0</b> of 7 lessons done</span><span class="bk-toc-pct">0%</span></div><div class="tb-progress-track"><div class="tb-progress-fill" style="width:0%"></div></div></div>
+    <nav class="tb-contents" aria-label="Chapter contents"><ol class="bk-toc-list"><li class="current" data-toc-t="lac-operon"><a href="#main" aria-current="page"><span class="bk-toc-n">11.1</span>The lac operon</a><div class="bk-toc-onpage"><p>On this page</p><a href="#one-promoter-three-genes">One promoter, three genes</a><a href="#input-one-lactose-read-as-a">Input one: lactose, read as a release signal</a><a href="#input-two-glucose-read-through-camp">Input two: glucose, read through cAMP</a><a href="#induced-or-repressed-two-ways-to">Induced or repressed: two ways to use the same part</a><a href="#attenuation-a-second-finer-control-on">Attenuation: a second, finer control on trp</a><a href="#slips-to-watch-for">Slips to watch for</a></div></li><li data-toc-t="lac-mutants"><a href="lac-mutants.html"><span class="bk-toc-n">11.2</span>Lac mutants and partial diploids</a></li><li data-toc-t="eukaryotic-regulation"><a href="eukaryotic-regulation.html"><span class="bk-toc-n">11.3</span>Gene regulation in eukaryotes</a></li><li data-toc-t="epigenetics-rna-interference"><a href="epigenetics-rna-interference.html"><span class="bk-toc-n">11.4</span>Epigenetics and RNA interference</a></li><li data-toc-t="cloning-pcr-sequencing"><a href="cloning-pcr-sequencing.html"><span class="bk-toc-n">11.5</span>PCR, gels, cloning and sequencing</a></li><li data-toc-t="genome-editing"><a href="genome-editing.html"><span class="bk-toc-n">11.6</span>Genome editing with CRISPR</a></li><li data-toc-t="forward-reverse-genetics"><a href="forward-reverse-genetics.html"><span class="bk-toc-n">11.7</span>Forward and reverse genetics</a></li></ol></nav>
+    <a class="bk-toc-other" href="../chapters/population-quantitative.html"><span class="bk-toc-n">12</span>Population and quantitative genetics</a>
+  </aside>
+  <main class="tb-main" id="main">
+    <!-- r3:head -->
+    <article class="gen-prose bk-prose">
+<p>Grow <i>E. coli</i> on glycerol and you will find almost no &beta;-galactosidase in the cells, maybe a handful of molecules. Add lactose and within a few minutes the amount climbs by a factor of about a thousand. Take the lactose away and it falls again. The cell is running a switch built into its DNA, and the switch has two inputs: is there lactose, and is there glucose. This page is about how that switch is wired, because the same wiring diagram explains a whole family of bacterial genes.</p>
+
+<h2 id="one-promoter-three-genes">One promoter, three genes</h2>
+<p>An <b><span class="gl" tabindex="0" data-c="operon">operon</span></b> is a group of genes <a class="gl" href="../notes/transcription-genetics.html" data-c="transcription">transcribed</a> from one <a class="gl" href="../notes/transcription-genetics.html" data-c="promoter">promoter</a> into one <a class="gl" href="../notes/transcription-genetics.html" data-c="mrna">mRNA</a>. The lactose operon of <i>E. coli</i> holds three: <i>lacZ</i> for &beta;-galactosidase, which splits lactose; <i>lacY</i> for a permease that carries lactose into the cell; and <i>lacA</i>, a transferase. One mRNA, three proteins, made or not made together: genes that are useful at the same moment are switched together.</p>
+<p>Just <a class="gl" href="../notes/transcription-genetics.html" data-c="upstream">downstream</a> of the promoter, between it and the start of <i>lacZ</i>, sits a short piece of DNA called the <b><span class="gl" tabindex="0" data-c="operator">operator</span></b>. It codes for nothing; it is a landing site. Upstream of that, with its own small promoter, is <i>lacI</i>, which codes for the <b><span class="gl" tabindex="0" data-c="repressor">repressor</span></b>, a protein of four identical subunits that binds the operator.</p>
+<figure id="fig-switch"  class="gen-figure"><div class="gen-figimg" data-fig="lac-operon-switch"><img src="../figures/lac-operon-switch.svg" alt="The lac region drawn three times, with lacI, the CAP site, the promoter, the operator and lacZ, lacY and lacA. With no lactose and no glucose the repressor sits on the operator, RNA polymerase is stopped and no mRNA is made. With lactose and no glucose allolactose has pulled the repressor off, CAP with cyclic AMP sits on its site, and a long mRNA is made quickly. With lactose and glucose the operator is clear but cyclic AMP is low, the CAP site is empty, and only a few mRNA molecules are made." width="640" height="739" loading="lazy" decoding="async"></div><figcaption><b>Figure 1.</b> Two inputs, read at two places. The repressor sits on the operator and blocks transcription; CAP sits upstream of the promoter and helps start it. <span class="gen-credit">LevlPrep original diagram.</span></figcaption></figure>
+
+<h2 id="input-one-lactose-read-as-a">Input one: lactose, read as a release signal</h2>
+<p>With no lactose around, repressor is bound to the operator and <a class="gl" href="../notes/transcription-genetics.html" data-c="rna-polymerase">RNA polymerase</a> cannot get past it. Transcription of <i>lacZ</i>, <i>lacY</i> and <i>lacA</i> is essentially off. This is <b><span class="gl" tabindex="0" data-c="negative-control">negative control</span></b>: the default is on, and a protein holds it off.</p>
+<p>When lactose enters, the few &beta;-galactosidase molecules already present convert some of it into <span class="gl" tabindex="0" data-c="inducer">allolactose</span>, an isomer. Allolactose binds the repressor at a second site, the repressor changes shape, and its grip on the operator loosens. It falls off, and transcription begins. A small molecule that turns an operon on this way is an <b>inducer</b>. In the lab the usual inducer is IPTG, because it induces but is not digested, so its concentration stays put.</p>
+<p>Notice the loop: you need a little &beta;-galactosidase to make the inducer that lets you make a lot of it. The operator is never perfectly tight, so a trickle of mRNA keeps a few molecules of each protein in every cell, and that trickle starts the response.</p>
+
+<h2 id="input-two-glucose-read-through-camp">Input two: glucose, read through cAMP</h2>
+<p>Lactose is a worse fuel than glucose, so a cell with both should eat the glucose first. It does, through <b><span class="gl" tabindex="0" data-c="catabolite-repression">catabolite repression</span></b>. The signal is not glucose itself but cyclic AMP. When glucose is scarce, cAMP is plentiful; when glucose is plentiful, cAMP is low. A protein called CAP binds cAMP, and only the CAP-cAMP pair binds its site just upstream of the <i>lac</i> promoter. Sitting there, it bends the DNA and helps RNA polymerase bind. Without it the <i>lac</i> promoter is weak on its own.</p>
+<p>That is <b><span class="gl" tabindex="0" data-c="positive-control">positive control</span></b>: the default is off, and a protein is needed to turn it on. The two inputs are independent and both must be satisfied for a high rate. So an operon can be at three levels, not two.</p>
+<div class="worked">
+<p><b>Worked problem: fill in the table.</b> For <a class="gl" href="../notes/genes-alleles-chromosomes.html" data-c="wild-type">wild-type</a> <i>E. coli</i>, give the level of &beta;-galactosidase in each of the four sugar conditions, using off, low or high.</p>
+<p><b>1. Ask the operator question first.</b> Repressor leaves the operator only when lactose is present. No lactose, with or without glucose: off.</p>
+<p><b>2. Then ask the CAP question,</b> but only for the rows where the operator is clear. Lactose and no glucose: cAMP is high, CAP-cAMP is bound, so the rate is high. Lactose and glucose: cAMP is low, CAP-cAMP is not bound, so transcription happens but slowly, which is low.</p>
+<p><b>3. Write the table.</b> No lactose no glucose: off. No lactose plus glucose: off. Lactose alone: high. Lactose plus glucose: low.</p>
+<p><b>4. Check the logic.</b> Nothing in step 2 rescues a blocked operator, and nothing in step 1 makes a weak promoter strong. Keep the questions in that order and the table falls out.</p>
+</div>
+
+<h2 id="induced-or-repressed-two-ways-to">Induced or repressed: two ways to use the same part</h2>
+<p>The <i>lac</i> operon is inducible: off until a signal arrives. The tryptophan operon of <i>E. coli</i> is the other kind. Its five genes build tryptophan, so the cell wants them off when tryptophan is already in the medium. Its repressor, from the gene <i>trpR</i>, cannot bind DNA by itself. Tryptophan binds it and gives it the shape that binds the operator. A small molecule that works this way, turning a repressor into a binder, is a <b><span class="gl" tabindex="0" data-c="corepressor">corepressor</span></b>. Both operons use negative control; they differ in whether the small molecule takes the repressor off the DNA or puts it on.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table class="compare">
+<thead><tr><th>Operon</th><th>Small molecule</th><th>Effect on the repressor</th><th>Result when the molecule is present</th></tr></thead>
+<tbody>
+<tr><th><i>lac</i></th><td>allolactose (inducer)</td><td>releases it from the operator</td><td>genes on</td></tr>
+<tr><th><i>trp</i></th><td>tryptophan (corepressor)</td><td>lets it bind the operator</td><td>genes off</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="attenuation-a-second-finer-control-on">Attenuation: a second, finer control on <i>trp</i></h2>
+<p>The repressor is a coarse switch. The <i>trp</i> operon has a fine one as well, called <b><span class="gl" tabindex="0" data-c="attenuation">attenuation</span></b>, and it works in the first 162 <a class="gl" href="../notes/dna-structure.html" data-c="nucleotide">nucleotides</a> of the mRNA, before the first gene. That leader holds four short regions, numbered 1 to 4, that can pair with each other. Region 3 can pair with 2 or with 4. Pairing 3 with 4 makes a hairpin followed by a run of U, which is a <a class="gl" href="../notes/transcription-genetics.html" data-c="terminator">terminator</a>: RNA polymerase stops there. Pairing 3 with 2 uses region 3 up, so no terminator forms and polymerase continues into the genes.</p>
+<p>What decides the pairing is a <a class="gl" href="../notes/translation-genetics.html" data-c="ribosome">ribosome</a>. In bacteria <a class="gl" href="../notes/transcription-genetics.html" data-c="translation">translation</a> starts while the RNA is still being made. The leader contains a tiny <a class="gl" href="../notes/genetic-code.html" data-c="reading-frame">open reading frame</a> with two tryptophan <a class="gl" href="../notes/genetic-code.html" data-c="codon">codons</a> in a row inside region 1.</p>
+<ul>
+<li><b>Tryptophan scarce.</b> Charged <a class="gl" href="../notes/translation-genetics.html" data-c="trna">tRNA</a><sup>Trp</sup> is rare, so the ribosome stalls at the two Trp codons, parked on region 1. Region 2 stays free, pairs with 3, no terminator forms, and the operon is transcribed.</li>
+<li><b>Tryptophan plentiful.</b> The ribosome runs through the Trp codons to the leader's <a class="gl" href="../notes/genetic-code.html" data-c="stop-codon">stop codon</a>, just past region 1, and sitting there it covers part of region 2. Region 3 is left to pair with 4, the terminator forms, and transcription stops before the genes.</li>
+</ul>
+<figure id="fig-attenuation"  class="gen-figure"><div class="gen-figimg" data-fig="lac-operon-attenuation"><img src="../figures/lac-operon-attenuation.svg" alt="The trp leader drawn twice with four pairing regions and two tryptophan codons in region 1. When tryptophan is scarce the ribosome stalls on region 1, region 2 pairs with region 3, no terminator forms and transcription continues into trpE. When tryptophan is plentiful the ribosome reaches the leader stop codon just past region 1 and covers part of region 2, region 3 pairs with region 4 to make a hairpin followed by a run of U, and transcription ends before trpE." width="640" height="438" loading="lazy" decoding="async"></div><figcaption><b>Figure 2.</b> Region 3 pairs with 2 or with 4, never both. Where the ribosome stalls decides which, and so whether a terminator forms. <span class="gen-credit">LevlPrep original diagram.</span></figcaption></figure>
+<p>So attenuation asks a different question. The repressor asks whether tryptophan is in the cell; attenuation asks whether the cell can charge its tRNA fast enough. The two multiply, so removing both raises expression much more than removing either.</p>
+<div class="worked">
+<p><b>Worked problem: a changed leader.</b> In a mutant, both tryptophan codons in the leader are changed to arginine codons. Nothing else differs. What happens to the operon in high tryptophan, and in low tryptophan with plenty of arginine?</p>
+<p><b>1. What was the sensor?</b> The stall depended on tryptophan tRNA being scarce at those two codons. Arginine codons make the leader report on arginine instead.</p>
+<p><b>2. High tryptophan.</b> Arginine is not limiting, so the ribosome does not stall. It reaches the leader's stop codon and covers part of region 2, 3 pairs with 4, and transcription stops early. The repressor is also active. The operon is off, as before.</p>
+<p><b>3. Low tryptophan, plenty of arginine.</b> The repressor lets go, so the coarse switch is open. But the ribosome still does not stall, so the terminator still forms and most transcripts end in the leader. The cell makes far less of the enzymes than it should, even though it needs tryptophan.</p>
+<p><b>4. A test.</b> Starve that mutant for arginine instead: the attenuator should open while the repressor stays on, so expect a small rise, not a large one.</p>
+</div>
+
+<h2 id="slips-to-watch-for">Slips to watch for</h2>
+<ul>
+<li><b>Calling the operator a promoter.</b> RNA polymerase binds the promoter. The repressor binds the operator. Both are DNA, and neither is transcribed into protein.</li>
+<li><b>Thinking glucose binds something in the operon.</b> Glucose is sensed only as low cAMP. A cell starved of both sugars still has high cAMP and bound CAP, and still makes no mRNA, because the operator is blocked.</li>
+<li><b>Expecting lactose to bind the repressor.</b> Allolactose does, and it is made from lactose inside the cell, so a cell that cannot bring lactose in cannot make the inducer.</li>
+<li><b>Treating attenuation as all-or-none.</b> It sets the fraction of transcripts that finish the leader, so it moves the level by roughly tenfold, not from zero to full.</li>
+</ul>
+
+    </article>
+    <p class="gen-report-page gen-nav-ref">Spot a mistake on this page? <button type="button" class="report-btn" data-report-kind="page" data-report-course="genetics" data-report-question="notes:lac-operon">Report a problem</button></p>
+    <nav class="tb-chapter-nav gen-nav-ref" aria-label="Topic navigation"><a class="tb-chapter-link" href="cancer-genetics.html"><span>&larr; Previous topic</span><b>Cancer genetics</b></a><a class="tb-chapter-link next" href="lac-mutants.html"><span>Next topic &rarr;</span><b>Lac mutants and partial diploids</b></a></nav>
+  </main>
+  <aside class="r3-side" aria-label="Practice and reading"><div class="r3-side-card navy"><p class="k">Check your understanding</p><a class="r3-side-go" href="../lessons/lac-operon.html">Practice this lesson &rarr;</a></div></aside>
+</div>
+<footer class="gen-foot xshell">
+  <p class="gen-accuracy-note">Made by <a href="../../about.html">Olivier Testa</a>, an EMT and pre-med student at UC San Diego, from published sources listed on the <a href="../../sources.html">Sources</a> page. Spot a mistake? <span class="gen-nav-ref"><button type="button" class="report-btn" data-report-kind="page" data-report-course="genetics" data-report-question="notes:lac-operon">Report a problem</button></span></p>
+  <p class="privacy-link"><a href="../../privacy.html">Privacy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../about.html">About</a> &middot; <a href="../../sources.html">Sources</a> &middot; <a href="../../changelog.html">What&rsquo;s new</a> &middot; <a href="../../premium.html">Premium</a> &middot; <a href="../../teach/">Teachers</a> &middot; <a href="../../account.html">Account</a> &middot; <a href="mailto:hello@levlprep.com">Contact</a></p>
+</footer>
+<script src="../../assets/report-question.js" defer></script>
+<script src="../../assets/course/read-toggle.js" defer></script>
+<script>window.GenSection = 'learn'; window.GenBase = '../';</script>
+<script src="../assets/gen-curriculum.js" defer></script>
+<script src="../assets/gen-core.js" defer></script>
+<script src="../assets/gen-nav.js" defer></script>
+<script src="../../assets/course/glossary-tip.js" data-glossary="../assets/glossary.json" data-course-root="../" defer></script>
+<script src="../assets/gen-toc.js" defer></script>
+<script src="../../assets/course/more-menu.js" defer></script>
+</body>
+</html>

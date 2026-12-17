@@ -1,0 +1,55 @@
+<p>Dairy farmers have raised milk yields for decades by breeding from the best cows. Fertility has been much harder to improve by the same method. One number captures the difference. In U.S. Holsteins, about 30% of the variance in milk yield is of the kind parents pass on, against about 4% for a standard measure of fertility. That number is heritability. It is among the most useful ideas in genetics, and among the most misread.</p>
+
+<h2>Two kinds of heritability</h2>
+<p><b>Broad-sense heritability</b> is the share of the phenotypic variance that is genetic. <b>Narrow-sense heritability</b> is the share that is additive:</p>
+<p>$$H^2 = \frac{V_G}{V_P} \qquad h^2 = \frac{V_A}{V_P}$$</p>
+<p>The squares are part of the symbols. Do not square or take roots. Parents pass on single alleles, not pairs, so $h^2$ is the one that predicts offspring.</p>
+
+<h2>Predicting a response</h2>
+<figure id="fig-response" data-fig="heritability-gwas-response"><figcaption>The offspring go only part of the way from the old mean to the mean of their parents. That part is $h^2$.</figcaption></figure>
+<p>The <b>selection differential</b> $S$ is the mean of the chosen parents minus the mean of the population. The response $R$ is the gain in the next generation. They are tied by the <b>breeder's equation</b>:</p>
+<p>$$R = h^2 S$$</p>
+<div class="worked">
+<p><b>Worked problem: wool.</b> In a flock, fleece weight has $V_A = 0.20$, $V_D = 0.05$ and $V_E = 0.25$ (kg squared, invented data). The mean is 4.0 kg. You breed from sheep that average 5.0 kg. What do you expect?</p>
+<p><b>1. Phenotypic variance.</b> $0.20 + 0.05 + 0.25 = 0.50$.</p>
+<p><b>2. Heritabilities.</b> $H^2 = \frac{0.25}{0.50} = 0.50$ and $h^2 = \frac{0.20}{0.50} = 0.40$.</p>
+<p><b>3. Response.</b> $S = 5.0 - 4.0 = 1.0$ kg, so $R = 0.40 \times 1.0 = 0.4$ kg.</p>
+<p><b>4. Offspring mean.</b> $4.0 + 0.4 = 4.4$ kg, not 5.0. Part of what made the parents special was good conditions and lucky allele pairs.</p>
+</div>
+
+<h2>What heritability does not say</h2>
+<ul>
+<li><b>It is about a population, not a person.</b> $h^2 = 0.4$ does not mean that 40% of one sheep's wool is due to genes. It is a share of the differences within a group.</li>
+<li><b>It belongs to one population in one environment.</b> Even out the conditions, and $V_E$ falls and heritability rises. Nothing in the genes has changed.</li>
+<li><b>High does not mean fixed.</b> Phenylketonuria is caused by changes in one gene, and a diet low in phenylalanine, started soon after birth, prevents most of the harm.</li>
+<li><b>It says nothing about why two groups differ.</b> Sow one bag of mixed seed in two fields, one rich and one poor. Height may be highly heritable within each field. The difference between the fields is still entirely due to soil. A heritability measured inside groups can never tell you the cause of a gap between them.</li>
+</ul>
+
+<h2>Reading twin studies</h2>
+<p><b>Concordance</b> is how often the second twin has a condition when the first one does. Identical twins share all their alleles. Fraternal twins share half on average, like any siblings. If both kinds share their surroundings equally, a higher concordance in identical twins points to genes.</p>
+<p>In the Danish study of cleft lip, it was 50% for identical and 8% for fraternal twins. The gap supports a genetic part. The missing 50% shows that genotype is not the whole story. But be careful: the figures rest on only 8 and 4 pairs in which both twins were affected. And if concordance is high in <b>both</b> kinds, as for a catching infection, look to the shared environment.</p>
+
+<h2>Finding the regions: association studies</h2>
+<p>A <b>QTL</b> (quantitative trait locus) is a region that affects a quantitative trait. Crosses find QTLs by linkage. In people, researchers use a <b>genome-wide association study</b> (GWAS). They type very many <b>SNPs</b>, positions where the base differs between people, and ask for each one whether an allele is more common in people with the condition.</p>
+<figure id="fig-peaks" data-fig="heritability-gwas-peaks"><figcaption>Each dot is one SNP. A true signal is a tower of neighbors, because SNPs close together are inherited together.</figcaption></figure>
+<p>About a million independent tests are made, so the usual cutoff is strict: $0.05 / 1\,000\,000 = 5 \times 10^{-8}$.</p>
+<p>A hit is a region, not a gene and not a cause. Neighboring alleles travel together through the generations as haplotypes, so they are found together more often than chance predicts. This is <b>linkage disequilibrium</b>, $D = p_{AB} - p_A p_B$. The top SNP may only mark the variant that matters.</p>
+<div class="worked">
+<p><b>Worked problem: how big is the effect?</b> An allele has a frequency of 0.25 in people with a condition and 0.22 in people without it (invented data). Find the odds ratio.</p>
+<p><b>1. Odds in cases.</b> $\frac{0.25}{0.75} = 0.333$.</p>
+<p><b>2. Odds in controls.</b> $\frac{0.22}{0.78} = 0.282$.</p>
+<p><b>3. Ratio.</b> $\frac{0.333}{0.282} = 1.18$. In a large enough study this can have a tiny p value. A small p value means strong evidence, not a strong effect.</p>
+</div>
+<p>Large effects do exist. A 2005 study with only 96 cases found that people with two copies of one variant in the gene <i>CFH</i> had about 7 times the risk of age-related macular degeneration, a cause of sight loss. Most common variants are weaker, with odds ratios of about 1.1 to 1.5. A 2024 study of type 2 diabetes with over 2.5 million people found 1,289 separate signals in 611 regions.</p>
+
+<h2>Missing heritability and polygenic scores</h2>
+<p>In 2009, 18 known regions explained only about 6% of the heritability of type 2 diabetes. The gap was named <b>missing heritability</b>. Larger studies have closed part of it by finding many more small effects. Rare variants and family estimates that were too high are likely to account for some of the rest.</p>
+<p>A <b>polygenic score</b> adds up a person's risk alleles, each weighted by its effect. It can sort a population into higher and lower average risk. It cannot say what will happen to one person, since it covers part of the genetic risk and none of the environment.</p>
+<p>Scores also travel badly. As of 2019, about 79% of people in these studies had European ancestry. A review that year found that scores built on them were between 4 and 5 times less accurate, on average, in people of African ancestry. Linkage disequilibrium and allele frequencies differ between populations, so a marker that works in one may not work in another. That is a gap in the data, not a finding about the people.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Using $H^2$ in the breeder's equation.</b> It needs $h^2$.</li>
+<li><b>Adding $R$ to the parents' mean.</b> Add it to the mean of the population they were chosen from.</li>
+<li><b>Saying "the gene for".</b> An association study finds regions with small effects on risk.</li>
+</ul>

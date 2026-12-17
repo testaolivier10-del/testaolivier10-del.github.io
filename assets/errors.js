@@ -49,6 +49,24 @@
    anything mounted asynchronously by site-chrome.js could have registered a
    listener. A reporter that arrives late reports only the failures that were
    not fatal. check-site.mjs fails if a page loads account.js without it. */
+
+/* A page the browser readies in the background before it is opened (Read | Interactive, docs/page-switching.md)
+   keeps its saved-data changes to itself until it is opened: localStorage writes go to an overlay the page itself
+   reads, and are written for real when the reader opens it. A page that is never opened changes nothing. */
+(function(){
+  if(!document.prerendering || !window.Storage) return;
+  var P = Storage.prototype, real = { get: P.getItem, set: P.setItem, del: P.removeItem }, over = new Map();
+  var mine = function(st){ try{ return st === window.localStorage; }catch(e){ return false; } };
+  P.getItem = function(k){ if(mine(this) && over.has(String(k))){ var v = over.get(String(k)); return v === null ? null : v; } return real.get.call(this, k); };
+  P.setItem = function(k, v){ if(mine(this)){ over.set(String(k), String(v)); return; } return real.set.call(this, k, v); };
+  P.removeItem = function(k){ if(mine(this)){ over.set(String(k), null); return; } return real.del.call(this, k); };
+  document.addEventListener('prerenderingchange', function(){
+    P.getItem = real.get; P.setItem = real.set; P.removeItem = real.del;
+    over.forEach(function(v, k){ try{ if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){} });
+    over.clear();
+  }, { once: true });
+})();
+
 (function (window, document) {
   'use strict';
 
@@ -72,7 +90,7 @@
     try {
       var nav = window.navigator || {};
       if (nav.webdriver === true) return true;
-      return /bot\b|bot\/|crawl|spider|slurp|headless/i.test(String(nav.userAgent || ''));
+      return /bot\b|bot\/|crawl|spider|slurp|headless|Google-Safety|externalagent|Web Preview/i.test(String(nav.userAgent || ''));
     } catch (e) {
       return false;
     }
@@ -191,6 +209,10 @@
           // and have already designed around. One of our own files failing to
           // load is the opposite — it means a page just lost a module.
           if (src.indexOf('/') !== 0 && src.indexOf(window.location.origin) !== 0) return;
+          // PostHog runs from our own origin (/ingest/*), but it is still the
+          // analytics an ad blocker or a scraper stops, not a page module:
+          // its first day filed 490 reports (2026-12-14) and hid the rest.
+          if (/^(https?:\/\/[^/]+)?\/ingest\//.test(src)) return;
           // One image per load. When every figure on a page fails at once it
           // is the connection or an image blocker, and five reports of it say
           // no more than one does.

@@ -1,0 +1,231 @@
+{
+ "id": "frq-pedigree-probability-half-cousins",
+ "type": "problem",
+ "points": 10,
+ "title": "Risk when parents share one grandmother",
+ "units": [
+  "pedigrees"
+ ],
+ "topics": [
+  "pedigree-probability",
+  "reading-pedigrees"
+ ],
+ "practices": [
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "pedigree",
+  "title": "Two half cousins who plan a child",
+  "invented": true,
+  "text": "Cystic fibrosis is autosomal recessive. I-2 had children with two partners. II-1, her child with I-1, has cystic fibrosis. Tests show that I-3, II-3 and II-5 do not carry the allele. Nobody else was tested. III-1 and III-2 are planning a child. Use <i>F</i> and <i>f</i>.",
+  "pedigree": {
+   "trait": "cystic fibrosis",
+   "mode": "AR",
+   "people": [
+    {
+     "id": "I-1",
+     "sex": "m"
+    },
+    {
+     "id": "I-2",
+     "sex": "f"
+    },
+    {
+     "id": "I-3",
+     "sex": "m"
+    },
+    {
+     "id": "II-1",
+     "sex": "m",
+     "affected": true,
+     "parents": [
+      "I-1",
+      "I-2"
+     ]
+    },
+    {
+     "id": "II-2",
+     "sex": "f",
+     "parents": [
+      "I-1",
+      "I-2"
+     ]
+    },
+    {
+     "id": "II-3",
+     "sex": "m"
+    },
+    {
+     "id": "II-4",
+     "sex": "m",
+     "parents": [
+      "I-3",
+      "I-2"
+     ]
+    },
+    {
+     "id": "II-5",
+     "sex": "f"
+    },
+    {
+     "id": "III-1",
+     "sex": "m",
+     "parents": [
+      "II-2",
+      "II-3"
+     ]
+    },
+    {
+     "id": "III-2",
+     "sex": "f",
+     "proband": true,
+     "parents": [
+      "II-4",
+      "II-5"
+     ],
+     "partners": [
+      "III-1"
+     ]
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which unaffected people in the family are certain to carry the allele? Explain.",
+   "rubric": [
+    {
+     "point": "I-1 and I-2.",
+     "accept": [
+      "both parents of II-1"
+     ]
+    },
+    {
+     "point": "II-1 is <i>ff</i> and got one copy from each of them.",
+     "accept": [
+      "they are unaffected, so <i>Ff</i>"
+     ]
+    }
+   ],
+   "sample": "II-1 is affected, so he is <i>ff</i> and got one <i>f</i> from each parent. I-1 and I-2 are unaffected, so both are <i>Ff</i>. For everyone else, the family leaves both genotypes open or the tests rule the allele out."
+  },
+  {
+   "label": "b",
+   "points": 3,
+   "prompt": "II-2 and II-4 are both unaffected children of I-2. Find the chance that each one is a carrier, and explain why the two answers differ.",
+   "rubric": [
+    {
+     "point": "II-2: 2/3, because both of her parents are carriers and she is unaffected.",
+     "accept": [
+      "2/3"
+     ]
+    },
+    {
+     "point": "II-4: 1/2, because his father I-3 does not carry the allele.",
+     "accept": [
+      "<i>Ff</i> × <i>FF</i>"
+     ]
+    },
+    {
+     "point": "They differ because II-2 could have been affected and II-4 could not, so being unaffected is information only about II-2.",
+     "accept": [
+      "the <i>ff</i> quarter is ruled out only for II-2"
+     ]
+    }
+   ],
+   "sample": "The parents of II-2 are <i>Ff</i> and <i>Ff</i>. She is unaffected, so <i>ff</i> is ruled out and her chance is 2/3. The parents of II-4 are <i>FF</i> and <i>Ff</i>. Half of their children are carriers and none can be affected, so his chance is 1/2. Being unaffected tells you something about II-2 and nothing about II-4."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Find the chance that III-1 is a carrier and the chance that III-2 is a carrier.",
+   "rubric": [
+    {
+     "point": "III-1: 2/3 × 1/2 = 1/3.",
+     "accept": [
+      "1/3"
+     ]
+    },
+    {
+     "point": "III-2: 1/2 × 1/2 = 1/4.",
+     "accept": [
+      "1/4"
+     ]
+    }
+   ],
+   "sample": "II-2 is a carrier with chance 2/3 and passes the allele on with chance 1/2, so III-1 is a carrier with chance 1/3. II-4 is a carrier with chance 1/2 and passes it on with chance 1/2, so III-2 is a carrier with chance 1/4."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What is the chance that the first child of III-1 and III-2 has cystic fibrosis?",
+   "rubric": [
+    {
+     "point": "Multiply the two carrier chances and 1/4.",
+     "accept": [
+      "1/3 × 1/4 × 1/4"
+     ]
+    },
+    {
+     "point": "1/48, about 0.02.",
+     "accept": [
+      "0.021"
+     ]
+    }
+   ],
+   "sample": "Both parents have to be carriers, and the child has to get the allele from both: 1/3 × 1/4 × 1/4 = 1/48, about 2%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "product",
+      "args": [
+       "1/3",
+       "1/4",
+       "1/4"
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         12
+        ]
+       },
+       "why": "That is the chance that both parents are carriers. Multiply by 1/4 for an affected child."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         36
+        ]
+       },
+       "why": "That uses 1/3 for both parents. II-4 is a carrier with chance 1/2, so III-2 is one with chance 1/4."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "III-2 is tested and is a carrier. What is the chance for the child now?",
+   "rubric": [
+    {
+     "point": "1/3 × 1 × 1/4 = 1/12.",
+     "accept": [
+      "about 0.083"
+     ]
+    }
+   ],
+   "sample": "Her chance is now 1. His is still 1/3. The child is affected with chance 1/3 × 1 × 1/4 = 1/12."
+  }
+ ]
+}

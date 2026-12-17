@@ -1,0 +1,59 @@
+<p>In 1941 George Beadle and Edward Tatum reported molds that could no longer make certain vitamins. They had treated spores of <i>Neurospora</i> with X-rays and grown each spore into its own culture. Most cultures grew on a simple medium. A few grew only if one vitamin was added. Each of those strains had lost one chemical step, and the loss was inherited as a change in one gene.</p>
+
+<h2>Media and mutants</h2>
+<p><b>Minimal medium</b> has only what the wild type needs: sugar, salts and, for this mold, one vitamin. A strain that grows on it is a <b>prototroph</b>. It makes everything else itself. An <b>auxotroph</b> has lost the ability to make something, and needs it added. Complete medium has all the amino acids and vitamins, so auxotrophs stay alive there.</p>
+<p>The mold is haploid for most of its life. With one copy of each gene, a recessive mutation shows at once.</p>
+<p>A <b>biochemical pathway</b> is a series of steps in which each enzyme uses the product of the one before. Beadle and Tatum’s conclusion became known as <b>one gene, one enzyme</b>: each gene specifies the enzyme for one step. It has been refined since. Many genes code for proteins that are not enzymes, and some enzymes are built from two or more different chains, each with its own gene.</p>
+
+<h2>What a block does</h2>
+<p>If a step is blocked, two things follow. The compound just before the block builds up. The compounds after it are not made. A supplement helps if it comes after the block, because the remaining enzymes can still turn it into the end product.</p>
+<figure id="fig-plates" data-fig="biochemical-pathways-plates"><figcaption>This strain cannot turn J into K. J piles up, and L, which comes earlier, only leads to J. K and V are past the block.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: order a pathway.</b> Four strains cannot make vitamin V. Each was grown on minimal medium with one compound added (invented data; + is growth).</p>
+<table class="compare">
+<thead><tr><th>Strain</th><th>J</th><th>K</th><th>L</th><th>V</th></tr></thead>
+<tbody>
+<tr><th>v1</th><td>−</td><td>+</td><td>−</td><td>+</td></tr>
+<tr><th>v2</th><td>+</td><td>+</td><td>+</td><td>+</td></tr>
+<tr><th>v3</th><td>−</td><td>−</td><td>−</td><td>+</td></tr>
+<tr><th>v4</th><td>+</td><td>+</td><td>−</td><td>+</td></tr>
+</tbody>
+</table>
+<p><b>1. Count down each column.</b> L rescues 1 strain, J rescues 2, K rescues 3 and V rescues 4.</p>
+<p><b>2. Order.</b> A late compound gets past more blocks, so it rescues more strains: L → J → K → V.</p>
+<p><b>3. Place each block.</b> It lies just before the first compound that works. v2: before L. v4: L → J. v1: J → K. v3: K → V.</p>
+<p><b>4. Check one.</b> v4 should grow on J, K and V and not on L. The table agrees.</p>
+</div>
+
+<h2>Double mutants</h2>
+<p>Put the mutations of v4 and v3 into one strain. Now L → J and K → V are both blocked. Ask two separate questions.</p>
+<ul>
+<li><b>What lets it grow?</b> The supplement must be past both blocks, so V alone works. Growth follows the <b>later</b> block.</li>
+<li><b>What builds up?</b> The pathway stops at the first block it meets, so L builds up. Build-up follows the <b>earlier</b> block.</li>
+</ul>
+<p>The second point is epistasis. If you look at what builds up, the v4 mutation hides the v3 mutation. That gives you another way to order genes: make the double mutant and see which single mutant it resembles.</p>
+
+<h2>Crossing two haploid mutants</h2>
+<p>Haploid strains can be crossed. Two cells fuse, and the diploid goes through meiosis and makes haploid spores. Suppose v3 and v4 have mutations in different genes that assort independently. A spore gets the working allele of the first gene with chance 1/2 and of the second with chance 1/2. So $\frac{1}{2} \times \frac{1}{2} = \frac{1}{4}$ of the spores grow on minimal medium. There is no 9 : 7 here, because a spore has one allele of each gene, not two.</p>
+
+<h2>Pathways that fork</h2>
+<p>Some pathways split and make two end products, both needed for growth. Then a single end product may not be enough.</p>
+<figure id="fig-fork" data-fig="biochemical-pathways-fork"><figcaption>A block before the fork costs the cell both products. A block on one branch costs it one.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: find the fork.</b> A cell needs both H and N. Three strains were tested. Strain 1 grows with H alone. Strain 2 grows with N alone. Strain 3 grows with H and N together, or with compound C alone, but not with H alone or N alone. Strains 1 and 2 do not grow with C. Draw the pathway.</p>
+<p><b>1. Strains 1 and 2.</b> Strain 1 lacks only H, so its block is on the way to H and nowhere else. Strain 2 is blocked on the way to N.</p>
+<p><b>2. Strain 3.</b> It lacks both products, so its block is in the part that both branches share.</p>
+<p><b>3. Place C.</b> C alone supplies both H and N to strain 3. So C comes after that block, and both products are made from it: C is at the fork, or just before it.</p>
+<p><b>4. Check with strains 1 and 2.</b> C does not help them, because their blocks come after C.</p>
+<p><b>Answer:</b> precursor → C, then C → H and C → N. Strain 3 is blocked before C, strain 1 at C → H, strain 2 at C → N.</p>
+</div>
+
+<h2>The same logic in people</h2>
+<p>In phenylketonuria (PKU), the enzyme that turns phenylalanine into tyrosine does not work. Phenylalanine builds up and can harm the brain. Tyrosine is no longer made, so it has to come from food. Treatment follows from the pathway: a diet low in phenylalanine, started soon after birth, with tyrosine supplied. The gene has not changed, but the harm is largely prevented.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Feeding the compound before the block.</b> It is already piling up. Feed something after it.</li>
+<li><b>Reading the table backward.</b> The compound that rescues all the strains is the last one, not the first.</li>
+<li><b>Assuming that one growth pattern means one gene.</b> It means one step. Two genes can serve one step.</li>
+</ul>

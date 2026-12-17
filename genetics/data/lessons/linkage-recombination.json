@@ -1,0 +1,72 @@
+{
+ "topic": "linkage-recombination",
+ "hook": "Independent assortment says that a testcross of a double heterozygote gives four equal classes. Now here is one that gives 412, 406, 94 and 88. Nothing went wrong with the cross. The two genes are riding on the same chromosome, and the small classes show how often that chromosome was cut and rejoined between them.",
+ "prereq": [
+  {
+   "q": "What does <i>Aa Bb</i> × <i>aa bb</i> give when the genes are on different chromosomes?",
+   "options": [
+    "1 : 1 : 1 : 1",
+    "9 : 3 : 3 : 1",
+    "3 : 1"
+   ],
+   "correct": 0,
+   "why": "The <i>Aa Bb</i> parent makes four kinds of gametes, 1/4 each, and the other parent hides none of them.",
+   "review": "two-gene-crosses"
+  },
+  {
+   "q": "What does a crossover do?",
+   "options": [
+    "Swaps matching pieces of two homologs",
+    "Swaps pieces of two sister chromatids only",
+    "Moves a gene to a different chromosome pair"
+   ],
+   "correct": 0,
+   "why": "One chromatid of each homolog is cut at the same place, and the pieces are joined the other way around.",
+   "review": "meiosis-variation"
+  }
+ ],
+ "figure": {
+  "figure": "linkage-recombination-crossover",
+  "caption": "One crossover between the genes changes two of the four chromatids. The other two keep the parental combinations."
+ },
+ "chain": [
+  {
+   "cause": "Two genes are on the same chromosome",
+   "effect": "their alleles enter a gamete together unless something separates them"
+  },
+  {
+   "cause": "A crossover falls between them in some meioses",
+   "effect": "two of the four products carry new combinations"
+  },
+  {
+   "cause": "The closer the genes, the rarer such a crossover",
+   "effect": "the smaller the recombinant classes"
+  },
+  {
+   "cause": "Very distant genes have crossovers between them in nearly every meiosis",
+   "effect": "recombinants reach half of the gametes and no more"
+  }
+ ],
+ "ideas": [
+  "<b>Linked genes</b> give two large parental classes and two small recombinant classes.",
+  "<b>Coupling</b> is <i>AB</i>/<i>ab</i>. <b>Repulsion</b> is <i>Ab</i>/<i>aB</i>. The distance is the same, but the large and small classes trade places.",
+  "Find the parental types from the data (the largest classes), not from which traits are dominant.",
+  "One gamete type is <b>half</b> of its group: with 20% recombinants, each recombinant type is 10% and each parental type 40%.",
+  "Recombinants never pass 50% of the gametes on average. At 50% the genes assort independently."
+ ],
+ "misconception": {
+  "wrong": "Recombinants are the offspring with one dominant and one recessive trait.",
+  "right": "That is true only when the heterozygote is <i>AB</i>/<i>ab</i>. If it is <i>Ab</i>/<i>aB</i>, those offspring are the parental types, and the recombinants show both dominant or both recessive traits."
+ },
+ "check": [
+  "gen-linkage-recombination-1",
+  "gen-linkage-recombination-2",
+  "gen-linkage-recombination-3",
+  "gen-linkage-recombination-5",
+  "gen-linkage-recombination-6",
+  "gen-linkage-recombination-7",
+  "gen-linkage-recombination-8",
+  "gen-linkage-recombination-13"
+ ],
+ "summary": "Alleles of linked genes travel together until a crossover between them makes a new combination. In a testcross the two largest classes show the parental arrangement, coupling or repulsion, and the two smallest are the recombinants. One crossover changes two of four chromatids, so recombinants never make up more than half."
+}

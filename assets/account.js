@@ -325,11 +325,44 @@
         if(!row && res.error.code === '23505') return 'conflict';   // a row appeared meanwhile
         throw res.error;
       }
-      return res.data && res.data.length ? 'ok' : 'conflict';
+      if(res.data && res.data.length){ lastWritten = res.data[0].updated_at || stamp; return 'ok'; }
+      return 'conflict';
     });
   }
 
+  /* The cheap check (site health, 2026-12-01): most syncs find nothing new on either side, yet each one downloaded
+     the whole row. Now a sync first asks only for the row's version (updated_at). When it is the version this
+     browser last saw, and no registered key changed here since (each still hashes to its base) and no key was
+     registered since, there is nothing to do; anything else runs the full sync as before. */
+  var lastWritten = null;
+  function keySet(){ var ks = []; Object.keys(namespaces).forEach(function(ns){ namespaces[ns].forEach(function(k){ ks.push(ns + '/' + k); }); }); return hash(ks.sort().join('|')); }
+  function localChanged(base){
+    var ns = Object.keys(namespaces);
+    for(var i = 0; i < ns.length; i++){
+      var ks = namespaces[ns[i]];
+      for(var j = 0; j < ks.length; j++){
+        var L = localStorage.getItem(ks[j]), B = base[ks[j]];
+        if(L === null ? B !== undefined : B !== hash(L)) return true;
+      }
+    }
+    return false;
+  }
+
   function attempt(c, uid, tries){
+    var st = loadState();
+    if(!tries && st.ver && st.keys === keySet() && !localChanged(st.base)){
+      return c.from('user_progress').select('updated_at').eq('id', uid).maybeSingle().then(function(res){
+        if(!res.error && res.data && res.data.updated_at === st.ver){
+          var s2 = loadState(); s2.at = Date.now(); s2.fails = 0; saveState(s2);
+          return { ok: true, applied: [], wrote: false, quick: true };
+        }
+        return full(c, uid, tries);
+      });
+    }
+    return full(c, uid, tries);
+  }
+  function full(c, uid, tries){
+    lastWritten = null;
     return c.from('user_progress').select('data, updated_at').eq('id', uid).maybeSingle()
       .then(function(res){
         if(res.error) throw res.error;
@@ -350,6 +383,9 @@
           });
           state.at = Date.now();
           state.fails = 0;
+          // The row's version after this sync, and which keys it covered (the cheap check above).
+          state.ver = rec.changed ? lastWritten : (row && row.updated_at) || null;
+          state.keys = keySet();
           saveState(state);
           return { ok: true, applied: applied, wrote: rec.changed };
         });
@@ -466,7 +502,8 @@
   // the timer, on coming back to the tab, and on leaving it.
   function startSyncTimer(reason){
     stopSyncTimer();
-    syncTimer = setInterval(sync, SYNC_INTERVAL_MS);
+    // A hidden tab skips the timer: leaving it syncs (onVisibilityChange), and coming back syncs again.
+    syncTimer = setInterval(function(){ if(document.visibilityState !== 'hidden') sync(); }, SYNC_INTERVAL_MS);
     document.addEventListener('visibilitychange', onVisibilityChange);
     window.addEventListener('focus', onFocus);
     window.addEventListener('pagehide', onPageHide);
@@ -779,14 +816,14 @@
       '</div>' +
       // Profile (owner 2026-11-13, docs/progress-profile.md): level, streak, badges, certificates and backup.
       '<a role="menuitem" href="/profile.html" id="accountProfileLink">Profile</a>' +
-      '<a role="menuitem" href="/account.html" id="accountPageLink">Account &amp; Premium</a>' +
+      // Settings (owner 2026-12-14, docs/settings.md) took in the old Account page: Premium, purchases, sign out
+      // and delete account live there now.
+      '<a role="menuitem" href="/settings.html" id="accountPageLink">Settings</a>' +
       // Answer sounds and dark mode live here while signed in (owner 2026-11-07); the header's own toggles stay
       // the source of truth, so these just press them.
       (document.getElementById('soundToggle') ? '<button type="button" role="menuitemcheckbox" id="accountSoundBtn"></button>' : '') +
       (document.getElementById('themeToggle') ? '<button type="button" role="menuitemcheckbox" id="accountThemeBtn">Dark mode</button>' : '') +
-      '<button type="button" role="menuitem" id="accountSyncBtn">Sync now</button>' +
-      '<button type="button" role="menuitem" id="accountSignOutBtn">Sign out</button>' +
-      '<button type="button" role="menuitem" class="account-menu__danger" id="accountDeleteBtn">Delete account</button>';
+      '<button type="button" role="menuitem" id="accountSignOutBtn">Sign out</button>';
     document.body.appendChild(menu);
 
     // Anchored to the button rather than fixed to a corner, so it lands under
@@ -813,12 +850,6 @@
     var state = document.getElementById('accountMenuState');
     function busy(text){ state.setAttribute('data-busy', '1'); state.textContent = text; }
     function idle(text){ state.removeAttribute('data-busy'); state.textContent = text || syncStatusText(); }
-    document.getElementById('accountSyncBtn').addEventListener('click', function(){
-      busy('Syncing…');
-      sync().then(function(r){
-        idle(r.ok ? 'Synced just now.' : 'That sync didn\u2019t go through. Your progress is safe in this browser; try again in a moment.');
-      });
-    });
     var signOutAnyway = false;
     document.getElementById('accountSignOutBtn').addEventListener('click', function(){
       var b = this;
@@ -839,10 +870,6 @@
         if(c) c.auth.signOut();
         closeAccountMenu();
       });
-    });
-    document.getElementById('accountDeleteBtn').addEventListener('click', function(){
-      closeAccountMenu();
-      openDeleteModal();
     });
     var first = menu.querySelector('button');
     if(first) first.focus();
@@ -1068,6 +1095,7 @@
     { storagePrefix: 'apmacro_' },
     { storagePrefix: 'apmicro_' },
     { storagePrefix: 'aphug_' },
+    { storagePrefix: 'genetics_' },
   ];
   // courses:end
   var CLEAR_PREFIXES = ['hub_'].concat(COURSE_LIST.map(function(c){ return c.storagePrefix; }), ['levlprep_']);
@@ -1863,7 +1891,19 @@
   // per-day view count via the track_pageview RPC, which is the only way to
   // write to page_views (the table has no RLS policies, so nothing can read
   // or write it directly).
+  // Test browsers, crawlers that run scripts and page speed tools are not visitors: the same check as analytics.js
+  // automated(), kept here because the counter can run before analytics.js loads (2026-12-14, docs/tracking-plan.md:
+  // practice pages showed views from scripted browsers that never answered).
+  function automatedVisitor(){
+    try {
+      if(navigator.webdriver === true) return true;
+      return /HeadlessChrome|PhantomJS|Playwright|Puppeteer|Lighthouse|PageSpeed|GTmetrix|Prerender|Google-Safety|externalagent|Web Preview|bot\b|crawler|spider/i.test(navigator.userAgent || '');
+    } catch(e){ return false; }
+  }
   function trackPageview(){
+    // A page readied in the background (docs/page-switching.md) counts once it is opened, not before.
+    if(document.prerendering){ document.addEventListener('prerenderingchange', trackPageview, { once: true }); return; }
+    if(automatedVisitor()) return;
     postRpc('track_pageview', { p_path: location.pathname });
   }
 
@@ -1872,6 +1912,8 @@
   // scripts/sql/migrations/2026-10d-ref-tracking.sql validates both.
   function trackRef(ref, step){
     if(!ref || !step) return Promise.resolve(false);
+    // Google opens every link in a new YouTube description (agent "Google-Safety"): not a viewer.
+    if(automatedVisitor()) return Promise.resolve(false);
     return postRpc('track_ref', { p_ref: ref, p_step: step });
   }
 
@@ -1986,6 +2028,7 @@
     { key: 'apmacro', path: '/macroeconomics/' },
     { key: 'apmicro', path: '/microeconomics/' },
     { key: 'aphug', path: '/human-geography/' },
+    { key: 'genetics', path: '/genetics/' },
   ];
   // courses:end
   function inviteJson(k){ try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } }
@@ -2387,10 +2430,36 @@
   window.StudyHubAccount = {
     rpc: rpc,
     rpcData: rpcData,
+    /* settings.html's own Sign out and Delete account (owner 2026-12-12): the same steps as the menu's. signOut
+       syncs first and signs out only once that write is away, unless force (resolves { ok }). */
+    signOut: function(force){ return sync().then(function(r){ if(!r.ok && !force) return { ok: false }; var c = getClient(); if(c) c.auth.signOut(); return { ok: true }; }); },
+    openDelete: function(){ openDeleteModal(); },
+    /* Settings > Account (owner 2026-12-14): the name on the profile (user_metadata.full_name) and the sign-in email.
+       Both resolve { ok, error }. A new email is confirmed from a link sent to it before it takes effect. */
+    updateName: function(name){
+      var c = getClient();
+      if(!c || !currentUser) return Promise.resolve({ ok: false, error: 'Sign in first.' });
+      return c.auth.updateUser({ data: { full_name: String(name || '').trim().slice(0, 60) } }).then(function(res){
+        if(res && res.error) return { ok: false, error: res.error.message || 'That did not save.' };
+        if(res && res.data && res.data.user) currentUser = res.data.user;
+        authListeners.forEach(function(fn){ try{ fn(currentUser); }catch(e){} });
+        return { ok: true };
+      }, function(){ return { ok: false, error: 'That did not save. Check your connection and try again.' }; });
+    },
+    updateEmail: function(email){
+      var c = getClient();
+      if(!c || !currentUser) return Promise.resolve({ ok: false, error: 'Sign in first.' });
+      return c.auth.updateUser({ email: String(email || '').trim() }, { emailRedirectTo: location.origin + '/settings.html' }).then(function(res){
+        if(res && res.error) return { ok: false, error: res.error.message || 'That did not save.' };
+        return { ok: true };
+      }, function(){ return { ok: false, error: 'That did not save. Check your connection and try again.' }; });
+    },
+    syncStatusText: function(){ return syncStatusText(); },
     /* A one-way anonymous call that survives the page closing (keepalive):
        analytics.js sends its answer tallies with it. */
     postRpc: postRpc,
     trackRef: trackRef,
+    automated: automatedVisitor,
     accessToken: accessToken,
     /* Exported for scripts/test/account-delete.test.mjs. This one function
        erases a student's work on purpose, so what it does and does not touch

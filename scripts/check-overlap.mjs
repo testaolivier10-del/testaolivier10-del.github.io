@@ -44,7 +44,7 @@ const CONC = Number(process.env.CONC || 4);
 const HEIGHT = { 390: 844, 1280: 900 };
 
 const COURSES = ['nremt', 'ochem', 'anatomy-physiology', 'bio', 'chem', 'physics', 'calculus', 'calculus-bc',
-  'precalculus', 'statistics', 'environmental-science', 'psychology', 'macroeconomics', 'microeconomics', 'human-geography'];
+  'precalculus', 'statistics', 'environmental-science', 'psychology', 'macroeconomics', 'microeconomics', 'human-geography', 'genetics'];
 const ONE_OF = ['notes', 'lessons', 'units', 'unit-sheets', 'unit-tests', 'frq', 'chapters', 'concepts', 'mechanisms'];
 
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
@@ -454,7 +454,7 @@ if (args.length) {
     }
     if (STATES.includes('progress')) {
       for (const c of courses) jobs.push({ state: 'progress', course: c, pages: coursePages(c).filter(f => MAIN.test('/' + f)), w });
-      if (!process.env.COURSE) jobs.push({ state: 'progress', course: 'nremt', pages: ['index.html', 'dashboard.html', 'account.html'], w, site: true });
+      if (!process.env.COURSE) jobs.push({ state: 'progress', course: 'nremt', pages: ['index.html', 'dashboard.html', 'settings.html'], w, site: true });
     }
   }
 }

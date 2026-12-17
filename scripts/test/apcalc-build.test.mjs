@@ -161,6 +161,7 @@ test('FRQ pages: every type, 9 points, a calculator flag, graph space, the index
   assert.ok(!page.includes(one.parts[3].sample.slice(0, 50)), 'the sample answer is not in the page HTML');
   for (const p of ['calculus/frq/frq-placeholder-fg.html', `calculus/lessons/${T}.html`, `calculus/notes/${T}.html`, 'calculus/unit-sheets/unit-6.html']) {
     const h = readFileSync(join(root, p), 'utf8');
+    if (String(p).includes('lessons/')) { assert.doesNotMatch(h, /classroom\.google\.com\/share/, `${p}: no share row on lesson steps (owner 2026-11-24)`); continue; }
     const gc = h.match(/href="(https:\/\/classroom\.google\.com\/share\?url=[^"]+)"/);
     assert.ok(gc, `${p}: Share to Google Classroom`);
     const u = new URL(gc[1].replace(/&amp;/g, '&'));

@@ -1,0 +1,57 @@
+<p>Grow <i>E. coli</i> on glycerol and you will find almost no &beta;-galactosidase in the cells, maybe a handful of molecules. Add lactose and within a few minutes the amount climbs by a factor of about a thousand. Take the lactose away and it falls again. The cell is running a switch built into its DNA, and the switch has two inputs: is there lactose, and is there glucose. This page is about how that switch is wired, because the same wiring diagram explains a whole family of bacterial genes.</p>
+
+<h2>One promoter, three genes</h2>
+<p>An <b>operon</b> is a group of genes transcribed from one promoter into one mRNA. The lactose operon of <i>E. coli</i> holds three: <i>lacZ</i> for &beta;-galactosidase, which splits lactose; <i>lacY</i> for a permease that carries lactose into the cell; and <i>lacA</i>, a transferase. One mRNA, three proteins, made or not made together: genes that are useful at the same moment are switched together.</p>
+<p>Just downstream of the promoter, between it and the start of <i>lacZ</i>, sits a short piece of DNA called the <b>operator</b>. It codes for nothing; it is a landing site. Upstream of that, with its own small promoter, is <i>lacI</i>, which codes for the <b>repressor</b>, a protein of four identical subunits that binds the operator.</p>
+<figure id="fig-switch" data-fig="lac-operon-switch"><figcaption>Two inputs, read at two places. The repressor sits on the operator and blocks transcription; CAP sits upstream of the promoter and helps start it.</figcaption></figure>
+
+<h2>Input one: lactose, read as a release signal</h2>
+<p>With no lactose around, repressor is bound to the operator and RNA polymerase cannot get past it. Transcription of <i>lacZ</i>, <i>lacY</i> and <i>lacA</i> is essentially off. This is <b>negative control</b>: the default is on, and a protein holds it off.</p>
+<p>When lactose enters, the few &beta;-galactosidase molecules already present convert some of it into allolactose, an isomer. Allolactose binds the repressor at a second site, the repressor changes shape, and its grip on the operator loosens. It falls off, and transcription begins. A small molecule that turns an operon on this way is an <b>inducer</b>. In the lab the usual inducer is IPTG, because it induces but is not digested, so its concentration stays put.</p>
+<p>Notice the loop: you need a little &beta;-galactosidase to make the inducer that lets you make a lot of it. The operator is never perfectly tight, so a trickle of mRNA keeps a few molecules of each protein in every cell, and that trickle starts the response.</p>
+
+<h2>Input two: glucose, read through cAMP</h2>
+<p>Lactose is a worse fuel than glucose, so a cell with both should eat the glucose first. It does, through <b>catabolite repression</b>. The signal is not glucose itself but cyclic AMP. When glucose is scarce, cAMP is plentiful; when glucose is plentiful, cAMP is low. A protein called CAP binds cAMP, and only the CAP-cAMP pair binds its site just upstream of the <i>lac</i> promoter. Sitting there, it bends the DNA and helps RNA polymerase bind. Without it the <i>lac</i> promoter is weak on its own.</p>
+<p>That is <b>positive control</b>: the default is off, and a protein is needed to turn it on. The two inputs are independent and both must be satisfied for a high rate. So an operon can be at three levels, not two.</p>
+<div class="worked">
+<p><b>Worked problem: fill in the table.</b> For wild-type <i>E. coli</i>, give the level of &beta;-galactosidase in each of the four sugar conditions, using off, low or high.</p>
+<p><b>1. Ask the operator question first.</b> Repressor leaves the operator only when lactose is present. No lactose, with or without glucose: off.</p>
+<p><b>2. Then ask the CAP question,</b> but only for the rows where the operator is clear. Lactose and no glucose: cAMP is high, CAP-cAMP is bound, so the rate is high. Lactose and glucose: cAMP is low, CAP-cAMP is not bound, so transcription happens but slowly, which is low.</p>
+<p><b>3. Write the table.</b> No lactose no glucose: off. No lactose plus glucose: off. Lactose alone: high. Lactose plus glucose: low.</p>
+<p><b>4. Check the logic.</b> Nothing in step 2 rescues a blocked operator, and nothing in step 1 makes a weak promoter strong. Keep the questions in that order and the table falls out.</p>
+</div>
+
+<h2>Induced or repressed: two ways to use the same part</h2>
+<p>The <i>lac</i> operon is inducible: off until a signal arrives. The tryptophan operon of <i>E. coli</i> is the other kind. Its five genes build tryptophan, so the cell wants them off when tryptophan is already in the medium. Its repressor, from the gene <i>trpR</i>, cannot bind DNA by itself. Tryptophan binds it and gives it the shape that binds the operator. A small molecule that works this way, turning a repressor into a binder, is a <b>corepressor</b>. Both operons use negative control; they differ in whether the small molecule takes the repressor off the DNA or puts it on.</p>
+<table class="compare">
+<thead><tr><th>Operon</th><th>Small molecule</th><th>Effect on the repressor</th><th>Result when the molecule is present</th></tr></thead>
+<tbody>
+<tr><th><i>lac</i></th><td>allolactose (inducer)</td><td>releases it from the operator</td><td>genes on</td></tr>
+<tr><th><i>trp</i></th><td>tryptophan (corepressor)</td><td>lets it bind the operator</td><td>genes off</td></tr>
+</tbody>
+</table>
+
+<h2>Attenuation: a second, finer control on <i>trp</i></h2>
+<p>The repressor is a coarse switch. The <i>trp</i> operon has a fine one as well, called <b>attenuation</b>, and it works in the first 162 nucleotides of the mRNA, before the first gene. That leader holds four short regions, numbered 1 to 4, that can pair with each other. Region 3 can pair with 2 or with 4. Pairing 3 with 4 makes a hairpin followed by a run of U, which is a terminator: RNA polymerase stops there. Pairing 3 with 2 uses region 3 up, so no terminator forms and polymerase continues into the genes.</p>
+<p>What decides the pairing is a ribosome. In bacteria translation starts while the RNA is still being made. The leader contains a tiny open reading frame with two tryptophan codons in a row inside region 1.</p>
+<ul>
+<li><b>Tryptophan scarce.</b> Charged tRNA<sup>Trp</sup> is rare, so the ribosome stalls at the two Trp codons, parked on region 1. Region 2 stays free, pairs with 3, no terminator forms, and the operon is transcribed.</li>
+<li><b>Tryptophan plentiful.</b> The ribosome runs through the Trp codons to the leader's stop codon, just past region 1, and sitting there it covers part of region 2. Region 3 is left to pair with 4, the terminator forms, and transcription stops before the genes.</li>
+</ul>
+<figure id="fig-attenuation" data-fig="lac-operon-attenuation"><figcaption>Region 3 pairs with 2 or with 4, never both. Where the ribosome stalls decides which, and so whether a terminator forms.</figcaption></figure>
+<p>So attenuation asks a different question. The repressor asks whether tryptophan is in the cell; attenuation asks whether the cell can charge its tRNA fast enough. The two multiply, so removing both raises expression much more than removing either.</p>
+<div class="worked">
+<p><b>Worked problem: a changed leader.</b> In a mutant, both tryptophan codons in the leader are changed to arginine codons. Nothing else differs. What happens to the operon in high tryptophan, and in low tryptophan with plenty of arginine?</p>
+<p><b>1. What was the sensor?</b> The stall depended on tryptophan tRNA being scarce at those two codons. Arginine codons make the leader report on arginine instead.</p>
+<p><b>2. High tryptophan.</b> Arginine is not limiting, so the ribosome does not stall. It reaches the leader's stop codon and covers part of region 2, 3 pairs with 4, and transcription stops early. The repressor is also active. The operon is off, as before.</p>
+<p><b>3. Low tryptophan, plenty of arginine.</b> The repressor lets go, so the coarse switch is open. But the ribosome still does not stall, so the terminator still forms and most transcripts end in the leader. The cell makes far less of the enzymes than it should, even though it needs tryptophan.</p>
+<p><b>4. A test.</b> Starve that mutant for arginine instead: the attenuator should open while the repressor stays on, so expect a small rise, not a large one.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling the operator a promoter.</b> RNA polymerase binds the promoter. The repressor binds the operator. Both are DNA, and neither is transcribed into protein.</li>
+<li><b>Thinking glucose binds something in the operon.</b> Glucose is sensed only as low cAMP. A cell starved of both sugars still has high cAMP and bound CAP, and still makes no mRNA, because the operator is blocked.</li>
+<li><b>Expecting lactose to bind the repressor.</b> Allolactose does, and it is made from lactose inside the cell, so a cell that cannot bring lactose in cannot make the inducer.</li>
+<li><b>Treating attenuation as all-or-none.</b> It sets the fraction of transcripts that finish the leader, so it moves the level by roughly tenfold, not from zero to full.</li>
+</ul>

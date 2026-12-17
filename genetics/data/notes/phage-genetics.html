@@ -1,0 +1,66 @@
+<p>Spread a few million bacteria on a plate and by morning they form a cloudy sheet, a lawn. Mix in a few phages first, and the lawn has clear round holes. Each hole began with one phage. In 1955 Seymour Benzer used such holes to map mutations inside one gene of phage T4, far closer together than any cross with peas or flies could separate. This topic shows how to count phages, how to cross them, and how to tell one gene from two.</p>
+
+<h2>From one phage to one plaque</h2>
+<p>A phage attaches to a cell and injects its DNA. In the <b>lytic cycle</b> the cell is turned into a phage factory. The phage DNA is copied, new heads and tails are made and put together, and the cell bursts. For T4 this takes about half an hour and releases a hundred or more new phages. They infect the neighbors, and those burst too. After several rounds a clear spot can be seen in the lawn: a <b>plaque</b>.</p>
+<p>So one plaque stands for one phage in the liquid you plated, as one colony stands for one cell. The <b>phage titer</b> is the number of plaque-forming phages in each mL.</p>
+<p>$$\text{phages per mL} = \frac{\text{plaques}}{\text{dilution} \times \text{mL plated}}$$</p>
+<div class="worked">
+<p><b>Worked problem: the titer of a stock.</b> You mix 0.1 mL of a 10<sup>−7</sup> dilution of a phage stock with host cells and pour a plate. The next day it has 86 plaques. What is the titer?</p>
+<p><b>1. Stock on the plate:</b> $10^{-7} \times 0.1 = 10^{-8}$ mL.</p>
+<p><b>2. Divide:</b> $\frac{86}{10^{-8}} = 8.6 \times 10^{9}$ phages per mL.</p>
+<p>Count a plate with separate plaques, about 30 to 300. A plate with 4 is mostly chance.</p>
+</div>
+
+<h2>A second path: the lysogenic cycle</h2>
+<p>T4 can only kill. Other phages, such as lambda, have a second path. In the <b>lysogenic cycle</b> the phage DNA joins the bacterial chromosome and stays there, silent, as a <b>prophage</b>. The cell lives, and every daughter cell inherits the prophage. Such a cell is a lysogen.</p>
+<figure id="fig-cycles" data-fig="phage-genetics-cycles"><figcaption>One infection, two possible paths. Phage DNA is orange and bacterial DNA is blue.</figcaption></figure>
+<p>A lysogen is immune to more phages of the same kind. That is why plaques of lambda are cloudy: lysogens grow inside them. Damage to the cell, for example by UV light, can make the prophage leave the chromosome and start the lytic cycle. When it leaves, it sometimes takes a neighboring gene along. That is the specialized transduction of the last topic.</p>
+
+<h2>How many phages for each cell?</h2>
+<p>The <b>multiplicity of infection</b> (MOI) is the number of phages added, divided by the number of cells. It is an average. Phages meet cells by chance, so at an MOI of 1 some cells get no phage and some get three. With $m$ for the MOI, the share of cells that get exactly $k$ phages follows the Poisson rule:</p>
+<p>$$P(k) = \frac{m^{k} \times e^{-m}}{k!}$$</p>
+<p>For no phage at all this is simply $e^{-m}$.</p>
+<div class="worked">
+<p><b>Worked problem: who gets a phage?</b> You add 0.2 mL of a stock with $2 \times 10^{9}$ phages per mL to 2 mL of culture with $1 \times 10^{8}$ cells per mL.</p>
+<p><b>1. Phages:</b> $0.2 \times 2 \times 10^{9} = 4 \times 10^{8}$. <b>Cells:</b> $2 \times 1 \times 10^{8} = 2 \times 10^{8}$.</p>
+<p><b>2. MOI:</b> $\frac{4 \times 10^{8}}{2 \times 10^{8}} = 2$.</p>
+<p><b>3. Cells with no phage:</b> $e^{-2} = 0.135$. About 1 cell in 7 escapes, although there are two phages for every cell.</p>
+<p><b>4. Cells with exactly one:</b> $2 \times e^{-2} = 0.271$. <b>With two or more:</b> $1 - 0.135 - 0.271 = 0.594$.</p>
+</div>
+
+<h2>Crossing phages</h2>
+<p>A phage has one chromosome and no meiosis. A phage cross is a <b>coinfection</b>, also called a mixed infection: the cells get two kinds of phage at once, several of each for every cell, so that nearly every cell holds both. Inside the cell both DNAs are copied, and copies of the two kinds can cross over. The phages that burst out include both parental types and both recombinant types.</p>
+<p>If the four types make plaques that look different, count them, as in Chapter 6. Say that 1,000 plaques are scored and the two recombinant kinds number 60 and 64. The recombination frequency is $\frac{124}{1000} = 12.4\%$.</p>
+<p>Benzer needed more. His <i>rII</i> mutants of T4 form plaques on <i>E. coli</i> strain B and none on strain K, which carries a lambda prophage. Wild-type T4 forms plaques on both. So he crossed two <i>rII</i> mutants in strain B and plated the progeny on both strains. Strain B is the permissive host: it counts all the progeny. Strain K is the restrictive host: it shows only wild-type recombinants, even if there is one among a million phages.</p>
+<figure id="fig-cross" data-fig="phage-genetics-cross"><figcaption>A crossover between the two sites makes one wild-type phage and one double mutant. Only the wild type forms plaques on the restrictive host.</figcaption></figure>
+<p>The wild type is only half of the story. The same crossover also makes a phage with both mutations, and the restrictive host never shows it. The two are equally common, so the count is doubled.</p>
+<p>$$\text{frequency} = \frac{2 \times \text{wild type per mL}}{\text{all progeny per mL}}$$</p>
+<div class="worked">
+<p><b>Worked problem: two mutations that are very close.</b> Mutants <i>u3</i> and <i>u8</i> of a phage form plaques on host P and none on host R (invented data). Cells of host P are infected with both. From the progeny, 0.1 mL of a 10<sup>−7</sup> dilution gives 240 plaques on host P, and 0.1 mL of a 10<sup>−4</sup> dilution gives 96 plaques on host R.</p>
+<p><b>1. All progeny:</b> $\frac{240}{10^{-7} \times 0.1} = 2.4 \times 10^{10}$ per mL.</p>
+<p><b>2. Wild type:</b> $\frac{96}{10^{-4} \times 0.1} = 9.6 \times 10^{6}$ per mL.</p>
+<p><b>3. Double and divide:</b> $\frac{2 \times 9.6 \times 10^{6}}{2.4 \times 10^{10}} = 8 \times 10^{-4}$, or 0.08%.</p>
+<p>Do not divide 96 by 240. The two plates got very different amounts of the progeny.</p>
+</div>
+
+<h2>One gene or two?</h2>
+<p>Two mutants that both fail on the restrictive host may be damaged in the same gene or in different genes. Test them as in Chapter 4, with a coinfection in place of a heterozygote. Infect the restrictive host itself with both mutants, several of each for every cell. If each mutant still makes the product that the other lacks, the cell has every product, and it bursts. The mutations complement each other, so they are in different genes. If the cells do not burst, both mutants lack the same product, and the mutations are in the same gene. Benzer's <i>rII</i> mutants fell into two groups, A and B.</p>
+<table class="compare"><thead><tr><th></th><th>Complementation test</th><th>Cross</th></tr></thead>
+<tbody>
+<tr><th>Host that is infected</th><td>restrictive</td><td>permissive</td></tr>
+<tr><th>What the phages share</th><td>gene products</td><td>pieces of DNA</td></tr>
+<tr><th>A positive result</th><td>most cells burst</td><td>a few wild-type progeny</td></tr>
+<tr><th>The progeny</th><td>still mutant</td><td>some are wild type for good</td></tr>
+<tr><th>What it tells you</th><td>same gene or not</td><td>how far apart the sites are</td></tr>
+</tbody>
+</table>
+<p>Two mutations in one gene do not complement, but they can still recombine if they are at different sites of the gene. This is how Benzer showed that a gene is a row of many sites, each of which can mutate.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Dividing raw plaque counts.</b> Turn each count into phages per mL first. The plates come from different dilutions.</li>
+<li><b>Doubling at the wrong time.</b> Double when only the wild type can be counted. If you count both recombinant types directly, do not.</li>
+<li><b>Reading the MOI as a promise.</b> An MOI of 2 leaves about 1 cell in 7 with no phage.</li>
+<li><b>Mixing up the two tests.</b> Complementation asks whether the products add up. Recombination asks whether the DNA can be put back together.</li>
+<li><b>Taking a cloudy plaque for a weak phage.</b> The cloud is lysogens that survived.</li>
+</ul>

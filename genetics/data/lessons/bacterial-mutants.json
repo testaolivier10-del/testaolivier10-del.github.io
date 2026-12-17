@@ -1,0 +1,72 @@
+{
+ "topic": "bacterial-mutants",
+ "hook": "Bacteria look alike. A billion of them in a tube give you nothing to count, no flowers and no wings. So how did bacteria become the best understood organisms in genetics? Someone had the idea of asking them a simple question, thousands of colonies at a time: can you grow here?",
+ "prereq": [
+  {
+   "q": "What can an auxotroph not do?",
+   "options": [
+    "Make a compound that the wild type makes for itself",
+    "Grow on complete medium",
+    "Copy its own DNA"
+   ],
+   "correct": 0,
+   "why": "It lacks one step of a pathway, so the compound must be added to its food.",
+   "review": "biochemical-pathways"
+  },
+  {
+   "q": "What is in minimal medium?",
+   "options": [
+    "Water and nothing else",
+    "Every amino acid and vitamin",
+    "Only what the wild type needs"
+   ],
+   "correct": 2,
+   "why": "A prototroph grows on it. An auxotroph needs a supplement.",
+   "review": "biochemical-pathways"
+  }
+ ],
+ "figure": {
+  "figure": "bacterial-mutants-replica",
+  "caption": "Colony 6 grows on the master and fails on minimal medium. The copy with proline shows what it needs."
+ },
+ "chain": [
+  {
+   "cause": "A bacterium has one copy of most genes",
+   "effect": "a new mutation shows in the phenotype at once"
+  },
+  {
+   "cause": "One cell divides many times in one place",
+   "effect": "a colony is a clone you can test and keep"
+  },
+  {
+   "cause": "Colonies are copied onto a medium that lacks something",
+   "effect": "the mutants that need it are missing from the copy"
+  },
+  {
+   "cause": "The colony is still alive on the master plate",
+   "effect": "you can pick the mutant that failed the test"
+  }
+ ],
+ "ideas": [
+  "<b>Complete medium</b> keeps almost everything alive. <b>Minimal medium</b> shows who needs help. A <b>selective medium</b> lets only some genotypes grow.",
+  "Read a growth table one difference at a time. A plate answers a question only if every other need of the strain is met.",
+  "<b>Replica plating</b> tests a copy and keeps the original.",
+  "Cells per mL = colonies ÷ (dilution × mL spread).",
+  "Resistance arises by chance, or arrives on a <b>plasmid</b>. The drug only shows which cells have it."
+ ],
+ "misconception": {
+  "wrong": "An antibiotic makes bacteria resistant, because they have to survive.",
+  "right": "Resistant cells are there before the drug arrives. Copies from a plate that never met the drug show resistant colonies at the same places every time."
+ },
+ "check": [
+  "gen-bacterial-mutants-5",
+  "gen-bacterial-mutants-6",
+  "gen-bacterial-mutants-9",
+  "gen-bacterial-mutants-10",
+  "gen-bacterial-mutants-13",
+  "gen-bacterial-mutants-15",
+  "gen-bacterial-mutants-18",
+  "gen-bacterial-mutants-20"
+ ],
+ "summary": "A bacterial phenotype is usually an answer to \"does it grow here?\". Plates with different media show what a strain needs, what it can use and what it resists. Replica plating finds rare mutants and keeps them alive, and counts from diluted samples turn colonies into cells per mL."
+}

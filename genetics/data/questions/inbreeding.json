@@ -1,0 +1,968 @@
+{
+ "stimuli": {
+  "inbreeding-s1": {
+   "kind": "pedigree",
+   "title": "Second cousins",
+   "invented": true,
+   "text": "A couple who are second cousins ask about a recessive metabolic condition. I-1 and I-2 are the ancestors they share, and neither was inbred. People who joined the family are unrelated to everyone else.",
+   "pedigree": {
+    "trait": "a recessive metabolic condition",
+    "mode": "AR",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m"
+     },
+     {
+      "id": "I-2",
+      "sex": "f"
+     },
+     {
+      "id": "II-1",
+      "sex": "f"
+     },
+     {
+      "id": "II-2",
+      "sex": "m",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "f",
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-4",
+      "sex": "m"
+     },
+     {
+      "id": "III-1",
+      "sex": "m",
+      "parents": [
+       "II-2",
+       "II-1"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "f"
+     },
+     {
+      "id": "III-3",
+      "sex": "f",
+      "parents": [
+       "II-4",
+       "II-3"
+      ]
+     },
+     {
+      "id": "III-4",
+      "sex": "m"
+     },
+     {
+      "id": "IV-1",
+      "sex": "m",
+      "parents": [
+       "III-1",
+       "III-2"
+      ]
+     },
+     {
+      "id": "IV-2",
+      "sex": "f",
+      "parents": [
+       "III-4",
+       "III-3"
+      ]
+     },
+     {
+      "id": "V-1",
+      "sex": "u",
+      "parents": [
+       "IV-1",
+       "IV-2"
+      ],
+      "proband": true
+     }
+    ]
+   }
+  },
+  "inbreeding-s2": {
+   "kind": "quantitative",
+   "title": "Heterozygotes in three grass populations",
+   "invented": true,
+   "text": "One gene with two codominant alleles, <i>A</i> and <i>B</i>, was typed in three wild grass populations.",
+   "table": {
+    "caption": "Allele frequency and observed share of heterozygotes (invented data for practice)",
+    "cols": [
+     "Population",
+     "Frequency of <i>A</i>",
+     "Observed heterozygotes"
+    ],
+    "rows": [
+     [
+      "Dune",
+      "0.50",
+      "0.49"
+     ],
+     [
+      "Marsh",
+      "0.30",
+      "0.21"
+     ],
+     [
+      "Roadside",
+      "0.80",
+      "0.016"
+     ]
+    ]
+   }
+  },
+  "inbreeding-s3": {
+   "kind": "quantitative",
+   "title": "Two inbred sunflower lines and their hybrid",
+   "invented": true,
+   "text": "Two highly inbred lines were crossed. The F<sub>1</sub> plants were then allowed to self-fertilize to give the F<sub>2</sub>. All were grown in one field.",
+   "table": {
+    "caption": "Mean seed yield per plant (invented data for practice)",
+    "cols": [
+     "Group",
+     "Yield (g)"
+    ],
+    "rows": [
+     [
+      "Line 1",
+      "30"
+     ],
+     [
+      "Line 2",
+      "34"
+     ],
+     [
+      "F<sub>1</sub> hybrid",
+      "62"
+     ],
+     [
+      "F<sub>2</sub>",
+      "47"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-inbreeding-1",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "single",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Trace the loop from V-1 through I-1 and back. Which people count when you work out its share of the inbreeding coefficient of V-1?",
+   "stimulus": "inbreeding-s1",
+   "why": {
+    "correct": "Go up from one parent to the shared ancestor and down to the other parent. Count everyone on the way, both parents and the ancestor included, the child not.",
+    "options": [
+     "Right: seven people, with the child V-1 left out and I-1 counted once.",
+     "V-1 is the child whose value you want. The loop runs from one parent to the other, so leave the child out.",
+     "Each shared ancestor makes a separate loop. I-2 belongs to the second loop.",
+     "The two parents, IV-1 and IV-2, are part of the path as well."
+    ]
+   },
+   "options": [
+    "IV-1, III-1, II-2, I-1, II-3, III-3 and IV-2",
+    "V-1, IV-1, III-1, II-2, I-1, II-3, III-3 and IV-2",
+    "IV-1, III-1, II-2, I-1, I-2, II-3, III-3 and IV-2",
+    "III-1, II-2, I-1, II-3 and III-3"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-inbreeding-2",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the inbreeding coefficient of V-1?",
+   "stimulus": "inbreeding-s1",
+   "why": {
+    "correct": "Two shared ancestors make two loops of 7 people: $2 \\times (\\frac{1}{2})^7 = \\frac{1}{64}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "inbreedingF",
+     "args": [
+      [
+       7,
+       7
+      ]
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "inbreedingF",
+       "args": [
+        [
+         7
+        ]
+       ]
+      },
+      "why": "That is one loop. I-1 and I-2 are both shared, so add the loop through I-2."
+     },
+     {
+      "from": {
+       "fn": "inbreedingF",
+       "args": [
+        [
+         8,
+         8
+        ]
+       ]
+      },
+      "why": "You counted V-1. Leave the child out, so each loop has 7 people."
+     },
+     {
+      "from": {
+       "fn": "inbreedingF",
+       "args": [
+        [
+         5,
+         5
+        ]
+       ]
+      },
+      "why": "1/16 is for a child of first cousins. These parents are second cousins, with 7 people in each loop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-inbreeding-3",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "q": "The recessive allele has a frequency of 0.01 in the population, and the family has no known history of the condition. What is the chance that V-1 is affected? Give at least two significant figures.",
+   "stimulus": "inbreeding-s1",
+   "why": {
+    "correct": "$q^2 + pqF = 0.0001 + 0.99 \\times 0.01 \\times \\frac{1}{64} = 0.0001 + 0.000155 = 0.000255$, about 1 in 3,900. Unrelated parents would have 1 in 10,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "inbredHom",
+     "args": [
+      0.01,
+      {
+       "fn": "inbreedingF",
+       "args": [
+        [
+         7,
+         7
+        ]
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.0001,
+      "why": "That is $q^2$, for unrelated parents. Add $pqF$ for the chance that both alleles are copies of one ancestral allele."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        0.01,
+        "1/64"
+       ]
+      },
+      "why": "That is close to $qF$. The child can also be affected without inheriting two copies of one allele, so add the $q^2$ part."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-inbreeding-4",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose instead that I-1 is known to be a carrier and nobody else brought in the allele. What is the chance that V-1 is affected?",
+   "stimulus": "inbreeding-s1",
+   "why": {
+    "correct": "The allele must reach both IV-1 and IV-2. Each side has three steps, II, III and IV, at $\\frac{1}{2}$ each: $(\\frac{1}{2})^6$. Then two carriers have an affected child with chance $\\frac{1}{4}$: $\\frac{1}{64} \\times \\frac{1}{4} = \\frac{1}{256}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      {
+       "fn": "pow",
+       "args": [
+        "1/2",
+        6
+       ]
+      },
+      "1/4"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        "1/2",
+        6
+       ]
+      },
+      "why": "That is the chance that both parents are carriers. Multiply by 1/4 for the child."
+     },
+     {
+      "from": {
+       "fn": "product",
+       "args": [
+        {
+         "fn": "pow",
+         "args": [
+          "2/3",
+          6
+         ]
+        },
+        "1/4"
+       ]
+      },
+      "why": "2/3 applies to the healthy child of two carriers. Here each person on the path has one carrier parent, so each step is 1/2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-inbreeding-5",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the inbreeding coefficient <i>F</i> of the Marsh population?",
+   "stimulus": "inbreeding-s2",
+   "why": {
+    "correct": "Expected heterozygotes: $2 \\times 0.3 \\times 0.7 = 0.42$. $F = 1 - \\frac{0.21}{0.42} = 0.5$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "fFromHet",
+     "args": [
+      0.21,
+      {
+       "fn": "hw",
+       "args": [
+        0.3
+       ],
+       "pick": "Aa"
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        0.42,
+        0.21
+       ]
+      },
+      "why": "That is the difference. Divide it by the expected share, 0.42."
+     },
+     {
+      "from": {
+       "fn": "fFromHet",
+       "args": [
+        0.21,
+        0.5
+       ]
+      },
+      "why": "You used 0.5 as the expected share. It depends on the allele frequency: $2 \\times 0.3 \\times 0.7$."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-inbreeding-6",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which population most likely reproduces mainly by self-fertilization?",
+   "stimulus": "inbreeding-s2",
+   "why": {
+    "correct": "Selfing removes half of the heterozygotes each generation, so <i>F</i> comes close to 1.",
+    "options": [
+     "Right: $1 - 0.016/0.32 = 0.95$. Almost all of the expected heterozygotes are missing.",
+     "The frequency of <i>A</i> does not show the mating system. Compare observed with expected heterozygotes.",
+     "Dune has nearly the 0.50 expected, so <i>F</i> is about 0.02. It mates close to random.",
+     "The right population for the wrong reason. A high frequency alone would still allow 0.32 heterozygotes."
+    ]
+   },
+   "options": [
+    "Roadside, where <i>F</i> is 0.95",
+    "Marsh, where the allele frequency is lowest",
+    "Dune, where heterozygotes are the most common",
+    "Roadside, where allele <i>A</i> is the most common"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-inbreeding-7",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "What fraction of Marsh plants should be <i>BB</i>?",
+   "stimulus": "inbreeding-s2",
+   "why": {
+    "correct": "For <i>B</i>, $q = 0.7$: $q^2 + pqF = 0.49 + 0.3 \\times 0.7 \\times 0.5 = 0.49 + 0.105 = 0.595$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "inbredHom",
+     "args": [
+      0.7,
+      0.5
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.49,
+      "why": "That is $q^2$, which holds with random mating. Here <i>F</i> is 0.5, so add $pqF$."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        0.49,
+        0.21
+       ]
+      },
+      "why": "You added all the missing heterozygotes to <i>BB</i>. Half of them became <i>AA</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-inbreeding-8",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "If Marsh plants switched to random mating for one generation, what would change?",
+   "stimulus": "inbreeding-s2",
+   "why": {
+    "correct": "Inbreeding changes genotype frequencies, not allele frequencies, and one generation of random mating undoes it.",
+    "options": [
+     "Right: one round of random mating restores $2pq$, and no allele is gained or lost.",
+     "Mating pattern rearranges alleles into genotypes. It does not change how common they are.",
+     "Selfing removes half per generation. Random mating builds new pairs from the whole gene pool at once.",
+     "<i>F</i> describes how the last generation was formed. With random mating it goes to 0."
+    ]
+   },
+   "options": [
+    "Heterozygotes would rise to 0.42, with <i>A</i> still at 0.30",
+    "Heterozygotes would rise to 0.42, and <i>A</i> would rise to 0.50",
+    "Heterozygotes would rise slowly, by half of the gap each generation",
+    "Nothing would change, because <i>F</i> is fixed for a population"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-inbreeding-9",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "By what percent does the F<sub>1</sub> yield more than the average of the two lines?",
+   "stimulus": "inbreeding-s3",
+   "why": {
+    "correct": "The average of the parents is 32 g. $\\frac{62 - 32}{32} = 0.94$, or 94%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          62,
+          32
+         ]
+        },
+        32
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "tol": 1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          28,
+          34
+         ]
+        }
+       ]
+      },
+      "why": "You compared with the better line. The question asks about the average of the two, 32 g."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          30,
+          62
+         ]
+        }
+       ]
+      },
+      "why": "You divided by the hybrid's yield. Divide by the parents' average."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-inbreeding-10",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Assume that the advantage over the parents' average is proportional to the share of these genes that are heterozygous. What yield do you predict for the F<sub>3</sub>, made by selfing the F<sub>2</sub>?",
+   "stimulus": "inbreeding-s3",
+   "why": {
+    "correct": "The F<sub>1</sub> is 30 g above 32 g. Selfing halves heterozygosity each time: the F<sub>2</sub> should be $32 + 15 = 47$ g, as seen, and the F<sub>3</sub> $32 + 7.5 = 39.5$ g."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      32,
+      {
+       "fn": "mul",
+       "args": [
+        30,
+        {
+         "fn": "selfingHet",
+         "args": [
+          1,
+          2
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "unit": "g",
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "The advantage halves each generation. It is not gone after two."
+     },
+     {
+      "from": {
+       "fn": "sub",
+       "args": [
+        47,
+        15
+       ]
+      },
+      "why": "You took away another 15 g. Half of the remaining 15 g is lost, which is 7.5 g."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-inbreeding-11",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which explanation of the F<sub>1</sub> yield fits best with what is known about most hybrid crops?",
+   "stimulus": "inbreeding-s3",
+   "why": {
+    "correct": "Hybrid vigor is the reverse of inbreeding depression: different lines are fixed for different harmful recessives, and the hybrid covers both sets.",
+    "options": [
+     "Right: harmful recessives fixed in one line are masked by the other line.",
+     "Crossing combines alleles that exist. New ones come from mutation, which is rare.",
+     "All are diploid, with two copies of each gene. What differs is whether the two are alike.",
+     "The F<sub>1</sub> still carries them, hidden. They show up again in the F<sub>2</sub>."
+    ]
+   },
+   "options": [
+    "Each line supplies working alleles where the other has harmful recessives",
+    "The cross created new alleles that neither of the two inbred lines had",
+    "The hybrid has more copies of each gene than either of the inbred lines",
+    "The hybrid lost the harmful alleles that had built up in both of the lines"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-inbreeding-12",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A grower saves seed from the F<sub>1</sub> field and sows it. Why is next year's crop disappointing?",
+   "stimulus": "inbreeding-s3",
+   "why": {
+    "correct": "An F<sub>1</sub> is uniform and fully heterozygous where its parents differ. Its selfed offspring are neither, so growers buy new hybrid seed.",
+    "options": [
+     "Right: the saved seed is an F<sub>2</sub>, with less heterozygosity and a mix of genotypes.",
+     "These are lines of one species. Their hybrid is fertile, as the F<sub>2</sub> shows.",
+     "Selfing favors neither allele. The frequencies stay at one half.",
+     "One year of storage does not explain a drop of a quarter. The genotypes have changed."
+    ]
+   },
+   "options": [
+    "Half of the heterozygous genes become homozygous, and plants vary",
+    "The seeds are sterile, because hybrid plants make few working gametes",
+    "The dominant alleles are lost, because selfing favors the recessive ones",
+    "The seed has aged for one year, and old seed gives small plants"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-inbreeding-13",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A ram is mated to his own granddaughter, a daughter of his daughter. He is not inbred, and there are no other shared ancestors. What is the inbreeding coefficient of the lamb?",
+   "why": {
+    "correct": "The loop holds the ram, his daughter and his granddaughter: 3 people in the count, so $(\\frac{1}{2})^3 = \\frac{1}{8}$. The ram is both a parent and the shared ancestor, and he counts once."
+   },
+   "numeric": {
+    "from": {
+     "fn": "inbreedingF",
+     "args": [
+      [
+       3
+      ]
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "inbreedingF",
+       "args": [
+        [
+         2
+        ]
+       ]
+      },
+      "why": "That is a father with his daughter. Here the path has one more animal."
+     },
+     {
+      "from": {
+       "fn": "inbreedingF",
+       "args": [
+        [
+         4
+        ]
+       ]
+      },
+      "why": "You counted the ram twice, or the lamb. The loop is ram, daughter, granddaughter."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-inbreeding-14",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two puppies from one litter, whose parents are unrelated and not inbred, are later mated. Write the setup for the inbreeding coefficient of their offspring, then give the answer.",
+   "why": {
+    "correct": "The sire and the dam of the litter are both shared ancestors. Each loop has 3 dogs: one sibling, the ancestor, the other sibling. $2 \\times (\\frac{1}{2})^3 = \\frac{1}{4}$."
+   },
+   "setup": {
+    "answer": "(1/2)^3 + (1/2)^3",
+    "then": {
+     "from": {
+      "fn": "inbreedingF",
+      "args": [
+       [
+        3,
+        3
+       ]
+      ]
+     }
+    },
+    "mistakes": [
+     {
+      "expr": "(1/2)^3",
+      "why": "Full siblings share both parents. Add a second loop for the other parent."
+     },
+     {
+      "expr": "(1/2)^4 + (1/2)^4",
+      "why": "You counted the offspring. Leave it out: each loop has 3 dogs."
+     },
+     {
+      "expr": "(1/2)^2 + (1/2)^2",
+      "why": "Count both siblings as well as the shared ancestor: 3 in each loop."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-inbreeding-15",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a field of plants, 48% are heterozygous for a gene. The plants self-fertilize for four generations. What fraction is heterozygous then?",
+   "why": {
+    "correct": "Each generation of selfing halves heterozygosity: $0.48 \\times (\\frac{1}{2})^4 = 0.03$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "selfingHet",
+     "args": [
+      0.48,
+      4
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        0.48,
+        4
+       ]
+      },
+      "why": "You divided by 4. The share halves four times, so divide by $2^4 = 16$."
+     },
+     {
+      "from": {
+       "fn": "selfingHet",
+       "args": [
+        0.48,
+        3
+       ]
+      },
+      "why": "That is three generations. Halve once more."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-inbreeding-16",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two brothers marry two sisters who are unrelated to them. Each couple has a child. These double first cousins later have a child together. What is its inbreeding coefficient?",
+   "why": {
+    "correct": "The cousins share all four grandparents. Each gives a loop of 5 people: $4 \\times (\\frac{1}{2})^5 = \\frac{1}{8}$, twice the value for ordinary first cousins."
+   },
+   "numeric": {
+    "from": {
+     "fn": "inbreedingF",
+     "args": [
+      [
+       5,
+       5,
+       5,
+       5
+      ]
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "inbreedingF",
+       "args": [
+        [
+         5,
+         5
+        ]
+       ]
+      },
+      "why": "That is for ordinary first cousins, with two shared grandparents. Double first cousins share four."
+     },
+     {
+      "from": {
+       "fn": "inbreedingF",
+       "args": [
+        [
+         5
+        ]
+       ]
+      },
+      "why": "That is one loop. Add one for each of the four shared grandparents."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-inbreeding-17",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The child of first cousins has <i>F</i> = 1/16. What does the 1/16 mean?",
+   "why": {
+    "correct": "<i>F</i> is a probability for one gene in one individual: both alleles come down from one copy in a shared ancestor.",
+    "options": [
+     "Right: that is what identical by descent means.",
+     "Two copies of one ancestral allele cause a condition only if that allele is harmful, and most are not.",
+     "A child shares half of its alleles with each parent. <i>F</i> compares the two alleles within the child.",
+     "That chance depends on the allele and the family. <i>F</i> is the same for every autosomal gene."
+    ]
+   },
+   "options": [
+    "The chance that its two alleles at a gene are copies of one ancestral allele",
+    "The chance that the child has a recessive condition because its parents are cousins",
+    "The share of its alleles that the child has in common with each of its two parents",
+    "The chance that both of its parents are carriers of the same harmful allele"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-inbreeding-18",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "single",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "First cousins have a child. For which recessive allele is the risk raised by the largest factor over unrelated parents?",
+   "why": {
+    "correct": "Divide $q^2 + pqF$ by $q^2$ to get $1 + \\frac{pF}{q}$. The smaller $q$, the larger the factor, though the risk itself stays small.",
+    "options": [
+     "Right: the factor is $1 + pF/q$, about 63 here. For rare alleles the $pqF$ part dominates.",
+     "The factor is about 2.2. With a common allele, unrelated parents often both carry it.",
+     "The factor is about 1.15. Most affected children would have unrelated parents anyway.",
+     "<i>F</i> is the same, but the risk is $q^2 + pqF$, and its ratio to $q^2$ depends on $q$."
+    ]
+   },
+   "options": [
+    "One with a frequency of 0.001",
+    "One with a frequency of 0.05",
+    "One with a frequency of 0.30",
+    "No single one, because <i>F</i> is 1/16 for each gene"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-inbreeding-19",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "After several generations of mating between relatives in a closed zoo herd, allele frequencies have not changed. What has?",
+   "why": {
+    "correct": "With inbreeding, the three frequencies are $p^2 + pqF$, $2pq(1 - F)$ and $q^2 + pqF$.",
+    "options": [
+     "Right: alleles have been sorted into matching pairs.",
+     "Both kinds gain equally, $pqF$ each. The recessive ones are the ones you notice.",
+     "Mating between relatives lowers heterozygosity.",
+     "Inbreeding exposes harmful alleles that were there already. It does not make them."
+    ]
+   },
+   "options": [
+    "There are more homozygotes of both kinds",
+    "There are more homozygotes of the recessive kind alone",
+    "There are more heterozygotes than before",
+    "There are more harmful alleles in the herd"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "gen-inbreeding-20",
+   "unit": "population-quantitative",
+   "topic": "inbreeding",
+   "type": "multi",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Wildlife managers add eight unrelated animals to a small inbred population. Which effects do you expect in the first generation of mixed offspring? Select all that apply.",
+   "why": {
+    "correct": "Crossing to unrelated animals gives heterozygous offspring at once. The harmful alleles are still present, so the gain lasts only if the population stays large enough.",
+    "options": [
+     "True: the two parents come from groups with different alleles.",
+     "True: the newcomers bring working alleles for most of those genes.",
+     "They are hidden in heterozygotes and can meet again later.",
+     "Their parents are unrelated, so their inbreeding coefficient is about 0.",
+     "The working alleles come from the newcomers. New mutations are far too rare."
+    ]
+   },
+   "options": [
+    "More genes are heterozygous in mixed offspring than in inbred ones",
+    "Harmful recessives common in the old population are masked",
+    "The harmful recessive alleles are gone from the population",
+    "The mixed offspring have a higher inbreeding coefficient",
+    "New mutations repair the damaged genes"
+   ],
+   "correct": [
+    0,
+    1
+   ]
+  }
+ ]
+}

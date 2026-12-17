@@ -52,6 +52,7 @@
 .lvt-gb .lvt-score{display:inline;text-align:center}
 /* Sample class strip (?demo=1) */
 .lvt-demo{background:var(--accent-soft,#eef6e9);border-bottom:1px solid var(--line,#e3e8ef)}
+:root[data-theme="dark"] .lvt-demo{background:#14261C}
 .lvt-demo .hwrap{max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .lvt-demo p{margin:0;font-size:15px}
 .lvt-demo .btn-chan{padding:8px 14px;font-size:14px}
@@ -251,3 +252,121 @@ button.pp-go{width:100%;border:0;cursor:pointer}
 
 /* Which questions (owner 2026-11-23): the full row, so the hand-pick list has room for the question text. */
 .tm-2 .pp-cell.tm-wide{grid-column:1/-1}
+
+/* Class home "Leaner C" and the Assignments tabs (owner 2026-12-02, docs/teacher-redesign.md 4 and 5) */
+.tw-home{display:grid;gap:18px;max-width:1040px}
+.tw-code{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1.5px solid var(--line,#E3E8EF);border-radius:14px;padding:10px 14px;color:var(--ink)}
+.tw-code .k{font:800 11.5px var(--font-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.tw-code b{font:900 20px var(--font-mono,monospace);letter-spacing:.06em}
+.tw-needs h2,.tw-work h2{margin:0 0 6px}
+.tw-need{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #EEF1F5}
+.tw-need:first-of-type{border-top:0}
+.tw-need .dot{flex:0 0 11px;width:11px;height:11px;border-radius:50%}.tw-need .dot.r{background:#D9534F}.tw-need .dot.y{background:#E0A526}
+.tw-need .tx{flex:1;min-width:0}.tw-need .tx b{display:block;font:800 15px/1.35 var(--font-ui)}.tw-need .tx span{display:block;font:700 13px/1.4 var(--font-ui);color:var(--muted)}
+.tw-need .bt{display:flex;gap:8px;flex-wrap:wrap}
+.tw-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tw-t{width:100%;border-collapse:collapse;margin-top:8px;font:700 14px var(--font-ui)}
+.tw-t th{text-align:left;font:800 11.5px var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 8px;border-bottom:1.5px solid #EEF1F5}
+.tw-t td{padding:11px 8px;border-bottom:1px solid #EEF1F5;vertical-align:middle}
+.tw-t td a{color:var(--ink)}.tw-t td small{display:block;font:700 12px var(--font-ui);color:var(--muted)}
+.tw-t .tw-bar{width:26%}.tw-t .lv-bar{height:9px}
+.tw-bad{color:#B4412F!important;font-weight:900}.tw-late{color:#B4412F;font-weight:800}
+.tw-key{display:flex;gap:14px;font:700 12px var(--font-ui);color:var(--muted);margin:8px 2px 0}
+.tw-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:#E3E8EF}.tw-key i.d{background:var(--accent,#2E8B57)}.tw-key i.p{background:var(--amber,#E0A526)}
+.tw-all{margin:10px 0 0}.tw-all a,.tw-unit a{font-weight:800}
+.tw-unit{margin:0}
+.tw-more{position:relative}.tw-more summary{list-style:none;cursor:pointer;font:900 18px var(--font-ui);padding:0 8px;border-radius:8px}
+.tw-more summary::-webkit-details-marker{display:none}
+.tw-more div{position:absolute;right:0;top:28px;z-index:5;background:#fff;border:1.5px solid #E3E8EF;border-radius:12px;box-shadow:0 10px 26px rgba(11,26,51,.14);padding:6px;min-width:170px}
+.tw-more div a{display:block;padding:8px 10px;border-radius:8px;font:700 14px var(--font-ui);color:var(--ink);text-decoration:none}.tw-more div a:hover{background:#F4F6F9}
+.tw-tabs{display:flex;gap:6px;border-bottom:1.5px solid #EEF1F5;margin:-4px 0 4px}
+.tw-tabs button{font:800 14.5px var(--font-ui);color:var(--muted);background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;cursor:pointer}
+.tw-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold,#F5C842)}
+.tw-dlg{border:0;border-radius:18px;padding:18px;max-width:520px;width:calc(100% - 32px)}.tw-dlg::backdrop{background:rgba(11,26,51,.5)}
+.tw-x{float:right}
+@media (max-width:700px){.tw-t .tw-bar,.tw-t th:nth-child(6),.tw-t td:nth-child(6){display:none}.tw-t{font-size:13.5px}.tw-t td,.tw-t th{padding:9px 5px}.tw-need{flex-wrap:wrap}.tw-need .bt{width:100%;padding-left:23px}}
+.tw-needs h2.d5-lead,.tw-work h2.d5-lead{font:900 20px/1.2 var(--display,var(--font-ui))}
+.tw-need .tm-line,.tw-code .tm-line{background:#fff;color:var(--ink);border:1.5px solid #CFD6E0}
+/* Your classes, layout 1 */
+.tw-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.tw-cc{background:#fff;border:1.5px solid var(--line,#E3E8EF);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(11,26,51,.06)}
+.tw-cv{position:relative;display:block;height:120px;background:#0B1A33;overflow:hidden}
+.tw-cv img{width:100%;height:100%;object-fit:cover;object-position:right center;display:block}
+.tw-cvt{position:absolute;left:18px;top:50%;transform:translateY(-50%);max-width:52%;color:#fff}
+.tw-cn{display:block;font:800 13px var(--font-ui);color:#FFD23F}
+.tw-cvt b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:900 24px/1.05 var(--display,var(--font-ui));letter-spacing:-.02em;overflow-wrap:anywhere}
+[data-cover="nremt"] .tw-cn{color:#2EE6D6}[data-cover="ochem"] .tw-cn{color:#A18FFF}[data-cover="anp"] .tw-cn{color:#FF8A6B}[data-cover="apbio"] .tw-cn{color:#7CCB6B}[data-cover="apchem"] .tw-cn{color:#8FAEFF}[data-cover="apphys"] .tw-cn{color:#FFB21E}[data-cover="apcalc"] .tw-cn{color:#FF5C9A}[data-cover="apstat"] .tw-cn{color:#5CC8F0}[data-cover="apenv"] .tw-cn{color:#A6DB5C}[data-cover="appsych"] .tw-cn{color:#FFD23F}[data-cover="apprecalc"] .tw-cn{color:#8AF0C0}[data-cover="apcalcbc"] .tw-cn{color:#C88CFF}[data-cover="apmacro"] .tw-cn{color:#C8F07A}[data-cover="apmicro"] .tw-cn{color:#FF9BDF}[data-cover="aphug"] .tw-cn{color:#8FE3EE}[data-cover="genetics"] .tw-cn{color:#FFD0A1}
+.tw-cb{padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.tw-cs{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0;font:700 15px var(--font-ui);color:var(--muted)}
+.tw-hc{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font:800 13px var(--font-ui)}
+.tw-hc::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.tw-hc.is-bad{background:#FFF1E0;color:#8A4B00}.tw-hc.is-ok{background:#E6F4EC;color:#1E5631}
+.tw-cu{margin:0;font:700 14px var(--font-ui);color:var(--muted)}.tw-cu b{color:var(--ink)}
+.tw-ci{flex:none;width:44px;height:44px;border-radius:12px;border:1.5px solid #CFD6E0;background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;font:900 16px var(--font-ui);cursor:pointer}
+.tw-ci:hover{background:#F2F5F9}
+.tw-cbt{display:flex;gap:8px;align-items:center;margin:0}
+.tw-cbt .tw-open{flex:1}
+.tw-cbt .tm-line{background:#fff;color:var(--ink);border:1.5px solid #CFD6E0}
+.tw-links{margin:18px 2px;font:700 14px var(--font-ui);color:var(--muted)}.tw-links a,.tw-links .tm-link{font-weight:800}
+/* Phones: each assignment is a small card: title, then due, done and not started on one line (approved layout 5). */
+@media (max-width:700px){
+  .tw-t thead{display:none}.tw-t,.tw-t tbody{display:block}
+  .tw-t tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:12px 0;border-bottom:1px solid #EEF1F5;position:relative}
+  .tw-t td{display:block;padding:0;border:0}
+  .tw-t td:first-child{flex-basis:100%;padding-right:34px}
+  .tw-t td[data-l]::before{content:attr(data-l) " ";font:800 11px var(--font-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+  .tw-t td.tw-m{position:absolute;right:0;top:10px}
+  .tw-t td[data-l="Average"]{display:none}
+}
+.tw-sum .lv-bar{height:12px}.tw-avg{margin-left:auto;font:800 13px var(--font-ui);color:var(--ink)}
+.tw-tab{font:800 14.5px var(--font-ui);color:var(--muted);border-bottom:3px solid transparent;padding:10px 12px;text-decoration:none}.tw-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold,#F5C842)}
+.tw-sc.g{color:#1F6B3A}.tw-sc.y{color:#9A6400}.tw-sc.r{color:#B4412F}.tw-ok{color:#1F6B3A;font-weight:800}
+@media (max-width:700px){.tw-t td[data-l="Progress"] .lv-bar{width:120px;display:inline-block;vertical-align:middle}}
+.tm-acts .tm-line,.tw-work .tm-line{background:#fff;color:var(--ink);border:1.5px solid #CFD6E0}
+.tw-key{flex-wrap:wrap;align-items:center}
+@media (max-width:700px){.tw-t td:empty{display:none}.tw-avg{flex-basis:100%;margin:4px 0 0}}
+.tw-sort{display:flex;justify-content:flex-end;align-items:center;gap:8px;font:800 13px var(--font-ui);color:var(--muted);margin:0 0 4px}.tw-sort .lv-in{width:auto;padding:6px 10px}
+.tm-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tw-stu .tw-bar .lv-bar{display:inline-block;width:70%;vertical-align:middle}
+@media (max-width:700px){.tw-stu td.tw-bar,.tw-stu td.tw-la:empty{display:none}}
+/* Phone bottom bar for the teacher app (six items; Assign is the gold one in the middle). */
+@media (max-width:640px){
+  .tw-bnav{padding-left:2px;padding-right:2px}
+  .tw-bnav .bottom-nav__item{font-size:10px;letter-spacing:-.1px}
+  .tw-bnav .bottom-nav__item .i{padding:4px 10px}
+  .tw-bnav .tw-bnav-add .i{background:var(--gold,#F5C842);color:#1B2A24;border-radius:999px;padding:4px 12px}
+  .tw-bnav .tw-bnav-add{color:var(--ink)}
+}
+/* The class tabs stay at the top while scrolling, like the student course tabs (owner 2026-12-11). The row sits in
+   #lvtBar, so the wrapper is what sticks. */
+#lvtBar{position:sticky;top:var(--chrome-row1-h,60px);z-index:20}
+#lvtBar .course-nav{position:static}
+/* Outline buttons on white cards keep dark text on hover (the dark-band hover above turned them white on white). */
+.tw-need .lp-btn.tm-line:hover,.tw-code .lp-btn.tm-line:hover,.tw-cbt .lp-btn.tm-line:hover,.tm-acts .lp-btn.tm-line:hover,.tw-work .lp-btn.tm-line:hover{background:#F2F5F9;color:var(--ink)}
+/* Class switcher (owner 2026-12-12). Desktop: first item of the tab row. Phones: a slim row above the page. */
+.tw-sw{position:relative}
+.tw-sw summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font:800 14px var(--font-ui);color:var(--ink);padding:7px 12px;border:1.5px solid #CFD6E0;border-radius:999px;background:#fff;white-space:nowrap;max-width:220px}
+.tw-sw summary::-webkit-details-marker{display:none}
+.tw-sw summary b{overflow:hidden;text-overflow:ellipsis}
+.tw-sw summary svg{width:12px;height:12px;flex:none}
+.tw-sw summary:hover{background:#F2F5F9}
+.tw-sw[open] summary svg{transform:rotate(180deg)}
+.tw-swm{position:absolute;left:0;top:calc(100% + 6px);z-index:60;min-width:240px;background:#fff;border:1.5px solid var(--line,#E3E8EF);border-radius:14px;box-shadow:0 14px 34px rgba(11,26,51,.14);padding:6px}
+.tw-swm a{display:flex;flex-direction:column;gap:1px;padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none}
+:root[data-theme="dark"] .tw-sw summary,:root[data-theme="dark"] .tw-swm{background:var(--white);border-color:#3A4A63}:root[data-theme="dark"] .tw-sw summary:hover,:root[data-theme="dark"] .tw-swm a:hover,:root[data-theme="dark"] .tw-swm a:focus-visible{background:var(--surface2)}
+.tw-swm a:hover,.tw-swm a:focus-visible{background:#F2F5F9}
+.tw-swm small{font:600 12px var(--font-ui);color:var(--muted)}
+.tw-swm .tw-swall{font:800 13.5px var(--font-ui);color:var(--accent,#1F6B5C);border-top:1px solid var(--line,#E3E8EF);border-radius:0 0 10px 10px;margin-top:4px}
+.course-nav__inner .tw-swd{margin-right:14px;align-self:center}
+.tw-swrow{display:none}
+@media (max-width:640px){
+  .tw-swrow{display:flex;padding:8px 16px;background:var(--paper,#F8FAFC);border-bottom:1px solid var(--line,#E3E8EF)}
+  .tw-swrow .tw-sw summary{max-width:calc(100vw - 32px)}
+}
+#lvtBar .course-nav__inner{overflow:visible}
+.tm-gw{color:var(--muted);font-weight:700}
+.tw-key>span{display:inline-flex;align-items:center}.tw-sum+.tm-acts{margin-top:16px}
+.tm-pool{margin:12px 0 0;display:flex;flex-direction:column;gap:4px;font-weight:800}.tm-pool .tm-num{width:72px;margin:0 6px}
+.tm-also{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.tm-also-d{display:inline-flex;align-items:center;gap:6px;font-weight:800;margin:0 0 6px 28px}
+.tm-prev{width:100%;margin-top:8px}
+.tm-rg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0;font-size:13.5px}

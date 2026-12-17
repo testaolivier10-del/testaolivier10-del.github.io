@@ -1,0 +1,43 @@
+<p>A lentil plant has tendrils and purple pods. It is heterozygous for both genes: <i>T</i> for tendrils over <i>t</i> for none, and <i>P</i> for purple pods over <i>p</i> for green. You testcross it to a plant with no tendrils and green pods, and you count 1,000 offspring (invented numbers). Independent assortment predicts about 250 in each class. You get this:</p>
+<table class="compare"><thead><tr><th>Offspring</th><th>Gamete from the heterozygote</th><th>Number</th></tr></thead><tbody>
+<tr><th>Tendrils, purple</th><td><i>TP</i></td><td>412</td></tr><tr><th>No tendrils, green</th><td><i>tp</i></td><td>406</td></tr><tr><th>Tendrils, green</th><td><i>Tp</i></td><td>94</td></tr><tr><th>No tendrils, purple</th><td><i>tP</i></td><td>88</td></tr></tbody></table>
+<p>Each gene alone looks ordinary. Tendrils to none is 506 to 494, and purple to green is 500 to 500. What is strange is the combination. <i>T</i> and <i>P</i> stay together far more often than chance allows, and so do <i>t</i> and <i>p</i>.</p>
+
+<h2>Two genes on one chromosome</h2>
+<p>Independent assortment works because two pairs of homologs line up on their own. But a chromosome carries hundreds or thousands of genes. Two genes on the same chromosome do not line up separately. They ride together. Genes whose alleles are passed on together more often than chance are <b>linked genes</b>.</p>
+<p>To write a linked genotype, show the two homologs with a slash between them. This lentil plant is <i>TP</i>/<i>tp</i>: one homolog carries <i>T</i> and <i>P</i>, the other <i>t</i> and <i>p</i>. Writing <i>Tt Pp</i> would hide the one fact that matters here, which is who sits next to whom. The set of alleles along one homolog is called a <b>haplotype</b>, so this plant has the haplotypes <i>TP</i> and <i>tp</i>.</p>
+<p>Gametes that carry one of the plant's own haplotypes are <b>parental types</b>. Gametes with a new combination are <b>recombinant</b>. The same words are used for the offspring that grow from them.</p>
+
+<h2>Where recombinants come from</h2>
+<p>If linked genes were stuck together for good, there would be two classes and no more. The 182 recombinants exist because of crossing over. When a crossover falls between the two genes, one chromatid of each homolog swaps the piece that carries <i>P</i> or <i>p</i>.</p>
+<figure id="fig-crossover" data-fig="linkage-recombination-crossover"><figcaption>Only two of the four chromatids take part in a crossover. The other two come out as they went in.</figcaption></figure>
+<p>Look at what one crossover makes: one <i>AB</i>, one <i>Ab</i>, one <i>aB</i> and one <i>ab</i>. Half of the products are recombinant, not all of them. A crossover somewhere else on the chromosome, outside the stretch between the genes, makes no new combination of these two genes at all.</p>
+<p>This gives two useful facts. The two recombinant types are equally common on average, because each such crossover makes one of each. And the closer two genes are, the less often a crossover happens to fall between them, so the fewer recombinants you see.</p>
+
+<h2>Coupling and repulsion</h2>
+<p>A plant heterozygous for two linked genes can be built in two ways. If both dominant alleles are on one homolog, <i>AB</i>/<i>ab</i>, the alleles are in <b>coupling</b>. If each homolog carries one dominant and one recessive allele, <i>Ab</i>/<i>aB</i>, they are in <b>repulsion</b>. Both plants look the same. Their gametes do not.</p>
+<figure id="fig-coupling" data-fig="linkage-recombination-coupling"><figcaption>The genes are equally far apart in both plants. Only the starting arrangement differs, so the common and rare gametes trade places.</figcaption></figure>
+<p>So you cannot decide which offspring are recombinant from dominance. "One dominant trait and one recessive trait" means recombinant in coupling and parental in repulsion. Let the numbers tell you: <b>the two largest classes are the parental types</b>.</p>
+<div class="worked"><p><b>Worked problem: from counts to arrangement.</b> A grower testcrosses a chili plant heterozygous for leaf color (<i>G</i> green, <i>g</i> yellow) and fruit position (<i>U</i> upright, <i>u</i> hanging). The offspring are 37 green upright, 163 green hanging, 159 yellow upright and 41 yellow hanging. How were the alleles arranged, and what share is recombinant?</p>
+<p><b>1. Largest classes:</b> green hanging (<i>Gu</i>) and yellow upright (<i>gU</i>). These are the parental types.</p>
+<p><b>2. Arrangement:</b> the plant was <i>Gu</i>/<i>gU</i>, which is repulsion.</p>
+<p><b>3. Recombinants:</b> green upright (<i>GU</i>) and yellow hanging (<i>gu</i>), $37 + 41 = 78$.</p>
+<p><b>4. Share:</b> the total is 400, so $78/400 = 0.195$, or 19.5%.</p></div>
+
+<h2>Predicting gametes and offspring</h2>
+<p>Suppose you know the share of recombinant gametes. Split it in two for the two recombinant types, and split the rest in two for the parental types. If <i>r</i> is the recombinant share, each recombinant type is $r/2$ and each parental type is $(1 - r)/2$. The four must add to 1.</p>
+<div class="worked"><p><b>Worked problem: selfing a linked heterozygote.</b> A plant is <i>Gu</i>/<i>gU</i> with 20% recombinant gametes. It self-fertilizes. What is the chance that an offspring has yellow leaves and hanging fruit?</p>
+<p><b>1. Gametes.</b> <i>Gu</i> and <i>gU</i> are parental: 0.40 each. <i>GU</i> and <i>gu</i> are recombinant: 0.10 each. Total: 1.</p>
+<p><b>2. Genotype needed.</b> Yellow and hanging is <i>gu</i>/<i>gu</i>, so both gametes must be <i>gu</i>.</p>
+<p><b>3. Multiply.</b> $0.10 \times 0.10 = 0.01$, or 1%.</p>
+<p><b>4. Compare.</b> With independent assortment it would be 1/16, about 6%. If the plant had been in coupling, <i>GU</i>/<i>gu</i>, it would be $0.40 \times 0.40 = 0.16$. The arrangement changes the answer 16-fold.</p></div>
+
+<h2>Why recombinants stop at half</h2>
+<p>You might expect genes at opposite ends of a long chromosome to be recombinant nearly every time. They are not. One crossover leaves two of four chromatids parental. And when a chromatid takes part in two exchanges between the genes, the second one puts the original alleles back together. Only an odd number of exchanges leaves a new combination. With many crossovers, odd and even numbers become equally likely, so the recombinant share rises toward 1/2 and stops there.</p>
+<p>At one half, the four gamete types are equally common. That is exactly what independent assortment gives. So two genes can be on the same chromosome and still not be linked in a cross.</p>
+<p>The opposite extreme exists too. Male fruit flies have no crossing over in meiosis, so in them linked genes show no recombinants, however far apart they are. The same cross done with a heterozygous female shows them.</p>
+
+<h2>Slips to watch for</h2>
+<ul><li><b>Giving the whole recombinant share to one class.</b> With 20% recombinants, each recombinant type is 10%.</li>
+<li><b>Choosing recombinants by dominance.</b> Choose them by size, or from the known parents.</li>
+<li><b>Confusing meioses with gametes.</b> If 36% of meioses have one crossover between two genes, 18% of the gametes are recombinant.</li></ul>

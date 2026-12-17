@@ -5,13 +5,12 @@
      your courses         each course you have started, folding open: its numbers, the badges earned in it (each
                           with its own art, assets/profile-badges.js), the rest locked and grey with what it
                           takes on hover or tap, ochem's concept badges and achievements, a link to its Progress
-     streak               as many weeks as fit, daily goal, streak freezes, study reminders
-     your data            kept in this browser, sign in to sync, download a backup
+     streak               as many weeks as fit, with the daily goal and freezes in one line (set in Settings)
+     Daily goal, reminders and your data moved to Settings (owner 2026-12-14, docs/settings.md).
    Profile v2 (owner 2026-11-23, mockup "LevlPrep Profile mockup"): All time is new, and Your courses took in the
    old Badges and certificates card so nothing is listed twice. Only numbers that never go down are shown.
    Nothing new is stored: it reads HubProgress (hub_xp_v1, hub_activity_v1), the courses' own records
-   (LevlClassModel.raw) and LevlMilestones, and writes only the daily goal (HubProgress.setGoal), NREMT's
-   in-browser reminder and which courses are folded open (levl_profile_open_v1). */
+   (LevlClassModel.raw) and LevlMilestones, and writes only which courses are folded open (levl_profile_open_v1). */
 (function(){
   'use strict';
   // courses:begin COURSE_LIST key,name,path,dir (generated from assets/courses.js by scripts/build-courses.mjs; edit there)
@@ -31,6 +30,7 @@
     { key: 'apmacro', name: 'AP® Macroeconomics', path: '/macroeconomics/', dir: 'macroeconomics' },
     { key: 'apmicro', name: 'AP® Microeconomics', path: '/microeconomics/', dir: 'microeconomics' },
     { key: 'aphug', name: 'AP® Human Geography', path: '/human-geography/', dir: 'human-geography' },
+    { key: 'genetics', name: 'Genetics', path: '/genetics/', dir: 'genetics' },
   ];
   // courses:end
   var root = document.getElementById('pfRoot');
@@ -49,11 +49,15 @@
       .filter(function(x){ return x.xp > 0 || x.last; }).sort(function(a, b){ return (b.last || '').localeCompare(a.last || '') || b.xp - a.xp; });
   }
 
+  var GEAR = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>';
   function heroCard(st, info){
     var u = window.StudyHubAccount && window.StudyHubAccount.user ? window.StudyHubAccount.user() : null;
-    var name = u && u.email ? u.email.split('@')[0] : 'You';
+    var meta = (u && u.user_metadata) || {};
+    var name = String(meta.full_name || meta.name || '').trim() || (u && u.email ? u.email.split('@')[0] : 'You');
     return '<section class="pf-card pf-hero" aria-labelledby="pfName"><div class="pf-who"><span class="pf-av" aria-hidden="true">' + esc(name.charAt(0).toUpperCase()) + '</span><div>' +
-      '<h1 id="pfName">' + esc(name) + '</h1><p class="pf-mut">' + (u ? 'Signed in, synced across devices' : 'Kept in this browser') + '</p></div></div>' +
+      '<h1 id="pfName">' + esc(name) + '</h1><p class="pf-mut">' + (u ? 'Signed in, synced across devices' : 'Kept in this browser') + '</p></div>' +
+      // Settings (owner 2026-12-14, docs/settings.md) holds the daily goal, reminders and your data now.
+      '<a class="pf-set" href="/settings.html">' + GEAR + 'Settings</a></div>' +
       '<div class="pf-stats">' +
         '<div class="pf-st"><b>Level ' + info.level + '</b><span>' + Number(info.toNext).toLocaleString() + ' XP to ' + (info.level + 1) + '</span><i class="pf-xp"><i style="width:' + Math.round(info.into / Math.max(1, info.span) * 100) + '%"></i></i></div>' +
         '<div class="pf-st"><b>' + (st.current ? plural(st.current, 'day') : 'No streak') + '</b><span>current streak</span></div>' +
@@ -152,32 +156,16 @@
       cells += '<i class="pf-d ' + lv + (k === dayKey(today) ? ' t' : '') + '" title="' + esc(d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + (n ? ': ' + plural(n, 'question') : ': nothing')) + '"></i>';
     }
     var goal = st.goalBase || st.goal || 15;
-    var hasNremt = list.some(function(x){ return x.c.key === 'nremt'; }), nr = readJSON('nremt_streak', {}) || {};
-    var hours = [12, 14, 16, 18, 19, 20, 21].map(function(h){ return '<option value="' + h + '"' + ((nr.reminderHour || 18) === h ? ' selected' : '') + '>' + (h > 12 ? (h - 12) + ' PM' : '12 PM') + '</option>'; }).join('');
     return '<section class="pf-card" aria-labelledby="pfS"><h2 id="pfS">Streak</h2>' +
       '<div class="pf-cal" style="grid-template-columns:repeat(' + weeks + ',1fr)" role="img" aria-label="' + esc(studied + ' days studied in the last ' + weeks + ' weeks') + '">' + cells + '</div>' +
       '<p class="pf-mut pf-cal-k">' + plural(studied, 'day') + ' studied in the last ' + weeks + ' weeks &middot; today ' + st.todayCount + ' of ' + st.goal + (st.eased ? ' (eased off while you were away)' : '') + '</p>' +
-      '<div class="pf-row"><div><b><label for="pfGoal">Daily goal</label></b><span>Any course counts. Miss several days and it eases off on its own until you are back.</span></div>' +
-        '<select id="pfGoal">' + [10, 15, 20, 30, 50].map(function(g){ return '<option value="' + g + '"' + (goal === g ? ' selected' : '') + '>' + g + ' questions a day</option>'; }).join('') + '</select></div>' +
-      '<div class="pf-row"><div><b>Streak freeze</b><span>' + (st.freezes ? plural(st.freezes, 'freeze') + ' saved: each covers one missed day.' : 'None saved yet. Hit your goal 7 days in a row to earn one.') + (st.freezePending ? ' One is holding your streak open now.' : '') + '</span></div></div>' +
-      '<div class="pf-row"><div><b>Study reminders</b><span>A daily email or notification when you have not studied yet.</span></div><a class="pf-link" href="/privacy.html#reminders">Manage</a></div>' +
-      (hasNremt ? '<div class="pf-row"><div><b><label for="pfNrRem">Browser reminder for NREMT</label></b><span id="pfNrNote">Fires while a LevlPrep tab is open, if your goal is not met by then.</span></div>' +
-        '<span class="pf-inl"><input type="checkbox" id="pfNrRem"' + (nr.remindersEnabled ? ' checked' : '') + '> <select id="pfNrHour" aria-label="Reminder time">' + hours + '</select></span></div>' : '') +
+      '<p class="pf-mut">Daily goal: ' + plural(goal, 'question') + ' a day &middot; ' + (st.freezes ? plural(st.freezes, 'streak freeze') + ' saved' : 'no streak freezes yet') + ' &middot; <a class="pf-link" href="/settings.html#study">Change in Settings</a></p>' +
       '</section>';
-  }
-
-  function dataCard(){
-    var u = window.StudyHubAccount && window.StudyHubAccount.user ? window.StudyHubAccount.user() : null;
-    return '<section class="pf-card" aria-labelledby="pfD"><h2 id="pfD">Your data</h2>' +
-      '<div class="pf-row"><div><b>' + (u ? 'Synced to your account' : 'Kept in this browser') + '</b><span>' + (u ? 'Your progress follows you to any device you sign in on.' : 'Sign in to keep it on every device, and to keep it if this browser is cleared.') + '</span></div>' +
-        (u ? '<a class="pf-link" href="/account.html">Account</a>' : '<button type="button" class="pf-btn" id="pfSignIn">Sign in to sync</button>') + '</div>' +
-      '<div class="pf-row"><div><b>Backup</b><span>A file with all your progress, to keep or move to another browser.</span></div><span class="pf-inl"><button type="button" class="pf-link" id="pfBackup">Download</button> <a class="pf-link" href="/privacy.html#backup">Restore</a></span></div>' +
-      '<p class="pf-mut" id="pfDataNote" aria-live="polite"></p></section>';
   }
 
   function draw(){
     var st = HP.streak(), info = HP.levelInfo(), list = started();
-    root.innerHTML = heroCard(st, info) + allTimeCard(st) + coursesCard(list, st) + streakCard(st, list) + dataCard();
+    root.innerHTML = heroCard(st, info) + allTimeCard(st) + coursesCard(list, st) + streakCard(st, list);
     wire();
     fillBadges(list, st, info);
     // Ochem's concept badges and achievements live in its own scripts; load them only for a student who has started it.
@@ -200,36 +188,12 @@
   }
 
   function wire(){
-    var g = document.getElementById('pfGoal');
-    if(g) g.addEventListener('change', function(){
-      var v = parseInt(g.value, 10);
-      if(HP.setGoal) HP.setGoal(v);
-      var nr = readJSON('nremt_streak', null); if(nr){ nr.dailyGoal = v; try{ localStorage.setItem('nremt_streak', JSON.stringify(nr)); }catch(e){} }
-    });
-    var cb = document.getElementById('pfNrRem'), hr = document.getElementById('pfNrHour'), note = document.getElementById('pfNrNote');
-    function nrSave(f){ var o = readJSON('nremt_streak', {}) || {}; f(o); try{ localStorage.setItem('nremt_streak', JSON.stringify(o)); }catch(e){} }
-    if(hr) hr.addEventListener('change', function(){ nrSave(function(o){ o.reminderHour = parseInt(hr.value, 10); }); });
-    if(cb) cb.addEventListener('change', function(){
-      function done(on, msg){ nrSave(function(o){ o.remindersEnabled = on; }); cb.checked = on; if(msg && note) note.textContent = msg; }
-      if(!cb.checked) return done(false);
-      if(typeof Notification === 'undefined') return done(false, 'This browser does not support notifications.');
-      if(Notification.permission === 'denied') return done(false, 'Notifications are blocked for this site in your browser settings. Allow them there, then try again.');
-      if(Notification.permission === 'granted') return done(true);
-      Notification.requestPermission().then(function(pm){ done(pm === 'granted', pm === 'granted' ? '' : 'Reminders need notification permission.'); });
-    });
     // Which courses are folded open is kept on this device.
     Array.prototype.forEach.call(root.querySelectorAll('details[data-cx]'), function(d){
       d.addEventListener('toggle', function(){
         var o = {}; Array.prototype.forEach.call(root.querySelectorAll('details[data-cx]'), function(x){ if(x.open) o[x.getAttribute('data-cx')] = 1; });
         try{ localStorage.setItem(OPEN_KEY, JSON.stringify(o)); }catch(e){}
       });
-    });
-    var si = document.getElementById('pfSignIn');
-    if(si) si.addEventListener('click', function(){ if(window.StudyHubAccount && window.StudyHubAccount.openAuthModal) window.StudyHubAccount.openAuthModal(); });
-    var bk = document.getElementById('pfBackup'), dn = document.getElementById('pfDataNote');
-    if(bk) bk.addEventListener('click', function(){
-      var r = window.LevlBackup ? window.LevlBackup.download() : { ok: false, error: 'Backup is not available on this page.' };
-      if(dn) dn.textContent = r && r.ok === false ? r.error : 'Your backup file is downloading.';
     });
   }
 

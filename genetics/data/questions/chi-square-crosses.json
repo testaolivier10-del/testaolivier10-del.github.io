@@ -1,0 +1,878 @@
+{
+ "stimuli": {
+  "chi-square-crosses-s1": {
+   "kind": "quantitative",
+   "title": "Is this F₂ a 3:1?",
+   "invented": true,
+   "text": "A plant breeder thinks that flower color depends on one gene, with purple completely dominant to white. She self-fertilizes heterozygous plants and grows 400 offspring. Critical value at the 0.05 level: 3.841 for 1 degree of freedom, 5.991 for 2.",
+   "table": {
+    "caption": "Flower color in 400 offspring (invented data for practice)",
+    "cols": [
+     "Flower color",
+     "Observed number"
+    ],
+    "rows": [
+     [
+      "Purple",
+      "290"
+     ],
+     [
+      "White",
+      "110"
+     ]
+    ]
+   }
+  },
+  "chi-square-crosses-s2": {
+   "kind": "quantitative",
+   "title": "A two-gene testcross",
+   "invented": true,
+   "text": "A plant heterozygous for two genes (<i>Aa Bb</i>) is crossed with an <i>aa bb</i> plant. Critical values at the 0.05 level: 3.841 for 1 degree of freedom, 7.815 for 3.",
+   "table": {
+    "caption": "Phenotypes of 200 offspring (invented data for practice)",
+    "cols": [
+     "Phenotype",
+     "Observed number"
+    ],
+    "rows": [
+     [
+      "<i>A_ B_</i>",
+      "70"
+     ],
+     [
+      "<i>A_ bb</i>",
+      "32"
+     ],
+     [
+      "<i>aa B_</i>",
+      "28"
+     ],
+     [
+      "<i>aa bb</i>",
+      "70"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-chi-square-crosses-1",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the expected count of white-flowered plants if her hypothesis is true?",
+   "stimulus": "chi-square-crosses-s1",
+   "why": {
+    "correct": "The hypothesis says that 1/4 of the offspring are white: $\\frac{1}{4} \\times 400 = 100$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      400,
+      [
+       3,
+       1
+      ],
+      1
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        400,
+        3
+       ]
+      },
+      "why": "You divided by 3. A 3:1 ratio has four parts, so white is 1/4 of the total."
+     },
+     {
+      "value": 110,
+      "why": "That is the observed count. The expected count comes from the hypothesis: 1/4 of 400."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-2",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Calculate chi-square for these data. Give at least two decimals.",
+   "stimulus": "chi-square-crosses-s1",
+   "why": {
+    "correct": "Expected: 300 and 100. $\\frac{(290 - 300)^2}{300} + \\frac{(110 - 100)^2}{100} = 0.333 + 1.000 = 1.33$."
+   },
+   "numeric": {
+    "tol": 0.01,
+    "prob": false,
+    "from": {
+     "fn": "chiSquare",
+     "args": [
+      [
+       290,
+       110
+      ],
+      [
+       3,
+       1
+      ]
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         72.5,
+         27.5
+        ],
+        [
+         3,
+         1
+        ]
+       ]
+      },
+      "why": "You used percents. Chi-square needs the counts, 290 and 110, against 300 and 100."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        100,
+        100
+       ]
+      },
+      "why": "That is the term for white only. Add the term for purple: (290 - 300)² / 300."
+     },
+     {
+      "from": {
+       "fn": "add",
+       "args": [
+        {
+         "fn": "div",
+         "args": [
+          100,
+          290
+         ]
+        },
+        {
+         "fn": "div",
+         "args": [
+          100,
+          110
+         ]
+        }
+       ]
+      },
+      "why": "You divided by the observed counts. Divide each squared difference by the expected count."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-3",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many degrees of freedom does this test have?",
+   "stimulus": "chi-square-crosses-s1",
+   "why": {
+    "correct": "Two classes, purple and white: $2 - 1 = 1$. Once you know the total and the purple count, the white count is fixed."
+   },
+   "numeric": {
+    "from": {
+     "fn": "df",
+     "args": [
+      2
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 2,
+      "why": "There are 2 classes. Degrees of freedom are the classes minus 1."
+     },
+     {
+      "value": 399,
+      "why": "Degrees of freedom count classes, not plants. There are two flower colors."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-4",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What should the breeder conclude at the 0.05 level?",
+   "stimulus": "chi-square-crosses-s1",
+   "options": [
+    "Fail to reject: 1.33 is below 3.841, so the data fit 3:1 well enough",
+    "Accept: 1.33 is below 3.841, so the test has proved that the ratio is 3:1",
+    "Reject: 1.33 is below 3.841, so the observed counts are too far from 3:1",
+    "Reject: the counts are 290 and 110, and 3:1 predicts exactly 300 and 100"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Chi-square measures distance from the expectation. A small value means that the counts fit, and the conclusion is \"fail to reject\".",
+    "options": [
+     "Right: a deviation this size is common when 3:1 is true.",
+     "A test can fail to reject a hypothesis, but it does not prove one. Other ratios near 3:1 would pass as well.",
+     "The direction is reversed. You reject when chi-square is larger than the critical value.",
+     "Counts vary by chance, so a small difference is expected. The test asks whether it is too large."
+    ]
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-5",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A chi-square test of a 3:1 hypothesis gives p = 0.30. What does this p value mean?",
+   "options": [
+    "About 30% of the offspring do not fit either class of the 3:1 ratio",
+    "If 3:1 is true, 30% of samples deviate at least this much",
+    "There is a 30% chance that the 3:1 hypothesis is true for this cross",
+    "There is a 70% chance that the 3:1 hypothesis is false for this cross"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Read p as: \"if the hypothesis is right, how often would chance alone give counts at least this far off?\" Here the answer is 30% of the time, so there is no reason to doubt 3:1.",
+    "options": [
+     "The p value does not count offspring. Each offspring belongs to one of the classes.",
+     "Right: p starts from the hypothesis and asks how surprising the data are.",
+     "The calculation assumes that 3:1 is true, so it cannot give the chance that it is.",
+     "This has the same problem. The p value is about the data, not about the hypothesis."
+    ]
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-6",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "An F<sub>2</sub> from a three-gene cross is tested against 27:9:9:9:3:3:3:1. How many degrees of freedom are there?",
+   "why": {
+    "correct": "Count the classes in the ratio: there are 8. So $8 - 1 = 7$ degrees of freedom."
+   },
+   "numeric": {
+    "from": {
+     "fn": "df",
+     "args": [
+      8
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 8,
+      "why": "There are 8 classes. Subtract 1."
+     },
+     {
+      "value": 63,
+      "why": "The ratio has 64 parts, but degrees of freedom count the classes: 8 - 1."
+     },
+     {
+      "value": 2,
+      "why": "That is the number of genes minus 1. Count the phenotype classes."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-7",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "With 40 offspring, a chi-square test gives 0.9. If 400 offspring showed exactly the same percentages, what would chi-square be?",
+   "why": {
+    "correct": "Every difference (observed minus expected) is 10 times larger, so its square is 100 times larger. Dividing by an expected count that is 10 times larger leaves a factor of 10: $0.9 \\times 10 = 9$. The same percentages are stronger evidence in a larger sample, which is why you may not use percents."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      0.9,
+      10
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.9,
+      "why": "The percentages are the same, but chi-square uses counts. Ten times as many offspring make it ten times as large."
+     },
+     {
+      "value": 90,
+      "why": "The differences grow 10 times, so their squares grow 100 times, but the expected counts also grow 10 times. The result is 10 times."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-8",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A testcross should give 1:1. You count 30 dominant and 50 recessive offspring. Write the setup for chi-square, then give the answer.",
+   "why": {
+    "correct": "Expected: $80 \\times \\frac{1}{2} = 40$ in each class. $\\frac{(30 - 40)^2}{40} + \\frac{(50 - 40)^2}{40} = 2.5 + 2.5 = 5.0$. With 1 degree of freedom the critical value is 3.841, so you would reject 1:1."
+   },
+   "setup": {
+    "answer": "(30 - 40)^2 / 40 + (50 - 40)^2 / 40",
+    "mistakes": [
+     {
+      "expr": "(30 - 40)^2 / 30 + (50 - 40)^2 / 50",
+      "why": "Divide by the expected count (40), not by the observed count."
+     },
+     {
+      "expr": "(30 - 40) / 40 + (50 - 40) / 40",
+      "why": "Square each difference first. Without squares the two terms cancel to 0."
+     },
+     {
+      "expr": "(30 - 50)^2 / 50",
+      "why": "Compare each observed count with its expected count, 40, and use one term for each class."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "chiSquare",
+      "args": [
+       [
+        30,
+        50
+       ],
+       [
+        1,
+        1
+       ]
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 2.5,
+       "why": "That is one term. Add the term for the other class, which is also 2.5."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-9",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Mendel tested 100 F<sub>2</sub> plants with green pods (dominant) and found 40 true-breeding and 60 heterozygous. He expected 1 true-breeding to 2 heterozygous. What is chi-square?",
+   "why": {
+    "correct": "Expected: 33.33 and 66.67. $\\frac{(6.67)^2}{33.33} + \\frac{(-6.67)^2}{66.67} = 1.33 + 0.67 = 2.0$. That is below 3.841 (1 degree of freedom), so the counts are consistent with 1:2. Mendel thought the fit was poor and repeated the experiment; the second count was 35 to 65."
+   },
+   "numeric": {
+    "tol": 0.03,
+    "from": {
+     "fn": "chiSquare",
+     "args": [
+      [
+       40,
+       60
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         40,
+         60
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      },
+      "why": "You tested 1:1 (50 and 50). The hypothesis is 1:2, so expect 33.3 and 66.7."
+     },
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         40,
+         60
+        ],
+        [
+         1,
+         3
+        ]
+       ]
+      },
+      "why": "You tested 1:3 (25 and 75). Among plants with the dominant form, true-breeding to heterozygous is 1:2."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-10",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "A test gives chi-square = 6.2. The 0.05 critical values are 3.841, 5.991 and 7.815 for 1, 2 and 3 degrees of freedom. For which ratio is the hypothesis rejected?",
+   "options": [
+    "1:1:1:1, with four classes",
+    "Any of them, because 6.2 is above 3.841",
+    "1:2:1, with three classes",
+    "9:3:3:1, with four classes"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The same chi-square can be surprising with few classes and ordinary with more, because every class adds its own chance deviation. Find the degrees of freedom before you look at the table.",
+    "options": [
+     "This also has 3 degrees of freedom, so the critical value is 7.815. You fail to reject.",
+     "3.841 is for two classes only. The critical value grows with the number of classes.",
+     "Right: 2 degrees of freedom, and 6.2 is larger than 5.991.",
+     "This has 3 degrees of freedom. 6.2 is smaller than 7.815, so you fail to reject."
+    ]
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-11",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "You plan to test 24 F<sub>2</sub> offspring against 9:3:3:1. What is the main problem?",
+   "options": [
+    "The total has to be a multiple of 16 so that the expected counts are whole",
+    "Four classes are too many for chi-square, which compares two classes",
+    "With a small sample the expected ratio changes from 9:3:3:1 to 3:1",
+    "The smallest expected count is 1.5, which is too low for this test"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Expected: 13.5, 4.5, 4.5 and 1.5. When a class expects only one or two offspring, one extra plant changes chi-square a lot. Grow more offspring.",
+    "options": [
+     "Expected counts do not have to be whole numbers. 34.75 is a perfectly good expected count.",
+     "Chi-square works for any number of classes. The degrees of freedom take care of it.",
+     "The expected ratio comes from the cross, not from the size of the sample.",
+     "Right: a common rule asks for at least 5 expected in each class, which takes 80 offspring here."
+    ]
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-12",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "numeric",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Test the hypothesis that the two genes assort independently. What is chi-square?",
+   "stimulus": "chi-square-crosses-s2",
+   "why": {
+    "correct": "Expected: 50 in each class. $\\frac{20^2 + (-18)^2 + (-22)^2 + 20^2}{50} = \\frac{400 + 324 + 484 + 400}{50} = 32.16$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "chiSquare",
+     "args": [
+      [
+       70,
+       32,
+       28,
+       70
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ]
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         70,
+         32,
+         28,
+         70
+        ],
+        [
+         9,
+         3,
+         3,
+         1
+        ]
+       ]
+      },
+      "why": "You used 9:3:3:1. That is for two heterozygous parents. A two-gene testcross predicts 1:1:1:1, so 50 in each class."
+     },
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         35,
+         16,
+         14,
+         35
+        ],
+        [
+         1,
+         1,
+         1,
+         1
+        ]
+       ]
+      },
+      "why": "You used percents. With 200 offspring the expected count is 50 in each class, not 25."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-13",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the right conclusion?",
+   "stimulus": "chi-square-crosses-s2",
+   "options": [
+    "Fail to reject 1:1:1:1, because two of the classes are equal",
+    "Reject 1:1:1:1, because 32.16 is larger than 7.815",
+    "Fail to reject 1:1:1:1, because 32.16 is larger than 7.815",
+    "Reject 1:1:1:1, because 32.16 is larger than 3.841"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Four classes give 3 degrees of freedom, with critical value 7.815. Chi-square is far above it.",
+    "options": [
+     "Two classes are equal at 70, but the hypothesis expects 50 in every class.",
+     "Right: with 3 degrees of freedom, chance alone would almost never give a deviation this large.",
+     "A value above the critical value means the counts are too far from the expectation, so you reject.",
+     "The critical value is for the wrong number of classes. Four classes have 3 degrees of freedom."
+    ]
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-14",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Now test gene A alone. Compare <i>A_</i> offspring with <i>aa</i> offspring, and test 1:1. What is chi-square?",
+   "stimulus": "chi-square-crosses-s2",
+   "why": {
+    "correct": "<i>A_</i>: $70 + 32 = 102$. <i>aa</i>: $28 + 70 = 98$. Expected: 100 each. $\\frac{2^2}{100} + \\frac{(-2)^2}{100} = 0.08$, far below 3.841. Gene A segregates 1:1."
+   },
+   "numeric": {
+    "prob": false,
+    "tol": 0.001,
+    "from": {
+     "fn": "chiSquare",
+     "args": [
+      [
+       102,
+       98
+      ],
+      [
+       1,
+       1
+      ]
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         70,
+         70
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      },
+      "why": "Add both classes for each phenotype of gene A: 70 + 32 with A_, and 28 + 70 with aa."
+     },
+     {
+      "from": {
+       "fn": "chiSquare",
+       "args": [
+        [
+         140,
+         60
+        ],
+        [
+         1,
+         1
+        ]
+       ]
+      },
+      "why": "You grouped A_ B_ with aa bb. For gene A alone, put the two A_ classes together."
+     },
+     {
+      "value": 0.04,
+      "why": "That is one term. There are two classes, each adding 0.04."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-15",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Gene A alone fits 1:1, and so does gene B (98 to 102). What do the three tests together suggest?",
+   "stimulus": "chi-square-crosses-s2",
+   "options": [
+    "One of the genes does not segregate, so half of its gametes are missing",
+    "The testcross parent was not <i>aa bb</i>, so the expected counts are wrong",
+    "The three results disagree, so the counting was probably done wrong",
+    "Each gene segregates normally, but the two genes do not assort independently"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The 1:1:1:1 hypothesis makes several claims at once: each gene segregates 1:1, and the genes are independent. Testing the parts shows which claim fails. One common reason is that the genes sit close together on the same chromosome, and a later chapter shows how to measure that.",
+    "options": [
+     "Each gene on its own gives 1:1, which is what segregation predicts.",
+     "If that parent carried a dominant allele, the single genes would not give 1:1.",
+     "They do not conflict. The tests ask different questions, and only the combined one fails.",
+     "Right: the parts fit and the combination does not, so independence is the assumption that fails."
+    ]
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-16",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "specific",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "An F<sub>2</sub> of 160 plants is tested against 9:3:3:1. Chi-square is 3.1, and the critical value is 7.815 (3 degrees of freedom, 0.05 level). Build the conclusion.",
+   "why": {
+    "correct": "A full conclusion has three parts: the comparison, the decision (\"reject\" or \"fail to reject\") and what it means for the cross."
+   },
+   "specific": {
+    "frame": "Because 3.1 is ___ 7.815, we ___ the 9:3:3:1 hypothesis. The data ___.",
+    "slots": {
+     "compare": {
+      "label": "Comparison",
+      "options": [
+       "less than",
+       "greater than"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "3.1 is smaller than 7.815. Chi-square above the critical value would mean a poor fit."
+      }
+     },
+     "decision": {
+      "label": "Decision",
+      "options": [
+       "fail to reject",
+       "accept",
+       "reject"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "\"Accept\" claims that the hypothesis was shown to be true. A test can only fail to find evidence against it.",
+       "2": "You reject when chi-square is larger than the critical value, and 3.1 is smaller."
+      }
+     },
+     "meaning": {
+      "label": "What it means",
+      "options": [
+       "are consistent with two independently assorting genes",
+       "prove that the two genes assort independently",
+       "show that the ratio has a 95% chance of being right"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "Other hypotheses could fit these counts too, so nothing is proved.",
+       "2": "The 0.05 level is how often a true hypothesis would be rejected. It does not give the chance that a hypothesis is true."
+      }
+     }
+    },
+    "model": "Because 3.1 is less than 7.815, we fail to reject the 9:3:3:1 hypothesis. The data are consistent with two independently assorting genes."
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-17",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "order",
+   "practice": "5",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the steps of a chi-square test of a cross in order.",
+   "options": [
+    "State the hypothesis and the ratio it predicts",
+    "Multiply the total by each fraction to get expected counts",
+    "Work out (O − E)² / E for each class and add the terms",
+    "Compare the sum with the critical value for classes − 1 degrees of freedom",
+    "Write the conclusion in words"
+   ],
+   "why": {
+    "correct": "The hypothesis comes first, because the expected counts come from it. The sum means nothing until you compare it with the critical value for the right degrees of freedom."
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-18",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "An F<sub>2</sub> is tested against 9:3:3:1. One class has 48 observed plants where 55.5 were expected. What does this class add to chi-square? Give at least two decimals.",
+   "why": {
+    "correct": "$\\frac{(48 - 55.5)^2}{55.5} = \\frac{56.25}{55.5} = 1.01$."
+   },
+   "numeric": {
+    "prob": false,
+    "tol": 0.005,
+    "from": {
+     "fn": "chiTerm",
+     "args": [
+      48,
+      55.5
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "chiTerm",
+       "args": [
+        55.5,
+        48
+       ]
+      },
+      "why": "You divided by the observed count. Divide by the expected count, 55.5."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        7.5,
+        55.5
+       ]
+      },
+      "why": "Square the difference before you divide: 7.5 × 7.5 = 56.25."
+     },
+     {
+      "value": 56.25,
+      "why": "That is the squared difference. Divide it by the expected count, 55.5."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-19",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A test with 1 degree of freedom gives chi-square = 3.2. The critical values are 2.706 at the 0.10 level and 3.841 at the 0.05 level. What can you say?",
+   "options": [
+    "p is between 0.05 and 0.10, so at the 0.05 level you reject",
+    "p is below 0.05, because 3.2 is larger than 2.706",
+    "p is 3.2%, because chi-square is the p value as a percent",
+    "p is between 0.05 and 0.10, so at the 0.05 level you fail to reject"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Larger chi-square, smaller p. The value 3.2 is past 2.706, so p is below 0.10, but it is not past 3.841, so p is above 0.05.",
+    "options": [
+     "To reject at the 0.05 level, p has to be 0.05 or less. Here it is larger.",
+     "2.706 belongs to the 0.10 level. To get p below 0.05, chi-square would have to pass 3.841.",
+     "Chi-square and p are different numbers. A larger chi-square means a smaller p.",
+     "Right: 3.2 lies between the two critical values, so p lies between the two levels."
+    ]
+   }
+  },
+  {
+   "id": "gen-chi-square-crosses-20",
+   "unit": "mendel-probability",
+   "topic": "chi-square-crosses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A hundred students each test a cross that really does follow 3:1, at the 0.05 level. About how many will reject 3:1?",
+   "options": [
+    "About 5, because chance alone does this 5% of the time",
+    "0, because a true hypothesis gives a chi-square of 0",
+    "About 95, because the test uses a confidence of 95%",
+    "About 50, because each test can come out in either of two ways"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The 0.05 level is the rate of false rejections when the hypothesis is true. This is why one borderline rejection calls for repeating the cross, not for throwing out the model.",
+    "options": [
+     "Right: this is the price of using a 0.05 cutoff.",
+     "Chi-square is 0 only when the counts match the expectation exactly. Chance makes it larger, and now and then much larger.",
+     "About 95 will correctly fail to reject. About 5 will reject.",
+     "Two possible outcomes need not be equally likely."
+    ]
+   }
+  }
+ ]
+}

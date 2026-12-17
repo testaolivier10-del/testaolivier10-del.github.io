@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{if(localStorage.getItem("nremt_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="../manifest.json">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
@@ -37,7 +37,7 @@
 <link rel="stylesheet" href="../assets/nremt-lesson.css">
 <!-- levlprep-structured-data -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://levlprep.com/nremt/lessons/dnr-polst-ethics.html#lesson","name":"DNR orders, POLST and ethical dilemmas","url":"https://levlprep.com/nremt/lessons/dnr-polst-ethics.html","description":"A DNR order is a legal document, a form of advance directive, saying the patient does not want resuscitative efforts; some DNR orders set conditions.","learningResourceType":"Lesson","educationalLevel":"Professional certification","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@id":"https://levlprep.com/nremt/#course"},"provider":{"@id":"https://levlprep.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LevlPrep","item":"https://levlprep.com/"},{"@type":"ListItem","position":2,"name":"NREMT-EMT","item":"https://levlprep.com/nremt/"},{"@type":"ListItem","position":3,"name":"Medical, Legal, and Ethical Issues","item":"https://levlprep.com/nremt/notes/medical-legal-and-ethical-issues.html"},{"@type":"ListItem","position":4,"name":"DNR orders, POLST and ethical dilemmas","item":"https://levlprep.com/nremt/lessons/dnr-polst-ethics.html"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","@id":"https://levlprep.com/nremt/lessons/dnr-polst-ethics.html#lesson","name":"DNR orders, POLST and ethical dilemmas","url":"https://levlprep.com/nremt/lessons/dnr-polst-ethics.html","description":"A DNR order is a legal document, a form of advance directive, saying the patient does not want resuscitative efforts; some DNR orders set conditions.","learningResourceType":"Lesson","educationalLevel":"Professional certification","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@id":"https://levlprep.com/nremt/#course"},"provider":{"@id":"https://levlprep.com/#org"},"author":{"@type":"Person","name":"Olivier Testa","url":"https://levlprep.com/about.html","jobTitle":"Emergency Medical Technician","hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"certification","name":"National Registry EMT certification"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"LevlPrep","item":"https://levlprep.com/"},{"@type":"ListItem","position":2,"name":"NREMT-EMT","item":"https://levlprep.com/nremt/"},{"@type":"ListItem","position":3,"name":"Medical, Legal, and Ethical Issues","item":"https://levlprep.com/nremt/notes/medical-legal-and-ethical-issues.html"},{"@type":"ListItem","position":4,"name":"DNR orders, POLST and ethical dilemmas","item":"https://levlprep.com/nremt/lessons/dnr-polst-ethics.html"}]}]}
 </script>
 </head>
 <body data-topic="ch4-dnr-ethics">
@@ -132,7 +132,7 @@
       </section>
       <div class="nl-actions" hidden><button type="button" class="nl-back">&larr; Previous</button><span class="nl-hint" aria-live="polite"></span><button type="button" class="nl-go">Continue &rarr;</button></div>
     </div>
-    <p class="nl-disclaimer">For exam study only. Follow your local protocols and medical direction.</p>
+    <p class="nl-disclaimer">Written by <a href="../../about.html">Olivier Testa</a>, a nationally certified EMT (NREMT). For exam study only. Follow your local protocols and medical direction.</p>
   </main>
 </div>
   </div>

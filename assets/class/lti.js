@@ -1,77 +1,121 @@
-/* Arriving from Canvas or Schoology (teach/lti.html, docs/teacher-classes.md stream C). The Worker checked the
-   LMS launch and put a signed, 30-minute ticket in this page's fragment:
-     #dl=<ticket>   a teacher adding LevlPrep work to an LMS assignment: sign in, pick class and assignment,
-                    the Worker signs the deep-linking response and the browser posts it back to the LMS
-     #go=<ticket>   a student (or teacher) opening that assignment: sign in, then on to the course with the
-                    assignment open; a student not in the class yet is sent to join it first
-   An LMS often shows tools in a frame where sign-in cannot be remembered, so the page offers a new tab. */
+/* Arriving from Canvas or Schoology (teach/lti.html, teacher redesign page 20 option A). The Worker checked the
+   LMS launch and put a signed, 30-minute ticket in this page's fragment, plus the LMS's name when it knows it:
+     #dl=<ticket>&lms=Canvas  a teacher adding LevlPrep work to an LMS assignment: sign in, pick the class (buttons)
+                              and the assignment (one list), Add it; the Worker signs the deep-linking response and
+                              the browser posts it back to the LMS
+     #go=<ticket>&lms=Canvas  a student (or teacher) opening that assignment: sign in, then on to the course with the
+                              assignment open; a student not in the class yet is sent to join it first
+   Inside an LMS frame the site menu and footer are hidden and sign-in screens offer a new tab, since browsers may
+   not keep a sign-in inside a frame. */
 (function(){
   'use strict';
   var API = 'https://api.levlprep.com'; // site-config:API_URL
   var M = window.LevlClassModel;
   var app = document.getElementById('ltApp');
+  var KIND = { practice: 'Practice', review: 'Review', mastery: 'Mastery', exam: 'Practice exam', frq: 'Free response' };
   function A(){ return window.StudyHubAccount; }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); }
-  function card(html){ app.innerHTML = '<div class="lv-card">' + html + '</div>'; }
   var framed = false; try{ framed = window.top !== window.self; }catch(e){ framed = true; }
-  var newTab = framed ? '<p class="lv-mut" style="margin-top:14px">Sign-in not sticking? <a href="' + esc(location.href) + '" target="_blank" rel="noopener">Open this in a new tab</a>.</p>' : '';
+  if(framed) document.documentElement.classList.add('lt-framed');
+  var LMS = ((location.hash.match(/[#&]lms=(Canvas|Schoology)/) || [])[1]) || '';
+  var IN = LMS || 'your LMS';
+  var newTab = framed ? '<p class="sm">Sign-in not sticking inside ' + esc(IN) + '? <a href="' + esc(location.href) + '" target="_blank" rel="noopener">Open in a new tab</a></p>' : '';
 
+  function card(kk, h, s, btns, extra){
+    app.innerHTML = '<div class="cd">' + (kk ? '<p class="kk">' + kk + '</p>' : '') + '<h1>' + h + '</h1>' + (s ? '<p class="s">' + s + '</p>' : '') +
+      (btns ? '<div class="bts">' + btns + '</div>' : '') + (extra || '') + '</div>';
+  }
   function api(path, body){
     return A().accessToken().then(function(t){
       return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t }, body: JSON.stringify(body) });
     }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(b){ if(!r.ok) throw b; return b; }); });
   }
-  function signIn(what){
-    card('<p class="lv-kick">LevlPrep</p><h1 class="lv-h2">Sign in to <span>' + esc(what) + '</span></h1><p class="lv-mut">Use the same LevlPrep account you use for this class.</p><p style="margin-top:14px"><button type="button" class="lv-btn is-accent" id="ltIn">Sign in</button></p>' + newTab);
+  function signIn(teacher){
+    card('LevlPrep', teacher ? 'Sign in to add LevlPrep work' : 'Sign in to open your assignment',
+      teacher ? 'Use the LevlPrep account your classes are on.' : 'Use the LevlPrep account you use for this class.',
+      '<button type="button" class="bt pri" id="ltIn">Sign in</button>', newTab);
     document.getElementById('ltIn').onclick = function(){ A().openAuthModal(); };
   }
-  function fail(e){ card('<h1 class="lv-h2">That did not <span>work</span></h1><p class="lv-mut">' + esc((e && e.error) || 'Try again from your LMS.') + '</p>' + newTab); }
+  function fail(e){
+    card('LevlPrep', 'That didn&rsquo;t work', esc((e && e.error) || 'Something went wrong.'), '',
+      '<p class="sm">Close this and open it from ' + esc(IN) + ' again.' + (framed ? ' Or <a href="' + esc(location.href) + '" target="_blank" rel="noopener">open it in a new tab</a>.' : '') + '</p>' +
+      '<p class="sm">Still stuck? Email <a href="mailto:hello@levlprep.com">hello@levlprep.com</a>.</p>');
+  }
+  function day(ms){ return new Date(ms).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }); }
+  function meta(a){
+    var s = a.spec || {}, c = s.controls || {}, out = [KIND[a.kind] || 'Assignment'];
+    if(a.kind === 'practice' && s.count) out.push(Number(s.count) + ' questions');
+    if(a.kind === 'mastery') out.push('to ' + Math.round((s.target || 0.8) * 100) + '% on each topic');
+    if(c.timeLimit) out.push(Number(c.timeLimit) + ' min');
+    out.push(a.due_at ? 'Due ' + day(Date.parse(a.due_at)) : 'No due date');
+    return out.join(' &middot; ');
+  }
+  function gb(a){
+    return a.required ? '<b>Required:</b> you send scores out of 100 from its page in LevlPrep, for students who open it from ' + esc(IN) + '.'
+      : '<b>Optional:</b> LevlPrep won&rsquo;t send scores for it.';
+  }
 
   function pick(ticket){
+    var who = A().user && A().user(), email = who && who.email;
     A().rpcData('teach_my_classes', {}).then(function(list){
       list = (list || []).filter(function(c){ return !c.archived; });
-      if(!list.length){ card('<h1 class="lv-h2">Make a class <span>first</span></h1><p class="lv-mut">You need a LevlPrep class with an assignment in it. <a href="/teach/" target="_blank" rel="noopener">Open the teacher pages</a>, then start again from your LMS.</p>'); return; }
-      card('<p class="lv-kick">Add to your LMS</p><h1 class="lv-h2">Which <span>assignment?</span></h1>' +
-        '<label class="lv-field"><span>Class</span><select class="lv-in" id="ltClass">' + list.map(function(c){ return '<option value="' + esc(c.id) + '">' + esc(c.name + ' · ' + ((M.COURSES[c.course] || {}).name || c.course)) + '</option>'; }).join('') + '</select></label>' +
-        '<label class="lv-field"><span>Assignment</span><select class="lv-in" id="ltA"><option>Loading…</option></select></label>' +
-        '<p class="lv-mut">Required assignments get a gradebook column; you send grades from the assignment’s page in LevlPrep.</p>' +
-        '<p style="margin-top:14px"><button type="button" class="lv-btn is-accent" id="ltGo">Add it</button></p><p class="lv-msg" id="ltMsg" role="status" aria-live="polite"></p>');
+      if(!list.length){
+        card('One step first', 'Make a LevlPrep class', 'You need a LevlPrep class with an assignment in it. Then start again from ' + esc(IN) + '.',
+          '<a class="bt pri" href="/teach/" target="_blank" rel="noopener">Open the teacher pages</a>');
+        return;
+      }
+      var cls = list[0].id, sel = null, as = [];
+      var head = '<div class="who"><span>Signed in as <b>' + esc(email || 'you') + '</b></span><button type="button" id="ltSwitch">Not you? Switch</button></div>';
+      var draw = function(){
+        var rows = as.length ? as.map(function(a){
+          return '<label class="ar' + (a.id === sel ? ' on' : '') + '"><input type="radio" name="ltA" value="' + esc(a.id) + '"' + (a.id === sel ? ' checked' : '') + '><span class="rd"></span>' +
+            '<div><b>' + esc(a.title) + '</b><small>' + meta(a) + '</small></div>' + (a.required ? '<span class="tg req">Required</span>' : '<span class="tg opt">Optional</span>') + '</label>';
+        }).join('') : '<p class="s">No assignments in this class yet. Pick another class, or <a href="/teach/" target="_blank" rel="noopener">make an assignment</a> first.</p>';
+        var a = as.filter(function(x){ return x.id === sel; })[0];
+        app.innerHTML = head + '<div class="cd"><p class="kk">Add to ' + esc(IN) + '</p><h1>Which assignment?</h1>' +
+          (list.length > 1 ? '<div class="pills">' + list.map(function(c){ return '<button type="button" data-cls="' + esc(c.id) + '"' + (c.id === cls ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + esc(c.name + ' · ' + ((M.COURSES[c.course] || {}).name || c.course)) + '</button>'; }).join('') + '</div>'
+            : '<p class="s">' + esc(list[0].name + ' · ' + ((M.COURSES[list[0].course] || {}).name || list[0].course)) + '</p>') +
+          '<div role="radiogroup" aria-label="Assignments">' + rows + '</div>' +
+          (as.length ? '<div class="bar"><p>' + (a ? gb(a) : 'Pick the assignment students should get.') + '</p><button type="button" class="bt pri" id="ltGo"' + (a ? '' : ' disabled') + '>Add it</button></div>' +
+            '<p class="lv-msg" id="ltMsg" role="status" aria-live="polite"></p><p class="sm">Then set the due date and press Save in ' + esc(IN) + '.</p>' : '') + '</div>';
+        document.getElementById('ltSwitch').onclick = function(){ A().openAuthModal(); };
+        app.querySelectorAll('[data-cls]').forEach(function(b){ b.onclick = function(){ cls = b.getAttribute('data-cls'); load(); }; });
+        app.querySelectorAll('input[name="ltA"]').forEach(function(r){ r.onchange = function(){ sel = r.value; draw(); var f = app.querySelector('input[name="ltA"]:checked'); if(f) f.focus(); }; });
+        var go = document.getElementById('ltGo');
+        if(go) go.onclick = function(){
+          if(!sel) return;
+          go.disabled = true; go.textContent = 'Sending it to ' + IN + '…';
+          api('/lti/deeplink', { ticket: ticket, class: cls, assignment: sel }).then(function(r){ location.href = r.go; }, fail);
+        };
+      };
       var load = function(){
-        var sel = document.getElementById('ltA');
-        A().rpcData('teach_class_report', { p_class: document.getElementById('ltClass').value }).then(function(rep){
-          var as = (rep && rep.assignments) || [];
-          sel.innerHTML = as.length ? as.map(function(a){ return '<option value="' + esc(a.id) + '">' + esc(a.title + (a.required ? '' : ' (optional)')) + '</option>'; }).join('') : '<option value="">No assignments in this class yet</option>';
-        });
+        sel = null; as = []; app.innerHTML = head + '<div class="cd"><p class="s">Loading&hellip;</p></div>';
+        A().rpcData('teach_class_report', { p_class: cls }).then(function(rep){ as = (rep && rep.assignments) || []; sel = as.length ? as[0].id : null; draw(); }, fail);
       };
-      document.getElementById('ltClass').onchange = load; load();
-      document.getElementById('ltGo').onclick = function(){
-        var a = document.getElementById('ltA').value, m = document.getElementById('ltMsg');
-        if(!a){ m.textContent = 'Pick an assignment.'; return; }
-        this.disabled = true; m.textContent = 'Sending it to your LMS…';
-        api('/lti/deeplink', { ticket: ticket, class: document.getElementById('ltClass').value, assignment: a }).then(function(r){ location.href = r.go; }, fail);
-      };
+      load();
     }, fail);
   }
 
   function go(ticket){
-    card('<p class="lv-mut">Opening your assignment…</p>');
+    card('', 'Opening your assignment&hellip;', '', '');
     api('/lti/bind', { ticket: ticket }).then(function(r){
       if(r.url || r.teacher){ location.href = r.url || r.teacher; return; }
       if(r.join){
-        card('<p class="lv-kick">One step first</p><h1 class="lv-h2">Join your teacher’s <span>class</span></h1><p class="lv-mut">Your LevlPrep work reaches your teacher once you are in the class. The join page shows what your teacher will see.</p>' +
-          '<p style="margin-top:14px"><a class="lv-btn is-accent" href="/join.html?c=' + encodeURIComponent(r.join) + '">Join the class</a></p><p class="lv-mut">Then open the assignment from your LMS again.</p>');
+        card('One step first', 'Join your teacher&rsquo;s class', 'Your work reaches your teacher once you are in the class. The join page shows what your teacher will see.',
+          '<a class="bt pri" href="/join.html?c=' + encodeURIComponent(r.join) + '">Join the class</a>', '<p class="sm">Then open the assignment from ' + esc(IN) + ' again.</p>');
       }
     }, fail);
   }
 
   function boot(){
     var h = location.hash, dl = (h.match(/[#&]dl=([^&]+)/) || [])[1], gt = (h.match(/[#&]go=([^&]+)/) || [])[1];
-    if(!dl && !gt){ card('<h1 class="lv-h2">Open this from your <span>LMS</span></h1><p class="lv-mut">This page is where Canvas or Schoology sends you. Admins: <a href="/teach/lms.html">setup guide</a>.</p>'); return; }
+    if(!dl && !gt){ card('LevlPrep', 'Open this from Canvas or Schoology', 'This page is where your LMS sends you. School admins: <a href="/teach/lms.html">setup guide</a>.', ''); return; }
     if(!A() || !A().onAuthChange){ fail({ error: 'Sign-in is not available right now.' }); return; }
-    var done = false;
+    var seen = null;
     A().onAuthChange(function(u){
-      if(!u){ signIn(dl ? 'add LevlPrep work' : 'open your assignment'); return; }
-      if(done) return; done = true;
+      if(!u){ seen = null; signIn(!!dl); return; }
+      var id = u.id || (u.user && u.user.id) || 'x';
+      if(seen === id) return; seen = id;
       if(dl) pick(decodeURIComponent(dl)); else go(decodeURIComponent(gt));
     });
   }

@@ -1,0 +1,218 @@
+{
+ "id": "frq-heritability-gwas-carp",
+ "type": "problem",
+ "points": 10,
+ "title": "Breeding heavier carp",
+ "units": [
+  "population-quantitative"
+ ],
+ "topics": [
+  "quantitative-traits",
+  "heritability-gwas"
+ ],
+ "practices": [
+  "1",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Body weight in two carp lines",
+  "invented": true,
+  "text": "Two true-breeding lines of carp and their crosses were raised together in one pond and weighed at the same age.",
+  "table": {
+   "caption": "Body weight in grams (invented data for practice)",
+   "cols": [
+    "Group",
+    "Mean",
+    "Variance"
+   ],
+   "rows": [
+    [
+     "Line 1",
+     "240",
+     "380"
+    ],
+    [
+     "Line 2",
+     "360",
+     "420"
+    ],
+    [
+     "F<sub>1</sub>",
+     "300",
+     "400"
+    ],
+    [
+     "F<sub>2</sub>",
+     "300",
+     "1,000"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Estimate the environmental variance from the three uniform groups, then the genetic variance in the F<sub>2</sub>.",
+   "rubric": [
+    {
+     "point": "$V_E$ = 400, the average of 380, 420 and 400.",
+     "accept": [
+      "1,200 / 3"
+     ]
+    },
+    {
+     "point": "$V_G$ = 1,000 − 400 = 600.",
+     "accept": [
+      "a subtraction that follows from the $V_E$ shown"
+     ]
+    }
+   ],
+   "sample": "$V_E = \\frac{380 + 420 + 400}{3} = 400$. $V_G = V_P - V_E = 1000 - 400 = 600$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       1000,
+       {
+        "fn": "mean",
+        "args": [
+         [
+          380,
+          420,
+          400
+         ]
+        ]
+       }
+      ]
+     },
+     "tol": 2
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 1,
+   "prompt": "Why does the F<sub>1</sub> vary as little as the parent lines, while the F<sub>2</sub> varies more?",
+   "rubric": [
+    {
+     "point": "All F<sub>1</sub> fish have the same heterozygous genotype, so they differ only through the environment; F<sub>2</sub> fish have many genotypes.",
+     "accept": [
+      "\"alleles segregate and recombine in the F<sub>1</sub> gametes\""
+     ]
+    }
+   ],
+   "sample": "Each parent line makes one kind of gamete, so every F<sub>1</sub> fish has the same genotype and differs from the others only through the environment. In the F<sub>1</sub> gametes the alleles are sorted into many combinations, so F<sub>2</sub> fish differ in genotype as well."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "What is the broad-sense heritability of body weight in this F<sub>2</sub>?",
+   "rubric": [
+    {
+     "point": "$H^2$ = 600/1,000 = 0.60.",
+     "accept": [
+      "60%"
+     ]
+    }
+   ],
+   "sample": "$H^2 = \\frac{V_G}{V_P} = \\frac{600}{1000} = 0.60$.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "broadH",
+      "args": [
+       600,
+       400
+      ]
+     }
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 3,
+   "prompt": "Of the genetic variance, 450 is additive. F<sub>2</sub> fish that average 340 g are chosen as parents. Give the narrow-sense heritability, the selection differential and the expected mean of their offspring in the same pond.",
+   "rubric": [
+    {
+     "point": "$h^2$ = 450/1,000 = 0.45.",
+     "accept": [
+      "45%"
+     ]
+    },
+    {
+     "point": "$S$ = 340 − 300 = 40 g.",
+     "accept": [
+      "40"
+     ]
+    },
+    {
+     "point": "Offspring mean = 300 + 0.45 × 40 = 318 g.",
+     "accept": [
+      "a response that follows from the values shown, added to 300"
+     ]
+    }
+   ],
+   "sample": "$h^2 = \\frac{450}{1000} = 0.45$. $S = 340 - 300 = 40$ g. $R = 0.45 \\times 40 = 18$ g, so the offspring should average $300 + 18 = 318$ g.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "add",
+      "args": [
+       300,
+       {
+        "fn": "response",
+        "args": [
+         0.45,
+         40
+        ]
+       }
+      ]
+     },
+     "unit": "g",
+     "tol": 1
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 1,
+   "prompt": "A SNP on chromosome 11 shows a strong association with body weight in this F<sub>2</sub>. A colleague says, \"That SNP makes the fish heavier.\" Correct the statement.",
+   "rubric": [
+    {
+     "point": "The SNP marks a region linked to weight; the causal variant may be a neighbor that is inherited with it.",
+     "accept": [
+      "\"association is not proof of cause\"",
+      "\"linkage disequilibrium\""
+     ]
+    }
+   ],
+   "sample": "The association shows that a variant affecting weight lies in this region. The SNP may be only a marker that is inherited together with it. More work is needed to find the causal variant."
+  },
+  {
+   "label": "f",
+   "points": 2,
+   "prompt": "The same F<sub>2</sub> is split at random into two ponds. Fish in the second pond average 40 g less. Someone concludes, \"Weight is 60% heritable, so the fish in the second pond have worse genes.\" Give two errors in this reasoning.",
+   "rubric": [
+    {
+     "point": "Heritability describes variance within a group in one environment; it says nothing about the cause of a difference between groups.",
+     "accept": [
+      "\"0.60 applies to the first pond only\""
+     ]
+    },
+    {
+     "point": "The fish were split at random, so both groups have the same alleles on average, and the difference comes from the ponds.",
+     "accept": [
+      "\"the difference is environmental\""
+     ]
+    }
+   ],
+   "sample": "First, 0.60 is the genetic share of the variance among fish raised in one pond. It cannot tell why two groups have different means. Second, the fish were divided at random, so the two groups have nearly the same allele frequencies. The 40 g must come from conditions in the second pond, such as food, crowding or temperature."
+  }
+ ]
+}

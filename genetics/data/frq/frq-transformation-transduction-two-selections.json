@@ -1,0 +1,260 @@
+{
+ "id": "frq-transformation-transduction-two-selections",
+ "type": "problem",
+ "points": 10,
+ "title": "Three close genes, two selections and one distant gene",
+ "units": [
+  "bacteria-phage"
+ ],
+ "topics": [
+  "transformation-transduction",
+  "interrupted-mating",
+  "bacterial-mutants"
+ ],
+ "practices": [
+  "2",
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "The same DNA, selected in two ways",
+  "invented": true,
+  "text": "A bacterium from a salt marsh takes up free DNA. The donor is Pdx<sup>+</sup> Ura<sup>+</sup> Nal<sup>R</sup>. The recipient is Pdx<sup>−</sup> Ura<sup>−</sup> Nal<sup>S</sup>: it needs the vitamin pyridoxine and uracil, and nalidixic acid stops it. The genes are <i>pdx</i>, <i>ura</i> and <i>nal</i>. The recipient got so little DNA that a cell almost never took up two pieces. In experiment 1, colonies were selected for the donor allele of <i>pdx</i> alone. In experiment 2, they were selected for the donor allele of <i>nal</i> alone. Each colony was then tested for the other two genes.",
+  "table": {
+   "caption": "400 colonies from each experiment; D is the donor allele and R the recipient allele (invented data for practice)",
+   "cols": [
+    "Exp.",
+    "<i>pdx</i>",
+    "<i>nal</i>",
+    "<i>ura</i>",
+    "Colonies"
+   ],
+   "rows": [
+    [
+     "1",
+     "D",
+     "D",
+     "D",
+     "146"
+    ],
+    [
+     "1",
+     "D",
+     "D",
+     "R",
+     "138"
+    ],
+    [
+     "1",
+     "D",
+     "R",
+     "D",
+     "4"
+    ],
+    [
+     "1",
+     "D",
+     "R",
+     "R",
+     "112"
+    ],
+    [
+     "2",
+     "D",
+     "D",
+     "D",
+     "144"
+    ],
+    [
+     "2",
+     "D",
+     "D",
+     "R",
+     "136"
+    ],
+    [
+     "2",
+     "R",
+     "D",
+     "D",
+     "78"
+    ],
+    [
+     "2",
+     "R",
+     "D",
+     "R",
+     "42"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Minimal medium with glucose is the base. For each experiment, say which of pyridoxine, uracil and nalidixic acid you add, so that only the named gene is selected.",
+   "rubric": [
+    {
+     "point": "Experiment 1: add uracil. Leave out pyridoxine and nalidixic acid.",
+     "accept": [
+      "minimal medium with uracil only"
+     ]
+    },
+    {
+     "point": "Experiment 2: add pyridoxine, uracil and nalidixic acid.",
+     "accept": [
+      "complete medium with nalidixic acid"
+     ]
+    }
+   ],
+   "sample": "Experiment 1 must stop Pdx<sup>−</sup> cells and no others, so pyridoxine is left out. Uracil is added so that Ura<sup>−</sup> colonies can grow, and there is no drug, so that Nal<sup>S</sup> colonies can grow. Experiment 2 must stop Nal<sup>S</sup> cells and no others. It has nalidixic acid, and both pyridoxine and uracil, so that Pdx<sup>−</sup> and Ura<sup>−</sup> colonies can grow."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which gene is in the middle? Use one class of experiment 1, and count the crossovers that it needs.",
+   "rubric": [
+    {
+     "point": "The rarest class, with 4 colonies, has the donor alleles of <i>pdx</i> and <i>ura</i> and the recipient allele of <i>nal</i>. So <i>nal</i> is in the middle: <i>pdx</i>, <i>nal</i>, <i>ura</i>.",
+     "accept": [
+      "<i>ura</i>, <i>nal</i>, <i>pdx</i>"
+     ]
+    },
+    {
+     "point": "With this order the class needs four crossovers, and each of the other classes needs two.",
+     "accept": [
+      "two extra crossovers are needed to keep the recipient's middle allele"
+     ]
+    }
+   ],
+   "sample": "Only 4 of 400 colonies have the donor alleles of <i>pdx</i> and <i>ura</i> but the recipient allele of <i>nal</i>. If <i>nal</i> lies between the other two, this class needs four crossovers: one on each outer side, and one on each side of <i>nal</i>. The other three classes need two. So the order is <i>pdx</i>, <i>nal</i>, <i>ura</i>."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A student looks at experiment 2 and says: \"The class with 42 colonies is the smallest, so it must need four crossovers.\" Explain why this is wrong, and why experiment 2 has no very rare class.",
+   "rubric": [
+    {
+     "point": "The class with 42 colonies needs two crossovers: one between <i>pdx</i> and <i>nal</i>, and one between <i>nal</i> and <i>ura</i>.",
+     "accept": [
+      "only <i>nal</i> is swapped in, by one crossover on each side"
+     ]
+    },
+    {
+     "point": "Experiment 2 selects the middle gene. Every colony has the donor allele there, so the class that needs four crossovers cannot be among the colonies.",
+     "accept": [
+      "all four classes of experiment 2 can be made with two crossovers"
+     ]
+    }
+   ],
+   "sample": "In the class with 42 colonies only <i>nal</i> comes from the donor. Two crossovers do this, one between <i>pdx</i> and <i>nal</i> and one between <i>nal</i> and <i>ura</i>. Both must fall in short intervals, so the class is the smallest, but it is not very rare. The class that needs four crossovers has the recipient allele of <i>nal</i>. Experiment 2 selects the donor allele of <i>nal</i>, so that class never forms a colony."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "What fraction of the colonies has the donor allele of <i>ura</i> in experiment 1, and what fraction in experiment 2? Do the two values fit your order? (Check your value for experiment 2.)",
+   "rubric": [
+    {
+     "point": "Experiment 1: (146 + 4)/400 = 0.375. Experiment 2: (144 + 78)/400 = 0.555.",
+     "accept": [
+      "37.5% and 55.5%"
+     ]
+    },
+    {
+     "point": "They fit: <i>ura</i> travels with <i>nal</i> more often than with <i>pdx</i>, so <i>ura</i> is closer to <i>nal</i>.",
+     "accept": [
+      "the farther pair has the lower cotransformation frequency"
+     ]
+    }
+   ],
+   "sample": "In experiment 1 the fraction is (146 + 4)/400 = 0.375. In experiment 2 it is (144 + 78)/400 = 0.555. A higher figure means closer. So <i>ura</i> is closer to <i>nal</i> than to <i>pdx</i>, as it should be when <i>nal</i> lies between them.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       222,
+       400
+      ]
+     },
+     "tol": 0.002,
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         144,
+         400
+        ]
+       },
+       "why": "That counts only the colonies with all three donor alleles. Add the class with the donor alleles of <i>nal</i> and <i>ura</i> only."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         150,
+         400
+        ]
+       },
+       "why": "That is experiment 1. The check is for experiment 2."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The donor and recipient also differ at a fourth gene, <i>ara</i>. Not one of the 800 colonies has the donor allele of <i>ara</i>. In a mating, an Hfr strain of this species brings in <i>pdx</i> at 12 minutes and <i>ara</i> at 21 minutes. One minute is about 40 kb here, and the longest pieces of free DNA are about 50 kb. How many kb lie between <i>pdx</i> and <i>ara</i>? Explain why the two never arrive together, and why this does not put them on different chromosomes.",
+   "rubric": [
+    {
+     "point": "Distance: (21 − 12) × 40 = 360 kb, far longer than the longest piece, so no piece carries both genes. Nearly every cell took up only one piece.",
+     "accept": [
+      "360 kb is more than 50 kb"
+     ]
+    },
+    {
+     "point": "The Hfr strain brings in both genes in one transfer, 9 minutes apart, so they are on the same chromosome. Zero means only that they are farther apart than one piece can reach.",
+     "accept": [
+      "mating moves a much longer stretch of DNA than transformation"
+     ]
+    }
+   ],
+   "sample": "The genes are 21 − 12 = 9 minutes apart, and 9 × 40 = 360 kb. The longest piece is about 50 kb, so no piece carries both. A cell would need two separate pieces, and almost no cell took up two. The genes are still on one chromosome: one Hfr strain brings in both on the same thread of DNA. A cotransformation frequency of zero shows a distance longer than one piece, and nothing more.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "sub",
+        "args": [
+         21,
+         12
+        ]
+       },
+       40
+      ]
+     },
+     "unit": "kb",
+     "tol": 1,
+     "mistakes": [
+      {
+       "value": 840,
+       "why": "That is the distance from the starting point of the Hfr strain to <i>ara</i>. Subtract the time of <i>pdx</i> first."
+      },
+      {
+       "value": 480,
+       "why": "That is the distance from the starting point of the Hfr strain to <i>pdx</i>."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

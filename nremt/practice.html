@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{if(localStorage.getItem("nremt_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -115,7 +115,7 @@
         <div id="resumeExamCard" class="resume-exam-card" style="display:none;">
           <div class="resume-exam-text" id="resumeExamText"></div>
           <div class="resume-exam-actions">
-            <button class="primary" id="resumeExamBtn">Resume Exam</button>
+            <button class="primary" id="resumeExamBtn">Resume practice</button>
             <button class="exit-link" id="discardExamBtn">Discard</button>
           </div>
         </div>

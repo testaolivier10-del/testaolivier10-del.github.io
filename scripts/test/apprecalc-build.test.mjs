@@ -80,7 +80,7 @@ test('a published unit builds every page kind, math rendered and graphs plotted,
 test('the free tier is Unit 1 and the algebra chapter, the same in the build and in premium.js', () => {
   assert.deepEqual(FREE_UNITS, ['unit-1']);
   const prem = readFileSync('assets/premium.js', 'utf8');
-  const block = prem.slice(prem.indexOf('    apprecalc: {'), prem.indexOf('  };', prem.indexOf('    apprecalc: {')));
+  const block = prem.slice(prem.indexOf('    apprecalc: {'), prem.indexOf('\n    },', prem.indexOf('    apprecalc: {')));
   assert.match(block, /freeChapters: \['unit-1'\]/);
   assert.doesNotMatch(block, /onSale: false/); // on sale since the owner checklist (spec section 9)
   assert.match(block, /\{ id: 'pcalc-2027', label: 'Through June 30, 2027', price: 25, until: '2027-06-30' \}/);
@@ -197,6 +197,7 @@ test('FRQ pages: the four types in exam order, 6 points, the calculator flag by 
   assert.ok(!page.includes(one.parts[3].sample.slice(0, 50)), 'the sample answer is not in the page HTML');
   for (const p of ['precalculus/frq/frq-placeholder-symbolic.html', `precalculus/lessons/${T}.html`, `precalculus/notes/${T}.html`, 'precalculus/unit-sheets/unit-3.html']) {
     const h = readFileSync(join(root, p), 'utf8');
+    if (String(p).includes('lessons/')) { assert.doesNotMatch(h, /classroom\.google\.com\/share/, `${p}: no share row on lesson steps (owner 2026-11-24)`); continue; }
     const gc = h.match(/href="(https:\/\/classroom\.google\.com\/share\?url=[^"]+)"/);
     assert.ok(gc, `${p}: Share to Google Classroom`);
     const u = new URL(gc[1].replace(/&amp;/g, '&'));

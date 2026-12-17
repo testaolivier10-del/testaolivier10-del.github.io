@@ -1,0 +1,894 @@
+{
+ "stimuli": {
+  "phage-genetics-s1": {
+   "kind": "quantitative",
+   "title": "A dilution series of a phage stock",
+   "invented": true,
+   "text": "A stock of a phage that infects a soil bacterium was diluted in steps. From each dilution, 0.1 mL was mixed with host cells and poured on a plate. The plaques were counted the next day.",
+   "table": {
+    "caption": "Plaques from 0.1 mL of each dilution (invented data for practice)",
+    "cols": [
+     "Dilution",
+     "Plaques"
+    ],
+    "rows": [
+     [
+      "10<sup>−5</sup>",
+      "too many to count: the lawn is almost gone"
+     ],
+     [
+      "10<sup>−6</sup>",
+      "about 400, many of them touching"
+     ],
+     [
+      "10<sup>−7</sup>",
+      "43"
+     ],
+     [
+      "10<sup>−8</sup>",
+      "5"
+     ]
+    ]
+   }
+  },
+  "phage-genetics-s2": {
+   "kind": "quantitative",
+   "title": "One cross, two hosts",
+   "invented": true,
+   "text": "Mutants <i>c11</i>, <i>c27</i> and <i>c40</i> of a phage form plaques on host strain W and none on host strain X. The wild type forms plaques on both. In each cross, cells of strain W were infected with two mutants at once, about 5 phages of each for every cell. The progeny were diluted, and 0.1 mL was plated on each host. Each mutant was also plated alone on strain X.",
+   "table": {
+    "caption": "Plaques from 0.1 mL (invented data for practice)",
+    "cols": [
+     "Phages plated",
+     "Host",
+     "Dilution",
+     "Plaques"
+    ],
+    "rows": [
+     [
+      "progeny of <i>c11</i> × <i>c27</i>",
+      "W",
+      "10<sup>−6</sup>",
+      "150"
+     ],
+     [
+      "progeny of <i>c11</i> × <i>c27</i>",
+      "X",
+      "10<sup>−3</sup>",
+      "60"
+     ],
+     [
+      "progeny of <i>c11</i> × <i>c40</i>",
+      "W",
+      "10<sup>−6</sup>",
+      "200"
+     ],
+     [
+      "progeny of <i>c11</i> × <i>c40</i>",
+      "X",
+      "10<sup>−2</sup>",
+      "50"
+     ],
+     [
+      "<i>c11</i>, <i>c27</i> or <i>c40</i> alone",
+      "X",
+      "10<sup>−1</sup>",
+      "0"
+     ]
+    ]
+   }
+  },
+  "phage-genetics-s3": {
+   "kind": "quantitative",
+   "title": "Do the cells burst?",
+   "invented": true,
+   "text": "Five mutants of a phage, each with one mutation, cannot grow in host strain X. Cells of strain X were infected with two mutants at once, about 5 phages of each for every cell, and followed for one round of infection. A plus sign means that most cells burst and released phages. A minus sign means that almost none did.",
+   "table": {
+    "caption": "Strain X infected with two mutants at once (invented data for practice)",
+    "cols": [
+     "",
+     "<i>m1</i>",
+     "<i>m2</i>",
+     "<i>m3</i>",
+     "<i>m4</i>",
+     "<i>m5</i>"
+    ],
+    "rows": [
+     [
+      "<i>m1</i>",
+      "−",
+      "+",
+      "+",
+      "−",
+      "+"
+     ],
+     [
+      "<i>m2</i>",
+      "+",
+      "−",
+      "+",
+      "+",
+      "−"
+     ],
+     [
+      "<i>m3</i>",
+      "+",
+      "+",
+      "−",
+      "+",
+      "+"
+     ],
+     [
+      "<i>m4</i>",
+      "−",
+      "+",
+      "+",
+      "−",
+      "+"
+     ],
+     [
+      "<i>m5</i>",
+      "+",
+      "−",
+      "+",
+      "+",
+      "−"
+     ]
+    ]
+   }
+  },
+  "phage-genetics-s4": {
+   "kind": "quantitative",
+   "title": "Four kinds of plaque",
+   "invented": true,
+   "text": "A phage of a marine bacterium has two plaque traits. Allele <i>g</i> gives large plaques and <i>g</i><sup>+</sup> small ones. Allele <i>e</i> gives a sharp edge and <i>e</i><sup>+</sup> a fuzzy edge. Cells were infected with equal numbers of <i>g e</i><sup>+</sup> and <i>g</i><sup>+</sup> <i>e</i> phages at once, and 1,000 plaques of the progeny were scored. Crosses with a third gene, <i>o</i>, were scored in the same way: allele <i>o</i> gives a halo around the plaque and <i>o</i><sup>+</sup> none. Their recombination frequencies were 9% for <i>e</i> and <i>o</i>, and 23% for <i>g</i> and <i>o</i>.",
+   "table": {
+    "caption": "1,000 progeny plaques of the cross <i>g e</i><sup>+</sup> × <i>g</i><sup>+</sup> <i>e</i> (invented data for practice)",
+    "cols": [
+     "Plaque size",
+     "Plaque edge",
+     "Plaques"
+    ],
+    "rows": [
+     [
+      "large",
+      "fuzzy",
+      "418"
+     ],
+     [
+      "small",
+      "sharp",
+      "422"
+     ],
+     [
+      "large",
+      "sharp",
+      "78"
+     ],
+     [
+      "small",
+      "fuzzy",
+      "82"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-phage-genetics-1",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "phage-genetics-s1",
+   "q": "Which plate gives the best estimate of the titer?",
+   "options": [
+    "The 10<sup>−5</sup> plate: almost the whole lawn was killed",
+    "The 10<sup>−6</sup> plate: it has the largest number of plaques",
+    "The 10<sup>−7</sup> plate: 43 plaques, all separate",
+    "The 10<sup>−8</sup> plate: it was diluted the most, so it is the most exact"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A count is trusted when the plaques are separate and there are enough of them, about 30 to 300. Only the plate with 43 fits.",
+    "options": [
+     "Nothing can be counted there. The plaques have run together.",
+     "Plaques that touch are counted as one, so this plate gives too low a figure.",
+     "Right: separate plaques, and enough of them that chance matters little.",
+     "More dilution means fewer plaques, and 5 is too few. One plaque more or less would change the result by a fifth."
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-2",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "phage-genetics-s1",
+   "q": "How many plaque-forming phages are in each mL of the stock? Use the best plate.",
+   "why": {
+    "correct": "The plate with 43 plaques got 0.1 mL of the 10<sup>−7</sup> dilution: $\\frac{43}{10^{-7} \\times 0.1} = 4.3 \\times 10^{9}$ phages per mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "titer",
+     "args": [
+      43,
+      1e-07,
+      0.1
+     ]
+    },
+    "unit": "phages/mL",
+    "mistakes": [
+     {
+      "value": 430000000.0,
+      "why": "You corrected for the dilution and not for the volume. Only 0.1 mL was plated, so divide by 0.1 as well."
+     },
+     {
+      "from": {
+       "fn": "titer",
+       "args": [
+        5,
+        1e-08,
+        0.1
+       ]
+      },
+      "why": "This uses the plate with 5 plaques. Five is too few to trust. Use the plate with 43."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-3",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "phage-genetics-s1",
+   "q": "You add 0.5 mL of the undiluted stock to 10 mL of a culture with 4.3 × 10<sup>7</sup> cells in each mL. What is the multiplicity of infection?",
+   "why": {
+    "correct": "Phages: $0.5 \\times 4.3 \\times 10^{9} = 2.15 \\times 10^{9}$. Cells: $10 \\times 4.3 \\times 10^{7} = 4.3 \\times 10^{8}$. So $\\frac{2.15 \\times 10^{9}}{4.3 \\times 10^{8}} = 5$ phages for each cell."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        0.5,
+        {
+         "fn": "titer",
+         "args": [
+          43,
+          1e-07,
+          0.1
+         ]
+        }
+       ]
+      },
+      {
+       "fn": "mul",
+       "args": [
+        10,
+        43000000.0
+       ]
+      }
+     ]
+    },
+    "unit": "phages per cell",
+    "mistakes": [
+     {
+      "value": 100,
+      "why": "You divided phages per mL by cells per mL. The volumes differ: 0.5 mL of stock went into 10 mL of culture."
+     },
+     {
+      "value": 0.2,
+      "why": "This is cells for each phage. The MOI is phages divided by cells."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-4",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "phage-genetics-s1",
+   "q": "In another tube the multiplicity of infection is 3. What fraction of the cells gets no phage at all?",
+   "why": {
+    "correct": "Phages meet cells by chance, so use the Poisson rule for no phage: $e^{-3} = 0.0498$. About 1 cell in 20 is not infected."
+   },
+   "numeric": {
+    "from": {
+     "fn": "poisson",
+     "args": [
+      0,
+      3
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "An MOI of 3 is an average. Chance leaves some cells with no phage: use e to the power of minus the MOI."
+     },
+     {
+      "value": 0.3333,
+      "why": "One over the MOI is not the rule. The share with no phage is e to the power of minus 3."
+     },
+     {
+      "from": {
+       "fn": "poisson",
+       "args": [
+        1,
+        3
+       ]
+      },
+      "why": "This is the share of cells with exactly one phage. For none, the rule gives e to the power of minus 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-5",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "phage-genetics-s2",
+   "q": "How many progeny phages of all kinds are in each mL after the cross of <i>c11</i> and <i>c27</i>?",
+   "why": {
+    "correct": "Every phage forms a plaque on strain W, so use that plate: $\\frac{150}{10^{-6} \\times 0.1} = 1.5 \\times 10^{9}$ per mL."
+   },
+   "numeric": {
+    "from": {
+     "fn": "titer",
+     "args": [
+      150,
+      1e-06,
+      0.1
+     ]
+    },
+    "unit": "phages/mL",
+    "mistakes": [
+     {
+      "value": 150000000.0,
+      "why": "You left out the volume. Only 0.1 mL was plated, so divide by 0.1 as well."
+     },
+     {
+      "from": {
+       "fn": "titer",
+       "args": [
+        60,
+        0.001,
+        0.1
+       ]
+      },
+      "why": "This is the plate on strain X, which shows only wild-type phages. All the progeny form plaques on strain W."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-6",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 3,
+   "stimulus": "phage-genetics-s2",
+   "q": "What is the recombination frequency between <i>c11</i> and <i>c27</i>, in percent?",
+   "why": {
+    "correct": "Wild type: $\\frac{60}{10^{-3} \\times 0.1} = 6 \\times 10^{5}$ per mL. All progeny: $1.5 \\times 10^{9}$ per mL. Double the wild type for the double mutants that strain X does not show: $\\frac{2 \\times 6 \\times 10^{5}}{1.5 \\times 10^{9}} = 8 \\times 10^{-4}$, which is 0.08%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "phageRf",
+       "args": [
+        {
+         "fn": "titer",
+         "args": [
+          60,
+          0.001,
+          0.1
+         ]
+        },
+        {
+         "fn": "titer",
+         "args": [
+          150,
+          1e-06,
+          0.1
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "mistakes": [
+     {
+      "value": 0.04,
+      "why": "This counts only the wild-type recombinants. Each crossover also makes a double mutant that strain X does not show, so multiply by 2."
+     },
+     {
+      "value": 80,
+      "why": "You divided the raw counts. The plates come from different dilutions, so turn each count into phages per mL first."
+     },
+     {
+      "value": 0.0008,
+      "why": "This is the frequency as a fraction. The question asks for percent: multiply by 100."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-7",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "phage-genetics-s2",
+   "q": "Why is the number of wild-type phages multiplied by 2?",
+   "options": [
+    "Each cell was infected by two kinds of phage",
+    "Each crossover also makes a double mutant, which strain X does not show",
+    "Half of the wild-type phages that land on strain X fail to form a plaque",
+    "Strain W shows each recombinant twice, once for each parent"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A crossover between the two sites gives a wild-type phage and a phage with both mutations. They are equally common, and only the first forms plaques on strain X.",
+    "options": [
+     "True, and it is why a cross can happen. It does not explain the factor of 2.",
+     "Right: the plate on strain X shows one half of the recombinants.",
+     "Nothing in the data says so. A wild-type phage forms a plaque on either host.",
+     "One phage gives one plaque on strain W, whatever its type."
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-8",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "phage-genetics-s2",
+   "q": "What do the two crosses show about the three mutation sites?",
+   "options": [
+    "<i>c40</i> is closer to <i>c11</i> than <i>c27</i> is",
+    "<i>c40</i> lies between <i>c11</i> and <i>c27</i>",
+    "<i>c40</i> and <i>c11</i> are at the same site",
+    "<i>c27</i> is closer to <i>c11</i> than <i>c40</i> is"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Second cross: wild type $\\frac{50}{10^{-2} \\times 0.1} = 5 \\times 10^{4}$ per mL, all progeny $2 \\times 10^{9}$ per mL, so $\\frac{2 \\times 5 \\times 10^{4}}{2 \\times 10^{9}} = 0.005\\%$. That is far below the 0.08% of the first cross.",
+    "options": [
+     "Right: 0.005% against 0.08%.",
+     "It may, or it may lie on the other side of <i>c11</i>. A cross of <i>c27</i> and <i>c40</i> would decide.",
+     "Then no wild-type recombinants could form. There were 50 plaques on strain X.",
+     "The counts of 60 and 50 look alike, but the second plate got ten times more of the progeny."
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-9",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "phage-genetics-s2",
+   "q": "What is the job of the last row, each mutant plated alone on strain X?",
+   "options": [
+    "It gives the total number of phages in each mutant stock",
+    "It shows that the two mutations of each cross are in different genes",
+    "It shows that strain X resists infection by this phage",
+    "It shows that wild-type plaques do not come from a mutant that changed back"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "A mutation can be undone by a new mutation. If that were common, a mutant alone would give plaques on strain X. It gave none, so the wild-type phages of the crosses are recombinants.",
+    "options": [
+     "Strain X shows no mutant phages. A total needs strain W.",
+     "One mutant alone cannot test that. It takes two mutants in the same cell.",
+     "The wild type forms plaques on strain X, so it can be infected.",
+     "Right: it is the control for new mutations."
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-10",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "phage-genetics-s3",
+   "q": "In how many different genes do the five mutations lie?",
+   "options": [
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A minus sign means that both mutants lack the same product. <i>m1</i> and <i>m4</i> share a gene. <i>m2</i> and <i>m5</i> share another. <i>m3</i> complements all four, so it is in a third.",
+    "options": [
+     "<i>m3</i> gives a plus sign with every other mutant, so it needs a gene of its own.",
+     "Right: <i>m1</i> with <i>m4</i>, <i>m2</i> with <i>m5</i>, and <i>m3</i> alone.",
+     "That would need one more pair with a plus sign. <i>m1</i> and <i>m4</i> fail together, and so do <i>m2</i> and <i>m5</i>.",
+     "Then every pair of different mutants would give a plus sign."
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-11",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "phage-genetics-s3",
+   "q": "A new mutant with one mutation, <i>m6</i>, gives a minus sign with <i>m2</i>. Predict its results with <i>m1</i>, <i>m3</i> and <i>m5</i>.",
+   "options": [
+    "minus with <i>m1</i>, plus with <i>m3</i>, minus with <i>m5</i>",
+    "plus with <i>m1</i>, minus with <i>m3</i>, minus with <i>m5</i>",
+    "plus with <i>m1</i>, plus with <i>m3</i>, minus with <i>m5</i>",
+    "plus with <i>m1</i>, plus with <i>m3</i>, plus with <i>m5</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "<i>m6</i> is in the gene of <i>m2</i>, and <i>m5</i> is in that gene too. So <i>m6</i> fails with <i>m5</i> and complements the mutants of the other two genes.",
+    "options": [
+     "<i>m1</i> is in another gene than <i>m2</i>, so it supplies what <i>m6</i> lacks.",
+     "<i>m3</i> complements every mutant of the gene of <i>m2</i>.",
+     "Right: it behaves as <i>m2</i> does.",
+     "<i>m5</i> and <i>m2</i> are in the same gene, so <i>m6</i> fails with both."
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-12",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "phage-genetics-s3",
+   "q": "In strain W, a cross of <i>m1</i> and <i>m4</i> gives wild-type progeny at a frequency of 0.3%. Does this contradict their minus sign in the table?",
+   "options": [
+    "Yes: wild-type progeny show that the mutations are in different genes",
+    "Yes: one of the two results is a counting error",
+    "No: complementation in strain W makes the wild-type progeny",
+    "No: two sites in one gene can recombine into a working copy"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The minus sign says that both mutants lack the same product: one gene. The cross says that the two mutations are at different places in that gene, so a crossover between them puts together a copy with neither.",
+    "options": [
+     "Recombination does not need two genes. It needs two sites with room for a crossover between them.",
+     "Both results fit together once you see that the tests ask different questions.",
+     "Complementation shares products and changes no DNA. These progeny are wild type for good.",
+     "Right: same gene, different sites."
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-13",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "phage-genetics-s3",
+   "q": "Cells of strain X that are infected with <i>m1</i> and <i>m2</i> burst. What is true of the phages they release? Select all that apply.",
+   "options": [
+    "Most carry one mutation, as their parents did",
+    "Most are wild type",
+    "Plated on strain X, where each plaque starts from one phage, most form no plaque",
+    "They can no longer form plaques on strain W"
+   ],
+   "correct": [
+    0,
+    2
+   ],
+   "why": {
+    "correct": "The two mutants helped each other with products. Their DNA did not change, so the progeny are again <i>m1</i> phages and <i>m2</i> phages, with a few recombinants.",
+    "options": [
+     "True: complementation leaves the DNA as it was.",
+     "False: only the rare recombinants are wild type.",
+     "True: alone in a cell of strain X, a mutant phage lacks a product again.",
+     "False: nothing changed their growth on strain W."
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-14",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "phage-genetics-s4",
+   "q": "Which plaques come from recombinant phages?",
+   "options": [
+    "Large with a fuzzy edge, and small with a sharp edge",
+    "Large with a sharp edge, and small with a fuzzy edge",
+    "The large plaques, whatever their edge",
+    "The plaques with a sharp edge, whatever their size"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The parents were <i>g e</i><sup>+</sup> (large, fuzzy) and <i>g</i><sup>+</sup> <i>e</i> (small, sharp). The new combinations are <i>g e</i> (large, sharp) and <i>g</i><sup>+</sup> <i>e</i><sup>+</sup> (small, fuzzy). They are also the two rare kinds.",
+    "options": [
+     "These are the two parental types, and the two common kinds.",
+     "Right: 78 and 82 plaques.",
+     "Large plaques come from one parental type and one recombinant type.",
+     "A sharp edge is found in one parental type and one recombinant type."
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-15",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "phage-genetics-s4",
+   "q": "What is the recombination frequency between <i>g</i> and <i>e</i>, in percent?",
+   "why": {
+    "correct": "Both recombinant kinds can be counted here: $\\frac{78 + 82}{1000} = \\frac{160}{1000} = 16\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mapDistance",
+     "args": [
+      {
+       "fn": "add",
+       "args": [
+        78,
+        82
+       ]
+      },
+      1000
+     ]
+    },
+    "unit": "%",
+    "mistakes": [
+     {
+      "value": 32,
+      "why": "Doubling is for crosses where only one recombinant type can be counted. Here both were counted."
+     },
+     {
+      "value": 7.8,
+      "why": "This is one of the two recombinant kinds. Add the other: 78 + 82."
+     },
+     {
+      "value": 84,
+      "why": "These are the parental types. The recombinants are the two rare kinds."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-16",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "phage-genetics-s4",
+   "q": "What is the order of the three genes?",
+   "options": [
+    "<i>g</i>, <i>e</i>, <i>o</i>",
+    "<i>e</i>, <i>g</i>, <i>o</i>",
+    "<i>g</i>, <i>o</i>, <i>e</i>",
+    "The data fit each of the three orders equally well"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The largest frequency, 23% for <i>g</i> and <i>o</i>, marks the two outer genes. So <i>e</i> is in the middle. The sum 16 + 9 = 25 is a little above 23 because double crossovers between the outer genes go unseen.",
+    "options": [
+     "Right: <i>e</i> lies between the other two.",
+     "Then <i>e</i> and <i>o</i> would be the pair that is farthest apart. They are the closest.",
+     "Then <i>g</i> and <i>e</i> would be the pair that is farthest apart, with more than 23%.",
+     "One pair has a clearly larger frequency than the other two, and that fixes the order."
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-17",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "phage-genetics-s4",
+   "q": "Cells are infected with equal numbers of <i>e o</i><sup>+</sup> and <i>e</i><sup>+</sup> <i>o</i> phages, and 2,000 plaques of the progeny are scored. How many do you expect to have a sharp edge and a halo?",
+   "why": {
+    "correct": "Sharp with a halo is <i>e o</i>, one of the two recombinant types. Recombinants are 9% of the progeny, and each type is half of that: $2000 \\times \\frac{0.09}{2} = 90$ plaques."
+   },
+   "numeric": {
+    "from": {
+     "fn": "linkedClass",
+     "args": [
+      2000,
+      0.09,
+      "recombinant"
+     ]
+    },
+    "unit": "plaques",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 180,
+      "why": "180 is both recombinant types together. Sharp with a halo is one of the two, so halve it."
+     },
+     {
+      "from": {
+       "fn": "linkedClass",
+       "args": [
+        2000,
+        0.09,
+        "parental"
+       ]
+      },
+      "why": "This is one parental type. Sharp with a halo joins an allele of each parent, so it is a recombinant type."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-18",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Plaques of phage lambda are cloudy in the middle, and plaques of phage T4 are clear. What explains the cloudy middle?",
+   "options": [
+    "Lambda takes longer than T4 to burst a cell",
+    "The lambda stock was diluted too far",
+    "Some infected cells became lysogens and kept growing",
+    "Lambda releases fewer phages from each cell than T4"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "In some cells the lambda DNA joins the chromosome as a prophage. These lysogens are immune to more lambda, so they grow inside the plaque and make it cloudy.",
+    "options": [
+     "A slower phage gives a smaller plaque. It does not leave living cells inside it.",
+     "Dilution changes the number of plaques and not their look.",
+     "Right: the cloud is living, immune cells.",
+     "A smaller burst slows the plaque down, but every infected cell still dies."
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-19",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is true of a lysogen of phage lambda? Select all that apply.",
+   "options": [
+    "It keeps releasing new phages as it grows",
+    "Its daughter cells inherit the prophage",
+    "It has lost the phage DNA",
+    "It is immune to a new infection by lambda"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "The prophage is copied with the chromosome and makes the cell immune to lambda. It stays silent until something, such as UV light, makes it leave and start the lytic cycle.",
+    "options": [
+     "False: the prophage is silent. Phages are made after it leaves the chromosome, and then the cell bursts.",
+     "True: it is copied as part of the chromosome.",
+     "False: the phage DNA is still there, joined to the chromosome.",
+     "True: a lysogen is immune to phages of the same kind."
+    ]
+   }
+  },
+  {
+   "id": "gen-phage-genetics-20",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "order",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the steps of the lytic cycle in order.",
+   "options": [
+    "The phage attaches to a cell",
+    "It injects its DNA",
+    "The cell copies the phage DNA and makes heads and tails",
+    "New phages are put together",
+    "The cell bursts and releases them"
+   ],
+   "why": {
+    "correct": "Only the DNA enters. The cell then makes the parts from the phage genes, the parts are joined, and the burst sets the new phages free."
+   }
+  },
+  {
+   "id": "gen-phage-genetics-21",
+   "unit": "bacteria-phage",
+   "topic": "phage-genetics",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two mutation sites of a phage have a recombination frequency of 0.005 (0.5%). After a cross of the two mutants there are 2 × 10<sup>9</sup> progeny phages in each mL. Write the setup for the number of wild-type phages in each mL, then give the answer.",
+   "why": {
+    "correct": "Recombinants are 0.005 of the progeny. Half of them are wild type, and the other half carry both mutations: $\\frac{0.005}{2} \\times 2 \\times 10^{9} = 5 \\times 10^{6}$ per mL."
+   },
+   "setup": {
+    "answer": "0.005 / 2 * 2 * 10^9",
+    "mistakes": [
+     {
+      "expr": "0.005 * 2 * 10^9",
+      "why": "This counts all the recombinants. Only half of them are wild type. The other half carry both mutations."
+     },
+     {
+      "expr": "2 * 0.005 * 2 * 10^9",
+      "why": "Doubling goes from the wild type to all recombinants. Here you go the other way, so divide by 2."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         0.005,
+         2
+        ]
+       },
+       2000000000.0
+      ]
+     },
+     "unit": "phages/mL"
+    }
+   }
+  }
+ ]
+}

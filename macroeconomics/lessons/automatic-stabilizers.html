@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{if(localStorage.getItem("nremt_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/icon-180.png">
@@ -194,8 +194,7 @@
     <div class="mac-ls-actions mac-nav-ref"><button type="button" class="mac-ls-back">&larr; Previous</button><button type="button" class="mac-ls-go">Continue &rarr;</button><a class="mac-ls-go" hidden href="financial-assets.html">Next lesson &rarr;</a></div>
   </div>
   <div class="cx-ls-end">
-    <div class="mac-share mac-nav-ref" role="group" aria-label="Share or print this lesson"><a class="mac-share-btn" href="https://classroom.google.com/share?url=https%3A%2F%2Flevlprep.com%2Fmacroeconomics%2Flessons%2Fautomatic-stabilizers.html&amp;title=Automatic%20Stabilizers%3A%20macroeconomics%20lesson" target="_blank" rel="noopener">Share to Google Classroom<span class="sr-only"> (opens in a new tab)</span></a><button type="button" class="mac-share-btn" data-copy="https://levlprep.com/macroeconomics/lessons/automatic-stabilizers.html">Copy link</button><button type="button" class="mac-share-btn" data-print>Print</button></div>
-    <p class="mac-small mac-nav-ref"><a href="../practice.html?topic=automatic-stabilizers">Question set for this topic</a></p>
+    <!-- share row and question set link removed from lesson steps (owner 2026-11-24; design pass 2026-12-12) -->
   </div>
   </main>
 </div>

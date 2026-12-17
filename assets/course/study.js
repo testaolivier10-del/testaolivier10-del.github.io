@@ -156,6 +156,8 @@
     lastTotal = +(o && o.total) || 0;
     var right = o.right || 0, total = o.total || 0, skip = o.skipped || 0, miss_ = Math.max(0, total - right - skip);
     var pct = total ? Math.round(100 * right / total) : 0, kind = o.kind || 'Practice set', short = total < 5;
+    // Finished sessions, for the tracking plan's funnels and the "Was anything confusing?" survey (docs/tracking-plan.md).
+    try { if(window.LevlAnalytics && window.LevlAnalytics.ph) window.LevlAnalytics.ph('session-end', { kind: String(kind).slice(0, 32), answered: total - skip, of: total, pct: pct, timed: !!o.timed }); } catch(e){ /* never break the card */ }
     if(o.title == null){ var cn = document.querySelector('.site-header__course-full'); o.title = cn ? cn.textContent : ''; }
     var meta = [];
     if(o.estimate) meta.push(esc(o.estimate.label || 'Estimated score') + ' <b>' + esc(o.estimate.value) + '</b>' + (o.estimate.range ? ' (' + esc(o.estimate.range) + ')' : ''));
@@ -299,7 +301,7 @@
      to watching the page. The lede moves to the top of the first panel, where
      the board puts it. */
   var COVER = { nremt: 'nremt', ochem: 'ochem', 'anatomy-physiology': 'anp', bio: 'apbio', chem: 'apchem',
-    physics: 'apphys', calculus: 'apcalc', 'calculus-bc': 'apcalcbc', statistics: 'apstat', 'environmental-science': 'apenv', psychology: 'appsych', precalculus: 'apprecalc', macroeconomics: 'apmacro', microeconomics: 'apmicro', 'human-geography': 'aphug' };
+    physics: 'apphys', calculus: 'apcalc', 'calculus-bc': 'apcalcbc', statistics: 'apstat', 'environmental-science': 'apenv', psychology: 'appsych', precalculus: 'apprecalc', macroeconomics: 'apmacro', microeconomics: 'apmicro', 'human-geography': 'aphug', genetics: 'genetics' };
   var PAGE = { practice: 'Practice', review: 'Review', exams: 'Exams', flashcards: 'Flashcards' };
   var HAND = { practice: 'every answer comes with the why', review: 'a miss today, a solid answer days later',
     exams: 'on the clock, like test day', flashcards: 'grade yourself honestly' };
@@ -419,6 +421,8 @@
       if (!lede || main.querySelector('.cx-lede')) return;
       var panel = main.querySelector('.cx-main > .cx-builder, .cx-main > .cx-card:not(.cx-deckcard), .cx-main > .cx-deck');
       if (!panel) return;
+      /* not twice on an empty queue (docs/design-pass-2026-12.md) */
+      if (panel.classList.contains('cx-queue') && /Nothing to review yet/.test(panel.textContent)) return;
       /* A copy, so an engine that redraws the panel gets it back next time. */
       var c = lede.cloneNode(true);
       c.className = 'cx-lede';
@@ -457,4 +461,6 @@
   }
   window.LevlStudy.band = function(s){ forced = s || null; if (B) paint(state()); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', band); else band();
+  /* Sets one question at a time, beside their table (assets/set-step.js). */
+  if(/\/(practice|review)(\.html)?$/.test(location.pathname)){ var ss = document.createElement('script'); ss.src = '/assets/set-step.js'; ss.defer = true; document.head.appendChild(ss); }
 })();

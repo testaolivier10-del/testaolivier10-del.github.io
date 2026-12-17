@@ -1,0 +1,54 @@
+<p>A cut on your hand closes in about a week. Cells at its edge divide, and their daughters fill the gap with new skin. Each new cell needs a full set of chromosomes with the right alleles. A single missing chromosome would usually ruin it. This page follows one cell through the cycle that makes this work, and keeps count of its chromosomes and its DNA on the way.</p>
+
+<h2>Copy once, divide once</h2>
+<p>The plan is simple. Copy every DNA molecule exactly once. Then send one copy of each to each side and cut the cell in two. If nothing goes wrong, both daughter cells have the same chromosomes and the same alleles as the cell you started with. A cell that is <i>Dd</i> gives two cells that are <i>Dd</i>.</p>
+<p>The cycle has four parts.</p>
+<ul>
+<li><b>G1.</b> The cell grows and does its job. It is 2n and 2C. Cells that stop dividing usually leave the cycle from here.</li>
+<li><b>S phase.</b> The DNA is copied. S stands for synthesis. Each chromosome becomes two sister chromatids. The cell goes from 2C to 4C and stays 2n.</li>
+<li><b>G2.</b> The cell checks the copies and gets ready. It is 2n and 4C.</li>
+<li><b>M.</b> The nucleus divides, which is <b>mitosis</b>, and then the cell divides.</li>
+</ul>
+<p>In many human cells grown in the laboratory the whole cycle takes about a day, and mitosis takes only about an hour of it.</p>
+
+<h2>Mitosis, step by step</h2>
+<figure id="fig-stages" data-fig="mitosis-cell-cycle-stages"><figcaption>Follow the colors. Every chromosome of cell 1 is still there in both daughters.</figcaption></figure>
+<ol>
+<li><b>Prophase.</b> The chromosomes shorten and thicken. Each is two sister chromatids. The nuclear envelope breaks down, and <b>spindle fibers</b> grow from two poles. They attach at the <b>kinetochore</b>, a protein structure on the centromere of each sister.</li>
+<li><b>Metaphase.</b> The chromosomes line up in single file at the <b>metaphase plate</b>, an imaginary plane halfway between the poles. The two sisters of each chromosome are attached to opposite poles. Homologs do not pair. They line up as if they had never met.</li>
+<li><b>Anaphase.</b> The proteins that hold sisters together are cut, and the sisters move to opposite poles. Each one now has its own centromere, so each one counts as a chromosome.</li>
+<li><b>Telophase.</b> A nucleus forms around each set, and then the cell divides in two.</li>
+</ol>
+
+<h2>Two counts, two graphs</h2>
+<p>The number of chromosomes and the amount of DNA change at different moments. That is the whole reason to keep them apart.</p>
+<figure id="fig-graph" data-fig="mitosis-cell-cycle-graph"><figcaption>DNA doubles in S phase. The chromosome number doubles only when the sisters separate, and the cell division halves both.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: count at every stage.</b> A cell of a female wasp has 2n = 26. How many chromosomes and chromatids does it have in G1, in metaphase and in anaphase after the sisters part? How many chromosomes does each daughter get?</p>
+<p><b>1. G1.</b> 26 chromosomes, each a single thread. 2C.</p>
+<p><b>2. Metaphase.</b> S phase has passed. Still 26 centromeres, so 26 chromosomes, with $26 \times 2 = 52$ chromatids. 4C.</p>
+<p><b>3. Anaphase.</b> The 52 sisters have parted. Now there are 52 centromeres, so 52 chromosomes of one thread each. Still 4C, because the cell has not divided.</p>
+<p><b>4. Daughters.</b> $\frac{52}{2} = 26$ chromosomes each, and 2C. The same as step 1.</p>
+</div>
+
+<h2>Reading DNA content</h2>
+<p>A machine called a flow cytometer can measure the DNA in thousands of single cells within minutes. Cells with 2C are in G1. Cells with 4C are in G2 or in mitosis. Cells in between are caught in S phase. In a dish of growing cells, a phase that takes longer holds more of the cells, so the counts also tell you roughly how long each phase lasts.</p>
+<div class="worked">
+<p><b>Worked problem: which phase is long?</b> In a dish of 800 growing cells, 360 have 2C, 280 are between 2C and 4C, and 160 have 4C. The cycle takes 30 hours. Estimate the length of each part.</p>
+<p><b>1. Turn counts into fractions.</b> G1: $\frac{360}{800} = 0.45$. S: $\frac{280}{800} = 0.35$. G2 and M together: $\frac{160}{800} = 0.20$. They add to 1.</p>
+<p><b>2. Multiply by the cycle time.</b> G1: 13.5 hours. S: 10.5 hours. G2 and M: 6 hours.</p>
+<p><b>3. Check.</b> $13.5 + 10.5 + 6 = 30$ hours.</p>
+<p>This is an estimate. In a growing dish there are always more young cells than old ones, so the true G1 is a little shorter than this.</p>
+</div>
+
+<h2>Checkpoints: the cell waits</h2>
+<p>At a few points the cycle stops until a condition is met. These are <b>checkpoints</b>. One in G1 asks whether the cell is large enough and its DNA is undamaged. One in G2 asks whether the DNA has been copied and is intact. The one in metaphase matters most for genetics. It holds the sisters together until every chromosome is attached to both poles.</p>
+<p>Suppose one chromosome is still loose. Its empty kinetochore sends a wait signal, and the whole cell pauses. Without that signal, the cell would pull the sisters apart too soon, and one daughter could get two copies of a chromosome while the other gets none. Some cancer drugs work on this step: they disturb the spindle, so dividing cells are held up in mitosis and many of them die.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Saying that the DNA doubles in mitosis.</b> It doubles in S phase, before mitosis starts.</li>
+<li><b>Pairing homologs in mitosis.</b> They do not pair here. Pairing belongs to the next page.</li>
+<li><b>Expecting daughters with half the chromosomes.</b> Mitosis keeps the number: 2n in, 2n out.</li>
+<li><b>Calling the plate a structure.</b> It is a place, like the equator of a globe.</li>
+</ul>

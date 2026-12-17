@@ -1,0 +1,72 @@
+{
+ "topic": "mutagens-repair",
+ "hook": "Each of your cells loses about 10,000 bases from its DNA every day. If nothing fixed that, hardly any gene would get through a year unharmed. Yet the mistakes that remain are so few that a child has only about 70 new ones. What happens in between is a race between repair and copying.",
+ "prereq": [
+  {
+   "q": "A C–G pair becomes T–A. What kind of substitution is this?",
+   "options": [
+    "A transition",
+    "A transversion",
+    "A frameshift"
+   ],
+   "correct": 0,
+   "why": "C and T both have one ring.",
+   "review": "point-mutations"
+  },
+  {
+   "q": "A mutant cell regains its function by a new mutation at the same place. What is this called?",
+   "options": [
+    "Reversion",
+    "Complementation",
+    "Recombination"
+   ],
+   "correct": 0,
+   "why": "The second mutation undoes the first.",
+   "review": "loss-gain-function"
+  }
+ ],
+ "figure": {
+  "figure": "mutagens-repair-uracil",
+  "caption": "Damage on one strand becomes a mutation on both, but only after it is copied."
+ },
+ "chain": [
+  {
+   "cause": "A C in DNA loses its amino group",
+   "effect": "the pair is G–U, which is damage that an enzyme can find"
+  },
+  {
+   "cause": "The cell copies the DNA before the U is removed",
+   "effect": "A is put opposite U"
+  },
+  {
+   "cause": "The strand with A is copied in the next round",
+   "effect": "the pair is A–T, and nothing marks it as wrong"
+  },
+  {
+   "cause": "Repair removes the U in time",
+   "effect": "C is put back opposite G, and no mutation forms"
+  }
+ ],
+ "ideas": [
+  "<b>Damage</b> can be seen and repaired. A <b>mutation</b> cannot, because both strands fit.",
+  "Match the fault to the pathway: wrong pair, <b>mismatch</b>; one bad base, <b>base excision</b>; bulky damage, <b>nucleotide excision</b>.",
+  "Double-strand breaks: <b>end joining</b> is quick and careless. <b>Homology-directed repair</b> copies the sister chromatid.",
+  "In an <b>Ames test</b>, a colony is a reversion. Compare with the control in the same column.",
+  "The strain that responds tells you the kind of mutation. The need for liver enzymes tells you that the body makes the mutagen."
+ ],
+ "misconception": {
+  "wrong": "Ultraviolet light makes mutations directly, so a thymine dimer is a mutation.",
+  "right": "A dimer is damage. Repair usually removes it. It leads to a mutation if the cell copies past it and puts in the wrong bases."
+ },
+ "check": [
+  "gen-mutagens-repair-1",
+  "gen-mutagens-repair-2",
+  "gen-mutagens-repair-10",
+  "gen-mutagens-repair-11",
+  "gen-mutagens-repair-17",
+  "gen-mutagens-repair-18",
+  "gen-mutagens-repair-20",
+  "gen-mutagens-repair-21"
+ ],
+ "summary": "DNA is damaged all the time, by water, oxygen, light and chemicals. Damage becomes a mutation when it is copied before it is repaired. Mismatch repair checks new DNA, base excision repair replaces single bases, nucleotide excision repair removes bulky damage, and breaks are joined or copied from the sister chromatid. The Ames test finds mutagens by counting bacteria that regain a lost gene."
+}

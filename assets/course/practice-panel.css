@@ -13,9 +13,9 @@
 .pp-form{padding:22px 28px 6px;min-width:0}
 .pp-side{border-left:1px solid var(--line);padding:22px 20px;border-radius:0 21px 21px 0;background:var(--surface2)}
 .pp-sum{position:sticky;top:calc(var(--site-header-h,112px) + 18px)}
-.pp-reset{border:0;background:none;padding:0;font:800 13.5px var(--font-ui);color:var(--muted);text-decoration:underline;cursor:pointer}
+.pp-reset{border:0;background:none;padding:0;font:800 14px var(--font-ui);color:var(--muted);text-decoration:underline;cursor:pointer}
 .pp-reset:hover{color:var(--ink)}
-.pp-loading,.pp-noscript{margin:0;font:700 14.5px var(--font-ui);color:var(--muted)}
+.pp-loading,.pp-noscript{margin:0;font:700 14px var(--font-ui);color:var(--muted)}
 .pp-alert{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--surface2);box-shadow:inset 0 0 0 1.5px var(--line);font:800 14px var(--font-ui);color:var(--ink)}
 
 /* The modes: a list, like a settings page; the chosen one tinted with a bar in the course colour. */
@@ -27,21 +27,21 @@
 .pp-tile:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
 .pp-tile-i{color:var(--accent);flex:none;display:flex}
 .pp-tile-x{min-width:0}
-.pp-tile-x b{display:block;font:900 15px/1.25 var(--font-ui);color:var(--ink)}
-.pp-tile-l{display:block;color:var(--muted);font:700 12.5px/1.3 var(--font-ui);margin-top:1px}
+.pp-tile-x b{display:block;font:900 16px/1.25 var(--font-ui);color:var(--ink)}
+.pp-tile-l{display:block;color:var(--muted);font:700 12px/1.3 var(--font-ui);margin-top:1px}
 
 /* The settings: one column, in two groups under a heading. */
 .pp-grp+.pp-grp{border-top:1px solid var(--line);margin-top:4px;padding-top:20px}
-.pp-card .pp-gh{margin:0 0 14px;font:900 15.5px var(--font-ui);color:var(--ink)}
+.pp-card .pp-gh{margin:0 0 14px;font:900 16px var(--font-ui);color:var(--ink)}
 .pp-cell{margin-bottom:20px}
 .pp-cell{min-width:0}
 .pp-ctl{max-width:600px}
 .pp-lab{display:block;margin-bottom:8px;font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.pp-why{display:block;margin-top:6px;font:700 12.5px/1.4 var(--font-ui);color:var(--muted)}
+.pp-why{display:block;margin-top:6px;font:700 12px/1.4 var(--font-ui);color:var(--muted)}
 .pp-ctl{min-width:0}
 .pp-cell.is-off .pp-ctl{opacity:.4}
 .pp-chips{display:flex;gap:8px;flex-wrap:wrap}
-.pp-chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--white);font:800 14.5px var(--font-ui);
+.pp-chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--white);font:800 14px var(--font-ui);
   padding:8px 14px;border-radius:10px;color:var(--ink);cursor:pointer;text-decoration:none;line-height:1.25;text-align:left}
 .pp-chip:hover{border-color:var(--accent);color:var(--ink)}
 .pp-chip[aria-pressed="true"]{border-color:var(--accent);background:var(--ctint);color:var(--accent)}
@@ -56,7 +56,7 @@
 .pp-ctl .pp-chip{border:0;background:var(--white);padding:8px 14px;border-radius:10px;justify-content:center;box-shadow:inset 0 0 0 1.5px var(--line)}
 .pp-ctl .pp-chip:hover{background:var(--surface2)}
 .pp-ctl .pp-chip[aria-pressed="true"]{background:var(--ctint);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
-.pp-sel{display:block;width:100%;font:700 15px var(--font-ui);color:var(--ink);padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);min-height:46px;box-shadow:none}
+.pp-sel{display:block;width:100%;font:700 16px var(--font-ui);color:var(--ink);padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);min-height:46px;box-shadow:none}
 .pp-sel:focus{border-color:var(--accent);box-shadow:none}
 .pp-sel:disabled{cursor:not-allowed}
 select.pp-sel,.pp-ms summary{-webkit-appearance:none;appearance:none;padding-right:34px;
@@ -72,31 +72,36 @@ input.pp-sel{padding:10px 14px}
 .pp-ms[aria-disabled="true"] summary{cursor:not-allowed}
 .pp-ms-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:8;max-height:320px;overflow:auto;padding:8px;border-radius:12px;
   background:var(--white);border:1.5px solid var(--line);box-shadow:0 10px 30px rgba(11,26,51,.16)}
-.pp-ms-o{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:8px;font:700 14.5px/1.35 var(--font-ui);color:var(--ink);cursor:pointer}
+.pp-ms-o{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:8px;font:700 14px/1.35 var(--font-ui);color:var(--ink);cursor:pointer}
 .pp-ms-o:hover{background:var(--surface2)}
 .pp-ms-o input{margin:2px 0 0;width:17px;height:17px;flex:none;accent-color:var(--accent)}
-.pp-ms-n{margin:2px 8px 6px;font:700 12.5px/1.4 var(--font-ui);color:var(--muted)}
-.pp-fixed{margin:0;max-width:720px;font:700 15px/1.55 var(--font-ui);color:var(--muted)}
+.pp-ms-n{margin:2px 8px 6px;font:700 12px/1.4 var(--font-ui);color:var(--muted)}
+.pp-fixed{margin:0;max-width:720px;font:700 16px/1.55 var(--font-ui);color:var(--muted)}
 .pp-info{margin-top:16px}
-.pp-info summary{font:900 14.5px var(--font-ui);color:var(--accent);cursor:pointer}
+.pp-info summary{font:900 14px var(--font-ui);color:var(--accent);cursor:pointer}
 .pp-info p{margin:8px 0 0;font:600 14px/1.5 var(--font-ui);color:var(--muted)}
-.pp-cram{margin:14px 0 0;font:700 14.5px var(--font-ui);color:var(--muted)}
+.pp-cram{margin:14px 0 0;font:700 14px var(--font-ui);color:var(--muted)}
 .pp-cram a{font-weight:900;color:var(--accent)}
 /* The share row (question sets and exams), in Your session. */
-.pp-share{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:18px}
+.pp-share{margin-top:18px}
+.pp-share-in{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pp-share>summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 14px;border-radius:12px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;list-style:none;font:800 16px var(--font-ui);letter-spacing:0;text-transform:none;color:var(--ink)}
+.pp-share>summary::-webkit-details-marker{display:none}
+.pp-share>summary::after{content:var(--disclose);transition:transform .15s}.pp-share[open]>summary::after{transform:rotate(90deg)}
+.pp-share>summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .pp-share .pp-chip{justify-content:flex-start}
 .pp-share .pp-chip:disabled{opacity:.4}
 .pp-share-l{margin-bottom:2px;font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .pp-key{display:flex;gap:8px;align-items:center;margin-top:4px;font:700 14px var(--font-ui);color:var(--ink)}
 .pp-key input{width:17px;height:17px;margin:0;accent-color:var(--accent)}
 .pp-key:has(input:disabled){opacity:.45}
-.pp-share-n{font:600 12.5px/1.4 var(--font-ui);color:var(--muted)}
+.pp-share-n{font:600 12px/1.4 var(--font-ui);color:var(--muted)}
 .pp-share-n:empty{display:none}
 
 /* Your session: the choice in words and one Start, on a navy card (dark in both themes). */
 .pp-sumcard{background:var(--r3-navy,#0B1A33);color:#fff;border-radius:16px;padding:18px}
 .pp-card .pp-sum-k{margin:0;font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7)}
-.pp-card .pp-sum-t{margin:8px 0 0;font:900 19px/1.3 var(--font-ui);color:#fff}
+.pp-card .pp-sum-t{margin:8px 0 0;font:900 20px/1.3 var(--font-ui);color:#fff}
 .pp-card .pp-sum-b{margin:6px 0 0;font:600 14px/1.45 var(--font-ui);color:rgba(255,255,255,.8)}
 .pp-go{display:flex;align-items:center;justify-content:center;margin-top:16px;padding:14px 18px;border-radius:12px;
   background:#FFD43B;color:#0B1A33;font:900 16px var(--font-ui);text-decoration:none;text-align:center}
@@ -112,8 +117,8 @@ input.pp-sel{padding:10px 14px}
   .pp-mbar{display:flex;align-items:center;gap:12px;position:sticky;bottom:12px;z-index:6;margin:12px 0 0;padding:8px 8px 8px 16px;
     border-radius:14px;background:var(--r3-navy,#0B1A33);color:#fff;box-shadow:0 8px 24px rgba(11,26,51,.22);transition:opacity .15s}
   .pp-mbar.is-hide{opacity:0;visibility:hidden}
-  .pp-mbar-t{flex:1;min-width:0;margin:0;font:900 15px/1.3 var(--font-ui);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pp-mbar-go{flex:none;border:0;cursor:pointer;padding:11px 18px;border-radius:10px;background:#FFD43B;color:#0B1A33;font:900 15px var(--font-ui)}
+  .pp-mbar-t{flex:1;min-width:0;margin:0;font:900 16px/1.3 var(--font-ui);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pp-mbar-go{flex:none;border:0;cursor:pointer;padding:11px 18px;border-radius:10px;background:#FFD43B;color:#0B1A33;font:900 16px var(--font-ui)}
   .pp-mbar-go.is-off{opacity:.55}
   .pp-mbar-go:focus-visible{outline:3px solid #FFD43B;outline-offset:2px}
 }
@@ -152,7 +157,7 @@ input.pp-sel{padding:10px 14px}
 .pp-free-bar{width:90px;height:10px;border-radius:99px;background:#EADFB8;overflow:hidden}
 .pp-free-bar i{display:block;height:100%;border-radius:99px;background:#C99A00}
 .pp-free .pp-free-a{font:900 14px var(--font-ui);color:#6B4E00;text-decoration:underline}
-.pp-free-n{flex-basis:100%;font:600 12.5px/1.4 var(--font-ui);color:#3D3418}
+.pp-free-n{flex-basis:100%;font:600 12px/1.4 var(--font-ui);color:#3D3418}
 
 @media (max-width:1020px){
   .pp-card{grid-template-columns:210px minmax(0,1fr)}
@@ -176,3 +181,11 @@ input.pp-sel{padding:10px 14px}
 }
 /* A running session starts under the band, not over it (its bar has no card behind it). */
 .r3 .pp-wrap.is-run,.r3 .pp-wrap.is-go,.r3 .pp-wrap.is-class{margin-top:0;padding-top:22px}
+
+/* A phone session hides the tab bar, which sat on top of Previous and Next (2026-12-15); End session, Exit and the
+   header are the ways out, as on the exam page. It comes back on the results. */
+@media (max-width:640px){
+  body:has(.pp-wrap [data-view="session"]) .bottom-nav,
+  body:has(#practiceSession:not([hidden])) .bottom-nav,
+  body:has(.pp-wrap):has(#quizScreen:is([style*="block"],[style*="grid"])) .bottom-nav{display:none}
+}

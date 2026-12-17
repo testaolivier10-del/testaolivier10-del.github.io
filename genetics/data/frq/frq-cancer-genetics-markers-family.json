@@ -1,0 +1,185 @@
+{
+ "id": "frq-cancer-genetics-markers-family",
+ "type": "problem",
+ "points": 10,
+ "title": "Which copy was inherited, which was lost",
+ "units": [
+  "mutation-repair-cancer"
+ ],
+ "topics": [
+  "cancer-genetics",
+  "mutagens-repair"
+ ],
+ "practices": [
+  "3",
+  "4",
+  "1"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "Four markers in a family with a tumor syndrome",
+  "invented": true,
+  "text": "A dominant tumor syndrome runs in an invented family. The gene is a tumor suppressor that lies between markers B and C. The father is affected, and the mother has no family history. Each child's two alleles are written with the father's allele first. Order on the chromosome: A, B, gene, C, D.",
+  "table": {
+   "caption": "Marker alleles in blood, and in one tumor of child 1 (invented data for practice)",
+   "cols": [
+    "Marker",
+    "Child 1, affected",
+    "Child 2, affected",
+    "Child 3, age 12, unaffected",
+    "Tumor of child 1"
+   ],
+   "rows": [
+    [
+     "A",
+     "1 / 3",
+     "1 / 4",
+     "2 / 3",
+     "1 and 3"
+    ],
+    [
+     "B",
+     "5 / 2",
+     "5 / 1",
+     "3 / 2",
+     "5"
+    ],
+    [
+     "C",
+     "4 / 1",
+     "4 / 5",
+     "2 / 1",
+     "4"
+    ],
+    [
+     "D",
+     "3 / 2",
+     "1 / 4",
+     "1 / 2",
+     "3"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "Which of the father's marker alleles travel with the mutation? Why does child 2 have a different allele of D from the father than child 1?",
+   "rubric": [
+    {
+     "point": "A1, B5 and C4: both affected children received them, and the unaffected child did not.",
+     "accept": [
+      "the haplotype 1-5-4"
+     ]
+    },
+    {
+     "point": "A crossover between C and D in the father, when he made the gamete for child 1 or child 2.",
+     "accept": [
+      "a recombinant chromosome"
+     ]
+    }
+   ],
+   "sample": "Both affected children have A1, B5 and C4 from their father, and child 3 has the other alleles, 2, 3 and 2. So the mutation lies on the chromosome with 1-5-4. At D, child 1 has 3 and child 2 has 1. A crossover between C and D in one of the father's gametes explains this."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Which alleles has the tumor lost, and from which parent did they come? What does this say about the working copy of the gene?",
+   "rubric": [
+    {
+     "point": "B2, C1 and D2, all from the mother.",
+     "accept": [
+      "the mother's alleles at B, C and D"
+     ]
+    },
+    {
+     "point": "The working copy came from the mother and was lost with them. The father's copy with the mutation stayed.",
+     "accept": [
+      "the second hit removed the normal allele"
+     ]
+    }
+   ],
+   "sample": "The tumor still has 5, 4 and 3 at B, C and D, which came from the father. Alleles 2, 1 and 2 from the mother are gone. The working copy of the gene was between B and C on the mother's chromosome, so it went with them. What is left is the inherited copy with the mutation."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "Marker A is still heterozygous in the tumor. Name two events that could have caused the loss, and one that is ruled out.",
+   "rubric": [
+    {
+     "point": "A deletion that includes B to D, or a crossover in mitosis between A and B.",
+     "accept": [
+      "both events named"
+     ]
+    },
+    {
+     "point": "Ruled out: loss of the mother's whole chromosome, since A3 is still there.",
+     "accept": [
+      "a small new mutation in the gene, since it would leave all the markers"
+     ]
+    }
+   ],
+   "sample": "The mother's allele A3 is present, so her chromosome was not lost as a whole. A deletion from between A and B through D fits. So does a crossover in mitosis between A and B, which makes everything beyond it the same on both chromosomes."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "In the affected tissue there are 3 million cells, and the chance that a cell loses its one working copy is 5 in 10 million. What is the mean number of tumors in a person who inherits the mutation? What fraction of such people gets no tumor in this tissue?",
+   "rubric": [
+    {
+     "point": "Mean: 3,000,000 × 0.0000005 = 1.5.",
+     "accept": [
+      "1.5"
+     ]
+    },
+    {
+     "point": "No tumor: e to the power of −1.5, which is 0.22.",
+     "accept": [
+      "about 22%"
+     ]
+    }
+   ],
+   "sample": "The mean is $3 \\times 10^6 \\times 5 \\times 10^{-7} = 1.5$. With the Poisson rule, $e^{-1.5} = 0.22$. About 22% of people with the mutation would have no tumor in this tissue, and the penetrance is about 78%.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "poisson",
+      "args": [
+       0,
+       1.5
+      ]
+     },
+     "tol": 0.004,
+     "mistakes": [
+      {
+       "value": 0.777,
+       "why": "That is the fraction with one or more tumors. The question asks for none."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "Explain why the syndrome is called dominant although a cell must lose both copies. Then say what the markers suggest about the risk of child 3.",
+   "rubric": [
+    {
+     "point": "One inherited copy makes a tumor likely, because one of millions of cells will probably lose the other copy. The risk is dominant, and the change in a cell is recessive.",
+     "accept": [
+      "both levels are named"
+     ]
+    },
+    {
+     "point": "Child 3 received the father's other chromosome at B and C, so this child very probably did not inherit the mutation, and the risk is close to that of people without it.",
+     "accept": [
+      "did not inherit it unless a rare double crossover took place between B and C"
+     ]
+    }
+   ],
+   "sample": "A person with the mutation inherited one copy that does not work. That alone does not turn a cell into a tumor cell. But the tissue has millions of cells, and it is likely that one of them loses its second copy. So one inherited copy is enough for a high risk, and each child of an affected person has a 1/2 chance to inherit it. In the single cell both copies have to be lost. Child 3 has the father's other alleles on both sides of the gene, so the mutation was very probably not passed on. A direct test of the gene would settle it."
+  }
+ ]
+}

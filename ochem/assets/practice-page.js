@@ -46,6 +46,8 @@
   var progLabel = document.getElementById('practiceProgLabel');
   var modeLabel = document.getElementById('sessionMode');
   var quitBtn   = document.getElementById('sessionQuit');
+  // Review runs on this page now (owner 2026-12-13): ?go=1&from=due belongs to review-page.js, which uses these views.
+  if(/[?&]go=1/.test(location.search) && /[?&]from=due/.test(location.search)) return;
 
   /* ---- small helpers -------------------------------------------------- */
 
@@ -200,38 +202,14 @@
 
   function renderHome(){
     var recs = E.recommendations();
-    var weak = M.weakest(6, 2);
-    var strong = M.strongest(3);
-    var stats = E.stats();
 
     // The shared study layout: the builder on the left, your numbers on the
     // right (docs/course-shell.md, W-C).
     if(pick.mode === 'flagged' || modeOff(pick.mode)) pick.mode = 'adaptive';
     var html = '<div class="cx-body has-rail"><div class="cx-main">' + builderHtml(recs);
 
-    var rest = recs.slice(1);
-    if(rest.length){
-      html += '<div class="rec-alt">' + rest.map(function(r, i){
-        var inner = '<span class="t">' + esc(r.headline) + '<small class="d">' + esc(r.detail) + '</small></span>' +
-                    '<span class="go" aria-hidden="true">&rarr;</span>';
-        // A recommendation that points at a lesson is a link, not a session.
-        return r.href
-          ? '<a href="' + r.href + '" class="rec-alt-link">' + inner + '</a>'
-          : '<button type="button" data-rec="' + (i + 1) + '">' + inner + '</button>';
-      }).join('') + '</div>';
-    }
-    html += '<p class="cx-small">' + esc(stats.total.toLocaleString() + ' questions across ' + stats.topics + ' topics, ' + stats.interactive + ' interactive. ') +
-      'Your concept map is on the <a href="dashboard.html">Dashboard</a>.</p>';
-
-    if(weak.length){
-      html += '<section><h2 class="cx-h2">Where you are weakest</h2>' +
-        '<div class="module-card">' + conceptRowsHtml(weak, { drill: true }) + '</div>' +
-        '<p class="cx-small">Missed questions wait in <a href="review.html">Review</a>.</p></section>';
-    }
-    if(strong.length){
-      html += '<section><h2 class="cx-h2">Holding up well</h2>' +
-        '<div class="module-card">' + conceptRowsHtml(strong) + '</div></section>';
-    }
+    // The other suggestions, the bank count and the weakest and strongest lists are gone (owner 2026-12-13): the
+    // Practice panel above already offers every way to practise, and the path and Progress show where you stand.
 
     // Flagged questions are listed nowhere on Practice: Review shows how many and starts them.
 
@@ -364,6 +342,16 @@
     });
   }
 
+  /* Path stops (owner 2026-12-13, docs/path-run.md): assets/path-run.js lists the questions with their topics and
+     runs the exact ones a stop drew, so leaving and coming back resumes the same questions. */
+  window.OchemPracticeHook = {
+    list: function(){ return E.all().map(function(q){ return { id: q.id, topic: q.topic }; }); },
+    run: function(ids, label){
+      if(!ids.length) return false;
+      var plan = E.makePlan('flagged', { qids: ids, count: ids.length }); plan.label = label || 'Your path';
+      startSession(plan); return true;
+    }
+  };
   quitBtn.addEventListener('click', function(){
     var S = runner.state();
     if(!S || S.asked === 0){ renderHome(); return; }
@@ -486,6 +474,7 @@
     /* ?go=1 from the Practice panel (docs/course-redesign-r4.md decision 5, Practice v2): from=new|weak|missed|studied,
        chapters= (comma list), topic=, tier=1-4, type=interactive, n= (0 = every question that matches). Chapters the
        student picked are served even past the frontier, as a topic is. */
+    if(params.go === '1' && params.ps) return null; // a path stop: assets/path-run.js runs it through OchemPracticeHook
     if(params.go === '1'){
       var mods = C.MODULES || [], chosen = (params.chapters || '').split(',').filter(Boolean), tops = [];
       mods.forEach(function(m){ if(chosen.indexOf(m.id) !== -1) m.topics.forEach(function(t){ tops.push(t.id); }); });

@@ -1,0 +1,52 @@
+<p>Take a liver cell and let it divide. Both daughters are liver cells. Nobody re-reads the whole decision each time: the pattern of which genes are on is copied along with the DNA. That copying, and a second system in which small RNA molecules shut genes down, are the subject of this page. Both are easy to overclaim, so the wording here is careful on purpose.</p>
+
+<h2>What "epigenetic" means, and what it does not</h2>
+<p>An <b>epigenetic</b> change is a change in gene expression that is passed to daughter cells through cell division and does not involve a change in the DNA sequence. Two parts of that definition do the work. "Passed through cell division" rules out ordinary regulation: an activator that binds while a hormone is present is regulation, not an epigenetic mark, because nothing carries it across replication. "No change in sequence" rules out mutation: sequence the DNA of a silenced gene and of its active copy and you get the same letters.</p>
+<p>Be careful with the next step. Passing a mark from a cell to its daughters is well established. Passing one from a parent to a child, and on to a grandchild, so that an experience in one generation changes gene expression in later ones, is a different and much weaker claim in people. Most marks are stripped and reset in germ cells and again in the early embryo, and reviewers of this field report that the human evidence is still lacking while animal evidence is stronger (Bird, <i>Frontiers in Epigenetics and Epigenomics</i>, 2024; Breton and colleagues, 2024). Genomic imprinting is a real exception, and a narrow one: a small set of genes whose marks are reset each generation according to which parent they came through.</p>
+
+<h2>DNA methylation and CpG islands</h2>
+<p>In mammals a methyl group can be added to the C of a CG dinucleotide, written CpG to show that the C and the G are on the same strand, joined by a phosphate. A <b>CpG island</b> is a stretch of several hundred base pairs unusually rich in CpG, and most of them sit at promoters. The usual pattern is simple to state: a CpG island at an active promoter is mostly unmethylated, and heavy methylation of a promoter island goes with that gene being silent.</p>
+<p>The reason this is heritable is the geometry of CpG. Because CG read on one strand pairs with CG read on the other, every methylated CpG is part of a matched pair. After replication each new double helix has a methyl group on the old strand and none on the new one, and a maintenance enzyme recognizes exactly that half-methylated state and completes it. So the pattern is copied, strand by strand, every time the cell divides.</p>
+<figure id="fig-maintenance" data-fig="epigenetics-rna-interference-maintenance"><figcaption>A half-methylated CpG pair after replication is the signal the maintenance enzyme reads. That is why the pattern survives cell division.</figcaption></figure>
+<p>Methylation and the histone marks from the last topic are linked. Proteins that bind methylated CpG recruit the enzymes that strip acetyl groups off histones, which closes the chromatin further. That is why treatments that block methylation and treatments that block deacetylases often move the same genes.</p>
+<div class="worked">
+<p><b>Worked problem: does the methylation cause the silencing?</b> Three cultured cell lines are scored for methylation across one gene's promoter island and for that gene's mRNA, before and after a drug that stops new methylation so that the pattern is diluted out over several divisions.</p>
+<table class="compare">
+<thead><tr><th>Line</th><th>Island methylated</th><th>mRNA</th><th>mRNA after the drug</th></tr></thead>
+<tbody>
+<tr><th>A</th><td>6%</td><td>100</td><td>103</td></tr>
+<tr><th>B</th><td>58%</td><td>14</td><td>52</td></tr>
+<tr><th>C</th><td>89%</td><td>3</td><td>36</td></tr>
+</tbody>
+</table>
+<p><b>1. The correlation.</b> More methylation goes with less mRNA across the three lines. A correlation on its own would not settle the direction: silence could cause methylation rather than the other way round.</p>
+<p><b>2. What the drug adds.</b> The drug removes methylation and nothing else about the gene. In the two methylated lines the mRNA rises; in line A, at 6%, which had little methylation to lose, it does not move. An intervention that changes the proposed cause and moves the outcome is much stronger evidence than the correlation.</p>
+<p><b>3. Read the size of the effect.</b> Line C goes from 3 to 36, a rise of twelvefold, and still falls short of the 100 in line A. Removing methylation is not the same as restoring the active state, so something else differs too.</p>
+<p><b>4. State the limit.</b> The drug blocks methylation everywhere in the genome, so part of the rise could be indirect, through some other gene it reactivated. Targeting the methylation of this island alone would close that gap.</p>
+</div>
+
+<h2>RNA interference</h2>
+<p><b>RNA interference</b> is a system that uses short RNA molecules to shut specific genes down after transcription. Fire and Mello showed in 1998 that double-stranded RNA matching a gene silenced that gene in a roundworm far more effectively than either single strand, and the mechanism turned out to be shared across plants, fungi and animals.</p>
+<p>The steps are the same whichever kind of small RNA starts them.</p>
+<ul>
+<li><b>Dicer</b> cuts long double-stranded RNA into short duplexes about 21 to 23 nucleotides long.</li>
+<li>One strand is loaded into a complex called RISC, whose core protein is an Argonaute. The other strand is discarded.</li>
+<li>RISC uses the loaded strand to find RNA by base pairing, then silences it.</li>
+</ul>
+<figure id="fig-paths" data-fig="epigenetics-rna-interference-paths"><figcaption>Two sources, one shared middle. The difference in pairing at the end is what decides cutting against tuning.</figcaption></figure>
+<p>What happens next depends on how good the match is. A <b>siRNA</b> comes from a long double-stranded RNA, often one introduced by a virus, a transposable element, or an experimenter, and it matches its target along its whole length. A perfect match tells Argonaute to cut the target mRNA, which destroys it. A <b>microRNA</b> is coded in the organism's own genome, transcribed as a hairpin, and processed to the same size, but it pairs with its targets over only a short stretch, usually six to eight nucleotides near its 5&prime; end, and usually in the 3&prime; untranslated region of the mRNA. That partial pairing blocks translation and shortens the mRNA's life rather than cutting it in one place. Because the matched stretch is short, one microRNA has many target genes.</p>
+<div class="worked">
+<p><b>Worked problem: is this microRNA acting on this mRNA?</b> A reporter gene is tested with no extra sequence, with the 3&prime; untranslated region of a candidate target gene attached, and with the same region carrying six changed bases at the predicted pairing site. Each is measured in normal cells and in cells whose microRNA gene has been deleted.</p>
+<p><b>1. Set the baseline.</b> The reporter with no added sequence gives 100 in both kinds of cell. Everything else is read against that.</p>
+<p><b>2. The effect.</b> With the wild-type region attached, normal cells give 35. So that sequence costs the reporter about two thirds of its signal.</p>
+<p><b>3. Two controls, two ways to remove the effect.</b> Changing six bases at the pairing site brings the signal back to 97 in normal cells. Deleting the microRNA gene brings the wild-type construct back to 91. Each change on its own removes the effect, which is what a direct interaction predicts.</p>
+<p><b>4. What would have broken the case.</b> If the changed site had stayed at 35, the effect would come from some other part of that region. If deleting the microRNA had changed nothing, the effect would come from a different protein or RNA binding there.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling any regulation epigenetic.</b> The mark has to survive cell division. A transcription factor that comes and goes with a signal does not qualify.</li>
+<li><b>Saying methylation changes the DNA.</b> The sequence is the same. A methyl group on a C is a modification, and sequencing methods have to be designed specially to see it.</li>
+<li><b>Expecting a knockdown to be total.</b> RNA interference lowers a gene's output; it rarely removes it. A result of "no change in phenotype" after a partial knockdown is weak evidence.</li>
+<li><b>Treating a microRNA as having one target.</b> A six to eight base match turns up in many messages, so a single microRNA usually tunes a large set of genes a little rather than one gene a lot.</li>
+</ul>

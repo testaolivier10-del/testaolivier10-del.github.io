@@ -1,0 +1,46 @@
+<p>This is an mRNA: <code>5′‑CCUAUGGCUA AACGUUGGUA ACC‑3′</code>. It codes for five amino acids: Met, Ala, Lys, Arg, Trp. Start reading one base later and you get a completely different protein, with no warning that anything is wrong. This page shows how the message is read, how to find it in raw DNA, and how people worked out the code without ever seeing a codon.</p>
+
+<h2>Three bases at a time</h2>
+<p>An mRNA is read 5′ to 3′ in groups of three bases, called <b>codons</b>. The groups do not overlap and there are no spaces between them. Each codon stands for one amino acid in the chain, the <b>polypeptide</b>, or for "stop".</p>
+<p>Four bases in three places give $4^3 = 64$ codons. Of these, 61 stand for amino acids. AUG is the usual <b>start codon</b> and also means Met. UAA, UAG and UGA are <b>stop codons</b>. They stand for no amino acid.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Codon table"><table class="compare"><caption>The genetic code: mRNA codons, read 5′ to 3′</caption><thead><tr><th scope="col">1st base</th><th scope="col">2nd: U</th><th scope="col">2nd: C</th><th scope="col">2nd: A</th><th scope="col">2nd: G</th></tr></thead><tbody><tr><th scope="row">U</th><td style="white-space:nowrap">UUU Phe<br>UUC Phe<br>UUA Leu<br>UUG Leu</td><td style="white-space:nowrap">UCU Ser<br>UCC Ser<br>UCA Ser<br>UCG Ser</td><td style="white-space:nowrap">UAU Tyr<br>UAC Tyr<br>UAA Stop<br>UAG Stop</td><td style="white-space:nowrap">UGU Cys<br>UGC Cys<br>UGA Stop<br>UGG Trp</td></tr><tr><th scope="row">C</th><td style="white-space:nowrap">CUU Leu<br>CUC Leu<br>CUA Leu<br>CUG Leu</td><td style="white-space:nowrap">CCU Pro<br>CCC Pro<br>CCA Pro<br>CCG Pro</td><td style="white-space:nowrap">CAU His<br>CAC His<br>CAA Gln<br>CAG Gln</td><td style="white-space:nowrap">CGU Arg<br>CGC Arg<br>CGA Arg<br>CGG Arg</td></tr><tr><th scope="row">A</th><td style="white-space:nowrap">AUU Ile<br>AUC Ile<br>AUA Ile<br>AUG Met</td><td style="white-space:nowrap">ACU Thr<br>ACC Thr<br>ACA Thr<br>ACG Thr</td><td style="white-space:nowrap">AAU Asn<br>AAC Asn<br>AAA Lys<br>AAG Lys</td><td style="white-space:nowrap">AGU Ser<br>AGC Ser<br>AGA Arg<br>AGG Arg</td></tr><tr><th scope="row">G</th><td style="white-space:nowrap">GUU Val<br>GUC Val<br>GUA Val<br>GUG Val</td><td style="white-space:nowrap">GCU Ala<br>GCC Ala<br>GCA Ala<br>GCG Ala</td><td style="white-space:nowrap">GAU Asp<br>GAC Asp<br>GAA Glu<br>GAG Glu</td><td style="white-space:nowrap">GGU Gly<br>GGC Gly<br>GGA Gly<br>GGG Gly</td></tr></tbody></table></div><figure id="fig-gene" data-fig="genetic-code-gene"><figcaption>The mRNA matches the coding strand. Reading begins at AUG and ends at the first stop codon in the same frame.</figcaption></figure>
+
+<h2>The start codon sets the frame</h2>
+<p>A sequence can be cut into threes in three ways. Each is a <b>reading frame</b>. Double-stranded DNA has six: three on each strand. The cell uses the frame that begins at the start codon. A long run of codons from a start to a stop, with no stop in between, is an open reading frame. In random sequence a stop turns up about once in 21 codons, so a long open frame is a good sign of a gene.</p>
+<figure id="fig-frames" data-fig="genetic-code-frames"><figcaption>The same letters in three frames. The bases do not change, and the protein does.</figcaption></figure><div class="worked">
+<p><b>Worked problem: find the gene in double-stranded DNA.</b> The piece below is transcribed whole and codes for a short polypeptide. Find the template, the mRNA and the polypeptide.</p>
+<span role="group" tabindex="0" aria-label="Sequence" style="display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">5′-AGCTACCCGT AGTCAGACAT TAGCC-3′
+3′-TCGATGGGCA TCAGTCTGTA ATCGG-5′</span>
+<p><b>1. Look for ATG read 5′ to 3′ on each strand.</b> Top, left to right: none. Bottom, right to left: GGCTA <b>ATG</b> TCT GAC… There it is.</p>
+<p><b>2. Check the frame.</b> ATG TCT GAC TAC GGG <b>TAG</b>: a stop after five codons, and none before. The bottom strand is the coding strand, so the top strand is the template.</p>
+<p><b>3. Write the mRNA</b> 5′ to 3′, with U for T: <code>5′‑GGCUAAUGUC UGACUACGGG UAGCU‑3′</code>.</p>
+<p><b>4. Read it from AUG:</b> AUG UCU GAC UAC GGG UAG gives Met-Ser-Asp-Tyr-Gly, then stop.</p>
+<p>On exams the usual trap is a gene on the bottom strand. If no frame on the top strand works, turn the page around.</p>
+</div>
+
+<h2>Start and stop codons are not start and stop of transcription</h2>
+<p>RNA polymerase cannot read codons. It starts at +1, set by the promoter, and ends at the terminator. The start codon lies downstream of +1 and the stop codon upstream of the terminator, and both are inside the mRNA. So a mutation that creates an early stop codon gives a short polypeptide, and the transcript is still copied to its full length.</p>
+
+<h2>A degenerate code</h2>
+<p>With 61 codons for 20 amino acids, most amino acids have more than one. The code is <b>degenerate</b>. Leu, Ser and Arg have six codons each, and Met and Trp have one. Codons for the same amino acid often differ in the third base. No codon has two meanings, so mRNA to protein gives one answer, while protein to mRNA gives many. For Met-Phe-Leu there are $1 \times 2 \times 6 = 12$ possible mRNAs.</p>
+<p>This has a consequence for evolution. Two species can have the same protein and different mRNAs, or the same mRNA and different introns. DNA, mRNA and protein sequences do not vary equally: DNA varies most and protein least.</p>
+
+<h2>How the code was cracked</h2>
+<p><b>Groups of three.</b> In 1961 Francis Crick and others added and removed single base pairs near the start of a phage gene. One added pair ruined the gene, and so did two. Three close together restored it. A pair added and another removed nearby also worked. So the gene is read from a fixed start, in threes.</p>
+<p><b>Which codon means what.</b> Also in 1961, Marshall Nirenberg and Heinrich Matthaei put an RNA made of U alone into a cell extract. It made a chain of Phe, so UUU is Phe. Random mixtures gave more clues, and RNAs with a known repeat, made in Har Gobind Khorana's lab, gave the order of bases.</p>
+<div class="worked">
+<p><b>Worked problem: a random RNA.</b> RNA is made at random from 3 parts C and 2 parts G. What share of the amino acids will be Pro (CCN) and what share Gly (GGN)?</p>
+<p><b>1. Chance of each base:</b> C is 3/5 and G is 2/5.</p>
+<p><b>2. Codons this RNA can contain:</b> for Pro, CCC and CCG. For Gly, GGC and GGG.</p>
+<p><b>3. Multiply within a codon, add between codons.</b> Pro: $0.6^3 + 0.6^2 \times 0.4 = 0.216 + 0.144 = 0.36$. Gly: $0.4^2 \times 0.6 + 0.4^3 = 0.096 + 0.064 = 0.16$.</p>
+<p><b>4. Check.</b> The other four codons are for Ala (GCC, GCG) and Arg (CGC, CGG), 0.24 each. The total is $0.36 + 0.16 + 0.24 + 0.24 = 1$.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading from the first base.</b> Find the start codon first.</li>
+<li><b>Counting the stop codon as an amino acid.</b> 100 codons with the stop give 99 amino acids.</li>
+<li><b>Using the codon table on DNA or on the template strand.</b> It is written for mRNA, 5′ to 3′.</li>
+<li><b>Calling the code ambiguous.</b> It is degenerate: several codons for one amino acid, but one meaning for each codon.</li>
+</ul>
+<p>The code is shared by nearly all life, which is why a human gene can work in a bacterium. A few exceptions exist. In human mitochondria, for example, UGA means Trp.</p>

@@ -1,0 +1,49 @@
+<p>Siamese kittens are born nearly white. As they grow, the ears, face, paws and tail turn dark. The cat carries two copies of an allele of the pigment gene <i>TYR</i>, and the enzyme made from it works in cool skin and fails in warm skin. The womb is warm, so the newborn is pale. Later the cooler parts of the body make pigment. The genotype is the same from nose to tail. The phenotype is not.</p>
+<p>Such a version is a <b>temperature-sensitive allele</b>. It is a clear case of a general rule: a phenotype comes from a genotype acting in an environment, with other genes and with some chance.</p>
+
+<h2>Does it show, and how much?</h2>
+<p><b>Penetrance</b> is the share of individuals with a genotype who show the phenotype. If every one of them does, penetrance is complete. If some do not, it is incomplete.</p>
+<p><b>Expressivity</b> is how strongly the phenotype shows in those who have it. If it is mild in some and severe in others, expressivity is variable.</p>
+<figure id="fig-leaves" data-fig="penetrance-expressivity-leaves"><figcaption>Ten plants in each row, all with the same genotype. Penetrance counts the plants with spots. Expressivity compares the spots.</figcaption></figure>
+<p>Long QT syndrome, a condition of the heart rhythm, shows both. It is usually dominant. About a quarter of the people found to carry a mutation have a normal resting heart tracing, and the share depends on the gene (GeneReviews). Among those who are affected, some never faint and others have dangerous episodes.</p>
+
+<h2>Penetrance in a calculation</h2>
+<p>Inheriting the allele and showing it are two events. Multiply.</p>
+<div class="worked">
+<p><b>Worked problem: from counts to a risk.</b> DNA tests in several families find 80 people who carry one copy of a rare dominant allele. Of them, 56 are affected. One carrier is expecting a child with a partner who does not have the allele. What is the chance that the child will be affected?</p>
+<p><b>1. Penetrance.</b> $\frac{56}{80} = 0.70$. Use all 80 carriers on the bottom, not the 56.</p>
+<p><b>2. Genotype.</b> The carrier passes the allele with chance 1/2.</p>
+<p><b>3. Both.</b> $0.5 \times 0.70 = 0.35$.</p>
+<p><b>4. Check.</b> The chance of an unaffected child is 0.65. That is 0.50 without the allele plus 0.15 with the allele and no signs.</p>
+</div>
+<p>It does not matter whether the carrier is affected. A carrier without signs passes on the allele just as often.</p>
+<p>In pedigrees, incomplete penetrance looks like a skipped generation: an unaffected person with an affected parent and an affected child. That person carries the allele. For a rare dominant condition no other account is likely.</p>
+
+<h2>An unaffected relative is not in the clear</h2>
+<p>With complete penetrance, "unaffected" means "does not carry the dominant allele". With incomplete penetrance it does not. Use conditional probability.</p>
+<div class="worked">
+<p><b>Worked problem: update after seeing the phenotype.</b> The child in the last problem is born and grows up unaffected. Penetrance is 0.70. What is the chance that this person carries the allele?</p>
+<p><b>1. Start.</b> Carrier 1/2, not a carrier 1/2.</p>
+<p><b>2. Chance of being unaffected in each case.</b> Carrier: $1 - 0.70 = 0.30$. Not a carrier: 1.</p>
+<p><b>3. Multiply.</b> Carrier and unaffected: $0.5 \times 0.30 = 0.15$. Not a carrier and unaffected: $0.5 \times 1 = 0.50$.</p>
+<p><b>4. Share.</b> $\frac{0.15}{0.15 + 0.50} = \frac{0.15}{0.65} = \frac{3}{13}$, about 0.23.</p>
+<p>The chance falls from 0.50 to 0.23. It does not fall to 0.</p>
+</div>
+<p>Penetrance can also depend on age. In Huntington disease the signs usually begin in the thirties or forties, so an unaffected 25-year-old with an affected parent has learned very little. It can depend on the allele too: with 40 or more CAG repeats nearly all carriers develop the disease, and with 36 to 39 some do not.</p>
+
+<h2>One genotype, many environments</h2>
+<p>For traits that are measured, such as height, ask how a genotype responds to its surroundings. Grow one genotype in several environments and plot the phenotype. That curve is its <b>norm of reaction</b>.</p>
+<figure id="fig-norm" data-fig="penetrance-expressivity-norm"><figcaption>Two genotypes of a grass, invented data. Which one is taller depends on how much water they get.</figcaption></figure>
+<p>Read the graph in two ways. Along one line, the genotype is fixed and the environment changes. Between the lines at one point, the environment is fixed and the genotype changes. A steep line means that the phenotype depends strongly on the environment.</p>
+<p>When two norms cross, "which genotype is better?" has no single answer. And if you compare them at the point where they cross, you will think that they do not differ at all.</p>
+<p>PKU makes the same point for people. Two children can have the same genotype and very different health, depending on diet. Saying that a condition is genetic does not mean that the environment cannot change it.</p>
+
+<h2>The phenotype without the genotype</h2>
+<p>An environment can also produce a phenotype that looks like a genetic one. The result is a <b>phenocopy</b>. A chemical that stops limbs from forming can give a wild-type animal the look of a limb mutant. A phenocopy is not passed on, so breeding tells the two apart. In a family study, phenocopies add affected people who do not carry the allele, and unaffected carriers hide it. Both make a pedigree harder to read.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Mixing up the two words.</b> Penetrance is a share of a group: yes or no for each individual. Expressivity is a matter of degree.</li>
+<li><b>Dividing by affected people.</b> The bottom number is everyone with the genotype.</li>
+<li><b>Turning penetrance around.</b> A penetrance of 70% is the chance that a carrier is affected. It is not the chance that an unaffected relative is a carrier.</li>
+</ul>

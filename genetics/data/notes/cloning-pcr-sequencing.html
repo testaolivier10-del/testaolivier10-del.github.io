@@ -1,0 +1,51 @@
+<p>Most of the genetics in this book is read off phenotypes. The tools here read the DNA itself: copy one stretch a billion times, sort pieces by size, cut at chosen sequences, read the order of bases. None of them is hard once you keep one habit: write both strands, with their 5&prime; and 3&prime; ends marked, before you decide anything.</p>
+
+<h2>Cutting at chosen sequences</h2>
+<p>A <b>restriction enzyme</b> is a bacterial enzyme that cuts double-stranded DNA wherever a short sequence appears. Most recognition sites are 4 or 6 bp and read the same 5&prime; to 3&prime; on both strands, so one site is one cut through the double helix. GGATCC is such a site: its partner strand, read 5&prime; to 3&prime;, is also GGATCC. A given enzyme cuts a given piece of DNA into a fixed set of fragments, so the fragment sizes are a fingerprint of the sequence. An inherited difference that changes the number or spacing of sites, and so the fragment sizes, is an <b>RFLP</b>, a restriction fragment length polymorphism, and RFLPs were the first widely used DNA markers.</p>
+<p><b>Gel electrophoresis</b> sorts the fragments. DNA is negatively charged, so it moves toward the positive electrode through a gel mesh, and short fragments slip through faster. Run fragments of known size alongside and you can read a size off any band.</p>
+
+<h2>Copying one stretch: PCR</h2>
+<p><b>PCR</b>, the polymerase chain reaction, copies the stretch of DNA that lies between two primers. Each cycle has three steps: heat the DNA so the strands separate, cool it so the primers anneal to their matching sequences, then let a heat-stable DNA polymerase extend each primer. Since each cycle doubles the number of copies of the region between the primers, 25 cycles turn one molecule into something on the order of 2<sup>25</sup>, which is about 34 million.</p>
+<p>Primers are where the reasoning lives, because DNA polymerase extends only from a 3&prime; end and only along a template read 3&prime; to 5&prime;. So one primer has to match the bottom strand and the other the top strand, and they have to point toward each other. In practice:</p>
+<ul>
+<li>The forward primer is written as a piece of the top strand, 5&prime; to 3&prime;. It anneals to the bottom strand.</li>
+<li>The reverse primer is written as a piece of the bottom strand, 5&prime; to 3&prime;, which is the reverse complement of the top strand at that point. It anneals to the top strand.</li>
+<li>The product runs from the 5&prime; end of the forward primer to the 5&prime; end of the reverse primer, and its length is the number of bases in that span, both primers included.</li>
+</ul>
+<figure id="fig-primers" data-fig="cloning-pcr-sequencing-primers"><figcaption>Two primers that point toward each other give a product. Two taken from the same strand point the same way and give nothing.</figcaption></figure>
+<div class="worked">
+<p><b>Worked problem: pick the pair.</b> The top strand of a 90 bp fragment begins 5&prime;-TCGAGCATTCAGCCTAGGAT, and its bases 61 to 80 read AGGTCATTACGGTCAAGTCA. Which pair of primers gives a product, and how long is it?</p>
+<p><b>Candidates:</b> P1 5&prime;-AGGTCATTACGGTCAAGTCA-3&prime;, P2 5&prime;-TCGAGCATTCAGCCTAGGAT-3&prime;, P3 5&prime;-TGACTTGACCGTAATGACCT-3&prime;.</p>
+<p><b>1. Place each one.</b> P2 is the first 20 bases of the top strand. P1 is bases 61 to 80 of the top strand. P3 is nowhere on the top strand; reverse and complement it and you get AGGTCATTACGGTCAAGTCA, which is bases 61 to 80, so P3 is that same stretch read along the bottom strand.</p>
+<p><b>2. Ask which strand each one anneals to.</b> P1 and P2 are both top-strand sequences, so both anneal to the bottom strand, and both polymerases set off in the same direction. No product. P2 and P3 sit on opposite strands.</p>
+<p><b>3. Check that they face each other.</b> P2 extends rightward from base 1. P3 anneals at bases 61 to 80 and extends leftward. They converge, so the region between them is copied. P1 and P3 are the same stretch on opposite strands, so that pair only copies itself.</p>
+<p><b>4. Length.</b> From the 5&prime; end of P2 (base 1) to the 5&prime; end of P3 (base 80) is 80 bp, both primer sequences included. The last 10 bases of the fragment are not in the product, because nothing primes beyond base 80: a PCR product is set by the primers, not by the piece of DNA you started with.</p>
+</div>
+
+<h2>Mapping sites from digests</h2>
+<div class="worked">
+<p><b>Worked problem: build a map.</b> A linear piece of DNA 5,800 bp long is cut with EcoRI, with HindIII, and with both. The gels give EcoRI: 1,200, 1,800 and 2,800; HindIII: 2,500 and 3,300; both: 1,200, 1,300, 1,500 and 1,800.</p>
+<p><b>1. Count the cuts.</b> On a linear piece, <i>n</i> fragments means <i>n</i> &minus; 1 cuts. Three EcoRI fragments means two EcoRI sites, and two HindIII fragments means one HindIII site. Each lane adds to 5,800, which is the first thing to check.</p>
+<p><b>2. Place the HindIII site.</b> One site splitting 5,800 into 2,500 and 3,300 sits 2,500 bp from one end. Call that end the left end for now.</p>
+<p><b>3. Place the EcoRI sites using the double digest.</b> The double digest holds 1,200 and 1,800, which also appear in the EcoRI lane, so those two fragments contain no HindIII site. The 2,800 bp EcoRI fragment is missing from the double digest, and 1,300 + 1,500 = 2,800, so the HindIII site lies inside it, 1,300 from one of its ends.</p>
+<p><b>4. Write the order and check.</b> Left end, EcoRI at 1,200, HindIII at 2,500, EcoRI at 4,000, right end at 5,800. Fragments: EcoRI 1,200 / 2,800 / 1,800; HindIII 2,500 / 3,300; both 1,200 / 1,300 / 1,500 / 1,800. All three lanes match. The mirror image of this map, read from the other end, fits equally well, and no digest can tell the two apart.</p>
+</div>
+
+<figure id="fig-map" data-fig="cloning-pcr-sequencing-map"><figcaption>Three lanes and the one map that fits all of them. Its mirror image fits too, and no digest separates the two.</figcaption></figure>
+<h2>Holding a piece of DNA: vectors and two kinds of clone</h2>
+<p>A <b>cloning vector</b> is a DNA molecule that replicates in a host cell and carries an inserted piece: usually a plasmid with an origin of replication, a selectable marker such as a drug resistance gene, and a short run of unique restriction sites. Cut vector and insert with the same enzyme, join them, and the host copies the result at every division.</p>
+<p>What you put in matters. A genomic clone is a piece of chromosomal DNA, introns and all. A <b>cDNA</b> clone is made by copying mRNA back into DNA with reverse transcriptase, so it holds the exons joined, with no introns, and it exists only for genes the source tissue was transcribing. If you want to know where an intron is, use the genomic clone. If you want a bacterium to make the protein, use the cDNA, because a bacterium cannot splice.</p>
+
+<h2>Reading the bases</h2>
+<p><b>Sanger sequencing</b> copies a template with a small share of dideoxy nucleotides mixed in. A dideoxy nucleotide has no 3&prime; OH, so whenever one is added the chain stops. The result is a population of fragments, one ending at every position, and sorting them by size gives the sequence: the shortest fragment ended at the base nearest the primer, so reading from the small end upward gives the new strand 5&prime; to 3&prime;.</p>
+<p><b>Next-generation sequencing</b> replaced Sanger for anything large. Millions of short fragments are sequenced in parallel and the reads are assembled by computer. Reads are shorter and less accurate one by one, but the sequence per run is larger by many orders of magnitude, which is what made whole genomes and RNA-seq routine.</p>
+<p>One more tool rests on the same methods. An <b>STR</b>, a short tandem repeat, is a stretch where a unit of two to five bases is repeated, and people differ in how many repeats they carry. PCR across an STR gives a product whose length reports the repeat number, so a person's two alleles show up as two band positions. A child received one allele at each locus from each parent, which is what makes a panel of STRs useful for identity and parentage.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Writing both primers from the top strand.</b> It looks right on paper and gives no product.</li>
+<li><b>Forgetting the primers are in the product.</b> The length runs from one primer's 5&prime; end to the other's.</li>
+<li><b>Reading a gel as anything but length.</b> A band says a fragment of that size is present, not which gene it came from.</li>
+<li><b>Expecting a cDNA library to hold every gene.</b> It holds only what that tissue was transcribing when the RNA was taken.</li>
+<li><b>Mixing up read and template.</b> A Sanger read is the new strand; the template reads the other way and has the complementary bases.</li>
+</ul>

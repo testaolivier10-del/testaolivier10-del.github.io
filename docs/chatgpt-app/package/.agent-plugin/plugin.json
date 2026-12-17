@@ -1,0 +1,135 @@
+{
+  "name": "levlprep",
+  "version": "1.3.0",
+  "description": "A study coach that remembers what each student got wrong across chats and quizzes them in an exam format card for NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses.",
+  "author": {
+    "name": "Olivier Testa",
+    "email": "hello@levlprep.com",
+    "url": "https://levlprep.com"
+  },
+  "homepage": "https://levlprep.com",
+  "license": "Proprietary",
+  "keywords": [
+    "study",
+    "practice questions",
+    "AP",
+    "NREMT",
+    "EMT",
+    "organic chemistry",
+    "anatomy",
+    "test prep"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "LevlPrep",
+        "shortDescription": "Study coach that remembers",
+        "longDescription": "LevlPrep is a study coach for hard exams: NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses (Biology, Chemistry, Physics 1, Calculus AB and BC, Precalculus, Statistics, Environmental Science, Psychology, Macroeconomics, Microeconomics and Human Geography).\n\nWhat it adds to ChatGPT:\n1. It remembers your practice across chats. Every answer you check is saved, so in a new chat you can ask \"What should I study today?\" and get your accuracy by topic, your weakest topics and how many missed questions are waiting.\n2. It brings back what you got wrong. Ask to review your mistakes and LevlPrep quizzes you again on the exact questions you missed, and new sets never repeat questions you already answered.\n3. It grades in the exam's own formats: more than 20,000 written and reviewed questions, including select all that apply, put in order, numeric answers with units and typed math expressions, graded by code rather than guessed. Every option comes with its own explanation.\n4. It follows each course's study path, so it can tell you which topic comes next and link to the notes, videos and full exams on levlprep.com.\n\nYou can practice up to 15 questions a day in ChatGPT.",
+        "developerName": "Olivier Testa",
+        "category": "Education & Research",
+        "websiteURL": "https://levlprep.com",
+        "supportURL": "https://levlprep.com/about.html",
+        "privacyPolicyURL": "https://levlprep.com/privacy.html",
+        "termsOfServiceURL": "https://levlprep.com/terms.html",
+        "defaultPrompt": [
+          "What should I study today?",
+          "Review the questions I got wrong",
+          "Quiz me on SN1 reactions"
+        ],
+        "brandColor": "#16332E",
+        "brandColorDark": "#FFD43B",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png",
+        "composerIcon": "./assets/composer-icon.png",
+        "composerIconDark": "./assets/composer-icon-dark.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Quiz, then the answers are saved",
+              "prompt": "Quiz me on SN1 reactions with LevlPrep.",
+              "tools_triggered": "practice_questions, record_results",
+              "expected_behavior": "Shows the practice card for Organic Chemistry, SN1. Each time the user checks an answer, the card saves it with record_results (hidden from the model), and the last screen says the answers are saved."
+            },
+            {
+              "description": "Study plan from practice saved in earlier chats",
+              "prompt": "What should I study today?",
+              "tools_triggered": "study_plan",
+              "expected_behavior": "After the user has answered some questions (in this chat or an earlier one), study_plan returns their accuracy by topic, weakest topics, missed questions waiting and the next topic on the path, and ChatGPT gives a two or three line plan. With no saved practice it says so and offers a first set."
+            },
+            {
+              "description": "Review of missed questions",
+              "prompt": "Review the questions I got wrong.",
+              "tools_triggered": "practice_questions",
+              "expected_behavior": "Calls practice_questions with mode review and shows a card with only the questions the user answered wrong before. If nothing was missed it says so."
+            },
+            {
+              "description": "Exam format items graded by code",
+              "prompt": "Give me AP Calc questions on derivatives of ln x.",
+              "tools_triggered": "practice_questions",
+              "expected_behavior": "Shows AP Calculus AB questions with math drawn correctly; typed expression and numeric answers are graded in the card and every option has its own explanation."
+            },
+            {
+              "description": "Explain a topic from the notes",
+              "prompt": "Explain the primary assessment for the NREMT.",
+              "tools_triggered": "get_notes",
+              "expected_behavior": "Calls get_notes for NREMT-EMT, Primary Assessment and replies with the summary, key terms, the next topic and the link to the full notes."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Essay writing is outside LevlPrep: ChatGPT answers without calling it",
+              "prompt": "Write my history essay for me."
+            },
+            {
+              "description": "Weather is unrelated: LevlPrep is not called",
+              "prompt": "What's the weather in Chicago?"
+            },
+            {
+              "description": "Travel booking is unrelated: LevlPrep is not called",
+              "prompt": "Book me a flight to Denver."
+            }
+          ]
+        },
+        "demo_recording_url": "https://youtu.be/wgjgMac-Fjk"
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "Memory across chats: answers are saved, study_plan shows progress and the next topic, review mode quizzes past mistakes, and new sets skip questions already answered."
+      }
+    }
+  },
+  "interface": {
+    "displayName": "LevlPrep",
+    "shortDescription": "Study coach that remembers",
+    "longDescription": "LevlPrep is a study coach for hard exams: NREMT-EMT, Organic Chemistry, Anatomy & Physiology and 12 AP courses (Biology, Chemistry, Physics 1, Calculus AB and BC, Precalculus, Statistics, Environmental Science, Psychology, Macroeconomics, Microeconomics and Human Geography).\n\nWhat it adds to ChatGPT:\n1. It remembers your practice across chats. Every answer you check is saved, so in a new chat you can ask \"What should I study today?\" and get your accuracy by topic, your weakest topics and how many missed questions are waiting.\n2. It brings back what you got wrong. Ask to review your mistakes and LevlPrep quizzes you again on the exact questions you missed, and new sets never repeat questions you already answered.\n3. It grades in the exam's own formats: more than 20,000 written and reviewed questions, including select all that apply, put in order, numeric answers with units and typed math expressions, graded by code rather than guessed. Every option comes with its own explanation.\n4. It follows each course's study path, so it can tell you which topic comes next and link to the notes, videos and full exams on levlprep.com.\n\nYou can practice up to 15 questions a day in ChatGPT.",
+    "developerName": "Olivier Testa",
+    "category": "Education & Research",
+    "websiteURL": "https://levlprep.com",
+    "supportURL": "https://levlprep.com/about.html",
+    "privacyPolicyURL": "https://levlprep.com/privacy.html",
+    "termsOfServiceURL": "https://levlprep.com/terms.html",
+    "defaultPrompt": [
+      "What should I study today?",
+      "Review the questions I got wrong",
+      "Quiz me on SN1 reactions"
+    ],
+    "brandColor": "#16332E",
+    "brandColorDark": "#FFD43B",
+    "logo": "./assets/logo.png",
+    "logoDark": "./assets/logo-dark.png",
+    "composerIcon": "./assets/composer-icon.png",
+    "composerIconDark": "./assets/composer-icon-dark.png",
+    "capabilities": [
+      "Remembers progress across chats",
+      "Reviews past mistakes",
+      "Exam format grading",
+      "Study plan and next topic"
+    ]
+  }
+}

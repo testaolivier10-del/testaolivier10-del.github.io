@@ -1,0 +1,70 @@
+<p>Mendel crossed true-breeding peas that had round yellow seeds with true-breeding peas that had wrinkled green seeds. Every F<sub>1</sub> seed was round and yellow. In the F<sub>2</sub> he counted 556 seeds: 315 round yellow, 108 round green, 101 wrinkled yellow and 32 wrinkled green. Two of those four kinds, round green and wrinkled yellow, had not existed in either parent line. This page explains where they came from and why the four counts sit so close to 9 : 3 : 3 : 1.</p>
+
+<h2>Look at one gene at a time</h2>
+<p>Four numbers are hard to read, so start by ignoring color. Round seeds number $315 + 108 = 423$, and wrinkled seeds $101 + 32 = 133$. That is 3.18 to 1. Now ignore shape. Yellow seeds number $315 + 101 = 416$, and green seeds $108 + 32 = 140$, or 2.97 to 1. Each gene is doing exactly what it does on its own: round (<i>R</i>) over wrinkled (<i>r</i>), yellow (<i>Y</i>) over green (<i>y</i>), both close to 3 : 1. The F<sub>1</sub> was <i>Rr Yy</i>.</p>
+<p>What is new is how the two genes combine. Among the yellow seeds, 315 of 416 are round, which is 76%. Among the green seeds, 108 of 140 are round, which is 77%. Knowing the color tells you nothing about the shape. The two genes are passed on independently.</p>
+
+<h2>Why: two pairs of homologs, two ways to line up</h2>
+<p>The two genes are on different chromosomes. A cell that is <i>Aa Bb</i> has one pair of homologs carrying <i>A</i> and <i>a</i>, and another pair carrying <i>B</i> and <i>b</i>. In metaphase I each pair lines up with one homolog facing each pole, and which way a pair faces is random. The pairs do not influence each other.</p>
+<figure id="fig-alignments" data-fig="two-gene-crosses-alignments"><figcaption>Half of the cells line up one way and half the other way. Add their gametes and the four types come out equal.</figcaption></figure>
+<p>In half the cells <i>A</i> and <i>B</i> go to the same pole, and the gametes are <i>AB</i> and <i>ab</i>. In the other half <i>A</i> goes with <i>b</i>, and the gametes are <i>Ab</i> and <i>aB</i>. So an <i>Aa Bb</i> plant makes 1/4 of each. This is <b>independent assortment</b>: alleles of different genes go into gametes independently of one another.</p>
+<p>It holds for genes on different chromosomes. It also holds for genes far apart on one chromosome, because crossing over mixes them well. It fails for genes that sit close together on the same chromosome. In this chapter you can assume it unless the numbers say otherwise.</p>
+
+<h2>Building 9 : 3 : 3 : 1</h2>
+<p>A cross that follows two genes, <i>Rr Yy</i> × <i>Rr Yy</i>, is a <b>dihybrid cross</b>. You could draw a square with 16 boxes. It works, but it is slow and easy to get wrong. Instead, treat it as two one-gene crosses that happen at once.</p>
+<ul>
+<li><i>Rr</i> × <i>Rr</i> gives 3/4 round and 1/4 wrinkled.</li>
+<li><i>Yy</i> × <i>Yy</i> gives 3/4 yellow and 1/4 green.</li>
+</ul>
+<p>The genes are independent, so 3/4 of the round seeds are yellow, and so are 3/4 of the wrinkled ones. Taking 3/4 of 3/4 means multiplying.</p>
+<figure id="fig-square" data-fig="two-gene-crosses-square"><figcaption>Cut the square at 3/4 in both directions. The four areas are the four phenotypes.</figcaption></figure>
+<table class="compare">
+<thead><tr><th>Phenotype</th><th>Genotypes</th><th>Chance</th></tr></thead>
+<tbody>
+<tr><th>Round, yellow</th><td><i>R_ Y_</i></td><td>3/4 × 3/4 = 9/16</td></tr>
+<tr><th>Round, green</th><td><i>R_ yy</i></td><td>3/4 × 1/4 = 3/16</td></tr>
+<tr><th>Wrinkled, yellow</th><td><i>rr Y_</i></td><td>1/4 × 3/4 = 3/16</td></tr>
+<tr><th>Wrinkled, green</th><td><i>rr yy</i></td><td>1/4 × 1/4 = 1/16</td></tr>
+</tbody>
+</table>
+<p>Check that the chances add to 1: $\frac{9}{16} + \frac{3}{16} + \frac{3}{16} + \frac{1}{16} = 1$. The blank in <i>R_</i> means "either allele", so <i>R_ Y_</i> covers four genotypes.</p>
+<div class="worked">
+<p><b>Worked problem: forward, with two different parents.</b> In tomatoes, purple stem (<i>A</i>) is dominant to green (<i>a</i>), and tall (<i>D</i>) is dominant to dwarf (<i>d</i>). The genes assort independently. You cross <i>Aa Dd</i> × <i>aa Dd</i> and grow 360 offspring. How many should be tall with green stems?</p>
+<p><b>1. Stem gene alone:</b> <i>Aa</i> × <i>aa</i> gives 1/2 purple and 1/2 green.</p>
+<p><b>2. Height gene alone:</b> <i>Dd</i> × <i>Dd</i> gives 3/4 tall and 1/4 dwarf.</p>
+<p><b>3. Multiply:</b> green and tall is $\frac{1}{2} \times \frac{3}{4} = \frac{3}{8}$.</p>
+<p><b>4. Count:</b> $\frac{3}{8} \times 360 = 135$ plants.</p>
+<p>The full ratio is 3 purple tall : 1 purple dwarf : 3 green tall : 1 green dwarf. It is not 9:3:3:1, because the parents are not both <i>Aa Dd</i>.</p>
+</div>
+
+<h2>Ratios worth recognizing</h2>
+<table class="compare">
+<thead><tr><th>Phenotype ratio</th><th>Made from</th><th>Cross</th></tr></thead>
+<tbody>
+<tr><th>9 : 3 : 3 : 1</th><td>(3:1) × (3:1)</td><td><i>Aa Bb</i> × <i>Aa Bb</i></td></tr>
+<tr><th>3 : 3 : 1 : 1</th><td>(3:1) × (1:1)</td><td><i>Aa Bb</i> × <i>Aa bb</i></td></tr>
+<tr><th>1 : 1 : 1 : 1</th><td>(1:1) × (1:1)</td><td><i>Aa Bb</i> × <i>aa bb</i>, the two-gene testcross (also <i>Aa bb</i> × <i>aa Bb</i>)</td></tr>
+<tr><th>3 : 1</th><td>(3:1) × (all one kind)</td><td><i>Aa BB</i> × <i>Aa bb</i>, for example</td></tr>
+</tbody>
+</table>
+
+<h2>Working backward</h2>
+<p>Given four counts, never try to match the whole pattern at once. Split it by gene.</p>
+<div class="worked">
+<p><b>Worked problem: backward.</b> Two tall tomato plants with purple stems give 148 purple tall, 51 purple dwarf, 0 green tall and 0 green dwarf. What are the parents?</p>
+<p><b>1. Stem gene.</b> Purple: $148 + 51 = 199$. Green: 0. With no green offspring among 199, at least one parent is <i>AA</i>.</p>
+<p><b>2. Height gene.</b> Tall: 148. Dwarf: 51. That is 2.9 to 1, so both parents are <i>Dd</i>.</p>
+<p><b>3. Combine.</b> One parent is <i>AA Dd</i>. The other is <i>AA Dd</i> or <i>Aa Dd</i>, and these offspring cannot tell you which.</p>
+<p><b>4. Check.</b> Both answers predict 3 purple tall : 1 purple dwarf. To separate them, testcross each parent and look for green stems.</p>
+</div>
+<p>Saying "these data cannot tell" is a complete answer when it is true. Exam questions are often built so that one parent stays uncertain.</p>
+
+<h2>Shares inside a class</h2>
+<p>Pick a round yellow F<sub>2</sub> seed. What is the chance that it breeds true for both traits? Use the rule from one gene, twice. A round seed is <i>RR</i> with chance 1/3, and a yellow seed is <i>YY</i> with chance 1/3, so the chance of both is $\frac{1}{3} \times \frac{1}{3} = \frac{1}{9}$. The chance that it is heterozygous for both is $\frac{2}{3} \times \frac{2}{3} = \frac{4}{9}$. These are shares of the 9/16 that look round and yellow. Out of the whole F<sub>2</sub>, the same two groups are 1/16 and 4/16.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Writing gametes with two alleles of one gene.</b> A gamete of <i>Aa Bb</i> is <i>AB</i>, <i>Ab</i>, <i>aB</i> or <i>ab</i>, never <i>Aa</i>.</li>
+<li><b>Expecting 9:3:3:1 from every two-gene cross.</b> It needs both parents to be heterozygous for both genes.</li>
+<li><b>Thinking the starting combination matters.</b> <i>AA BB</i> × <i>aa bb</i> and <i>AA bb</i> × <i>aa BB</i> give the same F<sub>1</sub>, <i>Aa Bb</i>, and for genes that assort independently the same F<sub>2</sub>.</li>
+</ul>

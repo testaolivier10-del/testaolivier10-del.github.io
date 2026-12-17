@@ -1,0 +1,54 @@
+<p>A bacterium decides whether to transcribe a gene. A human cell has a harder question: which of its roughly 20,000 genes belong in a liver cell, and which in a red blood cell, when every cell carries the same DNA. The answer is not an operon. It is a set of control sequences scattered around each gene, the proteins that read them, and the packaging of the DNA itself. This page is about those three layers and about the experiment that finds them.</p>
+
+<h2>Proteins that read sequences</h2>
+<p>A <b>transcription factor</b> is a protein that binds a specific DNA sequence and changes how much a nearby gene is transcribed. A factor that raises transcription is an <b>activator</b>. Activators rarely touch RNA polymerase directly; they pull in a coactivator, a large complex that bridges to the polymerase machinery at the promoter. A factor that lowers transcription does the opposite, often by pulling in enzymes that tighten the packaging.</p>
+<p>The promoter of a eukaryotic gene is not enough to say when the gene is read. It gets polymerase started, but on its own it usually gives a weak, untargeted level. The timing and the tissue come from sequences elsewhere.</p>
+
+<h2>Enhancers, silencers and boundaries</h2>
+<p>An <b>enhancer</b> is a short stretch of DNA, typically a few hundred base pairs, that carries binding sites for several activators and raises transcription of a target gene. Two properties make it unlike a bacterial operator:</p>
+<ul>
+<li><b>Distance does not matter much.</b> An enhancer can sit thousands or even a million base pairs away, upstream, downstream, or inside an intron. The DNA loops so that the enhancer's proteins reach the promoter.</li>
+<li><b>Orientation does not matter.</b> Flip the piece around and it still works, because what counts is which proteins it gathers, not which way they point.</li>
+</ul>
+<p>A <b>silencer</b> is the mirror image: a sequence that gathers proteins that lower transcription, also at a distance. A related element, an insulator, sits between an enhancer and a promoter and blocks the enhancer from reaching across it. Insulators are why a strong enhancer does not switch on every gene in its neighborhood.</p>
+<p>A real example: the human gene <i>BCL11A</i> keeps fetal hemoglobin switched off after birth. Its own switch is an enhancer inside its second intron, about 58 kb from the transcription start, and that enhancer is used in red blood cell precursors and not in other cells (Bauer et al., <i>Science</i> 342:253, 2013). Breaking a single activator binding site inside it lowers <i>BCL11A</i> in red cell precursors, which raises fetal hemoglobin. A therapy approved in December 2023 edits that site in a person's own blood stem cells to treat sickle cell disease.</p>
+<figure id="fig-loop" data-fig="eukaryotic-regulation-loop"><figcaption>An enhancer reaches its promoter by looping. An insulator between them blocks the reach; a silencer gathers proteins that lower transcription.</figcaption></figure>
+
+<h2>The third layer: packaging</h2>
+<p>DNA in a eukaryotic nucleus is wrapped around histones in nucleosomes. A sequence buried in tightly packed chromatin is not available to a transcription factor, however good a match it is. <b>Chromatin remodeling</b> is the set of processes that change that access. Remodeling complexes use ATP to slide nucleosomes aside or evict them. Separately, enzymes add acetyl groups to histone tails. Histone acetylation weakens the grip of the histones on the DNA and is a landing mark for proteins that open chromatin further, so acetylated regions are generally accessible and transcribed; the enzymes that strip acetyl groups off (histone deacetylases) go with closed, silent regions.</p>
+<figure id="fig-chromatin" data-fig="eukaryotic-regulation-chromatin"><figcaption>The same enhancer in two cell types. Access comes first: a factor can only bind a sequence that is not wrapped up.</figcaption></figure>
+<p>These layers are not separate stories. An activator bound at an enhancer usually recruits an acetylating enzyme, which opens the local chromatin, which lets more factors bind. Causes run in both directions, which is why experiments have to test one piece at a time.</p>
+
+<h2>How the pieces are found: reporter genes</h2>
+<p>A <b>reporter gene</b> codes for a protein that is easy to measure and that the cell does not normally make, such as firefly luciferase, which gives off light, or an enzyme that turns a colorless substrate blue. Fuse a piece of DNA to a reporter, put the construct into cells, and the light you measure tells you what that piece of DNA does to transcription. Then delete parts of it and see what the light does.</p>
+<div class="worked">
+<p><b>Worked problem: read a deletion series.</b> A rat gene is transcribed in muscle and not in a skin fibroblast line. Pieces of DNA upstream of it, each ending at +60, are fused to luciferase and put into a muscle cell line and a fibroblast line. Light is reported in relative units.</p>
+<table class="compare">
+<thead><tr><th>Construct</th><th>Muscle</th><th>Fibroblast</th></tr></thead>
+<tbody>
+<tr><th>&minus;3,200 to +60</th><td>100</td><td>3</td></tr>
+<tr><th>&minus;1,900 to +60</th><td>94</td><td>48</td></tr>
+<tr><th>&minus;800 to +60</th><td>9</td><td>7</td></tr>
+<tr><th>&minus;150 to +60</th><td>5</td><td>4</td></tr>
+</tbody>
+</table>
+<p><b>1. Compare neighbors, not the whole list.</b> Each row differs from the one above by one interval, so each change in light is caused by the interval that was dropped.</p>
+<p><b>2. Going from &minus;3,200 to &minus;1,900:</b> muscle barely moves, 100 to 94, while the fibroblast line rises from 3 to 48. Something in &minus;3,200 to &minus;1,900 was holding the gene down in fibroblasts. That is a silencer.</p>
+<p><b>3. Going from &minus;1,900 to &minus;800:</b> muscle falls from 94 to 9. Something in &minus;1,900 to &minus;800 was raising the gene in muscle cells. That is an enhancer, and it is the part that makes the gene muscle-specific.</p>
+<p><b>4. The last row</b> is the promoter with almost nothing else, and it gives 5 and 4. A bare promoter gives a low level in any cell, which is the baseline every other row is measured against. Notice that reading the top row against the bottom row alone would have hidden the silencer completely.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: is it really an enhancer?</b> You suspect the &minus;1,900 to &minus;800 piece is an enhancer. Three more constructs are made in the muscle line: the piece in its normal place gives 94; the same piece flipped end for end gives 97; the piece removed from upstream and inserted 2 kb downstream of the reporter gives 85. Interpret.</p>
+<p><b>1. State the prediction first.</b> An enhancer should work in either orientation and from either side, because it acts by gathering proteins that loop to the promoter. A promoter should not.</p>
+<p><b>2. Orientation.</b> 94 against 97 is no real difference, so flipping it changes nothing. A promoter flipped end for end would lose almost all activity, because polymerase would set off the other way.</p>
+<p><b>3. Position.</b> Moving it 2 kb past the reporter keeps 85 of 94. Distance and side do not matter much, as expected.</p>
+<p><b>4. Conclusion and its limit.</b> The piece behaves like an enhancer. What this does not show is which proteins bind it; for that you would mutate single binding sites inside the piece and see which mutation costs you the muscle signal.</p>
+</div>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Expecting an operon.</b> Nearly every protein gene in a eukaryote has its own promoter and its own mRNA. Genes that work together are coordinated by sharing transcription factors, not a promoter.</li>
+<li><b>Reading a deletion series from the top row only.</b> The information is in the differences between neighboring rows. A row's own number says little by itself.</li>
+<li><b>Calling anything upstream a promoter.</b> A promoter is where polymerase starts and is orientation-dependent. An enhancer is a gathering site and is not.</li>
+<li><b>Treating closed chromatin as the whole explanation.</b> Packaging decides what is available, but an available sequence still needs the right factor present in that cell.</li>
+</ul>

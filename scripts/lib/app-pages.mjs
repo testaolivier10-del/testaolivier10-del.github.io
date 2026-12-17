@@ -9,6 +9,7 @@
    sitemap-noindex holds both. Paths are repo-relative. */
 export const APP_STATE_PAGES = [
   'account.html',
+  'settings.html',
   'search.html',
   'nremt/dashboard.html',
   'nremt/review.html',
@@ -52,6 +53,9 @@ export const APP_STATE_PAGES = [
   'human-geography/dashboard.html',
   'human-geography/review.html',
   'human-geography/search.html',
+  'genetics/dashboard.html',
+  'genetics/review.html',
+  'genetics/search.html',
   // The guided study path (docs/guided-path.md): one per course, the student's own path.
   'nremt/path.html',
   'ochem/path.html',
@@ -68,8 +72,26 @@ export const APP_STATE_PAGES = [
   'macroeconomics/path.html',
   'microeconomics/path.html',
   'human-geography/path.html',
+  'genetics/path.html',
 ];
 
 export const NOINDEX = '<meta name="robots" content="noindex, follow">';
 
 export const isNoindex = (html) => /<meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(html);
+
+/* Course app pages kept out of Google (owner, 2026-12-12). Every course has the
+   same practice, exams, flashcards, justify, free response and tools hub
+   screens, about 80 to 230 words each and built from one template, which is
+   the "many near-identical pages" pattern behind the October search drop
+   (Project doc claude/levlprep-google-recovery-research-2026-12-12.md).
+   Students see no change: the deploy adds noindex, follow to the deployed copy
+   (scripts/build-deploy.mjs) and build-sitemap.mjs leaves them out. The NREMT
+   practice and exams pages are their own builds with real text (328 and 851
+   words) and match what people search ("nremt practice test"), so they stay. */
+export const SEARCH_HIDDEN_PAGES = ['practice.html', 'exams.html', 'flashcards.html', 'justify.html', 'frq.html', 'tools.html'];
+const SEARCH_KEEP = new Set(['nremt/practice.html', 'nremt/exams.html']);
+export function isSearchHidden(rel, courseDirs) {
+  const parts = rel.split('/');
+  return parts.length === 2 && courseDirs.includes(parts[0]) && SEARCH_HIDDEN_PAGES.includes(parts[1]) && !SEARCH_KEEP.has(rel);
+}
+export const addNoindex = (html) => isNoindex(html) ? html : html.replace(/<\/head>/i, `${NOINDEX}\n</head>`);

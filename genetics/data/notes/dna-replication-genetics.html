@@ -1,0 +1,46 @@
+<p>Grow bacteria in food with heavy nitrogen until all their DNA is heavy. Move them to ordinary, light nitrogen and let each cell divide once. Where is the old, heavy DNA now? Matthew Meselson and Franklin Stahl asked this in 1958. They spun the DNA in a dense salt solution, where each molecule settles at the level that matches its own density. After one generation there was a single band, exactly halfway between heavy and light.</p>
+
+<h2>Each new molecule keeps one old strand</h2>
+<p>Three models were on the table. <b>Conservative</b>: the old double helix stays whole, and an all-new one is made. <b>Semiconservative</b>: the strands separate and each gets a new partner. <b>Dispersive</b>: old and new pieces are mixed within every strand. One band at the halfway level rules out the conservative model, which needs a heavy band and a light one. After two generations there were two equal bands, halfway and light. That rules out the dispersive model, which predicts one band that slowly drifts toward light. Replication is <b>semiconservative</b>.</p>
+<figure id="fig-generations" data-fig="dna-replication-genetics-generations"><figcaption>Follow the two orange strands. They are never broken up and never lost, so two molecules are halfway in every generation.</figcaption></figure><div class="worked">
+<p><b>Worked problem: any generation, either direction.</b> Cells with light DNA are moved to heavy nitrogen for three generations. What share of the DNA is in each band?</p>
+<p><b>1. Count molecules.</b> One molecule becomes $2^3 = 8$.</p>
+<p><b>2. Find the old strands.</b> The first molecule had two light strands. Each is now in a different molecule, so 2 of the 8 are halfway.</p>
+<p><b>3. The rest</b> hold no old strand: 6 of 8 are heavy.</p>
+<p><b>4. Answer:</b> 1/4 halfway, 3/4 heavy, none light. In general, after <i>n</i> generations in the new food, $2/2^n$ of the molecules are halfway.</p>
+<p>If the food changes twice, do not use the formula. Draw the strands, then give each one a partner of the current kind.</p>
+</div>
+
+<h2>The rules DNA polymerase follows</h2>
+<p><b>DNA polymerase</b> builds the new strand, one nucleotide at a time. It has three rules, and the rest of replication is a way to live with them.</p>
+<ul>
+<li>It adds to a 3′ end, so new DNA grows 5′ to 3′.</li>
+<li>It reads the template 3′ to 5′, because paired strands are antiparallel.</li>
+<li>It cannot start from nothing. It extends a <b>primer</b>, a short piece of RNA that the enzyme primase lays down.</li>
+</ul>
+
+<h2>Two forks, and two ways to copy</h2>
+<p>Replication starts at an <b>origin of replication</b>. The strands open there into a bubble with a <b>replication fork</b> at each side. <b>Helicase</b> separates the strands at each fork, and the two forks move apart.</p>
+<p>Now apply the rules at one fork. On one template, 5′ to 3′ growth goes the same way as the fork. That new strand, the <b>leading strand</b>, is made in one piece. On the other template, growth goes away from the fork. This <b>lagging strand</b> has to be started again and again as more template opens, so it is made as <b>Okazaki fragments</b>. Each has its own primer. The RNA is then replaced with DNA, and <b>ligase</b> seals the gaps.</p>
+<figure id="fig-bubble" data-fig="dna-replication-genetics-bubble"><figcaption>Each old strand is the leading template at one fork and the lagging template at the other.</figcaption></figure><div class="worked">
+<p><b>Worked problem: which strand is which?</b> At a fork that moves to the <b>right</b>, the upper old strand has its 3′ end on the right. Is it the template for the leading or the lagging strand?</p>
+<p><b>1. Direction of reading.</b> The template is read 3′ to 5′. Here that is from right to left.</p>
+<p><b>2. Compare with the fork.</b> The fork moves right, so this copy grows away from the fork.</p>
+<p><b>3. Answer:</b> the upper strand is the template for the lagging strand. Its fragments have their 5′ ends, with the primers, on the right, next to the fork.</p>
+<p><b>4. Check the partner.</b> The lower strand has its 5′ end on the right. Reading it 3′ to 5′ goes left to right, with the fork: leading.</p>
+</div>
+
+<h2>What mutants taught us</h2>
+<p>Cells that cannot copy DNA cannot be grown, so geneticists used temperature-sensitive alleles: normal at a low temperature, broken at a high one. The pattern after the shift tells you the job. If synthesis stops at once, the protein is needed at the moving fork, like helicase. If running rounds finish and no new ones begin, the protein is needed at the origin. If short fragments pile up, look for a late step: RNA not replaced, or gaps not sealed by ligase.</p>
+
+<h2>Speed, and the problem at the ends</h2>
+<p>The <i>E. coli</i> chromosome is a circle of 4.6 million bp with one origin. Two forks at about 1,000 bp per second finish it in roughly 40 minutes. Human forks are some 20 times slower and the chromosomes are far longer, so each human chromosome uses many origins at once.</p>
+<p>A linear chromosome has one more problem. At the very end of the lagging strand template, the last primer is removed, and there is no 3′ end beyond it from which to fill the gap. The ends lose some DNA at each round. <b>Telomeres</b>, short repeats at chromosome ends, take this loss so that genes do not. The enzyme <b>telomerase</b> carries its own small RNA as a template and adds repeats back. It is active in the cells that give rise to eggs and sperm, and in most cancers. In most other human cells it is weak or absent, so their telomeres shorten as they divide.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling a whole old strand "the lagging template".</b> It depends on the fork.</li>
+<li><b>Saying one strand grows 3′ to 5′.</b> None does. The lagging strand grows 5′ to 3′, in pieces.</li>
+<li><b>Using one fork for speed.</b> An origin sends out two.</li>
+<li><b>Mixing up molecules and strands.</b> After two generations 1/2 of the molecules hold an old strand, but only 1/4 of the strands are old.</li>
+</ul>

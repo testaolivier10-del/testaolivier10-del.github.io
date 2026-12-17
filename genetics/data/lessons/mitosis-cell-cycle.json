@@ -1,0 +1,72 @@
+{
+ "topic": "mitosis-cell-cycle",
+ "hook": "A dividing cell has to sort 92 chromatids into two matching piles of 46, in about an hour, with no one in charge. If it gets one wrong, the daughter cells usually do badly. It nearly always gets it right. This lesson shows how, and where the count of chromosomes changes on the way.",
+ "prereq": [
+  {
+   "q": "A diploid cell has copied its DNA. What is its state?",
+   "options": [
+    "2n and 4C",
+    "4n and 4C",
+    "2n and 2C"
+   ],
+   "correct": 0,
+   "why": "Copying doubles the DNA. The sisters share a centromere, so the chromosome number stays 2n.",
+   "review": "ploidy-homologs"
+  },
+  {
+   "q": "Two threads are joined at one centromere. What are they?",
+   "options": [
+    "Sister chromatids",
+    "Homologous chromosomes",
+    "Two alleles"
+   ],
+   "correct": 0,
+   "why": "Sister chromatids share a centromere. Homologs have one each.",
+   "review": "ploidy-homologs"
+  }
+ ],
+ "figure": {
+  "figure": "mitosis-cell-cycle-stages",
+  "caption": "Copy once, line up in single file, split the sisters. Both daughters match the first cell."
+ },
+ "chain": [
+  {
+   "cause": "S phase copies each DNA molecule once",
+   "effect": "every chromosome is two matching sister chromatids: 2n, 4C"
+  },
+  {
+   "cause": "Spindle fibers from opposite poles attach to the two sisters",
+   "effect": "the chromosome is pulled to the middle of the cell"
+  },
+  {
+   "cause": "Every chromosome is attached to both poles",
+   "effect": "the checkpoint lets go, and the sisters separate"
+  },
+  {
+   "cause": "One sister of each chromosome goes to each pole",
+   "effect": "both daughters are 2n, 2C, with the same alleles as the first cell"
+  }
+ ],
+ "ideas": [
+  "<b>Copy once, divide once.</b> That is why the daughters match the first cell.",
+  "DNA doubles in <b>S phase</b>. The chromosome number doubles for a moment in <b>anaphase</b>. They are different events.",
+  "In mitosis every chromosome lines up alone. Homologs do not pair.",
+  "DNA content tells you the phase: 2C is G1, 4C is G2 or mitosis, and in between is S.",
+  "A <b>checkpoint</b> makes the cell wait until every chromosome is attached. Without it, chromosomes are shared out unevenly."
+ ],
+ "misconception": {
+  "wrong": "A cell doubles its DNA during mitosis, so that it can split it in two.",
+  "right": "The DNA was already doubled in S phase, before mitosis began. Mitosis only moves the copies apart."
+ },
+ "check": [
+  "gen-mitosis-cell-cycle-1",
+  "gen-mitosis-cell-cycle-2",
+  "gen-mitosis-cell-cycle-8",
+  "gen-mitosis-cell-cycle-7",
+  "gen-mitosis-cell-cycle-9",
+  "gen-mitosis-cell-cycle-11",
+  "gen-mitosis-cell-cycle-12",
+  "gen-mitosis-cell-cycle-17"
+ ],
+ "summary": "The cell copies its DNA once in S phase and divides once, so each daughter gets one sister chromatid of every chromosome. The daughters are 2n and 2C with the same alleles. The DNA doubles in S phase, and the chromosome number doubles briefly in anaphase, when the sisters part. A checkpoint holds anaphase back until every chromosome is attached."
+}

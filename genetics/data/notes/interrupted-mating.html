@@ -1,0 +1,56 @@
+<p>An Hfr strain sends its chromosome into a recipient like a thread through a needle: one end first, always the same end, at a steady speed. If you pull the pairs apart after 10 minutes, only the first stretch is inside. After 20 minutes, twice as much. In the 1950s Élie Wollman and François Jacob did exactly this with a kitchen blender, and the clock became a ruler for genes.</p>
+
+<h2>The experiment</h2>
+<p>This is <b>interrupted mating</b>. An Hfr donor, sensitive to streptomycin, is mixed with an F<sup>−</sup> recipient that is resistant and mutant for several genes. At set times a sample is taken and shaken hard, which breaks the pairs but not the cells. The sample goes onto medium that kills the donor. Then you ask which donor genes the exconjugants have.</p>
+<p>The minute at which a donor gene first shows up is its <b>time of entry</b>.</p>
+<figure id="fig-curves" data-fig="interrupted-mating-curves"><figcaption>Four genes from one Hfr strain. The numbers on the axis are the times of entry.</figcaption></figure>
+<p>Each line says two things.</p>
+<ul>
+<li><b>Where it leaves zero</b> gives the time of entry: the position of the gene.</li>
+<li><b>Where it levels off</b> shows how many pairs lasted long enough. Pairs also come apart by themselves, so late genes level off lower. This gives the order once more, without minutes.</li>
+</ul>
+<div class="worked">
+<p><b>Worked problem: from curves to a map.</b> Use the graph. Give the order of the genes, the distances between neighbors, and the distance of the first gene from the start.</p>
+<p><b>1. Read the times:</b> <i>dap</i> 5, <i>mot</i> 20, <i>rib</i> 27, <i>sul</i> 44 minutes.</p>
+<p><b>2. Order:</b> start, <i>dap</i>, <i>mot</i>, <i>rib</i>, <i>sul</i>.</p>
+<p><b>3. Subtract neighbors:</b> $20 - 5 = 15$, $27 - 20 = 7$ and $44 - 27 = 17$ minutes.</p>
+<p><b>4. First gene:</b> <i>dap</i> is 5 minutes from the starting point.</p>
+<p>The 78% for <i>dap</i> and 13% for <i>sul</i> fit the order. They are not distances.</p>
+</div>
+
+<h2>Minutes are a length</h2>
+<p>In <i>E. coli</i> the whole chromosome, about 4,600 kb, would take about 100 minutes. So one minute is about 46 kb. Maps of this species are still labeled from 0 to 100 minutes. These are not the map units of Chapter 6. Map units count recombinants. Minutes measure how long the DNA takes to arrive.</p>
+<p>In practice nearly all pairs break before 100 minutes, so one strain shows you only part of the chromosome.</p>
+
+<h2>Every strain starts somewhere else</h2>
+<p>The F factor can insert itself at many places, and either way around. Inside it lies the <b>origin of transfer</b>, the point where the thread begins. So each Hfr strain has its own first gene and its own direction. When the orders from many strains were compared, they fitted only one shape: a circle.</p>
+<p>Entry times differ between strains. The distance between two genes does not. That is the key to joining them.</p>
+<div class="worked">
+<p><b>Worked problem: build the circle.</b> Four Hfr strains of one species gave these entry times in minutes (invented data).</p>
+<table class="compare"><thead><tr><th>Strain</th><th>First</th><th>Second</th><th>Third</th></tr></thead>
+<tbody>
+<tr><th>1</th><td><i>leu</i> 3</td><td><i>pan</i> 14</td><td><i>ser</i> 20</td></tr>
+<tr><th>2</th><td><i>pan</i> 5</td><td><i>leu</i> 16</td><td><i>uvr</i> 30</td></tr>
+<tr><th>3</th><td><i>cob</i> 8</td><td><i>uvr</i> 19</td><td><i>leu</i> 33</td></tr>
+<tr><th>4</th><td><i>cob</i> 5</td><td><i>ser</i> 23</td><td><i>pan</i> 29</td></tr>
+</tbody>
+</table>
+<p><b>1. Subtract within each strain.</b> Strain 1: <i>leu</i> 11 <i>pan</i> 6 <i>ser</i>. Strain 2: <i>pan</i> 11 <i>leu</i> 14 <i>uvr</i>. Strain 3: <i>cob</i> 11 <i>uvr</i> 14 <i>leu</i>. Strain 4: <i>cob</i> 18 <i>ser</i> 6 <i>pan</i>.</p>
+<p><b>2. Find overlaps and directions.</b> Strain 1 goes <i>leu</i> to <i>pan</i>, strain 2 goes <i>pan</i> to <i>leu</i>. They run in opposite directions, and both say 11 minutes. Strain 3 ends with <i>uvr</i>, <i>leu</i>, so it runs like strain 1. Strain 4 ends with <i>ser</i>, <i>pan</i>, so it runs like strain 2.</p>
+<p><b>3. Join, all in the direction of strain 1:</b> <i>leu</i> 11 <i>pan</i> 6 <i>ser</i> 18 <i>cob</i> 11 <i>uvr</i> 14, and back to <i>leu</i>.</p>
+<p><b>4. Add:</b> $11 + 6 + 18 + 11 + 14 = 60$ minutes around.</p>
+<p><b>5. Place the starts.</b> Strain 1 starts 3 minutes before <i>leu</i>, between <i>uvr</i> and <i>leu</i>. Strain 2 starts 5 minutes before <i>pan</i> as it runs, which is between <i>pan</i> and <i>ser</i>.</p>
+</div>
+<figure id="fig-circle" data-fig="interrupted-mating-circle"><figcaption>The answer. Every strain sees the same circle from its own starting point.</figcaption></figure>
+<p>Once you have the circle, you can predict. From strain 1, <i>cob</i> would enter at $20 + 18 = 38$ minutes, if the pairs lasted.</p>
+
+<h2>Where the method stops</h2>
+<p>The cells in a tube do not all begin at the same second, so entry times are good to about a minute. Two genes half a minute apart cannot be ordered this way. For those you need a method that moves much shorter pieces of DNA. That is the next topic.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Comparing entry times between strains.</b> Compare distances. The clocks start at different places.</li>
+<li><b>Reading the height of the line as distance.</b> Position is on the time axis.</li>
+<li><b>Forgetting to close the circle.</b> Seven genes on a circle have seven gaps, not six.</li>
+<li><b>Putting the start on the wrong side.</b> The origin lies before the first gene, on the side away from the second one.</li>
+</ul>

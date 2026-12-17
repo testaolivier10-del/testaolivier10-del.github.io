@@ -1,0 +1,890 @@
+{
+ "stimuli": {
+  "three-point-crosses-s1": {
+   "kind": "quantitative",
+   "title": "A three-point testcross in cosmos flowers",
+   "invented": true,
+   "text": "Crimson petals (<i>C</i>) are dominant to white (<i>c</i>), fringed petals (<i>F</i>) to smooth (<i>f</i>), and lobed leaves (<i>L</i>) to unlobed (<i>l</i>). An F<sub>1</sub> plant with all three dominant traits was testcrossed. The genes are listed in alphabetical order, not map order.",
+   "table": {
+    "caption": "1,500 testcross offspring (invented data for practice)",
+    "cols": [
+     "Gamete from the F<sub>1</sub> plant",
+     "Offspring"
+    ],
+    "rows": [
+     [
+      "<i>C F l</i>",
+      "588"
+     ],
+     [
+      "<i>c f L</i>",
+      "577"
+     ],
+     [
+      "<i>C f l</i>",
+      "109"
+     ],
+     [
+      "<i>c F L</i>",
+      "106"
+     ],
+     [
+      "<i>C f L</i>",
+      "57"
+     ],
+     [
+      "<i>c F l</i>",
+      "53"
+     ],
+     [
+      "<i>C F L</i>",
+      "6"
+     ],
+     [
+      "<i>c f l</i>",
+      "4"
+     ]
+    ]
+   }
+  },
+  "three-point-crosses-s2": {
+   "kind": "quantitative",
+   "title": "A testcross with classes missing",
+   "invented": true,
+   "text": "In mung beans, glossy seed coat (<i>G</i>) is dominant to dull (<i>g</i>), hairy pods (<i>H</i>) to smooth (<i>h</i>), and narrow leaves (<i>N</i>) to broad (<i>n</i>). A plant heterozygous for all three was testcrossed. Only six kinds of offspring appeared.",
+   "table": {
+    "caption": "800 testcross offspring (invented data for practice)",
+    "cols": [
+     "Gamete from the heterozygote",
+     "Offspring"
+    ],
+    "rows": [
+     [
+      "<i>G H n</i>",
+      "361"
+     ],
+     [
+      "<i>g h N</i>",
+      "351"
+     ],
+     [
+      "<i>G H N</i>",
+      "30"
+     ],
+     [
+      "<i>g h n</i>",
+      "26"
+     ],
+     [
+      "<i>g H N</i>",
+      "17"
+     ],
+     [
+      "<i>G h n</i>",
+      "15"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-three-point-crosses-1",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a testcross of a plant heterozygous for three linked genes, why is the double crossover pair the smallest?",
+   "options": [
+    "Offspring with two crossovers are weaker and fewer of them live",
+    "Two crossovers use up the chromatids that would go to other classes",
+    "A gamete needs two separate exchanges, one in each interval",
+    "A double crossover returns the three alleles to the parental set"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Suppose 10% of gametes are recombinant in one interval and 20% in the other. Both together would be about 2%. A double crossover needs two events in one gamete, so its two classes are the rarest.",
+    "options": [
+     "A crossover only trades matching pieces. It does not harm the offspring.",
+     "Each meiosis is counted on its own. One does not take gametes from another.",
+     "Right: the chance of both is far below the chance of either one.",
+     "The outer two return. The middle one has changed partners, so the class can be recognized."
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-2",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "In a three-gene testcross the largest classes are <i>P q R</i> and <i>p Q r</i>. The smallest are <i>P q r</i> and <i>p Q R</i>. Which gene is in the middle?",
+   "options": [
+    "The <i>Q</i> gene",
+    "The <i>R</i> gene",
+    "The <i>P</i> gene",
+    "The genes are unlinked, so there is no middle"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare a parental class with the double crossover class most like it: <i>P q R</i> and <i>P q r</i>. Only <i>R</i> differs. The order is <i>P</i>, <i>R</i>, <i>Q</i>.",
+    "options": [
+     "<i>P q R</i> and <i>P q r</i> have the same <i>q</i>. The gene that changed is the middle one.",
+     "Right: <i>P q</i> is unchanged and <i>R</i> has become <i>r</i>.",
+     "<i>P</i> is the same in <i>P q R</i> and <i>P q r</i>.",
+     "Unlinked genes would give eight equal classes."
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-3",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "The gene order is <i>A</i>, <i>B</i>, <i>C</i>. Among 1,000 testcross offspring, 44 and 46 had a crossover only between <i>A</i> and <i>B</i>, 81 and 79 only between <i>B</i> and <i>C</i>, and 5 and 5 had both. Write the setup for the recombination frequency between <i>A</i> and <i>B</i>, then give the answer.",
+   "why": {
+    "correct": "Every gamete with an exchange between <i>A</i> and <i>B</i> counts: the single crossovers there and the doubles. $(44 + 46 + 5 + 5)/1000 = 0.10$, or 10 cM."
+   },
+   "setup": {
+    "answer": "(44 + 46 + 5 + 5)/1000",
+    "mistakes": [
+     {
+      "expr": "(44 + 46)/1000",
+      "why": "The double crossovers also had an exchange between <i>A</i> and <i>B</i>. Add them."
+     },
+     {
+      "expr": "(81 + 79 + 5 + 5)/1000",
+      "why": "That is the other interval, <i>B</i> to <i>C</i>."
+     },
+     {
+      "expr": "(44 + 46 + 81 + 79)/1000",
+      "why": "That counts recombinants for the outer genes, <i>A</i> and <i>C</i>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "div",
+      "args": [
+       100,
+       1000
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 0.09,
+       "why": "That leaves out the 10 double crossovers."
+      }
+     ]
+    },
+    "units": [
+     "offspring"
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-4",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "three-point-crosses-s1",
+   "q": "Which true-breeding plants were crossed to make the F<sub>1</sub>?",
+   "options": [
+    "Crimson, fringed, lobed × white, smooth, unlobed",
+    "Crimson, smooth, unlobed × white, fringed, lobed",
+    "Crimson, smooth, lobed × white, fringed, unlobed",
+    "Crimson, fringed, unlobed × white, smooth, lobed"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The largest pair shows the haplotypes the F<sub>1</sub> received: <i>C F l</i> from one parent and <i>c f L</i> from the other. A true-breeding crimson, fringed, unlobed plant gives only <i>C F l</i>.",
+    "options": [
+     "That would make <i>C F L</i> and <i>c f l</i> the largest classes. They are the smallest.",
+     "Those classes have 109 and 106 offspring. The parental classes are far larger.",
+     "Those classes have 57 and 53 offspring. The parental classes are far larger.",
+     "Right: these are the two largest classes."
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-5",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "three-point-crosses-s1",
+   "q": "What is the order of the genes?",
+   "options": [
+    "<i>C</i>, <i>F</i>, <i>L</i>",
+    "<i>F</i>, <i>C</i>, <i>L</i>",
+    "<i>C</i>, <i>L</i>, <i>F</i>",
+    "<i>L</i>, <i>F</i>, <i>C</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Parental <i>C F l</i> and double crossover <i>C F L</i> differ only at <i>L</i>, so <i>L</i> is in the middle. Check the other pair: <i>c f L</i> and <i>c f l</i> also differ only at <i>L</i>.",
+    "options": [
+     "That is the order in the table. It is alphabetical, not the map.",
+     "The double crossovers would then be <i>c F l</i> and <i>C f L</i>, which have 53 and 57 offspring.",
+     "Right: <i>L</i> is the gene that switches in the double crossovers.",
+     "The double crossovers would then be <i>C f l</i> and <i>c F L</i>, which have over 100 offspring each."
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-6",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "three-point-crosses-s1",
+   "q": "What is the map distance between <i>C</i> and <i>L</i>, in cM?",
+   "why": {
+    "correct": "Parental combinations of <i>C</i> and <i>L</i> are <i>C l</i> and <i>c L</i>. Recombinants are <i>C L</i> and <i>c l</i>: $57 + 53 + 6 + 4 = 120$. $120/1500 = 0.08$, or 8 cM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "threePoint",
+     "args": [
+      [
+       [
+        "C F l",
+        588
+       ],
+       [
+        "c f L",
+        577
+       ],
+       [
+        "C f l",
+        109
+       ],
+       [
+        "c F L",
+        106
+       ],
+       [
+        "C f L",
+        57
+       ],
+       [
+        "c F l",
+        53
+       ],
+       [
+        "C F L",
+        6
+       ],
+       [
+        "c f l",
+        4
+       ]
+      ]
+     ],
+     "pick": "d1"
+    },
+    "unit": "cM",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          110,
+          1500
+         ]
+        }
+       ]
+      },
+      "why": "That leaves out the double crossovers. They had an exchange between <i>C</i> and <i>L</i> too."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          225,
+          1500
+         ]
+        }
+       ]
+      },
+      "why": "That is the distance between <i>L</i> and <i>F</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-7",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "three-point-crosses-s1",
+   "q": "Which offspring came from gametes with a crossover only between <i>L</i> and <i>F</i>?",
+   "options": [
+    "<i>C f l</i> and <i>c F L</i>",
+    "<i>C f L</i> and <i>c F l</i>",
+    "<i>C F L</i> and <i>c f l</i>",
+    "<i>C F l</i> and <i>c f L</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Write the F<sub>1</sub> in map order: <i>C l F</i>/<i>c L f</i>. One exchange between <i>L</i> and <i>F</i> gives <i>C l f</i> and <i>c L F</i>. In the order of the table these are <i>C f l</i> and <i>c F L</i>.",
+    "options": [
+     "Right: <i>C l</i> and <i>c L</i> are still together, and <i>F</i> has switched.",
+     "Here <i>C</i> and <i>L</i> have been separated from their parental partners, so the exchange was between <i>C</i> and <i>L</i>.",
+     "These are the double crossovers.",
+     "These are the parental types."
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-8",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "three-point-crosses-s1",
+   "q": "What is the total map length from the first gene to the last, in cM?",
+   "why": {
+    "correct": "<i>C</i> to <i>L</i> is $120/1500 = 8$ cM. <i>L</i> to <i>F</i> is $(109 + 106 + 6 + 4)/1500 = 225/1500 = 15$ cM. Together: 23 cM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "threePoint",
+     "args": [
+      [
+       [
+        "C F l",
+        588
+       ],
+       [
+        "c f L",
+        577
+       ],
+       [
+        "C f l",
+        109
+       ],
+       [
+        "c F L",
+        106
+       ],
+       [
+        "C f L",
+        57
+       ],
+       [
+        "c F l",
+        53
+       ],
+       [
+        "C F L",
+        6
+       ],
+       [
+        "c f l",
+        4
+       ]
+      ]
+     ],
+     "pick": "length"
+    },
+    "unit": "cM",
+    "tol": 0.15,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          325,
+          1500
+         ]
+        }
+       ]
+      },
+      "why": "That is the recombination frequency of <i>C</i> and <i>F</i> alone. It misses the double crossovers, which look parental for the outer genes. Count each of them twice."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          335,
+          1500
+         ]
+        }
+       ]
+      },
+      "why": "You added the double crossovers once. Each one had two exchanges, so it counts in both intervals."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-9",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "three-point-crosses-s2",
+   "q": "Which two classes are missing, and what are they?",
+   "options": [
+    "<i>g H n</i> and <i>G h N</i>, the parental types",
+    "<i>G h N</i> and <i>G H n</i>, the double crossovers",
+    "<i>g H n</i> and <i>G h N</i>, the double crossovers",
+    "<i>g H N</i> and <i>G h n</i>, the double crossovers"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Three genes give eight classes. List the reciprocal pairs and see which is absent: <i>g H n</i> and <i>G h N</i>. A pair with no offspring is the smallest pair, so it is the double crossover.",
+    "options": [
+     "The parental types are the most common classes, not missing ones.",
+     "<i>G H n</i> is the largest class. The missing two are a reciprocal pair.",
+     "Right: the rarest pair, here with a count of zero.",
+     "Those two are in the table, with 17 and 15 offspring."
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-10",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "three-point-crosses-s2",
+   "q": "Which gene is in the middle?",
+   "options": [
+    "<i>H</i>",
+    "<i>G</i>",
+    "<i>N</i>",
+    "No answer is possible without double crossovers"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Compare the parental <i>G H n</i> with the missing class most like it, <i>g H n</i>. The <i>G</i> gene differs, so the order is <i>H</i>, <i>G</i>, <i>N</i>.",
+    "options": [
+     "The double crossovers would be <i>G h n</i> and <i>g H N</i>, and these were seen.",
+     "Right: <i>G H n</i> and the missing <i>g H n</i> differ only there.",
+     "The double crossovers would be <i>G H N</i> and <i>g h n</i>, and these were seen.",
+     "A missing pair is information: it tells you which pair is the rarest."
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-11",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "three-point-crosses-s2",
+   "q": "What is the map distance from <i>G</i> to <i>N</i>, in cM?",
+   "why": {
+    "correct": "In the parental types <i>G</i> goes with <i>n</i> and <i>g</i> with <i>N</i>. Recombinants are <i>G N</i> and <i>g n</i>: $30 + 26 = 56$, and no double crossovers to add. $56/800 = 0.07$, or 7 cM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "threePoint",
+     "args": [
+      [
+       [
+        "G H n",
+        361
+       ],
+       [
+        "g h N",
+        351
+       ],
+       [
+        "G H N",
+        30
+       ],
+       [
+        "g h n",
+        26
+       ],
+       [
+        "g H N",
+        17
+       ],
+       [
+        "G h n",
+        15
+       ]
+      ]
+     ],
+     "pick": "d2"
+    },
+    "unit": "cM",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 4,
+      "why": "That is the distance from <i>H</i> to <i>G</i>."
+     },
+     {
+      "value": 11,
+      "why": "That is the whole map, <i>H</i> to <i>N</i>."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          56,
+          712
+         ]
+        }
+       ]
+      },
+      "why": "That divides by the parental offspring. Divide by all 800."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-12",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "three-point-crosses-s2",
+   "q": "Does the lack of double crossovers mean that something prevents them?",
+   "options": [
+    "Yes, because zero differs from any other number",
+    "Yes, because a double crossover is not possible in a short region",
+    "No, because the two missing classes are parental types",
+    "Not by itself, since about 2 were expected in 800 offspring"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The intervals are 4 cM and 7 cM. If crossovers in them were independent, you would expect $0.04 \\times 0.07 \\times 800 = 2.2$ double crossovers. Seeing none is no surprise.",
+    "options": [
+     "A small expected count often gives zero by chance.",
+     "It is possible but rare. A larger sample might show one.",
+     "They are the double crossovers. The parental types have over 700 offspring.",
+     "Right: zero is an ordinary result when the expected number is about 2."
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-13",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "You find the distance between the first gene and the middle gene. Why are the double crossovers part of the count?",
+   "options": [
+    "They have to be added somewhere so that the total comes out right",
+    "They make up for recombinant offspring that were not scored",
+    "One of their two exchanges fell between those two genes",
+    "They are parental for that pair and so belong in the total"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A double crossover gamete had an exchange in each interval. So it counts as a recombinant in the first interval and again in the second. Leaving it out makes both distances too short.",
+    "options": [
+     "The total is the number of offspring. The doubles count because of what happened to them.",
+     "Nothing was missed. They are scored, and they are recombinant for this pair.",
+     "Right: they are recombinant for that pair, like the single crossovers there.",
+     "They are recombinant for each pair of neighbors. They look parental for the outer pair."
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-14",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "A map shows <i>A</i>, 10 cM, <i>B</i>, 20 cM, <i>C</i>. An <i>ABC</i>/<i>abc</i> plant is testcrossed and gives 1,000 offspring. If crossovers in the two intervals are independent, how many offspring should be <i>AbC</i> (the gamete from the heterozygote)?",
+   "why": {
+    "correct": "<i>AbC</i> keeps the outer alleles together and switches the middle one, so it is a double crossover. $0.10 \\times 0.20 = 0.02$ for both classes, 0.01 for one, and $0.01 \\times 1000 = 10$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      0.1,
+      0.2,
+      0.5
+     ]
+    },
+    "tol": 0.2,
+    "mistakes": [
+     {
+      "value": 20,
+      "why": "That is both double crossover classes, <i>AbC</i> and <i>aBc</i>. Take half."
+     },
+     {
+      "value": 40,
+      "why": "That is one of the classes with a single crossover between <i>A</i> and <i>B</i>."
+     },
+     {
+      "value": 150,
+      "why": "That adds the two frequencies. A gamete needs both exchanges, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-15",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A map shows <i>D</i>, 15 cM, <i>E</i>, 6 cM, <i>F</i>. A <i>DeF</i>/<i>dEf</i> plant is testcrossed and gives 2,000 offspring. If crossovers in the two intervals are independent, how many should come from <i>DeF</i> gametes?",
+   "why": {
+    "correct": "<i>DeF</i> is a parental type. No crossover in the first interval: 0.85. None in the second: 0.94. Both: $0.85 \\times 0.94 = 0.799$. Half of that is 0.3995, and $0.3995 \\times 2000 = 799$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2000,
+      0.85,
+      0.94,
+      0.5
+     ]
+    },
+    "tol": 1.5,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2000,
+        0.85,
+        0.94
+       ]
+      },
+      "why": "That is both parental classes together. <i>DeF</i> is one of the two."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        2000,
+        0.79,
+        0.5
+       ]
+      },
+      "why": "That subtracts $15 + 6 = 21\\%$ from 100%. It subtracts the double crossovers twice. Multiply 0.85 by 0.94 instead."
+     },
+     {
+      "value": 9,
+      "why": "That treats <i>DeF</i> as a double crossover. It is one of the homologs of this plant, so it is parental."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-16",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two neighboring intervals are 5 cM and 30 cM. Among 1,000 testcross offspring, how many should have a crossover in the 5 cM interval <b>and none</b> in the other? Assume that crossovers in the two are independent.",
+   "why": {
+    "correct": "A crossover in the first interval: 0.05. None in the second: $1 - 0.30 = 0.70$. Together $0.05 \\times 0.70 = 0.035$, or 35 of 1,000."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      1000,
+      0.05,
+      0.7
+     ]
+    },
+    "tol": 0.3,
+    "mistakes": [
+     {
+      "value": 50,
+      "why": "That is every offspring with a crossover in the 5 cM interval. Some of them, 15, also have one in the other interval."
+     },
+     {
+      "value": 15,
+      "why": "That is the number with crossovers in both intervals."
+     },
+     {
+      "value": 17.5,
+      "why": "That is one of the two classes. The question asks for all of them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-17",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "q": "A three-point testcross gives 1,000 offspring: 118 with one crossover in the first interval, 162 with one in the second, and 10 with both. What recombination frequency would you find, in percent, if you scored only the two outer genes?",
+   "why": {
+    "correct": "For the outer genes a double crossover looks parental. Only the single crossovers show: $118 + 162 = 280$, or 28.0%. The map length is $(118 + 10 + 162 + 10)/1000 = 30.0$ cM. The middle gene is what reveals the difference."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        280,
+        1000
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "tol": 0.1,
+    "mistakes": [
+     {
+      "value": 30,
+      "why": "That is the map length, with each double crossover counted twice. Scored by the outer genes alone, double crossovers look parental."
+     },
+     {
+      "value": 29,
+      "why": "The double crossovers have the parental combination of the outer genes, so they are not counted here."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-18",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A plant heterozygous for three genes is testcrossed. Four classes have about 225 offspring each and four have about 25 each. What fits?",
+   "options": [
+    "The three genes are linked, and the small classes are the doubles",
+    "Two of the genes are linked and the third assorts independently",
+    "The three genes assort independently of one another",
+    "Two genes are the same gene scored twice under two names"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two linked genes give two large and two small classes. An independent third gene cuts each of them in two equal parts: four large and four small. Here the recombinants are $100/1000$, so the linked pair is 10 cM apart.",
+    "options": [
+     "Three linked genes give pairs of four different sizes, not four equal large classes.",
+     "Right: the third gene splits each linked class in half.",
+     "Then all eight classes would be about 125.",
+     "Then half of the classes would be missing."
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-19",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "The order is <i>A</i>, <i>B</i>, <i>C</i>, and the heterozygote is <i>ABC</i>/<i>abc</i>. Which of these gametes are recombinant between <i>A</i> and <i>B</i>? Select all that apply.",
+   "options": [
+    "<i>Abc</i>",
+    "<i>AbC</i>",
+    "<i>aBc</i>",
+    "<i>ABc</i>",
+    "<i>abC</i>",
+    "<i>abc</i>"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Cover gene <i>C</i> with your finger and look at <i>A</i> and <i>B</i> alone. <i>A b</i> and <i>a B</i> are the new combinations, whatever <i>C</i> shows.",
+    "options": [
+     "Yes: one exchange, between <i>A</i> and <i>B</i>.",
+     "Yes: a double crossover, with one exchange between <i>A</i> and <i>B</i>.",
+     "Yes: the other double crossover.",
+     "No: <i>A</i> and <i>B</i> are still together. The exchange was between <i>B</i> and <i>C</i>.",
+     "No: <i>a</i> and <i>b</i> are still together.",
+     "No: this is a parental type."
+    ]
+   }
+  },
+  {
+   "id": "gen-three-point-crosses-20",
+   "unit": "linkage-mapping",
+   "topic": "three-point-crosses",
+   "type": "order",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "Put the steps for solving a three-point testcross in order.",
+   "options": [
+    "Group the classes into reciprocal pairs",
+    "Name the largest pair parental and the smallest pair double crossover",
+    "Find the gene that differs between them: it is the middle one",
+    "Rewrite the classes in map order and name the two single crossover pairs",
+    "For each interval, add its single crossovers and the doubles and divide by the total"
+   ],
+   "why": {
+    "correct": "The gene order comes before the distances. Until you know the middle gene, you cannot tell which single crossover pair belongs to which interval."
+   }
+  }
+ ]
+}

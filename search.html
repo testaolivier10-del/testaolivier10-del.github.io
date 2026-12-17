@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{if(localStorage.getItem("nremt_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -11,11 +11,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Search All Courses | LevlPrep</title>
-<meta name="description" content="Search all fifteen LevlPrep courses: NREMT, ochem, A&amp;P, bio, chem, physics, precalc, calc AB and BC, stats, env science, psych, macro, micro, human geography.">
+<meta name="description" content="Search all sixteen LevlPrep courses: NREMT, ochem, A&amp;P, genetics, bio, chem, physics, precalc, calculus, stats, env sci, psych, econ and human geography.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://levlprep.com/search.html">
 <meta property="og:title" content="Search All Courses | LevlPrep">
-<meta property="og:description" content="Search all fifteen LevlPrep courses: NREMT, ochem, A&amp;P, bio, chem, physics, precalc, calc AB and BC, stats, env science, psych, macro, micro, human geography.">
+<meta property="og:description" content="Search all sixteen LevlPrep courses: NREMT, ochem, A&amp;P, genetics, bio, chem, physics, precalc, calculus, stats, env sci, psych, econ and human geography.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://levlprep.com/search.html">
 <meta property="og:site_name" content="LevlPrep">
@@ -31,7 +31,8 @@
   /* Search in the light channel look (docs/site-redesign.md, round 2).
      Shared parts are in assets/site-pages.css. */
   .ss-sec{padding-top:0;}
-  .ss-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start;}
+  /* One centered column (owner 2026-12-12: the Keys panel beside the results was not needed). */
+  .ss-layout,.ss-hero{max-width:860px;margin-left:auto;margin-right:auto;}
   .ss{min-width:0;}
   .ss-hero{padding-bottom:26px;}
   .ss-hero h1{font-size:clamp(40px,5vw,62px);}
@@ -41,9 +42,9 @@
   .ss-input#ssQ{width:100%;box-sizing:border-box;min-height:60px;padding:12px 18px 12px 52px;border-radius:16px;border:2px solid var(--ink);background:var(--white);color:var(--ink);font:800 19px var(--font-ui);box-shadow:0 20px 40px -30px rgba(11,26,51,.5);}
   .ss-input#ssQ:focus{outline:3px solid var(--accent);outline-offset:3px;box-shadow:0 20px 40px -30px rgba(11,26,51,.5);}
   .ss-help{margin:10px 0 0;font:600 13px/1.6 var(--font-ui);color:var(--muted);}
-  .ss-help kbd,.ss-keys kbd{font:800 11.5px var(--font-ui);background:var(--white);border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;color:var(--muted);}
+  .ss-help kbd{font:800 11.5px var(--font-ui);background:var(--white);border:1.5px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:0 6px;color:var(--muted);}
   @media (hover:none) and (pointer:coarse){.ss-help{display:none;}}
-  /* On a wide screen the Keys panel beside the results says the same. */
+  /* Wide screens: no key hints at all (owner 2026-12-12 removed the Keys panel); the keys still work. */
   @media (min-width:901px){html:not(.ss-embed) .ss-help{display:none;}}
   .ss-chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;}
   .ss-chip{min-height:40px;padding:8px 14px;border-radius:var(--radius-pill);border:0;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--line);font:800 14px var(--font-ui);color:var(--ink);cursor:pointer;}
@@ -73,15 +74,9 @@
   .ss-none{margin-top:18px;font:700 15px/1.6 var(--font-ui);color:var(--muted);}
   .ss-tries{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
   .ss-try{border:0;background:none;padding:4px 2px;font:800 14px var(--font-ui);color:var(--accent-text);text-decoration:underline;cursor:pointer;}
-  .ss-side{display:grid;gap:16px;position:sticky;top:calc(var(--chrome-row1-h,64px) + 20px);}
   .ss-pnl{padding:20px;}
   .ss-pnl h2{margin:0 0 8px;font:900 18px var(--display);letter-spacing:-.02em;color:var(--ink);}
   .ss-pnl p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;}
-  .ss-keys{display:grid;gap:8px;margin:0;font-size:14.5px;color:var(--muted);}
-  .ss-keys div{display:flex;justify-content:space-between;gap:8px;}
-  .ss-keys dt{font-weight:600;}
-  .ss-keys dd{margin:0;}
-  @media (max-width:900px){.ss-layout{grid-template-columns:minmax(0,1fr);}.ss-side{position:static;}.ss-keys-pnl{display:none;}}
   @media (max-width:560px){.ss-input#ssQ{font-size:17px;min-height:54px;}.ss-group{padding:16px 16px 10px;}#ssResults > .ss-list{padding:4px 16px;}}
   /* One colour per course, the same tints the courses open with. */
   [data-c="nremt"]{--c-tint:#DFF2ED;--c-ink:#0F5F53;}
@@ -96,6 +91,7 @@
   [data-c="apmacro"]{--c-tint:#EEF4E0;--c-ink:#355A0A;}
   [data-c="apmicro"]{--c-tint:#F8E6F1;--c-ink:#7E1A5E;}
   [data-c="aphug"]{--c-tint:#E1F1F4;--c-ink:#094953;}
+  [data-c="genetics"]{--c-tint:#F0EBF2;--c-ink:#574A5E;}
   :root[data-theme="dark"] [data-c="nremt"]{--c-tint:rgba(63,194,169,0.16);--c-ink:#9FE6D6;}
   :root[data-theme="dark"] [data-c="ochem"]{--c-tint:rgba(156,143,224,0.2);--c-ink:#C9C0F2;}
   :root[data-theme="dark"] [data-c="anp"]{--c-tint:rgba(236,132,108,0.2);--c-ink:#F2B9A9;}
@@ -108,6 +104,7 @@
   :root[data-theme="dark"] [data-c="apmacro"]{--c-tint:rgba(160,200,90,0.16);--c-ink:#CDE6A0;}
   :root[data-theme="dark"] [data-c="apmicro"]{--c-tint:rgba(230,120,190,0.16);--c-ink:#F3B9DD;}
   :root[data-theme="dark"] [data-c="aphug"]{--c-tint:rgba(80,190,205,0.16);--c-ink:#A8DEE6;}
+  :root[data-theme="dark"] [data-c="genetics"]{--c-tint:rgba(190,160,210,0.16);--c-ink:#DDCFE4;}
   /* ?embed=1: this page inside the "/" search overlay every page opens
      (site-chrome.js), so only the box, chips and results show. */
   .ss-embed #site-header,.ss-embed .skip-link,.ss-embed .ss-hero,.ss-embed .ss-help,.ss-embed .xsection:has(> footer),.ss-embed .ss-side{display:none;}
@@ -146,12 +143,8 @@
       <div class="ss-chips" id="ssChips" role="group" aria-label="Course"></div>
       <div class="ss-status" id="ssStatus" role="status" aria-live="polite"></div>
       <div id="ssResults"></div>
-      <noscript><p class="ss-none">Search runs in your browser and needs JavaScript. Each course&rsquo;s notes and glossary work without it: <a href="nremt/">NREMT</a>, <a href="ochem/">Organic Chemistry</a>, <a href="anatomy-physiology/">Anatomy &amp; Physiology</a>, <a href="bio/">AP&reg; Biology</a>, <a href="chem/">AP&reg; Chemistry</a>, <a href="physics/">AP&reg; Physics 1</a>, <a href="calculus/">AP&reg; Calculus AB</a>, <a href="statistics/">AP&reg; Statistics</a>, <a href="environmental-science/">AP&reg; Environmental Science</a>, <a href="psychology/">AP&reg; Psychology</a>, <a href="precalculus/">AP&reg; Precalculus</a>, <a href="calculus-bc/">AP&reg; Calculus BC</a>, <a href="macroeconomics/">AP&reg; Macroeconomics</a>, <a href="microeconomics/">AP&reg; Microeconomics</a> and <a href="human-geography/">AP&reg; Human Geography</a>.</p></noscript>
+      <noscript><p class="ss-none">Search runs in your browser and needs JavaScript. Each course&rsquo;s notes and glossary work without it: <a href="nremt/">NREMT</a>, <a href="ochem/">Organic Chemistry</a>, <a href="anatomy-physiology/">Anatomy &amp; Physiology</a>, <a href="genetics/">Genetics</a>, <a href="bio/">AP&reg; Biology</a>, <a href="chem/">AP&reg; Chemistry</a>, <a href="physics/">AP&reg; Physics 1</a>, <a href="calculus/">AP&reg; Calculus AB</a>, <a href="statistics/">AP&reg; Statistics</a>, <a href="environmental-science/">AP&reg; Environmental Science</a>, <a href="psychology/">AP&reg; Psychology</a>, <a href="precalculus/">AP&reg; Precalculus</a>, <a href="calculus-bc/">AP&reg; Calculus BC</a>, <a href="macroeconomics/">AP&reg; Macroeconomics</a>, <a href="microeconomics/">AP&reg; Microeconomics</a> and <a href="human-geography/">AP&reg; Human Geography</a>.</p></noscript>
     </div>
-    <aside class="ss-side" aria-label="About search">
-      <div class="sp-box ss-pnl ss-keys-pnl"><h2 class="sp-d">Keys</h2>
-        <dl class="ss-keys"><div><dt>Jump to search</dt><dd><kbd>/</kbd></dd></div><div><dt>Into the results</dt><dd><kbd>&darr;</kbd></dd></div><div><dt>Between results</dt><dd><kbd>&uarr;</kbd> <kbd>&darr;</kbd></dd></div><div><dt>Open one</dt><dd><kbd>Enter</kbd></dd></div><div><dt>Back to the box</dt><dd><kbd>Esc</kbd></dd></div></dl></div>
-    </aside>
     </div>
   </div>
 </div>
@@ -284,7 +277,7 @@ document.addEventListener('DOMContentLoaded', function(){
     lastCounts = {};
     A.COURSES.forEach(function(c){
       if(!INDEX[c.key].length && state[c.key] !== 'done') return;
-      byCourse[c.key] = S.rank(INDEX[c.key], q, { limit: PER_COURSE, maxPerSource: 2 });
+      byCourse[c.key] = S.rank(INDEX[c.key], q, { limit: PER_COURSE, maxPerSource: 1 });
       lastCounts[c.key] = byCourse[c.key].length;
     });
     renderChips();
@@ -311,8 +304,11 @@ document.addEventListener('DOMContentLoaded', function(){
 
     var where = scope === 'all' ? '' : ' in ' + A.courseOf(scope).name;
     if(!html){
+      // A misspelled word (owner 2026-12-15): offered once every course has loaded, and only when nothing matched.
+      var near = !pending.length && S.suggest ? S.suggest([].concat.apply([], keys.map(function(k){ return INDEX[k]; })), q) : '';
       html = pending.length ? '' : '<p class="ss-none">No matches for &ldquo;' + esc(q) + '&rdquo;' + esc(where) + '.' +
-        (scope !== 'all' ? ' <button type="button" class="ss-try" data-scope="all">Search all courses</button>' : ' Try fewer words, or a related term.') + '</p>';
+        (near ? ' Did you mean <button type="button" class="ss-try" data-try="' + esc(near) + '">' + esc(near) + '</button>?' : '') +
+        (scope !== 'all' ? ' <button type="button" class="ss-try" data-scope="all">Search all courses</button>' : near ? '' : ' Try fewer words, or a related term.') + '</p>';
     }
     resultsEl.innerHTML = html;
 

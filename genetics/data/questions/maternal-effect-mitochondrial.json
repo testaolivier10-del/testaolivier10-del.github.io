@@ -1,0 +1,842 @@
+{
+ "stimuli": {
+  "maternal-effect-mitochondrial-s1": {
+   "kind": "quantitative",
+   "title": "Two traits in a beetle, followed for three generations",
+   "invented": true,
+   "text": "Reciprocal crosses were made between true-breeding lines. F<sub>1</sub> animals were mated with each other, and then each F<sub>2</sub> female was mated with a male from the same F<sub>2</sub>. In the F<sub>3</sub>, every brood (the young of one female) was uniform. Dark skin (<i>D</i>) is dominant to pale (<i>d</i>) where a nuclear gene is involved.",
+   "table": {
+    "caption": "Phenotypes by generation (invented data for practice)",
+    "cols": [
+     "Cross",
+     "F<sub>1</sub>",
+     "F<sub>2</sub>",
+     "F<sub>3</sub> broods"
+    ],
+    "rows": [
+     [
+      "1: dark ♀ × pale ♂",
+      "all dark",
+      "all dark",
+      "48 dark, 16 pale"
+     ],
+     [
+      "2: pale ♀ × dark ♂",
+      "all pale",
+      "all dark",
+      "45 dark, 15 pale"
+     ],
+     [
+      "3: slow-growing ♀ × fast ♂",
+      "all slow",
+      "all slow",
+      "64 slow, 0 fast"
+     ],
+     [
+      "4: fast ♀ × slow-growing ♂",
+      "all fast",
+      "all fast",
+      "0 slow, 60 fast"
+     ]
+    ]
+   }
+  },
+  "maternal-effect-mitochondrial-s2": {
+   "kind": "quantitative",
+   "title": "One mother, four children, one variant",
+   "invented": true,
+   "text": "A variant in mitochondrial DNA causes muscle weakness when more than about 70% of the copies in muscle carry it. The share was measured in muscle of a mother and her four grown children.",
+   "table": {
+    "caption": "Share of mitochondrial DNA with the variant (invented data for practice)",
+    "cols": [
+     "Person",
+     "Share with the variant"
+    ],
+    "rows": [
+     [
+      "Mother",
+      "35%"
+     ],
+     [
+      "Daughter 1",
+      "12%"
+     ],
+     [
+      "Son 1",
+      "48%"
+     ],
+     [
+      "Daughter 2",
+      "29%"
+     ],
+     [
+      "Son 2",
+      "81%"
+     ]
+    ]
+   }
+  },
+  "maternal-effect-mitochondrial-s3": {
+   "kind": "pedigree",
+   "title": "Hearing loss in three generations",
+   "invented": true,
+   "text": "Filled symbols show people with hearing loss that began in childhood. People who joined the family have no relatives with it.",
+   "pedigree": {
+    "trait": "hearing loss from childhood",
+    "mode": "MT",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m"
+     },
+     {
+      "id": "I-2",
+      "sex": "f",
+      "affected": true
+     },
+     {
+      "id": "II-1",
+      "sex": "m"
+     },
+     {
+      "id": "II-2",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-4",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-5",
+      "sex": "f"
+     },
+     {
+      "id": "III-1",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-3",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "II-1",
+       "II-2"
+      ]
+     },
+     {
+      "id": "III-4",
+      "sex": "f",
+      "parents": [
+       "II-4",
+       "II-5"
+      ]
+     },
+     {
+      "id": "III-5",
+      "sex": "m",
+      "parents": [
+       "II-4",
+       "II-5"
+      ]
+     },
+     {
+      "id": "III-6",
+      "sex": "f",
+      "parents": [
+       "II-4",
+       "II-5"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-maternal-effect-mitochondrial-1",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the results for skin color in crosses 1 and 2?",
+   "stimulus": "maternal-effect-mitochondrial-s1",
+   "options": [
+    "Mitochondrial inheritance: the F<sub>1</sub> look like their mothers",
+    "An X-linked gene: the two crosses differ in the F<sub>1</sub>",
+    "A maternal effect: the mother's genotype sets the color",
+    "An ordinary autosomal gene: dark is dominant"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The F<sub>1</sub> follow their mothers, <i>DD</i> or <i>dd</i>. The F<sub>2</sub> have <i>Dd</i> mothers in both crosses, so all are dark. One quarter of the F<sub>2</sub> females are <i>dd</i> and have pale broods.",
+    "options": [
+     "That fits the F<sub>1</sub>. But in cross 2 pale mothers have dark young in the next generation, which a mitochondrial trait would not do.",
+     "An X-linked gene would make F<sub>1</sub> sons and daughters differ in one of the crosses. Here whole broods are alike.",
+     "Right: F<sub>1</sub> mothers are <i>Dd</i>, so the F<sub>2</sub> is all dark in both crosses.",
+     "Then the F<sub>1</sub> of cross 2 would be <i>Dd</i> and dark."
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-2",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What explains the results for growth rate in crosses 3 and 4?",
+   "stimulus": "maternal-effect-mitochondrial-s1",
+   "options": [
+    "A gene in the mitochondrial DNA",
+    "A maternal effect gene, with slow dominant",
+    "A maternal effect gene, with fast dominant",
+    "A Y-linked gene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Three generations without any change, in both directions, means that the father's genes do not matter at all. A nuclear gene from him would show up sooner or later.",
+    "options": [
+     "Right: the trait of the first female passes down her line and nothing from the first male ever shows.",
+     "Then in cross 4 the F<sub>1</sub> mothers would be heterozygous, and the F<sub>2</sub> would be slow.",
+     "Then in cross 3 the F<sub>1</sub> mothers would be heterozygous, and the F<sub>2</sub> would be fast.",
+     "Then sons would follow their fathers. Here nothing follows the fathers."
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-3",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Cross 2 is repeated, and 72 F<sub>2</sub> females have young. How many of these broods should be pale?",
+   "stimulus": "maternal-effect-mitochondrial-s1",
+   "why": {
+    "correct": "The F<sub>2</sub> come from <i>Dd</i> × <i>Dd</i>, so 1/4 of the females are <i>dd</i>. Each <i>dd</i> female has a pale brood: $\\frac{1}{4} \\times 72 = 18$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      72,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      }
+     ]
+    },
+    "tol": 0.4,
+    "mistakes": [
+     {
+      "value": 0,
+      "why": "All the F2 are dark themselves, since their mothers are Dd. Their broods follow the F2 females' own genotypes, and a quarter of them are dd."
+     },
+     {
+      "value": 54,
+      "why": "That is the expected number of dark broods, from DD and Dd females."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-4",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "What is the genotype of the pale F<sub>1</sub> females of cross 2, and what color are their young?",
+   "stimulus": "maternal-effect-mitochondrial-s1",
+   "options": [
+    "<i>dd</i>, with pale young",
+    "<i>Dd</i>, with dark young",
+    "<i>Dd</i>, with young that are 3 dark : 1 pale",
+    "<i>DD</i>, with dark young"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Cross 2 is <i>dd</i> ♀ × <i>DD</i> ♂, so the F<sub>1</sub> are <i>Dd</i>. They look pale, yet stock their own eggs with the dark product.",
+    "options": [
+     "They are pale because their <b>mother</b> is <i>dd</i>. Their father is <i>DD</i> and gave each of them <i>D</i>.",
+     "Right: their color shows their mother's genotype, and their brood shows their own.",
+     "A brood is uniform, since all its members have the same mother.",
+     "Their mother is <i>dd</i>, so each of them has one <i>d</i>."
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-5",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You pick one dark F<sub>2</sub> larva from cross 1. What does its color tell you for certain?",
+   "stimulus": "maternal-effect-mitochondrial-s1",
+   "options": [
+    "It has at least one <i>D</i> allele",
+    "Its father had at least one <i>D</i> allele",
+    "It will have dark young",
+    "Its mother had at least one <i>D</i> allele"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Read a phenotype as a statement about the generation before. To learn about the larva itself, wait for its young, if it is a female.",
+    "options": [
+     "It may be <i>dd</i>. A quarter of the F<sub>2</sub> are, and they are dark too.",
+     "The father's genotype does not affect the color. Here he is <i>Dd</i>, but the color does not show it.",
+     "That depends on its own genotype, which its color does not show.",
+     "Right: for a maternal effect gene the phenotype reports on the mother."
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-6",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which child is most likely to have muscle weakness?",
+   "stimulus": "maternal-effect-mitochondrial-s2",
+   "options": [
+    "Daughter 2",
+    "Son 1",
+    "Son 2",
+    "Daughter 1"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Having the variant is not enough. What matters is whether the share of copies in the tissue passes the threshold.",
+    "options": [
+     "29% is far below the threshold.",
+     "48% is higher than his mother's share and still below 70%.",
+     "Right: 81% is above the threshold of about 70%.",
+     "12% is the lowest share of the four."
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-7",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "All four children got their mitochondrial DNA from the same mother. Why do their shares differ so much?",
+   "stimulus": "maternal-effect-mitochondrial-s2",
+   "options": [
+    "Each child got a different amount of it from the father",
+    "Each egg started from a small random sample of her copies",
+    "The variant is dominant in sons and recessive in daughters",
+    "The two alleles separated in meiosis, as Mendel described"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "This is the mitochondrial bottleneck. The mother's 35% is an average over her eggs, and single eggs can be far from it.",
+    "options": [
+     "Sperm mitochondria do not contribute in practice.",
+     "Right: small samples vary a lot, and the sample then multiplies.",
+     "There is no dominance here. Cells hold many copies in any mixture.",
+     "Mitochondrial DNA is not dealt out on the spindle in meiosis."
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-8",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Son 2 and Daughter 2 each plan to have children. What should they be told about passing on the variant?",
+   "stimulus": "maternal-effect-mitochondrial-s2",
+   "options": [
+    "Her children are at some risk and his are not",
+    "His children are at higher risk, since his share is higher",
+    "Neither will pass it on, since she is healthy and he is male",
+    "Each child of either has a 1/2 chance"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The line goes through the egg. With 29%, most of her eggs will be below the threshold, but the mitochondrial bottleneck can raise the share in some of them.",
+    "options": [
+     "Right: she will pass on her mixture, and he passes on no mitochondrial DNA.",
+     "His share affects his own health. He does not pass it on.",
+     "She is healthy at 29%, but her eggs carry a mixture, and some may have a high share.",
+     "That is the rule for a heterozygote's nuclear allele."
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-9",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "A muscle cell of Son 1 has 2,500 copies of mitochondrial DNA. If it matches his average, how many copies do <b>not</b> have the variant?",
+   "stimulus": "maternal-effect-mitochondrial-s2",
+   "why": {
+    "correct": "48% have the variant, so 52% do not: $0.52 \\times 2500 = 1300$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      2500,
+      {
+       "fn": "sub",
+       "args": [
+        1,
+        0.48
+       ]
+      }
+     ]
+    },
+    "tol": 5,
+    "mistakes": [
+     {
+      "value": 1200,
+      "why": "That is the number with the variant, 48% of 2,500."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-10",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which observation best supports mitochondrial inheritance here?",
+   "stimulus": "maternal-effect-mitochondrial-s3",
+   "options": [
+    "Men and women are both affected",
+    "The trait is seen in each generation",
+    "All children of affected women are affected, and none of the affected man",
+    "II-4 is affected and his wife is not"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "I-2 has three affected children out of three, and II-2 has three out of three. II-4 has none out of three.",
+    "options": [
+     "That is true of autosomal traits as well.",
+     "A dominant trait would be too.",
+     "Right: the trait follows the mother in each family.",
+     "This couple alone is common. It is their children that matter."
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-11",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Which person rules out X-linked <b>dominant</b> inheritance, if penetrance is complete?",
+   "stimulus": "maternal-effect-mitochondrial-s3",
+   "options": [
+    "III-5, an unaffected son of II-4",
+    "III-4, an unaffected daughter of II-4",
+    "III-1, an affected son of II-2",
+    "II-1, the unaffected husband of II-2"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "X-linked dominant and mitochondrial pedigrees both run strongly through mothers. An affected father separates them: his daughters are all affected in one and all unaffected in the other.",
+    "options": [
+     "A father gives his son a Y, so an unaffected son fits an X-linked trait.",
+     "Right: she has his X. With a dominant allele on it she would be affected.",
+     "His mother could have passed on an X with the allele.",
+     "He joined the family from outside and tells you nothing."
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-12",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "numeric",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Suppose instead that the trait were <b>autosomal</b> dominant and I-2 were heterozygous. What is the chance that her three children and then the three children of II-2 would all be affected?",
+   "stimulus": "maternal-effect-mitochondrial-s3",
+   "why": {
+    "correct": "Each child of I-2 would be affected with chance 1/2. If II-2 is affected she is heterozygous too, so the same holds for each of hers. Six out of six: $\\left(\\frac{1}{2}\\right)^{6} = \\frac{1}{64}$. The three unaffected children of II-4 would add another factor of 1/8."
+   },
+   "numeric": {
+    "from": {
+     "fn": "pow",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      6
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        8
+       ]
+      },
+      "why": "That covers one family of three. There are two families of three, so multiply by 1/8 again."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That is the chance for one child. All six must be affected."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-13",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A trait always follows the mother in the F<sub>1</sub> of reciprocal crosses. Which next step best separates a maternal effect from mitochondrial inheritance?",
+   "options": [
+    "Repeat the reciprocal crosses with more animals",
+    "Mate F<sub>1</sub> males with females of either line and look at the young",
+    "Compare F<sub>1</sub> sons with F<sub>1</sub> daughters",
+    "Mate the F<sub>1</sub> females and look at their young"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "F<sub>1</sub> females are heterozygous. If the trait is a maternal effect, their young show the dominant phenotype. If it is mitochondrial, their young look like the first mother.",
+    "options": [
+     "The F<sub>1</sub> is the same for both explanations, so more of it does not help.",
+     "The young would follow their mothers under both explanations.",
+     "Both explanations predict that the sexes look alike.",
+     "Right: their genotype is new, but their mitochondrial DNA is not."
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-14",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 3,
+   "q": "In a crop plant, a mitochondrial gene makes plants unable to form pollen (male-sterile). A dominant nuclear allele <i>R</i> restores the pollen. A male-sterile plant, <i>rr</i>, is pollinated by a plant that is <i>Rr</i>. One of the offspring does make pollen, and it is self-fertilized. What fraction of <b>its</b> offspring will make pollen?",
+   "why": {
+    "correct": "The plant has its mother's mitochondria and makes pollen, so it must have an <i>R</i>. Its mother gave <i>r</i>, so it is <i>Rr</i>. Selfing passes on the same mitochondria and gives 3/4 with an <i>R</i>."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Rr",
+      "Rr",
+      "R_"
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Having pollen does not cure the mitochondria. All the offspring inherit them, and the 1/4 that are rr cannot make pollen."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "1/2 is the share in the first cross, rr × Rr. The question is about the next generation, from selfing an Rr plant."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-15",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A woman has a mitochondrial DNA variant in all of her copies, and so did her mother. Which relatives are expected to have it? Select all that apply.",
+   "options": [
+    "Her mother's brother",
+    "Her sister's son",
+    "Her daughter's daughter",
+    "Her brother's daughter",
+    "Her father",
+    "Her son's son"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "Trace each person's mitochondrial DNA back through mothers only. Anyone whose line reaches the same woman has it.",
+    "options": [
+     "Yes: he and her mother got theirs from the same woman, her grandmother.",
+     "Yes: from the woman's mother to her sister, and from her sister to the son.",
+     "Yes: an unbroken line of mothers.",
+     "No: her brother has it, but his daughter has her own mother's mitochondrial DNA.",
+     "No: his came from his own mother.",
+     "No: the line breaks at her son."
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-16",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a fly, <i>gg</i> females are healthy, but every egg they lay dies, whatever the father is. <i>gg</i> males are healthy and fertile. One pair has 60 healthy daughters. Later 29 of them lay only eggs that die, and the other 31 have living young. What were the parents?",
+   "options": [
+    "A <i>Gg</i> mother and a <i>gg</i> father",
+    "A <i>Gg</i> mother and a <i>Gg</i> father",
+    "A <i>gg</i> mother and a <i>Gg</i> father",
+    "A <i>GG</i> mother and a <i>gg</i> father"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "About half of the daughters are <i>gg</i>, so the cross is <i>Gg</i> × <i>gg</i>. The pair has living daughters, so the mother cannot be the <i>gg</i> parent.",
+    "options": [
+     "Right: half of the daughters are <i>gg</i>, and her <i>G</i> stocked every egg, so all of them lived.",
+     "Then about 1/4 of the daughters, 15 of 60, would be <i>gg</i>. With 29, that does not fit.",
+     "The ratio would fit, but all the eggs of a <i>gg</i> mother die. She would have no daughters.",
+     "Then all the daughters would be <i>Gg</i> and have living young."
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-17",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two healthy parents have a daughter and a son with a severe disease of the mitochondria. The parents are cousins. The mother's other relatives are all healthy. What is the most likely inheritance?",
+   "options": [
+    "Mitochondrial, since the disease is in the mitochondria",
+    "X-linked recessive, since the mother is healthy",
+    "Autosomal recessive, through a nuclear gene",
+    "Y-linked, since the son is affected"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Unaffected related parents with affected children of both sexes is the classic picture of a recessive autosomal allele. More than 1,000 nuclear genes make proteins for mitochondria.",
+    "options": [
+     "The name tells you where the damage is, not where the gene is. A healthy maternal line and related parents point elsewhere.",
+     "The daughter is affected, and her father is not.",
+     "Right: most mitochondrial proteins are made from nuclear genes.",
+     "The daughter is affected and has no Y."
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-18",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Leber hereditary optic neuropathy causes loss of vision. Affected men outnumber affected women by about 3 to 1, and for a long time it was thought to be X-linked. Which observation rules out the X?",
+   "options": [
+    "Some women with the variant lose their vision",
+    "The condition passes through unaffected women",
+    "Some men with the variant keep their vision",
+    "Daughters of affected men do not pass it on to their sons"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "An affected man gives his X to every daughter but gives no child his mitochondrial DNA. The variant is mitochondrial, and the sexes differ in penetrance.",
+    "options": [
+     "A recessive X-linked allele can show in some women too.",
+     "An X-linked recessive allele does that as well.",
+     "That shows incomplete penetrance, whatever the chromosome.",
+     "Right: each daughter would have her father's X and pass it to half of her sons."
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-19",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In a simple model, each egg starts with 5 copies of mitochondrial DNA drawn at random from a mother with 50% variant copies. What is the chance that at least 4 of the 5 have the variant?",
+   "why": {
+    "correct": "Exactly 4: $5 \\times \\left(\\frac{1}{2}\\right)^{5} = \\frac{5}{32}$. All 5: $\\frac{1}{32}$. Together $\\frac{6}{32} = \\frac{3}{16}$, about 19%."
+   },
+   "numeric": {
+    "from": {
+     "fn": "binomialRange",
+     "args": [
+      5,
+      4,
+      5,
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        5,
+        32
+       ]
+      },
+      "why": "That is the chance of exactly 4. \"At least 4\" includes all 5."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        16
+       ]
+      },
+      "why": "That treats it as 4 draws that all succeed. There are 5 draws, and any one of them may be the usual kind."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-maternal-effect-mitochondrial-20",
+   "unit": "sex-linkage",
+   "topic": "maternal-effect-mitochondrial",
+   "type": "specific",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Complete the comparison.",
+   "why": {
+    "correct": "Both depend on the mother, for different reasons: what she made, or what she handed on."
+   },
+   "specific": {
+    "frame": "For a maternal effect gene, the phenotype of the young follows the mother's ___. For a mitochondrial gene, the young receive the mother's ___. A father's allele can show in later generations in ___.",
+    "slots": {
+     "a": {
+      "label": "Maternal effect",
+      "options": [
+       "genotype",
+       "phenotype"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A mother can look one way and have young that look another way. Her genotype decides."
+      }
+     },
+     "b": {
+      "label": "Mitochondrial gene",
+      "options": [
+       "DNA outside the nucleus",
+       "stock of RNA and protein"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "That is how a maternal effect works. Here the gene itself is passed on."
+      }
+     },
+     "c": {
+      "label": "Father's allele",
+      "options": [
+       "the maternal effect case",
+       "the mitochondrial case",
+       "both cases"
+      ],
+      "correct": 0,
+      "why": {
+       "1": "A father passes on no mitochondrial DNA, so nothing of his can show.",
+       "2": "It can show for a nuclear gene. A father's mitochondrial DNA is not passed on."
+      }
+     }
+    },
+    "model": "For a maternal effect gene, the phenotype of the young follows the mother's genotype. For a mitochondrial gene, the young receive the mother's DNA outside the nucleus. A father's allele can show in later generations in the maternal effect case."
+   }
+  }
+ ]
+}

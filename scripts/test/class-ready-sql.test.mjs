@@ -11,9 +11,9 @@ const V2 = readFileSync('scripts/sql/migrations/2026-11c-classes-v2.sql', 'utf8'
 const MIG = readFileSync('scripts/sql/migrations/2026-11l-class-ready.sql', 'utf8');
 const SCHEMA = readFileSync('scripts/sql/schema.sql', 'utf8');
 
-test('schema.sql ends with the migration, word for word', () => {
+test('schema.sql carries the migration, word for word (later migrations follow it)', () => {
   const body = MIG.slice(MIG.indexOf('alter table public.classes add column'));
-  assert.ok(SCHEMA.trimEnd().endsWith(body.trimEnd()));
+  assert.ok(SCHEMA.includes(body.trimEnd()));
 });
 
 test('class_premium is closed to the browser; only the teacher read is granted to signed-in users', () => {

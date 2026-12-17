@@ -139,6 +139,7 @@ test('FRQ pages: the four types in exam order (mr 10, tbr 12, lab 10, qqt 8), dr
   assert.ok(!page.includes(one.parts[3].sample.slice(0, 60)), 'the sample answer is not in the page HTML');
   for (const p of ['physics/frq/frq-placeholder-qqt.html', `physics/lessons/${T}.html`, `physics/notes/${T}.html`, 'physics/unit-sheets/unit-1.html']) {
     const h = readFileSync(join(root, p), 'utf8');
+    if (String(p).includes('lessons/')) { assert.doesNotMatch(h, /classroom\.google\.com\/share/, `${p}: no share row on lesson steps (owner 2026-11-24)`); continue; }
     const gc = h.match(/href="(https:\/\/classroom\.google\.com\/share\?url=[^"]+)"/);
     assert.ok(gc, `${p}: Share to Google Classroom`);
     const u = new URL(gc[1].replace(/&amp;/g, '&'));

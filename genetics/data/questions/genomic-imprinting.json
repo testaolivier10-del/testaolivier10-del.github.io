@@ -1,0 +1,794 @@
+{
+ "stimuli": {
+  "genomic-imprinting-s1": {
+   "kind": "quantitative",
+   "title": "Whose copy is being read?",
+   "invented": true,
+   "text": "Two true-breeding mouse lines, N and S, have slightly different DNA sequences, so RNA from the two alleles can be told apart. Both lines were crossed in both directions. The table shows what percent of the RNA in the brain of the young came from the <b>N</b> allele. All four genes are autosomal.",
+   "table": {
+    "caption": "Percent of RNA from the N allele (invented data for practice)",
+    "cols": [
+     "Gene",
+     "N mother × S father",
+     "S mother × N father"
+    ],
+    "rows": [
+     [
+      "1",
+      "51%",
+      "49%"
+     ],
+     [
+      "2",
+      "98%",
+      "3%"
+     ],
+     [
+      "3",
+      "2%",
+      "97%"
+     ],
+     [
+      "4",
+      "79%",
+      "81%"
+     ]
+    ]
+   }
+  },
+  "genomic-imprinting-s2": {
+   "kind": "pedigree",
+   "title": "A tumor condition with an odd pattern",
+   "invented": true,
+   "text": "Filled symbols show people who developed benign tumors in the neck. The gene is autosomal. In this family assume that everyone who gets the changed allele <b>from their father</b> is affected, and that nobody who gets it from their mother is. II-1, II-4 and III-5 come from families without the allele.",
+   "pedigree": {
+    "trait": "benign neck tumors",
+    "people": [
+     {
+      "id": "I-1",
+      "sex": "m",
+      "affected": true
+     },
+     {
+      "id": "I-2",
+      "sex": "f"
+     },
+     {
+      "id": "II-1",
+      "sex": "f"
+     },
+     {
+      "id": "II-2",
+      "sex": "m",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-3",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "I-1",
+       "I-2"
+      ]
+     },
+     {
+      "id": "II-4",
+      "sex": "m"
+     },
+     {
+      "id": "III-1",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "II-2",
+       "II-1"
+      ]
+     },
+     {
+      "id": "III-2",
+      "sex": "m",
+      "parents": [
+       "II-2",
+       "II-1"
+      ]
+     },
+     {
+      "id": "III-3",
+      "sex": "f",
+      "parents": [
+       "II-4",
+       "II-3"
+      ]
+     },
+     {
+      "id": "III-4",
+      "sex": "m",
+      "parents": [
+       "II-4",
+       "II-3"
+      ]
+     },
+     {
+      "id": "III-5",
+      "sex": "f"
+     },
+     {
+      "id": "IV-1",
+      "sex": "f",
+      "affected": true,
+      "parents": [
+       "III-4",
+       "III-5"
+      ]
+     },
+     {
+      "id": "IV-2",
+      "sex": "m",
+      "parents": [
+       "III-4",
+       "III-5"
+      ]
+     }
+    ]
+   }
+  },
+  "genomic-imprinting-s3": {
+   "kind": "quantitative",
+   "title": "Four mouse lines with slow growth",
+   "invented": true,
+   "text": "Lines J, K, L and M each breed true for slow growth, and each has a different cause. Every line was crossed with wild-type (WT) mice in both directions. Then F<sub>1</sub> animals from the <b>first</b> cross (those with a slow-growing mother) were mated with wild type. In every case sons and daughters had the same result.",
+   "table": {
+    "caption": "Percent of young with slow growth (invented data for practice)",
+    "cols": [
+     "Line",
+     "Line ♀ × WT ♂",
+     "WT ♀ × line ♂",
+     "F<sub>1</sub> ♀ × WT ♂",
+     "F<sub>1</sub> ♂ × WT ♀"
+    ],
+    "rows": [
+     [
+      "J",
+      "100%",
+      "0%",
+      "0%",
+      "0%"
+     ],
+     [
+      "K",
+      "100%",
+      "0%",
+      "100%",
+      "0%"
+     ],
+     [
+      "L",
+      "0%",
+      "100%",
+      "0%",
+      "51%"
+     ],
+     [
+      "M",
+      "100%",
+      "0%",
+      "49%",
+      "0%"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-genomic-imprinting-1",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Which gene works only from the copy that came from the <b>mother</b>?",
+   "stimulus": "genomic-imprinting-s1",
+   "options": [
+    "Gene 1",
+    "Gene 2",
+    "Gene 3",
+    "Gene 4"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Follow the mother, not the line. In the first cross the mother is N and gene 2 gives 98% N. In the second the mother is S and gene 2 gives 97% S.",
+    "options": [
+     "Both alleles give about half of the RNA in both crosses, so both parents' copies work.",
+     "Right: N gives nearly all the RNA when the mother is N, and almost none when she is S.",
+     "The N allele is read when the father is N. This gene works from the father's copy.",
+     "The N allele gives about 80% whichever parent it came from."
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-2",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Gene 4 gives about 80% of its RNA from the N allele in both crosses. What does that mean?",
+   "stimulus": "genomic-imprinting-s1",
+   "options": [
+    "Gene 4 is partly imprinted",
+    "Gene 4 is X-linked",
+    "Gene 4 works from the mother's copy, though less in S mice",
+    "The N allele is more active than the S allele"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Two things can make the alleles unequal: the sequence of the allele and the parent of origin. Reciprocal crosses separate them. If the number follows the allele, it is the sequence. If it follows the parent, it is imprinting.",
+    "options": [
+     "Imprinting depends on the parent. These numbers do not change when the parents are swapped.",
+     "The text says that all four genes are autosomal.",
+     "In the second cross the N allele came from the father, and it was still the active one.",
+     "Right: the difference belongs to the allele, not to the parent it came from."
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-3",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A female from the first cross (N mother, S father) is mated with an S male. What will gene 3 show in her young?",
+   "stimulus": "genomic-imprinting-s1",
+   "options": [
+    "The young read the S allele from their father",
+    "Half the young read N and half read S",
+    "The young read the N allele from their mother",
+    "The young read whichever allele was active in her"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "For a gene that works from the paternal copy, ignore what the mother gives. The S father supplies the copy that is read.",
+    "options": [
+     "Right: gene 3 works from the father's copy, and he is S.",
+     "She gives N to half and S to half, but her copy is silent in all of them.",
+     "Gene 3 is read from the father's copy.",
+     "In her the S allele was active. But marks are reset, and what counts is the new father."
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-4",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "The same female (N mother, S father) is mated with the same S male. In what fraction of the young will the RNA of <b>gene 2</b> come from an N allele?",
+   "stimulus": "genomic-imprinting-s1",
+   "why": {
+    "correct": "Gene 2 is read from the mother's copy. She has one N and one S allele, and gives each to half of her young. In both cases her marks make it active. So the fraction is 1/2."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "SN/SS",
+      "SS/SS",
+      "SN/SS"
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 1,
+      "why": "Her N allele was the active one in her own cells. Her eggs carry N or S, 1/2 each, and either is active in the young."
+     },
+     {
+      "value": 0,
+      "why": "That would be right for gene 3, which is read from the father's copy."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-5",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "II-3 is affected, and none of her children is. Yet IV-1 is affected. What is the best explanation?",
+   "stimulus": "genomic-imprinting-s2",
+   "options": [
+    "III-4 got the allele from II-3, unseen, and passed it to IV-1",
+    "IV-1 has a new mutation, since her parents are unaffected",
+    "The allele is recessive, and III-5 is a carrier too",
+    "The trait is limited to females in that part of the family"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The allele is silent when it comes from a mother, so III-4 carries it unaffected. In his sperm the mark is reset to the paternal form, and IV-1 is affected. Some families with variants in the gene <i>SDHD</i> show this pattern.",
+    "options": [
+     "Right: from a mother it has no effect, and from a father it does.",
+     "It would be a great coincidence in a family that already has the allele.",
+     "III-5 comes from a family without the allele, and the condition passed from I-1 to two children at once.",
+     "II-2 and I-1 are affected males. The sex of the person does not matter here."
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-6",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "III-3 is thinking about having children. What is true for her?",
+   "stimulus": "genomic-imprinting-s2",
+   "options": [
+    "She does not have the allele, so there is no risk to anyone",
+    "She has a 1/2 chance of having it, and her children would not be affected",
+    "She has a 1/2 chance of having it, and half her children would then be affected",
+    "Her daughters are at risk but her sons are not"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "II-3 has one changed copy and gives it to each child with chance 1/2. If III-3 has it, her children may carry it unaffected, and her <b>sons'</b> children would be at risk.",
+    "options": [
+     "She may have it. Nobody who gets it from their mother shows it.",
+     "Right: she could pass it on, but from a mother it has no effect.",
+     "They would get it from their mother, so they would not be affected.",
+     "The sex of the child does not matter. The sex of the parent who gives the allele does."
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-7",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "III-4 and III-5 are expecting a third child. What is the chance that the child will be affected?",
+   "stimulus": "genomic-imprinting-s2",
+   "why": {
+    "correct": "IV-1 shows that III-4 has the allele. Each child gets it from him with chance 1/2, and everyone who gets it from their father is affected."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "That would include a 1/2 chance that III-4 has the allele. His affected daughter shows that he does."
+     },
+     {
+      "value": 0,
+      "why": "He is unaffected because he got the allele from his mother. When he passes it on, it comes from a father."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-8",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "III-1 will have a son. What is the chance that this son, later, has a first child who is <b>affected</b>? His partner does not have the allele.",
+   "stimulus": "genomic-imprinting-s2",
+   "why": {
+    "correct": "III-1 gives the allele to her son with chance 1/2. He would be unaffected. He gives it to a child with chance 1/2, and it would then come from a father. $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "product",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That is the chance that the son has the allele. He must also pass it on."
+     },
+     {
+      "value": 0,
+      "why": "The son himself will not be affected, but the allele is reset when he makes sperm."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-9",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the cause in line J?",
+   "stimulus": "genomic-imprinting-s3",
+   "options": [
+    "Altered mitochondrial DNA",
+    "An imprinted gene that works from the mother's copy",
+    "A recessive maternal effect allele",
+    "An imprinted gene that works from the father's copy"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The trait depends on the mother's genotype. Line J females have two changed alleles. F<sub>1</sub> females have one and a working one, which is enough to stock the eggs.",
+    "options": [
+     "Then F<sub>1</sub> females, who got it from their mothers, would have slow-growing young.",
+     "Then half of the young of F<sub>1</sub> females would grow slowly.",
+     "Right: homozygous mothers have slow young, and heterozygous F<sub>1</sub> mothers have none.",
+     "Then line J males, not females, would have slow-growing young."
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-10",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What is the cause in line L?",
+   "stimulus": "genomic-imprinting-s3",
+   "options": [
+    "An imprinted gene that works from the father's copy",
+    "An imprinted gene that works from the mother's copy",
+    "A maternal effect allele",
+    "A dominant allele on an autosome"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Wild-type ♀ × line L ♂ gives all slow. F<sub>1</sub> males have one changed allele and pass it to half of their young, 51% here. F<sub>1</sub> females pass it on too, but from a mother it is silent.",
+    "options": [
+     "Right: the young are slow when the changed allele comes from a father, and in no other case.",
+     "Then line L females would have slow young, as in line M.",
+     "A maternal effect depends on the mother. Here wild-type mothers have slow young.",
+     "Then the two reciprocal crosses would give the same result."
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-11",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "single",
+   "practice": "5",
+   "level": "apply",
+   "diff": 2,
+   "q": "Lines J, K and M all give 100% and 0% in the first two crosses. Which single cross separates all three?",
+   "stimulus": "genomic-imprinting-s3",
+   "options": [
+    "F<sub>1</sub> ♂ × WT ♀",
+    "Line ♀ × WT ♂, with more animals",
+    "Line ♀ × line ♂",
+    "F<sub>1</sub> ♀ × WT ♂"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "F<sub>1</sub> females differ from the line females in their nuclear genotype and not in their mitochondria. Maternal effect: 0%. Mitochondrial: 100%. Imprinted with the mother's copy working: half.",
+    "options": [
+     "It gives 0% for all three lines.",
+     "It gives 100% for all three lines. More animals do not change that.",
+     "Each line breeds true, so all three would give 100%.",
+     "Right: it gives 0%, 100% and about 50%."
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-12",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two F<sub>1</sub> animals of line <b>L</b> (each with one changed allele and one wild-type allele) are mated with each other. What fraction of the young should grow slowly?",
+   "stimulus": "genomic-imprinting-s3",
+   "why": {
+    "correct": "In line L only the father's copy works. He gives the changed allele to half of the young, and those are slow, whatever the mother gives. The answer is 1/2, not the 1/4 of an ordinary recessive allele."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "1/4 is for an ordinary recessive allele, which must come from both parents. Here the mother's copy is silent, so only the father's matters."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        4
+       ]
+      },
+      "why": "3/4 is for an ordinary dominant allele. Here a changed allele from the mother has no effect."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-13",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Suppose a fifth line had given slow growth in all <b>sons</b> and no daughters when its females were crossed with WT males. What would you suspect first?",
+   "stimulus": "genomic-imprinting-s3",
+   "options": [
+    "An imprinted gene that works from the father's copy",
+    "A recessive allele on the X",
+    "Altered mitochondrial DNA",
+    "A maternal effect allele"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Check the sexes first. Maternal effect, mitochondrial and imprinted genes treat sons and daughters alike in these crosses. An X-linked gene does not.",
+    "options": [
+     "Then line mothers would have no affected young at all.",
+     "Right: sons get their only X from the mother, and daughters also get a WT one from the father.",
+     "Mothers pass it to sons and daughters alike.",
+     "The whole brood shares one mother, so sons and daughters would be alike."
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-14",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Two children lack the same piece of chromosome 15. One has Prader-Willi syndrome and the other has Angelman syndrome. What explains the difference?",
+   "options": [
+    "The first child is a boy and the second is a girl",
+    "The second child also lacks a piece of another chromosome",
+    "The piece is missing from the father's copy in one and the mother's in the other",
+    "The piece was lost before birth in one and after birth in the other"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Without the father's copy, the genes that only he supplies in working form are lost, which gives Prader-Willi syndrome. Without the mother's copy, <i>UBE3A</i> is missing in nerve cells, which gives Angelman syndrome.",
+    "options": [
+     "Both syndromes occur in boys and girls.",
+     "One missing piece is enough. The parent of origin decides which condition follows.",
+     "Right: the region has genes that work from one parent's copy and genes that work from the other's.",
+     "In both it is usually missing from the start, in the egg or the sperm."
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-15",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A child has two complete, normal copies of chromosome 15, and both came from the mother. Which condition would you expect?",
+   "options": [
+    "Prader-Willi syndrome",
+    "Angelman syndrome",
+    "Neither, since no DNA is missing",
+    "Both, since the child has a double dose"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "This is uniparental disomy. Count working copies, not copies. Genes that work only from the father have none.",
+    "options": [
+     "Right: there is no chromosome 15 with the father's marks, so his genes are missing in function.",
+     "In that condition the mother's working copy is missing. This child has two.",
+     "The sequence is complete, but both copies have the mother's marks, so some genes have no active copy.",
+     "<i>UBE3A</i> is supplied by the mother's copies, so Angelman syndrome is not expected."
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-16",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A man received a silent copy of an imprinted gene from his mother. The gene works from the father's copy. He passes this same chromosome to his daughter. In her, is the copy active or silent?",
+   "options": [
+    "Silent, because it was silent in him",
+    "Active in half of her cells, chosen at random",
+    "Silent, because she is female",
+    "Active, because it came from her father"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The last parent decides. He is male, so every sperm he makes carries the paternal pattern, whichever of his parents the chromosome came from.",
+    "options": [
+     "Marks are erased before sperm are made. His daughter does not inherit its earlier state.",
+     "That describes X inactivation. An imprinted gene has the same copy active in each cell that shows imprinting.",
+     "Her sex decides how she marks her eggs, not how her own copies work.",
+     "Right: in his sperm the chromosome was given the male pattern."
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-17",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "q": "What does DNA methylation do at an imprinted gene?",
+   "options": [
+    "It changes a base to a different one, which breaks the gene",
+    "It marks the DNA without changing its sequence",
+    "It removes the silent copy from the cell",
+    "It joins the two homologs together"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Small chemical groups are added to the DNA, mostly on C. They affect whether the gene is used. They do not change what it says.",
+    "options": [
+     "The sequence stays the same, so the allele can work again after the mark is removed.",
+     "Right: the mark is copied at cell division and can be removed in the cells that make gametes.",
+     "The silent copy is still there and can be passed on.",
+     "Nothing links the homologs. Each carries its own marks."
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-18",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A healthy woman has a changed <i>UBE3A</i> allele that she got from her <b>father</b>. Nerve cells use only the mother's copy of this gene. She plans to have two children. What is the chance that <b>at least one</b> has Angelman syndrome?",
+   "why": {
+    "correct": "She is unaffected because her allele came from her father. Her children would get it from their mother. Each has a 1/2 chance, so neither is affected with chance $\\frac{1}{4}$, and at least one with chance $\\frac{3}{4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "atLeastOne",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      2
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "That is the risk for one child. With two children, find the chance that neither is affected and subtract it from 1."
+     },
+     {
+      "value": 0,
+      "why": "She is healthy because of where her own copy came from. Her eggs carry the mother's pattern."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-19",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A rare autosomal trait is seen in both men and women. Children are affected only when their <b>father</b> carried the allele. How does this differ from a sex-limited trait?",
+   "options": [
+    "It does not differ, since one sex matters in both",
+    "In a sex-limited trait both parents need to carry the allele",
+    "Here the parent's sex matters, there the child's own",
+    "Here the gene is on the X, and there on an autosome"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Draw up two columns: sex of the parent who gave the allele, and sex of the person who has it. Imprinting sorts by the first column and sex limitation by the second.",
+    "options": [
+     "Which sex, and whose, is the whole difference.",
+     "One parent can be enough, for a dominant allele.",
+     "Right: an imprinted gene asks who gave the allele. A sex-limited gene asks who has it.",
+     "The trait is autosomal, and fathers could not pass an X-linked allele to sons."
+    ]
+   }
+  },
+  {
+   "id": "gen-genomic-imprinting-20",
+   "unit": "sex-linkage",
+   "topic": "genomic-imprinting",
+   "type": "order",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "A gene works only from the mother's copy. A man gets a working allele from his mother and passes it to his daughter, who passes it to her son. Put what happens to this allele in order.",
+   "options": [
+    "It is active in the man, since it came from his mother",
+    "Its mark is erased in the cells that will make his sperm",
+    "It gets the male pattern and is silent in his daughter",
+    "Its mark is erased again and it gets the female pattern in her eggs",
+    "It is active in her son"
+   ],
+   "why": {
+    "correct": "Active, silent, active: the allele changes state with the sex of each parent who passes it on, while its sequence stays the same."
+   }
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "topic": "dna-structure",
+ "hook": "A lab counts the bases in DNA from a virus and finds 31% A and 24% T. The textbook says A equals T. The count is right, and so is the rule. Once you see why both can be true, you can tell a great deal about any DNA sample from four numbers.",
+ "prereq": [
+  {
+   "q": "What are the two copies of a chromosome called after S phase, while they are still joined?",
+   "options": [
+    "Sister chromatids",
+    "Homologous chromosomes",
+    "Alleles"
+   ],
+   "correct": 0,
+   "why": "Copying makes two identical sister chromatids. Homologs come from different parents.",
+   "review": "mitosis-cell-cycle"
+  },
+  {
+   "q": "What does an inversion do to a piece of chromosome?",
+   "options": [
+    "Turns it around within the same chromosome",
+    "Removes it",
+    "Moves it to another chromosome"
+   ],
+   "correct": 0,
+   "why": "Two breaks, a half turn, and the piece is joined back in. The genes are still there, in reverse order.",
+   "review": "inversions-translocations"
+  }
+ ],
+ "figure": {
+  "figure": "dna-structure-strands",
+  "caption": "Two strands, held by base pairs, running in opposite directions."
+ },
+ "chain": [
+  {
+   "cause": "Each link in the backbone joins a 3′ carbon to a 5′ carbon",
+   "effect": "a strand has a direction, with a 5′ end and a 3′ end"
+  },
+  {
+   "cause": "A pairs with T and G with C, between strands that run in opposite directions",
+   "effect": "either strand tells you the other one"
+  },
+  {
+   "cause": "Every A has a T across from it",
+   "effect": "A = T and G = C in double-stranded DNA, though not within one strand"
+  },
+  {
+   "cause": "DNA wraps around histones, loosely or tightly",
+   "effect": "the same gene can be open and in use, or closed and silent"
+  }
+ ],
+ "ideas": [
+  "Write sequences <b>5′ to 3′</b> and label the ends. The partner of a strand is its <b>reverse complement</b>.",
+  "A–T has two hydrogen bonds and G–C has three. More G + C means a higher separation temperature.",
+  "<b>Chargaff's rules</b> need two strands. If A and T differ, the DNA is single-stranded.",
+  "A in one strand equals T in the other. For the whole molecule, average the two strands.",
+  "A <b>nucleosome</b> is about 147 bp wrapped on eight histones, repeated about every 200 bp.",
+  "<b>Euchromatin</b> is open and <b>heterochromatin</b> is closed. Packing changes whether a gene is used, not what it says."
+ ],
+ "misconception": {
+  "wrong": "A silent gene in tightly packed chromatin is missing from that cell.",
+  "right": "It is present with the same sequence, copied in every S phase, and it can work again if the chromatin opens."
+ },
+ "check": [
+  "gen-dna-structure-1",
+  "gen-dna-structure-2",
+  "gen-dna-structure-3",
+  "gen-dna-structure-4",
+  "gen-dna-structure-7",
+  "gen-dna-structure-17",
+  "gen-dna-structure-9",
+  "gen-dna-structure-21"
+ ],
+ "summary": "DNA strands have a 5′ end and a 3′ end, and they pair A with T and G with C while running in opposite directions. So one strand gives you the other, and A = T and G = C hold for the pair but not for one strand alone. Wrapped on histones, DNA forms chromatin that is open and usable or closed and silent."
+}

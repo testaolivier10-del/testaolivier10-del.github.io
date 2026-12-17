@@ -1,0 +1,254 @@
+{
+ "id": "frq-autosomal-pedigrees-two-traits",
+ "type": "problem",
+ "points": 10,
+ "title": "One family, two conditions: work out both",
+ "units": [
+  "pedigrees"
+ ],
+ "topics": [
+  "reading-pedigrees",
+  "autosomal-pedigrees",
+  "pedigree-probability"
+ ],
+ "practices": [
+  "3",
+  "4"
+ ],
+ "stimulus": {
+  "kind": "pedigree",
+  "title": "A family with piebaldism",
+  "invented": true,
+  "text": "The filled symbols show piebaldism: patches of skin and hair without pigment from birth. Every person with the genotype for it shows it. A second condition, not drawn, is also in this family: II-1 and II-2 are both unaffected by alkaptonuria, and their son III-2 has it. Each condition is caused by one autosomal gene, and the two genes assort independently.",
+  "pedigree": {
+   "trait": "piebaldism",
+   "mode": "AD",
+   "people": [
+    {
+     "id": "I-1",
+     "sex": "m"
+    },
+    {
+     "id": "I-2",
+     "sex": "f",
+     "affected": true
+    },
+    {
+     "id": "II-1",
+     "sex": "m"
+    },
+    {
+     "id": "II-2",
+     "sex": "f",
+     "affected": true,
+     "parents": [
+      "I-1",
+      "I-2"
+     ]
+    },
+    {
+     "id": "II-3",
+     "sex": "m",
+     "parents": [
+      "I-1",
+      "I-2"
+     ]
+    },
+    {
+     "id": "II-4",
+     "sex": "f",
+     "affected": true,
+     "parents": [
+      "I-1",
+      "I-2"
+     ]
+    },
+    {
+     "id": "II-5",
+     "sex": "m",
+     "affected": true
+    },
+    {
+     "id": "III-1",
+     "sex": "f",
+     "parents": [
+      "II-1",
+      "II-2"
+     ]
+    },
+    {
+     "id": "III-2",
+     "sex": "m",
+     "affected": true,
+     "proband": true,
+     "parents": [
+      "II-1",
+      "II-2"
+     ]
+    },
+    {
+     "id": "III-3",
+     "sex": "f",
+     "affected": true,
+     "parents": [
+      "II-4",
+      "II-5"
+     ]
+    },
+    {
+     "id": "III-4",
+     "sex": "m",
+     "parents": [
+      "II-4",
+      "II-5"
+     ]
+    },
+    {
+     "id": "III-5",
+     "sex": "f",
+     "affected": true,
+     "parents": [
+      "II-4",
+      "II-5"
+     ]
+    }
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 3,
+   "prompt": "Is piebaldism dominant or recessive in this family? Name the couple and the child that settle it, and explain why they do.",
+   "rubric": [
+    {
+     "point": "Dominant.",
+     "accept": [
+      "autosomal dominant"
+     ]
+    },
+    {
+     "point": "II-4 and II-5 are both affected and have an unaffected son, III-4.",
+     "accept": [
+      "affected parents with an unaffected child"
+     ]
+    },
+    {
+     "point": "Each parent must have given him an allele without the trait, so both are heterozygous and still affected: one copy is enough.",
+     "accept": [
+      "if it were recessive, both would be <i>pp</i> and all their children affected"
+     ]
+    }
+   ],
+   "sample": "It is dominant. II-4 and II-5 both have piebaldism, and their son III-4 does not. If the trait were recessive, both parents would be homozygous for it and all their children would be affected. So III-4 is homozygous for the allele without the trait and got one copy from each parent. Both parents are heterozygous, and they are affected, so one copy is enough."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "Use <i>P</i> and <i>p</i>. Give the genotypes of II-2 and III-3 for piebaldism, as far as the family settles them.",
+   "rubric": [
+    {
+     "point": "II-2 is <i>Pp</i>: she is affected, and her father I-1 is <i>pp</i> (her daughter III-1 is also unaffected).",
+     "accept": [
+      "heterozygous, with a reason"
+     ]
+    },
+    {
+     "point": "III-3 is <i>P_</i>: <i>PP</i> or <i>Pp</i> is possible, since both parents are <i>Pp</i>.",
+     "accept": [
+      "not settled"
+     ]
+    }
+   ],
+   "sample": "II-2 is affected, so she has a <i>P</i>. Her father is unaffected, <i>pp</i>, and gave her a <i>p</i>, so she is <i>Pp</i>. III-3 is affected and both of her parents are <i>Pp</i>. She could be <i>PP</i> or <i>Pp</i>, so write <i>P_</i>."
+  },
+  {
+   "label": "c",
+   "points": 1,
+   "prompt": "What are the genotypes of II-1 and II-2 for alkaptonuria? Use <i>A</i> and <i>a</i>, and give the reason.",
+   "rubric": [
+    {
+     "point": "Both are <i>Aa</i>, because they are unaffected and have an affected son, who got one <i>a</i> from each.",
+     "accept": [
+      "obligate carriers"
+     ]
+    }
+   ],
+   "sample": "Their son III-2 has alkaptonuria, so he is <i>aa</i> and got one <i>a</i> from each parent. Both parents are unaffected, so both are <i>Aa</i>."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "II-1 and II-2 expect another child. What is the chance that this child has neither condition?",
+   "rubric": [
+    {
+     "point": "Piebaldism: <i>pp</i> × <i>Pp</i> gives 1/2 unaffected.",
+     "accept": [
+      "1/2"
+     ]
+    },
+    {
+     "point": "Alkaptonuria: <i>Aa</i> × <i>Aa</i> gives 3/4 unaffected, and 1/2 × 3/4 = 3/8.",
+     "accept": [
+      "3/8 or 0.375"
+     ]
+    }
+   ],
+   "sample": "For piebaldism the parents are <i>pp</i> and <i>Pp</i>, so the child is unaffected with chance 1/2. For alkaptonuria both are <i>Aa</i>, so the child is unaffected with chance 3/4. The genes assort independently, so multiply: 1/2 × 3/4 = 3/8.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "product",
+      "args": [
+       "1/2",
+       "3/4"
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         8
+        ]
+       },
+       "why": "That is the chance of having both conditions."
+      },
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         9,
+         16
+        ]
+       },
+       "why": "That uses 3/4 for piebaldism. II-1 is unaffected, so the cross is pp × Pp."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "III-1 has neither condition. What is the chance that she carries the allele for alkaptonuria? What is the chance that she carries the allele for piebaldism?",
+   "rubric": [
+    {
+     "point": "Alkaptonuria: 2/3, because both parents are carriers and she is unaffected.",
+     "accept": [
+      "2/3 with the reason"
+     ]
+    },
+    {
+     "point": "Piebaldism: 0, because the trait is dominant and shows in everyone who has the allele.",
+     "accept": [
+      "she is <i>pp</i>"
+     ]
+    }
+   ],
+   "sample": "Both parents carry <i>a</i>, and she is unaffected, so she is one of the three parts that are not <i>aa</i>: the chance is 2/3. Piebaldism is dominant and shows in everyone who has the allele. She is unaffected, so she is <i>pp</i> and the chance is 0."
+  }
+ ]
+}

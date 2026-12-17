@@ -1,0 +1,208 @@
+{
+ "id": "frq-dna-replication-genetics-plasmid",
+ "type": "problem",
+ "points": 10,
+ "title": "Copying a small plasmid",
+ "units": [
+  "dna-to-protein"
+ ],
+ "topics": [
+  "dna-replication-genetics",
+  "dna-structure"
+ ],
+ "practices": [
+  "4",
+  "6",
+  "3"
+ ],
+ "stimulus": {
+  "kind": "quantitative",
+  "title": "A plasmid with one origin",
+  "invented": true,
+  "text": "A circular plasmid in a bacterium has one origin. Two forks leave it in opposite directions. Near the origin the top strand is written 5′ to 3′ from left to right.",
+  "table": {
+   "caption": "Facts about the plasmid (invented data for practice)",
+   "cols": [
+    "Property",
+    "Value"
+   ],
+   "rows": [
+    [
+     "Length",
+     "12,000 bp"
+    ],
+    [
+     "G, counted over both strands",
+     "23%"
+    ],
+    [
+     "Speed of one fork",
+     "800 bp per second"
+    ],
+    [
+     "DNA at time 0",
+     "heavy in both strands"
+    ]
+   ]
+  }
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "What percent of the bases are A, and how many A does one plasmid contain?",
+   "rubric": [
+    {
+     "point": "G = C = 23%, so A = T = (100 − 46)/2 = 27%.",
+     "accept": [
+      "27%"
+     ]
+    },
+    {
+     "point": "12,000 bp is 24,000 bases, and 27% of them is 6,480 A.",
+     "accept": [
+      "6,480"
+     ]
+    }
+   ],
+   "sample": "G and C are 23% each, together 46%. The other 54% is A and T in equal parts, so A is 27%. The plasmid has 24,000 bases, and 0.27 × 24,000 = 6,480 A.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "mul",
+      "args": [
+       24000,
+       0.27
+      ]
+     },
+     "tol": 0.5,
+     "mistakes": [
+      {
+       "value": 3240,
+       "why": "You used 12,000 bases. 12,000 base pairs have 24,000 bases."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "The cells are moved to light nitrogen, and each plasmid is copied exactly four times in a row. What fraction of the plasmids is halfway between heavy and light, and what is the density of the rest?",
+   "rubric": [
+    {
+     "point": "2 of 16 molecules, or 1/8, are halfway.",
+     "accept": [
+      "0.125",
+      "12.5%"
+     ]
+    },
+    {
+     "point": "The other 7/8 are light. None are heavy.",
+     "accept": [
+      "14 of 16 are light"
+     ]
+    }
+   ],
+   "sample": "One plasmid becomes 2 × 2 × 2 × 2 = 16. The two old heavy strands are in two different molecules, so 2/16 = 1/8 are halfway. The other 14 have two light strands and are light.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       2,
+       16
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 0.0625,
+       "why": "One molecule had two heavy strands. Each ends up in its own molecule, so count 2 of 16."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "At the fork that moves to the right, which old strand is the template for the leading strand? Explain with the directions of the strands.",
+   "rubric": [
+    {
+     "point": "The bottom strand.",
+     "accept": [
+      "the strand with its 3′ end on the left"
+     ]
+    },
+    {
+     "point": "New DNA grows 5′ to 3′ and reads the template 3′ to 5′. The bottom strand runs 3′ to 5′ from left to right, the way this fork moves.",
+     "accept": [
+      "on the top strand, growth would go to the left, away from the fork"
+     ]
+    }
+   ],
+   "sample": "The bottom strand. It runs 3′ to 5′ from left to right. A template is read 3′ to 5′, so its copy grows to the right, with the fork. The copy of the top strand grows to the left, away from this fork, and is the lagging strand. At the other fork the roles are swapped."
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "How many seconds does one round of replication take? How long would it take if a mutation left just one working fork?",
+   "rubric": [
+    {
+     "point": "Two forks: 12,000 ÷ (2 × 800) = 7.5 seconds.",
+     "accept": [
+      "7.5 s"
+     ]
+    },
+    {
+     "point": "One fork: 12,000 ÷ 800 = 15 seconds.",
+     "accept": [
+      "15 s",
+      "twice as long"
+     ]
+    }
+   ],
+   "sample": "Two forks copy 1,600 bp per second together: 12,000 ÷ 1,600 = 7.5 seconds. One fork has to go all the way around: 12,000 ÷ 800 = 15 seconds.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "div",
+      "args": [
+       12000,
+       1600
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 15,
+       "why": "That is the time for a single fork. This plasmid has two."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "A temperature-sensitive allele of the ligase gene is tested at the high temperature. Describe the new DNA after one round, and say which of the two new strands is affected most. Why?",
+   "rubric": [
+    {
+     "point": "The new DNA contains short pieces with gaps in the backbone between them.",
+     "accept": [
+      "unjoined Okazaki fragments"
+     ]
+    },
+    {
+     "point": "The lagging strand, because it is made as many Okazaki fragments that ligase has to join. The leading strand is made in one long piece.",
+     "accept": [
+      "each strand is lagging over the half copied by one of the forks"
+     ]
+    }
+   ],
+   "sample": "Without ligase the Okazaki fragments stay separate: their RNA is replaced with DNA, but the gaps in the backbone are not sealed. The lagging strand is affected most, because it is made in many pieces, and the leading strand grows in one. With two forks, each new strand is lagging over half of the plasmid."
+  }
+ ]
+}

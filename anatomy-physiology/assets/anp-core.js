@@ -199,19 +199,15 @@
   // dashboard analytics (weakest core concepts, tool accuracy).
   var WHOLE = { tools: 1, analytics: 1 };
   function allowed(feature){ return !(WHOLE[feature] && locked()); }
-  var UNLIMITED = { limit: Infinity, used: 0, left: Infinity, take: function(){ return true; } };
+  var UNLIMITED = { limit: Infinity, used: 0, left: Infinity, take: function(){ return true; }, open: function(){ return true; } };
   /* The daily allowance practice and review share (LevlPremium.quota). */
   function quota(){ var P = prem(); return P && P.quota && locked() ? P.quota('anp') : UNLIMITED; }
-  /* May this question be shown? A Foundations question always; any other
-     takes one from today's allowance the first time it is shown on this page,
-     so going back to it, or a repaint, never costs a second. */
-  var served = {};
+  /* May this question be shown? A Foundations question always; any other is
+     open while today's allowance lasts, and counts once, when it is checked
+     (LevlPremium.noteAnswer). */
   function serve(q){
     var ch = q && (q.chapter || chapterOf(q.topic));
-    if(!locked(ch) || served[q.id]) return true;
-    if(!quota().take(1)) return false;
-    served[q.id] = 1;
-    return true;
+    return !locked(ch) || quota().open(q.id);
   }
   /* The free exam (LevlPremium.freeExam): unlimited for members and before launch. */
   function freeExam(){

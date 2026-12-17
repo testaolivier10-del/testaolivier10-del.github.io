@@ -100,3 +100,37 @@ test('paid and refunded: one row per order, seats from the checkout, a second de
   assert.equal(await classRefund(ENV, 'ord_c1', NOW), 1);
   assert.equal(await classRefund(ENV, 'ord_c1', NOW), 0);
 });
+
+test('class refund: only a paid, unrefunded order inside 7 days', async () => {
+  const { classRefundRefusal } = await import('../../worker/src/class-premium.js');
+  const now = Date.parse('2026-12-10T12:00:00Z');
+  const row = { order_id: 'o1', amount_cents: 5000, refunded_at: null, created_at: '2026-12-05T12:00:00Z' };
+  assert.equal(classRefundRefusal(row, now), null);
+  assert.match(classRefundRefusal(null, now), /no Class Premium purchase/);
+  assert.match(classRefundRefusal({ ...row, refunded_at: '2026-12-06T00:00:00Z' }, now), /already been refunded/);
+  assert.match(classRefundRefusal({ ...row, amount_cents: 0 }, now), /free/);
+  assert.match(classRefundRefusal({ ...row, created_at: '2026-12-02T12:00:00Z' }, now), /7 days/);
+});
+
+test('class ending email: once, to the buyer, skipped when a later order is queued', async () => {
+  const { runClassEnding } = await import('../../worker/src/class-premium.js');
+  const sent = [], patched = [];
+  const rows = [
+    { id: 1, class_id: C, buyer_id: T, expires_at: '2027-07-01T09:59:59Z', classes: { name: 'Period 3', course: 'bio', archived: false } },
+    { id: 2, class_id: X, buyer_id: T, expires_at: '2027-07-01T09:59:59Z', classes: { name: 'Period 4', course: 'bio', archived: false } },
+  ];
+  globalThis.fetch = async (url, init = {}) => {
+    const u = String(url), json = (b) => new Response(JSON.stringify(b), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    if (u.includes('api.resend.com')) { sent.push(JSON.parse(init.body)); return json({ id: 'e1' }); }
+    if (u.includes('/auth/v1/admin/users/')) return json({ email: 'teacher@school.org' });
+    if (init.method === 'PATCH') { patched.push(u); return new Response(null, { status: 204 }); }
+    if (u.includes('ending_reminded_at=is.null')) return json(rows);
+    if (u.includes(`class_id=eq.${X}`)) return json([{ id: 9 }]); // a later order queued for Period 4
+    return json([]);
+  };
+  const r = await runClassEnding({ ...ENV, RESEND_API_KEY: 're' }, Date.parse('2027-06-01T00:00:00Z'));
+  assert.deepEqual(r, { sent: 1, skipped: 1, failed: 0 });
+  assert.equal(sent.length, 1);
+  assert.match(sent[0].subject, /Period 3 ends on June 30, 2027/);
+  assert.equal(patched.length, 2);
+});

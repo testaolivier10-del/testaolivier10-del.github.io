@@ -1,0 +1,166 @@
+{
+ "id": "frq-transposable-elements-lupine",
+ "type": "problem",
+ "points": 10,
+ "title": "An element that comes and goes in a lupine",
+ "units": [
+  "mutation-repair-cancer"
+ ],
+ "topics": [
+  "transposable-elements",
+  "point-mutations"
+ ],
+ "practices": [
+  "6",
+  "2",
+  "3"
+ ],
+ "stimulus": {
+  "kind": "text",
+  "title": "Blue, white and spotted lupines",
+  "source": "Invented data for practice",
+  "passage": "A lupine gene makes blue pigment. Part of an exon is shown for the normal allele and for three others, all as the coding strand. The codons of the normal allele are marked by spaces. Allele <i>c1</i> has 3,400 bp between the two parts shown. Alleles <i>c2</i> and <i>c3</i> were found in descendants of <i>c1</i> plants. <i>c1/c1</i> plants have white petals with blue spots if they have at least one allele <i>H</i> of another, unlinked gene, and plain white petals if they are <i>hh</i>.<span role=\"group\" tabindex=\"0\" aria-label=\"Part of an exon in four alleles\" style=\"display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace\">normal allele\n5′-GTT CAC GGA TAC\n   TTG AGC-3′\n\nc1, in two parts\n5′-GTTCACGGATACTTTAG\n   GGTGCAA…\n  …TTGCACCCTAGGATACT\n   TGAGC-3′\n\nc2\n5′-GTTCACGGATACTTATA\n   CTTGAGC-3′\n\nc3\n5′-GTTCACGGATACTTGGA\n   TACTTGAGC-3′</span>",
+  "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Codon table\"><table class=\"gen-data\"><caption>The genetic code: mRNA codons, read 5′ to 3′</caption><thead><tr><th scope=\"col\">1st base</th><th scope=\"col\">2nd: U</th><th scope=\"col\">2nd: C</th><th scope=\"col\">2nd: A</th><th scope=\"col\">2nd: G</th></tr></thead><tbody><tr><th scope=\"row\">U</th><td style=\"white-space:nowrap\">UUU Phe<br>UUC Phe<br>UUA Leu<br>UUG Leu</td><td style=\"white-space:nowrap\">UCU Ser<br>UCC Ser<br>UCA Ser<br>UCG Ser</td><td style=\"white-space:nowrap\">UAU Tyr<br>UAC Tyr<br>UAA Stop<br>UAG Stop</td><td style=\"white-space:nowrap\">UGU Cys<br>UGC Cys<br>UGA Stop<br>UGG Trp</td></tr><tr><th scope=\"row\">C</th><td style=\"white-space:nowrap\">CUU Leu<br>CUC Leu<br>CUA Leu<br>CUG Leu</td><td style=\"white-space:nowrap\">CCU Pro<br>CCC Pro<br>CCA Pro<br>CCG Pro</td><td style=\"white-space:nowrap\">CAU His<br>CAC His<br>CAA Gln<br>CAG Gln</td><td style=\"white-space:nowrap\">CGU Arg<br>CGC Arg<br>CGA Arg<br>CGG Arg</td></tr><tr><th scope=\"row\">A</th><td style=\"white-space:nowrap\">AUU Ile<br>AUC Ile<br>AUA Ile<br>AUG Met</td><td style=\"white-space:nowrap\">ACU Thr<br>ACC Thr<br>ACA Thr<br>ACG Thr</td><td style=\"white-space:nowrap\">AAU Asn<br>AAC Asn<br>AAA Lys<br>AAG Lys</td><td style=\"white-space:nowrap\">AGU Ser<br>AGC Ser<br>AGA Arg<br>AGG Arg</td></tr><tr><th scope=\"row\">G</th><td style=\"white-space:nowrap\">GUU Val<br>GUC Val<br>GUA Val<br>GUG Val</td><td style=\"white-space:nowrap\">GCU Ala<br>GCC Ala<br>GCA Ala<br>GCG Ala</td><td style=\"white-space:nowrap\">GAU Asp<br>GAC Asp<br>GAA Glu<br>GAG Glu</td><td style=\"white-space:nowrap\">GGU Gly<br>GGC Gly<br>GGA Gly<br>GGG Gly</td></tr></tbody></table></div>"
+ },
+ "parts": [
+  {
+   "label": "a",
+   "points": 2,
+   "prompt": "In <i>c1</i>, find the target site duplication and the inverted repeats.",
+   "rubric": [
+    {
+     "point": "Duplication: GGATACTT, 8 bp.",
+     "accept": [
+      "GGATACTT on both sides of the element"
+     ]
+    },
+    {
+     "point": "Inverted repeats: TAGGGTGCAA at one end and TTGCACCCTA at the other.",
+     "accept": [
+      "TAGGGTGCAA, with the other end named as its partner on the opposite strand"
+     ]
+    }
+   ],
+   "sample": "GGATACTT occurs once in the normal allele and on both sides of the insertion, so it is the duplication. The element starts with TAGGGTGCAA and ends with TTGCACCCTA. The end, read on the other strand, is TAGGGTGCAA: the inverted repeats."
+  },
+  {
+   "label": "b",
+   "points": 2,
+   "prompt": "What does allele <i>H</i> supply, and why is <i>c1</i> not a retrotransposon?",
+   "rubric": [
+    {
+     "point": "Transposase (from an element that still has the gene for it).",
+     "accept": [
+      "the enzyme that cuts the element out"
+     ]
+    },
+    {
+     "point": "The element leaves the gene in <i>c2</i> and <i>c3</i>. A retrotransposon is copied and its old copy stays.",
+     "accept": [
+      "cut and paste, not copy and paste"
+     ]
+    }
+   ],
+   "sample": "<i>H</i> supplies transposase. The element in <i>c1</i> cannot move by itself, since <i>hh</i> plants have no spots. In <i>c2</i> and <i>c3</i> the element is gone and a few base pairs are left. That is cut and paste. A retrotransposon would stay in place and send out copies."
+  },
+  {
+   "label": "c",
+   "points": 2,
+   "prompt": "A <i>c1/c1 Hh</i> plant is selfed. What fraction of the offspring has spotted petals?",
+   "rubric": [
+    {
+     "point": "All the offspring are <i>c1/c1</i>, so the color gene does not divide them (apart from rare losses of the element).",
+     "accept": [
+      "each offspring has two c1 alleles"
+     ]
+    },
+    {
+     "point": "3/4 have at least one <i>H</i> and are spotted; 1/4 are plain white.",
+     "accept": [
+      "3/4"
+     ]
+    }
+   ],
+   "sample": "Every offspring is <i>c1/c1</i>. <i>Hh</i> × <i>Hh</i> gives 3/4 <i>H_</i> and 1/4 <i>hh</i>. So 3/4 are spotted and 1/4 are plain white.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "crossProb",
+      "args": [
+       "Hh",
+       "Hh",
+       "H_"
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 0.1875,
+       "why": "3/16 would be right if the plant were also heterozygous for the color gene. It is c1/c1."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "d",
+   "points": 2,
+   "prompt": "Predict the effect of <i>c2</i> and of <i>c3</i> on the protein. One of these alleles gives blue petals. Which one?",
+   "rubric": [
+    {
+     "point": "<i>c2</i> has 6 extra base pairs: the frame is kept, and two amino acids (Tyr-Leu) are added. It can give blue petals.",
+     "accept": [
+      "Val-His-Gly-Tyr-Leu-Tyr-Leu-Ser"
+     ]
+    },
+    {
+     "point": "<i>c3</i> has 8 extra base pairs: the frame shifts and TGA follows after two more codons, so the protein is cut short.",
+     "accept": [
+      "Val-His-Gly-Tyr-Leu-Asp-Thr, then stop"
+     ]
+    }
+   ],
+   "sample": "<i>c2</i> reads GTT CAC GGA TAC TTA TAC TTG AGC: Val-His-Gly-Tyr-Leu-Tyr-Leu-Ser. Six extra base pairs add two amino acids and keep the frame, so this protein may work and give blue petals. <i>c3</i> reads GTT CAC GGA TAC TTG GAT ACT TGA: Val-His-Gly-Tyr-Leu-Asp-Thr, then a stop. Its protein is cut short.",
+   "check": {
+    "type": "numeric",
+    "numeric": {
+     "from": {
+      "fn": "sub",
+      "args": [
+       24,
+       18
+      ]
+     },
+     "unit": "bp",
+     "tol": 0,
+     "mistakes": [
+      {
+       "value": 8,
+       "why": "That is the footprint of c3. Count the bases of c2 and subtract 18."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "label": "e",
+   "points": 2,
+   "prompt": "The petals of one spotted plant have many tiny spots. Yet one of its seedlings has solid blue petals. Explain both.",
+   "rubric": [
+    {
+     "point": "Tiny spots: the element left the gene late in the growth of the petal, so each event has few descendants.",
+     "accept": [
+      "late excision, small clones"
+     ]
+    },
+    {
+     "point": "Blue seedling: the element left in a cell that led to an egg or pollen, so every cell of the seedling has a working allele.",
+     "accept": [
+      "excision in the germ line is inherited"
+     ]
+    }
+   ],
+   "sample": "A spot is the group of cells that descend from one excision. Many tiny spots mean that the element left late, when few divisions remained. In the blue seedling the excision took place in a cell that led to an egg or pollen. The seedling received a working allele in all its cells, and it can pass it on."
+  }
+ ]
+}

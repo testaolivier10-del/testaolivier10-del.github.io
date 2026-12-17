@@ -1,0 +1,72 @@
+{
+ "topic": "interference",
+ "hook": "If 12% of gametes have a crossover in one stretch and 20% in the next, you would expect 2.4% to have both. Count the buckwheat plants and you find only 1.45%. Forty percent of the expected double crossovers are missing. A crossover in one place makes another one close by less likely, and you can put a number on it.",
+ "prereq": [
+  {
+   "q": "In a three-point cross, what goes into the recombination frequency of one interval?",
+   "options": [
+    "Single crossovers there plus all doubles",
+    "Single crossovers there only",
+    "All recombinant classes"
+   ],
+   "correct": 0,
+   "why": "Each double crossover also had an exchange in that interval.",
+   "review": "three-point-crosses"
+  },
+  {
+   "q": "Two independent events have chances 0.1 and 0.2. What is the chance of both?",
+   "options": [
+    "0.02",
+    "0.3",
+    "0.15"
+   ],
+   "correct": 0,
+   "why": "For independent events, \"and\" means multiply.",
+   "review": "probability-multi-gene"
+  }
+ ],
+ "figure": {
+  "figure": "interference-crowding",
+  "caption": "A crossover lowers the chance of a second one nearby. The effect fades with distance."
+ },
+ "chain": [
+  {
+   "cause": "A crossover forms at one place on a chromosome pair",
+   "effect": "a second one close by becomes less likely"
+  },
+  {
+   "cause": "Fewer gametes have crossovers in both neighboring intervals",
+   "effect": "double crossovers fall short of the product of the two frequencies"
+  },
+  {
+   "cause": "You divide doubles seen by doubles expected",
+   "effect": "you get the coefficient of coincidence"
+  },
+  {
+   "cause": "You subtract it from 1",
+   "effect": "you get interference: the share of expected doubles that is missing"
+  }
+ ],
+ "ideas": [
+  "<b>Expected doubles</b> = first frequency × second frequency × offspring.",
+  "<b>Coefficient of coincidence</b> = doubles seen ÷ doubles expected.",
+  "<b>Interference</b> = 1 − coincidence. 0: the crossovers are independent. 1: no doubles at all. Below 0: more doubles than expected.",
+  "To predict offspring with interference, find the doubles first, then subtract them from each interval to get the singles.",
+  "A <b>mapping function</b> turns a long-range recombination frequency into a distance by adding back hidden crossovers."
+ ],
+ "misconception": {
+  "wrong": "Interference of 0.4 means that 40% of the expected double crossovers happened.",
+  "right": "It means that 40% are missing. The share that happened, 60%, is the coefficient of coincidence."
+ },
+ "check": [
+  "gen-interference-1",
+  "gen-interference-6",
+  "gen-interference-7",
+  "gen-interference-8",
+  "gen-interference-9",
+  "gen-interference-10",
+  "gen-interference-11",
+  "gen-interference-18"
+ ],
+ "summary": "If crossovers in two neighboring intervals were independent, doubles would equal the product of the two frequencies times the number of offspring. Usually fewer are seen. Seen over expected is the coefficient of coincidence, and 1 minus that is interference. Over long distances hidden doubles also make direct counts too small, and a mapping function corrects for them."
+}

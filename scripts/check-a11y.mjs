@@ -96,7 +96,6 @@ const PAGES = [
   ['/bio/practice.html', 'the AP® Biology practice builder'],
   ['/bio/exams.html', 'the AP® Biology exams app'],
   ['/bio/frq.html', 'the AP® Biology free-response list'],
-  ['/bio/cram.html', 'the AP® Biology cram kit'],
   ...bioPages(),
   // AP® Chemistry, the same way (chemPages()).
   ['/chem/', 'the AP® Chemistry course home'],
@@ -188,6 +187,15 @@ const PAGES = [
   ['/human-geography/tools/model-studio.html', 'the AP® Human Geography Model Studio'],
   ['/human-geography/tools/map-reader.html', 'the AP® Human Geography map reader'],
   ...bioPages('human-geography', 'AP® Human Geography'),
+  // Genetics (live since 2026-12-16, docs/genetics-spec.md).
+  ['/genetics/', 'the Genetics course home'],
+  ['/genetics/glossary.html', 'the Genetics glossary'],
+  ['/genetics/practice.html', 'the Genetics practice builder'],
+  ['/genetics/exams.html', 'the Genetics tests app'],
+  ['/genetics/frq.html', 'the Genetics written problems list'],
+  ['/genetics/tools/cross-builder.html', 'the Genetics Cross Builder'],
+  ['/genetics/lessons/one-gene-crosses.html', 'a Genetics lesson'],
+  ['/genetics/notes/one-gene-crosses.html', 'a Genetics notes page'],
 ];
 
 /* The first published AP® Biology topic's lesson and notes page, the first

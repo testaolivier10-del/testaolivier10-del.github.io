@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{if(localStorage.getItem("nremt_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -27,97 +27,102 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site-pages.css">
 <style>
-  /* Free vs Premium in the light channel look (docs/site-redesign.md,
-     round 2). Shared parts are in assets/site-pages.css. */
-  .pp-hero h1{font-size:clamp(40px,5.4vw,68px);}
-  .pp-ticket{position:relative;padding:30px 30px 26px;overflow:hidden;}
-  .pp-ticket::before,.pp-ticket::after{content:"";position:absolute;top:50%;width:28px;height:28px;border-radius:50%;background:var(--paper);transform:translateY(-50%);}
-  .pp-ticket::before{left:-14px;}.pp-ticket::after{right:-14px;}
-  .pp-ticket .hand{margin:0;}
-  .pp-big{font:900 clamp(56px,6vw,76px)/.9 var(--display);letter-spacing:-.05em;margin:6px 0 6px;color:var(--panel-ink);}
-  .pp-big span{color:var(--gold);}
-  .pp-till{color:var(--panel-muted);margin:0 0 18px;font-size:15.5px;}
-  .pp-rows{list-style:none;margin:0;padding:16px 0 0;border-top:2px dashed var(--panel-line);display:grid;gap:9px;font-size:15px;}
-  .pp-rows li{display:flex;justify-content:space-between;gap:12px;color:var(--panel-muted);}
-  .pp-rows b{color:var(--panel-ink);font-weight:900;white-space:nowrap;}
-  .pp-rows li > span:last-child{white-space:nowrap;}
-  .pp-rows s{opacity:.8;margin-right:4px;}
-  .pp-promise{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}
-  .pp-pr{padding:18px 18px 16px;display:grid;gap:6px;align-content:start;}
-  .pp-pr b{font:900 16.5px var(--font-ui);letter-spacing:-.01em;color:var(--ink);}
-  .pp-pr span{color:var(--muted);font-size:14.5px;line-height:1.45;}
-  .pp-pr svg{width:24px;height:24px;color:var(--accent);}
-  /* One <details> per course. */
-  .pp p,.pp li{font-size:15.5px;font-weight:600;color:var(--muted);line-height:1.6;max-width:66ch;}
-  .pp strong{color:var(--ink);font-weight:800;}
-  .pp h3{font:900 12.5px var(--font-ui);text-transform:uppercase;letter-spacing:.08em;color:var(--accent-text);margin:0 0 10px;}
-  .pp-list{display:grid;gap:12px;}
-  .pp-course{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:0 22px;scroll-margin-top:calc(var(--chrome-row1-h) + 16px);}
-  .pp-course[open]{padding-bottom:22px;}
-  .pp-course > summary{list-style:none;display:flex;align-items:center;gap:16px;padding:14px 0;cursor:pointer;}
-  .pp-course > summary::-webkit-details-marker{display:none;}
-  .pp-course > summary::after{content:var(--disclose);font:900 24px/1 var(--font-ui);color:var(--accent);flex-shrink:0;width:16px;text-align:center;transition:transform .15s ease;}
-  .pp-course[open] > summary::after{transform:rotate(90deg);}
-  .pp-course > summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:12px;}
-  .pp-course > summary .pp-cover{width:120px;height:60px;object-fit:cover;object-position:center;border-radius:10px;flex-shrink:0;background:var(--panel);}
-  .pp-course > summary h2{margin:0;flex:1;min-width:0;font:900 clamp(19px,2vw,23px)/1.2 var(--display);letter-spacing:-.025em;color:var(--ink);}
-  .pp .pp-from{font:900 17px var(--font-ui);color:var(--ink);white-space:nowrap;}
-  .pp-course[open] .pp-from{visibility:hidden;}
-  /* Inside a course: the Free vs Premium table (theme.css .pc-table), then one
-     buy button that goes straight to checkout (owner 2026-10-28). */
-  .pp-body{display:grid;gap:14px;}
-  .pp-body .pc-wrap{margin:0;}
-  .pp-body .pc-table th,.pp-body .pc-table td{max-width:none;}
-  .pp-switch{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0;}
-  .pp-switch label{position:relative;}
-  .pp-switch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;}
-  .pp-switch span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;font:800 15px var(--font-ui);color:var(--ink);background:var(--white);}
-  .pp-switch input:checked + span{background:var(--panel);border-color:var(--panel);color:var(--panel-ink);}
-  .pp-switch input:focus-visible + span{outline:3px solid var(--accent);outline-offset:2px;}
-  .pp-buy{display:grid;gap:8px;justify-items:start;}
-  .pp .pp-note{margin:0;font-size:14.5px;color:var(--ink);}
-  .pp .pp-note span[data-founding-until]{display:block;color:var(--accent-text);font-weight:800;}
-  .pp-actions{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0;}
-  .pp .pp-actions .pp-cta{background:var(--gold);color:var(--gold-ink);box-shadow:none;font:900 17px var(--font-ui);padding:14px 24px;min-height:52px;border-radius:14px;}
-  .pp-actions a{color:var(--accent-text);font-weight:800;}
-  .pp .pp-sure{margin:0;font-size:13.5px;}
-  .pp .pp-msg{margin:0;font-size:14px;color:var(--ink);font-weight:800;}
-  .pp .pp-msg:empty{display:none;}
-  .pp .pp-terms{margin:0;font-size:14px;}
-  .pp-terms a{color:var(--accent-text);}
-  .pp-guarantee{background:var(--tint-accent);border-radius:14px;padding:12px 14px;margin:14px 0 0;}
-  .pp-guarantee a{color:var(--accent-text);}
-  .pp-rules p{color:var(--muted);margin:0 0 12px;max-width:40em;}
-  .pp-rules a{color:var(--accent-text);}
-  @media (prefers-reduced-motion:reduce){.pp-course > summary::after{transition:none;}}
-  @media (max-width:900px){.pp-promise{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}}
-  @media (max-width:560px){
-    .pp-promise{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;}
-    .pp-pr{padding:14px;}
-    .pp-pr span{font-size:13.5px;}
-    .pp .pp-actions .pp-cta{width:100%;justify-content:center;}
-    .pp-buy{justify-items:stretch;}
-    .pp-course{padding:0 14px;}
-    .pp-course > summary{gap:12px;}
-    .pp-course > summary .pp-cover{width:52px;height:52px;}
-    .pp-course > summary h2{font-size:18px;overflow-wrap:anywhere;hyphens:auto;}
-    .pp .pp-from{font-size:15px;}
-    .pp-ticket{padding:24px 22px 22px;}
+  /* Free vs Premium, rethought (owner 2026-12-12, docs/premium-account-2026-12.md): the visitor's course first,
+     picked from chips; one card answers what Premium adds, what it costs and whether it is safe. Shared parts are in
+     assets/site-pages.css. */
+  .pm{display:flex;flex-direction:column;gap:40px;padding:28px 0 64px}
+  .pm-top{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 24px;flex-wrap:wrap}
+  .pm-top h1{margin:0;font:900 clamp(34px,4.2vw,52px)/1.02 var(--display);letter-spacing:-.03em;color:var(--ink)}
+  .pm-top h1 span{color:var(--accent)}
+  .pm-top p{margin:8px 0 0;font:700 17px/1.5 var(--font-ui);color:var(--muted);max-width:620px}
+  .pm-offer{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--panel);color:#fff;font:800 14px var(--font-ui)}
+  .pm-top .pm-offer{margin:0;color:#fff;font:800 14px/1.4 var(--font-ui);max-width:none}
+  .pm-offer b{color:#FFD23F}
+  .pm-pick{display:flex;flex-direction:column;gap:10px}
+  .pm-pick-k{margin:0;font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .pm-chips{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+  .pm-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:6px 14px 6px 6px;border-radius:999px;background:var(--white);box-shadow:inset 0 0 0 1.5px var(--line);font:800 14px var(--font-ui);color:var(--ink);text-decoration:none;white-space:nowrap}
+  .pm-chip img{width:44px;height:28px;border-radius:999px;object-fit:cover;background:var(--panel)}
+  .pm-chip[aria-current="true"]{background:var(--panel);color:#fff;box-shadow:none}
+  .pm-chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .pm-sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+  .pm-cards{display:grid;gap:24px}
+  .pm-js .pm-card:not(.on){display:none}
+  .pm-card{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);background:var(--white);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 12px 32px rgba(11,26,51,.06);overflow:hidden;scroll-margin-top:calc(var(--chrome-row1-h) + 16px)}
+  .pm-cmp{padding:30px 32px;display:flex;flex-direction:column;gap:14px}
+  .pm-cmp-h{display:flex;align-items:center;gap:14px}
+  .pm-cmp-h img{width:96px;height:48px;border-radius:12px;object-fit:cover;background:var(--panel)}
+  .pm-cmp-h h2{margin:0;font:900 28px/1.15 var(--display);letter-spacing:-.02em;color:var(--ink)}
+  .pm-sub{margin:-6px 0 0;color:var(--muted);font:700 15px var(--font-ui)}
+  .pm-tw{margin:0;border:0;box-shadow:none;background:none;padding:0}
+  .pm-t{width:100%;border-collapse:collapse;font:700 15px/1.4 var(--font-ui)}
+  .pm-t thead th{font:900 12px var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 10px 10px;border-bottom:1.5px solid var(--line)}
+  .pm-t thead th.p{color:var(--amber-text)}
+  .pm-t tbody th,.pm-t td{padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+  .pm-t tbody th{font-weight:800;color:var(--ink);width:44%}
+  .pm-t td.f{color:var(--muted);width:24%}
+  .pm-t td.p{color:var(--ink);font-weight:800;padding-left:38px;position:relative}
+  .pm-t td.p::before{content:"";position:absolute;left:10px;top:14px;width:18px;height:18px;border-radius:50%;background:#2E8B57 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4L18 8' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+  .pm-both{margin:0;padding:12px 14px;border-radius:14px;background:var(--paper);font:700 14px/1.5 var(--font-ui);color:var(--muted)}
+  .pm-both b{color:var(--ink)}
+  .pm-fine{margin:0;font:700 13.5px/1.5 var(--font-ui);color:var(--muted)}
+  .pm-fine a,.pp-guarantee a{color:var(--accent-text)}
+  .pp-guarantee{background:var(--tint-accent);border-radius:14px;padding:12px 14px;font:600 14px/1.55 var(--font-ui);color:var(--muted)}
+  .pp-guarantee > summary{cursor:pointer;font-weight:800;color:var(--ink)}
+  .pp-guarantee > p{margin:8px 0 0}
+  .pm-buy{background:var(--panel);color:#fff;padding:30px 30px 26px;display:flex;flex-direction:column;gap:14px}
+  .pm-k{margin:0;font:700 24px Kalam,cursive;color:#FFD23F}
+  .pm-price{margin:0;font:900 56px/1 var(--display);letter-spacing:-.03em}
+  .pm-len{margin:0;font:800 15px/1.5 var(--font-ui);color:#C9D3E8}
+  .pm-len [data-founding-until]{display:block;color:#fff}
+  .pp-day{display:block;font:700 13px var(--font-ui);color:#93A3BF;margin-top:2px}
+  .pp-day:empty{display:none}
+  .pm-opts{display:flex;flex-direction:column;gap:8px;border:0;margin:0;padding:0}
+  .pm-opt{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22);font:800 15px var(--font-ui);cursor:pointer}
+  .pm-opt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+  .pm-opt:has(input:checked){box-shadow:inset 0 0 0 2px #FFD23F;background:rgba(255,210,63,.08)}
+  .pm-opt:has(input:focus-visible){outline:3px solid #FFD23F;outline-offset:3px}
+  .pm-op{font:900 18px var(--font-ui);white-space:nowrap}
+  .pm-go{display:flex;justify-content:center;align-items:center;width:100%;min-height:56px;border:0;border-radius:16px;background:#FFD23F;color:#0B1A33;font:900 18px var(--font-ui);cursor:pointer;margin-top:4px}
+  .pm-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .pm-buy .pp-msg{margin:0;font:800 14px var(--font-ui);color:#fff}
+  .pm-buy .pp-msg:empty{display:none}
+  .pm-trust{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font:700 14px/1.4 var(--font-ui);color:#C9D3E8}
+  .pm-trust li{display:flex;gap:10px}
+  .pm-trust li::before{content:"\2713";color:#FFD23F;font-weight:900}
+  .pm-free{margin:auto 0 0;padding-top:14px;border-top:1px dashed rgba(255,255,255,.25);font:700 14px/1.5 var(--font-ui);color:#C9D3E8}
+  .pm-free a{color:#fff;font-weight:900}
+  .pp-faq{display:block}
+  .pp-faq .sp-h2{margin:0 0 18px}
+  .pp-faq .sp-qa{display:block;columns:2;column-gap:12px}
+  .pp-faq .sp-qa details{break-inside:avoid;margin:0 0 10px}
+  .pp-rules p{color:var(--muted);margin:0 0 12px;max-width:40em}
+  .pp-rules a{color:var(--accent-text)}
+  .pp-faq-more{margin:8px 0 0;color:var(--muted);font-size:15px}
+  .pp-faq-more a{color:var(--accent-text)}
+  .pp-faq-more b{color:var(--ink);font-weight:800;user-select:all}
+  .pm-teach{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border-radius:18px;background:var(--white);box-shadow:0 0 0 1px var(--line);font:700 15px var(--font-ui);color:var(--ink)}
+  .pm-teach a{font-weight:900;color:var(--accent-text)}
+  .pm-mob{display:none}
+  @media (max-width:860px){.pp-faq .sp-qa{columns:1}}
+  @media (max-width:760px){
+    .pm{gap:28px;padding-top:16px}
+    .pm-offer{display:block;border-radius:16px;line-height:1.5}
+    .pm-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px 4px}
+    .pm-card{grid-template-columns:minmax(0,1fr)}
+    .pm-cmp{padding:22px 18px}
+    .pm-cmp-h img{width:72px;height:36px}
+    .pm-cmp-h h2{font-size:22px}
+    .pm-t .f{display:none}
+    .pm-t tbody th{width:auto}
+    .pm-buy{padding:22px 18px}
+    .pm-price{font-size:44px}
+    .pm-teach{flex-direction:column;align-items:flex-start}
+    .pm-mob{position:fixed;left:0;right:0;bottom:0;z-index:40;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--panel);color:#fff;box-shadow:0 -6px 20px rgba(11,26,51,.2)}
+    .pm-mob.on{display:flex}
+    .pm-mob b{font:900 20px var(--font-ui)}.pm-mob small{display:block;font:700 12px var(--font-ui);color:#C9D3E8}
+    .pm-mob button{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:0;border-radius:14px;background:#FFD23F;color:#0B1A33;font:900 16px var(--font-ui)}
   }
-  .pp-guarantee > summary{cursor:pointer;font-weight:800;}
-  .pp-guarantee > p{margin:8px 0 0;}
-  .pp-day{display:block;font:700 12.5px var(--font-ui);color:var(--muted);margin-top:2px;}
-  .pp-day:empty{display:none;}
-  .pp .pp-len{display:block;font:700 11.5px var(--font-ui);color:var(--muted);text-align:right;}
-  .pp-compare{margin:6px 0 0;font-size:14px;color:var(--muted);}
-  .pp-faq{display:block;}
-  .pp-faq .sp-h2{margin:0 0 18px;}
-  .pp-faq .sp-qa{display:block;columns:2;column-gap:12px;}
-  .pp-faq .sp-qa details{break-inside:avoid;margin:0 0 10px;}
-  .pp-faq-more{margin:8px 0 0;color:var(--muted);font-size:15px;}
-  .pp-faq-more a{color:var(--accent-text);}
-  .pp-faq-more b{color:var(--ink);font-weight:800;user-select:all;}
-  @media (max-width:860px){.pp-faq .sp-qa{columns:1;}}
 </style>
 <script type="application/ld+json">
 {
@@ -599,6 +604,51 @@
           }
         }
       ]
+    },
+    {
+      "@type": "Product",
+      "name": "Genetics Premium",
+      "url": "https://levlprep.com/premium.html#genetics",
+      "description": "Premium for Genetics: Every interactive lesson; Unlimited practice and review from the whole question bank; Unlimited exams and every written problem; Every interactive tool; Detailed dashboard analytics.",
+      "brand": {
+        "@type": "Brand",
+        "name": "LevlPrep"
+      },
+      "image": "https://levlprep.com/assets/og-image.png",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Premium, Semester (5 months)",
+          "category": "Partially Free",
+          "price": "29",
+          "priceCurrency": "USD",
+          "url": "https://levlprep.com/premium.html#genetics",
+          "availability": "https://schema.org/InStock",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7,
+            "returnFees": "https://schema.org/FreeReturn"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Premium, Full year",
+          "category": "Partially Free",
+          "price": "49",
+          "priceCurrency": "USD",
+          "url": "https://levlprep.com/premium.html#genetics",
+          "availability": "https://schema.org/InStock",
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "US",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7,
+            "returnFees": "https://schema.org/FreeReturn"
+          }
+        }
+      ]
     }
   ]
 }
@@ -615,293 +665,337 @@
 </header>
 
 <div class="xshell" id="main" role="main" data-skip-target tabindex="-1">
-  <section class="sp-hero pp-hero" aria-labelledby="ppTitle">
-    <div>
-      <h1 id="ppTitle">What&rsquo;s free,<span>and what Premium adds.</span></h1>
-      <p class="hand">one payment, never a subscription</p>
-      <div class="sp-btns"><a class="btn-chan" href="#courses">Compare your course</a></div>
-    </div>
-    <div class="sp-panel pp-ticket" data-founding-until="2027-01-31">
-      <p class="hand">founding price</p>
-      <p class="pp-big">30% <span>off</span></p>
-      <p class="pp-till">every pass, until 31 January 2027</p>
-      <ul class="pp-rows"><li><span>NREMT, 90 days</span><span><b>$20.30</b> <small>then $29</small></span></li><li><span>Organic Chemistry or A&amp;P, semester</span><span><b>$20.30</b> <small>then $29</small></span></li><li><span>Organic Chemistry or A&amp;P, full year</span><span><b>$34.30</b> <small>then $49</small></span></li><li><span>Every AP® Course, through June 30, 2027</span><span><b>$17.50</b> <small>then $25</small></span></li></ul>
-    </div>
-    <div class="sp-panel pp-ticket" data-founding-after="2027-01-31" hidden>
-      <p class="hand">one-time passes</p>
-      <p class="pp-big">$25 <span>to $49</span></p>
-      <p class="pp-till">one course, one payment, never renewed</p>
-      <ul class="pp-rows"><li><span>NREMT, 90 days</span><b>$29</b></li><li><span>Organic Chemistry or A&amp;P, semester</span><b>$29</b></li><li><span>Organic Chemistry or A&amp;P, full year</span><b>$49</b></li><li><span>Every AP® Course, through June 30, 2027</span><b>$25</b></li></ul>
-    </div>
-  </section>
+<div class="pm">
+  <section class="pm-top" aria-labelledby="ppTitle"><div><h1 id="ppTitle">Free to learn. <span>Pay once</span> for more.</h1><p>Every note stays free in every course. Premium is one payment for one course, and it never renews.</p></div>
+    <p class="pm-offer" data-founding-until="2027-01-31">Founding price: <b>30% off every pass</b> until January 31</p></section>
 
-  <section class="pp-promise sp-sec" aria-label="What every pass promises">
-    <div class="sp-box pp-pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><b>Never renews</b><span>One payment for one course. It ends on its own, with nothing to cancel.</span></div>
-    <div class="sp-box pp-pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Secure checkout</b><span>Paid through Polar, our merchant of record. Tax is shown before you pay.</span></div>
-    <div class="sp-box pp-pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><b>Notes free forever</b><span>Every notes and textbook page, in every course, with no ads.</span></div>
-    <div class="sp-box pp-pr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg><b>Progress stays</b><span>When a pass ends, your progress, XP and streaks stay. Only the Premium parts lock.</span></div>
-  </section>
+  <nav class="pm-pick" aria-labelledby="pmPickK"><p class="pm-pick-k" id="pmPickK">Pick your course</p><ul class="pm-chips"><li><a class="pm-chip" href="#nremt" data-pick="nremt"><img src="assets/covers/thumb/nremt.svg" alt="" width="640" height="320" loading="lazy" decoding="async">NREMT</a></li><li><a class="pm-chip" href="#ochem" data-pick="ochem"><img src="assets/covers/thumb/ochem.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Org Chem</a></li><li><a class="pm-chip" href="#anp" data-pick="anp"><img src="assets/covers/thumb/anp.svg" alt="" width="640" height="320" loading="lazy" decoding="async">A&amp;P</a></li><li class="pm-sep" aria-hidden="true"></li><li><a class="pm-chip" href="#apbio" data-pick="apbio"><img src="assets/covers/thumb/apbio.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Biology</a></li><li><a class="pm-chip" href="#apchem" data-pick="apchem"><img src="assets/covers/thumb/apchem.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Chemistry</a></li><li><a class="pm-chip" href="#apphys" data-pick="apphys"><img src="assets/covers/thumb/apphys.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Physics 1</a></li><li><a class="pm-chip" href="#apcalc" data-pick="apcalc"><img src="assets/covers/thumb/apcalc.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Calc AB</a></li><li><a class="pm-chip" href="#apstat" data-pick="apstat"><img src="assets/covers/thumb/apstat.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Statistics</a></li><li><a class="pm-chip" href="#apenv" data-pick="apenv"><img src="assets/covers/thumb/apenv.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Env Sci</a></li><li><a class="pm-chip" href="#appsych" data-pick="appsych"><img src="assets/covers/thumb/appsych.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Psychology</a></li><li><a class="pm-chip" href="#apprecalc" data-pick="apprecalc"><img src="assets/covers/thumb/apprecalc.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Precalc</a></li><li><a class="pm-chip" href="#apcalcbc" data-pick="apcalcbc"><img src="assets/covers/thumb/apcalcbc.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Calc BC</a></li><li><a class="pm-chip" href="#apmacro" data-pick="apmacro"><img src="assets/covers/thumb/apmacro.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Macro</a></li><li><a class="pm-chip" href="#apmicro" data-pick="apmicro"><img src="assets/covers/thumb/apmicro.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Micro</a></li><li><a class="pm-chip" href="#aphug" data-pick="aphug"><img src="assets/covers/thumb/aphug.svg" alt="" width="640" height="320" loading="lazy" decoding="async">AP® Human Geo</a></li><li><a class="pm-chip" href="#genetics" data-pick="genetics"><img src="assets/covers/thumb/genetics.svg" alt="" width="640" height="320" loading="lazy" decoding="async">Genetics</a></li></ul></nav>
 
-  <section class="sp-sec" id="courses" aria-labelledby="ppCourses">
-    <div class="sp-sh"><h2 class="sp-h2" id="ppCourses">What you get in <span>each course</span></h2><p>Open a course to compare free and Premium side by side.</p></div>
-    <div class="pp pp-list">
+  <div class="pm-cards" id="courses">
 
-        <details class="pp-course" id="nremt" data-path="/nremt/">
-          <summary><img class="pp-cover" src="assets/covers/thumb/nremt.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pp-nremt">NREMT-EMT Prep</h2><span class="pp-from"><span data-founding-until="2027-01-31">$20.30</span><span data-founding-after="2027-01-31" hidden>$29</span><small class="pp-len">90 days</small></span></summary>
-          <div class="pp-body" data-premium-scope>
-          <div class="table-wrap pc-wrap"><table class="pc-table"><caption class="sr-only">Free and Premium in NREMT-EMT Prep</caption><thead><tr><th scope="col" class="pc-what">What you get</th><th scope="col" class="pc-free"><span class="pc-plan">Free</span><span class="pc-amt">$0</span></th><th scope="col" class="pc-prem"><span class="pc-plan">Premium</span><span class="pc-amt"><span data-founding-until="2027-01-31">$20.30</span><span data-founding-after="2027-01-31" hidden>$29</span></span></th></tr></thead><tbody><tr><th scope="row">Study notes, glossary, flashcards, flowcharts and the body map</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Practice and review questions</th><td class="pc-free">15 a day</td><td class="pc-prem">Unlimited, with spaced repetition</td></tr><tr><th scope="row">Timed and adaptive exams</th><td class="pc-free">One of each</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Interactive lessons</th><td class="pc-free">Chapters 1 to 8</td><td class="pc-prem">Every chapter</td></tr><tr><th scope="row">Readiness score and domain breakdowns</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Clinical scenario simulator</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Pass-or-extend</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Your progress, XP, streak and weak topics</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr></tbody></table></div>
-          <div class="pp-buy">
-            <p class="pp-note"><span data-pp-for="nremt-90">One payment for 90 days. <span data-founding-until="2027-01-31">Founding price &middot; $29 from February 1, 2027</span><small class="pp-day" data-pass="nremt-90"></small></span></p>
-            <p class="pp-actions"><button type="button" class="btn-press pp-cta" data-premium-buy="nremt-90" data-premium-source="pricing-page">Unlock for <span data-pp-for="nremt-90"><span data-founding-until="2027-01-31">$20.30</span><span data-founding-after="2027-01-31" hidden>$29</span></span></button> <a href="/nremt/">Start free</a></p>
-            <p class="pp-sure">Full refund within 7 days · Never renews · Secure checkout by Polar</p>
-            <p class="pp-msg" data-premium-msg role="status"></p>
-          </div>
-          <p class="pp-compare">For comparison: Pocket Prep EMS is $39.99 for 3 months (checked October 2026). Source: <a href="https://apps.apple.com/us/app/pocket-prep-ems-2026/id1503584128" rel="noopener">App Store</a>.</p>
+      <section class="pm-card pp-body" id="nremt" data-path="/nremt/" aria-labelledby="pm-nremt" data-premium-scope>
+        <div class="pm-cmp">
+          <div class="pm-cmp-h"><img src="assets/covers/thumb/nremt.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-nremt">NREMT-EMT Prep</h2></div>
+          <p class="pm-sub">What Premium adds to the free course</p>
+          <div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in NREMT-EMT Prep</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody><tr><th scope="row">Practice and review questions</th><td class="f">15 a day</td><td class="p">Unlimited, with spaced repetition</td></tr><tr><th scope="row">Timed and adaptive exams</th><td class="f">One of each</td><td class="p">Unlimited</td></tr><tr><th scope="row">Interactive lessons</th><td class="f">Chapters 1 to 8</td><td class="p">Every chapter</td></tr><tr><th scope="row">Readiness score and domain breakdowns</th><td class="f">Not included</td><td class="p">Included</td></tr><tr><th scope="row">Clinical scenario simulator</th><td class="f">Not included</td><td class="p">Included</td></tr><tr><th scope="row">Pass-or-extend</th><td class="f">Not included</td><td class="p">Included</td></tr></tbody></table></div>
+          <p class="pm-both"><b>Free in both:</b> study notes, glossary, flashcards, flowcharts and the body map &middot; your progress, XP, streak and weak topics. When a pass ends, these stay.</p>
           <details class="pp-guarantee" id="pass-or-extend"><summary>Pass-or-extend: if you don&rsquo;t pass the NREMT during your pass, you can claim more days free.</summary><p>Pass-or-extend: take the NREMT cognitive exam during an NREMT pass you bought and don’t pass, and you can claim one free 90-day extension from your Account page within 30 days of the exam. It needs at least 2 full timed or adaptive exams on LevlPrep, finished while signed in, during your pass and before the real exam, and the legal name and state you tested under. Once per account and email address. It extends your access; it is not a refund. <a href="terms.html#pass-or-extend">The full terms</a>.</p></details>
-          <p class="pp-terms"><a href="terms.html#premium">Fine print and terms</a></p>
-          </div>
-        </details>
+          <p class="pm-fine">For comparison: Pocket Prep EMS is $39.99 for 3 months (checked October 2026). Source: <a href="https://apps.apple.com/us/app/pocket-prep-ems-2026/id1503584128" rel="noopener">App Store</a>. <a href="terms.html#premium">Fine print and terms</a></p>
+        </div>
+        <div class="pm-buy">
+          <p class="pm-k" data-founding-until="2027-01-31">founding price</p>
+          <p class="pm-price"><span data-founding-until="2027-01-31">$20.30</span><span data-founding-after="2027-01-31" hidden>$29</span></p>
+          <p class="pm-len"><span data-pp-for="nremt-90">One payment for 90 days. <span data-founding-until="2027-01-31">Founding price &middot; $29 from February 1, 2027</span><small class="pp-day" data-pass="nremt-90"></small></span></p>
+          <button type="button" class="pm-go pp-cta" data-premium-buy="nremt-90" data-premium-source="pricing-page">Unlock NREMT-EMT Prep</button>
+          <p class="pp-msg" data-premium-msg role="status"></p>
+          <ul class="pm-trust"><li>Full refund within 7 days, from your Account page</li><li>Never renews, nothing to cancel</li><li>Secure checkout by Polar; tax shown before you pay</li></ul>
+          <p class="pm-free">Not yet? <a href="/nremt/">Keep studying free</a>: every note, and practice every day, with no account.</p>
+        </div>
+      </section>
 
-        <details class="pp-course" id="ochem" data-path="/ochem/">
-          <summary><img class="pp-cover" src="assets/covers/thumb/ochem.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pp-ochem">Organic Chemistry</h2><span class="pp-from">from <span data-founding-until="2027-01-31">$20.30</span><span data-founding-after="2027-01-31" hidden>$29</span></span></summary>
-          <div class="pp-body" data-premium-scope>
-          <fieldset class="pp-switch"><legend class="sr-only">Pass length</legend><label><input type="radio" name="pp-pass-ochem" value="ochem-semester" checked><span>Semester (5 months)</span></label><label><input type="radio" name="pp-pass-ochem" value="ochem-year"><span>Full year</span></label></fieldset>
-          <div class="table-wrap pc-wrap"><table class="pc-table"><caption class="sr-only">Free and Premium in Organic Chemistry</caption><thead><tr><th scope="col" class="pc-what">What you get</th><th scope="col" class="pc-free"><span class="pc-plan">Free</span><span class="pc-amt">$0</span></th><th scope="col" class="pc-prem"><span class="pc-plan">Premium</span><span class="pc-amt"><span data-pp-for="ochem-semester"><span data-founding-until="2027-01-31">$20.30</span><span data-founding-after="2027-01-31" hidden>$29</span></span><span data-pp-for="ochem-year" hidden><span data-founding-until="2027-01-31">$34.30</span><span data-founding-after="2027-01-31" hidden>$49</span></span></span></th></tr></thead><tbody><tr><th scope="row">Textbook sections and flashcards</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Interactive lessons</th><td class="pc-free">First four chapters</td><td class="pc-prem">Every chapter, with mechanism walkthroughs</td></tr><tr><th scope="row">Practice and review questions</th><td class="pc-free">15 a day</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Full exams</th><td class="pc-free">One</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Interactive tools</th><td class="pc-free">Three</td><td class="pc-prem">Every tool</td></tr><tr><th scope="row">Mastery dashboard and gap detection</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Your progress, XP, streak and weak topics</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr></tbody></table></div>
-          <div class="pp-buy">
-            <p class="pp-note"><span data-pp-for="ochem-semester">One payment for semester (5 months). <span data-founding-until="2027-01-31">Founding price &middot; $29 from February 1, 2027</span><small class="pp-day" data-pass="ochem-semester"></small></span><span data-pp-for="ochem-year" hidden>One payment for full year. <span data-founding-until="2027-01-31">Founding price &middot; $49 from February 1, 2027</span><small class="pp-day" data-pass="ochem-year"></small></span></p>
-            <p class="pp-actions"><button type="button" class="btn-press pp-cta" data-premium-buy="ochem-semester" data-premium-source="pricing-page">Unlock for <span data-pp-for="ochem-semester"><span data-founding-until="2027-01-31">$20.30</span><span data-founding-after="2027-01-31" hidden>$29</span></span><span data-pp-for="ochem-year" hidden><span data-founding-until="2027-01-31">$34.30</span><span data-founding-after="2027-01-31" hidden>$49</span></span></button> <a href="/ochem/">Start free</a></p>
-            <p class="pp-sure">Full refund within 7 days · Never renews · Secure checkout by Polar</p>
-            <p class="pp-msg" data-premium-msg role="status"></p>
-          </div>
-          
-          <p class="pp-terms"><a href="terms.html#premium">Fine print and terms</a></p>
-          </div>
-        </details>
+      <section class="pm-card pp-body" id="ochem" data-path="/ochem/" aria-labelledby="pm-ochem" data-premium-scope>
+        <div class="pm-cmp">
+          <div class="pm-cmp-h"><img src="assets/covers/thumb/ochem.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-ochem">Organic Chemistry</h2></div>
+          <p class="pm-sub">What Premium adds to the free course</p>
+          <div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in Organic Chemistry</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody><tr><th scope="row">Interactive lessons</th><td class="f">First four chapters</td><td class="p">Every chapter, with mechanism walkthroughs</td></tr><tr><th scope="row">Practice and review questions</th><td class="f">15 a day</td><td class="p">Unlimited</td></tr><tr><th scope="row">Full exams</th><td class="f">One</td><td class="p">Unlimited</td></tr><tr><th scope="row">Interactive tools</th><td class="f">Three</td><td class="p">Every tool</td></tr><tr><th scope="row">Mastery dashboard and gap detection</th><td class="f">Not included</td><td class="p">Included</td></tr></tbody></table></div>
+          <p class="pm-both"><b>Free in both:</b> textbook sections and flashcards &middot; your progress, XP, streak and weak topics. When a pass ends, these stay.</p>
+          <p class="pm-fine"><a href="terms.html#premium">Fine print and terms</a></p>
+        </div>
+        <div class="pm-buy">
+          <p class="pm-k" data-founding-until="2027-01-31">founding price</p>
+          <fieldset class="pp-switch pm-opts"><legend class="sr-only">Pass length</legend><label class="pm-opt"><input type="radio" name="pp-pass-ochem" value="ochem-semester" checked><span class="pm-ol"><b>Semester (5 months)</b></span><span class="pm-op"><span data-founding-until="2027-01-31">$20.30</span><span data-founding-after="2027-01-31" hidden>$29</span></span></label><label class="pm-opt"><input type="radio" name="pp-pass-ochem" value="ochem-year"><span class="pm-ol"><b>Full year</b></span><span class="pm-op"><span data-founding-until="2027-01-31">$34.30</span><span data-founding-after="2027-01-31" hidden>$49</span></span></label></fieldset>
+          <p class="pm-len"><span data-pp-for="ochem-semester">One payment for semester (5 months). <span data-founding-until="2027-01-31">Founding price &middot; $29 from February 1, 2027</span><small class="pp-day" data-pass="ochem-semester"></small></span><span data-pp-for="ochem-year" hidden>One payment for full year. <span data-founding-until="2027-01-31">Founding price &middot; $49 from February 1, 2027</span><small class="pp-day" data-pass="ochem-year"></small></span></p>
+          <button type="button" class="pm-go pp-cta" data-premium-buy="ochem-semester" data-premium-source="pricing-page">Unlock Organic Chemistry</button>
+          <p class="pp-msg" data-premium-msg role="status"></p>
+          <ul class="pm-trust"><li>Full refund within 7 days, from your Account page</li><li>Never renews, nothing to cancel</li><li>Secure checkout by Polar; tax shown before you pay</li></ul>
+          <p class="pm-free">Not yet? <a href="/ochem/">Keep studying free</a>: every note, and practice every day, with no account.</p>
+        </div>
+      </section>
 
-        <details class="pp-course" id="anp" data-path="/anatomy-physiology/">
-          <summary><img class="pp-cover" src="assets/covers/thumb/anp.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pp-anp">Anatomy &amp; Physiology</h2><span class="pp-from">from <span data-founding-until="2027-01-31">$20.30</span><span data-founding-after="2027-01-31" hidden>$29</span></span></summary>
-          <div class="pp-body" data-premium-scope>
-          <fieldset class="pp-switch"><legend class="sr-only">Pass length</legend><label><input type="radio" name="pp-pass-anp" value="anp-semester" checked><span>Semester (5 months)</span></label><label><input type="radio" name="pp-pass-anp" value="anp-year"><span>Full year (A&amp;P I and II)</span></label></fieldset>
-          <div class="table-wrap pc-wrap"><table class="pc-table"><caption class="sr-only">Free and Premium in Anatomy &amp; Physiology</caption><thead><tr><th scope="col" class="pc-what">What you get</th><th scope="col" class="pc-free"><span class="pc-plan">Free</span><span class="pc-amt">$0</span></th><th scope="col" class="pc-prem"><span class="pc-plan">Premium</span><span class="pc-amt"><span data-pp-for="anp-semester"><span data-founding-until="2027-01-31">$20.30</span><span data-founding-after="2027-01-31" hidden>$29</span></span><span data-pp-for="anp-year" hidden><span data-founding-until="2027-01-31">$34.30</span><span data-founding-after="2027-01-31" hidden>$49</span></span></span></th></tr></thead><tbody><tr><th scope="row">Notes, glossary and flashcards</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Interactive lessons</th><td class="pc-free">Foundations chapters</td><td class="pc-prem">Every chapter</td></tr><tr><th scope="row">Practice and review questions</th><td class="pc-free">15 a day</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Full exams</th><td class="pc-free">One</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Interactive tools</th><td class="pc-free">Three</td><td class="pc-prem">Every tool, with the lab practical</td></tr><tr><th scope="row">Detailed dashboard analytics</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Your progress, XP, streak and weak topics</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr></tbody></table></div>
-          <div class="pp-buy">
-            <p class="pp-note"><span data-pp-for="anp-semester">One payment for semester (5 months). <span data-founding-until="2027-01-31">Founding price &middot; $29 from February 1, 2027</span><small class="pp-day" data-pass="anp-semester"></small></span><span data-pp-for="anp-year" hidden>One payment for full year (a&amp;p i and ii). <span data-founding-until="2027-01-31">Founding price &middot; $49 from February 1, 2027</span><small class="pp-day" data-pass="anp-year"></small></span></p>
-            <p class="pp-actions"><button type="button" class="btn-press pp-cta" data-premium-buy="anp-semester" data-premium-source="pricing-page">Unlock for <span data-pp-for="anp-semester"><span data-founding-until="2027-01-31">$20.30</span><span data-founding-after="2027-01-31" hidden>$29</span></span><span data-pp-for="anp-year" hidden><span data-founding-until="2027-01-31">$34.30</span><span data-founding-after="2027-01-31" hidden>$49</span></span></button> <a href="/anatomy-physiology/">Start free</a></p>
-            <p class="pp-sure">Full refund within 7 days · Never renews · Secure checkout by Polar</p>
-            <p class="pp-msg" data-premium-msg role="status"></p>
-          </div>
-          
-          <p class="pp-terms"><a href="terms.html#premium">Fine print and terms</a></p>
-          </div>
-        </details>
+      <section class="pm-card pp-body" id="anp" data-path="/anatomy-physiology/" aria-labelledby="pm-anp" data-premium-scope>
+        <div class="pm-cmp">
+          <div class="pm-cmp-h"><img src="assets/covers/thumb/anp.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-anp">Anatomy &amp; Physiology</h2></div>
+          <p class="pm-sub">What Premium adds to the free course</p>
+          <div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in Anatomy &amp; Physiology</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody><tr><th scope="row">Interactive lessons</th><td class="f">Foundations chapters</td><td class="p">Every chapter</td></tr><tr><th scope="row">Practice and review questions</th><td class="f">15 a day</td><td class="p">Unlimited</td></tr><tr><th scope="row">Full exams</th><td class="f">One</td><td class="p">Unlimited</td></tr><tr><th scope="row">Interactive tools</th><td class="f">Three</td><td class="p">Every tool, with the lab practical</td></tr><tr><th scope="row">Detailed dashboard analytics</th><td class="f">Not included</td><td class="p">Included</td></tr></tbody></table></div>
+          <p class="pm-both"><b>Free in both:</b> notes, glossary and flashcards &middot; your progress, XP, streak and weak topics. When a pass ends, these stay.</p>
+          <p class="pm-fine"><a href="terms.html#premium">Fine print and terms</a></p>
+        </div>
+        <div class="pm-buy">
+          <p class="pm-k" data-founding-until="2027-01-31">founding price</p>
+          <fieldset class="pp-switch pm-opts"><legend class="sr-only">Pass length</legend><label class="pm-opt"><input type="radio" name="pp-pass-anp" value="anp-semester" checked><span class="pm-ol"><b>Semester (5 months)</b></span><span class="pm-op"><span data-founding-until="2027-01-31">$20.30</span><span data-founding-after="2027-01-31" hidden>$29</span></span></label><label class="pm-opt"><input type="radio" name="pp-pass-anp" value="anp-year"><span class="pm-ol"><b>Full year (A&amp;P I and II)</b></span><span class="pm-op"><span data-founding-until="2027-01-31">$34.30</span><span data-founding-after="2027-01-31" hidden>$49</span></span></label></fieldset>
+          <p class="pm-len"><span data-pp-for="anp-semester">One payment for semester (5 months). <span data-founding-until="2027-01-31">Founding price &middot; $29 from February 1, 2027</span><small class="pp-day" data-pass="anp-semester"></small></span><span data-pp-for="anp-year" hidden>One payment for full year (a&amp;p i and ii). <span data-founding-until="2027-01-31">Founding price &middot; $49 from February 1, 2027</span><small class="pp-day" data-pass="anp-year"></small></span></p>
+          <button type="button" class="pm-go pp-cta" data-premium-buy="anp-semester" data-premium-source="pricing-page">Unlock Anatomy &amp; Physiology</button>
+          <p class="pp-msg" data-premium-msg role="status"></p>
+          <ul class="pm-trust"><li>Full refund within 7 days, from your Account page</li><li>Never renews, nothing to cancel</li><li>Secure checkout by Polar; tax shown before you pay</li></ul>
+          <p class="pm-free">Not yet? <a href="/anatomy-physiology/">Keep studying free</a>: every note, and practice every day, with no account.</p>
+        </div>
+      </section>
 
-        <details class="pp-course" id="apbio" data-path="/bio/">
-          <summary><img class="pp-cover" src="assets/covers/thumb/apbio.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pp-apbio">AP® Biology</h2><span class="pp-from"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span><small class="pp-len">school year</small></span></summary>
-          <div class="pp-body" data-premium-scope>
-          <div class="table-wrap pc-wrap"><table class="pc-table"><caption class="sr-only">Free and Premium in AP® Biology</caption><thead><tr><th scope="col" class="pc-what">What you get</th><th scope="col" class="pc-free"><span class="pc-plan">Free</span><span class="pc-amt">$0</span></th><th scope="col" class="pc-prem"><span class="pc-plan">Premium</span><span class="pc-amt"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></th></tr></thead><tbody><tr><th scope="row">Notes, glossary, flashcards and unit sheets</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Interactive lessons</th><td class="pc-free">Units 1 and 2, and skills lessons</td><td class="pc-prem">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="pc-free">15 a day</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Simulators</th><td class="pc-free">One</td><td class="pc-prem">Every simulator</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Full practice exams</th><td class="pc-free">One</td><td class="pc-prem">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="pc-free">Outline</td><td class="pc-prem">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem">By unit, topic and science practice</td></tr><tr><th scope="row">Your progress, XP, streak and weak topics</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr></tbody></table></div>
-          <div class="pp-buy">
-            <p class="pp-note"><span data-pp-for="bio-2027">One pass, valid through 30 June 2027 whenever you buy it. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="bio-2027"></small></span></p>
-            <p class="pp-actions"><button type="button" class="btn-press pp-cta" data-premium-buy="bio-2027" data-premium-source="pricing-page">Unlock for <span data-pp-for="bio-2027"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></button> <a href="/bio/">Start free</a></p>
-            <p class="pp-sure">Full refund within 7 days · Never renews · Secure checkout by Polar</p>
-            <p class="pp-msg" data-premium-msg role="status"></p>
-          </div>
-          <p class="pp-compare">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>.</p>
-          
-          <p class="pp-terms"><a href="terms.html#premium">Fine print and terms</a></p>
-          </div>
-        </details>
+      <section class="pm-card pp-body" id="apbio" data-path="/bio/" aria-labelledby="pm-apbio" data-premium-scope>
+        <div class="pm-cmp">
+          <div class="pm-cmp-h"><img src="assets/covers/thumb/apbio.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-apbio">AP® Biology</h2></div>
+          <p class="pm-sub">What Premium adds to the free course</p>
+          <div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in AP® Biology</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody><tr><th scope="row">Interactive lessons</th><td class="f">Units 1 and 2, and skills lessons</td><td class="p">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="f">15 a day</td><td class="p">Unlimited</td></tr><tr><th scope="row">Simulators</th><td class="f">One</td><td class="p">Every simulator</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="f">Not included</td><td class="p">Included</td></tr><tr><th scope="row">Full practice exams</th><td class="f">One</td><td class="p">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="f">Outline</td><td class="p">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="f">Not included</td><td class="p">By unit, topic and science practice</td></tr></tbody></table></div>
+          <p class="pm-both"><b>Free in both:</b> notes, glossary, flashcards and unit sheets &middot; your progress, XP, streak and weak topics. When a pass ends, these stay.</p>
+          <p class="pm-fine">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>. <a href="terms.html#premium">Fine print and terms</a></p>
+        </div>
+        <div class="pm-buy">
+          <p class="pm-k" data-founding-until="2027-01-31">founding price</p>
+          <p class="pm-price"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></p>
+          <p class="pm-len"><span data-pp-for="bio-2027">One payment for the school year, through 30 June 2027. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="bio-2027"></small></span></p>
+          <button type="button" class="pm-go pp-cta" data-premium-buy="bio-2027" data-premium-source="pricing-page">Unlock AP® Biology</button>
+          <p class="pp-msg" data-premium-msg role="status"></p>
+          <ul class="pm-trust"><li>Full refund within 7 days, from your Account page</li><li>Never renews, nothing to cancel</li><li>Secure checkout by Polar; tax shown before you pay</li></ul>
+          <p class="pm-free">Not yet? <a href="/bio/">Keep studying free</a>: every note, and practice every day, with no account.</p>
+        </div>
+      </section>
 
-        <details class="pp-course" id="apchem" data-path="/chem/">
-          <summary><img class="pp-cover" src="assets/covers/thumb/apchem.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pp-apchem">AP® Chemistry</h2><span class="pp-from"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span><small class="pp-len">school year</small></span></summary>
-          <div class="pp-body" data-premium-scope>
-          <div class="table-wrap pc-wrap"><table class="pc-table"><caption class="sr-only">Free and Premium in AP® Chemistry</caption><thead><tr><th scope="col" class="pc-what">What you get</th><th scope="col" class="pc-free"><span class="pc-plan">Free</span><span class="pc-amt">$0</span></th><th scope="col" class="pc-prem"><span class="pc-plan">Premium</span><span class="pc-amt"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></th></tr></thead><tbody><tr><th scope="row">Notes, glossary, flashcards and unit sheets</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Interactive lessons</th><td class="pc-free">Units 1 and 2, and math refreshers</td><td class="pc-prem">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="pc-free">15 a day</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Interactive tools</th><td class="pc-free">Five</td><td class="pc-prem">Every tool</td></tr><tr><th scope="row">Justification trainer</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Full practice exams</th><td class="pc-free">One</td><td class="pc-prem">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="pc-free">Outline</td><td class="pc-prem">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem">By unit, topic and science practice</td></tr><tr><th scope="row">Your progress, XP, streak and weak topics</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr></tbody></table></div>
-          <div class="pp-buy">
-            <p class="pp-note"><span data-pp-for="chem-2027">One pass, valid through 30 June 2027 whenever you buy it. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="chem-2027"></small></span></p>
-            <p class="pp-actions"><button type="button" class="btn-press pp-cta" data-premium-buy="chem-2027" data-premium-source="pricing-page">Unlock for <span data-pp-for="chem-2027"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></button> <a href="/chem/">Start free</a></p>
-            <p class="pp-sure">Full refund within 7 days · Never renews · Secure checkout by Polar</p>
-            <p class="pp-msg" data-premium-msg role="status"></p>
-          </div>
-          <p class="pp-compare">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>.</p>
-          
-          <p class="pp-terms"><a href="terms.html#premium">Fine print and terms</a></p>
-          </div>
-        </details>
+      <section class="pm-card pp-body" id="apchem" data-path="/chem/" aria-labelledby="pm-apchem" data-premium-scope>
+        <div class="pm-cmp">
+          <div class="pm-cmp-h"><img src="assets/covers/thumb/apchem.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-apchem">AP® Chemistry</h2></div>
+          <p class="pm-sub">What Premium adds to the free course</p>
+          <div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in AP® Chemistry</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody><tr><th scope="row">Interactive lessons</th><td class="f">Units 1 and 2, and math refreshers</td><td class="p">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="f">15 a day</td><td class="p">Unlimited</td></tr><tr><th scope="row">Interactive tools</th><td class="f">Five</td><td class="p">Every tool</td></tr><tr><th scope="row">Justification trainer</th><td class="f">Not included</td><td class="p">Included</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="f">Not included</td><td class="p">Included</td></tr><tr><th scope="row">Full practice exams</th><td class="f">One</td><td class="p">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="f">Outline</td><td class="p">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="f">Not included</td><td class="p">By unit, topic and science practice</td></tr></tbody></table></div>
+          <p class="pm-both"><b>Free in both:</b> notes, glossary, flashcards and unit sheets &middot; your progress, XP, streak and weak topics. When a pass ends, these stay.</p>
+          <p class="pm-fine">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>. <a href="terms.html#premium">Fine print and terms</a></p>
+        </div>
+        <div class="pm-buy">
+          <p class="pm-k" data-founding-until="2027-01-31">founding price</p>
+          <p class="pm-price"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></p>
+          <p class="pm-len"><span data-pp-for="chem-2027">One payment for the school year, through 30 June 2027. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="chem-2027"></small></span></p>
+          <button type="button" class="pm-go pp-cta" data-premium-buy="chem-2027" data-premium-source="pricing-page">Unlock AP® Chemistry</button>
+          <p class="pp-msg" data-premium-msg role="status"></p>
+          <ul class="pm-trust"><li>Full refund within 7 days, from your Account page</li><li>Never renews, nothing to cancel</li><li>Secure checkout by Polar; tax shown before you pay</li></ul>
+          <p class="pm-free">Not yet? <a href="/chem/">Keep studying free</a>: every note, and practice every day, with no account.</p>
+        </div>
+      </section>
 
-        <details class="pp-course" id="apphys" data-path="/physics/">
-          <summary><img class="pp-cover" src="assets/covers/thumb/apphys.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pp-apphys">AP® Physics 1</h2><span class="pp-from"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span><small class="pp-len">school year</small></span></summary>
-          <div class="pp-body" data-premium-scope>
-          <div class="table-wrap pc-wrap"><table class="pc-table"><caption class="sr-only">Free and Premium in AP® Physics 1</caption><thead><tr><th scope="col" class="pc-what">What you get</th><th scope="col" class="pc-free"><span class="pc-plan">Free</span><span class="pc-amt">$0</span></th><th scope="col" class="pc-prem"><span class="pc-plan">Premium</span><span class="pc-amt"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></th></tr></thead><tbody><tr><th scope="row">Notes, glossary, flashcards and unit sheets</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Interactive lessons</th><td class="pc-free">Units 1 and 2, and math lessons</td><td class="pc-prem">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="pc-free">15 a day</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="pc-free">Three</td><td class="pc-prem">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Full practice exams</th><td class="pc-free">One</td><td class="pc-prem">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="pc-free">Outline</td><td class="pc-prem">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem">By unit, topic and science practice</td></tr><tr><th scope="row">Your progress, XP, streak and weak topics</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr></tbody></table></div>
-          <div class="pp-buy">
-            <p class="pp-note"><span data-pp-for="phys-2027">One pass, valid through 30 June 2027 whenever you buy it. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="phys-2027"></small></span></p>
-            <p class="pp-actions"><button type="button" class="btn-press pp-cta" data-premium-buy="phys-2027" data-premium-source="pricing-page">Unlock for <span data-pp-for="phys-2027"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></button> <a href="/physics/">Start free</a></p>
-            <p class="pp-sure">Full refund within 7 days · Never renews · Secure checkout by Polar</p>
-            <p class="pp-msg" data-premium-msg role="status"></p>
-          </div>
-          <p class="pp-compare">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>.</p>
-          
-          <p class="pp-terms"><a href="terms.html#premium">Fine print and terms</a></p>
-          </div>
-        </details>
+      <section class="pm-card pp-body" id="apphys" data-path="/physics/" aria-labelledby="pm-apphys" data-premium-scope>
+        <div class="pm-cmp">
+          <div class="pm-cmp-h"><img src="assets/covers/thumb/apphys.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-apphys">AP® Physics 1</h2></div>
+          <p class="pm-sub">What Premium adds to the free course</p>
+          <div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in AP® Physics 1</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody><tr><th scope="row">Interactive lessons</th><td class="f">Units 1 and 2, and math lessons</td><td class="p">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="f">15 a day</td><td class="p">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="f">Three</td><td class="p">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="f">Not included</td><td class="p">Included</td></tr><tr><th scope="row">Full practice exams</th><td class="f">One</td><td class="p">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="f">Outline</td><td class="p">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="f">Not included</td><td class="p">By unit, topic and science practice</td></tr></tbody></table></div>
+          <p class="pm-both"><b>Free in both:</b> notes, glossary, flashcards and unit sheets &middot; your progress, XP, streak and weak topics. When a pass ends, these stay.</p>
+          <p class="pm-fine">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>. <a href="terms.html#premium">Fine print and terms</a></p>
+        </div>
+        <div class="pm-buy">
+          <p class="pm-k" data-founding-until="2027-01-31">founding price</p>
+          <p class="pm-price"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></p>
+          <p class="pm-len"><span data-pp-for="phys-2027">One payment for the school year, through 30 June 2027. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="phys-2027"></small></span></p>
+          <button type="button" class="pm-go pp-cta" data-premium-buy="phys-2027" data-premium-source="pricing-page">Unlock AP® Physics 1</button>
+          <p class="pp-msg" data-premium-msg role="status"></p>
+          <ul class="pm-trust"><li>Full refund within 7 days, from your Account page</li><li>Never renews, nothing to cancel</li><li>Secure checkout by Polar; tax shown before you pay</li></ul>
+          <p class="pm-free">Not yet? <a href="/physics/">Keep studying free</a>: every note, and practice every day, with no account.</p>
+        </div>
+      </section>
 
-        <details class="pp-course" id="apcalc" data-path="/calculus/">
-          <summary><img class="pp-cover" src="assets/covers/thumb/apcalc.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pp-apcalc">AP® Calculus AB</h2><span class="pp-from"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span><small class="pp-len">school year</small></span></summary>
-          <div class="pp-body" data-premium-scope>
-          <div class="table-wrap pc-wrap"><table class="pc-table"><caption class="sr-only">Free and Premium in AP® Calculus AB</caption><thead><tr><th scope="col" class="pc-what">What you get</th><th scope="col" class="pc-free"><span class="pc-plan">Free</span><span class="pc-amt">$0</span></th><th scope="col" class="pc-prem"><span class="pc-plan">Premium</span><span class="pc-amt"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></th></tr></thead><tbody><tr><th scope="row">Notes, glossary, flashcards and unit sheets</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Interactive lessons</th><td class="pc-free">Units 1 and 2, and math lessons</td><td class="pc-prem">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="pc-free">15 a day</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="pc-free">Three</td><td class="pc-prem">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Full practice exams</th><td class="pc-free">One</td><td class="pc-prem">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="pc-free">Outline</td><td class="pc-prem">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem">By unit, topic and mathematical practice</td></tr><tr><th scope="row">Your progress, XP, streak and weak topics</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr></tbody></table></div>
-          <div class="pp-buy">
-            <p class="pp-note"><span data-pp-for="calc-2027">One pass, valid through 30 June 2027 whenever you buy it. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="calc-2027"></small></span></p>
-            <p class="pp-actions"><button type="button" class="btn-press pp-cta" data-premium-buy="calc-2027" data-premium-source="pricing-page">Unlock for <span data-pp-for="calc-2027"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></button> <a href="/calculus/">Start free</a></p>
-            <p class="pp-sure">Full refund within 7 days · Never renews · Secure checkout by Polar</p>
-            <p class="pp-msg" data-premium-msg role="status"></p>
-          </div>
-          <p class="pp-compare">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>.</p>
-          
-          <p class="pp-terms"><a href="terms.html#premium">Fine print and terms</a></p>
-          </div>
-        </details>
+      <section class="pm-card pp-body" id="apcalc" data-path="/calculus/" aria-labelledby="pm-apcalc" data-premium-scope>
+        <div class="pm-cmp">
+          <div class="pm-cmp-h"><img src="assets/covers/thumb/apcalc.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-apcalc">AP® Calculus AB</h2></div>
+          <p class="pm-sub">What Premium adds to the free course</p>
+          <div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in AP® Calculus AB</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody><tr><th scope="row">Interactive lessons</th><td class="f">Units 1 and 2, and math lessons</td><td class="p">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="f">15 a day</td><td class="p">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="f">Three</td><td class="p">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="f">Not included</td><td class="p">Included</td></tr><tr><th scope="row">Full practice exams</th><td class="f">One</td><td class="p">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="f">Outline</td><td class="p">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="f">Not included</td><td class="p">By unit, topic and mathematical practice</td></tr></tbody></table></div>
+          <p class="pm-both"><b>Free in both:</b> notes, glossary, flashcards and unit sheets &middot; your progress, XP, streak and weak topics. When a pass ends, these stay.</p>
+          <p class="pm-fine">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>. <a href="terms.html#premium">Fine print and terms</a></p>
+        </div>
+        <div class="pm-buy">
+          <p class="pm-k" data-founding-until="2027-01-31">founding price</p>
+          <p class="pm-price"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></p>
+          <p class="pm-len"><span data-pp-for="calc-2027">One payment for the school year, through 30 June 2027. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="calc-2027"></small></span></p>
+          <button type="button" class="pm-go pp-cta" data-premium-buy="calc-2027" data-premium-source="pricing-page">Unlock AP® Calculus AB</button>
+          <p class="pp-msg" data-premium-msg role="status"></p>
+          <ul class="pm-trust"><li>Full refund within 7 days, from your Account page</li><li>Never renews, nothing to cancel</li><li>Secure checkout by Polar; tax shown before you pay</li></ul>
+          <p class="pm-free">Not yet? <a href="/calculus/">Keep studying free</a>: every note, and practice every day, with no account.</p>
+        </div>
+      </section>
 
-        <details class="pp-course" id="apstat" data-path="/statistics/">
-          <summary><img class="pp-cover" src="assets/covers/thumb/apstat.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pp-apstat">AP® Statistics</h2><span class="pp-from"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span><small class="pp-len">school year</small></span></summary>
-          <div class="pp-body" data-premium-scope>
-          <div class="table-wrap pc-wrap"><table class="pc-table"><caption class="sr-only">Free and Premium in AP® Statistics</caption><thead><tr><th scope="col" class="pc-what">What you get</th><th scope="col" class="pc-free"><span class="pc-plan">Free</span><span class="pc-amt">$0</span></th><th scope="col" class="pc-prem"><span class="pc-plan">Premium</span><span class="pc-amt"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></th></tr></thead><tbody><tr><th scope="row">Notes, glossary, flashcards and unit sheets</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">The reference sheet, explained</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Interactive lessons</th><td class="pc-free">Unit 1, and math lessons</td><td class="pc-prem">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="pc-free">15 a day</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="pc-free">Three</td><td class="pc-prem">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Full practice exams</th><td class="pc-free">One</td><td class="pc-prem">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="pc-free">Outline</td><td class="pc-prem">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem">By unit, topic and skill</td></tr><tr><th scope="row">Your progress, XP, streak and weak topics</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr></tbody></table></div>
-          <div class="pp-buy">
-            <p class="pp-note"><span data-pp-for="stat-2027">One pass, valid through 30 June 2027 whenever you buy it. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="stat-2027"></small></span></p>
-            <p class="pp-actions"><button type="button" class="btn-press pp-cta" data-premium-buy="stat-2027" data-premium-source="pricing-page">Unlock for <span data-pp-for="stat-2027"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></button> <a href="/statistics/">Start free</a></p>
-            <p class="pp-sure">Full refund within 7 days · Never renews · Secure checkout by Polar</p>
-            <p class="pp-msg" data-premium-msg role="status"></p>
-          </div>
-          <p class="pp-compare">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>.</p>
-          
-          <p class="pp-terms"><a href="terms.html#premium">Fine print and terms</a></p>
-          </div>
-        </details>
+      <section class="pm-card pp-body" id="apstat" data-path="/statistics/" aria-labelledby="pm-apstat" data-premium-scope>
+        <div class="pm-cmp">
+          <div class="pm-cmp-h"><img src="assets/covers/thumb/apstat.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-apstat">AP® Statistics</h2></div>
+          <p class="pm-sub">What Premium adds to the free course</p>
+          <div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in AP® Statistics</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody><tr><th scope="row">Interactive lessons</th><td class="f">Unit 1, and math lessons</td><td class="p">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="f">15 a day</td><td class="p">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="f">Three</td><td class="p">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="f">Not included</td><td class="p">Included</td></tr><tr><th scope="row">Full practice exams</th><td class="f">One</td><td class="p">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="f">Outline</td><td class="p">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="f">Not included</td><td class="p">By unit, topic and skill</td></tr></tbody></table></div>
+          <p class="pm-both"><b>Free in both:</b> notes, glossary, flashcards and unit sheets &middot; the reference sheet, explained &middot; your progress, XP, streak and weak topics. When a pass ends, these stay.</p>
+          <p class="pm-fine">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>. <a href="terms.html#premium">Fine print and terms</a></p>
+        </div>
+        <div class="pm-buy">
+          <p class="pm-k" data-founding-until="2027-01-31">founding price</p>
+          <p class="pm-price"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></p>
+          <p class="pm-len"><span data-pp-for="stat-2027">One payment for the school year, through 30 June 2027. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="stat-2027"></small></span></p>
+          <button type="button" class="pm-go pp-cta" data-premium-buy="stat-2027" data-premium-source="pricing-page">Unlock AP® Statistics</button>
+          <p class="pp-msg" data-premium-msg role="status"></p>
+          <ul class="pm-trust"><li>Full refund within 7 days, from your Account page</li><li>Never renews, nothing to cancel</li><li>Secure checkout by Polar; tax shown before you pay</li></ul>
+          <p class="pm-free">Not yet? <a href="/statistics/">Keep studying free</a>: every note, and practice every day, with no account.</p>
+        </div>
+      </section>
 
-        <details class="pp-course" id="apenv" data-path="/environmental-science/">
-          <summary><img class="pp-cover" src="assets/covers/thumb/apenv.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pp-apenv">AP® Environmental Science</h2><span class="pp-from"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span><small class="pp-len">school year</small></span></summary>
-          <div class="pp-body" data-premium-scope>
-          <div class="table-wrap pc-wrap"><table class="pc-table"><caption class="sr-only">Free and Premium in AP® Environmental Science</caption><thead><tr><th scope="col" class="pc-what">What you get</th><th scope="col" class="pc-free"><span class="pc-plan">Free</span><span class="pc-amt">$0</span></th><th scope="col" class="pc-prem"><span class="pc-plan">Premium</span><span class="pc-amt"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></th></tr></thead><tbody><tr><th scope="row">Notes, glossary, flashcards and unit sheets</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">The formulas to memorize, explained</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Interactive lessons</th><td class="pc-free">Units 1 and 2, and math lessons</td><td class="pc-prem">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="pc-free">15 a day</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="pc-free">Three</td><td class="pc-prem">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Full practice exams</th><td class="pc-free">One</td><td class="pc-prem">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="pc-free">Outline</td><td class="pc-prem">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem">By unit, topic and science practice</td></tr><tr><th scope="row">Your progress, XP, streak and weak topics</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr></tbody></table></div>
-          <div class="pp-buy">
-            <p class="pp-note"><span data-pp-for="env-2027">One pass, valid through 30 June 2027 whenever you buy it. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="env-2027"></small></span></p>
-            <p class="pp-actions"><button type="button" class="btn-press pp-cta" data-premium-buy="env-2027" data-premium-source="pricing-page">Unlock for <span data-pp-for="env-2027"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></button> <a href="/environmental-science/">Start free</a></p>
-            <p class="pp-sure">Full refund within 7 days · Never renews · Secure checkout by Polar</p>
-            <p class="pp-msg" data-premium-msg role="status"></p>
-          </div>
-          <p class="pp-compare">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>.</p>
-          
-          <p class="pp-terms"><a href="terms.html#premium">Fine print and terms</a></p>
-          </div>
-        </details>
+      <section class="pm-card pp-body" id="apenv" data-path="/environmental-science/" aria-labelledby="pm-apenv" data-premium-scope>
+        <div class="pm-cmp">
+          <div class="pm-cmp-h"><img src="assets/covers/thumb/apenv.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-apenv">AP® Environmental Science</h2></div>
+          <p class="pm-sub">What Premium adds to the free course</p>
+          <div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in AP® Environmental Science</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody><tr><th scope="row">Interactive lessons</th><td class="f">Units 1 and 2, and math lessons</td><td class="p">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="f">15 a day</td><td class="p">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="f">Three</td><td class="p">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="f">Not included</td><td class="p">Included</td></tr><tr><th scope="row">Full practice exams</th><td class="f">One</td><td class="p">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="f">Outline</td><td class="p">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="f">Not included</td><td class="p">By unit, topic and science practice</td></tr></tbody></table></div>
+          <p class="pm-both"><b>Free in both:</b> notes, glossary, flashcards and unit sheets &middot; the formulas to memorize, explained &middot; your progress, XP, streak and weak topics. When a pass ends, these stay.</p>
+          <p class="pm-fine">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>. <a href="terms.html#premium">Fine print and terms</a></p>
+        </div>
+        <div class="pm-buy">
+          <p class="pm-k" data-founding-until="2027-01-31">founding price</p>
+          <p class="pm-price"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></p>
+          <p class="pm-len"><span data-pp-for="env-2027">One payment for the school year, through 30 June 2027. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="env-2027"></small></span></p>
+          <button type="button" class="pm-go pp-cta" data-premium-buy="env-2027" data-premium-source="pricing-page">Unlock AP® Environmental Science</button>
+          <p class="pp-msg" data-premium-msg role="status"></p>
+          <ul class="pm-trust"><li>Full refund within 7 days, from your Account page</li><li>Never renews, nothing to cancel</li><li>Secure checkout by Polar; tax shown before you pay</li></ul>
+          <p class="pm-free">Not yet? <a href="/environmental-science/">Keep studying free</a>: every note, and practice every day, with no account.</p>
+        </div>
+      </section>
 
-        <details class="pp-course" id="appsych" data-path="/psychology/">
-          <summary><img class="pp-cover" src="assets/covers/thumb/appsych.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pp-appsych">AP® Psychology</h2><span class="pp-from"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span><small class="pp-len">school year</small></span></summary>
-          <div class="pp-body" data-premium-scope>
-          <div class="table-wrap pc-wrap"><table class="pc-table"><caption class="sr-only">Free and Premium in AP® Psychology</caption><thead><tr><th scope="col" class="pc-what">What you get</th><th scope="col" class="pc-free"><span class="pc-plan">Free</span><span class="pc-amt">$0</span></th><th scope="col" class="pc-prem"><span class="pc-plan">Premium</span><span class="pc-amt"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></th></tr></thead><tbody><tr><th scope="row">Notes, glossary, flashcards and unit sheets</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">The statistics to know, explained</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Interactive lessons</th><td class="pc-free">Unit 1, and research skills lessons</td><td class="pc-prem">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="pc-free">15 a day</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="pc-free">Three</td><td class="pc-prem">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Full practice exams</th><td class="pc-free">One</td><td class="pc-prem">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="pc-free">Outline</td><td class="pc-prem">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem">By unit, topic and science practice</td></tr><tr><th scope="row">Your progress, XP, streak and weak topics</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr></tbody></table></div>
-          <div class="pp-buy">
-            <p class="pp-note"><span data-pp-for="psy-2027">One pass, valid through 30 June 2027 whenever you buy it. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="psy-2027"></small></span></p>
-            <p class="pp-actions"><button type="button" class="btn-press pp-cta" data-premium-buy="psy-2027" data-premium-source="pricing-page">Unlock for <span data-pp-for="psy-2027"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></button> <a href="/psychology/">Start free</a></p>
-            <p class="pp-sure">Full refund within 7 days · Never renews · Secure checkout by Polar</p>
-            <p class="pp-msg" data-premium-msg role="status"></p>
-          </div>
-          <p class="pp-compare">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>.</p>
-          
-          <p class="pp-terms"><a href="terms.html#premium">Fine print and terms</a></p>
-          </div>
-        </details>
+      <section class="pm-card pp-body" id="appsych" data-path="/psychology/" aria-labelledby="pm-appsych" data-premium-scope>
+        <div class="pm-cmp">
+          <div class="pm-cmp-h"><img src="assets/covers/thumb/appsych.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-appsych">AP® Psychology</h2></div>
+          <p class="pm-sub">What Premium adds to the free course</p>
+          <div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in AP® Psychology</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody><tr><th scope="row">Interactive lessons</th><td class="f">Unit 1, and research skills lessons</td><td class="p">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="f">15 a day</td><td class="p">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="f">Three</td><td class="p">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="f">Not included</td><td class="p">Included</td></tr><tr><th scope="row">Full practice exams</th><td class="f">One</td><td class="p">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="f">Outline</td><td class="p">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="f">Not included</td><td class="p">By unit, topic and science practice</td></tr></tbody></table></div>
+          <p class="pm-both"><b>Free in both:</b> notes, glossary, flashcards and unit sheets &middot; the statistics to know, explained &middot; your progress, XP, streak and weak topics. When a pass ends, these stay.</p>
+          <p class="pm-fine">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>. <a href="terms.html#premium">Fine print and terms</a></p>
+        </div>
+        <div class="pm-buy">
+          <p class="pm-k" data-founding-until="2027-01-31">founding price</p>
+          <p class="pm-price"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></p>
+          <p class="pm-len"><span data-pp-for="psy-2027">One payment for the school year, through 30 June 2027. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="psy-2027"></small></span></p>
+          <button type="button" class="pm-go pp-cta" data-premium-buy="psy-2027" data-premium-source="pricing-page">Unlock AP® Psychology</button>
+          <p class="pp-msg" data-premium-msg role="status"></p>
+          <ul class="pm-trust"><li>Full refund within 7 days, from your Account page</li><li>Never renews, nothing to cancel</li><li>Secure checkout by Polar; tax shown before you pay</li></ul>
+          <p class="pm-free">Not yet? <a href="/psychology/">Keep studying free</a>: every note, and practice every day, with no account.</p>
+        </div>
+      </section>
 
-        <details class="pp-course" id="apprecalc" data-path="/precalculus/">
-          <summary><img class="pp-cover" src="assets/covers/thumb/apprecalc.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pp-apprecalc">AP® Precalculus</h2><span class="pp-from"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span><small class="pp-len">school year</small></span></summary>
-          <div class="pp-body" data-premium-scope>
-          <div class="table-wrap pc-wrap"><table class="pc-table"><caption class="sr-only">Free and Premium in AP® Precalculus</caption><thead><tr><th scope="col" class="pc-what">What you get</th><th scope="col" class="pc-free"><span class="pc-plan">Free</span><span class="pc-amt">$0</span></th><th scope="col" class="pc-prem"><span class="pc-plan">Premium</span><span class="pc-amt"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></th></tr></thead><tbody><tr><th scope="row">Notes, glossary, flashcards and unit sheets</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">The formulas and identities to know</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Interactive lessons</th><td class="pc-free">Unit 1, and algebra lessons</td><td class="pc-prem">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="pc-free">15 a day</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="pc-free">Three</td><td class="pc-prem">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Full practice exams</th><td class="pc-free">One</td><td class="pc-prem">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="pc-free">Outline</td><td class="pc-prem">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem">By unit, topic and mathematical practice</td></tr><tr><th scope="row">Your progress, XP, streak and weak topics</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr></tbody></table></div>
-          <div class="pp-buy">
-            <p class="pp-note"><span data-pp-for="pcalc-2027">One pass, valid through 30 June 2027 whenever you buy it. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="pcalc-2027"></small></span></p>
-            <p class="pp-actions"><button type="button" class="btn-press pp-cta" data-premium-buy="pcalc-2027" data-premium-source="pricing-page">Unlock for <span data-pp-for="pcalc-2027"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></button> <a href="/precalculus/">Start free</a></p>
-            <p class="pp-sure">Full refund within 7 days · Never renews · Secure checkout by Polar</p>
-            <p class="pp-msg" data-premium-msg role="status"></p>
-          </div>
-          <p class="pp-compare">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>.</p>
-          
-          <p class="pp-terms"><a href="terms.html#premium">Fine print and terms</a></p>
-          </div>
-        </details>
+      <section class="pm-card pp-body" id="apprecalc" data-path="/precalculus/" aria-labelledby="pm-apprecalc" data-premium-scope>
+        <div class="pm-cmp">
+          <div class="pm-cmp-h"><img src="assets/covers/thumb/apprecalc.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-apprecalc">AP® Precalculus</h2></div>
+          <p class="pm-sub">What Premium adds to the free course</p>
+          <div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in AP® Precalculus</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody><tr><th scope="row">Interactive lessons</th><td class="f">Unit 1, and algebra lessons</td><td class="p">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="f">15 a day</td><td class="p">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="f">Three</td><td class="p">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="f">Not included</td><td class="p">Included</td></tr><tr><th scope="row">Full practice exams</th><td class="f">One</td><td class="p">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="f">Outline</td><td class="p">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="f">Not included</td><td class="p">By unit, topic and mathematical practice</td></tr></tbody></table></div>
+          <p class="pm-both"><b>Free in both:</b> notes, glossary, flashcards and unit sheets &middot; the formulas and identities to know &middot; your progress, XP, streak and weak topics. When a pass ends, these stay.</p>
+          <p class="pm-fine">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>. <a href="terms.html#premium">Fine print and terms</a></p>
+        </div>
+        <div class="pm-buy">
+          <p class="pm-k" data-founding-until="2027-01-31">founding price</p>
+          <p class="pm-price"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></p>
+          <p class="pm-len"><span data-pp-for="pcalc-2027">One payment for the school year, through 30 June 2027. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="pcalc-2027"></small></span></p>
+          <button type="button" class="pm-go pp-cta" data-premium-buy="pcalc-2027" data-premium-source="pricing-page">Unlock AP® Precalculus</button>
+          <p class="pp-msg" data-premium-msg role="status"></p>
+          <ul class="pm-trust"><li>Full refund within 7 days, from your Account page</li><li>Never renews, nothing to cancel</li><li>Secure checkout by Polar; tax shown before you pay</li></ul>
+          <p class="pm-free">Not yet? <a href="/precalculus/">Keep studying free</a>: every note, and practice every day, with no account.</p>
+        </div>
+      </section>
 
-        <details class="pp-course" id="apcalcbc" data-path="/calculus-bc/">
-          <summary><img class="pp-cover" src="assets/covers/thumb/apcalcbc.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pp-apcalcbc">AP® Calculus BC</h2><span class="pp-from"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span><small class="pp-len">school year</small></span></summary>
-          <div class="pp-body" data-premium-scope>
-          <div class="table-wrap pc-wrap"><table class="pc-table"><caption class="sr-only">Free and Premium in AP® Calculus BC</caption><thead><tr><th scope="col" class="pc-what">What you get</th><th scope="col" class="pc-free"><span class="pc-plan">Free</span><span class="pc-amt">$0</span></th><th scope="col" class="pc-prem"><span class="pc-plan">Premium</span><span class="pc-amt"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></th></tr></thead><tbody><tr><th scope="row">Notes, glossary, flashcards and unit sheets</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Interactive lessons</th><td class="pc-free">Units 1 and 2, math lessons and 9.1 to 9.3</td><td class="pc-prem">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="pc-free">15 a day</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="pc-free">One</td><td class="pc-prem">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Full practice exams</th><td class="pc-free">One</td><td class="pc-prem">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="pc-free">Outline</td><td class="pc-prem">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem">By unit, topic and mathematical practice</td></tr><tr><th scope="row">Your progress, XP, streak and weak topics</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr></tbody></table></div>
-          <div class="pp-buy">
-            <p class="pp-note"><span data-pp-for="cbc-2027">One pass, valid through 30 June 2027 whenever you buy it. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="cbc-2027"></small></span></p>
-            <p class="pp-actions"><button type="button" class="btn-press pp-cta" data-premium-buy="cbc-2027" data-premium-source="pricing-page">Unlock for <span data-pp-for="cbc-2027"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></button> <a href="/calculus-bc/">Start free</a></p>
-            <p class="pp-sure">Full refund within 7 days · Never renews · Secure checkout by Polar</p>
-            <p class="pp-msg" data-premium-msg role="status"></p>
-          </div>
-          <p class="pp-compare">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>.</p>
-          
-          <p class="pp-terms"><a href="terms.html#premium">Fine print and terms</a></p>
-          </div>
-        </details>
+      <section class="pm-card pp-body" id="apcalcbc" data-path="/calculus-bc/" aria-labelledby="pm-apcalcbc" data-premium-scope>
+        <div class="pm-cmp">
+          <div class="pm-cmp-h"><img src="assets/covers/thumb/apcalcbc.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-apcalcbc">AP® Calculus BC</h2></div>
+          <p class="pm-sub">What Premium adds to the free course</p>
+          <div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in AP® Calculus BC</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody><tr><th scope="row">Interactive lessons</th><td class="f">Units 1 and 2, math lessons and 9.1 to 9.3</td><td class="p">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="f">15 a day</td><td class="p">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="f">One</td><td class="p">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="f">Not included</td><td class="p">Included</td></tr><tr><th scope="row">Full practice exams</th><td class="f">One</td><td class="p">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="f">Outline</td><td class="p">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="f">Not included</td><td class="p">By unit, topic and mathematical practice</td></tr></tbody></table></div>
+          <p class="pm-both"><b>Free in both:</b> notes, glossary, flashcards and unit sheets &middot; your progress, XP, streak and weak topics. When a pass ends, these stay.</p>
+          <p class="pm-fine">For comparison: Fiveable is $79 a year (checked October 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>. <a href="terms.html#premium">Fine print and terms</a></p>
+        </div>
+        <div class="pm-buy">
+          <p class="pm-k" data-founding-until="2027-01-31">founding price</p>
+          <p class="pm-price"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></p>
+          <p class="pm-len"><span data-pp-for="cbc-2027">One payment for the school year, through 30 June 2027. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="cbc-2027"></small></span></p>
+          <button type="button" class="pm-go pp-cta" data-premium-buy="cbc-2027" data-premium-source="pricing-page">Unlock AP® Calculus BC</button>
+          <p class="pp-msg" data-premium-msg role="status"></p>
+          <ul class="pm-trust"><li>Full refund within 7 days, from your Account page</li><li>Never renews, nothing to cancel</li><li>Secure checkout by Polar; tax shown before you pay</li></ul>
+          <p class="pm-free">Not yet? <a href="/calculus-bc/">Keep studying free</a>: every note, and practice every day, with no account.</p>
+        </div>
+      </section>
 
-        <details class="pp-course" id="apmacro" data-path="/macroeconomics/">
-          <summary><img class="pp-cover" src="assets/covers/thumb/apmacro.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pp-apmacro">AP® Macroeconomics</h2><span class="pp-from"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span><small class="pp-len">school year</small></span></summary>
-          <div class="pp-body" data-premium-scope>
-          <div class="table-wrap pc-wrap"><table class="pc-table"><caption class="sr-only">Free and Premium in AP® Macroeconomics</caption><thead><tr><th scope="col" class="pc-what">What you get</th><th scope="col" class="pc-free"><span class="pc-plan">Free</span><span class="pc-amt">$0</span></th><th scope="col" class="pc-prem"><span class="pc-plan">Premium</span><span class="pc-amt"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></th></tr></thead><tbody><tr><th scope="row">Notes, glossary, flashcards and unit sheets</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">The graphs and formulas to know, explained</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Interactive lessons</th><td class="pc-free">Units 1 and 2, and graph skills lessons</td><td class="pc-prem">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="pc-free">15 a day</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="pc-free">Three</td><td class="pc-prem">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Full practice exams</th><td class="pc-free">One</td><td class="pc-prem">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="pc-free">Outline</td><td class="pc-prem">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem">By unit, topic and skill</td></tr><tr><th scope="row">Your progress, XP, streak and weak topics</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr></tbody></table></div>
-          <div class="pp-buy">
-            <p class="pp-note"><span data-pp-for="macro-2027">One pass, valid through 30 June 2027 whenever you buy it. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="macro-2027"></small></span></p>
-            <p class="pp-actions"><button type="button" class="btn-press pp-cta" data-premium-buy="macro-2027" data-premium-source="pricing-page">Unlock for <span data-pp-for="macro-2027"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></button> <a href="/macroeconomics/">Start free</a></p>
-            <p class="pp-sure">Full refund within 7 days · Never renews · Secure checkout by Polar</p>
-            <p class="pp-msg" data-premium-msg role="status"></p>
-          </div>
-          <p class="pp-compare">For comparison: UWorld is $149 and Fiveable is $79 a year (checked November 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>, <a href="https://collegeprep.uworld.com/ap/" rel="noopener">UWorld</a>.</p>
-          
-          <p class="pp-terms"><a href="terms.html#premium">Fine print and terms</a></p>
-          </div>
-        </details>
+      <section class="pm-card pp-body" id="apmacro" data-path="/macroeconomics/" aria-labelledby="pm-apmacro" data-premium-scope>
+        <div class="pm-cmp">
+          <div class="pm-cmp-h"><img src="assets/covers/thumb/apmacro.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-apmacro">AP® Macroeconomics</h2></div>
+          <p class="pm-sub">What Premium adds to the free course</p>
+          <div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in AP® Macroeconomics</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody><tr><th scope="row">Interactive lessons</th><td class="f">Units 1 and 2, and graph skills lessons</td><td class="p">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="f">15 a day</td><td class="p">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="f">Three</td><td class="p">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="f">Not included</td><td class="p">Included</td></tr><tr><th scope="row">Full practice exams</th><td class="f">One</td><td class="p">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="f">Outline</td><td class="p">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="f">Not included</td><td class="p">By unit, topic and skill</td></tr></tbody></table></div>
+          <p class="pm-both"><b>Free in both:</b> notes, glossary, flashcards and unit sheets &middot; the graphs and formulas to know, explained &middot; your progress, XP, streak and weak topics. When a pass ends, these stay.</p>
+          <p class="pm-fine">For comparison: UWorld is $149 and Fiveable is $79 a year (checked November 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>, <a href="https://collegeprep.uworld.com/ap/" rel="noopener">UWorld</a>. <a href="terms.html#premium">Fine print and terms</a></p>
+        </div>
+        <div class="pm-buy">
+          <p class="pm-k" data-founding-until="2027-01-31">founding price</p>
+          <p class="pm-price"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></p>
+          <p class="pm-len"><span data-pp-for="macro-2027">One payment for the school year, through 30 June 2027. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="macro-2027"></small></span></p>
+          <button type="button" class="pm-go pp-cta" data-premium-buy="macro-2027" data-premium-source="pricing-page">Unlock AP® Macroeconomics</button>
+          <p class="pp-msg" data-premium-msg role="status"></p>
+          <ul class="pm-trust"><li>Full refund within 7 days, from your Account page</li><li>Never renews, nothing to cancel</li><li>Secure checkout by Polar; tax shown before you pay</li></ul>
+          <p class="pm-free">Not yet? <a href="/macroeconomics/">Keep studying free</a>: every note, and practice every day, with no account.</p>
+        </div>
+      </section>
 
-        <details class="pp-course" id="apmicro" data-path="/microeconomics/">
-          <summary><img class="pp-cover" src="assets/covers/thumb/apmicro.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pp-apmicro">AP® Microeconomics</h2><span class="pp-from"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span><small class="pp-len">school year</small></span></summary>
-          <div class="pp-body" data-premium-scope>
-          <div class="table-wrap pc-wrap"><table class="pc-table"><caption class="sr-only">Free and Premium in AP® Microeconomics</caption><thead><tr><th scope="col" class="pc-what">What you get</th><th scope="col" class="pc-free"><span class="pc-plan">Free</span><span class="pc-amt">$0</span></th><th scope="col" class="pc-prem"><span class="pc-plan">Premium</span><span class="pc-amt"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></th></tr></thead><tbody><tr><th scope="row">Notes, glossary, flashcards and unit sheets</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">The graphs and formulas to know, explained</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Interactive lessons</th><td class="pc-free">Unit 1, four in Unit 2, and graph skills lessons</td><td class="pc-prem">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="pc-free">15 a day</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="pc-free">Three</td><td class="pc-prem">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Full practice exams</th><td class="pc-free">One</td><td class="pc-prem">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="pc-free">Outline</td><td class="pc-prem">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem">By unit, topic and skill</td></tr><tr><th scope="row">Your progress, XP, streak and weak topics</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr></tbody></table></div>
-          <div class="pp-buy">
-            <p class="pp-note"><span data-pp-for="micro-2027">One pass, valid through 30 June 2027 whenever you buy it. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="micro-2027"></small></span></p>
-            <p class="pp-actions"><button type="button" class="btn-press pp-cta" data-premium-buy="micro-2027" data-premium-source="pricing-page">Unlock for <span data-pp-for="micro-2027"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></button> <a href="/microeconomics/">Start free</a></p>
-            <p class="pp-sure">Full refund within 7 days · Never renews · Secure checkout by Polar</p>
-            <p class="pp-msg" data-premium-msg role="status"></p>
-          </div>
-          <p class="pp-compare">For comparison: Fiveable is $79 a year (checked November 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>.</p>
-          
-          <p class="pp-terms"><a href="terms.html#premium">Fine print and terms</a></p>
-          </div>
-        </details>
+      <section class="pm-card pp-body" id="apmicro" data-path="/microeconomics/" aria-labelledby="pm-apmicro" data-premium-scope>
+        <div class="pm-cmp">
+          <div class="pm-cmp-h"><img src="assets/covers/thumb/apmicro.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-apmicro">AP® Microeconomics</h2></div>
+          <p class="pm-sub">What Premium adds to the free course</p>
+          <div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in AP® Microeconomics</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody><tr><th scope="row">Interactive lessons</th><td class="f">Unit 1, four in Unit 2, and graph skills lessons</td><td class="p">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="f">15 a day</td><td class="p">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="f">Three</td><td class="p">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="f">Not included</td><td class="p">Included</td></tr><tr><th scope="row">Full practice exams</th><td class="f">One</td><td class="p">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="f">Outline</td><td class="p">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="f">Not included</td><td class="p">By unit, topic and skill</td></tr></tbody></table></div>
+          <p class="pm-both"><b>Free in both:</b> notes, glossary, flashcards and unit sheets &middot; the graphs and formulas to know, explained &middot; your progress, XP, streak and weak topics. When a pass ends, these stay.</p>
+          <p class="pm-fine">For comparison: Fiveable is $79 a year (checked November 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>. <a href="terms.html#premium">Fine print and terms</a></p>
+        </div>
+        <div class="pm-buy">
+          <p class="pm-k" data-founding-until="2027-01-31">founding price</p>
+          <p class="pm-price"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></p>
+          <p class="pm-len"><span data-pp-for="micro-2027">One payment for the school year, through 30 June 2027. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="micro-2027"></small></span></p>
+          <button type="button" class="pm-go pp-cta" data-premium-buy="micro-2027" data-premium-source="pricing-page">Unlock AP® Microeconomics</button>
+          <p class="pp-msg" data-premium-msg role="status"></p>
+          <ul class="pm-trust"><li>Full refund within 7 days, from your Account page</li><li>Never renews, nothing to cancel</li><li>Secure checkout by Polar; tax shown before you pay</li></ul>
+          <p class="pm-free">Not yet? <a href="/microeconomics/">Keep studying free</a>: every note, and practice every day, with no account.</p>
+        </div>
+      </section>
 
-        <details class="pp-course" id="aphug" data-path="/human-geography/">
-          <summary><img class="pp-cover" src="assets/covers/thumb/aphug.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pp-aphug">AP® Human Geography</h2><span class="pp-from"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span><small class="pp-len">school year</small></span></summary>
-          <div class="pp-body" data-premium-scope>
-          <div class="table-wrap pc-wrap"><table class="pc-table"><caption class="sr-only">Free and Premium in AP® Human Geography</caption><thead><tr><th scope="col" class="pc-what">What you get</th><th scope="col" class="pc-free"><span class="pc-plan">Free</span><span class="pc-amt">$0</span></th><th scope="col" class="pc-prem"><span class="pc-plan">Premium</span><span class="pc-amt"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></th></tr></thead><tbody><tr><th scope="row">Notes, glossary, flashcards and unit sheets</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">The models to know, explained</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Interactive lessons</th><td class="pc-free">Skills, Unit 1 and 2.1 to 2.5</td><td class="pc-prem">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="pc-free">15 a day</td><td class="pc-prem">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="pc-free">Three</td><td class="pc-prem">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr><tr><th scope="row">Full practice exams</th><td class="pc-free">One</td><td class="pc-prem">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="pc-free">Outline</td><td class="pc-prem">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="pc-free"><svg class="pc-ic pc-ic--no" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10"/></svg><span class="sr-only">Not included</span></td><td class="pc-prem">By unit, topic and skill</td></tr><tr><th scope="row">Your progress, XP, streak and weak topics</th><td class="pc-free"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td><td class="pc-prem"><svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr-only">Included</span></td></tr></tbody></table></div>
-          <div class="pp-buy">
-            <p class="pp-note"><span data-pp-for="hug-2027">One pass, valid through 30 June 2027 whenever you buy it. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="hug-2027"></small></span></p>
-            <p class="pp-actions"><button type="button" class="btn-press pp-cta" data-premium-buy="hug-2027" data-premium-source="pricing-page">Unlock for <span data-pp-for="hug-2027"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></span></button> <a href="/human-geography/">Start free</a></p>
-            <p class="pp-sure">Full refund within 7 days · Never renews · Secure checkout by Polar</p>
-            <p class="pp-msg" data-premium-msg role="status"></p>
-          </div>
-          <p class="pp-compare">For comparison: UWorld is $99 to $169 and Fiveable is $79 a year (checked November 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>, <a href="https://collegeprep.uworld.com/ap/" rel="noopener">UWorld</a>.</p>
-          
-          <p class="pp-terms"><a href="terms.html#premium">Fine print and terms</a></p>
-          </div>
-        </details>
-    </div>
-  </section>
+      <section class="pm-card pp-body" id="aphug" data-path="/human-geography/" aria-labelledby="pm-aphug" data-premium-scope>
+        <div class="pm-cmp">
+          <div class="pm-cmp-h"><img src="assets/covers/thumb/aphug.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-aphug">AP® Human Geography</h2></div>
+          <p class="pm-sub">What Premium adds to the free course</p>
+          <div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in AP® Human Geography</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody><tr><th scope="row">Interactive lessons</th><td class="f">Skills, Unit 1 and 2.1 to 2.5</td><td class="p">Every unit</td></tr><tr><th scope="row">Practice and review questions</th><td class="f">15 a day</td><td class="p">Unlimited</td></tr><tr><th scope="row">Trainers</th><td class="f">Three</td><td class="p">Every trainer</td></tr><tr><th scope="row">Free-response questions and unit tests</th><td class="f">Not included</td><td class="p">Included</td></tr><tr><th scope="row">Full practice exams</th><td class="f">One</td><td class="p">Every one</td></tr><tr><th scope="row">Cram kit study plan</th><td class="f">Outline</td><td class="p">Fitted to your weakest units</td></tr><tr><th scope="row">Mastery dashboard</th><td class="f">Not included</td><td class="p">By unit, topic and skill</td></tr></tbody></table></div>
+          <p class="pm-both"><b>Free in both:</b> notes, glossary, flashcards and unit sheets &middot; the models to know, explained &middot; your progress, XP, streak and weak topics. When a pass ends, these stay.</p>
+          <p class="pm-fine">For comparison: UWorld is $99 to $169 and Fiveable is $79 a year (checked November 2026). Source: <a href="https://fiveable.me/pricing" rel="noopener">Fiveable</a>, <a href="https://collegeprep.uworld.com/ap/" rel="noopener">UWorld</a>. <a href="terms.html#premium">Fine print and terms</a></p>
+        </div>
+        <div class="pm-buy">
+          <p class="pm-k" data-founding-until="2027-01-31">founding price</p>
+          <p class="pm-price"><span data-founding-until="2027-01-31">$17.50</span><span data-founding-after="2027-01-31" hidden>$25</span></p>
+          <p class="pm-len"><span data-pp-for="hug-2027">One payment for the school year, through 30 June 2027. <span data-founding-until="2027-01-31">Founding price &middot; $25 from February 1, 2027</span><small class="pp-day" data-pass="hug-2027"></small></span></p>
+          <button type="button" class="pm-go pp-cta" data-premium-buy="hug-2027" data-premium-source="pricing-page">Unlock AP® Human Geography</button>
+          <p class="pp-msg" data-premium-msg role="status"></p>
+          <ul class="pm-trust"><li>Full refund within 7 days, from your Account page</li><li>Never renews, nothing to cancel</li><li>Secure checkout by Polar; tax shown before you pay</li></ul>
+          <p class="pm-free">Not yet? <a href="/human-geography/">Keep studying free</a>: every note, and practice every day, with no account.</p>
+        </div>
+      </section>
 
-  <section class="sp-faq pp-faq sp-sec" aria-labelledby="ppRules">
+      <section class="pm-card pp-body" id="genetics" data-path="/genetics/" aria-labelledby="pm-genetics" data-premium-scope>
+        <div class="pm-cmp">
+          <div class="pm-cmp-h"><img src="assets/covers/thumb/genetics.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-genetics">Genetics</h2></div>
+          <p class="pm-sub">What Premium adds to the free course</p>
+          <div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in Genetics</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody><tr><th scope="row">Interactive lessons</th><td class="f">First two chapters</td><td class="p">Every chapter</td></tr><tr><th scope="row">Practice and review questions</th><td class="f">15 a day</td><td class="p">Unlimited</td></tr><tr><th scope="row">Full exams</th><td class="f">One</td><td class="p">Unlimited</td></tr><tr><th scope="row">Written problems</th><td class="f">Not included</td><td class="p">Included</td></tr><tr><th scope="row">Interactive tools</th><td class="f">Two</td><td class="p">Every tool</td></tr><tr><th scope="row">Detailed dashboard analytics</th><td class="f">Not included</td><td class="p">Included</td></tr></tbody></table></div>
+          <p class="pm-both"><b>Free in both:</b> notes, glossary and flashcards &middot; your progress, XP, streak and weak topics. When a pass ends, these stay.</p>
+          <p class="pm-fine"><a href="terms.html#premium">Fine print and terms</a></p>
+        </div>
+        <div class="pm-buy">
+          <p class="pm-k" data-founding-until="2027-01-31">founding price</p>
+          <fieldset class="pp-switch pm-opts"><legend class="sr-only">Pass length</legend><label class="pm-opt"><input type="radio" name="pp-pass-genetics" value="genetics-semester" checked><span class="pm-ol"><b>Semester (5 months)</b></span><span class="pm-op"><span data-founding-until="2027-01-31">$20.30</span><span data-founding-after="2027-01-31" hidden>$29</span></span></label><label class="pm-opt"><input type="radio" name="pp-pass-genetics" value="genetics-year"><span class="pm-ol"><b>Full year</b></span><span class="pm-op"><span data-founding-until="2027-01-31">$34.30</span><span data-founding-after="2027-01-31" hidden>$49</span></span></label></fieldset>
+          <p class="pm-len"><span data-pp-for="genetics-semester">One payment for semester (5 months). <span data-founding-until="2027-01-31">Founding price &middot; $29 from February 1, 2027</span><small class="pp-day" data-pass="genetics-semester"></small></span><span data-pp-for="genetics-year" hidden>One payment for full year. <span data-founding-until="2027-01-31">Founding price &middot; $49 from February 1, 2027</span><small class="pp-day" data-pass="genetics-year"></small></span></p>
+          <button type="button" class="pm-go pp-cta" data-premium-buy="genetics-semester" data-premium-source="pricing-page">Unlock Genetics</button>
+          <p class="pp-msg" data-premium-msg role="status"></p>
+          <ul class="pm-trust"><li>Full refund within 7 days, from your Account page</li><li>Never renews, nothing to cancel</li><li>Secure checkout by Polar; tax shown before you pay</li></ul>
+          <p class="pm-free">Not yet? <a href="/genetics/">Keep studying free</a>: every note, and practice every day, with no account.</p>
+        </div>
+      </section>
+  </div>
+
+  <section class="sp-faq pp-faq" aria-labelledby="ppRules">
     <h2 class="sp-h2" id="ppRules">Questions <span>before you buy</span></h2>
     <div class="sp-qa pp-rules">
       <details class="sp-box"><summary>What stays free?</summary><p>All notes and textbook pages are free forever; interactive lessons are free in the early chapters; Premium adds unlimited practice, exams, every lesson and analytics.</p></details>
       <details class="sp-box"><summary>Is this a subscription?</summary><p>No. One payment, and the pass ends on its own. Prices are in US dollars; any sales tax or VAT is shown before you pay.</p></details>
       <details class="sp-box"><summary>Do I need an account?</summary><p>Only to buy, so the pass follows you to every device. Everything free works without one.</p></details>
-      <details class="sp-box"><summary>Can I get a refund?</summary><p>Yes, in full, within 7 days, from your <a href="account.html">Account</a> page. Once per account.</p></details>
+      <details class="sp-box"><summary>Can I get a refund?</summary><p>Yes, in full, within 7 days, from <a href="settings.html#prem">Settings</a>. Once per account.</p></details>
       <details class="sp-box"><summary>What happens when a pass ends?</summary><p>Your progress stays; only the Premium parts lock again. A second pass starts when the first one ends. A pass with an end date (AP® Biology, AP® Chemistry, AP® Physics 1, AP® Calculus AB, AP® Statistics, AP® Environmental Science, AP® Psychology, AP® Precalculus, AP® Calculus BC, AP® Macroeconomics, AP® Microeconomics and AP® Human Geography) runs through that date <a href="terms.html#fixed-date">whenever it is bought</a>.</p></details>
       <details class="sp-box"><summary>I&rsquo;m a teacher. Is there anything for my class?</summary><p>Yes: <a href="teach/">free teacher classes</a> for every course: AP&reg; Biology through AP&reg; Macroeconomics, EMT (NREMT), organic chemistry, and anatomy and physiology. Students join with a code and use the free plan; you assign work and see where each student struggles. For Premium for a whole class at a teacher discount, email hello@levlprep.com with your class size.</p></details>
       <details class="sp-box"><summary>I&rsquo;m under 18. Can I buy one?</summary><p>With a parent or guardian&rsquo;s permission; under 16, they should make the purchase.</p></details>
     </div>
     <p class="pp-faq-more">Every detail is in the <a href="terms.html#premium">terms</a>. Something else? Email <b>hello@levlprep.com</b>.</p>
   </section>
+  <p class="pm-teach"><span><b>Teaching a class?</b> Free teacher classes in every course; Premium for a whole class at a teacher discount.</span><a href="teach/">For teachers &rarr;</a></p>
 </div>
+</div>
+<div class="pm-mob" id="pmMob" aria-hidden="true"><span><b id="pmMobP"></b><small id="pmMobS"></small></span><button type="button" id="pmMobGo" tabindex="-1">Unlock</button></div>
 <div class="xshell narrow">
   <footer>
     <p class="tm-note">AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this site.</p>
@@ -910,24 +1004,44 @@
 </div>
 
 <script>
-// Open the course the visitor came from: ?course= (a key or its folder), a
-// #key link, or the course page that linked here. With none, all stay folded.
+// One course at a time (owner 2026-12-12): ?course= (a key or its folder), a #key link, the course page that
+// linked here, else the course with the most XP on this device, else the first. The chips switch it.
 (function(){
-  var list = [].slice.call(document.querySelectorAll('details.pp-course'));
-  var want = null, q = null, ref = '';
-  try { q = new URLSearchParams(location.search).get('course'); } catch(e){}
-  var h = location.hash.replace('#', '');
-  try { var r = new URL(document.referrer); if(r.origin === location.origin) ref = r.pathname; } catch(e){}
-  list.forEach(function(d){
-    var path = d.getAttribute('data-path'), folder = path.split('/').join('');
-    if(!want && q && (q === d.id || q === folder)) want = d;
-  });
-  if(!want && h) want = document.getElementById(h);
-  if(!want && ref) list.forEach(function(d){ if(!want && ref.indexOf(d.getAttribute('data-path')) === 0) want = d; });
-  if(want && want.tagName === 'DETAILS'){
-    want.open = true;
-    if(want !== list[0] || h) want.scrollIntoView({ block: 'start' });
+  var cards = [].slice.call(document.querySelectorAll('.pm-card')), chips = [].slice.call(document.querySelectorAll('[data-pick]'));
+  if(!cards.length) return;
+  document.documentElement.classList.add('pm-js');
+  function byKey(k){ return k && document.getElementById(k); }
+  function pick(card, scroll){
+    cards.forEach(function(c){ c.classList.toggle('on', c === card); });
+    chips.forEach(function(a){ a.setAttribute('aria-current', a.getAttribute('data-pick') === card.id ? 'true' : 'false'); });
+    if(scroll) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    mob();
   }
+  var want = null, q = null, ref = '', h = location.hash.replace('#', '');
+  try { q = new URLSearchParams(location.search).get('course'); } catch(e){}
+  try { var r = new URL(document.referrer); if(r.origin === location.origin) ref = r.pathname; } catch(e){}
+  cards.forEach(function(c){ var folder = c.getAttribute('data-path').split('/').join(''); if(!want && q && (q === c.id || q === folder)) want = c; });
+  if(!want && h && byKey(h) && byKey(h).classList.contains('pm-card')) want = byKey(h);
+  if(!want && ref) cards.forEach(function(c){ if(!want && ref.indexOf(c.getAttribute('data-path')) === 0) want = c; });
+  if(!want){ try { var xp = JSON.parse(localStorage.getItem('hub_xp_v1') || 'null'), best = 0; if(xp && xp.subjects) cards.forEach(function(c){ var n = +xp.subjects[c.id] || 0; if(n > best){ best = n; want = c; } }); if(want) document.getElementById('pmPickK').textContent = 'Your course · the one you study most'; } catch(e){} }
+  pick(want || cards[0], false);
+  chips.forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); var c = byKey(a.getAttribute('data-pick')); if(c){ pick(c, false); try { history.replaceState(null, '', '#' + c.id); } catch(x){} } }); });
+  // Phone: the price and Unlock stay at the bottom until the buy column is on screen.
+  var bar = document.getElementById('pmMob'), seen = false;
+  function on(){ return cards.filter(function(c){ return c.classList.contains('on'); })[0]; }
+  function mob(){
+    var c = on(); if(!bar || !c) return;
+    var price = c.querySelector('.pm-opt input:checked'), pr = price ? price.closest('.pm-opt').querySelector('.pm-op') : c.querySelector('.pm-price');
+    document.getElementById('pmMobP').textContent = pr ? [].filter.call(pr.querySelectorAll('span'), function(s){ return !s.hidden; }).map(function(s){ return s.textContent; })[0] || pr.textContent : '';
+    document.getElementById('pmMobS').textContent = c.querySelector('h2').textContent + ' · never renews';
+    bar.classList.toggle('on', !seen);
+  }
+  document.getElementById('pmMobGo').addEventListener('click', function(){ var c = on(); var b = c && c.querySelector('[data-premium-buy]'); if(b) b.click(); });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ seen = es.some(function(e){ return e.isIntersecting && e.target.closest('.pm-card').classList.contains('on'); }); mob(); });
+    cards.forEach(function(c){ io.observe(c.querySelector('.pm-buy')); });
+  }
+  document.addEventListener('change', function(e){ if(e.target && /^pp-pass-/.test(e.target.name || '')) setTimeout(mob, 0); });
 })();
 </script>
 <script>

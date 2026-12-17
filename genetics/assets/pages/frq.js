@@ -1,0 +1,197 @@
+/* Genetics free-response practice (docs/apbio-spec.md section 1, "FRQ
+   practice, all 6 types"). Two jobs, by where it runs:
+
+   frq.html             the list, filtered by type and unit, each with your
+                        best self-score; every question links to its page.
+   frq/<id>.html        one question (the page, its prompt and data are
+                        static HTML from scripts/build-genetics.mjs, printable
+                        with lined space). This script adds the workspace:
+                        write (a textarea per part, saved on this device
+                        only), reveal the rubric, check each point you
+                        earned, read the full-credit sample, save the score.
+                        A checkbox prints the rubric on a separate page.
+
+   Premium: an FRQ in a locked unit (GenCore.locked) keeps its prompt and
+   printable sheet; the workspace shows the Premium card instead. The
+   optional AI grader ("Grade my answer", ../../assets/course/frq-grader.js,
+   docs/frq-grader.md) sits beside the self-score and never replaces it. Shared code: pages/frq-kit.js (window.GenFrq). */
+(function(){
+  var BASE = window.GenBase || '';
+  var app = document.getElementById('app');
+  if(!app) return;
+  var Core = window.GenCore;
+  var CUR = window.GenCurriculum || { units: [], topics: [] };
+  var UNIT = {}; CUR.units.forEach(function(u){ UNIT[u.id] = u; });
+  var TOPIC = {}; CUR.topics.forEach(function(t){ TOPIC[t.id] = t; });
+  function plural(n, w, ws){ return n + ' ' + (n === 1 ? w : (ws || w + 's')); }
+  function unitName(u){ var c = UNIT[u]; return c ? (c.part === 'course' ? 'Chapter ' + c.n : c.title) : u; }
+
+  function kit(){
+    if(window.GenFrq) return Promise.resolve(window.GenFrq);
+    return new Promise(function(res, rej){
+      var s = document.createElement('script');
+      s.src = BASE + 'assets/pages/frq-kit.js';
+      s.onload = function(){ window.GenFrq ? res(window.GenFrq) : rej(); };
+      s.onerror = rej;
+      document.head.appendChild(s);
+    });
+  }
+
+  /* The shared grader component (one small file for all six courses). Its
+     own ENABLED switch decides whether anything shows: off until launch. */
+  function grader(done){
+    var G = window.LevlFrqGrader;
+    if(G){ if(G.enabled()) done(G); return; }
+    var s = document.createElement('script');
+    s.src = BASE + '../assets/course/frq-grader.js';
+    s.onload = function(){ if(window.LevlFrqGrader && window.LevlFrqGrader.enabled()) done(window.LevlFrqGrader); };
+    document.head.appendChild(s);
+  }
+
+  /* The score card under the rubric once the score is saved (docs/score-card.md; the shared loader
+     ../assets/course/card-loader.js brings study.js and study.css). Next goes to the first question after this
+     one not yet scored, else the list. */
+  function scoreCard(K, f, box, after, topic){
+    var host = box.querySelector('.fq-card');
+    if(!host){ host = document.createElement('div'); host.className = 'fq-card'; after.insertAdjacentElement('afterend', host); }
+    var all = { href: BASE + 'frq.html', label: 'All written problems' };
+    function draw(next){
+      window.LevlCard.frq({ host: host, f: f, box: box, course: 'genetics', href: topic ? BASE + 'notes/' + topic + '.html' : '',
+        step: next ? { href: BASE + 'frq/' + next.id + '.html', label: 'Next question' } : all, also: next ? [all] : [] });
+    }
+    function go(){
+      K.index(BASE).then(function(list){
+        var sc = K.scores(), i = list.findIndex(function(x){ return x.id === f.id; });
+        var rest = list.slice(i + 1).concat(list.slice(0, Math.max(0, i)));
+        draw(rest.filter(function(x){ return !sc[x.id]; })[0] || null);
+      }).catch(function(){ draw(null); });
+    }
+    if(window.LevlCard){ go(); return; }
+    var s = document.createElement('script');
+    s.src = BASE + '../assets/course/card-loader.js';
+    s.onload = function(){ if(window.LevlCard) go(); };
+    document.head.appendChild(s);
+  }
+
+  /* -------------------------------------------------------------- list */
+  /* Grouped by chapter, one plain row per problem. The chapter filter appears once two chapters have problems. */
+  var filter = { unit: '' };
+  function list(K){
+    var esc = K.esc;
+    app.innerHTML = '<p class="gen-small">Loading the problems…</p>';
+    K.index(BASE).then(function(all){
+      if(!all.length){ app.innerHTML = '<p>No written problems are published yet. Meanwhile, read the <a href="' + BASE + 'learn.html">free notes</a>.</p>'; return; }
+      var p = new URLSearchParams(location.search), want = p.get('chapter') || p.get('unit');
+      if(UNIT[want]) filter.unit = want;
+      function inUnit(f){ return !filter.unit || f.units.indexOf(filter.unit) > -1; }
+      /* ?go=1 from the Practice panel and the path (docs/course-redesign-r4.md decision 5): straight to the first matching problem not yet scored. */
+      if(p.get('go') === '1'){
+        var sc0 = K.scores(), pool = all.filter(inUnit);
+        var first = pool.filter(function(f){ return !sc0[f.id]; })[0] || pool[0];
+        if(first){ location.replace(BASE + 'frq/' + first.id + '.html'); return; }
+      }
+      function at(u){ return CUR.units.findIndex(function(x){ return x.id === u; }); }
+      var units = []; all.forEach(function(f){ f.units.forEach(function(u){ if(units.indexOf(u) < 0) units.push(u); }); });
+      units.sort(function(a, b){ return at(a) - at(b); });
+      function opt(v, label, cur){ return '<option value="' + esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + esc(label) + '</option>'; }
+      app.innerHTML = (units.length > 1 ? '<form class="gen-fq-filters" aria-label="Filter written problems">' +
+        '<label class="gen-pr-field"><span>Chapter</span><select id="gen-fq-unit">' + opt('', 'Every chapter', filter.unit) + units.map(function(u){ return opt(u, unitName(u) + (UNIT[u] ? ': ' + UNIT[u].title : ''), filter.unit); }).join('') + '</select></label></form>' : '') +
+        '<p class="gen-small" id="gen-fq-count" role="status" aria-live="polite"></p><ul class="gen-fq-list fq-groups"></ul>';
+      function paint(){
+        var sc = K.scores(), shown = all.filter(inUnit);
+        app.querySelector('#gen-fq-count').textContent = plural(shown.length, 'problem') + (filter.unit ? ' in this chapter.' : '.');
+        app.querySelector('.gen-fq-list').innerHTML = units.map(function(u){
+          var qs = shown.filter(function(f){ return f.units[f.units.length - 1] === u; });
+          if(!qs.length) return '';
+          return '<li class="fq-group"><h2 class="fq-gh">' + esc(UNIT[u] ? UNIT[u].title : unitName(u)) + ' <small>' + esc(unitName(u)) + '</small></h2><ul>' + qs.map(function(f){
+            var s = sc[f.id];
+            return '<li><a class="fq-row" href="' + BASE + 'frq/' + f.id + '.html"><b>' + esc(f.title) + '</b><span>' + plural(f.points, 'point') + (f.placeholder ? ' &middot; not yet checked' : '') +
+              (s ? ' &middot; your best ' + s.best + '/' + s.of : '') + '</span></a></li>';
+          }).join('') + '</ul></li>';
+        }).join('');
+        try{ history.replaceState(null, '', location.pathname + (filter.unit ? '?unit=' + filter.unit : '')); }catch(e){}
+      }
+      var form = app.querySelector('form');
+      if(form) form.addEventListener('change', function(e){ filter.unit = e.target.value; paint(); });
+      paint();
+    }).catch(function(){ app.innerHTML = '<p>The questions did not load. Check your connection and reload.</p>'; });
+  }
+
+  /* --------------------------------------------------------- one FRQ */
+  function one(K, id){
+    var unit = app.getAttribute('data-unit'), topic = app.getAttribute('data-topic');
+    var locked = Core && Core.locked && Core.locked(unit, topic);
+    if(locked){ app.innerHTML = Core.gate('exams', 'frq', topic) || ''; return; }
+    app.innerHTML = '<p class="gen-small">Loading…</p>';
+    K.load(BASE, id).then(function(f){
+      var saved = K.scores()[id];
+      app.innerHTML = '<section class="gen-fq-work" aria-labelledby="gen-fq-w-h">' +
+        '<h2 id="gen-fq-w-h">Write your answer</h2>' +
+        '<p class="gen-small">Your answers save on this device as you type. They are never sent anywhere.</p>' +
+        '<div class="gen-fq-write">' + f.parts.map(function(p, i){
+          var tid = 'fqw-' + p.label;
+          return '<div class="gen-fq-part"><label class="gen-fq-alabel" for="' + tid + '">Part (' + K.esc(p.label) + '), ' + plural(p.points, 'point') + '</label>' +
+            '<textarea id="' + tid + '" class="gen-fq-answer" rows="' + Math.min(10, 3 + p.points * 2) + '" data-part="' + K.esc(p.label) + '">' + K.esc(K.draft(id)[p.label] || '') + '</textarea></div>';
+        }).join('') + '</div>' +
+        '<div class="gen-pr-actions"><button type="button" class="btn-press" data-act="reveal">Show the rubric and score yourself</button></div>' +
+        '<div class="gen-fq-ai"></div>' +
+        '<div class="gen-fq-scorebox" hidden></div>' +
+        '<label class="gen-ex-check gen-fq-printopt"><input type="checkbox" id="gen-fq-printrub"> <span>When I print, add the rubric and sample answers on a separate page</span></label>' +
+        (saved ? '<p class="gen-small">Last saved self-score: ' + saved.got + ' of ' + saved.of + ' (best ' + saved.best + ').</p>' : '') +
+      '</section>';
+      app.querySelectorAll('.gen-fq-answer').forEach(function(t){
+        var timer = 0;
+        t.addEventListener('input', function(){ clearTimeout(timer); timer = setTimeout(function(){ K.saveDraft(id, t.getAttribute('data-part'), t.value); }, 300); });
+      });
+      var box = app.querySelector('.gen-fq-scorebox');
+      var revealBtn = app.querySelector('[data-act="reveal"]');
+      revealBtn.addEventListener('click', function(){
+        this.hidden = true;
+        box.hidden = false;
+        box.innerHTML = '<h2 id="gen-fq-r-h" tabindex="-1">Score yourself, point by point</h2>' +
+          '<p class="gen-small">Check a point only if your answer says it, in your own words. The sample under each part is one full-credit answer, not the only one.</p>' +
+          K.rubricHtml(f) +
+          '<p class="gen-fq-total" role="status" aria-live="polite"></p>' +
+          '<div class="gen-pr-actions"><button type="button" class="btn-press" data-act="save">Save my score</button><a class="btn-outline" href="' + BASE + 'frq.html">More written problems</a></div>';
+        function total(){ var s = K.score(box); box.querySelector('.gen-fq-total').textContent = 'Your score: ' + s.got + ' of ' + s.of + ' points.'; return s; }
+        box.addEventListener('change', total);
+        total();
+        box.querySelector('[data-act="save"]').addEventListener('click', function(){
+          var s = total();
+          K.saveScore(id, { got: s.got, of: s.of, parts: s.parts, title: f.title, type: f.type, units: f.units });
+          if(Core) Core.event('genetics-frq-score', { frq: id, got: s.got, of: s.of });
+          this.textContent = 'Saved';
+          this.disabled = true;
+          var more = this.parentNode.querySelector('a.btn-outline'); if(more) more.hidden = true;
+          scoreCard(K, f, box, this.parentNode, topic);
+        });
+        box.querySelector('#gen-fq-r-h').focus();
+      });
+      /* The AI grader beside the self-score (off until launch; the Worker
+         checks Premium, the sign-in and the daily cap). reveal() opens the
+         self-score box, so the rubric is always one tap away. */
+      grader(function(G){
+        G.mount(app.querySelector('.gen-fq-ai'), {
+          course: 'genetics', f: f,
+          answers: function(){ var a = {}; app.querySelectorAll('.gen-fq-answer').forEach(function(t){ a[t.getAttribute('data-part')] = t.value; }); return a; },
+          reveal: function(){ if(box.hidden) revealBtn.click(); return box; }
+        });
+      });
+      // Print the rubric on its own page only when asked.
+      window.addEventListener('beforeprint', function(){
+        var old = document.querySelector('.gen-frq-rubric-print'); if(old) old.remove();
+        if(!(document.getElementById('gen-fq-printrub') || {}).checked) return;
+        var sec = document.createElement('section');
+        sec.className = 'gen-frq-rubric-print';
+        sec.innerHTML = '<h2>Rubric and sample answers: ' + K.esc(f.title) + '</h2>' + K.rubricHtml(f, { readonly: true }).replace(/<input [^>]*>/g, '<span class="gen-bk-box" aria-hidden="true"></span>');
+        document.querySelector('.gen-frq').appendChild(sec);
+      });
+      window.addEventListener('afterprint', function(){ var old = document.querySelector('.gen-frq-rubric-print'); if(old) old.remove(); });
+    }).catch(function(){ app.innerHTML = '<p>The rubric did not load. Check your connection and reload; the question above still prints.</p>'; });
+  }
+
+  kit().then(function(K){
+    var id = app.getAttribute('data-frq');
+    if(id) one(K, id); else list(K);
+  }, function(){ app.innerHTML = '<p>This page did not load fully. Reload to try again.</p>'; });
+})();

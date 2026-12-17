@@ -1,0 +1,72 @@
+{
+ "topic": "two-gene-crosses",
+ "hook": "Mendel crossed round yellow peas with wrinkled green ones. In the F<sub>2</sub> he got the two kinds he started with and two he had never planted: round green and wrinkled yellow. The counts were 315, 108, 101 and 32. There is a simple idea behind those four numbers, and you already know half of it.",
+ "prereq": [
+  {
+   "q": "What fraction of the offspring of <i>Rr</i> × <i>Rr</i> show the dominant phenotype?",
+   "options": [
+    "3/4",
+    "1/2",
+    "1/4"
+   ],
+   "correct": 0,
+   "why": "1/4 are <i>RR</i> and 1/2 are <i>Rr</i>, and both look dominant.",
+   "review": "one-gene-crosses"
+  },
+  {
+   "q": "What does a testcross of a heterozygote give?",
+   "options": [
+    "1 dominant : 1 recessive",
+    "3 dominant : 1 recessive",
+    "All dominant"
+   ],
+   "correct": 0,
+   "why": "Half its gametes carry each allele, and the partner adds only a recessive one.",
+   "review": "testcrosses"
+  }
+ ],
+ "figure": {
+  "figure": "two-gene-crosses-alignments",
+  "caption": "Two pairs of homologs can line up in two ways. Both are equally likely, so the four kinds of gamete are equally common."
+ },
+ "chain": [
+  {
+   "cause": "Each pair of homologs lines up on its own in metaphase I",
+   "effect": "<i>A</i> goes with <i>B</i> in half the meioses and with <i>b</i> in the other half"
+  },
+  {
+   "cause": "An <i>Aa Bb</i> parent makes <i>AB</i>, <i>Ab</i>, <i>aB</i> and <i>ab</i> gametes, 1/4 each",
+   "effect": "the two genes are passed on independently"
+  },
+  {
+   "cause": "Each gene gives 3:1 on its own",
+   "effect": "together they give (3:1) × (3:1)"
+  },
+  {
+   "cause": "3/4 × 3/4, 3/4 × 1/4, 1/4 × 3/4 and 1/4 × 1/4",
+   "effect": "the phenotypes are 9:3:3:1"
+  }
+ ],
+ "ideas": [
+  "<b>Independent assortment:</b> alleles of genes on different chromosomes go into gametes independently of each other.",
+  "9:3:3:1 is two 3:1 ratios multiplied. Build it whenever you need it.",
+  "To predict: do each gene alone, then multiply the two fractions.",
+  "To work backward: add up the classes to see one gene at a time, then combine the genotypes.",
+  "Know the two-gene testcross too: <i>Aa Bb</i> × <i>aa bb</i> gives 1:1:1:1."
+ ],
+ "misconception": {
+  "wrong": "Any two parents that both look dominant for two traits give 9:3:3:1.",
+  "right": "Only <i>Aa Bb</i> × <i>Aa Bb</i> does. <i>AA Bb</i> × <i>Aa Bb</i> looks the same from outside and gives 3:1 for <i>B</i> with no recessive <i>a</i> offspring at all."
+ },
+ "check": [
+  "gen-two-gene-crosses-1",
+  "gen-two-gene-crosses-2",
+  "gen-two-gene-crosses-4",
+  "gen-two-gene-crosses-5",
+  "gen-two-gene-crosses-6",
+  "gen-two-gene-crosses-7",
+  "gen-two-gene-crosses-8",
+  "gen-two-gene-crosses-17"
+ ],
+ "summary": "Homolog pairs line up independently, so a plant heterozygous for two genes on different chromosomes makes four kinds of gametes, 1/4 each. Crossing two such plants gives 9:3:3:1, which is (3:1) times (3:1). Handle every two-gene problem one gene at a time, then multiply."
+}

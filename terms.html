@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{if(localStorage.getItem("nremt_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -69,7 +69,7 @@
     <h1>Study material, <span>not medical advice.</span></h1>
     <p class="hand">short terms, and the first one matters most</p>
     <p class="lede">All notes and textbook pages are free forever; interactive lessons are free in the early chapters; Premium adds unlimited practice, exams, every lesson and analytics. Premium is a one-time pass (see <a href="premium.html">Free vs Premium</a>). The terms are short. The one that matters is the first: this is material for studying, written to help you pass an exam and understand the material behind it. It is not medical advice, it is not a certification, and it does not replace an accredited course, a licensed instructor, or the protocols you actually work under.</p>
-    <p class="updated">Last updated 17 November 2026</p>
+    <p class="updated">Last updated 14 December 2026</p>
     </div>
     <p class="sp-aside">Found something wrong?<br><a href="mailto:hello@levlprep.com">hello@levlprep.com</a></p>
   </div>

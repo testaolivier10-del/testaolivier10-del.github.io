@@ -1,0 +1,72 @@
+{
+ "topic": "polyploidy",
+ "hook": "A seedless watermelon is not a mutant with broken seeds. It is a plant with three sets of chromosomes, and three cannot be divided by two. The same arithmetic explains why bananas have no seeds, why most hybrids between species are sterile, and how bread wheat came to be.",
+ "prereq": [
+  {
+   "q": "A diploid species has 2<i>n</i> = 22. How many chromosomes are in one set?",
+   "options": [
+    "11",
+    "22",
+    "44"
+   ],
+   "correct": 0,
+   "why": "A diploid has two sets, so one set is half of 22.",
+   "review": "ploidy-homologs"
+  },
+  {
+   "q": "What is a trisomic plant?",
+   "options": [
+    "2<i>n</i> + 1: one extra chromosome",
+    "Three full sets of chromosomes",
+    "2<i>n</i> − 1: one missing chromosome"
+   ],
+   "correct": 0,
+   "why": "Trisomy is three copies of one chromosome. Whole extra sets are the subject of this topic.",
+   "review": "aneuploidy-nondisjunction"
+  }
+ ],
+ "figure": {
+  "figure": "polyploidy-triploid",
+  "caption": "Three copies of each chromosome cannot be shared evenly. The more kinds of chromosome, the rarer a balanced gamete."
+ },
+ "chain": [
+  {
+   "cause": "A plant has three sets of chromosomes",
+   "effect": "each trio must split two and one in meiosis I"
+  },
+  {
+   "cause": "Each trio splits at random",
+   "effect": "most gametes get two of some chromosomes and one of others"
+  },
+  {
+   "cause": "Gametes have genes in the wrong proportions",
+   "effect": "few work, and the plant sets almost no seed"
+  },
+  {
+   "cause": "The sets double, so every chromosome has a partner",
+   "effect": "pairs form again and the plant is fertile"
+  }
+ ],
+ "ideas": [
+  "<b>Polyploid:</b> more than two full sets. 3<i>x</i> is triploid, 4<i>x</i> is tetraploid. Use <i>x</i> for one set and <i>n</i> for a gamete.",
+  "<b>Even</b> numbers of sets are usually fertile. <b>Odd</b> numbers are usually sterile.",
+  "<b>Autopolyploid:</b> all sets from one species. <b>Allopolyploid:</b> sets from different species.",
+  "A hybrid <i>AB</i> is sterile for lack of partners. Doubled to <i>AABB</i>, it is fertile.",
+  "An <i>AAaa</i> tetraploid makes 1 <i>AA</i> : 4 <i>Aa</i> : 1 <i>aa</i> gametes and gives 35 : 1 when selfed."
+ ],
+ "misconception": {
+  "wrong": "A triploid is sterile because it has too many genes.",
+  "right": "It can grow very well. It is sterile because three homologs cannot be divided evenly, so its gametes are unbalanced. A tetraploid has even more genes and is often fertile."
+ },
+ "check": [
+  "gen-polyploidy-1",
+  "gen-polyploidy-2",
+  "gen-polyploidy-3",
+  "gen-polyploidy-4",
+  "gen-polyploidy-5",
+  "gen-polyploidy-6",
+  "gen-polyploidy-14",
+  "gen-polyploidy-18"
+ ],
+ "summary": "Polyploids have whole extra sets of chromosomes. An even number of sets allows pairing and usually fertility, and an odd number gives unbalanced gametes and few seeds. Autopolyploids get their sets from one species. Allopolyploids start as a hybrid whose chromosomes lack partners and become fertile when the sets double, which can make a new species in a few generations."
+}

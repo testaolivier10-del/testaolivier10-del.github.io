@@ -1,0 +1,811 @@
+{
+ "stimuli": {
+  "genetic-code-s1": {
+   "kind": "text",
+   "title": "A very small gene",
+   "source": "Invented sequence for practice",
+   "passage": "An mRNA is transcribed from this whole piece of DNA, and it codes for a protein of 8 amino acids. The piece is shown in two blocks: the second continues the first.<span role=\"group\" tabindex=\"0\" aria-label=\"Double-stranded DNA in two blocks\" style=\"display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace\">5′-TGAGCCTAGT TCTCTAAGCA\n3′-ACTCGGATCA AGAGATTCGT\n\n   CTTAAAGTGC ATTCGGACT-3′\n   GAATTTCACG TAAGCCTGA-5′</span>",
+   "html": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"Codon table\"><table class=\"gen-data\"><caption>The genetic code: mRNA codons, read 5′ to 3′</caption><thead><tr><th scope=\"col\">1st base</th><th scope=\"col\">2nd: U</th><th scope=\"col\">2nd: C</th><th scope=\"col\">2nd: A</th><th scope=\"col\">2nd: G</th></tr></thead><tbody><tr><th scope=\"row\">U</th><td style=\"white-space:nowrap\">UUU Phe<br>UUC Phe<br>UUA Leu<br>UUG Leu</td><td style=\"white-space:nowrap\">UCU Ser<br>UCC Ser<br>UCA Ser<br>UCG Ser</td><td style=\"white-space:nowrap\">UAU Tyr<br>UAC Tyr<br>UAA Stop<br>UAG Stop</td><td style=\"white-space:nowrap\">UGU Cys<br>UGC Cys<br>UGA Stop<br>UGG Trp</td></tr><tr><th scope=\"row\">C</th><td style=\"white-space:nowrap\">CUU Leu<br>CUC Leu<br>CUA Leu<br>CUG Leu</td><td style=\"white-space:nowrap\">CCU Pro<br>CCC Pro<br>CCA Pro<br>CCG Pro</td><td style=\"white-space:nowrap\">CAU His<br>CAC His<br>CAA Gln<br>CAG Gln</td><td style=\"white-space:nowrap\">CGU Arg<br>CGC Arg<br>CGA Arg<br>CGG Arg</td></tr><tr><th scope=\"row\">A</th><td style=\"white-space:nowrap\">AUU Ile<br>AUC Ile<br>AUA Ile<br>AUG Met</td><td style=\"white-space:nowrap\">ACU Thr<br>ACC Thr<br>ACA Thr<br>ACG Thr</td><td style=\"white-space:nowrap\">AAU Asn<br>AAC Asn<br>AAA Lys<br>AAG Lys</td><td style=\"white-space:nowrap\">AGU Ser<br>AGC Ser<br>AGA Arg<br>AGG Arg</td></tr><tr><th scope=\"row\">G</th><td style=\"white-space:nowrap\">GUU Val<br>GUC Val<br>GUA Val<br>GUG Val</td><td style=\"white-space:nowrap\">GCU Ala<br>GCC Ala<br>GCA Ala<br>GCG Ala</td><td style=\"white-space:nowrap\">GAU Asp<br>GAC Asp<br>GAA Glu<br>GAG Glu</td><td style=\"white-space:nowrap\">GGU Gly<br>GGC Gly<br>GGA Gly<br>GGG Gly</td></tr></tbody></table></div>"
+  },
+  "genetic-code-s2": {
+   "kind": "quantitative",
+   "title": "Protein from a random RNA",
+   "invented": true,
+   "text": "RNA was made by an enzyme that joins nucleotides at random, from a mix of 5 parts U to 1 part A. The RNA was added to a cell extract that can make protein from any RNA, with or without a start codon. Imagine that the genetic code is not yet known.",
+   "table": {
+    "caption": "Amino acids built into protein (invented data for practice)",
+    "cols": [
+     "Amino acid",
+     "Amount (Phe = 100)"
+    ],
+    "rows": [
+     [
+      "Phe",
+      "100"
+     ],
+     [
+      "Ile",
+      "24"
+     ],
+     [
+      "Leu",
+      "20"
+     ],
+     [
+      "Tyr",
+      "20"
+     ],
+     [
+      "Asn",
+      "4"
+     ],
+     [
+      "Lys",
+      "0.8"
+     ]
+    ]
+   }
+  },
+  "genetic-code-s3": {
+   "kind": "quantitative",
+   "title": "Protein from repeating RNAs",
+   "invented": true,
+   "text": "Five RNAs with a known repeat were added to the same kind of cell extract, where reading can start at any base. Imagine again that the code is unknown, except that RNA is read 5′ to 3′ and a codon has three bases. Proteins are written in the order in which they are made.",
+   "table": {
+    "caption": "Proteins made from five RNAs (worked out from the real code)",
+    "cols": [
+     "RNA",
+     "Repeated unit",
+     "Proteins found"
+    ],
+    "rows": [
+     [
+      "1",
+      "GU",
+      "one kind: Val-Cys-Val-Cys…"
+     ],
+     [
+      "2",
+      "AACG",
+      "one kind: Asn-Glu-Arg-Thr, repeated"
+     ],
+     [
+      "3",
+      "CAA",
+      "three kinds: all Gln, all Asn, all Thr"
+     ],
+     [
+      "4",
+      "GAA",
+      "three kinds: all Glu, all Lys, all Arg"
+     ],
+     [
+      "5",
+      "GAU",
+      "two kinds: all Asp, all Met"
+     ]
+    ]
+   }
+  },
+  "genetic-code-s4": {
+   "kind": "quantitative",
+   "title": "Adding and removing single base pairs",
+   "invented": true,
+   "text": "A phage gene tolerates many changes near its start, where the exact amino acids matter little. Strains were built with one base pair added (+) or removed (−) at places in this region. The design follows a famous study by Crick and others (1961), with made-up strains.",
+   "table": {
+    "caption": "Does the gene still work? (invented data for practice)",
+    "cols": [
+     "Strain",
+     "Changes",
+     "Distance between them",
+     "Gene works?"
+    ],
+    "rows": [
+     [
+      "1",
+      "+",
+      "",
+      "no"
+     ],
+     [
+      "2",
+      "−",
+      "",
+      "no"
+     ],
+     [
+      "3",
+      "+ −",
+      "about 25 bp",
+      "yes"
+     ],
+     [
+      "4",
+      "+ +",
+      "about 10 bp",
+      "no"
+     ],
+     [
+      "5",
+      "+ + +",
+      "about 10 bp",
+      "yes"
+     ],
+     [
+      "6",
+      "+ −",
+      "about 400 bp",
+      "no"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-genetic-code-1",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "genetic-code-s1",
+   "q": "Which strand is the template for the mRNA?",
+   "options": [
+    "The top strand, since the bottom one, read 5′ to 3′, has ATG and then a long open stretch",
+    "The bottom strand, since the top one, read 5′ to 3′, has ATG and then a long open stretch",
+    "The top strand, since the template runs 5′ to 3′ from left to right",
+    "The bottom strand, since the template is usually drawn below the coding strand"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Read the bottom strand from its 5′ end, on the right: AGTCCGA ATG CAC TTT AAG TGC TTA GAG AAC TAG. That is the coding strand, so the top strand is the template.",
+    "options": [
+     "Right: the coding strand reads like the mRNA: start codon, seven more codons, stop codon.",
+     "Read the top strand from the left: there is no ATG in it at all.",
+     "Each piece of DNA has one strand drawn that way. It says nothing about which is the template.",
+     "The drawing is a choice. Check each strand, read from its own 5′ end."
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-2",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "genetic-code-s1",
+   "q": "What is the protein?",
+   "options": [
+    "Met-His-Phe-Lys-Cys-Leu-Glu-Asn-Ala",
+    "Asn-Glu-Leu-Cys-Lys-Phe-His-Met",
+    "Ser-Pro-Asn-Ala-Leu",
+    "Met-His-Phe-Lys-Cys-Leu-Glu-Asn"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "mRNA: 5′-AGUCCGA AUG CAC UUU AAG UGC UUA GAG AAC UAG GCUCA-3′. The stop codon adds no amino acid, so there are eight.",
+    "options": [
+     "UAG is a stop codon. Reading ends there, and the GCU after it is not used.",
+     "This is backward. The mRNA is read 5′ to 3′, so Met comes first.",
+     "This reads from the first base of the mRNA. The frame is set by the start codon, not by the 5′ end.",
+     "Right: reading starts at AUG and goes on three bases at a time to the stop codon UAG."
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-3",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "genetic-code-s1",
+   "q": "A mutation changes one base pair so that the fourth codon of the mRNA, AAG, becomes UAG. What do the cells make from this gene?",
+   "options": [
+    "An mRNA of normal length and a protein of 7 amino acids",
+    "An mRNA that ends at UAG and a protein of 3 amino acids",
+    "An mRNA of normal length and a protein of 3 amino acids",
+    "An mRNA that lacks the codon UAG and a protein of 7 amino acids"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Start and stop codons act in translation. The mRNA is as long as before, and the protein is Met-His-Phe.",
+    "options": [
+     "Reading does not skip a stop codon and go on. It ends.",
+     "A stop codon is a signal in translation. Transcription goes on to the terminator.",
+     "Right: RNA polymerase copies UAG like any other three bases. Translation ends there.",
+     "The base was changed, not removed, so the mRNA has the same number of bases."
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-4",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "genetic-code-s1",
+   "q": "Which of these single changes in the mRNA leaves the protein as it was?",
+   "options": [
+    "AAC to AAA in codon 8",
+    "UUU to UUA in codon 3",
+    "UGC to UGG in codon 5",
+    "CAC to CAU in codon 2"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The code is degenerate, mostly in the third base. That does not make every change of a third base harmless. Look each one up.",
+    "options": [
+     "AAC is Asn and AAA is Lys.",
+     "UUU is Phe and UUA is Leu.",
+     "UGC is Cys and UGG is Trp.",
+     "Right: both code for His."
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-5",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "genetic-code-s2",
+   "q": "What is the chance that three neighboring nucleotides are UUU? Write the setup, then the answer.",
+   "why": {
+    "correct": "Each place holds U with chance 5/6, and the places are independent: $\\frac{5}{6} \\times \\frac{5}{6} \\times \\frac{5}{6} = \\frac{125}{216}$, about 0.579."
+   },
+   "setup": {
+    "answer": "5/6 * 5/6 * 5/6",
+    "mistakes": [
+     {
+      "expr": "5/6 + 5/6 + 5/6",
+      "why": "That is more than 1. All three places have to be U, so multiply."
+     },
+     {
+      "expr": "4/5 * 4/5 * 4/5",
+      "why": "5 parts to 1 part is 5 out of 6, not 4 out of 5."
+     },
+     {
+      "expr": "1/4 * 1/4 * 1/4",
+      "why": "That is the chance if the four nucleotides were equally common. This mix has U and A in a 5 to 1 ratio."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "pow",
+      "args": [
+       "5/6",
+       3
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "gen-genetic-code-6",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "genetic-code-s2",
+   "q": "Set the frequency of UUU to 100. What is the frequency of one particular codon with two U and one A, such as UAU, on this scale?",
+   "why": {
+    "correct": "UAU has chance $\\frac{5}{6} \\times \\frac{1}{6} \\times \\frac{5}{6} = \\frac{25}{216}$. Compared with $\\frac{125}{216}$ for UUU that is 1/5, or 20 on the scale. Swapping one U for an A always divides by 5."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "mul",
+         "args": [
+          {
+           "fn": "pow",
+           "args": [
+            "5/6",
+            2
+           ]
+          },
+          "1/6"
+         ]
+        },
+        {
+         "fn": "pow",
+         "args": [
+          "5/6",
+          3
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 60,
+      "why": "That is all three codons with two U and one A together. The question asks for one of them."
+     },
+     {
+      "value": 11.6,
+      "why": "11.6 is the chance of UAU in percent. Divide it by the 57.9% for UUU to put it on the scale."
+     },
+     {
+      "value": 4,
+      "why": "4 is for a codon with one U and two A."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-7",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "genetic-code-s2",
+   "q": "Which set of codons explains the amount of Ile?",
+   "options": [
+    "One with two U and one A, and one with three A",
+    "Two with two U and one A",
+    "Six with one U and two A",
+    "One with two U and one A, and one with one U and two A"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "On the scale, the codons are worth 100 (UUU), 20 (two U), 4 (one U) and 0.8 (AAA). Find the sum that fits: 20 + 4. Today we know them as AUU and AUA.",
+    "options": [
+     "20 + 0.8 = 20.8, below the 24 seen. The gap is bigger than for the other amino acids.",
+     "20 + 20 = 40, far more than 24.",
+     "6 × 4 is 24, but there are just three codons with one U and two A: UAA, AUA and AAU.",
+     "Right: 20 + 4 is 24."
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-8",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "genetic-code-s2",
+   "q": "Leu and Tyr each score 20. What does this experiment leave open about their codons?",
+   "options": [
+    "The number of U and A in each codon",
+    "Whether their codons contain G or C",
+    "The order of the bases within each codon",
+    "Whether they share one codon"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Random RNA gives the composition of a codon, not its order. Other experiments, with RNAs of known sequence, were needed for that.",
+    "options": [
+     "20 points to two U and one A.",
+     "The RNA has neither, so these codons do not.",
+     "Right: UUA, UAU and AUU are equally common in random RNA.",
+     "If one codon gave both, they would split its share, and each would be near 10."
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-9",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "genetic-code-s3",
+   "q": "Suppose that codons had four bases in place of three. Which proteins would RNA 2 have given?",
+   "options": [
+    "Several kinds, each with one amino acid repeated",
+    "One kind, with four amino acids taking turns",
+    "Two kinds, each with two amino acids taking turns",
+    "One kind, with three amino acids taking turns"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The unit AACG is four bases long, so a four-base reader would meet the same codon each time: AACG, AACG, AACG. Its four starting places would give up to four proteins, each of one amino acid. What was found, four amino acids taking turns in one protein, fits codons of three: AAC, GAA, CGA, ACG.",
+    "options": [
+     "Right: from each starting place the same four bases come up again and again.",
+     "This is what was found. It takes codons of three bases, which step through the unit and are back at the start after four codons.",
+     "This would fit codons of two bases: AA and CG in one frame, AC and GA in the other.",
+     "No codon length does this. A unit of four bases gives one, two or four codons before it repeats."
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-10",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "genetic-code-s3",
+   "q": "Use RNAs 2 and 3 alone. What can you say about the codon AAC?",
+   "options": [
+    "It means Asn or Thr, and these two results cannot tell which",
+    "It means Gln, since Gln is found with RNA 3 and not with RNA 2",
+    "It means Asn, since Asn is named first for RNA 2",
+    "It means nothing yet, since the two RNAs share no codon"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "List the codons of each RNA, find the one they share, then list the amino acids they share. Here one codon and two amino acids are left, so more evidence is needed.",
+    "options": [
+     "Right: AAC is the codon that both RNAs contain, and both amino acids turn up with both.",
+     "AAC is in RNA 2 as well, which gives no Gln.",
+     "Reading can start at any base, so the first one named means nothing. The order around the cycle is what counts.",
+     "RNA 2 has AAC, GAA, CGA and ACG. RNA 3 has CAA, AAC and ACA. They share AAC."
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-11",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "genetic-code-s3",
+   "q": "Now use RNA 4 as well, and the order of the amino acids in RNA 2. What does the codon CGA mean?",
+   "options": [
+    "Arg",
+    "Lys",
+    "Glu",
+    "Thr"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "In RNA 2 the codons come in the order AAC, GAA, CGA, ACG. If AAC is Asn, the next three are Glu, Arg, Thr. If AAC stood for Thr, they would be Asn, Glu, Arg. RNA 4 contains GAA (with AAG and AGA) and makes Glu but no Asn. So GAA is Glu, AAC is Asn and CGA is Arg.",
+    "options": [
+     "Right: GAA has to be Glu, and Arg comes right after Glu, as CGA comes right after GAA.",
+     "Lys comes from RNA 4 and is not found with RNA 2, which contains CGA.",
+     "This would fit if AAC were Thr. Then GAA would be Asn, and RNA 4, which contains GAA, makes no Asn.",
+     "Thr comes two places after Glu in RNA 2. The codon two places after GAA is ACG."
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-12",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "genetic-code-s3",
+   "q": "An RNA with a three-base repeat can be read in three frames. Why does RNA 5 give just two kinds of protein?",
+   "options": [
+    "One of its frames is on the other strand of the RNA",
+    "One of its frames is a row of stop codons, so no protein is made",
+    "One of its frames gives the same amino acid as another frame",
+    "One of its frames is skipped, since reading has to start at AUG"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Repeats of three give three proteins unless a frame is all stop codons. A missing protein is a hint that one of the codons is a stop codon.",
+    "options": [
+     "This RNA has one strand, which has three frames.",
+     "Right: GAUGAU… can be read as GAU, AUG or UGA, and UGA is a stop codon.",
+     "GAU is Asp and AUG is Met. The third frame, UGA, has no amino acid.",
+     "In this extract reading can start anywhere. RNAs 3 and 4 gave three proteins each without any AUG."
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-13",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "genetic-code-s4",
+   "q": "What does strain 5 show that strain 4 does not?",
+   "options": [
+    "Added pairs are harmless near the start",
+    "More changes in a gene do less harm",
+    "Bases are read in groups of two",
+    "Bases are read in groups of three"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "After three additions, the gene has one extra amino acid and a short garbled stretch, and everything after it is read as usual.",
+    "options": [
+     "Strain 1 has one added pair in this region and does not work.",
+     "It is the number that matters. A fourth added pair would break the gene again.",
+     "Then two added pairs would be enough, and strain 4 would work.",
+     "Right: three added pairs bring the rest of the gene back into frame, and two do not."
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-14",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "genetic-code-s4",
+   "q": "Strains 3 and 6 both have one + and one −. What is the best explanation for the difference?",
+   "options": [
+    "In strain 6 the gene has lost more base pairs than in strain 3",
+    "In strain 6 a long stretch is read in the wrong frame, probably through a stop codon",
+    "In strain 6 transcription ends between the two changes",
+    "In strain 6 the two changes are too far apart for the frame to be restored after the second"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Between + and −, reading is out of frame. In strain 3 that is about 8 codons in a part that tolerates change. In strain 6 it is most of a protein, and 3 of the 64 codons are stops.",
+    "options": [
+     "In both strains one pair is added and one removed, so the length is normal.",
+     "Right: 400 bp is over 130 codons, and a wrong frame meets a stop about once in 21 codons.",
+     "RNA polymerase does not read codons, so a wrong frame does not stop it.",
+     "The frame is restored after the second change at any distance. What lies between is the problem."
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-15",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "genetic-code-s4",
+   "q": "In another strain, a base pair is added right after base 60 of the translated part, and base 84 is removed. (Base 1 is the A of the start codon.) At most how many codons differ from the original?",
+   "why": {
+    "correct": "Codon 20 ends at base 60, so it is safe. The added base and bases 61 to 83 make 24 bases, or 8 codons, read in a shifted frame. From base 85, the start of codon 29, all is as before. Some of the 8 may by chance still give the same amino acid."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        84,
+        60
+       ]
+      },
+      3
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 24,
+      "why": "24 is the number of bases in the shifted stretch. Divide by 3."
+     },
+     {
+      "value": 9,
+      "why": "Count again: codons 21 to 28 are eight codons."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-16",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "genetic-code-s4",
+   "q": "More strains are made with changes close together in the same region. Which do you expect to work? Select all that apply.",
+   "options": [
+    "− − −",
+    "+ + + +",
+    "+ + −",
+    "− − +",
+    "+ − −"
+   ],
+   "correct": [
+    0
+   ],
+   "why": {
+    "correct": "Add the signs. The frame after the last change is normal when the total is a multiple of three, counting zero.",
+    "options": [
+     "Yes: three pairs fewer, so one amino acid is missing and the frame is restored.",
+     "No: the net change is +4, which leaves the frame shifted by one.",
+     "No: the net change is +1.",
+     "No: the net change is −1.",
+     "No: the net change is −1, and the order of the changes does not help."
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-17",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many different mRNA sequences can code for Met-Trp-Lys-Ser-Tyr? Leave out the stop codon. (Met and Trp have 1 codon each, Lys and Tyr 2 each, and Ser 6.)",
+   "why": {
+    "correct": "Multiply the choices: 1 × 1 × 2 × 6 × 2 = 24. You can go from mRNA to protein with certainty, but not from protein back to mRNA."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      {
+       "fn": "mul",
+       "args": [
+        2,
+        6
+       ]
+      },
+      2
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 12,
+      "why": "12 is the sum, 1 + 1 + 2 + 6 + 2. Each choice can go with each other one, so multiply."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-18",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "The same gene is compared between two related species. The protein is identical in both. What can you say about the mRNA and the gene?",
+   "options": [
+    "The gene is identical, and the mRNA may differ in its codons",
+    "Both may differ, and the gene probably differs more than the mRNA",
+    "The mRNA is identical, and the gene may differ in its introns",
+    "Both are identical, since the protein is built from them"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Differences are filtered on the way. Many changes in DNA never reach the mRNA, and many changes in mRNA never reach the protein. So the three do not vary equally: DNA most, protein least.",
+    "options": [
+     "The mRNA is copied from the gene, so a difference in its codons is also in the gene.",
+     "Right: the code is degenerate, and introns and other DNA can change without touching the mRNA.",
+     "Codons for the same amino acid can differ in the mRNA, and so can the untranslated regions.",
+     "One protein can be coded by many different mRNAs."
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-19",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A finished mRNA has 1,480 nucleotides without its tail. The 5′ untranslated region has 112 and the 3′ untranslated region has 285. The stop codon is not counted in either. How many amino acids does the protein have when it is made?",
+   "why": {
+    "correct": "1,480 − 112 − 285 = 1,083 bases, which is 361 codons. The last one is the stop codon, which adds nothing: 360 amino acids."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "div",
+       "args": [
+        {
+         "fn": "sub",
+         "args": [
+          1480,
+          397
+         ]
+        },
+        3
+       ]
+      },
+      1
+     ]
+    },
+    "tol": 0,
+    "mistakes": [
+     {
+      "value": 361,
+      "why": "361 is the number of codons. One of them is the stop codon."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1480,
+        3
+       ]
+      },
+      "why": "You divided the whole mRNA by 3. The untranslated regions do not code."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-20",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "q": "In human mitochondria UGA means Trp. A mitochondrial gene with several UGA codons is moved into the nucleus unchanged, and its mRNA is translated in the cytoplasm. What do you expect?",
+   "options": [
+    "The protein is normal, with Trp at each UGA",
+    "The mRNA ends at the first UGA",
+    "The protein is normal, with another amino acid at each UGA",
+    "The protein ends at the first UGA"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The code is nearly universal, not fully. To move such a gene, its UGA codons have to be changed to UGG.",
+    "options": [
+     "That needs the mitochondrial reading of the code, and the cytoplasm does not use it.",
+     "Stop codons do not end transcription. The mRNA has its full length.",
+     "In the standard code no amino acid belongs to UGA.",
+     "Right: in the cytoplasm the standard code applies, and UGA is a stop codon."
+    ]
+   }
+  },
+  {
+   "id": "gen-genetic-code-21",
+   "unit": "dna-to-protein",
+   "topic": "genetic-code",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which statements about the start codon are true for a typical human mRNA? Select all that are.",
+   "options": [
+    "It sets the reading frame for the rest of the protein",
+    "It is the place where RNA polymerase begins",
+    "It is the first three nucleotides of the mRNA",
+    "It codes for an amino acid, Met",
+    "It is the same thing as the promoter"
+   ],
+   "correct": [
+    0,
+    3
+   ],
+   "why": {
+    "correct": "The start codon is a signal in translation. The promoter and +1 belong to transcription.",
+    "options": [
+     "True: every codon after it is counted from there.",
+     "False: transcription begins at +1, upstream of the start codon.",
+     "False: the 5′ untranslated region comes first.",
+     "True: new proteins begin with Met, which is often removed later.",
+     "False: the promoter is DNA outside the transcribed part."
+    ]
+   }
+  }
+ ]
+}

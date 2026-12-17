@@ -698,6 +698,45 @@
         ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
       ],
     },
+    genetics: {
+      name: 'Genetics',
+      // On sale since 2026-12-16: the migration is applied, the two Polar products exist and their ids are in
+      // the Worker's POLAR_PRODUCTS (docs/genetics-spec.md section 8).
+      dailyFree: 15,
+      // Keep in step with FREE_CHAPTERS in scripts/lib/genetics-build.mjs
+      // (scripts/test/genetics-build.test.mjs compares them).
+      freeChapters: ['genes-cell-division', 'mendel-probability'],
+      passes: [
+        { id: 'genetics-semester', label: 'Semester (5 months)', price: 29 },
+        { id: 'genetics-year', label: 'Full year', price: 49 },
+      ],
+      free: [
+        'The notes page for every topic, the glossary and the flashcards',
+        'The first two chapters, fully interactive',
+        '15 practice or review questions a day from any chapter',
+        'One full exam, and two of the interactive tools',
+        'Your progress, XP, streak and weak topics',
+      ],
+      premium: [
+        'Every interactive lesson',
+        'Unlimited practice and review from the whole question bank',
+        'Unlimited exams and every written problem',
+        'Every interactive tool',
+        'Detailed dashboard analytics',
+      ],
+      // The comparison table on premium.html and in the dialog: [what, Free, Premium],
+      // each cell 'yes', 'no' or a short limit. Keep it true to `free` and `premium` above.
+      rows: [
+        ['Notes, glossary and flashcards', 'yes', 'yes'],
+        ['Interactive lessons', 'First two chapters', 'Every chapter'],
+        ['Practice and review questions', '15 a day', 'Unlimited'],
+        ['Full exams', 'One', 'Unlimited'],
+        ['Written problems', 'no', 'yes'],
+        ['Interactive tools', 'Two', 'Every tool'],
+        ['Detailed dashboard analytics', 'no', 'yes'],
+        ['Your progress, XP, streak and weak topics', 'yes', 'yes'],
+      ],
+    },
   };
 
   // Which course a page belongs to, for returnCourse().
@@ -718,6 +757,7 @@
     { key: 'apmacro', path: '/macroeconomics/' },
     { key: 'apmicro', path: '/microeconomics/' },
     { key: 'aphug', path: '/human-geography/' },
+    { key: 'genetics', path: '/genetics/' },
   ];
   // courses:end
 
@@ -781,8 +821,30 @@
 
   function has(course) {
     if (!live(course)) return true;
+    if (classWork(course)) return true;
     var t = expiry(course);
     return t !== null && t > Date.now();
+  }
+
+  /* Class work assigned during a teacher's free trial stays unlimited until its due date, even after the trial
+     ends (owner 2026-12-01; docs/teacher-classes.md). Only on that assignment's own page (?la= or ?cw=), for a
+     signed-in student whose cached class list (class-student.js) carries the assignment with free_until ahead. */
+  function classWork(course) {
+    try {
+      if (!currentUserId()) return false;
+      var q = new URLSearchParams(location.search), id = q.get('la') || q.get('cw');
+      if (!id) return false;
+      var c = JSON.parse(localStorage.getItem('levlprep_classes_v1') || 'null');
+      var list = (c && c.list) || [];
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].course !== course) continue;
+        var as = list[i].assignments || [];
+        for (var j = 0; j < as.length; j++) {
+          if (as[j].id === id && as[j].free_until && Date.parse(as[j].free_until) > Date.now()) return true;
+        }
+      }
+    } catch (e) {}
+    return false;
   }
 
   function isFreeChapter(course, chapter) {
@@ -888,7 +950,7 @@
       if (kind !== 'q' || typeof used !== 'number') return;
       var s = readJson(QUOTA_KEY);
       var mine = s[course] && s[course].day === today() ? s[course].used : 0;
-      if (used > mine) { s[course] = { day: today(), used: used }; writeJson(QUOTA_KEY, s); notify(); }
+      if (used > mine) { s[course] = { day: today(), used: used, ids: countedIds(s, course) }; writeJson(QUOTA_KEY, s); notify(); }
     }, function () {});
   }
   function nremtFlag(kind) {
@@ -907,7 +969,7 @@
         var r = m[c] || {};
         var mine = q[c] && q[c].day === today() ? q[c].used : 0;
         var theirs = typeof r.q === 'number' ? r.q : 0;
-        if (theirs > mine) { q[c] = { day: today(), used: theirs }; changed = true; }
+        if (theirs > mine) { q[c] = { day: today(), used: theirs, ids: countedIds(q, c) }; changed = true; }
         else if (mine > theirs) usageAdd(c, 'q', Math.min(30, mine - theirs));
         if (r.exam && e[c] !== true) { e[c] = true; changed = true; }
         else if (!r.exam && e[c] === true) usageAdd(c, 'exam', 1);
@@ -925,6 +987,16 @@
   // NREMT's free exams (premium-gates.js examStarted).
   function noteFreeExam(course, kind) { usageAdd(course, kind === 'cat' ? 'cat' : 'exam', 1); }
 
+  /* Which questions today's allowance has been spent on (owner 2026-12-15): a question counts once, when it is
+     checked, so opening or skipping one is free and reloading or coming back never charges twice. */
+  function countedIds(store, course) {
+    var r = store[course];
+    return r && r.day === today() && Array.isArray(r.ids) ? r.ids : [];
+  }
+  // Opened on this page and not checked yet: "<course>|<question id>". noteAnswer spends only these, so exam and
+  // free unit answers never touch the allowance.
+  var opened = {};
+
   function quota(course) {
     var c = COURSES[course];
     var unlimited = !c || !c.dailyFree || has(course);
@@ -935,13 +1007,26 @@
       limit: limit,
       used: mine,
       left: Math.max(0, limit - mine),
-      take: function (n) {
+      /* May this question be shown? Spends nothing: noteAnswer counts it when it is checked. */
+      open: function (id) {
+        if (unlimited) return true;
+        var s = readJson(QUOTA_KEY);
+        if (id != null && countedIds(s, course).indexOf(String(id)) > -1) return true;
+        var used = s[course] && s[course].day === today() ? s[course].used : 0;
+        if (used >= limit) return false;
+        if (id != null) opened[course + '|' + id] = 1;
+        return true;
+      },
+      /* Spends n now. With a question id, the same question is never counted twice in a day. */
+      take: function (n, id) {
         if (unlimited) return true;
         n = n || 1;
         var s = readJson(QUOTA_KEY);
+        var ids = countedIds(s, course);
+        if (id != null && ids.indexOf(String(id)) > -1) return true;
         var used = s[course] && s[course].day === today() ? s[course].used : 0;
         if (used + n > limit) return false;
-        s[course] = { day: today(), used: used + n };
+        s[course] = { day: today(), used: used + n, ids: id != null ? ids.concat(String(id)) : ids };
         writeJson(QUOTA_KEY, s);
         usageAdd(course, 'q', n);
         return true;
@@ -956,6 +1041,9 @@
   function allowanceLine(course, note) {
     var q = quota(course);
     if (!isFinite(q.limit)) return '';
+    /* Only once the free questions run low (owner 2026-10-28: gentle nudges at the limit; design pass 2026-12-12).
+       Practice says "15 free a day" in its header instead (assets/course/practice-panel.js paintFree). */
+    if (q.left > 5) return '';
     var tail = (note ? ' ' + note : '') + ' ' + badge(course);
     return '<p class="cx-free premium-quota" role="status">' + (q.left > 0
       ? 'Free: <b>' + q.left + ' of ' + q.limit + '</b> questions left today, shared by Practice and Review.'
@@ -971,6 +1059,11 @@
     var an = window.LevlAnalytics;
     if (an && an.answer && qid != null) an.answer(course, qid, correct, topic);
     if (!COURSES[course]) return;
+    // A question from the free allowance counts here, when it is checked (quota().open).
+    if (qid != null && opened[course + '|' + qid]) {
+      delete opened[course + '|' + qid];
+      quota(course).take(1, qid);
+    }
     // A friend who joined from an invite: their first 20 answers earn the sharer's reward (assets/invite.js).
     try {
       if (localStorage.getItem('levlprep_invite_counting_v1') && window.LevlLazy) {
@@ -1030,6 +1123,8 @@
     // Paid is counted by the Worker's webhook, not by a browser.
     if (step === 'checkout-paid') return;
     var a = window.StudyHubAccount;
+    // Declared crawlers and test browsers are not readers (docs/tracking-plan.md, 2026-12-14).
+    if (a && a.automated && a.automated()) return;
     if (a && a.rpc && course) a.rpc('count_premium_step', { p_course: course, p_step: step });
     // The same step credited to the video that sent this browser, if any.
     var ref = an && an.attributedRef ? an.attributedRef() : null;
@@ -1885,7 +1980,15 @@
     handleBuyLink();
   }
 
+  /* Any Polar checkout URL over the page (the teacher pages' Class Premium too, owner 2026-12-02: every checkout
+     stays on the site). Falls back to Polar's page only if the embed cannot load. */
+  function openCheckoutUrl(url, onPaid) {
+    return loadEmbed().then(function (Embed) { openEmbedded(Embed, url, onPaid || function () {}); return true; },
+      function () { window.location.href = url; return false; });
+  }
+
   window.LevlPremium = {
+    openCheckoutUrl: openCheckoutUrl,
     // launched(course): that course's passes are on sale; launched(): the site has launched.
     launched: function (course) { return course ? live(course) : LAUNCHED; },
     COURSES: COURSES,

@@ -9,8 +9,9 @@ import { createBrowser } from './harness.mjs';
 const SRC = readFileSync('assets/course/frq-grader.js', 'utf8');
 const COURSES = { bio: ['apbio', 'bio'], chem: ['apchem', 'chem'], physics: ['apphys', 'phys'], calculus: ['apcalc', 'calc'], statistics: ['apstat', 'stat'], 'environmental-science': ['apenv', 'env'] };
 
-test('the student-facing flag ships OFF (docs/frq-grader.md, launch rule)', () => {
-  assert.match(SRC, /^\s*var ENABLED = false;/m);
+test('launched (owner 2026-12-09) only for courses whose eval passed (docs/frq-grader.md, launch rule)', () => {
+  assert.match(SRC, /^\s*var ENABLED = true;/m);
+  assert.match(SRC, /var LIVE = \{ apbio: 1, apchem: 1, apphys: 1, apcalc: 1, apstat: 1, apenv: 1 \};/);
 });
 
 test('off: mount() renders nothing; the owner\'s try switch turns it on for his browser only', () => {

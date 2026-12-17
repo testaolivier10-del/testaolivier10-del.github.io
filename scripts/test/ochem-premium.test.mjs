@@ -60,7 +60,8 @@ test('after launch, without a pass, only the free part is open', () => {
   assert.equal(G.topicLocked('pka'), false);
   assert.equal(G.topicLocked('sn2'), true);
   assert.equal(G.quota().limit, 15);
-  assert.match(G.quotaNote(), /15 of 15<\/b> questions left today, shared by Practice and Review/);
+  // The allowance line waits until 5 or fewer are left (docs/design-pass-2026-12.md).
+  assert.equal(G.quotaNote(), '');
   let ran = false;
   G.whenOpen(() => { ran = true; });
   assert.equal(ran, false, 'a locked lesson must not start, or it writes progress');
@@ -84,6 +85,7 @@ test('the free tools are real tools and leave most of them Premium', () => {
 
 test('the whole bank stays in the pool; the allowance decides what is served', () => {
   const { b, E, G, P } = fresh({ launched: true });
+  const ask = (q) => { const ok = G.takeQuestion(q); if (ok) P.noteAnswer('ochem', true, q.id); return ok; };
   const topics = (list) => [...new Set(list.map((x) => x.topic))].sort();
   assert.deepEqual(topics(E.all()), ['pka', 'sn2'], 'nothing is filtered out of the bank');
   const sn2 = E.all().find((x) => x.topic === 'sn2');
@@ -92,10 +94,13 @@ test('the whole bank stays in the pool; the allowance decides what is served', (
   assert.equal(E.availableCount(plan), 2, 'a Premium chapter is open while the allowance lasts');
 
   // A free chapter's question never touches the allowance.
-  for (let i = 0; i < 20; i++) assert.equal(G.takeQuestion(pka), true);
+  for (let i = 0; i < 20; i++) assert.equal(ask({ ...pka, id: 'f' + i }), true);
   assert.equal(G.quota().used, 0);
 
-  for (let i = 0; i < 15; i++) assert.equal(G.takeQuestion(sn2), true, `question ${i + 1} of 15`);
+  // Opening one costs nothing; it counts once, when it is checked.
+  for (let i = 0; i < 20; i++) assert.equal(G.takeQuestion(sn2), true);
+  assert.equal(G.quota().used, 0);
+  for (let i = 0; i < 15; i++) assert.equal(ask({ ...sn2, id: 's' + i }), true, `question ${i + 1} of 15`);
   assert.equal(G.takeQuestion(sn2), false, 'the 16th is refused');
   assert.equal(G.limitReached(), true);
   assert.match(G.quotaNote(), /15 free questions<\/b> are used. They come back at midnight/);
@@ -136,7 +141,8 @@ test('one free exam, taken when it starts', () => {
 const list = (dir) => readdirSync(dir).filter((f) => f.endsWith('.html')).map((f) => `${dir}/${f}`);
 const GATED = [
   ...list('ochem/lessons'), ...list('ochem/mechanisms'), ...list('ochem/tools'),
-  ...['tools', 'dashboard', 'learn', 'practice', 'review', 'exams'].map((p) => `ochem/${p}.html`),
+  // review.html is a redirect to Practice since 2026-12-13, so it loads nothing.
+  ...['tools', 'dashboard', 'learn', 'practice', 'exams'].map((p) => `ochem/${p}.html`),
 ];
 
 test('every gated page loads premium.js and ochem-premium.js, deferred, after account.js', () => {

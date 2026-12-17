@@ -57,9 +57,10 @@
     ochem:     { dir: 'ochem', name: 'Organic Chemistry', cur: 'ochem/assets/curriculum.js', g: 'OchemCurriculum', ap: false, frq: false,
                  unitWord: 'Chapter', bank: 'ochem/assets/practice-bank-core.json' },
     anp:       { dir: 'anatomy-physiology', name: 'Anatomy & Physiology', cur: 'anatomy-physiology/assets/anp-curriculum.js', g: 'AnpCurriculum', ap: false, frq: false,
-                 unitWord: 'Chapter' }
+                 unitWord: 'Chapter' },
+    genetics:  { dir: 'genetics', name: 'Genetics', cur: 'genetics/assets/gen-curriculum.js', g: 'GenCurriculum', ap: false, unitWord: 'Chapter' }
   };
-  var ORDER = ['apbio', 'apchem', 'apphys', 'apcalc', 'apcalcbc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apmacro', 'apmicro', 'aphug', 'nremt', 'ochem', 'anp'];
+  var ORDER = ['apbio', 'apchem', 'apphys', 'apcalc', 'apcalcbc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apmacro', 'apmicro', 'aphug', 'nremt', 'ochem', 'anp', 'genetics'];
 
   function readJson(get, k){ try{ var v = JSON.parse(get(k) || 'null'); return v && typeof v === 'object' ? v : null; }catch(e){ return null; } }
   function isAp(course){ var C = COURSES[course]; return !!C && C.ap !== false; }
@@ -189,6 +190,9 @@
         var x = attAll[k], ans = {};
         Object.keys(x.answers || {}).slice(0, 60).forEach(function(q){ ans[q] = x.answers[q]; });
         att[k] = { start: +x.start || 0, end: +x.end || 0, n: x.n | 0, c: x.c | 0, tabs: x.tabs | 0, answers: ans };
+        if(x.ok && typeof x.ok === 'object') att[k].ok = Object.keys(x.ok).slice(0, 60);
+        // Earlier tries of an exam (class-run.js attRetake), so the teacher sees every try that counts.
+        if(Array.isArray(x.past) && x.past.length) att[k].past = x.past.slice(-20).map(function(p){ var o = { start: +p.start || 0, end: +p.end || 0, n: p.n | 0, c: p.c | 0, tabs: p.tabs | 0 }; if(Array.isArray(p.qs)) o.qs = p.qs.slice(0, 60).map(String); if(Array.isArray(p.ok)) o.ok = p.ok.slice(0, 60).map(String); return o; });
       });
     return { v: 1, at: now, items: items, picks: picks, flags: part.flags || {}, exams: (part.exams || []).slice(-15), frq: part.frq || {},
              lessons: part.lessons | 0, done: done, att: att };
@@ -214,7 +218,7 @@
     var s = a.spec || {}, t = s.topics || [], n = a.kind === 'mastery' ? (s.min | 0) || 10 : (s.count | 0) || 0;
     var enc = encodeURIComponent, list = t.map(enc).join(',');
     if(course === 'nremt'){
-      if(a.kind === 'review') return 'review.html?start=review';
+      if(a.kind === 'review') return 'practice.html?go=1&from=due';
       if(a.kind === 'exam') return 'exams.html?go=1&exam=full';
       var area = t.length ? nremtArea(t[0]) : null;
       return 'practice.html?go=1&from=new' + (area ? '&area=' + enc('system:' + area) : '') + '&n=' + (n || 20);
@@ -229,7 +233,7 @@
       if(a.kind === 'exam') return 'exams.html?go=1' + (s.unit ? '&mode=system&chapter=' + enc(s.unit) : '&mode=final');
       return t.length ? 'practice.html?go=1&from=new&topics=' + list + '&n=' + (n || 10) : 'practice.html';
     }
-    if(a.kind === 'review') return 'review.html';
+    if(a.kind === 'review') return 'practice.html?go=1&from=due';
     if(a.kind === 'exam') return 'exams.html' + (s.unit ? '?unit=' + encodeURIComponent(s.unit) : '?mode=full');
     if(a.kind === 'frq') return s.frq ? 'frq/' + encodeURIComponent(s.frq) + '.html' : 'frq.html';
     if(s.unit && !t.length) return 'practice.html' + q1('unit', s.unit);
@@ -293,11 +297,36 @@
 
   function ts(v){ return v ? (typeof v === 'number' ? v : Date.parse(v)) : null; }
 
+  /* a.work (free response) and a.change ({ f, excused }) are this student's own, from class_mine or teach_grades. */
   /* Where one student stands on one assignment. cur (the course curriculum) is optional: mastery
      assignments use its question counts per topic, and fall back to the full-mastery default without it.
      -> { state: done|progress|not|missing, late: bool, answered, total, score: 0..1|null, doneAt }
         mastery also: { mastery: 0..1 mean over its topics, since: answers since it opened, min, target, met }
         timed (spec.controls.timeLimit, with an attempt in summary.att): { att, used: ms, tabs } */
+  /* An exam's tries: 1 by default, 0 for no limit. */
+  function tries(spec){ var t = spec && spec.tries; return t === 0 || t === '0' ? 0 : Math.max(1, Math.min(20, parseInt(t, 10) || 1)); }
+  /* The score that counts among finished tries [{ s, x }], oldest first: the best (default) or the latest. */
+  /* One try after the teacher's regrade (spec.regrade { id: 'credit' | 'drop' }). A try knows its questions (answers or qs)
+     and the ones right (ok, recorded since 2026-12-16); for an older try, the course's last answer to that question stands in. */
+  function regradeTry(p, rg, sum){
+    if(!rg || !p) return p;
+    var ids = Object.keys(rg); if(!ids.length) return p;
+    var asked = p.answers ? Object.keys(p.answers) : (p.qs || []), ok = {}, items = (sum && sum.items) || {}, n = p.n, c = p.c;
+    (p.ok || []).forEach(function(id){ ok[id] = 1; });
+    ids.forEach(function(id){
+      if(asked.indexOf(id) === -1) return;
+      var right = p.ok ? !!ok[id] : !!(items[id] && items[id][4]);
+      if(rg[id] === 'drop'){ n--; if(right) c--; }
+      else if(rg[id] === 'credit' && !right) c++;
+    });
+    n = Math.max(0, n); c = Math.max(0, Math.min(n, c));
+    return Object.assign({}, p, { n: n, c: c });
+  }
+  function pickScore(list, rule){
+    if(rule === 'latest') return list[list.length - 1];
+    if(rule === 'avg'){ var ok = list.filter(function(t){ return t.s != null; }); return { s: ok.length ? ok.reduce(function(n, t){ return n + t.s; }, 0) / ok.length : null, x: list[list.length - 1].x }; }
+    return list.reduce(function(b, t){ return (t.s || 0) > (b.s || 0) ? t : b; }, list[0]);
+  }
   function status(a, sum, now, cur){
     now = now || Date.now();
     var spec = a.spec || {}, opens = ts(a.opens_at) || 0, due = ts(a.due_at), lateUntil = ts(a.late_until);
@@ -308,8 +337,13 @@
       var rs = rows(sum).filter(inScope);
       // Review counts only questions missed at some point and redone since it opened; practice counts any answer.
       var after = rs.filter(function(r){ return r.seen >= opens && (a.kind === 'practice' || (r.n >= 2 && r.c < r.n)); }).sort(function(x, y){ return x.seen - y.seen; });
+      // A teacher's regrade (spec.regrade): a dropped question leaves the set, a credited one counts as right.
+      var RG = spec.regrade || {}, dropped = 0;
+      if(Object.keys(RG).length){
+        after = after.filter(function(r){ if(RG[r.id] === 'drop'){ dropped++; return false; } return true; }).map(function(r){ return RG[r.id] === 'credit' && !r.right ? Object.assign({}, r, { right: true }) : r; });
+      }
       if(a.kind === 'practice'){
-        out.total = Math.max(1, spec.count || 10);
+        out.total = Math.max(1, (spec.count || 10) - dropped);
       } else {
         var pending = rs.filter(function(r){ return r.seen < opens && !r.right; }).length;
         out.total = Math.min(spec.count || 25, pending + after.length);  // 0: nothing to redo, so it counts as done
@@ -320,9 +354,16 @@
       else if(after.length >= out.total){ out.state = 'done'; out.doneAt = after[out.total - 1].seen; }
       else if(after.length) out.state = 'progress';
     } else if(a.kind === 'exam'){
+      // Tries (spec.tries, 0 = no limit, default 1) and which score counts (spec.score: best, the default, or latest).
+      // Only the first tries after it opened count; done from the first finished one (never late from a retake).
       out.total = 1;
-      var ex = ((sum && sum.exams) || []).filter(function(x){ return x.ts >= opens && !x.partial && (spec.unit ? x.unit === spec.unit : x.kind === 'full'); })[0];
-      if(ex){ out.state = 'done'; out.answered = 1; out.doneAt = ex.ts; out.score = ex.n ? ex.c / ex.n : null; out.exam = ex; }
+      var lim = tries(spec), exs = ((sum && sum.exams) || []).filter(function(x){ return x.ts >= opens && !x.partial && (spec.unit ? x.unit === spec.unit : x.kind === 'full'); })
+        .sort(function(x, y){ return x.ts - y.ts; });
+      if(lim) exs = exs.slice(0, lim);
+      if(exs.length){
+        var pickEx = pickScore(exs.map(function(x){ return { s: x.n ? x.c / x.n : null, x: x }; }), spec.score);
+        out.state = 'done'; out.answered = 1; out.doneAt = exs[0].ts; out.score = pickEx.s; out.exam = pickEx.x; out.tries = exs.length;
+      }
     } else if(a.kind === 'mastery'){
       // Done when every listed topic is at the target mastery, with at least min answers in them since it opened.
       // Questions per topic come from spec.qn (saved by the teacher's builder), so the student's browser,
@@ -349,26 +390,139 @@
     } else if(a.kind === 'frq'){
       out.total = 1;
       var f = sum && sum.frq && spec.frq && sum.frq[spec.frq];
-      if(f && f.ts >= opens){ out.state = 'done'; out.answered = 1; out.doneAt = f.ts; out.score = f.of ? f.got / f.of : null; out.frq = f; }
+      // Teacher graded (owner 2026-12-12): a.work is what the student turned in ({ at, score }), null when nothing is.
+      // Then it is done when turned in and scored only by the teacher; the student's own score stays theirs.
+      if(a.work !== undefined){
+        if(a.work){
+          var ws = a.work.score && +a.work.score.of ? a.work.score : null;
+          out.state = 'done'; out.answered = 1; out.doneAt = ts(a.work.at); out.turnedIn = true;
+          if(ws){ out.score = ws.got / ws.of; out.frq = ws; }
+        }
+      }
+      else if(f && f.ts >= opens){ out.state = 'done'; out.answered = 1; out.doneAt = f.ts; out.score = f.of ? f.got / f.of : null; out.frq = f; }
     }
     // Timed work: the engine's own record of the attempt beats the answers' times (the clock and tab leaves live there).
-    var ctl = spec.controls || {}, at = ctl.timeLimit && sum && sum.att && a.id ? sum.att[a.id] : null;
-    if(at && at.start){
-      out.att = at; out.tabs = at.tabs || 0; out.used = at.end ? at.end - at.start : now - at.start;
-      if(at.end){ out.state = 'done'; out.doneAt = at.end; out.answered = at.n; out.total = Math.max(out.total, at.n); out.score = at.n ? at.c / at.n : null; }
+    // Class exams on the AP® runner always keep this record; earlier tries are in at.past.
+    // Practice with more than one try (grading, owner 2026-12-12) is kept the same way: each hand in is one try.
+    // a.change.tries: extra tries the teacher gave this student (teach_grade_set, 2026-12f-class-tries.sql).
+    var extra = a.change ? Math.max(0, a.change.tries | 0) : 0;
+    var multi = a.kind === 'practice' && (tries(spec) !== 1 || extra > 0);
+    var ctl = spec.controls || {}, at = (ctl.timeLimit || a.kind === 'exam' || multi) && sum && sum.att && a.id ? sum.att[a.id] : null;
+    var past = at && Array.isArray(at.past) ? at.past.filter(function(p){ return p && p.end; }) : [];
+    if(at && (at.start || past.length)){
+      var fin = past.concat(at.end ? [at] : []), limA = a.kind === 'exam' || multi ? (tries(spec) === 0 ? 0 : tries(spec) + extra) : 0;
+      if(limA) fin = fin.slice(0, limA);
+      fin = fin.map(function(p){ return regradeTry(p, spec.regrade, sum); });
+      out.att = at; out.tabs = fin.concat(at.end ? [] : [at]).reduce(function(n, p){ return n + (p.tabs || 0); }, 0);
+      out.used = at.end || !at.start ? (fin.length ? fin[fin.length - 1].end - fin[fin.length - 1].start : 0) : now - at.start;
+      if(fin.length){
+        var best = pickScore(fin.map(function(p){ return { s: p.n ? p.c / p.n : null, x: p }; }), spec.score);
+        out.state = 'done'; out.doneAt = fin[0].end; out.answered = best.x.n; out.total = Math.max(out.total, best.x.n); out.score = best.s;
+        if(a.kind === 'exam' || multi) out.tries = fin.length;
+      }
       else if(out.state !== 'done'){ out.state = 'progress'; out.answered = at.n; out.total = Math.max(out.total, at.n, 1); }
     }
     // The first time the student's own browser saw it done beats the questions' last-seen times (a redo later is not lateness).
     var first = sum && sum.done && a.id && sum.done[a.id];
-    if(out.state === 'done' && first && first < out.doneAt) out.doneAt = first;
+    if(out.state === 'done' && !out.turnedIn && first && first < out.doneAt) out.doneAt = first;
     if(out.state === 'done' && due && out.doneAt > due){
       // Done after the due date: late inside the late window, missing when late work is not accepted or the window closed.
-      if(lateUntil && out.doneAt <= lateUntil) out.late = true;
+      if(lateUntil && out.doneAt <= lateUntil){ out.late = true; out.lateDays = Math.max(1, Math.ceil((out.doneAt - due) / 864e5)); }
       else { out.state = 'missing'; out.lateDone = true; }
     }
     else if(out.state !== 'done' && due && now > due && (!lateUntil || now > lateUntil)) out.state = 'missing';
     else if(out.state !== 'done' && out.state !== 'missing' && due && now > due) out.late = true;
+    // The teacher excused this student (a.change, teach_grade_set): nothing is owed, whatever was done.
+    if(a.change && a.change.excused){ out.state = 'excused'; out.late = false; }
     return out;
+  }
+
+  /* Grading (owner 2026-12-12, docs/grading-2026-12.md). spec.grading, all optional, so older assignments grade
+     exactly as before: { by: accuracy|completion, points, late: % off per day late, floor: the least share of the
+     score kept after the late cut, missing: 'blank' to leave missing work out (default: it counts as 0, as the
+     gradebook average always did) }. Mastery assignments grade by mastery; free response by its
+     rubric (points default to the rubric's). */
+  function grading(a){
+    var g = (a && a.spec && a.spec.grading) || {}, sp = (a && a.spec) || {};
+    var by = a && a.kind === 'mastery' ? 'mastery' : a && a.kind === 'frq' ? 'rubric' : g.by === 'completion' ? 'completion' : 'accuracy';
+    var pts = +g.points > 0 ? Math.min(1000, +g.points) : (a && a.kind === 'frq' && +sp.points > 0 ? +sp.points : 100);
+    return { by: by, points: pts, set: +g.points > 0, late: Math.max(0, Math.min(100, +g.late || 0)), floor: Math.max(0, Math.min(100, g.floor == null ? 50 : +g.floor)), missing: g.missing === 'blank' ? 'blank' : 'zero' };
+  }
+  /* One student's grade on one assignment from its status. frq (optional): { got, of } the teacher's score.
+     ch (optional): the teacher's change for this student { f: 0..1, excused } (teach_grade_set); it beats every rule.
+     -> { f: 0..1 or null (no grade yet), got, of, cut: % taken off for lateness, why: 'missing'|'pending'|'excused'|'changed'|'' } */
+  function grade(a, st, frq, ch){
+    var g = grading(a), f = null, why = '', cut = 0;
+    ch = ch || (a && a.change);
+    if(ch && ch.excused) return { f: null, got: null, of: g.points, cut: 0, why: 'excused' };
+    if(ch && ch.f != null){ f = Math.max(0, Math.min(1, +ch.f)); return { f: f, got: Math.round(f * g.points * 10) / 10, of: g.points, cut: 0, why: 'changed' }; }
+    if(frq && frq.of) f = frq.got / frq.of;
+    else if(st.state === 'done'){
+      if(g.by === 'completion') f = 1;
+      else f = st.score != null ? st.score : (a.kind === 'frq' ? null : 1);
+      if(f == null) why = 'pending';
+    }
+    else if(st.state === 'missing'){ why = 'missing'; if(g.missing === 'zero') f = 0; }
+    if(f != null && st.late && st.lateDays && g.late){
+      cut = Math.min(100 - g.floor, g.late * st.lateDays);
+      f = Math.max(0, f * (1 - cut / 100));
+    }
+    f = f == null ? null : Math.max(0, Math.min(1, f));
+    return { f: f, got: f == null ? null : Math.round(f * g.points * 10) / 10, of: g.points, cut: cut, why: why };
+  }
+  /* A grade as text: points when the teacher set them (8 / 10), a percent otherwise. */
+  function gradeText(a, gr){
+    if(gr.f == null) return '';
+    var g = grading(a);
+    return g.set || a.kind === 'frq' ? (gr.got % 1 ? gr.got.toFixed(1) : gr.got) + ' / ' + g.points : Math.round(gr.f * 100) + '%';
+  }
+  /* The rules in one plain sentence, for the builder and the student's card. */
+  function gradingWords(a){
+    var g = grading(a), sp = (a && a.spec) || {}, t = tries(sp), out = [];
+    if(a.kind !== 'frq') out.push((g.set ? g.points + ' points' : '') + (g.by === 'completion' ? (g.set ? ', ' : '') + 'full credit for finishing' : g.by === 'mastery' ? (g.set ? ', ' : '') + 'graded on mastery' : ''));
+    else out.push(g.points + ' points');
+    if((a.kind === 'exam' || a.kind === 'practice') && t !== 1) out.push((t ? t + ' tries' : 'unlimited tries') + ', ' + (sp.score === 'latest' ? 'latest' : sp.score === 'avg' ? 'average' : 'best') + ' counts');
+    if(g.late && a.late_until) out.push(g.late + '% off per day late');
+    if(g.missing === 'blank' && a.required) out.push('missing work left out');
+    return out.filter(Boolean).join(' · ');
+  }
+
+  /* The class's grade rules (classes.grade_rules, Settings > Grades), with the defaults filled in:
+       { weighted, cats: [{ id: hw|test|frq, name, w: %, d: drop the lowest d }], letters, cut: [A, B, C, D], post: post|now,
+         late: % off per day for new work, missing: zero|blank for new work, set: the teacher has saved rules } */
+  function gradeRules(raw, course){
+    raw = raw && typeof raw === 'object' ? raw : {};
+    var C = COURSES[course] || {}, hasFrq = C.frq !== false, num = function(v, d, lo, hi){ v = v == null || v === '' ? NaN : +v; return isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d; };
+    var rc = raw.cats || {}, base = hasFrq ? [['hw', 'Homework', 20], ['test', 'Tests', 50], ['frq', 'Free response', 30]] : [['hw', 'Homework', 40], ['test', 'Tests', 60]];
+    var dc = [90, 80, 70, 60];
+    return { weighted: raw.weighted !== false, letters: raw.letters !== false, post: raw.post === 'now' ? 'now' : 'post',
+             late: num(raw.late, 0, 0, 100), missing: raw.missing === 'blank' ? 'blank' : 'zero', set: Object.keys(raw).length > 0,
+             cut: dc.map(function(d, i){ return num((raw.cut || [])[i], d, 0, 100); }),
+             cats: base.map(function(b){ var x = rc[b[0]] || {}; return { id: b[0], name: b[1], w: num(x.w, b[2], 0, 100), d: Math.round(num(x.d, 0, 0, 5)) }; }) };
+  }
+  function gradeCat(a){ return a.kind === 'exam' ? 'test' : a.kind === 'frq' ? 'frq' : 'hw'; }
+  /* One student's overall grade. list: [{ a, gr }] of their assignments with each grade (grade() above). Only required
+     work with a grade counts. Inside a category points add up; categories weigh what the teacher set, and one with
+     nothing graded yet is left out. The lowest d of a category are dropped (a missing 0 is the lowest), never its last one.
+     -> { f: 0..1|null, drop: { <assignment id>: true } } */
+  function overallGrade(rules, list){
+    var drop = {}, num = 0, den = 0, got = 0, of = 0;
+    rules.cats.forEach(function(c){
+      var xs = list.filter(function(x){ return x.a.required && x.gr && x.gr.f != null && gradeCat(x.a) === c.id; });
+      xs.slice().sort(function(x, y){ return x.gr.f - y.gr.f || y.gr.of - x.gr.of; }).slice(0, Math.min(c.d, Math.max(0, xs.length - 1))).forEach(function(x){ drop[x.a.id] = true; });
+      var g = 0, m = 0;
+      xs.forEach(function(x){ if(drop[x.a.id]) return; g += x.gr.f * x.gr.of; m += x.gr.of; });
+      if(!m) return;
+      num += c.w * g / m; den += c.w; got += g; of += m;
+    });
+    var f = rules.weighted ? (den ? num / den : null) : (of ? got / of : null);
+    return { f: f, drop: drop };
+  }
+  function letter(rules, f){
+    if(f == null || !rules.letters) return '';
+    var p = Math.round(f * 100);
+    for(var i = 0; i < 4; i++) if(p >= rules.cut[i]) return 'ABCD'.charAt(i);
+    return 'F';
   }
 
   /* Across a class: each question's misses and the answers picked, worst first.
@@ -400,7 +554,7 @@
   function raw(course, get, opts){ return (READ[course] || READ.ap)(course, get, opts || {}); }
   var api = { COURSES: COURSES, ORDER: ORDER, isAp: isAp, curriculum: curriculum, summarize: summarize, raw: raw, href: href, topicHref: topicHref,
               bankUrl: bankUrl, bankItems: bankItems, whyUrl: whyUrl, rows: rows, topicMastery: topicMastery, unitMastery: unitMastery,
-              overall: overall, lastActive: lastActive, answeredSince: answeredSince, status: status, itemStats: itemStats,
+              overall: overall, lastActive: lastActive, answeredSince: answeredSince, status: status, tries: tries, grading: grading, grade: grade, gradeText: gradeText, gradingWords: gradingWords, gradeRules: gradeRules, gradeCat: gradeCat, overallGrade: overallGrade, letter: letter, itemStats: itemStats,
               flagCounts: flagCounts, DAY: DAY };
   if(typeof module === 'object' && module.exports) module.exports = api;
   root.LevlClassModel = api;

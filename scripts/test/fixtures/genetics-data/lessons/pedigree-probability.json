@@ -1,0 +1,56 @@
+{
+ "topic": "pedigree-probability",
+ "hook": "Placeholder hook for the test fixture: your friend's sister has cystic fibrosis, and he asks how likely he is to carry the allele.",
+ "prereq": [
+  {
+   "q": "Placeholder: what does the product rule do?",
+   "options": [
+    "Multiplies chances",
+    "Adds chances"
+   ],
+   "correct": 0,
+   "why": "Placeholder: for events that both happen.",
+   "review": "probability-multi-gene"
+  },
+  {
+   "q": "Placeholder: what is Aa crossed with Aa?",
+   "options": [
+    "1 : 2 : 1",
+    "All Aa"
+   ],
+   "correct": 0,
+   "why": "Placeholder: one quarter AA, one half Aa, one quarter aa.",
+   "review": "one-gene-crosses"
+  }
+ ],
+ "figure": null,
+ "chain": [
+  {
+   "cause": "Both parents are carriers",
+   "effect": "three genotypes are possible"
+  },
+  {
+   "cause": "The person is unaffected",
+   "effect": "one genotype is ruled out"
+  },
+  {
+   "cause": "Two of the three that are left are carriers",
+   "effect": "the chance is $\\frac{2}{3}$"
+  }
+ ],
+ "ideas": [
+  "Placeholder: say what the fraction is out of."
+ ],
+ "misconception": {
+  "wrong": "Placeholder: an unaffected sibling is a carrier with chance 1/2.",
+  "right": "Placeholder: the chance is 2/3, because the affected genotype is ruled out."
+ },
+ "check": [
+  "gen-pedigree-probability-1",
+  "gen-pedigree-probability-2",
+  "gen-pedigree-probability-3",
+  "gen-pedigree-probability-4",
+  "gen-pedigree-probability-7"
+ ],
+ "summary": "Placeholder summary: rule out the genotypes the person cannot have, then count what is left and multiply along the family."
+}

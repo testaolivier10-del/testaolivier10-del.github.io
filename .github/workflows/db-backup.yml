@@ -1,4 +1,4 @@
-# Weekly check of the nightly database backup (docs/backups.md). The backup itself runs in the
+# Daily check of the nightly database backup (docs/backups.md). The backup itself runs in the
 # Cloudflare Worker (worker/src/backup.js), which already holds the database key, so no database
 # password is stored anywhere. This job downloads the newest complete backup from the private KV
 # namespace and proves it is whole (scripts/backup/check.mjs). GitHub emails the owner if it fails.
@@ -7,7 +7,7 @@ name: Backup check
 
 on:
   schedule:
-    - cron: '43 16 * * 1'   # Mondays, 08:43 Pacific (09:43 in summer)
+    - cron: '43 13 * * *'   # every day, after the morning copy (weekly until 2026-12-15: a break went unseen)
   workflow_dispatch:
 
 permissions:

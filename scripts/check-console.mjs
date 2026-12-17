@@ -86,7 +86,7 @@ function walk(dir, out = []) {
     if (name.startsWith('.') || name === 'node_modules' || name === 'scripts') continue; // .git, .claude (agent worktrees)
     const full = join(dir, name);
     // anatomy-physiology/data holds A&P sources (notes are HTML fragments).
-    if (statSync(full).isDirectory()) { if (!full.endsWith(join('anatomy-physiology', 'data')) && !full.endsWith(join('bio', 'data')) && !full.endsWith(join('chem', 'data')) && !full.endsWith(join('physics', 'data')) && !full.endsWith(join('calculus', 'data')) && !full.endsWith(join('statistics', 'data')) && !full.endsWith(join('environmental-science', 'data')) && !full.endsWith(join('psychology', 'data')) && !full.endsWith(join('precalculus', 'data')) && !full.endsWith(join('macroeconomics', 'data')) && !full.endsWith(join('microeconomics', 'data')) && !full.endsWith(join('human-geography', 'data')) && !full.endsWith(join('calculus-bc', 'data'))) walk(full, out); }
+    if (statSync(full).isDirectory()) { if (!full.endsWith(join('anatomy-physiology', 'data')) && !full.endsWith(join('bio', 'data')) && !full.endsWith(join('chem', 'data')) && !full.endsWith(join('physics', 'data')) && !full.endsWith(join('calculus', 'data')) && !full.endsWith(join('statistics', 'data')) && !full.endsWith(join('environmental-science', 'data')) && !full.endsWith(join('psychology', 'data')) && !full.endsWith(join('precalculus', 'data')) && !full.endsWith(join('macroeconomics', 'data')) && !full.endsWith(join('microeconomics', 'data')) && !full.endsWith(join('human-geography', 'data')) && !full.endsWith(join('genetics', 'data')) && !full.endsWith(join('genetics', 'data')) && !full.endsWith(join('calculus-bc', 'data'))) walk(full, out); }
     else if (extname(name) === '.html') out.push(full);
   }
   return out;
@@ -313,15 +313,14 @@ results.push(await anpFlow('/anatomy-physiology/practice.html (flow)', async (pa
   const want = ['blood-why.json', 'blood.json', 'index.json'];
   if (bank.slice().sort().join() !== want.join()) problems.push(`fetched ${bank.join(', ')}; expected only ${want.join(', ')}`);
 }));
-results.push(await anpFlow('/anatomy-physiology/review.html (flow)', async (page, bank, problems) => {
+// Review runs in Practice now (owner 2026-12-13): review.html redirects, so the due flow starts at practice.html.
+results.push(await anpFlow('/anatomy-physiology/practice.html?go=1&from=due (flow)', async (page, bank, problems) => {
   // One due miss from the urinary chapter, written the way AnpCore stores it.
   await page.addInitScript(() => {
     const t = Date.now() - 60000;
     localStorage.setItem('anp_progress_v1', JSON.stringify({ v: 1, q: { 'anp-nephron-1': { t: 'nephron', k: [], l: 'r', d: 1, n: 1, c: 0, right: 0, seen: t, due: t, ivl: 0, ease: 2.3, lapses: 1, src: 'q' } }, lessons: {} }));
   });
-  await page.goto(ORIGIN + '/anatomy-physiology/review.html', { waitUntil: 'load', timeout: 30000 });
-  await page.waitForSelector('#app button[data-n]', { timeout: 15000 });
-  await page.click('#app button[data-n]');
+  await page.goto(ORIGIN + '/anatomy-physiology/practice.html?go=1&from=due', { waitUntil: 'load', timeout: 30000 });
   await page.waitForSelector('.anp-pr-stage .anp-q', { timeout: 15000 });
   await answerOne(page);
   await page.waitForSelector('.anp-q-feedback .anp-verdict', { timeout: 15000 });
@@ -674,6 +673,18 @@ results.push(await anpFlow('/anatomy-physiology/exams.html (flow)', async (page,
       if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
     }));
   }
+}
+/* Genetics Practice (live since 2026-12-16): a topic's set loads the bank index, then that chapter's file, and
+   explanations only after an answer. */
+{
+  results.push(await anpFlow('/genetics/practice.html (flow)', async (page, bank, problems) => {
+    await page.goto(ORIGIN + '/genetics/practice.html?topic=one-gene-crosses', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForFunction(() => /[?&]topic=/.test(document.getElementById('ppGo')?.getAttribute('href') || ''), null, { timeout: 15000 });
+    await page.click('#ppGo');
+    await page.waitForSelector('.gen-pr-stage .gen-q', { timeout: 15000 });
+    if (bank.some((f) => f.endsWith('-why.json'))) problems.push(`explanations fetched before an answer: ${bank.join(', ')}`);
+    if (!bank.includes('index.json')) problems.push(`the bank index was not loaded first: ${bank.join(', ')}`);
+  }));
 }
 /* AP® Human Geography Practice (live since its launch, docs/aphug-spec.md decision 11): the first published
    topic's set loads the bank index, then that unit's file, and explanations only after an answer. A model item

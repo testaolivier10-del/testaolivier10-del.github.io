@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{if(localStorage.getItem("nremt_theme")==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
+<script>try{var d=document.documentElement,s=localStorage,t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");if(t=s.getItem("levl_text"))d.setAttribute("data-text",t);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
 <link rel="preload" href="/assets/fonts/nunito-variable-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
@@ -128,7 +128,6 @@
 <section class="lp-hpath" id="levlPath" aria-labelledby="lpTitle">
 <div class="lp-card lp-phead"><div><h2 class="lp-h2" id="lpTitle">The <span>path</span> through AP® Precalculus</h2></div><button type="button" class="lp-all" data-act="allunits" aria-pressed="false">Show every unit</button></div>
 <div id="lpUnits"><details class="lp-u" id="lpu-0" open><summary class="lp-uh cur"><span class="n">01</span><span class="t"><small>Unit 1 · 30 to 40% of the exam</small><b>Polynomial and Rational Functions</b></span><span class="c">14 topics</span></summary><p class="lp-nojs"><a href="lessons/alg-functions.html">Start with Functions, Graphs and Notation</a></p></details><details class="lp-u" id="lpu-1"><summary class="lp-uh"><span class="n">02</span><span class="t"><small>Unit 2 · 25 to 40% of the exam</small><b>Exponential and Logarithmic Functions</b></span><span class="c">15 topics</span></summary><p class="lp-nojs"><a href="lessons/alg-exponents.html">Start with Exponent and Radical Rules</a></p></details><details class="lp-u" id="lpu-2"><summary class="lp-uh"><span class="n">03</span><span class="t"><small>Unit 3 · 30 to 35% of the exam</small><b>Trigonometric and Polar Functions</b></span><span class="c">15 topics</span></summary><p class="lp-nojs"><a href="notes/periodic-phenomena.html">Start with 3.1 Periodic Phenomena</a></p></details><details class="lp-u" id="lpu-3"><summary class="lp-uh"><span class="n">04</span><span class="t"><small>Unit 4 · 0 to 0% of the exam</small><b>Functions Involving Parameters, Vectors, and Matrices</b></span><span class="c">14 topics</span></summary><p class="lp-nojs"><a href="notes/parametric-functions.html">Start with 4.1 Parametric Functions</a></p></details></div>
-<p class="lp-hand lp-tnote">jump anywhere, everything you finish stays done</p>
 </section>
 </div>
 <div class="r3-progress" hidden>
@@ -147,7 +146,7 @@
       </div>
     </div>
   </div>
-<section class="media" aria-labelledby="media-t"><div class="media-h"><h2 id="media-t">Tools</h2><p><a class="go" href="tools.html">All 9 tools &rarr;</a></p></div><div class="dept"><a href="tools/function-lab.html"><span class="tc"><img src="../assets/covers/tools/apprecalc/function-lab.svg" alt="" width="640" height="320" loading="lazy" decoding="async"></span><span class="cmeta"><span class="cname">Function lab</span><span class="tag free">Free</span></span></a><a href="tools/rate-of-change.html"><span class="tc"><img src="../assets/covers/tools/apprecalc/rate-of-change.svg" alt="" width="640" height="320" loading="lazy" decoding="async"></span><span class="cmeta"><span class="cname">Rate of change</span><span class="tag free">Free</span></span></a><a href="tools/poly-rational.html"><span class="tc"><img src="../assets/covers/tools/apprecalc/poly-rational.svg" alt="" width="640" height="320" loading="lazy" decoding="async"></span><span class="cmeta"><span class="cname">Polynomials and rationals</span><span class="tag prem">Premium</span></span></a></div></section>
+<section class="media" aria-labelledby="media-t"><div class="media-h"><h2 id="media-t">Tools</h2><p><a class="go" href="tools.html">All 10 tools &rarr;</a></p></div><div class="dept"><a href="tools/function-lab.html"><span class="tc"><img src="../assets/covers/tools/apprecalc/function-lab.svg" alt="" width="640" height="320" loading="lazy" decoding="async"></span><span class="cmeta"><span class="cname">Function lab</span><span class="tag free">Free</span></span></a><a href="tools/rate-of-change.html"><span class="tc"><img src="../assets/covers/tools/apprecalc/rate-of-change.svg" alt="" width="640" height="320" loading="lazy" decoding="async"></span><span class="cmeta"><span class="cname">Rate of change</span><span class="tag free">Free</span></span></a><a href="tools/poly-rational.html"><span class="tc"><img src="../assets/covers/tools/apprecalc/poly-rational.svg" alt="" width="640" height="320" loading="lazy" decoding="async"></span><span class="cmeta"><span class="cname">Polynomials and rationals</span><span class="tag prem">Premium</span></span></a></div></section>
 <div class="lp-np" data-np>
 <section class="lp-prem" aria-labelledby="pp-apprecalc">
         <details class="pp-course" id="apprecalc" data-path="/precalculus/" open>

@@ -1,0 +1,23 @@
+{
+ "chi-square": {
+  "def": "A test of how far observed counts are from the counts a hypothesis predicts. Add (observed − expected)² / expected over all classes. A larger sum means a worse fit."
+ },
+ "null-hypothesis": {
+  "def": "The hypothesis you test, which says that the counts differ from a stated ratio only by chance. For a cross it names the ratio, such as 3:1. You reject it or fail to reject it; you never prove it."
+ },
+ "expected-count": {
+  "def": "The number of offspring a hypothesis predicts for a class: the total times that class's fraction. It does not have to be a whole number, and it is never a percent."
+ },
+ "degrees-of-freedom": {
+  "def": "The number of classes whose counts are free to vary once the total is fixed: classes minus 1 when the ratio comes from the hypothesis alone. Subtract one more for each value estimated from the data."
+ },
+ "p-value": {
+  "def": "The chance of a deviation at least as large as the one observed, if the hypothesis is true. It is not the chance that the hypothesis is true."
+ },
+ "critical-value": {
+  "def": "The chi-square value that chance alone passes only a set share of the time, usually 5%, when the hypothesis is true. It depends on the degrees of freedom: 3.841 for 1, 5.991 for 2 and 7.815 for 3."
+ },
+ "significance-level": {
+  "def": "The cutoff for p chosen before the test, usually 0.05. It is how often you would reject a hypothesis that is true."
+ }
+}

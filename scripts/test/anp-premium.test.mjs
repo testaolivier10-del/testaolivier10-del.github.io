@@ -70,7 +70,8 @@ test('pages.json: three free tools, five Premium; flashcards free; practice, rev
   for (const s of ['word-roots', 'feedback-loops', 'calculators', 'flashcards', 'dashboard']) assert.equal(premiumOf(s), undefined, s);
   for (const s of ['lab-practical', 'anatomy-3d', 'predict', 'pathways', 'graphs']) assert.equal(premiumOf(s), 'tools', s);
   assert.equal(premiumOf('practice'), 'question-bank');
-  assert.equal(premiumOf('review'), 'review');
+  // Review runs inside Practice now (owner 2026-12-13); review.html is a redirect with no pages.json entry.
+  assert.ok(![...PAGES.apps, ...PAGES.tools].some((e) => e.slug === 'review'));
   assert.equal(premiumOf('exams'), 'exams');
 });
 
@@ -98,14 +99,16 @@ test('without premium.js the course behaves as before: open, no pills', () => {
 });
 
 test('launched without a pass: Foundations unlimited, 15 other questions a day, counted once each', async () => {
-  const { Core, fetched } = boot({ launched: true });
+  const { Core, window, fetched } = boot({ launched: true });
   for (const ch of FOUNDATIONS) assert.equal(Core.locked(ch), false, ch);
   assert.equal(Core.locked('cardiovascular'), true);
   assert.equal(Core.quota().limit, 15);
   for (let i = 0; i < 40; i++) assert.equal(Core.serve(q('cells-' + i, 'cells')), true, 'Foundations never counts');
   assert.equal(Core.quota().left, 15);
   for (let i = 0; i < 15; i++) assert.equal(Core.serve(q('cv-' + i, 'cardiovascular')), true, 'question ' + (i + 1));
-  assert.equal(Core.serve(q('cv-0', 'cardiovascular')), true, 'a question already shown costs nothing again');
+  assert.equal(Core.quota().left, 15, 'opening a question costs nothing');
+  for (let i = 0; i < 15; i++) window.LevlPremium.noteAnswer('anp', true, 'cv-' + i);
+  assert.equal(Core.serve(q('cv-0', 'cardiovascular')), true, 'a question already counted costs nothing again');
   assert.equal(Core.quota().left, 0);
   assert.equal(Core.serve(q('resp-1', 'respiratory')), false, 'the sixteenth is refused');
   assert.equal(Core.serve({ id: 'by-topic', topic: 'heart-anatomy' }), false, 'a question known only by its topic counts too');

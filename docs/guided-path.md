@@ -153,3 +153,58 @@ suggestion (`ochem/assets/lesson-engine.js`), the "Next lesson" line under every
 keep them). A&P: the extra next-step box after "Lesson complete" is gone. AP lessons keep the share row and the
 "Question set for this topic" link under the step (not decided yet).
 
+
+## Built (2026-12-11, owner: build the approved course home in the most usage friendly way)
+Live in `assets/course/path.js`, `path.css`, `hub.css`: side column fits with no scroll of its own and sits on top on
+phones; Practice, Review, Exams as one row; Your path card (ahead or behind pill, exam date, this week bar, Edit);
+Up next card shows minutes; a practice stop after each lesson (AP and A&P, done at 8 answers on the topic), a mixed
+review after each week's goal worth of topics and at every unit end, unit test, free response (AP), a halfway practice
+exam (AP) and 2 (AP), 3 (NREMT) or 1 practice exams at the end; mastery per topic (`mastery()`: latest answer per
+question, harder ones weigh more, full credit at 6 questions, 100% needs 2 separate days) colours done stops with
+their % and "Improve"; tap any stop to go there (press animation, reduced motion respected); a yellow or red stop
+opens the improve card; "On pace is here" tag and this week's ring up to a goal line; unit headers have a bar; the
+"missed a few days" banner and minutes a day are gone. Pace: state keeps `made`, `base`, `wk` (Monday week, goal).
+Not built yet: new setup questions, starting check offer, Mark done moved to lesson pages, class mode on teacher
+dates, wins, saving the path to the account, A&P and ochem class exam dates.
+2026-12-11 later: setup asks "How are you using LevlPrep?" (alongside my class, on my own for the exam, just learning,
+not sure), where to start (with Not sure), the deadline, time a week (sets the weekly goal when there is no date) and,
+on my own, lesson first or questions first (`S.style = 'q'` sends Continue to practice until the topic has answers).
+After ticking covered units an optional "Take a quick check" offer opens. Mark done left the Up next card (it is at
+the end of every lesson and notes page). Progress uses the same mastery formula (dash-ap.js); Strong is 80% and up.
+Cramming is no longer offered in setup (exam prep is part of the plan); paths already in cram mode keep working.
+2026-12-11 later: the path syncs to the account (`registerNamespace(KEY + '_path', [SK, EXAM_KEY])`, default merge:
+done and covered union, reload on `levlprep:synced`); a quiet "Sign in to keep your path on every device" line for
+signed-out students; small wins as toasts (weekly goal, each finished unit; existing finished units are acked
+silently on first load); after the exam date a "How did it go?" banner with Pick a new date or Just reviewing.
+2026-12-11 later: class mode on LevlPrep classes: when `LevlClassStudent.list()` has a class for the course, the pace
+pill follows the teacher's current unit (topics before it are "on pace"), the card names the class, and assigned topics
+still to do say "Class · due <date>". The path redraws once the class list arrives after sign-in.
+2026-12-11 later: A&P and ochem ask for up to 4 class exam dates (`S.exams`); the last sets the pace, and from 7 days
+before each one a "Practice test: your exam <date>" stop sits right after Up next. The "Switch to exam review?" banner
+no longer shows for students on their own (exam prep is part of the plan).
+
+## Path stops that run themselves (2026-12-12)
+
+Practice and mixed review stops open their exact questions with no setup, and keep your place: see `docs/path-run.md`.
+The colour key now sits inside the "Your path" header card, and the handwritten "jump anywhere" line was removed (owner).
+
+## One path for every course (owner 2026-12-13)
+
+Every course's path works the same, apart from what a course does not have (free response is AP® only).
+- A "Practice: <topic>" stop follows every lesson in every course (`perT = !!D.practice`). AP® and A&P run the
+  exact questions (path-run); NREMT and Org Chem run their own Practice from the address (path-run lite).
+- Every topic node shows the lesson icon; the number stays in the title.
+- Unit tests and exams are the Exams tab's own exams, started at once with the settings that fit; no premade tests
+  (`unitTestUrl`, `examUrl` in path.js): AP® `exams.html?go=1&mode=unit&unit=&len=20&timing=std`, A&P unit quiz
+  `mode=unit&chapter=`, Org Chem chapter test `kind=chapter&chapter=&len=20&timing=std`; finals AP® `mode=full`,
+  NREMT `exam=full`, Org Chem `kind=final`, A&P a 50-question custom exam over every chapter. NREMT's Exams tab has
+  only the full exam, so its path has no unit tests. The AP® `unit-tests/` pages are no longer on the path.
+
+## No cram kit; cramming is a path choice (owner 2026-12-14)
+
+The day by day cram kit is gone. Each AP® course's cram.html only redirects to `index.html#cram`, which opens the
+path setup with "Cramming for a test" picked (a fifth answer to "How are you using LevlPrep?", every course). It
+asks class test or the exam (and for a class test which topics and when) and builds the cram path: weakest topics
+first, mixed sets, timed practice, then test day. `review` and `cram` are out of every course's `data/pages.json`
+(the builders no longer write those pages; their hand-made redirects stay), the path has no cram link, the Exam
+tab has no cram line, and the exam date cell shows in every course's Exam settings.

@@ -1,0 +1,702 @@
+{
+ "stimuli": {
+  "deletions-duplications-s1": {
+   "kind": "quantitative",
+   "title": "Five deletions and five mutations",
+   "invented": true,
+   "text": "A fly chromosome region is divided into 12 parts. Five deletions remove these parts: Del A, 1 to 4; Del B, 3 to 7; Del C, 7 to 9; Del D, 9 to 12; Del E, 4 to 6. Flies with a recessive mutation (<i>p</i> to <i>t</i>) on one homolog and a deletion on the other were scored. \"M\" means that the fly looks mutant, and \"+\" that it looks normal.",
+   "table": {
+    "caption": "Phenotype of each mutation over each deletion (invented data for practice)",
+    "cols": [
+     "Mutation",
+     "Del A",
+     "Del B",
+     "Del C",
+     "Del D",
+     "Del E"
+    ],
+    "rows": [
+     [
+      "<i>p</i>",
+      "M",
+      "+",
+      "+",
+      "+",
+      "+"
+     ],
+     [
+      "<i>q</i>",
+      "M",
+      "M",
+      "+",
+      "+",
+      "+"
+     ],
+     [
+      "<i>r</i>",
+      "+",
+      "M",
+      "M",
+      "+",
+      "+"
+     ],
+     [
+      "<i>s</i>",
+      "+",
+      "+",
+      "M",
+      "M",
+      "+"
+     ],
+     [
+      "<i>t</i>",
+      "+",
+      "+",
+      "+",
+      "M",
+      "+"
+     ]
+    ]
+   }
+  },
+  "deletions-duplications-s2": {
+   "kind": "quantitative",
+   "title": "Copy number in sperm",
+   "invented": true,
+   "text": "A man has eight copies of a gene: four in a row on each homolog. The number of copies was measured in 20,000 of his sperm.",
+   "table": {
+    "caption": "Copies of the gene in 20,000 sperm (invented data for practice)",
+    "cols": [
+     "Copies of the gene in a sperm",
+     "Number of sperm"
+    ],
+    "rows": [
+     [
+      "2",
+      "4"
+     ],
+     [
+      "3",
+      "55"
+     ],
+     [
+      "4",
+      "19,880"
+     ],
+     [
+      "5",
+      "57"
+     ],
+     [
+      "6",
+      "4"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-deletions-duplications-1",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "A fly has a recessive mutation <i>m</i> on one homolog and a deletion that removes the gene on the other. What does it look like, and why?",
+   "options": [
+    "Normal, because the deletion has no mutant allele",
+    "Normal, because recessive traits need two copies of <i>m</i>",
+    "Mutant, because no working copy of the gene is present",
+    "Mutant, because the deletion turns <i>m</i> into a dominant allele"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The recessive trait shows with one copy of <i>m</i>, since the deletion leaves no other allele. This is called pseudodominance: <i>m</i> looks dominant but is not.",
+    "options": [
+     "A missing gene makes no product. It cannot cover for <i>m</i>.",
+     "Recessive means hidden by a working allele. Here there is none.",
+     "Right: nothing on the other homolog can cover <i>m</i>.",
+     "The allele has not changed. It shows because it has no partner."
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-2",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "deletions-duplications-s1",
+   "q": "In which part is mutation <i>r</i>?",
+   "options": [
+    "Part 4",
+    "Part 7",
+    "Part 6",
+    "Part 9"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "A fly looks mutant when the deletion removes the gene. <i>r</i> is mutant over Del B (3 to 7) and Del C (7 to 9). They overlap in part 7. The \"+\" results agree.",
+    "options": [
+     "Part 4 is missing in Del A and Del E as well as Del B, and <i>r</i> looks normal over Del A and Del E.",
+     "Right: it is the one part missing in both Del B and Del C.",
+     "Part 6 is missing in Del E, and <i>r</i> looks normal over Del E.",
+     "Part 9 is missing in Del C and Del D, and <i>r</i> looks normal over Del D."
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-3",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "deletions-duplications-s1",
+   "q": "How precisely do the data place mutation <i>p</i>?",
+   "options": [
+    "Part 1 or 2",
+    "Part 3",
+    "Part 1 to 4",
+    "Part 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "<i>p</i> is mutant over Del A, so it is in 1 to 4. It is normal over Del B, so it is not in 3 to 7. That leaves 1 or 2. Both kinds of result carry information. A deletion that ends between 1 and 2 would decide.",
+    "options": [
+     "Right: removed by Del A, not by Del B.",
+     "Del B removes part 3, and <i>p</i> looks normal over Del B.",
+     "The \"+\" results narrow it. Del B removes 3 and 4.",
+     "Part 4 is missing in Del B and Del E, and <i>p</i> looks normal over both."
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-4",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "multi",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "deletions-duplications-s1",
+   "q": "A new deletion removes parts 1 to 3. Over which mutations will flies look mutant? Select all that apply.",
+   "options": [
+    "<i>p</i>",
+    "<i>q</i>",
+    "<i>r</i>",
+    "<i>s</i>",
+    "<i>t</i>"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "<i>q</i> is mutant over Del A (1 to 4) and Del B (3 to 7), so it is in 3 or 4. It is normal over Del E (4 to 6), so it is in 3. The new deletion removes 1 to 3, so it uncovers <i>p</i> and <i>q</i>.",
+    "options": [
+     "Yes: it is in part 1 or 2.",
+     "Yes: it is in part 3.",
+     "No: it is in part 7.",
+     "No: it is in part 9.",
+     "No: it is in part 10, 11 or 12."
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-5",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "deletions-duplications-s1",
+   "q": "A female with Del C on one homolog and a normal one on the other is crossed with a male homozygous for <i>s</i>. What fraction of the offspring look mutant for <i>s</i>?",
+   "why": {
+    "correct": "All the father's gametes carry <i>s</i>. Half of the mother's carry Del C, which removes the gene. Those offspring have <i>s</i> and no other allele, so 1/2 look mutant."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      2
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        4
+       ]
+      },
+      "why": "That would need a gamete with <i>s</i> from each parent. Here the deletion does the work of the second <i>s</i>."
+     },
+     {
+      "value": 1,
+      "why": "Half of the offspring get her normal homolog, which covers <i>s</i>."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-6",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "deletions-duplications-s2",
+   "q": "Why are sperm with five copies about as common as sperm with three?",
+   "options": [
+    "A copy moves from a normal sperm to another at random",
+    "One unequal crossover makes one of each",
+    "Sperm with five copies lose two copies as they age",
+    "Errors in copying DNA add and remove genes equally often"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "When two homologs pair one copy out of step and cross over, the products have $4 + 1 = 5$ and $4 - 1 = 3$ copies. They are made together, so they are equally common.",
+    "options": [
+     "Genes do not move between sperm cells.",
+     "Right: what one chromatid gains, the other loses.",
+     "Nothing here changes after meiosis.",
+     "Copying errors of whole genes would not come in matched pairs from one event."
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-7",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "deletions-duplications-s2",
+   "q": "What percent of the sperm have a number of copies other than four?",
+   "why": {
+    "correct": "$4 + 55 + 57 + 4 = 120$. $120/20000 = 0.006 = 0.6\\%$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      100,
+      {
+       "fn": "div",
+       "args": [
+        120,
+        20000
+       ]
+      }
+     ]
+    },
+    "unit": "%",
+    "tol": 0.01,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        100,
+        {
+         "fn": "div",
+         "args": [
+          112,
+          20000
+         ]
+        }
+       ]
+      },
+      "why": "That counts the sperm with three and five copies. Add those with two and six."
+     },
+     {
+      "value": 0.006,
+      "why": "That is the fraction. Multiply by 100 for a percent."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-8",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "deletions-duplications-s2",
+   "q": "How did the sperm with two and six copies most likely arise?",
+   "options": [
+    "Two sperm joined, which added their copies together",
+    "The homologs paired in step and crossed over twice",
+    "The homologs failed to separate in meiosis I",
+    "The homologs paired two copies out of step and then crossed over"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "The size of the change shows how far out of step the pairing was. One copy out of step gives 5 and 3, and two copies out of step gives 6 and 2. Larger slips are rarer.",
+    "options": [
+     "That would give eight copies, and a diploid cell.",
+     "Pairing in step gives four copies however many crossovers there are.",
+     "That would give eight copies or none.",
+     "Right: $4 + 2$ and $4 - 2$."
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-9",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "deletions-duplications-s2",
+   "q": "A clinic counts eight copies of the gene in a woman's blood cells, the usual number. Can she still pass on an unusual chromosome?",
+   "options": [
+    "No: eight copies means four on each homolog",
+    "No: unusual chromosomes show a different total",
+    "Yes: she may have five copies on one homolog and three on the other",
+    "Yes: the copies will double again in her eggs"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A total is a sum over two homologs. A 5 and 3 arrangement gives the usual total, but half of her eggs get five copies and half get three. Testing her parents or children shows the arrangement.",
+    "options": [
+     "Five and three also add to eight.",
+     "A gain on one homolog and a loss on the other cancel in the total.",
+     "Right: the total hides how the copies are shared out.",
+     "Eggs get one homolog. Nothing doubles."
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-10",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Under the microscope, a pair of homologs in meiosis shows one loop on one of the two. What could cause it?",
+   "options": [
+    "A crossover between the two homologs",
+    "A deletion on one homolog or a duplication on the other",
+    "An extra copy of the whole chromosome",
+    "A change of one DNA letter on one homolog"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "The loop is DNA without a partner. If one homolog has lost a piece, the normal one loops out. If one has an extra copy, the extra piece loops out. You need to know the normal chromosome to say which.",
+    "options": [
+     "A crossover holds homologs together at a point. It makes no unpaired loop.",
+     "Right: in both cases one homolog has DNA with no partner.",
+     "Then three chromosomes would be seen, not a loop.",
+     "That is far too small to see, and the DNA still pairs."
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-11",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A large deletion is lethal in homozygotes, yet flies with one normal homolog live. Why are the homozygotes lost?",
+   "options": [
+    "They have no copy of some genes that a cell needs",
+    "Their two deleted homologs fail to pair in mitosis",
+    "Their shorter chromosomes are lost at each division",
+    "They have two copies of a harmful dominant allele"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "One copy of most genes is enough to live. No copy is not, if the gene does something essential. This is why a large deletion behaves as a recessive lethal.",
+    "options": [
+     "Right: a large deletion almost always removes a needed gene.",
+     "Homologs do not need to pair in mitosis.",
+     "A chromosome with a centromere is passed on whatever its length.",
+     "A deletion is missing DNA. It adds no allele."
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-12",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Two flies each have one normal homolog and one with the same deletion. The deletion is lethal in homozygotes. Among the surviving offspring, what fraction carry the deletion?",
+   "why": {
+    "correct": "Offspring are 1/4 normal, 1/2 with one deletion and 1/4 with two, which die. Among survivors: $(1/2)/(3/4) = 2/3$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      0.5,
+      0.75
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.5,
+      "why": "That is out of all fertilized eggs. A quarter of them die, so divide by 3/4."
+     },
+     {
+      "value": 0.75,
+      "why": "3/4 is the share that survive."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-13",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Charcot-Marie-Tooth disease type 1A is caused by three copies of the gene <i>PMP22</i>. A different nerve condition, HNPP, is caused by one copy. What does this pair of conditions suggest?",
+   "options": [
+    "The gene is X-linked, so men have one copy and women have more",
+    "Three copies are normal, and people with one or two are affected",
+    "They can arise as the two products of one kind of unequal crossover",
+    "People with HNPP have a child with type 1A in the next generation"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Nearly identical DNA lies on both sides of the region that holds <i>PMP22</i>. If the two flanking pieces pair with each other, a crossover gives one chromosome with two copies and one with none. With a normal homolog, that is three copies or one.",
+    "options": [
+     "The gene is on chromosome 17, and both conditions affect both sexes.",
+     "Two copies is the usual number.",
+     "Right: one chromosome gains the region and the other loses it.",
+     "A missing copy does not turn into an extra one."
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-14",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Most people have two alpha-globin genes on each copy of chromosome 16, written αα. One parent is αα/−− and the other is αα/−α, where − is a deleted gene. What is the chance that a child has a single working gene? (This causes hemoglobin H disease.)",
+   "why": {
+    "correct": "One working gene is −−/−α. The first parent gives −− with chance 1/2 and the second gives −α with chance 1/2: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "div",
+     "args": [
+      1,
+      4
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        2
+       ]
+      },
+      "why": "Half of the children get −− or half get −α. One working gene needs both."
+     },
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        3,
+        {
+         "fn": "div",
+         "args": [
+          1,
+          4
+         ]
+        }
+       ]
+      },
+      "why": "That is the share of children with at least one deleted gene."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-15",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "How can a duplication lead to a gene with a new job?",
+   "options": [
+    "One copy keeps the old job, so changes in the other copy do less harm",
+    "Two copies make twice the product, and the extra product does the new job",
+    "The cell senses the spare copy and changes it to fit a need",
+    "The duplication joins the two copies into one longer gene"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "After a duplication, a mutation in one copy may be harmless because the other still works. Over time the copies can drift apart and take on different jobs. The globin genes, which work at different stages of life, formed this way.",
+    "options": [
+     "Right: the spare copy is free to change over many generations.",
+     "The same product does the same job. The sequence has to change.",
+     "Mutations are random. They are not aimed at a need.",
+     "Each copy stays a separate gene in most cases."
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-16",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is a copy number variant?",
+   "options": [
+    "A gene that is copied more often than others before a cell divides",
+    "A cell line with a different number of chromosomes",
+    "A gene that makes a different amount of product in each tissue",
+    "A stretch of DNA that people carry in different numbers of copies"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Copy number variants are deletions and duplications seen when people are compared. Everyone has many of them. Most do no harm, and some change the dose of a gene that matters.",
+    "options": [
+     "Each part of the genome is copied once in a cell cycle.",
+     "That is mosaicism for a whole chromosome.",
+     "That is a difference in how a gene is used, not in how many copies there are.",
+     "Right: some people have one copy, others two, three or more."
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-17",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A child is missing one copy of a stretch with 26 genes. Most of the genes cause no trouble, but two of them do. What is the best explanation?",
+   "options": [
+    "The two genes carry dominant mutations on the other homolog",
+    "The two genes were moved to another chromosome by the deletion",
+    "One copy is enough for most genes, and these two need both",
+    "The other 24 genes have no job in the body"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "For most genes half of the usual product is plenty. For a few, half is too little, and one missing copy changes the phenotype. In a large deletion, those few genes explain most of the features.",
+    "options": [
+     "The other homolog is normal. The trouble is the missing copy.",
+     "A deletion removes DNA. It does not move it.",
+     "Right: such genes are haploinsufficient.",
+     "Genes that work from one copy are still at work."
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-18",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "numeric",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In flies with two normal homologs, genes <i>B</i> and <i>E</i> are 14 cM apart. A deletion between them removes DNA that makes up 11 of those 14 cM. In a fly with the deletion on one homolog, about what distance would you measure between <i>B</i> and <i>E</i>, in cM?",
+   "why": {
+    "correct": "A crossover needs matching DNA on both homologs. The looped-out stretch has no partner, so it adds no recombinants. What remains is $14 - 11 = 3$ cM."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      14,
+      11
+     ]
+    },
+    "unit": "cM",
+    "tol": 0.05,
+    "mistakes": [
+     {
+      "value": 11,
+      "why": "That is the part that is lost. Crossovers can take place in the part that is left."
+     },
+     {
+      "value": 14,
+      "why": "Crossovers need both homologs. In the looped-out stretch there is no partner."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-19",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "A new mutation has never changed back in millions of offspring. Placed opposite recessive mutations in two neighboring genes, it lets both of them show. What is it most likely to be?",
+   "options": [
+    "A deletion that covers both genes",
+    "A change of one DNA letter in one gene",
+    "A duplication of both genes",
+    "A recessive allele of a gene on another chromosome"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Two clues fit together. Failing to complement two different genes means that both are affected at once. Never changing back means that the DNA is gone, not altered.",
+    "options": [
+     "Right: lost DNA cannot return, and it uncovers recessive alleles nearby.",
+     "That affects one gene and can sometimes change back.",
+     "Extra normal copies would hide the recessive alleles.",
+     "It would not uncover mutations in these two genes."
+    ]
+   }
+  },
+  {
+   "id": "gen-deletions-duplications-20",
+   "unit": "chromosome-changes",
+   "topic": "deletions-duplications",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "q": "You have a new recessive mutation and a set of overlapping deletions. Put the steps for finding the gene in order.",
+   "options": [
+    "Cross flies with the mutation to flies that carry each deletion",
+    "Score offspring that have the mutation over a deletion",
+    "List the deletions that give a mutant phenotype and find where they overlap",
+    "Take away every part that is missing in a deletion that gives a normal phenotype"
+   ],
+   "why": {
+    "correct": "The mutant results say \"inside this deletion\". The normal results say \"not in this one\". The gene is in what remains."
+   }
+  }
+ ]
+}

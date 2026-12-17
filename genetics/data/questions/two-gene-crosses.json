@@ -1,0 +1,829 @@
+{
+ "stimuli": {
+  "two-gene-crosses-s1": {
+   "kind": "quantitative",
+   "title": "Mendel's two-gene cross",
+   "source": "Mendel 1866, Experiments on Plant Hybrids",
+   "text": "Mendel crossed true-breeding peas with round yellow seeds and true-breeding peas with wrinkled green seeds. All the F<sub>1</sub> seeds were round and yellow. The F<sub>1</sub> plants self-fertilized and made the F<sub>2</sub> seeds below. Use <i>R</i>, <i>r</i> for seed shape and <i>Y</i>, <i>y</i> for seed color.",
+   "table": {
+    "caption": "556 F<sub>2</sub> seeds (Mendel, 1866)",
+    "cols": [
+     "Seed",
+     "Number"
+    ],
+    "rows": [
+     [
+      "Round, yellow",
+      "315"
+     ],
+     [
+      "Round, green",
+      "108"
+     ],
+     [
+      "Wrinkled, yellow",
+      "101"
+     ],
+     [
+      "Wrinkled, green",
+      "32"
+     ]
+    ]
+   }
+  },
+  "two-gene-crosses-s2": {
+   "kind": "quantitative",
+   "title": "Four tomato crosses",
+   "invented": true,
+   "text": "Purple stem (<i>A</i>) is dominant to green stem (<i>a</i>). Tall (<i>D</i>) is dominant to dwarf (<i>d</i>). The genes assort independently.",
+   "table": {
+    "caption": "Offspring of four tomato crosses (invented data for practice)",
+    "cols": [
+     "Cross",
+     "Parents",
+     "Purple, tall",
+     "Purple, dwarf",
+     "Green, tall",
+     "Green, dwarf"
+    ],
+    "rows": [
+     [
+      "1",
+      "purple tall × purple tall",
+      "90",
+      "31",
+      "29",
+      "10"
+     ],
+     [
+      "2",
+      "purple tall × green dwarf",
+      "41",
+      "39",
+      "40",
+      "40"
+     ],
+     [
+      "3",
+      "purple tall × purple dwarf",
+      "61",
+      "59",
+      "20",
+      "21"
+     ],
+     [
+      "4",
+      "purple tall × green tall",
+      "45",
+      "15",
+      "0",
+      "0"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-two-gene-crosses-1",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A plant is <i>Aa Bb</i>, and the two genes are on different chromosomes. What happens in meiosis to make <i>AB</i>, <i>Ab</i>, <i>aB</i> and <i>ab</i> gametes equally common?",
+   "options": [
+    "Dominant alleles of both genes go to one pole and recessive ones to the other",
+    "The two pairs of homologs line up at random and independently in metaphase I",
+    "Crossing over between the two genes happens in half of the meioses",
+    "Sister chromatids of both chromosomes are dealt out at random in meiosis I"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "In half the meioses <i>A</i> faces the same pole as <i>B</i>, giving <i>AB</i> and <i>ab</i>. In the other half <i>A</i> faces the same pole as <i>b</i>, giving <i>Ab</i> and <i>aB</i>. Over many meioses each gamete type is 1/4.",
+    "options": [
+     "That would give only <i>AB</i> and <i>ab</i> gametes. Dominance has no effect on how chromosomes move.",
+     "Right: which way one pair faces has no effect on the other, so the two arrangements are equally likely.",
+     "Genes on different chromosomes cannot have a crossover between them. Random alignment is enough.",
+     "Sister chromatids stay together in meiosis I. Whole homologs separate."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-2",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Asked for the gametes of an <i>Aa Bb</i> plant (genes on different chromosomes), a student writes \"half are <i>Aa</i> and half are <i>Bb</i>\". What should the answer be?",
+   "options": [
+    "Half <i>AB</i> and half <i>ab</i>, because dominant alleles travel together",
+    "A quarter each of <i>AA</i>, <i>aa</i>, <i>BB</i> and <i>bb</i>, one for each allele",
+    "A quarter each of <i>AB</i>, <i>Ab</i>, <i>aB</i> and <i>ab</i>, one allele of each gene",
+    "All <i>Aa Bb</i>, because a gamete copies the plant that makes it"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "A gamete carries one allele of every gene. The student's gametes have two alleles of one gene and none of the other. Take <i>A</i> or <i>a</i> (1/2 each) with <i>B</i> or <i>b</i> (1/2 each): every combination has chance $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$.",
+    "options": [
+     "This leaves out half of the meioses, where <i>A</i> goes to the same pole as <i>b</i>. Dominance does not steer chromosomes.",
+     "Each of these has two alleles of one gene and none of the other, the same slip as the student's.",
+     "Right: one allele of each gene, in every combination.",
+     "Meiosis halves the chromosomes, so a gamete has one allele of each gene, not two."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-3",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the cross <i>Aa Bb</i> × <i>Aa Bb</i> with independent assortment, what is the chance that an offspring is <i>Aa Bb</i>?",
+   "why": {
+    "correct": "Take one gene at a time. <i>Aa</i> × <i>Aa</i> gives <i>Aa</i> with chance 1/2, and <i>Bb</i> × <i>Bb</i> gives <i>Bb</i> with chance 1/2. Both: $\\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{4}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "crossProb",
+     "args": [
+      "Aa Bb",
+      "Aa Bb",
+      "Aa Bb"
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        9,
+        16
+       ]
+      },
+      "why": "9/16 is the chance of showing both dominant phenotypes. That group also holds AABB, AABb and AaBB."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        1,
+        16
+       ]
+      },
+      "why": "1/16 is one box of the 16-box square. Four of the boxes are Aa Bb."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-4",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "In the cross <i>Aa Bb</i> × <i>Aa Bb</i>, write the setup for the chance that an offspring shows the dominant phenotype for <i>A</i> and the recessive phenotype for <i>b</i>. Then give the answer.",
+   "why": {
+    "correct": "<i>Aa</i> × <i>Aa</i> gives the dominant phenotype with chance 3/4. <i>Bb</i> × <i>Bb</i> gives <i>bb</i> with chance 1/4. Together: $\\frac{3}{4} \\times \\frac{1}{4} = \\frac{3}{16}$, one of the two 3s in 9:3:3:1."
+   },
+   "setup": {
+    "answer": "3/4 * 1/4",
+    "mistakes": [
+     {
+      "expr": "3/4 + 1/4",
+      "why": "That comes to 1, which would mean every offspring. Both things must be true of one offspring, so multiply."
+     },
+     {
+      "expr": "1/4 * 1/4",
+      "why": "1/4 is the chance of AA. The dominant phenotype is AA or Aa, which is 3/4."
+     },
+     {
+      "expr": "3/4 * 3/4",
+      "why": "That is the chance of both dominant phenotypes. The recessive phenotype bb has chance 1/4."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "crossProb",
+      "args": [
+       "Aa Bb",
+       "Aa Bb",
+       "A_ bb"
+      ]
+     },
+     "mistakes": [
+      {
+       "from": {
+        "fn": "div",
+        "args": [
+         1,
+         16
+        ]
+       },
+       "why": "That counts only AA bb. Aa bb plants show the same phenotype."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-5",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "How many wrinkled green seeds would you expect among 556 if the ratio is 9:3:3:1?",
+   "stimulus": "two-gene-crosses-s1",
+   "why": {
+    "correct": "Wrinkled green is <i>rr yy</i>, 1 part of 16: $\\frac{1}{16} \\times 556 = 34.75$. Mendel counted 32."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      556,
+      [
+       9,
+       3,
+       3,
+       1
+      ],
+      3
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 139,
+      "why": "That is 556 divided by 4. A 9:3:3:1 ratio has 16 parts, and wrinkled green is one of them."
+     },
+     {
+      "from": {
+       "fn": "ratioExpected",
+       "args": [
+        556,
+        [
+         9,
+         3,
+         3,
+         1
+        ],
+        1
+       ]
+      },
+      "why": "That is 3/16 of the seeds, the expectation for a class with one recessive trait. Wrinkled green has both, so use 1/16."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-6",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "numeric",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "Ignore seed color. How many round seeds are there for every wrinkled seed? Give a decimal.",
+   "stimulus": "two-gene-crosses-s1",
+   "why": {
+    "correct": "Round: $315 + 108 = 423$. Wrinkled: $101 + 32 = 133$. The ratio is $\\frac{423}{133} = 3.18$, close to 3:1. Each gene on its own still gives 3:1."
+   },
+   "numeric": {
+    "prob": false,
+    "from": {
+     "fn": "div",
+     "args": [
+      423,
+      133
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        315,
+        101
+       ]
+      },
+      "why": "That compares only the yellow seeds. Add the green ones too: 423 round and 133 wrinkled."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        423,
+        556
+       ]
+      },
+      "why": "That is the fraction of seeds that are round. For the ratio, divide round by wrinkled."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-7",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Seed shape gives about 3:1, and so does seed color. What else must be true for the two together to give 9:3:3:1?",
+   "stimulus": "two-gene-crosses-s1",
+   "options": [
+    "The two genes sit next to each other on one chromosome",
+    "Round is just as strongly dominant as yellow is",
+    "The F<sub>1</sub> plants are homozygous for one of the genes",
+    "A seed's shape tells you nothing about its color"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "In the data, 315 of 416 yellow seeds (76%) and 108 of 140 green seeds (77%) are round. The share is the same, so the genes assort independently.",
+    "options": [
+     "Then alleles that start on the same chromosome would mostly travel together, and the ratio would change.",
+     "Dominance needs to be complete for each gene. There is no strength to compare.",
+     "Then that gene would not give a 3:1 ratio. The F<sub>1</sub> is <i>Rr Yy</i>.",
+     "Right: that is independence. Then 3/4 of the yellow seeds are round, and so are 3/4 of the green seeds."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-8",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Among the 315 round yellow seeds, how many do you expect to be true-breeding for both traits?",
+   "stimulus": "two-gene-crosses-s1",
+   "why": {
+    "correct": "A round seed is <i>RR</i> with chance 1/3, and a yellow seed is <i>YY</i> with chance 1/3. Both: $\\frac{1}{3} \\times \\frac{1}{3} = \\frac{1}{9}$, and $\\frac{1}{9} \\times 315 = 35$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "ratioExpected",
+     "args": [
+      315,
+      [
+       1,
+       8
+      ],
+      0
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        315,
+        16
+       ]
+      },
+      "why": "1/16 is the share among all the F₂ seeds. The round yellow seeds are only 9 of those 16 parts, so use 1/9."
+     },
+     {
+      "value": 105,
+      "why": "That is 1/3, the share that is true-breeding for one gene. Both genes: 1/3 times 1/3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-9",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "Why does 9:3:3:1 have a 9 in it?",
+   "options": [
+    "Nine of the sixteen boxes are homozygous dominant for both genes",
+    "3/4 of the offspring show one dominant trait, and 3/4 of those show the other: 9/16",
+    "Nine of the sixteen kinds of gamete carry both of the dominant alleles",
+    "There are nine genotypes among the offspring, and each one makes up one part"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Two independent 3:1 ratios multiply: $(3 + 1)(3 + 1) = 9 + 3 + 3 + 1$.",
+    "options": [
+     "Only one box in sixteen is <i>AA BB</i>. The 9 counts every box with at least one <i>A</i> and at least one <i>B</i>.",
+     "Right: 3/4 of 3/4 is 9/16.",
+     "Each parent makes four kinds of gamete, and only one kind carries both dominant alleles.",
+     "There are nine genotypes, but that is a coincidence. They are spread over all four phenotype classes."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-10",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "A pea plant grown from a round yellow seed self-fertilizes. Its seeds are 3/4 round yellow and 1/4 round green, with no wrinkled seeds among 200. What is its genotype?",
+   "options": [
+    "<i>Rr YY</i>",
+    "<i>RR YY</i>",
+    "<i>RR Yy</i>",
+    "<i>Rr Yy</i>"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "Read one gene at a time. Shape: all round, so <i>RR</i>. Color: 3:1, so <i>Yy</i>.",
+    "options": [
+     "This would give 3 round yellow to 1 wrinkled yellow.",
+     "This is true-breeding, so every seed would be round and yellow.",
+     "Right: no wrinkled seeds points to <i>RR</i>, and 3 yellow to 1 green means <i>Yy</i>.",
+     "This would give wrinkled seeds too, in a 9:3:3:1 ratio."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-11",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "What are the parents of cross 3?",
+   "stimulus": "two-gene-crosses-s2",
+   "options": [
+    "<i>Aa Dd</i> × <i>Aa Dd</i>",
+    "<i>Aa Dd</i> × <i>aa Dd</i>",
+    "<i>AA Dd</i> × <i>Aa dd</i>",
+    "<i>Aa Dd</i> × <i>Aa dd</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Split the table by gene. Purple to green is $120 : 41$, so both parents are <i>Aa</i>. Tall to dwarf is $81 : 80$, so the cross is <i>Dd</i> × <i>dd</i>.",
+    "options": [
+     "The second parent is dwarf, so it is <i>dd</i>. This cross would also give 3 tall to 1 dwarf.",
+     "Both parents have purple stems, so neither is <i>aa</i>.",
+     "An <i>AA</i> parent would give only purple stems, but 41 offspring are green.",
+     "Right: stems are 120 purple to 41 green, about 3:1. Height is 81 tall to 80 dwarf, 1:1."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-12",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Which genotypes fit cross 4?",
+   "stimulus": "two-gene-crosses-s2",
+   "options": [
+    "<i>AA Dd</i> × <i>aa Dd</i>",
+    "<i>Aa Dd</i> × <i>aa Dd</i>",
+    "<i>AA DD</i> × <i>aa Dd</i>",
+    "<i>AA Dd</i> × <i>aa dd</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Stems: $60 : 0$ means <i>AA</i> × <i>aa</i>. Height: $45 : 15$ means <i>Dd</i> × <i>Dd</i>. Put the two answers together.",
+    "options": [
+     "Right: every offspring is purple, so the purple parent is <i>AA</i>. Tall to dwarf is 45 to 15, or 3:1, so both parents are <i>Dd</i>.",
+     "This would give half green stems, and there are none among 60.",
+     "A <i>DD</i> parent would give only tall plants, but 15 offspring are dwarf.",
+     "The second parent is tall, so it cannot be <i>dd</i>."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-13",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "The parents of cross 1 are crossed again and give 320 offspring. How many do you expect to be tall with green stems?",
+   "stimulus": "two-gene-crosses-s2",
+   "why": {
+    "correct": "Cross 1 is close to 9:3:3:1, so both parents are <i>Aa Dd</i>. Green stem 1/4, tall 3/4: $\\frac{1}{4} \\times \\frac{3}{4} = \\frac{3}{16}$, and $\\frac{3}{16} \\times 320 = 60$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      320,
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa Dd",
+        "Aa Dd",
+        "aa D_"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "mul",
+       "args": [
+        320,
+        0.25
+       ]
+      },
+      "why": "That is all the green-stemmed plants. Only 3/4 of them are tall."
+     },
+     {
+      "value": 20,
+      "why": "That is 1/16 of 320, the expectation for dwarf plants with green stems."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-14",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "Pick a dwarf plant with a purple stem from cross 3 at random. What is the chance that it is <i>AA dd</i>?",
+   "stimulus": "two-gene-crosses-s2",
+   "why": {
+    "correct": "A dwarf plant is <i>dd</i> for certain. For stems, the parents are <i>Aa</i> × <i>Aa</i>, and among purple offspring 1/3 are <i>AA</i>. So the chance is 1/3."
+   },
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa Dd",
+        "Aa dd",
+        "AA dd"
+       ]
+      },
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa Dd",
+        "Aa dd",
+        "A_ dd"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.125,
+      "why": "That is the share of AA dd among all the offspring of cross 3. You already know the plant is dwarf with a purple stem, so take the share within that group."
+     },
+     {
+      "value": 0.25,
+      "why": "That is the chance of AA among all offspring of Aa × Aa. The plant is purple, so aa is ruled out and the share is 1 out of 3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-15",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "q": "True-breeding <i>AA bb</i> is crossed with true-breeding <i>aa BB</i>, and the F<sub>1</sub> self-fertilizes. The genes assort independently. What fraction of the F<sub>2</sub> looks like one of the two original parents?",
+   "why": {
+    "correct": "The F<sub>1</sub> is <i>Aa Bb</i>, as it would be from <i>AA BB</i> × <i>aa bb</i>. The F<sub>2</sub> is 9:3:3:1. The parents look like the two middle classes: $\\frac{3}{16} + \\frac{3}{16} = \\frac{3}{8}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sum",
+     "args": [
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa Bb",
+        "Aa Bb",
+        "A_ bb"
+       ]
+      },
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa Bb",
+        "Aa Bb",
+        "aa B_"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        10,
+        16
+       ]
+      },
+      "why": "That fits parents AABB and aabb (9 + 1 parts). Here the parents each show one dominant and one recessive trait."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        3,
+        16
+       ]
+      },
+      "why": "That counts plants like one of the parents. Add the plants that look like the other."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        16
+       ]
+      },
+      "why": "That counts only the genotypes AAbb and aaBB. Plants that look like the parents include Aabb and aaBb."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-16",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "multi",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "q": "Which of these plants can make an <i>ab</i> gamete? Select all that can.",
+   "options": [
+    "<i>Aa Bb</i>",
+    "<i>Aa bb</i>",
+    "<i>aa Bb</i>",
+    "<i>AA bb</i>",
+    "<i>aa BB</i>",
+    "<i>AA Bb</i>"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "A gamete can carry only alleles that the plant has. Check that the plant has at least one <i>a</i> and at least one <i>b</i>.",
+    "options": [
+     "Can: it has both <i>a</i> and <i>b</i>, and makes <i>ab</i> in 1/4 of its gametes.",
+     "Can: every gamete gets <i>b</i>, and half get <i>a</i>.",
+     "Can: every gamete gets <i>a</i>, and half get <i>b</i>.",
+     "Cannot: it has no <i>a</i> allele.",
+     "Cannot: it has no <i>b</i> allele.",
+     "Cannot: it has no <i>a</i> allele."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-17",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "For which pair of genes should you <b>not</b> expect independent assortment?",
+   "options": [
+    "Two genes that affect two unrelated traits",
+    "Two genes very close together on the same chromosome",
+    "Two genes on two different chromosomes",
+    "One gene on a long chromosome and one on a short chromosome"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Independent assortment comes from separate pairs of homologs lining up at random. Two genes on the same chromosome are moved by the same pair. If they are far apart, crossing over can still mix them thoroughly, but if they are close it seldom separates them.",
+    "options": [
+     "What the genes do is not the point. What counts is where they sit.",
+     "Right: alleles that sit side by side nearly always go into the same gamete. A later chapter works out the numbers.",
+     "The two homolog pairs line up independently, so these genes assort independently.",
+     "The size of a chromosome does not matter. Different chromosomes line up independently."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-18",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "An <i>Aa Bb</i> plant is crossed with an <i>aa bb</i> plant, and the genes assort independently. Why are the four offspring phenotypes equally common?",
+   "options": [
+    "Both parents make four kinds of gametes, and these pair up in equal numbers",
+    "Dominant and recessive alleles are equally common in the two parents together",
+    "The <i>aa bb</i> parent adds only <i>ab</i>, so phenotypes copy the other parent's gametes",
+    "Each parent supplies half of the dominant alleles, so the four classes balance out"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "This is a testcross for two genes at once. It shows the gametes of the tested plant directly, which is why geneticists use it so often.",
+    "options": [
+     "The <i>aa bb</i> parent makes only <i>ab</i> gametes.",
+     "Across both parents there are more recessive alleles (six of eight). The gametes of <i>Aa Bb</i> are what matter.",
+     "Right: the gametes are 1/4 each, so the phenotypes are 1:1:1:1.",
+     "The <i>aa bb</i> parent has no dominant allele to supply. Every dominant allele comes from <i>Aa Bb</i>."
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-19",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "numeric",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "q": "In the F<sub>2</sub> of an <i>Aa Bb</i> plant that self-fertilized, you pick a plant that shows both dominant phenotypes. What is the chance that it is heterozygous for both genes?",
+   "why": {
+    "correct": "One gene at a time: a plant with a dominant phenotype is heterozygous with chance 2/3. For both genes, $\\frac{2}{3} \\times \\frac{2}{3} = \\frac{4}{9}$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "conditional",
+     "args": [
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa Bb",
+        "Aa Bb",
+        "Aa Bb"
+       ]
+      },
+      {
+       "fn": "crossProb",
+       "args": [
+        "Aa Bb",
+        "Aa Bb",
+        "A_ B_"
+       ]
+      }
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 0.25,
+      "why": "That is the share among all the F₂. You know this plant is in the 9/16 that show both dominant phenotypes: 4 parts out of 9."
+     },
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        2,
+        3
+       ]
+      },
+      "why": "That is the chance for one gene. Both genes must be heterozygous: 2/3 times 2/3."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-two-gene-crosses-20",
+   "unit": "mendel-probability",
+   "topic": "two-gene-crosses",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You are given counts for four phenotype classes and asked for the parents' genotypes. Put the steps in order.",
+   "options": [
+    "Choose one gene and add the classes together so that the other gene disappears",
+    "Compare that gene's two totals with 3:1, 1:1 and all dominant",
+    "Write the parents' genotypes for that gene",
+    "Repeat for the other gene",
+    "Put the two genotypes together and check that they predict all four classes"
+   ],
+   "why": {
+    "correct": "One gene at a time, then combine, then check. The check matters, because two genes can each look right on their own and still not assort independently."
+   }
+  }
+ ]
+}

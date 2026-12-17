@@ -1,0 +1,53 @@
+<p>Here are two things a lab can measure: the sequence of a piece of DNA, and the sequence of an RNA made from it. The RNA reads <code style="white-space:nowrap">5′-ACUGGA-3′</code>. One DNA strand reads <code style="white-space:nowrap">5′-ACTGGA-3′</code> at that place. The RNA looks like a copy of that strand, with U in place of T. It was in fact built on the <i>other</i> strand. This page sorts out which strand does what, where RNA starts and stops, and what mutations in each place do.</p>
+
+<h2>From DNA to RNA to protein</h2>
+<p>A gene that codes for a protein is used in two steps. <b>Transcription</b> copies one strand of the gene into RNA. For protein genes this is <b>messenger RNA</b>, or mRNA. <b>Translation</b> then reads the mRNA and builds a protein from it. The two steps use different enzymes and different start and stop signals. Mixing those signals up is one of the most common errors in genetics.</p>
+
+<h2>One strand is the template</h2>
+<p><b>RNA polymerase</b> opens the DNA and builds RNA 5′ to 3′. It needs no primer. The strand it pairs the RNA with is the <b>template strand</b>, read 3′ to 5′. The other is the <b>coding strand</b>. It has the same sequence and direction as the RNA, with T where the RNA has U.</p>
+<figure id="fig-bubble" data-fig="transcription-genetics-bubble"><figcaption>The RNA pairs with the template strand. Compare it with the coding strand: the letters match.</figcaption></figure><div class="worked">
+<p><b>Worked problem: which strand was the template?</b> An RNA contains <code style="white-space:nowrap">5′-CUUGAGGCAU-3′</code>. The DNA it came from is:</p>
+<span role="group" tabindex="0" aria-label="Sequence" style="display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">5′-ATATGCCTCAAGTT-3′
+3′-TATACGGAGTTCAA-5′</span>
+<p><b>1. Turn the RNA into DNA letters:</b> <code style="white-space:nowrap">5′-CTTGAGGCAT-3′</code>.</p>
+<p><b>2. Look for it, read 5′ to 3′, on each strand.</b> The top strand, left to right, does not contain it. The bottom strand, read from its 5′ end on the right, does: AACTTGAGGCATAT.</p>
+<p><b>3. Conclude.</b> The bottom strand is the coding strand here, so the <b>top strand is the template</b>. RNA polymerase moved from right to left.</p>
+<p>The same gene always uses the same template. A neighbor on the same chromosome may use the other strand.</p>
+</div>
+
+<h2>The promoter: where, and which way</h2>
+<p>A <b>promoter</b> is a DNA sequence where RNA polymerase binds. It fixes the start and, because it is not symmetric, the direction. The first base pair copied is called +1. <b>Upstream</b> means back toward the promoter, with negative numbers. <b>Downstream</b> means onward in the direction of transcription. These words follow the gene, not the page: for a gene that points left, upstream is on the right.</p>
+<p>Many bacterial promoters have two short boxes, centered near −35 and −10. Their most common sequences on the coding strand are TTGACA and TATAAT, with about 17 bp between them. Real promoters match these more or less well, and a better match usually gives more RNA. In eukaryotes, RNA polymerase II transcribes the protein genes. It needs helper proteins to find the promoter, which in some genes has a TATA box about 30 bp upstream of +1.</p>
+<div class="worked">
+<p><b>Worked problem: from DNA to RNA.</b> A bacterial gene begins like this, with bases in groups of six. Transcription starts at the first base of the third group.</p>
+<span role="group" tabindex="0" aria-label="Sequence" style="display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 14px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">5′-TATAAT GCAGTC ACTGGA TTCGAC-3′
+3′-ATATTA CGTCAG TGACCT AAGCTG-5′</span>
+<p><b>1. Find the direction.</b> TATAAT reads 5′ to 3′ on the top strand, so the top is the coding strand and the gene runs to the right.</p>
+<p><b>2. Find +1.</b> It is the A at the start of the third group, just beyond the −10 box and six more pairs.</p>
+<p><b>3. Write the RNA:</b> the coding strand from +1 on, with U for T: <code style="white-space:nowrap">5′-ACUGGAUUCGAC…-3′</code>.</p>
+<p><b>4. Check against the template.</b> The bottom strand from +1 reads <code style="white-space:nowrap">3′-TGACCTAAGCTG-5′</code>, which pairs with the RNA at every base. TATAAT is not in the RNA.</p>
+</div>
+
+<h2>The terminator: copied, then used</h2>
+<p>A <b>terminator</b> ends transcription. In a common bacterial type, the end of the RNA folds back on itself into a hairpin, followed by a run of U. The hairpin stalls the enzyme and the weak U–A pairs let the RNA go. So the terminator has to be transcribed to work. It is part of the RNA, near its 3′ end, but it is not translated into protein.</p>
+<figure id="fig-layout" data-fig="transcription-genetics-layout"><figcaption>Two genes on the same DNA. The second one uses the other strand, so its promoter is on the right.</figcaption></figure>
+
+<h2>What mutations do here</h2>
+<table class="compare">
+<thead><tr><th>Where the change is</th><th>Amount of RNA</th><th>Sequence of the RNA</th></tr></thead>
+<tbody>
+<tr><th>Promoter</th><td>Less, or sometimes more</td><td>Same</td></tr>
+<tr><th>Transcribed part</th><td>Usually about the same</td><td>Changed at that base</td></tr>
+<tr><th>Terminator</th><td>About the same</td><td>Longer: it runs on past the usual end</td></tr>
+</tbody>
+</table>
+<p>To read such data, ask first whether the RNA has changed in amount, in length or in sequence. A lower amount points to the promoter. Extra length at the 3′ end points to the terminator. A changed base points to a place downstream of +1, and you can find it by counting.</p>
+<p>A promoter works only on the DNA molecule it is part of. In a cell with two copies of a gene, a strong promoter on one copy cannot help the other copy. That makes promoter mutations easy to tell from mutations in genes whose proteins can move through the cell.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Writing RNA that matches the template.</b> RNA is complementary to the template and matches the coding strand.</li>
+<li><b>Putting the promoter in the RNA.</b> The RNA starts at +1, downstream of it.</li>
+<li><b>Giving a whole chromosome one template strand.</b> Each gene has its own, set by its promoter.</li>
+<li><b>Ending transcription where the protein ends.</b> RNA polymerase stops at a terminator. The signals for protein are read later, during translation.</li>
+</ul>

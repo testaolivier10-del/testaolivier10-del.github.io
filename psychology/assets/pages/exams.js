@@ -215,7 +215,7 @@
     return '<label class="cx-field"><span>Timing</span><select name="timing">' + TIMINGS.map(function(t){ return '<option value="' + t.id + '"' + (t.id === cfg.timing ? ' selected' : '') + '>' + t.name + '</option>'; }).join('') + '</select></label>';
   }
   function freeExamHtml(fe){
-    if(fe.unlimited) return '';
+    if(fe.unlimited || (SV && SV.saved())) return '';
     if(!fe.available) return Core.gate('exams', 'exams');
     return '<p class="cx-notice psy-ex-free"><b>Your free exam.</b> One exam is free: starting any exam below uses it, and once started you can always finish it. ' + (Core.badge ? Core.badge() : '') + '</p>';
   }
@@ -328,7 +328,7 @@
       var s = summary(), el = app.querySelector('.psy-pr-avail');
       el.textContent = s;
       var btn = app.querySelector('.psy-pr-start');
-      btn.disabled = (cfg.kind === 'mixed' ? !cramOk() : !fe.available) || /^No /.test(s);
+      btn.disabled = !!(SV && SV.saved()) || (cfg.kind === 'mixed' ? !cramOk() : !fe.available) || /^No /.test(s);
       btn.textContent = cfg.kind === 'mixed' ? 'Start the timed set' : cfg.kind === 'unit' ? 'Start the unit test' : formById(cfg.form) ? 'Start ' + formById(cfg.form).title.toLowerCase() : (examPlan().full ? 'Start the practice exam' : 'Start the shorter exam');
     }
     form.addEventListener('change', function(e){
@@ -348,6 +348,7 @@
     });
     form.addEventListener('submit', function(e){ e.preventDefault(); begin(); });
     refresh();
+    if(SV) SV.card();
   }
   function historyHtml(){
     var h = (prefs().examHistory || []).slice(-5).reverse();
@@ -484,7 +485,7 @@
   }
   // A flag set or cleared mid exam repaints the question map (assets/course/flags.js).
   document.addEventListener('levl:flag', function(){ if(run && !run.done && run.qs && app.querySelector('.psy-ex-navcount')) status(); });
-  function guard(e){ if(run && !run.done){ e.preventDefault(); e.returnValue = ''; } }
+  function guard(e){ if(run && !run.done && !(SV && SV.kept())){ e.preventDefault(); e.returnValue = ''; } }
 
   function partName(sec, p){ return p.key ? 'Section ' + sec + ', Part ' + p.key : 'Section ' + (sec === 1 ? 'I' : 'II'); }
   function startSectionOne(pi){
@@ -556,6 +557,7 @@
       Q.hydrate(box, [q], { exam: true, record: false, flag: OWN.items.some(function(x){ return x.id === q.id; }) ? 'session' : undefined, onAnswer: function(res){ lockedIn(q, box, res); } });
       var nEl = box.querySelector('.psy-q-n'); if(nEl) nEl.textContent = (i + 1) + '.';
       var chk = box.querySelector('.psy-check'); if(chk) chk.textContent = 'Lock in answer';
+      if(SV && run.res[q.id]) SV.lock(q, box, run.res[q.id].pick);
     }
     run.els[q.id].hidden = false;
     status();
@@ -845,6 +847,21 @@
 
   /* ------------------------------------------------------ boot */
 
+  /* Come back to an unfinished exam: docs/exam-resume.md. */
+  var SV = null;
+  function saver(){
+    return new Promise(function(res){
+      var s = document.createElement('script');
+      s.src = '/assets/course/exam-save.js';
+      s.onload = function(){ try{ SV = window.LevlExamSave({ ck: 'appsych', px: 'psy', app: app, core: Core, base: BASE, run: function(){ return run; }, off: function(){ return !!CLS; },
+        bank: function(){ return bank; }, own: function(){ return OWN; }, kit: function(){ return K; },
+        start: function(qs, fs, s){ startExam(qs, fs, s.label, s.meta, s.k); }, s1: startSectionOne, s2: startSectionTwo, go: go, goF: goF,
+        score: function(){ selfScore(false); }, setup: renderSetup }); }catch(e){} res(); };
+      s.onerror = function(){ res(); };
+      document.head.appendChild(s);
+    });
+  }
+
   /* ?go=1 from the Practice panel (docs/course-redesign-r4.md decision 5): start the exam the settings describe. */
   function goNow(p){
     if(p.get('go') !== '1') return;
@@ -856,7 +873,7 @@
   function boot(){
     if(!Q || !Core){ app.innerHTML = '<p>Exams could not start. Reload the page to try again.</p>'; return; }
     app.innerHTML = '<p class="psy-small">Loading the question bank…</p>';
-    Promise.all([Core.loadIndex(BASE), kit()]).then(function(r){
+    Promise.all([Core.loadIndex(BASE), kit(), LA ? null : saver()]).then(function(r){
       K = r[1];
       bank = r[0].filter(function(q){ return TOPIC[q.topic] && TOPIC[q.topic].built; });
       blocks = makeBlocks(bank);

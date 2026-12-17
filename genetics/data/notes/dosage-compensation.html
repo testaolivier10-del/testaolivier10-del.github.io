@@ -1,0 +1,54 @@
+<p>A tortoiseshell cat has patches of orange and black fur. The gene behind it is X-linked: one allele gives orange, the other does not. She is heterozygous. But her coat is not an even brown mix. Each patch is fully orange or fully black, as if each bit of skin had chosen one allele and ignored the other. That is close to what happened.</p>
+
+<h2>The problem: one X or two</h2>
+<p>An XX cell has two copies of each X-linked gene and an XY cell has one. Without a correction the XX cell would make about twice as much of hundreds of proteins. Large differences in dose are harmful, so many species have <b>dosage compensation</b>, a way to even out the output. Evolution has found more than one.</p>
+<figure id="fig-ways" data-fig="dosage-compensation-three-ways"><figcaption>Switch one off, turn one up, or turn two down.</figcaption></figure>
+<ul>
+<li><b>Mammals</b> switch off one X in each XX cell.</li>
+<li><b>Fruit flies</b> run the male's single X at about double rate.</li>
+<li><b>The roundworm <i>C. elegans</i></b> runs both X chromosomes of the XX animal at about half rate.</li>
+<li><b>Birds</b> compensate only in part. Many Z genes are more active in ZZ males than in ZW females.</li>
+</ul>
+
+<h2>X inactivation in mammals</h2>
+<p>In a very early female embryo both X chromosomes work. Then, around the time the embryo implants, each cell switches off one of them. This is <b>X inactivation</b>.</p>
+<ol>
+<li>One X starts to make RNA from a gene called <b><i>XIST</i></b>. This RNA is not used to make a protein. It coats the chromosome that made it.</li>
+<li>The coated X is packed tightly and most of its genes go silent. Under a microscope it is a dark spot in the nucleus, a <b>Barr body</b>.</li>
+<li>When the cell divides, both daughter cells keep the same X silent, and so do all their descendants.</li>
+</ol>
+<p>In humans and mice the choice in each cell of the embryo is random: the mother's X or the father's. (Marsupials differ. They switch off the father's X.) So a woman is a <b>mosaic</b>, a mixture of two kinds of cells. Wherever she is heterozygous for an X-linked gene, some of her cells use one allele and the rest use the other.</p>
+<figure id="fig-patches" data-fig="dosage-compensation-patches"><figcaption>The choice is random, but it is made once. After that it is copied, and a patch is the family of one early cell.</figcaption></figure>
+<p>The rule is "keep one active", not "switch one off". A cell with three X chromosomes has two Barr bodies, and an XXY cell has one. That is also why the rare male cat with both orange and black patches usually turns out to be XXY.</p>
+<p>The silenced X is turned on again in the cells that make eggs. An egg can pass on either X, and neither is marked as "the inactive one" for the next generation.</p>
+
+<h2>Not every gene is silenced</h2>
+<p>Some genes on the inactive X stay on. They are said to <b>escape</b>. Genes in the pseudoautosomal region do this, which makes sense: the Y has them too, so both sexes have two working copies. Others escape fully or only in some tissues and some people. A 2017 survey of human tissues found incomplete silencing for about 23% of the genes it tested. On average the inactive X gave about a third as much RNA from these genes as the active X did.</p>
+<p>So XX and XY cells are not identical, and the number of X chromosomes still matters. If inactivation were complete, people with one X or with three would differ little from others.</p>
+<div class="worked">
+<p><b>Worked problem: read the RNA.</b> The RNA of three X-linked genes, <i>P</i>, <i>Q</i> and <i>R</i>, is measured in cells from people with one, two and three X chromosomes. Each reading is a percent of the one-X reading for that gene. <i>P</i>: 100, 100, 100. <i>Q</i>: 100, 160, 220. <i>R</i>: 100, 200, 300. What does each gene do on an inactive X?</p>
+<p><b>1. Count the X chromosomes.</b> Each person has one active X. The numbers of inactive ones are 0, 1 and 2.</p>
+<p><b>2. Ask what each inactive X adds.</b> <i>P</i> adds 0. It is fully silenced.</p>
+<p><b>3. Gene <i>Q</i></b> goes up by 60 for each one. It escapes in part: the inactive X gives 60% as much as the active one.</p>
+<p><b>4. Gene <i>R</i></b> goes up by 100. It escapes completely.</p>
+<p><b>5. Write the pattern.</b> Output = 1 + (number of inactive X chromosomes) × (share that escapes), with the one-X output as 1.</p>
+</div>
+
+<h2>What a mosaic means for carriers</h2>
+<p>A woman heterozygous for an X-linked recessive condition has the working allele active in some cells and the other allele active in the rest. Often the working cells are enough for the whole tissue. In carriers of hemophilia B, for instance, the liver cells that use the working allele put about half the usual amount of clotting factor IX into the blood, and that is usually plenty.</p>
+<p>By chance, the split is not always near 50:50. When one X is active in a large majority of cells, inactivation is <b>skewed</b>. (There is no single cutoff. 80:20 is a common one.) If the cells that matter mostly use the allele that does not work, a carrier can have symptoms. Skewing is one explanation, and it has to be shown in the right tissue. Carriers with the same split in their blood can still differ in how they are affected.</p>
+<div class="worked">
+<p><b>Worked problem: skewing by chance.</b> Suppose a tissue comes from 8 embryo cells, and each chooses an X at random. What is the chance that all 8 switch off the same X? What if the tissue came from 4 cells?</p>
+<p><b>1. Follow one X.</b> All 8 switch off the mother's X with chance $\left(\frac{1}{2}\right)^{8} = \frac{1}{256}$.</p>
+<p><b>2. Add the other way.</b> All 8 could switch off the father's X instead. So $\frac{2}{256} = \frac{1}{128}$, a little under 1%.</p>
+<p><b>3. With 4 cells:</b> $2 \times \left(\frac{1}{2}\right)^{4} = \frac{1}{8}$.</p>
+<p><b>4. Conclude.</b> The fewer the founder cells, the more often chance alone gives extreme skewing. One study of blood cells in 2019 fitted about 8 founder cells.</p>
+</div>
+<p>Skewing can also come from selection. If cells that use one allele grow poorly, the others take over. Then nearly all the cells of that tissue use the same X, although the first choice was random.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Expecting every cell to be half and half.</b> A heterozygous woman may have half the usual amount of an enzyme in a blood sample, but each cell has full output or none.</li>
+<li><b>Thinking the inactive X is lost.</b> It is copied at each S phase and passed to both daughter cells.</li>
+<li><b>Calling a carrier woman with mild signs an exception to genetics.</b> Mosaic tissue is what X inactivation predicts.</li>
+</ul>

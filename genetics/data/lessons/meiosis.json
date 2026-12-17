@@ -1,0 +1,72 @@
+{
+ "topic": "meiosis",
+ "hook": "Each of your parents has 46 chromosomes, and so do you. If each had passed on every chromosome, you would have 92. Somewhere between your parents' cells and yours, the number was cut in half, with exactly one of each pair in each gamete. This lesson shows the two divisions that do it.",
+ "prereq": [
+  {
+   "q": "In mitosis, what separates in anaphase?",
+   "options": [
+    "Sister chromatids",
+    "Homologous chromosomes",
+    "The two strands of a DNA molecule"
+   ],
+   "correct": 0,
+   "why": "Each chromosome lines up alone, and its two sisters part.",
+   "review": "mitosis-cell-cycle"
+  },
+  {
+   "q": "A cell has one chromosome of each kind, each made of two sister chromatids. What is its state?",
+   "options": [
+    "n and 2C",
+    "2n and 2C",
+    "n and 1C"
+   ],
+   "correct": 0,
+   "why": "No homologs means haploid. Two chromatids for each chromosome means 2C.",
+   "review": "ploidy-homologs"
+  }
+ ],
+ "figure": {
+  "figure": "meiosis-stages",
+  "caption": "Homologs part in the first division, sister chromatids in the second."
+ },
+ "chain": [
+  {
+   "cause": "The DNA is copied once",
+   "effect": "the cell is 2n and 4C, with two sister chromatids in each chromosome"
+  },
+  {
+   "cause": "Homologs pair and then go to opposite poles in anaphase I",
+   "effect": "each cell has one of each pair: n and 2C"
+  },
+  {
+   "cause": "Cohesin at the centromere is protected",
+   "effect": "the sisters stay together until meiosis II"
+  },
+  {
+   "cause": "That cohesin is cut in anaphase II",
+   "effect": "the sisters part, and each product is n and 1C"
+  }
+ ],
+ "ideas": [
+  "<b>One copying, two divisions:</b> 4C to 2C to 1C.",
+  "<b>Meiosis I separates homologs.</b> The chromosome number halves here.",
+  "<b>Meiosis II separates sister chromatids.</b> The chromosome number per cell stays n.",
+  "An <i>Aa</i> cell gives two <i>A</i> and two <i>a</i> products. A gamete carries one allele of each gene.",
+  "To name a picture: partners side by side means meiosis I. Single file means mitosis (homologs present) or meiosis II (no homologs)."
+ ],
+ "misconception": {
+  "wrong": "The cells become haploid in meiosis II, because that is when the DNA reaches 1C.",
+  "right": "They are haploid after meiosis I, when the homologs go to different cells. Meiosis II halves the DNA from 2C to 1C and leaves the chromosome number at n."
+ },
+ "check": [
+  "gen-meiosis-1",
+  "gen-meiosis-2",
+  "gen-meiosis-3",
+  "gen-meiosis-4",
+  "gen-meiosis-7",
+  "gen-meiosis-8",
+  "gen-meiosis-10",
+  "gen-meiosis-17"
+ ],
+ "summary": "Meiosis copies the DNA once and divides twice. In meiosis I homologs pair and separate, which takes the cell from 2n to n. In meiosis II sister chromatids separate, which takes it from 2C to 1C. Each gamete carries one allele of each gene. Cohesin at the centromere, protected in meiosis I, keeps the sisters together until their turn."
+}

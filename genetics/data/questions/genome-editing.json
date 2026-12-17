@@ -1,0 +1,614 @@
+{
+ "stimuli": {
+  "genome-editing-s1": {
+   "kind": "text",
+   "title": "A target region and three edited clones",
+   "source": "Invented sequence for practice",
+   "passage": "The first 78 bases of a coding region are below, numbered from the A of the ATG. The gene continues past base 78. Bases 43 to 45 read AGG.<span role=\"group\" tabindex=\"0\" aria-label=\"Both strands of the target region\" style=\"display:block;overflow-x:auto;white-space:pre;margin:8px 0;font:600 13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace\">5′-ATGGCTCAAGTTCGGACCTTAAGCGGTGCAAGTCCTGAT\nTACAGGCATTGCGAATCTTCAGGCTGGACGTTGCCGTAC-3′\n3′-TACCGAGTTCAAGCCTGGAATTCGCCACGTTCAGGACTA\nATGTCCGTAACGCTTAGAAGTCCGACCTGCAACGGCATG-5′</span><p>The normal protein begins Met-Ala-Gln-Val-Arg-Thr-Leu-Ser-Gly-Ala-Ser-Pro-Asp-Tyr-Arg-His. Cas9 and one guide RNA are delivered, single cells are grown into clones, and three clones are sequenced. Clone 1 has lost base 39. Clone 2 has lost bases 37 to 39. Clone 3 has one extra base between bases 39 and 40.</p>"
+  },
+  "genome-editing-s2": {
+   "kind": "quantitative",
+   "title": "Four candidate off-target sites",
+   "invented": true,
+   "text": "The guide matches 5&prime;-GCGGTGCAAGTCCTGATTAC-3&prime;. Four other places in the genome resemble it. Positions are numbered 1 at the end furthest from the PAM and 20 at the end next to it. The last column is the sequence immediately 3&prime; of the 20 bases.",
+   "table": {
+    "caption": "Candidate off-target sites (invented sequences for practice)",
+    "cols": [
+     "Site",
+     "Mismatches",
+     "Positions of the mismatches",
+     "Next three bases"
+    ],
+    "rows": [
+     [
+      "P",
+      "0",
+      "none",
+      "AGT"
+     ],
+     [
+      "Q",
+      "2",
+      "3 and 6",
+      "TGG"
+     ],
+     [
+      "R",
+      "2",
+      "16 and 18",
+      "CGG"
+     ],
+     [
+      "S",
+      "1",
+      "20",
+      "GGG"
+     ]
+    ]
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "gen-genome-editing-1",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "genome-editing-s1",
+   "q": "Which 20 bases does the guide RNA match, using the PAM at bases 43 to 45?",
+   "options": [
+    "Bases 23 to 42",
+    "Bases 43 to 62",
+    "Bases 26 to 45",
+    "Bases 20 to 39"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "The matched region lies immediately 5&prime; of the PAM on the same strand, so counting back 20 bases from base 43 gives bases 23 to 42, which read GCGGTGCAAGTCCTGATTAC.",
+    "options": [
+     "Right: the 20 bases just upstream of the PAM.",
+     "That is the stretch starting at the PAM, so it runs the wrong way from it.",
+     "That includes the PAM itself, which is in the DNA and not in the guide.",
+     "That stops 3 bases short of the PAM, which is where the cut falls, not where the match ends."
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-2",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "numeric",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "genome-editing-s1",
+   "q": "Cas9 cuts 3 bp from the PAM. Counting from the A of the ATG as base 1, the cut falls between this base and the next one. Which base number is it?",
+   "why": {
+    "correct": "The PAM begins at base 43, so 3 bp from it puts the break between bases 39 and 40: $43 - 3 - 1 = 39$. Codon 13 is bases 37 to 39 and codon 14 is bases 40 to 42, so this cut lands exactly on a codon boundary."
+   },
+   "numeric": {
+    "tol": 0,
+    "from": {
+     "fn": "sub",
+     "args": [
+      {
+       "fn": "sub",
+       "args": [
+        43,
+        3
+       ]
+      },
+      1
+     ]
+    },
+    "mistakes": [
+     {
+      "value": 40,
+      "why": "That is the base after the cut. The question asks for the base before it."
+     },
+     {
+      "value": 42,
+      "why": "Base 42 is the last base of the matched region, which is next to the PAM. The cut sits 3 bp further in."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-3",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "genome-editing-s1",
+   "q": "What protein does clone 2 make?",
+   "options": [
+    "The normal protein with the aspartate at position 13 missing",
+    "The normal protein with the tyrosine at position 14 missing and the rest unchanged",
+    "The first twelve amino acids, then a different sequence",
+    "No protein whatever, because the deletion disturbs the start codon at bases 1 to 3"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Bases 37 to 39 are GAT, which is codon 13 and codes for aspartate. Removing three bases removes exactly that codon and leaves the reading frame intact, so everything from position 13 onward is the normal sequence minus one residue.",
+    "options": [
+     "Right: one codon removed, frame kept.",
+     "Codon 14 is bases 40 to 42 and is untouched.",
+     "That is what a frameshift gives, and three bases is not a frameshift.",
+     "The ATG at bases 1 to 3 is far from the cut, and nothing in these clones touches it."
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-4",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "single",
+   "practice": "6",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "genome-editing-s1",
+   "q": "Clone 1 lost base 39, a T. Why does the protein still start Met-Ala-Gln-Val-Arg-Thr-Leu-Ser-Gly-Ala-Ser-Pro-Asp?",
+   "options": [
+    "Bases 37 and 38 are GA and the next base along is a T, so codon 13 still reads GAT",
+    "The ribosome skips a single missing base and keeps the frame",
+    "Losing a base after codon 12 shifts the frame from codon 15 onward",
+    "Aspartate is coded by GAT and also by the two-base sequence GA when a base is missing"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Codon 13 was GAT using bases 37, 38 and 39. With base 39 gone, the codon is built from bases 37 and 38 plus the next base in line, which happens to be the T that was base 40. So codon 13 reads GAT again and the shift shows up at codon 14. Reading the new sequence base by base is the only way to catch this.",
+    "options": [
+     "Right: the base pulled in from downstream happens to be identical.",
+     "Ribosomes do not skip bases; they read three at a time from where they started.",
+     "The shift begins at the first codon that has to borrow from downstream, which here is codon 14.",
+     "Every codon is three bases. There is no two-base codon."
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-5",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "genome-editing-s1",
+   "q": "Select every statement about these three clones that is sound.",
+   "options": [
+    "Clones 1 and 3 are the ones likely to be knockouts",
+    "Three different alleles from one experiment is expected, because end joining is not precise",
+    "Clone 2 should be tested for function before it is called a null allele",
+    "Clone 2 shows that the guide RNA bound the wrong site",
+    "Clone 3 was made by homology-directed repair",
+    "The three clones were each cut at a different place in the gene"
+   ],
+   "correct": [
+    0,
+    1,
+    2
+   ],
+   "why": {
+    "correct": "A loss or gain of one base shifts the frame and almost always destroys the protein, while a 3 bp loss leaves a protein short by one residue, which may still work. Different cells repairing the same cut differently is the normal outcome of end joining, which is why clones are grown and sequenced one at a time.",
+    "options": [
+     "Sound: both shift the reading frame.",
+     "Sound: each cell joins the ends in its own way.",
+     "Sound: one missing residue is not automatically a loss of function.",
+     "All three changes are at the predicted cut site, so the guide bound where it was meant to.",
+     "A single added base with no donor supplied is a typical end-joining product.",
+     "All three changes sit at bases 37 to 40, the predicted cut site, so one guide cut all three in the same place."
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-6",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why does Cas9 need a PAM at all, given that the guide already matches 20 bases?",
+   "options": [
+    "Cas9 finds a PAM first and tests the guide there, so searching is fast",
+    "The PAM pairs with the 3&prime; end of the guide RNA to hold the complex in place",
+    "The PAM marks which of the two strands will be cut",
+    "The PAM is where the guide RNA is loaded into Cas9"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Testing a 20-base match at every position in a genome would be far too slow. Cas9 scans for the short PAM, and only beside one does it open the helix and check the guide. That also explains the practical limit on editing: a site with no NGG nearby cannot be targeted by this Cas9.",
+    "options": [
+     "Right: a short motif narrows the search before the long match is tested.",
+     "The PAM is not paired by the guide; it is read by the protein.",
+     "Which strand is cut follows from which strand the guide matches; Cas9 cuts both.",
+     "Loading happens before the complex ever meets the DNA."
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-7",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "You want to change one base in a gene to a chosen different base, with nothing else altered. What has to be supplied besides Cas9 and a guide?",
+   "options": [
+    "A donor DNA matching the region and carrying the change you want",
+    "A second guide RNA on the opposite strand",
+    "A plasmid carrying the whole gene with its own promoter",
+    "An inhibitor of DNA polymerase, so the break is not repaired"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "A precise change needs a template, so homology-directed repair can copy the change in. Without a donor the break is closed by end joining, which gives a small insertion or deletion rather than the base you asked for.",
+    "options": [
+     "Right: a knock-in needs a donor.",
+     "A second guide cuts a second place and does not make the repair precise.",
+     "That would add a gene rather than change the one in place.",
+     "Blocking repair leaves a broken chromosome, which the cell will not tolerate."
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-8",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "What is the difference between editing a gene and adding a transgene?",
+   "options": [
+    "Editing changes the gene in place; a transgene is added elsewhere with its own promoter",
+    "Editing works in bacteria and transgenes work in eukaryotes",
+    "Editing needs a donor DNA and a transgene does not",
+    "Editing produces a heritable change and adding a transgene does not produce one"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Editing works on the copy already in the genome, at its own locus and under its own control sequences. A transgene is an extra copy inserted somewhere the method chose, carrying a promoter with it, so its expression pattern is its own rather than the gene’s.",
+    "options": [
+     "Right: in place against added elsewhere.",
+     "Both approaches are used in both kinds of organism.",
+     "A donor is needed for a knock-in, not for editing in general.",
+     "Both are passed to daughter cells, and both are passed to offspring if they are in the germ line."
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-9",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "A guide matches 20 bases. Treating the four bases as equally likely and independent, how many base pairs of random sequence would you expect to search before meeting that 20-base sequence once? Give your answer as a power of four worked out: that is, give the number.",
+   "why": {
+    "correct": "Each position has 4 choices, so a given 20-base string turns up about once in $4^{20} = 1{,}099{,}511{,}627{,}776$ base pairs, a little over a trillion. Multiplying 4 by 20 gives 80, which is not it: each extra position multiplies the number of possible sequences by 4 rather than adding to it. A human genome is about 3 billion base pairs, so a 20-base match is usually unique, which is the whole reason the tool is specific. Real DNA is not random, so this is an estimate and not a count."
+   },
+   "numeric": {
+    "rel": 0.01,
+    "from": {
+     "fn": "pow",
+     "args": [
+      4,
+      20
+     ]
+    },
+    "mistakes": [
+     {
+      "from": {
+       "fn": "pow",
+       "args": [
+        2,
+        20
+       ]
+      },
+      "why": "That treats each position as a coin flip. There are four bases, not two."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-10",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 2,
+   "stimulus": "genome-editing-s2",
+   "q": "Which site, despite matching the guide perfectly, is not cut?",
+   "options": [
+    "Site P",
+    "Site Q",
+    "Site R",
+    "Site S"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Site P matches all 20 bases, but the three bases beside it read AGT, which is not NGG. Cas9 looks for the PAM before it tests the guide, so without one it never opens the helix there.",
+    "options": [
+     "Right: a perfect match with no PAM is not a target.",
+     "TGG fits NGG, so this site has a usable PAM.",
+     "CGG fits NGG, so this site has a usable PAM.",
+     "GGG fits NGG, so this site has a usable PAM."
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-11",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "single",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "genome-editing-s2",
+   "q": "Sites Q and R each carry two mismatches and each has a usable PAM. Which is more likely to be cut, and why?",
+   "options": [
+    "Q, because its mismatches are at positions 3 and 6, far from the PAM",
+    "R, because its mismatches are closer together than Q’s",
+    "R, because CGG is a stronger PAM than TGG",
+    "Neither, because two mismatches rule a site out"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Mismatches in the ten or so bases nearest the PAM are poorly tolerated, because that is where pairing starts and where the complex commits. Q’s mismatches sit at the far end of the guide, where Cas9 often tolerates them. R’s sit at positions 16 and 18, inside the region that matters most.",
+    "options": [
+     "Right: position matters more than number here.",
+     "How close two mismatches are to each other is not the rule; how close they are to the PAM is.",
+     "Both fit NGG, and the first base of the PAM is the N.",
+     "Two mismatches at the far end are often tolerated, which is why off-target cuts happen."
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-12",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "single",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "genome-editing-s2",
+   "q": "Site S has one mismatch, at position 20. How should that be weighed against site Q, which has two?",
+   "options": [
+    "Position 20 is right against the PAM, where a mismatch costs most",
+    "Fewer mismatches is safer, so site S is the lower risk",
+    "Position 20 is outside the guide, so site S is a perfect match",
+    "A mismatch at any one position is tolerated, so site S is cut about as efficiently as the real target"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Position 20 is the base nearest the PAM, the least forgiving position in the guide. So a single mismatch there can cost more than two mismatches at positions 3 and 6. This is why off-target prediction weights positions rather than counting matches.",
+    "options": [
+     "Right: where the mismatch sits can outweigh how many there are.",
+     "This is the mistake the item is built around: a raw count hides where the mismatches sit.",
+     "Positions 1 to 20 are the guide; the PAM is the three bases after them.",
+     "A mismatch next to the PAM commonly lowers cutting a long way."
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-13",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "multi",
+   "practice": "5",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "genome-editing-s2",
+   "q": "Your edited cells are going into an experiment and you want to know whether any of these sites was cut. Select every step that belongs in that check.",
+   "options": [
+    "Amplify and sequence each candidate site in the edited cells",
+    "Use a method that reports double-strand breaks across the whole genome, without predicting sites first",
+    "Rerun the prediction with a second piece of software and report the agreement as the result",
+    "Count mismatches at each site and call the sites with two or more clean",
+    "Assume the site with no NGG beside it was cut, to be safe"
+   ],
+   "correct": [
+    0,
+    1
+   ],
+   "why": {
+    "correct": "Prediction tells you where to look; it is not a result. Sequencing the candidate sites in the cells you actually edited gives evidence about those sites, and an unbiased break-mapping method covers places no prediction flagged. The other two options substitute more prediction, or a rule of thumb, for a measurement.",
+    "options": [
+     "Belongs: this measures what happened at the predicted sites.",
+     "Belongs: it catches sites the prediction missed.",
+     "Two predictions agreeing is still a prediction.",
+     "Site R has two mismatches in the worst region, so a count would call it clean when it is the riskiest of the three with a PAM.",
+     "Cas9 does not cut without a PAM, so treating that site as cut would waste effort rather than add caution."
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-14",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "A clone from an end-joining experiment has a 6 bp deletion at the cut site. Is it a knockout?",
+   "options": [
+    "Probably not: 6 is a multiple of 3, so the frame is kept",
+    "Yes, since any deletion at the cut site destroys the protein",
+    "Yes, since a loss of 6 bp is too large a change for the protein to fold correctly",
+    "It is undecidable without knowing the PAM sequence"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Six bases is two whole codons, so the reading frame carries on and the protein is the normal one short by two residues. That may work, work partly, or fail, and the only way to know is to test the protein or the phenotype.",
+    "options": [
+     "Right: in frame, so not automatically a null.",
+     "A deletion that is a multiple of three keeps the frame.",
+     "Two residues is a small change; many proteins tolerate it.",
+     "The PAM sets where the cut was, not what the deletion does to the frame."
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-15",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "The approved CRISPR treatment for sickle cell disease (United States, December 2023) edits blood stem cells outside the body. Why does that matter for what is inherited?",
+   "options": [
+    "No egg or sperm is changed, so the edit is not passed to the person’s children",
+    "The edit is in DNA rather than RNA, so it is not inherited",
+    "Blood stem cells do not divide, so the edit fails to spread",
+    "The edit sits in an enhancer rather than in a coding sequence, so it is not passed on to anyone"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Inheritance runs through the germ line. Cells taken from the blood, edited and returned are body cells, so their descendants are more blood cells and nothing else. The edit is heritable from cell to cell within that person and goes no further.",
+    "options": [
+     "Right: body cells, not germ cells.",
+     "Edits in DNA are exactly what is inherited when they are in germ cells.",
+     "Blood stem cells divide constantly, which is what makes the treatment work.",
+     "An enhancer is DNA like any other and would be inherited if it were edited in a germ cell."
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-16",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "single",
+   "practice": "1",
+   "level": "recall",
+   "diff": 1,
+   "q": "Which part of the editing complex does the experimenter choose, and which is fixed?",
+   "options": [
+    "The 20 bases of the guide are chosen; the PAM is fixed by the nuclease",
+    "The PAM is chosen; the 20 bases of the guide are fixed",
+    "Both are chosen, which is why any sequence can be targeted",
+    "Both are fixed, and the target is chosen by where the complex is delivered"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "You write the 20-base guide to match your target. What the protein requires beside that target is set by which nuclease you use: NGG for the common Cas9. So the PAM limits which sites you can choose at all.",
+    "options": [
+     "Right: the guide is yours, the PAM requirement is the protein’s.",
+     "This reverses the two.",
+     "Sites with no NGG nearby cannot be targeted by this Cas9, so not any sequence will do.",
+     "Delivery puts the complex in a cell; the guide decides where in the genome it acts."
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-17",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "single",
+   "practice": "6",
+   "level": "apply",
+   "diff": 3,
+   "q": "Why does a single Cas9 cut with no donor supplied often leave the sequence unchanged in most cells and an indel in a minority?",
+   "options": [
+    "End joining usually restores the sequence, and a restored site is cut again until a join is imperfect",
+    "Most cells repair the break with a sister chromatid as template",
+    "Cas9 cuts a minority of the cells, and the rest are left unbroken throughout",
+    "Indels appear in cells that were not dividing at the time, and nowhere else"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "End joining is accurate more often than not. An accurately rejoined site still matches the guide and still has its PAM, so Cas9 cuts it again. The cycle runs until a join loses or gains a few bases, which removes the site, so the indel is where the process stops.",
+    "options": [
+     "Right: accurate repair is not an endpoint, because the site survives to be cut again.",
+     "Sister-chromatid repair happens, but it also restores the sequence, so it leads back to another cut.",
+     "Delivery is incomplete in practice, but that does not explain why repaired sites end up as indels.",
+     "Indels from end joining are found in dividing and non-dividing cells alike."
+    ]
+   }
+  },
+  {
+   "id": "gen-genome-editing-18",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "order",
+   "practice": "6",
+   "level": "apply",
+   "diff": 2,
+   "q": "Put the steps in order for making a knockout cell line by editing.",
+   "options": [
+    "Pick a target sequence that has an NGG immediately 3&prime; of it",
+    "Deliver Cas9 and a guide RNA matching the 20 bases beside that PAM",
+    "Cas9 makes a blunt break 3 bp from the PAM",
+    "End joining leaves a small insertion or deletion at the break",
+    "Grow single cells into clones and sequence the site in each one"
+   ],
+   "why": {
+    "correct": "The PAM constrains the design, so it comes first. Everything after the break is the cell’s doing, not yours, which is why the last step matters: you find out what you got rather than deciding it."
+   }
+  },
+  {
+   "id": "gen-genome-editing-19",
+   "unit": "regulation-tools",
+   "topic": "genome-editing",
+   "type": "setup",
+   "practice": "4",
+   "level": "apply",
+   "diff": 2,
+   "q": "Of 240 clones from one editing experiment, 36 carry a 1 bp insertion, 54 a 1 bp deletion, 18 a 3 bp deletion and the rest are unchanged. Write the setup for the percentage of clones whose reading frame is shifted, then give the number.",
+   "why": {
+    "correct": "A shift needs a change that is not a multiple of three, so the 1 bp insertions and the 1 bp deletions count and the 3 bp deletions do not: $\\frac{36 + 54}{240} \\times 100 = 37.5$%. The 3 bp clones are edited but in frame, which is why a count of \"edited\" clones overstates the number of knockouts."
+   },
+   "setup": {
+    "answer": "(36 + 54)/240 * 100",
+    "mistakes": [
+     {
+      "expr": "(36 + 54 + 18)/240 * 100",
+      "why": "That counts the 3 bp deletions as frameshifts. Three bases is one whole codon, so the frame is kept."
+     },
+     {
+      "expr": "(36 + 54)/108 * 100",
+      "why": "That divides by the number of edited clones rather than by all 240 that were screened."
+     }
+    ],
+    "then": {
+     "unit": "%",
+     "places": 1,
+     "from": {
+      "fn": "mul",
+      "args": [
+       {
+        "fn": "div",
+        "args": [
+         {
+          "fn": "add",
+          "args": [
+           36,
+           54
+          ]
+         },
+         240
+        ]
+       },
+       100
+      ]
+     },
+     "mistakes": [
+      {
+       "value": 45,
+       "why": "That includes the 3 bp deletions, which keep the reading frame."
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

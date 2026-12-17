@@ -366,7 +366,7 @@
 
   function footLine(o){
     o = o || {};
-    return '<div class="d5-house"><span>Kept in this browser.</span><a href="' + esc(o.account || '/account.html') + '">Sign in to sync it</a>' +
+    return '<div class="d5-house"><span>Kept in this browser.</span><a href="' + esc(o.account || '/settings.html#acct') + '">Sign in to sync it</a>' +
       '<span class="d5-spacer"></span><a href="' + esc(o.backup || '/privacy.html#backup') + '">Download a backup</a></div>';
   }
 
@@ -491,14 +491,15 @@
       factsHtml(r.facts) + (r.slot ? '<div id="' + r.slot + '" class="d5-slot"></div>' : '') + '</div>';
     if(r.value == null) return html + '<p class="d5-lead">' + (r.empty || 'Answer a few questions and this fills in.') + '</p>' + factsHtml(r.facts) + (r.slot ? '<div id="' + r.slot + '" class="d5-slot"></div>' : '') + (r.foot ? '<p class="d5-foot">' + r.foot + '</p>' : '') + '</div>';
     var v = Math.max(0, Math.min(100, r.value)), sc = r.scale || {}, g = sc.goal;
-    html += '<p class="d5-rd-n"><b>' + v + '</b><span class="d5-rd-u">' + esc(r.unit || '%') + '</span>' + (r.label ? '<span class="d5-rd-l">' + r.label + '</span>' : '') +
+    html += '<p class="d5-rd-n"><b>' + (r.show != null ? r.show : v) + '</b>' + (r.show != null ? '' : '<span class="d5-rd-u">' + esc(r.unit || '%') + '</span>') + (r.label ? '<span class="d5-rd-l">' + r.label + '</span>' : '') +
       (r.pill ? '<span class="d5-pill ' + esc(r.pill.tier || 'mid') + '">' + esc(r.pill.text) + '</span>' : '') + '</p>';
     if(r.explain) html += '<p class="d5-rd-x">' + r.explain + '</p>';
     var bg = sc.zones === false ? 'linear-gradient(90deg,var(--d5-ok-bg) 0 ' + v + '%,var(--surface2) ' + v + '% 100%)' : 'linear-gradient(90deg,var(--d5-low-bg) 0 55%,var(--d5-mid-bg) 55% ' + (g || 80) + '%,var(--d5-ok-bg) ' + (g || 80) + '% 100%)';
     var rg = sc.range && sc.range[1] > sc.range[0] ? '<i class="d5-rd-range" style="left:' + sc.range[0] + '%;width:' + (sc.range[1] - sc.range[0]) + '%"></i>' : '';
     html += '<div class="d5-rd-scale" style="background:' + bg + '" role="img" aria-label="' + esc(sc.aria || (v + (r.unit || '%') + (g != null ? '; ' + (sc.goalText || 'goal ' + g) : '') + (sc.range ? '; likely between ' + sc.range[0] + ' and ' + sc.range[1] : ''))) + '">' + rg +
-      (g != null ? '<i class="d5-rd-goal" style="left:' + g + '%"></i>' : '') + '<i class="d5-rd-dot" style="left:' + Math.max(1.5, Math.min(98.5, v)) + '%"></i></div>';
+      (g != null ? '<i class="d5-rd-goal" style="left:' + g + '%"></i>' : '') + (sc.marks || []).map(function(k){ return '<i class="d5-rd-goal" style="left:' + k.at + '%"></i>'; }).join('') + '<i class="d5-rd-dot" style="left:' + Math.max(1.5, Math.min(98.5, v)) + '%"></i></div>';
     if(g != null) html += '<div class="d5-rd-ticks" aria-hidden="true"><span class="g" style="left:' + g + '%">' + esc(sc.goalText || g + '%') + '</span></div>';
+    else if(sc.marks) html += '<div class="d5-rd-ticks" aria-hidden="true">' + sc.marks.map(function(k){ return '<span class="g" style="left:' + k.at + '%">' + esc(k.text) + '</span>'; }).join('') + '</div>';
     html += factsHtml(r.facts);
     if(r.slot) html += '<div id="' + r.slot + '" class="d5-slot"></div>';
     if(r.foot) html += '<p class="d5-foot">' + r.foot + '</p>';
@@ -517,7 +518,7 @@
   function outcomeCard(o){
     var done = null; try{ done = localStorage.getItem('levl_outcome_' + o.course); }catch(e){}
     if(done) return '';
-    return '<div class="d5-oc" data-d5oc="' + esc(o.course) + '"><p><b>' + esc(o.title || 'How did your exam go?') + '</b> <span class="d5-mut">Optional and anonymous. It is how this estimate gets checked against real results.</span></p>' +
+    return '<div class="d5-oc" data-d5oc="' + esc(o.course) + '"><p><b>' + esc(o.title || 'How did your exam go?') + '</b></p>' +
       '<div class="d5-oc-b">' + o.choices.map(function(c){ return '<button type="button" data-d5ocv="' + esc(c[0]) + '">' + esc(c[1]) + '</button>'; }).join('') + '</div></div>';
   }
   function sendOutcome(el, v){
@@ -532,7 +533,7 @@
   function trendCard(p){
     var tr = trend(p), has = (p.weeks && p.weeks.length) || (p.exams && p.exams.length), html = '<div class="d5-card d5-tr"><div class="d5-tr-k"><h2 class="d5-lbl" id="d5hTrend">Am I getting better</h2>' +
       (p.allHref ? '<a class="d5-tr-all" href="' + esc(p.allHref) + '">' + esc(p.allText || 'All exams') + ' &rarr;</a>' : '') + '</div>';
-    if(!has) return html + '<p class="d5-lead">' + (p.empty || 'Your line starts with your first answers.') + '</p></div>';
+    if(!has) return html + '<p class="d5-lead">' + (p.empty || 'Your line starts with your first answers.') + '</p><p class="d5-start"><a class="d5-nx pri" href="' + esc(p.startHref || 'practice.html') + '">Answer 10 questions</a></p></div>';
     var w = p.weeks || [], line;
     if(w.length >= 2){
       var a = w[0].pct, b = w[w.length - 1].pct, span = Math.max(1, Math.round((w[w.length - 1].t - w[0].t) / (7 * DAY)));
@@ -552,9 +553,11 @@
      row: { name, href, cta, pct, word, weak: { name, pct, href }, cost, bar, tier, gain, links: [{ href, label, kind }], off } */
   var holdSeq = 0;
   function holdCard(f){
-    var id = 'd5h' + (++holdSeq), views = (f.views || []).filter(Boolean), html = '<div class="d5-card d5-hb"><h2 class="d5-lbl" id="d5hHold">What is holding me back</h2>';
+    var id = 'd5h' + (++holdSeq), views = (f.views || []).filter(Boolean), html = '<div class="d5-card d5-hb"><h2 class="d5-lbl" id="d5hHold">What to work on first</h2>';
+    /* empty: no tabs, a next step (docs/design-pass-2026-12.md) */
+    var allEmpty = views.some(function(v){ return !v.locked; }) && views.every(function(v){ return v.locked || (!v.html && (!v.rows || !v.rows.length)); });
     html += '<div class="d5-hb-top">';
-    if(views.length > 1) html += '<div class="d5-seg" role="group" aria-label="Group by">' + views.map(function(v, i){
+    if(views.length > 1 && !allEmpty) html += '<div class="d5-seg" role="group" aria-label="Group by">' + views.map(function(v, i){
       return '<button type="button" data-d5view="' + id + '-' + i + '" aria-pressed="' + (i === 0) + '">' + esc(v.label) + (v.badge || '') + '</button>';
     }).join('') + '</div>';
     if(f.note) html += '<p class="d5-hb-note">' + f.note + '</p>';
@@ -563,7 +566,7 @@
       html += '<div class="d5-view" id="' + id + '-' + i + '"' + (i ? ' hidden' : '') + '>' + (v.intro ? '<p class="d5-mut d5-view-i">' + v.intro + '</p>' : '');
       if(v.locked) html += v.locked;
       else if(v.html) html += v.html;
-      else if(!v.rows || !v.rows.length) html += '<p class="d5-empty">' + (v.empty || 'Answer a few questions and this fills in.') + '</p>';
+      else if(!v.rows || !v.rows.length) html += '<p class="d5-empty">' + (v.empty || 'Answer a few questions and this fills in.') + '</p>' + (allEmpty && !i && !v.locked ? '<p class="d5-start"><a class="d5-nx" href="' + esc(f.startHref || 'practice.html') + '">Start practice</a></p>' : '');
       else {
         // Owner 2026-11-29 (layout C): no points column. Rows stay sorted by what they add to the score, and the
         // header says so in words; the % sits at the end of its own bar.

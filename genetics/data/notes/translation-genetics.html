@@ -1,0 +1,48 @@
+<p>Enzymes cannot see that UUC "looks like" phenylalanine, because it does not. Nothing about three bases resembles an amino acid. The match is made by a go-between that can hold an amino acid at one end and pair with a codon at the other. Change that go-between and the same mRNA gives a different protein, which is how some mutations in one gene can cancel mutations in another.</p>
+
+<h2>tRNA: the adaptor</h2>
+<p>A <b>transfer RNA</b>, or tRNA, is a small folded RNA. At one end it carries an amino acid. At the other it has an <b>anticodon</b>, three bases that pair with a codon. Codon and anticodon are antiparallel, like any two paired strands. So an anticodon written 5′ to 3′ has to be turned around before you compare it with a codon.</p>
+<div class="worked">
+<p><b>Worked problem: from anticodon to codon and back.</b> A tRNA has the anticodon <code style="white-space:nowrap">5′-UGC-3′</code>. Which codons does it read? And which anticodon matches the codon <code style="white-space:nowrap">5′-AUC-3′</code> exactly?</p>
+<p><b>1. Turn the anticodon around:</b> <code style="white-space:nowrap">3′-CGU-5′</code>.</p>
+<p><b>2. Pair it.</b> C–G, G–C, U–A: the codon is <code style="white-space:nowrap">5′-GCA-3′</code>, which means Ala.</p>
+<p><b>3. Allow for wobble at the third base of the codon.</b> The anticodon has U there, and U also accepts G. So it reads GCG as well, also Ala.</p>
+<p><b>4. The other way.</b> Under 5′-AUC-3′ write 3′-UAG-5′. Turned around, the anticodon is <code style="white-space:nowrap">5′-GAU-3′</code>.</p>
+</div>
+<h2>Wobble</h2>
+<p>The pair at the third base of the codon, which faces the 5′ base of the anticodon, is looser than the other two. This is <b>wobble</b>. It lets one tRNA read two or three codons, so a cell needs fewer than 61 kinds of tRNA. It also explains why codons for one amino acid so often differ in their third base. The rules in the figure are Francis Crick's from 1966. Inosine (I) is a modified base found in some anticodons, and other modified bases bend the rules a little.</p>
+<figure id="fig-wobble" data-fig="translation-genetics-wobble"><figcaption>The first two bases of the codon pair strictly. The third has some play.</figcaption></figure>
+
+<h2>The enzymes that hold the code</h2>
+<p>An <b>aminoacyl-tRNA synthetase</b> attaches an amino acid to the right tRNA. Most cells have one such enzyme for each of the 20 amino acids. Each recognizes its amino acid and its set of tRNAs. This is the step where bases are matched with amino acids.</p>
+<p>The ribosome does not check the result. In 1962, François Chapeville and others loaded a tRNA with Cys, then changed the Cys into Ala while it was attached. The extract put Ala where Cys belonged. The ribosome had read the anticodon and trusted the rest.</p>
+
+<h2>The ribosome, step by step</h2>
+<p>A <b>ribosome</b> is made of RNA (rRNA) and proteins, in a small and a large subunit. It moves along the mRNA 5′ to 3′ and has three places for tRNAs. The <b>A site</b> takes in the next loaded tRNA. The <b>P site</b> holds the tRNA with the growing chain. The <b>E site</b> is the exit.</p>
+<figure id="fig-ribosome" data-fig="translation-genetics-ribosome"><figcaption>The anticodons read 3′ to 5′ from left to right, opposite to the mRNA. In the next step the chain moves onto Phe.</figcaption></figure>
+<ul>
+<li><b>Start.</b> In bacteria the small subunit pairs with a short sequence just upstream of the start codon. One mRNA can have several such sites and code for several proteins. In eukaryotes it binds at the 5′ cap and moves along to an AUG, usually the first one. A special tRNA brings Met.</li>
+<li><b>Grow.</b> A tRNA enters the A site. The chain moves from the tRNA in the P site onto the new amino acid. The ribosome moves on by one codon.</li>
+<li><b>Stop.</b> No normal tRNA reads a stop codon. A protein called a release factor binds, and the finished chain comes free.</li>
+</ul>
+<p>The first amino acid made is the one coded nearest to the 5′ end of the mRNA. So an early stop codon leaves the front of the protein and removes the rest.</p>
+<div class="worked">
+<p><b>Worked problem: a lost start codon.</b> A normal mRNA reads 5′-CAUA <b>AUG</b> CCA GAU GGU UAU UGA CUAAC-3′. In a mutant the AUG has become ACG. What is made in each case, if the ribosome starts at the first AUG it meets?</p>
+<p><b>1. Normal:</b> AUG CCA GAU GGU UAU UGA gives Met-Pro-Asp-Gly-Tyr.</p>
+<p><b>2. Mutant: find the next AUG.</b> <code>CAUAACGCCAG AUG GUU AUU GAC UAA C</code>. It spans two of the old codons, GAU and GGU.</p>
+<p><b>3. Compare frames.</b> The new AUG is 7 bases after the old one. 7 is not a multiple of 3, so the frame is different.</p>
+<p><b>4. Read on:</b> Met-Val-Ile-Asp, then UAA. After Met, no part of the normal chain is left.</p>
+<p>When the next AUG is in the same frame, the result is milder: a normal protein without its first amino acids.</p>
+</div>
+
+<h2>When a tRNA mutation rescues a gene</h2>
+<p>Take a gene with an early UAG. Its protein stops short, and the cell is mutant. Now a second mutation, in a tRNA gene, changes an anticodon to 5′-CUA-3′. This tRNA reads UAG and adds its amino acid there, so some full-length protein is made. The second mutation is a suppressor. It works for an early UAG in any gene, and not for other kinds of mutation. Cells survive it because they have other tRNA genes for the normal codon, and because the changed tRNA wins against the release factor just part of the time.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Reading an anticodon in the codon table.</b> The table is for codons.</li>
+<li><b>Writing the anticodon in the direction of the codon.</b> Label both ends, every time.</li>
+<li><b>Giving the stop codon a tRNA.</b> A release factor reads it.</li>
+<li><b>Thinking the ribosome checks the amino acid.</b> The synthetase does that job.</li>
+<li><b>Ending the mRNA at the stop codon.</b> The mRNA goes on into its 3′ untranslated region.</li>
+</ul>

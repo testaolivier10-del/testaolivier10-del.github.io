@@ -1,0 +1,53 @@
+<p>A culture of <i>E. coli</i> is grown with no lactose anywhere near it, and it is full of &beta;-galactosidase anyway. Something in the switch is broken, but six different breaks can give that result, and two of them look identical in a single cell. Jacob and Monod sorted them out around 1960 by building bacteria that carry two copies of the <i>lac</i> region at once, and the reasoning they used is still the fastest way through any regulation problem.</p>
+
+<h2>Writing the genotype</h2>
+<p>List the parts in the order they sit on the DNA: <i>I P O Z Y</i>. A superscript says what each one is. So <i>I<sup>+</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>+</sup></i> is wild type, and <i>I<sup>+</sup> P<sup>+</sup> O<sup>c</sup> Z<sup>+</sup> Y<sup>-</sup></i> has a changed operator and a dead permease gene. A cell carrying a second copy on an F&prime; plasmid is a <b>partial diploid</b>, and its two copies are written with a slash between them.</p>
+<table class="compare">
+<thead><tr><th>Allele</th><th>What is broken</th><th>Effect on its own copy</th></tr></thead>
+<tbody>
+<tr><th><i>I<sup>-</sup></i></th><td>no working repressor is made</td><td>nothing holds the operator, so the operon is on with or without lactose</td></tr>
+<tr><th><i>I<sup>s</sup></i></th><td>a <b>superrepressor</b>: it binds the operator but no longer binds the inducer</td><td>the operator stays covered even with lactose present</td></tr>
+<tr><th><i>O<sup>c</sup></i></th><td>the operator sequence changed, so no repressor can bind it</td><td>this copy is on with or without lactose</td></tr>
+<tr><th><i>P<sup>-</sup></i></th><td>the promoter changed, so polymerase does not start</td><td>this copy makes no mRNA in any condition</td></tr>
+<tr><th><i>Z<sup>-</sup></i>, <i>Y<sup>-</sup></i></th><td>a dead enzyme or a dead permease</td><td>that one protein is missing, whatever the switch does</td></tr>
+</tbody>
+</table>
+<p>An operon that is expressed whether or not its signal is present is called <b>constitutive</b>. Both <i>I<sup>-</sup></i> and <i>O<sup>c</sup></i> give constitutive expression in a single cell, and that is exactly the pair you cannot tell apart without a second copy.</p>
+
+<h2>Cis or trans: the question that does all the work</h2>
+<p>A mutation in a gene for a diffusible protein is <b>trans-acting</b>: the protein floats through the cytoplasm and reaches every copy of the DNA in that cell. The only trans-acting part of this system is <i>I</i>, because its product is the repressor protein. A mutation in a site on the DNA is <b>cis-acting</b>: it changes the behavior of the copy it sits on and nothing else. The operator and the promoter are sites, so <i>O<sup>c</sup></i> and <i>P<sup>-</sup></i> are cis-acting. The structural genes act cis in a related way: a copy makes &beta;-galactosidase only if that copy both has <i>Z<sup>+</sup></i> and is being transcribed.</p>
+<figure id="fig-two-copies" data-fig="lac-mutants-two-copies"><figcaption>Repressor protein is shared by both copies. The operator and promoter belong to one copy each. That one picture is the whole method.</figcaption></figure>
+
+<h2>The method, in two steps</h2>
+<ol>
+<li><b>Settle the repressor pool for the whole cell.</b> Look at every <i>I</i> allele present. If any is <i>I<sup>s</sup></i>, the cell holds superrepressor, which covers operators in every condition. Otherwise, if any is <i>I<sup>+</sup></i>, the cell holds normal repressor, which covers operators when lactose is absent and lets go when it is present. If every <i>I</i> allele is <i>I<sup>-</sup></i>, there is no repressor at all.</li>
+<li><b>Take each DNA copy on its own.</b> For that copy ask: is the promoter working? Is its operator blocked by the pool from step 1, or is it <i>O<sup>c</sup></i>? If the copy is transcribed, it makes whichever of &beta;-galactosidase and permease its own <i>Z</i> and <i>Y</i> alleles allow. Then read the cell's phenotype as the best result from any copy.</li>
+</ol>
+<figure id="fig-method" data-fig="lac-mutants-method"><figcaption>The pool is settled once for the cell, then each copy is read on its own. Reversing that order is where most mistakes come from.</figcaption></figure>
+<p>Step 1 explains the dominance relations without memorizing them. <i>I<sup>+</sup></i> is dominant to <i>I<sup>-</sup></i>, because one good copy supplies repressor for the whole cell. <i>I<sup>s</sup></i> is dominant to <i>I<sup>+</sup></i>, because a protein that will not let go still occupies the sites. And <i>O<sup>c</sup></i> is not dominant or recessive in the usual sense at all: it only ever affects its own copy, which is why it is also called cis-dominant.</p>
+<div class="worked">
+<p><b>Worked problem: predict a table.</b> Give &beta;-galactosidase and permease for <i>I<sup>+</sup> P<sup>-</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>+</sup></i> / <i>I<sup>+</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>-</sup> Y<sup>+</sup></i>, with and without lactose. Glucose is absent throughout.</p>
+<p><b>1. Repressor pool.</b> Both <i>I</i> alleles are <i>I<sup>+</sup></i>, so the cell has normal repressor: operators covered without lactose, free with lactose.</p>
+<p><b>2. First copy.</b> Its promoter is dead, so it is silent in both conditions. Its <i>Z<sup>+</sup></i> and <i>Y<sup>+</sup></i> are never transcribed, so they contribute nothing.</p>
+<p><b>3. Second copy.</b> Promoter fine, operator covered without lactose and free with it. So it is silent without lactose, transcribed with lactose. It carries <i>Z<sup>-</sup></i> and <i>Y<sup>+</sup></i>, so it can give permease and no enzyme.</p>
+<p><b>4. Read the cell.</b> No lactose: neither protein. With lactose: permease yes, &beta;-galactosidase no. The cell has a good <i>Z<sup>+</sup></i> gene and still makes no enzyme, because that gene sits behind a dead promoter.</p>
+</div>
+<div class="worked">
+<p><b>Worked problem: work backward.</b> A partial diploid makes &beta;-galactosidase with and without lactose, and permease with lactose and not without it. Both copies have working promoters. What is a genotype that fits?</p>
+<p><b>1. Split the two proteins.</b> Enzyme: constitutive. Permease: inducible. One cell, two behaviors, so the two proteins are not coming from the same copy.</p>
+<p><b>2. The enzyme is constitutive.</b> If the cause were <i>I<sup>-</sup></i> alone, no operator in the cell would be covered and the permease would be constitutive too. It is not. So the cause has to be cis: the copy carrying <i>Z<sup>+</sup></i> has <i>O<sup>c</sup></i>, and that copy carries <i>Y<sup>-</sup></i>.</p>
+<p><b>3. The permease is inducible,</b> so the other copy has a normal operator and <i>Y<sup>+</sup></i>, and the cell must hold normal repressor, so at least one <i>I<sup>+</sup></i> is present.</p>
+<p><b>4. Write it and check.</b> <i>I<sup>+</sup> P<sup>+</sup> O<sup>c</sup> Z<sup>+</sup> Y<sup>-</sup></i> / <i>I<sup>+</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>-</sup> Y<sup>+</sup></i>. Running the method forward gives enzyme in both conditions and permease with lactose only. The second copy's <i>Z</i> allele is not fixed by the data: <i>Z<sup>+</sup></i> would also fit, since it would only add inducible enzyme on top of enzyme that is already there.</p>
+</div>
+
+<h2>Putting two mutations on one copy</h2>
+<p>When two mutations sit in the same copy, which phenotype you see tells you which one acts later in the chain. Using a double mutant this way is called <b>epistasis analysis</b>, and it is the same logic as ordering steps in a biochemical pathway.</p>
+<p>Take <i>I<sup>s</sup> P<sup>+</sup> O<sup>c</sup> Z<sup>+</sup> Y<sup>+</sup></i> / <i>I<sup>+</sup> P<sup>+</sup> O<sup>+</sup> Z<sup>+</sup> Y<sup>+</sup></i>. On its own, <i>I<sup>s</sup></i> would shut both copies down in every condition. But the first copy has <i>O<sup>c</sup></i>, so the superrepressor has nowhere to bind on it, and that copy is transcribed with or without lactose. The cell is constitutive. The operator mutation wins over the repressor mutation on the copy it sits on, and that is the evidence that the repressor acts by binding the operator rather than by some other route.</p>
+
+<h2>Slips to watch for</h2>
+<ul>
+<li><b>Calling <i>O<sup>c</sup></i> dominant.</b> It is cis-dominant: it turns on the copy it sits on and leaves the other copy under normal control. A cell can be constitutive for one protein and inducible for the other.</li>
+<li><b>Giving a dead promoter credit for its genes.</b> <i>P<sup>-</sup> Z<sup>+</sup></i> makes no enzyme. Check transcription before you read off the gene.</li>
+<li><b>Treating <i>I<sup>s</sup></i> as "more repressor".</b> The amount is normal; it is the inducer site that is broken, so the protein never lets go.</li>
+<li><b>Forgetting the second condition.</b> A genotype is identified by the pattern across conditions, not by one measurement. <i>I<sup>-</sup></i> and <i>O<sup>c</sup></i> match in both conditions in a single cell, which is why the partial diploid was invented.</li>
+</ul>

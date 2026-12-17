@@ -58,9 +58,14 @@
     if (start > 0) snippet = '… ' + snippet;
     if (end < text.length) snippet = snippet + ' …';
 
-    for (var j = 0; j < terms.length; j++) {
-      snippet = snippet.replace(new RegExp('(' + escapeRe(escapeHtml(terms[j])) + ')', 'ig'), '<mark>$1</mark>');
-    }
+    // One pass with every term at once (longest first), never one term after another: a second pass found
+    // "a" inside the first pass's own <mark> tags and printed "ark>" all over the results (owner 2026-12-12,
+    // "what is is a polymer"). A word of one or two letters ("a", "is") is marked only as a whole word, so it
+    // no longer lights up a letter inside every other word.
+    var parts = terms.filter(function (t, k) { return t && terms.indexOf(t) === k; })
+      .sort(function (a, b) { return b.length - a.length; })
+      .map(function (t) { var e = escapeRe(escapeHtml(t)); return t.length < 3 ? '\\b' + e + '\\b' : e; });
+    if (parts.length) snippet = snippet.replace(new RegExp('(' + parts.join('|') + ')', 'ig'), '<mark>$1</mark>');
     return snippet;
   }
 
@@ -149,7 +154,63 @@
     return out;
   }
 
+  /* "Did you mean": the query with each word nothing contains swapped for the nearest word the index does
+     contain, or '' when there is no close one. Near is one edit for 4 or 5 letters and two for longer words,
+     a swap of neighbours counting as one; ties go to the same first letter, then the commoner word. Only run
+     when a search finds nothing, and the word list is kept until the index grows. */
+  var wordsOf = { key: '', list: null };
+  function vocabulary(index) {
+    var key = index.length + '|' + (index.length ? index[0].heading + '|' + index[index.length - 1].heading : '');
+    if (wordsOf.key === key && wordsOf.list) return wordsOf.list;
+    var n = Object.create(null);
+    for (var i = 0; i < index.length; i++) {
+      var m = (String(index[i].heading || '') + ' ' + String(index[i].text || '')).toLowerCase().match(/[a-z]{4,}/g) || [];
+      for (var j = 0; j < m.length; j++) n[m[j]] = (n[m[j]] || 0) + 1;
+    }
+    wordsOf = { key: key, list: n };
+    return n;
+  }
+  function edits(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var two = [], prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      var best = i;
+      for (j = 1; j <= b.length; j++) {
+        var same = a[i - 1] === b[j - 1] ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + same);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cur[j] = Math.min(cur[j], two[j - 2] + 1);
+        if (cur[j] < best) best = cur[j];
+      }
+      if (best > max) return max + 1;
+      two = prev; prev = cur;
+    }
+    return prev[b.length];
+  }
+  function suggest(index, query) {
+    var terms = tokenize(query), changed = false;
+    if (!terms.length || !index.length) return '';
+    var words = vocabulary(index), all = Object.keys(words);
+    var out = terms.map(function (t) {
+      if (!/^[a-z]{4,}$/.test(t) || words[t]) return t;
+      var max = t.length < 6 ? 1 : 2, pick = '', score = Infinity;
+      for (var i = 0; i < all.length; i++) {
+        var w = all[i];
+        if (w.indexOf(t) !== -1) return t; // part of a real word: the search already matches it
+        var d = edits(t, w, max);
+        if (d > max) continue;
+        var s = d * 10 + (w[0] === t[0] ? 0 : 5) - Math.min(4, Math.log(words[w] + 1));
+        if (s < score) { score = s; pick = w; }
+      }
+      if (pick) changed = true;
+      return pick || t;
+    }).join(' ');
+    return changed && rank(index, out, { limit: 1 }).length ? out : '';
+  }
+
   window.LevlSearch = {
+    suggest: suggest,
     escapeHtml: escapeHtml,
     tokenize: tokenize,
     highlight: highlight,

@@ -1,0 +1,72 @@
+{
+ "topic": "linkage-tests-lod",
+ "hook": "In 1983 researchers followed Huntington disease and a stretch of DNA through large families. Almost everyone who inherited the disease had also inherited the same version of that DNA. It was a signpost: the gene had to be close by, on chromosome 4. The gene itself was not isolated for another ten years. The tool that read the signpost was the LOD score.",
+ "prereq": [
+  {
+   "q": "Chi-square is below the critical value. What do you say?",
+   "options": [
+    "Fail to reject the hypothesis",
+    "The hypothesis is proved",
+    "Reject the hypothesis"
+   ],
+   "correct": 0,
+   "why": "The deviation is small enough to be chance. That does not prove the hypothesis.",
+   "review": "chi-square-crosses"
+  },
+  {
+   "q": "A father is <i>D1</i>/<i>d2</i>. Which child got a recombinant chromosome from him?",
+   "options": [
+    "One with <i>D2</i>",
+    "One with <i>D1</i>",
+    "One with <i>d2</i>"
+   ],
+   "correct": 0,
+   "why": "<i>D1</i> and <i>d2</i> are his own haplotypes. <i>D2</i> needs a crossover.",
+   "review": "linkage-recombination"
+  }
+ ],
+ "figure": {
+  "figure": "linkage-tests-lod-family",
+  "caption": "The marker lets you see which of the father's chromosomes each child got."
+ },
+ "chain": [
+  {
+   "cause": "A condition gene and a marker lie close together",
+   "effect": "they are passed on together in most children"
+  },
+  {
+   "cause": "You count recombinants and nonrecombinants",
+   "effect": "you can work out how likely that count is at any recombination frequency"
+  },
+  {
+   "cause": "You divide by the chance with no linkage and take the logarithm",
+   "effect": "you get the LOD score for one family"
+  },
+  {
+   "cause": "You add the scores of many families",
+   "effect": "a total of 3 supports linkage, and −2 rules it out at that distance"
+  }
+ ],
+ "ideas": [
+  "<b>Testcross data:</b> test 1:1:1:1 with chi-square, df 3. If you reject it, check each gene for 1:1 before you blame linkage.",
+  "A <b>molecular marker</b> is a place in the DNA where people differ and a lab can read which version they have.",
+  "<b>LOD</b> = log<sub>10</sub>(chance of the children at θ ÷ chance at 0.5).",
+  "Each nonrecombinant multiplies by (1 − θ), and each recombinant by θ.",
+  "<b>3 or more:</b> accept linkage. <b>−2 or less:</b> rule it out at that θ. <b>Between:</b> add more families."
+ ],
+ "misconception": {
+  "wrong": "A LOD score of 3 means a 1 in 1,000 chance that the loci are unlinked.",
+  "right": "It means the data are 1,000 times more likely with linkage than without. Most pairs of loci are unlinked to begin with, so the chance of a false alarm at 3 is closer to 1 in 20."
+ },
+ "check": [
+  "gen-linkage-tests-lod-1",
+  "gen-linkage-tests-lod-2",
+  "gen-linkage-tests-lod-3",
+  "gen-linkage-tests-lod-6",
+  "gen-linkage-tests-lod-7",
+  "gen-linkage-tests-lod-8",
+  "gen-linkage-tests-lod-10",
+  "gen-linkage-tests-lod-14"
+ ],
+ "summary": "For testcrosses, chi-square against 1:1:1:1 shows whether two genes depart from independent assortment, and a look at each gene alone shows whether linkage is the reason. For human families, count recombinants between a condition and a marker and compare their chance at θ with their chance at 0.5. The logarithm of that ratio is the LOD score. Add families until the total reaches 3 or falls to −2."
+}

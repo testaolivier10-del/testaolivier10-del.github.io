@@ -1,0 +1,72 @@
+{
+ "topic": "transcription-genetics",
+ "hook": "Two neighboring genes sit on the same piece of DNA. One is read from left to right, the other from right to left, and each uses a different strand. Nothing is written on the DNA to say so, except one short sequence at the start of each gene.",
+ "prereq": [
+  {
+   "q": "In which direction does DNA polymerase add nucleotides to a growing strand?",
+   "options": [
+    "5′ to 3′",
+    "3′ to 5′",
+    "Either way"
+   ],
+   "correct": 0,
+   "why": "It adds to the 3′ end. RNA polymerase follows the same rule.",
+   "review": "dna-replication-genetics"
+  },
+  {
+   "q": "One strand reads 5′-TTCAG-3′. What does its partner read?",
+   "options": [
+    "5′-CTGAA-3′",
+    "5′-AAGTC-3′",
+    "5′-GACTT-3′"
+   ],
+   "correct": 0,
+   "why": "Pair each base, then turn the strand around to read it 5′ to 3′.",
+   "review": "dna-structure"
+  }
+ ],
+ "figure": {
+  "figure": "transcription-genetics-bubble",
+  "caption": "RNA pairs with the template strand and so matches the coding strand."
+ },
+ "chain": [
+  {
+   "cause": "RNA polymerase binds a promoter, which points one way",
+   "effect": "the start, the direction and the template strand are all set"
+  },
+  {
+   "cause": "The template is read 3′ to 5′",
+   "effect": "RNA grows 5′ to 3′ and matches the coding strand, with U for T"
+  },
+  {
+   "cause": "The terminator is copied into RNA",
+   "effect": "the RNA folds, comes free and transcription ends"
+  },
+  {
+   "cause": "A mutation hits the promoter or the transcribed part",
+   "effect": "the first changes how much RNA is made, the second what it says"
+  }
+ ],
+ "ideas": [
+  "RNA is <b>complementary to the template</b> and <b>matches the coding strand</b>, with U for T.",
+  "The promoter sets the direction. Neighboring genes can use different strands.",
+  "The RNA starts at <b>+1</b>. The promoter is used and not copied. The terminator is copied and not translated.",
+  "<b>Upstream</b> follows the gene. For a gene that points left, it is to the right.",
+  "Promoter mutations change the <b>amount</b> of RNA. Mutations in the transcribed part change its <b>sequence</b>."
+ ],
+ "misconception": {
+  "wrong": "Transcription stops at the place in the gene where the protein ends.",
+  "right": "Transcription stops at the terminator, farther downstream. The signal for the end of the protein is copied into the mRNA and used later, during translation."
+ },
+ "check": [
+  "gen-transcription-genetics-1",
+  "gen-transcription-genetics-2",
+  "gen-transcription-genetics-4",
+  "gen-transcription-genetics-9",
+  "gen-transcription-genetics-10",
+  "gen-transcription-genetics-13",
+  "gen-transcription-genetics-15",
+  "gen-transcription-genetics-18"
+ ],
+ "summary": "Transcription copies one DNA strand, the template, into RNA that grows 5′ to 3′ and matches the coding strand. A promoter sets the start and the direction and is not copied. A terminator is copied and ends the RNA. Changes in the promoter alter the amount of RNA, and changes downstream of +1 alter its sequence."
+}

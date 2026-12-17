@@ -1,0 +1,823 @@
+{
+ "stimuli": {
+  "interrupted-mating-s1": {
+   "kind": "quantitative",
+   "title": "Four entry curves",
+   "invented": true,
+   "text": "An Hfr strain was mated with an F<sup>−</sup> recipient. Samples were shaken apart at different times, and exconjugants were counted for each donor gene.",
+   "plot": {
+    "kind": "line",
+    "label": "Percent of exconjugants with each donor gene against minutes of mating: nic leaves zero at 8 minutes and levels off at 64 percent, gua at 14 minutes and 48 percent, tyr at 25 minutes and 27 percent, lys at 37 minutes and 12 percent",
+    "x": [
+     0,
+     60
+    ],
+    "y": [
+     0,
+     80
+    ],
+    "xStep": 5,
+    "yStep": 20,
+    "xLabel": "minutes of mating",
+    "yLabel": "exconjugants with the gene (%)",
+    "series": [
+     {
+      "name": "nic",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        8,
+        0
+       ],
+       [
+        20,
+        64
+       ],
+       [
+        60,
+        64
+       ]
+      ]
+     },
+     {
+      "name": "gua",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        14,
+        0
+       ],
+       [
+        26,
+        48
+       ],
+       [
+        60,
+        48
+       ]
+      ]
+     },
+     {
+      "name": "tyr",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        25,
+        0
+       ],
+       [
+        37,
+        27
+       ],
+       [
+        60,
+        27
+       ]
+      ]
+     },
+     {
+      "name": "lys",
+      "points": [
+       [
+        0,
+        0
+       ],
+       [
+        37,
+        0
+       ],
+       [
+        49,
+        12
+       ],
+       [
+        60,
+        12
+       ]
+      ]
+     }
+    ]
+   },
+   "table": {
+    "caption": "First minute at which each gene was found, and its highest level (invented data for practice)",
+    "cols": [
+     "Gene",
+     "First found (min)",
+     "Highest level (%)"
+    ],
+    "rows": [
+     [
+      "<i>nic</i>",
+      "8",
+      "64"
+     ],
+     [
+      "<i>gua</i>",
+      "14",
+      "48"
+     ],
+     [
+      "<i>tyr</i>",
+      "25",
+      "27"
+     ],
+     [
+      "<i>lys</i>",
+      "37",
+      "12"
+     ]
+    ]
+   }
+  },
+  "interrupted-mating-s2": {
+   "kind": "quantitative",
+   "title": "Four Hfr strains, seven genes",
+   "invented": true,
+   "text": "Four Hfr strains of one soil bacterium were mated with the same recipient. The chromosome is a circle of unknown length. Each strain was followed for 45 minutes.",
+   "table": {
+    "caption": "Time of entry in minutes; a dash means not found (invented data for practice)",
+    "cols": [
+     "Strain",
+     "<i>arg</i>",
+     "<i>gal</i>",
+     "<i>his</i>",
+     "<i>met</i>",
+     "<i>pur</i>",
+     "<i>rif</i>",
+     "<i>xyl</i>"
+    ],
+    "rows": [
+     [
+      "1",
+      "41",
+      "–",
+      "–",
+      "16",
+      "4",
+      "25",
+      "–"
+     ],
+     [
+      "2",
+      "6",
+      "–",
+      "–",
+      "31",
+      "43",
+      "22",
+      "–"
+     ],
+     [
+      "3",
+      "6",
+      "18",
+      "40",
+      "–",
+      "–",
+      "–",
+      "30"
+     ],
+     [
+      "4",
+      "–",
+      "36",
+      "14",
+      "–",
+      "5",
+      "–",
+      "24"
+     ]
+    ]
+   }
+  },
+  "interrupted-mating-s3": {
+   "kind": "visual",
+   "title": "Read a circular map",
+   "invented": true,
+   "figure": "interrupted-mating-wheel",
+   "text": "Each arrowhead marks the origin of transfer of one Hfr strain. The gene in front of the arrowhead enters first."
+  }
+ },
+ "items": [
+  {
+   "id": "gen-interrupted-mating-1",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "interrupted-mating-s1",
+   "q": "How far apart are <i>gua</i> and <i>tyr</i> on the genetic map, in minutes?",
+   "why": {
+    "correct": "Distance is the difference between the two times of entry: $25 - 14 = 11$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      25,
+      14
+     ]
+    },
+    "unit": "min",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 25,
+      "why": "That is the time from the start of transfer to tyr. Subtract the time of gua."
+     },
+     {
+      "value": 21,
+      "why": "48 minus 27 compares the highest levels. Distance is read on the time axis."
+     },
+     {
+      "value": 39,
+      "why": "Adding the two times has no meaning on the map. Subtract them."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-2",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "multi",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "interrupted-mating-s1",
+   "q": "A sample is shaken apart at 20 minutes. Which donor genes can its exconjugants have? Select all that apply.",
+   "options": [
+    "<i>tyr</i>",
+    "<i>nic</i>",
+    "<i>lys</i>",
+    "<i>gua</i>"
+   ],
+   "correct": [
+    1,
+    3
+   ],
+   "why": {
+    "correct": "A gene can be found only if its time of entry is earlier than the moment of separation.",
+    "options": [
+     "Not yet: it enters at 25 minutes.",
+     "Can: it enters at 8 minutes.",
+     "Not yet: it enters at 37 minutes.",
+     "Can: it enters at 14 minutes."
+    ]
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-3",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "interrupted-mating-s1",
+   "q": "Why does the line for <i>lys</i> level off at 12%, so far below the line for <i>nic</i>?",
+   "options": [
+    "The recipient breaks down <i>lys</i> faster than the other genes",
+    "The donor has fewer copies of <i>lys</i> on its chromosome",
+    "Cells that received <i>nic</i> refuse later genes from the same donor",
+    "Many pairs come apart by themselves before <i>lys</i> has entered"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Pairs break at random moments even if nobody shakes them. So a late gene has a lower ceiling, however long the mating goes on. The time at which a line leaves zero gives the map, and the height does not.",
+    "options": [
+     "Nothing treats one donor gene differently from another once it is inside.",
+     "Each gene is there once. The order of entry makes the difference.",
+     "All of this DNA is one thread. If it goes on entering, all its genes come in.",
+     "Right: the longer the wait, the fewer pairs are still joined."
+    ]
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-4",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "interrupted-mating-s1",
+   "q": "The same cross is repeated, and this time the samples are never shaken. All are plated after 60 minutes. What can you still learn?",
+   "options": [
+    "The order of the genes, from how many exconjugants have each one",
+    "The minutes between the genes, from the time of plating",
+    "Nothing, because 60 minutes is long enough for each gene to enter",
+    "The total length of the chromosome, from the last gene found"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Early genes are more common than late ones. This gradient gives the order. To get distances in minutes, you need to know when each gene first appears, and for that you must interrupt.",
+    "options": [
+     "Right: the levels fall in the order of entry: 64, 48, 27, 12.",
+     "All samples have the same time, so no entry times can be read.",
+     "The levels in the table stay far below 100%, and they differ.",
+     "The last gene found depends on how many pairs broke, not on where the chromosome ends."
+    ]
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-5",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "interrupted-mating-s2",
+   "q": "In which order does strain 4 transfer its genes?",
+   "options": [
+    "<i>pur</i>, <i>his</i>, <i>xyl</i>, <i>gal</i>",
+    "<i>his</i>, <i>pur</i>, <i>xyl</i>, <i>gal</i>",
+    "<i>gal</i>, <i>his</i>, <i>pur</i>, <i>xyl</i>",
+    "<i>gal</i>, <i>xyl</i>, <i>his</i>, <i>pur</i>"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Sort each strain by time first. The table lists genes by name, and the order you need is the order of the numbers.",
+    "options": [
+     "Right: 5, 14, 24 and 36 minutes.",
+     "<i>pur</i> enters at 5 minutes and <i>his</i> at 14.",
+     "This is the order of the columns, which is alphabetical. Sort by time.",
+     "This runs backward. The smallest time is the first gene to enter."
+    ]
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-6",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "interrupted-mating-s2",
+   "q": "Which strain transfers in the same direction around the circle as strain 1?",
+   "options": [
+    "Strain 3 alone",
+    "Strain 2 alone",
+    "Strain 4 alone",
+    "Strains 2 and 4"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Line up the orders. Strain 1: <i>pur met rif arg</i>. Strain 2 runs <i>arg rif met pur</i>, the reverse. Strain 4 starts <i>pur his</i>, so it leaves <i>pur</i> on the side away from <i>met</i>: also the reverse of strain 1. Strain 3 is the reverse of strain 4, so it runs like strain 1.",
+    "options": [
+     "Right: strain 1 ends with <i>arg</i>, and strain 3 goes on from <i>arg</i> the same way.",
+     "Strain 1 brings in <i>met</i>, <i>rif</i>, <i>arg</i>. Strain 2 brings in <i>arg</i>, <i>rif</i>, <i>met</i>: the opposite way.",
+     "Strains 3 and 4 share <i>gal</i>, <i>xyl</i> and <i>his</i> and bring them in opposite orders. Only one of the two can match strain 1.",
+     "Strain 2 runs the opposite way on the genes it shares with strain 1, and strain 4 runs the opposite way to strain 3."
+    ]
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-7",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "setup",
+   "practice": "4",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "interrupted-mating-s2",
+   "q": "A fifth strain brings in <i>xyl</i> at 3 minutes and <i>his</i> at 13 minutes. Write the setup for the minute at which <i>met</i> enters from this strain, if the pairs hold together. Then give the minute.",
+   "why": {
+    "correct": "The new strain goes from <i>xyl</i> to <i>his</i>, the same way as strain 3. After <i>his</i> the circle goes on to <i>pur</i> and then <i>met</i>. Strain 4 gives <i>his</i> to <i>pur</i>, $14 - 5 = 9$. Strain 1 gives <i>pur</i> to <i>met</i>, $16 - 4 = 12$. So <i>met</i> enters at $13 + 9 + 12 = 34$ minutes."
+   },
+   "setup": {
+    "answer": "13 + (14 - 5) + (16 - 4)",
+    "mistakes": [
+     {
+      "expr": "13 + (16 - 4)",
+      "why": "The stretch from <i>his</i> to <i>pur</i> is missing. Strain 4 gives it."
+     },
+     {
+      "expr": "13 + 16",
+      "why": "The 16 minutes of strain 1 count from its own start. Use the distances from <i>his</i> to <i>pur</i> and from <i>pur</i> to <i>met</i>."
+     }
+    ],
+    "then": {
+     "from": {
+      "fn": "add",
+      "args": [
+       13,
+       {
+        "fn": "add",
+        "args": [
+         {
+          "fn": "sub",
+          "args": [
+           14,
+           5
+          ]
+         },
+         {
+          "fn": "sub",
+          "args": [
+           16,
+           4
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "unit": "min",
+     "mistakes": [
+      {
+       "value": 25,
+       "why": "You left out the 9 minutes between <i>his</i> and <i>pur</i>."
+      },
+      {
+       "value": 22,
+       "why": "That is when <i>pur</i> enters. <i>met</i> comes 12 minutes later."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-8",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "single",
+   "practice": "3",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "interrupted-mating-s2",
+   "q": "Where is the F factor inserted in strain 3?",
+   "options": [
+    "Between <i>his</i> and <i>pur</i>, 6 minutes from <i>his</i>",
+    "Between <i>arg</i> and <i>gal</i>, 6 minutes from <i>arg</i>",
+    "Between <i>rif</i> and <i>arg</i>, 6 minutes from <i>arg</i>",
+    "Inside <i>arg</i>, because that gene enters first"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "The time of the first gene is its distance from the starting point. Strain 3 moves from <i>arg</i> toward <i>gal</i>, so its start lies before <i>arg</i>, on the side of <i>rif</i>. That gap is 16 minutes, so the start is 10 minutes from <i>rif</i>.",
+    "options": [
+     "<i>his</i> is the last gene seen from strain 3, 40 minutes away from its start.",
+     "Then <i>arg</i> would lie behind the start and enter last. It enters first.",
+     "Right: <i>arg</i> comes 6 minutes after the start, with <i>rif</i> on the other side.",
+     "An F factor inside <i>arg</i> would break the gene. And <i>arg</i> enters 6 minutes after the start, not at once."
+    ]
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-9",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "numeric",
+   "practice": "2",
+   "level": "analyze",
+   "diff": 3,
+   "stimulus": "interrupted-mating-s2",
+   "q": "A sixth strain was timed in a hurry: <i>pur</i> at 7, <i>met</i> at 23, <i>rif</i> at 28 and <i>arg</i> at 44 minutes. One of these four times was written down wrong. What should it be?",
+   "why": {
+    "correct": "Distances are the same in every strain, so compare them with strain 1. <i>pur</i> to <i>rif</i> is $28 - 7 = 21$ in both, and <i>rif</i> to <i>arg</i> is 16 in both. But <i>pur</i> to <i>met</i> comes out as 16 and should be 12. So <i>met</i> is the wrong one: $7 + 12 = 19$. Check: $28 - 19 = 9$, as in strain 1."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      7,
+      {
+       "fn": "sub",
+       "args": [
+        16,
+        4
+       ]
+      }
+     ]
+    },
+    "unit": "min",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 23,
+      "why": "23 puts <i>met</i> 16 minutes from <i>pur</i> and 5 from <i>rif</i>. In strain 1 these distances are 12 and 9."
+     },
+     {
+      "value": 16,
+      "why": "That is the time of <i>met</i> in strain 1, which starts at another point. Add the distance from <i>pur</i> to the 7 minutes of this strain."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-10",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 1,
+   "stimulus": "interrupted-mating-s3",
+   "q": "At what minute does <i>thi</i> enter from strain P?",
+   "why": {
+    "correct": "Strain P starts at 35 and goes clockwise. $84 - 35 = 49$ minutes."
+   },
+   "numeric": {
+    "from": {
+     "fn": "sub",
+     "args": [
+      84,
+      35
+     ]
+    },
+    "unit": "min",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 84,
+      "why": "84 is the position on the map. The time of entry counts from the start of strain P, at 35."
+     },
+     {
+      "value": 51,
+      "why": "That is the way around through cys and aro. Strain P goes clockwise."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-11",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "single",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "interrupted-mating-s3",
+   "q": "In what order does strain Q transfer the genes?",
+   "options": [
+    "<i>fla</i>, <i>mal</i>, <i>cys</i>, <i>thi</i>, <i>aro</i>",
+    "<i>mal</i>, <i>thi</i>, <i>aro</i>, <i>cys</i>, <i>fla</i>",
+    "<i>fla</i>, <i>cys</i>, <i>aro</i>, <i>mal</i>, <i>thi</i>",
+    "<i>fla</i>, <i>cys</i>, <i>aro</i>, <i>thi</i>, <i>mal</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Put a finger on the arrowhead and move the way it points. Passing the top of the map, from 0 to 100, changes nothing: the chromosome is a circle.",
+    "options": [
+     "This jumps from side to side by distance. The chromosome enters as one thread.",
+     "This follows the circle clockwise. The arrowhead of Q points counterclockwise.",
+     "After <i>aro</i> the thread goes on counterclockwise past the top and meets <i>thi</i> before <i>mal</i>.",
+     "Right: counterclockwise from 50, all the way around."
+    ]
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-12",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "stimulus": "interrupted-mating-s3",
+   "q": "You need many exconjugants with the donor allele of <i>thi</i> from a 15-minute mating. Which strain do you use?",
+   "options": [
+    "Strain P",
+    "Strain R",
+    "Strain Q",
+    "Any of the three, because each one carries the gene"
+   ],
+   "correct": 1,
+   "why": {
+    "correct": "Choose a strain whose start lies close to the gene and points at it. R starts at 95 and goes counterclockwise, so <i>thi</i> is its first gene.",
+    "options": [
+     "From P, <i>thi</i> enters at 49 minutes.",
+     "Right: from R, <i>thi</i> enters after $95 - 84 = 11$ minutes.",
+     "From Q, <i>thi</i> enters at $50 + 16 = 66$ minutes.",
+     "Each does, but within 15 minutes only one of them has sent it across."
+    ]
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-13",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "single",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "One Hfr strain transfers <i>k m n p</i> in that order. Another strain of the same species transfers <i>n p q k</i>. What does the pair show?",
+   "options": [
+    "Genes <i>k</i> and <i>q</i> have traded places in one strain",
+    "The genes lie on a line, with <i>k</i> at one end and <i>q</i> at the other",
+    "The second strain transfers in the opposite direction",
+    "The genes lie on a circle, with <i>q</i> between <i>p</i> and <i>k</i>"
+   ],
+   "correct": 3,
+   "why": {
+    "correct": "Join the two orders where they overlap: <i>k m n p</i> and then <i>q</i>, which is followed by <i>k</i>. The end meets the beginning. Orders like these showed that the chromosome of <i>E. coli</i> is a circle.",
+    "options": [
+     "No trade is needed. A circle with two different starting points gives both orders.",
+     "On a line from <i>k</i> to <i>q</i>, <i>k</i> could not come right after <i>q</i>.",
+     "Both strains bring in <i>n</i> and then <i>p</i>, so the direction is the same.",
+     "Right: after <i>p</i> comes <i>q</i>, and then <i>k</i> again."
+    ]
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-14",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "numeric",
+   "practice": "2",
+   "level": "apply",
+   "diff": 2,
+   "q": "Strain 1 brings in gene <i>d</i> at 12 minutes and gene <i>e</i> at 31 minutes. Strain 2 transfers in the opposite direction, and <i>e</i> enters at 7 minutes. When does <i>d</i> enter from strain 2?",
+   "why": {
+    "correct": "The distance between two genes is the same in every strain: $31 - 12 = 19$ minutes. From strain 2 the gene <i>d</i> comes 19 minutes after <i>e</i>: $7 + 19 = 26$."
+   },
+   "numeric": {
+    "from": {
+     "fn": "add",
+     "args": [
+      7,
+      {
+       "fn": "sub",
+       "args": [
+        31,
+        12
+       ]
+      }
+     ]
+    },
+    "unit": "min",
+    "tol": 0.5,
+    "mistakes": [
+     {
+      "value": 38,
+      "why": "You added 7 to 31. The time in strain 1 counts from another starting point. Use the distance between the genes."
+     },
+     {
+      "value": 19,
+      "why": "That is the distance from e to d. Add the 7 minutes that pass before e enters."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-15",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "numeric",
+   "practice": "4",
+   "level": "apply",
+   "diff": 1,
+   "q": "The <i>E. coli</i> chromosome is about 4,600 kb long and takes about 100 minutes to transfer. Two genes are 3.5 minutes apart. About how many kb lie between them?",
+   "why": {
+    "correct": "One minute is about $\\frac{4600}{100} = 46$ kb, so 3.5 minutes is $3.5 \\times 46 = 161$ kb."
+   },
+   "numeric": {
+    "from": {
+     "fn": "mul",
+     "args": [
+      3.5,
+      {
+       "fn": "div",
+       "args": [
+        4600,
+        100
+       ]
+      }
+     ]
+    },
+    "unit": "kb",
+    "rel": 0.02,
+    "mistakes": [
+     {
+      "from": {
+       "fn": "div",
+       "args": [
+        4600,
+        3.5
+       ]
+      },
+      "why": "You divided the whole chromosome by the distance. First find how many kb enter in one minute."
+     },
+     {
+      "value": 46,
+      "why": "That is one minute. The genes are 3.5 minutes apart."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-16",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "single",
+   "practice": "1",
+   "level": "apply",
+   "diff": 2,
+   "q": "Why is an interrupted mating map measured in minutes, while a map of plant genes is measured in percent recombinants?",
+   "options": [
+    "Minutes are the units for circles, and percentages for lines",
+    "Bacteria have no crossovers, so no percentage can be found",
+    "The bacterial map uses when a gene arrives, not how often crossovers separate it",
+    "Bacterial genes are too close together for percentages"
+   ],
+   "correct": 2,
+   "why": {
+    "correct": "DNA enters at a roughly constant speed, so minutes between entries are proportional to length of DNA. Recombination frequency measures something else and levels off at 50%.",
+    "options": [
+     "The shape does not set the unit. What was measured does.",
+     "Two crossovers place each donor gene in the chromosome of the recipient.",
+     "Right: entry runs at a steady speed, so time works as a ruler.",
+     "Many bacterial genes are far apart. Close genes are the hard case for the minutes method."
+    ]
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-17",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "single",
+   "practice": "1",
+   "level": "analyze",
+   "diff": 2,
+   "q": "Two genes enter within half a minute of each other in every strain. Why can interrupted mating not give their order safely?",
+   "options": [
+    "Cells in a sample do not all start transfer at the same instant",
+    "Genes that close together enter at the same time, side by side",
+    "Short distances are cut out when the pairs are shaken",
+    "Two genes so close lie on a plasmid, not on the chromosome"
+   ],
+   "correct": 0,
+   "why": {
+    "correct": "Entry times are good to about a minute. For genes closer than about two minutes you need a finer method, such as the one in the next topic.",
+    "options": [
+     "Right: a spread of a minute or two hides a difference of half a minute.",
+     "The DNA is a thread, so one of them does enter first. The test is not sharp enough to see which.",
+     "Shaking breaks the thread at one place. It does not remove short pieces.",
+     "Nothing here points to a plasmid. They enter with the chromosome."
+    ]
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-18",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "order",
+   "practice": "3",
+   "level": "apply",
+   "diff": 2,
+   "q": "You have entry times from four Hfr strains and want one circular map. Put the steps in order.",
+   "options": [
+    "Sort the genes of each strain by time of entry",
+    "Subtract neighboring times to get the distances",
+    "Find genes shared by two strains, and flip strains that run the other way",
+    "Join the pieces until the last gap closes the circle",
+    "Place each starting point in front of the first gene of its strain"
+   ],
+   "why": {
+    "correct": "Distances agree between strains, and entry times do not, because each strain has its own start. That is why you subtract before you compare."
+   }
+  },
+  {
+   "id": "gen-interrupted-mating-19",
+   "unit": "bacteria-phage",
+   "topic": "interrupted-mating",
+   "type": "multi",
+   "practice": "1",
+   "level": "apply",
+   "diff": 1,
+   "q": "What is the same for every Hfr strain of one bacterial species? Select all that apply.",
+   "options": [
+    "The time of entry of a given gene",
+    "The first gene to enter",
+    "The distance in minutes between two neighboring genes",
+    "The direction of transfer"
+   ],
+   "correct": [
+    2
+   ],
+   "why": {
+    "correct": "Strains differ in the place and the direction of the inserted F factor. Order around the circle and distances belong to the chromosome, so they are shared.",
+    "options": [
+     "Differs: it counts from the starting point of each strain.",
+     "Differs: it depends on where the F factor is inserted.",
+     "The same: the chromosome is the same.",
+     "Differs: the F factor can be inserted either way around."
+    ]
+   }
+  }
+ ]
+}

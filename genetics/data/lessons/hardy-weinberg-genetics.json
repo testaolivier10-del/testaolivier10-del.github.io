@@ -1,0 +1,72 @@
+{
+ "topic": "hardy-weinberg-genetics",
+ "hook": "About 1 in 17,000 people in the United States is born with MCAD deficiency, a recessive condition. Nobody has tested everyone for carriers. Yet one square root tells you that roughly 1 person in 66 is one. This lesson shows where that number comes from, and when you may not use it.",
+ "prereq": [
+  {
+   "q": "A healthy woman has a brother with an autosomal recessive condition. Her parents are healthy. What is the chance that she is a carrier?",
+   "options": [
+    "2/3",
+    "1/2",
+    "1/4"
+   ],
+   "correct": 0,
+   "why": "Both parents are carriers. Of the three unaffected outcomes, two are carriers.",
+   "review": "pedigree-probability"
+  },
+  {
+   "q": "A chi-square test has 3 classes, and the ratio comes from Mendel's rules. How many degrees of freedom?",
+   "options": [
+    "2",
+    "3",
+    "1"
+   ],
+   "correct": 0,
+   "why": "Classes minus 1. Nothing was estimated from the data.",
+   "review": "chi-square-crosses"
+  }
+ ],
+ "figure": {
+  "figure": "hardy-weinberg-genetics-square",
+  "caption": "Random mating is a cross between two gene pools. The sides are allele frequencies, and the areas are genotype frequencies."
+ },
+ "chain": [
+  {
+   "cause": "Mates pair at random for a gene",
+   "effect": "each offspring is two independent draws from the gene pool"
+  },
+  {
+   "cause": "The draws are independent",
+   "effect": "you multiply: $p^2$, $2pq$ and $q^2$"
+  },
+  {
+   "cause": "No selection, mutation or migration, and a very large population",
+   "effect": "the same frequencies come back every generation"
+  },
+  {
+   "cause": "A recessive allele is rare",
+   "effect": "almost all of its copies are in heterozygotes"
+  }
+ ],
+ "ideas": [
+  "<b>Counting</b> needs no assumption: (2 × homozygotes + heterozygotes) ÷ (2 × individuals).",
+  "<b>The square root</b> of the recessive share assumes Hardy-Weinberg. Use it when heterozygotes are hidden.",
+  "For an X-linked recessive trait, the share of affected males is $q$ itself.",
+  "Testing two alleles: 3 classes − 1 − 1 estimated frequency = <b>1 degree of freedom</b>.",
+  "A partner with family history gets a pedigree chance. A partner without gets the population chance, $2pq$."
+ ],
+ "misconception": {
+  "wrong": "A dominant allele becomes more common over time, until three quarters of the population show it.",
+  "right": "Dominance says how a heterozygote looks. In Hardy-Weinberg conditions, an allele at 0.1 stays at 0.1, dominant or not."
+ },
+ "check": [
+  "gen-hardy-weinberg-genetics-1",
+  "gen-hardy-weinberg-genetics-2",
+  "gen-hardy-weinberg-genetics-3",
+  "gen-hardy-weinberg-genetics-4",
+  "gen-hardy-weinberg-genetics-14",
+  "gen-hardy-weinberg-genetics-15",
+  "gen-hardy-weinberg-genetics-17",
+  "gen-hardy-weinberg-genetics-18"
+ ],
+ "summary": "Count alleles when you can see every genotype. When heterozygotes are hidden, take the square root of the recessive share and say that you assume random mating. From allele frequencies, random mating gives $p^2$, $2pq$ and $q^2$. Test the fit with chi-square and 1 degree of freedom."
+}

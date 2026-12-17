@@ -21,9 +21,11 @@ import { MODELS, extractText } from './ai.js';
 import { gradeRoute } from './frq-grade.js';
 import { classApiRoute, classPublicRoute, classPurge, CLASS_PUBLIC_PATHS } from './classes.js';
 import { vaultRoute } from './vault.js';
+import { chatgptAppRoute } from './chatgpt-app.js';
 import { qdiffRoute, outcomeRoute } from './readiness.js';
 import { runBackup, BACKUP_CRON } from './backup.js';
 import { premiumCheckout, premiumWebhook, premiumRefund, premiumGuarantee, runPassEnding, reconcilePolar, bearerToken, sessionUser } from './premium.js';
+import { runClassEnding } from './class-premium.js';
 
 // Only these origins may call the Worker. Without this, anyone could point
 // their own site at your endpoint and spend your daily allowance.
@@ -247,6 +249,17 @@ const COURSE_RULES = {
     '- Never reproduce or quote released AP® exam questions, AP Classroom items or College Board course text, and do not claim to know what will be on the exam.',
     '- For a free-response question, coach the reasoning rather than writing a finished answer to hand in.',
   ].join('\n'),
+  genetics: [
+    '',
+    'This student is taking a college genetics course. Additional guidance:',
+    '- Work a probability step by step: say which gene each step is about, use the product rule for independent events that all happen and the sum rule for separate ways to get one result, and give the answer as a fraction and a decimal.',
+    '- Start every cross from the gametes each parent makes. Keep genotype and phenotype apart, and say which allele is dominant and how the data show it.',
+    '- Dominant does not mean common, stronger or better. Homologous chromosomes are not sister chromatids. A ratio is an expectation, not a promise for a small family.',
+    '- In a chi-square test, state the hypothesis first, use counts and never percentages, and say "consistent with" or "not consistent with" the hypothesis, never that it is proven.',
+    '- Do not give medical, reproductive or genetic-counseling advice about a real person or family; explain the concept and suggest a genetic counselor or doctor.',
+    '- Do not state a value that is not in the passages; say it is not in their material instead.',
+    '- For a graded problem set, coach the reasoning rather than writing a finished answer to hand in.',
+  ].join('\n'),
 };
 
 function systemPrompt(course){
@@ -293,6 +306,7 @@ export default {
       runReminders(env).then((r) => console.log('push reminders', JSON.stringify(r))),
       runEmailReminders(env).then((r) => console.log('email reminders', JSON.stringify(r))),
       runPassEnding(env).then((r) => console.log('pass ending', JSON.stringify(r))),
+      runClassEnding(env).then((r) => console.log('class ending', JSON.stringify(r))),
     ];
     if (new Date(event?.scheduledTime || Date.now()).getUTCMinutes() < 15) {
       tasks.push(reconcilePolar(env).then((r) => console.log('premium reconcile', JSON.stringify(r))));
@@ -307,6 +321,13 @@ export default {
     const origin = request.headers.get('Origin') || '';
     const path = new URL(request.url).pathname;
     const reply = (body, status) => json(body, status, origin, env);
+
+    /* The LevlPrep app inside ChatGPT (src/chatgpt-app.js, docs/chatgpt-app.md): an MCP server ChatGPT's servers
+       call, so no site Origin; read-only, free content only. Before the shared OPTIONS answer, which has the site's
+       CORS rules. */
+    if (path === '/mcp' || path === '/mcp/') return chatgptAppRoute(request, env, ctx);
+    // OpenAI app directory domain check (token from platform.openai.com, plugin LevlPrep).
+    if (path === '/.well-known/openai-apps-challenge') return new Response('lgiHYa2suKJWWLBB6iZt_JqAO2lJiOG5rBufHkKpapE', { headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
 
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: corsHeaders(origin, env) });
