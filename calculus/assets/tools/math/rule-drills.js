@@ -373,6 +373,8 @@
   function describe(n){
     n = un(n);
     var t = tex(n), node = { tex: t, kids: [] };
+    // the subtree itself, for the Explore picture (constants on a plate, labels); not enumerable, so the node prints as before
+    Object.defineProperty(node, 't', { value: n, enumerable: false });
     try { node.dtex = tex(simplify(deriv(n))); } catch(e){ node.dtex = '?'; }
     if(!hasX(n)){ node.rule = 'constant'; node.name = 'Constant'; return node; }
     switch(n.k){
