@@ -90,7 +90,7 @@
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh);
       wall.setAttribute('width', W); wall.setAttribute('height', Hh);
       var pad = phone ? 14 : 28, molTop = phone ? 56 : 60, split = Math.round(Hh * (S.tab === 'nmr' ? 0.37 : 0.42));
-      var plot = { x0: pad + (phone ? 6 : 16), x1: W - pad - (phone ? 6 : 16), y0: split + (S.tab === 'nmr' ? (phone ? 92 : 104) : 26), y1: Hh - (S.tab === 'ir' ? (phone ? 76 : 80) : (phone ? 52 : 56)) };
+      var ins = S.tab === 'ir' ? Math.max(pad + (phone ? 6 : 16), 30) : pad + (phone ? 6 : 16), plot = { x0: ins, x1: W - ins, y0: split + (S.tab === 'nmr' ? (phone ? 92 : 104) : 26), y1: Hh - (S.tab === 'ir' ? (phone ? 76 : 80) : (phone ? 52 : 56)) };
       L = { W: W, H: Hh, phone: phone, mol: { x0: pad, x1: W - pad, y0: molTop, y1: split - 26 }, plot: plot, tree: { y0: split + 8, y1: plot.y0 - 12 } };
       pickL.style.left = pad + 'px'; pickL.style.top = (phone ? 10 : 14) + 'px';
       hit.style.left = plot.x0 + 'px'; hit.style.top = (S.tab === 'nmr' ? L.tree.y0 : plot.y0 - 10) + 'px'; hit.style.width = (plot.x1 - plot.x0) + 'px'; hit.style.height = (plot.y1 - (S.tab === 'nmr' ? L.tree.y0 : plot.y0 - 10) + 4) + 'px';
@@ -274,8 +274,8 @@
         var a = m.atoms[k], p = pos[k], g = EL[a.el] || 'c', r = L.mr * (a.label.length > 2 ? 1.12 : 1), fs = Math.max(11, Math.min(r * (a.label.length > 2 ? 0.66 : 0.85), 22));
         var on = S.tab === 'ir' && lit.atoms.indexOf(k) >= 0;
         // an X–H stretch: the H on that atom drawn out on its bond, moving in and out
-        if(on){ var ctr = center(), ux = p[0] - ctr[0], uy = p[1] - ctr[1], ul = Math.hypot(ux, uy) || 1; ux /= ul; uy /= ul; if(ul < 2){ ux = 0; uy = -1; }
-          var reach = r + L.mr * 0.95 + amp * ph * 1.3, hx = p[0] + ux * reach, hy = p[1] + uy * reach, hr = Math.max(8, L.mr * 0.55);
+        var hxy = on ? hOut(k, p, r, amp * ph) : null;
+        if(hxy){ var hx = hxy[0], hy = hxy[1], hr = hxy[2];
           h += '<line class="sp2-stick is-on" x1="' + f1(p[0]) + '" y1="' + f1(p[1]) + '" x2="' + f1(hx) + '" y2="' + f1(hy) + '"/>' +
             '<g class="sp2-ball"><circle class="sp2-b is-h" cx="' + f1(hx) + '" cy="' + f1(hy) + '" r="' + f1(hr) + '" fill="url(#sp2g-h)"/><text class="sp2-al is-h" x="' + f1(hx) + '" y="' + f1(hy + Math.max(11, hr) * 0.36) + '" text-anchor="middle" style="font-size:' + f1(Math.max(11, hr)) + 'px">H</text></g>'; }
         h += '<g class="sp2-ball' + (on ? ' is-on' : '') + '"><ellipse class="rs2-shadow" cx="' + f1(p[0] + r * 0.18) + '" cy="' + f1(p[1] + r * 0.9) + '" rx="' + f1(r * 0.95) + '" ry="' + f1(r * 0.34) + '"/>' +
@@ -284,6 +284,19 @@
       });
       gM.innerHTML = h;
       L.pos = pos;
+    }
+    /* where the stretching H is drawn for an X–H band: out from the molecule's middle, only where it stays inside the
+       molecule's region, clear of the other atoms and of the name, and on at most three atoms */
+    function hOut(k, p, r, d){
+      var m = L.m, ctr = center(), ux = p[0] - ctr[0], uy = p[1] - ctr[1], ul = Math.hypot(ux, uy) || 1; ux /= ul; uy /= ul; if(ul < 2){ ux = 0; uy = -1; }
+      var hr = Math.max(8, L.mr * 0.5), reach = r + L.mr * 0.8 + d * 1.3, hx = p[0] + ux * reach, hy = p[1] + uy * reach, R = L.mol, far = r + L.mr * 0.8 + Math.abs(d) * 1.3 + 4;
+      var fx = p[0] + ux * far, fy = p[1] + uy * far;
+      if(fx - hr < R.x0 || fx + hr > R.x1 || fy - hr < 4 || fy + hr > R.y1 + 2) return null;
+      var clash = Object.keys(m.atoms).some(function(j){ if(j === k) return false; var q = P(m.atoms[j]); return Math.hypot(q[0] - fx, q[1] - fy) < L.mr + hr + 2; });
+      if(clash) return null;
+      var used = lit.atoms.filter(function(j){ return j !== k; }).indexOf(k);
+      if(lit.atoms.indexOf(k) > 2) return null;
+      return [hx, hy, hr];
     }
     function center(){ var m = L.m, x = 0, y = 0, n = 0; Object.keys(m.atoms).forEach(function(k){ var p = P(m.atoms[k]); x += p[0]; y += p[1]; n++; }); return [x / n, y / n]; }
 

@@ -1431,3 +1431,19 @@ does not attack carbon, and mostly gives the more substituted alkene); only KOtB
 Called E2 major (the secondary rule), but an allylic secondary halide gives much substitution with alkoxides. Shown,
 never graded, like the neopentyl forcing solvolysis (now contested too).
 - **Status:** open; for a person to set the share.
+
+### ab-v2: Acid/Base Comparator tools v2 values (2026-12-17)
+Explore uses the course table (water 15.7, ethane 50; OpenStax gives methane about 60). The six new Which proton?
+molecules give alcohol O–H values as approximate (lactic acid about 15, ethanolammonium and 2-mercaptoethanol about 16,
+serine side chain about 13; sources vary by a unit or two) and the terminal alkyne C–H of propargyl alcohol as about
+25. Amino acid values follow Lehninger (aspartic acid 1.88, 3.65, 9.60). For a person to confirm the course's numbers.
+- **Status:** open (review).
+
+### spec-v2-predicted-drills: Spectroscopy Lab drills on predicted spectra (2026-12-17)
+Name the band and Read the signal also draw from 26 chain molecules whose spectra spectra-predict.js predicts. IR bands
+are the functional group lookup (textbook ranges); splitting is used only where the predicted pattern is plain n + 1
+(1-butyne, 1-butene, methyl acrylate, ethyl formate and N-methylacetamide are IR only). Predicted shifts are estimates
+(the drills ask splitting and counts, not shifts). Explore's 1-hexyne ≡C–H shows its triplet as a 4 bond coupling across
+the triple bond. For a person to spot check.
+- **Status:** open (review).
+

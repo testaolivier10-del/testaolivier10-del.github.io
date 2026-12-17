@@ -50,7 +50,38 @@ analyse() reasoning). Which side wins? is new (equilibrium direction: the side w
 favored; K ≈ 10^(ΔpKa)). The quiz is last.
 
 ## Practice depth (counted by `scripts/test/ochem-acid-base-v2.test.mjs`)
-Filled in after the build; see "Pool sizes" below.
+| Part | Pool |
+| --- | --- |
+| Compare two | 39 acids: New pair draws from 307 pairs (pKa 0.3 to 8 apart); any of 741 by Pick your own pair |
+| Rank four | 57,561 sets of four acids, every two at least 1 pKa apart |
+| Which side wins? (new) | 1,306 reactions HA + B⁻ (every ordered pair of the 39 acids at least 2 pKa apart) |
+| Which proton? | 14 molecules, 32 sites (6 added: lactic acid, propargyl alcohol, ethanolammonium, 2-mercaptoethanol, serine, aspartic acid). Real measured values cannot be generated, so this part stays a curated set |
+| Quiz | 676 pairs at least 1.5 pKa apart (unchanged) |
+
+## Sources
+OpenStax *Organic Chemistry* 2.8 (pKa table), 9.7 (alkyne acidity: ethylene 44, acetylene 25; methane about 60) and
+20.4 (substituent effects, distance falloff: 2-, 3- and 4-chlorobutanoic acids 2.86, 4.05, 4.52; acetic acid 4.76);
+LibreTexts Organic Chemistry, acidity of organic compounds; Klein, *Organic Chemistry*, chapter 3 (ethane 50, the
+course's table). Amino acid values: Lehninger tables (serine 2.21, 9.15; aspartic acid 1.88, 3.65, 9.60). Propargyl
+alcohol 13.6, ethanolammonium 9.50, 2-mercaptoethanol thiol 9.6, lactic acid 3.86: standard tables; alcohol O–H in the
+new molecules given as approximate (shown with a tilde).
+
+## Checks
+Sweep `scripts/tools-v2/acid-base-sweep.mjs` at ten widths, light and dark (41 states and about 425 checks per width
+and theme). Content tests `scripts/test/ochem-acid-base-v2.test.mjs`.
 
 ## Decisions made for the owner (also in `docs/tools-v2-owner-log.md`)
-See the end of this file once built.
+1. No hydroxide in Explore: the plan drew one beside the acid, but showing hydroxide take the H off ethane (pKa 50)
+   would teach the wrong equilibrium. The H is lifted off by the finger; equilibrium direction is its own Test yourself
+   part (Which side wins?).
+2. The pull distance does not grow with pKa (the plan's idea): a harder pull is not what a pKa means. Every acid lets go
+   at the same distance; the glow and the ruler carry the difference.
+3. The Atom series runs across a row (C, N, O, F) then down a column (Cl, Br) on one knob, the cause line saying which
+   rule applies (electronegativity across, size down).
+4. Induction adds 3-chloropropanoic acid (4.0) between acetic and chloroacetic acid so distance falloff is on the same
+   knob.
+5. Which side wins? is new; Which proton? gains six molecules.
+6. The old score pill is gone; each part counts its question ("Pair 3", "Reaction 2", "Molecule 4 of 14").
+
+## Open points
+In `docs/ochem-needs-author.md` under "ab-v2".

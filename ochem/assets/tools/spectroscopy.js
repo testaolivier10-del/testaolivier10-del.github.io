@@ -1,4 +1,4 @@
-/* Spectroscopy Lab — read the peaks, name the compound.
+/* Spectroscopy Lab, read the peaks, name the compound.
 
    Spectroscopy is taught as two tables to memorize and then tested as a
    puzzle, and the gap between those is where students get stuck. What is
@@ -10,7 +10,7 @@
    predictor takes a known compound apart peak by peak, with every signal
    linked to the protons that make it, so the connection between structure and
    spectrum runs in the direction it is learned in. And the puzzle runs it the
-   other way — formula, IR, NMR, four candidates — which is the direction it is
+   other way, formula, IR, NMR, four candidates, which is the direction it is
    examined in.
 
    The spectra are drawn, not photographed: each band is a Gaussian at its
@@ -31,17 +31,17 @@
   /* ---- Reference data --------------------------------------------------- */
 
   var IR_BANDS = [
-    { lo:3200, hi:3600, label:'O–H',            shape:'broad',  note:'Alcohols and, much broader and lower, carboxylic acids. Hydrogen bonding is what smears it out — a dilute, non-hydrogen-bonded O–H is a sharp spike near 3600 instead.' },
+    { lo:3200, hi:3600, label:'O–H',            shape:'broad',  note:'Alcohols and, much broader and lower, carboxylic acids. Hydrogen bonding is what smears it out, a dilute, non-hydrogen-bonded O–H is a sharp spike near 3600 instead.' },
     { lo:3300, hi:3500, label:'N–H',            shape:'medium', note:'A primary amine gives TWO bands here (symmetric and antisymmetric stretch); a secondary amine gives one. Counting them tells you how substituted the nitrogen is.' },
-    { lo:3270, hi:3330, label:'≡C–H',           shape:'sharp',  note:'A terminal alkyne. Sharp and narrow, sitting right on top of the O–H region — the sharpness is how you tell them apart.' },
+    { lo:3270, hi:3330, label:'≡C–H',           shape:'sharp',  note:'A terminal alkyne. Sharp and narrow, sitting right on top of the O–H region, the sharpness is how you tell them apart.' },
     { lo:3000, hi:3100, label:'sp² C–H',        shape:'medium', note:'Alkene and aromatic C–H. The line at 3000 is the one to watch: anything above it is sp², anything below is sp³.' },
     { lo:2850, hi:3000, label:'sp³ C–H',        shape:'medium', note:'Present in essentially every organic compound, which is why it tells you almost nothing on its own.' },
     { lo:2700, hi:2830, label:'aldehyde C–H',   shape:'medium', note:'Two weak bands, often described as a doublet around 2820 and 2720. Small, easy to miss, and the one thing that separates an aldehyde from a ketone in an IR.' },
-    { lo:2220, hi:2260, label:'C≡N',            shape:'sharp',  note:'A nitrile. Sharp, medium, and in a region where almost nothing else absorbs — one of the most reliable peaks in the whole spectrum.' },
-    { lo:2100, hi:2200, label:'C≡C',            shape:'sharp',  note:'An alkyne, and weak — a symmetrical internal alkyne can be invisible here because the stretch produces no change in dipole.' },
+    { lo:2220, hi:2260, label:'C≡N',            shape:'sharp',  note:'A nitrile. Sharp, medium, and in a region where almost nothing else absorbs, one of the most reliable peaks in the whole spectrum.' },
+    { lo:2100, hi:2200, label:'C≡C',            shape:'sharp',  note:'An alkyne, and weak, a symmetrical internal alkyne can be invisible here because the stretch produces no change in dipole.' },
     { lo:1735, hi:1750, label:'ester C=O',      shape:'strong', note:'Esters sit higher than ketones. The single oxygen lone pair donating into the carbonyl is offset by its inductive pull, and the net effect stiffens the bond.' },
     { lo:1700, hi:1730, label:'ketone / aldehyde C=O', shape:'strong', note:'The reference point for every other carbonyl. Around 1715 for a simple ketone, a little higher for an aldehyde.' },
-    { lo:1690, hi:1720, label:'carboxylic acid C=O', shape:'strong', note:'Near the ketone, but you will never mistake it — the enormous O–H trough from 2500 to 3300 gives it away first.' },
+    { lo:1690, hi:1720, label:'carboxylic acid C=O', shape:'strong', note:'Near the ketone, but you will never mistake it, the enormous O–H trough from 2500 to 3300 gives it away first.' },
     { lo:1630, hi:1690, label:'amide C=O',      shape:'strong', note:'The LOWEST carbonyl there is. The nitrogen lone pair delocalizes into the C=O, giving the bond real single-bond character and softening it.' },
     { lo:1620, hi:1680, label:'C=C alkene',     shape:'weak',   note:'Weak, and weaker still the more symmetrical the alkene. Worth checking against the sp² C–H band above 3000 before believing it.' },
     { lo:1450, hi:1620, label:'aromatic C=C',   shape:'medium', note:'Usually a set of two to four bands. On its own it is suggestive; together with C–H above 3000 it is convincing.' },
@@ -51,14 +51,14 @@
 
   var NMR_ZONES = [
     { lo:0.7, hi:1.7, label:'alkyl C–H',        note:'Ordinary CH₃, CH₂ and CH with nothing electronegative nearby. A methyl on a chain sits near 0.9.' },
-    { lo:1.6, hi:2.6, label:'next to C=O or C=C', note:'Alpha to a carbonyl, or allylic. The pi system deshields moderately — enough to move a methyl from 0.9 to about 2.1.' },
+    { lo:1.6, hi:2.6, label:'next to C=O or C=C', note:'Alpha to a carbonyl, or allylic. The pi system deshields moderately, enough to move a methyl from 0.9 to about 2.1.' },
     { lo:2.2, hi:2.9, label:'benzylic',         note:'Attached to an aromatic ring. Toluene’s methyl is the canonical 2.36.' },
     { lo:3.2, hi:4.2, label:'next to oxygen',   note:'C–H on a carbon bonded to O. Electronegativity pulls electron density off the hydrogen and leaves it exposed to the field.' },
     { lo:4.5, hi:6.5, label:'vinyl',            note:'Hydrogens on a C=C. The ring current of the pi bond deshields them strongly.' },
-    { lo:6.5, hi:8.2, label:'aromatic',         note:'The aromatic ring current is much stronger than an alkene’s — which is itself evidence of aromaticity, not just a shift to memorize.' },
+    { lo:6.5, hi:8.2, label:'aromatic',         note:'The aromatic ring current is much stronger than an alkene’s, which is itself evidence of aromaticity, not just a shift to memorize.' },
     { lo:9.4, hi:10.4,label:'aldehyde',         note:'Almost unmistakable. On a carbon that is both sp² and attached to oxygen, and nothing else lands here.' },
     { lo:10,  hi:13,  label:'carboxylic acid',  note:'The furthest downfield you will normally see, and usually broad. Exchangeable, so it disappears when the sample is shaken with D₂O.' },
-    { lo:0.5, hi:5.5, label:'O–H / N–H',        note:'Anywhere in this range, depending on concentration and solvent, and usually broad with no coupling — because the proton exchanges faster than the coupling can register.', variable:true }
+    { lo:0.5, hi:5.5, label:'O–H / N–H',        note:'Anywhere in this range, depending on concentration and solvent, and usually broad with no coupling, because the proton exchanges faster than the coupling can register.', variable:true }
   ];
 
   /* ---- Compounds -------------------------------------------------------- */
@@ -76,7 +76,7 @@
       ],
       nmr:[
         { ppm:1.22, h:3, mult:'t', j:7, label:'CH₃', note:'Three hydrogens, split into a triplet by the two on the neighboring CH₂. Furthest upfield because it is furthest from the oxygen.' },
-        { ppm:2.60, h:1, mult:'s', label:'OH',  note:'Broad singlet, and it does not couple to anything — the proton swaps between molecules faster than the coupling can be felt. Shake with D₂O and this peak vanishes.' },
+        { ppm:2.60, h:1, mult:'s', label:'OH',  note:'Broad singlet, and it does not couple to anything, the proton swaps between molecules faster than the coupling can be felt. Shake with D₂O and this peak vanishes.' },
         { ppm:3.69, h:2, mult:'q', j:7, label:'CH₂', note:'Quartet from the three hydrogens next door, and pushed downfield to 3.7 by the oxygen it is attached to.' }
       ],
       tell:'A broad O–H trough with no carbonyl anywhere. The 3.7 quartet fixes which carbon carries the oxygen.'
@@ -88,7 +88,7 @@
         { cm:1715, w:22, d:78, label:'C=O stretch', note:'Strong, sharp, and at the textbook position for a simple ketone. Nothing above 3000 and no O–H, so this is a ketone rather than an acid or an aldehyde.' }
       ],
       nmr:[
-        { ppm:2.17, h:6, mult:'s', label:'2 × CH₃', note:'One signal for all six hydrogens. The molecule is symmetrical, so both methyls are in identical environments — and with no hydrogen on the neighboring carbon there is nothing to couple to.' }
+        { ppm:2.17, h:6, mult:'s', label:'2 × CH₃', note:'One signal for all six hydrogens. The molecule is symmetrical, so both methyls are in identical environments, and with no hydrogen on the neighboring carbon there is nothing to couple to.' }
       ],
       tell:'One NMR signal and a carbonyl at 1715. The symmetry is the whole clue.'
     },
@@ -99,7 +99,7 @@
         { cm:1710, w:24, d:80, label:'C=O stretch', note:'Sitting inside the shoulder of the O–H trough, which is itself a recognizable signature.' }
       ],
       nmr:[
-        { ppm:2.10, h:3, mult:'s', label:'CH₃', note:'A singlet — nothing on the adjacent carbon to couple with.' },
+        { ppm:2.10, h:3, mult:'s', label:'CH₃', note:'A singlet, nothing on the adjacent carbon to couple with.' },
         { ppm:11.4, h:1, mult:'s', label:'COOH', note:'Further downfield than anything else you will meet in a first course. Broad, exchangeable, and diagnostic on its own.' }
       ],
       tell:'A proton past 11 ppm, and an O–H trough that swallows the C–H region.'
@@ -114,14 +114,14 @@
       nmr:[
         { ppm:1.26, h:3, mult:'t', j:7, label:'OCH₂CH₃', note:'Triplet, coupled to the CH₂ next to it.' },
         { ppm:2.04, h:3, mult:'s', label:'CH₃C=O', note:'Singlet, alpha to the carbonyl. No neighboring hydrogens.' },
-        { ppm:4.12, h:2, mult:'q', j:7, label:'OCH₂', note:'Quartet, and pushed all the way to 4.1 — further than ethanol’s 3.7, because this oxygen is attached to a carbonyl as well.' }
+        { ppm:4.12, h:2, mult:'q', j:7, label:'OCH₂', note:'Quartet, and pushed all the way to 4.1, further than ethanol’s 3.7, because this oxygen is attached to a carbonyl as well.' }
       ],
       tell:'Carbonyl at 1740 rather than 1715, no O–H at all, and a 3:3:2 pattern with a quartet past 4 ppm.'
     },
     {
       id:'toluene', name:'Toluene', formula:'C₇H₈', structure:'C₆H₅CH₃', build:'toluene',
       ir:[
-        { cm:3030, w:30, d:28, label:'sp² C–H', note:'Above 3000 — there are unsaturated carbons here.' },
+        { cm:3030, w:30, d:28, label:'sp² C–H', note:'Above 3000, there are unsaturated carbons here.' },
         { cm:2920, w:35, d:30, label:'sp³ C–H', note:'And below 3000 too, so there are saturated ones as well. Both sides of the 3000 line means both kinds of carbon.' },
         { cm:1500, w:28, d:45, label:'aromatic C=C', note:'Ring stretching. Usually a cluster of bands rather than one.' },
         { cm:730,  w:22, d:60, label:'mono-substituted ring', note:'Together with the band near 695, this pair is the fingerprint of a ring with exactly one substituent.' },
@@ -169,22 +169,22 @@
       ],
       nmr:[
         { ppm:1.10, h:3, mult:'t', j:7, label:'CH₃', note:'Triplet.' },
-        { ppm:1.30, h:2, mult:'s', label:'NH₂', note:'Broad, exchangeable, and does not couple — the same behavior as an O–H.' },
-        { ppm:2.72, h:2, mult:'q', j:7, label:'CH₂N', note:'Quartet at 2.7. Nitrogen shifts a neighboring C–H less than oxygen does, because it is less electronegative — compare ethanol’s 3.69.' }
+        { ppm:1.30, h:2, mult:'s', label:'NH₂', note:'Broad, exchangeable, and does not couple, the same behavior as an O–H.' },
+        { ppm:2.72, h:2, mult:'q', j:7, label:'CH₂N', note:'Quartet at 2.7. Nitrogen shifts a neighboring C–H less than oxygen does, because it is less electronegative, compare ethanol’s 3.69.' }
       ],
       tell:'Two N–H bands rather than one broad O–H, and a CH₂ at 2.7 rather than 3.7.'
     },
     {
       id:'hexyne', name:'1-hexyne', formula:'C₆H₁₀', structure:'HC≡C(CH₂)₃CH₃', build:'HC#CCH2CH2CH2CH3',
       ir:[
-        { cm:3300, w:18, d:48, label:'≡C–H stretch', note:'Sharp and narrow, right where a broad O–H would be. The shape is the difference — an alcohol here is a wide valley, this is a spike.' },
+        { cm:3300, w:18, d:48, label:'≡C–H stretch', note:'Sharp and narrow, right where a broad O–H would be. The shape is the difference, an alcohol here is a wide valley, this is a spike.' },
         { cm:2930, w:40, d:38, label:'sp³ C–H', note:'The chain.' },
         { cm:2120, w:16, d:22, label:'C≡C stretch', note:'Weak, but in a region where nothing else absorbs. A symmetrical internal alkyne would show nothing here at all.' }
       ],
       nmr:[
         { ppm:0.92, h:3, mult:'t', j:7, label:'CH₃', note:'The end of the chain.' },
         { ppm:1.45, h:4, mult:'m', label:'2 × CH₂', note:'The middle of the chain, overlapping into a multiplet.' },
-        { ppm:1.93, h:1, mult:'t', j:2, label:'≡CH', note:'Only 1.9 ppm — far upfield for a hydrogen on an sp carbon. The ring current of the triple bond actually shields it, which is the opposite of what an alkene does.' },
+        { ppm:1.93, h:1, mult:'t', j:2, label:'≡CH', note:'Only 1.9 ppm, far upfield for a hydrogen on an sp carbon. The ring current of the triple bond actually shields it, which is the opposite of what an alkene does.' },
         { ppm:2.18, h:2, mult:'m', label:'≡C–CH₂', note:'Propargylic, next to the triple bond.' }
       ],
       tell:'A sharp spike at 3300 with a weak partner at 2120. The sharpness is what rules out an alcohol.'
@@ -206,15 +206,15 @@
     {
       id:'benzoic', name:'Benzoic acid', formula:'C₇H₆O₂', structure:'C₆H₅COOH', build:'C6H5COOH',
       ir:[
-        { cm:2900, w:420, d:52, label:'O–H (acid)', note:'The widest band in all of IR — a trough running from about 2500 to 3300 that swallows the C–H peaks sitting on top of it. Carboxylic acids dimerize through a pair of hydrogen bonds, and that is what smears it this far.' },
-        { cm:1690, w:26, d:72, label:'C=O stretch', note:'Slightly below a ketone because it is conjugated to the ring — the ring feeds electron density into the carbonyl and softens the bond.' },
+        { cm:2900, w:420, d:52, label:'O–H (acid)', note:'The widest band in all of IR, a trough running from about 2500 to 3300 that swallows the C–H peaks sitting on top of it. Carboxylic acids dimerize through a pair of hydrogen bonds, and that is what smears it this far.' },
+        { cm:1690, w:26, d:72, label:'C=O stretch', note:'Slightly below a ketone because it is conjugated to the ring, the ring feeds electron density into the carbonyl and softens the bond.' },
         { cm:1600, w:22, d:30, label:'aromatic C=C', note:'The ring.' }
       ],
       nmr:[
         { ppm:7.48, h:2, mult:'t', j:7, label:'meta H', note:'The two hydrogens furthest from the acid.' },
         { ppm:7.62, h:1, mult:'t', j:7, label:'para H', note:'One hydrogen, directly opposite the substituent.' },
         { ppm:8.13, h:2, mult:'d', j:7, label:'ortho H', note:'Pushed furthest downfield: closest to the electron-withdrawing carboxyl.' },
-        { ppm:12.0, h:1, mult:'s', label:'COOH', note:'Around 12 ppm — further downfield than anything else you will meet in an Organic I spectrum. If you see a one-hydrogen singlet past 10, it is almost certainly this.' }
+        { ppm:12.0, h:1, mult:'s', label:'COOH', note:'Around 12 ppm, further downfield than anything else you will meet in an Organic I spectrum. If you see a one-hydrogen singlet past 10, it is almost certainly this.' }
       ],
       tell:'An enormous O–H trough from 2500 to 3300 with a carbonyl underneath it, and a 1H singlet at 12 ppm. Nothing else looks like this.'
     },
@@ -223,10 +223,10 @@
       ir:[
         { cm:3350, w:60, d:44, label:'N–H stretch', note:'TWO bands here, because a primary amide has a symmetric and an antisymmetric N–H stretch. Counting them tells you how substituted the nitrogen is.' },
         { cm:3180, w:60, d:38, label:'N–H stretch (2nd)', note:'The partner band. A secondary amide would show only one.' },
-        { cm:1660, w:26, d:70, label:'C=O stretch', note:'The LOWEST carbonyl there is — about 55 wavenumbers below a ketone. The nitrogen lone pair delocalizes into the C=O, giving the bond genuine single-bond character.' }
+        { cm:1660, w:26, d:70, label:'C=O stretch', note:'The LOWEST carbonyl there is, about 55 wavenumbers below a ketone. The nitrogen lone pair delocalizes into the C=O, giving the bond genuine single-bond character.' }
       ],
       nmr:[
-        { ppm:2.02, h:3, mult:'s', label:'CH₃', note:'A clean singlet — nothing adjacent to couple to.' },
+        { ppm:2.02, h:3, mult:'s', label:'CH₃', note:'A clean singlet, nothing adjacent to couple to.' },
         { ppm:6.10, h:2, mult:'s', label:'NH₂', note:'Broad, and it will not couple: the protons exchange. Shake with D₂O and this signal disappears, which is how you confirm it.' }
       ],
       tell:'Two N–H bands AND the lowest carbonyl you will see. Both point at the same thing: the nitrogen is donating into the C=O.'
@@ -235,7 +235,7 @@
       id:'acetonitrile-sp', name:'Acetonitrile', formula:'C₂H₃N', structure:'CH₃C≡N', build:'CH3CN',
       ir:[
         { cm:2950, w:38, d:30, label:'sp³ C–H', note:'The methyl.' },
-        { cm:2250, w:14, d:44, label:'C≡N stretch', note:'Sharp, medium, and almost alone in its region — very little else absorbs between 2200 and 2300. One of the most reliable single peaks in IR.' }
+        { cm:2250, w:14, d:44, label:'C≡N stretch', note:'Sharp, medium, and almost alone in its region, very little else absorbs between 2200 and 2300. One of the most reliable single peaks in IR.' }
       ],
       nmr:[
         { ppm:1.98, h:3, mult:'s', label:'CH₃', note:'One singlet, and that is the whole spectrum. A formula with a nitrogen, one NMR signal, and a sharp 2250 band leaves very few options.' }
@@ -245,7 +245,7 @@
     {
       id:'cyclohexanone', name:'Cyclohexanone', formula:'C₆H₁₀O', structure:'(CH₂)₅C=O', build:'O=C1CCCCC1',
       ir:[
-        { cm:2940, w:44, d:40, label:'sp³ C–H', note:'All below 3000 — every carbon that carries a hydrogen is sp³, so there is no ring here in the aromatic sense.' },
+        { cm:2940, w:44, d:40, label:'sp³ C–H', note:'All below 3000, every carbon that carries a hydrogen is sp³, so there is no ring here in the aromatic sense.' },
         { cm:1715, w:24, d:74, label:'C=O stretch', note:'Textbook ketone position. Unconjugated and in a six-membered ring, which is the reference case every other carbonyl is compared against.' }
       ],
       nmr:[
@@ -258,36 +258,36 @@
     {
       id:'phenol-sp', name:'Phenol', formula:'C₆H₆O', structure:'C₆H₅OH', build:'C6H5OH',
       ir:[
-        { cm:3350, w:150, d:52, label:'O–H stretch', note:'Broad, like any hydrogen-bonded alcohol — but nowhere near as wide as a carboxylic acid.' },
+        { cm:3350, w:150, d:52, label:'O–H stretch', note:'Broad, like any hydrogen-bonded alcohol, but nowhere near as wide as a carboxylic acid.' },
         { cm:3040, w:26, d:26, label:'sp² C–H', note:'Above 3000: there is a ring.' },
         { cm:1595, w:22, d:34, label:'aromatic C=C', note:'The ring skeleton.' },
         { cm:1230, w:30, d:48, label:'C–O stretch', note:'Higher than an alcohol’s 1050 because the oxygen is attached to an sp² carbon.' }
       ],
       nmr:[
-        { ppm:5.30, h:1, mult:'s', label:'OH', note:'Broad, exchangeable, and its position wanders with concentration — an OH shift is never something to identify a compound by.' },
+        { ppm:5.30, h:1, mult:'s', label:'OH', note:'Broad, exchangeable, and its position wanders with concentration, an OH shift is never something to identify a compound by.' },
         { ppm:6.88, h:3, mult:'m', label:'ortho + para H', note:'Upfield of benzene’s 7.26, because the oxygen donates electron density into the ring and shields these positions. That is the same donation that makes phenol activate toward electrophiles.' },
-        { ppm:7.24, h:2, mult:'t', j:8, label:'meta H', note:'Barely shifted — the donation does not reach the meta positions, which is exactly why substitution goes ortho and para.' }
+        { ppm:7.24, h:2, mult:'t', j:8, label:'meta H', note:'Barely shifted, the donation does not reach the meta positions, which is exactly why substitution goes ortho and para.' }
       ],
       tell:'A broad O–H, C–H above 3000, and ring hydrogens that are UPfield of benzene. The upfield shift is the tell: an electron-donating group is on the ring.'
     },
     {
       id:'nitrobenzene-sp', name:'Nitrobenzene', formula:'C₆H₅NO₂', structure:'C₆H₅NO₂', build:'C6H5NO2',
       ir:[
-        { cm:3080, w:26, d:26, label:'sp² C–H', note:'Above 3000 — aromatic.' },
+        { cm:3080, w:26, d:26, label:'sp² C–H', note:'Above 3000, aromatic.' },
         { cm:1520, w:24, d:66, label:'N–O asymmetric', note:'A nitro group gives a strong PAIR of bands, and this is the higher one.' },
         { cm:1350, w:24, d:60, label:'N–O symmetric', note:'The partner. Two strong bands around 1520 and 1350 together are close to diagnostic for a nitro group.' }
       ],
       nmr:[
         { ppm:7.55, h:2, mult:'t', j:8, label:'meta H', note:'Least affected.' },
         { ppm:7.70, h:1, mult:'t', j:8, label:'para H', note:'Downfield of benzene.' },
-        { ppm:8.22, h:2, mult:'d', j:8, label:'ortho H', note:'Far downfield at 8.2 — the nitro group pulls hard. Put this next to phenol’s 6.88 and the two spectra show you the difference between a donor and a withdrawer on the same ring.' }
+        { ppm:8.22, h:2, mult:'d', j:8, label:'ortho H', note:'Far downfield at 8.2, the nitro group pulls hard. Put this next to phenol’s 6.88 and the two spectra show you the difference between a donor and a withdrawer on the same ring.' }
       ],
       tell:'Two strong bands near 1520 and 1350, and ring hydrogens pushed DOWNfield past 8. An electron-withdrawing group, and the band pair names it.'
     },
     {
       id:'styrene', name:'Styrene', formula:'C₈H₈', structure:'C₆H₅CH=CH₂', build:'C6H5CH=CH2',
       ir:[
-        { cm:3060, w:30, d:28, label:'sp² C–H', note:'Both the ring and the vinyl group are above 3000, and there is nothing below it — every carbon in this molecule is sp².' },
+        { cm:3060, w:30, d:28, label:'sp² C–H', note:'Both the ring and the vinyl group are above 3000, and there is nothing below it, every carbon in this molecule is sp².' },
         { cm:1630, w:18, d:24, label:'C=C (vinyl)', note:'The alkene. Weaker than you might expect, because the dipole change is small.' },
         { cm:1600, w:22, d:32, label:'aromatic C=C', note:'The ring, just below the vinyl band.' }
       ],
@@ -295,21 +295,21 @@
         { ppm:5.25, h:1, mult:'d', j:11, label:'=CH₂, H cis to =CH–', note:'The two vinyl hydrogens are NOT equivalent: this one is cis to the =CH– hydrogen (trans to the ring), the other is trans to it, and they couple to the middle hydrogen with very different constants. (Each also shows a tiny, about 1 Hz, geminal splitting, ignored here.)' },
         { ppm:5.75, h:1, mult:'d', j:18, label:'=CH₂, H trans to =CH–', note:'An 18 Hz coupling to the =CH– hydrogen. Trans coupling across a double bond is always larger than cis, and that difference is how you assign them. (A tiny, about 1 Hz, geminal splitting is ignored here.)' },
         { ppm:6.72, h:1, mult:'dd', j:11, j2:18, label:'=CH–', note:'A doublet of doublets: it couples to both of the others, with two different constants.' },
-        { ppm:7.30, h:5, mult:'m', label:'C₆H₅', note:'A monosubstituted ring — five hydrogens in a lump around 7.3.' }
+        { ppm:7.30, h:5, mult:'m', label:'C₆H₅', note:'A monosubstituted ring, five hydrogens in a lump around 7.3.' }
       ],
       tell:'Five degrees of unsaturation, nothing below 3000 in the IR, and three one-hydrogen vinyl signals with a 11 Hz and an 18 Hz coupling. Those two numbers identify cis and trans.'
     },
     {
       id:'isopropanol-sp', name:'Isopropanol', formula:'C₃H₈O', structure:'(CH₃)₂CHOH', build:'CH3CH(OH)CH3',
       ir:[
-        { cm:3330, w:170, d:54, label:'O–H stretch', note:'Broad and strong. Same band as ethanol — IR will tell you there is an alcohol and will not tell you which one.' },
+        { cm:3330, w:170, d:54, label:'O–H stretch', note:'Broad and strong. Same band as ethanol, IR will tell you there is an alcohol and will not tell you which one.' },
         { cm:2970, w:40, d:40, label:'sp³ C–H', note:'Saturated throughout.' },
         { cm:1130, w:34, d:52, label:'C–O stretch', note:'A secondary alcohol sits a little higher than a primary one, though this is not a distinction to lean on.' }
       ],
       nmr:[
-        { ppm:1.18, h:6, mult:'d', j:6, label:'2 × CH₃', note:'SIX hydrogens as one doublet — the two methyls are equivalent, and they are split by the single CH between them. The integral is the clue: 6H is two identical methyls, not one.' },
+        { ppm:1.18, h:6, mult:'d', j:6, label:'2 × CH₃', note:'SIX hydrogens as one doublet, the two methyls are equivalent, and they are split by the single CH between them. The integral is the clue: 6H is two identical methyls, not one.' },
         { ppm:2.40, h:1, mult:'s', label:'OH', note:'Broad, exchangeable.' },
-        { ppm:4.01, h:1, mult:'sept', j:6, label:'CH', note:'A septet — seven lines, from the six neighboring hydrogens. Meeting one is the clearest possible sign of an isopropyl group.' }
+        { ppm:4.01, h:1, mult:'sept', j:6, label:'CH', note:'A septet, seven lines, from the six neighboring hydrogens. Meeting one is the clearest possible sign of an isopropyl group.' }
       ],
       tell:'A 6H doublet and a 1H septet. That pair is an isopropyl group and almost nothing else produces it.'
     }
@@ -319,7 +319,7 @@
 
   /* DoU = (2C + 2 + N − H − X) / 2. Each unit is one ring or one pi bond, and
      knowing the number before you look at a spectrum tells you what to look
-     for — four is nearly always a benzene ring. */
+     for, four is nearly always a benzene ring. */
   function parseFormula(text){
     var counts = {};
     var normal = String(text || '').replace(/[₀₁₂₃₄₅₆₇₈₉]/g, function(c){
@@ -566,7 +566,7 @@
         var off = (k - (n - 1) / 2) * spacing;
         // A doublet of doublets: two couplings, four equal lines.
         if(dd){ var J1 = (s.j2 || s.j || 7) * 0.55 * kJ, J2 = (s.j || 7) * 0.55 * kJ; off = ((k & 2) ? 0.5 : -0.5) * J1 + ((k & 1) ? 0.5 : -0.5) * J2; }
-        /* Binomial intensities, and the AREA is what integration fixes — so a
+        /* Binomial intensities, and the AREA is what integration fixes, so a
            singlet of three hydrogens stands taller than a triplet of three,
            whose intensity is split 1:2:1 across its lines. Scaling height by
            the weight directly makes a quartet's tallest line almost invisible,
@@ -812,7 +812,7 @@
           '<div class="tchips" id="spOptions"></div>' +
         '</div>' +
         '<div id="spDrawWrap" hidden>' +
-          '<p class="tmuted" style="margin-top:0;">Four candidates turn an interpretation into a process of elimination — ' +
+          '<p class="tmuted" style="margin-top:0;">Four candidates turn an interpretation into a process of elimination, ' +
           'you can get there by ruling out three structures without ever reading the spectrum forwards. Draw what you ' +
           'think it is instead, and the answer is checked as a structure rather than as a choice.</p>' +
           '<div id="spAnswerBuilder"></div>' +
@@ -827,11 +827,11 @@
 
     '<div id="spRef" hidden>' +
       '<div class="tpanel">' +
-        '<div class="tpanel__head">Where things absorb — infrared</div>' +
+        '<div class="tpanel__head">Where things absorb, infrared</div>' +
         '<div id="spRefIR"></div>' +
       '</div>' +
       '<div class="tpanel">' +
-        '<div class="tpanel__head">Where things appear — ¹H NMR</div>' +
+        '<div class="tpanel__head">Where things appear, ¹H NMR</div>' +
         '<div id="spRefNMR"></div>' +
       '</div>' +
       '<div class="tpanel">' +
@@ -892,10 +892,10 @@
       warn.innerHTML = compound.predicted
         ? '<div class="tnote tnote--warn"><span class="tnote__k">Predicted, not measured</span>' +
           'The NMR shifts are an estimate, usually within a few tenths of a ppm. ' +
-          '<details class="tool-more tool-more--why tool-more--flush"><summary>Show the reasoning</summary><p>The IR bands are a lookup over the functional groups in what you drew, and at this level that is genuinely how an IR is read — ' +
+          '<details class="tool-more tool-more--why tool-more--flush"><summary>Show the reasoning</summary><p>The IR bands are a lookup over the functional groups in what you drew, and at this level that is genuinely how an IR is read, ' +
           'those positions are as trustworthy as the tabulated ones. The NMR shifts are an additive estimate: a base value for each ' +
           'CH₃, CH₂ or CH plus a contribution for everything attached to it or next to it. That is the model the course teaches and it ' +
-          'lands within a few tenths of a ppm for ordinary compounds — but it is not a calculation, and it will be wrong about anything ' +
+          'lands within a few tenths of a ppm for ordinary compounds, but it is not a calculation, and it will be wrong about anything ' +
           'unusual. Checked against the ten tabulated compounds here, it reproduces every one.</p></details></div>'
         : '';
     }
@@ -1019,7 +1019,7 @@
       }).join('') +
       '</tbody></table></div>' +
       '<p class="tmuted" style="margin-top:10px;">' + compound.nmr.length + ' signal' + (compound.nmr.length === 1 ? '' : 's') +
-      ' for ' + totalH + ' hydrogens. The number of signals counts distinct environments, not hydrogens — ' +
+      ' for ' + totalH + ' hydrogens. The number of signals counts distinct environments, not hydrogens, ' +
       'symmetry is why those two numbers differ.</p></details>';
     document.getElementById('spNMRBox').addEventListener('toggle', function(e){ spNMROpen = e.target.open; });
 
@@ -1038,11 +1038,11 @@
       return;
     }
 
-    var reading = d === 0 ? 'No rings and no pi bonds — this is fully saturated.'
+    var reading = d === 0 ? 'No rings and no pi bonds, this is fully saturated.'
       : d === 1 ? 'One ring OR one double bond. Exactly one of the two, and the spectra have to tell you which.'
       : d === 4 ? 'Four is the number to recognize on sight: a benzene ring is three pi bonds plus one ring. If a formula gives four and the IR shows C–H above 3000, look for an aromatic ring before anything else.'
-      : d === 5 ? 'Five. Most often a benzene ring (which accounts for four) plus one more pi bond — a carbonyl, usually. Check the carbonyl region next.'
-      : d >= 6 ? d + ' — likely a ring or two plus several pi bonds.'
+      : d === 5 ? 'Five. Most often a benzene ring (which accounts for four) plus one more pi bond, a carbonyl, usually. Check the carbonyl region next.'
+      : d >= 6 ? d + ', likely a ring or two plus several pi bonds.'
       : d + ' rings and pi bonds between them, in some combination.';
 
     el.innerHTML =
@@ -1060,7 +1060,7 @@
 
   /* ---- Reference mode ---------------------------------------------------- */
 
-  /* Regions overlap — that is the point of them — so they are packed onto as
+  /* Regions overlap, that is the point of them, so they are packed onto as
      many rows as it takes for no two to collide. The collision test uses the
      LABEL's extent, not the band's: "≡C–H" occupies sixty wavenumbers and
      about forty pixels of text, and packing by the band alone produced a chart
@@ -1275,10 +1275,10 @@
       '</div>' +
       '<div class="ttable-scroll"><table class="ttable"><thead><tr><th>Peak</th><th>Why it is there</th></tr></thead><tbody>' +
       c.ir.map(function(p){
-        return '<tr><td class="num" style="white-space:nowrap;">' + p.cm + ' — ' + esc(p.label) + '</td><td>' + esc(p.note) + '</td></tr>';
+        return '<tr><td class="num" style="white-space:nowrap;">' + p.cm + ', ' + esc(p.label) + '</td><td>' + esc(p.note) + '</td></tr>';
       }).join('') +
       c.nmr.map(function(s){
-        return '<tr><td class="num" style="white-space:nowrap;">' + s.ppm.toFixed(2) + ' ppm — ' + esc(s.label) + '</td><td>' + esc(s.note) + '</td></tr>';
+        return '<tr><td class="num" style="white-space:nowrap;">' + s.ppm.toFixed(2) + ' ppm, ' + esc(s.label) + '</td><td>' + esc(s.note) + '</td></tr>';
       }).join('') +
       '</tbody></table></div>' +
       '<button type="button" class="tchip" id="spNext" style="margin-top:12px;">Next unknown</button>';
@@ -1499,7 +1499,7 @@
   function renderBand(){
     var d = drill.band; if(!d) return;
     var c = d.item.c, b = c.ir[d.item.i], done = d.guess !== null;
-    bandStage.innerHTML = '<p class="sp2-qhead">' + (done ? '<b>' + esc(c.name) + '</b> · ' : '') + 'The marked band: <b>' + b.cm + ' cm⁻¹</b></p><div class="sp-chart">' + oneMarker(irSpectrum(c, d.item.i), d.item.i) + '</div>';
+    bandStage.innerHTML = '<p class="sp2-qhead">' + (done ? '<b>' + esc(c.name) + '</b> · ' : '') + 'The marked band: <b>' + b.cm + ' cm⁻¹</b></p><div class="sp-chart">' + oneMarker(sized(irSpectrum, c, d.item.i), d.item.i) + '</div>';
     var o = document.getElementById('spBandOpts');
     o.innerHTML = d.opts.map(function(k){ var cls = done ? (k === d.item.kind.k ? ' sp-opt--right' : (k === d.guess ? ' sp-opt--wrong' : '')) : ''; return '<button type="button" class="tchip' + cls + '" data-k="' + esc(k) + '"' + (done ? ' disabled' : '') + '>' + esc(k) + '</button>'; }).join('');
     o.querySelectorAll('.tchip').forEach(function(x){ x.addEventListener('click', function(){ if(d.guess !== null) return; d.guess = x.getAttribute('data-k'); renderBand(); }); });
@@ -1626,7 +1626,7 @@
 
      The drawn spectrum and the peak table come from the same numbers whether
      those numbers were typed by hand or predicted, so the picture and the
-     assignments still cannot drift apart — the only thing that changes is how
+     assignments still cannot drift apart, the only thing that changes is how
      confident the numbers are, and the panel says so out loud. */
   var spBuilderApi = null;
   var spSendApi = null;
@@ -1674,16 +1674,16 @@
   /* ---- Drawing the answer ------------------------------------------------
 
      Four candidates make interpretation optional. You can reach the right one
-     by ruling out three structures — "this one has no oxygen, this one would
-     have a singlet" — without ever reading the spectrum forwards, which is the
+     by ruling out three structures, "this one has no oxygen, this one would
+     have a singlet", without ever reading the spectrum forwards, which is the
      direction the exam asks for and the harder direction to learn.
 
      So the alternative is to draw it. Checking is a canonical-labelling
      comparison against the answer's own structure, which means a correct
      answer drawn a different way round, from a different atom, with the chain
      going the other direction, still counts. What it cannot do is give partial
-     credit, so a near miss says what is wrong with it — right formula, wrong
-     connectivity — rather than only "no". */
+     credit, so a near miss says what is wrong with it, right formula, wrong
+     connectivity, rather than only "no". */
   var ansBuilderApi = null;
 
   function normalizeStructure(t){
@@ -1710,7 +1710,7 @@
     }
     if(!rep.ok){
       msg.innerHTML = '<div class="tnote tnote--bad"><span class="tnote__k">Not a legal structure</span>' +
-        'Whatever the spectrum says, this one cannot exist — fix what is flagged on the canvas first.</div>';
+        'Whatever the spectrum says, this one cannot exist, fix what is flagged on the canvas first.</div>';
       return;
     }
 
@@ -1732,16 +1732,16 @@
 
     msg.innerHTML = right
       ? '<div class="tnote tnote--good"><span class="tnote__k">That is it</span>' +
-        esc(puzzle.answer.name) + '. Checked as a structure, not as a string — drawn from a different atom or with the chain ' +
+        esc(puzzle.answer.name) + '. Checked as a structure, not as a string, drawn from a different atom or with the chain ' +
         'the other way round, it still matches.</div>'
       : (sameFormula
         ? '<div class="tnote tnote--bad"><span class="tnote__k">Right formula, wrong molecule</span>' +
-          'You have ' + esc(rep.formula) + ', which is the formula the data gives — so the degrees of unsaturation and the atom ' +
+          'You have ' + esc(rep.formula) + ', which is the formula the data gives, so the degrees of unsaturation and the atom ' +
           'count are right and it is the connectivity that is off. That is what the NMR is for: go back to the integrations and ' +
           'the splitting and ask which carbon has to be next to which.</div>'
         : '<div class="tnote tnote--bad"><span class="tnote__k">Not that one</span>' +
           'You drew ' + esc(rep.formula) + '; the unknown is ' + esc(puzzle.answer.formula) + '. Start from the molecular formula ' +
-          'and the degrees of unsaturation — those two fix what you are building before any peak is read.</div>');
+          'and the degrees of unsaturation, those two fix what you are building before any peak is read.</div>');
 
     renderPuzzle();
   }
@@ -1804,7 +1804,7 @@
       intro: 'Peaks to structure, and structure to peaks.',
       make: function(recent){
         /* IR: name the group from the wavenumber. The band picked is the one
-           whose range contains it, and distractors are other real bands — a
+           whose range contains it, and distractors are other real bands, a
            made-up wrong answer teaches nothing about where things actually
            absorb. */
         if(Math.random() < 0.55){
@@ -1813,7 +1813,7 @@
           var band = pool[Math.floor(Math.random() * pool.length)];
 
           /* Only ask about a band no other band overlaps at the chosen
-             wavenumber, otherwise the question has two right answers — the
+             wavenumber, otherwise the question has two right answers, the
              carbonyl region is full of these. */
           var at = Math.round((band.lo + band.hi) / 2);
           var overlapping = IR_BANDS.filter(function(b){ return b !== band && at >= b.lo && at <= b.hi; });
@@ -1863,7 +1863,7 @@
           options: duOpts.map(function(v){
             return { id:String(v), label:String(v), correct: v === du };
           }),
-          explain: '<b>' + du + '</b>. Each degree is one ring or one pi bond — count them from the ' +
+          explain: '<b>' + du + '</b>. Each degree is one ring or one pi bond, count them from the ' +
                    'formula before you look at a single peak, because it tells you what to expect: ' +
                    'four of them almost always means a benzene ring (three C=C and the ring itself), ' +
                    'and zero means every carbon is saturated and the spectrum will be dull.'
