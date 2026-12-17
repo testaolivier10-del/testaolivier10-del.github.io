@@ -140,7 +140,7 @@
     if(!isFinite(v)) return '?';
     if(v === 0) return '0';
     var a = Math.abs(v);
-    if(a >= 1e7 || a < 0.001){ var e = Math.floor(Math.log10(a) + 1e-9), m = M.sig(v / Math.pow(10, e), 2); return String(m).replace('-', '−') + ' × 10' + String(e).split('').map(function(c){ return SUP[c]; }).join(''); }
+    if(a >= 1e7 || a < 0.0001){ var e = Math.floor(Math.log10(a) + 1e-9), m = M.sig(v / Math.pow(10, e), 2); return String(m).replace('-', '−') + ' × 10' + String(e).split('').map(function(c){ return SUP[c]; }).join(''); }
     return EF.big(M.sig(v, 3));
   }
   var KEY = { energy: { unit: 'kcal/m²/yr', name: 'energy', title: 'Pyramid of energy' }, biomass: { unit: 'g/m²', name: 'biomass', title: 'Pyramid of biomass' }, number: { unit: 'per hectare', name: 'number', title: 'Pyramid of numbers' } };
@@ -978,7 +978,7 @@
       H = T.figSize(W, phone ? 80 + 78 * P.levels.length : 70 + 80 * P.levels.length, { max: P.levels.length < 3 ? 0.5 : 0.3 + 0.2 * P.levels.length })[1];
       o.H = H;
       inner = drawPyramid(P, o);
-      label = KEY[key].title + ' for a ' + (f.place || E.name);
+      var pl = f.place || E.name; label = KEY[key].title + ' for ' + (/^[aeiou]/i.test(pl) ? 'an ' : 'a ') + pl;
     }
     el.innerHTML = '<figure class="ef-qfig"><svg class="ef-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(label) + '">' + defs(mk) + inner + '</svg></figure>';
   }

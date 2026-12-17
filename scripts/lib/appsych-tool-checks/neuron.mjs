@@ -107,7 +107,7 @@ export function recheck(p, c, w, errs) {
     const a = g.angle;
     if (a === 'part') need(rightText(stepOf(p, 'part')) === CASE_PART[g.case], `case ${g.case} is ${CASE_PART[g.case]}`);
     else if (a === 'point') { need(rightText(stepOf(p, 'part')) === PART_NAME[g.part], 'the lit part key'); need(p.figure.point && p.figure.part === g.part, 'the drawing does not light the asked part'); need(['dendrite', 'soma', 'axon', 'myelin', 'terminal'].includes(g.part), 'only drawn parts can be lit'); }
-    else if (a === 'job') need(rightText(stepOf(p, 'job')).toLowerCase() === N.PARTS[g.part].does.replace(/^is |^are /, '').toLowerCase(), 'the job key');
+    else if (a === 'job') need(rightText(stepOf(p, 'job')) === N.PARTS[g.part].job && Object.keys(N.PARTS).every(function(k){ return /^To /.test(N.PARTS[k].job); }), 'the job key (one form: "To ...")');
     else if (a === 'damage') { need(rightText(stepOf(p, 'damage')) === N.PARTS[g.part].hurt, 'the damage key'); need(!!N.PARTS[g.part].hurt, 'a part with no damage line'); }
     else if (a === 'kind') need(rightText(stepOf(p, 'kind')) === KIND_CASE[g.kindCase], `route ${g.kindCase} is ${KIND_CASE[g.kindCase]}`);
     else errs.push(`${w}: unknown parts angle ${a}`);

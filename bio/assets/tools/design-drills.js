@@ -58,7 +58,7 @@
     var r = rng(seedOf(q.id)), kept = shuffle(q.kept, r).slice(0, 3), opts = shuffle([q.iv, q.dv].concat(kept), r);
     var keptBare = q.keptShort.replace(/^the /, '');
     var alt = shuffle([
-      [q.alt, 'Right: it states an effect of the independent variable on the dependent variable, with a direction, and it can be tested.'],
+      [q.alt, 'Right: it states how the independent variable affects the dependent variable, and the data can test it.'],
       [cap(q.ivShort) + ' has no effect on ' + q.dvShort, 'That is the null hypothesis: it states no effect.'],
       ['The experiment will prove that ' + q.prove, 'Data can support a hypothesis or fail to support it; no experiment proves one.'],
       [q.altOther, 'That was not measured; this experiment\'s hypothesis is about ' + q.dvShort + '.']], r);
@@ -73,7 +73,7 @@
         { label: 'What is (not) different', options: ['in ' + q.dvShort, 'in ' + q.ivShort, 'in ' + q.keptShort], correct: 0,
           why: ['Right: this is the dependent variable, the thing the null hypothesis says will not differ.', 'This is the independent variable. The investigators made it differ on purpose; the hypothesis is about its effect on what is measured.', 'This was kept the same on purpose (a controlled variable), so it is not what the hypothesis is about.'] },
         { label: 'Among which groups', options: [q.groups, 'among groups with different ' + keptBare, q.badGroups], correct: 0,
-          why: ['Right: the groups differ only in ' + q.ivShort + ', the independent variable.', cap(q.keptShort) + ' was kept the same in every group, so no groups differ in it.', 'That compares something the design keeps the same for every group; the hypothesis compares the ' + q.ivShort.replace(/^the /, '') + ' groups.'] }] },
+          why: ['Right: the groups differ only in ' + q.ivShort + ', the independent variable.', cap(q.keptShort) + ' was kept the same in every group, so no groups differ in it.', 'That compares readings or individuals inside the same groups (by time or by position), not the groups the investigators set up; the hypothesis compares the ' + q.ivShort.replace(/^the /, '') + ' groups.'] }] },
       alt: { q: 'Which is a suitable alternative hypothesis for this experiment?', options: alt.map(function(x){ return x[0]; }), correct: alt.map(function(x){ return x[0]; }).indexOf(q.alt), why: alt.map(function(x){ return x[1]; }) }
     };
   }

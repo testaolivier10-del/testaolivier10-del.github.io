@@ -129,11 +129,13 @@ const probe = () => {
   if (document.documentElement.scrollWidth > innerWidth) out.push('sideways scroll');
   return { out, causeH: vis(causeEl) ? Math.round(R(causeEl).h) : null, tab };
 };
+let SYNSEED = null;   // a Parts of a neuron problem whose case shows the synapse drawing (review 2026-12-17)
 // seeds whose drill problem is Parts of a neuron, one per angle (the drill picks the context, then the problem)
 const PSEEDS = await (async () => {
   const { runtime } = await import('../lib/appsych-tool-checks/_shared.mjs');
   const { model: N, M } = runtime('neuron'), cs = JSON.parse(readFileSync(join(ROOT, 'psychology/assets/tool-data/neuron.json'), 'utf8')).contexts, out = {};
   for (let seed = 1; seed < 20000 && Object.keys(out).length < 5; seed++) { const r = M.rng(seed), c = r.pick(cs), p = N.generate(r, c, undefined); if (p.type === 'parts' && !out[p.given.angle] && (p.given.angle !== 'part' || ['gap', 'botox', 'morphine'].includes(p.given.case))) out[p.given.angle] = { seed, angle: p.given.angle }; }
+  for (let seed = 1; seed < 20000 && !SYNSEED; seed++) { const r = M.rng(seed), c = r.pick(cs), p = N.generate(r, c, undefined); if (p.type === 'parts' && p.given.angle === 'part' && ['gap', 'lock'].includes(p.given.case)) SYNSEED = seed; }
   return Object.values(out);
 })();
 async function layout(theme) {
@@ -178,6 +180,13 @@ async function layout(theme) {
     await st('parts ' + ps.angle);
     if (ps.angle === 'point') { const lit = await page.evaluate(() => !!document.querySelector('.ls-drill-stage .is-hi, .cd-fig .is-hi')); checks++; if (!lit) fails.push(`${W} ${theme} parts point: nothing lit before the answer`); }
     if (SHOTS && (ps.angle === 'point' || ps.angle === 'part')) await page.screenshot({ path: join(SHOTS, `${W}-${theme}-parts-${ps.angle}.png`) });
+  }
+  // review 2026-12-17: a synapse case must not print its answer ("Synapse", "Receptors") on the drawing before it is answered
+  if (SYNSEED) {
+    await page.goto(BASE + '/psychology/tools/neuron.html?seed=' + SYNSEED, { waitUntil: 'load' }); await page.waitForTimeout(500);
+    const labs = await page.evaluate(() => [...document.querySelectorAll('.ef-qfig text, .ls-drill-stage svg text, .cd-fig svg text, figure svg text')].map(t => t.textContent));
+    checks++; if (labs.some(t => /^(Synapse|Receptors)$/.test(t.trim()))) fails.push(`${W} ${theme} parts synapse: seed ${SYNSEED} names the answer before it is answered`);
+    if (SHOTS) await page.screenshot({ path: join(SHOTS, `${W}-${theme}-parts-synapse.png`) });
   }
   if (errs.length) fail(theme, errs);
   await ctx.close();

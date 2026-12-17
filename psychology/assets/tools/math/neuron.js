@@ -403,14 +403,14 @@
      carries the signal at one point in it (next). Facts as introductory psychology teaches them (no myths: no
      "glia outnumber neurons ten to one", no "10% of the brain"). */
   var PARTS = {
-    dendrite: { name: 'Dendrites', does: 'receive messages from other neurons', hurt: 'The neuron would take in fewer messages from the neurons around it.' },
-    soma: { name: 'Cell body (soma)', does: 'holds the nucleus and keeps the cell alive; sums up incoming signals', hurt: 'The whole neuron would die, because the cell body holds the nucleus that keeps it alive.' },
-    axon: { name: 'Axon', does: 'carries the action potential away from the cell body', hurt: 'The action potential could not travel past the damage, so the message would never reach the terminals.' },
-    myelin: { name: 'Myelin sheath', does: 'insulates the axon and speeds the action potential along', hurt: 'Signals would travel slowly or fail along the axon, as in multiple sclerosis.' },
-    terminal: { name: 'Axon terminals', does: 'release neurotransmitter into the synapse', hurt: 'No neurotransmitter could be released, so the next cell would not get the message.' },
-    glia: { name: 'Glial cells', does: 'support, nourish and protect neurons (and make myelin)', hurt: 'Neurons would lose their support: less nourishment, less cleanup and less myelin.' },
-    synapse: { name: 'Synapse (synaptic gap)', does: 'is the tiny gap that neurotransmitter crosses from one neuron to the next', hurt: '' },
-    receptor: { name: 'Receptor sites', does: 'are where neurotransmitter binds on the receiving neuron, like a key in a lock', hurt: 'Neurotransmitter could not bind, so the receiving neuron would not respond to it.' }
+    dendrite: { name: 'Dendrites', does: 'receive messages from other neurons', job: 'To receive messages from other neurons', hurt: 'The neuron would take in fewer messages from the neurons around it.' },
+    soma: { name: 'Cell body (soma)', does: 'holds the nucleus and keeps the cell alive; sums up incoming signals', job: 'To hold the nucleus, keep the cell alive and sum up incoming signals', hurt: 'The whole neuron would die, because the cell body holds the nucleus that keeps it alive.' },
+    axon: { name: 'Axon', does: 'carries the action potential away from the cell body', job: 'To carry the action potential away from the cell body', hurt: 'The action potential could not travel past the damage, so the message would never reach the terminals.' },
+    myelin: { name: 'Myelin sheath', does: 'insulates the axon and speeds the action potential along', job: 'To insulate the axon and speed the action potential along', hurt: 'Signals would travel slowly or fail along the axon, as in multiple sclerosis.' },
+    terminal: { name: 'Axon terminals', does: 'release neurotransmitter into the synapse', job: 'To release neurotransmitter into the synapse', hurt: 'No neurotransmitter could be released, so the next cell would not get the message.' },
+    glia: { name: 'Glial cells', does: 'support, nourish and protect neurons (and make myelin)', job: 'To support, nourish and protect neurons (and make myelin)', hurt: 'Neurons would lose their support: less nourishment, less cleanup and less myelin.' },
+    synapse: { name: 'Synapse (synaptic gap)', does: 'is the tiny gap that neurotransmitter crosses from one neuron to the next', job: 'To form the tiny gap that neurotransmitter crosses from one neuron to the next', hurt: '' },
+    receptor: { name: 'Receptor sites', does: 'are where neurotransmitter binds on the receiving neuron, like a key in a lock', job: 'To bind neurotransmitter on the receiving neuron, like a lock for a key', hurt: 'Neurotransmitter could not bind, so the receiving neuron would not respond to it.' }
   };
   var PART_CASES = [
     { id: 'ms', part: 'myelin', text: 'In multiple sclerosis (MS), the immune system damages a part of neurons, so signals travel slowly and patients have numbness and weakness. Which part is damaged?' },
@@ -451,7 +451,7 @@
     { id: 'cortex', kind: 'inter', text: 'A neuron in the cortex takes messages from some neurons and passes them on to other neurons, never leaving the brain.' },
     { id: 'relay', kind: 'inter', text: 'A neuron in the spinal cord receives a signal from a sensory neuron and passes it to a motor neuron.' }
   ];
-  var REFLEX = ['You touch a hot pan', 'You step on a tack', 'You grab a thorny rose stem', 'You brush against a hot iron', 'Your bare foot lands on a sharp shell'];
+  var REFLEX = ['You touch a hot pan', 'You step on a tack', 'You grab a thorny rose stem', 'You brush against a hot iron', 'You step barefoot on a sharp shell'];
   function genParts(r, c){
     var angle = r.pick(c.angles || ['part', 'part', 'point', 'job', 'damage', 'kind']), steps = [], given = { angle: angle }, fig = { kind: 'neuron', part: null };
     var wrong3 = function(key, pool){ return M.shuffle(r, pool.filter(function(k){ return k !== key; })).slice(0, 3); };
@@ -468,14 +468,13 @@
       given.part = pk; fig = { kind: 'neuron', part: pk, point: true };
     } else if(angle === 'job'){
       var jk = r.pick(Object.keys(PARTS));
-      var cap = function(s){ return s.charAt(0).toUpperCase() + s.slice(1); };
-      steps.push(choice('job', 'What is the job of the ' + low(jk) + '?', [[cap(PARTS[jk].does.replace(/^is |^are /, '')), 'Right. ' + why(jk)]].concat(wrong3(jk, Object.keys(PARTS)).map(function(k){ return [cap(PARTS[k].does.replace(/^is |^are /, '')), 'That is the job of the ' + low(k) + '. ' + why(jk)]; }))));
+      steps.push(choice('job', 'What is the job of the ' + low(jk) + '?', [[PARTS[jk].job, 'Right. ' + why(jk)]].concat(wrong3(jk, Object.keys(PARTS)).map(function(k){ return [PARTS[k].job, 'That is the job of the ' + low(k) + '. ' + why(jk)]; }))));
       given.part = jk;
       fig = jk === 'synapse' || jk === 'receptor' ? { kind: 'synapse', nt: 'dopamine', cls: 'none', neutral: true } : { kind: 'neuron', part: POINT.indexOf(jk) > -1 ? jk : null };
     } else if(angle === 'damage'){
       var dpool = Object.keys(PARTS).filter(function(k){ return PARTS[k].hurt; }), dk = r.pick(dpool);
       var verb = dk === 'receptor' ? 'were blocked by a drug' : dk === 'myelin' ? 'were destroyed' : dk === 'axon' ? 'were cut halfway along' : dk === 'glia' ? 'stopped working' : 'were damaged';
-      steps.push(choice('damage', 'Suppose a neuron\'s ' + low(dk) + ' ' + verb + '. What would most likely happen?', [[PARTS[dk].hurt, 'Right. ' + why(dk)]].concat(wrong3(dk, dpool).map(function(k){ return [PARTS[k].hurt, 'That would follow damage to the ' + low(k) + '. ' + why(dk)]; }))));
+      steps.push(choice('damage', 'Suppose ' + (dk === 'glia' ? 'the glial cells around a neuron' : 'a neuron\'s ' + low(dk)) + ' ' + verb + '. What would most likely happen?', [[PARTS[dk].hurt, 'Right. ' + why(dk)]].concat(wrong3(dk, dpool).map(function(k){ return [PARTS[k].hurt, 'That would follow damage to the ' + low(k) + '. ' + why(dk)]; }))));
       given.part = dk; fig = dk === 'receptor' ? { kind: 'synapse', nt: 'dopamine', cls: 'none', neutral: true } : { kind: 'neuron', part: POINT.indexOf(dk) > -1 ? dk : null };
     } else {
       var kc = r.pick(KIND_CASES);

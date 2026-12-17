@@ -391,7 +391,7 @@
     if(mode === 'down') return { kind: 'ef', mode: mode, chain: c.chain.slice(), need: r.pick([2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50]), n: r.int(2, top) };
     if(mode === 'npp') return { kind: 'ef', mode: mode, chain: c.chain.slice(), gpp: r.pick([4000, 5000, 6000, 8000, 10000, 12000, 15000, 20000, 24000, 30000]), rPct: r.pick([35, 40, 45, 55, 60, 65]) };
     if(mode === 'eff'){
-      var k = r.int(0, top - 1), ea = r.pick([2000, 2500, 4000, 5000, 6000, 8000, 10000, 12000]) / Math.pow(10, k), pct = r.pick([4, 5, 6, 8, 12, 14, 15, 16, 18, 20]);
+      var k = r.int(0, top - 1), ea = r.pick([2000, 2500, 4000, 5000, 6000, 8000, 10000, 12000]) / Math.pow(10, k), pct = r.pick([5, 6, 8, 12, 14, 15, 16, 18, 20]);
       return { kind: 'ef', mode: mode, chain: c.chain.slice(), k: k, ea: ea, eb: M.round(ea * pct / 100, 6) };
     }
     return { kind: 'ef', mode: 'level', chain: c.chain.slice(), e0: r.pick([1000, 5000, 10000, 20000, 50000, 100000]), n: r.int(1, top) };
