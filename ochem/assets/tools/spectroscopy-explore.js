@@ -104,14 +104,14 @@
       if(!m) return;
       var ks = Object.keys(m.atoms), x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
       ks.forEach(function(k){ var a = m.atoms[k]; x0 = Math.min(x0, a.x); x1 = Math.max(x1, a.x); y0 = Math.min(y0, a.y); y1 = Math.max(y1, a.y); });
-      var R = L.mol, rw = R.x1 - R.x0 - 60, rh = R.y1 - R.y0 - 36;
+      var R = L.mol, rmax = L.phone ? 24 : 34, rw = R.x1 - R.x0 - 2 * rmax - 20, rh = R.y1 - R.y0 - 2 * rmax;
       // a molecule taller than it is wide lies down across a wide picture (benzaldehyde's ring and C=O)
       L.rot = (y1 - y0) > (x1 - x0) * 1.15 && rw > rh * 1.4;
       if(L.rot){ var t0 = x0, t1 = x1; x0 = -y1; x1 = -y0; y0 = t0; y1 = t1; }
       var bw = Math.max(1, x1 - x0), bh = Math.max(1, y1 - y0);
       var s = Math.min(rw / bw, rh / bh, L.phone ? 1.45 : 2.1);
-      L.ms = s; L.mr = clamp(16 * s, 13, 30);
-      L.mx = R.x0 + (R.x1 - R.x0) / 2 - (x0 + bw / 2) * s; L.my = R.y0 + (R.y1 - R.y0) / 2 - (y0 + bh / 2) * s + 4;
+      L.ms = s; L.mr = clamp(16 * s, 13, L.phone ? 21 : 30);
+      L.mx = R.x0 + (R.x1 - R.x0) / 2 - (x0 + bw / 2) * s; L.my = R.y0 + (R.y1 - R.y0) / 2 - (y0 + bh / 2) * s;
     }
     function P(a){ var x = L.rot ? -a.y : a.x, y = L.rot ? a.x : a.y; return [L.mx + x * L.ms, L.my + y * L.ms]; }
 
@@ -350,7 +350,8 @@
         if(!b){ cause.set([{ t: 'Slide the scan', role: 'scan' }, { t: 'stop on a dip', role: 'ir' }, { t: 'see which bond absorbs', role: 'ink' }]); say('At ' + S.v + ' per centimetre no bond of ' + c.name + ' absorbs.'); return; }
         var shape = b.w >= 120 ? 'broad' : b.w <= 30 ? 'sharp' : 'medium width', str = b.d >= 60 ? 'strong' : b.d < 30 ? 'weak' : 'medium';
         var bend = /substitut|ring$/.test(b.label);
-        cause.set([{ t: short(b.label) + (bend ? ' bends' : ' stretches'), role: 'ir' }, { t: 'absorbs at ' + b.cm + ' cm⁻¹', role: 'scan' }, { t: shape + ', ' + str, role: 'ink' }]);
+        var look = [shape === 'medium width' ? '' : shape, str === 'medium' && shape !== 'medium width' ? '' : str].filter(Boolean).join(', ') + (shape === 'medium width' && str === 'medium' ? ' band' : '');
+        cause.set([{ t: short(b.label).replace(/ \(.*\)$/, '') + (bend ? ' bends' : ' stretches'), role: 'ir' }, { t: 'absorbs at ' + b.cm + ' cm⁻¹', role: 'scan' }, { t: look, role: 'ink' }]);
         say(b.label + ' at ' + b.cm + ' per centimetre: ' + shape + ', ' + str + '. ' + (b.note || ''));
       } else {
         var s = S.sig != null ? c.nmr[S.sig] : null;
