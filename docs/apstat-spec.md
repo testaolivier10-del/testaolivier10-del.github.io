@@ -367,6 +367,12 @@ All grading is code; nothing is graded by an AI model. Formats in `docs/apstat-a
     cutoff) and Errors and power (the H₀ heap and the true heap on two shelves under one red rejection band: α, power
     and β named on them; n zooms the ruler). Every number is read from the picture as drawn. The model and Test
     yourself (drill, figures, record ids) are unchanged (needs-author `p-value-explorer-v2`).
+24. (2026-12-17, `docs/tools-v2-stat-distribution-areas-brief.md`) **Tools v2: Distribution areas on the shared kit**
+    (lean process, with Probability trees and Regression lab on one branch), through `ApStatTools.studioKit2` and
+    `"kit2": true`; still Premium. Normal: the area under the curve as a heap of what is measured, the boundary a post
+    on a ruler (value and z rows), the region's lit share the probability; Region and 68 95 99.7 quiet. Binomial: one
+    stack per count, the stacks the words include lit, a post where they stop. The normal curve over the binomial is
+    gone (needs-author `ced-text`). Test yourself unchanged; sixteen new contexts for depth.
 
 ## 9. Open items for the owner
 

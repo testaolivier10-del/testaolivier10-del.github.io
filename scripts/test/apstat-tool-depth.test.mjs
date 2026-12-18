@@ -49,3 +49,14 @@ test('chi-square lab depth: "Choose and set up the test" has 80 studies whose ri
   const n = pool('chi-square-lab', 'expected', 4000);
   assert.ok(n.stories >= 20, `carry out the test: only ${n.stories} stories`);
 });
+
+test('distribution areas depth: every kind has a thousand or more different problems, from 12 contexts each', () => {
+  const MIN = { normal: [4000, 30], inverse: [1500, 20], empirical: [1000, 12], binomial: [2000, 50] };
+  for (const [type, [min, st]] of Object.entries(MIN)) {
+    const n = pool('distribution-areas', type, 6000);
+    assert.ok(n.problems >= min, `${type}: only ${n.problems} different problems (want ${min})`);
+    assert.ok(n.stories >= st, `${type}: only ${n.stories} different sentences (want ${st})`);
+  }
+  const ctx = load('distribution-areas').contexts;
+  for (const t of ['normal', 'binomial']) assert.ok(ctx.filter(c => c.types.includes(t)).length >= 12, `${t}: fewer than 12 contexts`);
+});

@@ -79,3 +79,20 @@ test('distribution-areas: simulated normal draws and binomial counts match the e
   const inv = model.inverse(500, 100, 0.9, 'left');
   assert.ok(Math.abs(Dist.normCdf(inv.z) - 0.9) < 1e-12 && Math.abs(inv.x - (500 + 100 * inv.z)) < 1e-9);
 });
+
+test('distribution-areas v2: the Explore studies give the areas the brief names, and the words cover the right counts', () => {
+  const { model, Dist } = runtime('distribution-areas');
+  const near = (a, b) => Math.abs(a - b) < 5e-5;
+  assert.ok(near(model.normal(64.5, 2.5, 'greater', 62).p, 0.8413));
+  assert.ok(near(model.normal(64.5, 2.5, 'between', 62, 67).p, 0.6827));
+  assert.ok(near(model.normal(64.5, 2.5, 'between', 59.5, 69.5).p, 0.9545));
+  assert.ok(near(model.binom(10, 0.7, 'fewer', 6).p, 0.1503));
+  assert.ok(near(model.binom(10, 0.7, 'atMost', 6).p, 0.3504));
+  assert.ok(near(model.binom(50, 0.06, 'atMost', 2).p, 0.4162));
+  assert.ok(near(model.binom(50, 0.06, 'atLeast', 1).p, 1 - Math.pow(0.94, 50)));
+  // the chargers' picture stops at k = 11: the counts past it hold under 0.00005 together
+  assert.ok(1 - Dist.binomCdf(11, 50, 0.06) < 0.00005 && 1 - Dist.binomCdf(10, 50, 0.06) >= 0.00005);
+  // every Explore study is in the data with its picture's token and short name
+  const ex = data.explore;
+  for (const s of ex.normal.concat(ex.binomial)) assert.ok(s.short && s.token && s.story, s.id);
+});

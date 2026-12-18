@@ -80,3 +80,87 @@
 .da-qh{display:none;}
 .da-qfig.is-drag-on .da-qh{display:inline;}
 .da-qfig.is-drag-on .da-svg{cursor:ew-resize;}
+
+/* ---------------------------------------------------------------- tools v2 Explore (docs/tools-v2-stat-distribution-areas-brief.md)
+   The p-value explorer's room: a wall, a wooden table, a cream ruler (value row and z row). One colour per idea
+   everywhere (picture, cause line, "?"): the heap blue (--stat-s1), the lit share (the probability) the course colour,
+   the posts ink. The heap is drawn as what is measured or counted: women, phones, score sheets, basketballs, answer
+   sheets, chargers. */
+.da2,.da2-ref{--da-base:var(--stat-s1);--da-ink:#1F2328;--da-sub:#55606A;--da-halo:rgba(255,255,255,.94);
+  --da-w0:#EEF3F6;--da-w1:#E1E8EC;--da-c0:#B98552;--da-c1:#8A5D35;--da-front:#7A5233;--da-ruler:#FBF6EA;--da-ruler-e:#D9CBAE;
+  --da-paper:#FFFFFF;--da-edge:rgba(40,55,70,.42);--da-check:rgba(40,55,70,.55);--da-ballc:#E0843A;--da-sign:#FFFDF7;}
+:root[data-theme="dark"] .da2,:root[data-theme="dark"] .da2-ref{--da-ink:#F1EDE6;--da-sub:#B8C0C7;--da-halo:rgba(20,22,25,.9);--da-w0:#20262B;--da-w1:#1A1E22;
+  --da-c0:#7A5634;--da-c1:#5A3E25;--da-front:#3E2C1E;--da-ruler:#2A2723;--da-ruler-e:#4A4236;--da-paper:#D9DEE2;--da-edge:rgba(10,15,20,.6);--da-check:rgba(10,15,20,.6);--da-ballc:#C9742F;--da-sign:#2B3036;}
+.da2{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+.da2 [hidden]{display:none !important;}
+.da2-pick{display:inline-flex;align-items:center;gap:8px;font:800 13px var(--font-ui);color:var(--muted);}
+.da2-sel{min-height:40px;max-width:250px;padding:0 30px 0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:800 14px var(--font-ui);}
+.da2-sel:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.da2-scene{position:relative;flex:1 1 auto;min-height:280px;border-radius:18px;overflow:hidden;}
+.da2-scene.is-fade{animation:da2fade .26s ease-out;}
+@keyframes da2fade{from{opacity:.35;}to{opacity:1;}}
+.da2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;touch-action:pan-y;}
+@media (max-width:999.98px){ .da2-scene{flex:none;height:540px;} }
+@media (max-width:640px){ .da2-scene{border-radius:14px;} .da2{gap:8px;} .da2-pick-k{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} .da2-sel{max-width:170px;font-size:13.5px;} }
+.da2-lines{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;flex:none;}
+.da2-acts{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;flex:none;margin-left:auto;min-height:44px;}
+@media (max-width:1100px){ .da2-lines .tk2-cause{flex-basis:100%;} .da2-acts{margin-left:0;} }
+@media (min-width:641px){ .da2-lines .tk2-cause{min-height:62px;} }
+@media (max-width:640px){ .da2-acts{flex:1 1 100%;max-width:100%;min-width:0;} }
+.da2 .da2-knob .tk2-dot{box-shadow:0 0 0 2.5px var(--cink),0 1px 3px rgba(11,26,51,.3);}
+.da2-seg{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;padding:3px;border-radius:22px;background:color-mix(in srgb, var(--ink) 6%, transparent);}
+.da2-b{min-height:38px;min-width:44px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:800 13.5px var(--font-ui);cursor:pointer;white-space:nowrap;}
+.da2-b[aria-pressed="true"]{background:var(--white);box-shadow:inset 0 0 0 2px var(--cink);color:var(--cink);}
+.da2-emp{background:color-mix(in srgb, var(--ink) 6%, transparent);}
+.da2-b:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+@media (max-width:420px){ .da2-b{padding:0 7px;font-size:13px;min-width:40px;} }
+.da2 .tk2-cz.is-post{--cz-ink:var(--da-ink);}
+.da2 .tk2-cz.is-z{--cz-ink:var(--da-sub);}
+.da2 .tk2-cz.is-bars{--cz-ink:var(--da-sub);}
+.da2 .tk2-cz.is-p{--cz:var(--cink);--cz-ink:var(--cink);}
+/* the room, the table and the ruler */
+.da2s-w0{stop-color:var(--da-w0);} .da2s-w1{stop-color:var(--da-w1);} .da2s-c0{stop-color:var(--da-c0);} .da2s-c1{stop-color:var(--da-c1);}
+.da2-shadow{fill:rgba(40,25,10,.16);}
+.da2-front{fill:var(--da-front);}
+.da2-ruler{fill:var(--da-ruler);stroke:var(--da-ruler-e);stroke-width:1;}
+.da2-tick{stroke:var(--da-sub);stroke-width:1.2;}
+.da2-tl{fill:var(--da-ink);font-weight:700;font-size:12.5px;font-variant-numeric:tabular-nums;}
+.da2-zl{fill:var(--da-sub);font-weight:700;font-size:11.5px;font-variant-numeric:tabular-nums;}
+.da2-an{fill:var(--da-ink);font-weight:800;font-size:13px;font-style:italic;}
+.da2-an.is-z{fill:var(--da-sub);}
+/* the heap and the stacks: what is counted, in a pattern; the lit share the course colour */
+.da2-pb{fill-opacity:.2;} .da2-pb.da2-base{fill:var(--da-base);} .da2-pb.da2-lit{fill:var(--cink);fill-opacity:.5;}
+.da2-tk{fill:var(--da-paper);stroke:var(--da-edge);stroke-width:.8;}
+.da2-tn{fill:var(--da-edge);opacity:.45;}
+.da2-tc{fill:none;stroke:var(--da-check);stroke-width:1;stroke-linecap:round;}
+.da2-tb{fill:var(--da-ballc);stroke:rgba(60,30,10,.55);stroke-width:.8;}
+.da2-pg.da2-lit .da2-tk{fill:color-mix(in srgb, var(--cink) 30%, var(--da-paper));}
+.da2-pg.da2-base .da2-tk{fill:color-mix(in srgb, var(--da-base) 10%, var(--da-paper));}
+.da2-pg.da2-lit .da2-tb{fill:color-mix(in srgb, var(--cink) 55%, var(--da-ballc));}
+.da2-curve{fill:none;stroke:var(--da-base);stroke-width:2.4;stroke-linejoin:round;}
+.da2-bar{stroke:color-mix(in srgb, var(--da-base) 55%, transparent);stroke-width:1;}
+.da2-litb{stroke:none;}
+.da2-tail{fill:none;stroke:var(--da-sub);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.da2-tail.is-lit{stroke:var(--cink);}
+/* the posts */
+.da2-pole{stroke:var(--da-ink);stroke-width:2.6;stroke-linecap:round;}
+.da2-lead{fill:none;stroke:var(--da-ink);stroke-width:1.6;}
+.da2-sign{fill:var(--da-sign);stroke:var(--da-ink);stroke-width:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.18));}
+.da2-signt{fill:var(--da-ink);font-weight:900;font-size:14px;font-variant-numeric:tabular-nums;}
+.da2-svg.is-ph .da2-signt{font-size:12.5px;}
+/* labels */
+.da2-lab{font-weight:900;font-size:13.5px;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--da-halo);stroke-width:3.5px;stroke-linejoin:round;fill:var(--da-ink);}
+.da2-svg.is-ph .da2-lab{font-size:12px;}
+.da2-lab.is-name{fill:color-mix(in srgb, var(--da-base) 70%, var(--da-ink));}
+.da2-pill rect{fill:var(--cink);} .da2-pill text{fill:#FFFFFF;font-weight:900;font-size:14px;font-variant-numeric:tabular-nums;}
+.da2-svg.is-ph .da2-pill text{font-size:12.5px;}
+:root[data-theme="dark"] .da2-pill text{fill:#16121E;}
+/* "?" */
+.da2-ref h3{font:900 15px var(--font-ui);margin:16px 0 6px;}
+.da2-set{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:8px 0;font-weight:700;}
+.da2-type{width:9ch;min-height:44px;padding:4px 8px;border-radius:10px;border:2px solid var(--line);background:var(--white);color:var(--ink);font:800 16px var(--font-mono);text-align:center;box-sizing:border-box;}
+.da2-note{color:var(--muted);font-size:14px;}
+.da2.da2-xs .tk2-cue{font-size:11.5px;line-height:1.2;padding:3px 7px 3px 5px;gap:3px;border-radius:9px;}
+.da2.da2-xs .tk2-cue .tk2-i{width:13px;height:13px;}
+.da2 .tk2-cue > :not(.tk2-cue-ar){position:relative;z-index:1;}
+.da2-ref math{math-style:normal;}
