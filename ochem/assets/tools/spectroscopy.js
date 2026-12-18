@@ -1544,6 +1544,8 @@
     var molSvg = MolR && map ? MolR.svg(Object.assign({}, map.mol), { caption: '', label: c.name, correct: keys }) : '';
     sigStage.innerHTML = '<p class="sp2-qhead"><b>' + esc(c.name) + '</b>' + (c.predicted ? ' (predicted spectrum)' : '') + '</p><div class="sp2-qmol">' + molSvg + '</div>' +
       (done ? '<div class="sp-chart">' + sized(nmrSpectrum, c, d.item.i >= 0 ? d.item.i : null) + '</div>' : '');
+    // the molecule at its own size or larger (a shrunk drawing put its charge signs under 11 px)
+    var sv = sigStage.querySelector('.sp2-qmol svg'); if(sv && sv.viewBox && sv.viewBox.baseVal.width){ sv.style.width = Math.max(Math.min(sv.viewBox.baseVal.width * 1.2, 420), sv.viewBox.baseVal.width) + 'px'; sv.style.maxWidth = '100%'; }
     document.getElementById('spSigAsk').textContent = d.item.kind === 'split' ? 'How is the signal of the highlighted H split?' : 'How many ¹H NMR signals does it give?';
     var o = document.getElementById('spSigOpts');
     o.innerHTML = d.opts.map(function(k){ var cls = done ? (k === sigAnswer(d) ? ' sp-opt--right' : (k === d.guess ? ' sp-opt--wrong' : '')) : ''; return '<button type="button" class="tchip' + cls + '" data-k="' + esc(k) + '"' + (done ? ' disabled' : '') + '>' + esc(d.item.kind === 'split' ? (MULT_NAME[k] || k) : k) + '</button>'; }).join('');

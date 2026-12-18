@@ -67,8 +67,9 @@ alcohol 13.6, ethanolammonium 9.50, 2-mercaptoethanol thiol 9.6, lactic acid 3.8
 new molecules given as approximate (shown with a tilde).
 
 ## Checks
-Sweep `scripts/tools-v2/acid-base-sweep.mjs` at ten widths, light and dark (41 states and about 425 checks per width
-and theme). Content tests `scripts/test/ochem-acid-base-v2.test.mjs`.
+Sweep `scripts/tools-v2/acid-base-sweep.mjs` at all ten widths, light and dark: 41 states and about 425 checks per
+width and theme, 0 failures on the final runs. Content tests `scripts/test/ochem-acid-base-v2.test.mjs`; check-site,
+check-weight, build-tool-pages --check pass; check-tool-use (local copy with both tools) reports one of each event.
 
 ## Decisions made for the owner (also in `docs/tools-v2-owner-log.md`)
 1. No hydroxide in Explore: the plan drew one beside the acid, but showing hydroxide take the H off ethane (pKa 50)

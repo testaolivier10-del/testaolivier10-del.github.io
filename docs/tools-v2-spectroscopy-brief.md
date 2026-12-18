@@ -44,11 +44,18 @@ picker, the molecule, the spectrum, the knob (IR), 1 to 3 word labels (the name,
 ## Practice depth (counted by `scripts/test/ochem-spectroscopy-v2.test.mjs` and the sweep)
 | Part | Pool |
 | --- | --- |
-| Name the band | 51 bands in the 18 compounds plus the bands of 26 predicted chain molecules (alcohols, aldehydes, ketones, acids, esters, amines, a nitrile, an alkyne, an alkene, ethers, halides, nitromethane); see the sweep line for the total |
-| Read the signal | 38 split signals and 18 signal counts in the 18 compounds, plus 21 predicted molecules (alkenes, terminal alkynes, formates and N-methyl amides left out: their real patterns are not plain n + 1) |
+| Name the band | 122 bands: 51 in the 18 compounds plus those of 26 predicted chain molecules (alcohols, aldehydes, ketones, acids, esters, amines, a nitrile, an alkyne, an alkene, ethers, halides, nitromethane) |
+| Read the signal | 131 items: 38 split signals and 18 signal counts in the 18 compounds, plus the signals and counts of 21 predicted molecules (alkenes, terminal alkynes, formates and N-methyl amides left out: their real patterns are not plain n + 1) |
 | Degrees of unsaturation | 1,224 formulas (C2 to C10, up to 2 N, 2 O, one Cl or Br, 0 to 5 degrees, never fewer H than C − 2) |
 | Identify it | the 18 compounds, four candidates each (unchanged) |
 | Quiz | unchanged (IR band names and degrees of unsaturation) |
+
+## Checks
+Sweep `scripts/tools-v2/spectroscopy-sweep.mjs` at all ten widths, light and dark: 151 states and about 1,680 checks
+per width and theme (every compound in both tabs, every band and signal, cues, a mid tree frame, each Test yourself
+part before and after an answer), 0 failures on the final run. It also counts the pools with the predicted molecules:
+Name the band 122 bands, Read the signal 131 items, Degrees of unsaturation 1,224 formulas. Content tests
+`scripts/test/ochem-spectroscopy-v2.test.mjs`.
 
 ## Sources
 OpenStax *Organic Chemistry* 12.8 (IR of organic groups) and 13.4 to 13.8 (¹H shifts, integration, n + 1 splitting);
