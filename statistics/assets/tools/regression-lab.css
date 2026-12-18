@@ -66,3 +66,86 @@ body.ls-on .stat-crumb{display:none;} /* Tool Studio hides the other courses' cr
 .rl-svg circle.stat-yours{fill:none;stroke:var(--bad-text);stroke-width:3;stroke-dasharray:4 3;}
 .rl-svg .stat-yours-t{font-weight:800;}
 .rl-more > summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:900 14px var(--font-ui);color:var(--cink);}
+
+/* ---------------------------------------------------------------- tools v2 Explore (docs/tools-v2-stat-regression-lab-brief.md)
+   A page of graph paper on a desk; the points are what was measured (faces, cars, tyres); the least squares line a
+   steel rod; residuals are springs (and, in Beat the line, squares). One colour per idea: the points ink, the steel
+   line grey blue, residuals the course colour, your line orange (--stat-s2), the best pile steel. */
+.rl2,.rl2-ref{--rl-ink:#1F2328;--rl-sub:#55606A;--rl-halo:rgba(255,255,255,.94);--rl-desk:#D9C7AE;--rl-paper:#FFFEF9;--rl-grid:rgba(70,120,170,.16);
+  --rl-steel0:#E3E9EE;--rl-steel1:#9AA7B3;--rl-steel2:#5D6B78;--rl-spring:var(--cink);--rl-mine:var(--stat-s2);--rl-tok:#FFE2B8;--rl-car:#4F86C6;}
+:root[data-theme="dark"] .rl2,:root[data-theme="dark"] .rl2-ref{--rl-ink:#F1EDE6;--rl-sub:#B8C0C7;--rl-halo:rgba(20,22,25,.9);--rl-desk:#2A241D;--rl-paper:#23272C;--rl-grid:rgba(140,180,220,.12);
+  --rl-steel0:#C9D2DA;--rl-steel1:#7F8D99;--rl-steel2:#4A5561;--rl-tok:#E9C48F;--rl-car:#6FA2DC;}
+.rl2{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+.rl2 [hidden]{display:none !important;}
+.rl2-pick{display:inline-flex;align-items:center;gap:8px;font:800 13px var(--font-ui);color:var(--muted);}
+.rl2-sel{min-height:40px;max-width:250px;padding:0 30px 0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:800 14px var(--font-ui);}
+.rl2-sel:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.rl2-scene{position:relative;flex:1 1 auto;min-height:300px;border-radius:18px;overflow:hidden;touch-action:none;}
+.rl2-scene.is-fade{animation:rl2fade .26s ease-out;}
+@keyframes rl2fade{from{opacity:.35;}to{opacity:1;}}
+.rl2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+@media (max-width:999.98px){ .rl2-scene{flex:none;height:560px;} }
+@media (max-width:640px){ .rl2-scene{border-radius:14px;} .rl2{gap:8px;} .rl2-pick-k{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} .rl2-sel{max-width:170px;font-size:13.5px;} }
+.rl2-lines{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;flex:none;}
+.rl2-acts{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;flex:none;margin-left:auto;min-height:44px;}
+@media (max-width:1100px){ .rl2-lines .tk2-cause{flex-basis:100%;} .rl2-acts{margin-left:0;} }
+@media (min-width:641px){ .rl2-lines .tk2-cause{min-height:62px;} }
+@media (max-width:640px){ .rl2-acts{flex:1 1 100%;max-width:100%;min-width:0;} }
+.rl2 .rl2-knob .tk2-dot{box-shadow:0 0 0 2.5px var(--rl-mine),0 1px 3px rgba(11,26,51,.3);}
+.rl2-b{min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:800 13.5px var(--font-ui);cursor:pointer;white-space:nowrap;}
+.rl2-b:disabled{opacity:.45;cursor:default;}
+.rl2-b:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.rl2 .tk2-cz.is-pt,.rl2 .tk2-cz.is-n{--cz-ink:var(--rl-ink);}
+.rl2 .tk2-cz.is-line,.rl2 .tk2-cz.is-r{--cz-ink:color-mix(in srgb, var(--rl-steel2) 60%, var(--rl-ink));}
+.rl2 .tk2-cz.is-wo{--cz-ink:var(--rl-sub);}
+.rl2 .tk2-cz.is-mine{--cz-ink:color-mix(in srgb, var(--rl-mine) 70%, var(--rl-ink));}
+.rl2 .tk2-cz.is-win{--cz:var(--cink);--cz-ink:var(--cink);}
+/* the desk, the paper */
+.rl2-desk{fill:var(--rl-desk);}
+.rl2-paper{fill:var(--rl-paper);filter:drop-shadow(0 1px 3px rgba(40,25,10,.2));}
+.rl2-g1{fill:none;stroke:var(--rl-grid);stroke-width:1;}
+.rl2-axis{fill:none;stroke:var(--rl-sub);stroke-width:1.6;}
+.rl2-tick{stroke:var(--rl-sub);stroke-width:1.2;}
+.rl2-tl{fill:var(--rl-ink);font-weight:700;font-size:12.5px;font-variant-numeric:tabular-nums;}
+.rl2-an{fill:var(--rl-ink);font-weight:800;font-size:13px;}
+.rl2-an.is-res{fill:var(--rl-sub);font-size:12.5px;}
+/* the rod and the springs */
+.rl2-s0{stop-color:var(--rl-steel0);} .rl2-s1{stop-color:var(--rl-steel1);} .rl2-s2{stop-color:var(--rl-steel2);}
+.rl2-rod{stroke-width:7;stroke-linecap:round;}
+.rl2-rodhi{stroke:rgba(255,255,255,.55);stroke-width:1.4;stroke-linecap:round;}
+.rl2-rod0{stroke:var(--rl-steel1);stroke-width:3;}
+.rl2-rodbest{stroke:var(--rl-steel1);stroke-width:3;stroke-linecap:round;}
+.rl2-mine{stroke:var(--rl-mine);stroke-width:5;stroke-linecap:round;}
+.rl2-springs path{fill:none;stroke:var(--rl-spring);stroke-width:1.7;stroke-linejoin:round;}
+.rl2-rdots circle{fill:var(--rl-ink);}
+.rl2-squares rect{fill:color-mix(in srgb, var(--rl-mine) 22%, transparent);stroke:var(--rl-mine);stroke-width:1.2;}
+/* the points */
+.rl2-tk{fill:var(--rl-tok);stroke:var(--rl-ink);stroke-width:1.3;}
+.rl2-te{fill:var(--rl-ink);}
+.rl2-tc{fill:none;stroke:var(--rl-ink);stroke-width:1.2;stroke-linecap:round;}
+.rl2-tw{fill:rgba(255,255,255,.75);}
+.rl2-tt{fill:#2E3338;stroke:var(--rl-ink);stroke-width:.8;}
+.rl2-pt.is-drag .rl2-tk{stroke:var(--cink);stroke-width:2.4;}
+.rl2-pt.is-out{opacity:.35;}
+.rl2-eqbox{fill:var(--rl-paper);stroke:var(--rl-steel1);stroke-width:1.5;}
+.rl2-eqt{fill:var(--rl-ink);font-weight:900;font-size:14px;font-variant-numeric:tabular-nums;}
+.rl2-rt{fill:color-mix(in srgb, var(--rl-steel2) 60%, var(--rl-ink));font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;}
+.rl2-svg.is-ph .rl2-eqt,.rl2-svg.is-ph .rl2-rt{font-size:12.5px;}
+/* the piles of squares */
+.rl2-tile{fill:color-mix(in srgb, var(--rl-mine) 45%, var(--rl-paper));stroke:var(--rl-mine);stroke-width:.6;}
+.rl2-tile.is-best{fill:color-mix(in srgb, var(--rl-steel1) 45%, var(--rl-paper));stroke:var(--rl-steel2);}
+.rl2-pile{stroke:var(--rl-mine);stroke-width:1.4;} .rl2-pile.is-best{stroke:var(--rl-steel2);}
+.rl2-pilet{fill:color-mix(in srgb, var(--rl-mine) 70%, var(--rl-ink));font-weight:900;font-size:14px;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--rl-halo);stroke-width:3px;}
+.rl2-pilet.is-best{fill:var(--rl-ink);}
+.rl2-pilen{fill:var(--rl-sub);font-weight:800;font-size:13px;}
+.rl2-svg.is-ph .rl2-pilet{font-size:12.5px;} .rl2-svg.is-ph .rl2-pilen{font-size:12px;}
+/* the points are buttons over the picture */
+.rl2-ptbtns{position:absolute;inset:0;pointer-events:none;}
+.rl2-ptb{position:absolute;pointer-events:auto;border:0;border-radius:50%;background:transparent;cursor:grab;padding:0;touch-action:none;}
+.rl2-ptb:hover{background:color-mix(in srgb, var(--cink) 10%, transparent);}
+.rl2-ptb:focus-visible{outline:3px solid var(--cink);outline-offset:-4px;}
+.rl2-ref h3{font:900 15px var(--font-ui);margin:16px 0 6px;}
+.rl2-list{margin:6px 0 8px;padding-left:20px;}
+.rl2.rl2-xs .tk2-cue{font-size:11.5px;line-height:1.2;padding:3px 7px 3px 5px;gap:3px;border-radius:9px;}
+.rl2 .tk2-cue > :not(.tk2-cue-ar){position:relative;z-index:1;}
+.rl2-ref math{math-style:normal;}

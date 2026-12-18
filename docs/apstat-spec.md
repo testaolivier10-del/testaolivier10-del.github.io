@@ -379,6 +379,11 @@ All grading is code; nothing is graded by an AI model. Formats in `docs/apstat-a
     Flip the question: the same people in a two way table; a header is the given line, the lit room over its total is
     P(A | B), with a small Venn diagram. Test yourself unchanged; eight new contexts; mutually exclusive practice pairs
     are no longer complements.
+26. (2026-12-17, `docs/tools-v2-stat-regression-lab-brief.md`) **Tools v2: Regression lab on the shared kit**,
+    `"kit2": true` now on this page (still Premium). One point moves the line: graph paper with the points drawn as what
+    was measured, the least squares line a steel rod held by equal vertical springs (the residuals), the equation and r
+    on the paper, the residual plot under it; drag, add or remove points. Beat the line: your line with two handles,
+    each residual a square, two piles of tiles for the totals. Test yourself unchanged; twenty four new contexts.
 
 ## 9. Open items for the owner
 
