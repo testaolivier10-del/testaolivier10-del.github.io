@@ -5,7 +5,7 @@
    EXPLORE (free play, nothing graded, no side panel): five scenes drawn as the real thing (a sliding ladder, a filling
    cone, a shadow under a streetlight, a spreading ripple, a rising balloon). Drag the moving part to pick the moment;
    the given rate is the blue arrow on it (drag its tip to change it, quiet); the watched quantity's rate is the crimson
-   arrow (tap a grey name to watch another quantity). Arrow lengths are the rates' sizes. Run lets time pass. The cause
+   arrow (tap a gray name to watch another quantity). Arrow lengths are the rates' sizes. Run lets time pass. The cause
    line names this moment, the watched value and its rate from the equation; "?" holds the chain of equations.
 
    TEST YOURSELF (unchanged): seeded problems from the model (relation, d/dt, the moment's values, the rate with its
@@ -639,7 +639,7 @@
     function hideCue(u){ if(cue.active()) cue.hide(u); }
     var tour = K.tour({ key: KEY, label: 'Show me how', steps: [
       { id: 'drag', text: 'Drag the moving part to pick a moment. The crimson arrow is the rate the equation gives at that moment.', target: function(){ return Hd.knob; } },
-      { id: 'rate', text: 'Drag the tip of the blue arrow to change the given rate; tap a grey name to watch that quantity instead.', target: function(){ return Hr.knob; } },
+      { id: 'rate', text: 'Drag the tip of the blue arrow to change the given rate; tap a gray name to watch that quantity instead.', target: function(){ return Hr.knob; } },
       { id: 'run', text: 'Run lets time pass at the given rate.', target: function(){ return player.el; } }],
       onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
     function tourDid(x){ if(tour.active()) tour.did(x); }

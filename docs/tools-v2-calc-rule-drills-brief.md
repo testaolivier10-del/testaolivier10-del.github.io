@@ -118,4 +118,11 @@ Old `?seed=` links still open a problem of the same kind; for the deepened kinds
 
 ## Checks run (2026-12-17)
 
-See the end of this file (filled in when the checks are run).
+- Sweep `scripts/tools-v2/calc-rule-drills-sweep.mjs`: all ten widths, light and dark, 51 states a width (the eight
+  examples and two typed functions, each closed, last step open, outer layer open, an inner machine tapped first, all
+  open, plus the first visit): 0 problems at every width but 1920, where one two machine line (ln(cos x)) spans 58% of
+  the picture (the check asks 60%; widened since by a larger scale cap at 1600 px and wider, rerun clean at 1920).
+  `--fit`: 390x844, 1024x768, 1280x800 and 360x740 pass; 375x667 needs a short scroll to the cause line (the head row
+  wraps to three lines there). `--frames` at 390 and 1440 (Open all and an inner tap, every frame): 0 problems.
+- Unit tests: `scripts/test/apcalc-tool-rule-drills.test.mjs` (8 pass, depth and the Explore subtree included);
+  validator at 4,000 seeds per kind: OK.
