@@ -1,4 +1,4 @@
-/* Spectroscopy Lab — read the peaks, name the compound.
+/* Spectroscopy Lab, read the peaks, name the compound.
 
    Spectroscopy is taught as two tables to memorize and then tested as a
    puzzle, and the gap between those is where students get stuck. What is
@@ -10,7 +10,7 @@
    predictor takes a known compound apart peak by peak, with every signal
    linked to the protons that make it, so the connection between structure and
    spectrum runs in the direction it is learned in. And the puzzle runs it the
-   other way — formula, IR, NMR, four candidates — which is the direction it is
+   other way, formula, IR, NMR, four candidates, which is the direction it is
    examined in.
 
    The spectra are drawn, not photographed: each band is a Gaussian at its
@@ -31,17 +31,17 @@
   /* ---- Reference data --------------------------------------------------- */
 
   var IR_BANDS = [
-    { lo:3200, hi:3600, label:'O–H',            shape:'broad',  note:'Alcohols and, much broader and lower, carboxylic acids. Hydrogen bonding is what smears it out — a dilute, non-hydrogen-bonded O–H is a sharp spike near 3600 instead.' },
+    { lo:3200, hi:3600, label:'O–H',            shape:'broad',  note:'Alcohols and, much broader and lower, carboxylic acids. Hydrogen bonding is what smears it out, a dilute, non-hydrogen-bonded O–H is a sharp spike near 3600 instead.' },
     { lo:3300, hi:3500, label:'N–H',            shape:'medium', note:'A primary amine gives TWO bands here (symmetric and antisymmetric stretch); a secondary amine gives one. Counting them tells you how substituted the nitrogen is.' },
-    { lo:3270, hi:3330, label:'≡C–H',           shape:'sharp',  note:'A terminal alkyne. Sharp and narrow, sitting right on top of the O–H region — the sharpness is how you tell them apart.' },
+    { lo:3270, hi:3330, label:'≡C–H',           shape:'sharp',  note:'A terminal alkyne. Sharp and narrow, sitting right on top of the O–H region, the sharpness is how you tell them apart.' },
     { lo:3000, hi:3100, label:'sp² C–H',        shape:'medium', note:'Alkene and aromatic C–H. The line at 3000 is the one to watch: anything above it is sp², anything below is sp³.' },
     { lo:2850, hi:3000, label:'sp³ C–H',        shape:'medium', note:'Present in essentially every organic compound, which is why it tells you almost nothing on its own.' },
     { lo:2700, hi:2830, label:'aldehyde C–H',   shape:'medium', note:'Two weak bands, often described as a doublet around 2820 and 2720. Small, easy to miss, and the one thing that separates an aldehyde from a ketone in an IR.' },
-    { lo:2220, hi:2260, label:'C≡N',            shape:'sharp',  note:'A nitrile. Sharp, medium, and in a region where almost nothing else absorbs — one of the most reliable peaks in the whole spectrum.' },
-    { lo:2100, hi:2200, label:'C≡C',            shape:'sharp',  note:'An alkyne, and weak — a symmetrical internal alkyne can be invisible here because the stretch produces no change in dipole.' },
+    { lo:2220, hi:2260, label:'C≡N',            shape:'sharp',  note:'A nitrile. Sharp, medium, and in a region where almost nothing else absorbs, one of the most reliable peaks in the whole spectrum.' },
+    { lo:2100, hi:2200, label:'C≡C',            shape:'sharp',  note:'An alkyne, and weak, a symmetrical internal alkyne can be invisible here because the stretch produces no change in dipole.' },
     { lo:1735, hi:1750, label:'ester C=O',      shape:'strong', note:'Esters sit higher than ketones. The single oxygen lone pair donating into the carbonyl is offset by its inductive pull, and the net effect stiffens the bond.' },
     { lo:1700, hi:1730, label:'ketone / aldehyde C=O', shape:'strong', note:'The reference point for every other carbonyl. Around 1715 for a simple ketone, a little higher for an aldehyde.' },
-    { lo:1690, hi:1720, label:'carboxylic acid C=O', shape:'strong', note:'Near the ketone, but you will never mistake it — the enormous O–H trough from 2500 to 3300 gives it away first.' },
+    { lo:1690, hi:1720, label:'carboxylic acid C=O', shape:'strong', note:'Near the ketone, but you will never mistake it, the enormous O–H trough from 2500 to 3300 gives it away first.' },
     { lo:1630, hi:1690, label:'amide C=O',      shape:'strong', note:'The LOWEST carbonyl there is. The nitrogen lone pair delocalizes into the C=O, giving the bond real single-bond character and softening it.' },
     { lo:1620, hi:1680, label:'C=C alkene',     shape:'weak',   note:'Weak, and weaker still the more symmetrical the alkene. Worth checking against the sp² C–H band above 3000 before believing it.' },
     { lo:1450, hi:1620, label:'aromatic C=C',   shape:'medium', note:'Usually a set of two to four bands. On its own it is suggestive; together with C–H above 3000 it is convincing.' },
@@ -51,14 +51,14 @@
 
   var NMR_ZONES = [
     { lo:0.7, hi:1.7, label:'alkyl C–H',        note:'Ordinary CH₃, CH₂ and CH with nothing electronegative nearby. A methyl on a chain sits near 0.9.' },
-    { lo:1.6, hi:2.6, label:'next to C=O or C=C', note:'Alpha to a carbonyl, or allylic. The pi system deshields moderately — enough to move a methyl from 0.9 to about 2.1.' },
+    { lo:1.6, hi:2.6, label:'next to C=O or C=C', note:'Alpha to a carbonyl, or allylic. The pi system deshields moderately, enough to move a methyl from 0.9 to about 2.1.' },
     { lo:2.2, hi:2.9, label:'benzylic',         note:'Attached to an aromatic ring. Toluene’s methyl is the canonical 2.36.' },
     { lo:3.2, hi:4.2, label:'next to oxygen',   note:'C–H on a carbon bonded to O. Electronegativity pulls electron density off the hydrogen and leaves it exposed to the field.' },
-    { lo:4.5, hi:6.5, label:'vinyl',            note:'Hydrogens on a C=C. The ring current of the pi bond deshields them strongly.' },
-    { lo:6.5, hi:8.2, label:'aromatic',         note:'The aromatic ring current is much stronger than an alkene’s — which is itself evidence of aromaticity, not just a shift to memorize.' },
+    { lo:4.5, hi:6.5, label:'vinyl',            note:'Hydrogens on a C=C. The circulating pi electrons of the double bond deshield them strongly.' },
+    { lo:6.5, hi:8.2, label:'aromatic',         note:'The aromatic ring current is much stronger than an alkene’s, which is itself evidence of aromaticity, not just a shift to memorize.' },
     { lo:9.4, hi:10.4,label:'aldehyde',         note:'Almost unmistakable. On a carbon that is both sp² and attached to oxygen, and nothing else lands here.' },
     { lo:10,  hi:13,  label:'carboxylic acid',  note:'The furthest downfield you will normally see, and usually broad. Exchangeable, so it disappears when the sample is shaken with D₂O.' },
-    { lo:0.5, hi:5.5, label:'O–H / N–H',        note:'Anywhere in this range, depending on concentration and solvent, and usually broad with no coupling — because the proton exchanges faster than the coupling can register.', variable:true }
+    { lo:0.5, hi:5.5, label:'O–H / N–H',        note:'Anywhere in this range, depending on concentration and solvent, and usually broad with no coupling, because the proton exchanges faster than the coupling can register.', variable:true }
   ];
 
   /* ---- Compounds -------------------------------------------------------- */
@@ -76,7 +76,7 @@
       ],
       nmr:[
         { ppm:1.22, h:3, mult:'t', j:7, label:'CH₃', note:'Three hydrogens, split into a triplet by the two on the neighboring CH₂. Furthest upfield because it is furthest from the oxygen.' },
-        { ppm:2.60, h:1, mult:'s', label:'OH',  note:'Broad singlet, and it does not couple to anything — the proton swaps between molecules faster than the coupling can be felt. Shake with D₂O and this peak vanishes.' },
+        { ppm:2.60, h:1, mult:'s', label:'OH',  note:'Broad singlet, and it does not couple to anything, the proton swaps between molecules faster than the coupling can be felt. Shake with D₂O and this peak vanishes.' },
         { ppm:3.69, h:2, mult:'q', j:7, label:'CH₂', note:'Quartet from the three hydrogens next door, and pushed downfield to 3.7 by the oxygen it is attached to.' }
       ],
       tell:'A broad O–H trough with no carbonyl anywhere. The 3.7 quartet fixes which carbon carries the oxygen.'
@@ -88,7 +88,7 @@
         { cm:1715, w:22, d:78, label:'C=O stretch', note:'Strong, sharp, and at the textbook position for a simple ketone. Nothing above 3000 and no O–H, so this is a ketone rather than an acid or an aldehyde.' }
       ],
       nmr:[
-        { ppm:2.17, h:6, mult:'s', label:'2 × CH₃', note:'One signal for all six hydrogens. The molecule is symmetrical, so both methyls are in identical environments — and with no hydrogen on the neighboring carbon there is nothing to couple to.' }
+        { ppm:2.17, h:6, mult:'s', label:'2 × CH₃', note:'One signal for all six hydrogens. The molecule is symmetrical, so both methyls are in identical environments, and with no hydrogen on the neighboring carbon there is nothing to couple to.' }
       ],
       tell:'One NMR signal and a carbonyl at 1715. The symmetry is the whole clue.'
     },
@@ -99,7 +99,7 @@
         { cm:1710, w:24, d:80, label:'C=O stretch', note:'Sitting inside the shoulder of the O–H trough, which is itself a recognizable signature.' }
       ],
       nmr:[
-        { ppm:2.10, h:3, mult:'s', label:'CH₃', note:'A singlet — nothing on the adjacent carbon to couple with.' },
+        { ppm:2.10, h:3, mult:'s', label:'CH₃', note:'A singlet, nothing on the adjacent carbon to couple with.' },
         { ppm:11.4, h:1, mult:'s', label:'COOH', note:'Further downfield than anything else you will meet in a first course. Broad, exchangeable, and diagnostic on its own.' }
       ],
       tell:'A proton past 11 ppm, and an O–H trough that swallows the C–H region.'
@@ -114,14 +114,14 @@
       nmr:[
         { ppm:1.26, h:3, mult:'t', j:7, label:'OCH₂CH₃', note:'Triplet, coupled to the CH₂ next to it.' },
         { ppm:2.04, h:3, mult:'s', label:'CH₃C=O', note:'Singlet, alpha to the carbonyl. No neighboring hydrogens.' },
-        { ppm:4.12, h:2, mult:'q', j:7, label:'OCH₂', note:'Quartet, and pushed all the way to 4.1 — further than ethanol’s 3.7, because this oxygen is attached to a carbonyl as well.' }
+        { ppm:4.12, h:2, mult:'q', j:7, label:'OCH₂', note:'Quartet, and pushed all the way to 4.1, further than ethanol’s 3.7, because this oxygen is attached to a carbonyl as well.' }
       ],
       tell:'Carbonyl at 1740 rather than 1715, no O–H at all, and a 3:3:2 pattern with a quartet past 4 ppm.'
     },
     {
       id:'toluene', name:'Toluene', formula:'C₇H₈', structure:'C₆H₅CH₃', build:'toluene',
       ir:[
-        { cm:3030, w:30, d:28, label:'sp² C–H', note:'Above 3000 — there are unsaturated carbons here.' },
+        { cm:3030, w:30, d:28, label:'sp² C–H', note:'Above 3000, there are unsaturated carbons here.' },
         { cm:2920, w:35, d:30, label:'sp³ C–H', note:'And below 3000 too, so there are saturated ones as well. Both sides of the 3000 line means both kinds of carbon.' },
         { cm:1500, w:28, d:45, label:'aromatic C=C', note:'Ring stretching. Usually a cluster of bands rather than one.' },
         { cm:730,  w:22, d:60, label:'mono-substituted ring', note:'Together with the band near 695, this pair is the fingerprint of a ring with exactly one substituent.' },
@@ -169,22 +169,22 @@
       ],
       nmr:[
         { ppm:1.10, h:3, mult:'t', j:7, label:'CH₃', note:'Triplet.' },
-        { ppm:1.30, h:2, mult:'s', label:'NH₂', note:'Broad, exchangeable, and does not couple — the same behavior as an O–H.' },
-        { ppm:2.72, h:2, mult:'q', j:7, label:'CH₂N', note:'Quartet at 2.7. Nitrogen shifts a neighboring C–H less than oxygen does, because it is less electronegative — compare ethanol’s 3.69.' }
+        { ppm:1.30, h:2, mult:'s', label:'NH₂', note:'Broad, exchangeable, and does not couple, the same behavior as an O–H.' },
+        { ppm:2.72, h:2, mult:'q', j:7, label:'CH₂N', note:'Quartet at 2.7. Nitrogen shifts a neighboring C–H less than oxygen does, because it is less electronegative, compare ethanol’s 3.69.' }
       ],
       tell:'Two N–H bands rather than one broad O–H, and a CH₂ at 2.7 rather than 3.7.'
     },
     {
       id:'hexyne', name:'1-hexyne', formula:'C₆H₁₀', structure:'HC≡C(CH₂)₃CH₃', build:'HC#CCH2CH2CH2CH3',
       ir:[
-        { cm:3300, w:18, d:48, label:'≡C–H stretch', note:'Sharp and narrow, right where a broad O–H would be. The shape is the difference — an alcohol here is a wide valley, this is a spike.' },
+        { cm:3300, w:18, d:48, label:'≡C–H stretch', note:'Sharp and narrow, right where a broad O–H would be. The shape is the difference, an alcohol here is a wide valley, this is a spike.' },
         { cm:2930, w:40, d:38, label:'sp³ C–H', note:'The chain.' },
         { cm:2120, w:16, d:22, label:'C≡C stretch', note:'Weak, but in a region where nothing else absorbs. A symmetrical internal alkyne would show nothing here at all.' }
       ],
       nmr:[
         { ppm:0.92, h:3, mult:'t', j:7, label:'CH₃', note:'The end of the chain.' },
         { ppm:1.45, h:4, mult:'m', label:'2 × CH₂', note:'The middle of the chain, overlapping into a multiplet.' },
-        { ppm:1.93, h:1, mult:'t', j:2, label:'≡CH', note:'Only 1.9 ppm — far upfield for a hydrogen on an sp carbon. The ring current of the triple bond actually shields it, which is the opposite of what an alkene does.' },
+        { ppm:1.93, h:1, mult:'t', j:2, label:'≡CH', note:'Only 1.9 ppm, far upfield for a hydrogen on an sp carbon. The anisotropy of the triple bond (its π electrons circulating around the bond axis) shields it, the opposite of what a C=C does.' },
         { ppm:2.18, h:2, mult:'m', label:'≡C–CH₂', note:'Propargylic, next to the triple bond.' }
       ],
       tell:'A sharp spike at 3300 with a weak partner at 2120. The sharpness is what rules out an alcohol.'
@@ -206,15 +206,15 @@
     {
       id:'benzoic', name:'Benzoic acid', formula:'C₇H₆O₂', structure:'C₆H₅COOH', build:'C6H5COOH',
       ir:[
-        { cm:2900, w:420, d:52, label:'O–H (acid)', note:'The widest band in all of IR — a trough running from about 2500 to 3300 that swallows the C–H peaks sitting on top of it. Carboxylic acids dimerize through a pair of hydrogen bonds, and that is what smears it this far.' },
-        { cm:1690, w:26, d:72, label:'C=O stretch', note:'Slightly below a ketone because it is conjugated to the ring — the ring feeds electron density into the carbonyl and softens the bond.' },
+        { cm:2900, w:420, d:52, label:'O–H (acid)', note:'The widest band in all of IR, a trough running from about 2500 to 3300 that swallows the C–H peaks sitting on top of it. Carboxylic acids dimerize through a pair of hydrogen bonds, and that is what smears it this far.' },
+        { cm:1690, w:26, d:72, label:'C=O stretch', note:'Slightly below a ketone because it is conjugated to the ring, the ring feeds electron density into the carbonyl and softens the bond.' },
         { cm:1600, w:22, d:30, label:'aromatic C=C', note:'The ring.' }
       ],
       nmr:[
         { ppm:7.48, h:2, mult:'t', j:7, label:'meta H', note:'The two hydrogens furthest from the acid.' },
         { ppm:7.62, h:1, mult:'t', j:7, label:'para H', note:'One hydrogen, directly opposite the substituent.' },
         { ppm:8.13, h:2, mult:'d', j:7, label:'ortho H', note:'Pushed furthest downfield: closest to the electron-withdrawing carboxyl.' },
-        { ppm:12.0, h:1, mult:'s', label:'COOH', note:'Around 12 ppm — further downfield than anything else you will meet in an Organic I spectrum. If you see a one-hydrogen singlet past 10, it is almost certainly this.' }
+        { ppm:12.0, h:1, mult:'s', label:'COOH', note:'Around 12 ppm, further downfield than anything else you will meet in an Organic I spectrum. If you see a one-hydrogen singlet past 10, it is almost certainly this.' }
       ],
       tell:'An enormous O–H trough from 2500 to 3300 with a carbonyl underneath it, and a 1H singlet at 12 ppm. Nothing else looks like this.'
     },
@@ -223,10 +223,10 @@
       ir:[
         { cm:3350, w:60, d:44, label:'N–H stretch', note:'TWO bands here, because a primary amide has a symmetric and an antisymmetric N–H stretch. Counting them tells you how substituted the nitrogen is.' },
         { cm:3180, w:60, d:38, label:'N–H stretch (2nd)', note:'The partner band. A secondary amide would show only one.' },
-        { cm:1660, w:26, d:70, label:'C=O stretch', note:'The LOWEST carbonyl there is — about 55 wavenumbers below a ketone. The nitrogen lone pair delocalizes into the C=O, giving the bond genuine single-bond character.' }
+        { cm:1660, w:26, d:70, label:'C=O stretch', note:'The LOWEST carbonyl there is, about 55 wavenumbers below a ketone. The nitrogen lone pair delocalizes into the C=O, giving the bond genuine single-bond character.' }
       ],
       nmr:[
-        { ppm:2.02, h:3, mult:'s', label:'CH₃', note:'A clean singlet — nothing adjacent to couple to.' },
+        { ppm:2.02, h:3, mult:'s', label:'CH₃', note:'A clean singlet, nothing adjacent to couple to.' },
         { ppm:6.10, h:2, mult:'s', label:'NH₂', note:'Broad, and it will not couple: the protons exchange. Shake with D₂O and this signal disappears, which is how you confirm it.' }
       ],
       tell:'Two N–H bands AND the lowest carbonyl you will see. Both point at the same thing: the nitrogen is donating into the C=O.'
@@ -235,7 +235,7 @@
       id:'acetonitrile-sp', name:'Acetonitrile', formula:'C₂H₃N', structure:'CH₃C≡N', build:'CH3CN',
       ir:[
         { cm:2950, w:38, d:30, label:'sp³ C–H', note:'The methyl.' },
-        { cm:2250, w:14, d:44, label:'C≡N stretch', note:'Sharp, medium, and almost alone in its region — very little else absorbs between 2200 and 2300. One of the most reliable single peaks in IR.' }
+        { cm:2250, w:14, d:44, label:'C≡N stretch', note:'Sharp, medium, and almost alone in its region, very little else absorbs between 2200 and 2300. One of the most reliable single peaks in IR.' }
       ],
       nmr:[
         { ppm:1.98, h:3, mult:'s', label:'CH₃', note:'One singlet, and that is the whole spectrum. A formula with a nitrogen, one NMR signal, and a sharp 2250 band leaves very few options.' }
@@ -245,7 +245,7 @@
     {
       id:'cyclohexanone', name:'Cyclohexanone', formula:'C₆H₁₀O', structure:'(CH₂)₅C=O', build:'O=C1CCCCC1',
       ir:[
-        { cm:2940, w:44, d:40, label:'sp³ C–H', note:'All below 3000 — every carbon that carries a hydrogen is sp³, so there is no ring here in the aromatic sense.' },
+        { cm:2940, w:44, d:40, label:'sp³ C–H', note:'All below 3000, every carbon that carries a hydrogen is sp³, so there is no ring here in the aromatic sense.' },
         { cm:1715, w:24, d:74, label:'C=O stretch', note:'Textbook ketone position. Unconjugated and in a six-membered ring, which is the reference case every other carbonyl is compared against.' }
       ],
       nmr:[
@@ -258,36 +258,36 @@
     {
       id:'phenol-sp', name:'Phenol', formula:'C₆H₆O', structure:'C₆H₅OH', build:'C6H5OH',
       ir:[
-        { cm:3350, w:150, d:52, label:'O–H stretch', note:'Broad, like any hydrogen-bonded alcohol — but nowhere near as wide as a carboxylic acid.' },
+        { cm:3350, w:150, d:52, label:'O–H stretch', note:'Broad, like any hydrogen-bonded alcohol, but nowhere near as wide as a carboxylic acid.' },
         { cm:3040, w:26, d:26, label:'sp² C–H', note:'Above 3000: there is a ring.' },
         { cm:1595, w:22, d:34, label:'aromatic C=C', note:'The ring skeleton.' },
         { cm:1230, w:30, d:48, label:'C–O stretch', note:'Higher than an alcohol’s 1050 because the oxygen is attached to an sp² carbon.' }
       ],
       nmr:[
-        { ppm:5.30, h:1, mult:'s', label:'OH', note:'Broad, exchangeable, and its position wanders with concentration — an OH shift is never something to identify a compound by.' },
+        { ppm:5.30, h:1, mult:'s', label:'OH', note:'Broad, exchangeable, and its position wanders with concentration, an OH shift is never something to identify a compound by.' },
         { ppm:6.88, h:3, mult:'m', label:'ortho + para H', note:'Upfield of benzene’s 7.26, because the oxygen donates electron density into the ring and shields these positions. That is the same donation that makes phenol activate toward electrophiles.' },
-        { ppm:7.24, h:2, mult:'t', j:8, label:'meta H', note:'Barely shifted — the donation does not reach the meta positions, which is exactly why substitution goes ortho and para.' }
+        { ppm:7.24, h:2, mult:'t', j:8, label:'meta H', note:'Barely shifted, the donation does not reach the meta positions, which is exactly why substitution goes ortho and para.' }
       ],
       tell:'A broad O–H, C–H above 3000, and ring hydrogens that are UPfield of benzene. The upfield shift is the tell: an electron-donating group is on the ring.'
     },
     {
       id:'nitrobenzene-sp', name:'Nitrobenzene', formula:'C₆H₅NO₂', structure:'C₆H₅NO₂', build:'C6H5NO2',
       ir:[
-        { cm:3080, w:26, d:26, label:'sp² C–H', note:'Above 3000 — aromatic.' },
+        { cm:3080, w:26, d:26, label:'sp² C–H', note:'Above 3000, aromatic.' },
         { cm:1520, w:24, d:66, label:'N–O asymmetric', note:'A nitro group gives a strong PAIR of bands, and this is the higher one.' },
         { cm:1350, w:24, d:60, label:'N–O symmetric', note:'The partner. Two strong bands around 1520 and 1350 together are close to diagnostic for a nitro group.' }
       ],
       nmr:[
         { ppm:7.55, h:2, mult:'t', j:8, label:'meta H', note:'Least affected.' },
         { ppm:7.70, h:1, mult:'t', j:8, label:'para H', note:'Downfield of benzene.' },
-        { ppm:8.22, h:2, mult:'d', j:8, label:'ortho H', note:'Far downfield at 8.2 — the nitro group pulls hard. Put this next to phenol’s 6.88 and the two spectra show you the difference between a donor and a withdrawer on the same ring.' }
+        { ppm:8.22, h:2, mult:'d', j:8, label:'ortho H', note:'Far downfield at 8.2, the nitro group pulls hard. Put this next to phenol’s 6.88 and the two spectra show you the difference between a donor and a withdrawer on the same ring.' }
       ],
       tell:'Two strong bands near 1520 and 1350, and ring hydrogens pushed DOWNfield past 8. An electron-withdrawing group, and the band pair names it.'
     },
     {
       id:'styrene', name:'Styrene', formula:'C₈H₈', structure:'C₆H₅CH=CH₂', build:'C6H5CH=CH2',
       ir:[
-        { cm:3060, w:30, d:28, label:'sp² C–H', note:'Both the ring and the vinyl group are above 3000, and there is nothing below it — every carbon in this molecule is sp².' },
+        { cm:3060, w:30, d:28, label:'sp² C–H', note:'Both the ring and the vinyl group are above 3000, and there is nothing below it, every carbon in this molecule is sp².' },
         { cm:1630, w:18, d:24, label:'C=C (vinyl)', note:'The alkene. Weaker than you might expect, because the dipole change is small.' },
         { cm:1600, w:22, d:32, label:'aromatic C=C', note:'The ring, just below the vinyl band.' }
       ],
@@ -295,21 +295,21 @@
         { ppm:5.25, h:1, mult:'d', j:11, label:'=CH₂, H cis to =CH–', note:'The two vinyl hydrogens are NOT equivalent: this one is cis to the =CH– hydrogen (trans to the ring), the other is trans to it, and they couple to the middle hydrogen with very different constants. (Each also shows a tiny, about 1 Hz, geminal splitting, ignored here.)' },
         { ppm:5.75, h:1, mult:'d', j:18, label:'=CH₂, H trans to =CH–', note:'An 18 Hz coupling to the =CH– hydrogen. Trans coupling across a double bond is always larger than cis, and that difference is how you assign them. (A tiny, about 1 Hz, geminal splitting is ignored here.)' },
         { ppm:6.72, h:1, mult:'dd', j:11, j2:18, label:'=CH–', note:'A doublet of doublets: it couples to both of the others, with two different constants.' },
-        { ppm:7.30, h:5, mult:'m', label:'C₆H₅', note:'A monosubstituted ring — five hydrogens in a lump around 7.3.' }
+        { ppm:7.30, h:5, mult:'m', label:'C₆H₅', note:'A monosubstituted ring, five hydrogens in a lump around 7.3.' }
       ],
       tell:'Five degrees of unsaturation, nothing below 3000 in the IR, and three one-hydrogen vinyl signals with a 11 Hz and an 18 Hz coupling. Those two numbers identify cis and trans.'
     },
     {
       id:'isopropanol-sp', name:'Isopropanol', formula:'C₃H₈O', structure:'(CH₃)₂CHOH', build:'CH3CH(OH)CH3',
       ir:[
-        { cm:3330, w:170, d:54, label:'O–H stretch', note:'Broad and strong. Same band as ethanol — IR will tell you there is an alcohol and will not tell you which one.' },
+        { cm:3330, w:170, d:54, label:'O–H stretch', note:'Broad and strong. Same band as ethanol, IR will tell you there is an alcohol and will not tell you which one.' },
         { cm:2970, w:40, d:40, label:'sp³ C–H', note:'Saturated throughout.' },
         { cm:1130, w:34, d:52, label:'C–O stretch', note:'A secondary alcohol sits a little higher than a primary one, though this is not a distinction to lean on.' }
       ],
       nmr:[
-        { ppm:1.18, h:6, mult:'d', j:6, label:'2 × CH₃', note:'SIX hydrogens as one doublet — the two methyls are equivalent, and they are split by the single CH between them. The integral is the clue: 6H is two identical methyls, not one.' },
+        { ppm:1.18, h:6, mult:'d', j:6, label:'2 × CH₃', note:'SIX hydrogens as one doublet, the two methyls are equivalent, and they are split by the single CH between them. The integral is the clue: 6H is two identical methyls, not one.' },
         { ppm:2.40, h:1, mult:'s', label:'OH', note:'Broad, exchangeable.' },
-        { ppm:4.01, h:1, mult:'sept', j:6, label:'CH', note:'A septet — seven lines, from the six neighboring hydrogens. Meeting one is the clearest possible sign of an isopropyl group.' }
+        { ppm:4.01, h:1, mult:'sept', j:6, label:'CH', note:'A septet, seven lines, from the six neighboring hydrogens. Meeting one is the clearest possible sign of an isopropyl group.' }
       ],
       tell:'A 6H doublet and a 1H septet. That pair is an isopropyl group and almost nothing else produces it.'
     }
@@ -319,7 +319,7 @@
 
   /* DoU = (2C + 2 + N − H − X) / 2. Each unit is one ring or one pi bond, and
      knowing the number before you look at a spectrum tells you what to look
-     for — four is nearly always a benzene ring. */
+     for, four is nearly always a benzene ring. */
   function parseFormula(text){
     var counts = {};
     var normal = String(text || '').replace(/[₀₁₂₃₄₅₆₇₈₉]/g, function(c){
@@ -537,7 +537,7 @@
     var maxH = Math.max.apply(null, c.nmr.map(function(s){ return s.h; }));
 
     /* Each label (integration over multiplicity) is lifted clear of a
-       neighbour's when two signals sit close together. */
+       neighbor's when two signals sit close together. */
     var lab = {}, labX = {}, placed = [];
     c.nmr.map(function(s, i){ return i; }).sort(function(a, b){ return c.nmr[b].ppm - c.nmr[a].ppm; }).forEach(function(i){
       var s = c.nmr[i], x = nmX(s.ppm), y = base - (30 + (s.h / maxH) * 110) * kH - 14;
@@ -547,7 +547,7 @@
         y -= 36;
       }
       y = Math.max(NM_T + 44, y);   // below the key row
-      // Pinned under the key row and still on a neighbour's label: step sideways instead.
+      // Pinned under the key row and still on a neighbor's label: step sideways instead.
       for(var g2 = 0; g2 < 6 && placed.some(function(q){ return Math.abs(q.x - x) < 30 && Math.abs(q.y - y) < 30; }); g2++) x += 30;
       placed.push({ x:x, y:y }); lab[i] = y; labX[i] = x;
     });
@@ -566,7 +566,7 @@
         var off = (k - (n - 1) / 2) * spacing;
         // A doublet of doublets: two couplings, four equal lines.
         if(dd){ var J1 = (s.j2 || s.j || 7) * 0.55 * kJ, J2 = (s.j || 7) * 0.55 * kJ; off = ((k & 2) ? 0.5 : -0.5) * J1 + ((k & 1) ? 0.5 : -0.5) * J2; }
-        /* Binomial intensities, and the AREA is what integration fixes — so a
+        /* Binomial intensities, and the AREA is what integration fixes, so a
            singlet of three hydrogens stands taller than a triplet of three,
            whose intensity is split 1:2:1 across its lines. Scaling height by
            the weight directly makes a quartet's tallest line almost invisible,
@@ -812,7 +812,7 @@
           '<div class="tchips" id="spOptions"></div>' +
         '</div>' +
         '<div id="spDrawWrap" hidden>' +
-          '<p class="tmuted" style="margin-top:0;">Four candidates turn an interpretation into a process of elimination — ' +
+          '<p class="tmuted" style="margin-top:0;">Four candidates turn an interpretation into a process of elimination, ' +
           'you can get there by ruling out three structures without ever reading the spectrum forwards. Draw what you ' +
           'think it is instead, and the answer is checked as a structure rather than as a choice.</p>' +
           '<div id="spAnswerBuilder"></div>' +
@@ -827,11 +827,11 @@
 
     '<div id="spRef" hidden>' +
       '<div class="tpanel">' +
-        '<div class="tpanel__head">Where things absorb — infrared</div>' +
+        '<div class="tpanel__head">Where things absorb, infrared</div>' +
         '<div id="spRefIR"></div>' +
       '</div>' +
       '<div class="tpanel">' +
-        '<div class="tpanel__head">Where things appear — ¹H NMR</div>' +
+        '<div class="tpanel__head">Where things appear, ¹H NMR</div>' +
         '<div id="spRefNMR"></div>' +
       '</div>' +
       '<div class="tpanel">' +
@@ -869,6 +869,7 @@
 
   function syncState(){
     if(!window.OchemToolState) return;
+    if(typeof X !== 'undefined' && X) return;
     var m = document.getElementById('spMode').querySelector('.on');
     var mode = m ? m.getAttribute('data-mode') : 'predict';
     window.OchemToolState.write({
@@ -891,10 +892,10 @@
       warn.innerHTML = compound.predicted
         ? '<div class="tnote tnote--warn"><span class="tnote__k">Predicted, not measured</span>' +
           'The NMR shifts are an estimate, usually within a few tenths of a ppm. ' +
-          '<details class="tool-more tool-more--why tool-more--flush"><summary>Show the reasoning</summary><p>The IR bands are a lookup over the functional groups in what you drew, and at this level that is genuinely how an IR is read — ' +
+          '<details class="tool-more tool-more--why tool-more--flush"><summary>Show the reasoning</summary><p>The IR bands are a lookup over the functional groups in what you drew, and at this level that is genuinely how an IR is read, ' +
           'those positions are as trustworthy as the tabulated ones. The NMR shifts are an additive estimate: a base value for each ' +
           'CH₃, CH₂ or CH plus a contribution for everything attached to it or next to it. That is the model the course teaches and it ' +
-          'lands within a few tenths of a ppm for ordinary compounds — but it is not a calculation, and it will be wrong about anything ' +
+          'lands within a few tenths of a ppm for ordinary compounds, but it is not a calculation, and it will be wrong about anything ' +
           'unusual. Checked against the ten tabulated compounds here, it reproduces every one.</p></details></div>'
         : '';
     }
@@ -1018,7 +1019,7 @@
       }).join('') +
       '</tbody></table></div>' +
       '<p class="tmuted" style="margin-top:10px;">' + compound.nmr.length + ' signal' + (compound.nmr.length === 1 ? '' : 's') +
-      ' for ' + totalH + ' hydrogens. The number of signals counts distinct environments, not hydrogens — ' +
+      ' for ' + totalH + ' hydrogens. The number of signals counts distinct environments, not hydrogens, ' +
       'symmetry is why those two numbers differ.</p></details>';
     document.getElementById('spNMRBox').addEventListener('toggle', function(e){ spNMROpen = e.target.open; });
 
@@ -1037,11 +1038,11 @@
       return;
     }
 
-    var reading = d === 0 ? 'No rings and no pi bonds — this is fully saturated.'
+    var reading = d === 0 ? 'No rings and no pi bonds, this is fully saturated.'
       : d === 1 ? 'One ring OR one double bond. Exactly one of the two, and the spectra have to tell you which.'
       : d === 4 ? 'Four is the number to recognize on sight: a benzene ring is three pi bonds plus one ring. If a formula gives four and the IR shows C–H above 3000, look for an aromatic ring before anything else.'
-      : d === 5 ? 'Five. Most often a benzene ring (which accounts for four) plus one more pi bond — a carbonyl, usually. Check the carbonyl region next.'
-      : d >= 6 ? d + ' — likely a ring or two plus several pi bonds.'
+      : d === 5 ? 'Five. Most often a benzene ring (which accounts for four) plus one more pi bond, a carbonyl, usually. Check the carbonyl region next.'
+      : d >= 6 ? d + ', likely a ring or two plus several pi bonds.'
       : d + ' rings and pi bonds between them, in some combination.';
 
     el.innerHTML =
@@ -1059,7 +1060,7 @@
 
   /* ---- Reference mode ---------------------------------------------------- */
 
-  /* Regions overlap — that is the point of them — so they are packed onto as
+  /* Regions overlap, that is the point of them, so they are packed onto as
      many rows as it takes for no two to collide. The collision test uses the
      LABEL's extent, not the band's: "≡C–H" occupies sixty wavenumbers and
      about forty pixels of text, and packing by the band alone produced a chart
@@ -1274,10 +1275,10 @@
       '</div>' +
       '<div class="ttable-scroll"><table class="ttable"><thead><tr><th>Peak</th><th>Why it is there</th></tr></thead><tbody>' +
       c.ir.map(function(p){
-        return '<tr><td class="num" style="white-space:nowrap;">' + p.cm + ' — ' + esc(p.label) + '</td><td>' + esc(p.note) + '</td></tr>';
+        return '<tr><td class="num" style="white-space:nowrap;">' + p.cm + ', ' + esc(p.label) + '</td><td>' + esc(p.note) + '</td></tr>';
       }).join('') +
       c.nmr.map(function(s){
-        return '<tr><td class="num" style="white-space:nowrap;">' + s.ppm.toFixed(2) + ' ppm — ' + esc(s.label) + '</td><td>' + esc(s.note) + '</td></tr>';
+        return '<tr><td class="num" style="white-space:nowrap;">' + s.ppm.toFixed(2) + ' ppm, ' + esc(s.label) + '</td><td>' + esc(s.note) + '</td></tr>';
       }).join('') +
       '</tbody></table></div>' +
       '<button type="button" class="tchip" id="spNext" style="margin-top:12px;">Next unknown</button>';
@@ -1288,151 +1289,333 @@
   document.getElementById('spNew').addEventListener('click', newPuzzle);
 
 
-  /* ---- Tool Studio (docs/tools-calm.md) -----------------------------------
-     With the studio on (registry `studio: true`), the same elements move into
-     the calm frame. Read a spectrum: one spectrum at a time on the stage (IR,
-     or the NMR beside the structure), chosen in the dock with the compounds;
-     the band or signal you tapped in the caption and in Explanation; every band and
-     signal as tables, and the degrees of unsaturation, in Details. Identify
-     it: both spectra on the stage with the formula and counts as pills, the
-     four candidates (or Draw it) in the dock, the answer and its peak by peak
-     reasoning in Explanation, the peak lists in Details. Reference: the band and zone
-     charts on the stage, the formula box in the dock, its working in Explanation. */
-  var studio = window.OchemStudio || null, ls = null;
-  if(studio){
-    var Kit = window.OchemStudioKit;
+  /* ---- Tools v2 (docs/tools-v2-spectroscopy-brief.md) ----------------------
+     Explore is the picture in spectroscopy-explore.js (IR: a scan knob, the absorbing bond stretches; ¹H NMR: tap a
+     signal or an atom, its H and the neighbors that split it glow, a splitting tree grows). Test yourself: Identify
+     it (the old unknown, unchanged), Name the band, Read the signal and Degrees of unsaturation (new drills drawn from
+     generated pools), then the quiz. "?" holds the old Reference (band and zone charts), the formula calculator, Draw
+     your own (the builder; a drawn structure becomes the Explore molecule) and the note on the band or signal last
+     tapped. The old mode switch (#spMode) stays in the page, hidden; the dropdown drives it. */
+  var studio = window.OchemStudio || null, ls = null, kitApi = null, X = null;
+  var Kit = window.OchemStudioKit, K2 = window.LevlKit2;
+  function cur(){ return kitApi && kitApi.mode() === 'quiz' ? kitApi.part() : null; }
+  var drill = { band: null, sig: null, dou: null }, MolR = window.OchemMolecules, booted = false;
+  if(studio && Kit && Kit.kit2 && K2 && window.OchemSpectroExplore){
     var $ = function(id){ return document.getElementById(id); };
     var mk = function(cls, html){ var d = document.createElement('div'); d.className = cls; if(html) d.innerHTML = html; return d; };
     studio.root.classList.add('sp-ls');
-    var spMode = Kit.seg($('spMode'), 'data-mode');
-    // Which spectrum the stage shows in Read a spectrum.
-    var view = mk('sp-ls-view', '<div class="tseg" role="group" aria-label="Spectrum"><button type="button" data-view="ir" class="on" aria-pressed="true">Infrared</button><button type="button" data-view="nmr" aria-pressed="false">¹H NMR</button></div>');
-    view.addEventListener('click', function(e){
-      var b = e.target.closest('[data-view]'); if(!b) return;
-      view.querySelectorAll('[data-view]').forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
-      ls.view = b.getAttribute('data-view');
-      studio.root.classList.toggle('sp-ls-nmr', ls.view === 'nmr');
-      studioPredict();
-    });
-    var predStage = mk('sp-ls-pred'); predStage.appendChild(root.querySelector('.sp-irlink')); predStage.appendChild(root.querySelector('.sp-nmrlink'));
-    var whyPeak = mk('sp-ls-peak');
-    whyPeak.appendChild($('spLinkNote'));
-    var puzStage = mk('sp-ls-puz'), puzDet = mk('ls-sec sp-ls-puzdet');
-    var ansBox = mk('sp-ls-ans'); ansBox.appendChild($('spAnsMode')); ansBox.appendChild($('spPickWrap')); ansBox.appendChild($('spDrawWrap'));
-    var newBtn = $('spNew'); ansBox.appendChild(newBtn);
-    var formula = mk('sp-ls-formula', '<p class="ls-lbl"><label for="spFormula">Degrees of unsaturation from a formula</label></p>');
+    X = window.OchemSpectroExplore(K2, { COMPOUNDS: COMPOUNDS, IR_BANDS: IR_BANDS, irBands: irBands, irTAt: irTAt, nmrMap: nmrMap, irLit: irLit,
+      MULT_NAME: MULT_NAME, binomial: binomial,
+      openBuilder: function(){ openBuilderSheet(); },
+      onPick: function(tab, item, c){ notePick(tab, item, c); },
+      onCompound: function(c){ if(booted && !c.predicted && window.OchemToolState) window.OchemToolState.write({ mode: null, c: c.id }); } });
+    var puzStage = mk('sp2-q sp2-puz'), puzDet = mk('ls-sec sp-ls-puzdet');
+    var ansBox = mk('sp-ls-ans sp2-dock'); ansBox.appendChild($('spAnsMode')); ansBox.appendChild($('spPickWrap')); ansBox.appendChild($('spDrawWrap'));
+    ansBox.appendChild($('spNew'));
+    var bandStage = mk('sp2-q'), bandDock = mk('sp2-dock', '<p class="ls-lbl">Which bond makes the marked band?</p><div class="tchips" id="spBandOpts"></div><button type="button" class="tchip" id="spBandNew">New spectrum</button>');
+    var sigStage = mk('sp2-q'), sigDock = mk('sp2-dock', '<p class="ls-lbl" id="spSigAsk"></p><div class="tchips" id="spSigOpts"></div><button type="button" class="tchip" id="spSigNew">New molecule</button>');
+    var douStage = mk('sp2-q'), douDock = mk('sp2-dock', '<p class="ls-lbl">How many degrees of unsaturation?</p><div class="tchips" id="spDouOpts"></div><button type="button" class="tchip" id="spDouNew">New formula</button>');
+    var bandWhy = mk('sp2-why'), sigWhy = mk('sp2-why'), douWhy = mk('sp2-why');
+    var STAGE = { puzzle: puzStage, band: bandStage, signal: sigStage, dou: douStage };
+    var WHY = { puzzle: [$('spPuzzleVerdict'), $('spDrawMsg')], band: [bandWhy], signal: [sigWhy], dou: [douWhy] };
+    Object.keys(STAGE).forEach(function(k){ X.test.appendChild(STAGE[k]); STAGE[k].hidden = true; });
+    studio.add('why', [$('spPuzzleVerdict'), $('spDrawMsg'), bandWhy, sigWhy, douWhy], { mode: 'quiz' });
+    // "?": what was last tapped, the reference charts, the formula calculator, Draw your own, how far to trust it
+    var ref = mk('sp2-ref');
+    ref.innerHTML = '<p><button type="button" class="tk2-how" id="spRefHow">Show me how</button></p><div id="spPickNote"></div>' +
+      '<h3>Where things absorb: infrared</h3>';
+    ref.appendChild($('spRefIR'));
+    ref.appendChild(mk('', '<h3>Where things appear: ¹H NMR</h3>'));
+    ref.appendChild($('spRefNMR'));
+    var formula = mk('sp-ls-formula', '<h3>Degrees of unsaturation from a formula</h3><p class="ls-lbl"><label for="spFormula">Molecular formula</label></p>');
     var fIn = $('spFormula'), fTry = fIn.nextSibling;
-    formula.appendChild(fIn); if(fTry) formula.appendChild(fTry);
-    var refStage = mk('sp-ls-ref');
-    refStage.appendChild(mk('ls-pane-k', 'Where things absorb: infrared')); refStage.appendChild($('spRefIR'));
-    refStage.appendChild(mk('ls-pane-k', 'Where things appear: ¹H NMR')); refStage.appendChild($('spRefNMR'));
-    studio.add('stage', predStage, { mode: 'predict' });
-    studio.add('stage', puzStage, { mode: 'puzzle' });
-    studio.add('stage', refStage, { mode: 'ref' });
-    studio.add('dock', [view, $('spMore')], { mode: 'predict' });
-    // The standard frame (F1): the compounds in one grouped dropdown on the stage; drawing your own keeps its disclosure.
-    var cItem = function(c){ return { value: c.id, label: c.name }; };
-    cPick = studio.picker({ label: 'Compound', groups: [{ label: 'Start here', items: COMPOUNDS.slice(0, 6).map(cItem) }, { label: 'More compounds', items: COMPOUNDS.slice(6).map(cItem) }],
-      value: COMPOUNDS.indexOf(compound) >= 0 ? compound.id : COMPOUNDS[0].id, onChange: pickCompound }, 'predict');
-    $('spMore').querySelector('summary').textContent = 'Draw your own';
-    studio.add('dock', ansBox, { mode: 'puzzle' });
-    studio.add('dock', formula, { mode: 'ref' });
-    studio.add('why', [$('spPredicted'), whyPeak], { mode: 'predict' });
-    studio.add('why', [$('spPuzzleVerdict'), $('spDrawMsg')], { mode: 'puzzle' });
-    studio.add('why', $('spDouCalc'), { mode: 'ref' });
-    var detFirst = studio.details.firstChild;
-    var nmrNote = $('spNMRNote'), irNote = $('spIRNote'), dou = $('spDouBox');
-    dou.open = true; dou.classList.add('ls-open-h');
-    studio.add('details', [irNote, nmrNote, dou, $('spSend')], { mode: 'predict' });
-    studio.add('details', puzDet, { mode: 'puzzle' });
-    [irNote, nmrNote, dou, $('spSend'), puzDet].forEach(function(el){ studio.details.insertBefore(el, detFirst); });
-    spIROpen = true; spNMROpen = true;
+    formula.appendChild(fIn); if(fTry) formula.appendChild(fTry); formula.appendChild($('spDouCalc'));
+    ref.appendChild(formula);
+    var more = $('spMore'); more.querySelector('summary').textContent = 'Draw your own: predict its spectra';
+    ref.appendChild(more);
+    ref.appendChild(mk('', '<h3>How far to trust the picture</h3><p>Band positions and shapes are the textbook ranges (OpenStax <i>Organic Chemistry</i> 12.8 and 13.4, LibreTexts IR and NMR tables). The fingerprint region below 1500 cm⁻¹ is an illustrative pattern, not measured data. The speed a bond stretches at on the picture is relative only: stronger bonds and lighter atoms vibrate faster (higher wavenumber). In ¹H NMR the n + 1 rule holds for equivalent neighbors with similar coupling constants (about 7 Hz in a chain); O–H and N–H usually appear as broad singlets because the proton exchanges faster than it can couple. A drawn structure’s spectra are predicted by rules (additive shift increments), good to a few tenths of a ppm for ordinary compounds.</p>'));
     root.hidden = true;
-    $('spBuildToggle').addEventListener('click', function(){ Kit.builder($('spBuilder')); });
-    $('spAnsMode').addEventListener('click', function(){ Kit.builder($('spAnswerBuilder')); });
-    // The reference charts pack their labels to their width, known once showing.
-    $('spMode').addEventListener('click', function(){ if(spMode() === 'ref') redrawRef(); });
-    ls = { mode: spMode, view: 'ir', whyPeak: whyPeak, puzStage: puzStage, puzDet: puzDet };
-    var basePredict = renderPredict, basePuzzle = renderPuzzle;
-    /* Each chart is drawn at its box's size in pixels: the box of whichever
-       spectrum is showing (IR and NMR share one layout, so the other's box is
-       the same size). Redrawn when the stage is resized. */
-    var measure = function(){
-      var box = $(ls.view === 'nmr' ? 'spNMR' : 'spIR');
-      var w = box ? box.clientWidth - 8 : 0, h = box ? box.clientHeight - 12 : 0;
-      chartPx = w > 200 && h > 140 ? { w: Math.round(w), h: Math.round(h) } : null;
-    };
-    renderPredict = function(){ measure(); basePredict(); studioPredict(); };
-    if(window.ResizeObserver){
-      var lastPx = '';
-      new ResizeObserver(function(){
-        if(spMode() !== 'predict') return;
-        measure();
-        var k = chartPx ? chartPx.w + 'x' + chartPx.h : '';
-        if(k !== lastPx){ lastPx = k; renderPredict(); }
-      }).observe(predStage);
-    }
+    more.querySelector('#spBuildToggle').addEventListener('click', function(){ Kit.builder(more.querySelector('#spBuilder')); });
+    ansBox.querySelector('#spAnsMode').addEventListener('click', function(){ Kit.builder(ansBox.querySelector('#spAnswerBuilder')); });
+    var helpBtn = studio.root.querySelector('.ls-help');
+    if(helpBtn) helpBtn.addEventListener('click', function(){ setTimeout(redrawRef, 80); });
+    ls = { mode: cur, puzStage: puzStage, puzDet: puzDet };
+    var basePuzzle = renderPuzzle;
     renderPuzzle = function(){ basePuzzle(); studioPuzzle(); };
-  }
-
-  /* The axis title shares the tick labels' line once they are enlarged for
-     a phone, so it gets a class the narrow layout can drop (the unit is in
-     the label under the chart). */
-  function markAxisTitle(scope){
-    (scope || document).querySelectorAll('text.sp-axis').forEach(function(t){
-      if(!/^wavenumber/.test(t.textContent)) return;
-      t.classList.add('sp-ls-irt');
-      var chart = t.closest('.sp-chart');
-      if(chart && !(chart.nextElementSibling && chart.nextElementSibling.classList.contains('sp-ls-unit'))){
-        var u = document.createElement('p'); u.className = 'sp-ls-unit'; u.setAttribute('aria-hidden', 'true'); u.textContent = 'wavenumber (cm⁻¹)';
-        chart.parentNode.insertBefore(u, chart.nextSibling);
-      }
+    var onShow = function(mode, part){
+      X.show(mode);
+      var q = mode === 'quiz';
+      Object.keys(STAGE).forEach(function(k){ STAGE[k].hidden = !(q && part === k); });
+      Object.keys(WHY).forEach(function(k){ WHY[k].forEach(function(e){ if(e) e.hidden = !(q && part === k); }); });
+      if(q && part === 'puzzle'){ if(!puzzle) newPuzzle(); else studioPuzzle(); }
+      if(q && part === 'band'){ if(!drill.band) newBand(); else renderBand(); }
+      if(q && part === 'signal'){ if(!drill.sig) newSig(); else renderSig(); }
+      if(q && part === 'dou'){ if(!drill.dou) newDou(); else renderDou2(); }
+      // the address is read once, after the frame is up: nothing is written before (a link's ?mode= was lost)
+      if(booted && window.OchemToolState) window.OchemToolState.write(q ? { mode: part === 'puzzle' ? 'puzzle' : part, c: null } : { mode: null, c: (X.compound() && !X.compound().predicted) ? X.compound().id : null });
+    };
+    kitApi = Kit.kit2({
+      stage: X.stage, ref: ref, onShow: onShow,
+      parts: [
+        { value: 'puzzle', label: 'Identify it', dock: ansBox, task: function(){ return puzTask(); } },
+        { value: 'band', label: 'Name the band', dock: bandDock, task: function(){ return bandTask(); } },
+        { value: 'signal', label: 'Read the signal', dock: sigDock, task: function(){ return sigTask(); } },
+        { value: 'dou', label: 'Degrees of unsaturation', dock: douDock, task: function(){ return douTask(); } }],
+      check: { label: 'Quiz: 6 questions', task: { kicker: 'Test yourself', title: 'Quiz: 6 questions', todo: 'Peaks to structure, and structure to peaks.' } }
     });
+    $('spBandNew').addEventListener('click', newBand);
+    $('spSigNew').addEventListener('click', newSig);
+    $('spDouNew').addEventListener('click', newDou);
+    $('spRefHow').addEventListener('click', function(){ studio.close(); if(kitApi) kitApi.go('explore'); var h = X.stage.querySelector('.sp2-ex .tk2-how'); if(h) h.click(); });
   }
-  function studioPredict(){
-    if(!ls) return;
-    markAxisTitle(document.getElementById('spIR'));
-    // The tapped band's note is the caption; its sentence is in Explanation too.
-    var old = ls.whyPeak.querySelector('.sp-ls-irnote'); if(old) old.remove();
-    var irP = document.querySelector('#spIRNote > p.sp-linknote');
-    if(irP){ irP.classList.add('sp-ls-irnote'); ls.whyPeak.insertBefore(irP, ls.whyPeak.firstChild); }
-    ['#spIRBox', '#spNMRBox'].forEach(function(sel){ var d = document.querySelector(sel); if(d){ d.open = true; d.classList.add('ls-open-h'); } });
-    var name = esc(compound.name || 'Your molecule'), cap, right = [];
-    if(ls.view === 'ir'){
-      var pk = hlIR !== null && compound.ir[hlIR];
-      cap = pk ? '<b>' + pk.cm + ' cm⁻¹: ' + esc(pk.label) + '.</b> ' + esc(pk.note)
-               : '<b>The infrared spectrum of ' + name + '.</b> Tap a marker to see what that band means.';
-      if(pk) right.push({ html: pk.cm + ' <small>cm⁻¹</small>', k: 'band', tone: 'readout' });
-    } else {
-      var hs = hlNMR !== null && compound.nmr[hlNMR];
-      cap = hs ? '<b>' + hs.ppm.toFixed(2) + ' ppm, ' + hs.h + 'H, ' + esc(MULT_NAME[hs.mult] || hs.mult) + ': ' + esc(hs.label) + '.</b> ' + esc(hs.note)
-               : '<b>The ¹H NMR of ' + name + '.</b> Each signal is one set of equivalent hydrogens. Tap a signal or an atom.';
-      if(hs) right.push({ html: hs.ppm.toFixed(2) + ' <small>ppm</small>', k: hs.h + 'H', tone: 'readout' });
-    }
-    studio.caption(cap, 'predict');
-    studio.pills([{ html: name + (compound.formula ? ' · ' + esc(compound.formula) : ''), tone: 'ghost' }].concat(compound.predicted ? [{ html: 'Predicted', tone: 'warn' }] : []), 'left', 'predict');
-    studio.pills(right, 'right', 'predict');
+  function extras(topic){ return Kit && Kit.extras ? Kit.extras({ topic: topic || 'ir' }) : []; }
+  // a chart drawn at the stage's width in pixels (the fixed 640 unit chart shrank its words under 11 px on a phone)
+  function sized(fn, c, i){
+    var w = X && X.stage.clientWidth ? X.stage.clientWidth - 48 : 600, old = chartPx;
+    chartPx = { w: Math.max(280, Math.min(900, Math.round(w))), h: w < 500 ? 230 : 260 };
+    var out = fn(c, i, true); chartPx = old; return out;
+  }
+  function openBuilderSheet(){
+    if(!studio) return;
+    var m = document.getElementById('spMore'); if(m) m.open = true;
+    var t = document.getElementById('spBuildToggle'); if(t && document.getElementById('spBuilder').hidden) t.click();
+    studio.open('details');
+    setTimeout(function(){ if(m && m.scrollIntoView) m.scrollIntoView({ block: 'start' }); }, 120);
+  }
+  // "?" carries the full note for the band or signal last tapped in Explore (the old caption)
+  function notePick(tab, item, c){
+    var el = document.getElementById('spPickNote'); if(!el) return;
+    if(!item){ el.innerHTML = ''; return; }
+    el.innerHTML = '<h3>' + (tab === 'ir' ? 'The band you are on' : 'The signal you tapped') + '</h3><p><b>' + esc(c.name || 'Your molecule') + ', ' +
+      (tab === 'ir' ? item.cm + ' cm⁻¹, ' + esc(item.label) : item.ppm.toFixed(2) + ' ppm, ' + item.h + ' H, ' + esc(MULT_NAME[item.mult] || item.mult) + ', ' + esc(item.label)) + '.</b> ' + esc(item.note || '') + '</p>';
   }
 
+  /* Identify it (the old unknown). */
+  function puzTask(){
+    if(!puzzle) return { kicker: 'Test yourself', title: 'Identify the unknown', todo: 'Formula first, then the spectra.' };
+    var n = 'Unknown ' + (score.total + (puzzleGuess ? 0 : 1));
+    if(!puzzleGuess) return { kicker: 'Test yourself', count: n, title: 'What is it?', todo: 'Degrees of unsaturation first, then C=O and O–H or N–H, then the NMR. Pick an answer, or draw it.' };
+    var ok = puzzleGuess === puzzle.answer.id;
+    return { kicker: 'Test yourself', count: n, title: ok ? 'Correct.' : 'It was ' + esc(puzzle.answer.name) + '.', todo: esc(puzzle.answer.name) + ', ' + esc(puzzle.answer.structure) + '.', tone: ok ? 'good' : 'bad' };
+  }
   function studioPuzzle(){
     if(!ls || !puzzle) return;
     var data = document.getElementById('spPuzzleData'), c = puzzle.answer;
-    ls.puzStage.innerHTML = ''; ls.puzDet.innerHTML = '<h3 class="ls-h">The data as lists</h3>';
-    data.querySelectorAll('.sp-chart').forEach(function(ch){ ls.puzStage.appendChild(ch); });
-    markAxisTitle(ls.puzStage);
-    var tbl = data.querySelector('.ttable-scroll'); if(tbl) ls.puzDet.appendChild(tbl);
+    ls.puzStage.innerHTML = ''; ls.puzDet.innerHTML = '';
     var d = degreesOfUnsaturation(parseFormula(c.formula));
-    var left = [{ html: esc(c.formula), tone: 'ghost' }, { html: 'DoU ' + d, tone: 'ghost' }, { html: c.nmr.length + ' NMR signals', tone: 'ghost' }], cap;
-    if(!puzzleGuess){
-      cap = '<b>What is it?</b> Formula and degrees of unsaturation first, then C=O and O–H or N–H, then the NMR. Pick an answer.';
-    } else {
+    ls.puzStage.appendChild(Object.assign(document.createElement('p'), { className: 'sp2-qhead', innerHTML: '<b>' + esc(c.formula) + '</b> · degrees of unsaturation ' + d + ' · ' + c.nmr.length + ' NMR signals' }));
+    [irSpectrum, nmrSpectrum].forEach(function(fn){ var ch = document.createElement('div'); ch.className = 'sp-chart'; ch.innerHTML = sized(fn, c, null); ls.puzStage.appendChild(ch); });
+    var tbl = data.querySelector('.ttable-scroll'); if(tbl) ls.puzStage.appendChild(tbl);
+    if(cur() !== 'puzzle') return;
+    studio.task(puzTask(), 'quiz');
+    if(puzzleGuess){
       var ok = puzzleGuess === c.id;
-      left.unshift({ html: ok ? 'Correct' : 'It was ' + esc(c.name), tone: ok ? 'good' : 'bad' });
-      cap = '<b>' + (ok ? 'Correct: ' : 'It was ') + esc(c.name) + ', ' + esc(c.structure) + '.</b> Explanation goes peak by peak.';
-    }
-    studio.caption(cap, 'puzzle');
-    studio.pills(left, 'left', 'puzzle');
-    studio.pills(score.total ? [{ html: score.right + ' of ' + score.total + ' right', tone: 'ghost' }] : [], 'right', 'puzzle');
+      studio.done({ tone: ok ? null : 'bad', kicker: ok ? 'Correct' : 'Not this time', title: (ok ? 'Correct: ' : 'It was ') + esc(c.name) + '.', text: esc(c.tell || ''),
+        next: { label: 'Next unknown', onClick: newPuzzle },
+        links: [{ label: 'Try this one again', onClick: function(){ puzzleGuess = null; renderPuzzle(); } }].concat(extras('ir')) }, 'quiz');
+    } else studio.done(false, 'quiz');
+  }
+
+  /* ---- The drills' pools --------------------------------------------------
+     The 18 tabulated compounds plus chain molecules whose spectra spectra-predict.js works out from the structure.
+     IR bands come from its functional group lookup (the textbook ranges), so every predicted molecule serves Name
+     the band. Only those whose predicted ¹H splitting is the textbook one serve Read the signal (alkenes, terminal
+     alkynes, formates and N-methyl amides are left out: their real patterns are not plain n + 1). Pool sizes are
+     counted in scripts/test/ochem-spectroscopy-v2.test.mjs. */
+  var EXTRA = [
+    ['1-propanol', 'CH3CH2CH2OH', 1], ['1-butanol', 'CH3CH2CH2CH2OH', 1], ['2-butanol', 'CH3CH(OH)CH2CH3', 1], ['tert-butanol', '(CH3)3COH', 1],
+    ['Propanal', 'CH3CH2CHO', 1], ['Butanal', 'CH3CH2CH2CHO', 1], ['2-butanone', 'CH3CH2COCH3', 1], ['2-pentanone', 'CH3COCH2CH2CH3', 1],
+    ['Propanoic acid', 'CH3CH2COOH', 1], ['Butanoic acid', 'CH3CH2CH2COOH', 1], ['2-methylpropanoic acid', '(CH3)2CHCOOH', 1],
+    ['Methyl acetate', 'CH3COOCH3', 1], ['Ethyl propanoate', 'CH3CH2COOCH2CH3', 1], ['Ethyl formate', 'HCOOCH2CH3', 0],
+    ['Propylamine', 'CH3CH2CH2NH2', 1], ['Diethylamine', 'CH3CH2NHCH2CH3', 1], ['N-methylacetamide', 'CH3CONHCH3', 0],
+    ['Propanenitrile', 'CH3CH2CN', 1], ['1-butyne', 'HC#CCH2CH3', 0], ['1-butene', 'CH2=CHCH2CH3', 0], ['Methyl acrylate', 'CH2=CHCOOCH3', 0],
+    ['Ethyl methyl ether', 'CH3OCH2CH3', 1], ['Butane', 'CH3CH2CH2CH3', 1], ['Bromoethane', 'CH3CH2Br', 1], ['1-chloropropane', 'CH3CH2CH2Cl', 1],
+    ['Nitromethane', 'CH3NO2', 0]
+  ];
+  var extraCache = null;
+  function extras2(){
+    if(extraCache) return extraCache;
+    extraCache = [];
+    if(!window.OchemBuilder || !window.OchemSpectra) return extraCache;
+    EXTRA.forEach(function(e){
+      try{ var r = window.OchemBuilder.parse(e[1]); if(!r || !r.st) return; var p = window.OchemSpectra.predict(r.st, e[0]); p.id = 'x-' + e[1]; p.name = e[0]; p._st = r.st; p.nmrOk = !!e[2]; extraCache.push(p); }catch(x){}
+    });
+    return extraCache;
+  }
+  // a band's kind: what a student should name it (one kind per bond, whatever the compound calls it)
+  var KINDS = [
+    { k: 'O–H (alcohol)', re: /^O–H(?! \(acid)/, lo: 3200, hi: 3600 }, { k: 'O–H (carboxylic acid)', re: /O–H \(acid/, lo: 2500, hi: 3300 },
+    { k: 'N–H', re: /^N–H/, lo: 3150, hi: 3500 }, { k: '≡C–H', re: /≡C–H/, lo: 3270, hi: 3330 }, { k: 'sp² C–H', re: /sp² C–H/, lo: 3000, hi: 3100 },
+    { k: 'sp³ C–H', re: /sp³ C–H/, lo: 2850, hi: 3000 }, { k: 'aldehyde C–H', re: /aldehyde C–H/, lo: 2700, hi: 2830 }, { k: 'C≡N', re: /C≡N/, lo: 2210, hi: 2260 },
+    { k: 'C≡C', re: /C≡C/, lo: 2100, hi: 2260 }, { k: 'C=O', re: /C=O/, lo: 1630, hi: 1750 }, { k: 'C=C (alkene)', re: /^C=C(?! aromatic)| C=C \(vinyl|^C=C stretch|C=C \(vinyl\)/, lo: 1620, hi: 1680 },
+    { k: 'aromatic C=C', re: /aromatic C=C/, lo: 1450, hi: 1620 }, { k: 'C–O', re: /C–O/, lo: 1000, hi: 1300 }, { k: 'N–O (nitro)', re: /N–O/, lo: 1340, hi: 1560 }
+  ];
+  function kindOf(label){ for(var i = 0; i < KINDS.length; i++) if(KINDS[i].re.test(label)) return KINDS[i]; return null; }
+  function bandPool(){
+    var out = [];
+    COMPOUNDS.concat(extras2()).forEach(function(c){ (c.ir || []).forEach(function(b, i){ var k = kindOf(b.label); if(k) out.push({ c: c, i: i, kind: k }); }); });
+    return out;
+  }
+  /* Compounds whose tabulated signals lump H that symmetry keeps apart (a ring's multiplet, hexyne's two CH₂ in one
+     line): their count by symmetry is not their count of listed signals, so they are not asked "how many signals"
+     (toluene has 4 sets, benzaldehyde 4, phenol 4, 1-hexyne 5, styrene 6). 1-hexyne's ≡C–H triplet comes from a 4 bond
+     coupling across the triple bond, not from neighbors, so it is not asked as a split. */
+  var LUMPED = { toluene: 1, benzaldehyde: 1, 'phenol-sp': 1, hexyne: 1, styrene: 1 };
+  var NOSPLIT = { 'hexyne:≡CH': 1 };
+  function sigPool(){
+    var out = [];
+    COMPOUNDS.concat(extras2().filter(function(c){ return c.nmrOk; })).forEach(function(c){
+      if(!nmrMap(c)) return;
+      (c.nmr || []).forEach(function(s, i){ if(/^(s|d|t|q|quint|sext|sept)$/.test(s.mult) && !NOSPLIT[c.id + ':' + s.label]) out.push({ c: c, i: i, kind: 'split' }); });
+      if(!LUMPED[c.id]) out.push({ c: c, i: -1, kind: 'count' });
+    });
+    return out;
+  }
+  /* Degrees of unsaturation: every formula CcHhNnOoXx with 2 to 10 carbons, up to two N and two O, no halogen, one Cl
+     or one Br, and 0 to 5 degrees, H from the formula; left out: formulas with fewer H than C − 2 or more degrees than
+     about 0.7 per carbon (C₆H₃Br, five degrees on six carbons, is not a compound a course would ask about). */
+  function douPool(){
+    var out = [];
+    for(var c = 2; c <= 10; c++) for(var n = 0; n <= 2; n++) for(var o = 0; o <= 2; o++) ['', 'Cl', 'Br'].forEach(function(x){
+      for(var u = 0; u <= Math.min(5, Math.ceil(c * 0.7)); u++){ var h = 2 * c + 2 + n - (x ? 1 : 0) - 2 * u; if(h >= Math.max(2, c - 2)) out.push({ c: c, h: h, n: n, o: o, x: x, u: u }); }
+    });
+    return out;
+  }
+  var SUB = '₀₁₂₃₄₅₆₇₈₉';
+  function sub(n){ return n === 1 ? '' : String(n).split('').map(function(d){ return SUB[+d]; }).join(''); }
+  function fText(f){ return 'C' + sub(f.c) + 'H' + sub(f.h) + (f.n ? 'N' + sub(f.n) : '') + (f.o ? 'O' + sub(f.o) : '') + (f.x || ''); }
+  function shuffle(a){ for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pickFrom(pool, recent, key){ for(var t = 0; t < 60; t++){ var x = pool[Math.floor(Math.random() * pool.length)]; if(recent.indexOf(key(x)) < 0) return x; } return pool[0]; }
+
+  /* Name the band: one band of a spectrum marked; which bond is it? The wrong choices are kinds that do not absorb
+     anywhere near that wavenumber, so the question has one right answer. */
+  var bandRecent = [], bandN = 0;
+  function newBand(){
+    var pool = bandPool(), item;
+    // sp³ C–H is in nearly every spectrum: asked at most one time in five
+    for(var t = 0; t < 30; t++){ item = pickFrom(pool, bandRecent, function(x){ return x.c.id + x.i; }); if(item.kind.k !== 'sp³ C–H' || Math.random() < 0.2) break; }
+    bandRecent.push(item.c.id + item.i); if(bandRecent.length > 25) bandRecent.shift();
+    var b = item.c.ir[item.i], wrong = KINDS.filter(function(k){ return k !== item.kind && (b.cm < k.lo - 60 || b.cm > k.hi + 60); });
+    drill.band = { item: item, opts: shuffle([item.kind.k].concat(shuffle(wrong).slice(0, 3).map(function(k){ return k.k; }))), guess: null };
+    bandN++;
+    renderBand();
+  }
+  function oneMarker(svg, i){
+    return svg.replace(/<g class="sp-peak[^"]*" data-peak="(\d+)"[\s\S]*?<\/g>/g, function(m, k){ return +k === i ? m.replace(/<title>[\s\S]*?<\/title>/, '').replace(/aria-label="[^"]*"/, 'aria-label="the marked band"') : ''; });
+  }
+  function renderBand(){
+    var d = drill.band; if(!d) return;
+    var c = d.item.c, b = c.ir[d.item.i], done = d.guess !== null;
+    bandStage.innerHTML = '<p class="sp2-qhead">' + (done ? '<b>' + esc(c.name) + '</b> · ' : '') + 'The marked band: <b>' + b.cm + ' cm⁻¹</b></p><div class="sp-chart">' + oneMarker(sized(irSpectrum, c, d.item.i), d.item.i) + '</div>';
+    var o = document.getElementById('spBandOpts');
+    o.innerHTML = d.opts.map(function(k){ var cls = done ? (k === d.item.kind.k ? ' sp-opt--right' : (k === d.guess ? ' sp-opt--wrong' : '')) : ''; return '<button type="button" class="tchip' + cls + '" data-k="' + esc(k) + '"' + (done ? ' disabled' : '') + '>' + esc(k) + '</button>'; }).join('');
+    o.querySelectorAll('.tchip').forEach(function(x){ x.addEventListener('click', function(){ if(d.guess !== null) return; d.guess = x.getAttribute('data-k'); renderBand(); }); });
+    var ok = d.guess === d.item.kind.k;
+    bandWhy.innerHTML = done ? '<div class="tnote ' + (ok ? 'tnote--good' : 'tnote--bad') + '"><span class="tnote__k">' + esc(d.item.kind.k) + '</span>' + b.cm + ' cm⁻¹ in ' + esc(c.name) + (c.predicted ? ' (predicted)' : '') + ': ' + esc(b.label) + '. ' +
+      esc(b.note || ('This kind of bond absorbs from about ' + d.item.kind.lo + ' to ' + d.item.kind.hi + ' cm⁻¹.')) + '</div>' : '';
+    studioBand();
+  }
+  function bandTask(){
+    var d = drill.band; if(!d) return { kicker: 'Test yourself', title: 'Name the band', todo: 'Which bond absorbs there?' };
+    var b = d.item.c.ir[d.item.i];
+    if(d.guess === null) return { kicker: 'Test yourself', count: 'Spectrum ' + bandN, title: 'Which bond absorbs at ' + b.cm + ' cm⁻¹?', todo: 'Read where the band is and its shape: broad, sharp, strong or weak.' };
+    var ok = d.guess === d.item.kind.k;
+    return { kicker: 'Test yourself', count: 'Spectrum ' + bandN, title: ok ? 'Right.' : 'Not this time.', todo: 'It is ' + esc(d.item.kind.k) + ' (' + esc(d.item.c.name) + ').', tone: ok ? 'good' : 'bad' };
+  }
+  function studioBand(){
+    if(cur() !== 'band') return;
+    var d = drill.band; studio.task(bandTask(), 'quiz');
+    if(d.guess !== null){ var ok = d.guess === d.item.kind.k, b = d.item.c.ir[d.item.i];
+      studio.done({ tone: ok ? null : 'bad', kicker: ok ? 'Right' : 'Not this time', title: esc(d.item.kind.k) + ' at ' + b.cm + ' cm⁻¹.', text: esc(d.item.c.name) + ': ' + esc(b.label) + '. This kind absorbs from about ' + d.item.kind.lo + ' to ' + d.item.kind.hi + ' cm⁻¹.',
+        next: { label: 'Next spectrum', onClick: newBand }, links: [{ label: 'Try this one again', onClick: function(){ d.guess = null; renderBand(); } }].concat(extras('ir')) }, 'quiz');
+    } else studio.done(false, 'quiz');
+  }
+
+  /* Read the signal: the highlighted H's splitting (n neighbors give n + 1 lines), or how many signals in all. */
+  var sigRecent = [], sigN = 0, SPLITS = ['s', 'd', 't', 'q', 'quint', 'sext', 'sept'];
+  function newSig(){
+    var item = pickFrom(sigPool(), sigRecent, function(x){ return x.c.id + ':' + x.i; });
+    sigRecent.push(item.c.id + ':' + item.i); if(sigRecent.length > 30) sigRecent.shift();
+    var opts;
+    if(item.kind === 'split'){ var m = item.c.nmr[item.i].mult, at = SPLITS.indexOf(m), near = SPLITS.filter(function(x, j){ return x !== m && Math.abs(j - at) <= 3; });
+      opts = shuffle([m].concat(shuffle(near).slice(0, 3))); }
+    else { var n = item.c.nmr.length, set = [n]; [n + 1, n - 1, n + 2, n - 2].forEach(function(v){ if(v >= 1 && set.length < 4 && set.indexOf(v) < 0) set.push(v); }); opts = shuffle(set.map(String)); }
+    drill.sig = { item: item, opts: opts, guess: null };
+    sigN++;
+    renderSig();
+  }
+  function sigAnswer(d){ return d.item.kind === 'split' ? d.item.c.nmr[d.item.i].mult : String(d.item.c.nmr.length); }
+  function renderSig(){
+    var d = drill.sig; if(!d) return;
+    var c = d.item.c, map = nmrMap(c), done = d.guess !== null, keys = d.item.i >= 0 ? (map.sig[d.item.i] || []) : [];
+    var molSvg = MolR && map ? MolR.svg(Object.assign({}, map.mol), { caption: '', label: c.name, correct: keys }) : '';
+    sigStage.innerHTML = '<p class="sp2-qhead"><b>' + esc(c.name) + '</b>' + (c.predicted ? ' (predicted spectrum)' : '') + '</p><div class="sp2-qmol">' + molSvg + '</div>' +
+      (done ? '<div class="sp-chart">' + sized(nmrSpectrum, c, d.item.i >= 0 ? d.item.i : null) + '</div>' : '');
+    // the molecule at its own size or larger (a shrunk drawing put its charge signs under 11 px)
+    var sv = sigStage.querySelector('.sp2-qmol svg'); if(sv && sv.viewBox && sv.viewBox.baseVal.width){ sv.style.width = Math.max(Math.min(sv.viewBox.baseVal.width * 1.2, 420), sv.viewBox.baseVal.width) + 'px'; sv.style.maxWidth = '100%'; }
+    document.getElementById('spSigAsk').textContent = d.item.kind === 'split' ? 'How is the signal of the highlighted H split?' : 'How many ¹H NMR signals does it give?';
+    var o = document.getElementById('spSigOpts');
+    o.innerHTML = d.opts.map(function(k){ var cls = done ? (k === sigAnswer(d) ? ' sp-opt--right' : (k === d.guess ? ' sp-opt--wrong' : '')) : ''; return '<button type="button" class="tchip' + cls + '" data-k="' + esc(k) + '"' + (done ? ' disabled' : '') + '>' + esc(d.item.kind === 'split' ? (MULT_NAME[k] || k) : k) + '</button>'; }).join('');
+    o.querySelectorAll('.tchip').forEach(function(x){ x.addEventListener('click', function(){ if(d.guess !== null) return; d.guess = x.getAttribute('data-k'); renderSig(); }); });
+    var ok = d.guess === sigAnswer(d);
+    if(!done) sigWhy.innerHTML = '';
+    else if(d.item.kind === 'split'){ var s = c.nmr[d.item.i], n = SPLITS.indexOf(s.mult);
+      sigWhy.innerHTML = '<div class="tnote ' + (ok ? 'tnote--good' : 'tnote--bad') + '"><span class="tnote__k">' + esc(MULT_NAME[s.mult]) + '</span>' + esc(s.label) + ' (' + s.h + ' H, ' + s.ppm.toFixed(2) + ' ppm): ' +
+        (/OH|NH|COOH/.test(s.label) && s.mult === 's' ? 'an O–H or N–H proton exchanges between molecules faster than it can couple, so it shows as a singlet with no splitting. ' : n + ' neighboring H that are not equivalent to it, so ' + n + ' + 1 = ' + (n + 1) + ' line' + (n ? 's' : '') + '. ') + esc(s.note || '') + '</div>'; }
+    else sigWhy.innerHTML = '<div class="tnote ' + (ok ? 'tnote--good' : 'tnote--bad') + '"><span class="tnote__k">' + c.nmr.length + ' signals</span>One signal for each set of equivalent H: ' + c.nmr.map(function(s){ return esc(s.label) + ' (' + s.h + ' H)'; }).join(', ') + '. H related by symmetry, or on a freely turning CH₃, are one set.</div>';
+    studioSig();
+  }
+  function sigTask(){
+    var d = drill.sig; if(!d) return { kicker: 'Test yourself', title: 'Read the signal', todo: '' };
+    var q = d.item.kind === 'split' ? 'How is the highlighted H’s signal split?' : 'How many ¹H signals?';
+    if(d.guess === null) return { kicker: 'Test yourself', count: 'Molecule ' + sigN, title: q, todo: d.item.kind === 'split' ? 'Count the H on the neighboring atoms that are not equivalent to it: n neighbors give n + 1 lines.' : 'Group the H into sets that are equivalent by symmetry.' };
+    var ok = d.guess === sigAnswer(d);
+    return { kicker: 'Test yourself', count: 'Molecule ' + sigN, title: ok ? 'Right.' : 'Not this time.', todo: d.item.kind === 'split' ? 'A ' + esc(MULT_NAME[sigAnswer(d)]) + '.' : sigAnswer(d) + ' signals.', tone: ok ? 'good' : 'bad' };
+  }
+  function studioSig(){
+    if(cur() !== 'signal') return;
+    var d = drill.sig; studio.task(sigTask(), 'quiz');
+    if(d.guess !== null){ var ok = d.guess === sigAnswer(d);
+      studio.done({ tone: ok ? null : 'bad', kicker: ok ? 'Right' : 'Not this time', title: d.item.kind === 'split' ? 'A ' + esc(MULT_NAME[sigAnswer(d)]) + '.' : sigAnswer(d) + ' signals.', text: 'The spectrum is drawn on the picture now. Full explanation says why.',
+        next: { label: 'Next molecule', onClick: newSig }, links: [{ label: 'Try this one again', onClick: function(){ d.guess = null; renderSig(); } }].concat(extras('h-nmr')) }, 'quiz');
+    } else studio.done(false, 'quiz');
+  }
+
+  /* Degrees of unsaturation from a formula. */
+  var douRecent = [], douN = 0, DOU = null;
+  function newDou(){
+    DOU = DOU || douPool();
+    var f = pickFrom(DOU, douRecent, fText); douRecent.push(fText(f)); if(douRecent.length > 40) douRecent.shift();
+    var set = [f.u]; [f.u + 1, f.u - 1, f.u + 2, f.u + 3].forEach(function(v){ if(v >= 0 && set.length < 4 && set.indexOf(v) < 0) set.push(v); });
+    drill.dou = { f: f, opts: shuffle(set), guess: null };
+    douN++;
+    renderDou2();
+  }
+  function douMeans(u){ return u === 0 ? 'no rings and no π bonds' : u === 1 ? 'one ring or one π bond (a C=O or a C=C)' : u === 2 ? 'two π bonds, two rings, a ring and a π bond, or one triple bond' : u === 3 ? 'three rings or π bonds' : 'often a benzene ring (one ring and three C=C) and ' + (u - 4 ? (u - 4) + ' more' : 'nothing more'); }
+  function renderDou2(){
+    var d = drill.dou; if(!d) return;
+    var f = d.f, done = d.guess !== null;
+    douStage.innerHTML = '<p class="sp2-qhead">Molecular formula</p><div class="sp2-formula">' + fText(f) + '</div>';
+    var o = document.getElementById('spDouOpts');
+    o.innerHTML = d.opts.map(function(v){ var cls = done ? (v === f.u ? ' sp-opt--right' : (v === d.guess ? ' sp-opt--wrong' : '')) : ''; return '<button type="button" class="tchip' + cls + '" data-v="' + v + '"' + (done ? ' disabled' : '') + '>' + v + '</button>'; }).join('');
+    o.querySelectorAll('.tchip').forEach(function(x){ x.addEventListener('click', function(){ if(d.guess !== null) return; d.guess = +x.getAttribute('data-v'); renderDou2(); }); });
+    var ok = d.guess === f.u, X0 = f.x ? 1 : 0;
+    douWhy.innerHTML = done ? '<div class="tnote ' + (ok ? 'tnote--good' : 'tnote--bad') + '"><span class="tnote__k">' + f.u + '</span>(2C + 2 + N − H − X) / 2 = (2 × ' + f.c + ' + 2 + ' + f.n + ' − ' + f.h + ' − ' + X0 + ') / 2 = ' + f.u + '. Oxygen does not count. ' + f.u + ' means ' + douMeans(f.u) + '.</div>' : '';
+    studioDou();
+  }
+  function douTask(){
+    var d = drill.dou; if(!d) return { kicker: 'Test yourself', title: 'Degrees of unsaturation', todo: '' };
+    if(d.guess === null) return { kicker: 'Test yourself', count: 'Formula ' + douN, title: 'How many degrees of unsaturation?', todo: '(2C + 2 + N − H − X) / 2. Halogens count like H; oxygen does not count.' };
+    var ok = d.guess === d.f.u;
+    return { kicker: 'Test yourself', count: 'Formula ' + douN, title: ok ? 'Right.' : 'Not this time.', todo: fText(d.f) + ' has ' + d.f.u + '.', tone: ok ? 'good' : 'bad' };
+  }
+  function studioDou(){
+    if(cur() !== 'dou') return;
+    var d = drill.dou; studio.task(douTask(), 'quiz');
+    if(d.guess !== null){ var ok = d.guess === d.f.u;
+      studio.done({ tone: ok ? null : 'bad', kicker: ok ? 'Right' : 'Not this time', title: fText(d.f) + ': ' + d.f.u + '.', text: d.f.u + ' means ' + douMeans(d.f.u) + '.',
+        next: { label: 'Next formula', onClick: newDou }, links: [{ label: 'Try this one again', onClick: function(){ d.guess = null; renderDou2(); } }].concat(extras('naming-rings-unsaturation')) }, 'quiz');
+    } else studio.done(false, 'quiz');
   }
 
   /* The compound in the address bar, read before the first render: that
@@ -1452,7 +1635,7 @@
 
      The drawn spectrum and the peak table come from the same numbers whether
      those numbers were typed by hand or predicted, so the picture and the
-     assignments still cannot drift apart — the only thing that changes is how
+     assignments still cannot drift apart, the only thing that changes is how
      confident the numbers are, and the panel says so out loud. */
   var spBuilderApi = null;
   var spSendApi = null;
@@ -1491,6 +1674,7 @@
           compound = p;
           hlIR = null; hlNMR = null;
           renderPredict();
+          if(X) X.setCompound(p);
         }
       });
     }
@@ -1499,16 +1683,16 @@
   /* ---- Drawing the answer ------------------------------------------------
 
      Four candidates make interpretation optional. You can reach the right one
-     by ruling out three structures — "this one has no oxygen, this one would
-     have a singlet" — without ever reading the spectrum forwards, which is the
+     by ruling out three structures, "this one has no oxygen, this one would
+     have a singlet", without ever reading the spectrum forwards, which is the
      direction the exam asks for and the harder direction to learn.
 
      So the alternative is to draw it. Checking is a canonical-labelling
      comparison against the answer's own structure, which means a correct
      answer drawn a different way round, from a different atom, with the chain
      going the other direction, still counts. What it cannot do is give partial
-     credit, so a near miss says what is wrong with it — right formula, wrong
-     connectivity — rather than only "no". */
+     credit, so a near miss says what is wrong with it, right formula, wrong
+     connectivity, rather than only "no". */
   var ansBuilderApi = null;
 
   function normalizeStructure(t){
@@ -1535,7 +1719,7 @@
     }
     if(!rep.ok){
       msg.innerHTML = '<div class="tnote tnote--bad"><span class="tnote__k">Not a legal structure</span>' +
-        'Whatever the spectrum says, this one cannot exist — fix what is flagged on the canvas first.</div>';
+        'Whatever the spectrum says, this one cannot exist, fix what is flagged on the canvas first.</div>';
       return;
     }
 
@@ -1557,16 +1741,16 @@
 
     msg.innerHTML = right
       ? '<div class="tnote tnote--good"><span class="tnote__k">That is it</span>' +
-        esc(puzzle.answer.name) + '. Checked as a structure, not as a string — drawn from a different atom or with the chain ' +
+        esc(puzzle.answer.name) + '. Checked as a structure, not as a string, drawn from a different atom or with the chain ' +
         'the other way round, it still matches.</div>'
       : (sameFormula
         ? '<div class="tnote tnote--bad"><span class="tnote__k">Right formula, wrong molecule</span>' +
-          'You have ' + esc(rep.formula) + ', which is the formula the data gives — so the degrees of unsaturation and the atom ' +
+          'You have ' + esc(rep.formula) + ', which is the formula the data gives, so the degrees of unsaturation and the atom ' +
           'count are right and it is the connectivity that is off. That is what the NMR is for: go back to the integrations and ' +
           'the splitting and ask which carbon has to be next to which.</div>'
         : '<div class="tnote tnote--bad"><span class="tnote__k">Not that one</span>' +
           'You drew ' + esc(rep.formula) + '; the unknown is ' + esc(puzzle.answer.formula) + '. Start from the molecular formula ' +
-          'and the degrees of unsaturation — those two fix what you are building before any peak is read.</div>');
+          'and the degrees of unsaturation, those two fix what you are building before any peak is read.</div>');
 
     renderPuzzle();
   }
@@ -1603,18 +1787,20 @@
     }
     var hit = COMPOUNDS.filter(function(c){ return c.id === q.c; })[0];
     if(hit){ compound = hit; hlIR = null; hlNMR = null; renderPredict(); }
-    if(q.mode === 'puzzle' || q.mode === 'ref'){
+    if(kitApi){
+      // tools v2: ?c= opens Explore on that compound, ?mode=puzzle (or band, signal, dou) a part, ?mode=ref the "?" sheet
+      X.start({ c: hit ? hit.id : null });
+      if(/^(puzzle|band|signal|dou)$/.test(q.mode || '')) kitApi.go('quiz', q.mode);
+      else if(q.mode === 'ref'){ studio.open('details'); setTimeout(redrawRef, 80); }
+      if(q.build) openBuilderSheet();
+      booted = true;
+    } else if(q.mode === 'puzzle' || q.mode === 'ref'){
       var mb = document.getElementById('spMode').querySelector('[data-mode="' + q.mode + '"]');
       if(mb) mb.click();
     }
-  }
+  } else if(kitApi){ X.start({}); booted = true; }
 
-  if(ls){
-    studio.caption('Where each kind of bond and hydrogen shows up. <b>Tap a band or a zone</b> to read what it is.', 'ref');
-    if(ls.mode() === 'predict') studio.hint({ target: document.querySelector('#spIR .sp-peak'), text: 'Tap a peak' });
-  }
-
-  window.OchemSpectroscopy = { COMPOUNDS: COMPOUNDS, NMR_ATOMS: NMR_ATOMS, nmrMap: nmrMap };
+  window.OchemSpectroscopy = { LUMPED: LUMPED, NOSPLIT: NOSPLIT, COMPOUNDS: COMPOUNDS, NMR_ATOMS: NMR_ATOMS, nmrMap: nmrMap, IR_BANDS: IR_BANDS, KINDS: KINDS, kindOf: kindOf, EXTRA: EXTRA, extras: extras2, bandPool: bandPool, sigPool: sigPool, douPool: douPool, degreesOfUnsaturation: degreesOfUnsaturation, parseFormula: parseFormula };
 
   /* ---- Check yourself ---------------------------------------------------
      Two directions, because spectroscopy is learned in one and examined in
@@ -1628,7 +1814,7 @@
       intro: 'Peaks to structure, and structure to peaks.',
       make: function(recent){
         /* IR: name the group from the wavenumber. The band picked is the one
-           whose range contains it, and distractors are other real bands — a
+           whose range contains it, and distractors are other real bands, a
            made-up wrong answer teaches nothing about where things actually
            absorb. */
         if(Math.random() < 0.55){
@@ -1637,7 +1823,7 @@
           var band = pool[Math.floor(Math.random() * pool.length)];
 
           /* Only ask about a band no other band overlaps at the chosen
-             wavenumber, otherwise the question has two right answers — the
+             wavenumber, otherwise the question has two right answers, the
              carbonyl region is full of these. */
           var at = Math.round((band.lo + band.hi) / 2);
           var overlapping = IR_BANDS.filter(function(b){ return b !== band && at >= b.lo && at <= b.hi; });
@@ -1687,7 +1873,7 @@
           options: duOpts.map(function(v){
             return { id:String(v), label:String(v), correct: v === du };
           }),
-          explain: '<b>' + du + '</b>. Each degree is one ring or one pi bond — count them from the ' +
+          explain: '<b>' + du + '</b>. Each degree is one ring or one pi bond, count them from the ' +
                    'formula before you look at a single peak, because it tells you what to expect: ' +
                    'four of them almost always means a benzene ring (three C=C and the ring itself), ' +
                    'and zero means every carbon is saturated and the spectrum will be dull.'
