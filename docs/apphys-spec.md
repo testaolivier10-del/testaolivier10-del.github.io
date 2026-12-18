@@ -257,6 +257,14 @@ Owner to confirm (needs-author `tools-premium`).
     are unchanged). Brief: `docs/tools-v2-phys-motion-graphs-brief.md`; open points: `docs/apphys-needs-author.md`
     "motion-graphs-v2". The other nine trainers are unchanged.
 
+17. (2026-12-17, tools v2) **Free body diagrams rebuilt to the tools v2 standard.** `"kit2": true` on
+    free-body-diagrams; Explore is two tabs on one warehouse crate: Push the crate (the push arrow's tip; static
+    friction answers up to μs F_N = 0.50 F_N, then kinetic 0.40 F_N; the worker lets go above 6 m/s) and Draw it (the
+    student draws and names the forces, ungraded; Show the forces overlays the model's). Test yourself (the drawing
+    builder) is unchanged; its problems are deeper (wider number lists and object names, 50 to 8165 problems per
+    scene). Brief: `docs/tools-v2-phys-free-body-diagrams-brief.md`; open points: `docs/apphys-needs-author.md`
+    "free-body-diagrams-v2".
+
 ## 8. Open items for the owner
 
 - **Launch checklist: done 2026-10-13.** Migration `2026-10f-apphys.sql` applied in Supabase (live function

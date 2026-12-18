@@ -214,3 +214,15 @@ Tools v2 rebuild (`docs/tools-v2-phys-motion-graphs-brief.md`, 2026-11-24). For 
   bounces or is caught by a magnet. Keep it as an idealised stop?
 - "turns" marks where v changes sign (a hand drive needs |v| over 0.12 m/s on each side first, so a pause is not
   a turn). Fair, or should a pause followed by going back also be named?
+
+## free-body-diagrams-v2: the rebuilt free body diagrams tool (open, review)
+
+Tools v2 rebuild (`docs/tools-v2-phys-free-body-diagrams-brief.md`, 2026-12-17). For a physics teacher to confirm:
+- Wood on concrete is drawn with μs = 0.50 and μk = 0.40 ("?" says measured values vary). Engineering tables give a
+  wide range for wood on concrete; are these fair round values for a crate on a warehouse floor?
+- The worker lets go above 6 m/s, so a held push cannot accelerate the crate forever (PhET's pusher falls over at
+  its top speed). Fair, or should the push simply stay?
+- A 2.5 N detent sets a push equal to kinetic friction while the crate slides, so a steady speed can be reached by
+  hand ("?" says so). Acceptable, or misleading?
+- Test yourself now names other objects in some problems (a textbook on the table, a paint bucket on the rope, a
+  suitcase on a ramp, a puck on a spring) while the picture stays the generic shape. Acceptable?

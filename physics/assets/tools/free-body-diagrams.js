@@ -3,14 +3,10 @@
    (physics/assets/tools/math/free-body-diagrams.js); arrows come from ApPhysScene;
    the frame is ApPhysTools.modes on the Tool Studio.
 
-   Explore: eleven illustrated scenes (book on a table, bucket on a rope, sign on
-   two ropes, smooth and rough ramps, dragged crate, elevator, Atwood machine,
-   car on a curve, block on a spring, block in water). The student moves the
-   situation's sliders and sees the free-body diagram drawn to scale from the
-   object's dot, the forces added tip to tail (the net force), the acceleration,
-   and, on Run, the motion that follows. Tap a force for its readout; "Why?"
-   holds Newton's second law along each axis with numbers. Components shows
-   the tilted axes on a ramp.
+   Explore (tools v2, docs/tools-v2-phys-free-body-diagrams-brief.md): two tabs
+   on the shared kit, "Push the crate" (drag the push; friction answers, the
+   crate's motion follows) and "Draw it" (draw the forces yourself, ungraded,
+   then Show the forces). The eleven scenes are all in Test yourself.
 
    Test yourself: the student BUILDS the diagram: picks forces from a palette,
    drags each tip to aim and size it (or uses the keys / the dock's buttons),
@@ -210,321 +206,725 @@
   /* The params a scene's picture needs from a problem or the sliders. */
   function scene(sc, P, o, id){ return SC[sc](P, o || {}, id); }
 
-  /* Arrows of a solved situation, to scale, from the dot. */
-  function fbdArrows(forces, dot, sc, o){
-    o = o || {};
-    // Forces that point the same way (a hand pressing down beside gravity) would
-    // sit on top of each other: draw them side by side, a few px either side of
-    // the dot, with their labels on the outside so both read.
-    var dirKey = function(f){ return Math.round((((f.ang % 360) + 360) % 360) / 4); };
-    var groups = {}; forces.forEach(function(f, i){ if(f.mag > 1e-9){ var k = dirKey(f); (groups[k] = groups[k] || []).push(i); } });
-    return forces.map(function(f, i){
-      var L = f.mag * sc.ppN, v = pv(f.ang, L), g = f.mag > 1e-9 ? groups[dirKey(f)] : null, x0 = dot.x, y0 = dot.y, lab = '';
-      var arrowO = { cls: TY[f.type].cls + ' fb-a', label: f.sym, width: 4, head: 11 };
-      if(g && g.length > 1){
-        var j = g.indexOf(i), off = (j - (g.length - 1) / 2) * 9, u = L > 0 ? { x: v.x / L, y: v.y / L } : { x: 0, y: 1 }, nx = -u.y, ny = u.x;
-        x0 += nx * off; y0 += ny * off; arrowO.label = '';
-        // Label beyond the tip, pushed out on this arrow's side of the pair.
-        var side = off === 0 ? 1 : off / Math.abs(off), lx = x0 + v.x + u.x * 14 + nx * side * 10, ly = y0 + v.y + u.y * 14 + ny * side * 10 + 5;
-        lab = '<g class="phys-arrow ' + TY[f.type].cls + ' fb-a"><text x="' + n1(lx) + '" y="' + n1(ly) + '" text-anchor="' + (nx * side < -0.3 ? 'end' : nx * side > 0.3 ? 'start' : 'middle') + '">' + A.subText(f.sym) + '</text></g>';
+  /* ================================================================ EXPLORE (tools v2)
+     docs/tools-v2-phys-free-body-diagrams-brief.md. On the shared kit (assets/course/tool-kit2.js) through the
+     course adapter ApPhysTools.studioKit2. Two tabs, one idea: each force has an agent that touches the object (or
+     Earth), and the forces' balance decides the motion.
+       1 Push the crate. A worker pushes a wooden crate across a warehouse floor. The main control is the push
+         arrow's tip (0 to 300 N). Static friction from the floor grows to match the push up to its limit (μs F_N),
+         then the crate slides, kinetic friction drops to μk F_N, and the crate speeds up, keeps a steady speed or
+         slows down as push and friction compare. The forces are drawn from the crate's dot to one scale with
+         their type, agent and size. Quiet control: the crate's load (20, 40 or 60 kg).
+       2 Draw it. The same crate in one of four situations (at rest, pushed but stuck, pushed and sliding, pulled by
+         a rope). Drag from the dot to draw a force, pick what it is; nothing is graded. "Show the forces" lays the
+         real forces under the student's own, to the same scale.
+     Every number, word and arrow is read from the state drawn on that frame. */
+  var MU_S = 0.50, MU_K = 0.40, VMAX = 6, PMAX = 300, LOADS = [20, 40, 60], GX = 9.8;
+  var ROLE = { grav: 'grav', normal: 'norm', fs: 'fric', fk: 'fric', applied: 'push', tension: 'tens', net: 'net' };
+  var SITU = [{ value: 'rest', label: 'At rest' }, { value: 'stuck', label: 'Pushed, stuck' }, { value: 'slide', label: 'Pushed, sliding' }, { value: 'rope', label: 'Pulled by a rope' }];
+  var SITP = { rest: { m: 40, F: 0, phi: 0, mode: 'push' }, stuck: { m: 40, F: 120, phi: 0, mode: 'push' }, slide: { m: 40, F: 220, phi: 0, mode: 'push' }, rope: { m: 40, F: 200, phi: 30, mode: 'pull' } };
+  var KINDS = [{ k: 'grav', t: 'Gravity' }, { k: 'normal', t: 'Normal' }, { k: 'fric', t: 'Friction' }, { k: 'tension', t: 'Tension' }, { k: 'applied', t: 'Push' }, { k: 'net', t: 'Net force' }];
+  var FNAME = { grav: 'gravity', normal: 'normal', fs: 'static friction', fk: 'kinetic friction', applied: 'push', tension: 'tension' };
+  var KNAME = { grav: 'gravity', normal: 'normal', fric: 'friction', applied: 'push', tension: 'tension', net: 'net force' };
+  var PURPOSE = { push: 'Push harder and see when the forces stop balancing.', draw: 'Draw every force on the crate, then compare.' };
+  var CUE = { push: 'Drag to push', draw: 'Drag from the dot' };
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function now(){ return window.performance ? performance.now() : Date.now(); }
+  function r0(x){ return Math.round(x); }
+  function nN(x){ var y = Math.round(x); return (y === 0 ? 0 : y) + ' N'; }
+  function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function storeSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function svgEl(tag, cls, parent){ var e = document.createElementNS(NS, tag); if(cls) e.setAttribute('class', cls); if(parent) parent.appendChild(e); return e; }
+  function attrs(e, o){ for(var k in o) e.setAttribute(k, typeof o[k] === 'number' ? n1(o[k]) : o[k]); return e; }
+
+  /* The forces on the pushed crate (tab 1), from its state: { m, push, slide, v }. */
+  function pushForces(s){
+    var W2 = s.m * GX, N2 = W2, lim = MU_S * N2, fk = MU_K * N2, f = [];
+    f.push({ type: 'grav', sym: 'F_g', agent: 'Earth', mag: W2, ang: 270 });
+    f.push({ type: 'normal', sym: 'F_N', agent: 'floor', mag: N2, ang: 90 });
+    // (a push under half a newton, the arrow easing back to zero, is drawn as no push)
+    if(s.push >= 0.5) f.push({ type: 'applied', sym: 'F_A', agent: 'worker', mag: s.push, ang: 0 });
+    if(s.slide) f.push({ type: 'fk', sym: 'f_k', agent: 'floor', mag: fk, ang: s.v >= 0 ? 180 : 0 });
+    else if(s.push >= 0.5) f.push({ type: 'fs', sym: 'f_s', agent: 'floor', mag: Math.min(s.push, lim), ang: 180 });
+    return { forces: f, lim: lim, fk: fk, N: N2, W: W2 };
+  }
+  /* The real forces of a Draw it situation, from the model (its agent "person" is the worker drawn). */
+  function drawForces(v){
+    var p = SITP[v], res = FB.solve('crate', { m: p.m, F: p.F, phi: p.phi, mode: p.mode, mus: MU_S, muk: MU_K }, GX);
+    return { res: res, forces: res.forces.map(function(f){ return { type: f.type, sym: f.sym, agent: f.agent === 'person' ? 'worker' : f.agent, mag: f.mag, ang: f.ang }; }) };
+  }
+  function symHtml(sym){ var m = /^([A-Za-z]+)_(\w+)$/.exec(sym); return m ? m[1] + '<tspan class="fb2-sub" dy="3">' + m[2] + '</tspan><tspan dy="-3"></tspan>' : esc(sym); }
+  function symSay(sym){ return { F_g: 'F g', F_N: 'F N', F_A: 'F A', f_s: 'f s', f_k: 'f k', F_T: 'F T' }[sym] || sym; }
+
+  function explore(host, data, kit){
+    var K = window.LevlKit2, LS = null;
+    var stage = document.createElement('div'); stage.className = 'fb2';
+    var tabs = kit ? K.tabs({ label: 'Which way to explore', big: true, value: 'push', items: [{ value: 'push', label: 'Push the crate', short: 'Push' }, { value: 'draw', label: 'Draw it', short: 'Draw it' }],
+      onChange: function(v){ setTab(v, true); } }) : null;
+    if(tabs) stage.appendChild(tabs.el);
+    var head = kit ? K.head({ purpose: PURPOSE.push, how: { label: 'Show me how', onClick: function(){ startTour(true); } } }) : null;
+    if(head) stage.appendChild(head.el);
+    var box = document.createElement('div'); box.className = 'fb2-scene'; box.id = 'fb2-scene';
+    box.innerHTML = '<svg class="fb2-svg" xmlns="' + NS + '" role="img" aria-labelledby="fbx-d"><title id="fbx-d">A worker pushes a wooden crate across a warehouse floor; the forces on the crate are drawn from its dot.</title><defs></defs><g class="fb2-bg"></g><g class="fb2-mov"></g><g class="fb2-fg"></g><g class="fb2-arr"></g><g class="fb2-mine"></g><g class="fb2-pills"></g></svg>';
+    stage.appendChild(box);
+    if(tabs) tabs.el.querySelectorAll('.tk2-tab').forEach(function(b){ b.setAttribute('aria-controls', box.id); });
+    var svg = box.querySelector('svg'), gBg = svg.querySelector('.fb2-bg'), gMov = svg.querySelector('.fb2-mov'), gFg = svg.querySelector('.fb2-fg'), gArr = svg.querySelector('.fb2-arr'), gMine = svg.querySelector('.fb2-mine'), gPills = svg.querySelector('.fb2-pills'), title = svg.querySelector('title');
+    var layer = kit ? K.layer(box) : { el: document.createElement('div'), scale: function(){ return 1; } };
+    if(!kit) box.appendChild(layer.el);
+    var lines = document.createElement('div'); lines.className = 'fb2-lines';
+    var cause = kit ? K.cause({ label: 'Why' }) : { el: document.createElement('p'), set: function(){}, take: function(){}, text: function(){ return ''; } };
+    var btns = document.createElement('div'); btns.className = 'fb2-btns';
+    var showB = document.createElement('button'); showB.type = 'button'; showB.className = 'tk2-btn fb2-show'; showB.setAttribute('aria-pressed', 'false');
+    var addB = document.createElement('button'); addB.type = 'button'; addB.className = 'tk2-btn is-sm fb2-add'; addB.textContent = 'New arrow';
+    var again = document.createElement('button'); again.type = 'button'; again.className = 'tk2-btn is-sm fb2-again';
+    btns.appendChild(showB); btns.appendChild(addB); btns.appendChild(again);
+    lines.appendChild(cause.el); lines.appendChild(btns);
+    stage.appendChild(lines);
+    var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    var sayT = 0;
+    function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 80); }
+
+    var st = { tab: 'push', mode: 'explore',
+      push: { m: 40, push: 0, shown: 0, v: 0, x: 0, slide: false, letgo: 0, stopped: false, walk: 0, hands: 0 },
+      draw: { sit: 'slide', arrows: [], show: false, uid: 0, menu: null, glow: {} } };
+    var G = null, W = 0, H = 0, built = '', raf = 0, lastT = 0, H_ = {}, cue = null, tour = null;
+    function red(){ return kit ? K.reduced() : T.reduced(); }
+
+    /* ---------------------------------------------------------------- geometry */
+    function geo(w, h, phone){
+      var g = { W: w, H: h, ph: phone };
+      g.floorY = Math.round(h * 0.6);
+      g.gy = Math.round(g.floorY + (h - g.floorY) * 0.3);
+      g.cw = Math.round(clamp(w * 0.24, 108, Math.min(250, h * 0.36)));
+      g.ch = Math.round(g.cw * 0.8);
+      g.cx = Math.round(w * (phone ? 0.54 : 0.55));
+      g.D = { x: g.cx, y: g.gy - g.ch / 2 };
+      g.k = g.ch / 90;
+      var up = g.D.y - 52, down = h - g.D.y - 12, right = w - g.D.x - 48;
+      // one scale in each tab: tab 1 fits the heaviest load (588 N) and the biggest push; Draw it fits 400 N
+      g.ppN = Math.min(Math.min(up, down) / 600, right / PMAX);
+      g.ppD = Math.min(Math.min(up - 44, down) / 420, (w - g.D.x - 30) / 420);
+      g.maxL = Math.max(60, Math.min(up - 30, down, Math.max(right, 120)) - 4);
+      g.ppm = g.cw / 1.2;   // the crate is 1.2 m wide
+      return g;
+    }
+
+    /* ---------------------------------------------------------------- the drawn scene */
+    function defs(){
+      return '<linearGradient id="fb2-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="fb2-w1"/><stop offset="1" class="fb2-w2"/></linearGradient>' +
+        '<linearGradient id="fb2-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="fb2-f1"/><stop offset="1" class="fb2-f2"/></linearGradient>' +
+        '<linearGradient id="fb2-plank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="fb2-p1"/><stop offset="1" class="fb2-p2"/></linearGradient>' +
+        '<linearGradient id="fb2-vest" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="fb2-v1"/><stop offset="1" class="fb2-v2"/></linearGradient>' +
+        '<radialGradient id="fb2-shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" class="fb2-sh1"/><stop offset="1" class="fb2-sh2"/></radialGradient>';
+    }
+    /* The back wall: concrete blocks and a pallet rack that repeats along the wall (it slides past as the crate moves). */
+    function rackArt(x, g){
+      var k = g.k, top = g.floorY - 210 * k, h2 = 210 * k, w2 = 230 * k, out = '';
+      out += R(x, top, 7 * k, h2, 'fb2-rack') + R(x + w2, top, 7 * k, h2, 'fb2-rack');
+      [0.18, 0.55].forEach(function(f){ out += R(x, top + h2 * f, w2 + 7 * k, 6 * k, 'fb2-beam'); });
+      // boxes on the shelves
+      var bx = [[0.06, 0.18, 0.26, 0.2], [0.36, 0.18, 0.2, 0.15], [0.6, 0.18, 0.3, 0.23], [0.08, 0.55, 0.34, 0.26], [0.48, 0.55, 0.22, 0.18], [0.74, 0.55, 0.2, 0.3]];
+      bx.forEach(function(b, i){ var bw = b[2] * w2, bh = b[3] * h2, bxx = x + 7 * k + b[0] * w2, by = top + b[1] * h2 - bh; out += R(bxx, by, bw, bh, 'fb2-box' + (i % 2 ? ' is-b' : ''), 2) + Ln(bxx + bw * 0.5, by, bxx + bw * 0.5, by + bh * 0.45, 'fb2-tape'); });
+      return out;
+    }
+    function build(){
+      var g = G, w = g.W, h = g.H, k = g.k;
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      svg.querySelector('defs').innerHTML = defs();
+      var bg = R(0, 0, w, g.floorY, '', 0, ' fill="url(#fb2-wall)"');
+      for(var y = g.floorY - 26 * k; y > 0; y -= 26 * k) bg += Ln(0, y, w, y, 'fb2-joint');
+      bg += R(0, g.floorY - 16 * k, w, 16 * k, 'fb2-kick');
+      bg += R(0, g.floorY, w, h - g.floorY, '', 0, ' fill="url(#fb2-floor)"') + Ln(0, g.floorY, w, g.floorY, 'fb2-fedge');
+      gBg.innerHTML = bg;
+      // what slides past: the racks (slower, far) and the floor's joints and the safety stripe (with the floor)
+      gMov.innerHTML = '<g class="fb2-racks"></g><g class="fb2-joints"></g><g class="fb2-stripe"></g>';
+      var racks = '', step = 300 * k;
+      for(var x = -step; x < w + 2 * step; x += step) racks += rackArt(x, g);
+      gMov.querySelector('.fb2-racks').innerHTML = racks;
+      var jn = '', js = 1.5 * g.ppm;
+      for(x = -js; x < w + 2 * js; x += js) jn += '<path class="fb2-fj" d="M' + n1(x) + ' ' + g.floorY + ' L' + n1(x - (h - g.floorY) * 0.35) + ' ' + h + '"/>';
+      gMov.querySelector('.fb2-joints').innerHTML = jn;
+      var sy = g.gy + (h - g.gy) * 0.45, str = '';
+      for(x = -js; x < w + 2 * js; x += js / 2) str += R(x, sy, js / 4, Math.max(5, 7 * k), 'fb2-stripe-d', 1);
+      gMov.querySelector('.fb2-stripe').innerHTML = str;
+      gMov.__step = { rack: step, joint: js };
+      // the crate, the worker and the rope (moved by paint)
+      gFg.innerHTML = '<ellipse class="fb2-shadow" fill="url(#fb2-shadow)"/><g class="fb2-worker"></g><g class="fb2-rope"></g><g class="fb2-crate"></g><g class="fb2-vel"></g><text class="fb2-floor-t"></text>';
+      gFg.querySelector('.fb2-crate').innerHTML = crateArt(g);
+      var ft = gFg.querySelector('.fb2-floor-t'); ft.textContent = 'Concrete floor'; attrs(ft, { x: 10, y: h - 10 });
+      gFg.querySelector('.fb2-worker').innerHTML = workerArt(g);
+      gArr.innerHTML = ''; gPills.innerHTML = ''; gMine.innerHTML = '';
+      arrows = {}; pills = {};
+    }
+    function crateArt(g){
+      var w2 = g.cw, h2 = g.ch, x = -w2 / 2, y = -h2, k = g.k, out = '';
+      out += R(x, y, w2, h2, 'fb2-cr', 3, ' fill="url(#fb2-plank)"');
+      for(var i = 1; i < 4; i++) out += Ln(x + 4, y + h2 * i / 4, x + w2 - 4, y + h2 * i / 4, 'fb2-seam');
+      out += R(x, y, 11 * k, h2, 'fb2-post') + R(x + w2 - 11 * k, y, 11 * k, h2, 'fb2-post') + R(x, y, w2, 10 * k, 'fb2-post') + R(x, y + h2 - 10 * k, w2, 10 * k, 'fb2-post');
+      out += '<path class="fb2-brace" d="M' + n1(x + 13 * k) + ' ' + n1(y + h2 - 13 * k) + ' L' + n1(x + w2 - 13 * k) + ' ' + n1(y + 13 * k) + '"/>';
+      [[x + 5 * k, y + 5 * k], [x + w2 - 5 * k, y + 5 * k], [x + 5 * k, y + h2 - 5 * k], [x + w2 - 5 * k, y + h2 - 5 * k]].forEach(function(p){ out += '<circle class="fb2-nail" cx="' + n1(p[0]) + '" cy="' + n1(p[1]) + '" r="' + n1(1.8 * k) + '"/>'; });
+      out += '<text class="fb2-stencil" x="' + n1(x + w2 * 0.27) + '" y="' + n1(y + h2 * 0.36) + '" text-anchor="middle"></text>';
+      return out;
+    }
+    /* A warehouse worker (hard hat, high-visibility vest, gloves), drawn in meters from his hands at (hx, hy):
+       'push' faces right and leans into the crate; 'pull' faces left and leans back on the rope. walk: stride phase. */
+    function workerArt(){
+      return '<path class="fb2-leg fb2-leg-b"/><path class="fb2-leg fb2-leg-f"/><path class="fb2-boot fb2-boot-b"/><path class="fb2-boot fb2-boot-f"/>' +
+        '<path class="fb2-arm fb2-arm-b"/><path class="fb2-torso"/><path class="fb2-vestp" fill="url(#fb2-vest)"/><path class="fb2-vstrip"/><path class="fb2-arm"/>' +
+        '<circle class="fb2-head"/><path class="fb2-hat"/><rect class="fb2-glove"/>';
+    }
+    function paintWorker(el, hx, hy, u, walk, mode){
+      var s = mode === 'pull' ? -1 : 1, P = function(q){ return n1(hx + s * q[0] * u) + ' ' + n1(hy - q[1] * u); };
+      var gY = -(G.gy - hy) / u, sw = Math.sin(walk) * 0.16, lf = Math.max(0, Math.cos(walk)) * 0.05, lb = Math.max(0, -Math.cos(walk)) * 0.05;
+      var J = mode === 'pull' ? { sh: [-0.30, 0.28], hd: [-0.40, 0.48], hip: [-0.50, -0.22], fF: [-0.12, gY], fB: [-0.66, gY], kF: [-0.26, (gY - 0.22) / 2], kB: [-0.62, (gY - 0.22) / 2] }
+        : { sh: [-0.42, 0.58], hd: [-0.30, 0.78], hip: [-0.82, 0.30], fF: [-0.62 + sw, gY + lf], fB: [-1.18 - sw, gY + lb], kF: [-0.62 + sw * 0.5, 0.30 + (gY - 0.30) * 0.5 + 0.06], kB: [-1.02 - sw * 0.5, 0.30 + (gY - 0.30) * 0.5] };
+      var q = function(sel){ return el.querySelector(sel); }, lw = n1(0.12 * u), aw = n1(0.095 * u);
+      q('.fb2-leg-f').setAttribute('d', 'M' + P(J.hip) + ' L' + P(J.kF) + ' L' + P([J.fF[0], J.fF[1] + 0.06])); q('.fb2-leg-f').setAttribute('stroke-width', lw);
+      q('.fb2-leg-b').setAttribute('d', 'M' + P(J.hip) + ' L' + P(J.kB) + ' L' + P([J.fB[0], J.fB[1] + 0.06])); q('.fb2-leg-b').setAttribute('stroke-width', lw);
+      [['.fb2-boot-f', J.fF], ['.fb2-boot-b', J.fB]].forEach(function(b){ var f = b[1]; q(b[0]).setAttribute('d', 'M' + P([f[0] - 0.07, f[1] + 0.07]) + ' L' + P([f[0] + 0.12, f[1] + 0.06]) + ' L' + P([f[0] + 0.15, f[1]]) + ' L' + P([f[0] - 0.08, f[1]]) + ' Z'); });
+      var ax = J.sh[0] - J.hip[0], ay = J.sh[1] - J.hip[1], L = Math.hypot(ax, ay), nx = -ay / L * 0.15, ny = ax / L * 0.15;
+      q('.fb2-torso').setAttribute('d', 'M' + P([J.sh[0] + nx, J.sh[1] + ny]) + ' L' + P([J.sh[0] - nx, J.sh[1] - ny]) + ' L' + P([J.hip[0] - nx * 0.9, J.hip[1] - ny * 0.9]) + ' L' + P([J.hip[0] + nx * 0.9, J.hip[1] + ny * 0.9]) + ' Z');
+      q('.fb2-vestp').setAttribute('d', 'M' + P([J.sh[0] + nx * 0.62 - ax * 0.16, J.sh[1] + ny * 0.62 - ay * 0.16]) + ' L' + P([J.sh[0] - nx * 0.62 - ax * 0.16, J.sh[1] - ny * 0.62 - ay * 0.16]) + ' L' + P([J.hip[0] - nx * 0.7 + ax * 0.12, J.hip[1] - ny * 0.7 + ay * 0.12]) + ' L' + P([J.hip[0] + nx * 0.7 + ax * 0.12, J.hip[1] + ny * 0.7 + ay * 0.12]) + ' Z');
+      var mid = [J.hip[0] + ax * 0.45, J.hip[1] + ay * 0.45];
+      q('.fb2-vstrip').setAttribute('d', 'M' + P([mid[0] + nx * 0.8, mid[1] + ny * 0.8]) + ' L' + P([mid[0] - nx * 0.8, mid[1] - ny * 0.8])); q('.fb2-vstrip').setAttribute('stroke-width', n1(0.04 * u));
+      var el2 = [(J.sh[0]) / 2 - 0.02, J.sh[1] / 2 - 0.08];
+      q('.fb2-arm').setAttribute('d', 'M' + P(J.sh) + ' Q' + P(el2) + ' ' + P([-0.05, 0])); q('.fb2-arm').setAttribute('stroke-width', aw);
+      q('.fb2-arm-b').setAttribute('d', 'M' + P([J.sh[0] - 0.04, J.sh[1] - 0.02]) + ' Q' + P([el2[0] - 0.06, el2[1] - 0.04]) + ' ' + P([-0.08, -0.06])); q('.fb2-arm-b').setAttribute('stroke-width', aw);
+      var gx = hx + s * -0.09 * u, gw = 0.1 * u;
+      attrs(q('.fb2-glove'), { x: s > 0 ? gx : gx - gw, y: hy - 0.06 * u, width: gw, height: 0.14 * u, rx: 0.03 * u });
+      attrs(q('.fb2-head'), { cx: hx + s * J.hd[0] * u, cy: hy - J.hd[1] * u, r: 0.105 * u });
+      var hd = J.hd;
+      q('.fb2-hat').setAttribute('d', 'M' + P([hd[0] - 0.12, hd[1] + 0.03]) + ' Q' + P([hd[0], hd[1] + 0.2]) + ' ' + P([hd[0] + 0.12, hd[1] + 0.03]) + ' L' + P([hd[0] + 0.16, hd[1] + 0.02]) + ' L' + P([hd[0] - 0.13, hd[1] + 0.02]) + ' Z');
+    }
+
+    /* ---------------------------------------------------------------- arrows and pills */
+    var arrows = {}, pills = {};
+    function arrowNode(key, cls, parent){
+      if(arrows[key]) return arrows[key];
+      var g2 = svgEl('g', 'fb2-a ' + cls, parent || gArr);
+      svgEl('line', 'fb2-a-sh', g2); svgEl('polygon', 'fb2-a-hd', g2);
+      arrows[key] = g2; return g2;
+    }
+    function setArrow(g2, x, y, ang, L, w, hw){
+      var r = ang * Math.PI / 180, ux = Math.cos(r), uy = -Math.sin(r), hd = Math.min(hw || w * 3.6, L * 0.55), bx = x + ux * (L - hd), by = y + uy * (L - hd), px = -uy * hd * 0.58, py = ux * hd * 0.58;
+      var ln = g2.firstChild, pg = g2.lastChild;
+      if(hw){ px = -uy * hd * 0.8; py = ux * hd * 0.8; }
+      g2.style.display = L < 0.05 ? 'none' : '';
+      attrs(ln, { x1: x, y1: y, x2: bx, y2: by, 'stroke-width': w });
+      pg.setAttribute('points', n1(x + ux * L) + ',' + n1(y + uy * L) + ' ' + n1(bx + px) + ',' + n1(by + py) + ' ' + n1(bx - px) + ',' + n1(by - py));
+      g2.setAttribute('data-len', n1(L)); g2.setAttribute('data-ang', n1(ang));
+    }
+    /* A pill: two lines, "F_A = 120 N" and "worker on crate" (or a hint in its place). Returns its box. */
+    function pillNode(key, role){
+      if(pills[key]) return pills[key];
+      var g2 = svgEl('g', 'fb2-pill is-' + role, gPills);
+      svgEl('rect', 'fb2-pill-bg', g2); svgEl('text', 'fb2-pill-a', g2); svgEl('text', 'fb2-pill-b', g2);
+      pills[key] = g2; return g2;
+    }
+    function setPill(g2, a, b, place){
+      var ta = g2.childNodes[1], tb = g2.childNodes[2];
+      if(g2.__a !== a){ ta.innerHTML = a; g2.__a = a; g2.__w = 0; }
+      if(g2.__b !== b){ tb.textContent = b; g2.__b = b; g2.__w = 0; }
+      if(!g2.__w){ var wa = 0, wb = 0; try{ wa = ta.getComputedTextLength(); wb = tb.getComputedTextLength(); }catch(e){} g2.__w = Math.max(wa, wb) + 16; }
+      var w2 = g2.__w, h2 = b ? 36 : 22, p = place(w2, h2);
+      var x = clamp(p[0], 4, G.W - w2 - 4), y = clamp(p[1], 4, G.H - h2 - 4);
+      attrs(g2.firstChild, { x: x, y: y, width: w2, height: h2, rx: 7 });
+      attrs(ta, { x: x + 8, y: y + 15 }); attrs(tb, { x: x + 8, y: y + 30 });
+      g2.style.display = '';
+      return { x: x, y: y, w: w2, h: h2 };
+    }
+    function hideUnused(map, keep){ Object.keys(map).forEach(function(k){ if(!keep[k]) map[k].style.display = 'none'; }); }
+
+    /* ---------------------------------------------------------------- tab 1: the push */
+    function stepPush(dt){
+      var s = st.push, f = pushForces(s);
+      // the push arrow eases to the chosen push (the drawn push is what acts)
+      var tgt = s.push;
+      if(Math.abs(s.shown - tgt) > 0.05) s.shown += (tgt - s.shown) * Math.min(1, dt * 14); else s.shown = tgt;
+      var P = s.shown;
+      if(!s.slide){
+        if(P > f.lim + 1e-9){ s.slide = true; s.stopped = false; }
+        else s.v = 0;
       }
-      return '<g class="fb-f' + (o.sel === i ? ' is-sel' : '') + '"' + (o.tap ? ' data-f="' + i + '" tabindex="0" role="button" aria-label="' + esc(plain(sub(f.sym)) + ', ' + f.agent + ' on ' + (o.obj || 'object') + ': ' + f3(f.mag) + ' newtons, ' + dirText(f.ang)) + '"' : '') + '>' +
-        (o.tap ? Ln(x0, y0, x0 + v.x, y0 + v.y, 'fb-hit') : '') + A.arrow(x0, y0, v.x, v.y, arrowO) + lab + '</g>';
-    }).join('') + '<circle class="fb-dot" cx="' + n1(dot.x) + '" cy="' + n1(dot.y) + '" r="4.5"/>';
-  }
-  /* Forces tip to tail, and the dashed ΣF from start to end: the net force,
-     shown beside the picture (never on the FBD itself). */
-  function sumInset(forces, at, title){
-    var pts = [{ x: 0, y: 0 }], s = { x: 0, y: 0 };
-    forces.forEach(function(f){ s = { x: s.x + f.mag * Math.cos(rad(f.ang)), y: s.y + f.mag * Math.sin(rad(f.ang)) }; pts.push(s); });
-    var mx = Math.max.apply(null, forces.map(function(f){ return f.mag; }).concat([1e-9]));
-    var xs = pts.map(function(p){ return p.x; }), ys = pts.map(function(p){ return p.y; });
-    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
-    var k = Math.min(72 / Math.max(x1 - x0, 1e-9), 64 / Math.max(y1 - y0, 1e-9), 60 / mx);
-    var bx = at.x + 49 - (x0 + x1) / 2 * k, by = at.y + 62 + (y0 + y1) / 2 * k;
-    var out = R(at.x, at.y, 98, 118, 'fb-inset', 10) + Tx(at.x + 49, at.y + 18, title || 'Tip to tail', 'fb-t fb-t-s', 'middle');
-    // A force straight back along the one before it is nudged sideways so both stay visible.
-    var off = 0;
-    forces.forEach(function(f, i){ var a = pts[i], b = pts[i + 1], back = i > 0 && FB.adiff(f.ang, forces[i - 1].ang) > 179;
-      off = back ? (off ? 0 : 7) : off; var ox = off * Math.sin(rad(f.ang)), oy = off * Math.cos(rad(f.ang));
-      out += A.arrow(bx + a.x * k + ox, by - a.y * k + oy, (b.x - a.x) * k, -(b.y - a.y) * k, { cls: TY[f.type].cls, width: 2.4, head: 7 }); });
-    var net = pts[pts.length - 1], tiny = Math.sqrt(net.x * net.x + net.y * net.y) < 1e-6 * mx + 1e-9;
-    if(tiny) out += Tx(at.x + 49, at.y + 111, 'ΣF = 0', 'fb-t fb-net-t', 'middle');
-    else out += A.arrow(bx, by, net.x * k, -net.y * k, { cls: 'net', width: 2.4, head: 8, dashed: true }) + Tx(at.x + 49, at.y + 111, 'ΣF dashed', 'fb-t fb-t-s', 'middle');
-    return out;
-  }
-  function scaleBar(sc, x, y){ return Ln(x, y, x + 50, y, 'fb-scale') + Ln(x, y - 4, x, y + 4, 'fb-scale') + Ln(x + 50, y - 4, x + 50, y + 4, 'fb-scale') + Tx(x + 56, y + 4, '= ' + M.fmt(sc.per50, 2) + ' N', 'fb-t'); }
-  /* Component view: axes through the dot (tilted on a ramp) and the dashed
-     components of every force that is not along one of them. */
-  function components(res, dot, sc){
-    var a0 = res.axis.tilt ? -res.axis.tilt : 0, out = '';
-    [a0, a0 + 90].forEach(function(ax){ var v = pv(ax, 130); out += Ln(dot.x - v.x, dot.y - v.y, dot.x + v.x, dot.y + v.y, 'fb-axis'); });
-    res.forces.forEach(function(f){
-      [a0, a0 + 90].forEach(function(ax){
-        var c = f.mag * Math.cos(rad(f.ang - ax)), d = FB.adiff(f.ang, ax);
-        if(Math.abs(c) < 1e-6 * f.mag || d < 0.5 || d > 179.5) return;
-        var v = pv(ax, c * sc.ppN);
-        out += A.arrow(dot.x, dot.y, v.x, v.y, { cls: TY[f.type].cls + ' fb-comp', width: 2, head: 7, dashed: true });
+      if(s.slide){
+        var a = (P - f.fk) / s.m;
+        s.v += a * dt;
+        if(s.v <= 0){ s.v = 0; s.slide = false; s.stopped = true; take(); }
+        if(s.v > VMAX){ s.v = VMAX; s.letgo = now(); s.push = 0; if(H_.push) H_.push.value(0, false); }
+      }
+      s.x += s.v * dt;
+      if(s.v > 0) s.walk += s.v * dt * 3.2;
+      var hTgt = P > 0.5 ? 0 : 1;
+      s.hands += (hTgt - s.hands) * Math.min(1, dt * 8);
+      if(Math.abs(s.hands - hTgt) < 0.01) s.hands = hTgt;
+    }
+    function pushBusy(){ var s = st.push; return s.slide || Math.abs(s.shown - s.push) > 0.05 || (s.hands !== 0 && s.hands !== 1); }
+    function paintPush(){
+      var g = G, s = st.push, f = pushForces({ m: s.m, push: s.shown, slide: s.slide, v: s.v }), k = g.k;
+      // the floor and the racks slide past (the camera follows the crate)
+      var off = red() ? 0 : s.x * g.ppm, st2 = gMov.__step;
+      gMov.querySelector('.fb2-joints').setAttribute('transform', 'translate(' + n1(-(off % st2.joint)) + ' 0)');
+      gMov.querySelector('.fb2-stripe').setAttribute('transform', 'translate(' + n1(-(off % st2.joint)) + ' 0)');
+      gMov.querySelector('.fb2-racks').setAttribute('transform', 'translate(' + n1(-((off * 0.35) % st2.rack)) + ' 0)');
+      var cr = gFg.querySelector('.fb2-crate'); cr.setAttribute('transform', 'translate(' + n1(g.cx) + ' ' + n1(g.gy) + ')');
+      cr.querySelector('.fb2-stencil').textContent = s.m + ' kg';
+      attrs(gFg.querySelector('.fb2-shadow'), { cx: g.cx, cy: g.gy + 2, rx: g.cw * 0.6, ry: 6 * k });
+      var wk = gFg.querySelector('.fb2-worker'); wk.style.display = '';
+      paintWorker(wk, g.cx - g.cw / 2 - s.hands * 0.08 * g.ppm, g.gy - 0.55 * g.ppm, g.ppm, red() ? 0 : s.walk, 'push');
+      gFg.querySelector('.fb2-rope').innerHTML = '';
+      // the forces, from the dot, to one scale
+      var keep = {}, kp = {}, D = g.D, pp = g.ppN, w = Math.max(3, 4 * Math.min(k, 1.3));
+      var boxes = [];
+      f.forces.forEach(function(q){
+        var key = q.type === 'fs' || q.type === 'fk' ? 'fric' : q.type, L = q.mag * pp;
+        var a2 = arrowNode(key, 'f-' + ROLE[q.type]); setArrow(a2, D.x, D.y, q.ang, L, w); keep[key] = 1;
+        a2.setAttribute('data-mag', q.mag.toFixed(3)); a2.setAttribute('data-sym', q.sym);
+        var pl = pillNode(key, ROLE[q.type]); kp[key] = 1;
+        var tip = [D.x + Math.cos(q.ang * Math.PI / 180) * L, D.y - Math.sin(q.ang * Math.PI / 180) * L];
+        boxes.push(setPill(pl, symHtml(q.sym) + ' = ' + nN(q.mag), q.agent + ' on crate', function(pw, ph){
+          if(key === 'normal') return [D.x - pw - 10, Math.min(tip[1] - ph / 2, D.y - ph - 12)];
+          if(key === 'grav') return [D.x + 10, Math.max(D.y + 26, tip[1] - ph)];
+          if(key === 'applied') return [Math.max(D.x + 10, tip[0] - pw), D.y - ph - 18];
+          return [Math.min(D.x - pw - 10, tip[0]), D.y + 14];
+        }));
+        pl.setAttribute('data-k', key);
       });
-    });
-    return out;
-  }
+      hideUnused(arrows, keep); hideUnused(pills, kp); dot();
+      // the velocity: beside the crate, not on the diagram
+      gFg.querySelector('.fb2-vel').style.display = 'none';
+      var spd = layer.el.querySelector('.fb2-spd');
+      if(spd){ var tx = T.F(s.v, 1); if(spd.__t !== tx){ spd.querySelector('.fb2-spd-n').textContent = 'v = ' + tx + ' m/s'; spd.__t = tx; }
+        var va = spd.querySelector('.fb2-spd-a'); va.style.width = n1(s.v > 0.005 ? 10 + 46 * clamp(s.v / VMAX, 0, 1) : 0) + 'px'; va.hidden = !(s.v > 0.005); }
+      title.textContent = 'A worker pushes a ' + s.m + ' kilogram crate. Forces on the crate: ' + f.forces.map(function(q){ return symSay(q.sym) + ' ' + nN(q.mag) + ' from the ' + q.agent; }).join(', ') + '. Speed ' + T.F(s.v, 1) + ' meters per second.';
+    }
+    function dot(){
+      var d = gArr.querySelector('.fb2-dot');
+      if(!d) d = svgEl('circle', 'fb2-dot');
+      gArr.appendChild(d);
+      attrs(d, { cx: G.D.x, cy: G.D.y, r: 5.5 });
+    }
 
-  /* ------------------------------------------------------------ explore */
-  var DEF = {
-    table: { m: 1.5, push: 0 }, hang1: { m: 3, a: 0 }, hang2: { m: 4, al: 40, be: 40 }, incline: { m: 2, th: 30 },
-    rough: { m: 2, th: 25, mus: 0.6, muk: 0.4, start: 'rest' }, crate: { m: 20, F: 120, phi: 25, mode: 'pull', mus: 0.5, muk: 0.35 },
-    elevator: { m: 60, a: 0, v: 'rest' }, atwood: { m1: 2, m2: 3, which: 1 }, car: { m: 1200, v: 12, r: 50, mus: 0.7 },
-    spring: { m: 1, k: 100, x: 0.15 }, water: { rho: 600, V: 0.001, held: false }
-  };
-  function sl(key, label, min, max, step, unit, d){ return { key: key, label: label, min: min, max: max, step: step, unit: unit, d: d }; }
-  function ch(key, label, opts){ return { key: key, label: label, opts: opts }; }
-  var CTL = {
-    table: { main: [sl('push', 'Hand pressing down', 0, 20, 1, 'N', 0)], more: [sl('m', 'Mass of the book', 0.5, 5, 0.1, 'kg', 1)] },
-    hang1: { main: [sl('a', 'Acceleration (up is +)', -5, 5, 0.5, 'm/s²', 1)], more: [sl('m', 'Mass of the bucket', 0.5, 10, 0.5, 'kg', 1)] },
-    hang2: { main: [sl('al', 'Left rope angle α', 15, 75, 5, '°', 0), sl('be', 'Right rope angle β', 15, 75, 5, '°', 0)], more: [sl('m', 'Mass of the sign', 1, 10, 0.5, 'kg', 1)] },
-    incline: { main: [sl('th', 'Ramp angle θ', 0, 60, 1, '°', 0)], more: [sl('m', 'Mass of the block', 0.5, 5, 0.5, 'kg', 1)] },
-    rough: { main: [sl('th', 'Ramp angle θ', 0, 60, 1, '°', 0), sl('mus', 'Static friction μs', 0, 1, 0.05, '', 2)],
-      more: [ch('start', 'At the start', [['rest', 'Released from rest'], ['up', 'Shoved up the ramp at 3 m/s']]), sl('muk', 'Kinetic friction μk (at most μs)', 0, 1, 0.05, '', 2), sl('m', 'Mass of the block', 0.5, 5, 0.5, 'kg', 1)] },
-    crate: { main: [sl('F', 'Force on the crate', 0, 300, 5, 'N', 0), sl('phi', 'Angle φ from the horizontal', 0, 60, 5, '°', 0)],
-      more: [ch('mode', 'How', [['pull', 'A rope pulls (φ above the horizontal)'], ['push', 'A person pushes (φ below the horizontal)']]), sl('mus', 'Static friction μs', 0, 1, 0.05, '', 2), sl('muk', 'Kinetic friction μk (at most μs)', 0, 1, 0.05, '', 2), sl('m', 'Mass of the crate', 5, 50, 5, 'kg', 0)] },
-    elevator: { main: [sl('a', 'Elevator acceleration (up is +)', -5, 5, 0.5, 'm/s²', 1)], more: [ch('v', 'At the start the elevator is', [['rest', 'at rest'], ['up', 'moving up at 2 m/s'], ['down', 'moving down at 2 m/s']]), sl('m', 'Mass of the person', 30, 100, 5, 'kg', 0)] },
-    atwood: { main: [sl('m1', 'Left block m₁', 0.5, 5, 0.5, 'kg', 1), sl('m2', 'Right block m₂', 0.5, 5, 0.5, 'kg', 1)], more: [ch('which', 'Diagram of', [['1', 'the left block (m₁)'], ['2', 'the right block (m₂)']])] },
-    car: { main: [sl('v', 'Speed', 0, 30, 1, 'm/s', 0)], more: [sl('r', 'Radius of the curve', 20, 150, 5, 'm', 0), sl('mus', 'Static friction μs', 0.1, 1, 0.05, '', 2), sl('m', 'Mass of the car', 800, 2000, 100, 'kg', 0)] },
-    spring: { main: [sl('x', 'Stretch x (− is compressed)', -0.25, 0.25, 0.01, 'm', 2)], more: [sl('k', 'Spring constant k', 20, 300, 10, 'N/m', 0), sl('m', 'Mass of the block', 0.5, 5, 0.5, 'kg', 1)] },
-    water: { main: [sl('rho', 'Density of the object', 200, 3000, 50, 'kg/m³', 0)], more: [sl('VL', 'Volume', 0.5, 2, 0.1, 'L', 1), ch('held', 'Under water, a dense object', [['0', 'is let go (it sinks)'], ['1', 'hangs from a string']])] }
-  };
-
-  function explore(host, data){
-    var scenes = FB.ORDER.filter(function(s){ return (data.contexts || []).some(function(c){ return (c.scenes || []).indexOf(s) > -1; }); });
-    if(!scenes.length) scenes = ['table'];
-    var sc = scenes[0], P = {}, LS = null, comps = false, run = null, motion = { t: 0 }, sel = -1, start = null;
-    scenes.forEach(function(s){ P[s] = Object.assign({}, DEF[s]); });
-    host.innerHTML = '<section class="bt-problem fb-ex" aria-labelledby="fbx-title"><h2 id="fbx-title" class="sr-only">Explore the forces</h2>' +
-      '<div class="fb-stage"><svg class="phys-scene fb-svg" viewBox="0 0 ' + W + ' ' + H + '" role="group" aria-labelledby="fbx-d"><title id="fbx-d">Free-body diagram scene</title><g class="fb-root"></g></svg></div>' +
-      '<p class="sr-only fb-live" aria-live="polite"></p>' +
-      '<div class="fb-dock"><div class="fb-pick"></div><div class="fb-main"></div><div class="bt-buttons fb-btns"><button type="button" class="bt-btn fb-run" aria-pressed="false">▶ Run</button><button type="button" class="bt-btn fb-comp-b" aria-pressed="false">Components</button></div></div>' +
-      '<div class="fb-why"></div><div class="fb-nums"></div>' +
-      T.moreHtml('<div class="fb-more"></div>', 'mass, friction and other settings') + '</section>';
-    var q = function(s){ return host.querySelector(s) || (LS ? LS.root.querySelector(s) : null); };
-    var svg = q('.fb-svg'), root = q('.fb-root'), live = T.announcer(q('.fb-live')), title = q('#fbx-d');
-    var pickSel = T.choiceSelect({ label: 'Scene', options: scenes.map(function(s){ return { value: s, label: FB.SCENES[s].name }; }), value: sc, onChange: function(v){ stop(true); sc = v; sel = -1; controls(); draw(); } });
-    q('.fb-pick').appendChild(pickSel.el);
-    T.stdPicker(pickSel, { label: 'Scene', mode: 'explore' });
-    start = T.cue('Drag a slider and watch the forces change. Then press Run.');
-    q('.fb-main').appendChild(start.el);
-    var runB = q('.fb-run'), compB = q('.fb-comp-b');
-    runB.addEventListener('click', function(){ if(run && run.running()) stop(true); else if(motion.t > 0) { stop(true); draw(); } else go(); });
-    compB.addEventListener('click', function(){ comps = !comps; compB.setAttribute('aria-pressed', String(comps)); draw(); });
-    svg.addEventListener('click', function(e){
-      var b = e.target.closest('[data-blk]');
-      if(b && sc === 'atwood'){ P.atwood.which = +b.getAttribute('data-blk'); stop(true); controls(); draw(); return; }
-      var f = e.target.closest('[data-f]');
-      sel = f ? +f.getAttribute('data-f') : -1; draw(); if(f) tell();
-    });
-    svg.addEventListener('keydown', function(e){ var f = e.target.closest('[data-f]'); if(f && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); sel = +f.getAttribute('data-f'); draw(); tell(); var n = root.querySelector('[data-f="' + sel + '"]'); if(n) n.focus(); } });
-
-    function controls(){
-      var main = q('.fb-main'), more = q('.fb-more');
-      Array.prototype.slice.call(main.children).forEach(function(c){ if(c !== start.el) c.remove(); });
-      more.innerHTML = '';
-      function make(spec, host2){
-        var p = P[sc];
-        if(spec.opts){
-          var c = T.choiceSelect({ label: spec.label, options: spec.opts.map(function(o){ return { value: o[0], label: o[1] }; }), value: String(spec.key === 'held' ? (p.held ? 1 : 0) : p[spec.key]),
-            onChange: function(v){ stop(true); p[spec.key] = spec.key === 'held' ? v === '1' : spec.key === 'which' ? +v : v; draw(); } });
-          host2.appendChild(c.el); return;
+    /* ---------------------------------------------------------------- tab 2: draw it */
+    function sitHas(kind){
+      var fs = drawForces(st.draw.sit).forces;
+      if(kind === 'fric') return fs.filter(function(f){ return f.type === 'fs' || f.type === 'fk'; })[0] || null;
+      return fs.filter(function(f){ return f.type === kind; })[0] || null;
+    }
+    function hintOf(a){
+      if(!a.kind) return { a: 'Tap to say', b: 'which force', role: 'none' };
+      if(a.kind === 'net') return { a: 'Net force', b: 'not a force: no agent', role: 'warn' };
+      var twin = st.draw.arrows.filter(function(o){ return o.kind === a.kind; });
+      var real = sitHas(a.kind);
+      if(!real){
+        var why = { fric: st.draw.sit === 'rest' ? 'nothing tries to slide it' : 'no friction here', tension: 'no rope here', applied: st.draw.sit === 'rope' ? 'the rope pulls, not a push' : 'nobody pushes', normal: 'no surface pushes', grav: 'Earth always pulls' }[a.kind];
+        return { a: KINDS.filter(function(x){ return x.k === a.kind; })[0].t, b: why, role: 'warn' };
+      }
+      if(twin.length > 1 && twin[0] !== a) return { a: symHtml(real.sym) + ' twice?', b: 'one ' + real.agent + ' pushes once', role: 'warn' };
+      return { a: symHtml(real.sym), b: real.agent + ' on crate', role: ROLE[real.type] };
+    }
+    function drawGeo(a){ var r = a.ang * Math.PI / 180; return [G.D.x + Math.cos(r) * a.len, G.D.y - Math.sin(r) * a.len]; }
+    function paintDraw(){
+      var g = G, s = st.draw, k = g.k, p = SITP[s.sit], D = g.D;
+      ['.fb2-joints', '.fb2-stripe', '.fb2-racks'].forEach(function(c){ gMov.querySelector(c).removeAttribute('transform'); });
+      var cr = gFg.querySelector('.fb2-crate'); cr.setAttribute('transform', 'translate(' + n1(g.cx) + ' ' + n1(g.gy) + ')');
+      cr.querySelector('.fb2-stencil').textContent = p.m + ' kg';
+      attrs(gFg.querySelector('.fb2-shadow'), { cx: g.cx, cy: g.gy + 2, rx: g.cw * 0.6, ry: 6 * k });
+      var wk = gFg.querySelector('.fb2-worker'), rope = gFg.querySelector('.fb2-rope');
+      if(s.sit === 'stuck' || s.sit === 'slide'){ wk.style.display = ''; paintWorker(wk, g.cx - g.cw / 2, g.gy - 0.55 * g.ppm, g.ppm, s.sit === 'slide' ? 0.9 : 0, 'push'); rope.innerHTML = ''; }
+      else if(s.sit === 'rope'){
+        var ax = g.cx + g.cw / 2, ay = D.y, Lr = Math.min((g.W - ax - 16) / Math.cos(Math.PI / 6), 1.0 * g.ppm), ex = ax + Lr * Math.cos(Math.PI / 6), ey = ay - Lr * 0.5;
+        rope.innerHTML = '<path class="fb2-ropel" d="M' + n1(ax - 6 * k) + ' ' + n1(ay) + ' L' + n1(ex) + ' ' + n1(ey) + '"/><circle class="fb2-knot" cx="' + n1(ax - 4 * k) + '" cy="' + n1(ay) + '" r="' + n1(4 * k) + '"/>';
+        // the worker stands past the rope's end, mostly off the picture on a narrow stage
+        wk.style.display = ''; paintWorker(wk, ex, ey, g.ppm, 0, 'pull');
+      } else { wk.style.display = 'none'; rope.innerHTML = ''; }
+      // motion marks for the sliding situations (the crate moves to the right)
+      var vg = gFg.querySelector('.fb2-vel');
+      if(s.sit === 'slide' || s.sit === 'rope'){
+        var vy = g.gy - g.ch - 14 * k, vx = g.cx - g.cw / 2, vL = g.cw * 0.55;
+        vg.innerHTML = '<path class="fb2-v" d="M' + n1(vx) + ' ' + n1(vy) + ' H' + n1(vx + vL - 9) + '"/><polygon class="fb2-vh" points="' + n1(vx + vL) + ',' + n1(vy) + ' ' + n1(vx + vL - 10) + ',' + n1(vy - 5.5) + ' ' + n1(vx + vL - 10) + ',' + n1(vy + 5.5) + '"/>';
+        vg.style.display = '';
+      } else vg.style.display = 'none';
+      var keep = {}, kp = {}, w = Math.max(3, 4 * Math.min(k, 1.3));
+      // the real forces, under the student's own (wide, light bands in each force's colour, to the same scale)
+      var real = drawForces(s.sit).forces;
+      if(s.show) real.forEach(function(q){
+        var key = 'r-' + q.type, L = q.mag * g.ppD;
+        var a2 = arrowNode(key, 'is-real f-' + ROLE[q.type]); setArrow(a2, D.x, D.y, q.ang, L, w * 3.2, w * 4.2); keep[key] = 1;
+        a2.setAttribute('data-mag', q.mag.toFixed(3));
+        var pl = pillNode(key, ROLE[q.type]); kp[key] = 1;
+        var tip = [D.x + Math.cos(q.ang * Math.PI / 180) * L, D.y - Math.sin(q.ang * Math.PI / 180) * L], hz = Math.abs(Math.cos(q.ang * Math.PI / 180)) > 0.5;
+        setPill(pl, symHtml(q.sym) + ' = ' + nN(q.mag), q.agent + ' on crate', function(pw, ph){
+          if(q.type === 'normal') return [D.x - pw / 2, tip[1] - ph - 6];
+          if(q.type === 'grav') return [D.x + 12, Math.max(D.y + 26, tip[1] - ph)];
+          if(q.type === 'applied' || q.type === 'tension') return [Math.max(D.x + 12, tip[0] - pw * (hz ? 1 : 0.5)), Math.min(tip[1], D.y) - ph - 18];
+          return [Math.min(D.x - pw - 12, tip[0]), D.y + 16];
+        });
+      });
+      // the student's arrows; their pills go where no knob, dot or other pill is (tried in order)
+      var taken = s.show ? [] : s.arrows.map(function(a){ var r = a.ang * Math.PI / 180, kx = D.x + Math.cos(r) * (a.len + 14), ky = D.y - Math.sin(r) * (a.len + 14); return { x: kx - 17, y: ky - 17, w: 34, h: 34 }; });
+      taken.push({ x: D.x - 9, y: D.y - 9, w: 18, h: 18 });
+      function hit(b){ var o = 0; taken.forEach(function(t){ var ox = Math.min(b.x + b.w, t.x + t.w) - Math.max(b.x, t.x) + 4, oy = Math.min(b.y + b.h, t.y + t.h) - Math.max(b.y, t.y) + 4; if(ox > 0 && oy > 0) o += ox * oy; }); return o; }
+      s.arrows.forEach(function(a, i){
+        var key = 'm-' + a.id, role = a.kind ? (a.kind === 'fric' ? 'fric' : ROLE[a.kind] || 'none') : 'none';
+        var a2 = arrowNode(key, 'is-mine', gMine); a2.setAttribute('class', 'fb2-a is-mine f-' + role); setArrow(a2, D.x, D.y, a.ang, a.len, w); keep[key] = 1;
+        a2.setAttribute('data-id', a.id);
+        if(!s.show){
+          var hn = hintOf(a), pl = pillNode(key, hn.role); kp[key] = 1;
+          var tip = drawGeo(a), ux = Math.cos(a.ang * Math.PI / 180), uy = -Math.sin(a.ang * Math.PI / 180);
+          // beside the arrow near its tip (above a level arrow, right of an upright one), else the other side, else
+          // past the knob, else further down the arrow: the first spot clear of knobs, the dot and placed pills
+          var nx = -uy, ny = ux; if(ny > 0.3) { nx = -nx; ny = -ny; } if(Math.abs(ux) < 0.3 && nx < 0){ nx = -nx; ny = -ny; }
+          var bx = setPill(pl, hn.a, hn.b, function(pw, ph){
+            var off = Math.abs(nx) * pw / 2 + Math.abs(ny) * ph / 2 + 10, far = Math.abs(ux) * pw / 2 + Math.abs(uy) * ph / 2 + 36, best = null, bo = 1e12;
+            var cands = [[0.72, 1], [0.72, -1], [-1, 0], [0.4, 1], [0.4, -1], [1, 1], [1, -1]];
+            [20, -20, 40, -40, 65, -65, 90, -90].forEach(function(dg){ cands.push([-2, dg, 0]); cands.push([-2, dg, 34]); });
+            cands.some(function(c){
+              var cx, cy;
+              if(c[0] === -2){ var r2 = (a.ang + c[1]) * Math.PI / 180, R2 = a.len + far + c[2]; cx = D.x + Math.cos(r2) * R2; cy = D.y - Math.sin(r2) * R2; }
+              else { cx = c[0] < 0 ? D.x + ux * (a.len + far) : D.x + ux * a.len * c[0] + nx * off * c[1]; cy = c[0] < 0 ? D.y + uy * (a.len + far) : D.y + uy * a.len * c[0] + ny * off * c[1]; }
+              var b = { x: clamp(cx - pw / 2, 4, G.W - pw - 4), y: clamp(cy - ph / 2, 4, G.H - ph - 4), w: pw, h: ph }, o = hit(b);
+              if(o < bo){ bo = o; best = b; } return o === 0;
+            });
+            taken.push(best); return [best.x, best.y];
+          });
+          pl.setAttribute('data-id', a.id);
+          a.pill = bx;
         }
-        var val = spec.key === 'VL' ? p.V * 1000 : p[spec.key];
-        var s = T.slider({ label: spec.label, min: spec.min, max: spec.max, step: spec.step, value: val, unit: spec.unit, decimals: spec.d,
-          onInput: function(v){
-            stop(true); start.done();
-            if(spec.key === 'VL') p.V = v / 1000; else p[spec.key] = v;
-            if(spec.key === 'muk' && p.muk > p.mus){ p.muk = p.mus; s.set(p.muk); }
-            if(spec.key === 'mus' && p.muk > p.mus){ p.muk = p.mus; var mk = more.querySelector('[data-k="muk"] input'); if(mk){ mk.value = String(p.muk); mk.dispatchEvent(new Event('input')); } }
-            draw();
-          } });
-        s.el.setAttribute('data-k', spec.key);
-        host2.appendChild(s.el);
+      });
+      hideUnused(arrows, keep); hideUnused(pills, kp); dot();
+      s.arrows.forEach(function(a){ var h = H_['tip' + a.id]; if(h) h.hide(!!s.show); });
+      var gl = s.glow, tnow = now();
+      box.classList.toggle('is-glow-floor', !!(gl.floor && tnow - gl.floor < 1400));
+      box.classList.toggle('is-glow-rope', !!(gl.rope && tnow - gl.rope < 1400));
+      box.classList.toggle('is-glow-worker', !!(gl.worker && tnow - gl.worker < 1400));
+      title.textContent = 'Draw it: ' + SITU.filter(function(x){ return x.value === s.sit; })[0].label.toLowerCase() + '. ' + s.arrows.length + ' arrows drawn' + (s.arrows.length ? ': ' + s.arrows.map(function(a){ var h = hintOf(a); return h.a.replace(/<[^>]+>/g, '') + ' ' + dirText(a.ang); }).join(', ') : '') + '.' + (s.show ? ' The forces on the crate: ' + real.map(function(q){ return symSay(q.sym) + ' ' + nN(q.mag) + ' from the ' + q.agent; }).join(', ') + '.' : '');
+    }
+    function spreadPills(){
+      var list = st.draw.arrows.filter(function(a){ return a.pill; });
+      for(var pass = 0; pass < 4; pass++) for(var i = 0; i < list.length; i++) for(var j = i + 1; j < list.length; j++){
+        var a = list[i].pill, b = list[j].pill;
+        var ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) + 5, oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) + 5;
+        if(ox > 0 && oy > 0){ var dy = (b.y >= a.y ? 1 : -1) * oy; b.y = clamp(b.y + dy, 4, G.H - b.h - 4); if(Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) + 5 > 0) b.y = clamp(a.y - b.h - 5, 4, G.H - b.h - 4); movePill(list[j]); }
       }
-      CTL[sc].main.forEach(function(s){ make(s, main); });
-      CTL[sc].more.forEach(function(s){ make(s, more); });
-      more.insertAdjacentHTML('beforeend', '<p class="bt-small">g = 9.8 m/s². Arrows are drawn to scale (the bar under the picture). Ropes, springs and pulleys are ideal.</p>');
+    }
+    function movePill(a){ var g2 = pills['m-' + a.id]; if(!g2) return; var p = a.pill; attrs(g2.firstChild, { x: p.x, y: p.y }); attrs(g2.childNodes[1], { x: p.x + 8, y: p.y + 15 }); attrs(g2.childNodes[2], { x: p.x + 8, y: p.y + 30 }); }
+
+    /* ---------------------------------------------------------------- the controls on the picture */
+    function clearControls(){ layer.el.querySelectorAll('.tk2-handle, .tk2-drag, .fb2-seg, .fb2-spd, .fb2-menu, .fb2-ptap, .fb2-sits').forEach(function(e){ e.remove(); }); H_ = {}; }
+    function makeControls(){
+      if(!kit) return;
+      clearControls();
+      var g = G;
+      if(st.tab === 'push'){
+        H_.push = K.handle(layer, { key: 'apphys-fbd-push', chip: false, label: 'Push: drag the tip of the push arrow, or use the arrow keys', value: st.push.push, min: 0, max: PMAX, step: 1,
+          at: function(v){ return [g.D.x + v * g.ppN + 20, g.D.y]; },
+          pick: function(x){ return clamp(Math.round((x - 20 - g.D.x) / g.ppN), 0, PMAX); },
+          dir: function(){ return 0; },
+          keys: function(v, key, shift){ var d = shift ? 25 : 5; if(key === 'ArrowRight' || key === 'ArrowUp') return Math.min(PMAX, v + d); if(key === 'ArrowLeft' || key === 'ArrowDown') return Math.max(0, v - d); if(key === 'PageUp') return Math.min(PMAX, v + 50); if(key === 'PageDown') return Math.max(0, v - 50); if(key === 'Home') return 0; if(key === 'End') return PMAX; return undefined; },
+          valuetext: function(v){ return 'push ' + v + ' newtons'; },
+          onStart: function(){ hideCue(true); tourDid('drag'); cause.take(null); },
+          onInput: function(v){ setPush(v); } });
+        var seg = document.createElement('div'); seg.className = 'fb2-seg'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Crate load');
+        seg.innerHTML = '<span class="fb2-seg-l" aria-hidden="true">Load</span>' + LOADS.map(function(m){ return '<button type="button" class="fb2-segb" data-m="' + m + '" aria-pressed="' + (m === st.push.m) + '" aria-label="Load the crate to ' + m + ' kilograms">' + m + ' kg</button>'; }).join('');
+        seg.addEventListener('click', function(e){ var b = e.target.closest('.fb2-segb'); if(!b) return; hideCue(true); tourDid('load'); cause.take(null); st.push.m = +b.getAttribute('data-m'); seg.querySelectorAll('.fb2-segb').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); paintPush(); paintCause(); kick(); });
+        layer.el.appendChild(seg);
+        var spd = document.createElement('p'); spd.className = 'fb2-spd'; spd.setAttribute('aria-hidden', 'true'); spd.innerHTML = '<span class="fb2-spd-n">v = 0.0 m/s</span><span class="fb2-spd-a" hidden></span>'; layer.el.appendChild(spd);
+      } else {
+        var sits = document.createElement('label'); sits.className = 'fb2-sits';
+        sits.innerHTML = '<span class="fb2-sits-l">Situation</span><select class="fb2-sitsel">' + SITU.map(function(x){ return '<option value="' + x.value + '"' + (x.value === st.draw.sit ? ' selected' : '') + '>' + x.label + '</option>'; }).join('') + '</select>';
+        sits.querySelector('select').addEventListener('change', function(e){ hideCue(true); setSit(e.target.value); });
+        layer.el.appendChild(sits);
+        st.draw.arrows.forEach(function(a){ tipHandle(a); });
+      }
+      placeControls();
+    }
+    function placeControls(){
+      if(!kit || !G) return;
+      var sc = layer.scale(), g = G;
+      Object.keys(H_).forEach(function(k){ if(H_[k] && H_[k].place) H_[k].place(); });
+      var seg = layer.el.querySelector('.fb2-seg');
+      if(seg){ seg.style.left = ''; seg.style.right = '8px'; seg.style.top = '8px'; }
+      var spd = layer.el.querySelector('.fb2-spd'); if(spd){ spd.style.right = '8px'; spd.style.top = (seg ? seg.offsetHeight + 14 : 8) + 'px'; }
+      var sits = layer.el.querySelector('.fb2-sits'); if(sits){ sits.style.left = '8px'; sits.style.top = '8px'; }
+      placeMenu();
+    }
+    function setPush(v){
+      var s = st.push;
+      // a detent: while it slides, a push within 2.5 N of kinetic friction is set equal to it (steady speed is reachable)
+      var fk = MU_K * s.m * GX;
+      if(s.slide && Math.abs(v - fk) < 2.5) v = fk;
+      s.push = v; s.letgo = 0;
+      if(cause.el.classList.contains('is-take')) cause.take(null);
+      if(red()) s.shown = v;
+      kick(); paintCause();
     }
 
-    /* The situation at time t of a run (exact for constant acceleration;
-       the spring is x₀ cos ωt; a skidding car is integrated). */
-    function state(t){
-      var p = P[sc], o = {}, res, run2 = t > 0;
-      if(sc === 'rough' && p.start === 'up'){
-        var th = rad(p.th), up = G * (Math.sin(th) + p.muk * Math.cos(th)), v0 = 3, ts = v0 / up, q0;
-        if(t <= ts){ q0 = v0 * t - 0.5 * up * t * t; res = FB.solve('rough', Object.assign({}, p, { start: 'up' }), G); }
-        else {
-          q0 = v0 * ts / 2; var after = FB.solve('rough', Object.assign({}, p, { start: 'rest' }), G);
-          if(after.amag > 1e-9){ var t2 = t - ts; q0 -= 0.5 * after.amag * t2 * t2; }
-          res = after;
+    /* Draw it: a tip knob per arrow (direction in 5° steps and length together, encoded in one value). */
+    function enc(a){ return Math.round(a.ang / 5) * 1000 + Math.round(a.len); }
+    function dec(v){ return { ang: ((Math.floor(v / 1000) * 5) % 360 + 360) % 360, len: v % 1000 }; }
+    function tipHandle(a){
+      if(!kit) return;
+      var g = G, h = K.handle(layer, { key: a === st.draw.arrows[0] ? 'apphys-fbd-tip' : null, chip: false, quiet: false, label: 'Arrow tip: drag to aim and size it. Left and right turn it, up and down change its length, Delete removes it.',
+        value: enc(a), min: 0, max: 71999, step: 1,
+        at: function(v){ var d = dec(v), r = d.ang * Math.PI / 180; return [g.D.x + Math.cos(r) * (d.len + 14), g.D.y - Math.sin(r) * (d.len + 14)]; },
+        pick: function(x, y){ var dx = x - g.D.x, dy = g.D.y - y, L = Math.hypot(dx, dy) - 14; var an = (Math.round(Math.atan2(dy, dx) * 180 / Math.PI / 5) * 5 + 360) % 360; return Math.round(an / 5) * 1000 + Math.round(clamp(L, 16, g.maxL)); },
+        dir: function(v){ return -dec(v).ang; },
+        keys: function(v, key, shift){ var d = dec(v); if(key === 'ArrowLeft') d.ang = (d.ang + (shift ? 45 : 5)) % 360; else if(key === 'ArrowRight') d.ang = (d.ang - (shift ? 45 : 5) + 360) % 360; else if(key === 'ArrowUp') d.len = Math.min(g.maxL, d.len + 6); else if(key === 'ArrowDown') d.len = Math.max(16, d.len - 6); else return undefined; return Math.round(d.ang / 5) * 1000 + Math.round(d.len); },
+        valuetext: function(v){ var d = dec(v); return (hintOf(a).a.replace(/<[^>]+>/g, '')) + ', pointing ' + dirText(d.ang) + ', length ' + d.len; },
+        onStart: function(){ hideCue(true); closeMenu(); },
+        onInput: function(v){ var d = dec(v); a.ang = d.ang; a.len = d.len; paintDraw(); paintCause(); },
+        onEnd: function(){ if(!a.kind) openMenu(a); } });
+      h.el.classList.add('fb2-tip');
+      h.knob.addEventListener('keydown', function(e){ if(e.key === 'Delete' || e.key === 'Backspace'){ e.preventDefault(); removeArrow(a); } else if(e.key === 'Enter'){ e.preventDefault(); openMenu(a); } });
+      h.el.setAttribute('data-id', a.id);
+      H_['tip' + a.id] = h;
+      return h;
+    }
+    function newArrow(ang, len, menu){
+      var s = st.draw, a = { id: ++s.uid, ang: ang, len: len, kind: null };
+      s.arrows.push(a); paintDraw(); var h = tipHandle(a); placeControls(); paintCause();
+      if(menu) openMenu(a);
+      return { a: a, h: h };
+    }
+    function removeArrow(a){
+      var s = st.draw; s.arrows = s.arrows.filter(function(x){ return x !== a; });
+      var h = H_['tip' + a.id]; if(h) h.el.remove(); delete H_['tip' + a.id];
+      closeMenu(); paintDraw(); paintCause(); say('Arrow removed. ' + s.arrows.length + ' drawn.');
+      var nx = layer.el.querySelector('.fb2-tip .tk2-knob'); (nx || addB).focus({ preventScroll: true });
+    }
+    /* the menu of what a drawn arrow is, beside its tip */
+    function openMenu(a){
+      closeMenu();
+      var m = document.createElement('div'); m.className = 'fb2-menu'; m.setAttribute('role', 'group'); m.setAttribute('aria-label', 'What is this arrow?');
+      m.innerHTML = '<p class="fb2-menu-h">What is this arrow?</p><div class="fb2-menu-g" data-ls-allchips>' + KINDS.map(function(x){ return '<button type="button" class="fb2-mb" data-k="' + x.k + '" aria-pressed="' + (a.kind === x.k) + '">' + x.t + '</button>'; }).join('') + '</div><button type="button" class="fb2-mb is-del">Remove</button>';
+      m.addEventListener('click', function(e){
+        var b = e.target.closest('.fb2-mb'); if(!b) return;
+        if(b.classList.contains('is-del')){ removeArrow(a); return; }
+        a.kind = b.getAttribute('data-k'); tourDid('kind');
+        var real = sitHas(a.kind); if(real) st.draw.glow[real.agent === 'worker' ? 'worker' : real.agent] = now();
+        closeMenu(); paintDraw(); paintCause(); kick();
+        var h = hintOf(a); say(h.a.replace(/<[^>]+>/g, '') + ': ' + h.b + '.');
+        var kn = H_['tip' + a.id]; if(kn) kn.knob.focus({ preventScroll: true });
+      });
+      m.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeMenu(); var kn = H_['tip' + a.id]; if(kn) kn.knob.focus({ preventScroll: true }); } });
+      layer.el.appendChild(m); st.draw.menu = { a: a, el: m };
+      placeMenu();
+      var f = m.querySelector('.fb2-mb'); if(f) f.focus({ preventScroll: true });
+    }
+    function closeMenu(){ if(st.draw.menu){ st.draw.menu.el.remove(); st.draw.menu = null; } }
+    function placeMenu(){
+      var mm = st.draw.menu; if(!mm || !G) return;
+      var sc = layer.scale(), tip = drawGeo(mm.a), r = mm.el.getBoundingClientRect(), bw = G.W * sc, bh = G.H * sc;
+      var ux = Math.cos(mm.a.ang * Math.PI / 180);
+      var x = tip[0] * sc + (ux >= 0 ? 26 : -26 - r.width), y = tip[1] * sc - r.height / 2;
+      if(x + r.width > bw - 6) x = tip[0] * sc - 26 - r.width;
+      if(x < 6) x = clamp(tip[0] * sc + 26, 6, bw - r.width - 6);
+      mm.el.style.left = n1(clamp(x, 6, Math.max(6, bw - r.width - 6))) + 'px'; mm.el.style.top = n1(clamp(y, 6, Math.max(6, bh - r.height - 6))) + 'px';
+    }
+    function setSit(v){
+      var s = st.draw; s.sit = v; s.arrows.forEach(function(a){ var h = H_['tip' + a.id]; if(h) h.el.remove(); delete H_['tip' + a.id]; }); s.arrows = []; s.show = false;
+      closeMenu(); cause.take(null);
+      var sel = layer.el.querySelector('.fb2-sitsel'); if(sel && sel.value !== v) sel.value = v;
+      fadeBox(); paintDraw(); paintButtons(); paintCause();
+      say(SITU.filter(function(x){ return x.value === v; })[0].label + '. Draw the forces on the crate.');
+    }
+    // drawing: a press on or near the dot starts a new arrow and the drag sizes it
+    var drawing = null;
+    box.addEventListener('pointerdown', function(e){
+      if(st.tab !== 'draw' || !G || e.button > 0 || e.target.closest('.tk2-knob, .tk2-hit, .fb2-menu, .fb2-sits, .tk2-cue, button, select')) return;
+      var r = svg.getBoundingClientRect(), k2 = r.width / G.W, px = (e.clientX - r.left) / k2, py = (e.clientY - r.top) / k2;
+      // a tap on a pill reopens its menu
+      var pe = document.elementFromPoint(e.clientX, e.clientY), pl = pe && pe.closest && pe.closest('.fb2-pill');
+      if(pl && pl.getAttribute('data-id')){ var a0 = st.draw.arrows.filter(function(x){ return String(x.id) === pl.getAttribute('data-id'); })[0]; if(a0){ e.preventDefault(); openMenu(a0); return; } }
+      if(Math.hypot(px - G.D.x, py - G.D.y) > Math.max(34, 26 / k2 * 1.2)) { closeMenu(); return; }
+      e.preventDefault(); hideCue(true); closeMenu(); tourDid('draw');
+      var made = newArrow(90, 0, false); drawing = { a: made.a, id: e.pointerId };
+      try{ box.setPointerCapture(e.pointerId); }catch(x){}
+    });
+    box.addEventListener('pointermove', function(e){
+      if(!drawing || e.pointerId !== drawing.id) return;
+      var r = svg.getBoundingClientRect(), k2 = r.width / G.W, px = (e.clientX - r.left) / k2, py = (e.clientY - r.top) / k2, a = drawing.a;
+      var dx = px - G.D.x, dy = G.D.y - py, L = Math.hypot(dx, dy);
+      a.ang = (Math.round(Math.atan2(dy, dx) * 180 / Math.PI / 5) * 5 + 360) % 360; a.len = Math.round(clamp(L, 0, G.maxL));
+      paintDraw(); placeControls();
+    });
+    function endDraw(e){
+      if(!drawing || (e && e.pointerId !== drawing.id)) return;
+      var a = drawing.a; drawing = null;
+      if(a.len < 16){ removeArrow(a); return; }
+      paintDraw(); placeControls(); paintCause(); openMenu(a);
+    }
+    box.addEventListener('pointerup', endDraw); box.addEventListener('pointercancel', endDraw);
+    addB.addEventListener('click', function(){ hideCue(true); var used = st.draw.arrows.map(function(a){ return a.ang; }), ang = [90, 270, 0, 180, 45, 135].filter(function(x){ return used.indexOf(x) < 0; })[0]; var m = newArrow(ang == null ? 60 : ang, Math.round(Math.min(G.maxL, 70 * G.k)), true); });
+    showB.addEventListener('click', function(){ var s = st.draw; s.show = !s.show; closeMenu(); tourDid('show'); fadeArr(); paintDraw(); paintButtons(); paintCause(); if(s.show){ say(cause.text()); } });
+    again.addEventListener('click', function(){
+      hideCue(true); cause.take(null);
+      if(st.tab === 'push'){ var s = st.push; s.push = 0; s.letgo = 0; s.v = 0; s.slide = false; s.stopped = false; s.m = 40; if(red()) s.shown = 0; if(H_.push) H_.push.value(0, false); layer.el.querySelectorAll('.fb2-seg .fb2-segb').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-m') === '40')); }); kick(); }
+      else setSit(st.draw.sit);
+      paintCause();
+    });
+
+    /* ---------------------------------------------------------------- the loop */
+    function kick(){ if(!raf){ lastT = 0; raf = requestAnimationFrame(loop); } }
+    function loop(ts){
+      raf = 0;
+      if(!G || st.mode !== 'explore' || box.closest('[hidden]')) return;
+      var dt = lastT ? Math.min(0.05, (ts - lastT) / 1000) : 0.016; lastT = ts;
+      if(st.tab === 'push'){
+        stepPush(dt);
+        paintPush(); paintCause(); placeControls();
+        if(pushBusy()) raf = requestAnimationFrame(loop);
+      } else {
+        paintDraw();
+        var gl = st.draw.glow, tn = now();
+        if(Object.keys(gl).some(function(k){ return tn - gl[k] < 1500; })) raf = requestAnimationFrame(loop);
+      }
+    }
+    function stopAll(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } closeMenu(); drawing = null; }
+    function fadeBox(){ box.classList.remove('is-fade'); void box.offsetWidth; box.classList.add('is-fade'); }
+    function fadeArr(){ box.classList.remove('is-fadea'); void box.offsetWidth; box.classList.add('is-fadea'); }
+
+    /* ---------------------------------------------------------------- the cause line, from the drawn state */
+    var causeQ = '';
+    function narrow(){ return (window.innerWidth || 1000) < 640; }
+    function paintCause(){
+      if(!kit || !G || cause.el.classList.contains('is-take')) return;
+      var parts, pre = '', res = '';
+      if(st.tab === 'push'){
+        var s = st.push, f = pushForces({ m: s.m, push: s.shown, slide: s.slide, v: s.v }), P = s.shown, nm = narrow();
+        if(!s.slide){
+          var fs = Math.min(P, f.lim);
+          pre = (nm ? 'Grip up to ' : 'Friction can grip up to ') + nN(f.lim) + ':';
+          parts = [{ t: 'push ' + nN(P), role: 'push' }, { t: (nm ? 'friction ' : 'static friction ') + nN(fs), role: 'fric', join: '-' }, { t: 'net 0', role: 'net' }, { t: P > 0.5 ? 'stays put' : 'at rest', role: 'res' }];
+          res = 'rest';
+        } else {
+          var net = P - f.fk, eq = Math.abs(net) < 1e-6;
+          pre = s.letgo && now() - s.letgo < 6000 && P < 0.5 ? (nm ? 'Too fast, let go:' : 'Too fast to keep up, the worker let go:') : 'Sliding:';
+          parts = [{ t: 'push ' + nN(P), role: 'push' }, { t: (nm ? 'friction ' : 'kinetic friction ') + nN(f.fk), role: 'fric', join: '-' }, { t: eq ? 'net 0' : 'net ' + nN(Math.abs(net)) + (net > 0 ? ' right' : ' left'), role: 'net' },
+            { t: eq ? (nm ? 'steady speed' : 'keeps a steady speed') : net > 0 ? 'speeds up' : 'slows down', role: 'res' }];
+          res = eq ? 'steady' : net > 0 ? 'up' : 'down';
         }
-        o.u = -q0 * 30;
-      } else if(sc === 'spring'){
-        var w = Math.sqrt(p.k / p.m); o.x = p.x * Math.cos(w * t); res = FB.solve('spring', Object.assign({}, p, { x: o.x }), G);
-      } else if(sc === 'car'){
-        res = FB.solve('car', p, G); o.top = carTop(p, t, res);
       } else {
-        var pp = Object.assign({}, p); if(sc === 'water') pp.held = !!p.held;
-        res = FB.solve(sc, pp, G);
-        var a = res.a, am = res.amag, s = 0.5 * am * t * t;
-        if(sc === 'incline' || sc === 'rough') o.u = s * 30;
-        else if(sc === 'crate') o.dx = s * 30;
-        else if(sc === 'hang1') o.dy = -0.5 * a.y * t * t * 30;
-        else if(sc === 'atwood') o.dy = -0.5 * a.y * t * t * 30 * (p.which === 2 ? -1 : 1);
-        else if(sc === 'water') o.dy = -0.5 * a.y * t * t * 30;
-        else if(sc === 'elevator'){ var v0e = p.v === 'up' ? 2 : p.v === 'down' ? -2 : 0; o.dy = (v0e * t + 0.5 * a.y * t * t) * 30; o.vy = v0e + a.y * t; }
+        var d = st.draw, real = drawForces(d.sit).forces, named = d.arrows.filter(function(a){ return a.kind; });
+        if(!d.show){
+          var un = d.arrows.length - named.length;
+          pre = d.arrows.length ? 'You drew:' : '';
+          parts = d.arrows.length ? named.map(function(a, i){ return { t: KNAME[a.kind], role: a.kind === 'fric' ? 'fric' : ROLE[a.kind], join: i ? '+' : '' }; }).concat(un ? [{ t: un + ' not named yet', role: 'ink', join: named.length ? '+' : '' }] : []).concat(narrow() && d.arrows.length > 3 ? [] : [{ t: 'compare: Show the forces', role: 'res' }])
+            : [{ t: 'Drag from the dot', role: 'ink' }, { t: 'one arrow for each force', role: 'res' }];
+          res = 'draw';
+        } else {
+          var net2 = real.reduce(function(acc, q){ return { x: acc.x + q.mag * Math.cos(q.ang * Math.PI / 180), y: acc.y + q.mag * Math.sin(q.ang * Math.PI / 180) }; }, { x: 0, y: 0 }), nx = Math.abs(net2.x) < 1e-6 ? 0 : net2.x;
+          pre = narrow() ? '' : 'On the crate:';
+          parts = real.map(function(q, i){ return { t: narrow() ? KNAME[q.type === 'fs' || q.type === 'fk' ? 'fric' : q.type] : FNAME[q.type], role: ROLE[q.type], join: i ? '+' : '' }; }).concat([{ t: nx ? 'net ' + nN(Math.abs(nx)) + (nx > 0 ? ' right' : ' left') : 'net 0', role: 'net' }, { t: nx ? 'speeds up' : narrow() ? 'no change' : 'no change in motion', role: 'res' }]);
+          res = 'shown';
+        }
       }
-      o.run = run2;
-      return { res: res, o: o };
+      var q = st.tab + '|' + pre + '|' + parts.map(function(x){ return x.t; }).join('|');
+      if(q === causeQ) return; causeQ = q;
+      cause.set(parts, pre); cause.el.setAttribute('data-res', res);
     }
-    var carCache = null;
-    function carTop(p, t, res){
-      // Units of the curve's radius; the car starts at the bottom of the
-      // circle moving counterclockwise (seen from above).
-      if(!res.skid){ var ph = p.v * t / p.r - Math.PI / 2; return { x: Math.cos(ph), y: Math.sin(ph), h: M.deg(ph) + 90, trail: null }; }
-      var key = [p.v, p.r, p.mus, p.m].join();
-      if(!carCache || carCache.key !== key) carCache = { key: key, t: 0, s: { x: 0, y: -p.r, vx: p.v, vy: 0 }, trail: [{ x: 0, y: -1 }] };
-      if(t < carCache.t){ carCache = null; return carTop(p, t, res); }
-      var h = 1 / 240, fmax = p.mus * G, s = carCache.s;
-      // Semi-implicit Euler with the friction limit μs·g toward the center
-      // (sliding friction is taken at the same limit), stable for this step.
-      while(carCache.t + h <= t){
-        var r = Math.sqrt(s.x * s.x + s.y * s.y);
-        s.vx += -fmax * s.x / r * h; s.vy += -fmax * s.y / r * h; s.x += s.vx * h; s.y += s.vy * h; carCache.t += h;
-        if(carCache.trail.length < 400 && Math.round(carCache.t * 240) % 6 === 0) carCache.trail.push({ x: s.x / p.r, y: s.y / p.r });
-      }
-      var sc2 = 1 / p.r, x = Math.max(-1.35, Math.min(1.35, s.x * sc2)), y = Math.max(-1.35, Math.min(1.35, s.y * sc2));
-      return { x: x, y: y, h: M.deg(Math.atan2(s.vy, s.vx)), trail: carCache.trail };
+    function take(){
+      if(!kit || st.tab !== 'push') return;
+      cause.take('Balanced forces: no change in motion. Unbalanced: it speeds up or slows down.');
+      say('The crate stopped. Balanced forces mean no change in motion; unbalanced forces speed it up or slow it down.');
     }
-    var DUR = { incline: 2.6, rough: 3.2, crate: 2.6, elevator: 3, atwood: 2.6, car: 4, spring: 4, water: 2.4, hang1: 2.4, table: 1, hang2: 1 };
-    function go(){
-      start.done();
-      var s0 = state(0);
-      if(s0.res.amag < 1e-9 && sc !== 'elevator' && !(sc === 'rough' && P.rough.start === 'up') && sc !== 'spring' && sc !== 'car'){
-        draw(); if(LS) LS.pills([{ html: 'Forces balance', tone: 'ghost' }], 'right', 'explore'); live('Nothing moves: the forces on the ' + FB.SCENES[sc].obj + ' balance.', true); return;
-      }
-      carCache = null;
-      run = A.loop(function(dt, t){ motion.t = t; return draw(); }, { duration: DUR[sc], still: function(t){ motion.t = t; draw(); }, onEnd: function(){ runB.setAttribute('aria-pressed', 'false'); runB.textContent = '↺ Reset'; } });
-      runB.setAttribute('aria-pressed', 'true'); runB.textContent = '❚❚ Stop';
-      run.start();
+    function paintButtons(){
+      var d = st.tab === 'draw';
+      showB.hidden = !d; addB.hidden = !d;
+      showB.textContent = st.draw.show ? 'Hide the forces' : 'Show the forces';
+      showB.setAttribute('aria-pressed', String(!!st.draw.show));
+      again.textContent = d ? 'Clear my arrows' : 'Start over';
     }
-    function stop(reset){
-      if(run){ run.stop(); run = null; }
-      if(reset) motion.t = 0;
-      runB.setAttribute('aria-pressed', 'false'); runB.textContent = motion.t > 0 ? '↺ Reset' : '▶ Run';
-    }
-    function draw(){
-      var st = state(motion.t), res = st.res, p = P[sc], view = scene(sc, p, st.o, 'fbx'), sc2 = scaleOf(Math.max.apply(null, res.forces.map(function(f){ return f.mag; }).concat([1e-9])));
-      if(sel >= res.forces.length) sel = -1;
-      var acc = '';
-      if(res.amag > 0.01 && view.acc){ var L = Math.min(64, 7 * res.amag), v = { x: res.a.x / res.amag * L, y: -res.a.y / res.amag * L }; acc = A.arrow(view.acc.x, view.acc.y, v.x, v.y, { cls: 'acc', label: 'a', width: 3, head: 9 }); }
-      if(view.side){
-        var vy = st.o.vy != null ? st.o.vy : (p.v === 'up' ? 2 : p.v === 'down' ? -2 : 0);
-        acc = (Math.abs(vy) > 0.02 ? A.arrow(view.side.x, 150, 0, -vy * 16, { cls: 'vel', label: 'v', width: 3, head: 9 }) : Tx(view.side.x, 140, 'v = 0', 'fb-t', 'middle')) +
-          (res.amag > 0.01 ? A.arrow(view.side.x + 30, 150, 0, -res.a.y * 9, { cls: 'acc', label: 'a', width: 3, head: 9 }) : Tx(view.side.x + 22, 172, 'a = 0', 'fb-t', 'middle'));
-      }
-      root.innerHTML = defs('fbx') + view.g + (comps ? components(res, view.dot, sc2) : '') + fbdArrows(res.forces, view.dot, sc2, { tap: true, sel: sel, obj: res.obj }) + acc +
-        sumInset(res.forces, view.ins) + scaleBar(sc2, 276, 288);
-      title.textContent = FB.SCENES[sc].name + '. Forces on the ' + res.obj + ': ' + res.forces.map(function(f){ return plain(sub(f.sym)) + ' ' + f3(f.mag) + ' N ' + dirText(f.ang); }).join('; ') + '. ' + stateWords(res).replace(/<[^>]+>/g, '');
-      if(sel > -1){ var n = root.querySelector('[data-f="' + sel + '"]'); if(n && document.activeElement && document.activeElement.closest && document.activeElement.closest('.fb-svg')) n.focus(); }
-      report(res, st);
-      if(sc === 'spring' || sc === 'car' || sc === 'rough') return true;
-      return !view.end;
-    }
-    function stateWords(res){
-      var s = res.state, w = FB.aWords(res);
-      if(sc === 'car') return res.skid ? 'Skids outward' : 'Turns with the curve';
-      if(sc === 'water') return s === 'float' ? 'Floats at rest' : s === 'held' ? 'Held at rest' : 'Sinks, speeding up';
-      if(sc === 'elevator'){ var v = P.elevator.v; if(res.amag < 1e-9) return v === 'rest' ? 'At rest' : 'Constant velocity'; return 'Accelerating ' + w; }
-      if(res.amag < 1e-9) return s === 'steady' ? 'Constant velocity' : 'At rest';
-      if(sc === 'rough' && s === 'slowing') return 'Slowing down';
-      if(sc === 'spring') return 'Accelerating ' + w;
-      return 'Accelerating ' + w;
-    }
-    function say(res){
-      var p = P[sc], fs = res.forces, by = function(t){ return fs.filter(function(f){ return f.type === t; })[0]; }, Wt = by('grav') ? by('grav').mag : 0;
-      switch(sc){
-        case 'table': return p.push ? 'The table pushes up harder than gravity pulls down: F<sub>N</sub> = mg + F<sub>A</sub> = ' + N(by('normal').mag) + '.' : 'At rest: F<sub>N</sub> and F<sub>g</sub> balance (' + N(Wt) + ' each).';
-        case 'hang1': return Math.abs(p.a) < 1e-9 ? 'No acceleration: F<sub>T</sub> = F<sub>g</sub> = ' + N(Wt) + '.' : 'Accelerating ' + (p.a > 0 ? 'up: F<sub>T</sub> (' + N(by('tension').mag) + ') beats' : 'down: F<sub>T</sub> (' + N(by('tension').mag) + ') is less than') + ' F<sub>g</sub> (' + N(Wt) + ').';
-        case 'hang2': return 'The ropes\' vertical parts hold up F<sub>g</sub>: F<sub>T1</sub> = ' + N(res.T1) + ', F<sub>T2</sub> = ' + N(res.T2) + '. Shallower ropes pull harder.';
-        case 'incline': return 'F<sub>N</sub> = mg cos θ = ' + N(by('normal') ? by('normal').mag : 0) + ', less than F<sub>g</sub>; the block speeds up at g sin θ = ' + f3(res.amag) + ' m/s².';
-        case 'rough':
-          var nf = by('normal') ? by('normal').mag : 0;
-          if(by('fs')) return 'Static friction holds it: f<sub>s</sub> = mg sin θ = ' + N(by('fs').mag) + ', below its limit μ<sub>s</sub>F<sub>N</sub> = ' + N(p.mus * nf) + '.';
-          if(res.state === 'slowing' && FB.adiff(by('fk').ang, -p.th) < 1) return 'Sliding up: kinetic friction (' + N(by('fk').mag) + ') points down the ramp, with gravity\'s part.';
-          return 'Sliding down: kinetic friction μ<sub>k</sub>F<sub>N</sub> = ' + N(by('fk').mag) + ' points up the ramp' + (res.state === 'slowing' ? ' and wins: the block slows.' : '.');
-        case 'crate':
-          if(res.lift) return 'The ' + (p.mode === 'push' ? 'push' : 'rope') + ' lifts the crate off the floor: no normal force, no friction.';
-          if(by('fs')) return 'The crate stays put: static friction matches F cos φ = ' + N(by('fs').mag) + ' (its limit is ' + N(p.mus * res.N) + ').';
-          return 'Sliding: F cos φ = ' + N(p.F * Math.cos(rad(p.phi))) + ' beats kinetic friction ' + N(by('fk').mag) + '. F<sub>N</sub> = ' + N(res.N) + ', not mg.';
-        case 'elevator': var nn = by('normal') ? by('normal').mag : 0;
-          return nn <= 1e-9 ? 'Free fall: the floor does not push at all. The person feels weightless.' : Math.abs(p.a) < 1e-9 ? 'No acceleration: the scale reads mg = ' + N(Wt) + ', moving or not.' : 'The scale reads F<sub>N</sub> = ' + N(nn) + ', ' + (p.a > 0 ? 'more' : 'less') + ' than mg (' + N(Wt) + '): the person feels ' + (p.a > 0 ? 'heavier' : 'lighter') + '.';
-        case 'atwood': return Math.abs(p.m1 - p.m2) < 1e-9 ? 'Equal masses: F<sub>T</sub> = mg and nothing accelerates.' : 'The heavier block goes down. a = ' + f3(res.am) + ' m/s²; F<sub>T</sub> = ' + N(res.T) + ', between the two weights.';
-        case 'car': return p.v < 1e-9 ? 'Parked: no friction is needed.' : res.skid ? 'It needs mv²/r = ' + N(res.need) + ', but friction gives at most ' + N(res.max) + ': the car skids outward.' : 'Static friction points to the center: f<sub>s</sub> = mv²/r = ' + N(res.need) + ' (at most ' + N(res.max) + ').';
-        case 'spring': var fsp = by('spring'); return !fsp ? 'At the relaxed length the spring exerts no force.' : 'The ' + (fsp.ang > 90 ? 'stretched spring pulls' : 'compressed spring pushes') + ' the block back toward the relaxed length: k|x| = ' + N(fsp.mag) + '.';
-        case 'water': return res.floats ? 'Floats: F<sub>b</sub> = F<sub>g</sub> = ' + N(Wt) + '; ' + Math.round(res.sub * 100) + '% of the block is under water.' : 'F<sub>b</sub> = ρ<sub>water</sub>Vg = ' + N(res.Fb) + ', less than F<sub>g</sub> = ' + N(Wt) + (P.water.held ? ': the string holds the rest.' : ': it sinks.');
-      }
-      return '';
-    }
-    function report(res, st){
-      var head = say(res), ls = FB.laws(res);
-      if(sel > -1){ var f = res.forces[sel]; head = '<b>' + sub(f.sym) + ', ' + esc(f.agent) + ' on ' + esc(res.obj) + ':</b> ' + N(f.mag) + ', ' + dirText(f.ang) + '. ' + f.dirWhy; }
-      var why = '<h3 class="ls-title-l">Newton\'s second law, axis by axis</h3>' + ls.map(function(l){
-        return '<div class="fb-law"><p class="fb-law-h">' + esc(l.axis) + ' <span>(positive: ' + esc(l.pos) + ')</span></p>' +
-          '<p class="fb-eq">' + (l.empty ? 'No force has a part this way, so a = 0 here.' : 'ΣF = ' + l.sym + '</p><p class="fb-eq fb-eq-n">' + l.num) + '</p>' +
-          '<p class="fb-law-r">' + (Math.abs(l.sum) < 1e-6 * (1 + res.m) ? 'Balanced: no acceleration this way.' : 'a = ΣF / m = ' + M.minus(f3(l.sum)) + ' N / ' + f3(res.m) + ' kg = ' + M.minus(f3(l.sum / res.m)) + ' m/s².') + '</p></div>';
-      }).join('') +
-        '<h3 class="ls-title-l">Why each force is there</h3><ul class="fb-list">' + res.forces.map(function(f){ return '<li><b>' + sub(f.sym) + ', ' + esc(f.agent) + ' on ' + esc(res.obj) + '.</b> ' + f.dirWhy + '</li>'; }).join('') + '</ul>' +
-        '<p class="bt-small">The dashed arrow in the box is the net force ΣF: the forces added tip to tail. It is not one more force, so it never goes on the free-body diagram.</p>';
-      var whyEl = q('.fb-why'); if(whyEl) whyEl.innerHTML = why;
-      var nums = q('.fb-nums');
-      if(nums) nums.innerHTML = '<h3 class="ls-title-l">The forces</h3><table class="ls-tbl fb-tbl"><caption class="sr-only">Forces on the ' + esc(res.obj) + '</caption><thead><tr><th scope="col">Force</th><th scope="col" class="r">Size</th><th scope="col">Direction</th></tr></thead><tbody>' +
-        res.forces.map(function(f){ return '<tr><th scope="row">' + sub(f.sym) + ', ' + esc(f.agent) + ' on ' + esc(res.obj) + '</th><td class="r">' + N(f.mag) + '</td><td>' + dirText(f.ang) + '</td></tr>'; }).join('') +
-        '<tr class="hl"><th scope="row">Acceleration</th><td class="r">' + f3(res.amag) + ' m/s²</td><td>' + (res.amag > 1e-9 ? FB.aWords(res) : '(none)') + '</td></tr></tbody></table>';
-      if(LS){
-        LS.caption(head, 'explore');
-        var tone = /skid|Sinks/i.test(stateWords(res)) ? 'warn' : res.amag > 1e-9 ? 'accent' : 'ghost';
-        LS.pills([{ k: 'a', html: f3(res.amag) + ' m/s²', tone: 'readout' }, { html: '<span class="fb-pill-st">' + stateWords(res) + '</span>', tone: tone }], 'left', 'explore');
-        LS.pills([], 'right', 'explore');
-      } else {
-        var cap = q('.fb-cap'); if(cap) cap.innerHTML = head;
-      }
-      if(!st.o.run) live(plain(head));
-    }
-    function tell(){ /* the caption already carries the tapped force */ }
 
-    /* Tool Studio: the picture on the stage; scene, sliders, Run and
-       Components in the dock; Newton's law in Explanation; settings and the force
-       table in Details. */
-    function studio(pane, s){
-      LS = s;
-      if(s.detailsTitle) s.detailsTitle('Numbers & settings');
-      var o = { mode: 'explore' };
-      var stage = document.createElement('div'); stage.className = 'fb-ls-stage'; stage.appendChild(q('.fb-stage')); stage.appendChild(q('.fb-live'));
-      s.add('stage', stage, o);
-      var dock = q('.fb-dock'); dock.classList.add('fb-ls-dock');
-      s.add('dock', dock, o);
-      var why = document.createElement('div'); why.className = 'ls-sec fb-ls-why'; why.appendChild(q('.fb-why'));
-      s.add('why', why, o);
-      var det = document.createElement('div'); det.className = 'ls-sec fb-ls-det';
-      var more = q('details.bt-more'); more.classList.add('fb-ls-more'); more.open = true; more.querySelector('summary').textContent = 'Settings for this scene';
-      det.appendChild(more); det.appendChild(q('.fb-nums'));
-      Array.prototype.slice.call(pane.querySelectorAll(':scope > *')).forEach(function(k){ if(k.textContent.trim()) det.appendChild(k); });
-      s.add('details', det, o);
-      controls(); draw();
-      if(s.mode() === 'explore') s.hint({ target: s.root.querySelector('.fb-main input[type=range]'), text: 'Drag to change the situation' });
+    /* ---------------------------------------------------------------- "?" */
+    var ref = document.createElement('div'); ref.className = 'ls-sec fb2-ref';
+    ref.innerHTML = '<p><button type="button" class="tk2-btn" data-how>Show me how</button></p>' +
+      '<h3 class="ls-title-l">' + esc(data.howItWorksTitle || 'How it works') + '</h3><div class="fb2-howit">' + (data.howItWorks || '') + '</div>' +
+      '<h3 class="ls-title-l">The numbers in this picture</h3><ul class="fb2-list">' +
+      '<li>g = 9.8 m/s² (the equations sheet). The crate holds 20, 40 or 60 kg, so F<sub>g</sub> = mg is 196, 392 or 588 N, and on a level floor with a level push F<sub>N</sub> = mg.</li>' +
+      '<li>Wood on concrete: μ<sub>s</sub> = 0.50 and μ<sub>k</sub> = 0.40 here (measured values vary with the wood and the floor). Static friction matches the push up to μ<sub>s</sub>F<sub>N</sub> (196 N for 40 kg); once the crate slides, kinetic friction is μ<sub>k</sub>F<sub>N</sub> (157 N for 40 kg) whatever the push.</li>' +
+      '<li>All arrows start at the crate’s dot and are drawn to one scale, so equal forces are equal lengths. Only whole forces are drawn, never their components, and never a net force: the net force is in the line under the picture.</li>' +
+      '<li>While the crate slides, a push within 2.5 N of kinetic friction is set equal to it, so a steady speed can be reached by hand. The worker can keep up to 6 m/s; faster than that he lets go.</li>' +
+      '<li>Draw it uses the same rules: F<sub>g</sub> from Earth, F<sub>N</sub> and friction from the floor, F<sub>A</sub> from the worker, F<sub>T</sub> from the rope. Nothing you draw is graded; Show the forces lays the real ones under yours at the same scale. Test yourself grades every force.</li></ul>' +
+      '<h3 class="ls-title-l">Keys</h3><p class="bt-small">Push the crate: Tab to the push arrow’s knob; the arrow keys change the push by 5 N (Shift by 25 N), Home and End go to 0 and 300 N. Draw it: New arrow adds one; on its tip knob, left and right turn it 5° (Shift 45°), up and down change its length, Delete removes it; Enter on a label opens the menu of what it is.</p>';
+    ref.addEventListener('click', function(e){ if(!e.target.closest('[data-how]')) return; if(LS) LS.close(); setTimeout(function(){ startTour(true); }, 60); });
+
+    /* ---------------------------------------------------------------- the cue and the tour */
+    var cues = {}, tours = {};
+    function hideCue(used){ if(cue && cue.active()) cue.hide(used); }
+    var tourDid = function(id){ if(tour) tour.did(id); };
+    if(kit){
+      ['push', 'draw'].forEach(function(k){
+        cues[k] = K.cue(layer, { key: 'apphys-fbd-' + k, text: CUE[k], side: k === 'push' ? 'left' : 'above', at: function(){
+          if(!G) return [0, 0];
+          if(k === 'push') return [G.D.x + st.push.push * G.ppN + 4, G.D.y];
+          return [G.D.x, G.D.y - 16];
+        } });
+      });
+      cue = { show: function(){ return cues[st.tab].show(); }, hide: function(u){ Object.keys(cues).forEach(function(k){ if(cues[k].active()) cues[k].hide(u && k === st.tab); }); }, place: function(){ cues[st.tab].place(); }, active: function(){ return cues[st.tab].active(); } };
+      var kr = function(sel){ var e = layer.el.querySelector(sel) || box.querySelector(sel); return e ? e.getBoundingClientRect() : box.getBoundingClientRect(); };
+      tours.push = K.tour({ key: 'apphys-fbd-push', label: 'Show me how', steps: [
+        { id: 'drag', text: 'Drag the tip of the push arrow. Static friction grows to match it, so nothing moves.', target: function(){ return kr('.tk2-handle .tk2-knob'); } },
+        { id: 'slide', text: 'Push past the friction limit: the crate slides, friction drops, and the crate speeds up.', target: function(){ return kr('.fb2-a.f-fric'); } },
+        { id: 'load', text: 'A heavier load: bigger F_g, bigger F_N, and more friction before it slides.', target: function(){ return kr('.fb2-seg'); } }] });
+      tours.draw = K.tour({ key: 'apphys-fbd-draw', label: 'Show me how', steps: [
+        { id: 'draw', text: 'Drag out from the crate’s dot to draw a force.', target: function(){ return kr('.fb2-dot'); } },
+        { id: 'kind', text: 'Say what it is. The label names who exerts it, or why there is no such force here.', target: function(){ return kr('.fb2-menu') ; } },
+        { id: 'show', text: 'Show the forces lays the real ones under yours, to the same scale.', target: function(){ return showB.getBoundingClientRect(); } }] });
+      tour = { start: function(f){ return tours[st.tab].start(f); }, stop: function(){ Object.keys(tours).forEach(function(k){ tours[k].stop(); }); }, active: function(){ return Object.keys(tours).some(function(k){ return tours[k].active(); }); }, did: function(id){ tours[st.tab].did(id); } };
     }
-    if(!(window.LevlStudio && T.studioOf(host))){
-      host.querySelector('.fb-stage').insertAdjacentHTML('afterend', '<p class="tx-where fb-cap"></p>');
-      controls(); draw();
+    function startTour(force){ if(!tour) return; if(cue) cue.hide(false); tour.start(force); }
+
+    /* ---------------------------------------------------------------- layout */
+    function availH(){
+      var r = box.getBoundingClientRect(), sc = document.scrollingElement || document.documentElement, y0 = r.top + sc.scrollTop;
+      return (window.innerHeight || 800) - Math.min(y0, 230) - lines.getBoundingClientRect().height - 26;
     }
-    return { studio: studio, stop: function(){ stop(false); } };
+    function layout(){
+      if(!box.isConnected || box.closest('[hidden]')) return;
+      var r = box.getBoundingClientRect(); if(!r.width) return;
+      W = Math.max(280, Math.round(r.width));
+      var vw = window.innerWidth || W, phone = vw < 600 || W < 420, fitH = vw < 1000;
+      if(fitH){ H = Math.round(clamp(availH(), phone ? 340 : 400, phone ? 560 : 640)); box.style.height = H + 'px'; }
+      else { box.style.height = ''; r = box.getBoundingClientRect(); H = Math.max(420, Math.round(r.height)); }
+      var sig = st.tab + ':' + W + 'x' + H;
+      if(sig === built){ placeControls(); paint(); if(cue && cue.active()) cue.place(); return; }
+      built = sig; G = geo(W, H, phone);
+      build(); makeControls(); paint();
+      if(cue && cue.active()) cue.place();
+    }
+    function paint(){ if(!G) return; if(st.tab === 'push') paintPush(); else paintDraw(); paintCause(); placeControls(); }
+    var ro = null, rt = null;
+    if(window.ResizeObserver){ ro = new ResizeObserver(function(){ clearTimeout(rt); rt = setTimeout(layout, 40); }); ro.observe(box); }
+    else window.addEventListener('resize', layout);
+
+    function setTab(v, user){
+      if(cue) cue.hide(false); if(tour) tour.stop();
+      stopAll(); cause.take(null);
+      st.tab = v; built = '';
+      stage.setAttribute('data-tab', v);
+      box.classList.toggle('is-draw', v === 'draw');
+      if(head) head.purpose(PURPOSE[v]);
+      if(tabs && tabs.value() !== v) tabs.value(v);
+      fadeBox(); layout(); paintButtons(); paintCause();
+      if(user) T.event('apphys-tool-drive', { tool: SLUG, drive: v });
+      setTimeout(function(){ if(cue && !(tour && tour.active())) cue.show(); }, 60);
+    }
+    function shown(m){
+      st.mode = m;
+      if(m !== 'explore'){ stopAll(); if(tour) tour.stop(); if(cue) cue.hide(false); return; }
+      setTimeout(function(){ built = ''; layout(); paintButtons(); kick(); if(cue && !(tour && tour.active())) cue.show(); }, 30);
+    }
+
+    stage.__fb = { st: st, geo: function(){ return G; }, pushForces: pushForces, drawForces: drawForces, newArrow: newArrow, openMenu: openMenu, setSit: setSit, layout: layout };
+    stage.setAttribute('data-tab', 'push');
+    paintButtons();
+    return {
+      shown: shown, stop: stopAll,
+      kit2: function(pane, s){ LS = s; setTimeout(function(){ layout(); paintButtons(); paintCause(); if(cue) cue.show(); }, 30);
+        return { stage: stage, ref: ref, about: [(function(){ var d = document.createElement('div'); d.className = 'bt-intro'; d.innerHTML = data.intro || ''; return d; })()] }; },
+      plain: function(){ host.appendChild(stage); host.appendChild(ref); setTimeout(layout, 30); }
+    };
   }
 
   /* ------------------------------------------------------- test yourself */
@@ -588,7 +988,7 @@
     function tip(a){ var v = pv(a.ang, a.len); return { x: a.tx + v.x, y: a.ty + v.y }; }
     function onObj(a){ return Math.hypot(a.tx - view.dot.x, a.ty - view.dot.y) < 2 || view.on(a.tx, a.ty); }
     function label(a){
-      var L = FB.labelsOf(p.scene).filter(function(l){ return l.agent === a.agent && l.rev === !!a.rev; })[0];
+      var L = FB.labelsOf(p.scene, p.res.obj).filter(function(l){ return l.agent === a.agent && l.rev === !!a.rev; })[0];
       return L ? L.text : 'not labeled yet';
     }
     function describe(a){ return TY[a.type].name + ', ' + label(a) + ', pointing ' + dirText(a.ang) + ', length ' + Math.round(a.len) + (onObj(a) ? '' : ', starting off the object'); }
@@ -690,7 +1090,7 @@
       var a = cur();
       if(!a || locked){ box.innerHTML = ''; box.hidden = true; return; }
       box.hidden = false;
-      var opts = FB.labelsOf(p.scene), v = a.agent ? (a.rev ? 'r:' : 'a:') + a.agent : '';
+      var opts = FB.labelsOf(p.scene, p.res.obj), v = a.agent ? (a.rev ? 'r:' : 'a:') + a.agent : '';
       box.innerHTML = '<div class="fb-ed-h"><svg viewBox="0 0 22 22" aria-hidden="true" class="fb-sw ' + TY[a.type].cls + '"><line x1="3" y1="11" x2="14" y2="11"/><polygon points="20,11 13,6.5 13,15.5"/></svg><b>' + sub(TY[a.type].sym) + '</b> ' + esc(TY[a.type].name) + '</div>' +
         '<div class="bt-ctl bt-select fb-agent"><label for="fbq-ag" class="sr-only">Who exerts it?</label><select id="fbq-ag"><option value="">Who exerts it? Choose…</option>' +
         opts.map(function(l){ var k = (l.rev ? 'r:' : 'a:') + l.agent; return '<option value="' + esc(k) + '"' + (k === v ? ' selected' : '') + '>' + esc(plain(sub(TY[a.type].sym)) + ', ' + l.text) + '</option>'; }).join('') + '</select></div>' +
@@ -853,11 +1253,13 @@
   }
 
   T.mount(SLUG, function(app, data){
-    var ex = null;
+    document.body.classList.add('fb2-root');
+    var ex = null, kit = !!(window.LevlKit2 && window.LevlStudio && app.getAttribute('data-studio'));
     T.modes(app, { slug: SLUG, labels: ['Explore', 'Test yourself'],
-      explore: function(host){ ex = explore(host, data); },
+      explore: function(host){ ex = explore(host, data, kit); },
       quiz: function(host){ quiz(host, data); },
-      onShow: function(m){ if(m !== 'explore' && ex) ex.stop(); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
+      onShow: function(m){ if(ex) ex.shown(m); },
+      studio: kit ? { kit2: function(pane, s){ return ex.kit2(pane, s); } } : {} });
+    if(!kit || !T.studioOf(app)) ex.plain();
   });
 })();
