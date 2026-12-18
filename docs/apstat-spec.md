@@ -373,6 +373,12 @@ All grading is code; nothing is graded by an AI model. Formats in `docs/apstat-a
     on a ruler (value and z rows), the region's lit share the probability; Region and 68 95 99.7 quiet. Binomial: one
     stack per count, the stacks the words include lit, a post where they stop. The normal curve over the binomial is
     gone (needs-author `ced-text`). Test yourself unchanged; sixteen new contexts for depth.
+25. (2026-12-17, `docs/tools-v2-stat-probability-trees-brief.md`) **Tools v2: Probability trees on the shared kit**,
+    `"kit2": true` now on this page (still free). Follow the branches: a floor plan where 10,000 people split at a fork
+    by A, then by B (6,000 rolls for the die); hall widths are head counts and an end room's share is P(A) · P(B | A).
+    Flip the question: the same people in a two way table; a header is the given line, the lit room over its total is
+    P(A | B), with a small Venn diagram. Test yourself unchanged; eight new contexts; mutually exclusive practice pairs
+    are no longer complements.
 
 ## 9. Open items for the owner
 

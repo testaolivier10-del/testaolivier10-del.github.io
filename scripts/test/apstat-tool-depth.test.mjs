@@ -60,3 +60,14 @@ test('distribution areas depth: every kind has a thousand or more different prob
   const ctx = load('distribution-areas').contexts;
   for (const t of ['normal', 'binomial']) assert.ok(ctx.filter(c => c.types.includes(t)).length >= 12, `${t}: fewer than 12 contexts`);
 });
+
+test('probability trees depth: every kind has thousands of different problems, from 12 contexts', () => {
+  const MIN = { tree: [5000, 12], table: [5000, 12], rules: [5000, 24] };
+  for (const [type, [min, st]] of Object.entries(MIN)) {
+    const n = pool('probability-trees', type, 6000);
+    assert.ok(n.problems >= min, `${type}: only ${n.problems} different problems (want ${min})`);
+    assert.ok(n.stories >= st, `${type}: only ${n.stories} different sentences (want ${st})`);
+  }
+  // mutually exclusive pairs in the rules problems are never complements (their chances need not add to 1)
+  for (const c of load('probability-trees').contexts) assert.ok(c.rules.disjoint.A !== c.ev.A || c.rules.disjoint.B !== c.ev.nA, c.id);
+});
