@@ -29,7 +29,7 @@ const AGREE = () => {
     }
     const A = cnt.AB + cnt.AnB, nA = N - A, near = (t, v) => Math.abs(+t - v) < 0.0000501;
     const chk = { A: A / N, nA: nA / N, AB: A ? cnt.AB / A : 0, AnB: A ? cnt.AnB / A : 0, nAB: nA ? cnt.nAB / nA : 0, nAnB: nA ? cnt.nAnB / nA : 0 };
-    for (const k in chk) if (!near(P.br[k].textContent, chk[k])) out.push(`branch ${k} "${P.br[k].textContent}" vs ${chk[k].toFixed(5)}`);
+    for (const k in chk) if (!near(P.br[k].textContent.split(' ').pop(), chk[k])) out.push(`branch ${k} "${P.br[k].textContent}" vs ${chk[k].toFixed(5)}`);
     if (!take && pills.length && !(S.sim && S.sim.done)) { const last = pills[pills.length - 1], v = +last.split('= ').pop(); if (Math.abs(v - cnt[S.leaf] / N) > 0.0000501) out.push(`cause "${last}" vs ${(cnt[S.leaf] / N).toFixed(5)}`); }
   } else {
     if (X.Dr.f2 >= 0.999) {

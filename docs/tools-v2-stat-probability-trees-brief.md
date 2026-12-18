@@ -71,3 +71,11 @@ line, leaving mid change, a real touch drag, reduced motion). Results in the pip
 
 ## Not done
 No real phone or screen reader pass; no CPU x4 timing of Send 1,000 people (one canvas, up to 1,000 dots a frame).
+
+## Review round 1 (2026-12-17): BLOCK (shared verdict), fixed
+The data's intro and how it works describe the new tabs (10,000 people, no question picker); the page lede and
+description too. Should fix, done: hall names with the shares on tablets and desktops ("Has it 0.05", "Positive 0.90";
+phones keep the shares, the end rooms name both events); at 390 the first visit cue sits below the first fork so the 0.10
+share shows; the independence takeaway now stays (it was replaced on the next paint); rules pairs whose chances can be
+anything in the drawn ranges (weather "has a high below freezing / above 85°F", "is windy"; spam by size; factory by
+colour; and others); "had a rain forecast"; "the share that".

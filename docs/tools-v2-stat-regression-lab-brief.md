@@ -64,7 +64,7 @@ scatterplots differ each time, but the old count did not see them).
 ## Accuracy
 The rod is the least squares line of the drawn points (`b = Sxy / Sxx`, `a = ȳ − b x̄`, the same as
 `ApStatDist.lsrl` for whole points); tested: `b = r sy / sx`, the line passes through (x̄, ȳ), nearby lines all have a
-larger sum of squares, and the far point in the study data moves the slope by more than 20%. The spring claim: for
+larger sum of squares, and dragging the last study point to the far bottom right corner (10 h, 30 points) moves the slope by more than 20% (no point in the shipped data does that on its own). The spring claim: for
 vertical springs of equal stiffness the rod's rest (no net force and no net turning) is where Σe = 0 and Σxe = 0, the
 normal equations of least squares. Interpretation wording follows the authoring guide (slope as the predicted change,
 r² as the share of variation accounted for, s as the typical prediction error, residual = actual − predicted).
@@ -76,3 +76,8 @@ handles and the best line, leaving mid change, a real touch drag, reduced motion
 
 ## Not done
 No real phone or screen reader pass; no CPU x4 timing of a point drag (each frame redraws up to 30 springs).
+
+## Review round 1 (2026-12-17): BLOCK (shared verdict), fixed
+Must fix: the lsrl slope hint said the formula is on the reference sheet; it is not (authoring guide), and the hint now
+says what b = r · sy ÷ sx means and that it is not on the sheet. Should fix, done: the residual plot carries thin lines at
+plus and minus s with their labels; the 20% sentence above says it holds after a drag, not for the shipped data.

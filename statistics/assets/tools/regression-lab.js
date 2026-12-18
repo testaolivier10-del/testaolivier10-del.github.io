@@ -321,6 +321,8 @@
         mk('rect', 'rl2-gridr', { x: g.l, y: g.rt, width: g.r - g.l, height: g.rb - g.rt, fill: 'url(#rl2-grid-' + seed + ')' }, gBack);
         P.zero = mk('line', 'rl2-rod0', { x1: g.l, y1: g.ry0, x2: g.r, y2: g.ry0 }, gMid);
         var rn = mk('text', 'rl2-an is-res', { x: g.l + 6, y: g.rt + (g.phone ? 13 : 15), 'text-anchor': 'start' }, gLabs); rn.textContent = 'Residuals'; P.rn = rn;
+        // the residual plot's scale: thin lines at plus and minus s, the typical prediction error
+        P.sLines = mk('path', 'rl2-sline', null, gMid); P.sP = mk('text', 'rl2-an is-s', { 'text-anchor': 'end' }, gLabs); P.sM = mk('text', 'rl2-an is-s', { 'text-anchor': 'end' }, gLabs);
         P.springs2 = mk('g', 'rl2-springs is-res', null, gMid); P.dots2 = mk('g', 'rl2-rdots', null, gMid);
       }
       var cl = 'url(#rl2-clip-' + seed + ')';
@@ -399,6 +401,9 @@
         at(P.rodB, { x1: L[0], y1: L[1], x2: L[2], y2: L[3] }); P.rodB.style.display = S.tab === 'b' ? '' : 'none';
       }
       P.springs.innerHTML = springs; if(P.springs2){ P.springs2.innerHTML = springs2; P.dots2.innerHTML = dots2; }
+      if(P.sLines){ var sOk = F && isFinite(F.s) && F.s > 0 && F.s < Dr.eMax * 0.95, yP = sOk ? g.ry(F.s) : 0, yM = sOk ? g.ry(-F.s) : 0, sT = sOk ? 's = ' + M.fixed(F.s, 1) : '';
+        at(P.sLines, { d: sOk ? 'M' + n1(g.l) + ' ' + n3(yP) + 'H' + n1(g.r) + 'M' + n1(g.l) + ' ' + n3(yM) + 'H' + n1(g.r) : 'M0 0' });
+        at(P.sP, { x: g.r - 4, y: yP - 4 }); stx(P.sP, sOk ? '+' + sT : ''); at(P.sM, { x: g.r - 4, y: yM + (g.phone ? 13 : 14) }); stx(P.sM, sOk ? '−' + sT : ''); }
       if(S.tab === 'b'){
         var m = mineLine(), Lm = [g.sx(X().lo), g.sy(m.a + m.b * X().lo), g.sx(X().hi), g.sy(m.a + m.b * X().hi)], tot = 0;
         at(P.mine, { x1: Lm[0], y1: Lm[1], x2: Lm[2], y2: Lm[3] }); P.mine.style.display = '';
@@ -444,7 +449,7 @@
       }
       stx(sTitle, title);
       var key = JSON.stringify(parts) + S.pre;
-      if(S.take && !busy()){ cause.take(S.take); say(S.take); S.take = null; settledKey = ''; return; }
+      if(S.take && !busy()){ cause.take(S.take); say(S.take); S.take = null; settledKey = key; return; }
       if(cause.el.classList.contains('is-take') && !busy() && key === settledKey) return;
       settledKey = key;
       cause.set(parts, S.pre);

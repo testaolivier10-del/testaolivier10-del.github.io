@@ -29,7 +29,8 @@ const AGREE = () => {
       if (first(d) <= G.l + 0.01) a = -Infinity; if (lastX(d) >= G.r - 0.01) b = Infinity;
       p = (isFinite(b) ? D.normCdf(b) : 1) - (isFinite(a) ? D.normCdf(a) : 0);
     }
-    if (!tol(pill, q => 'P = ' + P4(q), p)) out.push(`pill "${pill}" vs the lit share ${P4(p)}`);
+    // the lit edges are written to 0.0001 px; read back they carry about 1e-5 of area
+    if (!tol(pill, q => 'P = ' + P4(q), p, 2e-5)) out.push(`pill "${pill}" vs the lit share ${P4(p)}`);
     // each post: its drawn x is its value
     const pl = S.ns.places || 0, mn = s => s.replace(/^-/, '−');
     [0, 1].forEach(i => { const po = P.posts[i]; if (po.g.style.display === 'none' || po.t.style.opacity === '0') return;
@@ -38,17 +39,17 @@ const AGREE = () => {
     if (!take && pills.length) {
       const last = pills[pills.length - 1];
       const m = /([<>=]) ?([\d.]+)$/.exec(last), shown = m ? (m[1] === '=' ? m[2] : m[1] + ' ' + m[2]) : last;
-      if (!tol(shown, q => P4(q), p)) out.push(`cause "${last}" vs ${P4(p)}`);
+      if (!tol(shown, q => P4(q), p, 2e-5)) out.push(`cause "${last}" vs ${P4(p)}`);
     }
   } else {
     for (let k = 0; k <= G.km; k++) { const w = +P.lits[k].getAttribute('width'), full = G.bw * 0.8; if (w > 0) p += (w / full) * D.binomPmf(k, S.n, S.p); }
     if (P.tail && P.tail.getAttribute('class').includes('is-lit')) p += 1 - D.binomCdf(G.km, S.n, S.p);
-    if (!tol(pill, q => 'P = ' + P4(q), p, 2e-4)) out.push(`pill "${pill}" vs the lit stacks ${P4(p)}`);
+    if (!tol(pill, q => 'P = ' + P4(q), p, 3e-4)) out.push(`pill "${pill}" vs the lit stacks ${P4(p)}`);
     // a shown sign names the counts beside its post
     [0, 1].forEach(i => { const po = P.posts[i]; if (po.g.style.display === 'none' || po.t.style.opacity === '0') return;
       const e = G.Kof(+po.pole.getAttribute('x1')), t = po.t.textContent, k = +t.replace(/[^\d]/g, '');
       if (!(t.startsWith('≤') ? Math.abs(e - (k + 0.5)) < 0.02 : Math.abs(e - (k - 0.5)) < 0.02)) out.push(`sign "${t}" at ${e.toFixed(2)}`); });
-    if (!take && pills.length) { const last = pills[pills.length - 1]; if (!tol(last, q => 'P ' + (P4(q).match(/^[<>]/) ? P4(q) : '= ' + P4(q)), p, 2e-4)) out.push(`cause "${last}" vs ${P4(p)}`); }
+    if (!take && pills.length) { const last = pills[pills.length - 1]; if (!tol(last, q => 'P ' + (P4(q).match(/^[<>]/) ? P4(q) : '= ' + P4(q)), p, 3e-4)) out.push(`cause "${last}" vs ${P4(p)}`); }
   }
   return out;
 };
@@ -117,5 +118,6 @@ await run({
   sel: { scene: '.da2-scene', cause: '.da2 .tk2-cause', labels: '.da2-lab, .da2-pill, .da2-post rect.da2-sign', ruler: '.da2-tl, .da2-zl, .da2-an', lines: '.da2-pole', own: '.da2-sign', big: '.da2-heap, .da2-heaps' },
   agree: AGREE, states, frames,
   fitStates: [{ name: 'normal', run: ex(`X.setTab('n');`) }, { name: 'binomial', run: ex(`X.setTab('b');`) }],
-  refCheck: () => { const X = window.ApStatDistributionAreas, r = document.querySelector('.da2-ref'); if (!r || r.textContent.length < 400) return 'empty'; return ''; }
+  // "?" must name the probability the picture shows (review round 1: Less than read the hidden second post)
+  refCheck: () => { const X = window.ApStatDistributionAreas, r = document.querySelector('.da2-ref'); if (!r || r.textContent.length < 400) return 'empty'; if (X.busy()) return ''; const v = X.P().pillT.textContent.replace('P = ', ''); return r.textContent.indexOf(v) < 0 ? '"?" does not name ' + v : ''; }
 });

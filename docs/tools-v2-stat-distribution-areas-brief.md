@@ -77,3 +77,16 @@ k is X ≥ k + 1 (authoring guide).
 ## Not done
 No real phone or screen reader pass; no performance run under CPU x4 (one path per heap, one rect per stack, so the
 p-value explorer's numbers are the guide). The independent review is to come.
+
+## Review round 1 (2026-12-17): BLOCK, fixed
+`/home/claude/review-stat-lean1/REVIEW.md`. Must fix: (1) "?" reported Less than from the hidden second post: every
+probability now comes from `pN()` (Less than and Greater than read the one post, `S.a`), and the sweep's "?" check now
+requires "?" to name the probability the pill shows; (2) `genBinomial` drew "fewer than 1" and "more than n − 1", where
+the "X = …" distractor named the same counts as the key: k ≥ 2 for fewer and k ≤ n − 2 for more, with a test over 600
+seeds per context that no two options are the same set of counts. Should fix, all done: typing in More settings keeps
+focus (Esc closes the sheet); the note now says plainly that no normal curve is drawn and why, and the dead curve code
+and header text are gone; the inverse box names the exact boundary and the area at the post's rounded value; dark mode
+lights the event's stacks brighter than the rest; the cause line says "stacks"; generator wording (the inverse check
+sentence, z mistake whys by the boundary's side, no repeated P(X = k) or "13.5% = about 13.5%", "The score at that
+boundary"); the quiz figure drops μ when a boundary tag stands near it. Also found: a takeaway was replaced on the very
+next paint (all three tools); it now stays until something changes.

@@ -164,3 +164,8 @@
 .da2.da2-xs .tk2-cue .tk2-i{width:13px;height:13px;}
 .da2 .tk2-cue > :not(.tk2-cue-ar){position:relative;z-index:1;}
 .da2-ref math{math-style:normal;}
+/* review round 1: in dark mode the lit stacks must draw the eye, not the unlit ones */
+:root[data-theme="dark"] .da2-pg.da2-base .da2-tb{fill:color-mix(in srgb, var(--da-ballc) 35%, #3A4048);stroke:rgba(0,0,0,.45);}
+:root[data-theme="dark"] .da2-pg.da2-lit .da2-tb{fill:#F2A35E;}
+:root[data-theme="dark"] .da2-pb.da2-lit{fill-opacity:.72;}
+:root[data-theme="dark"] .da2-pg.da2-base .da2-tk{fill:color-mix(in srgb, var(--da-base) 18%, #3A4048);}

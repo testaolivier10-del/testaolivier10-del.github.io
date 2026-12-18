@@ -96,3 +96,13 @@ test('distribution-areas v2: the Explore studies give the areas the brief names,
   const ex = data.explore;
   for (const s of ex.normal.concat(ex.binomial)) assert.ok(s.short && s.token && s.story, s.id);
 });
+
+test('distribution-areas: "Which probability is …" never has two right answers (each option a different set of counts)', () => {
+  const { M, model } = runtime('distribution-areas');
+  const set = (t, n) => { const m = /X (\\le|\\ge|<|>|=) (\d+)/.exec(t); const a = +m[2]; return { '\\le': [0, a], '<': [0, a - 1], '=': [a, a], '\\ge': [a, n], '>': [a + 1, n] }[m[1]].join('-'); };
+  for (const c of data.contexts.filter(x => x.types.includes('binomial'))) for (let s = 1; s <= 600; s++) {
+    const p = model.generate(M.rng(s * 31 + 7), c, 'binomial'), st = p.steps.find(x => x.key === 'event');
+    const sets = st.options.map(o => set(o, p.data.n));
+    assert.equal(new Set(sets).size, sets.length, `${c.id} seed ${s}: ${st.options.join(' / ')}`);
+  }
+});

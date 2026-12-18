@@ -338,12 +338,13 @@
       else { at(P.inT, { x: mx0 + g.fs * 0.36, y: my0, transform: 'rotate(-90 ' + n1(mx0 + g.fs * 0.36) + ' ' + n1(my0) + ')' }); P.inT.setAttribute('text-anchor', 'middle'); }
       // branch shares, from the drawn counts
       var xb1 = g.x1 + (g.x2 - g.x1) * (g.phone ? 0.5 : 0.6), xb2 = g.x2 + (g.x3 - g.x2) * 0.6, midB = function(a, b){ return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
-      stx(P.br.A, P4s(c.A / c.N)); brLabel(P.br.A, 'A', xb1, midB([tY[0], s1], B.A), -1);
-      stx(P.br.nA, P4s(c.nA / c.N)); brLabel(P.br.nA, 'nA', xb1, midB([s1, tY[1]], B.nA), 1);
-      stx(P.br.AB, P4s(c.A ? c.AB / c.A : 0)); brLabel(P.br.AB, 'AB', xb2, midB([B.A[0], sA], B.AB), -1);
-      stx(P.br.AnB, P4s(c.A ? c.AnB / c.A : 0)); brLabel(P.br.AnB, 'AnB', xb2, midB([sA, B.A[1]], B.AnB), 1);
-      stx(P.br.nAB, P4s(c.nA ? c.nAB / c.nA : 0)); brLabel(P.br.nAB, 'nAB', xb2, midB([B.nA[0], snA], B.nAB), -1);
-      stx(P.br.nAnB, P4s(c.nA ? c.nAnB / c.nA : 0)); brLabel(P.br.nAnB, 'nAnB', xb2, midB([snA, B.nA[1]], B.nAnB), 1);
+      var nmB = function(k, v){ return G.phone ? v : ({ A: nm('A'), nA: nm('nA'), AB: nm('B'), AnB: nm('nB'), nAB: nm('B'), nAnB: nm('nB') })[k] + ' ' + v; };
+      stx(P.br.A, nmB('A', P4s(c.A / c.N))); brLabel(P.br.A, 'A', xb1, midB([tY[0], s1], B.A), -1);
+      stx(P.br.nA, nmB('nA', P4s(c.nA / c.N))); brLabel(P.br.nA, 'nA', xb1, midB([s1, tY[1]], B.nA), 1);
+      stx(P.br.AB, nmB('AB', P4s(c.A ? c.AB / c.A : 0))); brLabel(P.br.AB, 'AB', xb2, midB([B.A[0], sA], B.AB), -1);
+      stx(P.br.AnB, nmB('AnB', P4s(c.A ? c.AnB / c.A : 0))); brLabel(P.br.AnB, 'AnB', xb2, midB([sA, B.A[1]], B.AnB), 1);
+      stx(P.br.nAB, nmB('nAB', P4s(c.nA ? c.nAB / c.nA : 0))); brLabel(P.br.nAB, 'nAB', xb2, midB([B.nA[0], snA], B.nAB), -1);
+      stx(P.br.nAnB, nmB('nAnB', P4s(c.nA ? c.nAnB / c.nA : 0))); brLabel(P.br.nAnB, 'nAnB', xb2, midB([snA, B.nA[1]], B.nAnB), 1);
       // two shares in the same gap (the A hall's lower branch and the other hall's upper one) step apart sideways
       var yA = +P.br.AnB.getAttribute('y'), yN = +P.br.nAB.getAttribute('y'), fsb = g.phone ? 12 : 13.5;
       if(Math.abs(yA - yN) < fsb + 10){ var wa = twd(P.br.AnB.textContent, fsb, 900), wb = twd(P.br.nAB.textContent, fsb, 900), dx = (wa + wb) / 4 + 6;
@@ -456,7 +457,7 @@
       }
       stx(sTitle, title);
       var key = JSON.stringify(parts) + S.pre;
-      if(S.take && !busy()){ cause.take(S.take); say(S.take); S.take = null; settledKey = ''; return; }
+      if(S.take && !busy()){ cause.take(S.take); say(S.take); S.take = null; settledKey = key; return; }
       if(cause.el.classList.contains('is-take') && !busy() && key === settledKey) return;
       settledKey = key;
       cause.set(parts, S.pre);
@@ -576,7 +577,7 @@
     }
     function flipTake(){
       var c = Cset();
-      if(S.given === 'A' && S.cell === 'AB' && !S.took['flip' + S.sc.id]){ S.took['flip' + S.sc.id] = 1; S.take = 'Flipped: P(B | A) = ' + P4x(c.AB / c.A) + ' counts only A, but P(A | B) = ' + P4x(c.AB / c.B) + ' counts only B. They are different questions.'; }
+      if(S.given === 'A' && S.cell === 'AB' && !S.took['flip' + S.sc.id]){ S.took['flip' + S.sc.id] = 1; S.take = 'P(B | A) = ' + P4x(c.AB / c.A) + ' counts only A; P(A | B) = ' + P4x(c.AB / c.B) + ' counts only B.'; }
     }
 
     /* ---------------------------------------------------- Send 1,000 people (a simulation; tab 1) */
@@ -619,7 +620,7 @@
       }
       if(el0 > sim.ppl[sim.ppl.length - 1].t0 + dur){ sim.done = true; ctx2.clearRect(0, 0, G.W, G.H); simTake(); }
     }
-    function simTake(){ var c = Cset(), L = S.leaf, e = S.sim.leaf[L]; S.take = 'Sent 1,000: ' + e + ' ended in “' + leafName(L).toLowerCase() + '”, a share of ' + M.fixed(e / 1000, 3) + '. The exact probability is ' + P4x(c[L] / c.N) + '; more people would close in on it.'; }
+    function simTake(){ var c = Cset(), L = S.leaf, e = S.sim.leaf[L]; S.take = 'Sent 1,000: ' + e + ' ended in this room, a share of ' + M.fixed(e / 1000, 3) + '; the exact probability is ' + P4x(c[L] / c.N) + '.'; }
     function simStop(){ if(S.sim){ S.sim.done = true; } if(ctx2) ctx2.clearRect(0, 0, cv.width, cv.height); }
     function simClear(){ if(S.sim){ simStop(); S.sim = null; } }
     function simKeep(){ if(S.sim && S.sim.done) simTake(); }
@@ -660,7 +661,8 @@
 
     /* ---------------------------------------------------- the first visit cue and "Show me how" */
     var cueO = { key: 'apstat-probability-trees', text: 'Drag the fork', side: 'right',
-      at: function(){ if(!G || S.tab !== 't') return [0, 0]; var p = kA.el.querySelector('.tk2-knob'), c = C(), B = bands(c); return [G.x1 + 22, B.trunk[0] + c.A * G.Th / c.N]; void p; } };
+      // beside the first fork's knob; on a phone below it, over the big hall (beside it the cue covered a share)
+      at: function(){ if(!G || S.tab !== 't') return [0, 0]; var c = C(), B = bands(c), y = B.trunk[0] + c.A * G.Th / c.N; cueO.side = G.phone ? 'below' : 'right'; var b = layer.el.querySelector('.tk2-cue'); if(b) b.className = 'tk2-cue is-' + cueO.side; return G.phone ? [G.x1 + 30, y + 26] : [G.x1 + 22, y]; } };
     var cue = K.cue(layer, cueO);
     function hideCue(used){ if(used) S.touched = true; if(cue.active()) cue.hide(used); }
     var tour = K.tour({ key: 'apstat-probability-trees', label: 'Show me how', steps: [

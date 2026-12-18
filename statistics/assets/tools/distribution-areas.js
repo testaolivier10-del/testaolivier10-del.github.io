@@ -5,17 +5,8 @@
    Studio. Styles: distribution-areas.css.
 
    Explore, two distributions:
-     Normal     the curve in its context's units with z under it; one or two
-                boundary handles to drag (or arrow keys); the region (less
-                than, between, greater than) shaded and its probability; the
-                68-95-99.7 rule as an overlay. Details: the study, μ and σ,
-                a boundary from an area (inverse normal), every number.
-     Binomial   the bars of P(X = k); the event in words (at most, fewer
-                than, exactly, at least, more than) and its counts shaded; the
-                boundary count k to drag; the normal shape with mean np and SD
-                √(np(1 − p)) drawn over the bars for comparison only.
-   Why holds the work as the exam wants it: distribution, parameters,
-   boundary, direction, then the probability, by technology and by table.
+     Explore (tools v2) is explore2 below: the Normal and Binomial tabs on
+     the shared kit (docs/tools-v2-stat-distribution-areas-brief.md).
 
    Test yourself: ApStatTools.drill on distributionAreas.generate (a normal
    area, a boundary from an area, a binomial event in words, the empirical
@@ -135,12 +126,13 @@
         out.push(tag(G, tx0, G.t + 22, 'Yours ' + Y.text, 'da-ytag'));
       }
     }
-    out.push(txt(G.sx(mu), G.sy(peak) - 6, 'μ', 'da-cl'));
+    // μ over the peak, unless a boundary's tag stands near it (the inverse figure on a phone)
+    if(v.tags === false || !bounds.some(function(x){ return Math.abs(G.sx(x) - G.sx(mu)) < 46; })) out.push(txt(G.sx(mu), G.sy(peak) - 6, 'μ', 'da-cl'));
     out.push(xAxis(G, { minDec: v.places || 0, z: v.noZ ? null : { mu: mu, sd: sd }, label: v.label, avoid: v.handles ? bounds.map(function(x){ return G.sx(x); }) : null }));
     return { svg: out.join(''), G: G };
   }
 
-  /* The binomial picture. v: { n, p, lo, hi, shade, curve, W, H, label, k } */
+  /* The binomial picture. v: { n, p, lo, hi, shade, W, H, label, k } */
   function binomFig(v){
     var n = v.n, p = v.p, W = v.W, H = v.H, small = W < 420, pm = [], top = 0, k;
     for(k = 0; k <= n; k++){ pm.push(D().binomPmf(k, n, p)); if(pm[k] > top) top = pm[k]; }
@@ -157,7 +149,6 @@
       var x = G.sx(k), y = G.sy(pm[k]), inE = v.shade && v.lo != null && k >= v.lo && k <= v.hi;
       out.push('<rect class="da-bar' + (inE ? ' is-in' : '') + (k === v.k ? ' is-k' : '') + '" x="' + f2(x - bw / 2) + '" y="' + f2(y) + '" width="' + f2(bw) + '" height="' + f2(Math.max(0, G.b - y)) + '" rx="' + (bw > 10 ? 2 : 0) + '"/>');
     }
-    if(v.curve){ var fN = function(x){ return D().normPdf(x, mean, sd); }; out.push('<path class="da-ncurve" d="' + curvePath(fN, G, lo, hi) + '"/>'); }
     if(v.barLabels && bw >= 30 && n <= 20) for(k = Math.ceil(lo); k <= Math.floor(hi); k++){ if(pm[k] < 0.0005) continue; out.push(txt(G.sx(k), G.sy(pm[k]) - 5, pm[k].toFixed(3).replace(/^0/, ''), 'da-bl' + (v.shade && v.lo != null && k >= v.lo && k <= v.hi ? ' is-in' : ''))); }
     if(v.showP && v.shade && v.lo != null && v.hi >= v.lo){
       // A bracket over the bars in the event, with their total.
@@ -317,6 +308,8 @@
 
     /* ---------------------------------------------------- the model as drawn */
     function places(){ return S.ns.places || 0; }
+    // the region's probability from the posts as set (Less than and Greater than use the one post, S.a)
+    function pN(mode, a, b){ mode = mode || S.mode; a = a == null ? S.a : a; b = b == null ? S.b : b; return mode === 'less' ? DA.normal(S.mu, S.sd, 'less', -Infinity, a) : mode === 'greater' ? DA.normal(S.mu, S.sd, 'greater', a, Infinity) : DA.normal(S.mu, S.sd, 'between', a, b); }
     function grid(){ return S.ns.grid || 1; }
     function fmtX(v){ return minus(F(v, places())); }
     function U(v){ return (v - S.mu) / S.sd; }
@@ -570,14 +563,14 @@
       } else {
         var lo = Math.round(Dr.le + 0.5), hi = Math.round(Dr.re - 0.5), r = targetRange(), set = Math.abs(Dr.le - (r[0] - 0.5)) < 1e-6 && Math.abs(Dr.re - (r[1] + 0.5)) < 1e-6;
         var hiT = hi >= G.km && G.km < S.n ? S.n : hi;
-        var bars = lo > hi ? 'no bars' : lo === hi ? 'bar ' + lo : (G.phone ? lo + ' to ' + hiT : 'bars ' + lo + ' to ' + hiT);
+        var bars = lo > hi ? 'no stacks' : lo === hi ? 'stack ' + lo : (G.phone ? lo + ' to ' + hiT : 'stacks ' + lo + ' to ' + hiT);
         parts = [{ t: REL_WORD[S.rel] + ' ' + S.k, role: 'post' }, { t: set ? relSymOf(S.rel, S.k) : '…', role: 'z' }, { t: set ? bars : '…', role: 'bars' }, { t: 'P ' + EQ(d.p), role: 'p' }];
         if(G.phone) parts.splice(1, 1);
         title = 'Binomial distribution with n = ' + S.n + ' and p = ' + S.p + ': one stack for each count; the lit stacks, ' + bars + ', add to ' + P4(d.p) + '.';
       }
       stx(sTitle, title);
       var key = JSON.stringify(parts) + S.pre;
-      if(S.take && !busy()){ cause.take(S.take); say(S.take); S.take = null; settledKey = ''; return; }
+      if(S.take && !busy()){ cause.take(S.take); say(S.take); S.take = null; settledKey = key; return; }
       if(cause.el.classList.contains('is-take') && !busy() && key === settledKey) return;
       settledKey = key;
       cause.set(parts, S.pre);
@@ -634,8 +627,8 @@
       at: function(){ return G && S.tab === 'n' ? [G.X(U(Dr.x1)), G.yb] : null; },
       pick: function(x){ if(!G || S.tab !== 'n') return null; var r = xRange(), v = clamp(snapX(V(G.Uof(x))), r[0], r[1]); if(S.mode === 'between') v = Math.min(v, M.round(S.b - grid(), places() + 2)); return v; },
       dir: function(){ return 0; },
-      valuetext: function(v){ return fmtX(v) + ' ' + S.ns.units + ', z = ' + minus(F(U(v), 2)) + ', probability ' + P4(DA.normal(S.mu, S.sd, S.mode, v, S.mode === 'between' ? S.b : v).p); },
-      onStart: function(){ hideCue(true); if(fromN == null) fromN = DA.normal(S.mu, S.sd, S.mode, S.a, S.b).p; },
+      valuetext: function(v){ return fmtX(v) + ' ' + S.ns.units + ', z = ' + minus(F(U(v), 2)) + ', probability ' + P4(pN(S.mode, v).p); },
+      onStart: function(){ hideCue(true); if(fromN == null) fromN = pN().p; },
       onInput: function(v){ setA(v, k1.dragging() ? 0 : 240); tourDid('drag'); },
       onEnd: function(){ endDrag(); } };
     var k1 = K.handle(layer, o1); k1.el.classList.add('da2-knob');
@@ -644,7 +637,7 @@
       pick: function(x){ if(!G || S.tab !== 'n') return null; var r = xRange(); return clamp(Math.max(snapX(V(G.Uof(x))), M.round(S.a + grid(), places() + 2)), r[0], r[1]); },
       dir: function(){ return 0; },
       valuetext: function(v){ return fmtX(v) + ' ' + S.ns.units + ', z = ' + minus(F(U(v), 2)) + ', probability between ' + P4(DA.normal(S.mu, S.sd, 'between', S.a, v).p); },
-      onStart: function(){ hideCue(true); if(fromN == null) fromN = DA.normal(S.mu, S.sd, S.mode, S.a, S.b).p; },
+      onStart: function(){ hideCue(true); if(fromN == null) fromN = pN().p; },
       onInput: function(v){ setB(v, k2.dragging() ? 0 : 240); },
       onEnd: function(){ endDrag(); } };
     var k2 = K.handle(layer, o2); k2.el.classList.add('da2-knob');
@@ -673,7 +666,7 @@
     function setB(v, dur){ S.b = v; S.emp = 0; S.pre = ''; pressAll(); tween('x2', v, dur, easeOut); toRegion(dur); go(); }
     function endDrag(){
       var from = fromN; fromN = null; if(from == null) return;
-      var p = DA.normal(S.mu, S.sd, S.mode, S.a, S.b).p;
+      var p = pN().p;
       if(Math.abs(p - from) > 0.25 && !S.took['far' + S.ns.id]){ S.took['far' + S.ns.id] = 1; S.take = (E.takeaways || {}).area || 'The probability is the share of the heap that is lit: more of the heap past the post, more probability.'; }
       if(S.take && !busy()){ paint(); settled(); }
     }
@@ -839,7 +832,7 @@
     function refHtml(){
       var x = '<p class="da2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use it, step by step.</p>';
       if(S.tab === 'n' && S.ns){
-        var c = S.ns, d = places(), sdT = F(S.sd, d + (S.sd < 1 ? 2 : 0)), r = DA.normal(S.mu, S.sd, S.mode, S.a, S.b), u = ' ' + c.units;
+        var c = S.ns, d = places(), sdT = F(S.sd, d + (S.sd < 1 ? 2 : 0)), r = pN(), u = ' ' + c.units;
         var ev = S.mode === 'less' ? 'X < ' + F(S.a, d) : S.mode === 'greater' ? 'X > ' + F(S.a, d) : F(S.a, d) + ' < X < ' + F(S.b, d);
         var evTex = S.mode === 'less' ? 'X < ' + F(S.a, d) : S.mode === 'greater' ? 'X > ' + F(S.a, d) : F(S.a, d) + ' < X < ' + F(S.b, d);
         var za = (S.a - S.mu) / S.sd, zb = (S.b - S.mu) / S.sd;
@@ -872,22 +865,26 @@
         x += '<div class="table-wrap" tabindex="0" role="region" aria-label="The stacks in the event"><table class="ls-tbl"><caption>The stacks in the event, total ' + P4(bn.p) + '</caption><thead><tr><th scope="col">k</th><th scope="col">P(X = k)</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
         x += '<h3>More settings</h3><div class="da2-set"><label for="da2-n-' + seed + '">Number of trials n</label><input type="text" id="da2-n-' + seed + '" class="da2-type" inputmode="numeric" autocomplete="off" spellcheck="false" value="' + S.n + '"><label for="da2-p-' + seed + '">Chance of success p</label><input type="text" id="da2-p-' + seed + '" class="da2-type" inputmode="decimal" autocomplete="off" spellcheck="false" value="' + S.p + '"></div><p class="da2-msg" aria-live="polite"></p>';
         x += '<h3>Keys</h3><p>The knob under the stacks: left and right arrows move k by one count, Shift or Page Up and Down by ten, Home and End to the ends. A press on the stacks brings k there.</p>';
-        x += '<p class="da2-note">The old tool drew a normal curve over the stacks “for comparison only”. It is left out: the normal approximation to the binomial is not part of the revised course, and every probability here is exact.</p>';
+        x += '<p class="da2-note">No normal curve is drawn over the stacks: the normal approximation to the binomial is not part of the revised course, and every probability here is exact.</p>';
       }
       x += '<div class="da2-about">' + (data.intro ? tx(data.intro) : '') + '<h3>' + esc(data.howItWorksTitle || 'How it works') + '</h3>' + tx(data.howItWorks || '') + '</div>';
-      if(ref._h !== x){ ref._h = x; ref.innerHTML = x; bindRef(); }
+      // a re-render keeps the focused box focused (so Esc still closes the sheet) and the last message
+      if(ref._h !== x){ var fid = ref.contains(document.activeElement) ? document.activeElement.id : '', om = ref.querySelector('.da2-msg'), mt = om ? om.textContent : '';
+        ref._h = x; ref.innerHTML = x; bindRef();
+        var nm = ref.querySelector('.da2-msg'); if(nm && mt) nm.textContent = mt;
+        if(fid){ var fe = document.getElementById(fid); if(fe) try{ fe.focus({ preventScroll: true }); }catch(e){} } }
     }
     // forgiving numbers: "0.9", ".9", "90%", "90 %", "9,5"
     function num(s){ var t = String(s).trim().replace(',', '.').replace(/\s+/g, ''), pc = /%$/.test(t), v = parseFloat(t.replace(/[^0-9.\-−]/g, '').replace('−', '-')); return isFinite(v) ? (pc ? v / 100 : v) : null; }
     function bindRef(){
       var hw = ref.querySelector('[data-how]'); if(hw) hw.addEventListener('click', function(){ startTour(); });
-      var msg = ref.querySelector('.da2-msg');
-      function tell(t){ if(msg) msg.textContent = t; }
+      function tell(t){ var m = ref.querySelector('.da2-msg'); if(m) m.textContent = t; }
+      // after a change the sheet re-renders: focus goes back to the same box, so Esc still closes the sheet
       function on(id, fn){ var i = ref.querySelector('#' + id + '-' + seed); if(i) i.addEventListener('change', function(){ fn(i.value, i); }); }
       on('da2-inv', function(v){ var a = num(v); if(a == null || !(a > 0 && a < 1)) return tell('Type an area between 0 and 1, such as 0.90 or 90%.');
         var inv = DA.inverse(S.mu, S.sd, a, 'left'), r = xRange(), x0 = clamp(M.round(inv.x, places() + 1), r[0], r[1]);
         if(S.mode !== 'less') setMode('less');
-        S.a = x0; knobLimits(); k1.value(x0); finish(); setA(x0, 400); tell('The post moved to ' + F(x0, places() + 1) + ' ' + S.ns.units + ' (z = ' + minus(F(inv.z, 3)) + ').'); });
+        S.a = x0; knobLimits(); k1.value(x0); finish(); setA(x0, 400); tell('The exact boundary is ' + F(inv.x, places() + 2) + ' ' + S.ns.units + ' (z = ' + minus(F(inv.z, 3)) + '); the post stands at ' + F(x0, places() + 1) + ', so its area to the left is ' + P4(pN('less', x0).p) + '.'); });
       on('da2-mu', function(v){ var m = num(v); if(m == null) return tell('Type a number for the mean.'); setNs(S.ns.id, true, m, S.sd); tell('Mean set to ' + m + '.'); });
       on('da2-sd', function(v){ var s = num(v); if(s == null || !(s > 0)) return tell('The standard deviation must be a positive number.'); setNs(S.ns.id, true, S.mu, s); tell('Standard deviation set to ' + s + '.'); });
       on('da2-n', function(v){ var n = Math.round(num(v)); if(!(n >= 1 && n <= 100)) return tell('Type a whole number of trials from 1 to 100.'); setBs(S.bs.id, true, n, S.p); tell('n set to ' + n + '.'); });
@@ -920,7 +917,7 @@
       _t: { S: S, Dr: Dr, P: function(){ return P; }, G: function(){ return G; }, busy: busy, finish: function(){ finish(); paint(); settled(); },
         drawnN: function(){ return drawnN(); }, drawnB: function(){ return drawnB(); }, kMax: kMax,
         setNs: function(id){ setNs(id, true); }, setBs: function(id){ setBs(id, true); }, setTab: function(v){ tabs.value(v); setTab(v); },
-        setMode: setMode, emp: empStep, setRel: setRel, a: function(v){ fromN = DA.normal(S.mu, S.sd, S.mode, S.a, S.b).p; k1.value(v); setA(v, 240); endDrag(); },
+        setMode: setMode, emp: empStep, setRel: setRel, a: function(v){ fromN = pN().p; k1.value(v); setA(v, 240); endDrag(); },
         b: function(v){ k2.value(v); setB(v, 240); }, k: function(v){ kK.value(v); setK(v, 260); },
         reset: function(){ bReset.click(); }, cause: cause, cue: cue, tour: tour, k1: k1, k2: k2, kK: kK, xRange: xRange, kLim: kLim, relayout: relayout,
         go: function(m){ var b = document.querySelector('.bt-mode[data-m="' + m + '"]'); if(b) b.click(); } }
