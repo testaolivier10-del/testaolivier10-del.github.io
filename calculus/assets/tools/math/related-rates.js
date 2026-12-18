@@ -266,8 +266,11 @@
 
   var GEN = {};
   GEN.ladder = function(r){
-    var trip = r.pick([[13, 5, 12], [13, 12, 5], [10, 6, 8], [10, 8, 6], [15, 9, 12], [15, 12, 9], [17, 8, 15], [17, 15, 8], [25, 7, 24], [25, 24, 7], [25, 15, 20], [25, 20, 15]]);
-    var L = trip[0], x = trip[1], y = trip[2], k = r.pick([1, 1.5, 2, 3, 4]), top = r() < 0.4;
+    /* Depth (owner 2026-12-16): every Pythagorean ladder up to 30 ft (3-4-5, 5-12-13, 8-15-17, 7-24-25, 20-21-29 and
+       their multiples, either leg on the ground), eight given speeds, either end given: about 500 problems. */
+    var base = r.pick([[5, 3, 4], [13, 5, 12], [17, 8, 15], [25, 7, 24], [29, 20, 21]]), mult = r.int(1, Math.max(1, Math.floor(30 / base[0])));
+    var trip = r() < 0.5 ? [base[0] * mult, base[1] * mult, base[2] * mult] : [base[0] * mult, base[2] * mult, base[1] * mult];
+    var L = trip[0], x = trip[1], y = trip[2], k = r.pick([0.5, 1, 1.5, 2, 2.5, 3, 4, 5]), top = r() < 0.4;
     var L2 = L * L, dx, dy;
     if(!top){ dx = k; dy = -x * dx / y; } else { dy = -k; dx = -y * dy / x; }
     var fps = n(k) + (k === 1 ? ' foot' : ' feet') + ' per second', known = top ? 'the top slides down the wall at ' + fps : 'the bottom slides away from the wall at ' + fps;
@@ -370,8 +373,9 @@
   };
 
   GEN.shadow = function(r){
-    var pair = r.pick([[15, 6], [12, 6], [18, 6], [16, 6], [20, 5], [15, 5], [14, 6]]);
-    var Hl = pair[0], hp = pair[1], w = r.pick([3, 4, 5, 6]), x = r.pick([10, 12, 15, 20, 24, 30]), k = hp / (Hl - hp);
+    // Depth: lights 12 to 24 ft, walkers 5 to 6.5 ft, walking 2 to 7 ft/s, 8 to 40 ft from the post: about 2,000 problems
+    var pair = r.pick([[15, 6], [12, 6], [18, 6], [16, 6], [20, 5], [15, 5], [14, 6], [24, 6], [21, 6], [13, 6.5], [20, 6.5], [22, 5.5], [18, 5]]);
+    var Hl = pair[0], hp = pair[1], w = r.pick([2, 2.5, 3, 3.5, 4, 5, 6, 7]), x = r.pick([8, 10, 12, 15, 18, 20, 24, 30, 36, 40]), k = hp / (Hl - hp);
     var ds = k * w, dz = w + ds;
     var text = H('<p>A person ' + hp + ' feet tall walks away from a ' + Hl + '-foot streetlight at ' + w + ' feet per second. When the person is ' + x + ' feet from the post, how fast is the shadow getting longer, and how fast is the tip of the shadow moving?</p><p class="bt-small">Let <i>x</i> be the person\'s distance from the post and <i>s</i> the length of the shadow, in feet, at time <i>t</i> seconds.</p>');
     var kt = ftex(k);
@@ -411,7 +415,8 @@
   };
 
   GEN.ripple = function(r){
-    var r0 = r.pick([3, 4, 5, 6, 8, 10]), k = r.pick([0.5, 1, 1.5, 2, 3]), byArea = r() < 0.5;
+    // Depth: radius 2 to 15 ft, ten speeds, given by the radius or by the area: about 280 problems
+    var r0 = r.int(2, 15), k = r.pick([0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4]), byArea = r() < 0.5;
     var dA = 2 * Math.PI * r0 * k, A = Math.PI * r0 * r0;
     var when = byArea ? 'the area inside the ripple is ' + (r0 * r0) + 'π square feet' : 'the radius is ' + r0 + ' feet';
     var text = H('<p>A stone drops into a pond, and a circular ripple spreads so that its radius grows at ' + n(k) + (k === 1 ? ' foot' : ' feet') + ' per second. How fast is the area inside the ripple growing when ' + when + '?</p><p class="bt-small">Let <i>r</i> be the radius in feet and <i>A</i> the area in square feet, at time <i>t</i> seconds.</p>');
@@ -452,8 +457,9 @@
 
   GEN.balloon = function(r){
     // a whole number of feet high (400 × 4/3 would be 533.333...)
-    var d = r.pick([300, 400, 500, 600, 800]), ratio = r.pick([[3, 4], [4, 3], [1, 1], [1, 2], [2, 1]].filter(function(q){ return d * q[0] % q[1] === 0; })), h = d * ratio[0] / ratio[1];
-    var v = r.pick([100, 120, 150, 200, 240, 300]);
+    // Depth: the observer 200 to 1,200 ft away, seven heights in proportion, nine speeds: about 400 problems
+    var d = r.int(2, 12) * 100, ratio = r.pick([[3, 4], [4, 3], [1, 1], [1, 2], [2, 1], [3, 2], [2, 3]].filter(function(q){ return d * q[0] % q[1] === 0; })), h = d * ratio[0] / ratio[1];
+    var v = r.pick([60, 80, 100, 120, 150, 180, 200, 240, 300]);
     var tan = h / d, sec2 = 1 + tan * tan, dth = v / (d * sec2);
     var text = H('<p>A hot-air balloon rises straight up from a field at ' + v + ' feet per minute. An observer stands on the ground ' + d + ' feet from the launch point. How fast is the angle of elevation of the observer\'s line of sight increasing when the balloon is ' + n(h) + ' feet high?</p><p class="bt-small">Let <i>h</i> be the height in feet and <i>θ</i> the angle of elevation in radians, at time <i>t</i> minutes.</p>');
     var steps = [

@@ -74,3 +74,16 @@ test('related-rates: a planted wrong key is caught', () => {
   try { assert.ok(check(data(), loadMap()).some(e => /dh\/dt/.test(e))); }
   finally { model.generate = real; }
 });
+
+/* Depth (owner 2026-12-16, docs/tools-v2-calc-related-rates-brief.md "Depth"): every scene draws from a generated pool.
+   Distinct problems over 3,000 seeds, per scene. */
+test('related-rates: every scene has a deep pool (distinct problems over 3,000 seeds)', () => {
+  const { model, M } = runtime('related-rates');
+  const d = JSON.parse(readFileSync(`${ROOT}/calculus/data/tools/related-rates.json`, 'utf8'));
+  const MIN = { ladder: 250, ripple: 200, shadow: 600, cone: 400, balloon: 300 };
+  for (const c of d.contexts) {
+    const seen = new Set();
+    for (let s = 1; s <= 3000; s++) { const p = model.generate(M.rng(s * 31 + 7), c); seen.add(p.text); }
+    assert.ok(seen.size >= MIN[c.kind], `${c.kind}: ${seen.size} distinct problems, want ${MIN[c.kind]}`);
+  }
+});
