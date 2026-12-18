@@ -592,9 +592,9 @@
     /* ---------------------------------------------------- the cue and "Show me how" */
     var touched = false;
     function userActs(){ if(!touched){ touched = true; hideCue(true); } }
-    var cueO = { key: KEY, text: 'Drag the hiker along the road', side: 'right', at: function(){ if(!G || st.tab !== 'read') return [0, 0]; var px = G.sx(st.xd), py = G.sy(c.f(st.xd)); return cueO.side === 'right' ? [px + 26, py - 18] : [px, py + 30]; } };
+    var cueO = { key: KEY, text: 'Drag the hiker along the road', side: 'right', at: function(){ if(!G || st.tab !== 'read') return [0, 0]; var px = G.sx(st.xd), py = G.sy(c.f(st.xd)); return cueO.side === 'right' ? [px + 26, py - 18] : [px, py + 56]; } };
     var cue = K.cue(layer, cueO);
-    function cueShow(){ if(!G || st.tab !== 'read' || touched) return; cueO.side = G.R - G.sx(st.xd) > 240 ? 'right' : 'below'; cue.show(); }
+    function cueShow(){ if(!G || st.tab !== 'read' || touched) return; cueO.side = G.R - G.sx(st.xd) > 260 ? 'right' : 'below'; cue.show(); }
     function hideCue(used){ if(cue.active()) cue.hide(used); }
     var tour = K.tour({ key: KEY, label: 'Show me how', steps: [
       { id: 'drag', text: 'Drag the hiker along the road. Under it the signs of f′ (uphill or downhill) and f″ (bowl or cap) fill in where you have walked.', target: function(){ return Hk.knob; } },
