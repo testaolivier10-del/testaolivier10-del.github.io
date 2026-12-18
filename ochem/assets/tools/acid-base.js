@@ -390,13 +390,17 @@
       return esc(c.name) + ' is a positive ion: losing H⁺ leaves a neutral base with no negative charge to hold at all. The four factors compare where a negative charge sits, so they do not settle a cation against a neutral acid; compare like with like.';
     }
     if(gap < 2) return 'These two are under 2 pK<sub>a</sub> units apart, and at a gap that small an effect the four factors leave out decides, usually solvation: how closely the solvent surrounds and stabilizes the anion.';
+    if(t.id === 'cyclopentadiene') return 'Losing this proton makes the ring aromatic (six π electrons all the way round), and the charge is shared by all five carbons. That is worth far more than ' + (f === 'Atom' ? 'the change of atom' : 'what the first differing factor suggests') + '.';
     if(f === 'Atom'){
       if(t.resO > w.resO || t.res > w.res) return esc(t.name) + '’s conjugate base shares its charge by resonance over ' + t.res + ' atoms (' + t.resO + ' of them electronegative), and here that sharing is worth more than the change of atom. ARIO’s order is a guide for close cases, not a law: two oxygens sharing a charge can beat a single bigger or more electronegative atom.';
-      if(t.id === 'cyclopentadiene') return 'Losing this proton makes the ring aromatic (six π electrons all the way round), and the charge is shared by all five carbons. That is worth far more than the change of atom.';
       if(t.hyb === 'sp' && w.hyb !== 'sp') return esc(t.name) + '’s charge sits in an sp orbital (50% s), held close to the nucleus' + (t.ind > w.ind ? ', with a nitrogen pulling through the triple bond' : '') + '. Together that outweighs the change of atom here.';
       if(t.ind > w.ind) return esc(t.name) + ' has strong electron withdrawing groups pulling on the charge, which outweighs the change of atom here.';
     }
-    if(f === 'Resonance') return 'Counting the atoms that share the charge favors ' + esc(w.name) + ', but part of its charge is spread onto carbon atoms (or, in an enolate or nitronate, kept on carbon in one form), which hold a negative charge poorly, while ' + esc(t.name) + ' keeps its charge on oxygen. What the charge spreads onto matters more than how many atoms it reaches.';
+    if(f === 'Resonance'){
+      if(t.hyb === 'sp' && w.hyb !== 'sp') return 'Counting the atoms that share the charge favors ' + esc(w.name) + ', but ' + esc(t.name) + '’s charge sits in an sp orbital (50% s), held close to the nucleus' + (t.ind > w.ind ? ', with a nitrogen pulling through the triple bond' : '') + '. Here that outweighs sharing the charge over more atoms.';
+      var tOn = carrierOf(t) === 'O' && t.res <= 1 ? 'keeps its charge on oxygen' : carrierOf(t) === 'O' || t.atom === 'O' ? 'puts most of its charge on oxygen' : 'holds its charge better';
+      return 'Counting the atoms that share the charge favors ' + esc(w.name) + ', but part of its charge is spread onto carbon atoms (or, in an enolate or nitronate, kept on carbon in one form), which hold a negative charge poorly, while ' + esc(t.name) + ' ' + tOn + '. What the charge spreads onto matters more than how many atoms it reaches.';
+    }
     return 'Here another factor outweighs the first one that differs; the measured values settle it.';
   }
 
