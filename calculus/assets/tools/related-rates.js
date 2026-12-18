@@ -1,22 +1,16 @@
-/* Related rates (Unit 4, Premium; docs/apcalc-spec.md section 6). Job: watch
-   rates change together in a real scene, then write the chain of equations
-   that links them. OWNED BY THIS TOOL ONLY. Model: ApCalcMath.relatedRates
-   (calculus/assets/tools/math/related-rates.js); frame: ApCalcTools.modes and
-   drill on the Tool Studio; small graph: ApCalcPlot.
+/* Related rates, tools v2 (docs/tools-v2-calc-related-rates-brief.md; the standard: docs/tools-v2-standard.md). On the
+   shared kit (assets/course/tool-kit2.js) through the course adapter ApCalcTools.studioKit2. OWNED BY THIS TOOL ONLY.
+   Model: ApCalcMath.relatedRates (calculus/assets/tools/math/related-rates.js).
 
-   Explore: five illustrated scenes (sliding ladder, filling cone, shadow
-   under a streetlight, spreading ripple, rising balloon). One quantity is
-   driven at a rate the student sets with the slider; drag the moving part
-   (or use the arrow keys on it) to choose the moment, or press Play to let
-   time run. Every quantity and its rate is read live beside the scene, the
-   scene carries arrows for the given rate (blue) and the rate it causes
-   (crimson), and "Why?" holds the chain of equations with this moment's
-   numbers. Details: the watched rate against the driver (a graph), and every
-   number.
+   EXPLORE (free play, nothing graded, no side panel): five scenes drawn as the real thing (a sliding ladder, a filling
+   cone, a shadow under a streetlight, a spreading ripple, a rising balloon). Drag the moving part to pick the moment;
+   the given rate is the blue arrow on it (drag its tip to change it, quiet); the watched quantity's rate is the crimson
+   arrow (tap a grey name to watch another quantity). Arrow lengths are the rates' sizes. Run lets time pass. The cause
+   line names this moment, the watched value and its rate from the equation; "?" holds the chain of equations.
 
-   Test yourself: seeded problems from the model (relation, d/dt, the
-   moment's values, the rate with its sign, its meaning), each with the
-   scene drawn from the problem's own numbers. */
+   TEST YOURSELF (unchanged): seeded problems from the model (relation, d/dt, the moment's values, the rate with its
+   sign, its meaning), each with the scene drawn from the problem's own numbers (the ART drawings below); records
+   related-rates:<context>:<step>. */
 (function(){
   'use strict';
   var T = window.ApCalcTools, M = window.ApCalcMath, P = window.ApCalcPlot, X = window.ApCalcTex;
@@ -259,222 +253,423 @@
 
   /* ============================================================ explore */
   T.mount('related-rates', function(app, data){
-    var ex = null;
-    T.modes(app, { slug: 'related-rates',
-      explore: function(host){ ex = explore(host, data); },
+    var ex = null, kit = !!(window.LevlKit2 && window.LevlStudio && app.getAttribute('data-studio'));
+    var md = T.modes(app, { slug: 'related-rates', labels: ['Explore', 'Test yourself'],
+      explore: function(h){ ex = explore2(h, data); if(window.LevlToolTest) window.ApCalcRelatedRates = ex._t; },
       quiz: function(host){ quiz(host, data); },
-      onShow: function(m){ if(m !== 'explore' && ex) ex.pause(); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
+      onShow: function(m){ if(ex) ex.shown(m); },
+      studio: kit ? { kit2: function(pane, s){ return ex.kit2(pane, s); } } : {} });
+    if(!kit || !T.studioOf(app)) ex.plain();
+    return md;
   });
 
-  function explore(host, data){
-    var LS = null, scenes = RR.ORDER.filter(function(id){ return !data.scenes || data.scenes.indexOf(id) > -1; });
-    var st = { id: scenes[0], u: 0, rate: 0, t: 0, playing: false, phase: 0, touched: false };
-    var cue = T.cue('Drag the moving part, or press Play. The slider sets the given rate.');
-    host.innerHTML =
-      '<section class="bt-problem rr-card" aria-label="Related rates explorer">' +
-        '<div class="rr-stage">' +
-          '<div class="rr-scene-wrap"><svg class="rr-scene" viewBox="0 0 420 290" preserveAspectRatio="xMidYMid meet" role="group"><g class="rr-art" aria-hidden="true"></g></svg></div>' +
-          '<div class="rr-side"><div class="rr-read"></div><div class="rr-graph rr-graph-stage" aria-hidden="true"></div></div>' +
-        '</div>' +
-        '<div class="rr-ctl">' +
-          '<div class="rr-scenes ls-scroll" role="group" aria-label="Scene">' + scenes.map(function(id){ return '<button type="button" class="bt-btn rr-sc" data-s="' + id + '" aria-pressed="false" aria-label="' + esc(RR.SCENES[id].name) + '">' + esc(RR.SCENES[id].short) + '</button>'; }).join('') + '</div>' +
-          '<div class="rr-slot"></div>' +
-          '<div class="bt-buttons rr-btns"><button type="button" class="bt-btn ls-btn ls-pri rr-play">Play</button><button type="button" class="bt-btn ls-btn rr-reset">Start over</button></div>' +
-        '</div>' +
-        '<div class="rr-say"></div>' +
-        '<div class="rr-det"><h3 class="ls-title-l">The watched rate along the way</h3><div class="rr-graph rr-graph-det"></div><div class="rr-all"></div></div>' +
-        '<p class="sr-only rr-live"></p>' +
-      '</section>';
-    var card = host.querySelector('.rr-card');
-    card.insertBefore(cue.el, card.querySelector('.rr-say'));
-    var $ = function(sel){ return host.querySelector(sel) || (LS ? LS.root.querySelector(sel) : null); };
-    var svg = host.querySelector('.rr-scene'), artG = svg.querySelector('.rr-art'), chips = host.querySelector('.rr-scenes');
-    var say = T.announcer(host.querySelector('.rr-live'));
-    var slider = null, geo = null, loop = null;
+  /* ============================================================ explore (tools v2) */
+  /* docs/tools-v2-calc-related-rates-brief.md. One scene at a time, drawn as the real thing (a ladder against a brick
+     wall, a cone tank under a pipe, a walker under a streetlight, a ripple on a pond, a balloon over a field). Drag the
+     moving part to pick the moment (the main control). The given rate is the blue arrow on it; drag the arrow's tip to
+     make it faster or slower (quiet). The watched quantity's rate is the crimson arrow; tap another quantity's name to
+     watch it. Arrow lengths are the rates' sizes (one scale per unit in a scene). Run lets time pass. */
+  var uid2 = 0, MAXA = 110;
+  function el2(tag, cls){ var e = document.createElement(tag); if(cls) e.className = cls; return e; }
+  function sv(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
+  function at(e, o){ for(var k in o) e.setAttribute(k, typeof o[k] === 'number' ? (Math.round(o[k] * 10) / 10) : o[k]); }
+  function sig3(x){ return M.minus ? M.minus(M.fmt(x, 3)) : String(M.fmt(x, 3)).replace('-', '−'); }
+  function rnd(v, d){ var p = Math.pow(10, d), a = Math.round(Math.abs(v) * p + 1e-7) / p; return v < 0 ? -a : a; }
+  function nv(v, d){ var s = String(rnd(v, d == null ? 1 : d)); if(+s === 0) s = '0'; return s.replace('-', '−'); }
+  function textW(s, px){ var c = textW.c || (textW.c = document.createElement('canvas').getContext('2d')); c.font = '800 ' + px + 'px Nunito, system-ui, sans-serif'; return c.measureText(s).width; }
+  var DOMS = { ladder: [0.6, 12], cone: [1.5, 9.6], shadow: [0, 24], ripple: [0.5, 14], balloon: [0, 800] };
+  var RSYM = { x: 'dx/dt', y: 'dy/dt', t: 'dθ/dt', V: 'dV/dt', h: 'dh/dt', r: 'dr/dt', s: 'ds/dt', z: 'tip', A: 'dA/dt', C: 'dC/dt' };
+  var QNAME = { ladder: { x: 'x', y: 'y', t: 'θ' }, cone: { V: 'V', h: 'h', r: 'r' }, shadow: { x: 'x', s: 's', z: 'tip' }, ripple: { r: 'r', A: 'A', C: 'C' }, balloon: { h: 'h', t: 'θ', s: 's' } };
 
-    // the drag handle: one element, kept across redraws (focus and pointer capture survive)
-    var hd = document.createElementNS(NS, 'g');
-    hd.setAttribute('class', 'rr-handle'); hd.setAttribute('tabindex', '0'); hd.setAttribute('role', 'slider');
-    // an invisible 27-unit hit circle: at least 44 px across on a 360 px phone
-    hd.innerHTML = '<circle class="rr-hit" r="27"/><circle class="rr-halo" r="20"/><circle class="rr-dot" r="8"/>';
-    svg.appendChild(hd);
+  function explore2(host, data){
+    var K = window.LevlKit2, nid = 'rr2-' + (++uid2), KEY = 'apcalc-related-rates';
+    var ids = RR.ORDER.filter(function(id){ return !data.scenes || data.scenes.indexOf(id) > -1; });
+    var st = { si: 0, u: 0, ud: 0, rate: 0, watch: '', mode: 'explore' }, Sc = null, G = null, LS = null, lastWH = '', E = {}, tw = null, raf = 0;
+    function sc(){ return RR.SCENES[ids[st.si]]; }
+    function dom(){ return DOMS[ids[st.si]] || [sc().driver.min, sc().driver.max]; }
 
-    function scene(){ return RR.SCENES[st.id]; }
-    function art(){ return ART[st.id]; }
-    function now(){ return scene().at(st.u, st.rate); }
+    var stage = el2('div', 'rr2');
+    var head = K.head({ purpose: 'Linked quantities have linked rates.', how: { label: 'Show me how', onClick: function(){ startTour(); } } });
+    var pickWrap = el2('label', 'rr2-pick'), pick = el2('select', 'rr2-sel');
+    pickWrap.innerHTML = '<span class="rr2-pick-k">Scene</span>';
+    pick.setAttribute('aria-label', 'Scene');
+    ids.forEach(function(id, i){ var op = document.createElement('option'); op.value = String(i); op.textContent = RR.SCENES[id].name; pick.appendChild(op); });
+    pickWrap.appendChild(pick); head.el.insertBefore(pickWrap, head.how);
+    stage.appendChild(head.el);
+    var scene = el2('div', 'rr2-scene'); scene.id = nid + '-scene';
+    scene.innerHTML = '<svg class="rr2-svg" role="img" aria-label="" xmlns="' + NS + '"><defs>' +
+      '<linearGradient id="' + nid + '-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="rr2s-sky0"/><stop offset="1" class="rr2s-sky1"/></linearGradient>' +
+      '<linearGradient id="' + nid + '-wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="rr2s-w0"/><stop offset="1" class="rr2s-w1"/></linearGradient>' +
+      '<linearGradient id="' + nid + '-tank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="rr2s-t0"/><stop offset=".45" class="rr2s-t1"/><stop offset="1" class="rr2s-t0"/></linearGradient>' +
+      '<radialGradient id="' + nid + '-pond" cx=".5" cy=".5" r=".6"><stop offset="0" class="rr2s-p0"/><stop offset="1" class="rr2s-p1"/></radialGradient>' +
+      '<marker id="' + nid + '-ag" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" class="rr2-head is-given"/></marker>' +
+      '<marker id="' + nid + '-aw" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" class="rr2-head is-watch"/></marker>' +
+      '</defs><g class="rr2-back"></g><g class="rr2-dyn"></g><g class="rr2-arrows"></g><g class="rr2-labs"></g></svg>';
+    stage.appendChild(scene);
+    var svg = scene.querySelector('svg'), gBack = svg.querySelector('.rr2-back'), gD = svg.querySelector('.rr2-dyn'), gA = svg.querySelector('.rr2-arrows'), gT = svg.querySelector('.rr2-labs');
+    var layer = K.layer(scene);
+    var lines = el2('div', 'rr2-lines'), cause = K.cause({ label: 'Why' });
+    lines.appendChild(cause.el);
+    var player = K.player({ min: 0, max: 1, speed: function(){ return runSpeed(); }, labels: { play: 'Run', pause: 'Pause', again: 'Run again', rest: 'Run' },
+      get: function(){ return runGet(); }, set: function(v){ runSet(v); }, before: function(){ return runStart(); }, onEnd: function(){ runEnd(); } });
+    player.el.classList.add('is-sm');
+    lines.appendChild(player.el);
+    stage.appendChild(lines);
+    var live = el2('p', 'tk2-sr'); live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    function say(t){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 40); }
 
-    function setScene(id){
-      pause();
-      st.id = id; var S = scene();
-      st.u = S.driver.start; st.rate = S.rate.value; st.t = 0;
-      geo = art().geo(S);
-      chips.querySelectorAll('.rr-sc').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-s') === id)); });
-      var slot = $('.rr-slot');
-      slider = T.slider({ label: S.rate.label, min: S.rate.min, max: S.rate.max, step: S.rate.step, value: S.rate.value, unit: S.rate.unit,
-        onInput: function(v){ st.rate = v; touch(); draw(true); } });
-      slot.innerHTML = ''; slot.appendChild(slider.el);
-      var D = S.driver, q = S.qs.filter(function(x){ return x.key === D.key; })[0];
-      hd.setAttribute('aria-label', art().hint + ' (' + q.name.toLowerCase() + ')');
-      hd.setAttribute('aria-valuemin', String(D.min)); hd.setAttribute('aria-valuemax', String(D.max));
-      draw(true);
+    /* ---------------------------------------------------- helpers for persistent parts */
+    function part(key, tag, cls, parent){ if(!E[key]) E[key] = sv(tag, { 'class': cls }, parent || gD); return E[key]; }
+    function arrowD(x1, y1, x2, y2){ return 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + 'L' + x2.toFixed(1) + ' ' + y2.toFixed(1); }
+    // the scale of each unit in this scene: the biggest rate it can reach (over the moment and the given rate's range) is MAXA px
+    var scale = {};
+    function scales(){
+      var s = sc(), d = dom(), units = {}, rr = s.rate;
+      s.qs.forEach(function(q){ units[q.key] = q.rate; });
+      var max = {};
+      for(var i = 0; i <= 60; i++){ var u = d[0] + (d[1] - d[0]) * i / 60; [rr.min, rr.max].forEach(function(rt){ var A = s.at(u, rt); for(var k in A.d){ var un = units[k]; max[un] = Math.max(max[un] || 0, Math.abs(A.d[k])); } }); }
+      scale = {}; for(var k in units) scale[k] = (G ? G.maxA : MAXA) / (max[units[k]] || 1);
     }
-    function touch(){ if(!st.touched){ st.touched = true; cue.done(); } }
+    function alen(k, v){ return v * scale[k]; }
 
-    /* -------- drawing */
-    function labelsFor(c){ return liveLabels(st.id, c.q); }
-    function draw(full){
-      var S = scene(), c = now(), A = art();
-      // Pass 2: the small rate graph joins the scene once the student drags or plays (results appear when made).
-      var stg = $('.rr-stage'); if(stg) stg.classList.toggle('rr-moved', !!(st.touched || st.playing || st.t > 0));
-      var st2 = { q: c.q, d: c.d, rate: st.rate, labels: labelsFor(c), given: S.rate.key === 'V' ? 'V' : S.rate.key, watch: S.watch, phase: st.phase };
-      artG.innerHTML = A.art(geo, st2);
-      var hp = A.handle(geo, st2);
-      hd.setAttribute('transform', 'translate(' + r1(hp[0]) + ' ' + r1(hp[1]) + ')');
-      var D = S.driver, dq = S.qs.filter(function(x){ return x.key === D.key; })[0];
-      hd.setAttribute('aria-valuenow', M.fixed(st.u, 2));
-      hd.setAttribute('aria-valuetext', dq.name + ' ' + fv(c.q[D.key], 2) + ' ' + dq.unit);
-      svg.setAttribute('aria-label', S.name + ': ' + S.qs.map(function(x){ return x.name + ' ' + fv(c.q[x.key], 2) + ' ' + x.unit + ', changing at ' + sig(c.d[x.key]) + ' ' + x.rate; }).join('; ') + '.');
-      readouts(c);
-      if(full || !st.playing || (st.t * 4 | 0) !== draw.q){ draw.q = st.t * 4 | 0; words(c, full); graphs(c); }
-      // While playing, the caption and the readout chips change together, four times a second, from the same frame:
-      // the chips no longer run ahead of the caption's numbers. (The caption is a polite live region, so it is not
-      // rewritten every frame.)
+    /* ---------------------------------------------------- the scenes */
+    var SCN = {};
+    SCN.ladder = {
+      back: function(W, H){
+        var Y0 = H - 50, X0 = Math.max(70, W * 0.16), s = Math.min((W - X0 - 70) / 13, (Y0 - 34) / 13);
+        G.Y0 = Y0; G.X0 = X0; G.s = s;
+        var o = '<rect x="0" y="0" width="' + W + '" height="' + Y0 + '" fill="url(#' + nid + '-sky)"/><rect class="rr2-floor" x="0" y="' + Y0 + '" width="' + W + '" height="' + (H - Y0) + '"/>';
+        o += '<rect class="rr2-wall" x="' + (X0 - 40) + '" y="12" width="40" height="' + (Y0 - 12) + '"/>';
+        for(var row = 0, yy = Y0 - 15; yy > 12; yy -= 15, row++){ o += '<line class="rr2-brick" x1="' + (X0 - 40) + '" x2="' + X0 + '" y1="' + yy + '" y2="' + yy + '"/>'; for(var bx = X0 - 40 + (row % 2 ? 0 : 10); bx < X0; bx += 20) o += '<line class="rr2-brick" x1="' + bx + '" x2="' + bx + '" y1="' + yy + '" y2="' + (yy + 15) + '"/>'; }
+        for(var gx = 6; gx < W; gx += 26) o += '<line class="rr2-board" x1="' + gx + '" x2="' + gx + '" y1="' + Y0 + '" y2="' + H + '"/>';
+        return o;
+      },
+      draw: function(q){
+        var X0 = G.X0, Y0 = G.Y0, s = G.s, bx = X0 + q.x * s, ty = Y0 - q.y * s, ux = X0 - bx, uy = ty - Y0, L = Math.hypot(ux, uy), nx = -uy / L * 6, ny = ux / L * 6, rungs = '';
+        at(part('rail1', 'path', 'rr2-rail'), { d: arrowD(bx + nx, Y0 + ny, X0 + nx, ty + ny) }); at(part('rail2', 'path', 'rr2-rail'), { d: arrowD(bx - nx, Y0 - ny, X0 - nx, ty - ny) });
+        for(var k = 1; k <= 11; k++){ var f = k / 12, cx = bx + ux * f, cy = Y0 + uy * f; rungs += arrowD(cx + nx, cy + ny, cx - nx, cy - ny); }
+        at(part('rungs', 'path', 'rr2-rung'), { d: rungs });
+        var th = Math.atan2(q.y, q.x), ar = 30;
+        at(part('arc', 'path', 'rr2-arc'), { d: 'M' + (bx - ar).toFixed(1) + ' ' + Y0 + 'A' + ar + ' ' + ar + ' 0 0 1 ' + (bx - ar * Math.cos(th)).toFixed(1) + ' ' + (Y0 - ar * Math.sin(th)).toFixed(1) });
+        G.knob = [bx, Y0];
+        return {
+          x: { a: [bx, Y0 + 24], dir: [1, 0], lab: [Math.max(56, (X0 + bx) / 2), Y0 + 28], name: 'x = ' + nv(q.x) + ' ft' },
+          y: { a: [X0 + 18, ty], dir: [0, -1], lab: [X0 + 26, Math.min(Y0 - 30, Math.max(30, ty + 34)), 'start'], name: 'y = ' + nv(q.y) + ' ft' },
+          t: { arc: [bx, Y0, ar + 12, Math.PI - th], lab: [bx - ar - 16, Y0 - 12, 'end'], name: 'θ = ' + nv(q.t, 2) + ' rad' }
+        };
+      },
+      pick: function(px){ return (px - G.X0) / G.s; }
+    };
+    SCN.cone = {
+      back: function(W, H){
+        var s0 = sc(), s = Math.min((H - 90 - G.maxA * 0.35) / s0.H, (W * 0.62) / (2 * s0.R)), cx = W * 0.5, tipY = H - 30, topY = tipY - s0.H * s;
+        G.s = s; G.cx = cx; G.tipY = tipY; G.topY = topY; G.R = s0.R * s;
+        var o = '<rect x="0" y="0" width="' + W + '" height="' + H + '" class="rr2-room"/><rect class="rr2-floor" x="0" y="' + (tipY + 8) + '" width="' + W + '" height="' + (H - tipY) + '"/>';
+        o += '<path class="rr2-stand" d="M' + (cx - G.R * 0.6) + ' ' + (tipY + 8) + 'L' + (cx - 6) + ' ' + (tipY - 30) + 'M' + (cx + G.R * 0.6) + ' ' + (tipY + 8) + 'L' + (cx + 6) + ' ' + (tipY - 30) + '"/>';
+        o += '<path class="rr2-tank" fill="url(#' + nid + '-tank)" d="M' + (cx - G.R) + ' ' + topY + 'L' + cx + ' ' + tipY + 'L' + (cx + G.R) + ' ' + topY + 'Z"/>';
+        o += '<path class="rr2-pipe" d="M' + (W - 10) + ' 24H' + (cx + 14) + 'V' + (topY - 18) + '"/>';
+        return o;
+      },
+      over: function(){ return '<path class="rr2-tankrim" d="M' + (G.cx - G.R) + ' ' + G.topY + 'L' + G.cx + ' ' + G.tipY + 'L' + (G.cx + G.R) + ' ' + G.topY + '"/><ellipse class="rr2-tanklip" cx="' + G.cx + '" cy="' + G.topY + '" rx="' + G.R + '" ry="' + (G.R * 0.12).toFixed(1) + '"/>'; },
+      draw: function(q, d){
+        var y = G.tipY - q.h * G.s, w = q.r * G.s;
+        at(part('water', 'path', 'rr2-water'), { d: 'M' + (G.cx - w).toFixed(1) + ' ' + y.toFixed(1) + 'L' + G.cx + ' ' + G.tipY + 'L' + (G.cx + w).toFixed(1) + ' ' + y.toFixed(1) + 'Z', fill: 'url(#' + nid + '-wat)' });
+        at(part('surf', 'ellipse', 'rr2-surf'), { cx: G.cx, cy: y, rx: Math.max(0.5, w), ry: Math.max(0.5, w * 0.12) });
+        var on = Math.abs(d.V) > 1e-9;
+        at(part('stream', 'path', 'rr2-stream' + (on && d.V > 0 ? ' is-on' : '')), { d: arrowD(G.cx + 14, G.topY - 18, G.cx + 14, y) });
+        G.knob = [G.cx + w, y];
+        return {
+          V: { a: [G.cx + 34, G.topY + G.maxA * 0.55], dir: [0, 1], lab: [G.cx + 44, G.topY - 40, 'start'], name: 'V = ' + nv(q.V) + ' ft³' },
+          h: { a: [G.cx - G.R - 22, y], dir: [0, -1], lab: [G.cx - G.R - 30, Math.min(G.tipY - 10, y + 30), 'end'], name: 'h = ' + nv(q.h) + ' ft' },
+          r: { a: [G.cx + w + 22, y - 18], dir: [1, 0], lab: [G.cx + Math.max(w, 30) + 26, y + 24, 'start'], name: 'r = ' + nv(q.r, 2) + ' ft' }
+        };
+      },
+      pick: function(px, py){ return (G.tipY - py) / G.s; }
+    };
+    SCN.shadow = {
+      back: function(W, H){
+        var s0 = sc(), Y0 = H - 54, X0 = 46, s = Math.min((W - X0 - 30) / (DOMS.shadow[1] * (1 + s0.k())), (Y0 - 40) / s0.Hl);
+        G.Y0 = Y0; G.X0 = X0; G.s = s; G.lampY = Y0 - s0.Hl * s;
+        var o = '<rect x="0" y="0" width="' + W + '" height="' + Y0 + '" class="rr2-night"/>';
+        for(var i = 0; i < 18; i++) o += '<circle class="rr2-star" cx="' + ((i * 97) % W) + '" cy="' + (10 + (i * 53) % Math.max(20, G.lampY - 20)) + '" r="1.2"/>';
+        o += '<rect class="rr2-pave" x="0" y="' + Y0 + '" width="' + W + '" height="' + (H - Y0) + '"/>';
+        o += '<path class="rr2-post" d="M' + X0 + ' ' + Y0 + 'V' + (G.lampY + 4) + 'h10"/><path class="rr2-lamp" d="M' + (X0 - 4) + ' ' + G.lampY + 'h22l-4 9h-14Z"/><circle class="rr2-glow" cx="' + (X0 + 7) + '" cy="' + (G.lampY + 7) + '" r="22"/>';
+        return o;
+      },
+      draw: function(q){
+        var s0 = sc(), px = G.X0 + q.x * G.s, tip = G.X0 + q.z * G.s, hp = s0.hp * G.s, Y0 = G.Y0;
+        at(part('ray', 'path', 'rr2-ray'), { d: arrowD(G.X0 + 7, G.lampY + 7, tip, Y0) });
+        at(part('shade', 'path', 'rr2-shade'), { d: 'M' + px.toFixed(1) + ' ' + (Y0 - 2) + 'H' + tip.toFixed(1) + 'V' + (Y0 + 3) + 'H' + px.toFixed(1) + 'Z' });
+        // the walker, drawn to scale (6 ft tall on the same scale as the 15 ft post)
+        var leg = hp * 0.45, bt = hp * 0.82, hr = hp * 0.09, bw = Math.max(3, hp * 0.12);
+        at(part('wleg', 'path', 'rr2-w-leg'), { d: 'M' + (px - bw * 0.7).toFixed(1) + ' ' + Y0 + 'L' + px.toFixed(1) + ' ' + (Y0 - leg).toFixed(1) + 'L' + (px + bw * 0.7).toFixed(1) + ' ' + Y0 });
+        at(part('wbody', 'path', 'rr2-w-body'), { d: 'M' + (px - bw).toFixed(1) + ' ' + (Y0 - leg).toFixed(1) + 'H' + (px + bw).toFixed(1) + 'L' + (px + bw * 0.8).toFixed(1) + ' ' + (Y0 - bt).toFixed(1) + 'H' + (px - bw * 0.8).toFixed(1) + 'Z' });
+        at(part('whead', 'circle', 'rr2-w-head'), { cx: px, cy: Y0 - hp + hr, r: hr });
+        G.knob = [px, Y0];
+        return {
+          x: { a: [px, Y0 - hp - 14], dir: [1, 0], lab: [Math.max(60, (G.X0 + px) / 2), Y0 + 22], name: 'x = ' + nv(q.x) + ' ft' },
+          s: { a: [px, Y0 + 30], dir: [1, 0], lab: [(px + tip) / 2, Y0 + 46], name: 's = ' + nv(q.s) + ' ft' },
+          z: { a: [tip, Y0 - 12], dir: [1, 0], lab: [tip + 8, Y0 - 26, 'start'], name: 'tip = ' + nv(q.z) + ' ft' }
+        };
+      },
+      pick: function(px){ return (px - G.X0) / G.s; }
+    };
+    SCN.ripple = {
+      back: function(W, H){
+        var R = Math.min(W - 40, H - 40) / 2, s = (R - 22) / DOMS.ripple[1];
+        G.cx = W / 2; G.cy = H / 2; G.s = s; G.R = R;
+        var o = '<rect x="0" y="0" width="' + W + '" height="' + H + '" class="rr2-bank"/><ellipse cx="' + G.cx + '" cy="' + G.cy + '" rx="' + (W / 2 - 8) + '" ry="' + (H / 2 - 8) + '" fill="url(#' + nid + '-pond)" class="rr2-pond"/>';
+        for(var i = 0; i < 6; i++){ var a = i * 1.07, rx = W / 2 - 4, ry = H / 2 - 4; o += '<ellipse class="rr2-reed" cx="' + (G.cx + Math.cos(a) * rx).toFixed(1) + '" cy="' + (G.cy + Math.sin(a) * ry).toFixed(1) + '" rx="10" ry="5"/>'; }
+        o += '<circle class="rr2-stone" cx="' + G.cx + '" cy="' + G.cy + '" r="3"/>';
+        return o;
+      },
+      draw: function(q){
+        var r = q.r * G.s;
+        at(part('ring2', 'circle', 'rr2-ring2'), { cx: G.cx, cy: G.cy, r: Math.max(0.5, r * 0.6) });
+        at(part('area', 'circle', 'rr2-area'), { cx: G.cx, cy: G.cy, r: Math.max(0.5, r) });
+        at(part('ring', 'circle', 'rr2-ring'), { cx: G.cx, cy: G.cy, r: Math.max(0.5, r) });
+        G.knob = [G.cx + r, G.cy];
+        return {
+          r: { a: [G.cx + r + 18, G.cy + 22], dir: [1, 0], lab: [G.cx + r / 2, G.cy + 20], name: 'r = ' + nv(q.r) + ' ft' },
+          A: { a: [G.cx, G.cy - r - 10], dir: [0, -1], lab: [G.cx - 14, G.cy - Math.max(r * 0.45, 22), 'end'], name: 'A = ' + nv(q.A, 0) + ' ft²' },
+          C: { a: [G.cx, G.cy + r + 12], dir: [-1, 0], lab: [G.cx + 12, G.cy + r + 34, 'start'], name: 'C = ' + nv(q.C) + ' ft' }
+        };
+      },
+      pick: function(px){ return (px - G.cx) / G.s; }
+    };
+    SCN.balloon = {
+      back: function(W, H){
+        var s0 = sc(), Y0 = H - 40, X0 = Math.max(40, W * 0.12), s = Math.min((W - X0 - 90) / s0.d, (Y0 - 40 - G.maxA) / DOMS.balloon[1]);
+        G.Y0 = Y0; G.X0 = X0; G.s = s; G.bx = X0 + s0.d * s;
+        var o = '<rect x="0" y="0" width="' + W + '" height="' + Y0 + '" fill="url(#' + nid + '-sky)"/><rect class="rr2-field" x="0" y="' + Y0 + '" width="' + W + '" height="' + (H - Y0) + '"/>';
+        for(var i = 0; i < 4; i++) o += '<ellipse class="rr2-cloud" cx="' + (W * (0.2 + i * 0.22)).toFixed(1) + '" cy="' + (30 + (i % 2) * 40) + '" rx="34" ry="10"/>';
+        o += '<g class="rr2-obs" transform="translate(' + X0 + ' ' + Y0 + ')"><path class="rr2-w-leg" d="M-4 0L0 -14M4 0L0 -14"/><path class="rr2-w-body" d="M-4 -14L4 -14L3 -27L-3 -27Z"/><circle class="rr2-w-head" cx="0" cy="-31" r="4"/></g>';
+        o += '<line class="rr2-dline" x1="' + X0 + '" x2="' + G.bx + '" y1="' + (Y0 + 18) + '" y2="' + (Y0 + 18) + '"/><text class="rr2-lab rr2-dl" x="' + ((X0 + G.bx) / 2) + '" y="' + (Y0 + 32) + '" text-anchor="middle">500 ft</text>';
+        return o;
+      },
+      draw: function(q){
+        var by = G.Y0 - q.h * G.s, ex = G.X0, ey = G.Y0 - 30;
+        at(part('sight', 'path', 'rr2-sight'), { d: arrowD(ex, ey, G.bx, by) });
+        at(part('rope', 'path', 'rr2-rope'), { d: arrowD(G.bx, by, G.bx, G.Y0) });
+        var b = part('balloon', 'g', 'rr2-balloon');
+        if(!b.firstChild) b.innerHTML = '<path class="rr2-b-env" d="M0 -40C-22 -40 -22 -10 -4 -6L-3 0H3L4 -6C22 -10 22 -40 0 -40Z"/><path class="rr2-b-str" d="M-14 -24C-8 -36 8 -36 14 -24M-2 -40V-6M2 -40V-6"/><rect class="rr2-b-bas" x="-5" y="2" width="10" height="7" rx="1.5"/>';
+        b.setAttribute('transform', 'translate(' + G.bx.toFixed(1) + ' ' + (by - 9).toFixed(1) + ')');
+        var th = Math.atan2(ey - by, G.bx - ex), ar = 38;
+        at(part('arcb', 'path', 'rr2-arc'), { d: 'M' + (ex + ar) + ' ' + ey + 'A' + ar + ' ' + ar + ' 0 0 0 ' + (ex + ar * Math.cos(th)).toFixed(1) + ' ' + (ey - ar * Math.sin(th)).toFixed(1) });
+        // the knob holds the rope under the basket, so the balloon itself stays in view
+        G.knob = [G.bx, Math.min(G.Y0 - 4, by + 30)];
+        var mx = (ex + G.bx) / 2, my = (ey + by) / 2;
+        return {
+          h: { a: [G.bx + 28, Math.max(60, by - 10)], dir: [0, -1], lab: [G.bx + 34, Math.min(G.Y0 - 10, by + 36), 'start'], name: 'h = ' + nv(q.h, 0) + ' ft' },
+          t: { arc: [ex, ey, ar + 12, -th], lab: [ex + ar + 16, ey - 6, 'start'], name: 'θ = ' + nv(q.t, 2) + ' rad' },
+          s: { a: [G.bx - 18 * Math.cos(th), by + 18 * Math.sin(th) - 14], dir: [Math.cos(th), -Math.sin(th)], lab: [mx - 16, my - 14, 'end'], name: 's = ' + nv(q.s, 0) + ' ft' }
+        };
+      },
+      pick: function(px, py){ return (G.Y0 - (py - 30)) / G.s; }
+    };
+
+    /* ---------------------------------------------------- layout and one frame */
+    function geo(W, H){ G = { W: W, H: H, phone: W <= 640, maxA: Math.max(70, Math.min(130, Math.min(W, H) * 0.24)) }; }
+    function drawBack(){
+      var id = ids[st.si];
+      E = {}; gD.innerHTML = ''; gA.innerHTML = ''; gT.innerHTML = '';
+      gBack.innerHTML = SCN[id].back(G.W, G.H);
+      scales();
+      if(SCN[id].over) E.over = sv('g', { 'class': 'rr2-over' }, gD);
+      // arrows: given (blue) and watched (crimson), with their numbers
+      E.ag = sv('path', { 'class': 'rr2-arrow is-given', 'marker-end': 'url(#' + nid + '-ag)' }, gA);
+      E.aw = sv('path', { 'class': 'rr2-arrow is-watch', 'marker-end': 'url(#' + nid + '-aw)' }, gA);
     }
-    function readouts(c){
-      var S = scene();
-      $('.rr-read').innerHTML = '<table class="ls-tbl rr-tbl"><caption class="sr-only">Every quantity and its rate now</caption><thead><tr><th scope="col">Quantity</th><th scope="col" class="r">Now</th><th scope="col" class="r">Rate</th></tr></thead><tbody>' +
-        S.qs.map(function(x){
-          var role = x.key === S.rate.key ? 'is-given' : x.key === S.watch ? 'is-watch' : '';
-          var val = c.q[x.key], dv = c.d[x.key];
-          return '<tr class="' + role + '"><th scope="row"><span class="rr-key"></span>' + tex(x.sym) + ' <span class="rr-qn">' + esc(x.name) + '</span></th>' +
-            '<td class="r">' + fv(val, Math.abs(val) >= 100 ? 0 : 2) + ' <span class="rr-u">' + esc(x.unit) + '</span></td>' +
-            '<td class="r">' + (dv > 0 ? '+' : '') + sig(dv) + ' <span class="rr-u">' + esc(x.rate) + '</span></td></tr>';
-        }).join('') + '</tbody></table>';
+    var taps = [];
+    function draw(){
+      if(!G) return;
+      var s = sc(), id = ids[st.si], A = s.at(st.ud, st.rate), parts = SCN[id].draw(A.q, A.d);
+      if(E.over && !E.over.firstChild) E.over.innerHTML = SCN[id].over();
+      if(E.over) gD.appendChild(E.over);
+      // the given rate's arrow sits on the driver's own quantity (for the cone, the inflow on the pipe)
+      var gk = s.rate.key, wk = st.watch;
+      arrow(E.ag, parts[gk], alen(gk, A.d[gk]), gk);
+      arrow(E.aw, parts[wk], alen(wk, A.d[wk]), wk);
+      labels(parts, A);
+      Hd.place(); Hr.place();
+      placeTaps(parts);
+      words(A);
     }
-    function graphs(c){
-      var S = scene(), Pl = S.plot, from = Pl.from != null ? Pl.from : S.driver.min, pts = [], n = 120;
-      for(var i = 0; i <= n; i++){ var u = from + (S.driver.max - from) * i / n; pts.push(S.at(u, st.rate).d[S.watch]); }
-      var lo = Math.min(0, Math.min.apply(null, pts)), hi = Math.max(0, Math.max.apply(null, pts));
-      if(hi - lo < 1e-9){ hi = 1; lo = -1; }
-      var pad = (hi - lo) * 0.12; lo -= lo < 0 ? pad : 0; hi += hi > 0 ? pad : 0;
-      if(lo === 0) lo = -(hi - lo) * 0.2; if(hi === 0) hi = (hi - lo) * 0.2;
-      var cur = c.d[S.watch];
-      var spec = function(w, h){ return { label: Pl.label + ', at a given rate of ' + fv(st.rate, 2) + ' ' + S.rate.unit, width: w, height: h, x: [Pl.x[0], Pl.x[1]], y: [lo, hi], xLabel: Pl.xLabel, yLabel: Pl.yLabel,
-        curves: [{ fn: function(u){ return u < from - 1e-9 ? NaN : S.at(u, st.rate).d[S.watch]; }, domain: [from, S.driver.max], cls: 's1' }],
-        points: [{ at: [st.u, cur], cls: 's1' }], lines: [{ through: [[st.u, lo], [st.u, hi]], cls: 'rr-ucur', dashed: true }] }; };
-      try{
-        $('.rr-graph-stage').innerHTML = P.svg(spec(300, 170));
-        $('.rr-graph-det').innerHTML = P.svg(spec(340, 200));
-      }catch(e){}
-      var all = S.qs.map(function(x){ return [x.name + ' (' + X.text(x.sym) + ')', fv(c.q[x.key], 3) + ' ' + x.unit, sig(c.d[x.key]) + ' ' + x.rate]; });
-      if(st.id === 'ladder' || st.id === 'balloon') all.push(['Angle in degrees', fv(c.q.t * 180 / Math.PI, 1) + '°', sig(c.d.t * 180 / Math.PI) + ' °/' + S.time]);
-      all.push(['Time since you pressed Play', fv(st.t, 1) + ' ' + S.time, '']);
-      $('.rr-all').innerHTML = '<h3 class="ls-title-l">Every number</h3><table class="ls-tbl"><caption class="sr-only">Every value and rate</caption><thead><tr><th scope="col">Quantity</th><th scope="col" class="r">Value</th><th scope="col" class="r">Rate</th></tr></thead><tbody>' +
-        all.map(function(r){ return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="r">' + esc(r[1]) + '</td><td class="r">' + esc(r[2]) + '</td></tr>'; }).join('') + '</tbody></table>' +
-        '<p class="bt-small">The graph is the watched rate (crimson in the scene) at every position of the moving part, with the given rate held where the slider is. The dashed line is this moment.</p>';
-    }
-    var lastCap = '';
-    function words(c, full){
-      var S = scene(), head = S.meaning(st.u, st.rate), end = S.ends(st.u, st.rate);
-      var chain = S.chain(st.u, st.rate);
-      var body = '<ol class="rr-chain">' + chain.map(function(k){ return '<li><p>' + html(k.say) + '</p><div class="rr-eq">' + (X ? X.render(k.tex, { display: true }) : esc(k.tex)) + '</div></li>'; }).join('') + '</ol>' +
-        '<p class="rr-rule"><b>Substitute after you differentiate.</b> A value like ' + html('$' + S.driver.key + ' = ' + RR.n(st.u, 2) + '$') + ' is true for one instant only. Put it in first and that quantity looks constant, so its rate disappears from the equation.</p>';
-      T.explain($('.rr-say'), head + (end ? ' <b>' + esc(end) + '</b>' : ''), body);
-      if(LS){
-        var cap = head + (end ? ' ' + end : '');
-        if(cap !== lastCap){ LS.caption(esc(cap), 'explore'); lastCap = cap; }
-        pills(c);
+    // an arrow of signed length len along a part's direction (an angle's rate: along its arc)
+    function arrow(e, p, len, key){
+      if(!p){ e.setAttribute('d', ''); return; }
+      if(Math.abs(len) < 1.5){ e.setAttribute('d', ''); e.dataset.len = '0'; G['tip_' + key] = p.a || [p.arc[0] + p.arc[2], p.arc[1]]; return; }
+      if(p.arc){
+        var c = p.arc, a0 = c[3], a1 = a0 + len / c[2] * (c[3] > 0 ? -1 : 1) * (key === 't' && ids[st.si] === 'ladder' ? 1 : 1), x0 = c[0] + c[2] * Math.cos(a0), y0 = c[1] - c[2] * Math.sin(a0), x1 = c[0] + c[2] * Math.cos(a0 + len / c[2]), y1 = c[1] - c[2] * Math.sin(a0 + len / c[2]);
+        e.setAttribute('d', 'M' + x0.toFixed(1) + ' ' + y0.toFixed(1) + 'A' + c[2] + ' ' + c[2] + ' 0 0 ' + (len > 0 ? 0 : 1) + ' ' + x1.toFixed(1) + ' ' + y1.toFixed(1));
+        e.dataset.len = Math.abs(len).toFixed(2); G['tip_' + key] = [x1, y1]; return;
       }
-      if(full) say(head);
+      var x1 = p.a[0] + p.dir[0] * len, y1 = p.a[1] + p.dir[1] * len;
+      e.setAttribute('d', arrowD(p.a[0], p.a[1], x1, y1)); e.dataset.base = p.a[0].toFixed(1) + ',' + p.a[1].toFixed(1); e.dataset.len = Math.abs(len).toFixed(2); G['tip_' + key] = [x1, y1];
     }
-    function pills(c){
-      var S = scene();
-      if(LS){
-        var g = S.qs.filter(function(x){ return x.key === S.rate.key; })[0], w = S.qs.filter(function(x){ return x.key === S.watch; })[0];
-        var narrow = LS.root.classList.contains('ls-phone'); try{ narrow = narrow || matchMedia('(max-width: 599.98px)').matches; }catch(e){}
-        var gTxt = (st.rate > 0 ? '+' : '') + fv(st.rate, S.rate.step < 1 ? 2 : 0) + ' ' + esc(g.rate), wTxt = (c.d[S.watch] > 0 ? '+' : '') + sig(c.d[S.watch]) + ' ' + esc(w.rate);
-        LS.pills(narrow ? [{ html: '<span class="rr-pk is-given">' + rsym(S.rate.key) + '</span> ' + gTxt + ' · <span class="rr-pk is-watch">' + rsym(S.watch) + '</span> ' + wTxt, tone: 'ghost' }]
-          : [{ k: rsym(S.rate.key), html: gTxt, tone: 'readout' }, { k: rsym(S.watch), html: '<span class="rr-pv-w">' + wTxt + '</span>', tone: 'readout' }], 'left', 'explore');
-        LS.pills(st.playing || st.t > 0 ? [{ html: (st.playing ? '● ' : '') + 't = ' + fv(st.t, 1) + ' ' + S.time, tone: st.playing ? 'accent' : 'ghost' }] : [], 'right', 'explore');
+    var LB = {}, boxes = [];
+    function free(b){ for(var i = 0; i < boxes.length; i++){ var o = boxes[i]; if(b[0] < o[2] + 5 && o[0] < b[2] + 5 && b[1] < o[3] + 5 && o[1] < b[3] + 5) return false; } return b[0] >= 4 && b[2] <= G.W - 4 && b[1] >= 4 && b[3] <= G.H - 4; }
+    function put(key, cls, text, cands, px){
+      var t = LB[key] || (LB[key] = sv('text', { 'class': 'rr2-lab ' + cls }, gT)), w = textW(text, px) + 6, h = px + 1;
+      for(var i = 0; i < cands.length; i++){
+        var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w : an === 'middle' ? c[0] - w / 2 : c[0], b = [x0 - 1, c[1] - h - 1, x0 + w - 1, c[1] + 5];
+        if(!free(b)) continue;
+        boxes.push(b); t.textContent = text; at(t, { x: c[0], y: c[1], 'text-anchor': an }); t.style.display = ''; return b;
       }
+      t.style.display = 'none'; return null;
+    }
+    function tagBoxOf(H, p){ var t = H.el.querySelector('.tk2-tag'); if(!t || t.hidden || !t.offsetWidth || !p) return; var tw = t.offsetWidth, ml = parseFloat(t.style.marginLeft) || 0; boxes.push([p[0] - tw / 2 + ml, p[1] + 26, p[0] + tw / 2 + ml, p[1] + 26 + t.offsetHeight]); }
+    function labels(parts, A){
+      boxes = []; for(var k0 in LB) LB[k0].style.display = 'none';
+      var fs = G.phone ? 12 : 13, s = sc(), gk = s.rate.key, wk = st.watch;
+      if(G.knob) boxes.push([G.knob[0] - 20, G.knob[1] - 20, G.knob[0] + 20, G.knob[1] + 20]);
+      var rt = G['tip_' + gk]; if(rt) boxes.push([rt[0] - 12, rt[1] - 12, rt[0] + 12, rt[1] + 12]);
+      // the two arrows' paths are kept clear of words (sampled boxes)
+      [E.ag, E.aw].forEach(function(e){ var d = e.getAttribute('d'); if(!d) return; try{ var L = e.getTotalLength(); for(var i = 0; i <= 6; i++){ var p = e.getPointAtLength(L * i / 6); boxes.push([p.x - 5, p.y - 5, p.x + 5, p.y + 5]); } }catch(err){} });
+      rlab(gk, 'is-given'); rlab(wk, 'is-watch');
+      var dk = s.driver.key;
+      // the names: the driver and the watched quantity with their values, the others as a tappable name
+      s.qs.forEach(function(q){
+        var p = parts[q.key]; if(!p) return;
+        var on = q.key === dk || q.key === wk || q.key === gk;
+        var text = on ? p.name : QNAME[ids[st.si]][q.key], l = p.lab;
+        G['lab_' + q.key] = put('n' + q.key, q.key === wk ? 'is-watch' : q.key === gk ? 'is-given' : on ? 'is-ink' : 'is-tap', text, [[l[0], l[1], l[2]], [l[0], l[1] + 22, l[2]], [l[0], l[1] - 22, l[2]], [l[0] + 30, l[1], l[2]], [l[0] - 30, l[1], l[2]]], fs);
+      });
+      // the rates beside their arrows' tips
+      function rlab(key, cls){ var tip = G['tip_' + key]; if(!tip) return; var u = s.qs.filter(function(q){ return q.key === key; })[0].rate, txt = RSYM[key] + ' = ' + sig3(A.d[key]) + ' ' + u;
+        var o2 = key === gk ? 22 : 12;
+        put('r' + key, cls, txt, [[tip[0] + o2, tip[1] + 5, 'start'], [tip[0] - o2, tip[1] + 5, 'end'], [tip[0], tip[1] - o2 - 4], [tip[0], tip[1] + o2 + 14], [tip[0] + o2, tip[1] - o2, 'start'], [tip[0] - o2, tip[1] + o2 + 12, 'end'], [tip[0] + o2, tip[1] + o2 + 12, 'start'], [tip[0] - o2, tip[1] - o2, 'end'],
+          // no room by the tip: the scene's top corners, in the arrow's colour
+          [12, 24, 'start'], [G.W - 12, 24, 'end'], [12, 46, 'start'], [G.W - 12, 46, 'end']], fs); }
+    }
+    function placeTaps(parts){
+      taps.forEach(function(t){ t.el.remove(); }); taps = [];
+      var s = sc();
+      s.qs.forEach(function(q){
+        if(q.key === s.rate.key || q.key === st.watch || q.key === s.driver.key) return;
+        var b = G['lab_' + q.key]; if(!b) return;
+        var t = K.tap(layer, { key: null, chip: false, label: 'Watch ' + q.name.toLowerCase(), box: [b[0] - 6, b[1] - 6, b[2] - b[0] + 12, b[3] - b[1] + 12], onClick: function(){ userActs(); setWatch(q.key); tourDid('tap'); } });
+        t.el.classList.add('rr2-tap'); taps.push(t);
+      });
+    }
+    function setWatch(k){ st.watch = k; draw(); say('Watching ' + qOf(k).name.toLowerCase() + '. ' + cause.text()); }
+    function qOf(k){ return sc().qs.filter(function(q){ return q.key === k; })[0]; }
+    /* the cause line: this moment → the watched value → its rate from the equation */
+    var FORM = {
+      ladder: { y: function(q, d, r){ return 'dy/dt = −(x/y)·dx/dt'; }, t: function(){ return 'dθ/dt = −(dx/dt)/y'; } },
+      cone: { h: function(){ return 'dh/dt = (dV/dt)/(πr²)'; }, r: function(){ return 'dr/dt = 0.4·dh/dt'; } },
+      shadow: { s: function(){ return 'ds/dt = (2/3)·dx/dt'; }, z: function(){ return 'tip speed = (5/3)·dx/dt'; } },
+      ripple: { A: function(){ return 'dA/dt = 2πr·dr/dt'; }, C: function(){ return 'dC/dt = 2π·dr/dt'; } },
+      balloon: { t: function(){ return 'dθ/dt = 500·(dh/dt)/(500² + h²)'; }, s: function(){ return 'ds/dt = (h/s)·dh/dt'; } }
+    };
+    function words(A){
+      var s = sc(), id = ids[st.si], dk = s.driver.key, wk = st.watch, dq = qOf(dk), wq = qOf(wk);
+      var parts = [{ t: dq.sym.replace('\\theta', 'θ') + ' = ' + nv(A.q[dk], dk === 'h' && id === 'balloon' ? 0 : 1) + ' ' + dq.unit, role: 'given' }];
+      if(wk !== dk) parts.push({ t: (QNAME[id][wk] === 'tip' ? 'tip' : wq.sym.replace('\\theta', 'θ')) + ' = ' + nv(A.q[wk], wk === 't' ? 2 : 1) + ' ' + wq.unit, role: 'ink' });
+      parts.push({ t: FORM[id][wk]() + ' = ' + sig3(A.d[wk]) + ' ' + wq.rate, role: 'watch' });
+      cause.set(parts);
+      svg.setAttribute('aria-label', s.name + '. ' + s.meaning(st.ud, st.rate) + ' ' + cause.text());
     }
 
-    /* -------- time */
-    function play(){
-      var S = scene();
-      if(S.ends(st.u, st.rate)) { st.u = S.driver.start; st.t = 0; }
-      if(Math.abs(st.rate) < 1e-9){ say('Set a rate first: the slider is at 0.'); return; }
-      st.playing = true; touch();
-      $('.rr-play').textContent = 'Pause';
-      loop = P.loop(function(dt){
-        var S2 = scene(), u2 = RR.step(S2, st.u, st.rate, dt * S2.speed);
-        st.t += dt * S2.speed; st.phase += dt * 7 * Math.sign(st.rate);
-        st.u = u2;
-        var stop = !!S2.ends(st.u, st.rate);
-        draw(false);
-        if(stop) return false;
-      }, { still: function(){
-        // Reduced motion: the end state, at once.
-        var S2 = scene(), lim = st.rate > 0 ? S2.driver.max : S2.driver.min, u0 = st.u, guard = 0;
-        while(Math.abs(st.u - lim) > 1e-6 && guard++ < 4000){ st.u = RR.step(S2, st.u, st.rate, 0.05 * S2.speed); st.t += 0.05 * S2.speed; }
-        if(Math.abs(u0 - st.u) < 1e-9) st.t = 0;
-      }, onEnd: function(){ st.playing = false; $('.rr-play').textContent = 'Play'; draw(true); } });
-      loop.start();
+    /* ---------------------------------------------------- the knobs */
+    var hdO = { key: KEY, label: 'The moving part: drag to pick the moment', value: 0, min: 0, max: 1, step: 0.01, hint: 'Drag',
+      at: function(){ return G && G.knob ? G.knob : null; },
+      pick: function(px, py){ if(!G) return null; var d = dom(), v = SCN[ids[st.si]].pick(px, py); return Math.max(d[0], Math.min(d[1], Math.round(v * 100) / 100)); },
+      keys: function(v, k, big){ var d = dom(), stp = (d[1] - d[0]) / (big ? 10 : 100), to = /Right|Up/.test(k) ? v + stp : /Left|Down/.test(k) ? v - stp : k === 'Home' ? d[0] : k === 'End' ? d[1] : null; return to == null ? null : Math.max(d[0], Math.min(d[1], Math.round(to * 100) / 100)); },
+      valuetext: function(){ return cause.text(); }, tag: function(){ return ''; }, chipSide: function(){ return 'up'; },
+      onStart: function(){ userActs(); player.stop(); }, onInput: function(v){ st.u = v; glide(v); tourDid('drag'); } };
+    var Hd = K.handle(layer, hdO);
+    var hrO = { key: KEY + '-rate', quiet: true, label: 'The given rate: drag the blue arrow longer or shorter', value: 0, min: -1, max: 1, step: 0.01,
+      at: function(){ var t = G && G['tip_' + sc().rate.key]; return t || null; },
+      pick: function(px, py){ var s = sc(), p = lastParts()[s.rate.key]; if(!p) return null; var len = (px - p.a[0]) * p.dir[0] + (py - p.a[1]) * p.dir[1], v = len / scale[s.rate.key]; v = Math.round(v / s.rate.step) * s.rate.step; return Math.max(s.rate.min, Math.min(s.rate.max, v)); },
+      keys: function(v, k){ var s = sc(), to = /Right|Up/.test(k) ? v + s.rate.step : /Left|Down/.test(k) ? v - s.rate.step : null; return to == null ? null : Math.max(s.rate.min, Math.min(s.rate.max, +to.toFixed(4))); },
+      valuetext: function(v){ return sc().rate.label + ' ' + sig3(v) + ' ' + sc().rate.unit; },
+      onStart: function(){ userActs(); }, onInput: function(v){ st.rate = v; draw(); tourDid('rate'); } };
+    var Hr = K.handle(layer, hrO);
+    function lastParts(){ var s = sc(), A = s.at(st.ud, st.rate); return SCN[ids[st.si]].draw(A.q, A.d); }
+    function glide(v){
+      if(Hd.dragging() || K.reduced()){ tw = null; st.ud = v; draw(); return; }
+      tw = { from: st.ud, to: v, t0: performance.now(), dur: 260 }; if(!raf) raf = requestAnimationFrame(step);
     }
-    function pause(){ if(loop) loop.stop(); if(st.playing){ st.playing = false; var b = $('.rr-play'); if(b) b.textContent = 'Play'; draw(true); } }
-    host.querySelector('.rr-play').addEventListener('click', function(){ if(st.playing) pause(); else play(); });
-    host.querySelector('.rr-reset').addEventListener('click', function(){ pause(); var S = scene(); st.u = S.driver.start; st.t = 0; st.rate = S.rate.value; slider.set(st.rate); draw(true); });
-    host.querySelector('.rr-scenes').addEventListener('click', function(e){ var b = e.target.closest('.rr-sc'); if(b && b.getAttribute('data-s') !== st.id){ touch(); setScene(b.getAttribute('data-s')); } });
+    function step(now){ raf = 0; if(!tw) return; var u = Math.min(1, (now - tw.t0) / tw.dur); st.ud = tw.from + (tw.to - tw.from) * (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2); if(u >= 1){ st.ud = tw.to; tw = null; } draw(); if(tw) raf = requestAnimationFrame(step); }
+    scene.addEventListener('pointerdown', function(e){ if(e.target.closest('.tk2-handle, .tk2-knob, .tk2-in, button, .tk2-tap')) return; hideCue(true); Hd.grab(e); });
 
-    /* -------- dragging the moving part (pointer and keyboard) */
-    function setU(u){ var D = scene().driver; st.u = clamp(u, D.min, D.max); touch(); draw(true); }
-    function local(e){ var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var m = svg.getScreenCTM(); var p = m ? pt.matrixTransform(m.inverse()) : pt; return [p.x, p.y]; }
-    var dragging = false;
-    hd.addEventListener('pointerdown', function(e){ pause(); dragging = true; try{ hd.setPointerCapture(e.pointerId); }catch(er){} hd.classList.add('is-drag'); e.preventDefault(); });
-    hd.addEventListener('pointermove', function(e){ if(!dragging) return; var p = local(e); setU(art().drag(geo, p[0], p[1])); });
-    function up(){ if(dragging){ dragging = false; hd.classList.remove('is-drag'); } }
-    hd.addEventListener('pointerup', up); hd.addEventListener('pointercancel', up);
-    hd.addEventListener('keydown', function(e){
-      var D = scene().driver, step = (D.max - D.min) / 100 * (e.shiftKey ? 10 : 1), k = e.key, u = st.u;
-      if(k === 'ArrowRight' || k === 'ArrowUp') u += step; else if(k === 'ArrowLeft' || k === 'ArrowDown') u -= step;
-      else if(k === 'Home') u = D.min; else if(k === 'End') u = D.max; else return;
-      e.preventDefault(); pause(); setU(u);
-    });
+    /* ---------------------------------------------------- Run */
+    function dir(){ var s = sc(), A = s.at(st.ud, st.rate); return Math.sign(A.d[s.driver.key]); }
+    function runGet(){ var d = dom(), f = (st.ud - d[0]) / (d[1] - d[0]); return dir() < 0 ? 1 - f : f; }
+    function runSet(v){ var d = dom(), f = dir() < 0 ? 1 - v : v; st.u = st.ud = d[0] + f * (d[1] - d[0]); Hd.value(st.u); draw(); }
+    function runSpeed(){ var s = sc(), d = dom(), A = s.at(st.ud, st.rate); return Math.abs(A.d[s.driver.key]) * (s.speed || 1) / (d[1] - d[0]); }
+    function runStart(){ userActs(); tourDid('run'); tw = null; if(Math.abs(st.rate) < 1e-9){ cause.take('The given rate is 0: nothing moves, so every rate is 0. Drag the blue arrow first.'); return false; } if(window.innerWidth <= 640) scene.scrollIntoView({ block: 'nearest', behavior: K.reduced() ? 'auto' : 'smooth' }); return true; }
+    function runEnd(){
+      var s = sc(), d = dom(), hi = st.ud >= d[1] - 1e-9, lo = st.ud <= d[0] + 1e-9;
+      // this picture's own ends (the model's scene runs a little further): the ladder stops before the top's speed blows up
+      var m = ids[st.si] === 'ladder' && hi && st.rate > 0 ? 'The foot stops at 12 ft: nearer the floor the top would fall faster and faster, without bound.' : s.ends(hi ? s.driver.max : lo ? s.driver.min : st.ud, st.rate);
+      if(ids[st.si] === 'balloon' && hi && st.rate > 0) m = 'The balloon has risen to the top of the picture.';
+      if(ids[st.si] === 'shadow' && hi && st.rate > 0) m = 'The walker has reached the end of the pavement.'; cause.take((m ? m + ' ' : '') + 'The rates are linked by the equation, not by a fixed ratio.'); say(cause.text()); }
 
-    // The coach tip's target is the handle and its motion arrow (to its
-    // right), so the tip starts at the handle and runs right, clear of the
-    // ladder (or cone, shadow, ripple) that goes up and left from it.
-    var hintAt = document.createElementNS(NS, 'rect');
-    hintAt.setAttribute('class', 'rr-hint-at'); hintAt.setAttribute('aria-hidden', 'true');
-    svg.appendChild(hintAt);
-    function hint(){
-      if(!(LS && LS.mode() === 'explore')) return;
-      var c = now(), hp = art().handle(geo, { q: c.q, d: c.d, rate: st.rate, labels: {}, given: '', watch: '' });
-      hintAt.setAttribute('x', r1(hp[0] - 22)); hintAt.setAttribute('width', '96');
-      hintAt.setAttribute('y', r1(hp[1] - 22)); hintAt.setAttribute('height', '44');
-      LS.hint({ target: hintAt, text: art().hint, key: 'apcalc-related-rates-drag', round: 22 });
+    /* ---------------------------------------------------- scene changes, layout */
+    function load(i){
+      st.si = i; var s = sc(), d = dom();
+      st.u = st.ud = Math.max(d[0], Math.min(d[1], s.driver.start)); st.rate = s.rate.value;
+      st.watch = s.watch === s.rate.key ? s.qs.filter(function(q){ return q.key !== s.rate.key; })[0].key : s.watch;
+      hdO.min = d[0]; hdO.max = d[1]; hrO.min = s.rate.min; hrO.max = s.rate.max; hrO.step = s.rate.step;
+      Hd.value(st.u); Hr.value(st.rate);
     }
-    function studio(pane, s){
-      LS = s;
-      var o = { mode: 'explore' };
-      var stage = document.createElement('div'); stage.className = 'calc-ls-stage rr-ls-stage'; stage.appendChild(host.querySelector('.rr-stage'));
-      s.add('stage', stage, o);
-      var dock = document.createElement('div'); dock.className = 'calc-ls-dock rr-ls-dock'; dock.appendChild(host.querySelector('.rr-ctl'));
-      s.add('dock', dock, o);
-      // The standard frame: the scene is the stage's dropdown.
-      if(T.isStd(s)) T.chipPick(s, chips, { label: 'Scene', mode: 'explore', chip: '.rr-sc', attr: 'data-s' });
-      var why = document.createElement('div'); why.className = 'ls-sec calc-ls-why rr-ls-why'; why.appendChild(cue.el); why.appendChild(host.querySelector('.rr-say'));
-      s.add('why', why, o);
-      why.querySelectorAll('details.bt-why').forEach(function(d){ d.open = true; });
-      var det = document.createElement('div'); det.className = 'ls-sec calc-ls-det rr-ls-det'; det.appendChild(host.querySelector('.rr-det'));
-      s.add('details', det, o);
-      lastCap = '';
-      draw(true);
-      hint();
+    pick.addEventListener('change', function(){ userActs(); tourDid('pick'); player.stop(); tw = null; load(+pick.value); for(var k in LB) LB[k].remove(); LB = {}; layout(true); if(!K.reduced() && svg.animate) svg.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' }); say(sc().name + '. ' + cause.text()); });
+    function layout(force){
+      if(stage.hidden || !stage.isConnected) return;
+      var r = scene.getBoundingClientRect(), W = Math.round(r.width), Hh = Math.round(r.height);
+      if(W < 200 || Hh < 200) return;
+      if(!force && W + 'x' + Hh === lastWH && G) return;
+      lastWH = W + 'x' + Hh;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh); svg.setAttribute('width', W); svg.setAttribute('height', Hh);
+      for(var k in LB) LB[k].remove(); LB = {};
+      geo(W, Hh); drawBack(); draw(); draw();
+      refLater();
+      if(cue.active()) cue.place();
     }
-    setScene(st.id);
-    return { pause: pause, studio: studio };
+    if(window.ResizeObserver){ var rt = 0; new ResizeObserver(function(){ cancelAnimationFrame(rt); rt = requestAnimationFrame(function(){ layout(); }); }).observe(scene); }
+
+    /* ---------------------------------------------------- cue, tour */
+    var touched = false;
+    function userActs(){ if(!touched){ touched = true; hideCue(true); } }
+    var cueO = { key: KEY, text: 'Drag the moving part', side: 'above', at: function(){ return G && G.knob ? [G.knob[0], G.knob[1] - 30] : [0, 0]; } };
+    var cue = K.cue(layer, cueO);
+    function cueShow(){ if(!G || touched) return; cue.show(); }
+    function hideCue(u){ if(cue.active()) cue.hide(u); }
+    var tour = K.tour({ key: KEY, label: 'Show me how', steps: [
+      { id: 'drag', text: 'Drag the moving part to pick a moment. The crimson arrow is the rate the equation gives at that moment.', target: function(){ return Hd.knob; } },
+      { id: 'rate', text: 'Drag the tip of the blue arrow to change the given rate; tap a grey name to watch that quantity instead.', target: function(){ return Hr.knob; } },
+      { id: 'run', text: 'Run lets time pass at the given rate.', target: function(){ return player.el; } }],
+      onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
+    function tourDid(x){ if(tour.active()) tour.did(x); }
+    function startTour(){ if(st.mode !== 'explore') return; hideCue(false); tour.start(true); }
+
+    /* ---------------------------------------------------- "?" */
+    var ref = el2('div', 'ls-sec rr2-ref'), refT = 0;
+    function refLater(){ clearTimeout(refT); refT = setTimeout(refHtml, 300); }
+    function refHtml(){
+      var s = sc(), ch = s.chain(st.ud, st.rate), A = s.at(st.ud, st.rate);
+      ref.innerHTML = '<p class="rr2-howref"><button type="button" class="tk2-how">Show me how</button></p><h3 class="ls-title-l">' + esc(s.name) + ': why, at this moment</h3><ol class="rr2-chain">' + ch.map(function(c){ return '<li>' + html(c.say) + ' ' + tex(c.tex) + '</li>'; }).join('') + '</ol><p>' + html(s.meaning(st.ud, st.rate)) + '</p>' +
+        '<h3 class="ls-h">Every quantity now</h3><table class="rr2-nums"><thead><tr><th>Quantity</th><th>Value</th><th>Rate</th></tr></thead><tbody>' + s.qs.map(function(q){ return '<tr><td>' + esc(q.name) + '</td><td class="r">' + esc(sig3(A.q[q.key]) + ' ' + q.unit) + '</td><td class="r">' + esc(sig3(A.d[q.key]) + ' ' + q.rate) + '</td></tr>'; }).join('') + '</tbody></table>' +
+        '<h3 class="ls-h">How to read the picture</h3><p>The blue arrow is the rate you set; the crimson arrow is the rate of the quantity you watch. An arrow\'s length is its rate\'s size: the same scale for every rate with the same unit in a scene, so two blue and crimson arrows in feet per second compare directly. A negative rate points the other way: that quantity is decreasing at that moment. Differentiate the equation first, then put in this moment\'s numbers; putting them in first makes every rate 0.</p>' +
+        (ids[st.si] === 'ladder' ? '<p>The foot stops at x = 12 ft (the top at y = 5 ft): as the top nears the floor, dy/dt = −(x/y)·dx/dt grows without bound, so no picture can show the very end.</p>' : '') +
+        '<h3 class="ls-h">Keys</h3><p class="bt-small">On the moving part: arrows step, Shift or Page Up and Down take bigger steps, Home and End go to the ends. On the blue arrow: arrows change the given rate.</p>';
+      var b = ref.querySelector('.tk2-how'); if(b) b.addEventListener('click', function(){ if(LS && LS.closeSheet) LS.closeSheet(); startTour(); });
+    }
+
+    function boot(){ load(0); layout(true); setTimeout(function(){ layout(true); if(!tour.active()) cueShow(); }, 80); }
+    function startOver(){ if(st.mode !== 'explore'){ location.reload(); return; } player.stop(); pick.value = '0'; load(0); layout(true); }
+    function stopAll(){ player.stop(); tw = null; if(raf){ cancelAnimationFrame(raf); raf = 0; } st.ud = st.u; tour.stop(); if(cue.active()) cue.hide(false); if(G) draw(); }
+    function shown(md){ st.mode = md; if(md !== 'explore'){ stopAll(); return; } setTimeout(function(){ layout(true); }, 40); }
+    return {
+      kit2: function(pane, s){ LS = s; if(s.startOver) s.startOver(startOver); boot(); return { stage: stage, ref: ref }; },
+      plain: function(){ host.appendChild(stage); host.appendChild(ref); boot(); },
+      shown: shown, stop: stopAll, redraw: function(){ layout(true); },
+      _t: { st: st, G: function(){ return G; }, scene: sc, ids: ids, dom: dom, scale: function(){ return scale; }, cause: cause, Hd: Hd, Hr: Hr, player: player,
+        setScene: function(i){ pick.value = String(i); pick.dispatchEvent(new Event('change')); }, at: function(u){ tw = null; st.u = st.ud = u; Hd.value(u); draw(); },
+        rate: function(v){ st.rate = v; Hr.value(v); draw(); }, watch: function(k){ setWatch(k); }, settle: function(){ tw = null; st.ud = st.u; draw(); } }
+    };
   }
 
   /* ============================================================ test yourself */
