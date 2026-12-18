@@ -67,3 +67,4 @@ Batch 3 (owner said go, 2026-12-17): budget 6,000,000 agent tokens, stop line 5,
 | 2026-12-17 | arrow pusher review fixes (builder) | 247,061 | 1,281,964 |
 | 2026-12-17 | arrow pusher targeted recheck (PASS; resumed, counted in full) | 333,434 | 1,615,398 |
 | 2026-12-17 | ochem lean builder: acid base and spectroscopy (2 tools; resumed after restart) | 603,942 | 2,219,340 |
+| 2026-12-18 | ochem acid base + spectroscopy review (BLOCK: 7 content and link items) | 288,612 | 2,507,952 |
