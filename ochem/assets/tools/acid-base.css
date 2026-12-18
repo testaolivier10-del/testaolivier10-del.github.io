@@ -83,8 +83,10 @@
 .ab2-arr.is-right .f{width:62px;} .ab2-arr.is-right .b{width:20px;}
 .ab2-arr.is-left .f{width:20px;} .ab2-arr.is-left .b{width:62px;}
 @media (prefers-reduced-motion: reduce){ .ab2-arr i{transition:none;} }
+@media (min-width:1024px){ .ab2-eq{flex-wrap:nowrap;} .ab2-eqc{width:clamp(104px, 9.5vw, 190px);} }
 @media (max-width:640px){ .ab2-eq{flex-direction:column;} .ab2-arr{transform:rotate(90deg);margin:6px 0;} .ab2-eqc{width:min(150px, 40vw);} .ab2-eq{min-height:0;flex:none;} }
 .ab2-dock{display:flex;flex-direction:column;gap:10px;}
 .ab2-ref h3{font:900 15px var(--font-ui);margin:10px 0 6px;}
 .ab2-ref p,.ab2-ref li{line-height:1.5;margin:0 0 8px;}
 .ab2-ref .ttable th{font-size:11px;}
+.ab2-dock .ttable th,.ab-hint .ttable th{font-size:11px;}

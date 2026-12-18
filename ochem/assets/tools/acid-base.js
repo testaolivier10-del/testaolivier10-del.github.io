@@ -99,7 +99,7 @@
       why:'An ordinary protonated amine. Put it next to the anilinium ion: same atom, same charge, and six pKa units apart on delocalization alone.' },
     { id:'cyclopentadiene', name:'Cyclopentadiene', formula:'C₅H₆', site:'C–H', pKa:16, atom:'C', res:5, resO:0, ind:0, hyb:'sp³', cbase:'C₅H₅⁻',
       why:'A carbanion as acidic as an alcohol, which should look impossible. Losing this proton gives a ring with six pi electrons all the way round, the conjugate base is aromatic, and that is worth about thirty pKa units over an ordinary sp³ C–H.' },
-    { id:'nitromethane-ab', name:'Nitromethane', formula:'CH₃NO₂', site:'α C–H', pKa:10.2, atom:'C', res:3, resO:2, ind:2.5, hyb:'sp³', cbase:'⁻CH₂NO₂',
+    { id:'nitromethane-ab', name:'Nitromethane', formula:'CH₃NO₂', site:'α C–H', pKa:10.2, atom:'C', res:3, resO:2, carrier:'O', ind:2.5, hyb:'sp³', cbase:'⁻CH₂NO₂',
       why:'The charge moves off carbon and onto the nitro group’s two oxygens. A C–H as acidic as a thiol, from resonance alone.' },
     { id:'phenylacetylene', name:'Phenylacetylene', formula:'C₆H₅C≡CH', site:'≡C–H', pKa:23, atom:'C', res:1, resO:0, ind:0, hyb:'sp', cbase:'C₆H₅C≡C⁻',
       why:'Ethyne with a ring attached. The sp orbital does nearly all the work, and the ring is worth a couple of units on top.' },
@@ -129,7 +129,7 @@
       id:'glycine', name:'Glycine (protonated)', formula:'⁺H₃N–CH₂–COOH',
       note:'The classic amino acid question, and the one people get backwards by reasoning about the nitrogen first. Both sites are charged; the question is which one gives up a proton more readily.',
       sites:[
-        { label:'COOH', pKa:2.35, why:'A carboxylic acid. Losing this proton gives a carboxylate with the charge split evenly over two oxygens, and it also neutralizes nothing, because the nitrogen stays positive.' },
+        { label:'COOH', pKa:2.35, why:'A carboxylic acid. Losing this proton gives a carboxylate with the charge split evenly over two oxygens, and leaves the neutral zwitterion ⁺H₃N–CH₂–COO⁻: the + and − cancel, so no net charge is created.' },
         { label:'⁺NH₃', pKa:9.78, why:'An ammonium. Losing this proton gives a neutral amine, with no resonance help at all, nitrogen simply holds the lone pair. Nearly eight pKa units harder than the acid group.' }
       ]
     },
@@ -237,7 +237,7 @@
       note:'Two carboxylic acids, one next to the positive nitrogen and one further away. Same group, different numbers, because of what is nearby.',
       sites:[
         { label:'α COOH', pKa:1.88, why:'The carboxylic acid on the carbon next to the ⁺NH₃: the positive charge close by pulls hard and makes the carboxylate easier to form.' },
-        { label:'side chain COOH', pKa:3.65, why:'The side chain acid, two carbons further from the ⁺NH₃, so the pull is weaker (induction falls off with distance). Close to an ordinary carboxylic acid.' },
+        { label:'side chain COOH', pKa:3.65, why:'The side chain acid, one carbon further from the ⁺NH₃ (N–Cα–Cβ–COOH against N–Cα–COOH), so the pull is weaker (induction falls off with distance). Close to an ordinary carboxylic acid.' },
         { label:'⁺NH₃', pKa:9.60, why:'The ammonium, last.' }
       ]
     }
@@ -377,6 +377,29 @@
     };
   }
 
+  /* A pair the four factors call correctly (review 2026-12-17): New pair and the quiz draw only these, so the
+     reasoning they show is the reason. Pick your own pair can still choose any two, and a pair the factors get wrong
+     says why (disagreeWhy). */
+  function fairPair(a, b){ var r = analyse(a, b); return !!r.deciding && r.agrees; }
+  function isCation(a){ return /⁺/.test(a.formula); }
+  // why the first factor that differs points the wrong way, by its real cause
+  function disagreeWhy(res, a, b){
+    var t = res.truth, w = res.deciding.winner, gap = Math.abs(a.pKa - b.pKa), f = res.deciding.factor;
+    if(isCation(a) !== isCation(b)){
+      var c = isCation(a) ? a : b;
+      return esc(c.name) + ' is a positive ion: losing H⁺ leaves a neutral base with no negative charge to hold at all. The four factors compare where a negative charge sits, so they do not settle a cation against a neutral acid; compare like with like.';
+    }
+    if(gap < 2) return 'These two are under 2 pK<sub>a</sub> units apart, and at a gap that small an effect the four factors leave out decides, usually solvation: how closely the solvent surrounds and stabilizes the anion.';
+    if(f === 'Atom'){
+      if(t.resO > w.resO || t.res > w.res) return esc(t.name) + '’s conjugate base shares its charge by resonance over ' + t.res + ' atoms (' + t.resO + ' of them electronegative), and here that sharing is worth more than the change of atom. ARIO’s order is a guide for close cases, not a law: two oxygens sharing a charge can beat a single bigger or more electronegative atom.';
+      if(t.id === 'cyclopentadiene') return 'Losing this proton makes the ring aromatic (six π electrons all the way round), and the charge is shared by all five carbons. That is worth far more than the change of atom.';
+      if(t.hyb === 'sp' && w.hyb !== 'sp') return esc(t.name) + '’s charge sits in an sp orbital (50% s), held close to the nucleus' + (t.ind > w.ind ? ', with a nitrogen pulling through the triple bond' : '') + '. Together that outweighs the change of atom here.';
+      if(t.ind > w.ind) return esc(t.name) + ' has strong electron withdrawing groups pulling on the charge, which outweighs the change of atom here.';
+    }
+    if(f === 'Resonance') return 'Counting the atoms that share the charge favors ' + esc(w.name) + ', but part of its charge is spread onto carbon atoms (or, in an enolate or nitronate, kept on carbon in one form), which hold a negative charge poorly, while ' + esc(t.name) + ' keeps its charge on oxygen. What the charge spreads onto matters more than how many atoms it reaches.';
+    return 'Here another factor outweighs the first one that differs; the measured values settle it.';
+  }
+
   /* ---- Drawn structures ---------------------------------------------------
 
      Ranking acids is reading structures: which atom holds the charge, what
@@ -449,6 +472,7 @@
     /* Cropped to the atoms, so HCl and phenylacetic acid both fill their
        card instead of sitting at one scale in a 320 by 170 field; never
        narrower than 190 units, so a hydride is not blown up to a disc. */
+    straightenTriples(mol);
     // Spread the skeleton (atoms keep their size) so bonds between labelled atoms show.
     Object.keys(mol.atoms).forEach(function(k){ var t = mol.atoms[k]; t.x = 160 + (t.x - 160) * 1.45; t.y = 85 + (t.y - 85) * 1.45; });
     var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
@@ -457,6 +481,25 @@
     var w = Math.max(minW || 220, x1 - x0), hgt = Math.max(minW ? minW * 0.6 : 110, y1 - y0), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
     mol.viewBox = Math.round(cx - w / 2) + ' ' + Math.round(cy - hgt / 2) + ' ' + Math.round(w) + ' ' + Math.round(hgt);
     return mol;
+  }
+  /* An sp carbon is linear: the builder's zigzag bends propargyl alcohol's C≡C–C. Each atom bonded to a triple
+     bond's end is moved onto the line of the triple bond (its own branch moving with it). */
+  function straightenTriples(mol){
+    var nb = {};
+    (mol.bonds || []).forEach(function(b){ (nb[b.a] = nb[b.a] || []).push(b.b); (nb[b.b] = nb[b.b] || []).push(b.a); });
+    (mol.bonds || []).filter(function(b){ return b.order === 3; }).forEach(function(t){
+      [[t.a, t.b], [t.b, t.a]].forEach(function(e){
+        var far = e[0], end = e[1], A = mol.atoms[far], E = mol.atoms[end];
+        if(!A || !E) return;
+        var dx = E.x - A.x, dy = E.y - A.y, L = Math.hypot(dx, dy) || 1;
+        (nb[end] || []).forEach(function(n){
+          if(n === far || !mol.atoms[n]) return;
+          var N = mol.atoms[n], d = Math.hypot(N.x - E.x, N.y - E.y), tx = E.x + dx / L * d - N.x, ty = E.y + dy / L * d - N.y;
+          var seen = {}; seen[end] = 1; var stack = [n];
+          while(stack.length){ var k = stack.pop(); if(seen[k]) continue; seen[k] = 1; mol.atoms[k].x += tx; mol.atoms[k].y += ty; (nb[k] || []).forEach(function(j){ if(!seen[j] && mol.atoms[j]) stack.push(j); }); }
+        });
+      });
+    });
   }
   function structSvg(f, label, opts){
     var st = parseDrawn(f);
@@ -708,7 +751,7 @@
     do {
       a = ACIDS[Math.floor(Math.random() * ACIDS.length)];
       b = ACIDS[Math.floor(Math.random() * ACIDS.length)];
-    } while(tries++ < 200 && (a === b || (a === left && b === right) || Math.abs(a.pKa - b.pKa) > 8 || Math.abs(a.pKa - b.pKa) < 0.3));
+    } while(tries++ < 600 && (a === b || (a === left && b === right) || !fairPair(a, b) || Math.abs(a.pKa - b.pKa) > 8 || Math.abs(a.pKa - b.pKa) < 0.3));
     left = a; right = b;
     elLeft.value = left.id; elRight.value = right.id;
     resetPair();
@@ -794,14 +837,19 @@
       return;
     }
 
+    // tools v2: the hint sits in the side panel (#abHint) before the answer, so the Explanation sheet holds only the
+    // explanation (review 2026-12-17)
+    var hintEl = document.getElementById('abHint');
     if(!revealed){
       elV.innerHTML = '';
-      elF.innerHTML = '<details class="tool-more tool-more--why"><summary>Need a hint?</summary>' +
+      var hint = '<details class="tool-more tool-more--why"><summary>Need a hint?</summary>' +
         '<p>Which atom carries the charge in each conjugate base? ' +
         'Can either one spread it? Is anything pulling on it through the bonds? What orbital is it sitting in?</p>' +
         pairTable(false) + '</details>';
+      if(hintEl){ hintEl.innerHTML = hint; elF.innerHTML = ''; } else elF.innerHTML = hint;
       return;
     }
+    if(hintEl) hintEl.innerHTML = '';
 
     var res = analyse(left, right);
     var other = res.truth === left ? right : left;
@@ -817,30 +865,24 @@
       formatRatio(ratio) + ' times more dissociated at equilibrium, pK<sub>a</sub> is a log scale, so small-looking ' +
       'differences are not small.</p>';
 
-    why += '<p><b>Why its conjugate base is more stable.</b> ' + esc(res.truth.why) + '</p>';
+    if(res.deciding && res.agrees) why += '<p><b>Why its conjugate base is more stable.</b> ' + esc(res.deciding.factor) + ' decides it: ' + res.deciding.text + '</p>';
 
     if(!res.deciding){
       /* Nothing in the structural toolkit distinguishes them, which is the
          actual answer for ethanol against water, and worth saying rather than
          leaving the factor table silently blank. */
       why += '<div class="tnote tnote--warn"><span class="tnote__k">The structural rules cannot separate these</span>' +
-        'Atom, resonance, induction and orbital all come out identical, by every factor you are taught to apply, ' +
-        'these two should be equally acidic, and the measured pK<sub>a</sub> values are indeed only ' +
-        dpKa.toFixed(2).replace(/\.?0+$/, '') + ' apart. What decides it is solvation: the smaller, less hindered ' +
-        'anion is surrounded more closely by solvent molecules and stabilized more. That is a real effect and it is ' +
-        'genuinely not in the mnemonic, which is why differences this small are worth memorizing rather than deriving.</div>';
+        'Atom, resonance, induction and orbital all come out the same, so by every factor you are taught to apply ' +
+        'these two should be about equally acidic; the measured pK<sub>a</sub> values are ' +
+        dpKa.toFixed(2).replace(/\.?0+$/, '') + ' apart. ' + (dpKa < 2 ? 'At a gap this small, solvation decides: the smaller, less hindered ' +
+        'anion is surrounded more closely by solvent molecules and stabilized more.' : 'The measured values settle it.') + '</div>';
     } else if(!res.agrees){
       /* The interesting case. Saying "the rules say X, the measurement says Y"
          is more useful than picking whichever one makes the lesson tidy. */
-      html += '<p class="tmuted" style="margin:0 0 6px;">Careful: the usual rules point the other way here. Open Explanation to see what decides it.</p>';
+      if(!ls) html += '<p class="tmuted" style="margin:0 0 6px;">Careful: the usual rules point the other way here. Full explanation says what decides it.</p>';
       why += '<div class="tnote tnote--warn"><span class="tnote__k">The rules and the measurement disagree here</span>' +
         'Walking the factors in order, ' + esc(res.deciding.factor.toLowerCase()) + ' points at ' + esc(res.deciding.winner.name) +
-        ', but the measured pK<sub>a</sub> says ' + esc(res.truth.name) + '. These two are close enough that something the ' +
-        'structural rules do not cover decides it: usually how well the solvent can surround and stabilize the anion. ' +
-        'Usually it is one of two things the mnemonic does not capture. Delocalization has a quality as well as an extent: ' +
-        'charge spread onto more atoms is not better if the extra atoms are carbons, and solvation stabilizes a small, ' +
-        'unhindered anion far more than a bulky one. Neither appears anywhere in atom, resonance, induction or orbital. ' +
-        'Worth knowing the mnemonic has edges, rather than trusting it blindly.</div>';
+        ', but the measured pK<sub>a</sub> says ' + esc(res.truth.name) + '. ' + disagreeWhy(res, left, right) + '</div>';
     }
 
     elV.innerHTML = html;
@@ -1089,19 +1131,22 @@
     X = window.OchemAcidBaseExplore(K2, {});
     var vs = mk('ab-ls-pairpick'); vs.appendChild($('abOwn'));
     var guessBox = mk('ab-ls-guess', '<p class="ls-lbl">Which loses its proton more easily?</p>'); guessBox.appendChild($('abGuess')); guessBox.appendChild($('abNewPair'));
-    var pairDock = mk('ab2-dock'); pairDock.appendChild(guessBox); pairDock.appendChild(vs);
+    var pairDock = mk('ab2-dock'); pairDock.appendChild(guessBox); pairDock.appendChild(mk('ab-hint')).id = 'abHint'; pairDock.appendChild(vs);
     var rankDock = mk('ab2-dock ab-ls-rankact'); rankDock.appendChild($('abRankAct')); rankDock.appendChild($('abNewRank'));
     var rankStage = mk('ab-ls-rank'); rankStage.appendChild($('abRankPool')); rankStage.appendChild($('abRankOrder')); rankStage.appendChild($('abRankLive'));
     var siteBox = mk('ab-ls-site', '<p class="ls-lbl"><label for="abSiteSel">Molecule</label></p>'); siteBox.appendChild($('abSiteSel'));
     var siteGuessBox = mk('ab-ls-guess', '<p class="ls-lbl">Which hydrogen comes off first?</p>'); siteGuessBox.appendChild($('abSiteGuess'));
     var siteDock = mk('ab2-dock'); siteDock.appendChild(siteBox); siteDock.appendChild(siteGuessBox);
+    // the molecule's note is a hint before the answer: in the side panel, not under Explanation
+    var siteHint = document.createElement('details'); siteHint.className = 'tool-more tool-more--why'; siteHint.innerHTML = '<summary>Need a hint?</summary>';
+    siteHint.appendChild($('abSiteNote')); siteDock.appendChild(siteHint);
     sideStage = mk('ab2-eq'); sideStage.id = 'abSideEq';
     sideDock = mk('ab2-dock', '<p class="ls-lbl">Which side is favored at equilibrium?</p><div class="tchips" id="abSideGuess"></div><button type="button" class="tchip" id="abSideNew">New reaction</button>');
     sideWhy = mk('ab-side-why'); sideWhy.id = 'abSideWhy'; sideWhy.setAttribute('aria-live', 'polite');
     var STAGE = { pair: $('abCards'), rank: rankStage, site: $('abSiteFormula'), side: sideStage };
-    var WHY = { pair: [$('abVerdict'), $('abFactors')], rank: [$('abRankVerdict')], site: [$('abSiteNote'), $('abSiteVerdict')], side: [sideWhy] };
+    var WHY = { pair: [$('abVerdict'), $('abFactors')], rank: [$('abRankVerdict')], site: [$('abSiteVerdict')], side: [sideWhy] };
     Object.keys(STAGE).forEach(function(k){ X.test.appendChild(STAGE[k]); STAGE[k].hidden = true; });
-    studio.add('why', [$('abVerdict'), $('abFactors'), $('abRankVerdict'), $('abSiteNote'), $('abSiteVerdict'), sideWhy], { mode: 'quiz' });
+    studio.add('why', [$('abVerdict'), $('abFactors'), $('abRankVerdict'), $('abSiteVerdict'), sideWhy], { mode: 'quiz' });
     root.hidden = true;
     ls = { mode: cur };
     var basePair = renderPair, baseRank = renderRank, baseSite = renderSite;
@@ -1152,7 +1197,7 @@
     studio.task(pairTask(), 'quiz');
     if(revealed && left.id !== right.id){
       var res = analyse(left, right), other = res.truth === left ? right : left, ok = guess === res.truth.id;
-      studio.done({ kicker: ok ? 'Right' : 'Not this time', title: esc(res.truth.name) + ' is the stronger acid.',
+      studio.done({ tone: ok ? null : 'bad', kicker: ok ? 'Right' : 'Not this time', title: esc(res.truth.name) + ' is the stronger acid.',
         text: 'pKa ' + esc(String(res.truth.pKa)) + ' against ' + esc(String(other.pKa)) + '. ' + (CB[res.truth.id] ? esc(CB[res.truth.id].say) : '') +
           (res.deciding && !res.agrees ? ' The usual rules point the other way here: Full explanation says why.' : ''),
         next: { label: 'Next pair', onClick: newPair },
@@ -1171,7 +1216,7 @@
     studio.task(rankTask(), 'quiz');
     if(rankChecked){
       var truth = rankPool.slice().sort(function(x, y){ return x.pKa - y.pKa; }), placed = rankOrder.filter(function(a, i){ return truth[i] === a; }).length;
-      studio.done({ kicker: placed === 4 ? 'All in order' : placed + ' of 4 placed', title: placed === 4 ? 'All four in order.' : placed + ' of 4 in the right place.',
+      studio.done({ tone: placed === 4 ? null : 'bad', kicker: placed === 4 ? 'All in order' : placed + ' of 4 placed', title: placed === 4 ? 'All four in order.' : placed + ' of 4 in the right place.',
         text: 'Most acidic to least: ' + truth.map(function(a){ return esc(a.name) + ' (' + a.pKa + ')'; }).join(', ') + '. Full explanation explains each gap.',
         next: { label: 'Next set', onClick: newRank },
         links: [{ label: 'Try this set again', onClick: function(){ rankOrder = rankPool.slice(); rankChecked = false; rankPick = -1; renderRank(); } }].concat(extras()) }, 'quiz');
@@ -1190,7 +1235,7 @@
     if(siteGuess !== null){
       var order = siteMol.sites.map(function(st, i){ return { st: st, i: i }; }).sort(function(a, b){ return a.st.pKa - b.st.pKa; }), ok = order[0].i === siteGuess;
       var at = MULTI.indexOf(siteMol);
-      studio.done({ kicker: ok ? 'Right' : 'Not that one', title: esc(order[0].st.label) + ' comes off first.',
+      studio.done({ tone: ok ? null : 'bad', kicker: ok ? 'Right' : 'Not that one', title: esc(order[0].st.label) + ' comes off first.',
         text: 'pKa ' + esc(siteText(order[0].st)) + ', then ' + order.slice(1).map(function(o){ return esc(o.st.label) + ' (' + esc(siteText(o.st)) + ')'; }).join(', ') + '. Full explanation gives the reasons.',
         next: { label: 'Next molecule', onClick: function(){ siteMol = MULTI[(at + 1) % MULTI.length]; siteGuess = null; renderSite(); } },
         links: [{ label: 'Try this molecule again', onClick: function(){ siteGuess = null; renderSite(); } }].concat(extras()) }, 'quiz');
@@ -1249,7 +1294,7 @@
         'The equilibrium lies on the side of the weaker acid. ' + esc(weak.name) + ' (pK<sub>a</sub> ' + fmtK(weak.pKa) + ') is weaker than ' + esc(strong.name) + ' (pK<sub>a</sub> ' + fmtK(strong.pKa) + ').</div>' +
         '<p><b>How far.</b> K = 10<sup>(pK<sub>a</sub> of the acid on the right − pK<sub>a</sub> of the acid on the left)</sup> = 10<sup>' + fmtK(+d.toFixed(2)) + '</sup>, so the ' + (right ? 'products' : 'reactants') +
         ' win by a factor of about ' + formatRatio(Math.pow(10, ad)) + '.</p>' +
-        '<p><b>Why.</b> The stronger acid gives its proton to the stronger base. ' + esc(strong.name) + '’s conjugate base is the less stable of the two bases, so it is the one that ends up protonated. ' +
+        '<p><b>Why.</b> The stronger acid gives its proton to the stronger base. ' + esc(weak.name) + '’s conjugate base is the less stable, stronger base of the two, so it is the one that ends up protonated, as ' + esc(weak.name) + '. ' +
         (CB[weak.id] ? esc(weak.name) + ': ' + esc(CB[weak.id].say) : '') + '</p>';
     }
     studioSide();
@@ -1259,7 +1304,7 @@
     studio.task(sideTask(), 'quiz');
     if(side.guess !== null){
       var right = side.a.pKa < side.b.pKa, ok = (side.guess === 'right') === right, d = Math.abs(side.b.pKa - side.a.pKa);
-      studio.done({ kicker: ok ? 'Right' : 'Not this time', title: (right ? 'Products' : 'Reactants') + ' are favored.',
+      studio.done({ tone: ok ? null : 'bad', kicker: ok ? 'Right' : 'Not this time', title: (right ? 'Products' : 'Reactants') + ' are favored.',
         text: esc((right ? side.b : side.a).name) + ' is the weaker acid (pKa ' + fmtK((right ? side.b : side.a).pKa) + ' against ' + fmtK((right ? side.a : side.b).pKa) + '), so K is about 10 to the ' + (right ? '' : 'minus ') + (+d.toFixed(2)) + '.',
         next: { label: 'Next reaction', onClick: newSide },
         links: [{ label: 'Try this one again', onClick: function(){ side.guess = null; renderSide(); } }].concat(extras()) }, 'quiz');
@@ -1375,7 +1420,7 @@
 
     var v = document.getElementById('abSiteVerdict');
     if(siteGuess === null){
-      v.innerHTML = '<p class="tmuted" style="margin:0;">The measured numbers stay hidden until you have picked.</p>';
+      v.innerHTML = ls ? '' : '<p class="tmuted" style="margin:0;">The measured numbers stay hidden until you have picked.</p>';
       return;
     }
 
@@ -1433,7 +1478,7 @@
     X.start();
   }
 
-  window.OchemAcidBase = { sidePool: sidePool, CB: CB, ACIDS: ACIDS, MULTI: MULTI, DRAWN: DRAWN, MULTI_DRAWN: MULTI_DRAWN, parseDrawn: parseDrawn, analyse: analyse };
+  window.OchemAcidBase = { fairPair: fairPair, disagreeWhy: disagreeWhy, sidePool: sidePool, CB: CB, ACIDS: ACIDS, MULTI: MULTI, DRAWN: DRAWN, MULTI_DRAWN: MULTI_DRAWN, parseDrawn: parseDrawn, analyse: analyse };
 
   /* ---- Check yourself ---------------------------------------------------
      The sandbox above hands you the answer the moment you pick two acids,
@@ -1452,11 +1497,12 @@
       intro: 'Two structures at a time: which proton comes off first?',
       make: function(recent){
         var a, b, tries = 0;
+        // only pairs the factor walk gets right (fairPair): the quiz grades the reasoning it then explains
         do {
           a = ACIDS[Math.floor(Math.random() * ACIDS.length)];
           b = ACIDS[Math.floor(Math.random() * ACIDS.length)];
           tries++;
-        } while(tries < 60 && (a === b ||
+        } while(tries < 400 && (a === b || !fairPair(a, b) ||
                 Math.abs(a.pKa - b.pKa) < 1.5 ||
                 recent.indexOf(a.id + '/' + b.id) >= 0));
 
@@ -1470,9 +1516,7 @@
         var why = res.deciding
           ? (res.agrees
               ? '<b>' + esc(res.deciding.factor) + '</b> decides it. ' + res.deciding.text
-              : 'The structural rules point the other way here, ' +
-                esc(res.deciding.factor.toLowerCase()) + ' would pick ' + esc(res.deciding.winner.name) +
-                '. The measured values are what they are, and what the rules leave out is solvation.')
+              : 'The structural rules point the other way here: ' + disagreeWhy(res, a, b))
           : 'None of the four structural factors separates these two; the measured values settle it.';
 
         return {

@@ -42,7 +42,7 @@ async function open(o) {
   await page.route('**/assets/premium.js', r => r.fulfill({ body: readFileSync(join(ROOT, 'assets/premium.js'), 'utf8').replace('function has(course) {', 'function has(course) { return true;'), contentType: 'application/javascript' }));
   await page.route(/supabase|umami|api\.levlprep|polar/, r => r.abort());
   await page.addInitScript(([cue, theme]) => { try { if (!cue) ['tk2c:ochem-sp-ir', 'tk2c:ochem-sp-nmr'].forEach(k => localStorage.setItem(k, '1')); if (theme === 'dark') localStorage.setItem('nremt_theme', 'dark'); } catch (e) {} }, [!!o.cue, o.theme]);
-  await page.goto(BASE + '/ochem/tools/spectroscopy.html', { waitUntil: 'load' });
+  await page.goto(BASE + '/ochem/tools/spectroscopy.html' + (o.q || ''), { waitUntil: 'load' });
   await page.waitForTimeout(800);
   return { page, errs, ctx };
 }
@@ -88,6 +88,16 @@ for (const theme of THEMES) for (const w of WIDTHS) {
       states++; checks += 2; r.forEach(m => fails.push(`${tag} first visit ${tab}: ${m}`));
       if (SHOTS) await c.page.locator('.sp2-scene').screenshot({ path: join(SHOTS, `${String(w).padStart(4, '0')}-${theme}-0-cue-${tab}.png`) });
     }
+    await c.ctx.close();
+  }
+  // every deep link opens where it says (review 2026-12-17: the spectroscopy ?mode= links opened Explore)
+  for (const [q, want] of [['?mode=puzzle', 'puzzle'], ['?mode=band', 'band'], ['?mode=signal', 'signal'], ['?mode=dou', 'dou'], ['?mode=ref', 'ref'], ['?c=etac', 'explore']]) {
+    const c = await open({ w, h, theme, q });
+    const got = await c.page.evaluate(() => { const r = document.querySelector('.ls-root, .tk2'); const sheet = document.querySelector('.ls-sheet'); const sel = document.querySelector('select.ls-pick-sel');
+      return { mode: r ? r.getAttribute('data-mode') : null, part: sel && sel.offsetParent ? sel.value : null, sheet: !!(sheet && !sheet.hidden && document.querySelector('.is-sheet')) }; });
+    states++; checks++;
+    const ok = want === 'explore' ? got.mode === 'explore' : want === 'ref' ? got.sheet : got.part === want;
+    if (!ok) fails.push(`${tag} link ${q}: opened ${JSON.stringify(got)}`);
     await c.ctx.close();
   }
   const { page, errs, ctx } = await open({ w, h, theme });

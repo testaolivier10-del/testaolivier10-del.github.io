@@ -54,7 +54,7 @@
     { lo:1.6, hi:2.6, label:'next to C=O or C=C', note:'Alpha to a carbonyl, or allylic. The pi system deshields moderately, enough to move a methyl from 0.9 to about 2.1.' },
     { lo:2.2, hi:2.9, label:'benzylic',         note:'Attached to an aromatic ring. Toluene’s methyl is the canonical 2.36.' },
     { lo:3.2, hi:4.2, label:'next to oxygen',   note:'C–H on a carbon bonded to O. Electronegativity pulls electron density off the hydrogen and leaves it exposed to the field.' },
-    { lo:4.5, hi:6.5, label:'vinyl',            note:'Hydrogens on a C=C. The ring current of the pi bond deshields them strongly.' },
+    { lo:4.5, hi:6.5, label:'vinyl',            note:'Hydrogens on a C=C. The circulating pi electrons of the double bond deshield them strongly.' },
     { lo:6.5, hi:8.2, label:'aromatic',         note:'The aromatic ring current is much stronger than an alkene’s, which is itself evidence of aromaticity, not just a shift to memorize.' },
     { lo:9.4, hi:10.4,label:'aldehyde',         note:'Almost unmistakable. On a carbon that is both sp² and attached to oxygen, and nothing else lands here.' },
     { lo:10,  hi:13,  label:'carboxylic acid',  note:'The furthest downfield you will normally see, and usually broad. Exchangeable, so it disappears when the sample is shaken with D₂O.' },
@@ -184,7 +184,7 @@
       nmr:[
         { ppm:0.92, h:3, mult:'t', j:7, label:'CH₃', note:'The end of the chain.' },
         { ppm:1.45, h:4, mult:'m', label:'2 × CH₂', note:'The middle of the chain, overlapping into a multiplet.' },
-        { ppm:1.93, h:1, mult:'t', j:2, label:'≡CH', note:'Only 1.9 ppm, far upfield for a hydrogen on an sp carbon. The ring current of the triple bond actually shields it, which is the opposite of what an alkene does.' },
+        { ppm:1.93, h:1, mult:'t', j:2, label:'≡CH', note:'Only 1.9 ppm, far upfield for a hydrogen on an sp carbon. The anisotropy of the triple bond (its π electrons circulating around the bond axis) shields it, the opposite of what a C=C does.' },
         { ppm:2.18, h:2, mult:'m', label:'≡C–CH₂', note:'Propargylic, next to the triple bond.' }
       ],
       tell:'A sharp spike at 3300 with a weak partner at 2120. The sharpness is what rules out an alcohol.'
@@ -1299,7 +1299,7 @@
   var studio = window.OchemStudio || null, ls = null, kitApi = null, X = null;
   var Kit = window.OchemStudioKit, K2 = window.LevlKit2;
   function cur(){ return kitApi && kitApi.mode() === 'quiz' ? kitApi.part() : null; }
-  var drill = { band: null, sig: null, dou: null }, MolR = window.OchemMolecules;
+  var drill = { band: null, sig: null, dou: null }, MolR = window.OchemMolecules, booted = false;
   if(studio && Kit && Kit.kit2 && K2 && window.OchemSpectroExplore){
     var $ = function(id){ return document.getElementById(id); };
     var mk = function(cls, html){ var d = document.createElement('div'); d.className = cls; if(html) d.innerHTML = html; return d; };
@@ -1308,7 +1308,7 @@
       MULT_NAME: MULT_NAME, binomial: binomial,
       openBuilder: function(){ openBuilderSheet(); },
       onPick: function(tab, item, c){ notePick(tab, item, c); },
-      onCompound: function(c){ if(!c.predicted && window.OchemToolState) window.OchemToolState.write({ mode: null, c: c.id }); } });
+      onCompound: function(c){ if(booted && !c.predicted && window.OchemToolState) window.OchemToolState.write({ mode: null, c: c.id }); } });
     var puzStage = mk('sp2-q sp2-puz'), puzDet = mk('ls-sec sp-ls-puzdet');
     var ansBox = mk('sp-ls-ans sp2-dock'); ansBox.appendChild($('spAnsMode')); ansBox.appendChild($('spPickWrap')); ansBox.appendChild($('spDrawWrap'));
     ansBox.appendChild($('spNew'));
@@ -1351,7 +1351,8 @@
       if(q && part === 'band'){ if(!drill.band) newBand(); else renderBand(); }
       if(q && part === 'signal'){ if(!drill.sig) newSig(); else renderSig(); }
       if(q && part === 'dou'){ if(!drill.dou) newDou(); else renderDou2(); }
-      if(window.OchemToolState) window.OchemToolState.write(q ? { mode: part === 'puzzle' ? 'puzzle' : part, c: null } : { mode: null, c: (X.compound() && !X.compound().predicted) ? X.compound().id : null });
+      // the address is read once, after the frame is up: nothing is written before (a link's ?mode= was lost)
+      if(booted && window.OchemToolState) window.OchemToolState.write(q ? { mode: part === 'puzzle' ? 'puzzle' : part, c: null } : { mode: null, c: (X.compound() && !X.compound().predicted) ? X.compound().id : null });
     };
     kitApi = Kit.kit2({
       stage: X.stage, ref: ref, onShow: onShow,
@@ -1409,7 +1410,7 @@
     studio.task(puzTask(), 'quiz');
     if(puzzleGuess){
       var ok = puzzleGuess === c.id;
-      studio.done({ kicker: ok ? 'Correct' : 'Not this time', title: (ok ? 'Correct: ' : 'It was ') + esc(c.name) + '.', text: esc(c.tell || ''),
+      studio.done({ tone: ok ? null : 'bad', kicker: ok ? 'Correct' : 'Not this time', title: (ok ? 'Correct: ' : 'It was ') + esc(c.name) + '.', text: esc(c.tell || ''),
         next: { label: 'Next unknown', onClick: newPuzzle },
         links: [{ label: 'Try this one again', onClick: function(){ puzzleGuess = null; renderPuzzle(); } }].concat(extras('ir')) }, 'quiz');
     } else studio.done(false, 'quiz');
@@ -1429,7 +1430,7 @@
     ['Propylamine', 'CH3CH2CH2NH2', 1], ['Diethylamine', 'CH3CH2NHCH2CH3', 1], ['N-methylacetamide', 'CH3CONHCH3', 0],
     ['Propanenitrile', 'CH3CH2CN', 1], ['1-butyne', 'HC#CCH2CH3', 0], ['1-butene', 'CH2=CHCH2CH3', 0], ['Methyl acrylate', 'CH2=CHCOOCH3', 0],
     ['Ethyl methyl ether', 'CH3OCH2CH3', 1], ['Butane', 'CH3CH2CH2CH3', 1], ['Bromoethane', 'CH3CH2Br', 1], ['1-chloropropane', 'CH3CH2CH2Cl', 1],
-    ['Nitromethane', 'CH3NO2', 1]
+    ['Nitromethane', 'CH3NO2', 0]
   ];
   var extraCache = null;
   function extras2(){
@@ -1455,12 +1456,18 @@
     COMPOUNDS.concat(extras2()).forEach(function(c){ (c.ir || []).forEach(function(b, i){ var k = kindOf(b.label); if(k) out.push({ c: c, i: i, kind: k }); }); });
     return out;
   }
+  /* Compounds whose tabulated signals lump H that symmetry keeps apart (a ring's multiplet, hexyne's two CH₂ in one
+     line): their count by symmetry is not their count of listed signals, so they are not asked "how many signals"
+     (toluene has 4 sets, benzaldehyde 4, phenol 4, 1-hexyne 5, styrene 6). 1-hexyne's ≡C–H triplet comes from a 4 bond
+     coupling across the triple bond, not from neighbors, so it is not asked as a split. */
+  var LUMPED = { toluene: 1, benzaldehyde: 1, 'phenol-sp': 1, hexyne: 1, styrene: 1 };
+  var NOSPLIT = { 'hexyne:≡CH': 1 };
   function sigPool(){
     var out = [];
     COMPOUNDS.concat(extras2().filter(function(c){ return c.nmrOk; })).forEach(function(c){
       if(!nmrMap(c)) return;
-      (c.nmr || []).forEach(function(s, i){ if(/^(s|d|t|q|quint|sext|sept)$/.test(s.mult)) out.push({ c: c, i: i, kind: 'split' }); });
-      out.push({ c: c, i: -1, kind: 'count' });
+      (c.nmr || []).forEach(function(s, i){ if(/^(s|d|t|q|quint|sext|sept)$/.test(s.mult) && !NOSPLIT[c.id + ':' + s.label]) out.push({ c: c, i: i, kind: 'split' }); });
+      if(!LUMPED[c.id]) out.push({ c: c, i: -1, kind: 'count' });
     });
     return out;
   }
@@ -1519,7 +1526,7 @@
     if(cur() !== 'band') return;
     var d = drill.band; studio.task(bandTask(), 'quiz');
     if(d.guess !== null){ var ok = d.guess === d.item.kind.k, b = d.item.c.ir[d.item.i];
-      studio.done({ kicker: ok ? 'Right' : 'Not this time', title: esc(d.item.kind.k) + ' at ' + b.cm + ' cm⁻¹.', text: esc(d.item.c.name) + ': ' + esc(b.label) + '. This kind absorbs from about ' + d.item.kind.lo + ' to ' + d.item.kind.hi + ' cm⁻¹.',
+      studio.done({ tone: ok ? null : 'bad', kicker: ok ? 'Right' : 'Not this time', title: esc(d.item.kind.k) + ' at ' + b.cm + ' cm⁻¹.', text: esc(d.item.c.name) + ': ' + esc(b.label) + '. This kind absorbs from about ' + d.item.kind.lo + ' to ' + d.item.kind.hi + ' cm⁻¹.',
         next: { label: 'Next spectrum', onClick: newBand }, links: [{ label: 'Try this one again', onClick: function(){ d.guess = null; renderBand(); } }].concat(extras('ir')) }, 'quiz');
     } else studio.done(false, 'quiz');
   }
@@ -1569,7 +1576,7 @@
     if(cur() !== 'signal') return;
     var d = drill.sig; studio.task(sigTask(), 'quiz');
     if(d.guess !== null){ var ok = d.guess === sigAnswer(d);
-      studio.done({ kicker: ok ? 'Right' : 'Not this time', title: d.item.kind === 'split' ? 'A ' + esc(MULT_NAME[sigAnswer(d)]) + '.' : sigAnswer(d) + ' signals.', text: 'The spectrum is drawn on the picture now. Full explanation says why.',
+      studio.done({ tone: ok ? null : 'bad', kicker: ok ? 'Right' : 'Not this time', title: d.item.kind === 'split' ? 'A ' + esc(MULT_NAME[sigAnswer(d)]) + '.' : sigAnswer(d) + ' signals.', text: 'The spectrum is drawn on the picture now. Full explanation says why.',
         next: { label: 'Next molecule', onClick: newSig }, links: [{ label: 'Try this one again', onClick: function(){ d.guess = null; renderSig(); } }].concat(extras('h-nmr')) }, 'quiz');
     } else studio.done(false, 'quiz');
   }
@@ -1584,7 +1591,7 @@
     douN++;
     renderDou2();
   }
-  function douMeans(u){ return u === 0 ? 'no rings and no π bonds' : u === 1 ? 'one ring or one π bond (a C=O or a C=C)' : u === 2 ? 'two π bonds, a ring and a π bond, or one triple bond' : u === 3 ? 'three rings or π bonds' : 'often a benzene ring (one ring and three C=C) and ' + (u - 4 ? (u - 4) + ' more' : 'nothing more'); }
+  function douMeans(u){ return u === 0 ? 'no rings and no π bonds' : u === 1 ? 'one ring or one π bond (a C=O or a C=C)' : u === 2 ? 'two π bonds, two rings, a ring and a π bond, or one triple bond' : u === 3 ? 'three rings or π bonds' : 'often a benzene ring (one ring and three C=C) and ' + (u - 4 ? (u - 4) + ' more' : 'nothing more'); }
   function renderDou2(){
     var d = drill.dou; if(!d) return;
     var f = d.f, done = d.guess !== null;
@@ -1606,8 +1613,8 @@
     if(cur() !== 'dou') return;
     var d = drill.dou; studio.task(douTask(), 'quiz');
     if(d.guess !== null){ var ok = d.guess === d.f.u;
-      studio.done({ kicker: ok ? 'Right' : 'Not this time', title: fText(d.f) + ': ' + d.f.u + '.', text: d.f.u + ' means ' + douMeans(d.f.u) + '.',
-        next: { label: 'Next formula', onClick: newDou }, links: [{ label: 'Try this one again', onClick: function(){ d.guess = null; renderDou2(); } }].concat(extras('ir')) }, 'quiz');
+      studio.done({ tone: ok ? null : 'bad', kicker: ok ? 'Right' : 'Not this time', title: fText(d.f) + ': ' + d.f.u + '.', text: d.f.u + ' means ' + douMeans(d.f.u) + '.',
+        next: { label: 'Next formula', onClick: newDou }, links: [{ label: 'Try this one again', onClick: function(){ d.guess = null; renderDou2(); } }].concat(extras('naming-rings-unsaturation')) }, 'quiz');
     } else studio.done(false, 'quiz');
   }
 
@@ -1786,13 +1793,14 @@
       if(/^(puzzle|band|signal|dou)$/.test(q.mode || '')) kitApi.go('quiz', q.mode);
       else if(q.mode === 'ref'){ studio.open('details'); setTimeout(redrawRef, 80); }
       if(q.build) openBuilderSheet();
+      booted = true;
     } else if(q.mode === 'puzzle' || q.mode === 'ref'){
       var mb = document.getElementById('spMode').querySelector('[data-mode="' + q.mode + '"]');
       if(mb) mb.click();
     }
-  } else if(kitApi) X.start({});
+  } else if(kitApi){ X.start({}); booted = true; }
 
-  window.OchemSpectroscopy = { COMPOUNDS: COMPOUNDS, NMR_ATOMS: NMR_ATOMS, nmrMap: nmrMap, IR_BANDS: IR_BANDS, KINDS: KINDS, kindOf: kindOf, EXTRA: EXTRA, extras: extras2, bandPool: bandPool, sigPool: sigPool, douPool: douPool, degreesOfUnsaturation: degreesOfUnsaturation, parseFormula: parseFormula };
+  window.OchemSpectroscopy = { LUMPED: LUMPED, NOSPLIT: NOSPLIT, COMPOUNDS: COMPOUNDS, NMR_ATOMS: NMR_ATOMS, nmrMap: nmrMap, IR_BANDS: IR_BANDS, KINDS: KINDS, kindOf: kindOf, EXTRA: EXTRA, extras: extras2, bandPool: bandPool, sigPool: sigPool, douPool: douPool, degreesOfUnsaturation: degreesOfUnsaturation, parseFormula: parseFormula };
 
   /* ---- Check yourself ---------------------------------------------------
      Two directions, because spectroscopy is learned in one and examined in

@@ -17,7 +17,7 @@ function span(start, open){
 }
 const ctx = vm.createContext({ Math });
 vm.runInContext([span('var COMPOUNDS = ', '['), span('var IR_BANDS = ', '['), span('var KINDS = ', '['), span('var EXTRA = ', '['),
-  span('function kindOf(', '{'), span('function parseFormula(', '{'), span('function degreesOfUnsaturation(', '{'), span('function douPool(', '{'),
+  span('var LUMPED = ', '{'), span('var NOSPLIT = ', '{'), span('function kindOf(', '{'), span('function parseFormula(', '{'), span('function degreesOfUnsaturation(', '{'), span('function douPool(', '{'),
   "var SUB = '₀₁₂₃₄₅₆₇₈₉';", span('function sub(', '{'), span('function fText(', '{')].join(';\n'), ctx);
 const { COMPOUNDS, KINDS, EXTRA } = ctx;
 
@@ -77,4 +77,17 @@ test('No em dashes in student text', () => {
   const strings = s => (s.match(/'(?:[^'\\\n]|\\.)*'/g) || []).join('\n');
   assert.ok(!/—/.test(strings(EXP)), 'explore');
   assert.ok(!/—/.test(strings(SRC)), 'spectroscopy.js');
+});
+
+test('Read the signal leaves out lumped counts, the ≡C–H 4 bond triplet and nitromethane’s predicted shift (review 2026-12-17)', () => {
+  const { LUMPED, NOSPLIT } = ctx;
+  ['toluene', 'benzaldehyde', 'phenol-sp', 'hexyne', 'styrene'].forEach(id => assert.ok(LUMPED[id], id + ' is not asked how many signals'));
+  assert.ok(NOSPLIT['hexyne:≡CH']);
+  assert.ok(/!NOSPLIT\[c\.id \+ ':' \+ s\.label\]/.test(SRC) && /if\(!LUMPED\[c\.id\]\) out\.push/.test(SRC));
+  assert.equal(EXTRA.find(e => e[0] === 'Nitromethane')[2], 0, 'nitromethane is IR only');
+  // the compounds still asked for a count list one signal per symmetry set
+  const by = Object.fromEntries(COMPOUNDS.map(c => [c.id, c]));
+  const sets = { ethanol: 3, acetone: 1, acetic: 2, etac: 3, ether: 2, ethylamine: 3, pxylene: 2, benzoic: 4, 'acetamide-sp': 2, 'acetonitrile-sp': 1, cyclohexanone: 3, 'nitrobenzene-sp': 3, 'isopropanol-sp': 3 };
+  Object.entries(sets).forEach(([id, n]) => assert.equal(by[id].nmr.length, n, id));
+  assert.equal(Object.keys(sets).length + Object.keys(LUMPED).length, COMPOUNDS.length);
 });

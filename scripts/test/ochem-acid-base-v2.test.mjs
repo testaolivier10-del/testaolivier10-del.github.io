@@ -77,7 +77,7 @@ for(let i = 0; i < ACIDS.length; i++) for(let j = i + 1; j < ACIDS.length; j++) 
 test('Compare two and the quiz: hundreds of pairs', () => {
   const newPair = pairs.filter(([a, b]) => { const d = Math.abs(a.pKa - b.pKa); return d >= 0.3 && d <= 8; }).length;
   const quiz = pairs.filter(([a, b]) => Math.abs(a.pKa - b.pKa) >= 1.5).length;
-  console.log(`  pool: ${ACIDS.length} acids; Compare two New pair ${newPair} pairs (any of ${pairs.length} by picking); quiz ${quiz} pairs`);
+  console.log(`  pool: ${ACIDS.length} acids; ${pairs.length} pairs by picking; ${newPair} New pair and ${quiz} quiz pairs before the fairness filter (counted after it below)`);
   assert.ok(newPair >= 150 && quiz >= 500);
 });
 test('Rank four: thousands of sets', () => {
@@ -127,4 +127,40 @@ test('No em dashes in student text', () => {
   const strings = s => (s.match(/'(?:[^'\\\n]|\\.)*'/g) || []).join('\n');
   assert.ok(!/—/.test(strings(EXP)), 'explore');
   assert.ok(!/[^']—|—[^']/.test(strings(SRC)), 'acid-base.js (a lone dash marks an empty table cell)');
+});
+
+// the factor walk and its notes, run on their own (review 2026-12-17)
+const walk = vm.createContext({});
+vm.runInContext('var ACIDS=' + JSON.stringify(ACIDS) + ';' +
+  "function esc(s){ return String(s); }" +
+  SRC.slice(SRC.indexOf('var ATOM_RANK'), SRC.indexOf('/* ---- Drawn structures')) + ';this.analyse=analyse;this.fairPair=fairPair;this.disagreeWhy=disagreeWhy;', walk);
+test('Compare two and the quiz draw only pairs the factors call right; wrong calls say their real cause', () => {
+  let fair = 0, newPair = 0, quiz = 0, wrong = 0;
+  for(const [a, b] of pairs){
+    const r = walk.analyse(a, b), d = Math.abs(a.pKa - b.pKa);
+    if(walk.fairPair(a, b)){ fair++; assert.equal(r.deciding.winner.id, r.truth.id); if(d >= 0.3 && d <= 8) newPair++; if(d >= 1.5) quiz++; continue; }
+    if(!r.deciding) continue;
+    wrong++;
+    const why = walk.disagreeWhy(r, a, b);
+    if(d >= 2) assert.ok(!/solvation/.test(why), a.id + '/' + b.id + ': solvation named at a gap of ' + d);
+    if(/⁺/.test(a.formula) !== /⁺/.test(b.formula)) assert.ok(/positive ion/.test(why), a.id + '/' + b.id);
+    assert.ok(!/Usually/.test(why));
+  }
+  console.log(`  pool: fair pairs ${fair} of ${pairs.length}; New pair ${newPair}; quiz ${quiz}; ${wrong} pairs the factors get wrong (Pick your own only, with their cause)`);
+  assert.ok(newPair >= 150 && quiz >= 150);
+  assert.ok(/!fairPair\(a, b\) \|\|\s*Math\.abs\(a\.pKa - b\.pKa\) < 1\.5/.test(SRC), 'the quiz draws fair pairs');
+  assert.ok(/\|\| !fairPair\(a, b\) \|\| Math\.abs\(a\.pKa - b\.pKa\) > 8/.test(SRC), 'New pair draws fair pairs');
+  assert.equal(byId['nitromethane-ab'].carrier, 'O');
+  // the cause is named: acetic acid against H₂S is two-O resonance against atom size
+  assert.ok(/resonance over 2 atoms/.test(walk.disagreeWhy(walk.analyse(byId.acetic, byId.h2s), byId.acetic, byId.h2s)));
+  assert.ok(/positive ion/.test(walk.disagreeWhy(walk.analyse(byId.water, byId.ethylammonium), byId.water, byId.ethylammonium)));
+});
+test('Which side wins?: the weaker acid’s conjugate base is the one that ends up protonated', () => {
+  assert.ok(/esc\(weak\.name\) \+ '’s conjugate base is the less stable, stronger base of the two, so it is the one that ends up protonated/.test(SRC));
+  assert.ok(!/esc\(strong\.name\) \+ '’s conjugate base is the less stable/.test(SRC));
+});
+test('Which proton?: aspartic acid’s side chain COOH is one carbon further from the ⁺NH₃', () => {
+  const asp = MULTI.find(m => m.id === 'aspartic').sites.find(s => s.label === 'side chain COOH');
+  assert.ok(/one carbon further/.test(asp.why) && !/two carbons/.test(asp.why));
+  assert.ok(!/neutralizes nothing/.test(SRC));
 });

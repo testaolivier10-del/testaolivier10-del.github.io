@@ -262,7 +262,11 @@
       // ethers sit lower. Quoting one position for both loses the distinction
       // the band is useful for.
       var esterCO = !!kinds.ester;
-      add(esterCO
+      // a carboxylic acid's C–O sits about 1210 to 1320 (OpenStax 20.8), well above an alcohol's
+      add(acidOH && !esterCO
+        ? { cm:1260, w:46, d:60, label:'C–O stretch',
+            note:'A carboxylic acid’s C–O, about 1210 to 1320, higher than an alcohol’s. With the broad O–H and the C=O it confirms the acid.' }
+        : esterCO
         ? { cm:1240, w:46, d:65, label:'C–O stretch',
             note:'Esters give two strong C–O bands in this region; ketones give none at all. Together with a carbonyl at 1740 that is an ester identified.' }
         : { cm:1050, w:46, d:58, label:'C–O stretch',

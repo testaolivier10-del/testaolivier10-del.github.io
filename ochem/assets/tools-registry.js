@@ -146,7 +146,7 @@
       tagline: 'Read the peaks, name the compound.',
       blurb: 'Read IR and ¹H NMR spectra peak by peak, then name the compound.',
       teaches: 'IR, ¹H NMR, degrees of unsaturation',
-      topic: ['ir', 'h-nmr', 'mass-spec'],
+      topic: ['ir', 'h-nmr', 'mass-spec', 'naming-rings-unsaturation'],
       terms: ['wavenumber', 'fingerprint-region', 'chemical-shift', 'degree-of-unsaturation'],
       studio: true,
       kit2: true,    // tools v2 (docs/tools-v2-spectroscopy-brief.md)

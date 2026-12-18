@@ -312,7 +312,7 @@
       } else {
         var tk = L.phone ? [12, 10, 8, 6, 4, 2, 0] : [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0];
         tk.forEach(function(t){ labs.push({ x: nmX(t), y: p.y1 + 18, a: 'middle', t: String(t), c: 'is-num' }); });
-        labs.push({ x: p.x1, y: p.y1 + 36, a: 'end', t: 'chemical shift (ppm)', c: 'is-axis' });
+        labs.push({ x: p.x1, y: p.y1 + 40, a: 'end', t: 'chemical shift (ppm)', c: 'is-axis' });
         if(S.sig != null){ var s = c.nmr[S.sig], xs = nmX(s.ppm), wn = ((NEIGH[s.mult] || (s.mult === 'dd' ? 3 : 2)) * lineSp()) / 2 + 10, left = xs > (p.x0 + p.x1) / 2; labs.push({ x: xs + (left ? -wn : wn), y: L.tree.y0 + 16, a: left ? 'end' : 'start', t: api.MULT_NAME[s.mult] || s.mult, c: 'is-band' }); }
       }
       labs.push({ x: L.mol.x0 + (L.mol.x1 - L.mol.x0) / 2, y: L.mol.y1 + 20, a: 'middle', t: (c.name || 'Your molecule') + (c.predicted ? ' (predicted)' : ''), c: 'is-name is-state' });

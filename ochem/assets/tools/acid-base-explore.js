@@ -161,7 +161,7 @@
       var W = Math.max(300, box.clientWidth), H = Math.max(320, box.clientHeight), phone = W < 600;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       wall.setAttribute('width', W); wall.setAttribute('height', H);
-      var knobY = H - (phone ? 44 : 50), ticksY = knobY + 26;
+      var knobY = H - (phone ? 48 : 54), ticksY = knobY + 33;
       var rul = phone ? { horiz: true, x0: 58, x1: W - 30, y: knobY - 66 } : { horiz: false, x: W - 84, y0: 76, y1: knobY - 40 };
       var reg = phone ? { x0: 12, x1: W - 12, y0: 16, y1: rul.y - 58 } : { x0: 24, x1: W - 150, y0: 28, y1: knobY - 64 };
       // one scale for the whole series, so a step never zooms: fit the union of every member (and the H⁺ above)
@@ -340,9 +340,9 @@
       gR.innerHTML = html;
       // words
       var labs = [];
-      var head = r.horiz ? { x: r.x0 - 16, y: r.y + 5, a: 'end', t: 'pKa', c: 'is-rhead' } : { x: r.x, y: r.y0 - 30, a: 'middle', t: 'pKa', c: 'is-rhead' };
+      var head = r.horiz ? { x: r.x0 - 16, y: r.y + 5, a: 'end', t: 'pKa', c: 'is-rhead' } : { x: r.x, y: r.y0 - 38, a: 'middle', t: 'pKa', c: 'is-rhead' };
       labs.push(head);
-      labs.push(r.horiz ? { x: r.x1, y: r.y - 16, a: 'end', t: 'stronger acid →', c: 'is-rsub' } : { x: r.x, y: r.y0 - 14, a: 'middle', t: '↑ stronger', c: 'is-rsub' });
+      labs.push(r.horiz ? { x: r.x1, y: r.y - 16, a: 'end', t: 'stronger acid →', c: 'is-rsub' } : { x: r.x, y: r.y0 - 18, a: 'middle', t: '↑ stronger acid', c: 'is-rsub' });
       labs.push(r.horiz ? { x: wp[0], y: wp[1] + 40, a: 'middle', t: 'Water 15.7', c: 'is-water' } : { x: wp[0] - 16, y: wp[1] + 4, a: 'end', t: 'Water 15.7', c: 'is-water' });
       if(!A) labs.push(r.horiz ? { x: mp[0], y: mp[1] - 16, a: 'middle', t: B.pKaText || fmt(B.pKa), c: 'is-mark' } : { x: mp[0] + 16, y: mp[1] + 5, a: 'start', t: B.pKaText || fmt(B.pKa), c: 'is-mark' });
       return labs;

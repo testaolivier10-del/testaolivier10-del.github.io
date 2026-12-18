@@ -52,11 +52,11 @@ favored; K ≈ 10^(ΔpKa)). The quiz is last.
 ## Practice depth (counted by `scripts/test/ochem-acid-base-v2.test.mjs`)
 | Part | Pool |
 | --- | --- |
-| Compare two | 39 acids: New pair draws from 307 pairs (pKa 0.3 to 8 apart); any of 741 by Pick your own pair |
+| Compare two | 39 acids: New pair draws from 204 pairs (pKa 0.3 to 8 apart, and the four factors call them right); any of 741 by Pick your own pair, where the 143 pairs the factors get wrong say their real cause (a cation against a neutral acid, two-O resonance against atom size, what the charge spreads onto, solvation only under 2 units) |
 | Rank four | 57,561 sets of four acids, every two at least 1 pKa apart |
 | Which side wins? (new) | 1,306 reactions HA + B⁻ (every ordered pair of the 39 acids at least 2 pKa apart) |
 | Which proton? | 14 molecules, 32 sites (6 added: lactic acid, propargyl alcohol, ethanolammonium, 2-mercaptoethanol, serine, aspartic acid). Real measured values cannot be generated, so this part stays a curated set |
-| Quiz | 676 pairs at least 1.5 pKa apart (unchanged) |
+| Quiz | 542 pairs at least 1.5 pKa apart that the factors call right |
 
 ## Sources
 OpenStax *Organic Chemistry* 2.8 (pKa table), 9.7 (alkyne acidity: ethylene 44, acetylene 25; methane about 60) and
@@ -83,6 +83,16 @@ check-weight, build-tool-pages --check pass; check-tool-use (local copy with bot
    knob.
 5. Which side wins? is new; Which proton? gains six molecules.
 6. The old score pill is gone; each part counts its question ("Pair 3", "Reaction 2", "Molecule 4 of 14").
+
+## Review 1 (2026-12-17, BLOCK) and the fixes
+Which side wins? now says the weaker acid's conjugate base ends up protonated; New pair and the quiz draw only pairs the
+factor walk calls right, and a wrong call (Pick your own pair) names its real cause; each pair's reason is the deciding
+factor's text, not the acid's own blurb; nitromethane's charge sits on its O (carrier); aspartic acid's side chain is one
+carbon further; glycine's COOH leaves the neutral zwitterion. Should fixes: the hint sits in the side panel before an
+answer (Compare two, Which proton?), a wrong finished card has no green check (frame: `done({ tone: 'bad' })` in
+`assets/course/tool-studio.js`), Which side wins? stays on one row on a desktop, the knob's end stops clear their tick
+names, the desktop ruler says "↑ stronger acid", alkynes drawn straight. Sweep: deep links checked (`?mode=rank`, `site`,
+`side`, `?a=&b=`). Tests for each content fix.
 
 ## Open points
 In `docs/ochem-needs-author.md` under "ab-v2".
