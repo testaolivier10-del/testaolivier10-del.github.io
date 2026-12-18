@@ -235,3 +235,12 @@ Tools v2 rebuild (`docs/tools-v2-phys-projectile-lab-brief.md`, 2026-12-17). For
 - Explore uses g = 9.8 m/s² only; the drill keeps 10 m/s² where its context says. Fine?
 - The ball's "shadow" on the wall is a projection drawn as a dark dot at the ball's height. Clear enough, or call it
   something else (a marker)?
+
+## energy-bar-charts-v2: the rebuilt energy bar charts tool (open, review)
+
+Tools v2 rebuild (`docs/tools-v2-phys-energy-bar-charts-brief.md`, 2026-12-17). For a physics teacher to confirm:
+- The system choice is offered only on the Friction tab (floor in or out); the other tabs keep every agent inside
+  (the lift's cable outside). Enough, or should Earth be a choice too (U_g against work by gravity)?
+- Test yourself now names a BMX rider and a scooter rider on a "frictionless track", and a city bus speeding up.
+  Acceptable idealisations?
+- Thermal energy on the rough floor is shown as a tube with no temperature (the CED leaves heat out). Fine?

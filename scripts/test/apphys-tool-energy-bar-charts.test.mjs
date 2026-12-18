@@ -118,3 +118,39 @@ test('the shipped data passes, and the validator catches planted mistakes', () =
     assert.ok(check(d, map).some(e => /would be graded right/.test(e)));
   } finally { E.generate = orig; }
 });
+
+/* Depth (tools v2, docs/tools-v2-phys-energy-bar-charts-brief.md): every kind of problem draws from hundreds of
+   different situations (numbers, and for speed, height, work, power and kinetic energy the object or vehicle). */
+test('energy-bar-charts: every kind has a deep pool of different situations', () => {
+  const d = data();
+  for (const c of d.contexts) for (const t of c.types) {
+    const seen = new Set(), stories = new Set();
+    for (let s = 1; s <= 3000; s++) { const p = E.generate(M.rng(s), c, t); seen.add(JSON.stringify(p.values)); stories.add(String(p.text).replace(/[−-]?\d+(\.\d+)?/g, '#')); }
+    assert.ok(seen.size >= 300, `${c.id}:${t} has only ${seen.size} different problems`);
+    if (['speed', 'height', 'work', 'power', 'ke'].includes(t)) assert.ok(stories.size >= 5, `${c.id}:${t} is told ${stories.size} ways`);
+  }
+});
+test('energy-bar-charts: a renamed object is named in the text, steps and solution, and the old name is gone', () => {
+  for (const [t, w] of Object.entries(E.WHO)) {
+    const c = data().contexts.find(x => x.types.includes(t));
+    for (let s = 1; s <= 300; s++) {
+      const p = E.generate(M.rng(s), c, t), who = p.values.who, all = [p.text, ...p.solution, ...p.steps.map(x => x.label + ' ' + (x.why || []).join(' ') + ' ' + ((x.cell && x.cell.mistakes) || []).map(m => m.why).join(' '))].join(' ');
+      assert.ok(p.text.includes(who), `${t}: "${p.text}" names the ${who}`);
+      if (!who.includes(w.from)) assert.ok(!new RegExp('\\b' + w.from + '\\b').test(all), `${t}: the old name "${w.from}" is left in a ${who} problem`);
+    }
+  }
+});
+/* What Explore draws: start + work = now on every frame of every tab, for every system choice. */
+test('energy-bar-charts: the Explore runs keep their energy account on every step', () => {
+  const runs = [['skater', { track: 'valley', s0: 1.4, m: 50 }], ['skater', { track: 'drop', s0: 0.3, m: 50 }], ['launcher', { m: 1, k: 300, x: 0.45 }], ['ramp', { m: 2, h: 3, mu: 0.4 }], ['lift', { m: 40, H: 10, v: 2, a: 1.5 }]];
+  for (const [sc, o] of runs) {
+    const r = E.sim(sc, { ...o, g: 9.8 }), s0 = r.state();
+    for (let i = 0; i < 600; i++) {
+      const s = r.step(1 / 60);
+      for (const sys of [{ earth: true, spring: true, surface: true }, { earth: true, spring: false, surface: false }]) {
+        const L = E.ledger(s0, s, sys); assert.ok(L.balanced, `${sc} step ${i}`);
+      }
+      if (sc !== 'lift') assert.ok(Math.abs(s.K + s.Ug + s.Us + s.Eth - s0.E0) < 1e-6 * Math.max(1, s0.E0), `${sc}: the total drifts at step ${i}`);
+    }
+  }
+});

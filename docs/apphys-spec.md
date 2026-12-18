@@ -272,6 +272,13 @@ Owner to confirm (needs-author `tools-premium`).
     of 492 to 18634 different launches per kind. Brief: `docs/tools-v2-phys-projectile-lab-brief.md`; open points:
     `docs/apphys-needs-author.md` "projectile-lab-v2".
 
+19. (2026-12-17, tools v2) **Energy bar charts rebuilt to the tools v2 standard.** `"kit2": true` on
+    energy-bar-charts; Explore is four tabs (Skate park, Spring, Friction with the floor in or out of the system, Lift
+    with power), each with the bar chart drawn as glass tubes beside the scene, read from the model's ledger. Test
+    yourself (the drill and its builder) is unchanged; its problems name different objects and vehicles (1551 to 19964
+    problems per kind). Brief: `docs/tools-v2-phys-energy-bar-charts-brief.md`; open points:
+    `docs/apphys-needs-author.md` "energy-bar-charts-v2".
+
 ## 8. Open items for the owner
 
 - **Launch checklist: done 2026-10-13.** Migration `2026-10f-apphys.sql` applied in Supabase (live function

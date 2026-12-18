@@ -535,29 +535,51 @@
   }
   function genKE(r, ctx, g){
     var m = r.pick([800, 900, 1000, 1200, 1500, 1800]), v1 = r.between(5, 15, 2), v2 = r.between(v1 + 3, 30, 2);
+    var veh = r.pick(VEH); if(veh.n !== 'car') m = r.pick(veh.m);
     var K1 = 0.5 * m * v1 * v1, dK = 0.5 * m * (v2 * v2 - v1 * v1);
-    var text = '<p>A ' + m + ' kg car speeds up from ' + fmt(v1, 2) + ' m/s to ' + fmt(v2, 2) + ' m/s.</p>';
+    var text = '<p>A ' + m + ' kg ' + veh.n + ' speeds up from ' + fmt(v1, 2) + ' m/s to ' + fmt(v2, 2) + ' m/s.</p>';
     var steps = [
-      num({ key: 'K1', label: 'What is the car\'s kinetic energy at ' + fmt(v1, 2) + ' m/s?', unit: 'J', answer: K1, mistakes: [{ value: 0.5 * m * v1, why: 'KE not squared: K = ½mv².' }, { value: m * v1, why: 'That is momentum (kg·m/s), not kinetic energy: K = ½mv².' }] }),
+      num({ key: 'K1', label: 'What is the ' + veh.n + '\'s kinetic energy at ' + fmt(v1, 2) + ' m/s?', unit: 'J', answer: K1, mistakes: [{ value: 0.5 * m * v1, why: 'KE not squared: K = ½mv².' }, { value: m * v1, why: 'That is momentum (kg·m/s), not kinetic energy: K = ½mv².' }] }),
       num({ key: 'dK', label: 'By how much does its kinetic energy increase?', unit: 'J', answer: dK, mistakes: [
         { value: 0.5 * m * Math.pow(v2 - v1, 2), why: 'ΔK is not ½m(Δv)²: find each K, then subtract, ½m(v₂² − v₁²).' },
         { value: 0.5 * m * (v2 - v1), why: 'KE not squared, and ΔK needs both speeds squared: ½m(v₂² − v₁²).' }] }),
-      num({ key: 'W', label: 'How much net work is done on the car?', unit: 'J', answer: dK, practice: '3.B', mistakes: [{ value: 0.5 * m * v2 * v2, why: 'The net work equals the change in K (work-energy theorem), not the final K.' }] })
+      num({ key: 'W', label: 'How much net work is done on the ' + veh.n + '?', unit: 'J', answer: dK, practice: '3.B', mistakes: [{ value: 0.5 * m * v2 * v2, why: 'The net work equals the change in K (work-energy theorem), not the final K.' }] })
     ];
-    return { ctx: ctx.id, topic: ctx.topic, type: 'ke', text: text, steps: steps, values: { m: m, v1: v1, v2: v2 },
+    return { ctx: ctx.id, topic: ctx.topic, type: 'ke', text: text, steps: steps, values: { m: m, v1: v1, v2: v2, who: veh.n },
       figure: { kind: 'scene', scene: { scene: 'car', v1: v1, v2: v2, m: m } },
       solution: ['K = ½mv² = ½ × ' + m + ' × ' + fmt(v1, 2) + '² = ' + fmt(K1, 3) + ' J.', 'ΔK = ½m(v₂² − v₁²) = ' + fmt(dK, 3) + ' J. Not ½m(Δv)², which gives ' + fmt(0.5 * m * Math.pow(v2 - v1, 2), 3) + ' J.', 'Work-energy theorem: W<sub>net</sub> = ΔK = ' + fmt(dK, 3) + ' J.'] };
   }
 
+  /* Depth (tools v2, docs/tools-v2-phys-energy-bar-charts-brief.md): the thing a problem is about, from a list the
+     problem's picture can stand for, so the same kind is told about different objects. Drawn after the problem's own
+     numbers (its own random draw), and swapped in every sentence, step and solution line. */
+  var WHO = {
+    speed: { from: 'skater', to: ['skater', 'skateboarder', 'in-line skater', 'BMX rider', 'scooter rider'] },
+    height: { from: 'block', to: ['block', 'puck', 'box', 'cart', 'brick'] },
+    work: { from: 'crate', to: ['crate', 'sled', 'box', 'cart', 'toboggan'] },
+    power: { from: 'box', to: ['box', 'crate', 'bucket of sand', 'pallet of tiles', 'bag of cement'] }
+  };
+  function renoun(x, from, to){
+    if(from === to || x == null) return x;
+    if(typeof x === 'string') return x.replace(new RegExp('\\b' + from + '\\b', 'g'), to).replace(/\bA ([aeiou])/g, 'An $1').replace(/\ba ([aeiou])(?=[a-z-]* )/g, 'an $1');
+    if(Array.isArray(x)) return x.map(function(y){ return renoun(y, from, to); });
+    if(typeof x === 'object'){ Object.keys(x).forEach(function(k){ if(k !== 'cell' && k !== 'scene') x[k] = renoun(x[k], from, to); }); return x; }
+    return x;
+  }
+  /* Vehicles for kinetic energy, each with masses it really has. */
+  var VEH = [{ n: 'car', m: [800, 900, 1000, 1200, 1500, 1800] }, { n: 'pickup truck', m: [1900, 2100, 2300, 2500] }, { n: 'minivan', m: [1700, 1850, 2000, 2150] },
+    { n: 'motorcycle', m: [180, 200, 220, 250, 280] }, { n: 'city bus', m: [11000, 12500, 14000] }];
   var GEN = { bars: genBars, speed: genSpeed, height: genHeight, spring: genSpring, friction: genFriction, work: genWork, power: genPower, ke: genKE };
   var TYPES = ['bars', 'speed', 'height', 'spring', 'friction', 'work', 'power', 'ke'];
   M.register('energyBarCharts', {
-    TRACKS: TRACKS, SCENES: SCENES, LAUNCH: LAUNCH, TYPES: TYPES, CELLS: CELLS, SPRINGS: SPRINGS,
+    TRACKS: TRACKS, SCENES: SCENES, LAUNCH: LAUNCH, TYPES: TYPES, CELLS: CELLS, SPRINGS: SPRINGS, WHO: WHO, VEH: VEH,
     path: path, at: at, nearest: nearest, sim: sim, ledger: ledger, barSituation: barSituation, sysName: sysName,
     generate: function(r, ctx, type){
       var g = M.g(ctx), list = (ctx.types || TYPES).filter(function(t){ return GEN[t]; });
       var t = type && list.indexOf(type) > -1 ? type : r.pick(list);
-      return GEN[t](r, ctx, g);
+      var p = GEN[t](r, ctx, g), w = WHO[t];
+      if(w){ var who = r.pick(w.to); if(who !== w.from){ p.text = renoun(p.text, w.from, who); p.steps = p.steps.map(function(x){ return renoun(x, w.from, who); }); p.solution = renoun(p.solution, w.from, who); } p.values.who = who; }
+      return p;
     }
   });
 })();
