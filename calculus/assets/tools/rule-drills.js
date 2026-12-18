@@ -420,7 +420,7 @@
   function explore(host, data){
     var K = window.LevlKit2, nid = 'rd2-' + (++uid), KEY = 'apcalc-rule-drills';
     var st = { f: RD.EXAMPLES[0], own: false, a: null, ms: [], open: {}, last: null, orient: 'h', mode: 'explore', u: 1 };
-    var LS = null, lastWH = '', G = null, taps = [], timers = [], openAll = false;
+    var LS = null, lastWH = '', G = null, taps = [], timers = [], openAll = false, baseW = 0, baseH = 0;
 
     /* ---------------------------------------------------- the stage */
     var stage = el('div', 'rd2');
@@ -510,7 +510,8 @@
     function measure(){
       meas.innerHTML = st.ms.map(function(m){ return '<span class="rd2-plate">' + tm(m.plate) + '</span><span class="rd2-piece">' + tm(m.piece) + '</span><span class="rd2-rule">' + esc(RULE_SHORT[m.rule]) + '</span>'; }).join('');
       var sp = meas.children;
-      st.ms.forEach(function(m, i){ m.wp = sp[i * 3].getBoundingClientRect().width; m.wk = sp[i * 3 + 1].getBoundingClientRect().width; m.wr = sp[i * 3 + 2].getBoundingClientRect().width; m.hk = sp[i * 3 + 1].getBoundingClientRect().height; });
+      var box = function(e){ var r = e.getBoundingClientRect(), mth = e.querySelector('math'), q = mth ? mth.getBoundingClientRect() : r; return { w: Math.max(r.width, q.width), h: Math.max(r.height, q.height) }; };
+      st.ms.forEach(function(m, i){ var p = box(sp[i * 3]), k = box(sp[i * 3 + 1]), q = box(sp[i * 3 + 2]); m.wp = p.w; m.hp = p.h; m.wk = k.w; m.hk = k.h; m.wr = q.w; m.hr = q.h; });
       meas.innerHTML = '';
     }
     // slots across the flow: an x input takes one; a machine spans its inputs
@@ -531,26 +532,34 @@
       function sizes(u){
         // text never under 11 px: the fonts shrink with u only down to their floors, and the machines are sized from them
         var fp = Math.max(12, 17 * u) / 17, fk = Math.max(11.5, 15 * u) / 15, fr = Math.max(11, 12.5 * u) / 12.5;
-        ms.forEach(function(m){ m.w = Math.max(86 * u, m.wp * fp + 30 * u, m.wk * fk + 26 * u, m.wr * fr + 26 * u); m.h = Math.max(30 * u, m.hk * fk + 8 * u) + 66 * u; m.fp = fp; m.fk = fk; m.fr = fr; });
+        // the rows inside a machine, top to bottom: pad, plate, gap, window, gap (4 px or more), rule strip, foot
+        ms.forEach(function(m){
+          m.w = Math.max(86 * u, m.wp * fp + 30 * u, m.wk * fk + 26 * u, m.wr * fr + 26 * u);
+          m.plH = Math.max(28 * u, m.hp * fp + 6); m.wiH = Math.max(30 * u, m.hk * fk + 8 * u); m.rH = m.hr * fr + 2;
+          m.h = 10 * u + m.plH + 8 * u + m.wiH + 4 + 3 * u + m.rH + 9 * u;
+          m.fp = fp; m.fk = fk; m.fr = fr;
+        });
       }
       function need(o, u){
         sizes(u);
         var colW = [], hMax = 0, wMax = 0;
         ms.forEach(function(m){ var c = maxD - m.depth; colW[c] = Math.max(colW[c] || 0, o === 'h' ? m.w : m.h); hMax = Math.max(hMax, m.h); wMax = Math.max(wMax, m.w); });
-        var gap = 40 * u, crate = 36 * u, outW = (o === 'h' ? 62 : 74) * u, flow = crate + gap + colW.reduce(function(a, b){ return a + b + gap; }, 0) + outW;
+        var gap = (o === 'h' ? 40 : 28) * u, crate = (o === 'h' ? 36 : 32) * u, outW = (o === 'h' ? 62 : 58) * u, flow = crate + gap + colW.reduce(function(a, b){ return a + b + gap; }, 0) + outW;
         var cross = n * ((o === 'h' ? hMax : wMax) + 16 * u);
         return { flow: flow, cross: cross, colW: colW, gap: gap, crate: crate, outW: outW, hMax: hMax, wMax: wMax };
       }
       var availW = W - 2 * side, availH = H - top - bot;
-      function fit(o){ var a = need(o, 1); var u = Math.min(1.45, (o === 'h' ? availW : availH) / a.flow, (o === 'h' ? availH : availW) / a.cross); return u; }
-      var uh = fit('h'), uv = fit('v'), o = uh >= Math.min(0.92, uv) || uh >= 0.78 ? 'h' : 'v', u = o === 'h' ? uh : uv;
+      function fit(o){ var a = need(o, 1); var u = Math.min(W >= 1600 ? 2.0 : W >= 1200 ? 1.75 : 1.45, (o === 'h' ? availW : availH) / a.flow, (o === 'h' ? availH : availW) / a.cross); return u; }
+      // left to right when it fits at a readable size; else top to bottom, and the picture grows down when it must
+      var FLOOR = 0.72, uh = fit('h'), uv = fit('v');
+      var o = uh >= FLOOR && (uh >= Math.min(0.92, uv) || uh >= 0.78) ? 'h' : 'v', u = o === 'h' ? uh : uv;
       var grow = 0;
-      if(u < 0.72){ u = 0.72; var a0 = need(o, u); grow = Math.max(0, (o === 'h' ? a0.cross : a0.flow) - availH); }
+      if(u < FLOOR){ u = FLOOR; var a0 = need(o, u); grow = Math.max(0, (o === 'h' ? a0.cross : a0.flow) - availH); }
       var A = need(o, u);
       var g = { o: o, u: u, W: W, H: H + grow, grow: grow, top: top, bot: bot, side: side, n: n };
       // flow positions: column centres; cross positions: slot centres, spread over the room
       var flowLen = o === 'h' ? availW : availH + grow, crossLen = o === 'h' ? availH + grow : availW;
-      var extra = Math.max(0, flowLen - A.flow), gap = A.gap + Math.min(extra / (A.colW.length + 1), 70 * u);
+      var extra = Math.max(0, flowLen - A.flow), gap = A.gap + Math.min(extra / (A.colW.length + 1), 130 * u);
       var used = A.crate + gap + A.colW.reduce(function(s, w){ return s + w + gap; }, 0) + A.outW, f0 = (o === 'h' ? side : top) + Math.max(0, (flowLen - used) / 2);
       var colC = [], f = f0 + A.crate + gap;
       A.colW.forEach(function(w, i){ colC[i] = f + w / 2; f += w + gap; });
@@ -626,7 +635,7 @@
         svgEl('rect', { 'class': 'rd2-body', x: r1(x0), y: r1(y0), width: r1(w), height: r1(h), rx: r1(9 * u), fill: 'url(#' + id + '-st)' }, inner);
         svgEl('rect', { 'class': 'rd2-ring', x: r1(x0 - 2), y: r1(y0 - 2), width: r1(w + 4), height: r1(h + 4), rx: r1(11 * u) }, inner);
         // the plate (what it does), the window (its piece of the derivative), the rule strip
-        var plY = y0 + 10 * u, plH = 28 * u, wiY = plY + plH + 6 * u, wiH = h - (wiY - y0) - 24 * u;
+        var plY = y0 + 10 * u, plH = m.plH, wiY = plY + plH + 8 * u, wiH = m.wiH;
         svgEl('rect', { 'class': 'rd2-plateb', x: r1(x0 + 8 * u), y: r1(plY), width: r1(w - 16 * u), height: r1(plH), rx: r1(5 * u) }, inner);
         [[x0 + 13 * u, plY + 5 * u], [x0 + w - 13 * u, plY + 5 * u], [x0 + 13 * u, plY + plH - 5 * u], [x0 + w - 13 * u, plY + plH - 5 * u]].forEach(function(p){ svgEl('circle', { 'class': 'rd2-rivet', cx: r1(p[0]), cy: r1(p[1]), r: r1(1.8 * u) }, inner); });
         svgEl('rect', { 'class': 'rd2-glass', x: r1(x0 + 8 * u), y: r1(wiY), width: r1(w - 16 * u), height: r1(wiH), rx: r1(4 * u) }, inner);
@@ -637,7 +646,7 @@
         svgEl('circle', { 'class': 'rd2-lamp', cx: r1(x0 + w - 16 * u), cy: r1(y0 - 2 * u), r: r1(3.6 * u) }, lid);
         lid.style.transformOrigin = r1(x0 + 6 * u) + 'px ' + r1(y0) + 'px';
         m.g = g; m.box = [m.cx - w / 2, m.cy - h / 2 - 8 * u, w, h + 8 * u];
-        m.plY = plY; m.plH = plH; m.wiY = wiY; m.wiH = wiH;
+        m.plY = plY; m.wiY = wiY; m.rY = wiY + wiH + 4 + 3 * u + m.rH / 2;
         var lp = el('span', 'rd2-lab rd2-plate'); lp.innerHTML = tm(m.plate); over.appendChild(lp);
         var lk = el('span', 'rd2-lab rd2-piece'); lk.innerHTML = tm(m.piece); over.appendChild(lk);
         var lr = el('span', 'rd2-lab rd2-rule'); lr.textContent = RULE_SHORT[m.rule]; over.appendChild(lr);
@@ -651,9 +660,9 @@
     function placeLabels(){
       over.style.setProperty('--rd2-fp', (17 * st.ms[0].fp).toFixed(2) + 'px'); over.style.setProperty('--rd2-fk', (15 * st.ms[0].fk).toFixed(2) + 'px'); over.style.setProperty('--rd2-fr', (12.5 * st.ms[0].fr).toFixed(2) + 'px'); over.style.setProperty('--rd2-fx', Math.max(13, 18 * G.u).toFixed(2) + 'px');
       st.ms.forEach(function(m){
-        placeAt(m.lp, m.cx, m.cy - m.h / 2 + 10 * G.u + m.plH / 2);
-        placeAt(m.lk, m.cx, m.cy - m.h / 2 + (m.wiY - (-m.h / 2)) + m.wiH / 2);
-        placeAt(m.lr, m.cx, m.cy + m.h / 2 - 13 * G.u);
+        placeAt(m.lp, m.cx, m.cy + m.plY + m.plH / 2);
+        placeAt(m.lk, m.cx, m.wiY + m.wiH / 2 + m.cy);
+        placeAt(m.lr, m.cx, m.cy + m.rY);
       });
       st.ms.forEach(function(m){ m.kids.forEach(function(k){ if(k.x) placeAt(k.lab, k.at[0], k.at[1]); }); });
       placeAt(G.flab, G.fat[0], G.fat[1] + (G.o === 'h' ? 0 : 0));
@@ -679,20 +688,38 @@
         m.tap.pressed(on); m.tap.el.classList.toggle('is-next', !on && (fr.indexOf(m) > -1));
         m.tap.el.setAttribute('aria-label', 'Machine ' + plainT(m.plate).replace('□', 'box') + ': ' + (on ? RULE_SHORT[m.rule] + ', its piece ' + plainT(m.piece) + '. Tap to close it.' : (m.parent ? 'inside ' + plainT(m.parent.plate).replace('□', 'box') + '. ' : 'the last step, nearest f(x). ') + 'Tap to open it.'));
       });
-      phN = 0; PH = {};
-      var body = st.ms.length ? D(st.ms[0]) : '0', tex = "f'(x) = " + body;
-      var h = terms(body).map(function(t, i){ return '<span class="rd2-tm">' + mml((i ? '' : "f'(x) = ") + t, false) + '</span>'; }).join('');
-      if(all && st.a){ var simp = st.a.dtex; if(plainT(simp).replace(/\s/g, '') !== plainT(tex.replace(/QQ[A-Z]+/g, '')).replace(/^f′\(x\)=/, '').replace(/\s/g, '')) h += '<span class="rd2-tk-eq">' + tm('= ' + simp) + '</span>'; }
+      var h = ticketHtml(all);
       if(tkF.innerHTML !== h){ tkF.innerHTML = h; fitTicket(); if(!first && !K.reduced() && tkF.animate) tkF.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' }); }
       ticket.classList.toggle('is-done', all);
       words(all);
       allBtn.textContent = all ? 'Close all' : 'Open all';
       svg.setAttribute('aria-label', picLabel());
     }
+    function ticketHtml(all){
+      phN = 0; PH = {};
+      var body = st.ms.length ? D(st.ms[0]) : '0', tex = "f'(x) = " + body;
+      var h = terms(body).map(function(t, i){ return '<span class="rd2-tm">' + mml((i ? '' : "f'(x) = ") + t, false) + '</span>'; }).join('');
+      if(all && st.a){ var simp = st.a.dtex; if(plainT(simp).replace(/\s/g, '') !== plainT(tex.replace(/QQ[A-Z]+/g, '')).replace(/^f′\(x\)=/, '').replace(/\s/g, '')) h += '<span class="rd2-tk-eq">' + tm('= ' + simp) + '</span>'; }
+      return h;
+    }
+    /* The ticket keeps one height for a function (the tallest of closed, the last step open, the outer layer open and
+       all open), so the line never moves while machines open, and the layout never reads a stale ticket. */
+    function reserveTicket(){
+      var keep = { open: st.open, last: st.last }, hMax = 0;
+      ticket.style.minHeight = ticket.style.height = ''; st.tkH = 0; tkF.style.fontSize = '';
+      [[], [0], st.ms.filter(function(m){ return m.depth <= 1; }).map(function(m){ return m.id; }), st.ms.map(function(m){ return m.id; })].forEach(function(ids){
+        st.open = {}; ids.forEach(function(i){ st.open[i] = true; }); st.last = ids.length ? ids[ids.length - 1] : null;
+        tkF.innerHTML = ticketHtml(ids.length === st.ms.length); fitTicket();
+        hMax = Math.max(hMax, ticket.getBoundingClientRect().height);
+      });
+      st.open = keep.open; st.last = keep.last; tkF.innerHTML = ''; tkF.style.fontSize = '';
+      ticket.style.minHeight = ticket.style.height = Math.ceil(hMax) + 'px'; st.tkH = Math.ceil(hMax);
+    }
     // a long derivative wraps between terms; one term still too wide gets a smaller size (never under 12 px)
     function fitTicket(){
       tkF.style.fontSize = '';
-      for(var fs = 1, g = 0; g < 8 && tkF.scrollWidth > tkF.clientWidth + 1; g++){ fs -= 0.08; tkF.style.fontSize = Math.max(fs, 0.72).toFixed(2) + 'em'; }
+      var over = function(){ return tkF.scrollWidth > tkF.clientWidth + 1 || (st.tkH && ticket.scrollHeight > st.tkH + 1); };
+      for(var fs = 1, g = 0; g < 8 && over(); g++){ fs -= 0.08; tkF.style.fontSize = Math.max(fs, 0.72).toFixed(2) + 'em'; }
     }
     function words(all){
       var m = st.last != null ? st.ms[st.last] : null, root = st.ms[0];
@@ -748,13 +775,19 @@
     }
     function layout(force, fresh){
       if(stage.hidden || !stage.isConnected || !st.ms.length) return;
-      scene.style.minHeight = '';
-      var r = scene.getBoundingClientRect(), W = Math.round(r.width), Hh = Math.round(r.height);
+      var r0 = scene.getBoundingClientRect();
+      // the size the picture is shown at now (a grown picture included): nothing to do if it has not changed
+      if(!force && G && Math.round(r0.width) + 'x' + Math.round(r0.height) === lastWH) return;
+      // the picture's own height (before any growth), measured once per width: a grown picture is never re-measured
+      var W = Math.round(r0.width), Hh;
+      if(scene.style.height && W === baseW && baseH) Hh = baseH;
+      else { scene.style.height = scene.style.flex = ''; Hh = Math.round(scene.getBoundingClientRect().height); baseW = W; baseH = Hh; }
       if(W < 200 || Hh < 200) return;
-      if(!force && W + 'x' + Hh === lastWH && G) return;
+      reserveTicket();
       G = geo(W, Hh);
-      if(G.grow) scene.style.minHeight = (Hh + G.grow) + 'px';
-      lastWH = W + 'x' + (Hh);
+      // a line too long for the screen: the picture grows down (the page scrolls), never squeezes text under 11 px
+      if(G.grow){ scene.style.flex = 'none'; scene.style.height = Math.ceil(Hh + G.grow) + 'px'; } else scene.style.height = scene.style.flex = '';
+      lastWH = W + 'x' + Math.round(scene.getBoundingClientRect().height);
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + G.H); svg.setAttribute('width', W); svg.setAttribute('height', G.H);
       scene.classList.toggle('is-v', G.o === 'v');
       drawAll();

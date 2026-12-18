@@ -111,3 +111,23 @@ test('rule-drills: same seed, same problem; planted wrong keys are caught', () =
   // An implicit slope off.
   assert.ok(plant('implicit', p => { const s = p.steps.find(x => x.key === 'slope'); s.cell.answer += 1; s.cell.mistakes = []; }).some(e => /slope keyed/.test(e)));
 });
+
+/* Depth (owner 2026-12-16, docs/tools-v2-calc-rule-drills-brief.md "Depth"): every kind draws from a generated pool,
+   so a student practising one rule gets a new function each time. Distinct functions over 3,000 seeds, per kind. */
+test('rule-drills: every kind has a deep pool (distinct problems over 3,000 seeds)', () => {
+  const { model, M } = runtime('rule-drills');
+  const MIN = { rewrite: 300, power: 300, sum: 1000, trigexp: 1000, product: 700, quotient: 1000, trig: 500, chain: 700, implicit: 400, inverse: 150, invtrig: 250, mixed: 150, higher: 150 };
+  for (const c of data.contexts) {
+    const t = (c.types || [c.id])[0], seen = new Set();
+    for (let s = 1; s <= 3000; s++) seen.add(model.generate(M.rng(s * 31 + 7), c, t).text);
+    assert.ok(seen.size >= MIN[t], `${t}: ${seen.size} distinct problems, want at least ${MIN[t]}`);
+  }
+});
+test('rule-drills: the Explore picture can be drawn for every example and a typed function (each node keeps its subtree)', () => {
+  const { model } = runtime('rule-drills');
+  for (const s of model.EXAMPLES.concat(['3x^4 - 2x + 7', '-cos(3x)', 'x/4', 'sqrt(1 + sin(3x)^2)/(x ln(x))'])) {
+    const a = model.analyze(s);
+    assert.ok(a.ok, s);
+    (function walk(n) { assert.ok(n.t && typeof n.t === 'object', `${s}: ${n.tex} has no subtree`); (n.kids || []).forEach(k => { if (k.role !== 'outer') walk(k.node); }); })(a.node);
+  }
+});

@@ -133,7 +133,7 @@
 .rd2-scene{position:relative;flex:1 1 auto;min-height:380px;border-radius:18px;overflow:hidden;background:var(--rd2-w1);}
 .rd2-svg{position:absolute;left:0;top:0;display:block;width:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
 @media (max-width:1023px){ .rd2-scene{flex:none;height:min(70vw,560px,calc(100svh - 270px));min-height:400px;} }
-@media (max-width:640px){ .rd2-scene{height:max(440px,min(128vw,600px,calc(100svh - 300px)));min-height:0;border-radius:14px;} .rd2{gap:8px;} .rd2-pick-k{display:none;} .rd2-sel{max-width:200px;font-size:13.5px;} .rd2-own{flex:1 1 140px;} }
+@media (max-width:640px){ .rd2-scene{height:max(390px,min(150vw,640px,calc(100svh - 275px)));min-height:0;border-radius:14px;} .rd2{gap:8px;} .rd2-pick-k{display:none;} .rd2-sel{max-width:200px;font-size:13.5px;} .rd2-own{flex:1 1 140px;} }
 .rd2-lines{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;flex:none;}
 .rd2-lines .tk2-play{margin-left:auto;}
 .rd2 .tk2-cz.is-out{--cz:var(--rd2-out);--cz-ink:var(--rd2-out);}
@@ -175,7 +175,7 @@
 .rd2-m.is-next .rd2-lamp{fill:var(--rd2-in);}
 /* labels over the picture (MathML): plate, piece, rule; x and f(x) */
 .rd2-over{position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;}
-.rd2-lab{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;color:var(--rd2-ink);line-height:1;}
+.rd2-lab{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;white-space:nowrap;color:var(--rd2-ink);line-height:1;}
 .rd2-plate{font:800 var(--rd2-fp,17px) var(--font-ui);color:#2A2414;}
 .rd2-piece{font:700 var(--rd2-fk,15px) var(--font-ui);color:#1F2A33;opacity:0;transition:opacity .2s ease-out .18s;}
 .rd2-piece.is-on{opacity:1;} .rd2-piece.is-last{color:var(--rd-a);}
@@ -186,7 +186,7 @@
 .rd2-flab{color:var(--rd2-ink);text-shadow:none;transform:translate(-50%,calc(-50% - 34px));}
 .rd2-scene.is-v .rd2-flab{transform:translate(-50%,calc(-50% - 32px));}
 .rd2-meas{position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;}
-.rd2-meas span{display:inline-block;} .rd2-meas .rd2-plate{font:800 17px var(--font-ui);} .rd2-meas .rd2-piece{font:700 15px var(--font-ui);opacity:1;} .rd2-meas .rd2-rule{font:800 12.5px var(--font-ui);opacity:1;}
+.rd2-meas span{display:inline-flex;align-items:center;line-height:1;} .rd2-meas .rd2-plate{font:800 17px var(--font-ui);} .rd2-meas .rd2-piece{font:700 15px var(--font-ui);opacity:1;} .rd2-meas .rd2-rule{font:800 12.5px var(--font-ui);opacity:1;}
 /* the tap targets: only the machines to open next look tappable */
 .rd2 .tk2-tap.rd2-tap{border-color:transparent;border-radius:12px;}
 .rd2 .tk2-tap.rd2-tap .tk2-badge{display:none;}
@@ -195,12 +195,12 @@
 .rd2 .tk2-tap.rd2-tap[aria-pressed="true"]{border-color:transparent;background:transparent;}
 .rd2 .tk2-tap.rd2-tap:hover{background:color-mix(in srgb, var(--cink) 5%, transparent);}
 /* the ticket under the line */
-.rd2-ticket{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:6px;
+.rd2-ticket{position:absolute;left:12px;right:12px;bottom:10px;box-sizing:border-box;overflow:hidden;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:6px;
   background:#FFFDF7;color:#1E2830;box-shadow:0 2px 8px rgba(20,30,40,.18);font:700 17px var(--font-ui);border-left:6px solid var(--rd-b);}
 :root[data-theme="dark"] .rd2-ticket{background:#F6F1E2;color:#1E2830;}
 .rd2-ticket.is-done{border-left-color:var(--rd-a);}
 .rd2-tk-k{font:800 12px var(--font-ui);text-transform:uppercase;letter-spacing:.06em;color:#5B6671;}
-.rd2-tk-f{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-width:0;}
+.rd2-tk-f{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-width:0;flex:1 1 0;max-width:100%;overflow-x:auto;overflow-y:hidden;}
 .rd2-tk-f math{font-size:1.06em;}
 .rd2-tk-eq{white-space:nowrap;}
 .rd2 .rd2-hole{color:#007A57;background:rgba(0,128,92,.12);border-radius:4px;}
