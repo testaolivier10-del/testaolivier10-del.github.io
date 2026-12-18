@@ -7,6 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { runtime } from '../lib/apstat-tool-checks/_shared.mjs';
 import { check, recheck, myFit } from '../lib/apstat-tool-checks/regression-lab.mjs';
 import { loadMap, ROOT } from '../lib/apstat-build.mjs';
@@ -72,4 +73,20 @@ test('regression-lab: a planted wrong key is caught', () => {
 
 test('regression-lab: the shipped data passes its validator', () => {
   assert.deepEqual(check(data, loadMap()), []);
+});
+
+test('regression-lab v2: the rod is the least squares line, no other line has a smaller total of squares, and a far point is influential', () => {
+  const { model } = runtime('regression-lab');
+  const d = JSON.parse(readFileSync(join(ROOT, 'statistics', 'data', 'tools', 'regression-lab.json'), 'utf8'));
+  for (const s of d.explore.datasets) {
+    const F = model.fit(s.xs, s.ys);
+    assert.ok(Math.abs(F.b - F.r * F.sy / F.sx) < 1e-9, `${s.id}: b = r sy / sx`);
+    assert.ok(Math.abs(F.ybar - (F.a + F.b * F.xbar)) < 1e-9, `${s.id}: the line passes through the means`);
+    // the springs' rest: every nearby line has a larger sum of squared residuals
+    for (const [da, db] of [[0.5, 0], [-0.5, 0], [0, 0.05], [0, -0.05], [0.3, -0.02]]) assert.ok(model.sse(s.xs, s.ys, F.a + da, F.b + db) > F.sse, `${s.id}: a nearby line beats the fit`);
+    assert.ok(s.short && s.token && s.noun1 && s.story, s.id);
+  }
+  const st = d.explore.datasets.find(s => s.id === 'study'), xs = st.xs.slice(), ys = st.ys.slice();
+  const b0 = model.fit(xs, ys).b; xs[xs.length - 1] = st.x.hi; ys[ys.length - 1] = st.y.lo;
+  assert.ok(Math.abs(model.fit(xs, ys).b - b0) > 0.2 * Math.abs(b0), 'one point far to the right pulls the slope by more than 20%');
 });

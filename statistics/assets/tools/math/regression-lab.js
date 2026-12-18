@@ -290,7 +290,7 @@
       num('b', 'The slope, b = r · s<sub>y</sub> / s<sub>x</sub>', b, db, [
         { value: sh.r * sh.sx / sh.sy, why: 'The ratio is upside down: b = r · s<sub>y</sub> ÷ s<sub>x</sub> (y over x, as rise over run).' },
         { value: sh.sy / sh.sx, why: 'Multiply by r too: b = r · s<sub>y</sub> ÷ s<sub>x</sub>.' },
-        { value: sh.r, why: 'r is only the slope when both variables are in standard units. Multiply by s<sub>y</sub> ÷ s<sub>x</sub>.' }], { hint: 'The formula is on the AP® reference sheet.' }),
+        { value: sh.r, why: 'r is only the slope when both variables are in standard units. Multiply by s<sub>y</sub> ÷ s<sub>x</sub>.' }], { hint: 'b = r · s<sub>y</sub> ÷ s<sub>x</sub>: r times the ratio of the spreads, y over x. Learn it: it is not on the reference sheet.' }),
       num('a', 'The intercept, a = ȳ − b x̄', a, da, [
         { value: sh.ybar + b * sh.xbar, why: 'Subtract: a = ȳ − b x̄. The line passes through (x̄, ȳ).' },
         { value: sh.xbar - b * sh.ybar, why: 'x̄ and ȳ are swapped: a = ȳ − b x̄.' }], { abs: aAbs }),

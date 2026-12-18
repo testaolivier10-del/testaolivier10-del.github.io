@@ -49,3 +49,40 @@ test('chi-square lab depth: "Choose and set up the test" has 80 studies whose ri
   const n = pool('chi-square-lab', 'expected', 4000);
   assert.ok(n.stories >= 20, `carry out the test: only ${n.stories} stories`);
 });
+
+test('distribution areas depth: every kind has a thousand or more different problems, from 12 contexts each', () => {
+  const MIN = { normal: [4000, 30], inverse: [1500, 20], empirical: [1000, 12], binomial: [2000, 50] };
+  for (const [type, [min, st]] of Object.entries(MIN)) {
+    const n = pool('distribution-areas', type, 6000);
+    assert.ok(n.problems >= min, `${type}: only ${n.problems} different problems (want ${min})`);
+    assert.ok(n.stories >= st, `${type}: only ${n.stories} different sentences (want ${st})`);
+  }
+  const ctx = load('distribution-areas').contexts;
+  for (const t of ['normal', 'binomial']) assert.ok(ctx.filter(c => c.types.includes(t)).length >= 12, `${t}: fewer than 12 contexts`);
+});
+
+test('probability trees depth: every kind has thousands of different problems, from 12 contexts', () => {
+  const MIN = { tree: [5000, 12], table: [5000, 12], rules: [5000, 24] };
+  for (const [type, [min, st]] of Object.entries(MIN)) {
+    const n = pool('probability-trees', type, 6000);
+    assert.ok(n.problems >= min, `${type}: only ${n.problems} different problems (want ${min})`);
+    assert.ok(n.stories >= st, `${type}: only ${n.stories} different sentences (want ${st})`);
+  }
+  // mutually exclusive pairs in the rules problems are never complements (their chances need not add to 1)
+  for (const c of load('probability-trees').contexts) assert.ok(c.rules.disjoint.A !== c.ev.A || c.rules.disjoint.B !== c.ev.nA, c.id);
+});
+
+test('regression lab depth: every kind is a fresh data set each time, from 10 or more contexts', () => {
+  // a describe or correlation problem is its scatterplot: count the drawn points too
+  const { M, model } = runtime('regression-lab'), data = load('regression-lab');
+  for (const type of ['describe', 'correlation', 'predict', 'residual', 'lsrl']) {
+    const ok = data.contexts.filter(c => (c.types || []).includes(type)), seen = new Set(), stories = new Set();
+    assert.ok(ok.length >= 10, `${type}: only ${ok.length} contexts`);
+    for (let i = 1; i <= 3000; i++) {
+      const r = M.rng(i * 7919 + 13), p = model.generate(r, r.pick(ok), type);
+      seen.add(keyOf(p) + JSON.stringify(p.figure ? [p.figure.xs, p.figure.ys] : null)); stories.add(p.text.replace(/\d+(\.\d+)?/g, '#').replace(/<[^>]+>/g, ''));
+    }
+    assert.ok(seen.size >= 2900, `${type}: only ${seen.size} different problems of 3000`);
+    assert.ok(stories.size >= 10, `${type}: only ${stories.size} different stories`);
+  }
+});
