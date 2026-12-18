@@ -196,41 +196,65 @@
   }
 
   var GEN = {};
+  /* Depth (owner 2026-12-16): f′ is generated as k · (factors) · (a positive factor). Two or three zeros (whole numbers
+     from −4 to 4), one of them sometimes squared (no sign change there), and a positive factor (none, eˣ, x² + 1 or
+     e⁻ˣ) that never changes a sign: about 1,400 derivatives for increasing and decreasing, about 1,000 for extrema. */
+  var POSF = [
+    { tex: '', f: function(){ return 1; }, say: '' },
+    { tex: 'e^{x}', f: function(x){ return Math.exp(x); }, say: '$e^{x} > 0$ for every $x$, so it never changes the sign.' },
+    { tex: '(x^2 + 1)', f: function(x){ return x * x + 1; }, say: '$x^2 + 1 > 0$ for every $x$, so it never changes the sign.' },
+    { tex: 'e^{-x}', f: function(x){ return Math.exp(-x); }, say: '$e^{-x} > 0$ for every $x$, so it never changes the sign.' }
+  ];
+  // zeros, a squared one (index or -1), the positive factor and k: f′, its TeX and the sign on each piece
+  function fpShape(r, nz){
+    var zs = [], guard = 0;
+    while(zs.length < nz && guard++ < 60){ var z = r.int(-4, 4); if(zs.every(function(q){ return Math.abs(q - z) >= 1; })) zs.push(z); }
+    zs.sort(function(a, b){ return a - b; });
+    var sq = r() < 0.3 ? r.int(0, zs.length - 1) : -1, pf = r() < 0.6 ? POSF[0] : r.pick(POSF.slice(1)), k = r.pick([1, 2, 3, -1, -2]);
+    var fp = function(x){ var v = k * pf.f(x); zs.forEach(function(z, i){ v *= Math.pow(x - z, i === sq ? 2 : 1); }); return v; };
+    var tex = lead(k) + (pf.tex && pf.tex.charAt(0) === 'e' ? pf.tex : '') + zs.map(function(z, i){ return fac(i === sq ? 2 : 1, z); }).join('') + (pf.tex && pf.tex.charAt(0) === '(' ? pf.tex : '');
+    var cuts = [-Infinity].concat(zs, [Infinity]), sg = [];
+    for(var i = 0; i < cuts.length - 1; i++){ var m = cuts[i] === -Infinity ? cuts[i + 1] - 1 : cuts[i + 1] === Infinity ? cuts[i] + 1 : (cuts[i] + cuts[i + 1]) / 2; sg.push(Math.sign(fp(m))); }
+    return { zs: zs, sq: sq, pf: pf, k: k, fp: fp, tex: tex, sg: sg };
+  }
   GEN.incdec = function(r){
-    var p = r.int(-4, 1), q = p + r.int(1, 4), k = r.pick([1, 2, 3, -1, -2]);
-    var fp = function(x){ return k * (x - p) * (x - q); };
-    var sg = [Math.sign(fp(p - 1)), Math.sign(fp((p + q) / 2)), Math.sign(fp(q + 1))];
-    var inc = ivText([p, q], 1, sg), dec = ivText([p, q], -1, sg);
-    var text = H('<p>The derivative of a function $f$ is $f\'(x) = ' + lead(k) + fac(1, p) + fac(1, q) + '$ for all real $x$.</p>');
+    var F = fpShape(r, r() < 0.55 ? 2 : 3), zs = F.zs, sg = F.sg, p = zs[0], q = zs[zs.length - 1];
+    var inc = ivText(zs, 1, sg), dec = ivText(zs, -1, sg), flip = ivText(zs, 1, sg.map(function(v, i){ return i % 2 ? -v : v; }));
+    var text = H('<p>The derivative of a function $f$ is $f\'(x) = ' + F.tex + '$ for all real $x$.</p>');
+    var spare = [['$(' + p + ', \\infty)$', 'Check the sign of $f\'$ on every interval between and beyond the critical points.'], ['$(-\\infty, ' + p + ')$', 'Check the sign of $f\'$ on every interval between and beyond the critical points.'], ['$(' + p + ', ' + q + ')$', 'Test one value in each interval: the sign of $f\'$ decides, not the order of the zeros.']];
     var steps = [
-      numStep('z', 'Find the smaller critical point of $f$.', p, [[q, 'That is the larger one. Solve $f\'(x) = 0$: $x = ' + p + '$ or $x = ' + q + '$.'], [-p, 'Set each factor to 0: $x ' + (p < 0 ? '+ ' + (-p) : '- ' + p) + ' = 0$ gives $x = ' + p + '$.']], { practice: '1.E' }),
+      numStep('z', 'Find the smallest critical point of $f$.', p, [[q, 'That is the largest one. Solve $f\'(x) = 0$: $x = ' + zs.join('$, $x = ') + '$.'], [-p, 'Set each factor to 0: $' + fac(1, p).replace(/[()]/g, '') + ' = 0$ gives $x = ' + p + '$.']], { practice: '1.E' }),
       choice('inc', 'On which intervals is $f$ increasing?', distinct([
-        [inc, 'Right: $f$ increases where $f\'(x) > 0$. Test a value in each interval between the critical points.'],
+        [inc, 'Right: $f$ increases where $f\'(x) > 0$. Test a value in each interval between the critical points.' + (F.sq > -1 ? ' The squared factor does not change the sign at $x = ' + zs[F.sq] + '$.' : '')],
         [dec, 'Those are where $f\'(x) < 0$, so $f$ decreases there.'],
-        ['$(-\\infty, ' + q + ')$', 'Check the sign of $f\'$ on each interval: it changes at $x = ' + p + '$ too.'],
-        ['$(' + n(Math.min(-p, -q)) + ', ' + n(Math.max(-p, -q)) + ')$', 'The critical points are the zeros of the factors: $x = ' + p + '$ and $x = ' + q + '$.']
-      ], [['$(' + p + ', \\infty)$', 'Check the sign of $f\'$ on each interval: it changes again at $x = ' + q + '$.'], ['$(-\\infty, ' + p + ')$', 'Check the sign of $f\'$ on each interval between and beyond the critical points.']]), '2.E'),
+        ['$(-\\infty, ' + q + ')$', 'Check the sign of $f\'$ on each interval: it can change at every critical point.'],
+        [flip, F.sq > -1 ? 'A squared factor keeps its sign: $f\'$ does not change sign at $x = ' + zs[F.sq] + '$.' : 'The sign of $f\'$ alternates only across a zero where a factor changes sign. Test a value in each interval.']
+      ], spare), '2.E'),
       choice('why', 'Which reason justifies your answer?', [
         ['$f\'(x) > 0$ on those intervals.', 'Right: name the derivative and its sign on the interval.'],
         ['$f(x) > 0$ on those intervals.', 'The sign of $f$ is about where the graph is above the axis, not whether it rises. Use the sign of $f\'$.'],
         ['$f\'$ is increasing on those intervals.', 'That is concavity: $f\'$ increasing means $f$ is concave up. Rising needs $f\' > 0$.'],
-        ['$f\'(' + p + ') = 0$ and $f\'(' + q + ') = 0$.', 'Those zeros only cut the line into intervals; the sign of $f\'$ on each interval decides.']
+        ['$f\'(x) = 0$ at the critical points.', 'Those zeros only cut the line into intervals; the sign of $f\'$ on each interval decides.']
       ], '3.E')
     ];
-    var sol = ['$f\'(x) = 0$ at $x = ' + p + '$ and $x = ' + q + '$; these cut the line into three intervals.', 'Test points: $f\'$ is ' + sg.map(function(s){ return s > 0 ? 'positive' : 'negative'; }).join(', ') + ' on the three intervals.', '$f$ is increasing on ' + inc + ' because $f\'(x) > 0$ there.'];
-    return { text: text, steps: steps, solution: sol, fig: { kind: 'fp', f: fp, dom: [p - 2.5, q + 2.5], label: 'Graph of the derivative f′' }, values: { p: p, q: q, k: k, sg: sg } };
+    var sol = ['$f\'(x) = 0$ at $x = ' + zs.join('$, $x = ') + '$; these cut the line into ' + (zs.length + 1) + ' intervals.' + (F.pf.say ? ' ' + F.pf.say : ''), 'Test points: $f\'$ is ' + sg.map(function(v){ return v > 0 ? 'positive' : 'negative'; }).join(', ') + ' on the intervals, left to right.', '$f$ is increasing on ' + inc + ' because $f\'(x) > 0$ there.'];
+    return { text: text, steps: steps, solution: sol, fig: { kind: 'fp', f: F.fp, dom: [p - 2.5, q + 2.5], label: 'Graph of the derivative f′' }, values: { zs: zs, sq: F.sq, k: F.k, pf: F.pf.tex, sg: sg, p: p, q: q } };
   };
 
   GEN.extrema = function(r){
-    // f′ = k(x − p)^m1 (x − q)^m2 with one double factor sometimes
-    var p = r.int(-3, 1), q = p + r.int(2, 4), k = r.pick([1, -1, 2]), dbl = r.pick([0, 0, 1, 2]);
-    var m1 = dbl === 1 ? 2 : 1, m2 = dbl === 2 ? 2 : 1;
-    var fp = function(x){ return k * Math.pow(x - p, m1) * Math.pow(x - q, m2); };
-    var kindAt = function(z){ var l = fp(z - 0.01), rr = fp(z + 0.01); return l > 0 && rr < 0 ? 'max' : l < 0 && rr > 0 ? 'min' : 'none'; };
-    var kp = kindAt(p), kq = kindAt(q);
-    var want = kp !== 'none' ? p : q, wk = kindAt(want), other = want === p ? q : p, ok = kindAt(other);
+    // a shape where exactly one zero gives the asked kind (so "the" relative maximum or minimum is one x), and another zero to judge
+    var F, kinds, want, wk, guard = 0;
+    do {
+      F = fpShape(r, r() < 0.5 ? 2 : 3);
+      kinds = F.zs.map(function(z){ var l = F.fp(z - 0.01), rr = F.fp(z + 0.01); return l > 0 && rr < 0 ? 'max' : l < 0 && rr > 0 ? 'min' : 'none'; });
+      var cand = ['max', 'min'].filter(function(kd){ return kinds.filter(function(v){ return v === kd; }).length === 1; });
+      wk = cand.length ? r.pick(cand) : null;
+    } while(!wk && guard++ < 50);
+    var zs = F.zs, fp = F.fp, k = F.k, p = zs[0], q = zs[zs.length - 1];
+    want = zs[kinds.indexOf(wk)];
+    var others = zs.filter(function(z){ return z !== want; }), other = r.pick(others), ok = kinds[zs.indexOf(other)];
     var W = wk === 'max' ? 'maximum' : 'minimum';
-    var text = H('<p>The derivative of $f$ is $f\'(x) = ' + lead(k) + fac(m1, p) + fac(m2, q) + '$.</p>');
+    var text = H('<p>The derivative of $f$ is $f\'(x) = ' + F.tex + '$.</p>');
     var steps = [
       numStep('x', 'At what value of $x$ does $f$ have a relative ' + W + '?', want, [[other, ok === 'none' ? '$f\'(' + other + ') = 0$, but $f\'$ does not change sign there (a squared factor), so there is no extremum.' : 'At $x = ' + other + '$, $f$ has a relative ' + (ok === 'max' ? 'maximum' : 'minimum') + ': check which way $f\'$ changes sign.']], { practice: '1.E' }),
       choice('why', 'Which justification earns the point?', [
@@ -246,8 +270,9 @@
         ['A relative ' + W + ' as well.', 'Check the signs of $f\'$ on each side of $x = ' + other + '$.']
       ], '3.E')
     ];
-    var sol = ['$f\'(x) = 0$ at $x = ' + p + '$ and $x = ' + q + '$.', 'Signs of $f\'$: ' + [p - 0.5, (p + q) / 2, q + 0.5].map(function(z){ return fp(z) > 0 ? '+' : '−'; }).join(', ') + ' on $(-\\infty, ' + p + ')$, $(' + p + ', ' + q + ')$, $(' + q + ', \\infty)$.', '$f$ has a relative ' + W + ' at $x = ' + want + '$ because $f\'$ changes from ' + (wk === 'max' ? 'positive to negative' : 'negative to positive') + ' there.'];
-    return { text: text, steps: steps, solution: sol, fig: { kind: 'fp', f: fp, dom: [p - 2, q + 2], label: 'Graph of the derivative f′' }, values: { p: p, q: q, k: k, m1: m1, m2: m2, want: want, wk: wk, other: other, ok: ok } };
+    var ivs = [-Infinity].concat(zs, [Infinity]).slice(0, -1).map(function(a0, i){ var b0 = [-Infinity].concat(zs, [Infinity])[i + 1]; return '$(' + (a0 === -Infinity ? '-\\infty' : a0) + ', ' + (b0 === Infinity ? '\\infty' : b0) + ')$'; });
+    var sol = ['$f\'(x) = 0$ at $x = ' + zs.join('$, $x = ') + '$.' + (F.pf.say ? ' ' + F.pf.say : ''), 'Signs of $f\'$: ' + F.sg.map(function(v){ return v > 0 ? '+' : '−'; }).join(', ') + ' on ' + ivs.join(', ') + '.', '$f$ has a relative ' + W + ' at $x = ' + want + '$ because $f\'$ changes from ' + (wk === 'max' ? 'positive to negative' : 'negative to positive') + ' there.'];
+    return { text: text, steps: steps, solution: sol, fig: { kind: 'fp', f: fp, dom: [p - 2, q + 2], label: 'Graph of the derivative f′' }, values: { zs: zs, sq: F.sq, pf: F.pf.tex, k: k, want: want, wk: wk, other: other, ok: ok } };
   };
 
   GEN.candidates = function(r){
@@ -384,9 +409,13 @@
   };
 
   GEN.optimize = function(r){
-    var kind = r.pick(['box', 'box', 'fence', 'can']);
+    /* Depth: square sheets of every even side from 6 to 40 in, rectangular sheets (two sides from 8 to 30 in, a
+       calculator answer), a fence of 100 to 600 m along a river with or without a divider, a closed can or an open cup of
+       200 to 1,000 cm³: about 190 problems. */
+    var kind = r.pick(['box', 'rect', 'fence', 'can']);
+    if(kind === 'rect') return GEN.rectBox(r);
     if(kind === 'box'){
-      var W = r.pick([6, 12, 18, 24, 30]), x = W / 6, V = x * (W - 2 * x) * (W - 2 * x);
+      var W = r.int(3, 20) * 2, x = W / 6, V = x * (W - 2 * x) * (W - 2 * x);
       var text = H('<p>An open box is made from a square sheet of cardboard ' + W + ' inches on a side by cutting equal squares of side <i>x</i> from the four corners and folding up the sides. What value of <i>x</i> gives the largest volume?</p>');
       var steps = [
         exprStep('obj', 'Write the volume $V(x)$.', 'V(x) =', 'x(' + W + ' - 2x)^2', [['x(' + W + ' - x)^2', 'Two squares come off each side: the base is ' + W + ' − 2x on a side.'], ['(' + W + ' - 2x)^2', 'Multiply by the height, x: the sides fold up to height x.']], [0.2, W / 2 - 0.2]),
@@ -403,7 +432,8 @@
       return { text: text, steps: steps, solution: sol, scene: 'box', fig: { kind: 'obj', f: function(t){ return t * (W - 2 * t) * (W - 2 * t); }, dom: [0, W / 2], label: 'Volume of the box against the cut size' }, values: { kind: kind, W: W, x: x, V: V } };
     }
     if(kind === 'fence'){
-      var P = r.pick([120, 160, 200, 240, 300, 400]), xf = P / 4, A = xf * (P - 2 * xf);
+      if(r() < 0.4) return GEN.penFence(r);
+      var P = r.int(5, 30) * 20, xf = P / 4, A = xf * (P - 2 * xf);
       var text2 = H('<p>A farmer has ' + P + ' meters of fence to enclose a rectangular field along a straight river. No fence is needed along the river. Let <i>x</i> be the length of each side perpendicular to the river. What dimensions give the largest area?</p>');
       var steps2 = [
         exprStep('obj', 'Write the area $A(x)$.', 'A(x) =', 'x(' + P + ' - 2x)', [['x(' + P + ' - x)', 'Two sides are perpendicular to the river: the side along the river is ' + P + ' − 2x.'], ['x(' + P / 2 + ' - x)', 'That fences all four sides. The river side needs no fence: the parallel side is ' + P + ' − 2x.']], [1, P / 2 - 1]),
@@ -419,7 +449,8 @@
       var sol2 = ['$A(x) = x(' + P + ' - 2x)$ for $0 \\le x \\le ' + P / 2 + '$.', '$A\'(x) = ' + P + ' - 4x = 0$ at $x = ' + xf + '$.', '$A\'$ changes from positive to negative there and $A(0) = A(' + P / 2 + ') = 0$, so the field ' + xf + ' m by ' + (P - 2 * xf) + ' m has the largest area, ' + A + ' m².'];
       return { text: text2, steps: steps2, solution: sol2, scene: 'fence', fig: { kind: 'obj', f: function(t){ return t * (P - 2 * t); }, dom: [0, P / 2], label: 'Area of the field against the side x' }, values: { kind: kind, P: P, x: xf, A: A } };
     }
-    var V0 = r.pick([250, 330, 355, 400, 500, 1000]), rr = Math.cbrt(V0 / (2 * PI)), S = 2 * PI * rr * rr + 2 * V0 / rr;
+    if(r() < 0.35) return GEN.cup(r);
+    var V0 = r.int(4, 20) * 50, rr = Math.cbrt(V0 / (2 * PI)), S = 2 * PI * rr * rr + 2 * V0 / rr;
     var text3 = H('<p>A closed cylindrical can must hold ' + V0 + ' cm³. Find the radius <i>r</i> that uses the least metal (the smallest surface area <i>S</i>). Use a calculator for the numbers.</p>');
     var steps3 = [
       exprStep('obj', 'With $h = \\frac{' + V0 + '}{\\pi r^2}$, write $S(r) = 2\\pi r^2 + 2\\pi r h$ in terms of $r$ (use x for r).', 'S =', '2pi*x^2 + ' + 2 * V0 + '/x', [['2pi*x^2 + ' + V0 + '/x', 'The side is 2πrh = 2πr·' + V0 + '/(πr²) = ' + 2 * V0 + '/r.'], ['pi*x^2 + ' + 2 * V0 + '/x', 'A closed can has two ends: 2πr².']], [1, 6]),
@@ -436,6 +467,62 @@
     return { text: text3, steps: steps3, solution: sol3, scene: 'can', fig: { kind: 'obj', f: function(t){ return 2 * PI * t * t + 2 * V0 / t; }, dom: [Math.max(0.5, rr / 3), rr * 2.6], label: 'Surface area of the can against its radius' }, values: { kind: kind, V0: V0, r: rr, S: S } };
   };
 
+
+  /* a rectangular sheet L by W (L > W): V = x(L − 2x)(W − 2x), V′ = 12x² − 4(L + W)x + LW, the smaller zero */
+  GEN.rectBox = function(r){
+    var Wd = r.pick([8, 10, 12, 14, 16, 18, 20, 24]), L = Wd + r.pick([2, 4, 6, 8, 10, 12]), x = ((L + Wd) - Math.sqrt(L * L - L * Wd + Wd * Wd)) / 6, V = x * (L - 2 * x) * (Wd - 2 * x);
+    var text = H('<p>An open box is made from a rectangular sheet of cardboard ' + L + ' inches by ' + Wd + ' inches by cutting equal squares of side <i>x</i> from the four corners and folding up the sides. What value of <i>x</i> gives the largest volume? Use a calculator for the numbers.</p>');
+    var steps = [
+      exprStep('obj', 'Write the volume $V(x)$.', 'V(x) =', 'x(' + L + ' - 2x)(' + Wd + ' - 2x)', [['x(' + L + ' - x)(' + Wd + ' - x)', 'Two squares come off each side: the base is ' + L + ' − 2x by ' + Wd + ' − 2x.'], ['(' + L + ' - 2x)(' + Wd + ' - 2x)', 'Multiply by the height, x: the sides fold up to height x.']], [0.2, Wd / 2 - 0.2]),
+      numStep('x', 'Find the critical point of $V$ in $(0, ' + n(Wd / 2) + ')$, to three decimal places.', x, [[((L + Wd) + Math.sqrt(L * L - L * Wd + Wd * Wd)) / 6, 'That zero of $V\'$ is larger than ' + n(Wd / 2) + ': the short side would be negative. Keep the one inside $(0, ' + n(Wd / 2) + ')$.'], [Wd / 6, 'That is the square sheet\'s answer. Solve $V\'(x) = 12x^2 - ' + 4 * (L + Wd) + 'x + ' + L * Wd + ' = 0$.']], { calc: true, unit: 'in' }),
+      numStep('V', 'What is the largest volume?', V, [[x * L * Wd, 'The base is $(' + L + ' - 2x)(' + Wd + ' - 2x)$, not $' + L + ' \\cdot ' + Wd + '$.']], { calc: true, unit: 'in³' }),
+      choice('why', 'Which reason shows that this is the absolute maximum?', [
+        ['$V\'$ changes from positive to negative at the only critical point in $(0, ' + n(Wd / 2) + ')$, and $V(0) = V(' + n(Wd / 2) + ') = 0$.', 'Right: one critical point that is a relative maximum, checked against the endpoints, is the absolute maximum.'],
+        ['$V\'(x) = 0$ there.', 'A zero of $V\'$ is only a candidate. Show it is a maximum: the sign change of $V\'$, or compare with the endpoints.'],
+        ['$V$ is positive there.', 'Being positive does not make it the largest. Compare with every candidate, or use the sign change of $V\'$.'],
+        ['$V\'\'$ is positive there.', 'A positive second derivative means concave up: a minimum, not a maximum.']
+      ], '3.E')
+    ];
+    var sol = ['$V(x) = x(' + L + ' - 2x)(' + Wd + ' - 2x)$ for $0 \\le x \\le ' + n(Wd / 2) + '$.', '$V\'(x) = 12x^2 - ' + 4 * (L + Wd) + 'x + ' + L * Wd + '$, zero at $x \\approx ' + M.fixed(x, 3) + '$ inside the interval (the other zero is past ' + n(Wd / 2) + ').', '$V\'$ changes from positive to negative there and $V = 0$ at both ends, so the largest volume is about ' + M.fixed(V, 3) + ' in³.'];
+    return { text: text, steps: steps, solution: sol, scene: 'box', fig: { kind: 'obj', f: function(t){ return t * (L - 2 * t) * (Wd - 2 * t); }, dom: [0, Wd / 2], label: 'Volume of the box against the cut size' }, values: { kind: 'rect', L: L, W: Wd, x: x, V: V } };
+  };
+  /* a field along a river split into two pens by a fence across it: three sides of x, one of P − 3x */
+  GEN.penFence = function(r){
+    var P = r.int(4, 20) * 30, xf = P / 6, A = xf * (P - 3 * xf);
+    var text = H('<p>A farmer has ' + P + ' meters of fence to make two equal pens side by side along a straight river: the outer rectangle needs no fence along the river, and one fence runs from the river to the far side between the pens. Let <i>x</i> be the length of each fence perpendicular to the river. What value of <i>x</i> gives the largest total area?</p>');
+    var steps = [
+      exprStep('obj', 'Write the total area $A(x)$.', 'A(x) =', 'x(' + P + ' - 3x)', [['x(' + P + ' - 2x)', 'Three fences are perpendicular to the river: the two ends and the one between the pens. The far side is ' + P + ' − 3x.'], ['x(' + P + ' - 4x)', 'The side along the river has no fence: only one parallel side, ' + P + ' − 3x.']], [1, P / 3 - 1]),
+      numStep('x', 'Find the critical point of $A$.', xf, [[P / 4, 'That is the answer with only two perpendicular fences. Here $A\'(x) = ' + P + ' - 6x$.'], [P / 3, 'At $x = ' + n(P / 3) + '$ the far side has length 0: an endpoint.']], { practice: '1.E', unit: 'm' }),
+      numStep('A', 'What is the largest total area?', A, [[xf * xf, 'The far side is ' + P + ' − 3x = ' + n(P - 3 * xf) + ' m, not ' + n(xf) + ' m.']], { practice: '1.E', unit: 'm²' }),
+      choice('why', 'Why is this the absolute maximum?', [
+        ['$A\'$ changes from positive to negative at $x = ' + n(xf) + '$, the only critical point in $(0, ' + n(P / 3) + ')$, and $A = 0$ at both ends.', 'Right: a single critical point that is a relative maximum, with the endpoints checked.'],
+        ['$A\'(' + n(xf) + ') = 0$.', 'A zero of $A\'$ is only a candidate: show it is a maximum.'],
+        ['Each pen is a square.', 'Check: each pen is ' + n(xf) + ' m by ' + n((P - 3 * xf) / 2) + ' m. Justify with $A\'$.'],
+        ['$A(' + n(xf) + ')$ is a large number.', 'Large is not largest. Compare with the endpoints or use the sign change of $A\'$.']
+      ], '3.E')
+    ];
+    var sol = ['$A(x) = x(' + P + ' - 3x)$ for $0 \\le x \\le ' + n(P / 3) + '$.', '$A\'(x) = ' + P + ' - 6x = 0$ at $x = ' + n(xf) + '$.', '$A\'$ changes from positive to negative there and $A = 0$ at both ends, so $x = ' + n(xf) + '$ m gives the largest area, ' + n(A) + ' m².'];
+    return { text: text, steps: steps, solution: sol, scene: 'fence', fig: { kind: 'obj', f: function(t){ return t * (P - 3 * t); }, dom: [0, P / 3], label: 'Total area against the side x' }, values: { kind: 'pens', P: P, x: xf, A: A } };
+  };
+  /* an open cup (a bottom, no top) of volume V0: S = πr² + 2V0/r, least at r = ∛(V0/π), where h = r */
+  GEN.cup = function(r){
+    var V0 = r.int(4, 20) * 50, rr = Math.cbrt(V0 / PI), S = PI * rr * rr + 2 * V0 / rr;
+    var text = H('<p>An open cylindrical cup (a bottom, no top) must hold ' + V0 + ' cm³. Find the radius <i>r</i> that uses the least material (the smallest surface area <i>S</i>). Use a calculator for the numbers.</p>');
+    var steps = [
+      exprStep('obj', 'With $h = \\frac{' + V0 + '}{\\pi r^2}$, write $S(r) = \\pi r^2 + 2\\pi r h$ in terms of $r$ (use x for r).', 'S =', 'pi*x^2 + ' + 2 * V0 + '/x', [['2pi*x^2 + ' + 2 * V0 + '/x', 'The cup is open: one circle, πr², not two.'], ['pi*x^2 + ' + V0 + '/x', 'The side is 2πrh = 2πr·' + V0 + '/(πr²) = ' + 2 * V0 + '/r.']], [1, 6]),
+      numStep('r', 'Find the radius that minimizes $S$, to three decimal places.', rr, [[Math.cbrt(V0 / (2 * PI)), 'That is the closed can\'s answer. Here $S\'(r) = 2\\pi r - \\frac{' + 2 * V0 + '}{r^2} = 0$ gives $r^3 = \\frac{' + V0 + '}{\\pi}$.'], [Math.sqrt(V0 / PI), 'Solve $2\\pi r^3 = ' + 2 * V0 + '$: a cube root, $r = \\sqrt[3]{' + V0 + '/\\pi}$.']], { calc: true, unit: 'cm' }),
+      numStep('S', 'What is the least surface area?', S, [[2 * PI * rr * rr + 2 * V0 / rr, 'Only one circle: $\\pi r^2$, not $2\\pi r^2$.']], { calc: true, unit: 'cm²' }),
+      choice('why', 'Why is this the absolute minimum for $r > 0$?', [
+        ['$S\'$ changes from negative to positive at the only critical point, so $S$ decreases then increases.', 'Right: one critical point, a relative minimum, on an interval: it is the absolute minimum.'],
+        ['$S\'(r) = 0$ there.', 'A zero of $S\'$ is a candidate only. Show the sign change.'],
+        ['$S$ is positive.', 'Positive does not make it smallest.'],
+        ['$S\'$ changes from positive to negative there.', 'That would be a maximum. Check: $S\'$ is negative for small $r$ and positive for large $r$.']
+      ], '3.E')
+    ];
+    var sol = ['$h = \\frac{' + V0 + '}{\\pi r^2}$, so $S(r) = \\pi r^2 + \\frac{' + 2 * V0 + '}{r}$.', '$S\'(r) = 2\\pi r - \\frac{' + 2 * V0 + '}{r^2} = 0$ gives $r = \\sqrt[3]{\\frac{' + V0 + '}{\\pi}} \\approx ' + M.fixed(rr, 3) + '$ cm.', '$S\'$ changes from negative to positive there, the only critical point, so the least area is about ' + M.fixed(S, 3) + ' cm² (and then $h = r$).'];
+    return { text: text, steps: steps, solution: sol, scene: 'can', fig: { kind: 'obj', f: function(t){ return PI * t * t + 2 * V0 / t; }, dom: [Math.max(0.5, rr / 3), rr * 2.6], label: 'Surface area of the cup against its radius' }, values: { kind: 'cup', V0: V0, r: rr, S: S } };
+  };
+
   var TITLE = { incdec: 'Increasing and decreasing', extrema: 'Relative extrema', candidates: 'Absolute extrema on a closed interval', concavity: 'Concavity and inflection', fgraph: 'Reading f from the graph of f′', optimize: 'Optimization' };
   function generate(r, ctx, type){
     var kind = type || ctx.kind;
@@ -447,7 +534,7 @@
   }
 
   M.register('curveAnalyzer', {
-    CURVES: CURVES, ORDER: ORDER, SCENES: SCENES, SORDER: SORDER, KINDS: Object.keys(GEN), TITLE: TITLE,
+    CURVES: CURVES, ORDER: ORDER, SCENES: SCENES, SORDER: SORDER, KINDS: ['incdec', 'extrema', 'candidates', 'concavity', 'fgraph', 'optimize'], TITLE: TITLE,
     analyze: analyze, features: features, sentence: sentence, sceneSentence: sceneSentence, signs: signs,
     generate: generate, n: n, xs: xs, peval: peval, pder: pder, polyTex: polyTex
   });

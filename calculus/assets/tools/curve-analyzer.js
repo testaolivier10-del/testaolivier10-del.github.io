@@ -118,7 +118,7 @@
 
     /* ---------------------------------------------------- tab 1: geometry and the static picture */
     function geoRead(W, H){
-      var phone = W <= 640, L = phone ? 12 : 22, R = W - (phone ? 12 : 22), tick = 24, gap = phone ? 8 : 12;
+      var phone = W <= 640, L = phone ? 26 : 34, R = W - (phone ? 26 : 34), tick = 24, gap = phone ? 8 : 12;
       var stripH = Math.max(48, Math.min(76, H * 0.13)), T = 8, B = H - tick - 6;
       var s2b = B, s2t = s2b - stripH, s1b = s2t - gap, s1t = s1b - stripH, roadB = s1t - gap - 4, roadT = T;
       var a = c.dom[0], b = c.dom[1], ys = [];
@@ -215,17 +215,20 @@
         mk += '<line class="ca2-cut" x1="' + fx.toFixed(1) + '" x2="' + fx.toFixed(1) + '" y1="' + (sy - 10) + '" y2="' + (sy + 10) + '"/>';
       });
       if(R.marks.innerHTML !== mk) R.marks.innerHTML = mk;
+      Hk.place();
       placeReadLabels(x, px, py);
       words();
     }
     /* labels: names of the strips, the sign words in each visited stretch, the marker words; every one placed clear of
        the others (4 px), of the hiker, and inside its panel */
     var boxes = [];
+    // the knob's tag (in the layer over the picture) is kept clear like any label, from where it is drawn
+    function tagBox(H, at0){ var t = H.el.querySelector('.tk2-tag'); if(!t || t.hidden || !t.offsetWidth || !at0) return; var tw = t.offsetWidth, th = t.offsetHeight, ml = parseFloat(t.style.marginLeft) || 0; boxes.push([at0[0] - tw / 2 + ml, at0[1] + 26, at0[0] + tw / 2 + ml, at0[1] + 26 + th]); }
     function free(b){ for(var i = 0; i < boxes.length; i++){ var o = boxes[i]; if(b[0] < o[2] + 4 && o[0] < b[2] + 4 && b[1] < o[3] + 4 && o[1] < b[3] + 4) return false; } return true; }
     function tryPut(key, cls, text, cands, px, area){
-      var w = textW(text, px) + 2, h = px;
+      var w = textW(text, px) + 6, h = px + 1;
       for(var i = 0; i < cands.length; i++){
-        var cx = cands[i][0], cy = cands[i][1], an = cands[i][2] || 'middle', x0 = an === 'end' ? cx - w : an === 'middle' ? cx - w / 2 : cx, b = [x0, cy - h + 1, x0 + w, cy + 3];
+        var cx = cands[i][0], cy = cands[i][1], an = cands[i][2] || 'middle', x0 = an === 'end' ? cx - w : an === 'middle' ? cx - w / 2 : cx, b = [x0 - 1, cy - h - 1, x0 + w - 1, cy + 5];
         if(area && (b[0] < area[0] || b[2] > area[2] || b[1] < area[1] || b[3] > area[3])) continue;
         if(!free(b)) continue;
         boxes.push(b); putLab(key, cls, text, cx, cy, an); return true;
@@ -236,8 +239,7 @@
       hideLabs(); boxes = [];
       var fs = G.phone ? 12 : 13;
       boxes.push([px - 14, py - 56, px + 14, py + 18]);   // the hiker and its knob
-      // knob tag lives in the layer; keep its likely spot free (below the knob)
-      boxes.push([px - 34, py + 6, px + 34, py + 30]);
+      tagBox(Hk, [px, py]);
       putLab('n1', 'ca2-sname is-fp', 'f′', G.L + 6, G.s1t + 15, 'start'); boxes.push([G.L + 4, G.s1t + 2, G.L + 22, G.s1t + 18]);
       putLab('n2', 'ca2-sname is-fpp', 'f″', G.L + 6, G.s2t + 15, 'start'); boxes.push([G.L + 4, G.s2t + 2, G.L + 22, G.s2t + 18]);
       // sign words in each visited stretch
@@ -274,8 +276,9 @@
       } else if(f){
         cause.set([{ t: 'f″ changes ' + (f.from > 0 ? '+ to −' : '− to +') + ' at x = ' + xs(f.x), role: 'fpp' }, { t: (f.from > 0 ? 'bowl to cap' : 'cap to bowl') + ': inflection point', role: 'f' }]);
       } else {
-        var m = c.fp(x), k = c.fpp(x);
-        cause.set([{ t: "f′(" + num(x, 2) + ') = ' + num(m, 2), role: 'fp' }, { t: m > 0 ? 'uphill: f increasing' : m < 0 ? 'downhill: f decreasing' : 'level', role: 'f' }, { t: 'f″ ' + (k > 0 ? '> 0: concave up' : k < 0 ? '< 0: concave down' : '= 0'), role: 'fpp' }]);
+        // the numbers are those of the x shown (to 0.01, under a third of a pixel from the drawn one)
+        var xr = rnd(x, 2), m = c.fp(xr), k = c.fpp(xr);
+        cause.set([{ t: "f′(" + num(xr, 2) + ') = ' + num(m, 2), role: 'fp' }, { t: m > 0 ? 'uphill: f increasing' : m < 0 ? 'downhill: f decreasing' : 'level', role: 'f' }, { t: 'f″ ' + (k > 0 ? '> 0: concave up' : k < 0 ? '< 0: concave down' : '= 0'), role: 'fpp' }]);
       }
       svg.setAttribute('aria-label', 'The graph of f drawn as a road with a hiker at ' + lead + '; under it the signs of f′ and f″ where the hiker has walked. ' + cause.text());
     }
@@ -320,7 +323,7 @@
           o.push('<path fill="url(#' + id + '-wat)" d="M' + r[0] + ' ' + r[1] + 'V' + (r[1] + r[3]) + 'H' + rvx + 'Q' + (rvx + 5) + ' ' + (r[1] + r[3] * 0.75) + ' ' + rvx + ' ' + (r[1] + r[3] / 2) + 'T' + rvx + ' ' + r[1] + 'Z" class="ca2-river"/>');
           for(var i2 = 0; i2 < 9; i2++){ var wy2 = r[1] + 24 + i2 * (r[3] - 48) / 8, wx2 = r[0] + 8 + (i2 % 2) * (rvx - r[0] - 34) / 2; o.push('<path class="ca2-ripple" d="M' + wx2.toFixed(1) + ' ' + wy2.toFixed(1) + 'q6 -4 12 0t12 0"/>'); }
         }
-        for(var t = 0; t < 40; t++){ var gx = (G.fv ? G.bank : r[0]) + 10 + ((t * 73) % Math.max(10, (G.fv ? r[0] + r[2] - G.bank : r[2]) - 20)), gy = (G.fv ? r[1] : G.bank) + 14 + ((t * 41) % Math.max(10, (G.fv ? r[3] : r[1] + r[3] - G.bank) - 24)); o.push('<path class="ca2-tuft" d="M' + gx + ' ' + gy + 'l-2 -6M' + gx + ' ' + gy + 'l0 -7M' + gx + ' ' + gy + 'l2 -6"/>'); }
+        for(var t = 0; t < 40; t++){ var gx = (G.fv ? G.bank : r[0]) + 10 + ((t * 73) % Math.max(10, (G.fv ? r[0] + r[2] - G.bank : r[2]) - 20)), gy = (G.fv ? r[1] : G.bank) + 14 + ((t * 137 + (t % 7) * 29) % Math.max(10, (G.fv ? r[3] : r[1] + r[3] - G.bank) - 24)); o.push('<path class="ca2-tuft" d="M' + gx + ' ' + gy + 'l-2 -6M' + gx + ' ' + gy + 'l0 -7M' + gx + ' ' + gy + 'l2 -6"/>'); }
       } else if(s.id === 'box'){
         o.push('<rect x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '" class="ca2-table" rx="14"/>');
       } else {
@@ -331,7 +334,7 @@
       var gr = G.gr, x0 = G.gL, x1 = G.gR, y0 = G.gT, y1 = G.gB;
       o.push('<rect class="ca2-paper" x="' + gr[0] + '" y="' + gr[1] + '" width="' + gr[2] + '" height="' + gr[3] + '" rx="12"/>');
       var xt = P.ticks(G.ga, G.gb, G.phone ? 5 : 6), yt = P.ticks(G.glo, G.ghi, 4);
-      yt.forEach(function(v){ if(v < G.glo || v > G.ghi) return; var y = G.gy(v); o.push('<line class="ca2-grid" x1="' + x0 + '" x2="' + x1 + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/><text class="ca2-tick" x="' + (x0 - 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + esc(big(v)) + '</text>'); });
+      yt.forEach(function(v){ if(v < G.glo || v > G.ghi || (Math.abs(v) < 1e-9 && G.ga === 0)) return; var y = G.gy(v); o.push('<line class="ca2-grid" x1="' + x0 + '" x2="' + x1 + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/><text class="ca2-tick" x="' + (x0 - 6) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + esc(big(v)) + '</text>'); });
       xt.forEach(function(v){ if(v < G.ga - 1e-9 || v > G.gb + 1e-9) return; var x = G.gx(v); o.push('<line class="ca2-tk" x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + y1 + '" y2="' + (y1 + 5) + '"/><text class="ca2-tick" x="' + x.toFixed(1) + '" y="' + (y1 + 18) + '" text-anchor="middle">' + esc(num(v, 2)) + '</text>'); });
       o.push('<line class="ca2-axis" x1="' + x0 + '" x2="' + x1 + '" y1="' + y1 + '" y2="' + y1 + '"/><line class="ca2-axis" x1="' + x0 + '" x2="' + x0 + '" y1="' + y0 + '" y2="' + y1 + '"/>');
       var d = '', n = 200; for(var j = 0; j <= n; j++){ var xx = G.ga + (G.gb - G.ga) * j / n, yy = s.obj(xx); if(!isFinite(yy)) continue; d += (d ? 'L' : 'M') + G.gx(xx).toFixed(1) + ' ' + G.gy(yy).toFixed(1); }
@@ -415,6 +418,7 @@
       S.tan.setAttribute('class', 'ca2-tan ' + (Math.abs(m) < tol0() ? 'is-zero' : m > 0 ? 'is-up' : 'is-down'));
       at(S.drop, { x1: gx.toFixed(1), x2: gx.toFixed(1), y1: gy.toFixed(1), y2: B.gB });
       at(S.pt, { cx: gx.toFixed(1), cy: gy.toFixed(1) });
+      Hb.place();
       placeBestLabels(s, x);
       wordsBest();
     }
@@ -425,7 +429,7 @@
       hideLabs(); boxes = [];
       var fs = G.phone ? 12 : 13, r = G.sc, area = [r[0] + 4, r[1] + 4, r[0] + r[2] - 4, r[1] + r[3] - 4], ka = S.knobAt;
       boxes.push([ka[0] - 18, ka[1] - 18, ka[0] + 18, ka[1] + 18]);
-      boxes.push([ka[0] - 40, ka[1] + 14, ka[0] + 40, ka[1] + 40]);   // the knob's tag
+      tagBox(Hb, ka);
       var val = s.obj(x), O = s.sym + ' = ' + big(val) + ' ' + s.ounit;
       if(s.id === 'box'){
         var bg = boxGeo();
@@ -437,13 +441,13 @@
         var fb = S.fb, F2 = function(a, b, an){ return G.fv ? [b, a, an] : [a, b, an]; };
         tryPut('river', 'is-river', 'river', G.fv ? [[r[0] + 8, r[1] + 22, 'start']] : [[r[0] + 30, r[1] + 22, 'start']], fs, area);
         tryPut('x', 'is-x', 'x', G.fv ? [[(fb.y0 + fb.yb) / 2, fb.l - 10], [(fb.y0 + fb.yb) / 2, fb.rr + 20]] : [[fb.l - 8, (fb.y0 + fb.yb) / 2 + 4, 'end'], [fb.l + 10, (fb.y0 + fb.yb) / 2 + 4, 'start']], fs, area);
-        tryPut('len', 'is-ink', num(s.P - 2 * x, 0) + ' m', G.fv ? [[fb.yb + 10, fb.mid + 44, 'start'], [fb.yb + 10, fb.mid - 40, 'start'], [fb.yb - 8, fb.mid + 44, 'end']] : [[fb.mid + 50, fb.yb + 20], [fb.mid - 50, fb.yb + 20], [fb.mid, fb.yb - 10]], fs, area);
-        tryPut('val', 'is-obj', O, G.fv ? [[(fb.y0 + fb.yb) / 2, fb.mid + 5], [fb.yb + 10, fb.mid + 70, 'start'], [(fb.y0 + fb.yb) / 2, fb.rr + 24]] : [[fb.mid, (fb.y0 + fb.yb) / 2 + 5], [fb.mid, fb.yb + 40]], fs + 1, area);
+        tryPut('len', 'is-ink', num(s.P - 2 * x, 0) + ' m', [[fb.mid + 64, fb.yb + 54], [fb.mid - 64, fb.yb + 54], [fb.l + 8, fb.yb + 20, 'start'], [fb.rr - 8, fb.yb + 20, 'end'], [fb.mid, fb.yb - 10]], fs, area);
+        tryPut('val', 'is-obj', O, [[fb.mid, (fb.y0 + fb.yb) / 2 + 5], [fb.mid, fb.yb + 62], [r[0] + r[2] - 10, r[1] + r[3] - 12, 'end'], [r[0] + 10, r[1] + r[3] - 12, 'start']], fs + 1, area);
       } else {
         var cn = S.can, h = 355 / (Math.PI * x * x);
         tryPut('h', 'is-x', 'h = ' + num(h, 2) + ' cm', [[cn.cx - cn.rad - 10, (cn.top + cn.baseY) / 2 + 4, 'end'], [cn.cx + cn.rad + 12, (cn.top + cn.baseY) / 2 + 4, 'start']], fs, area);
-        tryPut('val', 'is-obj', O, [[cn.cx, cn.baseY + 20], [cn.cx + cn.rad + 12, cn.baseY - 8, 'start']], fs + 1, area);
-        if(atBest()) tryPut('h2r', 'is-ink', 'h = 2r', [[cn.cx + cn.rad + 12, cn.top + 18, 'start'], [cn.cx, cn.top - 16]], fs, area);
+        tryPut('val', 'is-obj', O, [[cn.cx, cn.baseY + 20], [cn.cx + cn.rad + 12, cn.baseY - 8, 'start'], [r[0] + r[2] - 10, r[1] + 22, 'end']], fs + 1, area);
+        if(atBest()) tryPut('h2r', 'is-ink', 'h = 2r', [[cn.cx + cn.rad + 12, cn.top + 52, 'start'], [cn.cx - cn.rad - 10, cn.top + 10, 'end'], [cn.cx, cn.top - 36]], fs, area);
       }
       tryPut('gpt', 'is-obj', big(val), [[G.gx(x) + 10, G.gy(val) - 10, 'start'], [G.gx(x) - 10, G.gy(val) - 10, 'end']], fs, [G.gr[0] + 4, G.gr[1] + 26, G.gr[0] + G.gr[2] - 4, G.gB]);
       tryPut('gx', 'is-x', s.var + ' (' + s.unit + ')', [[G.gR, G.gB - 6, 'end']], fs, [G.gr[0], G.gr[1], G.gr[0] + G.gr[2], G.gB]);
@@ -475,7 +479,7 @@
       },
       valuetext: function(){ return cause.text(); },
       tag: function(){ return 'x = ' + (xNear(st.xd) ? xs(xNear(st.xd).x) : num(st.xd, 2)); },
-      tagSide: function(){ return 'down'; }, chipSide: function(){ return 'left'; },
+      tagSide: function(){ return 'down'; }, chipSide: function(){ return 'left'; }, bounds: function(){ return G ? [4, 4, G.W - 4, G.H - 4] : null; },
       onStart: function(){ userActs(); player.stop(); },
       onInput: function(v){ st.x = v; glide('xd', v); tourDid('drag'); },
       onEnd: function(){ refLater(); } };
@@ -495,7 +499,7 @@
       keys: function(v, k, big){ var s = scn(), d = s.step * (big ? 10 : (s.id === 'can' ? 5 : 1)), to = /Right|Up/.test(k) ? v + d : /Left|Down/.test(k) ? v - d : k === 'Home' ? s.dom[0] : k === 'End' ? s.dom[1] : null; if(to == null) return null; if((v < s.best && to > s.best) || (v > s.best && to < s.best)) to = s.best; return Math.max(s.dom[0], Math.min(s.dom[1], +to.toFixed(4))); },
       valuetext: function(){ return cause.text(); },
       tag: function(){ var s = scn(); return s.var + ' = ' + num(st.qd, s.id === 'can' ? 2 : s.step < 1 ? 2 : 0) + ' ' + s.unit; },
-      chipSide: function(){ return 'up'; },
+      tagSide: function(){ return 'down'; }, chipSide: function(){ return scn().id === 'box' ? 'right' : 'up'; }, bounds: function(){ return G ? [4, 4, G.W - 4, G.H - 4] : null; },
       onStart: function(){ userActs(); player.stop(); },
       onInput: function(v){ st.q = v; glide('qd', v); tourDid('drag'); },
       onEnd: function(){ refLater(); } };
@@ -524,7 +528,7 @@
     function stopTweens(){ tw = []; if(raf){ cancelAnimationFrame(raf); raf = 0; } }
     function draw(){
       if(!G) return;
-      if(st.tab === 'read'){ drawRead(); Hk.place(); } else { drawBest(); Hb.place(); }
+      if(st.tab === 'read') drawRead(); else drawBest();
       if(cue.active()) cue.place();
     }
     // a tap on the road (tab 1) or the scene (tab 2) brings the knob there and drags on
