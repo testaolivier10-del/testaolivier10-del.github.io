@@ -68,3 +68,4 @@ Batch 3 (owner said go, 2026-12-17): budget 6,000,000 agent tokens, stop line 5,
 | 2026-12-17 | arrow pusher targeted recheck (PASS; resumed, counted in full) | 333,434 | 1,615,398 |
 | 2026-12-17 | ochem lean builder: acid base and spectroscopy (2 tools; resumed after restart) | 603,942 | 2,219,340 |
 | 2026-12-18 | ochem acid base + spectroscopy review (BLOCK: 7 content and link items) | 288,612 | 2,507,952 |
+| 2026-12-18 | AP Stats lean builder: distribution areas, probability trees, regression lab (3 tools; resumed) | 587,958 | 3,095,910 |
