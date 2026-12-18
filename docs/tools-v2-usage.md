@@ -75,3 +75,4 @@ Batch 3 (owner said go, 2026-12-17): budget 6,000,000 agent tokens, stop line 5,
 | 2026-12-18 | ochem lean recheck (2 text items, fixed by me) | 325,826 | 5,054,411 |
 | 2026-12-18 | AP Stats lean review fixes (builder, resumed; counted in full) | 634,979 | 5,689,390 |
 | 2026-12-18 | AP Physics lean builder: free body diagrams, projectile lab, energy bar charts (3 tools; resumed) | 605,840 | 6,295,230 |
+| 2026-12-18 | AP Calc lean review (BLOCK: 5 must fixes; carried to batch 4) | 339,707 | 6,634,937 |
