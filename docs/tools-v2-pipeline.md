@@ -150,7 +150,7 @@ Carried to batch 3 (batch 2 past its stop line): independent review plus ochem a
 ## Carried to batch 4 (batch 3 ended 2026-12-18 at about 6.3M counted)
 
 Integrated in batch 3 (not yet live): ochem acid base and spectroscopy; AP Stats distribution areas, probability trees, regression lab; arrow pusher depth; NREMT depth; Bio, APES, Psych depth. Live since 2026-12-17 (PR #269): the batch 1 and 2 work.
-- AP Calc rule drills, curve analyzer, related rates (`claude/tools-v2-calc-lean1` 8f73895c9): review running at the end of batch 3; apply its result (fix round by a fresh agent, then integrate).
+- AP Calc rule drills, curve analyzer, related rates (`claude/tools-v2-calc-lean1` 8f73895c9): review BLOCK (5 must fixes: incdec merged interval graded wrong, rule named before step 1, can keyboard stuck at best radius, Walk across starts mid-domain, Explore numbers rounded inconsistently); notes in docs/tools-v2-reviews/calc-lean1-review-2026-12-18.md; fix round by a fresh agent, recheck fixes 1, 2, 5, then integrate.
 - AP Physics free body diagrams, projectile lab, energy bar charts (`claude/tools-v2-phys-lean1` fa74c5872): built, one lean review needed (plus check-tool-use, which the builder did not run).
 - Shared ApChemMath.sig half-rounding; HuG FRQ coach depth (authoring pass); tangent tracer label crossing.
 - Next new tools: plans in docs/tools-v2-plans/, most-used first, lean process.
