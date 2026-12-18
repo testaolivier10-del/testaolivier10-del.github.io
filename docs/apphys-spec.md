@@ -265,6 +265,13 @@ Owner to confirm (needs-author `tools-premium`).
     scene). Brief: `docs/tools-v2-phys-free-body-diagrams-brief.md`; open points: `docs/apphys-needs-author.md`
     "free-body-diagrams-v2".
 
+18. (2026-12-17, tools v2) **Projectile lab rebuilt to the tools v2 standard.** `"kit2": true` on projectile-lab;
+    Explore is three tabs: Launch (the launch velocity arrow is the handle; the flight drawn at once as images at equal
+    times with the ball's shadows on the ground and on a wall), Drop and throw, Moving cart (Seen from Ground or Cart,
+    1D relative velocity only); a time bar and Watch it. Test yourself (the drill) and the model are unchanged; pools
+    of 492 to 18634 different launches per kind. Brief: `docs/tools-v2-phys-projectile-lab-brief.md`; open points:
+    `docs/apphys-needs-author.md` "projectile-lab-v2".
+
 ## 8. Open items for the owner
 
 - **Launch checklist: done 2026-10-13.** Migration `2026-10f-apphys.sql` applied in Supabase (live function

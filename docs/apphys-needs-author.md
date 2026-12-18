@@ -226,3 +226,12 @@ Tools v2 rebuild (`docs/tools-v2-phys-free-body-diagrams-brief.md`, 2026-12-17).
   hand ("?" says so). Acceptable, or misleading?
 - Test yourself now names other objects in some problems (a textbook on the table, a paint bucket on the rope, a
   suitcase on a ramp, a puck on a spring) while the picture stays the generic shape. Acceptable?
+
+## projectile-lab-v2: the rebuilt projectile lab (open, review)
+
+Tools v2 rebuild (`docs/tools-v2-phys-projectile-lab-brief.md`, 2026-12-17). For a physics teacher to confirm:
+- The velocity arrows share one scale per picture, chosen so the landing velocity fits; a fast or high launch draws
+  shorter arrows. Fair, or should the scale stay fixed (and arrows run off the picture)?
+- Explore uses g = 9.8 m/s² only; the drill keeps 10 m/s² where its context says. Fine?
+- The ball's "shadow" on the wall is a projection drawn as a dark dot at the ball's height. Clear enough, or call it
+  something else (a marker)?

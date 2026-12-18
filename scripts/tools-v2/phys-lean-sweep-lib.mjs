@@ -40,7 +40,7 @@ export async function start(argv) {
     await page.route('**/assets/premium.js', r => r.fulfill({ body: PREMIUM, contentType: 'application/javascript' }));
     await page.addInitScript(o2 => { try { if (o2.dark) localStorage.setItem('nremt_theme', 'dark'); if (!o2.cue) o2.cues.forEach(k => localStorage.setItem('tk2c:' + k, '1')); } catch (e) {} }, { dark: DARK, cue: !!o.cue, cues: o.cues || [] });
     await page.goto(BASE + o.path, { waitUntil: 'load' });
-    if (o.ready) await page.waitForSelector(o.ready, { timeout: 15000 });
+    if (o.ready) await page.waitForSelector(o.ready, { timeout: 15000 }).catch(e => { console.log('page errors: ' + errs.join(' | ')); throw e; });
     await page.waitForTimeout(500);
     if (DARK && !(await page.evaluate(() => document.documentElement.getAttribute('data-theme') === 'dark'))) errs.push('the page is not dark in a dark run');
     return { page, errs, ctx };

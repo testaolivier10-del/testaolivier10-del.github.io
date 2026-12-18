@@ -83,3 +83,31 @@ test('projectile-lab: planted slips get their own feedback', () => {
   const t = q.steps.find(s => s.key === 't');
   assert.match(M.diagnose(t.cell, t.cell.answer / 2).why || '', /time to the top|factor of 2/);
 });
+
+/* Depth (tools v2, docs/tools-v2-phys-projectile-lab-brief.md): every kind of problem is drawn from hundreds of
+   different launches (angles, heights, speeds, carts), never the same few; counted over 3000 seeds. */
+test('projectile-lab: every kind has a deep pool of different launches', () => {
+  for (const ctx of data.contexts) {
+    const seen = new Set();
+    for (let s = 1; s <= 3000; s++) seen.add(JSON.stringify(model.generate(M.rng(s), ctx).values));
+    assert.ok(seen.size >= 300, `${ctx.id} has only ${seen.size} different launches`);
+  }
+});
+/* What Explore draws: images at equal times, so the ground shadows step evenly and the wall shadows' gaps grow by
+   g Δt²; the cart's ball stays above the cart; a dropped and a thrown ball stay level. */
+test('projectile-lab: the strobe the Explore picture draws is at equal times', () => {
+  for (const [v, angle, h] of [[18, 35, 15], [30, 85, 40], [20, -30, 30], [5, 45, 0], [30, 0, 40]]) {
+    const L = model.launch({ v, angle, h, g: 9.8 }), sb = model.strobe(L, 12);
+    assert.ok(sb.ts.length >= 2 && sb.ts.length <= 13, `${sb.ts.length} images`);
+    const P = sb.ts.map(t => L.at(t));
+    for (let i = 1; i < P.length; i++) assert.ok(near(P[i].x - P[i - 1].x, L.vx * sb.dt, 1e-9));
+    for (let i = 2; i < P.length; i++) assert.ok(near((P[i].y - P[i - 1].y) - (P[i - 1].y - P[i - 2].y), -9.8 * sb.dt * sb.dt, 1e-9));
+    assert.ok(Math.abs(L.at(L.T).y) < 1e-9, 'lands at y = 0');
+  }
+  const C = model.cartLaunch({ u: 4, w: 8, g: 9.8 });
+  for (let t = 0; t <= C.T; t += 0.1) assert.ok(near(C.ground(t).x, C.ground(t).cart, 1e-12));
+  assert.ok(Math.abs(C.ground(C.T).y) < 1e-9);
+  const A = model.launch({ v: 0, angle: 0, h: 20, g: 9.8 }), B = model.launch({ v: 12, angle: 0, h: 20, g: 9.8 });
+  assert.ok(near(A.T, B.T, 1e-12));
+  for (let t = 0; t <= A.T; t += 0.1) assert.ok(near(A.at(t).y, B.at(t).y, 1e-12));
+});
