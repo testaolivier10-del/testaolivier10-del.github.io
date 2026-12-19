@@ -86,3 +86,4 @@ Batch 4 (owner said continue, 2026-12-19): budget 6,000,000 agent tokens, stop l
 | 2026-12-18 | AP Calculus AB fix round | 371,043 | 842,080 |
 | 2026-12-18 | AP Calculus AB targeted recheck | 222,979 | 1,065,059 |
 | 2026-12-18 | AP Precalculus lean builder (3 tools) | 613,288 | 1,678,347 |
+| 2026-12-19 | AP Precalculus review | 325,243 | 2,003,590 |
