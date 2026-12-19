@@ -76,3 +76,28 @@ test('exp-log-lab: a planted wrong key is caught', () => {
     assert.ok(check({ ...d, contexts: d.contexts.filter(c => c.kind === 'table') }, map).some(e => /next value/.test(e)));
   } finally { model.generate = real; }
 });
+
+/* Tools v2 depth (docs/tools-v2-pcalc-exp-log-lab-brief.md): every kind is a generated pool, the two new kinds
+   (forms, equations) included, and their keys solve their own equations. */
+test('exp-log-lab: every kind has a deep pool; forms and equations are exact', () => {
+  const { M: MM, model: ELm } = runtime('exp-log-lab');
+  const MIN = { table: 1000, model: 1000, inverse: 300, rules: 500, semilog: 150, forms: 1000, equations: 1000 };
+  for (const kind of ELm.KINDS) {
+    const seen = new Set();
+    for (let i = 1; i <= 6000; i++) seen.add(JSON.stringify(ELm.generate(MM.rng(i * 7919 + 11), { id: kind, kind, topic: 't' }, kind).values));
+    assert.ok(seen.size >= (MIN[kind] || 100), `${kind}: ${seen.size} different problems, expected at least ${MIN[kind]}`);
+  }
+  const variants = new Set();
+  for (let i = 1; i <= 600; i++) {
+    const f = ELm.generate(MM.rng(i * 13), { id: 'forms', kind: 'forms', topic: 't' }, 'forms'), v = f.values, S = Object.fromEntries(f.steps.map(s => [s.key, s]));
+    assert.ok(Math.abs(S.eval.cell.answer - Math.log(v.c ** v.q) / Math.log(v.c ** v.p)) < 1e-12);
+    assert.ok(Math.abs(S.solve.cell.answer - v.b ** v.j2) < 1e-12);
+    assert.ok(S.form.options[S.form.correct].includes('\\log_{' + v.b + '}'));
+    const e = ELm.generate(MM.rng(i * 17), { id: 'equations', kind: 'equations', topic: 't' }, 'equations'), w = e.values, x = e.steps.find(s => s.key === 'x').cell.answer;
+    variants.add(w.v);
+    if (w.v === 'same') assert.ok(Math.abs((w.c ** w.e1) ** (x + w.u) - (w.c ** w.e2) ** (x + w.w)) < 1e-6 * Math.max(1, (w.c ** w.e1) ** (x + w.u)));
+    else if (w.v === 'iso') assert.ok(Math.abs(w.a * w.b ** x + w.k - w.C) < 1e-9);
+    else { assert.ok(x + w.h > 0); assert.ok(Math.abs(Math.log(x + w.h) / Math.log(w.b) + w.k - w.m) < 1e-9); }
+  }
+  assert.deepEqual([...variants].sort(), ['iso', 'log', 'same']);
+});

@@ -245,6 +245,12 @@ one rubric line per point and full-credit samples (the AI grader hook only when 
     measured points turning green, Run the clock. Test yourself unchanged (its pools were already deep; now tested).
     Premium as before.
 
+23. (2026-12-18, tools v2 lean batch) **Exponential and log lab rebuilt on the kit** (`docs/tools-v2-pcalc-exp-log-lab-brief.md`):
+    four tabs gated by their topics as before (jars of coins for adding against multiplying, tracing paper folded along
+    y = x, a slide rule for the log rules, Straighten for semi-log plots). Test yourself gained the kinds `forms`
+    (topic `logarithmic-expressions`) and `equations` (topic `exp-log-equations`); inverse and rules pools widened.
+    Premium as before.
+
 ## 9. Open items for the owner
 
 - Confirm the identity (decision 8), the free tier (decision 6) and free trainers (section 6), now live.
