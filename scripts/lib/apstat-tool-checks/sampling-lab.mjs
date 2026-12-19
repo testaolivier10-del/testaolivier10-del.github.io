@@ -119,7 +119,7 @@ export function check(data, map) {
         if (!c.stratN.includes(n)) errs.push(`${w}: stratified procedure size ${n}`);
         const al = largestRemainder(sz, n);
         sz.forEach((z, h) => { const e = n * z / c.N; if (Math.abs(e - Math.floor(e) - 0.5) < 1e-9) errs.push(`${w}: stratified procedure share ${e} is halfway`); if (Math.abs(al[h] - e) > 0.5) errs.push(`${w}: allocation ${al[h]} is not ${e} rounded`); });
-        check({ split: `by ${c.strata.by}:`, share: `${al[0]} ${c.strata.groups[0].name}`, combine: `${n} ${c.units} in all` });
+        check({ split: c.strata.by === c.strata.word ? `${/(s|sh|ch|x)$/.test(c.strata.word) ? c.strata.word + 'es' : c.strata.word + 's'}:` : `by ${c.strata.by}:`, share: `${al[0]} ${c.strata.groups[0].name}`, combine: `${n} ${c.units} in all` });
         if (al.reduce((a, b) => a + b, 0) !== n) errs.push(`${w}: allocation does not add to ${n}`);
       } else if (m === 'cluster') {
         const n = +(/cluster sample of (\d+) /.exec(plain) || [])[1], k = n / c.clusters.size;

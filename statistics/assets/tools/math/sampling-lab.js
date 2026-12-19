@@ -29,6 +29,8 @@
    Every random choice comes from the seeded generator, so a problem code
    gives the same problem on every device and the validator regenerates it. */
 (function(){
+  function plw(w){ return /(s|sh|ch|x)$/.test(w) ? w + 'es' : w + 's'; }
+  function art(a, w){ return /^[aeiou]/i.test(w) ? a + 'n' : a; }
   'use strict';
   var M = window.ApStatMath;
   if(!M) return;
@@ -225,7 +227,7 @@
     var text = '<p>' + ctx.lead + ' ' + describe(ctx, method, r, nums) + '</p>';
     var WHY = {
       srs: 'Every possible group of ' + n + ' ' + ctx.units + ' had the same chance to be the sample: the numbers were chosen at random from the whole list.',
-      strat: 'The ' + ctx.units + ' were split into ' + ctx.strata.word + 's first' + (ctx.strata.by === ctx.strata.word ? '' : ' (by ' + ctx.strata.by + ')') + ', and a separate random sample was taken from every ' + ctx.strata.word + '.',
+      strat: 'The ' + ctx.units + ' were split into ' + plw(ctx.strata.word) + ' first' + (ctx.strata.by === ctx.strata.word ? '' : ' (by ' + ctx.strata.by + ')') + ', and a separate random sample was taken from every ' + ctx.strata.word + '.',
       cluster: 'Whole ' + ctx.clusters.many + ' were chosen at random, and everyone in a chosen ' + ctx.clusters.one + ' is in the sample.',
       sys: 'One random start, then every ' + (nums.k ? ord(nums.k) : 'k-th') + ' ' + ctx.unit + ' on the list: a systematic random sample.',
       conv: 'The ' + ctx.units + ' were the easiest to reach. Nothing random chose them, so this is a convenience sample.',
@@ -303,27 +305,27 @@
     var names = list(gs.map(function(g){ return g.name; })), parts = list(gs.map(function(g, k){ return al[k] + ' ' + g.name; }));
     var steps = [
       choiceStep('split', 'Step 1: <b>split</b> the population.', '2.B', [
-        { t: 'Split the ' + fN(ctx.N) + ' ' + U + ' into ' + w + 's by ' + ctx.strata.by + ': ' + names + '.', ok: true, why: 'The strata come first: groups that differ in the thing measured (' + ctx.strata.why + ').' },
+        { t: 'Split the ' + fN(ctx.N) + ' ' + U + ' into ' + plw(w) + (ctx.strata.by === w ? '' : ' by ' + ctx.strata.by) + ': ' + names + '.', ok: true, why: 'The strata come first: groups that differ in the thing measured (' + ctx.strata.why + ').' },
         { t: 'Split the ' + fN(ctx.N) + ' ' + U + ' into the ' + ctx.clusters.count + ' ' + ctx.clusters.many + '.', ok: false, why: 'Those are clusters. A stratified sample splits by ' + ctx.strata.by + ' and samples inside every group.' },
-        { t: 'Choose ' + n + ' ' + U + ' at random from the whole list.', ok: false, why: 'That is a simple random sample. A stratified sample splits into ' + w + 's first.' },
-        { t: 'Split the ' + U + ' into ' + w + 's after the sample is chosen.', ok: false, why: 'The split comes before sampling, so every ' + w + ' gets its own random sample.' }
+        { t: 'Choose ' + n + ' ' + U + ' at random from the whole list.', ok: false, why: 'That is a simple random sample. A stratified sample splits into ' + plw(w) + ' first.' },
+        { t: 'Split the ' + U + ' into ' + plw(w) + ' after the sample is chosen.', ok: false, why: 'The split comes before sampling, so every ' + w + ' gets its own random sample.' }
       ], r),
       choiceStep('share', 'Step 2: how many from each ' + w + '?', '3.C', [
         { t: parts + ', in proportion to size (' + n + ' in all).', ok: true, why: 'Each ' + w + ' gets its share: ' + n + ' × its size ÷ ' + fN(ctx.N) + '.' },
-        { t: 'About ' + eq + ' from each ' + w + '.', ok: false, why: 'An equal split is not in proportion: the ' + w + 's are different sizes.' },
+        { t: 'About ' + eq + ' from each ' + w + '.', ok: false, why: 'An equal split is not in proportion: the ' + plw(w) + ' are different sizes.' },
         { t: n + ' from each ' + w + '.', ok: false, why: 'That gives ' + (n * gs.length) + ' in all, not ' + n + '. Split the ' + n + ' in proportion.' },
-        { t: 'All ' + n + ' from the largest ' + w + '.', ok: false, why: 'Then the other ' + w + 's are left out. Every ' + w + ' gets its share.' }
+        { t: 'All ' + n + ' from the largest ' + w + '.', ok: false, why: 'Then the other ' + plw(w) + ' are left out. Every ' + w + ' gets its share.' }
       ], r, { fixed: false }),
       choiceStep('within', 'Step 3: choose <b>within</b> each ' + w + '.', '2.B', [
         { t: 'Label the ' + U + ' in each ' + w + ', and use a random number generator to choose that many different labels there.', ok: true, why: 'Inside every ' + w + ' the sample is a simple random sample.' },
         { t: 'Take the first ' + U + ' on each ' + w + "'s list.", ok: false, why: 'Not random inside the ' + w + '. Each ' + w + ' needs its own random sample.' },
-        { t: 'Take every ' + ctx.unit + ' in one ' + w + ' chosen at random.', ok: false, why: 'Taking a whole group is cluster sampling, and the other ' + w + 's would be left out.' },
+        { t: 'Take every ' + ctx.unit + ' in one ' + w + ' chosen at random.', ok: false, why: 'Taking a whole group is cluster sampling, and the other ' + plw(w) + ' would be left out.' },
         { t: 'Choose the ' + U + ' that seem typical of each ' + w + '.', ok: false, why: 'Choosing by judgment is not random. Use a random number generator inside each ' + w + '.' }
       ], r),
       choiceStep('combine', 'Step 4: the <b>sample</b>.', '2.B', [
         { t: 'Put the ' + parts + ' together: ' + n + ' ' + U + ' in all.', ok: true, why: 'The stratified sample is all the ' + w + ' samples together.' },
-        { t: 'Keep only the sample from the largest ' + w + '.', ok: false, why: 'Then the other ' + w + 's are not represented. Combine them all.' },
-        { t: 'Average the ' + w + 's and report one ' + ctx.unit + ' from each.', ok: false, why: 'The sample is the ' + n + ' ' + U + ', not one from each ' + w + '.' },
+        { t: 'Keep only the sample from the largest ' + w + '.', ok: false, why: 'Then the other ' + plw(w) + ' are not represented. Combine them all.' },
+        { t: 'Average the ' + plw(w) + ' and report one ' + ctx.unit + ' from each.', ok: false, why: 'The sample is the ' + n + ' ' + U + ', not one from each ' + w + '.' },
         { t: 'Draw a new simple random sample of ' + n + ' from the whole list.', ok: false, why: 'That throws the strata away. The sample is the ' + w + ' samples put together.' }
       ], r)
     ];
@@ -350,7 +352,7 @@
       choiceStep('repeats', 'Step 3: what about <b>repeats</b>, and when to stop?', '2.B', [
         { t: 'Ignore repeated numbers and stop at ' + m + ' different ' + C.many + '.', ok: true, why: m + ' ' + C.many + ' of ' + C.size + ' give the ' + n + ' ' + U + ' wanted: ' + n + ' ÷ ' + C.size + ' = ' + m + '.' },
         { t: 'Stop at ' + n + ' different ' + C.many + '.', ok: false, why: n + ' is the number of ' + U + '. Each ' + C.one + ' brings ' + C.size + ', so ' + n + ' ÷ ' + C.size + ' = ' + m + ' ' + C.many + '.' },
-        { t: 'Keep a repeated number; that ' + C.one + ' counts twice.', ok: false, why: 'A ' + C.one + ' cannot be in the sample twice. Skip repeats.' },
+        { t: 'Keep a repeated number; that ' + C.one + ' counts twice.', ok: false, why: '' + art('A', C.one) + ' ' + C.one + ' cannot be in the sample twice. Skip repeats.' },
         { t: 'Stop at ' + C.count + ' ' + C.many + '.', ok: false, why: 'All ' + C.count + ' would be a census, not a sample.' }
       ], r),
       choiceStep('take', 'Step 4: who in a chosen ' + C.one + ' is in the sample?', '2.A', [
@@ -378,7 +380,7 @@
         { t: 'A random integer from 1 to ' + k + ' gives the first ' + ctx.unit + '.', ok: true, why: 'The start is random within the first ' + k + ' labels, so every ' + ctx.unit + ' has a 1 in ' + k + ' chance.' },
         { t: 'Always start with the first ' + ctx.unit + ' on the list.', ok: false, why: 'A fixed start leaves nothing random.' },
         { t: 'A random integer from 1 to ' + fN(ctx.N) + '.', ok: false, why: 'A start past ' + k + ' runs off the end of the list before ' + n + ' ' + U + ' are reached (unless you wrap around to the top).' },
-        { t: 'The ' + ctx.who + ' picks a ' + ctx.unit + ' that seems typical.', ok: false, why: 'Choosing by judgment is not random. Use a random integer from 1 to ' + k + '.' }
+        { t: 'The ' + ctx.who + ' picks ' + art('a', ctx.unit) + ' ' + ctx.unit + ' that seems typical.', ok: false, why: 'Choosing by judgment is not random. Use a random integer from 1 to ' + k + '.' }
       ], r),
       choiceStep('every', 'Step 3: <b>select</b> the sample.', '2.B', [
         { t: 'Take the start, then every ' + ord(k) + ' ' + ctx.unit + ' after it, until there are ' + n + '.', ok: true, why: 'For example, start ' + ex + ': labels ' + ex + ', ' + (ex + k) + ', ' + (ex + 2 * k) + ' and so on, up to ' + (ex + (n - 1) * k) + '.' },
@@ -412,9 +414,9 @@
       { t: 'Use a random number generator to produce integers from 0 to ' + fN(N) + '.', ok: false, why: 'There is no ' + ctx.unit + ' 0. The range must match the labels, 1 to ' + fN(N) + '.' }
     ];
     var repOpts = [
-      { t: 'Ignore any repeated number and keep generating.', ok: true, why: 'Sampling is without replacement: a ' + ctx.unit + ' cannot be in the sample twice.' },
+      { t: 'Ignore any repeated number and keep generating.', ok: true, why: 'Sampling is without replacement: ' + art('a', ctx.unit) + ' ' + ctx.unit + ' cannot be in the sample twice.' },
       { t: 'Keep a repeated number; that ' + ctx.unit + ' counts twice.', ok: false, why: 'Then the sample could have fewer than ' + n + ' different ' + U + '. Skip repeats.' },
-      { t: 'If a number repeats, take the ' + ctx.unit + ' with the next label instead.', ok: false, why: 'Then a ' + ctx.unit + ' just after an already chosen one gets two chances, so not every group of ' + n + ' is equally likely. Skip the repeat and keep generating.' },
+      { t: 'If a number repeats, take the ' + ctx.unit + ' with the next label instead.', ok: false, why: 'Then ' + art('a', ctx.unit) + ' ' + ctx.unit + ' just after an already chosen one gets two chances, so not every group of ' + n + ' is equally likely. Skip the repeat and keep generating.' },
       { t: 'Repeats cannot happen, so no rule is needed.', ok: false, why: 'A generator can give the same integer twice. Say what you do when it does.' }
     ];
     var selOpts = [
