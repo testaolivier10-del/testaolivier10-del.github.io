@@ -166,3 +166,8 @@ Integrated in batch 3 (not yet live): ochem acid base and spectroscopy; AP Stats
 - AP Physics free body diagrams, projectile lab, energy bar charts (`claude/tools-v2-phys-lean1` fa74c5872): built, one lean review needed (plus check-tool-use, which the builder did not run).
 - Shared ApChemMath.sig half-rounding; HuG FRQ coach depth (authoring pass); tangent tracer label crossing.
 - Next new tools: plans in docs/tools-v2-plans/, most-used first, lean process.
+
+## Release 4 (2026-12-19)
+
+Live via PR #270 (owner OK in chat 2026-12-19): ochem acid base and spectroscopy; AP Stats distribution areas, probability trees, regression lab; AP Physics free body diagrams, projectile lab, energy bar charts; AP Calc rule drills, curve analyzer, related rates; AP Precalc unit circle, sinusoid builder, exp and log lab; AP Chem titration curve reader, periodic trends and PES, particle diagrams; arrow pusher, NREMT and Bio depth. 69 of 145 tools live.
+Open: Chem radius set differs from the notes and two questions (needs-author trends-explore item 5); tangent tracer label; shadow scene "tip =" label; unit circle repeat skipping (shared drill); ApChemMath.sig halves; HuG FRQ coach depth.
