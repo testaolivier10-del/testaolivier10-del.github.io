@@ -97,6 +97,14 @@ async function runSweep(w) {
   await page.click('.fb2-seg .fb2-segb[data-m="20"]'); await page.waitForTimeout(200); await ck('20 kg, push 300 N', '1-load20-fast');
   await until(page, () => document.querySelector('.fb2').__fb.st.push.letgo > 0, null, 15000); await page.waitForTimeout(150);
   await ck('the worker let go', '1-letgo');
+  // after the crate comes to rest with no push, a tap on the knob (no value change) must not bring back the last
+  // sliding line: at rest, static friction 0, net 0 (review fix, 2026-12-18)
+  await until(page, () => !document.querySelector('.fb2').__fb.st.push.slide, null, 15000); await page.waitForTimeout(200);
+  { const b = await page.locator('.fb2 .tk2-handle .tk2-knob').boundingBox();
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await page.mouse.up(); await page.waitForTimeout(150);
+    const r = await page.evaluate(() => { const c = document.querySelector('.fb2 .tk2-cause'); return { t: c.innerText.replace(/\s+/g, ' '), res: c.getAttribute('data-res'), take: c.classList.contains('is-take'), v: document.querySelector('.fb2').__fb.st.push.v, P: document.querySelector('.fb2').__fb.st.push.shown }; });
+    checks++; if (r.take || r.res !== 'rest' || !/friction 0 N/.test(r.t) || !/net 0/.test(r.t) || !/at rest/.test(r.t) || r.v !== 0) fails.push(`${w}: at rest after a knob tap the cause line reads "${r.t}" (res ${r.res}, push ${r.P}, v ${r.v})`);
+    await ck('at rest after a knob tap', '1-rest-tap'); }
   await page.click('.fb2-again'); await page.waitForTimeout(400); await ck('start over');
   // Draw it
   await page.click('.tk2-tab[data-v=draw]'); await page.waitForTimeout(450); await ck('draw landing', '2-landing');

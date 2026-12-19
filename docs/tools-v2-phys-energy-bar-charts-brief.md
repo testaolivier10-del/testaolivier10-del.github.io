@@ -85,9 +85,19 @@ temperature), the CED's heat exclusion.
 6. Depth: objects and vehicles named per problem (see above).
 
 ## Known limits (for the review)
-- On a phone the Spring tab's world (12 m wide) draws the block and spring small (about 12 px); the numbers and tubes
-  are clear, the picture is small. A camera that follows the block would fix it.
+- Fixed 2026-12-18 (was: on a phone the Spring tab drew the block about 12 px): see Review fixes.
 
 ## Checks (2026-12-17)
 Sweep, all ten widths light and dark: 26 states, 233 checks per width, 0 failures. `--frames` at 390 and 1440: about
 1840 and 3050 frames, 0 failures. `node --test scripts/test/apphys-tool-energy-bar-charts.test.mjs`: 12 pass.
+
+## Review fixes (2026-12-18)
+- Spring tab on a phone: a camera about 3.6 m wide (`camOn()` and `fitView()` in `energy-bar-charts.js`). While the
+  spring is squeezed it frames the wall, the spring and the block, and it holds still while you drag (the block stays
+  left of the follow point); once the block runs past that point the camera follows it along the floor and up the ramp.
+  At 390 the block is now about 40 px wide. Wider screens keep the whole world.
+- Objects only with masses they can have (`WHO_FIT`): no 3 kg puck (puck up to 1 kg, brick from 1.5 kg); power: box up
+  to 60 kg, bucket of sand up to 30 kg, bag of cement up to 45 kg, "stack of tiles" (was "pallet of tiles") up to 80 kg,
+  crate any mass.
+- "an" before 8, 80, 11, 18, 11000 (an 8.0 kg, an 11000 kg city bus); a cart rolls up the ramp, never slides.
+Checks after the fixes: `node --test scripts/test/apphys-*.test.mjs` 166 pass; content check 0 failing; `build-apphys.mjs --check` clean; the three sweeps at 390 and 1440, light and dark, 0 failures.

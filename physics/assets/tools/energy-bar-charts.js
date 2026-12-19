@@ -171,8 +171,18 @@
       else if(t === 'friction') b = { x0: -0.6, x1: 3 / Math.tan(35 * Math.PI / 180) + 11, y0: -0.5, y1: 4.2 };
       else b = { x0: -3.2, x1: 3.2, y0: -0.6, y1: 12.2 };
       var sc = G.sc, pad = 14, top = 46, ppm = Math.min((sc.w - 2 * pad) / (b.x1 - b.x0), (sc.h - top - pad) / (b.y1 - b.y0));
+      if(camOn()){
+        /* phones, Spring tab: a camera about 3.6 m wide. While the spring is squeezed it frames the wall, the spring
+           and the block (the block sits left of the follow point, so the frame holds still while you drag); once the
+           block runs past that point the camera follows it along the floor and up the ramp. */
+        var Wz = 3.6, zp = (sc.w - 2 * pad) / Wz, Hz = (sc.h - top - pad) / zp, q = st.now || st.s0, bp = E.at(st.run.path, (q ? q.s : 0) + 0.2);
+        var x0 = cl(bp.x - Wz * 0.4, b.x0, b.x1 - Wz), y0 = Math.max(b.y0, Math.min(bp.y - Hz * 0.3, b.y1 - Hz));
+        view = { ppm: zp, ox: sc.x + pad - x0 * zp, oy: sc.y + sc.h - pad + y0 * zp, b: b, cam: true };
+        return;
+      }
       view = { ppm: ppm, ox: sc.x + (sc.w - (b.x1 - b.x0) * ppm) / 2 - b.x0 * ppm, oy: sc.y + sc.h - pad + b.y0 * ppm, b: b };
     }
+    function camOn(){ return st.tab === 'spring' && G && G.ph && !!st.run; }
     function X(x){ return view.ox + x * view.ppm; }
     function Y(y){ return view.oy - y * view.ppm; }
     function toW(px, py){ return [(px - view.ox) / view.ppm, (view.oy - py) / view.ppm]; }
@@ -190,6 +200,13 @@
       svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
       svg.querySelector('defs').innerHTML = defs();
       fitView();
+      paintBg();
+      var tb = g.tb;
+      gT.innerHTML = '<rect class="eb2-panel" x="' + tb.x + '" y="' + tb.y + '" width="' + tb.w + '" height="' + tb.h + '"/>';
+      gW.innerHTML = '';
+    }
+    function paintBg(){
+      var sc = G.sc;
       var bg = '<rect x="' + sc.x + '" y="' + sc.y + '" width="' + sc.w + '" height="' + sc.h + '" fill="url(#eb2-sky)"/>';
       var gy = Y(0);
       if(st.tab === 'skate'){
@@ -199,11 +216,8 @@
         for(var i = 0; i < 18; i++){ var bx = sc.x + sc.w * i / 18, bh = sc.h * (0.08 + 0.1 * ((i * 41) % 7) / 6); cityP += ' L' + n1(bx) + ' ' + n1(gy - bh) + ' L' + n1(bx + sc.w / 18) + ' ' + n1(gy - bh); }
         bg += '<path class="eb2-city" d="' + cityP + ' L' + (sc.x + sc.w) + ' ' + n1(gy) + ' Z"/>';
       }
-      bg += '<rect class="eb2-ground" x="' + sc.x + '" y="' + n1(gy) + '" width="' + sc.w + '" height="' + n1(sc.y + sc.h - gy) + '"/>';
+      if(gy < sc.y + sc.h) bg += '<rect class="eb2-ground" x="' + sc.x + '" y="' + n1(gy) + '" width="' + sc.w + '" height="' + n1(sc.y + sc.h - gy) + '"/>';
       gBg.innerHTML = bg;
-      var tb = g.tb;
-      gT.innerHTML = '<rect class="eb2-panel" x="' + tb.x + '" y="' + tb.y + '" width="' + tb.w + '" height="' + tb.h + '"/>';
-      gW.innerHTML = '';
     }
     function sceneSkate(s){
       var P = st.run.path, pts = trackPts(P), out = '';
@@ -293,6 +307,7 @@
     /* ---------------------------------------------------------------- paint */
     function paint(){
       if(!G || !st.run) return;
+      if(camOn()){ var o = view && view.ox + ',' + view.oy; fitView(); if(view.ox + ',' + view.oy !== o) paintBg(); }
       placeControls();
       var s = st.now;
       gW.innerHTML = st.tab === 'skate' ? sceneSkate(s) : st.tab === 'spring' ? sceneSpring(s) : st.tab === 'friction' ? sceneFriction(s) : sceneLift(s);

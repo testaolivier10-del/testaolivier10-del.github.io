@@ -87,3 +87,10 @@ cause line's numbers the drawn launch's.
 ## Checks (2026-12-17)
 Sweep, all ten widths light and dark: 31 states, 292 checks per width, 0 failures. `--frames` at 390 and 1440: 1306
 and 1422 frames, 0 failures. `node --test scripts/test/apphys-tool-projectile-lab.test.mjs`: 10 pass.
+
+## Review fixes (2026-12-18)
+- Upward launches: the takeaway now says "The ground shadow never changes speed; the wall shadow slows going up and
+  speeds up coming down."; the tour step says the wall shadow's steps shrink going up and grow coming down; "?" says
+  the wall shadows close up on the way up and spread out on the way down.
+- The picture's spoken title says "an 8.0 meter cliff" (and an 11, an 18) where it should.
+Checks after the fixes: `node --test scripts/test/apphys-*.test.mjs` 166 pass; content check 0 failing; `build-apphys.mjs --check` clean; the three sweeps at 390 and 1440, light and dark, 0 failures.

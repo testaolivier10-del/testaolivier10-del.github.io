@@ -121,3 +121,16 @@ rope, a box shaped load on a ramp or a spring); the agents never change, so labe
 - Sweep, all ten widths light and dark: 24 states and about 233 checks per width, 0 failures. `--frames` at 390
   and 1440: about 3900 and 3000 frames, 0 failures.
 - `node --test scripts/test/apphys-tool-free-body-diagrams.test.mjs`: 10 pass.
+
+## Review fixes (2026-12-18)
+Review: `/home/claude/review-phys-lean1/REVIEW.md` (one must fix, should fixes in the same pass).
+- Must fix: Push the crate's cause line no longer goes stale after the crate comes to rest. The knob's `onStart` now clears
+  the cache and repaints after `cause.take(null)`, and `take()` clears the cache. The sweep taps the knob after the
+  worker lets go and the crate stops, and checks the line reads static friction 0 N, net 0, at rest (it failed on the old code).
+- Draw it, a force drawn twice: "Earth pulls only once", "the rope pulls only once", "the floor pushes only once",
+  "the worker pushes only once", "friction acts only once" (the verb follows the agent).
+- Test yourself: each object is named only when the problem's mass fits it (`NOUN_FIT` in the math file: no 4.0 kg
+  novel or cookbook; "stack of books" added for 2 to 4 kg; a puck up to 1 kg, a brick from 1.5 kg).
+- "an" before a number said with a vowel sound (an 8.0 kg, an 80 kg, an 11 m, an 18 N) in every problem text, step and
+  solution line; a cart rolls, never slides.
+Checks after the fixes: `node --test scripts/test/apphys-*.test.mjs` 166 pass; content check 0 failing; `build-apphys.mjs --check` clean; the three sweeps at 390 and 1440, light and dark, 0 failures.

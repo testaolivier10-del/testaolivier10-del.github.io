@@ -329,7 +329,7 @@
         { s: 'ground shadow: even steps', x: g.wall + 6, y: g.gy + 24, cls: 'is-gsh', avoid: av },
         { s: 'wall shadow', x: g.wall + 4, y: 18, cls: 'is-wsh', avoid: av }
       ]);
-      title.textContent = 'Launch at ' + f1(s.v) + ' meters per second, ' + s.ang + ' degrees, from a ' + f1(s.h) + ' meter cliff. In the air ' + f1(L.T) + ' seconds, lands ' + f1(L.R) + ' meters out. ' + imgs.length + ' images every ' + sb.dt + ' seconds.';
+      title.textContent = 'Launch at ' + f1(s.v) + ' meters per second, ' + s.ang + ' degrees, from ' + (/^(8|1[18](\.|$))/.test(f1(s.h)) ? 'an ' : 'a ') + f1(s.h) + ' meter cliff. In the air ' + f1(L.T) + ' seconds, lands ' + f1(L.R) + ' meters out. ' + imgs.length + ' images every ' + sb.dt + ' seconds.';
     }
     function paintDrop(){
       var g = G, d = st.drop, L = flight(), sb = strobeOf(L.T), t = st.f * L.T, vs = vsOf(), x0 = g.x0, y0 = Y(d.h), out = '';
@@ -360,7 +360,7 @@
         { s: 'cliff ' + f1(d.h) + ' m', x: g.wall + 4, y: Math.max(y0 + 22, g.gy - 10), cls: 'is-cliff', avoid: av },
         { s: sub('v', 'x') + ' ' + f1(b1.vx) + ' m/s', x: bx + b1.vx * vs + 6, y: by + 4, cls: 'is-vx', avoid: av }
       ]);
-      title.textContent = 'Two balls leave a ' + f1(d.h) + ' meter cliff together: one dropped, one thrown sideways at ' + f1(d.u) + ' meters per second. Both land after ' + F(L.T, 2) + ' seconds; the thrown one ' + f1(L.B.R) + ' meters out.';
+      title.textContent = 'Two balls leave ' + (/^(8|1[18](\.|$))/.test(f1(d.h)) ? 'an ' : 'a ') + f1(d.h) + ' meter cliff together: one dropped, one thrown sideways at ' + f1(d.u) + ' meters per second. Both land after ' + F(L.T, 2) + ' seconds; the thrown one ' + f1(L.B.R) + ' meters out.';
     }
     function paintCart(){
       var g = G, c = st.cart, L = flight(), sb = strobeOf(L.T), t = st.f * L.T, vs = g.vs, out = '', cv = c.view === 'cart';
@@ -497,7 +497,7 @@
     function stopWatch(){ if(st.watch){ st.watch = null; } watchB.textContent = 'Watch it'; watchB.disabled = false; }
     function watchEnded(){
       watchB.textContent = 'Watch it'; watchB.disabled = false;
-      var tk = { launch: 'The ground shadow never speeds up; only the falling one does.', drop: 'Sideways speed does not change the fall: both land together.', cart: 'The ball keeps the cart’s sideways speed, so it lands back in the cart.' }[st.tab];
+      var tk = { launch: 'The ground shadow never changes speed; the wall shadow slows going up and speeds up coming down.', drop: 'Sideways speed does not change the fall: both land together.', cart: 'The ball keeps the cart’s sideways speed, so it lands back in the cart.' }[st.tab];
       if(kit) cause.take(tk);
       say(tk);
     }
@@ -538,7 +538,7 @@
       '<h3 class="ls-title-l">' + esc(data.howItWorksTitle || 'How it works') + '</h3><div class="pl2-howit">' + (data.howItWorks || '') + '</div>' +
       '<h3 class="ls-title-l">How this picture is drawn</h3><ul class="pl2-list">' +
       '<li>No air resistance; g = 9.8 m/s² downward (the equations sheet). x = v<sub>x</sub>t and y = h + v<sub>y0</sub>t − ½gt² from the launch point; the time in the air solves y = 0.</li>' +
-      '<li>The images of the ball are at equal times (the step is said under the picture’s title for screen readers and set so there are about twelve). Their shadows on the ground are evenly spaced, because v<sub>x</sub> never changes; their shadows on the wall spread out on the way down, because v<sub>y</sub> changes by 9.8 m/s every second.</li>' +
+      '<li>The images of the ball are at equal times (the step is said under the picture’s title for screen readers and set so there are about twelve). Their shadows on the ground are evenly spaced, because v<sub>x</sub> never changes; their shadows on the wall close up on the way up and spread out on the way down, because v<sub>y</sub> changes by 9.8 m/s every second.</li>' +
       '<li>The arrows on the ball are its velocity v and its two parts v<sub>x</sub> and v<sub>y</sub>, all to one scale; the launch arrow at the muzzle is the launch velocity to the same scale.</li>' +
       '<li>Moving cart: velocities add in one dimension only (the AP® Physics 1 scope): seen from the ground, the ball’s sideways velocity is the cart’s. Seen from the cart, it is zero.</li>' +
       '<li>The picture zooms out to keep the whole flight in view; the numbers are the same at any zoom.</li></ul>' +
@@ -562,7 +562,7 @@
       var kr = function(sel){ var e = layer.el.querySelector(sel) || box.querySelector(sel) || stage.querySelector(sel); return e ? e.getBoundingClientRect() : box.getBoundingClientRect(); };
       tours.launch = K.tour({ key: 'apphys-pl-launch', label: 'Show me how', steps: [
         { id: 'aim', text: 'Drag the tip of the launch arrow: its direction aims, its length is the speed.', target: function(){ return kr('.tk2-handle:not(.is-quiet) .tk2-knob'); } },
-        { id: 'time', text: 'Slide the time bar: the ground shadow moves in even steps, the wall shadow in growing ones.', target: function(){ return kr('.tk2-prog'); } },
+        { id: 'time', text: 'Slide the time bar: the ground shadow moves in even steps; the wall shadow’s steps shrink going up and grow coming down.', target: function(){ return kr('.tk2-prog'); } },
         { id: 'cliff', text: 'Drag the cliff’s top to launch from higher up.', target: function(){ return kr('.tk2-handle.is-quiet .tk2-knob'); } }] });
       tours.drop = K.tour({ key: 'apphys-pl-drop', label: 'Show me how', steps: [
         { id: 'aim', text: 'Drag the arrow to throw one ball faster sideways. The other is dropped.', target: function(){ return kr('.tk2-handle:not(.is-quiet) .tk2-knob'); } },

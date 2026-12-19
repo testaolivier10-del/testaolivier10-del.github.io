@@ -519,8 +519,13 @@
         var why = { fric: st.draw.sit === 'rest' ? 'nothing tries to slide it' : 'no friction here', tension: 'no rope here', applied: st.draw.sit === 'rope' ? 'the rope pulls, not a push' : 'nobody pushes', normal: 'no surface pushes', grav: 'Earth always pulls' }[a.kind];
         return { a: KINDS.filter(function(x){ return x.k === a.kind; })[0].t, b: why, role: 'warn' };
       }
-      if(twin.length > 1 && twin[0] !== a) return { a: symHtml(real.sym) + ' twice?', b: 'one ' + real.agent + ' pushes once', role: 'warn' };
+      if(twin.length > 1 && twin[0] !== a) return { a: symHtml(real.sym) + ' twice?', b: twiceWhy(real), role: 'warn' };
       return { a: symHtml(real.sym), b: real.agent + ' on crate', role: ROLE[real.type] };
+    }
+    function twiceWhy(f){
+      if(f.type === 'fs' || f.type === 'fk') return 'friction acts only once';
+      var who = f.agent === 'Earth' ? 'Earth' : 'the ' + f.agent;
+      return who + ' ' + (f.type === 'grav' || f.type === 'tension' ? 'pulls' : 'pushes') + ' only once';
     }
     function drawGeo(a){ var r = a.ang * Math.PI / 180; return [G.D.x + Math.cos(r) * a.len, G.D.y - Math.sin(r) * a.len]; }
     function paintDraw(){
@@ -622,7 +627,7 @@
           dir: function(){ return 0; },
           keys: function(v, key, shift){ var d = shift ? 25 : 5; if(key === 'ArrowRight' || key === 'ArrowUp') return Math.min(PMAX, v + d); if(key === 'ArrowLeft' || key === 'ArrowDown') return Math.max(0, v - d); if(key === 'PageUp') return Math.min(PMAX, v + 50); if(key === 'PageDown') return Math.max(0, v - 50); if(key === 'Home') return 0; if(key === 'End') return PMAX; return undefined; },
           valuetext: function(v){ return 'push ' + v + ' newtons'; },
-          onStart: function(){ hideCue(true); tourDid('drag'); cause.take(null); },
+          onStart: function(){ hideCue(true); tourDid('drag'); cause.take(null); causeQ = ''; paintCause(); },
           onInput: function(v){ setPush(v); } });
         var seg = document.createElement('div'); seg.className = 'fb2-seg'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Crate load');
         seg.innerHTML = '<span class="fb2-seg-l" aria-hidden="true">Load</span>' + LOADS.map(function(m){ return '<button type="button" class="fb2-segb" data-m="' + m + '" aria-pressed="' + (m === st.push.m) + '" aria-label="Load the crate to ' + m + ' kilograms">' + m + ' kg</button>'; }).join('');
@@ -825,6 +830,7 @@
     }
     function take(){
       if(!kit || st.tab !== 'push') return;
+      causeQ = '';
       cause.take('Balanced forces: no change in motion. Unbalanced: it speeds up or slows down.');
       say('The crate stopped. Balanced forces mean no change in motion; unbalanced forces speed it up or slow it down.');
     }

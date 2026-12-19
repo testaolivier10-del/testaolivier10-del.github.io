@@ -200,9 +200,30 @@
   /* Depth (tools v2, docs/tools-v2-phys-free-body-diagrams-brief.md): the object a problem names. Only objects the
      problem's picture can stand for (a book on the table; a bucket on the rope; a box-shaped load on a ramp or a
      spring). The agents never change, so the grading and the labels stay the same. */
-  var NOUNS = { table: ['book', 'textbook', 'dictionary', 'cookbook', 'novel'], hang1: ['bucket', 'pail', 'paint bucket', 'sand bucket', 'mop bucket'],
+  var NOUNS = { table: ['book', 'textbook', 'dictionary', 'cookbook', 'novel', 'stack of books'], hang1: ['bucket', 'pail', 'paint bucket', 'sand bucket', 'mop bucket'],
     incline: ['block', 'box', 'crate', 'carton', 'toolbox', 'suitcase'], rough: ['block', 'box', 'crate', 'carton', 'toolbox', 'suitcase'],
     spring: ['block', 'cart', 'box', 'puck', 'brick'] };
+  /* Masses each object can have (kg); an object is only named when the problem's mass fits it. */
+  var NOUN_FIT = { novel: [0, 1.0], cookbook: [0, 2.0], book: [0, 2.5], textbook: [0.5, 3.0], dictionary: [1.0, 4.0], 'stack of books': [2.0, 99],
+    puck: [0, 1.0], brick: [1.5, 99] };
+  function nounFits(n, m){ var f = NOUN_FIT[n]; return !f || m == null || (m >= f[0] && m <= f[1]); }
+  /* "an" before a number said with a vowel sound: an 8.0 kg, an 80 kg, an 11 m, an 11000 kg, an 18 N. */
+  function anNum(d){ d = String(d).split('.')[0].replace(/,/g, ''); return d.charAt(0) === '8' || ((d.length === 2 || d.length === 5) && /^1[18]/.test(d)); }
+  function anFix(s){ return typeof s !== 'string' ? s : s.replace(/\b([Aa]) (\d[\d,]*(?:\.\d+)?)(?=[\s<])/g, function(all, a, n){ return anNum(n) ? (a === 'A' ? 'An ' : 'an ') + n : all; }); }
+  /* a cart rolls; it does not slide */
+  function rollFix(s){ return typeof s !== 'string' ? s : s.replace(/\bslides\b/g, 'rolls').replace(/\bsliding\b/g, 'rolling').replace(/\bslide\b/g, 'roll'); }
+  function fixAll(p, cart){
+    var f = function(s){ s = anFix(s); return cart ? rollFix(s) : s; };
+    p.text = f(p.text); p.solution = (p.solution || []).map(anFix);
+    if(cart) p.solution = p.solution.map(rollFix);
+    p.steps.forEach(function(x){
+      x.label = f(x.label);
+      if(Array.isArray(x.options)) x.options = x.options.map(anFix);
+      if(Array.isArray(x.why)) x.why = x.why.map(anFix); else x.why = anFix(x.why);
+      if(x.cell && x.cell.mistakes) x.cell.mistakes.forEach(function(m){ m.why = anFix(m.why); });
+    });
+    return p;
+  }
   function renoun(t, from, to){ return from === to || t == null ? t : String(t).replace(new RegExp('\\b' + from + '\\b', 'g'), to); }
   function solve(scene, p, g){
     var res = SOLVE[scene](p, g || M.C.g), o = SCENES[scene].obj;
@@ -694,7 +715,7 @@
     var sc = type && list.indexOf(type) > -1 ? type : r.pick(list);
     var g = M.g(ctx), G = GEN[sc](r, ctx, g), o0 = SCENES[sc].obj;
     // the object's name (its own random draw, after the problem's numbers: earlier picks are as before)
-    var o = NOUNS[sc] ? r.pick(NOUNS[sc]) : o0;
+    var o = NOUNS[sc] ? r.pick(NOUNS[sc].filter(function(n){ return nounFits(n, G.p.m); })) : o0;
     if(o !== o0){
       G.p.obj = o;
       var rn = function(t){ return renoun(t, o0, o); };
@@ -710,7 +731,7 @@
       { key: 'law', kind: 'choice', practice: '2.A', label: G.law.label, options: opts.map(function(x){ return x.t; }), correct: 0, why: opts.map(function(x){ return x.why; }) },
       { key: 'solve', kind: 'num', practice: '2.B', label: nm.label, cell: cell, unit: nm.unit }
     ];
-    return { ctx: ctx.id, topic: ctx.topic, type: sc, scene: sc, params: G.p, ask: G.ask || 'x', g: g, text: G.text, steps: steps, solution: G.sol, res: res };
+    return fixAll({ ctx: ctx.id, topic: ctx.topic, type: sc, scene: sc, params: G.p, ask: G.ask || 'x', g: g, text: G.text, steps: steps, solution: G.sol, res: res }, o === 'cart');
   }
 
   M.register('freeBodyDiagrams', {

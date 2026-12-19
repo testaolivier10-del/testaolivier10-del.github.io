@@ -557,8 +557,29 @@
     speed: { from: 'skater', to: ['skater', 'skateboarder', 'in-line skater', 'BMX rider', 'scooter rider'] },
     height: { from: 'block', to: ['block', 'puck', 'box', 'cart', 'brick'] },
     work: { from: 'crate', to: ['crate', 'sled', 'box', 'cart', 'toboggan'] },
-    power: { from: 'box', to: ['box', 'crate', 'bucket of sand', 'pallet of tiles', 'bag of cement'] }
+    power: { from: 'box', to: ['box', 'crate', 'bucket of sand', 'stack of tiles', 'bag of cement'] }
   };
+  /* Masses each object can have (kg); an object is only named when the problem's mass fits it (as VEH does). */
+  var WHO_FIT = { puck: [0, 1.0], brick: [1.5, 99], box: [0, 60], 'bucket of sand': [0, 30], 'stack of tiles': [0, 80], 'bag of cement': [0, 45] };
+  function whoFits(n, m){ var f = WHO_FIT[n]; return !f || m == null || (m >= f[0] && m <= f[1]); }
+  /* "an" before a number said with a vowel sound: an 8.0 kg, an 80 kg, an 11 m, an 11000 kg, an 18 N. */
+  function anNum(d){ d = String(d).split('.')[0].replace(/,/g, ''); return d.charAt(0) === '8' || ((d.length === 2 || d.length === 5) && /^1[18]/.test(d)); }
+  function anFix(s){ return typeof s !== 'string' ? s : s.replace(/\b([Aa]) (\d[\d,]*(?:\.\d+)?)(?=[\s<])/g, function(all, a, n){ return anNum(n) ? (a === 'A' ? 'An ' : 'an ') + n : all; }); }
+  /* a cart rolls; it does not slide */
+  function rollFix(s){ return typeof s !== 'string' ? s : s.replace(/\bslides\b/g, 'rolls').replace(/\bsliding\b/g, 'rolling').replace(/\bslide\b/g, 'roll'); }
+  function fixAll(p, cart){
+    var f = function(s){ s = anFix(s); return cart ? rollFix(s) : s; };
+    p.text = f(p.text); p.solution = (p.solution || []).map(anFix);
+    if(cart) p.solution = p.solution.map(rollFix);
+    p.steps.forEach(function(x){
+      x.label = f(x.label);
+      if(Array.isArray(x.options)) x.options = x.options.map(anFix);
+      if(Array.isArray(x.why)) x.why = x.why.map(anFix); else x.why = anFix(x.why);
+      if(x.cell && x.cell.mistakes) x.cell.mistakes.forEach(function(m){ m.why = anFix(m.why); });
+    });
+    return p;
+  }
+
   function renoun(x, from, to){
     if(from === to || x == null) return x;
     if(typeof x === 'string') return x.replace(new RegExp('\\b' + from + '\\b', 'g'), to).replace(/\bA ([aeiou])/g, 'An $1').replace(/\ba ([aeiou])(?=[a-z-]* )/g, 'an $1');
@@ -578,8 +599,8 @@
       var g = M.g(ctx), list = (ctx.types || TYPES).filter(function(t){ return GEN[t]; });
       var t = type && list.indexOf(type) > -1 ? type : r.pick(list);
       var p = GEN[t](r, ctx, g), w = WHO[t];
-      if(w){ var who = r.pick(w.to); if(who !== w.from){ p.text = renoun(p.text, w.from, who); p.steps = p.steps.map(function(x){ return renoun(x, w.from, who); }); p.solution = renoun(p.solution, w.from, who); } p.values.who = who; }
-      return p;
+      if(w){ var who = r.pick(w.to.filter(function(n){ return whoFits(n, p.values.m); })); if(who !== w.from){ p.text = renoun(p.text, w.from, who); p.steps = p.steps.map(function(x){ return renoun(x, w.from, who); }); p.solution = renoun(p.solution, w.from, who); } p.values.who = who; }
+      return fixAll(p, p.values.who === 'cart');
     }
   });
 })();
