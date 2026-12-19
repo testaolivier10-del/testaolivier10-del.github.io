@@ -41,13 +41,25 @@ export function recheck(p, c, w, errs) {
       p.steps.filter(s => /^n\d$/.test(s.key)).forEach((s, j) => { if (key(s) !== ORDER[i + 1 + j]) errs.push(`${w}: step ${s.key} key "${key(s)}" but the order gives ${ORDER[i + 1 + j]}`); });
       const who = stepOf(p, 'who');
       if (who) {
-        const last = Y.NORDER[i + 2], ex = { fix: 'Nitrogen-fixing bacteria', nitr: 'Nitrifying bacteria', denit: 'Denitrifying bacteria', assim: 'Plant roots' }[last];
+        const last = g.who || Y.NORDER[i + 2], ex = { fix: 'Nitrogen-fixing bacteria', nitr: 'Nitrifying bacteria', denit: 'Denitrifying bacteria', assim: 'Plant roots' }[last];
         if (key(who) !== ex) errs.push(`${w}: who key "${key(who)}" but ${last} is done by ${ex}`);
+        if (!who.label.includes(Y.proc('nitrogen', last).name.toLowerCase())) errs.push(`${w}: who asks about another process than ${last}`);
+      }
+      const form = stepOf(p, 'form');
+      if (form) {
+        const ex = { fix: 'Ammonium', nitr: 'Nitrate', assim: 'Proteins', ammon: 'Ammonium', denit: 'N₂', light: 'Nitrate' }[g.form];
+        if (!key(form).startsWith(ex)) errs.push(`${w}: form key "${key(form)}" after ${g.form}`);
       }
       break;
     }
     case 'reservoir': {
-      g.qs.forEach((qi, j) => { const q = Y.RES_Q[qi], s = stepOf(p, 'r' + (j + 1)); if (!q || key(s) !== q.options[0]) errs.push(`${w}: reservoir step ${j + 1} key is not the table's answer`); if (q && c.cycle && q.cycle !== c.cycle) errs.push(`${w}: a ${q.cycle} question in a ${c.cycle} context`); });
+      g.qs.forEach((qi, j) => {
+        const s = stepOf(p, 'r' + (j + 1));
+        if (qi && qi.gen === 'sink') { const ex = qi.inn > qi.out ? 'A carbon sink' : 'A carbon source'; if (!key(s).startsWith(ex) || qi.inn === qi.out) errs.push(`${w}: sink step keyed "${key(s)}" for ${qi.inn} in, ${qi.out} out`); return; }
+        if (qi && qi.gen === 'cmp') { const A = Y.res(qi.cycle, qi.a), B = Y.res(qi.cycle, qi.b), big = A.amount > B.amount ? A : B; if (key(s) !== big.name || Math.max(A.amount, B.amount) / Math.min(A.amount, B.amount) < 1.8) errs.push(`${w}: compare step keyed "${key(s)}" for ${A.id} vs ${B.id}`); if (qi.cycle !== c.cycle) errs.push(`${w}: a ${qi.cycle} comparison in a ${c.cycle} context`); return; }
+        const q = qi && qi.more != null ? Y.RES_MORE[qi.more] : Y.RES_Q[qi];
+        if (!q || key(s) !== q.options[0]) errs.push(`${w}: reservoir step ${j + 1} key is not the table's answer`); if (q && c.cycle && q.cycle !== c.cycle) errs.push(`${w}: a ${q.cycle} question in a ${c.cycle} context`); });
+      if (JSON.stringify(g.qs[0]) === JSON.stringify(g.qs[1])) errs.push(`${w}: the same reservoir question twice`);
       // the facts the reservoir questions rest on, checked against the model's amounts
       const R = id => Y.res('carbon', id).amount;
       if (!(R('rock') > R('ocean') && R('ocean') > R('soil') && R('soil') > R('atm'))) errs.push(`${w}: carbon reservoir sizes no longer match the questions`);
@@ -57,7 +69,16 @@ export function recheck(p, c, w, errs) {
     }
     case 'human': {
       const list = Y.HUMAN_Q[g.cycle];
-      g.qs.forEach((qi, j) => { const s = stepOf(p, 'h' + (j + 1)); if (key(s) !== list[qi].options[0]) errs.push(`${w}: human step ${j + 1} key is not the table's answer`); });
+      g.qs.forEach((qi, j) => {
+        const s = stepOf(p, 'h' + (j + 1));
+        if (qi && qi.gen === 'dir') {
+          // recompute the direction from the model's own run
+          const run = Y.simulate(qi.cycle, [qi.change], qi.years), a0 = run.pools[0][qi.res], a1 = run.pools[qi.years][qi.res], f = (a1 - a0) / a0;
+          const ex = f > 0.03 ? 'It grows' : f < -0.03 ? 'It shrinks' : Math.abs(f) < 0.005 ? 'It stays about the same' : null;
+          if (!ex || key(s) !== ex) errs.push(`${w}: direction step keyed "${key(s)}" for ${qi.change} on ${qi.res} (${f})`);
+          return;
+        }
+        if (key(s) !== list[qi].options[0]) errs.push(`${w}: human step ${j + 1} key is not the table's answer`); });
       if (g.qs[0] === g.qs[1]) errs.push(`${w}: the same question twice`);
       break;
     }

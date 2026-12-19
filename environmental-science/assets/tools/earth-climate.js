@@ -686,9 +686,9 @@
       var es = earthSide(0, 0, W, H, g.decl, g.lat, { hideAngle: !st.angle, small: phone, calm: true });
       inner = es.svg; label = 'Earth side-on with sunlight from the left: the sun is overhead at ' + E.latText(g.decl) + ', and the place is marked at ' + E.latText(g.lat) + (st.angle ? '; its noon sun is ' + f1(g.angle) + '° up.' : '.');
     } else if(g.kind === 'seasons'){
-      var day = g.month === 6 ? 196 : 15;
+      var day = [15, 46, 74, 105, 135, 166, 196, 227, 258, 288, 319, 349][g.month] || 15;
       inner = orbit(W / 2, H / 2 + 4, Math.min(W * 0.36, H * 0.58), day, phone) + txt(W / 2, 18, 'Seen from above the North Pole; the arrow is the axis tilt', 'ec-t ec-s ec-muted', 'middle');
-      label = 'Earth’s orbit seen from above, with Earth in ' + (g.month === 6 ? 'July' : 'January') + ' and its axis tilt drawn as an arrow that keeps its direction.';
+      label = 'Earth’s orbit seen from above, with Earth in ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][g.month] + ' and its axis tilt drawn as an arrow that keeps its direction.';
     } else if(g.kind === 'cells'){
       inner = windScene(W, H, g.lat, { noLabels: true, quiz: st });
       label = 'A globe and its three circulation cells on each side, with a balloon at ' + E.latText(g.lat) + (st.cell ? '; every cell, wind and belt now labeled.' : '; the labels appear as you answer.');

@@ -116,7 +116,7 @@
   ];
 
   /* --------------------------------------------------------- drills */
-  var SK = { setup: '6.B', answer: '6.C', year: '6.C', k: '5.B', phase: '5.B', why: '5.C', curve: '5.B', link: '1.A', rk: '1.A', trait: '1.B', read: '5.B' };
+  var SK = { setup: '6.B', answer: '6.C', year: '6.C', k: '5.B', phase: '5.B', why: '5.C', curve: '5.B', link: '1.A', rk: '1.A', trait: '1.B', read: '5.B', die: '5.B' };
   function step(key, label, o){ var s = { key: key, label: label, practice: SK[key] || '5.B' }; for(var k in o) s[k] = o[k]; return s; }
   function setupStep(answer, o){
     o = o || {};
@@ -228,9 +228,28 @@
   };
 
   /* Survivorship: match the species to its curve; never mix it up with r and K. */
+  /* A pool context (c.pool: species of one curve type, tools v2 depth) picks a species, and half the time shows a
+     field team's life table (survivors of 1,000 newborns at five ages, drawn around the type's shape) in place of
+     the description: then a first step reads how many died young. */
+  function lifeTable(r, type){
+    var ages = [0, 10, 25, 50, 75], x = { 0: 0, 10: 1, 25: 2.5, 50: 5, 75: 7.5 }, prev = 1000, out = [];
+    ages.forEach(function(a){
+      if(a === 0){ out.push(1000); return; }
+      var u = x[a], i = Math.floor(u), f = u - i, c = CURVES[type], v = Math.pow(10, Math.log10(c[i]) + (Math.log10(c[Math.min(10, i + 1)]) - Math.log10(c[i])) * f);
+      var j = v * (0.88 + 0.24 * r());
+      j = type === 'I' ? Math.min(995, Math.round(j / 5) * 5) : Math.max(1, Math.round(j));
+      if(j >= prev) j = prev - (type === 'I' ? 5 : 1);
+      prev = j; out.push(j);
+    });
+    return { ages: ages, n: out };
+  }
   GEN.survivorship = function(r, c){
+    var table = null;
+    if(c.pool){ var pk = c.pool[Math.floor(r() * c.pool.length)]; c = { id: c.id, topic: c.topic, curve: c.curve, species: pk.species, lead: pk.lead, why: pk.why }; if(r() < 0.5) table = lifeTable(r, c.curve); }
     var type = c.curve, info = CURVE_INFO[type], sp = c.species, others = ['I', 'II', 'III'].filter(function(x){ return x !== type; });
-    var text = '<p>' + c.lead + '</p><p>The graph shows the three survivorship curves (survivors out of 1,000, on a log scale, against age as a share of the longest life span).</p>';
+    var text = table ? '<p>A field team followed 1,000 newborn ' + sp + ' and counted how many were still alive at each age (age as a share of the longest life span).</p>' +
+      '<table class="bt-table pg-ltab"><caption>Survivors of 1,000 newborn ' + sp + '</caption><tr><th scope="row">Age</th>' + table.ages.map(function(a){ return '<td>' + a + '%</td>'; }).join('') + '</tr><tr><th scope="row">Alive</th>' + table.n.map(function(v){ return '<td>' + nf(v) + '</td>'; }).join('') + '</tr></table>'
+      : '<p>' + c.lead + '</p><p>The graph shows the three survivorship curves (survivors out of 1,000, on a log scale, against age as a share of the longest life span).</p>';
     var steps = [
       choice('curve', 'Which curve fits ' + sp + '?', [
         [info.name + ': ' + info.what, 'Right. ' + c.why],
@@ -249,11 +268,23 @@
     var byType = {}; byType[type] = [opts[0], whys[0]]; byType[others[0]] = [opts[1], whys[1]]; byType[others[1]] = [opts[2], whys[2]];
     steps[0].options = order.map(function(t){ return byType[t][0]; }); steps[0].why = order.map(function(t){ return byType[t][1]; }); steps[0].correct = order.indexOf(type);
     var sol = [sp.charAt(0).toUpperCase() + sp.slice(1) + ': ' + info.name + '. ' + c.why, 'Type I: late deaths (much care). Type II: a constant rate. Type III: early deaths (many offspring, little care).', 'Survivorship is about WHEN they die; r and K are about HOW they reproduce.'];
-    return { text: text, steps: steps, solution: sol, figure: { kind: 'surv', show: type }, given: { type: type, right: right } };
+    if(table){
+      var died = 1000 - table.n[1];
+      steps.unshift(numStep('die', 'How many of the 1,000 died before reaching 10% of the longest life span?', died, { d: 0, abs: 0.5, hint: 'Subtract the number alive at 10% from the 1,000 born.', mistakes: [{ value: table.n[1], why: 'That is how many were still alive at 10%. Subtract it from the 1,000 born.' }] }));
+      steps[1].why = steps[1].why.map(function(w, i){ return i === steps[1].correct ? 'Right. ' + died + ' of 1,000 died before 10% of the life span and ' + nf(table.n[3]) + ' were alive at 50%: ' + (type === 'I' ? 'deaths come late.' : type === 'II' ? 'about the same share is lost in each stretch of life.' : 'almost all die young.') : w; });
+      sol.unshift('Died before 10% of the life span: 1,000 − ' + nf(table.n[1]) + ' = ' + nf(died) + '.');
+    }
+    return { text: text, steps: steps, solution: sol, figure: { kind: 'surv', show: type }, given: { type: type, right: right, species: sp, table: table } };
   };
 
   /* r and K: classify a species from its traits. */
   GEN.rk = function(r, c){
+    if(c.pool){
+      // a pool context (tools v2 depth): one species, three or four of its traits in a fresh order
+      var pk = c.pool[Math.floor(r() * c.pool.length)], tr = pk.traits.slice(), n = Math.min(tr.length, 3 + Math.floor(r() * 2));
+      for(var i = tr.length - 1; i > 0; i--){ var j = Math.floor(r() * (i + 1)), tt = tr[i]; tr[i] = tr[j]; tr[j] = tt; }
+      c = { id: c.id, topic: c.topic, strategy: c.strategy, name: pk.name, lead: pk.lead, traits: tr.slice(0, n), why: pk.why };
+    }
     var isR = c.strategy === 'r', t = c.traits;
     var text = '<p>' + c.lead + '</p><ul class="pg-traits">' + t.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>';
     var steps = [
@@ -277,7 +308,7 @@
       ])
     ];
     var sol = [(isR ? 'r-selected' : 'K-selected') + ': ' + c.why, 'r-selected: many small offspring, early, little care, boom and crash, fast recovery. K-selected: few large offspring, late, much care, near K, slow recovery.'];
-    return { text: text, steps: steps, solution: sol, figure: { kind: 'traits', strategy: c.strategy, name: c.name }, given: { strategy: c.strategy } };
+    return { text: text, steps: steps, solution: sol, figure: { kind: 'traits', strategy: c.strategy, name: c.name }, given: { strategy: c.strategy, name: c.name, traits: t } };
   };
 
   function generate(r, ctx, type){

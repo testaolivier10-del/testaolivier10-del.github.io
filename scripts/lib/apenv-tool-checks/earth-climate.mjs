@@ -32,7 +32,7 @@ export function recheck(p, c, w, errs) {
     if (!want.test(dl)) bad(`day length key "${dl}"`);
     if (!/^(Less|The same)/.test(right(step(p, 'spread')))) bad('spread key');
   } else if (p.type === 'seasons') {
-    const nh = g.month === 6, summer = nh === (g.lat > 0);
+    const nh = g.month >= 5 && g.month <= 7, summer = nh === (g.lat > 0);
     if (summer !== g.summer) bad('season given');
     if (!right(step(p, 'season')).startsWith(summer ? 'Summer: this hemisphere is tilted toward' : 'Winter: this hemisphere is tilted away')) bad('season key');
     if (!/tilted 23\.5/.test(right(step(p, 'cause')))) bad('cause key must be the tilt');

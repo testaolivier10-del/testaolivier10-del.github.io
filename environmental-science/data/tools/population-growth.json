@@ -9,7 +9,8 @@
   "curve": "survivorship-curves",
   "link": "survivorship-curves",
   "rk": "r-k-selection",
-  "trait": "r-k-selection"
+  "trait": "r-k-selection",
+  "die": "survivorship-curves"
  },
  "contexts": [
   {
@@ -194,6 +195,126 @@
    "why": "Many eggs and no care: deaths are heaviest in the first weeks; adults survive well."
   },
   {
+   "id": "surv-type-1",
+   "topic": "survivorship-curves",
+   "types": [
+    "survivorship"
+   ],
+   "curve": "I",
+   "pool": [
+    {
+     "species": "Dall sheep",
+     "lead": "Dall sheep lambs stay close to their mothers on steep cliffs, and most sheep that get through their first year live past 9 years before deaths climb.",
+     "why": "Few deaths through most of life and many late: a Type I pattern."
+    },
+    {
+     "species": "chimpanzees",
+     "lead": "A chimpanzee mother raises one infant at a time and nurses it for about 4 years; many chimpanzees live past 30.",
+     "why": "One young at a time with years of care: most deaths come late in life."
+    },
+    {
+     "species": "Asian elephants",
+     "lead": "An Asian elephant calf is guarded by its mother and the other females of the herd for years, and most elephants that reach adulthood live past 40.",
+     "why": "One calf at a time with years of care: most survive to old age, then deaths rise."
+    },
+    {
+     "species": "mountain gorillas",
+     "lead": "A mountain gorilla mother carries and nurses one infant for 3 to 4 years, and the group protects it; gorillas can live 35 to 40 years in the wild.",
+     "why": "One young at a time and long care: deaths come mostly late in life."
+    },
+    {
+     "species": "humpback whales",
+     "lead": "A humpback whale has one calf every 2 to 3 years and nurses it for about a year; adults can live 50 years or more.",
+     "why": "Few, large young with long care: most deaths come late in life."
+    },
+    {
+     "species": "people in Japan",
+     "lead": "In Japan more than 99% of babies survive their first year, and life expectancy is about 84 years.",
+     "why": "Few children, much care and good health care: almost everyone lives to old age, then deaths rise."
+    }
+   ]
+  },
+  {
+   "id": "surv-type-2",
+   "topic": "survivorship-curves",
+   "types": [
+    "survivorship"
+   ],
+   "curve": "II",
+   "pool": [
+    {
+     "species": "American robins",
+     "lead": "Banding records show adult American robins die at about the same rate each year, to predators, weather and accidents, whatever their age.",
+     "why": "The same share dies each year at every age: a straight line on a log scale."
+    },
+    {
+     "species": "gray squirrels",
+     "lead": "Gray squirrels are taken by hawks, foxes, cars and disease at about the same rate at every age.",
+     "why": "Deaths do not depend much on age, so the same share dies each year: Type II."
+    },
+    {
+     "species": "hydras",
+     "lead": "A hydra does not age the way most animals do: its chance of dying stays about the same year after year.",
+     "why": "A constant chance of dying at every age: the straight Type II line."
+    },
+    {
+     "species": "song sparrows",
+     "lead": "Song sparrows lose about the same share of their numbers each year, young or old, mostly to predators and winter weather.",
+     "why": "The same share dies each year at every age: Type II."
+    },
+    {
+     "species": "a population of small lizards",
+     "lead": "In a population of small lizards, snakes and birds take young and old at about the same rate.",
+     "why": "Death comes from outside causes at a steady rate, whatever the age: Type II."
+    },
+    {
+     "species": "black-capped chickadees",
+     "lead": "Chickadees die from cold, predators and accidents at about the same yearly rate at every age.",
+     "why": "A steady death rate at every age: Type II."
+    }
+   ]
+  },
+  {
+   "id": "surv-type-3",
+   "topic": "survivorship-curves",
+   "types": [
+    "survivorship"
+   ],
+   "curve": "III",
+   "pool": [
+    {
+     "species": "Atlantic cod",
+     "lead": "A female cod releases millions of eggs that drift in the sea with no care; almost all are eaten, but a cod that reaches adulthood can live 20 years.",
+     "why": "Huge numbers of young and no care: almost all die young; the few survivors live long."
+    },
+    {
+     "species": "leopard frogs",
+     "lead": "A leopard frog lays thousands of eggs in a pond and leaves; most tadpoles are eaten or die when ponds dry, but adults may live several years.",
+     "why": "Many eggs and no care: deaths are heaviest at the start of life."
+    },
+    {
+     "species": "oak trees",
+     "lead": "An oak drops thousands of acorns; nearly all are eaten or never grow, but an oak that takes root can live for centuries.",
+     "why": "Huge numbers of seeds and early losses: the survivors live long. Type III."
+    },
+    {
+     "species": "dandelions",
+     "lead": "A dandelion releases hundreds of seeds on the wind; most never sprout or die as seedlings, but an established plant can live for years.",
+     "why": "Many seeds and early losses: Type III."
+    },
+    {
+     "species": "reef corals",
+     "lead": "A coral colony releases huge numbers of eggs and sperm in one night; almost all larvae are eaten or never settle, but a settled colony can live for decades.",
+     "why": "Almost all young die before they settle; the few that settle live long: Type III."
+    },
+    {
+     "species": "sea urchins",
+     "lead": "A sea urchin releases millions of eggs into the water; almost all larvae die, but an adult urchin can live many years.",
+     "why": "Huge numbers of young and no care: deaths come early. Type III."
+    }
+   ]
+  },
+  {
    "id": "rk-mice",
    "topic": "r-k-selection",
    "types": [
@@ -260,6 +381,184 @@
     "lives about 50 years"
    ],
    "why": "few, large young with long care and late breeding."
+  },
+  {
+   "id": "rk-r-more",
+   "topic": "r-k-selection",
+   "types": [
+    "rk"
+   ],
+   "strategy": "r",
+   "pool": [
+    {
+     "name": "House mouse",
+     "lead": "A small rodent:",
+     "traits": [
+      "breeds at about 6 weeks old",
+      "litters of 5 to 8 young, several times a year",
+      "young are weaned at about 3 weeks",
+      "lives about 1 to 2 years in the wild",
+      "numbers boom when food is plentiful"
+     ],
+     "why": "early breeding, large litters and little care."
+    },
+    {
+     "name": "German cockroach",
+     "lead": "A household insect:",
+     "traits": [
+      "each egg case holds 30 to 40 eggs",
+      "egg to adult in about 2 months",
+      "a female makes several egg cases in her life",
+      "the young get no care after they hatch",
+      "lives a few months"
+     ],
+     "why": "many young, fast development and no care."
+    },
+    {
+     "name": "Mosquito",
+     "lead": "A small flying insect:",
+     "traits": [
+      "lays 100 to 300 eggs at a time on water",
+      "egg to adult in about 1 to 2 weeks",
+      "the young get no care",
+      "adults live a few weeks"
+     ],
+     "why": "many eggs, very fast development and no care."
+    },
+    {
+     "name": "European rabbit",
+     "lead": "A small mammal (invasive in Australia):",
+     "traits": [
+      "breeds at 3 to 4 months old",
+      "several litters a year of 4 to 8 young",
+      "young leave the nest at about 3 weeks",
+      "most live less than 2 years in the wild",
+      "spread fast after being brought to new land"
+     ],
+     "why": "early breeding, many litters and fast spread."
+    },
+    {
+     "name": "Crabgrass",
+     "lead": "An annual weed:",
+     "traits": [
+      "grows from seed to seed in one season",
+      "one plant makes thousands of tiny seeds",
+      "the seeds get no care",
+      "quickly fills bare, disturbed soil"
+     ],
+     "why": "one short season, many small seeds and fast spread."
+    },
+    {
+     "name": "Aphid",
+     "lead": "A small sap-sucking insect:",
+     "traits": [
+      "females give birth without mating",
+      "a young aphid can reproduce in about a week",
+      "a colony can double in a few days",
+      "lives a few weeks"
+     ],
+     "why": "very early reproduction and huge numbers in a short time."
+    },
+    {
+     "name": "Zebra mussel",
+     "lead": "A small freshwater shellfish:",
+     "traits": [
+      "a female releases up to a million eggs a year",
+      "the larvae drift with no care",
+      "reaches breeding size within about a year",
+      "spreads quickly into new lakes and rivers"
+     ],
+     "why": "huge numbers of tiny young, no care and fast spread."
+    }
+   ]
+  },
+  {
+   "id": "rk-k-more",
+   "topic": "r-k-selection",
+   "types": [
+    "rk"
+   ],
+   "strategy": "K",
+   "pool": [
+    {
+     "name": "African elephant",
+     "lead": "A large land mammal:",
+     "traits": [
+      "first calf at about 10 to 12 years",
+      "one calf every 4 to 5 years",
+      "pregnancy lasts about 22 months",
+      "the herd cares for calves for years",
+      "can live 60 to 70 years"
+     ],
+     "why": "late breeding, one large young at a time and years of care."
+    },
+    {
+     "name": "Mountain gorilla",
+     "lead": "A great ape:",
+     "traits": [
+      "first birth at about 10 years",
+      "one infant every 4 years or so",
+      "the mother nurses for 3 to 4 years",
+      "lives 35 to 40 years in the wild"
+     ],
+     "why": "few young, long care and late breeding."
+    },
+    {
+     "name": "Bald eagle",
+     "lead": "A large bird of prey:",
+     "traits": [
+      "first breeds at about 5 years",
+      "lays 1 to 3 eggs a year",
+      "both parents feed the chicks for about 3 months",
+      "can live 20 years or more"
+     ],
+     "why": "late breeding, few eggs and months of care."
+    },
+    {
+     "name": "Grizzly bear",
+     "lead": "A large mammal:",
+     "traits": [
+      "first cubs at about 5 to 8 years",
+      "1 to 3 cubs every 3 years or so",
+      "cubs stay with their mother for 2 to 3 years",
+      "lives 20 to 25 years in the wild"
+     ],
+     "why": "late breeding, few young and long care."
+    },
+    {
+     "name": "Chimpanzee",
+     "lead": "A great ape:",
+     "traits": [
+      "first birth at about 13 years",
+      "one infant every 5 to 6 years",
+      "the mother nurses for about 4 years",
+      "can live 40 years or more"
+     ],
+     "why": "one young at a time, long care and late breeding."
+    },
+    {
+     "name": "California condor",
+     "lead": "A very large vulture:",
+     "traits": [
+      "first breeds at about 6 to 8 years",
+      "lays one egg every year or two",
+      "the parents care for the chick for about a year",
+      "can live 60 years"
+     ],
+     "why": "late breeding, one egg at a time and long care."
+    },
+    {
+     "name": "Orca",
+     "lead": "A large ocean predator:",
+     "traits": [
+      "first calf at about 12 to 15 years",
+      "one calf about every 5 years",
+      "the calf stays with its mother's group for life",
+      "females can live 80 years"
+     ],
+     "why": "late breeding, rare young and lifelong family care."
+    }
+   ]
   }
  ]
 }

@@ -109,12 +109,25 @@
     { name: 'Miami, Florida', lat: 26 }, { name: 'Cairo, Egypt', lat: 30 }, { name: 'Los Angeles, California', lat: 34 },
     { name: 'Denver, Colorado', lat: 40 }, { name: 'Minneapolis, Minnesota', lat: 45 }, { name: 'London, England', lat: 51 },
     { name: 'Anchorage, Alaska', lat: 61 }, { name: 'Sydney, Australia', lat: -34 }, { name: 'Buenos Aires, Argentina', lat: -35 },
-    { name: 'Lima, Peru', lat: -12 }, { name: 'Perth, Australia', lat: -32 }, { name: 'Wellington, New Zealand', lat: -41 }
+    { name: 'Lima, Peru', lat: -12 }, { name: 'Perth, Australia', lat: -32 }, { name: 'Wellington, New Zealand', lat: -41 },
+    // tools v2 depth: more places, latitudes rounded to the nearest degree
+    { name: 'Nairobi, Kenya', lat: -1 }, { name: 'Bogotá, Colombia', lat: 5 }, { name: 'Lagos, Nigeria', lat: 6 }, { name: 'Caracas, Venezuela', lat: 10 },
+    { name: 'Manila, Philippines', lat: 15 }, { name: 'Mexico City, Mexico', lat: 19 }, { name: 'Honolulu, Hawaii', lat: 21 }, { name: 'Hong Kong', lat: 22 },
+    { name: 'Havana, Cuba', lat: 23 }, { name: 'Riyadh, Saudi Arabia', lat: 25 }, { name: 'New Orleans, Louisiana', lat: 30 }, { name: 'Shanghai, China', lat: 31 },
+    { name: 'Tokyo, Japan', lat: 36 }, { name: 'Athens, Greece', lat: 38 }, { name: 'Washington, D.C.', lat: 39 }, { name: 'New York City', lat: 41 },
+    { name: 'Rome, Italy', lat: 42 }, { name: 'Chicago, Illinois', lat: 42 }, { name: 'Toronto, Canada', lat: 44 }, { name: 'Seattle, Washington', lat: 48 },
+    { name: 'Paris, France', lat: 49 }, { name: 'Vancouver, Canada', lat: 49 }, { name: 'Berlin, Germany', lat: 52 }, { name: 'Moscow, Russia', lat: 56 },
+    { name: 'Edinburgh, Scotland', lat: 56 }, { name: 'Oslo, Norway', lat: 60 }, { name: 'Helsinki, Finland', lat: 60 }, { name: 'Reykjavik, Iceland', lat: 64 },
+    { name: 'Fairbanks, Alaska', lat: 65 }, { name: 'Jakarta, Indonesia', lat: -6 }, { name: 'Darwin, Australia', lat: -12 }, { name: 'Brasília, Brazil', lat: -16 },
+    { name: 'Rio de Janeiro, Brazil', lat: -23 }, { name: 'Johannesburg, South Africa', lat: -26 }, { name: 'Brisbane, Australia', lat: -27 }, { name: 'Santiago, Chile', lat: -33 },
+    { name: 'Cape Town, South Africa', lat: -34 }, { name: 'Auckland, New Zealand', lat: -37 }, { name: 'Melbourne, Australia', lat: -38 }, { name: 'Hobart, Australia', lat: -43 },
+    { name: 'Christchurch, New Zealand', lat: -44 }, { name: 'Punta Arenas, Chile', lat: -53 }, { name: 'Ushuaia, Argentina', lat: -55 }
   ];
   var DATES = [
     { id: 'jun', text: 'June solstice (about June 21)', decl: 23.5, where: 'the Tropic of Cancer, 23.5°N' },
     { id: 'dec', text: 'December solstice (about December 21)', decl: -23.5, where: 'the Tropic of Capricorn, 23.5°S' },
-    { id: 'eq', text: 'March equinox (about March 20)', decl: 0, where: 'the equator, 0°' }
+    { id: 'eq', text: 'March equinox (about March 20)', decl: 0, where: 'the equator, 0°' },
+    { id: 'sep', text: 'September equinox (about September 22)', decl: 0, where: 'the equator, 0°' }
   ];
   function step(key, label, o){ var s = { key: key, label: label, practice: o.practice || '1.B' }; for(var k in o) if(k !== 'practice') s[k] = o[k]; return s; }
   function choice(key, label, opts, practice){
@@ -166,9 +179,10 @@
   }
 
   function genSeasons(r, c){
-    var m = r.pick([{ m: 6, name: 'July', far: true }, { m: 0, name: 'January', far: false }]);
+    // tools v2 depth: the three months around each solstice (Earth is nearest the sun in early January, farthest in early July)
+    var m = r.pick([{ m: 6, name: 'July', far: true }, { m: 0, name: 'January', far: false }, { m: 5, name: 'June', far: true }, { m: 7, name: 'August', far: true }, { m: 11, name: 'December', far: false }, { m: 1, name: 'February', far: false }]);
     var P = r.pick(PL.filter(function(p){ return Math.abs(p.lat) >= 26; })), N = P.lat > 0;
-    var nSummer = m.m === 6;                       // July: NH tilted toward the sun
+    var nSummer = m.m >= 5 && m.m <= 7;            // June to August: NH tilted toward the sun
     var summerHere = nSummer === N;
     var text = '<p>It is ' + m.name + ' in ' + P.name + ' (' + latText(P.lat) + '). In ' + m.name + ' Earth is ' + (m.far ? 'near its farthest point from the sun (early July)' : 'near its closest point to the sun (early January)') + '.</p>';
     var steps = [
@@ -206,7 +220,17 @@
     { lat: 15, where: 'from a ship in the Caribbean Sea' }, { lat: -15, where: 'from a ship in the South Pacific' },
     { lat: 30, where: 'over the Sahara' }, { lat: -28, where: 'over the Kalahari' },
     { lat: 45, where: 'over Oregon' }, { lat: -45, where: 'from a ship in the Southern Ocean' },
-    { lat: 62, where: 'over southern Alaska' }, { lat: 75, where: 'over northern Greenland' }
+    { lat: 62, where: 'over southern Alaska' }, { lat: 75, where: 'over northern Greenland' },
+    // tools v2 depth: more launch sites, kept clear of the cell edges (within 3° of 0°, 30° and 60°) and of the poles
+    { lat: 9, where: 'over Panama' }, { lat: 10, where: 'over Costa Rica' }, { lat: 15, where: 'over Khartoum, Sudan' }, { lat: 18, where: 'over Puerto Rico' },
+    { lat: 20, where: 'over the Yucatán Peninsula' }, { lat: 21, where: 'over Hawaii' }, { lat: 22, where: 'over Cuba' }, { lat: 25, where: 'over Riyadh, Saudi Arabia' },
+    { lat: 36, where: 'over Tokyo' }, { lat: 38, where: 'over Kansas' }, { lat: 40, where: 'over Madrid, Spain' }, { lat: 46, where: 'over central France' },
+    { lat: 47, where: 'over Montana' }, { lat: 50, where: 'over Germany' }, { lat: 53, where: 'over Ireland' }, { lat: 56, where: 'over Denmark' },
+    { lat: 69, where: 'over northern Norway' }, { lat: 71, where: 'over Utqiaġvik (Barrow), Alaska' }, { lat: 72, where: 'over the Siberian coast' }, { lat: 78, where: 'over Svalbard' },
+    { lat: -12, where: 'over Lima, Peru' }, { lat: -16, where: 'over Brasília, Brazil' }, { lat: -18, where: 'from a ship near Fiji' }, { lat: -19, where: 'over Madagascar' },
+    { lat: -23, where: 'over the Namib Desert' }, { lat: -24, where: 'over the Atacama Desert' }, { lat: -24, where: 'over central Australia' }, { lat: -40, where: 'over Valdivia, Chile' },
+    { lat: -42, where: 'over Tasmania' }, { lat: -48, where: 'over Patagonia' }, { lat: -52, where: 'over the Falkland Islands' }, { lat: -65, where: 'over the Antarctic Peninsula' },
+    { lat: -77, where: 'over the Ross Sea, Antarctica' }, { lat: 5, where: 'over the Gulf of Guinea' }, { lat: -8, where: 'from a ship in the Indian Ocean' }, { lat: 12, where: 'from a ship in the Arabian Sea' }
   ];
   function genCells(r, c){
     var B = r.pick(BANDS), lat = B.lat, b = band(lat), v = verticalAt(lat), N = lat >= 0, A = Math.abs(lat);
