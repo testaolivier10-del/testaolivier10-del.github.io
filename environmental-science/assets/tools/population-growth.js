@@ -4,24 +4,10 @@
    the content environmental-science/data/tools/population-growth.json (served
    filtered as assets/tool-data/population-growth.json).
 
-   Explore has three views, kept apart on purpose (the exam's r/K vs
-   survivorship mix-up):
-     Growth        a deer herd on an island (drawn in the corner of the graph:
-                   one deer per tenth of K, the grass browning when the herd
-                   passes K or has damaged the range). Pick Exponential (J-curve),
-                   Logistic (S-curve) or Overshoot; set the growth rate r and
-                   the carrying capacity K. The curve is the model's yearly
-                   numbers, coloured by phase (lag, exponential, slowing, at K,
-                   overshoot, dieback); Play runs time forward (reduced motion:
-                   the end state); arrow keys move the year marker. A gauge
-                   reads N against K, and the rule of 70 doubling time is
-                   marked on the J-curve.
-     Survivorship  Type I, II and III on a log scale; tap one to see who
-                   lives that way.
-     r and K       the two reproductive strategies side by side, and a
-                   disturbance that knocks both populations down so the r
-                   population rebounds while the K population crawls back
-                   (both logistic, from the same model).
+   Explore (tools v2, docs/tools-v2-apenv-population-growth-brief.md; kit assets/course/tool-kit2.js): three tabs,
+     kept apart on purpose (the exam's r/K vs survivorship mix-up): Growth (an island meadow with the herd drawn, the
+     fence as K, the 40 year curve in phase colours), Survivorship (100 newborns walk the age road) and r and K (a flood
+     on mice and elephants). See explore() below.
    Test yourself: ApEnvTools.drill over the model's generate(): doubling time
    and year, projections, reading K and the fastest growth off a logistic
    curve, overshoot and dieback, survivorship curves, r and K traits. */
@@ -43,7 +29,7 @@
     T.modes(app, { slug: 'population-growth',
       explore: function(host){ ex = explore(host, data); },
       quiz: function(host){ quiz(host, data); },
-      onShow: function(m){ if(m !== 'explore' && ex) ex.stop(); },
+      onShow: function(m){ if(ex) ex.shown(m); },
       studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
   });
 
@@ -117,7 +103,8 @@
     runs.forEach(function(rn){ out.push('<polyline class="pg-curve ' + (o.mono ? 'ph-exp' : PHASE_CLS[rn.ph]) + '" points="' + rn.pts.map(function(p){ return r1(p[0]) + ',' + r1(p[1]); }).join(' ') + '"/>'); });
     if(offAt){
       out.push('<path class="pg-offh ' + (o.mono ? 'ph-exp' : PHASE_CLS[cur.ph]) + '" d="M' + r1(offAt[0] - 8) + ' ' + r1(offAt[1] + 6) + ' L' + r1(offAt[0] + 2) + ' ' + r1(offAt[1] - 10) + ' L' + r1(offAt[0] + 9) + ' ' + r1(offAt[1] + 8) + 'Z"/>');
-      out.push(tx(offAt[0] + 14, offAt[1] + 4, 'off the chart: ' + nf(sim.n[upto]) + ' by ' + (o.tu || 'year') + ' ' + upto, 'pg-axl pg-offl', 'start'));
+      var offT = 'off the chart: ' + (sim.n[upto] >= 1e6 ? nf(sim.n[upto] / 1e6, 1) + ' million' : nf(sim.n[upto])) + ' by ' + (o.tu || 'year') + ' ' + upto, offR = offAt[0] > (L + R) / 2;
+      out.push(tx(offR ? offAt[0] - 14 : offAt[0] + 14, offAt[1] + (offR ? 24 : 4), offT, 'pg-axl pg-offl', offR ? 'end' : 'start'));
     }
     // Phase names under the curve, only where a run is wide enough to hold one.
     if(o.labels !== false && !o.mono){
@@ -219,197 +206,604 @@
     return { series: out, hit: hit, rec: rec, Y: Y };
   }
 
-  /* ------------------------------------------------------- explore */
+  /* ------------------------------------------------------- explore (tools v2) */
+  /* docs/tools-v2-apenv-population-growth-brief.md. Three tabs, one idea each:
+       Growth        an island meadow with the herd drawn (one deer for a named number), a fence across the island
+                     (how much meadow the herd can graze: K, the main control; its far end is "No limit", the
+                     J-curve), a quiet "slow to feel crowding" sign on the fence (overshoot) and a quiet growth rate
+                     knob on a doe with her fawns; the 40 year curve in phase colours beside or under it; the time
+                     bar and "Watch it happen".
+       Survivorship  tap elephants, songbirds or oysters: 100 newborns walk the age road and drop out where that
+                     species loses them, while the curve draws on a log axis.
+       r and K       mice in a field and elephants on a savanna, both at K; tap the river: a flood takes 80% of
+                     each, then the years run and the mice swing back past K while the elephants creep back. */
+  var KMIN = 500, KMAX = 4000, KOFF = 4500, N0 = 100, YEARS = 40;
+  var SCALES = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000, 1e5, 2e5, 2.5e5, 5e5, 1e6, 2e6, 5e6, 1e7];
+  var SPECIES = [
+    { id: 'I', key: 'elephant', name: 'Elephants', curve: 'I', life: 70, why: 'one calf at a time and years of care: most live to old age' },
+    { id: 'II', key: 'bird', name: 'Songbirds', curve: 'II', life: 10, why: 'about the same share dies each year at every age' },
+    { id: 'III', key: 'oyster', name: 'Oysters', curve: 'III', life: 20, why: 'millions of larvae and no care: almost all die young' }
+  ];
+  var RK = { mK: 200, mPer: 5, eK: 40, ePer: 1, left: 0.2, mr: 0.9, er: 0.12 };
+  function grp(v){ return nf(Math.round(v)); }
+  function big(v){ return v >= 1e6 ? nf(v / 1e6, v >= 1e7 ? 0 : 1) + ' million' : grp(v); }
+  /* r and K recovery after the flood: mice every half year (a lagged logistic, so they swing past K and settle),
+     elephants every year (logistic, slow). The mice feel crowding a year late (two half year steps), the delay that
+     makes them swing. Values are shares of K, one per year from 0 (just after the flood). */
+  function rkRun(){
+    var m = [RK.left], e = [RK.left], h = [RK.left, RK.left, RK.left], b = RK.left;
+    for(var t = 1; t <= YEARS; t++){
+      for(var k = 0; k < 2; k++){ var n = h[h.length - 1], past = h[h.length - 3]; h.push(Math.max(0.01, n + RK.mr / 2 * n * (1 - past))); }
+      m.push(h[h.length - 1]);
+      b = b + RK.er * b * (1 - b); e.push(b);
+    }
+    return { m: m, e: e };
+  }
+  function at(arr, t){ var i = Math.floor(t), f = t - i; if(i >= arr.length - 1) return arr[arr.length - 1]; return arr[i] + (arr[i + 1] - arr[i]) * f; }
+  /* survivors out of 1,000 at a fraction x (0..1) of the longest life span, log-interpolated between the tenths */
+  function survAt(type, x){
+    var c = S.CURVES[type], u = Math.max(0, Math.min(10, x * 10)), i = Math.min(9, Math.floor(u)), f = u - i;
+    return Math.pow(10, Math.log10(c[i]) + (Math.log10(c[i + 1]) - Math.log10(c[i])) * f);
+  }
+  /* the age (fraction of the life span) at which the k-th of 100 newborns (k = 1 the last to die) dies */
+  function deathAge(type, k){
+    var need = k * 10, lo = 0, hi = 1;
+    if(survAt(type, 1) >= need) return 1;
+    for(var it = 0; it < 40; it++){ var mid = (lo + hi) / 2; if(survAt(type, mid) >= need) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+
   function explore(host, data){
-    var view = 'growth', model = 'log', r = 0.35, K = 2000, n0 = 100, years = 40, upto = 0, marker = 0, LS = null, setupRow = null, touched = false, playing = null, sel = null, nid = T.nid('pg');
-    var dist = disturbance(), distUpto = dist.Y, distLoop = null;
-    function $(q){ return host.querySelector(q) || (LS ? LS.root.querySelector(q) : null); }
-    host.innerHTML = '<section class="bt-problem pg-card" aria-labelledby="' + nid + '-h"><h2 id="' + nid + '-h" class="sr-only">Population growth</h2>' +
-      '<div class="pg-stage">' +
-        '<div class="pg-gauge" aria-hidden="true"></div>' +
-        '<div class="pg-fig"><svg class="pg-svg" role="img" aria-label="Population growth graph" tabindex="0" xmlns="http://www.w3.org/2000/svg"></svg></div>' +
-      '</div>' +
-      '<div class="pg-ctl">' +
-        '<div class="pg-views tseg" role="group" aria-label="View"><button type="button" class="pg-view" data-v="growth" aria-pressed="true">Growth</button><button type="button" class="pg-view" data-v="surv" aria-pressed="false">Survivorship</button><button type="button" class="pg-view" data-v="rk" aria-pressed="false">r and K</button></div>' +
-        '<div class="pg-g">' +
-          '<div class="pg-models ls-scroll" role="group" aria-label="Growth model"><button type="button" class="tchip pg-m" data-m="exp" aria-pressed="false">Exponential</button><button type="button" class="tchip pg-m" data-m="log" aria-pressed="true">Logistic</button><button type="button" class="tchip pg-m" data-m="over" aria-pressed="false">Overshoot</button></div>' +
-          '<div class="pg-sl-r"></div><div class="pg-sl-k"></div>' +
-          '<div class="pg-act ls-act"><button type="button" class="btn-press sm ls-btn ls-pri pg-play">Play 40 years</button></div>' +
-        '</div>' +
-        '<div class="pg-s" hidden><div class="pg-types ls-scroll" role="group" aria-label="Survivorship curve"><button type="button" class="tchip pg-t" data-t="I" aria-pressed="false">Type I</button><button type="button" class="tchip pg-t" data-t="II" aria-pressed="false">Type II</button><button type="button" class="tchip pg-t" data-t="III" aria-pressed="false">Type III</button></div><div class="pg-who"></div></div>' +
-        '<div class="pg-r" hidden><div class="pg-act ls-act"><button type="button" class="btn-press sm ls-btn ls-pri pg-hit">Hit both with a flood</button></div></div>' +
-      '</div>' +
-      '<div class="pg-say"></div>' +
-      T.moreHtml('<div class="pg-n0"></div>', 'start size') +
-      '<div class="pg-nums"></div><p class="sr-only pg-live" role="status" aria-live="polite"></p></section>';
-    var say = T.announcer($('.pg-live'));
-    var cue = T.cue('Press Play. Then open Model to try Exponential and Overshoot and compare the curves.');
-    $('.pg-ctl').insertBefore(cue.el, $('.pg-ctl').firstChild);
-    function act(){ if(!touched){ touched = true; cue.done(); } }
-    var slR = T.slider({ label: 'Growth rate r (per year)', min: 0.05, max: 0.6, step: 0.05, value: r, decimals: 2, onInput: function(v){ r = v; act(); stop(); upto = years; marker = years; draw(); } });
-    var slK = T.slider({ label: 'Carrying capacity K (deer)', min: 500, max: 4000, step: 100, value: K, decimals: 0, onInput: function(v){ K = v; act(); stop(); upto = years; marker = years; draw(); } });
-    var slN = T.slider({ label: 'Deer released at the start', min: 20, max: 400, step: 10, value: n0, decimals: 0, onInput: function(v){ n0 = v; act(); stop(); upto = years; marker = years; draw(); } });
-    $('.pg-sl-r').appendChild(slR.el); $('.pg-sl-k').appendChild(slK.el); $('.pg-n0').appendChild(slN.el);
-    var svg = $('.pg-svg');
-    function sim(){ return S.simulate({ model: model, r: r, K: K, n0: n0, years: years, lag: 2, crash: 0.55 }); }
-    function size(){ var b = svg.getBoundingClientRect(); return [Math.max(300, Math.round(b.width || 640)), Math.max(240, Math.round(b.height || 380))]; }
-    function draw(){
-      var wh = size(), W = wh[0], H = wh[1];
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      if(view === 'growth'){
-        var s = sim(), td = model === 'exp' ? S.doublingTime(r) : null;
-        svg.innerHTML = growthSvg(s, { W: W, H: H, enl: true, ghost: true, island: true, upto: upto, marker: marker, unit: 'deer', td: td && td <= upto ? td : null, tdLabel: td ? 'doubled in ' + nf(td, 1) + ' yr' : '' });
-        svg.setAttribute('aria-label', aria(s));
-        gauge(s);
-        words(s, td);
-      } else if(view === 'surv'){
-        svg.innerHTML = survSvg(W, H, sel);
-        svg.setAttribute('aria-label', 'Survivorship curves on a log scale: Type I stays high then drops late; Type II falls in a straight line; Type III drops steeply at the start.' + (sel ? ' Type ' + sel + ' is highlighted.' : ''));
-        $('.pg-gauge').innerHTML = '';
-        survWords();
-      } else {
-        svg.innerHTML = rkSvg(W, H, { series: dist.series, hit: dist.hit, upto: distUpto, rec: dist.rec });
-        svg.setAttribute('aria-label', 'r-selected: many small eggs and no care. K-selected: one large young with a parent. Below, both populations are knocked to 20% of K by a flood; the r population is back near K in ' + dist.rec.r + ' years, the K population in ' + dist.rec.K + ' years.');
-        $('.pg-gauge').innerHTML = '';
-        rkWords();
+    var K = window.LevlKit2;
+    var S0 = { tab: 'growth', K: 2000, r: 0.35, lag: false, year: YEARS, sp: null, sx: 0, rk: 'before', rt: 0, flood: 0, mode: 'explore', take: false };
+    var st = S0, LS = null, G = null, lastW = 0, lastH = 0, tour = null, raf = 0;
+    try{ var q = new URLSearchParams(location.search).get('ch'); if(q === 'survivorship' || q === 'rk' || q === 'growth') st.tab = q; }catch(e){}
+    var stage = document.createElement('div'); stage.className = 'pgv';
+    var tabs = K.tabs({ label: 'Population growth', value: st.tab, big: true, items: [{ value: 'growth', label: 'Growth' }, { value: 'survivorship', label: 'Survivorship', short: 'Survival' }, { value: 'rk', label: 'r and K' }],
+      onChange: function(v){ hideCue(true); setTab(v); } });
+    stage.appendChild(tabs.el);
+    var PURPOSE = { growth: 'How a population grows toward what its habitat can hold', survivorship: 'When in life each species loses its young', rk: 'Who bounces back after a disaster, and how fast' };
+    var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
+    stage.appendChild(head.el);
+    var sceneBox = document.createElement('div'); sceneBox.className = 'pgv-scene';
+    sceneBox.innerHTML = '<svg class="pgv-svg pg-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="pgv-bg"></g><g class="pgv-mid"></g><g class="pgv-top"></g></svg><div class="pgv-fade" aria-hidden="true"></div>';
+    stage.appendChild(sceneBox);
+    var svg = sceneBox.querySelector('svg'), defs = svg.querySelector('defs'), gBg = svg.querySelector('.pgv-bg'), gMid = svg.querySelector('.pgv-mid'), gTop = svg.querySelector('.pgv-top'), fade = sceneBox.querySelector('.pgv-fade');
+    var layer = K.layer(sceneBox);
+    var timeRow = document.createElement('div'); timeRow.className = 'pgv-time';
+    var prog = K.progress({ label: 'Year', min: 0, max: YEARS, step: 1, value: YEARS, big: true, valuetext: function(v){ return 'year ' + Math.round(v) + ' of ' + YEARS; },
+      onStart: function(){ hideCue(true); player.stop(); cause.take(null); },
+      onInput: function(v){ if(st.tab === 'growth'){ st.year = v; } else if(st.tab === 'rk' && st.rk === 'after'){ st.rt = v; } tourDid('time'); paint(); } });
+    var player = K.player({ min: 0, max: YEARS, speed: 5, labels: { play: 'Watch it happen', again: 'Watch it happen' },
+      get: function(){ return st.tab === 'rk' ? st.rt : st.year; },
+      set: function(v){ if(st.tab === 'rk') st.rt = v; else st.year = v; prog.value(Math.floor(v)); paint(); },
+      before: function(){ hideCue(true); cause.take(null); if(st.tab === 'rk' && st.rk !== 'after') return false; if(st.tab === 'growth' && st.year >= YEARS) { st.year = 0; } if(st.tab === 'rk' && st.rt >= YEARS) st.rt = 0; },
+      onEnd: function(){ st.take = true; paint(); } });
+    player.el.classList.add('is-sm');
+    timeRow.appendChild(prog.el); timeRow.appendChild(player.el);
+    stage.appendChild(timeRow);
+    var lines = document.createElement('div'); lines.className = 'pgv-lines';
+    var cause = K.cause({ label: 'Why' });
+    var again = document.createElement('button'); again.type = 'button'; again.className = 'tk2-btn is-sm pgv-again'; again.textContent = 'Start over'; again.hidden = true;
+    again.addEventListener('click', function(){ hideCue(true); rkReset(); });
+    lines.appendChild(cause.el); lines.appendChild(again); stage.appendChild(lines);
+    var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    host.appendChild(stage);
+    var ref = document.createElement('div'); ref.className = 'pgv-ref';
+
+    /* ---------------------------------------------------- the model at the current settings */
+    var memo = {};
+    function model(){ return st.K >= KOFF ? 'exp' : st.lag ? 'over' : 'log'; }
+    function sim(){
+      var key = model() + '/' + st.K + '/' + st.r;
+      if(!memo[key]) memo[key] = S.simulate({ model: model(), r: st.r, K: st.K >= KOFF ? KMAX : st.K, n0: N0, years: YEARS, lag: 2, crash: 0.55 });
+      return memo[key];
+    }
+    function scaleFor(s){ var mx = Math.max.apply(null, s.n), cap = G && G.phone ? 70 : 110; for(var i = 0; i < SCALES.length; i++) if(mx / SCALES[i] <= cap) return SCALES[i]; return SCALES[SCALES.length - 1]; }
+    var RKS = rkRun();
+
+    /* ---------------------------------------------------- geometry */
+    function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+    function availH(phone){
+      var sc = sceneBox.getBoundingClientRect(), lh = phone ? 150 : 116;
+      if(phone) return clamp(window.innerHeight - lh - 30, 470, 640);
+      return clamp(window.innerHeight - (sc.top + window.scrollY) - lh - 30, 420, 820);
+    }
+    function geo(W){
+      var g = { W: W, phone: W <= 640, wide: W >= 900 }, H = availH(g.phone);
+      g.H = H; g.f = g.phone ? { lab: 12.5, num: 13.5, small: 11.5, pill: 13 } : { lab: 13.5, num: 15, small: 12.5, pill: 14 };
+      // Growth: the island and the graph side by side (wide) or stacked
+      if(g.wide){ g.isl = { x: 0, y: 0, w: Math.round(W * 0.58), h: H }; g.gr = { x: g.isl.w + 10, y: 12, w: W - g.isl.w - 22, h: H - 24 }; }
+      else { var ih = Math.round(H * (g.phone ? 0.56 : 0.58)); g.isl = { x: 0, y: 0, w: W, h: ih }; g.gr = { x: 6, y: ih + 6, w: W - 12, h: H - ih - 10 }; }
+      var I = g.isl, m = g.phone ? 16 : 26;
+      g.land = { x0: I.x + m, x1: I.x + I.w - m, y0: I.y + (g.phone ? 92 : 100), y1: I.y + I.h - (g.phone ? 34 : 40) };
+      var L = g.land;
+      g.fx = function(Kv){ var f = 0.24 + 0.72 * (Math.min(Kv, KOFF) - KMIN) / (KOFF - KMIN); return L.x0 + (L.x1 - L.x0) * f; };
+      // the fence's knob rides a track above the island, from the smallest meadow to "No limit"
+      g.ktrack = [g.fx(KMIN), L.y0 - (g.phone ? 26 : 30), g.fx(KOFF), L.y0 - (g.phone ? 26 : 30)];
+      // the doe and her fawns at the meadow's lower left; the r knob under them
+      g.doe = { x: L.x0 + (g.phone ? 34 : 50), y: L.y1 - (g.phone ? 26 : 30) };
+      g.rtrack = [L.x0 + 8, L.y1 + (g.phone ? 14 : 16), L.x0 + (g.phone ? 128 : 176), L.y1 + (g.phone ? 14 : 16)];
+      // Survivorship: the three species (a column at the left when wide, a row on top otherwise), the road, the graph
+      // the road: a band of 10 rows; the 100 newborns walk as a block 10 wide, so the road starts a block's length in
+      g.band = g.phone ? 92 : 118; g.rowH = (g.band - 14) / 10; g.bw = g.rowH * 1.2; var blk = g.bw * 10 + 14;
+      if(g.wide){ g.spw = 170; g.sp = [0, 1, 2].map(function(i){ var hh = (H - 40) / 3; return { x: 14, y: 20 + i * hh, w: g.spw - 20, h: hh - 14 }; }); g.road = { x0: g.spw + 20 + blk, x1: W - 36, y: 40 + 30 + g.band / 2 }; g.sg = { x: g.spw + 24, y: g.road.y + g.band / 2 + 52, w: W - g.spw - 48, h: 0 }; g.sg.h = H - g.sg.y - 14; }
+      else { var sh = g.phone ? 92 : 104, sw = (W - 24) / 3; g.sp = [0, 1, 2].map(function(i){ return { x: 8 + i * (sw + 4), y: 8, w: sw, h: sh }; }); g.road = { x0: 12 + blk, x1: W - (g.phone ? 22 : 36), y: sh + 8 + 40 + g.band / 2 }; g.sg = { x: 6, y: g.road.y + g.band / 2 + 50, w: W - 12, h: 0 }; g.sg.h = H - g.sg.y - 8; }
+      // r and K: two habitats side by side (or stacked on a phone), the river across their feet, the graph under
+      if(g.phone){ var ph2 = Math.round(H * 0.3); g.hab = [{ x: 0, y: 0, w: W, h: ph2 }, { x: 0, y: ph2 + 4, w: W, h: ph2 }]; g.river = { y: 2 * ph2 + 4, h: 40 }; }
+      else { var hh2 = Math.round(H * 0.5); g.hab = [{ x: 0, y: 0, w: W / 2 - 3, h: hh2 }, { x: W / 2 + 3, y: 0, w: W / 2 - 3, h: hh2 }]; g.river = { y: hh2, h: 46 }; }
+      g.rg = { x: 6, y: g.river.y + g.river.h + 6, w: W - 12, h: H - g.river.y - g.river.h - 10 };
+      return g;
+    }
+
+    /* ---------------------------------------------------- drawing helpers */
+    var NS = 'http://www.w3.org/2000/svg';
+    function r1(v){ return Math.round(v * 10) / 10; }
+    function T_(x, y, s, cls, anchor, size){ return '<text x="' + r1(x) + '" y="' + r1(y) + '" class="' + (cls || '') + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (size ? ' style="font-size:' + size + 'px"' : '') + '>' + esc(s) + '</text>'; }
+    var MC = document.createElement('canvas').getContext('2d'), FAM = null;
+    function tw(t, fs, wt){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 800) + ' ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
+    function pill(x, y, t, cls, fs, anchor){ var w = tw(t, fs, 900) + 16, h = fs + 11, x0 = anchor === 'end' ? x - w : anchor === 'start' ? x : x - w / 2; return '<g class="pgv-pill ' + (cls || '') + '"><rect x="' + r1(x0) + '" y="' + r1(y - h / 2) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + r1(h / 2) + '"/>' + T_(x0 + w / 2, y + fs * 0.36, t, '', 'middle', fs) + '</g>'; }
+    function defsOnce(){
+      if(defs.childNodes.length) return;
+      defs.innerHTML =
+        '<linearGradient id="pgv-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pgv-sea0"/><stop offset="1" class="pgv-sea1"/></linearGradient>' +
+        '<linearGradient id="pgv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pgv-sky0"/><stop offset="1" class="pgv-sky1"/></linearGradient>' +
+        '<linearGradient id="pgv-mead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pgv-m0"/><stop offset="1" class="pgv-m1"/></linearGradient>' +
+        '<linearGradient id="pgv-sav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pgv-s0"/><stop offset="1" class="pgv-s1"/></linearGradient>' +
+        '<linearGradient id="pgv-riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="pgv-r0"/><stop offset="1" class="pgv-r1"/></linearGradient>' +
+        // a deer (facing right, about 26 x 20, feet at 0)
+        '<g id="pgv-deer"><path class="pgv-deer-leg" d="M-8 -6 L-9 0 M-5 -6 L-5 0 M5 -6 L5.5 0 M8 -6 L9 0"/><path class="pgv-deer-b" d="M-11 -9 C-11 -14 -4 -15 2 -14.5 C7 -14 10 -13 11 -11 L12 -16 L13.5 -20 L16 -20.5 L17.5 -18 L14.5 -15.5 L13 -9 C12 -6 9 -5.5 6 -5.5 L-7 -5.5 C-10 -5.5 -11 -7 -11 -9 Z"/><path class="pgv-deer-t" d="M-11 -11 L-13.5 -13"/><circle class="pgv-deer-e" cx="15.4" cy="-18.4" r="0.9"/><path class="pgv-deer-ear" d="M14 -20 L13 -23.5 L15.2 -21 Z"/></g>' +
+        '<g id="pgv-fawn"><path class="pgv-deer-leg" d="M-5 -4 L-5.5 0 M-3 -4 L-3 0 M3 -4 L3.4 0 M5 -4 L5.6 0"/><path class="pgv-fawn-b" d="M-7 -6 C-7 -9 -2 -9.5 2 -9 C5 -9 7 -8 7.5 -7 L8.4 -10.5 L10.6 -11 L11.4 -9.4 L9 -7.5 L8 -5.5 C7 -4 5 -3.6 3 -3.6 L-4.5 -3.6 C-6.5 -3.6 -7 -4.6 -7 -6 Z"/></g>' +
+        '<g id="pgv-mouse"><path class="pgv-mouse-t" d="M-7 -2.5 C-11 -2 -12 -5 -14 -4"/><ellipse class="pgv-mouse-b" cx="0" cy="-3" rx="7" ry="3.6"/><circle class="pgv-mouse-b" cx="6.5" cy="-4.2" r="2.6"/><circle class="pgv-mouse-ear" cx="5.6" cy="-6.6" r="1.6"/><circle class="pgv-mouse-e" cx="7.6" cy="-4.6" r="0.6"/></g>' +
+        '<g id="pgv-ele"><path class="pgv-ele-b" d="M-14 -4 L-14 -16 C-14 -24 -6 -27 2 -26 C8 -25.5 12 -23 13 -19 C15 -20 18 -19 18.5 -15 C19 -11 18 -6 19 -2 L16.5 -2 C16 -6 16 -9 15 -11 L13 -10 L13 -4 L9 -4 L9 -9 L-4 -9 L-4 -4 L-8 -4 L-8 -9 C-10 -8.5 -11 -6 -10.5 -4 Z"/><path class="pgv-ele-ear" d="M6 -22 C1 -21 0 -14 4 -11 C7 -10 9 -13 9 -17 Z"/><path class="pgv-ele-tusk" d="M15 -13 C16.5 -12 18 -12.5 19 -13.5"/><circle class="pgv-ele-e" cx="12.2" cy="-19.5" r="0.9"/></g>' +
+        '<g id="pgv-bird"><path class="pgv-bird-b" d="M-7 -4 C-6 -8 -1 -10 3 -9 L6 -11 C8 -11.5 9.5 -10.5 9.5 -9 L12 -8.5 L9.4 -7.6 C9 -5 7 -3 3 -2.6 L-3 -2.6 L-8 -0.6 Z"/><path class="pgv-bird-w" d="M-3 -6 C0 -8 4 -7.5 5 -5.5 C2 -4.5 -1 -4.6 -3 -6Z"/><circle class="pgv-bird-e" cx="7.4" cy="-9.2" r="0.8"/><path class="pgv-bird-leg" d="M1 -2.6 L0.4 0 M3 -2.6 L3.4 0"/></g>' +
+        '<g id="pgv-oyster"><path class="pgv-oys-b" d="M-8 -1 C-10 -6 -6 -11 0 -11 C6 -11 10 -6 8 -1 C5 1 -5 1 -8 -1Z"/><path class="pgv-oys-l" d="M-5 -2 C-5 -6 -3 -9 0 -9.5 M0 -1.4 C0 -5 1 -8 3 -9.4 M4.4 -2 C5 -5 5.8 -7 7 -7.6"/></g>' +
+        '<g id="pgv-tuft"><path class="pgv-tuft" d="M-4 0 C-4 -4 -3 -6 -2 -8 M0 0 C0 -5 0 -7 0.5 -10 M3.5 0 C3.5 -3.5 3 -5.5 2 -7.5"/></g>' +
+        '<g id="pgv-tree"><rect class="pgv-trunk" x="-2" y="-12" width="4" height="12"/><circle class="pgv-crown" cx="0" cy="-20" r="11"/><circle class="pgv-crown2" cx="-5" cy="-23" r="6"/></g>' +
+        '<g id="pgv-acacia"><path class="pgv-trunk-l" d="M0 0 L0 -14 M0 -12 L-6 -20 M0 -13 L6 -19"/><ellipse class="pgv-crown" cx="0" cy="-22" rx="18" ry="5"/></g>';
+    }
+    function mk(tag, cls, attrs){ var e = document.createElementNS(NS, tag); if(cls) e.setAttribute('class', cls); for(var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+    function drop(e){ e.classList.add('is-out'); setTimeout(function(){ if(e.parentNode) e.parentNode.removeChild(e); }, K.reduced() ? 0 : 380); }
+    function hash(i, s){ var x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); }
+
+    /* ---------------------------------------------------- controls on the picture */
+    var cK = K.drag(layer, { key: 'apenv-pop-fence', label: 'Carrying capacity: drag the fence (how much meadow the herd can graze)', min: KMIN, max: KOFF, step: 100, value: st.K, chip: false, track: [0, 0, 1, 0],
+      valuetext: function(v){ return v >= KOFF ? 'No limit: unlimited food' : 'K = ' + grp(v) + ' deer'; }, tag: function(v){ return v >= KOFF ? 'No limit' : 'K = ' + grp(v); }, tagSide: 'up',
+      onInput: function(v){ if(v > KMAX && v < KOFF){ v = v - KMAX < KOFF - v ? KMAX : KOFF; cK.value(v); } hideCue(true); tourDid('fence'); setK(v); } });
+    var cR = K.drag(layer, { label: 'Growth rate r: the share the herd adds each year when food is plentiful', min: 0.05, max: 0.6, step: 0.05, value: st.r, quiet: true, track: [0, 0, 1, 0],
+      valuetext: function(v){ return 'r = ' + v.toFixed(2) + ' a year'; }, tag: function(v){ return 'Grows ' + Math.round(v * 100) + '% a year'; }, tagSide: 'up',
+      onInput: function(v){ hideCue(true); tourDid('rate'); st.r = v; settingChanged(); } });
+    var cLag = K.tap(layer, { label: 'Slow to feel crowding: the herd keeps breeding for 2 years after the meadow is full', box: [0, 0, 10, 10], pressed: false, chip: false,
+      onClick: function(){ hideCue(true); st.lag = !st.lag; cLag.pressed(st.lag); settingChanged(); } });
+    var spTaps = SPECIES.map(function(sp, i){ return K.tap(layer, { key: i === 0 ? 'apenv-pop-species' : null, label: sp.name + ': watch 100 newborns grow old', box: [0, 0, 10, 10], pressed: false, chip: false,
+      onClick: function(){ hideCue(true); tourDid('species'); pickSpecies(sp.id); } }); });
+    var cRiver = K.tap(layer, { key: 'apenv-pop-river', label: 'The river: tap to flood both habitats', box: [0, 0, 10, 10], chip: false, onClick: function(){ hideCue(true); tourDid('flood'); flood(); } });
+    cRiver.el.classList.add('pgv-river');
+    var cue = K.cue(layer, { key: 'apenv-pop-fence', text: 'Drag the fence', side: 'below', at: function(){ return G ? cueAt() : [0, 0]; } });
+    function cueAt(){
+      if(st.tab === 'growth') return [G.fx(st.K) - 2, G.ktrack[1] + 26];
+      if(st.tab === 'survivorship'){ var b = G.sp[0]; return [b.x + b.w / 2, b.y + b.h + 6]; }
+      return [G.W * (G.phone ? 0.5 : 0.5), G.river.y + G.river.h + 4];
+    }
+    var cueTabs = {};
+    function hideCue(used){ if(cue.active()) cue.hide(used); }
+
+    /* ---------------------------------------------------- tabs */
+    function setTab(v){
+      stopAll(); st.tab = v; st.take = false;
+      head.purpose(PURPOSE[v]);
+      try{ var u = new URL(location.href); u.searchParams.set('ch', v); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }catch(e){}
+      xfade(); layoutNow(true); refHtml();
+      if(!cueTabs[v] && K.reduced() === K.reduced()){ cueTabs[v] = true; }
+    }
+    function xfade(){ fade.classList.remove('is-on'); void fade.offsetWidth; fade.classList.add('is-on'); }
+    function stopAll(){ player.stop(); cancelAnimationFrame(raf); raf = 0; walkOn = false; floodOn = false; }
+
+    /* ---------------------------------------------------- Growth */
+    function setK(v){ st.K = v; settingChanged(); }
+    function settingChanged(){ player.stop(); st.year = YEARS; prog.value(YEARS); st.take = false; cLag.el.hidden = st.tab !== 'growth' || st.K >= KOFF; paint(); }
+    var herdEls = [], tuftEls = [];
+    function drawGrowthStatic(){
+      var I = G.isl, L = G.land, out = [];
+      out.push('<rect x="' + I.x + '" y="' + I.y + '" width="' + I.w + '" height="' + I.h + '" fill="url(#pgv-sea)"/>');
+      // waves
+      for(var w = 0; w < 9; w++){ var wx = I.x + hash(w, 3) * I.w, wy = I.y + 16 + hash(w, 5) * (G.phone ? 34 : 40); out.push('<path class="pgv-wave" d="M' + r1(wx) + ' ' + r1(wy) + ' q6 -4 12 0 t12 0"/>'); }
+      // the island: an irregular coast around the land box
+      var cx = (L.x0 + L.x1) / 2, cy = (L.y0 + L.y1) / 2, rx = (L.x1 - L.x0) / 2, ry = (L.y1 - L.y0) / 2, pts = [], sand = [];
+      for(var a = 0; a < 48; a++){ var t = a / 48 * Math.PI * 2, wob = 1 + 0.035 * Math.sin(3 * t + 1) + 0.025 * Math.sin(7 * t), sx = Math.cos(t), sy = Math.sin(t), sq = Math.pow(Math.abs(sx), 0.6) * Math.sign(sx), sqy = Math.pow(Math.abs(sy), 0.6) * Math.sign(sy);
+        pts.push([cx + sq * rx * wob, cy + sqy * ry * wob]); sand.push([cx + sq * (rx + 9) * wob, cy + sqy * (ry + 8) * wob]); }
+      var path = function(P){ return 'M' + P.map(function(p){ return r1(p[0]) + ' ' + r1(p[1]); }).join(' L') + 'Z'; };
+      G.coast = pts;
+      out.push('<path class="pgv-sand" d="' + path(sand) + '"/>');
+      out.push('<clipPath id="pgv-isl-clip"><path d="' + path(pts) + '"/></clipPath>');
+      out.push('<path class="pgv-rough" d="' + path(pts) + '"/>');
+      gBg.innerHTML = out.join('');
+    }
+    function inIsland(x, y){
+      var P = G.coast, c = false;
+      for(var i = 0, j = P.length - 1; i < P.length; j = i++){ if(((P[i][1] > y) !== (P[j][1] > y)) && (x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0])) c = !c; }
+      return c;
+    }
+    /* the spots where deer stand: a jittered grid over the meadow (left of the fence, inside the coast, off the doe) */
+    function spots(fx, n){
+      var L = G.land, s = G.phone ? 22 : 28, out = [], cols = Math.max(3, Math.floor((fx - L.x0 - 10) / s));
+      for(var row = 0; out.length < n + 40 && row < 40; row++){
+        for(var col = 0; col < cols; col++){
+          var x = L.x0 + 14 + (col + 0.5 + (row % 2) * 0.5) * (fx - L.x0 - 24) / cols + (hash(row * 31 + col, 1) - 0.5) * s * 0.4;
+          var y = L.y0 + 20 + row * s * 0.62 + (hash(row * 31 + col, 2) - 0.5) * 5;
+          if(y > L.y1 - 6) break;
+          if(x > fx - 14 || !inIsland(x - 14, y) || !inIsland(x + 18, y - 18)) continue;
+          if(Math.abs(x - G.doe.x) < (G.phone ? 46 : 60) && y > G.doe.y - 28) continue;
+          out.push([x, y]);
+        }
       }
-      (LS ? LS.root : host).querySelectorAll('.pg-m').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-m') === model)); });
-      if(setupRow && setupRow.setup) setupRow.setup({ exp: 'Exponential', log: 'Logistic', over: 'Overshoot' }[model] + (model === 'exp' ? '' : ', K = ' + String(K).replace(/\B(?=(\d{3})+(?!\d))/g, ',')));
-      (LS ? LS.root : host).querySelectorAll('.pg-view').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === view)); });
-      (LS ? LS.root : host).querySelectorAll('.pg-t').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === sel)); });
-      slK.disable(model === 'exp');
-      var kw = $('.pg-sl-k'); if(kw) kw.hidden = model === 'exp';   // pass 2: K has no part in exponential growth, so its slider steps away
+      // fill from the middle outward so a small herd sits together
+      var mx = (L.x0 + fx) / 2, my = (L.y0 + L.y1) / 2;
+      out.sort(function(a, b){ return Math.hypot(a[0] - mx, (a[1] - my) * 1.4) - Math.hypot(b[0] - mx, (b[1] - my) * 1.4); });
+      return out;
     }
-    function aria(s){
-      var i = marker, N = s.n[i];
-      return (model === 'exp' ? 'Exponential growth' : model === 'log' ? 'Logistic growth' : 'Overshoot and dieback') + ' of a deer herd over ' + years + ' years. Year ' + i + ': ' + nf(N) + ' deer, phase ' + PHASE[S.phase(s, i)] + (model === 'exp' ? '.' : ', carrying capacity ' + nf(s.K[i]) + '.') + ' Arrow keys move the year.';
-    }
-    function gauge(s){
-      var i = marker, N = s.n[i], Kc = s.K[i], ph = S.phase(s, i);
-      $('.pg-gauge').innerHTML = (LS ? '' : '<span class="pg-gy">Year ' + i + '</span><span class="pg-gn"><b>' + esc(nf(N)) + '</b> deer</span>') +
-        (model === 'exp' ? '' : '<span class="pg-gbar"><span class="pg-gfill ' + PHASE_CLS[ph] + '" style="width:' + Math.min(100, N / Kc * 100).toFixed(1) + '%"></span><span class="pg-gK"></span></span><span class="pg-gk">' + Math.round(N / Kc * 100) + '% of K</span>') +
-        '<span class="pg-gph ' + PHASE_CLS[ph] + '">' + PHASE[ph] + '</span>';
-    }
-    function words(s, td){
-      var i = marker, ph = S.phase(s, i), head, why = [];
-      // The tool opens at year 0 (100 deer released) with the path ahead
-      // drawn faintly: Play grows the herd along it (tool-audit).
-      if(!touched && upto === 0) head = model === 'log' ? 'Year 0: ' + nf(n0) + ' deer released on a range that can feed ' + nf(K) + '. Press Play to watch the herd grow.' : '';
-      if(!touched && upto === years && !head) head = model === 'log' ? 'An S-curve: fast growth, then slower as the herd nears K = ' + nf(K) + '. Press Play to watch it grow.' : '';
-      if(!head){
-        if(model === 'exp') head = 'A J-curve: with unlimited food the herd doubles every ' + nf(td, 1) + ' years (70 ÷ ' + nf(r * 100) + '%). Year ' + i + ': ' + nf(s.n[i]) + ' deer.';
-        else if(model === 'log') head = { lag: 'Lag: few breeders, so few births. Growth is slow at first.', exponential: 'Fast growth: plenty of food and many breeders.', slowing: 'Slowing: food and space run short as the herd nears K.', 'at K': 'At carrying capacity: births balance deaths at about ' + nf(K) + ' deer.' }[ph] || '';
-        else head = ph === 'overshoot' ? 'Overshoot: the herd passed K = ' + nf(K) + ' before the shortage caught up with it.' : ph === 'dieback' ? 'Dieback: the range was overgrazed; deaths outrun births and K itself has dropped.' : i > s.peakT ? 'After the crash the herd regrows, then settles near the lower K of the damaged range, about ' + nf(s.K[i]) + '.' : 'Growing fast toward K = ' + nf(K) + '. Watch what happens when it gets there.';
+    function paintGrowth(){
+      var s = sim(), sc = scaleFor(s), yi = Math.floor(st.year), N = s.n[yi], Kt = s.K[yi], L = G.land, fx = G.fx(st.K), mdl = model();
+      var load = mdl === 'exp' ? 0 : N / Math.max(1, Kt), dmg = mdl === 'over' ? Math.max(0, 1 - Kt / s.K[0]) : 0;
+      // the meadow (left of the fence) and the unusable land beyond it
+      var out = [];
+      out.push('<g clip-path="url(#pgv-isl-clip)">');
+      out.push('<rect class="pgv-mead" x="' + r1(L.x0 - 20) + '" y="' + r1(L.y0 - 20) + '" width="' + r1(fx - L.x0 + 20) + '" height="' + r1(L.y1 - L.y0 + 40) + '" style="fill:' + grassColor(load, dmg) + '"/>');
+      if(fx < L.x1 - 4){
+        out.push('<rect class="pgv-rock" x="' + r1(fx) + '" y="' + r1(L.y0 - 20) + '" width="' + r1(L.x1 - fx + 30) + '" height="' + r1(L.y1 - L.y0 + 40) + '"/>');
+        for(var b = 0; b < 26; b++){ var bx = fx + 10 + hash(b, 7) * (L.x1 - fx), by = L.y0 + hash(b, 8) * (L.y1 - L.y0); if(bx < L.x1 + 10) out.push('<ellipse class="pgv-boulder" cx="' + r1(bx) + '" cy="' + r1(by) + '" rx="' + r1(4 + hash(b, 9) * 6) + '" ry="' + r1(3 + hash(b, 9) * 3) + '"/>'); }
+        for(var t2 = 0; t2 < 8; t2++){ var tx2 = fx + 16 + hash(t2, 11) * (L.x1 - fx - 10), ty2 = L.y0 + 22 + hash(t2, 12) * (L.y1 - L.y0 - 30); if(tx2 < L.x1 - 6 && inIsland(tx2, ty2)) out.push('<use href="#pgv-tree" transform="translate(' + r1(tx2) + ' ' + r1(ty2) + ') scale(' + (G.phone ? 0.75 : 1) + ')"/>'); }
       }
-      why.push('<p><b>Exponential (J-curve).</b> With unlimited resources each year adds r × N, so the more deer, the faster it grows. The rule of 70 gives the doubling time: 70 ÷ (r in percent).</p>');
-      why.push('<p><b>Logistic (S-curve).</b> Limiting resources (food, water, space) slow growth by a factor (1 − N/K). Growth is fastest at K/2 and stops at K, the carrying capacity: the most the habitat can support over time.</p>');
-      why.push('<p><b>Overshoot and dieback.</b> Crowding takes time to bite (here, two years), so the herd passes K, eats the range faster than it regrows, and crashes. The damaged range has a lower K for years after.</p>');
-      why.push('<p class="bt-small">Survivorship curves and r- and K-selection are separate views: they answer different questions (when individuals die, how they reproduce).</p>');
-      T.explain($('.pg-say'), '<b>' + esc(head) + '</b>', why.join(''));
-      nums(s, td);
-      say(head);
-      if(LS){
-        LS.caption('<b>' + esc(head) + '</b>', 'explore');
-        var big = s.n[i] >= 1e6 && LS.root.classList.contains('ls-phone');   // pass 3: fits a phone's pill
-        LS.pills([{ k: 'Year ' + i, html: big ? esc(nf(s.n[i] / 1e6, 1)) + ' million' : esc(nf(s.n[i])) + ' deer', tone: 'readout' }], 'left', 'explore');
-        LS.pills(model === 'exp' ? [{ k: 'Doubles', html: 'every ' + nf(td, 1) + ' yr', tone: 'accent' }] : [], 'right', 'explore');   // pass 2: K is written on its dashed line
+      out.push('</g>');
+      // bare patches after overgrazing
+      if(dmg > 0.02){ for(var p = 0; p < Math.round(dmg * 26); p++){ var px = L.x0 + 10 + hash(p, 21) * (fx - L.x0 - 20), py = L.y0 + 10 + hash(p, 22) * (L.y1 - L.y0 - 20); if(inIsland(px, py)) out.push('<ellipse class="pgv-bare" cx="' + r1(px) + '" cy="' + r1(py) + '" rx="' + r1(10 + hash(p, 23) * 14) + '" ry="' + r1(5 + hash(p, 23) * 6) + '"/>'); } }
+      // grass tufts: fewer as the herd eats the meadow down
+      var tufts = Math.round(34 * Math.max(0, 1 - Math.min(1, load * 0.75) - dmg * 0.6));
+      for(var u = 0; u < tufts; u++){ var ux = L.x0 + 8 + hash(u, 31) * (fx - L.x0 - 16), uy = L.y0 + 12 + hash(u, 32) * (L.y1 - L.y0 - 16); if(inIsland(ux, uy)) out.push('<use href="#pgv-tuft" transform="translate(' + r1(ux) + ' ' + r1(uy) + ')"/>'); }
+      // the fence (posts and rails) across the island, unless there is no limit
+      if(mdl !== 'exp'){
+        var fy0 = L.y0 - 6, fy1 = L.y1 + 6, posts = Math.max(4, Math.round((fy1 - fy0) / 22));
+        out.push('<g class="pgv-fence"><line x1="' + r1(fx) + '" y1="' + r1(fy0) + '" x2="' + r1(fx) + '" y2="' + r1(fy1) + '" class="pgv-rail"/><line x1="' + r1(fx + 3) + '" y1="' + r1(fy0 + 4) + '" x2="' + r1(fx + 3) + '" y2="' + r1(fy1 - 4) + '" class="pgv-rail2"/>');
+        for(var k = 0; k <= posts; k++){ var yy = fy0 + (fy1 - fy0) * k / posts; out.push('<rect class="pgv-post" x="' + r1(fx - 3) + '" y="' + r1(yy - 7) + '" width="7" height="12" rx="1.5"/>'); }
+        out.push('</g>');
+        // the crowding sign on the fence: a small post with a board
+        var sgx = fx + 8, sgy = L.y1 - (G.phone ? 36 : 44), lab = 'Slow to feel crowding', fs = G.f.small, w0 = tw(lab, fs, 800) + 34;
+        var sx0 = Math.min(sgx, L.x1 + 12 - w0);
+        if(sx0 < sgx - 2) sx0 = Math.max(fx - w0 - 6, L.x0);
+        G.sign = [sx0, sgy - 15, w0, 30];
+        out.push('<g class="pgv-sign' + (st.lag ? ' is-on' : '') + '"><rect x="' + r1(sx0) + '" y="' + r1(sgy - 14) + '" width="' + r1(w0) + '" height="28" rx="8"/><circle cx="' + r1(sx0 + 14) + '" cy="' + r1(sgy) + '" r="6" class="pgv-sign-dot"/>' + T_(sx0 + 25, sgy + fs * 0.36, lab, 'pgv-sign-t', 'start', fs) + '</g>');
+      } else G.sign = null;
+      // the doe with her fawns (the r knob under them)
+      var nf2 = st.r >= 0.45 ? 3 : st.r >= 0.25 ? 2 : 1;
+      out.push('<g class="pgv-doe"><use href="#pgv-deer" transform="translate(' + r1(G.doe.x) + ' ' + r1(G.doe.y) + ') scale(' + (G.phone ? 1.05 : 1.3) + ')"/>');
+      for(var fw = 0; fw < nf2; fw++) out.push('<use href="#pgv-fawn" transform="translate(' + r1(G.doe.x - (G.phone ? 26 : 34) - fw * (G.phone ? 15 : 19)) + ' ' + r1(G.doe.y + 2) + ') scale(' + (G.phone ? 1 : 1.25) + ')"/>');
+      out.push('</g>');
+      gMid.innerHTML = out.join('');
+      // the herd: one element per drawn deer, kept between frames (new ones grow in, removed ones fade)
+      var n = Math.round(N / sc), sp = spots(fx, n), gh = gTop.querySelector('.pgv-herd');
+      if(!gh){ gh = mk('g', 'pgv-herd'); gTop.appendChild(gh); }
+      var fit = Math.min(n, sp.length);
+      for(var i = 0; i < Math.max(fit, herdEls.length); i++){
+        var e = herdEls[i];
+        if(i < fit){
+          if(!e){ e = mk('use', 'pgv-d is-in', {}); e.setAttributeNS('http://www.w3.org/1999/xlink', 'href', '#pgv-deer'); e.setAttribute('href', '#pgv-deer'); gh.appendChild(e); herdEls[i] = e; requestAnimationFrame((function(x){ return function(){ x.classList.remove('is-in'); }; })(e)); }
+          e.classList.remove('is-out');
+          var flip = hash(i, 41) > 0.5 ? -1 : 1, s0 = G.phone ? 0.78 : 0.95;
+          e.style.transform = 'translate(' + r1(sp[i][0]) + 'px,' + r1(sp[i][1]) + 'px) scale(' + (flip * s0) + ',' + s0 + ')';
+        } else if(e){ drop(e); herdEls[i] = null; }
       }
+      herdEls.length = fit;
+      G.drawnDeer = fit; G.scale = sc; G.N = N; G.over = n > sp.length;
+      // the count and the scale, top left of the island
+      var I = G.isl, top = [];
+      top.push(pill(I.x + 12, I.y + 22, 'Year ' + yi + ': ' + big(N) + ' deer', 'pgv-count', G.f.pill, 'start'));
+      top.push(T_(I.x + 14, I.y + 50, '1 deer drawn = ' + grp(sc), 'pgv-scale', 'start', G.f.small));
+      var cap = gTop.querySelector('.pgv-cap'); if(!cap){ cap = mk('g', 'pgv-cap'); gTop.insertBefore(cap, gh); }
+      cap.innerHTML = top.join('');
+      // the graph
+      var gg = gTop.querySelector('.pgv-graph'); if(!gg){ gg = mk('g', 'pgv-graph'); gTop.appendChild(gg); }
+      var gr = G.gr, o = { W: gr.w, H: gr.h, marker: yi, unit: 'deer', labels: true, ghost: st.year < YEARS, upto: yi };
+      if(mdl === 'exp'){ o.showK = false; o.yMax = 6000; }
+      gg.setAttribute('transform', 'translate(' + r1(gr.x) + ' ' + r1(gr.y) + ')');
+      gg.innerHTML = '<rect class="pgv-gcard" x="0" y="0" width="' + r1(gr.w) + '" height="' + r1(gr.h) + '" rx="12"/>' + growthSvg(s, o);
+      // controls on the picture
+      cK.place([G.ktrack[0], G.ktrack[1], G.ktrack[2], G.ktrack[3]]);
+      cR.place(G.rtrack);
+      if(G.sign) cLag.place(G.sign);
+      cLag.el.hidden = !G.sign;
+      // the cause line
+      var phz = S.phase(s, yi), setting = mdl === 'exp' ? 'No limit' : 'K = ' + grp(st.K) + ' deer' + (mdl === 'over' ? ', slow to feel crowding' : '');
+      var PW = { lag: 'Lag: few breeders', exponential: mdl === 'exp' ? 'Exponential: no limit' : 'Exponential: fast growth', slowing: 'Slowing: the meadow fills', 'at K': 'At K: births = deaths', overshoot: 'Overshoot: past K', dieback: 'Dieback: food runs out' };
+      var low = mdl === 'over' && yi > s.peakT;
+      if(low && phz === 'at K') PW['at K'] = 'Settles at a lower K';
+      if(low && phz === 'slowing') PW.slowing = 'Regrowing toward a lower K';
+      if(low && phz === 'exponential') PW.exponential = 'Regrowing after the crash';
+      var res = mdl === 'exp' ? 'Year ' + yi + ': ' + big(N) + ' deer' : yi >= YEARS && phz === 'at K' && !low ? 'Levels off at ' + grp(N) : 'Year ' + yi + ': ' + big(N) + ' deer';
+      if(st.take && st.year >= YEARS) cause.take(mdl === 'exp' ? 'With unlimited food the herd grows faster and faster: a J-curve. No real habitat allows that for long.' : mdl === 'over' ? 'A herd slow to feel crowding overshoots K, eats the meadow bare and crashes below the old carrying capacity.' : 'Limited food bends the J into an S: growth slows as the meadow fills and levels off at the carrying capacity.');
+      else cause.set([{ t: setting, role: 'k' }, { t: PW[phz], role: PHASE_CLS[phz] }, { t: res, role: 'n' }]);
+      live.textContent = cause.text();
+      prog.name('Year ' + yi);
     }
-    function nums(s, td){
-      var rows = [0, 5, 10, 15, 20, 25, 30, 35, 40].map(function(y){ return '<tr><th scope="row">' + y + '</th><td class="r">' + nf(s.n[y]) + '</td><td class="r">' + (model === 'exp' ? '·' : nf(s.K[y])) + '</td><td>' + PHASE[S.phase(s, y)] + '</td></tr>'; }).join('');
-      $('.pg-nums').innerHTML = '<h3 class="ls-title-l">The numbers behind the curve</h3>' +
-        '<div class="table-wrap" tabindex="0" role="region" aria-label="Deer by year"><table class="ls-tbl"><caption class="sr-only">Deer, carrying capacity and phase every 5 years</caption><thead><tr><th scope="col">Year</th><th scope="col">Deer</th><th scope="col">K</th><th scope="col">Phase</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-        '<p class="bt-small">r = ' + nf(r, 2) + ' per year (' + nf(r * 100) + '%)' + (td ? '; doubling time 70 / ' + nf(r * 100) + ' = ' + nf(td, 1) + ' years' : '') + '. ' + (model === 'over' ? 'Peak ' + nf(s.peak) + ' in year ' + s.peakT + '.' : '') + '</p>';
+    function grassColor(load, dmg){
+      var g0 = [98, 158, 70], g1 = [184, 160, 96], f = Math.max(0, Math.min(1, (load - 0.55) * 0.9 + dmg * 1.2));
+      if(document.documentElement.getAttribute('data-theme') === 'dark'){ g0 = [52, 104, 52]; g1 = [112, 98, 60]; }
+      return 'rgb(' + [0, 1, 2].map(function(k){ return Math.round(g0[k] + (g1[k] - g0[k]) * f); }).join(',') + ')';
     }
-    function survWords(){
-      var info = sel ? S.CURVE_INFO[sel] : null;
-      var head = info ? info.name + ': ' + info.what : 'Three ways a population can lose its members over a lifetime. Tap a type.';
-      $('.pg-who').innerHTML = info ? '<p class="pg-whoh">Who lives this way</p><ul class="pg-wl">' + info.who.map(function(w){ return '<li>' + esc(w) + '</li>'; }).join('') + '</ul><p class="bt-small">Usually with ' + esc(info.care) + '.</p>' : '';
-      var why = '<p><b>How to read it.</b> Start at 1,000 newborns and follow how many are still alive at each age. The y axis is a log scale, so a steady death rate (the same share dying each year) is a straight line: Type II.</p>' +
-        '<p><b>Type I</b>: high survival until old age (humans, elephants). <b>Type II</b>: a constant rate (many birds, lizards). <b>Type III</b>: most die young; the survivors live long (oysters, sea turtles, many fish and plants).</p>' +
-        '<p><b>Not the same as r and K.</b> Survivorship says when individuals die. r- and K-selection say how they reproduce. K-selected species often have Type I curves and r-selected species Type III, but the two ideas are not interchangeable.</p>';
-      T.explain($('.pg-say'), '<b>' + esc(head) + '</b>', why);
-      $('.pg-nums').innerHTML = '<h3 class="ls-title-l">Survivors out of 1,000</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Survivorship values"><table class="ls-tbl"><thead><tr><th scope="col">Age</th><th scope="col">Type I</th><th scope="col">Type II</th><th scope="col">Type III</th></tr></thead><tbody>' +
-        [0, 2, 4, 6, 8, 10].map(function(i){ return '<tr><th scope="row">' + (i * 10) + '%</th><td class="r">' + nf(S.CURVES.I[i]) + '</td><td class="r">' + nf(S.CURVES.II[i]) + '</td><td class="r">' + nf(S.CURVES.III[i], 1) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="bt-small">Idealized shapes for teaching; real species fall between them.</p>';
-      say(head);
-      if(LS){ LS.caption('<b>' + esc(head) + '</b>', 'explore'); LS.pills(sel ? [{ k: 'Curve', html: 'Type ' + sel, tone: 'accent' }] : [], 'left', 'explore'); LS.pills([], 'right', 'explore')   /* pass 2: the axis says log scale */; }
+
+    /* ---------------------------------------------------- Survivorship */
+    var walkOn = false, walkers = [];
+    function pickSpecies(id){
+      st.sp = id; st.take = false; spTaps.forEach(function(t, i){ t.pressed(SPECIES[i].id === id); });
+      cancelAnimationFrame(raf); raf = 0;
+      if(K.reduced()){ st.sx = 1; xfade(); paint(); st.take = true; paint(); return; }
+      st.sx = 0; walkOn = true; var t0 = 0;
+      function fr(t){ if(!walkOn) return; if(!t0) t0 = t; st.sx = Math.min(1, (t - t0) / 3600); paint(); if(st.sx < 1) raf = requestAnimationFrame(fr); else { walkOn = false; raf = 0; st.take = true; paint(); } }
+      raf = requestAnimationFrame(fr);
     }
-    function rkWords(){
-      var done = distUpto === dist.Y;
-      var head = done ? 'After the flood, the r-selected population is back near K in ' + dist.rec.r + ' years; the K-selected one takes ' + dist.rec.K + '.' : 'The flood knocks both populations to 20% of K. Watch them recover.';
-      if(!touched) head = 'Two ways to spend energy on reproduction: many small offspring (r) or a few well cared for (K). Hit both with a flood.';
-      var why = '<p><b>r-selected</b>: many small offspring, early breeding, little care, short lives. A high biotic potential lets the population rebound fast after a disturbance and spread fast into new places (many invasive species).</p>' +
-        '<p><b>K-selected</b>: few large offspring, late breeding, much care, long lives. The population stays near K, but after a crash it recovers slowly, so hunting and habitat loss hit it hard.</p>' +
-        '<p class="bt-small">The two curves come from the same logistic model with r = 0.9 and r = 0.12 per year.</p>';
-      T.explain($('.pg-say'), '<b>' + esc(head) + '</b>', why);
-      $('.pg-nums').innerHTML = '<h3 class="ls-title-l">Traits side by side</h3><div class="table-wrap" tabindex="0" role="region" aria-label="r and K traits"><table class="ls-tbl"><thead><tr><th scope="col">Trait</th><th scope="col">r-selected</th><th scope="col">K-selected</th></tr></thead><tbody>' +
-        S.TRAITS.map(function(t){ return '<tr><th scope="row">' + esc(t.trait) + '</th><td>' + esc(t.r) + '</td><td>' + esc(t.K) + '</td></tr>'; }).join('') + '</tbody></table></div>';
-      say(head);
-      if(LS){ LS.caption('<b>' + esc(head) + '</b>', 'explore'); LS.pills([], 'left', 'explore'); LS.pills([], 'right', 'explore'); }   // pass 2: each recovery time is written over its own curve
+    function drawSurvStatic(){
+      var out = ['<rect x="0" y="0" width="' + G.W + '" height="' + G.H + '" fill="url(#pgv-sky)"/>'];
+      // the three species cards
+      SPECIES.forEach(function(sp, i){
+        var b = G.sp[i], cx = b.x + b.w / 2;
+        out.push('<rect class="pgv-spcard" x="' + r1(b.x) + '" y="' + r1(b.y) + '" width="' + r1(b.w) + '" height="' + r1(b.h) + '" rx="14"/>');
+        var sc = (G.phone ? 1.6 : 2.2) * (sp.key === 'elephant' ? 1 : sp.key === 'bird' ? 1.25 : 1.3), cy = b.y + b.h * 0.6;
+        out.push('<use href="#pgv-' + (sp.key === 'elephant' ? 'ele' : sp.key) + '" transform="translate(' + r1(cx - 2) + ' ' + r1(cy) + ') scale(' + sc + ')"/>');
+        out.push(T_(cx, b.y + b.h - 8, sp.name, 'pgv-spname', 'middle', G.f.lab));
+      });
+      // the age road
+      var R = G.road, y = R.y, hb = G.band / 2, x0 = (G.wide ? G.spw + 14 : 6);
+      out.push('<rect class="pgv-road" x="' + r1(x0) + '" y="' + r1(y - hb) + '" width="' + r1(R.x1 + 14 - x0) + '" height="' + r1(G.band) + '" rx="10"/>');
+      out.push('<line class="pgv-start" x1="' + r1(R.x0) + '" x2="' + r1(R.x0) + '" y1="' + r1(y - hb) + '" y2="' + r1(y + hb) + '"/>');
+      [0, 0.25, 0.5, 0.75, 1].forEach(function(f){ var x = R.x0 + (R.x1 - R.x0) * f; out.push('<line class="pgv-rtick" x1="' + r1(x) + '" x2="' + r1(x) + '" y1="' + r1(y + hb) + '" y2="' + r1(y + hb + 6) + '"/>' + T_(x, y + hb + 20, f === 0 ? 'birth' : Math.round(f * 100) + '%', 'pgv-tk', f === 1 ? 'end' : 'middle', G.f.small)); });
+      out.push(T_(R.x1 + 12, y - hb - 10, 'age: % of the longest life', 'pgv-axl', 'end', G.f.small));
+      gBg.innerHTML = out.join('');
     }
-    function stop(){ if(playing){ playing.stop(); playing = null; } if(distLoop){ distLoop.stop(); distLoop = null; } var b = $('.pg-play'); if(b) b.textContent = 'Play ' + years + ' years'; }
-    function play(){
-      stop(); act(); upto = 0; marker = 0; draw();
-      var b = $('.pg-play'); b.textContent = 'Playing…';
-      playing = P.loop(function(dt, t){ var y = Math.min(years, Math.floor(t / 4 * years)); if(y !== upto){ upto = y; marker = y; draw(); } return y < years; },
-        { duration: 4.2, still: function(){ upto = years; marker = years; draw(); }, onEnd: function(){ upto = years; marker = years; playing = null; b.textContent = 'Play again'; draw(); T.event('apenv-tool-run', { tool: 'population-growth', model: model }); } });
-      playing.start();
+    function survY(v){ var g = G.sg, T0 = 30, B = g.h - 40; return g.y + B - (B - T0) * Math.log10(Math.max(1, v)) / 3; }
+    function survX(f){ var g = G.sg, L = G.phone ? 46 : 60, R = g.w - (G.phone ? 16 : 26); return g.x + L + (R - L) * f; }
+    function paintSurv(){
+      var sp = SPECIES.filter(function(x){ return x.id === st.sp; })[0], R = G.road, out = [];
+      // the 100 walkers: a block of 10 x 10 that walks right; each stops and fades where it dies
+      var gw = gMid.querySelector('.pgv-walk'); if(!gw){ gw = mk('g', 'pgv-walk'); gMid.appendChild(gw); }
+      var key = sp ? sp.key : '';
+      if(gw.getAttribute('data-k') !== key){ gw.innerHTML = ''; walkers = []; gw.setAttribute('data-k', key);
+        if(sp){ for(var i = 0; i < 100; i++){ var e = mk('use', 'pgv-wk'); e.setAttribute('href', '#pgv-' + (sp.key === 'elephant' ? 'ele' : sp.key)); gw.appendChild(e); walkers.push({ el: e, k: 100 - i, d: deathAge(sp.curve, 100 - i) }); } } }
+      var alive = 0, x = st.sx, rows = 10, bw = G.bw, rowH = G.rowH, s0 = sp ? rowH * 1.55 / ({ elephant: 26, bird: 11, oyster: 12 })[sp.key] : 1;
+      walkers.forEach(function(w, i){
+        var row = i % rows, col = Math.floor(i / rows), dead = w.d < x - 1e-9, xx = Math.min(x, w.d);
+        var px = R.x0 + (R.x1 - R.x0) * xx - (col + 0.5) * bw + (row % 2) * bw * 0.3, py = R.y - G.band / 2 + 8 + (row + 1) * rowH;
+        w.el.style.transform = 'translate(' + r1(px) + 'px,' + r1(py) + 'px) scale(' + r1(s0 * 100) / 100 + ')';
+        w.el.classList.toggle('is-dead', dead);
+        if(!dead) alive++;
+      });
+      G.alive = alive;
+      gMid.querySelectorAll('.pgv-wlab').forEach(function(e){ e.remove(); });
+      // the graph: all three curves faint for comparison, the chosen one drawing as they walk
+      var g = G.sg, gg = gTop.querySelector('.pgv-sgraph'); if(!gg){ gg = mk('g', 'pgv-sgraph'); gTop.appendChild(gg); }
+      var L = survX(0), Rr = survX(1), o = [];
+      o.push('<rect class="pgv-gcard" x="' + r1(g.x) + '" y="' + r1(g.y) + '" width="' + r1(g.w) + '" height="' + r1(g.h) + '" rx="12"/>');
+      [1, 10, 100, 1000].forEach(function(v){ var yy = survY(v); o.push('<line class="pg-grid" x1="' + r1(L) + '" x2="' + r1(Rr) + '" y1="' + r1(yy) + '" y2="' + r1(yy) + '"/>' + T_(L - 7, yy + 4, nf(v), 'pg-tk', 'end')); });
+      [0, 0.5, 1].forEach(function(f){ o.push(T_(survX(f), survY(1) + 18, Math.round(f * 100) + '%', 'pg-tk', 'middle')); });
+      o.push(T_(L, g.y + 18, 'survivors of 1,000 born (log scale)', 'pg-axl', 'start'));
+      ['I', 'II', 'III'].forEach(function(t){
+        var on = sp && sp.curve === t, pts = [];
+        for(var j = 0; j <= 50; j++){ var f = j / 50; if(on && f > x + 1e-9) break; pts.push(r1(survX(f)) + ',' + r1(survY(survAt(t, f)))); }
+        if(on && x < 1) pts.push(r1(survX(x)) + ',' + r1(survY(survAt(t, x))));
+        o.push('<polyline class="pg-surv s-' + t + (on ? ' is-sel' : ' is-dim') + '" points="' + pts.join(' ') + '"/>');
+        var lf = { I: 0.62, II: 0.3, III: 0.2 }[t], ly = survY(survAt(t, lf)) + (t === 'III' ? 18 : -10), lx = survX(lf) + (t === 'II' ? 6 : 0);
+        if(!on || x >= lf) o.push('<g class="pg-sl s-' + t + (on ? '' : ' is-dim') + '">' + T_(lx, ly, 'Type ' + t, '', t === 'II' ? 'start' : 'middle') + '</g>');
+      });
+      if(sp){ var cy2 = survY(Math.max(1, survAt(sp.curve, x))); o.push('<circle class="pgv-sdot s-' + sp.curve + '" cx="' + r1(survX(x)) + '" cy="' + r1(cy2) + '" r="6"/>'); }
+      gg.innerHTML = o.join('');
+      // the count on the road
+      var cg = gTop.querySelector('.pgv-left'); if(!cg){ cg = mk('g', 'pgv-left'); gTop.appendChild(cg); }
+      var py0 = R.y - G.band / 2 - 20, px0 = G.wide ? G.spw + 14 : 6;
+      if(sp) cg.innerHTML = pill(px0, py0, alive + ' of 100 alive', 'pgv-count', G.f.pill, 'start');
+      else cg.innerHTML = pill((R.x0 + R.x1) / 2, R.y, 'Tap a species', 'pgv-ask', G.f.pill, 'middle');
+      SPECIES.forEach(function(s2, i){ var b = G.sp[i]; spTaps[i].place([b.x, b.y, b.w, b.h]); spTaps[i].el.hidden = false; });
+      if(!sp){ cause.set([{ t: 'Pick a species', role: 'n' }, { t: '100 newborns walk to old age', role: 'k' }]); return; }
+      var pct = Math.round(x * 100);
+      if(st.take && x >= 1) cause.take('Survivorship curves show when individuals die: Type I late in life, Type II at a steady rate, Type III mostly young.');
+      else cause.set([{ t: sp.name, role: 'sp' }, { t: 'Type ' + sp.curve + ': ' + (sp.curve === 'I' ? 'most die old' : sp.curve === 'II' ? 'steady losses' : 'most die young'), role: 's-' + sp.curve }, { t: (x <= 0 ? 'Birth' : 'Age ' + pct + '%') + ': ' + alive + ' of 100 alive', role: 'n' }]);
+      live.textContent = cause.text();
     }
-    function hit(){
-      stop(); act(); distUpto = 0; draw();
-      distLoop = P.loop(function(dt, t){ var y = Math.min(dist.Y, Math.floor(t / 3.5 * dist.Y)); if(y !== distUpto){ distUpto = y; draw(); } return y < dist.Y; },
-        { duration: 3.7, still: function(){ distUpto = dist.Y; draw(); }, onEnd: function(){ distUpto = dist.Y; distLoop = null; draw(); } });
-      distLoop.start();
+
+    /* ---------------------------------------------------- r and K */
+    var floodOn = false, rkEls = { m: [], e: [] };
+    function flood(){
+      if(st.rk !== 'before') return;
+      cancelAnimationFrame(raf);
+      cRiver.el.hidden = true; again.hidden = false;
+      if(K.reduced()){ st.rk = 'after'; st.rt = 0; st.flood = 0; prog.value(0); xfade(); paint(); return; }
+      st.rk = 'flood'; st.flood = 0; floodOn = true; var t0 = 0;
+      function fr(t){ if(!floodOn) return; if(!t0) t0 = t; st.flood = Math.min(1, (t - t0) / 2000); paint(); if(st.flood < 1) raf = requestAnimationFrame(fr); else { floodOn = false; raf = 0; st.rk = 'after'; st.rt = 0; st.flood = 0; prog.value(0); paint(); player.start(); } }
+      raf = requestAnimationFrame(fr);
     }
-    function setView(v){
-      stop(); view = v;
-      $('.pg-g').hidden = v !== 'growth'; $('.pg-s').hidden = v !== 'surv'; $('.pg-r').hidden = v !== 'rk';
-      if(v === 'rk') distUpto = dist.Y;
-      draw();
+    function rkReset(){ stopAll(); st.rk = 'before'; st.rt = 0; st.flood = 0; st.take = false; again.hidden = true; cRiver.el.hidden = false; xfade(); paint(); }
+    function rkNow(){
+      // shares of K drawn now: before = 1; during the flood the water takes 80% as it peaks; after = the recovery
+      if(st.rk === 'before') return { m: 1, e: 1 };
+      if(st.rk === 'flood'){ var f = Math.min(1, Math.max(0, (st.flood - 0.25) / 0.35)); return { m: 1 - (1 - RK.left) * f, e: 1 - (1 - RK.left) * f }; }
+      return { m: at(RKS.m, st.rt), e: at(RKS.e, st.rt) };
     }
-    function onClick(e){
-      var b = e.target.closest('button'); if(!b) return;
-      if(b.classList.contains('pg-view')){ act(); setView(b.getAttribute('data-v')); return; }
-      if(b.classList.contains('pg-m')){ model = b.getAttribute('data-m'); act(); stop(); upto = years; marker = years; draw(); if(LS) LS.close(); return; }
-      if(b.classList.contains('pg-play')){ play(); return; }
-      if(b.classList.contains('pg-t')){ var t = b.getAttribute('data-t'); sel = sel === t ? null : t; act(); draw(); return; }
-      if(b.classList.contains('pg-hit')){ hit(); return; }
+    function drawRkStatic(){
+      var out = [];
+      G.hab.forEach(function(h, i){
+        out.push('<rect x="' + r1(h.x) + '" y="' + r1(h.y) + '" width="' + r1(h.w) + '" height="' + r1(h.h) + '" fill="url(#pgv-sky)"/>');
+        var gy = h.y + h.h * 0.42;
+        out.push('<path class="pgv-hill' + (i ? ' is-sav' : '') + '" d="M' + r1(h.x) + ' ' + r1(gy) + ' C' + r1(h.x + h.w * 0.3) + ' ' + r1(gy - 18) + ' ' + r1(h.x + h.w * 0.6) + ' ' + r1(gy + 8) + ' ' + r1(h.x + h.w) + ' ' + r1(gy - 10) + ' L' + r1(h.x + h.w) + ' ' + r1(h.y + h.h) + ' L' + r1(h.x) + ' ' + r1(h.y + h.h) + 'Z" fill="url(#' + (i ? 'pgv-sav' : 'pgv-mead') + ')"/>');
+        if(i === 0){ for(var w = 0; w < 18; w++) out.push('<use href="#pgv-tuft" transform="translate(' + r1(h.x + 10 + hash(w, 51) * (h.w - 20)) + ' ' + r1(gy + 10 + hash(w, 52) * (h.h * 0.55)) + ') scale(1.2)"/>'); }
+        else { for(var a = 0; a < 3; a++) out.push('<use href="#pgv-acacia" transform="translate(' + r1(h.x + h.w * (0.18 + a * 0.32)) + ' ' + r1(gy + 2) + ') scale(' + (G.phone ? 1 : 1.3) + ')"/>'); }
+        out.push(pill(h.x + 12, h.y + 22, i ? 'Elephants (K-selected)' : 'Field mice (r-selected)', 'pgv-hname', G.f.pill, 'start'));
+      });
+      gBg.innerHTML = out.join('');
     }
-    host.addEventListener('click', onClick);
-    svg.addEventListener('keydown', function(e){
-      if(view !== 'growth') return;
-      var k = e.key, m = marker;
-      if(k === 'ArrowLeft' || k === 'ArrowDown') m--; else if(k === 'ArrowRight' || k === 'ArrowUp') m++; else if(k === 'Home') m = 0; else if(k === 'End') m = upto; else return;
-      e.preventDefault(); stop(); act(); marker = Math.max(0, Math.min(upto, m)); draw();
-    });
-    svg.addEventListener('pointerdown', function(e){ if(view !== 'growth') return; scrub(e); svg.setPointerCapture && svg.setPointerCapture(e.pointerId); svg._drag = true; });
-    svg.addEventListener('pointermove', function(e){ if(svg._drag) scrub(e); });
-    svg.addEventListener('pointerup', function(){ svg._drag = false; });
-    function scrub(e){
-      var b = svg.getBoundingClientRect(), wh = size(), ph = wh[0] < 520, L = ph ? 46 : 64, R = wh[0] - (ph ? 12 : 22);
-      var xx = (e.clientX - b.left) * wh[0] / b.width, y = Math.round((xx - L) / (R - L) * years);
-      stop(); act(); marker = Math.max(0, Math.min(upto, y)); draw();
+    function placeAnimals(h, n, kind, rows){
+      var gy = h.y + h.h * 0.5, xs = [], cols = Math.ceil(40 / rows), sx = (h.w - 40) / cols, sy = (h.y + h.h - 12 - gy) / rows;
+      for(var i = 0; i < n; i++){ var row = i % rows, col = Math.floor(i / rows) % cols, layer2 = Math.floor(i / 40); xs.push([h.x + 24 + (col + 0.5 + (row % 2) * 0.4) * sx + (hash(i, kind === 'm' ? 61 : 62) - 0.5) * sx * 0.5 + layer2 * 6, gy + 8 + (row + 0.6) * sy + layer2 * 4]); }
+      return xs;
     }
+    function paintRk(){
+      var now = rkNow(), hm = G.hab[0], he = G.hab[1], nm = Math.round(now.m * RK.mK / RK.mPer), ne = Math.round(now.e * RK.eK / RK.ePer);
+      var drown = st.rk === 'flood' ? st.flood : 0;
+      [['m', hm, nm, 'pgv-mouse', G.phone ? 0.9 : 1.15, 4], ['e', he, ne, 'pgv-ele', G.phone ? 0.42 : 0.62, 4]].forEach(function(a){
+        var kind = a[0], h = a[1], n = a[2], gg = gMid.querySelector('.pgv-' + kind); if(!gg){ gg = mk('g', 'pgv-' + kind); gMid.appendChild(gg); }
+        var pos = placeAnimals(h, Math.max(n, rkEls[kind].length), kind, a[5]), els = rkEls[kind];
+        for(var i = 0; i < Math.max(n, els.length); i++){
+          var e = els[i];
+          if(i < n){ if(!e){ e = mk('use', 'pgv-an is-in'); e.setAttribute('href', '#' + a[3]); gg.appendChild(e); els[i] = e; requestAnimationFrame((function(x){ return function(){ x.classList.remove('is-in'); }; })(e)); } e.style.transform = 'translate(' + r1(pos[i][0]) + 'px,' + r1(pos[i][1] - (drown > 0 && drown < 0.6 ? Math.sin(drown * 9 + i) * 2 : 0)) + 'px) scale(' + (hash(i, 71) > 0.5 ? -a[4] : a[4]) + ',' + a[4] + ')'; }
+          else if(e){ drop(e); els[i] = null; }
+        }
+        els.length = n;
+      });
+      // the counts
+      var cg = gTop.querySelector('.pgv-rkc'); if(!cg){ cg = mk('g', 'pgv-rkc'); gTop.appendChild(cg); }
+      var M = Math.round(now.m * RK.mK), E = Math.round(now.e * RK.eK);
+      cg.innerHTML = pill(hm.x + hm.w - 12, hm.y + 22, grp(M) + ' mice', 'pgv-count is-m', G.f.pill, 'end') + pill(he.x + he.w - 12, he.y + 22, grp(E) + ' elephants', 'pgv-count is-e', G.f.pill, 'end') +
+        T_(hm.x + 14, hm.y + 50, '1 mouse drawn = ' + RK.mPer, 'pgv-scale', 'start', G.f.small);
+      // the river, and the flood water over both habitats
+      var R = G.river, rv = gMid.querySelector('.pgv-river'); if(!rv){ rv = mk('g', 'pgv-river'); gMid.appendChild(rv); }
+      var lvl = st.rk === 'flood' ? Math.sin(Math.min(1, st.flood) * Math.PI) : 0, top = R.y - lvl * (G.phone ? 2 * G.hab[0].h * 0.6 : G.hab[0].h * 0.62);
+      rv.innerHTML = '<rect class="pgv-water" x="0" y="' + r1(top) + '" width="' + G.W + '" height="' + r1(R.y + R.h - top) + '" fill="url(#pgv-riv)"/>' +
+        '<path class="pgv-ripple" d="M10 ' + r1(top + 14) + ' q12 -5 24 0 t24 0 M' + r1(G.W * 0.4) + ' ' + r1(top + 24) + ' q12 -5 24 0 t24 0 M' + r1(G.W * 0.75) + ' ' + r1(top + 16) + ' q12 -5 24 0 t24 0"/>' +
+        (st.rk === 'before' ? T_(G.W / 2, R.y + R.h / 2 + 5, 'River', 'pgv-rname', 'middle', G.f.lab) : '');
+      cRiver.place([G.W * 0.25, R.y + 2, G.W * 0.5, R.h - 4]);
+      cRiver.el.hidden = st.rk !== 'before';
+      // the graph: both as a share of K over the years after the flood
+      var g = G.rg, gg2 = gTop.querySelector('.pgv-rgraph'); if(!gg2){ gg2 = mk('g', 'pgv-rgraph'); gTop.appendChild(gg2); }
+      var L = g.x + (G.phone ? 46 : 58), Rr = g.x + g.w - (G.phone ? 14 : 24), T0 = g.y + 30, B = g.y + g.h - 34, yMax = 1.5;
+      var X = function(t){ return L + (Rr - L) * t / YEARS; }, Y = function(v){ return B - (B - T0) * Math.min(v, yMax) / yMax; }, o = [];
+      o.push('<rect class="pgv-gcard" x="' + r1(g.x) + '" y="' + r1(g.y) + '" width="' + r1(g.w) + '" height="' + r1(g.h) + '" rx="12"/>');
+      [0, 0.5, 1, 1.5].forEach(function(v){ o.push('<line class="pg-grid" x1="' + r1(L) + '" x2="' + r1(Rr) + '" y1="' + r1(Y(v)) + '" y2="' + r1(Y(v)) + '"/>' + T_(L - 6, Y(v) + 4, Math.round(v * 100) + '%', 'pg-tk', 'end')); });
+      [0, 10, 20, 30, 40].forEach(function(t){ o.push(T_(X(t), B + 17, String(t), 'pg-tk', 'middle')); });
+      o.push('<line class="pg-K" x1="' + r1(L) + '" x2="' + r1(Rr) + '" y1="' + r1(Y(1)) + '" y2="' + r1(Y(1)) + '"/>' + T_(L + 4, Y(1) - 6, 'K', 'pg-Kl', 'start'));
+      o.push(T_(L, g.y + 18, 'share of K (100% = full)', 'pg-axl', 'start'));
+      if(g.w > 360) o.push(T_(Rr, g.y + 18, 'years after the flood', 'pg-axl', 'end'));
+      if(st.rk === 'after'){
+        var upto = st.rt;
+        ['m', 'e'].forEach(function(k){ var arr = RKS[k], pts = []; for(var t = 0; t <= Math.floor(upto); t++) pts.push(r1(X(t)) + ',' + r1(Y(arr[t]))); pts.push(r1(X(upto)) + ',' + r1(Y(at(arr, upto)))); o.push('<polyline class="pgv-rline is-' + k + '" points="' + pts.join(' ') + '"/><circle class="pgv-rdot is-' + k + '" cx="' + r1(X(upto)) + '" cy="' + r1(Y(at(arr, upto))) + '" r="5.5"/>'); });
+        var lm = Y(at(RKS.m, upto)), le = Y(at(RKS.e, upto)), xd = X(upto), endR = xd > Rr - 96, xe = endR ? xd - 10 : xd + 10;
+        if(endR){ lm -= 12; le -= 12; }
+        if(Math.abs(lm - le) < 18){ if(lm < le) le = lm + 18; else lm = le + 18; }
+        if(endR && Math.abs(Math.max(lm, le) - (Y(at(RKS.m, upto)) + Y(at(RKS.e, upto))) / 2) < 9){ var dd = 10; lm -= dd; le -= dd; }
+        o.push(T_(xe, lm + 4, 'mice', 'pgv-rl is-m', endR ? 'end' : 'start'), T_(xe, le + 4, 'elephants', 'pgv-rl is-e', endR ? 'end' : 'start'));
+      } else o.push(T_((L + Rr) / 2, (T0 + B) / 2 + 5, st.rk === 'flood' ? 'The flood' : 'Both steady at K before the flood', 'pgv-axl', 'middle', G.f.lab));
+      gg2.innerHTML = o.join('');
+      prog.el.classList.toggle('is-off', st.rk !== 'after'); prog.input.disabled = st.rk !== 'after';
+      prog.name(st.rk === 'after' ? 'Year ' + Math.floor(st.rt) + ' after the flood' : 'Before the flood');
+      if(st.rk === 'before') cause.set([{ t: grp(M) + ' mice', role: 'm' }, { t: grp(E) + ' elephants', role: 'e' }, { t: 'Both steady at K', role: 'k' }]);
+      else if(st.rk === 'flood') cause.set([{ t: 'Flood', role: 'n' }, { t: 'Both lose 80%', role: 'ph-die' }]);
+      else if(st.take && st.rt >= YEARS) cause.take('After a disaster many fast breeders (r-selected) bounce back in a few years; few slow breeders (K-selected) take decades.');
+      else { var t2 = Math.floor(st.rt); cause.set([{ t: 'Year ' + t2, role: 'n' }, { t: grp(M) + ' mice' + (M > RK.mK * 1.02 ? ': past K' : M >= RK.mK * 0.95 ? ': back' : ''), role: 'm' }, { t: grp(E) + ' elephants' + (E >= RK.eK * 0.95 ? ': back' : ''), role: 'e' }]); }
+      live.textContent = cause.text();
+      G.rkDrawn = { m: rkEls.m.length, e: rkEls.e.length, M: M, E: E };
+    }
+
+    /* ---------------------------------------------------- paint and layout */
+    var drawnTab = '';
+    function paint(){
+      if(!G) return;
+      if(drawnTab !== st.tab){ drawnTab = st.tab; gMid.innerHTML = ''; gTop.innerHTML = ''; herdEls = []; walkers = []; rkEls = { m: [], e: [] }; drawStatic(); }
+      var gtab = st.tab === 'growth';
+      cK.hide(!gtab); cR.hide(!gtab); cLag.el.hidden = !gtab || st.K >= KOFF;
+      spTaps.forEach(function(t){ t.el.hidden = st.tab !== 'survivorship'; });
+      cRiver.el.hidden = st.tab !== 'rk' || st.rk !== 'before';
+      again.hidden = st.tab !== 'rk' || st.rk === 'before';
+      timeRow.hidden = st.tab === 'survivorship';
+      if(gtab) paintGrowth(); else if(st.tab === 'survivorship') paintSurv(); else paintRk();
+      if(cue.active()) cue.place();
+    }
+    function drawStatic(){ defsOnce(); if(st.tab === 'growth') drawGrowthStatic(); else if(st.tab === 'survivorship') drawSurvStatic(); else drawRkStatic(); }
+    function layoutNow(force){
+      var W = Math.round(sceneBox.getBoundingClientRect().width);
+      if(!W) return;
+      var H0 = availH(W <= 640);
+      if(!force && W === lastW && H0 === lastH && G){ if(cue.active()) cue.place(); return; }
+      lastW = W; lastH = H0;
+      G = geo(W);
+      sceneBox.style.height = G.H + 'px';
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + G.H);
+      drawnTab = '';
+      prog.value(st.tab === 'rk' ? Math.floor(st.rt) : Math.floor(st.year));
+      paint();
+      if(cue.active()) cue.place();
+      if(tour && tour.active()) tour.place();
+    }
+
+    /* ---------------------------------------------------- Show me how */
+    function knobOf(c){ return c.el.querySelector('.tk2-knob') || c.el; }
+    function startTour(force){
+      if(st.mode !== 'explore') return;
+      stopTour(); if(force) hideCue(false);
+      var steps = st.tab === 'growth' ? [
+        { id: 'fence', text: 'Drag the fence: more meadow feeds more deer (a higher carrying capacity, K). Its far end is No limit.', target: function(){ return knobOf(cK); } },
+        { id: 'time', text: 'Drag the years or press Watch it happen to see the herd grow.', target: function(){ return prog.el; } },
+        { id: 'rate', text: 'The doe sets how fast the herd breeds (r); the sign on the fence makes the herd slow to feel crowding.', target: function(){ return knobOf(cR); } }]
+        : st.tab === 'survivorship' ? [
+        { id: 'species', text: 'Tap a species: 100 newborns walk toward old age.', target: function(){ return spTaps[0].el; } },
+        { id: 'curve', text: 'They drop out where that species loses them, and the curve draws below on a log scale.', target: function(){ return sceneBox; } }]
+        : [
+        { id: 'flood', text: 'Tap the river: a flood takes most of both populations.', target: function(){ return cRiver.el.hidden ? again : cRiver.el; } },
+        { id: 'time', text: 'Then the years run: watch who comes back and how fast.', target: function(){ return prog.el; } }];
+      tour = K.tour({ key: 'apenv-pop-' + st.tab, label: 'Show me how', steps: steps });
+      if(force) tour.start(true);
+    }
+    function stopTour(){ if(tour){ tour.stop(); tour = null; } }
+    function tourDid(id){ if(tour && tour.active()) tour.did(id); }
+
+    /* ---------------------------------------------------- "?" */
+    function refHtml(){
+      var s = sim(), td = S.doublingTime(st.r);
+      var rows = S.TRAITS.map(function(t){ return [esc(t.trait), esc(t.r), esc(t.K)]; });
+      ref.innerHTML = '<p class="pgv-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this screen.</p>' +
+        '<h3 class="ls-title-l">Growth</h3>' +
+        '<p><b>Exponential growth</b> (no limit): each year the herd adds r times its size, N(next year) = N + rN, so it grows faster and faster: a J-curve. Doubling time by the rule of 70 = 70 ÷ (r × 100) = 70 ÷ ' + Math.round(st.r * 100) + ' ≈ ' + nf(td, 1) + ' years.</p>' +
+        '<p><b>Logistic growth</b> (a carrying capacity K): N(next year) = N + rN(1 − N/K). Near zero it grows like the J-curve; as N nears K, births and deaths come into balance and it levels off: an S-curve. The fastest growth is at half of K.</p>' +
+        '<p><b>Overshoot and dieback</b>: a herd that feels crowding only after a delay (here 2 years) keeps breeding past K, eats the meadow down, and the damaged range then holds fewer (here 55% of K). The 2 year delay is a teaching model; the classic real case is the reindeer of St. Matthew Island (29 released in 1944, about 6,000 in 1963, 42 after the crash; Klein 1968).</p>' +
+        '<p><b>Settings now</b>: start ' + N0 + ' deer (fixed), r = ' + st.r.toFixed(2) + ' a year, ' + (st.K >= KOFF ? 'no limit' : 'K = ' + grp(st.K) + ' deer') + '. After 40 years: ' + big(s.n[YEARS]) + ' deer. One drawn deer stands for a number of deer, named on the island, so the herd on the picture always matches the count.</p>' +
+        '<h3 class="ls-title-l">Survivorship curves</h3>' +
+        '<p>Survivors out of 1,000 newborns at each age (a share of the longest life span), on a log scale. <b>Type I</b>: most live to old age, then die (elephants, humans). <b>Type II</b>: the same share dies at every age, a straight line on a log scale (many songbirds, squirrels). <b>Type III</b>: most die very young, and the few survivors live long (oysters, sea turtles, most fish). Real species fall between the idealized types.</p>' +
+        '<h3 class="ls-title-l">r- and K-selected species</h3>' +
+        T.dataTable(['Trait', 'r-selected', 'K-selected'], rows, 'The two reproductive strategies (a continuum: most species fall between)') +
+        '<p class="bt-small">Survivorship (when individuals die) and r and K (how they reproduce) are related but not the same idea: many K-selected species have Type I curves and many r-selected species Type III, but not all. In the r and K screen the flood takes 80% of each; the mice then grow every half year with a 1 step delay (so they swing past K before settling) and the elephants every year at r = 0.12 (both logistic, teaching models).</p>';
+    }
+    ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ if(LS && LS.close) LS.close(); setTimeout(function(){ startTour(true); }, 280); } });
+
     function studio(pane, s){
       LS = s;
-      // Pass 3: the growth model chips and the K slider wait in Details,
-      // behind a Setup row that names the model and K; the dock keeps r,
-      // Play and the three views.
-      var n0b = $('.pg-n0'), lab = document.createElement('p');
-      lab.className = 'ls-lbl'; lab.textContent = 'Growth model';
-      n0b.parentNode.insertBefore(lab, n0b); n0b.parentNode.insertBefore($('.pg-models'), n0b); n0b.parentNode.insertBefore($('.pg-sl-k'), n0b);
-      setupRow = T.studioPane(pane, s, { task: { title: 'Watch a population grow toward what its habitat can hold.', todo: T.isStd(s) ? 'Press Play. Then pick Exponential or Overshoot from the menu over the graph and compare the curves.' : '' }, stage: [$('.pg-stage')], dock: [$('.pg-ctl')], primary: [slR.el, $('.pg-g .pg-act')], why: [$('.pg-say')], details: [$('.pg-nums')], setup: 'Model', moreLabel: 'Growth model, carrying capacity, start size' });
-      // The Setup row opens Details on these settings: they come first there.
-      var mo = s.root.querySelector('.env-ls-det details.bt-more'); if(mo) mo.parentNode.insertBefore(mo, mo.parentNode.firstChild);
-      // The standard frame: the three growth models are the dropdown on the stage (Growth view only).
-      if(T.stagePick(s, $('.pg-models'), { label: 'Growth model', when: function(){ return !$('.pg-g').hidden; } })) lab.hidden = true;
-      host.removeEventListener('click', onClick); s.root.addEventListener('click', onClick);
-      draw();
-      if(s.mode() === 'explore') s.hint({ target: s.root.querySelector('.pg-play'), text: 'Start here: press Play' });
-      if(window.ResizeObserver){ var t = null; new ResizeObserver(function(){ clearTimeout(t); t = setTimeout(draw, 60); }).observe($('.pg-fig')); }
+      K.on(s);
+      s.add('stage', stage, { mode: 'explore' });
+      s.add('details', ref, { mode: 'explore' });
+      stage.setAttribute('data-ls-only', 'explore'); ref.setAttribute('data-ls-only', 'explore');
+      var ab = pane.querySelector('details.tool-about, .tool-about'); if(ab) s.add('about', ab, { mode: 'explore' });
+      s.mode(s.mode());
+      layoutNow(true); refHtml();
+      if(window.ResizeObserver){ var tm = null; new ResizeObserver(function(){ clearTimeout(tm); tm = setTimeout(function(){ layoutNow(); }, 50); }).observe(sceneBox); }
+      window.addEventListener('resize', function(){ setTimeout(function(){ layoutNow(); }, 60); });
+      if(s.mode() === 'explore' && st.tab === 'growth') cue.show();
+      startTour(false);
+      sceneBox.addEventListener('pointerdown', function(){ hideCue(true); }, true);
     }
-    draw();
-    return { stop: stop, studio: studio };
+    var refT = null, paint0 = paint;
+    paint = function(){ paint0(); if(!walkOn && !floodOn && !player.playing()){ clearTimeout(refT); refT = setTimeout(refHtml, 150); } };
+
+    // test hooks (read only, plus set for the sweeps)
+    window.__pgv = { G: function(){ return G; }, S: function(){ return st; }, sim: sim, busy: function(){ return !!raf || player.playing(); },
+      set: function(o){ stopAll(); if(o.tab && o.tab !== st.tab){ tabs.value(o.tab); setTab(o.tab); }
+        if(o.K != null){ cK.value(o.K); st.K = o.K; } if(o.r != null){ cR.value(o.r); st.r = o.r; } if(o.lag != null){ st.lag = o.lag; cLag.pressed(o.lag); }
+        if(o.K != null || o.r != null || o.lag != null){ st.year = YEARS; st.take = false; }
+        if(o.year != null){ st.year = o.year; prog.value(o.year); }
+        if(o.sp !== undefined){ st.sp = o.sp; spTaps.forEach(function(t, i){ t.pressed(SPECIES[i].id === o.sp); }); st.sx = o.sx == null ? 1 : o.sx; st.take = false; }
+        if(o.rk){ st.rk = o.rk; st.rt = o.rt || 0; st.flood = o.flood || 0; if(o.rk === 'after') prog.value(Math.floor(st.rt)); }
+        paint(); },
+      species: function(id){ pickSpecies(id); }, flood: flood, reset: rkReset };
+    return {
+      studio: studio,
+      shown: function(m){
+        st.mode = m;
+        if(m === 'explore'){ setTimeout(function(){ layoutNow(true); }, 30); }
+        else { stopAll(); if(st.tab === 'survivorship' && st.sp){ st.sx = 1; } if(st.rk === 'flood'){ st.rk = 'after'; st.rt = 0; st.flood = 0; } stopTour(); hideCue(false); }
+      }
+    };
   }
 
   /* ------------------------------------------------------ test yourself */
