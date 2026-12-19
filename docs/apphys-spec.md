@@ -257,6 +257,28 @@ Owner to confirm (needs-author `tools-premium`).
     are unchanged). Brief: `docs/tools-v2-phys-motion-graphs-brief.md`; open points: `docs/apphys-needs-author.md`
     "motion-graphs-v2". The other nine trainers are unchanged.
 
+17. (2026-12-17, tools v2) **Free body diagrams rebuilt to the tools v2 standard.** `"kit2": true` on
+    free-body-diagrams; Explore is two tabs on one warehouse crate: Push the crate (the push arrow's tip; static
+    friction answers up to μs F_N = 0.50 F_N, then kinetic 0.40 F_N; the worker lets go above 6 m/s) and Draw it (the
+    student draws and names the forces, ungraded; Show the forces overlays the model's). Test yourself (the drawing
+    builder) is unchanged; its problems are deeper (wider number lists and object names, 50 to 8165 problems per
+    scene). Brief: `docs/tools-v2-phys-free-body-diagrams-brief.md`; open points: `docs/apphys-needs-author.md`
+    "free-body-diagrams-v2".
+
+18. (2026-12-17, tools v2) **Projectile lab rebuilt to the tools v2 standard.** `"kit2": true` on projectile-lab;
+    Explore is three tabs: Launch (the launch velocity arrow is the handle; the flight drawn at once as images at equal
+    times with the ball's shadows on the ground and on a wall), Drop and throw, Moving cart (Seen from Ground or Cart,
+    1D relative velocity only); a time bar and Watch it. Test yourself (the drill) and the model are unchanged; pools
+    of 492 to 18634 different launches per kind. Brief: `docs/tools-v2-phys-projectile-lab-brief.md`; open points:
+    `docs/apphys-needs-author.md` "projectile-lab-v2".
+
+19. (2026-12-17, tools v2) **Energy bar charts rebuilt to the tools v2 standard.** `"kit2": true` on
+    energy-bar-charts; Explore is four tabs (Skate park, Spring, Friction with the floor in or out of the system, Lift
+    with power), each with the bar chart drawn as glass tubes beside the scene, read from the model's ledger. Test
+    yourself (the drill and its builder) is unchanged; its problems name different objects and vehicles (1551 to 19964
+    problems per kind). Brief: `docs/tools-v2-phys-energy-bar-charts-brief.md`; open points:
+    `docs/apphys-needs-author.md` "energy-bar-charts-v2".
+
 ## 8. Open items for the owner
 
 - **Launch checklist: done 2026-10-13.** Migration `2026-10f-apphys.sql` applied in Supabase (live function
