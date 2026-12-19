@@ -235,3 +235,102 @@ body.stat{
 /* pass 3: on a phone the dot colors are named by the plot itself (mu line, the orange dot is this sample),
    so the three-item legend gives its row back to the neighborhood */
 .ls-root.ls-phone .ls-stage:not(.is-big) .sl-legend{display:none;}
+
+/* ---------------------------------------------------------------- tools v2 Explore (docs/tools-v2-stat-sampling-lab-brief.md)
+   One colour per idea everywhere (picture, board, cause line, "?"): the population and μ blue (the unit shades are its
+   values), the sample orange (a lit unit, its ring, the ball that drops), the sample means green, a method that misses
+   in one direction vermillion; the chosen method the course ink. */
+.sl2,.sl2-ref{--sl2-pop:#0072B2;--sl2-pop-ink:#005A8C;--sl2-samp:#E69F00;--sl2-samp-ink:#8A5A00;--sl2-samp-edge:#9C6A00;
+  --sl2-mean:#009E73;--sl2-mean-ink:#00704F;--sl2-bias:#D55E00;--sl2-bias-ink:#A84A00;--sl2-panel:#FFFFFF;--sl2-edge:#D8E0DE;
+  --sl2-bd:#F6F3EC;--sl2-ink:#1F2328;--sl2-sub:#55606A;--sl2-halo:rgba(255,255,255,.92);--sl2-lit:#FFE08A;--sl2-sep:#E6E1D3;}
+:root[data-theme="dark"] .sl2,:root[data-theme="dark"] .sl2-ref{--sl2-pop:#6CB8EC;--sl2-pop-ink:#8FCBF2;--sl2-samp:#F3C04F;--sl2-samp-ink:#F6CF75;--sl2-samp-edge:#C9962A;
+  --sl2-mean:#4FD1AA;--sl2-mean-ink:#7BE0C1;--sl2-bias:#FF9A5C;--sl2-bias-ink:#FFB385;--sl2-panel:#1B1F23;--sl2-edge:#343B42;
+  --sl2-bd:#15181B;--sl2-ink:#F1EDE6;--sl2-sub:#B8C0C7;--sl2-halo:rgba(20,22,25,.85);--sl2-lit:#FFD866;--sl2-sep:#2C3238;}
+.sl2{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+.sl2 [hidden]{display:none !important;}
+.sl2-pick{display:inline-flex;align-items:center;gap:8px;font:800 13px var(--font-ui);color:var(--muted);}
+.sl2-sel{min-height:40px;max-width:250px;padding:0 30px 0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:800 14px var(--font-ui);}
+.sl2-sel:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.sl2-scene{position:relative;flex:1 1 auto;min-height:440px;border-radius:18px;overflow:hidden;background:var(--sl2-bd);}
+.sl2-scene.is-fade{animation:sl2fade .26s ease-out;}
+@keyframes sl2fade{from{opacity:.35;}to{opacity:1;}}
+.sl2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+@media (max-width:999.98px){ .sl2-scene{flex:none;height:640px;} }
+@media (max-width:640px){ .sl2-scene{border-radius:14px;} .sl2{gap:8px;} .sl2-pick-k{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} .sl2-sel{max-width:200px;font-size:13.5px;} }
+.sl2-lines{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;flex:none;}
+.sl2-acts{position:relative;display:flex;align-items:center;gap:6px 10px;flex:none;margin-left:auto;}
+.sl2-acts .tk2-cue{white-space:nowrap;}
+.sl2-acts .tk2-btn[disabled]{opacity:.45;cursor:not-allowed;}
+@media (max-width:1100px){ .sl2-lines .tk2-cause{flex-basis:100%;} .sl2-acts{margin-left:0;width:100%;} }
+@media (min-width:641px){ .sl2-lines .tk2-cause{min-height:62px;} }
+.sl2 .tk2-cz.is-pop{--cz:var(--sl2-pop);--cz-ink:var(--sl2-pop-ink);}
+.sl2 .tk2-cz.is-samp{--cz:var(--sl2-samp);--cz-ink:var(--sl2-samp-ink);}
+.sl2 .tk2-cz.is-stat{--cz:var(--sl2-mean);--cz-ink:var(--sl2-mean-ink);}
+.sl2 .tk2-cz.is-bias{--cz:var(--sl2-bias);--cz-ink:var(--sl2-bias-ink);}
+.sl2 .tk2-cz.is-meth{--cz:var(--cink);--cz-ink:var(--cink);}
+.sl2 .tk2-cz.is-unit{--cz:var(--sl2-samp);--cz-ink:var(--sl2-samp-ink);}
+/* the method cards are buttons over the drawn cards: no dashed tap outline, the pressed one ringed */
+.sl2 .sl2-tap{border:2px solid transparent;border-radius:8px;}
+.sl2 .sl2-tap .tk2-badge{display:none;}
+.sl2 .sl2-tap:hover{border-color:color-mix(in srgb, var(--cink) 45%, transparent);background:transparent;}
+.sl2 .sl2-tap[aria-pressed="true"]{border:2.5px solid var(--cink);background:transparent;}
+.sl2 .sl2-kn .tk2-tag{display:none;}
+/* panels and text */
+.sl2-panel{fill:var(--sl2-panel);stroke:var(--sl2-edge);stroke-width:1.2;}
+.sl2-title{fill:var(--sl2-ink);font-weight:900;font-size:13.5px;}
+.sl2-keyt{fill:var(--sl2-sub);font-weight:800;font-size:11.5px;}
+.sl2-nlab{fill:var(--sl2-samp-ink);font-weight:900;font-size:13px;}
+.sl2-side,.sl2-street,.sl2-roomt{font-weight:800;font-size:11.5px;fill:var(--sl2-ink);paint-order:stroke;stroke:var(--sl2-halo);stroke-width:3.5px;stroke-linejoin:round;}
+.sl2-street{font-size:11px;fill:var(--sl-lane-t);font-weight:700;}
+.sl2-roomt{font-size:11px;}
+@media (max-width:599.98px){ .sl2-title{font-size:12.5px;} }
+/* shades of the value: the population's blue, light to dark */
+.sl2-t0 :is(.sl2-wall,.sl2-soil,.sl2-shirt),.sl2-sw.sl2-t0{fill:var(--sl-t0);} .sl2-t1 :is(.sl2-wall,.sl2-soil,.sl2-shirt),.sl2-sw.sl2-t1{fill:var(--sl-t1);}
+.sl2-t2 :is(.sl2-wall,.sl2-soil,.sl2-shirt),.sl2-sw.sl2-t2{fill:var(--sl-t2);} .sl2-t3 :is(.sl2-wall,.sl2-soil,.sl2-shirt),.sl2-sw.sl2-t3{fill:var(--sl-t3);}
+.sl2-t4 :is(.sl2-wall,.sl2-soil,.sl2-shirt),.sl2-sw.sl2-t4{fill:var(--sl-t4);}
+.sl2-sw{stroke:var(--sl2-edge);stroke-width:.6;}
+/* the land */
+.sl2-hill{fill:var(--sl-hill);} .sl2-flat{fill:var(--sl-riverside);} .sl2-river{fill:var(--sl-river);}
+.sl2-lane{fill:var(--sl-lane);} .sl2-grass{fill:var(--sl-grass);} .sl2-road{fill:var(--sl-road);} .sl2-roadline{fill:var(--sl2-panel);opacity:.8;}
+.sl2-canal{fill:var(--sl-canal);} .sl2-floor{fill:var(--sl-floor);} .sl2-hall{fill:var(--sl-hall);}
+.sl2-room{fill:var(--sl-room);stroke:var(--sl-roomk);stroke-width:1.2;} .sl2-chalk{fill:var(--sl-board);}
+.sl2-lanelit{fill:color-mix(in srgb, var(--sl2-samp) 24%, transparent);stroke:var(--sl2-samp);stroke-width:1.5;}
+.sl2-fence{fill:none;stroke:var(--cink);stroke-width:3;stroke-linecap:round;}
+.sl2-fencebox{fill:none;stroke:var(--cink);stroke-width:2.2;}
+/* the units: houses, plots, students; a chosen one lights up, the rest step back */
+.sl2-u{cursor:pointer;transition:opacity .25s;}
+.sl2-units.has-pick .sl2-u:not(.is-pick){opacity:.42;}
+.sl2-roof{fill:var(--sl-roofv);} .sl2-wall{stroke:var(--sl-wallk);stroke-width:.6;} .sl2-win{fill:var(--sl-win);} .sl2-door{fill:var(--sl-door);}
+.sl2-u.is-pick .sl2-win{fill:var(--sl2-lit);}
+.sl2-soil{stroke:color-mix(in srgb, var(--sl-soil1) 60%, transparent);stroke-width:.6;} .sl2-fruit{fill:var(--sl-fruit);}
+.sl2-desk{fill:var(--sl-desk);} .sl2-headc{fill:var(--sl-skin1);}
+.sl2-ring{fill:none;stroke:var(--sl2-samp);stroke-width:2.4;}
+.sl2-ring.is-vol{stroke-width:3;}
+.sl2-selring{fill:none;stroke:var(--sl2-pop);stroke-width:2.4;}
+.sl2-spot-ring{fill:var(--sl2-panel);stroke:var(--sl2-bias);stroke-width:2;} .sl2-spot-head,.sl2-spot-body{fill:var(--sl2-bias);}
+.sl2-ball{fill:var(--sl2-mean);stroke:var(--sl2-panel);stroke-width:1.5;}
+/* the board */
+.sl2-rowsep{stroke:var(--sl2-sep);stroke-width:1;} .sl2-rowsep.is-nr{stroke:var(--sl2-sub);stroke-width:1.4;opacity:.5;}
+.sl2-band{fill:transparent;} .sl2-row.is-cur .sl2-band{fill:color-mix(in srgb, var(--cink) 7%, transparent);}
+.sl2-card{fill:var(--sl2-bd);stroke:var(--sl2-edge);stroke-width:1;}
+.sl2-row.is-cur .sl2-card{fill:color-mix(in srgb, var(--cink) 14%, var(--sl2-panel));stroke:var(--cink);}
+.sl2-row.is-off .sl2-card{opacity:.5;}
+.sl2-cardt{fill:var(--sl2-ink);font-weight:900;font-size:13.5px;} .sl2-cardn{fill:var(--sl2-sub);font-weight:700;font-size:11px;}
+@media (max-width:599.98px){ .sl2-cardt{font-size:12.5px;} }
+.sl2-mdots{fill:var(--sl2-mean);stroke:var(--sl2-panel);stroke-width:.6;}
+.sl2-mlast{fill:none;stroke:var(--sl2-samp);stroke-width:2.2;}
+.sl2-centre{stroke:var(--sl2-mean-ink);stroke-width:2.4;stroke-linecap:round;}
+.sl2-ax{stroke:var(--sl2-ink);stroke-width:1.5;} .sl2-tick{stroke:var(--sl2-ink);stroke-width:1.2;}
+.sl2-tk{fill:var(--sl2-sub);font-weight:700;font-size:11.5px;font-variant-numeric:tabular-nums;}
+.sl2-axn{fill:var(--sl2-sub);font-weight:800;font-size:11.5px;}
+.sl2-mu{stroke:var(--sl2-pop);stroke-width:2.4;}
+.sl2-mut{fill:var(--sl2-pop-ink);font-weight:900;font-size:13px;paint-order:stroke;stroke:var(--sl2-halo);stroke-width:4px;stroke-linejoin:round;}
+/* "?" */
+.sl2-ref .sl2-tab{border-collapse:collapse;margin:6px 0 10px;font-variant-numeric:tabular-nums;}
+.sl2-ref .sl2-tab th,.sl2-ref .sl2-tab td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left;}
+.sl2-ref .sl2-tab .r{text-align:right;}
+@media (prefers-reduced-motion:reduce){ .sl2-u{transition:none;} .sl2-scene.is-fade{animation:sl2fade .26s ease-out;} }
+.sl2-rail{stroke:var(--sl2-samp);stroke-width:2.5;stroke-linecap:round;opacity:.55;}
+.sl2-railt{stroke:var(--sl2-samp-ink);stroke-width:1.2;opacity:.6;} .sl2-railt.is-5{stroke-width:1.6;}
+.sl2 .sl2-tap.is-new::after{display:none;}
+.sl2-shirt{stroke:var(--sl-wallk);stroke-width:.6;}
