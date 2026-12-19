@@ -523,7 +523,8 @@ test('every tool registers a quiz', () => {
 test('every question a generator can produce has exactly one right answer', () => {
   for(const { slug, cfg } of quizConfigs()){
     let made = 0;
-    for(let i = 0; i < 300; i++){
+    // 600 tries: a tool that declines unfair pairs (resonance) makes about one in four.
+    for(let i = 0; i < 600; i++){
       const q = cfg.make([]);
       if(!q) continue;               // declining is allowed, and deliberate
       made++;
@@ -536,7 +537,7 @@ test('every question a generator can produce has exactly one right answer', () =
       assert.ok(!/undefined|\[object Object\]/.test(rendered),
         `${slug}: a question renders undefined — "${String(q.prompt).slice(0, 70)}"`);
     }
-    assert.ok(made > 50, `${slug}: only ${made} of 300 attempts produced a question`);
+    assert.ok(made > 50, `${slug}: only ${made} of 600 attempts produced a question`);
   }
 });
 
