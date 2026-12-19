@@ -119,3 +119,16 @@ Old `?seed=` links still open a problem of the same kind; for the deepened kinds
   box and the can, leaving mid walk for Test yourself): 0 problems.
 - Unit tests: `scripts/test/apcalc-tool-curve-analyzer.test.mjs` (6 pass, depth included); validator at 3,000 seeds per
   kind: OK.
+
+## Review (2026-12-18, `docs/tools-v2-reviews/calc-lean1-review-2026-12-18.md`)
+
+Verdict BLOCK, fixed the same day. Must fix 1: in Increasing and decreasing a run of one sign across a squared zero of
+f′ is one interval and is the key ("(−∞, 3)" when f′ = 0 only at x = −2), as AP® scoring accepts; the split form is
+never offered as a wrong option, the solution says it is also accepted, and the "why" lines name the single point.
+The validator recomputes the joined intervals; a 4,000 seed test checks the key, distinct options and the note.
+Must fix 3: Best size keys stop on the best size once and the next key passes it (the can's 3.84 cm no longer traps
+the keyboard). Must fix 4: Walk across starts at the domain's left end (a paused walk resumes). Must fix 5: the box's
+cause line reads V′ at the size as shown, and at x = 6 says V′(6) = 0, the end with no box left.
+Should fixes done: tied absolute extrema list every x; the square box answers 16/3 and 65536/27 exactly; the can
+and cup take S(r) in r; concavity options all read "x = …" and the solution says "there" for one point; strip
+words and the "x (in)" axis name keep off the curves; the knobs' ARIA range is the real range.

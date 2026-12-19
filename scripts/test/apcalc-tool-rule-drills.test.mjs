@@ -131,3 +131,37 @@ test('rule-drills: the Explore picture can be drawn for every example and a type
     (function walk(n) { assert.ok(n.t && typeof n.t === 'object', `${s}: ${n.tex} has no subtree`); (n.kids || []).forEach(k => { if (k.role !== 'outer') walk(k.node); }); })(a.node);
   }
 });
+
+test('rule-drills: under "Any kind" the title does not name the rule until step 1 is answered (review 2026-12-18, must fix 2)', async () => {
+  const vm = await import('node:vm');
+  const ctx = {}; ctx.window = ctx; vm.createContext(ctx);
+  for (const f of ['calc-expr.js', 'calc-math.js', 'tools/calc-tool-math.js', 'tools/calc-plot.js', 'tools/math/rule-drills.js'])
+    vm.runInContext(readFileSync(join(ROOT, 'calculus', 'assets', f), 'utf8'), ctx);
+  let mountFn = null, modeOpts = null, drill = null;
+  ctx.ApCalcTools = { esc: s => String(s), mount: (slug, fn) => { mountFn = fn; }, modes: (app, o) => { modeOpts = o; return {}; }, drill: (pane, data, o) => { drill = o; } };
+  ctx.document = { getElementById: () => null };
+  vm.runInContext(readFileSync(join(ROOT, 'calculus', 'assets', 'tools', 'rule-drills.js'), 'utf8'), ctx);
+  try { mountFn({ getAttribute: () => null }, data); } catch (e) { /* Explore needs a page; only the drill is tested */ }
+  const h2 = { textContent: '' }, pane = { querySelector: s => /h2/.test(s) ? h2 : null, classList: { contains: () => true } };
+  modeOpts.quiz(pane, data);
+  const M = ctx.ApCalcMath, ctxOf = id => data.contexts.find(c => c.id === id) || data.contexts[0];
+  let seen = 0;
+  for (let i = 1; i <= 200; i++) {
+    const c = data.contexts[i % data.contexts.length];
+    const p = drill.generate(M.rng(i), c, undefined);
+    const t = drill.title(p);
+    if (p.steps.some(s => s.key === 'rule')) {
+      seen++;
+      assert.equal(t, 'Differentiate f(x)', `seed ${i}: ${t}`);
+      assert.doesNotMatch(t, /rule/i);
+      h2.textContent = t;
+      drill.onStep(p.steps.find(s => s.key === 'rule'), true, {});
+      assert.match(h2.textContent, /rule|Choosing|kind/i, `after step 1: ${h2.textContent}`);
+    }
+  }
+  assert.ok(seen > 20, `problems with a rule step: ${seen}`);
+  // a kind picked from the list keeps its label (the list already names it)
+  const p2 = drill.generate(M.rng(5), ctxOf('product'), 'product');
+  assert.equal(drill.title(p2), model().TYPES.find(t => t.value === 'product').label);
+  function model() { return M.ruleDrills; }
+});

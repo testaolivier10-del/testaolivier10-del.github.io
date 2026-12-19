@@ -348,15 +348,24 @@
   function tight(s){ return String(s).replace(/\b(sin|cos|tan|sec|csc|cot|ln|log|arcsin|arccos|arctan|arcsec|arccsc|arccot) \(/g, '$1(').replace(/\s+/g, ' ').trim(); }
   var SUPS = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', 'x': 'ˣ', 'n': 'ⁿ', '-': '⁻', '−': '⁻', '+': '⁺' };
   function sups(s){ return String(s).replace(/\^\(([0-9xn+\-−]+)\)|\^([0-9]+x?|x)/g, function(m, a, b){ var t = a || b; return t.split('').map(function(c){ return SUPS[c] || c; }).join(''); }); }
-  function plainT(t){ return X() ? sups(tight(X().text(t))) : t; }
+  // plain text tidied (review 2026-12-18): "sec²(x)" without a space, "−sin(x)/cos(x)" and "x²" without brackets
+  // around a single function call or symbol next to a slash or a power
+  function tidy(s){
+    return String(s).replace(/((?:sin|cos|tan|sec|csc|cot|ln|log)[⁰¹²³⁴⁵⁶⁷⁸⁹⁻ⁿ]+) \(/g, '$1(')
+      .replace(/\(([a-z]+\([^()]*\))\)(?=\/)/g, '$1').replace(/\/\(([a-z]+\([^()]*\))\)/g, '/$1')
+      .replace(/(^|[^a-zA-Z])\(([a-z]|\d+)\)(?=[⁰¹²³⁴⁵⁶⁷⁸⁹\/])/g, '$1$2').replace(/\/\(([a-z]|\d+)\)/g, '/$1');
+  }
+  function plainT(t){ return X() ? tidy(sups(tight(X().text(t)))) : t; }
   // u (or x) as a whole symbol in a TeX string, replaced: by a slot (plates) or by the inside (the outer derivative)
   var SYM = function(v){ return new RegExp('(^|[^a-zA-Z\\\\])' + v + '(?![a-zA-Z])', 'g'); };
   function slot(t, v){ return String(t).replace(SYM(v || 'u'), '$1\\text{□}'); }
   function putIn(t, inner, v){
     var simple = /^[a-z0-9]$|^\\(sin|cos|tan|ln)\(/.test(inner) && !/[+-]/.test(inner.slice(1));
-    return String(t).replace(new RegExp('(^|[^a-zA-Z\\\\])(\\()?' + (v || 'u') + '(\\))?(?![a-zA-Z])(\\^)?', 'g'), function(m, pre, lp, rp, hat){
+    return String(t).replace(new RegExp('(^|[^a-zA-Z\\\\])(\\()?' + (v || 'u') + '(\\))?(?![a-zA-Z])(\\^)?', 'g'), function(m, pre, lp, rp, hat, off, all){
       if(lp && rp) return pre + '(' + inner + ')' + (hat || '');
-      var wrap = (hat && !/^[a-z0-9]$/.test(inner)) || (!simple && /[+-]/.test(inner.slice(1)) && !(lp || rp));
+      // u alone in a group ({u}: under a root, in a fraction) needs no brackets: 2√(1 + x³), not 2√((1 + x³))
+      var group = pre === '{' && !lp && !rp && !hat && all.charAt(off + m.length) === '}';
+      var wrap = !group && ((hat && !/^[a-z0-9]$/.test(inner)) || (!simple && /[+-]/.test(inner.slice(1)) && !(lp || rp)));
       return pre + (lp || '') + (wrap ? '\\left(' + inner + '\\right)' : inner) + (rp || '') + (hat || '');
     });
   }
@@ -364,7 +373,11 @@
   function cTex(v){ return RD.tex(RD.nn(v)); }
   function topSum(t){ var d = 0; for(var i = 1; i < t.length; i++){ var c = t.charAt(i); if(c === '{' || c === '(') d++; else if(c === '}' || c === ')') d--; else if(!d && (c === '+' || (c === '-' && t.charAt(i - 1) !== '{'))) return true; } return false; }
   function par(t){ return /^QQ[A-Z]+$/.test(t.replace(/\\text\{|\}/g, '')) || !topSum(t) ? t : '\\left(' + t + '\\right)'; }
-  function mulT(a, b){ if(a === '1') return b; if(b === '1') return a; return par(a) + (/^-?[0-9.]+$/.test(a) ? '\\,' : ' \\cdot ') + par(b); }
+  // a factor after the first that starts with a minus is wrapped: 1/cos(x) · (−sin(x)) (review 2026-12-18); a
+  // placeholder (a coloured piece) is looked through by PHR, the Explore's table of pieces
+  var PHR = null;
+  function negLead(t){ var m = /^\\text\{(QQ[A-Z]+)\}$/.exec(t); if(m && PHR && PHR[m[1]]) return negLead(PHR[m[1]].tex); return /^-/.test(t); }
+  function mulT(a, b){ if(a === '1') return b; if(b === '1') return a; return par(a) + (/^-?[0-9.]+$/.test(a) ? '\\,' : ' \\cdot ') + (negLead(b) ? '\\left(' + b + '\\right)' : par(b)); }
 
   /* The machines of a function: one per operation; x is an input crate, constants ride on a plate. */
   function machinesOf(a){
@@ -459,7 +472,7 @@
     function say(t){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 40); }
 
     /* ---------------------------------------------------- the formula with holes (the ticket) */
-    var PH = {}, phN = 0;
+    var PH = {}, phN = 0; PHR = PH;
     function ph(tex, cls){ var id = 'QQ' + String.fromCharCode(65 + (phN % 26)) + String.fromCharCode(65 + Math.floor(phN / 26) % 26) + String.fromCharCode(65 + Math.floor(phN / 676)); phN++; PH[id] = { tex: tex, cls: cls }; return '\\text{' + id + '}'; }
     function mml(tex, display){
       var h = tm(tex, display), guard = 0;
@@ -474,7 +487,7 @@
       var r = m.rule, k = m.kids, out;
       if(r === 'chain') out = mulT(m.outerAt, D(k[0]));
       else if(r === 'product') out = mulT(D(k[0]), texOf(k[1])) + ' + ' + mulT(texOf(k[0]), D(k[1]));
-      else if(r === 'quotient') out = '\\frac{' + mulT(D(k[0]), texOf(k[1])) + ' - ' + mulT(texOf(k[0]), D(k[1])) + '}{\\left(' + texOf(k[1]) + '\\right)^{2}}';
+      else if(r === 'quotient') out = '\\frac{' + mulT(D(k[0]), texOf(k[1])) + ' - ' + mulT(texOf(k[0]), D(k[1])) + '}{' + (k[1].x || /^[a-z0-9]$/.test(texOf(k[1])) ? texOf(k[1]) : '\\left(' + texOf(k[1]) + '\\right)') + '^{2}}';
       else if(r === 'sum') out = k.map(D).map(function(t, i){ return i && !/^-/.test(t) ? '+ ' + t : t; }).join(' ');
       else if(r === 'multiple'){ var d = D(k[0]); out = m.c === -1 ? '-' + par(d) : d === '1' ? cTex(m.c) : cTex(m.c) + '\\,' + par(d); }
       else out = m.dtex;
@@ -640,6 +653,8 @@
         [[x0 + 13 * u, plY + 5 * u], [x0 + w - 13 * u, plY + 5 * u], [x0 + 13 * u, plY + plH - 5 * u], [x0 + w - 13 * u, plY + plH - 5 * u]].forEach(function(p){ svgEl('circle', { 'class': 'rd2-rivet', cx: r1(p[0]), cy: r1(p[1]), r: r1(1.8 * u) }, inner); });
         svgEl('rect', { 'class': 'rd2-glass', x: r1(x0 + 8 * u), y: r1(wiY), width: r1(w - 16 * u), height: r1(wiH), rx: r1(4 * u) }, inner);
         svgEl('rect', { 'class': 'rd2-foot', x: r1(x0 + 6 * u), y: r1(y0 + h - 6 * u), width: r1(w - 12 * u), height: r1(6 * u), rx: 2 }, inner);
+        // the rule strip: a dark name plate under the window, so its white words read on the light steel (review 2026-12-18)
+        svgEl('rect', { 'class': 'rd2-rstrip', x: r1(x0 + 8 * u), y: r1(wiY + wiH + 4 + 3 * u - 3), width: r1(w - 16 * u), height: r1(m.rH + 6), rx: r1(4 * u) }, inner);
         // the lid: a hinged cap on top that lifts when the machine opens
         var lid = svgEl('g', { 'class': 'rd2-lid' }, g);
         svgEl('rect', { 'class': 'rd2-lidb', x: r1(x0 + 4 * u), y: r1(y0 - 7 * u), width: r1(w - 8 * u), height: r1(10 * u), rx: r1(4 * u), fill: 'url(#' + id + '-st)' }, lid);
@@ -665,7 +680,9 @@
         placeAt(m.lr, m.cx, m.cy + m.rY);
       });
       st.ms.forEach(function(m){ m.kids.forEach(function(k){ if(k.x) placeAt(k.lab, k.at[0], k.at[1]); }); });
-      placeAt(G.flab, G.fat[0], G.fat[1] + (G.o === 'h' ? 0 : 0));
+      // f(x) just above the bin, clear of its rim (review 2026-12-18): the rim is at −0.8 of the bin's half size (20u)
+      var fx = Math.max(13, 18 * G.u);
+      placeAt(G.flab, G.fat[0], G.fat[1] - 16 * G.u - fx * 0.75 - 3);
     }
     function placeTaps(){
       taps.forEach(function(t){ t.el.remove(); }); taps = [];
@@ -696,7 +713,7 @@
       svg.setAttribute('aria-label', picLabel());
     }
     function ticketHtml(all){
-      phN = 0; PH = {};
+      phN = 0; PH = {}; PHR = PH;
       var body = st.ms.length ? D(st.ms[0]) : '0', tex = "f'(x) = " + body;
       var h = terms(body).map(function(t, i){ return '<span class="rd2-tm">' + mml((i ? '' : "f'(x) = ") + t, false) + '</span>'; }).join('');
       if(all && st.a){ var simp = st.a.dtex; if(plainT(simp).replace(/\s/g, '') !== plainT(tex.replace(/QQ[A-Z]+/g, '')).replace(/^f′\(x\)=/, '').replace(/\s/g, '')) h += '<span class="rd2-tk-eq">' + tm('= ' + simp) + '</span>'; }
@@ -858,7 +875,10 @@
     }
 
     /* ---------------------------------------------------- mode switches */
-    function boot(){ stage.classList.toggle('is-rm', K.reduced()); load(st.f); setTimeout(function(){ layout(true, true); refHtml(); if(st.mode === 'explore' && !tour.active()) cueShow(); }, 80); }
+    function boot(){ stage.classList.toggle('is-rm', K.reduced()); load(st.f); setTimeout(function(){ layout(true, true); refHtml(); if(st.mode === 'explore' && !tour.active()) cueShow(); }, 80);
+      // the machines are sized from measured words: measure again once the web fonts are in (review 2026-12-18: "constant
+      // multiple" measured in the fallback font spilled past its machine)
+      if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(function(){ if(!st.ms.length || stage.hidden || !stage.isConnected || st.mode !== 'explore') return; var keep = st.open, last = st.last; measure(); layout(true, true); st.open = keep; st.last = last; if(st.ms[0].lr) paint(); }, 0); }); }
     function startOver(){ if(st.mode !== 'explore'){ location.reload(); return; } stopTimers(); own.value = ''; msg.hidden = true; opOwn.hidden = true; pick.value = '0'; load(RD.EXAMPLES[0]); }
     function stopAll(){ stopTimers(); tour.stop(); if(cue.active()) cue.hide(false); }
     function shown(md){ st.mode = md; if(md !== 'explore'){ stopAll(); return; } setTimeout(function(){ layout(true); }, 40); }
@@ -886,20 +906,34 @@
     return md;
   });
   function quiz(pane, data){
-    var figs = {};
+    var figs = {}, picked = false, hidden = null;
+    // Review 2026-12-18 (must fix 2): under "Any kind" the title must not name the rule while step 1 asks for it.
+    // A kind picked from the list keeps its label (the list already says it); the label shows once step 1 is answered.
+    function label(p){ var t = RD.TYPES.filter(function(x){ return x.value === p.type; })[0]; return t ? t.label : 'Practice problem'; }
+    function reveal(p){
+      var h = pane.querySelector('.bt-prob-head h2') || document.querySelector('.bt-prob-head h2'), t = label(p);   // the studio moves the problem out of the pane
+      hidden = null;
+      if(h) h.textContent = t;
+      var st = window.LevlStudio && window.LevlStudio.get && window.LevlStudio.get(), root = document.getElementById('app');
+      if(st && st.task && root && root.getAttribute('data-studio') && root.contains(pane))
+        st.task({ kicker: 'Problem', title: t.replace(/[&<>]/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }), todo: 'Answer one step at a time.' }, pane.classList.contains('bt-pane-quiz') ? 'quiz' : undefined);
+    }
     T.drill(pane, data, {
       slug: 'rule-drills', noun: 'drill', typeLabel: 'Rule', textOnStage: true,
       types: RD.TYPES.map(function(t){ return { value: t.value, label: t.label }; }),
-      generate: function(r, ctx, type){ return texify(RD.generate(r, ctx, type)); },
+      generate: function(r, ctx, type){ picked = !!type; return texify(RD.generate(r, ctx, type)); },
       extra: function(host, p){ figs.cur = figure(host, p); },
-      onStep: function(s, right){ if(figs.cur) figs.cur.step(s); },
+      onStep: function(s, right, api){ if(figs.cur) figs.cur.step(s); if(hidden && s.key === 'rule') reveal(hidden); },
       // X1 and the audit's [bigger] item: the tree node a step works on is
       // highlighted, and a typed derivative is graphed under the tree
       // against the right one (yours dashed).
       onStart: function(s){ if(figs.cur && figs.cur.focus) figs.cur.focus(s); },
       onTry: function(s, t){ return figs.cur && figs.cur.tryOn ? figs.cur.tryOn(s, t) : false; },
       method: function(s, p){ return RMETHOD[p.type + '.' + s.key] || RMETHOD[s.key] || ''; },
-      title: function(p){ var t = RD.TYPES.filter(function(x){ return x.value === p.type; })[0]; return t ? t.label : 'Practice problem'; }
+      title: function(p){
+        hidden = !picked && p.steps.some(function(s){ return s.key === 'rule'; }) ? p : null;
+        return hidden ? 'Differentiate f(x)' : label(p);
+      }
     });
   }
 })();

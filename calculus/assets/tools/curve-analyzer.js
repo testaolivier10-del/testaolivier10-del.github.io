@@ -109,7 +109,7 @@
       st.ci = i; c = curves[i]; A = CA.analyze(c); piX = !!c.piX;
       feats = A.crit.map(function(k){ return { x: k.x, type: 'crit', kind: k.kind, undef: k.undef, left: k.left, right: k.right }; })
         .concat(A.infl.map(function(x){ return { x: x, type: 'infl', from: c.fpp(x - 1e-4) > 0 ? 1 : -1 }; })).sort(function(a, b){ return a.x - b.x; });
-      st.x = st.xd = c.dom[0] + (c.dom[1] - c.dom[0]) * 0.12; st.vis = null;
+      st.x = st.xd = c.dom[0] + (c.dom[1] - c.dom[0]) * 0.12; st.vis = null; walkMid = false;
     }
     function xs(x){ var s = CA.xs(x); return /\\/.test(s) && X ? X.text(s) : num(x, 2); }
     function xNear(x){ var best = null; feats.forEach(function(f){ if(G && Math.abs(G.sx(f.x) - G.sx(x)) < 1.5 && (!best || Math.abs(f.x - x) < Math.abs(best.x - x))) best = f; }); return best; }
@@ -251,8 +251,16 @@
           var pa = G.sx(a), pb = G.sx(b), word = row === 1 ? (s.s > 0 ? 'uphill +' : 'downhill −') : (s.s > 0 ? 'bowl +' : 'cap −');
           if(textW(word, fs) + 10 > pb - pa) return;
           // a positive stretch is named in the strip's upper half (above its line), a negative one in the lower half
-          var y = row === 1 ? (s.s > 0 ? G.s1t + fs + 2 : G.s1b - 5) : (s.s > 0 ? G.s2t + fs + 2 : G.s2b - 5);
-          tryPut('w' + row + '-' + i, row === 1 ? 'is-fp' : 'is-fpp', word, [[(pa + pb) / 2, y]], fs, [pa, row === 1 ? G.s1t : G.s2t, pb, row === 1 ? G.s1b : G.s2b]);
+          // review 2026-12-18: the word never sits on the strip's curve. Candidates along the stretch, at the half's edge or
+          // by the zero line; one is kept only if the curve stays clear of its box
+          var top = row === 1 ? G.s1t : G.s2t, bot = row === 1 ? G.s1b : G.s2b, mid = (top + bot) / 2, yf = row === 1 ? G.y1 : G.y2, fn = row === 1 ? c.fp : c.fpp;
+          var ys = s.s > 0 ? [top + fs + 2, mid - 4] : [bot - 5, mid + fs + 3], w = textW(word, fs) + 6, cands = [];
+          [0.5, 0.3, 0.7, 0.18, 0.82].forEach(function(t){ ys.forEach(function(y){
+            var cx = pa + (pb - pa) * t, x0 = cx - w / 2, x1 = cx + w / 2, y0 = y - fs - 2, y1 = y + 5, ok = x0 >= pa && x1 <= pb;
+            for(var j = 0; ok && j <= 8; j++){ var xx = G.ix(x0 + (x1 - x0) * j / 8), v = fn(xx); if(!isFinite(v)) continue; var cy = Math.max(top, Math.min(bot, yf(v))); if(cy > y0 - 2 && cy < y1 + 2) ok = false; }
+            if(ok) cands.push([cx, y]);
+          }); });
+          tryPut('w' + row + '-' + i, row === 1 ? 'is-fp' : 'is-fpp', word, cands, fs, [pa, top, pb, bot]);
         });
       };
       stretches(A.signFp, 1); stretches(A.signFpp, 2);
@@ -450,18 +458,27 @@
         if(atBest()) tryPut('h2r', 'is-ink', 'h = 2r', [[cn.cx + cn.rad + 12, cn.top + 52, 'start'], [cn.cx - cn.rad - 10, cn.top + 10, 'end'], [cn.cx, cn.top - 36]], fs, area);
       }
       tryPut('gpt', 'is-obj', big(val), [[G.gx(x) + 10, G.gy(val) - 10, 'start'], [G.gx(x) - 10, G.gy(val) - 10, 'end']], fs, [G.gr[0] + 4, G.gr[1] + 26, G.gr[0] + G.gr[2] - 4, G.gB]);
-      tryPut('gx', 'is-x', s.var + ' (' + s.unit + ')', [[G.gR, G.gB - 6, 'end']], fs, [G.gr[0], G.gr[1], G.gr[0] + G.gr[2], G.gB]);
+      // the axis name clear of the curve (review 2026-12-18: "x (in)" sat on the box's curve at its right end, V(6) = 0)
+      var gxT = s.var + ' (' + s.unit + ')', gw = textW(gxT, fs) + 6, gc = [[G.gR, G.gB - 6, 'end'], [G.gR, G.gB - 6 - fs - 6, 'end'], [G.gR - gw - 30, G.gB - 6, 'end'], [G.gR, G.gT + fs, 'end']].filter(function(cd){
+        var x1 = cd[0], x0 = x1 - gw, y0 = cd[1] - fs - 2, y1 = cd[1] + 5;
+        for(var j = 0; j <= 10; j++){ var px0 = x0 + (x1 - x0) * j / 10, xv = G.ga + (px0 - G.gL) / (G.gR - G.gL) * (G.gb - G.ga), cy = G.gy(s.obj(xv)); if(cy > y0 - 3 && cy < y1 + 3) return false; }
+        return true;
+      });
+      tryPut('gx', 'is-x', gxT, gc, fs, [G.gr[0], G.gr[1], G.gr[0] + G.gr[2], G.gB]);
     }
     function wordsBest(){
       if(st.tab !== 'best') return;
-      var s = scn(), x = st.qd, v = s.var, m = s.dobj(x), d = s.step < 0.05 ? 2 : s.step < 1 ? 2 : 0, U = ' ' + s.unit, D = s.sym + '′(' + num(x, d) + ')';
+      // the derivative is computed at the size as shown (review 2026-12-18: "V′(6) = −0.1" at a value just under 6)
+      var s = scn(), d = s.step < 0.05 ? 2 : s.step < 1 ? 2 : 0, p10 = Math.pow(10, d), x = Math.round(st.qd * p10) / p10, v = s.var, m = s.dobj(x), U = ' ' + s.unit, D = s.sym + '′(' + num(x, d) + ')';
       if(atBest()){
         var bx = num(s.best, s.id === 'can' ? 2 : 0);
         cause.set([{ t: v + ' = ' + bx + U, role: 'x' }, { t: s.sym + '′ = 0', role: 'fp' }, { t: (s.goal === 'max' ? 'largest ' : 'least ') + s.what + ', ' + big(s.obj(s.best)) + ' ' + s.ounit, role: 'obj' }]);
       } else {
         var more = s.id === 'box' ? 'bigger cut' : s.id === 'fence' ? 'deeper field' : 'wider can';
-        var up = m > 0;
-        cause.set([{ t: v + ' = ' + num(x, d) + U, role: 'x' }, { t: D + ' = ' + num(m, Math.abs(m) < 10 ? 1 : 0) + (up ? ' > 0' : ' < 0'), role: 'fp' }, { t: more + ', ' + (up ? 'more ' : 'less ') + (s.id === 'can' ? 'metal' : s.what), role: 'obj' }]);
+        var up = m > 0, md = Math.abs(m) < 10 ? 1 : 0;
+        if(Math.abs(m) < 0.05 && s.id === 'box')   // the box's far end: the cut takes the whole side, V = 0 and V′ = 0 there
+          cause.set([{ t: v + ' = ' + num(x, d) + U, role: 'x' }, { t: D + ' = 0', role: 'fp' }, { t: 'the end: no box left, ' + s.sym + ' = ' + big(s.obj(x)) + ' ' + s.ounit, role: 'obj' }]);
+        else cause.set([{ t: v + ' = ' + num(x, d) + U, role: 'x' }, { t: D + ' = ' + num(m, md) + (up ? ' > 0' : ' < 0'), role: 'fp' }, { t: more + ', ' + (up ? 'more ' : 'less ') + (s.id === 'can' ? 'metal' : s.what), role: 'obj' }]);
       }
       svg.setAttribute('aria-label', s.name + ': ' + cause.text());
     }
@@ -480,8 +497,8 @@
       valuetext: function(){ return cause.text(); },
       tag: function(){ return 'x = ' + (xNear(st.xd) ? xs(xNear(st.xd).x) : num(st.xd, 2)); },
       tagSide: function(){ return 'down'; }, chipSide: function(){ return 'left'; }, bounds: function(){ return G ? [4, 4, G.W - 4, G.H - 4] : null; },
-      onStart: function(){ userActs(); player.stop(); },
-      onInput: function(v){ st.x = v; glide('xd', v); tourDid('drag'); },
+      onStart: function(){ userActs(); player.stop(); walkMid = false; },
+      onInput: function(v){ walkMid = false; st.x = v; glide('xd', v); tourDid('drag'); },
       onEnd: function(){ refLater(); } };
     var Hk = K.handle(layer, hikeO);
     var bestO = { key: KEY + '-best', label: 'The size: drag it on the scene', value: 0, min: 0, max: 1, step: 0.01, hint: 'Drag',
@@ -496,7 +513,12 @@
         if(Math.abs(G.gx(v) - G.gx(s.best)) < 7 || Math.abs(v - s.best) < s.step * 1.5) v = s.best;
         return +v.toFixed(4);
       },
-      keys: function(v, k, big){ var s = scn(), d = s.step * (big ? 10 : (s.id === 'can' ? 5 : 1)), to = /Right|Up/.test(k) ? v + d : /Left|Down/.test(k) ? v - d : k === 'Home' ? s.dom[0] : k === 'End' ? s.dom[1] : null; if(to == null) return null; if((v < s.best && to > s.best) || (v > s.best && to < s.best)) to = s.best; return Math.max(s.dom[0], Math.min(s.dom[1], +to.toFixed(4))); },
+      keys: function(v, k, big){ var s = scn(), d = s.step * (big ? 10 : (s.id === 'can' ? 5 : 1)), to = /Right|Up/.test(k) ? v + d : /Left|Down/.test(k) ? v - d : k === 'Home' ? s.dom[0] : k === 'End' ? s.dom[1] : null; if(to == null) return null;
+        // stop on the best size once, then the next key goes past it (review 2026-12-18: a value rounded to 4 places sat
+        // just under the best radius and every key snapped back to it)
+        var on = Math.abs(v - s.best) < s.step / 2;
+        if(!on && ((v < s.best && to > s.best) || (v > s.best && to < s.best))) return s.best;
+        return Math.max(s.dom[0], Math.min(s.dom[1], +to.toFixed(4))); },
       valuetext: function(){ return cause.text(); },
       tag: function(){ var s = scn(); return s.var + ' = ' + num(st.qd, s.id === 'can' ? 2 : s.step < 1 ? 2 : 0) + ' ' + s.unit; },
       tagSide: function(){ return 'down'; }, chipSide: function(){ return scn().id === 'box' ? 'right' : 'up'; }, bounds: function(){ return G ? [4, 4, G.W - 4, G.H - 4] : null; },
@@ -504,7 +526,9 @@
       onInput: function(v){ st.q = v; glide('qd', v); tourDid('drag'); },
       onEnd: function(){ refLater(); } };
     var Hb = K.handle(layer, bestO);
-    function limits(){ hikeO.min = c.dom[0]; hikeO.max = c.dom[1]; hikeO.step = (c.dom[1] - c.dom[0]) / 1000; var s = scn(); bestO.min = s.dom[0]; bestO.max = s.dom[1]; bestO.step = s.step; }
+    function limits(){ hikeO.min = c.dom[0]; hikeO.max = c.dom[1]; hikeO.step = (c.dom[1] - c.dom[0]) / 1000; var s = scn(); bestO.min = s.dom[0]; bestO.max = s.dom[1]; bestO.step = s.step;
+      // the kit writes the ARIA range once, at creation (0 to 1): give each knob its real range (review 2026-12-18)
+      [[typeof Hk !== 'undefined' && Hk, hikeO], [typeof Hb !== 'undefined' && Hb, bestO]].forEach(function(hp){ var k = hp[0] && hp[0].knob; if(k){ k.setAttribute('aria-valuemin', String(+hp[1].min.toFixed(4))); k.setAttribute('aria-valuemax', String(+hp[1].max.toFixed(4))); } }); }
     /* a drag follows the finger; a key or a tap glides there, walking (so the strips fill on the way) */
     function glide(k, v){
       var dragging = Hk.dragging() || Hb.dragging();
@@ -541,6 +565,7 @@
 
     /* ---------------------------------------------------- Walk across / Try every size */
     var pFrom = 0;
+    var walkMid = false;
     function playGet(){ if(st.tab === 'read'){ return c ? (st.xd - c.dom[0]) / (c.dom[1] - c.dom[0]) : 0; } var s = scn(); return (st.qd - s.dom[0]) / (s.dom[1] - s.dom[0]); }
     function playSet(v){
       if(st.tab === 'read'){ var x = c.dom[0] + v * (c.dom[1] - c.dom[0]); st.x = st.xd = x; visit(x); Hk.value(x); }
@@ -550,11 +575,14 @@
     function playStops(){ if(st.tab === 'read') return feats.map(function(f){ return (f.x - c.dom[0]) / (c.dom[1] - c.dom[0]); }); var s = scn(); return [(s.best - s.dom[0]) / (s.dom[1] - s.dom[0])]; }
     function playStart(){
       userActs(); tourDid('walk'); stopTweens();
-      if(playGet() >= 1 - 1e-9){ if(st.tab === 'read'){ st.vis = null; } playSet(0); }
+      // tab 1: a walk starts at the left end of the domain (review 2026-12-18), so the strips are read all the way
+      // across; only a walk paused on the way (Pause, nothing moved since) goes on from where it stopped
+      if(st.tab === 'read' ? !walkMid || playGet() >= 1 - 1e-9 : playGet() >= 1 - 1e-9){ if(st.tab === 'read'){ st.vis = null; player.reset(); } playSet(0); }
+      walkMid = st.tab === 'read';
       if(st.tab === 'read' && window.innerWidth <= 640) scene.scrollIntoView({ block: 'nearest', behavior: K.reduced() ? 'auto' : 'smooth' });
       return true;
     }
-    function playEnd(){ refLater(); cause.take(st.tab === 'read' ? 'Where f′ > 0 f rises, where f′ changes sign f turns, and where f″ changes sign f bends the other way.' : (scn().goal === 'max' ? 'The best size is where the objective stops rising and starts falling: its derivative is 0.' : 'The best size is where the objective stops falling and starts rising: its derivative is 0.')); say(cause.text() || ''); }
+    function playEnd(){ walkMid = false; refLater(); cause.take(st.tab === 'read' ? 'Where f′ > 0 f rises, where f′ changes sign f turns, and where f″ changes sign f bends the other way.' : (scn().goal === 'max' ? 'The best size is where the objective stops rising and starts falling: its derivative is 0.' : 'The best size is where the objective stops falling and starts rising: its derivative is 0.')); say(cause.text() || ''); }
 
     /* ---------------------------------------------------- tabs, picker, layout */
     function setTab(v){

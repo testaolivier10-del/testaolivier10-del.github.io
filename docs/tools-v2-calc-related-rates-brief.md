@@ -110,3 +110,15 @@ Old `?seed=` links still open a problem of the same scene; for the deepened scen
   for Test yourself): 0 problems.
 - Unit tests: `scripts/test/apcalc-tool-related-rates.test.mjs` (7 pass, depth included); validator at 3,000 seeds per
   scene: OK.
+
+## Review (2026-12-18, `docs/tools-v2-reviews/calc-lean1-review-2026-12-18.md`)
+
+Verdict BLOCK, fixed the same day. Must fix 5: every number in Explore is computed at the moment as shown. The moment
+snaps to its printed places (0.1 ft; 1 ft for the balloon) on keys and drag, and while the picture moves (Run, a
+glide) the words are computed at the snapped moment. Values carry enough places for the chain to check by hand to the
+printed 3 figures: y to 3 places, the cone's r to 2 (exact: r = 0.4h), the ripple's A to 1, the balloon's s to 2
+(`PREC` and `snap` in the model; a node test runs every scene over its range; the sweep checks the cause line).
+Should fixes done: arrows still one scale per unit but set by the usual sizes, a rare larger rate drawn to the room
+with a break mark; the cone's depth bracket; the shadow's knob under the walker's feet and a lower phone scene; a
+larger, centred balloon; negative given rates turn the verb ("Bottom moves in at 3 ft/s (dx/dt = −3)"); "= 12" when
+exact; the cone solution prints 1/π; the "?" sheet is "Numbers & setup".

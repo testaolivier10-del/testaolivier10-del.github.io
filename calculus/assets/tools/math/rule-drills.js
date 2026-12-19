@@ -691,7 +691,7 @@
   ];
   function innerPiece(r, O){
     var a = r.int(1, 6), b = r.nonzero(-5, 5), bp = r.int(1, 6), k = r.int(0, 9), sg = function(v){ return v < 0 ? ' - ' + (-v) : ' + ' + v; };
-    if(O.small) return r.pick(['x/2', 'x/3', '0.5x + 0.2', 'x^2/2', '2x/3', 'x^3/2']);
+    if(O.small) return r.pick(['x/2', 'x/3', 'x/2 + 1/5', 'x^2/2', '2x/3', 'x^3/2']);
     if(O.pos){ // positive on the interval
       if(k < 3) return (a === 1 ? '' : a) + 'x + ' + bp;
       if(k < 5) return (a === 1 ? '' : a) + 'x^2 + ' + bp;

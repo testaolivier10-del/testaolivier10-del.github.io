@@ -20,6 +20,8 @@ const PROBE = { scene: '.rr2-scene', labels: ['.rr2-labs text', '.rr2-back text'
 const agree = () => {
   const out = [], T = window.ApCalcRelatedRates, st = T.st, s = T.scene(), G = T.G(), sc = T.scale(), num = x => +String(x).replace(/−/g, '-').replace(/,/g, '');
   const A = s.at(st.ud, st.rate), gk = s.rate.key, wk = st.watch;
+  // the words are the model's at the moment as shown (snapped to its printed places, review 2026-12-18); arrows at the drawn moment
+  const RRm = window.ApCalcMath.relatedRates, un = RRm.snap(s.id, st.ud), An = s.at(un, st.rate), P = RRm.PREC[s.id];
   const box = document.querySelector('.rr2-scene').getBoundingClientRect(), k = box.width / G.W;
   const kn = T.Hd.knob.getBoundingClientRect(), kx = (kn.left + kn.width / 2 - box.left) / k, ky = (kn.top + kn.height / 2 - box.top) / k;
   if (Math.abs(kx - G.knob[0]) > 1.2 || Math.abs(ky - G.knob[1]) > 1.2) out.push('the knob is off the moving part');
@@ -27,17 +29,22 @@ const agree = () => {
     const e = document.querySelector(sel), want = Math.abs(A.d[key]) * sc[key], d = e.getAttribute('d') || '';
     if (want < 1.5) { if (d) out.push('the ' + n + ' arrow is drawn for a rate of ' + A.d[key].toFixed(3)); return; }
     let len = 0; try { len = e.getTotalLength(); } catch (err) {}
-    if (Math.abs(len - want) > 1) out.push('the ' + n + ' arrow is ' + len.toFixed(1) + ' px, its rate needs ' + want.toFixed(1));
+    // longer than the room: drawn to the room with a break mark (review 2026-12-18)
+    const capL = +(e.dataset.cap || T.cap()), capped = want > capL;
+    if (capped) { if (Math.abs(len - capL) > 1 || !e.dataset.capped) out.push('the ' + n + ' arrow needs ' + want.toFixed(1) + ' px: it must stop at ' + capL.toFixed(1) + ' with a break mark'); }
+    else if (Math.abs(len - want) > 1) out.push('the ' + n + ' arrow is ' + len.toFixed(1) + ' px, its rate needs ' + want.toFixed(1));
     const lab = [...document.querySelectorAll('.rr2-labs text')].find(t => t.style.display !== 'none' && t.classList.contains(n === 'given' ? 'is-given' : 'is-watch') && /\/dt|tip/.test(t.textContent) && / = /.test(t.textContent));
     if (!lab) out.push('the ' + n + ' rate is not named on the picture');
-    else { const v = num(lab.textContent.split(' = ')[1].split(' ')[0]); if (Math.abs(v - A.d[key]) > Math.max(0.0051, Math.abs(A.d[key]) * 0.006)) out.push('the ' + n + ' label says ' + v + ', the rate is ' + A.d[key].toFixed(4)); }
+    else { const v = num(lab.textContent.split(' = ')[1].split(' ')[0]); if (Math.abs(v - An.d[key]) > Math.max(0.0051, Math.abs(An.d[key]) * 0.006)) out.push('the ' + n + ' label says ' + v + ', the rate is ' + An.d[key].toFixed(4)); }
   });
   const ce = document.querySelector('.rr2 .tk2-cause');
   if (!ce.classList.contains('is-take')) {
     const pills = [...ce.querySelectorAll('.tk2-cz')].map(p => p.textContent);
     const last = pills[pills.length - 1], v = num(last.split(' = ').pop().split(' ')[0]);
-    if (Math.abs(v - A.d[wk]) > Math.max(0.0051, Math.abs(A.d[wk]) * 0.006)) out.push('cause line rate ' + v + ' vs ' + A.d[wk].toFixed(4));
-    const d0 = num(pills[0].split(' = ')[1].split(' ')[0]); if (Math.abs(d0 - A.q[s.driver.key]) > (s.driver.key === 'h' && s.id === 'balloon' ? 0.51 : 0.051)) out.push('cause line moment ' + d0 + ' vs ' + A.q[s.driver.key].toFixed(3));
+    if (Math.abs(v - An.d[wk]) > Math.max(0.0051, Math.abs(An.d[wk]) * 0.006)) out.push('cause line rate ' + v + ' vs ' + An.d[wk].toFixed(4));
+    const d0 = num(pills[0].split(' = ')[1].split(' ')[0]); if (Math.abs(d0 - un) > 1e-9) out.push('cause line moment ' + d0 + ' vs ' + un);
+    // every printed value is the snapped moment's, at its places (the chain checks by hand)
+    if (pills.length > 2) { const wv = num(pills[1].split(' = ')[1].split(' ')[0]), want = Math.round(An.q[wk] * 10 ** P[wk]) / 10 ** P[wk]; if (Math.abs(wv - want) > 1e-9) out.push('cause line ' + wk + ' = ' + wv + ', the shown moment gives ' + want); }
   }
   return out;
 };

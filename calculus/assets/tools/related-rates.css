@@ -276,9 +276,17 @@
 .rr2-sight{fill:none;stroke:var(--rr-ink);stroke-opacity:.45;stroke-width:1.4;} .rr2-rope{fill:none;stroke:var(--rr-ink);stroke-opacity:.25;stroke-width:1;}
 .rr2-b-env{fill:#E0533D;stroke:#9A2E1E;stroke-width:1.2;} .rr2-b-str{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1.2;} .rr2-b-bas{fill:#8C6A40;stroke:#5A4024;stroke-width:1;}
 .rr2-dline{stroke:var(--rr-ink);stroke-opacity:.5;stroke-width:1.2;}
-.rr2-arrow{fill:none;stroke-width:4.5;stroke-linecap:round;} .rr2-arrow.is-given{stroke:var(--rr-given);} .rr2-arrow.is-watch{stroke:var(--rr-watch);}
+.rr2-arrow{fill:none;stroke-width:4.5;stroke-linecap:round;}
+/* a break mark: two slashes across an arrow longer than drawn (review 2026-12-18) */
+.rr2-brk{fill:none;stroke-width:2.5;stroke-linecap:round;stroke:var(--rr-bg, #fff);} .rr2-brk.is-given{stroke:var(--rr-given);} .rr2-brk.is-watch{stroke:var(--rr-watch);} .rr2-arrow.is-given{stroke:var(--rr-given);} .rr2-arrow.is-watch{stroke:var(--rr-watch);}
 .rr2-head.is-given{fill:var(--rr-given);} .rr2-head.is-watch{fill:var(--rr-watch);}
 .rr2-lab{font:800 13px var(--font-ui);paint-order:stroke;stroke:var(--rr-halo);stroke-width:4px;stroke-linejoin:round;fill:var(--rr-ink);}
 .rr2-svg .rr2-lab.is-given{fill:var(--rr-given);} .rr2-svg .rr2-lab.is-watch{fill:var(--rr-watch);} .rr2-svg .rr2-lab.is-tap{fill:var(--rr-tap);text-decoration:underline;}
 .rr2 .tk2-tap.rr2-tap{border-radius:8px;} .rr2 .tk2-tap.rr2-tap .tk2-badge{display:none;}
 .rr2-ref .rr2-howref{margin:0 0 10px;} .rr2-nums td.r{text-align:right;} .rr2-chain li{margin:4px 0;}
+
+/* the cone's depth bracket and its leaders (review 2026-12-18) */
+.rr2-hdim{fill:none;stroke:var(--rr-ink);stroke-width:1.6;}
+.rr2-hlead{fill:none;stroke:var(--rr-soft);stroke-width:1;stroke-dasharray:3 3;opacity:.7;}
+/* phones: the shadow scene is wide and low; a tall scene left a big empty night sky over it (review 2026-12-18) */
+@media (max-width:640px){ .rr2[data-scene="shadow"] .rr2-scene{height:330px;} }

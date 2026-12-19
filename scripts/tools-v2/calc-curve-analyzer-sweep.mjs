@@ -80,7 +80,7 @@ const agree = () => {
     if (!take) {
       const best = Math.abs(G.gx(x) - G.gx(s.best)) < 0.75;
       if (best && !/′ = 0/.test(ct)) out.push('at the best size but: ' + ct);
-      if (!best) { const m = ct.match(/′\(([-\d.−]+)\) = ([-\d.−]+)/); if (!m) out.push('no derivative in the cause line: ' + ct); else { const d = s.dobj(x); if (Math.abs(num(m[2]) - d) > (Math.abs(d) < 10 ? 0.051 : 0.51)) out.push('cause line ' + m[2] + ' vs ' + d.toFixed(2)); if ((d > 0) !== /> 0/.test(ct)) out.push('the sign word is wrong: ' + ct); } }
+      if (!best) { const m = ct.match(/′\(([-\d.−]+)\) = ([-\d.−]+)/); if (!m) out.push('no derivative in the cause line: ' + ct); else { const d = s.dobj(num(m[1]));   /* the derivative at the size as shown (review 2026-12-18) */ if (Math.abs(num(m[1]) - x) > (s.step < 1 ? 0.0051 : 0.51)) out.push('cause line size ' + m[1] + ', drawn at ' + x.toFixed(3)); if (Math.abs(num(m[2]) - d) > (Math.abs(d) < 10 ? 0.051 : 0.51)) out.push('cause line ' + m[2] + ' vs ' + d.toFixed(2)); if ((d > 0) !== /> 0/.test(ct)) out.push('the sign word is wrong: ' + ct); } }
     }
   }
   return out;

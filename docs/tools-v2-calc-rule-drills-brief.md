@@ -126,3 +126,13 @@ Old `?seed=` links still open a problem of the same kind; for the deepened kinds
   wraps to three lines there). `--frames` at 390 and 1440 (Open all and an inner tap, every frame): 0 problems.
 - Unit tests: `scripts/test/apcalc-tool-rule-drills.test.mjs` (8 pass, depth and the Explore subtree included);
   validator at 4,000 seeds per kind: OK.
+
+## Review (2026-12-18, `docs/tools-v2-reviews/calc-lean1-review-2026-12-18.md`)
+
+Verdict BLOCK, fixed the same day. Must fix 2: under "Any kind" the Test yourself title (and the side panel's) read the
+rule above "Which rule do you use first?"; it now reads "Differentiate f(x)" until step 1 is answered, then the kind's
+label (a kind picked from the list keeps its label). Node test in `scripts/test/apcalc-tool-rule-drills.test.mjs`.
+Should fixes done: the chain pool's "0.5x + 0.2" is "x/2 + 1/5"; a negative factor after the first is bracketed on
+the ticket ("1/cos(x) · (−sin(x))"); no double brackets under a root; "x²", "sec²(x)" and "−sin(x)/cos(x)" in the
+cause line; the rule strip is a dark plate (white words read on the light steel); f(x) sits above the bin; the
+machines are measured again once the web fonts are in, so "constant multiple" stays inside its machine.
