@@ -15,7 +15,7 @@
 import { frame, sweep, close } from './_drills.mjs';
 import { runtime } from './_shared.mjs';
 
-export const KINDS = { radian: 'sine-cosine-tangent', coords: 'sine-cosine-tangent', ray: 'sine-cosine-tangent', values: 'sine-cosine-values', graphs: 'sine-cosine-curves' };
+export const KINDS = { radian: 'sine-cosine-tangent', coords: 'sine-cosine-tangent', ray: 'sine-cosine-tangent', values: 'sine-cosine-values', graphs: 'sine-cosine-curves', degrees: 'sine-cosine-tangent' };
 const PI = Math.PI;
 const CALC = /derivative|instantaneous|at an? (in|de)creasing rate|\bf['′]/i;
 const ROMAN = ['', 'I', 'II', 'III', 'IV'];
@@ -95,6 +95,13 @@ export function recheck(model, p, ctx, w, errs) {
       const v = texValue(src), isRight = Number.isNaN(want) ? src === 'none' : close(v, want, 1e-9, 1e-12);
       if ((i === T.correct) !== isRight) errs.push(`${w}: tan option ${src} is marked ${i === T.correct ? 'right' : 'wrong'}`);
     });
+  } else if (p.type === 'degrees') {
+    const t = g.m * PI / 12, w = ((t % (2 * PI)) + 2 * PI) % (2 * PI);
+    if (!close(w, g.m0 * PI / 12, 1e-9, 1e-9)) errs.push(`${w}: m0 is not the angle of m in one turn`);
+    if (g.fromDeg) { num('rad', t, 'radians'); num('cot', w, 'coterminal angle'); num('refd', refOf(t) * 180 / PI, 'reference angle in degrees'); }
+    else { num('deg', t * 180 / PI, 'degrees'); num('cotd', w * 180 / PI, 'coterminal angle in degrees'); num('ref', refOf(t), 'reference angle'); }
+    if (right('quad') !== 'Quadrant ' + ROMAN[quadOf(t)]) errs.push(`${w}: the quadrant option "${right('quad')}" is not Quadrant ${ROMAN[quadOf(t)]}`);
+    for (const s of p.steps) for (const m of (s.cell && s.cell.mistakes) || []) if (close(m.value, s.cell.answer, 1e-9, 1e-9)) errs.push(`${w}: step ${s.key} has a slip equal to its answer`);
   } else if (p.type === 'ray') {
     const r = Math.hypot(g.x, g.y);
     num('r', r, 'r'); num('sin', g.y / r, 'sin'); num('cos', g.x / r, 'cos'); num('tan', g.y / g.x, 'tan');

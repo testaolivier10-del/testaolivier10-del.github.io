@@ -235,6 +235,11 @@ one rubric line per point and full-credit samples (the AI grader hook only when 
     (branch `claude/apcalcbc`) is the twelfth course and merges after this one; its migration and wording must
     then include `apprecalc` and say twelve.
 
+21. (2026-12-18, tools v2 lean batch) **Unit circle rebuilt on the kit** (`docs/tools-v2-pcalc-unit-circle-brief.md`): a wheel
+    of radius 1 whose valve P turns, a tape for the arc, sine and cosine (tab 1) and tangent on a post at x = 1 (tab 2);
+    Test yourself gained the kind `degrees` (degrees and radians both ways, coterminal angle, quadrant, reference angle)
+    and coords now asks every special angle, coterminal and in degrees. Free as before; ids of the old five kinds kept.
+
 ## 9. Open items for the owner
 
 - Confirm the identity (decision 8), the free tier (decision 6) and free trainers (section 6), now live.

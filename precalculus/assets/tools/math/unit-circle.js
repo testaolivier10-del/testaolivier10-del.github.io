@@ -19,8 +19,12 @@
      snap(theta, tol)          the special angle within tol, else theta
      angleTex(theta) / angleText(theta)   a special angle as a pi fraction, else 3 decimals
      generate(rng, ctx, type) -> { ctx, topic, type, title, text, steps, solution, given, fig }
-       kinds (KINDS): radian, coords, ray, values, graphs (contexts in
-       precalculus/data/tools/unit-circle.json, one per kind, each with its topic) */
+       kinds (KINDS): radian, coords, ray, values, graphs, degrees (contexts in
+       precalculus/data/tools/unit-circle.json, one per kind, each with its topic).
+       Depth (tools v2, docs/tools-v2-pcalc-unit-circle-brief.md): coords takes every
+       special angle, also as a coterminal angle (one turn either way) and in degrees;
+       degrees converts both ways and finds the coterminal angle, quadrant and
+       reference angle; pool sizes are counted by scripts/test/apprecalc-tool-unit-circle.test.mjs. */
 (function(G){
   'use strict';
   var M = G.ApPrecalcMath;
@@ -124,7 +128,8 @@
     var whole = Math.abs(answer - Math.round(answer)) < 1e-9;
     return { key: key, kind: 'num', label: H(label), unit: o.unit || '', practice: o.practice || '1.A', d: whole ? 0 : 3,
       hint: o.hint || (whole ? '' : 'Exact (like ' + (o.like || 'sqrt(3)/2 or 5pi/6') + ') or to three decimal places.'),
-      cell: M.cell(answer, 0, (mistakes || []).map(function(m){ return { value: m[0], why: H(m[1]) }; }), 0.001) };
+      // a slip that lands on the answer itself (theta already in one turn, a 45 degree reference angle) is dropped
+      cell: M.cell(answer, 0, (mistakes || []).filter(function(m){ return isFinite(m[0]) && Math.abs(m[0] - answer) > 1e-9; }).map(function(m){ return { value: m[0], why: H(m[1]) }; }), 0.001) };
   }
   function $(t){ return '$' + t + '$'; }
   var QUADS = [1, 2, 3, 4];
@@ -147,7 +152,7 @@
   var GEN = {};
   /* Radians as arc length: theta = s / r on a circle of radius r. */
   GEN.radian = function(r){
-    var m = r.pick(NON_AXIS), a = angle(m), R = r.pick([2, 3, 4, 5, 6, 10]);
+    var m = r.pick(NON_AXIS), a = angle(m), R = r.pick([2, 3, 4, 5, 6, 8, 10, 12]);
     var g = gcd(R * m, 12), p = R * m / g, q = 12 / g, sTex = q === 1 ? (p === 1 ? '' : p) + '\\pi' : '\\frac{' + (p === 1 ? '' : p) + '\\pi}{' + q + '}';
     var s = R * a.theta, ref = refOf(a);
     var text = '<p>' + H('A circle of radius $r = ' + R + '$ cm is centered at the origin. An angle $\\theta$ in standard position cuts off an arc of length $s = ' + sTex + '$ cm, measured counterclockwise from the positive $x$-axis.') + '</p>';
@@ -170,8 +175,10 @@
 
   /* Sine and cosine as coordinates, tangent as the slope of the radius. */
   GEN.coords = function(r){
-    var m = r.pick(SPECIAL.filter(function(x){ return x !== 0; })), a = angle(m);
-    var text = '<p>' + H('The terminal ray of $\\theta = ' + a.tex + '$ meets the unit circle at the point $P$.') + '</p>';
+    // every special angle; one time in three a coterminal angle one turn either way; one time in three in degrees
+    var m0 = r.pick(SPECIAL.filter(function(x){ return x !== 0; })), turn = r() < 0.34 ? r.pick([-1, 1]) : 0, m = m0 + 24 * turn, a = angle(m), deg = r() < 0.34;
+    var shown = deg ? a.deg + '^\\circ' : a.tex;
+    var text = '<p>' + H('The terminal ray of $\\theta = ' + shown + '$ meets the unit circle at the point $P$.' + (turn ? ' (One full turn is $' + (deg ? '360^\\circ' : '2\\pi') + '$.)' : '')) + '</p>';
     var cosW = a.quadrant ? 'In ' + QNAME[a.quadrant] + ' the point is ' + (a.cos.v > 0 ? 'right' : 'left') + ' of the $y$-axis, so $\\cos\\theta$ is ' + signWord(a.cos.v) + '.' : 'Check the sign from where $P$ is.';
     var sinW = a.quadrant ? 'In ' + QNAME[a.quadrant] + ' the point is ' + (a.sin.v > 0 ? 'above' : 'below') + ' the $x$-axis, so $\\sin\\theta$ is ' + signWord(a.sin.v) + '.' : 'Check the sign from where $P$ is.';
     var steps = [
@@ -196,10 +203,11 @@
     pool = pool.filter(function(o){ return tanList.every(function(t){ return t[0] !== o[0]; }) && !(o[2] !== 'none' && !a.tan.undef && Math.abs(texNum(o[2]) - a.tan.v) < 1e-9) && !(o[2] === 'none' && a.tan.undef); });
     while(tanList.length < 4 && pool.length) tanList.push(pool.shift());
     steps.push(choice('tan', 'Find $\\tan\\theta$, the slope of the radius $OP$.', tanList, '2.A'));
-    var sol = ['$P = (\\cos\\theta, \\sin\\theta) = \\left(' + a.cos.tex + ', ' + a.sin.tex + '\\right)$' + (a.quadrant ? ', in ' + QNAME[a.quadrant] + ' (reference angle $' + refOf(a).tex + '$).' : ', on ' + a.axis + '.'),
+    var a0 = angle(m0), lead = (turn || deg) ? '$\\theta = ' + shown + '$ ' + (turn ? 'has the same terminal ray as $' + (deg ? a0.deg + '^\\circ' : a0.tex) + '$ (' + (turn > 0 ? 'one turn more' : 'one turn less') + ')' : 'is $' + a0.tex + '$ radians') + (turn && deg ? ', which is $' + a0.tex + '$ radians' : '') + '. ' : '';
+    var sol = [lead + '$P = (\\cos\\theta, \\sin\\theta) = \\left(' + a.cos.tex + ', ' + a.sin.tex + '\\right)$' + (a.quadrant ? ', in ' + QNAME[a.quadrant] + ' (reference angle $' + refOf(a).tex + '$).' : ', on ' + a.axis + '.'),
       '$\\cos\\theta = ' + a.cos.tex + '$ and $\\sin\\theta = ' + a.sin.tex + '$.',
       a.tan.undef ? '$OP$ is vertical, so $\\tan\\theta$ is undefined (no slope).' : '$\\tan\\theta = \\dfrac{\\sin\\theta}{\\cos\\theta} = ' + a.tan.tex + '$, the slope of $OP$.'];
-    return { text: text, steps: steps, solution: sol, given: { m: m }, fig: { kind: 'circle', m: m } };
+    return { text: text, steps: steps, solution: sol, given: { m: m, deg: deg }, fig: { kind: 'circle', m: m0 } };
   };
   /* An exact value as TeX, when it is one of the unit-circle values (or 0, 1, sqrt3); else 3 decimals. */
   function valueTex(v){
@@ -214,7 +222,7 @@
   }
 
   /* A ray through a point (x, y): r, then sin, cos and tan as ratios. */
-  var TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29]];
+  var TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [9, 40, 41], [12, 35, 37], [11, 60, 61], [28, 45, 53], [33, 56, 65], [16, 63, 65], [6, 8, 10], [9, 12, 15], [10, 24, 26]];
   function frac(nu, de){
     if(de < 0){ nu = -nu; de = -de; }
     var g = gcd(nu, de); nu /= g; de /= g;
@@ -319,7 +327,57 @@
     return { text: text, steps: steps, solution: sol, given: { fn: fn, m: m, q: qi }, fig: { kind: 'graph', fn: fn, m: m, q: qi } };
   };
 
-  var TITLE = { radian: 'Radians as arc length', coords: 'Sine and cosine on the circle', ray: 'A ray through a point', values: 'Exact values from the reference angle', graphs: 'The graphs from the circle' };
+  /* Degrees and radians both ways, the coterminal angle in one turn, the quadrant and the reference angle.
+     Every non-axis special angle, from one turn back to two turns on. */
+  function degTex(d){ return (d < 0 ? '-' : '') + Math.abs(d) + '^\\circ'; }
+  GEN.degrees = function(r){
+    var m0 = r.pick(NON_AXIS), turn = r.pick([-1, 0, 1, 2]), m = m0 + 24 * turn, a = angle(m), a0 = angle(m0), ref = refOf(a0), fromDeg = r() < 0.5;
+    var d = m * 15, quadList = QUADS.map(function(qq){
+      return [QNAME[qq], qq === a0.quadrant ? 'Right: the terminal ray is the same as for $' + (fromDeg ? degTex(m0 * 15) : a0.tex) + '$, ' + quadWhy(qq) + '.'
+        : 'Find the angle in one turn first: $' + (fromDeg ? degTex(d) : a.tex) + '$ ends where $' + (fromDeg ? degTex(m0 * 15) : a0.tex) + '$ does, in ' + QNAME[a0.quadrant] + '.'];
+    }).sort(function(x, y){ return (y[0] === QNAME[a0.quadrant]) - (x[0] === QNAME[a0.quadrant]); });
+    var text, steps, sol, wrapTex = function(){ return turn === 0 ? 'it is already between $0$ and ' + (fromDeg ? '$360^\\circ$' : '$2\\pi$') : (turn > 0 ? 'take away ' : 'add ') + (Math.abs(turn) === 2 ? 'two full turns' : 'one full turn'); };
+    if(fromDeg){
+      text = '<p>' + H('An angle in standard position measures $\\theta = ' + degTex(d) + '$.') + '</p>';
+      steps = [
+        numStep('rad', 'Write $\\theta$ in radians.', a.theta, [
+          [d * 180 / PI, 'Upside down: multiply degrees by $\\frac{\\pi}{180}$, not by $\\frac{180}{\\pi}$.'],
+          [-a.theta, 'Right size, wrong sign: keep the sign of the angle.'],
+          [a0.theta, turn ? 'That is the coterminal angle in one turn. This step asks for $\\theta$ itself in radians.' : 'Check the multiplication by $\\frac{\\pi}{180}$.']], { like: '7pi/6 or -5pi/4', practice: '1.A' }),
+        numStep('cot', 'Find the angle between $0$ and $2\\pi$ with the same terminal ray as $\\theta$ (in radians).', a0.theta, [
+          [a.theta, turn ? 'That is $\\theta$ itself. Add or take away $2\\pi$ until the angle is between $0$ and $2\\pi$.' : 'Check: it should be the same angle here.'],
+          [TAU - a0.theta, 'That reflects the angle. Coterminal angles differ by whole turns of $2\\pi$.']], { like: '5pi/6', practice: '2.B' }),
+        choice('quad', 'Where is the terminal ray of $\\theta$?', quadList, '2.A'),
+        numStep('refd', 'Find the reference angle of $\\theta$ in degrees.', ref.m * 15, [
+          [m0 * 15, 'That is the angle in one turn, measured from the positive $x$-axis. The reference angle is the acute angle to the nearer part of the $x$-axis.'],
+          [90 - ref.m * 15, 'That is the angle to the $y$-axis. The reference angle is always measured to the $x$-axis.']], { unit: '°', practice: '2.A' })
+      ];
+      sol = ['$\\theta = ' + degTex(d) + ' \\cdot \\dfrac{\\pi}{180} = ' + a.tex + '$ radians.',
+        'For the angle in one turn, ' + wrapTex() + ': $' + a0.tex + '$ (that is $' + degTex(m0 * 15) + '$).',
+        '$' + a0.tex + '$ is in ' + QNAME[a0.quadrant] + ', ' + quadWhy(a0.quadrant) + '.',
+        refHow(a0) + ' Here it is $' + ref.tex + '$, that is $' + degTex(ref.m * 15) + '$.'];
+    } else {
+      text = '<p>' + H('An angle in standard position measures $\\theta = ' + a.tex + '$ radians.') + '</p>';
+      steps = [
+        numStep('deg', 'Write $\\theta$ in degrees.', d, [
+          [a.theta, 'That is the angle in radians as a decimal. Multiply by $\\frac{180}{\\pi}$ to get degrees.'],
+          [a.theta * PI / 180, 'Upside down: multiply radians by $\\frac{180}{\\pi}$, not by $\\frac{\\pi}{180}$.'],
+          [-d, 'Right size, wrong sign: keep the sign of the angle.']], { unit: '°', practice: '1.A' }),
+        numStep('cotd', 'Find the angle between $0^\\circ$ and $360^\\circ$ with the same terminal ray as $\\theta$ (in degrees).', m0 * 15, [
+          [d, turn ? 'That is $\\theta$ itself. Add or take away $360^\\circ$ until the angle is between $0^\\circ$ and $360^\\circ$.' : 'Check: it should be the same angle here.'],
+          [360 - m0 * 15, 'That reflects the angle. Coterminal angles differ by whole turns of $360^\\circ$.']], { unit: '°', practice: '2.B' }),
+        choice('quad', 'Where is the terminal ray of $\\theta$?', quadList, '2.A'),
+        numStep('ref', 'Find the reference angle of $\\theta$ in radians.', ref.theta, refSlips(a0), { like: 'pi/6' })
+      ];
+      sol = ['$\\theta = ' + a.tex + ' \\cdot \\dfrac{180}{\\pi} = ' + degTex(d) + '$.',
+        'For the angle in one turn, ' + wrapTex() + ': $' + degTex(m0 * 15) + '$ (that is $' + a0.tex + '$).',
+        '$' + degTex(m0 * 15) + '$ is in ' + QNAME[a0.quadrant] + ', ' + quadWhy(a0.quadrant) + '.',
+        refHow(a0) + ' Here it is $' + ref.tex + '$.'];
+    }
+    return { text: text, steps: steps, solution: sol, given: { m: m, m0: m0, fromDeg: fromDeg }, fig: { kind: 'circle', m: m0 } };
+  };
+
+  var TITLE = { radian: 'Radians as arc length', coords: 'Sine and cosine on the circle', ray: 'A ray through a point', values: 'Exact values from the reference angle', graphs: 'The graphs from the circle', degrees: 'Degrees, radians and coterminal angles' };
   function generate(r, ctx, type){
     var kind = type || ctx.kind;
     if(!GEN[kind]) throw new Error('unit-circle: no problem kind "' + kind + '"');
