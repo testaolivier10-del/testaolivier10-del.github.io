@@ -104,3 +104,4 @@ Batch 5 (owner said start, 2026-12-19): budget 6,000,000 agent tokens, stop line
 | 2026-12-19 | AP Statistics review (sampling lab, sampling distributions) | 264,754 | 779,193 |
 | 2026-12-20 | AP Statistics fix round | 303,484 | 1,082,677 |
 | 2026-12-20 | AP Statistics targeted recheck | 220,058 | 1,302,735 |
+| 2026-12-20 | APES lean builder (cycles, earth and climate, population growth) | 703,064 | 2,005,799 |
