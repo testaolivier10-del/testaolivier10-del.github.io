@@ -48,7 +48,9 @@ rows with `amount_cents > 0`.
 
 ## Status
 
-- 2026-12-19: built on branch `claude/premium-flow-2026-12`, for the owner's review.
-- **Owner step at merge:** the migration `2026-12g-signup-trial.sql` must be applied to the live database (Claude can
-  apply it as Supabase migration `2026_12g_signup_trial` when asked), and the Worker redeployed so trial passes get
-  no "pass ends" email. Until the migration is applied, the browser's trial call fails quietly and nothing changes.
+- 2026-12-19: built on branch `claude/premium-flow-2026-12` (PR #271).
+- 2026-12-19: owner said "make it live". Migration applied to the live database as Supabase migration
+  `2026_12g_signup_trial` before the merge (checked: anon cannot call `premium_start_trial`, the table is closed,
+  the invite gift is 7 days); PR #271 merged; Worker and site deployed by the deploy workflow.
+- Watch: `select count(*) from premium_trials;` and the PostHog/Umami event `premium-trial-start`; sales during or
+  right after a trial (`premium_passes` with `amount_cents > 0` for users in `premium_trials`).
