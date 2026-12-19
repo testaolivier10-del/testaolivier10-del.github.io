@@ -168,9 +168,15 @@ locally (`BROWSER=1` adds the browser checks). New check-site rules go in `scrip
 
 `docs/trust-conversion-plan.md` is the status file (funnel numbers, owner facts for the About page, plan).
 
+## Premium buying flow (2026-12-19)
+
+`docs/premium-flow-2026-12.md` is the status file: the simpler daily limit card ("Keep going", straight to sign-in and
+checkout), 3 days of Premium for a new account (`2026-12g-signup-trial.sql`), invites in the score card and the limit
+card, and the owner step at merge.
+
 ## Invite friends
 
-`docs/invites.md` is the status file: owner decisions (3-day gift, 7-day reward after 20 answers, 8 a year),
+`docs/invites.md` is the status file: owner decisions (7-day gift since 2026-12-19, 7-day reward after 20 answers, 8 a year),
 the codes and claims in `scripts/sql/migrations/2026-10m-referrals.sql`, `assets/invite.js` and the `r=` on shared links.
 
 ## Site redesign (light channel look)

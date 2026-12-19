@@ -82,9 +82,13 @@
     if(!course || !P || !P.quota) return false;
     try{ var q = P.quota(course); return isFinite(q.limit) && q.left <= 0; }catch(e){ return false; }
   }
+  /* At the daily limit the score card ends with the same daily limit card a student meets on the practice page
+     (owner 2026-12-19: one card, "Keep going"), not the older summary card. */
   function premiumAtLimit(course, source){
     var P = window.LevlPremium;
-    return atLimit(course) && P && P.card ? P.card(course, source || 'summary') : '';
+    if(!atLimit(course) || !P) return '';
+    if(P.gate) return P.gate(course, 'daily-limit', source || 'summary');
+    return P.card ? P.card(course, source || 'summary') : '';
   }
   /* Score card v3 (owner approved mockup, 2026-11-07; docs/score-card.md). One layout for every course and mode:
      a course-colour band (kind of session, big result, right/missed bar, a few chips, one handwritten line that
@@ -183,6 +187,7 @@
     }
     var kept = o.kept ? '<details class="cx-all"><summary>See all ' + (total ? total + ' ' : '') + (/Flashcards/.test(kind) ? 'cards' : 'questions') + '</summary>' +
       String(o.kept).replace(/<h2 class="cx-endp-h">[\s\S]*?<\/h2>/, '') + '</details>' : '';
+    var limitHtml = premiumAtLimit(o.course);   // the limit card carries its own invite line: one invite per screen
     var html = '<section class="cx-endp cx-endp3 cx-v4' + (short ? ' is-short' : '') + '" aria-label="Session results">' +
       '<div class="cx-band">' +
         '<p class="cx-kick">' + esc(kind) + '<i></i>' + esc(o.title || '') + '</p>' +
@@ -190,12 +195,19 @@
           (hand ? '<span class="cx-hand">' + esc(hand) + '</span>' : '') + '</div>' +
         bar + (meta.length ? '<p class="cx-meta">' + meta.join(' &middot; ') + '</p>' : '') +
       '</div>' +
-      '<div class="cx-endp-card">' + missedHtml(o.missed, o.missedTitle) + acts + (o.extras || '') + '</div>' +
+      '<div class="cx-endp-card">' + missedHtml(o.missed, o.missedTitle) + acts + (o.extras || '') + (short || limitHtml ? '' : inviteBox()) + '</div>' +
       (short || !o.next ? '' : '<h2 class="cx-endp-h">Where you lost points</h2>' + o.next) +
-      (o.more || '') + kept + premiumAtLimit(o.course) +
+      (o.more || '') + kept + limitHtml +
     '</section>';
     WEAK = null;
     return html;
+  }
+  /* The invite, quiet in every real score card (owner 2026-12-19; docs/premium-flow-2026-12.md): one short line that
+     leads with what the student gets. A tap opens assets/invite.js offer(), which says the whole deal once
+     (premium.js delegates [data-invite]; wire() covers pages without premium.js). */
+  function inviteBox(){
+    return '<div class="cx-inv"><div class="cx-inv-t"><b>Studying with someone?</b><small>Invite them and get a free week of Premium.</small></div>' +
+      '<button type="button" class="cx-inv-btn" data-invite="score-card">Invite</button></div>';
   }
   /* The breakdown (owner 2026-11-14): only the areas with a miss, worst first, each with Study; the rest named in
      one line. Row: { name, href, c, n, mastery, links: [{ label, href }] }. Empty when nothing was missed. */
@@ -237,6 +249,9 @@
         node.nodeValue = '0'; requestAnimationFrame(step);
       }
     }
+    if(!window.__levlPremiumMounted) [].forEach.call(root.querySelectorAll('.cx-endp [data-invite]'), function(b){
+      b.addEventListener('click', function(){ if(window.LevlLazy) window.LevlLazy('invite', function(I){ if(I.offer) I.offer(null, b.getAttribute('data-invite')); }); });
+    });
     var h = root.querySelector('.cx-endp-score');
     if(h){ try{ h.focus({ preventScroll: true }); }catch(e){ h.focus(); } }
     remind(root);

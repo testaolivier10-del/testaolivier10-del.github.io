@@ -256,18 +256,27 @@ test('a finished exam is recorded by the database, only when signed in', async (
   assert.deepEqual(JSON.parse(JSON.stringify(calls)), [['record_exam_completion', { p_course: 'nremt', p_questions: 100 }]]);
 });
 
-test('the daily-limit card shows today\'s score, and only that card', () => {
+test('the daily-limit card says the day is used and offers to keep going (owner 2026-12-19)', () => {
   const { premium, hooks } = fresh();
   hooks.setLaunched(true);
-  assert.ok(!/You got/.test(premium.gate('nremt', 'daily-limit', 'quiz')), 'no score line before any answer');
   premium.noteAnswer('nremt', true);
   premium.noteAnswer('nremt', false);
-  premium.noteAnswer('nremt', true);
   premium.noteAnswer('nosuchcourse', true);
-  assert.deepEqual({ ...premium.todayScore('nremt') }, { right: 2, total: 3 });
-  assert.match(premium.gate('nremt', 'daily-limit', 'quiz'), /You got <strong>2 right<\/strong>\. 15 more free questions tomorrow\./);
-  assert.ok(!/You got/.test(premium.gate('nremt', 'exam', 'results')), 'the exam card has no daily score');
-  assert.deepEqual({ ...premium.todayScore('ochem') }, { right: 0, total: 0 });
+  assert.deepEqual({ ...premium.todayScore('nremt') }, { right: 1, total: 2 });
+  const g = premium.gate('nremt', 'daily-limit', 'quiz');
+  assert.match(g, /Resets tomorrow\. Or keep going now\./);
+  assert.ok(!/You got/.test(g), 'no score line: students want to keep going');
+  // One pass: straight to checkout, no dialog.
+  assert.match(g, /data-premium-scope/);
+  assert.match(g, /data-premium-buy="nremt-90" data-premium-source="quiz">Keep going for \$/);
+  assert.ok(!/data-premium-open/.test(g));
+  assert.match(g, /One time · No subscription/);
+  assert.match(g, /data-invite="limit-card">Invite a friend, get a free week/);
+  // Two passes (Organic Chemistry): the dialog still picks one.
+  const o = premium.gate('ochem', 'daily-limit', 'quiz');
+  assert.match(o, /data-premium-open="ochem"[^>]*>Keep going from \$/);
+  assert.ok(!/data-premium-scope/.test(o));
+  assert.ok(!/Keep going/.test(premium.gate('nremt', 'exam', 'results')), 'the exam card is not the daily-limit card');
 });
 
 test('a locked card shows the student\'s own progress once there is enough of it', () => {
@@ -278,7 +287,7 @@ test('a locked card shows the student\'s own progress once there is enough of it
   premium.noteAnswer('nremt', true);
   assert.deepEqual({ ...premium.courseTally('nremt') }, { right: 7, total: 10 });
   assert.match(premium.gate('nremt', 'scenarios', 'hub'), /answered <strong>10 questions<\/strong> here, 70% right/);
-  assert.ok(!/premium-card__progress/.test(premium.gate('nremt', 'daily-limit', 'quiz')), 'the daily-limit card keeps its own score line');
+  assert.ok(!/premium-card__progress/.test(premium.gate('nremt', 'daily-limit', 'quiz')), 'the daily-limit card stays short');
   assert.deepEqual({ ...premium.courseTally('ochem') }, { right: 0, total: 0 });
 });
 

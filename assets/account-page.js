@@ -66,6 +66,7 @@
     if (row.pass === 'guarantee') return 'Pass-or-extend extension';
     if (row.pass === 'referral') return 'Invite reward';
     if (row.pass === 'referral-welcome') return 'Welcome gift from a friend';
+    if (row.pass === 'trial') return '3 free days for a new account';
     var c = P && P.COURSES[row.course];
     var hit = c && (c.passes || []).filter(function (p) { return p.id === row.pass; })[0];
     return hit ? hit.label : row.pass;

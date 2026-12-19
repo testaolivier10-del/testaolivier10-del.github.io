@@ -2277,11 +2277,9 @@
   function promptToSave(reason, ctx){
     if(!mayPrompt()){
       // No save prompt this time (signed in, or asked too recently): the
-      // one-time "how did you find LevlPrep?" question can use the moment,
-      // and failing that, the invite card (assets/invite.js) if it was a good
-      // session.
-      if(window.LevlAnalytics && window.LevlAnalytics.askSource && window.LevlAnalytics.askSource()) return false;
-      runInvite(function(I){ I.maybeCard(ctx); });
+      // one-time "how did you find LevlPrep?" question can use the moment.
+      // The invite lives in the score card itself now (owner 2026-12-19), not in a pop-up.
+      if(window.LevlAnalytics && window.LevlAnalytics.askSource) window.LevlAnalytics.askSource();
       return false;
     }
 

@@ -34,7 +34,7 @@ test('at most once every 4 days, and quiet for 30 days after three "Not now"s', 
 
 test('the card copy names both rewards and, signed out, that collecting needs an account', () => {
   const I = load();
-  assert.match(I.cardCopy(false).sub, /3 days of Premium free.*7 days.*20 questions.*free account to collect/);
+  assert.match(I.cardCopy(false).sub, /7 days once.*20 questions.*7 days of Premium free.*free account to collect/);
   assert.doesNotMatch(I.cardCopy(true).sub, /free account/);
   for (const c of [I.cardCopy(true), I.cardCopy(false)]) assert.doesNotMatch(c.title + c.sub, /—/);
 });
