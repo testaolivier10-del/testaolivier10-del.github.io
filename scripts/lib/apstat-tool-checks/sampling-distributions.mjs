@@ -33,7 +33,7 @@ export function recheck(p, c, w, errs) {
     if (!close(key(step(p, 'sd')), se)) bad('SD key');
     if (!/^It is met: /.test(right(step(p, 'tenpct')))) bad('10% key');
     const sh = right(step(p, 'shape'));
-    if (!(g.normalPop ? /^Normal, because the population/ : ok ? /^Approximately normal, because/ : /^Not approximately normal/).test(sh)) bad(`shape key "${sh.slice(0, 40)}"`);
+    if (!(g.normalPop ? /^Normal, because the population/ : ok ? /^Approximately normal, because/ : /^We cannot assume it is approximately normal/).test(sh)) bad(`shape key "${sh.slice(0, 40)}"`);
     prob(g.mu, se, ok);
   } else if (p.type === 'prop') {
     const se = Math.sqrt(g.p * (1 - g.p) / g.n), ok = g.n * g.p >= 10 && g.n * (1 - g.p) >= 10;

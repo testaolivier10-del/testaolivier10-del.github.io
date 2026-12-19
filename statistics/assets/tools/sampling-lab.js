@@ -549,7 +549,7 @@
       Object.keys(taps).forEach(function(k){ if(taps[k].el.parentNode) taps[k].el.parentNode.removeChild(taps[k].el); });
       taps = {};
       ROWS.forEach(function(m){
-        taps[m] = K.tap(layer, { key: 'apstat-sampling-lab-method', label: CARD[m] + (m === 'conv' || m === 'vol' ? ' (not random)' : ' (random)') + ' sample', box: [b.x + 10, rowTop(m) + 4, b.cardW - 4, b.rowH - 8], pressed: m === S.method, chip: false,
+        taps[m] = K.tap(layer, { key: 'apstat-sampling-lab-method', label: CARD[m] + ' sample' + (m === 'conv' || m === 'vol' ? ', not random' : m === 'srs' ? '' : ', random'), box: [b.x + 10, rowTop(m) + 4, b.cardW - 4, b.rowH - 8], pressed: m === S.method, chip: false,
           onClick: function(){ setMethod(m); } });
         taps[m].el.classList.add('sl2-tap');
       });
@@ -642,7 +642,7 @@
       if(cur.method === 'srs') return cur.n + ' ' + s.units + ' at random';
       if(cur.method === 'strat') return cur.alloc.length > 2 || (G && G.phone) ? cur.alloc.join(' + ') + ' from ' + cur.alloc.length + ' ' + s.strata.word + 's' : cur.alloc.map(function(a, k){ return a + ' from ' + s.strata.groups[k].name; }).join(' + ');
       if(cur.method === 'cluster') return cur.clusters.length + ' ' + (cur.clusters.length === 1 ? s.clusters.one : s.clusters.many) + ' = ' + cur.n + ' ' + s.units;
-      if(cur.method === 'sys') return 'start ' + cur.start + ', every ' + SL.ord(cur.k);
+      if(cur.method === 'sys') return 'start ' + cur.start + ', every ' + SL.ord(cur.k) + (cur.wrap ? ', wrapping' : '');
       if(cur.method === 'conv') return cur.n + ' nearest the ' + (s.kind === 'houses' ? 'bus stop' : s.kind === 'plots' ? 'road' : 'office');
       return cur.n + ' who chose to answer';
     }
@@ -852,11 +852,26 @@
     var cueO = { key: 'apstat-sampling-lab', text: 'Start here', side: 'right', at: function(){ var ar = acts.getBoundingClientRect(), b = bDraw.getBoundingClientRect(), k = actLayer.scale() || 1; return cueO.side === 'right' ? [(b.right - ar.left + 6) / k, (b.top + b.height / 2 - ar.top) / k] : [(b.left - ar.left - 6) / k, (b.top + b.height / 2 - ar.top) / k]; } };
     var cue = K.cue(actLayer, cueO);
     function hideCue(used){ if(cue.active()) cue.hide(used); }
+    /* The cue goes right of the last visible button when the bubble fits there (about 170 px with its arrow),
+       else left of the main button when it fits there; otherwise above the main button, where the kit keeps it inside the picture (review 2026-12-19: at 390 it
+       ran off the edge). */
+    function cueSide(row, main){
+      var a = row.getBoundingClientRect(), vis = [].filter.call(row.querySelectorAll('button'), function(x){ return !x.hidden && x.getBoundingClientRect().width > 0; });
+      var last = vis.reduce(function(m, x){ return !m || x.getBoundingClientRect().right > m.getBoundingClientRect().right ? x : m; }, null) || main;
+      var right = a.right - last.getBoundingClientRect().right >= 170 && Math.abs(last.getBoundingClientRect().top - main.getBoundingClientRect().top) < 4;
+      // room on the left: from the end of the cause line (or the stage's edge) to the main button
+      var sr = stage.getBoundingClientRect(), mr = main.getBoundingClientRect(), edge = sr.left;
+      [].forEach.call(stage.querySelectorAll('.tk2-cause .tk2-cz'), function(z){ var zr = z.getBoundingClientRect(); if(zr.width && zr.bottom > mr.top && zr.top < mr.bottom) edge = Math.max(edge, zr.right); });
+      var left = !right && mr.left - edge >= 180;
+      cueO.side = right ? 'right' : left ? 'left' : 'above';
+      cueO.at = function(){
+        var ar = row.getBoundingClientRect(), k = actLayer.scale() || 1, bb = (right ? last : main).getBoundingClientRect();
+        return right ? [(bb.right - ar.left + 8) / k, (bb.top + bb.height / 2 - ar.top) / k] : left ? [(bb.left - ar.left - 6) / k, (bb.top + bb.height / 2 - ar.top) / k] : [(bb.left + bb.width / 2 - ar.left) / k, (bb.top - ar.top - 4) / k];
+      };
+    }
     function cueShow(){
       if(S.mode !== 'explore' || S.ran) return;
-      var a = acts.getBoundingClientRect(), b = b100.getBoundingClientRect();
-      cueO.side = a.right - b.right >= 120 ? 'right' : 'left';
-      if(cueO.side === 'right'){ cueO.at = function(){ var ar = acts.getBoundingClientRect(), bb = (bReset.hidden ? b100 : bReset).getBoundingClientRect(), k = actLayer.scale() || 1; return [(bb.right - ar.left + 8) / k, (bb.top + bb.height / 2 - ar.top) / k]; }; }
+      cueSide(acts, bDraw);
       cue.show();
     }
     var tour = K.tour({ key: 'apstat-sampling-lab', label: 'Show me how', steps: [
@@ -895,8 +910,12 @@
       h += '<h3>The six methods, here</h3><ul>';
       h += '<li><b>Simple random.</b> Label the ' + P2.N + ' ' + esc(s.units) + ' 1 to ' + P2.N + ', generate random integers from 1 to ' + P2.N + ', skip repeats, and take the first ' + n + ' different labels. Every group of ' + n + ' is equally likely.</li>';
       h += '<li><b>Stratified.</b> Split by ' + esc(s.strata.word) + ' (' + s.strata.groups.map(function(g){ return esc(g.name); }).join(', ') + ') and take a simple random sample inside each, in proportion to its size: ' + M.samplingLab.allocate(P2.strata.map(function(x){ return x.n; }), n).join(' + ') + ' = ' + n + '. ' + esc(s.stratWhy) + '</li>';
-      h += '<li><b>Cluster.</b> Choose whole ' + esc(s.clusters.many) + ' at random and take everyone in them (about ' + Math.max(1, Math.round(n / (P2.N / P2.clusters.length))) + ' ' + esc(s.clusters.many) + ' for n = ' + n + '). ' + esc(s.clusterWhy) + '</li>';
-      h += '<li><b>Systematic.</b> k = ' + P2.N + ' ÷ ' + n + ', rounded down: ' + k + '. A random start from 1 to ' + k + ', then every ' + SL.ord(k) + ' label. Each ' + esc(s.unit) + ' has the same chance, but only ' + k + ' samples are possible.' + (s.kind === 'plots' && k % s.cols === 0 ? ' Here the labels run row by row, ' + s.cols + ' to a row, so every ' + SL.ord(k) + ' plot is in the same column: the whole sample is dry or irrigated. A list that repeats in a cycle of k is the danger of systematic sampling.' : '') + '</li>';
+      var per = P2.N / P2.clusters.length, mC = Math.max(1, Math.min(P2.clusters.length, Math.round(n / per))), exactC = Math.abs(n / per - Math.round(n / per)) < 1e-9;
+      h += '<li><b>Cluster.</b> Choose whole ' + esc(s.clusters.many) + ' at random and take everyone in them: ' + mC + ' ' + esc(mC === 1 ? s.clusters.one : s.clusters.many) + ' for n = ' + n + '.' + (exactC ? '' : ' A ' + esc(s.clusters.one) + ' holds ' + per + ' ' + esc(s.units) + ', so n = ' + n + ' is not a whole number of them: the sample is the nearest whole number, ' + mC + ' × ' + per + ' = ' + (mC * per) + ' ' + esc(s.units) + '.') + ' ' + esc(s.clusterWhy) + '</li>';
+      var wrapS = k * n < P2.N;
+      h += '<li><b>Systematic.</b> k = ' + P2.N + ' ÷ ' + n + (wrapS ? ', rounded down: ' + k : ' = ' + k) + '. ' + (wrapS
+        ? 'Here ' + n + ' steps of ' + k + ' cover only ' + (k * n) + ' of the ' + P2.N + ' labels, so the start is a random label from 1 to ' + P2.N + ' and the count wraps around past ' + P2.N + ' back to 1. That way every ' + esc(s.unit) + ' has the same chance, ' + n + ' in ' + P2.N + '. (A start from 1 to ' + k + ' with no wrap would never reach the last ' + (P2.N - k * n) + ' labels.)'
+        : 'A random start from 1 to ' + k + ', then every ' + SL.ord(k) + ' label. Each ' + esc(s.unit) + ' has the same 1 in ' + k + ' chance, but only ' + k + ' samples are possible.') + (s.kind === 'plots' && k % s.cols === 0 ? ' Here the labels run row by row, ' + s.cols + ' to a row, so every ' + SL.ord(k) + ' plot is in the same column: the whole sample is dry or irrigated. A list that repeats in a cycle of k is the danger of systematic sampling.' : '') + '</li>';
       h += '<li><b>Convenience.</b> ' + esc(s.convenience.note) + ' ' + esc(s.convWhy) + '</li>';
       h += '<li><b>Voluntary response.</b> ' + (s.voluntary ? esc(s.voluntary.note) + ' ' + esc(s.volWhy) : esc(s.noVoluntary)) + '</li></ul>';
       h += '<h3>Bias and variability</h3><p>A method is <b>biased</b> when its sample means sit off μ in one direction, sample after sample. A bigger sample does not fix that. <b>Variability</b> is how spread out a row is: larger samples, and stratifying by something linked to the value, make it narrower. Random methods are unbiased; convenience and voluntary response usually are not.</p>';
@@ -904,7 +923,7 @@
         var vals = cur.order.map(function(i){ return P2.units[i]; });
         h += '<h3>The last sample (' + esc(CARD[cur.method]) + ')</h3>';
         if(cur.method === 'srs' && cur.draws) h += '<p>Random integers from 1 to ' + P2.N + ': ' + cur.draws.map(function(x){ return x.v + (x.repeat ? ' (repeat, skipped)' : ''); }).join(', ') + '.</p>';
-        if(cur.method === 'sys') h += '<p>k = ' + cur.k + ', random start ' + cur.start + ': labels ' + vals.map(function(u){ return u.label; }).join(', ') + '.</p>';
+        if(cur.method === 'sys') h += '<p>k = ' + cur.k + ', random start ' + cur.start + (cur.wrap ? ' (from 1 to ' + P2.N + ', wrapping past ' + P2.N + ' to 1)' : '') + ': labels ' + vals.map(function(u){ return u.label; }).join(', ') + '.</p>';
         if(cur.method === 'strat') h += '<p>' + cur.alloc.map(function(a, kk){ return a + ' from ' + esc(s.strata.groups[kk].name); }).join(', ') + '.</p>';
         if(cur.method === 'cluster') h += '<p>' + esc(s.clusters.many.charAt(0).toUpperCase() + s.clusters.many.slice(1)) + ' chosen at random: ' + cur.clusters.map(function(c){ return esc(s.clusters.names[c]); }).join(', ') + '.</p>';
         h += '<table class="sl2-tab"><thead><tr><th scope="col">' + esc(s.unit.charAt(0).toUpperCase() + s.unit.slice(1)) + '</th><th scope="col" class="r">' + esc(s.variable) + ' (' + esc(s.abbr) + ')</th></tr></thead><tbody>' + vals.map(function(u){ return '<tr><td>' + u.label + '</td><td class="r">' + vF(u.value, d()) + '</td></tr>'; }).join('') + '</tbody><tfoot><tr><th scope="row">Mean x̄</th><td class="r">' + vF(cur.mean) + '</td></tr></tfoot></table>';
@@ -961,6 +980,9 @@
           k: 'k = population size ÷ sample size. Your k is marked in red on the list.', start: 'The start is random, within the first k labels.',
           alloc: 'In proportion: sample size × (group size ÷ population size). Your count is the red bar.', within: 'Strata get a random sample inside; clusters are taken whole.',
           m: 'Number of groups = units wanted ÷ units per group. Your choice is outlined in red.',
+          split: 'A stratified sample splits by the thing that makes the groups differ, before sampling.', share: 'In proportion: sample size × (group size ÷ population size), for each group.',
+          combine: 'The stratified sample is every group\'s random sample together.', labelc: 'In a cluster sample the groups are what gets chosen, so label the groups.',
+          take: 'Clusters are taken whole.', kstep: 'k = population size ÷ sample size.', every: 'One random start, then a fixed step of k.',
           bias: 'Ask who was left out, who chose to answer, who did not answer, or what pushed the answers.', direction: 'Think about which way the missing or pushed answers lean.' };
         return H[s.key] || null;
       }
@@ -968,6 +990,12 @@
     function draw(api){
       var p = api.problem, st = api.qs;
       if(p.type === 'numbers'){ api.fig.innerHTML = numFig(p.figure, st); return; }
+      if(p.type === 'procedure' && p.figure.which){
+        // stratified, cluster and systematic procedures: the numbers picture, filled in as the steps are answered
+        var dn = st.done || {};
+        api.fig.innerHTML = numFig(p.figure, { done: { alloc: dn.share, m: dn.repeats, k: dn.kstep } });
+        return;
+      }
       if(p.type === 'procedure'){ qtape(api.fig, p, st); return; }
       if(!SCENE_FOR[p.ctx] && p.type === 'method' && ctxs[p.ctx]){ api.fig.innerHTML = rosterFig(ctxs[p.ctx], p.figure.method, st); return; }
       qfig(api.fig, p, scenes, st);
@@ -1020,6 +1048,7 @@
      chosen clusters, drawn from the problem's own numbers. */
   function numFig(f, st){
     st = st || { done: {} };
+    var cN = function(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
     var W = 640, g = [], H, cap, Y = st.yours, done = st.done || {};
     if(f.which === 'sys'){
       var k = f.k, kk = done.k ? k : Y && Y.key === 'k' && Y.v >= 1 && Y.v <= 60 ? Math.round(Y.v) : 0, st0 = Math.ceil(k / 2), show = Math.min(f.N, 3 * k + st0), cols = Math.min(show, 24), cw = (W - 20) / cols, rows = Math.ceil(show / cols);
@@ -1032,19 +1061,19 @@
         : kk ? 'Your k = ' + kk + ' (red): ' + (kk * f.n > f.N ? f.n + ' units that far apart would need ' + (kk * f.n) + ' labels, but there are ' + f.N + '.' : f.n + ' units that far apart reach only label ' + (kk * f.n) + ' of ' + f.N + ', so the end of the list could never be chosen.') : 'The list, labeled 1 to ' + f.N + ' (the start is shown as an example).';
     } else if(f.which === 'strat'){
       var N = f.N, x0 = 10, bw = W - 20, nn = f.n; H = 200;
-      g.push('<text class="nf-k" x="10" y="20">Population, ' + N + '</text><text class="nf-k" x="10" y="122">Sample, ' + nn + '</text>');
+      g.push('<text class="nf-k" x="10" y="20">Population, ' + cN(N) + '</text><text class="nf-k" x="10" y="122">Sample, ' + nn + '</text>');
       var a = x0, b = x0;
       f.sizes.forEach(function(sz, j){
-        var w1 = bw * sz / N, w2 = bw * f.alloc[j] / nn, cls = 'nf-s nf-s' + (j % 4) + (j === f.h ? ' is-on' : ''), hide = j === f.h && !done.alloc;
-        g.push('<g class="' + cls + '"><rect x="' + a + '" y="28" width="' + Math.max(1, w1 - 3) + '" height="52" rx="6"/><text x="' + (a + w1 / 2) + '" y="59" text-anchor="middle">' + sz + '</text></g>');
+        var w1 = bw * sz / N, w2 = bw * f.alloc[j] / nn, cls = 'nf-s nf-s' + (j % 4) + (j === f.h ? ' is-on' : ''), hide = (j === f.h || f.h < 0) && !done.alloc;
+        g.push('<g class="' + cls + '"><rect x="' + a + '" y="28" width="' + Math.max(1, w1 - 3) + '" height="52" rx="6"/><text x="' + (a + w1 / 2) + '" y="59" text-anchor="middle">' + cN(sz) + '</text></g>');
         g.push('<g class="' + cls + '"><rect x="' + b + '" y="130" width="' + Math.max(1, w2 - 3) + '" height="52" rx="6"/><text x="' + (b + w2 / 2) + '" y="161" text-anchor="middle">' + (hide ? '?' : f.alloc[j]) + '</text></g>');
         if(hide && Y && Y.key === 'alloc' && Y.v > 0){ var wy = Math.min(bw, bw * Y.v / nn); g.push('<rect class="nf-yours" x="' + b + '" y="186" width="' + Math.max(2, wy - 3) + '" height="10" rx="3"/>'); }
         g.push('<path class="nf-link" d="M' + (a + w1 / 2) + ' 82 L ' + (b + w2 / 2) + ' 128"/>');
         a += w1; b += w2;
       });
       if(Y && Y.key === 'alloc') H = 214;
-      cap = done.alloc ? 'Each stratum keeps its share: ' + f.names.map(function(n, j){ return n + ' ' + f.sizes[j] + ' to ' + f.alloc[j]; }).join(', ') + '.'
-        : Y && Y.key === 'alloc' ? 'Yours: ' + T.F(Y.v, 0) + ' (the red bar). The sample bar keeps the same shares as the population bar above it.' : 'Each stratum keeps its share of the sample. The highlighted one is asked.';
+      cap = done.alloc ? 'Each stratum keeps its share: ' + f.names.map(function(n, j){ return n + ' ' + cN(f.sizes[j]) + ' to ' + f.alloc[j]; }).join(', ') + '.' + (f.tie ? ' A share that ends in .5 can round either way, as long as the counts add to ' + nn + '.' : '')
+        : Y && Y.key === 'alloc' ? 'Yours: ' + T.F(Y.v, 0) + ' (the red bar). The sample bar keeps the same shares as the population bar above it.' : f.h < 0 ? 'Each stratum keeps its share of the sample.' : 'Each stratum keeps its share of the sample. The highlighted one is asked.';
     } else {
       var cnt = f.count, cols2 = Math.min(cnt, cnt > 60 ? 15 : 10), cs = Math.min(46, (W - 20) / cols2), rows2 = Math.ceil(cnt / cols2), on2 = {}, yo = {};
       if(done.m) (f.pick || []).forEach(function(i){ on2[i] = true; });

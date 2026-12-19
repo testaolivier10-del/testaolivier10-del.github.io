@@ -118,3 +118,46 @@ test('sampling-lab: proportional allocation adds to n and matches the shares', (
   assert.deepEqual(model.allocate([340, 310, 290, 260], 60), [17, 16, 14, 13]);
   for (const n of [5, 17, 40, 99]) assert.equal(model.allocate([3, 5, 7, 11], n).reduce((a, b) => a + b, 0), n);
 });
+
+/* Review fixes (2026-12-19), must fix 1: a proportional share that ends in .5
+   accepts both whole numbers next to it, in every context at every listed n,
+   and the "equal split" slip never answers a right rounding. */
+test('sampling-lab: an allocation share ending in .5 accepts both neighbours, every context and n', () => {
+  const { M, model } = runtime('sampling-lab');
+  let ties = 0;
+  for (const c of DATA.contexts) for (const n of c.stratN) c.strata.groups.forEach((g, h) => {
+    const A = model.allocParts(c, n, h, M.rng(1)), e = n * g.size / c.N, lo = Math.floor(e + 1e-9), step = A.steps[0], w = `${c.id} n=${n} ${g.name}`;
+    const tie = Math.abs(e - lo - 0.5) < 1e-9;
+    assert.equal(A.tie, tie, w);
+    const right = tie ? [lo, lo + 1] : [Math.round(e)];
+    for (const v of right) assert.ok(M.diagnose(step.cell, v).ok, `${w}: ${v} should be right`);
+    for (const v of [lo - 1, lo + 2].filter(v => !right.includes(v))) assert.ok(!M.diagnose(step.cell, v).ok, `${w}: ${v} should be wrong`);
+    if (!tie) assert.ok(!M.diagnose(step.cell, Math.round(e) === lo ? lo + 1 : lo).ok, `${w}: the other neighbour is wrong when not halfway`);
+    for (const m of step.cell.mistakes) assert.ok(!right.includes(m.value), `${w}: a slip (${m.why.slice(0, 30)}) has a right value`);
+    if (tie) { ties++; assert.match(A.solution[0], new RegExp(`${lo} or ${lo + 1} is right`), w); }
+  });
+  assert.ok(ties >= 6, `the review's six halfway cases are covered (found ${ties})`);
+});
+
+/* Must fix 4: in the explore sampler every unit has exactly the same chance at
+   every sample size, counted over every possible start (wrapping when k x n < N). */
+test('sampling-lab: systematic sampling gives every unit the same chance at every n, exactly', () => {
+  const { M, model } = runtime('sampling-lab');
+  for (const sc of DATA.explore.scenes) {
+    const pop = model.population(sc), N = pop.N;
+    for (let n = 2; n <= Math.min(N - 1, 60); n++) {
+      const d = model.draw(M.rng(n), pop, 'sys', n, sc), k = d.k, starts = d.wrap ? N : k, hits = new Array(N).fill(0);
+      assert.equal(new Set(d.picks).size, n, `${sc.id} n=${n}: a unit picked twice`);
+      for (let st = 1; st <= starts; st++) for (let j = 0; j < n; j++) hits[(st - 1 + j * k) % N]++;
+      assert.equal(new Set(hits).size, 1, `${sc.id} n=${n}: chances differ`);
+      assert.equal(hits[0] / starts, n / N, `${sc.id} n=${n}: chance is not n / N`);
+    }
+  }
+});
+
+test('sampling-lab: Write the procedure asks for all four random methods', () => {
+  const { M, model } = runtime('sampling-lab');
+  const seen = new Set();
+  for (let s = 1; s <= 400; s++) seen.add(model.generate(M.rng(s), DATA.contexts[s % DATA.contexts.length], 'procedure').figure.method);
+  assert.deepEqual([...seen].sort(), ['cluster', 'srs', 'strat', 'sys']);
+});

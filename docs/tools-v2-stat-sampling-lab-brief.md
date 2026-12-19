@@ -73,8 +73,37 @@ real situations, each with its direction argued), the thinnest pool here: see we
 ## Weak spots
 - Dense rows: on a phone a row is about 27 px high, so 100 means in a few bins squeeze into a short bar (honest, but
   single dots are no longer countable there; the count on the card is).
-- Spot the bias has 37 authored scenarios: deep enough to not repeat soon, but a student who does 40 will meet one
+- Spot the bias has 37 authored scenarios and no no-repeat guard (it needs a shared drill hook, see Review fixes): a repeat comes within about 10 draws, and a student who does 40 will meet one
   again.
 - Cluster with a small n takes one whole classroom (school, n under 18): only 8 different samples, so the row shows 8
   columns. That is the true behaviour and "?" says why, but it surprises.
 - No real phone, screen reader or CPU x4 performance pass yet (one element per unit, one path per row).
+
+## Review fixes (2026-12-19)
+Review: `docs/tools-v2-reviews/stat-lean2-review-2026-12-19.md` (BLOCK on four must fixes). All four and every
+should fix are done, except the Spot the bias no-repeat guard (logged below).
+- Must fix 1, allocation at .5: `allocParts` in `math/sampling-lab.js` keys a share ending in .5 as the exact share
+  with a tolerance of 0.5, so both neighbours are right (school n = 60: 14 or 15); the "equal split" slip is dropped
+  when it is a right rounding; the hint, the within step ("14 or 15"), the solution and the figure caption say a
+  halfway share can round either way. Test: every context, every listed n, every stratum.
+- Must fix 2, `rentals` undercoverage: the frame is now the city's online rent payment portal, which leaves out
+  registered luxury buildings, so the parameter (all registered apartments) really is undercovered.
+- Must fix 4, systematic chance: the explore draw wraps around the list from a start in 1 to N when k × n < N (picks
+  (start − 1 + j k) mod N never meet), and keeps the start in 1 to k when k × n = N. "?" says which, the last-sample
+  line and the cause line say "wrapping". Tests: exact equal chance over every start at every n from 2 to 60 in each
+  scene (also in the validator).
+- Depth: Write the procedure now asks for a stratified (split, share, within, combine), a cluster (label the
+  clusters, generate, repeats and when to stop, take whole) or a systematic (k, start, select, the chance statement)
+  procedure as well as the SRS one, with the numbers picture filling in as steps are answered. 298 different problems
+  in 6,000 draws (SRS 101, systematic 96, cluster 53, stratified 48 stories).
+- Not done: a no-repeat guard for Spot the bias. The seed, and so the problem code, belongs to the shared drill in
+  `statistics/assets/tools/stat-tools.js`; skipping a recent scenario inside the tool would make a problem code show a
+  different problem on another device. A guard needs a hook in the shared drill (for example `o.avoid(problem)` that
+  draws a fresh seed). Owner log row.
+- Should fixes: lede "Draw samples six ways, four of them random"; "?" cluster line says the true number of
+  streets (1 street, 2 streets) and, when n is not a whole number of them, the n it really takes; method card
+  labels read "Stratified sample, random" (no doubling); drill counts with thousands commas (2,400, the hospital's
+  1,500 patients); the stratified why no longer says "areas first (area)"; the "Start here" cue goes right of the
+  last button only when about 170 px fit, else left of the main button, else above it (inside the screen at 390). The
+  n knob's dashed track is the kit's control: accepted (owner log).
+- Checks after the fixes: AP Stats tests 182 pass (new: allocation at .5 in every context and n, exact systematic equal chance, procedure kinds, z from printed numbers over 6,000 seeds); content check 0 failing; `build-apstat --check`; check-site; check-weight; check-legibility on both pages (no findings); sweeps at 390 and 1440 light and dark: Sampling lab 149 and 139 passed, Sampling distributions 125 and 115 passed, 0 failed.

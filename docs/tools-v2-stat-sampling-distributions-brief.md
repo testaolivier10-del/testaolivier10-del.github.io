@@ -77,3 +77,19 @@ hospital stays, reaction times, nightly sleep) feed the shape drill; Explore kee
 - "Variances add" is said in "?" for a difference of two independent statistics; combining random variables is out of
   the revised course: logged in `docs/apstat-needs-author.md`.
 - No real phone, screen reader or CPU x4 performance pass (one path for the pile, at most 40 flying values).
+
+## Review fixes (2026-12-19)
+Review: `docs/tools-v2-reviews/stat-lean2-review-2026-12-19.md`.
+- Must fix 3, numbers agree: mean, proportion and difference solutions print x with the question's decimals (the
+  `bags` case P(x̄ > 5.027) now shows 5.027), μ and σ with the context's decimals, and σ/√n (or the difference's SD)
+  with as many decimals as the z line needs: z worked from the printed numbers rounds to the printed z. A z exactly on
+  a half (0.65 ÷ 2/3 = 0.975) is printed to three decimals. The SD line prints the same SD as the z line. Test: 6,000
+  seeds of mean, proportion and difference problems, every z recomputed from the printed text.
+- Shape key for a skewed population with n < 30: "We cannot assume it is approximately normal" (the validator
+  follows).
+- Proportions with a small count: the cause line and the takeaway name the cause ("np = 4 < 10: skewed right";
+  n(1 − p) small: skewed left).
+- 1440: the population picker is up to 320 px wide, so "Commute times (skewed right)" shows whole.
+- 390: the "Start here" cue goes above the main button when it does not fit beside the buttons; on the Differences tab
+  the sample band is taller on a phone and the dots start below the two label lines.
+- Checks after the fixes: AP Stats tests 182 pass (new: allocation at .5 in every context and n, exact systematic equal chance, procedure kinds, z from printed numbers over 6,000 seeds); content check 0 failing; `build-apstat --check`; check-site; check-weight; check-legibility on both pages (no findings); sweeps at 390 and 1440 light and dark: Sampling lab 149 and 139 passed, Sampling distributions 125 and 115 passed, 0 failed.

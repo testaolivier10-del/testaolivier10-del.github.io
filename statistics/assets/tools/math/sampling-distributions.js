@@ -162,6 +162,14 @@
     s.z = z; s.p = p;
     return s;
   }
+  /* How many decimals the standard deviation needs in a printed z line so that
+     z computed from the printed numbers gives the printed z (review 2026-12-19,
+     must fix 3): at least d0, more only when the rounded SD would move z. */
+  function zDec(xp, cp, sd, z, d0){
+    // returns [SD decimals, z decimals]; z on an exact half (0.975 from 0.65 / (2/3)) gets a third decimal
+    for(var dz = 2; dz < 5; dz++) for(var d = d0; d < 7; d++){ var sp = M.round(sd, d); if(sp > 0 && M.fixed((xp - cp) / sp, dz) === M.fixed(z, dz)) return [d, dz]; }
+    return [7, 4];
+  }
   function wrongSd(center, sdWrong, x, dir, why){
     var Dd = D(), z = (x - center) / sdWrong;
     return { value: dir === 'gt' ? 1 - Dd.normCdf(z) : Dd.normCdf(z), why: why };
@@ -199,25 +207,30 @@
       ['Approximately normal, because the population is approximately normal.', 'The problem says the population is ' + c.shape + ', not normal. The reason here is the Central Limit Theorem: n is at least 30.'],
       [tx('Not approximately normal, because $n = ' + n + '$ is less than 10% of the population.'), 'The 10% condition is about independence, not shape. With n ≥ 30 the Central Limit Theorem gives an approximately normal x̄.']];
     else shapeOpts = [
-      [tx('Not approximately normal: the population is ' + c.shape + ' and $n = ' + n + '$ is less than 30, so $' + xb + '$ is still somewhat ' + c.shape + '.'), 'Right. With a ' + c.shape + ' population and n < 30 the Central Limit Theorem does not apply, so a normal model for x̄ is not justified.'],
+      [tx('We cannot assume it is approximately normal: the population is ' + c.shape + ' and $n = ' + n + '$ is less than 30, so $' + xb + '$ may still be somewhat ' + c.shape + '.'), 'Right. With a ' + c.shape + ' population and n < 30 the Central Limit Theorem does not apply, so a normal model for x̄ is not justified.'],
       ['Approximately normal, because the Central Limit Theorem works for every sample size.', 'The Central Limit Theorem needs a large sample (n ≥ 30 is the usual rule) unless the population is normal.'],
       ['Approximately normal, because the sample is random.', 'Random sampling does not make a ' + c.shape + ' population normal. A small n keeps some of the population’s shape.'],
       ['Exactly the same shape and spread as the population.', 'The shape is partly like the population’s, but the spread is smaller: σ/√n, not σ.']];
     steps.push(choice('shape', tx('What is the shape of the sampling distribution of $' + xb + '$?'), shapeOpts));
-    sol.push(tx('$\\mu_{' + xb + '} = \\mu = ' + t(mu, 2) + '$ ' + u + '.'));
-    sol.push(tx('$\\sigma_{' + xb + '} = \\frac{\\sigma}{\\sqrt{n}} = \\frac{' + t(sigma, 2) + '}{\\sqrt{' + n + '}} = ' + t(se, 3) + '$ ' + u + '.'));
+    // the printed numbers: μ, σ and x with the question's decimals; σ/√n with enough decimals for the z line
+    var dM = c.dmu == null ? 1 : c.dmu, dS = c.dsig == null ? 1 : c.dsig, dX = c.dx == null ? 1 : c.dx, dSe = 3, dZ = 2, zd, x, dir, k;
+    if(ok){
+      k = between(r, [0.6, 2.2], 2) * (r() < 0.5 ? -1 : 1); x = M.round(mu + k * se, dX); dir = r() < 0.5 ? 'gt' : 'lt';
+      if(Math.abs(x - mu) < se * 0.3) x = M.round(mu + (k > 0 ? 1 : -1) * se, dX);
+      zd = zDec(x, mu, se, (x - mu) / se, 3); dSe = zd[0]; dZ = zd[1];
+    }
+    sol.push(tx('$\\mu_{' + xb + '} = \\mu = ' + t(mu, dM) + '$ ' + u + '.'));
+    sol.push(tx('$\\sigma_{' + xb + '} = \\frac{\\sigma}{\\sqrt{n}} = \\frac{' + t(sigma, dS) + '}{\\sqrt{' + n + '}} = ' + t(se, dSe) + '$ ' + u + '.'));
     sol.push(tx('10% condition: $n = ' + n + '$ is less than ' + big + ', so the observations are close to independent.'));
-    sol.push(normalPop ? 'Shape: normal, because the population is normal.' : ok ? tx('Shape: approximately normal by the Central Limit Theorem, since $n = ' + n + ' \\ge 30$.') : tx('Shape: not approximately normal, since the population is ' + c.shape + ' and $n = ' + n + ' < 30$.'));
+    sol.push(normalPop ? 'Shape: normal, because the population is normal.' : ok ? tx('Shape: approximately normal by the Central Limit Theorem, since $n = ' + n + ' \\ge 30$.') : tx('Shape: we cannot assume approximately normal, since the population is ' + c.shape + ' and $n = ' + n + ' < 30$.'));
     var fig = { kind: 'normal', type: 'mean', center: mu, sd: se, unit: u, sym: 'x̄', ok: ok, n: n, pops: [{ mu: mu, sigma: sigma, shape: c.shape }] };
     if(ok){
-      var k = between(r, [0.6, 2.2], 2) * (r() < 0.5 ? -1 : 1), x = M.round(mu + k * se, c.dx == null ? 1 : c.dx), dir = r() < 0.5 ? 'gt' : 'lt';
-      if(Math.abs(x - mu) < se * 0.3) x = M.round(mu + (k > 0 ? 1 : -1) * se, c.dx == null ? 1 : c.dx);
       var sym = dir === 'gt' ? '>' : '<';
-      var ps = probCell('prob', tx('Use a normal model to find $P(' + xb + ' ' + sym + ' ' + t(x, c.dx == null ? 1 : c.dx) + ')$.'), x, mu, se, dir, {
+      var ps = probCell('prob', tx('Use a normal model to find $P(' + xb + ' ' + sym + ' ' + t(x, dX) + ')$.'), x, mu, se, dir, {
         mistakes: [wrongSd(mu, sigma, x, dir, 'That used σ, the spread of single ' + c.var + 's. For x̄ use σ/√n = ' + f(se, 3) + '.')] });
       steps.push(ps);
       fig.x = x; fig.dir = dir; fig.pr = ps.p;
-      sol.push(tx('$z = \\frac{' + t(x, 2) + ' - ' + t(mu, 2) + '}{' + t(se, 3) + '} = ' + t(ps.z, 2) + '$, so $P(' + xb + ' ' + sym + ' ' + t(x, 2) + ') = ' + t(ps.p, 4) + '$ (normal, mean ' + t(mu, 2) + ', SD ' + t(se, 3) + ').'));
+      sol.push(tx('$z = \\frac{' + t(x, dX) + ' - ' + t(mu, dM) + '}{' + t(se, dSe) + '} = ' + t(ps.z, dZ) + '$, so $P(' + xb + ' ' + sym + ' ' + t(x, dX) + ') = ' + t(ps.p, 4) + '$ (normal, mean ' + t(mu, dM) + ', SD ' + t(se, dSe) + ').'));
     } else sol.push('No probability from a normal model here: its condition is not met.');
     return { ctx: c.id, topic: c.topic, type: 'mean', text: text, steps: steps, solution: sol, figure: fig, given: { mu: mu, sigma: sigma, n: n, normalPop: normalPop, x: fig.x, dir: fig.dir } };
   }
@@ -252,19 +265,23 @@
       countsOpts[0][0] = tx('Not met: ') + small + tx(' is less than 10, so a normal model for $' + ph + '$ is not justified.');
     }
     steps.push(choice('counts', 'Is the large counts condition met?', countsOpts));
+    var x, dir, k, dSe = 4, dZ = 2, zd;
+    if(ok){
+      k = between(r, [0.6, 2.2], 2) * (r() < 0.5 ? -1 : 1); x = M.round(p + k * se, 2); dir = r() < 0.5 ? 'gt' : 'lt';
+      if(Math.abs(x - p) < se * 0.3 || x <= 0 || x >= 1) x = M.round(p + (k > 0 ? 1.3 : -1.3) * se, 3);
+      zd = zDec(+x.toFixed(3), p, se, (x - p) / se, 4); dSe = zd[0]; dZ = zd[1];
+    }
     sol.push(tx('$\\mu_{' + ph + '} = p = ' + t(p, 2) + '$.'));
-    sol.push(tx('$\\sigma_{' + ph + '} = \\sqrt{\\frac{p(1 - p)}{n}} = \\sqrt{\\frac{' + t(p, 2) + '(' + t(1 - p, 2) + ')}{' + n + '}} = ' + t(se, 4) + '$.'));
+    sol.push(tx('$\\sigma_{' + ph + '} = \\sqrt{\\frac{p(1 - p)}{n}} = \\sqrt{\\frac{' + t(p, 2) + '(' + t(1 - p, 2) + ')}{' + n + '}} = ' + t(se, dSe) + '$.'));
     sol.push(tx('Large counts: $np = ' + An + '$ and $n(1 - p) = ' + Bn + '$; ' + (ok ? 'both are at least 10.' : 'not both are at least 10.')));
     var fig = { kind: 'normal', type: 'prop', center: p, sd: se, sym: 'p̂', ok: ok, n: n, pops: [{ p: p }], yes: c.yes };
     if(ok){
-      var k = between(r, [0.6, 2.2], 2) * (r() < 0.5 ? -1 : 1), x = M.round(p + k * se, 2), dir = r() < 0.5 ? 'gt' : 'lt';
-      if(Math.abs(x - p) < se * 0.3 || x <= 0 || x >= 1) x = M.round(p + (k > 0 ? 1.3 : -1.3) * se, 3);
       var sym = dir === 'gt' ? '>' : '<', xs = String(+x.toFixed(3));
       var ps = probCell('prob', tx('Use a normal model to find $P(' + ph + ' ' + sym + ' ' + xs + ')$.'), x, p, se, dir, {
         mistakes: [wrongSd(p, Math.sqrt(p * (1 - p)), x, dir, 'That used the spread of single answers. For p̂ use the square root of p(1 − p)/n = ' + f(se, 4) + '.')] });
       steps.push(ps);
       fig.x = x; fig.dir = dir; fig.pr = ps.p;
-      sol.push(tx('$z = \\frac{' + xs + ' - ' + t(p, 2) + '}{' + t(se, 4) + '} = ' + t(ps.z, 2) + '$, so $P(' + ph + ' ' + sym + ' ' + xs + ') = ' + t(ps.p, 4) + '$.'));
+      sol.push(tx('$z = \\frac{' + xs + ' - ' + t(p, 2) + '}{' + t(se, dSe) + '} = ' + t(ps.z, dZ) + '$, so $P(' + ph + ' ' + sym + ' ' + xs + ') = ' + t(ps.p, 4) + '$.'));
     } else sol.push('No probability from a normal model here: the large counts condition fails.');
     return { ctx: c.id, topic: c.topic, type: 'prop', text: text, steps: steps, solution: sol, figure: fig, given: { p: p, n: n, x: fig.x, dir: fig.dir } };
   }
@@ -288,6 +305,7 @@
     }
     var th = theoryDiff(ta, tb), S = isP ? '\\hat{p}_1 - \\hat{p}_2' : '\\bar{x}_1 - \\bar{x}_2', u = isP ? undefined : c.unit;
     var va = ta.sd * ta.sd, vb = tb.sd * tb.sd;
+    var zd = zDec(0, M.round(th.center, isP ? 2 : 1), th.sd, (0 - th.center) / th.sd, isP ? 4 : 3), dSe = zd[0], dZ = zd[1];
     steps.push(num('mean', tx('Mean of the sampling distribution of $' + S + '$:'), th.center, 2, { unit: u,
       mistakes: [{ value: -th.center, why: 'Keep the order: group 1 minus group 2.' }, { value: ta.center + tb.center, why: 'The mean of a difference is the difference of the means.' }] }));
     steps.push(num('sd', tx('Standard deviation of $' + S + '$:'), th.sd, isP ? 4 : 3, { unit: u,
@@ -311,7 +329,7 @@
       ]);
       th.normal = okC;
       sol.push(tx('Mean: $p_1 - p_2 = ' + t(a, 2) + ' - ' + t(b, 2) + ' = ' + t(th.center, 2) + '$.'));
-      sol.push(tx('SD: $\\sqrt{\\frac{p_1(1 - p_1)}{n_1} + \\frac{p_2(1 - p_2)}{n_2}} = \\sqrt{\\frac{' + t(a, 2) + '(' + t(1 - a, 2) + ')}{' + nA + '} + \\frac{' + t(b, 2) + '(' + t(1 - b, 2) + ')}{' + nB + '}} = ' + t(th.sd, 4) + '$.'));
+      sol.push(tx('SD: $\\sqrt{\\frac{p_1(1 - p_1)}{n_1} + \\frac{p_2(1 - p_2)}{n_2}} = \\sqrt{\\frac{' + t(a, 2) + '(' + t(1 - a, 2) + ')}{' + nA + '} + \\frac{' + t(b, 2) + '(' + t(1 - b, 2) + ')}{' + nB + '}} = ' + t(th.sd, dSe) + '$.'));
       sol.push('Expected counts: ' + list + (okC ? ', all at least 10.' : '; not all at least 10.'));
     } else {
       var okN = th.normal, normPop = /normal/.test(c.shape);
@@ -326,8 +344,8 @@
         ['Yes, because the samples are independent.', 'Independence lets the variances add, but it does not fix the shape.'],
         ['Yes, as long as the standard deviations are equal.', 'Equal spreads do not make a skewed sampling distribution normal.']
       ]);
-      sol.push(tx('Mean: $\\mu_1 - \\mu_2 = ' + t(a, 1) + ' - ' + t(b, 1) + ' = ' + t(th.center, 2) + '$ ' + c.unit + '.'));
-      sol.push(tx('SD: $\\sqrt{\\frac{\\sigma_1^2}{n_1} + \\frac{\\sigma_2^2}{n_2}} = \\sqrt{\\frac{' + t(ta.sig, 1) + '^2}{' + nA + '} + \\frac{' + t(tb.sig, 1) + '^2}{' + nB + '}} = ' + t(th.sd, 3) + '$ ' + c.unit + '.'));
+      sol.push(tx('Mean: $\\mu_1 - \\mu_2 = ' + t(a, 1) + ' - ' + t(b, 1) + ' = ' + t(th.center, 1) + '$ ' + c.unit + '.'));
+      sol.push(tx('SD: $\\sqrt{\\frac{\\sigma_1^2}{n_1} + \\frac{\\sigma_2^2}{n_2}} = \\sqrt{\\frac{' + t(ta.sig, 1) + '^2}{' + nA + '} + \\frac{' + t(tb.sig, 1) + '^2}{' + nB + '}} = ' + t(th.sd, dSe) + '$ ' + c.unit + '.'));
       sol.push(okN ? 'Shape: approximately normal, since each sample mean is.' : 'Shape: not approximately normal; a sample is small and the populations are ' + c.shape + '.');
     }
     steps.push(cond);
@@ -338,7 +356,7 @@
         mistakes: [wrongSd(th.center, ta.sd + tb.sd, 0, dir, 'That used the SDs added together. Add the variances, then take the square root.')] });
       steps.push(ps);
       fig.x = 0; fig.dir = dir; fig.pr = ps.p;
-      sol.push(tx('$z = \\frac{0 - ' + '(' + t(th.center, 2) + ')}{' + t(th.sd, 4) + '} = ' + t(ps.z, 2) + '$, so $P(' + S + ' ' + sym + ' 0) = ' + t(ps.p, 4) + '$.'));
+      sol.push(tx('$z = \\frac{0 - ' + '(' + t(th.center, isP ? 2 : 1) + ')}{' + t(th.sd, dSe) + '} = ' + t(ps.z, dZ) + '$, so $P(' + S + ' ' + sym + ' 0) = ' + t(ps.p, 4) + '$.'));
     } else sol.push('No probability from a normal model here: its condition is not met.');
     return { ctx: c.id, topic: c.topic, type: 'diff', text: text, steps: steps, solution: sol, figure: fig, given: isP ? { kind: 'prop', p1: a, p2: b, n1: nA, n2: nB, dir: fig.dir } : { kind: 'mean', mu1: a, mu2: b, s1: ta.sig, s2: tb.sig, n1: nA, n2: nB, shape: c.shape, dir: fig.dir } };
   }

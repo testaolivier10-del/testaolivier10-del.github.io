@@ -129,7 +129,8 @@
       if(!W || !H) return null;
       var g = { W: W, H: H, phone: W < 600, wide: W >= 900 }, pad = g.phone ? 8 : 14, gap = g.phone ? 6 : 10;
       var inner = H - 2 * pad - 2 * gap;
-      var ph = Math.round(inner * (g.phone ? 0.3 : 0.31)), sh = Math.round(inner * (g.phone ? 0.21 : 0.2));
+      // two samples on a phone need a taller band: two label lines sit above the dots (review 2026-12-19)
+      var tall = g.phone && isDiff(), ph = Math.round(inner * (tall ? 0.27 : g.phone ? 0.3 : 0.31)), sh = Math.round(inner * (tall ? 0.27 : g.phone ? 0.21 : 0.2));
       g.pop = { x: pad, y: pad, w: W - 2 * pad, h: ph };
       g.samp = { x: pad, y: pad + ph + gap, w: W - 2 * pad, h: sh };
       g.pile = { x: pad, y: g.samp.y + sh + gap, w: W - 2 * pad, h: H - pad - (g.samp.y + sh + gap) };
@@ -235,7 +236,9 @@
     /* Where each value of the sample sits in the band (its drawn spot, used by the fly-in and the dots alike). */
     function sampSpots(sm){
       if(!sm || !G) return [];
-      var g = G.samp, out = [], top = g.tY + 12, room = g.base - 6 - top;
+      // two-sample and proportion bands carry two lines of labels at the top left: the dots stay below them
+      // (review 2026-12-19: at 390 the x̄₁ − x̄₂ label sat on the tray's dots)
+      var g = G.samp, out = [], top = g.tY + (isDiff() ? 50 : 12), room = Math.max(14, g.base - 6 - top);
       if(isDiff()){
         var half = (g.w - 30) / 2;
         sm.groups.forEach(function(gr, i){
@@ -398,7 +401,7 @@
         if(kind() === 'prop') return th.normal ? { t: 'all four counts ≥ 10: near normal', s: 'counts ≥ 10: normal', ok: true } : { t: 'a count < 10: not normal yet', s: 'a count < 10: skewed', ok: false };
         return th.normal ? { t: 'both n ≥ 30: near normal', s: 'n ≥ 30: normal', ok: true } : { t: 'n < 30, skewed: not normal yet', s: 'n < 30: skewed', ok: false };
       }
-      if(kind() === 'prop'){ var a = th.counts[0], b = th.counts[1], sm = Math.min(a, b), A = (a <= b ? 'np' : 'n(1 − p)'); return th.normal ? { t: 'np, n(1 − p) ≥ 10: near normal', s: 'counts ≥ 10: normal', ok: true } : { t: A + ' = ' + T.F(sm, 1).replace(/\.0$/, '') + ' < 10: not normal yet', s: A + ' = ' + T.F(sm, 1).replace(/\.0$/, '') + ' < 10', ok: false }; }
+      if(kind() === 'prop'){ var a = th.counts[0], b = th.counts[1], sm = Math.min(a, b), A = (a <= b ? 'np' : 'n(1 − p)'); return th.normal ? { t: 'np, n(1 − p) ≥ 10: near normal', s: 'counts ≥ 10: normal', ok: true } : { t: A + ' = ' + T.F(sm, 1).replace(/\.0$/, '') + ' < 10: skewed ' + (a <= b ? 'right' : 'left'), s: A + ' = ' + T.F(sm, 1).replace(/\.0$/, '') + ' < 10', ok: false, lean: a <= b ? 'right' : 'left' }; }
       var p = S2.pops[0];
       if(p.normal) return { t: 'normal population: normal', s: 'normal population', ok: true };
       return nn >= 30 ? { t: 'n ≥ 30: near normal (CLT)', s: 'n ≥ 30: normal', ok: true } : { t: 'n < 30: still ' + (setup().draw ? 'shaped like yours' : (p.def.shapeWord || 'skewed')), s: 'n < 30: not normal', ok: false };
@@ -426,6 +429,7 @@
       var t;
       if(isDiff()) t = 'The differences pile up around ' + parSym() + ', with SD ' + sdFormula() + '.';
       else if(cw.ok) t = 'n = ' + n() + ': the ' + (kind() === 'prop' ? 'proportions' : 'means') + ' pile up near normal around ' + parSym() + ', SD ' + sdFormula() + '.';
+      else if(kind() === 'prop') t = cw.s + ': the pile is skewed ' + cw.lean + '. Try a larger n.';
       else t = 'n = ' + n() + ': the pile still leans like the population. Try a larger n.';
       cause.take(t); say(t);
     }
@@ -626,10 +630,26 @@
     var cueO = { key: 'apstat-sampling-distributions', text: 'Start here', side: 'right', at: function(){ var ar = acts.getBoundingClientRect(), b = bReset.getBoundingClientRect(), k = actLayer.scale() || 1; return [(b.right - ar.left + 8) / k, (b.top + b.height / 2 - ar.top) / k]; } };
     var cue = K.cue(actLayer, cueO);
     function hideCue(used){ if(cue.active()) cue.hide(used); }
+    /* The cue goes right of the last visible button when the bubble fits there (about 170 px with its arrow),
+       else left of the main button when it fits there; otherwise above the main button, where the kit keeps it inside the picture (review 2026-12-19: at 390 it
+       ran off the edge). */
+    function cueSide(row, main){
+      var a = row.getBoundingClientRect(), vis = [].filter.call(row.querySelectorAll('button'), function(x){ return !x.hidden && x.getBoundingClientRect().width > 0; });
+      var last = vis.reduce(function(m, x){ return !m || x.getBoundingClientRect().right > m.getBoundingClientRect().right ? x : m; }, null) || main;
+      var right = a.right - last.getBoundingClientRect().right >= 170 && Math.abs(last.getBoundingClientRect().top - main.getBoundingClientRect().top) < 4;
+      // room on the left: from the end of the cause line (or the stage's edge) to the main button
+      var sr = stage.getBoundingClientRect(), mr = main.getBoundingClientRect(), edge = sr.left;
+      [].forEach.call(stage.querySelectorAll('.tk2-cause .tk2-cz'), function(z){ var zr = z.getBoundingClientRect(); if(zr.width && zr.bottom > mr.top && zr.top < mr.bottom) edge = Math.max(edge, zr.right); });
+      var left = !right && mr.left - edge >= 180;
+      cueO.side = right ? 'right' : left ? 'left' : 'above';
+      cueO.at = function(){
+        var ar = row.getBoundingClientRect(), k = actLayer.scale() || 1, bb = (right ? last : main).getBoundingClientRect();
+        return right ? [(bb.right - ar.left + 8) / k, (bb.top + bb.height / 2 - ar.top) / k] : left ? [(bb.left - ar.left - 6) / k, (bb.top + bb.height / 2 - ar.top) / k] : [(bb.left + bb.width / 2 - ar.left) / k, (bb.top - ar.top - 4) / k];
+      };
+    }
     function cueShow(){
       if(S2.mode !== 'explore' || S2.ran) return;
-      var a = acts.getBoundingClientRect(), b = bReset.getBoundingClientRect();
-      if(a.right - b.right < 120){ cueO.side = 'left'; cueO.at = function(){ var ar = acts.getBoundingClientRect(), bb = bOne.getBoundingClientRect(), k = actLayer.scale() || 1; return [(bb.left - ar.left - 6) / k, (bb.top + bb.height / 2 - ar.top) / k]; }; }
+      cueSide(acts, bOne);
       cue.show();
     }
     var tour = K.tour({ key: 'apstat-sampling-distributions', label: 'Show me how', steps: [
