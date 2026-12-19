@@ -618,6 +618,7 @@
       parts.push({ t: FORM[id][wk]() + ' = ' + sig3(A.d[wk]) + ' ' + wq.rate, role: 'watch' });
       cause.set(parts);
       svg.setAttribute('aria-label', s.name + '. ' + s.meaning(un, st.rate) + ' ' + cause.text());
+      refLater(); // the "Numbers & setup" sheet follows the moment (it settles 300 ms after the last change)
     }
 
     /* ---------------------------------------------------- the knobs */
