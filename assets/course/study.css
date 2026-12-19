@@ -598,3 +598,11 @@ body[data-course="genetics"] .cx-endp3{--sc-bg:#463A52;--sc-ac:#FFD0A1;}
 .cx-save{margin:16px 0 0;font:700 14px/1.45 var(--font-ui);color:var(--muted);}
 .cx-save-go{background:none;border:0;padding:0;font:inherit;font-weight:800;color:var(--accent-text,var(--accent));cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
 .cx-how.cx-how-g{margin:12px auto 0;text-align:center}
+
+/* The invite in the score card (owner 2026-12-19): quiet, under the buttons, never in the way. */
+.cx-endp3 .cx-inv{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding:14px 16px;border-radius:14px;background:var(--hover-tint);border:1px solid var(--line);}
+.cx-endp3 .cx-inv-t{flex:1;min-width:0;}
+.cx-endp3 .cx-inv-t b{display:block;font-weight:900;font-size:15px;line-height:1.3;color:var(--ink);}
+.cx-endp3 .cx-inv-t small{display:block;font-weight:700;font-size:13px;line-height:1.4;color:var(--muted);margin-top:2px;}
+.cx-endp3 .cx-inv-btn{flex:none;background:#0B1A33;color:#fff;box-shadow:0 0 0 1px var(--line);border:0;border-radius:12px;padding:10px 14px;font:900 14px/1 var(--font-ui);cursor:pointer;}
+.cx-endp3 .cx-inv-btn:focus-visible{outline:3px solid var(--ink,#0B1A33);outline-offset:2px;}

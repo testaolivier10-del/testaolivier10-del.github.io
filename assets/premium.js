@@ -78,8 +78,6 @@
         { id: 'nremt-90', label: '90 days', price: 29 },
       ],
       guarantee: true, // Pass-or-extend; the wording is guaranteeText()
-      // The three points on the daily limit card (limitCard); the default's lessons and trainers line fits NREMT less well.
-      limitPoints: ['The full question bank, unlimited', 'Unlimited timed and adaptive exams', 'Lessons after chapter 8 and the simulator'],
       free: [
         'Study notes, glossary, flowcharts, mnemonics, flashcards and the body map',
         '15 practice or review questions a day, any topic',
@@ -891,8 +889,43 @@
       writeJson(ACCESS_KEY, { userId: uid, courses: courses, syncedAt: Date.now() });
       notify();
       syncUsage(uid);
+      startTrial(uid);
       return true;
     });
+  }
+
+  /* 3 days of Premium in every course for a new free account (owner 2026-12-19; docs/premium-flow-2026-12.md).
+     The database decides (premium_start_trial: account under 3 days old, once per account and email); this asks
+     once per account on this browser, then reloads the passes and says so in one line. */
+  var TRIAL_KEY = 'levlprep_trial_asked_v1';
+  function startTrial(uid) {
+    var a = window.StudyHubAccount, asked = readJson(TRIAL_KEY) || {};
+    if (!a || !a.rpcData || asked[uid] || startTrial.busy) return;
+    startTrial.busy = true;
+    a.rpcData('premium_start_trial', {}).then(function (given) {
+      startTrial.busy = false;
+      if (typeof given !== 'boolean') return;   // failed or not deployed yet: ask again next time
+      asked = readJson(TRIAL_KEY) || {};
+      asked[uid] = Date.now();
+      writeJson(TRIAL_KEY, asked);
+      if (!given) return;
+      funnel('trial-start', null, {});
+      refresh().then(function () { trialNote(); });
+    });
+  }
+  function trialNote() {
+    if (!document.body || document.getElementById('trialNote')) return;
+    var el = document.createElement('div');
+    el.id = 'trialNote';
+    el.className = 'levl-prompt';
+    el.setAttribute('role', 'status');
+    el.innerHTML = '<div class="levl-prompt__text"><b>You have 3 days of Premium</b><small>Every course, unlimited. No card needed.</small></div>' +
+      '<div class="levl-prompt__actions"><button type="button" class="levl-prompt__yes">Got it</button></div>';
+    document.body.appendChild(el);
+    requestAnimationFrame(function () { el.classList.add('show'); });
+    function close() { el.classList.remove('show'); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 350); }
+    el.querySelector('button').addEventListener('click', close);
+    setTimeout(close, 12000);
   }
 
   function clearAccess() {
@@ -1279,33 +1312,35 @@
     '</div>';
   }
 
-  /* The card at the daily limit (owner 2026-11-13, design "C polished"): navy left half with today's
-     free count and score, white right half with three points, the price button and one line of fine
-     print. Site colors only (navy and --gold), never the course color. Styles: .premium-limit in
-     assets/theme.css. The course page's own "free notes" link is moved into the left half by
-     watchGates() (placeLimitNotes). Three short points per course: `limitPoints`, or the default. */
-  var LIMIT_POINTS = ['Unlimited practice and review', 'Every interactive lesson', 'Every trainer and tool'];
+  /* The card at the daily limit (owner 2026-11-13 "C polished"; made simpler 2026-12-19, docs/premium-flow-2026-12.md):
+     navy left half says today's free questions are used and come back tomorrow, white right half has the Premium
+     tag, three short points, one button that names what the student wants ("Keep going") and one line of fine print,
+     then a short invite line. Students mainly want to keep studying, so the card says only that. A course with one
+     pass goes straight to the one-step sign-in and checkout (data-premium-scope + data-premium-buy, as on
+     premium.html); a course with two passes still opens the dialog to pick one. Site colors only (navy and --gold),
+     never the course color. Styles: .premium-limit in assets/theme.css. The course page's own "free notes" link is
+     moved into the left half by watchGates() (placeLimitNotes). */
+  var LIMIT_POINTS = ['Unlimited questions', 'Unlimited exams', 'Every lesson'];
   function limitCard(course, c, source) {
-    var t = todayScore(course), n = c.dailyFree || 15, low = lowestPass(c);
-    var said = t.total
-      ? 'You got <strong>' + t.right + ' right</strong>. ' + n + ' more free questions tomorrow.'
-      : n + ' more free questions tomorrow.';
-    var fine = ['One time', 'No subscription'];
-    if (foundingLive()) fine.push('Founding price, then $' + money(low.price));
-    if (c.guarantee) fine.push('Pass-or-extend included');
+    var n = c.dailyFree || 15, src = source || 'daily-limit';
     var pts = (c.limitPoints || LIMIT_POINTS).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
-    return '<div class="premium-card premium-lock premium-limit" data-premium-course="' + esc(course) + '" data-premium-feature="daily-limit">' +
+    var one = c.passes.length === 1 ? c.passes[0] : null;
+    var btn = one
+      ? '<button type="button" class="premium-limit__btn" data-premium-buy="' + esc(one.id) + '" data-premium-source="' + esc(src) + '">Keep going for $' + money(nowPrice(one)) + '</button>'
+      : '<button type="button" class="premium-limit__btn"' + openAttrs(course, src) + '>Keep going from $' + money(nowPrice(lowestPass(c))) + '</button>';
+    return '<div class="premium-card premium-lock premium-limit" data-premium-course="' + esc(course) + '" data-premium-feature="daily-limit"' + (one ? ' data-premium-scope' : '') + '>' +
       '<div class="premium-limit__today">' +
         '<span class="premium-limit__kicker">Free today</span>' +
         '<span class="premium-limit__count">' + n + '<em>/' + n + '</em></span>' +
-        '<p class="premium-limit__said">' + said + '</p>' +
+        '<p class="premium-limit__said">Resets tomorrow. Or keep going now.</p>' +
         '<span class="premium-limit__notes"></span>' +
       '</div>' +
       '<div class="premium-limit__offer">' +
         '<span class="premium-limit__tag">Premium</span>' +
         '<ul class="premium-limit__points">' + pts + '</ul>' +
-        '<button type="button" class="premium-limit__btn"' + openAttrs(course, source || 'daily-limit') + '>' + esc(ctaLabel(c)) + '</button>' +
-        '<p class="premium-limit__fine">' + esc(fine.join(' · ')) + '</p>' +
+        btn +
+        '<p class="premium-limit__fine">One time · No subscription</p>' +
+        '<button type="button" class="premium-limit__invite" data-invite="limit-card">Invite a friend, get a free week</button>' +
       '</div>' +
     '</div>';
   }
@@ -1967,6 +2002,15 @@
         var src = buy.getAttribute('data-premium-source') || 'pricing-page';
         funnel('interest', courseOfPass(passId), { course: courseOfPass(passId), source: src });
         checkout(passId, buy, src);
+        return;
+      }
+      // An invite line (limit card, score card): the sheet with the whole deal, from assets/invite.js.
+      var inv = e.target && e.target.closest && e.target.closest('[data-invite]');
+      if (inv) {
+        e.preventDefault();
+        var from = inv.getAttribute('data-invite'), card = inv.closest('[data-premium-course]');
+        var ic = card ? card.getAttribute('data-premium-course') : null;
+        if (window.LevlLazy) window.LevlLazy('invite', function (I) { if (I.offer) I.offer(ic, from); });
         return;
       }
       var btn = e.target && e.target.closest && e.target.closest('[data-premium-open]');

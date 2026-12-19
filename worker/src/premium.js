@@ -842,7 +842,7 @@ export function endsOnText(iso) {
    ENDING_NOTICE_DAYS and has not had it yet. */
 /* Invite rewards (docs/invites.md) carry an order id only so a reward is
    paid once; nobody bought them, so the "a pass you bought" notice skips them. */
-export const GIFT_PASSES = new Set(['referral', 'referral-welcome']);
+export const GIFT_PASSES = new Set(['referral', 'referral-welcome', 'trial']);
 
 export function passesEnding(rows, now) {
   const latest = new Map();

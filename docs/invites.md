@@ -12,6 +12,13 @@ Status file for the invite program. Read this, not the chat history.
   in any 365 days**. Earned while signed out, it is paid when the sharer signs in on the browser that shared.
 - One claim per person: per account and per normalized email (case, +tags, Gmail dots). A code never pays its owner.
 
+## Changes (2026-12-19, owner; docs/premium-flow-2026-12.md)
+
+- The friend's gift is **7 days** (was 3): every new account now gets 3 days of Premium anyway.
+- The invite is a quiet box in every score card and a line on the daily limit card, both leading with what the
+  student gets ("get a free week of Premium"). A tap opens `offer()`, which says the whole deal once. The pop-up after
+  a good session (`maybeCard`) is no longer called.
+
 ## How it works
 
 | Piece | File |

@@ -545,8 +545,8 @@ test('2026-11f-classes-google-ids.sql: Classroom matches by Google sign-in id, W
 
 test('2026-11i-apmicro.sql adds apmicro to every course check, course list, class check and free-usage list, runs before AP® Human Geography, matches schema.sql', () => {
   const files = readdirSync('scripts/sql/migrations').filter((x) => x.endsWith('.sql')).sort();
-  // The newest course list before 2026-11j-aphug.sql and 2026-12e-genetics.sql (which have their own tests).
-  assert.equal(files.indexOf('2026-11i-apmicro.sql'), files.filter((f) => f !== '2026-11j-aphug.sql' && f !== '2026-12e-genetics.sql').findLastIndex((f) => /'apmacro'|apmacro\|/.test(readFileSync(join('scripts/sql/migrations', f), 'utf8'))), 'the newest migration with a course list');
+  // The newest course list before 2026-11j-aphug.sql, 2026-12e-genetics.sql and 2026-12g-signup-trial.sql (which have their own tests).
+  assert.equal(files.indexOf('2026-11i-apmicro.sql'), files.filter((f) => f !== '2026-11j-aphug.sql' && f !== '2026-12e-genetics.sql' && f !== '2026-12g-signup-trial.sql').findLastIndex((f) => /'apmacro'|apmacro\|/.test(readFileSync(join('scripts/sql/migrations', f), 'utf8'))), 'the newest migration with a course list');
   const mig = readFileSync('scripts/sql/migrations/2026-11i-apmicro.sql', 'utf8'), fns = blocks(mig), schema = blocks(PRE_HUG);
   const LIST = "('nremt', 'ochem', 'anp', 'apbio', 'apchem', 'apphys', 'apcalc', 'apstat', 'apenv', 'appsych', 'apprecalc', 'apcalcbc', 'apmacro', 'apmicro')";
   for (const t of ['premium_passes', 'premium_funnel', 'exam_completions'])
