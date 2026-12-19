@@ -436,8 +436,8 @@
     /* ---------------------------------------------------- first visit: one cue; Show me how */
     var cue = K.cue(layer, { key: 'apprecalc-unit-circle', text: 'Drag the valve P around the wheel',
       at: function(){ return G ? [G.px(S.dth) - 4, G.py(S.dth) + 30] : [0, 0]; }, side: 'below' });
-    function hideCue(used){ if(cue.active()) cue.hide(used); }
-    function cueShow(){ if(S.mode !== 'explore' || !G) return; if(cue.show()) cue.place(); }
+    function hideCue(used){ if(cue.active()){ cue.hide(used); if(G) draw(); } }
+    function cueShow(){ if(S.mode !== 'explore' || !G) return; if(cue.show()){ cue.place(); draw(); } }
     var tour = K.tour({ key: 'apprecalc-unit-circle', label: 'Show me how', steps: [
       { id: 'p', text: 'Drag the valve P around the wheel. The green tape is the arc: its length is θ in radians.', target: function(){ return hd.knob; } },
       { id: 'tabs', text: 'Sine and cosine shows the height and the across; Tangent shows the slope of OP.', target: function(){ return tabs.el; } },

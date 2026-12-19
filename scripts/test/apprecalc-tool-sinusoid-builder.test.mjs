@@ -76,3 +76,25 @@ test('sinusoid-builder: planted mistakes are caught', () => {
   assert.ok(M.diagnoseExpr(step.cell, `${A}sin(2pi/${s.T}(t - ${tPk} + ${s.T / 4})) + ${D}`).ok, 'a sine form');
   assert.ok(!M.diagnoseExpr(step.cell, `${A}sin(${s.T}(t - ${tPk} + ${s.T / 4})) + ${D}`).ok, 'b as the period');
 });
+
+/* Tools v2 depth (docs/tools-v2-pcalc-sinusoid-builder-brief.md): every kind is a generated pool of hundreds, with
+   many amplitudes, periods, shifts and midlines. */
+test('sinusoid-builder: every kind has a deep pool with many parameter combinations', () => {
+  const { M: MM, model: SBm } = runtime('sinusoid-builder');
+  const MIN = { transform: 1000, context: 500, points: 600, rate: 600, table: 1000 };
+  for (const kind of SBm.KINDS) {
+    const texts = new Set();
+    for (let i = 1; i <= 4000; i++) texts.add(SBm.generate(MM.rng(i * 7919 + 5), { id: kind, topic: 't' }, kind).text);
+    assert.ok(texts.size >= MIN[kind], `${kind}: ${texts.size} different problems, expected at least ${MIN[kind]}`);
+  }
+  // Explore: every situation can be fitted exactly on the knobs' steps (the takeaway is reachable)
+  for (const sid of SBm.SORDER) {
+    const sc = SBm.SCENES[sid], tr = SBm.truth(sc.s), st = sc.sl, ok = (v, step) => Math.abs(v / step - Math.round(v / step)) < 1e-9;
+    assert.ok(ok(tr.A, st.a[2]) && ok(tr.D, st.d[2]) && ok(sc.s.T, st.T[2]), sid + ': a, d and the period sit on the knob steps');
+    const tp = ((tr.tPk % sc.s.T) + sc.s.T) % sc.s.T; assert.ok(ok(tp, st.c[2]), sid + ': the peak time sits on the shift step');
+    const p = { a: tr.A, d: tr.D, T: sc.s.T, c: SBm.norm(sc.s.T / 4 - tp, sc.s.T), form: 'sin' }, tol = 0.03 * (sc.s.max - sc.s.min) + (sc.table ? 0.06 : 0);
+    assert.ok(SBm.fit(p, SBm.sceneData(sc), tol).every(Boolean), sid + ': the fitted sine passes every point');
+    const q = Object.assign({}, p, { form: 'cos', c: SBm.norm(-tp, sc.s.T) });
+    assert.ok(SBm.fit(q, SBm.sceneData(sc), tol).every(Boolean), sid + ': the same curve written with cos passes every point');
+  }
+});

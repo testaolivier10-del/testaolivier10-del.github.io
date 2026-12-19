@@ -240,6 +240,11 @@ one rubric line per point and full-credit samples (the AI grader hook only when 
     Test yourself gained the kind `degrees` (degrees and radians both ways, coterminal angle, quadrant, reference angle)
     and coords now asks every special angle, coterminal and in degrees. Free as before; ids of the old five kinds kept.
 
+22. (2026-12-18, tools v2 lean batch) **Sinusoid builder rebuilt on the kit** (`docs/tools-v2-pcalc-sinusoid-builder-brief.md`):
+    four drawn situations beside graph paper, the model set by three knobs on the graph (peak, next peak, midline),
+    measured points turning green, Run the clock. Test yourself unchanged (its pools were already deep; now tested).
+    Premium as before.
+
 ## 9. Open items for the owner
 
 - Confirm the identity (decision 8), the free tier (decision 6) and free trainers (section 6), now live.
