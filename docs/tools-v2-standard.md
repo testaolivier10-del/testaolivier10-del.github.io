@@ -155,3 +155,6 @@ decision made on the owner's behalf, so he can skim it later and reverse any of 
 | AP® Physics 1, Free body diagrams | Built 2026-12-17 (lean round, one builder for three physics tools); reviewed, fixed and integrated 2026-12-18 | `docs/tools-v2-phys-free-body-diagrams-brief.md` |
 | AP® Physics 1, Projectile lab | Built 2026-12-17 (lean round); reviewed, fixed and integrated 2026-12-18 | `docs/tools-v2-phys-projectile-lab-brief.md` |
 | AP® Physics 1, Energy bar charts | Built 2026-12-17 (lean round); reviewed, fixed and integrated 2026-12-18 | `docs/tools-v2-phys-energy-bar-charts-brief.md` |
+| AP® Calculus AB, Rule drills | Built 2026-12-17 (lean round, one builder for three calculus tools); reviewed, fixed, rechecked and integrated 2026-12-18 | `docs/tools-v2-calc-rule-drills-brief.md` |
+| AP® Calculus AB, Curve analyzer | Built 2026-12-17 (lean round, one builder for three calculus tools); reviewed, fixed, rechecked and integrated 2026-12-18 | `docs/tools-v2-calc-curve-analyzer-brief.md` |
+| AP® Calculus AB, Related rates | Built 2026-12-17 (lean round, one builder for three calculus tools); reviewed, fixed, rechecked and integrated 2026-12-18 | `docs/tools-v2-calc-related-rates-brief.md` |
