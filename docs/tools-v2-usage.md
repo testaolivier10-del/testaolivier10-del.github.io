@@ -91,3 +91,4 @@ Batch 4 (owner said continue, 2026-12-19): budget 6,000,000 agent tokens, stop l
 | 2026-12-19 | AP Precalculus targeted recheck | 191,250 | 2,466,387 |
 | 2026-12-19 | AP Chemistry lean builder (3 tools) | 657,471 | 3,123,858 |
 | 2026-12-19 | AP Chemistry review | 335,533 | 3,459,391 |
+| 2026-12-19 | AP Chemistry fix round | 370,754 | 3,830,145 |
