@@ -107,3 +107,14 @@ test('area-volume: the validator catches planted mistakes', () => {
 test('area-volume: the shipped data passes its validator', () => {
   assert.deepEqual(check(data, loadMap()), []);
 });
+
+/* Depth (owner 2026-12-16, docs/tools-v2-calc-area-volume-brief.md "Depth"): every kind draws from a generated pool.
+   Distinct problems over 3,000 seeds, per kind; the floors sit a little under what the generators give. */
+test('area-volume: every kind has a deep pool (distinct problems over 3,000 seeds)', () => {
+  const MIN = { areaX: 120, areaY: 200, areaCross: 200, crossSq: 120, crossTri: 230, discAxes: 140, discOther: 95, washerAxes: 180, washerOther: 700 };
+  for (const c of data.contexts) {
+    const seen = new Set();
+    for (let s = 1; s <= 3000; s++) seen.add(A.generate(M.rng(s), c).text);
+    assert.ok(seen.size >= MIN[c.kind], `${c.kind}: ${seen.size} distinct problems, want ${MIN[c.kind]}`);
+  }
+});
