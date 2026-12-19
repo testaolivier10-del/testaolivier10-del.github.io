@@ -349,9 +349,11 @@
       gMov.querySelector('.fb2-stripe').innerHTML = str;
       gMov.__step = { rack: step, joint: js };
       // the crate, the worker and the rope (moved by paint)
-      gFg.innerHTML = '<ellipse class="fb2-shadow" fill="url(#fb2-shadow)"/><g class="fb2-worker"></g><g class="fb2-rope"></g><g class="fb2-crate"></g><g class="fb2-vel"></g><text class="fb2-floor-t"></text>';
+      gFg.innerHTML = '<ellipse class="fb2-shadow" fill="url(#fb2-shadow)"/><g class="fb2-worker"></g><g class="fb2-rope"></g><g class="fb2-crate"></g><g class="fb2-vel"></g><rect class="fb2-floor-p" rx="4"></rect><text class="fb2-floor-t"></text>';
       gFg.querySelector('.fb2-crate').innerHTML = crateArt(g);
       var ft = gFg.querySelector('.fb2-floor-t'); ft.textContent = 'Concrete floor'; attrs(ft, { x: 10, y: h - 10 });
+      // a plate under the label, so the moving floor joints never run through the words
+      try{ var fb = ft.getBBox(); attrs(gFg.querySelector('.fb2-floor-p'), { x: fb.x - 4, y: fb.y - 2, width: fb.width + 8, height: fb.height + 4 }); }catch(e){}
       gFg.querySelector('.fb2-worker').innerHTML = workerArt(g);
       gArr.innerHTML = ''; gPills.innerHTML = ''; gMine.innerHTML = '';
       arrows = {}; pills = {};

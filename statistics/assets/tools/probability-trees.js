@@ -310,9 +310,23 @@
       });
       P.roomBoxes = list;
     }
-    function brLabel(t, k, x, band, side){
-      var g = G, w = band[1] - band[0], fs = g.phone ? 12 : 13.5, inside = w >= fs + 8;
-      at(t, { x: x, y: inside ? (band[0] + band[1]) / 2 + fs * 0.36 : side < 0 ? band[0] - 5 : band[1] + fs + 2 });
+    // the edge of a ribbon (as drawn by ribbon()) at screen x: solve the cubic for t, then read y
+    function edgeY(xa, ya, xb, yb, x){
+      var m = (xa + xb) / 2, X = function(t){ var u = 1 - t; return xa * u * u * u + 3 * m * u * u * t + 3 * m * u * t * t + xb * t * t * t; };
+      if(x <= xa) return ya; if(x >= xb) return yb;
+      var lo = 0, hi = 1; for(var i = 0; i < 30; i++){ var mid = (lo + hi) / 2; if(X(mid) < x) lo = mid; else hi = mid; }
+      var t = (lo + hi) / 2, u = 1 - t; return ya * (u * u * u + 3 * u * u * t) + yb * (3 * u * t * t + t * t * t);
+    }
+    /* a branch label: inside its ribbon when the ribbon is tall enough there, otherwise just above (side < 0) or
+       below it, clear of the ribbon's edge over the label's whole width (the edge curves, so one point is not enough) */
+    function brLabel(t, k, x, R, side){
+      var g = G, fs = g.phone ? 12 : 13.5;
+      var top = function(xx){ return edgeY(R[0], R[1][0], R[2], R[3][0], xx); }, bot = function(xx){ return edgeY(R[0], R[1][1], R[2], R[3][1], xx); };
+      var hw = 0; try{ hw = t.getComputedTextLength() / 2 + 4; }catch(e){ hw = 40; }
+      var xs = [x - hw, x - hw / 2, x, x + hw / 2, x + hw];
+      var inTop = Math.max.apply(null, xs.map(top)), inBot = Math.min.apply(null, xs.map(bot)), inside = inBot - inTop >= fs + 8;
+      var y = inside ? (top(x) + bot(x)) / 2 + fs * 0.36 : side < 0 ? Math.min.apply(null, xs.map(top)) - 5 : Math.max.apply(null, xs.map(bot)) + fs + 2;
+      at(t, { x: x, y: y });
       t.setAttribute('class', 'pt2-lab is-br' + (inside ? ' is-in' : ''));
     }
     function paintT(){
@@ -339,12 +353,12 @@
       // branch shares, from the drawn counts
       var xb1 = g.x1 + (g.x2 - g.x1) * (g.phone ? 0.5 : 0.6), xb2 = g.x2 + (g.x3 - g.x2) * 0.6, midB = function(a, b){ return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
       var nmB = function(k, v){ return G.phone ? v : ({ A: nm('A'), nA: nm('nA'), AB: nm('B'), AnB: nm('nB'), nAB: nm('B'), nAnB: nm('nB') })[k] + ' ' + v; };
-      stx(P.br.A, nmB('A', P4s(c.A / c.N))); brLabel(P.br.A, 'A', xb1, midB([tY[0], s1], B.A), -1);
-      stx(P.br.nA, nmB('nA', P4s(c.nA / c.N))); brLabel(P.br.nA, 'nA', xb1, midB([s1, tY[1]], B.nA), 1);
-      stx(P.br.AB, nmB('AB', P4s(c.A ? c.AB / c.A : 0))); brLabel(P.br.AB, 'AB', xb2, midB([B.A[0], sA], B.AB), -1);
-      stx(P.br.AnB, nmB('AnB', P4s(c.A ? c.AnB / c.A : 0))); brLabel(P.br.AnB, 'AnB', xb2, midB([sA, B.A[1]], B.AnB), 1);
-      stx(P.br.nAB, nmB('nAB', P4s(c.nA ? c.nAB / c.nA : 0))); brLabel(P.br.nAB, 'nAB', xb2, midB([B.nA[0], snA], B.nAB), -1);
-      stx(P.br.nAnB, nmB('nAnB', P4s(c.nA ? c.nAnB / c.nA : 0))); brLabel(P.br.nAnB, 'nAnB', xb2, midB([snA, B.nA[1]], B.nAnB), 1);
+      stx(P.br.A, nmB('A', P4s(c.A / c.N))); brLabel(P.br.A, 'A', xb1, [g.x1, [tY[0], s1], g.x2, B.A], -1);
+      stx(P.br.nA, nmB('nA', P4s(c.nA / c.N))); brLabel(P.br.nA, 'nA', xb1, [g.x1, [s1, tY[1]], g.x2, B.nA], 1);
+      stx(P.br.AB, nmB('AB', P4s(c.A ? c.AB / c.A : 0))); brLabel(P.br.AB, 'AB', xb2, [g.x2, [B.A[0], sA], g.x3, B.AB], -1);
+      stx(P.br.AnB, nmB('AnB', P4s(c.A ? c.AnB / c.A : 0))); brLabel(P.br.AnB, 'AnB', xb2, [g.x2, [sA, B.A[1]], g.x3, B.AnB], 1);
+      stx(P.br.nAB, nmB('nAB', P4s(c.nA ? c.nAB / c.nA : 0))); brLabel(P.br.nAB, 'nAB', xb2, [g.x2, [B.nA[0], snA], g.x3, B.nAB], -1);
+      stx(P.br.nAnB, nmB('nAnB', P4s(c.nA ? c.nAnB / c.nA : 0))); brLabel(P.br.nAnB, 'nAnB', xb2, [g.x2, [snA, B.nA[1]], g.x3, B.nAnB], 1);
       // two shares in the same gap (the A hall's lower branch and the other hall's upper one) step apart sideways
       var yA = +P.br.AnB.getAttribute('y'), yN = +P.br.nAB.getAttribute('y'), fsb = g.phone ? 12 : 13.5;
       if(Math.abs(yA - yN) < fsb + 10){ var wa = twd(P.br.AnB.textContent, fsb, 900), wb = twd(P.br.nAB.textContent, fsb, 900), dx = (wa + wb) / 4 + 6;
