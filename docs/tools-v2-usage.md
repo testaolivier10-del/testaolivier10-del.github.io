@@ -93,3 +93,5 @@ Batch 4 (owner said continue, 2026-12-19): budget 6,000,000 agent tokens, stop l
 | 2026-12-19 | AP Chemistry review | 335,533 | 3,459,391 |
 | 2026-12-19 | AP Chemistry fix round | 370,754 | 3,830,145 |
 | 2026-12-19 | AP Chemistry content recheck (first try stopped on an unanswered prompt, uncounted) | 208,189 | 4,038,334 |
+
+Batch 4 ended 2026-12-19 at 4,038,334 counted (no new course group would fit under the 5.2M stop line). Done: 69 of 145 (52 live, 17 integrated on claude/tools-v2-all, waiting for the owner's OK to release).
