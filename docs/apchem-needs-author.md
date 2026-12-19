@@ -611,3 +611,17 @@ piston. Points for a person:
 4. A problem code (`?seed=`) made before 2026-12-18 for the dips kind opens a different dips problem now (the rank form
    draws one more random number).
 
+## particles-explore: drawn counts and the new practice kinds in Particle diagrams (open, 2026-12-18)
+
+1. Acids draws ten molecules at 0.10 M: HF ionizes 7.9% (one drawn), acetic acid 1.3% (none of the ten drawn; the cause
+   line says "about 1 in 75"). Confirm drawing zero ionized for acetic acid with that wording.
+2. Ion sizes in Dissolve follow ionic radii but no smaller than 13 px so the charge label fits (Al³⁺ is drawn larger
+   than scale); "?" says not to scale. Only the four water molecules touching each ion are drawn.
+3. The acid practice now keeps a picture only when one ion pair in N particles does not overstate the weak acid's
+   percent ionization (N = 4, 6 or 8). Benzoic acid at 0.010 M (7.6%) appears only with N = 4 or 6 or 8 where 100/N is
+   larger. Check the eleven acids and their concentrations in `acid-strength`.
+4. New kind "Salts in water" (`salts-in-water`): FeCl₃ and AlCl₃ are drawn as simple ions although both hydrolyse; the
+   question is only about the ratio of ions. Na₂S was left out (sulfide reacts with water almost completely).
+5. Problem codes (`?seed=`) made before 2026-12-18 for the ions in water and acid kinds open different problems of the
+   same kind now (the generators draw more choices).
+

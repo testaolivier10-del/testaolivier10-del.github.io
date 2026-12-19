@@ -733,10 +733,10 @@
   }
   /* An ion and six water molecules. orient: 'O-in' (oxygen toward the ion),
      'H-in' (hydrogens toward it), 'mixed' (no pattern). */
-  function hydrationSvg(ion, orient, seed){
-    var W = 200, H = 180, cx = 100, cy = 90, r = M.rng(seed || 3), g = [];
-    for(var i = 0; i < 6; i++){
-      var a = i * Math.PI / 3 + 0.3, x = cx + 54 * Math.cos(a), y = cy + 54 * Math.sin(a);
+  function hydrationSvg(ion, orient, seed, nw){
+    var W = 200, H = 180, cx = 100, cy = 90, r = M.rng(seed || 3), g = [], NW = nw || 6;
+    for(var i = 0; i < NW; i++){
+      var a = i * 2 * Math.PI / NW + 0.3, x = cx + 54 * Math.cos(a), y = cy + 54 * Math.sin(a);
       var o = orient === 'mixed' ? (i % 2 ? 'O-in' : 'H-in') : orient;
       // The water template has O at the origin and both H toward +y. Rotating
       // by ang turns +y to (−sin ang, cos ang); point it away from the ion for
@@ -745,7 +745,7 @@
       var ang = face - Math.PI / 2 + (orient === 'mixed' ? (r() - 0.5) * 1.2 : 0);
       g.push(molSvg('H2O', x, y, ang));
     }
-    var lab = ion.name + ' (' + ion.label + ') with six water molecules around it, ' + (orient === 'O-in' ? 'each with its oxygen end pointing toward the ion' : orient === 'H-in' ? 'each with its hydrogen ends pointing toward the ion' : 'in no pattern: some point oxygen and some point hydrogen toward the ion');
+    var lab = ion.name + ' (' + ion.label + ') with ' + ['', '', '', 'three', 'four', 'five', 'six'][NW] + ' water molecules around it, ' + (orient === 'O-in' ? 'each with its oxygen end pointing toward the ion' : orient === 'H-in' ? 'each with its hydrogen ends pointing toward the ion' : 'in no pattern: some point oxygen and some point hydrogen toward the ion');
     return '<svg class="chem-svg pt-box" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + lab + '"><rect class="pt-frame" x="1" y="1" width="' + (W - 2) + '" height="' + (H - 2) + '" rx="10"/>' + g.join('') +
       atomSvg(cx, cy, { el: ion.charge > 0 ? 'cat' : 'ani', r: 18, label: ion.label }).replace('font-size="9"', 'font-size="11"') + '</svg>';
   }
@@ -760,16 +760,18 @@
   function ptTry(r, ctx){
     var seed = r.int(1, 999999);
     if(ctx.kind === 'hydration'){
-      var ion = r.pick(ctx.ions), cat = ion.charge > 0, ors = [cat ? 'O-in' : 'H-in', cat ? 'H-in' : 'O-in', 'mixed'];
+      var ion = r.pick(ctx.ions), cat = ion.charge > 0, ors = [cat ? 'O-in' : 'H-in', cat ? 'H-in' : 'O-in', 'mixed'], nw = r.pick(ctx.waters || [6]);
       return ptOut(ctx, 'hydration', '<p>Which picture shows how water molecules surround ' + ion.name + ' (' + ion.label + ') in water?</p>',
-        ors.map(function(o, i){ return { svg: hydrationSvg(ion, o, seed + i), key: o }; }), 0, [
+        ors.map(function(o, i){ return { svg: hydrationSvg(ion, o, seed + i, nw), key: o }; }), 0, [
           'Right: ' + (cat ? 'the partially negative oxygen end of each water molecule is attracted to the positive ion.' : 'the partially positive hydrogen ends of each water molecule are attracted to the negative ion.') + ' This is an ion-dipole attraction.',
           cat ? 'The hydrogen ends of water are partially positive, so they are repelled by a cation, not drawn to it.' : 'The oxygen end of water is partially negative, so it is repelled by an anion, not drawn to it.',
           'Water molecules around an ion are not random: the ion-dipole attraction lines up each dipole the same way.'
-        ], '1.A', { ion: ion.label, cation: cat });
+        ], '1.A', { ion: ion.label, cation: cat, waters: nw });
     }
     if(ctx.kind === 'acid'){
-      var acid = r.pick(ctx.acids), N = 6, pct = acid.strong ? 100 : M.weakAcid(acid.c, acid.Ka).percent;
+      var acid0 = r.pick(ctx.acids), N = r.pick(ctx.counts || [6]), c0 = [].concat(acid0.c), acid = Object.assign({}, acid0, { c: r.pick(c0) });
+      var pct = acid.strong ? 100 : M.weakAcid(acid.c, acid.Ka).percent;
+      if(!acid.strong && pct > 100 / N) return null;   // one ion pair in N must not overstate the ionization
       var pics = [{ 'H3O+': N, 'A-': N }, { HA: N - 1, 'H3O+': 1, 'A-': 1 }, { HA: N }, { HA: N / 2, 'H3O+': N / 2, 'A-': N / 2 }];
       var names = { HA: acid.formula + ' molecules', 'A-': acid.anion + ' ions', 'H3O+': 'H₃O⁺ ions' };
       return ptOut(ctx, 'acid', '<p>Which picture best represents ' + fmt(acid.c, 2) + ' M ' + acid.name + ' (' + acid.formula + (acid.strong ? ', a strong acid' : ', K<sub>a</sub> = ' + fmt(acid.Ka, 2)) + ')? Water molecules are left out. In the pictures, HA is ' + acid.formula + ' and A⁻ is ' + acid.anion + '.</p>',
@@ -778,7 +780,25 @@
           acid.strong ? 'This shows a weak acid, with most molecules intact. A strong acid ionizes completely.' : 'Right: a weak acid is mostly un-ionized. At this concentration only about ' + F(pct, 1) + '% of the molecules ionize, so most stay as ' + acid.formula + ' with a few H₃O⁺ and ' + acid.anion + ' ions.',
           'An acid in water always gives some protons to water; a picture with no ions shows no acid behavior at all.',
           acid.strong ? 'A strong acid ionizes completely, not halfway.' : 'Half ionized is far too much: about ' + F(pct, 1) + '% ionize. Equal amounts of HA and A⁻ is a buffer at pH = pK<sub>a</sub>.'
-        ], '1.B', { pct: pct, strong: !!acid.strong });
+        ], '1.B', { pct: pct, strong: !!acid.strong, N: N, c: acid.c, formula: acid.formula });
+    }
+    if(ctx.kind === 'dissolve'){
+      // n formula units of an ionic compound dissolved: separated ions in the formula's ratio (water left out)
+      var salt = r.pick(ctx.salts), n = r.pick(ctx.units || [2, 3, 4]), cK = 'ion:' + salt.cat, aK = 'ion:' + salt.an, uK = 'unit:' + salt.formula, nK = 'atom:' + salt.catEl, mK = 'atom:' + salt.anEl;
+      ionTemplates(salt);
+      var right = {}, pairs = {}, swap = {}, atoms = {};
+      right[cK] = n * salt.nc; right[aK] = n * salt.na;
+      pairs[uK] = n;
+      if(salt.nc === salt.na){ swap[cK] = n; swap[aK] = 2 * n; } else { swap[cK] = n * salt.na; swap[aK] = n * salt.nc; }
+      atoms[nK] = n * salt.nc; atoms[mK] = n * salt.na;
+      var sname = salt.formula.replace(/\d/g, function(d){ return '₀₁₂₃₄₅₆₇₈₉'.charAt(+d); });
+      return ptOut(ctx, 'dissolve', '<p>Which picture best represents ' + n + ' formula units of ' + salt.name + ' (' + sname + ') dissolved in water? Water molecules are left out.</p>',
+        [right, pairs, swap, atoms].map(function(c, i){ return { svg: boxSvg(c, seed + i), key: i }; }), 0, [
+          'Right: an ionic compound dissolves into separate ions, ' + salt.nc + ' ' + salt.cat + ' for every ' + salt.na + ' ' + salt.an + ' (' + (n * salt.nc) + ' and ' + (n * salt.na) + ' here), each surrounded by water.',
+          'These are whole formula units. In water the ions separate: ' + sname + ' is a strong electrolyte, so no ' + sname + ' units are left.',
+          'The ions are in the wrong ratio: ' + sname + ' has ' + salt.nc + ' ' + salt.cat + ' for every ' + salt.na + ' ' + salt.an + ', so the charges balance.',
+          'These are neutral atoms. Dissolving separates ions that are already charged; no electrons move back.'
+        ], '1.B', { salt: salt.formula, n: n, cat: n * salt.nc, an: n * salt.na });
     }
     if(ctx.kind === 'limiting'){
       var rx = r.pick(ctx.reactions), sp = rx.species, reac = sp.filter(function(s){ return s.nu < 0; }), prod = sp.filter(function(s){ return s.nu > 0; });
@@ -822,7 +842,21 @@
         'For this box Q = ' + qs(alt) + ', not equal to K = ' + fmt(K, 3) + '.'
       ], '6.E', { before: boxSvg(mk(0), seed + 9, { label: 'Before any reaction: a box containing ' + describe(mk(0)) }), K: K, x: x, eq: e });
   }
-  var PT_LABEL = { hydration: 'Choose the picture', acid: 'Choose the picture', limiting: 'Choose the box after the reaction', equilibrium: 'Choose the equilibrium box' };
+  var PT_LABEL = { hydration: 'Choose the picture', acid: 'Choose the picture', dissolve: 'Choose the picture', limiting: 'Choose the box after the reaction', equilibrium: 'Choose the equilibrium box' };
+  // the ions, a formula unit and the neutral atoms of a salt, as particle templates (labels carry the charge)
+  function ionTemplates(salt){
+    var cr = salt.catR || 10, ar = salt.anR || 12;
+    TEMPL['ion:' + salt.cat] = [{ el: 'cat', dx: 0, dy: 0, r: cr, label: salt.cat }];
+    TEMPL['ion:' + salt.an] = [{ el: 'ani', dx: 0, dy: 0, r: ar, label: salt.an }];
+    TEMPL['atom:' + salt.catEl] = [{ el: 'A', dx: 0, dy: 0, r: cr, label: salt.catEl }];
+    TEMPL['atom:' + salt.anEl] = [{ el: 'B', dx: 0, dy: 0, r: ar, label: salt.anEl }];
+    var u = [], k;
+    if(salt.nc === 1){ u.push({ el: 'cat', dx: 0, dy: 0, r: cr, label: salt.cat, z: 1 }); for(k = 0; k < salt.na; k++){ var a = salt.na === 1 ? 0 : -Math.PI / 2 + k * 2 * Math.PI / salt.na; u.push({ el: 'ani', dx: +((cr + ar - 2) * Math.cos(a)).toFixed(1), dy: +((cr + ar - 2) * Math.sin(a)).toFixed(1), r: ar, label: salt.an }); } }
+    else { u.push({ el: 'ani', dx: 0, dy: 0, r: ar, label: salt.an, z: 1 }); for(k = 0; k < salt.nc; k++){ var b = k * Math.PI; u.push({ el: 'cat', dx: +((cr + ar - 2) * Math.cos(b)).toFixed(1), dy: 0, r: cr, label: salt.cat }); } }
+    TEMPL['unit:' + salt.formula] = u;
+    NAMES['ion:' + salt.cat] = salt.cat + ' ions'; NAMES['ion:' + salt.an] = salt.an + ' ions'; NAMES['unit:' + salt.formula] = salt.formula + ' formula units (ions still together)';
+    NAMES['atom:' + salt.catEl] = 'neutral ' + salt.catEl + ' atoms'; NAMES['atom:' + salt.anEl] = 'neutral ' + salt.anEl + ' atoms';
+  }
   function ptOut(ctx, type, text, opts, correct, why, practice, extra){
     extra = extra || {};
     var alt = function(svg){ var m = /aria-label="([^"]*)"/.exec(svg); return m ? m[1] : ''; };

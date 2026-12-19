@@ -1080,4 +1080,9 @@ in each tool's brief.
 | 2026-12-18 | AP Chem Periodic trends and PES | Ions are a button on each drawn atom with ion data (periods 1 to 4) | The ion's change shown on its own atom | `makeIonTaps` |
 | 2026-12-18 | AP Chem Periodic trends and PES | The dips practice adds As → Se and a "rank three" form (new step id `rank`); old dips problem codes open a different dips problem | Depth: 4 to 15 distinct problems, bounded by the real dips | `chem-tool-math.js` dipProblem |
 | 2026-12-18 | AP Chem Periodic trends and PES | On the Spectrum tab every atom is drawn the same size and every spectrum on one fixed log axis | Peaks move left with more protons; size belongs to Trends | `drawSpectrum` |
+| 2026-12-18 | AP Chem Particle diagrams | Three Explore tabs (React, Dissolve, Acids); equilibrium counts only in Test yourself (Q vs K's idea) | One idea per tab | `particle-diagrams.js` |
+| 2026-12-18 | AP Chem Particle diagrams | The old Build it became the Test yourself part "Build the after box" (same grading; finished card with Next problem and Try this one again; `#build` opens it) | Explore is free play; grading lives in Test yourself | `build()` |
+| 2026-12-18 | AP Chem Particle diagrams | React draws at most 8 of a reactant and 10 in all; the left over reactant is ringed and named on the After title row only when something reacted | Fits a phone; the label never covers a molecule or the tally | `paintLeftLabel` |
+| 2026-12-18 | AP Chem Particle diagrams | Dissolve uses NaCl, CaCl₂ and AlCl₃ as one crystal each (6, 6 and 8 ions); ions at least 13 px | Ratios 1 : 1, 1 : 2, 1 : 3 | `explore` in the json |
+| 2026-12-18 | AP Chem Particle diagrams | Practice depth: ions in water 6 → 33, acid strength 4 → 81, new Salts in water (30); old problem codes for those two kinds open different problems | Depth rule | `chem-tool-math.js` ptTry |
 

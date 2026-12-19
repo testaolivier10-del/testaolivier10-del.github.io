@@ -58,24 +58,33 @@ export function check(data, map) {
       if (!acid) { errs.push(`${w}: no acid named in the text`); return; }
       if (acid.strong && molecules !== 0) errs.push(`${w}: a strong acid picture keeps un-ionized molecules`);
       if (!acid.strong) {
-        const pct = M.weakAcid(acid.c, acid.Ka).percent;
-        if (!(ions === 1 && molecules === 5)) errs.push(`${w}: the weak acid picture is not one ion pair in six`);
-        if (pct > 17) errs.push(`${w}: ${acid.formula} at ${acid.c} M is ${pct.toFixed(1)}% ionized; one in six overstates "mostly un-ionized"`);
+        const pct = M.weakAcid(p.extra.c, acid.Ka).percent;
+        const N = p.extra.N, c0 = p.extra.c;
+        if (!(ions === 1 && molecules === N - 1)) errs.push(`${w}: the weak acid picture is not one ion pair in ${N}`);
+        if (pct > 100 / N) errs.push(`${w}: ${acid.formula} at ${c0} M is ${pct.toFixed(1)}% ionized; one in ${N} overstates "mostly un-ionized"`);
         if (Math.abs(pct - p.extra.pct) > 1e-9) errs.push(`${w}: percent ionization disagrees with ApChemMath.weakAcid`);
       }
+    }
+    if (p.type === 'dissolve') {
+      const salt = c.salts.find(x => x.formula === p.extra.salt), a = alt(key);
+      const n = re => +((re.exec(a) || [])[1] || 0);
+      const nc = n(new RegExp('(\\d+) ' + salt.cat + ' ions')), na = n(new RegExp('(\\d+) ' + salt.an + ' ions'));
+      if (nc * salt.na !== na * salt.nc || !nc) errs.push(`${w}: the keyed picture has ${nc} ${salt.cat} and ${na} ${salt.an}, not the ratio of ${salt.formula}`);
+      if (/formula units|neutral/.test(a)) errs.push(`${w}: the keyed picture keeps formula units or neutral atoms`);
+      if (salt.cat.replace(/[⁺²³]/g, '') && nc * (salt.cat.includes('³') ? 3 : salt.cat.includes('²') ? 2 : 1) !== na * (salt.an.includes('²') ? 2 : 1)) errs.push(`${w}: the keyed ions do not balance in charge`);
     }
     if (p.type === 'hydration') {
       const cation = /pcat/.test(key);
       const circ = [...key.matchAll(/<g class="pt-atom (\w+)"><circle cx="([\d.-]+)" cy="([\d.-]+)"/g)].map(m => ({ cls: m[1], x: +m[2], y: +m[3] }));
       const ion = circ.find(q => q.cls === 'pcat' || q.cls === 'pani');
       const mols = [...key.matchAll(/<g class="pt-mol">([\s\S]*?)<\/g><\/g>/g)].map(m => [...m[1].matchAll(/<g class="pt-atom (\w+)"><circle cx="([\d.-]+)" cy="([\d.-]+)"/g)].map(q => ({ cls: q[1], d: Math.hypot(+q[2] - ion.x, +q[3] - ion.y) })));
-      if (mols.length !== 6) errs.push(`${w}: the hydration picture needs six water molecules`);
+      if (mols.length !== p.extra.waters || mols.length < 4 || mols.length > 6) errs.push(`${w}: the hydration picture needs four to six water molecules (${mols.length})`);
       for (const m of mols) {
         const o = m.find(q => q.cls === 'po').d, hs = m.filter(q => q.cls === 'ph').map(q => q.d);
         if (cation ? !hs.every(h => o < h) : !hs.every(h => h < o)) { errs.push(`${w}: a water molecule in the keyed picture points the wrong end at the ${cation ? 'cation' : 'anion'}`); break; }
       }
     }
   });
-  for (const k of ['hydration', 'acid', 'limiting', 'equilibrium']) if (!kinds.has(k)) errs.push(`no ${k} pictures: ions in water, acids, limiting reactant and equilibrium are all required`);
+  for (const k of ['hydration', 'dissolve', 'acid', 'limiting', 'equilibrium']) if (!kinds.has(k)) errs.push(`no ${k} pictures: ions in water, acids, limiting reactant and equilibrium are all required`);
   return errs;
 }

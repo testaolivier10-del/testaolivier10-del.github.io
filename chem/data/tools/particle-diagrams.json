@@ -47,6 +47,173 @@
      "label": "Br⁻",
      "el": "Br",
      "charge": -1
+    },
+    {
+     "name": "a lithium ion",
+     "label": "Li⁺",
+     "el": "Li",
+     "charge": 1
+    },
+    {
+     "name": "a calcium ion",
+     "label": "Ca²⁺",
+     "el": "Ca",
+     "charge": 2
+    },
+    {
+     "name": "an aluminum ion",
+     "label": "Al³⁺",
+     "el": "Al",
+     "charge": 3
+    },
+    {
+     "name": "an iodide ion",
+     "label": "I⁻",
+     "el": "I",
+     "charge": -1
+    },
+    {
+     "name": "a barium ion",
+     "label": "Ba²⁺",
+     "el": "Ba",
+     "charge": 2
+    }
+   ],
+   "waters": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "salts-in-water",
+   "topic": "solution-particle-models",
+   "kind": "dissolve",
+   "units": [
+    2,
+    3,
+    4
+   ],
+   "salts": [
+    {
+     "formula": "NaCl",
+     "name": "sodium chloride",
+     "cat": "Na⁺",
+     "an": "Cl⁻",
+     "catEl": "Na",
+     "anEl": "Cl",
+     "nc": 1,
+     "na": 1,
+     "catR": 10,
+     "anR": 13
+    },
+    {
+     "formula": "KBr",
+     "name": "potassium bromide",
+     "cat": "K⁺",
+     "an": "Br⁻",
+     "catEl": "K",
+     "anEl": "Br",
+     "nc": 1,
+     "na": 1,
+     "catR": 11,
+     "anR": 13
+    },
+    {
+     "formula": "KI",
+     "name": "potassium iodide",
+     "cat": "K⁺",
+     "an": "I⁻",
+     "catEl": "K",
+     "anEl": "I",
+     "nc": 1,
+     "na": 1,
+     "catR": 11,
+     "anR": 14
+    },
+    {
+     "formula": "NaBr",
+     "name": "sodium bromide",
+     "cat": "Na⁺",
+     "an": "Br⁻",
+     "catEl": "Na",
+     "anEl": "Br",
+     "nc": 1,
+     "na": 1,
+     "catR": 10,
+     "anR": 13
+    },
+    {
+     "formula": "KCl",
+     "name": "potassium chloride",
+     "cat": "K⁺",
+     "an": "Cl⁻",
+     "catEl": "K",
+     "anEl": "Cl",
+     "nc": 1,
+     "na": 1,
+     "catR": 11,
+     "anR": 13
+    },
+    {
+     "formula": "CaCl2",
+     "name": "calcium chloride",
+     "cat": "Ca²⁺",
+     "an": "Cl⁻",
+     "catEl": "Ca",
+     "anEl": "Cl",
+     "nc": 1,
+     "na": 2,
+     "catR": 10,
+     "anR": 13
+    },
+    {
+     "formula": "MgCl2",
+     "name": "magnesium chloride",
+     "cat": "Mg²⁺",
+     "an": "Cl⁻",
+     "catEl": "Mg",
+     "anEl": "Cl",
+     "nc": 1,
+     "na": 2,
+     "catR": 9,
+     "anR": 13
+    },
+    {
+     "formula": "BaBr2",
+     "name": "barium bromide",
+     "cat": "Ba²⁺",
+     "an": "Br⁻",
+     "catEl": "Ba",
+     "anEl": "Br",
+     "nc": 1,
+     "na": 2,
+     "catR": 11,
+     "anR": 13
+    },
+    {
+     "formula": "AlCl3",
+     "name": "aluminum chloride",
+     "cat": "Al³⁺",
+     "an": "Cl⁻",
+     "catEl": "Al",
+     "anEl": "Cl",
+     "nc": 1,
+     "na": 3,
+     "catR": 9,
+     "anR": 13
+    },
+    {
+     "formula": "FeCl3",
+     "name": "iron(III) chloride",
+     "cat": "Fe³⁺",
+     "an": "Cl⁻",
+     "catEl": "Fe",
+     "anEl": "Cl",
+     "nc": 1,
+     "na": 3,
+     "catR": 9,
+     "anR": 13
     }
    ]
   },
@@ -140,37 +307,157 @@
      "formula": "HCl",
      "anion": "Cl⁻",
      "strong": true,
-     "c": 0.1
+     "c": [
+      0.1,
+      1.0
+     ]
     },
     {
      "name": "nitric acid",
      "formula": "HNO₃",
      "anion": "NO₃⁻",
      "strong": true,
-     "c": 0.1
+     "c": [
+      0.1,
+      1.0
+     ]
+    },
+    {
+     "name": "hydrobromic acid",
+     "formula": "HBr",
+     "anion": "Br⁻",
+     "strong": true,
+     "c": [
+      0.1,
+      1.0
+     ]
+    },
+    {
+     "name": "hydroiodic acid",
+     "formula": "HI",
+     "anion": "I⁻",
+     "strong": true,
+     "c": [
+      0.1,
+      1.0
+     ]
+    },
+    {
+     "name": "perchloric acid",
+     "formula": "HClO₄",
+     "anion": "ClO₄⁻",
+     "strong": true,
+     "c": [
+      0.1,
+      1.0
+     ]
     },
     {
      "name": "acetic acid",
      "formula": "CH₃COOH",
      "anion": "CH₃COO⁻",
      "Ka": 1.8e-05,
-     "c": 0.1
+     "c": [
+      0.1,
+      0.5,
+      1.0
+     ]
     },
     {
      "name": "hydrofluoric acid",
      "formula": "HF",
      "anion": "F⁻",
      "Ka": 0.00068,
-     "c": 0.5
+     "c": [
+      0.1,
+      0.5,
+      1.0
+     ]
     },
     {
      "name": "hypochlorous acid",
      "formula": "HOCl",
      "anion": "OCl⁻",
      "Ka": 3e-08,
-     "c": 0.1
+     "c": [
+      0.1,
+      0.5,
+      1.0
+     ]
+    },
+    {
+     "name": "formic acid",
+     "formula": "HCOOH",
+     "anion": "HCOO⁻",
+     "Ka": 0.00018,
+     "c": [
+      0.1,
+      0.5,
+      1.0
+     ]
+    },
+    {
+     "name": "hydrocyanic acid",
+     "formula": "HCN",
+     "anion": "CN⁻",
+     "Ka": 6.2e-10,
+     "c": [
+      0.1,
+      0.5,
+      1.0
+     ]
+    },
+    {
+     "name": "benzoic acid",
+     "formula": "C₆H₅COOH",
+     "anion": "C₆H₅COO⁻",
+     "Ka": 6.3e-05,
+     "c": [
+      0.01,
+      0.1
+     ]
     }
+   ],
+   "counts": [
+    4,
+    6,
+    8
    ]
   }
- ]
+ ],
+ "explore": {
+  "note": "Explore (tools v2, docs/tools-v2-chem-particle-diagrams-brief.md): React uses the limiting-reactant reactions; Dissolve three salts of salts-in-water as one crystal each; Acids three acids of acid-strength at 0.10 M, ten molecules.",
+  "maxEach": 8,
+  "maxBefore": 10,
+  "salts": [
+   {
+    "formula": "NaCl",
+    "units": 3
+   },
+   {
+    "formula": "CaCl2",
+    "units": 2
+   },
+   {
+    "formula": "AlCl3",
+    "units": 2
+   }
+  ],
+  "acids": [
+   {
+    "formula": "HCl",
+    "short": "HCl"
+   },
+   {
+    "formula": "HF",
+    "short": "HF"
+   },
+   {
+    "formula": "CH₃COOH",
+    "short": "Acetic"
+   }
+  ],
+  "acidC": 0.1,
+  "acidN": 10
+ }
 }

@@ -63,3 +63,28 @@ test('periodic trends: a rank question orders the three by the data and its expl
   }
   assert.ok(ranks > 50);
 });
+
+test('particle diagrams: every kind of picture has dozens of different problems', () => {
+  const d = data('particle-diagrams'), floor = { 'ions-in-water': 30, 'salts-in-water': 28, 'limiting-reactant': 60, 'equilibrium-counts': 40, 'acid-strength': 60 };
+  for (const c of d.contexts) {
+    const seen = new Set();
+    for (let s = 1; s <= 1500; s++) {
+      const p = M.particles.generate(M.rng(s), c), e = p.extra || {};
+      const key = p.type === 'limiting' ? p.text.replace(/<svg[\s\S]*?<\/svg>/g, '').slice(0, 80) + JSON.stringify(e.start) : p.type === 'equilibrium' ? JSON.stringify(e.eq) + e.K
+        : p.type === 'hydration' ? e.ion + e.waters : p.type === 'acid' ? e.formula + e.c + 'x' + e.N : e.salt + e.n;
+      seen.add(key);
+    }
+    assert.ok(seen.size >= floor[c.id], `${c.id}: ${seen.size} distinct (floor ${floor[c.id]})`);
+  }
+});
+
+test('particle diagrams: a salt dissolves into its ions in the formula ratio, never as units or atoms', () => {
+  const d = data('particle-diagrams'), c = d.contexts.find(x => x.kind === 'dissolve');
+  for (let s = 1; s <= 120; s++) {
+    const p = M.particles.generate(M.rng(s), c), salt = c.salts.find(x => x.formula === p.extra.salt);
+    assert.equal(p.extra.cat * salt.na, p.extra.an * salt.nc);
+    const key = p.steps[0].options[p.steps[0].correct];
+    assert.match(key, new RegExp(p.extra.cat + ' ' + salt.cat + ' ions'));
+    assert.doesNotMatch(key, /formula units|neutral/);
+  }
+});

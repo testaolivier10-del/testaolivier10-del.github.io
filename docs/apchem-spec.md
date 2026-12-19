@@ -427,6 +427,14 @@ Chemistry science gets an independent accuracy check, as A&P and ochem do.
     the radius data with shells, electrons and a pull arrow of (Z − core) / r²; ion buttons; the dip electron ringed)
     and Spectrum (the atom over its spectrum on one fixed log axis, peaks lit by a tap). The drill is Test yourself; the
     dips kind adds As → Se and a rank form (step `rank`). Open: needs-author `trends-explore`.
+35. (2026-12-18, tools v2; `docs/tools-v2-chem-particle-diagrams-brief.md`, branch `claude/tools-v2-chem-lean1`, waiting for review)
+    **Particle diagrams on the kit.** `particle-diagrams` gets `"kit2": true`. Three tabs: React (Before and After boxes;
+    molecules dragged or tapped in from a tray; the atoms fly into After and regroup; the left over reactant named; atom
+    tallies from the drawn atoms), Dissolve (a salt crystal into water: ions come away in the formula's ratio, water
+    oriented by charge) and Acids (HCl, HF, acetic acid at 0.10 M: ten molecules, those that ionize pass H⁺ to water).
+    Test yourself: Build the after box (the old Build it) and Pick the picture (the drill, ids unchanged) with a new kind,
+    Salts in water (context `salts-in-water`); the hydration and acid kinds now vary the ion, the water count, the acid,
+    the concentration and the particle count. Open: needs-author `particles-explore`.
 
 ## 8. Open items for the owner
 
