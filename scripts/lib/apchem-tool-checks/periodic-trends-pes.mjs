@@ -62,8 +62,9 @@ export function check(data, map) {
     const b = els.find(x => x.p === a.p && x.g != null && a.g != null && x.g > a.g && T.mainGroup(x) && T.mainGroup(a) && x.g !== 18 && T.coreCount(x) === T.coreCount(a) && els.every(y => !(y.p === a.p && y.g > a.g && y.g < x.g && T.mainGroup(y))));
     if (!b || !T.mainGroup(a) || a.p < 2 || a.p > 5) continue;
     // Covalent radii of neighboring nonmetals can tie or invert by a picometer
-    // or two (O 63, F 64 pm; Pyykko 2009): a bonded radius depends on the
-    // bond. The page says so (explore, "Compare"); quiz pairs need a 3% gap.
+    // or two (As 119 → Se 120, Te 138 → I 139 pm; Cordero 2008): a bonded
+    // radius depends on the bond. Explore's cause line names these as
+    // exceptions (ApChemMath.trends.exploreCause); quiz pairs need a 3% gap.
     const slack = a.rk === 'c' && b.rk === 'c' ? 2 : 0;
     // Metallic radii of the heavy p-block metals depend on their unusual
     // crystal packings: In → Sn and Tl → Pb rise. Real, and explained on the
@@ -94,7 +95,10 @@ export function check(data, map) {
       if (/want|disorder|molar mass/i.test(good)) errs.push(`${w}: the explanation uses a rejected argument`);
     } else if (c.kind === 'ie-dip') {
       const [a, b] = p.pair.map(z => byZ[z]);
-      if (!(a.ie > b.ie && b.z === a.z + 1)) errs.push(`${w}: ${a.s} ${a.ie} vs ${b.s} ${b.ie} is not a dip`);
+      const next = els.filter(e => e.p === a.p && e.z > a.z && T.mainGroup(e)).sort((x, y) => x.z - y.z)[0];
+      if (!(a.ie > b.ie && next === b)) errs.push(`${w}: ${a.s} ${a.ie} vs ${b.s} ${b.ie} is not a dip of main-group neighbours`);
+      if (p.tri) { const want = p.tri.map(z => byZ[z]).sort((x, y) => x.ie - y.ie).map(e => e.s).join(' < '); if (pick.options[pick.correct] !== want) errs.push(`${w}: rank keyed ${pick.options[pick.correct]}, data say ${want}`); }
+      if (p.form === 'spec') { const sub = b.p + 'p', pa = a.pes.find(x => x[0] === sub), pb = b.pes.find(x => x[0] === sub); if (!(pb[1] < pa[1])) errs.push(`${w}: ${b.s}'s ${sub} peak is not right of ${a.s}'s`); }
     } else if (c.kind === 'ion') {
       const ion = s => (data.ions || []).find(x => x.s === s), r = s => (ion(s) ? ion(s).r : bySym[s].r);
       const [x, y] = p.ions, big = r(x) > r(y) ? x : y;
@@ -106,8 +110,10 @@ export function check(data, map) {
       const q = p.steps[1], m = /peak at ([\d.]+) MJ/.exec(q.label), pk = e.pes.find(x => String(x[1]) === m[1]);
       if (!pk || q.options[q.correct] !== pk[0]) errs.push(`${w}: the asked peak is not keyed to its subshell`);
     } else if (c.kind === 'pes-cmp') {
-      const [a, b] = p.pair.map(z => byZ[z]), hi = a.pes[0][1] > b.pes[0][1] ? a : b;
-      if (hi.z !== Math.max(a.z, b.z) || !right.includes(`(${hi.s})`)) errs.push(`${w}: 1s comparison keyed ${right}`);
+      const [a, b] = p.pair.map(z => byZ[z]), E = e => (e.pes.find(x => x[0] === p.sub) || [])[1], hi = E(a) > E(b) ? a : b;
+      if (E(a) == null || E(b) == null) errs.push(`${w}: no ${p.sub} peak for both atoms`);
+      if ([a, b].some(e => T.outerShell(e) <= +p.sub[0])) errs.push(`${w}: ${p.sub} is a valence subshell of one atom (the reasoning needs an inner peak)`);
+      if (hi.z !== Math.max(a.z, b.z) || !right.includes(`(${hi.s})`)) errs.push(`${w}: ${p.sub} comparison keyed ${right}`);
     }
   });
   for (const k of ['radius', 'ie', 'ie-dip', 'en', 'ion', 'pes-id', 'pes-cmp']) if (!kinds.has(k)) errs.push(`no context of kind ${k}`);

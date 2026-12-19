@@ -327,7 +327,7 @@ Chemistry science gets an independent accuracy check, as A&P and ochem do.
      Test yourself: seven seeded kinds (radius, IE, IE dips, electronegativity, ions, identify from a spectrum, compare
      two spectra), each predict-then-explain with the explanation that earns the point.
    - **Data, with sources in the file's `sources` field** (`chem/data/tools/periodic-trends-pes.json`): radii are
-     metallic for metals (p-block metals from Teatum et al. 1968) and Pyykkö single-bond covalent for nonmetals and metalloids (period 3 matches the notes: 186 … 99 pm); first
+     metallic for metals (p-block metals from Teatum et al. 1968) and Cordero 2008 single-bond covalent for nonmetals and metalloids (since 2026-12-19, replacing Pyykkö 2009, whose O 63 < F 64 pm broke the trend; Cl is now 102 pm against the notes' 99 pm, half the Cl₂ bond: both are real covalent radii, see needs-author `trends-explore` item 5); first
      IEs from NIST ASD; Pauling EN as the site's periodic table popup; electron affinities from the Wikipedia data page
      (Andersen 2004, Rienstra-Kiracofe 2002, CRC), no value where the anion is not stable; ionic radii Shannon 1976. PES:
      H to Ca the free-atom table used in teaching materials (agrees with Carlson 1976/Lotz 1970 and matches the notes'
@@ -414,6 +414,27 @@ Chemistry science gets an independent accuracy check, as A&P and ochem do.
     an arrow under the equation, all read from what is drawn; the reaction runs event by event to the whole counts
     nearest K; the piston 0.50 to 1.50 L. The drill is Test yourself, unchanged (ids, `?seed=`, `#quiz`). Data: `explore`
     in the tool's json, checked by its validator. Open: needs-author `qk-explore`.
+33. (2026-12-18, tools v2; `docs/tools-v2-chem-titration-brief.md`, branch `claude/tools-v2-chem-lean1`, waiting for review)
+    **Titration curve reader on the kit.** `titration-curve-reader` gets `"kit2": true`. Explore is one screen: a 50 mL
+    burette over a flask of 25.00 mL of 0.100 M HCl, acetic acid or ammonia (tabs) with 0.100 M titrant, a stopcock knob
+    (Closed, Drip, Flow, Fast) and "+1 drop", a pH meter, a magnifier of drawn particles and graph paper where the curve
+    draws as titrant lands, with the half-equivalence (pH ≈ pKa) and equivalence marks; the indicator a quiet dropdown;
+    Watch it. pH from `ApChemMath.titration.pH`. The reader drill is Test yourself, unchanged (ids, `?seed=`, `#quiz`).
+    Data: `explore` in the tool's json, checked by `apchem-tool-depth.test.mjs`. Open: needs-author `titration-explore`.
+34. (2026-12-18, tools v2; `docs/tools-v2-periodic-trends-brief.md`, branch `claude/tools-v2-chem-lean1`, waiting for review)
+    **Periodic trends and PES on the kit.** `periodic-trends-pes` gets `"kit2": true`. Two tabs: Trends (the main groups
+    of periods 1 to 4 coloured by radius, ionization energy or electronegativity; tapped atoms drawn to one scale from
+    the radius data with shells, electrons and a pull arrow of (Z − core) / r²; ion buttons; the dip electron ringed)
+    and Spectrum (the atom over its spectrum on one fixed log axis, peaks lit by a tap). The drill is Test yourself; the
+    dips kind adds As → Se and a rank form (step `rank`). Open: needs-author `trends-explore`.
+35. (2026-12-18, tools v2; `docs/tools-v2-chem-particle-diagrams-brief.md`, branch `claude/tools-v2-chem-lean1`, waiting for review)
+    **Particle diagrams on the kit.** `particle-diagrams` gets `"kit2": true`. Three tabs: React (Before and After boxes;
+    molecules dragged or tapped in from a tray; the atoms fly into After and regroup; the left over reactant named; atom
+    tallies from the drawn atoms), Dissolve (a salt crystal into water: ions come away in the formula's ratio, water
+    oriented by charge) and Acids (HCl, HF, acetic acid at 0.10 M: ten molecules, those that ionize pass H⁺ to water).
+    Test yourself: Build the after box (the old Build it) and Pick the picture (the drill, ids unchanged) with a new kind,
+    Salts in water (context `salts-in-water`); the hydration and acid kinds now vary the ion, the water count, the acid,
+    the concentration and the particle count. Open: needs-author `particles-explore`.
 
 ## 8. Open items for the owner
 

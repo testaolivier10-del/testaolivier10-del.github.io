@@ -733,10 +733,10 @@
   }
   /* An ion and six water molecules. orient: 'O-in' (oxygen toward the ion),
      'H-in' (hydrogens toward it), 'mixed' (no pattern). */
-  function hydrationSvg(ion, orient, seed){
-    var W = 200, H = 180, cx = 100, cy = 90, r = M.rng(seed || 3), g = [];
-    for(var i = 0; i < 6; i++){
-      var a = i * Math.PI / 3 + 0.3, x = cx + 54 * Math.cos(a), y = cy + 54 * Math.sin(a);
+  function hydrationSvg(ion, orient, seed, nw){
+    var W = 200, H = 180, cx = 100, cy = 90, r = M.rng(seed || 3), g = [], NW = nw || 6;
+    for(var i = 0; i < NW; i++){
+      var a = i * 2 * Math.PI / NW + 0.3, x = cx + 54 * Math.cos(a), y = cy + 54 * Math.sin(a);
       var o = orient === 'mixed' ? (i % 2 ? 'O-in' : 'H-in') : orient;
       // The water template has O at the origin and both H toward +y. Rotating
       // by ang turns +y to (−sin ang, cos ang); point it away from the ion for
@@ -745,7 +745,7 @@
       var ang = face - Math.PI / 2 + (orient === 'mixed' ? (r() - 0.5) * 1.2 : 0);
       g.push(molSvg('H2O', x, y, ang));
     }
-    var lab = ion.name + ' (' + ion.label + ') with six water molecules around it, ' + (orient === 'O-in' ? 'each with its oxygen end pointing toward the ion' : orient === 'H-in' ? 'each with its hydrogen ends pointing toward the ion' : 'in no pattern: some point oxygen and some point hydrogen toward the ion');
+    var lab = ion.name + ' (' + ion.label + ') with ' + ['', '', '', 'three', 'four', 'five', 'six'][NW] + ' water molecules around it, ' + (orient === 'O-in' ? 'each with its oxygen end pointing toward the ion' : orient === 'H-in' ? 'each with its hydrogen ends pointing toward the ion' : 'in no pattern: some point oxygen and some point hydrogen toward the ion');
     return '<svg class="chem-svg pt-box" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + lab + '"><rect class="pt-frame" x="1" y="1" width="' + (W - 2) + '" height="' + (H - 2) + '" rx="10"/>' + g.join('') +
       atomSvg(cx, cy, { el: ion.charge > 0 ? 'cat' : 'ani', r: 18, label: ion.label }).replace('font-size="9"', 'font-size="11"') + '</svg>';
   }
@@ -753,6 +753,15 @@
      | 'acid' (acids: [{ name, formula, anion, strong?, Ka?, c }])
      | 'limiting' (reactions: [{ equation, species: [{ k, nu }] }])
      | 'equilibrium' } */
+  /* The AP drawing convention for a weak acid, used by Test yourself and Explore alike: draw mostly HA and at least
+     one ion pair, so the picture shows that the acid ionizes (a picture with no ions shows no acid behavior; one with
+     many shows a strong acid). The count is the nearest whole number of the real share, but never zero, so for most
+     weak acids it overstates the share and the text gives the real percent. pctText: two significant figures,
+     never "0.0%". */
+  // "about 1 in N": N to two significant figures above 100, with thousands commas (1 in 29,000)
+  function oneIn(pct){ var n = 100 / pct, v = n >= 100 ? sigSafe(n, 2) : Math.round(n); return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function weakPairs(pct, N){ return Math.max(1, Math.round(N * pct / 100)); }
+  function pctText(pct){ return pct >= 100 ? '100' : fmt(pct, 2); }
   function ptGenerate(r, ctx){
     for(var t = 0; t < 200; t++){ var p = ptTry(r, ctx); if(p) return p; }
     throw new Error('particles: no problem for ' + ctx.id);
@@ -760,25 +769,48 @@
   function ptTry(r, ctx){
     var seed = r.int(1, 999999);
     if(ctx.kind === 'hydration'){
-      var ion = r.pick(ctx.ions), cat = ion.charge > 0, ors = [cat ? 'O-in' : 'H-in', cat ? 'H-in' : 'O-in', 'mixed'];
+      var ion = r.pick(ctx.ions), cat = ion.charge > 0, ors = [cat ? 'O-in' : 'H-in', cat ? 'H-in' : 'O-in', 'mixed'], nw = r.pick(ctx.waters || [6]);
       return ptOut(ctx, 'hydration', '<p>Which picture shows how water molecules surround ' + ion.name + ' (' + ion.label + ') in water?</p>',
-        ors.map(function(o, i){ return { svg: hydrationSvg(ion, o, seed + i), key: o }; }), 0, [
+        ors.map(function(o, i){ return { svg: hydrationSvg(ion, o, seed + i, nw), key: o }; }), 0, [
           'Right: ' + (cat ? 'the partially negative oxygen end of each water molecule is attracted to the positive ion.' : 'the partially positive hydrogen ends of each water molecule are attracted to the negative ion.') + ' This is an ion-dipole attraction.',
           cat ? 'The hydrogen ends of water are partially positive, so they are repelled by a cation, not drawn to it.' : 'The oxygen end of water is partially negative, so it is repelled by an anion, not drawn to it.',
           'Water molecules around an ion are not random: the ion-dipole attraction lines up each dipole the same way.'
-        ], '1.A', { ion: ion.label, cation: cat });
+        ], '1.A', { ion: ion.label, cation: cat, waters: nw });
     }
     if(ctx.kind === 'acid'){
-      var acid = r.pick(ctx.acids), N = 6, pct = acid.strong ? 100 : M.weakAcid(acid.c, acid.Ka).percent;
+      var acid0 = r.pick(ctx.acids), N = r.pick(ctx.counts || [6]), c0 = [].concat(acid0.c), acid = Object.assign({}, acid0, { c: r.pick(c0) });
+      var pct = acid.strong ? 100 : M.weakAcid(acid.c, acid.Ka).percent;
+      // The keyed weak acid picture is one ion pair in N (weakPairs: the AP convention, at least one pair). One pair may
+      // overstate the share (it does for every acid here) but must not understate it: above 100/N percent, two or more
+      // pairs would be the closer picture, so that acid and N are skipped.
+      if(!acid.strong && weakPairs(pct, N) !== 1) return null;
       var pics = [{ 'H3O+': N, 'A-': N }, { HA: N - 1, 'H3O+': 1, 'A-': 1 }, { HA: N }, { HA: N / 2, 'H3O+': N / 2, 'A-': N / 2 }];
       var names = { HA: acid.formula + ' molecules', 'A-': acid.anion + ' ions', 'H3O+': 'H₃O⁺ ions' };
       return ptOut(ctx, 'acid', '<p>Which picture best represents ' + fmt(acid.c, 2) + ' M ' + acid.name + ' (' + acid.formula + (acid.strong ? ', a strong acid' : ', K<sub>a</sub> = ' + fmt(acid.Ka, 2)) + ')? Water molecules are left out. In the pictures, HA is ' + acid.formula + ' and A⁻ is ' + acid.anion + '.</p>',
         pics.map(function(p, i){ return { svg: boxSvg(p, seed + i, { names: names }), key: i }; }), acid.strong ? 0 : 1, [
           acid.strong ? 'Right: a strong acid ionizes completely. Every molecule has given its proton to water, leaving only H₃O⁺ and ' + acid.anion + '.' : 'This shows complete ionization, which is a strong acid. A weak acid is mostly un-ionized.',
-          acid.strong ? 'This shows a weak acid, with most molecules intact. A strong acid ionizes completely.' : 'Right: a weak acid is mostly un-ionized. At this concentration only about ' + F(pct, 1) + '% of the molecules ionize, so most stay as ' + acid.formula + ' with a few H₃O⁺ and ' + acid.anion + ' ions.',
-          'An acid in water always gives some protons to water; a picture with no ions shows no acid behavior at all.',
-          acid.strong ? 'A strong acid ionizes completely, not halfway.' : 'Half ionized is far too much: about ' + F(pct, 1) + '% ionize. Equal amounts of HA and A⁻ is a buffer at pH = pK<sub>a</sub>.'
-        ], '1.B', { pct: pct, strong: !!acid.strong });
+          acid.strong ? 'This shows a weak acid, with most molecules intact. A strong acid ionizes completely.' : 'Right: a weak acid is mostly un-ionized. At this concentration only about ' + pctText(pct) + '% of the molecules ionize, so most stay as ' + acid.formula + '. The one H₃O⁺ and ' + acid.anion + ' pair is drawn to show that it ionizes slightly; ' + (pct < 100 / N / 1.5 ? 'it overstates the real share (about 1 in ' + oneIn(pct) + ').' : 'about 1 in ' + N + ' is close to the real share.'),
+          acid.strong ? 'A strong acid ionizes completely: no molecules are left, and a picture with no ions shows no acid behavior at all.' : 'Only ' + pctText(pct) + '% ionize, but a picture with no ions shows no acid behavior at all. The convention is mostly ' + acid.formula + ' with a few ions drawn, so the picture shows the acid ionizes slightly.',
+          acid.strong ? 'A strong acid ionizes completely, not halfway.' : 'Half ionized is far too much: about ' + pctText(pct) + '% ionize. Equal amounts of HA and A⁻ is a buffer at pH = pK<sub>a</sub>.'
+        ], '1.B', { pct: pct, strong: !!acid.strong, N: N, c: acid.c, formula: acid.formula });
+    }
+    if(ctx.kind === 'dissolve'){
+      // n formula units of an ionic compound dissolved: separated ions in the formula's ratio (water left out)
+      var salt = r.pick(ctx.salts), n = r.pick(ctx.units || [2, 3, 4]), cK = 'ion:' + salt.cat, aK = 'ion:' + salt.an, uK = 'unit:' + salt.formula, nK = 'atom:' + salt.catEl, mK = 'atom:' + salt.anEl;
+      ionTemplates(salt);
+      var right = {}, pairs = {}, swap = {}, atoms = {};
+      right[cK] = n * salt.nc; right[aK] = n * salt.na;
+      pairs[uK] = n;
+      if(salt.nc === salt.na){ swap[cK] = n; swap[aK] = 2 * n; } else { swap[cK] = n * salt.na; swap[aK] = n * salt.nc; }
+      atoms[nK] = n * salt.nc; atoms[mK] = n * salt.na;
+      var sname = salt.formula.replace(/\d/g, function(d){ return '₀₁₂₃₄₅₆₇₈₉'.charAt(+d); });
+      return ptOut(ctx, 'dissolve', '<p>Which picture best represents ' + n + ' formula units of ' + salt.name + ' (' + sname + ') dissolved in water? Water molecules are left out.</p>',
+        [right, pairs, swap, atoms].map(function(c, i){ return { svg: boxSvg(c, seed + i), key: i }; }), 0, [
+          'Right: an ionic compound dissolves into separate ions, ' + salt.nc + ' ' + salt.cat + ' for every ' + salt.na + ' ' + salt.an + ' (' + (n * salt.nc) + ' and ' + (n * salt.na) + ' here), each surrounded by water.',
+          'These are whole formula units. In water the ions separate: ' + sname + ' is a strong electrolyte, so no ' + sname + ' units are left.',
+          'The ions are in the wrong ratio: ' + sname + ' has ' + salt.nc + ' ' + salt.cat + ' for every ' + salt.na + ' ' + salt.an + ', so the charges balance.',
+          'These are neutral atoms. Dissolving separates ions that are already charged; no electrons move back.'
+        ], '1.B', { salt: salt.formula, n: n, cat: n * salt.nc, an: n * salt.na });
     }
     if(ctx.kind === 'limiting'){
       var rx = r.pick(ctx.reactions), sp = rx.species, reac = sp.filter(function(s){ return s.nu < 0; }), prod = sp.filter(function(s){ return s.nu > 0; });
@@ -822,7 +854,21 @@
         'For this box Q = ' + qs(alt) + ', not equal to K = ' + fmt(K, 3) + '.'
       ], '6.E', { before: boxSvg(mk(0), seed + 9, { label: 'Before any reaction: a box containing ' + describe(mk(0)) }), K: K, x: x, eq: e });
   }
-  var PT_LABEL = { hydration: 'Choose the picture', acid: 'Choose the picture', limiting: 'Choose the box after the reaction', equilibrium: 'Choose the equilibrium box' };
+  var PT_LABEL = { hydration: 'Choose the picture', acid: 'Choose the picture', dissolve: 'Choose the picture', limiting: 'Choose the box after the reaction', equilibrium: 'Choose the equilibrium box' };
+  // the ions, a formula unit and the neutral atoms of a salt, as particle templates (labels carry the charge)
+  function ionTemplates(salt){
+    var cr = salt.catR || 10, ar = salt.anR || 12;
+    TEMPL['ion:' + salt.cat] = [{ el: 'cat', dx: 0, dy: 0, r: cr, label: salt.cat }];
+    TEMPL['ion:' + salt.an] = [{ el: 'ani', dx: 0, dy: 0, r: ar, label: salt.an }];
+    TEMPL['atom:' + salt.catEl] = [{ el: 'A', dx: 0, dy: 0, r: cr, label: salt.catEl }];
+    TEMPL['atom:' + salt.anEl] = [{ el: 'B', dx: 0, dy: 0, r: ar, label: salt.anEl }];
+    var u = [], k;
+    if(salt.nc === 1){ u.push({ el: 'cat', dx: 0, dy: 0, r: cr, label: salt.cat, z: 1 }); for(k = 0; k < salt.na; k++){ var a = salt.na === 1 ? 0 : -Math.PI / 2 + k * 2 * Math.PI / salt.na; u.push({ el: 'ani', dx: +((cr + ar - 2) * Math.cos(a)).toFixed(1), dy: +((cr + ar - 2) * Math.sin(a)).toFixed(1), r: ar, label: salt.an }); } }
+    else { u.push({ el: 'ani', dx: 0, dy: 0, r: ar, label: salt.an, z: 1 }); for(k = 0; k < salt.nc; k++){ var b = k * Math.PI; u.push({ el: 'cat', dx: +((cr + ar - 2) * Math.cos(b)).toFixed(1), dy: 0, r: cr, label: salt.cat }); } }
+    TEMPL['unit:' + salt.formula] = u;
+    NAMES['ion:' + salt.cat] = salt.cat + ' ions'; NAMES['ion:' + salt.an] = salt.an + ' ions'; NAMES['unit:' + salt.formula] = salt.formula.replace(/\d/g, function(d){ return '₀₁₂₃₄₅₆₇₈₉'.charAt(+d); }) + ' formula units (ions still together)';
+    NAMES['atom:' + salt.catEl] = 'neutral ' + salt.catEl + ' atoms'; NAMES['atom:' + salt.anEl] = 'neutral ' + salt.anEl + ' atoms';
+  }
   function ptOut(ctx, type, text, opts, correct, why, practice, extra){
     extra = extra || {};
     var alt = function(svg){ var m = /aria-label="([^"]*)"/.exec(svg); return m ? m[1] : ''; };
@@ -834,7 +880,7 @@
         why: rs.map(function(k){ return k === lim ? 'It runs out first: ' + extra.start[k] + ' particles are used up while the other reactant is left over.' : 'Some ' + (NAMES[k] || k) + ' is left over, so it is in excess.'; }) });
       sol.push('The limiting reactant is the one with none left: ' + (NAMES[lim] || lim) + '.');
     }
-    if(type === 'acid') sol.push(extra.strong ? 'Strong acids (HCl, HBr, HI, HNO₃, HClO₄, H₂SO₄ for its first proton) ionize completely in water.' : 'Percent ionization = [H₃O⁺] ÷ initial concentration × 100 = ' + F(extra.pct, 1) + '%, worked out exactly from K<sub>a</sub>.');
+    if(type === 'acid') sol.push(extra.strong ? 'Strong acids (HCl, HBr, HI, HNO₃, HClO₄, H₂SO₄ for its first proton) ionize completely in water.' : 'Percent ionization = [H₃O⁺] ÷ initial concentration × 100 = ' + pctText(extra.pct) + '%, worked out exactly from K<sub>a</sub>. The picture draws one ion pair anyway, so it shows that the acid ionizes.');
     return { kind: 'particles', type: type, ctx: ctx.id, topic: ctx.topic, text: text, options: opts, correct: correct, why: why, practice: practice, extra: extra, steps: steps, solution: sol };
   }
 
@@ -1290,7 +1336,7 @@
     buffer: { generate: bufGenerate },
     titration: { generate: titGenerate, pH: titrationPH, curve: titrationCurve, eq: titrationEq, nbar: nbar, INDICATORS: INDICATORS,
       species: titrationSpecies, region: titrationRegion, cross: titrationCross },
-    particles: { generate: ptGenerate, box: boxSvg, hydration: hydrationSvg, mol: molSvg, describe: describe, has: function(k){ return !!TEMPL[k]; }, templ: TEMPL },
+    particles: { weakPairs: weakPairs, pctText: pctText, oneIn: oneIn, generate: ptGenerate, box: boxSvg, hydration: hydrationSvg, mol: molSvg, describe: describe, has: function(k){ return !!TEMPL[k]; }, templ: TEMPL },
     units: { generate: unGenerate, sigFigsOf: sfOf, decimalsOf: decOf, sigText: sigText, chain: chain, read: read }
   };
   for(var k in D) M[k] = D[k];
@@ -1378,6 +1424,103 @@
       : 'so an added electron is attracted more strongly and more energy is released';
     if(relation(a, b) === 'period') return s.s + ' and ' + w.s + ' both have their outer electrons in shell ' + n1 + ', shielded by the same ' + c1 + ' core electrons. ' + s.s + ' has more protons (' + s.z + ' vs ' + w.z + '), so its outer electrons feel a larger effective nuclear charge (about +' + zeffRough(s) + ' vs +' + zeffRough(w) + ') at a similar distance, ' + what + '.';
     return s.s + '’s outer electrons are in shell ' + n1 + ', closer to the nucleus than ' + w.s + '’s in shell ' + n2 + ', and shielded by fewer core electrons (' + c1 + ' vs ' + c2 + '). ' + w.s + ' has more protons (' + w.z + ' vs ' + s.z + '), but its extra core electrons cancel most of them, so ' + s.s + '’s outer electrons are attracted more strongly, ' + what + '.';
+  }
+
+  /* ------------------------------------------ Explore's cause lines (pure, so the node tests check every pair)
+     ionConf(el, ion): the subshell counts of an atom or its main-group ion (a cation empties its outer shell
+     from the top, an anion adds to the outer p subshell). drawnValue / valText: the value the page shows.
+     exploreCause(a, b, key, ia, ib): the Trends tab's cause line for two drawn atoms (or ions), as parts
+     [{ t, role }]. The reasoning part (more protons, one more shell) is printed only when the data shown agree
+     with what it predicts; otherwise the line names the exception and its reason (a new p subshell, paired p
+     electrons, 3d electrons that shield poorly) or says "exception: compare the data". Equal values (as
+     shown) never print larger or smaller. specCompare(a, b): the Spectrum tab's line for a step from a to b. */
+  function ionConf(el, ion){
+    var conf = parseConf(el.conf).map(function(x){ return [x[0], x[1]]; });
+    if(!ion) return conf;
+    var q = ion.q, maxn = Math.max.apply(null, conf.map(function(x){ return +x[0][0]; }));
+    if(q > 0){
+      for(var k = conf.length - 1; k >= 0 && q > 0; k--){ if(+conf[k][0][0] !== maxn) continue; var take = Math.min(q, conf[k][1]); conf[k][1] -= take; q -= take; }
+      return conf.filter(function(x){ return x[1] > 0; });
+    }
+    var last = conf[conf.length - 1], pkey = last[0][0] + 'p', pe = conf.filter(function(x){ return x[0] === pkey; })[0];
+    if(pe) pe[1] += -q; else conf.push([pkey, -q]);
+    return conf;
+  }
+  function shellN(el, ion){ return Math.max.apply(null, ionConf(el, ion).map(function(x){ return +x[0][0]; })); }
+  function drawnValue(el, ion, key){ if(ion) return key === 'r' ? ion.r : null; if(key === 'en' && el.g === 18) return null; return el[key] != null ? el[key] : null; }
+  function valText(el, ion, key){
+    var v = drawnValue(el, ion, key);
+    if(v == null) return key === 'r' ? (el.g === 18 && !ion ? 'no bonded radius' : '') : key === 'en' ? 'no value' : (ion ? 'ion' : '');
+    return key === 'r' ? Math.round(v) + ' pm' : key === 'ie' ? Math.round(v) + ' kJ/mol' : v.toFixed(2);
+  }
+  function shownNum(el, ion, key){ var v = drawnValue(el, ion, key); return v == null ? null : parseFloat(valText(el, ion, key)); }
+  function nameOf(el, ion){ return ion ? ion.s : el.s; }
+  function hasD(el){ return parseConf(el.conf).some(function(x){ return x[0][1] === 'd' && +x[0][0] < outerShell(el); }); }
+  function exploreCause(a, b, key, ia, ib){
+    var na = nameOf(a, ia), nb = nameOf(b, ib), va = shownNum(a, ia, key), vb = shownNum(b, ib, key);
+    var dir = va == null || vb == null ? null : vb > va ? 1 : vb < va ? -1 : 0;
+    var res = dir == null ? { t: (key === 'r' ? 'no bonded radius for ' : 'no value for ') + (va == null ? na : nb), role: 'val' }
+      : { t: (dir === 0 ? 'same' : key === 'r' ? (dir > 0 ? 'larger' : 'smaller') : (dir > 0 ? 'higher' : 'lower')) + ': ' + na + ' ' + valText(a, ia, key).replace(/ .*/, '') + ' → ' + nb + ' ' + valText(b, ib, key), role: 'val' };
+    var ea = a.z - (ia ? ia.q : 0), eb = b.z - (ib ? ib.q : 0), dp = b.z - a.z;
+    var prot = function(d){ return (d > 0 ? '+' : '−') + Math.abs(d) + ' proton' + (Math.abs(d) === 1 ? '' : 's'); };
+    // claim: [fact part, reasoning part], and pull: +1 when the reasoning says b's outer electrons feel the stronger pull
+    var fact, reason, pull = 0;
+    if(a.z === b.z){
+      var de = eb - ea, gone = shellN(b, ib) < shellN(a, ia), back = shellN(b, ib) > shellN(a, ia);
+      fact = { t: nb + ': ' + Math.abs(de) + ' ' + (de > 0 ? 'more' : 'fewer') + ' electron' + (Math.abs(de) === 1 ? '' : 's') + ', same ' + a.z + ' protons', role: 'prot' };
+      reason = { t: de > 0 ? (back ? 'outer shell back' : 'more repulsion') : gone ? 'outer shell gone' : 'less repulsion', role: 'pull' };
+      pull = de > 0 ? -1 : 1;
+    } else if(ea === eb){
+      fact = { t: nb + ': ' + prot(dp) + ', same e⁻', role: 'prot' }; reason = { t: dp > 0 ? 'stronger pull' : 'weaker pull', role: 'pull' }; pull = dp > 0 ? 1 : -1;
+    } else if(ia || ib){
+      var Na = shellN(a, ia), Nb = shellN(b, ib);
+      return [{ t: nb + ': ' + (Na === Nb ? 'same shells, ' + prot(dp) : Nb > Na ? 'more shells' : 'fewer shells'), role: 'prot' }, { t: 'compare the data', role: 'pull' }, res];
+    } else if(a.p === b.p){
+      fact = { t: nb + ': ' + prot(dp) + ', same shell', role: 'prot' }; reason = { t: dp > 0 ? 'stronger pull' : 'weaker pull', role: 'pull' }; pull = dp > 0 ? 1 : -1;
+    } else if(a.g === b.g){
+      var up = b.p > a.p, ds = Math.abs(b.p - a.p);
+      fact = { t: nb + ': ' + ds + ' ' + (up ? 'more' : 'fewer') + ' shell' + (ds === 1 ? '' : 's'), role: 'shell' }; reason = { t: up ? 'farther, weaker pull' : 'closer, stronger pull', role: 'pull' }; pull = up ? -1 : 1;
+    } else {
+      var A = COLS8.indexOf(a.g), B = COLS8.indexOf(b.g), downB = b.p > a.p, rightB = A > -1 && B > -1 ? B > A : b.g > a.g, same = downB !== rightB;
+      fact = { t: nb + ': ' + (same ? (downB ? 'more shells, farther left' : 'fewer shells, farther right') : 'one change each way'), role: 'shell' };
+      if(!same) return [fact, { t: 'compare the data', role: 'pull' }, res];
+      reason = { t: downB ? 'weaker pull' : 'stronger pull', role: 'pull' }; pull = downB ? -1 : 1;
+    }
+    var want = key === 'r' ? -pull : pull;   // the change in the value the reasoning predicts for b
+    if(dir == null || dir === want) return [fact, reason, res];
+    if(dir === 0) return [fact, { t: 'exception: compare the data', role: 'pull' }, res];
+    // the data go against the reasoning: name the exception
+    var lo = a.z < b.z ? a : b, hi = lo === a ? b : a;
+    if(!ia && !ib && a.g === b.g){
+      // down a group across the d block: the heavier atom's ten 3d electrons shield poorly, so it pulls harder
+      var hv = a.p > b.p ? a : b, lt = hv === a ? b : a, hvMore = key === 'r' ? (hv === b ? dir < 0 : dir > 0) : (hv === b ? dir > 0 : dir < 0);
+      if(hasD(hv) && !hasD(lt) && hvMore) return [{ t: hv.s + ': ten ' + (hv.p - 1) + 'd electrons in its core', role: 'shell' }, { t: 'exception: d electrons shield poorly, so ' + hv.s + ' pulls harder', role: 'pull' }, res];
+    }
+    if(!ia && !ib && key === 'ie'){
+      // the atom whose first ionization energy is lower than the reasoning predicts
+      var low = dir > 0 ? a : b;
+      if(a.p === b.p && hi.g === 13 && (lo.g === 1 || lo.g === 2) && low === hi) return [{ t: hi.s + ': new ' + hi.p + 'p subshell', role: 'sub' }, { t: 'farther, shielded by ' + hi.p + 's', role: 'pull' }, res];
+      if(a.p === b.p && hi.g === 16 && lo.g === 15 && low === hi) return [{ t: hi.s + ': two ' + hi.p + 'p electrons pair up', role: 'sub' }, { t: 'they repel', role: 'pull' }, res];
+      if(a.p !== b.p && low.g === 13) return [fact, { t: 'exception: ' + low.s + '’s lone ' + low.p + 'p electron is easier to remove', role: 'pull' }, res];
+      if(a.p !== b.p && low.g === 16) return [fact, { t: 'exception: ' + low.s + '’s paired ' + low.p + 'p electrons repel', role: 'pull' }, res];
+    }
+    return [fact, { t: 'exception: compare the data', role: 'pull' }, res];
+  }
+  var COLS8 = [1, 2, 13, 14, 15, 16, 17, 18];
+  function specCompare(a, b){
+    var d = b.z - a.z, more = d > 0, A = {}, out = [{ t: a.s + ' → ' + b.s, role: 'ink' }];
+    (a.pes || []).forEach(function(p){ A[p[0]] = p[1]; });
+    var shared = (b.pes || []).filter(function(p){ return A[p[0]] != null; });
+    var against = shared.filter(function(p){ return more ? !(p[1] > A[p[0]]) : !(p[1] < A[p[0]]); });
+    var pn = Math.abs(d) + ' ' + (more ? 'more' : 'fewer') + ' proton' + (Math.abs(d) === 1 ? '' : 's');
+    var E = function(v){ return v >= 100 ? String(Math.round(v)) : M.fmt(v, 3); }, mv = more ? 'left' : 'right', back = more ? 'right' : 'left', first = shared[0];
+    if(!against.length){ out.push({ t: pn, role: 'prot' }, { t: (shared.length > 1 ? 'every shared peak moves ' : 'the peak moves ') + mv + ' (' + first[0] + ' ' + E(A[first[0]]) + ' → ' + E(first[1]) + ')', role: 'pull' }); return out; }
+    var lo = more ? a : b, hi = more ? b : a, x = against[0], pc = function(e, sub){ var c = parseConf(e.conf).filter(function(q){ return q[0] === sub; })[0]; return c ? c[1] : 0; };
+    var pair = against.length === 1 && x[0][1] === 'p' && x[0] === (hi.pes[hi.pes.length - 1] || [])[0] && pc(lo, x[0]) === 3 && pc(hi, x[0]) === 4;
+    out.push({ t: pn + ': inner peaks move ' + mv, role: 'prot' });
+    if(pair) out.push({ t: x[0] + ' moves ' + back + ' (' + E(A[x[0]]) + ' → ' + E(x[1]) + '): ' + (more ? b.s + '’s paired ' + x[0] + ' electrons repel' : b.s + ' has no paired ' + x[0] + ' electrons'), role: 'pull' });
+    else out.push({ t: against.map(function(p){ return p[0]; }).join(', ') + ' ' + (against.length === 1 ? 'does' : 'do') + ' not: compare the peaks', role: 'pull' });
+    return out;
   }
 
   /* -------------------------------------------- pictures (SVG strings) */
@@ -1488,7 +1631,10 @@
     }); });
     return pool;
   }
-  var DIPS = [[4, 5], [12, 13], [7, 8], [15, 16]];
+  // The first ionization energy dips of the main groups that the CED explains (a new p subshell, or the first paired p
+  // electron): periods 2 to 4 (As → Se is the period 4 paired electron dip; Ca → Ga, 590 → 579 kJ/mol, is the period 4
+  // new p subshell dip: Ga's 4p electron is shielded by 4s and 3d, so the eleven extra protons do not win).
+  var DIPS = [[4, 5], [12, 13], [20, 31], [7, 8], [15, 16], [33, 34]];
   function shuffle(r, a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function choiceStep(r, key, label, opts, why, practice){
     // opts[0] is right; shuffled here, the drill does not reshuffle (fixed).
@@ -1525,10 +1671,36 @@
   function dipProblem(r, ctx, els){
     var Z = byZ(els), d = r.pick(DIPS), a = Z[d[0]], b = Z[d[1]], pB = b.g === 13;
     var Q = 'The first ionization energy usually rises across a period, but ' + b.n + ' (' + b.s + ', ' + b.ie + ' kJ/mol) is lower than ' + a.n + ' (' + a.s + ', ' + a.ie + ' kJ/mol). Why?';
-    var good = pB ? b.s + '’s outermost electron is in a ' + b.p + 'p subshell, which is higher in energy (farther out on average) than ' + a.s + '’s ' + a.p + 's electrons and partly shielded by them, so it is easier to remove even though ' + b.s + ' has one more proton.'
+    var good = pB ? b.s + '’s outermost electron is in a ' + b.p + 'p subshell, which is higher in energy (farther out on average) than ' + a.s + '’s ' + a.p + 's electrons and partly shielded by them, so it is easier to remove even though ' + b.s + ' has ' + (b.z - a.z === 1 ? 'one more proton' : (b.z - a.z) + ' more protons') + (b.z - a.z > 1 ? ' (ten of them are offset by the ten 3d electrons that fill in between)' : '') + '.'
       : b.s + ' has four ' + b.p + 'p electrons, so two of them share an orbital; the repulsion between that paired electrons makes one easier to remove, even though ' + b.s + ' has one more proton than ' + a.s + '.';
     good = good.replace('that paired', 'the paired');
-    var steps = [choiceStep(r, 'why', Q, [good,
+    // Four forms (review fix 2026-12-19, depth): explain the dip; rank three or four neighbours across it (lowest to
+    // highest first ionization energy) and then explain it; or, for the paired electron dips, read it off the spectra
+    // (the outer p peak sits right of the neighbour's although the atom has one more proton).
+    var period = els.filter(function(e){ return e.p === a.p && mainGroup(e) && e.g !== 18 && e.ie != null; }).sort(function(x, y){ return x.z - y.z; });
+    var at = period.indexOf(a), wins = function(n){ var out = []; for(var i0 = at + 1 - (n - 1); i0 <= at; i0++){ var w = period.slice(i0, i0 + n); if(i0 >= 0 && w.length === n && w.indexOf(b) > -1) out.push(w); } return out; };
+    var forms = ['why'].concat(wins(3).length ? ['rank3'] : [], wins(4).length ? ['rank4'] : [], !pB && a.pes && b.pes ? ['spec'] : []);
+    var form = r.pick(forms), rank = form === 'rank3' || form === 'rank4', tri = null, rankStep = null;
+    if(rank){
+      tri = r.pick(wins(form === 'rank3' ? 3 : 4));
+      var ord = function(list){ return list.map(function(e){ return e.s; }).join(' < '); };
+      var right = tri.slice().sort(function(x, y){ return x.ie - y.ie; }), smooth = tri.slice().sort(function(x, y){ return x.z - y.z; });
+      var permsOf = function(n){ if(n === 1) return [[0]]; var out = []; permsOf(n - 1).forEach(function(q){ for(var k = 0; k <= q.length; k++){ var c = q.slice(); c.splice(k, 0, n - 1); out.push(c); } }); return out; };
+      var perms = permsOf(tri.length).map(function(q){ return q.map(function(i){ return tri[i]; }); })
+        .filter(function(l){ return ord(l) !== ord(right) && ord(l) !== ord(smooth); });
+      var others = shuffle(r, perms).slice(0, 2);
+      var RQ = 'Rank ' + tri.map(function(e){ return e.n + ' (' + e.s + ')'; }).join(', ') + ' from lowest to highest first ionization energy.';
+      rankStep = choiceStep(r, 'rank', RQ, [ord(right), ord(smooth)].concat(others.map(ord)), ['Right: ' + right.map(function(e){ return e.s + ' ' + e.ie; }).join(', ') + ' kJ/mol. ' + b.s + ' breaks the rise across the period.',
+        'That is the simple trend; ' + b.s + ' (' + b.ie + ' kJ/mol) is lower than ' + a.s + ' (' + a.ie + ' kJ/mol).'].concat(others.map(function(){ return 'The data: ' + right.map(function(e){ return e.s + ' ' + e.ie; }).join(', ') + ' kJ/mol.'; })), '4.A');
+      Q = RQ;
+    }
+    if(form === 'spec'){
+      var sub = b.p + 'p', pa = a.pes.filter(function(x){ return x[0] === sub; })[0], pb2 = b.pes.filter(function(x){ return x[0] === sub; })[0];
+      Q = 'On their photoelectron spectra, ' + b.n + '’s ' + sub + ' peak (' + pb2[1] + ' MJ/mol) sits to the right of ' + a.n + '’s (' + pa[1] + ' MJ/mol), at a lower binding energy, although ' + b.s + ' has one more proton. Why?';
+    }
+    var whyLabel = rank ? 'Why is ' + b.s + '’s first ionization energy lower than ' + a.s + '’s?' : Q;
+    if(form === 'spec') good = good.replace('makes one easier to remove', 'makes one easier to remove, so that peak sits at a lower binding energy');
+    var steps = [choiceStep(r, 'why', whyLabel, [good,
       b.s + ' has a larger atomic radius than ' + a.s + ', because it is to the right of ' + a.s + ' in the period.',
       pB ? b.s + ' has a half-filled ' + b.p + 'p subshell, which is especially stable.' : a.s + ' has a completely filled ' + a.p + 'p subshell, which is especially stable.',
       b.s + ' has more protons, and more protons always lower the ionization energy.'], [
@@ -1536,7 +1708,9 @@
       'Radius falls across a period; ' + b.s + ' is smaller, not larger.',
       pB ? b.s + ' (' + b.p + 'p¹) is not half filled.' : 'A ' + a.p + 'p³ subshell is half filled, not completely filled. "Stability" alone does not earn the point; name the paired-electron repulsion.',
       'More protons raise the ionization energy; the dip happens despite the extra proton.'], '6.E')];
-    return { kind: 'trends', type: 'ie-dip', ctx: ctx.id, topic: ctx.topic, pair: [a.z, b.z], key: 'ie', answer: a.z, text: '<p>' + Q + '</p>', steps: steps, solution: [good] };
+    if(rankStep) steps.unshift(rankStep);
+    return { kind: 'trends', type: 'ie-dip', form: form, ctx: ctx.id, topic: ctx.topic, pair: [a.z, b.z], tri: tri ? tri.map(function(e){ return e.z; }) : null, key: 'ie', answer: a.z, text: '<p>' + Q + '</p>', steps: steps,
+      solution: (tri ? ['First ionization energies: ' + tri.map(function(e){ return e.s + ' ' + e.ie; }).join(', ') + ' kJ/mol.'] : []).concat([good]) };
   }
   function ionProblem(r, ctx, els, ions){
     var Z = {}; els.forEach(function(e){ Z[e.s] = e; });
@@ -1591,23 +1765,32 @@
     return { kind: 'trends', type: 'pes-id', ctx: ctx.id, topic: ctx.topic, el: el.z, answer: el.z, text: '<p>The photoelectron spectrum of a neutral gaseous atom is shown. Heights are proportional to the number of electrons.</p>', steps: steps,
       solution: ['Total electrons = ' + peaks.map(function(x){ return x[2]; }).join(' + ') + ' = ' + total + ', so the element is ' + el.n + ', ' + confHtml(el.conf) + '.', 'Peaks from left to right: ' + peaks.map(function(x){ return x[0] + ' (' + x[1] + ' MJ/mol, ' + x[2] + ')'; }).join(', ') + '.'] };
   }
+  /* Compare one inner (core) peak of two atoms (review fix 2026-12-19, depth): the 1s, 2p or 3s peak, of neighbours or
+     of atoms up to eight apart, as long as that subshell is a core subshell of both (so the "same distance, more
+     protons" reasoning holds; N → O's 2p, a valence peak, is the dip and never asked here). */
+  var CMP_SUBS = { '1s': { n: 1, inner: 0 }, '2p': { n: 2, inner: 2 }, '3s': { n: 3, inner: 10 } };
+  function cmpPool(els, sub){ return pesPool(els).filter(function(e){ return e.z < 36 && mainGroup(e) && e.g !== 18 && outerShell(e) > CMP_SUBS[sub].n && e.pes.some(function(x){ return x[0] === sub; }); }); }
+  function peakOf(e, sub){ return e.pes.filter(function(x){ return x[0] === sub; })[0][1]; }
   function pesCmpProblem(r, ctx, els){
-    var pool = pesPool(els).filter(function(e){ return e.z < 36 && mainGroup(e) && e.g !== 18; }), Z = byZ(els), a = r.pick(pool), b = Z[a.z + 1];
-    var ab = r() < 0.5 ? [a, b] : [b, a];
-    var Q = 'Compare the 1s peaks of ' + ab[0].n + ' (' + ab[0].s + ') and ' + ab[1].n + ' (' + ab[1].s + '). Which atom’s 1s electrons have the higher binding energy?';
-    var good = 'The 1s electrons of both atoms are in the first shell with no electrons between them and the nucleus, so they are at about the same distance. ' + b.s + ' has one more proton (' + b.z + ' vs ' + a.z + '), so by Coulomb’s law it attracts them more strongly and its 1s peak is at a higher binding energy (' + b.pes[0][1] + ' vs ' + a.pes[0][1] + ' MJ/mol).';
+    var sub = r.pick(Object.keys(CMP_SUBS)), S0 = CMP_SUBS[sub], pool = cmpPool(els, sub), a = r.pick(pool);
+    var ups = pool.filter(function(e){ return e.z > a.z && e.z - a.z <= 8; });
+    if(!ups.length) return pesCmpProblem(r, ctx, els);
+    var b = r.pick(ups), ab = r() < 0.5 ? [a, b] : [b, a], dz = b.z - a.z, Ea = peakOf(a, sub), Eb = peakOf(b, sub);
+    var Q = 'Compare the ' + sub + ' peaks of ' + ab[0].n + ' (' + ab[0].s + ') and ' + ab[1].n + ' (' + ab[1].s + '). Which atom’s ' + sub + ' electrons have the higher binding energy?';
+    var more = dz === 1 ? 'one more proton' : dz + ' more protons';
+    var good = 'The ' + sub + ' electrons are inner (core) electrons in both atoms, in shell ' + S0.n + (S0.inner ? ', shielded by the same ' + S0.inner + ' electrons closer in' : ' with no electrons between them and the nucleus') + ', so they are at about the same distance. ' + b.s + ' has ' + more + ' (' + b.z + ' vs ' + a.z + '), so by Coulomb’s law it attracts them more strongly and its ' + sub + ' peak is at a higher binding energy (' + Eb + ' vs ' + Ea + ' MJ/mol).';
     var steps = [
-      choiceStep(r, 'pick', Q, [b.n + ' (' + b.s + ')', a.n + ' (' + a.s + ')'], ['Right: ' + b.s + ' 1s at ' + b.pes[0][1] + ' MJ/mol, ' + a.s + ' at ' + a.pes[0][1] + '.', 'Not this one: ' + a.s + ' 1s at ' + a.pes[0][1] + ' MJ/mol, ' + b.s + ' at ' + b.pes[0][1] + '.'], '5.D'),
+      choiceStep(r, 'pick', Q, [b.n + ' (' + b.s + ')', a.n + ' (' + a.s + ')'], ['Right: ' + b.s + ' ' + sub + ' at ' + Eb + ' MJ/mol, ' + a.s + ' at ' + Ea + '.', 'Not this one: ' + a.s + ' ' + sub + ' at ' + Ea + ' MJ/mol, ' + b.s + ' at ' + Eb + '.'], '5.D'),
       choiceStep(r, 'why', 'Which explanation earns the point?', [good,
-        b.s + ' has one more electron, and the extra electron repels the 1s electrons, so they are harder to remove.',
-        b.s + ' has more shells than ' + a.s + ', so its 1s electrons are better shielded.',
-        b.s + '’s 1s peak is taller, so its 1s electrons are held more tightly.'], [
-        'Earns the point: same distance, more protons, both atoms named.',
-        'Repulsion from an added outer electron would make electrons easier to remove, not harder; the cause is the extra proton.',
-        'Neighbors in a period have the same shells, and nothing shields a 1s electron.',
-        'Height counts electrons (2 for every 1s peak); position shows the energy.'], '6.E')
+        b.s + ' has more electrons, and the extra electrons repel the ' + sub + ' electrons, so they are harder to remove.',
+        b.s + (outerShell(b) > outerShell(a) ? ' has more shells than ' + a.s + ', so its ' + sub + ' electrons are better shielded.' : ' has more outer electrons than ' + a.s + ', and they shield its ' + sub + ' electrons.'),
+        b.s + '’s ' + sub + ' peak is taller, so its ' + sub + ' electrons are held more tightly.'], [
+        'Earns the point: same distance and shielding, more protons, both atoms named.',
+        'Repulsion from added electrons would make electrons easier to remove, not harder; the cause is the extra protons.',
+        'Electrons farther out barely shield an inner electron; the shielding of the ' + sub + ' electrons is the same in both atoms.',
+        'Height counts electrons (' + (sub === '2p' ? 6 : 2) + ' for every ' + sub + ' peak); position shows the energy.'], '6.E')
     ];
-    return { kind: 'trends', type: 'pes-cmp', ctx: ctx.id, topic: ctx.topic, pair: [ab[0].z, ab[1].z], answer: b.z, text: '<p>' + Q + '</p>', steps: steps, solution: [good] };
+    return { kind: 'trends', type: 'pes-cmp', sub: sub, ctx: ctx.id, topic: ctx.topic, pair: [ab[0].z, ab[1].z], answer: b.z, text: '<p>' + Q + '</p>', steps: steps, solution: [good] };
   }
   function generate(r, ctx, els, ions){
     if(ctx.kind === 'ie-dip') return dipProblem(r, ctx, els);
@@ -1618,7 +1801,8 @@
   }
   M.trends = { PROP: PROP, parseConf: parseConf, confHtml: confHtml, electrons: electrons, outerShell: outerShell, coreCount: coreCount, valence: valence,
     zeffRough: zeffRough, mainGroup: mainGroup, value: value, ruleSays: ruleSays, relation: relation, pull: pull, why: why,
-    pesSvg: pesSvg, shellSvg: shellSvg, pairPool: pairPool, DIPS: DIPS, generate: generate };
+    pesSvg: pesSvg, shellSvg: shellSvg, pairPool: pairPool, DIPS: DIPS, generate: generate,
+    ionConf: ionConf, drawnValue: drawnValue, valText: valText, exploreCause: exploreCause, specCompare: specCompare };
 })();
 
 
