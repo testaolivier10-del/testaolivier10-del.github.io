@@ -555,8 +555,11 @@ function render(row, env) {
     // Only ever a page on this site, whatever the row says.
     url: withRef(siteUrl(env) + sitePath(row.url), 'email'),
     cta: 'Pick up where you left off',
-    footer: 'You turned these on in your LevlPrep settings. They only arrive when you actually have work waiting, and they stop by themselves if you stop studying.' +
-      `<br><br><a href="${esc(unsub)}" style="color:#526C66;">Stop sending these</a> &mdash; no sign-in needed.` +
+    footer: (row.source === 'default'
+      ? 'You get these because you have a LevlPrep account.'
+      : 'You turned these on in your LevlPrep settings.') +
+      ' They come only after a few days away, at most once a week, and stop by themselves after three.' +
+      `<br><br><a href="${esc(unsub)}" style="color:#526C66;">Stop sending these</a>. No sign-in needed.` +
       postalLine(),
   });
 }
@@ -759,10 +762,23 @@ async function runEmailReminders(env, now = Date.now()) {
   if (!res.ok) return { error: `read failed: ${res.status}` };
 
   const due = await res.json();
-  let sent = 0, dropped = 0, stopped = 0, failed = 0, config = null;
+  let sent = 0, dropped = 0, stopped = 0, failed = 0, config = null, skipped = 0;
+  const { inClass, trialMailed } = await reminderSkips(env, due, now);
 
   for (const row of due) {
     const where = `email_reminders?user_id=eq.${encodeURIComponent(row.user_id)}`;
+    const hold = holdFor(row, { inClass, trialMailed });
+    if (hold) {
+      // A class student's default reminder never sends (their teacher sets the work); a reminder due within a day
+      // of the trial email waits a day, so the two never land together (owner 2026-12-19).
+      await sb(env, where, {
+        method: 'PATCH',
+        headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify({ next_send_at: hold === 'class' ? null : new Date(now + ONE_DAY_MS).toISOString() }),
+      });
+      skipped++;
+      continue;
+    }
     let result;
     try {
       result = await send(row, env);
@@ -794,7 +810,7 @@ async function runEmailReminders(env, now = Date.now()) {
       patch.next_send_at = null;
       stopped++;
     } else {
-      patch.next_send_at = nextDailySend(row.next_send_at, now);
+      patch.next_send_at = nextWeeklySend(row.next_send_at, now);
     }
 
     await sb(env, where, {
@@ -805,7 +821,68 @@ async function runEmailReminders(env, now = Date.now()) {
     sent++;
   }
 
-  return { due: due.length, sent, dropped, stopped, failed, ...(config ? { config } : {}) };
+  return { due: due.length, sent, dropped, stopped, failed, skipped, ...(config ? { config } : {}) };
+}
+
+/* Email reminders go weekly after the first (owner 2026-12-19): the scheduled time plus a week, skipping ahead whole
+   weeks if the row fell behind. */
+const ONE_WEEK_MS = 7 * ONE_DAY_MS;
+function nextWeeklySend(scheduledIso, now) {
+  const at = Date.parse(scheduledIso);
+  if (!Number.isFinite(at)) return new Date(now + ONE_WEEK_MS).toISOString();
+  let t = at + ONE_WEEK_MS;
+  if (t <= now) t += Math.ceil((now - t + 1) / ONE_WEEK_MS) * ONE_WEEK_MS;
+  return new Date(t).toISOString();
+}
+
+/* Why a due row should not send now: 'class' (a default row of a student in a teacher's class), 'trial' (the trial
+   email went out in the last 20 hours), or null. */
+function holdFor(row, { inClass, trialMailed }) {
+  if (row.source === 'default' && inClass.has(row.user_id)) return 'class';
+  if (trialMailed.has(row.user_id)) return 'trial';
+  return null;
+}
+
+async function reminderSkips(env, rows, now) {
+  const inClass = new Set(), trialMailed = new Set();
+  const ids = [...new Set(rows.map((r) => r.user_id))];
+  if (!ids.length) return { inClass, trialMailed };
+  const list = ids.map(encodeURIComponent).join(',');
+  try {
+    const c = await sb(env, `class_members?student_id=in.(${list})&select=student_id`, { method: 'GET' });
+    if (c.ok) (await c.json()).forEach((r) => inClass.add(r.student_id));
+    const since = new Date(now - 20 * 3600000).toISOString();
+    const t = await sb(env, `premium_trials?user_id=in.(${list})&ending_emailed_at=gte.${since}&select=user_id`, { method: 'GET' });
+    if (t.ok) (await t.json()).forEach((r) => trialMailed.add(r.user_id));
+  } catch { /* a failed check sends as before */ }
+  return { inClass, trialMailed };
+}
+
+/* The one email before the 3-day Premium trial ends (src/premium.js runTrialEnding decides who and when). It sells
+   something, so it carries the same one-click way out as the reminders (it also stops them). */
+async function sendTrialEndingEmail(env, { to, unsubToken, title, body, url, cta }) {
+  const unsub = `${apiUrl(env)}/api/unsubscribe?t=${encodeURIComponent(unsubToken)}`;
+  const res = await timedFetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: env.REMINDER_FROM || 'LevlPrep <reminders@levlprep.com>',
+      to: [to],
+      subject: title,
+      html: fill({
+        title, body, url: withRef(url, 'trial-email'), cta,
+        footer: 'You’re getting this once, because your free Premium trial is ending. Nothing is charged: when it ends you go back to the free plan.' +
+          `<br><br><a href="${esc(unsub)}" style="color:#526C66;">Stop LevlPrep emails</a>. No sign-in needed.` +
+          postalLine(),
+      }),
+      headers: {
+        'List-Unsubscribe': `<${unsub}>`,
+        'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+      },
+    }),
+  });
+  const outcome = await resendOutcome(res);
+  return { ok: outcome === 'ok', gone: outcome === 'gone', config: outcome === 'config', status: res.status };
 }
 
 /* Shared by both channels: back off an hour, and after MAX_FAILURES in a
@@ -991,6 +1068,7 @@ async function runReminders(env, now = Date.now()) {
 
    The cron (bottom of this file) sends the one "your pass ends soon" email
    and, hourly, reconciles against Polar's own order and dispute records. */
+
 
 
 
@@ -1812,7 +1890,7 @@ function endsOnText(iso) {
    ENDING_NOTICE_DAYS and has not had it yet. */
 /* Invite rewards (docs/invites.md) carry an order id only so a reward is
    paid once; nobody bought them, so the "a pass you bought" notice skips them. */
-const GIFT_PASSES = new Set(['referral', 'referral-welcome']);
+const GIFT_PASSES = new Set(['referral', 'referral-welcome', 'trial']);
 
 function passesEnding(rows, now) {
   const latest = new Map();
@@ -1889,6 +1967,93 @@ async function runPassEnding(env, now = Date.now()) {
     });
   }
   return { due: due.length, sent, noEmail, dropped, failed };
+}
+
+/* The 3-day Premium trial (owner 2026-12-19, docs/trial.md): one email about a day before it ends, with what the
+   student used (premium_trials.use, counted by the score card) and one button. Not sent to anyone who already
+   bought, or who asked for no email. Pure parts are exported for the tests. */
+const TRIAL_NOTICE_HOURS = 26;
+function trialTop(use) {
+  let best = null;
+  for (const [course, n] of Object.entries(use || {})) {
+    if (COURSE_NAMES[course] && Number(n) > 0 && (!best || Number(n) > best.n)) best = { course, n: Number(n) };
+  }
+  return best;
+}
+function trialMessage(row, now, base = SITE) {
+  const left = Date.parse(row.ends_at) - now;
+  const when = left <= 14 * 3600000 ? 'today' : 'tomorrow';
+  const top = trialTop(row.use);
+  if (top) {
+    return {
+      title: `Your free Premium ends ${when}`,
+      body: `You answered ${top.n} ${top.n === 1 ? 'question' : 'questions'} in ${COURSE_NAMES[top.course]} during your trial. ` +
+        'Keep Premium for unlimited questions, every exam and every lesson. Or go back to the free plan, with 15 questions a day.',
+      url: `${base}/premium.html?course=${encodeURIComponent(urlCourse(top.course))}`,
+      cta: 'Keep Premium',
+    };
+  }
+  return {
+    title: `Your free Premium ends ${when}`,
+    body: `Unlimited questions, every exam and every lesson are yours until it ends. After that you keep studying free, with 15 questions a day.`,
+    url: `${base}/premium.html`,
+    cta: 'See Premium',
+  };
+}
+
+async function runTrialEnding(env, now = Date.now()) {
+  if (!env.RESEND_API_KEY || !env.SUPABASE_URL || !env.SUPABASE_SERVICE_KEY) {
+    return { skipped: 'no email provider configured' };
+  }
+  const soon = new Date(now + TRIAL_NOTICE_HOURS * 3600000).toISOString();
+  const after = new Date(now + 3600000).toISOString();
+  const res = await sb(env,
+    `premium_trials?select=id,user_id,ends_at,use,unsub_token&ending_emailed_at=is.null&user_id=not.is.null` +
+    `&ends_at=gt.${after}&ends_at=lte.${soon}&order=ends_at.asc&limit=${EMAIL_BATCH}`);
+  if (!res.ok) return { error: `read failed: ${res.status}` };
+  const rows = await res.json();
+  if (!rows.length) return { due: 0 };
+
+  const ids = rows.map((r) => encodeURIComponent(r.user_id)).join(',');
+  const skip = new Set();
+  const [out, paid] = await Promise.all([
+    sb(env, `email_optout?select=user_id&user_id=in.(${ids})`),
+    sb(env, `premium_passes?select=user_id&user_id=in.(${ids})&amount_cents=gt.0&refunded_at=is.null&expires_at=gt.${new Date(now).toISOString()}`),
+  ]);
+  if (!out.ok || !paid.ok) return { error: 'read failed: skips' };
+  (await out.json()).forEach((r) => skip.add(r.user_id));
+  (await paid.json()).forEach((r) => skip.add(r.user_id));
+
+  let sent = 0, skipped = 0, noEmail = 0, dropped = 0, failed = 0;
+  for (const row of rows) {
+    try {
+      if (skip.has(row.user_id)) {
+        skipped++;
+      } else {
+        const email = await userEmail(env, row.user_id);
+        if (!email) {
+          noEmail++;
+        } else {
+          const msg = trialMessage(row, now, siteUrl(env));
+          const result = await sendTrialEndingEmail(env, { to: email, unsubToken: row.unsub_token, ...msg });
+          if (result.config) { failed++; break; }
+          if (!result.ok && !result.gone) { failed++; continue; }
+          if (result.ok) sent++; else dropped++;
+        }
+      }
+    } catch (err) {
+      console.log('trial ending: failed', row.id, String(err));
+      failed++;
+      continue;
+    }
+    // Once per trial, whatever happened (a skip or a dead address is not retried).
+    await sb(env, `premium_trials?id=eq.${encodeURIComponent(row.id)}&ending_emailed_at=is.null`, {
+      method: 'PATCH',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({ ending_emailed_at: new Date(now).toISOString() }),
+    });
+  }
+  return { due: rows.length, sent, skipped, noEmail, dropped, failed };
 }
 
 /* Reconciliation. The webhook is the normal path; this is the safety net for
@@ -6385,6 +6550,7 @@ export default {
       runReminders(env).then((r) => console.log('push reminders', JSON.stringify(r))),
       runEmailReminders(env).then((r) => console.log('email reminders', JSON.stringify(r))),
       runPassEnding(env).then((r) => console.log('pass ending', JSON.stringify(r))),
+      runTrialEnding(env).then((r) => console.log('trial ending', JSON.stringify(r))),
       runClassEnding(env).then((r) => console.log('class ending', JSON.stringify(r))),
     ];
     if (new Date(event?.scheduledTime || Date.now()).getUTCMinutes() < 15) {

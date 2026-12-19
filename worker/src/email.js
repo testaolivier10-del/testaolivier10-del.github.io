@@ -30,7 +30,7 @@
    edited as a file rather than as a string in a Worker. Inlined here at deploy
    time by whoever pastes this in — kept minimal and in one place so the two
    cannot drift far. */
-import { sb, timedFetch, MAX_UNANSWERED, EMAIL_BATCH, MAX_FAILURES, RETRY_AFTER_MS, nextDailySend } from './store.js';
+import { sb, timedFetch, MAX_UNANSWERED, EMAIL_BATCH, MAX_FAILURES, RETRY_AFTER_MS, ONE_DAY_MS } from './store.js';
 import { apiUrl, siteUrl, sitePath } from './config.js';
 
 const TEMPLATE = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{TITLE}}</title></head><body style="margin:0;padding:0;background:#F3F6F4;"><div style="display:none;max-height:0;overflow:hidden;opacity:0;">{{BODY}}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3F6F4;padding:32px 16px;"><tr><td align="center"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:460px;background:#FFFFFF;border-radius:16px;padding:32px 28px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;"><tr><td style="font-size:13px;font-weight:700;color:#127264;letter-spacing:.04em;text-transform:uppercase;padding-bottom:14px;">LevlPrep</td></tr><tr><td style="font-size:21px;font-weight:800;color:#17241F;line-height:1.3;padding-bottom:8px;">{{TITLE}}</td></tr><tr><td style="font-size:15px;font-weight:400;color:#526C66;line-height:1.55;padding-bottom:24px;">{{BODY}}</td></tr><tr><td style="padding-bottom:26px;"><a href="{{URL}}" style="display:inline-block;background:#127264;color:#FFFFFF;font-size:15px;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:12px;">{{CTA}}</a></td></tr><tr><td style="font-size:12px;font-weight:400;color:#8A9A95;line-height:1.6;border-top:1px solid #E4ECE8;padding-top:18px;">{{FOOTER}}</td></tr></table></td></tr></table></body></html>`;
@@ -88,8 +88,11 @@ export function render(row, env) {
     // Only ever a page on this site, whatever the row says.
     url: withRef(siteUrl(env) + sitePath(row.url), 'email'),
     cta: 'Pick up where you left off',
-    footer: 'You turned these on in your LevlPrep settings. They only arrive when you actually have work waiting, and they stop by themselves if you stop studying.' +
-      `<br><br><a href="${esc(unsub)}" style="color:#526C66;">Stop sending these</a> &mdash; no sign-in needed.` +
+    footer: (row.source === 'default'
+      ? 'You get these because you have a LevlPrep account.'
+      : 'You turned these on in your LevlPrep settings.') +
+      ' They come only after a few days away, at most once a week, and stop by themselves after three.' +
+      `<br><br><a href="${esc(unsub)}" style="color:#526C66;">Stop sending these</a>. No sign-in needed.` +
       postalLine(),
   });
 }
@@ -292,10 +295,23 @@ export async function runEmailReminders(env, now = Date.now()) {
   if (!res.ok) return { error: `read failed: ${res.status}` };
 
   const due = await res.json();
-  let sent = 0, dropped = 0, stopped = 0, failed = 0, config = null;
+  let sent = 0, dropped = 0, stopped = 0, failed = 0, config = null, skipped = 0;
+  const { inClass, trialMailed } = await reminderSkips(env, due, now);
 
   for (const row of due) {
     const where = `email_reminders?user_id=eq.${encodeURIComponent(row.user_id)}`;
+    const hold = holdFor(row, { inClass, trialMailed });
+    if (hold) {
+      // A class student's default reminder never sends (their teacher sets the work); a reminder due within a day
+      // of the trial email waits a day, so the two never land together (owner 2026-12-19).
+      await sb(env, where, {
+        method: 'PATCH',
+        headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify({ next_send_at: hold === 'class' ? null : new Date(now + ONE_DAY_MS).toISOString() }),
+      });
+      skipped++;
+      continue;
+    }
     let result;
     try {
       result = await send(row, env);
@@ -327,7 +343,7 @@ export async function runEmailReminders(env, now = Date.now()) {
       patch.next_send_at = null;
       stopped++;
     } else {
-      patch.next_send_at = nextDailySend(row.next_send_at, now);
+      patch.next_send_at = nextWeeklySend(row.next_send_at, now);
     }
 
     await sb(env, where, {
@@ -338,7 +354,68 @@ export async function runEmailReminders(env, now = Date.now()) {
     sent++;
   }
 
-  return { due: due.length, sent, dropped, stopped, failed, ...(config ? { config } : {}) };
+  return { due: due.length, sent, dropped, stopped, failed, skipped, ...(config ? { config } : {}) };
+}
+
+/* Email reminders go weekly after the first (owner 2026-12-19): the scheduled time plus a week, skipping ahead whole
+   weeks if the row fell behind. */
+export const ONE_WEEK_MS = 7 * ONE_DAY_MS;
+export function nextWeeklySend(scheduledIso, now) {
+  const at = Date.parse(scheduledIso);
+  if (!Number.isFinite(at)) return new Date(now + ONE_WEEK_MS).toISOString();
+  let t = at + ONE_WEEK_MS;
+  if (t <= now) t += Math.ceil((now - t + 1) / ONE_WEEK_MS) * ONE_WEEK_MS;
+  return new Date(t).toISOString();
+}
+
+/* Why a due row should not send now: 'class' (a default row of a student in a teacher's class), 'trial' (the trial
+   email went out in the last 20 hours), or null. */
+export function holdFor(row, { inClass, trialMailed }) {
+  if (row.source === 'default' && inClass.has(row.user_id)) return 'class';
+  if (trialMailed.has(row.user_id)) return 'trial';
+  return null;
+}
+
+async function reminderSkips(env, rows, now) {
+  const inClass = new Set(), trialMailed = new Set();
+  const ids = [...new Set(rows.map((r) => r.user_id))];
+  if (!ids.length) return { inClass, trialMailed };
+  const list = ids.map(encodeURIComponent).join(',');
+  try {
+    const c = await sb(env, `class_members?student_id=in.(${list})&select=student_id`, { method: 'GET' });
+    if (c.ok) (await c.json()).forEach((r) => inClass.add(r.student_id));
+    const since = new Date(now - 20 * 3600000).toISOString();
+    const t = await sb(env, `premium_trials?user_id=in.(${list})&ending_emailed_at=gte.${since}&select=user_id`, { method: 'GET' });
+    if (t.ok) (await t.json()).forEach((r) => trialMailed.add(r.user_id));
+  } catch { /* a failed check sends as before */ }
+  return { inClass, trialMailed };
+}
+
+/* The one email before the 3-day Premium trial ends (src/premium.js runTrialEnding decides who and when). It sells
+   something, so it carries the same one-click way out as the reminders (it also stops them). */
+export async function sendTrialEndingEmail(env, { to, unsubToken, title, body, url, cta }) {
+  const unsub = `${apiUrl(env)}/api/unsubscribe?t=${encodeURIComponent(unsubToken)}`;
+  const res = await timedFetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: env.REMINDER_FROM || 'LevlPrep <reminders@levlprep.com>',
+      to: [to],
+      subject: title,
+      html: fill({
+        title, body, url: withRef(url, 'trial-email'), cta,
+        footer: 'You’re getting this once, because your free Premium trial is ending. Nothing is charged: when it ends you go back to the free plan.' +
+          `<br><br><a href="${esc(unsub)}" style="color:#526C66;">Stop LevlPrep emails</a>. No sign-in needed.` +
+          postalLine(),
+      }),
+      headers: {
+        'List-Unsubscribe': `<${unsub}>`,
+        'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+      },
+    }),
+  });
+  const outcome = await resendOutcome(res);
+  return { ok: outcome === 'ok', gone: outcome === 'gone', config: outcome === 'config', status: res.status };
 }
 
 /* Shared by both channels: back off an hour, and after MAX_FAILURES in a

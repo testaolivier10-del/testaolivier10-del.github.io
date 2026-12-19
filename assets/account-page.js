@@ -66,6 +66,7 @@
     if (row.pass === 'guarantee') return 'Pass-or-extend extension';
     if (row.pass === 'referral') return 'Invite reward';
     if (row.pass === 'referral-welcome') return 'Welcome gift from a friend';
+    if (row.pass === 'trial') return '3-day free trial';
     var c = P && P.COURSES[row.course];
     var hit = c && (c.passes || []).filter(function (p) { return p.id === row.pass; })[0];
     return hit ? hit.label : row.pass;
@@ -198,9 +199,15 @@
   }
   function renderCourses() {
     var now = Date.now();
+    // The 3-day trial is one pass per course (owner 2026-12-19): shown as one card, not sixteen.
+    var trialEnd = 0;
     var live = COURSE_ORDER.map(function (course) {
       var mine = rows.filter(function (r) { return r.course === course && !r.refunded_at && Date.parse(r.expires_at) > now; });
       if (!mine.length) return null;
+      if (mine.every(function (r) { return r.pass === 'trial'; })) {
+        trialEnd = Math.max(trialEnd, Date.parse(mine[0].expires_at));
+        return null;
+      }
       var start = mine.reduce(function (m, r) { return Math.min(m, Date.parse(r.starts_at)); }, Infinity);
       var end = mine.reduce(function (m, r) { return Math.max(m, Date.parse(r.expires_at)); }, 0);
       var forever = mine.some(isLongGrant), paid = mine.some(isPurchase);
@@ -211,6 +218,11 @@
         '<div><b>' + esc(courseName(course)) + '</b><small>' + esc(sub) + '</small>' + (forever ? '' : '<div class="ac-trk" aria-hidden="true"><i style="width:' + used + '%"></i></div>') + '</div>' +
         '<div class="ac-go"><a class="ac-gold" href="' + (PATH[course] || '/') + '">Open</a>' + (forever ? '' : '<button type="button" class="ac-ghost" data-buy="' + esc(course) + '">Add time</button>') + '</div></div>';
     }).filter(Boolean);
+    if (trialEnd) {
+      var tl = Math.max(1, Math.ceil((trialEnd - now) / DAY_MS)), tk = mostStudied();
+      live.unshift('<div class="ac-free"><div><b>Premium free trial</b><small>Every course · ' + tl + (tl === 1 ? ' day' : ' days') + ' left</small></div>' +
+        '<button type="button" class="ac-cta" data-buy="' + esc(tk) + '">Keep Premium</button></div>');
+    }
     if (live.length) { $('acctCourses').innerHTML = live.join(''); return; }
     var k = mostStudied(), c = P && P.COURSES[k];
     $('acctCourses').innerHTML = '<div class="ac-free"><b>Free plan</b>' +
@@ -221,7 +233,7 @@
   function renderOrders() {
     var now = Date.now();
     var usedRefund = rows.some(function (r) { return isPurchase(r) && r.refunded_at; });
-    var list = rows;
+    var list = rows.filter(function (r) { return r.pass !== 'trial'; });
     $('acctNoOrders').hidden = list.length > 0;
     $('acctOrders').innerHTML = list.map(function (r) {
       var start = Date.parse(r.starts_at), end = Date.parse(r.expires_at);

@@ -332,8 +332,30 @@ test('only an account made in the last few minutes is noted, and only once', () 
   assert.equal(JSON.parse(b.localStorage.getItem('levlprep_reminder_signup')).asked, true);
 });
 
+test('a new account gets reminder emails on by default, three days out, with no question', async () => {
+  const { b, R } = fresh();
+  const user = { id: 'new', created_at: new Date(b.now() - 60000).toISOString() };
+  const calls = signedIn(b, user);
+  R._noteAccount(user);
+  const made = [];
+  b.document.body = { appendChild(el){ made.push(el); } };
+  assert.equal(R._askAfterSignup(0), false);
+  assert.equal(made.length, 0);                          // nothing drawn
+  await new Promise((r) => setTimeout(r, 0));
+  const save = calls.filter((c) => c[0] === 'save_email_reminder')[0];
+  assert.ok(save, 'saved');
+  assert.equal(save[1].p_source, 'default');
+  // Never a row with no send time (the bug that meant nobody was ever emailed): about three days from now.
+  const at = Date.parse(save[1].p_next_send_at);
+  assert.ok(at > b.now() + 2 * 86400000 && at < b.now() + 4 * 86400000);
+  assert.ok(save[1].p_title && save[1].p_body);
+  assert.equal(R._askAfterSignup(0), false);             // once
+});
+
 test('the question after a new account is asked once and does not spend the three asks', () => {
   const { b, R } = fresh();
+  // UK and EU time zones keep the question instead of the default (owner 2026-12-19).
+  R._setTimeZone('Europe/London');
   const user = { id: 'new', created_at: new Date(b.now() - 60000).toISOString() };
   signedIn(b, user);
   R._noteAccount(user);

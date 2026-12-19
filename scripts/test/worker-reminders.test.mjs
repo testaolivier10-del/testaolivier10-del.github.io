@@ -123,7 +123,8 @@ test('the next daily send is the scheduled time plus a day, not now plus a day',
   const rows = [emailRow({ next_send_at: scheduled })];
   world('email_reminders', rows, 200, { id: 'e1' });
   await runEmailReminders(EMAIL_ENV, NOW);
-  assert.equal(rows[0].next_send_at, iso(Date.parse(scheduled) + DAY));
+  // Email goes weekly after the first (owner 2026-12-19); push stays daily.
+  assert.equal(rows[0].next_send_at, iso(Date.parse(scheduled) + 7 * DAY));
   assert.equal(rows[0].unanswered, 1);
 });
 

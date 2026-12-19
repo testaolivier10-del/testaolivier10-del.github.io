@@ -515,7 +515,7 @@
       var btn = this;
       btn.disabled = true;
       btn.textContent = 'Just a moment…';
-      (email ? enableEmail(DEFAULT_HOUR) : enable(DEFAULT_HOUR)).then(function (res) {
+      (email ? enableEmail(DEFAULT_HOUR, { source: 'chosen' }) : enable(DEFAULT_HOUR)).then(function (res) {
         if (res.ok) {
           btn.textContent = email ? 'Done. Check your inbox when work is due' : 'Done — see you at ' + hourLabel(DEFAULT_HOUR);
           setTimeout(function () { close(false); }, 2200);
@@ -551,6 +551,15 @@
      a later one, for up to two days (docs/reminders.md). */
   var SIGNUP_FRESH_MS = 15 * 60000, SIGNUP_KEEP_MS = 2 * 86400000;
 
+  /* Same test as defaultsOn's twin in assets/account.js (the sign-in dialog's line). */
+  var TZ_FOR_TEST = null;
+  function defaultsOn() {
+    try {
+      var tz = TZ_FOR_TEST || Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      return !/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(tz);
+    } catch (e) { return true; }
+  }
+
   function busy() {
     return !!document.querySelector('.levl-prompt, .auth-modal-overlay.open, iframe[src*="polar.sh"], .polar-loader-spinner');
   }
@@ -574,6 +583,17 @@
     if (busy()) {
       if ((tries || 0) < 6) setTimeout(function () { askAfterSignup((tries || 0) + 1); }, 5000);
       return false;                                     // still pending: the next page tries again
+    }
+    // On by default for a new account (owner 2026-12-19), said once in the sign-in dialog; off in Settings or
+    // with the link in every email. Not in the UK or EU, and not for a class or teacher account made on those
+    // pages (the Worker also skips default rows of class members). Those still get the old question.
+    if (defaultsOn() && !/\/(teach|class|join)/.test(location.pathname) && !/[?&](code|class|join)=/.test(location.search)) {
+      p.asked = true;
+      write(SIGNUP_KEY, p);
+      enableEmail(DEFAULT_HOUR, { source: 'default' }).then(function (r) {
+        if (window.LevlAnalytics) window.LevlAnalytics.event('reminders-default-on', { ok: !!(r && r.ok) });
+      });
+      return false;
     }
     p.asked = true;
     write(SIGNUP_KEY, p);
@@ -609,18 +629,46 @@
     return { on: !!(s && s.email) };
   }
 
-  function enableEmail(hour) {
+  /* Email waits until the student has been away about three days (owner 2026-12-19): every visit pushes it out
+     again (scanCourses reschedules once a day), so it only ever arrives after three quiet days. The Worker then
+     sends at most one a week and stops after three with no visit (worker/src/email.js). Before this, a reminder
+     with nothing due was saved with no send time at all, so a student who never came back was never emailed. */
+  var EMAIL_AWAY_DAYS = 3;
+  function emailSendAt(hour) {
+    var d = new Date(Date.now() + EMAIL_AWAY_DAYS * 86400000);
+    d.setHours(hour, 0, 0, 0);
+    return d;
+  }
+
+  /* The sentence when nothing is due: the course this browser studied most recently, honestly worded. */
+  function comeBackText() {
+    var state = read(STATE_KEY, {});
+    var last = Object.keys(state).map(function (k) { return state[k]; })
+      .filter(function (x) { return x && x.label; })
+      .sort(function (a, b) { return (b.at || 0) - (a.at || 0); })[0];
+    if (last) return { title: 'Ready when you are', body: last.label + ': pick up where you left off.', url: last.url || '/' };
+    var course = document.body && document.body.getAttribute ? document.body.getAttribute('data-course') : null;
+    var hit = course && REMINDER_COURSES.filter(function (c) { return c.key === course; })[0];
+    if (hit) return { title: 'Ready when you are', body: hit.name + ': pick up where you left off.', url: hit.path };
+    return { title: 'Ready when you are', body: 'Your courses are where you left them.', url: '/' };
+  }
+
+  /* opts.source: 'default' (on for a new account) or 'chosen' (the student turned it on). Only a choice clears an
+     earlier unsubscribe; a page refreshing the sentence never brings back an address that left. */
+  function enableEmail(hour, opts) {
     if (!emailAvailable()) return Promise.resolve({ ok: false, reason: 'signed-out' });
+    opts = opts || {};
     var account = window.StudyHubAccount;
-    var text = compose();
+    var text = compose() || comeBackText();
     var when = settings().hour;
     if (typeof hour === 'number') when = hour;
 
     return account.rpc('save_email_reminder', {
-      p_next_send_at: text ? nextSendAt(when).toISOString() : null,
-      p_title: text ? text.title : '',
-      p_body: text ? text.body : '',
-      p_url: text ? text.url : '/',
+      p_next_send_at: emailSendAt(when).toISOString(),
+      p_title: text.title,
+      p_body: text.body,
+      p_url: text.url,
+      p_source: opts.source || null,
     }).then(function (ok) {
       if (!ok) return { ok: false, reason: 'failed' };
       write(ENABLED_KEY, { hour: when, subscribed: settings().subscribed, email: true });
@@ -641,6 +689,7 @@
     supported: supported,
     emailAvailable: emailAvailable,
     emailSettings: emailSettings,
+    defaultsOn: defaultsOn,
     enableEmail: enableEmail,
     disableEmail: disableEmail,
     settings: settings,
@@ -662,6 +711,7 @@
     _askAfterSignup: askAfterSignup,
     _setCourses: function (list) { REMINDER_COURSES = list; },
     _nextSendAt: nextSendAt,
+    _setTimeZone: function (tz) { TZ_FOR_TEST = tz; },
     _setKeys: function (vapid, endpoint) { VAPID_PUBLIC_KEY = vapid; ENDPOINT = endpoint; },
   };
 

@@ -23,7 +23,8 @@
 
 import { umamiServerEvent, isOwnerEmail, isSource } from './umami.js';
 import { sb, sha256Hex, timedFetch, EMAIL_BATCH } from './store.js';
-import { sendPassEndingEmail } from './email.js';
+import { sendPassEndingEmail, sendTrialEndingEmail } from './email.js';
+import { siteUrl } from './config.js';
 import { isClassOrder, classPaid, classRefund } from './class-premium.js';
 
 /* Must match `passes[].id` in assets/premium.js (scripts/test checks it), and
@@ -842,7 +843,7 @@ export function endsOnText(iso) {
    ENDING_NOTICE_DAYS and has not had it yet. */
 /* Invite rewards (docs/invites.md) carry an order id only so a reward is
    paid once; nobody bought them, so the "a pass you bought" notice skips them. */
-export const GIFT_PASSES = new Set(['referral', 'referral-welcome']);
+export const GIFT_PASSES = new Set(['referral', 'referral-welcome', 'trial']);
 
 export function passesEnding(rows, now) {
   const latest = new Map();
@@ -919,6 +920,93 @@ export async function runPassEnding(env, now = Date.now()) {
     });
   }
   return { due: due.length, sent, noEmail, dropped, failed };
+}
+
+/* The 3-day Premium trial (owner 2026-12-19, docs/trial.md): one email about a day before it ends, with what the
+   student used (premium_trials.use, counted by the score card) and one button. Not sent to anyone who already
+   bought, or who asked for no email. Pure parts are exported for the tests. */
+export const TRIAL_NOTICE_HOURS = 26;
+export function trialTop(use) {
+  let best = null;
+  for (const [course, n] of Object.entries(use || {})) {
+    if (COURSE_NAMES[course] && Number(n) > 0 && (!best || Number(n) > best.n)) best = { course, n: Number(n) };
+  }
+  return best;
+}
+export function trialMessage(row, now, base = SITE) {
+  const left = Date.parse(row.ends_at) - now;
+  const when = left <= 14 * 3600000 ? 'today' : 'tomorrow';
+  const top = trialTop(row.use);
+  if (top) {
+    return {
+      title: `Your free Premium ends ${when}`,
+      body: `You answered ${top.n} ${top.n === 1 ? 'question' : 'questions'} in ${COURSE_NAMES[top.course]} during your trial. ` +
+        'Keep Premium for unlimited questions, every exam and every lesson. Or go back to the free plan, with 15 questions a day.',
+      url: `${base}/premium.html?course=${encodeURIComponent(urlCourse(top.course))}`,
+      cta: 'Keep Premium',
+    };
+  }
+  return {
+    title: `Your free Premium ends ${when}`,
+    body: `Unlimited questions, every exam and every lesson are yours until it ends. After that you keep studying free, with 15 questions a day.`,
+    url: `${base}/premium.html`,
+    cta: 'See Premium',
+  };
+}
+
+export async function runTrialEnding(env, now = Date.now()) {
+  if (!env.RESEND_API_KEY || !env.SUPABASE_URL || !env.SUPABASE_SERVICE_KEY) {
+    return { skipped: 'no email provider configured' };
+  }
+  const soon = new Date(now + TRIAL_NOTICE_HOURS * 3600000).toISOString();
+  const after = new Date(now + 3600000).toISOString();
+  const res = await sb(env,
+    `premium_trials?select=id,user_id,ends_at,use,unsub_token&ending_emailed_at=is.null&user_id=not.is.null` +
+    `&ends_at=gt.${after}&ends_at=lte.${soon}&order=ends_at.asc&limit=${EMAIL_BATCH}`);
+  if (!res.ok) return { error: `read failed: ${res.status}` };
+  const rows = await res.json();
+  if (!rows.length) return { due: 0 };
+
+  const ids = rows.map((r) => encodeURIComponent(r.user_id)).join(',');
+  const skip = new Set();
+  const [out, paid] = await Promise.all([
+    sb(env, `email_optout?select=user_id&user_id=in.(${ids})`),
+    sb(env, `premium_passes?select=user_id&user_id=in.(${ids})&amount_cents=gt.0&refunded_at=is.null&expires_at=gt.${new Date(now).toISOString()}`),
+  ]);
+  if (!out.ok || !paid.ok) return { error: 'read failed: skips' };
+  (await out.json()).forEach((r) => skip.add(r.user_id));
+  (await paid.json()).forEach((r) => skip.add(r.user_id));
+
+  let sent = 0, skipped = 0, noEmail = 0, dropped = 0, failed = 0;
+  for (const row of rows) {
+    try {
+      if (skip.has(row.user_id)) {
+        skipped++;
+      } else {
+        const email = await userEmail(env, row.user_id);
+        if (!email) {
+          noEmail++;
+        } else {
+          const msg = trialMessage(row, now, siteUrl(env));
+          const result = await sendTrialEndingEmail(env, { to: email, unsubToken: row.unsub_token, ...msg });
+          if (result.config) { failed++; break; }
+          if (!result.ok && !result.gone) { failed++; continue; }
+          if (result.ok) sent++; else dropped++;
+        }
+      }
+    } catch (err) {
+      console.log('trial ending: failed', row.id, String(err));
+      failed++;
+      continue;
+    }
+    // Once per trial, whatever happened (a skip or a dead address is not retried).
+    await sb(env, `premium_trials?id=eq.${encodeURIComponent(row.id)}&ending_emailed_at=is.null`, {
+      method: 'PATCH',
+      headers: { Prefer: 'return=minimal' },
+      body: JSON.stringify({ ending_emailed_at: new Date(now).toISOString() }),
+    });
+  }
+  return { due: rows.length, sent, skipped, noEmail, dropped, failed };
 }
 
 /* Reconciliation. The webhook is the normal path; this is the safety net for

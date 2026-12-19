@@ -42,3 +42,18 @@ and email (the only channel on most iPhones) was offered nowhere but privacy.htm
 The course home (assets/course/path.js) writes `levlprep_pathweek_v1` (per course: topics left this week, next stop,
 Monday). `compose()` in assets/reminders.js says "N topics left this week / <course>: up next, <stop>." before any due
 count, only for this week and only while the goal is not met.
+
+## On by default, and the scheduling fix (owner 2026-12-19)
+- Found 2026-12-19: 1 email opt in out of 52 real accounts, and it had never sent. A reminder with nothing due was
+  saved with no send time, and only a later visit set one, so the students who never came back (the ones reminders
+  are for) were never emailed. The unsubscribe link also deleted the row and the student's browser wrote it back.
+- Owner reversed the 2026-11-10 opt-in decision: reminder emails are on for new accounts, said once in the
+  sign-in window ("New accounts get a reminder email if they stop studying. Turn it off anytime."). Not in UK or EU
+  time zones (they keep the question), not on teacher or class pages, and the Worker never sends a default row to
+  a class member. Existing accounts are unchanged.
+- Email cadence: first after 3 days with no visit (each visit pushes it out: `emailSendAt` in assets/reminders.js),
+  then weekly (`nextWeeklySend`), stop after three unanswered. Push is unchanged (daily when something is due).
+- `email_reminders.source` ('default' or 'chosen'); `email_optout` keeps an unsubscribe (link, Settings or the
+  privacy page) until the student turns reminders on again themselves (`p_source = 'chosen'`).
+- A reminder due within 20 hours of the trial email waits a day (docs/trial.md).
+- Migration: `scripts/sql/migrations/2026-12g-trial-reminders.sql` (also gives the one stuck row its first send).

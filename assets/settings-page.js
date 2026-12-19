@@ -137,7 +137,7 @@
       if(!em.checked){ R.disableEmail().then(paint); return; }
       em.disabled = true;
       var step = R.settings().subscribed ? R.disable() : Promise.resolve();
-      Promise.resolve(step).then(function(){ return R.enableEmail(parseInt(hr.value, 10)); }).then(function(r){
+      Promise.resolve(step).then(function(){ return R.enableEmail(parseInt(hr.value, 10), { source: 'chosen' }); }).then(function(r){
         if(!r || !r.ok) note('stRemNote', 'That did not save. Check your connection and try again.', 'bad');
         else if(pu && pu.checked) note('stRemNote', 'Email is on, so browser reminders are off. You get one or the other, never both.', 'good');
         paint();

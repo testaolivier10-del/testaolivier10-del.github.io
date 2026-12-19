@@ -246,6 +246,10 @@
   function remind(root){
     if(!root.querySelector('.cx-endp3')) return;
     var earned = lastTotal >= 8;
+    // During the 3-day Premium trial, the session's questions are counted for the one email before it ends
+    // ("you answered 85 questions in NREMT"). The database ignores it for anyone not on a trial.
+    var A = window.StudyHubAccount, course = document.body && document.body.getAttribute('data-course');
+    if(lastTotal > 0 && course && A && A.user && A.user() && A.rpc) A.rpc('trial_use', { p_course: course, p_questions: Math.min(lastTotal, 500) });
     setTimeout(function(){
       var R = window.LevlReminders;
       if(R && R.offer && root.isConnected !== false) R.offer('score-card', { earned: earned });

@@ -819,6 +819,15 @@
     return LAUNCHED && !(COURSES[course] && COURSES[course].onSale === false);
   }
 
+  /* Premium only because of the 3-day trial: access in this course ends when the trial does. Buying stays open
+     then (the trial email's "Keep Premium" button lands on the buy link). */
+  function trialOnly(course) {
+    var a = access(), t = expiry(course);
+    if (!a || !a.trial || t === null) return false;
+    var end = Date.parse(a.trial);
+    return !isNaN(end) && t <= end + 120000;
+  }
+
   function has(course) {
     if (!live(course)) return true;
     if (classWork(course)) return true;
@@ -882,13 +891,17 @@
        database now would run as nobody and clear a real pass. onAuthChange
        calls refresh() again once the session is known. */
     if (!(a.user && a.user()) && !(a.settled && a.settled())) return Promise.resolve(false);
-    return a.rpcData('my_premium', {}).then(function (rows) {
+    // my_trial(): when this account's 3-day trial ends, or null (owner 2026-12-19, docs/trial.md). A failure only
+    // means trialOnly() is false, never less access.
+    var trialAsk = a.rpcData('my_trial', {}).then(null, function () { return null; });
+    return Promise.all([a.rpcData('my_premium', {}), trialAsk]).then(function (res) {
+      var rows = res[0], trial = typeof res[1] === 'string' ? res[1] : null;
       if (!Array.isArray(rows)) { refreshFailed(); return false; }
       refreshFailures = 0;
       if (currentUserId() !== uid) return false; // signed out or switched meanwhile
       var courses = {};
       rows.forEach(function (r) { if (r && r.course && r.expires_at) courses[r.course] = r.expires_at; });
-      writeJson(ACCESS_KEY, { userId: uid, courses: courses, syncedAt: Date.now() });
+      writeJson(ACCESS_KEY, { userId: uid, courses: courses, trial: trial, syncedAt: Date.now() });
       notify();
       syncUsage(uid);
       return true;
@@ -1844,7 +1857,7 @@
       window.history.replaceState(null, '', window.location.pathname + (q ? '?' + q : '') + window.location.hash);
     } catch (e) { /* old browser: the query just stays */ }
     var course = courseOfPass(id);
-    if (!course || !live(course) || has(course)) return;
+    if (!course || !live(course) || (has(course) && !trialOnly(course))) return;
     funnel('interest', course, { course: course, source: 'course-home' });
     writeJson(PENDING_KEY, { pass: id, source: 'course-home', at: Date.now(), via: 'page' });
     // Signed in: onAuthChange runs resumePending once the session is known.
@@ -1996,6 +2009,7 @@
     GUARANTEE: GUARANTEE,
     guaranteeText: guaranteeText,
     has: has,
+    trialOnly: trialOnly,
     isFreeChapter: isFreeChapter,
     noteFreeExam: noteFreeExam,
     gate: gate,

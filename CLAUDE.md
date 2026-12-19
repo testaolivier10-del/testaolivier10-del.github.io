@@ -278,6 +278,11 @@ from page text in `scripts/sitemap-dates.json`), cache headers, plan limits and 
 scan, the email offer, the one question after a new account) and the owner decisions behind it. How they are sent:
 README "Nothing brought anyone back" and `worker/README.md`.
 
+## Premium trial (2026-12-19)
+
+`docs/trial.md` is the status file: the 3-day Premium trial for every new account (`premium_trials`, the
+`premium_start_trial` trigger, `trial` passes), the one email before it ends (`runTrialEnding`) and the owner steps.
+
 ## Page switching
 
 `docs/page-switching.md` is the status file: instant page switches with a loading bar (owner 2026-12-06), the

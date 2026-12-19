@@ -262,7 +262,9 @@ const SHELL_BUDGETS = [
      (premium.js quota().open and the day's counted ids); measured 362.6. */
   /* 362.8 -> 363.3 for registering Genetics (docs/genetics-spec.md, Phase 0), the sixteenth course, hidden: its row in
      each course list, its Premium entry and its two color rules. Measured 363.2 KB. */
-  ['site', 363.3],
+  /* 363.3 -> 365.1 (owner 2026-12-19, docs/trial.md and docs/reminders.md): the 3-day Premium trial and reminder emails on by
+     default: the sign-in line, the account page trial card, trialOnly in premium.js, the email schedule in reminders.js. */
+  ['site', 365.1],
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on
@@ -313,7 +315,8 @@ const SHELL_BUDGETS = [
      course and runs flagged questions in place; measured 58.0 KB. */
   /* 58.1 -> 58.6 (owner 2026-12-13): NREMT and Org Chem path stops run themselves (path.js liteUrl and its chapter
      to topic-area map, practice-panel.js starting path-run in lite mode); measured 58.3 KB. */
-  ['assets/course', 58.6],
+  /* 58.6 -> 58.8 (owner 2026-12-19, docs/trial.md): the score card counts trial questions (study.js remind). */
+  ['assets/course', 58.8],
   /* 52.1 -> 56.6 (score card v3, 2026-11-07): study.js end() and the .cx-endp3 styles (56.4 measured before this
      branch), plus card-loader.js and the card's Tool Studio fixes for FRQ, justify and NREMT scenarios; measured 56.6. */
   /* 52.1 -> 56.5 (score card v3, owner 2026-11-07, docs/score-card.md): LevlStudy.end, miss and the .cx-endp3 styles; measured 56.4 KB. */
@@ -1002,7 +1005,7 @@ const BUDGETS = [
   /* 16 -> 16.6: the privacy page now describes the analytics added 2026-10-20. */
   /* 16.6 -> 17.3: the "Teacher classes" section, what a teacher sees and how it is deleted (docs/teacher-classes.md). */
   /* 17.3 -> 17.8: the AI free-response grader for Premium and Anthropic as its processor (docs/frq-grader.md). */
-  ['privacy.html', 18.4],   // 17.8 -> 18.4: the PostHog paragraph (owner 2026-12-13, docs/tracking-plan.md)
+  ['privacy.html', 18.7],   // 17.8 -> 18.4: the PostHog paragraph (owner 2026-12-13, docs/tracking-plan.md); 18.4 -> 18.7: default reminder emails and the trial (owner 2026-12-19, docs/trial.md)
 ];
 
 /* Files fetched at RUNTIME by JavaScript, which the reference walk above

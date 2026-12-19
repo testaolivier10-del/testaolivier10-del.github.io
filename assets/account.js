@@ -1212,6 +1212,8 @@
           '<span id="authToggleText">Don’t have an account?</span> ' +
           '<button type="button" id="authToggleBtn">Create one</button>' +
         '</p>' +
+        // Reminder emails are on for new accounts (owner 2026-12-19, docs/reminders.md), so the sign-in says so once.
+        '<p class="auth-modal-fine" id="authFine" hidden>New accounts get a reminder email if they stop studying. Turn it off anytime.</p>' +
       '</div>';
     document.body.appendChild(overlay);
 
@@ -1220,10 +1222,18 @@
      'authPassword','authPasswordLabel','authPasswordText','authPwHint','authReveal',
      'authStrength','authStrengthFill','authStrengthLabel','authForgotRow','authForgotBtn',
      'authSubmitBtn','authAltRow','authMagicBtn','authToggleRow','authToggleText','authToggleBtn',
-     'authModalClose','authCodeLabel','authCode'].forEach(function(id){ el[id] = document.getElementById(id); });
+     'authModalClose','authCodeLabel','authCode','authFine'].forEach(function(id){ el[id] = document.getElementById(id); });
 
     /* --- mode ---------------------------------------------------------- */
 
+    /* Same test as assets/reminders.js defaultsOn(): reminder emails default on except where the browser's time zone
+       is in the UK or the EU, whose rules want a real opt in (owner 2026-12-19). */
+    function remindDefaultsOn(){
+      try{
+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        return !/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe))/.test(tz);
+      }catch(e){ return true; }
+    }
     var COPY = {
       signin: {
         title: 'Sign in',
@@ -1235,7 +1245,7 @@
       },
       signup: {
         title: 'Create account',
-        sub: 'Free, and only so your progress survives a new phone or a cleared browser. Everything on the site works without one.',
+        sub: 'Free, with 3 days of Premium in every course. Your progress follows you to any device.',
         submit: 'Create account',
         toggleText: 'Already have an account?',
         toggleBtn: 'Sign in instead',
@@ -1308,6 +1318,9 @@
         el.authToggleBtn.textContent = 'Get a code by email';
       }
       el.authStrength.hidden = true;
+      // The reminder line: wherever an account can be made, and only where reminders default on (not UK/EU).
+      if(el.authFine) el.authFine.hidden = !((m === 'signin' || m === 'signup' || m === 'checkout') &&
+        remindDefaultsOn());
 
       // The row is shown only where it belongs (never on reset or recovery)
       // AND only if the project actually has a provider to put in it.
