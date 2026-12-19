@@ -75,3 +75,31 @@ test('unit-circle: planted mistakes are caught', () => {
   p = gen('graphs'); p.solution.push('The derivative is negative.'); assert.ok(run(p).some(e => /calculus/.test(e)));
   assert.equal(optText('<span class="cd-opt-t"><span class="sr-only">(π/2, π)</span><span aria-hidden="true">x</span></span>'), '(π/2, π)');
 });
+
+/* Tools v2 depth (docs/tools-v2-pcalc-unit-circle-brief.md): each kind is a generated pool, never a short menu. */
+test('unit-circle: every kind has a deep pool, every special angle in degrees and radians, all quadrants', () => {
+  const seen = {}, coordsForms = new Set(), quads = new Set(), degForms = new Set();
+  for (const kind of model.KINDS) seen[kind] = new Set();
+  for (let i = 1; i <= 6000; i++) for (const kind of model.KINDS) {
+    const p = model.generate(M.rng(i * 7919 + 13), { id: kind, topic: 't' }, kind);
+    seen[kind].add(JSON.stringify(p.given));
+    if (kind === 'coords') { const m = ((p.given.m % 24) + 24) % 24; coordsForms.add(m + (p.given.deg ? 'd' : 'r')); if (p.given.m < 0 || p.given.m >= 24) coordsForms.add('coterminal'); }
+    if (kind === 'degrees') { degForms.add(p.given.m + (p.given.fromDeg ? 'd' : 'r')); quads.add(model.angle(p.given.m0).quadrant); }
+  }
+  const MIN = { radian: 90, coords: 80, ray: 100, values: 150, graphs: 90, degrees: 90 };
+  for (const kind of model.KINDS) assert.ok(seen[kind].size >= MIN[kind], `${kind}: ${seen[kind].size} different problems, expected at least ${MIN[kind]}`);
+  for (const m of model.SPECIAL.filter(x => x)) for (const f of ['d', 'r']) assert.ok(coordsForms.has(m + f), `coords never asks ${model.angle(m).text} in ${f === 'd' ? 'degrees' : 'radians'}`);
+  assert.ok(coordsForms.has('coterminal'), 'coords asks coterminal angles');
+  assert.deepEqual([...quads].sort(), [1, 2, 3, 4]);
+  assert.ok(degForms.size >= 90, `degrees: ${degForms.size} angle and direction pairs`);
+});
+
+test('unit-circle: degrees problems are exact (both directions, coterminal, reference angle)', () => {
+  for (let i = 1; i <= 400; i++) {
+    const p = model.generate(M.rng(i * 31), { id: 'degrees', topic: 't' }, 'degrees'), g = p.given, st = Object.fromEntries(p.steps.map(s => [s.key, s]));
+    const t = g.m * PI / 12, w = g.m0 * PI / 12;
+    if (g.fromDeg) { assert.ok(near(st.rad.cell.answer, t)); assert.ok(near(st.cot.cell.answer, w)); assert.ok(near(st.refd.cell.answer, Math.round(Math.acos(Math.abs(Math.cos(t))) * 180 / PI))); }
+    else { assert.ok(Math.abs(st.deg.cell.answer - g.m * 15) < 1e-9); assert.ok(Math.abs(st.cotd.cell.answer - g.m0 * 15) < 1e-9); assert.ok(near(st.ref.cell.answer, Math.acos(Math.abs(Math.cos(t))))); }
+    assert.ok(g.m0 >= 0 && g.m0 < 24 && (g.m - g.m0) % 24 === 0);
+  }
+});

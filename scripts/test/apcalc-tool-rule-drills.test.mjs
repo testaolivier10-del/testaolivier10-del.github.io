@@ -111,3 +111,57 @@ test('rule-drills: same seed, same problem; planted wrong keys are caught', () =
   // An implicit slope off.
   assert.ok(plant('implicit', p => { const s = p.steps.find(x => x.key === 'slope'); s.cell.answer += 1; s.cell.mistakes = []; }).some(e => /slope keyed/.test(e)));
 });
+
+/* Depth (owner 2026-12-16, docs/tools-v2-calc-rule-drills-brief.md "Depth"): every kind draws from a generated pool,
+   so a student practising one rule gets a new function each time. Distinct functions over 3,000 seeds, per kind. */
+test('rule-drills: every kind has a deep pool (distinct problems over 3,000 seeds)', () => {
+  const { model, M } = runtime('rule-drills');
+  const MIN = { rewrite: 300, power: 300, sum: 1000, trigexp: 1000, product: 700, quotient: 1000, trig: 500, chain: 700, implicit: 400, inverse: 150, invtrig: 250, mixed: 150, higher: 150 };
+  for (const c of data.contexts) {
+    const t = (c.types || [c.id])[0], seen = new Set();
+    for (let s = 1; s <= 3000; s++) seen.add(model.generate(M.rng(s * 31 + 7), c, t).text);
+    assert.ok(seen.size >= MIN[t], `${t}: ${seen.size} distinct problems, want at least ${MIN[t]}`);
+  }
+});
+test('rule-drills: the Explore picture can be drawn for every example and a typed function (each node keeps its subtree)', () => {
+  const { model } = runtime('rule-drills');
+  for (const s of model.EXAMPLES.concat(['3x^4 - 2x + 7', '-cos(3x)', 'x/4', 'sqrt(1 + sin(3x)^2)/(x ln(x))'])) {
+    const a = model.analyze(s);
+    assert.ok(a.ok, s);
+    (function walk(n) { assert.ok(n.t && typeof n.t === 'object', `${s}: ${n.tex} has no subtree`); (n.kids || []).forEach(k => { if (k.role !== 'outer') walk(k.node); }); })(a.node);
+  }
+});
+
+test('rule-drills: under "Any kind" the title does not name the rule until step 1 is answered (review 2026-12-18, must fix 2)', async () => {
+  const vm = await import('node:vm');
+  const ctx = {}; ctx.window = ctx; vm.createContext(ctx);
+  for (const f of ['calc-expr.js', 'calc-math.js', 'tools/calc-tool-math.js', 'tools/calc-plot.js', 'tools/math/rule-drills.js'])
+    vm.runInContext(readFileSync(join(ROOT, 'calculus', 'assets', f), 'utf8'), ctx);
+  let mountFn = null, modeOpts = null, drill = null;
+  ctx.ApCalcTools = { esc: s => String(s), mount: (slug, fn) => { mountFn = fn; }, modes: (app, o) => { modeOpts = o; return {}; }, drill: (pane, data, o) => { drill = o; } };
+  ctx.document = { getElementById: () => null };
+  vm.runInContext(readFileSync(join(ROOT, 'calculus', 'assets', 'tools', 'rule-drills.js'), 'utf8'), ctx);
+  try { mountFn({ getAttribute: () => null }, data); } catch (e) { /* Explore needs a page; only the drill is tested */ }
+  const h2 = { textContent: '' }, pane = { querySelector: s => /h2/.test(s) ? h2 : null, classList: { contains: () => true } };
+  modeOpts.quiz(pane, data);
+  const M = ctx.ApCalcMath, ctxOf = id => data.contexts.find(c => c.id === id) || data.contexts[0];
+  let seen = 0;
+  for (let i = 1; i <= 200; i++) {
+    const c = data.contexts[i % data.contexts.length];
+    const p = drill.generate(M.rng(i), c, undefined);
+    const t = drill.title(p);
+    if (p.steps.some(s => s.key === 'rule')) {
+      seen++;
+      assert.equal(t, 'Differentiate f(x)', `seed ${i}: ${t}`);
+      assert.doesNotMatch(t, /rule/i);
+      h2.textContent = t;
+      drill.onStep(p.steps.find(s => s.key === 'rule'), true, {});
+      assert.match(h2.textContent, /rule|Choosing|kind/i, `after step 1: ${h2.textContent}`);
+    }
+  }
+  assert.ok(seen > 20, `problems with a rule step: ${seen}`);
+  // a kind picked from the list keeps its label (the list already names it)
+  const p2 = drill.generate(M.rng(5), ctxOf('product'), 'product');
+  assert.equal(drill.title(p2), model().TYPES.find(t => t.value === 'product').label);
+  function model() { return M.ruleDrills; }
+});

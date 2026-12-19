@@ -121,3 +121,30 @@ the last step is shown only while it is big enough to see). Only while true: "to
 
 Rechecked: sweep one width per process, 10 widths, 1826 checks, 0 failed; Playwright 244 checks, 0 failed; replay
 names heat only once drawn (0 frames); unit tests 72/72; content, map, site, weight checks pass.
+
+## Practice depth (2026-12-16)
+
+Owner rule "Depth, not just breadth" (builder brief). The depth audit found the 10% rule math in Test yourself was
+only the 5 fixed stimulus questions and the mini FRQ (their tables fixed). Test yourself now opens on **10% rule
+practice**: a new problem every time, through the course's practice frame (`T.skillTool`, kind `ef` in
+`bio/assets/tools/bio-skill-problems.js`, loaded on this page by `scripts/build-apbio.mjs`), then "Food chain
+questions" (unchanged, same record ids) in the same dropdown.
+
+- Six real food chains (`data.practice.contexts`): grassland, open ocean, oak wood, lake, desert, Arctic sea.
+- Five kinds, one picked per problem: energy up the chain (transfers, then the energy at a level); what the producers
+  must store for a top level; GPP and respiration, then NPP and the primary consumers' share (10% of NPP, not GPP);
+  transfer efficiency from two measured levels and its comparison with 10%; which level receives a given amount.
+  Every numeric part has its method hint and the named slips (one factor too many or too few, 90% kept, GPP for
+  NPP, upside down, fraction for percent).
+- The picture: the chain as tiers from the producers up (widths on a log scale), the known energies written in and
+  the asked one as "?" until the problem is finished; drawn at the panel's own width so text keeps its size on a
+  phone.
+- Record ids: `energy-flow:<context>:<part>` (as every practice frame).
+
+Pool size per kind (400 draws per context, 6 contexts, distinct numbers and chain): up 222, down 210, NPP 264,
+level 136, efficiency 421. The content check (`scripts/lib/apbio-tool-checks/energy-flow.mjs`, `checkPractice`)
+recomputes every key from the givens.
+
+Checks: sweep at 390 and 1440 light and dark with one practice problem of each kind (labels inside the figure and
+their tiers, no overlap, no text under 11 px, "?" on the asked value). The sweep's wait for the cause line now polls
+with `evaluate` (the site's CSP blocks the string eval behind `waitForFunction`, so every Explore state had failed).

@@ -367,6 +367,23 @@ All grading is code; nothing is graded by an AI model. Formats in `docs/apstat-a
     cutoff) and Errors and power (the H₀ heap and the true heap on two shelves under one red rejection band: α, power
     and β named on them; n zooms the ruler). Every number is read from the picture as drawn. The model and Test
     yourself (drill, figures, record ids) are unchanged (needs-author `p-value-explorer-v2`).
+24. (2026-12-17, `docs/tools-v2-stat-distribution-areas-brief.md`) **Tools v2: Distribution areas on the shared kit**
+    (lean process, with Probability trees and Regression lab on one branch), through `ApStatTools.studioKit2` and
+    `"kit2": true`; still Premium. Normal: the area under the curve as a heap of what is measured, the boundary a post
+    on a ruler (value and z rows), the region's lit share the probability; Region and 68 95 99.7 quiet. Binomial: one
+    stack per count, the stacks the words include lit, a post where they stop. The normal curve over the binomial is
+    gone (needs-author `ced-text`). Test yourself unchanged; sixteen new contexts for depth.
+25. (2026-12-17, `docs/tools-v2-stat-probability-trees-brief.md`) **Tools v2: Probability trees on the shared kit**,
+    `"kit2": true` now on this page (still free). Follow the branches: a floor plan where 10,000 people split at a fork
+    by A, then by B (6,000 rolls for the die); hall widths are head counts and an end room's share is P(A) · P(B | A).
+    Flip the question: the same people in a two way table; a header is the given line, the lit room over its total is
+    P(A | B), with a small Venn diagram. Test yourself unchanged; eight new contexts; mutually exclusive practice pairs
+    are no longer complements.
+26. (2026-12-17, `docs/tools-v2-stat-regression-lab-brief.md`) **Tools v2: Regression lab on the shared kit**,
+    `"kit2": true` now on this page (still Premium). One point moves the line: graph paper with the points drawn as what
+    was measured, the least squares line a steel rod held by equal vertical springs (the residuals), the equation and r
+    on the paper, the residual plot under it; drag, add or remove points. Beat the line: your line with two handles,
+    each residual a square, two piles of tiles for the totals. Test yourself unchanged; twenty four new contexts.
 
 ## 9. Open items for the owner
 

@@ -124,3 +124,89 @@ body.stat{--pt-num:color-mix(in srgb,var(--cink) 26%,var(--white));--pt-den:colo
 .pt-qvenn{margin:auto 0;}
 .pt-qvenn svg{width:100%;height:auto;max-height:100%;}
 .pt-yours{margin:6px 0 0;text-align:center;font:800 15px var(--font-ui);color:var(--bad-text);}
+
+/* ---------------------------------------------------------------- tools v2 Explore (docs/tools-v2-stat-probability-trees-brief.md)
+   A floor plan seen from above: halls of people, hall width = head count. One colour per idea everywhere: A blue
+   (--stat-s1), B orange (--stat-s2), the room asked about (both events, or the room in the given line) the course
+   colour, the people who are neither grey. The two way table and the Venn diagram use the same colours. */
+.pt2,.pt2-ref{--pt-a:var(--stat-s1);--pt-b:var(--stat-s2);--pt-ab:var(--cink);--pt-o:#8A949C;--pt-ink:#1F2328;--pt-sub:#55606A;--pt-halo:rgba(255,255,255,.94);
+  --pt-fl0:#EDEAE3;--pt-fl1:rgba(120,105,85,.13);--pt-wall:#5A4A3A;--pt-room:#FFFDF8;--pt-edge:rgba(40,55,70,.25);}
+:root[data-theme="dark"] .pt2,:root[data-theme="dark"] .pt2-ref{--pt-ink:#F1EDE6;--pt-sub:#B8C0C7;--pt-halo:rgba(20,22,25,.9);--pt-fl0:#24221F;--pt-fl1:rgba(255,240,220,.06);--pt-wall:#C9B9A6;--pt-room:#2B2E33;--pt-edge:rgba(255,255,255,.16);--pt-o:#7C858C;}
+.pt2{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+.pt2 [hidden]{display:none !important;}
+.pt2-pick{display:inline-flex;align-items:center;gap:8px;font:800 13px var(--font-ui);color:var(--muted);}
+.pt2-sel{min-height:40px;max-width:250px;padding:0 30px 0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:800 14px var(--font-ui);}
+.pt2-sel:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.pt2-scene{position:relative;flex:1 1 auto;min-height:300px;border-radius:18px;overflow:hidden;}
+.pt2-scene.is-fade{animation:pt2fade .26s ease-out;}
+@keyframes pt2fade{from{opacity:.35;}to{opacity:1;}}
+.pt2-svg,.pt2-sim{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;touch-action:pan-y;}
+.pt2-sim{pointer-events:none;}
+@media (max-width:999.98px){ .pt2-scene{flex:none;height:560px;} }
+@media (max-width:640px){ .pt2-scene{border-radius:14px;} .pt2{gap:8px;} .pt2-pick-k{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} .pt2-sel{max-width:170px;font-size:13.5px;} }
+.pt2-lines{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;flex:none;}
+.pt2-acts{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;flex:none;margin-left:auto;min-height:44px;}
+@media (max-width:1100px){ .pt2-lines .tk2-cause{flex-basis:100%;} .pt2-acts{margin-left:0;} }
+@media (min-width:641px){ .pt2-lines .tk2-cause{min-height:62px;} }
+@media (max-width:640px){ .pt2-acts{flex:1 1 100%;max-width:100%;min-width:0;} }
+.pt2 .pt2-knob .tk2-dot{box-shadow:0 0 0 2.5px var(--cink),0 1px 3px rgba(11,26,51,.3);}
+.pt2-b{min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font:800 13.5px var(--font-ui);cursor:pointer;white-space:nowrap;}
+.pt2-b:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.pt2 .tk2-cz.is-a{--cz-ink:color-mix(in srgb, var(--pt-a) 70%, var(--pt-ink));}
+.pt2 .tk2-cz.is-na,.pt2 .tk2-cz.is-all{--cz-ink:var(--pt-sub);}
+.pt2 .tk2-cz.is-given{--cz-ink:var(--pt-ink);}
+.pt2 .tk2-cz.is-leaf{--cz-ink:var(--pt-ink);}
+.pt2 .tk2-cz.is-p{--cz:var(--cink);--cz-ink:var(--cink);}
+/* the floor plan */
+.pt2-fl0{fill:var(--pt-fl0);} .pt2-fl1{fill:none;stroke:var(--pt-fl1);stroke-width:1;}
+.pt2-door{fill:var(--pt-wall);}
+.pt2-hall{stroke:var(--pt-wall);stroke-width:1.4;stroke-linejoin:round;transition:opacity .25s;}
+.pt2-hall.is-off{opacity:.62;}
+.pt2-hall.is-on{stroke-width:2.2;}
+.pt2-walls{fill:none;stroke:var(--pt-wall);stroke-width:3;stroke-linecap:round;}
+.pt2-lab{font-weight:900;font-size:13.5px;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--pt-halo);stroke-width:3.5px;stroke-linejoin:round;fill:var(--pt-ink);}
+.pt2-svg.is-ph .pt2-lab{font-size:12px;}
+.pt2-lab.is-in{fill:var(--pt-sub);}
+.pt2-rbox{fill:var(--pt-room);stroke:var(--pt-edge);stroke-width:1.5;}
+.pt2-room.is-on .pt2-rbox{stroke:var(--cink);stroke-width:2.5;fill:color-mix(in srgb, var(--cink) 8%, var(--pt-room));}
+.pt2-rlead{fill:none;stroke:var(--pt-sub);stroke-width:1.2;}
+.pt2-rt1{fill:var(--pt-sub);font-weight:800;font-size:13px;}
+.pt2-rt2{fill:var(--pt-ink);font-weight:900;font-size:14.5px;font-variant-numeric:tabular-nums;}
+.pt2-svg.is-ph .pt2-rt1{font-size:11.5px;} .pt2-svg.is-ph .pt2-rt2{font-size:12.5px;}
+.pt2-room.is-on .pt2-rt2{fill:var(--cink);}
+/* the two way table of rooms */
+.pt2-croom{fill:var(--pt-room);stroke:var(--pt-edge);stroke-width:1.5;}
+.pt2-cell.is-on .pt2-croom{stroke:var(--cink);stroke-width:3;}
+.pt2-pb.is-a{fill:color-mix(in srgb, var(--pt-a) 26%, var(--pt-room));} .pt2-pp.is-a{fill:color-mix(in srgb, var(--pt-a) 75%, var(--pt-ink));}
+.pt2-pb.is-o{fill:color-mix(in srgb, var(--pt-o) 22%, var(--pt-room));} .pt2-pp.is-o{fill:color-mix(in srgb, var(--pt-o) 80%, var(--pt-ink));}
+.pt2-pb.is-lit{fill:color-mix(in srgb, var(--cink) 30%, var(--pt-room));} .pt2-pp.is-lit{fill:var(--cink);}
+.pt2-pb.is-b{fill:color-mix(in srgb, var(--pt-b) 22%, var(--pt-room));} .pt2-pp.is-b{fill:var(--pt-b);}
+.pt2-ct{fill:var(--pt-ink);font-weight:900;font-size:17px;font-variant-numeric:tabular-nums;}
+.pt2-svg.is-ph .pt2-ct{font-size:14px;}
+.pt2-hbox{fill:var(--pt-room);stroke:var(--pt-edge);stroke-width:1.5;}
+.pt2-hd.is-a .pt2-hbox,.pt2-hd.is-na .pt2-hbox{fill:color-mix(in srgb, var(--pt-a) 10%, var(--pt-room));}
+.pt2-hd.is-b .pt2-hbox,.pt2-hd.is-nb .pt2-hbox{fill:color-mix(in srgb, var(--pt-b) 10%, var(--pt-room));}
+.pt2-hd.is-on .pt2-hbox{stroke:var(--pt-ink);stroke-width:2.5;}
+.pt2-ht{fill:var(--pt-ink);font-weight:900;font-size:13.5px;}
+.pt2-svg.is-ph .pt2-ht{font-size:11.5px;}
+.pt2-tot{fill:var(--pt-sub);font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums;}
+.pt2-svg.is-ph .pt2-tot{font-size:12px;}
+.pt2-given{fill:none;stroke:var(--pt-ink);stroke-width:3;}
+.pt2-pill rect{fill:var(--cink);} .pt2-pill text{fill:#FFFFFF;font-weight:900;font-size:14px;font-variant-numeric:tabular-nums;}
+.pt2-svg.is-ph .pt2-pill text{font-size:12.5px;}
+:root[data-theme="dark"] .pt2-pill text{fill:#16121E;}
+.pt2-vbox{fill:var(--pt-room);stroke:var(--pt-edge);stroke-width:1.5;}
+.pt2-vc.is-a{fill:color-mix(in srgb, var(--pt-a) 22%, transparent);} .pt2-vc.is-b{fill:color-mix(in srgb, var(--pt-b) 22%, transparent);}
+.pt2-vo{fill:none;stroke-width:2;} .pt2-vo.is-a{stroke:var(--pt-a);} .pt2-vo.is-b{stroke:var(--pt-b);}
+.pt2-vlit{fill:var(--cink);fill-opacity:.45;fill-rule:evenodd;}
+.pt2-vt{font-weight:900;font-size:12.5px;} .pt2-vt.is-a{fill:color-mix(in srgb, var(--pt-a) 70%, var(--pt-ink));} .pt2-vt.is-b{fill:color-mix(in srgb, var(--pt-b) 70%, var(--pt-ink));}
+.pt2-svg.is-ph .pt2-vt{font-size:11.5px;}
+/* taps: the end rooms, the table's rooms and headers are buttons over the picture */
+.pt2-taps{position:absolute;inset:0;pointer-events:none;}
+.pt2-tap{position:absolute;pointer-events:auto;border:0;border-radius:10px;background:transparent;cursor:pointer;padding:0;}
+.pt2-tap:hover{background:color-mix(in srgb, var(--cink) 7%, transparent);}
+.pt2-tap:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}
+.pt2-ref h3{font:900 15px var(--font-ui);margin:16px 0 6px;}
+.pt2.pt2-xs .tk2-cue{font-size:11.5px;line-height:1.2;padding:3px 7px 3px 5px;gap:3px;border-radius:9px;}
+.pt2 .tk2-cue > :not(.tk2-cue-ar){position:relative;z-index:1;}
+.pt2-ref math{math-style:normal;}

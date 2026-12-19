@@ -140,7 +140,7 @@
     if(!isFinite(v)) return '?';
     if(v === 0) return '0';
     var a = Math.abs(v);
-    if(a >= 1e7 || a < 0.001){ var e = Math.floor(Math.log10(a) + 1e-9), m = M.sig(v / Math.pow(10, e), 2); return String(m).replace('-', '−') + ' × 10' + String(e).split('').map(function(c){ return SUP[c]; }).join(''); }
+    if(a >= 1e7 || a < 0.0001){ var e = Math.floor(Math.log10(a) + 1e-9), m = M.sig(v / Math.pow(10, e), 2); return String(m).replace('-', '−') + ' × 10' + String(e).split('').map(function(c){ return SUP[c]; }).join(''); }
     return EF.big(M.sig(v, 3));
   }
   var KEY = { energy: { unit: 'kcal/m²/yr', name: 'energy', title: 'Pyramid of energy' }, biomass: { unit: 'g/m²', name: 'biomass', title: 'Pyramid of biomass' }, number: { unit: 'per hectare', name: 'number', title: 'Pyramid of numbers' } };
@@ -933,9 +933,9 @@
   function quiz(host, data){
     T.drill(host, data, { slug: SLUG, noun: 'drill',
       generate: function(r, ctx, type){ return EF.generate(r, ctx, type); },
-      types: [{ value: 'tenpct', label: 'The 10% rule' }, { value: 'reverse', label: 'Energy the producers need' }, { value: 'npp', label: 'GPP and NPP' }, { value: 'efficiency', label: 'Transfer efficiency' }, { value: 'pyramid', label: 'Inverted pyramids' }, { value: 'web', label: 'Food web changes' }],
+      types: [{ value: 'tenpct', label: 'The 10% rule' }, { value: 'reverse', label: 'Energy the producers need' }, { value: 'npp', label: 'GPP and NPP' }, { value: 'efficiency', label: 'Transfer efficiency' }, { value: 'pyramid', label: 'Pyramids' }, { value: 'web', label: 'Food web changes' }],
       typeLabel: 'Kind of problem',
-      title: function(p){ return { tenpct: 'Energy up the chain', reverse: 'How much must the producers store?', npp: 'GPP, respiration and NPP', efficiency: 'Transfer efficiency', pyramid: 'An inverted pyramid', web: 'Remove a species' }[p.type] || 'Practice problem'; },
+      title: function(p){ return { tenpct: 'Energy up the chain', reverse: 'How much must the producers store?', npp: 'GPP, respiration and NPP', efficiency: 'Transfer efficiency', pyramid: 'Read a pyramid', web: 'Remove a species' }[p.type] || 'Practice problem'; },
       extra: function(el, p, api){ api.fig = el; figure(el, p, {}); },
       refit: function(api){ figure(api.fig, api.problem, api.st || {}); },
       onStep: function(s, right, api){ keepFocus(api); if(api.problem.type === 'web' || api.problem.type === 'tenpct' || api.problem.type === 'reverse' || api.problem.type === 'npp'){ api.st = api.st || {}; api.st[s.key] = true; figure(api.fig, api.problem, api.st); } }
@@ -968,6 +968,9 @@
         o.hide = {}; P.levels.forEach(function(l, k){ if(f.known[k] == null) o.hide[k] = true; });
         o.known = f.known; o.ask = done && done.ans ? null : f.ask;
         if(done && done.ans){ o.hide = {}; P.levels.forEach(function(l, k){ if(f.known[k] == null && k !== f.ask) o.hide[k] = true; }); o.known = Object.assign({}, f.known); o.known[f.ask] = p.steps[p.steps.length - 1].cell.numeric.answer; }
+      } else if(f.kind === 'pyramid' && f.levels){
+        // a generated pyramid (practice depth): its own levels and values, drawn exactly as given
+        P = { eff: 0.1, levels: f.levels.map(function(l, k){ var o = { k: k, n: k + 1, id: l.id, plural: l.plural, level: l.level, levelShort: l.levelShort }; o[f.key] = l.value; return o; }) };
       } else if(f.kind === 'pair'){
         P.levels = P.levels.slice(f.k, f.k + 2); P.levels.forEach(function(l, i){ l.energy = i ? f.eb : f.ea; l.levelShort = EF.LEVEL_SHORT[f.k + i]; });
         o.flows = false;
@@ -975,7 +978,7 @@
       H = T.figSize(W, phone ? 80 + 78 * P.levels.length : 70 + 80 * P.levels.length, { max: P.levels.length < 3 ? 0.5 : 0.3 + 0.2 * P.levels.length })[1];
       o.H = H;
       inner = drawPyramid(P, o);
-      label = KEY[key].title + ' for a ' + E.name;
+      var pl = f.place || E.name; label = KEY[key].title + ' for ' + (/^[aeiou]/i.test(pl) ? 'an ' : 'a ') + pl;
     }
     el.innerHTML = '<figure class="ef-qfig"><svg class="ef-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(label) + '">' + defs(mk) + inner + '</svg></figure>';
   }

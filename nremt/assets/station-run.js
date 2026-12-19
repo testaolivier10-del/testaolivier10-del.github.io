@@ -458,7 +458,8 @@
     document.getElementById('runQuit').addEventListener('click', picker);
     var host = document.getElementById('runPatient');
     if(host && window.NremtStationPatient){
-      patient = window.NremtStationPatient.mount(host, station.vis, {
+      // the assessment stations play a new patient each run (NremtStationPatient.variant; the steps stay the sheet's)
+      patient = window.NremtStationPatient.mount(host, window.NremtStationPatient.variant ? window.NremtStationPatient.variant(station.vis) : station.vis, {
         lie: true,
         // a tap on the patient that does a step (placing the tourniquet) ticks it
         onPlace: function(i){

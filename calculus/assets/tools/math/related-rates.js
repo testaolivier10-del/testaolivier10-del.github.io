@@ -67,13 +67,17 @@
   /* A shown value in words: 3 significant figures, a real minus. */
   function sh(x){ return M.fmt(x, 3); }
   function neg(x){ return String(x).replace(/^-/, '−'); }
+  /* "= 12" when the value is exact at d places, "≈ 11.684" when it is rounded (review 2026-12-18). */
+  function eqa(x, d){ var p = Math.pow(10, d); return (Math.abs(x * p - Math.round(x * p)) < 1e-7 ? '= ' : '\\approx ') + n(x, d); }
+  /* k·(1/π) in TeX: 1/π, −1/π, (2/3)·(1/π) (review 2026-12-18: "1·(1/π)" printed). */
+  function overPi(k){ var t = ftex(k); return t === '1' ? '\\frac{1}{\\pi}' : t === '-1' ? '-\\frac{1}{\\pi}' : t + '\\cdot\\frac{1}{\\pi}'; }
 
   /* =============================================================== scenes */
   var SCENES = {
     ladder: {
       id: 'ladder', name: 'Sliding ladder', short: 'Ladder', L: 13,
       driver: { key: 'x', min: 0.6, max: 12.4, start: 5 },
-      rate: { key: 'x', label: 'Bottom moves out at', sym: '\\frac{dx}{dt}', min: -3, max: 3, step: 0.25, value: 2, unit: 'ft/s' },
+      rate: { key: 'x', label: 'Bottom moves out at', neg: 'Bottom moves in at', sym: '\\frac{dx}{dt}', min: -3, max: 3, step: 0.25, value: 2, unit: 'ft/s' },
       watch: 'y', time: 's', speed: 1,
       qs: [
         { key: 'x', sym: 'x', name: 'Bottom to wall', unit: 'ft', rate: 'ft/s' },
@@ -91,9 +95,9 @@
         return [
           { say: 'The ladder, the wall and the ground make a right triangle at every moment, and the ladder is always 13 ft:', tex: 'x^2 + y^2 = 169' },
           { say: 'Differentiate both sides with respect to $t$. Each square needs the chain rule; 169 is a constant:', tex: '2x\\frac{dx}{dt} + 2y\\frac{dy}{dt} = 0' },
-          { say: 'Only now use this moment\'s values:', tex: 'x = ' + n(x, 2) + ',\\quad y = \\sqrt{169 - (' + n(x, 2) + ')^2} \\approx ' + n(y, 3) + ',\\quad \\frac{dx}{dt} = ' + n(dx, 2) },
+          { say: 'Only now use this moment\'s values:', tex: 'x = ' + n(x, 2) + ',\\quad y = \\sqrt{169 - (' + n(x, 2) + ')^2} ' + eqa(y, 3) + ',\\quad \\frac{dx}{dt} = ' + n(dx, 2) },
           { say: 'Substitute:', tex: '2(' + n(x, 2) + ')(' + n(dx, 2) + ') + 2(' + n(y, 3) + ')\\frac{dy}{dt} = 0' },
-          { say: 'Solve for the unknown rate:', tex: '\\frac{dy}{dt} = -\\frac{(' + n(x, 2) + ')(' + n(dx, 2) + ')}{' + n(y, 3) + '} \\approx ' + n(s.d.y, 3) + '\\text{ ft/s}' }
+          { say: 'Solve for the unknown rate:', tex: '\\frac{dy}{dt} = -\\frac{(' + n(x, 2) + ')(' + n(dx, 2) + ')}{' + n(y, 3) + '} ' + eqa(s.d.y, 3) + '\\text{ ft/s}' }
         ];
       },
       meaning: function(x, dx){
@@ -106,7 +110,7 @@
     cone: {
       id: 'cone', name: 'Filling cone', short: 'Cone', R: 4, H: 10,
       driver: { key: 'h', min: 0.5, max: 10, start: 3 },
-      rate: { key: 'V', label: 'Water flows in at', sym: '\\frac{dV}{dt}', min: -6, max: 6, step: 0.5, value: 3, unit: 'ft³/min' },
+      rate: { key: 'V', label: 'Water flows in at', neg: 'Water flows out at', sym: '\\frac{dV}{dt}', min: -6, max: 6, step: 0.5, value: 3, unit: 'ft³/min' },
       watch: 'h', time: 'min', speed: 2,
       qs: [
         { key: 'V', sym: 'V', name: 'Volume of water', unit: 'ft³', rate: 'ft³/min' },
@@ -130,7 +134,7 @@
           { say: 'Write V in h alone:', tex: 'V = \\frac{1}{3}\\pi\\left(' + ftex(k) + 'h\\right)^2 h = ' + ftex(c) + '\\pi h^3' },
           { say: 'Differentiate with respect to $t$ (chain rule on $h^3$):', tex: '\\frac{dV}{dt} = ' + ftex(3 * c) + '\\pi h^2\\frac{dh}{dt}' },
           { say: 'Now use this moment\'s values, $h = ' + n(h, 2) + '$ and $\\frac{dV}{dt} = ' + n(dV, 2) + '$:', tex: n(dV, 2) + ' = ' + ftex(3 * c) + '\\pi(' + n(h, 2) + ')^2\\frac{dh}{dt}' },
-          { say: 'Solve:', tex: '\\frac{dh}{dt} \\approx ' + n(s.d.h, 3) + '\\text{ ft/min},\\quad \\frac{dr}{dt} = ' + ftex(k) + '\\frac{dh}{dt} \\approx ' + n(s.d.r, 3) + '\\text{ ft/min}' }
+          { say: 'Solve:', tex: '\\frac{dh}{dt} ' + eqa(s.d.h, 3) + '\\text{ ft/min},\\quad \\frac{dr}{dt} = ' + ftex(k) + '\\frac{dh}{dt} ' + eqa(s.d.r, 3) + '\\text{ ft/min}' }
         ];
       },
       meaning: function(h, dV){
@@ -143,7 +147,7 @@
     shadow: {
       id: 'shadow', name: 'Streetlight shadow', short: 'Shadow', Hl: 15, hp: 6,
       driver: { key: 'x', min: 0, max: 36, start: 10 },
-      rate: { key: 'x', label: 'Walks away at', sym: '\\frac{dx}{dt}', min: -6, max: 6, step: 0.5, value: 4, unit: 'ft/s' },
+      rate: { key: 'x', label: 'Walks away at', neg: 'Walks toward the post at', sym: '\\frac{dx}{dt}', min: -6, max: 6, step: 0.5, value: 4, unit: 'ft/s' },
       watch: 's', time: 's', speed: 1,
       qs: [
         { key: 'x', sym: 'x', name: 'Person to the post', unit: 'ft', rate: 'ft/s' },
@@ -174,7 +178,7 @@
     ripple: {
       id: 'ripple', name: 'Spreading ripple', short: 'Ripple',
       driver: { key: 'r', min: 0.2, max: 14, start: 6 },
-      rate: { key: 'r', label: 'Radius grows at', sym: '\\frac{dr}{dt}', min: -2, max: 3, step: 0.25, value: 1.5, unit: 'ft/s' },
+      rate: { key: 'r', label: 'Radius grows at', neg: 'Radius shrinks at', sym: '\\frac{dr}{dt}', min: -2, max: 3, step: 0.25, value: 1.5, unit: 'ft/s' },
       watch: 'A', time: 's', speed: 1,
       qs: [
         { key: 'r', sym: 'r', name: 'Radius', unit: 'ft', rate: 'ft/s' },
@@ -189,8 +193,8 @@
         return [
           { say: 'The area inside a circle of radius $r$:', tex: 'A = \\pi r^2' },
           { say: 'Differentiate with respect to $t$ ($r$ changes, so the chain rule brings in $\\frac{dr}{dt}$):', tex: '\\frac{dA}{dt} = 2\\pi r\\frac{dr}{dt}' },
-          { say: 'This moment: $r = ' + n(r, 2) + '$ ft and $\\frac{dr}{dt} = ' + n(dr, 2) + '$ ft/s:', tex: '\\frac{dA}{dt} = 2\\pi(' + n(r, 2) + ')(' + n(dr, 2) + ') \\approx ' + n(s.d.A, 3) + '\\text{ ft}^2\\text{/s}' },
-          { say: 'The circumference grows at a steady rate:', tex: 'C = 2\\pi r,\\quad \\frac{dC}{dt} = 2\\pi\\frac{dr}{dt} \\approx ' + n(s.d.C, 3) + '\\text{ ft/s}' }
+          { say: 'This moment: $r = ' + n(r, 2) + '$ ft and $\\frac{dr}{dt} = ' + n(dr, 2) + '$ ft/s:', tex: '\\frac{dA}{dt} = 2\\pi(' + n(r, 2) + ')(' + n(dr, 2) + ') ' + eqa(s.d.A, 3) + '\\text{ ft}^2\\text{/s}' },
+          { say: 'The circumference grows at a steady rate:', tex: 'C = 2\\pi r,\\quad \\frac{dC}{dt} = 2\\pi\\frac{dr}{dt} ' + eqa(s.d.C, 3) + '\\text{ ft/s}' }
         ];
       },
       meaning: function(r, dr){
@@ -203,7 +207,7 @@
     balloon: {
       id: 'balloon', name: 'Rising balloon', short: 'Balloon', d: 500,
       driver: { key: 'h', min: 0, max: 1600, start: 300 },
-      rate: { key: 'h', label: 'Balloon rises at', sym: '\\frac{dh}{dt}', min: -200, max: 300, step: 10, value: 150, unit: 'ft/min' },
+      rate: { key: 'h', label: 'Balloon rises at', neg: 'Balloon sinks at', sym: '\\frac{dh}{dt}', min: -200, max: 300, step: 10, value: 150, unit: 'ft/min' },
       watch: 't', time: 'min', speed: 0.5,
       qs: [
         { key: 'h', sym: 'h', name: 'Height of the balloon', unit: 'ft', rate: 'ft/min' },
@@ -221,8 +225,8 @@
         return [
           { say: 'The observer is 500 ft from the launch point, so at every moment', tex: '\\tan\\theta = \\frac{h}{500}' },
           { say: 'Differentiate both sides with respect to $t$ (chain rule on $\\tan\\theta$):', tex: '\\sec^2\\theta\\,\\frac{d\\theta}{dt} = \\frac{1}{500}\\frac{dh}{dt}' },
-          { say: 'This moment: $h = ' + n(h, 1) + '$, so', tex: '\\sec^2\\theta = 1 + \\tan^2\\theta = 1 + \\left(\\frac{' + n(h, 1) + '}{500}\\right)^2 \\approx ' + n(sec2, 4) },
-          { say: 'Substitute $\\frac{dh}{dt} = ' + n(dh, 1) + '$ and solve:', tex: '\\frac{d\\theta}{dt} = \\frac{' + n(dh, 1) + '}{500(' + n(sec2, 4) + ')} \\approx ' + n(s.d.t, 4) + '\\text{ rad/min}' }
+          { say: 'This moment: $h = ' + n(h, 1) + '$, so', tex: '\\sec^2\\theta = 1 + \\tan^2\\theta = 1 + \\left(\\frac{' + n(h, 1) + '}{500}\\right)^2 ' + eqa(sec2, 4) },
+          { say: 'Substitute $\\frac{dh}{dt} = ' + n(dh, 1) + '$ and solve:', tex: '\\frac{d\\theta}{dt} = \\frac{' + n(dh, 1) + '}{500(' + n(sec2, 4) + ')} ' + eqa(s.d.t, 4) + '\\text{ rad/min}' }
         ];
       },
       meaning: function(h, dh){
@@ -234,6 +238,11 @@
     }
   };
   var ORDER = ['ladder', 'cone', 'shadow', 'ripple', 'balloon'];
+  /* Explore prints every value with these places (review 2026-12-18, must fix 5). The moment (the driver) is snapped to
+     its places, so every number on screen is computed at the moment as shown; the others carry enough places that the
+     chain checks by hand (r = 0.4h is exact at two, y = √(169 − x²) to three). */
+  var PREC = { ladder: { x: 1, y: 3, t: 2 }, cone: { V: 1, h: 1, r: 2 }, shadow: { x: 1, s: 1, z: 1 }, ripple: { r: 1, A: 1, C: 1 }, balloon: { h: 0, t: 2, s: 2 } };
+  function snap(id, u){ var p = Math.pow(10, PREC[id][SCENES[id].driver.key]); return Math.round(u * p) / p; }
   /* Clamp the driver into its range and step it; stop at an end. */
   function step(scene, u, rate, dt){
     var D = scene.driver, v = scene.advance(u, rate, dt);
@@ -266,8 +275,11 @@
 
   var GEN = {};
   GEN.ladder = function(r){
-    var trip = r.pick([[13, 5, 12], [13, 12, 5], [10, 6, 8], [10, 8, 6], [15, 9, 12], [15, 12, 9], [17, 8, 15], [17, 15, 8], [25, 7, 24], [25, 24, 7], [25, 15, 20], [25, 20, 15]]);
-    var L = trip[0], x = trip[1], y = trip[2], k = r.pick([1, 1.5, 2, 3, 4]), top = r() < 0.4;
+    /* Depth (owner 2026-12-16): every Pythagorean ladder up to 30 ft (3-4-5, 5-12-13, 8-15-17, 7-24-25, 20-21-29 and
+       their multiples, either leg on the ground), eight given speeds, either end given: about 500 problems. */
+    var base = r.pick([[5, 3, 4], [13, 5, 12], [17, 8, 15], [25, 7, 24], [29, 20, 21]]), mult = r.int(1, Math.max(1, Math.floor(30 / base[0])));
+    var trip = r() < 0.5 ? [base[0] * mult, base[1] * mult, base[2] * mult] : [base[0] * mult, base[2] * mult, base[1] * mult];
+    var L = trip[0], x = trip[1], y = trip[2], k = r.pick([0.5, 1, 1.5, 2, 2.5, 3, 4, 5]), top = r() < 0.4;
     var L2 = L * L, dx, dy;
     if(!top){ dx = k; dy = -x * dx / y; } else { dy = -k; dx = -y * dy / x; }
     var fps = n(k) + (k === 1 ? ' foot' : ' feet') + ' per second', known = top ? 'the top slides down the wall at ' + fps : 'the bottom slides away from the wall at ' + fps;
@@ -363,15 +375,16 @@
     var solution = [
       'Similar triangles at every depth: $\\frac{r}{h} = \\frac{' + R + '}{' + Ht + '}$, so $r = ' + kt + 'h$ and $V = \\frac{1}{3}\\pi\\left(' + kt + 'h\\right)^2 h = ' + ct + '\\pi h^3$.',
       'Differentiate: $\\frac{dV}{dt} = ' + c3 + '\\pi h^2\\frac{dh}{dt}$.',
-      'Substitute $h = ' + h + '$ and $\\frac{dV}{dt} = ' + dV + '$: $' + dV + ' = ' + c3 + '\\pi(' + h + ')^2\\frac{dh}{dt}$, so $\\frac{dh}{dt} = ' + ftex(dV / (3 * c * h * h)) + '\\cdot\\frac{1}{\\pi} \\approx ' + n(dh) + '$ ft/min.',
+      'Substitute $h = ' + h + '$ and $\\frac{dV}{dt} = ' + dV + '$: $' + dV + ' = ' + c3 + '\\pi(' + h + ')^2\\frac{dh}{dt}$, so $\\frac{dh}{dt} = ' + overPi(dV / (3 * c * h * h)) + ' \\approx ' + n(dh) + '$ ft/min.',
       '$\\frac{dr}{dt} = ' + kt + '\\frac{dh}{dt} \\approx ' + n(dr) + '$ ft/min.'
     ];
     return { text: text, steps: steps, solution: solution, values: { R: R, H: Ht, h: h, dV: dV, dh: dh, dr: dr } };
   };
 
   GEN.shadow = function(r){
-    var pair = r.pick([[15, 6], [12, 6], [18, 6], [16, 6], [20, 5], [15, 5], [14, 6]]);
-    var Hl = pair[0], hp = pair[1], w = r.pick([3, 4, 5, 6]), x = r.pick([10, 12, 15, 20, 24, 30]), k = hp / (Hl - hp);
+    // Depth: lights 12 to 24 ft, walkers 5 to 6.5 ft, walking 2 to 7 ft/s, 8 to 40 ft from the post: about 2,000 problems
+    var pair = r.pick([[15, 6], [12, 6], [18, 6], [16, 6], [20, 5], [15, 5], [14, 6], [24, 6], [21, 6], [13, 6.5], [20, 6.5], [22, 5.5], [18, 5]]);
+    var Hl = pair[0], hp = pair[1], w = r.pick([2, 2.5, 3, 3.5, 4, 5, 6, 7]), x = r.pick([8, 10, 12, 15, 18, 20, 24, 30, 36, 40]), k = hp / (Hl - hp);
     var ds = k * w, dz = w + ds;
     var text = H('<p>A person ' + hp + ' feet tall walks away from a ' + Hl + '-foot streetlight at ' + w + ' feet per second. When the person is ' + x + ' feet from the post, how fast is the shadow getting longer, and how fast is the tip of the shadow moving?</p><p class="bt-small">Let <i>x</i> be the person\'s distance from the post and <i>s</i> the length of the shadow, in feet, at time <i>t</i> seconds.</p>');
     var kt = ftex(k);
@@ -411,7 +424,8 @@
   };
 
   GEN.ripple = function(r){
-    var r0 = r.pick([3, 4, 5, 6, 8, 10]), k = r.pick([0.5, 1, 1.5, 2, 3]), byArea = r() < 0.5;
+    // Depth: radius 2 to 15 ft, ten speeds, given by the radius or by the area: about 280 problems
+    var r0 = r.int(2, 15), k = r.pick([0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 2.5, 3, 4]), byArea = r() < 0.5;
     var dA = 2 * Math.PI * r0 * k, A = Math.PI * r0 * r0;
     var when = byArea ? 'the area inside the ripple is ' + (r0 * r0) + 'π square feet' : 'the radius is ' + r0 + ' feet';
     var text = H('<p>A stone drops into a pond, and a circular ripple spreads so that its radius grows at ' + n(k) + (k === 1 ? ' foot' : ' feet') + ' per second. How fast is the area inside the ripple growing when ' + when + '?</p><p class="bt-small">Let <i>r</i> be the radius in feet and <i>A</i> the area in square feet, at time <i>t</i> seconds.</p>');
@@ -452,8 +466,9 @@
 
   GEN.balloon = function(r){
     // a whole number of feet high (400 × 4/3 would be 533.333...)
-    var d = r.pick([300, 400, 500, 600, 800]), ratio = r.pick([[3, 4], [4, 3], [1, 1], [1, 2], [2, 1]].filter(function(q){ return d * q[0] % q[1] === 0; })), h = d * ratio[0] / ratio[1];
-    var v = r.pick([100, 120, 150, 200, 240, 300]);
+    // Depth: the observer 200 to 1,200 ft away, seven heights in proportion, nine speeds: about 400 problems
+    var d = r.int(2, 12) * 100, ratio = r.pick([[3, 4], [4, 3], [1, 1], [1, 2], [2, 1], [3, 2], [2, 3]].filter(function(q){ return d * q[0] % q[1] === 0; })), h = d * ratio[0] / ratio[1];
+    var v = r.pick([60, 80, 100, 120, 150, 180, 200, 240, 300]);
     var tan = h / d, sec2 = 1 + tan * tan, dth = v / (d * sec2);
     var text = H('<p>A hot-air balloon rises straight up from a field at ' + v + ' feet per minute. An observer stands on the ground ' + d + ' feet from the launch point. How fast is the angle of elevation of the observer\'s line of sight increasing when the balloon is ' + n(h) + ' feet high?</p><p class="bt-small">Let <i>h</i> be the height in feet and <i>θ</i> the angle of elevation in radians, at time <i>t</i> minutes.</p>');
     var steps = [
@@ -507,7 +522,7 @@
   }
 
   M.register('relatedRates', {
-    SCENES: SCENES, ORDER: ORDER, KINDS: Object.keys(GEN), TITLE: TITLE,
+    SCENES: SCENES, ORDER: ORDER, PREC: PREC, snap: snap, KINDS: Object.keys(GEN), TITLE: TITLE,
     step: step, curve: curve, generate: generate,
     n: n, rat: rat, ftex: ftex, fmtRate: function(x){ return neg(M.fmt(x, 3)); }
   });

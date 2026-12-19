@@ -2365,8 +2365,17 @@ function nextScenario(){
   return i >= 0 ? list[(i + 1) % list.length] : SCENARIOS[(SCENARIOS.indexOf(currentScenario) + 1) % SCENARIOS.length];
 }
 
-function startScenario(id){
+/* Each start is a new patient for the same call (assets/scenario-vary.js: age, sex where the case allows, vitals
+   shifted inside their clinical band, the complaint's wording, a piece of history, a finding around them); "Try this
+   call again" keeps the same patient. ?v=<seed> opens a given patient, ?v=0 the call exactly as written. */
+let currentSeed = null;
+function startScenario(id, same){
   if(!G.canUse('scenarios')) return;
+  if (window.NremtScenarioVary) {
+    const vq = new URLSearchParams(location.search).get('v');
+    const seed = same && currentSeed != null ? currentSeed : (currentSeed == null && vq != null && /^\d+$/.test(vq) ? +vq : null);
+    currentSeed = window.NremtScenarioVary.apply(SCENARIOS, id, seed).seed;
+  }
   currentScenario = SCENARIOS.find(s => s.id === id);
   currentNodeId = currentScenario.startNode;
   pathLog = [];
@@ -2470,7 +2479,7 @@ function scoreCard(host, deb, ending, nxt){
     step: { act: 'next', label: 'Next call: ' + nxt.title },
     retry: { act: 'again', label: 'Try this call again' },
     also: [{ act: 'picker', label: 'All scenarios' }]
-  }, { next: () => startScenario(nxt.id), again: () => startScenario(currentScenario.id), picker: () => backToPicker() }, () => {
+  }, { next: () => startScenario(nxt.id), again: () => startScenario(currentScenario.id, true), picker: () => backToPicker() }, () => {
     // Drawn: the card's outcome and buttons stand in for the badge and the dock's two buttons.
     document.querySelectorAll('.sim-end-acts, #simBox .ending-badge').forEach(el => { el.hidden = true; el.style.display = 'none'; });
   });
@@ -2593,7 +2602,7 @@ function renderNode(consequenceText){
         </div>
         ${window.LevlNextStep ? LevlNextStep('nremt', { tags: ['nremt:' + currentScenario.id] }) : ''}`;
       const nxt = nxtCall;
-      document.getElementById('simAgain').addEventListener('click', () => startScenario(currentScenario.id));
+      document.getElementById('simAgain').addEventListener('click', () => startScenario(currentScenario.id, true));
       document.getElementById('simNext').addEventListener('click', () => startScenario(nxt.id));
       /* The finished card (standard frame): how the call went, Next call, then Try again, All scenarios and the
          Keep going links; the path and the debrief stay on the stage, where each decision can be gone back to. */
@@ -2603,7 +2612,7 @@ function renderNode(consequenceText){
           text: (missedSteps ? missedSteps + ' skipped or out-of-order step' + (missedSteps === 1 ? '' : 's') + ' went to your Review queue. ' : '') +
             (pathLog.some(p => p.alternatives.length) ? 'Go back to any decision in your path to try the other branch.' : ''),
           next: { label: 'Next call: ' + nxt.title, onClick: () => startScenario(nxt.id) },
-          links: [{ label: 'Try this call again', onClick: () => startScenario(currentScenario.id) }, { label: 'All scenarios', onClick: () => backToPicker() }]
+          links: [{ label: 'Try this call again', onClick: () => startScenario(currentScenario.id, true) }, { label: 'All scenarios', onClick: () => backToPicker() }]
             .concat([].slice.call(keep.querySelectorAll('a[href]'), 0, 2).map(a => ({ label: a.textContent.replace(/\s+/g, ' ').trim(), href: a.getAttribute('href') })))  }, Q);
       }
       box.innerHTML = `
@@ -2647,7 +2656,7 @@ function renderNode(consequenceText){
       <p class="node-text">${node.text}</p>
       ${missedSteps ? `<p class="debrief-review">${missedSteps} skipped or out-of-order step${missedSteps === 1 ? '' : 's'} went to your <a href="review.html">Review queue</a>. Each leaves it when you take the better choice on a later run.</p>` : ''}
       ${window.LevlNextStep ? LevlNextStep('nremt', { tags: ['nremt:' + currentScenario.id],
-        also: [{ label: 'Try this scenario again', act: () => startScenario(currentScenario.id) }] }) : ''}
+        also: [{ label: 'Try this scenario again', act: () => startScenario(currentScenario.id, true) }] }) : ''}
       <div class="path-log">
         <div class="path-log-title">Your path through this call</div>
         <ol>
@@ -2740,7 +2749,10 @@ if (studio && !V2) studio.hint({ target: document.querySelector('#pickerGrid [da
    that call's scored run in Test yourself; #test and #run open Test yourself. */
 let explore = null;
 if (V2) {
-  explore = window.NremtScenarioExplore.build({ studio, scenarios: SCENARIOS, cats: CATS, catOf,
+  // Explore keeps its own copy of the calls, so its patient never changes under it while a run starts another
+  const exploreCalls = JSON.parse(JSON.stringify(SCENARIOS));
+  explore = window.NremtScenarioExplore.build({ studio, scenarios: exploreCalls, cats: CATS, catOf,
+    vary: window.NremtScenarioVary ? (list, id) => window.NremtScenarioVary.apply(list, id) : null,
     gate: () => G.canUse('scenarios') ? '' : G.gate('scenarios', 'scenario-sim') });
   window.NremtStudio.kit2(studio, { stage: explore.stage, ref: explore.ref,
     parts: [{ value: 'run', label: 'Run a call', stage: runStage, dock: simDock }],
@@ -2767,6 +2779,7 @@ if (V2) {
 <script src="assets/body-figures.js" defer></script>
 <script src="assets/scenario-monitor.js" defer></script>
 <script src="assets/patient-draw.js" defer></script>
+<script src="assets/scenario-vary.js" defer></script>
 <script src="assets/scenario-explore.js" defer></script>
 <script src="../assets/course/card-loader.js" defer></script>
 <script src="assets/nav.js" defer></script>

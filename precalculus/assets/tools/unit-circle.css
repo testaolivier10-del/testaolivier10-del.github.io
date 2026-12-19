@@ -103,3 +103,95 @@
 .uc-dsvg .cd-yours{stroke:#D55E00;stroke-dasharray:7 5;fill:none;stroke-width:2.4;}
 .uc-dsvg text.cd-yours{fill:#B34700;stroke:var(--uc-paper);stroke-width:4px;stroke-dasharray:none;paint-order:stroke;font-weight:800;font-size:14px;}
 :root[data-theme="dark"] .uc-dsvg .cd-yours{stroke:#F29A5C;} :root[data-theme="dark"] .uc-dsvg text.cd-yours{fill:#F29A5C;}
+
+/* ======================================================= tools v2 Explore (docs/tools-v2-pcalc-unit-circle-brief.md)
+   A bicycle wheel of radius 1 on a stand against a wall, a green tape along the arc, graph paper beside it. One colour
+   per idea, the same as the drill: the arc (θ) the course green, cos θ blue, sin θ red, tan θ purple. */
+.uc2,.uc2-ref{--u2-cos:#0072B2;--u2-sin:#B0123A;--u2-tan:#7A4F9E;--u2-arc:var(--cink,#11592F);--u2-ink:#1E2A36;
+  --u2-w0:#EFE9DF;--u2-w1:#E2D8C8;--u2-paper:#FFFDF8;--u2-grid:rgba(40,80,140,.16);--u2-grid2:rgba(40,80,140,.08);
+  --u2-t0:#3A3F45;--u2-t1:#16191C;--u2-r0:#F4F6F8;--u2-r1:#AEB6BF;--u2-r2:#6E7781;--u2-spoke:#8D959E;--u2-stand:#4B5560;
+  --u2-post:#C89B5C;--u2-postk:#5A3D18;--u2-lab:#FFFFFF;--u2-tape:#2E8B57;--u2-tape-ink:#FFFFFF;}
+:root[data-theme="dark"] .uc2,:root[data-theme="dark"] .uc2-ref{--u2-cos:#6BB4E8;--u2-sin:#F590AC;--u2-tan:#C3A3E0;--u2-arc:#7FE0A6;--u2-ink:#E8EDF2;
+  --u2-w0:#262B33;--u2-w1:#1C2027;--u2-paper:#2C323B;--u2-grid:rgba(160,200,255,.16);--u2-grid2:rgba(160,200,255,.07);
+  --u2-t0:#0E1012;--u2-t1:#000;--u2-r0:#D8DEE5;--u2-r1:#8A939D;--u2-r2:#4E5660;--u2-spoke:#7D8690;--u2-stand:#8A96A3;
+  --u2-post:#9C7744;--u2-postk:#F0DDBF;--u2-lab:#1A2230;--u2-tape:#3FAE72;--u2-tape-ink:#0B1A10;}
+.uc2{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+.uc2[hidden],.uc2 [hidden]{display:none !important;}
+.uc2-scene{position:relative;flex:1 1 auto;min-height:380px;border-radius:16px;overflow:hidden;background:var(--u2-w1);box-shadow:0 2px 4px rgba(40,30,15,.14),0 10px 26px rgba(40,30,15,.12);}
+.uc2-bg,.uc2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+.uc2-bg{pointer-events:none;}
+.uc2-svg{touch-action:pan-y;}
+.uc2-svg.is-fade .uc2-dyn,.uc2-svg.is-fade .uc2-labs{animation:uc2-fade .24s ease-out;}
+@keyframes uc2-fade{from{opacity:.2;}to{opacity:1;}}
+@media (max-width:999.98px){ .uc2-scene{flex:none;height:clamp(360px,calc(100vh - 330px),660px);height:clamp(360px,calc(100svh - 330px),660px);min-height:0;} }
+@media (max-width:640px){ .uc2-scene{border-radius:12px;height:clamp(400px,calc(100svh - 395px),640px);} .uc2{gap:8px;} .uc2 .tk2-purpose{font-size:14.5px;} }
+.uc2-lines{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;flex:none;}
+.uc2-acts{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto;}
+.uc2 .tk2-cz.is-ang,.uc2 .tk2-cz.is-arc{--cz:var(--u2-arc);--cz-ink:var(--u2-arc);}
+.uc2 .tk2-cz.is-sin{--cz:var(--u2-sin);--cz-ink:var(--u2-sin);}
+.uc2 .tk2-cz.is-cos{--cz:var(--u2-cos);--cz-ink:var(--u2-cos);}
+.uc2 .tk2-cz.is-tan{--cz:var(--u2-tan);--cz-ink:var(--u2-tan);}
+:root[data-theme="dark"] .uc2 .tk2-tag{color:#10170F;}
+/* the wall, the paper, the wheel */
+.uc2s-w0{stop-color:var(--u2-w0);} .uc2s-w1{stop-color:var(--u2-w1);}
+.uc2s-t0{stop-color:var(--u2-t0);} .uc2s-t1{stop-color:var(--u2-t1);}
+.uc2s-r0{stop-color:var(--u2-r0);} .uc2s-r1{stop-color:var(--u2-r1);} .uc2s-r2{stop-color:var(--u2-r2);}
+.uc2-paper{fill:var(--u2-paper);stroke:rgba(0,0,0,.08);}
+.uc2-grid{stroke:var(--u2-grid);stroke-width:1;} .uc2-grid.is-soft{stroke:var(--u2-grid2);}
+.uc2-gaxis{stroke:var(--u2-ink);stroke-width:1.6;opacity:.7;}
+.uc2-axis{stroke:var(--u2-ink);stroke-width:1.4;opacity:.45;}
+.uc2-asym{stroke:var(--u2-tan);stroke-width:1.6;stroke-dasharray:6 5;opacity:.75;}
+.uc2-tk{font:800 12.5px var(--font-ui);fill:var(--u2-ink);opacity:.8;font-variant-numeric:tabular-nums;}
+.uc2-axl{font:italic 900 14px var(--font-ui);fill:var(--u2-ink);opacity:.75;}
+.uc2-stand{fill:none;stroke:var(--u2-stand);stroke-width:5;stroke-linecap:round;opacity:.75;}
+.uc2-foot{fill:var(--u2-stand);opacity:.8;}
+.uc2-tshadow{fill:none;stroke:rgba(0,0,0,.18);}
+.uc2-rim{fill:none;stroke-width:5;}
+.uc2-rim-in{fill:none;stroke:rgba(0,0,0,.25);stroke-width:1;}
+.uc2-sp{fill:var(--u2-paper);stroke:var(--u2-ink);stroke-width:1.2;opacity:.8;}
+.uc2-sp.is-ax{fill:var(--u2-ink);}
+.uc2-spoke{fill:none;stroke:var(--u2-spoke);stroke-width:1.2;opacity:.75;}
+.uc2-tread{fill:none;stroke:rgba(255,255,255,.16);stroke-width:4;}
+.uc2-hub{stroke:rgba(0,0,0,.35);stroke-width:1;}
+.uc2-valve{fill:var(--u2-r1);stroke:rgba(0,0,0,.4);stroke-width:1;}
+.uc2-post{fill:var(--u2-post);stroke:rgba(0,0,0,.25);stroke-width:1;}
+.uc2-postk{stroke:var(--u2-postk);stroke-width:1.4;}
+/* the tape, the legs, the graphs */
+.uc2-tape{fill:none;stroke:var(--u2-tape);stroke-linecap:butt;}
+.uc2-tape-s{fill:none;stroke:rgba(0,0,0,.25);stroke-linecap:butt;transform:translate(1px,1.5px);}
+.uc2-tick{stroke:var(--u2-tape-ink);stroke-width:2;}
+.uc2-amark{fill:none;stroke:var(--u2-arc);stroke-width:2;}
+.uc2-cos{stroke:var(--u2-cos);stroke-width:5;stroke-linecap:round;}
+.uc2-sin{stroke:var(--u2-sin);stroke-width:5;stroke-linecap:round;}
+.uc2-cos.is-dim,.uc2-sin.is-dim{stroke-width:3;opacity:.55;}
+.uc2-rad{stroke:var(--u2-ink);stroke-width:2.2;opacity:.85;}
+.uc2-right{fill:none;stroke:var(--u2-ink);stroke-width:1.3;opacity:.6;}
+.uc2-cos-c{fill:none;stroke:var(--u2-cos);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+.uc2-sin-c{fill:none;stroke:var(--u2-sin);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+.uc2-tan-c{fill:none;stroke:var(--u2-tan);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+.uc2-bar{stroke-width:4;stroke-linecap:round;opacity:.55;}
+.uc2-cos-b{stroke:var(--u2-cos);} .uc2-sin-b{stroke:var(--u2-sin);}
+.uc2-level{stroke:var(--u2-sin);stroke-width:1.4;stroke-dasharray:3 5;opacity:.75;}
+.uc2-dot{stroke:var(--u2-paper);stroke-width:2;}
+.uc2-cos-d{fill:var(--u2-cos);} .uc2-sin-d{fill:var(--u2-sin);} .uc2-tan-d{fill:var(--u2-tan);}
+.uc2-beam{stroke:var(--u2-tan);stroke-width:2.4;stroke-dasharray:9 5;opacity:.85;}
+.uc2-tanseg{stroke:var(--u2-tan);stroke-width:6;stroke-linecap:round;}
+.uc2-tanar{fill:none;stroke:var(--u2-tan);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+/* labels: plain text with a halo, or a pill */
+.uc2-lt{font:800 13.5px var(--font-ui);paint-order:stroke;stroke:var(--u2-paper);stroke-width:3.5px;stroke-linejoin:round;}
+.uc2-lab rect{fill:var(--u2-lab);stroke:currentColor;stroke-width:1.5;}
+.uc2-lab rect + .uc2-lt{font-size:13px;stroke:none;}
+.uc2-lab.is-tape .uc2-lt{font-size:11.5px;fill:var(--u2-arc);}
+.uc2-lab.is-th .uc2-lt{fill:var(--u2-arc);font-style:italic;font-weight:900;}
+.uc2-lab.is-cos{color:var(--u2-cos);} .uc2-lab.is-cos .uc2-lt{fill:var(--u2-cos);}
+.uc2-lab.is-sin{color:var(--u2-sin);} .uc2-lab.is-sin .uc2-lt{fill:var(--u2-sin);}
+.uc2-lab.is-tan{color:var(--u2-tan);} .uc2-lab.is-tan .uc2-lt{fill:var(--u2-tan);}
+.uc2-lab.is-asym .uc2-lt{fill:var(--u2-tan);font-size:12px;}
+.uc2-lab.is-ink .uc2-lt{fill:var(--u2-ink);}
+/* "?" */
+.uc2-ref h3{margin:14px 0 6px;font:900 15px var(--font-ui);}
+.uc2-tblw{overflow-x:auto;}
+.uc2-tbl{border-collapse:collapse;font:600 14px var(--font-ui);min-width:100%;}
+.uc2-tbl th,.uc2-tbl td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:center;}
+.uc2-go{min-width:44px;min-height:34px;border:1.5px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink);font:800 14px var(--font-ui);cursor:pointer;}
+.uc2-go:hover{border-color:var(--cink);} .uc2-go:focus-visible{outline:3px solid var(--cink);outline-offset:1px;}

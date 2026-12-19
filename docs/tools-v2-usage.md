@@ -59,3 +59,44 @@ Batch 3 (owner said go, 2026-12-17): budget 6,000,000 agent tokens, stop line 5,
 
 | Date | Agent (task) | Tokens | Batch 3 total |
 |---|---|---|---|
+| 2026-12-17 | arrow pusher library review + ochem accuracy (BLOCK: 4 small) | 313,914 | 313,914 |
+| 2026-12-17 | NREMT depth recheck (BLOCK: child age bands) | 160,412 | 474,326 |
+| 2026-12-17 | NREMT age band fix (builder) | 150,616 | 624,942 |
+| 2026-12-17 | Bio depth review fixes (builder, resumed) | 243,594 | 868,536 |
+| 2026-12-17 | Bio depth targeted recheck (PASS) | 166,367 | 1,034,903 |
+| 2026-12-17 | arrow pusher review fixes (builder) | 247,061 | 1,281,964 |
+| 2026-12-17 | arrow pusher targeted recheck (PASS; resumed, counted in full) | 333,434 | 1,615,398 |
+| 2026-12-17 | ochem lean builder: acid base and spectroscopy (2 tools; resumed after restart) | 603,942 | 2,219,340 |
+| 2026-12-18 | ochem acid base + spectroscopy review (BLOCK: 7 content and link items) | 288,612 | 2,507,952 |
+| 2026-12-18 | AP Stats lean builder: distribution areas, probability trees, regression lab (3 tools; resumed) | 587,958 | 3,095,910 |
+| 2026-12-18 | AP Stats lean review (BLOCK: 3 small) | 302,438 | 3,398,348 |
+| 2026-12-18 | ochem lean review fixes (builder, resumed; counted in full) | 655,864 | 4,054,212 |
+| 2026-12-18 | AP Calc lean builder: rule drills, curve analyzer, related rates (3 tools; resumed) | 674,373 | 4,728,585 |
+| 2026-12-18 | ochem lean recheck (2 text items, fixed by me) | 325,826 | 5,054,411 |
+| 2026-12-18 | AP Stats lean review fixes (builder, resumed; counted in full) | 634,979 | 5,689,390 |
+| 2026-12-18 | AP Physics lean builder: free body diagrams, projectile lab, energy bar charts (3 tools; resumed) | 605,840 | 6,295,230 |
+| 2026-12-18 | AP Calc lean review (BLOCK: 5 must fixes; carried to batch 4) | 339,707 | 6,634,937 |
+
+Batch 4 (owner said continue, 2026-12-19): budget 6,000,000 agent tokens, stop line 5,200,000.
+
+| Date | Agent (task) | Tokens | Batch 4 total |
+|---|---|---|---|
+| 2026-12-18 | AP Physics 1 review | 269,355 | 269,355 |
+| 2026-12-18 | AP Physics 1 fix round | 201,682 | 471,037 |
+| 2026-12-18 | AP Calculus AB fix round | 371,043 | 842,080 |
+| 2026-12-18 | AP Calculus AB targeted recheck | 222,979 | 1,065,059 |
+| 2026-12-18 | AP Precalculus lean builder (3 tools) | 613,288 | 1,678,347 |
+| 2026-12-19 | AP Precalculus review | 325,243 | 2,003,590 |
+| 2026-12-19 | AP Precalculus fix round | 271,547 | 2,275,137 |
+| 2026-12-19 | AP Precalculus targeted recheck | 191,250 | 2,466,387 |
+| 2026-12-19 | AP Chemistry lean builder (3 tools) | 657,471 | 3,123,858 |
+| 2026-12-19 | AP Chemistry review | 335,533 | 3,459,391 |
+| 2026-12-19 | AP Chemistry fix round | 370,754 | 3,830,145 |
+| 2026-12-19 | AP Chemistry content recheck (first try stopped on an unanswered prompt, uncounted) | 208,189 | 4,038,334 |
+
+Batch 4 ended 2026-12-19 at 4,038,334 counted (no new course group would fit under the 5.2M stop line). Done: 69 of 145 (52 live, 17 integrated on claude/tools-v2-all, waiting for the owner's OK to release).
+
+Batch 5 (owner said start, 2026-12-19): budget 6,000,000 agent tokens, stop line 5,200,000. Groups: APES (cycles, earth and climate, population growth), AP Stats (sampling lab, sampling distributions), then one more group if it fits.
+
+| Date | Agent (task) | Tokens | Batch 5 total |
+|---|---|---|---|

@@ -225,3 +225,7 @@ experimental units as the volunteers or runners (each person is a matched pair o
 would call the 40 arms or feet the units, since each treatment is applied to an arm or a foot. The drill offers only
 one units answer. Decide: keep the person as the unit (the pair), or key the arms and feet and call each person a
 pair (the drill would need a units answer per design). Until then the solution names the person.
+- **Distribution areas v2 (2026-12-17, `docs/tools-v2-stat-distribution-areas-brief.md`).** The old Explore drew a
+  normal curve with mean np and SD √(np(1 − p)) over the binomial bars "for comparison only". It is removed because the
+  normal approximation to the binomial is not in the revised course (`ced-text`). Confirm, or say whether a comparison
+  figure may appear in "?".

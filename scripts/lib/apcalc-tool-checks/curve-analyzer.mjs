@@ -84,12 +84,23 @@ export function check(data, map) {
     if (p.topic !== c.topic) errs.push(`${w}: topic ${p.topic}, context says ${c.topic}`);
     for (const s of p.steps) if (s.kind === 'choice' && s.correct !== 0) errs.push(`${w}: step ${s.key} key is not the first option`);
     if (p.type === 'incdec') {
-      const z = flips(f, v.p - 5, v.q + 5);
-      if (!close(ans(p, 'z'), Math.min(...z), 1e-3, 1e-3)) errs.push(`${w}: smaller critical point ${ans(p, 'z')}, scan ${z}`);
-      const sg = [f(v.p - 1), f((v.p + v.q) / 2), f(v.q + 1)].map(Math.sign);
+      // f′ = k · (factors) · (a positive factor): two or three zeros, one maybe squared (docs/tools-v2-calc-curve-analyzer-brief.md, Depth)
+      const zs = v.zs, z = flips(f, v.p - 5, v.q + 5), cuts = [-Infinity, ...zs, Infinity];
+      if (!close(ans(p, 'z'), Math.min(...zs), 1e-12)) errs.push(`${w}: smallest critical point ${ans(p, 'z')}, zeros ${zs}`);
+      if (z.some(q => !near(zs, q, 1e-3))) errs.push(`${w}: f′ changes sign at ${z}, not a keyed zero`);
+      const sg = cuts.slice(0, -1).map((a, i) => { const b = cuts[i + 1], m = a === -Infinity ? b - 1 : b === Infinity ? a + 1 : (a + b) / 2; return Math.sign(f(m)); });
       if (sg.join() !== v.sg.join()) errs.push(`${w}: signs of f′ disagree`);
-      const inc = opt0(p, 'inc');
-      if (sg[1] > 0 !== inc.includes(`(${v.p},${v.q})`)) errs.push(`${w}: the increasing intervals key is wrong (${inc})`);
+      // the key is the largest open intervals where f′ > 0 except at single points (AP® scoring): runs of one sign
+      // joined across a squared zero; no other option names the same set of points, split or joined
+      const runs = []; cuts.slice(0, -1).forEach((a, i) => { const last = runs[runs.length - 1]; if (last && last.s === sg[i]) last.b = cuts[i + 1]; else runs.push({ a, b: cuts[i + 1], s: sg[i] }); });
+      const ivs = (list) => list.map(r => `(${r.a === -Infinity ? '-∞' : r.a},${r.b === Infinity ? '∞' : r.b})`);
+      const want = ivs(runs.filter(r => r.s > 0)), split = ivs(cuts.slice(0, -1).map((a, i) => ({ a, b: cuts[i + 1], s: sg[i] })).filter(r => r.s > 0));
+      const sr = o => { const m = /<span class="sr-only">([^<]*)<\/span>/.exec(String(o)); return (m ? m[1] : strip(o)).replace(/−/g, '-'); };
+      const norm = t => t.replace(/\s+/g, '').replace(/and/g, '|');
+      const inc = norm(sr(S(p, 'inc').options[0])), wantT = want.length ? want.join('|') : 'nowhere';
+      if (inc !== wantT) errs.push(`${w}: the increasing intervals key is ${inc}, the signs give ${wantT}`);
+      const opts = S(p, 'inc').options.map(o => norm(sr(o)));
+      if (opts.slice(1).some(o => o === wantT || (split.length && o === split.join('|')))) errs.push(`${w}: another option names the increasing set (${opts.join(' / ')})`);
     }
     if (p.type === 'extrema') {
       const want = v.wk === 'max' ? 1 : -1, l = f(v.want - 1e-3), r = f(v.want + 1e-3);
@@ -124,11 +135,11 @@ export function check(data, map) {
     }
     if (p.type === 'optimize') {
       const [a, b] = p.fig.dom; let bx = a, by = f(a);
-      for (let i = 0; i <= 40000; i++) { const x = a + (b - a) * i / 40000, y = f(x); if (v.kind === 'can' ? y < by : y > by) { bx = x; by = y; } }
-      const xk = ans(p, v.kind === 'can' ? 'r' : 'x'), vk = ans(p, v.kind === 'box' ? 'V' : v.kind === 'fence' ? 'A' : 'S');
+      for (let i = 0; i <= 40000; i++) { const x = a + (b - a) * i / 40000, y = f(x); if (v.kind === 'can' || v.kind === 'cup' ? y < by : y > by) { bx = x; by = y; } }
+      const can = v.kind === 'can' || v.kind === 'cup', xk = ans(p, can ? 'r' : 'x'), vk = ans(p, v.kind === 'box' || v.kind === 'rect' ? 'V' : v.kind === 'fence' || v.kind === 'pens' ? 'A' : 'S');
       if (Math.abs(xk - bx) > (b - a) / 10000) errs.push(`${w}: best ${xk}, a grid finds ${bx}`);
       if (!close(vk, f(xk), 1e-9)) errs.push(`${w}: the optimal value is not the objective at the best point`);
-      const obj = Expr.fn(S(p, 'obj').cell.expr.answer, ['x']);
+      const obj = Expr.fn(S(p, 'obj').cell.expr.answer, S(p, 'obj').cell.expr.vars || ['x']);
       for (const x of [a + (b - a) * 0.3, a + (b - a) * 0.6]) if (!close(obj(x), f(x), 1e-9)) { errs.push(`${w}: the objective key disagrees with the figure`); break; }
     }
   });

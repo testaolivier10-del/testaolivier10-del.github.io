@@ -55,12 +55,24 @@ export function recheck(p, c, w, errs) {
       break;
     }
     case 'pyramid': {
-      if (!PYR_ECOS.includes(g.eco)) errs.push(`${w}: pyramid problems need an inverted ecosystem (pond or forest), got ${g.eco}`);
-      const { model } = runtime('energy-flow');
-      const P = model.pyramid(g.eco, 20000, 50, 0.1);
-      if (!model.inverted(P, g.key)) errs.push(`${w}: the ${g.key} pyramid of the ${g.eco} is not inverted`);
-      if (model.inverted(P, 'energy')) errs.push(`${w}: an energy pyramid came out inverted`);
-      const e = stepOf(p, 'energy'); if (e.options[e.correct] !== 'No, never') errs.push(`${w}: energy pyramid key must be "No, never"`);
+      // generated pyramids (practice depth): recompute the shape from the drawn values, the textbook shape for the
+      // quantity and the place, and the ratio or percent with ApEnvCalc
+      if (!PYR_ECOS.includes(g.eco)) errs.push(`${w}: pyramid problems need the pond or the forest context, got ${g.eco}`);
+      const { model } = runtime('energy-flow'), v = g.values || [], f = p.figure || {};
+      if (v.length < 3 || v.some(x => !(x > 0))) { errs.push(`${w}: needs 3 or more positive level values`); break; }
+      if (!f.levels || f.levels.map(l => l.value).join() !== v.join()) errs.push(`${w}: the figure does not draw the problem's values`);
+      let shape = 0; if (v[1] > v[0]) shape = 1; else if (v[v.length - 1] > v[v.length - 2]) shape = 2;
+      for (let i = 2; i < v.length; i++) if (v[i] >= v[i - 1]) errs.push(`${w}: level ${i + 1} is not smaller than the one below`);
+      const sh = stepOf(p, 'shape'); if (!sh || sh.correct !== shape) errs.push(`${w}: shape key ${sh && sh.correct}, the values give ${shape}`);
+      if (g.key === 'energy' && shape !== 0) errs.push(`${w}: an energy pyramid came out inverted`);
+      if (g.key === 'biomass' && g.eco === 'pond' && shape !== 1) errs.push(`${w}: water biomass should be inverted at the base`);
+      if (g.key === 'biomass' && g.eco === 'forest' && shape !== 0) errs.push(`${w}: land biomass should be upright`);
+      if (g.key === 'number' && shape !== (/trees/.test(g.names[0]) ? 1 : 0)) errs.push(`${w}: numbers should be inverted under trees only`);
+      const rs = stepOf(p, 'ratio'), want = g.key === 'energy' ? Calc.evaluate({ fn: 'fractionOf', args: [v[v.length - 1], v[0]] }) : shape === 1 ? v[1] / v[0] : v[0] / v[1];
+      if (!rs || !close(rs.cell.answer, want)) errs.push(`${w}: ratio key ${rs && rs.cell.answer}, the values give ${want}`);
+      if (shape === 1 && !stepOf(p, 'why')) errs.push(`${w}: an inverted pyramid needs its "why" step`);
+      if (g.key !== 'energy') { const e = stepOf(p, 'energy'); if (!e || e.options[e.correct] !== 'No, never') errs.push(`${w}: energy pyramid key must be "No, never"`); }
+      for (const x of v) if (!p.text.includes(model.big(x))) errs.push(`${w}: value ${x} not in the text`);
       break;
     }
     case 'web': {

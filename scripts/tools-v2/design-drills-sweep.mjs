@@ -196,8 +196,11 @@ if (!FRAMES) for (const dark of [false, true]) for (const w of WIDTHS) {
   // every experiment's setup and its results chart fit the stage (nothing under the side panel or the Enlarge button),
   // and stay readable: every label at least 11 px on screen
   const minLabs = [];
-  for (let i = 0; i < 16; i++) {
-    for (const view of ['setup', 'data']) {
+  // every experiment: the 16 authored and the quick ones (variables and hypotheses; practice depth 2026-12-16)
+  const NEX = await page.evaluate(() => document.querySelector('.dr-pick select').options.length);
+  ok(NEX >= 40, `${tag0}: ${NEX} experiments in the list (16 authored and the quick ones)`);
+  for (let i = 0; i < NEX; i++) {
+    for (const view of (i < 16 ? ['setup', 'data'] : ['setup'])) {
       await page.evaluate(([i, view]) => { const s = document.querySelector('.dr-pick select'); if (s.selectedIndex !== i) { s.selectedIndex = i; s.dispatchEvent(new Event('change', { bubbles: true })); } window.scrollTo(0, 0); setTimeout(() => { const b = document.querySelector(`.dr-view button[data-v="${view}"]`); if (b) b.click(); }, 50); }, [i, view]);
       await page.waitForTimeout(450);
       const r = await page.evaluate((view) => {
@@ -236,6 +239,7 @@ if (!FRAMES) for (const dark of [false, true]) for (const w of WIDTHS) {
       { const sm = await scanText(page); if (sm.length && sm[0].px < SMALL.px) SMALL = sm[0]; ok(!sm.length || sm[0].px >= 10.95, `${tag0} experiment ${i + 1} ${view}: text under 11 px: ${sm.filter(x => x.px < 10.95).map(x => `"${x.t}" ${x.px.toFixed(1)}`).join(', ')}`); }
       ok(!r.near.length, `${tag0} experiment ${i + 1} ${view}: texts collide: ${r.near.join(', ')}`);
       minLabs.push(r.minLab);
+      if (i >= 16) { const q = await page.evaluate(() => ({ drills: document.querySelectorAll('.ls-dr-steps > .dr-sec').length, view: !!document.querySelector('.ls-dr-stage .dr-view'), open: !!document.querySelector('.ls-dr-stage .dr-readsetup[open]') })); ok(q.drills === 3 && !q.view && q.open, `${tag0} experiment ${i + 1} (quick): ${q.drills} drills (want variables, null, alternative), results switch ${q.view}, setup open ${q.open}`); }
     }
   }
   if (minLabs.length) console.log(`${tag0}: Test yourself labels, smallest ${Math.min(...minLabs).toFixed(1)} px, median ${minLabs.sort((a, b) => a - b)[minLabs.length >> 1].toFixed(1)} px`);

@@ -232,3 +232,35 @@ Preview and shots regenerated in `/mnt/user-data/outputs/nremt-sound-trainer-v2/
 4. On the wide heart tab the tubing leaves down and outward on a diagonal before it drops, so it no longer crosses
    Erb's point under the pulmonic area (lung tabs unchanged).
 Sweep: 390 (2026) and 1440 (1982) pass, 0 failed; NREMT tests 71 pass.
+
+## Depth (2026-12-16, branch `claude/tools-v2-depth-nremt`)
+The depth audit found 12 sounds with one clip each (name it), 9 where questions and 5 when questions: a student learns
+the clip, not the sound. **No new sounds were made.** There are no more licensed recordings to add here, and a
+synthesized lung sound would teach a false texture (the reason `sound-bank.js` synthesizes only the heart, whose
+sounds are told apart by timing). What runs out instead is the context, so Test yourself has a fourth part, **"On a
+call"** (`nremt/assets/sound-call.js`): the same recordings on different patients, where what the sound means and what
+the EMT does first change with the patient. Ten questions a round:
+- **Listen** (about 3 in 10): a story that two or three sounds fit ("A 74 year old with both COPD and heart failure is
+  short of breath tonight"); play the recording and name it. The story cannot give it away, so the ear decides. Only
+  the three recordings (wheeze, crackles, stridor); 5 stories, 10 story and sound pairs.
+- **What it means** and **What you do first**: 15 calls over the six EMT sounds (wheeze: asthma, anaphylaxis, COPD;
+  crackles: pulmonary edema, pneumonia; stridor: croup, possible epiglottitis, anaphylaxis; snoring: after a seizure, after a fall (jaw thrust); gurgling: vomit, blood; diminished: tension
+  pneumothorax after a stab wound, the silent chest in asthma), 14 calls and 28 questions; each meaning question has its
+  own explanation. (The choking toddler call was dropped in review: a high noise on each breath is a sign of severe
+  obstruction, which does not fit "let him keep coughing".) Snoring, gurgling and diminished have no
+  recording here: the question says so and describes the sound in words; nothing is played for them.
+- Every patient's age (inside the call's range) and sex vary each time. Choices are four of similar length and kind;
+  the feedback says why the right one is right. Play, the choices and Next are on the stage under the call.
+- **Pool**: 38 distinct questions (28 means and act, 10 listen story and recording pairs), each with a
+  varied patient. A small pool by design: every call is a real teaching case, and more would be the same decisions
+  reworded.
+- **Sources**: the course notes (respiratory emergencies: wheeze, crackles, stridor, croup, epiglottitis, the silent
+  chest; ventilation and oxygen: the COPD target of 88 to 92%; airway management: snoring, gurgling, suction about 15
+  seconds, the jaw thrust; cardiac emergencies: CPAP if protocol allows; chest trauma: the occlusive dressing, lifting
+  an edge for a tension pneumothorax, ALS early); AAOS *Emergency Care and Transportation of the Sick and Injured*,
+  12th ed.; AHA guidelines (foreign body obstruction: an effective cough is left to work); National EMS Education
+  Standards (2021), Airway and Medicine.
+- **Checks**: `scripts/test/nremt-sound-call.test.mjs` (four distinct choices per question, every blank filled for any
+  patient, no dash punctuation, every listen sound a real recording). Sweep 390 (2,054 passed) and 1440 (2,010
+  passed), light and dark: a call with four choices, ten answers with feedback and Next on screen, the round card and
+  New round.

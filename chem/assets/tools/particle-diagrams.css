@@ -1,0 +1,87 @@
+/* Particle diagrams, tools v2 (chem/assets/tools/particle-diagrams.js; docs/tools-v2-chem-particle-diagrams-brief.md).
+   Loaded only by this page (chem/data/pages.json "kit2": true), after chem-tools.css (which still styles the Build the
+   after box part's boxes and palette, .pb-*). One colour per idea (Okabe-Ito, lighter in dark mode): reactants blue,
+   products bluish green, left over vermillion; cations purple, anions green; H₃O⁺ vermillion. Atoms in the course
+   colours (H white, C gray, O red, N blue, F pale green, Cl green). */
+.pd2{--pd-reac:#0072B2;--pd-reac-ink:#005A8C;--pd-prod:#009E73;--pd-prod-ink:#00704F;--pd-left:#D55E00;--pd-left-ink:#A64700;--pd-cat:#8E5BB5;--pd-an:#3E9B54;--pd-h3o:#D55E00;--pd-h3o-ink:#A64700;
+  --wall0:#EEF3F7;--wall1:#E2EAF0;--grout:#D3DDE5;--bn0:#D9D2C5;--bn1:#C4BBA9;--bn-edge:#A99F8E;
+  --glass:#8FA9BF;--gl0:rgba(214,230,242,.55);--gl1:rgba(255,255,255,.28);--box:rgba(236,244,250,.75);--water:rgba(120,176,214,.22);--water-top:rgba(90,150,200,.55);
+  display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+:root[data-theme="dark"] .pd2{--pd-reac:#56B4E9;--pd-reac-ink:#8CCBF2;--pd-prod:#2FB88F;--pd-prod-ink:#8BE3C8;--pd-left:#F08A4B;--pd-left-ink:#F6A878;--pd-cat:#B98BDB;--pd-an:#6CC77F;--pd-h3o:#F08A4B;--pd-h3o-ink:#F6A878;
+  --wall0:#1E2A36;--wall1:#18232E;--grout:#24323F;--bn0:#33302B;--bn1:#262420;--bn-edge:#4A453D;
+  --glass:#7F97AD;--gl0:rgba(140,170,195,.14);--gl1:rgba(80,110,140,.08);--box:rgba(30,45,60,.7);--water:rgba(86,150,200,.2);--water-top:rgba(120,180,225,.5);}
+.pd2 [hidden]{display:none !important;}
+.pd2-top{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;}
+.pd2 .tk2-tabs{margin:0;max-width:100%;}
+.pd2-pick{display:inline-flex;align-items:center;gap:6px;font:700 13px var(--font-ui);color:var(--muted);}
+.pd2-pick-s{min-height:36px;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 13px var(--font-ui);cursor:pointer;max-width:210px;}
+:root[data-theme="dark"] .pd2-pick-s{background:var(--surface2);}
+.pd2-pick-s:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.pd2-scene{position:relative;flex:none;border-radius:18px;overflow:hidden;background:var(--surface2);}
+.pd2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+.pd2-scene.is-swap .pd2-svg{animation:pd2-swap .3s ease-out;}
+@keyframes pd2-swap{0%{opacity:.3;} 100%{opacity:1;}}
+@media (max-width:640px){ .pd2-scene{border-radius:14px;} .pd2{gap:8px;} }
+.pd2-lines{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;flex:none;}
+.pd2-again{flex:none;margin-left:auto;min-height:40px;padding:0 14px;font-size:14px;background:var(--white);color:var(--cink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--cink) 45%, transparent);}
+:root[data-theme="dark"] .pd2-again{background:transparent;}
+.pd2 .tk2-cz{white-space:nowrap;}
+.pd2 .tk2-cz.is-reac{--cz:var(--pd-reac);--cz-ink:var(--pd-reac-ink);} .pd2 .tk2-cz.is-prod{--cz:var(--pd-prod);--cz-ink:var(--pd-prod-ink);}
+.pd2 .tk2-cz.is-left,.pd2 .tk2-cz.is-h3o{--cz:var(--pd-left);--cz-ink:var(--pd-left-ink);}
+.pd2 .tk2-cz.is-cat{--cz:var(--pd-cat);--cz-ink:var(--pd-cat);} .pd2 .tk2-cz.is-an{--cz:var(--pd-an);--cz-ink:var(--pd-an);}
+.pd2 .tk2-cz.is-wat,.pd2 .tk2-cz.is-ink,.pd2 .tk2-cz.is-acid{--cz:var(--ink);--cz-ink:var(--ink);}
+/* the lab */
+.pd2-wall{fill:url(#pd2g-wall);} .pd2s-w0{stop-color:var(--wall0);} .pd2s-w1{stop-color:var(--wall1);}
+.pd2-grout{stroke:var(--grout);stroke-width:1;fill:none;}
+.pd2-bench{fill:url(#pd2g-bench);} .pd2s-b0{stop-color:var(--bn0);} .pd2s-b1{stop-color:var(--bn1);}
+.pd2-benchedge{stroke:var(--bn-edge);stroke-width:1.5;fill:none;}
+.pd2-shadow,.pd2-boxsh{fill:#000;fill-opacity:.12;}
+.pd2-shelf{fill:color-mix(in srgb, var(--bn1) 80%, #000);}
+/* React: the boxes, the tray */
+.pd2-boxbody{fill:var(--box);} .pd2-boxrim{fill:none;stroke:var(--glass);stroke-width:2.6;}
+.pd2-shine{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:3.5;stroke-linecap:round;} :root[data-theme="dark"] .pd2-shine{stroke-opacity:.14;}
+.pd2-boxt{font-weight:900;fill:var(--ink);}
+.pd2-arrow{stroke:var(--ink);stroke-width:3;fill:none;stroke-linecap:round;} .pd2-arrowh{fill:var(--ink);}
+.pd2-dish{fill:var(--white);stroke:color-mix(in srgb, var(--pd-reac) 45%, transparent);stroke-width:1.6;} :root[data-theme="dark"] .pd2-dish{fill:#1A2531;}
+.pd2-dishl{font-weight:900;fill:var(--pd-reac-ink);}
+.pd2-tallyt{font-weight:800;fill:var(--ink);font-variant-numeric:tabular-nums;}
+.pd2-m.is-left .pd2-at{stroke:var(--pd-left);stroke-width:2;}
+.pd2-leftr{fill:var(--white);stroke:var(--pd-left);stroke-width:1.6;} :root[data-theme="dark"] .pd2-leftr{fill:#1A2531;}
+.pd2-leftt{font-weight:800;fill:var(--pd-left-ink);}
+.pd2-ghost{position:fixed;z-index:1000;pointer-events:none;transform:translate(-50%,-50%);}
+.pd2 .tk2-tap.pd2-tap,.pd2 .tk2-tap.pd2-tap:hover{border:2px solid transparent;background:transparent;border-radius:12px;touch-action:none;}
+@media (hover: hover){ .pd2 .tk2-tap.pd2-tap:hover:not(:disabled){border-color:color-mix(in srgb, var(--cink) 30%, transparent);background:color-mix(in srgb, var(--cink) 5%, transparent);} }
+.pd2 .tk2-tap.pd2-tap .tk2-badge{display:none;}
+.pd2 .tk2-tap.pd2-tap:disabled{cursor:not-allowed;}
+.pd2 .tk2-tap.pd2-dishtap:disabled{background:color-mix(in srgb, var(--ink) 6%, transparent);}
+/* atoms */
+.pd2-at{stroke:rgba(20,28,30,.55);stroke-width:.8;} .pd2-at.is-H{fill:#F4F6F8;} .pd2-at.is-C{fill:#5A6268;} .pd2-at.is-O{fill:#EE5A4F;} .pd2-at.is-N{fill:#5677E0;} .pd2-at.is-F{fill:#B7E07A;} .pd2-at.is-Cl{fill:#3FB36A;}
+:root[data-theme="dark"] .pd2-at{stroke:rgba(0,0,0,.6);} :root[data-theme="dark"] .pd2-at.is-C{fill:#7C858C;}
+.pd2-q circle{fill:#fff;stroke-width:1;} .pd2-q.is-neg circle{stroke:var(--pd-an);} .pd2-q.is-pos circle{stroke:var(--pd-h3o);}
+.pd2-q path{stroke:#11161B;stroke-width:1.3;stroke-linecap:round;fill:none;}
+/* Dissolve and Acids */
+.pd2-beakbody{fill:url(#pd2g-glass);} .pd2s-g0{stop-color:var(--gl0);} .pd2s-g1{stop-color:var(--gl1);}
+.pd2-beakrim{fill:none;stroke:var(--glass);stroke-width:2.6;stroke-linejoin:round;}
+.pd2-water{fill:var(--water);} .pd2-watertop{stroke:var(--water-top);stroke-width:2;}
+.pd2-watch{fill:none;stroke:var(--glass);stroke-width:3;stroke-linecap:round;}
+.pd2-ion{stroke:rgba(0,0,0,.35);stroke-width:1;} .pd2-ion.is-cat{fill:var(--pd-cat);} .pd2-ion.is-an{fill:var(--pd-an);}
+.pd2-iont{font-weight:900;fill:#fff;}
+.pd2-srcl,.pd2-keyt{font-weight:800;fill:var(--ink);} .pd2-keyt.is-ratio{fill:var(--pd-cat);}
+.pd2-fw{opacity:.55;} .pd2-fw.is-h3o{opacity:1;}
+.pd2-acid.is-hot .pd2-at{stroke:var(--pd-h3o);stroke-width:2;}
+.pd2-bglass{fill:rgba(255,255,255,.55);stroke:var(--glass);stroke-width:1.8;} :root[data-theme="dark"] .pd2-bglass{fill:rgba(160,190,215,.14);}
+.pd2-bcap{fill:#3B4651;}
+.pd2-blab{fill:var(--white);stroke:color-mix(in srgb, var(--ink) 25%, transparent);} :root[data-theme="dark"] .pd2-blab{fill:#1A2531;}
+.pd2-blt{font-weight:900;fill:var(--ink);} .pd2-blc{font-weight:700;fill:var(--muted);}
+.pd2-bottle{transform-box:fill-box;transform-origin:50% 100%;transition:transform .35s ease;} .pd2-bottle.is-tilt{transform:rotate(-14deg);}
+@media (prefers-reduced-motion: reduce){ .pd2-scene.is-swap .pd2-svg{animation-duration:.2s;} .pd2-bottle{transition:none;} }
+/* Build the after box (Test yourself) */
+.pd2-bstage{padding:4px 0;} .pd2-bdock{display:grid;gap:10px;} .pd2-bbtns{display:flex;gap:8px;flex-wrap:wrap;}
+.pd2-ref .pd2-howref{margin:0 0 6px;}
+.ls-pick.pd2-off{display:none !important;}
+/* Build the after box on a phone: the two boxes one above the other, each the card's width, so the atoms and their
+   letters are large enough to read (side by side they were about 170 px wide; review fix 2026-12-19). */
+@media (max-width:640px){
+  .pd2-bcard .pb-boxes{grid-template-columns:minmax(0,1fr);gap:8px;}
+  .pd2-bcard .pb-fig svg{max-width:440px;margin:0 auto;}
+}

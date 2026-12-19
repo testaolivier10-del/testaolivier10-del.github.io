@@ -11,7 +11,46 @@
    in at most 40% of choice rows (no length tell). "status" is absent, or
    "placeholder" for unreviewed sample content (the page then shows a Draft
    note). */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import vm from 'node:vm';
+import { ROOT } from '../apbio-build.mjs';
 import { base, topicOk, POS_RE, UNITS, SKILLS } from './_shared.mjs';
+
+/* Quick experiments (practice depth, 2026-12-16): each data.quick spec built by the page's own ApBioDesignGen (the
+   top of design-drills.js, loaded in a sandbox) and checked: the variables drill names the spec's independent and
+   dependent variable among 5 different options; the null hypothesis has the authored three slots, keyed to the
+   dependent variable and the spec's groups; the alternative hypothesis is the spec's, states an effect and is not the
+   null; ids unique and apart from the authored ones; the right option is not the longest too often. */
+export function checkQuick(data) {
+  const errs = [], q = data.quick || [];
+  if (!q.length) return errs;
+  const ctx = {}; ctx.window = ctx; vm.createContext(ctx);
+  vm.runInContext(readFileSync(join(ROOT, 'bio', 'assets', 'tools', 'design-drills.js'), 'utf8'), ctx, { filename: 'design-drills.js' });
+  const G = ctx.ApBioDesignGen;
+  if (!G) return ['ApBioDesignGen is missing from design-drills.js'];
+  const ids = new Set((data.scenarios || []).map(s => s.id));
+  let rows = 0, longest = 0;
+  for (const spec of q) {
+    const w = `quick ${spec.id}`, s = G.build(spec);
+    for (const k of ['id', 'title', 'setup', 'iv', 'ivShort', 'dv', 'dvShort', 'keptShort', 'groups', 'badGroups', 'alt', 'altOther', 'prove']) if (!spec[k]) errs.push(`${w}: ${k} is required`);
+    if (!Array.isArray(spec.kept) || spec.kept.length !== 4) errs.push(`${w}: four kept variables`);
+    if (!Array.isArray(spec.levels) || spec.levels.length < 3) errs.push(`${w}: three or more levels`);
+    if (!Array.isArray(spec.requires) || !spec.requires.length || spec.requires.some(u => !UNITS.includes(u))) errs.push(`${w}: requires lists its unit`);
+    if (ids.has(s.id)) errs.push(`${w}: duplicate id`); ids.add(s.id);
+    const v = s.variables;
+    if (v.options.length !== 5 || new Set(v.options).size !== 5 || v.options[v.iv] !== spec.iv || v.options[v.dv] !== spec.dv) errs.push(`${w}: variables options`);
+    const sl = s.null.slots;
+    if (sl.length !== 3 || sl[1].options[0] !== 'in ' + spec.dvShort || sl[2].options[0] !== spec.groups || sl.some(x => x.correct !== 0 || new Set(x.options).size !== x.options.length)) errs.push(`${w}: null slots`);
+    const a = s.alt;
+    if (a.options[a.correct] !== spec.alt || NULL_RE.test(spec.alt) || new Set(a.options).size !== 4 || a.why.length !== 4) errs.push(`${w}: alternative hypothesis`);
+    for (const t of [].concat(...sl.map(x => x.why), a.why, [v.why.iv, v.why.dv])) if (POS_RE.test(t)) errs.push(`${w}: an explanation names a position`);
+    for (const t of [spec.setup, spec.alt, spec.altOther, ...spec.kept]) if (/ — | - /.test(t)) errs.push(`${w}: a dash used as punctuation`);
+    for (const o of [sl[1], sl[2], a]) { rows++; const len = o.options.map(x => x.length), mx = Math.max(...len); if (len[o.correct] === mx && len.filter(x => x === mx).length === 1) longest++; }
+  }
+  if (rows && longest / rows > 0.5) errs.push(`quick: the right option is the longest in ${Math.round(100 * longest / rows)}% of rows (at most 50%)`);
+  return errs;
+}
 
 // Wording that makes a statement a null hypothesis.
 const NULL_RE = /^There is no\b|\bno (effect|difference|relationship)\b|\bis the same\b/i;
@@ -81,5 +120,6 @@ export function check(data, map) {
     });
   }
   if (rows && longest / rows > 0.4) errs.push(`the right option is the longest in ${Math.round(100 * longest / rows)}% of choice rows (at most 40%)`);
+  errs.push(...checkQuick(data));
   return errs;
 }

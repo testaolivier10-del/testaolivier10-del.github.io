@@ -176,3 +176,35 @@ test('every step has a focus the station defines, and ids are unique', () => {
     assert.ok(d.notes.length >= 3, d.key + ' notes');
   }
 });
+
+/* Depth round (2026-12-16): the trauma and medical stations play a different patient each run. The sheet never
+   changes (same steps, order, critical items, order rules); every case fills every step's finding; oxygen on the
+   medical sheet only where the case is hypoxic; no dash punctuation in a case's words. */
+test('assessment station variants keep the sheet and fill every step', () => {
+  for (const key of ['trauma', 'medical']) {
+    const base = def(key), C = key === 'trauma' ? P.TCASES : P.MCASES, seen = new Set();
+    for (let s = 0; s <= 300; s++) {
+      const v = SP.variant(base, s);
+      assert.equal(v.steps.map(x => x.id + (x.critical ? '!' : '')).join(' '), base.steps.map(x => x.id + (x.critical ? '!' : '')).join(' '), key);
+      assert.equal(v.steps.map(x => x.text).join('|'), base.steps.map(x => x.text).join('|'), key + ': the sheet wording is the same');
+      assert.equal(JSON.stringify(v.order), JSON.stringify(base.order));
+      for (const st of v.steps) assert.ok(st.did && st.did.length > 5, key + ' ' + st.id + ' has a finding in case ' + v.caseIx);
+      assert.equal(v.misses({ done: run(v.steps.map(x => x.id)) }).length, 0, key + ' a clean run leaves nothing');
+      assert.ok(/^This run’s case: an? \d+-year-old /.test(v.intro), v.intro);
+      seen.add(v.intro);
+    }
+    assert.equal(new Set([...Array(300).keys()].map(s => SP.variant(base, s + 1).caseIx)).size, C.length, key + ': every case comes up');
+    console.log(key, 'cases', C.length, 'distinct patients (case x age) in 300 seeds:', seen.size);
+    for (const c of C) {
+      const words = JSON.stringify([c.did, c.eff, c.find.map(f => f[3]), c.who, c.sum]);
+      assert.ok(!/[—–]| - /.test(words), 'dash in ' + c.sum);
+      if (key === 'medical') {
+        const sp = +/SpO₂ (\d+)%/.exec(c.did.airway)[1];
+        assert.equal(c.o2, sp < 94, c.sum + ': oxygen only for hypoxia (SpO2 ' + sp + ')');
+        assert.equal(/: oxygen\.$/.test(c.did.airway), c.o2, c.sum + ': the airway finding says what was done');
+      }
+    }
+  }
+  assert.equal(SP.variant(def('bleeding'), 5), def('bleeding'), 'other stations unchanged');
+  assert.equal(SP.variant(def('trauma'), 0), def('trauma'), 'seed 0: the station as written');
+});

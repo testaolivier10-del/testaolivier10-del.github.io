@@ -184,7 +184,7 @@ test('validators catch planted mistakes', async () => {
   assert.ok((await v('titration-curve-reader'))(tc, map).some(e => /no di curve/.test(e)));
   const pd = data('particle-diagrams'); pd.contexts[3].acids.push({ name: 'chlorous acid', formula: 'HClO₂', anion: 'ClO₂⁻', Ka: 1.1e-2, c: 0.05 });
   pd.contexts[3].acids = pd.contexts[3].acids.filter(a => a.formula === 'HClO₂');
-  assert.ok((await v('particle-diagrams'))(pd, map).some(e => /mostly un-ionized/.test(e)), 'a weak acid that is far from "mostly un-ionized" is caught');
+  assert.ok((await v('particle-diagrams'))(pd, map).some(e => /understates it/.test(e)), 'a weak acid too ionized for one pair in N is caught');
   const bf = data('buffer-drills'); bf.contexts[0].base = bf.contexts[4].base;
   assert.ok((await v('buffer-drills'))(bf, map).some(e => /not both/.test(e)));
   const bx = data('buffer-drills'); bx.explore.buffers[0].Ka = 1.8e-4;
@@ -203,7 +203,7 @@ test('tool content is served only for published units', () => {
   assert.equal(tool('ice-table-drills').arrives, 'Unit 7');
   const pd = tool('particle-diagrams');
   assert.equal(pd.live, true);
-  assert.deepEqual(pd.contexts.map(c => c.id), ['ions-in-water'], 'only the Unit 3 pictures are served');
+  assert.deepEqual(pd.contexts.map(c => c.id), ['ions-in-water', 'salts-in-water'], 'only the Unit 3 pictures are served');
   assert.deepEqual(tool('units-sig-figs').contexts.map(c => c.id).sort(), ['density', 'gas-constant', 'gas-pressure', 'mass-by-difference']);
   const page = readFileSync(join(out, 'tools', 'q-vs-k.html'), 'utf8');
   assert.match(page, /data-premium="tools"/);

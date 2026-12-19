@@ -185,3 +185,33 @@ test('free-body-diagrams: the validator catches planted errors in the model', ()
     assert.ok(caught, `planted bug not caught: ${b}`);
   }
 });
+
+/* Depth (tools v2, docs/tools-v2-phys-free-body-diagrams-brief.md): every kind of problem draws from a pool of
+   genuinely different situations, never the same few. Counted over 4000 seeds per context and scene. */
+test('free-body-diagrams: every scene has a deep pool of different problems', () => {
+  const MIN = { hang1: 40 };   // the basic hanging bucket is at rest: mass and object only (50 situations)
+  for (const ctx of data.contexts) for (const sc of ctx.scenes) {
+    const seen = new Set();
+    for (let s = 1; s <= 4000; s++) { const p = F.generate(M.rng(s), ctx, sc); seen.add(JSON.stringify(p.params)); }
+    assert.ok(seen.size >= (ctx.id === 'basic' && MIN[sc] ? MIN[sc] : 100), `${ctx.id}:${sc} has only ${seen.size} different problems`);
+  }
+});
+test('free-body-diagrams: a renamed object is named everywhere and graded the same', () => {
+  for (const sc of Object.keys(F.NOUNS)) {
+    const ctx = data.contexts.find(c => c.scenes.includes(sc)), names = new Set();
+    for (let s = 1; s <= 400; s++) {
+      const p = F.generate(M.rng(s), ctx, sc), o = p.params.obj || F.SCENES[sc].obj, fbd = p.steps[0];
+      names.add(o);
+      assert.equal(fbd.obj, o); assert.equal(p.res.obj, o);
+      assert.ok(p.text.includes(o), `${sc}: the text names the ${o}`);
+      if (o !== F.SCENES[sc].obj && !o.includes(F.SCENES[sc].obj)) assert.ok(!new RegExp('\\b' + F.SCENES[sc].obj + '\\b').test(p.text), `${sc}: the old name is gone from "${p.text}"`);
+      assert.ok(fbd.labels.every(l => l.text.includes(o)));
+      // the key forces are the same physics as the unnamed object's
+      const bare = F.solve(sc, { ...p.params, obj: undefined }, p.g);
+      assert.deepEqual(p.res.forces.map(f => [f.type, f.agent, +f.mag.toFixed(9), +f.ang.toFixed(9)]), bare.forces.map(f => [f.type, f.agent, +f.mag.toFixed(9), +f.ang.toFixed(9)]));
+      const mx = Math.max(...p.res.forces.map(f => f.mag));
+      assert.deepEqual(F.grade(p.res.forces.map(f => ({ type: f.type, agent: f.agent, rev: false, ang: f.ang, len: 120 * f.mag / mx, onObj: true })), fbd).ok, true);
+    }
+    assert.ok(names.size >= 4, `${sc}: ${names.size} object names`);
+  }
+});

@@ -40,6 +40,46 @@
    the variables drill, tapping a tag or a part answers the current row
    (what they change, then what they measure), and after Check each tag
    says its role. The tags only set the same radio buttons. */
+/* ApBioDesignGen: quick experiments for the Variables and the Null and alternative drills (practice depth, owner
+   2026-12-16; docs/tools-v2-design-drills-brief.md, "Practice depth"). build(spec) turns one entry of data.quick (a
+   real lab experiment: its setup, independent and dependent variable, four kept variables, groups, an alternative
+   hypothesis) into a scenario in the authored shape with only those two drills: the variables options are the
+   independent and dependent variable and three of the four kept ones, in an order fixed by the spec's id; the null
+   hypothesis is built from the same three slots as the authored scenarios; the alternative hypothesis options are the
+   spec's hypothesis, the null, a "prove" claim and a hypothesis about something not measured. Pure, no DOM. */
+(function(){
+  'use strict';
+  function seedOf(s){ var h = 2166136261; for(var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(seed){ var a = seed || 1; return function(){ a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function shuffle(a, r){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  function list(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  function build(q){
+    var r = rng(seedOf(q.id)), kept = shuffle(q.kept, r).slice(0, 3), opts = shuffle([q.iv, q.dv].concat(kept), r);
+    var keptBare = q.keptShort.replace(/^the /, '');
+    var alt = shuffle([
+      [q.alt, 'Right: it states how the independent variable affects the dependent variable, and the data can test it.'],
+      [cap(q.ivShort) + ' has no effect on ' + q.dvShort, 'That is the null hypothesis: it states no effect.'],
+      ['The experiment will prove that ' + q.prove, 'Data can support a hypothesis or fail to support it; no experiment proves one.'],
+      [q.altOther, 'That was not measured; this experiment\'s hypothesis is about ' + q.dvShort + '.']], r);
+    return {
+      id: 'quick-' + q.id, quick: true, title: q.title, requires: q.requires.slice(), setup: '<p>' + q.setup + '</p>',
+      data: { caption: 'The groups in this experiment', cols: [q.iv], rows: q.levels.map(function(l){ return [l]; }) },
+      variables: { options: opts, iv: opts.indexOf(q.iv), dv: opts.indexOf(q.dv),
+        why: { iv: 'The investigators set ' + list(q.levels) + ' on purpose: ' + q.ivShort + ' is what they changed.', dv: cap(q.dvShort) + ' is measured at the end to see the effect of ' + q.ivShort + '.' } },
+      null: { slots: [
+        { label: 'How the statement starts', options: ['There is no difference', 'There is a difference', 'There is a steady increase'], correct: 0,
+          why: ['Right: a null hypothesis says the independent variable has no effect, so it predicts no difference.', 'That is the alternative hypothesis, the effect the experiment looks for. The null says there is none.', 'A null hypothesis predicts no effect at all, not an effect in one direction.'] },
+        { label: 'What is (not) different', options: ['in ' + q.dvShort, 'in ' + q.ivShort, 'in ' + q.keptShort], correct: 0,
+          why: ['Right: this is the dependent variable, the thing the null hypothesis says will not differ.', 'This is the independent variable. The investigators made it differ on purpose; the hypothesis is about its effect on what is measured.', 'This was kept the same on purpose (a controlled variable), so it is not what the hypothesis is about.'] },
+        { label: 'Among which groups', options: [q.groups, 'among groups with different ' + keptBare, q.badGroups], correct: 0,
+          why: ['Right: the groups differ only in ' + q.ivShort + ', the independent variable.', cap(q.keptShort) + ' was kept the same in every group, so no groups differ in it.', 'That compares readings or individuals inside the same groups (by time or by position), not the groups the investigators set up; the hypothesis compares the ' + q.ivShort.replace(/^the /, '') + ' groups.'] }] },
+      alt: { q: 'Which is a suitable alternative hypothesis for this experiment?', options: alt.map(function(x){ return x[0]; }), correct: alt.map(function(x){ return x[0]; }).indexOf(q.alt), why: alt.map(function(x){ return x[1]; }) }
+    };
+  }
+  window.ApBioDesignGen = { build: build };
+})();
+
 (function(){
   'use strict';
   var SLUG = 'design-drills';
@@ -48,13 +88,14 @@
   var EXP = null, CTX = null;
   T.mount(SLUG, function(app, data, ctx){
     var esc = T.esc, gid = T.nid('dr');
-    var drills = data.drills, scen = data.scenarios;
+    // the authored experiments, then the quick ones (variables and hypotheses only; practice depth 2026-12-16)
+    var drills = data.drills, scen = data.scenarios.concat(window.ApBioDesignGen ? (data.quick || []).map(window.ApBioDesignGen.build) : []);
     if(!scen.length || !drills.length){ app.insertAdjacentHTML('beforeend', '<p class="bio-soon">These drills arrive with their units.</p>'); return; }
     var only = '';
     app.insertAdjacentHTML('beforeend', '<div class="bt-intro">' + data.intro + '</div>' + T.box('What each drill checks', data.howItWorks) +
       '<div class="bt-controls dr-pick"></div><section class="bt-card dr-scen" aria-live="off"></section>');
     var pick = app.querySelector('.dr-pick'), host = app.querySelector('.dr-scen');
-    var scSel = T.choiceSelect({ label: 'Scenario', options: scen.map(function(s, i){ return { value: s.id, label: (i + 1) + '. ' + s.title }; }), value: scen[0].id, onChange: function(v){ draw(v, true); } });
+    var scSel = T.choiceSelect({ label: 'Scenario', options: scen.map(function(s, i){ return { value: s.id, label: (i + 1) + '. ' + s.title + (s.quick ? ' (variables and hypotheses)' : '') }; }), value: scen[0].id, onChange: function(v){ draw(v, true); } });
     var drSel = T.choiceSelect({ label: 'Drills', options: [{ value: '', label: 'All drills' }].concat(drills.map(function(d){ return { value: d.id, label: d.name }; })), value: '', onChange: function(v){ only = v; draw(scSel.value(), true); } });
     pick.appendChild(scSel.el); pick.appendChild(drSel.el);
     T.stdPicker(scSel, { label: 'Experiment', count: false, mode: 'quiz' });
@@ -562,6 +603,12 @@
       at.forEach(function(c){ if(s < 1) return; var p = pts[c - 1], q = pts[c]; if(!p || !q) return; var nx = -(q[1] - p[1]), ny = q[0] - p[0], m = Math.sqrt(nx * nx + ny * ny) || 1; dd += 'M' + n1(p[0] + nx / m * 3.2) + ' ' + n1(p[1] + ny / m * 3.2) + 'L' + n1(q[0] + nx / m * 3.2) + ' ' + n1(q[1] + ny / m * 3.2); });
       return '<path class="dk-chain" d="' + d + '"/>' + (dd ? '<path class="dk-chain dbl" d="' + dd + '"/>' : '') + '<circle class="dk-head" cx="' + n1(x) + '" cy="' + n1(y - 3) + '" r="' + (3.5 * s) + '"/>';
     }
+    // a quick experiment: one tray per group, its level under it (the setup itself is in the text)
+    function groupScene(D){
+      var w = Math.min(70, 360 / D.n * 0.8), o = '';
+      D.lv.forEach(function(l, k){ var x = gx(D.n, k); o += '<rect class="dk-glass" x="' + n1(x - w / 2) + '" y="12" width="' + n1(w) + '" height="44" rx="10"/>'; });
+      return o + part(0, levels(D, null, null, D.n > 4 ? 76 : 80));
+    }
     function fallbackScene(D){
       var w = Math.min(56, 360 / D.n * 0.78), o = '';
       D.lv.forEach(function(l, k){ var x = gx(D.n, k); o += flaskLiq(x, 140, 202, w, 92) + flask(x, 92, 202, w); });
@@ -611,11 +658,11 @@
       var D = { rows: rows, cols: cols, n: rows.length, lv: rows.map(function(r){ return strip(r[0]).trim(); }) };
       var cfg = CHART[s.id] || {}, meas = cfg.cols || [];
       if(!meas.length) for(var j = 1; j < cols.length && meas.length < 2; j++) if(rows.every(function(r){ return isFinite(numOf(r[j])); })) meas.push(j);
-      var draw = SCENES[s.id] || fallbackScene, H = 250;
+      var draw = SCENES[s.id] || (s.quick ? groupScene : fallbackScene), H = s.quick ? 120 : 250;
       var opts = s.variables.options.map(strip);
       var aria = 'Sketch of the setup: ' + strip(s.title) + '. ' + D.n + ' groups by ' + strip(cols[0]) + ' (' + D.lv.join(', ') + '). Drawn parts: ' + opts.join('; ') + '.';
       var tags = '<div class="dr-vtags" role="group" aria-label="Parts of this setup"><p class="dr-vtags-h">Parts of this setup</p>' + s.variables.options.map(function(o, i){ return '<button type="button" class="dr-vtag" data-i="' + i + '"><span class="dr-vrole" aria-hidden="true"></span><span class="dr-vt">' + o + '</span></button>'; }).join('') + '</div>';
-      return '<div class="dr-schem"><div class="dr-pics"><figure class="dr-scene"><svg class="bio-svg dr-sfig" viewBox="0 0 400 ' + H + '" role="img" aria-label="' + esc(aria) + '">' + draw(D) + '</svg></figure>' +
+      return '<div class="dr-schem' + (s.quick ? ' dr-quick' : '') + '"><div class="dr-pics"><figure class="dr-scene"><svg class="bio-svg dr-sfig" viewBox="0 0 400 ' + H + '" role="img" aria-label="' + esc(aria) + '">' + draw(D) + '</svg></figure>' +
         (meas.length ? '<figure class="dr-charts">' + chartSvg(D, meas, !!cfg.grouped) + '</figure>' : '') + '</div>' + tags + '</div>';
     }
     /* The tags answer the variables drill: what they change (row 1), then what they measure (row 2). */
@@ -675,14 +722,14 @@
       var s = scen.filter(function(x){ return x.id === id; })[0];
       currentScen = s;
       host.innerHTML = '<h2 id="' + gid + '-sh" tabindex="-1">' + esc(s.title) + '</h2>' + schematic(s) + '<div class="bt-context">' + s.setup + '</div>' +
-        (s.data ? T.dataTable(s.data.cols, s.data.rows, s.data.caption) : '');
+        (s.data && !s.quick ? T.dataTable(s.data.cols, s.data.rows, s.data.caption) : '');
       drills.forEach(function(d){
         if(only && only !== d.id) return;
         if(d.id === 'variables') section(s, d, 'Name the variables', [
           { key: 'iv', legend: 'Independent variable: what the investigators change on purpose', options: s.variables.options, correct: s.variables.iv, why: whyVar(s, 'iv'), practice: '3.C' },
           { key: 'dv', legend: 'Dependent variable: what they measure in response', options: s.variables.options, correct: s.variables.dv, why: whyVar(s, 'dv'), practice: '3.C' }],
           { lead: '<p class="bt-small dr-taplead">Tap a part in the picture, or pick below.</p>' }).setAttribute('data-drill', 'variables');
-        if(d.id === 'controls') section(s, d, 'Choose a control, then justify it', [
+        if(d.id === 'controls' && s.control) section(s, d, 'Choose a control, then justify it', [
           { key: 'control', legend: s.control.q, options: s.control.options, correct: s.control.correct, why: s.control.why, practice: '3.C' },
           { key: 'control-why', legend: s.controlWhy.q, options: s.controlWhy.options, correct: s.controlWhy.correct, why: s.controlWhy.why, practice: '3.C', level: 'analyze' }]);
         if(d.id === 'null'){
@@ -696,10 +743,10 @@
           if(s.alt) section(s, d, 'Now the alternative hypothesis', [
             { key: 'alt', legend: s.alt.q, options: s.alt.options, correct: s.alt.correct, why: s.alt.why, practice: '3.B' }], { sub: 'alt' });
         }
-        if(d.id === 'cer') highlighter(section(s, d, 'Claim, evidence or reasoning?', s.cer.map(function(c, i){
+        if(d.id === 'cer' && s.cer) highlighter(section(s, d, 'Claim, evidence or reasoning?', s.cer.map(function(c, i){
           return { key: 'cer-' + (i + 1), topic: 'cer', legend: '“' + c.text + '”', options: TAGS, correct: TAG_ID.indexOf(c.tag), why: c.why, practice: TAG_PRACTICE[c.tag], fixed: true, level: 'analyze' };
         }), { lead: '<p class="bt-small">A student wrote this paragraph about the results. Pick a highlighter, then tap each sentence it fits.</p>' }), s.cer);
-        if(d.id === 'predict') section(s, d, 'Predict, then explain the mechanism', [
+        if(d.id === 'predict' && s.predict) section(s, d, 'Predict, then explain the mechanism', [
           { key: 'predict', legend: s.predict.q, options: s.predict.options, correct: s.predict.correct, why: s.predict.why, practice: '6.E', fixed: true, level: 'analyze' },
           { key: 'mechanism', legend: s.mechanism.q, options: s.mechanism.options, correct: s.mechanism.correct, why: s.mechanism.why, practice: '6.C', level: 'analyze' }]);
       });
@@ -708,6 +755,7 @@
         T.frq(host, { id: s.id + '-' + w.drill, title: WRITE_TITLE[w.drill], topic: topicOf('write-' + w.drill),
           parts: [{ label: 'a', prompt: w.prompt, points: w.points, practice: w.practice, rubric: w.rubric, sample: w.sample, topic: topicOf('write-' + w.drill) }] }, SLUG);
       });
+      if(s.quick && only && only !== 'variables' && only !== 'null') host.insertAdjacentHTML('beforeend', '<p class="bt-small dr-quicknote">This experiment has only the variables and hypothesis drills. Pick an experiment from 1 to ' + data.scenarios.length + ' for this drill.</p>');
       wireTags();
       if(focus) host.querySelector('h2').focus();
     }
@@ -1376,7 +1424,7 @@
       Array.prototype.slice.call(host.querySelectorAll(':scope > h2, :scope > .dr-schem, :scope > .bt-context, :scope > .table-wrap')).forEach(function(x){ stage.appendChild(x); });
       var h2 = stage.querySelector('h2'); if(h2){ h2.classList.add('ls-title-l'); h2.classList.add('sr-only'); }
       var ctxEl = stage.querySelector(':scope > .bt-context');
-      if(ctxEl){ var rd = document.createElement('details'); rd.className = 'bt-data dr-readsetup'; rd.innerHTML = '<summary>Read the setup</summary>'; ctxEl.parentNode.insertBefore(rd, ctxEl); rd.appendChild(ctxEl); }
+      if(ctxEl){ var rd = document.createElement('details'); rd.className = 'bt-data dr-readsetup'; rd.innerHTML = '<summary>Read the setup</summary>'; ctxEl.parentNode.insertBefore(rd, ctxEl); rd.appendChild(ctxEl); if(stage.querySelector('.dr-quick')) rd.open = true; }
       if(stage.querySelector('.dr-charts') || stage.querySelector('.table-wrap')){
         var vw = document.createElement('div'); vw.className = 'dr-view'; vw.setAttribute('role', 'group'); vw.setAttribute('aria-label', 'Show');
         vw.innerHTML = '<button type="button" class="bt-btn" data-v="setup" aria-pressed="true">The setup</button><button type="button" class="bt-btn" data-v="data" aria-pressed="false">The results</button>';

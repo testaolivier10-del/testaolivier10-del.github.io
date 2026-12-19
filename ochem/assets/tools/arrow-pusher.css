@@ -45,3 +45,21 @@
 .ap2-steps li{margin:0 0 6px;}
 /* no text under 11 px in this tool (tools v2 checklist): the shared ochem table headers are 10.5 px, raised here only */
 .ap2-dock .ttable th,.ap2-ref .ttable th{font-size:11px;}
+
+/* the picker and "New molecule" ("New problem" in Draw each step) side by side, top left of the picture */
+.ap2-pickrow{position:absolute;left:12px;top:12px;z-index:4;display:flex;align-items:center;gap:8px;max-width:calc(100% - 130px);}
+.ap2-pickrow .rs2-pick{position:static;min-width:0;}
+.ap2-pickrow .rs2-pick select{max-width:240px;}
+.ap2-new{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:40px;padding:0 14px 0 10px;border-radius:999px;border:1.5px solid var(--e);
+  background:var(--white);color:var(--e-ink);font:800 14px var(--font-ui);cursor:pointer;white-space:nowrap;}
+.ap2-new svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+.ap2-new:disabled{opacity:.45;cursor:default;}
+.ap2-new:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+@media (max-width:640px){
+  .ap2-pickrow{left:8px;top:8px;gap:6px;max-width:calc(100% - 60px);}
+  .ap2-pickrow .rs2-pick select{max-width:176px;min-height:38px;}
+  .ap2-new{min-height:38px;padding:0 10px 0 8px;font-size:13px;}
+  /* Undo keeps its icon and its accessible name on a phone; the word makes room for the two controls on the left */
+  .ap2 .rs2-undo{padding:0 10px;}
+  .ap2 .rs2-undo span{display:none;}
+}

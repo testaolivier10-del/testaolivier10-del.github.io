@@ -91,3 +91,21 @@ test('probability-trees: planted mistakes are caught', () => {
     assert.ok(check(DATA, map).some(e => /P\(A or B\) key/.test(e)));
   } finally { model.generate = real; }
 });
+
+test('probability-trees v2: every Explore scene splits its people into whole counts, and the rules hold', () => {
+  const { model } = runtime('probability-trees');
+  const d = JSON.parse(readFileSync(join(ROOT, 'statistics', 'data', 'tools', 'probability-trees.json'), 'utf8'));
+  for (const s of d.explore.scenes) {
+    const N = s.N || 10000, A = N * s.pA, AB = A * s.pBgA, nAB = (N - A) * s.pBgNA;
+    for (const v of [A, AB, nAB]) assert.ok(Math.abs(v - Math.round(v)) < 1e-6, `${s.id}: ${v} is not a whole count`);
+    const J = model.joint(s.pA, s.pBgA, s.pBgNA);
+    assert.ok(Math.abs(J.AB - AB / N) < 1e-12 && Math.abs(J.B - (AB + nAB) / N) < 1e-12);
+    assert.ok(Math.abs(J.AgB - AB / (AB + nAB)) < 1e-12);
+    assert.ok(Math.abs(J.AorB - (J.A + J.B - J.AB)) < 1e-12);
+    assert.ok(s.short && s.sA && s.snA && s.sB && s.snB && s.Ap && s.Bp, s.id);
+  }
+  // 10,000 people with branches in hundredths: every count is whole
+  for (const pA of [0.01, 0.37, 0.99]) for (const q of [0.01, 0.53, 0.99]) { const a = 10000 * pA; assert.ok(Math.abs(a * q - Math.round(a * q)) < 1e-6); }
+  // screening: most positives come from the people who do not have it
+  const s0 = d.explore.scenes.find(s => s.id === 'screening'); assert.ok((1 - s0.pA) * s0.pBgNA > s0.pA * s0.pBgA);
+});

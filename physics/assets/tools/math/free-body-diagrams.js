@@ -197,7 +197,39 @@
       return out('water', m, fs, a, state, { ang: 90, name: 'Vertical', pos: 'up' }, { floats: floats, sub: floats ? p.rho / RHO_W : 1, Fb: Fb });
     }
   };
-  function solve(scene, p, g){ return SOLVE[scene](p, g || M.C.g); }
+  /* Depth (tools v2, docs/tools-v2-phys-free-body-diagrams-brief.md): the object a problem names. Only objects the
+     problem's picture can stand for (a book on the table; a bucket on the rope; a box-shaped load on a ramp or a
+     spring). The agents never change, so the grading and the labels stay the same. */
+  var NOUNS = { table: ['book', 'textbook', 'dictionary', 'cookbook', 'novel', 'stack of books'], hang1: ['bucket', 'pail', 'paint bucket', 'sand bucket', 'mop bucket'],
+    incline: ['block', 'box', 'crate', 'carton', 'toolbox', 'suitcase'], rough: ['block', 'box', 'crate', 'carton', 'toolbox', 'suitcase'],
+    spring: ['block', 'cart', 'box', 'puck', 'brick'] };
+  /* Masses each object can have (kg); an object is only named when the problem's mass fits it. */
+  var NOUN_FIT = { novel: [0, 1.0], cookbook: [0, 2.0], book: [0, 2.5], textbook: [0.5, 3.0], dictionary: [1.0, 4.0], 'stack of books': [2.0, 99],
+    puck: [0, 1.0], brick: [1.5, 99] };
+  function nounFits(n, m){ var f = NOUN_FIT[n]; return !f || m == null || (m >= f[0] && m <= f[1]); }
+  /* "an" before a number said with a vowel sound: an 8.0 kg, an 80 kg, an 11 m, an 11000 kg, an 18 N. */
+  function anNum(d){ d = String(d).split('.')[0].replace(/,/g, ''); return d.charAt(0) === '8' || ((d.length === 2 || d.length === 5) && /^1[18]/.test(d)); }
+  function anFix(s){ return typeof s !== 'string' ? s : s.replace(/\b([Aa]) (\d[\d,]*(?:\.\d+)?)(?=[\s<])/g, function(all, a, n){ return anNum(n) ? (a === 'A' ? 'An ' : 'an ') + n : all; }); }
+  /* a cart rolls; it does not slide */
+  function rollFix(s){ return typeof s !== 'string' ? s : s.replace(/\bslides\b/g, 'rolls').replace(/\bsliding\b/g, 'rolling').replace(/\bslide\b/g, 'roll'); }
+  function fixAll(p, cart){
+    var f = function(s){ s = anFix(s); return cart ? rollFix(s) : s; };
+    p.text = f(p.text); p.solution = (p.solution || []).map(anFix);
+    if(cart) p.solution = p.solution.map(rollFix);
+    p.steps.forEach(function(x){
+      x.label = f(x.label);
+      if(Array.isArray(x.options)) x.options = x.options.map(anFix);
+      if(Array.isArray(x.why)) x.why = x.why.map(anFix); else x.why = anFix(x.why);
+      if(x.cell && x.cell.mistakes) x.cell.mistakes.forEach(function(m){ m.why = anFix(m.why); });
+    });
+    return p;
+  }
+  function renoun(t, from, to){ return from === to || t == null ? t : String(t).replace(new RegExp('\\b' + from + '\\b', 'g'), to); }
+  function solve(scene, p, g){
+    var res = SOLVE[scene](p, g || M.C.g), o = SCENES[scene].obj;
+    if(p.obj && p.obj !== o){ res.obj = p.obj; res.forces.forEach(function(f){ f.dirWhy = renoun(f.dirWhy, o, p.obj); f.missWhy = renoun(f.missWhy, o, p.obj); }); }
+    return res;
+  }
 
   /* Newton's second law along the scene's axis and the axis 90° from it, with
      numbers: each force's component, then ΣF = ma. */
@@ -339,7 +371,7 @@
      num: { label, answer, unit, mistakes, abs }, sol: [...] }. */
   var GEN = {
     table: function(r, ctx, g){
-      var m = r.pick([0.80, 1.2, 1.5, 2.0, 2.5, 3.0]), push = r() < 0.6 ? r.pick([4.0, 5.0, 6.0, 8.0, 10, 12]) : 0, W = m * g;
+      var m = r.pick([0.50, 0.80, 1.0, 1.2, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]), push = r() < 0.6 ? r.pick([3.0, 4.0, 5.0, 6.0, 8.0, 10, 12, 15]) : 0, W = m * g;
       var p = { m: m, push: push };
       var law = push ? [L('F_N − mg − F_A = 0', 'Right: F<sub>N</sub> up, mg and the hand\'s push down, and the book is at rest.'),
         L('F_N − mg = 0', 'The hand pushes on the book too, so its force belongs in the sum.'),
@@ -360,7 +392,7 @@
           'F<sub>N</sub> = ' + (push ? f3(W) + ' N + ' + f2(push) + ' N = ' : '') + f3(W + push) + ' N.'] };
     },
     hang1: function(r, ctx, g){
-      var m = r.pick([1.5, 2.0, 2.5, 3.0, 4.0, 5.0]), W = m * g, moving = ctx.id !== 'basic';
+      var m = r.pick([1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0, 6.0, 8.0]), W = m * g, moving = ctx.id !== 'basic';
       if(!moving){
         return { p: { m: m, a: 0 }, text: 'A ' + f2(m) + ' kg bucket hangs at rest from a rope. ' + GW(g),
           law: { label: 'Take up as positive. Which equation is Newton\'s second law for the bucket?', opts: [
@@ -371,7 +403,7 @@
           num: { label: 'Find the tension in the rope.', answer: W, unit: 'N', mistakes: [{ value: m, why: 'That is the mass in kg. A force needs mg, in newtons.' }] },
           sol: ['Forces on the bucket: F<sub>g</sub> = mg down and F<sub>T</sub> up from the rope.', 'At rest: F<sub>T</sub> − mg = 0.', 'F<sub>T</sub> = mg = (' + f2(m) + ' kg)(' + g + ' m/s²) = ' + f3(W) + ' N.'] };
       }
-      var am = r.pick([1.5, 2.0, 2.5, 3.0]), c = r.pick(['up-fast', 'up-slow', 'down-fast', 'down-slow']);
+      var am = r.pick([0.50, 1.0, 1.5, 2.0, 2.5, 3.0]), c = r.pick(['up-fast', 'up-slow', 'down-fast', 'down-slow']);
       var aUp = c === 'up-fast' || c === 'down-slow' ? am : -am, T = m * (g + aUp);
       var how = { 'up-fast': 'moves up and speeds up', 'up-slow': 'moves up and slows down', 'down-fast': 'moves down and speeds up', 'down-slow': 'moves down and slows down' }[c];
       return { p: { m: m, a: aUp }, text: 'A rope lowers or raises a ' + f2(m) + ' kg bucket. Right now the bucket ' + how + ' at ' + f2(am) + ' m/s². ' + GW(g),
@@ -412,7 +444,7 @@
             : 'Solving both: F<sub>T1</sub> = mg cos β / sin(α + β) = ' + f3(W) + ' N × cos ' + be + '° / sin ' + (al + be) + '° = ' + f3(T1) + ' N (and F<sub>T2</sub> = ' + f3(T2) + ' N).'] };
     },
     incline: function(r, ctx, g){
-      var m = r.pick([1.5, 2.0, 2.5, 3.0, 4.0]), th = r.pick([15, 20, 25, 30, 35, 40, 45, 50]), W = m * g, ask = r() < 0.55 ? 'a' : 'N';
+      var m = r.pick([1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0]), th = r.pick([10, 15, 20, 25, 30, 35, 40, 45, 50, 55]), W = m * g, ask = r() < 0.55 ? 'a' : 'N';
       if(ctx.id === 'basic') ask = 'N';
       var p = { m: m, th: th }, text = 'A ' + f2(m) + ' kg block slides down a frictionless ramp tilted θ = ' + th + '° above the horizontal. ' + GW(g);
       if(ask === 'a') return { p: p, text: text, ask: 'a',
@@ -525,7 +557,7 @@
     },
     elevator: function(r, ctx, g){
       var m = r.pick([45, 50, 55, 60, 65, 70, 80]), W = m * g, c = r.pick(['up-fast', 'up-slow', 'down-fast', 'down-slow', 'steady']);
-      var am = c === 'steady' ? 0 : r.pick([1.5, 2.0, 2.5, 3.0]), aUp = c === 'up-fast' || c === 'down-slow' ? am : -am;
+      var am = c === 'steady' ? 0 : r.pick([0.50, 1.0, 1.5, 2.0, 2.5, 3.0]), aUp = c === 'up-fast' || c === 'down-slow' ? am : -am;
       var how = { 'up-fast': 'moving up and speeding up at ' + f2(am) + ' m/s²', 'up-slow': 'moving up and slowing down at ' + f2(am) + ' m/s²', 'down-fast': 'moving down and speeding up at ' + f2(am) + ' m/s²', 'down-slow': 'moving down and slowing down at ' + f2(am) + ' m/s²', steady: 'moving ' + r.pick(['up', 'down']) + ' at a constant 2.0 m/s' }[c];
       var N = m * (g + aUp), p = { m: m, a: aUp, v: c === 'steady' ? 'up' : c.split('-')[0] };
       return { p: p, text: 'A ' + f2(m) + ' kg student stands on the floor of an elevator that is ' + how + '. ' + GW(g),
@@ -547,7 +579,7 @@
           'F<sub>N</sub> = m(g + a) = ' + f3(N) + ' N, ' + (aUp > 0 ? 'more than mg: the student feels heavier.' : aUp < 0 ? 'less than mg: the student feels lighter.' : 'equal to mg.')] };
     },
     atwood: function(r, ctx, g){
-      var a1 = r.pick([1.0, 1.5, 2.0, 2.5, 3.0, 4.0]), a2 = M.round(a1 * r.pick([1.5, 2, 2.5, 3]), 2), sw = r() < 0.5;
+      var a1 = r.pick([0.50, 1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0]), a2 = M.round(a1 * r.pick([1.5, 2, 2.5, 3, 4]), 2), sw = r() < 0.5;
       var m1 = sw ? a2 : a1, m2 = sw ? a1 : a2, which = r() < 0.5 ? 1 : 2, mine = which === 1 ? m1 : m2, other = which === 1 ? m2 : m1;
       var heavy = mine > other, am = Math.abs(m2 - m1) * g / (m1 + m2), T = 2 * m1 * m2 * g / (m1 + m2), ask = r() < 0.5 ? 'a' : 'T';
       var mn = 'm_' + which, on = 'm_' + (3 - which);
@@ -622,7 +654,7 @@
           'a = kx/m = ' + f3(k * d) + ' N / ' + f2(m) + ' kg = ' + f3(k * d / m) + ' m/s², pointing ' + (st ? 'left' : 'right') + ', toward the relaxed length.'] };
     },
     water: function(r, ctx, g){
-      var VL = r.pick([0.50, 0.80, 1.0, 1.2, 1.5, 2.0]), V = VL / 1000, c = r.pick(['float', 'sink', 'held']);
+      var VL = r.pick([0.25, 0.40, 0.50, 0.80, 1.0, 1.2, 1.5, 2.0, 2.5, 3.0]), V = VL / 1000, c = r.pick(['float', 'sink', 'held']);
       var rho = c === 'float' ? r.pick([300, 400, 500, 600, 700, 800]) : r.pick([1500, 2000, 2500, 2700, 3000]);
       var m = rho * V, W = m * g, Fw = RHO_W * V * g, p = { rho: rho, V: V, held: c === 'held' };
       var what = c === 'float' ? 'wooden block' : 'stone block';
@@ -672,30 +704,39 @@
   }
   /* Label choices for the drawing step: every agent "on" the object, then
      the reversed (third-law partner) labels. */
-  function labelsOf(scene){
-    var s = SCENES[scene];
-    return s.agents.map(function(a){ return { agent: a, rev: false, text: a + ' on ' + s.obj }; })
-      .concat(s.agents.map(function(a){ return { agent: a, rev: true, text: s.obj + ' on ' + a }; }));
+  function labelsOf(scene, obj){
+    var s = SCENES[scene], o = obj || s.obj;
+    return s.agents.map(function(a){ return { agent: a, rev: false, text: a + ' on ' + o }; })
+      .concat(s.agents.map(function(a){ return { agent: a, rev: true, text: o + ' on ' + a }; }));
   }
 
   function generate(r, ctx, type){
     var list = (ctx.scenes || []).filter(function(s){ return GEN[s]; });
     var sc = type && list.indexOf(type) > -1 ? type : r.pick(list);
-    var g = M.g(ctx), G = GEN[sc](r, ctx, g), res = solve(sc, G.p, g);
-    var o = SCENES[sc].obj, opts = G.law.opts;
+    var g = M.g(ctx), G = GEN[sc](r, ctx, g), o0 = SCENES[sc].obj;
+    // the object's name (its own random draw, after the problem's numbers: earlier picks are as before)
+    var o = NOUNS[sc] ? r.pick(NOUNS[sc].filter(function(n){ return nounFits(n, G.p.m); })) : o0;
+    if(o !== o0){
+      G.p.obj = o;
+      var rn = function(t){ return renoun(t, o0, o); };
+      G.text = rn(G.text); G.sol = G.sol.map(rn); G.law.label = rn(G.law.label);
+      G.law.opts.forEach(function(x){ x.why = rn(x.why); });
+      G.num.label = rn(G.num.label); G.num.mistakes.forEach(function(x){ x.why = rn(x.why); });
+    }
+    var res = solve(sc, G.p, g), opts = G.law.opts;
     var nm = G.num, cell = M.cell(nm.answer, 0.015, nm.mistakes.filter(function(x){ return x.why; }), nm.abs);
     var steps = [
       { key: 'fbd', kind: 'fbd', practice: '1.A', label: 'Draw the free-body diagram of the ' + (sc === 'atwood' ? 'block ' + G.p.which : o) + ': add each force from the palette, aim it and size it, and label who exerts it.',
-        scene: sc, obj: o, forces: res.forces, labels: labelsOf(sc), amag: res.amag, aWords: aWords(res), state: res.state },
+        scene: sc, obj: o, forces: res.forces, labels: labelsOf(sc, o), amag: res.amag, aWords: aWords(res), state: res.state },
       { key: 'law', kind: 'choice', practice: '2.A', label: G.law.label, options: opts.map(function(x){ return x.t; }), correct: 0, why: opts.map(function(x){ return x.why; }) },
       { key: 'solve', kind: 'num', practice: '2.B', label: nm.label, cell: cell, unit: nm.unit }
     ];
-    return { ctx: ctx.id, topic: ctx.topic, type: sc, scene: sc, params: G.p, ask: G.ask || 'x', g: g, text: G.text, steps: steps, solution: G.sol, res: res };
+    return fixAll({ ctx: ctx.id, topic: ctx.topic, type: sc, scene: sc, params: G.p, ask: G.ask || 'x', g: g, text: G.text, steps: steps, solution: G.sol, res: res }, o === 'cart');
   }
 
   M.register('freeBodyDiagrams', {
     TYPES: TYPES, PALETTE: PALETTE, SCENES: SCENES, ORDER: ORDER, RHO_W: RHO_W, DIR_TOL: DIR_TOL,
-    solve: solve, laws: laws, grade: grade, generate: generate, labelsOf: labelsOf, aWords: aWords,
+    solve: solve, laws: laws, grade: grade, generate: generate, labelsOf: labelsOf, aWords: aWords, NOUNS: NOUNS,
     norm: norm, adiff: adiff, sub: S
   });
 })();

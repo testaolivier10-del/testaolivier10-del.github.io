@@ -3,7 +3,8 @@
    and see that the bars change with the system (inside: a potential energy
    or thermal bar; outside: work across the boundary).
 
-   Explore: four scenes (a skater on a valley, hill or drop track, dragged to
+   Explore (tools v2, docs/tools-v2-phys-energy-bar-charts-brief.md): four
+   tabs on the shared kit (below). The first version, for the record: four scenes (a skater on a valley, hill or drop track, dragged to
    any start point; a spring launcher onto a ramp; a block sliding down a
    ramp onto a rough floor; a cable lifting a box), run from the model in
    ApPhysMath.energyBarCharts (sim, ledger). Live bars for K, U_g, U_s and
@@ -47,12 +48,14 @@
   function onPhone(el){ return !!(el && el.closest && el.closest('.ls-phone')); }
 
   T.mount('energy-bar-charts', function(app, data){
-    var ex = null;
+    document.body.classList.add('eb2-root');
+    var ex = null, kit = !!(window.LevlKit2 && window.LevlStudio && app.getAttribute('data-studio'));
     T.modes(app, { slug: 'energy-bar-charts', labels: ['Explore', 'Test yourself'],
-      explore: function(pane){ ex = explore(pane, data); },
+      explore: function(pane){ ex = explore(pane, data, kit); },
       quiz: function(pane){ quiz(pane, data); },
-      onShow: function(m){ if(m !== 'explore' && ex) ex.stop(); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
+      onShow: function(m){ if(ex) ex.shown(m); },
+      studio: kit ? { kit2: function(pane, s){ return ex.kit2(pane, s); } } : {} });
+    if(!kit || !T.studioOf(app)) ex.plain();
   });
 
   /* ============================================================ explore */
@@ -71,454 +74,465 @@
   };
   var VW = 640, VH = 330, SIZE = { skater: 330, launcher: 250, ramp: 205, lift: 330 };
 
-  function explore(pane, data){
-    var LS = null, scene = 'skater', track = 'valley', g = 9.8;
-    var P = { skater: { m: 50, mu: 0, h0: 4.0, s0: null }, launcher: { m: 1.0, k: 300, x: 0.30 }, ramp: { m: 2.0, h: 1.5, mu: 0.40 }, lift: { m: 40, v: 1.0, H: 6 } };
-    var sys = { earth: true, spring: true, surface: true };
-    var trace = [], idx = 0, run = null, loopT = 0, playing = false, scaleBy = {};
-    var $ = function(sel){ return pane.querySelector(sel) || (LS ? LS.root.querySelector(sel) : null); };
+  /* ============================================================== explore (tools v2)
+     docs/tools-v2-phys-energy-bar-charts-brief.md. On the shared kit through ApPhysTools.studioKit2. The one idea:
+     energy moves between kinds and the total stays, unless a force from outside the system does work. Four tabs, one
+     picture each, with the bar chart drawn as glass tubes of liquid beside the scene (under it on a phone):
+       1 Skate park: drag the skater to any point of the half pipe and let go; K and U_g trade, the total never changes.
+       2 Spring: drag the block back against the spring; U_s becomes K, then U_g on the ramp.
+       3 Friction: drag the block up the ramp; on the rough floor K becomes thermal energy. Quiet: the floor in or out
+         of the system (in: a thermal tube, the total stays; out: friction's work is a bar below zero, the total drops).
+       4 Lift: drag the stop marker to choose how high a motor lifts a box; the cable's work fills U_g and K; power.
+     Every tube, number and word is read from the model's state on the drawn frame (ApPhysMath.energyBarCharts: sim,
+     ledger), whose integrator keeps start + work = now exactly. */
+  var PURPOSE = { skate: 'Drop the skater and watch the energy trade places.', spring: 'Squeeze the spring and follow the energy.', friction: 'Slide a block onto rough ground: where does the energy go?', lift: 'Lift a box: the cable’s work becomes energy.' };
+  var CUE = { skate: 'Drag the skater', spring: 'Drag the block back', friction: 'Drag the block up', lift: 'Drag to set the height' };
+  var NAME = { K: 'kinetic', Ug: 'gravitational', Us: 'spring', Eth: 'thermal', Wc: 'cable’s work', Wf: 'friction’s work', tot: 'total' };
+  var NS3 = 'http://www.w3.org/2000/svg';
+  function n1(x){ return Math.round(x * 10) / 10; }
+  function cl(x, a, b){ return Math.max(a, Math.min(b, x)); }
+  function r1(x){ return Math.round(x * 10) / 10; }
+  function tnow(){ return window.performance ? performance.now() : Date.now(); }
+  function EJ(x){ var a = Math.abs(x), s = x < -1e-9 ? '−' : ''; if(a < 0.05) return '0 J'; if(a < 100) return s + a.toFixed(1) + ' J'; if(a < 1000) return s + Math.round(a) + ' J'; return s + (a / 1000).toFixed(2) + ' kJ'; }
+  function sy(a, b){ return a + '<tspan class="eb2-sub" dy="3">' + b + '</tspan><tspan dy="-3"></tspan>'; }
 
-    pane.innerHTML = '<section class="bt-problem eb-explore" aria-label="Energy bar charts explorer">' +
-      '<div class="eb-ctl"></div>' +
-      '<div class="eb-stage"><figure class="eb-fig eb-scene-fig"><div class="eb-scene"></div></figure>' +
-      '<figure class="eb-fig eb-bars-fig"><figcaption class="eb-sysname"></figcaption><div class="eb-bars"></div><p class="eb-eq" aria-hidden="true"></p></figure></div>' +
-      '<div class="eb-say"></div><div class="eb-nums"></div>' +
-      T.moreHtml('<div class="eb-more-ctl"></div><div class="eb-scrub"></div>', 'track, friction, mass, g, time') + '</section>';
-    var ctl = $('.eb-ctl'), start = T.cue('Press Play, then switch Earth in and out of the system and watch the bars change.');
-    ctl.appendChild(start.el);
-    // Scene picker (segmented), system toggles, the scene's main slider, Play.
-    var seg = document.createElement('div');
-    seg.className = 'eb-seg'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Scene');
-    seg.innerHTML = Object.keys(SCENE_UI).map(function(k){ return '<button type="button" class="bt-btn eb-segb" data-scene="' + k + '" aria-pressed="false">' + SCENE_UI[k].label + '</button>'; }).join('');
-    $('.eb-stage').insertBefore(seg, $('.eb-stage').firstChild);
-    var sysRow = document.createElement('div');
-    sysRow.className = 'eb-sys'; sysRow.setAttribute('role', 'group'); sysRow.setAttribute('aria-label', 'In the system');
-    $('.eb-stage').insertBefore(sysRow, $('.eb-bars-fig'));
-    var mainHost = document.createElement('div'); mainHost.className = 'eb-main'; ctl.appendChild(mainHost);
-    var btns = document.createElement('div');
-    btns.className = 'bt-buttons eb-btns';
-    btns.innerHTML = '<button type="button" class="btn-press sm eb-play" aria-pressed="false">Play</button><button type="button" class="bt-btn eb-reset">Reset</button>';
-    ctl.appendChild(btns);
-    var say = T.announcer(document.createElement('p'));
+  function explore(pane, data, kit){
+    var K = window.LevlKit2, LS = null;
+    var stage = document.createElement('div'); stage.className = 'eb2';
+    var tabs = kit ? K.tabs({ label: 'Which idea', big: true, value: 'skate', items: [{ value: 'skate', label: 'Skate park', short: 'Skate' }, { value: 'spring', label: 'Spring' }, { value: 'friction', label: 'Friction' }, { value: 'lift', label: 'Lift' }],
+      onChange: function(v){ setTab(v, true); } }) : null;
+    if(tabs) stage.appendChild(tabs.el);
+    var head = kit ? K.head({ purpose: PURPOSE.skate, how: { label: 'Show me how', onClick: function(){ startTour(true); } } }) : null;
+    if(head) stage.appendChild(head.el);
+    var box = document.createElement('div'); box.className = 'eb2-scene'; box.id = 'eb2-scene';
+    box.innerHTML = '<svg class="eb2-svg" xmlns="' + NS3 + '" role="img" aria-labelledby="eb2-t"><title id="eb2-t">A skater on a half pipe, with the energy shown as tubes of liquid.</title><defs></defs><g class="eb2-bg"></g><g class="eb2-world"></g><g class="eb2-tubes"></g></svg>';
+    stage.appendChild(box);
+    if(tabs) tabs.el.querySelectorAll('.tk2-tab').forEach(function(b){ b.setAttribute('aria-controls', box.id); });
+    var svg = box.querySelector('svg'), gBg = svg.querySelector('.eb2-bg'), gW = svg.querySelector('.eb2-world'), gT = svg.querySelector('.eb2-tubes'), title = svg.querySelector('title');
+    var layer = kit ? K.layer(box) : { el: document.createElement('div'), scale: function(){ return 1; } };
+    if(!kit) box.appendChild(layer.el);
+    var lines = document.createElement('div'); lines.className = 'eb2-lines';
+    var cause = kit ? K.cause({ label: 'Why' }) : { el: document.createElement('p'), set: function(){}, take: function(){}, text: function(){ return ''; } };
+    var btns = document.createElement('div'); btns.className = 'eb2-btns';
+    var playB = document.createElement('button'); playB.type = 'button'; playB.className = 'tk2-btn eb2-play';
+    var again = document.createElement('button'); again.type = 'button'; again.className = 'tk2-btn is-sm eb2-again'; again.textContent = 'Start over';
+    btns.appendChild(playB); btns.appendChild(again);
+    lines.appendChild(cause.el); lines.appendChild(btns);
+    stage.appendChild(lines);
+    var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    var sayT = 0;
+    function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 80); }
 
-        var moreCtl = $('.eb-more-ctl'), scrubHost = $('.eb-scrub'), mainSlider = null, scrub = null, extra = {};
-    seg.addEventListener('click', function(e){ var b = e.target.closest('[data-scene]'); if(b){ scene = b.getAttribute('data-scene'); build(true); } });
-    sysRow.addEventListener('click', function(e){
-      var b = e.target.closest('[data-ag]'); if(!b || b.disabled) return;
-      var a = b.getAttribute('data-ag'); sys[a] = !sys[a]; start.done(); paintSys(); draw();
-      say('System: ' + sysName() + '. ' + sysLine());
-    });
-    btns.querySelector('.eb-play').addEventListener('click', function(){ playing ? pause() : play(); });
-    btns.querySelector('.eb-reset').addEventListener('click', function(){ pause(); idx = 0; draw(); });
-    
+    var DEF = { skate: { track: 'valley', s0: 1.4 }, spring: { xc: 0.30 }, friction: { h: 1.5, floorIn: true }, lift: { H: 6, v: 1 } };
+    var st = { tab: 'skate', mode: 'explore', run: null, s0: null, now: null, playing: false, held: false, ride: 0, done: false,
+      skate: Object.assign({}, DEF.skate), spring: Object.assign({}, DEF.spring), friction: Object.assign({}, DEF.friction), lift: Object.assign({}, DEF.lift) };
+    var G = null, W = 0, H = 0, built = '', raf = 0, lastT = 0, H_ = {}, cue = null, tour = null, Emax = 1;
+    function red(){ return kit ? K.reduced() : T.reduced(); }
 
-    /* The left slope of a track: from x = 0 down to the first low point. */
-    function leftSlope(Pth){ var i = 1; while(i < Pth.n && Pth.y[i] <= Pth.y[i - 1] + 1e-12) i++; return { i: i - 1, ymin: Pth.y[i - 1], ytop: Pth.y[0] }; }
-    function sAtHeight(Pth, lo, h){ var a = 0, b = lo.i; while(b - a > 1){ var m = (a + b) >> 1; if(Pth.y[m] > h) a = m; else b = m; } var dy = Pth.y[a] - Pth.y[b]; return dy > 1e-12 ? Pth.s[a] + (Pth.s[b] - Pth.s[a]) * (Pth.y[a] - h) / dy : Pth.s[a]; }
-    function agentsOf(sc){ return sc === 'skater' ? (P.skater.mu > 0 ? ['earth', 'surface'] : ['earth']) : sc === 'launcher' ? ['earth', 'spring'] : sc === 'ramp' ? ['earth', 'surface'] : ['earth']; }
-    function agLabel(a){ return a === 'earth' ? 'Earth' : a === 'spring' ? 'Spring' : cap(SCENE_UI[scene].surf); }
-    function cap(s){ return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
-    function sysName(){
-      var u = SCENE_UI[scene], parts = ['the ' + u.obj];
-      agentsOf(scene).forEach(function(a){ if(sys[a]) parts.push(a === 'earth' ? 'Earth' : 'the ' + (a === 'spring' ? 'spring' : u.surf)); });
-      return parts.length === 1 ? 'the ' + u.obj + ' alone' : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
+    /* ---------------------------------------------------------------- the run (the model) */
+    function makeRun(){
+      var t = st.tab;
+      if(t === 'skate') return E.sim('skater', { track: st.skate.track, s0: st.skate.s0, m: 50, mu: 0, g: 9.8 });
+      if(t === 'spring') return E.sim('launcher', { m: 1, k: 300, x: st.spring.xc, g: 9.8 });
+      if(t === 'friction') return E.sim('ramp', { m: 2, h: st.friction.h, mu: 0.4, g: 9.8 });
+      return E.sim('lift', { m: 40, H: st.lift.H, v: st.lift.v, a: 1.5, g: 9.8 });
     }
-    function paintSys(){
-      var ags = agentsOf(scene), u = SCENE_UI[scene];
-      sysRow.innerHTML = '<span class="eb-sys-k">In the system:</span><span class="eb-chip is-fixed" aria-label="' + cap(u.obj) + ', always in the system">' + cap(u.obj) + '</span>' +
-        ags.map(function(a){ return '<button type="button" class="eb-chip" data-ag="' + a + '" aria-pressed="' + !!sys[a] + '"><span class="eb-tick" aria-hidden="true"></span>' + agLabel(a) + '</button>'; }).join('') +
-        (scene === 'lift' ? '<span class="eb-chip is-out" aria-label="The cable is always outside the system">Cable: outside</span>' : '');
+    function sysOf(){ return st.tab === 'friction' ? { earth: true, surface: !!st.friction.floorIn, spring: false } : { earth: true, spring: true, surface: true }; }
+    function reset(play){
+      st.run = makeRun(); st.s0 = st.run.state(); st.now = st.s0; st.done = false; st.ride = 0;
+      Emax = st.tab === 'lift' ? 40 * 9.8 * st.lift.H + 0.5 * 40 * st.lift.v * st.lift.v : Math.max(1, st.s0.E0);
+      st.playing = !!play; if(play) kick();
+      paintButtons();
+    }
+    /* The columns of the bar chart, from the ledger of the drawn state. */
+    function columns(){
+      var s0 = st.s0, s = st.now, L = E.ledger(s0, s, sysOf()), c = [];
+      if(st.tab === 'lift') c.push({ k: 'Wc', v: L.work.cable, role: 'work' });
+      if(st.tab === 'spring') c.push({ k: 'Us', v: L.now.Us, role: 'us' });
+      c.push({ k: 'K', v: L.now.K, role: 'k' });
+      c.push({ k: 'Ug', v: L.now.Ug, role: 'ug' });
+      if(st.tab === 'friction'){ if(st.friction.floorIn) c.push({ k: 'Eth', v: L.now.Eth, role: 'th' }); else c.push({ k: 'Wf', v: L.work.fric, role: 'work' }); }
+      c.push({ k: 'tot', v: L.totalNow, role: 'tot' });
+      return { cols: c, L: L };
     }
 
-    function mainFor(sc){
-      var pr = P[sc], rebuild = function(){ start.done(); build(false); };
-      if(sc === 'skater'){
-        var lo = leftSlope(E.path('skater', { track: track })), a = M.round(lo.ymin + 0.3, 1), b = M.round(lo.ytop - 0.1, 1);
-        pr.h0 = Math.max(a, Math.min(b, pr.h0));
-        return T.slider({ label: 'Start height', min: a, max: b, step: 0.1, value: M.round(pr.h0, 1), unit: 'm', decimals: 1, onInput: function(v){ pr.h0 = v; pr.s0 = null; rebuild(); } });
+    /* ---------------------------------------------------------------- geometry */
+    function geo(w, h, phone){
+      var g = { W: w, H: h, ph: phone, side: !phone && w >= 640 };
+      if(g.side){ g.sc = { x: 0, y: 0, w: Math.round(w * 0.64), h: h }; g.tb = { x: g.sc.w, y: 0, w: w - g.sc.w, h: h }; }
+      else { var th = Math.round(cl(h * 0.4, 170, 240)); g.sc = { x: 0, y: 0, w: w, h: h - th }; g.tb = { x: 0, y: h - th, w: w, h: th }; }
+      return g;
+    }
+    var view = null;   // world (m) to picture: { ppm, ox, oy }
+    function fitView(){
+      var t = st.tab, b;
+      if(t === 'skate') b = { x0: -0.3, x1: 10.3, y0: -0.4, y1: st.skate.track === 'drop' ? 7.9 : 7.2 };
+      else if(t === 'spring') b = { x0: -0.6, x1: 11.4, y0: -0.5, y1: 4.6 };
+      else if(t === 'friction') b = { x0: -0.6, x1: 3 / Math.tan(35 * Math.PI / 180) + 11, y0: -0.5, y1: 4.2 };
+      else b = { x0: -3.2, x1: 3.2, y0: -0.6, y1: 12.2 };
+      var sc = G.sc, pad = 14, top = 46, ppm = Math.min((sc.w - 2 * pad) / (b.x1 - b.x0), (sc.h - top - pad) / (b.y1 - b.y0));
+      if(camOn()){
+        /* phones, Spring tab: a camera about 3.6 m wide. While the spring is squeezed it frames the wall, the spring
+           and the block (the block sits left of the follow point, so the frame holds still while you drag); once the
+           block runs past that point the camera follows it along the floor and up the ramp. */
+        var Wz = 3.6, zp = (sc.w - 2 * pad) / Wz, Hz = (sc.h - top - pad) / zp, q = st.now || st.s0, bp = E.at(st.run.path, (q ? q.s : 0) + 0.2);
+        var x0 = cl(bp.x - Wz * 0.4, b.x0, b.x1 - Wz), y0 = Math.max(b.y0, Math.min(bp.y - Hz * 0.3, b.y1 - Hz));
+        view = { ppm: zp, ox: sc.x + pad - x0 * zp, oy: sc.y + sc.h - pad + y0 * zp, b: b, cam: true };
+        return;
       }
-      var xmax = M.round(Math.min(0.45, Math.sqrt(2 * pr.m * g * 3.2 / pr.k)) - 0.005, 2);
-      pr.x = Math.min(pr.x, xmax);
-      return T.slider({ label: 'Spring compression', min: 0.05, max: xmax, step: 0.01, value: pr.x, unit: 'm', decimals: 2, onInput: function(v){ pr.x = v; rebuild(); } });
+      view = { ppm: ppm, ox: sc.x + (sc.w - (b.x1 - b.x0) * ppm) / 2 - b.x0 * ppm, oy: sc.y + sc.h - pad + b.y0 * ppm, b: b };
     }
-    /* The scene's main slider (dock) and its extra settings (More options). */
-    function controls(){
-      mainHost.innerHTML = ''; moreCtl.innerHTML = ''; extra = {};
-      var pr = P[scene], rebuild = function(){ start.done(); build(false); };
-      if(scene === 'skater'){
-        mainSlider = mainFor('skater');
-        var tr = T.choiceSelect({ label: 'Track', options: Object.keys(E.TRACKS).map(function(k){ return { value: k, label: E.TRACKS[k].label }; }), value: track, onChange: function(v){ track = v; P.skater.s0 = null; P.skater.h0 = 9; limits(); rebuild(); } });
-        moreCtl.appendChild(tr.el);
-        extra.mu = T.slider({ label: 'Friction on the track (μ)', min: 0, max: 0.15, step: 0.01, value: pr.mu, decimals: 2, onInput: function(v){ pr.mu = v; if(v > 0) sys.surface = sys.surface !== false; paintSys(); rebuild(); } });
-        extra.m = T.slider({ label: 'Skater mass', min: 30, max: 90, step: 5, value: pr.m, unit: 'kg', onInput: function(v){ pr.m = v; rebuild(); } });
-      } else if(scene === 'launcher'){
-        mainSlider = mainFor('launcher');
-        extra.k = T.slider({ label: 'Spring constant k', min: 100, max: 800, step: 50, value: pr.k, unit: 'N/m', onInput: function(v){ pr.k = v; limits(); rebuild(); } });
-        extra.m = T.slider({ label: 'Block mass', min: 0.5, max: 3, step: 0.1, value: pr.m, unit: 'kg', decimals: 1, onInput: function(v){ pr.m = v; limits(); rebuild(); } });
-      } else if(scene === 'ramp'){
-        mainSlider = T.slider({ label: 'Ramp height', min: 0.5, max: 3, step: 0.1, value: pr.h, unit: 'm', decimals: 1, onInput: function(v){ pr.h = v; rebuild(); } });
-        extra.mu = T.slider({ label: 'Friction on the floor (μ)', min: 0.3, max: 0.8, step: 0.05, value: pr.mu, decimals: 2, onInput: function(v){ pr.mu = v; rebuild(); } });
-        extra.m = T.slider({ label: 'Block mass', min: 0.5, max: 5, step: 0.5, value: pr.m, unit: 'kg', decimals: 1, onInput: function(v){ pr.m = v; rebuild(); } });
-      } else {
-        mainSlider = T.slider({ label: 'Lifting speed', min: 0.5, max: 2, step: 0.1, value: pr.v, unit: 'm/s', decimals: 1, onInput: function(v){ pr.v = v; rebuild(); } });
-        extra.m = T.slider({ label: 'Box mass', min: 10, max: 80, step: 5, value: pr.m, unit: 'kg', onInput: function(v){ pr.m = v; rebuild(); } });
-      }
-      mainHost.appendChild(mainSlider.el);
-      Object.keys(extra).forEach(function(k){ moreCtl.appendChild(extra[k].el); });
-      var gs = T.choiceSelect({ label: 'g', options: [{ value: '9.8', label: '9.8 m/s² (equations sheet)' }, { value: '10', label: '10 m/s²' }], value: String(g), onChange: function(v){ g = +v; limits(); rebuild(); } });
-      moreCtl.appendChild(gs.el);
-    }
+    function camOn(){ return st.tab === 'spring' && G && G.ph && !!st.run; }
+    function X(x){ return view.ox + x * view.ppm; }
+    function Y(y){ return view.oy - y * view.ppm; }
+    function toW(px, py){ return [(px - view.ox) / view.ppm, (view.oy - py) / view.ppm]; }
 
-    /* Keep the main slider's range honest when a setting changes it: the
-       skater starts on the left slope of the track; the launched block never
-       goes past the top of its ramp (3.2 m). */
-    function limits(){
-      if(scene !== 'skater' && scene !== 'launcher') return;
-      var old = mainSlider.el;
-      mainSlider = mainFor(scene);
-      old.replaceWith(mainSlider.el);
+    /* ---------------------------------------------------------------- the drawn scene */
+    function defs(){
+      return '<linearGradient id="eb2-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="eb2-s1"/><stop offset="1" class="eb2-s2"/></linearGradient>' +
+        '<linearGradient id="eb2-conc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="eb2-c1"/><stop offset="1" class="eb2-c2"/></linearGradient>' +
+        '<linearGradient id="eb2-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="eb2-g1"/><stop offset="0.35" class="eb2-g2"/><stop offset="1" class="eb2-g3"/></linearGradient>' +
+        '<linearGradient id="eb2-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="eb2-w1"/><stop offset="1" class="eb2-w2"/></linearGradient>';
     }
-    /* Run the model once and keep a trace at 60 frames per second. */
-    function compute(){
-      var pr = P[scene], o = { g: g, m: pr.m };
-      if(scene === 'skater'){ o.track = track; o.mu = pr.mu; var Pth = E.path('skater', o); o.s0 = pr.s0 != null ? pr.s0 : sAtHeight(Pth, leftSlope(Pth), pr.h0); }
-      if(scene === 'launcher'){ o.k = pr.k; o.x = pr.x; }
-      if(scene === 'ramp'){ o.h = pr.h; o.mu = pr.mu; }
-      if(scene === 'lift'){ o.v = pr.v; o.H = pr.H; o.a = 1.5; }
-      run = E.sim(scene, o);
-      trace = [run.state()];
-      var Tmax = scene === 'skater' ? 30 : scene === 'launcher' ? 14 : 12, tail = 0;
-      for(var i = 0; i < Tmax * 60; i++){
-        trace.push(run.step(1 / 60));
-        if(run.settled()){ if(++tail > 30) break; }
+    function trackPts(P){ var pts = []; for(var i = 0; i <= P.n; i += 8) pts.push(n1(X(P.x[i])) + ',' + n1(Y(P.y[i]))); pts.push(n1(X(P.x[P.n])) + ',' + n1(Y(P.y[P.n]))); return pts; }
+    function build(){
+      var g = G, w = g.W, h = g.H, sc = g.sc;
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      svg.querySelector('defs').innerHTML = defs();
+      fitView();
+      paintBg();
+      var tb = g.tb;
+      gT.innerHTML = '<rect class="eb2-panel" x="' + tb.x + '" y="' + tb.y + '" width="' + tb.w + '" height="' + tb.h + '"/>';
+      gW.innerHTML = '';
+    }
+    function paintBg(){
+      var sc = G.sc;
+      var bg = '<rect x="' + sc.x + '" y="' + sc.y + '" width="' + sc.w + '" height="' + sc.h + '" fill="url(#eb2-sky)"/>';
+      var gy = Y(0);
+      if(st.tab === 'skate'){
+        // dusk: a low sun and a city line behind the park
+        bg += '<circle class="eb2-sun" cx="' + n1(sc.x + sc.w * 0.78) + '" cy="' + n1(gy - sc.h * 0.18) + '" r="' + n1(Math.min(sc.w, sc.h) * 0.07) + '"/>';
+        var cityP = 'M' + sc.x + ' ' + n1(gy);
+        for(var i = 0; i < 18; i++){ var bx = sc.x + sc.w * i / 18, bh = sc.h * (0.08 + 0.1 * ((i * 41) % 7) / 6); cityP += ' L' + n1(bx) + ' ' + n1(gy - bh) + ' L' + n1(bx + sc.w / 18) + ' ' + n1(gy - bh); }
+        bg += '<path class="eb2-city" d="' + cityP + ' L' + (sc.x + sc.w) + ' ' + n1(gy) + ' Z"/>';
       }
-      scaleBy = {};
+      if(gy < sc.y + sc.h) bg += '<rect class="eb2-ground" x="' + sc.x + '" y="' + n1(gy) + '" width="' + sc.w + '" height="' + n1(sc.y + sc.h - gy) + '"/>';
+      gBg.innerHTML = bg;
     }
-    /* Bar values for the system at frame i: stores inside, work from outside. */
-    function barsAt(i){
-      var s0 = trace[0], s = trace[i], L = E.ledger(s0, s, sys), have = SCENE_UI[scene].stores;
-      var cols = have.filter(function(k){ return k !== 'Us' || scene === 'launcher'; }).filter(function(k){ return k !== 'Eth' || agentsOf(scene).indexOf('surface') > -1; });
-      return { L: L, cols: cols };
-    }
-    function scale(){
-      var key = JSON.stringify(sys);
-      if(scaleBy[key]) return scaleBy[key];
-      var pos = 1e-9, neg = 0;
-      for(var i = 0; i < trace.length; i += 2){
-        var L = barsAt(i).L;
-        ['K', 'Ug', 'Us', 'Eth'].forEach(function(k){ [L.start[k], L.now[k]].forEach(function(v){ if(v != null) pos = Math.max(pos, v); }); });
-        var wp = 0, wn = 0; Object.keys(L.work).forEach(function(k){ var w = L.work[k]; if(w > 0) wp += w; else wn -= w; });
-        pos = Math.max(pos, wp); neg = Math.max(neg, wn);
-      }
-      return (scaleBy[key] = { pos: pos, neg: neg });
-    }
-
-    /* ------------------------------------------------ drawing the scene */
-    var VIEW = {
-      skater: { x0: 70, y0: 300, ppm: 50 },
-      launcher: { x0: 24, y0: 222, ppm: 54 },
-      ramp: { x0: 24, y0: 172, ppm: 40 },
-      lift: { x0: 330, y0: 284, ppm: 34 }
-    };
-    function pt(x, y){ return S.toSvg(x, y, VIEW[scene]); }
-    function n(x){ return Math.round(x * 10) / 10; }
-    function staticScene(){
-      var v = VIEW[scene], out = '', gy = v.y0;
-      out += '<rect class="eb-sky" x="0" y="0" width="' + VW + '" height="' + SIZE[scene] + '"/>';
-      if(scene === 'lift') return out + liftStatic();
-      var Pth = run.path, pts = [];
-      for(var i = 0; i <= Pth.n; i += 8){ var q = pt(Pth.x[i], Pth.y[i]); pts.push(n(q.x) + ',' + n(q.y)); }
-      var first = pt(Pth.x[0], 0), last = pt(Pth.x[Pth.n], 0);
-      out += '<rect class="eb-ground" x="0" y="' + gy + '" width="' + VW + '" height="' + (SIZE[scene] - gy) + '"/><line class="eb-ground-l" x1="0" x2="' + VW + '" y1="' + gy + '" y2="' + gy + '"/>';
-      // A height ruler at the left edge, in meters.
-      var top = scene === 'skater' ? 5 : scene === 'launcher' ? 3 : Math.ceil(P.ramp.h);
-      // A very small scene (a phone on its side) numbers every other meter.
-      var ev = sceneK() > 2.4 ? 2 : 1;
-      for(var hh = 0; hh <= top; hh++){ var r = pt(0, hh); out += '<line class="eb-rule" x1="6" x2="14" y1="' + n(r.y) + '" y2="' + n(r.y) + '"/>' + (hh !== top && (hh % ev || top - hh < ev) ? '' : '<text class="eb-rule-t" x="17" y="' + n(r.y + 4) + '">' + hh + (hh === top ? ' m' : '') + '</text>'); }
-      if(scene === 'skater'){
-        // Posts under the rail, then the rail itself.
-        for(var xx = 0.5; xx < 10; xx += 1){ var j = Math.round(xx / 10 * Pth.n), a = pt(Pth.x[j], Pth.y[j]); out += '<line class="eb-post" x1="' + n(a.x) + '" x2="' + n(a.x) + '" y1="' + n(a.y + 4) + '" y2="' + gy + '"/>'; }
-        out += '<polyline class="eb-rail-under" points="' + pts.join(' ') + '"/><polyline class="eb-rail' + (P.skater.mu > 0 ? ' is-rough' : '') + '" points="' + pts.join(' ') + '"/>';
-      } else if(scene === 'launcher'){
-        var top2 = pt(Pth.x[Pth.n], Pth.y[Pth.n]);
-        out += '<polygon class="eb-ramp" points="' + pts.join(' ') + ' ' + n(top2.x) + ',' + gy + ' ' + n(first.x) + ',' + gy + '"/><polyline class="eb-surface" points="' + pts.join(' ') + '"/>';
-        var w0 = pt(0, 0.9), w1 = pt(-0.3, 0);
-        out += '<rect class="eb-wall" x="' + n(w1.x) + '" y="' + n(w0.y) + '" width="' + n(w0.x - w1.x) + '" height="' + n(gy - w0.y) + '"/>';
-      } else {
-        var xb = P.ramp.h / Math.tan(35 * Math.PI / 180), fx = pt(Pth.floorX, 0), endp = pt(Pth.x[Pth.n], 0);
-        out += '<polygon class="eb-ramp" points="' + pts.join(' ') + ' ' + n(first.x) + ',' + gy + '"/><polyline class="eb-surface" points="' + pts.join(' ') + '"/>';
-        // On a phone the notes grow with --eb-k: keep them inside the ground band and the picture.
-        var kq = sceneK(), ny = kq ? n(gy + Math.min(SIZE[scene] - gy - 3, 4 + 10.5 * kq)) : gy + 22, nx = kq ? Math.max(n(pt(xb / 2, 0).x), 2 + 0.29 * 12.5 * kq * 17) : n(pt(xb / 2, 0).x);
-        out += '<rect class="eb-rough" x="' + n(fx.x) + '" y="' + (gy - 3) + '" width="' + n(endp.x - fx.x) + '" height="7"/>' +
-          '<text class="eb-note" x="' + n(kq ? Math.max((fx.x + endp.x) / 2, nx * 2 + 0.29 * 12.5 * kq * 26) : (fx.x + endp.x) / 2) + '" y="' + ny + '" text-anchor="middle">rough floor, μ = ' + F1(P.ramp.mu, 2) + '</text>' +
-          '<text class="eb-note" x="' + n(nx) + '" y="' + ny + '" text-anchor="middle">frictionless ramp</text>';
-      }
+    function sceneSkate(s){
+      var P = st.run.path, pts = trackPts(P), out = '';
+      out += '<polygon class="eb2-pipe" fill="url(#eb2-conc)" points="' + pts.join(' ') + ' ' + n1(X(P.x[P.n])) + ',' + n1(Y(-0.4)) + ' ' + n1(X(P.x[0])) + ',' + n1(Y(-0.4)) + '"/>';
+      out += '<polyline class="eb2-coping" points="' + pts.join(' ') + '"/>';
+      // decks at both lips
+      out += '<rect class="eb2-deck" x="' + n1(X(P.x[0]) - 12) + '" y="' + n1(Y(P.y[0])) + '" width="14" height="' + n1(Y(-0.4) - Y(P.y[0])) + '"/><rect class="eb2-deck" x="' + n1(X(P.x[P.n]) - 2) + '" y="' + n1(Y(P.y[P.n])) + '" width="14" height="' + n1(Y(-0.4) - Y(P.y[P.n])) + '"/>';
+      // the skater, upright to the track's surface
+      var p = { x: s.x, y: s.y, th: s.th }, u = view.ppm, deg = -p.th * 180 / Math.PI;
+      out += '<g class="eb2-skater" transform="translate(' + n1(X(p.x)) + ' ' + n1(Y(p.y)) + ') rotate(' + n1(deg) + ')">' +
+        '<rect class="eb2-board" x="' + n1(-0.42 * u) + '" y="' + n1(-0.1 * u) + '" width="' + n1(0.84 * u) + '" height="' + n1(0.06 * u) + '" rx="' + n1(0.03 * u) + '"/>' +
+        '<circle class="eb2-wheel" cx="' + n1(-0.28 * u) + '" cy="' + n1(-0.03 * u) + '" r="' + n1(0.05 * u) + '"/><circle class="eb2-wheel" cx="' + n1(0.28 * u) + '" cy="' + n1(-0.03 * u) + '" r="' + n1(0.05 * u) + '"/>' +
+        '<path class="eb2-legs" d="M' + n1(-0.16 * u) + ' ' + n1(-0.11 * u) + ' L' + n1(-0.06 * u) + ' ' + n1(-0.55 * u) + ' L' + n1(0.02 * u) + ' ' + n1(-0.9 * u) + ' M' + n1(0.18 * u) + ' ' + n1(-0.11 * u) + ' L' + n1(0.1 * u) + ' ' + n1(-0.55 * u) + ' L' + n1(0.02 * u) + ' ' + n1(-0.9 * u) + '" stroke-width="' + n1(0.11 * u) + '"/>' +
+        '<path class="eb2-body" d="M' + n1(0.02 * u) + ' ' + n1(-0.9 * u) + ' L' + n1(0.06 * u) + ' ' + n1(-1.38 * u) + '" stroke-width="' + n1(0.2 * u) + '"/>' +
+        '<path class="eb2-arms" d="M' + n1(-0.34 * u) + ' ' + n1(-1.12 * u) + ' L' + n1(0.06 * u) + ' ' + n1(-1.3 * u) + ' L' + n1(0.42 * u) + ' ' + n1(-1.1 * u) + '" stroke-width="' + n1(0.08 * u) + '"/>' +
+        '<circle class="eb2-head" cx="' + n1(0.07 * u) + '" cy="' + n1(-1.56 * u) + '" r="' + n1(0.13 * u) + '"/><path class="eb2-helmet" d="M' + n1(-0.07 * u) + ' ' + n1(-1.57 * u) + ' A' + n1(0.15 * u) + ' ' + n1(0.15 * u) + ' 0 0 1 ' + n1(0.22 * u) + ' ' + n1(-1.57 * u) + ' Z"/></g>';
       return out;
     }
-    function liftStatic(){
-      var v = VIEW.lift, gy = v.y0, topY = pt(0, P.lift.H + 1.3).y, cx = v.x0;
-      var out = '<rect class="eb-ground" x="0" y="' + gy + '" width="' + VW + '" height="' + (SIZE[scene] - gy) + '"/><line class="eb-ground-l" x1="0" x2="' + VW + '" y1="' + gy + '" y2="' + gy + '"/>';
-      var ev = sceneK() > 1.6 ? 2 : 1;
-      for(var hh = 0; hh <= P.lift.H; hh++){ var r = pt(0, hh); out += '<line class="eb-rule" x1="' + (cx - 120) + '" x2="' + (cx - 112) + '" y1="' + n(r.y) + '" y2="' + n(r.y) + '"/>' + (hh !== P.lift.H && (hh % ev || P.lift.H - hh < ev) ? '' : '<text class="eb-rule-t" x="' + (cx - 108) + '" y="' + n(r.y + 4) + '">' + hh + (hh === P.lift.H ? ' m' : '') + '</text>'); }
-      // A frame with a motor and pulley at the top.
-      out += '<rect class="eb-frame" x="' + (cx + 60) + '" y="' + n(topY) + '" width="10" height="' + n(gy - topY) + '"/>' +
-        '<rect class="eb-frame" x="' + (cx - 30) + '" y="' + n(topY) + '" width="100" height="10"/>' +
-        '<rect class="eb-motor" x="' + (cx + 74) + '" y="' + n(topY - 4) + '" width="44" height="28" rx="5"/><text class="eb-note" x="' + (cx + 96) + '" y="' + n(topY + 14) + '" text-anchor="middle">motor</text>' +
-        '<circle class="eb-pulley" cx="' + cx + '" cy="' + n(topY + 14) + '" r="13"/><circle class="eb-hub" cx="' + cx + '" cy="' + n(topY + 14) + '" r="3"/>';
+    function sceneSpring(s){
+      var P = st.run.path, pts = trackPts(P), out = '', L0 = E.LAUNCH.L0, u = view.ppm;
+      out += '<polygon class="eb2-floor" fill="url(#eb2-conc)" points="' + pts.join(' ') + ' ' + n1(X(P.x[P.n])) + ',' + n1(Y(-0.5)) + ' ' + n1(X(P.x[0])) + ',' + n1(Y(-0.5)) + '"/><polyline class="eb2-edge" points="' + pts.join(' ') + '"/>';
+      out += '<rect class="eb2-wall" x="' + n1(X(-0.6)) + '" y="' + n1(Y(1.1)) + '" width="' + n1(0.6 * u) + '" height="' + n1(Y(-0.5) - Y(1.1)) + '"/>';
+      // the spring: from the wall to the block's back while compressed, else to its relaxed end
+      var end = Math.min(s.s, L0), n = 14, cp = [];
+      for(var i = 0; i <= n * 2; i++){ var f = i / (n * 2), x = end * f, yy = 0.22 + (i === 0 || i === n * 2 ? 0 : (i % 2 ? 0.13 : -0.13)); cp.push(n1(X(x)) + ',' + n1(Y(yy))); }
+      out += '<polyline class="eb2-coil" points="' + cp.join(' ') + '"/>';
+      out += blockAt(P, s.s + 0.2, 0.4, 0.34, 'eb2-blk');
       return out;
     }
-    function skaterFigure(q, th){
-      var d = -th * 180 / Math.PI;
-      return '<g class="eb-skater" transform="translate(' + n(q.x) + ' ' + n(q.y) + ') rotate(' + n(d) + ') scale(1.3)">' +
-        '<rect class="eb-board" x="-17" y="-8" width="34" height="5" rx="2.5"/><circle class="eb-wheel" cx="-10" cy="-2.5" r="3"/><circle class="eb-wheel" cx="10" cy="-2.5" r="3"/>' +
-        '<path class="eb-limb" d="M-6 -9 L-4 -19 L-1 -27 M6 -9 L4 -19 L1 -27"/><path class="eb-torso" d="M0 -27 L1 -42"/>' +
-        '<path class="eb-limb thin" d="M1 -39 L-11 -33 M1 -39 L13 -35"/><circle class="eb-head" cx="1.5" cy="-49" r="6.5"/><path class="eb-helmet" d="M-5 -50 A6.8 6.8 0 0 1 8 -50 Z"/></g>';
+    function blockAt(P, sMid, w2, h2, cls){
+      var p = E.at(P, sMid), u = view.ppm, deg = -p.th * 180 / Math.PI;
+      return '<g class="' + cls + '" transform="translate(' + n1(X(p.x)) + ' ' + n1(Y(p.y)) + ') rotate(' + n1(deg) + ')"><rect x="' + n1(-w2 / 2 * u) + '" y="' + n1(-h2 * u) + '" width="' + n1(w2 * u) + '" height="' + n1(h2 * u) + '" rx="' + n1(0.04 * u) + '" fill="url(#eb2-wood)"/><path class="eb2-grain" d="M' + n1(-w2 / 2 * u + 3) + ' ' + n1(-h2 * u * 0.5) + ' H' + n1(w2 / 2 * u - 3) + '"/></g>';
     }
-    function blockFigure(q, th, w, h, label){
-      var d = -th * 180 / Math.PI;
-      return '<g class="eb-block" transform="translate(' + n(q.x) + ' ' + n(q.y) + ') rotate(' + n(d) + ')"><rect x="' + n(-w / 2) + '" y="' + n(-h) + '" width="' + n(w) + '" height="' + n(h) + '" rx="3"/>' +
-        (label ? '<text x="0" y="' + n(-h / 2 + 4) + '" text-anchor="middle">' + label + '</text>' : '') + '</g>';
-    }
-    function springPath(x0, x1, y, coils, amp){
-      var L = x1 - x0, d = 'M' + n(x0) + ' ' + n(y) + ' L' + n(x0 + L * 0.06) + ' ' + n(y);
-      for(var i = 0; i < coils; i++){
-        var a = x0 + L * (0.06 + 0.88 * (i + 0.25) / coils), b = x0 + L * (0.06 + 0.88 * (i + 0.75) / coils);
-        d += ' L' + n(a) + ' ' + n(y - amp) + ' L' + n(b) + ' ' + n(y + amp);
-      }
-      return d + ' L' + n(x0 + L * 0.94) + ' ' + n(y) + ' L' + n(x1) + ' ' + n(y);
-    }
-    function dynamicScene(st){
-      var out = '', v = VIEW[scene], gy = v.y0, q, label = '';
-      if(scene === 'lift'){
-        var cx = v.x0, topY = pt(0, P.lift.H + 1.3).y, by = pt(0, st.y).y, bw = 1.5 * v.ppm, bh = 1.1 * v.ppm;
-        out += '<line class="eb-cable" x1="' + (cx + 13) + '" y1="' + n(topY + 14) + '" x2="' + (cx + 70) + '" y2="' + n(topY + 6) + '"/><line class="eb-cable" x1="' + (cx - 13) + '" y1="' + n(topY + 14) + '" x2="' + (cx - 13) + '" y2="' + n(by - bh) + '"/>';
-        out += '<g class="eb-block eb-box"><rect x="' + n(cx - 13 - bw / 2) + '" y="' + n(by - bh) + '" width="' + n(bw) + '" height="' + n(bh) + '" rx="3"/><path class="eb-tape" d="M' + n(cx - 13 - bw / 2) + ' ' + n(by - bh / 2) + 'h' + n(bw) + '"/></g>';
-        // Tension and weight to scale (2 px per 10 N).
-        // Forces from the box's center, to scale (0.1 px per N).
-        var k = 0.075, wN = st.m * st.g, c0 = cx - 13, cy0 = by - bh / 2;
-        out += S.arrow(c0 + 8, cy0, 0, -st.tension * k, { cls: 'f-tension', label: 'F_T' }) + S.arrow(c0 - 8, cy0, 0, wN * k, { cls: 'f-grav', label: 'F_g' }) + '<circle class="eb-cm" cx="' + n(c0) + '" cy="' + n(cy0) + '" r="2.5"/>';
-        out += heightMark(cx - 13 - bw / 2 - 14, by, gy, st.y);
-        return out;
-      }
-      var Pth = run.path, p = E.at(Pth, st.s);
-      q = pt(p.x, p.y);
-      if(scene === 'skater') out += skaterFigure(q, p.th);
-      else {
-        var w = (scene === 'ramp' ? 0.5 : 0.55) * v.ppm, h = 0.4 * v.ppm;
-        if(scene === 'launcher'){
-          var sx = pt(0, 0).x, ex = pt(Math.min(st.s, E.LAUNCH.L0), 0).x, sy = pt(0, 0.2).y;
-          out += '<path class="eb-spring' + (st.comp > 0 ? ' is-squeezed' : '') + '" d="' + springPath(sx, ex, sy, 9, 9) + '"/>';
-          var bq = E.at(Pth, st.s + 0.275);
-          out += blockFigure(pt(bq.x, bq.y), bq.th, w, h, '');
-          q = pt(bq.x, bq.y);
-        } else out += blockFigure(q, p.th, w, h, '');
-      }
-      // Velocity arrow along the track (8 px per m/s), from the object.
-      var up = scene === 'skater' ? 40 : 12, c = { x: q.x - Math.sin(p.th) * up, y: q.y - Math.cos(p.th) * up };
-      if(st.speed > 0.05) out += S.arrow(c.x, c.y, Math.cos(p.th) * st.v * 9, -Math.sin(p.th) * st.v * 9, { cls: 'vel', label: 'v' });
-      out += heightMark(q.x, q.y, gy, st.y);
+    function sceneFriction(s){
+      var P = st.run.path, pts = trackPts(P), out = '', u = view.ppm;
+      out += '<polygon class="eb2-floor" fill="url(#eb2-conc)" points="' + pts.join(' ') + ' ' + n1(X(P.x[P.n])) + ',' + n1(Y(-0.5)) + ' ' + n1(X(P.x[0])) + ',' + n1(Y(-0.5)) + '"/><polyline class="eb2-edge" points="' + pts.join(' ') + '"/>';
+      // the rough floor: a gritty band where friction acts
+      out += '<line class="eb2-rough" x1="' + n1(X(P.floorX)) + '" x2="' + n1(X(P.x[P.n])) + '" y1="' + n1(Y(0) + 2) + '" y2="' + n1(Y(0) + 2) + '"/>';
+      out += blockAt(P, s.s + 0.25, 0.5, 0.4, 'eb2-blk' + (s.Eth - st.s0.Eth > 0.05 && s.v !== 0 ? ' is-hot' : ''));
       return out;
     }
-    function heightMark(x, y, gy, h){
-      if(h < 0.3) return '';
-      // The label goes left of the line when it would run off the right edge (its width grows with --eb-k on a phone).
-      var tw = 0.62 * (sceneK() ? 12.5 * sceneK() : 11.5) * 10, left = x + 6 + tw > VW - 4;
-      return '<g class="eb-hmark"><line x1="' + n(x) + '" x2="' + n(x) + '" y1="' + n(y) + '" y2="' + gy + '"/><text x="' + n(left ? x - 6 : x + 6) + '" y="' + n((y + gy) / 2 + 4) + '"' + (left ? ' text-anchor="end"' : '') + '>h = ' + F1(h, 2) + ' m</text></g>';
+    function sceneLift(s){
+      var u = view.ppm, out = '', top = 11.4, x = 0;
+      // a building under construction behind the hoist: floors every 3 m with windows
+      out += '<rect class="eb2-bldg" x="' + n1(X(0.9)) + '" y="' + n1(Y(12)) + '" width="' + n1(2.2 * u) + '" height="' + n1(Y(0) - Y(12)) + '"/>';
+      for(var fl = 0; fl < 4; fl++) for(var wn = 0; wn < 2; wn++) out += '<rect class="eb2-win" x="' + n1(X(1.15 + wn * 1.0)) + '" y="' + n1(Y(fl * 3 + 2.3)) + '" width="' + n1(0.7 * u) + '" height="' + n1(1.2 * u) + '"/>';
+      for(fl = 1; fl < 4; fl++) out += '<line class="eb2-slab" x1="' + n1(X(0.9)) + '" x2="' + n1(X(3.1)) + '" y1="' + n1(Y(fl * 3)) + '" y2="' + n1(Y(fl * 3)) + '"/>';
+      out += '<rect class="eb2-tower" x="' + n1(X(-2.6)) + '" y="' + n1(Y(top + 0.4)) + '" width="' + n1(0.5 * u) + '" height="' + n1(Y(0) - Y(top + 0.4)) + '"/>';
+      out += '<rect class="eb2-beam" x="' + n1(X(-2.6)) + '" y="' + n1(Y(top + 0.4)) + '" width="' + n1(2.9 * u) + '" height="' + n1(0.3 * u) + '"/>';
+      out += '<g class="eb2-motor"><rect x="' + n1(X(-0.55)) + '" y="' + n1(Y(top + 1.2)) + '" width="' + n1(1.1 * u) + '" height="' + n1(0.8 * u) + '" rx="4"/><circle cx="' + n1(X(0)) + '" cy="' + n1(Y(top)) + '" r="' + n1(0.3 * u) + '"/></g>';
+      var by = s.y, bs = 0.9;
+      out += '<line class="eb2-cable" x1="' + n1(X(0)) + '" x2="' + n1(X(0)) + '" y1="' + n1(Y(top)) + '" y2="' + n1(Y(by + bs)) + '"/>';
+      out += '<g class="eb2-box"><rect x="' + n1(X(-bs / 2)) + '" y="' + n1(Y(by + bs)) + '" width="' + n1(bs * u) + '" height="' + n1(bs * u) + '" rx="3" fill="url(#eb2-wood)"/><path class="eb2-grain" d="M' + n1(X(-bs / 2) + 3) + ' ' + n1(Y(by + bs / 2)) + ' H' + n1(X(bs / 2) - 3) + '"/></g>';
+      // the stop marker: a bracket on the tower at the chosen height (the box's bottom stops there)
+      var hy = Y(st.lift.H);
+      out += '<path class="eb2-stop" d="M' + n1(X(-2.1)) + ' ' + n1(hy) + ' H' + n1(X(-0.7)) + '"/>';
+      return out;
     }
 
-    /* ------------------------------------------------ drawing the bars */
-    var BW = 480, BH = 190, PAD = { l: 30, r: 10, t: 24, b: 40 };
-    function narrow(){ try{ return window.matchMedia('(max-width: 760px)').matches; }catch(e){ return false; } }
-    function drawBars(i){
-      // Match the chart's shape to its box, so text keeps one size.
-      var box = $('.eb-bars'), r = box && box.getBoundingClientRect();
-      // On a phone the chart draws at its box's own height (1 unit = 1 px), so its text is its CSS size.
-      var ph = onPhone(box) && r && r.height > 20;
-      BH = ph ? Math.max(100, Math.min(260, Math.round(r.height))) : 200; BW = r && r.width > 20 && r.height > 20 ? Math.max(240, Math.min(620, BH * r.width / r.height)) : 480;
-      PAD.b = ph ? 44 : 40;
-      var b = barsAt(i), L = b.L, sc = scale(), cols = b.cols.concat(['W']);
-      var H = BH - PAD.t - PAD.b, tot = sc.pos + sc.neg, zy = PAD.t + H * (sc.pos / tot), ppj = H / tot;
-      // On a phone the right end stays clear of the stage's Enlarge button (bottom right).
-      var pr = PAD.r + (onPhone(box) && r && r.width > 20 ? Math.round(48 * BW / r.width) : 0);
-      var cw = (BW - PAD.l - pr) / cols.length, out = '';
-      out += '<line class="eb-zero" x1="' + PAD.l + '" x2="' + (BW - pr) + '" y1="' + n(zy) + '" y2="' + n(zy) + '"/>';
-      cols.forEach(function(k, ci){
-        var x = PAD.l + ci * cw, bx = x + cw * 0.18, bw = cw * 0.64, cxm = x + cw / 2;
-        if(k === 'W'){
-          out += '<line class="eb-div" x1="' + n(x) + '" x2="' + n(x) + '" y1="' + (PAD.t - 8) + '" y2="' + (BH - PAD.b + 30) + '"/>';
-          var up = zy, dn = zy;
-          Object.keys(L.work).forEach(function(a){
-            var w = L.work[a]; if(Math.abs(w) < 1e-6) return;
-            var hpx = Math.abs(w) * ppj;
-            if(w > 0){ up -= hpx; out += '<rect class="eb-bar ' + WORK[a].cls + '" x="' + n(bx) + '" y="' + n(up) + '" width="' + n(bw) + '" height="' + n(hpx) + '"/>'; }
-            else { out += '<rect class="eb-bar eb-neg ' + WORK[a].cls + '" x="' + n(bx) + '" y="' + n(dn) + '" width="' + n(bw) + '" height="' + n(hpx) + '"/>'; dn += hpx; }
-          });
-          out += '<text class="eb-val" x="' + n(cxm) + '" y="' + n(L.W >= 0 ? up - 6 : dn + 14) + '" text-anchor="middle">' + (Math.abs(L.W) < 0.05 ? '0' : M.fmt(L.W, 3)) + '</text>';
-          out += '<text class="eb-lab" x="' + n(cxm) + '" y="' + (BH - PAD.b + 18) + '" text-anchor="middle">W</text><text class="eb-lab2" x="' + n(cxm) + '" y="' + (BH - PAD.b + (ph ? 36 : 32)) + '" text-anchor="middle">work in</text>';
-          return;
-        }
-        var st = STORE[k], inside = !st.ag || sys[st.ag], v = L.now[k], v0 = L.start[k];
-        if(inside){
-          var h = Math.max(0, v) * ppj, h0 = Math.max(0, v0 || 0) * ppj;
-          out += '<rect class="eb-bar ' + st.cls + '" x="' + n(bx) + '" y="' + n(zy - h) + '" width="' + n(bw) + '" height="' + n(h) + '"/>';
-          if(h0 > 0.5) out += '<rect class="eb-ghost" x="' + n(bx - 3) + '" y="' + n(zy - h0) + '" width="' + n(bw + 6) + '" height="' + n(h0) + '"/>';
-          out += '<text class="eb-val" x="' + n(cxm) + '" y="' + n(zy - Math.max(h, h0) - 6) + '" text-anchor="middle">' + (v < 0.05 ? '0' : M.fmt(v, 3)) + '</text>';
-        } else {
-          out += '<rect class="eb-out" x="' + n(bx) + '" y="' + n(PAD.t) + '" width="' + n(bw) + '" height="' + n(zy - PAD.t) + '" rx="4"/><text class="eb-out-t" x="' + n(cxm) + '" y="' + n(PAD.t + (zy - PAD.t) / 2) + '" text-anchor="middle">outside</text><text class="eb-out-t" x="' + n(cxm) + '" y="' + n(PAD.t + (zy - PAD.t) / 2 + 14) + '" text-anchor="middle">→ W</text>';
-        }
-        out += '<text class="eb-lab' + (inside ? '' : ' is-out') + '" x="' + n(cxm) + '" y="' + (BH - PAD.b + 18) + '" text-anchor="middle">' + sub(st.sym) + '</text>';
+    /* ---------------------------------------------------------------- the tubes, from the drawn state */
+    var drawnCols = null;
+    function paintTubes(){
+      var g = G, tb = g.tb, C = columns(), cols = C.cols, n = cols.length, neg = cols.some(function(c){ return c.role === 'work' && c.v < -0.01; }) || (st.tab === 'friction' && !st.friction.floorIn);
+      var labH = 34, numH = 22, top = tb.y + numH + 8, bottom = tb.y + tb.h - labH, span = bottom - top;
+      var zero = neg ? top + span * 0.58 : bottom, up = zero - top, down = bottom - zero;
+      var scale = (neg ? Math.min(up, down / 0.95) : up) / Emax;
+      var pitch = (tb.w - 16) / n, tw = cl(pitch * 0.46, 22, 46), out = '<rect class="eb2-panel" x="' + tb.x + '" y="' + tb.y + '" width="' + tb.w + '" height="' + tb.h + '"/>';
+      out += '<line class="eb2-zero" x1="' + n1(tb.x + 8) + '" x2="' + n1(tb.x + tb.w - 8) + '" y1="' + n1(zero) + '" y2="' + n1(zero) + '"/>';
+      drawnCols = [];
+      cols.forEach(function(c, i){
+        var cx = tb.x + 8 + pitch * (i + 0.5), x0 = cx - tw / 2, v = c.v || 0, hgt = Math.abs(v) * scale, yTop = v >= 0 ? zero - hgt : zero, gh = (c.role === 'work' ? (v >= 0 ? up : down) : up);
+        var gy = c.role === 'work' && v < 0 ? zero : zero - up;
+        out += '<g class="eb2-tube is-' + c.role + '" data-k="' + c.k + '" data-v="' + v.toFixed(6) + '" data-h="' + hgt.toFixed(3) + '">';
+        out += '<rect class="eb2-glass" x="' + n1(x0) + '" y="' + n1(gy) + '" width="' + n1(tw) + '" height="' + n1(c.role === 'work' && v < 0 ? down : up) + '" rx="' + n1(tw / 2.4) + '" fill="url(#eb2-glass)"/>';
+        if(hgt > 0.4) out += '<rect class="eb2-liq" x="' + n1(x0 + 3) + '" y="' + n1(yTop) + '" width="' + n1(tw - 6) + '" height="' + n1(hgt) + '" rx="' + n1(Math.min((tw - 6) / 2.6, hgt / 2)) + '"/>' + (v >= 0 && hgt > 4 ? '<ellipse class="eb2-men" cx="' + n1(cx) + '" cy="' + n1(yTop + 1.5) + '" rx="' + n1((tw - 6) / 2) + '" ry="2.2"/>' : '');
+        out += '</g>';
+        // its number above the glass (or under it, below zero) and its name under the chart
+        out += '<text class="eb2-num is-' + c.role + '" x="' + n1(cx) + '" y="' + n1(c.role === 'work' && v < 0 ? bottom + 14 : top - 8) + '" text-anchor="middle">' + EJ(v) + '</text>';
+        var lab = { K: 'K', Ug: sy('U', 'g'), Us: sy('U', 's'), Eth: 'thermal', Wc: sy('W', 'cable'), Wf: sy('W', 'friction'), tot: 'total' }[c.k];
+        out += '<text class="eb2-name is-' + c.role + '" x="' + n1(cx) + '" y="' + n1(c.role === 'work' && v < 0 ? top - 8 : bottom + 20) + '" text-anchor="middle">' + lab + '</text>';
+        drawnCols.push({ k: c.k, v: v, h: hgt, scale: scale });
       });
-      out += '<text class="eb-axis" x="4" y="14">Energy (J)</text>';
-      var lab = 'Energy bar chart for ' + sysName() + ': ' + b.cols.map(function(k){ var st = STORE[k], inside = !st.ag || sys[st.ag]; return st.name + (inside ? ' ' + J(L.now[k]) : ' outside the system'); }).join(', ') + '; work done on the system so far ' + J(L.W) + '.';
-      return S.svg(BW, BH, lab, out);
+      gT.innerHTML = out;
+      return C;
     }
 
-    var lastK = -1;
-    function draw(){
-      if(!trace.length) return;
-      // The ruler's numbering depends on the scene's on-screen size: rebuild it when that changes.
-      var kk = Math.round(sceneK() * 10); if(kk !== lastK){ lastK = kk; staticHtml = staticScene(); }
-      var st = trace[idx], L = barsAt(idx).L;
-      // On a phone the readout's line spacing follows its on-screen size (--eb-k).
-      var big = narrow(), sk = sceneK(), lh = sk ? 18 * sk : big ? 34 : 22, y1 = sk ? 17 * sk + (scene === 'lift' ? 70 : 0) : big ? 30 : 24, rx = scene === 'launcher' ? 96 : scene === 'skater' ? VW / 2 : VW - 12, an = scene === 'launcher' ? 'start' : scene === 'skater' ? 'middle' : 'end';
-      var lines = ['v = ' + F1(st.speed, 1) + ' m/s', 'h = ' + F1(st.y, 2) + ' m'].concat(scene === 'lift' ? ['P = ' + M.fmt(st.P, 3) + ' W'] : []);
-      // A scene too small for its readout (a phone on its side) moves it to the caption.
-      var tiny = sk > 2.4;
-      var rd = tiny ? '' : '<g class="eb-read' + (big ? ' is-big' : '') + '" aria-hidden="true">' + lines.map(function(t, k){ return '<text x="' + rx + '" y="' + n(y1 + k * lh) + '" text-anchor="' + an + '">' + t + '</text>'; }).join('') +
-        '</g>';   // pass 2: two live numbers on the picture (v and h); the time is in the scene's label and Numbers
-      $('.eb-scene').innerHTML = S.svg(VW, SIZE[scene], sceneLabel(st), '<g class="eb-static">' + staticHtml + '</g>' + dynamicScene(st) + rd);
-      $('.eb-bars').innerHTML = drawBars(idx);
-      kfit($('.eb-stage'));
-      $('.eb-sysname').innerHTML = 'System: <b>' + esc(sysName()) + '</b>';
-      $('.eb-eq').innerHTML = '<span>Start ' + J(L.totalStart) + '</span> + <span class="eb-eq-w">W ' + J(L.W) + '</span> = <span>Now ' + J(L.totalNow) + '</span>';
-      if(scrub){ scrub.set(idx / 60); }
-      var m = meaning(st, L);
-      T.explain($('.eb-say'), '<b>' + m.head + '</b> <span class="tx-at">' + m.at + '</span>', m.body);
-      numbers(st, L);
-      if(LS){
-        LS.pills([], 'left', 'explore'); LS.pills([], 'right', 'explore');
-        LS.caption('<b>' + m.head + '</b> ' + m.short + (narrow() ? ' <span class="eb-cap-eq">' + J(L.totalStart) + ' + W ' + J(L.W) + ' = ' + J(L.totalNow) + '</span>' : '') + (tiny ? ' <span class="eb-cap-eq">' + lines.join(', ') + '</span>' : ''), 'explore');
+    /* ---------------------------------------------------------------- paint */
+    function paint(){
+      if(!G || !st.run) return;
+      if(camOn()){ var o = view && view.ox + ',' + view.oy; fitView(); if(view.ox + ',' + view.oy !== o) paintBg(); }
+      placeControls();
+      var s = st.now;
+      gW.innerHTML = st.tab === 'skate' ? sceneSkate(s) : st.tab === 'spring' ? sceneSpring(s) : st.tab === 'friction' ? sceneFriction(s) : sceneLift(s);
+      var C = paintTubes();
+      paintSpeed(s);
+      paintCause(C);
+      title.textContent = ({ skate: 'A 50 kilogram skater on a frictionless half pipe', spring: 'A 1 kilogram block against a spring, then up a ramp', friction: 'A 2 kilogram block slides down a smooth ramp onto a rough floor', lift: 'A motor lifts a 40 kilogram box' })[st.tab] + '. ' + C.cols.map(function(c){ return NAME[c.k] + ' ' + EJ(c.v); }).join(', ') + '. Speed ' + r1(s.speed) + ' meters per second.';
+    }
+    function paintSpeed(s){
+      var sp = layer.el.querySelector('.eb2-spd'); if(!sp) return;
+      var t = 'v = ' + T.F(s.speed, 1) + ' m/s' + (st.tab === 'lift' ? ', P = ' + Math.round(s.P) + ' W' : ', ' + T.F(s.y, 1) + ' m up');
+      if(sp.__t !== t){ sp.textContent = t; sp.__t = t; }
+    }
+
+    /* ---------------------------------------------------------------- the controls on the picture */
+    function clearControls(){ layer.el.querySelectorAll('.tk2-handle, .eb2-seg, .eb2-spd').forEach(function(e){ e.remove(); }); H_ = {}; }
+    function makeControls(){
+      if(!kit) return;
+      clearControls();
+      var t = st.tab, h;
+      var common = { chip: false, onStart: function(){ hideCue(true); tourDid('drag'); cause.take(null); st.held = true; st.playing = false; paintButtons(); }, onEnd: function(){ st.held = false; letGo(); } };
+      if(t === 'skate'){
+        h = K.handle(layer, Object.assign({ key: 'apphys-eb-skate', label: 'Skater: drag along the half pipe to choose where she starts', value: st.skate.s0, min: 0, max: st.run.path.len, step: 0.05,
+          at: function(v){ var p = E.at(st.held || !st.playing ? st.run.path : st.run.path, st.held || st.now === st.s0 ? v : st.now.s); return [X(p.x) - Math.sin(p.th) * 2.05 * view.ppm, Y(p.y) - Math.cos(p.th) * 2.05 * view.ppm]; },
+          pick: function(x, y){ var q = toW(x, y); return Math.round(E.nearest(st.run.path, q[0], q[1]) / 0.05) * 0.05; },
+          valuetext: function(v){ var p = E.at(st.run.path, v); return 'skater starts ' + T.F(p.y, 1) + ' meters up'; },
+          onInput: function(v){ st.skate.s0 = v; reset(false); paint(); } }, common));
+      } else if(t === 'spring'){
+        h = K.handle(layer, Object.assign({ key: 'apphys-eb-spring', label: 'Block: drag it back to squeeze the spring', value: st.spring.xc, min: 0.05, max: 0.45, step: 0.01,
+          at: function(v){ var s = st.now === st.s0 || st.held ? E.LAUNCH.L0 - v : st.now.s, p = E.at(st.run.path, s + 0.2); return [X(p.x), Y(p.y) - 0.34 * view.ppm - 26]; },
+          pick: function(x){ var q = toW(x, 0); return cl(Math.round((E.LAUNCH.L0 - (q[0] - 0.2)) * 100) / 100, 0.05, 0.45); }, dir: function(){ return 180; },
+          valuetext: function(v){ return 'spring squeezed ' + Math.round(v * 100) + ' centimeters'; }, tag: function(v){ return 'x ' + Math.round(v * 100) + ' cm'; }, tagSide: function(){ return 'up'; },
+          onInput: function(v){ st.spring.xc = v; reset(false); paint(); } }, common));
+      } else if(t === 'friction'){
+        h = K.handle(layer, Object.assign({ key: 'apphys-eb-friction', label: 'Block: drag it up or down the ramp to choose its starting height', value: st.friction.h, min: 0.5, max: 3, step: 0.1,
+          at: function(v){ if(st.now === st.s0 || st.held){ var P = E.path('ramp', { h: v }), p = E.at(P, 0.25); return [X(p.x), Y(p.y) - 0.4 * view.ppm - 26]; } var p2 = E.at(st.run.path, st.now.s + 0.25); return [X(p2.x), Y(p2.y) - 0.4 * view.ppm - 26]; },
+          pick: function(x, y){ var q = toW(x, y + 0.4 * view.ppm + 26); return cl(Math.round(q[1] * 10) / 10, 0.5, 3); }, dir: function(){ return -90; },
+          valuetext: function(v){ return 'block starts ' + v.toFixed(1) + ' meters up the ramp'; }, tag: function(v){ return v.toFixed(1) + ' m'; }, tagSide: function(){ return 'up'; },
+          onInput: function(v){ st.friction.h = v; reset(false); paint(); } }, common));
+        seg('Floor in the system', [['in', 'Yes'], ['out', 'No']], st.friction.floorIn ? 'in' : 'out', function(v){ st.friction.floorIn = v === 'in'; tourDid('system'); fadeTubes(); paint(); say(v === 'in' ? 'The floor is in the system: friction’s energy is a thermal tube, and the total stays.' : 'The floor is outside the system: friction does negative work on the block, and the total drops.'); });
+      } else {
+        h = K.handle(layer, Object.assign({ key: 'apphys-eb-lift', label: 'Stop marker: drag it to choose how high the box is lifted', value: st.lift.H, min: 2, max: 10, step: 0.5,
+          at: function(v){ return [X(-1.4), Y(v)]; }, pick: function(x, y){ var q = toW(x, y); return cl(Math.round(q[1] * 2) / 2, 2, 10); }, dir: function(){ return -90; },
+          valuetext: function(v){ return 'lift to ' + v + ' meters'; }, tag: function(v){ return v + ' m'; }, tagSide: function(){ return 'left'; },
+          onInput: function(v){ st.lift.H = v; reset(false); paint(); } }, common));
+        seg('Speed', [['0.5', '0.5 m/s'], ['1', '1 m/s'], ['2', '2 m/s']], String(st.lift.v), function(v){ st.lift.v = +v; tourDid('speed'); reset(false); paint(); letGo(); });
       }
+      H_.main = h;
+      placeControls();
     }
-    var staticHtml = '';
-    // viewBox units per CSS px of the scene on a phone (as kfit sets it), else 0.
-    function sceneK(){ var e = $('.eb-scene'), r = e && e.getBoundingClientRect(); if(!onPhone(e) || !r || r.width < 20 || r.height < 20) return 0; return Math.max(1, Math.min(4, 1 / Math.min(r.width / VW, r.height / SIZE[scene]))); }
-    function sceneLabel(st){
-      var u = SCENE_UI[scene];
-      return cap(u.obj) + ' at height ' + F1(st.y, 2) + ' m moving at ' + F1(st.speed, 2) + ' m/s, t = ' + F1(st.t, 1) + ' s.' + (scene === 'lift' ? ' Cable tension ' + M.fmt(st.tension, 3) + ' N, power ' + M.fmt(st.P, 3) + ' W.' : '') + (scene === 'launcher' && st.comp > 0 ? ' Spring compressed ' + F1(st.comp, 2) + ' m.' : '');
+    function seg(label, items, val, on){
+      var s = document.createElement('div'); s.className = 'eb2-seg'; s.setAttribute('role', 'group'); s.setAttribute('aria-label', label);
+      s.innerHTML = '<span class="eb2-seg-l" aria-hidden="true">' + esc(label) + '</span>' + items.map(function(x){ return '<button type="button" class="eb2-segb" data-v="' + x[0] + '" aria-pressed="' + (x[0] === val) + '">' + x[1] + '</button>'; }).join('');
+      s.addEventListener('click', function(e){ var b = e.target.closest('.eb2-segb'); if(!b) return; hideCue(true); cause.take(null); s.querySelectorAll('.eb2-segb').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); }); on(b.getAttribute('data-v')); });
+      layer.el.appendChild(s);
     }
-    /* What is happening, in words, for the system chosen. */
-    function meaning(st, L){
-      var prev = trace[Math.max(0, idx - 3)], dK = st.K - prev.K, u = SCENE_UI[scene];
-      var at = 'v = ' + F1(st.speed, 2) + ' m/s, h = ' + F1(st.y, 2) + ' m', head, short;
-      // Where the energy is going right now, for this system: stores that
-      // grow or shrink inside it, and work by agents outside it.
-      var Lp = E.ledger(trace[0], prev, sys), gain = [], lose = [], eps = 1e-6 * Math.max(1, L.totalStart + Math.abs(L.W));
-      var NM = { K: 'K', Ug: 'U<sub>g</sub>', Us: 'U<sub>s</sub>', Eth: 'thermal energy' };
-      ['K', 'Ug', 'Us', 'Eth'].forEach(function(k){ if(L.now[k] == null) return; var d = L.now[k] - Lp.now[k]; if(d > eps) gain.push(NM[k]); else if(d < -eps) lose.push(NM[k]); });
-      Object.keys(L.work).forEach(function(a){ var d = L.work[a] - Lp.work[a]; if(d > eps) lose.push('work by ' + WORK[a].name); else if(d < -eps) gain.push('negative work by ' + WORK[a].name); });
-      var list = function(x){ return x.length < 2 ? x.join('') : x.slice(0, -1).join(', ') + ' and ' + x[x.length - 1]; };
-      var flow = lose.length && gain.length ? cap(list(lose)) + ' → ' + list(gain) + '.' : '';
-      if(idx === 0){ head = 'At the start.'; short = 'Press Play.'; }
-      else if(st.rest && run.settled() && idx >= trace.length - 31){ head = 'Stopped.'; short = scene === 'ramp' ? 'Friction turned all the energy into thermal energy.' : scene === 'lift' ? 'The cable did work mgh: it is all U<sub>g</sub> now.' : 'At rest.'; }
-      else if(dK > 1e-6){ head = 'Speeding up.'; short = flow; }
-      else if(dK < -1e-6){ head = 'Slowing down.'; short = flow; }
-      else if(st.speed < 0.02 && !run.settled()){ head = 'Turning point.'; short = 'For an instant v = 0 and K = 0.'; }
-      else { head = scene === 'lift' ? 'Steady speed.' : 'Steady.'; short = flow || 'No energy is changing form.'; }
-      var body = '<p>' + systemLine(L) + '</p><p>' + bookLine(L) + '</p>' + (scene === 'lift' ? '<p><b>Power</b> is the rate of energy transfer: P = F<sub>T</sub>v = ' + M.fmt(st.tension, 3) + ' N × ' + F1(st.v, 2) + ' m/s = ' + M.fmt(st.P, 3) + ' W now. While the box speeds up the tension is more than mg, so the power is larger; at steady speed P = mgv.</p>' : '');
-      return { head: head, short: short, at: at, body: body };
+    function trackSeg(){
+      if(st.tab !== 'skate' || !kit) return;
+      seg('Track', [['valley', 'Valley'], ['hill', 'Hill'], ['drop', 'Drop']], st.skate.track, function(v){ st.skate.track = v; tourDid('track'); st.skate.s0 = 0.3; reset(false); fadeBox(); built = ''; layout(); letGo(); });
     }
-    function sysLine(){ return systemLine(barsAt(idx).L).replace(/<[^>]+>/g, ''); }
-    function systemLine(L){
-      var u = SCENE_UI[scene], ags = agentsOf(scene), ins = ags.filter(function(a){ return sys[a]; }), outs = ags.filter(function(a){ return !sys[a]; });
-      var nm = function(a){ return a === 'earth' ? 'Earth' : a === 'spring' ? 'the spring' : 'the ' + u.surf; };
-      var s = 'The system is ' + esc(sysName()) + '. ';
-      if(ins.length) s += ins.map(function(a){ return cap(nm(a)) + ' is inside, so ' + (a === 'earth' ? 'gravity is internal and shows as the U<sub>g</sub> bar' : a === 'spring' ? 'the spring\'s push is internal and shows as the U<sub>s</sub> bar' : 'friction is internal and its effect is the thermal energy bar'); }).join('; ') + '. ';
-      if(outs.length || scene === 'lift') s += outs.map(function(a){ return cap(nm(a)) + ' is outside, so ' + (a === 'earth' ? 'there is no U<sub>g</sub> bar: gravity does work on the system instead' : a === 'spring' ? 'there is no U<sub>s</sub> bar: the spring does work on the block instead' : 'there is no thermal bar: friction does negative work on the ' + u.obj); }).concat(scene === 'lift' ? ['the cable is outside and does positive work, bringing energy in'] : []).join('; ') + '.';
-      return s;
-    }
-    function bookLine(L){
-      var parts = Object.keys(L.work).filter(function(a){ return Math.abs(L.work[a]) >= 0.05; }).map(function(a){ return 'work by ' + WORK[a].name + ' ' + J(L.work[a]); });
-      return 'Bookkeeping: start total ' + J(L.totalStart) + ' + W ' + J(L.W) + ' = now ' + J(L.totalNow) + '.' + (parts.length ? ' W is ' + parts.join(', ') + '.' : ' No work crosses the boundary, so the total inside stays the same.');
-    }
-    function numbers(st, L){
-      var el = $('.eb-nums'); if(!el) return;
-      var pr = P[scene], row = function(k, v){ return '<tr><th scope="row">' + k + '</th><td class="r">' + v + '</td></tr>'; };
-      var rows = row('Mass', M.fmt(st.m, 3) + ' kg') + row('g', F1(g, 1) + ' m/s²');
-      if(scene === 'launcher') rows += row('Spring', 'k = ' + pr.k + ' N/m, compressed ' + F1(pr.x, 2) + ' m: U<sub>s</sub> = ½kx² = ' + J(0.5 * pr.k * pr.x * pr.x));
-      if(scene === 'ramp') rows += row('Ramp', 'h = ' + F1(pr.h, 1) + ' m, floor μ = ' + F1(pr.mu, 2));
-      if(scene === 'skater') rows += row('Track', E.TRACKS[track].label + (pr.mu > 0 ? ', μ = ' + F1(pr.mu, 2) : ', frictionless'));
-      if(scene === 'lift') rows += row('Lift', 'to ' + pr.H + ' m at ' + F1(pr.v, 1) + ' m/s (speeds up and slows at 1.5 m/s²)') + row('Tension now', M.fmt(st.tension, 3) + ' N') + row('Power now', 'P = F<sub>T</sub>v = ' + M.fmt(st.P, 3) + ' W') + (st.t > 0 ? row('Average power so far', 'W/Δt = ' + M.fmt(st.Wc / st.t, 3) + ' W') : '');
-      if(scene === 'ramp' && st.y < 0.01 && st.speed > 0) rows += row('Friction power now', 'f v = ' + M.fmt(pr.mu * st.m * g * st.speed, 3) + ' W (rate of energy into thermal)');
-      rows += row('Speed', F1(st.speed, 2) + ' m/s') + row('Height', F1(st.y, 2) + ' m') + row('K = ½mv²', J(st.K)) + row('U<sub>g</sub> = mgh (with Earth)', J(st.Ug));
-      if(scene === 'launcher') rows += row('U<sub>s</sub> = ½kx² (with the spring)', J(st.Us));
-      if(agentsOf(scene).indexOf('surface') > -1) rows += row('Thermal energy from friction', J(st.Eth));
-      Object.keys(L.work).forEach(function(a){ if(Math.abs(L.work[a]) >= 0.05) rows += row('Work by ' + WORK[a].name + ' (outside)', J(L.work[a])); });
-      el.innerHTML = '<h3 class="ls-title-l">The numbers</h3><table class="ls-tbl"><caption class="sr-only">The run in numbers</caption><tbody>' + rows + '</tbody></table>';
+    function placeControls(){
+      if(!kit || !G) return;
+      if(H_.main) H_.main.place();
+      var sg = layer.el.querySelector('.eb2-seg'), sp = layer.el.querySelector('.eb2-spd');
+      if(sg){ sg.style.left = (G.sc.x + 8) + 'px'; sg.style.top = '8px'; }
+      if(sp){ sp.style.right = (G.side ? G.tb.w + 8 : 8) + 'px'; sp.style.top = (sg && !G.side && sg.offsetWidth > G.sc.w - 200 ? sg.offsetHeight + 14 : 8) + 'px'; }
     }
 
-    /* ------------------------------------------------ playing */
-    var loop = S.loop(function(dt){
-      loopT += dt;
-      var target = Math.round(loopT * 60);
-      if(target >= trace.length - 1){ idx = trace.length - 1; draw(); stopUi(); return false; }
-      idx = target; draw();
-    }, { still: function(){ idx = trace.length - 1; draw(); stopUi(); } });
-    function play(){
-      if(idx >= trace.length - 1) idx = 0;
-      loopT = idx / 60; playing = true; start.done();
-      var b = btns.querySelector('.eb-play'); b.textContent = 'Pause'; b.setAttribute('aria-pressed', 'true');
-      loop.reset(); loop.start();
-      say('Playing.');
+    /* ---------------------------------------------------------------- the loop */
+    function letGo(){ st.playing = true; st.done = false; st.ride = 0; paintButtons(); if(red()){ runToEnd(); return; } kick(); }
+    function runToEnd(){
+      // reduced motion: the run's end (or, for the frictionless skater, the bottom of her first swing) at once
+      if(st.tab === 'skate' || st.tab === 'spring'){ var n = 0, s, lo = null; do{ s = st.run.step(0.02); n++; if(!lo || s.y < lo.y) lo = s; } while(n < 300); st.run = makeRun(); var q = st.run.state(), m2 = 0; while(m2++ < 300 && !(Math.abs(q.y - lo.y) < 1e-3 && q.speed > 0)) q = st.run.step(0.02); st.now = q; st.playing = false; }
+      else { var m = 0; while(!st.run.settled() && m++ < 4000) st.now = st.run.step(0.02); st.playing = false; finish(); }
+      fadeBox(); paint(); paintButtons();
     }
-    function stopUi(){ playing = false; var b = btns.querySelector('.eb-play'); if(b){ b.textContent = 'Play'; b.setAttribute('aria-pressed', 'false'); } }
-    function pause(){ loop.stop(); stopUi(); }
-
-    function build(newScene){
-      pause();
-      if(newScene){ sys = { earth: true, spring: true, surface: true }; controls(); }
-      seg.querySelectorAll('[data-scene]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-scene') === scene)); });
-      compute(); idx = 0;
-      staticHtml = staticScene(); lastK = Math.round(sceneK() * 10);
-      paintSys();
-      if(!scrub){ scrub = T.slider({ label: 'Time', min: 0, max: 30, step: 1 / 60, value: 0, unit: 's', decimals: 2, onInput: function(v){ pause(); idx = Math.min(trace.length - 1, Math.round(v * 60)); draw(); } }); scrubHost.appendChild(scrub.el); }
-      var tmax = (trace.length - 1) / 60; scrub.input.max = String(tmax);
-      draw();
-          }
-    // Drag the skater along the track to choose where it starts.
-    // Listen on the scene box itself: the Tool Studio moves the stage out of
-    // `pane`, so a listener on `pane` never hears a drag (audit 2026-10).
-    var sceneBox = $('.eb-scene');
-    sceneBox.addEventListener('pointerdown', function(e){
-      if(!(e.target.closest && e.target.closest('.eb-scene svg')) || scene !== 'skater') return;
-      e.preventDefault();
-      pause();
-      var move = function(ev){
-        // Through the screen matrix, so a letterboxed scene (a phone) maps right.
-        // The svg is redrawn on every move, so take the live one each time.
-        var svg = sceneBox.querySelector('svg'); if(!svg) return;
-        var m = svg.getScreenCTM(), q0 = svg.createSVGPoint(); q0.x = ev.clientX; q0.y = ev.clientY;
-        var qq = m ? q0.matrixTransform(m.inverse()) : q0, x = qq.x, y = qq.y, v = VIEW.skater;
-        var Pth = run.path, s0 = E.nearest(Pth, (x - v.x0) / v.ppm, (v.y0 - y) / v.ppm);
-        P.skater.s0 = s0; start.done(); build(false); P.skater.h0 = trace[0].y; mainSlider.set(Math.max(+mainSlider.input.min, M.round(trace[0].y, 1)));
-      };
-      move(e);
-      var up = function(){ window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
-      window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+    function kick(){ if(!raf){ lastT = 0; raf = requestAnimationFrame(loop); } }
+    function loop(ts){
+      raf = 0;
+      if(!G || st.mode !== 'explore' || box.closest('[hidden]') || !st.playing) return;
+      var dt = lastT ? Math.min(0.05, (ts - lastT) / 1000) : 0.016; lastT = ts;
+      st.now = st.run.step(dt); st.ride += dt;
+      // no friction (skate park, spring): it runs on; the takeaway comes after a few swings
+      var free = st.tab === 'skate' || st.tab === 'spring';
+      if(!free && st.run.settled()){ st.playing = false; finish(); }
+      else if(free && st.ride > 7 && !st.done) finish();
+      paint(); paintButtons();
+      if(st.playing) raf = requestAnimationFrame(loop);
+    }
+    function finish(){
+      if(st.done) return; st.done = true;
+      var tk = { skate: 'With no friction the total never changes: kinetic and gravitational energy just trade places.', spring: 'The spring’s energy became kinetic, then gravitational energy: the total stayed.', friction: st.friction.floorIn ? 'Friction moved the energy into thermal energy; the total stayed.' : 'Friction did negative work from outside: the total dropped by that much.', lift: 'The cable’s work became gravitational and kinetic energy; power is how fast it was done.' }[st.tab];
+      if(kit && tk) cause.take(tk); if(tk) say(tk);
+    }
+    function stopAll(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } st.playing = false; paintButtons(); }
+    function fadeBox(){ box.classList.remove('is-fade'); void box.offsetWidth; box.classList.add('is-fade'); }
+    function fadeTubes(){ box.classList.remove('is-fadet'); void box.offsetWidth; box.classList.add('is-fadet'); }
+    function paintButtons(){
+      var atStart = st.now === st.s0;
+      playB.textContent = st.playing ? 'Pause' : atStart ? 'Let go' : st.done && st.tab !== 'skate' && st.tab !== 'spring' ? 'Run again' : 'Play';
+      playB.setAttribute('aria-pressed', String(!!st.playing));
+    }
+    playB.addEventListener('click', function(){
+      hideCue(true); cause.take(null);
+      if(st.playing){ st.playing = false; paintButtons(); paint(); return; }
+      if(st.done && st.tab !== 'skate' && st.tab !== 'spring'){ reset(false); }
+      letGo();
+      var r = box.getBoundingClientRect(); if(r.top < 0 || r.bottom > (window.innerHeight || 800)) try{ box.scrollIntoView({ block: 'nearest', behavior: red() ? 'auto' : 'smooth' }); }catch(e){}
     });
-    // The Tool Studio: scene and bars on the stage; scene, system, slider and
-    // Play in the dock; the reasoning in Explanation; numbers and settings in Details.
-    function studio(p, s){
-      LS = s;
-      T.studioPane(pane, s, { stage: [$('.eb-stage')], dock: [ctl], moreLabel: 'Track, friction, mass, g and time', why: [start.el, $('.eb-say')], details: [$('.eb-nums')] });
-      if(s.toFoot) s.toFoot(btns.querySelector('.eb-reset')); // F6: Reset at the stage's foot
-      draw();
-      // Redraw at the new box shape when the window turns or Enlarge opens or zooms.
-      var rq = 0; window.addEventListener('resize', function(){ if(rq) return; rq = requestAnimationFrame(function(){ rq = 0; draw(); }); });
-      if(s.mode() === 'explore') s.hint({ target: btns.querySelector('.eb-play'), text: 'Press Play' });
+    again.addEventListener('click', function(){ hideCue(true); cause.take(null); stopAll(); st[st.tab] = Object.assign({}, DEF[st.tab]); reset(false); fadeBox(); built = ''; layout(); });
+
+    /* ---------------------------------------------------------------- the cause line, from the drawn state */
+    var causeQ = '';
+    function narrow(){ return (window.innerWidth || 1000) < 640; }
+    function paintCause(C){
+      if(!kit || cause.el.classList.contains('is-take')) return;
+      var s = st.now, by = {}, nm = narrow(), parts, pre = '';
+      C.cols.forEach(function(c){ by[c.k] = c.v; });
+      var sp = { t: r1(s.speed).toFixed(1) + ' m/s', role: 'res' };
+      if(st.tab === 'skate'){ pre = (nm ? '' : 'At ') + T.F(s.y, 1) + ' m up:'; parts = [{ t: (nm ? 'grav. ' : 'gravitational ') + EJ(by.Ug), role: 'ug' }, { t: 'kinetic ' + EJ(by.K), role: 'k', join: '+' }, { t: 'total ' + EJ(by.tot), role: 'tot' }, sp]; }
+      else if(st.tab === 'spring'){ parts = [{ t: 'spring ' + EJ(by.Us), role: 'us' }, { t: 'kinetic ' + EJ(by.K), role: 'k', join: '+' }, { t: (nm ? 'grav. ' : 'gravitational ') + EJ(by.Ug), role: 'ug', join: '+' }, { t: 'total ' + EJ(by.tot), role: 'tot' }]; }
+      else if(st.tab === 'friction'){
+        if(st.friction.floorIn) parts = [{ t: (nm ? 'grav. ' : 'gravitational ') + EJ(by.Ug), role: 'ug' }, { t: 'kinetic ' + EJ(by.K), role: 'k', join: '+' }, { t: 'thermal ' + EJ(by.Eth), role: 'th', join: '+' }, { t: 'total ' + EJ(by.tot), role: 'tot' }];
+        else parts = [{ t: (nm ? 'grav. ' : 'gravitational ') + EJ(by.Ug), role: 'ug' }, { t: 'kinetic ' + EJ(by.K), role: 'k', join: '+' }, { t: 'total ' + EJ(by.tot), role: 'tot' }, { t: 'friction did ' + EJ(by.Wf), role: 'work' }];
+      } else parts = [{ t: (nm ? 'cable ' : 'cable did ') + EJ(by.Wc), role: 'work' }, { t: (nm ? 'grav. ' : 'gravitational ') + EJ(by.Ug), role: 'ug' }, { t: 'kinetic ' + EJ(by.K), role: 'k', join: '+' }, { t: 'power ' + Math.round(s.P) + ' W', role: 'res' }];
+      var q = st.tab + '|' + pre + '|' + parts.map(function(x){ return x.t; }).join('|');
+      if(q === causeQ) return; causeQ = q;
+      cause.set(parts, pre); cause.el.setAttribute('data-res', st.playing ? 'run' : 'still');
     }
-    build(true);
-    return { stop: pause, studio: studio };
+
+    /* ---------------------------------------------------------------- "?" */
+    var ref = document.createElement('div'); ref.className = 'ls-sec eb2-ref';
+    ref.innerHTML = '<p><button type="button" class="tk2-btn" data-how>Show me how</button></p>' +
+      '<h3 class="ls-title-l">' + esc(data.howItWorksTitle || 'How it works') + '</h3><div class="eb2-howit">' + (data.howItWorks || '') + '</div>' +
+      '<h3 class="ls-title-l">How this picture is drawn</h3><ul class="eb2-list">' +
+      '<li>K = ½mv², ΔU<sub>g</sub> = mgΔy with U<sub>g</sub> = 0 at the ground, U<sub>s</sub> = ½kx², W = Fd cos θ, P = ΔE/Δt (the equations sheet), g = 9.8 m/s².</li>' +
+      '<li>Each tube’s liquid is that energy on one scale (set by the run’s largest total), so the tubes can be compared by height. A bar below the line is negative work: energy that left the system.</li>' +
+      '<li>Skate park: a 50 kg skater, no friction; the system is the skater, the track and Earth. Spring: a 1 kg block, k = 300 N/m, no friction. Friction: a 2 kg block, a smooth 35° ramp onto a floor with μ<sub>k</sub> = 0.40. Lift: a 40 kg box, the cable speeds it up and slows it at 1.5 m/s²; the cable is outside the system.</li>' +
+      '<li>Thermal energy is shown only as energy that left the mechanical bars; no temperature is worked out (the course leaves heat out).</li>' +
+      '<li>The motion is integrated in 1 ms steps and the speed is set from the energy account, so the tubes add up exactly on every frame.</li></ul>' +
+      '<h3 class="ls-title-l">Keys</h3><p class="bt-small">Tab to the knob on the object; the arrow keys move it; Let go (or Enter) starts the run. Pause stops it where it is.</p>';
+    ref.addEventListener('click', function(e){ if(!e.target.closest('[data-how]')) return; if(LS) LS.close(); setTimeout(function(){ startTour(true); }, 60); });
+
+    /* ---------------------------------------------------------------- the cue and the tour */
+    var cues = {}, tours = {};
+    function hideCue(used){ if(cue && cue.active()) cue.hide(used); }
+    var tourDid = function(id){ if(tour) tour.did(id); };
+    if(kit){
+      ['skate', 'spring', 'friction', 'lift'].forEach(function(k){
+        cues[k] = K.cue(layer, { key: 'apphys-eb-' + k, text: CUE[k], side: k === 'skate' ? 'below' : 'above', at: function(){
+          if(!H_.main || !G) return [0, 0];
+          var r = H_.main.knob.getBoundingClientRect(), b = svg.getBoundingClientRect(), s = b.width / G.W;
+          if(k === 'skate') return [(r.left + r.width / 2 - b.left) / s, (r.bottom - b.top) / s + 6];
+          return [(r.left + r.width / 2 - b.left) / s, (r.top - b.top) / s - 6];
+        } });
+      });
+      cue = { show: function(){ return cues[st.tab].show(); }, hide: function(u){ Object.keys(cues).forEach(function(k){ if(cues[k].active()) cues[k].hide(u && k === st.tab); }); }, place: function(){ cues[st.tab].place(); }, active: function(){ return cues[st.tab].active(); } };
+      var kr = function(sel){ var e = layer.el.querySelector(sel) || box.querySelector(sel); return e ? e.getBoundingClientRect() : box.getBoundingClientRect(); };
+      var tubeR = function(){ var e = box.querySelector('.eb2-tube'); return e ? box.querySelector('.eb2-panel').getBoundingClientRect() : box.getBoundingClientRect(); };
+      tours.skate = K.tour({ key: 'apphys-eb-skate', label: 'Show me how', steps: [
+        { id: 'drag', text: 'Drag the skater up the half pipe and let go.', target: function(){ return kr('.tk2-handle .tk2-knob'); } },
+        { id: 'tubes', text: 'Watch the tubes: gravitational energy pours into kinetic on the way down, and back on the way up. The total never moves.', target: tubeR },
+        { id: 'track', text: 'Try another track: the trade is the same.', target: function(){ return kr('.eb2-seg'); } }] });
+      tours.spring = K.tour({ key: 'apphys-eb-spring', label: 'Show me how', steps: [
+        { id: 'drag', text: 'Drag the block back to squeeze the spring, then let go.', target: function(){ return kr('.tk2-handle .tk2-knob'); } },
+        { id: 'tubes', text: 'Spring energy empties into kinetic, then kinetic into gravitational on the ramp.', target: tubeR }] });
+      tours.friction = K.tour({ key: 'apphys-eb-friction', label: 'Show me how', steps: [
+        { id: 'drag', text: 'Drag the block up the ramp and let go.', target: function(){ return kr('.tk2-handle .tk2-knob'); } },
+        { id: 'system', text: 'Put the floor in or out of the system: thermal energy inside, or negative work from outside.', target: function(){ return kr('.eb2-seg'); } }] });
+      tours.lift = K.tour({ key: 'apphys-eb-lift', label: 'Show me how', steps: [
+        { id: 'drag', text: 'Drag the marker to choose the height; the motor lifts the box there.', target: function(){ return kr('.tk2-handle .tk2-knob'); } },
+        { id: 'speed', text: 'A faster lift: the same work, more power.', target: function(){ return kr('.eb2-seg'); } }] });
+      tour = { start: function(f){ return tours[st.tab].start(f); }, stop: function(){ Object.keys(tours).forEach(function(k){ tours[k].stop(); }); }, active: function(){ return Object.keys(tours).some(function(k){ return tours[k].active(); }); }, did: function(id){ tours[st.tab].did(id); } };
+    }
+    function startTour(force){ if(!tour) return; if(cue) cue.hide(false); tour.start(force); }
+
+    /* ---------------------------------------------------------------- layout */
+    function availH(){
+      var r = box.getBoundingClientRect(), sc = document.scrollingElement || document.documentElement, y0 = r.top + sc.scrollTop;
+      return (window.innerHeight || 800) - Math.min(y0, 230) - lines.getBoundingClientRect().height - 26;
+    }
+    function layout(){
+      if(!box.isConnected || box.closest('[hidden]')) return;
+      var r = box.getBoundingClientRect(); if(!r.width) return;
+      W = Math.max(280, Math.round(r.width));
+      var vw = window.innerWidth || W, phone = vw < 600 || W < 420, fitH = vw < 1000;
+      if(fitH){ H = Math.round(cl(availH(), phone ? 440 : 420, phone ? 640 : 640)); box.style.height = H + 'px'; }
+      else { box.style.height = ''; r = box.getBoundingClientRect(); H = Math.max(420, Math.round(r.height)); }
+      var sig = st.tab + ':' + W + 'x' + H + ':' + (st.tab === 'skate' ? st.skate.track : '');
+      if(sig === built){ paint(); if(cue && cue.active()) cue.place(); return; }
+      built = sig; G = geo(W, H, phone);
+      if(!st.run) reset(false);
+      build(); makeControls(); trackSeg(); paint();
+      if(cue && cue.active()) cue.place();
+    }
+    var ro = null, rt = null;
+    if(window.ResizeObserver){ ro = new ResizeObserver(function(){ clearTimeout(rt); rt = setTimeout(layout, 40); }); ro.observe(box); }
+    else window.addEventListener('resize', layout);
+
+    function setTab(v, user){
+      if(cue) cue.hide(false); if(tour) tour.stop();
+      stopAll(); cause.take(null);
+      st.tab = v; built = ''; st.run = null;
+      stage.setAttribute('data-tab', v);
+      if(head) head.purpose(PURPOSE[v]);
+      if(tabs && tabs.value() !== v) tabs.value(v);
+      reset(false); fadeBox(); layout();
+      if(user) T.event('apphys-tool-drive', { tool: 'energy-bar-charts', drive: v });
+      setTimeout(function(){ if(cue && !(tour && tour.active())) cue.show(); }, 80);
+    }
+    function shown(m){
+      st.mode = m;
+      if(m !== 'explore'){ stopAll(); if(tour) tour.stop(); if(cue) cue.hide(false); return; }
+      setTimeout(function(){ built = ''; layout(); if(cue && !(tour && tour.active())) cue.show(); }, 30);
+    }
+    stage.__eb = { st: st, geo: function(){ return G; }, cols: function(){ return drawnCols; }, Emax: function(){ return Emax; }, sys: sysOf,
+      set: function(o){ stopAll(); Object.assign(st[st.tab], o); reset(false); built = ''; layout(); }, go: letGo, layout: layout };
+    stage.setAttribute('data-tab', 'skate');
+    reset(false); paintButtons();
+    return {
+      shown: shown, stop: stopAll,
+      kit2: function(p, s){ LS = s; setTimeout(function(){ layout(); if(cue) cue.show(); }, 30);
+        return { stage: stage, ref: ref, about: [(function(){ var d = document.createElement('div'); d.className = 'bt-intro'; d.innerHTML = data.intro || ''; return d; })()] }; },
+      plain: function(){ pane.appendChild(stage); pane.appendChild(ref); setTimeout(layout, 30); }
+    };
   }
 
   /* ============================================================== quiz */

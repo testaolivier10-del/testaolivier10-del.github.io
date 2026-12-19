@@ -38,6 +38,7 @@
 <script src="assets/tool-results.js" defer></script>
 <script src="assets/body-figures.js" defer></script>
 <script src="assets/sound-stage.js" defer></script>
+<script src="assets/sound-call.js" defer></script>
 <script src="assets/sound-explore.js" defer></script>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <!-- tool-studio:start -->
@@ -1140,14 +1141,17 @@ if (studio && v2) (function(){
   const want = params.get('mode');
   // the stage was mounted on ?mode= (with its &q= question), so that part is already set up
   let shownPart = want && /^(name|where|timing)$/.test(want) ? want : null;
+  // "On a call" (assets/sound-call.js, depth round 2026-12-16): the same recordings on different patients
+  const call = window.NremtSoundCall ? window.NremtSoundCall.build({ sounds: SOUNDS, studio }) : null;
   window.NremtStudio.kit2(studio, { stage: ex.stage, ref: ex.ref,
     parts: [
       { value: 'name', label: 'Name the sound', stage: quiz, dock: ndock, task: TASK.name },
       { value: 'where', label: 'Where to listen', stage: fig, dock: side, task: TASK.where },
       { value: 'timing', label: 'When in the beat', stage: timing, task: TASK.timing }
-    ],
+    ].concat(call ? [{ value: 'call', label: 'On a call', stage: call.stage, dock: call.dock, task: call.task }] : []),
     start: h => {
       if (want && /^(name|where|timing)$/.test(want)) return { mode: 'quiz', part: want };
+      if (/^#call\b/.test(h || '') && call) return { mode: 'quiz', part: 'call' };
       if (/^#test\b/.test(h || '')) return { mode: 'quiz', part: 'name' };
       if ((h || '').indexOf('#snd-') === 0) { if (ex.show(h.slice(5))) return { mode: 'explore' }; }
       return { mode: 'explore' };
@@ -1156,6 +1160,10 @@ if (studio && v2) (function(){
       if (m === 'explore') { window.LevlSoundBank.stop(); ex.shown(); return; }
       ex.hidden();
       window.LevlSoundBank.stop();
+      // On a call keeps its question on the stage, so the frame's "Question below" cue would point at nothing
+      studio.root.toggleAttribute('data-q-on-stage', part === 'call');
+      if (part === 'call') { if (call) call.shown(); return; }
+      if (call) call.stop();
       if (part !== shownPart) {
         shownPart = part;
         stage.setMode(part);

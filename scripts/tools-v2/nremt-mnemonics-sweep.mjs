@@ -70,7 +70,7 @@ async function open(w, dark, opts = {}) {
   page.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
   if (dark) await page.addInitScript(() => { try { localStorage.setItem('nremt_theme', 'dark'); } catch (e) {} });
   if (opts.noCue) await page.addInitScript(() => { try { localStorage.setItem('tk2c:nremt-mnemonics', '1'); } catch (e) {} });
-  await page.goto(URL0 + (opts.hash || '')); await page.waitForSelector(/^#test/.test(opts.hash || '') ? '.mn-stage .card .mn-in' : '.mn2-body image', { state: 'attached', timeout: 15000 }); await page.waitForTimeout(700);
+  await page.goto(URL0 + (opts.hash || '')); await page.waitForSelector(/^#apply/.test(opts.hash || '') ? '.mna-c' : /^#test/.test(opts.hash || '') ? '.mn-stage .card .mn-in' : '.mn2-body image', { state: 'attached', timeout: 15000 }); await page.waitForTimeout(700);
   return { browser, page, errs };
 }
 async function until(page, fn, a) { for (let i = 0; i < 120; i++) { if (await page.evaluate(fn, a)) return true; await page.waitForTimeout(60); } return false; }
@@ -142,9 +142,23 @@ if (arg('--width', null)) {
     // panel, and the last card's Finish shows the end card, whose Start again goes back to card 1 with empty boxes
     { const { browser, page, errs } = await open(w, dark, { noCue: true, hash: '#test' });
       await page.waitForTimeout(500);
-      const t0 = await page.evaluate(() => { const g = document.querySelector('.mn-go'), r = g.getBoundingClientRect(), c = document.querySelector('.mn-stage .card:not([hidden])');
-        return { go: !g.hidden && r.bottom <= innerHeight && r.top >= 0, boxes: [...c.querySelectorAll('.mn-in')].filter(i => !i.hidden).length }; });
-      ok(t0.go && t0.boxes > 0, `${tag0} test: the card is not its test, or Check my answers is off screen (${JSON.stringify(t0)})`);
+      // desktop: Check my answers is on screen in the panel. Phone and tablet (the stage at its natural height, the panel
+      // after it): Check sits on the card right under the last box, and is on screen when the last box has focus
+      const t0 = await page.evaluate(async () => { const g = document.querySelector('.mn-go'), c = document.querySelector('.mn-stage .card:not([hidden])');
+        const ins = [...c.querySelectorAll('.mn-in')].filter(i => !i.hidden), last = ins[ins.length - 1];
+        if (innerWidth >= 1000) { const r = g.getBoundingClientRect(); return { go: !g.hidden && r.bottom <= innerHeight && r.top >= 0, boxes: ins.length }; }
+        last.focus(); await new Promise(f => setTimeout(f, 250));
+        const r = g.getBoundingClientRect(), lb = last.getBoundingClientRect();
+        return { go: !g.hidden && c.contains(g) && r.top >= lb.bottom - 1 && r.top - lb.bottom < 60 && r.bottom <= innerHeight && r.top >= 0, boxes: ins.length }; });
+      if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: join(SHOTS, `sweep-test-${w}${dark ? '-dark' : ''}.png`) }); }
+      ok(t0.go && t0.boxes > 0, `${tag0} test: the card is not its test, or Check my answers is not reachable by the boxes (${JSON.stringify(t0)})`);
+      // Check, then Try it again, from where Check is
+      await page.evaluate(() => document.querySelector('.mn-go').click()); await page.waitForTimeout(250);
+      const t1 = await page.evaluate(() => /Try it again/.test(document.querySelector('.mn-go').textContent) && !!document.querySelector('.mn-go').offsetParent);
+      ok(t1, `${tag0} test: Check my answers did not turn into Try it again`);
+      await page.evaluate(() => document.querySelector('.mn-go').click()); await page.waitForTimeout(250);
+      const t2 = await page.evaluate(() => { const c = document.querySelector('.mn-stage .card:not([hidden])'); return /Check my answers/.test(document.querySelector('.mn-go').textContent) && [...c.querySelectorAll('.mn-in')].every(i => !i.hidden && !i.value); });
+      ok(t2, `${tag0} test: Try it again did not give empty boxes`);
       await page.evaluate(() => { const sel = document.querySelector('.ls-pick:not([hidden]) select'); sel.value = sel.options[sel.options.length - 1].value;
         const o = [...sel.options].reduce((a, x) => +x.value > +a.value ? x : a); sel.value = o.value; sel.dispatchEvent(new Event('change')); });
       await page.waitForTimeout(300);
@@ -157,6 +171,35 @@ if (arg('--width', null)) {
       const back = await page.evaluate(() => { const c = document.querySelector('.mn-stage .card:not([hidden])'); return { first: c === document.querySelector('.mn-stage .card'), empty: [...c.querySelectorAll('.mn-in')].every(i => !i.hidden && !i.value) }; });
       ok(back.first && back.empty, `${tag0} test: Start again did not go back to card 1 with empty boxes`);
       ok(!errs.length, `${tag0} test: console errors: ${errs.join(' | ')}`);
+      await browser.close(); }
+    // Test yourself, "Use it on a patient" (depth round): a question with its choices on screen, the answer lights its
+    // letter, Next is on screen right under the choices, ten questions end in a round card with New round
+    { const { browser, page, errs } = await open(w, dark, { noCue: true, hash: '#apply' });
+      await until(page, () => !!document.querySelector('.mna-c'));
+      const a0 = await page.evaluate(() => { const c = [...document.querySelectorAll('.mna-c')], q = document.querySelector('.mna-q');
+        return { n: c.length, q: q.textContent, vis: c.every(b => { const r = b.getBoundingClientRect(); return r.height >= 44 && r.right <= innerWidth + 1; }),
+          task: document.querySelector('.ls-task-t')?.textContent || '' }; });
+      ok(a0.n >= 3 && a0.q.length > 10 && a0.vis && a0.task === a0.q, `${tag0} apply: a question with its choices (${JSON.stringify(a0)})`);
+      if (SHOTS) { mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: join(SHOTS, `sweep-apply-${w}${dark ? '-dark' : ''}.png`) }); }
+      let right = 0;
+      for (let i = 0; i < 10; i++) {
+        await page.evaluate(k => { const c = [...document.querySelectorAll('.mna-c')]; c[k % c.length].click(); }, i);
+        await page.waitForTimeout(80);
+        const r = await page.evaluate(() => { const n = document.querySelector('.mna-next'), r = n.getBoundingClientRect(), on = document.querySelector('.mna-t.is-on i');
+          const cue = document.querySelector('.tk2-qcue'), cr = cue && cue.getBoundingClientRect(); return { next: !n.hidden && r.bottom <= innerHeight + 1 && r.top >= 0 && !(cr && cr.width && cr.top < r.bottom && cr.bottom > r.top && cr.left < r.right && cr.right > r.left), lit: !!(on && on.textContent), ok: !!document.querySelector('.mna-fb.ok') }; });
+        if (r.ok) right++;
+        ok(r.next && r.lit, `${tag0} apply ${i + 1}: Next on screen and the answer's letter lit (${JSON.stringify(r)})`);
+        await page.click('.mna-next'); await page.waitForTimeout(80);
+      }
+      const end = await page.evaluate(() => ({ k: document.querySelector('.mna-k').textContent, q: document.querySelector('.mna-q').textContent, nb: document.querySelector('.mna-next').textContent }));
+      ok(end.k === 'Round done' && end.q.startsWith(right + ' of 10') && end.nb === 'New round', `${tag0} apply: round card (${JSON.stringify(end)}, right ${right})`);
+      await page.click('.mna-next'); await page.waitForTimeout(80);
+      ok(await page.evaluate(() => /^Question 1 of 10/.test(document.querySelector('.mna-k').textContent)), `${tag0} apply: New round starts at question 1`);
+      // back to Fill the letters with the part picker: its card and Check are there
+      await page.evaluate(() => { const sel = [...document.querySelectorAll('.ls-pick select')].find(x => x.offsetParent && [...x.options].some(o => o.value === 'cards')); sel.value = 'cards'; sel.dispatchEvent(new Event('change')); });
+      await page.waitForTimeout(300);
+      ok(await page.evaluate(() => !!document.querySelector('.mn-stage .card:not([hidden]) .mn-in') && !document.querySelector('.mna').offsetParent), `${tag0} apply: the picker goes back to Fill the letters`);
+      ok(!errs.length, `${tag0} apply: console errors: ${errs.join(' | ')}`);
       await browser.close(); }
     // every landmark state, with reduced motion (the same end states, at once)
     const { browser, page, errs } = await open(w, dark, { reduced: true, noCue: true });

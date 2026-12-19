@@ -899,7 +899,7 @@
       g.trs = [[Math.max(tl + 16 * z, synR + 12 * z), tBot - 4 * z], [Math.min(tr - 16 * z, ntL - 12 * z), tBot - 4 * z]];
       g.ves = []; for(var v = 0; v < 5; v++) g.ves.push([cx + (v - 2) * Math.min(46 * z, g.tw / 6), tBot - 32 * z - (v % 2) * 22 * z]);
       g.labs = [];
-      function L(x, y, t, cls, anchor){ var w = pillW(t, fs), x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2; x0 = clamp(x0, 3, g.W - 3 - w); g.labs.push({ x: x0, y: y, t: t, w: w, anchor: 'start' }); p.push(pill(x0, y, t, cls, 'start', fs)); }
+      function L(x, y, t, cls, anchor){ if(g.hideLabs && g.hideLabs.indexOf(t) > -1) return; var w = pillW(t, fs), x0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2; x0 = clamp(x0, 3, g.W - 3 - w); g.labs.push({ x: x0, y: y, t: t, w: w, anchor: 'start' }); p.push(pill(x0, y, t, cls, 'start', fs)); }
       L(cx + g.tw * 0.2, top + (tBot - top) * 0.28, g.ph ? 'Sending' : 'Sending neuron', 'is-cell', 'start');
       L(cx, rB - fs - 2, 'Receiving neuron', 'is-cell', 'middle');
       L(g.pad + 2, tBot + g.cleft / 2, 'Synapse', 'is-cell', 'start');
@@ -1242,6 +1242,7 @@
       var g, out;
       if(kind === 'synapse'){
         g = geo(W, H, 'syn', true); g.cls = o.cls || 'none'; g.nt = o.neutral ? 'dopamine' : o.nt || 'dopamine';   // neutral: GABA's pink would give the answer away
+        g.hideLabs = o.hideLabels ? ['Synapse', 'Receptors'] : null;   // Parts of a neuron: these names are the answers
         var sr = N.synapse(g.cls), i = Math.round(1.6 / N.SYN.dt);
         out = DEFS + '<rect class="nr2-bg" x="0" y="0" width="' + W + '" height="' + H + '"/>' + synStatic(g) + synDyn(g, { t: 1.6, cleft: sr.cleft[i], act: sr.act[i], base: 0, arrive: null });
       } else {
@@ -1288,13 +1289,16 @@
       label = 'Membrane potential of one neuron over 25 ms (invented, from a model). Resting ' + mv(g.rest) + ', threshold dashed at ' + mv(g.thresh) + '. ' + (g.mode === 'held' ? 'A steady stimulus is held on from 2 ms.' : 'Stimulus marks at ' + g.pulses.map(function(x){ return M.fixed(x, 1) + ' ms'; }).join(' and ') + '.') + ' Values every 1 ms: ' + g.series.filter(function(q){ return Math.abs(q[0] - Math.round(q[0])) < 1e-6; }).map(function(q){ return q[0] + ' ms ' + M.minus(M.fixed(q[1], 0)); }).join(', ') + ' mV.';
     } else if(g.kind === 'synapse'){
       H = phone ? 260 : 300;
-      var shown = st.cls ? g.cls : 'none';
-      out = FIG ? FIG('synapse', { nt: g.nt, cls: shown, neutral: p.type === 'transmitter' && !st.nt }, Wd, H) : synapseArt(4, 4, Wd - 8, H - 8, { nt: g.nt, cls: shown, t: 1.6, id: 'syq' }).svg;
-      label = 'A synapse: the axon terminal above, receptors on the receiving neuron below, neurotransmitter in the cleft.' + (st.cls && g.cls !== 'none' ? ' The drug is drawn: ' + N.CLASSES[g.cls].name.toLowerCase() + '.' : '');
+      var shown = st.cls ? g.cls : 'none', hideL = !!g.neutral && !(st.part || st.job || st.damage);
+      out = FIG ? FIG('synapse', { nt: g.nt, cls: shown, neutral: p.type === 'transmitter' && !st.nt, hideLabels: hideL }, Wd, H) : synapseArt(4, 4, Wd - 8, H - 8, { nt: g.nt, cls: shown, t: 1.6, id: 'syq' }).svg;
+      label = (hideL ? 'Two neurons meet: the axon terminal above, the receiving neuron below, neurotransmitter between them.' : 'A synapse: the axon terminal above, receptors on the receiving neuron below, neurotransmitter in the cleft.') + (st.cls && g.cls !== 'none' ? ' The drug is drawn: ' + N.CLASSES[g.cls].name.toLowerCase() + '.' : '');
     } else {
       H = phone ? 200 : 240;
-      out = FIG ? FIG('neuron', { part: st.part ? g.part : null, labels: !!st.part }, Wd, H) : neuronArt(8, 8, Wd - 16, H - 16, { part: st.part ? g.part : null, labels: !!st.part, id: 'nrq' }).svg;
-      label = 'A neuron: dendrites, cell body, myelinated axon and axon terminals' + (st.part ? '; highlighted: ' + N.PARTS[g.part].name + '.' : '.');
+      // the part lights once its step is answered (part, job, damage); a "point" problem lights it from the start and
+      // names the parts only once answered
+      var said = !!(st.part || st.job || st.damage), lit = g.part && (said || g.point) ? g.part : null;
+      out = FIG ? FIG('neuron', { part: lit, labels: said }, Wd, H) : neuronArt(8, 8, Wd - 16, H - 16, { part: lit, labels: said, id: 'nrq' }).svg;
+      label = 'A neuron: dendrites, cell body, myelinated axon and axon terminals' + (lit ? (said ? '; highlighted: ' + N.PARTS[g.part].name + '.' : '; one part is lit up.') : '.');
     }
     var v2 = FIG && g.kind !== 'trace';
     el.innerHTML = '<figure class="cd-fig nr-qfig' + (v2 ? ' nr2-figbox' : '') + '"><svg class="' + (v2 ? 'nr2-svg nr2-isfig' : 'nr-svg') + '" viewBox="0 0 ' + Wd + ' ' + H + '" role="img" aria-label="' + esc(label) + '">' + out + '</svg></figure>';

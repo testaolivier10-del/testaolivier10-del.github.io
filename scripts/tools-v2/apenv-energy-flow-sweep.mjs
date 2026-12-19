@@ -60,6 +60,20 @@ const STATES = [
   { ch: 'web', id: 'no-grass', set: { tap: 'grass' } },
   { ch: 'web', id: 'no-hawks', set: { tap: 'hawks' } },
 ];
+// seeds whose problem is a pyramid, one per quantity and place kind (the drill draws the context from the seed)
+const PYR_SEEDS = await (async () => {
+  const { runtime } = await import('../lib/apenv-tool-checks/_shared.mjs');
+  const { readFileSync } = await import('node:fs');
+  const { model, M } = runtime('energy-flow'), data = JSON.parse(readFileSync(join(ROOT, 'environmental-science/data/tools/energy-flow.json'), 'utf8'));
+  const want = {}, out = [];
+  for (let seed = 1; seed < 20000 && out.length < 6; seed++) {
+    const r = M.rng(seed), c = r.pick(data.contexts); if (!(c.types || []).includes('pyramid')) continue;
+    const p = model.generate(r, c, undefined), g = p.givens, label = g.eco + '-' + g.key + '-' + g.values.length;
+    if (want[label] || !['pond-biomass-4', 'pond-energy-3', 'forest-number-4', 'forest-biomass-4', 'forest-energy-4', 'pond-biomass-3'].includes(label)) continue;
+    want[label] = 1; out.push({ seed, label, n: g.values.length });
+  }
+  return out;
+})();
 let pass = 0; const fails = [];
 const ok = (c, msg) => { if (c) pass++; else fails.push(msg); };
 async function until(page, fn, a) { for (let i = 0; i < 120; i++) { if (await page.evaluate(fn, a)) return true; await page.waitForTimeout(80); } return false; }
@@ -173,6 +187,31 @@ for (const w of WIDTHS) {
       await browser.close();
     }
     if (w <= 640) { const hs = Object.values(causeH); ok(Math.max(...hs) - Math.min(...hs) < 1, `${tag}: cause line height changes ${JSON.stringify(causeH)}`); }
+    // practice depth (2026-12-16): generated pyramids in Test yourself, one problem of each quantity and place kind,
+    // drawn with every label inside the figure, no two labels overlapping, values as the problem gives them
+    for (const sd of PYR_SEEDS) {
+      const browser = await chromium.launch({ executablePath: EXE });
+      const ctx = await browser.newContext({ viewport: { width: w, height: w < 500 ? 844 : w < 1100 ? 1024 : 900 }, serviceWorkers: 'block' });
+      await ctx.route(u => !u.href.startsWith(`http://localhost:${PORT}`) && !u.href.startsWith('data:'), r => r.abort());
+      const page = await ctx.newPage(); const errs = [];
+      page.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
+      if (dark) await page.addInitScript(() => { try { localStorage.setItem('nremt_theme', 'dark'); } catch (e) {} });
+      await page.goto(URL0 + '?seed=' + sd.seed); await page.waitForSelector('.ef-qfig svg', { timeout: 15000 }); await page.waitForTimeout(400);
+      const r = await page.evaluate(() => {
+        const svg = document.querySelector('.ef-qfig svg'), sb = svg.getBoundingClientRect(), k = sb.width / svg.viewBox.baseVal.width;
+        const T = [...svg.querySelectorAll('text')].filter(t => t.textContent.trim()).map(t => { const b = t.getBoundingClientRect(); return { t: t.textContent, x: b.left, y: b.top, w: b.width, h: b.height, fs: parseFloat(getComputedStyle(t).fontSize) * k }; });
+        return { sb: { x: sb.left, y: sb.top, w: sb.width, h: sb.height }, T, vals: [...svg.querySelectorAll('text.ef-val')].map(t => t.textContent), sx: document.documentElement.scrollWidth > innerWidth + 1, h2: document.querySelector('.bt-prob-head h2').textContent, dark: document.documentElement.getAttribute('data-theme') || getComputedStyle(document.body).backgroundColor };
+      });
+      const id = `${tag} pyramid ${sd.label}`;
+      ok(r.h2 === 'Read a pyramid', `${id}: not a pyramid problem (${r.h2})`);
+      ok(!r.sx, `${id}: sideways scroll`);
+      ok(r.vals.length === sd.n, `${id}: ${r.vals.length} levels drawn, expected ${sd.n}`);
+      for (const t of r.T) { ok(t.x >= r.sb.x - 0.5 && t.y >= r.sb.y - 0.5 && t.x + t.w <= r.sb.x + r.sb.w + 0.5 && t.y + t.h <= r.sb.y + r.sb.h + 0.5, `${id}: "${t.t}" clipped`); ok(t.fs >= 10.9, `${id}: "${t.t}" at ${t.fs.toFixed(1)} px`); }
+      for (let i = 0; i < r.T.length; i++) for (let j = i + 1; j < r.T.length; j++) { const a = r.T[i], b = r.T[j]; ok(a.x + a.w <= b.x + 1 || b.x + b.w <= a.x + 1 || a.y + a.h <= b.y + 3 || b.y + b.h <= a.y + 3, `${id}: "${a.t}" overlaps "${b.t}"`); }   // glyph boxes of a name and its level line below touch by a px or two
+      ok(!errs.length, `${id}: console errors ${errs.join(' | ')}`);
+      if (SHOTS && (w === 390 || w === 1440)) { mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: join(SHOTS, `sweep-${tag}-pyramid-${sd.label}.png`), fullPage: false }); }
+      await browser.close();
+    }
   }
 }
 server.close();

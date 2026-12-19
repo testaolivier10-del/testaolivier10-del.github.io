@@ -135,7 +135,9 @@
       teaches: 'pKa, conjugate base stability',
       topic: ['acidity-factors', 'pka', 'conjugate'],
       terms: ['pka', 'ario', 'conjugate-acid-base-pair', 'inductive-effect'],
-      studio: true
+      studio: true,
+      kit2: true,    // tools v2 (docs/tools-v2-acid-base-brief.md)
+      css: ['push-board']   // the ochem board's look: the wall, shadows, the charge red, the cause line colours
     },
     {
       slug: 'spectroscopy',
@@ -144,9 +146,11 @@
       tagline: 'Read the peaks, name the compound.',
       blurb: 'Read IR and ¹H NMR spectra peak by peak, then name the compound.',
       teaches: 'IR, ¹H NMR, degrees of unsaturation',
-      topic: ['ir', 'h-nmr', 'mass-spec'],
+      topic: ['ir', 'h-nmr', 'mass-spec', 'naming-rings-unsaturation'],
       terms: ['wavenumber', 'fingerprint-region', 'chemical-shift', 'degree-of-unsaturation'],
-      studio: true
+      studio: true,
+      kit2: true,    // tools v2 (docs/tools-v2-spectroscopy-brief.md)
+      css: ['push-board']   // the ochem board's look: the wall, shadows, the cause line colours
     },
     {
       slug: 'reagent-roadmap',

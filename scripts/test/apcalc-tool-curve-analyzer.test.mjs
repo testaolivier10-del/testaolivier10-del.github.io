@@ -75,3 +75,39 @@ test('curve-analyzer: a planted wrong key is caught', () => {
   try { const d = data(); assert.ok(check({ ...d, contexts: d.contexts.filter(c => c.kind === 'candidates') }, loadMap()).some(e => /extrema/.test(e))); }
   finally { model.generate = real; }
 });
+
+/* Depth (owner 2026-12-16, docs/tools-v2-calc-curve-analyzer-brief.md "Depth"): every kind draws from a generated pool.
+   Distinct problems over 3,000 seeds, per kind; optimization covers all six situations. */
+test('curve-analyzer: every kind has a deep pool (distinct problems over 3,000 seeds)', () => {
+  const { model, M } = runtime('curve-analyzer');
+  const MIN = { incdec: 1000, extrema: 1000, candidates: 600, concavity: 600, fgraph: 1000, optimize: 120 };
+  for (const c of data().contexts) {
+    const seen = new Set(), kinds = new Set();
+    for (let s = 1; s <= 3000; s++) { const p = model.generate(M.rng(s * 31 + 7), c); seen.add(p.text + JSON.stringify(p.values)); if (p.values && p.values.kind) kinds.add(p.values.kind); }
+    assert.ok(seen.size >= MIN[c.kind], `${c.kind}: ${seen.size} distinct problems, want ${MIN[c.kind]}`);
+    if (c.kind === 'optimize') assert.deepEqual([...kinds].sort(), ['box', 'can', 'cup', 'fence', 'pens', 'rect']);
+  }
+});
+
+test('curve-analyzer: increasing and decreasing joins a run across a squared zero (review 2026-12-18, must fix 1)', () => {
+  const sr = o => (/<span class="sr-only">([^<]*)<\/span>/.exec(String(o)) || [, ''])[1].replace(/−/g, '-').replace(/\s+/g, '');
+  let joined = 0;
+  for (let i = 1; i <= 4000; i++) {
+    const p = model.generate(M.rng(i), { id: 'incdec', topic: 't', kind: 'incdec' }), v = p.values;
+    const cuts = [-Infinity, ...v.zs, Infinity], runs = [];
+    v.sg.forEach((s, j) => { const last = runs[runs.length - 1]; if (last && last.s === s) last.b = cuts[j + 1]; else runs.push({ a: cuts[j], b: cuts[j + 1], s }); });
+    const t = x => x === -Infinity ? '-∞' : x === Infinity ? '∞' : String(x);
+    const want = runs.filter(r => r.s > 0).map(r => `(${t(r.a)},${t(r.b)})`).join('and') || 'nowhere';
+    const st = p.steps.find(s => s.key === 'inc'), opts = st.options.map(sr);
+    assert.equal(opts[0], want, `seed ${i}`);
+    assert.equal(new Set(opts).size, opts.length, `seed ${i}: options repeat`);
+    const split = v.sg.map((s, j) => s > 0 ? `(${t(cuts[j])},${t(cuts[j + 1])})` : null).filter(Boolean).join('and');
+    if (split !== want) {
+      joined++;
+      assert.ok(!opts.slice(1).includes(split), `seed ${i}: the split form is offered as wrong`);
+      assert.match(plain(st.why[0]), /single point/, `seed ${i}`);
+      assert.match(plain(p.solution.join(' ')), /also accepted/, `seed ${i}`);
+    }
+  }
+  assert.ok(joined > 100, `joined runs ${joined}`);
+});

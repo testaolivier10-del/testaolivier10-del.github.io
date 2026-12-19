@@ -7,7 +7,50 @@
    rotating any node never changes a tree's clades; DNA trees have positive
    branch lengths. Every number in the stimulus tables and the facts each
    question keys are recomputed from the trees. */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import vm from 'node:vm';
+import { ROOT } from '../apbio-build.mjs';
 import { runtime, base, question, frq } from './_shared.mjs';
+
+/* The tree generator (ApBioTreeGen, at the top of the tool's own file): loaded with the model in a sandbox. */
+export function treeGen() {
+  const ctx = {}; ctx.window = ctx; vm.createContext(ctx);
+  for (const f of ['bio-tool-math.js', 'tree-reading.js']) vm.runInContext(readFileSync(join(ROOT, 'bio', 'assets', 'tools', f), 'utf8'), ctx, { filename: f });
+  return { M: ctx.ApBioMath, G: ctx.ApBioTreeGen };
+}
+/* Draws n trees of each kind and checks each one as strictly as an authored tree; returns the errors and the number
+   of distinct problems (topology plus trait sets) per kind. */
+export function checkGenerated(data, n = 400) {
+  const errs = [], count = {};
+  const { M, G } = treeGen(), P = M.phylo;
+  if (!G) return { errs: ['ApBioTreeGen is missing from tree-reading.js'], count };
+  const by = id => data.trees.find(t => t.id === id);
+  for (const [kind, master] of [['animals', 'vertebrates'], ['plants', 'plants'], ['invented', null]]) {
+    const seen = new Set();
+    for (let s = 1; s <= n; s++) {
+      const t = G.gen(M, master && by(master), kind, s), w = `generated ${kind} seed ${s}`;
+      if (!t) { errs.push(`${w}: no tree`); continue; }
+      const r = P.parse(t.newick), ids = t.taxa.map(x => x.id), tips = P.leaves(r).map(x => x.name);
+      if (tips.slice().sort().join() !== ids.slice().sort().join()) errs.push(`${w}: taxa do not match the tips`);
+      if (tips.length < 4 || tips.length > 7) errs.push(`${w}: ${tips.length} tips (4 to 7 fit the picture)`);
+      if (t.characters.length < 2) errs.push(`${w}: fewer than two traits`);
+      for (const c of t.characters) {
+        if (c.has.includes(t.outgroup)) errs.push(`${w}: the outgroup has ${c.id}`);
+        if (!c.has.length || c.has.length >= ids.length) errs.push(`${w}: trait ${c.id} is on no branch`);
+        if (c.has.length >= 2 && !P.find(r, c.has)) errs.push(`${w}: trait ${c.id} does not mark a clade`);
+        if (!c.short || c.short.length > 16) errs.push(`${w}: trait ${c.id} needs a short name of at most 16 letters`);
+        if (master) { const m = by(master).characters.find(x => x.id === c.id); if (!m || c.has.some(x => !m.has.includes(x)) || m.has.some(x => ids.includes(x) && !c.has.includes(x))) errs.push(`${w}: trait ${c.id} differs from the authored table`); }
+      }
+      const built = P.fromCharacters(ids, t.characters);
+      if (built.conflicts.length) errs.push(`${w}: traits conflict`);
+      if (P.key(P.parse(built.tree)) !== P.key(r)) errs.push(`${w}: the trait table gives ${built.tree}, not ${t.newick}`);
+      seen.add(P.key(r) + '|' + t.characters.map(c => c.name + ':' + c.has.join(',')).sort().join(';'));
+    }
+    count[kind] = seen.size;
+  }
+  return { errs, count };
+}
 
 const SLUG = 'tree-reading';
 
@@ -128,5 +171,9 @@ export function check(data, map) {
   for (const q of qs) question(q, SLUG, map, data.stimuli, errs, qids);
   if (qs.length < 3 || qs.length > 5) errs.push(`a simulator has 3-5 stimulus questions (${qs.length})`);
   if (!data.frq) errs.push('a simulator ends with a mini FRQ'); else frq(data.frq, SLUG, map, errs);
+  // practice depth: generated trees (Place the traits and Build a tree) are checked like authored ones
+  const g = checkGenerated(data, 300);
+  errs.push(...g.errs.slice(0, 10));
+  if (g.count.animals < 40 || g.count.plants < 20 || g.count.invented < 250) errs.push(`generated trees too few: ${JSON.stringify(g.count)}`);
   return errs;
 }

@@ -1,23 +1,19 @@
-/* Sinusoid builder (simulator, Premium; docs/apprecalc-spec.md section 6, the Q3
-   trainer). OWNED BY THIS TOOL ONLY (builder T3, docs/apprecalc-briefs/t3.md).
-   Model: ApPrecalcMath.sinusoidBuilder (precalculus/assets/tools/math/sinusoid-builder.js);
-   frame: ApPrecalcTools.modes and drill on the Tool Studio; animation: ApPrecalcPlot.loop.
+/* Sinusoid builder (simulator, Premium; docs/apprecalc-spec.md section 6, the Q3 trainer). OWNED BY THIS TOOL ONLY.
+   Model: ApPrecalcMath.sinusoidBuilder (precalculus/assets/tools/math/sinusoid-builder.js); math text ApPrecalcTex.
 
-   Explore: a scene (Ferris wheel, tide, spring, a day of temperatures) beside
-   its graph on the same vertical scale. The data are points; the student's
-   model a sin(b(t + c)) + d (or cos) is the green curve over them, and each
-   point it passes through turns green. Set a, d, the period and the shift
-   with one slider (a segmented choice picks which), or drag the handles on
-   the graph: the peak (a and the shift), the midline (d), the next peak
-   (the period). Brackets show the amplitude and the period; the formula is
-   colored part by part to match. Play runs time: the scene moves and a
-   cursor walks the graph. Why: each parameter from the data. Details: the
-   five key points, sine or cosine, the answer.
+   EXPLORE (tools v2, docs/tools-v2-pcalc-sinusoid-builder-brief.md), on the shared kit through ApPrecalcTools.studioKit2.
+   A periodic situation (a Ferris wheel, the tide at a harbour wall, a weight on a spring, a day of temperatures) is
+   drawn beside its graph; on a wide screen both use one vertical scale, so a level line runs from the rider, the water
+   or the weight to its point on the graph. The measured values are points on the graph paper. The student's model,
+   a·sin(b(t + c)) + d (or cos), is a green curve set by three knobs on the graph: the PEAK (the main control: up and
+   down is the height of a peak, so a; sideways is when it comes, so the shift), the MIDLINE (d) and the NEXT PEAK
+   (the period, so b = 2π / period). Points the curve passes through turn green; brackets show a and the period; the
+   formula above the graph is coloured part by part. The cause line names the last change ("next peak 10 min later →
+   period 10 → b = π/5"); when every point is on the curve it becomes the takeaway. "Run the clock" moves the scene
+   in time and walks a cursor along the graph. "?" holds how it works, the five key points of one cycle and the keys.
 
-   Test yourself: amplitude, period, midline and shift from a formula
-   (built up on the graph step by step); a model from a context; the five
-   labeled points of one cycle; how the value and its rate change on an
-   interval; a model from a table. Exact values, no calculator. */
+   TEST YOURSELF (the shared drill, unchanged): a formula, a context, the five key points, rate and concavity on an
+   interval, a table; exact values. Record ids sinusoid-builder:<context>:<step>; ?seed= and #quiz open it. */
 (function(){
   'use strict';
   var T = window.ApPrecalcTools, M = window.ApPrecalcMath, P = window.ApPrecalcPlot, X = window.ApPrecalcTex;
@@ -26,396 +22,416 @@
     if(app && !app.getAttribute('data-details-title')) app.setAttribute('data-details-title', 'Key points & form');
   })();
   if(!T || !M || !M.sinusoidBuilder || M.sinusoidBuilder.stub || !P) return;
-  var SB = M.sinusoidBuilder, esc = T.esc, PI = Math.PI, TAU = 2 * PI, NS = 'http://www.w3.org/2000/svg';
+  var SB = M.sinusoidBuilder, esc = T.esc, PI = Math.PI, TAU = 2 * PI, NS = 'http://www.w3.org/2000/svg', uid = 0;
   function html(s){ return X ? X.html(s) : s; }
   function r1(v){ return Math.round(v * 10) / 10; }
   function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
   function div(cls, kids){ var d = document.createElement('div'); d.className = cls; (kids || []).forEach(function(k){ if(k) d.appendChild(k); }); return d; }
+  function el(tag, cls, h){ var e = document.createElement(tag); if(cls) e.className = cls; if(h != null) e.innerHTML = h; return e; }
   function txt(x, y, s, cls, anchor, extra){ return '<text x="' + r1(x) + '" y="' + r1(y) + '" class="' + cls + '" text-anchor="' + (anchor || 'middle') + '"' + (extra || '') + '>' + s + '</text>'; }
   function niceStep(span, n){ var raw = span / (n || 6), p = Math.pow(10, Math.floor(Math.log10(raw))); var ms = [1, 2, 2.5, 5, 10]; for(var i = 0; i < ms.length; i++) if(raw <= ms[i] * p + 1e-9) return ms[i] * p; return 10 * p; }
+  function snapTo(v, st){ return Math.round(v / st) * st; }
+  function now(){ return window.performance ? performance.now() : Date.now(); }
   var nt = SB.nt;
-  var ICON_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
-  var ICON_PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>';
-  var PNAME = { a: 'Amplitude a', d: 'Midline d', T: 'Period', c: 'Shift c' };
 
-  T.mount('sinusoid-builder', function(app, data){
-    var ex = null;
-    T.modes(app, { slug: 'sinusoid-builder',
-      explore: function(host){ ex = explore(host, data); },
-      quiz: function(host){ quiz(host, data); },
-      onShow: function(m){ if(m !== 'explore' && ex) ex.pause(); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
-  });
+  /* ======================================================= EXPLORE (tools v2) */
+  var NOUN = { ferris: 'the seat', tide: 'the water', spring: 'the weight', temp: 'the temperature' };
+  var PURPOSE = 'Fit the curve: midline, amplitude, period and shift come from the data.';
 
-  /* ------------------------------------------------------------ scene art */
-  /* Draws a scene at time t: o = { x0, x1 (panel), sy(v) (the vertical scale), val (the value now), tr (truth) }. */
-  function sceneArt(sc, o){
-    var out = [], xm = (o.x0 + o.x1) / 2, s = sc.s, tr = o.tr, ground = o.sy(Math.max(sc.y[0], 0));
-    if(sc.id === 'ferris'){
-      var cy = o.sy(tr.D), rw = Math.abs(o.sy(tr.D + tr.A) - cy), base = o.sy(0);
-      out.push('<path class="sb-frame" d="M' + r1(xm - rw * 0.62) + ' ' + r1(base) + ' L' + r1(xm) + ' ' + r1(cy) + ' L' + r1(xm + rw * 0.62) + ' ' + r1(base) + '"/>');
-      out.push('<line class="sb-ground" x1="' + o.x0 + '" y1="' + r1(base) + '" x2="' + o.x1 + '" y2="' + r1(base) + '"/>');
-      out.push('<rect class="sb-plat" x="' + r1(xm - 26) + '" y="' + r1(o.sy(s.min)) + '" width="52" height="' + r1(Math.max(2, base - o.sy(s.min))) + '"/>');
-      out.push('<circle class="sb-wheel" cx="' + r1(xm) + '" cy="' + r1(cy) + '" r="' + r1(rw) + '"/>');
-      var phi = PI / 2 + TAU * (o.t - tr.tPk) / s.T;
-      for(var k = 0; k < 8; k++){
-        var an = phi + k * PI / 4, ex = xm + rw * Math.cos(an), ey = cy - rw * Math.sin(an);
-        out.push('<line class="sb-spoke" x1="' + r1(xm) + '" y1="' + r1(cy) + '" x2="' + r1(ex) + '" y2="' + r1(ey) + '"/>');
-        out.push('<rect class="sb-cab' + (k ? '' : ' is-me') + '" x="' + r1(ex - 7) + '" y="' + r1(ey - 3) + '" width="14" height="12" rx="3"/>');
-      }
-      out.push('<circle class="sb-hub" cx="' + r1(xm) + '" cy="' + r1(cy) + '" r="5"/>');
-      if(o.p && o.share){
-        // the student's model as a wheel: rim radius a around a hub at height d (dashed, clipped to the panel)
-        var gcy = o.sy(o.p.d), grw = Math.abs(o.sy(o.p.d + o.p.a) - gcy), same = Math.abs(o.p.a - tr.A) < 1e-9 && Math.abs(o.p.d - tr.D) < 1e-9;
-        if(!same){
-          out.push('<g clip-path="url(#' + o.clip + ')"><circle class="sb-ghost" cx="' + r1(xm) + '" cy="' + r1(gcy) + '" r="' + r1(Math.max(1, grw)) + '"/>' +
-            '<line class="sb-ghost-hub" x1="' + r1(xm - 9) + '" y1="' + r1(gcy) + '" x2="' + r1(xm + 9) + '" y2="' + r1(gcy) + '"/></g>');
-          var gl = gcy - grw - 8 < o.top + 4 ? Math.min(gcy + grw + 20, o.bot - 6) : gcy - grw - 8;
-          out.push(txt(xm, gl, 'your wheel', 'sb-lab sb-ghost-l'));
-        }
-      }
-      return { svg: out.join(''), mx: xm + rw * Math.cos(phi) + 7, my: o.sy(o.val) };
-    }
-    if(sc.id === 'tide'){
-      var px = o.x0 + 34, wy = o.sy(o.val), bed = o.sy(0);
-      out.push('<rect class="sb-sky" x="' + o.x0 + '" y="' + r1(o.sy(sc.y[1])) + '" width="' + (o.x1 - o.x0) + '" height="' + r1(bed - o.sy(sc.y[1])) + '"/>');
-      var d = 'M' + o.x0 + ' ' + r1(bed) + ' L' + o.x0 + ' ' + r1(wy);
-      for(var i = 0; i <= 24; i++){ var x = o.x0 + (o.x1 - o.x0) * i / 24; d += ' L' + r1(x) + ' ' + r1(wy + 2.5 * Math.sin(i * 1.3 + o.t * 2)); }
-      out.push('<path class="sb-water" d="' + d + ' L' + o.x1 + ' ' + r1(bed) + ' Z"/>');
-      out.push('<rect class="sb-bed" x="' + o.x0 + '" y="' + r1(bed) + '" width="' + (o.x1 - o.x0) + '" height="10"/>');
-      out.push('<rect class="sb-pile" x="' + (px - 7) + '" y="' + r1(o.sy(sc.y[1]) + 6) + '" width="14" height="' + r1(bed - o.sy(sc.y[1]) - 6) + '"/>');
-      for(var v = 0; v <= sc.y[1]; v += 2){ out.push('<line class="sb-mark" x1="' + (px + 7) + '" y1="' + r1(o.sy(v)) + '" x2="' + (px + 16) + '" y2="' + r1(o.sy(v)) + '"/>', txt(px + 19, o.sy(v) + 4, v, 'sb-mk', 'start')); }
-      var bx = (o.x0 + o.x1) / 2 + 30;
-      out.push('<path class="sb-boat" d="M' + r1(bx - 30) + ' ' + r1(wy - 8) + ' L' + r1(bx + 30) + ' ' + r1(wy - 8) + ' L' + r1(bx + 20) + ' ' + r1(wy + 4) + ' L' + r1(bx - 20) + ' ' + r1(wy + 4) + ' Z"/><line class="sb-mast" x1="' + r1(bx) + '" y1="' + r1(wy - 8) + '" x2="' + r1(bx) + '" y2="' + r1(wy - 40) + '"/><path class="sb-sail" d="M' + r1(bx + 2) + ' ' + r1(wy - 38) + ' L' + r1(bx + 22) + ' ' + r1(wy - 12) + ' L' + r1(bx + 2) + ' ' + r1(wy - 12) + ' Z"/>');
-      return { svg: out.join(''), mx: bx + 30, my: wy };
-    }
-    if(sc.id === 'spring'){
-      var top = o.sy(sc.y[1]) + 4, my = o.sy(o.val), hh = Math.abs(o.sy(2.5) - o.sy(0)) * 2 || 20, fl = o.sy(0);
-      out.push('<rect class="sb-ceil" x="' + r1(xm - 60) + '" y="' + r1(top - 8) + '" width="120" height="8"/>');
-      out.push('<line class="sb-ground" x1="' + o.x0 + '" y1="' + r1(fl) + '" x2="' + o.x1 + '" y2="' + r1(fl) + '"/>');
-      var s0 = top, s1 = my - hh / 2, n = 14, zz = 'M' + r1(xm) + ' ' + r1(s0);
-      for(var j = 1; j < n; j++) zz += ' L' + r1(xm + (j % 2 ? 14 : -14)) + ' ' + r1(s0 + (s1 - s0) * j / n);
-      zz += ' L' + r1(xm) + ' ' + r1(s1);
-      out.push('<path class="sb-coil" d="' + zz + '"/>');
-      out.push('<rect class="sb-mass" x="' + r1(xm - 22) + '" y="' + r1(my - hh / 2) + '" width="44" height="' + r1(hh) + '" rx="5"/>');
-      out.push('<line class="sb-rest" x1="' + r1(xm - 40) + '" y1="' + r1(o.sy(tr.D)) + '" x2="' + r1(xm + 40) + '" y2="' + r1(o.sy(tr.D)) + '"/>', txt(xm - 44, o.sy(tr.D) + 4, 'rest', 'sb-mk', 'end'));
-      return { svg: out.join(''), mx: xm + 22, my: my };
-    }
-    // a thermometer
-    var tx = xm, y0 = o.sy(sc.y[0]), y1 = o.sy(sc.y[1]), ly = o.sy(o.val);
-    out.push('<rect class="sb-tube" x="' + r1(tx - 9) + '" y="' + r1(y1) + '" width="18" height="' + r1(y0 - y1 + 4) + '" rx="9"/>');
-    out.push('<rect class="sb-fluid" x="' + r1(tx - 5) + '" y="' + r1(ly) + '" width="10" height="' + r1(y0 - ly + 8) + '" rx="4"/>');
-    out.push('<circle class="sb-bulb" cx="' + r1(tx) + '" cy="' + r1(y0 + 18) + '" r="15"/>');
-    for(var tv = Math.ceil(sc.y[0] / 4) * 4; tv <= sc.y[1]; tv += 4) out.push('<line class="sb-mark" x1="' + r1(tx + 11) + '" y1="' + r1(o.sy(tv)) + '" x2="' + r1(tx + 19) + '" y2="' + r1(o.sy(tv)) + '"/>', txt(tx + 22, o.sy(tv) + 4, tv + '°', 'sb-mk', 'start'));
-    return { svg: out.join(''), mx: tx + 9, my: ly };
-  }
-
-  /* ============================================================ explore */
-  function explore(host){
-    var id = T.nid('sb'), clipId = id + '-clip';
-    var st = { sid: SB.SORDER[0], sel: 'a', form: 'sin', t: 0, touched: false, p: null };
-    var LS = null, L = null, lastCap = '';
-    var cue = T.cue('Pick <b>a</b>, <b>d</b>, <b>Period</b> or <b>Shift</b> and move the slider, or drag a handle on the graph, until your curve passes through every point.');
-    host.innerHTML =
-      '<section class="bt-problem sb-card" aria-label="Sinusoid builder">' +
-        '<div class="sb-stage"><div class="sb-wrap"><svg class="sb-svg" role="group" aria-label="A periodic scene beside the graph of its data and your model"><g class="sb-dyn" aria-hidden="true"></g></svg></div></div>' +
-        '<div class="sb-ctl">' +
-          '<div class="sb-scenes"></div>' +
-          '<div class="ls-seg sb-params" role="group" aria-label="Parameter to set"></div>' +
-          '<div class="bt-ctl bt-slider sb-sl"><label for="' + id + '-s"></label><div class="bt-slider-row">' +
-            '<button type="button" class="bt-step" data-d="-1">−</button><input type="range" id="' + id + '-s"><button type="button" class="bt-step" data-d="1">+</button>' +
-            '<output class="bt-out sb-out" for="' + id + '-s" aria-hidden="true"></output></div></div>' +
-          '<div class="sb-row"><button type="button" class="bt-btn sb-play" aria-pressed="false">' + ICON_PLAY + '<span>Play time</span></button></div>' +
-        '</div>' +
-        '<div class="sb-say"></div><div class="sb-det"></div><p class="sr-only sb-live"></p>' +
-      '</section>';
-    var card = host.querySelector('.sb-card');
-    card.insertBefore(cue.el, card.querySelector('.sb-say'));
-    var wrap = host.querySelector('.sb-wrap'), svg = host.querySelector('.sb-svg'), gD = svg.querySelector('.sb-dyn');
-    var ctl = host.querySelector('.sb-ctl'), say = host.querySelector('.sb-say'), det = host.querySelector('.sb-det');
-    var range = host.querySelector('#' + id + '-s'), lab = host.querySelector('.sb-sl label'), out = host.querySelector('.sb-out'), playBtn = host.querySelector('.sb-play');
-    var announce = T.announcer(host.querySelector('.sb-live'));
-    function sc(){ return SB.SCENES[st.sid]; }
+  function explore(host, data){
+    var K = window.LevlKit2, id = 'sb' + (++uid);
+    var S = { sid: SB.SORDER[0], form: 'sin', a: 10, d: 20, T: 6, tp: 1.5, tc: 0, last: null, took: false, mode: 'explore', ready: false, ver: 0 };
+    var G = null, LS = null, raf = 0, BOX = [], STATIC = [], STATICEL = [], measC = {}, meas = null;
+    function measTag(host, t){ if(measC[t]) return measC[t]; if(!meas){ meas = el('span', 'tk2-tag'); meas.setAttribute('aria-hidden', 'true'); meas.style.cssText = 'visibility:hidden;left:0;top:0;transform:none;'; host.appendChild(meas); } meas.textContent = t; var r = [meas.offsetWidth || t.length * 7 + 24, meas.offsetHeight || 24]; if(meas.offsetWidth) measC[t] = r; return r; }
+    function tagDown(){ return G && G.vy(S.d + S.a) - G.top < 48; }
+    function sc(){ return SB.SCENES[S.sid]; }
     function tr(){ return SB.truth(sc().s); }
-    function data(){ return SB.sceneData(sc()); }
+    function pts(){ return SB.sceneData(sc()); }
+    function tMax(){ var s = sc(); return s.table ? s.table[s.table.length - 1] : 2 * s.s.T; }
+    function cOf(){ return SB.norm(S.form === 'cos' ? -S.tp : S.T / 4 - S.tp, S.T); }
+    function pOf(){ return { a: S.a, d: S.d, T: S.T, c: cOf(), form: S.form }; }
     function tol(){ return 0.03 * (sc().s.max - sc().s.min) + (sc().table ? 0.06 : 0); }
-    function reset(){ var sl = sc().sl; st.p = { a: sl.a[3], d: sl.d[3], T: sl.T[3], c: sl.c[3], form: st.form }; st.t = 0; }
+    function fitList(){ return SB.fit(pOf(), pts(), tol()); }
+    function reset(sid){
+      var s = SB.SCENES[sid], sl = s.sl;
+      S.sid = sid; S.a = sl.a[3]; S.d = sl.d[3]; S.T = sl.T[3]; S.tp = S.T / 4 - sl.c[3]; S.form = 'sin'; S.tc = 0; S.last = null; S.took = false;
+      while(S.tp < 0) S.tp += S.T;
+    }
+    reset(S.sid);
+
+    /* ---------------------------------------------------- the stage */
+    var stage = el('div', 'sb2');
+    var head = K.head({ purpose: '', how: { label: 'Show me how', onClick: function(){ startTour(); } } });
+    var pickWrap = el('label', 'sb2-pick'), pick = el('select', 'sb2-sel');
+    pickWrap.innerHTML = '<span class="sb2-pick-k">Situation</span>';
+    pick.setAttribute('aria-label', 'Situation');
+    SB.SORDER.forEach(function(k){ var o = document.createElement('option'); o.value = k; o.textContent = SB.SCENES[k].name; pick.appendChild(o); });
+    pickWrap.appendChild(pick);
+    head.el.insertBefore(pickWrap, head.how);
+    stage.appendChild(head.el);
+    var scene = el('div', 'sb2-scene');
+    scene.innerHTML = '<svg class="sb2-bg" aria-hidden="true" xmlns="' + NS + '"><defs></defs><g class="sb2-static"></g></svg>' +
+      '<svg class="sb2-svg" role="img" aria-label="" xmlns="' + NS + '" data-ls-text="keep"><g class="sb2-art"></g><g class="sb2-dyn"></g><g class="sb2-labs"></g></svg>';
+    stage.appendChild(scene);
+    var svgB = scene.querySelector('.sb2-bg'), svg = scene.querySelector('.sb2-svg'), defs = svgB.querySelector('defs'), gS = svgB.querySelector('.sb2-static');
+    var gA = svg.querySelector('.sb2-art'), gD = svg.querySelector('.sb2-dyn'), gL = svg.querySelector('.sb2-labs');
+    var layer = K.layer(scene);
+    var lines = el('div', 'sb2-lines'), cause = K.cause({ label: 'What the change did' });
+    lines.appendChild(cause.el);
+    var acts = el('div', 'sb2-acts');
+    var form = el('div', 'sb2-form');
+    form.setAttribute('role', 'group'); form.setAttribute('aria-label', 'Write the model with');
+    form.innerHTML = '<button type="button" data-f="sin" aria-pressed="true">sin</button><button type="button" data-f="cos" aria-pressed="false">cos</button>';
+    var play = K.player({ min: 0, max: 1, speed: 1 / 8, hold: 0,
+      labels: { play: 'Run the clock', again: 'Run again', pause: 'Pause', next: 'Next quarter cycle', rest: 'To the end' },
+      get: function(){ return S.tc / tMax(); }, set: function(v){ S.tc = v * tMax(); draw(); },
+      stops: function(){ var q = sc().s.T / 4, out = []; for(var t = q; t < tMax() - 1e-9; t += q) out.push(t / tMax()); return out; },
+      onStart: function(){ hideCue(true); tourDid('run'); },
+      onEnd: function(){ say('The clock ran to t = ' + nt(tMax()) + ' ' + sc().tUnit + '.'); } });
+    play.el.classList.add('is-sm');
+    acts.appendChild(form); acts.appendChild(play.el);
+    lines.appendChild(acts);
+    stage.appendChild(lines);
+    var live = el('p', 'sr-only'); live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    var sayT = 0;
+    function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 250); }
 
     /* ---------------------------------------------------- layout */
-    function layout(){
-      var w = wrap.clientWidth || 900, h = wrap.clientHeight || 480, wide = w / Math.max(1, h) > 1.05, H;
-      if(sc().id === 'ferris') return wheelLayout(wide, w, h);
-      if(wide){ H = Math.round(clamp(1000 * h / Math.max(1, w), 470, 760)); return { wide: true, W: 1000, H: H, sx0: 24, sx1: 330, gx0: 400, gx1: 972, top: 100, bot: H - 46, f1: 34, f2: 66, fs: 22 }; }
-      H = Math.round(clamp(400 * h / Math.max(1, w), 560, 900));
-      var sh = Math.round(H * 0.3);
-      return { wide: false, W: 400, H: H, sx0: 20, sx1: 380, sTop: 62, sBot: 62 + sh, gx0: 44, gx1: 386, top: 62 + sh + 26, bot: H - 92, f1: 22, f2: 46, fs: 16 };
+    function geo(W, H){
+      var g = { W: W, H: H }, s = sc(), y0 = s.y[0], y1 = s.y[1];
+      g.wide = W / H >= 1.25 && W >= 640;
+      g.t1 = tMax();
+      if(g.wide){
+        g.top = 30; g.bot = H - 46;
+        g.k = (g.bot - g.top) / (y1 - y0);
+        var need = S.sid === 'ferris' ? 2 * s.s.max * 0 + 2 * (s.s.max - s.s.min) / 2 * g.k + 80 : 0;
+        g.sx0 = 12; g.sx1 = g.sx0 + clamp(Math.max(W * 0.27, need), 170, W * 0.42);
+        g.gx0 = g.sx1 + 64; g.gx1 = W - 24;
+        g.sy = function(v){ return g.bot - (v - y0) * g.k; }; g.vy = g.sy;
+        g.stop = g.top - 18; g.sbot = H - 8;
+      } else {
+        var sh = Math.round(H * 0.38);
+        g.stop = 8; g.sbot = sh; g.sx0 = 8; g.sx1 = W - 8;
+        g.top = sh + 54; g.bot = H - 40; g.gx0 = 52; g.gx1 = W - 18; g.fy = sh + 17;
+        g.k = (g.bot - g.top) / (y1 - y0);
+        g.k2 = (sh - 26) / (y1 - y0);
+        g.sy = function(v){ return sh - 8 - (v - y0) * g.k2; };
+        g.vy = function(v){ return g.bot - (v - y0) * g.k; };
+      }
+      g.gx = function(t){ return g.gx0 + t / g.t1 * (g.gx1 - g.gx0); };
+      g.kx = (g.gx1 - g.gx0) / g.t1;
+      g.minT = Math.max(s.sl.T[0], Math.ceil(48 / g.kx / s.sl.T[2]) * s.sl.T[2]);
+      return g;
     }
-    /* The Ferris wheel always shares the graph's vertical scale: the wheel stands
-       to the left of the h axis, its hub on the true midline and its rim on the
-       highest and lowest seats, so a horizontal dashed line joins the rider's
-       cabin to the point it draws on the graph. The plot is only as tall as lets
-       the wheel take about 40% of the width (a phone gets a short, wide-enough graph). */
-    function wheelLayout(wide, w, h){
-      var y = sc().y, k = 2 * tr().A / (y[1] - y[0]), W = wide ? 1000 : 400;
-      var top = wide ? 100 : 74, dMax = wide ? 440 : 156, H0 = wide ? Math.round(clamp(1000 * h / Math.max(1, w), 470, 760)) : Math.round(clamp(400 * h / Math.max(1, w), 420, 900));
-      var P = (H0 - (wide ? 46 : 64)) - top, D = Math.min(P * k, dMax);
-      P = D / k;
-      var bot = Math.round(top + P), sx0 = wide ? 22 : 6, sx1 = sx0 + D + (wide ? 16 : 6);
-      return { wide: wide, wheel: true, W: W, H: bot + (wide ? 46 : 64), sx0: sx0, sx1: sx1, gx0: sx1 + (wide ? 44 : 30), gx1: W - (wide ? 28 : 12), top: top, bot: bot, f1: wide ? 34 : 22, f2: wide ? 66 : 46, fs: wide ? 22 : 16 };
+
+    /* ---------------------------------------------------- the static picture: the panel and the graph paper */
+    function drawStatic(){
+      var g = G, s = sc(), o = [], y0 = s.y[0], y1 = s.y[1];
+      defs.innerHTML = '<linearGradient id="' + id + '-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sb2s-k0"/><stop offset="1" class="sb2s-k1"/></linearGradient>' +
+        '<filter id="' + id + '-sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".2"/></filter>' +
+        '<linearGradient id="' + id + '-wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sb2s-w0"/><stop offset="1" class="sb2s-w1"/></linearGradient>' +
+        '<linearGradient id="' + id + '-brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="sb2s-b0"/><stop offset=".45" class="sb2s-b1"/><stop offset="1" class="sb2s-b2"/></linearGradient>';
+      o.push('<rect class="sb2-wall" x="0" y="0" width="' + g.W + '" height="' + g.H + '"/>');
+      o.push('<rect class="sb2-panel" x="' + r1(g.sx0) + '" y="' + r1(g.stop) + '" width="' + r1(g.sx1 - g.sx0) + '" height="' + r1(g.sbot - g.stop) + '" rx="10" fill="url(#' + id + '-sky)"/>');
+      var pT = g.top - 22, pB = g.bot + 40;
+      o.push('<g filter="url(#' + id + '-sh)"><rect class="sb2-paper" x="' + r1(g.gx0 - 52) + '" y="' + r1(pT) + '" width="' + r1(g.gx1 - g.gx0 + 66) + '" height="' + r1(pB - pT) + '" rx="6"/></g>');
+      var ys = niceStep(y1 - y0, g.wide ? 7 : 5), xs = niceStep(g.t1, g.wide ? 8 : 5);
+      for(var v = Math.ceil(y0 / ys) * ys; v <= y1 + 1e-9; v += ys){ o.push('<line class="sb2-grid" x1="' + r1(g.gx0) + '" y1="' + r1(g.vy(v)) + '" x2="' + r1(g.gx1) + '" y2="' + r1(g.vy(v)) + '"/>', txt(g.gx0 - 8, g.vy(v) + 4.5, nt(v), 'sb2-tk', 'end')); }
+      for(var t = 0; t <= g.t1 + 1e-9; t += xs){ o.push('<line class="sb2-grid" x1="' + r1(g.gx(t)) + '" y1="' + r1(g.top) + '" x2="' + r1(g.gx(t)) + '" y2="' + r1(g.bot) + '"/>', txt(g.gx(t), g.bot + 18, nt(t), 'sb2-tk')); }
+      o.push('<line class="sb2-axis" x1="' + r1(g.gx0) + '" y1="' + r1(g.bot) + '" x2="' + r1(g.gx1 + 6) + '" y2="' + r1(g.bot) + '"/><line class="sb2-axis" x1="' + r1(g.gx0) + '" y1="' + r1(g.top - 6) + '" x2="' + r1(g.gx0) + '" y2="' + r1(g.bot) + '"/>');
+      o.push(txt(g.gx1 + 4, g.bot + 34, 't (' + s.tUnit + ')', 'sb2-axl', 'end'), txt(g.gx0 - 46, g.top - 10, s.yName + ' (' + s.yUnit + ')', 'sb2-axl', 'start'));
+      gS.innerHTML = o.join('');
+      STATIC = [];
+      o.forEach(function(sv){ var m = /^<text x="([\d.-]+)" y="([\d.-]+)" class="[^"]*" text-anchor="(\w+)"[^>]*>([^<]*)</.exec(sv); if(!m) return;
+        var x = +m[1], y = +m[2], w = wOf(m[4], 13), x0 = m[3] === 'start' ? x : m[3] === 'end' ? x - w : x - w / 2; STATIC.push([x0, y - 13, x0 + w, y + 3]); });
+      var tels = gS.querySelectorAll('text'); STATICEL = STATIC.map(function(b, i){ return { b: b, e: tels[i] }; }).filter(function(q){ return q.e; });
+      svgB.setAttribute('viewBox', '0 0 ' + g.W + ' ' + g.H); svg.setAttribute('viewBox', '0 0 ' + g.W + ' ' + g.H);
+      svg.setAttribute('aria-label', s.name + ' beside the graph of ' + s.yWord + ' against time, with the measured values as points and your model as a green curve');
     }
-    function win(){ return 2 * sc().s.T; }
-    function gx(t){ return L.gx0 + t / win() * (L.gx1 - L.gx0); }
-    function gy(v){ var y = sc().y; return L.bot - (v - y[0]) / (y[1] - y[0]) * (L.bot - L.top); }
-    function iy(py){ var y = sc().y; return y[0] + (L.bot - py) / (L.bot - L.top) * (y[1] - y[0]); }
-    function it(px){ return (px - L.gx0) / (L.gx1 - L.gx0) * win(); }
-    /* The scene shares the graph's vertical scale (then a dashed line links the
-       scene to the graph); on a phone the stacked scenes get their own scale. */
-    function shared(){ return !!L.wheel || (L.wide && sc().id !== 'ferris'); }
-    function syScene(v){
-      var y = sc().y;
-      if(shared()) return gy(v);
-      var top = L.wide ? L.top : L.sTop, bot = L.wide ? L.bot : L.sBot - (sc().id === 'temp' ? 34 : 8), /* a phone's thermometer keeps its bulb above the graph */ h = bot - top - (L.wide ? 0 : 8);
-      return bot - (v - y[0]) / (y[1] - y[0]) * h;
+
+    /* ---------------------------------------------------- labels that keep apart (as in the unit circle) */
+    function hits(b){ return BOX.some(function(c){ return !(b[2] + 6 <= c[0] || c[2] + 6 <= b[0] || b[3] + 6 <= c[1] || c[3] + 6 <= b[1]); }); }
+    function inside(b){ return b[0] >= 3 && b[1] >= 3 && b[2] <= G.W - 3 && b[3] <= G.H - 3; }
+    function wOf(s, fs){ return String(s).length * fs * 0.62 + 4; }
+    function lab(o, s, cls, cands, fs, pill, must, inner){
+      var w = wOf(s, fs) + (pill ? 14 : 0), h = fs + (pill ? 9 : 4), pick = null;
+      for(var i = 0; i < cands.length && !pick; i++){
+        var c = cands[i], x0 = c[2] === 'start' ? c[0] : c[2] === 'end' ? c[0] - w : c[0] - w / 2, b = [x0, c[1] - h / 2, x0 + w, c[1] + h / 2];
+        if(inside(b) && !hits(b)) pick = b;
+      }
+      if(!pick && must){ var c0 = cands[0];
+        for(var rr = 14; rr <= 230 && !pick; rr += 12) for(var k = 0; k < 16 && !pick; k++){ var xa = c0[0] + rr * Math.cos(k * PI / 8), ya = c0[1] + rr * Math.sin(k * PI / 8), xb = c0[2] === 'start' ? xa : c0[2] === 'end' ? xa - w : xa - w / 2, bb = [xb, ya - h / 2, xb + w, ya + h / 2]; if(inside(bb) && !hits(bb)) pick = bb; } }
+      if(!pick){ if(!must) return null; var x1 = clamp(cands[0][0] - w / 2, 3, G.W - 3 - w), y1 = clamp(cands[0][1] - h / 2, 3, G.H - 3 - h); pick = [x1, y1, x1 + w, y1 + h]; }
+      BOX.push(pick);
+      o.push('<g class="sb2-lab ' + cls + '">' + (pill ? '<rect x="' + r1(pick[0]) + '" y="' + r1(pick[1]) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + r1(h / 2) + '"/>' : '') +
+        '<text x="' + r1((pick[0] + pick[2]) / 2) + '" y="' + r1((pick[1] + pick[3]) / 2 + fs * 0.36) + '" class="sb2-lt" text-anchor="middle">' + (inner || esc(s)) + '</text></g>');
+      return pick;
     }
-    /* ---------------------------------------------------- handles */
-    var HANDLES = [['pk', 'Peak of your curve: up and down sets the amplitude, left and right the shift', 'sb-h-a'], ['md', 'Midline: up and down sets d', 'sb-h-d'], ['pr', 'Next peak: left and right sets the period', 'sb-h-T']];
-    var hs = {};
-    HANDLES.forEach(function(h){
-      var g = document.createElementNS(NS, 'g');
-      g.setAttribute('class', 'sb-handle ' + h[2]); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'slider'); g.setAttribute('aria-label', h[1]);
-      g.innerHTML = '<circle class="sb-halo" r="20"></circle><circle class="sb-hdot" r="9"></circle>';
-      g.setAttribute('data-h', h[0]);
-      svg.appendChild(g); hs[h[0]] = g;
+
+    /* ---------------------------------------------------- the scene at the clock's time */
+    function art(t){
+      var g = G, s = sc(), st = s.s, Tr = tr(), v = Tr.f(t), o = [], x0 = g.sx0, x1 = g.sx1, xm = (x0 + x1) / 2, sy = g.sy, mk = [], kk = g.wide ? g.k : g.k2, at = null;
+      var tick = function(x, y, label, anchor){ mk.push(txt(x, y, label, 'sb2-mk', anchor || 'start')); };
+      if(S.sid === 'ferris'){
+        var base = sy(0), cy = sy(Tr.D), R = Tr.A * kk, phi = Tr.b * (t - Tr.tUp);
+        o.push('<rect class="sb2-grass" x="' + r1(x0) + '" y="' + r1(base) + '" width="' + r1(x1 - x0) + '" height="' + r1(Math.max(0, g.sbot - base)) + '"/>');
+        o.push('<path class="sb2-leg" d="M' + r1(xm - R * 0.7) + ' ' + r1(base) + ' L' + r1(xm) + ' ' + r1(cy) + ' L' + r1(xm + R * 0.7) + ' ' + r1(base) + '"/>');
+        o.push('<rect class="sb2-plat" x="' + r1(xm - 30) + '" y="' + r1(sy(st.min) + 10) + '" width="60" height="' + r1(Math.max(2, base - sy(st.min) - 10)) + '"/>');
+        var sp = '';
+        for(var i = 0; i < 16; i++){ var a = phi + i * PI / 8; sp += 'M' + r1(xm) + ' ' + r1(cy) + ' L' + r1(xm + R * Math.cos(a)) + ' ' + r1(cy - R * Math.sin(a)) + ' '; }
+        o.push('<path class="sb2-spoke" d="' + sp + '"/><circle class="sb2-rim" cx="' + r1(xm) + '" cy="' + r1(cy) + '" r="' + r1(R) + '"/><circle class="sb2-rim2" cx="' + r1(xm) + '" cy="' + r1(cy) + '" r="' + r1(R * 0.94) + '"/>');
+        for(var j = 7; j >= 0; j--){ var aj = phi + j * PI / 4, ex = xm + R * Math.cos(aj), ey = cy - R * Math.sin(aj);
+          o.push('<line class="sb2-hang" x1="' + r1(ex) + '" y1="' + r1(ey) + '" x2="' + r1(ex) + '" y2="' + r1(ey + 6) + '"/><rect class="sb2-cab' + (j ? '' : ' is-me') + '" x="' + r1(ex - 9) + '" y="' + r1(ey + 5) + '" width="18" height="14" rx="4"/>');
+          if(!j){ o.push('<circle class="sb2-head" cx="' + r1(ex) + '" cy="' + r1(ey + 9) + '" r="3.2"/>'); at = [ex, ey]; } }
+        o.push('<circle class="sb2-hub" cx="' + r1(xm) + '" cy="' + r1(cy) + '" r="6"/>');
+        o.push('<circle class="sb2-seat" cx="' + r1(at[0]) + '" cy="' + r1(at[1]) + '" r="4.5"/>');
+        // a height pole at the left of the panel
+        var px = x0 + 14; o.push('<line class="sb2-pole" x1="' + px + '" y1="' + r1(base) + '" x2="' + px + '" y2="' + r1(sy(s.y[1])) + '"/>');
+        for(var hv = 0; hv <= s.y[1]; hv += 10){ o.push('<line class="sb2-pk" x1="' + px + '" y1="' + r1(sy(hv)) + '" x2="' + (px + 6) + '" y2="' + r1(sy(hv)) + '"/>'); tick(px + 9, sy(hv) + 4, hv + ' m'); }
+      } else if(S.sid === 'tide'){
+        var bed = sy(0), wy = sy(v), wx0 = x0 + 46;
+        o.push('<rect class="sb2-sand" x="' + r1(x0) + '" y="' + r1(bed) + '" width="' + r1(x1 - x0) + '" height="' + r1(Math.max(0, g.sbot - bed)) + '"/>');
+        var d = 'M' + r1(wx0) + ' ' + r1(bed) + ' L' + r1(wx0) + ' ' + r1(wy);
+        for(var q = 0; q <= 30; q++){ var xx = wx0 + (x1 - wx0) * q / 30; d += ' L' + r1(xx) + ' ' + r1(wy + 2.2 * Math.sin(q * 1.1 + t * 3)); }
+        o.push('<path d="' + d + ' L' + r1(x1) + ' ' + r1(bed) + ' Z" fill="url(#' + id + '-wat)" class="sb2-water"/>');
+        // the harbour wall of stone blocks, with a depth gauge painted on it
+        o.push('<rect class="sb2-wallst" x="' + r1(x0) + '" y="' + r1(sy(s.y[1])) + '" width="46" height="' + r1(bed - sy(s.y[1]) + 4) + '"/>');
+        var bh = Math.max(12, kk * 1.2), row = 0;
+        for(var yb = bed; yb > sy(s.y[1]); yb -= bh, row++) o.push('<line class="sb2-joint" x1="' + r1(x0) + '" y1="' + r1(yb) + '" x2="' + r1(x0 + 46) + '" y2="' + r1(yb) + '"/><line class="sb2-joint" x1="' + r1(x0 + (row % 2 ? 15 : 31)) + '" y1="' + r1(yb) + '" x2="' + r1(x0 + (row % 2 ? 15 : 31)) + '" y2="' + r1(yb - bh) + '"/>');
+        for(var dv = 0; dv <= s.y[1]; dv += 2){ o.push('<line class="sb2-pk is-paint" x1="' + r1(x0 + 34) + '" y1="' + r1(sy(dv)) + '" x2="' + r1(x0 + 46) + '" y2="' + r1(sy(dv)) + '"/>'); tick(x0 + 31, sy(dv) + 4, dv + ' ft', 'end'); }
+        var bx = clamp(xm + 24, wx0 + 40, x1 - 40), ry = Math.max(sy(s.y[1]) + 10, wy - 34);
+        o.push('<path class="sb2-boat" d="M' + r1(bx - 30) + ' ' + r1(wy - 7) + ' L' + r1(bx + 30) + ' ' + r1(wy - 7) + ' L' + r1(bx + 21) + ' ' + r1(wy + 5) + ' L' + r1(bx - 21) + ' ' + r1(wy + 5) + ' Z"/><line class="sb2-mast" x1="' + r1(bx) + '" y1="' + r1(wy - 7) + '" x2="' + r1(bx) + '" y2="' + r1(wy - 40) + '"/><path class="sb2-sail" d="M' + r1(bx + 2) + ' ' + r1(wy - 38) + ' L' + r1(bx + 22) + ' ' + r1(wy - 11) + ' L' + r1(bx + 2) + ' ' + r1(wy - 11) + ' Z"/>');
+        o.push('<path class="sb2-rope" d="M' + r1(x0 + 46) + ' ' + r1(ry) + ' Q' + r1((x0 + 46 + bx - 30) / 2) + ' ' + r1(wy + 4) + ' ' + r1(bx - 28) + ' ' + r1(wy - 6) + '"/>');
+        o.push('<circle class="sb2-seat" cx="' + r1(wx0 + 6) + '" cy="' + r1(wy) + '" r="4.5"/>'); at = [wx0 + 6, wy];
+      } else if(S.sid === 'spring'){
+        var top = g.stop + 14, my = sy(v), hh = Math.max(16, Math.min(28, 4 * kk)), fl = sy(0);
+        o.push('<rect class="sb2-beam" x="' + r1(xm - 70) + '" y="' + r1(top - 10) + '" width="140" height="12" rx="2"/>');
+        o.push('<rect class="sb2-floor" x="' + r1(x0) + '" y="' + r1(fl) + '" width="' + r1(x1 - x0) + '" height="' + r1(Math.max(0, g.sbot - fl)) + '"/>');
+        var s0 = top + 2, s1 = Math.max(top + 8, my - hh / 2 - 4), n = 18, zz = 'M' + r1(xm) + ' ' + r1(s0);
+        for(var z = 1; z < n; z++) zz += ' L' + r1(xm + (z % 2 ? 13 : -13)) + ' ' + r1(s0 + (s1 - s0) * z / n);
+        zz += ' L' + r1(xm) + ' ' + r1(s1);
+        o.push('<path class="sb2-coil-s" d="' + zz + '"/><path class="sb2-coil" d="' + zz + '"/><line class="sb2-hang" x1="' + r1(xm) + '" y1="' + r1(s1) + '" x2="' + r1(xm) + '" y2="' + r1(my - hh / 2) + '"/>');
+        o.push('<rect x="' + r1(xm - 22) + '" y="' + r1(my - hh / 2) + '" width="44" height="' + r1(hh) + '" rx="5" fill="url(#' + id + '-brass)" class="sb2-mass"/>');
+        o.push('<circle class="sb2-seat" cx="' + r1(xm + 26) + '" cy="' + r1(my) + '" r="4.5"/>'); at = [xm + 26, my];
+        var rx = x0 + 14; o.push('<rect class="sb2-ruler" x="' + rx + '" y="' + r1(sy(s.y[1])) + '" width="14" height="' + r1(fl - sy(s.y[1])) + '"/>');
+        for(var cv = 0; cv <= s.y[1]; cv += 5){ o.push('<line class="sb2-pk" x1="' + (rx + 14) + '" y1="' + r1(sy(cv)) + '" x2="' + (rx + (cv % 10 ? 8 : 4)) + '" y2="' + r1(sy(cv)) + '"/>'); if(cv % 10 === 0) tick(rx + 18, sy(cv) + 4, cv + ' cm'); }
+      } else {
+        var hr = ((t % 24) + 24) % 24, day = hr >= 6 && hr < 18, ang = PI * ((hr - 6) / 12), cx0 = xm + 26;
+        o.push('<rect class="sb2-night" x="' + r1(x0) + '" y="' + r1(g.stop) + '" width="' + r1(x1 - x0) + '" height="' + r1(g.sbot - g.stop) + '" rx="10" opacity="' + (day ? 0 : 0.55) + '"/>');
+        // the sun's path is an arc as tall as the panel allows (at 2 pm it is still high), not a circle squashed to the width
+        var arcR = (x1 - x0) * 0.36, arcH = Math.max(arcR, (g.sbot - g.stop) * 0.72), sx = cx0 - arcR * Math.cos(day ? ang : ang - PI), syy = g.sbot - 14 - arcH * Math.abs(Math.sin(day ? ang : ang - PI));
+        o.push(day ? '<circle class="sb2-sun" cx="' + r1(sx) + '" cy="' + r1(syy) + '" r="11"/>' : '<circle class="sb2-moon" cx="' + r1(sx) + '" cy="' + r1(syy) + '" r="9"/>');
+        var tx = x0 + 34, ty0 = sy(s.y[0]), ty1 = sy(s.y[1]), ly = sy(v);
+        o.push('<rect class="sb2-tube" x="' + r1(tx - 9) + '" y="' + r1(ty1 - 6) + '" width="18" height="' + r1(ty0 - ty1 + 10) + '" rx="9"/>');
+        o.push('<rect class="sb2-fluid" x="' + r1(tx - 4.5) + '" y="' + r1(ly) + '" width="9" height="' + r1(ty0 - ly + 10) + '" rx="4"/><circle class="sb2-bulb" cx="' + r1(tx) + '" cy="' + r1(ty0 + 12) + '" r="13"/>');
+        for(var tv = Math.ceil(s.y[0] / 4) * 4; tv <= s.y[1]; tv += 4){ o.push('<line class="sb2-pk" x1="' + r1(tx + 10) + '" y1="' + r1(sy(tv)) + '" x2="' + r1(tx + 17) + '" y2="' + r1(sy(tv)) + '"/>'); tick(tx + 20, sy(tv) + 4, tv + '°'); }
+        o.push('<circle class="sb2-seat" cx="' + r1(tx) + '" cy="' + r1(ly) + '" r="4.5"/>'); at = [tx, ly];
+        // the clock shows minutes, so it reads the cursor's time (t = 14.4 is 14:24)
+        var mins = Math.round(hr * 60) % 1440, hh2 = Math.floor(mins / 60), mm2 = mins % 60;
+        mk.push(txt(x1 - 10, g.stop + 18, (hh2 < 10 ? '0' : '') + hh2 + ':' + (mm2 < 10 ? '0' : '') + mm2, 'sb2-clock', 'end'));
+      }
+      return { svg: o.join('') + mk.join(''), at: at, marks: mk };
+    }
+
+    /* ---------------------------------------------------- the knobs on the graph */
+    var sl = function(k){ return sc().sl[k]; };
+    function inWin(){ var t1 = G.t1; S.T = clamp(S.T, G.minT, Math.max(G.minT, t1)); S.tp = clamp(S.tp, 0, Math.max(0, t1 - S.T)); }
+    function cap(){ var s = sc(); S.a = clamp(S.a, sl('a')[2], s.y[1] - s.y[0]); S.d = clamp(S.d, s.y[0], s.y[1] - S.a); }
+    var pk = K.handle(layer, { key: 'apprecalc-sinusoid-builder-fit', chip: true,
+      label: 'Peak of your curve: drag it. Up and down sets how far a peak rises above the midline (the amplitude a); sideways sets when the peak comes (the shift). Arrow keys move it.',
+      value: 0, step: 1,
+      at: function(){ return G ? [G.gx(S.tp), G.vy(S.d + S.a)] : null; },
+      pick: function(x, y){
+        var s = sc(), h = s.y[0] + (G.bot - y) / G.k;
+        S.a = snapTo(clamp(h, S.d + sl('a')[2], s.y[1]) - S.d, sl('a')[2]); S.tp = snapTo((x - G.gx0) / G.kx, sl('c')[2]); inWin(); cap(); S.last = 'pk';
+        return ++S.ver;
+      },
+      keys: function(v, k, shift){
+        var st = shift ? 4 : 1;
+        if(k === 'ArrowUp') S.a += sl('a')[2] * st; else if(k === 'ArrowDown') S.a -= sl('a')[2] * st;
+        else if(k === 'ArrowRight') S.tp += sl('c')[2] * st; else if(k === 'ArrowLeft') S.tp -= sl('c')[2] * st; else return null;
+        inWin(); cap(); S.last = 'pk'; return ++S.ver;
+      },
+      valuetext: function(){ return 'Peak at t = ' + nt(S.tp) + ', ' + sc().yName + ' = ' + nt(S.d + S.a) + ': amplitude ' + nt(S.a) + '. ' + fitWords(); },
+      tag: function(){ return 'peak (' + nt(S.tp) + ', ' + nt(S.d + S.a) + ')'; },
+      tagSide: function(){ return tagDown() ? 'down' : 'up'; },
+      bounds: function(){ return G ? [G.gx0 - 40, 0, G.gx1 + 14, G.H] : null; },
+      onStart: function(){ touched('pk'); }, onInput: changed, onEnd: function(){ say(fitWords()); }
     });
-    function step(k){ return sc().sl[k][2]; }
-    function setP(k, v, quiet){
-      var sl = sc().sl[k];
-      v = clamp(Math.round((v - sl[0]) / sl[2]) * sl[2] + sl[0], sl[0], sl[1]);
-      st.p[k] = +v.toFixed(6);
-      if(!st.touched){ st.touched = true; cue.done(); }
-      draw();
-      if(!quiet) announce(srText());
+    var nx = K.handle(layer, { key: 'apprecalc-sinusoid-builder-next', quiet: true, chip: false,
+      label: 'Next peak: drag it sideways to set the period, the time for one full cycle. Arrow keys move it.',
+      value: 0, step: 1,
+      at: function(){ return G ? [G.gx(S.tp + S.T), G.vy(S.d + S.a)] : null; },
+      pick: function(x){ S.T = snapTo((x - G.gx0) / G.kx - S.tp, sl('T')[2]); inWin(); S.last = 'nx'; return ++S.ver; },
+      keys: function(v, k, shift){ var st = shift ? 4 : 1; if(k === 'ArrowRight' || k === 'ArrowUp') S.T += sl('T')[2] * st; else if(k === 'ArrowLeft' || k === 'ArrowDown') S.T -= sl('T')[2] * st; else return null; inWin(); S.last = 'nx'; return ++S.ver; },
+      valuetext: function(){ return 'Next peak at t = ' + nt(S.tp + S.T) + ': period ' + nt(S.T) + ' ' + sc().tUnit + '. ' + fitWords(); },
+      onStart: function(){ touched('nx'); }, onInput: changed, onEnd: function(){ say(fitWords()); }
+    });
+    var md = K.handle(layer, { key: 'apprecalc-sinusoid-builder-mid', quiet: true, chip: false,
+      label: 'Midline: drag it up or down to set d, halfway between the highest and lowest values. Arrow keys move it.',
+      value: 0, step: 1,
+      at: function(){ return G ? [G.gx(midT()), G.vy(S.d)] : null; },
+      pick: function(x, y){ var s = sc(); S.d = snapTo(s.y[0] + (G.bot - y) / G.k, sl('d')[2]); cap(); S.last = 'md'; return ++S.ver; },
+      keys: function(v, k, shift){ var st = shift ? 4 : 1; if(k === 'ArrowUp' || k === 'ArrowRight') S.d += sl('d')[2] * st; else if(k === 'ArrowDown' || k === 'ArrowLeft') S.d -= sl('d')[2] * st; else return null; cap(); S.last = 'md'; return ++S.ver; },
+      valuetext: function(){ return 'Midline ' + sc().yName + ' = ' + nt(S.d) + '. ' + fitWords(); },
+      onStart: function(){ touched('md'); }, onInput: changed, onEnd: function(){ say(fitWords()); }
+    });
+    pk.el.classList.add('sb2-pk-h'); nx.el.classList.add('sb2-nx-h'); md.el.classList.add('sb2-md-h');
+    /* the midline knob sits on the midline halfway between the two peaks (under the trough) */
+    function midT(){
+      // under the trough when there is room; else the nearest spot on the midline at least 52 px from both peaks
+      if(!G) return S.tp + S.T / 2;
+      var yP = G.vy(S.d + S.a), yM = G.vy(S.d), far = function(t){ var x = G.gx(t); return t >= 0 && t <= G.t1 && Math.hypot(x - G.gx(S.tp), yM - yP) >= 52 && Math.hypot(x - G.gx(S.tp + S.T), yM - yP) >= 52; };
+      var c = [S.tp + S.T / 2, S.tp + 1.5 * S.T, S.tp - S.T / 2, S.tp + 2.5 * S.T];
+      for(var i = 0; i < c.length; i++) if(far(c[i])) return c[i];
+      for(var k = 0; k <= 40; k++){ var t = S.tp + S.T + (k + 1) * 52 / G.kx; if(far(t)) return t; t = S.tp - (k + 1) * 52 / G.kx; if(far(t)) return t; }
+      return S.tp + S.T / 2;
     }
-    /* the first peak of the student's curve at or after t = 0 */
-    function peak1(){ var p = st.p, base = p.form === 'cos' ? -p.c : -p.c + p.T / 4; return base - Math.floor(base / p.T) * p.T; }
+    function fitWords(){ var f = fitList(), n = f.filter(Boolean).length; return n + ' of ' + f.length + ' points on your curve.'; }
+    function touched(w){ hideCue(true); tourDid(w); if(play.playing()) play.stop(); }
+    function placeAll(){ pk.place(); nx.place(); md.place(); }
+    function changed(){ S.took = false; placeAll(); draw(); }
 
     /* ---------------------------------------------------- draw */
+    function formulaParts(){
+      var p = pOf(), b = SB.piText(TAU / p.T), c = p.c, cs = Math.abs(c) < 1e-9 ? '' : c > 0 ? ' + ' + nt(c) : ' − ' + nt(-c);
+      return [{ t: sc().yName + '(t) = ', r: 'ink' }, { t: nt(p.a), r: 'a' }, { t: ' ' + p.form + '(', r: 'ink' }, { t: b, r: 'T' }, { t: cs ? '(t' : ' t', r: 'ink' }, { t: cs, r: 'c' }, { t: cs ? '))' : ')', r: 'ink' }, { t: ' + ', r: 'ink' }, { t: nt(p.d), r: 'd' }];
+    }
+    function formulaText(){ return formulaParts().map(function(x){ return x.t; }).join(''); }
     function draw(){
-      if(!L){ L = layout(); svg.setAttribute('viewBox', '0 0 ' + L.W + ' ' + L.H); svg.classList.toggle('is-tall', !L.wide); svg.classList.toggle('is-wheel', !!L.wheel); }
-      var S = sc(), TR = tr(), p = st.p, f = SB.model(p), o = [], dpts = data(), ok = SB.fit(p, dpts, tol()), y = S.y;
-      // scene
-      var art = sceneArt(S, { x0: L.sx0, x1: L.sx1, sy: syScene, val: TR.f(st.t), tr: TR, t: st.t, p: p, share: shared(), clip: clipId, top: L.top, bot: L.bot });
-      o.push('<defs><clipPath id="' + clipId + '"><rect x="' + (L.sx0 - 4) + '" y="' + (L.top - 4) + '" width="' + (L.sx1 - L.sx0 + 8) + '" height="' + (L.bot - L.top + 8) + '"/></clipPath></defs>');
-      o.push('<g class="sb-scene">' + art.svg + '</g>');
-      // graph grid
-      var ys = niceStep(y[1] - y[0], L.wide ? 6 : 5), xs = S.s.T / 4;
-      while((L.gx1 - L.gx0) / (win() / xs) < (L.wide ? 52 : 40)) xs *= 2;
-      for(var v = Math.ceil(y[0] / ys) * ys; v <= y[1] + 1e-9; v += ys) o.push('<line class="sb-grid" x1="' + L.gx0 + '" y1="' + r1(gy(v)) + '" x2="' + L.gx1 + '" y2="' + r1(gy(v)) + '"/>', txt(L.gx0 - 7, gy(v) + 5, nt(v), 'sb-tk', 'end'));
-      for(var t = 0; t <= win() + 1e-9; t += xs) o.push('<line class="sb-grid" x1="' + r1(gx(t)) + '" y1="' + L.top + '" x2="' + r1(gx(t)) + '" y2="' + L.bot + '"/>', txt(gx(t), L.bot + 20, nt(t), 'sb-tk'));
-      o.push('<line class="sb-axis" x1="' + L.gx0 + '" y1="' + L.bot + '" x2="' + L.gx1 + '" y2="' + L.bot + '"/><line class="sb-axis" x1="' + L.gx0 + '" y1="' + L.top + '" x2="' + L.gx0 + '" y2="' + L.bot + '"/>');
-      o.push(txt(L.gx1, L.bot + 38, S.tName + ' (' + S.tUnit + ')', 'sb-axl', 'end'), txt(L.gx0 + 6, L.top - 8, S.yName + ' (' + S.yUnit + ')', 'sb-axl', 'start'));
-      // the student's midline, amplitude and period
-      var pk = peak1(), pk2 = pk + p.T, mid = gy(p.d), labs = [];   // labels go on top of the curve (pass 3)
-      o.push('<line class="sb-midline" x1="' + L.gx0 + '" y1="' + r1(mid) + '" x2="' + L.gx1 + '" y2="' + r1(mid) + '"/>');
-      labs.push(txt(L.gx1 - 4, mid + 20 > L.bot - 2 ? Math.min(mid, L.bot) - 8 : mid + 20, 'y = ' + nt(p.d), 'sb-lab sb-c-d', 'end'));   // above the line when the line is on the t-axis
-      // the curve, clipped to the plot
-      var d = '', on = false;
-      for(var i = 0; i <= 320; i++){ var tt = win() * i / 320, vv = f(tt); var py = gy(vv); if(py < L.top - 30 || py > L.bot + 30){ on = false; continue; } d += (on ? 'L' : 'M') + r1(gx(tt)) + ' ' + r1(py); on = true; }
-      if(st.t > 0){
-        // what the scene has drawn so far: its true value from t = 0 to now
-        var tdz = '';
-        for(var j = 0; j <= 240; j++){ var tj = st.t * j / 240; tdz += (j ? 'L' : 'M') + r1(gx(tj)) + ' ' + r1(gy(TR.f(tj))); }
-        o.push('<path class="sb-trace" d="' + tdz + '"/>');
-      }
-      o.push('<path class="sb-curve" d="' + d + '"/>');
-      // a model slid below the graph's window (a temperature midline of 0 on a 6 to 30 scale) keeps its marks off the axis numbers
-      var inWin = mid <= L.bot + 1;
-      if(pk <= win() && inWin){
-        o.push('<line class="sb-amp" x1="' + r1(gx(pk)) + '" y1="' + r1(mid) + '" x2="' + r1(gx(pk)) + '" y2="' + r1(gy(p.d + p.a)) + '"/>');
-        var left = gx(pk) - L.gx0 > 70; labs.push(txt(gx(pk) + (left ? -10 : 26), (mid + gy(p.d + p.a)) / 2 + 5, 'a = ' + nt(p.a), 'sb-lab sb-c-a', left ? 'end' : 'start'));
-      }
-      var by = Math.max(L.top - 2, gy(p.d + p.a) - 16), px0 = gx(pk), px1 = gx(Math.min(pk2, win()));
-      if(pk2 <= win() + 1e-9 && gy(p.d + p.a) <= L.bot){
-        o.push('<path class="sb-per" d="M' + r1(px0) + ' ' + r1(by + 6) + ' V' + r1(by) + ' H' + r1(px1) + ' V' + r1(by + 6) + '"/>');
-        labs.push(txt((px0 + px1) / 2, by - 6, 'period ' + nt(p.T), 'sb-lab sb-c-T'));
-      }
-      // where a cycle starts: t = −c (rising midline crossing for sin, peak for cos)
-      var s0 = -p.c; s0 = s0 - Math.floor(s0 / p.T) * p.T;
-      if(s0 <= win() && inWin){
-        var sY = p.form === 'cos' ? gy(p.d + p.a) : mid;
-        o.push('<path class="sb-shift" d="M' + r1(gx(s0)) + ' ' + r1(sY + 4) + ' l-7 12 h14 z"/>'); labs.push(txt(gx(s0) + (gx(s0) - L.gx0 < 30 ? 3 : 0), sY + 32, 't = ' + nt(s0), 'sb-lab sb-c-c', gx(s0) - L.gx0 < 30 ? 'start' : L.gx1 - gx(s0) < 30 ? 'end' : 'middle'));   // beside the axis, clear of its tick numbers
-      }
-      // data points: green once the curve passes through
-      dpts.forEach(function(q, k){
-        if(q.t > win() + 1e-9) return;
-        o.push('<circle class="sb-pt' + (ok[k] ? ' is-ok' : '') + '" cx="' + r1(gx(q.t)) + '" cy="' + r1(gy(q.y)) + '" r="' + (ok[k] ? 7 : 6.5) + '"/>');
-      });
-      // time cursor and the scene's value now
-      var tc = gx(st.t), now = TR.f(st.t);
-      o.push('<line class="sb-cur" x1="' + r1(tc) + '" y1="' + L.top + '" x2="' + r1(tc) + '" y2="' + L.bot + '"/>');
-      o.push('<circle class="sb-now" cx="' + r1(tc) + '" cy="' + r1(gy(now)) + '" r="6"/>');
-      if(shared()) o.push('<line class="sb-link" x1="' + r1(art.mx) + '" y1="' + r1(art.my) + '" x2="' + r1(tc) + '" y2="' + r1(gy(now)) + '"/>');
-      o.push(labs.join(''));
-      // the formula, colored part by part, and the period line
-      var b = TAU / p.T, bT = SB.piText(b), cT = p.c === 0 ? '' : ' ' + (p.c > 0 ? '+ ' : '− ') + nt(Math.abs(p.c));
-      var fx = L.wide ? L.gx0 : L.W / 2, an = L.wide ? 'start' : 'middle';
-      o.push(txt(fx, L.f1, '<tspan class="sb-c-y">' + S.yName + '(t) = </tspan><tspan class="sb-c-a">' + nt(p.a) + '</tspan> ' + p.form + '(<tspan class="sb-c-T">' + esc(bT) + '</tspan>(t<tspan class="sb-c-c">' + esc(cT) + '</tspan>)) <tspan class="sb-c-d">+ ' + nt(p.d) + '</tspan>', 'sb-formula', an));
-      // pass 2: the period, b and frequency line moved off the picture into Key points & form
-      var perl = det && det.querySelector('.sb-perline'); if(perl) perl.textContent = 'Period ' + nt(p.T) + ' ' + S.tUnit + ', so b = 2π/' + nt(p.T) + ' = ' + bT + ' and the frequency is ' + SB.n(1 / p.T) + ' per ' + S.tUnit + '.';
+      if(!G) return;
+      var g = G, s = sc(), p = pOf(), f = SB.model(p), o = [], lo = [], P0 = pts(), ok = SB.fit(p, P0, tol()), Tr = tr();
+      BOX = STATIC.slice();
+      // the scene
+      var A = art(S.tc);
+      gA.innerHTML = A.svg;
+      A.marks.forEach(function(m){ var mm = /x="([\d.-]+)" y="([\d.-]+)" class="[^"]*" text-anchor="(\w+)">([^<]*)</.exec(m); if(!mm) return; var w = wOf(mm[4], 12), x0 = mm[3] === 'start' ? +mm[1] : mm[3] === 'end' ? +mm[1] - w : +mm[1] - w / 2; BOX.push([x0, +mm[2] - 12, x0 + w, +mm[2] + 3]); });
+      // the brackets and the midline
+      var yP = g.vy(S.d + S.a), yM = g.vy(S.d), xP = g.gx(S.tp), xN = g.gx(S.tp + S.T);
+      o.push('<line class="sb2-mid" x1="' + r1(g.gx0) + '" y1="' + r1(yM) + '" x2="' + r1(g.gx1) + '" y2="' + r1(yM) + '"/>');
+      var bx = xP - 18;
+      o.push('<path class="sb2-brk is-a" d="M' + r1(bx + 6) + ' ' + r1(yM) + ' H' + r1(bx) + ' V' + r1(yP) + ' H' + r1(bx + 6) + '"/>');
+      var by = yP - 16;
+      o.push('<path class="sb2-brk is-T" d="M' + r1(xP) + ' ' + r1(by + 6) + ' V' + r1(by) + ' H' + r1(xN) + ' V' + r1(by + 6) + '"/>');
+      // the student's curve over the data
+      var d = '';
+      for(var i = 0; i <= 320; i++){ var t = g.t1 * i / 320, v = f(t), yy = clamp(g.vy(v), g.top - 14, g.bot + 14); d += (i ? 'L' : 'M') + r1(g.gx(t)) + ' ' + r1(yy); }
+      o.push('<path class="sb2-curve-s" d="' + d + '"/><path class="sb2-curve" d="' + d + '"/>');
+      P0.forEach(function(q, j){ o.push('<circle class="sb2-pt' + (ok[j] ? ' is-ok' : '') + '" cx="' + r1(g.gx(q.t)) + '" cy="' + r1(g.vy(q.y)) + '" r="' + (ok[j] ? 6.5 : 5.5) + '"/>'); BOX.push([g.gx(q.t) - 3, g.vy(q.y) - 3, g.gx(q.t) + 3, g.vy(q.y) + 3]); });
+      // the clock's cursor: the real value and your model's value at that time
+      var xc = g.gx(S.tc), vt = Tr.f(S.tc), vm = f(S.tc);
+      o.push('<line class="sb2-cur" x1="' + r1(xc) + '" y1="' + r1(g.top - 6) + '" x2="' + r1(xc) + '" y2="' + r1(g.bot) + '"/>');
+      if(Math.abs(g.vy(vt) - g.vy(vm)) > 3) o.push('<line class="sb2-gap" x1="' + r1(xc) + '" y1="' + r1(g.vy(vt)) + '" x2="' + r1(xc) + '" y2="' + r1(clamp(g.vy(vm), g.top - 14, g.bot + 14)) + '"/>');
+      o.push('<circle class="sb2-now" cx="' + r1(xc) + '" cy="' + r1(g.vy(vt)) + '" r="5"/>');
+      if(g.wide && A.at) o.push('<line class="sb2-level" x1="' + r1(A.at[0] + 6) + '" y1="' + r1(A.at[1]) + '" x2="' + r1(xc - 6) + '" y2="' + r1(g.vy(vt)) + '"/>');
       gD.innerHTML = o.join('');
-      // handles
-      place('pk', gx(pk <= win() ? pk : pk - p.T), gy(p.d + p.a), pk <= win() || pk - p.T >= 0);
-      place('md', gx(0) + 18, mid, true);
-      place('pr', gx(pk2), gy(p.d + p.a), pk2 <= win() + 1e-9);
-      hs.pk.setAttribute('aria-valuetext', 'amplitude ' + nt(p.a) + ', peak at t = ' + nt(pk)); hs.pk.setAttribute('aria-valuenow', String(p.a));
-      hs.md.setAttribute('aria-valuetext', 'midline y = ' + nt(p.d)); hs.md.setAttribute('aria-valuenow', String(p.d));
-      hs.pr.setAttribute('aria-valuetext', 'period ' + nt(p.T)); hs.pr.setAttribute('aria-valuenow', String(p.T));
-      syncCtl(); words(ok); keyTable();
+      // knob and tag obstacles
+      var cover = [[xP, yP], [xN, yP], [g.gx(midT()), yM]].map(function(q){ return [q[0] - 26, q[1] - 26, q[0] + 26, q[1] + 26]; });
+      var ms = measTag(pk.el, 'peak (' + nt(S.tp) + ', ' + nt(S.d + S.a) + ')'), down = tagDown(), tx0 = clamp(xP - ms[0] / 2, g.gx0 - 40, g.gx1 + 14 - ms[0]);
+      cover.push([tx0 - 3, down ? yP + 23 : yP - 29 - ms[1], tx0 + ms[0] + 3, down ? yP + 29 + ms[1] : yP - 23]);
+      // a painted number under a knob or the tag steps aside (hidden while covered; the others stay)
+      STATICEL.forEach(function(q){ var hid = cover.some(function(c){ return !(q.b[2] + 6 <= c[0] || c[2] + 6 <= q.b[0] || q.b[3] + 6 <= c[1] || c[3] + 6 <= q.b[1]); }); q.e.style.visibility = hid ? 'hidden' : ''; if(hid) BOX.splice(BOX.indexOf(q.b), 1); });
+      BOX = BOX.concat(cover);
+      if(cue.active()){ var cr = layer.el.querySelector('.tk2-cue'); if(cr){ var R0 = cr.getBoundingClientRect(), SR = scene.getBoundingClientRect(), kq = (SR.width / g.W) || 1; BOX.push([(R0.left - SR.left) / kq - 3, (R0.top - SR.top) / kq - 3, (R0.right - SR.left) / kq + 3, (R0.bottom - SR.top) / kq + 3]); } }
+      // labels, most important first
+      var fp = formulaParts(), inner = fp.map(function(x){ return '<tspan class="sb2-f-' + x.r + '">' + esc(x.t) + '</tspan>'; }).join('');
+      lab(lo, formulaText(), 'is-f', (g.wide ? [] : [[g.W / 2, g.fy, 'middle']]).concat([[g.gx0 + 10, g.top + 4, 'start'], [g.gx1 - 6, g.top + 4, 'end'], [g.gx0 + 10, g.bot - 14, 'start'], [g.gx1 - 6, g.bot - 14, 'end']]), g.W < 420 ? 12 : 13.5, true, true, inner);
+      lab(lo, 'a = ' + nt(S.a), 'is-a', [[bx - 6, (yP + yM) / 2, 'end'], [bx + 8, (yP + yM) / 2, 'start'], [bx - 6, (yP + yM) / 2 + 18, 'end'], [bx - 6, (yP + yM) / 2 - 18, 'end']], 13, true, true);
+      lab(lo, 'period ' + nt(S.T), 'is-T', [[(xP + xN) / 2, by - 12, 'middle'], [(xP + xN) / 2, by - 30, 'middle'], [(xP + xN) / 2, by + 26, 'middle']], 13, true, true);
+      lab(lo, 'midline ' + s.yName + ' = ' + nt(S.d), 'is-d', [[g.gx1 - 6, yM - 12, 'end'], [g.gx1 - 6, yM + 14, 'end'], [g.gx0 + 10, yM - 12, 'start'], [g.gx0 + 10, yM + 14, 'start']], 12.5, false, true);
+      var nOk = ok.filter(Boolean).length;
+      lab(lo, nOk + ' of ' + ok.length + ' points on your curve', nOk === ok.length ? 'is-ok' : 'is-n', [[g.gx1 - 6, g.bot - 12, 'end'], [g.gx1 - 6, g.top + 26, 'end'], [g.gx0 + 10, g.bot - 12, 'start']], 12.5, false, false);
+      gL.innerHTML = lo.join('');
+      paintCause(ok);
     }
-    function place(k, x, y, show){ hs[k].setAttribute('transform', 'translate(' + r1(x) + ' ' + r1(y) + ')'); hs[k].style.display = show ? '' : 'none'; }
-    function srText(){ var p = st.p, ok = SB.fit(p, data(), tol()); return sc().yName + '(t) = ' + nt(p.a) + ' ' + p.form + '(' + SB.piText(TAU / p.T) + '(t ' + (p.c >= 0 ? '+ ' : '− ') + nt(Math.abs(p.c)) + ')) + ' + nt(p.d) + '. ' + ok.filter(Boolean).length + ' of ' + ok.length + ' data points on your curve.'; }
-
-    /* ---------------------------------------------------- dock */
-    var chips = host.querySelector('.sb-scenes'), seg = host.querySelector('.sb-params');
-    /* the situation: one menu (pass 3), not four chips */
-    var sitSel = T.choiceSelect({ label: 'Situation', value: st.sid, options: SB.SORDER.map(function(k){ return { value: k, label: SB.SCENES[k].name }; }),
-      onChange: function(v){ stopT(); st.sid = v; reset(); L = null; draw(); announce(sc().name + '. ' + sc().story); } });
-    sitSel.el.classList.add('sb-sit'); chips.innerHTML = ''; chips.appendChild(sitSel.el);
-    seg.innerHTML = ['a', 'd', 'T', 'c'].map(function(k){ return '<button type="button" class="bt-mode" data-k="' + k + '" aria-pressed="' + (k === st.sel) + '"><span class="sb-pk sb-c-' + k + '">' + { a: 'a', d: 'd', T: 'period', c: 'shift c' }[k] + '</span><span class="sb-pv"></span></button>'; }).join('');
-    seg.addEventListener('click', function(e){ var b = e.target.closest('[data-k]'); if(!b) return; st.sel = b.getAttribute('data-k'); draw(); });
-    function syncCtl(){
-      var sl = sc().sl[st.sel], p = st.p;
-      seg.querySelectorAll('[data-k]').forEach(function(b){ var k = b.getAttribute('data-k'); b.setAttribute('aria-pressed', String(k === st.sel)); b.querySelector('.sb-pv').textContent = nt(p[k]); });
-      lab.textContent = PNAME[st.sel] + (st.sel === 'T' ? ' (' + sc().tUnit + ')' : '');
-      range.min = sl[0]; range.max = sl[1]; range.step = sl[2]; range.value = p[st.sel];
-      out.textContent = nt(p[st.sel]);
-      range.setAttribute('aria-valuetext', PNAME[st.sel] + ' ' + nt(p[st.sel]));
-      ctl.querySelectorAll('.sb-sl .bt-step').forEach(function(b){ b.setAttribute('aria-label', (b.getAttribute('data-d') > 0 ? 'Increase ' : 'Decrease ') + PNAME[st.sel].toLowerCase()); });
-    }
-    range.addEventListener('input', function(){ setP(st.sel, +range.value, true); });
-    range.addEventListener('change', function(){ announce(srText()); });
-    ctl.querySelectorAll('.sb-sl .bt-step').forEach(function(b){ b.addEventListener('click', function(){ setP(st.sel, st.p[st.sel] + (+b.getAttribute('data-d')) * step(st.sel)); }); });
-
-    /* ---------------------------------------------------- words */
-    function words(ok){
-      var S = sc(), TR = tr(), p = st.p, n = ok.filter(Boolean).length, all = n === ok.length, A = TR.A, D = TR.D;
-      var head;
-      if(all) head = '<b>Your model fits every point.</b> ' + esc(S.yName) + '(t) = ' + nt(p.a) + ' ' + p.form + '(' + esc(SB.piText(TAU / p.T)) + '(t ' + (p.c >= 0 ? '+ ' : '− ') + nt(Math.abs(p.c)) + ')) + ' + nt(p.d) + '.';
-      else if(st.sel === 'a') head = 'Amplitude: half the distance from lowest to highest. ' + (Math.abs(p.a - A) < 1e-9 ? 'Yours matches the data.' : 'The data swing ' + (A > p.a ? 'farther' : 'less') + ': ' + (A > p.a ? 'raise' : 'lower') + ' a.');
-      else if(st.sel === 'd') head = 'Midline: halfway between the highest and lowest values. ' + (Math.abs(p.d - D) < 1e-9 ? 'Yours matches the data.' : 'Yours is ' + (p.d < D ? 'too low' : 'too high') + '.');
-      else if(st.sel === 'T') head = 'Period: one full cycle, peak to peak. ' + (Math.abs(p.T - S.s.T) < 1e-9 ? 'Yours matches the data.' : 'Your cycle is too ' + (p.T < S.s.T ? 'short' : 'long') + '.');
-      else head = (Math.abs(p.a - A) < 1e-9 && Math.abs(p.d - D) < 1e-9 && Math.abs(p.T - S.s.T) < 1e-9) ? 'Shift: slide the curve sideways until a peak sits on a highest point.' : 'Set a, d and the period first; then slide the shift.';
-      var body = '<p>' + esc(S.story) + '</p>' +
-        '<p><b class="sb-c-a">Amplitude</b> $a = \\frac{\\max - \\min}{2} = \\frac{' + nt(S.s.max) + ' - ' + nt(S.s.min) + '}{2}$ in the data.</p>' +
-        '<p><b class="sb-c-d">Midline</b> $y = d$ with $d = \\frac{\\max + \\min}{2}$, halfway between the extremes.</p>' +
-        '<p><b class="sb-c-T">Period</b>: the time from one peak to the next. Then $b = \\frac{2\\pi}{\\text{period}}$; the frequency is $\\frac{1}{\\text{period}}$ cycles per ' + esc(S.tUnit) + '. A larger $b$ squeezes the graph.</p>' +
-        '<p><b class="sb-c-c">Shift</b>: in $a\\' + p.form + '(b(t + c)) + d$ the graph moves left by $c$ (right when $c < 0$). ' + (p.form === 'sin' ? 'Sine starts a cycle on the midline going up, at $t = -c$.' : 'Cosine starts a cycle at a peak, at $t = -c$.') + '</p>' +
-        '<p><b>Rate of change.</b> Above the midline the graph is concave down: its rate of change is decreasing. Below it, concave up: the rate of change is increasing.</p>';
-      T.explain(say, head, html(body));
-      if(LS){
-        var cap = T.sayHead(say);
-        if(cap !== lastCap){ LS.caption(cap, 'explore'); lastCap = cap; }
-        LS.pills([{ html: n + ' of ' + ok.length + ' points on your curve', tone: all ? 'good' : 'warn' }], 'left', 'explore');
-        say.querySelectorAll('details.bt-why').forEach(function(x){ x.open = true; });
-      }
+    function paintCause(ok){
+      var n = ok.filter(Boolean).length, s = sc(), u = s.tUnit, y = s.yUnit, pre = n + ' of ' + ok.length + ' points fit:';
+      if(n === ok.length){ if(!S.took){ S.took = true; cause.take(formulaText() + ' fits every point: midline ' + nt(S.d) + ', amplitude ' + nt(S.a) + ', period ' + nt(S.T) + '.'); say('Every point is on your curve.'); } return; }
+      S.took = false;
+      if(S.last === 'nx') cause.set([{ t: 'next peak ' + nt(S.T) + ' ' + u + ' later', role: 'T' }, { t: 'period ' + nt(S.T), role: 'T' }, { t: 'b = 2π/' + nt(S.T) + (SB.piForm(TAU / S.T) && SB.piText(TAU / S.T) !== '2π/' + nt(S.T) ? ' = ' + SB.piText(TAU / S.T) : ''), role: 'T' }], pre);
+      else if(S.last === 'md') cause.set([{ t: 'midline at ' + nt(S.d) + ' ' + y, role: 'd' }, { t: 'd = ' + nt(S.d), role: 'd' }], pre);
+      else if(S.last === 'pk'){ var c = cOf(); cause.set([{ t: 'peak ' + nt(S.a) + ' ' + y + ' above the midline', role: 'a' }, { t: 'a = ' + nt(S.a), role: 'a' }, { t: 'peak at t = ' + nt(S.tp), role: 'c', join: '+' }, { t: 'c = ' + nt(c), role: 'c' }], pre); }
+      else cause.set([{ t: 'drag the peak onto the highest points', role: 'ink' }], pre);
     }
 
-    /* ---------------------------------------------------- Details */
-    function buildDetails(){
-      det.innerHTML = '<h3 class="ls-title-l">Period, b and frequency</h3><p class="sb-perline"></p><h3 class="ls-title-l">The five key points of your model</h3><p class="bt-small">One cycle from where it starts, a quarter period apart. On the exam these are the labeled points of Q3.</p><div class="sb-keys"></div>' +
-        '<h3 class="ls-title-l">Sine or cosine</h3><div class="ls-seg sb-form" role="group" aria-label="Form of the model"><button type="button" class="bt-mode" data-f="sin" aria-pressed="true">a sin(b(t + c)) + d</button><button type="button" class="bt-mode" data-f="cos" aria-pressed="false">a cos(b(t + c)) + d</button></div>' +
-        '<p class="bt-small">Both forms can fit; only the shift changes. Cosine is sine shifted left a quarter period.</p>' +
-        '<div class="sb-tbl"></div>' +
-        '<div class="bt-actions"><button type="button" class="bt-btn sb-show">Show a model that fits</button><button type="button" class="bt-btn sb-reset">Start over</button></div>';
-      det.querySelector('.sb-form').addEventListener('click', function(e){
-        var b = e.target.closest('[data-f]'); if(!b) return;
-        st.form = st.p.form = b.getAttribute('data-f');
-        det.querySelectorAll('.sb-form [data-f]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
-        draw(); announce(srText());
-      });
-      det.querySelector('.sb-show').addEventListener('click', function(){
-        var TR = tr();
-        st.p = { a: TR.A, d: TR.D, T: sc().s.T, c: st.form === 'cos' ? TR.cosC : TR.sinC, form: st.form };
-        draw(); announce('Shown. ' + srText());
-      });
-      det.querySelector('.sb-reset').addEventListener('click', function(){ reset(); draw(); announce(srText()); });
-    }
-    function keyTable(){
-      var S = sc(), kp = SB.keyPoints(st.p, 0);
-      det.querySelector('.sb-keys').innerHTML = '<div class="table-wrap" tabindex="0" role="region" aria-label="Key points of your model"><table class="pcalc-data"><thead><tr><th scope="col">Point</th><th scope="col">t</th><th scope="col">' + esc(S.yName) + '(t)</th></tr></thead><tbody>' +
-        kp.map(function(q, i){ return '<tr><th scope="row">P' + i + '</th><td>' + nt(q.t) + '</td><td>' + nt(Math.round(q.y * 1000) / 1000) + '</td></tr>'; }).join('') + '</tbody></table></div>';
-      det.querySelector('.sb-tbl').innerHTML = S.table ? '<h3 class="ls-title-l">The data</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Temperature data"><table class="pcalc-data"><thead><tr><th scope="col">t (hr)</th><th scope="col">F (°C)</th></tr></thead><tbody>' + data().map(function(q){ return '<tr><th scope="row">' + q.t + '</th><td>' + nt(q.y) + '</td></tr>'; }).join('') + '</tbody></table></div>' : '';
-    }
-
-    /* ---------------------------------------------------- pointer + keyboard */
-    function local(e){ var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var m = svg.getScreenCTM(); var q = m ? pt.matrixTransform(m.inverse()) : pt; return [q.x, q.y]; }
-    var drag = null;
-    function dragTo(q){
-      var p = st.p, tq = clamp(it(q[0]), 0, win()), vq = iy(q[1]);
-      if(drag === 'pk'){ setP('a', Math.max(0, vq - p.d), true); var c = p.form === 'cos' ? -tq : p.T / 4 - tq; setP('c', SB.norm(c, p.T), true); }
-      else if(drag === 'md') setP('d', vq, true);
-      else if(drag === 'pr') setP('T', Math.max(sc().sl.T[0], tq - peak1()), true);
-      else if(drag === 'time'){ st.t = tq; draw(); }
-    }
-    svg.addEventListener('pointerdown', function(e){
-      if(!L) return;
-      var h = e.target.closest('.sb-handle'), q = local(e);
-      if(h) drag = h.getAttribute('data-h');
-      else if(q[0] >= L.gx0 && q[0] <= L.gx1 && q[1] >= L.top - 10 && q[1] <= L.bot + 10) drag = 'time';
-      else return;
-      stopT();
-      try{ svg.setPointerCapture(e.pointerId); }catch(err){}
-      svg.classList.add('is-drag'); e.preventDefault();
-      if(drag !== 'time') st.sel = drag === 'pk' ? (st.sel === 'c' ? 'c' : 'a') : drag === 'md' ? 'd' : 'T';
-      dragTo(q);
+    /* ---------------------------------------------------- the situation picker and the form */
+    pick.addEventListener('change', function(){
+      if(play.playing()) play.stop();
+      hideCue(true);
+      reset(pick.value); S.last = 'sit';
+      G = geo(G.W, G.H); inWin(); cap(); drawStatic(); placeAll(); draw(); flash();
+      say(sc().name + '. ' + sc().story + ' ' + fitWords());
+      refHtml();
     });
-    svg.addEventListener('pointermove', function(e){ if(drag) dragTo(local(e)); });
-    function up(){ if(drag){ drag = null; svg.classList.remove('is-drag'); announce(srText()); } }
-    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
-    Object.keys(hs).forEach(function(k){
-      hs[k].addEventListener('keydown', function(e){
-        var key = e.key, p = st.p, sh = e.shiftKey ? 4 : 1;
-        if(k === 'pk' && (key === 'ArrowUp' || key === 'ArrowDown')){ st.sel = 'a'; setP('a', p.a + (key === 'ArrowUp' ? 1 : -1) * step('a') * sh); }
-        else if(k === 'pk' && (key === 'ArrowLeft' || key === 'ArrowRight')){ st.sel = 'c'; setP('c', p.c + (key === 'ArrowLeft' ? 1 : -1) * step('c') * sh); }
-        else if(k === 'md' && (key === 'ArrowUp' || key === 'ArrowDown')){ st.sel = 'd'; setP('d', p.d + (key === 'ArrowUp' ? 1 : -1) * step('d') * sh); }
-        else if(k === 'pr' && (key === 'ArrowLeft' || key === 'ArrowRight')){ st.sel = 'T'; setP('T', p.T + (key === 'ArrowRight' ? 1 : -1) * step('T') * sh); }
-        else return;
-        e.preventDefault();
-      });
+    form.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b || b.getAttribute('data-f') === S.form) return;
+      S.form = b.getAttribute('data-f');
+      form.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      S.took = false; S.last = 'form'; draw(); flash();
+      cause.set([{ t: 'same curve', role: 'ink' }, { t: 'written with ' + S.form, role: 'c' }, { t: 'c = ' + nt(cOf()), role: 'c' }]);
+      say('Written with ' + S.form + ': ' + formulaText());
     });
+    function flash(){ svg.classList.remove('is-fade'); requestAnimationFrame(function(){ svg.classList.add('is-fade'); }); }
 
-    /* ---------------------------------------------------- Play: time runs */
-    var DUR = 8, anim = P.loop(function(dt, t){ st.t = win() * Math.min(1, t / DUR); draw(); }, {
-      duration: DUR, still: function(){ st.t = win(); draw(); },
-      onEnd: function(){ playingT(false); }
-    });
-    function playingT(on){ playBtn.setAttribute('aria-pressed', String(on)); playBtn.innerHTML = (on ? ICON_PAUSE : ICON_PLAY) + '<span>' + (on ? 'Pause' : 'Play time') + '</span>'; }
-    function stopT(){ if(anim.running()){ anim.stop(); playingT(false); } }
-    playBtn.addEventListener('click', function(){
-      if(anim.running()){ stopT(); return; }
-      var from = st.t >= win() - 1e-6 ? 0 : st.t;
-      anim.reset(); anim.once(from / win() * DUR); playingT(true); anim.start();
-      if(!anim.running()) playingT(false);
-    });
+    /* ---------------------------------------------------- first visit: one cue; Show me how */
+    var cue = K.cue(layer, { key: 'apprecalc-sinusoid-builder', text: 'Drag the peak onto the highest points',
+      at: function(){ return G ? [G.gx(S.tp), G.vy(S.d + S.a) + 30] : [0, 0]; }, side: 'below' });
+    function hideCue(u){ if(cue.active()){ cue.hide(u); nx.hide(false); md.hide(false); if(G) draw(); } }
+    function cueShow(){ if(S.mode !== 'explore' || !G) return; if(cue.show()){ nx.hide(true); md.hide(true); cue.place(); draw(); } }
+    var tour = K.tour({ key: 'apprecalc-sinusoid-builder', label: 'Show me how', steps: [
+      { id: 'pk', text: 'Drag the peak onto the highest points: up and down is the amplitude, sideways the shift.', target: function(){ return pk.knob; } },
+      { id: 'nx', text: 'Drag the next peak to the next highest point: that time is the period.', target: function(){ return nx.knob; } },
+      { id: 'md', text: 'Drag the midline halfway between the highest and lowest values.', target: function(){ return md.knob; } },
+      { id: 'run', text: 'Run the clock: the scene moves in time and the cursor walks the graph.', target: function(){ return play.el; } }],
+      onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
+    function tourDid(x){ if(tour.active()) tour.did(x); }
+    function startTour(){ if(S.mode !== 'explore') return; hideCue(false); tour.start(true); }
 
-    if(window.ResizeObserver){
-      var lastKey = '';
-      new ResizeObserver(function(){ var n = layout(), key = n.wide + ':' + n.H; if(key !== lastKey && wrap.clientWidth){ lastKey = key; L = null; draw(); } }).observe(wrap);
+    /* ---------------------------------------------------- "?" */
+    var ref = el('div', 'sb2-ref');
+    function refHtml(){
+      var s = sc(), Tr = tr(), kp = SB.keyPoints({ a: Tr.A, d: Tr.D, T: s.s.T, c: Tr.sinC, form: 'sin' }, 0);
+      ref.innerHTML = '<p><button type="button" class="tk2-how" data-how>Show me how</button></p>' +
+        '<h3>The situation</h3><p>' + esc(s.story) + '</p>' +
+        '<h3>' + esc(data.howItWorksTitle || 'How a sinusoid is built') + '</h3>' + (data.howItWorks || '') +
+        '<h3>The five key points of one cycle (the real situation)</h3><table class="sb2-tbl"><thead><tr><th scope="col">t (' + esc(s.tUnit) + ')</th><th scope="col">' + esc(s.yName) + ' (' + esc(s.yUnit) + ')</th><th scope="col">where</th></tr></thead><tbody>' +
+        kp.map(function(q){ var lv = Math.abs(q.y - Tr.D - Tr.A) < 1e-6 ? 'maximum' : Math.abs(q.y - Tr.D + Tr.A) < 1e-6 ? 'minimum' : 'midline'; return '<tr><td>' + nt(q.t) + '</td><td>' + nt(q.y) + '</td><td>' + lv + '</td></tr>'; }).join('') + '</tbody></table>' +
+        '<p>They are a quarter period apart. Sine starts on the midline going up; cosine starts at a maximum. The same curve can be written either way: only the shift c changes (the sin and cos buttons).</p>' +
+        '<h3>Keys</h3><ul><li>Peak: arrows up and down change a, left and right move the peak in time (Shift: four steps).</li><li>Next peak: arrows change the period.</li><li>Midline: arrows change d.</li></ul>';
     }
-    function studio(pane, s){
-      LS = s;
-      var o = { mode: 'explore' };
-      s.add('stage', div('pcalc-ls-stage sb-ls-stage', [host.querySelector('.sb-stage')]), o);
-      s.add('dock', div('pcalc-ls-dock sb-ls-dock', [ctl]), o);
-      // The standard frame: the scenario is the stage's dropdown (the select stays, hidden, and keeps driving the tool).
-      if(T.isStd(s)) T.stagePick(s, sitSel.select, { label: 'Situation', mode: 'explore', count: true });
-      s.add('why', div('ls-sec pcalc-ls-why', [cue.el, say]), o);
-      s.add('details', div('ls-sec pcalc-ls-det', [det]), o);
-      lastCap = ''; L = null; draw();
-      if(s.mode() === 'explore') s.hint({ target: range, text: 'Slide until the curve meets the points', key: 'apprecalc-sinusoid-builder-fit' });
+    ref.addEventListener('click', function(e){ var b = e.target.closest('[data-how]'); if(!b) return; if(LS) LS.close(); setTimeout(startTour, 60); });
+
+    /* ---------------------------------------------------- layout and boot */
+    var lastWH = '';
+    function layout(){
+      if(stage.hidden || !stage.isConnected) return;
+      var r = scene.getBoundingClientRect(), W = Math.round(r.width), H = Math.round(r.height);
+      if(W < 40 || H < 40) return;
+      G = geo(W, H); lastWH = W + 'x' + H;
+      inWin(); cap(); drawStatic(); placeAll(); draw(); if(cue.active()) cue.place();
     }
-    reset(); buildDetails(); draw();
-    return { pause: stopT, studio: studio };
+    if(window.ResizeObserver){ new ResizeObserver(function(){ var r = scene.getBoundingClientRect(); if(Math.round(r.width) + 'x' + Math.round(r.height) === lastWH) return; layout(); }).observe(scene); }
+    else window.addEventListener('resize', layout);
+    function boot(){
+      S.ready = true; head.purpose(PURPOSE); refHtml(); layout();
+      setTimeout(function(){ layout(); if(S.mode === 'explore' && !tour.active()) cueShow(); }, 60);
+      try{ if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ measC = {}; lastWH = ''; layout(); }); }catch(e){}
+    }
+    function shown(m){
+      S.mode = m;
+      if(m !== 'explore'){ if(play.playing()) play.stop(); tour.stop(); hideCue(false); return; }
+      setTimeout(function(){ layout(); if(!tour.active()) cueShow(); }, 40);
+    }
+    return {
+      kit2: function(pane, s){ LS = s; boot(); return { stage: stage, ref: ref }; },
+      plain: function(){ host.appendChild(stage); host.appendChild(ref); boot(); },
+      shown: shown, redraw: function(){ layout(); },
+      // for the sweep only: window.ApPrecalcSinusoidBuilder is set only when a test sets window.LevlToolTest before load
+      _t: { S: S, G: function(){ return G; }, midT: midT, SB: SB, pOf: pOf, fitList: fitList, formulaText: formulaText, tr: tr, cause: cause,
+        set: function(o){ if(o.sid && o.sid !== S.sid){ pick.value = o.sid; pick.dispatchEvent(new Event('change')); } ['a', 'd', 'T', 'tp', 'tc', 'form', 'last'].forEach(function(k){ if(o[k] != null) S[k] = o[k]; }); inWin(); cap();
+          form.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x.getAttribute('data-f') === S.form)); }); S.took = false; placeAll(); draw(); },
+        box: function(){ return BOX; }, free: function(b){ return [inside(b), hits(b)]; }, truthFit: function(){ var Tr = tr(); return { a: Tr.A, d: Tr.D, T: sc().s.T, tp: ((Tr.tPk % sc().s.T) + sc().s.T) % sc().s.T }; } }
+    };
   }
 
   /* ============================================================ test yourself */
@@ -511,5 +527,24 @@
       onStep: function(s){ if(fig) fig.done(s.key); },
       onTry: function(s, t){ return fig ? fig.tryOn(s, t) : false; },
       method: function(s){ return METHOD[s.key] || (/^p\d/.test(s.key) ? METHOD.pt : ''); } });
+  }
+  function boot(){
+    T.mount('sinusoid-builder', function(app, data){
+      var ex = null, kit = !!(window.LevlKit2 && window.LevlStudio && app.getAttribute('data-studio'));
+      var md = T.modes(app, { slug: 'sinusoid-builder',
+        explore: function(host){ ex = explore(host, data); if(window.LevlToolTest) window.ApPrecalcSinusoidBuilder = ex._t; },
+        quiz: function(host){ quiz(host, data); },
+        onShow: function(m){ if(ex) ex.shown(m); setTimeout(function(){ if(m === 'explore' && ex) ex.redraw(); }, 30); },
+        studio: kit ? { kit2: function(pane, s){ return ex.kit2(pane, s); } } : {} });
+      if(!kit || !T.studioOf(app)) ex.plain();
+      return md;
+    });
+  }
+  /* The page loads the kit (pages.json "kit2": true). A cached copy of the old page would not: fetch it then. */
+  if(window.LevlKit2) boot();
+  else {
+    var up = (window.ApPrecalcBase || '../') + '../assets/course/';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = up + 'tool-kit2.css'; document.head.appendChild(l);
+    var sc = document.createElement('script'); sc.src = up + 'tool-kit2.js'; sc.onload = boot; sc.onerror = boot; document.head.appendChild(sc);
   }
 })();

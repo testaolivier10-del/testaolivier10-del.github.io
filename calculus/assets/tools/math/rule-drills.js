@@ -373,6 +373,8 @@
   function describe(n){
     n = un(n);
     var t = tex(n), node = { tex: t, kids: [] };
+    // the subtree itself, for the Explore picture (constants on a plate, labels); not enumerable, so the node prints as before
+    Object.defineProperty(node, 't', { value: n, enumerable: false });
     try { node.dtex = tex(simplify(deriv(n))); } catch(e){ node.dtex = '?'; }
     if(!hasX(n)){ node.rule = 'constant'; node.name = 'Constant'; return node; }
     switch(n.k){
@@ -497,36 +499,46 @@
   // c, p and how f is written: c·x^p
   // A leading coefficient 1 is not written (\sqrt{x}, not 1\sqrt{x}).
   function co(c){ return c === 1 ? '' : String(c); }
-  var POW_FORMS = [
-    { tex: function(c){ return '\\frac{' + c + '}{x^{3}}'; }, s: function(c){ return c + '/x^3'; }, p: -3, c: function(c){ return c; } },
-    { tex: function(c){ return '\\frac{' + c + '}{x}'; }, s: function(c){ return c + '/x'; }, p: -1, c: function(c){ return c; } },
-    { tex: function(c){ return co(c) + '\\sqrt{x}'; }, s: function(c){ return c + 'sqrt(x)'; }, p: 0.5, c: function(c){ return c; } },
-    { tex: function(c){ return '\\frac{' + c + '}{\\sqrt{x}}'; }, s: function(c){ return c + '/sqrt(x)'; }, p: -0.5, c: function(c){ return c; } },
-    { tex: function(c){ return co(c) + 'x^{2}\\sqrt{x}'; }, s: function(c){ return c + 'x^2 sqrt(x)'; }, p: 2.5, c: function(c){ return c; } },
-    { tex: function(c){ return co(c) + '\\sqrt[3]{x^{2}}'; }, s: function(c){ return c + 'cbrt(x^2)'; }, p: 2 / 3, c: function(c){ return c; } },
-    { tex: function(c){ return '\\frac{' + c + '}{2x^{4}}'; }, s: function(c){ return c + '/(2x^4)'; }, p: -4, c: function(c){ return c / 2; } },
-    { tex: function(c){ return '\\frac{' + c + '}{x^{2}}'; }, s: function(c){ return c + '/x^2'; }, p: -2, c: function(c){ return c; } }
-  ];
+  /* Depth (owner 2026-12-16): a form is generated, not picked from a short list. f = c0 · x^p written one of eight ways
+     (a power in the bottom, a number and a power in the bottom, a square root, a root in the bottom, a power times a
+     root, a cube root, a cube root in the bottom, a root of a power), with c0 from 1 to 9 and the powers varied: 342 forms. */
+  function frac(n, d){ return d === 1 ? String(n) : '\\frac{' + n + '}{' + d + '}'; }
+  function powForm(r){
+    var c0 = r.int(1, 9), k = r.int(1, 5), m = r.int(2, 5), j = r.pick([1, 2, 4, 5]), kind = r.int(0, 7), xk = function(e){ return e === 1 ? 'x' : 'x^{' + e + '}'; };
+    var xs = function(e){ return e === 1 ? 'x' : 'x^' + e; };
+    switch(kind){
+      case 0: return { tex: '\\frac{' + c0 + '}{' + xk(k) + '}', s: c0 + '/' + xs(k), p: -k, c: c0, c0: c0, m: 1 };
+      case 1: return { tex: '\\frac{' + c0 + '}{' + m + xk(k) + '}', s: c0 + '/(' + m + xs(k) + ')', p: -k, c: c0 / m, c0: c0, m: m };
+      case 2: return { tex: co(c0) + '\\sqrt{x}', s: c0 + 'sqrt(x)', p: 0.5, c: c0, c0: c0, m: 1 };
+      case 3: return { tex: '\\frac{' + c0 + '}{\\sqrt{x}}', s: c0 + '/sqrt(x)', p: -0.5, c: c0, c0: c0, m: 1 };
+      case 4: { var kk = Math.min(k, 3); return { tex: co(c0) + xk(kk) + '\\sqrt{x}', s: c0 + xs(kk) + ' sqrt(x)', p: kk + 0.5, c: c0, c0: c0, m: 1 }; }
+      case 5: return { tex: co(c0) + '\\sqrt[3]{' + xk(j) + '}', s: c0 + 'cbrt(' + xs(j) + ')', p: j / 3, c: c0, c0: c0, m: 1 };
+      case 6: return { tex: '\\frac{' + c0 + '}{\\sqrt[3]{' + xk(j) + '}}', s: c0 + '/cbrt(' + xs(j) + ')', p: -j / 3, c: c0, c0: c0, m: 1 };
+      default: { var jj = r.pick([3, 5, 7]); return { tex: co(c0) + '\\sqrt{' + xk(jj) + '}', s: c0 + 'sqrt(' + xs(jj) + ')', p: jj / 2, c: c0, c0: c0, m: 1 }; }
+    }
+  }
   function genRewrite(r){
-    var F = r.pick(POW_FORMS), c0 = r.pick([1, 2, 3, 5, 6]), c = F.c(c0), p = F.p, f = F.s(c0);
+    var F = powForm(r), c = F.c, p = F.p;
     var pm = [{ value: -p, why: 'The sign of the exponent: a power in the bottom of a fraction moves up with a negative exponent, x⁻ⁿ = 1/xⁿ.' }];
     if(Math.abs(p - Math.round(p)) > 1e-9) pm.push({ value: 1 / p, why: 'A root is a fractional power with the root on the bottom: √x = x^(1/2), ∛(x²) = x^(2/3).' });
+    var cm = [{ value: 1 / c, why: 'Only the power of x moves; a number in the bottom stays a division: 3/(2x⁴) = (3/2)x⁻⁴.' }];
+    if(F.m > 1) cm.push({ value: F.c0 * F.m, why: 'The ' + F.m + ' in the bottom divides: c = ' + F.c0 + '/' + F.m + '.' });
     var steps = [
-      numStep('p', 'Write $f(x) = ' + F.tex(c0) + '$ as $c\\,x^{p}$. What is $p$?', p, pm, '1.E'),
-      numStep('c', 'And the coefficient $c$?', c, [{ value: 1 / c, why: 'Only the power of x moves; a number in the bottom stays a division: 3/(2x⁴) = (3/2)x⁻⁴.' }].concat(c !== c0 ? [{ value: c0 * 2, why: 'The 2 in the bottom divides: c = ' + c0 + '/2.' }] : []).filter(function(m){ return Math.abs(m.value - c) > 1e-9; }), '1.E')
+      numStep('p', 'Write $f(x) = ' + F.tex + '$ as $c\\,x^{p}$. What is $p$?', p, pm, '1.E'),
+      numStep('c', 'And the coefficient $c$?', c, cm.filter(function(m){ return Math.abs(m.value - c) > 1e-9; }), '1.E')
     ];
-    return { text: 'Rewrite $f(x) = ' + F.tex(c0) + '$ as a constant times a power of $x$.', fig: { power: { tex: F.tex(c0), c: c, p: p } }, steps: steps, meta: { f: f, c: c, p: p },
-      solution: ['A root is a fractional power: $\\sqrt{x} = x^{1/2}$, $\\sqrt[3]{x^2} = x^{2/3}$.', 'A power in the bottom moves up with a negative exponent: $\\frac{1}{x^n} = x^{-n}$.', '$f(x) = ' + F.tex(c0) + ' = ' + cxp(c, p) + '$.'] };
+    return { text: 'Rewrite $f(x) = ' + F.tex + '$ as a constant times a power of $x$.', fig: { power: { tex: F.tex, c: c, p: p } }, steps: steps, meta: { f: F.s, c: c, p: p },
+      solution: ['A root is a fractional power: $\\sqrt{x} = x^{1/2}$, $\\sqrt[3]{x^2} = x^{2/3}$.', 'A power in the bottom moves up with a negative exponent: $\\frac{1}{x^n} = x^{-n}$.', '$f(x) = ' + F.tex + ' = ' + cxp(c, p) + '$.'] };
   }
   function genPower(r){
-    var F = r.pick(POW_FORMS), c0 = r.pick([1, 2, 3, 4, 6]), c = F.c(c0), p = F.p, f = F.s(c0);
+    var F = powForm(r), c = F.c, p = F.p, f = F.s;
     var cp = function(k, e){ return '(' + k + ')*x^(' + e + ')'; };
     var steps = [
-      numStep('p', 'First rewrite $f(x) = ' + F.tex(c0) + '$ as $c\\,x^{p}$. What is $p$?', p, [{ value: -p, why: 'A power in the bottom moves up with a negative exponent.' }], '1.E'),
+      numStep('p', 'First rewrite $f(x) = ' + F.tex + '$ as $c\\,x^{p}$. What is $p$?', p, [{ value: -p, why: 'A power in the bottom moves up with a negative exponent.' }], '1.E'),
       exprStep('d', 'Now use the power rule to find $f\'(x)$.', cp(c * p, p - 1), { lhs: "f'(x) =", reveal: 'f', check: { d1: f },
         mistakes: [{ expr: cp(c * p, p + 1), why: 'Subtract 1 from the exponent; adding 1 is what an antiderivative does.' }, { expr: cp(c, p - 1), why: 'Bring the exponent down as a factor: d/dx xⁿ = n·xⁿ⁻¹.' }, { expr: cp(-c * p, p - 1), why: 'Check the sign: the exponent ' + M.fmt(p, 3) + ' comes down as it is.' }] })
     ];
-    return { text: 'Differentiate $f(x) = ' + F.tex(c0) + '$.', fig: { power: { tex: F.tex(c0), c: c, p: p } }, steps: steps, meta: { f: f },
+    return { text: 'Differentiate $f(x) = ' + F.tex + '$.', fig: { power: { tex: F.tex, c: c, p: p } }, steps: steps, meta: { f: f },
       solution: ['Rewrite: $f(x) = ' + cxp(c, p) + '$.', 'Power rule, $\\frac{d}{dx} x^n = n x^{n-1}$: $f\'(x) = ' + (c === 1 ? '' : tn(c) + '\\cdot ') + tnb(p) + ' x^{' + tn(p - 1) + '} = ' + cxp(c * p, p - 1) + '$.'] };
   }
 
@@ -578,17 +590,36 @@
   }
 
   /* ---------------------------------------------- product and quotient */
-  var PA = ['x^2', 'x^3', '3x^2', 'x^4', '2x + 1', 'x^2 + 1', 'x^2 - 3x', 'sqrt(x)', '5x'];
-  var PB = ['sin(x)', 'cos(x)', 'e^x', 'ln(x)'];
-  var DEN = ['x^2 + 1', 'x + 2', 'e^x', 'cos(x)', 'x^3 + 1', '2x + 1', 'sin(x)'];
+  /* Depth: the factors are generated. A polynomial piece is a·xⁿ, ax + b, x² + b, x³ + bx or c√x (about 160 of them);
+     a transcendental piece is one of sin x, cos x, eˣ, ln x, tan x, sec x. Products: about 1,900; quotients: about 2,000. */
+  function polyPiece(r){
+    var k = r.int(0, 5), a = r.int(1, 6), b = r.nonzero(-6, 6), n = r.int(2, 5);
+    if(k === 0) return (a === 1 ? '' : a) + 'x^' + n;
+    if(k === 1) return (a === 1 ? '' : a) + 'x ' + (b < 0 ? '- ' + (-b) : '+ ' + b);
+    if(k === 2) return 'x^2 ' + (b < 0 ? '- ' + (-b) : '+ ' + b);
+    if(k === 3) return 'x^3 ' + (b < 0 ? '- ' + (-b) : '+ ' + b) + 'x';
+    if(k === 4) return (a === 1 ? '' : a) + 'sqrt(x)';
+    return (a === 1 ? '' : a) + 'x';
+  }
+  // positive on [0.3, 1.3], so a quotient never divides by 0 where answers are compared
+  function posPiece(r){
+    var k = r.int(0, 4), a = r.int(1, 5), b = r.int(1, 6);
+    if(k === 0) return (a === 1 ? '' : a) + 'x + ' + b;
+    if(k === 1) return 'x^2 + ' + b;
+    if(k === 2) return 'x^3 + ' + b;
+    if(k === 3) return (a === 1 ? '' : a) + 'x^2 + ' + b;
+    return r.pick(['e^x', 'cos(x)', 'sin(x)', 'e^x + ' + b]);
+  }
+  var PB = ['sin(x)', 'cos(x)', 'e^x', 'ln(x)', 'tan(x)', 'sec(x)'];
   function g(s){ return '(' + s + ')'; }
   // The usual slip on a basic piece's derivative.
   function pieceSlips(s){
     return s === 'cos(x)' ? [{ expr: 'sin(x)', why: 'The derivative of cos x is −sin x.' }] : s === 'ln(x)' ? [{ expr: 'ln(x)', why: 'The derivative of ln x is 1/x.' }] :
-      s === 'sqrt(x)' ? [{ expr: 'sqrt(x)/2', why: '√x = x^(1/2), so its derivative is (1/2)x^(−1/2) = 1/(2√x).' }] : s === 'e^x' ? [{ expr: 'x e^(x-1)', why: 'The power rule is for xⁿ with a fixed n. eˣ is its own derivative.' }] : [];
+      s === 'sqrt(x)' ? [{ expr: 'sqrt(x)/2', why: '√x = x^(1/2), so its derivative is (1/2)x^(−1/2) = 1/(2√x).' }] : s === 'e^x' ? [{ expr: 'x e^(x-1)', why: 'The power rule is for xⁿ with a fixed n. eˣ is its own derivative.' }] :
+      s === 'tan(x)' ? [{ expr: 'sec(x)', why: 'The derivative of tan x is sec²x.' }] : s === 'sec(x)' ? [{ expr: 'tan(x)^2', why: 'The derivative of sec x is sec x tan x.' }] : [];
   }
   function genProduct(r){
-    var u = r.pick(PA), v = r.pick(PB);
+    var u = polyPiece(r), v = r.pick(PB);
     if(r() < 0.3){ var t = u; u = v; v = t; }
     var f = g(u) + g(v), du = DS(u), dv = DS(v);
     var key = g(du) + '*' + g(v) + ' + ' + g(u) + '*' + g(dv);
@@ -603,11 +634,11 @@
       solution: ['Product rule: $(uv)\' = u\'v + uv\'$ with $u = ' + T(u) + '$, $v = ' + T(v) + '$.', '$u\' = ' + DT(u) + '$ and $v\' = ' + DT(v) + '$.', '$f\'(x) = (' + DT(u) + ')(' + T(v) + ') + (' + T(u) + ')(' + DT(v) + ')$', 'Simplified: ' + solved(f)] };
   }
   function genQuotient(r){
-    var top = r.pick(PA.concat(['sin(x)', 'e^x', 'ln(x)', '1'])), bot = r.pick(DEN);
-    while(top === bot) bot = r.pick(DEN);
+    var top = r() < 0.7 ? polyPiece(r) : r.pick(['sin(x)', 'e^x', 'ln(x)', 'cos(x)', '1', String(r.int(2, 9))]), bot = posPiece(r), guard = 0;
+    while(top === bot && guard++ < 20) bot = posPiece(r);
     var f = g(top) + '/' + g(bot), du = DS(top), dv = DS(bot);
     var key = '(' + g(du) + '*' + g(bot) + ' - ' + g(top) + '*' + g(dv) + ')/' + g(bot) + '^2';
-    var dom = bot === 'cos(x)' ? [0.2, 1.3] : DOM;
+    var dom = /cos/.test(bot) ? [0.2, 1.3] : DOM;
     var steps = [
       ruleStep('quotient', f, 'f is a quotient: ' + plain(top) + ' divided by ' + plain(bot) + '.'),
       exprStep('du', 'With top $u = ' + T(top) + '$, find $u\'$.', du, { lhs: "u' =", reveal: 'top', check: { d1: top }, domain: dom, mistakes: pieceSlips(top) }),
@@ -617,7 +648,7 @@
           { expr: '(' + g(du) + '*' + g(bot) + ' - ' + g(top) + '*' + g(dv) + ')/' + g(bot), why: 'Square the bottom: the denominator is v².' },
           { expr: g(du) + '/' + g(dv), why: 'The derivative of a quotient is not the quotient of the derivatives. Use (u′v − uv′)/v².' }] })
     ];
-    if(top === '1') steps.splice(1, 1);
+    if(/^[0-9]+$/.test(top)) steps.splice(1, 1);
     return { text: 'Differentiate $f(x) = ' + T(f) + '$.', fig: { tree: f }, steps: steps, meta: { f: f, top: top, bot: bot },
       solution: ['Quotient rule: $\\left(\\frac{u}{v}\\right)\' = \\frac{u\'v - uv\'}{v^2}$ with $u = ' + T(top) + '$, $v = ' + T(bot) + '$.', '$u\' = ' + DT(top) + '$ and $v\' = ' + DT(bot) + '$.', '$f\'(x) = \\frac{(' + DT(top) + ')(' + T(bot) + ') - (' + T(top) + ')(' + DT(bot) + ')}{(' + T(bot) + ')^2}$'] };
   }
@@ -643,18 +674,40 @@
   }
 
   /* ---------------------------------------------- chain */
+  /* Depth: outer (a power n from −3 to 6, √, ∛, sin, cos, tan, sec, eᵘ, ln, aᵘ) and inner (ax + b, ax² + b, x³ + bx,
+     ax² + bx, sin x, cos x, eˣ, ln x, √x, kx) are generated; an inner is kept only where the outer is defined on the
+     interval answers are compared on: about 900 functions. */
   var OUTER = [
-    { id: 'pow', make: function(u, n){ return '(' + u + ')^' + n; }, o: function(n){ return 'u^' + n; }, inner: ['3x + 1', '2x - 5', 'x^2 + 1', 'x^3 - 2x', 'sin(x)', 'x^2 + 3x'] },
-    { id: 'sqrt', make: function(u){ return 'sqrt(' + u + ')'; }, o: function(){ return 'sqrt(u)'; }, inner: ['3x + 1', 'x^2 + 1', 'x^3 + 4', '2x^2 + 5'] },
-    { id: 'sin', make: function(u){ return 'sin(' + u + ')'; }, o: function(){ return 'sin(u)'; }, inner: ['3x + 1', 'x^2', '4x', 'x^3 + 1', '2x^2 - x'] },
-    { id: 'cos', make: function(u){ return 'cos(' + u + ')'; }, o: function(){ return 'cos(u)'; }, inner: ['3x + 1', 'x^2', '5x', 'x^3', '2x - 1'] },
-    { id: 'tan', make: function(u){ return 'tan(' + u + ')'; }, o: function(){ return 'tan(u)'; }, inner: ['2x', 'x^2', '0.5x + 0.2'] },
-    { id: 'exp', make: function(u){ return 'e^(' + u + ')'; }, o: function(){ return 'e^u'; }, inner: ['3x', 'x^2', '-2x + 1', 'x^3 - x', 'sin(x)'] },
-    { id: 'ln', make: function(u){ return 'ln(' + u + ')'; }, o: function(){ return 'ln(u)'; }, inner: ['x^2 + 1', '3x + 2', 'x^3 + x', 'cos(x)', '5x'] }
+    { id: 'pow', make: function(u, n){ return '(' + u + ')^' + n; }, o: function(n){ return 'u^' + n; } },
+    { id: 'sqrt', make: function(u){ return 'sqrt(' + u + ')'; }, o: function(){ return 'sqrt(u)'; }, pos: true },
+    { id: 'cbrt', make: function(u){ return 'cbrt(' + u + ')'; }, o: function(){ return 'cbrt(u)'; }, pos: true },
+    { id: 'sin', make: function(u){ return 'sin(' + u + ')'; }, o: function(){ return 'sin(u)'; } },
+    { id: 'cos', make: function(u){ return 'cos(' + u + ')'; }, o: function(){ return 'cos(u)'; } },
+    { id: 'tan', make: function(u){ return 'tan(' + u + ')'; }, o: function(){ return 'tan(u)'; }, small: true },
+    { id: 'sec', make: function(u){ return 'sec(' + u + ')'; }, o: function(){ return 'sec(u)'; }, small: true },
+    { id: 'exp', make: function(u){ return 'e^(' + u + ')'; }, o: function(){ return 'e^u'; } },
+    { id: 'ln', make: function(u){ return 'ln(' + u + ')'; }, o: function(){ return 'ln(u)'; }, pos: true },
+    { id: 'base', make: function(u, n){ return n + '^(' + u + ')'; }, o: function(n){ return n + '^u'; } }
   ];
+  function innerPiece(r, O){
+    var a = r.int(1, 6), b = r.nonzero(-5, 5), bp = r.int(1, 6), k = r.int(0, 9), sg = function(v){ return v < 0 ? ' - ' + (-v) : ' + ' + v; };
+    if(O.small) return r.pick(['x/2', 'x/3', 'x/2 + 1/5', 'x^2/2', '2x/3', 'x^3/2']);
+    if(O.pos){ // positive on the interval
+      if(k < 3) return (a === 1 ? '' : a) + 'x + ' + bp;
+      if(k < 5) return (a === 1 ? '' : a) + 'x^2 + ' + bp;
+      if(k < 7) return 'x^3 + ' + (a === 1 ? '' : a) + 'x';
+      return r.pick(['e^x', 'x^2 + x', '2x^3 + 1', 'x + e^x', 'cos(x) + 2', 'sin(x) + 1']);
+    }
+    if(k < 2) return (a === 1 ? '' : a) + 'x' + sg(b);
+    if(k < 4) return (a === 1 ? '' : a) + 'x^2' + sg(b);
+    if(k === 4) return 'x^3' + sg(b) + 'x';
+    if(k === 5) return (a === 1 ? '' : a) + 'x^2' + sg(b) + 'x';
+    if(k === 6) return r.pick(['sin(x)', 'cos(x)', 'e^x', 'ln(x)', 'sqrt(x)']);
+    return (a === 1 ? r.int(2, 7) : a) + 'x';
+  }
   function sub_u(s, inner){ return s.replace(/u/g, '(' + inner + ')'); }
   function genChain(r){
-    var O = r.pick(OUTER), n = O.id === 'pow' ? r.pick([3, 4, 5, -2]) : 0, inner = r.pick(O.inner);
+    var O = r.pick(OUTER), n = O.id === 'pow' ? r.pick([2, 3, 4, 5, 6, -1, -2, -3]) : O.id === 'base' ? r.pick([2, 3, 5, 10]) : 0, inner = innerPiece(r, n < 0 ? { pos: true } : O);
     var f = O.make(inner, n), o = O.o(n), dinner = DS(inner);
     // the outer derivative with u put back: dO/du at u = inner
     var douT = str(douter(P(o, ['u']))), outerAtInner = sub_u(douT, inner);
@@ -664,8 +717,8 @@
       ruleStep('chain', f, 'f is a function of a function: the outer one is ' + plainU(o) + ' and the inside is u = ' + plain(inner) + '.'),
       exprStep('din', 'The inside is $u = ' + T(inner) + '$. Find $u\'$.', dinner, { lhs: "u' =", reveal: 'inner', check: { d1: inner } }),
       exprStep('dout', 'The outside is $' + T(o, ['u']) + '$. Differentiate it with respect to $u$, then put $u = ' + T(inner) + '$ back in.', outerAtInner, { lhs: '\\frac{d}{du}\\left(' + T(o, ['u']) + '\\right) =', reveal: 'outer', check: { outerAt: [o, inner] },
-        mistakes: O.id === 'cos' ? [{ expr: sub_u('sin(u)', inner), why: 'The derivative of cos u is −sin u.' }] : O.id === 'ln' ? [{ expr: sub_u('ln(u)', inner), why: 'The derivative of ln u is 1/u.' }] : [] }),
-      exprStep('d', 'Put it together: the outer derivative times the inner derivative.', key, { lhs: "f'(x) =", reveal: 'f', check: { d1: f }, domain: O.id === 'tan' ? [0.2, 0.9] : DOM,
+        mistakes: O.id === 'cos' ? [{ expr: sub_u('sin(u)', inner), why: 'The derivative of cos u is −sin u.' }] : O.id === 'ln' ? [{ expr: sub_u('ln(u)', inner), why: 'The derivative of ln u is 1/u.' }] : O.id === 'base' ? [{ expr: sub_u(n + '^u', inner), why: 'Only eᵘ is its own derivative: d/du aᵘ = aᵘ ln a.' }] : [] }),
+      exprStep('d', 'Put it together: the outer derivative times the inner derivative.', key, { lhs: "f'(x) =", reveal: 'f', check: { d1: f }, domain: O.small ? [0.2, 0.9] : DOM,
         mistakes: [{ expr: forgot, why: 'You forgot the inner derivative: multiply by u′ = ' + plain(dinner) + '.' }, { expr: sub_u(douT, dinner), why: 'Evaluate the outer derivative at the inside u, then multiply by u′. Do not put u′ inside it.' }] })
     ];
     return { text: 'Differentiate $f(x) = ' + T(f) + '$.', fig: { tree: f }, steps: steps, meta: { f: f, inner: inner, outer: o },
@@ -673,21 +726,34 @@
   }
 
   /* ---------------------------------------------- choosing the rules (3.5) */
+  /* Depth: fourteen shapes, each with n from 2 to 5 and k from 2 to 6; the piece that needs the second rule is read off
+     the function's own tree (so a template can never name the wrong piece): about 250 functions. */
   var MIXED = [
-    { f: function(n, k){ return 'x^' + n + ' sin(' + k + 'x)'; }, first: 'product', second: 'v', why: 'The top level is x^n times sin(kx): a product. The factor sin(kx) then needs the chain rule.' },
-    { f: function(n, k){ return 'e^(' + k + 'x)/(x^2 + 1)'; }, first: 'quotient', second: 'top', why: 'The top level is a quotient. Its top, e^(kx), needs the chain rule.' },
-    { f: function(n){ return '(x^2 + 1)^' + n + ' e^x'; }, first: 'product', second: 'u', why: 'The top level is a product. Its first factor, a power of (x² + 1), needs the chain rule.' },
-    { f: function(n){ return 'x^3 ln(x^2 + ' + n + ')'; }, first: 'product', second: 'v', why: 'The top level is a product. Its second factor, ln(x² + c), needs the chain rule.' },
-    { f: function(n, k){ return 'cos(x^2 e^x)'; }, first: 'chain', second: 'inner', why: 'The top level is cos of something: chain rule. Its inside, x²eˣ, needs the product rule.' },
-    { f: function(n, k){ return '(x sin(x))^' + n; }, first: 'chain', second: 'inner', why: 'The top level is a power of something: chain rule. Its inside, x sin x, needs the product rule.' },
-    { f: function(n, k){ return 'sqrt(x)/(' + k + 'x + 1)^2'; }, first: 'quotient', second: 'bottom', why: 'The top level is a quotient. Its bottom, a power of (kx + 1), needs the chain rule.' }
+    function(n, k){ return 'x^' + n + ' sin(' + k + 'x)'; },
+    function(n, k){ return 'e^(' + k + 'x)/(x^2 + ' + (n - 1) + ')'; },
+    function(n, k){ return '(x^2 + ' + (k - 1) + ')^' + n + ' e^x'; },
+    function(n, k){ return 'x^3 ln(x^2 + ' + n + ')'; },
+    function(n, k){ return 'cos(x^' + n + ' e^x)'; },
+    function(n, k){ return '(x sin(x))^' + n; },
+    function(n, k){ return 'sqrt(x)/(' + k + 'x + 1)^' + n; },
+    function(n, k){ return 'x^' + n + ' cos(' + k + 'x + 1)'; },
+    function(n, k){ return 'x^' + n + ' ln(' + k + 'x + 1)'; },
+    function(n, k){ return 'sin(x^' + n + ' ln(x))'; },
+    function(n, k){ return 'e^(x^' + n + ')/(' + k + 'x + 1)'; },
+    function(n, k){ return '(' + k + 'x + 1)^' + n + '/x'; },
+    function(n, k){ return 'e^(' + k + 'x) tan(x)'; },
+    function(n, k){ return 'sqrt(x^2 e^x + ' + k + ')'; }
   ];
+  var WHO = { u: 'first factor', v: 'second factor', top: 'top', bottom: 'bottom', inner: 'inside' };
   var WHERE = { u: 'in the first factor', v: 'in the second factor', top: 'in the top', bottom: 'in the bottom', inner: 'inside, on the inner function' };
   function genMixed(r){
-    var Mx = r.pick(MIXED), n = r.pick([2, 3, 4]), k = r.pick([2, 3, 5]), f = Mx.f(n, k);
-    var A = analyze(f), node = A.node, second = Mx.second;
-    var kid = node.kids.filter(function(c){ return c.role === second; })[0], need = kid && kid.node.rule;
-    var secondRule = need === 'chain' ? 'chain' : need === 'product' ? 'product' : need === 'quotient' ? 'quotient' : 'chain';
+    var n = r.int(2, 5), k = r.int(2, 6), f = r.pick(MIXED)(n, k);
+    var A = analyze(f), node = A.node, first = node.rule;
+    // the one piece that is itself a chain or a product: where the second rule is used
+    var kid = node.kids.filter(function(c){ return c.role !== 'outer' && (c.node.rule === 'chain' || c.node.rule === 'product' || c.node.rule === 'quotient'); })[0];
+    var second = kid ? kid.role : 'inner', need = kid && kid.node.rule;
+    var secondRule = need === 'product' ? 'product' : 'chain';
+    var Mx = { first: first, second: second, why: 'The top level is ' + (first === 'chain' ? 'a function of something: chain rule' : first === 'product' ? 'a product: product rule' : 'a quotient: quotient rule') + '. ' + (kid ? 'Its ' + WHO[second] + ', ' + plain(str(kid.node.t)) + ', ' + (secondRule === 'product' ? 'is a product: product rule.' : 'is a function inside a function: chain rule.') : '') };
     var forgot = null;
     // A likely slip: the chain-rule factor dropped in the piece that needs it.
     if(Mx.first === 'product' || Mx.first === 'quotient'){
@@ -780,32 +846,42 @@
     { f: 'arccos', d: function(u){ return '-1/sqrt(1 - (' + u + ')^2)'; }, t: '-\\frac{1}{\\sqrt{1 - u^2}}' },
     { f: 'arctan', d: function(u){ return '1/(1 + (' + u + ')^2)'; }, t: '\\frac{1}{1 + u^2}' }
   ];
+  /* Depth: arctan takes any inside (kx, xⁿ, ax + b, x² + b, eˣ, √x, ln x); arcsin and arccos take an inside that stays
+     inside (−1, 1) on its own interval (kx, x/k, xⁿ, x²/k); a constant multiple in front half the time: about 330. */
   function genInvTrig(r){
-    var I = r.pick(INVT), inner = I.f === 'arctan' ? r.pick(['3x', '2x', 'x^2', 'x^3', '5x + 1']) : r.pick(['2x', '3x', 'x^2', 'x/2']);
-    var f = I.f + '(' + inner + ')', din = DS(inner), key = g(I.d(inner)) + '*' + g(din);
-    var dom = I.f === 'arctan' ? DOM : inner === '3x' ? [0.05, 0.3] : inner === '2x' ? [0.05, 0.45] : [0.05, 0.9];
+    var I = r.pick(INVT), inner, dom = DOM;
+    if(I.f === 'arctan'){ var k = r.int(0, 6), a = r.int(2, 7), b = r.nonzero(-5, 5); inner = k === 0 ? a + 'x' : k === 1 ? 'x^' + r.int(2, 4) : k === 2 ? a + 'x ' + (b < 0 ? '- ' + (-b) : '+ ' + b) : k === 3 ? 'x^2 ' + (b < 0 ? '- ' + (-b) : '+ ' + b) : k === 4 ? 'e^x' : k === 5 ? 'sqrt(x)' : 'ln(x)'; }
+    else { var c = r.pick([['2x', [0.05, 0.45]], ['3x', [0.05, 0.3]], ['4x', [0.05, 0.22]], ['x/2', [0.05, 1.6]], ['x/3', [0.05, 2.5]], ['x^2', [0.05, 0.9]], ['x^3', [0.05, 0.9]], ['x^2/2', [0.05, 1.3]], ['x/4', [0.1, 3.5]], ['2x^2', [0.05, 0.65]]]); inner = c[0]; dom = c[1]; }
+    var m = r() < 0.5 ? 1 : r.pick([2, 3, 4, 5, -2]), core = I.f + '(' + inner + ')', f = m === 1 ? core : m + core;
+    var din = DS(inner), key = (m === 1 ? '' : '(' + m + ')*') + g(I.d(inner)) + '*' + g(din);
     var steps = [
       choiceStep('outer', $('\\frac{d}{du}\\' + I.f + ' u') + ' is', INVT.map(function(t){ return { t: $(t.t), ok: t === I, why: t === I ? 'The standard result (from implicit differentiation of the inverse).' : 'That is the derivative of ' + t.f + ' u.' }; }).concat([{ t: $('\\sec^2 u'), why: 'That is the derivative of tan u, not arctan u.' }]), '1.C', true),
       exprStep('din', 'The inside is $u = ' + T(inner) + '$. Find $u\'$.', din, { lhs: "u' =", reveal: 'inner', check: { d1: inner }, domain: dom }),
       exprStep('d', 'Find $f\'(x)$.', key, { lhs: "f'(x) =", reveal: 'f', check: { d1: f }, domain: dom,
-        mistakes: [{ expr: I.d(inner), why: 'You forgot the inner derivative u′ (chain rule).' }, { expr: g(I.f === 'arccos' ? I.d(inner).replace(/^-/, '') : '-' + I.d(inner)) + '*' + g(din), why: I.f === 'arccos' ? 'arccos has a minus sign in its derivative.' : 'Only arccos (and arccot) have a minus sign.' }] })
+        mistakes: [{ expr: (m === 1 ? '' : '(' + m + ')*') + I.d(inner), why: 'You forgot the inner derivative u′ (chain rule).' }, { expr: (m === 1 ? '' : '(' + m + ')*') + g(I.f === 'arccos' ? I.d(inner).replace(/^-/, '') : '-' + I.d(inner)) + '*' + g(din), why: I.f === 'arccos' ? 'arccos has a minus sign in its derivative.' : 'Only arccos (and arccot) have a minus sign.' }] })
     ];
     return { text: 'Differentiate $f(x) = ' + T(f) + '$.', fig: { tree: f }, steps: steps, meta: { f: f },
-      solution: ['$\\frac{d}{du}\\' + I.f + ' u = ' + I.t + '$, and the chain rule multiplies by $u\' = ' + DT(inner) + '$.', solved(f)] };
+      solution: ['$\\frac{d}{du}\\' + I.f + ' u = ' + I.t + '$, and the chain rule multiplies by $u\' = ' + DT(inner) + '$' + (m === 1 ? '' : '; the constant ' + m + ' multiplies through') + '.', solved(f)] };
   }
 
   /* ---------------------------------------------- second derivatives (3.6) */
+  /* Depth: twelve shapes with a from 1 to 5 and k from 2 to 5: about 200 functions. */
   var HIGH = [
     { f: function(a, k){ return a + 'x^4 - ' + k + 'x^3 + x'; }, x0: 1 },
-    { f: function(){ return 'x e^x'; }, x0: 0 },
-    { f: function(a, k){ return 'cos(' + k + 'x)'; }, x0: 0 },
-    { f: function(){ return 'x ln(x)'; }, x0: 1 },
-    { f: function(a, k){ return 'e^(' + k + 'x)'; }, x0: 0 },
-    { f: function(a){ return a + 'x^3 + 6/x'; }, x0: 1 },
-    { f: function(a, k){ return 'sin(' + k + 'x)'; }, x0: 0 }
+    { f: function(a){ return (a === 1 ? '' : a) + 'x e^x'; }, x0: 0 },
+    { f: function(a, k){ return (a === 1 ? '' : a) + 'cos(' + k + 'x)'; }, x0: 0 },
+    { f: function(a){ return (a === 1 ? '' : a) + 'x ln(x)'; }, x0: 1 },
+    { f: function(a, k){ return (a === 1 ? '' : a) + 'e^(' + k + 'x)'; }, x0: 0 },
+    { f: function(a, k){ return a + 'x^3 + ' + (2 * k) + '/x'; }, x0: 1 },
+    { f: function(a, k){ return (a === 1 ? '' : a) + 'sin(' + k + 'x)'; }, x0: 0 },
+    { f: function(a, k){ return 'x^' + (k + 1) + ' - ' + a + 'x^2'; }, x0: 1 },
+    { f: function(a, k){ return (a === 1 ? '' : a) + 'sqrt(x)'; }, x0: 1 },
+    { f: function(a, k){ return 'ln(' + k + 'x + ' + a + ')'; }, x0: 0 },
+    { f: function(a, k){ return (a === 1 ? '' : a) + 'x^2 e^(' + k + 'x)'; }, x0: 0 },
+    { f: function(a, k){ return '(x^2 + ' + a + ')^' + k; }, x0: 1 }
   ];
   function genHigher(r){
-    var H = r.pick(HIGH), a = r.pick([1, 2, 3]), k = r.pick([2, 3, 4]), f = H.f(a, k);
+    var H = r.pick(HIGH), a = r.int(1, 5), k = r.int(2, 5), f = H.f(a, k);
     var d1 = D(f), d1s = str(d1), d2 = simplify(deriv(d1)), d2s = str(d2), v2 = X.compile(d2)({ x: H.x0 });
     var steps = [
       exprStep('d1', 'Find $f\'(x)$.', d1s, { lhs: "f'(x) =", reveal: 'f', check: { d1: f } }),
@@ -813,7 +889,7 @@
         mistakes: [{ expr: d1s, why: 'That is f′. Differentiate f′ once more.' }] }),
       numStep('v', 'So $f\'\'(' + H.x0 + ') =$', v2, [{ value: X.compile(d1)({ x: H.x0 }), why: 'That is f′(' + H.x0 + '). Evaluate f″.' }], '1.E')
     ];
-    if(/sin|cos/.test(f)) steps[1].cell.expr.mistakes.push({ expr: str(simplify(mul(nn(1 / k), d2))), why: 'The chain rule gives a factor of ' + k + ' each time you differentiate, so k² in f″.' });
+    if(/^[0-9]*(sin|cos)/.test(f)) steps[1].cell.expr.mistakes.push({ expr: str(simplify(mul(nn(1 / k), d2))), why: 'The chain rule gives a factor of ' + k + ' each time you differentiate, so k² in f″.' });
     return { text: 'Let $f(x) = ' + T(f) + '$. Find $f\'\'(x)$ and $f\'\'(' + H.x0 + ')$.', fig: { graphs: { f: f, d1: d1s, d2: d2s, x0: H.x0 } }, steps: steps, meta: { f: f, x0: H.x0 },
       solution: ['$f\'(x) = ' + tex(d1) + '$', '$f\'\'(x) = ' + tex(d2) + '$', '$f\'\'(' + H.x0 + ') = ' + tn(v2) + '$'] };
   }
