@@ -80,21 +80,80 @@ export function unsubscribeUrl(row, env) {
   return `${apiUrl(env)}/api/unsubscribe?t=${encodeURIComponent(row.unsub_token)}`;
 }
 
-export function render(row, env) {
-  const unsub = unsubscribeUrl(row, env);
-  return fill({
+/* The look of the emails a student gets from Olivier (owner 2026-12-19, docs/trial.md): the site's navy and gold, the
+   plus logo, a greeting by first name when the account has one, a preview line of its own, and a plain-text copy.
+   The pass-ending and class emails keep the older plain card above (fill). */
+const F = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+const NAVY = '#0B1A33', GOLD = '#FFD23F', TEAL = '#2DE0C8', INK = '#17241F', MUTED = '#5B6B7A';
+
+export function firstName(name) {
+  const w = String(name || '').trim().split(/\s+/)[0] || '';
+  return /^[\p{L}][\p{L}'-]{0,29}$/u.test(w) ? w : '';
+}
+
+export function shell({ preheader, name, title, inner, footer }) {
+  const hi = firstName(name);
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title></head>` +
+    `<body style="margin:0;padding:0;background:#EEF1F5;"><div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(preheader)}</div>` +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EEF1F5;padding:28px 14px;"><tr><td align="center">` +
+    `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:460px;background:#FFFFFF;border-radius:18px;overflow:hidden;font-family:${F};">` +
+    `<tr><td style="background:${NAVY};padding:16px 24px;"><table role="presentation" cellpadding="0" cellspacing="0"><tr>` +
+    `<td style="width:28px;height:28px;background:#13284D;border-radius:8px;text-align:center;vertical-align:middle;font:900 20px/28px ${F};color:${TEAL};">+</td>` +
+    `<td style="padding-left:10px;font:800 16px ${F};color:#FFFFFF;">LevlPrep</td></tr></table></td></tr>` +
+    `<tr><td style="padding:28px 26px 8px;">` +
+    (hi ? `<div style="font-size:15px;color:${MUTED};padding-bottom:6px;">Hi ${esc(hi)},</div>` : '') +
+    `<div style="font-size:23px;font-weight:800;color:${INK};line-height:1.25;padding-bottom:12px;">${esc(title)}</div>` +
+    inner +
+    `</td></tr><tr><td style="padding:0 26px 24px;"><div style="border-top:1px solid #E6EAF0;padding-top:16px;font-size:12px;color:#8A96A3;line-height:1.6;">${footer}</div></td></tr>` +
+    `</table></td></tr></table></body></html>`;
+}
+
+function button(href, label, colors) {
+  return `<div style="padding:8px 0 16px;"><a href="${esc(href)}" style="display:block;text-align:center;background:${colors.bg};color:${colors.fg};font-size:16px;font-weight:800;text-decoration:none;padding:14px 20px;border-radius:12px;">${esc(label)}</a></div>`;
+}
+
+/* Olivier's name on the emails a student gets (owner 2026-12-19: personality, not a company robot), from the same
+   verified address REMINDER_FROM uses, and replies go to the hello@ inbox (the sending address cannot receive). */
+export function personalFrom(env) {
+  const m = /<([^>]+)>/.exec(String(env.REMINDER_FROM || ''));
+  return `Olivier at LevlPrep <${m ? m[1] : 'reminders@levlprep.com'}>`;
+}
+export const REPLY_TO = 'hello@levlprep.com';
+
+/* A reminder's words come from the student's browser (assets/reminders.js compose): "12 questions are due in X",
+   "Pick up X where you left off", a weekly goal or a streak. Due work gets "Review now"; the rest "Continue". */
+export function reminderParts(row, env) {
+  const due = /\bdue\b/i.test(row.title || '');
+  return {
     title: row.title,
     body: row.body,
+    preheader: due ? 'One short session keeps them fresh.' : row.body,
+    cta: due ? 'Review now' : 'Continue',
     // Only ever a page on this site, whatever the row says.
     url: withRef(siteUrl(env) + sitePath(row.url), 'email'),
-    cta: 'Pick up where you left off',
-    footer: (row.source === 'default'
+    why: row.source === 'default'
       ? 'You get these because you have a LevlPrep account.'
-      : 'You turned these on in your LevlPrep settings.') +
-      ' They come only after a few days away, at most once a week, and stop by themselves after three.' +
-      `<br><br><a href="${esc(unsub)}" style="color:#526C66;">Stop sending these</a>. No sign-in needed.` +
-      postalLine(),
+      : 'You turned these on in your LevlPrep settings.',
+  };
+}
+
+export function render(row, env) {
+  const unsub = unsubscribeUrl(row, env);
+  const p = reminderParts(row, env);
+  return shell({
+    preheader: p.preheader, name: row.first_name, title: p.title,
+    inner: `<div style="font-size:15px;color:${MUTED};line-height:1.55;padding-bottom:18px;">${esc(p.body)}</div>` +
+      button(p.url, p.cta, { bg: NAVY, fg: '#FFFFFF' }),
+    footer: `${esc(p.why)} Only after a few days away, at most once a week, and they stop after three.` +
+      `<br><a href="${esc(unsub)}" style="color:${MUTED};">Stop these emails</a>. No sign-in needed.` + postalLine(),
   });
+}
+
+export function renderText(row, env) {
+  const p = reminderParts(row, env), hi = firstName(row.first_name);
+  return (hi ? `Hi ${hi},\n\n` : '') + `${p.title}\n\n${p.body}\n\n${p.cta}: ${p.url}\n\n---\n${p.why} ` +
+    `Only after a few days away, at most once a week, and they stop after three.\nStop these emails: ${unsubscribeUrl(row, env)}` +
+    (POSTAL_ADDRESS ? `\nLevlPrep, ${POSTAL_ADDRESS}` : '');
 }
 
 /* What a Resend answer means for the row it was about.
@@ -134,10 +193,12 @@ async function send(row, env) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      from: env.REMINDER_FROM || 'LevlPrep <reminders@levlprep.com>',
+      from: personalFrom(env),
+      reply_to: REPLY_TO,
       to: [row.email],
       subject: row.title,
       html: render(row, env),
+      text: renderText(row, env),
       // The header every serious mail client turns into a one-click
       // Unsubscribe button of its own (RFC 8058: the client POSTs to it).
       // Without it, somebody who wants out presses "spam" instead, and that
@@ -391,23 +452,52 @@ async function reminderSkips(env, rows, now) {
   return { inClass, trialMailed };
 }
 
-/* The one email before the 3-day Premium trial ends (src/premium.js runTrialEnding decides who and when). It sells
-   something, so it carries the same one-click way out as the reminders (it also stops them). */
-export async function sendTrialEndingEmail(env, { to, unsubToken, title, body, url, cta }) {
+/* The one email before the 3-day Premium trial ends (src/premium.js runTrialEnding decides who and when, and
+   trialMessage the words). It sells something, so it carries the same one-click way out as the reminders (it also
+   stops them). Round 3 design approved by the owner 2026-12-19. */
+export function renderTrial(m, unsub) {
+  const check = (t) => `<tr><td style="padding:4px 0;font-size:15px;color:${INK};"><span style="display:inline-block;width:20px;height:20px;border-radius:50%;background:${GOLD};color:${NAVY};text-align:center;font:900 13px/20px ${F};margin-right:10px;">&#10003;</span>${esc(t)}</td></tr>`;
+  const stat = m.stat
+    ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F5F7FA;border-radius:14px;"><tr><td style="padding:16px 18px;">` +
+      `<div style="font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:${MUTED};">Your trial in ${esc(m.stat.course)}</div>` +
+      `<div style="font-size:34px;font-weight:900;color:${NAVY};line-height:1.1;padding-top:4px;">${m.stat.n} <span style="font-size:17px;font-weight:700;color:${MUTED};">${m.stat.n === 1 ? 'question' : 'questions'} answered</span></div>` +
+      `</td></tr></table>`
+    : `<div style="font-size:15px;color:${MUTED};line-height:1.55;">${esc(m.body)}</div>`;
+  return shell({
+    preheader: m.preheader, name: m.name, title: m.title,
+    inner: stat +
+      `<div style="font-size:15px;color:${INK};padding:18px 0 6px;font-weight:700;">Keep going with Premium:</div>` +
+      `<table role="presentation" cellpadding="0" cellspacing="0">${m.checks.map(check).join('')}</table>` +
+      `<div style="padding-top:14px;"></div>` + button(withRef(m.url, 'trial-email'), m.cta, { bg: GOLD, fg: NAVY }) +
+      `<div style="text-align:center;font-size:13px;color:${MUTED};margin-top:-6px;padding-bottom:16px;">${esc(m.terms)}</div>` +
+      `<div style="text-align:center;font-size:14px;padding-bottom:12px;"><a href="${esc(withRef(m.freeUrl, 'trial-email'))}" style="color:${NAVY};font-weight:700;">Not ready? Keep studying free</a></div>`,
+    footer: 'You’re getting this once, because your free trial is ending. Nothing is charged when it ends.' +
+      `<br><a href="${esc(unsub)}" style="color:${MUTED};">Stop LevlPrep emails</a>. No sign-in needed.` + postalLine(),
+  });
+}
+
+export function renderTrialText(m, unsub) {
+  const hi = firstName(m.name);
+  return (hi ? `Hi ${hi},\n\n` : '') + `${m.title}\n\n` +
+    (m.stat ? `You answered ${m.stat.n} ${m.stat.n === 1 ? 'question' : 'questions'} in ${m.stat.course} during your trial.\n\n` : `${m.body}\n\n`) +
+    `Keep going with Premium: ${m.checks.join(', ')}.\n\n${m.cta}: ${withRef(m.url, 'trial-email')}\n${m.terms}\n\n` +
+    `Not ready? Keep studying free: ${withRef(m.freeUrl, 'trial-email')}\n\n---\n` +
+    `You're getting this once, because your free trial is ending. Nothing is charged when it ends.\nStop LevlPrep emails: ${unsub}` +
+    (POSTAL_ADDRESS ? `\nLevlPrep, ${POSTAL_ADDRESS}` : '');
+}
+
+export async function sendTrialEndingEmail(env, { to, unsubToken, ...m }) {
   const unsub = `${apiUrl(env)}/api/unsubscribe?t=${encodeURIComponent(unsubToken)}`;
   const res = await timedFetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: env.REMINDER_FROM || 'LevlPrep <reminders@levlprep.com>',
+      from: personalFrom(env),
+      reply_to: REPLY_TO,
       to: [to],
-      subject: title,
-      html: fill({
-        title, body, url: withRef(url, 'trial-email'), cta,
-        footer: 'You’re getting this once, because your free Premium trial is ending. Nothing is charged: when it ends you go back to the free plan.' +
-          `<br><br><a href="${esc(unsub)}" style="color:#526C66;">Stop LevlPrep emails</a>. No sign-in needed.` +
-          postalLine(),
-      }),
+      subject: m.title,
+      html: renderTrial(m, unsub),
+      text: renderTrialText(m, unsub),
       headers: {
         'List-Unsubscribe': `<${unsub}>`,
         'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',

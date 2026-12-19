@@ -117,6 +117,8 @@ export function isDuplicateFixedPass(passId, startsAt) {
    folder, "bio"; assets/premium.js returnCourse() reads either. */
 const URL_COURSE = { apbio: 'bio', apchem: 'chem', apphys: 'physics', apcalc: 'calculus', apcalcbc: 'calculus-bc', apstat: 'statistics', apenv: 'environmental-science', appsych: 'psychology', apprecalc: 'precalculus', apmacro: 'macroeconomics', apmicro: 'microeconomics', aphug: 'human-geography' };
 export const urlCourse = (course) => URL_COURSE[course] || course;
+// A course's home folder (assets/courses.js path): the URL name, except A&P's longer folder.
+export const courseHome = (course) => (course === 'anp' ? 'anatomy-physiology' : urlCourse(course));
 
 const SITE = 'https://levlprep.com';
 const DAY_MS = 86400000;
@@ -933,25 +935,58 @@ export function trialTop(use) {
   }
   return best;
 }
-export function trialMessage(row, now, base = SITE) {
+/* What Premium costs, as assets/premium.js states it (worker-trial.test.mjs fails if they drift): each course's
+   cheapest pass, how many passes it has ("for" one, "from" several) and the founding discount. */
+export const LOWEST_PRICE = { nremt: 29, ochem: 29, anp: 29, apbio: 25, apchem: 25, apphys: 25, apcalc: 25, apcalcbc: 25, apstat: 25, apenv: 25, appsych: 25, apmacro: 25, apmicro: 25, aphug: 25, apprecalc: 25, genetics: 29 };
+export const MULTI_PASS = new Set(['ochem', 'anp', 'genetics']);
+export const FOUNDING = { off: 30, until: '2027-01-31' };
+function foundingLive(now) { return now < Date.parse(FOUNDING.until + 'T23:59:59-10:00'); }
+function dollars(n) { return '$' + (Math.round(n * 100) / 100).toFixed(2); }
+export function trialPrice(course, now) {
+  const low = LOWEST_PRICE[course];
+  if (!low) return null;
+  const live = foundingLive(now);
+  const until = new Date(FOUNDING.until + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  return {
+    text: (MULTI_PASS.has(course) ? 'from ' : 'for ') + dollars(live ? low * (100 - FOUNDING.off) / 100 : low),
+    terms: 'One time, no subscription.' + (live ? ` Founding price until ${until}.` : ''),
+  };
+}
+
+/* onSale: which courses can be bought right now (a pass in the POLAR_PRODUCTS setting); null means "assume all". */
+export function trialMessage(row, now, base = SITE, onSale = null) {
   const left = Date.parse(row.ends_at) - now;
   const when = left <= 14 * 3600000 ? 'today' : 'tomorrow';
+  const sellable = (c) => !onSale || onSale.has(c);
   const top = trialTop(row.use);
-  if (top) {
-    return {
-      title: `Your free Premium ends ${when}`,
-      body: `You answered ${top.n} ${top.n === 1 ? 'question' : 'questions'} in ${COURSE_NAMES[top.course]} during your trial. ` +
-        'Keep Premium for unlimited questions, every exam and every lesson. Or go back to the free plan, with 15 questions a day.',
-      url: `${base}/premium.html?course=${encodeURIComponent(urlCourse(top.course))}`,
-      cta: 'Keep Premium',
-    };
-  }
+  const title = `Your free Premium ends ${when}`;
+  const checks = ['Unlimited questions', 'Unlimited exams', 'Every lesson'];
+  const course = top && sellable(top.course) ? top.course : null;
+  const price = course && trialPrice(course, now);
+  const home = top ? `${base}/${courseHome(top.course)}/` : `${base}/`;
   return {
-    title: `Your free Premium ends ${when}`,
-    body: `Unlimited questions, every exam and every lesson are yours until it ends. After that you keep studying free, with 15 questions a day.`,
-    url: `${base}/premium.html`,
-    cta: 'See Premium',
+    name: row.first_name || '',
+    title,
+    preheader: top
+      ? `${top.n} ${top.n === 1 ? 'question' : 'questions'} in your trial. Here’s how to keep it going.`
+      : 'Unlimited questions until it ends, then the free plan.',
+    body: 'Unlimited questions, every exam and every lesson are yours until it ends.',
+    stat: top ? { course: COURSE_NAMES[top.course], n: top.n } : null,
+    checks,
+    cta: price ? `Keep Premium ${price.text}` : 'See Premium',
+    terms: price ? price.terms : 'One time, no subscription.',
+    url: course ? `${base}/premium.html?course=${encodeURIComponent(urlCourse(course))}` : `${base}/premium.html`,
+    freeUrl: home,
   };
+}
+
+function sellableCourses(env) {
+  try {
+    const products = productMap(env);
+    const ids = Object.keys(products || {});
+    if (!ids.length) return null;
+    return new Set(ids.filter((id) => PASSES[id]).map((id) => PASSES[id].course));
+  } catch { return null; }
 }
 
 export async function runTrialEnding(env, now = Date.now()) {
@@ -961,7 +996,7 @@ export async function runTrialEnding(env, now = Date.now()) {
   const soon = new Date(now + TRIAL_NOTICE_HOURS * 3600000).toISOString();
   const after = new Date(now + 3600000).toISOString();
   const res = await sb(env,
-    `premium_trials?select=id,user_id,ends_at,use,unsub_token&ending_emailed_at=is.null&user_id=not.is.null` +
+    `premium_trials?select=id,user_id,first_name,ends_at,use,unsub_token&ending_emailed_at=is.null&user_id=not.is.null` +
     `&ends_at=gt.${after}&ends_at=lte.${soon}&order=ends_at.asc&limit=${EMAIL_BATCH}`);
   if (!res.ok) return { error: `read failed: ${res.status}` };
   const rows = await res.json();
@@ -977,6 +1012,7 @@ export async function runTrialEnding(env, now = Date.now()) {
   (await out.json()).forEach((r) => skip.add(r.user_id));
   (await paid.json()).forEach((r) => skip.add(r.user_id));
 
+  const onSale = sellableCourses(env);
   let sent = 0, skipped = 0, noEmail = 0, dropped = 0, failed = 0;
   for (const row of rows) {
     try {
@@ -987,7 +1023,7 @@ export async function runTrialEnding(env, now = Date.now()) {
         if (!email) {
           noEmail++;
         } else {
-          const msg = trialMessage(row, now, siteUrl(env));
+          const msg = trialMessage(row, now, siteUrl(env), onSale);
           const result = await sendTrialEndingEmail(env, { to: email, unsubToken: row.unsub_token, ...msg });
           if (result.config) { failed++; break; }
           if (!result.ok && !result.gone) { failed++; continue; }

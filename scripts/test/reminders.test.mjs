@@ -47,15 +47,15 @@ test('one course names the course and the count', () => {
   const { R } = fresh();
   due(R, 'nremt', 12, 'NREMT-EMT Prep');
   const text = R.compose();
-  assert.match(text.title, /12 questions due/);
-  assert.match(text.body, /NREMT-EMT Prep/);
+  assert.match(text.title, /12 questions are due in NREMT-EMT Prep/);
+  assert.match(text.body, /right before you’d forget/);
   assert.equal(text.url, '/nremt/');
 });
 
 test('one question is not "1 questions"', () => {
   const { R } = fresh();
   due(R, 'nremt', 1, 'NREMT-EMT Prep');
-  assert.match(R.compose().title, /^1 question due/);
+  assert.match(R.compose().title, /^1 question is due/);
 });
 
 test('two courses are both named, largest first', () => {
@@ -231,8 +231,8 @@ test('a course with the shared progress record is counted without reporting itse
   progress(b, 'apbio_', [b.now() - HOUR, b.now() - 5 * HOUR, b.now() + 60000, b.now() + 7 * 86400000, 0]);
   R.scanCourses();
   const text = R.compose();
-  assert.match(text.title, /^3 questions due/);
-  assert.match(text.body, /AP® Biology/);
+  assert.match(text.title, /^3 questions are due/);
+  assert.match(text.title, /AP® Biology/);
   assert.equal(text.url, '/bio/review.html');
 });
 
@@ -242,7 +242,7 @@ test('a course never opened leaves no record, and a cleared queue stops being qu
   assert.equal(R.compose(), null);
   progress(b, 'apchem_', [b.now() - 1000]);
   R.scanCourses();
-  assert.match(R.compose().title, /1 question due/);
+  assert.match(R.compose().title, /1 question is due/);
   progress(b, 'apchem_', [0]);
   R.scanCourses();
   assert.equal(R.compose(), null);
@@ -253,7 +253,7 @@ test('NREMT and ochem keep their own numbers', () => {
   due(R, 'nremt', 12, 'NREMT-EMT Prep');
   progress(b, 'nremt_', [b.now() - 1000]);   // not the shape NREMT uses; must not overwrite its report
   R.scanCourses();
-  assert.match(R.compose().title, /^12 questions due/);
+  assert.match(R.compose().title, /^12 questions are due/);
 });
 
 test('every live course has a review page for its reminder to open', async () => {

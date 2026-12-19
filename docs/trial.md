@@ -23,6 +23,17 @@
 - Analytics: trial passes have an order id and no amount. Count sales with `amount_cents > 0`, never
   `order_id is not null`.
 
+## The emails (round 3, owner 2026-12-19)
+- From "Olivier at LevlPrep" (`personalFrom`, same verified address as REMINDER_FROM), replies to hello@levlprep.com.
+  Owner: personality, not a company robot. Pass-ending and class emails stay "LevlPrep".
+- Navy and gold with the plus logo (`shell` in worker/src/email.js), "Hi <first name>," when the account has a name
+  (`first_name` on email_reminders and premium_trials, from Google's profile), a preview line of its own, a plain-text copy.
+- Trial: big count of questions answered, the limit card's three checks, gold "Keep Premium for $X" (founding price
+  while it lasts; "from" for courses with two passes; prices in `LOWEST_PRICE`, tested against assets/premium.js),
+  "One time, no subscription." and a "Not ready? Keep studying free" link to the course home.
+- Reminders: "12 questions are due in <course>" with "Review now", or "Pick up <course> where you left off" with the
+  path's next stop and "Continue" (wording from assets/reminders.js compose, also used by push).
+
 ## Owner steps
 1. Apply the migration (before the merge: the new site code calls the new `save_email_reminder` argument).
 2. Merge. The Worker deploys with it.

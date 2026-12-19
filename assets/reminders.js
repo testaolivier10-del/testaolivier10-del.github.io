@@ -234,9 +234,10 @@
 
     var top = state[courses[0]];
     if (courses.length === 1) {
+      // Round 3 wording (owner 2026-12-19): the subject says how many and where; the line says why now.
       return {
-        title: top.due + (top.due === 1 ? ' question' : ' questions') + ' due',
-        body: top.label + ' — ready when you are.',
+        title: top.due + (top.due === 1 ? ' question is' : ' questions are') + ' due in ' + top.label,
+        body: 'Reviewing now, right before you’d forget, is what makes it stick.',
         url: top.url,
       };
     }
@@ -646,11 +647,16 @@
     var last = Object.keys(state).map(function (k) { return state[k]; })
       .filter(function (x) { return x && x.label; })
       .sort(function (a, b) { return (b.at || 0) - (a.at || 0); })[0];
-    if (last) return { title: 'Ready when you are', body: last.label + ': pick up where you left off.', url: last.url || '/' };
     var course = document.body && document.body.getAttribute ? document.body.getAttribute('data-course') : null;
     var hit = course && REMINDER_COURSES.filter(function (c) { return c.key === course; })[0];
-    if (hit) return { title: 'Ready when you are', body: hit.name + ': pick up where you left off.', url: hit.path };
-    return { title: 'Ready when you are', body: 'Your courses are where you left them.', url: '/' };
+    var name = last ? last.label : hit ? hit.name : '';
+    var url = last ? (last.url || '/') : hit ? hit.path : '/';
+    // The next stop on that course's path, when the course home has written one (assets/course/path.js).
+    var pw = read('levlprep_pathweek_v1', {}), next = '';
+    Object.keys(pw).forEach(function (k) { var x = pw[k]; if (x && x.next && (!name || x.label === name)) next = x.next; });
+    var body = (next ? 'Up next: ' + next + '. ' : '') + 'One short session keeps it fresh.';
+    if (name) return { title: 'Pick up ' + name + ' where you left off', body: body, url: url };
+    return { title: 'Pick up where you left off', body: body, url: '/' };
   }
 
   /* opts.source: 'default' (on for a new account) or 'chosen' (the student turned it on). Only a choice clears an

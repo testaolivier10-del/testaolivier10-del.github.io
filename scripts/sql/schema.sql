@@ -4882,6 +4882,8 @@ $$;
 alter table public.email_reminders add column if not exists source text not null default 'chosen';
 alter table public.email_reminders drop constraint if exists email_reminders_source_check;
 alter table public.email_reminders add constraint email_reminders_source_check check (source in ('default', 'chosen'));
+-- The name on the account (Google gives one), for "Hi Olivier," in the email; the Worker uses the first word.
+alter table public.email_reminders add column if not exists first_name text;
 
 -- Before this, the unsubscribe link deleted the row and the student's own browser wrote it back on the next visit.
 -- An opt out now stays until the student turns reminders on again themselves.
@@ -4907,6 +4909,7 @@ as $$
 declare
   uid uuid := auth.uid();
   addr text;
+  v_name text;
   v_next timestamptz;
   v_url text;
 begin
@@ -4923,7 +4926,8 @@ begin
     return;
   end if;
 
-  select email into addr from auth.users where id = uid;
+  select u.email, left(coalesce(u.raw_user_meta_data->>'full_name', u.raw_user_meta_data->>'name', ''), 60)
+    into addr, v_name from auth.users u where u.id = uid;
   if addr is null then
     raise exception 'no address on this account';
   end if;
@@ -4932,9 +4936,9 @@ begin
                  else least(greatest(p_next_send_at, now()), now() + interval '8 days') end;
   v_url := case when p_url ~ '^/([^/\\]|$)' then left(p_url, 200) else '/' end;
 
-  insert into public.email_reminders (user_id, email, next_send_at, title, body, url, unanswered, failures, source)
+  insert into public.email_reminders (user_id, email, first_name, next_send_at, title, body, url, unanswered, failures, source)
   values (
-    uid, addr, v_next,
+    uid, addr, nullif(v_name, ''), v_next,
     left(coalesce(nullif(p_title, ''), 'Ready when you are'), 80),
     left(coalesce(nullif(p_body, ''), 'Your courses are where you left them.'), 200),
     v_url,
@@ -4943,6 +4947,7 @@ begin
   )
   on conflict (user_id) do update set
     email        = excluded.email,
+    first_name   = excluded.first_name,
     next_send_at = excluded.next_send_at,
     title        = excluded.title,
     body         = excluded.body,
@@ -4984,6 +4989,7 @@ create table if not exists public.premium_trials (
   id                bigint generated always as identity primary key,
   user_id           uuid unique references auth.users(id) on delete set null,
   email_key         text not null unique,
+  first_name        text,
   started_at        timestamptz not null default now(),
   ends_at           timestamptz not null,
   -- Questions answered per course during the trial, from the score card (trial_use below): {"nremt": 85}.
@@ -5011,8 +5017,10 @@ begin
     if new.email is null or new.email = '' then return new; end if;
     v_key := public.referral_email_key(new.email);
     if exists (select 1 from public.premium_trials t where t.email_key = v_key) then return new; end if;
-    insert into public.premium_trials (user_id, email_key, ends_at)
-    values (new.id, v_key, now() + interval '3 days')
+    insert into public.premium_trials (user_id, email_key, first_name, ends_at)
+    values (new.id, v_key,
+            nullif(left(coalesce(new.raw_user_meta_data->>'full_name', new.raw_user_meta_data->>'name', ''), 60), ''),
+            now() + interval '3 days')
     on conflict do nothing;
     if not found then return new; end if;
     -- Every course premium_passes accepts, read from its own check, so a new course joins the trial with no change here.
