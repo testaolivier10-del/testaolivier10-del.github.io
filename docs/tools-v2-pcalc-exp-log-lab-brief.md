@@ -104,3 +104,32 @@ each sends tool-open, tool-touch, tool-mode and tool-use, nothing under automati
 - The fold is a flat slide of each point to its mirror (through the line y = x), not a 3D page turn.
 - The slide rule's C scale runs off the right end when the slide is far right (its numbers there are not drawn).
 - No real phone, no screen reader pass, no real students; the independent review is next.
+
+## Review fixes (2026-12-18)
+
+Review: `docs/tools-v2-reviews/pcalc-lean1-review-2026-12-18.md` (BLOCK, five must fixes). All five must fixes and the
+should fixes for this tool are done; the numbers and text that changed need the reviewer's recheck.
+
+- Must 1, semi-log numbers: `semiShown(F)` in `math/exp-log-lab.js` gives slope and intercept to four decimals and b,
+  a computed from those shown exponents. The cause line reads "slope 0.2039 → b = 10^0.2039 ≈ 1.599" and "intercept
+  1.0816 → a = 10^1.0816 ≈ 12.067"; the graph's label and the takeaway use the same numbers.
+- Must 2, slide rule sum: `ruleLine(kind, u, v)` gives each log to three decimals and the arithmetic of those shown
+  parts; the last pill is "≈ log(u × v) = log r" (or "≈ log r" when r itself is rounded). Same for the quotient and
+  the power ("3 · 0.301 = 0.903").
+- Must 3, raw TeX: `Nt`, `Mt` and the eval slip's power wrapped in `$…$`.
+- Must 4: a negative base is parenthesized in the forms slips ("not $(-1)^{10}$", "not $10 \cdot (-1)$").
+- Must 5: the `intro` and `howItWorks` in `precalculus/data/tools/exp-log-lab.json` rewritten for the jars, the
+  fold, the slide rule and Straighten, in plain text with HTML sub and sup (no TeX), so they read the same in
+  Explore's "?" and in Test yourself's "About this drill".
+- Should 1 to 3: "cube root" (and square, fourth, fifth, sixth); the isolate type never adds 0; a log equation with
+  nothing added to x is one step; a factor of 1 is not printed in the same-base type; the w − u slip now says it
+  drops the factors the bases put on the exponents.
+- Should 4: m and b knobs sit just above their jar's lid; "each coin = N" is off the shelf and the ruler (above the
+  jars, or the top corner); room under the step ruler so the first visit "Drag" chip is not cut at 1440.
+- Should 5: the first tab's phone name is "+ or ×", so every tab's number badge is inside its tab at 390.
+- Tests: three new cases in `scripts/test/apprecalc-tool-exp-log-lab.test.mjs` (semi-log 10^shown agrees with the
+  shown b and a for every data set; the slide rule's sum adds up in every grid state, 4000+; no TeX outside `$…$`, no
+  bare negative base, no "3th", "+ 0" or "1(x" in 600 problems per kind). The sweep checks both on screen too.
+- Still as before (not must fixes): with small m and b the jars are short and the band above them is empty (the
+  jars stay sized to what they hold); the bracket labels on the slide rule give each log rounded to three decimals,
+  so the result bracket can differ from the pill's sum in the last digit (the pill says ≈).

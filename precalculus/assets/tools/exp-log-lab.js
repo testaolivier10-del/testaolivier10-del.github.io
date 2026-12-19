@@ -85,7 +85,7 @@
   var SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '.': '·' };
   function sup(v){ return String(v).replace(/./g, function(c){ return SUP[c] || c; }); }
   function sub(v){ return String(v).replace(/./g, function(c){ return SUB[c] || c; }); }
-  var TAB = { ratios: { label: 'Add or multiply', short: 'Add, multiply' }, inverse: { label: 'Inverse', short: 'Inverse' }, rules: { label: 'Log rules', short: 'Rules' }, semilog: { label: 'Semi-log', short: 'Semi-log' } };
+  var TAB = { ratios: { label: 'Add or multiply', short: '+ or ×' }, inverse: { label: 'Inverse', short: 'Inverse' }, rules: { label: 'Log rules', short: 'Rules' }, semilog: { label: 'Semi-log', short: 'Semi-log' } };
   var PURPOSE = { ratios: 'A line adds the same amount each step; an exponential multiplies.', inverse: 'y = log_b x undoes y = bˣ: every point swaps, a mirror in y = x.',
     rules: 'Logs turn multiplying into adding lengths: that is a slide rule.', semilog: 'Exponential data plotted as log₁₀ y against x fall on a line.' };
   var TAKE = { ratios: 'A line adds the same amount each step; an exponential multiplies by the same factor, so it passes any line in the end.',
@@ -162,7 +162,7 @@
     function geo(W, H){
       var g = { W: W, H: H, wide: W / H >= 1.15 && W >= 600 };
       if(S.tab === 'ratios'){
-        if(g.wide){ g.jx0 = 16; g.jx1 = Math.round(W * 0.46); g.jt = 20; g.jb = H - 16; g.px0 = g.jx1 + 58; g.px1 = W - 22; g.pt = 34; g.pb = H - 44; }
+        if(g.wide){ g.jx0 = 16; g.jx1 = Math.round(W * 0.46); g.jt = 20; g.jb = H - 36; g.px0 = g.jx1 + 58; g.px1 = W - 22; g.pt = 34; g.pb = H - 44; }
         else { g.jx0 = 10; g.jx1 = W - 10; g.jt = 10; g.jb = Math.round(H * 0.56); g.px0 = 50; g.px1 = W - 18; g.pt = g.jb + 30; g.pb = H - 36; }
       } else if(S.tab === 'inverse'){
         var side = Math.min(W - 70, H - 64); g.side = side; g.ox = Math.round((W - side) / 2 + 14); g.oy = Math.round((H - side) / 2 - 6); g.lo = -3; g.hi = 8;
@@ -182,9 +182,9 @@
       min: 0, max: NSTEP, step: 1, value: S.x, track: [0, 0, 1, 0], valuetext: function(v){ return 'step ' + v + '. ' + srState(); },
       onInput: function(v){ hideCue(true); tourDid('step'); if(steps.playing()) steps.stop(); glideStep(+v); } });
     var mK = K.drag(layer, { key: 'apprecalc-exp-log-lab-m', quiet: true, label: 'm, the coins the left jar gains each step (1 to 8)', min: 1, max: 8, step: 1, value: S.m, track: [0, 0, 1, 0],
-      tag: function(v){ return '+' + v + ' a step'; }, onInput: function(v){ S.m = +v; S.took = false; hideCue(true); drawStatic(); draw(); } });
+      tag: function(v){ return '+' + v + ' a step'; }, onInput: function(v){ S.m = +v; S.took = false; S.held = mK; hideCue(true); drawStatic(); placeAll(); draw(); }, onEnd: function(){ S.held = null; placeAll(); draw(); } });
     var bK = K.drag(layer, { key: 'apprecalc-exp-log-lab-b', quiet: true, label: 'b, the factor the right jar is multiplied by each step (0.5 to 3)', min: 0.5, max: 3, step: 0.1, value: S.b, track: [0, 0, 1, 0],
-      tag: function(v){ return '×' + g3(+v) + ' a step'; }, onInput: function(v){ S.b = +(+v).toFixed(1); S.took = false; hideCue(true); drawStatic(); draw(); } });
+      tag: function(v){ return '×' + g3(+v) + ' a step'; }, onInput: function(v){ S.b = +(+v).toFixed(1); S.took = false; S.held = bK; hideCue(true); drawStatic(); placeAll(); draw(); }, onEnd: function(){ S.held = null; placeAll(); draw(); } });
     function pxMin(){ return Math.max(-3, Math.log(0.12) / Math.log(S.ib)); }
     function pxMax(){ return Math.log(7.6) / Math.log(S.ib); }
     var ptK = K.handle(layer, { key: 'apprecalc-exp-log-lab-point', label: 'A point on y = b to the x: drag it along the curve. Its mirror on y = log base b of x swaps the coordinates. Arrow keys move it.',
@@ -219,7 +219,8 @@
     function put(k, tr){ k._tr = tr; k.place(tr); }
     function placeAll(){
       if(!G) return;
-      if(S.tab === 'ratios'){ put(stepK, [G.stepT0, G.stepY, G.stepT1, G.stepY]); put(mK, [G.mT0, G.knY, G.mT1, G.knY]); put(bK, [G.bT0, G.knY, G.bT1, G.knY]); }
+      // m and b sit just above their jar's lid (the jars' height follows m and b; the knob being dragged stays put until let go)
+      if(S.tab === 'ratios'){ var ky = jarTop() - 30; put(stepK, [G.stepT0, G.stepY, G.stepT1, G.stepY]); if(S.held !== mK) put(mK, [G.mT0, ky, G.mT1, ky]); if(S.held !== bK) put(bK, [G.bT0, ky, G.bT1, ky]); }
       else if(S.tab === 'inverse') ptK.place();
       else if(S.tab === 'rules') placeRule();
     }
@@ -308,11 +309,11 @@
         o.push('<ellipse class="el2-coin' + (pt ? ' is-part' : '') + '" cx="' + r1(x) + '" cy="' + r1(y) + '" rx="' + r1(pt ? Math.max(2.5, 11 * part) : 11) + '" ry="4.4"/>'); }
       return n;
     }
+    function jarUnit(){ var g = G, cols = Math.floor((g.J[0].w - 12) / 25); return { cols: cols, unit: unitFor(cols * Math.floor((g.shelf - g.jTop - 10) / 8.4)) }; }
+    // each jar is as tall as the most it will hold over the eight steps (never overflowing, never mostly empty)
+    function jarTop(){ var g = G, ju = jarUnit(), most = 0; for(var q = 0; q <= NSTEP; q++) most = Math.max(most, Lv(q), Ev(q)); return Math.max(g.jTop, g.shelf - 18 - Math.ceil((Math.floor(most / ju.unit + 1e-9) + 1) / ju.cols) * 8.4); }
     function drawRatios(o, L){
-      var g = G, dx = S.dx, J = g.J, bot = g.shelf, cols = Math.floor((J[0].w - 12) / 25), cap = cols * Math.floor((bot - g.jTop - 10) / 8.4), unit = unitFor(cap);
-      // each jar is as tall as the most it will hold over the eight steps (never overflowing, never mostly empty)
-      var most = 0; for(var q = 0; q <= NSTEP; q++) most = Math.max(most, Lv(q), Ev(q));
-      var top = Math.max(g.jTop, bot - 18 - Math.ceil((Math.floor(most / unit + 1e-9) + 1) / cols) * 8.4);
+      var g = G, dx = S.dx, J = g.J, bot = g.shelf, unit = jarUnit().unit, top = jarTop();
       [0, 1].forEach(function(j){ var Jj = J[j]; o.push('<rect class="el2-jar-back" x="' + r1(Jj.x) + '" y="' + r1(top) + '" width="' + r1(Jj.w) + '" height="' + r1(bot - top) + '" rx="12"/>'); });
       var nL = coins(o, J[0], Lv(dx), unit, top, bot), nE = coins(o, J[1], Ev(dx), unit, top, bot);
       [0, 1].forEach(function(j){ var Jj = J[j]; o.push('<rect x="' + r1(Jj.x) + '" y="' + r1(top) + '" width="' + r1(Jj.w) + '" height="' + r1(bot - top) + '" rx="12" fill="url(#' + id + '-glass)" class="el2-jar"/><rect class="el2-lid" x="' + r1(Jj.x + 6) + '" y="' + r1(top - 8) + '" width="' + r1(Jj.w - 12) + '" height="9" rx="3"/>'); });
@@ -323,11 +324,11 @@
       xs.forEach(function(s){ o.push('<circle class="el2-dot is-L" cx="' + r1(g.gx(s)) + '" cy="' + r1(g.gy(Lv(s))) + '" r="5"/><circle class="el2-dot is-E" cx="' + r1(g.gx(s)) + '" cy="' + r1(Math.max(g.pt - 12, g.gy(Ev(s)))) + '" r="5"/>'); BOX.push([g.gx(s) - 3, g.gy(Lv(s)) - 3, g.gx(s) + 3, g.gy(Lv(s)) + 3]); });
       o.push('<line class="el2-cur" x1="' + r1(g.gx(dx)) + '" y1="' + r1(g.pt - 8) + '" x2="' + r1(g.gx(dx)) + '" y2="' + r1(g.pb) + '"/>');
       var x = S.x, lt = 'L(' + x + ') = ' + g3(Lv(x)), et = 'E(' + x + ') = ' + g3(Ev(x));
-      L.push(['is-L', 'L(x) = 2 + ' + S.m + 'x', [[J[0].x + J[0].w / 2, top - 22, 'middle'], [J[0].x + J[0].w / 2, top + 64, 'middle']], false, 1]);
-      L.push(['is-E', 'E(x) = 2 · ' + g3(S.b) + 'ˣ', [[J[1].x + J[1].w / 2, top - 22, 'middle'], [J[1].x + J[1].w / 2, top + 64, 'middle']], false, 1]);
+      L.push(['is-L', 'L(x) = 2 + ' + S.m + 'x', [[J[0].x + J[0].w / 2, top - 96, 'middle'], [J[0].x + J[0].w / 2, top + 64, 'middle']], false, 1]);
+      L.push(['is-E', 'E(x) = 2 · ' + g3(S.b) + 'ˣ', [[J[1].x + J[1].w / 2, top - 96, 'middle'], [J[1].x + J[1].w / 2, top + 64, 'middle']], false, 1]);
       L.push(['is-L', lt, [[J[0].x + J[0].w / 2, top + 18, 'middle'], [J[0].x + J[0].w / 2, top + 40, 'middle']], true, 1]);
       L.push(['is-E', et, [[J[1].x + J[1].w / 2, top + 18, 'middle'], [J[1].x + J[1].w / 2, top + 40, 'middle']], true, 1]);
-      L.push(['is-ink', 'each coin = ' + unit, [[(g.jx0 + g.jx1) / 2, g.shelf + 7, 'middle'], [g.jx1 - 4, g.jt + 10, 'end'], [g.jx0 + 4, g.jt + 10, 'start'], [(g.jx0 + g.jx1) / 2, g.jt + 10, 'middle']], false, 1]);
+      L.push(['is-ink', 'each coin = ' + unit, [[(J[0].x + J[1].x + J[1].w) / 2, top - 128, 'middle'], [g.jx1 - 4, g.jt + 10, 'end'], [g.jx0 + 4, g.jt + 10, 'start'], [(g.jx0 + g.jx1) / 2, g.jt + 10, 'middle']], false, 1]);
       if(x > 0){ L.push(['is-L', '+' + S.m + ' each step', [[g.gx(x) - 10, g.gy(Lv(x)) + 18, 'end'], [g.gx(x) + 10, g.gy(Lv(x)) + 18, 'start'], [g.gx(x) - 10, g.gy(Lv(x)) - 16, 'end']], false, 0]);
         L.push(['is-E', '×' + g3(S.b) + ' each step', [[g.gx(x) - 10, Math.max(g.pt, g.gy(Ev(x))) - 16, 'end'], [g.gx(x) + 10, Math.max(g.pt, g.gy(Ev(x))) - 16, 'start'], [g.gx(x) - 10, Math.max(g.pt, g.gy(Ev(x))) + 18, 'end']], false, 0]); }
       void nL; void nE;
@@ -443,10 +444,12 @@
       S.res = res;
     }
     function causeRules(){
-      var u = g3(S.u), v = g3(S.v), r = g3(S.res);
-      if(S.rule === 'product') cause.set([{ t: 'log ' + u + ' + log ' + v, role: 'u' }, { t: f3(LOG10(S.u)) + ' + ' + f3(LOG10(S.v)) + ' = ' + f3(LOG10(S.u) + LOG10(S.v)), role: 'ink' }, { t: 'log ' + r + ': ' + u + ' × ' + v + ' = ' + r, role: 'r' }]);
-      else if(S.rule === 'quotient') cause.set([{ t: 'log ' + u + ' − log ' + v, role: 'u' }, { t: f3(LOG10(S.u)) + ' − ' + f3(LOG10(S.v)) + ' = ' + f3(LOG10(S.u) - LOG10(S.v)), role: 'ink' }, { t: 'log ' + r + ': ' + u + ' ÷ ' + v + ' = ' + r, role: 'r' }]);
-      else cause.set([{ t: S.kp + ' · log ' + u, role: 'u' }, { t: S.kp + ' · ' + f3(LOG10(S.u)) + ' = ' + f3(S.kp * LOG10(S.u)), role: 'ink' }, { t: 'log ' + r + ': ' + u + sup(S.kp) + ' = ' + r, role: 'r' }]);
+      // the middle pill is the arithmetic of the shown three decimal logs (EL.ruleLine), so it adds up as written
+      var u = g3(S.u), v = g3(S.v), r = g3(S.res), Q = EL.ruleLine(S.rule, S.u, S.rule === 'power' ? S.kp : S.v), P1 = mn(Q.parts[0]), P2 = Q.parts[1] != null ? mn(Q.parts[1]) : '', SM = mn(Q.sum);
+      var tail = (Math.abs(+M.fixed(S.res, 3) - S.res) < 1e-9 ? ' = log ' : ' ≈ log ') + r;
+      if(S.rule === 'product') cause.set([{ t: 'log ' + u + ' + log ' + v, role: 'u' }, { t: P1 + ' + ' + P2 + ' = ' + SM, role: 'ink' }, { t: '≈ log(' + u + ' × ' + v + ')' + tail, role: 'r' }]);
+      else if(S.rule === 'quotient') cause.set([{ t: 'log ' + u + ' − log ' + v, role: 'u' }, { t: P1 + ' − ' + P2 + ' = ' + SM, role: 'ink' }, { t: '≈ log(' + u + ' ÷ ' + v + ')' + tail, role: 'r' }]);
+      else cause.set([{ t: S.kp + ' · log ' + u, role: 'u' }, { t: S.kp + ' · ' + P1 + ' = ' + SM, role: 'ink' }, { t: '≈ log(' + u + sup(S.kp) + ')' + tail, role: 'r' }]);
     }
 
     /* ======== tab 4: semi-log ======== */
@@ -476,14 +479,15 @@
       if(u >= 0.999){ var F = EL.fit(P), xm = P[P.length - 1][0]; o.push('<line class="el2-fit' + (S.set === 'linear' ? ' is-bad' : '') + '" x1="' + r1(g.gx(0)) + '" y1="' + r1(yG(Math.pow(10, F.c))) + '" x2="' + r1(g.gx(xm)) + '" y2="' + r1(yG(Math.pow(10, F.c + F.m * xm))) + '"/>'); }
       P.forEach(function(p){ o.push('<circle class="el2-pt" cx="' + r1(g.gx(p[0])) + '" cy="' + r1(Y(p[1])) + '" r="5.5"/>'); BOX.push([g.gx(p[0]) - 3, Y(p[1]) - 3, g.gx(p[0]) + 3, Y(p[1]) + 3]); });
       if(u >= 0.999){ var F2 = EL.fit(P);
-        L.push([S.set === 'linear' ? 'is-bad' : 'is-fit', S.set === 'linear' ? 'not a line: these data are not exponential' : 'slope ' + f3(F2.m) + ', intercept ' + f3(F2.c), [[(g.x0 + g.x1) / 2, g.t + 8, 'middle'], [(g.x0 + g.x1) / 2, g.b - 16, 'middle']], true, 1]); }
+        L.push([S.set === 'linear' ? 'is-bad' : 'is-fit', S.set === 'linear' ? 'not a line: these data are not exponential' : 'slope ' + mn(EL.semiShown(F2).m) + ', intercept ' + mn(EL.semiShown(F2).c), [[(g.x0 + g.x1) / 2, g.t + 8, 'middle'], [(g.x0 + g.x1) / 2, g.b - 16, 'middle']], true, 1]); }
       L.push(['is-ink', D.name, [[g.x1 - 4, g.b - 14, 'end'], [g.x1 - 4, g.t + 30, 'end']], false, 0]);
     }
     function causeSemilog(){
-      var D = ds(), F = EL.fit(D.pts);
+      // slope and intercept to four decimals; b and a computed from those shown exponents (EL.semiShown)
+      var D = ds(), F = EL.fit(D.pts), Z = EL.semiShown(F), zm = mn(Z.m);
       if(S.logy < 0.5) cause.set([{ t: D.name.toLowerCase(), role: 'ink' }, { t: 'y against x: ' + (S.set === 'linear' ? 'a line' : 'a curve'), role: 'E' }]);
       else if(S.set === 'linear') cause.set([{ t: 'log₁₀ y against x', role: 'L' }, { t: 'it bends', role: 'bad' }, { t: 'not exponential', role: 'bad' }]);
-      else cause.set([{ t: 'slope ' + f3(F.m) + ' → b = 10^' + f3(F.m) + ' ≈ ' + f3(F.b), role: 'E', say: 'a line of slope ' + f3(F.m) + ', so b = 10 to the ' + f3(F.m) + ', about ' + f3(F.b) }, { t: 'intercept ' + f3(F.c) + ' → a ≈ ' + f3(F.a), role: 'E', join: '+' }], 'A line:');
+      else cause.set([{ t: 'slope ' + zm + ' → b = 10^' + zm + ' ≈ ' + Z.b, role: 'E', say: 'a line of slope ' + zm + ', so b = 10 to the ' + zm + ', about ' + Z.b }, { t: 'intercept ' + mn(Z.c) + ' → a = 10^' + mn(Z.c) + ' ≈ ' + Z.a, role: 'E', join: '+' }], 'A line:');
     }
     function morphLog(to){
       if(raf) cancelAnimationFrame(raf);
@@ -491,7 +495,7 @@
       if(K.reduced()){ S.logy = to; paintStraight(); draw(); flash(); done(); return; }
       var t0 = now();
       (function f(){ var u = Math.min(1, (now() - t0) / 700), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; S.logy = from + (to - from) * e; draw(); if(u < 1) raf = requestAnimationFrame(f); else { raf = 0; S.logy = to; paintStraight(); draw(); done(); } })();
-      function done(){ if(to === 1 && S.set !== 'linear'){ S.took = true; cause.take(TAKE.semilog + ' Here b ≈ ' + f3(EL.fit(ds().pts).b) + ' and a ≈ ' + f3(EL.fit(ds().pts).a) + '.'); } say(srState()); }
+      function done(){ if(to === 1 && S.set !== 'linear'){ S.took = true; var Z = EL.semiShown(EL.fit(ds().pts)); cause.take(TAKE.semilog + ' Here b ≈ ' + Z.b + ' and a ≈ ' + Z.a + '.'); } say(srState()); }
     }
 
     /* ---------------------------------------------------- draw */

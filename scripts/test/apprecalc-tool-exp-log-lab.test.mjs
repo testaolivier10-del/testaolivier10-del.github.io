@@ -101,3 +101,42 @@ test('exp-log-lab: every kind has a deep pool; forms and equations are exact', (
   }
   assert.deepEqual([...variants].sort(), ['iso', 'log', 'same']);
 });
+
+/* Review fixes (docs/tools-v2-reviews/pcalc-lean1-review-2026-12-18.md, must fixes 1 to 4): what the page prints
+   agrees as written, and no TeX shows outside $…$. */
+test('exp-log-lab review: the semi-log cause line, 10^(shown exponent) rounds to the shown b and a', () => {
+  for (const id of model.DATASET_ORDER.filter(k => k !== 'linear')) {
+    const F = model.fit(model.DATASETS[id].pts), Z = model.semiShown(F);
+    assert.equal(Z.m, F.m.toFixed(4), id + ' slope'); assert.equal(Z.c, F.c.toFixed(4), id + ' intercept');
+    assert.equal(Math.pow(10, +Z.m).toFixed(3), Z.b, id + ': 10^' + Z.m + ' is not ' + Z.b);
+    assert.equal(Math.pow(10, +Z.c).toFixed(3), Z.a, id + ': 10^' + Z.c + ' is not ' + Z.a);
+  }
+});
+
+test('exp-log-lab review: the slide rule cause line adds up as written (every grid state)', () => {
+  let n = 0;
+  const near = (a, b) => Math.abs(a - b) < 1e-9;
+  for (let i = 10; i <= 100; i++) for (let j = 10; j <= 100; j++) {
+    const u = i / 10, v = j / 10;
+    if (u * v <= 10 + 1e-9) { const q = model.ruleLine('product', u, v); assert.ok(near(+q.parts[0] + +q.parts[1], +q.sum), `${q.parts.join(' + ')} = ${q.sum}`); n++; }
+    if (v <= u) { const q = model.ruleLine('quotient', u, v); assert.ok(near(+q.parts[0] - +q.parts[1], +q.sum), `${q.parts.join(' - ')} = ${q.sum}`); n++; }
+  }
+  for (let i = 11; i <= 100; i++) { const u = i / 10, km = Math.max(1, Math.floor(1 / Math.log10(u) + 1e-9)); for (let k = 1; k <= km; k++) { const q = model.ruleLine('power', u, k); assert.ok(near(k * +q.parts[0], +q.sum), `${k} · ${q.parts[0]} = ${q.sum}`); n++; } }
+  // each shown part is the log to three decimals, and the case the review saw
+  assert.equal(JSON.stringify(model.ruleLine('product', 1.1, 1.1)), JSON.stringify({ parts: ['0.041', '0.041'], sum: '0.082', k: null }));
+  assert.ok(n > 4000);
+});
+
+function strings(o, out = []) { if (typeof o === 'string') out.push(o); else if (o && typeof o === 'object') Object.values(o).forEach(v => strings(v, out)); return out; }
+test('exp-log-lab review: no TeX outside $…$, a negative base in parentheses, the small wording fixes', () => {
+  for (const kind of model.KINDS) for (let seed = 1; seed <= 600; seed++) {
+    const p = model.generate(M.rng(seed * 7919 + 13), { id: kind, kind, topic: 't' }, kind);
+    for (const s of strings({ text: p.text, steps: p.steps, solution: p.solution })) {
+      const out = s.replace(/\$[^$]*\$/g, '');
+      assert.ok(!/\\[a-z]|\^\{|_\{/.test(out), `${kind} seed ${seed}: TeX outside $…$ in "${s}"`);
+      assert.ok(!/(^|[^(\d])-\d+\^/.test(s), `${kind} seed ${seed}: a negative base without parentheses in "${s}"`);
+      assert.ok(!/\b\dth root|\+ 0 =|added 0\b|\$1\(x/.test(s), `${kind} seed ${seed}: "${s}"`);
+    }
+    if (kind === 'equations' && p.values.v === 'log' && p.values.h === 0) assert.equal(p.steps.length, 1);
+  }
+});

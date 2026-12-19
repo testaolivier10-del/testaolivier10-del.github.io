@@ -218,14 +218,17 @@
       } else {
         var hr = ((t % 24) + 24) % 24, day = hr >= 6 && hr < 18, ang = PI * ((hr - 6) / 12), cx0 = xm + 26;
         o.push('<rect class="sb2-night" x="' + r1(x0) + '" y="' + r1(g.stop) + '" width="' + r1(x1 - x0) + '" height="' + r1(g.sbot - g.stop) + '" rx="10" opacity="' + (day ? 0 : 0.55) + '"/>');
-        var arcR = Math.min((x1 - x0) * 0.36, (g.sbot - g.stop) * 0.42), sx = cx0 - arcR * Math.cos(day ? ang : ang - PI), syy = g.sbot - 14 - arcR * Math.abs(Math.sin(day ? ang : ang - PI));
+        // the sun's path is an arc as tall as the panel allows (at 2 pm it is still high), not a circle squashed to the width
+        var arcR = (x1 - x0) * 0.36, arcH = Math.max(arcR, (g.sbot - g.stop) * 0.72), sx = cx0 - arcR * Math.cos(day ? ang : ang - PI), syy = g.sbot - 14 - arcH * Math.abs(Math.sin(day ? ang : ang - PI));
         o.push(day ? '<circle class="sb2-sun" cx="' + r1(sx) + '" cy="' + r1(syy) + '" r="11"/>' : '<circle class="sb2-moon" cx="' + r1(sx) + '" cy="' + r1(syy) + '" r="9"/>');
         var tx = x0 + 34, ty0 = sy(s.y[0]), ty1 = sy(s.y[1]), ly = sy(v);
         o.push('<rect class="sb2-tube" x="' + r1(tx - 9) + '" y="' + r1(ty1 - 6) + '" width="18" height="' + r1(ty0 - ty1 + 10) + '" rx="9"/>');
         o.push('<rect class="sb2-fluid" x="' + r1(tx - 4.5) + '" y="' + r1(ly) + '" width="9" height="' + r1(ty0 - ly + 10) + '" rx="4"/><circle class="sb2-bulb" cx="' + r1(tx) + '" cy="' + r1(ty0 + 12) + '" r="13"/>');
         for(var tv = Math.ceil(s.y[0] / 4) * 4; tv <= s.y[1]; tv += 4){ o.push('<line class="sb2-pk" x1="' + r1(tx + 10) + '" y1="' + r1(sy(tv)) + '" x2="' + r1(tx + 17) + '" y2="' + r1(sy(tv)) + '"/>'); tick(tx + 20, sy(tv) + 4, tv + '°'); }
         o.push('<circle class="sb2-seat" cx="' + r1(tx) + '" cy="' + r1(ly) + '" r="4.5"/>'); at = [tx, ly];
-        mk.push(txt(x1 - 10, g.stop + 18, (Math.floor(hr) < 10 ? '0' : '') + Math.floor(hr) + ':00', 'sb2-clock', 'end'));
+        // the clock shows minutes, so it reads the cursor's time (t = 14.4 is 14:24)
+        var mins = Math.round(hr * 60) % 1440, hh2 = Math.floor(mins / 60), mm2 = mins % 60;
+        mk.push(txt(x1 - 10, g.stop + 18, (hh2 < 10 ? '0' : '') + hh2 + ':' + (mm2 < 10 ? '0' : '') + mm2, 'sb2-clock', 'end'));
       }
       return { svg: o.join('') + mk.join(''), at: at, marks: mk };
     }

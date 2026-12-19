@@ -105,3 +105,12 @@ switch, Page Down to 270°) gave no errors. `apprecalc-tool-unit-circle` tests 7
   with an arrow (the graph beside shows −2.5 to 2.5).
 - On a 360 px phone the graph paper is small (about 50 px per radian).
 - No real phone, no screen reader pass, no real students; the independent review is next.
+
+## Review fixes (2026-12-18)
+
+Review: `docs/tools-v2-reviews/pcalc-lean1-review-2026-12-18.md` (pass, should fixes only).
+
+- Should 9: under 480 px wide the first visit cue is "Drag P around the wheel", clear of the screen's edge at 390.
+- Should 10 (skip the last few problems seen) not done: each problem is made from its own seed, which is also its
+  "Link to this problem" code, so remembering recent problems would have to live in the shared drill
+  (`pcalc-tools.js`), not in this tool. Logged in `docs/tools-v2-owner-log.md`.

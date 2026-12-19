@@ -38,9 +38,18 @@ function check(T) {
     const hair = document.querySelector('.el2-hair'), hx = +hair.getAttribute('x1'), at = S.rule === 'quotient' ? G.pos(S.u) : G.pos(want);
     if (Math.abs(hx - at) > 0.6) out.push('the hairline is not at the reading');
     if (!ct.includes(g3(want))) out.push('cause line "' + ct + '" lacks ' + g3(want));
+    // the middle pill adds up as written: shown parts give the shown sum
+    const mid = c.querySelectorAll('.tk2-cz')[1], nums = ((mid && mid.textContent) || '').replace(/^\d+ · /, '').match(/−?\d+\.\d{3}/g)?.map(t => +t.replace('−', '-')) || [];
+    if (!take) { const want2 = S.rule === 'product' ? nums[0] + nums[1] : S.rule === 'quotient' ? nums[0] - nums[1] : S.kp * nums[0], got = nums[S.rule === 'power' ? 1 : 2];
+      if (got == null || !(Math.abs(want2 - got) < 1e-9)) out.push('cause line "' + ct + '" does not add up'); }
   } else {
     const F = EL.fit(EL.DATASETS[S.set].pts);
-    if (S.logy >= 1 && S.set !== 'linear' && !labs.some(t => t.includes('slope ' + F.m.toFixed(3).replace('-', '−')))) out.push('no slope label ' + F.m.toFixed(3));
+    const Z = EL.semiShown(F);
+    if (S.logy >= 1 && S.set !== 'linear' && !labs.some(t => t.includes('slope ' + Z.m.replace('-', '−')))) out.push('no slope label ' + Z.m);
+    // the printed numbers agree as written: 10^(shown slope) rounds to the shown b, 10^(shown intercept) to the shown a
+    if (S.logy >= 1 && S.set !== 'linear' && !take) { const mm = /b = 10\^(−?[\d.]+) ≈ ([\d.]+)/.exec(ct), aa = /a = 10\^(−?[\d.]+) ≈ ([\d.]+)/.exec(ct);
+      if (!mm || !aa) out.push('cause line "' + ct + '" lacks b = 10^… or a = 10^…');
+      else { const p10 = s => Math.pow(10, +s.replace('−', '-')); if (p10(mm[1]).toFixed(3) !== mm[2]) out.push('10^' + mm[1] + ' is not ' + mm[2]); if (p10(aa[1]).toFixed(3) !== aa[2]) out.push('10^' + aa[1] + ' is not ' + aa[2]); } }
     if (S.logy >= 1 && S.set === 'linear' && !labs.some(t => t.startsWith('not a line'))) out.push('the linear set is not called "not a line"');
   }
   return out;

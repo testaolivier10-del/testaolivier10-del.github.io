@@ -96,3 +96,13 @@ sweep. `apprecalc-tool-sinusoid-builder` tests 6 pass (one new: depth and exact 
 - On a 360 px phone the temperature graph is crowded (17 points) and labels sometimes sit away from their bracket.
 - The tide's boat is a simple shape; no gulls or harbour detail beyond the wall.
 - No real phone, no screen reader pass, no real students; the independent review is next.
+
+## Review fixes (2026-12-18)
+
+Review: `docs/tools-v2-reviews/pcalc-lean1-review-2026-12-18.md` (pass, should fixes only). Done:
+
+- Should 6: the rate kind's wrong option explanation now uses the guide's wording ("over equal steps in t, the
+  successive average rates of change increase / decrease").
+- Should 7: the "?" keyboard line names the three handles on the graph (the sliders are gone).
+- Should 8: the temperature clock shows minutes (t = 14.4 reads 14:24), and the sun's path is as tall as the panel
+  allows, so at 2 pm the sun is high.

@@ -434,7 +434,8 @@
     }
 
     /* ---------------------------------------------------- first visit: one cue; Show me how */
-    var cue = K.cue(layer, { key: 'apprecalc-unit-circle', text: 'Drag the valve P around the wheel',
+    // a phone gets the short cue, so it keeps clear of the screen's edge (review 2026-12-18)
+    var cue = K.cue(layer, { key: 'apprecalc-unit-circle', text: (window.innerWidth || 1024) < 480 ? 'Drag P around the wheel' : 'Drag the valve P around the wheel',
       at: function(){ return G ? [G.px(S.dth) - 4, G.py(S.dth) + 30] : [0, 0]; }, side: 'below' });
     function hideCue(used){ if(cue.active()){ cue.hide(used); if(G) draw(); } }
     function cueShow(){ if(S.mode !== 'explore' || !G) return; if(cue.show()){ cue.place(); draw(); } }
