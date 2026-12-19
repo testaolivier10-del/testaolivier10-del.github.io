@@ -473,7 +473,7 @@
     }
     function resBox(id){
       var Y = CY.CYCLES[st.cy], r0 = CY.res(st.cy, id), p = (G.phone ? POSP : POS)[st.cy][id], fs = G.f, name = r0.name, sub = subText(r0);
-      var w = Math.max(tw(name, fs.name, 900), tw(sub, fs.amt, 800)) + 20, h = fs.name + fs.amt + 16;
+      var w = Math.max(tw(name, fs.name, 900), tw(sub, fs.amt, 800)) + 20, h = fs.name + fs.amt + 22;
       var cx = clamp(p[0] * G.W, w / 2 + 6, G.W - w / 2 - 6), cy = clamp(p[1] * G.H, h / 2 + 6, G.H - h / 2 - 6);
       return { id: id, x: cx - w / 2, y: cy - h / 2, w: w, h: h, cx: cx, cy: cy, name: name, sub: sub };
     }
@@ -612,7 +612,8 @@
       o.push('<g class="cyv-asign' + (on ? ' is-on' : '') + '"><rect x="' + r1(lx) + '" y="' + r1(ly) + '" width="' + r1(lw) + '" height="' + r1(fs + 10) + '" rx="' + r1((fs + 10) / 2) + '"/>' + T_(lx + lw / 2, ly + fs * 0.92 + 1.5, lab, '', 'middle', fs) + '</g>');
       var ga = gBg.querySelector('.cyv-actor'); if(!ga){ ga = document.createElementNS('http://www.w3.org/2000/svg', 'g'); ga.setAttribute('class', 'cyv-actor'); gBg.appendChild(ga); }
       ga.innerHTML = o.join('');
-      cAct.place([Math.min(b[0], lx) - 2, ly - 2, Math.max(b[0] + b[2], lx + lw) - Math.min(b[0], lx) + 4, b[1] + b[3] - ly + 4]);
+      G.actorAll = [Math.min(b[0], lx) - 2, ly - 2, Math.max(b[0] + b[2], lx + lw) - Math.min(b[0], lx) + 4, b[1] + b[3] - ly + 4];
+      cAct.place(G.actorAll);
       cAct.pressed(on);
       cAct.el.setAttribute('aria-label', ACTOR_NAME[cy] + (on ? ': on (tap to undo the change)' : ': tap to start this human change'));
     }
@@ -624,17 +625,19 @@
     var cAct = K.tap(layer, { label: 'Human change', box: [0, 0, 10, 10], pressed: false, chip: false, onClick: function(){ hideCue(true); tourDid('actor'); toggleActor(); } });
     cAct.el.classList.add('cyv-atap');
     var cueSide = 'below';
-    var cue = K.cue(layer, { key: 'apenv-cycles-move', text: 'Tap a process', side: 'below', at: function(){ var o0 = G && G.optBoxes && G.optBoxes[0]; if(!o0) return [0, 0]; return cueSide === 'below' ? [o0[0] + o0[2] / 2, o0[1] + o0[3] + 2] : [o0[0] + o0[2] / 2, o0[1] - 2]; } });
+    var cue = K.cue(layer, { key: 'apenv-cycles-move', text: 'Tap a process', side: 'below', at: function(){ var o0 = G && G.optBoxes && G.optBoxes[0]; if(!o0) return [0, 0]; return cueSide === 'below' ? [o0[0] + o0[2] / 2, o0[1] + o0[3] + 2] : cueSide === 'above' ? [o0[0] + o0[2] / 2, o0[1] - 2] : cueSide === 'right' ? [o0[0] + o0[2] + 2, o0[1] + o0[3] / 2] : [o0[0] - 2, o0[1] + o0[3] / 2]; } });
     function hideCue(used){ if(cue.active()) cue.hide(used); }
     /* the cue goes below the first choice unless a card or another label is there; then above */
     function placeCue(){
       if(!cue.active() || !G || !G.optBoxes || !G.optBoxes[0]) return;
       var o0 = G.optBoxes[0], cw = G.phone ? 150 : 170, ch = 52, cx = o0[0] + o0[2] / 2;
-      var below = [cx - cw / 2, o0[1] + o0[3], cw, ch], above = [cx - cw / 2, o0[1] - ch, cw, ch];
+      var cy0 = o0[1] + o0[3] / 2, R = {
+        below: [cx - cw / 2, o0[1] + o0[3], cw, ch], above: [cx - cw / 2, o0[1] - ch, cw, ch],
+        right: [o0[0] + o0[2], cy0 - 22, cw + 10, 44], left: [o0[0] - cw - 10, cy0 - 22, cw + 10, 44] };
       var boxes = Object.keys(G.box).map(function(k){ var b = G.box[k]; return [b.x, b.y, b.w, b.h]; }).concat(G.optBoxes.slice(1), [G.actorLab]);
-      var hit = function(r){ return r[1] < 0 || r[1] + r[3] > G.H || boxes.some(function(q){ return q && !(r[0] + r[2] <= q[0] || q[0] + q[2] <= r[0] || r[1] + r[3] <= q[1] || q[1] + q[3] <= r[1]); }); };
-      cueSide = hit(below) && !hit(above) ? 'above' : 'below';
-      var el = layer.el.querySelector('.tk2-cue'); if(el){ el.classList.toggle('is-above', cueSide === 'above'); el.classList.toggle('is-below', cueSide === 'below'); }
+      var cost = function(r){ var c = (r[0] < 0 || r[0] + r[2] > G.W ? 5000 : 0) + (r[1] < 0 || r[1] + r[3] > G.H ? 5000 : 0); boxes.forEach(function(q){ if(!q) return; var ox = Math.min(r[0] + r[2], q[0] + q[2]) - Math.max(r[0], q[0]), oy = Math.min(r[1] + r[3], q[1] + q[3]) - Math.max(r[1], q[1]); if(ox > 0 && oy > 0) c += ox * oy; }); return c; };
+      cueSide = ['below', 'above', 'right', 'left'].reduce(function(a, k){ return cost(R[k]) < cost(R[a]) ? k : a; }, 'below');
+      var el = layer.el.querySelector('.tk2-cue'); if(el) ['below', 'above', 'right', 'left'].forEach(function(k){ el.classList.toggle('is-' + k, cueSide === k); });
       cue.place();
     }
 
@@ -658,7 +661,7 @@
       Y.reservoirs.forEach(function(r0){
         var b = G.box[r0.id], here = r0.id === t.at;
         ro.push('<g class="cyv-card' + (here ? ' is-here' : '') + '" data-id="' + r0.id + '"><rect x="' + r1(b.x) + '" y="' + r1(b.y) + '" width="' + r1(b.w) + '" height="' + r1(b.h) + '" rx="10"/>' +
-          T_(b.cx, b.y + G.f.name + 4, b.name, 'cyv-rname', 'middle', G.f.name) + T_(b.cx, b.y + G.f.name + G.f.amt + 9, b.sub, 'cyv-ramt', 'middle', G.f.amt) + '</g>');
+          T_(b.cx, b.y + G.f.name + 5, b.name, 'cyv-rname', 'middle', G.f.name) + T_(b.cx, b.y + G.f.name + G.f.amt + 14, b.sub, 'cyv-ramt', 'middle', G.f.amt) + '</g>');
       });
       gRes.innerHTML = ro.join('');
       // the network: every process of this cycle as a quiet line; the atom's trail and the human flow stronger
@@ -671,8 +674,8 @@
       });
       gNet.innerHTML = net.join('');
       // the choices: a name pill on each process that can move the atom on from here (taps follow what is drawn)
-      var rest = atomRest(), rr = G.phone ? 13 : 15;
-      var oo = [], placed = Y.reservoirs.map(function(r0){ var b = G.box[r0.id]; return [b.x - 2, b.y - 2, b.w + 4, b.h + 4]; }).concat([G.actorLab, [rest[0] - rr, rest[1] - rr, 2 * rr, 2 * rr]]);
+      var rest = atomRest(), rr = tokR() + 1;
+      var oo = [], placed = Y.reservoirs.map(function(r0){ var b = G.box[r0.id]; return [b.x - 2, b.y - 2, b.w + 4, b.h + 4]; }).concat([G.actorLab, G.actorAll, [rest[0] - rr, rest[1] - rr, 2 * rr, 2 * rr]]);
       G.optBoxes = [];
       optTaps.forEach(function(tp){ tp.el.hidden = true; tp.pid = null; });
       if(!travel) opts.forEach(function(p, i){
@@ -680,9 +683,9 @@
         var c = curve(p), fs = G.f.opt, lab = (p.n ? p.n + '. ' : '') + p.name, w = tw(lab, fs, 900) + 22, h = fs + 14, best = null, bestCost = Infinity;
         // along the curve first, then nudged off it either side; the first spot clear of every card, sign and pill wins,
         // else the one that overlaps least
-        var over = function(bx){ var a0 = 0; placed.forEach(function(q){ if(!q) return; var ox = Math.min(bx[0] + bx[2] + 4, q[0] + q[2] + 4) - Math.max(bx[0], q[0]), oy = Math.min(bx[1] + bx[3] + 4, q[1] + q[3] + 4) - Math.max(bx[1], q[1]); if(ox > 0 && oy > 0) a0 += ox * oy; }); return a0; };
+        var over = function(bx){ var a0 = 0; placed.forEach(function(q){ if(!q) return; var ox = Math.min(bx[0] + bx[2] + 6, q[0] + q[2] + 6) - Math.max(bx[0], q[0]), oy = Math.min(bx[1] + bx[3] + 6, q[1] + q[3] + 6) - Math.max(bx[1], q[1]); if(ox > 0 && oy > 0) a0 += ox * oy; }); return a0; };
         [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82].some(function(tt){
-          return [0, -1, 1].some(function(side){
+          return [0, -1, 1, -2, 2].some(function(side){
             var pt = c.at(tt), bx = [clamp(pt[0] - w / 2, 4, G.W - w - 4), clamp(pt[1] - h / 2 + side * (h + 6), 4, G.H - h - 4), w, h], cost = over(bx) + Math.abs(side) * 30 + Math.abs(tt - 0.5) * 40;
             if(over(bx) === 0){ best = bx; return true; }
             if(cost < bestCost){ bestCost = cost; best = bx; }
@@ -698,7 +701,8 @@
       gOpt.innerHTML = oo.join('');
       // the atom
       var ap = travel ? travel.pt : atomRest();
-      gAtom.innerHTML = '<g class="cyv-tok is-' + st.cy + '" transform="translate(' + r1(ap[0]) + ' ' + r1(ap[1]) + ')"><circle r="' + (G.phone ? 12 : 14) + '"/>' + T_(0, (G.phone ? 4 : 4.6), EL[st.cy], 'cyv-tokt', 'middle', st.cy === 'water' ? (G.phone ? 9 : 10) : (G.phone ? 12 : 13)) + '</g>';
+      var tr = tokR();
+      gAtom.innerHTML = '<g class="cyv-tok is-' + st.cy + '" transform="translate(' + r1(ap[0]) + ' ' + r1(ap[1]) + ')"><circle r="' + tr + '"/>' + T_(0, 4.2, EL[st.cy], 'cyv-tokt', 'middle', st.cy === 'water' ? 11.5 : (G.phone ? 12 : 13)) + '</g>';
       G.atom = ap;
       // the dead end: nothing natural moves it on from here
       var stuck = !travel && !opts.length;
@@ -711,7 +715,8 @@
       placeCue();
     }
     function drawActorOnly(){ if(G) drawActor(); }
-    function atomRest(){ var b = G.box[TS().at], r = G.phone ? 12 : 14; return [clamp(b.x + b.w + r - 6, r + 2, G.W - r - 2), clamp(b.y - r + 8, r + 2, G.H - r - 2)]; }
+    function tokR(){ return st.cy === 'water' ? (G.phone ? 16 : 18) : (G.phone ? 12 : 14); }
+    function atomRest(){ var b = G.box[TS().at], r = tokR(); return [clamp(b.x + b.w + r - 6, r + 2, G.W - r - 2), clamp(b.y - r + 8, r + 2, G.H - r - 2)]; }
     function causeNow(stuck){
       var t = TS(), Y = CY.CYCLES[st.cy];
       if(st.take && t.on && t.year >= CYEARS){ cause.take(TAKE[st.cy]); live.textContent = TAKE[st.cy]; return; }

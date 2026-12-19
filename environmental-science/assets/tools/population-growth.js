@@ -64,7 +64,7 @@
      showK, Kline (the changing K' of overshoot), td (mark the doubling),
      unit, tu, yMax, labels } */
   function growthSvg(sim, o){
-    var W = o.W, H = o.H, ph = W < 520, L = ph ? 46 : 64, R = W - (ph ? 12 : 22), T0 = ph ? 30 : 34, B = H - (ph ? 38 : 44);
+    var W = o.W, H = o.H, ph = W < 520, L = ph ? 46 : 64, R = W - (ph ? 12 : 22), T0 = ph ? 30 : 34, B = H - (ph ? 42 : 46);
     var K0 = sim.K[0], Y = sim.t.length - 1, upto = o.upto == null ? Y : o.upto;
     var yMax = o.yMax || niceUp(Math.max(K0 * 1.25, sim.model === 'exp' ? K0 * 1.6 : 0, sim.model === 'over' ? sim.peak * 1.08 : 0));
     var x = function(t){ return L + (R - L) * t / Y; }, y = function(v){ return B - (B - T0) * Math.min(v, yMax * 1.02) / yMax; };
@@ -72,7 +72,7 @@
     ticks.forEach(function(v){ out.push('<line class="pg-grid" x1="' + L + '" x2="' + R + '" y1="' + r1(y(v)) + '" y2="' + r1(y(v)) + '"/>' + tx(L - 7, y(v) + 4, nf(v), 'pg-tk', 'end')); });
     // A tick label in the stage's Enlarge corner (bottom right, about 56 px) is
     // left out; its tick mark stays.
-    (P ? P.ticks(0, Y, ph ? 4 : 8) : [0, Y]).forEach(function(t){ out.push('<line class="pg-tick" x1="' + r1(x(t)) + '" x2="' + r1(x(t)) + '" y1="' + B + '" y2="' + (B + 4) + '"/>' + (o.enl && x(t) > W - 60 ? '' : tx(x(t), B + 18, String(t), 'pg-tk', 'middle'))); });
+    (P ? P.ticks(0, Y, ph ? 4 : 8) : [0, Y]).forEach(function(t){ out.push('<line class="pg-tick" x1="' + r1(x(t)) + '" x2="' + r1(x(t)) + '" y1="' + B + '" y2="' + (B + 4) + '"/>' + ((o.enl && x(t) > W - 60) || t === 0 ? '' : tx(x(t), B + 17, String(t), 'pg-tk', 'middle'))); });
     out.push('<line class="pg-axis" x1="' + L + '" x2="' + R + '" y1="' + B + '" y2="' + B + '"/><line class="pg-axis" x1="' + L + '" x2="' + L + '" y1="' + T0 + '" y2="' + B + '"/>');
     out.push(tx(L, T0 - 12, (o.unit || 'population'), 'pg-axl', 'start'), tx((L + R) / 2, H - 4, (o.tu || 'year') + 's', 'pg-axl', 'middle'));
     var placed = [];
@@ -83,7 +83,7 @@
       if(sim.model === 'over' && o.Kline !== false){
         var kp = sim.K.slice(0, upto + 1).map(function(k, i){ return r1(x(i)) + ',' + r1(y(k)); }).join(' ');
         out.push('<polyline class="pg-K2" points="' + kp + '"/>');
-        if(sim.K[upto] < K0 * 0.9){ var kx = x(upto) - 4, ky = y(sim.K[upto]) + 18; out.push(tx(kx, ky, 'K after overgrazing', 'pg-K2l', 'end')); placed.push([kx - 70, ky], [kx - 20, ky]); }
+        if(sim.K[upto] < K0 * 0.9){ var kx = x(upto) - 4, ky = y(sim.K[upto]) + 18, kLeft = kx - 125 < L + 6; if(kLeft) kx = x(upto) + 6; out.push(tx(kx, ky, 'K after overgrazing', 'pg-K2l', kLeft ? 'start' : 'end')); placed.push(kLeft ? [kx + 50, ky] : [kx - 70, ky], kLeft ? [kx + 100, ky] : [kx - 20, ky]); }
       }
     }
     // The curve in phase colours: one polyline per run of the same phase.
@@ -103,8 +103,8 @@
     runs.forEach(function(rn){ out.push('<polyline class="pg-curve ' + (o.mono ? 'ph-exp' : PHASE_CLS[rn.ph]) + '" points="' + rn.pts.map(function(p){ return r1(p[0]) + ',' + r1(p[1]); }).join(' ') + '"/>'); });
     if(offAt){
       out.push('<path class="pg-offh ' + (o.mono ? 'ph-exp' : PHASE_CLS[cur.ph]) + '" d="M' + r1(offAt[0] - 8) + ' ' + r1(offAt[1] + 6) + ' L' + r1(offAt[0] + 2) + ' ' + r1(offAt[1] - 10) + ' L' + r1(offAt[0] + 9) + ' ' + r1(offAt[1] + 8) + 'Z"/>');
-      var offT = 'off the chart: ' + (sim.n[upto] >= 1e6 ? nf(sim.n[upto] / 1e6, 1) + ' million' : nf(sim.n[upto])) + ' by ' + (o.tu || 'year') + ' ' + upto, offR = offAt[0] > (L + R) / 2;
-      out.push(tx(offR ? offAt[0] - 14 : offAt[0] + 14, offAt[1] + (offR ? 24 : 4), offT, 'pg-axl pg-offl', offR ? 'end' : 'start'));
+      var offT = 'off the chart: ' + (sim.n[upto] >= 1e6 ? nf(sim.n[upto] / 1e6, 1) + ' million' : nf(sim.n[upto])) + ' by ' + (o.tu || 'year') + ' ' + upto, offW = offT.length * 6.9, offR = offAt[0] + 14 + offW > R;
+      out.push(tx(offR ? Math.max(L + offW + 6, Math.min(R, offAt[0] + offW / 2)) : offAt[0] + 14, offAt[1] + (offR ? 26 : 4), offT, 'pg-axl pg-offl', offR ? 'end' : 'start'));
     }
     // Phase names under the curve, only where a run is wide enough to hold one.
     if(o.labels !== false && !o.mono){
@@ -305,7 +305,7 @@
     /* ---------------------------------------------------- geometry */
     function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
     function availH(phone){
-      var sc = sceneBox.getBoundingClientRect(), lh = phone ? 150 : 116;
+      var sc = sceneBox.getBoundingClientRect(), lh = phone ? 150 : 128;
       if(phone) return clamp(window.innerHeight - lh - 30, 470, 640);
       return clamp(window.innerHeight - (sc.top + window.scrollY) - lh - 30, 420, 820);
     }
@@ -378,7 +378,7 @@
     var spTaps = SPECIES.map(function(sp, i){ return K.tap(layer, { key: i === 0 ? 'apenv-pop-species' : null, label: sp.name + ': watch 100 newborns grow old', box: [0, 0, 10, 10], pressed: false, chip: false,
       onClick: function(){ hideCue(true); tourDid('species'); pickSpecies(sp.id); } }); });
     var cRiver = K.tap(layer, { key: 'apenv-pop-river', label: 'The river: tap to flood both habitats', box: [0, 0, 10, 10], chip: false, onClick: function(){ hideCue(true); tourDid('flood'); flood(); } });
-    cRiver.el.classList.add('pgv-river');
+    cRiver.el.classList.add('pgv-rtap');
     var cue = K.cue(layer, { key: 'apenv-pop-fence', text: 'Drag the fence', side: 'below', at: function(){ return G ? cueAt() : [0, 0]; } });
     function cueAt(){
       if(st.tab === 'growth') return [G.fx(st.K) - 2, G.ktrack[1] + 26];
@@ -512,11 +512,11 @@
       if(G.sign) cLag.place(G.sign);
       cLag.el.hidden = !G.sign;
       // the cause line
-      var phz = S.phase(s, yi), setting = mdl === 'exp' ? 'No limit' : 'K = ' + grp(st.K) + ' deer' + (mdl === 'over' ? ', slow to feel crowding' : '');
+      var phz = S.phase(s, yi), setting = mdl === 'exp' ? 'No limit' : 'K = ' + grp(st.K) + ' deer';
       var PW = { lag: 'Lag: few breeders', exponential: mdl === 'exp' ? 'Exponential: no limit' : 'Exponential: fast growth', slowing: 'Slowing: the meadow fills', 'at K': 'At K: births = deaths', overshoot: 'Overshoot: past K', dieback: 'Dieback: food runs out' };
       var low = mdl === 'over' && yi > s.peakT;
       if(low && phz === 'at K') PW['at K'] = 'Settles at a lower K';
-      if(low && phz === 'slowing') PW.slowing = 'Regrowing toward a lower K';
+      if(low && phz === 'slowing') PW.slowing = 'Regrowing, lower K';
       if(low && phz === 'exponential') PW.exponential = 'Regrowing after the crash';
       var res = mdl === 'exp' ? 'Year ' + yi + ': ' + big(N) + ' deer' : yi >= YEARS && phz === 'at K' && !low ? 'Levels off at ' + grp(N) : 'Year ' + yi + ': ' + big(N) + ' deer';
       if(st.take && st.year >= YEARS) cause.take(mdl === 'exp' ? 'With unlimited food the herd grows faster and faster: a J-curve. No real habitat allows that for long.' : mdl === 'over' ? 'A herd slow to feel crowding overshoots K, eats the meadow bare and crashes below the old carrying capacity.' : 'Limited food bends the J into an S: growth slows as the meadow fills and levels off at the carrying capacity.');
@@ -558,7 +558,7 @@
       out.push(T_(R.x1 + 12, y - hb - 10, 'age: % of the longest life', 'pgv-axl', 'end', G.f.small));
       gBg.innerHTML = out.join('');
     }
-    function survY(v){ var g = G.sg, T0 = 30, B = g.h - 40; return g.y + B - (B - T0) * Math.log10(Math.max(1, v)) / 3; }
+    function survY(v){ var g = G.sg, T0 = 44, B = g.h - 44; return g.y + B - (B - T0) * Math.log10(Math.max(1, v)) / 3; }
     function survX(f){ var g = G.sg, L = G.phone ? 46 : 60, R = g.w - (G.phone ? 16 : 26); return g.x + L + (R - L) * f; }
     function paintSurv(){
       var sp = SPECIES.filter(function(x){ return x.id === st.sp; })[0], R = G.road, out = [];
@@ -582,7 +582,8 @@
       var L = survX(0), Rr = survX(1), o = [];
       o.push('<rect class="pgv-gcard" x="' + r1(g.x) + '" y="' + r1(g.y) + '" width="' + r1(g.w) + '" height="' + r1(g.h) + '" rx="12"/>');
       [1, 10, 100, 1000].forEach(function(v){ var yy = survY(v); o.push('<line class="pg-grid" x1="' + r1(L) + '" x2="' + r1(Rr) + '" y1="' + r1(yy) + '" y2="' + r1(yy) + '"/>' + T_(L - 7, yy + 4, nf(v), 'pg-tk', 'end')); });
-      [0, 0.5, 1].forEach(function(f){ o.push(T_(survX(f), survY(1) + 18, Math.round(f * 100) + '%', 'pg-tk', 'middle')); });
+      [0.5, 1].forEach(function(f){ o.push(T_(survX(f), survY(1) + 22, Math.round(f * 100) + '%', 'pg-tk', f === 1 ? 'end' : 'middle')); });
+      o.push(T_(survX(0), survY(1) + 22, 'birth', 'pg-tk', 'start'));
       o.push(T_(L, g.y + 18, 'survivors of 1,000 born (log scale)', 'pg-axl', 'start'));
       ['I', 'II', 'III'].forEach(function(t){
         var on = sp && sp.curve === t, pts = [];
@@ -674,7 +675,7 @@
       var X = function(t){ return L + (Rr - L) * t / YEARS; }, Y = function(v){ return B - (B - T0) * Math.min(v, yMax) / yMax; }, o = [];
       o.push('<rect class="pgv-gcard" x="' + r1(g.x) + '" y="' + r1(g.y) + '" width="' + r1(g.w) + '" height="' + r1(g.h) + '" rx="12"/>');
       [0, 0.5, 1, 1.5].forEach(function(v){ o.push('<line class="pg-grid" x1="' + r1(L) + '" x2="' + r1(Rr) + '" y1="' + r1(Y(v)) + '" y2="' + r1(Y(v)) + '"/>' + T_(L - 6, Y(v) + 4, Math.round(v * 100) + '%', 'pg-tk', 'end')); });
-      [0, 10, 20, 30, 40].forEach(function(t){ o.push(T_(X(t), B + 17, String(t), 'pg-tk', 'middle')); });
+      [10, 20, 30, 40].forEach(function(t){ o.push(T_(X(t), B + 17, String(t), 'pg-tk', 'middle')); });
       o.push('<line class="pg-K" x1="' + r1(L) + '" x2="' + r1(Rr) + '" y1="' + r1(Y(1)) + '" y2="' + r1(Y(1)) + '"/>' + T_(L + 4, Y(1) - 6, 'K', 'pg-Kl', 'start'));
       o.push(T_(L, g.y + 18, 'share of K (100% = full)', 'pg-axl', 'start'));
       if(g.w > 360) o.push(T_(Rr, g.y + 18, 'years after the flood', 'pg-axl', 'end'));
@@ -683,7 +684,7 @@
         ['m', 'e'].forEach(function(k){ var arr = RKS[k], pts = []; for(var t = 0; t <= Math.floor(upto); t++) pts.push(r1(X(t)) + ',' + r1(Y(arr[t]))); pts.push(r1(X(upto)) + ',' + r1(Y(at(arr, upto)))); o.push('<polyline class="pgv-rline is-' + k + '" points="' + pts.join(' ') + '"/><circle class="pgv-rdot is-' + k + '" cx="' + r1(X(upto)) + '" cy="' + r1(Y(at(arr, upto))) + '" r="5.5"/>'); });
         var lm = Y(at(RKS.m, upto)), le = Y(at(RKS.e, upto)), xd = X(upto), endR = xd > Rr - 96, xe = endR ? xd - 10 : xd + 10;
         if(endR){ lm -= 12; le -= 12; }
-        if(Math.abs(lm - le) < 18){ if(lm < le) le = lm + 18; else lm = le + 18; }
+        if(Math.abs(lm - le) < 22){ if(lm < le) le = lm + 22; else lm = le + 22; }
         if(endR && Math.abs(Math.max(lm, le) - (Y(at(RKS.m, upto)) + Y(at(RKS.e, upto))) / 2) < 9){ var dd = 10; lm -= dd; le -= dd; }
         o.push(T_(xe, lm + 4, 'mice', 'pgv-rl is-m', endR ? 'end' : 'start'), T_(xe, le + 4, 'elephants', 'pgv-rl is-e', endR ? 'end' : 'start'));
       } else o.push(T_((L + Rr) / 2, (T0 + B) / 2 + 5, st.rk === 'flood' ? 'The flood' : 'Both steady at K before the flood', 'pgv-axl', 'middle', G.f.lab));
