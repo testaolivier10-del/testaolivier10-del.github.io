@@ -23,12 +23,14 @@
    Test yourself
      generate(r, ctx, type) -> { ctx, topic, type, text, steps, solution, figure? }
        types: method (name the method from a procedure), procedure (write an
-       SRS procedure slot by slot: label, generate, skip repeats, select),
+       SRS, stratified, cluster or systematic procedure slot by slot),
        bias (name the bias and its direction), numbers (systematic k,
        proportional allocation, how many clusters)
    Every random choice comes from the seeded generator, so a problem code
    gives the same problem on every device and the validator regenerates it. */
 (function(){
+  function plw(w){ return /(s|sh|ch|x)$/.test(w) ? w + 'es' : w + 's'; }
+  function art(a, w){ return /^[aeiou]/i.test(w) ? a + 'n' : a; }
   'use strict';
   var M = window.ApStatMath;
   if(!M) return;
@@ -135,9 +137,13 @@
       out.clusters = cl;
       cl.forEach(function(c){ U.forEach(function(u){ if(u.cluster === c) out.picks.push(u.i); }); });
     } else if(method === 'sys'){
-      var k = Math.floor(N / n), start = r.int(1, k);
-      out.k = k; out.start = start;
-      for(var j = 0; j < n; j++) out.picks.push(start - 1 + j * k);
+      // k = N / n rounded down. When k x n = N, the classic start from 1 to k.
+      // Otherwise the start is any label from 1 to N and the count wraps past
+      // N back to 1, so every unit still has the same chance, n / N (review
+      // 2026-12-19, must fix 4); the picks never meet because j x k < N.
+      var k = Math.floor(N / n), wrap = k * n < N, start = r.int(1, wrap ? N : k);
+      out.k = k; out.start = start; out.wrap = wrap;
+      for(var j = 0; j < n; j++) out.picks.push((start - 1 + j * k) % N);
     } else if(method === 'conv'){
       // The n units nearest the spot the surveyor stands, give or take: n at
       // random from the closest 1.5 n (so repeated samples differ a little).
@@ -207,14 +213,21 @@
 
   function genMethod(r, ctx){
     var ms = ctx.vol ? METHODS : METHODS.filter(function(m){ return m !== 'vol'; });
-    var method = pick(r, ms), n = ctx.n, nums = { n: n };
+    // the sample size changes from problem to problem (owner 2026-12-16, depth): each method draws from the sizes its
+    // numbers allow (a systematic n divides N, a cluster n is a whole number of at least two clusters)
+    var method = pick(r, ms), nums = {}, n;
+    if(method === 'sys') n = pick(r, ctx.sysN);
+    else if(method === 'strat') n = pick(r, ctx.stratN);
+    else if(method === 'cluster'){ var cn = ctx.clusterN.filter(function(x){ return x / ctx.clusters.size >= 2; }); n = cn.length ? pick(r, cn) : Math.max(2, Math.round(ctx.n / ctx.clusters.size)) * ctx.clusters.size; }
+    else n = pick(r, sizes(ctx));
+    nums.n = n;
     if(method === 'strat') nums.alloc = allocate(ctx.strata.groups.map(function(g){ return g.size; }), n);
-    if(method === 'cluster'){ nums.m = Math.max(2, Math.round(n / ctx.clusters.size)); nums.n = nums.m * ctx.clusters.size; }
+    if(method === 'cluster'){ nums.m = n / ctx.clusters.size; nums.n = n; }
     if(method === 'sys') nums.k = Math.floor(ctx.N / n);
     var text = '<p>' + ctx.lead + ' ' + describe(ctx, method, r, nums) + '</p>';
     var WHY = {
       srs: 'Every possible group of ' + n + ' ' + ctx.units + ' had the same chance to be the sample: the numbers were chosen at random from the whole list.',
-      strat: 'The ' + ctx.units + ' were split into ' + ctx.strata.word + 's first (' + ctx.strata.by + '), and a separate random sample was taken from every ' + ctx.strata.word + '.',
+      strat: 'The ' + ctx.units + ' were split into ' + plw(ctx.strata.word) + ' first' + (ctx.strata.by === ctx.strata.word ? '' : ' (by ' + ctx.strata.by + ')') + ', and a separate random sample was taken from every ' + ctx.strata.word + '.',
       cluster: 'Whole ' + ctx.clusters.many + ' were chosen at random, and everyone in a chosen ' + ctx.clusters.one + ' is in the sample.',
       sys: 'One random start, then every ' + (nums.k ? ord(nums.k) : 'k-th') + ' ' + ctx.unit + ' on the list: a systematic random sample.',
       conv: 'The ' + ctx.units + ' were the easiest to reach. Nothing random chose them, so this is a convenience sample.',
@@ -272,8 +285,122 @@
     return { ctx: ctx.id, topic: method === 'conv' || method === 'vol' ? 'sampling-problems' : ctx.topic, type: 'method', text: text, steps: steps, solution: sol, figure: { method: method, nums: nums } };
   }
 
+  /* every sample size a context's problems may use */
+  function sizes(ctx){ var all = [ctx.n].concat(ctx.sysN || [], ctx.stratN || []), seen = {}; return all.filter(function(x){ if(seen[x] || x >= ctx.N) return false; seen[x] = true; return true; }).sort(function(a, b){ return a - b; }); }
+  /* Write the procedure: an SRS, a stratified, a cluster or a systematic
+     random sample, slot by slot (review 2026-12-19, depth: the kind used to
+     ask only for an SRS). */
   function genProcedure(r, ctx){
-    var N = ctx.N, n = ctx.n, U = ctx.units;
+    var m = pick(r, ['srs', 'strat', 'cluster', 'sys']);
+    if(m === 'strat') return procStrat(r, ctx);
+    if(m === 'cluster') return procCluster(r, ctx);
+    if(m === 'sys') return procSys(r, ctx);
+    return procSrs(r, ctx);
+  }
+  function procStrat(r, ctx){
+    var U = ctx.units, gs = ctx.strata.groups, sz = gs.map(function(g){ return g.size; }), w = ctx.strata.word;
+    // sample sizes whose shares are not exactly halfway, so the counts in the key are the only right ones
+    var ns = ctx.stratN.filter(function(n){ return sz.every(function(z){ var e = n * z / ctx.N; return Math.abs(e - Math.floor(e) - 0.5) > 1e-9; }); });
+    var n = pick(r, ns.length ? ns : ctx.stratN), al = allocate(sz, n), eq = M.round(n / gs.length, 0);
+    var names = list(gs.map(function(g){ return g.name; })), parts = list(gs.map(function(g, k){ return al[k] + ' ' + g.name; }));
+    var steps = [
+      choiceStep('split', 'Step 1: <b>split</b> the population.', '2.B', [
+        { t: 'Split the ' + fN(ctx.N) + ' ' + U + ' into ' + plw(w) + (ctx.strata.by === w ? '' : ' by ' + ctx.strata.by) + ': ' + names + '.', ok: true, why: 'The strata come first: groups that differ in the thing measured (' + ctx.strata.why + ').' },
+        { t: 'Split the ' + fN(ctx.N) + ' ' + U + ' into the ' + ctx.clusters.count + ' ' + ctx.clusters.many + '.', ok: false, why: 'Those are clusters. A stratified sample splits by ' + ctx.strata.by + ' and samples inside every group.' },
+        { t: 'Choose ' + n + ' ' + U + ' at random from the whole list.', ok: false, why: 'That is a simple random sample. A stratified sample splits into ' + plw(w) + ' first.' },
+        { t: 'Split the ' + U + ' into ' + plw(w) + ' after the sample is chosen.', ok: false, why: 'The split comes before sampling, so every ' + w + ' gets its own random sample.' }
+      ], r),
+      choiceStep('share', 'Step 2: how many from each ' + w + '?', '3.C', [
+        { t: parts + ', in proportion to size (' + n + ' in all).', ok: true, why: 'Each ' + w + ' gets its share: ' + n + ' × its size ÷ ' + fN(ctx.N) + '.' },
+        { t: 'About ' + eq + ' from each ' + w + '.', ok: false, why: 'An equal split is not in proportion: the ' + plw(w) + ' are different sizes.' },
+        { t: n + ' from each ' + w + '.', ok: false, why: 'That gives ' + (n * gs.length) + ' in all, not ' + n + '. Split the ' + n + ' in proportion.' },
+        { t: 'All ' + n + ' from the largest ' + w + '.', ok: false, why: 'Then the other ' + plw(w) + ' are left out. Every ' + w + ' gets its share.' }
+      ], r, { fixed: false }),
+      choiceStep('within', 'Step 3: choose <b>within</b> each ' + w + '.', '2.B', [
+        { t: 'Label the ' + U + ' in each ' + w + ', and use a random number generator to choose that many different labels there.', ok: true, why: 'Inside every ' + w + ' the sample is a simple random sample.' },
+        { t: 'Take the first ' + U + ' on each ' + w + "'s list.", ok: false, why: 'Not random inside the ' + w + '. Each ' + w + ' needs its own random sample.' },
+        { t: 'Take every ' + ctx.unit + ' in one ' + w + ' chosen at random.', ok: false, why: 'Taking a whole group is cluster sampling, and the other ' + plw(w) + ' would be left out.' },
+        { t: 'Choose the ' + U + ' that seem typical of each ' + w + '.', ok: false, why: 'Choosing by judgment is not random. Use a random number generator inside each ' + w + '.' }
+      ], r),
+      choiceStep('combine', 'Step 4: the <b>sample</b>.', '2.B', [
+        { t: 'Put the ' + parts + ' together: ' + n + ' ' + U + ' in all.', ok: true, why: 'The stratified sample is all the ' + w + ' samples together.' },
+        { t: 'Keep only the sample from the largest ' + w + '.', ok: false, why: 'Then the other ' + plw(w) + ' are not represented. Combine them all.' },
+        { t: 'Average the ' + plw(w) + ' and report one ' + ctx.unit + ' from each.', ok: false, why: 'The sample is the ' + n + ' ' + U + ', not one from each ' + w + '.' },
+        { t: 'Draw a new simple random sample of ' + n + ' from the whole list.', ok: false, why: 'That throws the strata away. The sample is the ' + w + ' samples put together.' }
+      ], r)
+    ];
+    return { ctx: ctx.id, topic: ctx.topic, type: 'procedure', text: '<p>' + ctx.lead + ' The ' + fN(ctx.N) + ' ' + U + ' are ' + list(gs.map(function(g){ return fN(g.size) + ' ' + g.name; })) + '. The ' + ctx.who + ' wants a stratified random sample of ' + n + ' of them, with each ' + w + ' in proportion to its size. Build the procedure one step at a time.</p>', steps: steps,
+      solution: ['Split the ' + U + ' by ' + ctx.strata.by + ': ' + names + '.', 'In proportion to size: ' + gs.map(function(g, k){ return n + ' × ' + fN(g.size) + '/' + fN(ctx.N) + ' = ' + M.fmt(n * g.size / ctx.N, 4) + (Math.abs(n * g.size / ctx.N - al[k]) > 1e-9 ? ', about ' + al[k] : ''); }).join('; ') + ' (' + n + ' in all).', 'In each ' + w + ', label the ' + U + ' and use a random number generator to choose that many different labels, ignoring repeats.', 'The sample is the ' + parts + ' together.'],
+      figure: { method: 'strat', which: 'strat', N: ctx.N, sizes: sz, alloc: al, names: gs.map(function(g){ return g.name; }), h: -1, n: n } };
+  }
+  function procCluster(r, ctx){
+    var U = ctx.units, C = ctx.clusters, cn = ctx.clusterN.filter(function(x){ return x / C.size >= 2; }), n = cn.length ? pick(r, cn) : 2 * C.size, m = n / C.size;
+    var steps = [
+      choiceStep('labelc', 'Step 1: <b>label</b>.', '2.B', [
+        { t: 'Label the ' + C.count + ' ' + C.many + ' from 1 to ' + C.count + '.', ok: true, why: 'In a cluster sample the ' + C.many + ' are what gets chosen, so each ' + C.one + ' gets a number.' },
+        { t: 'Label the ' + U + ' from 1 to ' + fN(ctx.N) + '.', ok: false, why: 'That labels single ' + U + ', as for a simple random sample. Here whole ' + C.many + ' are chosen.' },
+        { t: 'Split the ' + U + ' by ' + ctx.strata.by + '.', ok: false, why: 'Splitting by ' + ctx.strata.by + ' makes strata. A cluster sample chooses whole ' + C.many + '.' },
+        { t: 'Label the ' + C.many + ' from 1 to ' + m + '.', ok: false, why: 'Only ' + m + ' labels leaves most ' + C.many + ' out. Label all ' + C.count + '.' }
+      ], r),
+      choiceStep('generate', 'Step 2: <b>generate</b> random numbers.', '2.B', [
+        { t: 'Use a random number generator to produce integers from 1 to ' + C.count + '.', ok: true, why: 'The range matches the ' + C.one + ' labels, so every ' + C.one + ' can be chosen.' },
+        { t: 'Use a random number generator to produce integers from 1 to ' + fN(ctx.N) + '.', ok: false, why: 'There are only ' + C.count + ' ' + C.one + ' labels. The range must match them.' },
+        C.size !== C.count ? { t: 'Use a random number generator to produce integers from 1 to ' + C.size + '.', ok: false, why: C.size + ' is how many ' + U + ' are in each ' + C.one + '. The labels go from 1 to ' + C.count + '.' }
+          : { t: 'Use a random number generator to produce integers from 0 to ' + C.count + '.', ok: false, why: 'There is no ' + C.one + ' 0. The range must match the labels, 1 to ' + C.count + '.' },
+        { t: 'Choose the ' + C.many + ' closest to the ' + ctx.who + '.', ok: false, why: 'Choosing the closest is convenience, not chance. Use random integers from 1 to ' + C.count + '.' }
+      ], r),
+      choiceStep('repeats', 'Step 3: what about <b>repeats</b>, and when to stop?', '2.B', [
+        { t: 'Ignore repeated numbers and stop at ' + m + ' different ' + C.many + '.', ok: true, why: m + ' ' + C.many + ' of ' + C.size + ' give the ' + n + ' ' + U + ' wanted: ' + n + ' ÷ ' + C.size + ' = ' + m + '.' },
+        { t: 'Stop at ' + n + ' different ' + C.many + '.', ok: false, why: n + ' is the number of ' + U + '. Each ' + C.one + ' brings ' + C.size + ', so ' + n + ' ÷ ' + C.size + ' = ' + m + ' ' + C.many + '.' },
+        { t: 'Keep a repeated number; that ' + C.one + ' counts twice.', ok: false, why: '' + art('A', C.one) + ' ' + C.one + ' cannot be in the sample twice. Skip repeats.' },
+        { t: 'Stop at ' + C.count + ' ' + C.many + '.', ok: false, why: 'All ' + C.count + ' would be a census, not a sample.' }
+      ], r),
+      choiceStep('take', 'Step 4: who in a chosen ' + C.one + ' is in the sample?', '2.A', [
+        { t: 'Every one of the ' + C.size + ' ' + U + ' in each chosen ' + C.one + ', ' + n + ' in all.', ok: true, why: 'A cluster sample takes the chosen ' + C.many + ' whole.' },
+        { t: 'A random sample of the ' + U + ' in each chosen ' + C.one + '.', ok: false, why: 'Sampling inside the chosen groups is a two-stage sample, not a cluster sample.' },
+        { t: 'One ' + ctx.unit + ' from each of the ' + C.count + ' ' + C.many + '.', ok: false, why: 'One from every group is closer to a stratified idea. Clusters are taken whole.' },
+        { t: 'Only the ' + U + ' in each chosen ' + C.one + ' who volunteer.', ok: false, why: 'Volunteers would make it a voluntary response sample.' }
+      ], r)
+    ];
+    var ids = []; for(var i = 0; i < C.count; i++) ids.push(i);
+    return { ctx: ctx.id, topic: ctx.topic, type: 'procedure', text: '<p>' + ctx.lead + ' ' + inGroups(ctx) + ' The ' + ctx.who + ' wants a cluster sample of ' + n + ' ' + U + '. Build the procedure one step at a time.</p>', steps: steps,
+      solution: ['Label the ' + C.many + ' from 1 to ' + C.count + '.', 'Use a random number generator to produce integers from 1 to ' + C.count + '.', 'Ignore repeats until there are ' + m + ' different ' + C.many + ' (' + n + ' ÷ ' + C.size + ' = ' + m + ').', 'Every ' + ctx.unit + ' in the ' + m + ' chosen ' + C.many + ' is in the sample: ' + n + ' ' + U + '.'],
+      figure: { method: 'cluster', which: 'cluster', N: ctx.N, m: m, count: C.count, many: C.many, pick: M.sample(r, ids, m) } };
+  }
+  function procSys(r, ctx){
+    var U = ctx.units, ns = ctx.sysN.filter(function(x){ return ctx.N % x === 0; }), n = pick(r, ns), k = ctx.N / n, ex = r.int(1, k);
+    var steps = [
+      choiceStep('kstep', 'Step 1: the <b>step</b> k.', '2.B', [
+        { t: 'k = ' + fN(ctx.N) + ' ÷ ' + n + ' = ' + k + '.', ok: true, why: 'k is the population size over the sample size, so ' + n + ' steps of ' + k + ' cover the whole list.' },
+        { t: 'k = ' + n + ', the sample size.', ok: false, why: 'Every ' + ord(n) + ' ' + ctx.unit + ' gives ' + fN(ctx.N) + ' ÷ ' + n + ' = ' + k + ' ' + U + ', not ' + n + '. Divide: k = N ÷ n.' },
+        { t: 'k = ' + n + ' ÷ ' + fN(ctx.N) + '.', ok: false, why: 'Upside down. k = population size ÷ sample size = ' + k + '.' },
+        { t: 'Any k, as long as the start is random.', ok: false, why: 'A k too large runs off the list before ' + n + ' ' + U + '; too small never reaches the end. k = ' + k + '.' }
+      ], r),
+      choiceStep('start', 'Step 2: choose the <b>start</b>.', '2.B', [
+        { t: 'A random integer from 1 to ' + k + ' gives the first ' + ctx.unit + '.', ok: true, why: 'The start is random within the first ' + k + ' labels, so every ' + ctx.unit + ' has a 1 in ' + k + ' chance.' },
+        { t: 'Always start with the first ' + ctx.unit + ' on the list.', ok: false, why: 'A fixed start leaves nothing random.' },
+        { t: 'A random integer from 1 to ' + fN(ctx.N) + '.', ok: false, why: 'A start past ' + k + ' runs off the end of the list before ' + n + ' ' + U + ' are reached (unless you wrap around to the top).' },
+        { t: 'The ' + ctx.who + ' picks ' + art('a', ctx.unit) + ' ' + ctx.unit + ' that seems typical.', ok: false, why: 'Choosing by judgment is not random. Use a random integer from 1 to ' + k + '.' }
+      ], r),
+      choiceStep('every', 'Step 3: <b>select</b> the sample.', '2.B', [
+        { t: 'Take the start, then every ' + ord(k) + ' ' + ctx.unit + ' after it, until there are ' + n + '.', ok: true, why: 'For example, start ' + ex + ': labels ' + ex + ', ' + (ex + k) + ', ' + (ex + 2 * k) + ' and so on, up to ' + (ex + (n - 1) * k) + '.' },
+        { t: 'Take the start and the ' + (n - 1) + ' ' + U + ' right after it.', ok: false, why: 'Those are next to each other on the list, one block. Step by k = ' + k + '.' },
+        { t: 'Take every ' + ord(n) + ' ' + ctx.unit + ' after the start.', ok: false, why: 'The step is k = ' + k + ', not the sample size.' },
+        { t: 'Generate ' + n + ' random numbers and skip repeats.', ok: false, why: 'That is a simple random sample. A systematic sample uses one random start and a fixed step.' }
+      ], r),
+      choiceStep('chance', 'Step 4: which is true of this sample?', '2.A', [
+        { t: 'Each ' + ctx.unit + ' has the same 1 in ' + k + ' chance, but only ' + k + ' different samples are possible.', ok: true, why: 'Random, but not simple random: two ' + U + ' next to each other on the list can never both be chosen.' },
+        { t: 'It is a simple random sample.', ok: false, why: 'Not every group of ' + n + ' can be the sample: only ' + k + ' are possible, one per start.' },
+        { t: 'It is not random at all.', ok: false, why: 'The start is chosen at random, so every ' + ctx.unit + ' has a 1 in ' + k + ' chance.' },
+        { t: 'The ' + U + ' near the top of the list are more likely to be chosen.', ok: false, why: 'Every ' + ctx.unit + ' has the same 1 in ' + k + ' chance, wherever it is on the list.' }
+      ], r)
+    ];
+    return { ctx: ctx.id, topic: ctx.topic, type: 'procedure', text: '<p>' + ctx.lead + ' The ' + ctx.who + ' wants a systematic random sample of ' + n + ' of the ' + fN(ctx.N) + ' ' + U + ' on ' + ctx.list + '. Build the procedure one step at a time.</p>', steps: steps,
+      solution: ['k = ' + fN(ctx.N) + ' ÷ ' + n + ' = ' + k + '.', 'Choose a random integer from 1 to ' + k + ' for the first ' + ctx.unit + '.', 'Take every ' + ord(k) + ' ' + ctx.unit + ' after it until there are ' + n + ' (start ' + ex + ': ' + ex + ', ' + (ex + k) + ', ' + (ex + 2 * k) + ', and so on).', 'Each ' + ctx.unit + ' has a 1 in ' + k + ' chance; only ' + k + ' samples are possible.'],
+      figure: { method: 'sys', which: 'sys', N: ctx.N, k: k, n: n } };
+  }
+  function procSrs(r, ctx){
+    var N = ctx.N, n = pick(r, sizes(ctx)), U = ctx.units;
     var labelOpts = [
       { t: 'Label the ' + U + ' from 1 to ' + fN(N) + '.', ok: true, why: 'Every ' + ctx.unit + ' needs its own number so the random numbers can point at it.' },
       { t: 'Label the ' + U + ' from 1 to ' + n + '.', ok: false, why: 'Only ' + n + ' labels for ' + fN(N) + ' ' + U + ' leaves most of the population out. Label all ' + fN(N) + '.' },
@@ -287,9 +414,9 @@
       { t: 'Use a random number generator to produce integers from 0 to ' + fN(N) + '.', ok: false, why: 'There is no ' + ctx.unit + ' 0. The range must match the labels, 1 to ' + fN(N) + '.' }
     ];
     var repOpts = [
-      { t: 'Ignore any repeated number and keep generating.', ok: true, why: 'Sampling is without replacement: a ' + ctx.unit + ' cannot be in the sample twice.' },
+      { t: 'Ignore any repeated number and keep generating.', ok: true, why: 'Sampling is without replacement: ' + art('a', ctx.unit) + ' ' + ctx.unit + ' cannot be in the sample twice.' },
       { t: 'Keep a repeated number; that ' + ctx.unit + ' counts twice.', ok: false, why: 'Then the sample could have fewer than ' + n + ' different ' + U + '. Skip repeats.' },
-      { t: 'If a number repeats, take the ' + ctx.unit + ' with the next label instead.', ok: false, why: 'Then a ' + ctx.unit + ' just after an already chosen one gets two chances, so not every group of ' + n + ' is equally likely. Skip the repeat and keep generating.' },
+      { t: 'If a number repeats, take the ' + ctx.unit + ' with the next label instead.', ok: false, why: 'Then ' + art('a', ctx.unit) + ' ' + ctx.unit + ' just after an already chosen one gets two chances, so not every group of ' + n + ' is equally likely. Skip the repeat and keep generating.' },
       { t: 'Repeats cannot happen, so no rule is needed.', ok: false, why: 'A generator can give the same integer twice. Say what you do when it does.' }
     ];
     var selOpts = [
@@ -332,6 +459,33 @@
       solution: [BIAS[b.kind] + '. ' + BIAS_WHAT[b.kind] + ' ' + b.why, cap(b.dir === 'over' ? 'Overestimate' : 'Underestimate') + ': ' + b.how] };
   }
 
+  /* The allocation question for stratum h at sample size nn. When the exact
+     share n x N_h / N ends in .5 both neighbours are right (review 2026-12-19,
+     must fix 1): the cell's answer is the exact share with a tolerance of 0.5,
+     so the two whole numbers next to it are both accepted, and the "equal
+     split" slip is dropped whenever its value is a right rounding. */
+  function allocParts(ctx, nn, h, r){
+    var sizes = ctx.strata.groups.map(function(g){ return g.size; }), al = allocate(sizes, nn), g = ctx.strata.groups[h];
+    var exact = nn * g.size / ctx.N, lo = Math.floor(exact + 1e-9), tie = Math.abs(exact - lo - 0.5) < 1e-9, whole = Math.abs(exact - Math.round(exact)) < 1e-9;
+    var ok = tie ? [lo, lo + 1] : [Math.round(exact)], cnt = tie ? lo + ' or ' + (lo + 1) : String(al[h]);
+    var text = '<p>' + ctx.lead + ' The ' + fN(ctx.N) + ' ' + ctx.units + ' are ' + list(ctx.strata.groups.map(function(x){ return fN(x.size) + ' ' + x.name; })) + '. The ' + ctx.who + ' takes a stratified random sample of ' + nn + ' with each ' + ctx.strata.word + ' in proportion to its size.</p>';
+    var eq = M.round(nn / sizes.length, 0), mistakes = [];
+    if(ok.indexOf(eq) < 0) mistakes.push({ value: eq, why: 'That splits the sample equally. In proportion means ' + nn + ' × ' + fN(g.size) + '/' + fN(ctx.N) + '.' });
+    mistakes.push({ value: g.size, why: 'That is the size of the ' + ctx.strata.word + ', not its share of the sample.' });
+    var cell = tie ? M.cell(exact, 0, mistakes, 0.5) : M.cell(al[h], 0, mistakes, 0.001);
+    var steps = [numStep('alloc', 'How many of the sample come from ' + g.name + '?', '3.C', al[h], [], { hint: 'Its share of the population times the sample size' + (whole ? '' : tie ? '. A share that ends in .5 can round either way, as long as the counts add to ' + nn : ', rounded to the nearest whole number') + '.' })];
+    steps[0].cell = cell;
+    steps.push(choiceStep('within', 'How are the ' + cnt + ' chosen within ' + g.name + '?', '2.B', [
+      { t: 'A simple random sample of ' + cnt + ' from the ' + fN(g.size) + ' ' + g.name, ok: true, why: 'Within each ' + ctx.strata.word + ' the sample is an SRS.' },
+      { t: 'The first ' + cnt + ' ' + g.name + ' on the list', ok: false, why: 'Not random inside the ' + ctx.strata.word + '. Each ' + ctx.strata.word + ' needs its own random sample.' },
+      { t: 'All ' + fN(g.size) + ' ' + g.name, ok: false, why: 'Taking a whole group is cluster sampling. A stratum gets a random sample.' },
+      { t: 'Any ' + cnt + ' who volunteer', ok: false, why: 'Volunteers make a voluntary response sample, which is biased.' }
+    ], r));
+    var sol = [nn + ' × ' + fN(g.size) + '/' + fN(ctx.N) + ' = ' + M.fmt(exact, 4) + (whole ? '' : tie ? ', exactly halfway, so ' + lo + ' or ' + (lo + 1) + ' is right. Another halfway ' + ctx.strata.word + ' rounds the other way so the counts add to ' + nn + ' (one way: ' + list(al.map(String)) + ')' : ', which rounds to ' + al[h] + ' (the counts ' + list(al.map(String)) + ' add to ' + nn + ')') + '.', 'Then take a simple random sample of ' + cnt + ' within ' + g.name + '.'];
+    var fig = { which: 'strat', N: ctx.N, sizes: sizes, alloc: al, names: ctx.strata.groups.map(function(x){ return x.name; }), h: h, n: nn, tie: tie };
+    return { text: text, steps: steps, solution: sol, figure: fig, accept: ok, exact: exact, tie: tie };
+  }
+
   function genNumbers(r, ctx){
     var which = pick(r, ['sys', 'strat', 'cluster']), steps = [], sol = [], text, fig = { which: which, N: ctx.N };
     if(which === 'sys'){
@@ -348,18 +502,8 @@
       fig.k = k; fig.n = n;
       sol.push('k = ' + fN(ctx.N) + ' ÷ ' + n + ' = ' + k + '.', 'Choose a random integer from 1 to ' + k + ' for the first ' + ctx.unit + ', then take every ' + ord(k) + ' one after it.');
     } else if(which === 'strat'){
-      var sizes = ctx.strata.groups.map(function(g){ return g.size; }), nn = pick(r, ctx.stratN), al = allocate(sizes, nn), h = r.int(0, sizes.length - 1), g = ctx.strata.groups[h];
-      text = '<p>' + ctx.lead + ' The ' + fN(ctx.N) + ' ' + ctx.units + ' are ' + list(ctx.strata.groups.map(function(x){ return x.size + ' ' + x.name; })) + '. The ' + ctx.who + ' takes a stratified random sample of ' + nn + ' with each ' + ctx.strata.word + ' in proportion to its size.</p>';
-      var exact = nn * g.size / ctx.N;
-      steps.push(numStep('alloc', 'How many of the sample come from ' + g.name + '?', '3.C', al[h], [{ value: M.round(nn / sizes.length, 0), why: 'That splits the sample equally. In proportion means ' + nn + ' × ' + g.size + '/' + fN(ctx.N) + '.' }, { value: g.size, why: 'That is the size of the ' + ctx.strata.word + ', not its share of the sample.' }], { hint: 'Its share of the population times the sample size' + (Math.abs(exact - Math.round(exact)) > 1e-9 ? ', rounded so the counts add to ' + nn : '') + '.' }));
-      steps.push(choiceStep('within', 'How are the ' + al[h] + ' chosen within ' + g.name + '?', '2.B', [
-        { t: 'A simple random sample of ' + al[h] + ' from the ' + g.size + ' ' + g.name, ok: true, why: 'Within each ' + ctx.strata.word + ' the sample is an SRS.' },
-        { t: 'The first ' + al[h] + ' ' + g.name + ' on the list', ok: false, why: 'Not random inside the ' + ctx.strata.word + '. Each ' + ctx.strata.word + ' needs its own random sample.' },
-        { t: 'All ' + g.size + ' ' + g.name, ok: false, why: 'Taking a whole group is cluster sampling. A stratum gets a random sample.' },
-        { t: 'Any ' + al[h] + ' who volunteer', ok: false, why: 'Volunteers make a voluntary response sample, which is biased.' }
-      ], r));
-      fig.sizes = sizes; fig.alloc = al; fig.names = ctx.strata.groups.map(function(x){ return x.name; }); fig.h = h; fig.n = nn;
-      sol.push(nn + ' × ' + g.size + '/' + fN(ctx.N) + ' = ' + M.fmt(exact, 4) + (Math.abs(exact - al[h]) > 1e-9 ? ', which rounds to ' + al[h] + ' (the counts ' + list(al.map(String)) + ' add to ' + nn + ')' : '') + '.', 'Then take a simple random sample of ' + al[h] + ' within ' + g.name + '.');
+      var nn = pick(r, ctx.stratN), h = r.int(0, ctx.strata.groups.length - 1), A = allocParts(ctx, nn, h, r);
+      text = A.text; steps = A.steps; sol = A.solution; fig = A.figure;
     } else {
       var size = ctx.clusters.size, want = pick(r, ctx.clusterN), m = want / size;
       text = '<p>' + ctx.lead + ' ' + inGroups(ctx) + ' The ' + ctx.who + ' wants a cluster sample of ' + want + ' ' + ctx.units + '.</p>';
@@ -386,7 +530,7 @@
 
   M.register('samplingLab', {
     METHODS: METHODS, NAME: NAME, SHORT: SHORT, RANDOM: RANDOM, TYPES: TYPES, BIAS: BIAS,
-    population: population, allocate: allocate, srsDraws: srsDraws, draw: draw, repeatMeans: repeatMeans,
+    population: population, allocate: allocate, allocParts: allocParts, sizes: sizes, srsDraws: srsDraws, draw: draw, repeatMeans: repeatMeans,
     mean: mean, sd: sd, ord: ord, generate: generate
   });
 })();

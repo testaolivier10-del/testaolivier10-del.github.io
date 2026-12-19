@@ -60,7 +60,14 @@ export function check(data, map) {
       const mean = d.picks.reduce((a, i) => a + pop.units[i].value, 0) / d.picks.length;
       if (Math.abs(mean - d.mean) > 1e-9) errs.push(`${w}: ${m} reports a mean that is not its sample's mean`);
       if (m === 'strat' && d.alloc.join() !== largestRemainder(pop.strata.map(s => s.n), sc.n).join()) errs.push(`${w}: stratified allocation is not proportional`);
-      if (m === 'sys' && (d.k !== Math.floor(pop.N / sc.n) || d.start < 1 || d.start > d.k)) errs.push(`${w}: systematic k or start is wrong`);
+      if (m === 'sys') {
+        const wrap = d.k * sc.n < pop.N;
+        if (d.k !== Math.floor(pop.N / sc.n) || d.start < 1 || d.start > (wrap ? pop.N : d.k) || !!d.wrap !== wrap) errs.push(`${w}: systematic k or start is wrong`);
+        // every unit has the same chance: over all starts, each label is picked the same number of times
+        const hits = new Array(pop.N).fill(0);
+        for (let st = 1; st <= (wrap ? pop.N : d.k); st++) for (let j = 0; j < sc.n; j++) hits[(st - 1 + j * d.k) % pop.N]++;
+        if (new Set(hits).size !== 1) errs.push(`${w}: systematic sampling does not give every unit the same chance`);
+      }
     }
   }
 
@@ -97,12 +104,32 @@ export function check(data, map) {
       const looks = /every [0-9]+(st|nd|rd|th)/.test(plain) ? 'sys' : /simple random sample from each/.test(plain) ? 'strat' : /at random and .* every one of/.test(plain) ? 'cluster'
         : /choose(s)? to (answer|fill|call)|call in|calls?\b|fill it in/.test(plain) && !/random number/.test(plain) ? 'vol' : /random number generator to choose/.test(plain) ? 'srs' : 'conv';
       if (looks !== m) errs.push(`${w}: the text reads as ${looks}, the key says ${m}`);
-      if (m === 'sys' && !plain.includes(`random number from 1 to ${Math.floor(c.N / c.n)}`)) errs.push(`${w}: systematic start range is not 1 to N / n`);
+      if (m === 'sys') { const n = +(/until there are (\d+)/.exec(plain) || [])[1]; if (!c.sysN.includes(n) || !plain.includes(`random number from 1 to ${Math.floor(c.N / n)}`)) errs.push(`${w}: systematic start range is not 1 to N / n`); }
+      if (m === 'cluster') { const k = +(/chooses (\d+) /.exec(plain) || [])[1]; if (!(k >= 2) || !c.clusterN.includes(k * c.clusters.size)) errs.push(`${w}: cluster count ${k} is not a listed sample size`); }
     }
     if (p.type === 'procedure') {
-      const NN = c.N.toLocaleString('en-US');
-      const want = { label: `from 1 to ${NN}.`, generate: `integers from 1 to ${NN}.`, repeats: 'Ignore any repeated number', select: `first ${c.n} different numbers` };
-      for (const [k, frag] of Object.entries(want)) if (!step(k) || !right(step(k)).includes(frag)) errs.push(`${w}: procedure step ${k} key is "${step(k) && right(step(k))}"`);
+      const NN = c.N.toLocaleString('en-US'), m = p.figure.method;
+      const check = want => { for (const [k, frag] of Object.entries(want)) if (!step(k) || !right(step(k)).includes(frag)) errs.push(`${w}: ${m} procedure step ${k} key is "${step(k) && right(step(k))}"`); };
+      if (m === 'srs') {
+        const n = +(/simple random sample of (\d+) of the/.exec(plain) || [])[1];
+        if (!(n > 0 && n < c.N)) errs.push(`${w}: procedure sample size ${n}`);
+        check({ label: `from 1 to ${NN}.`, generate: `integers from 1 to ${NN}.`, repeats: 'Ignore any repeated number', select: `first ${n} different numbers` });
+      } else if (m === 'strat') {
+        const n = +(/stratified random sample of (\d+) of them/.exec(plain) || [])[1], sz = c.strata.groups.map(g => g.size);
+        if (!c.stratN.includes(n)) errs.push(`${w}: stratified procedure size ${n}`);
+        const al = largestRemainder(sz, n);
+        sz.forEach((z, h) => { const e = n * z / c.N; if (Math.abs(e - Math.floor(e) - 0.5) < 1e-9) errs.push(`${w}: stratified procedure share ${e} is halfway`); if (Math.abs(al[h] - e) > 0.5) errs.push(`${w}: allocation ${al[h]} is not ${e} rounded`); });
+        check({ split: c.strata.by === c.strata.word ? `${/(s|sh|ch|x)$/.test(c.strata.word) ? c.strata.word + 'es' : c.strata.word + 's'}:` : `by ${c.strata.by}:`, share: `${al[0]} ${c.strata.groups[0].name}`, combine: `${n} ${c.units} in all` });
+        if (al.reduce((a, b) => a + b, 0) !== n) errs.push(`${w}: allocation does not add to ${n}`);
+      } else if (m === 'cluster') {
+        const n = +(/cluster sample of (\d+) /.exec(plain) || [])[1], k = n / c.clusters.size;
+        if (!c.clusterN.includes(n) || !(k >= 2) || k % 1) errs.push(`${w}: cluster procedure size ${n}`);
+        check({ labelc: `from 1 to ${c.clusters.count}.`, generate: `integers from 1 to ${c.clusters.count}.`, repeats: `stop at ${k} different`, take: `${n} in all` });
+      } else if (m === 'sys') {
+        const n = +(/systematic random sample of (\d+) of the/.exec(plain) || [])[1], k = c.N / n;
+        if (!c.sysN.includes(n) || k % 1) errs.push(`${w}: systematic procedure size ${n}`);
+        check({ kstep: `= ${k}.`, start: `from 1 to ${k} gives`, every: `every ${model.ord(k)} `, chance: `1 in ${k} chance` });
+      } else errs.push(`${w}: procedure method ${m}`);
     }
     if (p.type === 'bias') {
       const b = c.biases.find(x => plain.includes(x.text.replace(/"/g, '"')));
@@ -117,7 +144,11 @@ export function check(data, map) {
         const nn = +(/stratified random sample of (\d+)/.exec(plain) || [])[1], gname = (/come from (.+)\?/.exec(al.label) || [])[1];
         const h = c.strata.groups.findIndex(g => g.name === gname);
         if (h < 0) errs.push(`${w}: allocation step names no stratum`);
-        else if (al.cell.answer !== largestRemainder(c.strata.groups.map(g => g.size), nn)[h]) errs.push(`${w}: allocation ${al.cell.answer} is not proportional`);
+        else {
+          // a share that ends in .5 accepts both neighbours (exact share, tolerance 0.5); any other is keyed to the nearest whole number
+          const e = nn * c.strata.groups[h].size / c.N, tie = Math.abs(e - Math.floor(e) - 0.5) < 1e-9;
+          if (tie ? !(Math.abs(al.cell.answer - e) < 1e-9 && al.cell.abs === 0.5) : al.cell.answer !== largestRemainder(c.strata.groups.map(g => g.size), nn)[h] || Math.abs(al.cell.answer - e) > 0.5) errs.push(`${w}: allocation ${al.cell.answer} is not proportional`);
+        }
       }
       if (m) { const want = +(/cluster sample of (\d+)/.exec(plain) || [])[1]; if (m.cell.answer * c.clusters.size !== want) errs.push(`${w}: ${m.cell.answer} clusters of ${c.clusters.size} is not ${want}`); }
       if (!k && !al && !m) errs.push(`${w}: a numbers problem with no number step`);

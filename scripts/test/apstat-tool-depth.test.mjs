@@ -86,3 +86,24 @@ test('regression lab depth: every kind is a fresh data set each time, from 10 or
     assert.ok(stories.size >= 10, `${type}: only ${stories.size} different stories`);
   }
 });
+
+test('sampling lab depth: every kind is drawn from 12 contexts, with the sample size changing too', () => {
+  // method: context x method x sample size; procedure: context x n; bias: authored scenarios (3 or 4 a context);
+  // numbers: k, the allocation for one stratum, or the number of clusters, each over the context's sample sizes
+  const MIN = { method: [350, 60], procedure: [90, 12], bias: [36, 36], numbers: [250, 30] };
+  assert.ok(load('sampling-lab').contexts.length >= 12);
+  for (const [type, [min, st]] of Object.entries(MIN)) {
+    const n = pool('sampling-lab', type, 6000);
+    assert.ok(n.problems >= min, `${type}: only ${n.problems} different problems (want ${min})`);
+    assert.ok(n.stories >= st, `${type}: only ${n.stories} different sentences (want ${st})`);
+  }
+});
+
+test('sampling distributions depth: every kind has 10 or more contexts and a fresh problem each time', () => {
+  const MIN = { shape: [170, 12], estimator: [1800, 12], mean: [5000, 12], prop: [2800, 12], diff: [5000, 10] };
+  for (const [type, [min, st]] of Object.entries(MIN)) {
+    const n = pool('sampling-distributions', type, 6000);
+    assert.ok(n.problems >= min, `${type}: only ${n.problems} different problems (want ${min})`);
+    assert.ok(n.stories >= st, `${type}: only ${n.stories} different sentences (want ${st})`);
+  }
+});

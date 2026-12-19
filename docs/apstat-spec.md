@@ -385,6 +385,15 @@ All grading is code; nothing is graded by an AI model. Formats in `docs/apstat-a
     on the paper, the residual plot under it; drag, add or remove points. Beat the line: your line with two handles,
     each residual a square, two piles of tiles for the totals. Test yourself unchanged; twenty four new contexts.
 
+27. (2026-12-19, `docs/tools-v2-stat-sampling-lab-brief.md`) **Tools v2: Sampling lab on the shared kit**, through
+    `ApStatTools.studioKit2` and `"kit2": true` (still Premium). The population drawn and shaded by its value; the six
+    method cards are the rows of a board of sample means against the μ line; units light in the order picked and the
+    mean drops into its row; Draw 100. Drill unchanged, seven new contexts and a varying sample size for depth.
+28. (2026-12-19, `docs/tools-v2-stat-sampling-distributions-brief.md`) **Tools v2: Sampling distributions on the shared
+    kit**, `"kit2": true` (still free). Three tabs, each three bands on one scale: a tank of tickets (or a jar of
+    marbles), the tray of one sample, the pile of statistics with the normal model after 100. Drill unchanged, nine new
+    populations and 45 new contexts for depth.
+
 ## 9. Open items for the owner
 
 Before Phase 1 (built as proposed in Phase 0, each easy to change; decision 11):
