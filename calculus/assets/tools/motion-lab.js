@@ -1,25 +1,22 @@
-/* Motion lab (Units 4 and 8, Premium; docs/apcalc-spec.md section 6). Job: a
-   car on a straight road with its position, velocity and acceleration graphs
-   linked, so direction, speeding up and slowing down, displacement and total
-   distance are seen, not memorized. OWNED BY THIS TOOL ONLY. Model:
-   ApCalcMath.motionLab (calculus/assets/tools/math/motion-lab.js); frame:
-   ApCalcTools.modes and drill on the Tool Studio; figures: ApCalcPlot.
+/* Motion lab, tools v2 (docs/tools-v2-calc-motion-lab-brief.md; the standard: docs/tools-v2-standard.md). On the shared
+   kit (assets/course/tool-kit2.js) through the course adapter ApCalcTools.studioKit2. OWNED BY THIS TOOL ONLY. Model:
+   ApCalcMath.motionLab (calculus/assets/tools/math/motion-lab.js).
 
-   Explore: pick a motion. "Position given" (Unit 4): x(t) is the formula,
-   v = x′ and a = v′. "Velocity given" (Unit 8, shown once Unit 8 is
-   published): v(t) and x(0) are given, and x(t) builds up as x(0) plus the
-   signed area under v, with the displacement and the total distance (area
-   of |v|) counted as time runs. Press Play, drag across the graphs, or use
-   the time slider. Speeding-up stretches (v and a share a sign) are tinted,
-   slowing-down stretches hatched, the same on every graph; direction
-   changes (v changes sign) are marked. The car shows it all: it faces its
-   direction, brake lights come on when it slows, a dot trail shows its
-   spacing.
+   EXPLORE (free play, nothing graded, no side panel), two tabs:
+   1. Speeding up or slowing down (position given, Unit 4): a car on a straight road (the road's markers are its
+      position x) with its velocity and acceleration graphs below on one time axis. Drag the time knob on the axis (or
+      press anywhere on the graphs, or drag the car itself: it stays on its pass). The v and a arrows on the car, the
+      brake lights, the tint behind the knob (gold: speeding up, gray: slowing down) and the turn flags all come from
+      the drawn moment. "Drive" plays the motion, holding at each turn.
+   2. Distance from velocity (velocity given, Unit 8; only once Unit 8 is published): v(t) with its area filling as time
+      runs, blue above the axis and orange below; two odometers, "net" (the displacement, the signed area) and
+      "driven" (the distance, the area under |v|); the car stands at x(0) plus the net.
+   The cause line names the signs (tab 1) or the areas (tab 2) at the moment as printed; "?" holds the formulas, the
+   numbers now and the keys.
 
-   Test yourself: seeded problems (velocity and acceleration from position,
-   speeding up or slowing down with the sign reasoning, changes of
-   direction, displacement and distance by calculator, distance from a
-   velocity graph), each with its graph. */
+   TEST YOURSELF (unchanged): seeded problems (velocity and acceleration from position, speeding up or slowing down,
+   changes of direction, displacement and distance by calculator, distance from a velocity graph), each with its graph;
+   records motion-lab:<context>:<step>. */
 (function(){
   'use strict';
   var T = window.ApCalcTools, M = window.ApCalcMath, P = window.ApCalcPlot, X = window.ApCalcTex;
@@ -29,345 +26,465 @@
   })();
   if(!T || !M || !M.motionLab || !P) return;
   var ML = M.motionLab, F = T.F, esc = T.esc;
+  var NS = 'http://www.w3.org/2000/svg';
   function tex(s, d){ return X ? X.render(s, { display: !!d }) : esc(s); }
   function html(s){ return X ? X.html(s) : s; }
   function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
-  function r1(v){ return Math.round(v * 10) / 10; }
-  function sg(x, d){ var s = F(x, d == null ? 2 : d); return x > 0 && Number(M.fixed(x, d == null ? 2 : d)) !== 0 ? '+' + s : s; }
   function storeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function storeSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
 
   T.mount('motion-lab', function(app, data){
-    var ex = null;
-    T.modes(app, { slug: 'motion-lab',
-      explore: function(host){ ex = explore(host, data); },
+    var ex = null, kit = !!(window.LevlKit2 && window.LevlStudio && app.getAttribute('data-studio'));
+    var md = T.modes(app, { slug: 'motion-lab', labels: ['Explore', 'Test yourself'],
+      explore: function(h){ ex = explore2(h, data); if(window.LevlToolTest) window.ApCalcMotionLab = ex._t; },
       quiz: function(host){ quiz(host, data); },
-      onShow: function(m){ if(m !== 'explore' && ex) ex.pause(); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
+      onShow: function(m){ if(ex) ex.shown(m); },
+      studio: kit ? { kit2: function(pane, s){ return ex.kit2(pane, s); } } : {} });
+    if(!kit || !T.studioOf(app)) ex.plain();
+    return md;
   });
 
-  /* ============================================================ explore */
-  function explore(host, data){
-    var LS = null;
+  /* ============================================================ explore (tools v2) */
+  var uid2 = 0;
+  function el2(tag, cls){ var e = document.createElement(tag); if(cls) e.className = cls; return e; }
+  function sv(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for(var k in attrs) e.setAttribute(k, attrs[k]); if(parent) parent.appendChild(e); return e; }
+  function at(e, o){ for(var k in o) e.setAttribute(k, typeof o[k] === 'number' ? (Math.round(o[k] * 10) / 10) : o[k]); }
+  function f1(v){ return (Math.round(v * 10) / 10).toFixed(1); }
+  /* Rounding half away from zero, a true minus sign, no "−0". */
+  function rnd(v, d){ var p = Math.pow(10, d), a = Math.round(Math.abs(v) * p + 1e-7) / p; return v < 0 ? -a : a; }
+  function nv(v, d){ var r = rnd(v, d == null ? 2 : d); if(r === 0) r = 0; return r.toFixed(d == null ? 2 : d).replace('-', '−'); }
+  function sgn(v, d){ var r = rnd(v, d == null ? 2 : d); return (r > 0 ? '+' : '') + nv(v, d); }
+  function textW(s, px){ var c = textW.c || (textW.c = document.createElement('canvas').getContext('2d')); c.font = '800 ' + px + 'px Nunito, system-ui, sans-serif'; return c.measureText(s).width; }
+  function niceStep(span, n){ var raw = span / n, p = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; }
+
+  function explore2(host, data){
+    var K = window.LevlKit2, nid = 'ml2-' + (++uid2), KEY = 'apcalc-motion-lab';
     var ids = (data.motions || []).map(function(m){ return m.id; }).filter(function(id){ return ML.MOTIONS[id]; });
     if(!ids.length) ids = ['cubic', 'quad', 'wave', 'surge'];
-    var hasV = ids.some(function(id){ return ML.MOTIONS[id].mode === 'v'; });
-    var st = { id: ids[0], t: 0, playing: false, touched: false, view: null };
-    var saved = storeGet('apcalc_motionlab_motion'); if(saved && ids.indexOf(saved) > -1) st.id = saved;
-    var cache = {};
+    var byTab = { up: ids.filter(function(id){ return ML.MOTIONS[id].mode === 'x'; }), dist: ids.filter(function(id){ return ML.MOTIONS[id].mode === 'v'; }) };
+    var hasV = byTab.dist.length > 0;
+    var st = { tab: 'up', id: byTab.up[0], t: 0, td: 0, mode: 'explore', last: { up: byTab.up[0], dist: byTab.dist[0] }, dirT: 1, face: 1 };
+    var saved = storeGet('apcalc_motionlab_motion');
+    if(saved && ids.indexOf(saved) > -1){ st.tab = ML.MOTIONS[saved].mode === 'v' ? 'dist' : 'up'; st.id = saved; st.last[st.tab] = saved; }
+    var G = null, LS = null, lastWH = '', E = {}, tw = null, raf = 0, cache = {};
     function mo(){ return ML.MOTIONS[st.id]; }
     function info(){
-      if(!cache[st.id]){ var m = mo(); cache[st.id] = { tb: ML.table(m, 480), an: ML.analyze(m) }; }
+      if(!cache[st.id]){
+        var m = mo(), tb = ML.table(m, 600), an = ML.analyze(m), xs = tb.x, lo = Math.min.apply(null, xs), hi = Math.max.apply(null, xs);
+        var vmax = Math.max.apply(null, tb.v.map(Math.abs)) || 1, amax = Math.max.apply(null, tb.a.map(Math.abs)) || 1;
+        var vlo = Math.min(0, Math.min.apply(null, tb.v)), vhi = Math.max(0, Math.max.apply(null, tb.v)), alo = Math.min(0, Math.min.apply(null, tb.a)), ahi = Math.max(0, Math.max.apply(null, tb.a));
+        cache[st.id] = { tb: tb, an: an, x: [lo, hi], vmax: vmax, amax: amax, v: [vlo, vhi], a: [alo, ahi] };
+      }
       return cache[st.id];
     }
-    var cue = T.cue('Press Play, or drag across the graphs to move through time.');
-    host.innerHTML =
-      '<section class="bt-problem ml-card" aria-label="Motion lab explorer">' +
-        '<div class="ml-stage">' +
-          '<div class="ml-track-wrap"><svg class="ml-track" role="img"></svg></div>' +
-          '<div class="ml-graphs-wrap" tabindex="0" role="slider" aria-label="Time on the graphs: arrow keys move it" aria-valuemin="0"><svg class="ml-graphs" aria-hidden="true"></svg></div>' +
-          '<p class="ml-legend" aria-hidden="true"><span class="ml-lg ml-lg-up">speeding up</span><span class="ml-lg ml-lg-dn">slowing down</span><span class="ml-lg ml-lg-turn">turns</span></p>' +
-        '</div>' +
-        '<div class="ml-ctl">' +
-          (hasV ? '<div class="ml-modes ls-seg" role="group" aria-label="What is given"><button type="button" class="bt-mode" data-g="x" aria-pressed="true">Position given</button><button type="button" class="bt-mode" data-g="v" aria-pressed="false">Velocity given</button></div>' : '') +
-          '<div class="ml-chips ls-scroll" role="group" aria-label="Motion"></div>' +
-          '<div class="ml-view ls-seg" role="group" aria-label="Graphs shown"><button type="button" class="bt-mode" data-k="x" aria-pressed="false">x only</button><button type="button" class="bt-mode" data-k="xv" aria-pressed="true">x and v</button><button type="button" class="bt-mode" data-k="all" aria-pressed="false">Add a</button></div>' +
-          '<div class="ml-time"><button type="button" class="bt-btn ls-btn ls-pri ml-play">Play</button><div class="ml-slot"></div></div>' +
-        '</div>' +
-        '<div class="ml-say"></div>' +
-        '<div class="ml-det"></div>' +
-        '<p class="sr-only ml-live"></p>' +
-      '</section>';
-    var card = host.querySelector('.ml-card');
-    card.insertBefore(cue.el, card.querySelector('.ml-say'));
-    var track = host.querySelector('.ml-track'), graphs = host.querySelector('.ml-graphs'), gwrap = host.querySelector('.ml-graphs-wrap');
-    var picker = null, chips = host.querySelector('.ml-chips'), modesEl = host.querySelector('.ml-modes'), playBtn = host.querySelector('.ml-play');
-    var say = T.announcer(host.querySelector('.ml-live'));
-    var slider = T.slider({ label: 'Time t', min: 0, max: 5, step: 0.01, value: 0, unit: 's', decimals: 2, onInput: function(v){ pause(); setT(v); } });
-    host.querySelector('.ml-slot').appendChild(slider.el);
-    var loop = null, gl = null, tl = null;
 
-    function narrow(){ try{ return matchMedia('(max-width: 599.98px)').matches; }catch(e){ return false; } }
-    /* On a phone the three stacked graphs can be shown one at a time, each
-       on the whole stage (the switch in the dock); elsewhere all three. */
-    function phone(){ return !!(LS && LS.root && LS.root.classList.contains('ls-phone')); }
-    /* Not chosen yet: all three, except on a phone on its side, where three
-       graphs would be slivers: v alone (its sign and the bands tell most). */
-    /* Pass 3 (judge c): every size opens on x and v; a joins on "Add a" (the switch shows on every size). */
-    function view(){ return st.view || (phone() && window.innerWidth > window.innerHeight ? 'v' : 'xv'); }
-    function keys(){ var v = view(); return v === 'all' ? ['x', 'v', 'a'] : v === 'xv' ? ['x', 'v'] : [v]; }
-    function chipsFor(g){
-      // On a phone one row holds every motion (no room for the switch above it).
-      chips.innerHTML = ids.filter(function(id){ return narrow() || ML.MOTIONS[id].mode === g; }).map(function(id){
-        return '<button type="button" class="bt-btn ml-chip" data-id="' + id + '" aria-pressed="' + (id === st.id) + '">' + esc(ML.MOTIONS[id].name) + '</button>';
-      }).join('');
-      var on = chips.querySelector('[aria-pressed="true"]');
-      if(on) chips.scrollLeft = Math.max(0, on.offsetLeft - chips.offsetLeft - 16);
-    }
-    function setMotion(id){
-      pause(); st.id = id; st.t = 0; storeSet('apcalc_motionlab_motion', id);
-      var m = mo();
-      if(modesEl) modesEl.querySelectorAll('.bt-mode').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-g') === m.mode)); });
-      chipsFor(m.mode);
-      if(picker) picker.value(id);
-      slider.input.max = String(m.T); slider.set(0);
-      gwrap.setAttribute('aria-valuemax', M.fixed(m.T, 2));
-      gl = null; tl = null; draw(true);
-    }
-    chips.addEventListener('click', function(e){ var b = e.target.closest('.ml-chip'); if(b){ touch(); setMotion(b.getAttribute('data-id')); } });
-    if(modesEl) modesEl.addEventListener('click', function(e){ var b = e.target.closest('.bt-mode'); if(!b) return; var g = b.getAttribute('data-g'); if(g === mo().mode) return; touch(); setMotion(ids.filter(function(id){ return ML.MOTIONS[id].mode === g; })[0]); });
-    function touch(){ if(!st.touched){ st.touched = true; cue.done(); } }
-    var viewEl = host.querySelector('.ml-view');
-    viewEl.addEventListener('click', function(e){
-      var b = e.target.closest('.bt-mode'); if(!b) return;
-      st.view = b.getAttribute('data-k'); touch();
-      viewEl.querySelectorAll('.bt-mode').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
-      gl = null; draw(false);
-    });
-    function setT(t){ st.t = clamp(t, 0, mo().T); touch(); draw(true); }
+    /* ---------------------------------------------------- the stage */
+    var stage = el2('div', 'ml2');
+    var tabItems = [{ value: 'up', label: 'Speeding up or slowing down', short: 'Speed up, slow down' }];
+    if(hasV) tabItems.push({ value: 'dist', label: 'Distance from velocity', short: 'Distance' });
+    var tabs = K.tabs({ label: 'What to explore', big: true, value: st.tab, items: tabItems, onChange: function(v){ userActs(); tourDid('tab'); setTab(v); } });
+    if(tabItems.length > 1) stage.appendChild(tabs.el);
+    var head = K.head({ purpose: '', how: { label: 'Show me how', onClick: function(){ startTour(); } } });
+    var pickWrap = el2('label', 'ml2-pick'), pick = el2('select', 'ml2-sel');
+    pickWrap.innerHTML = '<span class="ml2-pick-k">Motion</span>';
+    pick.setAttribute('aria-label', 'Motion');
+    pickWrap.appendChild(pick); head.el.insertBefore(pickWrap, head.how);
+    stage.appendChild(head.el);
+    var scene = el2('div', 'ml2-scene'); scene.id = nid + '-scene';
+    scene.innerHTML = '<svg class="ml2-svg" role="img" aria-label="" xmlns="' + NS + '"><defs>' +
+      '<linearGradient id="' + nid + '-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ml2s-sky0"/><stop offset="1" class="ml2s-sky1"/></linearGradient>' +
+      '<linearGradient id="' + nid + '-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ml2s-b0"/><stop offset="1" class="ml2s-b1"/></linearGradient>' +
+      '<radialGradient id="' + nid + '-glow"><stop offset="0" class="ml2s-g0"/><stop offset="1" class="ml2s-g1"/></radialGradient>' +
+      '<clipPath id="' + nid + '-cv"><rect class="ml2-clipv"/></clipPath><clipPath id="' + nid + '-ca"><rect class="ml2-clipa"/></clipPath>' +
+      '</defs><g class="ml2-back"></g><g class="ml2-dyn"></g><g class="ml2-labs"></g></svg>';
+    stage.appendChild(scene);
+    [].slice.call(tabs.el.querySelectorAll('.tk2-tab')).forEach(function(b){ b.setAttribute('aria-controls', scene.id); });
+    var svg = scene.querySelector('svg'), gBack = svg.querySelector('.ml2-back'), gD = svg.querySelector('.ml2-dyn'), gT = svg.querySelector('.ml2-labs');
+    var clipV = svg.querySelector('.ml2-clipv'), clipA = svg.querySelector('.ml2-clipa');
+    var layer = K.layer(scene);
+    var lines = el2('div', 'ml2-lines'), cause = K.cause({ label: 'Why' });
+    lines.appendChild(cause.el);
+    var player = K.player({ min: 0, max: 1, speed: function(){ return 1 / 7; }, hold: 0.8, labels: { play: 'Drive', pause: 'Pause', again: 'Drive again', rest: 'Drive', next: 'Next turn' },
+      get: function(){ return st.td / mo().T; }, set: function(v){ runSet(v); }, stops: function(){ return info().an.turns.map(function(z){ return z / mo().T; }); },
+      before: function(){ return runStart(); }, onEnd: function(){ runEnd(); } });
+    player.el.classList.add('is-sm');
+    lines.appendChild(player.el);
+    stage.appendChild(lines);
+    var live = el2('p', 'tk2-sr'); live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    function say(t){ live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 40); }
+    function part(key, tag, cls, parent){ if(!E[key]) E[key] = sv(tag, { 'class': cls }, parent || gD); return E[key]; }
 
-    /* ---------------------------------------------- the road and the car */
-    function trackLayout(){
-      // On a phone the strip is drawn in fewer units than its CSS width (zoom
-      // 1.35), so the car, its arrows and the road numbers are drawn larger
-      // and the strip is about 130 px tall instead of 98 (audit 2026-10).
-      var cw0 = Math.round(track.clientWidth || 600), z = cw0 < 520 ? 1.35 : 1;
-      var w = Math.max(250, Math.round(cw0 / z)), h = cw0 < 520 ? 98 : 112;
-      var tb = info().tb, lo = Math.min.apply(null, tb.x), hi = Math.max.apply(null, tb.x);
-      var span = Math.max(2, hi - lo), pad = span * 0.12; lo = Math.floor(lo - pad); hi = Math.ceil(hi + pad);
-      return { cw: cw0, w: w, h: h, lo: lo, hi: hi, L: 22, R: w - 22, road: h - 30, sx: function(x){ return 22 + (x - lo) / (hi - lo) * (w - 44); } };
-    }
-    function drawTrack(){
-      if(!tl) tl = trackLayout();
-      var g = tl, m = mo(), t = st.t, x = ML.xAt(m, t), v = m.v(t), a = m.a(t), tb = info().tb, o = [];
-      track.setAttribute('viewBox', '0 0 ' + g.w + ' ' + g.h);
-      o.push('<rect class="ml-sky" x="0" y="0" width="' + g.w + '" height="' + g.h + '"/>');
-      o.push('<rect class="ml-road" x="0" y="' + (g.road - 4) + '" width="' + g.w + '" height="14" rx="3"/>');
-      o.push('<line class="ml-lane" x1="0" y1="' + (g.road + 3) + '" x2="' + g.w + '" y2="' + (g.road + 3) + '"/>');
-      var tk = P.ticks(g.lo, g.hi, Math.max(4, Math.round(g.w / 70)));
-      o.push('<g class="ml-ticks">' + tk.map(function(v){ var px = r1(g.sx(v)); return '<line x1="' + px + '" y1="' + (g.road + 12) + '" x2="' + px + '" y2="' + (g.road + 17) + '"/><text x="' + px + '" y="' + (g.road + 28) + '" text-anchor="middle">' + F(v, Math.abs(v - Math.round(v)) < 1e-9 ? 0 : 1) + '</text>'; }).join('') + '</g>');
-      // the dot trail: where the car was every 0.25 s
-      var dots = [];
-      for(var s = 0; s <= t + 1e-9; s += 0.25){ var k = Math.round(s / m.T * (tb.t.length - 1)); dots.push('<circle cx="' + r1(g.sx(tb.x[k])) + '" cy="' + (g.road + 3) + '" r="2.6"/>'); }
-      o.push('<g class="ml-trail">' + dots.join('') + '</g>');
-      // the car
-      var cx = g.sx(x), dir = v < -1e-9 ? -1 : 1, d = ML.describe(m, t), cw = 46, ch = 18, by = g.road - 6;
-      var wheelA = (g.sx(x) - g.sx(0)) / 6 * 180 / Math.PI;
-      var wheel = function(wx){ return '<g transform="translate(' + wx + ' ' + (by + 1) + ') rotate(' + r1(wheelA % 360) + ')"><circle class="ml-tyre" r="6"/><line class="ml-spoke" x1="-4" y1="0" x2="4" y2="0"/><line class="ml-spoke" x1="0" y1="-4" x2="0" y2="4"/></g>'; };
-      var car = '<g transform="translate(' + r1(cx) + ' 0) scale(' + dir + ' 1)">' +
-        (d.state === 'up' ? '<g class="ml-speed"><line x1="-36" y1="' + (by - 14) + '" x2="-50" y2="' + (by - 14) + '"/><line x1="-34" y1="' + (by - 7) + '" x2="-54" y2="' + (by - 7) + '"/><line x1="-36" y1="' + by + '" x2="-48" y2="' + by + '"/></g>' : '') +
-        '<path class="ml-body" d="M' + (-cw / 2) + ' ' + (by - 2) + 'v-8q0 -4 4 -4h8l8 -8h14q4 0 7 4l6 6q4 1 4 6v4z"/>' +
-        '<path class="ml-glass" d="M-5 ' + (by - 14) + 'l6 -6h8q2 0 4 3l3 3z"/>' +
-        '<rect class="ml-brake' + (d.state === 'down' ? ' is-on' : '') + '" x="' + (-cw / 2 - 1) + '" y="' + (by - 10) + '" width="4" height="5" rx="1"/>' +
-        '<rect class="ml-head" x="' + (cw / 2 - 3) + '" y="' + (by - 8) + '" width="4" height="4" rx="1"/>' +
-        wheel(-cw / 2 + 10) + wheel(cw / 2 - 10) + '</g>';
-      o.push(car);
-      // v and a arrows over the car, scaled to this motion's largest values
-      var vmax = Math.max.apply(null, tb.v.map(Math.abs)) || 1, amax = Math.max.apply(null, tb.a.map(Math.abs)) || 1, len = Math.min(70, g.w / 6);
-      o.push(arrow(cx, by - 34, cx + v / vmax * len, 'ml-av', 'v'));
-      o.push(arrow(cx, by - 46, cx + a / amax * len, 'ml-aa', 'a'));
-      track.innerHTML = o.join('');
-      track.setAttribute('aria-label', 'A car on a road marked in meters, at x = ' + F(x, 2) + ' at t = ' + F(t, 2) + ' s. ' + d.head);
-    }
-    function arrow(x1, y, x2, cls, lab){
-      if(Math.abs(x2 - x1) < 3) return '<g class="' + cls + '"><circle cx="' + r1(x1) + '" cy="' + y + '" r="2.5"/><text x="' + r1(x1 + 6) + '" y="' + (y + 4) + '">' + lab + ' = 0</text></g>';
-      // never past the edge of the road: clip the arrow, and put its letter
-      // on the other side when there is no room for it at the tip
-      var W = tl ? tl.w : 600; x2 = clamp(x2, 4, W - 4);
-      var dx = x2 - x1, s = dx > 0 ? 1 : -1, hx = x2 - s * 7, room = s > 0 ? W - x2 > 16 : x2 > 16;
-      return '<g class="' + cls + '"><line x1="' + r1(x1) + '" y1="' + y + '" x2="' + r1(hx) + '" y2="' + y + '"/><path d="M' + r1(x2) + ' ' + y + 'L' + r1(hx) + ' ' + (y - 4.5) + 'L' + r1(hx) + ' ' + (y + 4.5) + 'Z"/>' +
-        '<text x="' + r1(room ? x2 + s * 5 : x1 - s * 6) + '" y="' + (y + 4) + '" text-anchor="' + ((s > 0) === room ? 'start' : 'end') + '">' + lab + '</text></g>';
+    /* ---------------------------------------------------- the moment as printed */
+    /* Review lesson (2026-12-18): every number on screen is computed at the moment as shown. The time is snapped to
+       0.01 s (a turn is its own stop), and every word and number comes from that time; the picture itself moves
+       smoothly during Drive and a glide. */
+    function snapT(t){ var m = mo(), tu = info().an.turns; for(var i = 0; i < tu.length; i++) if(Math.abs(t - tu[i]) < 0.004) return tu[i]; return clamp(Math.round(t * 100) / 100, 0, m.T); }
+    function isTurn(t){ return info().an.turns.some(function(z){ return Math.abs(z - t) < 1e-9; }); }
+    function nearTurn(t, w){ var tu = info().an.turns; for(var i = 0; i < tu.length; i++) if(Math.abs(tu[i] - t) <= w) return tu[i]; return null; }
+    function moment(t){
+      var m = mo(), v = m.v(t), a = m.a(t), x = ML.xAt(m, t), vp = rnd(v, 2), ap = rnd(a, 2), turn = isTurn(t) ? t : null, stop = null;
+      if(turn == null && vp === 0){ var z = nearTurn(t, 0.006); if(z != null) turn = z; else if(info().an.stops.some(function(s){ return Math.abs(s - t) < 0.006; })) stop = t; }
+      var state = turn != null ? 'turn' : stop != null ? 'stop' : vp === 0 ? 'rest' : ap === 0 ? 'steady' : vp * ap > 0 ? 'up' : 'down';
+      var o = { t: t, v: v, a: a, x: x, vp: vp, ap: ap, state: state };
+      if(m.mode === 'v'){ var D = x - m.x0, S = ML.distTo(m, t), Pp = rnd((S + D) / 2, 2), Nn = rnd((S - D) / 2, 2); o.P = Pp; o.N = Nn; o.D = rnd(Pp - Nn, 2); o.S = rnd(Pp + Nn, 2); }
+      return o;
     }
 
-    /* ---------------------------------------------------- the graphs */
-    function graphsLayout(){
-      var w = Math.max(280, Math.round(gwrap.clientWidth || 600)), h = Math.max(100, Math.round(gwrap.clientHeight || 330));
-      var ks = keys(), L = w < 420 ? 42 : 48, R = 12, top = 6, gap = 10, bottom = 24, ph = (h - top - bottom - (ks.length - 1) * gap) / ks.length;
-      var m = mo(), tb = info().tb, rows = {};
-      if(viewEl) viewEl.querySelectorAll('.bt-mode').forEach(function(x){ x.setAttribute('aria-pressed', String(x.getAttribute('data-k') === view())); });
-      ks.forEach(function(k, i){
-        var ys = tb[k], lo = Math.min(0, Math.min.apply(null, ys)), hi = Math.max(0, Math.max.apply(null, ys));
-        if(m.pts && k === 'a'){ lo = Math.min(lo, -0.5); hi = Math.max(hi, 0.5); }
-        var pad = (hi - lo) * 0.1 || 1; lo -= pad; hi += pad;
-        rows[k] = { y0: top + i * (ph + gap), lo: lo, hi: hi };
+    /* ---------------------------------------------------- layout */
+    function geo(W, H){
+      var phone = W <= 640, L = phone ? 46 : 60, R = phone ? 14 : 24, roadH = phone ? 118 : 140;
+      G = { W: W, H: H, phone: phone, L: L, R: R, pw: W - L - R, roadTop: 0, roadH: roadH, fs: phone ? 12 : 13 };
+      G.roadY = roadH - 46; // the road's middle line, where the car's wheels touch is roadY + 10
+      var top = roadH + 10, axisH = 34, gap = 12;
+      if(st.tab === 'up'){
+        var each = Math.floor((H - top - axisH - gap) / 2);
+        G.v = { t: top + 22, b: top + each - 4 };
+        G.a = { t: top + each + gap + 22, b: top + 2 * each + gap - 4 };
+        G.axisY = G.a.b + 10;
+      } else {
+        G.v = { t: top + (phone ? 64 : 54), b: H - axisH - 4 };
+        G.a = null; G.axisY = G.v.b + 10;
+      }
+      var I = info();
+      // road position x -> px (the motion's range with a margin, on nice markers)
+      var span = Math.max(1, I.x[1] - I.x[0]), xs = niceStep(span * 1.2, phone ? 5 : 8);
+      G.x0 = Math.floor((I.x[0] - span * 0.08) / xs) * xs; G.x1 = Math.ceil((I.x[1] + span * 0.08) / xs) * xs; G.xs = xs;
+      G.sxr = function(x){ return L + (x - G.x0) / (G.x1 - G.x0) * G.pw; };
+      G.ixr = function(px){ return G.x0 + (px - L) / G.pw * (G.x1 - G.x0); };
+      G.st = function(t){ return L + t / mo().T * G.pw; };
+      G.it = function(px){ return (px - L) / G.pw * mo().T; };
+      function scaleOf(box, rng){ var lo = rng[0], hi = rng[1], pad = (hi - lo) * 0.1 || 1; lo -= pad; hi += pad; return { lo: lo, hi: hi, s: function(y){ return box.b - (y - lo) / (hi - lo) * (box.b - box.t); } }; }
+      G.vs = scaleOf(G.v, I.v); if(G.a) G.as = scaleOf(G.a, I.a);
+      at(clipV, { x: L, y: G.v.t, width: G.pw, height: G.v.b - G.v.t });
+      if(G.a) at(clipA, { x: L, y: G.a.t, width: G.pw, height: G.a.b - G.a.t });
+    }
+    function ticks(lo, hi, n){ var s = niceStep(hi - lo, n), out = []; for(var v = Math.ceil(lo / s) * s; v <= hi + 1e-9; v += s) out.push(+v.toFixed(6)); return { list: out, step: s }; }
+    function fmtTick(v, step){ var d = step < 1 ? (step < 0.1 ? 2 : 1) : 0; return nv(v, d); }
+    var statics = [];
+    function drawBack(){
+      E = {}; gD.innerHTML = ''; gT.innerHTML = ''; LB = {};
+      var W = G.W, H = G.H, L = G.L, R = G.R, ry = G.roadY, o = [], fs = G.fs, I = info();
+      statics = [];
+      // sky, grass and the road
+      o.push('<rect x="0" y="0" width="' + W + '" height="' + (ry - 22) + '" fill="url(#' + nid + '-sky)"/>');
+      o.push('<rect class="ml2-grass" x="0" y="' + (ry - 22) + '" width="' + W + '" height="' + (G.roadH - ry + 22) + '"/>');
+      for(var i = 0; i < 9; i++){ var hx = (i * 173 + 40) % W; o.push('<path class="ml2-hill" d="M' + (hx - 70) + ' ' + (ry - 22) + 'Q' + hx + ' ' + (ry - 46 - (i % 3) * 6) + ' ' + (hx + 70) + ' ' + (ry - 22) + 'Z"/>'); }
+      o.push('<rect class="ml2-road" x="0" y="' + (ry - 16) + '" width="' + W + '" height="34"/>');
+      o.push('<line class="ml2-edge" x1="0" x2="' + W + '" y1="' + (ry - 15) + '" y2="' + (ry - 15) + '"/><line class="ml2-edge" x1="0" x2="' + W + '" y1="' + (ry + 17) + '" y2="' + (ry + 17) + '"/>');
+      o.push('<line class="ml2-lane" x1="0" x2="' + W + '" y1="' + (ry + 1) + '" y2="' + (ry + 1) + '"/>');
+      // the position markers under the road
+      var my = ry + 22;
+      for(var x = G.x0; x <= G.x1 + 1e-9; x += G.xs){
+        var px = G.sxr(x); if(px < L - 1 || px > W - R + 1) continue;
+        o.push('<line class="ml2-mk" x1="' + f1(px) + '" x2="' + f1(px) + '" y1="' + my + '" y2="' + (my + 6) + '"/>');
+        statics.push(['mk' + x, fmtTick(x, G.xs), px, my + 7 + fs, 'middle', 'ml2-tick']);
+      }
+      statics.push(['xlab', 'x (m)', 8, my + 7 + fs, 'start', 'ml2-axl']);
+      // graph paper: v (and a)
+      [['v', G.v, G.vs, 'v (m/s)'], ['a', G.a, G.as, 'a (m/s²)']].forEach(function(gq){
+        var box = gq[1], sc = gq[2]; if(!box) return;
+        o.push('<rect class="ml2-paper" x="' + L + '" y="' + box.t + '" width="' + G.pw + '" height="' + (box.b - box.t) + '" rx="4"/>');
+        var tk = ticks(sc.lo, sc.hi, G.phone ? 3 : 4);
+        tk.list.forEach(function(v){ var y = sc.s(v); o.push('<line class="ml2-grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + f1(y) + '" y2="' + f1(y) + '"/>'); statics.push([gq[0] + 'y' + v, fmtTick(v, tk.step), L - 6, y + 4, 'end', 'ml2-tick']); });
+        var tt = ticks(0, mo().T, G.phone ? 5 : 8);
+        tt.list.forEach(function(t){ var x = G.st(t); o.push('<line class="ml2-grid" x1="' + f1(x) + '" x2="' + f1(x) + '" y1="' + box.t + '" y2="' + box.b + '"/>'); });
+        o.push('<line class="ml2-zero" x1="' + L + '" x2="' + (W - R) + '" y1="' + f1(sc.s(0)) + '" y2="' + f1(sc.s(0)) + '"/>');
+        statics.push([gq[0] + 'lab', gq[3], L, box.t - 7, 'start', 'ml2-axl is-' + gq[0]]);
       });
-      return { w: w, h: h, L: L, R: R, ph: ph, rows: rows, ks: ks, top: rows[ks[0]].y0, bot: rows[ks[ks.length - 1]].y0 + ph, pw: w - L - R, bottom: h - bottom,
-        gx: function(t){ return L + t / m.T * (w - L - R); },
-        gy: function(k, y){ var r = rows[k]; return r.y0 + (r.hi - y) / (r.hi - r.lo) * ph; } };
+      // the time axis (the knob runs along it)
+      var ay = G.axisY;
+      o.push('<line class="ml2-taxis" x1="' + L + '" x2="' + (W - R) + '" y1="' + ay + '" y2="' + ay + '"/>');
+      var tt2 = ticks(0, mo().T, G.phone ? 5 : 8);
+      tt2.list.forEach(function(t){ var x = G.st(t); o.push('<line class="ml2-mk" x1="' + f1(x) + '" x2="' + f1(x) + '" y1="' + ay + '" y2="' + (ay + 5) + '"/>'); statics.push(['t' + t, fmtTick(t, tt2.step), x, ay + 7 + fs, 'middle', 'ml2-tick']); });
+      statics.push(['tlab', 't (s)', W - R, ay - 6, 'end', 'ml2-axl']);
+      // the curves themselves (static for a motion)
+      var tb = I.tb, dv = '', da = '';
+      for(var j = 0; j < tb.t.length; j++){ dv += (j ? 'L' : 'M') + f1(G.st(tb.t[j])) + ' ' + f1(G.vs.s(tb.v[j])); if(G.a) da += (j ? 'L' : 'M') + f1(G.st(tb.t[j])) + ' ' + f1(G.as.s(tb.a[j])); }
+      gBack.innerHTML = o.join('');
+      // dynamic layers in drawing order
+      part('bandsV', 'g', 'ml2-bands').setAttribute('clip-path', 'url(#' + nid + '-cv)');
+      if(G.a) part('bandsA', 'g', 'ml2-bands').setAttribute('clip-path', 'url(#' + nid + '-ca)');
+      part('areaP', 'path', 'ml2-area is-pos').setAttribute('clip-path', 'url(#' + nid + '-cv)');
+      part('areaN', 'path', 'ml2-area is-neg').setAttribute('clip-path', 'url(#' + nid + '-cv)');
+      at(part('cv', 'path', 'ml2-curve is-v'), { d: dv }); part('cv').setAttribute('clip-path', 'url(#' + nid + '-cv)');
+      if(G.a){ at(part('ca', 'path', 'ml2-curve is-a'), { d: da }); part('ca').setAttribute('clip-path', 'url(#' + nid + '-ca)'); }
+      part('cursor', 'path', 'ml2-cursor');
+      part('turnsV', 'g', 'ml2-turns');
+      part('dotV', 'circle', 'ml2-dot is-v'); if(G.a) part('dotA', 'circle', 'ml2-dot is-a');
+      part('flags', 'g', 'ml2-flags');
+      part('trail', 'g', 'ml2-trail');
+      part('arrV', 'path', 'ml2-arr is-v'); part('arrA', 'path', 'ml2-arr is-a');
+      var car = part('car', 'g', 'ml2-car');
+      car.innerHTML = '<g class="ml2-carflip"><ellipse class="ml2-shadow" cx="0" cy="12" rx="27" ry="3.5"/>' +
+        '<path class="ml2-body" fill="url(#' + nid + '-body)" d="M-27 6 L-27 -2 Q-26 -7 -19 -8 L-11 -9 L-5 -17 Q-3 -19 1 -19 L11 -19 Q15 -19 18 -15 L22 -9 Q28 -8 28 -2 L28 6 Z"/>' +
+        '<path class="ml2-win" d="M-8 -9 L-3 -16 L4 -16 L4 -9 Z M7 -9 L7 -16 L11 -16 Q14 -16 16 -13 L19 -9 Z"/>' +
+        '<circle class="ml2-glow" cx="-27" cy="-1" r="9" fill="url(#' + nid + '-glow)"/><rect class="ml2-brake" x="-28.5" y="-4" width="3.5" height="5" rx="1"/>' +
+        '<rect class="ml2-head" x="25.5" y="-4" width="3" height="4" rx="1"/>' +
+        '<g class="ml2-wh" transform="translate(-15 7)"><circle class="ml2-tyre" r="6"/><circle class="ml2-hub" r="2.6"/><path class="ml2-spoke" d="M-4.5 0H4.5M0 -4.5V4.5"/></g>' +
+        '<g class="ml2-wh" transform="translate(16 7)"><circle class="ml2-tyre" r="6"/><circle class="ml2-hub" r="2.6"/><path class="ml2-spoke" d="M-4.5 0H4.5M0 -4.5V4.5"/></g></g>';
+      if(st.tab === 'dist'){ var od = part('odo', 'g', 'ml2-odos'); od.innerHTML = ''; }
     }
-    function drawGraphs(){
-      if(!gl) gl = graphsLayout();
-      var g = gl, m = mo(), I = info(), tb = I.tb, an = I.an, t = st.t, vMode = m.mode === 'v', o = [];
-      graphs.setAttribute('viewBox', '0 0 ' + g.w + ' ' + g.h);
-      o.push('<defs><pattern id="ml-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="ml-hatch-l"/></pattern></defs>');
-      var NAME = { x: 'x (m)', v: 'v (m/s)', a: 'a (m/s²)' }, CLS = { x: 's1', v: 's2', a: 's3' };
-      g.ks.forEach(function(k){
-        var r = g.rows[k], y0 = r.y0, y1 = r.y0 + g.ph;
-        o.push('<rect class="ml-panel" x="' + g.L + '" y="' + r1(y0) + '" width="' + g.pw + '" height="' + r1(g.ph) + '" rx="6"/>');
-        // speeding-up / slowing-down bands
-        an.intervals.forEach(function(iv){
-          if(iv.kind !== 'up' && iv.kind !== 'down') return;
-          o.push('<rect class="ml-band ' + (iv.kind === 'up' ? 'is-up' : 'is-dn') + '" x="' + r1(g.gx(iv.a)) + '" y="' + r1(y0) + '" width="' + r1(g.gx(iv.b) - g.gx(iv.a)) + '" height="' + r1(g.ph) + '"' + (iv.kind === 'down' ? ' fill="url(#ml-hatch)"' : '') + '/>');
+
+    /* ---------------------------------------------------- labels (kept 4 px apart, inside the scene) */
+    var LB = {}, boxes = [];
+    function free(b){ for(var i = 0; i < boxes.length; i++){ var o = boxes[i]; if(b[0] < o[2] + 4 && o[0] < b[2] + 4 && b[1] < o[3] + 4 && o[1] < b[3] + 4) return false; } return b[0] >= 3 && b[2] <= G.W - 3 && b[1] >= 3 && b[3] <= G.H - 3; }
+    function put(key, cls, text, cands, px){
+      var t = LB[key] || (LB[key] = sv('text', { 'class': 'ml2-lab ' + cls }, gT)), w = textW(text, px) + 4, h = px;
+      for(var i = 0; i < cands.length; i++){
+        var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w + 2 : an === 'middle' ? c[0] - w / 2 : c[0] - 2, b = [x0, c[1] - h, x0 + w, c[1] + 3];
+        if(!free(b)) continue;
+        boxes.push(b); if(t.textContent !== text) t.textContent = text; at(t, { x: c[0], y: c[1], 'text-anchor': an }); t.style.display = ''; return b;
+      }
+      t.style.display = 'none'; return null;
+    }
+    function hideLab(key){ if(LB[key]) LB[key].style.display = 'none'; }
+
+    /* ---------------------------------------------------- one frame */
+    function draw(){
+      if(!G) return;
+      var m = mo(), I = info(), td = st.td, tn = snapT(td), A = moment(td), An = tn === td ? A : moment(tn);
+      boxes = [];
+      for(var k0 in LB) LB[k0].style.display = 'none';
+      // the knob first (nothing is written under it), then the statics, then the moving words around them
+      var kx = G.st(td); boxes.push([kx - 19, G.axisY - 19, kx + 19, G.axisY + 19]);
+      statics.forEach(function(s){ put(s[0], s[5], s[1], [[s[2], s[3], s[4]]], G.fs); });
+      var x = G.st(td);
+      at(E.cursor, { d: 'M' + f1(x) + ' ' + G.v.t + 'V' + (G.axisY) });
+      // tab 1: the tint behind the knob, one solid colour per kind (gold: speeding up, gray: slowing down)
+      var bands = '';
+      if(st.tab === 'up'){
+        I.an.intervals.forEach(function(iv){ if(iv.kind !== 'up' && iv.kind !== 'down') return; var a0 = iv.a, b0 = Math.min(iv.b, td); if(b0 <= a0) return; bands += '<rect class="ml2-band is-' + iv.kind + '" x="' + f1(G.st(a0)) + '" y="0" width="' + f1(Math.max(0, G.st(b0) - G.st(a0))) + '" height="' + G.H + '"/>'; });
+      }
+      if(E.bandsV.innerHTML !== bands) E.bandsV.innerHTML = bands;
+      if(E.bandsA && E.bandsA.innerHTML !== bands) E.bandsA.innerHTML = bands;
+      // tab 2: the area under v from 0 to the drawn time, blue above the axis and orange below
+      if(st.tab === 'dist'){
+        var y0 = G.vs.s(0), dp = '', dn = '', n = Math.max(2, Math.ceil(td / m.T * 240)), pts = [];
+        for(var i = 0; i <= n; i++){ var ti = td * i / n; pts.push([ti, m.v(ti)]); }
+        if(m.pts) m.pts.forEach(function(q){ if(q[0] > 0 && q[0] < td) pts.push([q[0], q[1]]); });
+        pts.sort(function(p, q){ return p[0] - q[0]; });
+        var pos = [], neg = [];
+        for(var j = 0; j < pts.length; j++){ var vv = pts[j][1]; pos.push([pts[j][0], Math.max(0, vv)]); neg.push([pts[j][0], Math.min(0, vv)]); }
+        var poly = function(list){ if(list.length < 2) return ''; var d = 'M' + f1(G.st(list[0][0])) + ' ' + f1(y0); list.forEach(function(p){ d += 'L' + f1(G.st(p[0])) + ' ' + f1(G.vs.s(p[1])); }); return d + 'L' + f1(G.st(list[list.length - 1][0])) + ' ' + f1(y0) + 'Z'; };
+        dp = poly(pos); dn = poly(neg);
+        at(E.areaP, { d: dp }); at(E.areaN, { d: dn });
+      } else { at(E.areaP, { d: '' }); at(E.areaN, { d: '' }); }
+      // the dots on the curves at the drawn time
+      at(E.dotV, { cx: x, cy: G.vs.s(A.v), r: 5 });
+      if(E.dotA) at(E.dotA, { cx: x, cy: G.as.s(A.a), r: 5 });
+      // turns reached so far: a ring on v = 0 and a flag on the road
+      var tu = I.an.turns.filter(function(z){ return z <= td + 1e-9; }), tv = '', fl = '';
+      tu.forEach(function(z){ tv += '<circle cx="' + f1(G.st(z)) + '" cy="' + f1(G.vs.s(0)) + '" r="5"/>'; var fx = G.sxr(ML.xAt(m, z)); fl += '<path class="ml2-pole" d="M' + f1(fx) + ' ' + (G.roadY - 16) + 'V' + (G.roadY - 44) + '"/><path class="ml2-flag" d="M' + f1(fx) + ' ' + (G.roadY - 44) + 'l14 5l-14 5Z"/>'; });
+      if(E.turnsV.innerHTML !== tv) E.turnsV.innerHTML = tv;
+      if(E.flags.innerHTML !== fl) E.flags.innerHTML = fl;
+      // the dot trail: where the car was every quarter second, one row per pass (a turn starts a new row)
+      var tr = '', all = I.an.turns;
+      for(var q = 0; q <= td + 1e-9; q += 0.25){ var pass = all.filter(function(z){ return z < q - 1e-9; }).length; tr += '<circle cx="' + f1(G.sxr(ML.xAt(m, q))) + '" cy="' + (G.roadY + 21 + (pass % 3) * 0) + '" r="2.1" class="p' + (pass % 3) + '"/>'; }
+      if(E.trail.innerHTML !== tr) E.trail.innerHTML = tr;
+      // the car: faces its direction (it keeps its last facing while v = 0), brake lights while slowing down
+      if(A.vp > 0) st.face = 1; else if(A.vp < 0) st.face = -1;
+      var cx = G.sxr(A.x), carY = G.roadY - 2, sc = G.phone ? 1.05 : 1.3;
+      E.car.setAttribute('transform', 'translate(' + f1(cx) + ' ' + f1(carY) + ') scale(' + sc + ')');
+      E.car.firstChild.setAttribute('transform', 'scale(' + st.face + ' 1)');
+      E.car.classList.toggle('is-brake', An.state === 'down');
+      var spin = (ML.distTo(m, td) / (G.x1 - G.x0) * G.pw) / 6 * 57.3;
+      [].forEach.call(E.car.querySelectorAll('.ml2-spoke'), function(s){ s.setAttribute('transform', 'rotate(' + f1(spin * st.face) + ')'); });
+      G.car = [cx, carY - 6];
+      // the v and a arrows on the car (one scale each, from the motion's largest |v| and |a|)
+      var maxL = G.phone ? 58 : 84, lv = A.v / I.vmax * maxL, la = A.a / I.amax * maxL, ya = carY - 38, yv = carY - 56;
+      arrow(E.arrV, cx, yv, lv); arrow(E.arrA, cx, ya, st.tab === 'up' ? la : 0);
+      // words on the picture
+      var fs = G.fs;
+      if(Math.abs(lv) >= 6) put('nv', 'is-v', 'v', [[cx + lv + (lv > 0 ? 6 : -6), yv + 4, lv > 0 ? 'start' : 'end'], [cx + lv / 2, yv - 6]], fs);
+      if(st.tab === 'up' && Math.abs(la) >= 6) put('na', 'is-a', 'a', [[cx + la + (la > 0 ? 6 : -6), ya + 4, la > 0 ? 'start' : 'end'], [cx + la / 2, ya + 16]], fs);
+      if(tu.length){ var z0 = tu[tu.length - 1], zx = G.sxr(ML.xAt(m, z0)); put('flagl', 'is-turn', 'turns', [[zx + 17, G.roadY - 31, 'start'], [zx - 4, G.roadY - 31, 'end'], [zx, G.roadY - 50]], fs); }
+      if(st.tab === 'up'){
+        // name each tint once where it is wide enough to hold its words (top of the v sheet)
+        var named = {};
+        I.an.intervals.forEach(function(iv, ii){
+          if((iv.kind !== 'up' && iv.kind !== 'down') || named[iv.kind]) return;
+          var a0 = G.st(iv.a), b0 = G.st(Math.min(iv.b, td)), txt = iv.kind === 'up' ? 'speeding up' : 'slowing down';
+          if(b0 - a0 < textW(txt, fs) + 10) return;
+          if(put('band' + iv.kind, 'is-' + iv.kind, txt, [[(a0 + b0) / 2, G.v.t + fs + 4], [(a0 + b0) / 2, G.a.t + fs + 4]], fs)) named[iv.kind] = 1;
         });
-        var yt = P.ticks(r.lo, r.hi, 3);
-        yt.forEach(function(v){ var py = r1(g.gy(k, v)); o.push('<line class="ml-grid' + (Math.abs(v) < 1e-12 ? ' ml-zero' : '') + '" x1="' + g.L + '" y1="' + py + '" x2="' + (g.L + g.pw) + '" y2="' + py + '"/><text class="ml-tk" x="' + (g.L - 5) + '" y="' + (+py + 3.5) + '" text-anchor="end">' + F(v, Math.abs(v) < 10 && Math.abs(v - Math.round(v)) > 1e-9 ? 1 : 0) + '</text>'); });
-        o.push('<text class="ml-pl ' + CLS[k] + '" x="' + (g.L + 6) + '" y="' + r1(y0 + 14) + '">' + NAME[k] + '</text>');
-        // v mode: the signed area under v from 0 to t
-        if(vMode && k === 'v' && t > 0){
-          var pos = [], neg = [], n = tb.t.length - 1, iT = Math.round(t / m.T * n);
-          for(var i = 0; i <= iT; i++){ var vv = tb.v[i]; pos.push([tb.t[i], Math.max(0, vv)]); neg.push([tb.t[i], Math.min(0, vv)]); }
-          pos.push([t, Math.max(0, m.v(t))]); neg.push([t, Math.min(0, m.v(t))]);
-          var poly = function(list, cls){ return '<polygon class="ml-area ' + cls + '" points="' + r1(g.gx(0)) + ',' + r1(g.gy('v', 0)) + ' ' + list.map(function(p){ return r1(g.gx(p[0])) + ',' + r1(g.gy('v', p[1])); }).join(' ') + ' ' + r1(g.gx(t)) + ',' + r1(g.gy('v', 0)) + '"/>'; };
-          o.push(poly(pos, 'is-pos')); o.push(poly(neg, 'is-neg'));
-        }
-        // the curve (in v mode, x builds up to t)
-        var upto = vMode && k === 'x' ? Math.round(t / m.T * (tb.t.length - 1)) : tb.t.length - 1, pts = [];
-        var runs = [], run = [];
-        for(var j = 0; j <= upto; j++){
-          if(m.pts && k === 'a' && j > 0 && Math.abs(tb.a[j] - tb.a[j - 1]) > 1e-9){ runs.push(run); run = []; }
-          run.push(r1(g.gx(tb.t[j])) + ',' + r1(g.gy(k, tb[k][j])));
-        }
-        runs.push(run);
-        runs.forEach(function(rn){ if(rn.length > 1) o.push('<polyline class="ml-curve ' + CLS[k] + '" points="' + rn.join(' ') + '"/>'); });
-        if(vMode && k === 'x' && t < m.T) o.push('<text class="ml-note" x="' + r1(Math.min(g.gx(t) + 8, g.L + g.pw - 4)) + '" y="' + r1(y0 + g.ph - 8) + '" text-anchor="' + (g.gx(t) > g.L + g.pw * 0.7 ? 'end' : 'start') + '">x(t) = x(0) + area under v</text>');
-        void y1;
-      });
-      // direction changes, on every panel
-      an.turns.forEach(function(z){
-        var px = r1(g.gx(z));
-        o.push('<line class="ml-turn" x1="' + px + '" y1="' + r1(g.top) + '" x2="' + px + '" y2="' + r1(g.bot) + '"/>');
-        if(g.rows.v) o.push('<circle class="ml-turn-pt" cx="' + px + '" cy="' + r1(g.gy('v', 0)) + '" r="4"/>');
-        if(g.rows.x && (!vMode || z <= t)) o.push('<circle class="ml-turn-pt is-x" cx="' + px + '" cy="' + r1(g.gy('x', ML.xAt(m, z))) + '" r="4"/>');
-      });
-      // the time axis
-      var tt = P.ticks(0, m.T, Math.max(4, Math.round(g.pw / 70)));
-      tt = tt.filter(function(v){ return g.gx(v) < g.L + g.pw - 34 || v === 0; });
-      o.push('<g class="ml-taxis">' + tt.map(function(v){ var px = r1(g.gx(v)); return '<text x="' + px + '" y="' + (g.h - 7) + '" text-anchor="middle">' + F(v, Math.abs(v - Math.round(v)) < 1e-9 ? 0 : 1) + '</text>'; }).join('') + '<text class="ml-tl" x="' + (g.L + g.pw) + '" y="' + (g.h - 7) + '" text-anchor="end">t (s)</text></g>');
-      // the cursor
-      var cx = r1(g.gx(t));
-      o.push('<line class="ml-cur" x1="' + cx + '" y1="' + r1(g.top) + '" x2="' + cx + '" y2="' + r1(g.bot) + '"/>');
-      [['x', ML.xAt(m, t)], ['v', m.v(t)], ['a', m.a(t)]].filter(function(p){ return g.rows[p[0]]; }).forEach(function(p){ o.push('<circle class="ml-cur-pt ' + CLS[p[0]] + '" cx="' + cx + '" cy="' + r1(g.gy(p[0], p[1])) + '" r="5"/>'); });
-      graphs.innerHTML = o.join('');
-      gwrap.setAttribute('aria-valuenow', M.fixed(t, 2));
-      gwrap.setAttribute('aria-valuetext', 't = ' + F(t, 2) + ' s: x = ' + F(ML.xAt(m, t), 2) + ' m, v = ' + F(m.v(t), 2) + ' m/s, a = ' + F(m.a(t), 2) + ' m/s²');
-    }
-
-    /* ---------------------------------------------------- words */
-    var lastCap = '';
-    function words(full){
-      var m = mo(), t = st.t, I = info(), an = I.an, d = ML.describe(m, t), x = ML.xAt(m, t), v = m.v(t), a = m.a(t);
-      var disp = x - ML.xAt(m, 0), dist = ML.distTo(m, t);
-      var body = '<ul class="ml-why">' +
-        '<li><b>Direction</b> comes from the sign of $v$: ' + (v > 1e-9 ? '$v(t) > 0$, so the car moves right.' : v < -1e-9 ? '$v(t) < 0$, so the car moves left.' : '$v(t) = 0$ for an instant.') + '</li>' +
-        '<li><b>Speed</b> grows when $v$ and $a$ share a sign and shrinks when their signs differ' + (Math.abs(v) > 1e-9 && Math.abs(a) > 1e-6 ? ': here $v ' + (v > 0 ? '> 0' : '< 0') + '$ and $a ' + (a > 0 ? '> 0' : '< 0') + '$, so the car is ' + (v * a > 0 ? 'speeding up' : 'slowing down') + '.' : '.') + ' The sign of $a$ alone never decides it.</li>' +
-        '<li><b>Direction changes</b> happen only where $v$ changes sign' + (an.turns.length ? ': at $t \\approx ' + an.turns.map(function(z){ return M.fixed(z, 2); }).join('$ and $t \\approx ') + '$.' : '. This motion never turns around.') + (an.stops.length ? ' Where $v = 0$ without a change of sign, the car only pauses.' : '') + '</li>' +
-        (m.mode === 'v' ? '<li><b>Position from velocity:</b> $x(t) = x(0) + \\int_0^t v(s)\\,ds$. Area above the axis moves the car right, area below moves it left. Total distance adds every area as positive: $\\int_0^t |v(s)|\\,ds$.</li>' : '<li><b>From the formula:</b> $v(t) = x\'(t) = ' + m.tex.v + '$ and $a(t) = v\'(t) = ' + m.tex.a + '$.</li>') +
-        '</ul>';
-      T.explain(host.querySelector('.ml-say') || (LS && LS.root.querySelector('.ml-say')), d.head, html(body));
-      details(m, t, x, v, a, disp, dist, an);
-      if(LS){ if(d.head !== lastCap){ LS.caption(esc(d.head), 'explore'); lastCap = d.head; } }
-      pills();
-      if(full) say(d.head);
-    }
-    function pills(){
-      var m = mo(), t = st.t, x = ML.xAt(m, t), v = m.v(t), a = m.a(t), disp = x - ML.xAt(m, 0), dist = m.mode === 'v' ? ML.distTo(m, t) : 0;
-      if(LS){
-        var narrow = phone(); try{ narrow = narrow || matchMedia('(max-width: 599.98px)').matches; }catch(e){}
-        // Pass 3: two numbers at most, for the graphs on screen.
-        var ks = keys(), shown = ks.length > 2 ? ['v', 'a'] : ks.length === 1 && ks[0] === 'x' ? ['x', 'v'] : ks, VAL = { x: [x, ' m', 's1'], v: [v, ' m/s', 's2'], a: [a, ' m/s²', 's3'] };
-        var pills = narrow ? [{ html: shown.map(function(k){ return '<span class="ml-pk ' + VAL[k][2] + '">' + k + '</span> ' + F(VAL[k][0], 2); }).join(' · '), tone: 'ghost' }]
-          : shown.map(function(k){ return { k: k, html: F(VAL[k][0], 2) + VAL[k][1], tone: 'readout' }; });
-        LS.pills(pills, 'left', 'explore');
-        var right = [{ html: 't = ' + F(t, 2) + ' s', tone: st.playing ? 'accent' : 'ghost' }];
-        if(m.mode === 'v') right = [{ html: 'Δx ' + F(disp, 2) + ' · distance ' + F(dist, 2), tone: 'ghost' }].concat(narrow ? [] : right);
-        LS.pills(right, 'right', 'explore');
       }
+      if(st.tab === 'dist') odometers(An);
+      Ht.place();
+      words(An);
     }
-    function details(m, t, x, v, a, disp, dist, an){
-      var rows = m.mode === 'x'
-        ? [['Position', '$x(t) = ' + m.tex.x + '$'], ['Velocity', '$v(t) = x\'(t) = ' + m.tex.v + '$'], ['Acceleration', '$a(t) = v\'(t) = ' + m.tex.a + '$']]
-        : m.pts ? [['Velocity', 'the graph: straight pieces through ' + m.pts.map(function(p){ return '(' + p[0] + ', ' + p[1] + ')'; }).join(', ')], ['Start', '$x(0) = ' + m.x0 + '$'], ['Position', '$x(t) = ' + m.x0 + ' + \\int_0^t v(s)\\,ds$']]
-        : [['Velocity', '$v(t) = ' + m.tex.v + '$'], ['Acceleration', '$a(t) = v\'(t) = ' + m.tex.a + '$'], ['Start', '$x(0) = ' + m.x0 + '$'], ['Position', '$x(t) = ' + m.x0 + ' + \\int_0^t v(s)\\,ds$' + (m.calc ? ' (no elementary antiderivative: a calculator integrates it)' : '')]];
-      var ivs = an.intervals.filter(function(iv){ return iv.kind === 'up' || iv.kind === 'down' || iv.kind === 'steady'; }).map(function(iv){
-        return '<tr><td>' + F(iv.a, 2) + ' to ' + F(iv.b, 2) + '</td><td>' + (iv.kind === 'up' ? 'Speeding up' : iv.kind === 'down' ? 'Slowing down' : 'Steady speed') + '</td><td>' + (iv.kind === 'steady' ? 'a = 0' : 'v ' + (m.v((iv.a + iv.b) / 2) > 0 ? '> 0' : '< 0') + ', a ' + (m.a((iv.a + iv.b) / 2) > 0 ? '> 0' : '< 0')) + '</td></tr>';
-      }).join('');
-      var el = host.querySelector('.ml-det') || (LS && LS.root.querySelector('.ml-det'));
-      el.innerHTML = '<h3 class="ls-title-l">' + esc(m.name) + ', 0 ≤ t ≤ ' + F(m.T, 2) + ' s</h3><table class="ls-tbl ml-ftbl"><tbody>' + rows.map(function(r){ return '<tr><th scope="row">' + r[0] + '</th><td>' + html(r[1]) + '</td></tr>'; }).join('') + '</tbody></table>' +
-        '<h3 class="ls-title-l">At t = ' + F(t, 2) + ' s</h3><table class="ls-tbl"><tbody>' +
-        [['Position x', F(x, 3) + ' m'], ['Velocity v', F(v, 3) + ' m/s'], ['Speed |v|', F(Math.abs(v), 3) + ' m/s'], ['Acceleration a', F(a, 3) + ' m/s²'], ['Displacement since t = 0', F(disp, 3) + ' m'], ['Distance traveled since t = 0', F(dist, 3) + ' m']]
-          .map(function(r){ return '<tr><th scope="row">' + r[0] + '</th><td class="r">' + r[1] + '</td></tr>'; }).join('') + '</tbody></table>' +
-        '<h3 class="ls-title-l">Speeding up and slowing down</h3><table class="ls-tbl"><thead><tr><th scope="col">t (s)</th><th scope="col">Speed</th><th scope="col">Signs</th></tr></thead><tbody>' + ivs + '</tbody></table>' +
-        '<p class="bt-small">Direction changes: ' + (an.turns.length ? an.turns.map(function(z){ return 't ≈ ' + F(z, 3) + ' s'; }).join(', ') : 'none') + '. Numbers for a velocity given by a formula are integrated numerically (adaptive Simpson); straight pieces exactly.</p>';
+    function arrow(e, x, y, len){
+      if(Math.abs(len) < 4){ e.setAttribute('d', ''); return; }
+      var s = len > 0 ? 1 : -1, hx = x + len, d = 'M' + f1(x) + ' ' + f1(y) + 'H' + f1(hx - s * 7) + 'M' + f1(hx) + ' ' + f1(y) + 'l' + (-s * 9) + ' -5.5v11Z';
+      e.setAttribute('d', d);
+    }
+    /* Tab 2: two odometers on the dashboard: net (the displacement) and driven (the distance), as printed. */
+    function odometers(A){
+      var g = E.odo, fs = G.fs, w = G.phone ? 104 : 126, h = 30, gap = 10, x1 = G.W - G.R - w, x0 = x1 - gap - w, y = G.v.t - (G.phone ? 58 : 48);
+      var o = '';
+      [[x0, 'net', A.D, 'is-net'], [x1, 'driven', A.S, 'is-drv']].forEach(function(q){
+        o += '<g class="ml2-odo ' + q[3] + '"><rect x="' + q[0] + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6"/></g>';
+      });
+      if(g.innerHTML !== o) g.innerHTML = o;
+      put('odoNet', 'ml2-odov is-net', 'net ' + nv(A.D) + ' m', [[x0 + w / 2, y + h / 2 + fs * 0.36, 'middle']], fs);
+      put('odoDrv', 'ml2-odov is-drv', 'driven ' + nv(A.S) + ' m', [[x1 + w / 2, y + h / 2 + fs * 0.36, 'middle']], fs);
     }
 
-    /* ---------------------------------------------------- time */
-    function draw(full){
-      drawTrack(); drawGraphs();
-      if(full || !st.playing || (st.t * 5 | 0) !== draw.q){ draw.q = st.t * 5 | 0; words(full); }
-      else pills();
-      if(Math.abs(slider.value() - st.t) > 1e-6) slider.set(st.t);
-    }
-    function play(){
-      var m = mo();
-      if(st.t >= m.T - 1e-6) st.t = 0;
-      st.playing = true; touch(); playBtn.textContent = 'Pause';
-      loop = P.loop(function(dt){ st.t = Math.min(mo().T, st.t + dt); draw(false); if(st.t >= mo().T) return false; },
-        { still: function(){ st.t = mo().T; }, onEnd: function(){ st.playing = false; playBtn.textContent = 'Play'; draw(true); } });
-      loop.start();
-    }
-    function pause(){ if(loop) loop.stop(); if(st.playing){ st.playing = false; playBtn.textContent = 'Play'; draw(true); } }
-    playBtn.addEventListener('click', function(){ if(st.playing) pause(); else play(); });
-    (function(){
-      function toT(e){ var b = graphs.getBoundingClientRect(); if(!gl) return 0; var px = (e.clientX - b.left) * gl.w / b.width; return clamp((px - gl.L) / gl.pw * mo().T, 0, mo().T); }
-      var on = false;
-      graphs.addEventListener('pointerdown', function(e){ pause(); on = true; try{ graphs.setPointerCapture(e.pointerId); }catch(er){} setT(toT(e)); });
-      graphs.addEventListener('pointermove', function(e){ if(on) setT(toT(e)); });
-      graphs.addEventListener('pointerup', function(){ on = false; });
-      graphs.addEventListener('pointercancel', function(){ on = false; });
-      gwrap.addEventListener('keydown', function(e){
-        var k = e.key, d = k === 'ArrowRight' || k === 'ArrowUp' ? 1 : k === 'ArrowLeft' || k === 'ArrowDown' ? -1 : 0;
-        if(k === 'Home'){ e.preventDefault(); pause(); return setT(0); }
-        if(k === 'End'){ e.preventDefault(); pause(); return setT(mo().T); }
-        if(!d) return;
-        e.preventDefault(); pause(); setT(st.t + d * (e.shiftKey ? 0.5 : 0.05));
-      });
-    })();
-    if(window.ResizeObserver){
-      var ro = new ResizeObserver(function(){
-        var w1 = Math.round(track.clientWidth), w2 = Math.round(gwrap.clientWidth), h2 = Math.round(gwrap.clientHeight);
-        if(tl && w1 === tl.cw && gl && w2 === gl.w && h2 === gl.h) return;
-        tl = null; gl = null; draw(false);
-      });
-      ro.observe(track.parentNode); ro.observe(gwrap);
-    }
-
-    function studio(pane, s){
-      LS = s;
-      var o = { mode: 'explore' };
-      var stage = document.createElement('div'); stage.className = 'calc-ls-stage ml-ls-stage'; stage.appendChild(host.querySelector('.ml-stage'));
-      s.add('stage', stage, o);
-      var dock = document.createElement('div'); dock.className = 'calc-ls-dock ml-ls-dock'; dock.appendChild(host.querySelector('.ml-ctl'));
-      s.add('dock', dock, o);
-      // The standard frame: every motion in one dropdown on the stage, grouped by what is given (the chips only
-      // hold the current group's motions, so the picker sets the motion itself).
-      if(T.isStd(s)){
-        var grp = function(g){ return ids.filter(function(id){ return ML.MOTIONS[id].mode === g; }).map(function(id){ return { value: id, label: ML.MOTIONS[id].name }; }); };
-        var gs = [{ label: 'Position given', items: grp('x') }, { label: 'Velocity given', items: grp('v') }].filter(function(g){ return g.items.length; });
-        if(gs.length < 2) gs = [{ label: '', items: ids.map(function(id){ return { value: id, label: ML.MOTIONS[id].name }; }) }];
-        picker = s.picker({ label: 'Motion', groups: gs, value: st.id, onChange: function(id){ touch(); setMotion(id); } }, 'explore');
-        chips.classList.add('ls-std-moved');
+    /* ---------------------------------------------------- the cause line */
+    function words(A){
+      var m = mo(), parts;
+      if(st.tab === 'up'){
+        var vs = 'v = ' + nv(A.vp) + ' m/s', as = 'a = ' + nv(A.ap) + ' m/s²';
+        if(A.state === 'turn'){ var z = A.t, b = m.v(z - 0.02) > 0 ? '+' : '−', c = m.v(z + 0.02) > 0 ? '+' : '−'; parts = [{ t: 't = ' + nv(z) + ' s', role: 'ink' }, { t: 'v = 0, ' + b + ' to ' + c, role: 'v' }, { t: 'turns around', role: 'turn' }]; }
+        else if(A.state === 'stop') parts = [{ t: 'v = 0 m/s', role: 'v' }, { t: 'v keeps its sign', role: 'ink' }, { t: 'no turn', role: 'turn' }];
+        else if(A.state === 'rest') parts = [{ t: 'v = 0 m/s', role: 'v' }, { t: 'at rest for an instant', role: 'ink' }];
+        else if(A.state === 'steady') parts = [{ t: vs, role: 'v' }, { t: 'a = 0 m/s²', role: 'a' }, { t: 'speed not changing', role: 'ink' }];
+        else parts = [{ t: vs, role: 'v' }, { t: as, role: 'a' }, { t: A.state === 'up' ? 'same signs' : 'opposite signs', role: 'ink' }, { t: A.state === 'up' ? 'speeding up' : 'slowing down', role: A.state }];
+      } else {
+        parts = [{ t: '+' + nv(A.P) + ' m above', role: 'pos' }, { t: '−' + nv(A.N) + ' m below', role: 'neg', join: '+' }, { t: 'net ' + nv(A.D) + ' m', role: 'net' }, { t: 'driven ' + nv(A.S) + ' m', role: 'drv' }];
       }
-      var why = document.createElement('div'); why.className = 'ls-sec calc-ls-why ml-ls-why'; why.appendChild(cue.el); why.appendChild(host.querySelector('.ml-say'));
-      s.add('why', why, o);
-      why.querySelectorAll('details.bt-why').forEach(function(d){ d.open = true; });
-      var det = document.createElement('div'); det.className = 'ls-sec calc-ls-det ml-ls-det'; det.appendChild(host.querySelector('.ml-det'));
-      s.add('details', det, o);
-      lastCap = ''; tl = null; gl = null;
-      draw(true);
-      if(s.mode() === 'explore') s.hint({ target: playBtn, text: 'Press Play, or drag across the graphs', key: 'apcalc-motion-lab-play' });
+      cause.set(parts);
+      svg.setAttribute('aria-label', 'A car on a road. At t = ' + nv(A.t) + ' s it is at x = ' + nv(A.x) + ' m. ' + cause.text());
+      refLater();
     }
-    setMotion(st.id);
-    return { pause: pause, studio: studio };
+
+    /* ---------------------------------------------------- the time knob (main control) and the car */
+    var htO = { key: KEY, label: 'Time: drag along the time axis', value: 0, min: 0, max: 1, step: 0.05, hint: 'Drag',
+      at: function(v){ return G ? [G.st(v), G.axisY] : null; },
+      pick: function(px){ if(!G) return null; var t = clamp(G.it(px), 0, mo().T), z = nearTurn(t, 7 / G.pw * mo().T); return z != null ? z : snapT(t); },
+      keys: function(v, k, big){
+        var m = mo(), s = big ? 0.5 : 0.05, to = /Right|Up/.test(k) ? v + s : /Left|Down/.test(k) ? v - s : k === 'PageUp' ? v + 0.5 : k === 'PageDown' ? v - 0.5 : k === 'Home' ? 0 : k === 'End' ? m.T : null;
+        if(to == null) return null;
+        to = clamp(Math.round(to * 100) / 100, 0, m.T);
+        // a turn between here and there is a stop on the way
+        var tu = info().an.turns.filter(function(z){ return (z > v + 1e-6 && z < to - 1e-6) || (z < v - 1e-6 && z > to + 1e-6); });
+        if(tu.length && k !== 'Home' && k !== 'End') to = to > v ? tu[0] : tu[tu.length - 1];
+        return to;
+      },
+      valuetext: function(v){ return 't = ' + nv(snapT(v)) + ' s. ' + cause.text(); }, chipSide: function(){ return 'up'; },
+      onStart: function(){ userActs(); player.stop(); }, onInput: function(v){ st.fresh = false; st.dirT = v >= st.t ? 1 : -1; st.t = v; glide(v); tourDid('drag'); } };
+    var Ht = K.handle(layer, htO);
+    function glide(v){
+      if(Ht.dragging() || K.reduced()){ tw = null; st.td = v; draw(); return; }
+      tw = { from: st.td, to: v, t0: performance.now(), dur: Math.min(420, 140 + Math.abs(v - st.td) / mo().T * 600) }; if(!raf) raf = requestAnimationFrame(step);
+    }
+    function step(now){ raf = 0; if(!tw) return; var u = Math.min(1, (now - tw.t0) / tw.dur); st.td = tw.from + (tw.to - tw.from) * (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2); if(u >= 1){ st.td = tw.to; tw = null; } draw(); if(tw) raf = requestAnimationFrame(step); }
+    /* A press on the graphs brings the knob there; a press on the car drives it: the nearest time on its current pass
+       (it walks along the motion from the time it is at, so it never jumps to another pass). */
+    var carDrag = null;
+    scene.addEventListener('pointerdown', function(e){
+      if(e.target.closest('.tk2-handle, .tk2-knob, button, .tk2-cue')) return;
+      if(!G) return;
+      var r = scene.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+      userActs();
+      if(G.car && Math.abs(px - G.car[0]) < 34 && Math.abs(py - G.car[1]) < 28){
+        player.stop(); tw = null; st.fresh = false; carDrag = { id: e.pointerId }; try{ scene.setPointerCapture(e.pointerId); }catch(x){} scene.classList.add('is-cardrag'); e.preventDefault(); tourDid('car'); return;
+      }
+      if(py > G.roadH) Ht.grab(e);
+    });
+    scene.addEventListener('pointermove', function(e){
+      if(!carDrag || e.pointerId !== carDrag.id) return;
+      var r = scene.getBoundingClientRect(), X0 = G.ixr(e.clientX - r.left), tb = info().tb, n = tb.t.length - 1, i = Math.round(st.td / mo().T * n);
+      var d = function(j){ return Math.abs(tb.x[j] - X0); }, moved = true, guard = 0;
+      while(moved && guard++ < n){
+        moved = false;
+        var f = st.dirT > 0 ? 1 : -1, a1 = i + f, b1 = i - f;
+        if(a1 >= 0 && a1 <= n && d(a1) < d(i) - 1e-12){ i = a1; moved = true; }
+        else if(b1 >= 0 && b1 <= n && d(b1) < d(i) - 1e-12){ i = b1; moved = true; st.dirT = -st.dirT; }
+      }
+      var t = snapT(tb.t[i]); st.t = t; st.td = t; Ht.value(t); draw();
+    });
+    function carUp(e){ if(carDrag && e.pointerId === carDrag.id){ carDrag = null; scene.classList.remove('is-cardrag'); } }
+    scene.addEventListener('pointerup', carUp); scene.addEventListener('pointercancel', carUp);
+
+    /* ---------------------------------------------------- Drive */
+    function runSet(v){ var t = clamp(v, 0, 1) * mo().T; st.dirT = 1; st.td = t; st.t = t; Ht.value(t); draw(); }
+    function runStart(){ userActs(); tourDid('drive'); tw = null; if(st.fresh){ st.fresh = false; st.td = st.t = 0; Ht.value(0); draw(); } if(window.innerWidth <= 640) scene.scrollIntoView({ block: 'nearest', behavior: K.reduced() ? 'auto' : 'smooth' }); return true; }
+    function runEnd(){
+      st.td = st.t = mo().T; draw();
+      cause.take(st.tab === 'up' ? 'Speeding up means v and a share a sign, not a > 0.' : 'Displacement is the signed area under v; distance is the area under |v|.');
+      say(cause.el.textContent);
+    }
+
+    /* ---------------------------------------------------- tabs, motions, layout */
+    function fillPick(){
+      pick.innerHTML = '';
+      byTab[st.tab].forEach(function(id){ var op = document.createElement('option'); op.value = id; op.textContent = ML.MOTIONS[id].name; pick.appendChild(op); });
+      pick.value = st.id;
+    }
+    function purpose(){ head.purpose(st.tab === 'up' ? 'Speeding up: v and a have the same sign.' : 'The area under v is the displacement.'); }
+    function setTab(v){
+      if(v === st.tab) return;
+      player.stop(); tw = null; st.tab = v; st.id = st.last[v] || byTab[v][0];
+      stage.setAttribute('data-tab', v); fillPick(); purpose(); load(st.id, true);
+    }
+    function load(id, anim){
+      st.id = id; st.last[st.tab] = id; storeSet('apcalc_motionlab_motion', id);
+      // opens part way through (the tints and the arrows show at once); the first Drive starts from t = 0
+      st.t = st.td = snapT(0.35 * mo().T); st.fresh = true; st.face = mo().v(st.t) < 0 ? -1 : 1; st.dirT = 1; htO.max = mo().T; Ht.el.querySelector('.tk2-knob').setAttribute('aria-valuemax', String(+mo().T.toFixed(4)));
+      Ht.value(st.t);
+      layout(true);
+      if(anim && !K.reduced() && svg.animate) svg.animate([{ opacity: 0.2 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+    }
+    pick.addEventListener('change', function(){ userActs(); tourDid('pick'); player.stop(); tw = null; load(pick.value, true); say(mo().name + '. ' + cause.text()); });
+    function layout(force){
+      if(stage.hidden || !stage.isConnected) return;
+      var r = scene.getBoundingClientRect(), W = Math.round(r.width), Hh = Math.round(r.height);
+      if(W < 200 || Hh < 200) return;
+      if(!force && W + 'x' + Hh === lastWH && G) return;
+      lastWH = W + 'x' + Hh;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Hh); svg.setAttribute('width', W); svg.setAttribute('height', Hh);
+      for(var k in LB) LB[k].remove(); LB = {};
+      geo(W, Hh); drawBack(); draw();
+      refLater();
+      if(cue.active()) cue.place();
+    }
+    if(window.ResizeObserver){ var rt = 0; new ResizeObserver(function(){ cancelAnimationFrame(rt); rt = requestAnimationFrame(function(){ layout(); }); }).observe(scene); }
+
+    /* ---------------------------------------------------- cue, tour */
+    var touched = false;
+    function userActs(){ if(!touched){ touched = true; hideCue(true); } }
+    var cue = K.cue(layer, { key: KEY, text: 'Drag the time knob', side: 'above', at: function(){ return G ? [G.st(st.td), G.axisY - 26] : [0, 0]; } });
+    function hideCue(u){ if(cue.active()) cue.hide(u); }
+    var tour = K.tour({ key: KEY, label: 'Show me how', steps: [
+      { id: 'drag', text: 'Drag the time knob along the time axis (or press on a graph). The car, its arrows and the graphs all follow the same moment.', target: function(){ return Ht.knob; } },
+      { id: 'car', text: 'You can also drag the car along the road: it stays on the pass it is on.', target: function(){ var r = scene.getBoundingClientRect(); return G && G.car ? { left: r.left + G.car[0] - 30, top: r.top + G.car[1] - 24, width: 60, height: 40 } : scene; } },
+      { id: 'drive', text: 'Drive plays the whole motion and holds at each turn.', target: function(){ return player.el; } }],
+      onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
+    function tourDid(x){ if(tour.active()) tour.did(x); }
+    function startTour(){ if(st.mode !== 'explore') return; hideCue(false); tour.start(true); }
+
+    /* ---------------------------------------------------- "?" (follows the moment; settles 300 ms after a change) */
+    var ref = el2('div', 'ls-sec ml2-ref'), refT = 0;
+    function refLater(){ clearTimeout(refT); refT = setTimeout(refHtml, 300); }
+    function refHtml(){
+      var m = mo(), I = info(), A = moment(snapT(st.td)), tt = m.tex || {}, row = function(k, v){ return '<tr><th scope="row">' + k + '</th><td class="r">' + v + '</td></tr>'; };
+      var turns = I.an.turns.map(function(z){ return 't ≈ ' + nv(z) + ' s'; }).join(', ') || 'none';
+      var ivs = I.an.intervals.filter(function(iv){ return iv.kind === 'up' || iv.kind === 'down'; }).map(function(iv){ return '<li>' + (iv.kind === 'up' ? 'Speeding up' : 'Slowing down') + ' for ' + nv(iv.a) + ' < t < ' + nv(iv.b) + '</li>'; }).join('');
+      var o = '<p class="ml2-howref"><button type="button" class="tk2-how">Show me how</button></p><h3 class="ls-title-l">' + esc(m.name) + '</h3>';
+      if(m.mode === 'x') o += '<p>' + html('Position $x(t) = ' + tt.x + '$, so $v(t) = x\'(t) = ' + tt.v + '$ and $a(t) = v\'(t) = ' + tt.a + '$ (x in meters, t in seconds).') + '</p>';
+      else o += '<p>' + html((m.pts ? 'Velocity: the graph of straight pieces through ' + m.pts.map(function(q){ return '(' + q[0] + ', ' + q[1] + ')'; }).join(', ') + '.' : 'Velocity $v(t) = ' + tt.v + '$ and $a(t) = v\'(t) = ' + tt.a + '$.') + ' The car starts at $x(0) = ' + m.x0 + '$, so $x(t) = x(0) + \\int_0^t v(s)\\,ds$.' + (m.calc ? ' This $v$ has no antiderivative in elementary terms: the areas are found numerically (a calculator\'s value, to the places shown).' : '')) + '</p>';
+      o += '<h3 class="ls-h">Now (t = ' + nv(A.t) + ' s)</h3><table class="ml2-nums"><tbody>' + row('Position x', nv(A.x) + ' m') + row('Velocity v', nv(A.v) + ' m/s') + row('Acceleration a', nv(A.a) + ' m/s²') + row('Speed |v|', nv(Math.abs(A.v)) + ' m/s');
+      if(m.mode === 'v') o += row('Displacement (net)', nv(A.D) + ' m') + row('Distance (driven)', nv(A.S) + ' m');
+      o += '</tbody></table>';
+      o += '<h3 class="ls-h">Turns and tints</h3><p>The car turns around where v changes sign: ' + turns + '. Where v = 0 but keeps its sign, it only stops for an instant.</p>' + (ivs ? '<ul>' + ivs + '</ul>' : '');
+      o += '<h3 class="ls-h">How to read it</h3><p>Speeding up when v and a have the same sign (the arrows on the car point the same way), slowing down when their signs differ: the brake lights come on. The sign of a alone never decides it. ' +
+        (m.mode === 'v' ? 'The blue area (above the axis) adds to the displacement and the orange area (below) takes away; the distance adds both, since it is the area under |v|. The odometer "net" is the displacement, "driven" is the distance.' : 'The dots under the car are where it was every quarter second: close dots mean slow.') + ' The arrows are scaled to this motion\'s largest |v| and |a|.</p>';
+      o += '<h3 class="ls-h">Keys</h3><p class="bt-small">On the time knob: arrows step 0.05 s (Shift: 0.5 s) and stop at each turn; Home and End go to the start and the end.</p>';
+      ref.innerHTML = o;
+      var b = ref.querySelector('.tk2-how'); if(b) b.addEventListener('click', function(){ if(LS && LS.closeSheet) LS.closeSheet(); startTour(); });
+    }
+    function boot(){ stage.setAttribute('data-tab', st.tab); tabs.value(st.tab); fillPick(); purpose(); load(st.id, false); setTimeout(function(){ layout(true); if(!tour.active() && !touched) cue.show(); }, 80); }
+    function startOver(){ if(st.mode !== 'explore'){ location.reload(); return; } player.stop(); tw = null; if(st.tab !== 'up'){ tabs.value('up'); setTab('up'); } load(byTab.up[0], true); }
+    function stopAll(){ player.stop(); tw = null; if(raf){ cancelAnimationFrame(raf); raf = 0; } st.td = st.t; tour.stop(); if(cue.active()) cue.hide(false); carDrag = null; if(G) draw(); }
+    function shown(md){ st.mode = md; if(md !== 'explore'){ stopAll(); return; } setTimeout(function(){ layout(true); }, 40); }
+    return {
+      kit2: function(pane, s){ LS = s; if(s.startOver) s.startOver(startOver); boot(); return { stage: stage, ref: ref }; },
+      plain: function(){ host.appendChild(stage); host.appendChild(ref); boot(); },
+      shown: shown, stop: stopAll,
+      _t: { st: st, G: function(){ return G; }, mo: mo, info: info, moment: moment, snapT: snapT, cause: cause, Ht: Ht, player: player, byTab: byTab,
+        setTab: function(v){ tabs.value(v); setTab(v); }, setMotion: function(id){ pick.value = id; pick.dispatchEvent(new Event('change')); },
+        at: function(t){ tw = null; st.t = st.td = t; Ht.value(t); draw(); }, settle: function(){ tw = null; st.td = st.t; draw(); } }
+    };
   }
 
   /* ============================================================ test yourself */
