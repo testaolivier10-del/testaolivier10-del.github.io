@@ -73,3 +73,13 @@ contexts are new ids (`population-growth:surv-type-1:curve`, `...:die`, `...:rk-
 - The deer are small at 360 (one deer per 20 to 50); counts are honest but the herd reads as a texture.
 - A 100 walker block on a phone overlaps itself (rows 8 px apart); the count and the curve carry the reading.
 - The r and K flood plays a fixed scenario (80% loss); its size is not a control.
+
+## Checks (builder, 2026-12-19)
+- Sweep `scripts/tools-v2/apenv-population-growth-sweep.mjs` (runner `apenv-lean-sweep-lib.mjs`), all ten widths, light and dark, one
+  width per process: 52 states and 774 checks per width, 0 failures at every width (clipping, 4 px label gaps, text at
+  least 11 px, taps act on what is drawn, the picture against the words, cause line at most two rows and one height on
+  phones, screen fit at 390x844, 1024x768 and 1280x800, first visit cue, Test yourself shows the drill).
+- Perf (CPU x4, the tool's drag through its range): p95 at or under 50 ms at 390 and 1440.
+- Reduced motion: every run ends at once with a cross fade. `node --test scripts/test/apenv-*.test.mjs` 190 pass
+  (new `apenv-tool-depth.test.mjs`), `check-apenv-content`, `build-apenv --check`, `check-site`, `check-weight`
+  pass; `check-tool-use` with a local copy of its list reports frame v2.

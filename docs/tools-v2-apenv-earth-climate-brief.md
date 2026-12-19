@@ -65,3 +65,13 @@ Old contexts, step keys and record ids are unchanged; the old items are inside t
 - The cells are drawn as loops on one limb of a side view globe; the surface wind arrows are flat on its face.
 - The rain shadow's moist rate is a fixed 6 °C/km (the course's rounding); real rates vary with temperature.
 - Circulation cells pool is 46, just over its floor: the question rests on the place's latitude.
+
+## Checks (builder, 2026-12-19)
+- Sweep `scripts/tools-v2/apenv-earth-climate-sweep.mjs` (runner `apenv-lean-sweep-lib.mjs`), all ten widths, light and dark, one
+  width per process: 74 states and 1082 checks per width, 0 failures at every width (clipping, 4 px label gaps, text at
+  least 11 px, taps act on what is drawn, the picture against the words, cause line at most two rows and one height on
+  phones, screen fit at 390x844, 1024x768 and 1280x800, first visit cue, Test yourself shows the drill).
+- Perf (CPU x4, the tool's drag through its range): p95 at or under 50 ms at 390 and 1440.
+- Reduced motion: every run ends at once with a cross fade. `node --test scripts/test/apenv-*.test.mjs` 190 pass
+  (new `apenv-tool-depth.test.mjs`), `check-apenv-content`, `build-apenv --check`, `check-site`, `check-weight`
+  pass; `check-tool-use` with a local copy of its list reports frame v2.
