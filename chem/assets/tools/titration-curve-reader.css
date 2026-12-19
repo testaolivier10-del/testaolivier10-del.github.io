@@ -23,7 +23,7 @@
 :root[data-theme="dark"] .tc2-ind-s{background:var(--surface2);}
 .tc2-ind-s:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
 .tc2-scene{position:relative;flex:none;border-radius:18px;overflow:hidden;background:var(--surface2);}
-.tc2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+.tc2-svg,.tc2-back{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;will-change:transform;} .tc2-back{pointer-events:none;}
 .tc2-scene.is-swap :is(.tc2-liq,.tc2-parts,.tc2-key,.tc2-curveg,.tc2-ph,.tc2-burliq,.tc2-blab,.tc2-read){animation:tc2-swap .32s ease-out;}
 .tc2-scene.is-swap-soft :is(.tc2-liq,.tc2-indband,.tc2-blobs){animation:tc2-swap .32s ease-out;}
 @keyframes tc2-swap{0%{opacity:.2;} 100%{opacity:1;}}

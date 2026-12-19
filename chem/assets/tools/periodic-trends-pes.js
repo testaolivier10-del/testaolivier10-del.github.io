@@ -90,7 +90,8 @@
       /* ---------------------------------------------------- geometry */
       var G = null, lastW = 0;
       var MC = document.createElement('canvas').getContext('2d');
-      function measure(t, fs, wt){ MC.font = (wt || 700) + ' ' + fs + 'px ' + (getComputedStyle(document.body).fontFamily || 'sans-serif'); return MC.measureText(t).width; }
+      var FAM = null;
+      function measure(t, fs, wt){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 700) + ' ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
       function availH(phone){
         var sc = sceneBox.getBoundingClientRect(), lh = phone ? 92 : 56;
         if(phone) return Math.max(560, window.innerHeight - lh - 16);
@@ -410,10 +411,10 @@
         var res = va != null && vb != null ? { t: word + ': ' + nameOf(a, ia) + ' ' + valText(a, ia, key).replace(/ .*/, '') + ' → ' + nb + ' ' + valText(b, ib, key), role: 'val' }
           : { t: (key === 'r' ? 'no bonded radius for ' : 'no value for ') + (va == null ? nameOf(a, ia) : nb), role: 'val' };
         var za = zeffOf(a, ia), zb = zeffOf(b, ib), ea = a.z - (ia ? ia.q : 0), eb = b.z - (ib ? ib.q : 0), dp = b.z - a.z;
-        var prot = function(d){ return Math.abs(d) + ' ' + (d > 0 ? 'more' : 'fewer') + ' proton' + (Math.abs(d) === 1 ? '' : 's'); };
+        var prot = function(d){ return (d > 0 ? '+' : '−') + Math.abs(d) + ' proton' + (Math.abs(d) === 1 ? '' : 's'); };
         if(a.z === b.z){ var de = eb - ea; return [{ t: nb + ': ' + Math.abs(de) + ' ' + (de > 0 ? 'more' : 'fewer') + ' electron' + (Math.abs(de) === 1 ? '' : 's') + ', same ' + a.z + ' protons', role: 'prot' }, { t: de > 0 ? 'more repulsion' : zb.N < za.N ? 'outer shell gone' : 'less repulsion', role: 'pull' }, res]; }
-        if(ea === eb) return [{ t: nb + ': ' + prot(dp) + ', same ' + ea + ' electrons', role: 'prot' }, { t: dp > 0 ? 'stronger pull' : 'weaker pull', role: 'pull' }, res];
-        if(ia || ib) return [{ t: nb + ': ' + (zb.N === za.N ? 'same shells' : zb.N > za.N ? 'more shells' : 'fewer shells') + ', ' + prot(dp), role: 'prot' }, { t: 'compare the data', role: 'pull' }, res];
+        if(ea === eb) return [{ t: nb + ': ' + prot(dp) + ', same e⁻', role: 'prot' }, { t: dp > 0 ? 'stronger pull' : 'weaker pull', role: 'pull' }, res];
+        if(ia || ib) return [{ t: nb + ': ' + (zb.N === za.N ? 'same shells, ' + prot(dp) : zb.N > za.N ? 'more shells' : 'fewer shells'), role: 'prot' }, { t: 'compare the data', role: 'pull' }, res];
         var lo = a.z < b.z ? a : b, hi2 = lo === a ? b : a;
         if(key === 'ie' && DIPS.indexOf(lo.z + '-' + hi2.z) > -1){
           var pB = hi2.g === 13;

@@ -100,7 +100,8 @@
       /* ---------------------------------------------------- geometry */
       var G = null, lastW = 0;
       var MC = document.createElement('canvas').getContext('2d');
-      function measure(t, fs, wt){ MC.font = (wt || 700) + ' ' + fs + 'px ' + (getComputedStyle(document.body).fontFamily || 'sans-serif'); return MC.measureText(t).width; }
+      var FAM = null;
+      function measure(t, fs, wt){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 700) + ' ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
       function availH(phone){ var sc = sceneBox.getBoundingClientRect(), lh = phone ? 120 : 60; if(phone) return Math.max(500, window.innerHeight - lh - 18); return clamp(window.innerHeight - (sc.top + window.scrollY) - lh - 30, 460, 760); }
       function geo(W){
         var g = { W: W, phone: W <= 640, wide: W >= 860 }, H = availH(g.phone);

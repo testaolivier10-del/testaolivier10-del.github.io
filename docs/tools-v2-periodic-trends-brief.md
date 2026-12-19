@@ -39,7 +39,7 @@ the exam's axis direction.
   spectrum on one fixed log axis for every element (0.3 to 2000 MJ/mol, decreasing to the right), a narrow peak per
   subshell, height in electrons (gridlines at 2, 6, 10), labels by subshell (staggered when close). Changing element:
   "Na → Mg: 1 more proton → every peak moves left (1s 104 → 126)".
-- Cause lines (three pills, two rows at 360 px): "Cl: 6 more protons, same shell → stronger pull → smaller: Na 186 → Cl
+- Cause lines (three pills, two rows at 360 px): "Cl: +6 protons, same shell → stronger pull → smaller: Na 186 → Cl
   99 pm"; "K: 1 more shell → farther, weaker pull → larger: Li 152 → K 227 pm"; "O: two 2p electrons pair up → they
   repel → lower: N 1402 → O 1314 kJ/mol"; "Cl⁻: 1 more electron, same 17 protons → more repulsion → larger: Cl 99 → Cl⁻
   181 pm"; one atom: "Na: 11 protons, 10 core electrons → +1 pull on shell 3 → 186 pm"; a peak: "3d peak → 10
@@ -74,5 +74,26 @@ configurations, the course's PES values; sources in "?"). The pull estimate (Z �
 effective nuclear charge" over distance squared; "?" says it is an estimate and that the rings are a model. Open points:
 needs-author `trends-explore`.
 
-## Checks (2026-12-18)
-In the group report at the end of the titration brief's checks (same session).
+## Checks run (2026-12-18 and 19, the lean group: Titration curve reader, Periodic trends and PES, Particle diagrams)
+- Sweeps on the group's runner (`scripts/tools-v2/chem-lean-sweep-lib.mjs`, after the Buffers sweep): one width per
+  process at 360, 390, 430, 600, 768, 820, 1024, 1280, 1440 and 1920, light and dark (the dark run asserts the page is
+  dark), each at its screen height: 0 failures for all three tools. Titration 27 states per theme (three flasks at 0 mL,
+  5 mL, half-equivalence, 21 mL, equivalence, 26 mL, 50 mL; another indicator; the takeaway), about 1,420 checks a width;
+  Periodic trends 20 states (828 checks); Particle diagrams 23 states (952 checks). Each state checks clipping, 4 px
+  between texts, no text under 11 px, tap targets acting on what is drawn under them, the phone cause line at most two
+  rows and one height, no sideways scroll, no console errors, the screen fit and the first visit cue, plus each tool's
+  own agreement probe (numbers, counts, labels and the cause line against what is drawn; see each sweep's header). After
+  the states each sweep makes real taps and drags (the stopcock dragged to Drip with every frame checked, "+1 drop",
+  Start over, leaving mid pour; a table cell, the ion button, a peak; a dish tap, a drag into Before, a molecule tapped
+  out, the crystal, a bottle, leaving mid pour) and opens `#quiz`.
+- Perf (CPU x4, `--perf`): titration Fast pour 390 px median 16.7 ms, p95 33 to 50; 1440 px median 16.7 to 33, p95 50
+  (two svg layers: the wall, bench and graph paper painted once behind). Periodic trends eight picks: median 16.7, p95
+  33.3 at both. Particle diagrams twelve molecules added: median 16.7, p95 16.8 at both. The flagship in the same session
+  (Buffers sweep `--perf`): median 33.4, p95 100.1 at 1440; this machine is loaded, re-time on a quiet one.
+- `node --test scripts/test/apchem-*.test.mjs`: 107 pass (new `apchem-tool-depth.test.mjs`: pool floors per kind for all
+  three tools, the Explore flasks against their drill contexts, the rank form, the salts ratio); `check-apchem-content
+  --check` 0 failing; `build-apchem --check`, `build-apcalc --check`, `build-apmacro --check` clean; check-site OK (after
+  American spellings); check-weight: all 665 budgets in range.
+- check-tool-use with a local, uncommitted copy of its list holding the three pages: tool-open, tool-touch(explore),
+  tool-mode(quiz), tool-use for each; nothing sent under automation.
+- Not done: no real phone, no screen reader pass, no independent review yet.

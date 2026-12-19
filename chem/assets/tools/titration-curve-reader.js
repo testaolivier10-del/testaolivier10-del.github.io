@@ -122,10 +122,11 @@
       var head = K.head({ purpose: 'See where the pH jumps, and why pH = pKa halfway there.', how: { label: 'Show me how', onClick: function(){ startTour(); } } });
       stage.appendChild(head.el);
       var sceneBox = document.createElement('div'); sceneBox.className = 'tc2-scene'; sceneBox.id = T.nid('tc2');
-      sceneBox.innerHTML = '<svg class="tc2-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"></svg>';
+      // two layers: the still wall, bench and graph paper behind (painted once), everything that moves in front
+      sceneBox.innerHTML = '<svg class="tc2-back" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"></svg><svg class="tc2-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"></svg>';
       stage.appendChild(sceneBox);
       tabs.el.querySelectorAll('.tk2-tab').forEach(function(b){ b.setAttribute('aria-controls', sceneBox.id); });
-      var svg = sceneBox.querySelector('svg'), layer = K.layer(sceneBox);
+      var svg = sceneBox.querySelector('.tc2-svg'), back = sceneBox.querySelector('.tc2-back'), layer = K.layer(sceneBox);
       var lines = document.createElement('div'); lines.className = 'tc2-lines';
       var cause = K.cause({ label: 'Why' });
       var btns = document.createElement('div'); btns.className = 'tc2-btns';
@@ -152,7 +153,8 @@
         return clamp(window.innerHeight - (sc.top + window.scrollY) - lh - 30, 470, 760);
       }
       var MC = document.createElement('canvas').getContext('2d');
-      function measure(t, fs, wt){ MC.font = (wt || 700) + ' ' + fs + 'px ' + (getComputedStyle(document.body).fontFamily || 'sans-serif'); return MC.measureText(t).width; }
+      var FAM = null;
+      function measure(t, fs, wt){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 700) + ' ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
       function geo(W){
         var g = { W: W, wide: W >= 860, phone: W <= 640 }, H = availH(g.phone);
         g.f = g.wide ? { lab: 13.5, tick: 12, key: 13, meter: 22, tag: 13 } : { lab: 12.5, tick: 11.5, key: 12.5, meter: 19, tag: 12.5 };
@@ -237,9 +239,7 @@
       /* ---------------------------------------------------- the still scene */
       var L = {};
       function grads(){
-        return '<defs><linearGradient id="tc2g-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tc2s-wall0"/><stop offset="1" class="tc2s-wall1"/></linearGradient>' +
-          '<linearGradient id="tc2g-bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tc2s-bn0"/><stop offset="1" class="tc2s-bn1"/></linearGradient>' +
-          '<linearGradient id="tc2g-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="tc2s-gl0"/><stop offset=".45" class="tc2s-gl1"/><stop offset="1" class="tc2s-gl0"/></linearGradient>' +
+        return '<defs><linearGradient id="tc2g-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="tc2s-gl0"/><stop offset=".45" class="tc2s-gl1"/><stop offset="1" class="tc2s-gl0"/></linearGradient>' +
           '<radialGradient id="tc2g-lens" cx=".4" cy=".35" r=".8"><stop offset="0" class="tc2s-lens0"/><stop offset="1" class="tc2s-lens1"/></radialGradient>' +
           '<clipPath id="tc2c-lens"><circle cx="' + G.mx + '" cy="' + G.my + '" r="' + (G.R - 3) + '"/></clipPath>' +
           '<clipPath id="tc2c-flask"><path d="' + flaskPath(2) + '"/></clipPath>' +
@@ -251,7 +251,7 @@
           'H' + (g.bx + bx - r) + 'Q' + (g.bx + bx) + ' ' + y1 + ' ' + (g.bx + bx - r * 0.4) + ' ' + (y1 - r) + 'L' + (g.bx + nx) + ' ' + yc + 'V' + y0;
       }
       function drawStatic(){
-        var g = G, W = g.W, H = g.H, h = [grads()];
+        var g = G, W = g.W, H = g.H, h = ['<defs><linearGradient id="tc2g-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tc2s-wall0"/><stop offset="1" class="tc2s-wall1"/></linearGradient><linearGradient id="tc2g-bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tc2s-bn0"/><stop offset="1" class="tc2s-bn1"/></linearGradient></defs>'];
         // wall and tiles
         h.push('<rect class="tc2-wall" x="0" y="0" width="' + W + '" height="' + g.benchY + '"/>');
         var tl = [];
@@ -271,6 +271,9 @@
         for(v = 0; v <= BUR + 1e-9; v += 10) gm.push('M' + gxOf(v).toFixed(1) + ' ' + g.gy0 + 'V' + g.gy1);
         for(p = 0; p <= 14; p += 2) gm.push('M' + g.gx0 + ' ' + gyOf(p).toFixed(1) + 'H' + g.gx1);
         h.push('<path class="tc2-gridm" d="' + gm.join('') + '"/>');
+        back.setAttribute('viewBox', '0 0 ' + W + ' ' + H); back.setAttribute('width', W); back.setAttribute('height', H);
+        back.innerHTML = h.join('');
+        h = [grads()];
         h.push('<rect class="tc2-indband" x="' + g.gx0 + '" width="7" y="0" height="0"/>');
         h.push('<path class="tc2-axis" d="M' + g.gx0 + ' ' + g.gy0 + 'V' + g.gy1 + 'H' + g.gx1 + '"/>');
         for(p = 0; p <= 14; p += 2) h.push('<text class="tc2-tick" x="' + (g.gx0 - 9) + '" y="' + (gyOf(p) + g.f.tick * 0.36).toFixed(1) + '" text-anchor="end" font-size="' + g.f.tick + '">' + p + '</text>');
@@ -336,7 +339,7 @@
         h.push('<g class="tc2-key"></g>');
         svg.innerHTML = h.join('');
         L = {
-          curve: svg.querySelector('.tc2-curve'), marks: svg.querySelector('.tc2-marks'), dot: svg.querySelector('.tc2-dot'), indband: svg.querySelector('.tc2-indband'), axx: svg.querySelector('.tc2-axx'),
+          cpts: null, curve: svg.querySelector('.tc2-curve'), marks: svg.querySelector('.tc2-marks'), dot: svg.querySelector('.tc2-dot'), indband: svg.querySelector('.tc2-indband'), axx: svg.querySelector('.tc2-axx'),
           burliq: svg.querySelector('.tc2-burliq'), handle: svg.querySelector('.tc2-handle'), blab: svg.querySelector('.tc2-blab'), read: svg.querySelector('.tc2-read'), dropb: svg.querySelector('.tc2-dropb'),
           liq: svg.querySelector('.tc2-liq'), liqtop: svg.querySelector('.tc2-liqtop'), blobs: svg.querySelector('.tc2-blobs'), stir: svg.querySelector('.tc2-stir'), drops: svg.querySelector('.tc2-drops'), stream: svg.querySelector('.tc2-stream'),
           ph: svg.querySelector('.tc2-ph'), parts: svg.querySelector('.tc2-parts'), key: svg.querySelector('.tc2-key')
@@ -452,7 +455,9 @@
           while(S.out < play.to) release(tn);
         }
         // drops land
-        flying.forEach(function(d){ if(tn - d.t0 >= FALL || K.reduced()){ d.done = true; landOne(tn); } });
+        var landed0 = S.land;
+        flying.forEach(function(d){ if(tn - d.t0 >= FALL || K.reduced()){ d.done = true; landOne(tn, true); } });
+        if(S.land !== landed0) paintLanded();
         flying = flying.filter(function(d){ return !d.done; });
         if(fl > 0 || flying.length) stirUntil = tn + 1200;
         var spinning = tn < stirUntil;
@@ -469,14 +474,15 @@
         again.hidden = false;
         paintBurette();
       }
-      function landOne(tn){
+      function landOne(tn, later){
         S.land++;
         stepParticles(S.land);
         // a drop of titrant colors its spot for a moment where the indicator would turn (the local excess)
         var c = indColor(pHat(Math.min(ndMax, S.land + 20)));
-        if(c && !K.reduced()) blobs.push({ t0: tn, c: c, x: G.bx + (Math.random() - 0.5) * G.neckW * 0.6 });
+        // only while the flask itself has not turned yet, and a few at a time (a fast pour lands many drops a second)
+        if(c && !K.reduced() && blobs.length < 5 && c !== indColor(pHat(S.land))) blobs.push({ t0: tn, c: c, x: G.bx + (Math.random() - 0.5) * G.neckW * 0.6 });
         if(S.land >= A().ndEq) S.reachedEq = true;
-        paintLanded();
+        if(!later) paintLanded();
       }
       function paintMoving(tn){
         var g = G, fl = effFlow(), lvl = flaskLevel(A().Va + vol(S.land));
@@ -520,10 +526,13 @@
         L.liq.classList.toggle('is-tint', !!c);
         L.liqtop.setAttribute('d', 'M' + (g.bx - hw + 1) + ' ' + lvl.toFixed(1) + 'H' + (g.bx + hw - 1));
         // the curve to here, its dot, and the marks passed
-        var pts = [], cv = curve(), stepN = Math.max(1, Math.round((ndMax / (g.gx1 - g.gx0)) * 0.6));
-        for(var n = 0; n < nd; n += stepN) pts.push(gxOf(vol(n)).toFixed(1) + ',' + gyOf(cv[n]).toFixed(1));
-        pts.push(gxOf(v).toFixed(1) + ',' + gyOf(ph).toFixed(1));
-        L.curve.setAttribute('points', pts.join(' '));
+        // the curve to here: a point every drop where it is steep, every couple of pixels where it is flat; the points
+        // already drawn are kept and only the new ones added (a fast pour lands many drops a frame)
+        var cv = curve(), C = L.cpts || (L.cpts = { n: 0, s: '', id: null });
+        if(C.id !== a.id || nd < C.n){ C.n = 0; C.s = ''; C.id = a.id; C.lastX = -9; C.lastY = -9; }
+        for(var n = C.n; n < nd; n++){ var x = gxOf(vol(n)), y = gyOf(cv[n]); if(Math.abs(x - C.lastX) >= 1.5 || Math.abs(y - C.lastY) >= 1.5){ C.s += (C.s ? ' ' : '') + x.toFixed(1) + ',' + y.toFixed(1); C.lastX = x; C.lastY = y; } }
+        C.n = nd;
+        L.curve.setAttribute('points', (C.s ? C.s + ' ' : '') + gxOf(v).toFixed(1) + ',' + gyOf(ph).toFixed(1));
         L.dot.setAttribute('cx', gxOf(v).toFixed(1)); L.dot.setAttribute('cy', gyOf(ph).toFixed(1));
         paintMarks(nd);
         paintKey();
@@ -593,13 +602,13 @@
         cause.set(parts);
         S.took = false;
         clearTimeout(takeT);
-        live.textContent = cause.text();
-        svg.setAttribute('aria-label', describe());
+        if(!raf){ live.textContent = cause.text(); svg.setAttribute('aria-label', describe()); }
       }
       // once the drops settle at or past equivalence, the takeaway (it gives way to the next drop)
       function settled(){
         var a = A();
         L.handle.setAttribute('transform', 'translate(' + G.bx + ' ' + G.stopY + ') rotate(' + (S.flow === 0 ? 0 : S.flow * 30) + ')');
+        live.textContent = cause.text(); svg.setAttribute('aria-label', describe());
         if(S.mode !== 'explore') return;
         clearTimeout(takeT);
         if(S.land === a.ndEq || (S.land > a.ndEq && !S.took && S.land - a.ndEq <= 2)){
