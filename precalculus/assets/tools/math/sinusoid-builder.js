@@ -282,7 +282,7 @@
       ], '3.A'),
       choice('rate', 'On $' + iv + '$, is the rate of change of $' + y + '$ increasing or decreasing?', [
         [up ? 'increasing' : 'decreasing', 'Right. ' + bend],
-        [up ? 'decreasing' : 'increasing', up ? 'The graph bends upward here (concave up): equal steps in $t$ give larger and larger changes, so the rate of change is increasing.' : 'The graph bends downward here (concave down): equal steps in $t$ give smaller and smaller changes, so the rate of change is decreasing.'],
+        [up ? 'decreasing' : 'increasing', up ? 'The graph bends upward here (concave up): over equal steps in $t$, the successive average rates of change increase, so the rate of change is increasing.' : 'The graph bends downward here (concave down): over equal steps in $t$, the successive average rates of change decrease, so the rate of change is decreasing.'],
         ['neither: it is constant', 'A constant rate of change is a straight line. This graph bends, so its rate of change changes.']
       ], '3.A'),
       choice('why', 'Which reason supports your answer about the rate of change?', [

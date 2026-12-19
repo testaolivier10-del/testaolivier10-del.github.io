@@ -103,6 +103,19 @@ export function check(data, map) {
       const m = (y1 - y0) / (x1 - x0);
       if (x0 !== 0) errs.push(`${w}: the first point is not the intercept`);
       if (!close(A('m'), m, 1e-9, 1e-12) || !close(A('b'), 10 ** m, 1e-9) || !close(A('a'), 10 ** y0, 1e-9)) errs.push(`${w}: the semi-log model is wrong`);
+    } else if (p.type === 'forms') {
+      const v = p.values;
+      if (!close(v.N, v.b ** v.j, 1e-12)) errs.push(`${w}: N is not b^j`);
+      const right = S.form.options[S.form.correct];
+      if (!right.includes('\\log_{' + v.b + '}') || !right.endsWith('= ' + v.j + '$')) errs.push(`${w}: the right form "${right}" is not log_${v.b} N = ${v.j}`);
+      if (!close(A('eval'), Math.log(v.c ** v.q) / Math.log(v.c ** v.p), 1e-9, 1e-9)) errs.push(`${w}: the evaluated log is wrong`);
+      if (!close(A('solve'), v.b ** v.j2, 1e-12, 1e-12)) errs.push(`${w}: the solution of the log equation is wrong`);
+    } else if (p.type === 'equations') {
+      const v = p.values, x = A('x');
+      if (v.v === 'same') { const l = (v.c ** v.e1) ** (x + v.u), r = (v.c ** v.e2) ** (x + v.w); if (!close(l, r, 1e-9, 1e-12)) errs.push(`${w}: x does not solve the equal-bases equation`); }
+      else if (v.v === 'iso') { if (!close(v.a * v.b ** x + v.k, v.C, 1e-9, 1e-9)) errs.push(`${w}: x does not solve a·b^x + k = C`); if (!close(A('iso'), (v.C - v.k) / v.a, 1e-12, 1e-12)) errs.push(`${w}: the isolated power is wrong`); }
+      else { if (!(x + v.h > 0)) errs.push(`${w}: x is outside the domain`); if (!close(Math.log(x + v.h) / Math.log(v.b) + v.k, v.m, 1e-9, 1e-9)) errs.push(`${w}: x does not solve the log equation`); }
+      for (const s of p.steps) for (const m of (s.cell && s.cell.mistakes) || []) if (close(m.value, s.cell.answer, 1e-9, 1e-9)) errs.push(`${w}: step ${s.key} has a slip equal to its answer`);
     } else errs.push(`${w}: unknown kind ${p.type}`);
   };
   sweep(data, errs, (r, c, t) => model.generate(r, c, t), recheck);
