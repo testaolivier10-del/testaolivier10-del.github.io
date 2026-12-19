@@ -84,3 +84,4 @@ Batch 4 (owner said continue, 2026-12-19): budget 6,000,000 agent tokens, stop l
 | 2026-12-18 | AP Physics 1 review | 269,355 | 269,355 |
 | 2026-12-18 | AP Physics 1 fix round | 201,682 | 471,037 |
 | 2026-12-18 | AP Calculus AB fix round | 371,043 | 842,080 |
+| 2026-12-18 | AP Calculus AB targeted recheck | 222,979 | 1,065,059 |
