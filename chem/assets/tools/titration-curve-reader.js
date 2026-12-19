@@ -579,9 +579,9 @@
           case 'start': return a.kind === 'sa' ? [{ t: '0 mL', role: 'ink' }, { t: 'HCl fully ionized', role: 'acid' }, { t: ph2, role: 'ph' }]
             : [{ t: '0 mL', role: 'ink' }, { t: 'only ' + P0 + ', a weak ' + ph0, role: a.up ? 'acid' : 'base' }, { t: ph2, role: 'ph' }];
           case 'before': return [{ t: v, role: 'ink' }, { t: X + ' uses up H₃O⁺', role: 'tit' }, { t: ph2, role: 'ph' }];
-          case 'early': return [{ t: v, role: 'ink' }, { t: 'more ' + P0 + ' than ' + P1, role: 'pair' }, { t: ph2 + ' < pKa', role: 'ph' }];
+          case 'early': return [{ t: v, role: 'ink' }, { t: 'more ' + P0 + ' than ' + P1, role: 'pair' }, { t: ph2 + (a.up ? ' < pKa' : ' > pKa'), role: 'ph' }];
           case 'half': return [{ t: v, role: 'ink' }, { t: '[' + P0 + '] = [' + P1 + ']', role: 'pair' }, { t: ph2 + ' ≈ pKa ' + f2(a.pKa), role: 'ph' }];
-          case 'late': return [{ t: v, role: 'ink' }, { t: 'more ' + P1 + ' than ' + P0, role: 'pair' }, { t: ph2 + ' > pKa', role: 'ph' }];
+          case 'late': return [{ t: v, role: 'ink' }, { t: 'more ' + P1 + ' than ' + P0, role: 'pair' }, { t: ph2 + (a.up ? ' > pKa' : ' < pKa'), role: 'ph' }];
           case 'eq': return a.kind === 'sa' ? [{ t: v + ' equivalence', role: 'eq' }, { t: 'all H₃O⁺ used', role: 'tit' }, { t: ph2, role: 'ph' }]
             : [{ t: v + ' equivalence', role: 'eq' }, { t: 'all ' + P0 + ' → ' + P1, role: 'pair' }, { t: ph2, role: 'ph' }];
           default: return [{ t: v, role: 'ink' }, { t: X + ' left over', role: 'tit' }, { t: ph2, role: 'ph' }];

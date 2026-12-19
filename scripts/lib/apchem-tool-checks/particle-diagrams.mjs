@@ -28,6 +28,11 @@ export function check(data, map) {
   const errs = [];
   const { M } = runtime();
   frame(data, 'particle-diagrams', 'simulator', map, errs);
+  // every weak acid at every concentration must be drawable as one ion pair in N (N from the context's counts)
+  for (const c of data.contexts || []) if (c.kind === 'acid') for (const a of c.acids || []) if (!a.strong) for (const conc of [].concat(a.c)) {
+    const pct = M.weakAcid(conc, a.Ka).percent, nMin = Math.min(...(c.counts || [6]));
+    if (pct > 100 / nMin) errs.push(`${a.formula} at ${conc} M is ${pct.toFixed(1)}% ionized; one ion pair in ${nMin} overstates "mostly un-ionized"`);
+  }
   const kinds = new Set();
   sweep(data, errs, (r, c) => M.particles.generate(r, c), (p, c, w) => {
     kinds.add(p.type);

@@ -203,7 +203,7 @@ test('tool content is served only for published units', () => {
   assert.equal(tool('ice-table-drills').arrives, 'Unit 7');
   const pd = tool('particle-diagrams');
   assert.equal(pd.live, true);
-  assert.deepEqual(pd.contexts.map(c => c.id), ['ions-in-water'], 'only the Unit 3 pictures are served');
+  assert.deepEqual(pd.contexts.map(c => c.id), ['ions-in-water', 'salts-in-water'], 'only the Unit 3 pictures are served');
   assert.deepEqual(tool('units-sig-figs').contexts.map(c => c.id).sort(), ['density', 'gas-constant', 'gas-pressure', 'mass-by-difference']);
   const page = readFileSync(join(out, 'tools', 'q-vs-k.html'), 'utf8');
   assert.match(page, /data-premium="tools"/);
