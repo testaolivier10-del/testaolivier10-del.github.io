@@ -585,3 +585,16 @@ piston. Points for a person:
 4. CaCO₃ and CaO are drawn as lumps that turn into each other one formula unit per CO₂; the lumps stand for amounts of
    solid, not single formula units of a crystal. "?" says pure solids are left out of Q because their concentration is
    fixed.
+
+## titration-explore: pH ≈ pKa and the rounded particles in the Titration curve reader Explore (open, 2026-12-18)
+
+1. At half-equivalence the exact pH (charge balance with water) is 4.75 for 0.100 M acetic acid and 9.25 for 0.100 M
+   ammonia, while pKa is 4.74 (CH₃COOH, Ka 1.8 × 10⁻⁵) and 9.26 (NH₄⁺, from Kb 1.8 × 10⁻⁵). The tool shows both and says
+   "pH 4.75 ≈ pKa 4.74"; the drill grades pKa within 0.15. Confirm "≈" is the wording you want (no concentration makes
+   the two equal to two decimals).
+2. The magnifier draws ten analyte particles (0.25 mmol each). A particle turns only once a whole particle's worth has
+   reacted (floor), and any titrant left over shows as at least one particle (ceiling), so 26.00 mL shows one OH⁻ for
+   0.10 mmol. "?" says the picture rounds.
+3. The flash where a drop lands near the endpoint uses the indicator colour of the pH 1 mL further on (a stand in for
+   the local excess before the swirl mixes it). A teaching picture, not a computed local pH.
+

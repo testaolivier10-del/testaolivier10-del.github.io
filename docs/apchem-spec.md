@@ -414,6 +414,13 @@ Chemistry science gets an independent accuracy check, as A&P and ochem do.
     an arrow under the equation, all read from what is drawn; the reaction runs event by event to the whole counts
     nearest K; the piston 0.50 to 1.50 L. The drill is Test yourself, unchanged (ids, `?seed=`, `#quiz`). Data: `explore`
     in the tool's json, checked by its validator. Open: needs-author `qk-explore`.
+33. (2026-12-18, tools v2; `docs/tools-v2-chem-titration-brief.md`, branch `claude/tools-v2-chem-lean1`, waiting for review)
+    **Titration curve reader on the kit.** `titration-curve-reader` gets `"kit2": true`. Explore is one screen: a 50 mL
+    burette over a flask of 25.00 mL of 0.100 M HCl, acetic acid or ammonia (tabs) with 0.100 M titrant, a stopcock knob
+    (Closed, Drip, Flow, Fast) and "+1 drop", a pH meter, a magnifier of drawn particles and graph paper where the curve
+    draws as titrant lands, with the half-equivalence (pH ≈ pKa) and equivalence marks; the indicator a quiet dropdown;
+    Watch it. pH from `ApChemMath.titration.pH`. The reader drill is Test yourself, unchanged (ids, `?seed=`, `#quiz`).
+    Data: `explore` in the tool's json, checked by `apchem-tool-depth.test.mjs`. Open: needs-author `titration-explore`.
 
 ## 8. Open items for the owner
 

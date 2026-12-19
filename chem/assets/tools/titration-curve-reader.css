@@ -1,0 +1,126 @@
+/* Titration curve reader, tools v2 (chem/assets/tools/titration-curve-reader.js; docs/tools-v2-chem-titration-brief.md).
+   Loaded only by this page (chem/data/pages.json "kit2": true), after chem-tools.css. One colour per idea (Okabe-Ito,
+   lighter in dark mode): acid and H₃O⁺ vermillion, base and OH⁻ blue (the titrant in the burette takes its colour on
+   its label), the conjugate pair bluish green, the equivalence point reddish purple, the pH ink. The lab wall and bench
+   are the course's (Buffers, ICE tables). */
+.tc2{--tc-acid:#D55E00;--tc-acid-ink:#A64700;--tc-base:#0072B2;--tc-base-ink:#005A8C;--tc-pair:#009E73;--tc-pair-ink:#00704F;--tc-eq:#CC79A7;--tc-eq-ink:#9B4877;
+  --wall0:#EEF3F7;--wall1:#E2EAF0;--grout:#D3DDE5;--bn0:#D9D2C5;--bn1:#C4BBA9;--bn-edge:#A99F8E;
+  --glass:#8FA9BF;--gl0:rgba(214,230,242,.55);--gl1:rgba(255,255,255,.28);--liq:rgba(120,176,214,.26);--liq-top:rgba(90,150,200,.6);
+  --rod:#9AA6B2;--meter:#3B4651;--meter-edge:#2A333C;--disp:#DDE8D6;--disp-ink:#1D2A1A;--probe:#C9D6E2;--cable:#2F3840;
+  --sheet:#FFFEF8;--gridl:#D6E6EE;--gridm:#A9C6D6;--axis:#41505C;
+  display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+:root[data-theme="dark"] .tc2{--tc-acid:#F08A4B;--tc-acid-ink:#F6A878;--tc-base:#56B4E9;--tc-base-ink:#8CCBF2;--tc-pair:#2FB88F;--tc-pair-ink:#8BE3C8;--tc-eq:#E19BC4;--tc-eq-ink:#EDB7D6;
+  --wall0:#1E2A36;--wall1:#18232E;--grout:#24323F;--bn0:#33302B;--bn1:#262420;--bn-edge:#4A453D;
+  --glass:#7F97AD;--gl0:rgba(140,170,195,.14);--gl1:rgba(80,110,140,.08);--liq:rgba(86,150,200,.24);--liq-top:rgba(120,180,225,.55);
+  --rod:#5E6A76;--meter:#2A323B;--meter-edge:#4A5562;--disp:#26372A;--disp-ink:#CFEFD2;--probe:#8FA3B5;--cable:#11161B;
+  --sheet:#1B2530;--gridl:#22313E;--gridm:#33495A;--axis:#C5D0DA;}
+.tc2[hidden]{display:none;}
+.tc2 [hidden]{display:none !important;}
+.tc2-top{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;}
+.tc2 .tk2-tabs{margin:0;max-width:100%;}
+.tc2-ind{display:inline-flex;align-items:center;gap:6px;font:700 13px var(--font-ui);color:var(--muted);}
+.tc2-ind-s{min-height:36px;padding:0 8px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 13px var(--font-ui);cursor:pointer;max-width:200px;}
+:root[data-theme="dark"] .tc2-ind-s{background:var(--surface2);}
+.tc2-ind-s:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.tc2-scene{position:relative;flex:none;border-radius:18px;overflow:hidden;background:var(--surface2);}
+.tc2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+.tc2-scene.is-swap :is(.tc2-liq,.tc2-parts,.tc2-key,.tc2-curveg,.tc2-ph,.tc2-burliq,.tc2-blab,.tc2-read){animation:tc2-swap .32s ease-out;}
+.tc2-scene.is-swap-soft :is(.tc2-liq,.tc2-indband,.tc2-blobs){animation:tc2-swap .32s ease-out;}
+@keyframes tc2-swap{0%{opacity:.2;} 100%{opacity:1;}}
+@media (max-width:640px){ .tc2-scene{border-radius:14px;} .tc2{gap:8px;} }
+.tc2-lines{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;flex:none;}
+.tc2-btns{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none;}
+.tc2-again{flex:none;min-height:40px;padding:0 14px;font-size:14px;background:var(--white);color:var(--cink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--cink) 45%, transparent);}
+:root[data-theme="dark"] .tc2-again{background:transparent;}
+/* cause line colours */
+.tc2 .tk2-cz.is-acid{--cz:var(--tc-acid);--cz-ink:var(--tc-acid-ink);}
+.tc2 .tk2-cz.is-base,.tc2 .tk2-cz.is-tit{--cz:var(--tc-base);--cz-ink:var(--tc-base-ink);}
+.tc2 .tk2-cz.is-pair{--cz:var(--tc-pair);--cz-ink:var(--tc-pair-ink);}
+.tc2 .tk2-cz.is-eq{--cz:var(--tc-eq);--cz-ink:var(--tc-eq-ink);}
+.tc2 .tk2-cz.is-ph,.tc2 .tk2-cz.is-ink{--cz:var(--ink);--cz-ink:var(--ink);}
+.tc2 .tk2-cz{white-space:nowrap;}
+/* the lab */
+.tc2-wall{fill:url(#tc2g-wall);} .tc2s-wall0{stop-color:var(--wall0);} .tc2s-wall1{stop-color:var(--wall1);}
+.tc2-grout{stroke:var(--grout);stroke-width:1;fill:none;}
+.tc2-bench{fill:url(#tc2g-bench);} .tc2s-bn0{stop-color:var(--bn0);} .tc2s-bn1{stop-color:var(--bn1);}
+.tc2-benchedge{stroke:var(--bn-edge);stroke-width:1.5;fill:none;}
+.tc2-shadow{fill:#000;fill-opacity:.14;}
+.tc2-standbase{fill:color-mix(in srgb, var(--rod) 70%, #000);}
+.tc2-post{stroke:var(--rod);stroke-width:6;stroke-linecap:round;fill:none;}
+.tc2-rod{stroke:var(--rod);stroke-width:5;stroke-linecap:round;fill:none;}
+.tc2-clamp{fill:color-mix(in srgb, var(--rod) 80%, #000);}
+.tc2-plate{fill:#5B6672;stroke:#3E4852;stroke-width:1;} .tc2-platedot{fill:#7EE0A8;}
+/* the burette */
+.tc2-tube{fill:rgba(255,255,255,.5);stroke:var(--glass);stroke-width:1.6;}
+:root[data-theme="dark"] .tc2-tube{fill:rgba(160,190,215,.14);}
+.tc2-burliq{fill:var(--liq-top);opacity:.75;} .tc2-burliq.is-base{fill:color-mix(in srgb, var(--tc-base) 35%, var(--liq-top));} .tc2-burliq.is-acid{fill:color-mix(in srgb, var(--tc-acid) 28%, var(--liq-top));}
+.tc2-bmark{stroke:var(--axis);stroke-width:1;fill:none;opacity:.85;}
+.tc2-btick{font-weight:700;fill:var(--ink);}
+.tc2-tipglass{stroke:var(--glass);stroke-width:1.6;fill:none;}
+.tc2-cock{fill:color-mix(in srgb, var(--glass) 70%, #fff);stroke:var(--glass);stroke-width:1.4;}
+.tc2-handle rect{fill:#2F6F9E;stroke:#1E4E72;stroke-width:1;} .tc2-handle circle{fill:#1E4E72;}
+.tc2-tip{fill:rgba(255,255,255,.55);stroke:var(--glass);stroke-width:1.3;}
+.tc2-blabr{fill:var(--white);stroke-width:1.6;} :root[data-theme="dark"] .tc2-blabr{fill:var(--surface2);}
+.tc2-blab.is-base .tc2-blabr{stroke:var(--tc-base);} .tc2-blab.is-acid .tc2-blabr{stroke:var(--tc-acid);}
+.tc2-blabt{font-weight:900;} .tc2-blab.is-base .tc2-blabt{fill:var(--tc-base-ink);} .tc2-blab.is-acid .tc2-blabt{fill:var(--tc-acid-ink);}
+.tc2-readl{stroke:var(--ink);stroke-width:1.2;fill:none;}
+.tc2-readt{font-weight:800;fill:var(--ink);font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--wall0);stroke-width:4px;stroke-linejoin:round;}
+.tc2-dropr{fill:var(--white);stroke:color-mix(in srgb, var(--cink) 55%, transparent);stroke-width:1.5;} :root[data-theme="dark"] .tc2-dropr{fill:var(--surface2);}
+.tc2-dropt{font-weight:800;fill:var(--cink);}
+.tc2 .tk2-tap.tc2-tap,.tc2 .tk2-tap.tc2-tap:hover{border:2px solid transparent;background:transparent;}
+@media (hover: hover){ .tc2 .tk2-tap.tc2-tap:hover{border-color:color-mix(in srgb, var(--cink) 25%, transparent);background:color-mix(in srgb, var(--cink) 6%, transparent);} }
+.tc2 .tk2-tap.tc2-tap .tk2-badge{display:none;}
+.tc2-knob.is-off{opacity:.45;pointer-events:none;}
+/* the flask */
+.tc2-glassbody{fill:url(#tc2g-glass);} .tc2s-gl0{stop-color:var(--gl0);} .tc2s-gl1{stop-color:var(--gl1);}
+.tc2-glassrim{fill:none;stroke:var(--glass);stroke-width:2.6;stroke-linejoin:round;}
+.tc2-lip{stroke:var(--glass);stroke-width:4;stroke-linecap:round;}
+.tc2-shine{fill:none;stroke:#fff;stroke-opacity:.6;stroke-width:3.5;stroke-linecap:round;}
+:root[data-theme="dark"] .tc2-shine{stroke-opacity:.14;}
+.tc2-liq{fill:var(--liq);transition:fill .45s ease;} .tc2-liq.is-tint{fill-opacity:.62;}
+.tc2-liqtop{stroke:var(--liq-top);stroke-width:2;fill:none;}
+.tc2-stir rect{fill:#F4F6F8;stroke:#8895A2;stroke-width:1;}
+.tc2-drop{fill:color-mix(in srgb, var(--liq-top) 85%, #fff);stroke:var(--glass);stroke-width:.8;}
+.tc2-stream{stroke:var(--liq-top);stroke-width:2.2;fill:none;stroke-linecap:round;}
+.tc2-probe{fill:var(--probe);stroke:color-mix(in srgb, var(--probe) 60%, #000);stroke-width:1;}
+.tc2-probecap{fill:var(--cable);}
+.tc2-cable{fill:none;stroke:var(--cable);stroke-width:3;stroke-linecap:round;}
+/* the meter */
+.tc2-meter{fill:var(--meter);stroke:var(--meter-edge);stroke-width:1.5;}
+.tc2-mhead{font-weight:900;fill:#fff;}
+.tc2-disp{fill:var(--disp);}
+.tc2-phl{font-weight:800;fill:var(--disp-ink);opacity:.75;}
+.tc2-ph{font-family:var(--font-mono);font-weight:800;fill:var(--disp-ink);font-variant-numeric:tabular-nums;}
+/* the magnifier */
+.tc2-lensbg{fill:url(#tc2g-lens);} .tc2s-lens0{stop-color:#F4FAFE;} .tc2s-lens1{stop-color:#D7E8F4;}
+:root[data-theme="dark"] .tc2s-lens0{stop-color:#22323F;} :root[data-theme="dark"] .tc2s-lens1{stop-color:#162330;}
+.tc2-lensrim{fill:none;stroke:#5E6B78;stroke-width:5;}
+.tc2-lenshandle{stroke:#5E6B78;stroke-width:9;stroke-linecap:round;}
+.tc2-lensray{stroke:#5E6B78;stroke-opacity:.28;stroke-width:1.2;fill:none;}
+.tc2-lensglare{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:3;stroke-linecap:round;} :root[data-theme="dark"] .tc2-lensglare{stroke-opacity:.15;}
+.tc2-at{stroke:rgba(20,28,30,.55);stroke-width:.8;} .tc2-at.is-H{fill:#F4F6F8;} .tc2-at.is-C{fill:#5A6268;} .tc2-at.is-O{fill:#EE5A4F;} .tc2-at.is-N{fill:#5677E0;}
+:root[data-theme="dark"] .tc2-at{stroke:rgba(0,0,0,.6);} :root[data-theme="dark"] .tc2-at.is-C{fill:#7C858C;}
+.tc2-q circle{fill:#fff;stroke-width:1;} .tc2-q.is-neg circle{stroke:var(--tc-base);} .tc2-q.is-pos circle{stroke:var(--tc-acid);}
+.tc2-q path{stroke:#11161B;stroke-width:1.3;stroke-linecap:round;fill:none;}
+.tc2-p.is-fade{animation:tc2-fade .3s ease-out forwards;}
+@keyframes tc2-fade{0%{opacity:1;} 100%{opacity:0;}}
+.tc2-kt{font-weight:800;fill:var(--ink);}
+.tc2-krow.is-zero .tc2-kt{fill:var(--muted);}
+.tc2-kscale{font-weight:700;fill:var(--muted);}
+/* the graph */
+.tc2-sheet{fill:var(--sheet);stroke:color-mix(in srgb, var(--axis) 25%, transparent);} .tc2-sheetsh{fill:#000;fill-opacity:.1;}
+.tc2-gridl{stroke:var(--gridl);stroke-width:1;fill:none;} .tc2-gridm{stroke:var(--gridm);stroke-width:1;fill:none;}
+.tc2-axis{stroke:var(--axis);stroke-width:1.6;fill:none;}
+.tc2-tick{font-weight:700;fill:var(--ink);} .tc2-axl{font-weight:800;fill:var(--ink);}
+.tc2-indband{opacity:.75;}
+.tc2-curve{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;}
+.tc2-dot{fill:var(--white);stroke:var(--ink);stroke-width:2.4;}
+.tc2-mline{stroke:var(--tc-eq);stroke-width:1.4;fill:none;opacity:.6;}
+.tc2-mbg{fill:var(--sheet);fill-opacity:.92;}
+.tc2-mt,.tc2-mt2{font-weight:800;} .tc2-mt.is-eq,.tc2-mt2.is-eq{fill:var(--tc-eq-ink);} .tc2-mt.is-half,.tc2-mt2.is-half{fill:var(--tc-pair-ink);}
+.tc2-mdot.is-eq{fill:var(--tc-eq);stroke:#fff;stroke-width:1.5;} .tc2-mdot.is-half{fill:var(--tc-pair);stroke:#fff;stroke-width:1.5;}
+@media (prefers-reduced-motion: reduce){ .tc2-scene.is-swap *,.tc2-scene.is-swap-soft *{animation-duration:.2s !important;} .tc2-liq{transition:none;} }
+/* "?" */
+.tc2-ref .tc2-list{padding-left:1.2em;}
+.tc2-howref{margin:0 0 6px;}
+.tc2-tbl td{font-variant-numeric:tabular-nums;}
