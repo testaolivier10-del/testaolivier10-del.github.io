@@ -643,10 +643,10 @@
       cEarth.place();
       cLat.place([Tp.x + 24, Tp.y + Tp.h - 22, Tp.x + Tp.w - 24, Tp.y + Tp.h - 22]);
       // the cause line, from what is drawn
-      var nTilt = decl > 1 ? 'north tilted toward the sun' : decl < -1 ? 'south tilted toward the sun' : 'neither pole tilted toward the sun';
-      var hemi = lat > 0 ? 'north' : lat < 0 ? 'south' : '', season = Math.abs(decl) <= 1 || !hemi ? '' : (decl > 0) === (lat > 0) ? 'summer here' : 'winter here';
+      var nTilt = decl > 1 ? 'north tilts toward the sun' : decl < -1 ? 'south tilts toward the sun' : 'neither pole tilts in';
+      var hemi = lat > 0 ? 'north' : lat < 0 ? 'south' : '', season = Math.abs(decl) <= 1 || !hemi ? '' : (decl > 0) === (lat > 0) ? 'summer' : 'winter';
       if(st.take && d >= 365) cause.take('Earth is closest to the sun in early January, in the north’s winter: the tilt, not the distance, makes the seasons.');
-      else cause.set([{ t: E.dateOf(Math.round(d)).text, role: 'date' }, { t: nTilt, role: 'tilt' }, { t: (up ? 'noon sun ' + Math.round(ang) + '°' : 'no sun at noon') + ', ' + (Math.round(dlen * 10) / 10).toFixed(1) + ' h of daylight' + (season ? ': ' + season : ''), role: 'sun' }]);
+      else cause.set([{ t: E.dateOf(Math.round(d)).text, role: 'date' }, { t: nTilt, role: 'tilt' }, { t: (season ? season + ': ' : '') + (up ? 'noon sun ' + Math.round(ang) + '°' : 'no sun at noon') + ', ' + (Math.round(dlen * 10) / 10).toFixed(1) + ' h', role: 'sun' }]);
       live.textContent = cause.text();
       G.sunAng = ang; G.dlen = dlen; G.dist = dist;
     }
@@ -687,11 +687,11 @@
         var A1 = latXY(sg * (aloftFrom + (aloftTo - aloftFrom) * 0.3), Ra), A2 = latXY(sg * (aloftFrom + (aloftTo - aloftFrom) * 0.7), Ra);
         var B1 = latXY(sg * (aloftTo + (aloftFrom - aloftTo) * 0.3), Rs), B2 = latXY(sg * (aloftTo + (aloftFrom - aloftTo) * 0.7), Rs);
         o.push(arr(A1[0], A1[1], A2[0], A2[1], 'ecv-flow' + (on ? ' is-on' : ''), on ? 10 : 7) + arr(B1[0], B1[1], B2[0], B2[1], 'ecv-flow' + (on ? ' is-on' : ''), on ? 10 : 7));
-        if(on){ var L = latXY(sg * mid, Rm); o.push(T_(L[0] + G.shell * 0.6 + 6, L[1] + 4, c[0] + ' cell', 'ecv-celll', 'start', f.lab)); }
+        if(on){ var L = latXY(sg * mid, Rm), lx = L[0] + G.shell * 0.6 + 6, lw = tw(c[0] + ' cell', f.lab, 900); if(lx + lw > G.W - 4){ o.push(T_(G.W - 4, L[1] + (sg > 0 ? -G.shell * 0.6 : G.shell * 0.6 + 8), c[0] + ' cell', 'ecv-celll', 'end', f.lab)); } else o.push(T_(lx, L[1] + 4, c[0] + ' cell', 'ecv-celll', 'start', f.lab)); }
       }); });
       // weather at the edges: rain clouds where the air rises (0°, 60°), deserts where it sinks (30°)
       [0, 60, -60].forEach(function(l){ var p = latXY(l, G.R + G.shell + 14); o.push(cloudP(p[0] + 8, p[1], G.phone ? 0.42 : 0.55, 'ecv-cloud') + rainP(p[0] - 4, p[0] + 20, p[1] + 6, p[1] + 20, 3)); });
-      [30, -30].forEach(function(l){ var p = latXY(l, G.R + G.shell + 14); o.push('<circle class="ecv-dsun" cx="' + r1(p[0] + 8) + '" cy="' + r1(p[1]) + '" r="' + (G.phone ? 6 : 8) + '"/>'); });
+      [30, -30].forEach(function(l){ var p = latXY(l, G.R + G.shell + 14); o.push(sunIcon(p[0] + 8, p[1], G.phone ? 5 : 6.5)); });
       // the surface winds on the globe's face, the balloon's band bold
       [[15, -1], [45, 1], [75, -1], [-15, -1], [-45, 1], [-75, -1]].forEach(function(w){
         var l = w[0], y = G.gcy - R * Math.sin(l * Math.PI / 180), hw = R * Math.cos(l * Math.PI / 180) * 0.55, bandOn = E.band(l).cell === b.cell && (l > 0) === (v >= 0);
@@ -809,7 +809,7 @@
       o.push(pill(12, 22, 'Niño 3.4: ' + (st.a > 0 ? '+' : st.a < 0 ? '−' : '') + f1(Math.abs(st.a)) + ' °C, ' + e.name, 'ecv-date is-' + e.state, f.pill, 'start').svg);
       gDyn.innerHTML = o.join('');
       cTrade.place([G.ttx(-2.5), ty, G.ttx(2.5), ty]);
-      var where = e.state === 'nino' ? 'warm water and rain move east' : e.state === 'nina' ? 'warm water piles up west' : 'warm water stays west';
+      var where = e.state === 'nino' ? 'warm water moves east' : e.state === 'nina' ? 'warm water piles up west' : 'warm water stays west';
       cause.set([{ t: 'Trade winds ' + tradeWord(e), role: 'wind' }, { t: where, role: 'n' }, { t: (st.a > 0 ? '+' : st.a < 0 ? '−' : '') + f1(Math.abs(st.a)) + ' °C: ' + e.name, role: e.state }]);
       live.textContent = cause.text();
       G.enso = e;

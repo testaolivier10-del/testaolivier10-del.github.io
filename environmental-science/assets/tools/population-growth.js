@@ -307,7 +307,7 @@
     function availH(phone){
       var sc = sceneBox.getBoundingClientRect(), lh = phone ? 150 : 128;
       if(phone) return clamp(window.innerHeight - lh - 30, 470, 640);
-      return clamp(window.innerHeight - (sc.top + window.scrollY) - lh - 30, 420, 820);
+      return clamp(window.innerHeight - (sc.top + window.scrollY) - lh - 30, 380, 820);
     }
     function geo(W){
       var g = { W: W, phone: W <= 640, wide: W >= 900 }, H = availH(g.phone);
@@ -417,6 +417,11 @@
       out.push('<path class="pgv-sand" d="' + path(sand) + '"/>');
       out.push('<clipPath id="pgv-isl-clip"><path d="' + path(pts) + '"/></clipPath>');
       out.push('<path class="pgv-rough" d="' + path(pts) + '"/>');
+      // the land the herd cannot use (rock, boulders, trees): the meadow is drawn over its left part, up to the fence
+      out.push('<g clip-path="url(#pgv-isl-clip)"><rect class="pgv-rock" x="' + r1(L.x0 - 20) + '" y="' + r1(L.y0 - 20) + '" width="' + r1(L.x1 - L.x0 + 40) + '" height="' + r1(L.y1 - L.y0 + 40) + '"/>');
+      for(var b0 = 0; b0 < 44; b0++){ var bx = L.x0 + 10 + hash(b0, 7) * (L.x1 - L.x0), by = L.y0 + hash(b0, 8) * (L.y1 - L.y0); out.push('<ellipse class="pgv-boulder" cx="' + r1(bx) + '" cy="' + r1(by) + '" rx="' + r1(4 + hash(b0, 9) * 6) + '" ry="' + r1(3 + hash(b0, 9) * 3) + '"/>'); }
+      for(var t2 = 0; t2 < 14; t2++){ var tx2 = L.x0 + 16 + hash(t2, 11) * (L.x1 - L.x0 - 10), ty2 = L.y0 + 22 + hash(t2, 12) * (L.y1 - L.y0 - 30); if(tx2 < L.x1 - 6 && inIsland(tx2, ty2)) out.push('<use href="#pgv-tree" transform="translate(' + r1(tx2) + ' ' + r1(ty2) + ') scale(' + (G.phone ? 0.75 : 1) + ')"/>'); }
+      out.push('</g>');
       gBg.innerHTML = out.join('');
     }
     function inIsland(x, y){
@@ -425,8 +430,14 @@
       return c;
     }
     /* the spots where deer stand: a jittered grid over the meadow (left of the fence, inside the coast, off the doe) */
+    var spotMemo = {};
     function spots(fx, n){
-      var L = G.land, s = G.phone ? 22 : 28, out = [], cols = Math.max(3, Math.floor((fx - L.x0 - 10) / s));
+      var mk0 = r1(fx) + '/' + G.W + 'x' + G.H;
+      if(spotMemo.k !== mk0){ spotMemo = { k: mk0, v: spots0(fx) }; }
+      return spotMemo.v;
+    }
+    function spots0(fx){
+      var n = 200, L = G.land, s = G.phone ? 22 : 28, out = [], cols = Math.max(3, Math.floor((fx - L.x0 - 10) / s));
       for(var row = 0; out.length < n + 40 && row < 40; row++){
         for(var col = 0; col < cols; col++){
           var x = L.x0 + 14 + (col + 0.5 + (row % 2) * 0.5) * (fx - L.x0 - 24) / cols + (hash(row * 31 + col, 1) - 0.5) * s * 0.4;
@@ -445,43 +456,42 @@
     function paintGrowth(){
       var s = sim(), sc = scaleFor(s), yi = Math.floor(st.year), N = s.n[yi], Kt = s.K[yi], L = G.land, fx = G.fx(st.K), mdl = model();
       var load = mdl === 'exp' ? 0 : N / Math.max(1, Kt), dmg = mdl === 'over' ? Math.max(0, 1 - Kt / s.K[0]) : 0;
-      // the meadow (left of the fence) and the unusable land beyond it
-      var out = [];
-      out.push('<g clip-path="url(#pgv-isl-clip)">');
-      out.push('<rect class="pgv-mead" x="' + r1(L.x0 - 20) + '" y="' + r1(L.y0 - 20) + '" width="' + r1(fx - L.x0 + 20) + '" height="' + r1(L.y1 - L.y0 + 40) + '" style="fill:' + grassColor(load, dmg) + '"/>');
-      if(fx < L.x1 - 4){
-        out.push('<rect class="pgv-rock" x="' + r1(fx) + '" y="' + r1(L.y0 - 20) + '" width="' + r1(L.x1 - fx + 30) + '" height="' + r1(L.y1 - L.y0 + 40) + '"/>');
-        for(var b = 0; b < 26; b++){ var bx = fx + 10 + hash(b, 7) * (L.x1 - fx), by = L.y0 + hash(b, 8) * (L.y1 - L.y0); if(bx < L.x1 + 10) out.push('<ellipse class="pgv-boulder" cx="' + r1(bx) + '" cy="' + r1(by) + '" rx="' + r1(4 + hash(b, 9) * 6) + '" ry="' + r1(3 + hash(b, 9) * 3) + '"/>'); }
-        for(var t2 = 0; t2 < 8; t2++){ var tx2 = fx + 16 + hash(t2, 11) * (L.x1 - fx - 10), ty2 = L.y0 + 22 + hash(t2, 12) * (L.y1 - L.y0 - 30); if(tx2 < L.x1 - 6 && inIsland(tx2, ty2)) out.push('<use href="#pgv-tree" transform="translate(' + r1(tx2) + ' ' + r1(ty2) + ') scale(' + (G.phone ? 0.75 : 1) + ')"/>'); }
+      // the meadow (left of the fence) over the land the herd cannot use: the land, boulders and trees are drawn once
+      // (drawGrowthStatic); per frame only the meadow's width, the fence's place, the sign and the grass change
+      var nf2 = st.r >= 0.45 ? 3 : st.r >= 0.25 ? 2 : 1, tufts = Math.round(34 * Math.max(0, 1 - Math.min(1, load * 0.75) - dmg * 0.6)), gcol = grassColor(load, dmg), nBare = dmg > 0.02 ? Math.round(dmg * 26) : 0;
+      if(!G.mid){
+        gMid.innerHTML = '<clipPath id="pgv-mclip"><rect class="pgv-mclipr" x="0" y="0" width="10" height="10"/></clipPath><g clip-path="url(#pgv-isl-clip)"><rect class="pgv-mead"/></g>' +
+          '<g class="pgv-grass" clip-path="url(#pgv-mclip)"></g><g class="pgv-fencew"></g><g class="pgv-signw"></g><g class="pgv-doew"></g>';
+        G.mid = { mead: gMid.querySelector('.pgv-mead'), clip: gMid.querySelector('.pgv-mclipr'), grass: gMid.querySelector('.pgv-grass'), fence: gMid.querySelector('.pgv-fencew'), sign: gMid.querySelector('.pgv-signw'), doe: gMid.querySelector('.pgv-doew') };
+        var fy0 = L.y0 - 6, fy1 = L.y1 + 6, posts = Math.max(4, Math.round((fy1 - fy0) / 22)), fo = ['<line x1="0" y1="' + r1(fy0) + '" x2="0" y2="' + r1(fy1) + '" class="pgv-rail"/><line x1="3" y1="' + r1(fy0 + 4) + '" x2="3" y2="' + r1(fy1 - 4) + '" class="pgv-rail2"/>'];
+        for(var k = 0; k <= posts; k++){ var yy = fy0 + (fy1 - fy0) * k / posts; fo.push('<rect class="pgv-post" x="-3" y="' + r1(yy - 7) + '" width="7" height="12" rx="1.5"/>'); }
+        G.mid.fence.innerHTML = '<g class="pgv-fence">' + fo.join('') + '</g>';
       }
-      out.push('</g>');
-      // bare patches after overgrazing
-      if(dmg > 0.02){ for(var p = 0; p < Math.round(dmg * 26); p++){ var px = L.x0 + 10 + hash(p, 21) * (fx - L.x0 - 20), py = L.y0 + 10 + hash(p, 22) * (L.y1 - L.y0 - 20); if(inIsland(px, py)) out.push('<ellipse class="pgv-bare" cx="' + r1(px) + '" cy="' + r1(py) + '" rx="' + r1(10 + hash(p, 23) * 14) + '" ry="' + r1(5 + hash(p, 23) * 6) + '"/>'); } }
-      // grass tufts: fewer as the herd eats the meadow down
-      var tufts = Math.round(34 * Math.max(0, 1 - Math.min(1, load * 0.75) - dmg * 0.6));
-      for(var u = 0; u < tufts; u++){ var ux = L.x0 + 8 + hash(u, 31) * (fx - L.x0 - 16), uy = L.y0 + 12 + hash(u, 32) * (L.y1 - L.y0 - 16); if(inIsland(ux, uy)) out.push('<use href="#pgv-tuft" transform="translate(' + r1(ux) + ' ' + r1(uy) + ')"/>'); }
-      // the fence (posts and rails) across the island, unless there is no limit
+      var M0 = G.mid;
+      M0.mead.setAttribute('x', r1(L.x0 - 20)); M0.mead.setAttribute('y', r1(L.y0 - 20)); M0.mead.setAttribute('width', r1(Math.max(0, fx - L.x0 + 20))); M0.mead.setAttribute('height', r1(L.y1 - L.y0 + 40)); M0.mead.style.fill = gcol;
+      M0.clip.setAttribute('x', r1(L.x0 - 20)); M0.clip.setAttribute('y', r1(L.y0 - 20)); M0.clip.setAttribute('width', r1(Math.max(0, fx - L.x0 + 18))); M0.clip.setAttribute('height', r1(L.y1 - L.y0 + 40));
+      var gKey0 = tufts + '/' + nBare;
+      if(M0.gk !== gKey0){ M0.gk = gKey0; var go = [];
+        for(var p = 0; p < nBare; p++){ var px = L.x0 + 10 + hash(p, 21) * (L.x1 - L.x0 - 20) * 0.8, py = L.y0 + 10 + hash(p, 22) * (L.y1 - L.y0 - 20); if(inIsland(px, py)) go.push('<ellipse class="pgv-bare" cx="' + r1(px) + '" cy="' + r1(py) + '" rx="' + r1(10 + hash(p, 23) * 14) + '" ry="' + r1(5 + hash(p, 23) * 6) + '"/>'); }
+        for(var u = 0; u < tufts * 1.6; u++){ var ux = L.x0 + 8 + hash(u, 31) * (L.x1 - L.x0 - 16), uy = L.y0 + 12 + hash(u, 32) * (L.y1 - L.y0 - 16); if(inIsland(ux, uy)) go.push('<use href="#pgv-tuft" transform="translate(' + r1(ux) + ' ' + r1(uy) + ')"/>'); }
+        M0.grass.innerHTML = go.join(''); }
+      M0.fence.hidden = mdl === 'exp'; M0.fence.firstChild.setAttribute('transform', 'translate(' + r1(fx) + ' 0)');
       if(mdl !== 'exp'){
-        var fy0 = L.y0 - 6, fy1 = L.y1 + 6, posts = Math.max(4, Math.round((fy1 - fy0) / 22));
-        out.push('<g class="pgv-fence"><line x1="' + r1(fx) + '" y1="' + r1(fy0) + '" x2="' + r1(fx) + '" y2="' + r1(fy1) + '" class="pgv-rail"/><line x1="' + r1(fx + 3) + '" y1="' + r1(fy0 + 4) + '" x2="' + r1(fx + 3) + '" y2="' + r1(fy1 - 4) + '" class="pgv-rail2"/>');
-        for(var k = 0; k <= posts; k++){ var yy = fy0 + (fy1 - fy0) * k / posts; out.push('<rect class="pgv-post" x="' + r1(fx - 3) + '" y="' + r1(yy - 7) + '" width="7" height="12" rx="1.5"/>'); }
-        out.push('</g>');
-        // the crowding sign on the fence: a small post with a board
         var sgx = fx + 8, sgy = L.y1 - (G.phone ? 36 : 44), lab = 'Slow to feel crowding', fs = G.f.small, w0 = tw(lab, fs, 800) + 34;
         var sx0 = Math.min(sgx, L.x1 + 12 - w0);
         if(sx0 < sgx - 2) sx0 = Math.max(fx - w0 - 6, L.x0);
         G.sign = [sx0, sgy - 15, w0, 30];
-        out.push('<g class="pgv-sign' + (st.lag ? ' is-on' : '') + '"><rect x="' + r1(sx0) + '" y="' + r1(sgy - 14) + '" width="' + r1(w0) + '" height="28" rx="8"/><circle cx="' + r1(sx0 + 14) + '" cy="' + r1(sgy) + '" r="6" class="pgv-sign-dot"/>' + T_(sx0 + 25, sgy + fs * 0.36, lab, 'pgv-sign-t', 'start', fs) + '</g>');
-      } else G.sign = null;
-      // the doe with her fawns (the r knob under them)
-      var nf2 = st.r >= 0.45 ? 3 : st.r >= 0.25 ? 2 : 1;
-      out.push('<g class="pgv-doe"><use href="#pgv-deer" transform="translate(' + r1(G.doe.x) + ' ' + r1(G.doe.y) + ') scale(' + (G.phone ? 1.05 : 1.3) + ')"/>');
-      for(var fw = 0; fw < nf2; fw++) out.push('<use href="#pgv-fawn" transform="translate(' + r1(G.doe.x - (G.phone ? 26 : 34) - fw * (G.phone ? 15 : 19)) + ' ' + r1(G.doe.y + 2) + ') scale(' + (G.phone ? 1 : 1.25) + ')"/>');
-      out.push('</g>');
-      gMid.innerHTML = out.join('');
+        var sKey = r1(sx0) + '/' + st.lag;
+        if(M0.sk !== sKey){ M0.sk = sKey; M0.sign.innerHTML = '<g class="pgv-sign' + (st.lag ? ' is-on' : '') + '"><rect x="' + r1(sx0) + '" y="' + r1(sgy - 14) + '" width="' + r1(w0) + '" height="28" rx="8"/><circle cx="' + r1(sx0 + 14) + '" cy="' + r1(sgy) + '" r="6" class="pgv-sign-dot"/>' + T_(sx0 + 25, sgy + fs * 0.36, lab, 'pgv-sign-t', 'start', fs) + '</g>'; }
+      } else { G.sign = null; M0.sign.innerHTML = ''; M0.sk = null; }
+      if(M0.nf !== nf2){ M0.nf = nf2; var dd = ['<g class="pgv-doe"><use href="#pgv-deer" transform="translate(' + r1(G.doe.x) + ' ' + r1(G.doe.y) + ') scale(' + (G.phone ? 1.05 : 1.3) + ')"/>'];
+        for(var fw = 0; fw < nf2; fw++) dd.push('<use href="#pgv-fawn" transform="translate(' + r1(G.doe.x - (G.phone ? 26 : 34) - fw * (G.phone ? 15 : 19)) + ' ' + r1(G.doe.y + 2) + ') scale(' + (G.phone ? 1 : 1.25) + ')"/>');
+        M0.doe.innerHTML = dd.join('') + '</g>'; }
       // the herd: one element per drawn deer, kept between frames (new ones grow in, removed ones fade)
       var n = Math.round(N / sc), sp = spots(fx, n), gh = gTop.querySelector('.pgv-herd');
       if(!gh){ gh = mk('g', 'pgv-herd'); gTop.appendChild(gh); }
+      // while a value is moving fast (a drag, the time bar, Watch it happen) the deer follow it directly; a single step eases
+      var nowT = performance.now(); gh.classList.toggle('is-live', nowT - (G.lastHerd || 0) < 120); G.lastHerd = nowT;
       var fit = Math.min(n, sp.length);
       for(var i = 0; i < Math.max(fit, herdEls.length); i++){
         var e = herdEls[i];
@@ -505,7 +515,8 @@
       var gr = G.gr, o = { W: gr.w, H: gr.h, marker: yi, unit: 'deer', labels: true, ghost: st.year < YEARS, upto: yi };
       if(mdl === 'exp'){ o.showK = false; o.yMax = 6000; }
       gg.setAttribute('transform', 'translate(' + r1(gr.x) + ' ' + r1(gr.y) + ')');
-      gg.innerHTML = '<rect class="pgv-gcard" x="0" y="0" width="' + r1(gr.w) + '" height="' + r1(gr.h) + '" rx="12"/>' + growthSvg(s, o);
+      var gKey = [mdl, st.K, st.r, yi, o.ghost, gr.w, gr.h].join('|');
+      if(gKey !== G.gKey){ G.gKey = gKey; gg.innerHTML = '<rect class="pgv-gcard" x="0" y="0" width="' + r1(gr.w) + '" height="' + r1(gr.h) + '" rx="12"/>' + growthSvg(s, o); }
       // controls on the picture
       cK.place([G.ktrack[0], G.ktrack[1], G.ktrack[2], G.ktrack[3]]);
       cR.place(G.rtrack);
@@ -703,7 +714,7 @@
     var drawnTab = '';
     function paint(){
       if(!G) return;
-      if(drawnTab !== st.tab){ drawnTab = st.tab; gMid.innerHTML = ''; gTop.innerHTML = ''; herdEls = []; walkers = []; rkEls = { m: [], e: [] }; drawStatic(); }
+      if(drawnTab !== st.tab){ drawnTab = st.tab; G.mid = null; G.gKey = null; gMid.innerHTML = ''; gTop.innerHTML = ''; herdEls = []; walkers = []; rkEls = { m: [], e: [] }; drawStatic(); }
       var gtab = st.tab === 'growth';
       cK.hide(!gtab); cR.hide(!gtab); cLag.el.hidden = !gtab || st.K >= KOFF;
       spTaps.forEach(function(t){ t.el.hidden = st.tab !== 'survivorship'; });

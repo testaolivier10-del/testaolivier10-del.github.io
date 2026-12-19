@@ -473,7 +473,7 @@
     }
     function resBox(id){
       var Y = CY.CYCLES[st.cy], r0 = CY.res(st.cy, id), p = (G.phone ? POSP : POS)[st.cy][id], fs = G.f, name = r0.name, sub = subText(r0);
-      var w = Math.max(tw(name, fs.name, 900), tw(sub, fs.amt, 800)) + 20, h = fs.name + fs.amt + 22;
+      var w = Math.max(tw(name, fs.name, 900), tw(sub, fs.amt, 800)) + 20, h = fs.name + fs.amt + (G.phone ? 22 : 27);
       var cx = clamp(p[0] * G.W, w / 2 + 6, G.W - w / 2 - 6), cy = clamp(p[1] * G.H, h / 2 + 6, G.H - h / 2 - 6);
       return { id: id, x: cx - w / 2, y: cy - h / 2, w: w, h: h, cx: cx, cy: cy, name: name, sub: sub };
     }
@@ -625,18 +625,21 @@
     var cAct = K.tap(layer, { label: 'Human change', box: [0, 0, 10, 10], pressed: false, chip: false, onClick: function(){ hideCue(true); tourDid('actor'); toggleActor(); } });
     cAct.el.classList.add('cyv-atap');
     var cueSide = 'below';
-    var cue = K.cue(layer, { key: 'apenv-cycles-move', text: 'Tap a process', side: 'below', at: function(){ var o0 = G && G.optBoxes && G.optBoxes[0]; if(!o0) return [0, 0]; return cueSide === 'below' ? [o0[0] + o0[2] / 2, o0[1] + o0[3] + 2] : cueSide === 'above' ? [o0[0] + o0[2] / 2, o0[1] - 2] : cueSide === 'right' ? [o0[0] + o0[2] + 2, o0[1] + o0[3] / 2] : [o0[0] - 2, o0[1] + o0[3] / 2]; } });
+    var cue = K.cue(layer, { key: 'apenv-cycles-move', text: 'Tap a process', side: 'below', at: function(){ var o0 = G && G.optBoxes && G.optBoxes[G.cueOpt || 0]; if(!o0) return [0, 0]; return cueSide === 'below' ? [o0[0] + o0[2] / 2, o0[1] + o0[3] + 2] : cueSide === 'above' ? [o0[0] + o0[2] / 2, o0[1] - 2] : cueSide === 'right' ? [o0[0] + o0[2] + 2, o0[1] + o0[3] / 2] : [o0[0] - 2, o0[1] + o0[3] / 2]; } });
     function hideCue(used){ if(cue.active()) cue.hide(used); }
     /* the cue goes below the first choice unless a card or another label is there; then above */
     function placeCue(){
       if(!cue.active() || !G || !G.optBoxes || !G.optBoxes[0]) return;
-      var o0 = G.optBoxes[0], cw = G.phone ? 150 : 170, ch = 52, cx = o0[0] + o0[2] / 2;
-      var cy0 = o0[1] + o0[3] / 2, R = {
-        below: [cx - cw / 2, o0[1] + o0[3], cw, ch], above: [cx - cw / 2, o0[1] - ch, cw, ch],
-        right: [o0[0] + o0[2], cy0 - 22, cw + 10, 44], left: [o0[0] - cw - 10, cy0 - 22, cw + 10, 44] };
-      var boxes = Object.keys(G.box).map(function(k){ var b = G.box[k]; return [b.x, b.y, b.w, b.h]; }).concat(G.optBoxes.slice(1), [G.actorLab]);
-      var cost = function(r){ var c = (r[0] < 0 || r[0] + r[2] > G.W ? 5000 : 0) + (r[1] < 0 || r[1] + r[3] > G.H ? 5000 : 0); boxes.forEach(function(q){ if(!q) return; var ox = Math.min(r[0] + r[2], q[0] + q[2]) - Math.max(r[0], q[0]), oy = Math.min(r[1] + r[3], q[1] + q[3]) - Math.max(r[1], q[1]); if(ox > 0 && oy > 0) c += ox * oy; }); return c; };
-      cueSide = ['below', 'above', 'right', 'left'].reduce(function(a, k){ return cost(R[k]) < cost(R[a]) ? k : a; }, 'below');
+      var cw = G.phone ? 160 : 196, ch = 58, best = null;
+      G.optBoxes.forEach(function(o0, oi){
+        var cx = o0[0] + o0[2] / 2, cy0 = o0[1] + o0[3] / 2, R = {
+          below: [cx - cw / 2, o0[1] + o0[3], cw, ch], above: [cx - cw / 2, o0[1] - ch, cw, ch],
+          right: [o0[0] + o0[2], cy0 - 22, cw + 10, 44], left: [o0[0] - cw - 10, cy0 - 22, cw + 10, 44] };
+        var boxes = Object.keys(G.box).map(function(k){ var b = G.box[k]; return [b.x, b.y, b.w, b.h]; }).concat(G.optBoxes.filter(function(x, j){ return j !== oi; }), [G.actorLab]);
+        var cost = function(r){ var c = (r[0] < 0 || r[0] + r[2] > G.W ? 5000 : 0) + (r[1] < 0 || r[1] + r[3] > G.H ? 5000 : 0) + oi * 50; boxes.forEach(function(q){ if(!q) return; var ox = Math.min(r[0] + r[2], q[0] + q[2]) - Math.max(r[0], q[0]), oy = Math.min(r[1] + r[3], q[1] + q[3]) - Math.max(r[1], q[1]); if(ox > 0 && oy > 0) c += ox * oy; }); return c; };
+        ['below', 'above', 'right', 'left'].forEach(function(k){ var c = cost(R[k]); if(!best || c < best.c) best = { c: c, side: k, oi: oi }; });
+      });
+      cueSide = best.side; G.cueOpt = best.oi;
       var el = layer.el.querySelector('.tk2-cue'); if(el) ['below', 'above', 'right', 'left'].forEach(function(k){ el.classList.toggle('is-' + k, cueSide === k); });
       cue.place();
     }
@@ -661,7 +664,7 @@
       Y.reservoirs.forEach(function(r0){
         var b = G.box[r0.id], here = r0.id === t.at;
         ro.push('<g class="cyv-card' + (here ? ' is-here' : '') + '" data-id="' + r0.id + '"><rect x="' + r1(b.x) + '" y="' + r1(b.y) + '" width="' + r1(b.w) + '" height="' + r1(b.h) + '" rx="10"/>' +
-          T_(b.cx, b.y + G.f.name + 5, b.name, 'cyv-rname', 'middle', G.f.name) + T_(b.cx, b.y + G.f.name + G.f.amt + 14, b.sub, 'cyv-ramt', 'middle', G.f.amt) + '</g>');
+          T_(b.cx, b.y + G.f.name + 5, b.name, 'cyv-rname', 'middle', G.f.name) + T_(b.cx, b.y + G.f.name + G.f.amt + (G.phone ? 14 : 18), b.sub, 'cyv-ramt', 'middle', G.f.amt) + '</g>');
       });
       gRes.innerHTML = ro.join('');
       // the network: every process of this cycle as a quiet line; the atom's trail and the human flow stronger
@@ -683,9 +686,9 @@
         var c = curve(p), fs = G.f.opt, lab = (p.n ? p.n + '. ' : '') + p.name, w = tw(lab, fs, 900) + 22, h = fs + 14, best = null, bestCost = Infinity;
         // along the curve first, then nudged off it either side; the first spot clear of every card, sign and pill wins,
         // else the one that overlaps least
-        var over = function(bx){ var a0 = 0; placed.forEach(function(q){ if(!q) return; var ox = Math.min(bx[0] + bx[2] + 6, q[0] + q[2] + 6) - Math.max(bx[0], q[0]), oy = Math.min(bx[1] + bx[3] + 6, q[1] + q[3] + 6) - Math.max(bx[1], q[1]); if(ox > 0 && oy > 0) a0 += ox * oy; }); return a0; };
-        [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82].some(function(tt){
-          return [0, -1, 1, -2, 2].some(function(side){
+        var over = function(bx){ var a0 = 0; placed.forEach(function(q){ if(!q) return; var ox = Math.min(bx[0] + bx[2] + 8, q[0] + q[2] + 8) - Math.max(bx[0], q[0]), oy = Math.min(bx[1] + bx[3] + 8, q[1] + q[3] + 8) - Math.max(bx[1], q[1]); if(ox > 0 && oy > 0) a0 += ox * oy; }); return a0; };
+        [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82, 0.12, 0.88].some(function(tt){
+          return [0, -1, 1, -2, 2, -3, 3, -4, 4].some(function(side){
             var pt = c.at(tt), bx = [clamp(pt[0] - w / 2, 4, G.W - w - 4), clamp(pt[1] - h / 2 + side * (h + 6), 4, G.H - h - 4), w, h], cost = over(bx) + Math.abs(side) * 30 + Math.abs(tt - 0.5) * 40;
             if(over(bx) === 0){ best = bx; return true; }
             if(cost < bestCost){ bestCost = cost; best = bx; }
@@ -696,6 +699,7 @@
         oo.push('<g class="cyv-opill' + (p.human ? ' is-human' : '') + '"><rect x="' + r1(best[0]) + '" y="' + r1(best[1]) + '" width="' + r1(best[2]) + '" height="' + r1(best[3]) + '" rx="' + r1(h / 2) + '"/>' + T_(best[0] + w / 2, best[1] + h / 2 + fs * 0.36, lab, '', 'middle', fs) + '</g>');
         var tp = optTaps[i]; tp.pid = p.id; tp.el.hidden = false;
         var tb = [best[0] - 2, best[1] - Math.max(2, (44 - h) / 2), best[2] + 4, Math.max(44, h + 4)];
+        tb[0] = clamp(tb[0], 1, G.W - tb[2] - 1); tb[1] = clamp(tb[1], 1, G.H - tb[3] - 1);
         tp.place(tb); tp.el.setAttribute('aria-label', p.name + ': move the atom from ' + CY.res(st.cy, p.from).name.toLowerCase() + ' to ' + CY.res(st.cy, p.to).name.toLowerCase());
       });
       gOpt.innerHTML = oo.join('');
@@ -723,7 +727,7 @@
       if(st.last === 'run' && t.on){
         var R0 = run(st.cy), ch = Y.changes.filter(function(c){ return c.id === ACTOR[st.cy]; })[0], yr = Math.floor(t.year), parts = [{ t: ACTOR_NAME[st.cy], role: 'human' }];
         if(st.cy === 'carbon'){ var a = curPools.atm; parts.push({ t: '+' + ch.rate + ' GtC a year', role: 'human' }, { t: 'Year ' + yr + ': air ' + grp(Math.round(a)) + ' GtC, ' + Math.round(a / CY.PPM) + ' ppm', role: 'el' }); }
-        else if(st.cy === 'water'){ var gw = curPools.ground, d = (gw - 15300000) / 15300000 * 100; parts.push({ t: grp(ch.rate) + ' km³ a year pumped', role: 'human' }, { t: 'Year ' + yr + ': groundwater ' + (d < 0 ? '−' : '+') + Math.abs(d).toFixed(1) + '%', role: 'el' }); }
+        else if(st.cy === 'water'){ var gw = curPools.ground, d = (gw - 15300000) / 15300000 * 100; parts.push({ t: grp(ch.rate) + ' km³ a year', role: 'human' }, { t: 'Year ' + yr + ': groundwater ' + (d < 0 ? '−' : '+') + Math.abs(d).toFixed(1) + '%', role: 'el' }); }
         else { var key = st.cy === 'nitrogen' ? 'water' : 'ocean', v = curPools[key], dd = Math.round(v - 100); parts.push({ t: st.cy === 'nitrogen' ? 'Extra nitrate on the fields' : 'Rock to fields in years', role: 'human' }, { t: 'Year ' + yr + ': ' + (st.cy === 'nitrogen' ? 'streams and ocean' : 'ocean and lakes') + ' ' + (dd >= 0 ? '+' : '−') + Math.abs(dd) + '%', role: 'el' }); }
         cause.set(parts); live.textContent = cause.text(); return;
       }
