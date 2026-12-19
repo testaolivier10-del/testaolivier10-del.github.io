@@ -132,7 +132,7 @@
 
     /* ---------------------------------------------------- layout */
     function geo(W, H){
-      var phone = W <= 640, L = phone ? 46 : 60, R = phone ? 14 : 24, roadH = phone ? 118 : 140;
+      var phone = W <= 640, L = phone ? 46 : 60, R = phone ? 22 : 26, roadH = phone ? 118 : 140;
       G = { W: W, H: H, phone: phone, L: L, R: R, pw: W - L - R, roadTop: 0, roadH: roadH, fs: phone ? 12 : 13 };
       G.roadY = roadH - 46; // the road's middle line, where the car's wheels touch is roadY + 10
       var top = roadH + 10, axisH = 34, gap = 12;
@@ -231,9 +231,9 @@
     function put(key, cls, text, cands, px){
       var t = LB[key] || (LB[key] = sv('text', { 'class': 'ml2-lab ' + cls }, gT)), w = textW(text, px) + 4, h = px;
       for(var i = 0; i < cands.length; i++){
-        var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w + 2 : an === 'middle' ? c[0] - w / 2 : c[0] - 2, b = [x0, c[1] - h, x0 + w, c[1] + 3];
+        var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w + 2 : an === 'middle' ? c[0] - w / 2 : c[0] - 2, b = [x0, c[1] - h, x0 + w, c[1] + Math.ceil(h * 0.38)];
         if(!free(b)) continue;
-        boxes.push(b); if(t.textContent !== text) t.textContent = text; at(t, { x: c[0], y: c[1], 'text-anchor': an }); t.style.display = ''; return b;
+        boxes.push(b); if(t.textContent !== text) t.textContent = text; if(t.style.fontSize !== px + 'px') t.style.fontSize = px + 'px'; at(t, { x: c[0], y: c[1], 'text-anchor': an }); t.style.display = ''; return b;
       }
       t.style.display = 'none'; return null;
     }
@@ -414,7 +414,7 @@
     function purpose(){ head.purpose(st.tab === 'up' ? 'Speeding up: v and a have the same sign.' : 'The area under v is the displacement.'); }
     function setTab(v){
       if(v === st.tab) return;
-      player.stop(); tw = null; st.tab = v; st.id = st.last[v] || byTab[v][0];
+      player.stop(); tour.stop(); tw = null; st.tab = v; st.id = st.last[v] || byTab[v][0];
       stage.setAttribute('data-tab', v); fillPick(); purpose(); load(st.id, true);
     }
     function load(id, anim){
@@ -445,13 +445,16 @@
     function userActs(){ if(!touched){ touched = true; hideCue(true); } }
     var cue = K.cue(layer, { key: KEY, text: 'Drag the time knob', side: 'above', at: function(){ return G ? [G.st(st.td), G.axisY - 26] : [0, 0]; } });
     function hideCue(u){ if(cue.active()) cue.hide(u); }
-    var tour = K.tour({ key: KEY, label: 'Show me how', steps: [
-      { id: 'drag', text: 'Drag the time knob along the time axis (or press on a graph). The car, its arrows and the graphs all follow the same moment.', target: function(){ return Ht.knob; } },
-      { id: 'car', text: 'You can also drag the car along the road: it stays on the pass it is on.', target: function(){ var r = scene.getBoundingClientRect(); return G && G.car ? { left: r.left + G.car[0] - 30, top: r.top + G.car[1] - 24, width: 60, height: 40 } : scene; } },
-      { id: 'drive', text: 'Drive plays the whole motion and holds at each turn.', target: function(){ return player.el; } }],
-      onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
-    function tourDid(x){ if(tour.active()) tour.did(x); }
-    function startTour(){ if(st.mode !== 'explore') return; hideCue(false); tour.start(true); }
+    /* "Show me how": one short tour per tab, each pointing at that tab's real controls */
+    function tourOf(tab){
+      var drag = { id: 'drag', text: 'Drag the time knob along the time axis (or press on a graph). The car, its arrows and the graphs all follow the same moment.', target: function(){ return Ht.knob; } };
+      var steps = tab === 'up' ? [drag, { id: 'car', text: 'You can also drag the car along the road: it stays on the pass it is on.', target: function(){ var r = scene.getBoundingClientRect(); return G && G.car ? { left: r.left + G.car[0] - 30, top: r.top + G.car[1] - 24, width: 60, height: 40 } : scene; } }, { id: 'drive', text: 'Drive plays the whole motion and holds at each turn.', target: function(){ return player.el; } }]
+        : [drag, { id: 'odo', text: 'Blue area (above the axis) adds and orange area (below) takes away: "net" is the displacement. "driven" adds both: the distance.', target: function(){ var r = scene.getBoundingClientRect(); return G ? { left: r.left + G.W - G.R - 270, top: r.top + G.v.t - 60, width: 270, height: 40 } : scene; } }, { id: 'drive', text: 'Drive plays the whole motion and holds at each turn.', target: function(){ return player.el; } }];
+      return K.tour({ key: KEY + (tab === 'up' ? '' : '-dist'), label: 'Show me how', steps: steps, onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
+    }
+    var tours = { up: tourOf('up'), dist: tourOf('dist') }, tour = { active: function(){ return tours.up.active() || tours.dist.active(); }, stop: function(){ tours.up.stop(); tours.dist.stop(); } };
+    function tourDid(x){ var t = tours[st.tab]; if(t && t.active()) t.did(x); }
+    function startTour(){ if(st.mode !== 'explore') return; hideCue(false); tour.stop(); tours[st.tab].start(true); }
 
     /* ---------------------------------------------------- "?" (follows the moment; settles 300 ms after a change) */
     var ref = el2('div', 'ls-sec ml2-ref'), refT = 0;

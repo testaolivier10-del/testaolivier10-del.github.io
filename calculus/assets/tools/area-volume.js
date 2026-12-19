@@ -477,7 +477,7 @@
         var x0 = function(){ return al === 'right' ? x - tw2 : al === 'center' ? x - tw2 / 2 : x; };
         x += Math.max(0, 4 - x0()); x -= Math.max(0, x0() + tw2 - (w - 4)); y = Math.max(16, Math.min(h - 6, y));
         for(var tries = 0; tries < 6; tries++){ var b = [x0(), y - 13, x0() + tw2, y + 3], hit = labs.some(function(o2){ return b[0] < o2[2] + 4 && o2[0] < b[2] + 4 && b[1] < o2[3] + 4 && o2[1] < b[3] + 4; }); if(!hit) break; y = Math.min(h - 6, y + 17); }
-        labs.push([x0(), y - 13, x0() + tw2, y + 3]);
+        labs.push([x0(), y - 13, x0() + tw2, y + 3, t]);
         ctx.textAlign = al; ctx.lineWidth = 4; ctx.strokeStyle = C.bg; ctx.lineJoin = 'round';
         ctx.strokeText(t, x, y); ctx.fillStyle = col; ctx.fillText(t, x, y);
       }
@@ -655,9 +655,9 @@
     function put(key, cls, text, cands, px){
       var t = LB[key] || (LB[key] = svA('text', { 'class': cls }, gT)), w = textW(text, px) + 4, h = px;
       for(var i = 0; i < cands.length; i++){
-        var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w + 2 : an === 'middle' ? c[0] - w / 2 : c[0] - 2, b = [x0, c[1] - h, x0 + w, c[1] + 3];
+        var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w + 2 : an === 'middle' ? c[0] - w / 2 : c[0] - 2, b = [x0, c[1] - h, x0 + w, c[1] + Math.ceil(h * 0.38)];
         if(!free(b)) continue;
-        boxes.push(b); if(t.textContent !== text) t.textContent = text; atA(t, { x: c[0], y: c[1], 'text-anchor': an }); t.style.display = ''; return b;
+        boxes.push(b); if(t.textContent !== text) t.textContent = text; if(t.style.fontSize !== px + 'px') t.style.fontSize = px + 'px'; atA(t, { x: c[0], y: c[1], 'text-anchor': an }); t.style.display = ''; return b;
       }
       t.style.display = 'none'; return null;
     }
@@ -679,7 +679,8 @@
       [segStrips, segAxis].forEach(function(s){ if(!s.hidden && s.offsetWidth) boxes.push([parseFloat(s.style.left) - B.x - 2, parseFloat(s.style.top) - B.y - 2, parseFloat(s.style.left) - B.x + s.offsetWidth + 2, parseFloat(s.style.top) - B.y + s.offsetHeight + 2]); });
       // the slat: one thin strip of the board at u, from the bottom curve to the top one
       var du = Math.max(6 / G.s, (reg.b - reg.a) / 40), p0 = P(ud - du / 2, Vd.top), p1 = P(ud + du / 2, Vd.bot);
-      atA(E.slat, { x: Math.min(p0[0], p1[0]), y: Math.min(p0[1], p1[1]), width: Math.max(3, Math.abs(p1[0] - p0[0])), height: Math.max(1.5, Math.abs(p1[1] - p0[1])) });
+      var sw = Math.abs(p1[0] - p0[0]), sh = Math.abs(p1[1] - p0[1]), vx = v === 'x';
+      atA(E.slat, { x: Math.min(p0[0], p1[0]) - (vx ? Math.max(0, 3 - sw) / 2 : 0), y: Math.min(p0[1], p1[1]) - (vx ? 0 : Math.max(0, 3 - sh) / 2), width: Math.max(vx ? 3 : 1.5, sw), height: Math.max(vx ? 1.5 : 3, sh) });
       // a thin guide from the knob on the edge to the slat
       var ge = v === 'x' ? [G.sx(ud), pl.b, G.sx(ud), G.sy(Vd.bot)] : [pl.l, G.sy(ud), G.sx(Vd.bot), G.sy(ud)];
       atA(E.guide, { d: 'M' + f1(ge[0]) + ' ' + f1(ge[1]) + 'L' + f1(ge[2]) + ' ' + f1(ge[3]) });
@@ -818,7 +819,7 @@
     var RUN = { area: { play: 'Sweep across', again: 'Sweep again', rest: 'Sweep across' }, rev: { play: 'Spin it', again: 'Spin again', rest: 'Spin it' }, cross: { play: 'Build it', again: 'Build again', rest: 'Build it' } };
     function setTab(v){
       if(v === st.tab) return;
-      player.stop(); tw = null; cancelAnimationFrame(spinRaf); spinRaf = 0; st.tab = v; st.sofar = null; st.upto = null; solid.upto(null);
+      player.stop(); tour.stop(); tw = null; cancelAnimationFrame(spinRaf); spinRaf = 0; st.tab = v; st.sofar = null; st.upto = null; solid.upto(null);
       if(v === 'rev'){ if(!dirOk(st.axDir)) st.axDir = dirOk('h') ? 'h' : 'v'; if(allowedK(st.axDir).indexOf(st.k) < 0) st.k = st.kd = defaultK(st.axDir); st.phi = st.spun ? TAU : 0; solid.sweep(st.phi); }
       reload(true);
       // the first visit to Spin it turns the region all the way round in front of the student (Spin it replays it)
@@ -863,13 +864,17 @@
     function userActs(){ if(!touched){ touched = true; hideCue(true); } }
     var cue = K.cue(layer, { key: KEY, text: 'Drag the slice', side: 'above', at: function(){ var p = knobAt(); return p ? [p[0], p[1] - 28] : [0, 0]; } });
     function hideCue(u){ if(cue.active()) cue.hide(u); }
-    var tour = K.tour({ key: KEY, label: 'Show me how', steps: [
-      { id: 'drag', text: 'Drag the slice along the axis (or press anywhere on the board). The cause line gives its height, top minus bottom.', target: function(){ return Hu.knob; } },
-      { id: 'run', text: 'Sweep across adds every strip from one end to the other: that sum is the area.', target: function(){ return player.el; } },
-      { id: 'tab', text: 'Spin it and Cross sections turn the same strip into a disc, a washer or a slab, with the solid beside the board.', target: function(){ return tabs.el; } }],
-      onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
-    function tourDid(x){ if(tour.active()) tour.did(x); }
-    function startTour(){ if(st.mode !== 'explore') return; hideCue(false); if(st.tab !== 'area'){ tabs.value('area'); setTab('area'); } tour.start(true); }
+    /* "Show me how": one short tour per tab, each pointing at that tab's real controls */
+    function tourOf(tab){
+      var first = { id: 'drag', text: 'Drag the slice along the axis (or press anywhere on the board). The line under the picture gives its ' + (tab === 'area' ? 'height, top minus bottom.' : tab === 'rev' ? 'radii and the area of its disc or washer.' : 'side and the area of its slab.'), target: function(){ return Hu.knob; } };
+      var steps = tab === 'area' ? [first, { id: 'run', text: 'Sweep across adds every strip from one end to the other: that sum is the area.', target: function(){ return player.el; } }, { id: 'tab', text: 'Spin it and Cross sections turn the same strip into a disc, a washer or a slab, with the solid beside the board.', target: function(){ return tabs.el; } }]
+        : tab === 'rev' ? [first, { id: 'axis', text: 'Drag the knob on the steel rod to move the axis (it never cuts through the region), or switch to a horizontal or vertical axis.', target: function(){ return Hk.knob; } }, { id: 'turn', text: 'Drag the solid to turn it. Spin it turns the region all the way round again.', target: function(){ return box3; } }]
+        : [first, { id: 'shape', text: 'Pick the shape of the slabs: square, equilateral triangle or half disc (the strip is its side or diameter).', target: function(){ return segShape; } }, { id: 'run', text: 'Build it stands every slab from one end to the other; drag the solid to turn it.', target: function(){ return player.el; } }];
+      return K.tour({ key: KEY + (tab === 'area' ? '' : '-' + tab), label: 'Show me how', steps: steps, onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
+    }
+    var tours = { area: tourOf('area'), rev: tourOf('rev'), cross: tourOf('cross') }, tour = { active: function(){ return tours.area.active() || tours.rev.active() || tours.cross.active(); }, stop: function(){ tours.area.stop(); tours.rev.stop(); tours.cross.stop(); } };
+    function tourDid(x){ var t = tours[st.tab]; if(t && t.active()) t.did(x); }
+    function startTour(){ if(st.mode !== 'explore') return; hideCue(false); tour.stop(); tours[st.tab].start(true); }
 
     /* ---------------------------------------------------- "?" (follows the setting; settles 300 ms after a change) */
     var ref = elA('div', 'ls-sec av2-ref'), refT = 0;
