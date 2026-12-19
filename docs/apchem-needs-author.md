@@ -598,3 +598,16 @@ piston. Points for a person:
 3. The flash where a drop lands near the endpoint uses the indicator colour of the pH 1 mL further on (a stand in for
    the local excess before the swirl mixes it). A teaching picture, not a computed local pH.
 
+## trends-explore: noble gas sizes, the pull estimate and the dips pool in the Periodic trends Explore (open, 2026-12-18)
+
+1. Noble gases have no bonded radius in the data, so their atoms are drawn at their period's halogen size with no edge
+   (He at H's), labelled "no bonded radius". Pyykkö's single-bond radii for He to Kr exist (46, 67, 96, 117 pm) but would
+   show Ne larger than F, against the trend the tool teaches. Confirm the halogen size stand in.
+2. The pull arrow's width follows (Z − core electrons) / r², the course's rough effective nuclear charge over the
+   radius squared. It ignores shielding within a shell. Confirm this estimate is fine to draw.
+3. The dips kind of Test yourself has 15 distinct problems (five real dips, each as "why" or "rank three" with either
+   neighbour). As → Se (944 → 941 kJ/mol) was added as the period 4 paired electron dip. Confirm adding it, and that the
+   bounded pool is acceptable.
+4. A problem code (`?seed=`) made before 2026-12-18 for the dips kind opens a different dips problem now (the rank form
+   draws one more random number).
+

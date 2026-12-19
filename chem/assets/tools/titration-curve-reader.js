@@ -10,7 +10,7 @@
    acid, ammonia); the indicator as a quiet dropdown. Watch it pours the whole titration and holds at the
    half-equivalence and equivalence points.
    Every number comes from what is DRAWN: the burette reads its drawn meniscus (the drops that left the tip); the
-   meter, the flask colour, the curve's end, the marks and the cause line read the titrant that has LANDED in the flask
+   meter, the flask color, the curve's end, the marks and the cause line read the titrant that has LANDED in the flask
    (a falling drop counts when it reaches the surface); the magnifier's counts are the particles drawn in it. pH from
    ApChemMath.titration.pH (the exact charge balance). Reduced motion: drops land at once, cross fades.
    TEST YOURSELF: the reader drill, unchanged (T.drill: mark the equivalence and half-equivalence points, read pKa, pick
@@ -22,7 +22,7 @@
   var T = window.ApChemTools;
   if(!T) return;
   var KIND = { sa: 'Strong acid with strong base', wa: 'Weak acid with strong base', wb: 'Weak base with strong acid', di: 'Diprotic acid with strong base' };
-  // Indicator colours (acid form, base form; RGBA). Phenolphthalein's acid form is colourless (alpha 0).
+  // Indicator colors (acid form, base form; RGBA). Phenolphthalein's acid form is colorless (alpha 0).
   var COLORS = {
     'Methyl orange': { a: [224, 69, 58, 1], b: [242, 197, 49, 1], words: ['red', 'orange', 'yellow'] },
     'Methyl red': { a: [217, 54, 62, 1], b: [240, 210, 58, 1], words: ['red', 'orange', 'yellow'] },
@@ -472,7 +472,7 @@
       function landOne(tn){
         S.land++;
         stepParticles(S.land);
-        // a drop of titrant colours its spot for a moment where the indicator would turn (the local excess)
+        // a drop of titrant colors its spot for a moment where the indicator would turn (the local excess)
         var c = indColor(pHat(Math.min(ndMax, S.land + 20)));
         if(c && !K.reduced()) blobs.push({ t0: tn, c: c, x: G.bx + (Math.random() - 0.5) * G.neckW * 0.6 });
         if(S.land >= A().ndEq) S.reachedEq = true;
@@ -497,7 +497,7 @@
         if(c[3] < 0.04) return null;
         return 'rgba(' + Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + c[3].toFixed(2) + ')';
       }
-      function colourWord(ph){ var d = IND[S.ind], C = COLORS[d.name]; return ph < d.lo ? C.words[0] : ph > d.hi ? C.words[2] : C.words[1]; }
+      function colorWord(ph){ var d = IND[S.ind], C = COLORS[d.name]; return ph < d.lo ? C.words[0] : ph > d.hi ? C.words[2] : C.words[1]; }
 
       /* ---------------------------------------------------- readouts, from what is drawn */
       function paintBurette(){
@@ -608,7 +608,7 @@
       }
       function describe(){
         var a = A(), nd = S.land, ph = pHat(nd), n = drawnCounts();
-        return 'A burette of 0.100 M ' + a.titrant + ' over a flask of 25.00 mL of 0.100 M ' + a.analyte + ' with ' + IND[S.ind].name + '. ' + f2(vol(nd)) + ' mL added, pH ' + f2(ph) + ', the liquid ' + colourWord(ph) + '. The magnifier shows ' + a.lines.map(function(k){ return n[k] + ' ' + NAME[k]; }).join(', ') + '.';
+        return 'A burette of 0.100 M ' + a.titrant + ' over a flask of 25.00 mL of 0.100 M ' + a.analyte + ' with ' + IND[S.ind].name + '. ' + f2(vol(nd)) + ' mL added, pH ' + f2(ph) + ', the liquid ' + colorWord(ph) + '. The magnifier shows ' + a.lines.map(function(k){ return n[k] + ' ' + NAME[k]; }).join(', ') + '.';
       }
       function paintAll(){
         var a = A(), g = G;
@@ -723,7 +723,7 @@
       var ref = document.createElement('div'); ref.className = 'ls-sec tc2-ref';
       function refHtml(){
         var a = A(), rows = [], marks = [0, 5, 10, a.ndEq / 2 * DROP, 20, 24, a.veq - 0.1, a.veq, a.veq + 0.1, 26, 30, 40, 50];
-        marks.forEach(function(v){ var nd = Math.round(v / DROP); rows.push('<tr' + (nd === a.ndEq || nd === a.ndEq / 2 ? ' class="hl"' : '') + '><td>' + f2(v) + '</td><td>' + f2(pHat(nd)) + '</td><td>' + esc(colourWord(pHat(nd))) + '</td></tr>'); });
+        marks.forEach(function(v){ var nd = Math.round(v / DROP); rows.push('<tr' + (nd === a.ndEq || nd === a.ndEq / 2 ? ' class="hl"' : '') + '><td>' + f2(v) + '</td><td>' + f2(pHat(nd)) + '</td><td>' + esc(colorWord(pHat(nd))) + '</td></tr>'); });
         var pk = a.pKa != null ? f2(a.pKa) : '', HA = a.A1 ? NAME[a.A0] : '', AA = a.A1 ? NAME[a.A1] : '';
         var c0 = a.kind === 'wa' ? 'K<sub>a</sub> of CH₃COOH = 1.8 × 10⁻⁵, so pK<sub>a</sub> = ' + pk + '.' : a.kind === 'wb' ? 'K<sub>b</sub> of NH₃ = 1.8 × 10⁻⁵, so pK<sub>a</sub> of NH₄⁺ = 14.00 − pK<sub>b</sub> = ' + pk + '.' : 'HCl is a strong acid: no K<sub>a</sub> to read, and no half-equivalence pH = pK<sub>a</sub>.';
         ref.innerHTML = '<p class="tc2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use it, step by step.</p>' +
@@ -732,10 +732,10 @@
           '<h3 class="ls-title-l">Reading the curve</h3><ul class="tc2-list"><li><b>Equivalence point</b> (' + f2(a.veq) + ' mL): the moles of ' + esc(a.titrant) + ' added equal the moles of ' + esc(a.analyte) + ' at the start. It sits in the middle of the steep ' + (a.up ? 'rise' : 'drop') + '. Its pH depends on what is left: ' + (a.kind === 'sa' ? 'only Na⁺ and Cl⁻, which do not react with water, so pH 7.00.' : a.kind === 'wa' ? 'CH₃COO⁻, a weak base, so the pH is above 7 (' + f2(pHat(a.ndEq)) + ').' : 'NH₄⁺, a weak acid, so the pH is below 7 (' + f2(pHat(a.ndEq)) + ').') + '</li>' +
           (a.kind === 'sa' ? '' : '<li><b>Half-equivalence point</b> (' + f2(a.veq / 2) + ' mL): half the ' + HA + ' has become ' + AA + ', so [' + HA + '] = [' + AA + ']. Henderson-Hasselbalch, pH = pK<sub>a</sub> + log([' + (a.kind === 'wa' ? AA : HA) + '] / [' + (a.kind === 'wa' ? HA : AA) + ']), gives pH = pK<sub>a</sub> + log 1 = pK<sub>a</sub>. That is how pK<sub>a</sub> is read off a curve. ' + c0 + '</li>' +
           '<li><b>Buffer region</b>: both forms are present, so the pH changes slowly; the curve is flattest at the half-equivalence point.</li>') + '</ul>' +
-          '<h3 class="ls-title-l">Endpoint and equivalence point</h3><p>The <b>equivalence point</b> is where the moles match. The <b>endpoint</b> is where the indicator changes colour. A good indicator changes colour on the steep part, so the endpoint falls within a drop or two of the equivalence point. The coloured strip on the pH axis is the chosen indicator\'s range. Each drop of titrant colours its spot for a moment near the endpoint, where the titrant is still in excess before the swirl mixes it in.</p>' +
-          '<div class="table-wrap" tabindex="0" role="region" aria-label="Indicators"><table class="chem-data"><caption>Indicators and the pH where each changes colour</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Range (pH)</th><th scope="col">Colours</th></tr></thead><tbody>' +
+          '<h3 class="ls-title-l">Endpoint and equivalence point</h3><p>The <b>equivalence point</b> is where the moles match. The <b>endpoint</b> is where the indicator changes color. A good indicator changes color on the steep part, so the endpoint falls within a drop or two of the equivalence point. The colored strip on the pH axis is the chosen indicator\'s range. Each drop of titrant colors its spot for a moment near the endpoint, where the titrant is still in excess before the swirl mixes it in.</p>' +
+          '<div class="table-wrap" tabindex="0" role="region" aria-label="Indicators"><table class="chem-data"><caption>Indicators and the pH where each changes color</caption><thead><tr><th scope="col">Indicator</th><th scope="col">Range (pH)</th><th scope="col">Colors</th></tr></thead><tbody>' +
           IND.map(function(d){ var C = COLORS[d.name]; return '<tr><td>' + esc(d.name) + '</td><td>' + fx(d.lo, 1) + ' to ' + fx(d.hi, 1) + '</td><td>' + C.words[0] + ' to ' + C.words[2] + '</td></tr>'; }).join('') + '</tbody></table></div>' +
-          '<h3 class="ls-title-l">This titration, point by point</h3><div class="table-wrap" tabindex="0" role="region" aria-label="pH at each volume"><table class="chem-data tc2-tbl"><caption>25.00 mL of 0.100 M ' + esc(a.analyte) + ' with 0.100 M ' + esc(a.titrant) + ', ' + esc(IND[S.ind].name) + '</caption><thead><tr><th scope="col">' + esc(a.titrant) + ' added (mL)</th><th scope="col">pH</th><th scope="col">Colour</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>' +
+          '<h3 class="ls-title-l">This titration, point by point</h3><div class="table-wrap" tabindex="0" role="region" aria-label="pH at each volume"><table class="chem-data tc2-tbl"><caption>25.00 mL of 0.100 M ' + esc(a.analyte) + ' with 0.100 M ' + esc(a.titrant) + ', ' + esc(IND[S.ind].name) + '</caption><thead><tr><th scope="col">' + esc(a.titrant) + ' added (mL)</th><th scope="col">pH</th><th scope="col">Color</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>' +
           '<p>Every pH here is solved exactly from the charge balance with water (K<sub>w</sub> = 1.0 × 10⁻¹⁴ at 25 °C), the added volume included; on the exam you would use the weak acid or base equilibrium at the start and at equivalence, Henderson-Hasselbalch in the buffer region, and the excess strong acid or base after equivalence.</p>' +
           '<h3 class="ls-title-l">' + esc(data.howItWorksTitle || 'How Test yourself checks') + '</h3>' + T.wrapTables(data.howItWorks) +
           '<p class="bt-small">Notes: <a href="../notes/acid-base-titrations.html">Acid-base titrations</a></p>';

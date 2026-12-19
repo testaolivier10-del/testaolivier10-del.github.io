@@ -11,14 +11,14 @@ stopcock). Not Buffers (one drop against water) and not ICE tables.
 
 ## Research (rule 10)
 Lean process: the plan's research stands (ChemCollective's virtual titration with a real burette and drop by drop near
-the endpoint; PhET's particle magnifier; Purdue's indicator colour and swirl, all as text only in the plan). Taken: the
+the endpoint; PhET's particle magnifier; Purdue's indicator color and swirl, all as text only in the plan). Taken: the
 burette's stopcock as the control, drop by drop as an option, a magnifier circle on the flask with drawn particles, the
-flask colour from the indicator, the momentary flash where a drop lands near the endpoint.
+flask color from the indicator, the momentary flash where a drop lands near the endpoint.
 
 ## Navigation map (written before the UI)
 | Screen | What is on it | Each control: where it leads | Way back |
 |---|---|---|---|
-| Explore (opens here) | Tabs HCl / Acetic acid / Ammonia; quiet Indicator dropdown; purpose line and Show me how; the bench: burette with its reading, the stopcock knob (Closed, Drip, Flow, Fast), "+1 drop" at the tip, the flask on a stir plate, pH meter, magnifier with its key, graph paper with the curve; the cause line; Watch it; Start over (once titrant went in) | a tab: a fresh flask of that analyte (cross fade); Indicator: the flask colour and the strip on the pH axis change; the knob: titrant flows at that speed until closed (or the burette is empty); "+1 drop": one drop; Watch it: pours the whole titration, holds 1.6 s at the half-equivalence and equivalence points, Pause stops; Start over: full burette, fresh flask; Show me how: three callouts (knob, magnifier, curve); "Test yourself" (top bar) | |
+| Explore (opens here) | Tabs HCl / Acetic acid / Ammonia; quiet Indicator dropdown; purpose line and Show me how; the bench: burette with its reading, the stopcock knob (Closed, Drip, Flow, Fast), "+1 drop" at the tip, the flask on a stir plate, pH meter, magnifier with its key, graph paper with the curve; the cause line; Watch it; Start over (once titrant went in) | a tab: a fresh flask of that analyte (cross fade); Indicator: the flask color and the strip on the pH axis change; the knob: titrant flows at that speed until closed (or the burette is empty); "+1 drop": one drop; Watch it: pours the whole titration, holds 1.6 s at the half-equivalence and equivalence points, Pause stops; Start over: full burette, fresh flask; Show me how: three callouts (knob, magnifier, curve); "Test yourself" (top bar) | |
 | Test yourself | The reader drill (unchanged): "Kind of titration" dropdown, Problem steps, the curve with its marker, finished card (New curve, the frame's links) | as before | "Explore" (top bar) returns to the bench as left (a pour in progress is finished and stopped) |
 | "?" | What is on the bench, the magnifier, reading the curve, endpoint vs equivalence point, indicator table, this titration point by point, how Test yourself checks, notes link, Show me how | Show me how closes "?" and starts the tour (from Test yourself it goes to Explore first) | close or Esc |
 
@@ -32,12 +32,12 @@ flask colour from the indicator, the momentary flash where a drop lands near the
   particles past equivalence; its key beside or under it ("CH₃COOH 5", "CH₃COO⁻ 5", "OH⁻ 0", "1 particle = 0.25 mmol").
   Graph paper beside the bench (wide) or under it (narrower): pH 0 to 14 against titrant added 0 to 50 mL; the curve
   draws as titrant lands, a dot at its end; once passed, "½ equivalence, pH 4.75 ≈ pKa" and "Equivalence, pH 8.72"
-  with a drop line; the chosen indicator's range as a coloured strip on the pH axis.
+  with a drop line; the chosen indicator's range as a colored strip on the pH axis.
 - Main control: the stopcock knob (a kit drag on the handle, four stops). Drip: four 0.05 mL drops a second, each
   drawn falling; Flow 1 mL/s and Fast 3 mL/s: a thin stream. "+1 drop" adds one drop (quiet). Keyboard: arrows on the
   knob, Enter on "+1 drop".
 - Numbers from the picture: the burette reads the drops that left the tip (its drawn meniscus); everything else (meter,
-  flask colour, curve, marks, cause line) reads the drops that have landed (a drop counts when it reaches the surface,
+  flask color, curve, marks, cause line) reads the drops that have landed (a drop counts when it reaches the surface,
   230 ms after it leaves). The magnifier counts the particles drawn in it: an incoming OH⁻ (or H₃O⁺) flies to its partner
   and the proton crosses (counted then); the water formed fades. Analyte particles change at whole particles (floor);
   any titrant left over shows as at least one particle (ceiling), so the cause line "OH⁻ left over" always has a drawn

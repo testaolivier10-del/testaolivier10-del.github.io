@@ -1488,7 +1488,9 @@
     }); });
     return pool;
   }
-  var DIPS = [[4, 5], [12, 13], [7, 8], [15, 16]];
+  // The first ionization energy dips of the main groups that the CED explains (a new p subshell, or the first paired p
+  // electron): periods 2 to 4 (As → Se is the period 4 paired electron dip; Ca → Ga is left out: Ga adds ten 3d electrons).
+  var DIPS = [[4, 5], [12, 13], [7, 8], [15, 16], [33, 34]];
   function shuffle(r, a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function choiceStep(r, key, label, opts, why, practice){
     // opts[0] is right; shuffled here, the drill does not reshuffle (fixed).
@@ -1528,7 +1530,24 @@
     var good = pB ? b.s + '’s outermost electron is in a ' + b.p + 'p subshell, which is higher in energy (farther out on average) than ' + a.s + '’s ' + a.p + 's electrons and partly shielded by them, so it is easier to remove even though ' + b.s + ' has one more proton.'
       : b.s + ' has four ' + b.p + 'p electrons, so two of them share an orbital; the repulsion between that paired electrons makes one easier to remove, even though ' + b.s + ' has one more proton than ' + a.s + '.';
     good = good.replace('that paired', 'the paired');
-    var steps = [choiceStep(r, 'why', Q, [good,
+    // Two forms (tools v2 depth, docs/tools-v2-periodic-trends-brief.md): explain the dip, or rank three neighbours
+    // across it (lowest to highest first ionization energy) and then explain it.
+    var rank = r() < 0.5, tri = null, rankStep = null;
+    if(rank){
+      var tris = [[a.z - 1, a.z, b.z], [a.z, b.z, b.z + 1]].filter(function(t){ return t.every(function(z){ return Z[z] && Z[z].p === a.p && mainGroup(Z[z]) && Z[z].g !== 18 && Z[z].ie != null; }); });
+      tri = r.pick(tris).map(function(z){ return Z[z]; });
+      var ord = function(list){ return list.map(function(e){ return e.s; }).join(' < '); };
+      var right = tri.slice().sort(function(x, y){ return x.ie - y.ie; }), smooth = tri.slice().sort(function(x, y){ return x.z - y.z; });
+      var perms = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].map(function(q){ return q.map(function(i){ return tri[i]; }); })
+        .filter(function(l){ return ord(l) !== ord(right) && ord(l) !== ord(smooth); });
+      var others = shuffle(r, perms).slice(0, 2);
+      var RQ = 'Rank ' + tri.map(function(e){ return e.n + ' (' + e.s + ')'; }).join(', ') + ' from lowest to highest first ionization energy.';
+      rankStep = choiceStep(r, 'rank', RQ, [ord(right), ord(smooth)].concat(others.map(ord)), ['Right: ' + right.map(function(e){ return e.s + ' ' + e.ie; }).join(', ') + ' kJ/mol. ' + b.s + ' breaks the rise across the period.',
+        'That is the simple trend; ' + b.s + ' (' + b.ie + ' kJ/mol) is lower than ' + a.s + ' (' + a.ie + ' kJ/mol).'].concat(others.map(function(){ return 'The data: ' + right.map(function(e){ return e.s + ' ' + e.ie; }).join(', ') + ' kJ/mol.'; })), '4.A');
+      Q = RQ;
+    }
+    var whyLabel = rank ? 'Why is ' + b.s + '’s first ionization energy lower than ' + a.s + '’s?' : Q;
+    var steps = [choiceStep(r, 'why', whyLabel, [good,
       b.s + ' has a larger atomic radius than ' + a.s + ', because it is to the right of ' + a.s + ' in the period.',
       pB ? b.s + ' has a half-filled ' + b.p + 'p subshell, which is especially stable.' : a.s + ' has a completely filled ' + a.p + 'p subshell, which is especially stable.',
       b.s + ' has more protons, and more protons always lower the ionization energy.'], [
@@ -1536,7 +1555,9 @@
       'Radius falls across a period; ' + b.s + ' is smaller, not larger.',
       pB ? b.s + ' (' + b.p + 'p¹) is not half filled.' : 'A ' + a.p + 'p³ subshell is half filled, not completely filled. "Stability" alone does not earn the point; name the paired-electron repulsion.',
       'More protons raise the ionization energy; the dip happens despite the extra proton.'], '6.E')];
-    return { kind: 'trends', type: 'ie-dip', ctx: ctx.id, topic: ctx.topic, pair: [a.z, b.z], key: 'ie', answer: a.z, text: '<p>' + Q + '</p>', steps: steps, solution: [good] };
+    if(rankStep) steps.unshift(rankStep);
+    return { kind: 'trends', type: 'ie-dip', ctx: ctx.id, topic: ctx.topic, pair: [a.z, b.z], tri: tri ? tri.map(function(e){ return e.z; }) : null, key: 'ie', answer: a.z, text: '<p>' + Q + '</p>', steps: steps,
+      solution: (tri ? ['First ionization energies: ' + tri.map(function(e){ return e.s + ' ' + e.ie; }).join(', ') + ' kJ/mol.'] : []).concat([good]) };
   }
   function ionProblem(r, ctx, els, ions){
     var Z = {}; els.forEach(function(e){ Z[e.s] = e; });

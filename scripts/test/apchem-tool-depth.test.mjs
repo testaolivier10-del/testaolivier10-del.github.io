@@ -37,3 +37,29 @@ test('titration curve reader: the Explore flasks match their drill contexts and 
     assert.ok(ind && ((ind.lo <= eq && eq <= ind.hi) || (lo <= ind.lo && ind.hi <= hi)), `${a.id}: the default indicator ${a.ind} changes colour at the equivalence point (pH ${eq})`);
   }
 });
+
+test('periodic trends: each kind of question has its pool (the dips are bounded by the real dips)', () => {
+  const d = data('periodic-trends-pes'), floor = { radius: 150, ionization: 150, electronegativity: 150, ions: 40, 'pes-identify': 100, 'pes-compare': 40, 'ionization-dips': 15 };
+  for (const c of d.contexts) {
+    const seen = new Set();
+    for (let s = 1; s <= 1500; s++) {
+      const p = M.trends.generate(M.rng(s), c, d.elements, d.ions);
+      seen.add(JSON.stringify([p.pair, p.ions, p.el, p.tri, p.steps.map(x => x.key + ':' + x.label.replace(/<[^>]+>/g, ''))]));
+    }
+    assert.ok(seen.size >= floor[c.id], `${c.id}: ${seen.size} distinct (floor ${floor[c.id]})`);
+  }
+});
+
+test('periodic trends: a rank question orders the three by the data and its explanation names the dip', () => {
+  const d = data('periodic-trends-pes'), c = d.contexts.find(x => x.kind === 'ie-dip'), byZ = Object.fromEntries(d.elements.map(e => [e.z, e]));
+  let ranks = 0;
+  for (let s = 1; s <= 200; s++) {
+    const p = M.trends.generate(M.rng(s), c, d.elements, d.ions);
+    const [a, b] = p.pair.map(z => byZ[z]); assert.ok(a.ie > b.ie && b.z === a.z + 1);
+    if (!p.tri) continue; ranks++;
+    const st = p.steps[0], want = p.tri.map(z => byZ[z]).sort((x, y) => x.ie - y.ie).map(e => e.s).join(' < ');
+    assert.equal(st.key, 'rank'); assert.equal(st.options[st.correct], want);
+    assert.equal(p.steps[1].key, 'why');
+  }
+  assert.ok(ranks > 50);
+});

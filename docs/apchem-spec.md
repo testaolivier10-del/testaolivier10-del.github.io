@@ -421,6 +421,12 @@ Chemistry science gets an independent accuracy check, as A&P and ochem do.
     draws as titrant lands, with the half-equivalence (pH ≈ pKa) and equivalence marks; the indicator a quiet dropdown;
     Watch it. pH from `ApChemMath.titration.pH`. The reader drill is Test yourself, unchanged (ids, `?seed=`, `#quiz`).
     Data: `explore` in the tool's json, checked by `apchem-tool-depth.test.mjs`. Open: needs-author `titration-explore`.
+34. (2026-12-18, tools v2; `docs/tools-v2-periodic-trends-brief.md`, branch `claude/tools-v2-chem-lean1`, waiting for review)
+    **Periodic trends and PES on the kit.** `periodic-trends-pes` gets `"kit2": true`. Two tabs: Trends (the main groups
+    of periods 1 to 4 coloured by radius, ionization energy or electronegativity; tapped atoms drawn to one scale from
+    the radius data with shells, electrons and a pull arrow of (Z − core) / r²; ion buttons; the dip electron ringed)
+    and Spectrum (the atom over its spectrum on one fixed log axis, peaks lit by a tap). The drill is Test yourself; the
+    dips kind adds As → Se and a rank form (step `rank`). Open: needs-author `trends-explore`.
 
 ## 8. Open items for the owner
 
