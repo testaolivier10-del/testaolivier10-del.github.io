@@ -95,3 +95,8 @@ Batch 4 (owner said continue, 2026-12-19): budget 6,000,000 agent tokens, stop l
 | 2026-12-19 | AP Chemistry content recheck (first try stopped on an unanswered prompt, uncounted) | 208,189 | 4,038,334 |
 
 Batch 4 ended 2026-12-19 at 4,038,334 counted (no new course group would fit under the 5.2M stop line). Done: 69 of 145 (52 live, 17 integrated on claude/tools-v2-all, waiting for the owner's OK to release).
+
+Batch 5 (owner said start, 2026-12-19): budget 6,000,000 agent tokens, stop line 5,200,000. Groups: APES (cycles, earth and climate, population growth), AP Stats (sampling lab, sampling distributions), then one more group if it fits.
+
+| Date | Agent (task) | Tokens | Batch 5 total |
+|---|---|---|---|
