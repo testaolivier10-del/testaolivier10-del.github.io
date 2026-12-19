@@ -67,8 +67,8 @@ hospital stays, reaction times, nightly sleep) feed the shape drill; Explore kee
 ## Checks
 - Sweep `scripts/tools-v2/stat-sampling-distributions-sweep.mjs`: ten widths, light and dark, 18 states, fits,
   `#quiz`, `?seed=`, frames at 390 and 1440 (Take 1, pours, other tabs, n keys mid pour, leaving mid change, a real
-  touch drag of n, reduced motion). Result: see the commit and the status row.
-- AP Stats tests, content check, `build-apstat --check`, check-site, check-weight, check-tool-use.
+  touch drag of n, reduced motion). Result: **1,194 passed, 0 failed (ten widths light and dark plus frames)**.
+- AP Stats tests (178 pass, depth test included), content check, `build-apstat --check`, check-site, check-weight and check-tool-use (local copy of its list): all pass.
 
 ## Weak spots
 - The plan asked for a curved chute and rolling ball; the ball drops straight down (one scale reads better).

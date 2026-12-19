@@ -67,9 +67,8 @@ real situations, each with its direction argued), the thinnest pool here: see we
 ## Checks
 - Sweep `scripts/tools-v2/stat-sampling-lab-sweep.mjs` (runner `stat-lean-sweep-lib.mjs`): ten widths, light and dark,
   22 states each, the fits, `#quiz` and `?seed=`, then frames at 390 and 1440 (each method's light and drop, Draw 100,
-  switching mid sample, n keys, leaving mid change, a real touch tap, reduced motion). Result: see the commit and
-  the status row.
-- AP Stats tests (178 pass), content check, `build-apstat --check`, check-site, check-weight, check-tool-use.
+  switching mid sample, n keys, leaving mid change, a real touch tap, reduced motion). Result: **1,439 passed, 0 failed (ten widths light and dark plus frames)**.
+- AP Stats tests (178 pass, depth test included), content check, `build-apstat --check`, check-site, check-weight and check-tool-use (a local copy of its list with both pages: frame v2, one of each event, nothing under automation): all pass.
 
 ## Weak spots
 - Dense rows: on a phone a row is about 27 px high, so 100 means in a few bins squeeze into a short bar (honest, but
