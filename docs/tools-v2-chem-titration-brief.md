@@ -42,7 +42,7 @@ flask color from the indicator, the momentary flash where a drop lands near the 
   and the proton crosses (counted then); the water formed fades. Analyte particles change at whole particles (floor);
   any titrant left over shows as at least one particle (ceiling), so the cause line "OH⁻ left over" always has a drawn
   OH⁻.
-- Cause line by stage: "0 mL → only CH₃COOH, a weak acid → pH 2.88"; "8.00 mL → more CH₃COOH than CH₃COO⁻ → pH 4.39 <
+- Cause line by stage: "0 mL → only CH₃COOH, a weak acid → pH 2.88"; "8.00 mL → more CH₃COOH than CH₃COO⁻ → pH 4.42 <
   pKa"; "12.50 mL → [CH₃COOH] = [CH₃COO⁻] → pH 4.75 ≈ pKa 4.74"; "25.00 mL equivalence → all CH₃COOH → CH₃COO⁻ → pH
   8.72"; "26.00 mL → OH⁻ left over → pH 11.29". HCl: "HCl fully ionized", "OH⁻ uses up H₃O⁺", "all H₃O⁺ used". Settled at
   equivalence the takeaway: "The steep rise (drop) is the equivalence point; its pH depends on what is left in the
@@ -100,3 +100,15 @@ weak acids, the weak base, the diprotic acid), so every kind has hundreds.
 - check-tool-use with a local, uncommitted copy of its list holding the three pages: tool-open, tool-touch(explore),
   tool-mode(quiz), tool-use for each; nothing sent under automation.
 - Not done: no real phone, no screen reader pass, no independent review yet.
+
+## Review fixes (2026-12-19)
+Review: `docs/tools-v2-reviews/chem-lean1-review-2026-12-19.md` (the titration curve reader passed; should fixes only).
+- The HCl flask starts with bromothymol blue (6.0 to 7.6, brackets pH 7.00), the indicator Test yourself keys for a
+  strong acid with a strong base; it started with phenolphthalein. "?" (What is on the bench) says why each flask has
+  its indicator: bromothymol blue for HCl, phenolphthalein for acetic acid (pH 8.72), methyl red for ammonia (5.28).
+- The example in this brief, "8.00 mL → pH 4.39", is corrected to 4.42 (what the tool shows and the review checked).
+- "?" sheet tab: "How it works & data" (was "Numbers & setup").
+- Checks (2026-12-19, after these fixes): `node --test scripts/test/apchem-*.test.mjs` 115 pass (new
+  `apchem-tool-review-fixes.test.mjs`, 8 tests); content check 0 failing; `build-apchem`, `build-apcalc`, `build-apmacro
+  --check` clean; check-site OK; check-weight all 665 budgets in range; the three sweeps at 390 and 1440, light and dark,
+  0 failures (trends 828 checks, particles 952, titration 1425 and 1426 per width). Not done: the other eight widths.

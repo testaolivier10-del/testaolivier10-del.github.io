@@ -91,3 +91,31 @@ weak acid's ionization; was 4). Build the after box draws from the limiting and 
 - check-tool-use with a local, uncommitted copy of its list holding the three pages: tool-open, tool-touch(explore),
   tool-mode(quiz), tool-use for each; nothing sent under automation.
 - Not done: no real phone, no screen reader pass, no independent review yet.
+
+## Review fixes (2026-12-19)
+Review: `docs/tools-v2-reviews/chem-lean1-review-2026-12-19.md` (BLOCK on must fixes 4 and 5).
+- Must fix 5, one rule for zero ions: both parts follow the AP drawing convention, `ApChemMath.particles.weakPairs`
+  (the nearest whole number of the real share, never zero). A weak acid picture shows mostly HA with at least one ion
+  pair, because a picture with no ions shows no acid behavior and one with many shows a strong acid. Explore's acetic
+  acid (1.3%, about 1 in 75) now draws 1 of 10, and the cause line reads "CH₃COOH: weak, Ka 1.8 × 10⁻⁵ → 1 in 75 ionize (1.3%): 1 pair drawn to show it" (the key above the beaker gives the counts); HF (7.9%) draws 1 of 10, close to
+  the real share. "?" (Acids) states the convention and that Test yourself uses it. The drill's filter
+  (`weakPairs(pct, N) !== 1`) drops a picture only when one pair in N would understate the share; its comment, the
+  validator's messages and needs-author `particles-explore` items 1 and 3 now describe that. The drill's no-ion
+  explanation gives the real percent and the convention.
+- Must fix 4: percent ionization prints to two significant figures (`pctText`: 0.0035%, 0.017%, 1.3%), and "about 1
+  in N" with commas (`oneIn`: 1 in 29,000). The validator fails any "0.0%". The data file's howItWorks no longer says
+  "a few percent".
+- Tests: `scripts/test/apchem-tool-review-fixes.test.mjs` (no 0.0% over 600 seeds and the real percent always printed;
+  the drill's keyed picture has `weakPairs` pairs; Explore calls the same function and never draws none).
+- 1440 (rule 12): in Dissolve and Acids the source (watch glass, or three larger bottles, 104 × 130) and the beaker
+  (up to 620 wide) are one group centred in the stage, and the molecules in the beaker may draw larger (scale cap 1.5).
+- Build the after box: after "Show the answer" the line and the finished card begin "The answer: …" (not "Right:");
+  at 640 px and narrower the Before and After boxes stack, each the card's width, so atoms and letters read.
+- Salts in water: the formula unit option reads "3 FeCl₃ formula units" with subscripts.
+- "?" sheet tab: "How each view works" (was "Atom tally & setup").
+- Depth counts as the review measured them (ions in water is 11 ions; acids 27 acid and concentration pairs) are left
+  as they are: the review called limiting reactant and equilibrium fine and asked for no change to the others.
+- Checks (2026-12-19, after these fixes): `node --test scripts/test/apchem-*.test.mjs` 115 pass (new
+  `apchem-tool-review-fixes.test.mjs`, 8 tests); content check 0 failing; `build-apchem`, `build-apcalc`, `build-apmacro
+  --check` clean; check-site OK; check-weight all 665 budgets in range; the three sweeps at 390 and 1440, light and dark,
+  0 failures (trends 828 checks, particles 952, titration 1425 and 1426 per width). Not done: the other eight widths.

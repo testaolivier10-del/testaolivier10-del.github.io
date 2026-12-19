@@ -7,7 +7,7 @@
    are equal; "left over" is named exactly when a reactant is left; every molecule sits inside its box; the cause line
    gives the counts. Dissolve (before, each salt dissolved): the key counts the separated ions drawn, in the formula's
    ratio once settled; every water molecule around a cation points its oxygen at it and around an anion its hydrogens.
-   Acids (none, each acid): the key counts the drawn molecules and ions; HCl all ten ionized, HF one, acetic acid none.
+   Acids (none, each acid): the key counts the drawn molecules and ions; HCl all ten ionized, HF one, acetic acid one (the AP convention: at least one pair, ApChemMath.particles.weakPairs).
    After the states: a real tap on a tray dish adds a molecule, a real drag of one into Before adds one, a tap on a
    molecule in Before takes it out, a tap on the crystal dissolves it, a tap on a bottle pours it, leaving for Test
    yourself mid animation leaves a settled picture, and "Build the after box" checks a box. */

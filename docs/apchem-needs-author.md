@@ -610,16 +610,34 @@ piston. Points for a person:
    bounded pool is acceptable.
 4. A problem code (`?seed=`) made before 2026-12-18 for the dips kind opens a different dips problem now (the rank form
    draws one more random number).
+5. (2026-12-19, review fix) Covalent radii switched from Pyykkö 2009 to Cordero 2008 (one set where O 66 > F 57 and
+   Ge 120 > As 119 pm; carbon's sp³ value, 76). Cordero has its own flat spots: Ge, Se and Br are all 120 pm, As 119
+   (so As → Se rises by 1 pm) and Te 138 < I 139. Explore's cause line calls those "exception: compare the data" and the
+   quiz never asks them (3% gap rule). Cl is 102 pm in the tool and 99 pm in the periodic trends notes (half the Cl₂
+   bond length); the notes, `frq-sulfide-chloride-ions` (Cl 99 vs S 103 pm) and one periodic-trends question ("186 to
+   99 pm") use the older values, which still show the same trend. Both are real covalent radii. Confirm the set, or
+   pick one set for the course content and the tool.
+6. (2026-12-19) Explore names these exceptions with a reason: Al/Ga radius, ionization energy and electronegativity
+   and Si/Ge electronegativity ("ten 3d electrons in its core … shield poorly, so Ga pulls harder"); Ca/Ga ionization
+   energy (new 4p subshell, like Be/B); Al/Ca ionization energy (Al's lone 3p electron is easier to remove). Confirm
+   the wording.
 
 ## particles-explore: drawn counts and the new practice kinds in Particle diagrams (open, 2026-12-18)
 
-1. Acids draws ten molecules at 0.10 M: HF ionizes 7.9% (one drawn), acetic acid 1.3% (none of the ten drawn; the cause
-   line says "about 1 in 75"). Confirm drawing zero ionized for acetic acid with that wording.
+1. (Changed 2026-12-19, review fix.) Acids draws ten molecules at 0.10 M and follows the AP drawing convention that
+   Test yourself uses: a weak acid shows mostly HA and at least one ion pair, so the picture shows that it ionizes
+   (`ApChemMath.particles.weakPairs`: the nearest whole number, but never zero). HF (7.9%) draws 1 of 10, which is
+   about right; acetic acid (1.3%, about 1 in 75) also draws 1 of 10, and the cause line and "?" say the drawing
+   exaggerates the share and give the real percent. Confirm the convention and the wording.
 2. Ion sizes in Dissolve follow ionic radii but no smaller than 13 px so the charge label fits (Al³⁺ is drawn larger
    than scale); "?" says not to scale. Only the four water molecules touching each ion are drawn.
-3. The acid practice now keeps a picture only when one ion pair in N particles does not overstate the weak acid's
-   percent ionization (N = 4, 6 or 8). Benzoic acid at 0.010 M (7.6%) appears only with N = 4 or 6 or 8 where 100/N is
-   larger. Check the eleven acids and their concentrations in `acid-strength`.
+3. (Reworded 2026-12-19 to describe the code.) The acid practice keys a weak acid as one ion pair in N particles
+   (N = 4, 6 or 8), the AP convention. For every weak acid here one pair in N overstates the real ionization (for
+   example 1 in 4 for 0.50 M HCN, 0.0035% ionized); the explanation gives the real percent to two significant figures
+   and says the picture only shows that the acid ionizes slightly. The generator drops a picture only when one pair
+   in N would understate the ionization (percent above 100/N, where two or more pairs would be closer); no acid and
+   concentration in `acid-strength` reaches that today (the validator checks it). Check the eleven acids and their
+   concentrations.
 4. New kind "Salts in water" (`salts-in-water`): FeCl₃ and AlCl₃ are drawn as simple ions although both hydrolyse; the
    question is only about the ratio of ions. Na₂S was left out (sulfide reacts with water almost completely).
 5. Problem codes (`?seed=`) made before 2026-12-18 for the ions in water and acid kinds open different problems of the

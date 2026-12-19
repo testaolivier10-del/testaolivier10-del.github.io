@@ -38,9 +38,10 @@ the exam's axis direction.
 - Spectrum: the atom at one schematic size (not a size comparison; "?" says so) with electrons coloured s, p, d; the
   spectrum on one fixed log axis for every element (0.3 to 2000 MJ/mol, decreasing to the right), a narrow peak per
   subshell, height in electrons (gridlines at 2, 6, 10), labels by subshell (staggered when close). Changing element:
-  "Na → Mg: 1 more proton → every peak moves left (1s 104 → 126)".
+  "Na → Mg: 1 more proton → every shared peak moves left (1s 104 → 126)"; N → O: "1 more proton: inner peaks move left →
+  2p moves right (1.40 → 1.31): O’s paired 2p electrons repel" (P → S and As → Se too; see the review fixes).
 - Cause lines (three pills, two rows at 360 px): "Cl: +6 protons, same shell → stronger pull → smaller: Na 186 → Cl
-  99 pm"; "K: 1 more shell → farther, weaker pull → larger: Li 152 → K 227 pm"; "O: two 2p electrons pair up → they
+  102 pm"; "K: 1 more shell → farther, weaker pull → larger: Li 152 → K 227 pm"; "O: two 2p electrons pair up → they
   repel → lower: N 1402 → O 1314 kJ/mol"; "Cl⁻: 1 more electron, same 17 protons → more repulsion → larger: Cl 99 → Cl⁻
   181 pm"; one atom: "Na: 11 protons, 10 core electrons → +1 pull on shell 3 → 186 pm"; a peak: "3d peak → 10
   electrons, 9.13 MJ/mol → shell 3". A diagonal pair says when both changes point one way, and otherwise "one change
@@ -69,7 +70,7 @@ asked as "why" or as "rank these three" with either neighbour (the rank form is 
 more dips; the review should weigh that.
 
 ## Accuracy
-Data: the tool's json (radii Pyykkö and metallic, NIST ionization energies, Pauling electronegativity, NIST
+Data: the tool's json (radii Cordero 2008 covalent and metallic, since the 2026-12-19 review fix, NIST ionization energies, Pauling electronegativity, NIST
 configurations, the course's PES values; sources in "?"). The pull estimate (Z − core) / r² is the course's "rough
 effective nuclear charge" over distance squared; "?" says it is an estimate and that the rings are a model. Open points:
 needs-author `trends-explore`.
@@ -97,3 +98,40 @@ needs-author `trends-explore`.
 - check-tool-use with a local, uncommitted copy of its list holding the three pages: tool-open, tool-touch(explore),
   tool-mode(quiz), tool-use for each; nothing sent under automation.
 - Not done: no real phone, no screen reader pass, no independent review yet.
+
+## Review fixes (2026-12-19)
+Review: `docs/tools-v2-reviews/chem-lean1-review-2026-12-19.md` (BLOCK). Every decision is a row in the owner log.
+- Must fix 1, the cause line against the data. Covalent radii are now Cordero 2008 (O 66 > F 57, Ge 120 > As 119 pm;
+  carbon's sp³ 76), one set, source in the json. The pair logic moved into `ApChemMath.trends.exploreCause` (pure, so
+  node runs it): the proton and shell reasoning is printed only when the values shown agree with what it predicts.
+  Otherwise the line names the exception and its reason: Al/Ga (radius, ionization energy, electronegativity) and
+  Si/Ge (electronegativity) "Ga: ten 3d electrons in its core → exception: d electrons shield poorly, so Ga pulls
+  harder"; Ca/Ga ionization energy "Ga: new 4p subshell → farther, shielded by 4s" (like Be/B); Al/Ca ionization
+  energy "exception: Al’s lone 3p electron is easier to remove"; Cordero's own flat spots (Ge, Se, Br all 120 pm, As
+  119, so As → Se rises 1 pm) "exception: compare the data". Equal values print "same: …", never larger or smaller.
+  `scripts/test/apchem-tool-review-fixes.test.mjs` runs all 2,976 ordered atom pairs × trend and every pair with an ion
+  and fails on any reasoning that predicts the wrong direction (my own enumeration found no exception beyond the
+  review's list except the Cordero flat spots and C/Se electronegativity 2.55 = 2.55, which prints "same").
+- Must fix 2, Spectrum: `ApChemMath.trends.specCompare` checks every shared peak; N/O, P/S and As/Se (either order) say
+  "inner peaks move left; 2p moves right: O’s paired 2p electrons repel" (or "N has no paired 2p electrons"). "?" says
+  the same. Tested for every pair.
+- Must fix 3: "?" says noble gases rarely form bonds (krypton and xenon form a few compounds with fluorine and oxygen),
+  so these bonded radius sets give them no comparable value. A new "?" section, "When the data break the rule", lists
+  the exceptions the cause line names.
+- Depth (should fix): DIPS gains Ca → Ga (590 → 579); the dips kind has four forms (why, rank three, rank four, and a
+  spectrum form for the paired electron dips: "O’s 2p peak sits to the right of N’s … Why?"): 15 → 33 distinct.
+  Compare spectra asks the 1s, 2p or 3s peak, whichever is a core peak of both atoms, of atoms up to eight apart: 42 →
+  150 distinct (unordered). The earlier counts counted both orders: real unordered counts are radius 93 (Cordero drops
+  six pairs the 3% gap rule now rejects), ionization energy 99, electronegativity 96, ions 44. The graph form (tap the
+  element that breaks the rise) was not built: it needs a new answer type. Old dips and compare problem codes open
+  different problems.
+- 1440 (rule 12): taller table cells fill the left half; the atoms' scale cap rose (K about 160 px radius, was 150) with
+  the two atoms at a quarter and three quarters of their area. One scale for every atom is kept, so K (227 pm) still
+  bounds the size; O (66) and F (57) now differ visibly.
+- 390, Kr's spectrum: a peak label now clears any taller neighbour's bell under it and steps up past every label it
+  would touch (the "2s" sat on the 2p peak).
+- "?" sheet tab: "How it works & data" (was "Element & table").
+- Checks (2026-12-19, after these fixes): `node --test scripts/test/apchem-*.test.mjs` 115 pass (new
+  `apchem-tool-review-fixes.test.mjs`, 8 tests); content check 0 failing; `build-apchem`, `build-apcalc`, `build-apmacro
+  --check` clean; check-site OK; check-weight all 665 budgets in range; the three sweeps at 390 and 1440, light and dark,
+  0 failures (trends 828 checks, particles 952, titration 1425 and 1426 per width). Not done: the other eight widths.

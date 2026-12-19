@@ -42,26 +42,14 @@
       var S = { tab: 'trends', key: 'r', sel: [11], ion: {}, peak: null, prevSpec: null, mode: 'explore' };
       function nobleR(e){ if(e.g !== 18) return null; var h = TABLE.filter(function(x){ return x.p === e.p && (e.p === 1 ? x.z === 1 : x.g === 17); })[0]; return h ? h.r : 50; }
       // what an atom (or its ion) holds, drawn: the shells' electron counts by subshell, and its radius in pm
-      function shellsOf(e, ion){
-        var conf = TR.parseConf(e.conf).map(function(x){ return [x[0], x[1]]; });
-        if(ion){
-          var q = ion.q;
-          if(q > 0){ for(var k = conf.length - 1; k >= 0 && q > 0; k--){ var n = +conf[k][0][0], maxn = Math.max.apply(null, conf.map(function(x){ return +x[0][0]; })); if(n !== maxn) continue; var take = Math.min(q, conf[k][1]); conf[k][1] -= take; q -= take; } conf = conf.filter(function(x){ return x[1] > 0; }); }
-          else { var last = conf[conf.length - 1], n0 = +last[0][0], pkey = n0 + 'p', pe = conf.filter(function(x){ return x[0] === pkey; })[0]; if(pe) pe[1] += -q; else conf.push([pkey, -q]); }
-        }
-        return conf;
-      }
+      function shellsOf(e, ion){ return TR.ionConf(e, ion); }
       function rOf(e, ion){ return ion ? ion.r : e.r != null ? e.r : nobleR(e); }
       function zeffOf(e, ion){ var conf = shellsOf(e, ion), N = Math.max.apply(null, conf.map(function(x){ return +x[0][0]; })), core = conf.reduce(function(c, x){ return c + (+x[0][0] < N ? x[1] : 0); }, 0); return { N: N, core: core, z: e.z - core, out: conf.reduce(function(c, x){ return c + (+x[0][0] === N ? x[1] : 0); }, 0) }; }
       function pullOf(e, ion){ var z = zeffOf(e, ion); return z.z / Math.pow(rOf(e, ion), 2); }
       var PULL = (function(){ var v = []; TABLE.forEach(function(e){ v.push(pullOf(e)); if(IONS[e.s]) v.push(pullOf(e, IONS[e.s])); }); return { lo: Math.log(Math.min.apply(null, v)), hi: Math.log(Math.max.apply(null, v)) }; })();
       var RMAXPM = Math.max.apply(null, TABLE.map(function(e){ return Math.max(rOf(e), IONS[e.s] ? IONS[e.s].r : 0); }));
-      function valOf(e, ion, key){ if(ion) return key === 'r' ? ion.r : null; if(key === 'en' && e.g === 18) return null; return e[key] != null ? e[key] : null; }
-      function valText(e, ion, key){
-        var v = valOf(e, ion, key);
-        if(v == null) return key === 'r' ? (e.g === 18 ? 'no bonded radius' : '') : key === 'en' ? 'no value' : (ion ? 'ion' : '');
-        return key === 'r' ? Math.round(v) + ' pm' : key === 'ie' ? Math.round(v) + ' kJ/mol' : v.toFixed(2);
-      }
+      function valOf(e, ion, key){ return TR.drawnValue(e, ion, key); }
+      function valText(e, ion, key){ return TR.valText(e, ion, key); }
       function nameOf(e, ion){ return ion ? ion.s : e.s; }
       function A(i){ return byZ[S.sel[i]]; }
       function ionOf(e){ return S.ion[e.z] && IONS[e.s] ? IONS[e.s] : null; }
@@ -105,7 +93,8 @@
         var pad = g.phone ? 8 : 16, dgap = g.phone ? 8 : 14, gap = g.phone ? 3 : 4;
         var tableMaxW = g.wide ? Math.min(W * 0.44, 600) : W - 2 * pad;
         g.cw = Math.floor(clamp((tableMaxW - dgap - gap * 7) / 8, 36, g.wide ? 66 : 60));
-        g.ch = Math.round(clamp(g.cw * 0.86, 36, g.wide ? 66 : 50));
+        // wide: taller cells where the stage has the height, so the table fills its half instead of floating in a band
+        g.ch = Math.round(g.wide ? clamp(Math.min(g.cw * 1.15, (H - 60) * 0.6 / 4), 36, 84) : clamp(g.cw * 0.86, 36, 50));
         g.gap = gap; g.dgap = dgap;
         g.tw = g.cw * 8 + gap * 7 + dgap;
         g.tx = g.wide ? pad + 6 : Math.round((W - g.tw) / 2);
@@ -121,12 +110,12 @@
         g.labH = g.f.big + g.f.lab * 2 + 34;     // the labels under an atom
         g.ionH = 40;                              // the ion button under them
         // the scale: the largest radius (K, 227 pm) fits a slot of half the area's width, and the height
-        g.Rmax = Math.floor(Math.min(aw / 4.4, (ah - g.labH - g.ionH - 18) / 2, g.wide ? 150 : 120));
+        g.Rmax = Math.floor(Math.min(aw / (g.wide ? 4.3 : 4.4), (ah - g.labH - g.ionH - 18) / 2, g.wide ? 180 : 120));
         // narrower screens: the scene ends under the atoms (no empty band), but keeps room for the spectrum tab
         if(!g.wide){ var need = Math.max(g.ay0 + 2 * g.Rmax + g.labH + g.ionH + 26, g.ay0 + 330); if(need < H){ H = g.H = need; g.ay1 = H - 10; ah = g.ay1 - g.ay0; } }
         g.k = g.Rmax / RMAXPM;
         g.acy = g.ay0 + Math.max(8, (ah - 2 * g.Rmax - g.labH - g.ionH) / 2) + g.Rmax;
-        g.slots = { one: [(g.ax0 + g.ax1) / 2], two: [g.ax0 + aw * 0.27, g.ax0 + aw * 0.73] };
+        g.slots = { one: [(g.ax0 + g.ax1) / 2], two: g.wide ? [g.ax0 + aw * 0.25, g.ax0 + aw * 0.75] : [g.ax0 + aw * 0.27, g.ax0 + aw * 0.73] };
         // the spectrum tab: the atom small at the left/top, the spectrum beside or under it
         if(g.wide){ g.sR = Math.min(ah * 0.3, aw * 0.22); g.scx = g.ax0 + g.sR + 10; g.scy = g.ay0 + 10 + g.sR; g.px0 = g.ax0 + 54; g.px1 = g.ax1 - 14; g.py0 = g.scy + g.sR + g.labH * 0.55 + 34; g.py1 = g.ay1 - 44; }
         else { g.sR = Math.min(ah * 0.15, aw * 0.18, 64); g.scx = g.ax0 + 10 + g.sR; g.scy = g.ay0 + 6 + g.sR; g.px0 = g.ax0 + 44; g.px1 = g.ax1 - 12; g.py0 = g.scy + g.sR + 40; g.py1 = g.ay1 - 42; }
@@ -326,10 +315,15 @@
         // labels above their peaks; when two are closer than a label, the later one sits a row higher
         var rowY = [];
         labs.forEach(function(lb, i){
-          var w = measure(lb.t, g.f.lab, 800) + 6, ly1 = lb.y - 8, prev = labs[i - 1];
-          if(prev && Math.abs(prev.x - lb.x) < (w + prev.w) / 2 + 4 && Math.abs(prev.ly - ly1) < g.f.lab + 6) ly1 = Math.min(ly1, prev.ly - g.f.lab - 6);
-          lb.w = w; lb.ly = Math.max(g.py0 + g.f.lab + 2, ly1);
-          if(prev && Math.abs(prev.x - lb.x) < (w + prev.w) / 2 + 4 && Math.abs(prev.ly - lb.ly) < g.f.lab + 6) lb.ly = prev.ly + g.f.lab + 6 <= lb.y - 6 ? prev.ly + g.f.lab + 6 : prev.ly - g.f.lab - 6;
+          // above its own peak and above any taller neighbor whose bell reaches under the label (Kr's 2s beside 2p at 390)
+          var w = measure(lb.t, g.f.lab, 800) + 6, bwL = Math.max(3, Math.min(9, (g.px1 - g.px0) / 70)) * 1.7, topY = labs.reduce(function(m, q){ return Math.abs(q.x - lb.x) < w / 2 + bwL ? Math.min(m, q.y) : m; }, lb.y), ly1 = topY - 8, prev = labs[i - 1];
+          // then up, a row at a time, past every label already placed that it would touch
+          lb.w = w; void prev;
+          for(var guard = 0; guard < 6; guard++){
+            var hit = labs.slice(0, i).filter(function(q){ return Math.abs(q.x - lb.x) < (w + q.w) / 2 + 4 && Math.abs(q.ly - ly1) < g.f.lab + 12; })[0];
+            if(!hit) break; ly1 = hit.ly - g.f.lab - 12;
+          }
+          lb.ly = Math.max(g.py0 + g.f.lab + 2, ly1);
           h.push('<text class="pt2-peakl is-' + lb.sub + (S.peak === lb.t ? ' is-lit' : '') + '" x="' + lb.x.toFixed(1) + '" y="' + lb.ly.toFixed(1) + '" text-anchor="middle" font-size="' + g.f.lab + '">' + lb.t + '</text>');
           void rowY;
         });
@@ -393,11 +387,7 @@
             var where = i === 0 ? 'closest to the nucleus, hardest to remove' : i === pk.length - 1 ? 'outermost, easiest to remove' : 'shell ' + p[0][0];
             return [{ t: p[0] + ' peak', role: 'sub' }, { t: p[2] + ' electron' + (p[2] === 1 ? '' : 's') + ', ' + p[1] + ' MJ/mol', role: 'ink' }, { t: where, role: 'pull' }];
           }
-          if(S.prevSpec != null && byZ[S.prevSpec]){
-            var a = byZ[S.prevSpec], d = e.z - a.z, more = d > 0;
-            return [{ t: a.s + ' → ' + e.s, role: 'ink' }, { t: Math.abs(d) + ' ' + (more ? 'more' : 'fewer') + ' proton' + (Math.abs(d) === 1 ? '' : 's'), role: 'prot' },
-              { t: 'every peak moves ' + (more ? 'left' : 'right') + ' (1s ' + a.pes[0][1] + ' → ' + e.pes[0][1] + ')', role: 'pull' }];
-          }
+          if(S.prevSpec != null && byZ[S.prevSpec]) return TR.specCompare(byZ[S.prevSpec], e);
           var tot = pk.reduce(function(s, q){ return s + q[2]; }, 0);
           return [{ t: e.s + ': ' + pk.length + ' peak' + (pk.length === 1 ? '' : 's'), role: 'ink' }, { t: TR.parseConf(e.conf).map(function(x){ return x[0] + sup(x[1]); }).join(' '), role: 'sub' }, { t: tot + ' electrons', role: 'ink' }];
         }
@@ -406,25 +396,8 @@
           var z0 = zeffOf(a0, i0), v0 = valText(a0, i0, key);
           return [{ t: nameOf(a0, i0) + ': ' + a0.z + ' protons, ' + z0.core + ' core electrons', role: 'prot' }, { t: '+' + z0.z + ' pull on shell ' + z0.N, role: 'pull' }].concat(v0 ? [{ t: v0, role: 'val' }] : []);
         }
-        var a = A(0), b = A(1), ia = ionOf(a), ib = ionOf(b), nb = nameOf(b, ib);
-        var va = valOf(a, ia, key), vb = valOf(b, ib, key), word = key === 'r' ? (vb > va ? 'larger' : 'smaller') : (vb > va ? 'higher' : 'lower');
-        var res = va != null && vb != null ? { t: word + ': ' + nameOf(a, ia) + ' ' + valText(a, ia, key).replace(/ .*/, '') + ' → ' + nb + ' ' + valText(b, ib, key), role: 'val' }
-          : { t: (key === 'r' ? 'no bonded radius for ' : 'no value for ') + (va == null ? nameOf(a, ia) : nb), role: 'val' };
-        var za = zeffOf(a, ia), zb = zeffOf(b, ib), ea = a.z - (ia ? ia.q : 0), eb = b.z - (ib ? ib.q : 0), dp = b.z - a.z;
-        var prot = function(d){ return (d > 0 ? '+' : '−') + Math.abs(d) + ' proton' + (Math.abs(d) === 1 ? '' : 's'); };
-        if(a.z === b.z){ var de = eb - ea; return [{ t: nb + ': ' + Math.abs(de) + ' ' + (de > 0 ? 'more' : 'fewer') + ' electron' + (Math.abs(de) === 1 ? '' : 's') + ', same ' + a.z + ' protons', role: 'prot' }, { t: de > 0 ? 'more repulsion' : zb.N < za.N ? 'outer shell gone' : 'less repulsion', role: 'pull' }, res]; }
-        if(ea === eb) return [{ t: nb + ': ' + prot(dp) + ', same e⁻', role: 'prot' }, { t: dp > 0 ? 'stronger pull' : 'weaker pull', role: 'pull' }, res];
-        if(ia || ib) return [{ t: nb + ': ' + (zb.N === za.N ? 'same shells, ' + prot(dp) : zb.N > za.N ? 'more shells' : 'fewer shells'), role: 'prot' }, { t: 'compare the data', role: 'pull' }, res];
-        var lo = a.z < b.z ? a : b, hi2 = lo === a ? b : a;
-        if(key === 'ie' && DIPS.indexOf(lo.z + '-' + hi2.z) > -1){
-          var pB = hi2.g === 13;
-          return [{ t: pB ? hi2.s + ': new ' + hi2.p + 'p subshell' : hi2.s + ': two ' + hi2.p + 'p electrons pair up', role: 'sub' }, { t: pB ? 'farther, shielded by ' + hi2.p + 's' : 'they repel', role: 'pull' }, res];
-        }
-        if(a.p === b.p) return [{ t: nb + ': ' + prot(dp) + ', same shell', role: 'prot' }, { t: dp > 0 ? 'stronger pull' : 'weaker pull', role: 'pull' }, res];
-        if(a.g === b.g){ var up = b.p > a.p, ds = Math.abs(b.p - a.p); return [{ t: nb + ': ' + ds + ' ' + (up ? 'more' : 'fewer') + ' shell' + (ds === 1 ? '' : 's'), role: 'shell' }, { t: up ? 'farther, weaker pull' : 'closer, stronger pull', role: 'pull' }, res]; }
-        // different period and group: both changes the same way, or the data decide
-        var downB = b.p > a.p, rightB = COLS.indexOf(b.g) > COLS.indexOf(a.g), same = downB !== rightB;
-        return [{ t: nb + ': ' + (same ? (downB ? 'more shells, farther left' : 'fewer shells, farther right') : 'one change each way'), role: 'shell' }, { t: same ? (downB ? 'weaker pull' : 'stronger pull') : 'compare the data', role: 'pull' }, res];
+        // two drawn atoms: the reasoning only when the data shown agree with it, else the exception (chem-tool-math.js)
+        return TR.exploreCause(A(0), A(1), key, ionOf(A(0)), ionOf(A(1)));
       }
       function paintCause(){ cause.set(causeParts()); live.textContent = cause.text(); }
       function describe(){
@@ -465,11 +438,12 @@
         }).join('');
         var ions = (data.ions || []).map(function(x){ return x.s + ' ' + x.r + ' pm'; }).join(', ');
         ref.innerHTML = '<p class="pt2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use it, step by step.</p>' +
-          '<h3 class="ls-title-l">The atoms</h3><p>Each atom is drawn to one scale: its cloud\'s radius is the element\'s atomic radius (metallic for metals, single-bond covalent for nonmetals; the two kinds differ, so a step from a metal to a nonmetal partly reflects the kind of radius). Shells are rings and electrons are dots on them (outer electrons bright, core electrons gray). This is a model: real electrons are not on circles, and the inner rings are not to scale. Noble gases form no bonds, so they have no bonded radius to compare; they are drawn at their period\'s halogen size with no edge.</p>' +
+          '<h3 class="ls-title-l">The atoms</h3><p>Each atom is drawn to one scale: its cloud\'s radius is the element\'s atomic radius (metallic for metals, single-bond covalent for nonmetals; the two kinds differ, so a step from a metal to a nonmetal partly reflects the kind of radius). Shells are rings and electrons are dots on them (outer electrons bright, core electrons gray). This is a model: real electrons are not on circles, and the inner rings are not to scale. Noble gases rarely form bonds (krypton and xenon form a few compounds with fluorine and oxygen), so these bonded radius sets give them no comparable value; they are drawn at their period\'s halogen size with no edge.</p>' +
+          '<h3 class="ls-title-l">When the data break the rule</h3><p>The cause line gives the proton and shell reasoning only when the numbers on screen agree with it. When they do not, it names the exception: a new p subshell or a paired p electron (the ionization energy dips, Ca to Ga too), the ten 3d electrons that Ga and Ge carry inside (they shield poorly, so Ga is a little smaller than Al with a slightly higher ionization energy, and Ga and Ge are more electronegative than Al and Si), or simply "compare the data" when two values are equal or nearly so (the covalent radii of Ge, As, Se and Br are all 119 to 120 pm in this data set).</p>' +
           '<h3 class="ls-title-l">The pull arrow</h3><p>By Coulomb\'s law the force on an outer electron grows with the charge pulling on it and falls with the square of the distance. The arrow\'s width follows a simple estimate: the protons minus the core electrons (the charge an outer electron feels), divided by the radius squared. Across a period the protons grow and the core stays the same, so the pull grows and the atom shrinks; down a group a whole shell is added, so the outer electrons sit farther out and the pull weakens.</p>' +
           '<h3 class="ls-title-l">Ionization energy dips</h3><p>The first ionization energy rises across a period with two kinds of exception. Group 13 (B, Al, Ga): the electron removed is the first in a new p subshell, a little farther out and shielded by the s electrons. Group 16 (O, S, Se): two p electrons share an orbital, and their repulsion makes one easier to remove. Tap Be then B, or N then O, with Ionization energy chosen: the electron is ringed.</p>' +
           '<h3 class="ls-title-l">Ions</h3><p>A cation loses its outer electrons; for these main group ions that empties the outer shell, so the ion is much smaller. An anion gains electrons with the same protons, so the electrons repel more and the ion is larger. Ionic radii (six-coordinate): ' + esc(ions) + '. Compare an ion with its own atom; an ionic radius and an atomic radius are measured in different ways.</p>' +
-          '<h3 class="ls-title-l">Photoelectron spectra</h3><p>Each peak is one subshell. Its height is how many electrons it holds; its position is the energy needed to remove one (the binding energy). The axis is a log scale and decreases to the right, as the exam draws it, so the inner electrons sit at the left and the outermost at the right. More protons pull every electron harder, so from one element to the next every peak moves left. Tap a peak to light its electrons. On this tab every atom is drawn the same size: it shows the shells, not a size comparison (the Trends tab does that).</p>' +
+          '<h3 class="ls-title-l">Photoelectron spectra</h3><p>Each peak is one subshell. Its height is how many electrons it holds; its position is the energy needed to remove one (the binding energy). The axis is a log scale and decreases to the right, as the exam draws it, so the inner electrons sit at the left and the outermost at the right. More protons pull every electron harder, so from one element to the next the peaks move left. One exception shows on these spectra: from N to O (and P to S, As to Se) the outer p peak moves a little right, because the new p electron pairs up in an orbital and the paired electrons repel (the same ionization energy dip); the inner peaks still move left. Tap a peak to light its electrons. On this tab every atom is drawn the same size: it shows the shells, not a size comparison (the Trends tab does that).</p>' +
           '<h3 class="ls-title-l">The data</h3><p>The table colors only the main groups of periods 1 to 4 (the elements the spectra cover); the transition metals are not shown (the thin rule between Ca and Ga marks where they would be). Every main group element through period 6, with electron affinity:</p><div class="table-wrap" tabindex="0" role="region" aria-label="Main group data"><table class="chem-data pt2-tbl"><caption>Main group elements, periods 1 to 6</caption><thead><tr><th scope="col">Symbol</th><th scope="col">Element</th><th scope="col">Radius (pm)</th><th scope="col">First IE (kJ/mol)</th><th scope="col">Electronegativity</th><th scope="col">Electron affinity (kJ/mol)</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
           '<p class="bt-small">' + Object.keys(data.sources || {}).map(function(k){ return esc(data.sources[k]); }).join(' ') + '</p>' +
           '<div class="pt2-now"></div>' +

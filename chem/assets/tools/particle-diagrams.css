@@ -79,3 +79,9 @@
 .pd2-bstage{padding:4px 0;} .pd2-bdock{display:grid;gap:10px;} .pd2-bbtns{display:flex;gap:8px;flex-wrap:wrap;}
 .pd2-ref .pd2-howref{margin:0 0 6px;}
 .ls-pick.pd2-off{display:none !important;}
+/* Build the after box on a phone: the two boxes one above the other, each the card's width, so the atoms and their
+   letters are large enough to read (side by side they were about 170 px wide; review fix 2026-12-19). */
+@media (max-width:640px){
+  .pd2-bcard .pb-boxes{grid-template-columns:minmax(0,1fr);gap:8px;}
+  .pd2-bcard .pb-fig svg{max-width:440px;margin:0 auto;}
+}

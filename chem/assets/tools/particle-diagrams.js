@@ -9,7 +9,8 @@
    the drawn atoms. "Dissolve": drag (or tap) a crystal into a beaker of water; its ions come away one by one, each
    wrapped by water molecules turned the right way (oxygen to a cation, hydrogens to an anion), in the formula's ratio.
    "Acids": tap a bottle (HCl, HF, acetic acid, 0.10 M) and ten molecules go into the water; each that ionizes hands its
-   H⁺ to the water molecule beside it (all ten for HCl, one for HF, none of these ten for acetic acid).
+   H⁺ to the water molecule beside it (all ten for HCl, one for HF and, by the AP convention Test yourself also uses, one for acetic acid, whose real
+   share is about 1 in 75: the cause line says the drawing exaggerates).
    Every count and word is read from what is drawn; result words wait for the picture. Reduced motion: cross fades.
    TEST YOURSELF: "Build the after box" (the old Build it, same grading) and "Pick the picture" (the drill: ions in water,
    salts in water, limiting reactant, equilibrium counts, acid strength; ids "particle-diagrams:<context>:<step>",
@@ -68,7 +69,7 @@
       data.contexts.forEach(function(c){ CT[c.id] = c; });
       var RX = CT['limiting-reactant'].reactions.map(function(r, i){ var re = r.species.filter(function(x){ return x.nu < 0; }), pr = r.species.filter(function(x){ return x.nu > 0; }); return { i: i, eq: r.equation, re: re, pr: pr, label: re.map(function(x){ return (-x.nu > 1 ? -x.nu + ' ' : '') + MNAME[x.k]; }).join(' + ') }; });
       var SALTS = EX.salts.map(function(x){ var s = CT['salts-in-water'].salts.filter(function(y){ return y.formula === x.formula; })[0]; return Object.assign({}, s, { units: x.units }); });
-      var ACIDS = EX.acids.map(function(x){ var a = CT['acid-strength'].acids.filter(function(y){ return y.formula === x.formula; })[0]; var pct = a.strong ? 100 : M.weakAcid(EX.acidC, a.Ka).percent; return Object.assign({}, a, ACID[x.formula], { short: x.short, pct: pct, n: Math.round(EX.acidN * pct / 100) }); });
+      var ACIDS = EX.acids.map(function(x){ var a = CT['acid-strength'].acids.filter(function(y){ return y.formula === x.formula; })[0]; var pct = a.strong ? 100 : M.weakAcid(EX.acidC, a.Ka).percent; return Object.assign({}, a, ACID[x.formula], { short: x.short, pct: pct, n: a.strong ? EX.acidN : M.particles.weakPairs(pct, EX.acidN), over: !a.strong && Math.round(EX.acidN * pct / 100) === 0 }); });   // the AP convention, as Test yourself: at least one pair
       var S = { tab: 'react', rx: 0, before: {}, salt: 0, dissolved: false, acid: null, mode: 'explore' };
       function R(){ return RX[S.rx]; }
       R().re.forEach(function(x){ S.before[x.k] = 0; });
@@ -126,7 +127,7 @@
         g.slots = [];
         for(var r0 = 0; r0 < GR; r0++) for(var c0 = 0; c0 < GC; c0++){ var jx = (((c0 * 7 + r0 * 3) % 5) - 2) * 0.06, jy = (((c0 * 3 + r0 * 5) % 5) - 2) * 0.07; g.slots.push([8 + sw * (c0 + 0.5 + jx), 8 + sh * (r0 + 0.5 + jy)]); }
         // Dissolve and Acids: a beaker; the crystal on a watch glass (or the bottles) beside or above it
-        var bkW = g.wide ? Math.min(W * 0.52, 560) : W - 2 * pad - (g.phone ? 0 : 0);
+        var bkW = g.wide ? Math.min(W * 0.5, 620) : W - 2 * pad - (g.phone ? 0 : 0);
         var topRoom = g.wide ? 0 : (g.phone ? 136 : 146);
         g.bk = { w: bkW, h: Math.min(g.benchY - 30 - topRoom - (g.f.tally + 16), bkW * 0.78) };
         if(!g.wide && S.tab !== 'react'){
@@ -136,7 +137,13 @@
           if(need < H){ H = g.H = need; g.benchY = H - (g.phone ? 26 : 40); }
           g.bk.h = bh;
         }
-        g.bk.x = g.wide ? W - pad - bkW - 10 : (W - bkW) / 2; g.bk.y = g.benchY - g.bk.h;
+        // wide: the source (watch glass or the three bottles) and the beaker as one group, centred, so no half of the
+        // stage is a bare wall (review fix 2026-12-19, rule 12)
+        g.bot = g.wide ? { w: 104, gap: 30, h: 130 } : { w: g.phone ? 64 : 80, gap: g.phone ? 14 : 26, h: g.phone ? 88 : 100 };
+        g.wgW = g.wide ? 230 : 130;
+        if(g.wide){ var srcW = S.tab === 'acids' ? 3 * g.bot.w + 2 * g.bot.gap : g.wgW, gapS = 70; g.srcX = Math.max(pad, (W - (srcW + gapS + bkW)) / 2); g.bk.x = g.srcX + srcW + gapS; }
+        else g.bk.x = (W - bkW) / 2;
+        g.bk.y = g.benchY - g.bk.h;
         g.shelfY = g.wide ? g.benchY : g.bk.y - g.f.tally - 22;
         g.keyY = g.bk.y - 10;
         return g;
@@ -169,12 +176,12 @@
           var bk = g.bk;
           if(S.tab === 'dissolve'){
             // the watch glass with the crystal
-            var wx = g.wide ? Math.max(30, bk.x - 210) : 16, ww = g.wide ? 170 : 130, wy = g.wide ? g.benchY - 10 : g.shelfY - 6;
+            var wx = g.wide ? g.srcX : 16, ww = g.wgW, wy = g.wide ? g.benchY - 10 : g.shelfY - 6;
             g.wg = { x: wx, y: wy, w: ww };
             if(!g.wide) h.push('<rect class="pd2-shelf" x="6" y="' + (g.shelfY) + '" width="' + (ww + 30) + '" height="8" rx="3"/>');
             h.push('<path class="pd2-watch" d="M' + wx + ' ' + (wy - 10) + 'Q' + (wx + ww / 2) + ' ' + (wy + 8) + ' ' + (wx + ww) + ' ' + (wy - 10) + '"/>');
           } else {
-            g.bottles = ACIDS.map(function(a, i){ var bw2 = g.phone ? 64 : 80, gap = g.phone ? 14 : 26, x0 = g.wide ? Math.max(24, bk.x - (bw2 + gap) * 3 - 10) : (g.W - (bw2 * 3 + gap * 2)) / 2; return { x: x0 + i * (bw2 + gap), w: bw2, y: g.wide ? g.benchY : g.shelfY, h: g.phone ? 88 : 100 }; });
+            g.bottles = ACIDS.map(function(a, i){ var bw2 = g.bot.w, gap = g.bot.gap, x0 = g.wide ? g.srcX : (g.W - (bw2 * 3 + gap * 2)) / 2; return { x: x0 + i * (bw2 + gap), w: bw2, y: g.wide ? g.benchY : g.shelfY, h: g.bot.h }; });
             if(!g.wide) h.push('<rect class="pd2-shelf" x="6" y="' + g.shelfY + '" width="' + (g.W - 12) + '" height="8" rx="3"/>');
           }
           h.push('<ellipse class="pd2-shadow" cx="' + (bk.x + bk.w / 2) + '" cy="' + (g.benchY - 1) + '" rx="' + (bk.w * 0.52) + '" ry="5"/>');
@@ -427,7 +434,7 @@
         var sl = bkSlots(EX.acidN), s = G.phone ? 0.62 : 0.72, h = [];
         G.wslots = sl.pts.map(function(p){ return [p[0] + sl.cw * 0.2, p[1] + 2]; });
         G.aslots = sl.pts.map(function(p){ return [p[0] - sl.cw * 0.18, p[1] - 2]; });
-        G.ms = Math.min(G.phone ? 0.95 : 1.15, sl.cw * 0.4 / 26, sl.ch * 0.5 / 22);
+        G.ms = Math.min(G.phone ? 0.95 : G.wide ? 1.5 : 1.15, sl.cw * 0.4 / 26, sl.ch * 0.5 / 22);
         G.wslots.forEach(function(p, i){ h.push('<g class="pd2-fw" data-i="' + i + '" transform="translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')">' + molSvg('H2O', G.ms, 0.3) + '</g>'); });
         L.free.innerHTML = h.join('');
       }
@@ -504,9 +511,12 @@
         if(S.acid == null) return [{ t: 'tap a bottle', role: 'ink' }, { t: 'ten molecules go in', role: 'ink' }];
         var A0 = ACIDS[S.acid], m = drawnAcid();
         if(W2.anims.length) return [{ t: '10 ' + MNAME[A0.m] + ' in water', role: 'ink' }, { t: 'mixing', role: 'ink' }];
-        var kaT = A0.strong ? 'strong acid' : 'weak acid, Ka ' + kaText(A0.Ka);
-        var frac = A0.strong ? 'all ionize' : 'about 1 in ' + Math.round(100 / A0.pct) + ' ionize';
-        return [{ t: MNAME[A0.m] + ': ' + kaT, role: A0.strong ? 'h3o' : 'acid' }, { t: frac, role: 'ink' }, { t: m.h3o ? m.h3o + ' H₃O⁺ + ' + m.an + ' ' + MNAME[A0.a] + (m.acid ? ', ' + m.acid + ' ' + MNAME[A0.m] : '') : 'none of these ' + m.acid, role: 'h3o' }];
+        var kaT = A0.strong ? 'strong acid' : 'weak, Ka ' + kaText(A0.Ka);
+        var frac = A0.strong ? 'all ionize' : '1 in ' + M.particles.oneIn(A0.pct) + ' ionize (' + M.particles.pctText(A0.pct) + '%)';
+        var drawn = m.h3o + ' H₃O⁺ + ' + m.an + ' ' + MNAME[A0.a] + (m.acid ? ', ' + m.acid + ' ' + MNAME[A0.m] : '');
+        // the AP convention: a weak acid shows at least one pair; when that is more than the real share, say so
+        if(A0.over) return [{ t: MNAME[A0.m] + ': ' + kaT, role: 'acid' }, { t: '1 in ' + M.particles.oneIn(A0.pct) + ' ionize (' + M.particles.pctText(A0.pct) + '%): ' + m.h3o + ' pair drawn to show it', role: 'h3o' }];
+        return [{ t: MNAME[A0.m] + ': ' + kaT, role: A0.strong ? 'h3o' : 'acid' }, { t: frac, role: 'ink' }, { t: drawn, role: 'h3o' }];
       }
       function kaText(k){ var e = Math.floor(Math.log10(k)), m = k / Math.pow(10, e); return (Math.round(m * 10) / 10).toFixed(1) + ' × 10' + String(e).replace('-', '⁻').replace(/\d/g, function(d){ return '⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt(+d); }); }
       var takeT = 0;
@@ -607,7 +617,7 @@
       ref.innerHTML = '<p class="pd2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use it, step by step.</p>' +
         '<h3 class="ls-title-l">React</h3><p>Each molecule is drawn with its atoms (H white, O red, N blue, C gray, Cl green). The reaction runs to completion: it uses the reactants in the ratio of the coefficients until one runs out (the limiting reactant); the other is left over. The atoms of the Before box fly into the After box and regroup into product molecules, so the atom tallies under the two boxes always match: atoms are conserved, only the partners change.</p>' +
         '<h3 class="ls-title-l">Dissolve</h3><p>An ionic solid is a lattice of ions. In water the ions come apart (a strong electrolyte), each surrounded by water molecules: the partly negative oxygen end of water turns to a cation, the partly positive hydrogen ends to an anion (ion-dipole attraction). The ions stay in the formula\'s ratio, so the charges balance (1 Na⁺ for 1 Cl⁻, 1 Ca²⁺ for 2 Cl⁻, 1 Al³⁺ for 3 Cl⁻). No formula units or neutral atoms remain. Only the water molecules touching each ion are drawn; the sizes are not to scale.</p>' +
-        '<h3 class="ls-title-l">Acids</h3><p>Ten acid molecules go into the water; the water drawn is one molecule beside each (real water is far more). A strong acid (HCl) gives every proton to water: HCl + H₂O → H₃O⁺ + Cl⁻, all ten. A weak acid sets up an equilibrium and stays mostly molecules: at 0.10 M about ' + ACIDS.filter(function(a){ return !a.strong; }).map(function(a){ return '1 in ' + Math.round(100 / a.pct) + ' ' + MNAME[a.m] + ' molecules ionize (' + a.pct.toFixed(1) + '%, K<sub>a</sub> = ' + kaText(a.Ka) + ')'; }).join(' and ') + ', so ten molecules show ' + ACIDS.filter(function(a){ return !a.strong; }).map(function(a){ return a.n + ' ionized for ' + MNAME[a.m]; }).join(' and ') + ' (the nearest whole number).</p>' +
+        '<h3 class="ls-title-l">Acids</h3><p>Ten acid molecules go into the water; the water drawn is one molecule beside each (real water is far more). A strong acid (HCl) gives every proton to water: HCl + H₂O → H₃O⁺ + Cl⁻, all ten. A weak acid sets up an equilibrium and stays mostly molecules: at 0.10 M about ' + ACIDS.filter(function(a){ return !a.strong; }).map(function(a){ return '1 in ' + M.particles.oneIn(a.pct) + ' ' + MNAME[a.m] + ' molecules ionize (' + M.particles.pctText(a.pct) + '%, K<sub>a</sub> = ' + kaText(a.Ka) + ')'; }).join(' and ') + '. A weak acid is drawn as the AP exam draws it, mostly molecules with at least one ion pair, so the picture shows that it ionizes (a picture with no ions shows no acid behavior; one with many ions shows a strong acid). Ten molecules show ' + ACIDS.filter(function(a){ return !a.strong; }).map(function(a){ return a.n + ' ionized for ' + MNAME[a.m] + (a.over ? ' (the drawing exaggerates: the real share rounds to none of ten)' : ' (the nearest whole number)'); }).join(' and ') + '. Test yourself uses the same rule.</p>' +
         '<h3 class="ls-title-l">Test yourself</h3><p>Build the after box: fill the After box for a reaction run to completion or for an equilibrium mixture, and check it. Pick the picture: choose the particle picture that represents ions in water, a salt dissolved, a limiting reactant, an equilibrium mixture or an acid.</p>' +
         (data.howItWorks ? '<h3 class="ls-title-l">' + esc(data.howItWorksTitle || 'How Test yourself checks') + '</h3>' + T.wrapTables(data.howItWorks) : '') +
         '<p class="bt-small">Notes: <a href="../notes/reaction-representations.html">Representations of reactions</a></p>';
@@ -780,7 +790,7 @@
           : 'Atoms balance, but Q = ' + M.fmt(q, 3) + ' is ' + (q < p.extra.K ? 'below' : 'above') + ' K = ' + M.fmt(p.extra.K, 3) + ': ' + (q < p.extra.K ? 'let more A₂ and B₂ react (each event turns one A₂ and one B₂ into 2 AB).' : 'undo some reaction events (each turns 2 AB back into one A₂ and one B₂).');
       }
       fb('<span class="chem-mark no">Not yet</span> ' + msg + ' <button type="button" class="ls-btn pb-show">Show the answer</button>');
-      $('.pb-show').addEventListener('click', function(){ keys.forEach(function(k){ mine[k] = right[k] || 0; }); draw(); fb('<span class="chem-mark no">Shown</span> ' + p.why[0]); finish(false, p.why[0].replace(/<[^>]+>/g, '')); });
+      $('.pb-show').addEventListener('click', function(){ keys.forEach(function(k){ mine[k] = right[k] || 0; }); draw(); var sh = 'The answer: ' + p.why[0].replace(/^Right:\s*/, ''); fb('<span class="chem-mark no">Shown</span> ' + sh); finish(false, sh.replace(/<[^>]+>/g, '')); });
     }
     function task(){ return { kicker: 'Test yourself', title: 'Build the after box: ' + TITLE[p.type].toLowerCase(), todo: 'Add particles to your After box with the buttons below, then Check my box.' }; }
     fresh();

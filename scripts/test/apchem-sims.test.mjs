@@ -30,8 +30,11 @@ test('trends: configurations, core electrons and the rough effective nuclear cha
 });
 
 test('trends: the data agree with the textbook trends and the famous exceptions', () => {
-  // Period 3 values the course's notes use (decision: one source of truth).
-  assert.deepEqual(['Na', 'Mg', 'Al', 'P', 'S', 'Cl'].map(s => el(s).r), [186, 160, 143, 111, 103, 99]);
+  // Period 3: the metals as the course's notes; the nonmetals are Cordero 2008 since the 2026-12-19 review fix (O > F
+  // and Ge > As in one set). The notes, one FRQ and one question still say Cl 99 and S 103 pm (Pyykkö, half the Cl₂
+  // bond): both are real covalent radii, open in needs-author `trends-explore` 5.
+  assert.deepEqual(['Na', 'Mg', 'Al', 'P', 'S', 'Cl'].map(s => el(s).r), [186, 160, 143, 107, 105, 102]);
+  assert.ok(el('O').r > el('F').r && el('Ge').r > el('As').r, 'one covalent set that keeps the period trend');
   assert.deepEqual(['Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl'].map(s => el(s).ie), [496, 738, 578, 787, 1012, 1000, 1251]);
   assert.ok(el('Be').ie > el('B').ie && el('N').ie > el('O').ie && el('Mg').ie > el('Al').ie && el('P').ie > el('S').ie, 'the four dips');
   assert.ok(el('Cl').ea > el('F').ea, 'chlorine releases more than fluorine');

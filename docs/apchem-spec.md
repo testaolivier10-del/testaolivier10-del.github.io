@@ -327,7 +327,7 @@ Chemistry science gets an independent accuracy check, as A&P and ochem do.
      Test yourself: seven seeded kinds (radius, IE, IE dips, electronegativity, ions, identify from a spectrum, compare
      two spectra), each predict-then-explain with the explanation that earns the point.
    - **Data, with sources in the file's `sources` field** (`chem/data/tools/periodic-trends-pes.json`): radii are
-     metallic for metals (p-block metals from Teatum et al. 1968) and Pyykkö single-bond covalent for nonmetals and metalloids (period 3 matches the notes: 186 … 99 pm); first
+     metallic for metals (p-block metals from Teatum et al. 1968) and Cordero 2008 single-bond covalent for nonmetals and metalloids (since 2026-12-19, replacing Pyykkö 2009, whose O 63 < F 64 pm broke the trend; Cl is now 102 pm against the notes' 99 pm, half the Cl₂ bond: both are real covalent radii, see needs-author `trends-explore` item 5); first
      IEs from NIST ASD; Pauling EN as the site's periodic table popup; electron affinities from the Wikipedia data page
      (Andersen 2004, Rienstra-Kiracofe 2002, CRC), no value where the anion is not stable; ionic radii Shannon 1976. PES:
      H to Ca the free-atom table used in teaching materials (agrees with Carlson 1976/Lotz 1970 and matches the notes'

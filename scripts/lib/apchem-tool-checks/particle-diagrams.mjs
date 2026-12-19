@@ -7,9 +7,12 @@
      distractor conserves atoms with the right products;
    - equilibrium: the keyed box's counts give Q = K and every distractor's
      do not; the keyed box conserves atoms;
-   - acids: the keyed picture is fully ionized for a strong acid and has
-     one ion pair in six for a weak acid whose exact percent ionization is
-     under 17%;
+   - acids: the keyed picture is fully ionized for a strong acid and, for a
+     weak acid, one ion pair in N (the AP convention, ApChemMath.particles.
+     weakPairs: at least one pair so the picture shows acid behavior; one
+     pair may overstate the real share but must not understate it, so the
+     exact percent ionization is at most 100/N), and no explanation prints
+     "0.0%";
    - ions in water: in the keyed picture every water molecule's oxygen is
      nearer the ion than its hydrogens for a cation, farther for an anion. */
 import { runtime } from './_shared.mjs';
@@ -28,10 +31,11 @@ export function check(data, map) {
   const errs = [];
   const { M } = runtime();
   frame(data, 'particle-diagrams', 'simulator', map, errs);
-  // every weak acid at every concentration must be drawable as one ion pair in N (N from the context's counts)
+  // every weak acid at every concentration must be drawable as one ion pair in the smallest N (N from the context's
+  // counts): above 100/N percent one pair understates the ionization and two or more pairs would be the closer picture
   for (const c of data.contexts || []) if (c.kind === 'acid') for (const a of c.acids || []) if (!a.strong) for (const conc of [].concat(a.c)) {
     const pct = M.weakAcid(conc, a.Ka).percent, nMin = Math.min(...(c.counts || [6]));
-    if (pct > 100 / nMin) errs.push(`${a.formula} at ${conc} M is ${pct.toFixed(1)}% ionized; one ion pair in ${nMin} overstates "mostly un-ionized"`);
+    if (pct > 100 / nMin) errs.push(`${a.formula} at ${conc} M is ${pct.toFixed(1)}% ionized; one ion pair in ${nMin} understates it (draw more pairs or drop that concentration)`);
   }
   const kinds = new Set();
   sweep(data, errs, (r, c) => M.particles.generate(r, c), (p, c, w) => {
@@ -57,6 +61,7 @@ export function check(data, map) {
       if (!(k.A2 > 0 && k.B2 > 0 && k.AB > 0)) errs.push(`${w}: an equilibrium box must keep every species`);
       p.options.forEach((o, i) => { if (i !== p.correct && Math.abs(Qof(count(o.svg)) - p.extra.K) < 1e-9) errs.push(`${w}: distractor ${i} is also at equilibrium`); });
     }
+    if (/\b0\.0+%/.test(JSON.stringify(p))) errs.push(`${w}: a percent prints as 0.0%`);
     if (p.type === 'acid') {
       const a = atoms(key), ions = (a['O'] || 0), molecules = (a['H'] || 0) - 3 * ions;
       const acid = (c.acids || []).find(x => p.text.includes(x.formula));
@@ -65,8 +70,8 @@ export function check(data, map) {
       if (!acid.strong) {
         const pct = M.weakAcid(p.extra.c, acid.Ka).percent;
         const N = p.extra.N, c0 = p.extra.c;
-        if (!(ions === 1 && molecules === N - 1)) errs.push(`${w}: the weak acid picture is not one ion pair in ${N}`);
-        if (pct > 100 / N) errs.push(`${w}: ${acid.formula} at ${c0} M is ${pct.toFixed(1)}% ionized; one in ${N} overstates "mostly un-ionized"`);
+        if (!(ions === M.particles.weakPairs(pct, N) && ions === 1 && molecules === N - 1)) errs.push(`${w}: the weak acid picture is not one ion pair in ${N} (ApChemMath.particles.weakPairs)`);
+        if (pct > 100 / N) errs.push(`${w}: ${acid.formula} at ${c0} M is ${pct.toFixed(1)}% ionized; one pair in ${N} understates it`);
         if (Math.abs(pct - p.extra.pct) > 1e-9) errs.push(`${w}: percent ionization disagrees with ApChemMath.weakAcid`);
       }
     }

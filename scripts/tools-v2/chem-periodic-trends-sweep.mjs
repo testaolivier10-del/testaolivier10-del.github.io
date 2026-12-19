@@ -34,7 +34,7 @@ const agreeSrc = `window.__agree = function(){
     if (d.length === 2) { const v = d.map(a => X.valText(a.z, a.ion, s.key)); if (/\d/.test(v[0]) && /\d/.test(v[1]) && !(cz.includes(v[1]) && cz.includes(v[0].replace(/ .*/, '')))) out.push('cause line misses the value ' + v[1] + ': ' + cz); }
     // the ring on a dip's electron, only for a dip pair on ionization energy
     const mk = document.querySelectorAll('.pt2-markring').length, ss = s.sel.slice().sort((a, b) => a - b).join('-');
-    const dip = s.key === 'ie' && s.sel.length === 2 && ['4-5', '12-13', '7-8', '15-16', '33-34'].includes(ss) && !Object.values(s.ion).some(Boolean);
+    const dip = s.key === 'ie' && s.sel.length === 2 && ['4-5', '12-13', '20-31', '7-8', '15-16', '33-34'].includes(ss) && !Object.values(s.ion).some(Boolean);
     if (dip !== (mk === 1)) out.push('dip ring ' + mk + ' for ' + ss + ' on ' + s.key);
   } else {
     const e = X.el(s.sel[s.sel.length - 1]), peaks = [...document.querySelectorAll('.pt2-peak')];
