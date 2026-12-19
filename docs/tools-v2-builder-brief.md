@@ -31,7 +31,8 @@ Lean process (owner 2026-12-16: "make it take less usage"). Same quality bar, le
   reading whole specs or banks.
 - The builder runs the full ten width sweep and the checks; the reviewer does not repeat them. The reviewer checks
   at 390 and 1440 only, light and dark, plus the content and the new user test, with at most a few screenshots.
-- One review. Must fixes go back to the same builder in one pass; a recheck happens only for a must fix that
+- One review. Must fixes go back in one pass (a fresh fix agent with the review notes is cheaper than resuming a
+  builder whose context is already large; resume only small ones); a recheck happens only for a must fix that
   touched content (science, math, clinical) and checks only that. Should fixes never get a recheck.
 - Science tools (ochem, A&P, chem, bio, NREMT clinical) keep a content accuracy check inside that one review.
 - Builders use the strongest model; mechanical checks (sweeps, weight, links) can run on a cheaper model.

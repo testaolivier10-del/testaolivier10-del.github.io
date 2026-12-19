@@ -64,3 +64,20 @@ Batch 3 (owner said go, 2026-12-17): budget 6,000,000 agent tokens, stop line 5,
 | 2026-12-17 | NREMT age band fix (builder) | 150,616 | 624,942 |
 | 2026-12-17 | Bio depth review fixes (builder, resumed) | 243,594 | 868,536 |
 | 2026-12-17 | Bio depth targeted recheck (PASS) | 166,367 | 1,034,903 |
+| 2026-12-17 | arrow pusher review fixes (builder) | 247,061 | 1,281,964 |
+| 2026-12-17 | arrow pusher targeted recheck (PASS; resumed, counted in full) | 333,434 | 1,615,398 |
+| 2026-12-17 | ochem lean builder: acid base and spectroscopy (2 tools; resumed after restart) | 603,942 | 2,219,340 |
+| 2026-12-18 | ochem acid base + spectroscopy review (BLOCK: 7 content and link items) | 288,612 | 2,507,952 |
+| 2026-12-18 | AP Stats lean builder: distribution areas, probability trees, regression lab (3 tools; resumed) | 587,958 | 3,095,910 |
+| 2026-12-18 | AP Stats lean review (BLOCK: 3 small) | 302,438 | 3,398,348 |
+| 2026-12-18 | ochem lean review fixes (builder, resumed; counted in full) | 655,864 | 4,054,212 |
+| 2026-12-18 | AP Calc lean builder: rule drills, curve analyzer, related rates (3 tools; resumed) | 674,373 | 4,728,585 |
+| 2026-12-18 | ochem lean recheck (2 text items, fixed by me) | 325,826 | 5,054,411 |
+| 2026-12-18 | AP Stats lean review fixes (builder, resumed; counted in full) | 634,979 | 5,689,390 |
+| 2026-12-18 | AP Physics lean builder: free body diagrams, projectile lab, energy bar charts (3 tools; resumed) | 605,840 | 6,295,230 |
+| 2026-12-18 | AP Calc lean review (BLOCK: 5 must fixes; carried to batch 4) | 339,707 | 6,634,937 |
+
+Batch 4 (owner said continue, 2026-12-19): budget 6,000,000 agent tokens, stop line 5,200,000.
+
+| Date | Agent (task) | Tokens | Batch 4 total |
+|---|---|---|---|

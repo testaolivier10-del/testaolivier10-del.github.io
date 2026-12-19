@@ -73,7 +73,11 @@
      80,
      78,
      88
-    ]
+    ],
+    "short": "Study time",
+    "token": "face",
+    "noun1": "student",
+    "story": "A teacher recorded how long 12 students studied and their quiz scores."
    },
    {
     "id": "cars",
@@ -122,7 +126,11 @@
      13.2,
      10.1,
      6.8
-    ]
+    ],
+    "short": "Car prices",
+    "token": "car",
+    "noun1": "car",
+    "story": "Ten used cars of one model, their ages and asking prices."
    },
    {
     "id": "stopping",
@@ -173,9 +181,21 @@
      279,
      329,
      368
-    ]
+    ],
+    "short": "Stopping distance",
+    "token": "tire",
+    "noun1": "test stop",
+    "story": "Test stops of one car on a dry road: the speed when braking began and the stopping distance."
    }
-  ]
+  ],
+  "purpose": {
+   "p": "Every point pulls on the least squares line",
+   "b": "No line has smaller squared residuals"
+  },
+  "takeaways": {
+   "influence": "Far from the other x values, one point pulls the line hard: it is influential. Near the middle it barely tilts it.",
+   "match": "You matched the least squares line: no line has a smaller total of squared residuals."
+  }
  },
  "contexts": [
   {
@@ -615,6 +635,1366 @@
     9
    ],
    "id": "study-lsrl",
+   "topic": "least-squares-regression",
+   "types": [
+    "lsrl"
+   ]
+  },
+  {
+   "lead": "A café owner recorded the outdoor temperature and iced drinks sold each day.",
+   "noun": "days",
+   "caption": "Temperature and iced drinks sold",
+   "x": {
+    "name": "temperature",
+    "unit": "degrees Fahrenheit",
+    "one": "degree",
+    "per": "For each additional degree Fahrenheit",
+    "lo": 50,
+    "hi": 95,
+    "dp": 0,
+    "alt": {
+     "unit": "degrees Celsius",
+     "factor": 0.56
+    }
+   },
+   "y": {
+    "name": "iced drinks sold",
+    "unit": "drinks",
+    "lo": 20,
+    "hi": 160,
+    "dp": 0
+   },
+   "slope": [
+    1.5,
+    3
+   ],
+   "id": "temp-describe",
+   "topic": "scatterplots",
+   "types": [
+    "describe"
+   ]
+  },
+  {
+   "lead": "A café owner recorded the outdoor temperature and iced drinks sold each day.",
+   "noun": "days",
+   "caption": "Temperature and iced drinks sold",
+   "x": {
+    "name": "temperature",
+    "unit": "degrees Fahrenheit",
+    "one": "degree",
+    "per": "For each additional degree Fahrenheit",
+    "lo": 50,
+    "hi": 95,
+    "dp": 0,
+    "alt": {
+     "unit": "degrees Celsius",
+     "factor": 0.56
+    }
+   },
+   "y": {
+    "name": "iced drinks sold",
+    "unit": "drinks",
+    "lo": 20,
+    "hi": 160,
+    "dp": 0
+   },
+   "slope": [
+    1.5,
+    3
+   ],
+   "id": "temp-correlation",
+   "topic": "correlation",
+   "types": [
+    "correlation"
+   ]
+  },
+  {
+   "lead": "A survey asked teenagers about daily screen time and hours of sleep.",
+   "noun": "teenagers",
+   "caption": "Screen time and sleep",
+   "x": {
+    "name": "screen time",
+    "unit": "hours",
+    "one": "hour",
+    "per": "For each additional hour of screen time",
+    "lo": 1,
+    "hi": 8,
+    "dp": 1,
+    "alt": {
+     "unit": "minutes",
+     "factor": 60
+    }
+   },
+   "y": {
+    "name": "sleep time",
+    "unit": "hours of sleep",
+    "lo": 5,
+    "hi": 10,
+    "dp": 1
+   },
+   "slope": [
+    -0.5,
+    -0.25
+   ],
+   "id": "tv-describe",
+   "topic": "scatterplots",
+   "types": [
+    "describe"
+   ]
+  },
+  {
+   "lead": "A survey asked teenagers about daily screen time and hours of sleep.",
+   "noun": "teenagers",
+   "caption": "Screen time and sleep",
+   "x": {
+    "name": "screen time",
+    "unit": "hours",
+    "one": "hour",
+    "per": "For each additional hour of screen time",
+    "lo": 1,
+    "hi": 8,
+    "dp": 1,
+    "alt": {
+     "unit": "minutes",
+     "factor": 60
+    }
+   },
+   "y": {
+    "name": "sleep time",
+    "unit": "hours of sleep",
+    "lo": 5,
+    "hi": 10,
+    "dp": 1
+   },
+   "slope": [
+    -0.5,
+    -0.25
+   ],
+   "id": "tv-correlation",
+   "topic": "correlation",
+   "types": [
+    "correlation"
+   ]
+  },
+  {
+   "lead": "Hikers recorded the altitude and the air temperature at points along a trail.",
+   "noun": "trail points",
+   "caption": "Altitude and temperature",
+   "x": {
+    "name": "altitude",
+    "unit": "hundred meters",
+    "one": "hundred meters",
+    "per": "For each additional hundred meters of altitude",
+    "lo": 5,
+    "hi": 30,
+    "dp": 1,
+    "alt": {
+     "unit": "feet",
+     "factor": 328
+    }
+   },
+   "y": {
+    "name": "temperature",
+    "unit": "degrees Celsius",
+    "lo": -5,
+    "hi": 25,
+    "dp": 1
+   },
+   "slope": [
+    -0.8,
+    -0.5
+   ],
+   "id": "altitude-describe",
+   "topic": "scatterplots",
+   "types": [
+    "describe"
+   ]
+  },
+  {
+   "lead": "Hikers recorded the altitude and the air temperature at points along a trail.",
+   "noun": "trail points",
+   "caption": "Altitude and temperature",
+   "x": {
+    "name": "altitude",
+    "unit": "hundred meters",
+    "one": "hundred meters",
+    "per": "For each additional hundred meters of altitude",
+    "lo": 5,
+    "hi": 30,
+    "dp": 1,
+    "alt": {
+     "unit": "feet",
+     "factor": 328
+    }
+   },
+   "y": {
+    "name": "temperature",
+    "unit": "degrees Celsius",
+    "lo": -5,
+    "hi": 25,
+    "dp": 1
+   },
+   "slope": [
+    -0.8,
+    -0.5
+   ],
+   "id": "altitude-correlation",
+   "topic": "correlation",
+   "types": [
+    "correlation"
+   ]
+  },
+  {
+   "lead": "A test drove cars of different weights and recorded their fuel economy.",
+   "noun": "cars",
+   "caption": "Weight and fuel economy",
+   "x": {
+    "name": "weight",
+    "unit": "thousand pounds",
+    "one": "thousand pounds",
+    "per": "For each additional thousand pounds",
+    "lo": 2,
+    "hi": 6,
+    "dp": 1,
+    "alt": {
+     "unit": "kilograms",
+     "factor": 453.6
+    }
+   },
+   "y": {
+    "name": "fuel economy",
+    "unit": "miles per gallon",
+    "lo": 12,
+    "hi": 45,
+    "dp": 1
+   },
+   "slope": [
+    -6,
+    -3.5
+   ],
+   "id": "fuel-describe",
+   "topic": "scatterplots",
+   "types": [
+    "describe"
+   ]
+  },
+  {
+   "lead": "A test drove cars of different weights and recorded their fuel economy.",
+   "noun": "cars",
+   "caption": "Weight and fuel economy",
+   "x": {
+    "name": "weight",
+    "unit": "thousand pounds",
+    "one": "thousand pounds",
+    "per": "For each additional thousand pounds",
+    "lo": 2,
+    "hi": 6,
+    "dp": 1,
+    "alt": {
+     "unit": "kilograms",
+     "factor": 453.6
+    }
+   },
+   "y": {
+    "name": "fuel economy",
+    "unit": "miles per gallon",
+    "lo": 12,
+    "hi": 45,
+    "dp": 1
+   },
+   "slope": [
+    -6,
+    -3.5
+   ],
+   "id": "fuel-correlation",
+   "topic": "correlation",
+   "types": [
+    "correlation"
+   ]
+  },
+  {
+   "lead": "An agent compared the size of houses in one town with their prices.",
+   "noun": "houses",
+   "caption": "Size and price",
+   "x": {
+    "name": "size",
+    "unit": "hundred square feet",
+    "one": "hundred square feet",
+    "per": "For each additional hundred square feet",
+    "lo": 10,
+    "hi": 40,
+    "dp": 0,
+    "alt": {
+     "unit": "square meters",
+     "factor": 9.29
+    }
+   },
+   "y": {
+    "name": "price",
+    "unit": "thousand dollars",
+    "lo": 150,
+    "hi": 600,
+    "dp": 0
+   },
+   "slope": [
+    8,
+    14
+   ],
+   "id": "house-describe",
+   "topic": "scatterplots",
+   "types": [
+    "describe"
+   ]
+  },
+  {
+   "lead": "An agent compared the size of houses in one town with their prices.",
+   "noun": "houses",
+   "caption": "Size and price",
+   "x": {
+    "name": "size",
+    "unit": "hundred square feet",
+    "one": "hundred square feet",
+    "per": "For each additional hundred square feet",
+    "lo": 10,
+    "hi": 40,
+    "dp": 0,
+    "alt": {
+     "unit": "square meters",
+     "factor": 9.29
+    }
+   },
+   "y": {
+    "name": "price",
+    "unit": "thousand dollars",
+    "lo": 150,
+    "hi": 600,
+    "dp": 0
+   },
+   "slope": [
+    8,
+    14
+   ],
+   "id": "house-correlation",
+   "topic": "correlation",
+   "types": [
+    "correlation"
+   ]
+  },
+  {
+   "lead": "A coach recorded weekly practice hours and the number of free throws made out of 50.",
+   "noun": "players",
+   "caption": "Practice and free throws",
+   "x": {
+    "name": "practice time",
+    "unit": "hours",
+    "one": "hour",
+    "per": "For each additional hour of practice",
+    "lo": 1,
+    "hi": 12,
+    "dp": 1,
+    "alt": {
+     "unit": "minutes",
+     "factor": 60
+    }
+   },
+   "y": {
+    "name": "free throws made",
+    "unit": "shots",
+    "lo": 15,
+    "hi": 48,
+    "dp": 0
+   },
+   "slope": [
+    1.2,
+    2.5
+   ],
+   "id": "practice-describe",
+   "topic": "scatterplots",
+   "types": [
+    "describe"
+   ]
+  },
+  {
+   "lead": "A coach recorded weekly practice hours and the number of free throws made out of 50.",
+   "noun": "players",
+   "caption": "Practice and free throws",
+   "x": {
+    "name": "practice time",
+    "unit": "hours",
+    "one": "hour",
+    "per": "For each additional hour of practice",
+    "lo": 1,
+    "hi": 12,
+    "dp": 1,
+    "alt": {
+     "unit": "minutes",
+     "factor": 60
+    }
+   },
+   "y": {
+    "name": "free throws made",
+    "unit": "shots",
+    "lo": 15,
+    "hi": 48,
+    "dp": 0
+   },
+   "slope": [
+    1.2,
+    2.5
+   ],
+   "id": "practice-correlation",
+   "topic": "correlation",
+   "types": [
+    "correlation"
+   ]
+  },
+  {
+   "lead": "A forester measured the trunk diameter and height of pine trees.",
+   "noun": "trees",
+   "caption": "Diameter and height",
+   "x": {
+    "name": "trunk diameter",
+    "unit": "centimeters",
+    "one": "centimeter",
+    "per": "For each additional centimeter of diameter",
+    "lo": 10,
+    "hi": 60,
+    "dp": 0,
+    "alt": {
+     "unit": "inches",
+     "factor": 0.39
+    }
+   },
+   "y": {
+    "name": "height",
+    "unit": "meters",
+    "lo": 5,
+    "hi": 35,
+    "dp": 1
+   },
+   "slope": [
+    0.35,
+    0.55
+   ],
+   "id": "trees-describe",
+   "topic": "scatterplots",
+   "types": [
+    "describe"
+   ]
+  },
+  {
+   "lead": "A forester measured the trunk diameter and height of pine trees.",
+   "noun": "trees",
+   "caption": "Diameter and height",
+   "x": {
+    "name": "trunk diameter",
+    "unit": "centimeters",
+    "one": "centimeter",
+    "per": "For each additional centimeter of diameter",
+    "lo": 10,
+    "hi": 60,
+    "dp": 0,
+    "alt": {
+     "unit": "inches",
+     "factor": 0.39
+    }
+   },
+   "y": {
+    "name": "height",
+    "unit": "meters",
+    "lo": 5,
+    "hi": 35,
+    "dp": 1
+   },
+   "slope": [
+    0.35,
+    0.55
+   ],
+   "id": "trees-correlation",
+   "topic": "correlation",
+   "types": [
+    "correlation"
+   ]
+  },
+  {
+   "lead": "A school compared days absent with final grade for one course.",
+   "noun": "students",
+   "caption": "Absences and grade",
+   "x": {
+    "name": "days absent",
+    "unit": "days",
+    "one": "day",
+    "per": "For each additional day absent",
+    "lo": 0,
+    "hi": 20,
+    "dp": 0,
+    "alt": {
+     "unit": "weeks",
+     "factor": 0.2
+    }
+   },
+   "y": {
+    "name": "final grade",
+    "unit": "points",
+    "lo": 50,
+    "hi": 100,
+    "dp": 0
+   },
+   "slope": [
+    -1.8,
+    -0.9
+   ],
+   "id": "absence-describe",
+   "topic": "scatterplots",
+   "types": [
+    "describe"
+   ]
+  },
+  {
+   "lead": "A school compared days absent with final grade for one course.",
+   "noun": "students",
+   "caption": "Absences and grade",
+   "x": {
+    "name": "days absent",
+    "unit": "days",
+    "one": "day",
+    "per": "For each additional day absent",
+    "lo": 0,
+    "hi": 20,
+    "dp": 0,
+    "alt": {
+     "unit": "weeks",
+     "factor": 0.2
+    }
+   },
+   "y": {
+    "name": "final grade",
+    "unit": "points",
+    "lo": 50,
+    "hi": 100,
+    "dp": 0
+   },
+   "slope": [
+    -1.8,
+    -0.9
+   ],
+   "id": "absence-correlation",
+   "topic": "correlation",
+   "types": [
+    "correlation"
+   ]
+  },
+  {
+   "lead": "A café owner recorded the outdoor temperature and iced drinks sold each day.",
+   "noun": "days",
+   "caption": "Temperature and iced drinks sold",
+   "x": {
+    "name": "temperature",
+    "unit": "degrees Fahrenheit",
+    "one": "degree",
+    "per": "For each additional degree Fahrenheit",
+    "lo": 50,
+    "hi": 95,
+    "dp": 0,
+    "alt": {
+     "unit": "degrees Celsius",
+     "factor": 0.56
+    }
+   },
+   "y": {
+    "name": "iced drinks sold",
+    "unit": "drinks",
+    "lo": 20,
+    "hi": 160,
+    "dp": 0
+   },
+   "slope": [
+    1.5,
+    3
+   ],
+   "id": "temp-predict",
+   "topic": "linear-models",
+   "types": [
+    "predict"
+   ]
+  },
+  {
+   "lead": "A café owner recorded the outdoor temperature and iced drinks sold each day.",
+   "noun": "days",
+   "caption": "Temperature and iced drinks sold",
+   "x": {
+    "name": "temperature",
+    "unit": "degrees Fahrenheit",
+    "one": "degree",
+    "per": "For each additional degree Fahrenheit",
+    "lo": 50,
+    "hi": 95,
+    "dp": 0,
+    "alt": {
+     "unit": "degrees Celsius",
+     "factor": 0.56
+    }
+   },
+   "y": {
+    "name": "iced drinks sold",
+    "unit": "drinks",
+    "lo": 20,
+    "hi": 160,
+    "dp": 0
+   },
+   "slope": [
+    1.5,
+    3
+   ],
+   "id": "temp-residual",
+   "topic": "residuals",
+   "types": [
+    "residual"
+   ]
+  },
+  {
+   "lead": "A café owner recorded the outdoor temperature and iced drinks sold each day.",
+   "noun": "days",
+   "caption": "Temperature and iced drinks sold",
+   "x": {
+    "name": "temperature",
+    "unit": "degrees Fahrenheit",
+    "one": "degree",
+    "per": "For each additional degree Fahrenheit",
+    "lo": 50,
+    "hi": 95,
+    "dp": 0,
+    "alt": {
+     "unit": "degrees Celsius",
+     "factor": 0.56
+    }
+   },
+   "y": {
+    "name": "iced drinks sold",
+    "unit": "drinks",
+    "lo": 20,
+    "hi": 160,
+    "dp": 0
+   },
+   "slope": [
+    1.5,
+    3
+   ],
+   "id": "temp-lsrl",
+   "topic": "least-squares-regression",
+   "types": [
+    "lsrl"
+   ]
+  },
+  {
+   "lead": "A survey asked teenagers about daily screen time and hours of sleep.",
+   "noun": "teenagers",
+   "caption": "Screen time and sleep",
+   "x": {
+    "name": "screen time",
+    "unit": "hours",
+    "one": "hour",
+    "per": "For each additional hour of screen time",
+    "lo": 1,
+    "hi": 8,
+    "dp": 1,
+    "alt": {
+     "unit": "minutes",
+     "factor": 60
+    }
+   },
+   "y": {
+    "name": "sleep time",
+    "unit": "hours of sleep",
+    "lo": 5,
+    "hi": 10,
+    "dp": 1
+   },
+   "slope": [
+    -0.5,
+    -0.25
+   ],
+   "id": "tv-predict",
+   "topic": "linear-models",
+   "types": [
+    "predict"
+   ]
+  },
+  {
+   "lead": "A survey asked teenagers about daily screen time and hours of sleep.",
+   "noun": "teenagers",
+   "caption": "Screen time and sleep",
+   "x": {
+    "name": "screen time",
+    "unit": "hours",
+    "one": "hour",
+    "per": "For each additional hour of screen time",
+    "lo": 1,
+    "hi": 8,
+    "dp": 1,
+    "alt": {
+     "unit": "minutes",
+     "factor": 60
+    }
+   },
+   "y": {
+    "name": "sleep time",
+    "unit": "hours of sleep",
+    "lo": 5,
+    "hi": 10,
+    "dp": 1
+   },
+   "slope": [
+    -0.5,
+    -0.25
+   ],
+   "id": "tv-residual",
+   "topic": "residuals",
+   "types": [
+    "residual"
+   ]
+  },
+  {
+   "lead": "A survey asked teenagers about daily screen time and hours of sleep.",
+   "noun": "teenagers",
+   "caption": "Screen time and sleep",
+   "x": {
+    "name": "screen time",
+    "unit": "hours",
+    "one": "hour",
+    "per": "For each additional hour of screen time",
+    "lo": 1,
+    "hi": 8,
+    "dp": 1,
+    "alt": {
+     "unit": "minutes",
+     "factor": 60
+    }
+   },
+   "y": {
+    "name": "sleep time",
+    "unit": "hours of sleep",
+    "lo": 5,
+    "hi": 10,
+    "dp": 1
+   },
+   "slope": [
+    -0.5,
+    -0.25
+   ],
+   "id": "tv-lsrl",
+   "topic": "least-squares-regression",
+   "types": [
+    "lsrl"
+   ]
+  },
+  {
+   "lead": "Hikers recorded the altitude and the air temperature at points along a trail.",
+   "noun": "trail points",
+   "caption": "Altitude and temperature",
+   "x": {
+    "name": "altitude",
+    "unit": "hundred meters",
+    "one": "hundred meters",
+    "per": "For each additional hundred meters of altitude",
+    "lo": 5,
+    "hi": 30,
+    "dp": 1,
+    "alt": {
+     "unit": "feet",
+     "factor": 328
+    }
+   },
+   "y": {
+    "name": "temperature",
+    "unit": "degrees Celsius",
+    "lo": -5,
+    "hi": 25,
+    "dp": 1
+   },
+   "slope": [
+    -0.8,
+    -0.5
+   ],
+   "id": "altitude-predict",
+   "topic": "linear-models",
+   "types": [
+    "predict"
+   ]
+  },
+  {
+   "lead": "Hikers recorded the altitude and the air temperature at points along a trail.",
+   "noun": "trail points",
+   "caption": "Altitude and temperature",
+   "x": {
+    "name": "altitude",
+    "unit": "hundred meters",
+    "one": "hundred meters",
+    "per": "For each additional hundred meters of altitude",
+    "lo": 5,
+    "hi": 30,
+    "dp": 1,
+    "alt": {
+     "unit": "feet",
+     "factor": 328
+    }
+   },
+   "y": {
+    "name": "temperature",
+    "unit": "degrees Celsius",
+    "lo": -5,
+    "hi": 25,
+    "dp": 1
+   },
+   "slope": [
+    -0.8,
+    -0.5
+   ],
+   "id": "altitude-residual",
+   "topic": "residuals",
+   "types": [
+    "residual"
+   ]
+  },
+  {
+   "lead": "Hikers recorded the altitude and the air temperature at points along a trail.",
+   "noun": "trail points",
+   "caption": "Altitude and temperature",
+   "x": {
+    "name": "altitude",
+    "unit": "hundred meters",
+    "one": "hundred meters",
+    "per": "For each additional hundred meters of altitude",
+    "lo": 5,
+    "hi": 30,
+    "dp": 1,
+    "alt": {
+     "unit": "feet",
+     "factor": 328
+    }
+   },
+   "y": {
+    "name": "temperature",
+    "unit": "degrees Celsius",
+    "lo": -5,
+    "hi": 25,
+    "dp": 1
+   },
+   "slope": [
+    -0.8,
+    -0.5
+   ],
+   "id": "altitude-lsrl",
+   "topic": "least-squares-regression",
+   "types": [
+    "lsrl"
+   ]
+  },
+  {
+   "lead": "A test drove cars of different weights and recorded their fuel economy.",
+   "noun": "cars",
+   "caption": "Weight and fuel economy",
+   "x": {
+    "name": "weight",
+    "unit": "thousand pounds",
+    "one": "thousand pounds",
+    "per": "For each additional thousand pounds",
+    "lo": 2,
+    "hi": 6,
+    "dp": 1,
+    "alt": {
+     "unit": "kilograms",
+     "factor": 453.6
+    }
+   },
+   "y": {
+    "name": "fuel economy",
+    "unit": "miles per gallon",
+    "lo": 12,
+    "hi": 45,
+    "dp": 1
+   },
+   "slope": [
+    -6,
+    -3.5
+   ],
+   "id": "fuel-predict",
+   "topic": "linear-models",
+   "types": [
+    "predict"
+   ]
+  },
+  {
+   "lead": "A test drove cars of different weights and recorded their fuel economy.",
+   "noun": "cars",
+   "caption": "Weight and fuel economy",
+   "x": {
+    "name": "weight",
+    "unit": "thousand pounds",
+    "one": "thousand pounds",
+    "per": "For each additional thousand pounds",
+    "lo": 2,
+    "hi": 6,
+    "dp": 1,
+    "alt": {
+     "unit": "kilograms",
+     "factor": 453.6
+    }
+   },
+   "y": {
+    "name": "fuel economy",
+    "unit": "miles per gallon",
+    "lo": 12,
+    "hi": 45,
+    "dp": 1
+   },
+   "slope": [
+    -6,
+    -3.5
+   ],
+   "id": "fuel-residual",
+   "topic": "residuals",
+   "types": [
+    "residual"
+   ]
+  },
+  {
+   "lead": "A test drove cars of different weights and recorded their fuel economy.",
+   "noun": "cars",
+   "caption": "Weight and fuel economy",
+   "x": {
+    "name": "weight",
+    "unit": "thousand pounds",
+    "one": "thousand pounds",
+    "per": "For each additional thousand pounds",
+    "lo": 2,
+    "hi": 6,
+    "dp": 1,
+    "alt": {
+     "unit": "kilograms",
+     "factor": 453.6
+    }
+   },
+   "y": {
+    "name": "fuel economy",
+    "unit": "miles per gallon",
+    "lo": 12,
+    "hi": 45,
+    "dp": 1
+   },
+   "slope": [
+    -6,
+    -3.5
+   ],
+   "id": "fuel-lsrl",
+   "topic": "least-squares-regression",
+   "types": [
+    "lsrl"
+   ]
+  },
+  {
+   "lead": "An agent compared the size of houses in one town with their prices.",
+   "noun": "houses",
+   "caption": "Size and price",
+   "x": {
+    "name": "size",
+    "unit": "hundred square feet",
+    "one": "hundred square feet",
+    "per": "For each additional hundred square feet",
+    "lo": 10,
+    "hi": 40,
+    "dp": 0,
+    "alt": {
+     "unit": "square meters",
+     "factor": 9.29
+    }
+   },
+   "y": {
+    "name": "price",
+    "unit": "thousand dollars",
+    "lo": 150,
+    "hi": 600,
+    "dp": 0
+   },
+   "slope": [
+    8,
+    14
+   ],
+   "id": "house-predict",
+   "topic": "linear-models",
+   "types": [
+    "predict"
+   ]
+  },
+  {
+   "lead": "An agent compared the size of houses in one town with their prices.",
+   "noun": "houses",
+   "caption": "Size and price",
+   "x": {
+    "name": "size",
+    "unit": "hundred square feet",
+    "one": "hundred square feet",
+    "per": "For each additional hundred square feet",
+    "lo": 10,
+    "hi": 40,
+    "dp": 0,
+    "alt": {
+     "unit": "square meters",
+     "factor": 9.29
+    }
+   },
+   "y": {
+    "name": "price",
+    "unit": "thousand dollars",
+    "lo": 150,
+    "hi": 600,
+    "dp": 0
+   },
+   "slope": [
+    8,
+    14
+   ],
+   "id": "house-residual",
+   "topic": "residuals",
+   "types": [
+    "residual"
+   ]
+  },
+  {
+   "lead": "An agent compared the size of houses in one town with their prices.",
+   "noun": "houses",
+   "caption": "Size and price",
+   "x": {
+    "name": "size",
+    "unit": "hundred square feet",
+    "one": "hundred square feet",
+    "per": "For each additional hundred square feet",
+    "lo": 10,
+    "hi": 40,
+    "dp": 0,
+    "alt": {
+     "unit": "square meters",
+     "factor": 9.29
+    }
+   },
+   "y": {
+    "name": "price",
+    "unit": "thousand dollars",
+    "lo": 150,
+    "hi": 600,
+    "dp": 0
+   },
+   "slope": [
+    8,
+    14
+   ],
+   "id": "house-lsrl",
+   "topic": "least-squares-regression",
+   "types": [
+    "lsrl"
+   ]
+  },
+  {
+   "lead": "A coach recorded weekly practice hours and the number of free throws made out of 50.",
+   "noun": "players",
+   "caption": "Practice and free throws",
+   "x": {
+    "name": "practice time",
+    "unit": "hours",
+    "one": "hour",
+    "per": "For each additional hour of practice",
+    "lo": 1,
+    "hi": 12,
+    "dp": 1,
+    "alt": {
+     "unit": "minutes",
+     "factor": 60
+    }
+   },
+   "y": {
+    "name": "free throws made",
+    "unit": "shots",
+    "lo": 15,
+    "hi": 48,
+    "dp": 0
+   },
+   "slope": [
+    1.2,
+    2.5
+   ],
+   "id": "practice-predict",
+   "topic": "linear-models",
+   "types": [
+    "predict"
+   ]
+  },
+  {
+   "lead": "A coach recorded weekly practice hours and the number of free throws made out of 50.",
+   "noun": "players",
+   "caption": "Practice and free throws",
+   "x": {
+    "name": "practice time",
+    "unit": "hours",
+    "one": "hour",
+    "per": "For each additional hour of practice",
+    "lo": 1,
+    "hi": 12,
+    "dp": 1,
+    "alt": {
+     "unit": "minutes",
+     "factor": 60
+    }
+   },
+   "y": {
+    "name": "free throws made",
+    "unit": "shots",
+    "lo": 15,
+    "hi": 48,
+    "dp": 0
+   },
+   "slope": [
+    1.2,
+    2.5
+   ],
+   "id": "practice-residual",
+   "topic": "residuals",
+   "types": [
+    "residual"
+   ]
+  },
+  {
+   "lead": "A coach recorded weekly practice hours and the number of free throws made out of 50.",
+   "noun": "players",
+   "caption": "Practice and free throws",
+   "x": {
+    "name": "practice time",
+    "unit": "hours",
+    "one": "hour",
+    "per": "For each additional hour of practice",
+    "lo": 1,
+    "hi": 12,
+    "dp": 1,
+    "alt": {
+     "unit": "minutes",
+     "factor": 60
+    }
+   },
+   "y": {
+    "name": "free throws made",
+    "unit": "shots",
+    "lo": 15,
+    "hi": 48,
+    "dp": 0
+   },
+   "slope": [
+    1.2,
+    2.5
+   ],
+   "id": "practice-lsrl",
+   "topic": "least-squares-regression",
+   "types": [
+    "lsrl"
+   ]
+  },
+  {
+   "lead": "A forester measured the trunk diameter and height of pine trees.",
+   "noun": "trees",
+   "caption": "Diameter and height",
+   "x": {
+    "name": "trunk diameter",
+    "unit": "centimeters",
+    "one": "centimeter",
+    "per": "For each additional centimeter of diameter",
+    "lo": 10,
+    "hi": 60,
+    "dp": 0,
+    "alt": {
+     "unit": "inches",
+     "factor": 0.39
+    }
+   },
+   "y": {
+    "name": "height",
+    "unit": "meters",
+    "lo": 5,
+    "hi": 35,
+    "dp": 1
+   },
+   "slope": [
+    0.35,
+    0.55
+   ],
+   "id": "trees-predict",
+   "topic": "linear-models",
+   "types": [
+    "predict"
+   ]
+  },
+  {
+   "lead": "A forester measured the trunk diameter and height of pine trees.",
+   "noun": "trees",
+   "caption": "Diameter and height",
+   "x": {
+    "name": "trunk diameter",
+    "unit": "centimeters",
+    "one": "centimeter",
+    "per": "For each additional centimeter of diameter",
+    "lo": 10,
+    "hi": 60,
+    "dp": 0,
+    "alt": {
+     "unit": "inches",
+     "factor": 0.39
+    }
+   },
+   "y": {
+    "name": "height",
+    "unit": "meters",
+    "lo": 5,
+    "hi": 35,
+    "dp": 1
+   },
+   "slope": [
+    0.35,
+    0.55
+   ],
+   "id": "trees-residual",
+   "topic": "residuals",
+   "types": [
+    "residual"
+   ]
+  },
+  {
+   "lead": "A forester measured the trunk diameter and height of pine trees.",
+   "noun": "trees",
+   "caption": "Diameter and height",
+   "x": {
+    "name": "trunk diameter",
+    "unit": "centimeters",
+    "one": "centimeter",
+    "per": "For each additional centimeter of diameter",
+    "lo": 10,
+    "hi": 60,
+    "dp": 0,
+    "alt": {
+     "unit": "inches",
+     "factor": 0.39
+    }
+   },
+   "y": {
+    "name": "height",
+    "unit": "meters",
+    "lo": 5,
+    "hi": 35,
+    "dp": 1
+   },
+   "slope": [
+    0.35,
+    0.55
+   ],
+   "id": "trees-lsrl",
+   "topic": "least-squares-regression",
+   "types": [
+    "lsrl"
+   ]
+  },
+  {
+   "lead": "A school compared days absent with final grade for one course.",
+   "noun": "students",
+   "caption": "Absences and grade",
+   "x": {
+    "name": "days absent",
+    "unit": "days",
+    "one": "day",
+    "per": "For each additional day absent",
+    "lo": 0,
+    "hi": 20,
+    "dp": 0,
+    "alt": {
+     "unit": "weeks",
+     "factor": 0.2
+    }
+   },
+   "y": {
+    "name": "final grade",
+    "unit": "points",
+    "lo": 50,
+    "hi": 100,
+    "dp": 0
+   },
+   "slope": [
+    -1.8,
+    -0.9
+   ],
+   "id": "absence-predict",
+   "topic": "linear-models",
+   "types": [
+    "predict"
+   ]
+  },
+  {
+   "lead": "A school compared days absent with final grade for one course.",
+   "noun": "students",
+   "caption": "Absences and grade",
+   "x": {
+    "name": "days absent",
+    "unit": "days",
+    "one": "day",
+    "per": "For each additional day absent",
+    "lo": 0,
+    "hi": 20,
+    "dp": 0,
+    "alt": {
+     "unit": "weeks",
+     "factor": 0.2
+    }
+   },
+   "y": {
+    "name": "final grade",
+    "unit": "points",
+    "lo": 50,
+    "hi": 100,
+    "dp": 0
+   },
+   "slope": [
+    -1.8,
+    -0.9
+   ],
+   "id": "absence-residual",
+   "topic": "residuals",
+   "types": [
+    "residual"
+   ]
+  },
+  {
+   "lead": "A school compared days absent with final grade for one course.",
+   "noun": "students",
+   "caption": "Absences and grade",
+   "x": {
+    "name": "days absent",
+    "unit": "days",
+    "one": "day",
+    "per": "For each additional day absent",
+    "lo": 0,
+    "hi": 20,
+    "dp": 0,
+    "alt": {
+     "unit": "weeks",
+     "factor": 0.2
+    }
+   },
+   "y": {
+    "name": "final grade",
+    "unit": "points",
+    "lo": 50,
+    "hi": 100,
+    "dp": 0
+   },
+   "slope": [
+    -1.8,
+    -0.9
+   ],
+   "id": "absence-lsrl",
    "topic": "least-squares-regression",
    "types": [
     "lsrl"

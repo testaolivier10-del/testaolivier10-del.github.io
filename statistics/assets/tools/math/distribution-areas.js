@@ -119,9 +119,9 @@
     shade.pics = { mu: mu, sd: sd, list: mode === 'between' ? ['between', 'outside', 'height'] : [mode, mode === 'less' ? 'greater' : 'less', 'height'], a: a, b: b };
     var steps = [shade];
     if(mode !== 'greater') steps.push({ key: mode === 'between' ? 'zb' : 'z', kind: 'num', practice: '3.B', d: 2, label: 'The z-score of ' + Xb + '.', hint: '$z = (x - \\mu)/\\sigma$',
-      cell: zCell(res.zb, [{ value: (b - mu) / (sd * sd), why: 'That divides by the variance. Divide by the standard deviation σ = ' + F(sd, 2) + '.' }, { value: (mu - b) / sd, why: 'The order is $x - \\mu$: value minus mean, so values above the mean get positive z.' }]) });
+      cell: zCell(res.zb, [{ value: (b - mu) / (sd * sd), why: 'That divides by the variance. Divide by the standard deviation σ = ' + F(sd, 2) + '.' }, { value: (mu - b) / sd, why: 'The order is $x - \\mu$: value minus mean, so ' + (b >= mu ? 'values above the mean get positive z.' : 'values below the mean get negative z.') }]) });
     if(mode !== 'less') steps.splice(mode === 'between' ? 1 : 1, 0, { key: mode === 'between' ? 'za' : 'z', kind: 'num', practice: '3.B', d: 2, label: 'The z-score of ' + Xa + '.', hint: '$z = (x - \\mu)/\\sigma$',
-      cell: zCell(res.za, [{ value: (a - mu) / (sd * sd), why: 'That divides by the variance. Divide by the standard deviation σ = ' + F(sd, 2) + '.' }, { value: (mu - a) / sd, why: 'The order is $x - \\mu$: value minus mean, so values below the mean get negative z.' }]) });
+      cell: zCell(res.za, [{ value: (a - mu) / (sd * sd), why: 'That divides by the variance. Divide by the standard deviation σ = ' + F(sd, 2) + '.' }, { value: (mu - a) / sd, why: 'The order is $x - \\mu$: value minus mean, so ' + (a >= mu ? 'values above the mean get positive z.' : 'values below the mean get negative z.') }]) });
     var Dd = D(), pms = [];
     if(mode === 'less') pms.push({ value: 1 - p, why: 'That is the area to the right. "Less than" is the area to the left of the boundary.' });
     if(mode === 'greater') pms.push({ value: 1 - p, why: 'That is the area to the left, what Table A gives. "Greater than" is 1 minus that.' });
@@ -157,11 +157,11 @@
     var steps = [
       { key: 'zstar', kind: 'num', practice: '3.B', d: 3, label: 'The z-score with ' + (side === 'left' ? 'an area of ' + F(area, 2) + ' to its left' : 'an area of ' + F(area, 2) + ' to its right') + '.', hint: side === 'right' ? 'Table A and the inverse normal give the area to the left: ' + F(1 - area, 2) + '.' : 'Use the inverse normal, or find ' + F(area, 2) + ' inside Table A.',
         cell: critCell(z, [{ value: -z, why: side === 'right' ? 'That z has ' + F(area, 2) + ' to its left. For the top ' + pct + '%, use an area of ' + F(1 - area, 2) + ' to the left.' : 'That z has ' + F(area, 2) + ' to its right. The bottom ' + pct + '% has ' + F(area, 2) + ' to the left.' }]) },
-      { key: 'x', kind: 'num', practice: '3.B', d: pl + 1, unit: c.units || '', label: 'The value of ' + c.var + ' at that boundary.', hint: '$x = \\mu + z\\sigma$',
+      { key: 'x', kind: 'num', practice: '3.B', d: pl + 1, unit: c.units || '', label: 'The ' + c.var + ' at that boundary.', hint: '$x = \\mu + z\\sigma$',
         cell: statCell(x, pl + 1, [{ value: mu - z * sd, why: 'The sign of z is lost: $x = \\mu + z\\sigma$, and z is ' + (z < 0 ? 'negative here (below the mean)' : 'positive here (above the mean)') + '.' }, { value: mu + z * sd * sd, why: 'That multiplies by the variance. Use $x = \\mu + z\\sigma$ with σ = ' + F(sd, 2) + '.' }], Math.abs(zTab - z) * sd + 0.006 * sd) }
     ];
     steps.push(choice('check', '4.C', 'Does the answer make sense?', [
-      { t: (x > mu ? 'Yes: it is above the mean, as the ' : 'Yes: it is below the mean, as the ') + (side === 'right' ? 'top ' : 'bottom ') + pct + '% must be.', why: 'A boundary for a small upper tail is above the mean, for a small lower tail below it.' },
+      { t: 'Yes: it is ' + (x > mu ? 'above' : 'below') + ' the mean, as it must be with ' + F(side === 'right' ? 1 - area : area, 2) + ' of the area to its left.', why: 'A boundary with less than half the area to its left is below the mean; with more than half, it is above the mean.' },
       { t: 'No: a percentile is always above the mean.', why: 'Percentiles below 50% are below the mean of a normal distribution.' },
       { t: 'No: the boundary should equal the mean plus ' + pct + '.', why: 'A percent of the data is an area, not a distance on the scale: convert it with z.' }
     ]));
@@ -179,7 +179,8 @@
   function relSym(rel, k){ return { atMost: 'X \\le ' + k, fewer: 'X < ' + k, exactly: 'X = ' + k, atLeast: 'X \\ge ' + k, more: 'X > ' + k }[rel]; }
   function genBinomial(r, c){
     var n = r.pick(c.ns), p = r.pick(c.ps), rel = r.pick(BREL), mean = n * p, sd = Math.sqrt(n * p * (1 - p));
-    var k = Math.max(1, Math.min(n - 1, Math.round(mean + (r() * 2.4 - 1.2) * sd)));
+    // "fewer than 1" is X = 0 and "more than n − 1" is X = n: one count, so the "X = …" distractor would also be right
+    var k = Math.max(rel === 'fewer' ? 2 : 1, Math.min(rel === 'more' ? n - 2 : n - 1, Math.round(mean + (r() * 2.4 - 1.2) * sd)));
     var b = binom(n, p, rel, k), Dd = D();
     var words = c.event.replace('{k}', b.words + ' ' + k);
     var text = '<p>' + c.setup.replace('{n}', n).replace('{p}', String(p)) + '</p><p>Let $X$ = ' + c.X + '. Find the probability that ' + words + '.</p>';
@@ -210,7 +211,7 @@
     var sol = [
       '$X$ is binomial with $n = ' + n + '$ and $p = ' + p + '$ (fixed number of independent trials, two outcomes, the same probability each time).',
       '"' + b.words.charAt(0).toUpperCase() + b.words.slice(1) + ' ' + k + '" is $' + equiv + '$.',
-      '$P(' + equiv + ') = ' + (b.lo === 0 ? 'P(X \\le ' + b.hi + ')' : b.hi === n ? '1 - P(X \\le ' + (b.lo - 1) + ')' : 'P(X = ' + k + ') = \\binom{' + n + '}{' + k + '}(' + p + ')^{' + k + '}(' + M.round(1 - p, 4) + ')^{' + (n - k) + '}') + ' = ' + P4(b.p) + '$.',
+      '$P(' + equiv + ')' + (b.lo === 0 ? '' : b.hi === n ? ' = 1 - P(X \\le ' + (b.lo - 1) + ')' : ' = \\binom{' + n + '}{' + k + '}(' + p + ')^{' + k + '}(' + M.round(1 - p, 4) + ')^{' + (n - k) + '}') + ' = ' + P4(b.p) + '$.',
       '$\\mu_X = np = ' + n + '(' + p + ') = ' + F(mean, 2) + '$ and $\\sigma_X = \\sqrt{np(1 - p)} = \\sqrt{' + n + '(' + p + ')(' + M.round(1 - p, 4) + ')} = ' + F(sd, 3) + '$.'
     ];
     return { text: text, steps: steps, solution: sol, data: { n: n, p: p, rel: rel, k: k, lo: b.lo, hi: b.hi },
@@ -233,7 +234,7 @@
     ];
     var sol = [
       '$z = ' + T(bd[0]) + '$ for ' + fmtV(a, pl) + ' and $z = ' + T(bd[1]) + '$ for ' + fmtV(b, pl) + ' (standard deviations from the mean).',
-      'Empirical rule: ' + bandWords(bd) + ' = about ' + pct + '%.',
+      'Empirical rule: ' + (bd[1] - bd[0] > 1 ? bandWords(bd) + ' = about ' : 'about ') + pct + '%.',
       'The normal model: $P(' + T(bd[0]) + ' < Z < ' + T(bd[1]) + ') = ' + P4(exact) + '$, close to the rule\'s ' + F(pct / 100, 4) + '. The rule is an approximation for distributions that are approximately normal.'
     ];
     return { text: text, steps: steps, solution: sol, data: { mu: mu, sd: sd, k1: bd[0], k2: bd[1], kz: kz },

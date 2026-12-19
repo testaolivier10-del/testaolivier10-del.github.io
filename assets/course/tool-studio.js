@@ -737,14 +737,14 @@
       // nothing in it is left off, and comes back by itself once that sheet fills (the observer below).
       var links = (d.links || []).filter(function(l){ return !l.open || sheetHas(l.open); });
       doneLinks = links;
-      var h = '<p class="ls-task-k">' + icon('check') + esc(d.kicker || 'Solved') + (d.count ? '<span class="ls-task-n">' + esc(d.count) + '</span>' : '') + '</p><h2 class="ls-task-t" tabindex="-1">' + (d.title || '') + '</h2>' +
+      var h = '<p class="ls-task-k">' + (d.tone === 'bad' ? '' : icon('check')) + esc(d.kicker || 'Solved') + (d.count ? '<span class="ls-task-n">' + esc(d.count) + '</span>' : '') + '</p><h2 class="ls-task-t" tabindex="-1">' + (d.title || '') + '</h2>' +
         (d.text ? '<p class="ls-done-x">' + d.text + '</p>' : '') + '<span class="ls-done-sp"></span>' +
         (d.next ? '<button type="button" class="ls-btn ls-pri ls-done-next">' + esc(d.next.label || 'Next') + '</button>' : '') +
         (links.length ? '<div class="ls-done-l">' + links.map(function(l, i){
           return (l.href ? '<a class="ls-done-a" href="' + esc(l.href) + '"' : '<button type="button" class="ls-done-a" data-i="' + i + '"') + '><span>' + esc(l.label) + '</span>' + icon('chev') + (l.href ? '</a>' : '</button>');
         }).join('') + '</div>' : '');
       doneW.innerHTML = h;
-      doneW.className = 'ls-donew ls-task is-good';
+      doneW.className = 'ls-donew ls-task ' + (d.tone === 'bad' ? 'is-bad' : 'is-good');   // tone 'bad': a wrong answer's card, no check
       var nb = doneW.querySelector('.ls-done-next');
       if(nb) nb.addEventListener('click', function(){ d.next.onClick(); });
       Array.prototype.forEach.call(doneW.querySelectorAll('button[data-i]'), function(b){

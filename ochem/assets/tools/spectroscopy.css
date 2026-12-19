@@ -1,0 +1,76 @@
+/* Spectroscopy Lab, tools v2 (ochem/assets/tools/spectroscopy-explore.js and spectroscopy.js;
+   docs/tools-v2-spectroscopy-brief.md). Loaded only by the spectroscopy page (`kit2: true` in tools-registry.js),
+   after the shared board look (push-board.css: the wall, the shadow, the cause line colours). One colour per idea:
+   light absorbed by a bond orange (--ir), the scan teal (--scan), the H of a signal teal-green (--hh), the neighbours
+   that split it amber (--nb). */
+.sp2{--ir:#D9641E;--ir-ink:#9E4410;--scan:#0E7C86;--scan-ink:#0A5F66;--hh:#0E8A5F;--hh-ink:#0A6B49;--nb:#D98A00;--nb-ink:#8A5A00;
+  display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+:root[data-theme="dark"] .sp2{--ir:#FF9A5A;--ir-ink:#FFC29B;--scan:#4FD1C5;--scan-ink:#9BE7DF;--hh:#33C08C;--hh-ink:#8BE3C2;--nb:#F2B53A;--nb-ink:#F7CF7A;}
+.sp2[hidden],.sp2 [hidden]{display:none !important;}
+.sp2-ex{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+.sp2-scene{position:relative;flex:1 1 auto;min-height:540px;border-radius:18px;overflow:hidden;background:var(--bg1);}
+.sp2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+@media (max-width:1023px){ .sp2-scene{flex:none;height:clamp(540px, calc(100vh - 300px), 760px);min-height:0;} }
+@media (max-width:640px){ .sp2-scene{height:clamp(500px, calc(100svh - 320px), 580px);border-radius:14px;} .sp2,.sp2-ex{gap:8px;} }
+.sp2-lines{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;flex:none;}
+.sp2 .tk2-cz.is-ir{--cz:var(--ir);--cz-ink:var(--ir-ink);}
+.sp2 .tk2-cz.is-scan{--cz:var(--scan);--cz-ink:var(--scan-ink);}
+.sp2 .tk2-cz.is-hh{--cz:var(--hh);--cz-ink:var(--hh-ink);}
+.sp2 .tk2-cz.is-nb{--cz:var(--nb);--cz-ink:var(--nb-ink);}
+/* balls */
+.sp2s-c0{stop-color:#8A90A0;} .sp2s-c1{stop-color:#3E4350;} .sp2s-c2{stop-color:#15171D;}
+.sp2s-h0{stop-color:#FFFFFF;} .sp2s-h1{stop-color:#EEF0F5;} .sp2s-h2{stop-color:#AEB5C6;}
+.sp2s-o0{stop-color:#F6A295;} .sp2s-o1{stop-color:#D1594A;} .sp2s-o2{stop-color:#7E2A20;}
+.sp2s-n0{stop-color:#A8C2F2;} .sp2s-n1{stop-color:#4A72C4;} .sp2s-n2{stop-color:#1F3C78;}
+.sp2s-x0{stop-color:#B8EBA8;} .sp2s-x1{stop-color:#3FA34D;} .sp2s-x2{stop-color:#1E5E27;}
+.sp2s-s0{stop-color:#FFF0A0;} .sp2s-s1{stop-color:#D9B21E;} .sp2s-s2{stop-color:#7A6208;}
+.sp2-b{stroke:var(--stick-edge);stroke-width:1.1;}
+.sp2-al{font-weight:900;fill:#fff;pointer-events:none;}
+.sp2-al.is-h,.sp2-al.is-x,.sp2-al.is-s{fill:#1F2430;}
+.sp2-stick{stroke:var(--stick);stroke-width:6;stroke-linecap:round;}
+.sp2-stick.is-on{stroke:var(--ir);stroke-width:7;}
+.sp2-ball.is-on .sp2-b{stroke:var(--ir);stroke-width:3;}
+.sp2-hglow{fill:var(--hh);fill-opacity:.32;}
+.sp2-nglow{fill:var(--nb);fill-opacity:.24;}
+/* the plots */
+.sp2-plotbg{fill:var(--card);stroke:var(--card-edge);stroke-width:1;}
+.sp2-grid{stroke:var(--card-edge);stroke-width:1;}
+.sp2-axis{stroke:var(--muted);stroke-width:1.5;}
+.sp2-trace{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;}
+.sp2s-b0{stop-color:var(--ir);stop-opacity:.55;} .sp2s-b1{stop-color:var(--ir);stop-opacity:.15;}
+.sp2-scanline{stroke:var(--scan);stroke-width:2;stroke-opacity:.7;}
+.sp2-bandfill{fill:url(#sp2g-band);}
+.sp2-bdot{fill:var(--ir);fill-opacity:.45;}
+.sp2-bdot.is-on{fill-opacity:1;}
+.sp2-sig{stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;}
+.sp2-sig.is-broad{stroke-width:4;stroke-opacity:.75;}
+.sp2-sig.is-on{stroke:var(--hh);stroke-width:2.6;}
+.sp2-sig.is-broad.is-on{stroke-width:5;}
+.sp2-dot{fill:var(--hh);fill-opacity:.42;}
+.sp2-dot.is-on{fill-opacity:1;}
+.sp2-lead{stroke:var(--muted);stroke-width:1;stroke-opacity:.6;}
+.sp2-tline{stroke:var(--hh);stroke-width:2;stroke-linecap:round;}
+/* words on the picture: 11 px or more, with a halo */
+.sp2-l{font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;pointer-events:none;}
+.sp2-l.is-num{font-size:11px;fill:var(--muted);font-weight:600;}
+.sp2-l.is-axis{font-size:11.5px;fill:var(--muted);}
+.sp2-l.is-band{font-size:14px;font-weight:900;fill:var(--ir-ink);}
+.sp2[data-tab="nmr"] .sp2-l.is-band{fill:var(--hh-ink);}
+.sp2-l.is-name{font-size:15px;font-weight:900;stroke:var(--bg0);}
+/* the picker on the picture, quiet; the tap area over the plot */
+.sp2-pick{position:absolute;z-index:3;}
+.sp2-pick select{font:700 13px var(--font-ui);padding:6px 28px 6px 10px;border-radius:10px;border:1px solid var(--card-edge);background:var(--card);color:var(--ink);max-width:62vw;}
+.sp2-hit{position:absolute;z-index:1;cursor:pointer;border-radius:10px;}
+.sp2-hit:focus-visible{outline:3px solid var(--scan);outline-offset:2px;}
+/* Test yourself */
+.sp2-test{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1 1 auto;}
+.sp2-q{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:16px;background:var(--bg1);flex:1 1 auto;}
+.sp2-q .sp-chart svg{width:100%;height:auto;display:block;}
+.sp2-q .sp-chart{background:var(--card);border-radius:12px;padding:6px;}
+.sp2-q .sp2-qmol{display:flex;justify-content:center;background:var(--card);border-radius:12px;padding:6px;}
+.sp2-q .sp2-qmol svg{height:auto;}
+.sp2-formula{font:900 30px/1.2 var(--font-ui);text-align:center;padding:26px 8px;background:var(--card);border-radius:12px;letter-spacing:.02em;}
+.sp2-dock{display:flex;flex-direction:column;gap:10px;}
+.sp2-ref h3{font:900 15px var(--font-ui);margin:10px 0 6px;}
+.sp2-ref p{line-height:1.5;margin:0 0 8px;}
+.sp2-ref .ttable th{font-size:11px;}

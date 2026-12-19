@@ -191,7 +191,7 @@
       // its bare symbol; a group (CH₂, CH₃, NH₂) is never lettered as a bare atom ("C" for CH₃ would disagree with the
       // board): the ball keeps only its colour (the board names it)
       function fits(t){ return 0.62 * 11 * t.length <= 2 * r * 0.98; }
-      if(fs < 11){ if(fits(lab)) fs = 11; else if((a.hImplicit || 0) < 2 && fits(a.el)){ lab = a.el; fs = 11; } else lab = ''; }
+      if(fs < 11){ if(fits(lab)) fs = 11; else if((a.hImplicit || 0) < 2 && a.el && fits(a.el)){ lab = a.el; fs = 11; } else lab = ''; }
       put('at', k, '<circle class="rs2-ball is-' + (BALL[a.el] || 'x') + '" data-k="' + esc(k) + '" cx="' + f1(p.x) + '" cy="' + f1(p.y) + '" r="' + f1(r) + '" fill="url(#rs2g-' + (BALL[a.el] || 'x') + ')"/>' +
         '<ellipse class="rs2-shine" cx="' + f1(p.x - r * 0.32) + '" cy="' + f1(p.y - r * 0.38) + '" rx="' + f1(r * 0.34) + '" ry="' + f1(r * 0.22) + '"/>' +
         '<text class="rs2-al is-' + (BALL[a.el] || 'x') + '" x="' + f1(p.x) + '" y="' + f1(p.y + fs * 0.36) + '" font-size="' + f1(fs) + '" text-anchor="middle">' + esc(lab) + '</text>');
@@ -234,7 +234,8 @@
     for(var it = 0; it < 2; it++){
       var z = flatSizes(st, T, g), ex = 0, ey = z.fsz * 0.55;
       var inR = {}; sixRings(st).forEach(function(r){ r.forEach(function(k){ inR[k] = 1; }); });
-      Object.keys(st.atoms).forEach(function(k){ if(!hvy(st, k, g) || (st.atoms[k].el === 'C' && (inR[k] || C.neighbors(st, k).some(function(n){ return inR[n]; })))) return; var l = flatLabel(st, k); if(l !== 'C') ex = Math.max(ex, z.fsz * 0.33 * l.length); });
+      // the letters drawFlat writes (a ring carbon and a CH₂ on a ring are bare corners; a CH₃ on a ring has letters)
+      Object.keys(st.atoms).forEach(function(k){ if(!hvy(st, k, g)) return; var l = flatLabel(st, k); if(l === 'C' || (st.atoms[k].el === 'C' && (inR[k] || (l === 'CH₂' && C.neighbors(st, k).some(function(n){ return inR[n]; }))))) return; ex = Math.max(ex, z.fsz * 0.33 * l.length); });
       T = fitT(ref, { x: box.x + ex, y: box.y + ey, w: Math.max(10, box.w - ex * 2), h: Math.max(10, box.h - ey * 2) }, { flat: true, margin: 0, cap: cap, groups: g });
     }
     return T;
@@ -278,7 +279,7 @@
     });
     hk.forEach(function(k){
       var p = P(T, st.atoms[k]), lab = flatLabel(st, k), q = fc(st, k), c = bare(k);
-      if(!c) out += '<text class="rs2-fal" x="' + f1(p[0]) + '" y="' + f1(p[1] + fsz * 0.36) + '" font-size="' + f1(fsz) + '" text-anchor="middle">' + esc(lab) + '</text>';
+      if(!c) out += '<text class="rs2-fal" data-k="' + esc(k) + '" x="' + f1(p[0]) + '" y="' + f1(p[1] + fsz * 0.36) + '" font-size="' + f1(fsz) + '" text-anchor="middle">' + esc(lab) + '</text>';
       if(q){
         // a badge in the widest gap between the atom's bonds, kept inside the card and above its tag
         var br = Math.max(7.6, fsz * 0.55), dd = (c ? 2 : fsz * 0.32 * lab.length) + br + 1, bx, by;
@@ -322,7 +323,7 @@
         }
         if(box){ bx = Math.max(box.x + br + 1, Math.min(box.x + box.w - br - 1, bx)); by = Math.max(box.y + br + 1, Math.min(box.y + box.h - br - 5, by)); }
         placed.push({ x0: bx - br, x1: bx + br, y0: by - br, y1: by + br });
-        out += '<g class="rs2-badge is-' + (q < 0 ? 'neg' : 'pos') + '"><circle cx="' + f1(bx) + '" cy="' + f1(by) + '" r="' + f1(br) + '"/><text x="' + f1(bx) + '" y="' + f1(by + br * 0.45) + '" font-size="' + f1(Math.max(11, br * 1.55)) + '" text-anchor="middle">' + sign(q) + '</text></g>';
+        out += '<g class="rs2-badge is-' + (q < 0 ? 'neg' : 'pos') + '" data-k="' + esc(k) + '"><circle cx="' + f1(bx) + '" cy="' + f1(by) + '" r="' + f1(br) + '"/><text x="' + f1(bx) + '" y="' + f1(by + br * 0.45) + '" font-size="' + f1(Math.max(11, br * 1.55)) + '" text-anchor="middle">' + sign(q) + '</text></g>';
       }
     });
     return out;
