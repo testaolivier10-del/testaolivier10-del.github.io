@@ -430,19 +430,21 @@
       if(S.rule === 'product'){
         res = u * v; br(g.pos(1), g.pos(u), ya, 'is-u'); br(g.pos(u), g.pos(res), ya - 0, 'is-v'); br(g.pos(1), g.pos(res), yb + 26, 'is-r');
         o.push('<line class="el2-hair" x1="' + r1(g.pos(res)) + '" y1="' + r1(g.yC - 8) + '" x2="' + r1(g.pos(res)) + '" y2="' + r1(g.yD + g.hD + 8) + '"/>');
-        parts = [['is-u', 'log ' + g3(u) + ' = ' + f3(LOG10(u)), (g.pos(1) + g.pos(u)) / 2, ya - 14], ['is-v', 'log ' + g3(v) + ' = ' + f3(LOG10(v)), (g.pos(u) + g.pos(res)) / 2, ya - 14], ['is-r', 'log ' + g3(res) + ' = ' + f3(LOG10(res)), (g.pos(1) + g.pos(res)) / 2, yb + 44]];
+        parts = [['is-u', 'log ' + g3(u) + ' = ' + f3(LOG10(u)), (g.pos(1) + g.pos(u)) / 2, ya - 14], ['is-v', 'log ' + g3(v) + ' = ' + f3(LOG10(v)), (g.pos(u) + g.pos(res)) / 2, ya - 14], ['is-r', resLbl(res, u, v), (g.pos(1) + g.pos(res)) / 2, yb + 44]];
       } else if(S.rule === 'quotient'){
         res = u / v; br(g.pos(1), g.pos(u), yb + 26, 'is-u'); br(g.pos(res), g.pos(u), ya, 'is-v'); br(g.pos(1), g.pos(res), ya, 'is-r');
         o.push('<line class="el2-hair" x1="' + r1(g.pos(u)) + '" y1="' + r1(g.yC - 8) + '" x2="' + r1(g.pos(u)) + '" y2="' + r1(g.yD + g.hD + 8) + '"/>');
-        parts = [['is-u', 'log ' + g3(u) + ' = ' + f3(LOG10(u)), (g.pos(1) + g.pos(u)) / 2, yb + 44], ['is-v', 'log ' + g3(v) + ' = ' + f3(LOG10(v)), (g.pos(res) + g.pos(u)) / 2, ya - 14], ['is-r', 'log ' + g3(res) + ' = ' + f3(LOG10(res)), (g.pos(1) + g.pos(res)) / 2, ya - 34]];
+        parts = [['is-u', 'log ' + g3(u) + ' = ' + f3(LOG10(u)), (g.pos(1) + g.pos(u)) / 2, yb + 44], ['is-v', 'log ' + g3(v) + ' = ' + f3(LOG10(v)), (g.pos(res) + g.pos(u)) / 2, ya - 14], ['is-r', resLbl(res, u, v), (g.pos(1) + g.pos(res)) / 2, ya - 34]];
       } else {
         res = Math.pow(u, S.kp); for(var i = 0; i < S.kp; i++) br(g.pos(Math.pow(u, i)), g.pos(Math.pow(u, i + 1)), yb + 26, i % 2 ? 'is-v' : 'is-u');
         o.push('<line class="el2-hair" x1="' + r1(g.pos(res)) + '" y1="' + r1(g.yC - 8) + '" x2="' + r1(g.pos(res)) + '" y2="' + r1(g.yD + g.hD + 8) + '"/>');
-        parts = [['is-u', S.kp + ' copies of log ' + g3(u) + ' = ' + f3(LOG10(u)), (g.pos(1) + g.pos(res)) / 2, yb + 44], ['is-r', 'log ' + g3(res) + ' = ' + f3(LOG10(res)), g.pos(res), ya - 14]];
+        parts = [['is-u', S.kp + ' copies of log ' + g3(u) + ' = ' + f3(LOG10(u)), (g.pos(1) + g.pos(res)) / 2, yb + 44], ['is-r', resLbl(res, u, v), g.pos(res), ya - 14]];
       }
       parts.forEach(function(p){ L.push([p[0], p[1], [[p[2], p[3], 'middle'], [p[2], p[3] + (p[3] < g.yC ? -20 : 20), 'middle'], [clamp(p[2], 80, G.W - 80), p[3] + (p[3] < g.yC ? -40 : 40), 'middle']], true, 1]); });
       S.res = res;
     }
+    // the result bracket shows the same number as the pill under it (the sum of the shown logs), with ≈ when that is not log res to 3 places
+    function resLbl(res, u, v){ var Q = EL.ruleLine(S.rule, u, S.rule === 'power' ? S.kp : v), t = f3(LOG10(res)), m = mn(Q.sum); return 'log ' + g3(res) + (t === m ? ' = ' : ' ≈ ') + m; }
     function causeRules(){
       // the middle pill is the arithmetic of the shown three decimal logs (EL.ruleLine), so it adds up as written
       var u = g3(S.u), v = g3(S.v), r = g3(S.res), Q = EL.ruleLine(S.rule, S.u, S.rule === 'power' ? S.kp : S.v), P1 = mn(Q.parts[0]), P2 = Q.parts[1] != null ? mn(Q.parts[1]) : '', SM = mn(Q.sum);
