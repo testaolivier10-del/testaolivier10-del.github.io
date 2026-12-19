@@ -11,7 +11,7 @@
      row. Draw 100 streams a hundred more means into the row, so bias (a row off μ in one direction) and
      variability (a wide row) are seen, not told. Quiet: the sample size knob in the board's header (a change starts
      the rows again), the population picker, Start over. Tap a unit to read its value.
-     Every count, centre and mean on screen is read from what is drawn in that frame: a row counts the dots that
+     Every count, center and mean on screen is read from what is drawn in that frame: a row counts the dots that
      have landed, the cause line's x̄ is the mean of the lit units.
    TEST YOURSELF (unchanged): the drill (four kinds: method, procedure, bias, numbers) with its figure, first tries
    recorded as sampling-lab:<context>:<step>; ?seed= and #quiz open it. */
@@ -502,7 +502,7 @@
     }
 
     /* ---------------------------------------------------- the board of sample means */
-    var rowEl = {}, rowCard = {}, rowCnt = {}, rowName = {}, rowPath = {}, rowLast = {}, rowCentre = {}, muLine = null, muLab = null, taps = {}, axisG = null, boardTitle = null, nLab = null;
+    var rowEl = {}, rowCard = {}, rowCnt = {}, rowName = {}, rowPath = {}, rowLast = {}, rowCenter = {}, muLine = null, muLab = null, taps = {}, axisG = null, boardTitle = null, nLab = null;
     function drawBoard(){
       gBoard.textContent = ''; gDots.textContent = '';
       var b = G.bd, phone = G.phone;
@@ -526,7 +526,7 @@
         rowEl[m] = r; rowName[m] = nm; rowCnt[m] = cnt;
         rowPath[m] = mk('path', 'sl2-mdots', { d: '' }, gDots);
         rowLast[m] = mk('circle', 'sl2-mlast', { r: 0, cx: -20, cy: -20 }, gDots);
-        rowCentre[m] = mk('path', 'sl2-centre', { d: '' }, gDots);
+        rowCenter[m] = mk('path', 'sl2-center', { d: '' }, gDots);
       });
       // the axis and the population mean
       axisG = mk('g', 'sl2-axis', null, gBoard);
@@ -565,7 +565,7 @@
       return { pos: pos, rad: rad };
     }
     function dotsPath(pos, rad){ var s = ''; for(var i = 0; i < pos.length; i++){ var p = pos[i]; s += 'M' + n1(p[0] - rad) + ' ' + n1(p[1]) + 'a' + n1(rad) + ' ' + n1(rad) + ' 0 1 0 ' + n1(2 * rad) + ' 0a' + n1(rad) + ' ' + n1(rad) + ' 0 1 0 ' + n1(-2 * rad) + ' 0'; } return s; }
-    /* drawn[m]: the means drawn in each row this frame (the landed ones); every count and centre is read from these */
+    /* drawn[m]: the means drawn in each row this frame (the landed ones); every count and center is read from these */
     var drawn = {}; ROWS.forEach(function(m){ drawn[m] = []; });
     function paintBoard(){
       if(!G) return;
@@ -581,9 +581,9 @@
         var li = cur && S.last && S.last.m === m && vals.length ? vals.length - 1 : -1;
         if(li >= 0){ var p = st.pos[li]; at(rowLast[m], { cx: p[0], cy: p[1], r: st.rad + 2.2 }); rowLast[m].style.display = ''; }
         else rowLast[m].style.display = 'none';
-        // the centre of 20 or more means: a short bar above the dots
-        if(vals.length >= 20){ var c = xs(meanOf(vals)), y0 = rowTop(m) + 5; at(rowCentre[m], { d: 'M' + n1(c) + ' ' + n1(y0) + 'V' + n1(rowBase(m) + 2) }); rowCentre[m].style.display = ''; }
-        else rowCentre[m].style.display = 'none';
+        // the center of 20 or more means: a short bar above the dots
+        if(vals.length >= 20){ var c = xs(meanOf(vals)), y0 = rowTop(m) + 5; at(rowCenter[m], { d: 'M' + n1(c) + ' ' + n1(y0) + 'V' + n1(rowBase(m) + 2) }); rowCenter[m].style.display = ''; }
+        else rowCenter[m].style.display = 'none';
       });
       txt(nLab, 'n = ' + S.n);
     }
@@ -662,7 +662,7 @@
       }
       if(vals.length >= 20){
         var v = verdict(vals), c = meanOf(vals);
-        cause.set([{ t: CARD[m], role: 'meth' }, { t: vals.length + ' samples', role: 'stat' }, { t: 'centre ' + vF(c), role: 'stat' }, { t: v === 'on' ? 'on ' + mu : (v === 'below' ? 'below ' : 'above ') + mu, role: v === 'on' ? 'pop' : 'bias' }]);
+        cause.set([{ t: CARD[m], role: 'meth' }, { t: vals.length + ' samples', role: 'stat' }, { t: 'center ' + vF(c), role: 'stat' }, { t: v === 'on' ? 'on ' + mu : (v === 'below' ? 'below ' : 'above ') + mu, role: v === 'on' ? 'pop' : 'bias' }]);
         return;
       }
       if(cur && cur.method === m && S.last && S.last.m === m && vals.length){
@@ -784,7 +784,7 @@
       var st = S.stream; if(!st) return;
       drawn[st.m] = S.rows[st.m].slice(); S.stream = null; S.phase = 'idle';
       paintBoard(); setCause(); takeaway(st.m); refHtml();
-      say(CARD[st.m] + ': ' + drawn[st.m].length + ' sample means, centred at ' + vF(meanOf(drawn[st.m])) + '; μ = ' + vF(pop().mu) + '.');
+      say(CARD[st.m] + ': ' + drawn[st.m].length + ' sample means, centered at ' + vF(meanOf(drawn[st.m])) + '; μ = ' + vF(pop().mu) + '.');
     }
     function setMethod(m){
       stopAll(); hideCue(true); S.sel = -1; cause.take(null);
@@ -891,7 +891,7 @@
       var s = sc(), P2 = pop(), cur = S.cur, n = S.n, k = Math.floor(P2.N / n);
       var h = '<p class="sl2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use it, step by step.</p>';
       h += '<h3>What you are looking at</h3><p><b>The population</b> (the picture): all ' + P2.N + ' ' + esc(s.units) + ' in ' + esc(s.where) + ', each shaded by its ' + esc(s.variable) + ' (lighter is less, darker is more). Their mean is the parameter, <b>μ = ' + vF(P2.mu) + ' ' + esc(s.unitOf) + '</b>. In real life nobody knows μ; here you can see it, so you can see where each method lands.</p>';
-      h += '<p><b>The board</b>: one row per way of sampling. Each dot is the mean x̄ of one sample of n = ' + n + '. The blue line is μ. The top four rows use chance; Convenience and Voluntary do not. After 20 samples a short bar marks the centre of the row.</p>';
+      h += '<p><b>The board</b>: one row per way of sampling. Each dot is the mean x̄ of one sample of n = ' + n + '. The blue line is μ. The top four rows use chance; Convenience and Voluntary do not. After 20 samples a short bar marks the center of the row.</p>';
       h += '<h3>The six methods, here</h3><ul>';
       h += '<li><b>Simple random.</b> Label the ' + P2.N + ' ' + esc(s.units) + ' 1 to ' + P2.N + ', generate random integers from 1 to ' + P2.N + ', skip repeats, and take the first ' + n + ' different labels. Every group of ' + n + ' is equally likely.</li>';
       h += '<li><b>Stratified.</b> Split by ' + esc(s.strata.word) + ' (' + s.strata.groups.map(function(g){ return esc(g.name); }).join(', ') + ') and take a simple random sample inside each, in proportion to its size: ' + M.samplingLab.allocate(P2.strata.map(function(x){ return x.n; }), n).join(' + ') + ' = ' + n + '. ' + esc(s.stratWhy) + '</li>';
@@ -934,7 +934,7 @@
       // for the sweep test only (window.ApStatSamplingLab when window.LevlToolTest is set before the page loads)
       _t: { S: S, G: function(){ return G; }, U: function(){ return U; }, drawn: function(){ return drawn; }, xs: function(v){ return xs(v); }, stack: stackOf, litVals: litVals,
         drawOne: drawOne, drawMany: drawMany, setMethod: setMethod, setScene: function(i){ pick.value = String(i); setScene(i); }, setN: function(v){ kN.value(v, true); }, startOver: startOver,
-        els: function(){ return { rowCnt: rowCnt, rowPath: rowPath, rowCentre: rowCentre, rowLast: rowLast, muLab: muLab, muLine: muLine, nLab: nLab }; }, tapUnit: function(i){ S.sel = i; paintMarks(); setCause(); }, busy: busy, cause: cause, verdict: verdict, meanOf: meanOf, relayout: relayout, finish: function(){ stopAll(); }, kN: function(){ return kN; } }
+        els: function(){ return { rowCnt: rowCnt, rowPath: rowPath, rowCenter: rowCenter, rowLast: rowLast, muLab: muLab, muLine: muLine, nLab: nLab }; }, tapUnit: function(i){ S.sel = i; paintMarks(); setCause(); }, busy: busy, cause: cause, verdict: verdict, meanOf: meanOf, relayout: relayout, finish: function(){ stopAll(); }, kN: function(){ return kN; } }
     };
   }
   function quiz(host, data){

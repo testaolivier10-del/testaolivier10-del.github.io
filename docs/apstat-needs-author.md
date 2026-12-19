@@ -229,3 +229,18 @@ pair (the drill would need a units answer per design). Until then the solution n
   normal curve with mean np and SD √(np(1 − p)) over the binomial bars "for comparison only". It is removed because the
   normal approximation to the binomial is not in the revised course (`ced-text`). Confirm, or say whether a comparison
   figure may appear in "?".
+
+## Sampling lab and Sampling distributions v2 (2026-12-19, lean round 2)
+
+- **Differences in the revised course.** `sampling-distributions` keeps its Differences tab and `diff` drill
+  (√(σ₁²/n₁ + σ₂²/n₂), "variances add" for two independent statistics). The authoring guide excludes combining random
+  variables; confirm the sampling distribution of a difference of two means or proportions is still taught in the
+  2026-27 course, or move the tab behind a "beyond the exam" note.
+- **"Biased" in Explore.** `sampling-lab` calls a row biased when its center is more than 3 standard errors and a
+  quarter SD from μ after 20 samples; a teacher may prefer a plainer rule or none (only the takeaway uses it).
+- **New bias scenarios.** 21 authored scenarios in seven new `sampling-lab` contexts; each direction (over or under)
+  is argued in its "how" line, but some rest on a plausible behaviour (for example that renters who feel overcharged
+  are the ones who post their rent). A teacher read is welcome.
+- **New populations.** Nine `sampling-distributions` populations for the shape drill are illustrative shapes (gamma
+  and normal mixtures on bins), not real data; their stated shapes (skewed right or left, uniform) match their
+  histograms.

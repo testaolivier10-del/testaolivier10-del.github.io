@@ -97,11 +97,14 @@ export function check(data, map) {
       const looks = /every [0-9]+(st|nd|rd|th)/.test(plain) ? 'sys' : /simple random sample from each/.test(plain) ? 'strat' : /at random and .* every one of/.test(plain) ? 'cluster'
         : /choose(s)? to (answer|fill|call)|call in|calls?\b|fill it in/.test(plain) && !/random number/.test(plain) ? 'vol' : /random number generator to choose/.test(plain) ? 'srs' : 'conv';
       if (looks !== m) errs.push(`${w}: the text reads as ${looks}, the key says ${m}`);
-      if (m === 'sys' && !plain.includes(`random number from 1 to ${Math.floor(c.N / c.n)}`)) errs.push(`${w}: systematic start range is not 1 to N / n`);
+      if (m === 'sys') { const n = +(/until there are (\d+)/.exec(plain) || [])[1]; if (!c.sysN.includes(n) || !plain.includes(`random number from 1 to ${Math.floor(c.N / n)}`)) errs.push(`${w}: systematic start range is not 1 to N / n`); }
+      if (m === 'cluster') { const k = +(/chooses (\d+) /.exec(plain) || [])[1]; if (!(k >= 2) || !c.clusterN.includes(k * c.clusters.size)) errs.push(`${w}: cluster count ${k} is not a listed sample size`); }
     }
     if (p.type === 'procedure') {
       const NN = c.N.toLocaleString('en-US');
-      const want = { label: `from 1 to ${NN}.`, generate: `integers from 1 to ${NN}.`, repeats: 'Ignore any repeated number', select: `first ${c.n} different numbers` };
+      const n = +(/simple random sample of (\d+) of the/.exec(plain) || [])[1];
+      if (!(n > 0 && n < c.N)) errs.push(`${w}: procedure sample size ${n}`);
+      const want = { label: `from 1 to ${NN}.`, generate: `integers from 1 to ${NN}.`, repeats: 'Ignore any repeated number', select: `first ${n} different numbers` };
       for (const [k, frag] of Object.entries(want)) if (!step(k) || !right(step(k)).includes(frag)) errs.push(`${w}: procedure step ${k} key is "${step(k) && right(step(k))}"`);
     }
     if (p.type === 'bias') {

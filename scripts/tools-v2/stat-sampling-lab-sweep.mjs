@@ -2,8 +2,8 @@
 /* Tools v2 sweep: AP Statistics, Sampling lab (docs/tools-v2-stat-sampling-lab-brief.md). The checks are in
    scripts/tools-v2/stat-lean-sweep-lib.mjs. States: the first visit with its cue; one sample of each method; Draw 100
    for a random and a nonrandom row (the takeaway); a tapped unit; n at each end; each population (the field has no
-   voluntary row); Start over. AGREE: every row's count is the number of dots drawn in it; a row's centre bar and the
-   cause line's centre are the mean of its drawn dots; the lit units are the ones the cause line counts, and its x̄ is
+   voluntary row); Start over. AGREE: every row's count is the number of dots drawn in it; a row's center bar and the
+   cause line's center are the mean of its drawn dots; the lit units are the ones the cause line counts, and its x̄ is
    their mean; the μ line and its label sit at the population mean; the n label is the knob's value; the newest dot's
    ring sits on the newest dot.
    Usage: node scripts/tools-v2/stat-sampling-lab-sweep.mjs [--width <px>] [--frames] [--shots <dir>] */
@@ -25,9 +25,9 @@ const AGREE = () => {
     const t = E.rowCnt[m].textContent;
     if (!/not here/.test(t) && +t.replace(/\D/g, '') !== k) out.push(`${m}: the card says "${t}", ${k} dots drawn`);
     if (drawn[m].length >= 20) {
-      const c = X.meanOf(drawn[m]), bx = +(/^M([-\d.]+)/.exec(E.rowCentre[m].getAttribute('d')) || [])[1];
-      if (Math.abs(bx - X.xs(c)) > 0.6) out.push(`${m}: centre bar at ${bx}, mean ${X.xs(c)}`);
-      if (m === S.method && !take && S.sel < 0 && !X.busy() && pills[2] && pills[2] !== 'centre ' + fx(c, dd)) out.push(`cause "${pills[2]}" vs centre ${fx(c, dd)}`);
+      const c = X.meanOf(drawn[m]), bx = +(/^M([-\d.]+)/.exec(E.rowCenter[m].getAttribute('d')) || [])[1];
+      if (Math.abs(bx - X.xs(c)) > 0.6) out.push(`${m}: center bar at ${bx}, mean ${X.xs(c)}`);
+      if (m === S.method && !take && S.sel < 0 && !X.busy() && pills[2] && pills[2] !== 'center ' + fx(c, dd)) out.push(`cause "${pills[2]}" vs center ${fx(c, dd)}`);
     }
   }
   // lit units: the drawn class, the rings, the cause line's count and x̄

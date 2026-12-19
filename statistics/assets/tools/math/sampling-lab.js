@@ -207,9 +207,16 @@
 
   function genMethod(r, ctx){
     var ms = ctx.vol ? METHODS : METHODS.filter(function(m){ return m !== 'vol'; });
-    var method = pick(r, ms), n = ctx.n, nums = { n: n };
+    // the sample size changes from problem to problem (owner 2026-12-16, depth): each method draws from the sizes its
+    // numbers allow (a systematic n divides N, a cluster n is a whole number of at least two clusters)
+    var method = pick(r, ms), nums = {}, n;
+    if(method === 'sys') n = pick(r, ctx.sysN);
+    else if(method === 'strat') n = pick(r, ctx.stratN);
+    else if(method === 'cluster'){ var cn = ctx.clusterN.filter(function(x){ return x / ctx.clusters.size >= 2; }); n = cn.length ? pick(r, cn) : Math.max(2, Math.round(ctx.n / ctx.clusters.size)) * ctx.clusters.size; }
+    else n = pick(r, sizes(ctx));
+    nums.n = n;
     if(method === 'strat') nums.alloc = allocate(ctx.strata.groups.map(function(g){ return g.size; }), n);
-    if(method === 'cluster'){ nums.m = Math.max(2, Math.round(n / ctx.clusters.size)); nums.n = nums.m * ctx.clusters.size; }
+    if(method === 'cluster'){ nums.m = n / ctx.clusters.size; nums.n = n; }
     if(method === 'sys') nums.k = Math.floor(ctx.N / n);
     var text = '<p>' + ctx.lead + ' ' + describe(ctx, method, r, nums) + '</p>';
     var WHY = {
@@ -272,8 +279,10 @@
     return { ctx: ctx.id, topic: method === 'conv' || method === 'vol' ? 'sampling-problems' : ctx.topic, type: 'method', text: text, steps: steps, solution: sol, figure: { method: method, nums: nums } };
   }
 
+  /* every sample size a context's problems may use */
+  function sizes(ctx){ var all = [ctx.n].concat(ctx.sysN || [], ctx.stratN || []), seen = {}; return all.filter(function(x){ if(seen[x] || x >= ctx.N) return false; seen[x] = true; return true; }).sort(function(a, b){ return a - b; }); }
   function genProcedure(r, ctx){
-    var N = ctx.N, n = ctx.n, U = ctx.units;
+    var N = ctx.N, n = pick(r, sizes(ctx)), U = ctx.units;
     var labelOpts = [
       { t: 'Label the ' + U + ' from 1 to ' + fN(N) + '.', ok: true, why: 'Every ' + ctx.unit + ' needs its own number so the random numbers can point at it.' },
       { t: 'Label the ' + U + ' from 1 to ' + n + '.', ok: false, why: 'Only ' + n + ' labels for ' + fN(N) + ' ' + U + ' leaves most of the population out. Label all ' + fN(N) + '.' },
@@ -386,7 +395,7 @@
 
   M.register('samplingLab', {
     METHODS: METHODS, NAME: NAME, SHORT: SHORT, RANDOM: RANDOM, TYPES: TYPES, BIAS: BIAS,
-    population: population, allocate: allocate, srsDraws: srsDraws, draw: draw, repeatMeans: repeatMeans,
+    population: population, allocate: allocate, sizes: sizes, srsDraws: srsDraws, draw: draw, repeatMeans: repeatMeans,
     mean: mean, sd: sd, ord: ord, generate: generate
   });
 })();

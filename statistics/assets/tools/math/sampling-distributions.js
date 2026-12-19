@@ -55,6 +55,16 @@
       lo: 40, width: 3, bins: 20, shape: { dist: 'mix', parts: [{ w: 0.35, mu: 55, sd: 5 }, { w: 0.65, mu: 80, sd: 6 }] } },
     heights: { id: 'heights', kind: 'mean', name: 'Heights', shapeWord: 'approximately normal', what: 'height', whats: 'heights', unit: 'cm', who: 'adults',
       lo: 142, width: 2, bins: 22, shape: { dist: 'normal', mu: 163, sd: 7 } },
+    // more populations for the shape drills (depth, owner 2026-12-16); Explore keeps the four above
+    tips: { id: 'tips', kind: 'mean', name: 'Restaurant tips', shapeWord: 'skewed right', what: 'tip', whats: 'tips', unit: 'dollars', who: 'diners', lo: 0, width: 1, bins: 22, shape: { dist: 'gamma', k: 2.5, theta: 2.4 } },
+    songs: { id: 'songs', kind: 'mean', name: 'Song lengths', shapeWord: 'skewed right', what: 'song length', whats: 'song lengths', unit: 'minutes', who: 'songs', lo: 1.5, width: 0.25, bins: 22, shape: { dist: 'gamma', k: 3, theta: 0.5, shift: 1.5 } },
+    exams: { id: 'exams', kind: 'mean', name: 'Exam scores', shapeWord: 'skewed left', what: 'exam score', whats: 'exam scores', unit: 'points', who: 'students', lo: 40, width: 3, bins: 20, shape: { dist: 'mix', parts: [{ w: 0.72, mu: 86, sd: 6 }, { w: 0.28, mu: 68, sd: 9 }] } },
+    bulbs: { id: 'bulbs', kind: 'mean', name: 'Bulb lifetimes', shapeWord: 'skewed right', what: 'bulb lifetime', whats: 'bulb lifetimes', unit: 'hours', who: 'bulbs', lo: 0, width: 100, bins: 22, shape: { dist: 'gamma', k: 1.8, theta: 300 } },
+    elevator: { id: 'elevator', kind: 'mean', name: 'Elevator waits', shapeWord: 'uniform', what: 'wait for the elevator', whats: 'elevator waits', unit: 'minutes', who: 'riders', lo: 0, width: 0.5, bins: 16, shape: { dist: 'uniform' } },
+    homes: { id: 'homes', kind: 'mean', name: 'Home prices', shapeWord: 'skewed right', what: 'home price', whats: 'home prices', unit: 'thousand dollars', who: 'homes', lo: 100, width: 50, bins: 20, shape: { dist: 'gamma', k: 3, theta: 70, shift: 100 } },
+    stays: { id: 'stays', kind: 'mean', name: 'Hospital stays', shapeWord: 'skewed right', what: 'hospital stay', whats: 'hospital stays', unit: 'days', who: 'patients', lo: 0, width: 1, bins: 18, shape: { dist: 'gamma', k: 1.6, theta: 2.5 } },
+    reaction: { id: 'reaction', kind: 'mean', name: 'Reaction times', shapeWord: 'skewed right', what: 'reaction time', whats: 'reaction times', unit: 'milliseconds', who: 'drivers', lo: 150, width: 20, bins: 20, shape: { dist: 'gamma', k: 4, theta: 30, shift: 150 } },
+    naps: { id: 'naps', kind: 'mean', name: 'Nightly sleep', shapeWord: 'skewed left', what: 'night of sleep', whats: 'nights of sleep', unit: 'hours', who: 'adults', lo: 3, width: 0.3, bins: 20, shape: { dist: 'mix', parts: [{ w: 0.8, mu: 7.4, sd: 0.7 }, { w: 0.2, mu: 5.4, sd: 0.9 }] } },
     lefties: { id: 'lefties', kind: 'prop', name: 'Left-handed', p: 0.10, what: 'left-handed', yes: 'left-handed', no: 'right-handed', who: 'students' },
     bond: { id: 'bond', kind: 'prop', name: 'Bond support', p: 0.56, what: 'support the bond', yes: 'support it', no: 'do not', who: 'voters' }
   };
