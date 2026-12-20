@@ -20,8 +20,8 @@
    - the formula page lists the rules, theorems and set-ups to know, each
      with a topic that teaches it and only live trainers;
    - the generator serves no forms and no unit tests before anything is
-     published, a unit test once one is, and with every unit published the
-     exams, prompts, formula page and 12-question unit tests. */
+     published, and with every unit published the exams, prompts and
+     formula page; never a free unit test page (removed, owner 2026-12-20). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, mkdtempSync } from 'node:fs';
@@ -279,7 +279,7 @@ test('the formula page lists the rules, theorems and set-ups to know', () => {
   for (const r of NOT_ON) { assert.ok(topics.has(r[2]), r[0]); assert.equal(Tex.check(r[0] + ' ' + r[1]).length, 0, r[0]); }
 });
 
-test('the generator serves nothing before a unit is published, and a unit test, the formula and score pages once one is', () => {
+test('the generator serves nothing before a unit is published, and the formula and score pages once one is', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'apcalc-exams-')), 'calculus');
   execFileSync(process.execPath, ['scripts/build-apcalc.mjs', '--out', out], { env: { ...process.env, APCALC_DATA: '', APCALC_PUBLISHED: '' } });
   assert.deepEqual(JSON.parse(readFileSync(join(out, 'assets/exams/forms.json'), 'utf8')), []);
@@ -287,10 +287,7 @@ test('the generator serves nothing before a unit is published, and a unit test, 
   assert.equal(existsSync(join(out, 'unit-tests')), false);
   const out2 = join(mkdtempSync(join(tmpdir(), 'apcalc-exams-')), 'calculus');
   execFileSync(process.execPath, ['scripts/build-apcalc.mjs', '--out', out2], { env: { ...process.env, APCALC_DATA: 'scripts/test/fixtures/apcalc-data', APCALC_PUBLISHED: 'unit-6' } });
-  const html = readFileSync(join(out2, 'unit-tests/unit-6.html'), 'utf8');
-  assert.ok((html.match(/<div class="calc-q" data-qid=/g) || []).length >= 4, 'a sample of the unit\'s questions (the fixture is one small topic)');
-  assert.match(html, /<details class="calc-q-key">/, 'answers readable without JavaScript');
-  assert.match(html, /<math class="calc-m">/, 'with rendered math');
+  assert.equal(existsSync(join(out2, 'unit-tests')), false, 'no free unit test pages (owner 2026-12-20)');
   const calc = readFileSync(join(out2, 'score-calculator.html'), 'utf8');
   assert.match(calc, /50 &times; \(multiple-choice right &divide; 42\) \+ 50 &times; \(free-response points &divide; 54\)/);
   assert.match(calc, /66 or more is shown as a 5, 49 or more as a 4, 40 or more as a 3, 23 or more as a 2/);
@@ -301,7 +298,7 @@ test('the generator serves nothing before a unit is published, and a unit test, 
   assert.doesNotMatch(f, /href="tools\//, 'no trainer is live in the fixture, so none is linked');
 });
 
-test('with every unit published: the exams, the prompts, the formula page and 12-question unit tests', () => {
+test('with every unit published: the exams, the prompts, the formula page, no free unit test pages', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'apcalc-exams-')), 'calculus');
   execFileSync(process.execPath, ['scripts/build-apcalc.mjs', '--out', out], { env: { ...process.env, APCALC_DATA: '', APCALC_PUBLISHED: 'skills-math,unit-1,unit-2,unit-3,unit-4,unit-5,unit-6,unit-7,unit-8' }, maxBuffer: 1 << 26 });
   const forms = JSON.parse(readFileSync(join(out, 'assets/exams/forms.json'), 'utf8'));
@@ -317,13 +314,7 @@ test('with every unit published: the exams, the prompts, the formula page and 12
   assert.equal(j.prompts.filter(p => p.free).length, FREE_JUSTIFY);
   assert.ok(j.prompts.slice(0, FREE_JUSTIFY).every(p => p.free), 'the first prompts in course order are the free ones');
   for (const p of j.prompts) for (const t of [p.context, p.prompt, ...p.checklist, p.earns.answer, p.earns.why, p.misses.answer, p.misses.why]) assert.doesNotMatch(t.replace(/<annotation[^>]*>[\s\S]*?<\/annotation>/g, ''), /\$/, `${p.id}: math is rendered`);
-  for (let n = 1; n <= 8; n++) {
-    const html = readFileSync(join(out, `unit-tests/unit-${n}.html`), 'utf8');
-    assert.equal((html.match(/<div class="calc-q" data-qid=/g) || []).length, 12, `unit ${n} sample has 12 questions`);
-    assert.match(html, new RegExp(`practice\\.html\\?unit=unit-${n}`));
-    assert.match(html, /<details class="calc-q-key">/, 'answers readable without JavaScript');
-    assert.doesNotMatch(html, /calc-exam-/, 'exam-only questions never appear on a free page');
-  }
+  assert.equal(existsSync(join(out, 'unit-tests')), false, 'no free unit test pages (owner 2026-12-20)');
   const eq = readFileSync(join(out, 'formula-sheet.html'), 'utf8');
   assert.equal((eq.match(/<th scope="row">/g) || []).length, EQ.flatMap(s => s.rows).length);
   const linked = [...eq.matchAll(/href="tools\/([a-z-]+)\.html"/g)].map(m => m[1]);

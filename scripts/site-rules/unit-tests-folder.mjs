@@ -1,16 +1,19 @@
-// Consistency audit 2026-11, B14: no course has a unit-tests/index.html, so nothing may link the bare
-// folder (`unit-tests/` or `unit-tests/index.html`); every link names one unit's test, unit-tests/unit-N.html.
-// A course that adds an index page passes again on its own.
-import { readFileSync, existsSync } from 'node:fs';
-import { join, relative, dirname } from 'node:path';
+// The free unit test pages (<course>/unit-tests/<unit>.html) were removed in every course (owner 2026-12-20):
+// a unit test is taken in Practice (pick the unit) or as the timed unit test in Exams, and the site Worker sends
+// the old addresses to <course>/practice.html?unit=<unit> (worker/site/index.js). So no course may have a
+// unit-tests folder again, and no page may link one. (Replaces the 2026-11 audit rule B14 on the bare folder.)
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
 
 export default function ({ ROOT, fail, htmlFiles }) {
-  const LINK = /href="([^"#?:]*unit-tests\/(?:index\.html)?)(?:[#?][^"]*)?"/g;
+  for (const d of readdirSync(ROOT)) {
+    if (d.startsWith('.') || d === 'node_modules') continue;
+    const dir = join(ROOT, d, 'unit-tests');
+    if (existsSync(dir) && statSync(dir).isDirectory()) fail(`${d}/unit-tests/: the free unit test pages were removed (owner 2026-12-20); unit tests live in Practice and Exams`);
+  }
+  const LINK = /href="([^"#?:]*unit-tests\/[^"]*)"/g;
   for (const f of htmlFiles) {
     const html = readFileSync(f, 'utf8');
-    for (const m of html.matchAll(LINK)) {
-      const target = join(dirname(f), m[1].replace(/index\.html$/, ''), 'index.html');
-      if (!existsSync(target)) fail(`${relative(ROOT, f)}: links the unit-tests folder (${m[1]}), which has no index page; link one unit's test instead`);
-    }
+    for (const m of html.matchAll(LINK)) fail(`${relative(ROOT, f)}: links ${m[1]}, a removed unit test page; link practice.html?unit=<unit> instead`);
   }
 }

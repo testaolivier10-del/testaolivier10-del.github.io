@@ -31,7 +31,7 @@ function build(published) {
 test('a published unit builds every page kind, math rendered and graphs plotted, and the course rules pass', () => {
   const { root, files, html } = build('unit-6');
   const rel = files.map(f => f.slice(root.length + 1));
-  for (const p of ['calculus/index.html', 'calculus/learn.html', 'calculus/glossary.html', 'calculus/units/unit-6.html', 'calculus/unit-sheets/unit-6.html', `calculus/lessons/${T}.html`, `calculus/notes/${T}.html`, 'calculus/practice.html', 'calculus/exams.html', 'calculus/frq.html', 'calculus/formula-sheet.html', 'calculus/score-calculator.html', 'calculus/unit-tests/unit-6.html', 'calculus/assets/bank/unit-6.json', 'calculus/assets/bank/unit-6-why.json', 'calculus/assets/bank/index.json', 'calculus/assets/calc-curriculum.js']) assert.ok(rel.includes(p), p);
+  for (const p of ['calculus/index.html', 'calculus/learn.html', 'calculus/glossary.html', 'calculus/units/unit-6.html', 'calculus/unit-sheets/unit-6.html', `calculus/lessons/${T}.html`, `calculus/notes/${T}.html`, 'calculus/practice.html', 'calculus/exams.html', 'calculus/frq.html', 'calculus/formula-sheet.html', 'calculus/score-calculator.html', 'calculus/assets/bank/unit-6.json', 'calculus/assets/bank/unit-6-why.json', 'calculus/assets/bank/index.json', 'calculus/assets/calc-curriculum.js']) assert.ok(rel.includes(p), p);
   assert.ok(rel.every(r => !hasApToken(r.slice(5))));
   const fails = [];
   trademark({ ROOT: root, fail: m => fails.push(m), htmlFiles: html });

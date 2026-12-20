@@ -1138,7 +1138,7 @@ window.ApPrecalcCurriculum = ${JSON.stringify(data)};
 
 /* Generated places hold nothing else. With no map, every generated file
    left behind is stale. */
-const OWNED_DIRS = ['lessons', 'notes', 'units', 'unit-sheets', 'assets/bank', 'frq', 'assets/frq', 'tools', 'assets/tool-data', 'unit-tests', 'assets/exams'];
+const OWNED_DIRS = ['lessons', 'notes', 'units', 'unit-sheets', 'assets/bank', 'frq', 'assets/frq', 'tools', 'assets/tool-data', 'assets/exams'];
 const OWNED_FILES = ['index.html', 'learn.html', 'glossary.html', 'assets/pcalc-curriculum.js', 'assets/glossary.json', 'assets/notes-index.json', 'assets/summaries.json',
   'formula-sheet.html', 'assets/justify.json',
   ...(C.pages.apps || []).map(a => `${a.slug}.html`)];

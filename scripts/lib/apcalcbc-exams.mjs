@@ -1,5 +1,5 @@
 /* AP® Calculus BC Phase 3 (docs/apcalcbc-spec.md row 3): what BC adds to AB's
-   exams, justification trainer, formula page and unit tests. AB's code
+   exams, justification trainer and formula page. AB's code
    (scripts/lib/apcalc-exams.mjs, apcalc-entry.mjs) reads these only when the
    course is BC (APCALC_COURSE=bc), so AB's output does not change.
 
@@ -8,15 +8,10 @@
      CBC_JUSTIFY_NUMBERS    every number in a BC prompt, recomputed here
      BC_EQ, BC_NOT_ON       BC rows for the formula page, merged into AB's groups
      mergeEq(EQ, NOT_ON)    the BC formula page's groups and "easy to forget" lines
-     loadUnitTests(dir)     calculus-bc/data/unit-tests.json: the free unit tests
-                            chosen by hand for Units 9 and 10
-     checkUnitTests(t, ctx) its rules
 
    The numerical work is our own (composite Simpson, bisection, a central
    difference, Euler steps), written apart from the scratch script that wrote
    the items, so a key that disagrees with the math fails the content check. */
-import { readFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
 
 export const BC_JUSTIFY_SKILLS = {
   series: 'Series: name the test, check its conditions, test both endpoints',
@@ -157,47 +152,4 @@ export const BC_NOT_ON = [
 export function mergeEq(EQ, NOT_ON) {
   const eq = EQ.map(g => ({ ...g, rows: [...g.rows, ...(BC_EQ[g.id] || [])] }));
   return { eq: [...eq, ...BC_GROUPS], notOn: [...NOT_ON, ...BC_NOT_ON] };
-}
-
-/* ------------------------------------------------------------ unit tests */
-export const UNIT_TEST_SIZE = 12;
-export function loadUnitTests(dataDir) {
-  const p = join(dataDir, 'unit-tests.json');
-  return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')).units || {} : {};
-}
-/* ctx: { map, bank: Map(id -> item), lessonChecks: Set, formIds: Set }.
-   A hand-picked unit test has 12 questions from its unit, each a single-answer
-   or numeric bank item (the types the free page renders), none a lesson check
-   or a practice-exam question, a set's items together in authored order, and
-   at least two thirds of the unit's CED topics. */
-export function checkUnitTests(tests, ctx) {
-  const errs = [];
-  for (const [unit, ids] of Object.entries(tests)) {
-    const w = `unit test ${unit}`;
-    const ch = ctx.map.chapters.find(c => c.id === unit);
-    if (!ch || ch.part !== 'course') { errs.push(`${w}: not a course unit`); continue; }
-    if (!Array.isArray(ids) || ids.length !== UNIT_TEST_SIZE) errs.push(`${w}: has ${(ids || []).length} questions, not ${UNIT_TEST_SIZE}`);
-    if (new Set(ids).size !== ids.length) errs.push(`${w}: a question is listed twice`);
-    const seenStim = [];
-    let last = null;
-    for (const id of ids || []) {
-      const q = ctx.bank.get(id);
-      if (!q) { errs.push(`${w}: unknown question ${id}`); last = null; continue; }
-      if (q.unit !== unit) errs.push(`${w}: ${id} is from ${q.unit}`);
-      if (!['single', 'numeric'].includes(q.type)) errs.push(`${w}: ${id} is type ${q.type}; the free page takes single-answer and numeric items`);
-      if (q.calc) errs.push(`${w}: ${id} is a calculator item`);
-      if (ctx.lessonChecks.has(id)) errs.push(`${w}: ${id} is a lesson check item (already on a free lesson)`);
-      if (ctx.formIds.has(id)) errs.push(`${w}: ${id} is in a practice exam`);
-      if (q.stimulus) {
-        if (last && last.stimulus === q.stimulus) { if (ctx.orderOf(id) <= ctx.orderOf(last.id)) errs.push(`${w}: set ${q.stimulus} is not in authored order`); }
-        else if (seenStim.includes(q.stimulus)) errs.push(`${w}: set ${q.stimulus} is split; keep its items together`);
-        seenStim.push(q.stimulus);
-      }
-      last = q;
-    }
-    const topics = ctx.map.topics.filter(t => t.chapter === unit);
-    const covered = new Set((ids || []).map(id => (ctx.bank.get(id) || {}).topic));
-    if (covered.size * 3 < topics.length * 2) errs.push(`${w}: covers ${covered.size} of the unit's ${topics.length} topics (at least two thirds)`);
-  }
-  return errs;
 }

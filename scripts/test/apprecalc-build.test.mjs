@@ -33,7 +33,7 @@ function build(published, data = FIX) {
 test('a published unit builds every page kind, math rendered and graphs plotted, and the course rules pass', () => {
   const { root, files, html } = build('unit-3');
   const rel = files.map(f => f.slice(root.length + 1));
-  for (const p of ['precalculus/index.html', 'precalculus/learn.html', 'precalculus/glossary.html', 'precalculus/units/unit-3.html', 'precalculus/unit-sheets/unit-3.html', `precalculus/lessons/${T}.html`, `precalculus/notes/${T}.html`, 'precalculus/practice.html', 'precalculus/exams.html', 'precalculus/frq.html', 'precalculus/justify.html', 'precalculus/formula-sheet.html', 'precalculus/unit-tests/unit-3.html', 'precalculus/assets/bank/unit-3.json', 'precalculus/assets/bank/unit-3-why.json', 'precalculus/assets/bank/index.json', 'precalculus/assets/pcalc-curriculum.js']) assert.ok(rel.includes(p), p);
+  for (const p of ['precalculus/index.html', 'precalculus/learn.html', 'precalculus/glossary.html', 'precalculus/units/unit-3.html', 'precalculus/unit-sheets/unit-3.html', `precalculus/lessons/${T}.html`, `precalculus/notes/${T}.html`, 'precalculus/practice.html', 'precalculus/exams.html', 'precalculus/frq.html', 'precalculus/justify.html', 'precalculus/formula-sheet.html', 'precalculus/assets/bank/unit-3.json', 'precalculus/assets/bank/unit-3-why.json', 'precalculus/assets/bank/index.json', 'precalculus/assets/pcalc-curriculum.js']) assert.ok(rel.includes(p), p);
   assert.ok(!rel.includes('precalculus/score-calculator.html'), 'no score calculator (spec section 1)');
   assert.ok(rel.every(r => !hasApToken(r.slice(5))));
   const fails = [];

@@ -41,7 +41,7 @@ import { fileURLToPath } from 'node:url';
 import { ROOT, loadMap, ALLOWED_LICENSES, hasApToken, trademarkProblems, COURSE, IS_BC, intervalTex, dataDirs } from './lib/apcalc-build.mjs';
 import { loadExams, loadJustify, checkForms, checkJustify, checkNumbers, JUSTIFY_SKILLS, BC_FRQ_SLOTS } from './lib/apcalc-exams.mjs';
 import { JUSTIFY_NUMBERS } from './lib/apcalc-exams.mjs';
-import { CBC_EXAM_NUMBERS, CBC_JUSTIFY_NUMBERS, loadUnitTests, checkUnitTests } from './lib/apcalcbc-exams.mjs';
+import { CBC_EXAM_NUMBERS, CBC_JUSTIFY_NUMBERS } from './lib/apcalcbc-exams.mjs';
 import { scanPage } from './lib/apcalc-map.mjs';
 import { Expr, Tex, Plot } from './lib/apcalc-mathlib.mjs';
 export { trademarkProblems };
@@ -707,8 +707,6 @@ if (isMain) {
     }
     for (const q of ex.items) if (!ex.forms.some(f => (f.mcq || []).flat().includes(q.id))) bad2(`${q.id}: an exam-only item in no form`);
     for (const e of checkNumbers(examItems, prompts, IS_BC ? { exam: CBC_EXAM_NUMBERS, justify: [...JUSTIFY_NUMBERS, ...CBC_JUSTIFY_NUMBERS] } : undefined)) bad2(e);
-    // BC: the hand-picked free unit tests (calculus-bc/data/unit-tests.json).
-    if (IS_BC) for (const e of checkUnitTests(loadUnitTests(DATA), { map, bank, lessonChecks, formIds: new Set(ex.forms.flatMap(f => (f.mcq || []).flat())), orderOf: id => orderOf[id] })) bad2(e);
     console.log(`${LABEL} exams: ${ex.forms.length} practice exams, ${ex.items.length} exam-only items, ${prompts.length} justification prompts, ${examFails} failing.`);
   }
   const bad = failed + bankErr.length + frqFails + metaFails + toolFails + examFails;

@@ -45,7 +45,7 @@ const HEIGHT = { 390: 844, 1280: 900 };
 
 const COURSES = ['nremt', 'ochem', 'anatomy-physiology', 'bio', 'chem', 'physics', 'calculus', 'calculus-bc',
   'precalculus', 'statistics', 'environmental-science', 'psychology', 'macroeconomics', 'microeconomics', 'human-geography', 'genetics'];
-const ONE_OF = ['notes', 'lessons', 'units', 'unit-sheets', 'unit-tests', 'frq', 'chapters', 'concepts', 'mechanisms'];
+const ONE_OF = ['notes', 'lessons', 'units', 'unit-sheets', 'frq', 'chapters', 'concepts', 'mechanisms'];
 
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
   '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',

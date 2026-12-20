@@ -2,7 +2,8 @@
 # (scripts/build-deploy.mjs), served free and without a request limit; the
 # small script below runs only when no file matches, to give the same URLs
 # GitHub Pages gave: /bio -> /bio/, /bio/ -> /bio/index.html, /about -> /about.html,
-# and 404.html for anything else.
+# and 404.html for anything else. Also the removed free unit test pages: /<course>/unit-tests/<unit>.html
+# -> 301 /<course>/practice.html?unit=<unit> (owner 2026-12-20).
 name = "levlprep-site"
 main = "index.js"
 compatibility_date = "2025-09-01"

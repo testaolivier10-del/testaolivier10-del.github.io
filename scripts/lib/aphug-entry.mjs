@@ -9,9 +9,6 @@
                                  words, with when to use it, the classic trap
                                  and where it is taught. Free, indexable. No
                                  score calculator (spec decision 6).
-     unit-tests/<unit>.html      a free sample of 12 questions per unit,
-                                 readable without JavaScript, with a link
-                                 into practice and the timed unit test
      assets/exams/forms.json     the two fixed practice exams, filtered to
                                  forms whose units are all published
      assets/exams/items.json     exam-only questions, served with the forms
@@ -29,55 +26,9 @@
 import { loadExams, loadJustify, formUnits, examVersion, FREE_JUSTIFY, JUSTIFY_SKILLS } from './aphug-exams.mjs';
 import { renderMath, prepareBank, specificSlots } from './aphug-build.mjs';
 import { Calc } from './aphug-mathlib.mjs';
-import { r3Inner } from './r3-inner.mjs';
 import { runtime } from './aphug-tool-checks/_shared.mjs';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-
-export const SAMPLE_SIZE = 12;
-
-/* The unit test sample: the same choice every build, so the page is
-   stable for search. Whole stimulus sets of single-answer items first (at
-   most two, from different topics), then standalone items spread over the
-   unit's topics, skipping lesson check items (they are already on the free
-   lessons) where enough others exist. A question in a practice exam
-   (ctx.exclude, every id in data/exams/forms.json) is never shown, nor any
-   set one of its questions belongs to, so the free page gives nothing of
-   the exams away. */
-export function unitSample(ch, ctx) {
-  const { map, C } = ctx;
-  const exclude = ctx.exclude || new Set();
-  const checks = new Set(Object.values(C.lessons).flatMap(L => L.check || []));
-  const topics = map.topics.filter(t => t.chapter === ch.id && C.built.has(t.id));
-  const sets = [], singles = [];
-  for (const t of topics) {
-    const usedSets = new Set(C.questions[t.id].items.filter(q => exclude.has(q.id) && q.stimulus).map(q => q.stimulus));
-    const items = C.questions[t.id].items.filter(q => !exclude.has(q.id) && !usedSets.has(q.stimulus));
-    const by = new Map();
-    for (const q of items) {
-      if (q.stimulus) { if (!by.has(q.stimulus)) by.set(q.stimulus, []); by.get(q.stimulus).push(q); }
-      else if (q.type === 'single' || q.type === 'numeric') singles.push(q);
-    }
-    for (const [sid, qs] of by) {
-      const ok = qs.filter(q => q.type === 'single' && !/previous (question|set|calculation)/.test(q.q));
-      if (ok.length >= 3 && ok.length === qs.filter(q => q.type === 'single').length) sets.push({ sid, topic: t.id, items: ok.slice(0, 4), checks: ok.filter(q => checks.has(q.id)).length });
-    }
-  }
-  sets.sort((a, b) => a.checks - b.checks || a.sid.localeCompare(b.sid));
-  const out = [], usedT = new Set();
-  for (const s of sets) { if (out.length >= 8 || usedT.has(s.topic)) continue; if (out.length + s.items.length > 8) continue; out.push(...s.items); usedT.add(s.topic); }
-  const pool = singles.filter(q => !checks.has(q.id) && q.level !== 'recall' && !/previous/.test(q.q));
-  const byTopic = new Map(); for (const q of pool) { if (!byTopic.has(q.topic)) byTopic.set(q.topic, []); byTopic.get(q.topic).push(q); }
-  for (let round = 0; out.length < SAMPLE_SIZE && round < 6; round++) {
-    for (const t of topics) {
-      if (out.length >= SAMPLE_SIZE) break;
-      if (round === 0 && usedT.has(t.id)) continue;
-      const q = (byTopic.get(t.id) || [])[round - (usedT.has(t.id) ? 1 : 0)];
-      if (q && !out.includes(q)) out.push(q);
-    }
-  }
-  return out;
-}
 
 /* The formulas page, "Formulas you must know" (formula-sheet.html, the path
    every AP® course uses for its sheet). The exam gives no formula sheet and
@@ -199,8 +150,6 @@ function modelPicture(e, esc, artSvg) {
 
 export function entryPages(ctx) {
   const { map, C, put, head, tail, footer, crumbNav, crumbs, orgCrumbs, esc, text, SITE, BASE, COURSE_ID, COURSE_NAME, COURSE_HTML, BETA_PILL, LABEL, courseTitle, clampDesc, noindex, bodyOpen, questionHtml, questionForPage, groupSets, stimulusPanel, stimulusBody, isFreeTopic, frqs, liveTools } = ctx;
-  const units = map.chapters.filter(c => c.part === 'course');
-  const built = ch => map.topics.some(t => t.chapter === ch.id && C.built.has(t.id));
   const topicLink = (id, depth) => C.built.has(id) ? `<a href="${depth}notes/${id}.html">${esc(map.topicById(id).title)}</a>` : esc((map.topicById(id) || {}).title || id);
   const out = {};
   // Live trainers that practice an equation (EQ rows' sixth field), as links.
@@ -208,9 +157,6 @@ export function entryPages(ctx) {
     const live = (slugs || []).map(sl => (liveTools || []).find(t => t.slug === sl)).filter(Boolean);
     return live.length ? `<span class="hug-eq-tools"><span class="hug-small">Practice it:</span> ${live.map(t => `<a href="tools/${t.slug}.html">${esc(t.name)}</a>`).join(', ')}</span>` : '';
   };
-  // The first unit with a practice test, or none yet (no link to a page that is not built).
-  const firstTest = units.find(built);
-  const testLink = (depth, label) => firstTest ? `<a href="${depth}unit-tests/${firstTest.id}.html">${label}</a>` : '';
 
   /* ------------------------------------------------------- formula sheet */
   {
@@ -245,7 +191,7 @@ ${bodyOpen(' data-app="formula-sheet"')}
     <ul class="hug-eq-not">${TABLES.map(r => `<li><b>${esc(r[0])}.</b> ${R(r[1])}</li>`).join('')}</ul>
   </section>
   <section class="xsection" aria-labelledby="eq-next"><h2 id="eq-next">Practice with it</h2>
-    <p>${[testLink('', 'Free unit practice tests'), `<a href="flashcards.html?deck=formulas">Formulas flashcards</a>`, `<a href="flashcards.html?unit=geo-skills">Skills terms flashcards</a>`, `<a href="models.html">Models you must know</a>`, `<a href="learn.html">Free notes for every topic</a>`, `<a href="practice.html?m=exam">Full practice exams</a>`].filter(Boolean).join(' &middot; ')}</p>
+    <p>${[`<a href="flashcards.html?deck=formulas">Formulas flashcards</a>`, `<a href="flashcards.html?unit=geo-skills">Skills terms flashcards</a>`, `<a href="models.html">Models you must know</a>`, `<a href="learn.html">Free notes for every topic</a>`, `<a href="practice.html?m=exam">Full practice exams</a>`].filter(Boolean).join(' &middot; ')}</p>
   </section>
 </main>
 ${footer(depth, 'page:formula-sheet')}
@@ -302,7 +248,7 @@ ${bodyOpen(' data-app="models"')}
   </section>
   ${groups}
   <section class="xsection" aria-labelledby="mdl-next"><h2 id="mdl-next">Practice with it</h2>
-    <p>${[studioLive ? '<a href="tools/model-studio.html">Model Studio: build every model by hand</a>' : '', testLink('', 'Free unit practice tests'), '<a href="formula-sheet.html">Formulas you must know</a>', '<a href="justify.html">Make it specific</a>', '<a href="practice.html?m=exam">Full practice exams</a>'].filter(Boolean).join(' &middot; ')}</p>
+    <p>${[studioLive ? '<a href="tools/model-studio.html">Model Studio: build every model by hand</a>' : '', '<a href="formula-sheet.html">Formulas you must know</a>', '<a href="justify.html">Make it specific</a>', '<a href="practice.html?m=exam">Full practice exams</a>'].filter(Boolean).join(' &middot; ')}</p>
   </section>
 </main>
 ${footer(depth, 'page:models')}
@@ -316,54 +262,9 @@ ${tail({ depth, section: 'learn', extra: [] })}
     out[path] = head({ title, desc, path, depth, ogType: 'article', jsonld, noindex }) + body;
   }
 
-  /* ---------------------------------------------------- unit practice tests */
-  // Every question either practice exam uses: never on a free unit test.
-  const examIds = new Set(loadExams(C.data).forms.flatMap(f => (f.mcq || []).flat()));
-  const stimFor = q => { const s = ((C.questions[q.topic] || {}).stimuli || {})[q.stimulus]; return s; };
-  for (const ch of units.filter(built)) {
-    const depth = '../', path = `unit-tests/${ch.id}.html`, url = `${SITE}${BASE}${path}`;
-    const qs = unitSample(ch, { ...ctx, exclude: examIds }).map(questionForPage);
-    const title = courseTitle(`Unit ${ch.n} Practice Test`, [LABEL]);
-    const desc = clampDesc(`A free ${qs.length}-question practice test for Unit ${ch.n}, ${ch.title.toLowerCase()}, with the answer and an explanation for every option.`);
-    const jsonld = { '@context': 'https://schema.org', '@graph': [
-      { '@type': 'Quiz', '@id': `${url}#quiz`, name: `Unit ${ch.n} practice test: ${ch.title}`, url, description: desc, isAccessibleForFree: true, educationalLevel: 'High school', inLanguage: 'en', about: ch.title, isPartOf: { '@id': COURSE_ID } },
-      crumbs(orgCrumbs([{ name: ch.title, url: `${SITE}${BASE}units/${ch.id}.html` }, { name: `Unit ${ch.n} practice test`, url }])),
-    ] };
-    const stimuli = {};
-    for (const q of qs) if (q.stimulus) { const s = stimFor(q); if (s) stimuli[q.stimulus] = { kind: s.kind, title: s.title, html: stimulusBody(C, s, '') }; }
-    const html = groupSets(qs).map(g => {
-      const items = g.items.map(q => questionHtml(q, qs.indexOf(q) + 1)).join('');
-      const s = g.stimulus && stimuli[g.stimulus];
-      return s ? `<div class="hug-set">${stimulusPanel(g.stimulus, s, s.html.replace(/(src|href)="figures\//g, `$1="${depth}figures/`))}${items}</div>` : items;
-    }).join('');
-    const topics = map.topics.filter(t => t.chapter === ch.id && C.built.has(t.id));
-    const pageData = { topic: null, unit: ch.id, free: true, sample: true, prereq: [], check: qs, stimuli };
-    const others = units.filter(built).map(u => u.id === ch.id ? `<b>Unit ${u.n}</b>` : `<a href="${u.id}.html">Unit ${u.n}</a>`).join(' &middot; ');
-    const body = `
-${bodyOpen(` data-unit="${ch.id}" data-app="unit-test"`)}
-<main id="main" class="xshell hug-app hug-entry">
-  ${crumbNav([{ name: 'LevlPrep', href: '../../index.html' }, { name: COURSE_NAME, href: '../index.html' }, { name: ch.title, href: `../units/${ch.id}.html` }, { name: `Unit ${ch.n} practice test` }])}
-  <header class="hero hug-hero"><div class="eyebrow">Unit ${ch.n} &middot; ${ch.weight[0]}&ndash;${ch.weight[1]}% of the exam ${BETA_PILL}</div><h1>Unit ${ch.n} practice test: ${esc(ch.title)}</h1>
-  <p class="lede">${qs.length} exam-style questions from the unit, free, with an explanation for every option. Each has four answer choices (the real exam and the practice exams have five), and sets share one map, table, chart, image or passage. None of them is in the two practice exams.</p>
-  <p class="hug-small hug-nav-ref">Covers: ${topics.map(t => esc(t.title)).join('; ')}.</p></header>
-  <div class="hug-qs" data-set="check">${html}</div>
-  <section class="xsection hug-nav-ref" aria-labelledby="ut-more"><h2 id="ut-more">Keep going</h2>
-    <div class="hug-cards-row"><a class="btn-press" href="../practice.html?unit=${ch.id}">Practice the whole unit</a><a class="btn-outline" href="../exams.html?unit=${ch.id}">Take a timed unit test</a><a class="btn-outline" href="../unit-sheets/${ch.id}.html">Print the unit sheet</a></div>
-    <p class="hug-small">Practice has every question in the unit, with feedback after each one; ${isFreeTopic(map, topics[0]) ? 'this unit\'s lessons are free.' : 'the notes for every topic are free.'} Other units: ${others}.</p>
-  </section>
-</main>
-${footer(depth, `unit-test:${ch.id}`)}
-<link rel="stylesheet" href="../assets/pages/pages.css">
-<link rel="stylesheet" href="../assets/pages/entry.css">
-<script type="application/json" id="hug-page-data">${JSON.stringify(pageData).replace(/</g, '\\u003c')}</script>
-${tail({ depth, section: 'exams', extra: ['hug-questions.js', 'pages/sample.js'] })}
-</body>
-</html>
-`;
-    out[path] = r3Inner(head({ title, desc, path, depth, ogType: 'article', jsonld, noindex }) + body, { key: 'aphug', slug: 'unit-test', up: '../../' });
-  }
 
   /* ---------------------------------------------------------- exam data */
+  const stimFor = q => { const s = ((C.questions[q.topic] || {}).stimuli || {})[q.stimulus]; return s; };
   const ex = loadExams(C.data);
   // Exam-only items and their stimuli get the same math rendering as the bank.
   ex.items = prepareBank(renderMath({ items: ex.items }), 'exams').items;
@@ -404,5 +305,5 @@ ${tail({ depth, section: 'exams', extra: ['hug-questions.js', 'pages/sample.js']
     // "answer" is a raw key for questions (never TeX), so the model answers are rendered on their own.
     prompts: prompts.map((raw, i) => { const p = renderMath(raw), R1 = s => renderMath([s])[0]; return { id: p.id, unit: p.unit, topic: p.topic, practice: p.practice, skill: p.skill, title: p.title, context: p.context || '', prompt: p.prompt, checklist: p.checklist, earns: { answer: R1(raw.earns.answer), why: p.earns.why }, misses: { answer: R1(raw.misses.answer), why: p.misses.why }, ...(raw.specific ? { specific: builder(raw.specific) } : {}), ...(i < FREE_JUSTIFY ? { free: true } : {}) }; }),
   });
-  return { pages: out, sampleUnits: units.filter(built).map(u => u.id), forms: live.length, prompts: prompts.length };
+  return { pages: out, forms: live.length, prompts: prompts.length };
 }

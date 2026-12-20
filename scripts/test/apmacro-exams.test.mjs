@@ -20,8 +20,8 @@
    - the formulas page: every row a real ApMacroCalc recipe with a worked
      line, the easy-to-forget ones flagged, the graphs and the balance sheet;
    - the generator serves nothing before a unit is published, and with every
-     unit published the exams with five options, the prompts, the formula
-     page and 12-question unit tests that share nothing with the exams. */
+     unit published the exams with five options, the prompts and the formula
+     page; no free unit test pages (removed, owner 2026-12-20). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, mkdtempSync, readdirSync } from 'node:fs';
@@ -206,7 +206,7 @@ test('the formulas page: every row a real ApMacroCalc recipe with a worked line,
   assert.equal(Calc.evaluate({ fn: 'requiredReserves', args: [1000, 0.1] }), Number(BALANCE_SHEET.assets[0][1]));
 });
 
-test('the generator serves nothing before a unit is published, and a unit test and the formulas page once one is', () => {
+test('the generator serves nothing before a unit is published, and the formulas page once one is', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'apmacro-exams-')), 'macroeconomics');
   execFileSync(process.execPath, ['scripts/build-apmacro.mjs', '--out', out], { env: { ...process.env, APMACRO_DATA: '', APMACRO_PUBLISHED: '' } });
   assert.deepEqual(JSON.parse(readFileSync(join(out, 'assets/exams/forms.json'), 'utf8')), []);
@@ -214,9 +214,7 @@ test('the generator serves nothing before a unit is published, and a unit test a
   assert.equal(existsSync(join(out, 'score-calculator.html')), false);
   const out2 = join(mkdtempSync(join(tmpdir(), 'apmacro-exams-')), 'macroeconomics');
   execFileSync(process.execPath, ['scripts/build-apmacro.mjs', '--out', out2], { env: { ...process.env, APMACRO_DATA: 'scripts/test/fixtures/apmacro-data', APMACRO_PUBLISHED: 'unit-3' } });
-  const html = readFileSync(join(out2, 'unit-tests/unit-3.html'), 'utf8');
-  assert.ok((html.match(/<div class="mac-q" data-qid=/g) || []).length >= 4, 'a sample of the unit\'s questions');
-  assert.match(html, /<details class="mac-q-key">/, 'answers readable without JavaScript');
+  assert.equal(existsSync(join(out2, 'unit-tests')), false, 'no free unit test pages (owner 2026-12-20)');
   const f = readFileSync(join(out2, 'formula-sheet.html'), 'utf8');
   assert.match(f, /<h1>Graphs and formulas you must know<\/h1>/);
   assert.equal((f.match(/<th scope="row">/g) || []).length, EQ.flatMap(s => s.rows).length);
@@ -228,7 +226,7 @@ test('the generator serves nothing before a unit is published, and a unit test a
   assert.doesNotMatch(f, /score-calculator|Statistics you must know/i);
 });
 
-test('with every unit published: the exams with five options, the prompts, the formula page and 12-question unit tests apart from the exams', () => {
+test('with every unit published: the exams with five options, the prompts, the formula page, no free unit test pages', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'apmacro-exams-')), 'macroeconomics');
   execFileSync(process.execPath, ['scripts/build-apmacro.mjs', '--out', out], { env: { ...process.env, APMACRO_DATA: '', APMACRO_PUBLISHED: map.chapters.map(c => c.id).join(',') }, maxBuffer: 1 << 26 });
   const forms = JSON.parse(readFileSync(join(out, 'assets/exams/forms.json'), 'utf8'));
@@ -245,13 +243,7 @@ test('with every unit published: the exams with five options, the prompts, the f
   assert.equal(j.prompts.length, loadJustify('macroeconomics/data', map).length);
   assert.equal(j.prompts.filter(p => p.free).length, FREE_JUSTIFY);
   assert.ok(j.prompts.slice(0, FREE_JUSTIFY).every(p => p.free) && j.prompts.every(p => p.specific));
-  const inForms = new Set(forms.flatMap(f => f.mcq.flat()));
-  for (const u of units) {
-    const html = readFileSync(join(out, `unit-tests/${u.id}.html`), 'utf8');
-    const ids = [...html.matchAll(/data-qid="([^"]+)"/g)].map(m => m[1]);
-    assert.equal(ids.length, 12, `${u.id}: 12 questions`);
-    assert.deepEqual(ids.filter(id => inForms.has(id) || /mac-exam-/.test(id)), [], `${u.id}: nothing from the practice exams`);
-  }
+  assert.equal(existsSync(join(out, 'unit-tests')), false, 'no free unit test pages (owner 2026-12-20)');
   const eq = readFileSync(join(out, 'formula-sheet.html'), 'utf8');
   assert.equal((eq.match(/<th scope="row">/g) || []).length, EQ.flatMap(s => s.rows).length);
   for (const sl of [...eq.matchAll(/href="tools\/([a-z-]+)\.html"/g)].map(m => m[1])) assert.ok(existsSync(join(out, 'tools', `${sl}.html`)), `the page links only live trainers (${sl})`);

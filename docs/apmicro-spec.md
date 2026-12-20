@@ -256,6 +256,8 @@ page (the AI grader hook only when its eval passes).
    `apmicro` in the teacher class `ORDER` and the FRQ grader's `FRQ_COURSES` (still shipped off). Course shell budget
    119 KB. Premium on sale the same day (owner asked for it; section 9): `onSale: false` removed, `sw.js` v120.
 
+- 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+
 ## 9. Open items for the owner
 
 - Confirm the identity (decision 12: raspberry accent `#7E1A5E`, the cost-curve cover with the filled profit box and

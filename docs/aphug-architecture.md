@@ -41,6 +41,8 @@ human-geography/                         the course, at levlprep.com/human-geogr
   data/                                 THE SOURCE: everything authored lives here
 ```
 
+> 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+
 No served path contains the token "ap" (topic slugs avoid even the letters: `views-of-the-world` for 1.1, not
 "maps", `transition-model` for 2.5, not "demographic"). Storage keys `aphug_progress_v1`, `aphug_prefs_v1`,
 `aphug_flashcards_v1`, `aphug_flagged_v1`, `aphug_frq_drafts_v1`, `aphug_cram_v1`, `aphug_exam_date`; globals

@@ -8,8 +8,8 @@
      and the checker catches each way a form can break;
    - the unit weight ranges come out as the CED's 7-9%, 11-15% and 18-22%;
    - every recomputed number matches its key, and the prompts pass;
-   - the generator serves the forms, the prompts (the first three free) and a
-     12-question unit test per published unit, all readable without JS. */
+   - the generator serves the forms and the prompts (the first three free),
+     and no free unit test pages (removed, owner 2026-12-20). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, mkdtempSync } from 'node:fs';
@@ -137,7 +137,7 @@ test('every recomputed number matches its key, and the prompts pass', () => {
   assert.ok(checkNumbers(m, prompts).some(e => /chem-exam-1-15/.test(e)));
 });
 
-test('the generator serves the exams, the prompts and the unit tests', () => {
+test('the generator serves the exams and the prompts, and no free unit test pages', () => {
   const root = mkdtempSync(join(tmpdir(), 'apchem-exams-'));
   const out = join(root, 'chem');
   execFileSync(process.execPath, ['scripts/build-apchem.mjs', '--out', out], { env: { ...process.env, APCHEM_DATA: '', APCHEM_PUBLISHED: 'unit-1,unit-2,unit-3,unit-4,unit-5,unit-6,unit-7,unit-8,unit-9,skills-math' } });
@@ -149,14 +149,7 @@ test('the generator serves the exams, the prompts and the unit tests', () => {
   const j = JSON.parse(readFileSync(join(out, 'assets/justify.json'), 'utf8'));
   assert.equal(j.prompts.filter(p => p.free).length, FREE_JUSTIFY);
   assert.ok(j.prompts.slice(0, FREE_JUSTIFY).every(p => p.free), 'the first prompts in course order are the free ones');
-  for (let n = 1; n <= 9; n++) {
-    const html = readFileSync(join(out, `unit-tests/unit-${n}.html`), 'utf8');
-    const qs = html.match(/<div class="chem-q" data-qid=/g) || [];
-    assert.equal(qs.length, 12, `unit ${n} sample has 12 questions`);
-    assert.match(html, new RegExp(`practice\\.html\\?unit=unit-${n}`));
-    assert.match(html, /<details class="chem-q-key">/, 'answers readable without JavaScript');
-    assert.doesNotMatch(html, /chem-exam-/, 'exam-only questions never appear on a free page');
-  }
+  assert.equal(existsSync(join(out, 'unit-tests')), false, 'no free unit test pages (owner 2026-12-20)');
   // With nothing published, nothing is served.
   const out2 = join(mkdtempSync(join(tmpdir(), 'apchem-exams-')), 'chem');
   execFileSync(process.execPath, ['scripts/build-apchem.mjs', '--out', out2], { env: { ...process.env, APCHEM_DATA: '', APCHEM_PUBLISHED: '' } });

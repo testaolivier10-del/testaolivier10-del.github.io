@@ -1043,7 +1043,7 @@ window.ApBioCurriculum = ${JSON.stringify(data)};
 
 /* Generated places hold nothing else. With no map, every generated file
    left behind is stale. */
-const OWNED_DIRS = ['lessons', 'notes', 'units', 'unit-sheets', 'assets/bank', 'frq', 'assets/frq', 'tools', 'assets/tool-data', 'unit-tests'];
+const OWNED_DIRS = ['lessons', 'notes', 'units', 'unit-sheets', 'assets/bank', 'frq', 'assets/frq', 'tools', 'assets/tool-data'];
 const OWNED_FILES = ['index.html', 'learn.html', 'glossary.html', 'assets/bio-curriculum.js', 'assets/glossary.json', 'assets/notes-index.json', 'assets/summaries.json', 'assets/justify.json',
   ...(C.pages.apps || []).map(a => `${a.slug}.html`)];
 const stale = [];

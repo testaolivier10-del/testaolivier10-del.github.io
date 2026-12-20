@@ -31,7 +31,7 @@ function build(published) {
 test('a published unit builds every page kind, math rendered and plots drawn, and the course rules pass', () => {
   const { root, files, html } = build('unit-4');
   const rel = files.map(f => f.slice(root.length + 1));
-  for (const p of ['statistics/index.html', 'statistics/learn.html', 'statistics/glossary.html', 'statistics/units/unit-4.html', 'statistics/unit-sheets/unit-4.html', `statistics/lessons/${T}.html`, `statistics/notes/${T}.html`, 'statistics/practice.html', 'statistics/exams.html', 'statistics/frq.html', 'statistics/formula-sheet.html', 'statistics/unit-tests/unit-4.html', 'statistics/assets/bank/unit-4.json', 'statistics/assets/bank/unit-4-why.json', 'statistics/assets/bank/index.json', 'statistics/assets/stat-curriculum.js']) assert.ok(rel.includes(p), p);
+  for (const p of ['statistics/index.html', 'statistics/learn.html', 'statistics/glossary.html', 'statistics/units/unit-4.html', 'statistics/unit-sheets/unit-4.html', `statistics/lessons/${T}.html`, `statistics/notes/${T}.html`, 'statistics/practice.html', 'statistics/exams.html', 'statistics/frq.html', 'statistics/formula-sheet.html', 'statistics/assets/bank/unit-4.json', 'statistics/assets/bank/unit-4-why.json', 'statistics/assets/bank/index.json', 'statistics/assets/stat-curriculum.js']) assert.ok(rel.includes(p), p);
   assert.ok(!rel.includes('statistics/score-calculator.html'), 'no score calculator (spec decision 6)');
   assert.ok(rel.every(r => !hasApToken(r.slice(5))));
   const fails = [];

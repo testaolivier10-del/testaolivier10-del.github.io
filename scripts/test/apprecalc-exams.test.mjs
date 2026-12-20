@@ -17,7 +17,8 @@
    - the formula page lists the formulas and identities Units 1-3 teach;
    - the "Make it specific" checker refuses the reader-report traps;
    - the generator serves no forms and no unit tests before anything is
-     published, a unit test once one is, and never one for Unit 4. */
+     published, and no free unit test page once one is (removed, owner
+     2026-12-20). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, mkdtempSync, mkdirSync, cpSync, writeFileSync, readdirSync } from 'node:fs';
@@ -291,7 +292,7 @@ test('the formula page lists the formulas and identities Units 1-3 teach', () =>
   for (const r of NOT_ON) { assert.ok(topics.has(r[2]), r[0]); assert.equal(Tex.check(r[0] + ' ' + r[1]).length, 0, r[0]); }
 });
 
-test('the generator serves nothing before a unit is published, a unit test once one is, and none for Unit 4', () => {
+test('the generator serves nothing before a unit is published, no free unit test page once one is, and Unit 4 is beyond the exam', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'apprecalc-exams-')), 'precalculus');
   execFileSync(process.execPath, ['scripts/build-apprecalc.mjs', '--out', out], { env: { ...process.env, APPRECALC_DATA: '', APPRECALC_PUBLISHED: '' } });
   assert.deepEqual(JSON.parse(readFileSync(join(out, 'assets/exams/forms.json'), 'utf8')), []);
@@ -300,10 +301,7 @@ test('the generator serves nothing before a unit is published, a unit test once 
   assert.equal(existsSync(join(out, 'score-calculator.html')), false);
   const out2 = join(mkdtempSync(join(tmpdir(), 'apprecalc-exams-')), 'precalculus');
   execFileSync(process.execPath, ['scripts/build-apprecalc.mjs', '--out', out2], { env: { ...process.env, APPRECALC_DATA: FIX, APPRECALC_PUBLISHED: 'unit-3' } });
-  const html = readFileSync(join(out2, 'unit-tests/unit-3.html'), 'utf8');
-  assert.ok((html.match(/<div class="pcalc-q" data-qid=/g) || []).length >= 4, 'a sample of the unit\'s questions (the fixture is one small topic)');
-  assert.match(html, /<details class="pcalc-q-key">/, 'answers readable without JavaScript');
-  assert.match(html, /<math class="pcalc-m">/, 'with rendered math');
+  assert.equal(existsSync(join(out2, 'unit-tests')), false, 'no free unit test pages (owner 2026-12-20)');
   const f = readFileSync(join(out2, 'formula-sheet.html'), 'utf8');
   assert.match(f, /The exam gives no formula sheet/);
   assert.match(f, /Radian mode and exact values/);
@@ -329,7 +327,7 @@ test('the generator serves nothing before a unit is published, a unit test once 
   assert.ok(cur.units.filter(u => u.id !== 'unit-4').every(u => !u.beyond));
 });
 
-test('with every chapter published: the exams, the prompts, the formula page and 12-question unit tests for Units 1-3', () => {
+test('with every chapter published: the exams, the prompts, the formula page, no free unit test pages', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'apprecalc-exams-')), 'precalculus');
   execFileSync(process.execPath, ['scripts/build-apprecalc.mjs', '--out', out], { env: { ...process.env, APPRECALC_DATA: '', APPRECALC_PUBLISHED: 'skills-algebra,unit-1,unit-2,unit-3,unit-4' }, maxBuffer: 1 << 26 });
   const forms = JSON.parse(readFileSync(join(out, 'assets/exams/forms.json'), 'utf8'));
@@ -346,16 +344,7 @@ test('with every chapter published: the exams, the prompts, the formula page and
   assert.ok(j.prompts.slice(0, FREE_JUSTIFY).every(p => p.free), 'the first prompts in course order are the free ones');
   assert.ok(j.prompts.every(p => p.specific), 'every prompt has its builder');
   for (const p of j.prompts) for (const t of [p.context, p.prompt, ...p.checklist, p.earns.answer, p.earns.why, p.misses.answer, p.misses.why]) assert.doesNotMatch(t.replace(/<annotation[^>]*>[\s\S]*?<\/annotation>/g, ''), /\$/, `${p.id}: math is rendered`);
-  for (const n of [1, 2, 3]) {
-    const html = readFileSync(join(out, `unit-tests/unit-${n}.html`), 'utf8');
-    assert.equal((html.match(/<div class="pcalc-q" data-qid=/g) || []).length, 12, `unit ${n} sample has 12 questions`);
-    assert.match(html, new RegExp(`practice\\.html\\?unit=unit-${n}`));
-    assert.match(html, /<details class="pcalc-q-key">/, 'answers readable without JavaScript');
-    assert.doesNotMatch(html, /pcalc-exam-/, 'exam-only questions never appear on a free page');
-    // The free sample and the practice exams do not share questions.
-    const sample = [...html.matchAll(/data-qid="([^"]+)"/g)].map(m => m[1]);
-    assert.deepEqual(sample.filter(id => ex.forms.some(f => f.mcq.flat().includes(id))), [], `unit ${n}: no practice-exam question on the free unit test`);
-  }
+  assert.equal(existsSync(join(out, 'unit-tests')), false, 'no free unit test pages (owner 2026-12-20)');
   assert.equal(existsSync(join(out, 'unit-tests/unit-4.html')), false, 'no unit test for Unit 4');
   const eq = readFileSync(join(out, 'formula-sheet.html'), 'utf8');
   assert.equal((eq.match(/<th scope="row">/g) || []).length, EQ.flatMap(s => s.rows).length);

@@ -18,7 +18,7 @@
      each row with a worked line whose answer ApEnvCalc computes, and each
      row is a card in the "Formulas" flashcard deck;
    - the generator serves no forms and no unit tests before anything is
-     published, and a unit test and the formula page once one is. */
+     published, and the formula page once one is. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, mkdtempSync, readdirSync } from 'node:fs';
@@ -215,7 +215,7 @@ test('the formula page covers every calculation type, each row a real ApEnvCalc 
   assert.equal(fromValue({ fn: 'percentChange', args: [120, 150] }), 25);
 });
 
-test('the generator serves nothing before a unit is published, and a unit test and the formula page once one is', () => {
+test('the generator serves nothing before a unit is published, and the formula page once one is', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'apenv-exams-')), 'environmental-science');
   execFileSync(process.execPath, ['scripts/build-apenv.mjs', '--out', out], { env: { ...process.env, APENV_DATA: '', APENV_PUBLISHED: '' } });
   assert.deepEqual(JSON.parse(readFileSync(join(out, 'assets/exams/forms.json'), 'utf8')), []);
@@ -223,10 +223,7 @@ test('the generator serves nothing before a unit is published, and a unit test a
   assert.equal(existsSync(join(out, 'score-calculator.html')), false);
   const out2 = join(mkdtempSync(join(tmpdir(), 'apenv-exams-')), 'environmental-science');
   execFileSync(process.execPath, ['scripts/build-apenv.mjs', '--out', out2], { env: { ...process.env, APENV_DATA: 'scripts/test/fixtures/apenv-data', APENV_PUBLISHED: 'unit-3' } });
-  const html = readFileSync(join(out2, 'unit-tests/unit-3.html'), 'utf8');
-  assert.ok((html.match(/<div class="env-q" data-qid=/g) || []).length >= 4, 'a sample of the unit\'s questions');
-  assert.match(html, /<details class="env-q-key">/, 'answers readable without JavaScript');
-  assert.match(html, /<math class="env-m">/, 'with rendered math');
+  assert.equal(existsSync(join(out2, 'unit-tests')), false, 'no free unit test pages (owner 2026-12-20)');
   const f = readFileSync(join(out2, 'formula-sheet.html'), 'utf8');
   assert.match(f, /<h1>Formulas you must memorize<\/h1>/);
   assert.equal((f.match(/<th scope="row">/g) || []).length, EQ.flatMap(s => s.rows).length);
