@@ -231,7 +231,7 @@
     function put(key, cls, text, cands, px){
       var t = LB[key] || (LB[key] = sv('text', { 'class': 'ml2-lab ' + cls }, gT)), w = textW(text, px) + 4, h = px;
       for(var i = 0; i < cands.length; i++){
-        var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w + 2 : an === 'middle' ? c[0] - w / 2 : c[0] - 2, b = [x0, c[1] - h, x0 + w, c[1] + Math.ceil(h * 0.38)];
+        var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w + 2 : an === 'middle' ? c[0] - w / 2 : c[0] - 2, b = [x0, c[1] - h - 1.5, x0 + w, c[1] + Math.ceil(h * 0.38)];
         if(!free(b)) continue;
         boxes.push(b); if(t.textContent !== text) t.textContent = text; if(t.style.fontSize !== px + 'px') t.style.fontSize = px + 'px'; at(t, { x: c[0], y: c[1], 'text-anchor': an }); t.style.display = ''; return b;
       }
@@ -337,7 +337,7 @@
         if(A.state === 'turn'){ var z = A.t, b = m.v(z - 0.02) > 0 ? '+' : '−', c = m.v(z + 0.02) > 0 ? '+' : '−'; parts = [{ t: 't = ' + nv(z) + ' s', role: 'ink' }, { t: 'v = 0, ' + b + ' to ' + c, role: 'v' }, { t: 'turns around', role: 'turn' }]; }
         else if(A.state === 'stop') parts = [{ t: 'v = 0 m/s', role: 'v' }, { t: 'v keeps its sign', role: 'ink' }, { t: 'no turn', role: 'turn' }];
         else if(A.state === 'rest') parts = [{ t: 'v = 0 m/s', role: 'v' }, { t: 'at rest for an instant', role: 'ink' }];
-        else if(A.state === 'steady') parts = [{ t: vs, role: 'v' }, { t: 'a = 0 m/s²', role: 'a' }, { t: 'speed not changing', role: 'ink' }];
+        else if(A.state === 'steady') parts = [{ t: vs, role: 'v' }, { t: 'a = 0 m/s²', role: 'a' }, { t: 'speed steady at this instant', role: 'ink' }];
         else parts = [{ t: vs, role: 'v' }, { t: as, role: 'a' }, { t: A.state === 'up' ? 'same signs' : 'opposite signs', role: 'ink' }, { t: A.state === 'up' ? 'speeding up' : 'slowing down', role: A.state }];
       } else {
         parts = [{ t: '+' + nv(A.P) + ' m above', role: 'pos' }, { t: '−' + nv(A.N) + ' m below', role: 'neg', join: '+' }, { t: 'net ' + nv(A.D) + ' m', role: 'net' }, { t: 'driven ' + nv(A.S) + ' m', role: 'drv' }];

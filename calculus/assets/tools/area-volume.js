@@ -655,7 +655,7 @@
     function put(key, cls, text, cands, px){
       var t = LB[key] || (LB[key] = svA('text', { 'class': cls }, gT)), w = textW(text, px) + 4, h = px;
       for(var i = 0; i < cands.length; i++){
-        var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w + 2 : an === 'middle' ? c[0] - w / 2 : c[0] - 2, b = [x0, c[1] - h, x0 + w, c[1] + Math.ceil(h * 0.38)];
+        var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w + 2 : an === 'middle' ? c[0] - w / 2 : c[0] - 2, b = [x0, c[1] - h - 1.5, x0 + w, c[1] + Math.ceil(h * 0.38)];
         if(!free(b)) continue;
         boxes.push(b); if(t.textContent !== text) t.textContent = text; if(t.style.fontSize !== px + 'px') t.style.fontSize = px + 'px'; atA(t, { x: c[0], y: c[1], 'text-anchor': an }); t.style.display = ''; return b;
       }
@@ -768,7 +768,7 @@
     segAxis.addEventListener('click', function(e){
       var b = e.target.closest('button'); if(!b) return; userActs(); player.stop();
       var dir = b.getAttribute('data-k');
-      if(!dirOk(dir)){ cause.take(dirWhy(dir)); say(dirWhy(dir)); return; }
+      if(!dirOk(dir)){ cause.take('A ' + (dir === 'v' ? 'vertical' : 'horizontal') + ' axis here needs the shell method, which is not in AB.'); say(dirWhy(dir)); return; }
       if(dir === st.axDir) return;
       st.axDir = dir; st.k = st.kd = defaultK(dir); tourDid('axis'); reload(true);
       // a new axis: the region is clamped on it again and turned all the way round
