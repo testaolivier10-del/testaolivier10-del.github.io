@@ -817,12 +817,21 @@ strong,b{font-weight:900;}
 .account-btn::after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px;}
 
 /* Header streak chip. Hidden at 0 so a new user doesn't see an empty flame. */
+/* Header streak chip, design B (owner 2026-12-19): white chip, two-tone flame, "12 days"; the flame is grey until
+   the student studies today (.is-cold, set by hub-progress.js renderChips). */
 .nav-streak{
-  display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:14px;
-  color:var(--amber);background:var(--tint-amber);padding:6px 11px;border-radius:var(--radius-pill);
+  display:inline-flex;align-items:center;gap:6px;height:34px;box-sizing:border-box;padding:0 12px 0 8px;
+  font-weight:900;font-size:15px;line-height:1;color:var(--ink);background:var(--white);
+  border:1.5px solid var(--line);border-radius:var(--radius-pill);
   text-decoration:none;white-space:nowrap;flex-shrink:0;
 }
-.nav-streak svg{width:15px;height:15px;flex-shrink:0;}
+.nav-streak svg{width:22px;height:22px;flex-shrink:0;}
+.nav-streak .fl-o{fill:#FF7A2F;}
+.nav-streak .fl-i{fill:#FFC93C;}
+.nav-streak.is-cold .fl-o{fill:#C9CFDA;}
+.nav-streak.is-cold .fl-i{fill:#E8EBF1;}
+.nav-streak .ns-d{font-style:normal;font-weight:800;font-size:13px;color:var(--muted);}
+.nav-streak:hover{border-color:var(--ink);}
 
 /* Header level badge: the level and a progress bar to the next one (owner 2026-11-03). */
 .level-badge{

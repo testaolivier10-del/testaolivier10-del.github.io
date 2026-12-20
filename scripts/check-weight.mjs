@@ -267,7 +267,9 @@ const SHELL_BUDGETS = [
      each course list, its Premium entry and its two color rules. Measured 363.2 KB. */
   /* 363.3 -> 364.2 (owner 2026-12-19, docs/premium-flow-2026-12.md): 3 days of Premium for a new account (premium.js
      startTrial and its one-line note), the simpler limit card with its invite line and styles; measured 364.0 KB. */
-  ['site', 364.2],
+  /* 364.2 -> 364.8 (owner 2026-12-19): the header streak chip, design B (two-tone flame, "days", grey until studied
+     today); measured 364.6 KB. */
+  ['site', 364.8],
   /* The shared course layer, assets/course/ (docs/course-shell.md): base.css
      on every course page, plus the glossary popups (glossary-tip.js) on every
      reading page and the glossary page's script and styles there. Counted on
