@@ -229,7 +229,7 @@
     var LB = {}, boxes = [];
     function free(b){ for(var i = 0; i < boxes.length; i++){ var o = boxes[i]; if(b[0] < o[2] + 4 && o[0] < b[2] + 4 && b[1] < o[3] + 4 && o[1] < b[3] + 4) return false; } return b[0] >= 3 && b[2] <= G.W - 3 && b[1] >= 3 && b[3] <= G.H - 3; }
     function put(key, cls, text, cands, px){
-      var t = LB[key] || (LB[key] = sv('text', { 'class': 'ml2-lab ' + cls }, gT)), w = textW(text, px) + 4, h = px;
+      var t = LB[key] || (LB[key] = sv('text', { 'class': 'ml2-lab ' + cls }, gT)), w = textW(text, px) * 1.05 + 6, h = px;
       for(var i = 0; i < cands.length; i++){
         var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w + 2 : an === 'middle' ? c[0] - w / 2 : c[0] - 2, b = [x0, c[1] - h - 1.5, x0 + w, c[1] + Math.ceil(h * 0.38)];
         if(!free(b)) continue;

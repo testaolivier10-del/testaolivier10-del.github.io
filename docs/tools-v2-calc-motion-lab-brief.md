@@ -107,9 +107,14 @@ recomputes every key and passes; `scripts/test/apcalc-tool-motion-lab.test.mjs` 
 
 ## Checks run (2026-12-19)
 
-Sweep `scripts/tools-v2/calc-motion-lab-sweep.mjs`: 53 states a width (both tabs, every motion at 0, the opening, a
-quarter, a half, three quarters, every turn and the end), `--fit` at the five usual screens, `--frames` (Drive in every
-motion, End by keys, leaving mid drive).
+- Sweep `scripts/tools-v2/calc-motion-lab-sweep.mjs`: 53 states a width (both tabs, every motion at 0, the opening, a
+  quarter, a half, three quarters, every turn and the end), all ten widths, light and dark: 0 problems. `--fit` at the
+  five usual screens, light and dark: 0. `--frames` at 390 (light and dark) and 1440 (Drive in every motion, End by keys,
+  leaving mid drive): 0.
+- Frame times during Drive at CPU ×4 (shared machine): median 16.6 / p95 20.5 ms at 390, 16.7 / 25.3 at 1440.
+- `node --test` apcalc and apcalcbc (239 pass), `check-apcalc-content --check` (0 failing), the three `--check` builds,
+  `check-site`, `check-weight`, `check-legibility` (0 findings), `check-tool-use` with a local copy of its list (frame
+  v2, nothing under automation).
 
 ## Weak spots (what I am not happy with)
 
@@ -118,4 +123,3 @@ motion, End by keys, leaving mid drive).
 - The trail's later passes overlap the first one on the same row (they differ only by colour).
 - The arrows are scaled to each motion's own largest |v| and |a|, so arrow lengths do not compare across motions
   (said in "?").
-- Frame times were not measured on a quiet machine (another builder shared the two cores).

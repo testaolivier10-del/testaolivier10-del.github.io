@@ -124,18 +124,26 @@ different problem.
 
 ## Checks run (2026-12-19)
 
-See the round's report in the commit and the section below once the full sweep is in. Sweep
-`scripts/tools-v2/calc-area-volume-sweep.mjs`: 157 states a width (every region, every tab, the slice at its ends and
-inside, every axis direction at its default, its ends and next to the region, both strip directions, every shape),
-`--fit` at the five usual screens, `--frames` (Sweep, Spin and Build in three regions, keys after each run, leaving mid
-run).
+- Sweep `scripts/tools-v2/calc-area-volume-sweep.mjs`: 157 states a width (every region, every tab, the slice at its
+  ends and inside, every axis direction at its default, its ends and next to the region, both strip directions, every
+  shape), all ten widths, light and dark: 0 problems. `--fit` at the five usual screens: 0. `--frames` at 390 and 1440
+  (Sweep, Spin and Build in three regions, keys after each run, leaving mid run): 0.
+- Frame times at CPU ×4 (machine shared with another builder, load about 1.8): Spin it median 16.6 / p95 19.5 ms at
+  390, 16.8 / 22.6 at 1440; Build it 16.6 / 20.5 and 18.4 / 31.7; Sweep across 16.8 / 18.9 and 16.9 / 22.5; a real
+  pointer drag of the slice in Spin it 17.4 / 45.7 and 22.4 / 40.1. The solid uses a lighter mesh (26 × 22) while it
+  spins, builds, turns or follows a moving control, and the full mesh (44 × 34) once things rest.
+- `node --test` apcalc and apcalcbc (239 pass), `check-apcalc-content --check` (0 failing), `build-apcalc --check`,
+  `build-apcalcbc --check`, `build-apmacro --check`, `check-site` OK, `check-weight --check` within budget,
+  `check-legibility` on the page (0 findings), `check-tool-use` with a local copy of its list: tool-open, tool-touch,
+  tool-mode, tool-use as frame v2, nothing under automation.
 
 ## Weak spots (what I am not happy with)
 
 - The solid is a canvas: its words ("R", "r", "disc", "washer", "s", "axis", "Turned …") are kept 4 px apart and inside
   by the renderer itself, and the sweep reads them from the renderer, not from the DOM.
 - On short phones (375 × 667) tabs 2 and 3 get a 430 px scene: the board and the solid are each about 200 px tall.
-- Frame times were not measured on a quiet machine (another builder shared the two cores); the solid sorts about 3,000
-  quads a frame while it turns.
+- While the solid moves it is drawn from the lighter mesh, so its rings look a little coarser until it rests (120 ms).
+- At a crossing of the curves (the cubic at x = 0) the strip has no length: the cause line reads a washer of area 0.00,
+  true but odd.
 - Slices in y on the board put the knob on the left edge; the cue and its arrow point there too, which reads well, but
   the "Drag" chip sits right of the knob over the paper.
