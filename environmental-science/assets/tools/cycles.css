@@ -116,3 +116,103 @@
 /* Pass 3: an unnamed process is a dot on its arrow (tap it for the name). */
 .cy-plabel.is-dot rect{stroke-width:2.5;}
 .cy-plabel.is-dot:hover rect{fill:var(--cy-arrow);}
+
+/* ---------------------------------------------------------------- Explore, tools v2 (docs/tools-v2-apenv-cycles-brief.md)
+   One colour per element (carbon slate, nitrogen blue, phosphorus orange, water blue-cyan), the same on the atom, the
+   choices and the cause line; people's flows vermillion. */
+.cyv{display:flex;flex-direction:column;gap:10px;
+  --cyv-sky0:#BFE0F5;--cyv-sky1:#EAF5FC;--cyv-sea0:#5BA3D0;--cyv-sea1:#2F6F9E;--cyv-soil0:#9C7350;--cyv-soil1:#7A5A3E;--cyv-rock0:#8E8A84;--cyv-rock1:#6E6A64;
+  --cyv-grass:#6FAE4C;--cyv-leaf:#4E9A3A;--cyv-leaf2:#69B455;--cyv-leaf3:#3B7F2C;--cyv-trunk:#7A5230;--cyv-cloud:#FFFFFF;--cyv-card:rgba(255,255,255,.95);--cyv-sed:#C9B48A;
+  --cyv-el:#37474F;--cyv-human:#C2461C;--cyv-coal:#2B2B2B;--cyv-mtn:#8C8F93;--cyv-lake:#4E95C4;--cyv-aq:rgba(64,140,200,.35);
+  --cyv-c:#37474F;--cyv-n:#0072B2;--cyv-p:#C25400;--cyv-w:#0B7FC1;}
+:root[data-theme="dark"] .cyv{--cyv-sky0:#17324A;--cyv-sky1:#24435C;--cyv-sea0:#1F5378;--cyv-sea1:#163B58;--cyv-soil0:#5A4330;--cyv-soil1:#47352A;--cyv-rock0:#46433F;--cyv-rock1:#36332F;
+  --cyv-grass:#3F6B2E;--cyv-leaf:#4C8B3A;--cyv-leaf2:#5FA04A;--cyv-leaf3:#3A6F2C;--cyv-trunk:#6A4A2E;--cyv-cloud:#3A4C5C;--cyv-card:rgba(20,32,46,.95);--cyv-sed:#6E6046;
+  --cyv-human:#FF8A65;--cyv-coal:#111;--cyv-mtn:#5E6266;--cyv-lake:#2E6C99;--cyv-aq:rgba(90,160,220,.28);
+  --cyv-c:#CFD8DC;--cyv-n:#6CB8EC;--cyv-p:#FF9A5C;--cyv-w:#5DC1F2;}
+.cyv [hidden]{display:none !important;}
+.cyv-scene{position:relative;flex:none;border-radius:18px;overflow:hidden;background:var(--surface2);touch-action:pan-y;}
+@media (max-width:640px){ .cyv-scene{border-radius:14px;} .cyv{gap:8px;} }
+.cyv-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+.cyv-svg text{fill:var(--ink);font-weight:800;}
+.cyv-time{display:flex;align-items:center;gap:10px 14px;flex:none;}
+.cyv-time .tk2-prog{flex:1;min-width:0;}
+.cyv-lines{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;flex:none;}
+.cyv-fade{position:absolute;inset:0;pointer-events:none;background:var(--surface2);opacity:0;}
+.cyv-fade.is-on{animation:cyv-fade .26s ease-out;}
+@keyframes cyv-fade{from{opacity:.6;}to{opacity:0;}}
+.cyv-sky0{stop-color:var(--cyv-sky0);} .cyv-sky1{stop-color:var(--cyv-sky1);}
+.cyv-sea0{stop-color:var(--cyv-sea0);} .cyv-sea1{stop-color:var(--cyv-sea1);}
+.cyv-soil0{stop-color:var(--cyv-soil0);} .cyv-soil1{stop-color:var(--cyv-soil1);}
+.cyv-rock0{stop-color:var(--cyv-rock0);} .cyv-rock1{stop-color:var(--cyv-rock1);}
+.cyv-haze rect{fill:#8D7B66;}
+.cyv-sun{fill:#F4C542;}
+.cyv-cloud{fill:var(--cyv-cloud);opacity:.92;}
+.cyv-wave{fill:none;stroke:rgba(255,255,255,.5);stroke-width:2;stroke-linecap:round;}
+.cyv-sed{fill:var(--cyv-sed);}
+.cyv-strata{fill:none;stroke:rgba(0,0,0,.14);stroke-width:2;}
+:root[data-theme="dark"] .cyv-strata{stroke:rgba(255,255,255,.08);}
+.cyv-grass{fill:none;stroke:var(--cyv-grass);stroke-width:7;stroke-linecap:round;}
+.cyv-humus{fill:none;stroke:rgba(40,25,10,.35);stroke-width:10;stroke-linecap:round;}
+.cyv-trunk{fill:var(--cyv-trunk);} .cyv-leaf{fill:var(--cyv-leaf);} .cyv-leaf2{fill:var(--cyv-leaf2);} .cyv-leaf3{fill:var(--cyv-leaf3);}
+.cyv-crop{fill:none;stroke:#5E9E3A;stroke-width:1.8;stroke-linecap:round;}
+:root[data-theme="dark"] .cyv-crop{stroke:#7DBE63;}
+.cyv-coal{fill:var(--cyv-coal);}
+.cyv-lime{stroke:rgba(255,255,255,.35);stroke-width:3;}
+.cyv-shell{fill:#F2E8D0;}
+.cyv-root{fill:none;stroke:#E8D9B8;stroke-width:1.6;stroke-linecap:round;}
+.cyv-nod{fill:#F2B8A0;stroke:#B36A4E;stroke-width:1;}
+.cyv-bolt{fill:#F4C542;}
+.cyv-prock{fill:rgba(200,120,60,.35);}
+.cyv-pdot{fill:var(--cyv-p);opacity:.6;}
+.cyv-mtn{fill:var(--cyv-mtn);} .cyv-snow{fill:#FFFFFF;}
+:root[data-theme="dark"] .cyv-snow{fill:#DDE6EE;}
+.cyv-lake{fill:var(--cyv-lake);} .cyv-river{fill:none;stroke:var(--cyv-lake);stroke-width:5;stroke-linecap:round;}
+.cyv-aq{fill:var(--cyv-aq);}
+.cyv-table{fill:none;stroke:#1E6FB0;stroke-width:2.4;}
+:root[data-theme="dark"] .cyv-table{stroke:#6CB8EC;}
+.cyv-svg .cyv-tlab{fill:#fff;font-weight:900;paint-order:stroke;stroke:rgba(20,40,70,.6);stroke-width:3px;}
+.cyv-algae{fill:#3FA34D;}
+.cyv-bldg{fill:#6B6F76;} .cyv-bldg2{fill:#555A61;} .cyv-win{fill:#F4D06F;}
+.cyv-smoke{fill:#9AA0A6;opacity:.75;}
+.cyv-sack{fill:#E9DCC0;stroke:#9C8150;stroke-width:1.5;} .cyv-sackl{fill:#4E8A3E;}
+.cyv-svg .cyv-sackt{fill:#fff;font-weight:900;}
+.cyv-pit{fill:#5A4330;} .cyv-dig{fill:#E0A526;} .cyv-arm{fill:none;stroke:#E0A526;stroke-width:3;stroke-linejoin:round;}
+.cyv-pipe{fill:#7D858C;} .cyv-pump{stroke:#555A61;stroke-width:5;stroke-linecap:round;}
+.cyv-asign rect{fill:var(--cyv-card);stroke:color-mix(in srgb, var(--cyv-human) 70%, transparent);stroke-width:2;stroke-dasharray:5 3;}
+.cyv-asign.is-on rect{fill:var(--cyv-human);stroke:var(--cyv-human);stroke-dasharray:none;}
+.cyv-svg .cyv-asign text{fill:var(--cyv-human);font-weight:900;}
+.cyv-svg .cyv-asign.is-on text{fill:#fff;}
+:root[data-theme="dark"] .cyv-svg .cyv-asign.is-on text{fill:#1A1A1A;}
+/* reservoirs */
+.cyv-card rect{fill:var(--cyv-card);stroke:var(--line);stroke-width:1.5;}
+.cyv-card.is-here rect{stroke:var(--cyv-el);stroke-width:3;}
+.cyv-svg .cyv-rname{font-weight:900;}
+.cyv-svg .cyv-ramt{fill:var(--muted);font-weight:800;font-variant-numeric:tabular-nums;}
+/* the network */
+.cyv-flow{fill:none;stroke:color-mix(in srgb, var(--ink) 30%, transparent);stroke-linecap:round;}
+.cyv-flow.is-trail{stroke:color-mix(in srgb, var(--cyv-el) 60%, transparent);}
+.cyv-flow.is-opt{stroke:var(--cyv-el);}
+.cyv-flow.is-human{stroke:var(--cyv-human);}
+.cyv-ahp{fill:color-mix(in srgb, var(--ink) 35%, transparent);} .cyv-ahp-on{fill:var(--cyv-el);} .cyv-ahp-h{fill:var(--cyv-human);}
+.cyv-dot{fill:var(--cyv-human);}
+.cyv-opill rect{fill:var(--cyv-card);stroke:var(--cyv-el);stroke-width:2.5;}
+.cyv-svg .cyv-opill text{fill:var(--cyv-el);font-weight:900;}
+.cyv-opill.is-human rect{stroke:var(--cyv-human);} .cyv-svg .cyv-opill.is-human text{fill:var(--cyv-human);}
+/* the atom */
+.cyv-tok circle{fill:var(--cyv-el);stroke:#fff;stroke-width:2.5;}
+:root[data-theme="dark"] .cyv-tok circle{stroke:#10202E;}
+.cyv-svg .cyv-tokt{fill:#fff;font-weight:900;}
+:root[data-theme="dark"] .cyv-svg .cyv-tokt{fill:#10202E;}
+/* the element colour per tab */
+.cyv[data-cy="carbon"]{--cyv-el:var(--cyv-c);} .cyv[data-cy="nitrogen"]{--cyv-el:var(--cyv-n);} .cyv[data-cy="phosphorus"]{--cyv-el:var(--cyv-p);} .cyv[data-cy="water"]{--cyv-el:var(--cyv-w);}
+/* taps act where the pills and the actor are drawn */
+.cyv .tk2-tap{border-color:transparent;}
+.cyv .tk2-tap .tk2-badge{display:none;}
+.cyv .tk2-tap:hover{background:color-mix(in srgb, var(--cink) 6%, transparent);}
+.cyv .tk2-tap[aria-pressed="true"]{border:2px solid transparent;background:transparent;}
+.cyv .tk2-cz.is-el{--cz:var(--cyv-el);--cz-ink:var(--cyv-el);}
+.cyv .tk2-cz.is-n{--cz:var(--ink);--cz-ink:var(--ink);}
+.cyv .tk2-cz.is-human{--cz:var(--cyv-human);--cz-ink:var(--cyv-human);}
+/* phone: the four cycle tabs keep their full names (review S17, rule 15) */
+@media (max-width:480px){ .cyv .tk2-tabs{gap:2px;} .cyv .tk2-tab{padding:0 4px;font-size:14px;letter-spacing:-.01em;} }
+@media (max-width:480px){ .cyv .tk2-tab-n{display:none;} }

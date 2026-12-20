@@ -64,7 +64,7 @@ test('earth-climate: the sun and the seasons', () => {
   // solstices and equinoxes (Cooper's formula): overhead at 23.44°N on June 21, 23.44°S on December 21, near 0 at the equinoxes
   assert.ok(Math.abs(E.declination(172) - 23.44) < 0.05);
   assert.ok(Math.abs(E.declination(355) + 23.44) < 0.05);
-  assert.ok(Math.abs(E.declination(80)) < 1 && Math.abs(E.declination(266)) < 1.2);
+  assert.ok(Math.abs(E.declination(79)) < 1e-9 && Math.abs(E.declination(265)) < 1e-9, 'the sun is overhead at the equator on the equinoxes');
   // noon sun angle = 90 − |lat − decl|: 73.5° at 40°N on the June solstice, 26.5° on the December solstice
   assert.equal(E.noonAngle(40, 23.5), 73.5);
   assert.equal(E.noonAngle(40, -23.5), 26.5);

@@ -6,16 +6,10 @@
 
    Job: see where an element is stored, what moves it, and what people change.
 
-   Explore (Tool Studio): one illustrated landscape (sky, land with soil and
-   rock under it, the ocean) holds the cycle's reservoirs as cards with their
-   amounts; arrows are its processes, their widths from the model's flows,
-   with particles travelling along them. Tap a process (on the picture or in
-   the dock's row) to light it up and read what moves where and who does it;
-   the nitrogen processes carry their exam order 1 to 5. Switch on a human
-   change (burn fossil fuels, add fertilizer, pave land...) and the years run
-   forward: the cards show each reservoir's change (ApEnvMath.cycles.simulate).
-   Dock: the cycle, its processes, the human changes. More options: the
-   years since the change. Reduced motion: no particles; the years jump.
+   Explore (tools v2, docs/tools-v2-apenv-cycles-brief.md; kit assets/course/tool-kit2.js): four tabs, one cycle
+   each, on one landscape cut open. Follow the atom: it sits in a reservoir and the processes that can move it on are
+   the labelled arrows; tap one and it travels there. The human actor on the picture (power plant, fertilizer,
+   phosphate mine, well) switches a change on and the years run on the time bar. See explore() below.
 
    Test yourself: ApEnvTools.drill over the model's kinds (name the process,
    the nitrogen order, reservoirs, human changes, the carbon budget in GtC and
@@ -373,219 +367,506 @@
       studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
   });
 
-  /* ------------------------------------------------------- explore */
+  /* ------------------------------------------------------- explore (tools v2) */
+  /* docs/tools-v2-apenv-cycles-brief.md. Four tabs, one cycle each, on one landscape cut open (sky, forest and field,
+     soil, rock, the ocean and its floor). The main control is the atom: it sits in a reservoir, and the processes that
+     can move it on from there are the only labelled arrows (two or three at a time); tap one and the atom travels
+     along it to the next reservoir, where the next choices appear. Every other process of the cycle is a quiet line
+     underneath, so the network shows without a wall of labels. A quiet second control is the human actor drawn on the
+     picture (a power plant, a fertilizer sack, a phosphate mine, a well): tapping it switches the change on, the
+     years run on the time bar, and the reservoirs change by the model's own numbers (ApEnvMath.cycles.simulate). */
+  var EL = { carbon: 'C', nitrogen: 'N', phosphorus: 'P', water: 'H₂O' };
+  var START = { carbon: 'atm', nitrogen: 'n2', phosphorus: 'rock', water: 'ocean' };
+  var ACTOR = { carbon: 'fuel', nitrogen: 'fert', phosphorus: 'mine', water: 'pump' };
+  var ACTOR_NAME = { carbon: 'Burn fossil fuels', nitrogen: 'Add fertilizer', phosphorus: 'Mine phosphate', water: 'Pump groundwater' };
+  var POS = {
+    carbon: { atm: [0.5, 0.085], plants: [0.15, 0.25], soil: [0.2, 0.56], fossil: [0.31, 0.86], ocean: [0.8, 0.6], rock: [0.82, 0.93] },
+    nitrogen: { n2: [0.5, 0.085], org: [0.15, 0.25], dead: [0.13, 0.52], nh4: [0.27, 0.7], no3: [0.45, 0.56], water: [0.82, 0.62] },
+    phosphorus: { rock: [0.13, 0.9], soil: [0.36, 0.54], org: [0.15, 0.25], ocean: [0.8, 0.58], sed: [0.8, 0.9] },
+    water: { atm: [0.5, 0.085], ice: [0.13, 0.2], soil: [0.2, 0.55], lakes: [0.44, 0.47], ground: [0.32, 0.84], ocean: [0.8, 0.62] }
+  };
+  // phones (a tall picture): the same places, moved so the cards never touch
+  var POSP = {
+    carbon: { atm: [0.5, 0.07], plants: [0.22, 0.26], soil: [0.24, 0.56], fossil: [0.3, 0.88], ocean: [0.77, 0.64], rock: [0.72, 0.95] },
+    nitrogen: { n2: [0.5, 0.07], org: [0.26, 0.24], dead: [0.24, 0.47], nh4: [0.3, 0.66], no3: [0.64, 0.56], water: [0.76, 0.8] },
+    phosphorus: { rock: [0.25, 0.9], soil: [0.4, 0.56], org: [0.25, 0.25], ocean: [0.76, 0.63], sed: [0.74, 0.86] },
+    water: { atm: [0.56, 0.07], ice: [0.22, 0.18], soil: [0.24, 0.53], lakes: [0.62, 0.42], ground: [0.36, 0.85], ocean: [0.76, 0.66] }
+  };
+  var WHO = {
+    carbon: { photo: 'plants and algae', resp: 'plants and animals', death: 'falling leaves, dead organisms', decomp: 'decomposers', uptake: 'the ocean surface', release: 'the ocean surface', sediment: 'shells settling', volcano: 'eruptions', burial: 'burial and heat', burn: 'power plants, cars', clear: 'clearing forests', plant: 'new trees' },
+    nitrogen: { fix: 'nitrogen-fixing bacteria', nitr: 'nitrifying bacteria', assim: 'plant roots', waste: 'wastes and dead bodies', ammon: 'decomposers', denit: 'denitrifying bacteria', light: 'lightning', leach: 'rain washing it out', wdenit: 'bacteria in mud', haber: 'fertilizer factories' },
+    phosphorus: { weather: 'weathering, very slowly', assim: 'plant roots', decomp: 'decomposers', runoff: 'rain and rivers', sediment: 'settling particles', uplift: 'plate tectonics', mine: 'phosphate mines', sewage: 'wastewater' },
+    water: { evap: 'the sun’s heat', oprecip: 'clouds', lprecip: 'clouds', et: 'plants and the sun', runoff: 'gravity', infil: 'soaking in', seep: 'slow seeping', rivers: 'rivers', melt: 'a warming climate', pump: 'wells' }
+  };
+  var SLOW_WORDS = { burial: 'millions of years', sediment: 'millions of years', volcano: 'millions of years', uplift: 'millions of years', weather: 'thousands of years', seep: 'centuries' };
+  var TAKE = {
+    carbon: 'Carbon stored for millions of years returns to the air in decades, faster than plants and the ocean take it back.',
+    nitrogen: 'Fertilizer adds fixed nitrogen faster than bacteria return it to the air: the extra washes into water and feeds algae.',
+    phosphorus: 'Mining moves phosphorus from rock to fields in years, a trip weathering takes thousands of years; the runoff feeds algae.',
+    water: 'Pumping adds an outflow that rain does not replace, so the groundwater falls and the water table near the wells drops.'
+  };
+  var CYEARS = 100;
+
   function explore(host, data){
-    var X = data.explore || {}, st = { cy: X.cycle || 'carbon', sel: null, on: {}, years: 0, target: X.years || 50 };
-    var LS = null, touched = false, nid = T.nid('cy'), mk = 'cym' + (++mkN), live = true, sim = null, geo = null;
-    function $(q){ return host.querySelector(q) || (LS ? LS.root.querySelector(q) : null); }
-    function root(){ return LS ? LS.root : host; }
-    var setupRow = null;
-    host.innerHTML = '<section class="bt-problem cy-cardx" aria-labelledby="' + nid + '-h"><h2 id="' + nid + '-h" class="sr-only">Biogeochemical cycles</h2>' +
-      '<div class="cy-fig"><svg class="cy-svg" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="' + nid + '-d"></svg><p class="sr-only" id="' + nid + '-d"></p></div>' +
-      '<div class="cy-trend" hidden><svg class="cy-tsvg" xmlns="http://www.w3.org/2000/svg" role="img"></svg></div>' +
-      '<div class="cy-ctl">' +
-        '<div class="cy-cycles ls-scroll" role="group" aria-label="Cycle">' + CY.CYCLE_IDS.map(function(id){ return '<button type="button" class="tchip cy-cy" data-c="' + id + '" aria-pressed="false">' + esc(CY.CYCLES[id].name.replace(' cycle', '')) + '</button>'; }).join('') + '</div>' +
-        '<div class="cy-lbl ls-lbl">What people change</div><div class="cy-changes" role="group" aria-label="Human changes"></div>' +
-        '<div class="cy-run" data-off="" hidden><div class="cy-yrs"></div><div class="cy-go"><button type="button" class="btn-press sm ls-btn ls-pri cy-play">Pause</button><button type="button" class="bt-btn cy-reset">Undo every change</button></div></div>' +
-      '</div>' +
-      '<div class="cy-say"></div>' +
-      // pass 2: the processes are named and tapped on the picture; the same list, in order, waits under More
-      T.moreHtml('<div class="cy-lbl ls-lbl">Every process, in order</div><div class="cy-procs ls-scroll" role="group" aria-label="Processes"></div><p class="bt-small">The years run forward when you switch a change on: press Pause to stop, or drag the years. Carbon is in GtC (billion tonnes of carbon); nitrogen and phosphorus are relative amounts (each reservoir starts at 100%); water is in km³.</p>', 'units') +
-      '<div class="cy-nums"></div><p class="sr-only cy-live" role="status" aria-live="polite"></p></section>';
-    var say = T.announcer($('.cy-live'));
-    var cue = T.cue('Tap a dot on an arrow to see what moves where.');
-    $('.cy-ctl').insertBefore(cue.el, $('.cy-ctl').firstChild);
-    function act(){ if(!touched){ touched = true; cue.done(); } }
-    var yrs = T.slider({ label: 'Years since the change', min: 0, max: 100, step: 5, value: 0, unit: 'years', onInput: function(v){ stopRun(); st.years = v; st.target = v; act(); render(); } });
-    $('.cy-yrs').appendChild(yrs.el);
-    var svg = $('.cy-svg');
+    var K = window.LevlKit2, X = data.explore || {};
+    var st = { cy: X.cycle || 'carbon', mode: 'explore', take: false, last: null };
+    var tabsState = {};
+    CY.CYCLE_IDS.forEach(function(c){ tabsState[c] = { at: START[c], trail: [], steps: 0, on: false, year: 0 }; });
+    try{ var q = new URLSearchParams(location.search).get('ch'); if(q && CY.CYCLE_IDS.indexOf(q) > -1) st.cy = q; }catch(e){}
+    function TS(){ return tabsState[st.cy]; }
+    var LS = null, G = null, lastW = 0, lastH = 0, tour = null, raf = 0, travel = null;
+    var stage = document.createElement('div'); stage.className = 'cyv';
+    var tabs = K.tabs({ label: 'Cycle', value: st.cy, big: true, items: CY.CYCLE_IDS.map(function(c){ return { value: c, label: CY.CYCLES[c].name.replace(' cycle', '') }; }),
+      onChange: function(v){ hideCue(true); setTab(v); } });
+    stage.appendChild(tabs.el);
+    var PURPOSE = { carbon: 'Follow a carbon atom: it is never used up, only moved', nitrogen: 'Follow a nitrogen atom through the bacteria that change it', phosphorus: 'Follow a phosphorus atom: no gas, so it moves slowly', water: 'Follow a water molecule: sun lifts it, gravity brings it back' };
+    var head = K.head({ purpose: PURPOSE[st.cy], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
+    stage.appendChild(head.el);
+    var sceneBox = document.createElement('div'); sceneBox.className = 'cyv-scene';
+    sceneBox.innerHTML = '<svg class="cyv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="cyv-bg"></g><g class="cyv-net"></g><g class="cyv-signl"></g><g class="cyv-res"></g><g class="cyv-opt"></g><g class="cyv-atom"></g></svg><div class="cyv-fade" aria-hidden="true"></div>';
+    stage.appendChild(sceneBox);
+    var svg = sceneBox.querySelector('svg'), defs = svg.querySelector('defs'), gBg = svg.querySelector('.cyv-bg'), gNet = svg.querySelector('.cyv-net'), gRes = svg.querySelector('.cyv-res'), gOpt = svg.querySelector('.cyv-opt'), gAtom = svg.querySelector('.cyv-atom'), fade = sceneBox.querySelector('.cyv-fade');
+    var layer = K.layer(sceneBox);
+    var timeRow = document.createElement('div'); timeRow.className = 'cyv-time';
+    var prog = K.progress({ label: 'Years since the change', min: 0, max: CYEARS, step: 1, value: 0, big: true, valuetext: function(v){ return Math.round(v) + ' years since the change'; },
+      onStart: function(){ hideCue(true); player.stop(); st.take = false; }, onInput: function(v){ TS().year = v; st.last = 'run'; tourDid('time'); paint(); } });
+    var player = K.player({ min: 0, max: CYEARS, speed: 20, labels: { play: 'Watch it happen', again: 'Watch it happen' },
+      get: function(){ return TS().year; }, set: function(v){ TS().year = v; prog.value(Math.floor(v)); st.last = 'run'; paint(); },
+      before: function(){ hideCue(true); st.take = false; if(!TS().on) return false; if(TS().year >= CYEARS) TS().year = 0; },
+      onEnd: function(){ st.take = true; paint(); } });
+    player.el.classList.add('is-sm');
+    timeRow.appendChild(prog.el); timeRow.appendChild(player.el);
+    stage.appendChild(timeRow);
+    var lines = document.createElement('div'); lines.className = 'cyv-lines';
+    var cause = K.cause({ label: 'Why' });
+    var again = document.createElement('button'); again.type = 'button'; again.className = 'tk2-btn is-sm cyv-again'; again.textContent = 'Start a new atom';
+    again.addEventListener('click', function(){ hideCue(true); newAtom(); });
+    lines.appendChild(cause.el); lines.appendChild(again); stage.appendChild(lines);
+    var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    host.appendChild(stage);
+    var ref = document.createElement('div'); ref.className = 'cyv-ref';
 
-    function chips(){
-      var Y = CY.CYCLES[st.cy], N = numbered(st.cy);
-      $('.cy-procs').innerHTML = N.list.map(function(p){ return '<button type="button" class="tchip cy-p" data-p="' + p.id + '" aria-pressed="false"><span class="cy-n' + (p.n ? ' ord' : '') + '" aria-hidden="true">' + N.num[p.id] + '</span> ' + esc(p.name) + '</button>'; }).join('');
-      $('.cy-changes').innerHTML = Y.changes.map(function(c){ return '<button type="button" class="tchip cy-c" data-ch="' + c.id + '" aria-pressed="false">' + esc(c.name) + '</button>'; }).join('');
-    }
-    function onClick(e){
-      var b = e.target.closest('.cy-cy'); if(b){ var c = b.getAttribute('data-c'); if(c !== st.cy){ st.cy = c; st.sel = null; st.on = {}; st.years = 0; stopRun(); yrs.set(0); chips(); act(); render(true); } return; }
-      b = e.target.closest('.cy-p'); if(b){ pickProc(b.getAttribute('data-p')); return; }
-      b = e.target.closest('.cy-c'); if(b){ var id = b.getAttribute('data-ch'); st.on[id] = !st.on[id]; if(!st.on[id]) delete st.on[id]; act(); runYears(); if(LS) LS.close(); return; }
-      if(e.target.closest('.cy-reset')){ st.on = {}; stopRun(); st.years = 0; yrs.set(0); render(true); return; }
-      if(e.target.closest('.cy-play')){ if(run) stopRun(); else { if(st.years >= 100) st.years = 0; st.target = 100; runYears(true); } return; }
-    }
-    host.addEventListener('click', onClick);
-    function pickProc(id){ act(); st.sel = st.sel === id ? null : id; render(true); }
-    svg.addEventListener('click', function(e){ var g = e.target.closest('.cy-plabel'); if(g) pickProc(g.getAttribute('data-p')); });
-    svg.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ var g = e.target.closest('.cy-plabel'); if(g){ e.preventDefault(); pickProc(g.getAttribute('data-p')); var f = svg.querySelector('.cy-plabel[data-p="' + g.getAttribute('data-p') + '"]'); if(f) f.focus(); } } });
+    /* ---------------------------------------------------- the model */
+    var runs = {};
+    function run(cy){ var k = cy + '/' + ACTOR[cy]; if(!runs[k]) runs[k] = CY.simulate(cy, [ACTOR[cy]], CYEARS); return runs[k]; }
+    function pools(){ var Y = CY.CYCLES[st.cy], t = TS(); if(!t.on) { var o = {}; Y.reservoirs.forEach(function(r0){ o[r0.id] = r0.amount; }); return o; }
+      var R = run(st.cy), y = Math.floor(t.year), i = Math.floor(y), /* whole years, as the year label shows (review S5) */ f = y - i, a = R.pools[i], b = R.pools[Math.min(CYEARS, i + 1)], out = {};
+      Object.keys(a).forEach(function(k){ out[k] = a[k] + (b[k] - a[k]) * f; }); return out; }
+    function procs(){ var Y = CY.CYCLES[st.cy], t = TS(), ch = CY.CYCLES[st.cy].changes.filter(function(c){ return c.id === ACTOR[st.cy]; })[0];
+      return Y.processes.filter(function(p){ return !p.human || (t.on && ch && ch.proc === p.id); }); }
+    function options(){ var at = TS().at; return procs().filter(function(p){ return p.from === at; }); }
 
-    /* The years run forward at about 8 a second once a change is on, so the
-       carbon visibly leaves one reservoir and piles up in others, and CO2
-       climbs on the trend under the picture; Pause stops, the slider scrubs
-       (tool-audit: human actions should actually move carbon). */
-    var run = 0;
-    function playLabel(){ var b = $('.cy-play'); if(b) b.textContent = run ? 'Pause' : st.years >= 100 ? 'Run again' : 'Play the years'; }
-    function stopRun(){ if(run){ cancelAnimationFrame(run); run = 0; } playLabel(); }
-    function runYears(keep){
-      stopRun();
-      var any = Object.keys(st.on).length;
-      if(!any){ st.years = 0; yrs.set(0); render(true); return; }
-      if(!keep) st.target = 100;
-      if(T.reduced()){ st.years = Math.max(st.years, 50); yrs.set(st.years); render(true); return; }
-      var y0 = st.years, t0 = 0;
-      function step(t){
-        if(!t0) t0 = t;
-        var y = Math.min(st.target, Math.round(y0 + (t - t0) / 125));
-        if(y !== st.years){ st.years = y; yrs.set(y); render(y >= st.target); }
-        run = y < st.target ? requestAnimationFrame(step) : 0;
-        if(!run) playLabel();
+    /* ---------------------------------------------------- geometry */
+    function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+    function availH(phone){
+      var sc = sceneBox.getBoundingClientRect(), lh = phone ? 150 : 112;
+      // a phone counts the space above the scene too, so the time bar and the cause line of a run are on the first
+      // screen as the page opens (review S6, 2026-12-20: at 390x844 the cause line ended at 998 px)
+      if(phone) return clamp(window.innerHeight - (sc.top + window.scrollY) - lh - 16, 440, 640);
+      return clamp(window.innerHeight - (sc.top + window.scrollY) - lh - 30, 430, 760);
+    }
+    var MC = document.createElement('canvas').getContext('2d'), FAM = null;
+    function tw(t, fs, wt){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 800) + ' ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
+    function geo(W){
+      var g = { W: W, phone: W <= 640 }, H = availH(g.phone);
+      g.H = H; g.f = g.phone ? { name: 12.5, amt: 11.5, opt: 12.5, lab: 11.5 } : { name: 14, amt: 12.5, opt: 14, lab: 12.5 };
+      g.gy = H * 0.4; g.coast = W * 0.57; g.sea = H * 0.46; g.floor = H * 0.8; g.rockY = H * 0.7;
+      return g;
+    }
+    function resBox(id){
+      var Y = CY.CYCLES[st.cy], r0 = CY.res(st.cy, id), p = (G.phone ? POSP : POS)[st.cy][id], fs = G.f, name = r0.name, sub = subText(r0);
+      var w = Math.max(tw(name, fs.name, 900), tw(sub, fs.amt, 800)) + 20, h = fs.name + fs.amt + (G.phone ? 22 : 27);
+      var cx = clamp(p[0] * G.W, w / 2 + 6, G.W - w / 2 - 6), cy = clamp(p[1] * G.H, h / 2 + 6, G.H - h / 2 - 6);
+      return { id: id, x: cx - w / 2, y: cy - h / 2, w: w, h: h, cx: cx, cy: cy, name: name, sub: sub };
+    }
+    function grp(x){ var s = String(x).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ','); return s.join('.'); }
+    function amtText(r0, v){
+      if(CY.CYCLES[st.cy].relative) return '';
+      if(r0.approx || v >= 1e6) return (v >= 1e6 ? grp(+(v / 1e6).toFixed(v >= 1e8 ? 0 : 1)) + ' million ' : grp(Math.round(v)) + ' ') + CY.CYCLES[st.cy].unit;
+      return grp(Math.round(v)) + ' ' + CY.CYCLES[st.cy].unit;
+    }
+    var curPools = null;
+    function subText(r0){
+      var v = curPools ? curPools[r0.id] : r0.amount, Y = CY.CYCLES[st.cy];
+      if(Y.relative){ var d = (v - r0.amount) / r0.amount * 100; return TS().on && Math.abs(d) >= 0.5 && !r0.fixed ? r0.what + ' (' + (d > 0 ? '+' : '−') + Math.round(Math.abs(d)) + '%)' : r0.what; }
+      var t = amtText(r0, v);
+      if(st.cy === 'carbon' && r0.id === 'atm') t += ', ' + Math.round(v / CY.PPM) + ' ppm';
+      return t;
+    }
+    /* a process's curve: from its source's box edge to its sink's, bowing to the right of the way it goes */
+    function edge(b, tx, ty){
+      var dx = tx - b.cx, dy = ty - b.cy, sx = Math.abs(dx) > 1e-6 ? (b.w / 2 + 3) / Math.abs(dx) : Infinity, sy = Math.abs(dy) > 1e-6 ? (b.h / 2 + 3) / Math.abs(dy) : Infinity, s = Math.min(sx, sy, 1);
+      return [b.cx + dx * s, b.cy + dy * s];
+    }
+    function curve(p){
+      var A = G.box[p.from], B = G.box[p.to], dx = B.cx - A.cx, dy = B.cy - A.cy, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L;
+      var bow = Math.min(70, L * 0.2) * (p.human ? 1.6 : 1), mx = (A.cx + B.cx) / 2 - nx * bow, my = (A.cy + B.cy) / 2 - ny * bow;
+      var a = edge(A, mx, my), b = edge(B, mx, my);
+      // the control point that makes the curve pass through (mx, my) halfway
+      var c = [2 * mx - (a[0] + b[0]) / 2, 2 * my - (a[1] + b[1]) / 2];
+      return { a: a, b: b, c: c, at: function(t){ var u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]; },
+        d: 'M' + r1(a[0]) + ' ' + r1(a[1]) + ' Q' + r1(c[0]) + ' ' + r1(c[1]) + ' ' + r1(b[0]) + ' ' + r1(b[1]) };
+    }
+    function r1(v){ return Math.round(v * 10) / 10; }
+    function widthOf(p){
+      var fl = procs().map(function(q){ return q.flux; }).filter(function(f){ return f > 0; }), lo = Math.log10(Math.min.apply(null, fl)), hi = Math.log10(Math.max.apply(null, fl)), f = flowOf(p);
+      if(!(f > 0)) return 1.5;
+      return 1.6 + 4.4 * (Math.log10(f) - lo) / Math.max(1e-6, hi - lo);
+    }
+    function flowOf(p){ if(p.human){ var ch = CY.CYCLES[st.cy].changes.filter(function(c){ return c.proc === p.id; })[0]; return ch ? ch.rate : 0; } return p.flux; }
+
+    /* ---------------------------------------------------- the landscape */
+    function T_(x, y, s, cls, anchor, size){ return '<text x="' + r1(x) + '" y="' + r1(y) + '" class="' + (cls || '') + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (size ? ' style="font-size:' + size + 'px"' : '') + '>' + esc(s) + '</text>'; }
+    function hash(i, s){ var x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); }
+    function defsOnce(){
+      if(defs.childNodes.length) return;
+      defs.innerHTML = '<linearGradient id="cyv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="cyv-sky0"/><stop offset="1" class="cyv-sky1"/></linearGradient>' +
+        '<linearGradient id="cyv-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="cyv-sea0"/><stop offset="1" class="cyv-sea1"/></linearGradient>' +
+        '<linearGradient id="cyv-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="cyv-soil0"/><stop offset="1" class="cyv-soil1"/></linearGradient>' +
+        '<linearGradient id="cyv-rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="cyv-rock0"/><stop offset="1" class="cyv-rock1"/></linearGradient>' +
+        '<marker id="cyv-ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="cyv-ahp"/></marker>' +
+        '<marker id="cyv-ah-on" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="cyv-ahp-on"/></marker>' +
+        '<marker id="cyv-ah-h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="cyv-ahp-h"/></marker>' +
+        '<g id="cyv-tree"><rect class="cyv-trunk" x="-2.5" y="-16" width="5" height="16"/><circle class="cyv-leaf" cx="0" cy="-26" r="13"/><circle class="cyv-leaf2" cx="-6" cy="-30" r="7"/><circle class="cyv-leaf3" cx="6" cy="-22" r="6"/></g>' +
+        '<g id="cyv-pine"><rect class="cyv-trunk" x="-2" y="-8" width="4" height="8"/><path class="cyv-leaf" d="M0 -42 L-12 -18 H-6 L-14 -6 H14 L6 -18 H12Z"/></g>' +
+        '<g id="cyv-crop"><path class="cyv-crop" d="M0 0 V-14 M0 -6 L-5 -11 M0 -9 L5 -14 M0 -3 L4 -7"/></g>' +
+        '<g id="cyv-cloud"><ellipse cx="0" cy="0" rx="26" ry="10"/><circle cx="-11" cy="-6" r="10"/><circle cx="7" cy="-10" r="13"/><circle cx="20" cy="-3" r="8"/></g>';
+    }
+    function drawScene(){
+      var W = G.W, H = G.H, gy = G.gy, cx = G.coast, sea = G.sea, fl = G.floor, rk = G.rockY, out = [], ph = G.phone, cy = st.cy;
+      out.push('<rect x="0" y="0" width="' + W + '" height="' + r1(sea + 4) + '" fill="url(#cyv-sky)"/>');
+      if(cy === 'carbon') out.push('<g class="cyv-haze" style="opacity:' + clamp(((curPools ? curPools.atm : 870) - 870) / 900, 0, 0.55).toFixed(3) + '"><rect x="0" y="0" width="' + W + '" height="' + r1(gy) + '"/></g>');
+      // the sun and clouds
+      out.push('<circle class="cyv-sun" cx="' + r1(W - (ph ? 34 : 60)) + '" cy="' + r1(ph ? 54 : 46) + '" r="' + (ph ? 16 : 22) + '"/>');
+      [[0.32, 0.14, 0.9], [0.7, 0.2, 1.1], [0.9, 0.3, 0.7]].forEach(function(c, i){ if(ph && i === 2) return; out.push('<use href="#cyv-cloud" class="cyv-cloud" transform="translate(' + r1(c[0] * W) + ' ' + r1(c[1] * H) + ') scale(' + c[2] * (ph ? 0.8 : 1) + ')"/>'); });
+      // the ocean (behind the coast), its floor, the sediment and the rock under it
+      out.push('<path class="cyv-seawater" d="M' + r1(cx - 20) + ' ' + r1(sea) + ' L' + W + ' ' + r1(sea) + ' L' + W + ' ' + r1(fl) + ' L' + r1(cx + 40) + ' ' + r1(fl) + 'Z" fill="url(#cyv-sea)"/>');
+      if(cy === 'water') out.push('<path class="cyv-wave" d="M' + r1(cx + 20) + ' ' + r1(sea + 8) + ' q8 -4 16 0 t16 0 M' + r1(cx + 120) + ' ' + r1(sea + 14) + ' q8 -4 16 0 t16 0"/>');
+      out.push('<rect class="cyv-sed" x="' + r1(cx) + '" y="' + r1(fl) + '" width="' + r1(W - cx) + '" height="' + r1(H * 0.06) + '"/>');
+      out.push('<rect x="0" y="' + r1(rk) + '" width="' + W + '" height="' + r1(H - rk) + '" fill="url(#cyv-rock)"/>');
+      out.push('<rect x="' + r1(cx) + '" y="' + r1(fl + H * 0.06) + '" width="' + r1(W - cx) + '" height="' + r1(H - fl - H * 0.06) + '" fill="url(#cyv-rock)"/>');
+      for(var s = 0; s < 4; s++){ var yy = rk + (H - rk) * (s + 1) / 5; out.push('<path class="cyv-strata" d="M0 ' + r1(yy) + ' C' + r1(W * 0.25) + ' ' + r1(yy - 6) + ' ' + r1(W * 0.5) + ' ' + r1(yy + 6) + ' ' + W + ' ' + r1(yy - 3) + '"/>'); }
+      // the land: soil under a grassy surface, sloping to the coast
+      var land = 'M0 ' + r1(gy) + ' C' + r1(W * 0.2) + ' ' + r1(gy - 10) + ' ' + r1(W * 0.4) + ' ' + r1(gy + 6) + ' ' + r1(cx - 30) + ' ' + r1(gy) + ' C' + r1(cx - 6) + ' ' + r1(gy) + ' ' + r1(cx + 10) + ' ' + r1(sea + 10) + ' ' + r1(cx + 40) + ' ' + r1(fl) + ' L' + r1(cx + 40) + ' ' + r1(rk) + ' L0 ' + r1(rk) + 'Z';
+      out.push('<path d="' + land + '" fill="url(#cyv-soil)"/>');
+      out.push('<path class="cyv-grass" d="M0 ' + r1(gy) + ' C' + r1(W * 0.2) + ' ' + r1(gy - 10) + ' ' + r1(W * 0.4) + ' ' + r1(gy + 6) + ' ' + r1(cx - 30) + ' ' + r1(gy) + ' C' + r1(cx - 6) + ' ' + r1(gy) + ' ' + r1(cx + 10) + ' ' + r1(sea + 10) + ' ' + r1(cx + 22) + ' ' + r1(sea + 40) + '"/>');
+      out.push('<path class="cyv-humus" d="M0 ' + r1(gy + 10) + ' C' + r1(W * 0.2) + ' ' + r1(gy) + ' ' + r1(W * 0.4) + ' ' + r1(gy + 16) + ' ' + r1(cx - 34) + ' ' + r1(gy + 10) + '"/>');
+      // forest at the left, a field beside it
+      var nT = ph ? 5 : 9;
+      for(var t = 0; t < nT; t++){ var tx = W * (0.03 + 0.25 * t / (nT - 1)) + (hash(t, 1) - 0.5) * 8, sc = (ph ? 0.8 : 1.05) * (0.85 + hash(t, 2) * 0.3); out.push('<use href="#cyv-' + (t % 3 === 1 ? 'pine' : 'tree') + '" transform="translate(' + r1(tx) + ' ' + r1(gy - 2 + (t % 2) * 3) + ') scale(' + r1(sc * 100) / 100 + ')"/>'); }
+      var f0 = W * 0.31, f1 = W * 0.5, nc = Math.round((f1 - f0) / (ph ? 11 : 14));
+      if(cy !== 'water') for(var c = 0; c < nc; c++) out.push('<use href="#cyv-crop" transform="translate(' + r1(f0 + (f1 - f0) * c / nc) + ' ' + r1(gy + 2) + ')"/>');
+      // the cycle's own features
+      if(cy === 'carbon'){
+        var ft = Math.max(2, 16 * (curPools ? curPools.fossil : 930) / 930);
+        out.push('<path class="cyv-coal" d="M' + r1(W * 0.12) + ' ' + r1(H * 0.86) + ' C' + r1(W * 0.25) + ' ' + r1(H * 0.86 - ft) + ' ' + r1(W * 0.4) + ' ' + r1(H * 0.86 - ft) + ' ' + r1(W * 0.52) + ' ' + r1(H * 0.86) + ' C' + r1(W * 0.4) + ' ' + r1(H * 0.86 + ft * 0.5) + ' ' + r1(W * 0.25) + ' ' + r1(H * 0.86 + ft * 0.5) + ' ' + r1(W * 0.12) + ' ' + r1(H * 0.86) + 'Z"/>');
+        for(var l = 0; l < 3; l++) out.push('<path class="cyv-lime" d="M' + r1(cx + 40) + ' ' + r1(fl + H * 0.08 + l * 9) + ' L' + W + ' ' + r1(fl + H * 0.08 + l * 9 - 3) + '"/>');
+        for(var sh = 0; sh < 7; sh++) out.push('<path class="cyv-shell" d="M' + r1(cx + 60 + (W - cx - 80) * sh / 6) + ' ' + r1(fl + 6) + ' q4 -6 8 0z"/>');
+      } else if(cy === 'nitrogen'){
+        for(var nd = 0; nd < (ph ? 4 : 7); nd++){ var nx = W * (0.32 + 0.17 * nd / (ph ? 3 : 6)); out.push('<path class="cyv-root" d="M' + r1(nx) + ' ' + r1(gy + 2) + ' q-3 12 0 24 M' + r1(nx) + ' ' + r1(gy + 12) + ' q6 4 8 12"/><circle class="cyv-nod" cx="' + r1(nx + 1) + '" cy="' + r1(gy + 20) + '" r="2.6"/><circle class="cyv-nod" cx="' + r1(nx + 7) + '" cy="' + r1(gy + 23) + '" r="2.2"/>'); }
+        out.push('<path class="cyv-bolt" d="M' + r1(W * 0.72) + ' ' + r1(H * 0.2 + 6) + ' l-8 18 h7 l-6 16 l16 -22 h-7 l6 -12z"/>');
+      } else if(cy === 'phosphorus'){
+        out.push('<path class="cyv-prock" d="M0 ' + r1(rk + 18) + ' C' + r1(W * 0.12) + ' ' + r1(rk + 4) + ' ' + r1(W * 0.3) + ' ' + r1(rk + 10) + ' ' + r1(W * 0.42) + ' ' + r1(rk + 24) + ' C' + r1(W * 0.46) + ' ' + r1(rk + 40) + ' ' + r1(W * 0.4) + ' ' + r1(H - 10) + ' ' + r1(W * 0.3) + ' ' + r1(H) + ' L0 ' + r1(H) + 'Z"/>');
+        for(var pk = 0; pk < 10; pk++) out.push('<circle class="cyv-pdot" cx="' + r1(W * (0.08 + 0.28 * hash(pk, 5))) + '" cy="' + r1(rk + 12 + (H - rk - 24) * hash(pk, 6)) + '" r="2.4"/>');
+      } else if(cy === 'water'){
+        // a snowy mountain at the left (ice), a lake in the land, the aquifer in the rock
+        var mx0 = 0, mx1 = W * 0.3, top = H * 0.12;
+        out.push('<path class="cyv-mtn" d="M' + r1(mx0) + ' ' + r1(gy) + ' L' + r1(W * 0.13) + ' ' + r1(top) + ' L' + r1(mx1) + ' ' + r1(gy) + 'Z"/>');
+        out.push('<path class="cyv-snow" d="M' + r1(W * 0.13 - (W * 0.13) * 0.3) + ' ' + r1(top + (gy - top) * 0.3) + ' L' + r1(W * 0.13) + ' ' + r1(top) + ' L' + r1(W * 0.13 + (mx1 - W * 0.13) * 0.3) + ' ' + r1(top + (gy - top) * 0.3) + ' L' + r1(W * 0.13 + 6) + ' ' + r1(top + (gy - top) * 0.24) + ' L' + r1(W * 0.11) + ' ' + r1(top + (gy - top) * 0.33) + 'Z"/>');
+        out.push('<ellipse class="cyv-lake" cx="' + r1(W * 0.44) + '" cy="' + r1(gy + 6) + '" rx="' + r1(W * 0.07) + '" ry="' + r1(ph ? 7 : 9) + '"/>');
+        out.push('<path class="cyv-river" d="M' + r1(W * 0.5) + ' ' + r1(gy + 6) + ' C' + r1(W * 0.53) + ' ' + r1(gy + 4) + ' ' + r1(cx - 10) + ' ' + r1(gy + 2) + ' ' + r1(cx + 10) + ' ' + r1(sea + 2) + '"/>');
+        // the cone of depression: flat at rest, deeper at the well with every year of pumping (review M7, 2026-12-20).
+        // A quadratic's middle sits halfway to its control point, so the control point is twice the dip down.
+        var aq = H * 0.76, dip = CY.waterTableDip(TS().on ? TS().year : 0, (H * 0.92 - aq) * 0.7), table = aq + 2 * dip;
+        out.push('<path class="cyv-aq" d="M0 ' + r1(aq) + ' L' + r1(cx + 30) + ' ' + r1(aq) + ' L' + r1(cx + 30) + ' ' + r1(H * 0.92) + ' L0 ' + r1(H * 0.92) + 'Z"/>');
+        var wx = W * 0.36;
+        out.push('<path class="cyv-table" d="M0 ' + r1(aq) + ' L' + r1(wx - 60) + ' ' + r1(aq) + ' Q' + r1(wx) + ' ' + r1(table) + ' ' + r1(wx + 60) + ' ' + r1(aq) + ' L' + r1(cx + 30) + ' ' + r1(aq) + '"/>');
+        if(TS().on && TS().year > 5) out.push(wx - 64 > tw('water table', G.f.lab, 900) + 8 ? T_(wx - 64, aq - 6, 'water table', 'cyv-tlab', 'end', G.f.lab) : T_(wx + 64, aq - 6, 'water table', 'cyv-tlab', 'start', G.f.lab));
       }
-      run = requestAnimationFrame(step); playLabel(); render();
+      // what the human change does to the picture: haze in the air (carbon), algae in the water (nitrogen, phosphorus)
+      if(cy === 'nitrogen' || cy === 'phosphorus'){ var al = clamp((((curPools || {})[cy === 'nitrogen' ? 'water' : 'ocean'] || 100) - 100) / 160, 0, 0.6); if(al > 0.01) out.push('<path class="cyv-algae" style="opacity:' + al.toFixed(3) + '" d="M' + r1(cx - 20) + ' ' + r1(sea) + ' L' + W + ' ' + r1(sea) + ' L' + W + ' ' + r1(sea + (fl - sea) * 0.35) + ' L' + r1(cx + 14) + ' ' + r1(sea + (fl - sea) * 0.35) + 'Z"/>'); }
+      gBg.innerHTML = out.join('');
+      drawActor();
     }
-    function size(){
-      var r = svg.getBoundingClientRect(), w = r.width || 360, h = r.height || 420;
-      var W = w < 600 ? 400 : 820, H = Math.round(Math.max(W * 0.6, Math.min(W * 1.5, W * h / w)));
-      return { W: W, H: H };
+    /* the human actor on the picture (a quiet control: off until tapped) */
+    function actorBox(){
+      var W = G.W, gy = G.gy, ph = G.phone, cy = st.cy;
+      if(cy === 'carbon') return [W * 0.49 - (ph ? 18 : 22), gy - (ph ? 52 : 62), ph ? 46 : 56, ph ? 56 : 66];
+      if(cy === 'nitrogen') return [W * 0.5 - (ph ? 14 : 18), gy - (ph ? 40 : 48), ph ? 38 : 46, ph ? 44 : 52];
+      if(cy === 'phosphorus') return [W * 0.42 - (ph ? 20 : 26), gy - (ph ? 30 : 36), ph ? 48 : 60, ph ? 40 : 48];
+      return [W * 0.36 - (ph ? 16 : 20), gy - (ph ? 50 : 60), ph ? 36 : 44, ph ? 56 : 66];
     }
-    function onIds(){ return Object.keys(st.on); }
-    function words(){
-      var Y = CY.CYCLES[st.cy], P = st.sel ? Y.processes.filter(function(p){ return p.id === st.sel; })[0] : null, head, why = '';
-      var ids = onIds();
-      if(P){
-        head = (P.n ? P.n + '. ' : '') + P.name + ': ' + rName(st.cy, P.from) + ' → ' + rName(st.cy, P.to) + '.';
-        why = '<p><b>' + esc(P.agent) + '</b> ' + esc(P.what) + '</p>' + (P.flux ? '<p class="bt-small">' + (Y.relative ? 'Relative flow ' + M.fmt(P.flux, 3) + ' (per 100 in its source).' : 'About ' + amt(P.flux) + ' ' + Y.funit + (P.slow ? ': a slow, geologic process.' : '.')) + '</p>' : '') +
-          (st.cy === 'nitrogen' ? '<p class="bt-small">The order: 1 fixation, 2 nitrification, 3 assimilation, 4 ammonification, 5 denitrification.</p>' : '');
-      } else if(ids.length){
-        var sm = sim.pools[st.years], parts = [];
-        Y.reservoirs.forEach(function(r){ var d = deltaText(Y, r, sm[r.id]); if(d) parts.push(r.name.toLowerCase() + ' ' + d.replace(/[▲▼] ?/, '')); });
-        head = ids.map(function(id){ return Y.changes.filter(function(c){ return c.id === id; })[0].did; }).join(' and ') + ', after ' + st.years + ' years: ' + (parts.slice(0, 3).join(', ') || 'little change yet') + '.';
-        if(st.cy === 'carbon' && st.on.fuel && sm.fossil < 1) head += ' In this model the 930 GtC of fossil fuel reserves is used up, so burning stops (more carbon lies in deposits not yet worth mining).';
-        why = effectWhy(st.cy, ids);
+    function drawActor(){
+      var b = actorBox(), x = b[0], y = b[1], w = b[2], h = b[3], on = TS().on, cy = st.cy, o = [];
+      if(cy === 'carbon'){
+        o.push('<rect class="cyv-bldg" x="' + r1(x) + '" y="' + r1(y + h * 0.45) + '" width="' + r1(w * 0.7) + '" height="' + r1(h * 0.55) + '"/><rect class="cyv-bldg2" x="' + r1(x + w * 0.72) + '" y="' + r1(y + h * 0.1) + '" width="' + r1(w * 0.16) + '" height="' + r1(h * 0.9) + '"/>');
+        for(var wi = 0; wi < 3; wi++) o.push('<rect class="cyv-win" x="' + r1(x + 4 + wi * w * 0.2) + '" y="' + r1(y + h * 0.6) + '" width="' + r1(w * 0.1) + '" height="' + r1(h * 0.1) + '"/>');
+        if(on) for(var sm = 0; sm < 4; sm++) o.push('<circle class="cyv-smoke" cx="' + r1(x + w * 0.8 + sm * 6) + '" cy="' + r1(y + h * 0.05 - sm * 9) + '" r="' + r1(5 + sm * 2.5) + '"/>');
+      } else if(cy === 'nitrogen'){
+        o.push('<path class="cyv-sack" d="M' + r1(x + 4) + ' ' + r1(y + h) + ' L' + r1(x + 2) + ' ' + r1(y + 10) + ' Q' + r1(x + w / 2) + ' ' + r1(y + 2) + ' ' + r1(x + w - 2) + ' ' + r1(y + 10) + ' L' + r1(x + w - 4) + ' ' + r1(y + h) + 'Z"/><rect class="cyv-sackl" x="' + r1(x + 7) + '" y="' + r1(y + h * 0.42) + '" width="' + r1(w - 14) + '" height="' + r1(h * 0.24) + '" rx="2"/>');
+        o.push(T_(x + w / 2, y + h * 0.42 + h * 0.18, 'N', 'cyv-sackt', 'middle', 11.5));
+      } else if(cy === 'phosphorus'){
+        o.push('<path class="cyv-pit" d="M' + r1(x) + ' ' + r1(y + h * 0.75) + ' L' + r1(x + w * 0.2) + ' ' + r1(y + h) + ' L' + r1(x + w * 0.8) + ' ' + r1(y + h) + ' L' + r1(x + w) + ' ' + r1(y + h * 0.75) + 'Z"/><rect class="cyv-dig" x="' + r1(x + w * 0.3) + '" y="' + r1(y + h * 0.35) + '" width="' + r1(w * 0.4) + '" height="' + r1(h * 0.3) + '" rx="3"/><path class="cyv-arm" d="M' + r1(x + w * 0.65) + ' ' + r1(y + h * 0.4) + ' L' + r1(x + w * 0.9) + ' ' + r1(y + h * 0.1) + ' L' + r1(x + w) + ' ' + r1(y + h * 0.4) + '"/>');
       } else {
-        head = { carbon: 'Carbon moves between air, living things, soil, ocean and rock. Tap a dot on an arrow to see what moves where.', nitrogen: 'Bacteria do most of the nitrogen cycle\'s work. Tap the numbered processes in order, 1 to 5.', phosphorus: 'Phosphorus has no gas phase: it moves from rock to soil, life and water, slowly.', water: 'The sun drives the water cycle: evaporation, then precipitation, runoff and infiltration.' }[st.cy];
-        why = '<p>' + { carbon: 'The fast cycle (photosynthesis, respiration, decomposition, ocean exchange) moves about 300 GtC a year in nearly balanced pairs. The slow cycle (burial into fossil fuels and limestone, volcanoes) takes millions of years. Burning fossil fuels moves slow-cycle carbon into the fast cycle in years.', nitrogen: 'N₂ is 78% of the air, but plants cannot use it. Nitrogen-fixing bacteria (and lightning, and fertilizer factories) turn it into ammonium; nitrifying bacteria turn that into nitrate; plants assimilate it; decomposers return it as ammonium; denitrifying bacteria return it to the air.', phosphorus: 'Weathering of rock releases phosphate slowly, so it often limits growth. Plants assimilate it for DNA and ATP; runoff carries it to water, where it settles into sediments that become rock again over millions of years.', water: 'The ocean holds about 97% of the water. Of the fresh water, most is ice and groundwater; lakes, rivers and the air hold very little at any moment, but it moves through them fast.' }[st.cy] + '</p>';
+        o.push('<rect class="cyv-pipe" x="' + r1(x + w * 0.45) + '" y="' + r1(y + h * 0.3) + '" width="' + r1(w * 0.12) + '" height="' + r1(G.H * 0.78 - y - h * 0.3) + '"/><path class="cyv-pump" d="M' + r1(x) + ' ' + r1(y + h * 0.35) + ' L' + r1(x + w) + ' ' + r1(y + h * 0.15) + '"/><rect class="cyv-bldg" x="' + r1(x + w * 0.2) + '" y="' + r1(y + h * 0.7) + '" width="' + r1(w * 0.6) + '" height="' + r1(h * 0.3) + '"/>');
       }
-      return { head: head, why: why };
-    }
-    function effectWhy(cy, ids){
-      var t = { fuel: 'Fossil carbon, stored for millions of years, is released as CO₂ in a few years. About 45% stays in the air, about 25% dissolves in the ocean (acidifying it) and about 30% is taken up by land plants and soils.', forest: 'Clearing releases the trees\' carbon as CO₂ and removes a carbon sink.', trees: 'Growing trees take CO₂ out of the air by photosynthesis and store it in wood.',
-        fert: 'Fertilizer adds fixed nitrogen faster than plants use it; the extra nitrate leaches into streams (eutrophication), and some leaves as N₂O, a greenhouse gas. The nitrogen amounts here are relative (each store starts at 100), a sketch of the direction of change, not measured global amounts.', legume: 'Bacteria in legume root nodules fix more N₂, adding usable nitrogen to the soil.', flood: 'Waterlogged soil has little oxygen: denitrifying bacteria speed up and turn nitrate back into N₂, while nitrification (which needs oxygen) slows.',
-        mine: 'Mining moves phosphate from rock to fields far faster than weathering; runoff carries the extra to lakes, where it feeds algal blooms.', erode: 'Bare soil erodes, and runoff carries soil phosphate into lakes and the ocean.', sewage: 'Wastewater carries phosphate straight into lakes and rivers, a common cause of algal blooms.',
-        pave: 'Water cannot soak through pavement: runoff rises (flooding, polluted streams) and infiltration falls, so less recharges groundwater. The picture is an exaggerated case, as if all land were paved: pavement and buildings really cover about 0.4% of Earth\'s land, so the global change is far smaller, but inside a paved city watershed it is this large.', pump: 'Pumping takes groundwater out faster than infiltration refills it, so the aquifer shrinks and the water table falls.', warm: 'Warmer air holds more water, so evaporation and precipitation speed up; land ice melts into the ocean and raises sea level (melting sea ice would not).' };
-      return '<ul class="cy-why-l">' + ids.map(function(id){ return '<li>' + esc(t[id] || '') + '</li>'; }).join('') + '</ul>';
-    }
-    function describe(){
-      var Y = CY.CYCLES[st.cy], sm = sim.pools[st.years];
-      return Y.name + '. Reservoirs: ' + Y.reservoirs.map(function(r){ var a = amountText(Y, r, sm[r.id]), d = deltaText(Y, r, sm[r.id]); return r.name + (a ? ' ' + a : '') + (d ? ' (' + d.replace('▲', 'up').replace('▼', 'down') + ')' : ''); }).join('; ') + '. Processes: ' +
-        Y.processes.filter(function(p){ return !p.human || isOn(Y, st.on, p.id); }).map(function(p){ return p.name + ' from ' + rName(st.cy, p.from) + ' to ' + rName(st.cy, p.to); }).join('; ') + '.';
-    }
-    function nums(){
-      var Y = CY.CYCLES[st.cy], sm = sim.pools[st.years];
-      var rows = Y.reservoirs.map(function(r){ return [esc(r.name) + '<br><span class="bt-small">' + esc(r.what) + '</span>', Y.relative ? '100%' : esc(amt(r.amount)), Y.relative ? M.fmt(sm[r.id], 3) + '%' : esc(amt(sm[r.id]))]; });
-      var prow = Y.processes.filter(function(p){ return !p.human || isOn(Y, st.on, p.id); }).map(function(p){ return [(p.n ? p.n + '. ' : '') + esc(p.name), esc(CY.res(st.cy, p.from).name) + ' → ' + esc(CY.res(st.cy, p.to).name), Y.relative ? M.fmt(sim.flux[p.id], 3) : esc(amt(sim.flux[p.id]))]; });
-      var co2 = st.cy === 'carbon' ? '<p class="bt-small">Atmospheric CO₂: ' + M.fmt(sm.atm / CY.PPM, 3) + ' ppm (1 ppm = 2.12 GtC).</p>' : '';
-      $('.cy-nums').innerHTML = '<h3 class="ls-title-l">Reservoirs</h3>' + T.dataTable(['Reservoir', 'At the start' + (Y.relative ? '' : ' (' + Y.unit + ')'), 'After ' + st.years + ' years'], rows, Y.name + ': reservoirs') + co2 +
-        '<h3 class="ls-title-l">Processes</h3>' + T.dataTable(['Process', 'From → to', 'Flow' + (Y.relative ? ' (relative)' : ' (' + Y.funit + ')')], prow, Y.name + ': processes') +
-        '<p class="bt-small">' + (st.cy === 'carbon' ? 'Amounts rounded from IPCC AR6 (2021) and the Global Carbon Project; the split of human emissions (45% air, 25% ocean, 30% land) is the recent average.' : st.cy === 'water' ? 'Amounts rounded from Trenberth et al. (2007).' : 'Relative amounts in a simple box model: each flow is proportional to the amount in its source, so a change spreads around the cycle.') + '</p>';
-    }
-    function render(announce){
-      sim = CY.simulate(st.cy, onIds(), 100);
-      var sz = size(), sm = sim.pools[st.years];
-      geo = draw(st.cy, { W: sz.W, H: sz.H, on: st.on, sel: st.sel, pools: sm, flux: sim.flux, interactive: true, quiet: true, mk: mk });
-      svg.setAttribute('viewBox', '0 0 ' + sz.W + ' ' + sz.H);
-      svg.innerHTML = defs(mk) + geo.svg;
-      root().querySelectorAll('.cy-cy').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-c') === st.cy)); });
-      root().querySelectorAll('.cy-p').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === st.sel)); });
-      root().querySelectorAll('.cy-c').forEach(function(b){ b.setAttribute('aria-pressed', String(!!st.on[b.getAttribute('data-ch')])); });
-      if(setupRow && setupRow.setup){ var YC = CY.CYCLES[st.cy], onN = YC.changes.filter(function(c){ return st.on[c.id]; }).map(function(c){ return c.name; }); setupRow.setup(onN.length ? 'On: ' + onN.join(', ') : YC.changes.map(function(c){ return c.name; }).join(', ')); }
-      var w = words();
-      T.explain($('.cy-say'), '<b>' + esc(w.head) + '</b>', w.why);
-      $('#' + nid + '-d').textContent = describe();
-      nums();
-      if(LS){
-        LS.caption('<b>' + esc(w.head) + '</b>', 'explore');
-        var Y = CY.CYCLES[st.cy], pills = [];
-        if(st.cy === 'carbon') pills.push({ k: 'CO₂', html: M.fmt(sm.atm / CY.PPM, 3) + ' ppm', tone: sm.atm > 871 ? 'warn' : 'readout' });
-        else if(onIds().length) pills.push({ k: 'Years', html: String(st.years), tone: 'readout' });
-        LS.pills(pills, 'left', 'explore');
-        LS.pills(st.sel ? [{ k: 'Process', html: esc((Y.processes.filter(function(p){ return p.id === st.sel; })[0] || {}).name || ''), tone: 'accent' }] : [], 'right', 'explore');
-        LS.root.querySelectorAll('.env-ls-why details.bt-why').forEach(function(d){ d.open = true; });
+      // its name on a small sign
+      var lab = ACTOR_NAME[cy], fs = G.f.lab, lw = tw(lab, fs, 800) + 16, lx = clamp(x + w / 2 - lw / 2, 4, G.W - lw - 4), ly = y - fs - 12;
+      // a shorter phone scene (review S6) can bring a card down to the sign: then the sign goes beside the actor
+      var hits = function(r){ return Object.keys(G.box || {}).some(function(k){ var q = G.box[k]; return r[0] < q.x + q.w + 4 && q.x < r[0] + r[2] + 4 && r[1] < q.y + q.h + 4 && q.y < r[1] + r[3] + 4; }); };
+      if(hits([lx, ly, lw, fs + 10])){
+        var alt = [[x + w + 6, y + h / 2 - (fs + 10) / 2], [x - lw - 6, y + h / 2 - (fs + 10) / 2], [lx, y + h + 6]].map(function(c){ return [clamp(c[0], 4, G.W - lw - 4), c[1]]; }).filter(function(c){ return !hits([c[0], c[1], lw, fs + 10]); })[0];
+        if(alt){ lx = alt[0]; ly = alt[1]; }
       }
-      var anyOn = onIds().length, runEl = $('.cy-run');
-      if(runEl){ if(anyOn) runEl.removeAttribute('data-off'); else runEl.setAttribute('data-off', ''); runEl.hidden = !anyOn; }
-      trend();
-      if(announce) say(w.head);
-      kick();
-    }
-    /* The trend under the picture: atmospheric CO2 (carbon) or the most
-       changed reservoir, year by year, with this year marked. */
-    function trend(){
-      var box = $('.cy-trend'), ts = $('.cy-tsvg'), Y = CY.CYCLES[st.cy], ids = onIds();
-      if(!box || !ts) return;
-      if(!ids.length){ box.hidden = true; return; }
-      box.hidden = false;
-      var id = 'atm', unit = 'ppm', conv = function(v){ return v / CY.PPM; }, name = 'CO₂ in the air';
-      if(st.cy !== 'carbon'){
-        var best = null; Y.reservoirs.forEach(function(r){ var d = Math.abs(sim.pools[100][r.id] - r.amount) / r.amount; if(!best || d > best.d) best = { d: d, r: r }; });
-        id = best.r.id; unit = Y.relative ? '%' : Y.unit; conv = function(v){ return v; }; name = best.r.name;
-      }
-      var r0 = box.getBoundingClientRect(), W = Math.max(280, Math.round(r0.width) || 600), H = 80, L = 52, R = W - 62, T0 = 22, B = H - 20;
-      var vals = sim.pools.map(function(p){ return conv(p[id]); }), lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
-      if(hi - lo < 1e-9) hi = lo + 1;
-      var pad = (hi - lo) * 0.12; lo -= pad; hi += pad;
-      var X = function(t){ return L + (R - L) * t / 100; }, Yv = function(v){ return B - (B - T0) * (v - lo) / (hi - lo); };
-      var start = Y.start || 0, now = vals[st.years], o = [];
-      o.push('<text class="cy-tk cy-th" x="' + L + '" y="13">' + esc(name) + ', ' + esc(unit) + '</text>');
-      o.push('<text class="cy-tk" x="' + (L - 6) + '" y="' + (Yv(vals[0]) + 4).toFixed(1) + '" text-anchor="end">' + esc(M.fmt(vals[0], 3)) + '</text>');
-      o.push('<line class="cy-taxis" x1="' + L + '" x2="' + R + '" y1="' + B + '" y2="' + B + '"/>');
-      [0, 50, 100].forEach(function(t){ o.push('<text class="cy-tk" x="' + X(t).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="' + (t === 0 ? 'start' : t === 100 ? 'end' : 'middle') + '">' + (start ? start + t : '+' + t + ' yr') + '</text>'); });
-      o.push('<polyline class="cy-tghost" points="' + vals.map(function(v, t){ return X(t).toFixed(1) + ',' + Yv(v).toFixed(1); }).join(' ') + '"/>');
-      o.push('<polyline class="cy-tline" points="' + vals.slice(0, st.years + 1).map(function(v, t){ return X(t).toFixed(1) + ',' + Yv(v).toFixed(1); }).join(' ') + '"/>');
-      o.push('<circle class="cy-tdot" cx="' + X(st.years).toFixed(1) + '" cy="' + Yv(now).toFixed(1) + '" r="5"/>');
-      var lab = M.fmt(now, 3) + ' ' + unit + (start ? ' in ' + (start + st.years) : ' after ' + st.years + ' yr');
-      var lx = X(st.years) > R - 140 ? X(st.years) - 8 : X(st.years) + 8;
-      o.push('<text class="cy-tnow" x="' + lx.toFixed(1) + '" y="' + Math.max(T0 + 2, Yv(now) - 8).toFixed(1) + '"' + (X(st.years) > R - 140 ? ' text-anchor="end"' : '') + '>' + esc(lab) + '</text>');
-      ts.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      ts.setAttribute('aria-label', name + ' over 100 years: from ' + M.fmt(vals[0], 3) + ' to ' + M.fmt(vals[100], 3) + ' ' + unit + '; now ' + lab + '.');
-      ts.innerHTML = o.join('');
+      G.actorLab = [lx, ly, lw, fs + 10];
+      // the sign sits above the process lines (its card hides them), the drawing below them
+      var so = [];
+      so.push('<g class="cyv-asign' + (on ? ' is-on' : '') + '"><rect x="' + r1(lx) + '" y="' + r1(ly) + '" width="' + r1(lw) + '" height="' + r1(fs + 10) + '" rx="' + r1((fs + 10) / 2) + '"/>' + T_(lx + lw / 2, ly + fs * 0.92 + 1.5, lab, '', 'middle', fs) + '</g>');
+      var ga = gBg.querySelector('.cyv-actor'); if(!ga){ ga = document.createElementNS('http://www.w3.org/2000/svg', 'g'); ga.setAttribute('class', 'cyv-actor'); gBg.appendChild(ga); }
+      ga.innerHTML = o.join('');
+      svg.querySelector('.cyv-signl').innerHTML = so.join('');
+      var ux0 = Math.min(b[0], lx), uy0 = Math.min(b[1], ly), ux1 = Math.max(b[0] + b[2], lx + lw), uy1 = Math.max(b[1] + b[3], ly + fs + 10);
+      G.actorAll = [ux0 - 2, uy0 - 2, ux1 - ux0 + 4, uy1 - uy0 + 4];
+      cAct.place(G.actorAll);
+      cAct.pressed(on);
+      cAct.el.setAttribute('aria-label', ACTOR_NAME[cy] + (on ? ': on (tap to undo the change)' : ': tap to start this human change'));
     }
 
-    /* particles along the arrows; rate from each flow */
-    var raf = 0, dots = [], last = 0;
-    function tick(t){
-      raf = 0;
-      var fx = svg.querySelector('.cy-fx');
-      if(!live || document.hidden || T.reduced() || !fx || !geo){ if(fx) fx.innerHTML = ''; dots = []; return; }
-      var dt = last ? Math.min(60, t - last) : 16; last = t;
-      var Y = CY.CYCLES[st.cy];
-      Y.processes.forEach(function(p){
-        var cv = geo.curves[p.id]; if(!cv) return;
-        var f = sim.flux[p.id] || 0, rate = st.sel ? (st.sel === p.id ? 0.006 : 0) : (Y.relative ? 0.00006 * f : 0.0009 * Math.log10(f * 10 + 1)) * (p.slow ? 0.25 : 1);
-        // human flows: dots in proportion to the flow, like the natural ones
-        if(p.human) rate = st.sel && st.sel !== p.id ? 0 : Y.relative ? 0.00006 * f + 0.002 : 0.0011 * Math.log10(f * 10 + 1) + 0.002;
-        if(Math.random() < rate * dt) dots.push({ p: p.id, s: 0, h: !!p.human });
+    /* ---------------------------------------------------- the reservoirs, the network and the choices */
+    var optTaps = [];
+    for(var oi = 0; oi < 4; oi++) (function(i){ optTaps.push(K.tap(layer, { key: i === 0 ? 'apenv-cycles-move' : null, label: 'Process', box: [0, 0, 10, 10], chip: false, onClick: function(){ hideCue(true); tourDid('move'); var p = optTaps[i].pid; if(p) move(p); } })); })(oi);
+    optTaps.forEach(function(t){ t.el.classList.add('cyv-otap'); });
+    var cAct = K.tap(layer, { label: 'Human change', box: [0, 0, 10, 10], pressed: false, chip: false, onClick: function(){ hideCue(true); tourDid('actor'); toggleActor(); } });
+    cAct.el.classList.add('cyv-atap');
+    var cueSide = 'below';
+    var cue = K.cue(layer, { key: 'apenv-cycles-move', text: 'Tap a process', side: 'below', at: function(){ var o0 = G && G.optBoxes && G.optBoxes[G.cueOpt || 0]; if(!o0) return [0, 0]; return cueSide === 'below' ? [o0[0] + o0[2] / 2, o0[1] + o0[3] + 2] : cueSide === 'above' ? [o0[0] + o0[2] / 2, o0[1] - 2] : cueSide === 'right' ? [o0[0] + o0[2] + 2, o0[1] + o0[3] / 2] : [o0[0] - 2, o0[1] + o0[3] / 2]; } });
+    function hideCue(used){ if(cue.active()) cue.hide(used); }
+    /* the cue goes below the first choice unless a card or another label is there; then above */
+    function placeCue(){
+      if(!cue.active() || !G || !G.optBoxes || !G.optBoxes[0]) return;
+      var cw = G.phone ? 160 : 196, ch = 58, best = null;
+      G.optBoxes.forEach(function(o0, oi){
+        var cx = o0[0] + o0[2] / 2, cy0 = o0[1] + o0[3] / 2, R = {
+          below: [cx - cw / 2, o0[1] + o0[3], cw, ch], above: [cx - cw / 2, o0[1] - ch, cw, ch],
+          right: [o0[0] + o0[2], cy0 - 22, cw + 10, 44], left: [o0[0] - cw - 10, cy0 - 22, cw + 10, 44] };
+        var boxes = Object.keys(G.box).map(function(k){ var b = G.box[k]; return [b.x, b.y, b.w, b.h]; }).concat(G.optBoxes.filter(function(x, j){ return j !== oi; }), [G.actorLab]);
+        var cost = function(r){ var c = (r[0] < 0 || r[0] + r[2] > G.W ? 5000 : 0) + (r[1] < 0 || r[1] + r[3] > G.H ? 5000 : 0) + oi * 50; boxes.forEach(function(q){ if(!q) return; var ox = Math.min(r[0] + r[2], q[0] + q[2]) - Math.max(r[0], q[0]), oy = Math.min(r[1] + r[3], q[1] + q[3]) - Math.max(r[1], q[1]); if(ox > 0 && oy > 0) c += ox * oy; }); return c; };
+        ['below', 'above', 'right', 'left'].forEach(function(k){ var c = cost(R[k]); if(!best || c < best.c) best = { c: c, side: k, oi: oi }; });
       });
-      dots = dots.filter(function(d){ d.s += dt / 1800; return d.s < 1 && geo.curves[d.p]; });
-      fx.innerHTML = dots.map(function(d){ var q = geo.curves[d.p].at(d.s); return '<circle class="cy-dot ' + st.cy + (d.h ? ' h' : '') + '" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + (st.sel ? 4.2 : 3.2) + '"/>'; }).join('');
-      raf = requestAnimationFrame(tick);
+      cueSide = best.side; G.cueOpt = best.oi;
+      var el = layer.el.querySelector('.tk2-cue'); if(el) ['below', 'above', 'right', 'left'].forEach(function(k){ el.classList.toggle('is-' + k, cueSide === k); });
+      cue.place();
     }
-    function kick(){ if(!raf && live && !T.reduced()) raf = requestAnimationFrame(tick); }
+
+    function paint(){
+      if(!G) return;
+      curPools = pools();
+      var Y = CY.CYCLES[st.cy], t = TS();
+      stage.setAttribute('data-cy', st.cy);
+      // reservoirs as cards with their name and amount
+      G.box = {};
+      Y.reservoirs.forEach(function(r0){ G.box[r0.id] = resBox(r0.id); });
+      // never two cards on top of each other: push the lower one down (or up at the bottom edge)
+      var ids = Y.reservoirs.map(function(r0){ return r0.id; });
+      for(var pass = 0; pass < 4; pass++) for(var i = 0; i < ids.length; i++) for(var j = i + 1; j < ids.length; j++){
+        var A = G.box[ids[i]], B = G.box[ids[j]];
+        if(A.x + A.w + 6 <= B.x || B.x + B.w + 6 <= A.x || A.y + A.h + 6 <= B.y || B.y + B.h + 6 <= A.y) continue;
+        var lo = A.cy > B.cy ? A : B, hi = lo === A ? B : A, dy = hi.y + hi.h + 6 - lo.y;
+        if(lo.y + lo.h + dy > G.H - 4){ hi.y -= dy; hi.cy -= dy; } else { lo.y += dy; lo.cy += dy; }
+      }
+      var ro = [];
+      Y.reservoirs.forEach(function(r0){
+        var b = G.box[r0.id], here = r0.id === t.at;
+        ro.push('<g class="cyv-card' + (here ? ' is-here' : '') + '" data-id="' + r0.id + '"><rect x="' + r1(b.x) + '" y="' + r1(b.y) + '" width="' + r1(b.w) + '" height="' + r1(b.h) + '" rx="10"/>' +
+          T_(b.cx, b.y + G.f.name + 5, b.name, 'cyv-rname', 'middle', G.f.name) + T_(b.cx, b.y + G.f.name + G.f.amt + (G.phone ? 14 : 18), b.sub, 'cyv-ramt', 'middle', G.f.amt) + '</g>');
+      });
+      gRes.innerHTML = ro.join('');
+      // the network: every process of this cycle as a quiet line; the atom's trail and the human flow stronger
+      var net = [], opts = options(), trail = t.trail;
+      procs().forEach(function(p){
+        var c = curve(p), cls = 'cyv-flow', isOpt = opts.indexOf(p) > -1, inTrail = trail.indexOf(p.id) > -1;
+        if(p.human) cls += ' is-human'; else if(isOpt) cls += ' is-opt'; else if(inTrail) cls += ' is-trail';
+        net.push('<path class="' + cls + '" data-p="' + p.id + '" d="' + c.d + '" style="stroke-width:' + r1(p.human || isOpt ? Math.max(3, widthOf(p)) : inTrail ? 2.6 : 1.6) + 'px" marker-end="url(#' + (p.human ? 'cyv-ah-h' : isOpt ? 'cyv-ah-on' : 'cyv-ah') + ')"/>');
+        if(p.human && t.on){ for(var k = 0; k < 5; k++){ var pt = c.at(((t.year * 0.37 + k / 5) % 1)); net.push('<circle class="cyv-dot" cx="' + r1(pt[0]) + '" cy="' + r1(pt[1]) + '" r="3.4"/>'); } }
+      });
+      gNet.innerHTML = net.join('');
+      // the choices: a name pill on each process that can move the atom on from here (taps follow what is drawn)
+      var rest = atomRest(), rr = tokR() + 1;
+      var oo = [], placed = Y.reservoirs.map(function(r0){ var b = G.box[r0.id]; return [b.x - 2, b.y - 2, b.w + 4, b.h + 4]; }).concat([G.actorLab, G.actorAll, [rest[0] - rr, rest[1] - rr, 2 * rr, 2 * rr]]);
+      G.optBoxes = [];
+      optTaps.forEach(function(tp){ tp.el.hidden = true; tp.pid = null; });
+      if(!travel) opts.forEach(function(p, i){
+        if(i >= optTaps.length) return;
+        var c = curve(p), fs = G.f.opt, lab = (p.n ? p.n + '. ' : '') + p.name, w = tw(lab, fs, 900) + 22, h = fs + 14, best = null, bestCost = Infinity;
+        // along the curve first, then nudged off it either side; the first spot clear of every card, sign and pill wins,
+        // else the one that overlaps least
+        var over = function(bx){ var a0 = 0; placed.forEach(function(q){ if(!q) return; var ox = Math.min(bx[0] + bx[2] + 8, q[0] + q[2] + 8) - Math.max(bx[0], q[0]), oy = Math.min(bx[1] + bx[3] + 8, q[1] + q[3] + 8) - Math.max(bx[1], q[1]); if(ox > 0 && oy > 0) a0 += ox * oy; }); return a0; };
+        [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82, 0.12, 0.88].some(function(tt){
+          return [0, -1, 1, -2, 2, -3, 3, -4, 4].some(function(side){
+            var pt = c.at(tt), bx = [clamp(pt[0] - w / 2, 4, G.W - w - 4), clamp(pt[1] - h / 2 + side * (h + 6), 4, G.H - h - 4), w, h], cost = over(bx) + Math.abs(side) * 30 + Math.abs(tt - 0.5) * 40;
+            if(over(bx) === 0){ best = bx; return true; }
+            if(cost < bestCost){ bestCost = cost; best = bx; }
+            return false;
+          });
+        });
+        placed.push(best); G.optBoxes.push(best);
+        oo.push('<g class="cyv-opill' + (p.human ? ' is-human' : '') + '"><rect x="' + r1(best[0]) + '" y="' + r1(best[1]) + '" width="' + r1(best[2]) + '" height="' + r1(best[3]) + '" rx="' + r1(h / 2) + '"/>' + T_(best[0] + w / 2, best[1] + h / 2 + fs * 0.36, lab, '', 'middle', fs) + '</g>');
+        var tp = optTaps[i]; tp.pid = p.id; tp.el.hidden = false;
+        var tb = [best[0] - 2, best[1] - Math.max(2, (44 - h) / 2), best[2] + 4, Math.max(44, h + 4)];
+        tb[0] = clamp(tb[0], 1, G.W - tb[2] - 1); tb[1] = clamp(tb[1], 1, G.H - tb[3] - 1);
+        tp.place(tb); tp.el.setAttribute('aria-label', p.name + ': move the atom from ' + CY.res(st.cy, p.from).name.toLowerCase() + ' to ' + CY.res(st.cy, p.to).name.toLowerCase());
+      });
+      gOpt.innerHTML = oo.join('');
+      // the atom
+      var ap = travel ? travel.pt : atomRest();
+      var tr = tokR();
+      gAtom.innerHTML = '<g class="cyv-tok is-' + st.cy + '" transform="translate(' + r1(ap[0]) + ' ' + r1(ap[1]) + ')"><circle r="' + tr + '"/>' + T_(0, 4.2, EL[st.cy], 'cyv-tokt', 'middle', st.cy === 'water' ? 11.5 : (G.phone ? 12 : 13)) + '</g>';
+      G.atom = ap;
+      // the dead end: nothing natural moves it on from here
+      var stuck = !travel && !opts.length;
+      again.hidden = !t.steps && !stuck;
+      // time row and cause line
+      timeRow.hidden = !t.on;
+      if(t.on) prog.name('Year ' + Math.floor(t.year));
+      causeNow(stuck);
+      drawActorOnly();
+      placeCue();
+    }
+    function drawActorOnly(){ if(G) drawActor(); }
+    function tokR(){ return st.cy === 'water' ? (G.phone ? 16 : 18) : (G.phone ? 12 : 14); }
+    function atomRest(){ var b = G.box[TS().at], r = tokR(); return [clamp(b.x + b.w + r - 6, r + 2, G.W - r - 2), clamp(b.y - r + 8, r + 2, G.H - r - 2)]; }
+    function causeNow(stuck){
+      var t = TS(), Y = CY.CYCLES[st.cy];
+      if(st.take && t.on && t.year >= CYEARS){ cause.take(TAKE[st.cy]); live.textContent = TAKE[st.cy]; return; }
+      if(st.last === 'run' && t.on){
+        var R0 = run(st.cy), ch = Y.changes.filter(function(c){ return c.id === ACTOR[st.cy]; })[0], yr = Math.floor(t.year), parts = [{ t: ACTOR_NAME[st.cy], role: 'human' }];
+        if(st.cy === 'carbon'){ var a = curPools.atm; parts.push({ t: '+' + ch.rate + ' GtC a year', role: 'human' }, { t: 'Year ' + yr + ': air ' + grp(Math.round(a)) + ' GtC, ' + Math.round(a / CY.PPM) + ' ppm', role: 'el' }); }
+        else if(st.cy === 'water'){ var gw = curPools.ground, d = (gw - 15300000) / 15300000 * 100; parts.push({ t: grp(ch.rate) + ' km³ a year', role: 'human' }, { t: 'Year ' + yr + ': groundwater ' + (d < 0 ? '−' : '+') + Math.abs(d).toFixed(1) + '%', role: 'el' }); }
+        else { var key = st.cy === 'nitrogen' ? 'water' : 'ocean', v = curPools[key], dd = Math.round(v - 100); parts.push({ t: st.cy === 'nitrogen' ? 'Extra nitrate on the fields' : 'Rock to fields in years', role: 'human' }, { t: 'Year ' + yr + ': ' + (st.cy === 'nitrogen' ? 'streams and ocean' : 'ocean and lakes') + ' ' + (dd >= 0 ? '+' : '−') + Math.abs(dd) + '%', role: 'el' }); }
+        cause.set(parts); live.textContent = cause.text(); return;
+      }
+      if(stuck){ var here = CY.res(st.cy, t.at); cause.set([{ t: here.name, role: 'el' }, { t: 'No natural process moves it on quickly', role: 'n' }]); live.textContent = cause.text(); return; }
+      if(t.trail.length){
+        var p = CY.proc(st.cy, t.trail[t.trail.length - 1]), fl = flowOf(p), who = WHO[st.cy][p.id] || '';
+        var amt = Y.relative ? (SLOW_WORDS[p.id] ? 'over ' + SLOW_WORDS[p.id] : who) : (p.slow || SLOW_WORDS[p.id] ? 'over ' + (SLOW_WORDS[p.id] || 'a long time') : grp(fl) + ' ' + Y.funit.replace('/yr', ' a year'));
+        cause.set([{ t: p.name, role: p.human ? 'human' : 'el' }, { t: 'into ' + CY.res(st.cy, p.to).name.toLowerCase(), role: 'n' }, { t: amt, role: 'n' }]);
+      } else cause.set([{ t: 'One ' + (st.cy === 'water' ? 'water molecule' : st.cy + ' atom'), role: 'el' }, { t: 'in ' + CY.res(st.cy, t.at).name.toLowerCase(), role: 'n' }]);
+      live.textContent = cause.text();
+    }
+
+    /* ---------------------------------------------------- moving the atom */
+    function move(pid){
+      if(travel) return;
+      var p = CY.proc(st.cy, pid), t = TS(), c = curve(p);
+      st.take = false; st.last = 'move';
+      if(K.reduced()){ t.at = p.to; t.trail.push(p.id); if(t.trail.length > 3) t.trail.shift(); t.steps++; xfade(); paint(); say(p); return; }
+      var t0 = 0, dur = 1100;
+      travel = { pt: c.at(0), p: p };
+      paint();
+      function fr(ts){ if(!travel) return; if(!t0) t0 = ts; var f = Math.min(1, (ts - t0) / dur), e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+        travel.pt = c.at(e); var g = gAtom.querySelector('.cyv-tok'); if(g) g.setAttribute('transform', 'translate(' + r1(travel.pt[0]) + ' ' + r1(travel.pt[1]) + ')');
+        if(f < 1) raf = requestAnimationFrame(fr); else { raf = 0; travel = null; t.at = p.to; t.trail.push(p.id); if(t.trail.length > 3) t.trail.shift(); t.steps++; paint(); say(p); } }
+      raf = requestAnimationFrame(fr);
+    }
+    function say(p){ live.textContent = p.name + ': the atom moved to ' + CY.res(st.cy, p.to).name.toLowerCase() + '. ' + cause.text(); }
+    function newAtom(){ stopAnims(); var t = TS(); t.at = START[st.cy]; t.trail = []; t.steps = 0; st.last = 'move'; st.take = false; xfade(); paint(); }
+    function toggleActor(){
+      var t = TS(); player.stop(); st.take = false;
+      if(t.on){ t.on = false; t.year = 0; st.last = 'move'; xfade(); paint(); return; }
+      t.on = true; t.year = 0; prog.value(0); st.last = 'run'; paint();
+      if(!K.reduced()) player.start(); else { t.year = CYEARS; prog.value(CYEARS); st.take = true; xfade(); paint(); }
+    }
+    function stopAnims(){ cancelAnimationFrame(raf); raf = 0; if(travel){ var t = TS(); t.at = travel.p.to; t.trail.push(travel.p.id); if(t.trail.length > 3) t.trail.shift(); t.steps++; travel = null; } player.stop(); }
+    function xfade(){ fade.classList.remove('is-on'); void fade.offsetWidth; fade.classList.add('is-on'); }
+    function setTab(v){
+      stopAnims(); st.cy = v; st.take = false; st.last = TS().on ? 'run' : 'move';
+      head.purpose(PURPOSE[v]);
+      try{ var u = new URL(location.href); u.searchParams.set('ch', v); history.replaceState(history.state, '', u.pathname + u.search + u.hash); }catch(e){}
+      prog.value(Math.floor(TS().year));
+      xfade(); layoutNow(true); refHtml();
+    }
+
+    /* ---------------------------------------------------- layout */
+    function layoutNow(force){
+      var W = Math.round(sceneBox.getBoundingClientRect().width);
+      if(!W) return;
+      var H0 = availH(W <= 640);
+      if(!force && W === lastW && H0 === lastH && G){ if(cue.active()) cue.place(); return; }
+      lastW = W; lastH = H0;
+      G = geo(W);
+      sceneBox.style.height = G.H + 'px';
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + G.H);
+      defsOnce(); curPools = pools(); drawScene(); paint();
+      if(cue.active()) cue.place();
+      if(tour && tour.active()) tour.place();
+    }
+    var sceneKey = '';
+    var paint0 = paint;
+    paint = function(){ if(G){ var k = st.cy + '/' + (TS().on ? Math.round(TS().year / 4) : 'off') + '/' + G.W + 'x' + G.H; if(k !== sceneKey){ sceneKey = k; curPools = pools(); drawScene(); } } paint0(); if(!travel && !player.playing()){ clearTimeout(refT); refT = setTimeout(refHtml, 150); } };
+    var refT = null;
+
+    /* ---------------------------------------------------- Show me how */
+    function startTour(force){
+      if(st.mode !== 'explore') return;
+      stopTour(); if(force) hideCue(false);
+      tour = K.tour({ key: 'apenv-cycles', label: 'Show me how', steps: [
+        { id: 'move', text: 'The atom sits in a reservoir. Tap one of the named processes to move it on.', target: function(){ return optTaps[0].el.hidden ? sceneBox : optTaps[0].el; } },
+        { id: 'net', text: 'The quiet lines are the cycle’s other processes; the atom can take them from other reservoirs. It is never used up.', target: function(){ return sceneBox; } },
+        { id: 'actor', text: 'Tap the ' + ACTOR_NAME[st.cy].toLowerCase() + ' sign to switch on a human change and watch the years run.', target: function(){ return cAct.el; } }] });
+      if(force) tour.start(true);
+    }
+    function stopTour(){ if(tour){ tour.stop(); tour = null; } }
+    function tourDid(id){ if(tour && tour.active()) tour.did(id); }
+
+    /* ---------------------------------------------------- "?" */
+    function refHtml(){
+      var Y = CY.CYCLES[st.cy], unit = Y.relative ? '' : ' (' + Y.funit + ')';
+      var rows = Y.processes.map(function(p){ return [esc(p.name) + (p.human ? ' (people)' : ''), esc(CY.res(st.cy, p.from).name + ' → ' + CY.res(st.cy, p.to).name), esc(p.agent + ' ' + p.what), Y.relative ? (p.human ? 'added by people' : '') : (p.human ? 'added by people' : grp(p.flux))]; });
+      var res = Y.reservoirs.map(function(r0){ return [esc(r0.name), esc(r0.what), Y.relative ? (r0.fixed ? 'very large' : '100 (relative)') : esc(amtText(r0, r0.amount))]; });
+      var other = Y.changes.filter(function(c){ return c.id !== ACTOR[st.cy]; }).map(function(c){
+        var R0 = CY.simulate(st.cy, [c.id], 50), ch = Y.reservoirs.filter(function(r0){ return !r0.fixed && (CY.DIR[st.cy][c.id] || {})[r0.id]; }).map(function(r0){ var d = (R0.pools[50][r0.id] - r0.amount) / r0.amount * 100; return Math.abs(d) >= 3 ? r0.name.toLowerCase() + ' ' + (d > 0 ? '+' : '−') + Math.round(Math.abs(d)) + '%' : null; }).filter(Boolean);
+        return '<li><b>' + esc(c.name) + '</b>: after 50 years in the model, ' + (ch.length ? esc(ch.join(', ')) : 'small changes everywhere') + '.</li>';
+      }).join('');
+      var h = '<p class="cyv-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this screen.</p>' +
+        '<p>Before any human change the cycle is balanced: every reservoir gains as much as it loses each year, so the atom can keep moving forever without any reservoir running out. ' + (Y.relative ? 'Amounts in this cycle are relative (100 = before the change).' : 'Amounts are rounded from IPCC AR6 (carbon, in GtC) and Trenberth et al. 2007 (water, in km³).') + '</p>' +
+        T.dataTable(['Process', 'From → to', 'Who or what', 'Flow' + unit], rows, 'Every process of the ' + Y.name.toLowerCase()) +
+        T.dataTable(['Reservoir', 'What it holds', 'Amount'], res, 'The reservoirs');
+      if(st.cy === 'carbon') h += '<p><b>The carbon budget.</b> In recent years people have released about ' + (9.5 + 1.5) + ' GtC a year (fossil fuels about 9.5, clearing forests about 1.5). About 45% stays in the air, about 25% goes into the ocean and about 30% into land plants and soils (Global Carbon Project). 1 ppm of CO₂ = 2.12 GtC, so 4.95 GtC a year left in the air raises CO₂ by about 2.3 ppm a year.</p>';
+      if(st.cy === 'nitrogen') h += '<p><b>The exam order.</b> 1 nitrogen fixation (N₂ to ammonium), 2 nitrification (ammonium to nitrite to nitrate), 3 assimilation (into proteins and DNA), 4 ammonification (wastes and dead matter back to ammonium), 5 denitrification (nitrate back to N₂). Lightning also fixes a little nitrogen.</p>';
+      if(st.cy === 'phosphorus') h += '<p><b>No gas phase.</b> Phosphorus has no common gas form, so it never passes through the air: it moves from rock to soil to living things and water, settles as sediment and returns to land only when rock is lifted up, over millions of years. That is why it is so often the nutrient that limits plant and algae growth.</p>';
+      if(st.cy === 'water') h += '<p><b>Residence time.</b> A water molecule stays in the air about 9 days, in the ocean about 3,200 years, in deep groundwater thousands of years. The water table near a heavily pumped well falls in a cone; on the picture the cone grows with the years of pumping.</p>';
+      h += '<h3 class="ls-title-l">Other human changes</h3><ul>' + other + '</ul><p class="bt-small">These and the process and reservoir questions are in Test yourself.</p>';
+      ref.innerHTML = h;
+    }
+    ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ if(LS && LS.close) LS.close(); setTimeout(function(){ startTour(true); }, 280); } });
 
     function studio(pane, s){
       LS = s;
-      // Pass 3: what people change waits in Details, first, behind a Setup
-      // row that says which changes are on; the dock keeps the four cycles.
-      var pl = $('.cy-procs').previousElementSibling, ppl = $('.cy-changes').previousElementSibling;
-      pl.parentNode.insertBefore(ppl, pl); pl.parentNode.insertBefore($('.cy-changes'), pl);
-      setupRow = T.studioPane(pane, s, { task: { title: 'Follow an element as it moves through its cycle.' }, stage: [$('.cy-fig'), $('.cy-trend')], dock: [$('.cy-ctl')], primary: [$('.cy-run')], why: [$('.cy-say')], details: [$('.cy-nums')], setup: 'People', moreLabel: 'What people change, every process, units' });
-      var mo = s.root.querySelector('.env-ls-det details.bt-more'); if(mo) mo.parentNode.insertBefore(mo, mo.parentNode.firstChild);
-      s.root.addEventListener('click', onClick);
-      host.removeEventListener('click', onClick);
-      render();
-      if(s.mode() === 'explore') s.hint({ target: svg.querySelector('.cy-plabel') || svg, text: 'Start here: tap a process' });
-      if(window.ResizeObserver){ var t = null; new ResizeObserver(function(){ clearTimeout(t); t = setTimeout(function(){ render(); }, 60); }).observe($('.cy-fig')); }
+      K.on(s);
+      s.add('stage', stage, { mode: 'explore' });
+      s.add('details', ref, { mode: 'explore' });
+      stage.setAttribute('data-ls-only', 'explore'); ref.setAttribute('data-ls-only', 'explore');
+      var ab = pane.querySelector('details.tool-about, .tool-about'); if(ab) s.add('about', ab, { mode: 'explore' });
+      s.mode(s.mode());
+      layoutNow(true); refHtml();
+      if(window.ResizeObserver){ var tm = null; new ResizeObserver(function(){ clearTimeout(tm); tm = setTimeout(function(){ layoutNow(); }, 50); }).observe(sceneBox); }
+      window.addEventListener('resize', function(){ setTimeout(function(){ layoutNow(); }, 60); });
+      if(s.mode() === 'explore'){ cue.show(); placeCue(); }
+      startTour(false);
+      sceneBox.addEventListener('pointerdown', function(){ hideCue(true); }, true);
     }
-    chips(); render();
-    document.addEventListener('visibilitychange', kick);
-    return { studio: studio, active: function(on){ live = on; if(on) kick(); } };
+
+    window.__cyv = { G: function(){ return G; }, S: function(){ return { cy: st.cy, at: TS().at, trail: TS().trail.slice(), steps: TS().steps, on: TS().on, year: TS().year, take: st.take, last: st.last }; },
+      pools: function(){ return curPools; }, options: function(){ return options().map(function(p){ return p.id; }); }, busy: function(){ return !!travel || player.playing(); },
+      move: move, actor: toggleActor, newAtom: newAtom,
+      set: function(o){ stopAnims(); if(o.cy && o.cy !== st.cy){ tabs.value(o.cy); setTab(o.cy); } var t = TS();
+        if(o.at){ t.at = o.at; t.trail = o.trail || []; t.steps = t.trail.length; st.last = 'move'; }
+        if(o.on != null){ t.on = o.on; t.year = o.year || 0; prog.value(Math.floor(t.year)); st.last = o.on ? 'run' : 'move'; }
+        st.take = !!o.take; paint(); } };
+    return {
+      studio: studio,
+      active: function(on){ st.mode = on ? 'explore' : 'quiz'; if(on){ setTimeout(function(){ layoutNow(true); }, 30); } else { stopAnims(); stopTour(); hideCue(false); } }
+    };
   }
 
   /* After a step the drill clears its Check button (the focused element),
@@ -628,7 +909,9 @@
     var g = draw(cy, o);
     var extra = '';
     if(p.type === 'budget'){
-      var b = f.budget, x = W - (phone ? 150 : 210), y = phone ? 14 : 18, lh = phone ? 17 : 19;
+      // on a phone the ledger goes in a band under the picture, clear of the Atmosphere card (review S15)
+      var b = f.budget, lh = phone ? 17 : 19, x = phone ? 24 : W - 210, y = phone ? H + 10 : 18;
+      if(phone) H += lh * 5 + 26;
       extra = '<g class="cy-ledger"><rect x="' + (x - 10) + '" y="' + (y - 4) + '" width="' + (phone ? 152 : 206) + '" height="' + (lh * 5 + 12) + '" rx="10"/>' +
         [['Sources (GtC)', '', 'h'], ['Fossil fuels', '+' + b.ff, 'src'], ['Forest clearing', '+' + b.luc, 'src'], ['Ocean', '−' + b.oc, 'snk'], ['Land plants, soil', '−' + b.ld, 'snk']].map(function(r, i){ return '<text class="cy-led ' + r[2] + '" x="' + x + '" y="' + (y + lh * (i + 0.8)) + '">' + esc(i ? r[0] : 'One year, in GtC') + '</text>' + (r[1] ? '<text class="cy-led ' + r[2] + '" x="' + (x + (phone ? 132 : 186)) + '" y="' + (y + lh * (i + 0.8)) + '" text-anchor="end">' + esc(r[1]) + '</text>' : ''); }).join('') + '</g>';
     }

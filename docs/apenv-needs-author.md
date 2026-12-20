@@ -286,3 +286,23 @@ have held for a long time, with no migration (`ApEnvMath.ageStructure.stable()`)
 - Shape and growth part at short lives: below a life expectancy of about 45, a wide base can still shrink (many
   children die before they have children) and a column can be steady or shrinking. "?" says the shape alone does not
   tell growth there; the shape rule is the drills' (base against the 25 to 39 bands).
+
+## Tools v2 lean group 1: Cycles, Earth and climate, Population growth (2026-12-19)
+
+- Population growth, context id `kaibab`: named for the Kaibab deer story, which is contested (Caughley 1970). Its text
+  is a generic plateau with generated numbers and makes no claim about Kaibab; a person may want to rename the id's
+  lead or drop the association. Record ids are kept.
+- Population growth, new survivorship species (`surv-type-1/2/3`): textbook types for real species are idealized.
+  Chimpanzees and mountain gorillas lose many young in the wild; they are listed Type I as the course's "great apes"
+  (the drill's own `CURVE_INFO`). Robins, song sparrows and chickadees are Type II for adults; first year losses are
+  higher. A person may want to swap any species a teacher finds borderline.
+- Population growth, r and K screen: the mice's one year crowding delay that makes them swing past K is a teaching
+  model, not a fitted rodent population.
+- Cycles, "?" water residence: about 9 days in the air and about 3,200 years in the ocean (USGS); deep groundwater
+  "thousands of years" is a round figure.
+- Cycles, the new N₂O line: "about 270 times stronger than CO₂ over a century" (IPCC AR6 GWP100 273). Check the course
+  uses the same figure.
+- Earth and climate, rain shadow: the moist rate is a fixed 6 °C/km (course rounding; real moist rates run about 4 to
+  9 °C/km); "?" says so.
+- Earth and climate, El Niño Explore: the trade winds set the Niño 3.4 reading (a one way link for teaching; in the
+  ocean the winds and the water drive each other); "?" says so.
