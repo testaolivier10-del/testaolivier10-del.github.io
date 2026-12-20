@@ -17,8 +17,8 @@
    - the equations sheet has every equation and constant on the official
      sheet, and what it leaves out;
    - the generator serves no forms and no unit tests before anything is
-     published, and serves the exams, prompts and 12-question unit tests
-     once every unit is. */
+     published, and serves the exams and prompts once every unit is; no
+     free unit test pages (removed, owner 2026-12-20). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync, mkdtempSync } from 'node:fs';
@@ -253,21 +253,19 @@ test('the equations sheet has every equation and constant on the official sheet'
   for (const r of NOT_ON) assert.ok(topics.has(r[2]), r[0]);
 });
 
-test('the generator serves nothing before a unit is published, and a unit test once one is', () => {
+test('the generator serves nothing before a unit is published, and no free unit test page once one is', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'apphys-exams-')), 'physics');
   execFileSync(process.execPath, ['scripts/build-apphys.mjs', '--out', out], { env: { ...process.env, APPHYS_DATA: '', APPHYS_PUBLISHED: '' } });
   assert.deepEqual(JSON.parse(readFileSync(join(out, 'assets/exams/forms.json'), 'utf8')), []);
   assert.equal(existsSync(join(out, 'unit-tests')), false);
   const out2 = join(mkdtempSync(join(tmpdir(), 'apphys-exams-')), 'physics');
   execFileSync(process.execPath, ['scripts/build-apphys.mjs', '--out', out2], { env: { ...process.env, APPHYS_DATA: 'scripts/test/fixtures/apphys-data', APPHYS_PUBLISHED: 'unit-1,skills-math' } });
-  const html = readFileSync(join(out2, 'unit-tests/unit-1.html'), 'utf8');
-  assert.ok((html.match(/<div class="phys-q" data-qid=/g) || []).length >= 4, 'a sample of the unit\'s questions (the fixture is one small topic)');
-  assert.match(html, /<details class="phys-q-key">/, 'answers readable without JavaScript');
+  assert.equal(existsSync(join(out2, 'unit-tests')), false, 'no free unit test pages (owner 2026-12-20)');
   const calc = readFileSync(join(out2, 'score-calculator.html'), 'utf8');
   assert.match(calc, /50 &times; \(multiple-choice right &divide; 42\) \+ 50 &times; \(free-response points &divide; 40\)/);
 });
 
-test('with every unit published: the exams, the prompts, the equations sheet and 12-question unit tests', () => {
+test('with every unit published: the exams, the prompts, the equations sheet, no free unit test pages', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'apphys-exams-')), 'physics');
   execFileSync(process.execPath, ['scripts/build-apphys.mjs', '--out', out], { env: { ...process.env, APPHYS_DATA: '', APPHYS_PUBLISHED: 'skills-math,unit-1,unit-2,unit-3,unit-4,unit-5,unit-6,unit-7,unit-8' } });
   const forms = JSON.parse(readFileSync(join(out, 'assets/exams/forms.json'), 'utf8'));
@@ -280,13 +278,7 @@ test('with every unit published: the exams, the prompts, the equations sheet and
   assert.deepEqual(j.skills, JUSTIFY_SKILLS);
   assert.equal(j.prompts.filter(p => p.free).length, FREE_JUSTIFY);
   assert.ok(j.prompts.slice(0, FREE_JUSTIFY).every(p => p.free), 'the first prompts in course order are the free ones');
-  for (let n = 1; n <= 8; n++) {
-    const html = readFileSync(join(out, `unit-tests/unit-${n}.html`), 'utf8');
-    assert.equal((html.match(/<div class="phys-q" data-qid=/g) || []).length, 12, `unit ${n} sample has 12 questions`);
-    assert.match(html, new RegExp(`practice\\.html\\?unit=unit-${n}`));
-    assert.match(html, /<details class="phys-q-key">/, 'answers readable without JavaScript');
-    assert.doesNotMatch(html, /phys-exam-/, 'exam-only questions never appear on a free page');
-  }
+  assert.equal(existsSync(join(out, 'unit-tests')), false, 'no free unit test pages (owner 2026-12-20)');
   const eq = readFileSync(join(out, 'equations-sheet.html'), 'utf8');
   assert.equal((eq.match(/<th scope="row">/g) || []).length, EQ.flatMap(s => s.rows).length);
   assert.doesNotMatch(eq, /arrives with the first published unit/);

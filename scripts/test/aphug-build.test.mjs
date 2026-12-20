@@ -37,7 +37,7 @@ const unit2 = () => cached || (cached = build('unit-2'));
 test('a published unit builds every page kind, math rendered, maps and plots drawn, and the course rules pass', () => {
   const { root, files, html } = unit2();
   const rel = files.map(f => f.slice(root.length + 1));
-  for (const p of ['index.html', 'learn.html', 'glossary.html', 'units/unit-2.html', 'unit-sheets/unit-2.html', `lessons/${T}.html`, `notes/${T}.html`, 'practice.html', 'exams.html', 'frq.html', 'justify.html', 'formula-sheet.html', 'unit-tests/unit-2.html', 'assets/bank/unit-2.json', 'assets/bank/unit-2-why.json', 'assets/bank/index.json', 'assets/hug-curriculum.js']) assert.ok(rel.includes(`${D}/${p}`), p);
+  for (const p of ['index.html', 'learn.html', 'glossary.html', 'units/unit-2.html', 'unit-sheets/unit-2.html', `lessons/${T}.html`, `notes/${T}.html`, 'practice.html', 'exams.html', 'frq.html', 'justify.html', 'formula-sheet.html', 'assets/bank/unit-2.json', 'assets/bank/unit-2-why.json', 'assets/bank/index.json', 'assets/hug-curriculum.js']) assert.ok(rel.includes(`${D}/${p}`), p);
   assert.ok(!rel.includes(`${D}/score-calculator.html`), 'no score calculator');
   assert.ok(rel.every(r => !hasApToken(r.slice(D.length + 1))), 'no "ap" token in a served path');
   const fails = [];

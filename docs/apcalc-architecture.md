@@ -31,6 +31,8 @@ calculus/                               the course, at levlprep.com/calculus/
   data/                                 THE SOURCE: everything authored lives here (as AP® Physics 1)
 ```
 
+> 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+
 No served path contains the token "ap". Storage keys, analytics names and the registry key are
 `apcalc` (`apcalc_progress_v1`, `apcalc_flashcards_v1`, `apcalc_prefs_v1`, `apcalc_frq_drafts_v1`,
 `apcalc_cram_v1`, `apcalc_exam_date`); globals start `ApCalc`; question ids `calc-`; CSS classes

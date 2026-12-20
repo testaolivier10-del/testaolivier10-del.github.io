@@ -375,7 +375,7 @@
     learn: 'learn', 'study-notes': 'learn', notes: 'learn', lessons: 'learn', units: 'learn', 'unit-sheets': 'learn',
     glossary: 'learn', videos: 'learn', mnemonics: 'learn',
     practice: 'practice', review: 'practice', flashcards: 'practice', exams: 'practice', 'exam-day': 'practice',
-    frq: 'practice', justify: 'practice', cram: 'home', 'unit-tests': 'practice', session: 'practice', mixed: 'practice',
+    frq: 'practice', justify: 'practice', cram: 'home', session: 'practice', mixed: 'practice',
     tools: 'tools', dashboard: 'progress', mastery: 'progress', progress: 'progress', 'study-plan': 'progress'
   };
   function tabOf(name){ return Object.prototype.hasOwnProperty.call(TAB_OF, name) ? TAB_OF[name] : ''; }

@@ -51,11 +51,6 @@ export function bandWords(key, slug) {
     hand: 'everything around the test, in one place',
     cta: { label: 'Take a timed exam', href: 'exams.html' },
   };
-  if (slug === 'unit-test') return {
-    kicker: 'Free unit test', tone: 'one unit, exam style.',
-    hand: 'free, with an explanation for every option',
-    cta: { label: 'Start at question 1', href: '#r3Questions' },
-  };
   throw new Error(`r3-inner: no band words for ${key}/${slug}`);
 }
 
@@ -101,17 +96,6 @@ export function r3Inner(html, { key, slug, up = '../', words, after = '' }) {
   const beta = /\bBeta\b/.test(headM[1]);
   const title = w.title !== undefined ? w.title : ((headM[1].match(/<h1>([\s\S]*?)<\/h1>/) || [])[1] || '').replace(/<[^>]+>/g, '');
   inner = inner.replace(headM[0], '');
-  if (LAYOUT[slug]) inner = LAYOUT[slug](inner, { key, up });
-  if (slug === 'unit-test') {
-    /* "Unit 1 · 8–11% of the exam", "Unit 1 practice test: Chemistry of Life", the lede and its Covers line */
-    const eyebrow = ((headM[1].match(/<div class="eyebrow">([\s\S]*?)<\/div>/) || [])[1] || '').replace(/<(span|strong|b)[^>]*>[\s\S]*?<\/\1>/g, '').replace(/&ndash;/g, ' to ').trim();
-    const [t1, t2] = title.split(/:\s*/);
-    const covers = ((headM[1].match(/<p class="[a-z]+-small[^"]*">(Covers:[\s\S]*?)<\/p>/) || [])[1] || '');
-    const n = +((lede.match(/^(\d+)/) || [])[1] || 0);
-    Object.assign(w, { issue: eyebrow, hand: `${numWord(n)} questions, every option explained` });
-    const band = shortBand({ key, up, crumbs, ...w, title: `${t1}:`, tone: t2, lede: `${lede} ${covers}`.trim(), beta });
-    return finish(html, m, band, inner, { key, slug, up, w, after });
-  }
   const band = shortBand({ key, up, crumbs, ...w, title, lede, beta });
   return finish(html, m, band, inner, { key, slug, up, w, after });
 }
@@ -128,38 +112,3 @@ ${band}
   return out;
 }
 
-const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
-export const numWord = n => NUM[n] || String(n);
-
-/* Page layouts under the band, by page kind. */
-const LAYOUT = {
-  /* A free unit test (board R10-AP-UnitTest): the questions on the left, a rail on the right with the
-     "Keep going" buttons, the justification trainer and the other units, all from the page's own
-     "Keep going" section. */
-  'unit-test'(inner) {
-    const sec = inner.match(/<section class="xsection[^"]*" aria-labelledby="ut-more">([\s\S]*?)<\/section>/);
-    const qs = inner.match(/<div class="[a-z]+-qs" data-set="check">[\s\S]*?<\/div>(?=\s*<section class="xsection)/);
-    if (!sec || !qs) throw new Error('r3-inner: unit test: no question list or Keep going section');
-    const btns = (sec[1].match(/<div class="[a-z]+-cards-row">([\s\S]*?)<\/div>/) || [])[1] || '';
-    const small = (sec[1].match(/<p class="[a-z]+-small">([\s\S]*?)<\/p>/) || [])[1] || '';
-    const [, keep = small, write = '', others = ''] = small.match(/^([\s\S]*?)\s*(Write a full answer[\s\S]*?\.)?\s*(?:Other units: ([\s\S]*?)\.)?$/) || [];
-    const chips = others ? others.split(/\s*&middot;\s*/).map(u => /^<b>/.test(u) ? `<span aria-current="page">${u.replace(/<\/?b>/g, '')}</span>` : u).join('') : '';
-    const rail = `<aside class="r3-rail" aria-label="Keep going">
-<div class="r3-navy"><p class="kicker">Keep going</p><div class="r3-railbtns">${btns.replace(/class="btn-press"/, 'class="btn-gold"').replace(/class="btn-outline"/g, 'class="btn-line"')}</div><p>${keep}</p></div>
-${write ? `<div class="r3-card"><h2 class="r3-card-h">Write a full answer</h2><p>${write.replace(/^Write a full answer with /, 'Practice the reasoning the free response asks for with ').replace(/\.$/, '.')}</p></div>` : ''}
-${chips ? `<div class="r3-card"><h2 class="r3-card-h">Other units</h2><p class="r3-chips">${chips}</p></div>` : ''}
-</aside>`;
-    return inner.replace(sec[0], '').replace(qs[0], `<div class="r3-split" id="r3Questions"><div class="r3-col">${qs[0]}</div>${rail}</div>`);
-  },
-};
-
-/* The free unit tests under an AP® exams page: one short line of links, not a card per unit (Olivier,
-   2026-10-26, the cards read like a repeat of the picker). These are fixed tests, the same for everyone, unlike
-   the picker's unit test, which builds a new set from the bank each time. */
-export function unitTestRow(tests) {
-  if (!tests.length) return '';
-  return `
-<section class="r3-units" aria-label="Free unit tests">
-<p class="r3-units-line"><b>Free fixed tests, one per unit:</b> ${tests.map(t => `<a href="${t.href}">${t.name}</a>`).join(' · ')}</p>
-</section>`;
-}

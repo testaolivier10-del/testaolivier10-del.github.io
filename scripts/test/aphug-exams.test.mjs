@@ -15,7 +15,7 @@
      line ApHugCalc computes and a number small enough by hand, and each row
      is a card in the "Formulas" flashcard deck;
    - the generator serves no forms and no unit tests before anything is
-     published, and a unit test and the formulas page once one is;
+     published, and the formulas page once one is;
    - Phase 3, the real data: both forms pass every check (60 five-option
      questions by unit weight, 30 to 40 percent with a stimulus, sets of two
      or three, the three FRQ types from different units, no question or FRQ
@@ -25,8 +25,8 @@
      fifth options are checked, the "Make it specific" prompts pass (about
      ten a unit, three in the skills chapter, every skill, first three free),
      the models page covers every CED-named model, and the built site serves
-     every form question with five options while the free unit tests show
-     none of them. */
+     every form question with five options (the free unit test pages were
+     removed, owner 2026-12-20). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, mkdtempSync, readdirSync } from 'node:fs';
@@ -212,7 +212,7 @@ test('the formulas page: every row a real ApHugCalc recipe, a worked line by han
   assert.ok(TABLES.some(t => /No calculator/.test(t[0])) && TABLES.some(t => /No formula sheet/.test(t[0])));
 });
 
-test('the generator serves nothing before a unit is published, and a unit test and the formulas page once one is', () => {
+test('the generator serves nothing before a unit is published, and the formulas page once one is', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'aphug-exams-')), 'human-geography');
   execFileSync(process.execPath, ['scripts/build-aphug.mjs', '--out', out], { env: { ...process.env, APHUG_DATA: '', APHUG_PUBLISHED: '' } });
   assert.deepEqual(JSON.parse(readFileSync(join(out, 'assets/exams/forms.json'), 'utf8')), []);
@@ -220,9 +220,7 @@ test('the generator serves nothing before a unit is published, and a unit test a
   assert.equal(existsSync(join(out, 'score-calculator.html')), false);
   const out2 = join(mkdtempSync(join(tmpdir(), 'aphug-exams-')), 'human-geography');
   execFileSync(process.execPath, ['scripts/build-aphug.mjs', '--out', out2], { env: { ...process.env, APHUG_DATA: 'scripts/test/fixtures/aphug-data', APHUG_PUBLISHED: 'unit-2' } });
-  const html = readFileSync(join(out2, 'unit-tests/unit-2.html'), 'utf8');
-  assert.ok((html.match(/<div class="hug-q" data-qid=/g) || []).length >= 4, 'a sample of the unit\'s questions');
-  assert.match(html, /<details class="hug-q-key">/, 'answers readable without JavaScript');
+  assert.equal(existsSync(join(out2, 'unit-tests')), false, 'no free unit test pages (owner 2026-12-20)');
   const f = readFileSync(join(out2, 'formula-sheet.html'), 'utf8');
   assert.match(f, /<h1>Formulas you must know<\/h1>/);
   assert.equal((f.match(/<th scope="row">/g) || []).length, EQ.flatMap(s => s.rows).length);
@@ -357,7 +355,7 @@ test('Phase 3: the models page covers every CED-named model, each drawn, with a 
   assert.ok(es.filter(e => e.confuse.some(([id]) => id)).length >= 15, 'the easy-to-confuse ones are flagged');
 });
 
-test('Phase 3 build: every form question is served with five options, the free unit tests show none of them, and models.html is built', () => {
+test('Phase 3 build: every form question is served with five options, no free unit test pages, and models.html is built', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'aphug-p3-')), 'human-geography');
   execFileSync(process.execPath, ['scripts/build-aphug.mjs', '--out', out], { env: { ...process.env, APHUG_DATA: '', APHUG_PUBLISHED: map.chapters.map(c => c.id).join(',') } });
   const forms = JSON.parse(readFileSync(join(out, 'assets/exams/forms.json'), 'utf8'));
@@ -366,13 +364,7 @@ test('Phase 3 build: every form question is served with five options, the free u
   const ids = forms.flatMap(f => f.mcq.flat());
   assert.equal(items.items.length, ids.length);
   for (const q of items.items) { assert.equal(q.options.length, 5, q.id); assert.equal(q.why.options.length, 5, q.id); if (q.stimulus) assert.ok(items.stimuli[q.stimulus], `${q.id}: stimulus served`); }
-  const formSets = new Set(items.items.map(q => q.stimulus).filter(Boolean));
-  for (const f of readdirSync(join(out, 'unit-tests'))) {
-    const html = readFileSync(join(out, 'unit-tests', f), 'utf8');
-    for (const id of ids) assert.doesNotMatch(html, new RegExp(`data-qid="${id}"`), `${f} shows ${id}`);
-    for (const s of formSets) assert.doesNotMatch(html, new RegExp(`data-stim="${s}"|id="stim-${s}"`), `${f} shows set ${s}`);
-    assert.doesNotMatch(html, /study summary/);
-  }
+  assert.equal(existsSync(join(out, 'unit-tests')), false, 'no free unit test pages (owner 2026-12-20)');
   const m = readFileSync(join(out, 'models.html'), 'utf8');
   assert.match(m, /<h1>Models you must know<\/h1>/);
   assert.equal((m.match(/<section class="hug-mdl" id="m-/g) || []).length, modelEntries(DATA, map).length);

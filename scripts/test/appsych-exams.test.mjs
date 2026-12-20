@@ -16,10 +16,10 @@
      worked line ApPsychStats computes and a number small enough by hand,
      and each row is a card in the "Statistics" flashcard deck;
    - the generator serves no forms and no unit tests before anything is
-     published, and a unit test and the statistics page once one is.
+     published, and the statistics page once one is.
    - Phase 3: the two real forms pass every check (75 in course order, every
      unit 11-19, sets in range, AAQ then EBQ, nothing shared, no lesson check
-     or free unit-test item), every exam-only number is recomputed by
+     item), every exam-only number is recomputed by
      ApPsychStats and the check bites; timed sections run alone. */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -179,7 +179,7 @@ test('the statistics page: every row a real ApPsychStats recipe, a worked line b
   assert.ok(TABLES.some(t => /No calculator/.test(t[0])) && TABLES.some(t => /No formula sheet/.test(t[0])));
 });
 
-test('the generator serves nothing before a unit is published, and a unit test and the statistics page once one is', () => {
+test('the generator serves nothing before a unit is published, and the statistics page once one is', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'appsych-exams-')), 'psychology');
   execFileSync(process.execPath, ['scripts/build-appsych.mjs', '--out', out], { env: { ...process.env, APPSYCH_DATA: '', APPSYCH_PUBLISHED: '' } });
   assert.deepEqual(JSON.parse(readFileSync(join(out, 'assets/exams/forms.json'), 'utf8')), []);
@@ -187,9 +187,7 @@ test('the generator serves nothing before a unit is published, and a unit test a
   assert.equal(existsSync(join(out, 'score-calculator.html')), false);
   const out2 = join(mkdtempSync(join(tmpdir(), 'appsych-exams-')), 'psychology');
   execFileSync(process.execPath, ['scripts/build-appsych.mjs', '--out', out2], { env: { ...process.env, APPSYCH_DATA: 'scripts/test/fixtures/appsych-data', APPSYCH_PUBLISHED: 'unit-3' } });
-  const html = readFileSync(join(out2, 'unit-tests/unit-3.html'), 'utf8');
-  assert.ok((html.match(/<div class="psy-q" data-qid=/g) || []).length >= 4, 'a sample of the unit\'s questions');
-  assert.match(html, /<details class="psy-q-key">/, 'answers readable without JavaScript');
+  assert.equal(existsSync(join(out2, 'unit-tests')), false, 'no free unit test pages (owner 2026-12-20)');
   const f = readFileSync(join(out2, 'formula-sheet.html'), 'utf8');
   assert.match(f, /<h1>Statistics you must know<\/h1>/);
   assert.equal((f.match(/<th scope="row">/g) || []).length, EQ.flatMap(s => s.rows).length);

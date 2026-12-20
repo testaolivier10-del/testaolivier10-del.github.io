@@ -1,6 +1,6 @@
 /* AP® Calculus BC Phase 3 (docs/apcalcbc-spec.md row 3): the two practice
-   exams, the BC justification prompts, the formula page's BC rows, the
-   hand-picked unit tests for Units 9 and 10 and the cram plan on BC's units.
+   exams, the BC justification prompts, the formula page's BC rows and the
+   cram plan on BC's units.
    - each form passes AB's assembly rules with BC's slots (Q2 parametric or
      polar, Q5 techniques, Q6 series), the BC unit weights, 13 exam-only
      calculator items, no lesson checks, nothing shared with the other form
@@ -10,11 +10,11 @@
    - the trainer serves AB's prompts and BC's, which cover endpoints, error
      bounds, the ratio test's limit and polar set-ups, every number checked;
    - the BC formula rows teach-topic, unit and trainer all resolve;
-   - the unit tests follow their rules and a broken one is caught;
    - the cram plan gives every BC unit a session, more to Unit 10 than to
      Unit 7, and opens practice exam 1 and 2 on the exam days;
    - with every unit published, the build serves both forms, 26 exam-only
-     items, the BC prompts and the 12-question unit tests. */
+     items and the BC prompts, and no free unit test pages (removed, owner
+     2026-12-20). */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync, mkdtempSync } from 'node:fs';
@@ -27,7 +27,7 @@ const { loadMap, trademarkProblems } = await import('../lib/apcalc-build.mjs');
 const { scanPage } = await import('../lib/apcalc-map.mjs');
 const { Tex } = await import('../lib/apcalc-mathlib.mjs');
 const { loadExams, loadJustify, checkForms, checkJustify, checkNumbers, unitRange, BC_FRQ_SLOTS, JUSTIFY_SKILLS, JUSTIFY_NUMBERS } = await import('../lib/apcalc-exams.mjs');
-const { CBC_EXAM_NUMBERS, CBC_JUSTIFY_NUMBERS, BC_EQ, BC_GROUPS, BC_NOT_ON, mergeEq, loadUnitTests, checkUnitTests } = await import('../lib/apcalcbc-exams.mjs');
+const { CBC_EXAM_NUMBERS, CBC_JUSTIFY_NUMBERS, BC_EQ, BC_GROUPS, BC_NOT_ON, mergeEq } = await import('../lib/apcalcbc-exams.mjs');
 const { EQ, NOT_ON } = await import('../lib/apcalc-entry.mjs');
 
 const map = loadMap();
@@ -130,18 +130,6 @@ test('the formula page adds the BC rows, each tied to a BC topic and BC trainers
   for (const r of BC_NOT_ON) assert.ok(map.topicById(r[2]), r[0]);
 });
 
-test('the hand-picked unit tests for Units 9 and 10 follow their rules', () => {
-  const tests = loadUnitTests(BCD);
-  assert.deepEqual(Object.keys(tests).sort(), ['unit-10', 'unit-9']);
-  const c = { map, bank, lessonChecks: checks, formIds: new Set(ex.forms.flatMap(f => f.mcq.flat())), orderOf: id => orderOf[id] };
-  assert.deepEqual(checkUnitTests(tests, c), []);
-  const t = clone(tests);
-  t['unit-9'][0] = [...checks].find(id => (bank.get(id) || {}).unit === 'unit-9');
-  t['unit-10'] = t['unit-10'].slice(0, 11);
-  const errs = checkUnitTests(t, c);
-  assert.ok(errs.some(e => /lesson check/.test(e)) && errs.some(e => /11 questions/.test(e)), errs.join(' | '));
-});
-
 test('the cram plan on BC\'s ten units', () => {
   const b = createBrowser(); b.load('calculus/assets/pages/cram.js');
   const P = b.window.ApCalcCramPlan;
@@ -158,7 +146,7 @@ test('the cram plan on BC\'s ten units', () => {
   }
 });
 
-test('with every unit published the build serves the BC exams, prompts and unit tests', () => {
+test('with every unit published the build serves the BC exams and prompts', () => {
   const out = join(mkdtempSync(join(tmpdir(), 'apcalcbc-p3-')), 'calculus-bc');
   const pub = map.chapters.map(c => c.id).join(',');
   execFileSync(process.execPath, ['scripts/build-apcalcbc.mjs', '--out', out], { env: { ...process.env, APCALCBC_PUBLISHED: pub } });
@@ -168,11 +156,7 @@ test('with every unit published the build serves the BC exams, prompts and unit 
   const j = R(join(out, 'assets/justify.json'));
   assert.equal(j.prompts.length, prompts.length);
   assert.ok(j.skills.series && j.skills.error && j.skills.polar);
-  for (const u of ['unit-9', 'unit-10']) {
-    const h = readFileSync(join(out, `unit-tests/${u}.html`), 'utf8');
-    const d = JSON.parse(h.match(/id="calc-page-data">([\s\S]*?)<\/script>/)[1]);
-    assert.deepEqual(d.check.map(q => q.id), loadUnitTests(BCD)[u]);
-  }
+  assert.equal(existsSync(join(out, 'unit-tests')), false, 'no free unit test pages (owner 2026-12-20)');
   const f = readFileSync(join(out, 'formula-sheet.html'), 'utf8');
   assert.match(f, /Series tests/);
   assert.match(f, /Parametric, vector and polar/);

@@ -385,6 +385,8 @@ All grading is code; nothing is graded by an AI model. Formats in `docs/apstat-a
     on the paper, the residual plot under it; drag, add or remove points. Beat the line: your line with two handles,
     each residual a square, two piles of tiles for the totals. Test yourself unchanged; twenty four new contexts.
 
+- 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+
 ## 9. Open items for the owner
 
 Before Phase 1 (built as proposed in Phase 0, each easy to change; decision 11):

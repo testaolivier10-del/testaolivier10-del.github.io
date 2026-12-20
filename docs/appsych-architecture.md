@@ -36,6 +36,8 @@ psychology/                              the course, at levlprep.com/psychology/
   data/                                 THE SOURCE: everything authored lives here
 ```
 
+> 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+
 No served path contains the token "ap". Storage keys `appsych_progress_v1`, `appsych_prefs_v1`,
 `appsych_flashcards_v1`, `appsych_flagged_v1`, `appsych_frq_drafts_v1`, `appsych_cram_v1`,
 `appsych_exam_date`; globals `ApPsych*`; question ids `psy-`; CSS classes `psy-`. Pass id `psy-2027`.

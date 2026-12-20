@@ -349,6 +349,8 @@ emissions savings; LD50 read from a curve; biomagnification factors; TFR and rep
     so replacement moves with life expectancy. The stage chips, the transition chart and the readouts moved to "?" and
     Test yourself (drills unchanged). Not merged until its independent review passes.
 
+- 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+
 ## 9. Open items for the owner
 
 - Confirm the accent, icon, headline and ranks (decision 5), the free trainers (section 6) and the free tier

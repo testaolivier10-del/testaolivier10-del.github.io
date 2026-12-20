@@ -279,6 +279,8 @@ Owner to confirm (needs-author `tools-premium`).
     problems per kind). Brief: `docs/tools-v2-phys-energy-bar-charts-brief.md`; open points:
     `docs/apphys-needs-author.md` "energy-bar-charts-v2".
 
+- 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+
 ## 8. Open items for the owner
 
 - **Launch checklist: done 2026-10-13.** Migration `2026-10f-apphys.sql` applied in Supabase (live function
