@@ -156,6 +156,37 @@
      how did I do (band: score, one handwritten line, bar, one meta line), what did I get wrong (one line per miss,
      tap for your answer, the answer and why), what next (one main button, one alternative), where did the points
      go (only the areas missed), and every question one tap away. XP, path, badges and "vs last time" are gone. */
+  /* Score card v5, design B "split board" (owner approved 2026-12-20; docs/score-card.md). A navy panel on the left
+     says how it went (kind and course, the big score, one handwritten line, the level bar with the XP this session
+     earned, time on a timed run, and a badge only when one was earned); the white side says what changed (mastery
+     for the topics in this set, before and after, and "Path stop done" when a path stop just finished) and what
+     was missed, each miss one tap from your answer, the answer and why; a footer holds Back to course, one quiet
+     link, Retry misses and the one next step. Streak is not on the card (owner 2026-12-20). */
+  function courseHome(o){
+    if(o.home) return o.home;
+    var seg = (location.pathname.split('/')[1] || '');
+    return seg && !/\.html?$/.test(seg) ? '/' + seg + '/' : '/';
+  }
+  function masteryHtml(rows){
+    if(!rows || !rows.length) return '';
+    var col = function(v){ return v >= 70 ? '#0B7268' : v >= 50 ? '#F2B233' : '#E0685A'; };
+    return '<div class="cx5-mast">' + rows.map(function(r){
+      var has = r.after != null, a = has ? r.after : Math.round(100 * r.c / r.n), b = r.before;
+      var up = b == null || a >= b, delta;
+      if(!has) delta = r.c + '/' + r.n + ' right';
+      else if(b == null || b === a) delta = a + '%';
+      else delta = (up ? '\u25B2 ' : '\u25BC ') + b + '% \u2192 ' + a + '%';
+      var name = r.href ? '<a href="' + esc(r.href) + '">' + esc(r.name) + '</a>' : esc(r.name);
+      var ghost = b != null && b !== a ? '<i class="cx5-ghost" style="width:' + Math.max(a, b) + '%;background:' + col(a) + '"></i>' : '';
+      return '<div class="cx5-mrow"><div class="cx5-mtop"><span class="cx5-mname">' + name + '</span><span class="cx5-mdelta ' + (b != null && b !== a ? (up ? 'is-up' : 'is-down') : '') + '">' + delta + '</span></div>' +
+        '<span class="cx5-mbar" aria-hidden="true">' + ghost + '<i class="cx5-mfill" style="--w:' + a + '%;background:' + col(a) + '"></i></span></div>';
+    }).join('') + '</div>';
+  }
+  var ICON_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
+  var ICON_CLOCK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9FB0CC" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  var ICON_BADGE = '<svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l14 8v18l-14 8-14-8V11z" fill="#FFD23F"/><path d="M14 20l4 4 8-8" stroke="#0B1A33" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+  var ICON_ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var SPARKS = '<svg class="cx5-sk" width="200" height="110" viewBox="0 0 200 110" aria-hidden="true"><circle cx="120" cy="30" r="5" fill="#2EE6D6"/><circle cx="160" cy="74" r="3" fill="#FFD23F"/><circle cx="84" cy="14" r="3" fill="#F08A7C"/><circle cx="172" cy="22" r="4" fill="#fff" opacity=".5"/><path d="M140 46l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#FFD23F"/></svg>';
   function end(o){
     lastTotal = +(o && o.total) || 0;
     var right = o.right || 0, total = o.total || 0, skip = o.skipped || 0, miss_ = Math.max(0, total - right - skip);
@@ -163,45 +194,74 @@
     // Finished sessions, for the tracking plan's funnels and the "Was anything confusing?" survey (docs/tracking-plan.md).
     try { if(window.LevlAnalytics && window.LevlAnalytics.ph) window.LevlAnalytics.ph('session-end', { kind: String(kind).slice(0, 32), answered: total - skip, of: total, pct: pct, timed: !!o.timed }); } catch(e){ /* never break the card */ }
     if(o.title == null){ var cn = document.querySelector('.site-header__course-full'); o.title = cn ? cn.textContent : ''; }
-    var meta = [];
-    if(o.estimate) meta.push(esc(o.estimate.label || 'Estimated score') + ' <b>' + esc(o.estimate.value) + '</b>' + (o.estimate.range ? ' (' + esc(o.estimate.range) + ')' : ''));
-    if(o.timed) meta.push(esc(o.timed.used + (o.timed.limit ? ' of ' + o.timed.limit : '')));
-    if(skip) meta.push(skip + ' unanswered');
-    (o.chips || []).forEach(function(c){ var t = stripTags(c); if(t && !/\bXP\b/.test(t)) meta.push(c); });
-    if(o.sub) meta.push(o.sub);
-    meta = meta.slice(0, 3);
     var hand = handLine(o, pct);
-    var bar = total ? '<span class="cx-bar" role="img" aria-label="' + right + ' right, ' + miss_ + ' missed' + (skip ? ', ' + skip + ' unanswered' : '') + '"><i class="ok" style="--w:' + (right / total * 100) + '%"></i><i class="no" style="--w:' + (miss_ / total * 100) + '%"></i>' + (skip ? '<i class="sk" style="--w:' + (skip / total * 100) + '%"></i>' : '') + '</span>' : '';
-    // One main button and one alternative: fixing the misses leads when there are any.
-    var lead = o.retry && miss_ > 0, step = o.step ? { href: o.step.href, act: o.step.act, label: capLabel(o.step.label) } : null;
-    var acts;
-    if(o.stepHtml){
-      var sh = capLabel(o.stepHtml);
-      // The next step (filled in by assets/next-step.js) sits beside Retry as the alternative: its button only.
-      acts = '<div class="cx-endp-acts cx-acts-step' + (lead ? ' is-alt' : '') + '">' + (lead ? ctl('btn-press', o.retry) + sh : sh + (o.retry ? ctl('btn-outline', o.retry) : '')) + '</div>';
-    } else {
-      var main = lead ? o.retry : step, alt = lead ? step : o.retry;
-      if(!main && !alt && o.also && o.also[0]) main = o.also[0];
-      else if(!alt && o.also && o.also[0]) alt = o.also[0];
-      acts = '<div class="cx-endp-acts">' + (main ? ctl('btn-press', main) : '') + (alt ? ctl('btn-outline', alt) : '') + '</div>';
-    }
+    // XP this session: what the course awarded since the last card (levl:xp events), else an "+N XP" chip.
+    var gained = SESSION_XP;
+    (o.chips || []).concat(o.extras ? [o.extras] : []).forEach(function(c){ var m = /\+\s*([\d,]+)\s*XP/.exec(stripTags(c)); if(m && !gained) gained = +m[1].replace(/,/g, ''); });
+    SESSION_XP = 0;
+    var lvl = '';
+    try{
+      var HP = window.HubProgress, L = HP && HP.levelInfo ? HP.levelInfo() : null;
+      if(L){
+        var now = Math.min(100, 100 * L.into / L.span), was = Math.max(0, 100 * (L.into - gained) / L.span);
+        lvl = '<div class="cx5-lvl"><div class="cx5-lvl-t"><span>Level ' + L.level + '</span>' + (gained ? '<b>+' + gained + ' XP</b>' : '') + '</div>' +
+          '<span class="cx5-lvl-bar" aria-hidden="true"><i class="cx5-lvl-was" style="width:' + was.toFixed(1) + '%"></i><i class="cx5-lvl-now" style="--w:' + now.toFixed(1) + '%"></i></span>' +
+          '<small>' + L.into.toLocaleString('en-US') + ' of ' + L.span.toLocaleString('en-US') + ' to level ' + (L.level + 1) + '</small></div>';
+      }
+    }catch(e){ lvl = ''; }
+    // Small pills: time on a timed run, an estimate, unanswered, the course's own chips (never XP or streak).
+    var pills = [];
+    if(o.timed) pills.push(ICON_CLOCK + '<span class="cx5-pk">Time</span>' + esc(o.timed.used + (o.timed.limit ? ' of ' + o.timed.limit : '')));
+    if(o.estimate) pills.push('<span class="cx5-pk">' + esc(o.estimate.label || 'Estimated score') + '</span>' + esc(o.estimate.value) + (o.estimate.range ? ' (' + esc(o.estimate.range) + ')' : ''));
+    if(skip) pills.push(skip + ' unanswered');
+    (o.chips || []).forEach(function(c){ var t = stripTags(c); if(t && !/\bXP\b|streak/i.test(t)) pills.push(c); });
+    if(o.sub) pills.push(o.sub);
+    pills = pills.slice(0, 3);
+    var badge = (o.badges || []).filter(Boolean)[0] || BADGE;
+    BADGE = '';
+    var left = '<div class="cx5-left">' + SPARKS +
+      '<p class="cx5-kick"><span>' + esc(kind) + '</span>' + (o.title ? '<b>' + esc(o.title) + '</b>' : '') + '</p>' +
+      '<div class="cx-endp-score" tabindex="-1"><span class="cx-big" data-n="' + right + '">' + right + '<small> / ' + total + '</small></span>' +
+        (hand ? '<span class="cx-hand">' + esc(hand) + '</span>' : '') + '</div>' +
+      lvl +
+      (pills.length ? '<div class="cx5-pills">' + pills.map(function(p){ return '<span class="cx5-pill">' + p + '</span>'; }).join('') + '</div>' : '') +
+      (badge ? '<span class="cx5-badge">' + ICON_BADGE + '<span><b>Badge earned</b> &middot; ' + esc(stripTags(badge)) + '</span></span>' : '') +
+    '</div>';
+    // A path stop that just finished (assets/path-run.js): a chip here and the next stop as the main button.
+    var PD = window.LevlPathDone || null;
+    if(PD){ window.LevlPathDone = null; [].forEach.call(document.querySelectorAll('.pr-done'), function(x){ x.remove(); }); }
+    var rows = !short && o.next && o.next === LAST_TOPICS_HTML ? LAST_ROWS : null;
+    var mast = rows ? masteryHtml(rows) : '';
+    var head = (mast || PD) ? '<div class="cx5-head"><h2>What changed</h2>' + (PD ? '<span class="cx5-chip">' + ICON_CHECK + (PD.imp ? 'Practice done' : 'Path stop done') + '</span>' : '') + '</div>' : '';
+    var right_ = '<div class="cx5-right cx-endp-card">' + head + mast + missedHtml(o.missed, o.missedTitle) +
+      (!rows && !short && o.next ? '<h2 class="cx5-h2">Where you lost points</h2>' + o.next : '') + '</div>';
+    // Footer: Back to course and one quiet link on the left; Retry misses and the one next step on the right.
+    var step = o.step ? { href: o.step.href, act: o.step.act, label: capLabel(o.step.label) } : null;
+    var main = '', quiet = [];
+    if(PD) main = '<a class="cx5-go" href="' + esc(PD.home + (PD.imp ? '' : '#next')) + '">' + (PD.imp ? 'Back to path' : 'Next stop') + ICON_ARROW + '</a>';
+    if(!main && o.stepHtml) main = '<span class="cx5-step">' + capLabel(o.stepHtml) + '</span>';
+    if(!main && step){ main = step.href ? '<a class="cx5-go" href="' + esc(step.href) + '">' + step.label + ICON_ARROW + '</a>' : '<button type="button" class="cx5-go" data-act="' + esc(step.act) + '">' + step.label + ICON_ARROW + '</button>'; step = null; }
+    if(step) quiet.push(step);
+    (o.also || []).forEach(function(x){ if(x && quiet.length < 1) quiet.push(x); });
+    if(!main && quiet.length && !(o.retry && miss_ > 0)){ var q0 = quiet.shift(); main = q0.href ? '<a class="cx5-go" href="' + esc(q0.href) + '">' + q0.label + ICON_ARROW + '</a>' : '<button type="button" class="cx5-go" data-act="' + esc(q0.act) + '">' + q0.label + ICON_ARROW + '</button>'; }
+    var foot = '<div class="cx5-foot"><a class="cx5-link" href="' + esc(courseHome(o)) + '">Back to course</a>' +
+      quiet.map(function(x){ return ctl('cx5-link', x); }).join('') + '<span class="cx5-sp"></span>' +
+      (o.retry && miss_ > 0 ? ctl('cx5-alt', o.retry) : '') + main + '</div>';
     var kept = o.kept ? '<details class="cx-all"><summary>See all ' + (total ? total + ' ' : '') + (/Flashcards/.test(kind) ? 'cards' : 'questions') + '</summary>' +
       String(o.kept).replace(/<h2 class="cx-endp-h">[\s\S]*?<\/h2>/, '') + '</details>' : '';
     var limitHtml = premiumAtLimit(o.course);   // the limit card carries its own invite line: one invite per screen
-    var html = '<section class="cx-endp cx-endp3 cx-v4' + (short ? ' is-short' : '') + '" aria-label="Session results">' +
-      '<div class="cx-band">' +
-        '<p class="cx-kick">' + esc(kind) + '<i></i>' + esc(o.title || '') + '</p>' +
-        '<div class="cx-endp-score" tabindex="-1"><span class="cx-big" data-n="' + right + '">' + right + '<small>/' + total + '</small></span>' +
-          (hand ? '<span class="cx-hand">' + esc(hand) + '</span>' : '') + '</div>' +
-        bar + (meta.length ? '<p class="cx-meta">' + meta.join(' &middot; ') + '</p>' : '') +
-      '</div>' +
-      '<div class="cx-endp-card">' + missedHtml(o.missed, o.missedTitle) + acts + (o.extras || '') + (short || limitHtml ? '' : inviteBox()) + '</div>' +
-      (short || !o.next ? '' : '<h2 class="cx-endp-h">Where you lost points</h2>' + o.next) +
+    var html = '<section class="cx-endp cx-endp3 cx-v5' + (short ? ' is-short' : '') + '" aria-label="Session results">' +
+      '<div class="cx5-card"><div class="cx5-cols">' + left + right_ + '</div>' + foot + '</div>' +
+      (o.extras ? '<div class="cx5-extras">' + o.extras + '</div>' : '') +
+      (short || limitHtml ? '' : inviteBox()) +
       (o.more || '') + kept + limitHtml +
     '</section>';
-    WEAK = null;
+    WEAK = null; LAST_ROWS = null; LAST_TOPICS_HTML = null;
     return html;
   }
+  /* XP the course awards during a session (assets/hub-progress.js emits levl:xp), and a badge or level reached. */
+  var SESSION_XP = 0, BADGE = '';
+  document.addEventListener('levl:xp', function(e){ try{ SESSION_XP += +(e.detail && e.detail.gained) || 0; }catch(x){} });
   /* The invite, quiet in every real score card (owner 2026-12-19; docs/premium-flow-2026-12.md): one short line that
      leads with what the student gets. A tap opens assets/invite.js offer(), which says the whole deal once
      (premium.js delegates [data-invite]; wire() covers pages without premium.js). */
@@ -212,15 +272,30 @@
   /* The breakdown (owner 2026-11-14): only the areas with a miss, worst first, each with Study; the rest named in
      one line. Row: { name, href, c, n, mastery, links: [{ label, href }] }. Empty when nothing was missed. */
   var WEAK = null;
+  var LAST_ROWS = null, LAST_TOPICS_HTML = null, SEEN_KEY = 'levl_mast_seen_v1';
   function topics(rows){
     rows = rows.filter(function(r){ return r && r.n; });
+    // Mastery before and after for the card's "What changed" (owner 2026-12-20): before is what this device last
+    // showed for the topic (levl_mast_seen_v1), after is the course's mastery now; values 0-1 or 0-100.
+    try{
+      var ck = (document.body && document.body.getAttribute('data-course')) || location.pathname.split('/')[1] || '';
+      var seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {};
+      LAST_ROWS = rows.map(function(r){
+        var m = r.mastery == null || isNaN(+r.mastery) ? null : +r.mastery, k = ck + '|' + r.name;
+        var after = m == null ? null : Math.max(0, Math.min(100, Math.round(m <= 1 ? m * 100 : m)));
+        var before = seen[k] == null ? null : seen[k];
+        if(after != null) seen[k] = after;
+        return { name: r.name, href: (r.links && r.links[0] && r.links[0].href) || r.href || '', c: r.c, n: r.n, after: after, before: before };
+      }).sort(function(a, b){ return (b.n - b.c) - (a.n - a.c); }).slice(0, 6);
+      localStorage.setItem(SEEN_KEY, JSON.stringify(seen));
+    }catch(e){ LAST_ROWS = null; }
     var lost = rows.filter(function(r){ return r.c < r.n; }).sort(function(a, b){ return (b.n - b.c) - (a.n - a.c) || a.c / a.n - b.c / b.n; });
     var fine = rows.filter(function(r){ return r.c >= r.n; });
     WEAK = lost.length && rows.length > 1 && (lost.length === 1 || (lost[0].n - lost[0].c) > (lost[1].n - lost[1].c)) ? lost[0].name : null;
-    if(!lost.length) return '';
+    if(!lost.length) return (LAST_TOPICS_HTML = LAST_ROWS && LAST_ROWS.length ? ' ' : '');
     var names = fine.map(function(r){ return '<b>' + esc(r.name) + '</b>'; });
     var okLine = names.length ? '<p class="cx-lost-ok">All right in ' + (names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0]) + '.</p>' : '';
-    return '<div class="cx-lost" role="list">' + lost.map(function(r){
+    return LAST_TOPICS_HTML = '<div class="cx-lost" role="list">' + lost.map(function(r){
       var go = (r.links && r.links[0] && r.links[0].href) || r.href;
       return '<div class="cx-lost-r" role="listitem"><span class="cx-lost-n">' + esc(r.name) + '</span><span class="cx-lost-c">' + r.c + '/' + r.n + '</span>' +
         (go ? '<a class="cx-lost-go" href="' + esc(go) + '">Study<span class="sr-only">: ' + esc(r.name) + '</span></a>' : '<span></span>') + '</div>';
