@@ -19,6 +19,20 @@ and mode picks it up; styles are `.cx-v5` / `.cx5-*` in `assets/course/study.css
   (account.js looks for `.cx-endp3 .cx-endp-card`, which the white side carries) and the share button.
 - Under 5 questions: no mastery section.
 
+### Same everywhere (owner 2026-12-20, second pass)
+- Footer words never change: Back to course, Practice again (quiet link; the main button when there is no other next
+  step), Retry N missed, and the main button: "Next: <stop name>" after a path stop (`queue` in `<course>_path_sum_v1`,
+  written by `assets/course/path.js` saveSum and read by `assets/path-run.js`; "Next stop" if unknown), else the
+  course's recommendation. A course's "Another set like this" becomes Practice again; other `also` links are gone.
+  Practice again calls the page's own again handler when it has one, else reloads the same address (a path stop's
+  address without `ps`).
+- Misses carry question numbers ("Q4"): study.js records the order of `LevlPremium.noteAnswer` ids each session.
+- Missed and Flagged tabs: every course's flag sends `levl:flag` { course, id, on, stem } (shared `flags.js`,
+  `ochem/assets/flags.js`, NREMT `toggleFlag`); questions flagged during the session list under Flagged.
+- Badge earned: after the card draws, study.js lazy-loads `profile-badges` and `class/class-model` (LevlLazy) and
+  works out the course's badges as Profile does; any not in `levl_badges_seen_v1` shows as "Badge earned · <name>".
+  A study page's first visit records the badges already earned, so old badges never show as new.
+
 ## v4 (owner approved canvas 2026-11-14, live)
 Canvas: https://claude.ai/artifact/PEmVSWMZnqfaLpSSYXQPP9. Same `LevlStudy.end(o)` API; every course and mode picks it up.
 Every card answers: how did I do, what did I get wrong, what next, where did the points go. Nothing else.

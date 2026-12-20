@@ -62,7 +62,13 @@
     function before(html){ var at = o.engine || main; at.insertAdjacentHTML('beforebegin', html); }
     function finishStop(){
       rec.end = Date.now(); save();
-      W.LevlPathDone = { title: title, home: home, imp: !!imp };
+      // The next stop's name for the card's "Next: <stop>" (assets/course/path.js saveSum keeps the stops to do).
+      var nx = '';
+      try{ var sum = read(CK + '_path_sum_v1', null), qu = (sum && sum.queue) || [], at = -1;
+        qu.forEach(function(x, i){ if(at < 0 && String(x.id) === String(stop)) at = i; });
+        var cand = at > -1 ? qu[at + 1] : (qu[0] && String(qu[0].id) !== String(stop) ? qu[0] : null);
+        nx = cand && cand.t ? cand.t : ''; }catch(e){}
+      W.LevlPathDone = { title: title, home: home, imp: !!imp, next: nx };
       var pk = CK + '_path_v1', S = read(pk, null);
       if(S && S.v === 1 && !imp){ S.done = S.done || {}; S.done[stop] = 1; write(pk, S); }
       paint(); setTimeout(doneBar, 0);

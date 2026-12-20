@@ -545,7 +545,23 @@
 .cx5-ghost{opacity:.25;}
 .cx5-mfill{width:var(--w);}
 .cx-v5 .cx-missed{display:flex;flex-direction:column;gap:6px;}
-.cx-v5 .cx-missed .cx-card-k{align-self:flex-start;background:#F1F4F9;color:var(--ink);border-radius:10px;padding:7px 14px;font:800 14px var(--font-ui);letter-spacing:0;text-transform:none;margin:0 0 2px;}
+.cx5-tabs{display:flex;gap:6px;align-self:flex-start;background:#F1F4F9;border-radius:10px;padding:4px;margin:0 0 2px;}
+.cx5-tab{border:0;background:none;cursor:default;padding:7px 14px;border-radius:8px;font:800 14px var(--font-ui);color:var(--muted);}
+button.cx5-tab{cursor:pointer;min-height:36px;}
+.cx5-tab.is-on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(11,26,51,.12);}
+span.cx5-tab.is-on{background:none;box-shadow:none;color:var(--ink);padding:3px 10px;}
+.cx5-pane{display:flex;flex-direction:column;gap:6px;}
+.cx5-pane[hidden]{display:none;}
+.cx5-qn{flex:none;min-width:30px;font:800 14px var(--font-ui);color:#C24848;}
+.cx5-qn.is-flag{color:#B7791F;display:inline-flex;align-items:center;}
+.cx5-frow{display:flex;gap:10px;align-items:center;padding:12px 14px;font:700 15px/1.4 var(--font-ui);color:var(--ink);}
+.cx5-badge.is-new{animation:cx5pop .6s cubic-bezier(.2,.8,.2,1);}
+@keyframes cx5pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
+html[data-theme="dark"] .cx5-tabs{background:rgba(255,255,255,.08);}
+html[data-theme="dark"] .cx5-tab.is-on{background:rgba(255,255,255,.14);}
+html[data-theme="dark"] span.cx5-tab.is-on{background:none;}
+html[data-theme="dark"] .cx5-qn{color:#FF8A7A;}
+html[data-theme="dark"] .cx5-qn.is-flag{color:#FFD23F;}
 .cx-v5 .cx-mq,.cx-v5 .cx-card-k + .cx-mq{border:1px solid var(--line,#E3E9F2);border-radius:12px;padding:0 14px;}
 .cx-v5 .cx-mq summary{align-items:center;padding:12px 0;font-size:15px;}
 .cx-v5 .cx-mq-more{border:0;padding:6px 0;}
@@ -566,7 +582,6 @@
 .cx-v5 > .cx-inv{margin-top:14px;}
 html[data-theme="dark"] .cx5-chip{background:rgba(46,230,214,.14);color:var(--cx5-mint);}
 html[data-theme="dark"] .cx5-mbar{background:rgba(255,255,255,.12);}
-html[data-theme="dark"] .cx-v5 .cx-missed .cx-card-k{background:rgba(255,255,255,.08);}
 html[data-theme="dark"] .cx5-alt{background:transparent;color:var(--ink);}
 html[data-theme="dark"] .cx5-go{background:var(--cx5-mint);color:var(--cx5-navy);}
 /* Motion: the score counts up (wire), the bars fill, the right side and the badge rise; none for reduced motion. */
@@ -588,3 +603,5 @@ html[data-theme="dark"] .cx5-left{background:#0E2244;}
 html[data-theme="dark"] .cx5-link{color:var(--cx5-mint);}
 html[data-theme="dark"] .cx5-mdelta.is-up{color:var(--cx5-mint);}
 html[data-theme="dark"] .cx5-mdelta.is-down{color:#FF8A7A;}
+.cx-v5 .cx5-frow{padding:12px 14px;}
+.cx5-badge{border-radius:16px;}

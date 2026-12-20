@@ -325,7 +325,9 @@ const SHELL_BUDGETS = [
   /* 59.3 -> 61.2 (score card v5, design B, owner 2026-12-20, docs/score-card.md): the split board (level bar,
      mastery before and after, path stop chip) in study.js and study.css, after dropping the v3 and v4 card styles;
      measured 60.8 KB. */
-  ['assets/course', 61.2],
+  /* 61.2 -> 63.6 (same card, owner 2026-12-20 second pass): question numbers, the Missed and Flagged tabs, the
+     badge check, one footer wording, and the path's queue of stops for "Next: <stop>"; measured 63.3 KB. */
+  ['assets/course', 63.6],
   /* 52.1 -> 56.6 (score card v3, 2026-11-07): study.js end() and the .cx-endp3 styles (56.4 measured before this
      branch), plus card-loader.js and the card's Tool Studio fixes for FRQ, justify and NREMT scenarios; measured 56.6. */
   /* 52.1 -> 56.5 (score card v3, owner 2026-11-07, docs/score-card.md): LevlStudy.end, miss and the .cx-endp3 styles; measured 56.4 KB. */

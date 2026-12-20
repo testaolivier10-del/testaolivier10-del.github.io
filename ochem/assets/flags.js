@@ -37,8 +37,15 @@
 
   function count(){ return list().length; }
 
-  function add(qid){ var m = read(); m[qid] = Date.now(); write(m); return true; }
-  function remove(qid){ var m = read(); delete m[qid]; write(m); return false; }
+  /* levl:flag, the event every course's flag sends, so the score card can list this session's flags. */
+  function tell(qid, on){
+    try{
+      var E = window.OchemQuestionEngine, q = on && E && E.byId ? E.byId(qid) : null;
+      document.dispatchEvent(new CustomEvent('levl:flag', { detail: { course: 'ochem', id: qid, on: on, stem: q ? (q.q || q.stem || q.prompt || '') : '' } }));
+    }catch(e){}
+  }
+  function add(qid){ var m = read(); m[qid] = Date.now(); write(m); tell(qid, true); return true; }
+  function remove(qid){ var m = read(); delete m[qid]; write(m); tell(qid, false); return false; }
   function toggle(qid){ return has(qid) ? remove(qid) : add(qid); }
   function clear(){ write({}); }
 
