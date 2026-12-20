@@ -110,3 +110,4 @@ Batch 5 (owner said start, 2026-12-19): budget 6,000,000 agent tokens, stop line
 | 2026-12-20 | APES content recheck | 238,141 | 2,998,640 |
 | 2026-12-20 | AP Calculus AB lean builder (area and volume, motion lab; cut by a server restart, resumed; count as reported) | 586,432 | 3,585,072 |
 | 2026-12-20 | AP Calculus AB review (area and volume, motion lab) | 361,189 | 3,946,261 |
+| 2026-12-20 | AP Calculus AB fix round (area and volume, motion lab) | 283,382 | 4,229,643 |
