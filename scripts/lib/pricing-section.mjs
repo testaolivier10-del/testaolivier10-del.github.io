@@ -115,30 +115,49 @@ function splitSection(key, c, low, multi, h, sw, o, up) {
    courseSection(). */
 const SHORT = [[/^NREMT-EMT Prep$/, 'NREMT'], [/^Organic Chemistry$/, 'Org Chem'], [/^Anatomy & Physiology$/, 'A&P'], [/Calculus/, 'Calc'], [/Precalculus/, 'Precalc'], [/Environmental Science/, 'Env Sci'], [/Macroeconomics/, 'Macro'], [/Microeconomics/, 'Micro'], [/Human Geography/, 'Human Geo']];
 export function shortName(key) { let n = COURSES[key].name; for (const [re, s] of SHORT) n = n.replace(re, s); return n; }
-const PROMISES = ['Full refund within 7 days, from your Account page', 'Never renews, nothing to cancel', 'Secure checkout by Polar; tax shown before you pay'];
+/* The card on premium.html, made calmer (owner 2026-12-19, "too much going on"): no subtitle, no column headings on
+   screen, a dash for "not included", the free-in-both list and Pass-or-extend each cut to a few words, two short
+   promises, no per-day price, no comparison line, no "keep studying free" line. */
+const PROMISES = ['Refund within 7 days', 'Never renews'];
+function shortFounding(p) {
+  if (!founding) return '';
+  const d = new Date(Date.parse(founding.until + 'T12:00:00Z') + 864e5);
+  return `<span data-founding-until="${founding.until}">${money(p.price)} from ${d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })} ${d.getUTCDate()}.</span>`;
+}
+/* At most four rows on the card, short answers (owner 2026-12-19): practice, exams and lessons first, then the
+   course's next feature; the Premium cell cut at its first ", " or " with ". The course home keeps the full list. */
+const CARD_FIRST = [/practice and review/i, /exam/i, /lesson/i];
+const shortCell = (v) => (v === 'yes' || v === 'no' ? v : v.split(/, | with /)[0]);
+// The free side keeps what it lists, dropping only a trailing ", and ... lessons/refreshers" (it never undersells).
+const shortFree = (v) => (v === 'yes' || v === 'no' ? v : v.replace(/, and [^,]* (lessons|refreshers)$/, ''));
+function cardRows(c) {
+  const rows = c.rows.filter((r) => !(r[1] === 'yes' && r[2] === 'yes') && !(c.guarantee && r[0] === 'Pass-or-extend'));
+  const picked = [];
+  for (const re of CARD_FIRST) { const r = rows.find((x) => re.test(x[0]) && !picked.includes(x)); if (r) picked.push(r); }
+  for (const r of rows) if (picked.length < 4 && !picked.includes(r)) picked.push(r);
+  return rows.filter((r) => picked.includes(r)).map((r) => [r[0], shortFree(r[1]), shortCell(r[2])]);
+}
+
 export function cardSection(key, o = {}) {
   const up = o.up || '';
   const c = COURSES[key];
   const low = lowest(c);
   const multi = c.passes.length > 1;
-  const val = (v) => (v === 'yes' ? 'Included' : v === 'no' ? 'Not included' : esc(v));
+  const val = (v) => (v === 'yes' ? 'Included' : v === 'no' ? '<span aria-hidden="true">&mdash;</span><span class="sr-only">Not included</span>' : esc(v));
   const both = c.rows.filter((r) => r[1] === 'yes' && r[2] === 'yes');
-  const adds = c.rows.filter((r) => !(r[1] === 'yes' && r[2] === 'yes'));
-  const table = `<div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in ${esc(c.name)}</caption><thead><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody>${adds.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td class="f">${val(r[1])}</td><td class="p">${val(r[2])}</td></tr>`).join('')}</tbody></table></div>`;
+  const adds = cardRows(c);
+  const table = `<div class="table-wrap pm-tw"><table class="pm-t"><caption class="sr-only">Free and Premium in ${esc(c.name)}</caption><thead class="sr-only"><tr><th scope="col">What you get</th><th scope="col" class="f">Free</th><th scope="col" class="p">Premium</th></tr></thead><tbody>${adds.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td class="f">${val(r[1])}</td><td class="p">${val(r[2])}</td></tr>`).join('')}</tbody></table></div>`;
   const len = (p) => (p.until ? `One payment for the school year, through ${esc(longDate(p.until))}.` : `One payment for ${esc(p.label.toLowerCase())}.`);
   const price = multi
     ? `<fieldset class="pp-switch pm-opts"><legend class="sr-only">Pass length</legend>${c.passes.map((p) => `<label class="pm-opt"><input type="radio" name="pp-pass-${key}" value="${p.id}"${p === low ? ' checked' : ''}><span class="pm-ol"><b>${esc(p.label)}</b></span><span class="pm-op">${priceSpans(p.price)}</span></label>`).join('')}</fieldset>`
     : `<p class="pm-price">${priceSpans(low.price)}</p>`;
-  const notes = `<p class="pm-len">${c.passes.map((p) => `<span data-pp-for="${p.id}"${p === low ? '' : ' hidden'}>${len(p)} ${foundingNote(p)}<small class="pp-day" data-pass="${p.id}"></small></span>`).join('')}</p>`;
+  const notes = `<p class="pm-len">${c.passes.map((p) => `<span data-pp-for="${p.id}"${p === low ? '' : ' hidden'}>${len(p)} ${shortFounding(p)}</span>`).join('')}</p>`;
   return `
       <section class="pm-card pp-body" id="${key}" data-path="${COURSE_URL[key]}" aria-labelledby="pm-${key}" data-premium-scope>
         <div class="pm-cmp">
           <div class="pm-cmp-h"><img src="${up}assets/covers/thumb/${key}.svg" alt="" width="640" height="320" loading="lazy" decoding="async"><h2 id="pm-${key}">${esc(c.name)}</h2></div>
-          <p class="pm-sub">What Premium adds to the free course</p>
-          ${table}${both.length ? `
-          <p class="pm-both"><b>Free in both:</b> ${both.map((r) => esc(r[0].charAt(0).toLowerCase() + r[0].slice(1))).join(' &middot; ')}. When a pass ends, these stay.</p>` : ''}${c.guarantee ? `
-          <details class="pp-guarantee" id="pass-or-extend"><summary>Pass-or-extend: if you don&rsquo;t pass the NREMT during your pass, you can claim more days free.</summary><p>${esc(guaranteeText())} <a href="${up}terms.html#pass-or-extend">The full terms</a>.</p></details>` : ''}
-          <p class="pm-fine">${c.compare ? `For comparison: ${esc(c.compare)} Source: ${(COMPARE_SOURCES[key] || []).map(([n, u]) => `<a href="${u}" rel="noopener">${esc(n)}</a>`).join(', ')}. ` : ''}<a href="${up}terms.html#premium">Fine print and terms</a></p>
+          ${table}
+          <p class="pm-fine">${both.length ? 'Notes and your progress always stay free. ' : ''}<a href="${up}terms.html#premium">Fine print</a></p>
         </div>
         <div class="pm-buy">
           ${founding ? `<p class="pm-k" data-founding-until="${founding.until}">founding price</p>` : ''}
@@ -146,8 +165,7 @@ export function cardSection(key, o = {}) {
           ${notes}
           <button type="button" class="pm-go pp-cta" data-premium-buy="${low.id}" data-premium-source="${o.source || 'pricing-page'}">Unlock ${esc(c.name)}</button>
           <p class="pp-msg" data-premium-msg role="status"></p>
-          <ul class="pm-trust">${PROMISES.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-          <p class="pm-free">Not yet? <a href="${o.start || COURSE_URL[key]}">Keep studying free</a>: every note, and practice every day, with no account.</p>
+          <ul class="pm-trust">${PROMISES.map((t) => `<li>${esc(t)}</li>`).join('')}${c.guarantee ? `<li id="pass-or-extend"><a href="${up}terms.html#pass-or-extend">Pass-or-extend</a> included</li>` : ''}</ul>
         </div>
       </section>`;
 }
