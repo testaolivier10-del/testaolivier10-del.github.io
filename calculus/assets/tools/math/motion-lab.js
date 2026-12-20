@@ -278,7 +278,8 @@
 
   GEN.turn = function(r){
     // v(t) = k(t − p)^m (t − q): a simple zero changes sign, a double zero does not.
-    var p = r.int(1, 3), q = p + r.int(1, 3), k = r.pick([1, -1, 2]), dbl = r() < 0.5;
+    // depth (owner 2026-12-16): about 200 distinct problems (p 1 to 5, a gap of 1 to 4, five leading factors, simple or double zero)
+    var p = r.int(1, 5), q = p + r.int(1, 4), k = r.pick([1, -1, 2, -2, 3]), dbl = r() < 0.5;
     var c = dbl ? [k, -k * (2 * p + q), k * (p * p + 2 * p * q), -k * p * p * q] : [k, -k * (p + q), k * p * q];
     var v = function(t){ return peval(c, t); }, T = q + 2, vtex = dbl ? (k === 1 ? '' : k === -1 ? '-' : k) + '(t - ' + p + ')^2(t - ' + q + ')' : (k === 1 ? '' : k === -1 ? '-' : k) + '(t - ' + p + ')(t - ' + q + ')';
     var text = H('<p>A particle moves along a line for $0 \\le t \\le ' + T + '$ with velocity $v(t) = ' + vtex + '$.</p>');

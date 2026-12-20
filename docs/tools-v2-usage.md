@@ -111,3 +111,6 @@ Batch 5 (owner said start, 2026-12-19): budget 6,000,000 agent tokens, stop line
 | 2026-12-20 | AP Calculus AB lean builder (area and volume, motion lab; cut by a server restart, resumed; count as reported) | 586,432 | 3,585,072 |
 | 2026-12-20 | AP Calculus AB review (area and volume, motion lab) | 361,189 | 3,946,261 |
 | 2026-12-20 | AP Calculus AB fix round (area and volume, motion lab) | 283,382 | 4,229,643 |
+| 2026-12-20 | AP Calculus AB targeted recheck (area and volume) | 222,950 | 4,452,593 |
+
+Batch 5 ended 2026-12-20 at 4,452,593 counted (a further group would pass the 5.2M stop line). Built, reviewed, fixed, rechecked and integrated: AP Stats sampling lab and sampling distributions; APES cycles, earth and climate, population growth; AP Calc area and volume, motion lab. Done: 76 of 145 (69 live, 7 integrated on claude/tools-v2-all, waiting for the owner's OK to release).
