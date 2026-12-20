@@ -342,7 +342,16 @@
     var cv = document.createElement('canvas'), ctx = cv.getContext('2d'), yaw = -0.42, pitch = 0.32, st = null, meshC = null, meshF = null, meshS = null, key = '', viewKey = '', phi = TAU, upto = Infinity, turned = false, fast = false, fills = {};
     cv.className = 'av2-canvas'; cv.setAttribute('tabindex', '0'); cv.setAttribute('role', 'img');
     host.appendChild(cv);
-    function home(setup){ var h = setup && setup.kind === 'cross' ? [-0.55, 0.62] : [-0.42, 0.32]; yaw = h[0]; pitch = h[1]; }
+    /* The resting view. A solid of revolution much wider than it is long (para-line about y = −1) is turned more side on,
+       so it shows its length and not only a washer face (review 2026-12-20). */
+    function home(setup, reg){
+      var h = setup && setup.kind === 'cross' ? [-0.55, 0.62] : [-0.42, 0.32];
+      if(setup && setup.kind === 'rev' && reg){
+        var Rm = 0; for(var i = 0; i <= 40; i++) Rm = Math.max(Rm, A.radii(reg, setup.axis, reg.a + (reg.b - reg.a) * i / 40).R);
+        var ratio = (reg.b - reg.a) / Math.max(1e-6, 2 * Rm); if(ratio < 0.6) h[0] *= Math.max(0.4, Math.pow(ratio / 0.6, 1.5));
+      }
+      yaw = h[0]; pitch = h[1];
+    }
     var drag = null;
     cv.addEventListener('pointerdown', function(e){ drag = [e.clientX, e.clientY, yaw, pitch]; try{ cv.setPointerCapture(e.pointerId); }catch(err){} cv.classList.add('is-drag'); if(o.onTouch) o.onTouch(); });
     cv.addEventListener('pointermove', function(e){ if(!drag) return; if(!fast && meshS){ fast = true; meshC = meshS; } yaw = drag[2] + (e.clientX - drag[0]) * 0.011; pitch = Math.max(-1.35, Math.min(1.35, drag[3] + (e.clientY - drag[1]) * 0.011)); if(!turned){ turned = true; if(o.onTurn) o.onTurn(); } draw(); });
@@ -351,7 +360,7 @@
     cv.addEventListener('keydown', function(e){
       var k = e.key, s = e.shiftKey ? 0.35 : 0.12;
       if(k === 'ArrowLeft') yaw -= s; else if(k === 'ArrowRight') yaw += s; else if(k === 'ArrowUp') pitch = Math.min(1.35, pitch + s); else if(k === 'ArrowDown') pitch = Math.max(-1.35, pitch - s);
-      else if(k === 'Home') home(st && st.setup); else return;
+      else if(k === 'Home') home(st && st.setup, st && st.reg); else return;
       e.preventDefault(); if(k !== 'Home' && !turned){ turned = true; if(o.onTurn) o.onTurn(); } draw(); if(o.onTouch) o.onTouch();
     });
     function set(next, quick){
@@ -362,8 +371,8 @@
         key = k2; meshF = build(next, 44, 34); meshS = build(next, 26, 22);
       }
       meshC = fast ? meshS : meshF;
-      var vk = next.setup.kind + (next.setup.axis ? next.setup.axis.dir : '') + next.reg.v;
-      if(vk !== viewKey){ viewKey = vk; home(next.setup); }
+      var vk = next.setup.kind + (next.setup.axis ? next.setup.axis.dir : '') + next.reg.v + next.reg.f + next.reg.g;
+      if(vk !== viewKey){ viewKey = vk; home(next.setup, next.reg); }
       draw();
     }
     // a mesh with each quad's position along the axis (u) and its angle about the axis (th), for the sweep and the build
@@ -449,7 +458,16 @@
         ctx.beginPath(); outline.map(function(p){ return view(turn(p)); }).forEach(function(p, j){ if(j) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
         ctx.fillStyle = C.region; ctx.fill(); ctx.strokeStyle = C.regionEdge; ctx.lineWidth = 1.6; ctx.stroke();
       }
-      if(rev) label(A1, 'axis', C.rod, 8, -6, 'left', true);
+      // the rod's near end sticks out in front of the solid: draw it over the solid and name the axis there, so the word
+      // never sits on the end face with the rod hidden behind it (review 2026-12-20)
+      if(rev){
+        var nearB = A1[2] >= A0[2], An = nearB ? A1 : A0, Af = view(setup.axis.dir === 'h' ? [nearB ? reg.b : reg.a, setup.axis.at, 0] : [setup.axis.at, nearB ? reg.b : reg.a, 0]);
+        if(!part) rod(Af, An);
+        // name it at the end that is clear of the solid's outline (the near end first)
+        var inside = function(pt){ return polys.some(function(pg){ var v4 = pg.v, c = false; for(var i = 0, j = 3; i < 4; j = i++){ if(((v4[i][1] > pt[1]) !== (v4[j][1] > pt[1])) && pt[0] < (v4[j][0] - v4[i][0]) * (pt[1] - v4[i][1]) / ((v4[j][1] - v4[i][1]) || 1e-9) + v4[i][0]) c = !c; } return c; }); };
+        var Ao = nearB ? A0 : A1, Al = inside(An) && !inside(Ao) ? Ao : An, Ot = Al === An ? Ao : An, lft = Al[0] < Ot[0];
+        label(Al, 'axis', C.rod, lft ? -8 : 8, -6, lft ? 'right' : 'left', true);
+      }
       // the lit slice
       var U = st.u, put = reg.v === 'x' ? function(wv, zv){ return [U, wv, zv]; } : function(wv, zv){ return [wv, U, zv]; };
       if(U != null && rev){
@@ -498,7 +516,7 @@
       if(o.onDraw) o.onDraw();
     }
     return { el: cv, set: set, draw: draw, label: function(t){ cv.setAttribute('aria-label', t); }, sweep: function(v, quick){ phi = Math.max(0, Math.min(TAU, v)); var f2 = !!quick && phi < TAU - 1e-6; if(f2 !== fast){ fast = f2; meshC = fast ? meshS : meshF; } draw(); }, phi: function(){ return phi; },
-      upto: function(v, quick){ upto = v == null ? Infinity : v; var f2 = !!quick && v != null; if(f2 !== fast){ fast = f2; meshC = fast ? meshS : meshF; } draw(); }, home: function(){ if(st) home(st.setup); draw(); }, turned: function(){ return turned; }, labs: function(){ return labs; } };
+      upto: function(v, quick){ upto = v == null ? Infinity : v; var f2 = !!quick && v != null; if(f2 !== fast){ fast = f2; meshC = fast ? meshS : meshF; } draw(); }, home: function(){ if(st) home(st.setup, st.reg); draw(); }, turned: function(){ return turned; }, view: function(){ return [yaw, pitch]; }, labs: function(){ return labs; } };
   }
 
   function explore2(host, data){
@@ -539,7 +557,9 @@
     var segStrips = seg('av2-strips', 'Strips', [['x', 'Vertical (dx)', 'Vertical strips (dx)'], ['y', 'Horizontal (dy)', 'Horizontal strips (dy)']]);
     var segAxis = seg('av2-axes', 'Spin about', [['h', 'Horizontal line', 'A horizontal axis, y = k'], ['v', 'Vertical line', 'A vertical axis, x = h']]);
     var segShape = seg('av2-shapes', 'Slab', [['square', '<i class="av2-ic is-sq"></i>Square', 'Square slabs'], ['tri', '<i class="av2-ic is-tri"></i>Triangle', 'Equilateral triangle slabs'], ['semi', '<i class="av2-ic is-semi"></i>Half disc', 'Semicircle slabs']]);
-    scene.appendChild(segStrips); scene.appendChild(segAxis); box3.appendChild(segShape);
+    // keyboard order follows the picture (review 2026-12-20): the slice and rod knobs (the layer), the strips or axis
+    // buttons, then in the solid's box the slab shapes and last the solid itself
+    scene.insertBefore(layer.el, box3); scene.insertBefore(segStrips, box3); scene.insertBefore(segAxis, box3); box3.insertBefore(segShape, box3.firstChild);
     var lines = elA('div', 'av2-lines'), cause = K.cause({ label: 'Why' });
     lines.appendChild(cause.el);
     var player = K.player({ min: 0, max: 1, speed: function(){ return st.tab === 'rev' ? 1 / 2.8 : 1 / 4.5; }, labels: { play: 'Sweep across', pause: 'Pause', again: 'Sweep again', rest: 'Sweep across' },
@@ -640,8 +660,16 @@
       [['F', r.ftex, 'is-f', 0.2], ['Gf', r.gtex, 'is-g', 0.78]].forEach(function(cc, i){
         if(cc[1] === '0') return;
         var u = r.a + (r.b - r.a) * cc[3], p = P(u, r[cc[0]](u)), up = r[cc[0]](u) >= r[i ? 'F' : 'Gf'](u);
-        statics.push(['cn' + i, V + plainTex(cc[1]), p[0], p[1] + (r.v === 'x' ? (up ? -10 : 22) : 4), r.v === 'x' ? 'middle' : (up ? 'start' : 'end'), 'av2-lab ' + cc[2], r.v === 'y' ? (up ? 14 : -14) : 0]);
+        var cands = [[p[0], p[1] + (r.v === 'x' ? (up ? -10 : 22) : 4), r.v === 'x' ? 'middle' : (up ? 'start' : 'end')]];
+        [cc[3], i ? 0.62 : 0.36, i ? 0.92 : 0.08, 0.5, i ? 1.1 : -0.1].forEach(function(fr){
+          var uu = r.a + (r.b - r.a) * fr, w = r[cc[0]](uu); if(!isFinite(w)) return;
+          var q = P(uu, w), side = r.v === 'x' ? (up ? -1 : 1) : (up ? 1 : -1);
+          if(r.v === 'x') cands.push([q[0] + 10, q[1] + (side < 0 ? -10 : 22), 'start'], [q[0] - 10, q[1] + (side < 0 ? -10 : 22), 'end'], [q[0], q[1] + (side < 0 ? -18 : 30), 'middle']);
+          else cands.push([q[0] + side * 12, q[1] + 4, side > 0 ? 'start' : 'end'], [q[0] + side * 12, q[1] - 12, side > 0 ? 'start' : 'end'], [q[0] + side * 12, q[1] + 20, side > 0 ? 'start' : 'end']);
+        });
+        statics.push(['cn' + i, V + plainTex(cc[1]), p[0], p[1], 'middle', 'av2-lab ' + cc[2], null, cands]);
       });
+      segsStatic = curveSegs(r.F).concat(curveSegs(r.Gf));
       gBack.innerHTML = o.join('');
       // moving parts
       part('sofar', 'polygon', 'av2-sofar').setAttribute('clip-path', 'url(#' + nid + '-clip)');
@@ -664,16 +692,44 @@
     }
 
     /* ---------------------------------------------------- labels on the board (4 px apart, inside) */
-    var LB = {}, boxes = [];
-    function free(b){ for(var i = 0; i < boxes.length; i++){ var o = boxes[i]; if(b[0] < o[2] + 4 && o[0] < b[2] + 4 && b[1] < o[3] + 4 && o[1] < b[3] + 4) return false; } return b[0] >= 3 && b[2] <= G.B.w - 3 && b[1] >= 3 && b[3] <= G.B.h - 3; }
+    /* The free-space check counts the other words and the knobs (boxes) and, since the review of 2026-12-20, the lines
+       drawn on the board too (segs: both curves, the rod and the R, r and s bars), so no word sits on a line. A word
+       with no clear place left is still written where it overlaps only a line, never hidden for that. */
+    var LB = {}, boxes = [], segs = [], segsStatic = [];
+    function segHit(b, q){
+      var x0 = b[0] - 1, y0 = b[1] - 1, x1 = b[2] + 1, y1 = b[3] + 1, dx = q[2] - q[0], dy = q[3] - q[1], t0 = 0, t1 = 1;
+      var pp = [-dx, dx, -dy, dy], qq = [q[0] - x0, x1 - q[0], q[1] - y0, y1 - q[1]];
+      for(var i = 0; i < 4; i++){
+        if(pp[i] === 0){ if(qq[i] < 0) return false; continue; }
+        var r = qq[i] / pp[i];
+        if(pp[i] < 0){ if(r > t1) return false; if(r > t0) t0 = r; } else { if(r < t0) return false; if(r < t1) t1 = r; }
+      }
+      return true;
+    }
+    function free(b, lines){
+      for(var i = 0; i < boxes.length; i++){ var o = boxes[i]; if(b[0] < o[2] + 4 && o[0] < b[2] + 4 && b[1] < o[3] + 4 && o[1] < b[3] + 4) return false; }
+      if(lines){ for(var j = 0; j < segs.length; j++) if(segHit(b, segs[j])) return false; }
+      return b[0] >= 3 && b[2] <= G.B.w - 3 && b[1] >= 3 && b[3] <= G.B.h - 3;
+    }
     function put(key, cls, text, cands, px){
       var t = LB[key] || (LB[key] = svA('text', { 'class': cls }, gT)), w = textW(text, px) * 1.05 + 6, h = px;
-      for(var i = 0; i < cands.length; i++){
+      for(var pass = 0; pass < 2; pass++) for(var i = 0; i < cands.length; i++){
         var c = cands[i], an = c[2] || 'middle', x0 = an === 'end' ? c[0] - w + 2 : an === 'middle' ? c[0] - w / 2 : c[0] - 2, b = [x0, c[1] - h - 1.5, x0 + w, c[1] + Math.ceil(h * 0.38)];
-        if(!free(b)) continue;
+        if(!free(b, pass === 0)) continue;
         boxes.push(b); if(t.textContent !== text) t.textContent = text; if(t.style.fontSize !== px + 'px') t.style.fontSize = px + 'px'; atA(t, { x: c[0], y: c[1], 'text-anchor': an }); t.style.display = ''; return b;
       }
       t.style.display = 'none'; return null;
+    }
+    // a curve as line pieces in board pixels, inside the plot (for the free-space check)
+    function curveSegs(fn){
+      var lo = reg.v === 'x' ? G.x[0] : G.y[0], hi = reg.v === 'x' ? G.x[1] : G.y[1], out = [], prev = null, pl = G.pl;
+      for(var j = 0; j <= 90; j++){
+        var t = lo + (hi - lo) * j / 90, w = fn(t), p = isFinite(w) ? P(t, w) : null;
+        if(p && (p[0] < pl.l - 2 || p[0] > pl.r + 2 || p[1] < pl.t - 2 || p[1] > pl.b + 2)) p = null;
+        if(p && prev) out.push([prev[0], prev[1], p[0], p[1]]);
+        prev = p;
+      }
+      return out;
     }
 
     /* ---------------------------------------------------- one frame */
@@ -719,13 +775,20 @@
       // words: the still ones first, then the moving ones around them
       var sl = P(ud, (Vd.top + Vd.bot) / 2);
       boxes.push(v === 'x' ? [sl[0] - du * G.s / 2 - 2, G.sy(Vd.top), sl[0] + du * G.s / 2 + 2, G.sy(Vd.bot)] : [G.sx(Vd.bot), sl[1] - du * G.s / 2 - 2, G.sx(Vd.top), sl[1] + du * G.s / 2 + 2]);
-      statics.forEach(function(s){ var c = [[s[2], s[3], s[4]]]; if(s[6] != null) c.push([s[2], s[3] + 18, s[4]], [s[2], s[3] - 18, s[4]], [s[2] + (s[6] || 0), s[3] + 18, s[4]]); put(s[0], s[5], s[1], c, fs); });
+      // the lines on the board this frame: both curves, the rod and the bars beside the slat
+      segs = segsStatic.slice();
+      if(st.tab === 'rev'){
+        segs.push(st.axDir === 'h' ? [pl.l, G.sy(st.kd), pl.r, G.sy(st.kd)] : [G.sx(st.kd), pl.t, G.sx(st.kd), pl.b]);
+        [E.barR, E.barr].forEach(function(e){ var m = /M([-\d.]+) ([-\d.]+)L([-\d.]+) ([-\d.]+)/.exec(e.getAttribute('d') || ''); if(m) segs.push([+m[1], +m[2], +m[3], +m[4]]); });
+      }
+      if(st.tab === 'cross'){ var mb = /M([-\d.]+) ([-\d.]+)L([-\d.]+) ([-\d.]+)/.exec(E.bars.getAttribute('d') || ''); if(mb) segs.push([+mb[1], +mb[2], +mb[3], +mb[4]]); }
+      statics.forEach(function(s){ if(s[7]){ put(s[0], s[5], s[1], s[7], fs); return; } var c = [[s[2], s[3], s[4]]]; if(s[6] != null) c.push([s[2], s[3] + 18, s[4]], [s[2], s[3] - 18, s[4]], [s[2] + (s[6] || 0), s[3] + 18, s[4]]); put(s[0], s[5], s[1], c, fs); });
       if(st.tab === 'rev'){
         var ax = st.axDir === 'h' ? 'y = ' + nv(st.kd).replace(/\.00$/, '') : 'x = ' + nv(st.kd).replace(/\.00$/, ''), nm = 'axis ' + ax;
         var ra = st.axDir === 'h' ? [[pl.r - 30, G.sy(st.kd) - 9, 'end'], [pl.r - 30, G.sy(st.kd) + 20, 'end'], [pl.l + 4, G.sy(st.kd) - 9, 'start'], [pl.l + 4, G.sy(st.kd) + 20, 'start']] : [[G.sx(st.kd) + 9, pl.t + 44, 'start'], [G.sx(st.kd) - 9, pl.t + 44, 'end'], [G.sx(st.kd) + 9, pl.b - 8, 'start'], [G.sx(st.kd) - 9, pl.b - 8, 'end']];
         put('axl', 'av2-lab is-rod', nm, ra, fs);
-        if(G.barR) put('Rl', 'av2-lab is-R', 'R', v === 'x' ? [[G.barR[0] + 6, G.barR[1] + 4, 'start'], [G.barR[0] + 6, G.barR[1] + 22, 'start'], [G.barR[0] + 6, G.barR[1] - 14, 'start']] : [[G.barR[0], G.barR[1] - 6], [G.barR[0] + 18, G.barR[1] - 6], [G.barR[0] - 18, G.barR[1] - 6]], fs);
-        if(G.barr) put('rl', 'av2-lab is-r', 'r', v === 'x' ? [[G.barr[0] - 6, G.barr[1] + 4, 'end'], [G.barr[0] - 6, G.barr[1] + 22, 'end'], [G.barr[0] - 6, G.barr[1] - 14, 'end']] : [[G.barr[0], G.barr[1] + 16], [G.barr[0] + 18, G.barr[1] + 16], [G.barr[0] - 18, G.barr[1] + 16]], fs);
+        if(G.barR) put('Rl', 'av2-lab is-R', 'R', v === 'x' ? [[G.barR[0] + 6, G.barR[1] + 4, 'start'], [G.barR[0] + 6, G.barR[1] + 22, 'start'], [G.barR[0] + 6, G.barR[1] - 14, 'start'], [G.barR[0] + 6, G.barR[1] + 40, 'start'], [G.barR[0] + 6, G.barR[1] - 32, 'start'], [G.barR[0] + 22, G.barR[1] + 4, 'start']] : [[G.barR[0], G.barR[1] - 6], [G.barR[0] + 18, G.barR[1] - 6], [G.barR[0] - 18, G.barR[1] - 6], [G.barR[0], G.barR[1] - 22], [G.barR[0] + 36, G.barR[1] - 6], [G.barR[0] - 36, G.barR[1] - 6]], fs);
+        if(G.barr) put('rl', 'av2-lab is-r', 'r', v === 'x' ? [[G.barr[0] - 6, G.barr[1] + 4, 'end'], [G.barr[0] - 6, G.barr[1] + 22, 'end'], [G.barr[0] - 6, G.barr[1] - 14, 'end'], [G.barr[0] - 6, G.barr[1] + 40, 'end'], [G.barr[0] - 6, G.barr[1] - 32, 'end'], [G.barr[0] - 22, G.barr[1] + 4, 'end']] : [[G.barr[0], G.barr[1] + 16], [G.barr[0] + 18, G.barr[1] + 16], [G.barr[0] - 18, G.barr[1] + 16], [G.barr[0], G.barr[1] + 32], [G.barr[0] + 36, G.barr[1] + 16], [G.barr[0] - 36, G.barr[1] + 16]], fs);
       }
       if(st.tab === 'cross' && G.bars) put('sl', 'av2-lab is-s', 's', v === 'x' ? [[G.bars[0] + 6, G.bars[1] + 4, 'start'], [G.bars[0] + 6, G.bars[1] + 22, 'start']] : [[G.bars[0], G.bars[1] - 6], [G.bars[0] + 16, G.bars[1] - 6]], fs);
       if(st.tab === 'area' && st.sofar != null){ var acc = rnd(M.integral(function(t){ return A.hi(reg, t) - A.lo(reg, t); }, reg.a, Math.max(reg.a, Math.min(reg.b, st.sofar)), 1e-9), 2); put('acc', 'av2-lab is-acc', 'area so far ' + nv(acc), [[pl.r - 6, pl.t + 18, 'end'], [pl.l + 8, pl.t + 18, 'start'], [pl.r - 6, pl.b - 10, 'end']], fs); }
@@ -755,7 +818,7 @@
     function knobAt(){ if(!G || !reg) return null; var u = st.ud; return reg.v === 'x' ? [G.B.x + G.sx(u), G.B.y + G.pl.b] : [G.B.x + G.pl.l, G.B.y + G.sy(u)]; }
     function axKnobAt(){ if(!G || st.tab !== 'rev') return null; return st.axDir === 'h' ? [G.B.x + G.pl.r - 12, G.B.y + G.sy(st.kd)] : [G.B.x + G.sx(st.kd), G.B.y + G.pl.t + 14]; }
     function uStep(){ return Math.max(0.01, niceStep(reg.b - reg.a, 40)); }
-    var huO = { key: KEY, label: 'The slice: drag along the axis', value: 0.5, min: 0, max: 1, step: 0.01, hint: 'Drag',
+    var huO = { key: KEY, label: 'The slice: drag along the axis', value: 0.5, min: 0, max: 1, step: 0.01, hint: 'Drag', chip: false, // the cue "Drag the slice" says it; one cue, not two (review 2026-12-20)
       at: function(){ return knobAt(); },
       dir: function(){ return reg && reg.v === 'y' ? 90 : 0; },
       pick: function(px, py){ if(!G || !reg) return null; var u = reg.v === 'x' ? G.ix(px - G.B.x) : G.iy(py - G.B.y); return snapU(clamp(u, reg.a, reg.b)); },
@@ -825,13 +888,15 @@
     }
     function runEnd(){
       var v = reg.v, d = 'd' + v, I = 'the integral from ' + limTxt(reg.a) + ' to ' + limTxt(reg.b);
-      if(st.tab === 'area'){ var ar = A.area(reg); st.sofar = reg.b; draw(); cause.take('Add every strip: A = ' + I + ' of (' + (v === 'x' ? 'top − bottom' : 'right − left') + ') ' + d + ' = ' + valTxt(ar.total) + (ar.pieces.length > 1 ? ' (split where the curves cross).' : '.')); }
-      else if(st.tab === 'rev'){ st.spun = true; st.phi = TAU; solid.sweep(TAU); draw(); var hole = M.integral(function(t){ return A.radii(reg, axis(), t).r; }, reg.a, reg.b, 1e-8) > 1e-6; cause.take('Add every ' + (hole ? 'washer: V = π × ' + I + ' of (R² − r²) ' : 'disc: V = π × ' + I + ' of R² ') + d + ' = ' + valTxt(A.volume(reg, setupOf())) + '.'); }
-      else { st.upto = null; solid.upto(null); draw(); cause.take('Add every slab: V = ' + I + ' of ' + SHAPE_W[st.shape][1] + ' ' + d + ' = ' + valTxt(A.volume(reg, setupOf())) + '.'); }
+      if(st.tab === 'area'){ var ar = A.area(reg); st.sofar = reg.b; draw(); cause.take('Add every strip: A = ' + I + ' of (' + (v === 'x' ? 'top − bottom' : 'right − left') + ') ' + d + ' ' + valTxt(ar.total, 1) + (ar.pieces.length > 1 ? ' (split where the curves cross).' : '.')); }
+      else if(st.tab === 'rev'){ st.spun = true; st.phi = TAU; solid.sweep(TAU); draw(); var hole = M.integral(function(t){ return A.radii(reg, axis(), t).r; }, reg.a, reg.b, 1e-8) > 1e-6; cause.take('Add every ' + (hole ? 'washer: V = π × ' + I + ' of (R² − r²) ' : 'disc: V = π × ' + I + ' of R² ') + d + ' ' + valTxt(A.volume(reg, setupOf()), 'pi') + '.'); }
+      else { st.upto = null; solid.upto(null); draw(); cause.take('Add every slab: V = ' + I + ' of ' + SHAPE_W[st.shape][1] + ' ' + d + ' ' + valTxt(A.volume(reg, setupOf()), st.shape === 'square' ? 1 : st.shape === 'tri' ? 'sqrt3' : 'pi') + '.'); }
       say(cause.el.textContent);
     }
     function limTxt(x){ var e = A.exactTex(x); return e && !/\\pi/.test(e) && e.length < 14 ? plainTex(e) : nv(x, 3); }
-    function valTxt(x){ var e = A.exactTex(x); return e && !/\\frac\{\d+\}\{\d{2,}\}/.test(e) && !/^\d+$/.test(e) ? plainTex(e) + ' ≈ ' + nv(x, 3) : (e && /^\d+$/.test(e) ? e : '≈ ' + nv(x, 3)); }
+    // "= 9/70 ≈ 0.129", "= 8", "= 9√3/280 ≈ 0.056", or "≈ 4.995" when there is no exact value (review 2026-12-20, must fix 1).
+    // base: what the integral adds up (1, 'pi' or 'sqrt3'); cos-para's meeting points are found numerically, so it is never exact
+    function valTxt(x, base){ return A.eqText(x, base, !!R0().approx); }
 
     /* ---------------------------------------------------- tabs, regions, layout */
     var PURPOSE = { area: 'Add thin strips, top minus bottom: that is the area.', rev: 'Spin each strip about the axis: a disc or a washer.', cross: 'Each strip is the base of a slab standing on the region.' };
@@ -906,7 +971,7 @@
       if(!reg) return;
       var v = reg.v, D = 'd' + v, u = snapU(st.ud), fT = texOf(reg.f), gT = texOf(reg.g), fTop = reg.F(u) >= reg.Gf(u), topT = fTop ? fT : gT, botT = fTop ? gT : fT, Ii = '\\int_{' + lim(reg.a) + '}^{' + lim(reg.b) + '}';
       var row = function(k, x){ return '<tr><th scope="row">' + k + '</th><td class="r">' + x + '</td></tr>'; }, o = [], head2, nums = [];
-      var lims = 'The curves meet at $' + v + ' = ' + [reg.a].concat(reg.cuts, [reg.b]).map(lim).join('$, $' + v + ' = ') + '$' + (R0().ends ? ' (the region also stops at a boundary line)' : '') + ' (found numerically).';
+      var lims = 'The curves meet at $' + v + ' = ' + [reg.a].concat(reg.cuts, [reg.b]).map(lim).join('$, $' + v + ' = ') + '$' + (R0().ends ? ' (the region also stops at a boundary line)' : '') + (R0().approx ? ' (found numerically).' : '.');
       if(st.tab === 'area'){
         var ar = A.area(reg), many = ar.pieces.length > 1, nf = 'f(' + v + ')', ng = 'g(' + v + ')';
         var pieces = ar.pieces.map(function(pc){ var t = pc.top === 'f' ? (many ? nf : fT) : (many ? ng : gT), b = pc.top === 'f' ? (many ? ng : gT) : (many ? nf : fT); return '\\int_{' + lim(pc.a) + '}^{' + lim(pc.b) + '}\\left(' + t + ' - ' + (many ? b : paren(b)) + '\\right)' + D; });

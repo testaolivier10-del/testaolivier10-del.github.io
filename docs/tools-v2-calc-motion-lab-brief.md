@@ -123,3 +123,20 @@ recomputes every key and passes; `scripts/test/apcalc-tool-motion-lab.test.mjs` 
 - The trail's later passes overlap the first one on the same row (they differ only by colour).
 - The arrows are scaled to each motion's own largest |v| and |a|, so arrow lengths do not compare across motions
   (said in "?").
+
+## Review fixes (2026-12-20)
+
+Review: `docs/tools-v2-reviews/calc-lean2-review-2026-12-20.md`.
+
+- **Must fix 3, the time knob's spoken value.** `aria-valuetext` is now built from `moment(t)` at the knob's new time
+  (`partsOf` gives the cause line's pills for a moment, `partsText` reads them as the kit's `cause.text()` does), not
+  read from the cause line, which still showed the previous moment. Checked in the browser at 390 and 1440: after
+  ArrowRight, End, Home and PageUp the spoken text and the drawn cause line agree (End: "t = 4.20 s. v = 11.52 m/s,
+  then a = 13.20 m/s², then same signs, then speeding up").
+- **Should fixes.** The road's unit "x (m)" has two more places (the verge above the road at the left or right) when a
+  tick label holds its spot, so it shows at 390 and in tab 2. Nothing is written on the car: the car's box counts in
+  the free-space check and "a" has two more places beside the car. Tab 2's cause line reads "8.25 m above − 1.45 m
+  below" (a minus join, no signs stacked).
+- Checks: the motion-lab tests, the sweep at 390 and 1440 light and dark (106 states each, 0 problems),
+  check-legibility.
+

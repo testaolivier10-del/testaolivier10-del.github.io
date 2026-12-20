@@ -118,3 +118,67 @@ test('area-volume: every kind has a deep pool (distinct problems over 3,000 seed
     assert.ok(seen.size >= MIN[c.kind], `${c.kind}: ${seen.size} distinct problems, want ${MIN[c.kind]}`);
   }
 });
+
+/* Review 2026-12-20, must fix 2: distinct FINAL ANSWERS per kind, not only distinct texts (the parabola and chord family
+   gave 4/3 or 9/2 almost every time). Floors sit a little under what the generators give over 3,000 seeds. */
+test('area-volume: every kind has many distinct final answers (over 3,000 seeds)', () => {
+  const MIN = { areaX: 45, areaY: 18, areaCross: 20, crossSq: 70, crossTri: 140, discAxes: 85, discOther: 32, washerAxes: 50, washerOther: 85 };
+  for (const c of data.contexts) {
+    const seen = new Set();
+    for (let s = 1; s <= 3000; s++) {
+      const p = A.generate(M.rng(s), c), last = p.steps[p.steps.length - 1];
+      assert.ok(last.key === 'A' || last.key === 'V', `${c.kind}: the last step is the area or the volume`);
+      seen.add(last.cell.answer.toFixed(6));
+    }
+    assert.ok(seen.size >= MIN[c.kind], `${c.kind}: ${seen.size} distinct answers, want ${MIN[c.kind]}`);
+  }
+});
+
+/* Review 2026-12-20, must fix 1: an exact value is shown as a fraction or surd ("9/70 ≈ 0.129", "81√3/40 ≈ 3.507",
+   "3π/10"), and when there is none the line reads "≈ 4.995", never "= ≈". */
+test('area-volume: exact values, and never "= ≈" (eqText, eqTex)', () => {
+  assert.equal(A.eqText(9 / 70, 1), '= 9/70 ≈ 0.129');
+  assert.equal(A.eqText(81 / 10, 1), '= 81/10 ≈ 8.100');
+  assert.equal(A.eqText(256 / 15, 1), '= 256/15 ≈ 17.067');
+  assert.equal(A.eqText(8, 1), '= 8');
+  assert.equal(A.eqText(Math.sqrt(3) / 4 * 9 / 70, 'sqrt3'), '= 9√3/280 ≈ 0.056');
+  assert.equal(A.eqText(81 * Math.sqrt(3) / 40, 'sqrt3'), '= 81√3/40 ≈ 3.507');
+  assert.equal(A.eqText(PI / 8 * 9 / 70, 'pi'), '= 9π/560 ≈ 0.050');
+  assert.equal(A.eqText(8 * PI, 'pi'), '= 8π ≈ 25.133');
+  assert.equal(A.eqText(4.995, 1, true), '≈ 4.995');
+  assert.equal(A.eqTex(81 * Math.sqrt(3) / 40, 'sqrt3'), '= \\frac{81\\sqrt{3}}{40} \\approx 3.507');
+  assert.equal(A.eqTex(4.995, 1, true), '\\approx 4.995');
+});
+
+test('area-volume: every Explore takeaway value is exact except the numerically found cos-para region', () => {
+  let n = 0;
+  for (const d of A.REGIONS) for (const inY of [false, true]) {
+    if (inY && !d.alt) continue;
+    const reg = A.region(d.id, inY), e = A.extent(reg), vals = [[A.area(reg).total, 1]];
+    if (reg.v === 'x') vals.push([A.volume(reg, { kind: 'cross', shape: 'square' }), 1], [A.volume(reg, { kind: 'cross', shape: 'tri' }), 'sqrt3'], [A.volume(reg, { kind: 'cross', shape: 'semi' }), 'pi']);
+    const dir = reg.v === 'x' ? 'h' : 'v';
+    for (let k = Math.floor((e[0] - 1) * 4) / 4; k <= e[1] + 1 + 1e-9; k += 0.25) { const kk = +k.toFixed(2); if (kk <= e[0] + 1e-9 || kk >= e[1] - 1e-9) vals.push([A.volume(reg, { kind: 'rev', axis: { dir, at: kk } }), 'pi']); }
+    for (const [v, base] of vals) {
+      n++;
+      const t = A.eqText(v, base, !!d.approx);
+      assert.doesNotMatch(t, /=\s*≈/);
+      if (d.approx) assert.match(t, /^≈ /, `${d.id}: ${t}`);
+      else { const x = A.exact(v, base); assert.ok(x, `${d.id}${inY ? ' (in y)' : ''}: ${v} has no exact form`); assert.ok(Math.abs(x.n / x.d * (base === 'pi' ? PI : base === 'sqrt3' ? Math.sqrt(3) : 1) - v) < 1e-8 * Math.max(1, v)); }
+    }
+  }
+  assert.ok(n > 90);
+});
+
+test('area-volume: Test yourself solutions give the exact value, and never "= ≈"', () => {
+  for (const c of data.contexts) {
+    for (let s = 1; s <= 400; s++) {
+      const p = A.generate(M.rng(s), c), sol = p.solution.join(' '), tex = (sol.match(/application\/x-tex">([^<]*)/g) || []).join(' ');
+      assert.doesNotMatch(tex, /=\s*\\approx/, `${c.kind} seed ${s}`);
+      assert.doesNotMatch(sol.replace(/<[^>]+>/g, ' '), /=\s*≈/, `${c.kind} seed ${s}`);
+      if (p.reg && !p.reg.calc && c.kind !== 'areaCross') {
+        const last = p.solution[p.solution.length - 1].match(/application\/x-tex">([^<]*)/g).pop();
+        assert.match(last, /= (-?\\frac|-?\d|\\pi|\\sqrt)/, `${c.kind} seed ${s}: ${last}`);
+      }
+    }
+  }
+});

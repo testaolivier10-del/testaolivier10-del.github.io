@@ -145,5 +145,43 @@ different problem.
 - While the solid moves it is drawn from the lighter mesh, so its rings look a little coarser until it rests (120 ms).
 - At a crossing of the curves (the cubic at x = 0) the strip has no length: the cause line reads a washer of area 0.00,
   true but odd.
-- Slices in y on the board put the knob on the left edge; the cue and its arrow point there too, which reads well, but
-  the "Drag" chip sits right of the knob over the paper.
+- Slices in y on the board put the knob on the left edge; the cue and its arrow point there too, which reads well (the
+  "Drag" chip is gone since the review fixes: one cue, not two).
+
+## Review fixes (2026-12-20)
+
+Review: `docs/tools-v2-reviews/calc-lean2-review-2026-12-20.md` (BLOCK, 3 must fixes). Must fixes 1 and 2 touch
+numbers, so the lean rule asks for a recheck of those two only.
+
+- **Must fix 1, exact values.** `ApCalcMath.areaVolume.exact(v, base)` finds v = (n/d) · base, with base 1, π or √3
+  known from what is added up (areas and square slabs 1; discs, washers and half discs π; triangles √3), denominators
+  up to 5,000, agreement to 1e-9. `eqText` / `eqTex` write what follows "A" or "V": "= 9/70 ≈ 0.129", "= 8",
+  "= 9√3/280 ≈ 0.056", "= 3π/10 ≈ 0.942", or "≈ 4.995" alone when there is no exact value. Never "= ≈". The Explore
+  takeaway uses it (cos-para is marked `approx` in REGIONS: its meeting points are numerical, so it always reads
+  "≈"); the Test yourself solutions use it (the triangle and half disc solutions read "= 81√3/40 ≈ 3.507"); the three
+  times crossing solution prints its pieces as exact fractions.
+- **Must fix 2, depth of final answers.** Kinds, context ids and step keys are unchanged; old `?seed=` links of these
+  five kinds open a different problem of the same kind.
+  - `regQuadLine`: leading coefficient k 1 to 3 and gap 1 to 4 (area k · gap³/6: 12 values, was 4/3 or 9/2).
+  - New family `regParaAxis`: y = kx² + q (k 1 to 3, q 1 to 3) above the x-axis between two integer lines. Used by
+    area in x and by both cross section kinds.
+  - `genAreaCross`: coefficient ±1 to ±3, gaps 1 to 4 with the two gaps together at most 6 (21 totals, was 3).
+  - Area in y: k 1 to 3 in the parabola and line family; the symmetric pair gets a coefficient j 1 to 3.
+  - Distinct final answers over 3,000 seeds (floor in the test): area in x 54 (45), area in y 19 (18), crossing three
+    times 21 (20), square sections 86 (70), triangle and half disc 171 (140), discs about an axis 99 (85), discs about
+    another line 37 (32), washers about an axis 60 (50), washers about another line 101 (85). Distinct texts: 584,
+    459, 1,452, 584, 810, 159, 100, 199, 798 (the old text floors still hold). Every answer stays exact.
+- **Should fixes.** Board words now avoid lines as well as other words: the free-space check counts both curves, the
+  rod and the R, r and s bars, the curve names try several places along their curve, and R and r have more places; a
+  word with no clear place is still written (over a line), never hidden. The rod's near end is drawn over the solid and
+  "axis" is written at whichever end is clear of the solid's outline. A solid of revolution much wider than long turns
+  more side on at rest (yaw scaled down when length / diameter < 0.6). "found numerically" only for cos-para. Test
+  yourself: "the $x$-axis" as math; radii as "18 − 2x²" and "3√x". Keyboard order: slice knob, rod knob, strips or
+  axis buttons, slab shapes, then the solid (the layer sits before the solid's box in the DOM, `z-index` keeps it drawn
+  over). One first visit cue: the knob's "Drag" chip is off (`chip: false`), the cue "Drag the slice" stays.
+- Note kept as it was: the Spin it slice area is worked from R and r rounded to 2 places (owner decision).
+- Checks: `node --test scripts/test/apcalc*.test.mjs scripts/test/apcalcbc*.test.mjs` (4 new area-volume tests:
+  distinct answers per kind, eqText/eqTex, every Explore takeaway exact except cos-para, no "= ≈" in solutions),
+  check-apcalc-content, build-apcalc, build-apcalcbc and build-apmacro `--check`, check-site, check-weight,
+  check-legibility on both pages, the sweep at 390 and 1440 light and dark (314 states each, 0 problems).
+

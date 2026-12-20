@@ -179,7 +179,9 @@
         o.push('<line class="ml2-mk" x1="' + f1(px) + '" x2="' + f1(px) + '" y1="' + my + '" y2="' + (my + 6) + '"/>');
         statics.push(['mk' + x, fmtTick(x, G.xs), px, my + 7 + fs, 'middle', 'ml2-tick']);
       }
-      statics.push(['xlab', 'x (m)', 8, my + 7 + fs, 'start', 'ml2-axl']);
+      // the unit: on the tick row at the left, or on the verge above the road when a tick label is there
+      // (review 2026-12-20: "x (m)" was missing at 390 and in tab 2)
+      statics.push(['xlab', 'x (m)', 8, my + 7 + fs, 'start', 'ml2-axl', [[8, my + 7 + fs, 'start'], [8, ry - 24, 'start'], [W - R, ry - 24, 'end']]]);
       // graph paper: v (and a)
       [['v', G.v, G.vs, 'v (m/s)'], ['a', G.a, G.as, 'a (m/s²)']].forEach(function(gq){
         var box = gq[1], sc = gq[2]; if(!box) return;
@@ -247,7 +249,7 @@
       for(var k0 in LB) LB[k0].style.display = 'none';
       // the knob first (nothing is written under it), then the statics, then the moving words around them
       var kx = G.st(td); boxes.push([kx - 19, G.axisY - 19, kx + 19, G.axisY + 19]);
-      statics.forEach(function(s){ put(s[0], s[5], s[1], [[s[2], s[3], s[4]]], G.fs); });
+      statics.forEach(function(s){ put(s[0], s[5], s[1], s[6] || [[s[2], s[3], s[4]]], G.fs); });
       var x = G.st(td);
       at(E.cursor, { d: 'M' + f1(x) + ' ' + G.v.t + 'V' + (G.axisY) });
       // tab 1: the tint behind the knob, one solid colour per kind (gold: speeding up, gray: slowing down)
@@ -293,10 +295,11 @@
       // the v and a arrows on the car (one scale each, from the motion's largest |v| and |a|)
       var maxL = G.phone ? 58 : 84, lv = A.v / I.vmax * maxL, la = A.a / I.amax * maxL, ya = carY - 38, yv = carY - 56;
       arrow(E.arrV, cx, yv, lv); arrow(E.arrA, cx, ya, st.tab === 'up' ? la : 0);
-      // words on the picture
-      var fs = G.fs;
+      // words on the picture; nothing is written on the car (review 2026-12-20: the "a" sat on its roof)
+      var fs = G.fs, cw = 28 * sc;
+      boxes.push([cx - cw, carY - 19 * sc, cx + cw, carY + 12 * sc]);
       if(Math.abs(lv) >= 6) put('nv', 'is-v', 'v', [[cx + lv + (lv > 0 ? 6 : -6), yv + 4, lv > 0 ? 'start' : 'end'], [cx + lv / 2, yv - 6]], fs);
-      if(st.tab === 'up' && Math.abs(la) >= 6) put('na', 'is-a', 'a', [[cx + la + (la > 0 ? 6 : -6), ya + 4, la > 0 ? 'start' : 'end'], [cx + la / 2, ya + 16]], fs);
+      if(st.tab === 'up' && Math.abs(la) >= 6) put('na', 'is-a', 'a', [[cx + la + (la > 0 ? 6 : -6), ya + 4, la > 0 ? 'start' : 'end'], [cx + la / 2, ya + 16], [cx + (la > 0 ? cw + 6 : -cw - 6), carY - 2, la > 0 ? 'start' : 'end'], [cx + (la > 0 ? -cw - 6 : cw + 6), carY - 2, la > 0 ? 'end' : 'start']], fs);
       if(tu.length){ var z0 = tu[tu.length - 1], zx = G.sxr(ML.xAt(m, z0)); put('flagl', 'is-turn', 'turns', [[zx + 17, G.roadY - 31, 'start'], [zx - 4, G.roadY - 31, 'end'], [zx, G.roadY - 50]], fs); }
       if(st.tab === 'up'){
         // name each tint once where it is wide enough to hold its words (top of the v sheet)
@@ -330,7 +333,7 @@
     }
 
     /* ---------------------------------------------------- the cause line */
-    function words(A){
+    function partsOf(A){
       var m = mo(), parts;
       if(st.tab === 'up'){
         var vs = 'v = ' + nv(A.vp) + ' m/s', as = 'a = ' + nv(A.ap) + ' m/s²';
@@ -340,9 +343,15 @@
         else if(A.state === 'steady') parts = [{ t: vs, role: 'v' }, { t: 'a = 0 m/s²', role: 'a' }, { t: 'speed steady at this instant', role: 'ink' }];
         else parts = [{ t: vs, role: 'v' }, { t: as, role: 'a' }, { t: A.state === 'up' ? 'same signs' : 'opposite signs', role: 'ink' }, { t: A.state === 'up' ? 'speeding up' : 'slowing down', role: A.state }];
       } else {
-        parts = [{ t: '+' + nv(A.P) + ' m above', role: 'pos' }, { t: '−' + nv(A.N) + ' m below', role: 'neg', join: '+' }, { t: 'net ' + nv(A.D) + ' m', role: 'net' }, { t: 'driven ' + nv(A.S) + ' m', role: 'drv' }];
+        // "8.25 m above − 1.45 m below", not "+8.25 m above + −1.45 m below" (review 2026-12-20)
+        parts = [{ t: nv(A.P) + ' m above', role: 'pos' }, { t: nv(A.N) + ' m below', role: 'neg', join: '-' }, { t: 'net ' + nv(A.D) + ' m', role: 'net' }, { t: 'driven ' + nv(A.S) + ' m', role: 'drv' }];
       }
-      cause.set(parts);
+      return parts;
+    }
+    // the cause line's words for a moment, as the kit's cause.text() reads them, without drawing it
+    function partsText(parts){ return parts.map(function(x, i){ return (i ? (x.join === '+' ? ' and ' : x.join === '-' ? ' minus ' : ', then ') : '') + (x.say || x.t); }).join('') + (parts.length ? '.' : ''); }
+    function words(A){
+      cause.set(partsOf(A));
       svg.setAttribute('aria-label', 'A car on a road. At t = ' + nv(A.t) + ' s it is at x = ' + nv(A.x) + ' m. ' + cause.text());
       refLater();
     }
@@ -360,7 +369,8 @@
         if(tu.length && k !== 'Home' && k !== 'End') to = to > v ? tu[0] : tu[tu.length - 1];
         return to;
       },
-      valuetext: function(v){ return 't = ' + nv(snapT(v)) + ' s. ' + cause.text(); }, chipSide: function(){ return 'up'; },
+      // built from this moment, not read from the cause line (which still shows the last one): review 2026-12-20, must fix 3
+      valuetext: function(v){ var t = snapT(v); return 't = ' + nv(t) + ' s. ' + partsText(partsOf(moment(t))); }, chipSide: function(){ return 'up'; },
       onStart: function(){ userActs(); player.stop(); }, onInput: function(v){ st.fresh = false; st.dirT = v >= st.t ? 1 : -1; st.t = v; glide(v); tourDid('drag'); } };
     var Ht = K.handle(layer, htO);
     function glide(v){
