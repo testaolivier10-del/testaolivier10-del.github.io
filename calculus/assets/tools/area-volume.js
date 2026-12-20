@@ -48,7 +48,7 @@
     host.appendChild(cv);
     var drag = null;
     cv.addEventListener('pointerdown', function(e){ drag = [e.clientX, e.clientY, yaw, pitch]; try{ cv.setPointerCapture(e.pointerId); }catch(err){} cv.classList.add('is-drag'); if(o.onTouch) o.onTouch(); });
-    cv.addEventListener('pointermove', function(e){ if(!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * 0.011; pitch = Math.max(-1.35, Math.min(1.35, drag[3] + (e.clientY - drag[1]) * 0.011)); draw(); });
+    cv.addEventListener('pointermove', function(e){ if(!drag) return; if(!fast && meshS){ fast = true; meshC = meshS; } yaw = drag[2] + (e.clientX - drag[0]) * 0.011; pitch = Math.max(-1.35, Math.min(1.35, drag[3] + (e.clientY - drag[1]) * 0.011)); draw(); });
     function up(){ drag = null; cv.classList.remove('is-drag'); }
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     cv.addEventListener('keydown', function(e){
@@ -57,8 +57,9 @@
       else if(k === 'Home'){ var hv = homeView(st && st.setup); yaw = hv[0]; pitch = hv[1]; } else return;
       e.preventDefault(); draw(); if(o.onTouch) o.onTouch();
     });
-    function set(next){
+    function set(next, quick){
       st = next;
+      var f2 = !!quick; if(f2 !== fast) fast = f2;
       var k2 = JSON.stringify([next.reg.id, next.reg.v, next.reg.f, next.reg.g, next.reg.a, next.reg.b, next.setup]);
       if(k2 !== key){
         key = k2; meshC = A.mesh(next.reg, next.setup, o.n || 56, o.m || 40);
@@ -69,6 +70,13 @@
       var vk = next.setup.kind + (next.setup.axis ? next.setup.axis.dir : '');
       if(vk !== viewKey){ viewKey = vk; if(o.yaw == null){ var hv = homeView(next.setup); yaw = hv[0]; pitch = hv[1]; } }
       draw();
+    }
+    // a mesh with each quad's position along the axis (u) and its angle about the axis (th), for the sweep and the build
+    function build(next, n, m){
+      var mc = A.mesh(next.reg, next.setup, n, m), ax = next.setup.axis, reg = next.reg;
+      mc.u = mc.quads.map(function(q){ var s = 0; q.p.forEach(function(p){ s += reg.v === 'x' ? p[0] : p[1]; }); return s / 4; });
+      if(next.setup.kind === 'rev') mc.th = mc.quads.map(function(q){ var a = 0, b = 0; q.p.forEach(function(p){ a += ax.dir === 'h' ? p[1] - ax.at : p[0] - ax.at; b += p[2]; }); var t = Math.atan2(b, a); return t < -1e-9 ? t + TAU : Math.max(0, t); });
+      return mc;
     }
     function colors(){
       var dk = dark();
@@ -206,7 +214,7 @@
         ctx.strokeText(t, x, y); ctx.fillStyle = col; ctx.fillText(t, x, y);
       }
     }
-    return { el: cv, set: set, draw: draw, label: function(t){ cv.setAttribute('aria-label', t); }, sweep: function(v){ phi = Math.max(0, Math.min(TAU, v)); draw(); }, phi: function(){ return phi; } };
+    return { el: cv, set: set, draw: draw, label: function(t){ cv.setAttribute('aria-label', t); }, sweep: function(v, quick){ phi = Math.max(0, Math.min(TAU, v)); var f2 = !!quick && phi < TAU - 1e-6; if(f2 !== fast){ fast = f2; meshC = fast ? meshS : meshF; } draw(); }, phi: function(){ return phi; } };
   }
 
   /* A draggable slice handle on the 2D plot (along u only). */
@@ -331,14 +339,14 @@
      with R and r (or its side) and its name ("disc", "washer"). phi < 2π draws a solid of revolution only so far
      turned; upto < b draws known cross sections only from a to upto. */
   function Solid2(host, o){
-    var cv = document.createElement('canvas'), ctx = cv.getContext('2d'), yaw = -0.42, pitch = 0.32, st = null, meshC = null, key = '', viewKey = '', phi = TAU, upto = Infinity, turned = false;
+    var cv = document.createElement('canvas'), ctx = cv.getContext('2d'), yaw = -0.42, pitch = 0.32, st = null, meshC = null, meshF = null, meshS = null, key = '', viewKey = '', phi = TAU, upto = Infinity, turned = false, fast = false, fills = {};
     cv.className = 'av2-canvas'; cv.setAttribute('tabindex', '0'); cv.setAttribute('role', 'img');
     host.appendChild(cv);
     function home(setup){ var h = setup && setup.kind === 'cross' ? [-0.55, 0.62] : [-0.42, 0.32]; yaw = h[0]; pitch = h[1]; }
     var drag = null;
     cv.addEventListener('pointerdown', function(e){ drag = [e.clientX, e.clientY, yaw, pitch]; try{ cv.setPointerCapture(e.pointerId); }catch(err){} cv.classList.add('is-drag'); if(o.onTouch) o.onTouch(); });
-    cv.addEventListener('pointermove', function(e){ if(!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * 0.011; pitch = Math.max(-1.35, Math.min(1.35, drag[3] + (e.clientY - drag[1]) * 0.011)); if(!turned){ turned = true; if(o.onTurn) o.onTurn(); } draw(); });
-    function up(){ drag = null; cv.classList.remove('is-drag'); }
+    cv.addEventListener('pointermove', function(e){ if(!drag) return; if(!fast && meshS){ fast = true; meshC = meshS; } yaw = drag[2] + (e.clientX - drag[0]) * 0.011; pitch = Math.max(-1.35, Math.min(1.35, drag[3] + (e.clientY - drag[1]) * 0.011)); if(!turned){ turned = true; if(o.onTurn) o.onTurn(); } draw(); });
+    function up(){ var was = !!drag; drag = null; cv.classList.remove('is-drag'); if(was && fast && phi >= TAU - 1e-6 && upto === Infinity){ fast = false; meshC = meshF; draw(); } }
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     cv.addEventListener('keydown', function(e){
       var k = e.key, s = e.shiftKey ? 0.35 : 0.12;
@@ -346,18 +354,24 @@
       else if(k === 'Home') home(st && st.setup); else return;
       e.preventDefault(); if(k !== 'Home' && !turned){ turned = true; if(o.onTurn) o.onTurn(); } draw(); if(o.onTouch) o.onTouch();
     });
-    function set(next){
+    function set(next, quick){
       st = next;
+      var f2 = !!quick; if(f2 !== fast) fast = f2;
       var k2 = JSON.stringify([next.reg.v, next.reg.f, next.reg.g, next.reg.a, next.reg.b, next.setup]);
       if(k2 !== key){
-        key = k2; meshC = A.mesh(next.reg, next.setup, 44, 34);
-        var ax = next.setup.axis, reg = next.reg;
-        meshC.u = meshC.quads.map(function(q){ var s = 0; q.p.forEach(function(p){ s += reg.v === 'x' ? p[0] : p[1]; }); return s / 4; });
-        if(next.setup.kind === 'rev') meshC.th = meshC.quads.map(function(q){ var a = 0, b = 0; q.p.forEach(function(p){ a += ax.dir === 'h' ? p[1] - ax.at : p[0] - ax.at; b += p[2]; }); var t = Math.atan2(b, a); return t < -1e-9 ? t + TAU : Math.max(0, t); });
+        key = k2; meshF = build(next, 44, 34); meshS = build(next, 26, 22);
       }
+      meshC = fast ? meshS : meshF;
       var vk = next.setup.kind + (next.setup.axis ? next.setup.axis.dir : '') + next.reg.v;
       if(vk !== viewKey){ viewKey = vk; home(next.setup); }
       draw();
+    }
+    // a mesh with each quad's position along the axis (u) and its angle about the axis (th), for the sweep and the build
+    function build(next, n, m){
+      var mc = A.mesh(next.reg, next.setup, n, m), ax = next.setup.axis, reg = next.reg;
+      mc.u = mc.quads.map(function(q){ var s = 0; q.p.forEach(function(p){ s += reg.v === 'x' ? p[0] : p[1]; }); return s / 4; });
+      if(next.setup.kind === 'rev') mc.th = mc.quads.map(function(q){ var a = 0, b = 0; q.p.forEach(function(p){ a += ax.dir === 'h' ? p[1] - ax.at : p[0] - ax.at; b += p[2]; }); var t = Math.atan2(b, a); return t < -1e-9 ? t + TAU : Math.max(0, t); });
+      return mc;
     }
     function colors(){
       var dk = dark();
@@ -417,10 +431,10 @@
       }
       polys.sort(function(p, q){ return p.z - q.z; });
       polys.forEach(function(p){
-        var col = p.t === 'in' ? C.inner : p.t === 'cap' ? C.cap : rev ? (p.ring % 2 ? C.wood2 : C.wood) : C.slab, f = 0.34 + 0.66 * p.lam;
-        var fill = 'rgb(' + Math.round(col[0] * f + 255 * (1 - f) * 0.16) + ',' + Math.round(col[1] * f + 255 * (1 - f) * 0.16) + ',' + Math.round(col[2] * f + 255 * (1 - f) * 0.16) + ')';
+        var col = p.t === 'in' ? C.inner : p.t === 'cap' ? C.cap : rev ? (p.ring % 2 ? C.wood2 : C.wood) : C.slab, fq = Math.round(p.lam * 48), fk = col.join() + '|' + fq, fill = fills[fk];
+        if(!fill){ var f = 0.34 + 0.66 * fq / 48; fill = fills[fk] = 'rgb(' + Math.round(col[0] * f + 255 * (1 - f) * 0.16) + ',' + Math.round(col[1] * f + 255 * (1 - f) * 0.16) + ',' + Math.round(col[2] * f + 255 * (1 - f) * 0.16) + ')'; }
         ctx.beginPath(); ctx.moveTo(p.v[0][0], p.v[0][1]); for(var i = 1; i < 4; i++) ctx.lineTo(p.v[i][0], p.v[i][1]); ctx.closePath();
-        ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = fill; ctx.lineWidth = 0.7; ctx.stroke();
+        ctx.fillStyle = fill; ctx.fill(); if(!fast){ ctx.strokeStyle = fill; ctx.lineWidth = 0.7; ctx.stroke(); }
       });
       // the flat region (the board) while it is not yet turned all the way, turned by phi about the axis
       var outline = [], N = 70, i2;
@@ -483,8 +497,8 @@
       }
       if(o.onDraw) o.onDraw();
     }
-    return { el: cv, set: set, draw: draw, label: function(t){ cv.setAttribute('aria-label', t); }, sweep: function(v){ phi = Math.max(0, Math.min(TAU, v)); draw(); }, phi: function(){ return phi; },
-      upto: function(v){ upto = v == null ? Infinity : v; draw(); }, home: function(){ if(st) home(st.setup); draw(); }, turned: function(){ return turned; }, labs: function(){ return labs; } };
+    return { el: cv, set: set, draw: draw, label: function(t){ cv.setAttribute('aria-label', t); }, sweep: function(v, quick){ phi = Math.max(0, Math.min(TAU, v)); var f2 = !!quick && phi < TAU - 1e-6; if(f2 !== fast){ fast = f2; meshC = fast ? meshS : meshF; } draw(); }, phi: function(){ return phi; },
+      upto: function(v, quick){ upto = v == null ? Infinity : v; var f2 = !!quick && v != null; if(f2 !== fast){ fast = f2; meshC = fast ? meshS : meshF; } draw(); }, home: function(){ if(st) home(st.setup); draw(); }, turned: function(){ return turned; }, labs: function(){ return labs; } };
   }
 
   function explore2(host, data){
@@ -716,7 +730,8 @@
       if(st.tab === 'cross' && G.bars) put('sl', 'av2-lab is-s', 's', v === 'x' ? [[G.bars[0] + 6, G.bars[1] + 4, 'start'], [G.bars[0] + 6, G.bars[1] + 22, 'start']] : [[G.bars[0], G.bars[1] - 6], [G.bars[0] + 16, G.bars[1] - 6]], fs);
       if(st.tab === 'area' && st.sofar != null){ var acc = rnd(M.integral(function(t){ return A.hi(reg, t) - A.lo(reg, t); }, reg.a, Math.max(reg.a, Math.min(reg.b, st.sofar)), 1e-9), 2); put('acc', 'av2-lab is-acc', 'area so far ' + nv(acc), [[pl.r - 6, pl.t + 18, 'end'], [pl.l + 8, pl.t + 18, 'start'], [pl.r - 6, pl.b - 10, 'end']], fs); }
       // the solid beside the board
-      if(st.tab !== 'area' && solid){ solid.set({ reg: reg, setup: setupOf(), u: ud }); }
+      // while the slice or the axis moves the solid is drawn from a lighter mesh; the full one once it rests
+      if(st.tab !== 'area' && solid){ solid.set({ reg: reg, setup: setupOf(), u: ud }, Hu.dragging() || Hk.dragging() || !!tw || moving > 0); }
       Hu.place(); Hk.place();
       words(Vn);
     }
@@ -746,15 +761,18 @@
       pick: function(px, py){ if(!G || !reg) return null; var u = reg.v === 'x' ? G.ix(px - G.B.x) : G.iy(py - G.B.y); return snapU(clamp(u, reg.a, reg.b)); },
       keys: function(v, k, big){ var s = uStep() * (big ? 5 : 1), to = /Right|Up/.test(k) ? v + s : /Left|Down/.test(k) ? v - s : k === 'PageUp' ? v + 5 * uStep() : k === 'PageDown' ? v - 5 * uStep() : k === 'Home' ? reg.a : k === 'End' ? reg.b : null; return to == null ? null : snapU(clamp(to, reg.a, reg.b)); },
       valuetext: function(){ return cause.text(); }, chipSide: function(){ return reg && reg.v === 'y' ? 'right' : 'up'; },
-      onStart: function(){ userActs(); player.stop(); }, onInput: function(v){ st.u = v; glide('ud', v); tourDid('drag'); } };
+      onStart: function(){ userActs(); player.stop(); }, onInput: function(v){ st.u = v; glide('ud', v); tourDid('drag'); restLater(); }, onEnd: function(){ restLater(); } };
     var Hu = K.handle(layer, huO);
     var hkO = { key: KEY + '-axis', quiet: true, label: 'The axis of rotation: drag it to another line', value: 0, min: -10, max: 10, step: 0.25,
       at: function(){ return axKnobAt(); }, dir: function(){ return st.axDir === 'h' ? 90 : 0; },
       pick: function(px, py){ if(!G) return null; var k = st.axDir === 'h' ? G.iy(py - G.B.y) : G.ix(px - G.B.x), ks = allowedK(st.axDir), best = ks[0]; ks.forEach(function(q){ if(Math.abs(q - k) < Math.abs(best - k)) best = q; }); return best; },
       keys: function(v, k){ var ks = allowedK(st.axDir), i = ks.indexOf(v); if(i < 0) i = 0; var up = st.axDir === 'h' ? /Up|Right/.test(k) : /Right|Up/.test(k), dn = /Down|Left/.test(k); if(k === 'Home') return ks[0]; if(k === 'End') return ks[ks.length - 1]; if(up) return ks[Math.min(ks.length - 1, i + 1)]; if(dn) return ks[Math.max(0, i - 1)]; return null; },
       valuetext: function(v){ return (st.axDir === 'h' ? 'Axis y = ' : 'Axis x = ') + nv(v) + '. ' + cause.text(); },
-      onStart: function(){ userActs(); player.stop(); }, onInput: function(v){ st.k = v; glide('kd', v); tourDid('axis'); } };
+      onStart: function(){ userActs(); player.stop(); }, onInput: function(v){ st.k = v; glide('kd', v); tourDid('axis'); restLater(); }, onEnd: function(){ restLater(); } };
     var Hk = K.handle(layer, hkO);
+    // a full redraw of the solid once the controls have rested for 120 ms
+    var moving = 0, restT = 0;
+    function restLater(){ moving = 1; clearTimeout(restT); restT = setTimeout(function(){ moving = 0; if(!Hu.dragging() && !Hk.dragging() && !tw) draw(); else restLater(); }, 120); }
     function glide(key, v){
       var drag = (key === 'ud' ? Hu : Hk).dragging();
       if(drag || K.reduced()){ tw = null; st[key] = v; draw(); return; }
@@ -787,14 +805,15 @@
     function spinOnce(sec){
       if(K.reduced()){ st.phi = TAU; solid.sweep(TAU); draw(); return; }
       cancelAnimationFrame(spinRaf); var t0 = null;
-      (function f(ts){ if(t0 == null) t0 = ts; var u = Math.min(1, (ts - t0) / (sec * 1000)), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; st.phi = TAU * e; solid.sweep(st.phi); draw(); if(u < 1) spinRaf = requestAnimationFrame(f); else spinRaf = 0; })(performance.now());
+      (function f(ts){ if(t0 == null) t0 = ts; var u = Math.min(1, (ts - t0) / (sec * 1000)), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; st.phi = TAU * e; solid.sweep(st.phi, true); if(u < 1) spinRaf = requestAnimationFrame(f); else spinRaf = 0; })(performance.now());
     }
     function runGet(){ return st.tab === 'rev' ? st.phi / TAU : st.tab === 'area' ? (st.sofar == null ? 0 : (st.sofar - reg.a) / (reg.b - reg.a)) : (st.upto == null ? 1 : (st.upto - reg.a) / (reg.b - reg.a)); }
     function runSet(v){
-      if(st.tab === 'rev'){ st.phi = TAU * v; solid.sweep(st.phi); draw(); return; }
+      // spinning changes only the solid: the board and the words stay as they are
+      if(st.tab === 'rev'){ st.phi = TAU * v; solid.sweep(st.phi, true); return; }
       var u = reg.a + (reg.b - reg.a) * v;
       if(st.tab === 'area'){ st.sofar = u; st.u = st.ud = u; Hu.value(snapU(u)); }
-      else { st.upto = u; solid.upto(u); st.u = st.ud = u; Hu.value(snapU(u)); }
+      else { st.upto = u; solid.upto(u, true); st.u = st.ud = u; Hu.value(snapU(u)); }
       draw();
     }
     function runStart(){
