@@ -1,0 +1,41 @@
+# Sitewide accuracy pass (status file, started 2026-12-20)
+
+Owner (2026-12-20): an accuracy pass of all content on the site, every course, in rounds by risk. Fix what is wrong
+**and** what is ambiguous (two defensible answers, misleading wording). Clear fixes merge without his review once
+checks pass; contested science goes to each course's needs-author list.
+
+Scope at the start: 16 courses, about 2,250 notes pages, 1,290 lessons, 145 tools, 22,700 questions.
+
+## Method
+- Independent reviewers, one slice each (a few topics: notes, lesson, that topic's questions), brief in
+  `docs/accuracy-pass-2026-12-brief.md`. They never edit; they write findings (exact find/replace, severity,
+  problem, source).
+- The lead applies them with `scripts/accuracy/apply-patches.mjs` (exactly one match, JSON still parses, options
+  never added, removed or reordered), reruns the builders and `scripts/ci-local.sh`, and logs every fix in
+  `docs/accuracy-reviews/<course>.md`. Notes for a person go to that log and the course's needs-author file.
+- One PR per course (or per batch of courses), merged when checks pass and every change is an accuracy fix.
+- Helpers: `scripts/accuracy/page-text.mjs` (what a student reads, figure labels and inline lesson text
+  included), `scripts/accuracy/show-questions.mjs` (questions with the key marked).
+- Already fixed pages: the owner's 2026-11-14 "leave fixed pages alone" was about search work; accuracy fixes
+  are his explicit request here (2026-12-20).
+
+## Rounds (order by risk)
+| # | Course | Content | Status |
+|---|---|---|---|
+| 1 | Organic Chemistry | 123 notes, 119 lessons, 3,675 questions, glossary, mechanisms, 9 tools | reviewing |
+| 2 | Anatomy & Physiology | 324 notes, 162 lessons, 3,321 questions, 8 tools | |
+| 3 | Genetics | 132 notes, 66 lessons, bank, 8 tools | |
+| 4 | AP Biology | 150 notes, 75 lessons, bank, 19 tools | |
+| 5 | AP Chemistry | 192 notes, 96 lessons, bank, 8 tools | |
+| 6 | AP Physics 1 | 96 notes, 48 lessons, bank, 11 tools | |
+| 7 | AP Environmental Science | 208 notes, 104 lessons, bank, 12 tools | |
+| 8 | AP Psychology | 84 notes, 42 lessons, bank, 10 tools | |
+| 9 | AP Human Geography | 142 notes, 71 lessons, bank, 8 tools (stale facts: `docs/aphug-research/accuracy-risks.md`) | |
+| 10 | AP Macroeconomics, AP Microeconomics | 172 notes, 86 lessons, banks, 16 tools | |
+| 11 | AP Statistics | 120 notes, 60 lessons, bank, 10 tools | |
+| 12 | AP Calculus AB, BC, Precalculus | 468 notes, 278 lessons, banks, 26 tools | |
+| 13 | NREMT | 40 notes, 80 lessons, scenarios, skills (bank done 2026-11-10: `docs/nremt-reviews/bank-audit-2026-11.md`) | |
+| 14 | Sitewide pages | glossary, mnemonics, flowcharts, skill sheets, body map, about, premium claims | |
+
+## Round log
+(Each round adds: reviewers, items checked, fixes by severity, notes for a person, PR.)
