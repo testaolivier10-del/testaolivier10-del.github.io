@@ -551,7 +551,7 @@
       if(dir !== ['up', 'down', 'none'].indexOf(row[0])) continue; // never: the test checks every pair and year
       var small = dir < 2 && Math.abs(f) < 0.01;
       var right = dir === 2 ? 'Right. ' + row[1].charAt(0).toUpperCase() + row[1].slice(1) + '.' :
-        'Right. In the model, ' + lc(R.name) + (dir ? ' shrinks' : ' grows') + (small ? ' by only ' : ' by about ') + pctText(f) + ' in ' + yrs + ' years: ' + row[1] + '.';
+        'Right. In the model, ' + lc(R.name) + (dir ? ' shrinks' : ' grows') + (small ? (Math.abs(f) * 100 < 0.01 ? ' by ' : ' by only ') : ' by about ') + pctText(f) + ' in ' + yrs + ' years: ' + row[1] + '.';
       var why = DIR_OPTS.map(function(o, i){
         if(i === dir) return right;
         if(i === 2) return 'Something does change: ' + row[1] + '.';
