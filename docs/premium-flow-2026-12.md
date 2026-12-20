@@ -54,3 +54,13 @@ rows with `amount_cents > 0`.
   the invite gift is 7 days); PR #271 merged; Worker and site deployed by the deploy workflow.
 - Watch: `select count(*) from premium_trials;` and the PostHog/Umami event `premium-trial-start`; sales during or
   right after a trial (`premium_passes` with `amount_cents > 0` for users in `premium_trials`).
+
+## The Premium page card, calmer (2026-12-19, owner: "too much going on")
+
+`scripts/lib/pricing-section.mjs` `cardSection` (premium.html only; the course home keeps the full table): at most
+four rows (`cardRows`: practice, exams, lessons, then the next feature), the Premium cell cut at its first ", " or
+" with " (the free side keeps what it lists), no subtitle or on-screen column headings, a dash for "not included",
+one line "Notes and your progress always stay free. Fine print", price notes cut to "One payment for 90 days.
+$29 from Feb 1.", two promises plus "Pass-or-extend included" (NREMT), no per-day price, comparison line, Polar line
+or "Keep studying free" line. Same day: every NREMT page and `nremt/manifest.json` point at the site's
+`assets/icon.svg`, so the tab icon matches the rest of the site (browsers kept an old cached `nremt/assets/icon.svg`).
