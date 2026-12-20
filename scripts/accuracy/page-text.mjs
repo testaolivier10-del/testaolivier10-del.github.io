@@ -64,7 +64,24 @@ function body(html) {
     .replace(/\n{3,}/g, '\n\n');
 }
 
+// A .json source (lesson data, for example): print every string a student could read, with its path,
+// HTML tags stripped. Keys that are clearly ids or styling are skipped.
+function jsonText(src) {
+  const out = [];
+  const walk = (v, p) => {
+    if (typeof v === 'string') {
+      const t = decode(v.replace(/<text\b[^>]*>([\s\S]*?)<\/text>/gi, ' [label: $1] ').replace(/<[^>]+>/g, ' '))
+        .replace(/\s+/g, ' ').trim();
+      if (t && /[a-z]{2}/i.test(t) && !/(^|\.)(id|slug|key|class|color|icon|src|href|type|kind)$/i.test(p)) out.push(`${p}: ${t}`);
+    } else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${p}[${i}]`));
+    else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) walk(x, p ? `${p}.${k}` : k);
+  };
+  walk(JSON.parse(src), '');
+  return out.join('\n');
+}
+
 for (const f of process.argv.slice(2)) {
   console.log(`===== ${f} =====`);
-  console.log(text(readFileSync(f, 'utf8')));
+  const src = readFileSync(f, 'utf8');
+  console.log(f.endsWith('.json') ? jsonText(src) : text(src));
 }
