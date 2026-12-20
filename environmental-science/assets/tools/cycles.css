@@ -213,3 +213,6 @@
 .cyv .tk2-cz.is-el{--cz:var(--cyv-el);--cz-ink:var(--cyv-el);}
 .cyv .tk2-cz.is-n{--cz:var(--ink);--cz-ink:var(--ink);}
 .cyv .tk2-cz.is-human{--cz:var(--cyv-human);--cz-ink:var(--cyv-human);}
+/* phone: the four cycle tabs keep their full names (review S17, rule 15) */
+@media (max-width:480px){ .cyv .tk2-tabs{gap:2px;} .cyv .tk2-tab{padding:0 4px;font-size:14px;letter-spacing:-.01em;} }
+@media (max-width:480px){ .cyv .tk2-tab-n{display:none;} }

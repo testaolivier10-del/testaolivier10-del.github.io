@@ -17,7 +17,7 @@ const unitKey = s => s.cell.numeric.answer;
 const right = s => String(s.options[s.correct]).replace(/<[^>]+>/g, ' ');
 
 export function recheck(p, c, w, errs) {
-  const { Calc, M } = runtime();
+  const { Calc, M } = runtime(), model = runtime('earth-climate').model;
   const g = p.given, bad = m => errs.push(`${w}: ${m}`);
   if (!g) return bad('no givens on the problem');
   const setupVal = k => { const s = step(p, k); const r = M.evaluate(s.cell.setup.answer, {}, []); return r.ok ? r.value : NaN; };
@@ -30,7 +30,7 @@ export function recheck(p, c, w, errs) {
     const dl = right(step(p, 'day'));
     const want = g.decl === 0 || g.lat === 0 ? /^About 12/ : (g.lat > 0) === (g.decl > 0) ? /^Longer/ : /^Shorter/;
     if (!want.test(dl)) bad(`day length key "${dl}"`);
-    if (!/^(Less|The same)/.test(right(step(p, 'spread')))) bad('spread key');
+    if (!(ang >= 87 ? /^The same/ : /^Less/).test(right(step(p, 'spread')))) bad(`spread key at ${ang}° (within 3° of overhead counts as overhead)`);
   } else if (p.type === 'seasons') {
     const nh = g.month >= 5 && g.month <= 7, summer = nh === (g.lat > 0);
     if (summer !== g.summer) bad('season given');
@@ -38,16 +38,24 @@ export function recheck(p, c, w, errs) {
     if (!/tilted 23\.5/.test(right(step(p, 'cause')))) bad('cause key must be the tilt');
     if (/closer|farther/.test(right(step(p, 'why')))) bad('why key must not be the distance');
   } else if (p.type === 'cells') {
-    const A = Math.abs(g.lat), N = g.lat >= 0;
+    const A = Math.abs(g.lat), N = g.lat >= 0, k = g.kind || '';
     const cell = A < 30 ? 'Hadley' : A < 60 ? 'Ferrel' : 'Polar';
     const wind = A < 30 ? (N ? 'Northeast trade' : 'Southeast trade') : A < 60 ? 'Westerlies' : 'Polar easterlies';
-    if (!right(step(p, 'cell')).startsWith(cell)) bad(`cell key for ${g.lat}`);
-    if (!right(step(p, 'wind')).startsWith(wind)) bad(`wind key for ${g.lat}: "${right(step(p, 'wind'))}"`);
-    const v = (A < 10 || (A > 50 && A < 70)) ? 'rise' : ((A > 20 && A < 40) || A > 80) ? 'sink' : '';
+    // review M2: the vertical and climate steps only where the site's kind says so, and the site is in the checked list
+    if (!model.BANDS.some(b => b.lat === g.lat && b.where === g.where && (b.kind || '') === k)) bad(`site ${g.where} is not in the checked list`);
+    if (k === 'desert' && !(A >= 20 && A <= 26)) bad(`desert site at ${g.lat} is not subtropical`);
+    if (k === 'itcz' && !(A <= 6)) bad(`equatorial site at ${g.lat}`);
+    if (k === 'front' && !(A >= 55 && A <= 65)) bad(`polar front site at ${g.lat}`);
+    if (!k && (A < 7 || Math.abs(A - 30) < 4 || Math.abs(A - 60) < 4 || A > 75)) bad(`site at ${g.lat} too close to a cell edge for the wind and cell steps`);
+    if (step(p, 'cell') && !right(step(p, 'cell')).startsWith(cell)) bad(`cell key for ${g.lat}`);
+    if (step(p, 'wind') && !right(step(p, 'wind')).startsWith(wind)) bad(`wind key for ${g.lat}: "${right(step(p, 'wind'))}"`);
+    if (step(p, 'wind') && k) bad(`a wind step at a ${k} site`);
+    const v = k === 'itcz' || k === 'front' ? 'rise' : k === 'desert' || k === 'polar' ? 'sink' : '';
     if (v) {
       if (!right(step(p, 'air')).startsWith(v === 'rise' ? 'It rises' : 'It sinks')) bad('air key');
       if (!right(step(p, 'climate')).startsWith(v === 'rise' ? 'Wet' : 'Dry')) bad('climate key');
-    } else if (step(p, 'air')) bad('no vertical motion here, but an air step');
+    } else if (step(p, 'air') || step(p, 'climate')) bad('no vertical motion asked here, but an air or climate step');
+    if (step(p, 'flow') && !right(step(p, 'flow')).startsWith(cell === 'Ferrel' ? 'Toward the pole' : 'Toward the equator')) bad('flow key');
   } else if (p.type === 'shadow') {
     const top = g.T0 - 10 * g.hc - 6 * (g.H - g.hc), lee = top + 10 * g.H;
     if (!close(unitKey(step(p, 'top')), top)) bad(`summit key ${unitKey(step(p, 'top'))} vs ${top}`);

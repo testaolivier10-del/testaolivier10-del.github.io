@@ -40,7 +40,7 @@ parcel's temperature on it (PALS), winds, warm pool, thermocline and clouds in o
 |---|---|---|---|
 | Noon sun angle | 174 | 150 | 58 places (was 15), the September equinox added |
 | Seasons | 239 | 150 | 6 months around the solstices (was July and January) × places |
-| Circulation cells | 46 | 45 | 46 launch sites (was 10), clear of the cell edges and the poles |
+| Circulation cells | 111 | 100 | 53 launch sites checked against their real climate, with questions by kind (rising and wet, desert, polar front, polar desert, or wind and cell), which winds meet, where sinking air goes, which way the surface air flows, which belts are wet or dry (review M2, S13) |
 | Rain shadow | 397 | 150 | unchanged |
 | El Niño | 1,102 | 150 | unchanged |
 Old contexts, step keys and record ids are unchanged; the old items are inside the new pools.
@@ -75,3 +75,31 @@ Old contexts, step keys and record ids are unchanged; the old items are inside t
 - Reduced motion: every run ends at once with a cross fade. `node --test scripts/test/apenv-*.test.mjs` 190 pass
   (new `apenv-tool-depth.test.mjs`), `check-apenv-content`, `build-apenv --check`, `check-site`, `check-weight`
   pass; `check-tool-use` with a local copy of its list reports frame v2.
+
+## Review fixes (2026-12-20)
+Independent review `docs/tools-v2-reviews/apenv-lean1-review-2026-12-20.md`. Earth and climate's part:
+- M1: the seasons solution always says farthest in early July, closest in early January. S14: it names the place's own
+  hemisphere and says it leans toward or away from the sun.
+- M2: `BANDS` is a checked list of 53 sites, each with a kind. Sinking and dry are asked only at real subtropical deserts
+  (Sahara at 23°N, Egypt's Western Desert, Riyadh, the Empty Quarter, Namib, Atacama, central Australia, Kalahari) and
+  polar deserts (northern Greenland, the Antarctic ice sheet, McMurdo). Rising and wet only near the equator (Manaus,
+  Congo, Singapore, Borneo, Gulf of Guinea, Jakarta) and at the polar front (Bergen, Juneau, Gulf of Alaska, Drake
+  Passage). The wind step only at places whose real surface wind is the cell's, at least 4° from a cell edge; Tokyo,
+  Kansas, Lima, Khartoum, the Arabian Sea, northern Norway, the Siberian coast and the Antarctic Peninsula are out.
+  New question forms: which surface winds meet (equator, 60°), where sinking air goes (deserts), which way the surface
+  air flows (wind sites), which belts are wet or dry. The validator checks each site's kind against its latitude.
+- M8: the rain shadow parcel ends at sea level on the far side (`parcelTrip` in the model; on a phone the last leg had
+  a negative length and the trip ended 0.3 km up the slope), so its label equals the cause line's temperature.
+- M9: the declination is a quarter sine between the equinoxes and solstices (0° on March 20 and September 22, ±23.44°
+  on the solstices, within 1° of Spencer's series), and the "?" table and the orbit ticks use days 79 and 265: 0°,
+  50.0° and 12.0 h at 40°N on both equinoxes.
+- S1: the sun sits on a circle around the angle's corner, so ray, arc and pill agree (73.4° on June 21 at 40°N).
+- S7: the page's lede is "Four views of one planet: seasons, winds, rain shadows and El Niño."
+- S8: a "Wet and dry belts" card with checked example places fills the empty right half (wide) and the bottom (phone),
+  the current belt lit; the polar easterly arrows are dark on the ice.
+- S9: the clouds' flat bottoms sit on the cloud base line. S10: the latitude knob leaves room for its tag on a phone.
+- S12: within 3° of overhead the spread step keys "The same". S19: the Himalayas left the rain shadow ranges (the
+  Tibetan Plateau is 4.5 km up); the Southern Alps and the Canterbury Plains took their place.
+
+Checks (2026-12-20): tests, content, build, site, weight and legibility as in the cycles brief; sweep at 390 and 1440,
+light and dark: 74 states, 1,082 checks, 0 failures each.

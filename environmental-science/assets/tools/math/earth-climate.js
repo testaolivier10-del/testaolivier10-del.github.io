@@ -10,8 +10,8 @@
    environmental-science/assets/tools/earth-climate.js.
 
    The science (sources in the data file's howItWorks):
-     declination(day, tilt)    the sun's overhead latitude: tilt × sin(2π(284 + n)/365)
-                               (Cooper 1969; tilt 23.44°)
+     declination(day, tilt)    the sun's overhead latitude: a quarter sine between each equinox and
+                               solstice (0° on March 20 and September 22, ±23.44° on the solstices)
      noonAngle(lat, decl)      90 − |lat − decl| (the sun's height at noon)
      dayLength(lat, decl)      24/π × acos(−tan φ tan δ), in hours (0 or 24 near the poles)
      insolation(lat, decl)     daily mean sunlight on 1 m² of level ground at the top of the
@@ -37,7 +37,18 @@
   var MDAY = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
 
   /* ------------------------------------------------------------ the sun */
-  function declination(n, tilt){ return (tilt == null ? TILT : tilt) * Math.sin(2 * Math.PI * (284 + n) / 365); }
+  /* A quarter sine between each equinox and solstice (March 20 = day 79, June 21 = 172, September 22 = 265,
+     December 21 = 355), so the sun is overhead at exactly 0° on the equinoxes and ±23.44° on the solstices, and the
+     unequal seasons (93, 93, 90 and 89 days) are kept. Within 1° of Spencer's (1971) series all year
+     (review M9, 2026-12-20: Cooper's single sine put the September equinox at 1°S). */
+  var EQ = [79, 172, 265, 355, 444];
+  function declination(n, tilt){
+    var T = tilt == null ? TILT : tilt, d = n < 79 ? n + 365 : n, h = Math.PI / 2;
+    if(d < 172) return T * Math.sin(h * (d - 79) / 93);
+    if(d < 265) return T * Math.cos(h * (d - 172) / 93);
+    if(d < 355) return -T * Math.sin(h * (d - 265) / 90);
+    return -T * Math.cos(h * (d - 355) / 89);
+  }
   function noonAngle(lat, decl){ return 90 - Math.abs(lat - decl); }
   function hourAngle(lat, decl){
     var x = -Math.tan(lat * RAD) * Math.tan(decl * RAD);
@@ -88,6 +99,21 @@
     var TdTop = cloud ? Ttop : Td - 2 * H, Tlee = Ttop + DRY * H, TdLee = TdTop + 2 * H;
     return { T0: T0, rh: rh, Td: Td, lcl: lcl, cloud: cloud, H: H, Tc: Tc, Ttop: Ttop, Tlee: Tlee, rhLee: Math.min(100, relHum(Tlee, TdLee)), warmer: Tlee - T0 };
   }
+
+  /* The parcel's trip across the picture: a fraction f (0..1) -> [x, height in km, side 0..3] for a scene with
+     W, seaX, peakX and leeX. The last leg always has length, so the trip ends on the far side at sea level, where the
+     cause line's temperature is (review M8, 2026-12-20: on a phone the foot was past W − 74 and the trip ended
+     0.3 km up the slope, 3 °C short). */
+  function parcelTrip(f, g, H){
+    var a = 0.08 * g.W, b = g.seaX, c = g.peakX, d = g.leeX, e = Math.max(g.W - 74, d + 8), L = [b - a, c - b, d - c, e - d], tot = L[0] + L[1] + L[2] + L[3], s = f * tot;
+    if(f >= 1) return [e, 0, 3];
+    if(s <= L[0]) return [a + s, 0, 0];
+    s -= L[0]; if(s <= L[1]) return [b + s, H * s / L[1], 1];
+    s -= L[1]; if(s <= L[2]) return [c + s, H * (1 - s / L[2]), 2];
+    s -= L[2]; return [d + Math.min(s, L[3]), 0, 3];
+  }
+  /* its temperature at height h on that side (S from rainShadow) */
+  function parcelTemp(S, h, side){ if(side <= 1) return h <= S.lcl ? S.T0 - DRY * h : S.Tc - WET * (h - S.lcl); return S.Ttop + DRY * (S.H - h); }
 
   /* ------------------------------------------------- El Niño, La Niña */
   function enso(a){
@@ -166,14 +192,14 @@
         : dl === 'long' ? [['Longer than 12 hours (about ' + n1(hl) + ' hours)', 'This hemisphere is tilted toward the sun, so most of each latitude circle is in daylight.'], ['About 12 hours', 'Only at the equinoxes, or at the equator, is the day 12 hours long.'], ['Shorter than 12 hours', 'Short days come with the hemisphere tilted away from the sun; here it is tilted toward it.']]
         : [['Shorter than 12 hours (about ' + n1(hl) + ' hours)', 'This hemisphere is tilted away from the sun, so most of each latitude circle is in darkness.'], ['About 12 hours', 'Only at the equinoxes, or at the equator, is the day 12 hours long.'], ['Longer than 12 hours', 'Long days come with the hemisphere tilted toward the sun; here it is tilted away.']], '1.B'),
       choice('spread', 'Compared with sunlight from directly overhead, how does this noon sunlight heat the ground?',
-        ang >= 89.5 ? [['The same: the sun is directly overhead, so its light is as concentrated as it gets', 'At a 90° sun angle a beam covers the smallest possible area.'], ['Less: it is spread over a larger area', 'Only a lower sun spreads its beam out; this sun is overhead.'], ['More: the light passes through more atmosphere', 'More atmosphere would weaken the light, and overhead light passes through the least.']]
+        ang >= 87 ? [['The same: the sun is (almost) directly overhead, so its light is as concentrated as it gets', 'Within 3° of overhead a beam covers at most 1/sin(87°) = 1.001 times the smallest area: no real difference.'], ['Less: it is spread over a larger area', 'Only a lower sun spreads its beam out; this sun is overhead.'], ['More: the light passes through more atmosphere', 'More atmosphere would weaken the light, and overhead light passes through the least.']]
         : [['Less: the same beam is spread over a larger area of ground', 'A sun ' + n1(ang) + '° above the horizon spreads each beam over 1/sin(' + n1(ang) + '°) = ' + M.fixed(1 / Math.sin(ang * RAD), 2) + ' times the area, and its light also crosses more atmosphere.'], ['More: a lower sun is closer to the ground', 'The sun is about 150 million km away; its angle, not the distance, changes the heating.'], ['The same: sunlight has the same strength everywhere', 'The beam is the same, but tilted ground receives it over a larger area, so each square meter gets less.']], '2.B')
     ];
     var sol = [
       'Degrees between ' + P.name + ' (' + latText(lat) + ') and the overhead sun (' + latText(d) + '): ' + (d === 0 ? n1(A) : lat === 0 ? n1(Dd) : degs.replace(' - ', ' − ') + ' = ' + n1(dist)) + '°.',
       'Noon sun angle = 90° − ' + n1(dist) + '° = <b>' + n1(ang) + '°</b>.',
       dl === 'eq' ? 'Day and night are each about 12 hours.' : 'The day is ' + (dl === 'long' ? 'longer' : 'shorter') + ' than 12 hours (about ' + n1(hl) + ' h): this hemisphere is tilted ' + (dl === 'long' ? 'toward' : 'away from') + ' the sun.',
-      ang >= 89.5 ? 'The sun is overhead: its light is as concentrated as possible.' : 'A lower sun spreads the same beam over more ground, so each square meter is heated less.'
+      ang >= 87 ? 'The sun is (almost) overhead: its light is as concentrated as possible.' : 'A lower sun spreads the same beam over more ground, so each square meter is heated less.'
     ];
     return { ctx: c.id, topic: c.topic, type: 'sun', text: text, steps: steps, solution: sol, given: { lat: lat, decl: d, place: P.name, dl: dl }, figure: { kind: 'sun', lat: lat, decl: d, angle: ang } };
   }
@@ -211,64 +237,133 @@
       ], '1.B')
     ];
     return { ctx: c.id, topic: c.topic, type: 'seasons', text: text, steps: steps,
-      solution: ['Seasons come from the 23.5° tilt of Earth’s axis, which keeps pointing the same way through the orbit.', 'In ' + m.name + ' the ' + (nSummer ? 'Northern' : 'Southern') + ' Hemisphere leans toward the sun, so ' + P.name + ' has ' + (summerHere ? 'summer' : 'winter') + '.', 'Earth is ' + (m.far ? 'farthest from' : 'closest to') + ' the sun in early ' + m.name + ': distance is not what makes seasons.'],
+      solution: ['Seasons come from the 23.5° tilt of Earth’s axis, which keeps pointing the same way through the orbit.', 'In ' + m.name + ' the ' + (N ? 'Northern' : 'Southern') + ' Hemisphere, where ' + P.name + ' is, leans ' + (summerHere ? 'toward' : 'away from') + ' the sun, so it has ' + (summerHere ? 'summer' : 'winter') + '.', 'Earth is ' + (m.far ? 'farthest from the sun in early July' : 'closest to the sun in early January') + ': distance is not what makes seasons.'],
       given: { place: P.name, lat: P.lat, month: m.m, summer: summerHere }, figure: { kind: 'seasons', month: m.m } };
   }
 
+  /* Launch sites, each checked against its real latitude and climate (review M2, 2026-12-20). kind says which
+     questions are honest there:
+       itcz    near the equator, where the trade winds meet: air rises, wet. No wind step (the doldrums).
+       desert  a real subtropical desert (Sahara, Arabia, Namib, Atacama, Kalahari, central Australia): air sinks, dry.
+               No wind step: coastal and desert winds there follow local patterns.
+       front   near 60°, where the polar easterlies meet the westerlies: air rises, wet and stormy. No cell step.
+       polar   a polar desert: cold air sinks, dry.
+       ''      a place whose surface wind really is the cell's (trade winds, westerlies, polar easterlies), at least 4°
+               from a cell edge: the wind, the cell and the surface flow are asked, with no vertical or climate step.
+     wind: false where the place's real surface wind is not the textbook one. */
   var BANDS = [
-    { lat: 5, where: 'over the Amazon rainforest near the equator' }, { lat: -3, where: 'over the Congo Basin near the equator' },
-    { lat: 15, where: 'from a ship in the Caribbean Sea' }, { lat: -15, where: 'from a ship in the South Pacific' },
-    { lat: 30, where: 'over the Sahara' }, { lat: -28, where: 'over the Kalahari' },
-    { lat: 45, where: 'over Oregon' }, { lat: -45, where: 'from a ship in the Southern Ocean' },
-    { lat: 62, where: 'over southern Alaska' }, { lat: 75, where: 'over northern Greenland' },
-    // tools v2 depth: more launch sites, kept clear of the cell edges (within 3° of 0°, 30° and 60°) and of the poles
-    { lat: 9, where: 'over Panama' }, { lat: 10, where: 'over Costa Rica' }, { lat: 15, where: 'over Khartoum, Sudan' }, { lat: 18, where: 'over Puerto Rico' },
-    { lat: 20, where: 'over the Yucatán Peninsula' }, { lat: 21, where: 'over Hawaii' }, { lat: 22, where: 'over Cuba' }, { lat: 25, where: 'over Riyadh, Saudi Arabia' },
-    { lat: 36, where: 'over Tokyo' }, { lat: 38, where: 'over Kansas' }, { lat: 40, where: 'over Madrid, Spain' }, { lat: 46, where: 'over central France' },
-    { lat: 47, where: 'over Montana' }, { lat: 50, where: 'over Germany' }, { lat: 53, where: 'over Ireland' }, { lat: 56, where: 'over Denmark' },
-    { lat: 69, where: 'over northern Norway' }, { lat: 71, where: 'over Utqiaġvik (Barrow), Alaska' }, { lat: 72, where: 'over the Siberian coast' }, { lat: 78, where: 'over Svalbard' },
-    { lat: -12, where: 'over Lima, Peru' }, { lat: -16, where: 'over Brasília, Brazil' }, { lat: -18, where: 'from a ship near Fiji' }, { lat: -19, where: 'over Madagascar' },
-    { lat: -23, where: 'over the Namib Desert' }, { lat: -24, where: 'over the Atacama Desert' }, { lat: -24, where: 'over central Australia' }, { lat: -40, where: 'over Valdivia, Chile' },
-    { lat: -42, where: 'over Tasmania' }, { lat: -48, where: 'over Patagonia' }, { lat: -52, where: 'over the Falkland Islands' }, { lat: -65, where: 'over the Antarctic Peninsula' },
-    { lat: -77, where: 'over the Ross Sea, Antarctica' }, { lat: 5, where: 'over the Gulf of Guinea' }, { lat: -8, where: 'from a ship in the Indian Ocean' }, { lat: 12, where: 'from a ship in the Arabian Sea' }
+    { lat: -3, where: 'over Manaus, in the Amazon rainforest', kind: 'itcz' }, { lat: 0, where: 'over the Congo Basin', kind: 'itcz' },
+    { lat: 1, where: 'over Singapore', kind: 'itcz' }, { lat: -1, where: 'over the rainforest of Borneo', kind: 'itcz' },
+    { lat: 4, where: 'over the Gulf of Guinea', kind: 'itcz' }, { lat: -6, where: 'over Jakarta, Indonesia', kind: 'itcz' },
+    { lat: 23, where: 'over the Sahara in southern Algeria', kind: 'desert' }, { lat: 25, where: 'over Egypt’s Western Desert', kind: 'desert' },
+    { lat: 24, where: 'over Riyadh, Saudi Arabia', kind: 'desert' }, { lat: 21, where: 'over the Empty Quarter of Arabia', kind: 'desert' },
+    { lat: -23, where: 'over the Namib Desert', kind: 'desert' }, { lat: -24, where: 'over the Atacama Desert', kind: 'desert' },
+    { lat: -24, where: 'over central Australia', kind: 'desert' }, { lat: -24, where: 'over the Kalahari, Botswana', kind: 'desert' },
+    { lat: 60, where: 'over Bergen, Norway', kind: 'front' }, { lat: 58, where: 'over Juneau, in southeast Alaska', kind: 'front' },
+    { lat: 59, where: 'from a ship in the Gulf of Alaska', kind: 'front' }, { lat: -59, where: 'from a ship in the Drake Passage', kind: 'front' },
+    { lat: 80, where: 'over northern Greenland', kind: 'polar', wind: false }, { lat: -80, where: 'over the Antarctic ice sheet', kind: 'polar', wind: false },
+    { lat: -78, where: 'over McMurdo Station, Antarctica', kind: 'polar', wind: false },
+    { lat: 15, where: 'from a ship in the Caribbean Sea', kind: '' }, { lat: -15, where: 'from a ship in the South Pacific', kind: '' },
+    { lat: 21, where: 'over Hawaii', kind: '' }, { lat: 22, where: 'over Cuba', kind: '' }, { lat: 18, where: 'over Puerto Rico', kind: '' },
+    { lat: 20, where: 'over the Yucatán Peninsula', kind: '' }, { lat: 10, where: 'over Costa Rica', kind: '' }, { lat: 9, where: 'over Panama', kind: '' },
+    { lat: -18, where: 'from a ship near Fiji', kind: '' }, { lat: -19, where: 'over eastern Madagascar', kind: '' }, { lat: -8, where: 'from a ship in the Indian Ocean', kind: '' },
+    { lat: -16, where: 'over Brasília, Brazil', kind: '' }, { lat: 13, where: 'from a ship in the tropical Atlantic', kind: '' },
+    { lat: 45, where: 'over the Oregon coast', kind: '' }, { lat: -45, where: 'from a ship in the Southern Ocean', kind: '' },
+    { lat: 40, where: 'from a ship in the North Pacific', kind: '' }, { lat: 42, where: 'from a ship in the North Atlantic', kind: '' },
+    { lat: 46, where: 'over central France', kind: '' }, { lat: 47, where: 'over Montana', kind: '' }, { lat: 50, where: 'over Germany', kind: '' },
+    { lat: 53, where: 'over Ireland', kind: '' }, { lat: 56, where: 'over Denmark', kind: '' }, { lat: -40, where: 'over Valdivia, Chile', kind: '' },
+    { lat: -42, where: 'over Tasmania', kind: '' }, { lat: -48, where: 'over Patagonia', kind: '' }, { lat: -52, where: 'over the Falkland Islands', kind: '' },
+    { lat: -44, where: 'over the west coast of New Zealand’s South Island', kind: '' },
+    { lat: 71, where: 'over Utqiaġvik (Barrow), Alaska', kind: '' }, { lat: 72, where: 'from a ship in the Beaufort Sea', kind: '' },
+    { lat: -68, where: 'from a ship off the coast of East Antarctica', kind: '' }
   ];
+  var FROM = { NE: 'northeast', SE: 'southeast', SW: 'southwest', NW: 'northwest' };
   function genCells(r, c){
-    var B = r.pick(BANDS), lat = B.lat, b = band(lat), v = verticalAt(lat), N = lat >= 0, A = Math.abs(lat);
-    var steps = [];
+    var B = r.pick(BANDS), lat = B.lat, b = band(lat), N = lat >= 0, A = Math.abs(lat), k = B.kind;
+    var v = k === 'itcz' || k === 'front' ? 'rise' : k === 'desert' || k === 'polar' ? 'sink' : '';
+    var steps = [], hemi = N ? 'Northern' : 'Southern';
     if(v){
       steps.push(choice('air', 'At about ' + latText(lat) + ', what does the air do?', v === 'rise' ? [
-        ['It rises: surface winds meet and warm, moist air is pushed up', A < 10 ? 'Near the equator the strongest sunlight heats the air, and the trade winds of both hemispheres meet, so air rises.' : 'Near 60° the cold polar easterlies meet the milder westerlies, and the warmer air is pushed up.'],
-        ['It sinks: cool, dry air comes down from high up', 'Air sinks near 30° and at the poles, not here.'],
+        ['It rises: surface winds meet and warm, moist air is pushed up', k === 'itcz' ? 'Near the equator the strongest sunlight heats the air, and the trade winds of both hemispheres meet, so air rises.' : 'Near 60° the cold polar easterlies meet the milder westerlies, and the warmer air is pushed up.'],
+        ['It sinks: cool, dry air comes down from high up', 'Air sinks near 30° and over the poles, not here.'],
         ['It stays still, so there is no weather', 'Air is always moving in the circulation cells.']
       ] : [
-        ['It sinks: air that lost its water higher up comes down and warms', A > 80 ? 'Cold, dense air sinks over the poles.' : 'Air that rose at the equator and rained out flows poleward aloft and sinks near 30°.'],
+        ['It sinks: air that lost its water higher up comes down and warms', k === 'polar' ? 'Cold, dense air sinks over the poles.' : 'Air that rose at the equator and rained out flows poleward high up and sinks near 30°.'],
         ['It rises: surface winds meet and push air up', 'Air rises near the equator and near 60°, not here.'],
         ['It stays still, so there is no weather', 'Air is always moving in the circulation cells.']
       ], '1.B'));
       steps.push(choice('climate', 'So the climate here is mostly', v === 'rise' ? [
-        ['Wet: rising air cools, and its water vapor condenses into clouds and rain', 'Cooling air holds less water vapor, so it rains.'],
+        ['Wet: rising air cools, and its water vapor condenses into clouds and rain', k === 'itcz' ? 'Cooling air holds less water vapor, so it rains: the equator’s rainforests.' : 'Cooling air holds less water vapor, so it rains: the stormy, wet belt near 60°.'],
         ['Dry: rising air warms and holds more water', 'Rising air expands and cools; it does not warm.'],
         ['Dry: the wind blows the clouds away', 'Rising air makes clouds here; that is why these belts are wet.']
+      ] : k === 'polar' ? [
+        ['Dry: a cold desert, where sinking, very cold air holds almost no water vapor', 'The poles get little snow each year; they are deserts even though they are icy.'],
+        ['Wet: the ice is made of water, so it must snow a lot', 'The ice built up over many thousands of years from small amounts of snow.'],
+        ['Wet: rising air brings heavy snow', 'Air sinks over the poles; it does not rise.']
       ] : [
-        ['Dry: sinking air is compressed and warms, so clouds evaporate', 'That is why most large deserts sit near 30°N and 30°S, and why the poles are cold deserts.'],
+        ['Dry: sinking air is compressed and warms, so clouds evaporate', 'That is why most large hot deserts sit near 30°N and 30°S.'],
         ['Wet: sinking air brings rain down', 'Rain needs rising, cooling air. Sinking air warms and dries.'],
         ['Wet: the ocean is close by', 'Nearby water helps only where air rises and cools.']
       ], '1.C'));
     }
-    var wrongWind = b.cell === 'Ferrel' ? (N ? 'Northeast trade winds' : 'Southeast trade winds') : 'Westerlies';
-    steps.push(choice('wind', 'Which surface wind blows at about ' + latText(lat) + '?', [
-      [b.wind + ', from the ' + ({ NE: 'northeast', SE: 'southeast', SW: 'southwest', NW: 'northwest' })[b.from], b.cell === 'Hadley' ? 'Surface air flows back toward the equator and is turned to the ' + (N ? 'right' : 'left') + ' by Earth’s rotation, so it comes from the ' + (N ? 'northeast' : 'southeast') + '.' : b.cell === 'Ferrel' ? 'Surface air flows toward the pole and is turned to the ' + (N ? 'right' : 'left') + ', so it comes from the west.' : 'Cold air flows away from the pole and is turned to the ' + (N ? 'right' : 'left') + ', so it comes from the east.'],
-      [wrongWind, wrongWind + ' blow ' + (b.cell === 'Ferrel' ? 'between the equator and 30°' : 'between 30° and 60°') + '.'],
-      [b.cell === 'Hadley' ? (N ? 'Northwest' : 'Southwest') + ' winds, turned left by Earth’s rotation' : 'Winds from due ' + (b.toEq ? (N ? 'north' : 'south') : (N ? 'south' : 'north')) + ', not turned at all', b.cell === 'Hadley' ? 'Earth’s rotation turns winds to the right in the Northern Hemisphere and to the left in the Southern (the Coriolis effect).' : 'Earth’s rotation turns moving air (the Coriolis effect), so the winds blow at an angle.']
+    if(k === 'itcz') steps.push(choice('meet', 'Which surface winds meet here?', [
+      ['The northeast and southeast trade winds', 'The trade winds of both hemispheres flow toward the equator and meet (the intertropical convergence zone), so the air is pushed up.'],
+      ['The westerlies and the polar easterlies', 'Those meet near 60°.'],
+      ['The westerlies and the trade winds', 'Those flow apart near 30°, where air sinks.']
     ], '2.B'));
-    steps.push(choice('cell', 'Which circulation cell is this latitude in?', [
+    if(k === 'front') steps.push(choice('meet', 'Which surface winds meet here?', [
+      ['The polar easterlies and the westerlies', 'Cold air from the pole meets milder air flowing poleward from 30°, and the milder air is pushed up (the polar front).'],
+      ['The northeast and southeast trade winds', 'Those meet near the equator.'],
+      ['The westerlies and the trade winds', 'Those flow apart near 30°, where air sinks.']
+    ], '2.B'));
+    if(k === 'desert') steps.push(choice('split', 'The sinking air reaches the ground and spreads out. Where does it go?', [
+      ['Part flows toward the equator as the trade winds, part toward the pole as the westerlies', 'Air that sinks near 30° spreads both ways along the surface, feeding the Hadley and Ferrel cells.'],
+      ['All of it flows toward the pole as the polar easterlies', 'The polar easterlies start from the pole, not from 30°.'],
+      ['It rises again at once on the same spot', 'Sinking air spreads out along the surface; it rises again only where winds meet, near 0° and 60°.']
+    ], '2.B'));
+    if(k !== 'front' && B.wind !== false && k !== 'itcz' && k !== 'desert'){
+      var wrongWind = b.cell === 'Ferrel' ? (N ? 'Northeast trade winds' : 'Southeast trade winds') : 'Westerlies';
+      steps.push(choice('wind', 'Which surface wind blows at about ' + latText(lat) + '?', [
+        [b.wind + ', from the ' + FROM[b.from], b.cell === 'Hadley' ? 'Surface air flows back toward the equator and is turned to the ' + (N ? 'right' : 'left') + ' by Earth’s rotation, so it comes from the ' + (N ? 'northeast' : 'southeast') + '.' : b.cell === 'Ferrel' ? 'Surface air flows toward the pole and is turned to the ' + (N ? 'right' : 'left') + ', so it comes from the west.' : 'Cold air flows away from the pole and is turned to the ' + (N ? 'right' : 'left') + ', so it comes from the east.'],
+        [wrongWind, wrongWind + ' blow ' + (b.cell === 'Ferrel' ? 'between the equator and 30°' : 'between 30° and 60°') + '.'],
+        [b.cell === 'Hadley' ? (N ? 'Northwest' : 'Southwest') + ' winds, turned left by Earth’s rotation' : 'Winds from due ' + (b.toEq ? (N ? 'north' : 'south') : (N ? 'south' : 'north')) + ', not turned at all', b.cell === 'Hadley' ? 'Earth’s rotation turns winds to the right in the Northern Hemisphere and to the left in the Southern (the Coriolis effect).' : 'Earth’s rotation turns moving air (the Coriolis effect), so the winds blow at an angle.']
+      ], '2.B'));
+    }
+    if(!k){
+      // which way the surface air of this cell moves (tools v2 depth, review S13)
+      var toEq = b.toEq;
+      steps.push(choice('flow', 'Along the ground here, which way does the air of the ' + b.cell + ' cell flow?', [
+        [toEq ? 'Toward the equator' : 'Toward the pole', b.cell === 'Hadley' ? 'Air sinks near 30° and flows back to the equator along the surface.' : b.cell === 'Ferrel' ? 'Air sinks near 30° and flows toward 60° along the surface.' : 'Cold air sinks over the pole and flows out toward 60° along the surface.'],
+        [toEq ? 'Toward the pole' : 'Toward the equator', b.cell === 'Ferrel' ? 'In the Ferrel cell the surface air flows from 30° toward 60°.' : 'In the ' + b.cell + ' cell the surface air flows toward the equator.'],
+        ['Straight up, all the time', 'Air rises only near 0° and 60°; elsewhere it flows along the ground.']
+      ], '2.B'));
+    }
+    if(k !== 'front') steps.push(choice('cell', 'Which circulation cell is this latitude in?', [
       [b.cell + ' cell', b.cell === 'Hadley' ? 'The Hadley cell runs from the equator to about 30°.' : b.cell === 'Ferrel' ? 'The Ferrel cell runs from about 30° to 60°.' : 'The polar cell runs from about 60° to the pole.'],
       [(b.cell === 'Hadley' ? 'Ferrel' : 'Hadley') + ' cell', (b.cell === 'Hadley' ? 'The Ferrel cell runs from 30° to 60°.' : 'The Hadley cell runs from the equator to 30°.')],
       [(b.cell === 'Polar' ? 'Ferrel' : 'Polar') + ' cell', (b.cell === 'Polar' ? 'The Ferrel cell runs from 30° to 60°.' : 'The polar cell runs from 60° to the pole.')]
     ], '2.A'));
+    if(!k && r() < 0.6){
+      // which belts are wet or dry, asked of the whole hemisphere (tools v2 depth, review S13)
+      var wet = r() < 0.5;
+      steps.push(choice('belt', 'In the ' + hemi + ' Hemisphere, which latitudes are mostly ' + (wet ? 'wet, because air rises there' : 'dry, because air sinks there') + '?', wet ? [
+        ['About 0° and about 60°', 'Surface winds meet and push air up at the equator and near 60°: rainforests and stormy belts.'],
+        ['About 30° and the pole', 'Air sinks there, which makes deserts.'],
+        ['About 15° and about 45°', 'Those latitudes sit in the middle of a cell, where air flows along the ground.']
+      ] : [
+        ['About 30° and the pole', 'Air sinks near 30° (the hot desert belts) and over the pole (a cold desert).'],
+        ['About 0° and about 60°', 'Air rises there, which makes rain.'],
+        ['About 15° and about 45°', 'Those latitudes sit in the middle of a cell, where air flows along the ground.']
+      ], '1.C'));
+    }
+    var sol = [k === 'front' ? latText(lat) + ' is near 60°, where the Ferrel and polar cells meet.' : latText(lat) + ' is in the ' + b.cell + ' cell.',
+      v ? 'Air ' + (v === 'rise' ? 'rises here, cools and drops its water: a wet belt.' : k === 'polar' ? 'sinks here: a cold, dry polar desert.' : 'sinks here, warms and dries: a desert belt.') : 'Air moves along the surface here, between the rising and sinking edges of the cell.'];
+    if(k === 'itcz') sol.push('The northeast and southeast trade winds meet here.');
+    else if(k === 'front') sol.push('The polar easterlies meet the westerlies here.');
+    else if(k === 'desert') sol.push('The sinking air spreads out as the trade winds (toward the equator) and the westerlies (toward the pole).');
+    else sol.push('Surface wind: ' + b.wind.toLowerCase() + ' (named for where they come from), bent by Earth’s rotation.');
     return { ctx: c.id, topic: c.topic, type: 'cells', text: '<p>A weather balloon is launched ' + B.where + ' (about ' + latText(lat) + ').</p>', steps: steps,
-      solution: [latText(lat) + ' is in the ' + b.cell + ' cell.', v ? 'Air ' + (v === 'rise' ? 'rises here, cools and drops its water: a wet belt.' : 'sinks here, warms and dries: a dry belt.') : 'Air moves along the surface here, between the rising and sinking edges of the cell.', 'Surface wind: ' + b.wind.toLowerCase() + ' (named for where they come from), bent by Earth’s rotation.'],
-      given: { lat: lat, cell: b.cell, vertical: v, wind: b.wind }, figure: { kind: 'cells', lat: lat } };
+      solution: sol, given: { lat: lat, cell: b.cell, vertical: v, kind: k, wind: b.wind, where: B.where }, figure: { kind: 'cells', lat: lat } };
   }
 
   function genShadow(r, c){
@@ -286,7 +381,7 @@
           { expr: n1(T0) + ' - 10 * ' + n1(H), why: 'Above the cloud base the air cools only about 6 °C per km: condensing water releases heat.' },
           { expr: n1(T0) + ' - 6 * ' + n1(H), why: 'Below the cloud base the air is dry and cools 10 °C per km. Use 6 °C per km only inside the cloud.' }] }) }),
       step('top', 'The temperature at the summit, with its unit.', { kind: 'unit', practice: '6.C', cell: M.unitCell(top, '°C', { units: ['C', 'degrees C', 'degrees Celsius', 'celsius', 'deg C'] }) }),
-      step('setup2', 'The air then sinks to sea level on the ' + ({ west: 'east', east: 'west', south: 'north', north: 'south' })[nm.wet] + ' side. Write the setup for its temperature there.', { kind: 'setup', practice: '6.B', hint: 'Sinking air is dry: it warms 10 °C per km all the way down.',
+      step('setup2', 'The air then sinks all the way back down, to sea level, on the ' + ({ west: 'east', east: 'west', south: 'north', north: 'south' })[nm.wet] + ' side. Write the setup for its temperature there.', { kind: 'setup', practice: '6.B', hint: 'Sinking air is dry: it warms 10 °C per km all the way down.',
         cell: M.setupCell(s2, { mustUse: [n1(H)], mistakes: [{ expr: n1(top) + ' + 6 * ' + n1(H), why: 'The air lost its water as rain on the way up, so it sinks as dry air and warms 10 °C per km.' }] }) }),
       step('lee', 'The temperature at sea level on the far side, with its unit.', { kind: 'unit', practice: '6.C', cell: M.unitCell(lee, '°C', { units: ['C', 'degrees C', 'degrees Celsius', 'celsius', 'deg C'], mistakes: [{ value: T0, why: 'The air does not return to its starting temperature: it lost water (and gained heat) in the cloud.' }] }) }),
       choice('desert', 'Why is ' + nm.dry + ' a desert?', [
@@ -345,8 +440,8 @@
   var TYPES = ['sun', 'seasons', 'cells', 'shadow', 'enso'];
   M.register('earthClimate', {
     TYPES: TYPES, TILT: TILT, S0: S0, MONTHS: MONTHS, MDAY: MDAY, DRY: DRY, WET: WET, PLACES: PL,
-    declination: declination, noonAngle: noonAngle, dayLength: dayLength, insolation: insolation, dateOf: dateOf, latText: latText,
-    band: band, verticalAt: verticalAt, dewPoint: dewPoint, relHum: relHum, rainShadow: rainShadow, enso: enso,
+    declination: declination, EQ_DAYS: [79, 172, 265, 355], noonAngle: noonAngle, dayLength: dayLength, insolation: insolation, dateOf: dateOf, latText: latText,
+    band: band, verticalAt: verticalAt, BANDS: BANDS, dewPoint: dewPoint, relHum: relHum, rainShadow: rainShadow, parcelTrip: parcelTrip, parcelTemp: parcelTemp, enso: enso,
     generate: function(r, c, type){
       var t = type || r.pick((c && c.types) || TYPES);
       if(!GEN[t]) throw new Error('earth-climate: unknown problem type ' + t);

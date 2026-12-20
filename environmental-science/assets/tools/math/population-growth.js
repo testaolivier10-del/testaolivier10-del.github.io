@@ -247,8 +247,8 @@
     var table = null;
     if(c.pool){ var pk = c.pool[Math.floor(r() * c.pool.length)]; c = { id: c.id, topic: c.topic, curve: c.curve, species: pk.species, lead: pk.lead, why: pk.why }; if(r() < 0.5) table = lifeTable(r, c.curve); }
     var type = c.curve, info = CURVE_INFO[type], sp = c.species, others = ['I', 'II', 'III'].filter(function(x){ return x !== type; });
-    var text = table ? '<p>A field team followed 1,000 newborn ' + sp + ' and counted how many were still alive at each age (age as a share of the longest life span).</p>' +
-      '<table class="bt-table pg-ltab"><caption>Survivors of 1,000 newborn ' + sp + '</caption><tr><th scope="row">Age</th>' + table.ages.map(function(a){ return '<td>' + a + '%</td>'; }).join('') + '</tr><tr><th scope="row">Alive</th>' + table.n.map(function(v){ return '<td>' + nf(v) + '</td>'; }).join('') + '</tr></table>'
+    var text = table ? '<p>Suppose a field team followed 1,000 newborn ' + sp + ' and counted how many were still alive at each age (age as a share of the longest life span). The numbers follow the textbook curve, not a real study.</p>' +
+      '<table class="bt-table pg-ltab"><caption>Survivors of 1,000 newborn ' + sp + ' (invented data for practice)</caption><tr><th scope="row">Age</th>' + table.ages.map(function(a){ return '<td>' + a + '%</td>'; }).join('') + '</tr><tr><th scope="row">Alive</th>' + table.n.map(function(v){ return '<td>' + nf(v) + '</td>'; }).join('') + '</tr></table>'
       : '<p>' + c.lead + '</p><p>The graph shows the three survivorship curves (survivors out of 1,000, on a log scale, against age as a share of the longest life span).</p>';
     var steps = [
       choice('curve', 'Which curve fits ' + sp + '?', [

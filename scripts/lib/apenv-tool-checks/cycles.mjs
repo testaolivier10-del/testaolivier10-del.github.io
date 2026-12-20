@@ -74,8 +74,12 @@ export function recheck(p, c, w, errs) {
         if (qi && qi.gen === 'dir') {
           // recompute the direction from the model's own run
           const run = Y.simulate(qi.cycle, [qi.change], qi.years), a0 = run.pools[0][qi.res], a1 = run.pools[qi.years][qi.res], f = (a1 - a0) / a0;
-          const ex = f > 0.03 ? 'It grows' : f < -0.03 ? 'It shrinks' : Math.abs(f) < 0.005 ? 'It stays about the same' : null;
-          if (!ex || key(s) !== ex) errs.push(`${w}: direction step keyed "${key(s)}" for ${qi.change} on ${qi.res} (${f})`);
+          // and against the hand-checked table of real directions (review M3 to M5): only listed pairs, same way
+          const row = ((Y.DIR[qi.cycle] || {})[qi.change] || {})[qi.res], d = Y.dirOf(f);
+          const ex = ['It grows', 'It shrinks', 'It does not change'][d];
+          if (!row) errs.push(`${w}: direction asked for ${qi.change} on ${qi.res}, which the table leaves out`);
+          else if (['up', 'down', 'none'].indexOf(row[0]) !== d) errs.push(`${w}: the model moves ${qi.res} the wrong way under ${qi.change}`);
+          if (key(s) !== ex) errs.push(`${w}: direction step keyed "${key(s)}" for ${qi.change} on ${qi.res} (${f})`);
           return;
         }
         if (key(s) !== list[qi].options[0]) errs.push(`${w}: human step ${j + 1} key is not the table's answer`); });

@@ -48,13 +48,13 @@ and "Start a new atom" is there.
 ## Pool sizes (Test yourself depth, `scripts/test/apenv-tool-depth.test.mjs`, distinct in 1,200 seeds, per cycle)
 | Kind | Carbon | Nitrogen | Phosphorus | Water | How (tools v2 additions) |
 |---|---|---|---|---|---|
-| Name the process | 35 | 34 | 30 | 38 | scenes: 3 or 4 situations per process ("A deer breathes out CO₂...") beside the old "moves from A to B" |
+| Name the process | 45 | 42 | 36 | 45 | scenes: 4 to 6 situations per process ("A deer breathes out CO₂...") beside the old "moves from A to B"; no option that is also right (review M6) |
 | Reservoirs | 756 | 30 | 30 | 392 | which holds more (from the model's amounts), sink or source with numbers (carbon), 12 more fact questions |
-| Human changes | 242 | 168 | 96 | 133 | which way a reservoir goes after 20 to 50 years of a change, from the model's run (only clear changes) |
+| Human changes | 188 | 162 | 82 | 118 | which way a reservoir goes after 20 to 50 years of a change: only the pairs in the hand-checked table `DIR`, keyed from the model's run (review M3 to M5) |
 | Residence time | 102 | | | 210 | ranges written out; ocean water and soil carbon added |
 | Carbon budget | 732 | | | | unchanged |
 | Nitrogen in order | | 72 | | | the "who" step asks about any of the four, a new "form" step (the form after a process) |
-Floors in the test: process 30 (phosphorus 25), reservoir 100 (carbon, water) and 30 (nitrogen, phosphorus), human 40,
+Floors in the test: process 40 (phosphorus 33), reservoir 100 (carbon, water) and 30 (nitrogen, phosphorus), human 40,
 residence 60 / 100, budget 200, nitrogen 40. Old contexts and step keys are unchanged; the nitrogen problem gains a
 `form` step (record id `cycles:nitrogen-order:form`); the validator (`scripts/lib/apenv-tool-checks/cycles.mjs`)
 rechecks every new key.
@@ -76,7 +76,9 @@ rechecks every new key.
 ## Weak spots
 - On a 360 phone the quiet network lines cross a lot (water and nitrogen); the bold choices stay readable.
 - The fossil fuel card empties in about 98 years of burning at 9.5 GtC a year (the model's stock is reserves).
-- Process naming pools are at the low end of "dozens" (30 to 38): processes are a fixed set; the scenes vary them.
+- Process naming pools are at the low end of "dozens" (36 to 45): processes are a fixed set; the scenes vary them.
+- Before year 12, warming's extra rain on land briefly lowers the model ocean, although melting adds to it; the direction
+  questions ask 20 to 50 years only, where the model and the table agree (tested from year 15 to 60).
 
 ## Checks (builder, 2026-12-19)
 - Sweep `scripts/tools-v2/apenv-cycles-sweep.mjs` (runner `apenv-lean-sweep-lib.mjs`), all ten widths, light and dark, one
@@ -87,3 +89,35 @@ rechecks every new key.
 - Reduced motion: every run ends at once with a cross fade. `node --test scripts/test/apenv-*.test.mjs` 190 pass
   (new `apenv-tool-depth.test.mjs`), `check-apenv-content`, `build-apenv --check`, `check-site`, `check-weight`
   pass; `check-tool-use` with a local copy of its list reports frame v2.
+
+## Review fixes (2026-12-20)
+Independent review `docs/tools-v2-reviews/apenv-lean1-review-2026-12-20.md` (BLOCK, 10 must, 20 should). Cycles' part:
+- M3 to M5, human change directions. `DIR` in `math/cycles.js` is a hand-checked table of the real direction of each
+  reservoir under each change, with a true why. `dirQ` asks only those pairs and keys from the model's run; options are
+  "It grows", "It shrinks", "It does not change" ("about the same" is gone). A change under 1% of a reservoir's size
+  is still keyed grows or shrinks, with "by only 0.3%: ... small next to its 38,000 GtC". Left out: waterlogging and
+  ammonium (turns with the years), forest clearing or planting and soil, ocean under pumping, paving or planting, warming
+  and the air (the model's 0.25% is far below real vapor gains), soil and lakes under warming. Sewage is now a `source`
+  flow (phosphate from outside the landscape): it adds to the water and no longer drains land life and soil. The "?"
+  list of other changes shows only table pairs. Validator and `apenv-tool-lean1-review.test.mjs` check every pair against
+  a second hand table and the model at every year from 15 to 60.
+- M6, two right answers. `CLOSE` pairs are never offered for each other, as names or as agents: lightning and fixation,
+  the two denitrifications, decomposition and respiration, sedimentation and burial, evaporation and
+  evapotranspiration, the two precipitations, runoff and river flow, infiltration and groundwater flow, weathering and
+  runoff (agents), photosynthesis and respiration (agents); "Death and waste" and its agent "Organisms" never appear.
+  The puddle scene is gone; two scenes reworded so no option's own word is in them (the test checks every scene against
+  every option it can meet).
+- M7, the water table: flat at rest, the cone deepens with the years (`waterTableDip`, a quadratic's control point at
+  twice the dip below the table).
+- S3: "about 930 GtC" everywhere; the card is "Fossil fuel reserves". S4: comparisons read "About 38,000 GtC is in the
+  ocean...", "about 7,400 times as much", billions with commas. S5: amounts at whole years, as the year label.
+- S6: at 390x844 the phone scene height counts the space above it (440 to 640 px), so the time bar and the cause line
+  of a run end at 822 px on the first screen; the actor's sign moves beside the actor if a card comes down to it, and is
+  drawn above the process lines.
+- S2: decomposition is no longer offered "Respiration", sedimentation no longer "Burial". S15: on a phone the budget
+  ledger sits in a band under the figure. S17: full tab names on a phone (numbers hidden under 480 px).
+- Depth: 15 more scenes; process floors 40 (phosphorus 33).
+
+Checks (2026-12-20): `node --test scripts/test/apenv-*.test.mjs` all pass (new `apenv-tool-lean1-review.test.mjs`),
+`check-apenv-content`, `build-apenv --check`, `check-site`, `check-weight`, `check-legibility` on the three pages
+(0 findings); sweep at 390 and 1440, light and dark: 60 states, 962 checks, 0 failures each.

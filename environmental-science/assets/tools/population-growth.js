@@ -96,7 +96,9 @@
         var tc = i > 0 ? i - 1 + (yMax - sim.n[i - 1]) / (sim.n[i] - sim.n[i - 1]) : 0;
         offAt = [x(tc), y(yMax)]; pt = offAt;
       }
-      if(!cur || cur.ph !== phz){ if(cur) cur.pts.push(pt); cur = { ph: phz, pts: [pt], i0: i }; runs.push(cur); }
+      // each segment takes the colour of the year it ends at, so the curve up to year i is in the phase the cause
+      // line names for year i (review S18, 2026-12-20)
+      if(!cur || cur.ph !== phz){ var last = cur ? cur.pts[cur.pts.length - 1] : null; cur = { ph: phz, pts: last ? [last, pt] : [pt], i0: i }; runs.push(cur); }
       else cur.pts.push(pt);
       if(offAt) break;
     }
@@ -259,10 +261,10 @@
     var st = S0, LS = null, G = null, lastW = 0, lastH = 0, tour = null, raf = 0;
     try{ var q = new URLSearchParams(location.search).get('ch'); if(q === 'survivorship' || q === 'rk' || q === 'growth') st.tab = q; }catch(e){}
     var stage = document.createElement('div'); stage.className = 'pgv';
-    var tabs = K.tabs({ label: 'Population growth', value: st.tab, big: true, items: [{ value: 'growth', label: 'Growth' }, { value: 'survivorship', label: 'Survivorship', short: 'Survival' }, { value: 'rk', label: 'r and K' }],
+    var tabs = K.tabs({ label: 'Population growth', value: st.tab, big: true, items: [{ value: 'growth', label: 'Growth' }, { value: 'survivorship', label: 'Survivorship' }, { value: 'rk', label: 'r and K' }],
       onChange: function(v){ hideCue(true); setTab(v); } });
     stage.appendChild(tabs.el);
-    var PURPOSE = { growth: 'How a population grows toward what its habitat can hold', survivorship: 'When in life each species loses its young', rk: 'Who bounces back after a disaster, and how fast' };
+    var PURPOSE = { growth: 'How a population grows toward what its habitat can hold', survivorship: 'When in life each species tends to die', rk: 'Who bounces back after a disaster, and how fast' };
     var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
     stage.appendChild(head.el);
     var sceneBox = document.createElement('div'); sceneBox.className = 'pgv-scene';
@@ -507,7 +509,8 @@
       // the count and the scale, top left of the island
       var I = G.isl, top = [];
       top.push(pill(I.x + 12, I.y + 22, 'Year ' + yi + ': ' + big(N) + ' deer', 'pgv-count', G.f.pill, 'start'));
-      top.push(T_(I.x + 14, I.y + 50, '1 deer drawn = ' + grp(sc), 'pgv-scale', 'start', G.f.small));
+      // a herd smaller than one drawn deer says so, instead of an empty meadow without a word (review S20)
+      top.push(T_(I.x + 14, I.y + 50, fit < 1 && N > 0 ? 'Too few to draw: 1 deer drawn = ' + grp(sc) : '1 deer drawn = ' + grp(sc), 'pgv-scale', 'start', G.f.small));
       var cap = gTop.querySelector('.pgv-cap'); if(!cap){ cap = mk('g', 'pgv-cap'); gTop.insertBefore(cap, gh); }
       cap.innerHTML = top.join('');
       // the graph

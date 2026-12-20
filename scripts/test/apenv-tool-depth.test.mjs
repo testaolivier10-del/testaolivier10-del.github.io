@@ -25,7 +25,7 @@ function pool(slug, type, keyOf, seeds = 1200, only) {
 test('cycles: every kind has its pool, per cycle', () => {
   const g = p => JSON.stringify(p.givens);
   const floors = [
-    ['process', p => p.givens.process + '|' + p.givens.scene, { carbon: 30, nitrogen: 30, phosphorus: 25, water: 30 }],
+    ['process', p => p.givens.process + '|' + p.givens.scene, { carbon: 40, nitrogen: 40, phosphorus: 33, water: 40 }],
     ['reservoir', g, { carbon: 100, nitrogen: 30, phosphorus: 30, water: 100 }],
     ['human', g, { carbon: 40, nitrogen: 40, phosphorus: 40, water: 40 }],
     ['residence', g, { carbon: 60, water: 100 }],
@@ -43,7 +43,8 @@ test('earth and climate: every kind has its pool', () => {
   const floors = {
     sun: [p => p.given.place + '|' + p.given.decl, 150],
     seasons: [p => p.given.place + '|' + p.given.month, 150],
-    cells: [p => plain(p.text), 45],
+    // the place and which questions it asks (review S13: forms that depend on the place's kind, and the wet or dry belt)
+    cells: [p => plain(p.text) + '|' + p.steps.map(s => s.key + ':' + s.options[s.correct]).sort().join('|'), 100],
     shadow: [p => plain(p.text), 150],
     enso: [p => plain(p.text), 150]
   };
@@ -61,7 +62,8 @@ test('population growth: every kind has its pool', () => {
     logistic: [p => JSON.stringify(p.figure), 100],
     phase: [p => JSON.stringify(p.figure), 40],
     survivorship: [p => p.given.species + '|' + JSON.stringify(p.given.table), 300],
-    rk: [p => p.given.name + '|' + [...p.given.traits].join('/'), 300]
+    // review M10 (2026-12-20): the traits counted as a set, sorted, never by the order they are shown in
+    rk: [p => p.given.name + '|' + [...p.given.traits].map(t => JSON.stringify(t)).sort().join('/'), 100]
   };
   for (const [type, [key, floor]] of Object.entries(floors)) {
     const n = pool('population-growth', type, key);

@@ -45,7 +45,7 @@
         { id: 'atm', name: 'Atmosphere', what: 'CO₂ gas', amount: 870, at: [0.5, 0.1] },
         { id: 'plants', name: 'Land plants', what: 'sugars, wood', amount: 450, at: [0.17, 0.3] },
         { id: 'soil', name: 'Soil', what: 'dead matter, humus', amount: 1700, at: [0.2, 0.64] },
-        { id: 'fossil', name: 'Fossil fuels', what: 'coal, oil, gas', amount: 930, at: [0.36, 0.9] },
+        { id: 'fossil', name: 'Fossil fuel reserves', what: 'coal, oil, gas', amount: 930, at: [0.36, 0.9] },
         { id: 'ocean', name: 'Ocean', what: 'dissolved CO₂, carbonate', amount: 38000, at: [0.81, 0.62] },
         { id: 'rock', name: 'Sedimentary rock', what: 'limestone', amount: 60000000, at: [0.8, 0.9], approx: true }
       ],
@@ -114,7 +114,9 @@
         { id: 'sediment', from: 'ocean', to: 'sed', name: 'Sedimentation', flux: 2, agent: 'Phosphate particles and shells', what: 'settle to the bottom of lakes and the ocean.' },
         { id: 'uplift', from: 'sed', to: 'rock', name: 'Geologic uplift', flux: 2, slow: true, agent: 'Plate tectonics', what: 'lift sea-floor sediments into new rock on land over millions of years.' },
         { id: 'mine', from: 'rock', to: 'soil', name: 'Mining for fertilizer', flux: 0, human: true, agent: 'Phosphate mines', what: 'dig up phosphate rock for fertilizer, moving phosphorus to fields far faster than weathering.' },
-        { id: 'sewage', from: 'org', to: 'ocean', name: 'Sewage and detergents', flux: 0, human: true, agent: 'Wastewater', what: 'carries phosphate from human and animal waste and some detergents into lakes and rivers.' }
+        // source: the phosphate comes in from outside this landscape (food grown elsewhere, detergents), so the
+        // model adds it to the water without taking it out of the land's living things (review M4, 2026-12-20)
+        { id: 'sewage', from: 'org', to: 'ocean', name: 'Sewage and detergents', flux: 0, human: true, source: true, agent: 'Wastewater', what: 'carries phosphate from human and animal waste and some detergents into lakes and rivers.' }
       ],
       changes: [
         { id: 'mine', name: 'Mine phosphate fertilizer', proc: 'mine', rate: 6, did: 'Spreading mined phosphate fertilizer' },
@@ -208,7 +210,7 @@
         var f = flows();
         Y.processes.forEach(function(p){
           var d = f[p.id] * dt;
-          if(!res(cy, p.from).fixed) pool[p.from] -= d;
+          if(!res(cy, p.from).fixed && !p.source) pool[p.from] -= d;
           if(!res(cy, p.to).fixed) pool[p.to] += d;
         });
       }
@@ -217,6 +219,9 @@
     out.flux = flows();
     return out;
   }
+  /* The picture's cone of depression at the pumped well, in px below the resting water table: 0 with no pumping,
+     deeper every year, never past room (review M7, 2026-12-20). */
+  function waterTableDip(years, room){ return Math.max(0, Math.min(room, (years || 0) * 0.3)); }
   function clone(o){ var c = {}; for(var k in o) c[k] = o[k]; return c; }
   function ppm(gtc){ return C().evaluate({ fn: 'div', args: [gtc, PPM] }); }
 
@@ -234,50 +239,65 @@
   /* Scenes for the process questions (tools v2 depth): what a student would see, without the process's name. */
   var SCEN = {
     carbon: {
-      photo: ['On a sunny morning the leaves of a cornfield take in CO₂ and build sugar.', 'Phytoplankton near the ocean surface turn dissolved CO₂ and sunlight into new cells.', 'A young oak adds a new ring of wood each year, using CO₂ from the air.', 'Seaweed in a kelp forest grows half a meter a day, building its body from CO₂.'],
-      resp: ['A deer breathes out CO₂ as it burns the sugars from the grass it ate.', 'At night a forest\'s trees give off CO₂ as their cells break down sugar for energy.', 'A runner\'s muscles break down glucose and the CO₂ leaves in her breath.', 'Roots in the soil release CO₂ as they use stored sugar to grow.'],
+      photo: ['On a sunny morning the leaves of a cornfield take in CO₂ and build sugar.', 'Phytoplankton near the ocean surface turn dissolved CO₂ and sunlight into new cells.', 'A young oak adds a new ring of wood each year, using CO₂ from the air.', 'Seaweed in a kelp forest grows half a meter a day, building its body from CO₂.', 'Grass in a meadow grows fast in spring, taking its carbon from the air.', 'Algae in a pond use sunlight to turn CO₂ and water into sugar.'],
+      resp: ['A deer breathes out CO₂ as it burns the sugars from the grass it ate.', 'At night a forest\'s trees give off CO₂ as their cells break down sugar for energy.', 'A runner\'s muscles break down glucose and the CO₂ leaves in her breath.', 'Roots in the soil release CO₂ as they use stored sugar to grow.', 'A hibernating bear still gives off CO₂ as its cells use stored fat for energy.', 'A cow breathes out CO₂ made as its cells use the energy in grass.'],
       death: ['In autumn a maple drops its leaves onto the forest floor.', 'A fallen tree trunk lies on the ground in a rainforest.', 'A field mouse dies and its body lies in the grass.', 'Pine needles pile up on the ground under the trees.'],
-      decomp: ['Fungi and bacteria break down a rotting log and release CO₂.', 'A compost pile warms up as microbes break down food scraps and give off CO₂.', 'Earthworms and microbes turn last year\'s leaf litter into humus, releasing CO₂.', 'Thawing permafrost lets microbes break down ancient plant matter, giving off CO₂.'],
-      uptake: ['Cold, windy seas at high latitudes dissolve CO₂ from the air into their surface water.', 'As the air\'s CO₂ rises, more of it dissolves into the surface of the ocean.', 'CO₂ from the air dissolves into the sea and forms carbonic acid.', 'Surface water near Antarctica absorbs CO₂ and then sinks, carrying the carbon deep.'],
-      release: ['Warm water upwelling along the equator gives off dissolved CO₂ to the air.', 'As tropical seawater warms, it holds less CO₂ and some escapes to the atmosphere.', 'Deep water rich in dissolved CO₂ rises to the surface and gives some of it back to the air.', 'A warm ocean surface degasses CO₂ into the air above it.'],
-      sediment: ['Shells of tiny plankton sink and pile up on the deep sea floor as chalky ooze.', 'Over millions of years, coral reef skeletons and shells are buried and harden into limestone.', 'The White Cliffs of Dover are made of the shells of countless plankton that settled on an ancient sea floor.', 'Clams and snails build calcium carbonate shells that end up buried in sea floor mud.'],
-      volcano: ['Mount Etna gives off CO₂ from deep inside the Earth even between eruptions.', 'Gas bubbling from vents near a volcano carries CO₂ from melted rock.', 'Where one plate sinks under another, buried limestone is heated and CO₂ escapes through volcanoes.', 'An erupting volcano sends CO₂ from rock deep underground into the air.']
+      decomp: ['Fungi and bacteria break down a rotting log and release CO₂.', 'A compost pile warms up as microbes break down food scraps and give off CO₂.', 'Earthworms and microbes turn last year\'s leaf litter into humus, releasing CO₂.', 'Thawing permafrost lets microbes break down ancient plant matter, giving off CO₂.', 'Bacteria in the soil slowly break down dead roots, giving off CO₂.', 'Fungi grow through a fallen apple and break it down, giving off CO₂.'],
+      uptake: ['Cold, windy seas at high latitudes dissolve CO₂ from the air into their surface water.', 'As the air\'s CO₂ rises, more of it dissolves into the surface of the ocean.', 'CO₂ from the air dissolves into the sea and forms carbonic acid.', 'Surface water near Antarctica absorbs CO₂ and then sinks, carrying the carbon deep.', 'In the North Atlantic, cold surface water takes up CO₂ from the air above it.'],
+      release: ['Warm water upwelling along the equator gives off dissolved CO₂ to the air.', 'As tropical seawater warms, it holds less CO₂ and some escapes to the atmosphere.', 'Deep water rich in dissolved CO₂ rises to the surface and gives some of it back to the air.', 'A warm ocean surface degasses CO₂ into the air above it.', 'Off the coast of Peru, deep water rises and gives off some of its dissolved CO₂ to the air.'],
+      sediment: ['Shells of tiny plankton sink and pile up on the deep sea floor as chalky ooze.', 'Over millions of years, coral reef skeletons and shells are buried and harden into limestone.', 'The White Cliffs of Dover are made of the shells of countless plankton that settled on an ancient sea floor.', 'Clams and snails build calcium carbonate shells that end up buried in sea floor mud.', 'Coral skeletons pile up for thousands of years on the sea floor and harden into rock.'],
+      volcano: ['Mount Etna gives off CO₂ from deep inside the Earth even between eruptions.', 'Gas bubbling from vents near a volcano carries CO₂ from melted rock.', 'Where one plate sinks under another, limestone is carried down and heated, and its CO₂ escapes through volcanoes.', 'An erupting volcano sends CO₂ from rock deep underground into the air.', 'Hot springs and vents in Yellowstone give off CO₂ from melted rock deep underground.']
     },
     nitrogen: {
-      fix: ['Bacteria in the root nodules of a soybean plant turn N₂ from the air into ammonia.', 'Cyanobacteria in a flooded rice paddy turn N₂ gas into ammonium.', 'Clover planted in a pasture adds usable nitrogen to the soil through bacteria on its roots.', 'Free-living soil bacteria turn N₂ gas into ammonium the plants nearby can use.'],
-      nitr: ['In well-aired soil, bacteria turn ammonium into nitrite, then into nitrate.', 'Ammonium from a cow pasture is turned into nitrate by soil bacteria within weeks.', 'Bacteria in an aquarium filter turn the fish\'s ammonia into nitrite and then nitrate.', 'Soil bacteria get energy by changing ammonium (NH₄⁺) into nitrate (NO₃⁻).'],
-      assim: ['Corn roots take up nitrate from the soil and build it into proteins.', 'A tomato plant uses nitrate from the soil to make the proteins and DNA of its new leaves.', 'Phytoplankton in a lake take up dissolved nitrate as they grow.', 'Wheat roots absorb ammonium and nitrate, and the nitrogen ends up in the grain\'s protein.'],
-      ammon: ['Decomposers break down a dead fish on a lake bottom and release ammonium.', 'Bacteria break down manure in a pasture, releasing ammonium into the soil.', 'Fungi decompose fallen leaves and give off ammonium.', 'Urine on a lawn is broken down by microbes into ammonium.'],
-      denit: ['In waterlogged, low-oxygen marsh mud, bacteria turn nitrate into N₂ gas.', 'Bacteria in a flooded field turn nitrate into N₂ and some N₂O, which escape to the air.', 'A wastewater plant\'s low-oxygen tank lets bacteria turn nitrate into nitrogen gas.', 'In a soggy wetland soil, bacteria use nitrate in place of oxygen and release N₂.'],
-      light: ['A thunderstorm\'s lightning splits N₂ in the air, and the nitrogen oxides rain down as nitrate.', 'The heat of a lightning bolt makes nitrogen and oxygen in the air combine.', 'Rain after a lightning storm carries a little nitrate down to the soil.'],
-      leach: ['Heavy rain washes nitrate out of a cornfield into a nearby stream.', 'Nitrate from fields in the Mississippi basin flows downriver to the Gulf of Mexico.', 'Irrigation water carries dissolved nitrate below the roots and into groundwater and streams.', 'After a storm, a creek next to a fertilized field has much more nitrate.']
+      fix: ['Bacteria in the root nodules of a soybean plant turn N₂ from the air into ammonia.', 'Cyanobacteria in a flooded rice paddy turn N₂ gas into ammonium.', 'Clover planted in a pasture adds usable nitrogen to the soil through bacteria on its roots.', 'Free-living soil bacteria turn N₂ gas into ammonium the plants nearby can use.', 'Alder trees on a new gravel bar host root bacteria that turn N₂ into ammonium.', 'Bacteria in the nodules of alfalfa roots turn nitrogen gas into ammonia.'],
+      nitr: ['In well-aired soil, bacteria turn ammonium into nitrite, then into nitrate.', 'Ammonium from a cow pasture is turned into nitrate by soil bacteria within weeks.', 'Bacteria in an aquarium filter turn the fish\'s ammonia into nitrite and then nitrate.', 'Soil bacteria get energy by changing ammonium (NH₄⁺) into nitrate (NO₃⁻).', 'In a compost pile with plenty of air, bacteria change ammonium into nitrate.'],
+      assim: ['Corn roots take up nitrate from the soil and build it into proteins.', 'A tomato plant uses nitrate from the soil to make the proteins and DNA of its new leaves.', 'Phytoplankton in a lake take up dissolved nitrate as they grow.', 'Wheat roots absorb ammonium and nitrate, and the nitrogen ends up in the grain\'s protein.', 'A grass plant takes up nitrate and builds the nitrogen into its proteins.'],
+      ammon: ['Decomposers break down a dead fish on a lake bottom and release ammonium.', 'Bacteria break down manure in a pasture, releasing ammonium into the soil.', 'Fungi decompose fallen leaves and give off ammonium.', 'Urine on a lawn is broken down by microbes into ammonium.', 'Bacteria in the soil break down a dead earthworm, releasing ammonium.'],
+      denit: ['In waterlogged, low-oxygen marsh mud, bacteria turn nitrate into N₂ gas.', 'Bacteria in a flooded field turn nitrate into N₂ and some N₂O, which escape to the air.', 'A wastewater plant\'s low-oxygen tank lets bacteria turn nitrate into nitrogen gas.', 'In a soggy wetland soil, bacteria use nitrate in place of oxygen and release N₂.', 'In a poorly drained field after heavy rain, bacteria turn soil nitrate into N₂ gas.'],
+      light: ['A thunderstorm\'s lightning splits N₂ in the air, and the nitrogen oxides rain down as nitrate.', 'The heat of a lightning bolt makes nitrogen and oxygen in the air combine.', 'Rain after a lightning storm carries a little nitrate down to the soil.', 'A strong thunderstorm adds a little nitrate to the rain that falls.'],
+      leach: ['Heavy rain washes nitrate out of a cornfield into a nearby stream.', 'Nitrate from fields in the Mississippi basin flows downriver to the Gulf of Mexico.', 'Irrigation water carries dissolved nitrate below the roots and into groundwater and streams.', 'After a storm, a creek next to a fertilized field has much more nitrate.', 'Snowmelt carries nitrate from a farm field down a drainage ditch into a river.']
     },
     phosphorus: {
-      weather: ['Over thousands of years, rain slowly dissolves phosphate out of rock on a hillside.', 'Rock exposed by an old landslide breaks down and releases phosphate into the new soil.', 'Acids from lichens and roots slowly break down phosphate-bearing rock.', 'Wind, water and freezing slowly break apart rock, freeing phosphate into the soil.'],
-      assim: ['A bean plant\'s roots take up phosphate to build DNA and ATP.', 'Algae in a pond take up dissolved phosphate as they grow.', 'Grass roots absorb phosphate, and a grazing cow builds the phosphorus into its bones.', 'A seedling takes up phosphate from the soil to make new cell membranes.'],
-      decomp: ['Bacteria break down a dead deer and phosphate returns to the soil.', 'Decomposers break down fallen leaves and wastes, freeing phosphate in the soil.', 'Animal droppings break down and their phosphate goes back into the soil.', 'A rotting log slowly releases its phosphate to the forest soil.'],
-      runoff: ['Rain washes soil and the phosphate stuck to it off a field into a river.', 'Muddy water from an eroding hillside carries phosphate to a lake.', 'A storm carries phosphate from a farm\'s fields into a nearby creek.', 'Rivers carry dissolved phosphate from the land to the ocean.'],
-      sediment: ['Phosphate particles settle to the bottom of a lake and are buried in the mud.', 'Bones and shells of sea animals sink and become part of the sea floor sediment.', 'Over time, phosphate in the deep ocean settles out into sea floor sediments.', 'Fine particles carrying phosphate drift down and pile up on the sea floor.'],
-      uplift: ['Over millions of years, plate movement lifts old sea floor into new mountains.', 'Phosphate rock that formed on an ancient sea floor is now high and dry on land in Florida.', 'Colliding plates push up layers of ocean sediment into new land.', 'Sea floor sediments are lifted above sea level, where they can be weathered again.']
+      weather: ['Over thousands of years, rain slowly dissolves phosphate out of rock on a hillside.', 'Rock exposed by an old landslide breaks down and releases phosphate into the new soil.', 'Acids from lichens and roots slowly break down phosphate-bearing rock.', 'Wind, water and freezing slowly break apart rock, freeing phosphate into the soil.', 'Over centuries, rainwater dissolves phosphate from the rock under a forest.'],
+      assim: ['A bean plant\'s roots take up phosphate to build DNA and ATP.', 'Algae in a pond take up dissolved phosphate as they grow.', 'Grass roots absorb phosphate, and a grazing cow builds the phosphorus into its bones.', 'A seedling takes up phosphate from the soil to make new cell membranes.', 'Rice plants take up phosphate from the paddy soil to build their seeds.'],
+      decomp: ['Bacteria break down a dead deer and phosphate returns to the soil.', 'Decomposers break down fallen leaves and wastes, freeing phosphate in the soil.', 'Animal droppings break down and their phosphate goes back into the soil.', 'A rotting log slowly releases its phosphate to the forest soil.', 'Fungi break down a dead tree, and its phosphate goes back into the soil.'],
+      runoff: ['Rain washes soil and the phosphate stuck to it off a field into a river.', 'Muddy water from an eroding hillside carries phosphate to a lake.', 'A storm carries phosphate from a farm\'s fields into a nearby creek.', 'Rivers carry dissolved phosphate from the land to the ocean.', 'Snowmelt carries phosphate-rich soil from a pasture into a stream.'],
+      sediment: ['Phosphate particles settle to the bottom of a lake and are buried in the mud.', 'Bones and shells of sea animals sink and become part of the sea floor sediment.', 'Over time, phosphate in the deep ocean settles out into sea floor sediments.', 'Fine particles carrying phosphate drift down and pile up on the sea floor.', 'Dead plankton sink to the bottom of the sea and add their phosphate to the mud.'],
+      uplift: ['Over millions of years, plate movement lifts old sea floor into new mountains.', 'Phosphate rock that formed on an ancient sea floor is now high and dry on land in Florida.', 'Colliding plates push up layers of ocean sediment into new land.', 'Moving plates lift layers of sea floor sediment above sea level.', 'Phosphate rock in Morocco formed on an ancient sea floor that is now dry land.']
     },
     water: {
-      evap: ['The sun warms the surface of the Pacific and water turns to vapor, leaving the salt behind.', 'A puddle disappears on a hot afternoon.', 'Salt ponds by the sea dry out in the sun, leaving salt crystals behind.', 'Warm tropical seas lose huge amounts of water to the air each day.'],
-      oprecip: ['A storm far out at sea rains back onto the ocean.', 'Clouds over the open ocean cool and drop their water as rain into the sea.', 'Snow falls on the ocean during a winter storm.'],
-      lprecip: ['Moist air from the ocean rises over the mountains and rains on the hills.', 'Snow falls on a mountain range in winter.', 'A thunderstorm soaks a farm field.', 'Clouds blown inland from the sea drop rain on a forest.'],
-      et: ['On a hot day a large oak gives off hundreds of liters of water vapor through its leaves.', 'Water evaporates from the leaves of a cornfield and from the damp soil between the rows.', 'Rainforest trees release so much water vapor that it forms new clouds over the forest.', 'A potted plant under a clear bag soon fogs the bag from the inside.'],
-      runoff: ['During a downpour, water flows over the ground and into a stream.', 'Rain pours off a hillside and collects in a creek.', 'After a storm, muddy water rushes across a field and into a ditch.', 'Water flows over a hard-packed dirt road into a pond.'],
-      infil: ['Rain soaks down through sandy soil and into the aquifer below.', 'Water from a wet meadow seeps slowly down through the soil to the water table.', 'Snowmelt soaks into the ground and refills the groundwater.', 'Rainwater trickles down through cracks in limestone into an underground aquifer.'],
-      seep: ['A spring on a hillside flows all summer, fed by water from underground.', 'Groundwater slowly seeps into a river, keeping it flowing during a dry spell.', 'Water from an aquifer feeds a lake from below.'],
-      rivers: ['The Mississippi carries water from much of North America to the Gulf of Mexico.', 'A river flows down from the mountains and empties into the sea.', 'The Amazon pours fresh water into the Atlantic.', 'Streams join into a river that runs to the ocean.']
+      evap: ['The sun warms the surface of the Pacific and water turns to vapor, leaving the salt behind.', 'Salt ponds by the sea dry out in the sun, leaving salt crystals behind.', 'Warm tropical seas lose huge amounts of water to the air each day.', 'Hot sun over the Red Sea turns seawater into vapor and leaves the sea saltier.'],
+      oprecip: ['A storm far out at sea rains back onto the ocean.', 'Clouds over the open ocean cool and drop their water as rain into the sea.', 'Snow falls on the ocean during a winter storm.', 'A tropical rainstorm drops heavy rain on the open Pacific.'],
+      lprecip: ['Moist air from the ocean rises over the mountains and rains on the hills.', 'Snow falls on a mountain range in winter.', 'A thunderstorm soaks a farm field.', 'Clouds blown inland from the sea drop rain on a forest.', 'Summer monsoon rains fall on farms in India.'],
+      et: ['On a hot day a large oak gives off hundreds of liters of water vapor through its leaves.', 'Water evaporates from the leaves of a cornfield and from the damp soil between the rows.', 'Rainforest trees release so much water vapor that it forms new clouds over the forest.', 'A potted plant under a clear bag soon fogs the bag from the inside.', 'A field of wheat gives off water vapor through tiny pores in its leaves.'],
+      runoff: ['During a downpour, water flows over the ground and into a stream.', 'Rain pours off a hillside and collects in a creek.', 'After a storm, muddy water rushes across a field and into a ditch.', 'Water flows over a hard-packed dirt road into a pond.', 'Rain falls on a steep, bare slope and flows straight into a creek.'],
+      infil: ['Rain soaks down through sandy soil and into the aquifer below.', 'Water from a wet meadow seeps slowly down through the soil to the water table.', 'Snowmelt soaks into the ground and refills the groundwater.', 'Rainwater trickles down through cracks in limestone into an underground aquifer.', 'After a soaking rain, water slowly sinks through a forest\'s soil to the aquifer below.'],
+      seep: ['A spring on a hillside flows all summer, fed by water from underground.', 'Groundwater slowly seeps into a river, keeping it flowing during a dry spell.', 'Water from an aquifer feeds a lake from below.', 'In a dry summer, a river keeps flowing because water from underground seeps into it.'],
+      rivers: ['The Mississippi carries water from much of North America to the Gulf of Mexico.', 'A river flows down from the mountains and empties into the sea.', 'The Amazon pours fresh water into the Atlantic.', 'Streams join into a river that runs to the ocean.', 'The Nile carries water north through the desert to the Mediterranean Sea.']
     }
   };
+  /* Pairs too close to offer one as a wrong answer for the other, as a name or as an agent (review M6 and S2,
+     2026-12-20): lightning is atmospheric fixation; denitrification happens in wet soil and in low-oxygen sediments;
+     decomposers respire; shells settling are buried; evapotranspiration includes evaporation; clouds rain on land and
+     sea; gravity drives river flow; rivers are runoff too; aquifers and porous rock both move groundwater; rain drives
+     weathering and runoff. "Death and waste" (agent "Organisms") is never offered. */
+  var CLOSE = {
+    carbon: [['decomp', 'resp'], ['sediment', 'burial'], ['photo', 'resp']],
+    nitrogen: [['light', 'fix'], ['denit', 'wdenit'], ['ammon', 'waste']],
+    phosphorus: [['weather', 'runoff']],
+    water: [['evap', 'et'], ['oprecip', 'lprecip'], ['runoff', 'rivers'], ['infil', 'seep']]
+  };
+  function close(cy, a, b){ return a === 'waste' || b === 'waste' || (CLOSE[cy] || []).some(function(x){ return (x[0] === a && x[1] === b) || (x[0] === b && x[1] === a); }); }
+  function distractorsFor(cy, P){
+    return CYCLES[cy].processes.filter(function(q){ return !q.human && q.id !== P.id && q.name !== P.name && !(q.from === P.from && q.to === P.to) && !close(cy, P.id, q.id); });
+  }
   /* "Which process moves X from A to B?" and "What does it?" */
   function genProcess(r, ctx){
     var cy = ctx.cycle || 'carbon', Y = CYCLES[cy];
     var pool = Y.processes.filter(function(p){ return !p.human && !/^(waste|wdenit|death)$/.test(p.id) && !(cy === 'carbon' && p.id === 'burial'); });
     var P = r.pick(pool);
-    // distractors: other processes of this cycle with different endpoints
-    var others = M.shuffle(r, Y.processes.filter(function(q){ return !q.human && q.id !== P.id && q.name !== P.name && !(q.from === P.from && q.to === P.to); }).map(function(q){ return q.name; }))
+    // distractors: other processes of this cycle with different endpoints, none of them also right
+    var others = M.shuffle(r, distractorsFor(cy, P).map(function(q){ return q.name; }))
       .filter(function(n, i, a){ return a.indexOf(n) === i; }).slice(0, 3);
     var opts = [P.name].concat(others);
     var why = opts.map(function(o, i){
@@ -290,7 +310,7 @@
       : '<p>In the ' + Y.name.toLowerCase() + ', ' + (cy === 'water' ? 'water' : cy) + ' moves from <b>' + fromR.name.toLowerCase() + '</b> (' + fromR.what + ') to <b>' + toR.name.toLowerCase() + '</b> (' + toR.what + ').</p>';
     var steps = [choice('name', 'Which process is this?', opts, 0, why, '2.A')];
     // the agent, as a second step
-    var agents = M.shuffle(r, Y.processes.filter(function(q){ return q.agent !== P.agent && !q.human; }).map(function(q){ return q.agent; })).filter(function(a, i, l){ return l.indexOf(a) === i; }).slice(0, 2);
+    var agents = M.shuffle(r, Y.processes.filter(function(q){ return q.agent !== P.agent && !q.human && !close(cy, P.id, q.id); }).map(function(q){ return q.agent; })).filter(function(a, i, l){ return l.indexOf(a) === i; }).slice(0, 2);
     var trivial = P.agent.toLowerCase().indexOf(P.name.toLowerCase().slice(0, 6)) > -1;
     if(agents.length === 2 && !trivial){
       var ao = [P.agent].concat(agents);
@@ -351,7 +371,7 @@
 
   var RES_Q = [
     { cycle: 'phosphorus', label: 'Which cycle has no significant gas phase, so it never passes through the atmosphere?', options: ['Phosphorus', 'Nitrogen', 'Carbon', 'Water'], why: ['Right. Phosphorus has no common gas form; it moves through rock, soil, water and living things, which is why its cycle is so slow.', 'Nitrogen\'s largest reservoir is the atmosphere (N₂ is 78% of air).', 'Carbon cycles through the air as CO₂.', 'Water vapor is a big part of the water cycle.'] },
-    { cycle: 'carbon', label: 'Where is most of Earth\'s carbon stored?', options: ['Sedimentary rock (such as limestone)', 'The atmosphere', 'Land plants', 'Fossil fuels'], why: ['Right. Sedimentary rock holds tens of millions of GtC, far more than anything else. Of the reservoirs that exchange carbon quickly, the ocean is largest.', 'The atmosphere holds about 870 GtC, one of the smallest reservoirs.', 'Land plants hold about 450 GtC.', 'Fossil fuel reserves hold about 1,000 GtC.'] },
+    { cycle: 'carbon', label: 'Where is most of Earth\'s carbon stored?', options: ['Sedimentary rock (such as limestone)', 'The atmosphere', 'Land plants', 'Fossil fuels'], why: ['Right. Sedimentary rock holds tens of millions of GtC, far more than anything else. Of the reservoirs that exchange carbon quickly, the ocean is largest.', 'The atmosphere holds about 870 GtC, one of the smallest reservoirs.', 'Land plants hold about 450 GtC.', 'Fossil fuel reserves hold about 930 GtC.'] },
     { cycle: 'carbon', label: 'Of the reservoirs that trade carbon with the air within years to centuries, which is largest?', options: ['The ocean', 'The atmosphere', 'Land plants', 'Soil'], why: ['Right. The ocean holds about 38,000 GtC, mostly as dissolved CO₂ and carbonate.', 'The atmosphere holds about 870 GtC.', 'Land plants hold about 450 GtC.', 'Soil holds about 1,700 GtC.'] },
     { cycle: 'nitrogen', label: 'Where is most of the nitrogen in the nitrogen cycle?', options: ['The atmosphere, as N₂ gas', 'Soil, as nitrate', 'Living things, as proteins', 'The ocean, as nitrate'], why: ['Right. N₂ is 78% of the air, but most organisms cannot use it until bacteria fix it.', 'Soil nitrate is a small, fast-changing pool.', 'Living things hold a small share.', 'The ocean holds less than the air.'] },
     { cycle: 'water', label: 'Where is most of Earth\'s fresh water?', options: ['Ice caps and glaciers', 'Lakes and rivers', 'The atmosphere', 'Soil'], why: ['Right. About 26 million km³ is frozen; groundwater (about 15 million km³) is next. Lakes and rivers hold well under 1%.', 'Lakes and rivers hold only about 180,000 km³.', 'The atmosphere holds about 13,000 km³ at any moment.', 'Soil holds about 120,000 km³.'] },
@@ -388,9 +408,12 @@
     var list = Y.reservoirs.filter(function(x){ return !x.fixed || cy === 'carbon'; }), A, B, guard = 0;
     do { A = r.pick(list); B = r.pick(list); } while((A === B || Math.max(A.amount, B.amount) / Math.min(A.amount, B.amount) < 1.8) && guard++ < 60);
     var unit = Y.unit, big = A.amount > B.amount ? A : B, small = big === A ? B : A, el = cy === 'carbon' ? 'carbon' : 'water';
-    var amt = function(x){ return x.amount >= 1e6 ? M.fmt(x.amount / 1e6, 3) + ' million ' + unit : String(x.amount).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' ' + unit; };
+    // review S4: commas, billions, and "about N times" rounded to two figures; "is in" fits every reservoir's name
+    var grp = function(v){ return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+    var amt = function(x){ return x.amount >= 1e9 ? M.fmt(x.amount / 1e9, 3) + ' billion ' + unit : x.amount >= 1e6 ? M.fmt(x.amount / 1e6, 3) + ' million ' + unit : grp(x.amount) + ' ' + unit; };
+    var fct = big.amount / small.amount, mag = Math.pow(10, Math.max(0, Math.floor(Math.log10(fct)) - 1)), times = fct < 10 ? M.fmt(fct, 2) : grp(Math.round(fct / mag) * mag);
     return { g: { gen: 'cmp', cycle: cy, a: A.id, b: B.id }, label: 'Which holds more ' + el + ': ' + lc(A.name) + ' (' + A.what + ') or ' + lc(B.name) + ' (' + B.what + ')?',
-      options: [big.name, small.name, 'About the same'], why: ['Right. ' + big.name + ' holds about ' + amt(big) + '; ' + lc(small.name) + ' about ' + amt(small) + '.', small.name + ' holds about ' + amt(small) + ', less than ' + lc(big.name) + ' (' + amt(big) + ').', 'They differ by a factor of ' + Math.round(big.amount / small.amount) + ' or more.'] };
+      options: [big.name, small.name, 'About the same'], why: ['Right. About ' + amt(big) + ' is in the ' + lc(big.name) + '; about ' + amt(small) + ' in the ' + lc(small.name) + '.', 'About ' + amt(small) + ' is in the ' + lc(small.name) + ', less than the ' + amt(big) + ' in the ' + lc(big.name) + '.', 'No: there is about ' + times + ' times as much in the ' + lc(big.name) + '.'] };
   }
   function genReservoir(r, ctx){
     var cy = ctx.cycle || 'carbon';
@@ -429,22 +452,112 @@
       { change: 'warm', label: 'Which of these raises sea level?', options: ['Melting glaciers on land', 'Melting sea ice', 'More evaporation', 'More transpiration'], why: ['Right. Land ice adds new water to the ocean. Thermal expansion of warmer water also raises it.', 'Sea ice already floats, so melting it barely changes sea level.', 'Evaporation moves water out of the ocean.', 'Transpiration moves water from plants to the air.'] }
     ]
   };
-  /* Which way a reservoir goes after years of one human change, read from the model's own run (tools v2 depth).
-     Only clear changes are asked (more than 3% either way, or less than 0.5% for "about the same"). */
+  /* Which way a reservoir goes after years of one human change (tools v2 depth; review M3 to M5, 2026-12-20).
+     DIR is the hand-checked table of what really happens: only the reservoirs listed for a change are asked, each with
+     its real direction and why. The key is read from the model's own run, and the test checks that the model agrees
+     with this table for every change, reservoir and year asked. Reservoirs the model cannot answer honestly are left
+     out (waterlogging and ammonium, which turns with the years; forest clearing and soil; sewage and land life). */
+  var DIR = {
+    carbon: {
+      fuel: {
+        atm: ['up', 'burning moves fossil carbon into the air faster than the ocean and land take it up: about 45% of it stays there'],
+        plants: ['up', 'about 15% of the carbon released ends up in land plants (the land sink: more CO₂ lets plants grow more)'],
+        soil: ['up', 'about 15% of the carbon released ends up in soils through the land sink'],
+        fossil: ['down', 'the fuel burned comes out of it, and nothing refills it on a human time scale'],
+        ocean: ['up', 'about 25% of the carbon released dissolves into it. That is a lot of carbon, but small next to its 38,000 GtC']
+      },
+      forest: {
+        atm: ['up', 'the trees\' carbon is released as CO₂, and about 45% of it stays in the air'],
+        plants: ['down', 'the cleared trees\' carbon leaves the land plants'],
+        fossil: ['none', 'nothing in clearing forests flows into or out of fossil fuels'],
+        ocean: ['up', 'about 25% of the carbon released dissolves into it, small next to its 38,000 GtC']
+      },
+      trees: {
+        atm: ['down', 'the new trees take CO₂ out of the air as they grow'],
+        plants: ['up', 'the new trees store the carbon in their wood'],
+        fossil: ['none', 'nothing in planting forests flows into or out of fossil fuels']
+      }
+    },
+    nitrogen: {
+      fert: {
+        no3: ['up', 'the fertilizer adds nitrate to the soil faster than plants and bacteria remove it'],
+        org: ['up', 'plants take up the extra nitrate and build more proteins'],
+        dead: ['up', 'more nitrogen in living things means more in their wastes and dead matter'],
+        nh4: ['up', 'decomposers return the extra nitrogen in wastes and dead matter as ammonium'],
+        water: ['up', 'the extra nitrate leaches and runs off into streams']
+      },
+      legume: {
+        nh4: ['up', 'bacteria in the root nodules fix more N₂ into ammonium'],
+        no3: ['up', 'nitrifying bacteria turn the extra ammonium into nitrate'],
+        org: ['up', 'plants take up the extra nitrogen'],
+        dead: ['up', 'more nitrogen in living things means more in their wastes and dead matter'],
+        water: ['up', 'some of the extra nitrate leaches into streams']
+      },
+      flood: {
+        no3: ['down', 'denitrifying bacteria in the wet, low-oxygen soil turn more nitrate into N₂, and nitrification slows'],
+        water: ['down', 'with less nitrate in the soil, less washes into streams'],
+        org: ['down', 'with less nitrate in the soil, roots take up less'],
+        dead: ['down', 'less nitrogen in living things means less in their wastes and dead matter']
+      }
+    },
+    phosphorus: {
+      mine: {
+        soil: ['up', 'mined phosphate is spread on the fields'],
+        org: ['up', 'plants take up the extra phosphate'],
+        ocean: ['up', 'more phosphate runs off the fields into lakes and the ocean'],
+        sed: ['up', 'more phosphate in the water means more settles out']
+      },
+      erode: {
+        soil: ['down', 'erosion washes soil phosphate away faster than weathering replaces it'],
+        org: ['down', 'with less phosphate in the soil, plants take up less'],
+        ocean: ['up', 'the eroded soil carries its phosphate into lakes and the ocean'],
+        sed: ['up', 'more phosphate in the water means more settles out']
+      },
+      sewage: {
+        ocean: ['up', 'sewage carries extra phosphate into lakes and rivers'],
+        sed: ['up', 'more phosphate in the water means more settles out']
+      }
+    },
+    water: {
+      pave: {
+        lakes: ['up', 'rain runs off the pavement into streams and lakes instead of soaking in'],
+        ground: ['down', 'less water soaks through to recharge the aquifers'],
+        soil: ['down', 'rain runs off the pavement before it can soak into the soil'],
+        atm: ['down', 'paved land has fewer plants and less damp soil, so less water evaporates and transpires'],
+        ice: ['none', 'nothing in paving flows into or out of glaciers and ice sheets']
+      },
+      pump: {
+        ground: ['down', 'the wells take water out faster than infiltration refills it. That is small next to 15 million km³, but near the wells the water table drops'],
+        soil: ['up', 'the pumped water is spread on fields as irrigation'],
+        ice: ['none', 'nothing in pumping flows into or out of glaciers and ice sheets']
+      },
+      warm: {
+        ice: ['down', 'a warmer climate melts glaciers and ice sheets. That is small next to 26 million km³, but enough to raise sea level'],
+        ocean: ['up', 'melting land ice adds water to the ocean. That is small next to 1.3 billion km³, but it raises sea level']
+      }
+    }
+  };
+  var DIR_OPTS = ['It grows', 'It shrinks', 'It does not change'];
+  function dirOf(f){ return f > 1e-9 ? 0 : f < -1e-9 ? 1 : 2; }
+  function pctText(f){ var a = Math.abs(f) * 100; return a < 0.01 ? 'less than 0.01%' : a < 1 ? (a < 0.1 ? a.toFixed(2) : a.toFixed(1)) + '%' : Math.round(a) + '%'; }
   function dirQ(r, cy){
-    var Y = CYCLES[cy], tries = 0;
+    var Y = CYCLES[cy], T = DIR[cy], tries = 0;
     while(tries++ < 80){
-      var ch = r.pick(Y.changes), R = r.pick(Y.reservoirs), yrs = r.pick([20, 30, 40, 50]);
-      if(R.fixed) continue;
+      var ch = r.pick(Y.changes), list = Object.keys(T[ch.id] || {});
+      if(!list.length) continue;
+      var R = res(cy, r.pick(list)), yrs = r.pick([20, 30, 40, 50]), row = T[ch.id][R.id];
       var run = simulate(cy, [ch.id], yrs), a0 = run.pools[0][R.id], a1 = run.pools[yrs][R.id], f = (a1 - a0) / a0;
-      var dir = f > 0.03 ? 0 : f < -0.03 ? 1 : Math.abs(f) < 0.005 ? 2 : -1;
-      if(dir < 0) continue;
-      var opts = ['It grows', 'It shrinks', 'It stays about the same'];
-      var right = dir === 0 ? 'Right. In the model, ' + lc(R.name) + ' grows by about ' + Math.round(f * 100) + '% in ' + yrs + ' years: ' + lc(ch.did) + ' sends more ' + (cy === 'water' ? 'water' : cy) + ' into it than leaves.' :
-        dir === 1 ? 'Right. In the model, ' + lc(R.name) + ' shrinks by about ' + Math.round(-f * 100) + '% in ' + yrs + ' years: ' + lc(ch.did) + ' takes ' + (cy === 'water' ? 'water' : cy) + ' out faster than it comes back.' :
-        'Right. ' + ch.did + ' barely touches ' + lc(R.name) + ': its flows in and out stay balanced.';
-      var why = opts.map(function(o, i){ return i === dir ? right : 'Follow the flows that ' + lc(ch.did) + ' changes into and out of ' + lc(R.name) + '.'; });
-      return { g: { gen: 'dir', cycle: cy, change: ch.id, res: R.id, years: yrs, dir: dir }, change: ch.id, label: 'After ' + yrs + ' years of ' + lc(ch.did) + ', what happens to ' + lc(R.name) + ' (' + R.what + ')?', options: opts, correct: dir, why: why };
+      var dir = dirOf(f);
+      if(dir !== ['up', 'down', 'none'].indexOf(row[0])) continue; // never: the test checks every pair and year
+      var small = dir < 2 && Math.abs(f) < 0.01;
+      var right = dir === 2 ? 'Right. ' + row[1].charAt(0).toUpperCase() + row[1].slice(1) + '.' :
+        'Right. In the model, ' + lc(R.name) + (dir ? ' shrinks' : ' grows') + (small ? ' by only ' : ' by about ') + pctText(f) + ' in ' + yrs + ' years: ' + row[1] + '.';
+      var why = DIR_OPTS.map(function(o, i){
+        if(i === dir) return right;
+        if(i === 2) return 'Something does change: ' + row[1] + '.';
+        return 'Follow the flows that ' + lc(ch.did) + ' changes into and out of ' + lc(R.name) + '.';
+      });
+      return { g: { gen: 'dir', cycle: cy, change: ch.id, res: R.id, years: yrs, dir: dir }, change: ch.id, label: 'After ' + yrs + ' years of ' + lc(ch.did) + ', what happens to ' + lc(R.name) + ' (' + R.what + ')?', options: DIR_OPTS.slice(), correct: dir, why: why };
     }
     return null;
   }
@@ -547,7 +660,7 @@
   }
 
   M.register('cycles', {
-    CYCLES: CYCLES, CYCLE_IDS: CYCLE_IDS, PPM: PPM, SPLIT: SPLIT, NORDER: NORDER, NCHEM: NCHEM, RES_Q: RES_Q, HUMAN_Q: HUMAN_Q, RESID: RESID,
+    CYCLES: CYCLES, CYCLE_IDS: CYCLE_IDS, PPM: PPM, SPLIT: SPLIT, NORDER: NORDER, NCHEM: NCHEM, RES_Q: RES_Q, HUMAN_Q: HUMAN_Q, RESID: RESID, DIR: DIR, dirOf: dirOf, CLOSE: CLOSE, distractorsFor: distractorsFor, waterTableDip: waterTableDip,
     proc: proc, res: res, simulate: simulate, ppm: ppm, TYPES: TYPES, generate: generate, plain: plain, RES_MORE: RES_MORE, SCEN: SCEN
   });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -51,7 +51,7 @@ context, by what changes the question)
 | Reading a logistic curve | 1,090 | 100 | generated (unchanged) |
 | Overshoot and dieback | 220 | 40 | generated (unchanged) |
 | Survivorship curves | 1,620 | 300 | new: three pool contexts `surv-type-1/2/3` (6 species each), half the time a field team's life table drawn around the type with a new first step `die` (how many of 1,000 died before 10% of the life span) |
-| r- and K-selected traits | 916 | 300 | new: two pool contexts `rk-r-more` (7 species), `rk-k-more` (7 species), 3 or 4 of each species' traits in a fresh order |
+| r- and K-selected traits | 114 | 100 | new: two pool contexts `rk-r-more` (7 species), `rk-k-more` (7 species), 3 or 4 of each species' traits (counted as a set; the old 916 counted trait order, review M10) |
 The five old survivorship contexts and four old r and K contexts, their items and record ids are unchanged; the pool
 contexts are new ids (`population-growth:surv-type-1:curve`, `...:die`, `...:rk-r-more:rk`).
 
@@ -83,3 +83,15 @@ contexts are new ids (`population-growth:surv-type-1:curve`, `...:die`, `...:rk-
 - Reduced motion: every run ends at once with a cross fade. `node --test scripts/test/apenv-*.test.mjs` 190 pass
   (new `apenv-tool-depth.test.mjs`), `check-apenv-content`, `build-apenv --check`, `check-site`, `check-weight`
   pass; `check-tool-use` with a local copy of its list reports frame v2.
+
+## Review fixes (2026-12-20)
+Independent review `docs/tools-v2-reviews/apenv-lean1-review-2026-12-20.md`. Population growth's part:
+- M10: the depth test counts the r and K traits as a sorted set: 114 distinct, floor 100 (the table above corrected).
+- S11: life tables are introduced with "Suppose a field team..." and captioned "(invented data for practice)".
+- S16: purpose line "When in life each species tends to die".
+- S17: "Survivorship" in full on a phone. S18: each curve segment takes the colour of the year it ends at, so the curve
+  up to year 9 matches the cause line's phase. S20: a herd smaller than one drawn deer reads "Too few to draw: 1 deer
+  drawn = 200,000".
+
+Checks (2026-12-20): sweep at 390 and 1440, light and dark: 52 states, 774 checks, 0 failures each; tests as in the
+cycles brief.
