@@ -636,7 +636,7 @@ FIGURES.push({
   section: 'nucleophilic-aromatic',
   anchor: '<!-- anchor:benzyne-label -->',
   viewBox: '0 0 760 300',
-  alt: 'Chlorobenzene with its C1 marked by a coral dot for carbon-14 reacts with NaNH2 in liquid ammonia to give benzyne, with the dot on one end of the triple bond. Two arrows lead to two anilines. In the upper one the NH2 sits on the marked carbon; in the lower one the NH2 sits on the carbon next to the marked one. Each is labeled about 50 percent.',
+  alt: 'Chlorobenzene with its C1 marked by a coral dot for carbon-14 reacts with KNH2 in liquid ammonia to give benzyne, with the dot on one end of the triple bond. Two arrows lead to two anilines. In the upper one the NH2 sits on the marked carbon; in the lower one the NH2 sits on the carbon next to the marked one. Each is labeled about 50 percent.',
   build() {
     const R = 32;
     let s = '';
