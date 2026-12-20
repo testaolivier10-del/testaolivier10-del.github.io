@@ -281,7 +281,13 @@
   }
   function dom(R){ return [R.a, R.b]; }
   // top minus bottom as TeX, with no "- 0"
-  function sideTex(R){ return R.btex === '0' ? R.ttex : '\\left(' + R.ttex + ' - ' + (R.btex.indexOf(' ') > -1 ? '(' + R.btex + ')' : R.btex) + '\\right)'; }
+  // the integrand top - bottom as TeX: a sum gets brackets (so "\\,dx" reads right), a negative constant bottom turns into "+ c"
+  function diffTex(R){ return R.btex === '0' ? R.ttex : R.ttex + (/^-[\d.]+$/.test(R.btex) ? ' + ' + R.btex.slice(1) : ' - ' + (R.btex.indexOf(' ') > -1 ? '(' + R.btex + ')' : R.btex)); }
+  function sideTex(R){
+    if(R.btex === '0') return /\S [+-] \S/.test(R.ttex) ? '\\left(' + R.ttex + '\\right)' : R.ttex;
+    var b = /^-[\d.]+$/.test(R.btex) ? ' + ' + R.btex.slice(1) : ' - ' + (R.btex.indexOf(' ') > -1 ? '(' + R.btex + ')' : R.btex);
+    return '\\left(' + R.ttex + b + '\\right)';
+  }
   // an exact rational as TeX, else three decimals
   function xt(v){ var e = exact(v, 1); return e ? exactTexOf(e) : dn(v, 3); }
   function diffOf(R){ return R.bot === '0' ? R.top : R.top + ' - ' + (plainSum(R.bot) ? R.bot : '(' + R.bot + ')'); }
@@ -416,7 +422,7 @@
     return { ctx: ctx.id, topic: ctx.topic, type: shape === 'square' ? 'crossSq' : 'crossTri',
       text: H('<p>The base of a solid is ' + sayRegion(R) + '. Each cross section perpendicular to the $x$-axis is ' + (shape === 'square' ? 'a square' : shape === 'tri' ? 'an equilateral triangle' : 'a semicircle') + ' with ' + (shape === 'semi' ? 'its diameter' : 'one side') + ' in the base. Find the volume.</p>'),
       steps: steps,
-      solution: [H('Limits: $x = ' + tl(R.a) + '$ to $x = ' + tl(R.b) + '$. Side: $s(x) = ' + (R.btex === '0' ? R.ttex : R.ttex + ' - ' + (R.btex.indexOf(' ') > -1 ? '(' + R.btex + ')' : R.btex)) + '$.'),
+      solution: [H('Limits: $x = ' + tl(R.a) + '$ to $x = ' + tl(R.b) + '$. Side: $s(x) = ' + diffTex(R) + '$.'),
         H('Area of a cross section: $A(x) = ' + Atex + '$.'), H('$V = ' + I(R, 'A(x)') + ' ' + valTex(V, R, shape === 'square' ? 1 : shape === 'tri' ? 'sqrt3' : 'pi') + '$.')],
       fig: numFig(R, { kind: 'cross', shape: shape }), reg: R };
   }
