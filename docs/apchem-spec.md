@@ -327,7 +327,7 @@ Chemistry science gets an independent accuracy check, as A&P and ochem do.
      Test yourself: seven seeded kinds (radius, IE, IE dips, electronegativity, ions, identify from a spectrum, compare
      two spectra), each predict-then-explain with the explanation that earns the point.
    - **Data, with sources in the file's `sources` field** (`chem/data/tools/periodic-trends-pes.json`): radii are
-     metallic for metals (p-block metals from Teatum et al. 1968) and Cordero 2008 single-bond covalent for nonmetals and metalloids (since 2026-12-19, replacing Pyykkö 2009, whose O 63 < F 64 pm broke the trend; Cl is now 102 pm against the notes' 99 pm, half the Cl₂ bond: both are real covalent radii, see needs-author `trends-explore` item 5); first
+     metallic for metals (p-block metals from Teatum et al. 1968) and Cordero 2008 single-bond covalent for nonmetals and metalloids (since 2026-12-19, replacing Pyykkö 2009, whose O 63 < F 64 pm broke the trend; since 2026-12-21 the course's notes, questions and FRQs quote the same values, see the decision of that day); first
      IEs from NIST ASD; Pauling EN as the site's periodic table popup; electron affinities from the Wikipedia data page
      (Andersen 2004, Rienstra-Kiracofe 2002, CRC), no value where the anion is not stable; ionic radii Shannon 1976. PES:
      H to Ca the free-atom table used in teaching materials (agrees with Carlson 1976/Lotz 1970 and matches the notes'
@@ -435,6 +435,16 @@ Chemistry science gets an independent accuracy check, as A&P and ochem do.
     Test yourself: Build the after box (the old Build it) and Pick the picture (the drill, ids unchanged) with a new kind,
     Salts in water (context `salts-in-water`); the hydration and acid kinds now vary the ion, the water count, the acid,
     the concentration and the particle count. Open: needs-author `particles-explore`.
+
+- 2026-12-21 (owner): one set of atomic radii for the whole course, the Periodic trends tool's (Cordero 2008 covalent
+  for nonmetals and metalloids, metallic for metals; `chem/data/tools/periodic-trends-pes.json`). Changed: the
+  periodic trends notes (Cl 99 → 102 pm), the period 3 table in questions (`periodic-trends-s2`: Si 118 → 111, P 110 →
+  107, S 103 → 105, Cl 99 → 102) and its "186 to 102 pm" line, `frq-sulfide-chloride-ions` (table and rubric: S 105,
+  Cl 102), carbon 77 → 76 pm (metals and alloys notes, `frq-oxide-lattice-alloy` part c) and tin 151 → 163 pm (metallic,
+  Teatum C12) in the bronze table and two answers of metals and alloys. Every trend and comparison still holds; with
+  tin 35 pm larger than copper the bronze answer and option now say Sn replaces Cu atoms (too large for the gaps,
+  only in small amounts) instead of "close in size". Ionic radii (a different table) are unchanged. Closes
+  needs-author `trends-explore` item 5.
 
 - 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
 

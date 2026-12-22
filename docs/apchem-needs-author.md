@@ -617,6 +617,8 @@ piston. Points for a person:
    bond length); the notes, `frq-sulfide-chloride-ions` (Cl 99 vs S 103 pm) and one periodic-trends question ("186 to
    99 pm") use the older values, which still show the same trend. Both are real covalent radii. Confirm the set, or
    pick one set for the course content and the tool.
+   **Resolved 2026-12-21 (owner):** one set, the tool's. The notes, questions and FRQs now quote the tool's radii
+   (Cl 102, S 105, Si 111, P 107, C 76, Sn 163 pm); see the spec decisions log, 2026-12-21.
 6. (2026-12-19) Explore names these exceptions with a reason: Al/Ga radius, ionization energy and electronegativity
    and Si/Ge electronegativity ("ten 3d electrons in its core … shield poorly, so Ga pulls harder"); Ca/Ga ionization
    energy (new 4p subshell, like Be/B); Al/Ca ionization energy (Al's lone 3p electron is easier to remove). Confirm
