@@ -74,6 +74,13 @@ measured, what was fixed and what is still open, so a later session can carry on
 - A question left blank in an AP® or A&P exam was sent to the tallies as a wrong answer (equal seconds each), which
   would make questions look harder than they are. Blank ones still count as misses for the student's own review but
   are no longer sent (`skipped` in each exams page's `Core.record` call; each core passes no id to `noteAnswer`).
+- Seeded practice problems repeated (owner 2026-12-21: no repeats until the pool runs out). Every course adapter's
+  shared drill and skills tool (`*/assets/tools/*-tools.js`, the "no-repeat" block, identical in all twelve) now draws
+  up to 25 fresh seeds for a new problem until its text is new, else at least the whole problem is new; the last 30
+  per tool and kind are kept for the visit and in sessionStorage (`levl_recent_<slug>:<kind>`); a used-up pool
+  forgets its older half. The problem code is still the seed that made the problem, and `?seed=` still wins.
+  Test: `scripts/test/tools-no-repeat.test.mjs`. Not covered: the two tools with their own loops
+  (`chem/assets/tools/units-sig-figs.js`, `physics/assets/tools/free-body-diagrams.js`).
 
 ## Live data (2026-11-06)
 
