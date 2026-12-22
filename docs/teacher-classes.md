@@ -30,7 +30,8 @@ Owner asked for the email limit, Google sign-in, Class Premium and hide scores t
   score tile and the scores on done work in My class. Teacher pages do not change. A student's own course pages
   (practice, dashboard) still show their own numbers.
 - **Class Premium.** Price (owner: "research optimal pricing"; research in the Project doc
-  `claude/levlprep-class-pricing.md`): $5 a student for the school year, at least 10 students, never more than
+  `claude/levlprep-class-pricing.md`): $5 a student for the school year, at least 5 students ($25; was 10 until 2026-12-22), sold only once
+  5 students have joined (counted by the Worker, so a student cannot pose as a class), never more than
   $99 a class; from 20 students the class gets all 40 seats. Over 40: the quote form. Table `class_premium` (one row
   per paid order; seats add up), `class_premium_until(user, course)`, and `my_premium()` now returns the later of a
   student's own pass and their class's cover, so the site, the vault and the free limits follow. Seats go to members

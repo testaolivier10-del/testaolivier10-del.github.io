@@ -290,7 +290,12 @@ README "Nothing brought anyone back" and `worker/README.md`.
 header baked into each deployed page (`scripts/bake-chrome.mjs`, in the deploy workflow), render-blocking page
 scripts, hover prefetch and the `.levl-loadbar`.
 
-## Home page (2026-12-12)
+## The two homes (2026-12-22)
+
+`docs/two-homes.md` is the status file: the student home (`index.html`), the teacher home inside `teach/index.html`,
+`assets/home.css`, student circles and the sample class.
+
+## Home page (2026-12-12, superseded)
 
 `docs/home-2026-12.md`: the course-naming headline, the answered question and Welcome back (`assets/hub-home.js`),
 grouped course grid, price line and the header search bar.

@@ -1,7 +1,8 @@
 /* The teacher app (teach/index.html, docs/teacher-classes.md). Five tabs (Class, Assignments, Students, Live,
    Settings) and the short band on every inner page (simplified teacher pages, owner 2026-11-08).
 
-   /teach/            sign in, teacher name, the teacher's classes, a new class
+   /teach/            the teacher home (static, in teach/index.html) until someone signs in; then the teacher's name,
+                      their classes, a new class
    /teach/?c=<id>     one class, by hash:
      #home            what needs you today, mastery by unit; rail: students to check on, tell the class
      #work            every assignment          #a/<id>[/questions|/topics]   one assignment, in three views
@@ -111,7 +112,9 @@
     var sw = '<details class="tw-sw"><summary aria-label="Switch class, now ' + esc(S.rep.class.name) + '"><b>' + esc(S.rep.class.name) + '</b><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></summary><div class="tw-swm">' +
       others.map(function(c){ var C = M.COURSES[c.course] || {}; return '<a href="/teach/?c=' + esc(c.id) + keepTab + '"><b>' + esc(c.name) + '</b><small>' + esc(C.name || c.course || '') + '</small></a>'; }).join('') +
       '<a class="tw-swall" href="/teach/">All your classes</a></div></details>';
-    bar.innerHTML = '<div class="tw-swrow">' + sw + '</div><div class="course-nav"><nav class="course-nav__inner" aria-label="' + esc(S.rep.class.name) + ' sections">' + sw.replace('class="tw-sw"', 'class="tw-sw tw-swd"') +
+    // The sample class: the way out sits where the class switcher is, so it is on screen on every page (owner 2026-12-22).
+    if(DEMO) sw = '<a class="tw-sw tw-exit" href="/teach/"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 3l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Exit sample class</a>';
+    bar.innerHTML = '<div class="tw-swrow">' + sw + '</div><div class="course-nav"><nav class="course-nav__inner" aria-label="' + esc(S.rep.class.name) + ' sections">' + sw.replace('class="tw-sw', 'class="tw-swd tw-sw') +
       tabs.map(function(t){ var on = t[0] === active; return '<a href="#' + t[0] + '" class="course-nav__link' + (on ? ' active' : '') + '"' + (on ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('') +
       '<a href="#assign" class="course-nav__link tm-navcta">+ Assign</a></nav></div>';
     /* Phones hide the top row (theme.css), so the same tabs sit in a bottom bar like the student side, with Assign
@@ -134,7 +137,7 @@
   // Jump to the top only on a new view; redrawing the same view (a toggle in the builder, a unit moved in
   // settings) keeps the place on the page.
   var lastView = null;
-  var DEMO_NOTE = '<div class="lvt-demo" role="note"><div class="hwrap"><p><b>Sample class.</b> Made-up students in the middle of a term. Try anything: changes are not saved.</p><a class="btn-chan" href="/teach/">Make your own class</a></div></div>';
+  var DEMO_NOTE = '<div class="lvt-demo" role="note"><div class="hwrap"><p><b>Sample class.</b> Made-up students in the middle of a term. Try anything: changes are not saved. <a href="' + (params.get('course') === 'nremt' ? '/teach/?demo=1">See the AP® Biology one' : '/teach/?demo=1&amp;course=nremt">See an EMT one') + '</a></p><a class="btn-chan" href="/teach/">Make your own class</a></div></div>';
   /* The free trial and Class Premium (owner 2026-12-01; docs/teacher-classes.md, "Trial and paid classes"): one 30-day
      trial per teacher, from the 5th student; then Class Premium keeps a class assigning. One line on every class page. */
   function trialInfo(){
@@ -157,6 +160,7 @@
   }
   function render(html, active){
     var view = location.pathname + location.search + location.hash, same = view === lastView, y = window.scrollY;
+    if(document.body.classList.contains('home')) showHome(false);
     setNav(active); app.innerHTML = (DEMO ? DEMO_NOTE : '') + (active ? trialNote() : '') + html; lastView = view;
     window.scrollTo(0, same ? y : 0);
   }
@@ -291,18 +295,26 @@
   function topicName(id){ var t = D.topics[id]; return t ? (t.ced ? t.ced + ' ' : '') + t.title : id; }
 
   /* ------------------------------------------------------------- views: landing */
+  /* /teach/ holds two pages (docs/two-homes.md): the teacher home, written in teach/index.html, and this app. */
+  function showHome(on){
+    document.documentElement.classList.toggle('t-app', !on); document.body.classList.toggle('home', on);
+    if(on){ setNav(''); app.innerHTML = ''; lastView = null; window.dispatchEvent(new Event('resize')); }
+  }
+  // "Make your class" remembers why it was pressed, through the sign-in (Google leaves the page and comes back).
+  function wantClass(v){ try{ if(v === undefined) return sessionStorage.getItem('levl_teach_make') === '1'; if(v) sessionStorage.setItem('levl_teach_make', '1'); else sessionStorage.removeItem('levl_teach_make'); }catch(e){} return false; }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-make]'); if(!b || !A() || !A().openAuthModal) return;
+    e.preventDefault(); wantClass(true);
+    if(S.user) viewProfile(); else A().openAuthModal('signup');
+  });
   function viewSignedOut(){
-    render(frame(band({ issue: 'LevlPrep <i></i> For teachers', m1: 'Classes', m2: 'for teachers', hand: 'free for 30 days, then $5 a student',
-      lede: 'Make a class, share a code, and assign practice, review and exams from any LevlPrep course: all twelve AP® courses (with free response), EMT (NREMT), organic chemistry, anatomy and physiology, and genetics. You see every student’s mastery and the exact questions the class misses.',
-      ctas: '<button class="btn-chan" id="lvtSignIn" type="button">Sign in to start</button><a class="btn-ghost" href="/teach/?demo=1">See a sample AP® class</a><a class="btn-ghost" href="/teach/?demo=1&amp;course=nremt">See a sample EMT class</a>' }) +
-      '<div class="hwrap"><div class="lv-grid3 tm-up">' +
-      '<div class="d5-card"><p class="d5-lead">Your order, their path</p><p class="d5-mut">Set the units in the order you teach them. Every student’s study path follows it.</p></div>' +
-      '<div class="d5-card"><p class="d5-lead">See the misconception</p><p class="d5-mut">Each question the class misses, with the wrong answer most of them picked.</p></div>' +
-      '<div class="d5-card"><p class="d5-lead">Fix it in one tap</p><p class="d5-mut">Turn any weak topic into an assignment from the class page.</p></div></div>' +
-      '<p class="d5-mut" style="margin:28px 0 60px">Free for 30 days once 5 students join, with every Premium feature for the class. Then $5 a student, never more than $99 a class, to keep assigning. Students must be 13 or older. <a href="/privacy.html#classes">What teachers see</a>. Student? <a href="/join.html">Join a class</a>.</p></div>', 'site', true));
-    document.getElementById('lvtSignIn').addEventListener('click', function(){ A().openAuthModal(); });
+    if(!CLASS_ID && params.get('dept') !== '1'){ showHome(true); return; }
+    render(frame(sband({ issue: 'LevlPrep &middot; For teachers', title: 'Sign in to open your class', lede: 'Use the account you made the class with.',
+      ctas: '<button class="btn-chan" id="lvtSignIn" type="button">Sign in</button><a class="btn-ghost" href="/teach/">For teachers</a>' }) + '<div style="height:60px"></div>', 'site'));
+    document.getElementById('lvtSignIn').addEventListener('click', function(){ A().openAuthModal('signin'); });
   }
   function viewProfile(){
+    wantClass(false);
     var meta = (S.user && S.user.user_metadata) || {};
     render(frame(sband({ issue: 'LevlPrep &middot; For teachers', title: 'Welcome, teacher', lede: 'One step before your first class.' }) +
       '<div class="xshell lap tm-body"><form class="d5-card lv-narrow" id="lvtProf"><p class="d5-lead">How students see you</p><p class="d5-mut">Shown to students when they join, for example &ldquo;Ms. Rivera&rdquo;.</p>' +
@@ -495,11 +507,11 @@
       ctas: '<button class="btn-chan" type="button" id="lvtPostBtn">Post to the class</button>' });
     var main = '';
     if(!n) main += '<div class="d5-card tm-empty"><p class="d5-lead">No students yet</p><p class="d5-mut">Share the join link or show the code on screen.</p><p class="lv-btns" style="justify-content:center;margin-top:16px"><button class="lp-btn gold" data-copy="link" type="button">Copy join link</button><button class="lp-btn ghost" data-show="code" type="button">Show the code on screen</button></p></div>';
-    var red = checkOn().filter(function(x){ return x.tone === 'bad'; }).map(function(x){ return { tone: 'r', t: esc(x.m.name) + ' is falling behind', s: x.why, b: '<a class="lp-btn sm tm-line" href="#s/' + x.m.id + '">Open</a>' }; });
+    var red = checkOn().filter(function(x){ return x.tone === 'bad'; }).map(function(x){ return { tone: 'r', who: x.m.name, t: esc(x.m.name) + ' is falling behind', s: x.why, b: '<a class="lp-btn sm tm-line" href="#s/' + x.m.id + '">Open</a>' }; });
     var yel = needs().map(function(x){ return { tone: 'y', t: x.t, s: x.s, b: x.b }; });
     var items = red.concat(yel);
     main += '<section class="d5-card tw-needs" aria-labelledby="twNeedsH"><h2 class="d5-lead" id="twNeedsH">What needs you today</h2>' +
-      (items.length ? items.map(function(x){ return '<div class="tw-need"><span class="dot ' + x.tone + '" aria-hidden="true"></span><div class="tx"><b>' + x.t + '</b>' + (x.s ? '<span>' + x.s + '</span>' : '') + '</div><div class="bt">' + x.b + '</div></div>'; }).join('')
+      (items.length ? items.map(function(x){ return '<div class="tw-need">' + (x.who ? '<span class="tm-dot" aria-hidden="true">' + esc(initials(x.who)) + '</span>' : '<span class="dot ' + x.tone + '" aria-hidden="true"></span>') + '<div class="tx"><b>' + x.t + '</b>' + (x.s ? '<span>' + x.s + '</span>' : '') + '</div><div class="bt">' + x.b + '</div></div>'; }).join('')
         : '<p class="d5-mut">Nothing needs you right now.</p>') + '</section>';
     var open = D.assign.filter(function(a){ return a.open && !(a.due_at && Date.parse(a.due_at) < now - 7 * DAY); });
     main += '<section class="d5-card tw-work" aria-labelledby="twWorkH"><div class="tw-h"><h2 class="d5-lead" id="twWorkH">Assigned work</h2><a class="lp-btn gold sm" href="#assign">Assign work</a></div>' +
@@ -607,6 +619,12 @@
       return loadClass().then(function(){ route(); });
     }).catch(function(){ b.disabled = false; alert('That did not save. Try again.'); });
   });
+  /* Who picked each answer, as named circles under it (owner 2026-12-22). Only the teacher's own pages use this:
+     on the live board the circles carry no names. */
+  function whoDots(names, ok){
+    if(!names || !names.length) return '';
+    return '<ul class="tm-dots" aria-label="Picked by">' + names.map(function(n){ return '<li class="tm-dot' + (ok ? ' ok' : '') + '" title="' + esc(n) + '"><span aria-hidden="true">' + esc(initials(n)) + '</span><span class="tm-sr">' + esc(n) + '</span></li>'; }).join('') + '</ul>';
+  }
   function struggleHtml(id, items){
     if(!items.length) return '<div class="d5-card tm-empty"><p class="d5-lead">Not enough answers yet</p><p class="d5-mut">Questions show here once at least two students have answered them.</p></div>';
     return '<div class="d5-card lvt-list" id="' + id + '">' + items.map(function(o){ return '<div class="lvt-qi tm-qi" data-item="' + esc(o.id) + '"><details class="tm-q"><summary><div class="tm-qs"><p class="lv-kick">' + esc(topicName(o.t)) + '</p><p class="stem d5-mut">Loading the question…</p></div></summary></details></div>'; }).join('') + '</div>';
@@ -624,12 +642,12 @@
             right = it.options.map(function(op, i){
               var n = o.picks[i] || 0, p = Math.round(n / total * 100), ok = i === it.correct;
               if(!ok && n && (!top || n > top.n)) top = { i: i, n: n, p: p };
-              return '<div class="lvt-opt"><span class="l' + (ok ? ' ok' : '') + '">' + String.fromCharCode(65 + i) + '</span><div class="b"><i class="' + (ok ? 'ok' : n ? 'no' : '') + '" style="width:' + p + '%"></i><span>' + rich(op) + '</span></div><span class="v">' + p + '%</span></div>';
+              return '<div class="lvt-opt"><span class="l' + (ok ? ' ok' : '') + '">' + String.fromCharCode(65 + i) + '</span><div class="b"><i class="' + (ok ? 'ok' : n ? 'no' : '') + '" style="width:' + p + '%"></i><span>' + rich(op) + '</span></div><span class="v">' + p + '%</span>' + whoDots(o.by && o.by[i], ok) + '</div>';
             }).join('') + (top ? '<p class="lvt-miss">most wrong answers picked ' + String.fromCharCode(65 + top.i) + '</p>' : '') + '<p class="d5-mut" style="font-size:12.5px">From ' + plural(total, 'student') + ' whose pick was saved.</p>';
             if(top) pick = '<span class="lv-tag tm-pick">picked ' + String.fromCharCode(65 + top.i) + '</span>';
           }
         }
-        var open = box.querySelector('details') && box.querySelector('details').open;
+        var open = o.id === OPEN_Q || (box.querySelector('details') && box.querySelector('details').open);
         box.innerHTML = '<details class="tm-q"' + (open ? ' open' : '') + '><summary><div class="tm-qs"><p class="lv-kick">' + esc(topicName(o.t)) + '</p><p class="stem">' + (it ? rich(it.q) : 'Question ' + esc(o.id)) + '</p></div>' +
           '<div class="tm-qt"><span class="lv-tag is-late">' + wrongPct + '% wrong</span><span class="lv-tag">' + plural(o.n, 'answer') + '</span>' + (o.flags ? '<span class="lv-tag is-prog">' + plural(o.flags, 'flag') + '</span>' : '') + pick + '</div></summary>' +
           '<div class="tm-qbody"><div>' + right + regradeHtml(o.id) + '</div><div class="lv-btns"><a class="lp-btn sm ghost" href="#assign/' + esc(o.t) + '">Assign practice on this topic</a>' + (o.who.length ? '<details><summary class="lp-btn sm ghost" style="list-style:none">Who got it wrong</summary><p class="tm-who-list">' + esc(o.who.join(', ')) + '</p></details>' : '') + '</div></div></details>';
@@ -646,8 +664,10 @@
         (v < 80 ? '<a class="lp-btn sm gold" href="#assign/' + esc(t) + '">Fix it: assign</a>' : '<span class="lv-tag is-done">Solid</span>') + '</div>';
     }).join('');
   }
+  /* #a/<id>/questions/<question id> opens that question. */
+  var OPEN_Q = null;
   function viewAssignment(arg){
-    var parts = String(arg || '').split('/'), id = parts[0], view = parts[1] || 'students';
+    var parts = String(arg || '').split('/'), id = parts[0], view = parts[1] || 'students'; OPEN_Q = parts[2] || null;
     var a = D.assign.filter(function(x){ return x.id === id; })[0];
     if(!a){ location.hash = '#work'; return; }
     var c = S.rep.class, ms = a.who, st = a.st;
@@ -705,6 +725,7 @@
     render(frame(html, c.course), 'work');
     REGRADE_A = a;
     if(view === 'questions') fillStruggle('lvtQs', items);
+    var one = OPEN_Q && document.querySelector('.tw-work .tw-tabs'); if(one) one.scrollIntoView({ block: 'start' });
     hook('assignment', 'lvtIntA', { assignment: a });
   }
   /* Integrity column: time used against the limit (with each student's extra time) and tab leaves, from the
@@ -730,7 +751,7 @@
       ctas: '<a class="btn-chan" href="#assign/' + esc(t) + '">Fix it: assign practice</a>' }) +
       body('<div class="tm-topic">' + struggleHtml('lvtQs', items) + '</div>') + '<div style="height:60px"></div>';
     render(frame(html, S.rep.class.course), 'home');
-    REGRADE_A = null;
+    REGRADE_A = null; OPEN_Q = null;
     fillStruggle('lvtQs', items);
   }
 
@@ -1198,25 +1219,30 @@
     if(sec === 'connect' || sec === 'school') hook('settings', 'lvtIntS', { part: sec });
   }
   /* Class Premium (docs/teacher-classes.md, worker/src/class-premium.js). The numbers must match CLASS_PRICE there. */
-  var CP = { seat: 5, min: 10, cap: 99, max: 40, until: 'June 30, 2027' };
+  var CP = { seat: 5, min: 5, joined: 5, cap: 99, max: 40, until: 'June 30, 2027' };
   function cpPrice(n){ n = Math.max(1, Math.min(CP.max, parseInt(n, 10) || 0)); var d = Math.min(Math.max(n, CP.min) * CP.seat, CP.cap); return { n: n, dollars: d, seats: d >= CP.cap ? CP.max : Math.max(n, CP.min) }; }
   function cpLine(n){
     var p = cpPrice(n);
     return '<b>$' + p.dollars + '</b> for ' + (p.dollars >= CP.cap ? 'the whole class, up to ' + CP.max + ' students' : p.seats + ' students') + ', until ' + CP.until;
   }
+  var CP_TERMS = '$' + CP.seat + ' a student, ' + CP.min + ' student minimum, never more than $' + CP.cap + ' a class. One payment, nothing renews. Full refund within 7 days, right here.';
+  function joinedCount(){ var t = S.rep.class.trial; return t && t.students != null ? Number(t.students) : (S.rep.members || []).length; }
   function premiumCard(){
     var c = S.rep.class, C = M.COURSES[c.course] || {}, pr = c.premium || {}, has = Number(pr.seats) > 0, n = (S.rep.members || []).length;
     var start = Math.max(1, Math.min(CP.max, has ? Math.max(1, n - Number(pr.seats)) : n || CP.min));
     var full = has && Number(pr.seats) >= CP.max;
+    // On sale once 5 students have joined (owner 2026-12-22); the Worker counts them again at checkout.
+    var j = joinedCount(), early = j < CP.joined;
     return '<div class="lp-card"><span class="lp-pill">Class Premium</span><h2 class="lp-h2">Everything, for <span>the whole class</span></h2>' +
       '<p class="lp-p">Your free 30-day trial gives the whole class every Premium feature. Class Premium keeps it on, and keeps you assigning, through the school year: every lesson, question and exam in ' + esc(C.name || 'this course') + ' for your students.</p>' +
       (has ? '<p class="lv-tag is-done" style="margin-top:12px">On for ' + Number(pr.seats) + ' students until ' + CP.until + '</p><p class="d5-mut" style="margin:8px 0 0">' + Math.min(n, Number(pr.seats)) + ' of ' + Number(pr.seats) + ' seats in use. Seats go to students in the order they joined.</p>' : '') +
       (!has && params.get('premium') === 'success' ? '<p class="lv-tag is-req" style="margin-top:12px">Payment received</p><p class="d5-mut" style="margin:8px 0 0">Class Premium turns on within a minute. Reload this page to see it.</p>' : '') +
-      (full ? '' :
+      (full ? '' : early ? '<p class="lp-p" style="margin-top:14px"><b>Opens once ' + CP.joined + ' students have joined.</b> ' + j + ' so far.</p><p class="lv-btns" style="margin-top:14px"><button class="lp-btn gold sm" type="button" data-copy="link">Copy join link</button></p>' +
+      '<p class="d5-mut" style="margin-top:12px">' + CP_TERMS + '</p>' :
       '<div class="lv-grid2" style="margin-top:16px;align-items:end"><label class="lv-field" style="max-width:220px;margin:0"><span>' + (has ? 'Add students' : 'Students') + '</span><input class="lv-in" type="number" id="lvtCpN" min="1" max="' + CP.max + '" value="' + start + '" inputmode="numeric"></label>' +
       '<p class="lp-p" id="lvtCpLine" style="margin:0 0 10px">' + cpLine(start) + '</p></div>' +
       '<p class="lv-btns" style="margin-top:14px"><button class="lp-btn gold sm" type="button" data-buyclass="1">' + (has ? 'Add seats' : 'Get Class Premium') + '</button><span class="lv-msg" id="lvtCpBuyMsg" role="status" style="margin:0"></span></p>' +
-      '<p class="d5-mut" style="margin-top:12px">$' + CP.seat + ' a student, never more than $' + CP.cap + ' a class. One payment, nothing renews. Full refund within 7 days, right here.</p>') +
+      '<p class="d5-mut" style="margin-top:12px">' + CP_TERMS + '</p>') +
       refundRow(pr) +
       '</div>';
   }
@@ -1324,12 +1350,12 @@
     var c = S.rep.class, cur = S.cur, prs = cur.practices || [];
     var bands = D.members.map(function(m){ return { m: m, b: scoreBand(m) }; });
     var counted = bands.filter(function(x){ return x.b; });
-    var dist = BANDS.map(function(b){ return { label: b[1], n: counted.filter(function(x){ return x.b.label === b[1]; }).length }; });
+    var dist = BANDS.map(function(b){ return { label: b[1], who: counted.filter(function(x){ return x.b.label === b[1]; }).map(function(x){ return x.m.name; }) }; }).map(function(d){ d.n = d.who.length; return d; });
     var classMid = counted.length ? counted.reduce(function(s, x){ return s + x.b.mid; }, 0) / counted.length : null;
     var reach = bandUnits(), maxN = Math.max.apply(null, dist.map(function(d){ return d.n; }).concat([1]));
     var inner = '<div class="lv-grid2"><div class="d5-card"><p class="d5-lead">Predicted AP® score bands <span class="lv-tag is-prog">Estimate</span></p>' +
       '<p class="d5-mut">On ' + (D.curIdx >= 0 ? 'the units taught so far (' + esc(reach.map(unitName).join(', ')) + ')' : 'every unit; set the unit you’re on in Settings to judge only what you’ve taught') + '. Not a College Board score.</p>' +
-      dist.map(function(d){ return '<div class="lvt-urow"><div><b>' + d.label + '</b></div><div class="bar"><i style="width:' + Math.round(d.n / maxN * 100) + '%"></i></div><div class="v">' + d.n + '</div></div>'; }).join('') +
+      dist.map(function(d){ return '<div class="lvt-urow"><div><b>' + d.label + '</b></div><div class="bar"><i style="width:' + Math.round(d.n / maxN * 100) + '%"></i></div><div class="v">' + d.n + '</div>' + whoDots(d.who, d.label.charAt(0) >= '3') + '</div>'; }).join('') +
       '<p class="d5-mut" style="margin-top:10px">' + (counted.length ? plural(counted.length, 'student') + ' with enough answers' + (classMid ? ', class middle about ' + classMid.toFixed(1) : '') + '. ' : '') + (D.members.length - counted.length ? plural(D.members.length - counted.length, 'student') + ' need' + (D.members.length - counted.length === 1 ? 's' : '') + ' 30 or more answers first.' : '') + '</p>' +
       '<details class="tm-how"><summary>How the estimate works</summary><p>Each unit’s mastery (recent right answers per topic, as on the course pages) is weighted by that unit’s share of the AP® exam, then turned into a band: under 20% is 1 to 2, under 40% is 2 to 3, under 60% is 3 to 4, under 80% is 4 to 5, and 80% or more is 5. Mastery grows with practice, so early in the year bands run low. Treat it as a conversation starter, not a prediction you can promise.</p></details></div>' +
       '<div class="d5-card"><p class="d5-lead">By skill</p><p class="d5-mut">Share of answers right on questions tagged with each ' + (/Calculus|Statistics|Precalculus/.test(course().name) ? 'mathematical' : 'science') + ' practice the exam tests.</p><div id="lvtSkillBox"><p class="d5-mut">Loading the question tags…</p></div></div></div>' +
@@ -1438,7 +1464,7 @@
     var opts = (it.options || []).map(function(op, i){
       var k = counts[i] || 0, p = n ? Math.round(k / n * 100) : 0, ok = st.reveal && i === it.correct;
       return '<div class="tm-live-o' + (ok ? ' ok' : '') + (st.reveal ? ' is-rev' : '') + '"><span class="l">' + String.fromCharCode(65 + i) + '</span><span class="t">' + txt(op) + '</span>' +
-        (st.reveal ? '<span class="b"><i style="width:' + p + '%"></i></span><span class="v">' + p + '%</span>' : '') + '</div>';
+        (st.reveal ? '<span class="b"><i style="width:' + p + '%"></i></span><span class="v">' + p + '%</span>' + (k ? '<span class="tm-dots" aria-hidden="true">' + new Array(k + 1).join('<i class="tm-dot' + (ok ? ' ok' : '') + '"></i>') + '</span>' : '') : '') + '</div>';
     }).join('');
     var left = L.queue.length ? (L.pos + 1) + ' of ' + L.queue.length : 'Question ' + st.idx;
     box.innerHTML = '<p class="tm-live-k">' + left + (it.topic && D.topics[it.topic] ? ' &middot; ' + esc(D.topics[it.topic].title) : '') + '</p><h2 class="tm-live-q">' + txt(it.q) + '</h2><div class="tm-live-os">' + opts + '</div>' +
@@ -1728,8 +1754,12 @@
     if(!S.user){ viewSignedOut(); return; }
     call('teach_profile').then(function(p){
       S.profile = p;
-      if(!p){ viewProfile(); return; }
+      // Signed in, but never set up as a teacher: the teacher home, until they ask for a class.
+      if(!p){ if(CLASS_ID || wantClass()) viewProfile(); else showHome(true); return; }
+      wantClass(false);
       if(params.get('dept') === '1'){ viewDept(); return; }
+      // The sample opens on what the teacher home shows: one question, with what all 18 students picked (owner 2026-12-22).
+      if(DEMO && !location.hash && window.LevlTeachDemo.open) history.replaceState(null, '', location.pathname + location.search + window.LevlTeachDemo.open);
       if(CLASS_ID){ loadClass().then(route, function(){ fail('this class isn’t yours, or classes aren’t open yet'); }); return; }
       call('teach_my_classes').then(function(list){ S.classes = Array.isArray(list) ? list : []; viewClasses(); });
     });

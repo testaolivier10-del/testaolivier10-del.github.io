@@ -10,6 +10,14 @@
   var HARD = { 'signal-transduction-pathways': 1, 'photosynthesis': 1, 'feedback': 1, 'cellular-respiration': 1 };
   var UNITS = ['unit-1', 'unit-2', 'unit-3', 'unit-4'];
   var COURSE = new URLSearchParams(location.search).get('course') === 'nremt' ? 'nremt' : 'apbio';
+  /* The warm-up assignment, with what each of NAMES picked (0 is right). The first question is the one on the teacher
+     home (assets/teach-home.js holds the same picks: scripts/test/teach-home.test.mjs keeps them equal). */
+  var WARM = { id: 'a8', topic: 'tonicity-osmoregulation', picks: {
+    'bio-tonicity-osmoregulation-18': '003003313303133321',
+    'bio-tonicity-osmoregulation-17': '000010010020103120',
+    'bio-tonicity-osmoregulation-11': '000000100300010302',
+    'bio-tonicity-osmoregulation-20': '000100000010200013'
+  } };
   var rep = null, building = null, nextId = 10, live = null, dept = COURSE === 'apbio', myQs = [];
   function iso(t){ return new Date(t).toISOString(); }
 
@@ -98,7 +106,10 @@
           opens_at: iso(now - 2 * DAY), due_at: iso(now - 0.5 * DAY), late_until: iso(now + 1 * DAY), required: true, students: null },
         // A free response: ten graded and not posted, six to grade, two not turned in (works() below).
         { id: 'a7', kind: 'frq', title: 'Floating leaf disks', spec: { frq: 'frq-leaf-disk-light', points: 9 },
-          opens_at: iso(now - 9 * DAY), due_at: iso(now - 3 * DAY), late_until: iso(now - 1 * DAY), required: true, students: null }
+          opens_at: iso(now - 9 * DAY), due_at: iso(now - 3 * DAY), late_until: iso(now - 1 * DAY), required: true, students: null },
+        // Done by the whole class: the question the sample opens on (WARM below).
+        { id: WARM.id, kind: 'practice', title: 'Water potential warm-up', spec: { topics: [WARM.topic], topicNames: [ids[WARM.topic].title], count: 4 },
+          opens_at: iso(now - 9 * DAY), due_at: iso(now - 7.5 * DAY), late_until: null, required: true, students: null }
       ];
       myQs = [
         { id: 'q-demo-1', course: 'apbio', topic: u3[0], unit: 'unit-3', type: 'single', q: 'An enzyme is heated to 80 °C and then cooled. Its activity stays low. What best explains this?',
@@ -126,6 +137,13 @@
         });
         if(name === 'Jordan P.') Object.keys(q).forEach(function(k){ if(q[k].u === 'unit-4') delete q[k]; });
         if(i > 13) Object.keys(q).forEach(function(k){ if(q[k].u === 'unit-4' && rnd() < 0.8) delete q[k]; });
+        /* The warm-up: everyone answered these four and nothing else on the topic since it opened. */
+        Object.keys(q).forEach(function(k){ if(q[k].t === WARM.topic && q[k].seen > now - 10 * DAY) q[k].seen = now - (11 + i % 6) * DAY; });
+        Object.keys(WARM.picks).forEach(function(id, k){
+          var pick = +WARM.picks[id].charAt(i), ok = pick === 0;
+          q[id] = { t: WARM.topic, u: 'unit-2', n: 1, c: ok ? 1 : 0, right: ok ? 1 : 0, seen: now - 8.5 * DAY + (i * 7 + k) * 60000, l: 'p' };
+          picks[id] = pick;
+        });
         var hist = i === 15 ? [] : [{ ts: now - (i === 6 ? 3.5 : 6) * DAY, kind: 'unit', label: 'Unit 3 test', unit: 'unit-3', mcq: { c: Math.round(20 * Math.min(0.97, skill + 0.02)), n: 20 } }];
         // The timed quiz (a6): attempts as the course pages record them, with tab leaves for the integrity column.
         var att = {};
@@ -270,5 +288,5 @@
       }
     });
   }
-  window.LevlTeachDemo = { call: call };
+  window.LevlTeachDemo = { call: call, open: COURSE === 'apbio' ? '#a/' + WARM.id + '/questions/' + Object.keys(WARM.picks)[0] : '' };
 })();

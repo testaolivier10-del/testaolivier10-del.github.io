@@ -442,29 +442,36 @@ put('premium.html', premiumPage());
 /* ---- 2. the hub ------------------------------------------------------------ */
 
 function hubPricing() {
-  const low = Math.min(...ORDER.map((k) => lowest(COURSES[k]).price));
-  /* Free and Premium as one card (owner 2026-11-08, canvas in Project doc claude/levlprep-home-pair.md): the left half
-     of the homepage's .home-pair row, the teacher card (static in index.html) on the right. Still the one short
-     mention of the free/Premium story on the homepage (consistency audit 2026-11, D9); the full story lives on
-     premium.html. The founding price shows until its date, then the hide script below removes it and the struck
-     full price reads plain again. */
-  const short = (iso) => { const d = new Date(iso + 'T12:00:00Z');
-    return `${d.getUTCDate()} ${d.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })} ${d.getUTCFullYear()}`; };
-  /* No struck-through price (home round 1, owner 2026-12-12; the rule the Premium page follows, FTC 16 CFR 233):
-     the founding price and when it ends, then the full price alone once it has. */
-  const price = founding
-    ? `<span data-founding-until="${founding.until}">From <b class="pair-now">${money(foundingPrice(low))}</b> founding price until ${short(founding.until)}, then ${money(low)}</span><span data-founding-after="${founding.until}" hidden>From <b class="pair-now">${money(low)}</b></span>`
-    : `From <b class="pair-now">${money(low)}</b>`;
-  return `  <section class="pair-card" aria-labelledby="home-deal-h">
-    <span class="pill">Free and Premium</span>
-    <h2 id="home-deal-h">Notes are <span>free forever.</span></h2>
-    <ul class="pair-list">
-      <li>Premium is one payment per course</li>
-      <li>No subscription, never renews</li>
-      <li>Full refund within 7 days</li>
-    </ul>
-    <p class="pair-price">${price}</p>
-    <div class="pair-ctas"><a class="btn-ghost" href="premium.html">What Premium adds</a></div>
+  /* Free beside Premium, one card (owner 2026-12-22, docs/two-homes.md; before it the .home-pair card of 2026-11-08).
+     Still the one short mention of the free/Premium story on the homepage (consistency audit 2026-11, D9); the full
+     story lives on premium.html. No struck-through price (FTC 16 CFR 233): the founding price with the full price and
+     the day it starts, then the full price alone once it has. */
+  const low = (ks) => Math.min(...ks.map((k) => lowest(COURSES[k]).price));
+  const ap = ORDER.filter((k) => COURSES[k].name.startsWith('AP')), rest = ORDER.filter((k) => !ap.includes(k));
+  const uneven = (ks) => (new Set(ks.map((k) => lowest(COURSES[k]).price)).size > 1 || ks.some((k) => COURSES[k].passes.length > 1) ? '+' : '');
+  const from = founding ? dayAfterUS(founding.until).replace(/,.*/, '').replace(/^([A-Z][a-z]{2})[a-z]*/, '$1') : '';
+  const price = (name, ks) => {
+    const p = low(ks), plus = uneven(ks);
+    return `<div><strong>${name}</strong>${founding
+      ? `<span data-founding-until="${founding.until}"><b>${money(foundingPrice(p))}${plus}</b>${money(p)}${plus} from ${from}</span><span data-founding-after="${founding.until}" hidden><b>${money(p)}${plus}</b></span>`
+      : `<b>${money(p)}${plus}</b>`}</div>`;
+  };
+  return `  <h2 class="sec-h">Free to learn. <span>Pay once for more.</span></h2>
+  <section class="duo" aria-label="Free and Premium">
+    <div>
+      <h3>Free</h3>
+      <ul><li>All notes, forever</li><li>15 questions a day</li><li>One full exam</li></ul>
+      <a class="btn-ghost" href="#subjects">Pick your course</a>
+    </div>
+    <div class="pm">
+      <h3>Premium</h3>
+      <div class="two">
+        <ul><li>Unlimited questions</li><li>Every exam</li><li>Every lesson</li></ul>
+        <div class="pr">${price('AP® Courses', ap)}${price('College, EMT', rest)}</div>
+      </div>
+      <a class="btn-gold" href="premium.html">Try Premium free for 3 days</a>
+      <p class="sure">No card for the trial. Never renews. Refund within 7 days.</p>
+    </div>
   </section>
 <script>(function(){var n=Date.now();[].forEach.call(document.querySelectorAll('[data-founding-until],[data-founding-after]'),function(e){var u=e.getAttribute('data-founding-until'),a=e.getAttribute('data-founding-after');if(u&&n>Date.parse(u+'T23:59:59Z'))e.hidden=true;if(a&&n>Date.parse(a+'T23:59:59Z'))e.hidden=false;});})();</script>`;
 }
@@ -494,31 +501,22 @@ const FAQ = [
 /* Who makes this, how the questions are written and what changes, folded into the FAQ instead of a row of
    cards under it (Olivier, 2026-10-26). They carry links, so they are written as HTML and stay out of the
    FAQPage data. */
-/* Homepage questions, owner comment 2026-11-02 ("make this area better"): ordered by what a new visitor
-   asks first, short answers, and "Who makes LevlPrep?" now says who. */
-const HOME_ABOUT_QA = [
+/* Homepage questions (owner 2026-12-22, docs/two-homes.md): only what the page has not already said. The founder line
+   above answers who makes it, the price card what it costs. */
+const HOME_QA = [
+  ['Do I need an account?', 'No, you can start practicing without one. A free account keeps your progress on every device and starts your 3 days of Premium.'],
   ['How are the questions written?', 'Each one is original and written for LevlPrep, with an explanation for every answer choice. NREMT questions follow current national guidelines and the Registry&rsquo;s 2025 exam outline; every other question follows the lesson that teaches it. <a href="sources.html">Sources and checks</a>.'],
-  ['Who makes LevlPrep?', 'Olivier Testa, an EMT who passed the NREMT studying with LevlPrep. It is an independent project, not a company or a training program, and it has no ads. <a href="about.html">Why I built it</a>.'],
-  ['How do I see what changed?', 'Every corrected question, new lesson and fix is listed by date on <a href="changelog.html">What&rsquo;s new</a>.'],
+  ['What happens when a pass ends?', 'Your progress stays. Only the Premium parts lock again.'],
+  [esc(FAQ[2][0]), esc(FAQ[2][1])],
 ];
 
 function hubFaq() {
-  const item = (q, a) => `      <details class="faq-item"><summary>${q}</summary>
+  const item = ([q, a]) => `      <details class="faq-item"><summary>${q}</summary>
       <p>${a}</p></details>`;
-  const shown = FAQ.map(([q, a], i) => [esc(q), `${esc(i === 1 ? PRICE_SHORT : a)}${i === 1 ? ' <a href="premium.html">Every price, course by course</a>.' : ''}`]);
-  // Two columns, each its own list so opening one answer never leaves a gap beside it:
-  // price and terms on the left, how it is made on the right.
-  /* "Is LevlPrep free?" and "How much does Premium cost?" are answered once, on premium.html (audit 2026-11, D9). */
-  const left = [shown[2], HOME_ABOUT_QA[0]], right = HOME_ABOUT_QA.slice(1);
   return `  <section class="home-faq" aria-labelledby="home-faq-h">
     <h2 id="home-faq-h">Questions</h2>
     <div class="hub-faq">
-      <div class="faq-col">
-${left.map(([q, a]) => item(q, a)).join('\n')}
-      </div>
-      <div class="faq-col">
-${right.map(([q, a]) => item(q, a)).join('\n')}
-      </div>
+${HOME_QA.map(item).join('\n')}
     </div>
     <p class="faq-more">Something else? Email <b>hello@levlprep.com</b>.</p>
   </section>`;
@@ -543,7 +541,7 @@ function hubLd() {
       {
         '@type': 'FAQPage', '@id': `${ORIGIN}/#faq`,
         // The questions the page shows, as it shows them (links dropped).
-        mainEntity: [FAQ[2], ...HOME_ABOUT_QA].map(([q, a]) => ({ '@type': 'Question', name: q.replace(/&rsquo;/g, '’'), acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '').replace(/&rsquo;/g, '’') } })),
+        mainEntity: HOME_QA.map((qa) => qa.map((t) => t.replace(/<[^>]+>/g, '').replace(/&rsquo;/g, '’').replace(/&amp;/g, '&'))).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
       },
       {
         '@type': 'ItemList', name: 'Courses and exam prep on LevlPrep',
@@ -658,9 +656,9 @@ function hubPcalcCard() {
   const BANK = { nremt: N.nremt, ochem: N.ochem, anp: N.anp, apbio: N.apbio, apchem: N.apchem, apphys: N.apphys, apcalc: N.apcalc, apstat: N.apstat, apenv: N.apenv, appsych: N.appsych, apprecalc: N.apprecalc, apcalcbc: N.apcalcbcOwn, apmacro: N.apmacro, apmicro: N.apmicro, aphug: N.aphug, genetics: N.genetics };
   const allQ = OPEN.reduce((n, c) => n + (BANK[c.key] || 0), 0);
   /* The facts strip under the hero is gone (owner comment 2026-11-02: clutter, it repeated the pill and the
-     Free box); the question total, the one fact nothing else said, moved into the hero pill. */
+     Free box); the question total sits in the one line under the headline (owner 2026-12-22). */
   src = between(src, '<!-- hero-facts:start -->', '<!-- hero-facts:end -->',
-    `    <div class="eyebrow">${word.toLowerCase()} courses &middot; ${fmt(allQ)} questions &middot; free to start</div>`, rel);
+    `    <p class="fx">${fmt(allQ)} questions, every answer explained. No account to start.</p>`, rel);
   const m = src.indexOf('<!-- levlprep-structured-data -->');
   if (m === -1) throw new Error('index.html: no <!-- levlprep-structured-data --> marker');
   const s0 = src.indexOf('<script type="application/ld+json">', m);
