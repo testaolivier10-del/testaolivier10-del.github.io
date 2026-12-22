@@ -149,8 +149,13 @@
   function fluidOf(r, ctx){ return FLUIDS[r.pick(ctx.fluids || ['water', 'salt', 'oil'])]; }
   var MATS = [
     { name: 'pine', rho: 500 }, { name: 'oak', rho: 750 }, { name: 'ice', rho: 917 }, { name: 'polyethylene plastic', rho: 950 },
-    { name: 'cork', rho: 240 }, { name: 'aluminum', rho: 2700 }, { name: 'steel', rho: 7800 }, { name: 'concrete', rho: 2400 }, { name: 'brick', rho: 1800 }
+    { name: 'cork', rho: 240 }, { name: 'aluminum', rho: 2700 }, { name: 'steel', rho: 7800 }, { name: 'concrete', rho: 2400 }, { name: 'brick', rho: 1800 },
+    // depth (2026-12-22): more materials, so every kind of problem has a deep pool (docs/tools-v2-phys-fluids-tank-brief.md)
+    { name: 'balsa wood', rho: 160 }, { name: 'maple', rho: 700 }, { name: 'paraffin wax', rho: 900 }, { name: 'copper', rho: 8960 }, { name: 'lead', rho: 11300 },
+    { name: 'glass', rho: 2500 }, { name: 'titanium', rho: 4500 }, { name: 'zinc', rho: 7140 }
   ];
+  /* "an" before a number said with a vowel sound (an 8 cm cube, an 11 cm cube, an 18 cm cube, an 80 kPa) */
+  function aN(x, cap){ var t = String(x), an = /^(8|11|18)(\D|$)|^8\d/.test(t); return (cap ? (an ? 'An' : 'A') : (an ? 'an' : 'a')); }
 
   var GEN = {
     /* 8.1: density from mass and dimensions, then float or sink. */
@@ -175,33 +180,35 @@
     },
     /* 8.3: Archimedes on a fully submerged object (held under or sunk). */
     buoyant: function(r, ctx){
-      var fl = fluidOf(r, ctx), mat = r.pick(MATS.filter(function(x){ return x.rho > 1100; })), side = r.pick([4, 5, 6, 8, 10]);
-      var V = Math.pow(side / 100, 3), Fb = fl.rho * V * G, Fg = mat.rho * V * G;
+      var fl = fluidOf(r, ctx), mat = r.pick(MATS.filter(function(x){ return x.rho > 1100; })), cube = r() < 0.4;
+      var side = r.pick([2, 3, 4, 5, 6, 8, 10, 12, 15]), a = r.pick([4, 5, 6, 8, 10, 12, 15]), b = r.pick([3, 4, 5, 6, 8, 10]), c = r.pick([2, 3, 4, 5]);
+      var V = cube ? Math.pow(side / 100, 3) : a * b * c * 1e-6, Fb = fl.rho * V * G, Fg = mat.rho * V * G, cm3 = cube ? side * side * side : a * b * c;
+      var what = cube ? aN(side, true) + ' ' + side + ' cm cube of ' + mat.name : 'A solid block of ' + mat.name + ', ' + a + ' cm × ' + b + ' cm × ' + c + ' cm,';
       return {
         values: { V: V, rhoF: fl.rho, rhoO: mat.rho, Fb: Fb },
-        text: '<p>A ' + side + ' cm cube of ' + mat.name + ' (ρ = ' + mat.rho + ' kg/m³) rests fully under ' + fl.name.toLowerCase() + ' (ρ = ' + fl.rho + ' kg/m³). ' + gTxt + '</p><p>What is the buoyant force on the cube?</p>',
+        text: '<p>' + what + ' (ρ = ' + mat.rho + ' kg/m³) rests fully under ' + fl.name.toLowerCase() + ' (ρ = ' + fl.rho + ' kg/m³). ' + gTxt + '</p><p>What is the buoyant force on the ' + (cube ? 'cube' : 'block') + '?</p>',
         steps: [
-          num('V', 'Volume of fluid the cube displaces', V, 'm³', { hint: 'Fully submerged: V_displaced = V_cube = side³, in meters.', mistakes: [{ value: side * side * side, why: 'That is cm³. Convert the side to meters first: ' + side + ' cm = ' + (side / 100) + ' m.' }] }),
+          num('V', 'Volume of fluid the ' + (cube ? 'cube' : 'block') + ' displaces', V, 'm³', { hint: cube ? 'Fully submerged: V_displaced = V_cube = side³, in meters.' : 'Fully submerged: V_displaced = V_block = length × width × height, in meters.', mistakes: [{ value: cm3, why: cube ? 'That is cm³. Convert the side to meters first: ' + side + ' cm = ' + (side / 100) + ' m.' : 'That is cm³. Convert each side to meters first (1 cm = 0.01 m), or divide the cm³ by 10⁶.' }] }),
           num('Fb', 'Buoyant force on the cube', Fb, 'N', { hint: 'F_b = ρ_fluid · V_displaced · g.', mistakes: [
             { value: Fg, why: 'You used the cube\'s density. The buoyant force is the weight of the displaced FLUID: use ρ of the ' + fl.name.toLowerCase() + '.' },
             { value: fl.rho * V, why: 'That is the mass of the displaced fluid (kg). Multiply by g to get its weight, which is the buoyant force.' },
             { value: Fg - Fb, why: 'That is the weight minus the buoyant force (what a spring scale would read). The buoyant force alone is ρ_fluid·V·g.' }] }),
-          choice('cmp', 'Compared with the cube\'s weight, the buoyant force is', ['smaller', 'equal', 'larger'], 0,
-            ['Right: F_b = ' + f3(Fb) + ' N and F_g = ' + f3(Fg) + ' N. Same volume, but the fluid is less dense than ' + mat.name + ', so the cube rests on the bottom with a normal force making up the difference.',
-              'Equal only for an object as dense as the fluid (it would hover). Here ρ_cube > ρ_fluid, so F_b < F_g.',
-              'A larger buoyant force would push the cube up to the surface. With ρ_cube > ρ_fluid, the displaced fluid weighs less than the cube.'], '2.C')
+          choice('cmp', 'Compared with the ' + (cube ? 'cube' : 'block') + '\'s weight, the buoyant force is', ['smaller', 'equal', 'larger'], 0,
+            ['Right: F_b = ' + f3(Fb) + ' N and F_g = ' + f3(Fg) + ' N. Same volume, but the fluid is less dense than ' + mat.name + ', so the ' + (cube ? 'cube' : 'block') + ' rests on the bottom with a normal force making up the difference.',
+              'Equal only for an object as dense as the fluid (it would hover). Here ρ_object > ρ_fluid, so F_b < F_g.',
+              'A larger buoyant force would push the ' + (cube ? 'cube' : 'block') + ' up to the surface. With ρ_object > ρ_fluid, the displaced fluid weighs less than the ' + (cube ? 'cube' : 'block') + '.'], '2.C')
         ],
-        solution: ['Fully submerged, so V_displaced = (' + (side / 100) + ' m)³ = ' + f3(V) + ' m³.', 'F_b = ρ_fluid·V·g = ' + fl.rho + ' × ' + f3(V) + ' × 9.8 = ' + f3(Fb) + ' N (the density of the cube does not enter).',
-          'F_g = ρ_cube·V·g = ' + f3(Fg) + ' N, larger, so the cube sinks and the floor pushes up with ' + f3(Fg - Fb) + ' N.']
+        solution: ['Fully submerged, so V_displaced = ' + (cube ? '(' + (side / 100) + ' m)³' : a / 100 + ' m × ' + b / 100 + ' m × ' + c / 100 + ' m') + ' = ' + f3(V) + ' m³.', 'F_b = ρ_fluid·V·g = ' + fl.rho + ' × ' + f3(V) + ' × 9.8 = ' + f3(Fb) + ' N (the density of the ' + (cube ? 'cube' : 'block') + ' does not enter).',
+          'F_g = ρ_object·V·g = ' + f3(Fg) + ' N, larger, so the ' + (cube ? 'cube' : 'block') + ' sinks and the floor pushes up with ' + f3(Fg - Fb) + ' N.']
       };
     },
     /* 8.3: floating: the fraction under the surface. */
     float: function(r, ctx){
       var fl = fluidOf(r, ctx), mats = MATS.filter(function(x){ return x.rho < fl.rho * 0.99; }), mat = r.pick(mats);
-      var frac = mat.rho / fl.rho, side = r.pick([6, 8, 10, 12, 20]), depth = frac * side;
+      var frac = mat.rho / fl.rho, side = r.pick([3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 18, 20, 24, 25, 30, 40]), depth = frac * side;
       return {
         values: { frac: frac, rhoO: mat.rho, rhoF: fl.rho, depth: depth },
-        text: '<p>A ' + side + ' cm cube of ' + mat.name + ' (ρ = ' + mat.rho + ' kg/m³) floats upright in ' + fl.name.toLowerCase() + ' (ρ = ' + fl.rho + ' kg/m³).</p><p>What fraction of its volume is under the surface, and how deep does it sit?</p>',
+        text: '<p>' + aN(side, true) + ' ' + side + ' cm cube of ' + mat.name + ' (ρ = ' + mat.rho + ' kg/m³) floats upright in ' + fl.name.toLowerCase() + ' (ρ = ' + fl.rho + ' kg/m³).</p><p>What fraction of its volume is under the surface, and how deep does it sit?</p>',
         steps: [
           choice('why', 'At rest, floating, the buoyant force on the cube is', ['equal to its weight', 'larger than its weight', 'smaller than its weight'], 0,
             ['Right: it is at rest, so the net force is zero: F_b = F_g. That is the equation that gives the fraction.', 'If F_b were larger, the net force would be upward and the cube would still be rising. At rest, the forces balance.', 'If F_b were smaller, the cube would sink. A floating object at rest has F_b = F_g.'], '3.B'),
@@ -216,7 +223,7 @@
     /* 8.3: a spring scale holds an object fully under the fluid. */
     apparent: function(r, ctx){
       var fl = fluidOf(r, ctx), mat = r.pick(MATS.filter(function(x){ return x.rho > 1500; }));
-      var m = r.pick([0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.80, 1.2, 1.5]), V = m / mat.rho, Fg = m * G, Fb = fl.rho * V * G, T = Fg - Fb;
+      var m = r.pick([0.15, 0.20, 0.25, 0.30, 0.40, 0.45, 0.50, 0.60, 0.75, 0.80, 1.0, 1.2, 1.5, 2.0]), V = m / mat.rho, Fg = m * G, Fb = fl.rho * V * G, T = Fg - Fb;
       return {
         values: { m: m, V: V, Fg: Fg, Fb: Fb, T: T, rhoF: fl.rho, rhoO: mat.rho },
         text: '<p>A ' + f3(m) + ' kg piece of ' + mat.name + ' (ρ = ' + mat.rho + ' kg/m³) hangs from a spring scale, fully under ' + fl.name.toLowerCase() + ' (ρ = ' + fl.rho + ' kg/m³) and not touching the bottom. ' + gTxt + '</p><p>What does the scale read?</p>',
@@ -231,7 +238,7 @@
     },
     /* 8.2: pressure at a depth: gauge vs absolute. */
     pressure: function(r, ctx){
-      var fl = fluidOf(r, ctx), H = r.pick([1.2, 1.5, 2.0, 2.4, 3.0, 4.0, 5.0]), above = M.round(H * r.pick([0.1, 0.2, 0.25, 0.3, 0.4, 0.5]), 2);
+      var fl = fluidOf(r, ctx), H = r.pick([1.2, 1.5, 1.8, 2.0, 2.4, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 6.0]), above = M.round(H * r.pick([0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5]), 2);
       var d = H - above, gauge = fl.rho * G * d, abs = ATM + gauge;
       return {
         values: { H: H, above: above, d: d, gauge: gauge, abs: abs, rhoF: fl.rho },
@@ -247,7 +254,7 @@
     },
     /* 8.4: continuity in a pipe that narrows. */
     continuity: function(r){
-      var d1 = r.pick([2.0, 3.0, 4.0, 5.0, 6.0, 8.0]), k = r.pick([1.5, 2, 2.5, 3, 4]), d2 = M.sig(d1 / k, 2), v1 = r.pick([0.40, 0.60, 0.80, 1.2, 1.5, 2.0]);
+      var d1 = r.pick([2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10]), k = r.pick([1.5, 2, 2.5, 3, 4]), d2 = M.sig(d1 / k, 2), v1 = r.pick([0.30, 0.40, 0.50, 0.60, 0.80, 1.0, 1.2, 1.5, 1.8, 2.0, 2.5]);
       var A1 = PI * Math.pow(d1 / 200, 2), A2 = PI * Math.pow(d2 / 200, 2), v2 = v1 * A1 / A2, Q = A1 * v1;
       return {
         values: { d1: d1, d2: d2, v1: v1, v2: v2, Q: Q },
@@ -287,15 +294,20 @@
     },
     /* 8.4: a hole in a tank: speed from energy (Torricelli). */
     hole: function(r){
-      var H = r.pick([0.80, 1.0, 1.2, 1.5, 2.0]), yh = M.round(H * r.pick([0.1, 0.2, 0.25, 0.4, 0.5]), 2), res = hole(H, yh);
+      var H = M.round(0.60 + 0.15 * r.int(0, 16), 2), yh = M.round(0.05 * r.int(1, Math.floor((H - 0.15) / 0.05 + 1e-9)), 2), res = hole(H, yh);
       return {
         values: { H: H, yHole: yh, h: res.h, v: res.v, range: res.range },
         text: '<p>A wide open tank holds water to a height of ' + f3(H) + ' m. A small hole is ' + f3(yh) + ' m above the floor. The water level drops so slowly that it barely moves. ' + gTxt + '</p><p>How fast does the water leave the hole?</p>',
         steps: [
           num('h', 'Depth of the hole below the surface', res.h, 'm', { mistakes: [{ value: yh, why: 'That is the height of the hole above the floor. The water falls from the SURFACE: h = ' + f3(H) + ' − ' + f3(yh) + '.' }] }),
-          num('v', 'Speed of the water leaving the hole', res.v, 'm/s', { hint: 'Energy per unit volume: ρgh = ½ρv², so v = √(2gh).', mistakes: [{ value: Math.sqrt(G * res.h), why: 'Missing the 2: ½ρv² = ρgh gives v² = 2gh.' }, { value: Math.sqrt(2 * G * yh), why: 'Use the depth below the surface, not the height above the floor.' }] })
+          num('v', 'Speed of the water leaving the hole', res.v, 'm/s', { hint: 'Energy per unit volume: ρgh = ½ρv², so v = √(2gh).', mistakes: [{ value: Math.sqrt(G * res.h), why: 'Missing the 2: ½ρv² = ρgh gives v² = 2gh.' }, { value: Math.sqrt(2 * G * yh), why: 'Use the depth below the surface, not the height above the floor.' }] }),
+          num('range', 'How far from the tank does the jet land on the floor?', res.range, 'm', { hint: 'The water leaves the hole horizontally at v and falls ' + f3(yh) + ' m like a projectile: t = √(2y/g), then x = vt.', practice: '2.B', mistakes: [
+            { value: res.v * Math.sqrt(yh / G), why: 'Missing the 2 in the fall time: y = ½gt², so t = √(2y/g).' },
+            { value: res.v * Math.sqrt(2 * res.h / G), why: 'The jet falls the height of the hole above the floor (' + f3(yh) + ' m), not its depth below the surface.' },
+            { value: res.v * yh, why: 'x = vt needs the time of the fall, t = √(2y/g), not the height.' }] })
         ],
-        solution: ['h = ' + f3(H) + ' − ' + f3(yh) + ' = ' + f3(res.h) + ' m below the surface.', 'Both the surface and the jet are at atmospheric pressure and the surface is nearly still, so Bernoulli gives ρgh = ½ρv²: v = √(2gh) = √(2 × 9.8 × ' + f3(res.h) + ') = ' + f3(res.v) + ' m/s, the speed of a drop falling ' + f3(res.h) + ' m.']
+        solution: ['h = ' + f3(H) + ' − ' + f3(yh) + ' = ' + f3(res.h) + ' m below the surface.', 'Both the surface and the jet are at atmospheric pressure and the surface is nearly still, so Bernoulli gives ρgh = ½ρv²: v = √(2gh) = √(2 × 9.8 × ' + f3(res.h) + ') = ' + f3(res.v) + ' m/s, the speed of a drop falling ' + f3(res.h) + ' m.',
+          'The jet leaves horizontally and falls ' + f3(yh) + ' m: t = √(2 × ' + f3(yh) + ' / 9.8) = ' + f3(res.t) + ' s, so it lands x = vt = ' + f3(res.v) + ' × ' + f3(res.t) + ' = ' + f3(res.range) + ' m from the tank.']
       };
     }
   };

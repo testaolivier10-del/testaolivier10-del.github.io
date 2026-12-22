@@ -895,7 +895,8 @@
       setTimeout(function(){ built = ''; layout(); if(cue && !(tour && tour.active())) cue.show(); }, 30);
     }
     stage.__ft = { st: st, geo: function(){ return G; }, buoy: buoyState, press: pressState, flow: flowState, drawn: function(){ return drawn; }, layout: layout, sim: function(){ return sim; },
-      set: function(o){ Object.assign(st[st.tab], o); if(o.obj || o.fl){ syncPicks(); built = ''; layout(); } else { makeControls(); paint(); } }, pipeR: function(x){ return rad(x); }, vAt: function(x){ return vAt(x); } };
+      set: function(o){ Object.assign(st[st.tab], o); if(o.obj || o.fl){ syncPicks(); built = ''; layout(); } else { makeControls(); paint(); } }, pipeR: function(x){ return rad(x); }, vAt: function(x){ return vAt(x); },
+      finish: function(){ if(sim){ sim.end(); settle(); } }, hold: function(zb){ sim = null; hand = { zb: zb }; paint(); }, letGo: function(){ goB.click(); } };
     stage.setAttribute('data-tab', 'buoy');
     return {
       shown: shown,

@@ -249,16 +249,71 @@
         'The net external force on the two-cart system is zero, so its momentum, and v<sub>cm</sub> = p/M, stay the same through any collision.'],
       values: { m1: m1, m2: m2, v1: v1, v2: v2 } };
   }
-  /* Momentum or energy? Situations a student must sort. */
+  /* Momentum or energy? Situations a student must sort. Depth (2026-12-22, docs/tools-v2-phys-collision-lab-brief.md):
+     each kind of situation is told with several different objects, so the pool of pairs runs to thousands. The first
+     seven are the original situations, kept first and unchanged. */
+  var WM = {
+    stick: 'Momentum: the net external force is zero during the collision, and a sticky collision does not conserve kinetic energy.',
+    swing: 'Momentum for the impact (it is sticky, so K is not conserved there). Energy only for the swing afterwards.',
+    push: 'Momentum: the push is internal, so the total stays 0. The energy they used came from their muscles, which you are not given.',
+    through: 'Momentum: the forces between bullet and block are internal; heating means kinetic energy is not conserved.',
+    split: 'Momentum: the forces that split it are internal, so the total momentum stays 0; the energy released is not given.',
+    catch: 'Momentum: the catch is a sticky collision (kinetic energy is lost), and nothing outside pushes sideways during it.'
+  };
+  var WE = {
+    ramp: 'Energy: gravity (an external force on the object) changes its momentum, but in the object-Earth system with no friction, K + U<sub>g</sub> is constant.',
+    spring: 'Energy: the wall holds the spring, an external force, so momentum is not conserved; in the object-spring system with no friction, U<sub>s</sub> becomes K.',
+    rough: 'Energy (work): friction is an external force, so momentum is not conserved; the work done by friction removes the kinetic energy.',
+    pend: 'Energy: the string pulls at right angles to the motion and does no work, so K + U<sub>g</sub> stays the same; momentum changes direction all the time.',
+    drop: 'Energy: gravity and the spring change the momentum, but with no friction K + U<sub>g</sub> + U<sub>s</sub> stays the same.'
+  };
   var CHOOSE = [
-    { t: 'Two carts collide and stick. You know both masses and both velocities before. Find their speed after.', c: 0, w: 'Momentum: the net external force is zero during the collision, and a sticky collision does not conserve kinetic energy.' },
-    { t: 'A cart rolls down a frictionless ramp from a known height. Find its speed at the bottom.', c: 1, w: 'Energy: gravity (an external force on the cart) changes its momentum, but in the cart-Earth system with no friction, K + U<sub>g</sub> is constant.' },
-    { t: 'A ball of clay hits a block hanging from a string and sticks; the pair swings up. Find the speed just after impact.', c: 0, w: 'Momentum for the impact (it is sticky, so K is not conserved there). Energy only for the swing afterwards.' },
-    { t: 'A compressed spring launches a block across a frictionless floor. Find the block\'s speed.', c: 1, w: 'Energy: the wall holds the spring, an external force, so momentum is not conserved; in the block-spring system with no friction, U<sub>s</sub> becomes K.' },
-    { t: 'An ice skater pushes off from another skater; both start at rest. Find the second skater\'s speed from the first one\'s.', c: 0, w: 'Momentum: the push is internal, so the total stays 0. The energy they used came from their muscles, which you are not given.' },
-    { t: 'A sled slides to a stop on rough snow. Find how far it goes from its starting speed and the friction force.', c: 1, w: 'Energy (work): friction is an external force, so momentum is not conserved; the work done by friction removes the kinetic energy.' },
-    { t: 'A bullet passes through a block on a frictionless table. Find the block\'s speed from the bullet\'s speeds before and after.', c: 0, w: 'Momentum: the forces between bullet and block are internal; heating means kinetic energy is not conserved.' }
-  ];
+    { t: 'Two carts collide and stick. You know both masses and both velocities before. Find their speed after.', c: 0, w: WM.stick },
+    { t: 'A cart rolls down a frictionless ramp from a known height. Find its speed at the bottom.', c: 1, w: WE.ramp },
+    { t: 'A ball of clay hits a block hanging from a string and sticks; the pair swings up. Find the speed just after impact.', c: 0, w: WM.swing },
+    { t: 'A compressed spring launches a block across a frictionless floor. Find the block\'s speed.', c: 1, w: WE.spring },
+    { t: 'An ice skater pushes off from another skater; both start at rest. Find the second skater\'s speed from the first one\'s.', c: 0, w: WM.push },
+    { t: 'A sled slides to a stop on rough snow. Find how far it goes from its starting speed and the friction force.', c: 1, w: WE.rough },
+    { t: 'A bullet passes through a block on a frictionless table. Find the block\'s speed from the bullet\'s speeds before and after.', c: 0, w: WM.through }
+  ].concat([
+    ['Two railroad cars couple together on a level track. You know both masses and both velocities before. Find their speed after.', 'stick'],
+    ['Two bumper cars lock bumpers when they hit. You know both masses and both velocities before. Find their speed after.', 'stick'],
+    ['Two hockey players collide on the ice and hold on to each other. You know both masses and both velocities before. Find their speed after.', 'stick'],
+    ['A puck with putty on its face slides into a second puck on an air table and sticks. You know both masses and velocities before. Find their speed after.', 'stick'],
+    ['Two lumps of clay fly toward each other and stick in midair. You know both masses and both velocities before. Find their velocity just after.', 'stick'],
+    ['A dart hits a wooden block hanging from a cord and sticks; the pair swings up. Find the speed just after impact.', 'swing'],
+    ['A lump of wet snow hits a sack hanging from a rope and sticks; the pair swings up. Find the speed just after impact.', 'swing'],
+    ['A bullet embeds in a block hanging from two strings (a ballistic pendulum). Find the speed just after impact.', 'swing'],
+    ['An astronaut floating at rest pushes off from a satellite also at rest. Find the satellite\'s speed from the astronaut\'s.', 'push'],
+    ['A skateboarder standing on a board throws a heavy ball forward; both start at rest. Find the skateboarder\'s speed from the ball\'s.', 'push'],
+    ['Two carts at rest on a track are pushed apart by a spring released between them. Find one cart\'s speed from the other\'s.', 'push'],
+    ['A person at rest in a rowboat steps toward the front of the boat. Find the boat\'s speed from the person\'s.', 'push'],
+    ['A cannon on frictionless wheels fires a cannonball. Find the cannon\'s recoil speed from the ball\'s speed.', 'push'],
+    ['An arrow passes through an apple on a frictionless table. Find the apple\'s speed from the arrow\'s speeds before and after.', 'through'],
+    ['A pellet passes through a foam block on an air track. Find the block\'s speed from the pellet\'s speeds before and after.', 'through'],
+    ['A firework shell at rest in the air bursts into two pieces. You know both masses and one piece\'s speed. Find the other\'s.', 'split'],
+    ['A rocket stage at rest in deep space separates into two parts. You know both masses and one part\'s speed. Find the other\'s.', 'split'],
+    ['A radioactive nucleus at rest splits into two fragments. You know both masses and one fragment\'s speed. Find the other\'s.', 'split'],
+    ['A skater at rest catches a heavy ball thrown at a known speed. Find the skater\'s speed just after the catch.', 'catch'],
+    ['A person on a frictionless cart catches a sandbag thrown at a known speed. Find their speed just after the catch.', 'catch'],
+    ['A goalie at rest on the ice catches a puck moving at a known speed. Find the goalie\'s speed just after the catch.', 'catch'],
+    ['A block slides down a frictionless incline from a known height. Find its speed at the bottom.', 'ramp'],
+    ['A skateboarder rolls down a smooth half pipe from a known height. Find the skateboarder\'s speed at the bottom.', 'ramp'],
+    ['A roller coaster car rolls from rest at a known height along a frictionless track. Find its speed at a lower point.', 'ramp'],
+    ['A marble rolls from rest down a smooth curved track from a known height. Find its speed at the bottom.', 'ramp'],
+    ['A bead slides along a frictionless wire from rest at a known height. Find its speed where the wire is lowest.', 'ramp'],
+    ['A compressed spring launches a toy car across a frictionless table. Find the car\'s speed.', 'spring'],
+    ['A spring gun fires a ball straight up. Find how high the ball rises from the spring\'s compression.', 'drop'],
+    ['A block on a frictionless floor runs into a spring fixed to a wall. Find how far the spring is squeezed.', 'spring'],
+    ['A box slides to a stop on a rough concrete floor. Find how far it goes from its starting speed and the friction force.', 'rough'],
+    ['A hockey puck slides to a stop on rough ice. Find how far it goes from its starting speed and the friction force.', 'rough'],
+    ['A car skids to a stop on a dry road. Find how far it skids from its starting speed and the friction force.', 'rough'],
+    ['A pendulum bob is released from a known height above its lowest point. Find its speed at the bottom.', 'pend'],
+    ['A child on a swing starts from rest at a known height above the lowest point. Find the speed at the bottom.', 'pend'],
+    ['A wrecking ball swings down from a known height above its lowest point. Find its speed at the bottom.', 'pend'],
+    ['A ball is dropped from a known height onto a vertical spring. Find how far the spring compresses.', 'drop'],
+    ['A block is dropped from a known height onto a spring standing on the floor. Find the most the spring is squeezed.', 'drop']
+  ].map(function(x){ var mom = !!WM[x[1]]; return { t: x[0], c: mom ? 0 : 1, w: mom ? WM[x[1]] : WE[x[1]], kind: x[1] }; }));
   function genChoose(r, ctx){
     var pick = [], pool = CHOOSE.slice();
     while(pick.length < 2){ var i = r.int(0, pool.length - 1); pick.push(pool.splice(i, 1)[0]); }

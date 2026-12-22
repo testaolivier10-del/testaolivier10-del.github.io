@@ -105,3 +105,34 @@ test('the shipped data passes, and the validator catches planted mistakes', () =
     assert.ok(check(d, map).some(e => /step cons keyed/.test(e)));
   } finally { C.generate = orig; }
 });
+
+/* Depth (tools v2, 2026-12-22): every kind of problem has its own deep pool. Over 3000 seeds, at least 300 different
+   problems and, where the last step is a number, at least 100 different final answers (to 4 significant figures).
+   And no "a 8", "a 11", "a 18" or "a 80" anywhere a student reads. */
+const AN_RE = /\b[Aa] (8|11|18|8\d)(\b|\.)/;
+function allText(p){ return [p.text, ...(p.solution || []), ...p.steps.map(x => [x.label, x.hint || '', ...(x.why || []), ...(((x.cell && x.cell.mistakes) || []).map(m => m.why)), ...(x.options || [])].join(' '))].join(' '); }
+test('collision-lab: every kind has a deep pool of problems and of final answers', () => {
+  for (const c of data().contexts) for (const t of c.types) {
+    const probs = new Set(), finals = new Set();
+    for (let s = 1; s <= 3000; s++) {
+      const p = C.generate(M.rng(s), c, t); probs.add(JSON.stringify(p.values) + '|' + p.text);
+      const nums = p.steps.filter(x => x.cell); if (nums.length) finals.add(Number(nums[nums.length - 1].cell.answer).toPrecision(4));
+      if (s <= 600) { const bad = allText(p).match(AN_RE); assert.ok(!bad, `${c.id}:${t} seed ${s}: "a" before a number said with a vowel: ${bad && bad[0]}`); }
+    }
+    assert.ok(probs.size >= 300, `${c.id}:${t} has only ${probs.size} different problems`);
+    if (finals.size) assert.ok(finals.size >= 100, `${c.id}:${t} has only ${finals.size} different final answers`);
+  }
+});
+
+test('collision-lab: Momentum or energy? draws from a wide set of situations, both answers keyed often', () => {
+  const c = data().contexts.find(x => x.types.includes('choose')), seen = new Set(); let mom = 0, n = 0;
+  for (let s = 1; s <= 3000; s++) { const p = C.generate(M.rng(s), c, 'choose'); p.values.picks.forEach(i => { seen.add(i); n++; if (C.CHOOSE[i].c === 0) mom++; }); }
+  assert.ok(seen.size >= 40, `only ${seen.size} situations`);
+  assert.ok(mom / n > 0.3 && mom / n < 0.7, `momentum keyed ${mom} of ${n}`);
+});
+test('collision-lab: momentum bar charts have many different answers', () => {
+  for (const c of data().contexts.filter(x => x.types.includes('bars'))) {
+    const ans = new Set(); for (let s = 1; s <= 3000; s++) { const v = C.generate(M.rng(s), c, 'bars').values; ans.add([v.kind, v.pA, v.pB, v.fA, v.fB].join()); }
+    assert.ok(ans.size >= 40, `${c.id}: only ${ans.size} different bar charts`);
+  }
+});

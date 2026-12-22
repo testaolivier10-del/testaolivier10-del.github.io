@@ -102,8 +102,8 @@
 
   function genPeriod(r, ctx, g){
     if(r() < 0.5){
-      var m = r.pick([0.20, 0.25, 0.40, 0.50, 0.80, 1.2, 2.0]), k = r.pick([20, 25, 40, 50, 80, 100, 150, 200]);
-      var T = TAU * Math.sqrt(m / k), A = r.pick([0.030, 0.050, 0.080, 0.10]);
+      var m = r.pick([0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.75, 0.80, 1.0, 1.2, 1.5, 2.0]), k = r.pick([10, 12, 15, 18, 20, 25, 30, 40, 50, 60, 75, 80, 100, 120, 150, 200]);
+      var T = TAU * Math.sqrt(m / k), A = r.pick([0.020, 0.030, 0.040, 0.050, 0.060, 0.080, 0.10, 0.12]);
       var text = '<p>A ' + f(m, 2) + ' kg cart is attached to a spring of spring constant ' + f(k, 2) + ' N/m on a level, frictionless track. It is pulled ' + f(A, 2) + ' m from equilibrium and released.</p>';
       return { type: 'period', text: text, values: { sys: 'spring', m: m, k: k, A: A }, fig: { kind: 'spring', A: A },
         steps: [
@@ -120,8 +120,8 @@
     }
     var P = r.pick(ctx.planets ? PLANETS.filter(function(p){ return ctx.planets.indexOf(p.name) > -1; }) : PLANETS);
     var gg = P.name === 'Earth' ? g : P.g;
-    var L = r.pick([0.25, 0.40, 0.50, 0.60, 0.80, 1.0, 1.5, 2.0]), mm = r.pick([0.10, 0.20, 0.50, 1.0]);
-    var T2 = TAU * Math.sqrt(L / gg), ang = r.pick([4, 5, 6, 8, 10]);
+    var L = r.pick([0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.75, 0.80, 1.0, 1.2, 1.5, 1.8, 2.0, 2.5, 3.0]), mm = r.pick([0.05, 0.10, 0.20, 0.25, 0.50, 1.0, 2.0]);
+    var T2 = TAU * Math.sqrt(L / gg), ang = r.pick([3, 4, 5, 6, 7, 8, 9, 10]);
     var text2 = '<p>A ' + f(mm, 2) + ' kg bob hangs from a light string ' + f(L, 2) + ' m long on ' + P.name + ' (g = ' + gg + ' m/s²). It is pulled ' + ang + '° to the side and released.</p>';
     return { type: 'period', text: text2, values: { sys: 'pendulum', m: mm, L: L, g: gg, planet: P.name }, fig: { kind: 'pendulum', ang: ang },
       steps: [
@@ -139,17 +139,18 @@
   }
 
   /* change: functional dependence. */
-  var FACTORS = [4, 9, 16, 0.25];
-  function ftxt(k){ return k === 0.25 ? 'one quarter' : k + ' times'; }
+  var FACTORS = [4, 9, 16, 25, 0.25, 1 / 9, 1 / 16];
+  function ftxt(k){ return k < 1 ? 'one ' + ({ 4: 'quarter', 9: 'ninth', 16: 'sixteenth' })[Math.round(1 / k)] : k + ' times'; }
+  function ktxt(k){ return k < 1 ? '1/' + Math.round(1 / k) : String(k); }
   function genChange(r, ctx){
     var which = r.pick(['m', 'k', 'L', 'g', 'A', 'mp']), k = r.pick(FACTORS);
     var sys = which === 'L' || which === 'g' || which === 'mp' ? 'pendulum' : 'spring';
     var thing = { m: 'the mass on the spring', k: 'the spring constant', L: 'the pendulum\'s length', g: 'the gravitational field (another planet)', A: 'the spring\'s amplitude', mp: 'the pendulum bob\'s mass' }[which];
     var ratio = which === 'm' || which === 'L' ? Math.sqrt(k) : which === 'k' || which === 'g' ? 1 / Math.sqrt(k) : 1;
-    var T0 = r.pick([0.80, 1.2, 1.5, 2.0, 2.4]);
+    var T0 = r.pick([0.30, 0.35, 0.40, 0.45, 0.75, 1.3, 2.8, 0.50, 0.60, 0.70, 0.80, 0.90, 1.0, 1.1, 1.2, 1.4, 1.5, 1.6, 1.8, 2.0, 2.2, 2.4, 2.5, 3.0]);
     var text = '<p>A ' + (sys === 'spring' ? 'mass on a spring' : 'simple pendulum (small swings)') + ' has a period of ' + f(T0, 2) + ' s. Then ' + thing + ' is made ' + ftxt(k) + ' as ' + (k < 1 ? 'large as before' : 'large') + ', and nothing else changes.</p>';
     // Options: ×√k, ×1/√k, ×k, ×1 (written as fractions for k = 1/4).
-    var sk = Math.sqrt(k), opts = k < 1 ? ['×1/2', '×2', '×1/4', '×1 (no change)'] : ['×' + sk, '×1/' + sk, '×' + k, '×1 (no change)'];
+    var sk = Math.sqrt(k), inv = Math.round(1 / sk), opts = k < 1 ? ['×1/' + inv, '×' + inv, '×1/' + Math.round(1 / k), '×1 (no change)'] : ['×' + sk, '×1/' + sk, '×' + k, '×1 (no change)'];
     var right = ratio === 1 ? 3 : Math.abs(ratio - sk) < 1e-9 ? 0 : 1;
     var rule = sys === 'spring' ? 'T = 2π√(m/k)' : 'T = 2π√(ℓ/g)';
     var why = [
@@ -167,13 +168,13 @@
           { value: T0 / ratio, why: 'The other way round: ' + rule + '.' }] }),
         num('f', 'The new frequency', 1 / T1, 'Hz', { practice: '2.B', mistakes: [{ value: T1, why: 'That is the period. f = 1/T.' }] })
       ],
-      solution: [rule + '. ' + (ratio === 1 ? 'There is no ' + (which === 'A' ? 'amplitude' : 'bob mass') + ' in it, so the period is unchanged.' : 'Making ' + thing + ' ' + ftxt(k) + ' as large multiplies T by ' + (ratio > 1 ? '√' : '1/√') + (k < 1 ? '(' + (ratio > 1 ? '1/4' : '4') + ')' : k) + ' = ' + f(ratio, 2) + '.'),
+      solution: [rule + '. ' + (ratio === 1 ? 'There is no ' + (which === 'A' ? 'amplitude' : 'bob mass') + ' in it, so the period is unchanged.' : 'Making ' + thing + ' ' + ftxt(k) + ' as large multiplies T by ' + (which === 'm' || which === 'L' ? '√' : '1/√') + '(' + ktxt(k) + ') = ' + f(ratio, 2) + '.'),
         'New period ' + f(T0, 2) + ' × ' + f(ratio, 2) + ' = ' + f(T1, 3) + ' s; frequency 1/T = ' + f(1 / T1, 3) + ' Hz.'] };
   }
 
   /* points: where speed and acceleration are largest, with values. */
   function genPoints(r, ctx){
-    var m = r.pick([0.25, 0.40, 0.50, 1.0, 2.0]), k = r.pick([16, 25, 36, 50, 64, 100]), A = r.pick([0.040, 0.050, 0.080, 0.10, 0.12]);
+    var m = r.pick([0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.80, 1.0, 1.5, 2.0]), k = r.pick([10, 16, 20, 25, 30, 36, 40, 50, 64, 80, 100, 120]), A = r.pick([0.020, 0.030, 0.040, 0.050, 0.060, 0.080, 0.10, 0.12]);
     var w = Math.sqrt(k / m), vmax = A * w, amax = A * w * w;
     var text = '<p>A ' + f(m, 2) + ' kg block on a frictionless table is attached to a spring (k = ' + f(k, 2) + ' N/m) and oscillates with an amplitude of ' + f(A, 2) + ' m.</p>';
     var PTS = ['At equilibrium (x = 0)', 'At either end (x = ±A)', 'Halfway between, at x = ±A/2', 'It is the same everywhere'];
@@ -216,8 +217,8 @@
 
   /* graph: read an x-t graph. */
   function genGraph(r, ctx){
-    var A = r.pick([0.020, 0.030, 0.040, 0.050, 0.060, 0.080]), T = r.pick([0.40, 0.50, 0.80, 1.0, 1.2, 1.6, 2.0]);
-    var start = r.pick(['top', 'zero-up', 'bottom']), m = r.pick([0.20, 0.50, 1.0]);
+    var A = r.pick([0.010, 0.012, 0.015, 0.018, 0.020, 0.025, 0.030, 0.035, 0.040, 0.045, 0.050, 0.060, 0.070, 0.080, 0.090, 0.10, 0.12, 0.15]), T = r.pick([0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.75, 0.80, 1.0, 1.2, 1.25, 1.5, 1.6, 2.0, 2.4, 2.5, 3.0]);
+    var start = r.pick(['top', 'zero-up', 'bottom']), m = r.pick([0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60, 0.80, 1.0, 1.5, 2.0]);
     var k = m * Math.pow(TAU / T, 2), vmax = A * TAU / T;
     var phase = start === 'top' ? 0 : start === 'bottom' ? Math.PI : -Math.PI / 2;
     // A moment to ask about: a quarter, half or three quarters of a period.
