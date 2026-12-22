@@ -72,3 +72,22 @@ ids (`energy-chain:<context>:<step>`) unchanged; the validator rechecks every ke
 
 ## Checks (builder, 2026-12-22)
 See the shared paragraph in `docs/tools-v2-apenv-air-pollution-brief.md`.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/apenv-lean3-review-2026-12-22.md`. Tests: `scripts/test/apenv-tool-lean3-review.test.mjs`.
+- M1: coal and gas have one CO₂ figure each, the U.S. fleet's at the plant (EIA: 2.31 lb = 1,048 g and 0.96 lb =
+  435 g per kWh), in the CO₂ tab, the "?" table and text, the takeaways and the drills. The CO₂ tab stacks coal and gas
+  at the plant and the others over their life cycle (IPCC AR5), and says so in the cause line, the table column
+  ("CO₂ in the bags per kWh", each value marked "at the plant" or "life cycle"), the "?" text and How it works. The
+  AR5 coal and gas medians (820, 490) are gone (`life: null`; `E.co2Bag(id)` gives the figure and its basis). The
+  takeaway reads "Natural gas puts out about 42% of coal's CO₂ at the plant: less than half", computed from the bags;
+  the drill's whys now say "less than half" (42%), matching its "more than half" key. A test checks that no coal or
+  gas figure takes two values across both tools' models, data, drills (400 seeds) and pages. Open for the author: a
+  cited U.S. fleet life cycle value (needs-author).
+- M2: the wind takeaway ends "the rest passes the blades or leaves as heat"; the intro says the same.
+- Should fix 12: "the gas and steam turbines lose" (verb follows a plural step name); the fuel drill's solution gives
+  the fuel energy to 6 figures both times. Should fix 13: the CO₂ drill says "Ignore the power lines here".
+- Should fix 14: on a phone the CO₂ tab's tick labels sit below the meter knob. Should fix 16: the board's small
+  plants were faint because the tile's `rect` rule also emptied the plant's own rects (now `> rect`), and they get
+  stronger fills.
+- Sweeps 390 and 1440, light and dark: 44 states, 676 checks, 0 failures each.

@@ -37,14 +37,14 @@ export function science(model) {
 
 /* The lowest pH each animal lives in (EPA, "Effects of Acid Rain: Surface Waters"; EPA's text gives frogs about 4 and
    mayflies 5.5), typed here by hand so the animal key is checked outside the model. */
-const EPA_PH = { Snails: 6.0, Clams: 6.0, Bass: 5.5, Crayfish: 5.5, Mayfly: 5.5, Trout: 5.0, Salamanders: 5.0, Perch: 4.5, Frogs: 4.0 };
+const EPA_PH = { Snails: 6.0, Clams: 6.0, Bass: 5.5, Crayfish: 5.5, Mayflies: 5.5, Trout: 5.0, Salamanders: 5.0, Perch: 4.5, Frogs: 4.0 };
 const FIXED = { NOx: /^Nitrogen oxides/, SO2: /^Sulfur dioxide/, PM: /^Particulate/, VOC: /^Volatile/, CO: /^Carbon monoxide/, Pb: /^Lead/ };
 export function recheck(p, c, w, errs) {
   const { Calc, Expr, model, M } = runtime('air-pollution');
   const g = p.given, bad = m => errs.push(`${w}: ${m}`);
   if (!g) return bad('no givens on the problem');
   if (p.type === 'smog') {
-    const d = model.smogDay({ cars: g.cars, sun: g.sun });
+    const d = model.smogDay({ cars: g.cars, sun: g.sun, rush: g.rush });
     const wh = step(p, 'o3'); if (!wh) return bad('no curve question');
     if (!right(wh).startsWith(`Curve ${g.order.indexOf(g.ask) + 1} `)) bad('curve key');
     if (Math.abs(g.peaks.O3 - d.peaks.O3.hour) > 1e-9) bad('peak given');
@@ -54,8 +54,8 @@ export function recheck(p, c, w, errs) {
     const k = step(p, 'secondary'); if (k && !(/SECONDARY/.test(k.label) ? /^(Ozone|Sulfuric acid|Nitric acid)/ : /^(Nitric oxide|Carbon monoxide|Sulfur dioxide|Volatile)/).test(right(k))) bad('primary or secondary key');
     if (k && k.options.filter((o, i) => i !== k.correct).some(o => (/SECONDARY/.test(k.label) ? /^(Ozone|Sulfuric acid|Nitric acid)/ : /^(Nitric oxide|Carbon monoxide|Sulfur dioxide|Volatile)/).test(o))) bad('a second right answer in the primary or secondary question');
     const f = step(p, 'first'); if (f && !/^NO,/.test(right(f))) bad('first key');
-    const cs = step(p, 'cars'); if (cs && !(/^Falls/.test(right(cs)) && model.smogDay({ cars: M.round(g.cars * 0.7, 2), sun: g.sun }).peaks.O3.value < d.peaks.O3.value)) bad('fewer cars key');
-    const cl = step(p, 'cloud'); if (cl && !(/^Much lower/.test(right(cl)) && model.smogDay({ cars: g.cars, sun: 0.3 }).peaks.O3.value < d.peaks.O3.value * 0.7)) bad('cloud key');
+    const cs = step(p, 'cars'); if (cs && !(/^Falls/.test(right(cs)) && model.smogDay({ cars: M.round(g.cars * 0.7, 2), sun: g.sun, rush: g.rush }).peaks.O3.value < d.peaks.O3.value)) bad('fewer cars key');
+    const cl = step(p, 'cloud'); if (cl && !(/^Much lower/.test(right(cl)) && model.smogDay({ cars: g.cars, sun: 0.3, rush: g.rush }).peaks.O3.value < d.peaks.O3.value * 0.7)) bad('cloud key');
   } else if (p.type === 'inversion') {
     const L = step(p, 'layer'), rows = /<tbody>([\s\S]*)<\/tbody>/.exec(p.text)[1].match(/<tr><td>(\d+) m<\/td><td>([−\-\d.]+) °C<\/td><\/tr>/g).map(r => { const m = /(\d+) m<\/td><td>([−\-\d.]+)/.exec(r); return [+m[1], +m[2].replace('−', '-')]; }).sort((a, b) => a[0] - b[0]);
     // read the table as a student would: the rows where the next row up is warmer
@@ -80,6 +80,13 @@ export function recheck(p, c, w, errs) {
       if (!g.lake) bad('an animal question on rain');
       if (!(EPA_PH[right(an)] < g.a)) bad(`${right(an)} cannot live at pH ${g.a}`);
       an.options.forEach((o, i) => { if (i !== an.correct && !(EPA_PH[o] > g.a)) bad(`${o} could also live at pH ${g.a}`); });
+    }
+    // which dies out first: the keyed animal has the highest limit of the four, and no other shares it
+    const fs = step(p, 'first');
+    if (fs) {
+      if (!g.lake) bad('a "dies out first" question on rain');
+      const k = EPA_PH[right(fs)];
+      fs.options.forEach((o, i) => { if (!(o in EPA_PH)) bad(`unknown animal ${o}`); if (i !== fs.correct && !(EPA_PH[o] < k)) bad(`${o} dies out as early as ${right(fs)}`); });
     }
     if (!(g.a < 5.6)) bad('the acid water must be below 5.6');
     if (!g.lake && !(g.b <= 5.6)) bad('the comparison rain cannot be cleaner than unpolluted rain (pH 5.6)');

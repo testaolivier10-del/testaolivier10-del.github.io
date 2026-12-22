@@ -58,3 +58,27 @@ of 70 drills use). Context ids, step keys and record ids (`calculation-studio:<c
 
 ## Checks (builder, 2026-12-22)
 See the shared paragraph in `docs/tools-v2-apenv-air-pollution-brief.md`.
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/apenv-lean3-review-2026-12-22.md`. Tests: `scripts/test/apenv-tool-lean3-review.test.mjs`.
+- M1 and should fix 1: the coal chain uses 18.7 million BTU a ton (was 19) and 2.0 tons of CO₂ a ton, so it lands on
+  2.31 lb (1.05 kg) of CO₂ per kWh, Energy chain's figure; the coal-plant drill states 1.05 kg per kWh ("the U.S.
+  average for coal plants", was 0.9), and How it works' example uses it.
+- M4: the biomagnification start is rounded to 9 figures when drawn (no "0.000100000001"); a wider multiplier list
+  keeps the pool above its floor (the old count was inflated by the float noise).
+- M5: `unitText` pairs every kW with an h and writes a repeated unit as a square: "464 kWh²/BTU", "mi²/yr·gal".
+- M6: the kit's `K.drag` reads `o.max` live, so the page keeps its options object (`knobO`) and sets `knobO.max` with
+  the input's max: the knob drags and steps (arrow keys) over the scene's whole range and opens where the start is.
+  No kit change. The knob now rides a drawn dotted track under the meter, its ends labelled with the least and
+  greatest start, kept wholly on the picture at every width; the meter box shows the reading (its name above it), so
+  the knob carries no tag. The sweep drags the knob in every scene (reaching every start value, both ends, arrow keys)
+  and `--perf` drags it along the whole track and back.
+- Should fix 5: trophic and food chain figures label only the given level until the answer is in.
+- Should fix 6: scientific notation keeps 3 figures ("9.80 × 10²"); the solution brackets each power of ten.
+  Should fix 7: "then how many MWh". Should fix 8: "persistent: it stays in tissue and is not excreted" (DDT in fat,
+  methylmercury bound to protein).
+- Should fix 9: scene buttons wide enough for "Power plant" beside the badge; no meter post through the coal cars; the
+  coal, gallons and liters-a-day pills sit on the ground strip, clear of the knob; the CO₂ cloud stays below the
+  buttons; the lights' kWh meter is as wide as its longest reading.
+- Sweeps 390 and 1440, light and dark: 38 states, 590 checks, 0 failures each. CPU ×4 at 1440 with a real drag of the
+  knob: median 16.7 ms, p95 33.3 ms (two runs), under the 50.5 ms line.

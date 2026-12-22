@@ -179,3 +179,7 @@
 .apv-sal{fill:#E0883A;stroke:#5E3018;stroke-width:1;}
 .apv-frog{fill:#5FA048;stroke:#2E5A22;stroke-width:1;}
 @media (prefers-reduced-motion: reduce){ .apv-an,.apv-sky,.apv-drop,.apv-lakew{transition:none;} }
+
+/* review fixes 2026-12-23: the weather station's label on a chip, readable over the buildings in both themes */
+.apv-svg .apv-wsbg{fill:#FFFFFF;stroke:var(--apv-warm);stroke-width:1.5;} :root[data-theme="dark"] .apv-svg .apv-wsbg{fill:#14202C;}
+.apv-svg .apv-wsn{stroke:none;} .apv-svg .apv-wsn.is-on{fill:#A4400F;} :root[data-theme="dark"] .apv-svg .apv-wsn.is-on{fill:#FFB27A;}

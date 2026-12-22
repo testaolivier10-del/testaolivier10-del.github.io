@@ -80,7 +80,7 @@ test('air-pollution: rain pH, buffering and the tolerance chart', () => {
   for (const r of [4.2, 4.6, 5.0]) assert.ok(model.lakePH(r, true) > model.lakePH(r, false), 'limestone buffers');
   const T = model.TOLERANCE;
   assert.equal(T.find(a => a.name === 'Frogs').ph, 4.0);
-  assert.equal(T.find(a => a.name === 'Mayfly').ph, 5.5);
+  assert.equal(T.find(a => a.name === 'Mayflies').ph, 5.5);
   // the acid-rain gases are SO2 and NOx only
   assert.equal(Object.keys(model.POLL).filter(k => model.POLL[k].acid).join(','), 'NOx,SO2,H2SO4');
   // pH drill: 10^(difference)

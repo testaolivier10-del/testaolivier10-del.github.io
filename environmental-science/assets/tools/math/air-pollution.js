@@ -46,17 +46,17 @@
   var K = { j: 17.58, kt: 1.12, kr: 0.266, ks: 0.92, eNO: 46.6, eNO2: 1.82, lN: 0.0375, bg: 28, dep: 0.02, eV: 58.4, lV: 0.0083, rd: 0.106 };
   function gauss(t, m, s){ var z = (t - m) / s; return Math.exp(-0.5 * z * z); }
   function sunAt(h){ return h > 6 && h < 19 ? Math.sin(Math.PI * (h - 6) / 13) : 0; }
-  function trafficAt(h){ return 0.04 + gauss(h, 7.5, 1.0) + 0.6 * gauss(h, 17.5, 1.3) + 0.35 * gauss(h, 12.5, 2.5); }
+  function trafficAt(h, rush){ return 0.04 + gauss(h, rush == null ? 7.5 : rush, 1.0) + 0.6 * gauss(h, 17.5, 1.3) + 0.35 * gauss(h, 12.5, 2.5); }
   function mixAt(h){ return 0.15 + (h > 8 && h < 20 ? 0.6 * Math.sin(Math.PI * (h - 8) / 12) : 0); }
   var cache = {};
   function smogDay(o){
     o = o || {};
-    var cars = o.cars == null ? 1 : o.cars, sun = o.cloudy ? 0.3 : (o.sun == null ? 1 : o.sun), inv = !!o.inversion;
-    var key = [cars, sun, inv].join('|');
+    var cars = o.cars == null ? 1 : o.cars, sun = o.cloudy ? 0.3 : (o.sun == null ? 1 : o.sun), inv = !!o.inversion, rush = o.rush == null ? 7.5 : o.rush;
+    var key = [cars, sun, inv, rush].join('|');
     if(cache[key]) return cache[key];
     var NO = 5, NO2 = 10, O3 = 20, V = 50, R = 0, dt = 0.002, per = 24 / dt, out = { hours: [], NO: [], NO2: [], O3: [], VOC: [] };
     for(var k = 0; k < 4 * per; k++){
-      var h = (k * dt) % 24, J = sunAt(h) * sun, E = cars * trafficAt(h), mix = mixAt(h) * (inv ? 0.3 : 1);
+      var h = (k * dt) % 24, J = sunAt(h) * sun, E = cars * trafficAt(h, rush), mix = mixAt(h) * (inv ? 0.3 : 1);
       var jN = K.j * J * NO2, tit = K.kt * NO * O3;
       R += (K.kr * J * V - K.rd * R) * dt;
       var conv = R * NO / (NO + K.ks);
@@ -95,7 +95,7 @@
   function lakePH(rain, limestone){ return limestone ? Math.max(rain, Math.min(7.6, 7.6 - (5.6 - rain) * 0.25)) : Math.min(6.8, rain + 0.7); }
   // EPA, "Effects of Acid Rain: Surface Waters": the lowest pH each animal tolerates
   var TOLERANCE = [
-    { name: 'Snails', ph: 6.0 }, { name: 'Clams', ph: 6.0 }, { name: 'Bass', ph: 5.5 }, { name: 'Crayfish', ph: 5.5 }, { name: 'Mayfly', ph: 5.5 },
+    { name: 'Snails', ph: 6.0 }, { name: 'Clams', ph: 6.0 }, { name: 'Bass', ph: 5.5 }, { name: 'Crayfish', ph: 5.5 }, { name: 'Mayflies', ph: 5.5 },
     { name: 'Trout', ph: 5.0 }, { name: 'Salamanders', ph: 5.0 }, { name: 'Perch', ph: 4.5 }, { name: 'Frogs', ph: 4.0 }
   ];
 
@@ -126,12 +126,14 @@
   function cap1(t){ return t.charAt(0).toUpperCase() + t.slice(1); }
   function nameOf(k){ return { NO: 'nitric oxide (NO)', NO2: 'nitrogen dioxide (NO₂)', O3: 'ozone (O₃)' }[k]; }
   function hrTxt(h){ return clock(Math.round(h * 2) / 2); }
-  var SECONDARY = [['Ozone (O₃): it forms in the air from NOx and VOCs in sunlight', 'A secondary pollutant is made by reactions in the air, not emitted.'], ['Sulfuric acid in rain: it forms in the air from SO₂ and water', 'SO₂ is emitted; the acid forms from it in the air, so the acid is secondary.'], ['Nitric acid in rain: it forms in the air from NOx and water', 'NOx is emitted; the acid forms from it in the air, so the acid is secondary.']];
-  var PRIMARY = [['Nitric oxide (NO): it comes straight out of car exhaust', 'Emitted directly, so it is primary.'], ['Carbon monoxide (CO): it comes straight out of engines', 'Emitted directly, so it is primary.'], ['Sulfur dioxide (SO₂): it comes straight out of coal plant smokestacks', 'Emitted directly, so it is primary.'], ['Volatile organic compounds (VOCs): they evaporate from gasoline and paint', 'Emitted directly, so they are primary.']];
+  // bare names: the reason is in the why, so no option gives itself away (review should fix 3)
+  var SECONDARY = [['Ozone (O₃)', 'Ozone forms in the air from NOx and VOCs in sunlight: it is made by reactions in the air, not emitted, so it is secondary.'], ['Sulfuric acid in rain', 'SO₂ is emitted; the acid forms from it and water in the air, so the acid is secondary.'], ['Nitric acid in rain', 'NOx is emitted; the acid forms from it and water in the air, so the acid is secondary.']];
+  var PRIMARY = [['Nitric oxide (NO)', 'It comes straight out of car exhaust: emitted directly, so it is primary.'], ['Carbon monoxide (CO)', 'It comes straight out of engines: emitted directly, so it is primary.'], ['Sulfur dioxide (SO₂)', 'It comes straight out of coal plant smokestacks: emitted directly, so it is primary.'], ['Volatile organic compounds (VOCs)', 'They evaporate from gasoline and paint: emitted directly, so they are primary.']];
   var SMOG_PLACES = ['a city', 'Los Angeles', 'Houston', 'Phoenix', 'Atlanta', 'Denver', 'Sacramento', 'Dallas', 'a city in a valley'];
   function genSmog(r, c){
-    var cars = M.round(0.6 + 0.1 * Math.floor(r() * 9), 1), hazy = r() < 0.35, sun = hazy ? 0.8 : 1;
-    var day = smogDay({ cars: cars, sun: sun }), order = M.shuffle(r, ['NO', 'NO2', 'O3']), pk = day.peaks;
+    // the morning rush peaks between 7:00 and 8:30, so NO's peak and "which peaks first" move (review should fix 15)
+    var cars = M.round(0.6 + 0.1 * Math.floor(r() * 9), 1), hazy = r() < 0.35, sun = hazy ? 0.8 : 1, rush = r.pick([7, 7.5, 8, 8.5]);
+    var day = smogDay({ cars: cars, sun: sun, rush: rush }), order = M.shuffle(r, ['NO', 'NO2', 'O3']), pk = day.peaks;
     var curve = function(k){ return 'Curve ' + (order.indexOf(k) + 1); };
     var where = r.pick(SMOG_PLACES);
     var forms = M.shuffle(r, ['which', 'when', 'first', 'kind', 'night', 'cars', 'cloud']).slice(0, 3);
@@ -156,20 +158,20 @@
         ['NO₂, because sunlight makes it from ozone', 'Sunlight splits NO₂ (making ozone); NO₂ comes from NO, so it peaks after NO.']], '2.B');
       if(f === 'kind'){
         if(r() < 0.5){ var sec = r.pick(SECONDARY); return choice('secondary', 'Which of these is a SECONDARY pollutant?', [sec].concat(M.shuffle(r, PRIMARY).slice(0, 3)), '1.A'); }
-        var pri = r.pick(PRIMARY); return choice('secondary', 'Which of these is a PRIMARY pollutant?', [pri].concat(SECONDARY.map(function(x){ return [x[0], 'That one forms in the air, so it is secondary.']; })), '1.A');
+        var pri = r.pick(PRIMARY); return choice('secondary', 'Which of these is a PRIMARY pollutant?', [pri].concat(SECONDARY.map(function(x){ return [x[0], 'Not this one: ' + x[1]]; })), '1.A');
       }
       if(f === 'night') return choice('night', 'Why does ozone fall after sunset?', [
         ['No sunlight splits NO₂ to make more, and evening NO from traffic uses ozone up (NO + O₃ → NO₂ + O₂)', 'Without light ozone is only destroyed, not made.'],
         ['Ozone rises into the stratosphere at night', 'Ground-level ozone does not move up into the ozone layer; it reacts away near the ground.'],
         ['Cars stop emitting ozone at night', 'Cars never emit ozone; it is made in the air from what they emit.']], '1.B');
       if(f === 'cars'){
-        var lo = smogDay({ cars: M.round(cars * 0.7, 2), sun: sun }).peaks.O3.value;
+        var lo = smogDay({ cars: M.round(cars * 0.7, 2), sun: sun, rush: rush }).peaks.O3.value;
         return choice('cars', 'The city cuts car exhaust (both NOx and VOCs) by 30%. In this model the afternoon ozone peak', [
           ['Falls, to about ' + Math.round(lo) + ' ppb from ' + Math.round(pk.O3.value) + ': less NO₂ and fewer VOCs make less ozone', 'Cutting the precursors cuts the ozone made from them.'],
           ['Rises: fewer cars means more sunlight reaches the street', 'Cars do not block sunlight; the ozone is made from what they emit.'],
           ['Does not change: ozone is not emitted by cars', 'True that cars do not emit ozone, but they emit the NOx and VOCs it is made from.']], '7.B');
       }
-      var dim = smogDay({ cars: cars, sun: 0.3 }).peaks.O3.value;
+      var dim = smogDay({ cars: cars, sun: 0.3, rush: rush }).peaks.O3.value;
       return choice('cloud', 'A cloudy day with the same traffic: the ozone peak is', [
         ['Much lower, about ' + Math.round(dim) + ' ppb: less sunlight splits less NO₂', 'Ozone needs sunlight; that is why smog is a sunny, summer problem.'],
         ['Higher: clouds trap the ozone', 'Clouds cut the sunlight that makes ozone; a temperature inversion, not a cloud, is what traps it.'],
@@ -177,12 +179,22 @@
     });
     return { ctx: c.id, topic: c.topic, type: 'smog', text: '<p>The graph shows three pollutants measured in ' + where + ' on a ' + (hazy ? 'hazy' : 'sunny') + ' summer weekday. They are labeled only as curves 1, 2 and 3.</p>', steps: steps,
       solution: ['NO peaks with the morning rush (about ' + hrTxt(pk.NO.hour) + '): it is emitted by engines.', 'NO₂ peaks a little later (about ' + hrTxt(pk.NO2.hour) + ') as NO is oxidized.', 'Ozone peaks in the early afternoon (about ' + hrTxt(pk.O3.hour) + ', ' + Math.round(pk.O3.value) + ' ppb): sunlight splits NO₂ (NO₂ + light → NO + O, then O + O₂ → O₃), and VOCs keep NO from destroying it.', 'Ozone is secondary; NO, VOCs and CO are primary.'],
-      given: { cars: cars, sun: sun, order: order, ask: ask, forms: forms, peaks: { NO: pk.NO.hour, NO2: pk.NO2.hour, O3: pk.O3.hour } }, figure: { kind: 'smog', cars: cars, sun: sun, order: order } };
+      given: { cars: cars, sun: sun, rush: rush, order: order, ask: ask, forms: forms, peaks: { NO: pk.NO.hour, NO2: pk.NO2.hour, O3: pk.O3.hour } }, figure: { kind: 'smog', cars: cars, sun: sun, rush: rush, order: order } };
   }
 
   /* A temperature table over a city: normal (cooling with height) or with a warm layer from base to top. */
-  function invTable(r, on){
-    var t0 = r.pick(on ? [-6, -4, -2, 0, 2, 4, 6, 8] : [4, 8, 12, 16, 20, 24]), base = on ? r.pick([100, 200, 300, 400]) : null, top = on ? base + r.pick([200, 300, 400]) : null, warm = on ? r.pick([3, 4, 5, 6, 8]) : 0;
+  /* Ground temperatures and the time of the sounding by city, with and without an inversion (review should fix 2:
+     a 20 °C "still winter night" in Salt Lake City, −8.6 °C aloft in Mexico City). Salt Lake City and Denver: winter
+     valley inversions; Los Angeles: the summer marine layer under warm sinking air; Mexico City: dry season mornings. */
+  var CLIMATE = {
+    'Salt Lake City': { on: ['a still winter morning', 'a calm, clear January night'], onT: [-8, -6, -4, -2, 0], off: ['a breezy spring afternoon', 'a windy October afternoon'], offT: [6, 8, 10, 12, 14, 16] },
+    'Denver': { on: ['a still winter morning', 'a calm, clear December night'], onT: [-10, -8, -6, -4, -2], off: ['a breezy spring afternoon', 'a windy autumn afternoon'], offT: [6, 8, 10, 12, 14, 16, 18] },
+    'Los Angeles': { on: ['a calm summer morning', 'a still, hazy August morning'], onT: [14, 16, 18, 20], off: ['a breezy spring afternoon', 'a windy winter afternoon after a storm'], offT: [14, 16, 18, 20, 22, 24] },
+    'Mexico City': { on: ['a cold, calm morning in the dry season', 'a still, clear December morning'], onT: [2, 4, 6, 8], off: ['a windy afternoon in the rainy season', 'a breezy May afternoon'], offT: [16, 18, 20, 22, 24] }
+  };
+  var CLIMATE0 = { on: ['a still winter morning', 'a calm, clear night'], onT: [-6, -4, -2, 0, 2], off: ['a breezy spring afternoon'], offT: [8, 10, 12, 14, 16] };
+  function invTable(r, on, cl){
+    var t0 = r.pick(on ? cl.onT : cl.offT), base = on ? r.pick([100, 200, 300, 400]) : null, top = on ? base + r.pick([200, 300, 400]) : null, warm = on ? r.pick([3, 4, 5, 6, 8]) : 0;
     var lapse = 0.0065, pts = [];
     for(var z = 0; z <= 900; z += 50){
       var t = !on ? t0 - lapse * z : z <= base ? t0 - lapse * z : z <= top ? t0 - lapse * base + warm * (z - base) / (top - base) : t0 - lapse * base + warm - lapse * (z - top);
@@ -191,19 +203,28 @@
     return { pts: pts, base: base, top: top, on: on, t0: t0, warm: warm };
   }
   function genInv(r, c){
-    var city = r.pick(c.cities || [{ name: 'Salt Lake City', where: 'in a valley' }]), season = r.pick(['a still winter night', 'a calm, clear night', 'a cold, calm morning']);
-    var on = r() < 0.75, P = invTable(r, on), rows = [0, 100, 200, 300, 400, 500, 600, 700, 800, 900];
+    var city = r.pick(c.cities || [{ name: 'Salt Lake City', where: 'in a valley' }]), cl = CLIMATE[city.name] || CLIMATE0;
+    var on = r() < 0.75, season = r.pick(on ? cl.on : cl.off), P = invTable(r, on, cl), rows = [0, 100, 200, 300, 400, 500, 600, 700, 800, 900];
     var at = function(z){ return P.pts.filter(function(p){ return p[0] === z; })[0][1]; };
     var steps = [];
+    // One question with or without an inversion, the "no inversion" choice always offered, every choice bare (the
+    // reasons are in the whys), so only the table gives the key (review M3).
+    var tC = function(z){ return M.fixed(at(z), 1).replace('-', '−') + ' °C'; };
+    var NOINV = 'No inversion: the air cools with height all the way up';
+    var rng = function(x){ return 'From ' + x[0] + ' m to ' + x[1] + ' m'; };
+    var whyBand = function(x){ return 'From ' + x[0] + ' m (' + tC(x[0]) + ') to ' + x[1] + ' m (' + tC(x[1]) + ') the air ' + (on && x[0] < P.top && x[1] > P.base ? 'cools and warms in turn; only ' + P.base + ' m to ' + P.top + ' m warms with height' : 'cools with height, as it normally does') + '.'; };
+    var opts;
     if(on){
-      // the layer the warming spans, read off the table; the wrong ranges are other 100 m bands of the same table
-      var span = P.base + ' m to ' + P.top + ' m', cands = [[0, P.base], [P.top, Math.min(900, P.top + 300)], [0, 900]];
-      var opts = [['From ' + span + ': the air gets warmer with height there', 'That is the warm layer: ' + M.fixed(at(P.base), 1).replace('-', '−') + ' °C at ' + P.base + ' m rising to ' + M.fixed(at(P.top), 1).replace('-', '−') + ' °C at ' + P.top + ' m.']].concat(cands.map(function(x){ return ['From ' + x[0] + ' m to ' + x[1] + ' m', 'There the air ' + (x[0] === 0 && x[1] === 900 ? 'both cools and warms; only part of it is the inversion' : 'cools with height, as it normally does') + '.']; }));
-      steps.push(choice('layer', 'Read the table: between which heights is the inversion layer?', opts, '5.A'));
-    } else steps.push(choice('layer', 'Read the table: is there a thermal inversion over the city?', [
-      ['No: the air cools steadily with height all the way up', 'Every 100 m up is about 0.65 °C cooler, the normal lapse rate; warm air near the ground can rise and mix.'],
-      ['Yes: the ground is warmer than the air above it', 'That is normal. An inversion is a layer where the air gets WARMER with height.'],
-      ['Yes: the air at 900 m is below freezing', 'Cold air high up is normal; an inversion needs warmer air above cooler air.']].filter(function(x, i){ return i < 2 || at(900) < 0; }), '5.A'));
+      var cands = [[0, P.base], [P.top, Math.min(900, P.top + 300)], [0, 900]].filter(function(x){ return x[1] > x[0]; });
+      opts = [[rng([P.base, P.top]), 'That is the warm layer: ' + tC(P.base) + ' at ' + P.base + ' m rising to ' + tC(P.top) + ' at ' + P.top + ' m. Air that warms with height is an inversion.']]
+        .concat(cands.map(function(x){ return [rng(x), whyBand(x)]; }))
+        .concat([[NOINV, 'Look again between ' + P.base + ' m and ' + P.top + ' m: the air gets warmer with height there, and that is an inversion.']]);
+    } else {
+      var b0 = r.pick([100, 200, 300]), w = r.pick([200, 300]);
+      opts = [[NOINV, 'Every 100 m up is about 0.65 °C cooler, the normal lapse rate, so warm air near the ground can rise and mix.']]
+        .concat([[0, b0], [b0, b0 + w], [b0 + w, Math.min(900, b0 + w + 300)]].map(function(x){ return [rng(x), whyBand(x) + ' No layer in the table warms with height.']; }));
+    }
+    steps.push(choice('layer', 'Read the table: where, if anywhere, is the inversion layer?', opts, '5.A'));
     var more = M.shuffle(r, ['what', 'trap', 'where', 'health']).slice(0, 2);
     more.forEach(function(f){
       if(f === 'what') steps.push(choice('what', 'What is a thermal inversion?', [
@@ -250,7 +271,13 @@
       // EPA's chart: the lowest pH each animal tolerates. One animal that still lives at the lake's pH, three that cannot;
       // the lake's pH never sits on a limit (limits are whole and half units, the pH here has a tenths digit off them).
       var ok = TOLERANCE.filter(function(t){ return t.ph < x; }), gone = TOLERANCE.filter(function(t){ return t.ph > x; });
-      if(ok.length && gone.length >= 3 && Math.abs(x * 2 - Math.round(x * 2)) > 1e-6){
+      // and, as often as not, which of four animals dies out first as the lake acidifies (the highest limit), so the
+      // most sensitive animals are keyed too (review should fix 4: the key was never one with a limit of 5.5 or 6.0)
+      if(r() < 0.45 || !(ok.length && gone.length >= 3)){
+        var lims = M.shuffle(r, [6.0, 5.5, 5.0, 4.5, 4.0]).slice(0, 4), four = lims.map(function(l){ return r.pick(TOLERANCE.filter(function(t){ return t.ph === l; })); }).sort(function(a, b){ return b.ph - a.ph; });
+        steps.push(choice('first', 'From the chart of the lowest pH each animal can live in, which of these would die out FIRST if the lake kept getting more acidic?', four.map(function(t, i){ return [t.name, i ? t.name + ' can live down to about pH ' + t.ph.toFixed(1) + ', so ' + four[0].name.toLowerCase() + ' (pH ' + four[0].ph.toFixed(1) + ') go first.' : t.name + ' need at least pH ' + t.ph.toFixed(1) + ', the highest of these four, so they go first.']; }), '5.B'));
+        f = 'first';
+      } else if(ok.length && gone.length >= 3 && Math.abs(x * 2 - Math.round(x * 2)) > 1e-6){
         var k = r.pick(ok), g3 = M.shuffle(r, gone).slice(0, 3);
         steps.push(choice('animal', 'From the chart of the lowest pH each animal can live in, which of these could still live in the lake at pH ' + x.toFixed(1) + '?', [[k.name, k.name + ' can live down to about pH ' + k.ph.toFixed(1) + '.']].concat(g3.map(function(t){ return [t.name, t.name + ' need at least pH ' + t.ph.toFixed(1) + ', so they die out first.']; })), '5.B'));
       } else f = 'buffer';
@@ -289,14 +316,14 @@
     var others = M.shuffle(r, ids.filter(function(x){ return x !== id && NOT_WITH[id].indexOf(x) < 0; })).slice(0, 3);
     var back = id !== 'Pb' && r() < 0.4;
     var steps = [
-      back ? choice('fix', 'It ' + FIX_SHORT[id] + '. Which pollutant does that cut at its source?', [[cap1(FIXED_BY[id]), 'Right: ' + P.fix + ' targets it.']].concat(others.map(function(o){ return [cap1(FIXED_BY[o]), 'Not ' + FIXED_BY[o] + ': it is cut by ' + POLL[o].fix + '.']; })), '7.B')
-      : choice('fix', 'Which method reduces ' + P.name + ' at its source?', [[P.fix.charAt(0).toUpperCase() + P.fix.slice(1), 'It targets ' + P.name + ', which comes from ' + P.from + '.']].concat(others.map(function(o){ var Q = POLL[o]; return [Q.fix.charAt(0).toUpperCase() + Q.fix.slice(1), 'That reduces ' + Q.name + ', not ' + P.name + '.']; })), '7.B')
+      back ? choice('fix', 'It ' + FIX_SHORT[id] + '. Which pollutant does that cut at its source?', [[cap1(FIXED_BY[id]), 'Right: it is cut by ' + P.fix + '.']].concat(others.map(function(o){ return [cap1(FIXED_BY[o]), 'Not ' + FIXED_BY[o] + ': it is cut by ' + POLL[o].fix + '.']; })), '7.B')
+      : choice('fix', 'Which method reduces ' + P.name + ' at its source?', [[P.fix.charAt(0).toUpperCase() + P.fix.slice(1), 'It targets ' + P.name + ', which ' + (id === 'VOC' ? 'come' : 'comes') + ' from ' + P.from + '.']].concat(others.map(function(o){ var Q = POLL[o]; return [Q.fix.charAt(0).toUpperCase() + Q.fix.slice(1), 'That reduces ' + Q.name + ', not ' + P.name + '.']; })), '7.B')
     ];
     // particulate matter is also formed in the air (sulfate and nitrate particles), so it is not asked primary or secondary
     if(id !== 'PM') steps.push(choice('kind', 'What kind of pollutant is this?', [
-      ['Primary: it is emitted directly, from ' + P.src, 'Primary pollutants come straight from a source.'],
-      ['Secondary: it forms in the air from other pollutants', 'Secondary pollutants (ozone, sulfuric and nitric acid) form by reactions in the air.'],
-      ['Not a pollutant: it occurs naturally', 'Natural sources exist, but at these levels it harms health and ecosystems.']], '1.A'));
+      ['Primary', 'It is emitted directly, from ' + P.src + ': primary pollutants come straight from a source.'],
+      ['Secondary', 'Secondary pollutants (ozone, sulfuric and nitric acid) form by reactions in the air; this one is emitted directly, from ' + P.src + '.'],
+      ['Not a pollutant', 'Natural sources exist, but at these levels it harms health and ecosystems.']], '1.A'));
     steps.push(choice('acid', 'Does this pollutant cause acid rain?', P.acid ? [
       ['Yes: it reacts with water in the air to form an acid', id === 'SO2' ? 'SO₂ forms sulfuric acid (H₂SO₄).' : 'NOx forms nitric acid (HNO₃).'],
       ['No: only carbon dioxide makes rain acidic', 'CO₂ makes clean rain only slightly acidic (pH 5.6); SO₂ and NOx cause acid rain.'],
@@ -338,7 +365,7 @@
         ['The Clean Water Act', 'That law regulates discharges into water.']], '7.B')
     ];
     return { ctx: c.id, topic: c.topic, type: 'pct', text: '<p>' + S.what + ' fell from <b>' + S.from + ' ' + S.unit + '</b> in ' + S.y0 + ' to <b>' + S.to + ' ' + S.unit + '</b> in ' + S.y1 + ' (' + S.source + ').</p>', steps: steps,
-      solution: ['(' + newV + ' − ' + oldV + ') ÷ ' + oldV + ' × 100 = <b>' + M.fixed(pc, 1) + '%</b>.', 'Negative: a decrease. Divide by the old value.'],
+      solution: ['(' + newV + ' − ' + oldV + ') ÷ ' + oldV + ' × 100 = <b>' + M.fixed(pc, 1).replace('-', '−') + '%</b>.', 'Negative: a decrease. Divide by the old value.'],
       given: { from: oldV, to: newV, pc: pc }, figure: { kind: 'pct', S: S } };
   }
 

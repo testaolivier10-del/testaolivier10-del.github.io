@@ -78,3 +78,21 @@ catches particulates).
 - `node --test` on the three tool tests and `apenv-tool-depth.test.mjs`; `check-apenv-content`; `build-apenv --check`;
   `check-site`; `check-weight`; `check-legibility` on the three pages; `check-tool-use` with a local copy of its list
   (frame v2).
+
+## Review fixes (2026-12-23)
+Review: `docs/tools-v2-reviews/apenv-lean3-review-2026-12-22.md`. Tests: `scripts/test/apenv-tool-lean3-review.test.mjs`.
+- M3: one inversion question, "Read the table: where, if anywhere, is the inversion layer?", with "No inversion: the
+  air cools with height all the way up" always among the choices; the ranges are bare ("From 400 m to 600 m"), the
+  reasons are in the whys (with the table's temperatures). Step key `layer` kept.
+- Should fix 2: ground temperatures and the time of the sounding per city (`CLIMATE` in the model): winter mornings in
+  Salt Lake City and Denver, the summer marine layer in Los Angeles, dry season mornings in Mexico City; no-inversion
+  tables are breezy afternoons.
+- Should fix 3: primary and secondary choices are bare names (smog `secondary`, reduce `kind`), reasons in the whys.
+- Should fix 4: a second animal question, "which would die out FIRST", four animals with different EPA limits, keyed
+  to the highest limit (snails, clams, bass, crayfish, mayflies are keyed now); the validator checks it.
+- Should fix 10: a gas under 0.5 ppb that still has a dot reads "under 1 ppb"; at night the cause line says NO from
+  traffic reacts with the ozone as fast as it comes out. Should fix 11: the station's "Inversion on" sits on a chip.
+- Should fix 12: "Mayflies need", "VOCs, which come from", "Right: it is cut by a catalytic converter, …", "−65.0%".
+- Should fix 15: the drill's morning rush peaks at 7:00, 7:30, 8:00 or 8:30 (`smogDay({ rush })`, given and figure
+  carry it; Explore keeps 7:30).
+- Sweeps 390 and 1440, light and dark: 50 states, 784 checks, 0 failures each.

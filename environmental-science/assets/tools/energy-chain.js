@@ -371,7 +371,7 @@
       // the board of sources
       out.push('<rect class="ecv-boardbg" x="' + (g.phone ? 6 : 12) + '" y="4" width="' + r1(g.board[g.phone ? 2 : 5].x + g.board[0].w - (g.phone ? 0 : 6) + (g.phone ? 6 : 0)) + '" height="' + r1(g.boardB + 2) + '" rx="12"/>');
       g.board.forEach(function(b){ var on = b.id === st.src, cx = b.x + (g.phone ? 20 : b.w / 2), cy = b.y + (g.phone ? b.h / 2 + 8 : b.h * 0.5);
-        out.push('<g class="ecv-src' + (on ? ' is-on' : '') + '"><rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="9"/>' + plantArt(b.id, g.phone ? b.x + 13 : cx, g.phone ? b.y + b.h - 9 : b.y + b.h - 22, g.phone ? 8 : 13) +
+        out.push('<g class="ecv-src' + (on ? ' is-on' : '') + '"><rect x="' + b.x + '" y="' + b.y + '" width="' + b.w + '" height="' + b.h + '" rx="9"/><g class="ecv-srcart">' + plantArt(b.id, g.phone ? b.x + 13 : cx, g.phone ? b.y + b.h - 9 : b.y + b.h - 22, g.phone ? 8 : 13) + '</g>' +
           T_(g.phone ? b.x + 25 : cx, g.phone ? b.y + b.h / 2 + 4.5 : b.y + b.h - 6, g.phone ? SRC_S[b.id] : SRC_NAME[b.id], 'ecv-srcn' + (on ? ' is-on' : ''), g.phone ? 'start' : 'middle', f.small) + '</g>'); });
       // the group frame behind the plant's machines (the power plant, the turbine, the farm)
       var k = ST.length - 3;
@@ -451,13 +451,13 @@
     function drawCo2Static(){
       var g = G, f = g.f, out = [], W = g.W, H = g.H;
       out.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#ecv-sky)"/>');
-      var top = g.phone ? 92 : 96;
+      var top = g.phone ? 104 : 96;
       // the house and its meter along the top
       var hs = g.phone ? 26 : 34, hx = g.phone ? 34 : 56, hy = top - 18;
       out.push('<path class="ecv-house" d="M' + (hx - hs) + ' ' + hy + ' V' + (hy - hs * 1.1) + ' L' + hx + ' ' + (hy - hs * 1.9) + ' L' + (hx + hs) + ' ' + (hy - hs * 1.1) + ' V' + hy + ' Z"/><rect class="ecv-win" x="' + (hx - hs * 0.35) + '" y="' + r1(hy - hs * 0.9) + '" width="' + r1(hs * 0.7) + '" height="' + r1(hs * 0.5) + '"/>');
       g.mtrack = [hx + hs + 30, hy - hs * 0.55, W - (g.phone ? 58 : 70), hy - hs * 0.55];
       out.push('<line class="ecv-mline" x1="' + r1(g.mtrack[0]) + '" x2="' + r1(g.mtrack[2]) + '" y1="' + r1(g.mtrack[1]) + '" y2="' + r1(g.mtrack[1]) + '"/>');
-      [100, 500, 1000, 1500, 2000].forEach(function(v){ var x = g.mtrack[0] + (g.mtrack[2] - g.mtrack[0]) * (v - 100) / 1900; out.push('<line class="ecv-mtick" x1="' + r1(x) + '" x2="' + r1(x) + '" y1="' + r1(g.mtrack[1] + 6) + '" y2="' + r1(g.mtrack[1] + 11) + '"/>' + T_(x, g.mtrack[1] + 12 + f.small, grp(v), 'ecv-tk', 'middle', f.small)); });
+      [100, 500, 1000, 1500, 2000].forEach(function(v){ var x = g.mtrack[0] + (g.mtrack[2] - g.mtrack[0]) * (v - 100) / 1900; out.push('<line class="ecv-mtick" x1="' + r1(x) + '" x2="' + r1(x) + '" y1="' + r1(g.mtrack[1] + 6) + '" y2="' + r1(g.mtrack[1] + 11) + '"/>' + T_(x, g.mtrack[1] + (g.phone ? 26 : 12) + f.small, grp(v), 'ecv-tk', 'middle', f.small)); });   // on a phone, below the knob (review should fix 14)
       // six cells: the plant at the foot, its bags stacked above
       var cols = g.phone ? 3 : 6, rows = g.phone ? 2 : 1, cw = (W - 16) / cols, ch = (H - top - 8) / rows;
       g.cells = ORD6.map(function(id, i){ var c = i % cols, r = Math.floor(i / cols), x0 = 8 + c * cw, y0 = top + r * ch; return { id: id, x0: x0, y0: y0, w: cw, h: ch, gy: y0 + ch - (g.phone ? 34 : 40) }; });

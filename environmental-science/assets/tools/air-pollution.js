@@ -200,7 +200,10 @@
     }
     function WS(){ var g = G, f = g.f, ws = g.ws, o = [];
       o.push('<line class="apv-mast" x1="' + r1(ws[0]) + '" x2="' + r1(ws[0]) + '" y1="' + r1(ws[1] + 22) + '" y2="' + r1(ws[1] - 8) + '"/><rect class="apv-wsbox" x="' + r1(ws[0] - 13) + '" y="' + r1(ws[1] - 22) + '" width="26" height="18" rx="3"/><path class="apv-thermo" d="M' + r1(ws[0] - 4) + ' ' + r1(ws[1] - 18) + ' v10 M' + r1(ws[0] + 4) + ' ' + r1(ws[1] - 18) + ' v10"/>');
-      o.push(T_(ws[0], ws[1] + 22 + f.small + 2, st.inv ? 'Inversion on' : 'Inversion off', 'apv-wsn' + (st.inv ? ' is-on' : ''), 'middle', f.small));
+      // on a light chip, so it reads over the buildings (review should fix 11)
+      var wl = st.inv ? 'Inversion on' : 'Inversion off', ww = tw(wl, f.small, 900) + 14, wy = ws[1] + 22 + f.small + 2;
+      o.push('<rect class="apv-wsbg" x="' + r1(ws[0] - ww / 2) + '" y="' + r1(wy - f.small - 1) + '" width="' + r1(ww) + '" height="' + r1(f.small + 8) + '" rx="' + r1((f.small + 8) / 2) + '"/>');
+      o.push(T_(ws[0], wy, wl, 'apv-wsn' + (st.inv ? ' is-on' : ''), 'middle', f.small));
       return o.join('');
     }
     function drawSmogStatic(){
@@ -269,18 +272,20 @@
       SPC.forEach(function(sp2){ cu.push('<circle class="apv-d is-' + sp2.k + ' apv-cdot" cx="' + r1(tx) + '" cy="' + r1(g.sY(d.at(sp2.k, h))) + '" r="4.5"/>'); });
       EL.cur.innerHTML = cu.join('');
       var py = g.phone ? 22 : 24, pl = [], px = g.phone ? 10 : 16;
-      SPC.forEach(function(sp2){ var t = sp2.name + ' ' + ppb[sp2.k] + ' ppb', w = tw(t, f.pill, 900) + 16; pl.push(pill(px, py, t, 'is-' + sp2.k, f.pill, 'start')); px += w + 6; });
+      // a gas below 0.5 ppb still has a dot when the layer is shallow: say "under 1 ppb", never "0 ppb" (review should fix 10)
+      var lab = function(k){ return ppb[k] === 0 && d.at(k, h) > 0 ? 'under 1' : String(ppb[k]); };
+      SPC.forEach(function(sp2){ var t = sp2.name + ' ' + lab(sp2.k) + ' ppb', w = tw(t, f.pill, 900) + 16; pl.push(pill(px, py, t, 'is-' + sp2.k, f.pill, 'start')); px += w + 6; });
       EL.pills.innerHTML = pl.join('');
       g.pillsRight = px;
       // the cause line, from the drawn dots
-      var o3 = ppb.O3, no = ppb.NO, no2 = ppb.NO2, pre = hShort(h) + ':';
+      var o3 = lab('O3'), no = lab('NO'), no2 = lab('NO2'), pre = hShort(h) + ':';
       var pk = d.peaks.O3, parts;
       var ph = g.phone;
       if(s <= 0 && h < 12) parts = [{ t: 'no sun yet', role: 'q' }, { t: 'NO ' + no + ' ppb from exhaust', role: 'NO' }, { t: 'ozone ' + o3 + ' ppb', role: 'O3' }];
       else if(h < 10.5) parts = [{ t: 'rush hour', role: 'q' }, { t: 'NO ' + no + (ph ? ', NO₂ ' : ' ppb, NO₂ ') + no2 + ' ppb', role: 'NO2' }, { t: (ph ? 'low sun: ' : 'low sun splits a little NO₂: ') + 'ozone ' + o3 + ' ppb', role: 'O3' }];
       else if(h < 16.5) parts = [{ t: ph ? 'strong sun on NO₂' : 'strong sun splits NO₂', role: 'q' }, { t: ph ? 'VOCs spare it' : 'VOCs keep NO from using the ozone up', role: 'NO2' }, { t: 'ozone ' + o3 + ' ppb' + (Math.abs(h - pk.hour) <= 1 ? (ph ? ', near peak' : ', near its peak') : ''), role: 'O3' }];
       else if(s > 0) parts = [{ t: 'low sun makes less', role: 'q' }, { t: (ph ? 'NO ' : 'evening NO ') + no + ' ppb uses it up', role: 'NO' }, { t: 'ozone ' + o3 + ' ppb', role: 'O3' }];
-      else parts = [{ t: 'no sun, none made', role: 'q' }, { t: 'NO uses it up', role: 'NO' }, { t: 'ozone ' + o3 + ' ppb', role: 'O3' }];
+      else parts = [{ t: 'no sun, none made', role: 'q' }, { t: ph ? 'new NO reacts with it at once' : 'NO from traffic reacts with it as fast as it comes out', role: 'NO' }, { t: 'ozone ' + o3 + ' ppb', role: 'O3' }];
       if(st.take){ var other = A.smogDay({ cars: Math.round(st.cars * 20) / 20, inversion: !st.inv }).peaks.O3.value;
         cause.take(st.inv ? 'The warm layer held the air in the valley: ozone peaked at ' + Math.round(pk.value) + ' ppb, against ' + Math.round(other) + ' without it. Ozone is made in the air by sunlight; it is not what the cars put out.' : 'Ozone peaked near ' + hShort(pk.hour) + ', hours after the rush: it is made in the air by sunlight, not put out by the cars.'); }
       else cause.set(parts, pre);
@@ -496,7 +501,7 @@
     if(!g){ el.innerHTML = ''; return; }
     if(g.kind === 'smog' || g.kind === 'inversion' || g.kind === 'pct') H = T.figSize(W, H, { max: 0.72 })[1];
     if(g.kind === 'smog'){
-      var d = A.smogDay({ cars: g.cars, sun: g.sun == null ? 1 : g.sun }), labs = {}, sp = SP.filter(function(s){ return s.k !== 'VOC'; }), ask = p.given && p.given.ask || 'O3';
+      var d = A.smogDay({ cars: g.cars, sun: g.sun == null ? 1 : g.sun, rush: g.rush }), labs = {}, sp = SP.filter(function(s){ return s.k !== 'VOC'; }), ask = p.given && p.given.ask || 'O3';
       g.order.forEach(function(k, i){ labs[k] = st.o3 && k === ask ? ({ O3: 'O₃', NO: 'NO', NO2: 'NO₂' })[k] : st.first && k !== 'O3' && ask === 'O3' ? ({ NO: 'NO', NO2: 'NO₂' })[k] : 'Curve ' + (i + 1); });
       var ordered = g.order.map(function(k){ return sp.filter(function(s){ return s.k === k; })[0]; });
       inner = curves(0, 0, W, H, d, null, { labels: labs, species: ordered.map(function(s, i){ return st.o3 && s.k === ask ? s : { k: s.k, label: s.label, cls: 'ap-neutral ap-n' + i }; }) });

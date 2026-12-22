@@ -19,9 +19,9 @@ const agreeSrc = `window.__agree = function(){
       const want = Math.round(d.at(k, s.h) / 0.5 * frac);
       if (dots.length !== want) out.push(k + ' ' + dots.length + ' dots for ' + want);
       if (dots.some(e => +e.getAttribute('cy') < ceil - 0.6 || +e.getAttribute('cy') > G.ground)) out.push(k + ' dots outside the mixed layer');
-      if (pills[i] !== nm + ' ' + Math.round(d.at(k, s.h)) + ' ppb') out.push('pill ' + pills[i]);
+      const v = d.at(k, s.h), lab = Math.round(v) === 0 && v > 0 ? 'under 1' : String(Math.round(v)); if (pills[i] !== nm + ' ' + lab + ' ppb') out.push('pill ' + pills[i]);
     });
-    if (!s.take && !cz.includes('ozone ' + Math.round(d.at('O3', s.h)) + ' ppb')) out.push('cause line ' + cz);
+    const o3v = d.at('O3', s.h); if (!s.take && !cz.includes('ozone ' + (Math.round(o3v) === 0 && o3v > 0 ? 'under 1' : Math.round(o3v)) + ' ppb')) out.push('cause line ' + cz);
     const cur = document.querySelector('.apv-cursor'); if (Math.abs(+cur.getAttribute('x1') - G.sX(s.h)) > 0.2) out.push('cursor off the hour');
   } else {
     const F = X.shownF(), rain = A.rainPH(F), lake = A.lakePH(rain, s.lime);

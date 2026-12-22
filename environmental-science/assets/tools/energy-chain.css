@@ -118,8 +118,8 @@
 .ecv-ground{fill:var(--ecv-ground);}
 .ecv-ground2{fill:#8C7A5A;}
 .ecv-boardbg{fill:var(--ecv-card);stroke:var(--line);stroke-width:1.2;}
-.ecv-src rect{fill:transparent;stroke:var(--line);stroke-width:1.4;}
-.ecv-src.is-on rect{fill:color-mix(in srgb, var(--ecv-gold) 18%, transparent);stroke:var(--ecv-gold-ink);stroke-width:2.6;}
+.ecv-src > rect{fill:transparent;stroke:var(--line);stroke-width:1.4;}
+.ecv-src.is-on > rect{fill:color-mix(in srgb, var(--ecv-gold) 18%, transparent);stroke:var(--ecv-gold-ink);stroke-width:2.6;}
 .ecv-svg .ecv-srcn{fill:var(--muted);font-weight:800;} .ecv-svg .ecv-srcn.is-on{fill:var(--ink);font-weight:900;}
 .ecv-plant{fill:color-mix(in srgb, var(--ecv-metal0) 55%, transparent);stroke:var(--ecv-edge);stroke-width:1.4;opacity:.9;}
 .ecv-house{fill:var(--ecv-house);stroke:var(--ecv-roof);stroke-width:2.4;stroke-linejoin:round;}
@@ -179,3 +179,9 @@
 .ecv .tk2-cause .is-clean{--cz:color-mix(in srgb, #009E73 20%, transparent);--cz-ink:var(--ink);}
 .ecv-ul{margin:6px 0;padding-left:20px;}
 @media (prefers-reduced-motion: reduce){ .ecv-bag.is-new{animation:none;} .ecv-bag{transition:none;} }
+
+/* review fixes 2026-12-23: the board's small plants drawn with full-strength fills and a darker edge, so the coal and
+   gas tiles read like the others (they were faint: the tile's own rect rule also emptied their building rects) */
+.ecv-srcart .ecv-bld{fill:#BFB29E;stroke:#3E4A52;stroke-width:1.3;} .ecv-srcart .ecv-stack,.ecv-srcart .ecv-stack.is-gas{fill:#7E746A;stroke:#3E4A52;}
+.ecv-srcart .ecv-coal{fill:#2E2E2E;}
+:root[data-theme="dark"] .ecv-srcart .ecv-bld{fill:#9C907D;stroke:#E3E8EC;} :root[data-theme="dark"] .ecv-srcart .ecv-stack{fill:#B3A99E;stroke:#E3E8EC;}
