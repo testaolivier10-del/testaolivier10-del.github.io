@@ -12,7 +12,7 @@
     ['4 to 5', 'good', 'Dev L.,Nora C.,Theo B.,Rosa G.,Marcus O.,Sam T.,Priya K.,Kai S.,Ava M.']];
   var NEED = [['Lucas D.', '1 assignment missing, 4% in this unit'], ['Priya K.', '1 assignment missing'], ['Jordan P.', 'Hasn’t started this unit']];
   var SAY = { a: 'grouped by the answer each one picked: 5 are right, 9 picked the salt solution',
-    b: 'answering the question again live: 14 are right, 3 still pick the salt solution',
+    b: 'answering the question again live, names hidden: 14 are right, 3 still pick the salt solution',
     c: 'with three who need attention today: Lucas, Priya and Jordan',
     d: 'by AP® Exam score estimate: 4 at 2 to 3, 5 at 3 to 4, 9 at 4 to 5' };
   if(typeof module === 'object' && module.exports){ module.exports = { NAMES: NAMES, Q: Q, PICKS: PICKS, BANDS: BANDS, NEED: NEED }; return; }
@@ -34,7 +34,7 @@
   function draw(){
     var W = sg.clientWidth, H = sg.clientHeight; if(!W) return;
     width = W;
-    var ph = W < 560, P = ph ? 16 : 34, s = cur === 'd' && !ph ? 58 : ph ? 32 : 40, g = ph ? 3 : 6;
+    var ph = W < 560, P = ph ? 16 : 34, s = cur === 'b' ? (ph ? 20 : 26) : cur === 'd' && !ph ? 58 : ph ? 32 : 40, g = ph ? 3 : 6;
     sg.style.setProperty('--s', s + 'px');
     Array.prototype.forEach.call(sg.querySelectorAll('.x'), function(e){ e.remove(); });
     sg.classList.toggle('dk', cur === 'b');
@@ -42,7 +42,7 @@
     function line(y){ el('ln', P, y, W - 2 * P); }
     if(cur === 'a' || cur === 'b'){
       var top = ph ? 100 : 104, rh = (H - top - (ph ? 34 : 42)) / 4, pk = PICKS[cur];
-      head(cur === 'a' ? 'Homework, 18 of 18 answered' : 'Live, 18 of 18 answered', Q.q);
+      head(cur === 'a' ? 'Homework, 18 of 18 answered' : ph ? 'Live, 18 of 18, names hidden' : 'Live on the board, 18 of 18 answered, names hidden', Q.q);
       Q.options.forEach(function(o, r){
         var y = top + r * rh, who = NAMES.map(function(_, i){ return i; }).filter(function(i){ return +pk.charAt(i) === r; }), ok = r === Q.correct;
         var lx = ph ? P : P + 232, ty = y + (rh - s) / 2;
