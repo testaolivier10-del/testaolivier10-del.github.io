@@ -148,3 +148,4 @@ Batch 7 (owner "Yep do that", 2026-12-22): budget 6,000,000 agent tokens, stop l
 | 2026-12-22 | AP Bio group 3 fix round | 353,551 | 2,894,901 |
 | 2026-12-22 | AP Bio group 3 content recheck | 271,407 | 3,166,308 |
 | 2026-12-23 | APES lean builder group 3 (energy chain, calculation studio, air pollution) | 679,724 | 3,846,032 |
+| 2026-12-23 | APES group 3 review | 347,552 | 4,193,584 |
