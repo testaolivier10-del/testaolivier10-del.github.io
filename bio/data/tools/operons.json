@@ -3,7 +3,7 @@
   "slug": "operons",
   "kind": "simulator",
   "topic": "gene-regulation",
-  "intro": "<p>Switch a bacterium's genes on and off. Choose the sugars or the amino acid in the medium, break a gene or a DNA site, and see where the repressor sits, whether RNA polymerase can bind, and how much mRNA and enzyme the cell makes. Then change the medium and follow the mRNA and the enzyme minute by minute. The questions below use the same model.</p>",
+  "intro": "<p>Switch a bacterium's genes on and off. Tap a jar to pour lactose, glucose or tryptophan into the medium (tap again to rinse it out), and watch where the repressor and CAP sit, whether RNA polymerase can run along the genes, and how the mRNA and the enzyme follow, minute by minute. Tap a gene or the operator to break it. In Test yourself, predict what a strain does, work out which mutant a strain is, and answer the questions about the same model.</p>",
   "howItWorks": "<p>An <b>operon</b> is a group of bacterial genes read from one promoter into one mRNA. Between the promoter and the genes sits the <b>operator</b>, a short DNA site where a <b>repressor</b> protein can bind. A bound repressor keeps RNA polymerase from transcribing the genes.</p><p><b>The lac operon is inducible</b> (off unless something turns it on):</p><ol><li>The <i>lacI</i> gene, outside the operon, makes the lac repressor all the time. On its own, the repressor binds the operator, so the genes for using lactose (<i>lacZ</i>, β-galactosidase; <i>lacY</i>; <i>lacA</i>) are barely transcribed.</li><li>When lactose is present, some of it is turned into <b>allolactose</b>, the inducer. Allolactose binds the repressor at a site away from its DNA-binding part, the repressor changes shape and lets go of the operator.</li><li>When glucose is scarce, the cell's cAMP level rises. cAMP binds <b>CAP</b> (catabolite activator protein); CAP–cAMP binds a site next to the promoter and helps RNA polymerase bind, so transcription becomes much faster. With glucose present, cAMP stays low and CAP does not bind.</li></ol><p><b>The trp operon is repressible</b> (on unless something turns it off): its five genes make the enzymes that build the amino acid tryptophan. The trp repressor, made by <i>trpR</i>, cannot bind the operator by itself. When tryptophan is plentiful, tryptophan binds the repressor (it is the <b>corepressor</b>), the repressor changes shape, binds the operator and blocks transcription.</p><p>The model's rules:</p><ul><li><b>Rates</b> (relative, a fully on wild-type operon = 100): repressor on the operator 1 (a trickle still gets through); repressor off and CAP–cAMP bound 100; repressor off but no CAP (glucose present) 10. The trp operon: repressor bound 1, not bound 100.</li><li><b>Inputs</b> act at once at 0 min: lactose gives allolactose and glucose lowers cAMP immediately. The model treats lactose as giving allolactose in every cell. (Real cells need a little β-galactosidase to make allolactose, so a cell with no working <i>lacZ</i> cannot make it; experiments on such cells use a lab-made inducer instead. The model skips this.) Tryptophan in the medium is the corepressor; the model ignores the tryptophan the cell makes itself.</li><li><b>Mutations:</b> <i>lacI</i>⁻ makes no working repressor. <i>lacI</i>ˢ makes a super-repressor that cannot bind allolactose, so it stays on the operator. Oᶜ is an operator with a changed DNA sequence that no repressor can bind. <i>lacZ</i>⁻ still makes mRNA but no working β-galactosidase. <i>trpR</i>⁻ makes no trp repressor. A trp Oᶜ operator binds no trp repressor.</li><li><b>Time course:</b> the cells grow in the starting medium long enough for every level to settle, then move to the new medium at 0 min. mRNA is broken down quickly (half-life 2 min), so its level settles within about 10 min. The enzymes are stable and are only diluted as the cells grow and divide (one doubling every 40 min), so the enzyme level changes slowly. Both are relative: steady state in a fully on wild-type cell = 100.</li><li>The model has no randomness: the same settings always give the same numbers.</li></ul>",
   "goingFurther": "<p><b>Going further (beyond the course).</b> Geneticists tested how the lac parts act by giving a cell a second copy of the operon and <i>lacI</i> on a small DNA circle, a plasmid called F′ (F-prime). A part that acts on both copies, like the repressor protein, which moves through the cell, acts <b>in trans</b>. A part that acts only on the DNA it sits on, like the operator, acts <b>in cis</b>. In this mode the readings add up the two copies, so a fully on cell can reach 200.</p>",
   "model": {
@@ -582,6 +582,69 @@
           }
         ],
         "sample": "<p>The level would be low, about 10 instead of the wild type's 100, the same as wild-type cells given both glucose and lactose. Lactose still gives allolactose, which releases the repressor, so the operon is not blocked. But without CAP–cAMP bound next to the promoter, RNA polymerase binds weakly and the operon is transcribed slowly, as if glucose were always present.</p>"
+      }
+    ]
+  },
+  "explore": {
+    "about": "Tools v2 Explore (docs/tools-v2-bio-operons-brief.md): the words on the picture and the cause line; each drawn mRNA ribbon or enzyme stands for 10 relative units.",
+    "purpose": {
+      "lac": "See how lactose and glucose switch the lac genes on and off.",
+      "trp": "See how tryptophan switches the trp genes off."
+    },
+    "cue": "Tap the lactose jar",
+    "takeaway": "Lac is switched on by its sugar; trp is switched off by its product.",
+    "clock": {
+      "steady": "Settled: nothing has changed for hours"
+    },
+    "words": {
+      "moving": "The proteins are moving"
+    },
+    "geneSay": {
+      "I-": "no working repressor is made",
+      "Is": "a super-repressor that cannot bind allolactose",
+      "I+": "a normal repressor again",
+      "Oc": "no repressor can bind the operator",
+      "O+": "a normal operator again",
+      "Z-": "no working β-galactosidase",
+      "Z+": "a working β-galactosidase again",
+      "R-": "no repressor is made",
+      "R+": "a normal repressor again",
+      "tOc": "no repressor can bind the operator",
+      "tO+": "a normal operator again"
+    },
+    "refNote": {
+      "lac": "A repressor on the operator still lets a rare RNA polymerase through (1). With the operator free, CAP–cAMP (no glucose) makes RNA polymerase start often (100); without CAP it starts rarely (10). lacI⁻ and Oᶜ give the same levels in a cell with one copy: only the going further test below tells them apart. The model treats lactose as giving allolactose at once, and leaves out inducer exclusion (glucose also slows lactose uptake).",
+      "trp": "With tryptophan the repressor binds the operator and blocks the genes (1); without it the genes are read (100). trpR⁻ and Oᶜ give the same levels. Attenuation, a second off switch for trp, is beyond the course and left out of the model."
+    },
+    "why": {
+      "wt": "Wild type: on only with lactose, high only without glucose (CAP). The tiny level without lactose is the rare leak past the repressor.",
+      "Iminus": "lacI⁻: no repressor, so the genes are on even without lactose; glucose still lowers them (CAP still matters).",
+      "Is": "lacIˢ: the super-repressor cannot bind allolactose, so it never leaves the operator: off even with lactose.",
+      "IsOc": "lacIˢ with Oᶜ: the super-repressor cannot bind the changed operator, so the genes are on even without lactose.",
+      "Oc": "Oᶜ: the repressor is made but cannot grip the changed operator, so the genes are on even without lactose, just like lacI⁻.",
+      "Z": "lacZ⁻: no working β-galactosidase, whatever the mRNA.",
+      "trpWt": "Wild type: tryptophan binds the repressor as a corepressor, the repressor binds the operator, and the trp genes go off.",
+      "trpR": "trpR⁻: no repressor, so the trp genes stay on even with tryptophan.",
+      "trpOc": "Oᶜ: the repressor with tryptophan cannot bind the changed operator, so the trp genes stay on."
+    }
+  },
+  "practice": {
+    "about": "Predict the cell (practice depth, 2026-12-21): a strain in a medium, drawn from every lac genotype (lacI⁺, ⁻ or ˢ; O⁺ or Oᶜ; lacZ⁺ or ⁻) in four media and every trp genotype in two; bio-skill-problems.js kind op, answers from ApBioMath.operon.state.",
+    "contexts": [
+      {
+        "id": "op-lac",
+        "topic": "gene-regulation",
+        "mode": "lac"
+      },
+      {
+        "id": "op-lac2",
+        "topic": "gene-regulation",
+        "mode": "lac"
+      },
+      {
+        "id": "op-trp",
+        "topic": "gene-regulation",
+        "mode": "trp"
       }
     ]
   }

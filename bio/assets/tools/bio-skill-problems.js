@@ -523,6 +523,12 @@
     if(lac) return 'lacI' + (g.I === '+' ? '⁺' : g.I === '-' ? '⁻' : 'ˢ') + ' O' + (g.O === 'c' ? 'ᶜ' : '⁺') + ' lacZ' + (g.Z === '-' ? '⁻' : '⁺');
     return 'trpR' + (g.R === '-' ? '⁻' : '⁺') + ' O' + (g.O === 'c' ? 'ᶜ' : '⁺');
   }
+  function opKey(g, lac){
+    var k = [];
+    if(lac){ if(g.I === '-') k.push('lacI⁻ makes no working repressor.'); if(g.I === 's') k.push('lacIˢ makes a super-repressor that cannot bind allolactose.'); if(g.O === 'c') k.push('Oᶜ is an operator no repressor can bind.'); if(g.Z === '-') k.push('lacZ⁻ makes no working β-galactosidase.'); }
+    else { if(g.R === '-') k.push('trpR⁻ makes no repressor.'); if(g.O === 'c') k.push('Oᶜ is an operator no repressor can bind.'); }
+    return k.length ? k.join(' ') : 'Every part is normal.';
+  }
   function genOp(r, c){
     var lac = c.mode !== 'trp', g, m, pool = [];
     if(lac){ ['+', '-', 's'].forEach(function(I){ ['+', 'c'].forEach(function(O){ ['+', '-'].forEach(function(Z){ var nMut = (I !== '+') + (O !== '+') + (Z !== '+'); for(var w = 0; w < (nMut === 0 ? 3 : nMut === 1 ? 2 : 1); w++) pool.push({ I: I, O: O, Z: Z }); }); }); }); }
@@ -530,7 +536,7 @@
     g = r.pick(pool); m = r.pick(lac ? OP_LAC_MEDIA : OP_TRP_MEDIA);
     var x = { kind: 'op', mode: lac ? 'lac' : 'trp', geno: g, medium: m, model: c.model };
     x.text = '<p>A strain of <i>E. coli</i> with the ' + (lac ? '<i>lac</i>' : '<i>trp</i>') + ' genotype <b>' + opGeno(g, lac) + '</b> has grown for an hour in a medium with <b>' + m.label + '</b>.</p>' +
-      '<p class="bt-small">' + (lac ? 'lacI⁻: no working repressor. lacIˢ: a super-repressor that cannot bind allolactose. Oᶜ: an operator no repressor can bind. lacZ⁻: no working β-galactosidase.' : 'trpR⁻: no repressor. Oᶜ: an operator no repressor can bind.') + '</p>';
+      ' ' + opKey(g, lac) + '</p>';
     x.label = 'The strain ' + opGeno(g, lac) + ' in ' + m.label;
     return x;
   }

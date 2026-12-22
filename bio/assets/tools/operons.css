@@ -1,0 +1,97 @@
+/* Lac and trp operons, tools v2 (bio/assets/tools/operons.js; docs/tools-v2-bio-operons-brief.md). Loaded only by
+   this page (bio/data/pages.json "kit2": true). One colour per idea: the repressor purple, CAP teal (cAMP on it),
+   RNA polymerase slate, mRNA green, the enzyme gold; lactose rose, glucose blue, tryptophan brown in the medium and on
+   the protein each binds; a broken part red with a jagged mark (never colour alone: its name changes too). */
+.op2{--op-rep:#7B4FA8;--op-rep-ink:#F4ECFB;--op-cap:#169A8F;--op-camp:#F2C94C;--op-pol:#4F6475;--op-pol-ink:#F3F6F8;--op-mrna:#2E9A4E;--op-enz:#E0A11B;--op-enz-ink:#7A5000;
+  --op-lac:#C2557A;--op-glu:#3B7DD8;--op-trp:#8A5A2B;--op-bad:#C8302A;
+  --op-med0:#D7ECF7;--op-med1:#EAF5FB;--op-c0:#FBF6EE;--op-c1:#F2E7D6;--op-env:#A88968;--op-wall:#C9B08F;
+  --op-dna1:#3E5C8A;--op-dna2:#6E8DB8;--op-rung:#B5C3D6;--op-seg-gene:#CFE3C8;--op-seg-reg:#E5D6F2;--op-seg-prom:#D2E2F2;--op-seg-op:#F2D9E3;--op-seg-cap:#CDEDE9;
+  display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+:root[data-theme="dark"] .op2{--op-rep:#B48BE0;--op-rep-ink:#1F1230;--op-cap:#3CC4B7;--op-pol:#90A4B5;--op-pol-ink:#141C22;--op-mrna:#5CC77A;--op-enz:#F0B63C;--op-enz-ink:#F6CF75;
+  --op-lac:#E78AAB;--op-glu:#7AAEF0;--op-trp:#C9935A;--op-bad:#F07A6E;
+  --op-med0:#17344A;--op-med1:#1E3D55;--op-c0:#2E2A25;--op-c1:#25221E;--op-env:#8C7357;--op-wall:#6E5B45;
+  --op-dna1:#8FB0E0;--op-dna2:#6788B8;--op-rung:#45556B;--op-seg-gene:#2F4A2C;--op-seg-reg:#3E3052;--op-seg-prom:#28405A;--op-seg-op:#4A2C3A;--op-seg-cap:#1F4744;}
+.op2[hidden]{display:none;} .op2 [hidden]{display:none !important;}
+.op2-scene{position:relative;flex:1 1 auto;min-height:440px;border-radius:18px;overflow:hidden;background:var(--op-c1);}
+.op2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+.op2-svg.is-still{position:static;width:100%;height:auto;}
+@media (max-width:1023px){ .op2-scene{flex:none;height:min(66vw,540px);min-height:440px;} }
+@media (max-width:640px){ .op2-scene{height:max(470px,min(128vw,520px));border-radius:14px;} .op2{gap:8px;} }
+.op2-m0{stop-color:var(--op-med0);} .op2-m1{stop-color:var(--op-med1);}
+.op2-c0{stop-color:var(--op-c0);} .op2-c1{stop-color:var(--op-c1);}
+.op2-outer{fill:var(--op-env);} .op2-wall{fill:var(--op-wall);} .op2-inner{stroke:var(--op-env);stroke-width:1.4;fill:var(--op-c0);}
+.op2-tag{font-size:12.5px;font-weight:700;fill:var(--muted);}
+/* the DNA */
+.op2-strand{fill:none;stroke:var(--op-dna1);stroke-width:3;stroke-linecap:round;} .op2-strand.is-2{stroke:var(--op-dna2);}
+.op2-rung{fill:none;stroke:var(--op-rung);stroke-width:1.6;}
+.op2-seg{stroke:color-mix(in srgb, var(--ink) 30%, transparent);stroke-width:1.2;opacity:.92;}
+.op2-seg.is-gene{fill:var(--op-seg-gene);} .op2-seg.is-reg{fill:var(--op-seg-reg);} .op2-seg.is-prom{fill:var(--op-seg-prom);} .op2-seg.is-op{fill:var(--op-seg-op);} .op2-seg.is-cap{fill:var(--op-seg-cap);}
+.op2-break{fill:none;stroke:var(--op-bad);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;}
+.op2-lab{font-weight:800;fill:var(--ink);paint-order:stroke;stroke:var(--op-c0);stroke-width:3px;stroke-linejoin:round;}
+.op2-lab.is-broken{fill:var(--op-bad);} .op2-lab.is-soft{fill:var(--muted);font-weight:700;}
+/* the proteins */
+.op2-repb{fill:var(--op-rep);stroke:color-mix(in srgb, #000 35%, var(--op-rep));stroke-width:1.6;}
+.op2-rep.is-super .op2-repb{stroke:var(--op-bad);stroke-width:3;}
+.op2-ind{stroke-width:1.2;transition:opacity .35s ease;}
+.op2-rep .op2-ind{fill:var(--op-lac);stroke:color-mix(in srgb, #000 30%, var(--op-lac));}
+.op2-rep.is-trp .op2-ind{fill:var(--op-trp);stroke:color-mix(in srgb, #000 30%, var(--op-trp));}
+.op2-capb{fill:var(--op-cap);stroke:color-mix(in srgb, #000 35%, var(--op-cap));stroke-width:1.4;}
+.op2-camp{fill:var(--op-camp);stroke:#8A6A10;stroke-width:1;transition:opacity .35s ease;}
+.op2-polb{fill:var(--op-pol);stroke:color-mix(in srgb, #000 35%, var(--op-pol));stroke-width:1.6;}
+.op2-ptx{font-size:11.5px;font-weight:800;fill:var(--op-pol-ink);}
+.op2-ptx.is-rep{fill:var(--op-rep-ink);}
+.op2-cap .op2-ptx{fill:#fff;} :root[data-theme="dark"] .op2-cap .op2-ptx{fill:#0F2523;}
+.op2-nasc{fill:none;stroke:var(--op-mrna);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}
+.op2-rib{fill:none;stroke:var(--op-mrna);stroke-width:3;stroke-linecap:round;}
+.op2-enz circle{fill:var(--op-enz);stroke:color-mix(in srgb, #000 35%, var(--op-enz));stroke-width:1.1;}
+.op2-enz.is-trp circle{fill:color-mix(in srgb, var(--op-enz) 70%, var(--op-trp));}
+.op2-mol{stroke-width:1.2;fill-opacity:.85;}
+.op2-mol.is-lac,.op2-jmol.is-lac{fill:var(--op-lac);stroke:color-mix(in srgb, #000 30%, var(--op-lac));}
+.op2-mol.is-glu,.op2-jmol.is-glu{fill:var(--op-glu);stroke:color-mix(in srgb, #000 30%, var(--op-glu));}
+.op2-mol.is-trp,.op2-jmol.is-trp{fill:var(--op-trp);stroke:color-mix(in srgb, #000 30%, var(--op-trp));}
+/* the jars */
+.op2-jglass{fill:color-mix(in srgb, #fff 70%, transparent);stroke:color-mix(in srgb, var(--ink) 45%, transparent);stroke-width:1.6;}
+:root[data-theme="dark"] .op2-jglass{fill:color-mix(in srgb, #fff 12%, transparent);}
+.op2-jlid{fill:var(--op-pol);} .op2-jlab{font-size:12.5px;font-weight:800;fill:var(--ink);}
+.op2-jar.is-on .op2-jglass{stroke:var(--brand, #2F6FD6);stroke-width:2.6;}
+.op2-jin{font-size:11.5px;font-weight:900;fill:var(--brand, #2F6FD6);}
+.op2-jarbtn,.op2-genebtn{position:absolute;border:0;padding:0;background:transparent;border-radius:12px;cursor:pointer;}
+.op2-jarbtn:hover{background:color-mix(in srgb, var(--brand, #2F6FD6) 10%, transparent);}
+.op2-genebtn:hover{background:color-mix(in srgb, var(--op-bad) 8%, transparent);}
+.op2-jarbtn:focus-visible,.op2-genebtn:focus-visible{outline:3px solid var(--focus, #2563EB);outline-offset:2px;}
+/* the gauge */
+.op2-gbg{fill:var(--white);fill-opacity:.9;stroke:color-mix(in srgb, var(--ink) 18%, transparent);}
+:root[data-theme="dark"] .op2-gbg{fill:#1B2024;}
+.op2-glab{font-weight:800;fill:var(--ink);}
+.op2-gtrack{fill:color-mix(in srgb, var(--ink) 12%, transparent);}
+.op2-gbar.is-m{fill:var(--op-mrna);} .op2-gbar.is-e{fill:var(--op-enz);}
+.op2-fade{position:absolute;inset:0;pointer-events:none;background:var(--op-c1);opacity:0;}
+.op2-fade.is-on{animation:op2-fade .26s ease;}
+@keyframes op2-fade{0%{opacity:0;}45%{opacity:.8;}100%{opacity:0;}}
+/* under the picture */
+.op2-time{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;flex:none;}
+.op2-time .tk2-prog{flex:1 1 240px;min-width:0;}
+.op2-time .tk2-play,.op2-time .tk2-btn{flex:none;}
+.op2-lines{flex:none;}
+.op2-mend{position:absolute;z-index:2;}
+.op2 .tk2-cz.is-rep{--cz:var(--op-rep);--cz-ink:var(--op-rep);}
+.op2 .tk2-cz.is-sugar{--cz:var(--op-lac);--cz-ink:color-mix(in srgb, #000 30%, var(--op-lac));}
+.op2 .tk2-cz.is-cap{--cz:var(--op-cap);--cz-ink:color-mix(in srgb, #000 35%, var(--op-cap));}
+.op2 .tk2-cz.is-mrna{--cz:var(--op-mrna);--cz-ink:color-mix(in srgb, #000 35%, var(--op-mrna));}
+.op2 .tk2-cz.is-enz{--cz:var(--op-bad);--cz-ink:var(--op-bad);}
+:root[data-theme="dark"] .op2 .tk2-cz.is-rep,:root[data-theme="dark"] .op2 .tk2-cz.is-sugar,:root[data-theme="dark"] .op2 .tk2-cz.is-cap,:root[data-theme="dark"] .op2 .tk2-cz.is-mrna{--cz-ink:var(--cz);}
+.op2-howref{margin:0 0 6px;font:600 14.5px/1.4 var(--font-ui);color:var(--muted);}
+/* Test yourself: Which mutant? flasks, and the practice figure */
+.opw,.opp{margin:0 auto;padding:6px 4px 2px;max-width:780px;}
+.opw svg,.opp svg{display:block;max-width:100%;height:auto;margin:0 auto;font-family:var(--font-ui);}
+.opw-glass{fill:color-mix(in srgb, #fff 55%, transparent);stroke:color-mix(in srgb, var(--ink) 45%, transparent);stroke-width:2;}
+.opw-liq{fill:color-mix(in srgb, #8CC4E6 45%, transparent);}
+.opw-lab{font-size:12.5px;font-weight:800;fill:var(--ink);}
+.opw-trace{font-size:11.5px;font-weight:700;fill:var(--muted);}
+.op2-which{--op-mrna:#2E9A4E;--op-enz:#E0A11B;--op-lac:#C2557A;--op-glu:#3B7DD8;--op-trp:#8A5A2B;}
+:root[data-theme="dark"] .op2-which{--op-mrna:#5CC77A;--op-enz:#F0B63C;--op-lac:#E78AAB;--op-glu:#7AAEF0;--op-trp:#C9935A;}
+.opp{--op-rep:#7B4FA8;--op-rep-ink:#F4ECFB;--op-cap:#169A8F;--op-mrna:#2E9A4E;--op-lac:#C2557A;--op-glu:#3B7DD8;--op-trp:#8A5A2B;--op-bad:#C8302A;--op-c0:#FBF6EE;--op-env:#A88968;--op-dna1:#3E5C8A;--op-dna2:#6E8DB8;
+  --op-seg-gene:#CFE3C8;--op-seg-reg:#E5D6F2;--op-seg-prom:#D2E2F2;--op-seg-op:#F2D9E3;--op-seg-cap:#CDEDE9;--op-pol-ink:#F3F6F8;}
+:root[data-theme="dark"] .opp{--op-rep:#B48BE0;--op-rep-ink:#1F1230;--op-cap:#3CC4B7;--op-mrna:#5CC77A;--op-lac:#E78AAB;--op-glu:#7AAEF0;--op-trp:#C9935A;--op-bad:#F07A6E;--op-c0:#2E2A25;--op-env:#8C7357;--op-dna1:#8FB0E0;--op-dna2:#6788B8;
+  --op-seg-gene:#2F4A2C;--op-seg-reg:#3E3052;--op-seg-prom:#28405A;--op-seg-op:#4A2C3A;--op-seg-cap:#1F4744;--op-pol-ink:#141C22;}
+@media (prefers-reduced-motion:reduce){ .op2-ind,.op2-camp{transition:none;} }

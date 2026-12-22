@@ -299,14 +299,14 @@
         var sg = signs[g];
         if(sOp <= 0){ sg.style.display = 'none'; continue; }
         var nn = KF.inG[g].length, d = nn - k, l1 = nLab(d), l2 = nn + ' chromosome' + (nn === 1 ? '' : 's');
-        var wS = Math.max(tw(l1, 15, 800), tw(l2, 12, 600)) + 18, hS2 = 40, ci2 = g >> 1;
+        var wS = Math.max(tw(l1, 15, 800), tw(l2, 12, 600)) + 18, hS2 = 42, ci2 = g >> 1;
         var sp = pt((ci2 ? du : -du) + (ci2 ? 1 : -1) * 0.45 * G.R1 * 0.66, (g & 1 ? 1 : -1) * G.R2 * 0.5);
         if(!G.wide) sp = pt((ci2 ? du : -du) + (ci2 ? 1 : -1) * 0.45 * G.R1 * 0.62, (g & 1 ? 1 : -1) * G.R2 * 0.5);
         sg.style.display = ''; sg.style.opacity = n1(sOp); sg.setAttribute('class', 'mei2-sign' + (d ? ' is-bad' : ''));
         var rc = sg.querySelector('rect'); rc.setAttribute('x', n1(sp[0] - wS / 2)); rc.setAttribute('y', n1(sp[1] - hS2 / 2)); rc.setAttribute('width', n1(wS)); rc.setAttribute('height', hS2);
         var t1 = sg.querySelector('.mei2-s1'), t2 = sg.querySelector('.mei2-s2');
-        t1.textContent = l1; t1.setAttribute('x', n1(sp[0])); t1.setAttribute('y', n1(sp[1] - 2));
-        t2.textContent = l2; t2.setAttribute('x', n1(sp[0])); t2.setAttribute('y', n1(sp[1] + 13));
+        t1.textContent = l1; t1.setAttribute('x', n1(sp[0])); t1.setAttribute('y', n1(sp[1] - 3));
+        t2.textContent = l2; t2.setAttribute('x', n1(sp[0])); t2.setAttribute('y', n1(sp[1] + 15));
       }
       placeButtons(P);
       if(o.onDraw) o.onDraw(tt);
