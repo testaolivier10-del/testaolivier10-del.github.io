@@ -414,6 +414,45 @@
     return 0;
   }
   function freshSeed(){ return 10000 + Math.floor(Math.random() * 89999); }
+  /* no-repeat: start (the same in every course adapter; scripts/test/tools-no-repeat.test.mjs)
+     A new problem draws fresh seeds, up to 25, until one makes a problem the
+     student has not seen lately: first a new text, else at least new numbers
+     (the whole problem differs). Recent problems are kept per tool and kind,
+     the last 30, for this visit and in sessionStorage over a reload. When 25
+     tries find nothing new the pool is used up: the older half is forgotten
+     and it tries once more, so a small pool cycles instead of looping. The
+     seed returned made the problem shown, so its code and link still open it. */
+  var RECENT = {};
+  function sigOf(x){ x = String(x == null ? '' : x); for(var h = 5381, i = 0; i < x.length; i++) h = (h * 33 + x.charCodeAt(i)) >>> 0; return h.toString(36) + '.' + x.length; }
+  function probSigs(p){ var j = ''; try{ j = JSON.stringify(p) || ''; }catch(e){} return { t: sigOf((p && typeof p.text === 'string' && p.text) || j), j: sigOf(j) }; }
+  function recentOf(key){
+    if(RECENT[key]) return RECENT[key];
+    var sk = 'levl_recent_' + key, st = null;
+    try{ st = JSON.parse(sessionStorage.getItem(sk)); }catch(e){}
+    var t = st && Array.isArray(st.t) ? st.t : [], j = st && Array.isArray(st.j) ? st.j : [];
+    function keep(){ try{ sessionStorage.setItem(sk, JSON.stringify({ t: t, j: j })); }catch(e){} }
+    function put(list, s){ var i = list.indexOf(s); if(i > -1) list.splice(i, 1); list.push(s); if(list.length > 30) list.splice(0, list.length - 30); }
+    return (RECENT[key] = {
+      fresh: function(p){ var g = probSigs(p); return t.indexOf(g.t) < 0 ? 2 : j.indexOf(g.j) < 0 ? 1 : 0; },
+      add: function(p){ var g = probSigs(p); put(t, g.t); put(j, g.j); keep(); },
+      forget: function(){ t.splice(0, Math.ceil(t.length / 2)); j.splice(0, Math.ceil(j.length / 2)); keep(); }
+    });
+  }
+  function unseenSeed(rec, make){
+    for(var round = 0; round < 2; round++){
+      var alt = 0;
+      for(var k = 0; k < 25; k++){
+        var s = freshSeed(), n;
+        try{ n = rec.fresh(make(s)); }catch(e){ return s; }
+        if(n === 2) return s;
+        if(n === 1 && !alt) alt = s;
+      }
+      if(alt) return alt;
+      rec.forget();
+    }
+    return freshSeed();
+  }
+  /* no-repeat: end */
   /* A part's answer field (number) or option list (choice). */
   function partHtml(p, pid){
     if(p.type === 'choice'){
@@ -439,7 +478,7 @@
   function skillTool(app, data, o){
     var P = window.GenProblems, slug = o.slug, kind = o.kind;
     var contexts = data.contexts || [], problems = data.problems || [];
-    var mode = contexts.length ? 'practice' : 'set', seed = seedFromUrl() || freshSeed(), at = 0;
+    var mode = contexts.length ? 'practice' : 'set', seed = seedFromUrl() || (contexts.length ? unseenSeed(recentOf(slug), practiceInput) : freshSeed()), at = 0;
     var gid = nid('sk');
     var fr = frame(app, data, { noun: 'tool', hid: gid + '-h', howTitle: data.howItWorksTitle || 'The formulas and how this tool checks you',
       before: contexts.length && problems.length ? '<fieldset class="bt-modes"><legend>Problems</legend>' +
@@ -449,6 +488,8 @@
     var area = fr.area;
     app.querySelectorAll('.bt-modes input').forEach(function(r){ r.addEventListener('change', function(){ mode = r.value; at = 0; draw(true); }); });
 
+    // Practice mode: no repeats until the pool runs out (no-repeat above).
+    function practiceInput(sd){ var r = M.rng(sd), ctx = r.pick(contexts); return P.generate[kind](r, ctx); }
     function current(){
       if(mode === 'set'){ var pr = problems[at]; return { input: pr.input, topic: pr.topic, unit: pr.unit, cid: pr.id, title: 'Problem ' + (at + 1) + ' of ' + problems.length, text: pr.text || pr.input.text }; }
       var r = M.rng(seed), ctx = r.pick(contexts), input = P.generate[kind](r, ctx);
@@ -456,6 +497,7 @@
     }
     function draw(focus){
       var cur = current(), sol = P.solve[kind](cur.input), done = false;
+      if(cur.code) recentOf(slug).add(cur.input);
       area.innerHTML = '<div class="bt-prob-head"><h2 id="' + gid + '-h">' + esc(cur.title) + '</h2>' + (cur.code ? '<p class="bt-code">Problem code <b>' + cur.code + '</b> <a href="?seed=' + cur.code + '">Link to this problem</a></p>' : '') + '</div>' +
         '<div class="bt-context">' + (cur.text || '') + '</div>' + (sol.table ? wrapTables(sol.table) : '') +
         (sol.chart && o.chart ? '<div class="bt-chart">' + o.chart(sol.chart, cur.input) + '</div>' : '') +
@@ -493,7 +535,7 @@
         nx.innerHTML = mode === 'practice' ? '<button type="button" class="btn-press sm bt-again">New problem</button>'
           : (at < problems.length - 1 ? '<button type="button" class="btn-press sm bt-again">Next problem</button>' : '<p>That is the whole set. Switch to Practice for new numbers.</p>');
         var again = nx.querySelector('.bt-again');
-        if(again) again.addEventListener('click', function(){ if(mode === 'practice') seed = freshSeed(); else at++; draw(true); });
+        if(again) again.addEventListener('click', function(){ if(mode === 'practice') seed = unseenSeed(recentOf(slug), practiceInput); else at++; draw(true); });
         keepGoing(nx, { topic: cur.topic, also: sol.parts.filter(function(p, i){ return !res[i].correct; }).map(function(p){ return data.partTopics && data.partTopics[p.key]; }) });
         solEl.querySelector('h3').setAttribute('tabindex', '-1');
         solEl.querySelector('h3').focus();
@@ -581,7 +623,7 @@
   }
   function drill(app, data, o){
     var slug = o.slug, gid = nid('dr'), contexts = data.contexts || [];
-    var type = '', seed = seedFromUrl() || freshSeed();
+    var type = '', seed = seedFromUrl() || nextSeed();
     var fr = frame(app, data, { noun: o.noun || 'drill', hid: gid + '-h', howTitle: data.howItWorksTitle || 'How this drill works' });
     var area = fr.area;
     // Only the kinds this page has content for (contexts unlock with their chapters).
@@ -597,9 +639,9 @@
       var dItems = [{ value: '', label: 'Any kind' }].concat(kinds.map(function(k){ return { value: k.value, label: k.label }; }));
       pk = sd.picker({ label: (pre && pre.label) || o.typeLabel || 'Problem type', value: pre && pre.value != null ? pre.value : '',
         groups: pre ? pre.groups.concat([{ label: pre.drillGroup || 'Practice problems', items: dItems }]) : undefined, items: pre ? undefined : dItems,
-        onChange: function(v){ if(pre && pre.own(v)){ pre.onPick(v); return; } if(pre && pre.onDrill) pre.onDrill(v); type = v; seed = freshSeed(); draw(true); } });
+        onChange: function(v){ if(pre && pre.own(v)){ pre.onPick(v); return; } if(pre && pre.onDrill) pre.onDrill(v); type = v; seed = nextSeed(); draw(true); } });
     } else if(kinds.length > 1){
-      kindPicker(fr.pick, { label: o.typeLabel || 'Problem type', options: kinds, onChange: function(v){ type = v; seed = freshSeed(); draw(true); } });
+      kindPicker(fr.pick, { label: o.typeLabel || 'Problem type', options: kinds, onChange: function(v){ type = v; seed = nextSeed(); draw(true); } });
     }
     /* o.refit(api): redraw the figure at the stage's new size (figSize), when
        the stage first shows or changes size (tool review 2026-11: figures were
@@ -614,8 +656,12 @@
     }
     function pickable(){ return contexts.filter(function(c){ return !type || (c.types ? c.types.indexOf(type) > -1 : c.mode ? c.mode === type : c.kind === type); }); }
     function pickCtx(r){ var ok = pickable(); return r.pick(ok.length ? ok : contexts); }
+    // A new problem is one not seen lately for this kind (no-repeat above).
+    function make(sd){ var r = M.rng(sd); return o.generate(r, pickCtx(r), type || undefined); }
+    function nextSeed(){ return unseenSeed(recentOf(slug + ':' + (type || 'all')), make); }
     function draw(focus){
       var r = M.rng(seed), ctx = pickCtx(r), p = o.generate(r, ctx, type || undefined), results = [];
+      recentOf(slug + ':' + (type || 'all')).add(p);
       area.innerHTML = '<div class="bt-prob-head"><h2 id="' + gid + '-h" tabindex="-1">' + esc(o.title ? o.title(p) : 'Practice problem') + '</h2><p class="bt-code">Problem code <b>' + seed + '</b> <a href="?seed=' + seed + '">Link to this problem</a></p></div>' +
         '<div class="bt-context">' + p.text + '</div><div class="cd-extra"></div><div class="cd-steps"></div>' +
         '<div class="bt-solution" hidden></div><div class="bt-next"></div>';
@@ -821,7 +867,7 @@
         event('genetics-drill-check', { tool: slug, correct: right, total: results.length });
         var nx = area.querySelector('.bt-next');
         nx.innerHTML = '<p class="bt-result" role="status">' + right + ' of ' + results.length + (results.length === 1 ? ' step' : ' steps') + ' right the first time.</p><div class="bt-actions"><button type="button" class="btn-press sm cd-again">' + esc(o.newLabel || 'New problem') + '</button>' + report(slug + ':' + p.ctx) + '</div>';
-        nx.querySelector('.cd-again').addEventListener('click', function(){ seed = freshSeed(); draw(true); });
+        nx.querySelector('.cd-again').addEventListener('click', function(){ seed = nextSeed(); draw(true); });
         var kg = keepGoing(nx, { topic: p.topic, also: results.filter(function(x){ return !x.correct; }).map(function(x){ return x.topic; }) });
         if(sd){ sd.done(right, results.length, p, kg); return; }
         sol.querySelector('h3').focus();
@@ -831,7 +877,7 @@
       if(focus) area.querySelector('h2').focus();
     }
     draw(false);
-    return { picker: pk, fresh: function(){ seed = freshSeed(); draw(true); } };
+    return { picker: pk, fresh: function(){ seed = nextSeed(); draw(true); } };
   }
 
   /* ------------------------------------------- explore / test yourself */
