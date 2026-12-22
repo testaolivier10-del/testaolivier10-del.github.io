@@ -96,10 +96,10 @@ test('calculation-studio: the graders name the reader-report slips', () => {
   const tooMany = E * Math.pow(0.1, n + 1);
   assert.match(M.diagnoseUnit(stp(q, 'answer').cell, { value: String(tooMany), unit: 'kcal/m2/yr' }).why, /once too often|step/);
   const coal = gen('coal-plant'), cc = stp(coal, 'setup').cell, v = coal.given.v;
-  assert.ok(M.diagnoseSetup(cc, `${v} kWh * 0.9 kg CO2/kWh * 1 tonne/1000 kg`).ok, 'units cancel to metric tons');
-  assert.ok(M.diagnoseSetup(cc, `${v} kWh * 0.9 kg/kWh * 1 tonne/1000 kg`).ok, 'with or without the CO2 label');
-  assert.match(M.diagnoseSetup(cc, `${v} * 0.9 / 1000`).why, /units/i);
-  assert.ok(!M.diagnoseSetup(cc, `${v} kWh * 0.9 kg CO2/kWh * 1000 kg/1 tonne`).ok, 'a factor upside down is wrong');
+  assert.ok(M.diagnoseSetup(cc, `${v} kWh * 1.05 kg CO2/kWh * 1 tonne/1000 kg`).ok, 'units cancel to metric tons');
+  assert.ok(M.diagnoseSetup(cc, `${v} kWh * 1.05 kg/kWh * 1 tonne/1000 kg`).ok, 'with or without the CO2 label');
+  assert.match(M.diagnoseSetup(cc, `${v} * 1.05 / 1000`).why, /units/i);
+  assert.ok(!M.diagnoseSetup(cc, `${v} kWh * 1.05 kg CO2/kWh * 1000 kg/1 tonne`).ok, 'a factor upside down is wrong');
   // "In what year": the doubling time is named, not accepted.
   const d = gen('city-double');
   assert.match(M.diagnose(stp(d, 'year').cell, stp(d, 'answer').cell.numeric.answer).why, /year/);
@@ -124,8 +124,8 @@ test('calculation-studio: the unit chain cancels units in pairs and flags a fact
   const scn = S.CHAINS.plant, key = S.keyOrder(scn);
   const done = S.chainState(scn, 5000000, key);
   assert.ok(done.done);
-  // lean group 3: the plant burns coal by its heat rate (EIA), 19 million BTU a ton, 2.0 tons of CO2 a ton of coal
-  assert.ok(Math.abs(done.value - 5000000 * 10777 / 19000000 * 2) < 1e-6);
+  // lean group 3: the plant burns coal by its heat rate (EIA), 18.7 million BTU a ton, 2.0 tons of CO2 a ton of coal
+  assert.ok(Math.abs(done.value - 5000000 * 10777 / 18700000 * 2) < 1e-6);
   assert.equal(done.leftText, 'ton CO₂');
   // and lands within 2% of EIA's 2.31 lb of CO2 per kWh (2,000 lb a short ton)
   assert.ok(Math.abs(done.value / (5000000 * 2.31 / 2000) - 1) < 0.02);

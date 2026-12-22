@@ -5,7 +5,9 @@
    unit has exactly one partner of the same name; a card the wrong way up is tilted and cancels nothing it should;
    each quantity the picture shows (tons of coal, tons of CO2, gallons, liters, kWh) is the chain's value at that unit;
    the cause line ends on the chain's value. The board's cards fit inside the clipboard. After the states: real
-   taps on a deck card, on the placed card (it turns over), on its ×, on Undo, and on the Car scene button. */
+   taps on a deck card, on the placed card (it turns over), on its ×, on Undo, and on the Car scene button; then, in
+   every scene, the start knob: on screen with its end labels, a real pointer drag over its whole track reaching every
+   start value from the least to the greatest, and the arrow keys (review M6). --perf adds a real drag of the knob. */
 import { run } from './apenv-lean-sweep-lib.mjs';
 const agreeSrc = `window.__agree = function(){
   const X = window.__csv, s = X.S(), G = X.G(), S = window.ApEnvMath.calculationStudio, out = [];
@@ -50,7 +52,48 @@ async function after(page, o) {
   s = await page.evaluate(() => window.__csv.S()); if (s.placed.length) out.push('Undo left ' + s.placed.length + ' cards');
   const t = await page.locator('.csv .tk2-tap').nth(1).boundingBox(); await page.mouse.click(t.x + t.width / 2, t.y + t.height / 2); await page.waitForTimeout(400); n++;
   s = await page.evaluate(() => window.__csv.S()); if (s.id !== 'car') out.push('a tap on the Car scene button picked ' + s.id);
+  // the quiet start knob (review M6), in every scene: it opens where the start is, sits wholly on screen with its end
+  // labels, a real pointer drag along the whole track reaches the least start, then every step up to the greatest
+  // (the chain and the meter follow), and the arrow keys step it by one
+  for (const id of ['plant', 'car', 'home', 'bulbs']) {
+    await page.evaluate(id => { const X = window.__csv; X.set({ id }); const sc = window.ApEnvMath.calculationStudio.CHAINS[id]; X.set({ start: sc.start.value, placed: [] }); }, id); await page.waitForTimeout(250);
+    const info = await page.evaluate(() => { const X = window.__csv, s = X.S(), sc = window.ApEnvMath.calculationStudio.CHAINS[s.id], inp = document.querySelector('.csv .tk2-drag .tk2-in');
+      const k = document.querySelector('.csv .tk2-drag .tk2-knob').getBoundingClientRect(), r = document.querySelector('.csv-scene').getBoundingClientRect(), G = X.G(), sk = r.width / G.W;
+      const ends = [...document.querySelectorAll('.csv-kend')].map(e => e.getBoundingClientRect());
+      return { sc: sc.start, start: s.start, val: +inp.value, max: +inp.max, k: [k.left, k.top, k.right, k.bottom], vw: innerWidth, track: G.ktrack.map((v, i) => (i % 2 ? r.top : r.left) + v * sk), ends: ends.map(e => [e.left, e.right]) }; });
+    const nSteps = Math.round((info.sc.max - info.sc.min) / info.sc.step);
+    if (info.max !== nSteps) out.push(id + ': the knob input runs to ' + info.max + ', not ' + nSteps);
+    if (info.val !== Math.round((info.start - info.sc.min) / info.sc.step)) out.push(id + ': the knob opens at ' + info.val + ' for the start ' + info.start);
+    if (info.k[0] < 0 || info.k[2] > info.vw) out.push(id + ': the knob is off screen at x ' + info.k[0].toFixed(0) + ' to ' + info.k[2].toFixed(0));
+    info.ends.forEach(e => { if (e[0] < 0 || e[1] > info.vw) out.push(id + ': a knob end label is cut'); });
+    const [x0, y, x1] = info.track, kx = (info.k[0] + info.k[2]) / 2, ky = (info.k[1] + info.k[3]) / 2;
+    await page.mouse.move(kx, ky); await page.mouse.down();
+    const seen = new Set(); let atMin = false;
+    for (let i = 0; i <= 12; i++) { await page.mouse.move(kx + (x0 - 30 - kx) * i / 12, y); await page.waitForTimeout(10); }
+    atMin = (await page.evaluate(() => window.__csv.S().start)) === info.sc.min;
+    for (let i = 0; i <= nSteps * 3; i++) { await page.mouse.move(x0 - 30 + (x1 + 60 - x0) * i / (nSteps * 3), y); await page.waitForTimeout(10); seen.add(await page.evaluate(() => window.__csv.S().start)); }
+    await page.mouse.up(); await o.settle(page); n++;
+    const end = await page.evaluate(() => ({ s: window.__csv.S().start, m: document.querySelector('.csv-metern') ? document.querySelector('.csv-metern').textContent : '' }));
+    if (!atMin) out.push(id + ': a drag to the left end did not reach ' + info.sc.min);
+    if (end.s !== info.sc.max) out.push(id + ': a drag to the right end stopped at ' + end.s + ' of ' + info.sc.max);
+    if (seen.size < nSteps + 1) out.push(id + ': a drag across the track reached ' + seen.size + ' of ' + (nSteps + 1) + ' start values');
+    await page.focus('.csv .tk2-drag .tk2-in'); await page.keyboard.press('ArrowLeft'); await page.waitForTimeout(60);
+    const k1 = await page.evaluate(() => window.__csv.S().start); if (k1 !== info.sc.max - info.sc.step) out.push(id + ': ArrowLeft from the top gave ' + k1);
+    await page.keyboard.press('ArrowRight'); await page.waitForTimeout(60);
+    const k2 = await page.evaluate(() => window.__csv.S().start); if (k2 !== info.sc.max) out.push(id + ': ArrowRight gave ' + k2);
+    const ag = await page.evaluate(() => window.__agree()); ag.out.forEach(m => out.push(id + ' after the knob drag: ' + m));
+    n++;
+  }
   return { out, n };
 }
+
 await run({ name: 'Calculation studio', page: '/environmental-science/tools/calculation-studio.html', api: '__csv', premium: false, cueKeys: ['apenv-cs-card'], sceneSel: '.csv-scene', rootSel: '.csv', agreeSrc, states, fitNeed, after,
-  perf: async page => { for (let i = 0; i < 30; i++) { await page.evaluate(k => window.__csv.set({ id: 'plant', start: 1000000 + 300000 * k, placed: [{ id: 'hr' }, { id: 'coal' }, { id: 'co2' }] }), i); await page.waitForTimeout(16); } } });
+  // perf: the chain set by script as before, then a real pointer drag of the start knob along its whole track and
+  // back with the full chain placed (review M6: re-time once the knob works)
+  perf: async page => { for (let i = 0; i < 30; i++) { await page.evaluate(k => window.__csv.set({ id: 'plant', start: 1000000 + 300000 * k, placed: [{ id: 'hr' }, { id: 'coal' }, { id: 'co2' }] }), i); await page.waitForTimeout(16); }
+    const t = await page.evaluate(() => { const G = window.__csv.G(), r = document.querySelector('.csv-scene').getBoundingClientRect(), sk = r.width / G.W, k = document.querySelector('.csv .tk2-drag .tk2-knob').getBoundingClientRect(); return { x0: r.left + G.ktrack[0] * sk, x1: r.left + G.ktrack[2] * sk, y: r.top + G.ktrack[1] * sk, kx: (k.left + k.right) / 2, ky: (k.top + k.bottom) / 2 }; });
+    await page.mouse.move(t.kx, t.ky); await page.mouse.down();
+    for (let i = 0; i <= 60; i++) { await page.mouse.move(t.kx + (t.x0 - t.kx) * i / 60, t.y); await page.waitForTimeout(16); }
+    for (let i = 0; i <= 120; i++) { await page.mouse.move(t.x0 + (t.x1 - t.x0) * i / 120, t.y); await page.waitForTimeout(16); }
+    for (let i = 0; i <= 120; i++) { await page.mouse.move(t.x1 + (t.x0 - t.x1) * i / 120, t.y); await page.waitForTimeout(16); }
+    await page.mouse.up(); } });

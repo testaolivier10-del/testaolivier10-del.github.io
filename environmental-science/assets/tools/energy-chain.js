@@ -7,7 +7,7 @@
 
    Explore (tools v2, docs/tools-v2-apenv-energy-chain-brief.md; kit assets/course/tool-kit2.js): two tabs, Energy
    flow (100 units of energy as a gold packet dragged through the drawn chain, the heat each step loses rising off it
-   to the same measure) and CO2 by source (the home's meter against six plants, life cycle CO2 stacked in bags).
+   to the same measure) and CO2 by source (the home's meter against six plants, CO2 stacked in bags: coal and gas at the plant, the others life cycle).
    See explore() below.
    Test yourself: ApEnvTools.drill over the model's generate(), each problem
    with a figure from its own numbers. */
@@ -77,7 +77,7 @@
          step it shrinks to what the step passes on, and what the step loses rises off it as heat, drawn to the same
          measure (area per unit) as the packet. Tap a source on the picture's board to change the chain; tap the lamp
          to swap an incandescent bulb for an LED.
-       CO2: the same electricity from six sources side by side. Drag the home's meter: each source's life cycle CO2
+       CO2: the same electricity from six sources side by side. Drag the home's meter: each source's CO2 (coal and gas at the plant, the others life cycle)
          for that much electricity is drawn as bags of 25 kg stacked over its plant (the clean ones small, never zero). */
   var LAMPS = { inc: { name: 'Incandescent bulb', short: 'Incandescent', eff: 0.05 }, led: { name: 'LED bulb', short: 'LED', eff: 0.33 } };
   var RES = { coal: 'Coal', gas: 'Natural gas', nuclear: 'Uranium', hydro: 'Water behind the dam', wind: 'Wind', solar: 'Sunlight' };
@@ -440,14 +440,14 @@
         var shown = m <= Math.floor(p + 1e-6) ? ST[m].e : eAt(p);
         parts.push({ t: m === n ? (g.phone ? 'light ' + fmtE(shown) : ST[m].name.replace(/^LED/, 'LED').replace(/^Incandescent/, 'incandescent') + ' ' + fmtE(shown) + ' light') : (g.phone ? ST[m].short : ST[m].name).toLowerCase() + ' ' + fmtE(shown), role: m === n ? 'light' : 'e' });
       }
-      if(st.take && pass >= n) cause.take(SRC_NAME[st.src] + ': ' + fmtE(ST[n - 1].e) + ' of 100 units reach your outlet and ' + fmtE(ST[n].e) + ' become light. Each step keeps only part; the rest leaves as heat.');
+      if(st.take && pass >= n) cause.take(SRC_NAME[st.src] + ': ' + fmtE(ST[n - 1].e) + ' of 100 units reach your outlet and ' + fmtE(ST[n].e) + ' become light. Each step keeps only part; ' + (st.src === 'wind' ? 'the rest passes the blades or leaves as heat.' : 'the rest leaves as heat.'));
       else cause.set(parts.length > 1 ? parts : parts.concat([{ t: 'drag it into the ' + (ST[1].short || '').toLowerCase(), role: 'q' }]));
       live.textContent = cause.text();
     }
 
     /* ---------------------------------------------------- CO2 by source */
     var ORD6 = ['coal', 'gas', 'solar', 'hydro', 'nuclear', 'wind'];
-    function massOf(id, kwh){ return kwh / E.LOSS * E.SOURCES[id].life / 1000; }
+    function massOf(id, kwh){ return kwh / E.LOSS * E.co2Bag(id).g / 1000; }
     function drawCo2Static(){
       var g = G, f = g.f, out = [], W = g.W, H = g.H;
       out.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#ecv-sky)"/>');
@@ -515,8 +515,8 @@
       EL.lab.innerHTML = lab.join('');
       var k = g.drawnKg;
       var lo = Math.min(k.wind, k.nuclear, k.hydro, k.solar) / k.coal * 100, hi = Math.max(k.wind, k.nuclear, k.hydro, k.solar) / k.coal * 100;
-      if(st.take) cause.take('Natural gas puts out about ' + Math.round(k.gas / k.coal * 100) + '% of coal’s CO₂: lower, not zero. Wind, nuclear, hydro and solar put out ' + Math.round(lo) + '% to ' + Math.round(hi) + '% of it over their whole life cycle.');
-      else cause.set([{ t: grp(st.kwh) + ' kWh at home', role: 'in' }, { t: grp(st.kwh / E.LOSS) + ' kWh made', role: 'e' }, { t: 'coal ' + kgTxt(k.coal) + ' kg, gas ' + kgTxt(k.gas) + ' kg, wind ' + kgTxt(k.wind) + ' kg CO₂', role: 'coal' }]);
+      if(st.take) cause.take('Natural gas puts out about ' + Math.round(k.gas / k.coal * 100) + '% of coal’s CO₂ at the plant: less than half, but not zero. Wind, nuclear, hydro and solar put out ' + Math.round(lo) + '% to ' + Math.round(hi) + '% of coal’s plant figure even over their whole life cycle.');
+      else cause.set([{ t: grp(st.kwh) + ' kWh at home', role: 'in' }, { t: grp(st.kwh / E.LOSS) + ' kWh made', role: 'e' }, { t: 'coal ' + kgTxt(k.coal) + ' kg, gas ' + kgTxt(k.gas) + ' kg CO₂ at the plant; wind ' + kgTxt(k.wind) + ' kg life cycle', role: 'coal' }]);
       live.textContent = cause.text();
     }
 
@@ -564,7 +564,7 @@
 
     /* ---------------------------------------------------- "?" */
     function refHtml(){
-      var rows = E.ORDER.map(function(id){ var S = E.SOURCES[id], c = E.chain(id, 100); return [esc(S.name), T.F(c.plant, 1) + '%', T.F(c.total, 1) + '%', S.co2 ? T.F(S.co2, 2) + ' lb' : 'none', S.life + ' g', S.cf + '%', S.dispatch ? 'Yes' : 'No (intermittent)']; });
+      var rows = E.ORDER.map(function(id){ var S = E.SOURCES[id], c = E.chain(id, 100); return [esc(S.name), T.F(c.plant, 1) + '%', T.F(c.total, 1) + '%', S.co2 ? T.F(S.co2, 2) + ' lb' : 'none', (function(b){ return T.F(Math.round(b.g), 0) + ' g' + (b.basis === 'plant' ? ' (at the plant)' : ' (life cycle)'); })(E.co2Bag(id)), S.cf + '%', S.dispatch ? 'Yes' : 'No (intermittent)']; });
       var steps = [];
       Object.keys(WHY).forEach(function(k){ steps.push('<li><b>' + esc(WHYN[k]) + '.</b> ' + esc(WHY[k]) + '</li>'); });
       ref.innerHTML = '<p class="ecv-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this screen.</p>' +
@@ -573,11 +573,11 @@
         '<ul class="ecv-ul">' + steps.join('') + '</ul>' +
         '<p>The lamp: an incandescent bulb turns about 5% of its electricity into light (about 90% or more becomes heat; DOE). An LED gives the same light from about 9 W instead of 60 W, so about 33% here.</p>' +
         '<h3 class="ls-title-l">The six sources</h3>' +
-        T.dataTable(['Source', 'Plant efficiency', 'To your outlet', 'CO₂ at the plant per kWh', 'Life cycle CO₂-eq per kWh', 'Capacity factor', 'Can follow demand'], rows, 'Efficiency, CO₂, capacity factor and dispatch by source') +
+        T.dataTable(['Source', 'Plant efficiency', 'To your outlet', 'CO₂ at the plant per kWh', 'CO₂ in the bags per kWh', 'Capacity factor', 'Can follow demand'], rows, 'Efficiency, CO₂, capacity factor and dispatch by source') +
         '<p><b>Capacity factor</b> is the share of the year a plant’s full output is actually made (EIA, recent U.S. averages). <b>Following demand</b>: coal, gas, nuclear and hydro can be run when needed (dispatchable); wind and solar make power only when the wind blows or the sun shines, so a grid built on them needs storage or backup.</p>' +
         '<h3 class="ls-title-l">CO₂ by source</h3>' +
-        '<p>The bags are life cycle CO₂ (mining, building, fuel and decommissioning included; IPCC AR5 medians), for the electricity made to deliver what the home used: about 5% is lost in the power lines, so 900 kWh at home takes 947 kWh made. One bag holds 25 kg. Natural gas is <b>lower carbon, not zero carbon</b>; wind, nuclear, hydro and solar are low, never zero, over their whole life.</p>' +
-        '<p>Sources: EIA Electric Power Annual 2024, table 8.1 (heat rates: coal 10,777, natural gas 7,754, nuclear 10,443 BTU per kWh; 1 kWh = 3,412 BTU); EIA, CO₂ per kWh at the plant (2023); EIA, about 5% lost in transmission and distribution; IPCC AR5 WGIII Annex III (life cycle); DOE (lighting).</p>';
+        '<p>The bags hold the CO₂ for the electricity made to deliver what the home used: about 5% is lost in the power lines, so 900 kWh at home takes 947 kWh made. One bag holds 25 kg. <b>Coal and natural gas are counted at the plant</b> (what the U.S. fleet’s smokestacks put out: ' + T.F(E.SOURCES.coal.co2, 2) + ' lb = ' + grp(E.co2Bag('coal').g) + ' g of CO₂ per kWh for coal, ' + T.F(E.SOURCES.gas.co2, 2) + ' lb = ' + grp(E.co2Bag('gas').g) + ' g for gas; EIA). Mining the coal, drilling for the gas and leaks along the pipes would add more, so their whole life cycle is higher still. <b>Wind, nuclear, hydro and solar are counted over their whole life cycle</b> (mining, building, fuel and decommissioning included; IPCC AR5 medians), since they put out none at the plant. Even so, they stay at a few percent of coal. Natural gas is <b>lower carbon, not zero carbon</b>: less than half of coal’s CO₂ per kWh.</p>' +
+        '<p>Sources: EIA Electric Power Annual 2024, table 8.1 (heat rates: coal 10,777, natural gas 7,754, nuclear 10,443 BTU per kWh; 1 kWh = 3,412 BTU); EIA, CO₂ per kWh at the plant (2023); EIA, about 5% lost in transmission and distribution; IPCC AR5 WGIII Annex III (life cycle of wind, nuclear, hydro and solar); DOE (lighting).</p>';
     }
     ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ if(LS && LS.close) LS.close(); setTimeout(function(){ startTour(true); }, 280); } });
 
@@ -660,11 +660,11 @@
       o2.push((ICON[E.SOURCES[g.source].icon])(Wd - 40, 30, 0.7));
       svg = '<svg class="ech-svg" viewBox="0 0 ' + Wd + ' 190" role="img" aria-label="' + esc('A bar for the fuel energy, split into electricity and waste heat' + (eff != null ? ': ' + f0(eff) + '% electricity.' : '.')) + '">' + o2.join('') + '</svg>';
     } else if(g.kind === 'co2' || g.kind === 'power'){
-      var o3 = [], items = g.kind === 'co2' ? [['coal', 2.31], ['gas', 0.96], ['nuclear', 0], ['wind', 0]] : null;
+      var o3 = [], items = g.kind === 'co2' ? ['coal', 'gas', 'nuclear', 'wind'].map(function(id){ return [id, E.SOURCES[id].co2]; }) : null;
       if(items){
         o3.push(txt(20, 26, 'CO₂ at the plant, lb per kWh (EIA, 2023)', 'ech-t ech-b'));
         items.forEach(function(it, k){ var y = 50 + k * 36, w = (W - 190) * it[1] / 2.5; o3.push((ICON[E.SOURCES[it[0]].icon])(32, y + 10, 0.5)); o3.push(txt(56, y + 15, esc(E.SOURCES[it[0]].name), 'ech-t')); o3.push('<rect class="ech-bar ech-bar-' + (it[1] ? 'fossil' : 'clean') + (it[0] === g.source ? ' is-sel' : '') + '" x="150" y="' + y + '" width="' + n2(Math.max(2, w)) + '" height="20" rx="4"/>'); o3.push(txt(156 + Math.max(2, w), y + 15, it[1] ? T.F(it[1], 2) : '0 at the plant', 'ech-t ech-ev')); });
-        svg = '<svg class="ech-svg" viewBox="0 0 ' + W + ' 200" role="img" aria-label="CO2 per kWh: coal 2.31 lb, natural gas 0.96 lb, nuclear and wind 0 at the plant.">' + o3.join('') + '</svg>';
+        svg = '<svg class="ech-svg" viewBox="0 0 ' + W + ' 200" role="img" aria-label="CO2 per kWh: coal ' + T.F(E.SOURCES.coal.co2, 2) + ' lb, natural gas ' + T.F(E.SOURCES.gas.co2, 2) + ' lb, nuclear and wind 0 at the plant.">' + o3.join('') + '</svg>';
       } else {
         // a meter: power (the rate) times hours
         o3.push(txt(20, 28, big(g.w) + ' W for ' + g.h + ' h a day, ' + g.days + ' days', 'ech-t ech-b'));

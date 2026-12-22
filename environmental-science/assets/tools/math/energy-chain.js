@@ -13,8 +13,14 @@
    table 8.1: coal 10,777, natural gas 7,754, nuclear 10,443 BTU/kWh;
    efficiency = 3,412 / heat rate). CO2 at the plant: EIA, 2023 (coal 2.31,
    natural gas 0.96 lb/kWh). Fuel per kWh: EIA, 2022 (coal 1.14 lb, natural
-   gas 7.42 cubic feet). Grid losses: about 5% (EIA). Life-cycle emissions:
-   IPCC AR5 WGIII Annex III medians (g CO2-eq/kWh). The stage split inside a
+   gas 7.42 cubic feet). Grid losses: about 5% (EIA). Life-cycle emissions
+   of the low-carbon sources: IPCC AR5 WGIII Annex III medians (g CO2-eq/kWh).
+   Coal and gas carry ONE CO2 figure each, the U.S. fleet's at the plant (2.31
+   and 0.96 lb/kWh = 1,048 and 435 g), everywhere: the CO2 tab, the "?"
+   table, the takeaways and the drills (review M1, 2026-12-23: the AR5 coal
+   median of 820 g is for newer plants worldwide and sat below the U.S.
+   stack figure; a U.S. fleet life cycle value was not picked, so the CO2 tab
+   shows coal and gas at the plant and says so). The stage split inside a
    plant (boiler, turbine, generator) is typical, chosen so the product is
    within 0.5 percentage points of the EIA figure.
    Every number a drill shows comes from ApEnvCalc (M.Calc()), never typed.
@@ -36,10 +42,10 @@
      wires), each { id, name, eff, lost: where the loss goes }; the grid
      stage is added by chain(). */
   var SOURCES = {
-    coal: { name: 'Coal', fuel: 'coal', heatRate: 10777, co2: 2.31, life: 820, cf: 42, fuelPer: { v: 1.14, unit: 'lb of coal' }, dispatch: true, intermittent: false,
+    coal: { name: 'Coal', fuel: 'coal', heatRate: 10777, co2: 2.31, life: null, cf: 42, fuelPer: { v: 1.14, unit: 'lb of coal' }, dispatch: true, intermittent: false,
       stages: [{ id: 'boil', name: 'Boiler', eff: 0.88, lost: 'hot exhaust gases up the stack' }, { id: 'turb', name: 'Steam turbine', eff: 0.37, lost: 'heat dumped in the cooling water (the condenser)' }, { id: 'gen', name: 'Generator', eff: 0.98, lost: 'friction and heat in the generator' }],
       resource: 'Chemical energy in coal', icon: 'coal' },
-    gas: { name: 'Natural gas', fuel: 'natural gas', heatRate: 7754, co2: 0.96, life: 490, cf: 60, fuelPer: { v: 7.42, unit: 'cubic feet of gas' }, dispatch: true, intermittent: false,
+    gas: { name: 'Natural gas', fuel: 'natural gas', heatRate: 7754, co2: 0.96, life: null, cf: 60, fuelPer: { v: 7.42, unit: 'cubic feet of gas' }, dispatch: true, intermittent: false,
       stages: [{ id: 'burn', name: 'Combustion', eff: 0.99, lost: 'unburned fuel and heat' }, { id: 'turb', name: 'Gas and steam turbines', eff: 0.455, lost: 'heat in the exhaust and cooling water' }, { id: 'gen', name: 'Generator', eff: 0.98, lost: 'friction and heat in the generator' }],
       resource: 'Chemical energy in methane', icon: 'gas' },
     nuclear: { name: 'Nuclear', fuel: 'uranium', heatRate: 10443, co2: 0, life: 12, cf: 93, fuelPer: null, dispatch: true, intermittent: false,
@@ -56,6 +62,10 @@
       resource: 'Sunlight on the panels', icon: 'solar' }
   };
   var ORDER = ['coal', 'gas', 'nuclear', 'hydro', 'wind', 'solar'];
+  var LB_G = 453.59237;
+  /* The CO2 the CO2 tab stacks for 1 kWh made, in grams, and what it counts:
+     coal and gas at the plant (their only figure), the others life cycle. */
+  function co2Bag(id){ var S = SOURCES[id]; return S.co2 ? { g: S.co2 * LB_G, basis: 'plant' } : { g: S.life, basis: 'life' }; }
 
   /* The whole chain for a source: each stage's energy in and out for a given
      input, the grid, and the totals. All products through ApEnvCalc. */
@@ -97,7 +107,7 @@
     var least = L[ord[1]] - L[ord[0]] >= 0.3 && r() < 0.5;
     var key = least ? ord[0] : ord[ord.length - 1];
     var opts = [[key, true]].concat(L.map(function(v, i){ return [i, false]; }).filter(function(x){ return x[0] !== key; }));
-    var say = function(i){ return 'Of every 100 units, the ' + names[i] + ' loses ' + M.fixed(L[i], 1) + ' (' + M.fixed(effs[i] * 100, (effs[i] * 100) % 1 ? 1 : 0) + '% of what reaches it gets through).'; };
+    var say = function(i){ return 'Of every 100 units, the ' + names[i] + (/s$/.test(names[i]) ? ' lose ' : ' loses ') + M.fixed(L[i], 1) + ' (' + M.fixed(effs[i] * 100, (effs[i] * 100) % 1 ? 1 : 0) + '% of what reaches it gets through).'; };
     var o = opts.map(function(x){ return ['At the ' + names[x[0]], (x[1] ? (least ? 'Least lost here. ' : 'Most lost here. ') : '') + say(x[0]) + (x[1] ? '' : ' Work each step\u2019s loss out of what reaches it, not out of 100.')]; });
     if(!least) o.push(['Nowhere: the energy is destroyed', 'Energy is never destroyed (the first law): it leaves as heat that is too spread out to use.']);
     return step('where', least ? 'At which step is the LEAST energy lost (in units of every 100 that start)?' : 'At which step is the MOST energy lost?', { kind: 'choice', practice: '1.B', options: o.map(function(x){ return x[0]; }), why: o.map(function(x){ return x[1]; }), correct: 0, hint: 'A step\u2019s loss = what reaches it × (1 − its efficiency).', least: least, keyStep: key });
@@ -155,7 +165,7 @@
       step('btu', 'The fuel energy in BTU, with its unit.', { kind: 'unit', practice: '6.C', cell: M.unitCell(ev('mul', [fuelR, BTU_KWH]), 'BTU', { mistakes: [{ value: ev('div', [fuelR, BTU_KWH]), why: 'You divided. Multiply by 3,412 BTU per kWh so the kWh cancel.' }, { value: ev('mul', [kwh, BTU_KWH]), why: 'That converts the electricity, not the fuel energy. Use the fuel energy from the step before.' }] }) })
     ];
     return { ctx: c.id, topic: c.topic, type: 'fuel', text: text, steps: steps,
-      solution: ['Fuel energy = ' + big(kwh) + ' kWh ÷ ' + num(eff / 100) + ' = <b>' + nice(fuel, 4) + ' kWh</b>.', 'In BTU: ' + nice(fuel, 6) + ' kWh × 3,412 BTU/kWh = <b>' + nice(fuelR * BTU_KWH, 4) + ' BTU</b> (the kWh cancel).', 'The other ' + (100 - eff) + '% leaves the plant as waste heat.'],
+      solution: ['Fuel energy = ' + big(kwh) + ' kWh ÷ ' + num(eff / 100) + ' = <b>' + nice(fuel, 6) + ' kWh</b>.', 'In BTU: ' + nice(fuel, 6) + ' kWh × 3,412 BTU/kWh = <b>' + nice(fuelR * BTU_KWH, 4) + ' BTU</b> (the kWh cancel).', 'The other ' + (100 - eff) + '% leaves the plant as waste heat.'],
       given: { kwh: kwh, eff: eff, fuel: fuel, btu: fuelR * BTU_KWH, source: id }, figure: { kind: 'need', source: id, eff: eff, kwh: kwh } };
   }
 
@@ -170,7 +180,7 @@
     var f = S.co2, lb = ev('emissions', [kwh, f]);
     var s1 = num(kwh) + ' kWh * ' + num(f) + ' lb/kWh';
     var tons = ev('div', [lb, 2000]);
-    var text = '<p>A ' + S.name.toLowerCase() + ' power plant releases about <b>' + num(f) + ' lb of CO₂ per kWh</b> it generates (EIA, 2023). ' + U.who + ' <b>' + big(kwh) + ' kWh</b> of its electricity' + U.when + '. (1 short ton = 2,000 lb.)</p>';
+    var text = '<p>A ' + S.name.toLowerCase() + ' power plant releases about <b>' + num(f) + ' lb of CO₂ per kWh</b> it generates (EIA, 2023). ' + U.who + ' <b>' + big(kwh) + ' kWh</b> of its electricity' + U.when + '. (Ignore the power lines here. 1 short ton = 2,000 lb.)</p>';
     var other = id === 'coal' ? 'gas' : 'coal', fo = SOURCES[other].co2;
     var steps = [
       step('setup', 'Write the setup for the CO₂ released, with units that cancel.', { kind: 'setup', practice: '6.B', hint: 'Multiply the kWh by the lb of CO₂ per kWh, so kWh cancels.',
@@ -178,9 +188,9 @@
       step('lb', 'The CO₂ released, with its unit.', { kind: 'unit', practice: '6.C', cell: M.unitCell(lb, 'lb', { units: ['lb CO2', 'pounds', 'pounds of CO2', 'lbs'], mistakes: [{ value: ev('div', [kwh, f]), why: 'Multiply: each kWh releases ' + num(f) + ' lb.' }] }) }),
       step('tons', 'The CO₂ in short tons, with its unit.', { kind: 'unit', practice: '6.C', hint: '1 short ton = 2,000 lb, so divide the pounds by 2,000.', cell: M.unitCell(tons, 'ton', { units: ['tons', 'short tons', 'short ton', 'tons CO2'], mistakes: [{ value: ev('mul', [lb, 2000]), why: 'Divide by 2,000 lb per ton: tons are bigger, so the number gets smaller.' }, { value: ev('div', [lb, 1000]), why: 'A short ton is 2,000 lb, not 1,000.' }] }) }),
       choice('switch', 'If the same electricity came from ' + SOURCES[other].name.toLowerCase() + ' (' + num(fo) + ' lb/kWh) instead, the CO₂ would', [
-        [id === 'coal' ? 'Fall by more than half: gas has fewer carbon atoms per unit of energy and its plants are more efficient' : 'More than double: coal has more carbon per unit of energy and its plants are less efficient', 'Natural gas (CH₄) releases about half as much CO₂ per kWh as coal. It is lower carbon, not zero carbon.'],
+        [id === 'coal' ? 'Fall by more than half: gas has fewer carbon atoms per unit of energy and its plants are more efficient' : 'More than double: coal has more carbon per unit of energy and its plants are less efficient', 'Natural gas (CH₄) releases less than half as much CO₂ per kWh as coal (' + num(SOURCES.gas.co2) + ' against ' + num(SOURCES.coal.co2) + ' lb, about ' + Math.round(SOURCES.gas.co2 / SOURCES.coal.co2 * 100) + '%). It is lower carbon, not zero carbon.'],
         ['Not change: all fossil fuels release the same CO₂', 'Fuels differ in carbon per unit of energy and plants differ in efficiency.'],
-        [id === 'coal' ? 'Drop to zero: natural gas is a clean fuel' : 'Fall, because coal plants have scrubbers', id === 'coal' ? 'Burning methane still makes CO₂, about 0.96 lb per kWh.' : 'Scrubbers remove SO₂, not CO₂.']], '7.C')
+        [id === 'coal' ? 'Drop to zero: natural gas is a clean fuel' : 'Fall, because coal plants have scrubbers', id === 'coal' ? 'Burning methane still makes CO₂, about ' + num(SOURCES.gas.co2) + ' lb per kWh.' : 'Scrubbers remove SO₂, not CO₂.']], '7.C')
     ];
     return { ctx: c.id, topic: c.topic, type: 'co2', text: text, steps: steps,
       solution: [big(kwh) + ' kWh × ' + num(f) + ' lb CO₂/kWh = <b>' + nice(lb, 6) + ' lb CO₂</b> (kWh cancel).', nice(lb, 6) + ' lb × 1 ton/2,000 lb = <b>' + nice(tons, 4) + ' tons</b>.', 'From ' + SOURCES[other].name.toLowerCase() + ': ' + big(kwh) + ' × ' + num(fo) + ' = ' + nice(ev('emissions', [kwh, fo]), 6) + ' lb.'],
@@ -242,7 +252,7 @@
   var GEN = { chain: genChain, fuel: genFuel, co2: genCo2, power: genPower, heatrate: genHeat };
   var TYPES = ['chain', 'fuel', 'co2', 'power', 'heatrate'];
   M.register('energyChain', {
-    TYPES: TYPES, SOURCES: SOURCES, ORDER: ORDER, BTU_KWH: BTU_KWH, LOSS: LOSS,
+    TYPES: TYPES, SOURCES: SOURCES, ORDER: ORDER, co2Bag: co2Bag, LB_G: LB_G, BTU_KWH: BTU_KWH, LOSS: LOSS,
     chain: chain, need: need, heatRateEff: heatRateEff,
     generate: function(r, c, type){
       var t = type || r.pick((c && c.types) || TYPES);

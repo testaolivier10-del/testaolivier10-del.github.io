@@ -302,3 +302,8 @@
 .csv .tk2-cause .is-done{--cz:color-mix(in srgb, var(--csv-ok) 22%, transparent);--cz-ink:var(--ink);}
 .csv .tk2-cause .is-q{--cz:transparent;--cz-ink:var(--muted);}
 @media (prefers-reduced-motion: reduce){ .csv-u.is-x::after,.csv-placed.is-landed .csv-frac,.csv-placed.is-turning .csv-frac{animation:none;} .csv-ghost{transition:none;} }
+/* review fixes 2026-12-23: the meter's name above its box (the box holds the reading) and the start knob's drawn track */
+.csv-svg .csv-metert,.csv-svg .csv-kend{font-weight:800;fill:#1B2A26;}
+:root[data-theme="dark"] .csv-svg .csv-metert,:root[data-theme="dark"] .csv-svg .csv-kend{fill:#E8EEF2;}
+.csv-ktrack{stroke:#4F5D64;stroke-width:3;stroke-linecap:round;stroke-dasharray:1 7;} .csv-ktick{stroke:#4F5D64;stroke-width:2;}
+:root[data-theme="dark"] .csv-ktrack,:root[data-theme="dark"] .csv-ktick{stroke:#B9C6CE;}
