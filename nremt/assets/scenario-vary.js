@@ -32,9 +32,9 @@
     return function(){ a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   }
   function pick(r, a){ return a[Math.floor(r() * a.length)]; }
-  /* The age rows of the monitor's reference table (scenario-monitor.js REF, in months): newborn, infant, toddler,
-     preschool, school age, adolescent, adult. A varied age stays in its written row. */
-  var BANDS = [1, 12, 36, 72, 144, 216];
+  /* The age rows of the monitor's reference table (scenario-monitor.js REF, in months): newborn, infant to 6 months,
+     infant 6 to 12 months, toddler, preschool, school age, adolescent, adult. A varied age stays in its written row. */
+  var BANDS = [1, 6, 12, 36, 72, 144, 216];
   function band(mo){ var i = 0; while(i < BANDS.length && mo >= BANDS[i]) i++; return i; }
 
   /* Per call: age [min, max] in years (or months with unit 'month'), swap (may become a woman or girl), hr false

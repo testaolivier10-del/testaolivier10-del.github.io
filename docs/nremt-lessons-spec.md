@@ -206,3 +206,17 @@ All points in `docs/nremt-reviews/needs-decision-2026-11.md` decided; log and re
 check question 5 stem "What is a field impression?") and multisystem-trauma-and-field-triage (red injury patterns and
 yellow mechanism summarized in our own words, ACS guideline named). Practice now shows the report button under each
 explanation.
+
+### Owner accuracy points (2026-12-22)
+
+Owner's word: take the best current answer for each open point in `docs/accuracy-pass-2026-12-owner.md`.
+- Pediatric vitals: `reference-cards.html` (and the monitor's `REF` in `scenario-monitor.js`, the bands in
+  `scenario-vary.js`, the flashcards built from the table) now use the AAOS Chapter 8 heart and breathing rates the
+  notes use; the infant row is split at 6 months for the two infant breathing ranges. The systolic column stays the
+  PALS low-pressure floor and the card says so.
+- ACS oxygen: 94% kept; one line added (notes Ch 20 step and takeaway, acute-coronary-syndrome lesson) that AHA gives
+  oxygen only below 90% and to follow local protocol.
+- Pharmacology (Ch 18, emt-medications): EMT naloxone is intranasal or auto-injector; the 2019 National EMS Scope of
+  Practice Model lets an EMT give an agency-supplied inhaled beta agonist where state protocol adopts it (ems.gov).
+- `exam-day.html`: 85/15 line replaced (nremt.org says pediatric items run throughout); on-screen calculator line
+  removed (not on nremt.org or Pearson); OnVUE line added (Pearson: system test, check-in 30 minutes before, room scan).

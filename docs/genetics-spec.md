@@ -143,3 +143,8 @@ Done on the owner's word ("Make it live so do all the steps necessary"):
    open and asks for the work.
 8. (2026-12-15, Phase 0) Figures keep their true colors in dark mode, on a light card, because trait colors are the
    content. They are never inverted.
+9. (2026-12-22, owner accuracy points, docs/accuracy-pass-2026-12-owner.md) Figure `point-mutations-types` shows a
+   sixth normal codon, TGG (Trp), so the frameshift row's AGT comes from bases the student can see (redrawn by hand;
+   no generator). Milk yield heritability is "0.20 to 0.25", the US national evaluation figure (CDCB; VanRaden 2004),
+   against 0.04 for fertility. In `frq-point-mutations-yeast-mutants` part b, Check my number checks the codon that
+   became the stop (6), and the prompt asks for it.

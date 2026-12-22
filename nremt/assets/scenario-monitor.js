@@ -28,11 +28,12 @@
 
   /* ---- Reference ranges: reference-cards.html "Pediatric vital signs" ---- */
   var REF = [
-    { key: 'newborn',    label: 'Newborn (0–1 mo)',     from: 0,   to: 1,   hr: [100, 180], rr: [30, 60], sbp: [60] },
-    { key: 'infant',     label: 'Infant (1–12 mo)',     from: 1,   to: 12,  hr: [100, 160], rr: [25, 50], sbp: [70] },
-    { key: 'toddler',    label: 'Toddler (1–3 y)',      from: 12,  to: 36,  hr: [90, 150],  rr: [20, 30], sbp: [72, 76] },
-    { key: 'preschool',  label: 'Preschool (3–6 y)',    from: 36,  to: 72,  hr: [80, 140],  rr: [20, 25], sbp: [76, 82] },
-    { key: 'school',     label: 'School age (6–12 y)',  from: 72,  to: 144, hr: [70, 120],  rr: [15, 20], sbp: [82, 90] },
+    { key: 'newborn',    label: 'Newborn (0–1 mo)',     from: 0,   to: 1,   hr: [100, 170], rr: [30, 60], sbp: [60] },
+    { key: 'infant',     label: 'Infant (1–6 mo)',      from: 1,   to: 6,   hr: [90, 160],  rr: [30, 60], sbp: [70] },
+    { key: 'infant6',    label: 'Infant (6–12 mo)',     from: 6,   to: 12,  hr: [90, 160],  rr: [24, 30], sbp: [70] },
+    { key: 'toddler',    label: 'Toddler (1–3 y)',      from: 12,  to: 36,  hr: [80, 140],  rr: [24, 40], sbp: [72, 76] },
+    { key: 'preschool',  label: 'Preschool (3–6 y)',    from: 36,  to: 72,  hr: [70, 120],  rr: [22, 34], sbp: [76, 82] },
+    { key: 'school',     label: 'School age (6–12 y)',  from: 72,  to: 144, hr: [65, 120],  rr: [18, 30], sbp: [82, 90] },
     { key: 'adolescent', label: 'Adolescent (12–18 y)', from: 144, to: 216, hr: [60, 100],  rr: [12, 20], sbp: [90] },
     { key: 'adult',      label: 'Adult',                     from: 216, to: 1e9, hr: [60, 100],  rr: [12, 20], sbp: [90, 140] }
   ];

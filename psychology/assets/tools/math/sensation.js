@@ -297,11 +297,11 @@
   function genGestalt(r, c){
     var sc = r.pick(GESTALT_SCENES), law = sc.law, Gs = GESTALT[law];
     var steps = [choice('law', 'Which Gestalt principle explains what you see?', [[Gs.name, 'Right. ' + Gs.look]].concat(Object.keys(GESTALT).filter(function(k){ return k !== law; }).map(function(k){ return [GESTALT[k].name, GESTALT[k].look + ' That is not this figure.']; })))];
-    steps.push(choice('other', 'Gestalt principles are an example of what kind of processing?', [
-      ['Top-down: the brain organizes parts into meaningful wholes.', 'Right. “The whole is different from the sum of its parts”: the brain imposes organization.'],
-      ['Bottom-up only: the eye records exactly what is there.', 'The triangle or the grouping is not in the light alone; the brain adds the organization.'],
-      ['Sensory adaptation.', 'Adaptation is fading response to constant stimulation.'],
-      ['A depth cue.', 'Depth cues tell distance; Gestalt principles group parts into wholes.']
+    steps.push(choice('other', 'What do Gestalt principles describe?', [
+      ['The brain organizes parts into whole patterns.', 'Right. “The whole is different from the sum of its parts”: the brain groups the pieces into one form.'],
+      ['The eye records each part on its own, with no grouping.', 'The grouping or the shape is not in any single part; the brain organizes the parts into a whole.'],
+      ['Sensory receptors respond less to a stimulus that does not change.', 'That is sensory adaptation: a fading response to constant stimulation.'],
+      ['The brain judges how far away an object is.', 'That is what depth cues do; Gestalt principles group parts into wholes.']
     ]));
     return { ctx: c.id, topic: c.topic, type: 'gestalt', text: '<p>' + (c.lead ? c.lead + ' ' : '') + sc.text + '</p>', steps: steps, solution: [Gs.name + ': ' + Gs.look],
       given: { scene: sc.id, law: law }, figure: { kind: 'gestalt', law: law } };

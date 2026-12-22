@@ -257,6 +257,14 @@ student draws in the page (the AI grader hook only when its eval passes).
    errors found; one open point in needs-author `tool-audit-2026-11`.
 
 - 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+15. (2026-12-22, accuracy pass, owner: "look up the best answer and go with it") **Three content calls.**
+    PPC convention: the CED's (MOD-1; MOD-2.F.1, "the LRAS curve corresponds to the PPC because they both
+    represent maximum sustainable capacity"): inside = recessionary gap, on = full employment, a boom can sit
+    just past the curve for a while but not for good; stated once in the business-cycles notes, the lesson and
+    items 10, 13 and 14 agree, Unit 1's "unattainable" wording stays. Monetary-policy notes now say the federal
+    funds rate trades between the ON RRP rate and IORB (lenders such as the FHLBs earn no IORB). The AD-AS lab's
+    Phillips drill keys a rise in expected inflation to the natural rate with higher inflation (as Graph
+    Studio's ph-expect-up); the tool check (`scripts/lib/apmacro-tool-checks/adas-lab.mjs`) follows.
 
 ## 9. Open items for the owner
 
