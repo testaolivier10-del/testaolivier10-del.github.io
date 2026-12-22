@@ -171,7 +171,13 @@
        question and a practice exam from AP® Chemistry (docs/two-homes.md). -->
   <h2 class="sec-h">Inside every <span>course</span></h2><div class="bento">
 
-    <article class="big"><div class="x"><h3>Tools you can move</h3><p>Drag the slider and watch the cell.</p></div><iframe class="tl" src="assets/home/osmosis-tool.html" title="Osmosis tool: drag the solute and watch a plant cell" loading="lazy"></iframe></article>
+    <article class="big"><div class="x"><h3>Tools you can move</h3><p>Drag the slider and watch the cell.</p></div><iframe class="tl" id="homeTool" title="Osmosis tool: drag the solute and watch a plant cell"></iframe>
+    <script>
+    /* The tool is written into the frame (srcdoc), not loaded as a page: levlprep.com answers with a header that stops
+       any page from being framed, this site's own included (docs/two-homes.md). Fetched only when it is close. */
+    (function(){var f=document.getElementById('homeTool');function go(){fetch('/assets/home/osmosis-tool.html').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(h){f.srcdoc=h;}).catch(function(){});}
+    if(!('IntersectionObserver' in window)){go();return;}var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting;})){o.disconnect();go();}},{rootMargin:'600px 0px'});o.observe(f);})();
+    </script></article>
 
     <article class="pth"><div class="x"><h3><a href="bio/">A path to follow</a></h3><p>Do what’s next, or jump to any topic.</p></div><img class="on-light" src="assets/home/path.webp" loading="lazy" decoding="async" width="900" height="1022" alt="The start of the AP® Biology path: a lesson on water, practice, two skills, then Elements of Life"><img class="on-dark" src="assets/home/path-dark.webp" loading="lazy" decoding="async" width="900" height="1022" alt=""></article>
 

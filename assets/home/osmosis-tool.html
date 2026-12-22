@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
 <!-- The biology course's osmosis tool as the student home shows it (index.html, docs/two-homes.md): the tool's own script and
-     data, with everything but the beaker and its slider hidden. Not a page of its own: noindex, no header, no footer. -->
+     data, with everything but the beaker and its slider hidden. Not a page of its own: noindex, no header, no footer. index.html writes it into a frame, so every address starts at the
+     site root (base). -->
 <script>try{var d=document.documentElement,s=localStorage;window.setT=function(){var t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");else d.removeAttribute("data-theme")};setT();addEventListener("storage",setT);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
 <meta charset="UTF-8">
+<base href="/assets/home/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
@@ -27,12 +29,12 @@ main,.ls-root,.ls-main,.ls-stage,.ls-stage-body,.os2{display:block!important;pos
 </head>
 <body class="bio" data-app="tool-osmosis" data-course="apbio">
 <main class="xshell bio-app">
-  <div id="app" class="bio-app-mount" data-slug="osmosis" data-src="../../bio/assets/tool-data/osmosis.json" data-studio="1"></div>
+  <div id="app" class="bio-app-mount" data-slug="osmosis" data-src="/bio/assets/tool-data/osmosis.json" data-studio="1"></div>
 </main>
 <script src="../chime.js" defer></script>
 <script src="../course/tool-studio.js" defer></script>
 <script src="../course/tool-kit2.js" defer></script>
-<script>window.ApBioSection = 'tools'; window.ApBioBase = '../../bio/';</script>
+<script>window.ApBioSection = 'tools'; window.ApBioBase = '/bio/';</script>
 <script src="../../bio/assets/bio-curriculum.js" defer></script>
 <script src="../../bio/assets/bio-core.js" defer></script>
 <script src="../../bio/assets/bio-questions.js" defer></script>
