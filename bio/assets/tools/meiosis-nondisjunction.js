@@ -323,8 +323,9 @@
       });
       return best || [mx, my - r];
     }
+    var KS = 1;
     function placeButtons(P){
-      var k = layer.scale(), active = tapsOn();
+      var k = KS, active = tapsOn();
       btns.forEach(function(b, h){
         var c0 = P[2 * h], c1 = P[2 * h + 1], show = active && c0.op > 0.5;
         b.hidden = !show; if(!show) return;
@@ -372,6 +373,7 @@
         ch.paths[3].setAttribute('d', 'M' + n1(-G.w * 0.22) + ' ' + n1(-0.4 * L + G.w * 0.9) + 'V' + n1(0.6 * L - G.w * 0.9)); ch.paths[3].style.strokeWidth = Math.max(1.4, G.w * 0.2);
       });
       legend();
+      KS = layer.scale();
       A = assign(st); KF = frames(); draw();
     }
     /* a new setting: capture what is drawn, recompute, blend (a flip on the plate moves the homologs across) */
@@ -460,8 +462,8 @@
         tapsOn: function(tt){ return true; },
         label: function(h){ var p = h >> 1, nm = sizeName(k, p); return S.tab === 'I' ? (S.set.I === p ? 'The ' + nm + ' pair is stuck in meiosis I. Let it separate.' : 'Make the ' + nm + ' pair stay together in meiosis I') : (isStuck2(h) ? 'This ' + nm + ' chromosome\u2019s sisters are stuck in meiosis II. Let them separate.' : 'Make the sister chromatids of this ' + nm + ' chromosome (' + (h & 1 ? 'from the father' : 'from the mother') + ') stay together in meiosis II'); },
         pressed: function(h){ return S.tab === 'I' ? S.set.I === (h >> 1) : isStuck2(h); },
-        onT: function(tt){ S.t[S.tab] = tt; prog.value(tt); prog.name(stageName(tt)); words(); },
-        onDraw: function(){ if(cue.active()) cue.place(); } });
+        onT: function(tt){ S.t[S.tab] = tt; var tn = performance.now(); if(tt >= 8 || tn - (S.progAt || 0) > 140){ S.progAt = tn; prog.value(tt); prog.name(stageName(tt)); } words(); },
+        onDraw: function(){ if(cue.active() && !sc.running()) cue.place(); } });
       stage.appendChild(sc.el);
       var timeRow = document.createElement('div'); timeRow.className = 'mei2-time';
       var prog = K.progress({ label: 'Stage of meiosis', min: 0, max: 8, step: 0.01, value: S.t.I, big: true, valuetext: function(v){ return stageName(v) + ', stage ' + (Math.round(v) + 1) + ' of 9'; },
@@ -469,7 +471,7 @@
         onInput: function(v){ S.t[S.tab] = v; sc.t(v); prog.name(stageName(v)); words(); } });
       var player = K.player({ min: 0, max: 8, speed: 0.95, hold: 0.55, stops: function(){ return [1, 2, 3, 4, 5, 6, 7]; },
         labels: { play: 'Watch it', pause: 'Pause', again: 'Watch again', next: 'Next stage', rest: 'To the gametes' },
-        get: function(){ return sc.t(); }, set: function(v){ S.t[S.tab] = v; sc.t(v); prog.value(v); prog.name(stageName(v)); words(); },
+        get: function(){ return sc.t(); }, set: function(v){ S.t[S.tab] = v; sc.t(v); var tn = performance.now(); if(v >= 8 || tn - (S.progAt || 0) > 140){ S.progAt = tn; prog.value(v); prog.name(stageName(v)); } words(); },
         before: function(){ hideCue(true); sc.stop(); S.took = false; tourDid('watch'); toScene(); },
         onEnd: function(){ S.took = true; words(); say(EX.takeaway); } });
       player.el.classList.add('is-sm');
@@ -576,7 +578,7 @@
         flip: function(p){ if(mk2.done) return; mk2.orient[p] = mk2.orient[p] ? 0 : 1; mScene.set({ orient: mk2.orient.slice(0, mk2.k) }, true); mSay('Flipped the ' + sizeName(mk2.k, p) + ' pair: the ' + (mk2.orient[p] ? 'father\u2019s' : 'mother\u2019s') + ' homolog now faces cell 1.'); },
         label: function(h){ var p = h >> 1, nm = sizeName(mk2.k, p), tt = mScene.t(); return tt < 4.5 ? 'The ' + nm + ' pair: make it stay together in meiosis I' : 'This ' + nm + ' chromosome (' + (h & 1 ? 'from the father' : 'from the mother') + '): make its sisters stay together in meiosis II'; },
         pressed: function(h){ var s = mScene.state(); return s.stuckI === (h >> 1) || !!(s.stuckII && s.stuckII.pair === (h >> 1) && mScene.assign().cell[h] === s.stuckII.cell); },
-        onT: function(tt){ mProg.value(tt); mProg.name(stageName(tt)); } });
+        onT: function(tt){ var tn = performance.now(); if(tt >= 8 || tn - (mk2.progAt || 0) > 140){ mk2.progAt = tn; mProg.value(tt); mProg.name(stageName(tt)); } } });
       mStage.appendChild(mScene.el);
       var mTime = document.createElement('div'); mTime.className = 'mei2-time';
       var mProg = K.progress({ label: 'Stage of meiosis', min: 0, max: 8, step: 0.01, value: 3, big: true, valuetext: function(v){ return stageName(v); },

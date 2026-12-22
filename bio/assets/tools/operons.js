@@ -154,9 +154,9 @@
         onStart: function(){ hideCue(true); player.stop(); S.took = false; tourDid('time'); },
         onInput: function(v){ TS().t = v; prog.name(clockName(v)); } });
       var player = K.player({ min: 0, max: TMAX, speed: 16, labels: { play: 'Watch it', pause: 'Pause', again: 'Watch again' },
-        get: function(){ return TS().t; }, set: function(v){ TS().t = v; prog.value(v); prog.name(clockName(v)); },
+        get: function(){ return TS().t; }, set: function(v){ TS().t = v; var tn = now(); if(v >= TMAX || tn - (S.progAt || 0) > 140){ S.progAt = tn; prog.value(Math.round(v)); prog.name(clockName(v)); } },
         before: function(){ hideCue(true); S.took = false; tourDid('watch'); toScene(); if(!TS().fn) return false; },
-        onEnd: function(){ S.took = true; say(EX.takeaway); } });
+        onEnd: function(){ S.took = true; prog.value(TMAX); prog.name(clockName(TMAX)); say(EX.takeaway); } });
       player.el.classList.add('is-sm');
       var mend = document.createElement('button'); mend.type = 'button'; mend.className = 'tk2-btn is-sm op2-mend'; mend.textContent = 'Normal genes'; mend.hidden = true; mend.setAttribute('aria-label', 'Normal genes: mend every broken part');
       mend.addEventListener('click', function(){ change(function(ts){ ts.g = Object.assign({}, WT[S.tab]); }); say('All genes are normal again.'); });
@@ -266,6 +266,7 @@
             (on ? '<text class="op2-jin" x="' + n1(x + jw / 2) + '" y="' + n1(jy + 31) + '" text-anchor="middle">in</text>' : '') + '</g>');
         });
         PT.gJars.innerHTML = J.join('');
+        G.span = Math.min.apply(null, Object.keys(G.jars).map(function(q){ return G.jars[q].x; })) - (G.phone ? 16 : 30) - (G.phone ? 70 : 110);
         Object.keys(jarBtns).forEach(function(id){
           var b = jarBtns[id], j = G.jars[id];
           b.hidden = !j; if(!j) return;
@@ -286,6 +287,7 @@
         (function(){ var k = sc.layer.scale(); mend.style.right = 'auto'; mend.style.left = Math.max(0, (G.x1 - 18) * k - (mend.offsetWidth || 130)) + 'px'; mend.style.top = (G.y1 - (G.phone ? 104 : 56)) * k + 'px'; })();
         player.el.hidden = !ts.fn; prog.name(clockName(ts.t));
         buildFloaters(); gaugeStatic();
+        if(cue.active()) setTimeout(function(){ cue.place(); }, 0);
       }
 
       /* ---- the moving parts: proteins, polymerases, mRNA, enzymes, medium molecules (one element each) */
@@ -293,7 +295,7 @@
       var NR = 10, NE = 10, NMOL = 12;
       function buildFloaters(){
         var lac = isLac();
-        PT.gFl.innerHTML = ''; PT.gProt.innerHTML = ''; PT.gMed.innerHTML = ''; RIB = []; ENZ = []; MOL = []; POL = [];
+        E.ind = null; E.camp = null; PT.gFl.innerHTML = ''; PT.gProt.innerHTML = ''; PT.gMed.innerHTML = ''; RIB = []; ENZ = []; MOL = []; POL = [];
         for(var i = 0; i < NR; i++){ var rb = PT.gFl.appendChild(mk('path', 'op2-rib')); RIB.push({ el: rb, on: 0, x: 0, y: 0, ph: i * 1.7 }); }
         for(i = 0; i < NE; i++){ var en = PT.gFl.appendChild(mk('g', 'op2-enz' + (lac ? '' : ' is-trp'))); en.innerHTML = '<circle r="5.2" cx="-4" cy="-4"/><circle r="5.2" cx="4" cy="-4"/><circle r="5.2" cx="-4" cy="4"/><circle r="5.2" cx="4" cy="4"/>'; ENZ.push({ el: en, on: 0, ph: i * 2.3 }); }
         var kinds = lac ? ['lac', 'glu'] : ['trp'];
@@ -338,7 +340,7 @@
         var o = G.seg.O, p = G.seg.P, y = G.dnaY, lac = isLac();
         if(name === 'repOn') return [o.x + o.w / 2, y - G.r - G.repH * 0.36];
         if(name === 'repOff') return [o.x + o.w / 2 + (G.phone ? -o.w * 0.2 : -10), y - (G.phone ? 96 : 118)];
-        if(name === 'repNear') return [o.x + o.w / 2 + (G.phone ? 16 : 6), y - G.r - G.repH * 0.36 - (G.phone ? 44 : 34)];
+        if(name === 'repNear') return [o.x + o.w / 2 + (G.phone ? 16 : 24), y - G.r - G.repH * 0.36 - (G.phone ? 44 : 60)];
         if(name === 'capOn') return [(lac && G.seg.cap.w ? G.seg.cap.x + G.seg.cap.w / 2 : p.x + 10), y - G.r - 12];
         if(name === 'capOff') return [(lac && G.seg.cap.w ? G.seg.cap.x : p.x) - (G.phone ? 4 : 30), y - (G.phone ? 70 : 92)];
         return [0, 0];
@@ -354,19 +356,19 @@
         var repSpot = k.rep === 'bound' || k.rep === 'super' ? spot('repOn') : k.rep === 'cantbind' ? spot('repNear') : spot('repOff');
         if(V.repX == null || rm){ V.repX = repSpot[0]; V.repY = repSpot[1]; }
         V.repX = lerp(V.repX, repSpot[0], sp); V.repY = lerp(V.repY, repSpot[1], sp);
-        var bob = rm ? 0 : (k.rep === 'bound' || k.rep === 'super' ? 0 : Math.sin(ts0 / 700) * 3);
+        var bob = 0;
         E.rep.setAttribute('transform', 'translate(' + n1(V.repX) + ' ' + n1(V.repY + bob) + ')');
         E.rep.style.display = hasRep ? '' : 'none';
         var indOn = lac ? (k.rep === 'released') : !!tg.med.trp && k.rep !== 'none';
-        E.rep.querySelector('.op2-ind').style.opacity = indOn ? '1' : '0';
+        if(!E.ind) E.ind = E.rep.querySelector('.op2-ind'); E.ind.style.opacity = indOn ? '1' : '0';
         E.rep.classList.toggle('is-super', lac && tg.g.I === 's');
         // CAP with cAMP: on its site with no glucose, drifting off with glucose
         if(lac){
           var cs = s.cap ? spot('capOn') : spot('capOff');
           if(V.capX == null || rm){ V.capX = cs[0]; V.capY = cs[1]; }
           V.capX = lerp(V.capX, cs[0], sp); V.capY = lerp(V.capY, cs[1], sp);
-          E.cap.setAttribute('transform', 'translate(' + n1(V.capX) + ' ' + n1(V.capY + (s.cap || rm ? 0 : Math.sin(ts0 / 800 + 1) * 3)) + ')');
-          E.cap.querySelectorAll('.op2-camp').forEach(function(c){ c.style.opacity = s.cap ? '1' : '0'; });
+          E.cap.setAttribute('transform', 'translate(' + n1(V.capX) + ' ' + n1(V.capY + 0) + ')');
+          if(!E.camp) E.camp = [].slice.call(E.cap.querySelectorAll('.op2-camp')); E.camp.forEach(function(c){ c.style.opacity = s.cap ? '1' : '0'; });
         }
         // RNA polymerase: one sits on the promoter; while the operator is free, they run along the genes at the rate
         var free = !(k.rep === 'bound' || k.rep === 'super'), rate = k.rate, interval = rate >= 50 ? 1.1 : rate >= 5 ? 4.2 : 0;
@@ -387,42 +389,44 @@
           if(!on && i === 0 && (free && rate < 5)) op = 0;
           p.el.setAttribute('transform', 'translate(' + n1(x) + ' ' + n1(yP) + ')');
           p.el.style.opacity = n1(op);
-          var na = p.el.querySelector('.op2-nasc');
+          var na = p.na || (p.na = p.el.querySelector('.op2-nasc'));
           if(on){ var len = Math.min(x - x0p, G.phone ? 70 : 110), dd = 'M' + n1(-G.polW * 0.2) + ' ' + n1(-G.polH * 0.2); for(var j = 1; j <= Math.max(1, Math.floor(len / 10)); j++) dd += 'L' + n1(-G.polW * 0.2 - j * 10) + ' ' + n1(-G.polH * 0.2 - 12 - Math.sin(j * 0.9 + ts0 / 300) * 5 - Math.min(j * 1.2, 14)); na.setAttribute('d', dd); na.style.display = ''; }
           else na.style.display = 'none';
-          p.el.querySelector('text').style.display = (p === labelled) ? '' : 'none';
+          (p.tx || (p.tx = p.el.querySelector('text'))).style.display = (p === labelled) ? '' : 'none';
         });
         // mRNA ribbons and enzymes: exactly the counts the time course gives at this minute, each fading in or out
         RIB.forEach(function(rb, i){
           var want = i < tg.nr ? 1 : 0; rb.on = rm ? want : clamp(rb.on + (want ? 1 : -1) * dt * 3.5, 0, 1);
-          var wob = rm ? 0 : Math.sin(ts0 / 900 + rb.ph) * 4;
+          if(rb.on <= 0.01){ if(rb.vis !== false){ rb.el.style.display = 'none'; rb.vis = false; rb.k = null; } return; } rb.vis = true;
+          var wob = 0;
           var x = rb.sx, y = rb.sy + wob, d = 'M' + n1(x - 22) + ' ' + n1(y);
           for(var j = 1; j <= 4; j++) d += 'q5.5 ' + (j % 2 ? -8 : 8) + ' 11 0';
-          rb.el.setAttribute('d', d); rb.el.style.opacity = n1(rb.on); rb.el.style.display = rb.on > 0.01 ? '' : 'none';
+          var key0 = d + n1(rb.on); if(rb.k !== key0){ rb.el.setAttribute('d', d); rb.el.style.opacity = n1(rb.on); rb.el.style.display = ''; rb.k = key0; }
         });
         ENZ.forEach(function(en, i){
           var want = i < tg.ne ? 1 : 0; en.on = rm ? want : clamp(en.on + (want ? 1 : -1) * dt * 3, 0, 1);
-          var wob = rm ? 0 : Math.cos(ts0 / 1100 + en.ph) * 3;
-          en.el.setAttribute('transform', 'translate(' + n1(en.sx) + ' ' + n1(en.sy + wob) + ') scale(' + n1(0.5 + 0.5 * en.on) + ')'); en.el.style.opacity = n1(en.on); en.el.style.display = en.on > 0.01 ? '' : 'none';
+          if(en.on <= 0.01){ if(en.vis !== false){ en.el.style.display = 'none'; en.vis = false; en.k = null; } return; } en.vis = true;
+          var wob = 0;
+          var tr = 'translate(' + n1(en.sx) + ' ' + n1(en.sy + wob) + ') scale(' + n1(0.5 + 0.5 * en.on) + ')'; if(en.k !== tr + en.on){ en.el.setAttribute('transform', tr); en.el.style.opacity = n1(en.on); en.el.style.display = ''; en.k = tr + en.on; }
         });
         // the medium's molecules
         var mols = { lac: !!tg.med.lactose, glu: !!tg.med.glucose, trp: !!tg.med.trp };
         MOL.forEach(function(m){
           var want = mols[m.kind] ? 1 : 0; m.on = rm ? want : clamp(m.on + (want ? 1 : -1) * dt * 2.2, 0, 1);
+          if(m.on <= 0.01){ if(m.vis !== false){ m.el.style.display = 'none'; m.vis = false; m.k = null; } return; } m.vis = true;
           var jx = G.jars[m.kind === 'lac' ? 'lactose' : m.kind === 'glu' ? 'glucose' : 'trp'], kinds = lac ? 2 : 1, idx = m.i + (m.kind === 'glu' ? 0.5 : 0);
-          var span = Math.min.apply(null, Object.keys(G.jars).map(function(q){ return G.jars[q].x; })) - (G.phone ? 16 : 30) - (G.phone ? 70 : 110);
+          var span = G.span;
           var x = (G.phone ? 70 : 100) + span * ((idx * 0.37 + (m.kind === 'glu' ? 0.18 : 0)) % 1), y = G.band * (0.32 + 0.5 * ((idx * 0.61 + 0.2) % 1));
           var fromX = jx ? jx.x + jx.w / 2 : x, fromY = jx ? jx.y + jx.h / 2 : y, e = ease(m.on);
-          var px = lerp(fromX, x, e) + (rm ? 0 : Math.sin(ts0 / 1300 + m.i) * 3), py = lerp(fromY, y, e);
-          m.el.setAttribute('transform', 'translate(' + n1(px) + ' ' + n1(py) + ')'); m.el.style.opacity = n1(m.on); m.el.style.display = m.on > 0.01 ? '' : 'none';
+          var px = lerp(fromX, x, e), py = lerp(fromY, y, e);
+          var trm = 'translate(' + n1(px) + ' ' + n1(py) + ')'; if(m.k !== trm + m.on){ m.el.setAttribute('transform', trm); m.el.style.opacity = n1(m.on); m.el.style.display = ''; m.k = trm + m.on; }
         });
         // the gauge: the drawn counts
         var gm = RIB.filter(function(rb){ return rb.on > 0.5; }).length, ge = ENZ.filter(function(en){ return en.on > 0.5; }).length;
-        PT.gGauge.querySelector('.is-m').setAttribute('width', n1(G.gauge.bw * gm / NR));
-        PT.gGauge.querySelector('.is-e').setAttribute('width', n1(G.gauge.bw * ge / NE));
+        if(!G.gm){ G.gm = PT.gGauge.querySelector('.is-m'); G.ge = PT.gGauge.querySelector('.is-e'); }
+        var wm0 = n1(G.gauge.bw * gm / NR), we0 = n1(G.gauge.bw * ge / NE); if(G.gmw !== wm0){ G.gm.setAttribute('width', wm0); G.gmw = wm0; } if(G.gew !== we0){ G.ge.setAttribute('width', we0); G.gew = we0; }
         V.drawn = { rib: gm, enz: ge, rep: k.rep, cap: lac ? s.cap : null, free: free, rate: rate, settledRep: Math.hypot(V.repX - repSpot[0], V.repY - repSpot[1]) < 2 };
         words();
-        if(cue.active()) cue.place();
         raf = requestAnimationFrame(frame);
       }
       function arrive(){}
