@@ -1,0 +1,108 @@
+/* Meiosis and nondisjunction, tools v2 (bio/assets/tools/meiosis-nondisjunction.js;
+   docs/tools-v2-bio-meiosis-nondisjunction-brief.md). Loaded only by this page (bio/data/pages.json "kit2": true).
+   One colour per idea, everywhere: from the mother vermillion (solid), from the father blue (striped, so colour is
+   never the only cue), a wrong number amber (the stuck clamp, the abnormal gamete signs, the cause line's error pills).
+   Okabe-Ito hues, lighter in dark mode. */
+.mei2{--mei-m:#D55E00;--mei-m-ink:#8A3A00;--mei-p:#0072B2;--mei-p-hi:#9CCFF0;--mei-p-ink:#00476F;--mei-bad:#E69F00;--mei-bad-ink:#7A5000;
+  --mei-ok:#2F8F5B;--mei-ok-ink:#1F6B42;--mei-bg0:#F6F1EA;--mei-bg1:#EDE5DA;--mei-c0:#FFF8F0;--mei-c1:#F6E3D6;--mei-memb:#C98E73;--mei-env:#B89584;
+  --mei-fib:#7F8C8D;--mei-pole:#5B6770;
+  display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+:root[data-theme="dark"] .mei2{--mei-m:#F0824A;--mei-m-ink:#FFB48A;--mei-p:#56B4E9;--mei-p-hi:#1F4E6E;--mei-p-ink:#A9DAF7;--mei-bad:#F0B63C;--mei-bad-ink:#F6CF75;
+  --mei-ok:#5CC38A;--mei-ok-ink:#9BE2B9;--mei-bg0:#1E2226;--mei-bg1:#242A30;--mei-c0:#3A3230;--mei-c1:#2C2523;--mei-memb:#B07C66;--mei-env:#8C7468;
+  --mei-fib:#8E9AA0;--mei-pole:#B8C2C8;}
+.mei2[hidden]{display:none;}
+.mei2 [hidden]{display:none !important;}
+.mei2-scene{position:relative;flex:1 1 auto;min-height:360px;border-radius:18px;overflow:hidden;background:var(--mei-bg0);}
+.mei2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+@media (max-width:1023px){ .mei2-scene{flex:none;height:min(64vw,520px);min-height:420px;} }
+@media (max-width:640px){ .mei2-scene{height:max(470px,min(128vw,510px));border-radius:14px;} .mei2{gap:8px;} }
+.mei2-scene.is-over{cursor:pointer;}
+.mei2-bg{fill:var(--mei-bg0);}
+/* the cells: strokes behind, fills in front (one outline around the union while a furrow pinches) */
+.mei2-memb{fill:none;stroke:var(--mei-memb);stroke-width:7;}
+.mei2-c0{stop-color:var(--mei-c0);} .mei2-c1{stop-color:var(--mei-c1);}
+.mei2-cyto{stroke:none;}
+.mei2-env{fill:color-mix(in srgb, var(--mei-env) 10%, transparent);stroke:var(--mei-env);stroke-width:2;}
+/* the spindle */
+.mei2-fiber{fill:none;stroke:var(--mei-fib);stroke-width:1.6;stroke-linecap:round;opacity:.8;}
+.mei2-pole .mei2-aster path{stroke:var(--mei-fib);stroke-width:1.4;stroke-linecap:round;}
+.mei2-pole .mei2-cen1{fill:var(--mei-pole);}
+/* the chromatids: an outline, the body (the father's striped), a shine */
+.mei2-ct path{fill:none;stroke-linecap:round;}
+.mei2-hit{stroke:transparent;pointer-events:stroke;}
+.mei2-out{stroke:color-mix(in srgb, #000 55%, var(--mei-m));}
+.mei2-ct.is-p .mei2-out{stroke:color-mix(in srgb, #000 50%, var(--mei-p));}
+.mei2-ct.is-m .mei2-body{stroke:var(--mei-m);}
+.mei2-pbg{fill:var(--mei-p);} .mei2-pst{fill:var(--mei-p-hi);}
+.mei2-shine{stroke:#fff;stroke-opacity:.45;}
+.mei2-ct.is-hover .mei2-out{stroke:var(--ink);}
+.mei2-ct{will-change:transform;}
+/* the stuck clamp and its word */
+.mei2-clamp{fill:color-mix(in srgb, var(--mei-bad) 16%, transparent);stroke:var(--mei-bad);stroke-width:3.2;}
+.mei2-clampt rect{fill:var(--mei-bad);}
+.mei2-clampt text{font-size:12px;font-weight:800;fill:#2A1C00;}
+/* the gametes' signs */
+.mei2-sign rect{fill:var(--white);fill-opacity:.96;stroke:var(--mei-ok);stroke-width:2;}
+.mei2-sign .mei2-s1{font-size:15px;font-weight:900;fill:var(--mei-ok-ink);}
+.mei2-sign .mei2-s2{font-size:12px;font-weight:700;fill:var(--ink);}
+.mei2-sign.is-bad rect{stroke:var(--mei-bad);stroke-width:2.6;fill:color-mix(in srgb, var(--mei-bad) 14%, var(--white));}
+.mei2-sign.is-bad .mei2-s1{fill:var(--mei-bad-ink);}
+:root[data-theme="dark"] .mei2-sign rect{fill:#1B2024;}
+:root[data-theme="dark"] .mei2-sign.is-bad rect{fill:color-mix(in srgb, var(--mei-bad) 18%, #1B2024);}
+/* the key */
+.mei2-legbg{fill:var(--white);fill-opacity:.9;stroke:color-mix(in srgb, var(--ink) 18%, transparent);}
+:root[data-theme="dark"] .mei2-legbg{fill:#1B2024;}
+.mei2-legm,.mei2-legp,.mei2-legp2{fill:none;stroke-width:7;stroke-linecap:round;}
+.mei2-legm{stroke:var(--mei-m);} .mei2-legp{stroke:color-mix(in srgb, #000 50%, var(--mei-p));stroke-width:9;}
+.mei2-legt{font-size:12.5px;font-weight:700;fill:var(--ink);}
+/* keyboard buttons over the chromosomes: invisible until focused (a pointer acts on the drawn chromatid) */
+.mei2-btn{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;padding:0;background:transparent;border-radius:50%;pointer-events:none;opacity:0;}
+.mei2-btn:focus-visible{opacity:1;outline:3px solid var(--focus, #2563EB);outline-offset:2px;}
+.mei2-flip{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid var(--brand, #2F6FD6);background:var(--white);color:var(--brand, #2F6FD6);font:900 20px/1 var(--font-ui);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18);}
+.mei2-flip:focus-visible{outline:3px solid var(--focus, #2563EB);outline-offset:2px;}
+.mei2-fade{position:absolute;inset:0;pointer-events:none;background:var(--mei-bg0);opacity:0;}
+.mei2-fade.is-on{animation:mei2-fade .26s ease;}
+@keyframes mei2-fade{0%{opacity:0;}45%{opacity:.85;}100%{opacity:0;}}
+/* under the picture */
+.mei2-time{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;flex:none;}
+.mei2-time .tk2-prog{flex:1 1 260px;min-width:0;}
+.mei2-time .tk2-play,.mei2-time .tk2-btn{flex:none;}
+.mei2-lines{flex:none;}
+.mei2 .tk2-cz.is-bad{--cz:var(--mei-bad);--cz-ink:#2A1C00;color:#2A1C00;}
+.mei2 .tk2-cz.is-ok{--cz:var(--mei-ok);--cz-ink:var(--mei-ok-ink);}
+/* "?" */
+.mei2-howref{margin:0 0 6px;font:600 14.5px/1.4 var(--font-ui);color:var(--muted);}
+.mei2-stages{margin:4px 0 10px 1.2em;padding:0;font-size:14.5px;line-height:1.45;}
+/* Test yourself: Make this gamete */
+.mei2-dock .mei2-tlab{margin:0 0 4px;font-size:14.5px;}
+.mei2-tsvg{display:block;width:100%;max-width:300px;height:auto;margin:2px 0;}
+.mei2-tsvg .mei2-cyto{fill:var(--mei-c0, #FFF8F0);stroke:var(--mei-memb, #C98E73);stroke-width:3;}
+.mei2-dock{--mei-m:#D55E00;--mei-p:#0072B2;--mei-p-hi:#9CCFF0;--mei-c0:#FFF8F0;--mei-memb:#C98E73;}
+:root[data-theme="dark"] .mei2-dock{--mei-m:#F0824A;--mei-p:#56B4E9;--mei-p-hi:#1F4E6E;--mei-c0:#3A3230;--mei-memb:#B07C66;}
+.mei2-tout{fill:none;stroke:#2A2A2A;stroke-width:12;stroke-linecap:round;}
+.mei2-tbody{fill:none;stroke-width:9;stroke-linecap:round;} .mei2-tbody.is-m{stroke:var(--mei-m);}
+.mei2-mfb p{margin:8px 0 0;font-size:14.5px;line-height:1.45;}
+.mei2-make .mei2-scene{min-height:400px;}
+.mei2-make .mei2-time{padding-right:48px;}
+/* Test yourself: Count the chromosomes (the problem's figure) */
+.mp{margin:0 auto;padding:6px 4px 2px;max-width:640px;}
+.mp svg{display:block;max-width:100%;height:auto;margin:0 auto;font-family:var(--font-ui);}
+.mp-ln{stroke:var(--muted);stroke-width:2;fill:none;}
+.mp-cell circle{fill:#FFF8F0;stroke:#C98E73;stroke-width:3;}
+.mp-cell text{font-weight:800;fill:#2A2522;}
+.mp-cell.is-bad circle{stroke:#E69F00;stroke-width:4;fill:#FDF1D8;}
+.mp-k{font-weight:700;fill:var(--muted);}
+.mp-op{font-size:26px;font-weight:800;fill:var(--muted);}
+.mp-err rect{fill:#E69F00;} .mp-err text{font-size:12.5px;font-weight:800;fill:#2A1C00;}
+.mp-ch{fill:none;stroke-width:9;stroke-linecap:round;} .mp-ch.is-m{stroke:#D55E00;} .mp-ch.is-p{stroke:#0072B2;}
+:root[data-theme="dark"] .mp-cell circle{fill:#3A3230;stroke:#B07C66;} :root[data-theme="dark"] .mp-cell text{fill:#F3ECE6;}
+:root[data-theme="dark"] .mp-cell.is-bad circle{fill:#4A3A1C;stroke:#F0B63C;}
+:root[data-theme="dark"] .mp-ch.is-m{stroke:#F0824A;} :root[data-theme="dark"] .mp-ch.is-p{stroke:#56B4E9;}
+@media (prefers-reduced-motion:reduce){ .mei2-fade.is-on{animation-duration:.24s;} }
+/* review fixes 2026-12-22: the cell a stage problem asks about, ringed; what a Make this gamete tap did, visible */
+.mp-cell.is-focus circle{stroke:#0072B2;stroke-width:5;stroke-dasharray:7 4;}
+:root[data-theme="dark"] .mp-cell.is-focus circle{stroke:#56B4E9;}
+.mei2-mfb .mei2-say{font-weight:650;}
+/* the sticky action row's white edge must not cover the last line of the how text (review 2026-12-22) */
+.mei2-dock > .bt-buttons{margin-top:14px;}
+.mei2-dock .mei2-mhow{margin-bottom:4px;}

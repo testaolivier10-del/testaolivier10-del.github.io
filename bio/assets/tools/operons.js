@@ -1,541 +1,663 @@
-/* Simulator: lac and trp operons (Unit 6). The model is in bio-tool-math.js
-   (ApBioMath.operon); its rates, the gene options, the starting media, the
-   "How this model works" box, the questions and the mini FRQ are data
-   (bio/data/tools/operons.json). Three modes: the lac operon, the trp operon
-   and, marked "going further", a lac merodiploid (chromosome + F′). The
-   student sets the medium and the genes, reads where the repressor, CAP and
-   RNA polymerase sit (figure, readout and a numbered explanation), follows
-   mRNA and enzyme after the medium changes at 0 min, compares every medium,
-   and runs trials into a data table.
+/* Lac and trp operons, tools v2 (docs/tools-v2-bio-operons-brief.md; the standard: docs/tools-v2-standard.md), on the
+   shared kit (assets/course/tool-kit2.js) through the course adapter ApBioTools.studioKit2. The model is
+   ApBioMath.operon (bio-tool-math.js): which copies are blocked, the rates, and the mRNA and enzyme time course; the
+   parameters, the strains, the questions and the mini FRQ are data (bio/data/tools/operons.json; Explore's own words
+   are its "explore" block).
 
-   Job: see how the repressor, the inducer or corepressor, and CAP decide
-   whether the genes are read, and spot a mutant from what it does.
+   THE ONE IDEA: what is in the medium decides whether the repressor sits on the operator. Two tabs, one idea each:
+   "Lac operon" (lactose, as allolactose, pulls the repressor off; glucose keeps CAP away: inducible) and "Trp operon"
+   (tryptophan puts the repressor on: repressible).
 
-   Tools upgrade (U-Bio-sims): the operon figure is the stage, first in the
-   card. A tray of sugar (or tryptophan) chips: drag one into the cell or tap
-   it to add or remove it. Tap a gene or the operator on the DNA to mutate
-   it (cycles through the data's options; the selects stay as the keyboard
-   path). The repressor slides on or off the operator and mRNA ribbons stream
-   off the genes at a rate set by the model (reduced motion: still). "Which
-   mutant is this?": a hidden strain's steady-state levels in every medium
-   (computed by ApBioMath.operon, like the strain tables in the questions);
-   the student picks the genotype; recorded as operons:mutant-<genotype>:a. */
+   EXPLORE: inside an E. coli cell, drawn: the envelope, the DNA as a double helix across the cell with lacI (or trpR)
+   and the operon's promoter, operator and genes on it, the repressor, CAP with its cAMP, RNA polymerase that runs
+   along the genes trailing new mRNA, mRNA ribbons, and the enzymes they make. Above the cell, the medium, with jars at
+   its edge. THE MAIN CONTROL is on the picture: tap a jar to pour its molecules into the medium, tap again to rinse
+   them out. Every change starts a clock at 0 minutes: the repressor (and CAP) move within the first minute and a half,
+   then the drawn mRNA and enzyme counts follow the model's time course (mRNA in minutes, the stable enzyme over an
+   hour or two); the time bar under the cell scrubs it, "Watch it" plays it again. Quiet second control: tap a gene or
+   the operator on the DNA to break it (lacI⁻, lacIˢ, Oᶜ, lacZ⁻; trpR⁻, Oᶜ), tap again to cycle back; "Normal genes"
+   mends all. The gauge and the cause line are read from what is drawn; result words wait for the picture.
+   TEST YOURSELF, one dropdown: "Predict the cell" (a strain in a medium, a new one every time: the course's practice
+   frame, kind "op" in bio-skill-problems.js), "Which mutant?" (the old quiz, same record ids, now generated: a hidden
+   strain's levels in two to four media drawn as flasks, options where exactly one fits), and the questions and FRQ.
+   "?": the model's levels for every strain in every medium, the time course for this change, the rules, going
+   further (cis and trans).
+   One colour per idea: the repressor purple, CAP teal, RNA polymerase slate, mRNA green, the enzyme gold, the lac
+   sugars and tryptophan their own colours in the medium and on the proteins they bind. Reduced motion: no ambient
+   motion, a short cross fade to each new state. */
 (function(){
   'use strict';
   var SLUG = 'operons';
   var T = window.ApBioTools, M = window.ApBioMath;
-  if(!T) return;
-  T.mount(SLUG, function(app, data, ctx){
-    var esc = T.esc, F = T.F, O = M.operon, P = data.model;
-    var WT_LAC = { I: '+', O: '+', Z: '+' }, WT_TRP = { R: '+', O: '+' };
-    var st = { mode: 'lac', view: 'time', glucose: false, lactose: true, trp: true, startLac: 'gl', startTrp: 'notrp', readT: data.readTime.value,
-      lac: [Object.assign({}, WT_LAC)], mero: [Object.assign({}, WT_LAC), Object.assign({}, WT_LAC)], trpG: [Object.assign({}, WT_TRP)] };
-    var runs = [];
-    var MODES = [['lac', 'lac operon (inducible)'], ['trp', 'trp operon (repressible)'], ['mero', 'Going further: lac with a second copy on F′ (beyond the course)']];
-    var COPY_NAMES = ['Chromosome', 'F′ plasmid'];
+  if(!T || !M) return;
+  var NS = 'http://www.w3.org/2000/svg';
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function ease(f){ f = clamp(f, 0, 1); return f * f * (3 - 2 * f); }
+  function lerp(a, b, f){ return a + (b - a) * f; }
+  function n1(v){ return (+v).toFixed(1); }
+  function mk(tag, cls, attrs){ var e = document.createElementNS(NS, tag); if(cls) e.setAttribute('class', cls); for(var k in attrs || {}) e.setAttribute(k, attrs[k]); return e; }
+  var MC = null, FAM = null;
+  function tw(t, fs, wt){ if(!MC) MC = document.createElement('canvas').getContext('2d'); if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 800) + ' ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
+  function now(){ return (window.performance && performance.now()) || Date.now(); }
+  var WT = { lac: { I: '+', O: '+', Z: '+' }, trp: { R: '+', O: '+' } };
+  var TMAX = 120;
+  function geno(g, lac){
+    if(lac){ var a = []; if(g.I !== '+') a.push('lacI' + (g.I === '-' ? '⁻' : 'ˢ')); if(g.O !== '+') a.push('Oᶜ'); if(g.Z !== '+') a.push('lacZ⁻'); return a.length ? a.join(' ') : 'wild type'; }
+    var b = []; if(g.R !== '+') b.push('trpR⁻'); if(g.O !== '+') b.push('Oᶜ'); return b.length ? b.join(' ') : 'wild type';
+  }
+  /* small molecule shapes (centered at 0,0) */
+  function hexD(r, cx, cy){ var d = ''; for(var i = 0; i < 6; i++){ var a = Math.PI / 6 + i * Math.PI / 3; d += (i ? 'L' : 'M') + n1(cx + r * Math.cos(a)) + ' ' + n1(cy + r * Math.sin(a)); } return d + 'Z'; }
+  function molD(kind, r){
+    if(kind === 'glu') return hexD(r, 0, 0);
+    if(kind === 'lac' || kind === 'allo') return hexD(r, -r * 0.95, 0) + hexD(r, r * 0.95, 0);
+    // tryptophan: a five ring fused to a six ring, with a short tail
+    var d = hexD(r * 0.9, -r * 0.8, 0), p = ''; for(var i = 0; i < 5; i++){ var a = -Math.PI / 2 + i * 2 * Math.PI / 5 + Math.PI; p += (i ? 'L' : 'M') + n1(r * 0.55 + r * 0.8 * Math.cos(a)) + ' ' + n1(r * 0.8 * Math.sin(a)); }
+    return d + p + 'Z' + 'M' + n1(r * 1.3) + ' ' + n1(-r * 0.2) + 'l' + n1(r * 0.9) + ' ' + n1(-r * 0.6);
+  }
 
-    app.insertAdjacentHTML('beforeend', '<div class="bt-intro">' + data.intro + '</div>' + T.box('How this model works', data.howItWorks) +
-      '<section class="bt-card" aria-labelledby="op-h"><h2 id="op-h">The model</h2>' +
+  /* ================================================================ the cell: a drawn scene, used for Explore and,
+     standing still, for each practice problem's picture. o: { id, still } */
+  function Scene(o){
+    var K = window.LevlKit2;
+    var box = document.createElement('div'); box.className = 'op2-scene' + (o.still ? ' is-still' : '');
+    var svg = mk('svg', 'op2-svg', { role: 'img', 'data-ls-text': 'keep' });
+    svg.innerHTML = '<defs><linearGradient id="op2-med-' + o.id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="op2-m0"/><stop offset="1" class="op2-m1"/></linearGradient>' +
+      '<radialGradient id="op2-cy-' + o.id + '" cx=".5" cy=".45" r=".8"><stop offset="0" class="op2-c0"/><stop offset="1" class="op2-c1"/></radialGradient></defs>' +
+      '<g class="op2-back"></g><g class="op2-medmol"></g><g class="op2-jars"></g><g class="op2-dna"></g><g class="op2-floaters"></g><g class="op2-prot"></g><g class="op2-labs"></g><g class="op2-gauge"></g>';
+    box.appendChild(svg);
+    var fade = document.createElement('div'); fade.className = 'op2-fade'; fade.setAttribute('aria-hidden', 'true'); box.appendChild(fade);
+    var layer = o.still ? null : K.layer(box);
+    var gBack = svg.querySelector('.op2-back'), gMed = svg.querySelector('.op2-medmol'), gJars = svg.querySelector('.op2-jars'), gDna = svg.querySelector('.op2-dna'), gFl = svg.querySelector('.op2-floaters'), gProt = svg.querySelector('.op2-prot'), gLabs = svg.querySelector('.op2-labs'), gGauge = svg.querySelector('.op2-gauge');
+    var G = null, E = {}, ribbons = [], enzymes = [], medMols = [], pols = [], lastTs = 0, raf = 0;
+    return { el: box, svg: svg, layer: layer, fade: fade,
+      parts: { gBack: gBack, gMed: gMed, gJars: gJars, gDna: gDna, gFl: gFl, gProt: gProt, gLabs: gLabs, gGauge: gGauge },
+      E: E, ribbons: ribbons, enzymes: enzymes, medMols: medMols, pols: pols,
+      G: function(g){ if(g !== undefined) G = g; return G; } };
+  }
 
-      '<div class="os-modes" role="group" aria-label="Mode"><button type="button" class="bt-btn" data-q="explore" aria-pressed="true">Explore</button><button type="button" class="bt-btn" data-q="quiz" aria-pressed="false">Which mutant is this?</button></div>' +
-      '<div class="op-further" hidden>' + data.goingFurther + '</div>' +
-      '<p class="bt-first">Tap Lactose or Glucose to change what the cell has, then watch the operon switch.</p>' +
-      '<div class="op-tray" role="group" aria-label="In the medium"></div>' +
-      '<div class="bt-fig op-stagefig"></div><div class="op-quizfig" hidden></div><p class="bt-small op-taphint">Tap a gene or the operator on the DNA to mutate it.</p>' +
-      '<fieldset class="bt-modes bt-more"><legend>Operon</legend>' + MODES.map(function(m){
-        var id = 'op-mode-' + m[0];
-        return '<div class="bt-radio"><input type="radio" name="op-mode" id="' + id + '" value="' + m[0] + '"' + (m[0] === st.mode ? ' checked' : '') + '><label for="' + id + '">' + esc(m[1]) + '</label></div>';
-      }).join('') + '</fieldset>' +
-      '<div class="os-chal op-chal" hidden></div>' +
-      '<div class="bt-controls" data-primary="1"></div>' +
-      '<div class="op-lower bt-num"><div><div class="bt-tabs" role="group" aria-label="Graph">' +
-      '<button type="button" class="bt-btn" data-v="time" aria-pressed="true">Time course</button><button type="button" class="bt-btn" data-v="media" aria-pressed="false">Every medium</button>' +
-      '</div><div class="bt-plotwrap"></div><p class="bt-small op-key"></p></div></div>' +
-      '<dl class="bt-readout op-read"></dl><div class="op-explain bt-num"><h3>What is happening</h3><ol></ol></div><p class="bt-summary"></p>' +
-      '<div class="bt-buttons"><button type="button" class="btn-press sm" data-a="run">Run one trial</button><button type="button" class="btn-press sm alt" data-a="series">Run every medium</button><button type="button" class="bt-btn" data-a="clear">Clear runs</button></div>' +
-      '<p class="bt-small bt-runnote" role="status" aria-live="polite"></p>' +
-      '<details class="bt-data"><summary>Data tables: your runs and the time course</summary><div class="bt-tables"></div></details></section>' +
-      '<section class="bt-card" aria-labelledby="op-q"><h2 id="op-q">Questions about this model</h2><div class="bt-qs bio-qs"></div></section>');
-    var card = app.querySelector('.bt-card'), ctl = card.querySelector('.bt-controls');
-    var say = T.announcer(card.querySelector('.bt-summary'));
-
-    card.querySelectorAll('input[name="op-mode"]').forEach(function(r){
-      r.addEventListener('change', function(){ if(r.checked){ st.mode = r.value; controls(); update(true); } });
-    });
-    card.querySelectorAll('.bt-tabs .bt-btn').forEach(function(b){
-      b.addEventListener('click', function(){
-        st.view = b.getAttribute('data-v');
-        card.querySelectorAll('.bt-tabs .bt-btn').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
-        update(true);
-      });
-    });
-    card.querySelector('[data-a="run"]').addEventListener('click', function(){ run(false); });
-    card.querySelector('[data-a="series"]').addEventListener('click', function(){ run(true); });
-    card.querySelector('[data-a="clear"]').addEventListener('click', function(){ runs = []; card.querySelector('.bt-runnote').textContent = 'Runs cleared.'; update(true); });
-
-    /* ------------------------------------------------ state helpers */
-    function isTrp(){ return st.mode === 'trp'; }
-    function copies(){ return st.mode === 'trp' ? st.trpG : st.mode === 'mero' ? st.mero : st.lac; }
-    function starts(){ return isTrp() ? data.trpStarts : data.lacStarts; }
-    function startOf(){ var id = isTrp() ? st.startTrp : st.startLac; return starts().filter(function(s){ return s.id === id; })[0]; }
-    function cond(medium){
-      var m = medium || (isTrp() ? { trp: st.trp } : { glucose: st.glucose, lactose: st.lactose });
-      return isTrp() ? { mode: 'trp', trp: !!m.trp, copies: copies() } : { mode: 'lac', glucose: !!m.glucose, lactose: !!m.lactose, copies: copies() };
+  /* ---------------------------------------------------------------- geometry and the static drawing */
+  function geometry(W, H, lac, still){
+    var phone = W < 640, band = still ? 0 : phone ? 92 : clamp(H * 0.21, 96, 124);
+    var x0 = 8, x1 = W - 8, y0 = band + (still ? 6 : 10), y1 = H - 8;
+    var segs = lac ? [['I', 'lacI', 0.13], ['gap', '', 0.05], ['cap', '', 0.05], ['P', 'promoter', 0.12], ['O', 'operator', 0.11], ['Z', 'lacZ', 0.22], ['Y', 'lacY', 0.17], ['A', 'lacA', 0.15]]
+      : [['R', 'trpR', 0.13], ['gap', '', 0.06], ['P', 'promoter', 0.13], ['O', 'operator', 0.12], ['E', 'trpE', 0.12], ['D', 'trpD', 0.11], ['C', 'trpC', 0.11], ['B', 'trpB', 0.11], ['A2', 'trpA', 0.11]];
+    var rows, dnaY, L0, Lw;
+    var g = { W: W, H: H, phone: phone, band: band, x0: x0, x1: x1, y0: y0, y1: y1, lac: lac, seg: {}, still: still };
+    if(!phone){
+      dnaY = y0 + (y1 - y0) * 0.56; L0 = x0 + 26; Lw = x1 - 26 - L0;
+      var tot = 0; segs.forEach(function(s){ tot += s[2]; });
+      var x = L0; segs.forEach(function(s){ var w = Lw * s[2] / tot; g.seg[s[0]] = { x: x, w: w, y: dnaY, name: s[1] }; x += w; });
+      rows = [[L0, L0 + Lw, dnaY]];
+    } else {
+      // a phone: the repressor gene on a short stretch near the top, the operon on its own row across the cell
+      var ya = y0 + 56, yb = y0 + (y1 - y0) * 0.6, la = x0 + 18, lb = x1 - 14, w0 = (lb - la) * 0.34;
+      var gene = segs[0]; g.seg[gene[0]] = { x: la, w: w0, y: ya, name: gene[1] };
+      // promoter and operator wide enough that RNA polymerase (after CAP) and the repressor sit side by side (review 2026-12-22)
+      var rest = segs.slice(2).map(function(s){ return s[0] === 'P' ? [s[0], s[1], s[2] * (W < 380 ? 2.6 : W < 430 ? 2.3 : 1.9)] : s[0] === 'O' ? [s[0], s[1], s[2] * (W < 380 ? 2.0 : W < 430 ? 1.8 : 1.6)] : s[0] === 'cap' ? [s[0], s[1], s[2] * 1.8] : s; }), tot2 = 0; rest.forEach(function(s){ tot2 += s[2]; });
+      var x2 = la; rest.forEach(function(s){ var w = (lb - la) * s[2] / tot2; g.seg[s[0]] = { x: x2, w: w, y: yb, name: s[1] }; x2 += w; });
+      rows = [[la - 6, la + w0 + 40, ya], [la - 8, lb + 4, yb]];
+      dnaY = yb;
     }
-    function mediumText(c){
-      if(c.mode === 'trp') return c.trp ? 'tryptophan' : 'no tryptophan';
-      return c.glucose && c.lactose ? 'glucose and lactose' : c.glucose ? 'glucose, no lactose' : c.lactose ? 'lactose, no glucose' : 'neither sugar';
-    }
-    function geneLabel(g, k){
-      var genes = isTrp() ? data.trpGenes : data.lacGenes, def = genes.filter(function(x){ return x.id === g; })[0];
-      return def.options.filter(function(o){ return o.value === k[g]; })[0].label.split(':')[0];
-    }
-    function genoText(){
-      var gs = (isTrp() ? data.trpGenes : data.lacGenes).map(function(x){ return x.id; });
-      var one = function(k){ var muts = gs.filter(function(g){ return k[g] !== '+'; }).map(function(g){ return geneLabel(g, k); }); return muts.length ? muts.join(' ') : 'wild type'; };
-      if(st.mode === 'mero') return 'chromosome ' + one(st.mero[0]) + ' / F′ ' + one(st.mero[1]);
-      return one(copies()[0]);
-    }
-    function lvl(x){ return x >= 50 ? 'high' : x >= 5 ? 'low' : 'a trickle'; }
+    g.rows = rows; g.dnaY = dnaY;
+    g.r = phone ? 4.6 : 5.6;      // helix half height
+    g.end = lac ? g.seg.A.x + g.seg.A.w : g.seg.A2.x + g.seg.A2.w;
+    g.polW = phone ? 82 : 96; g.polH = phone ? 40 : 50;
+    g.repW = phone ? 66 : 78; g.repH = phone ? 34 : 40;
+    g.start = Math.max(g.seg.P.x + g.seg.P.w * (phone ? 0.2 : 0.35), g.seg.O.x + g.seg.O.w / 2 - g.repW / 2 - g.polW / 2 - 2, g.seg.cap ? g.seg.cap.x + g.seg.cap.w + g.polW * 0.5 - (phone ? 2 : 6) : 0);
+    // the floating zone: above the DNA (mRNA) and below (the enzyme), away from the proteins
+    g.zoneTop = [x0 + 18, y0 + (phone ? 96 : 22), x1 - 18, dnaY - (phone ? 70 : 84)];
+    g.zoneBot = [x0 + 18, dnaY + 46, x1 - 18, y1 - (phone ? 66 : 54)];
+    return g;
+  }
 
-    /* ------------------------------------------------------ controls */
-    function controls(){
-      ctl.innerHTML = '';
-      card.querySelector('.op-further').hidden = st.mode !== 'mero';
-      var fs = document.createElement('fieldset');
-      fs.className = 'bt-ctl bt-checks';
-      var boxes = isTrp() ? [['trp', 'Tryptophan in the medium']] : [['glucose', 'Glucose in the medium'], ['lactose', 'Lactose in the medium']];
-      fs.innerHTML = '<legend>Medium from 0 min</legend>' + boxes.map(function(b){
-        var id = T.nid('op-' + b[0]);
-        return '<div class="bt-check-row"><input type="checkbox" id="' + id + '" data-k="' + b[0] + '"' + (st[b[0]] ? ' checked' : '') + '><label for="' + id + '">' + esc(b[1]) + '</label></div>';
-      }).join('');
-      fs.querySelectorAll('input').forEach(function(b){ b.addEventListener('change', function(){ st[b.getAttribute('data-k')] = b.checked; update(); }); });
-      ctl.appendChild(fs);
-      var start = T.choiceSelect({ label: 'Before 0 min the cells grew with', value: isTrp() ? st.startTrp : st.startLac,
-        options: starts().map(function(s){ return { value: s.id, label: s.label }; }),
-        onChange: function(v){ if(isTrp()) st.startTrp = v; else st.startLac = v; update(); } });
-      ctl.appendChild(start.el);
-      var genes = isTrp() ? data.trpGenes : data.lacGenes;
-      copies().forEach(function(k, ci){
-        var g = document.createElement('fieldset');
-        g.className = 'bt-ctl op-genes';
-        g.hidden = qmode === 'quiz';
-        g.innerHTML = '<legend>' + (st.mode === 'mero' ? esc(COPY_NAMES[ci]) + ' genes' : 'Genes') + '</legend>';
-        genes.forEach(function(def){
-          var s = T.choiceSelect({ label: (st.mode === 'mero' ? COPY_NAMES[ci] + ': ' : '') + def.label, value: k[def.id], options: def.options,
-            onChange: function(v){ k[def.id] = v; update(true); } });
-          g.appendChild(s.el);
+  /* ================================================================ the page */
+  function boot(){
+    var K = window.LevlKit2;
+    T.mount(SLUG, function(app, data, ctx){
+      var esc = T.esc, O = M.operon, P = data.model, EX = data.explore;
+      var PB = Object.assign({}, P, { tEnd: TMAX });
+      var S = { tab: 'lac', mode: 'explore', took: false,
+        lac: { med: { glucose: false, lactose: false }, g: Object.assign({}, WT.lac), before: null, t: TMAX, init: null, last: '' },
+        trp: { med: { trp: false }, g: Object.assign({}, WT.trp), before: null, t: TMAX, init: null, last: '' } };
+      app.insertAdjacentHTML('beforeend', '<div class="bt-intro">' + data.intro + '</div>' + T.box('How this model works', data.howItWorks) +
+        '<section class="bt-card" aria-labelledby="op-q"><h2 id="op-q">Questions about this model</h2><div class="bt-qs bio-qs"></div></section>');
+      function TS(){ return S[S.tab]; }
+      function isLac(){ return S.tab === 'lac'; }
+      function condOf(tab, med, g){ return tab === 'lac' ? { mode: 'lac', glucose: med.glucose, lactose: med.lactose, copies: [g] } : { mode: 'trp', trp: med.trp, copies: [g] }; }
+      function stateOf(tab, med, g){ return O.state(P, condOf(tab, med, g)); }
+      /* the time course from the levels at the moment of the change (the model's equations, ApBioMath.operon.course,
+         started from where the cell is rather than from a steady state, so a second change mid course is smooth) */
+      function course(from, toState){
+        var a = Math.LN2 / P.mHalf, b = Math.LN2 / P.eDouble, m1 = toState.m, mz1 = toState.e, m0 = from.m, mz0 = from.mz, e0 = from.e, Kk = b * (mz0 - mz1) / (b - a);
+        return function(t){ if(t <= 0) return { m: m0, mz: mz0, e: e0 }; var ea = Math.exp(-a * t), eb = Math.exp(-b * t); return { m: m1 + (m0 - m1) * ea, mz: mz1 + (mz0 - mz1) * ea, e: mz1 + Kk * ea + (e0 - mz1 - Kk) * eb }; };
+      }
+      function steady(tab, med, g){ var s = stateOf(tab, med, g); return { m: s.m, mz: s.e, e: s.e }; }
+      function levels(){ var ts = TS(); return ts.fn ? ts.fn(ts.t) : steady(S.tab, ts.med, ts.g); }
+      function change(fn){
+        var ts = TS(), lv = levels(), beforeState = { med: Object.assign({}, ts.med), g: Object.assign({}, ts.g), t: ts.t };
+        fn(ts);
+        ts.before = beforeState; ts.fn = course(lv, stateOf(S.tab, ts.med, ts.g)); ts.t = 0; S.took = false;
+        sc.crossfade(); drawStatic(); refHtml();
+        play(0);
+      }
+
+      /* ---------------------------------------------------- the stage */
+      var stage = document.createElement('div'); stage.className = 'op2';
+      var tabs = K.tabs({ label: 'Which operon', items: [{ value: 'lac', label: 'Lac operon', short: 'Lac' }, { value: 'trp', label: 'Trp operon', short: 'Trp' }], value: 'lac',
+        onChange: function(v){ hideCue(true); setTab(v); } });
+      stage.appendChild(tabs.el);
+      var head = K.head({ purpose: EX.purpose.lac, how: { label: 'Show me how', onClick: function(){ startTour(); } } });
+      stage.appendChild(head.el);
+      var sc = Scene({ id: 'x' }); stage.appendChild(sc.el);
+      sc.crossfade = function(){ if(!K.reduced()) return; sc.fade.classList.remove('is-on'); void sc.fade.offsetWidth; sc.fade.classList.add('is-on'); };
+      var timeRow = document.createElement('div'); timeRow.className = 'op2-time';
+      var prog = K.progress({ label: 'Minutes since the last change', min: 0, max: TMAX, step: 1, value: TMAX, big: true, valuetext: function(v){ return clockName(v); },
+        onStart: function(){ hideCue(true); player.stop(); S.took = false; tourDid('time'); },
+        onInput: function(v){ TS().t = v; prog.name(clockName(v)); } });
+      var player = K.player({ min: 0, max: TMAX, speed: 16, labels: { play: 'Watch it', pause: 'Pause', again: 'Watch again' },
+        get: function(){ return TS().t; }, set: function(v){ TS().t = v; var tn = now(), mi = Math.round(v); if(mi !== S.progMin){ S.progMin = mi; prog.name(clockName(v)); } if(v >= TMAX || tn - (S.progAt || 0) > 140){ S.progAt = tn; prog.value(mi); prog.name(clockName(v)); } },   // the clock's words follow every minute; the bar is throttled (review 2026-12-22)
+        before: function(){ hideCue(true); S.took = false; tourDid('watch'); toScene(); if(!TS().fn) return false; },
+        onEnd: function(){ S.took = true; prog.value(TMAX); prog.name(clockName(TMAX)); say(EX.takeaway); } });
+      player.el.classList.add('is-sm');
+      var mend = document.createElement('button'); mend.type = 'button'; mend.className = 'tk2-btn is-sm op2-mend'; mend.textContent = 'Normal genes'; mend.hidden = true; mend.setAttribute('aria-label', 'Normal genes: mend every broken part');
+      mend.addEventListener('click', function(){ change(function(ts){ ts.g = Object.assign({}, WT[S.tab]); }); say('All genes are normal again.'); });
+      timeRow.appendChild(prog.el); timeRow.appendChild(player.el); sc.layer.el.appendChild(mend);
+      stage.appendChild(timeRow);
+      var cause = K.cause({ label: 'Why' });
+      var lines = document.createElement('div'); lines.className = 'op2-lines'; lines.appendChild(cause.el); stage.appendChild(lines);
+      var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+      function say(tx){ live.textContent = ''; setTimeout(function(){ live.textContent = tx; }, 40); }
+      function toScene(){ var b = sc.el.getBoundingClientRect(), vh = window.innerHeight || 800; if(b.top >= 0 && b.bottom <= vh) return; try{ sc.el.scrollIntoView({ block: 'center', behavior: K.reduced() ? 'auto' : 'smooth' }); }catch(e){} }
+      function play(from){ player.stop(); TS().t = from; prog.value(from); prog.name(clockName(from)); if(K.reduced()){ TS().t = TMAX; prog.value(TMAX); prog.name(clockName(TMAX)); return; } player.start(); }
+      function clockName(v){ var ts = TS(); if(!ts.fn) return EX.clock.steady; return Math.round(v) + ' min after ' + (ts.lastWhat || 'the change'); }
+
+      /* ---- the jars (main control) and the genes (quiet), as real buttons over the picture */
+      var jarBtns = {}, geneBtns = {};
+      function jarBtn(id){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'op2-jarbtn';
+        b.addEventListener('click', function(){ hideCue(true); tourDid('jar'); pour(id); });
+        sc.layer.el.appendChild(b); jarBtns[id] = b; return b;
+      }
+      ['lactose', 'glucose', 'trp'].forEach(jarBtn);
+      function geneBtn(id){
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'op2-genebtn';
+        b.addEventListener('click', function(){ hideCue(true); tourDid('gene'); breakGene(id); });
+        sc.layer.el.appendChild(b); geneBtns[id] = b; return b;
+      }
+      ['I', 'O', 'Z', 'R', 'tO'].forEach(geneBtn);
+      var NAME = { lactose: 'lactose', glucose: 'glucose', trp: 'tryptophan' };
+      function pour(id){
+        var ts = TS(), key = id === 'trp' ? 'trp' : id, was = !!ts.med[key];
+        ts.lastWhat = NAME[id] + (was ? ' was rinsed out' : ' went in');
+        change(function(t){ t.med[key] = !was; });
+        say(cap(NAME[id]) + (was ? ' rinsed out of the medium.' : ' poured into the medium.'));
+      }
+      var CYC = { I: ['+', '-', 's'], O: ['+', 'c'], Z: ['+', '-'], R: ['+', '-'], tO: ['+', 'c'] };
+      function breakGene(id){
+        var ts = TS(), f = id === 'tO' ? 'O' : id, c = CYC[id], nx = c[(c.indexOf(ts.g[f]) + 1) % c.length];
+        ts.lastWhat = (nx === '+' ? 'mending ' : 'breaking ') + geneName(id, '+');
+        change(function(t){ t.g[f] = nx; });
+        say(geneName(id, nx) + ': ' + EX.geneSay[id + nx] + '.');
+      }
+      function geneName(id, v){
+        if(id === 'I') return 'lacI' + (v === '-' ? '⁻' : v === 's' ? 'ˢ' : '');
+        if(id === 'Z') return 'lacZ' + (v === '-' ? '⁻' : '');
+        if(id === 'R') return 'trpR' + (v === '-' ? '⁻' : '');
+        return 'operator' + (v === 'c' ? ' Oᶜ' : '');
+      }
+      function cap(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+
+      /* ---- the static drawing: medium, jars, cell, DNA, labels (on a resize, a tab or a gene change) */
+      var PT = sc.parts, G = null, ID = 'x';
+      function drawStatic(){
+        var W = Math.max(300, sc.el.clientWidth || 600), H = Math.max(300, sc.el.clientHeight || 480), lac = isLac(), ts = TS();
+        G = geometry(W, H, lac, false); sc.G(G);
+        sc.svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        var b = [];
+        b.push('<rect class="op2-medium" x="0" y="0" width="' + W + '" height="' + (G.band + 18) + '" fill="url(#op2-med-' + ID + ')"/>');
+        b.push('<text class="op2-tag" x="14" y="' + (G.band - 2) + '">medium</text>');
+        // the cell envelope: outer membrane, wall, inner membrane, cytoplasm
+        var rx = G.phone ? 30 : 44, cw = G.x1 - G.x0, ch = G.y1 - G.y0;
+        b.push('<rect class="op2-outer" x="' + G.x0 + '" y="' + G.y0 + '" width="' + cw + '" height="' + ch + '" rx="' + rx + '"/>');
+        b.push('<rect class="op2-wall" x="' + (G.x0 + 4) + '" y="' + (G.y0 + 4) + '" width="' + (cw - 8) + '" height="' + (ch - 8) + '" rx="' + (rx - 4) + '"/>');
+        b.push('<rect class="op2-inner" x="' + (G.x0 + 9) + '" y="' + (G.y0 + 9) + '" width="' + (cw - 18) + '" height="' + (ch - 18) + '" rx="' + (rx - 9) + '" fill="url(#op2-cy-' + ID + ')"/>');
+        b.push('<text class="op2-tag" x="' + (G.x0 + 24) + '" y="' + (G.y0 + 30) + '"><tspan font-style="italic">E. coli</tspan> cell</text>');
+        PT.gBack.innerHTML = b.join('');
+        // the DNA: two strands and rungs along each row; the parts coloured on it
+        var d = [], r = G.r;
+        G.rows.forEach(function(rw){
+          var xa = rw[0], xb = rw[1], y = rw[2], s1 = '', s2 = '', rungs = '', per = G.phone ? 22 : 26;
+          for(var x = xa; x <= xb + 0.1; x += 2){ var ph = (x - xa) / per * Math.PI * 2; s1 += (x === xa ? 'M' : 'L') + n1(x) + ' ' + n1(y + r * Math.sin(ph)); s2 += (x === xa ? 'M' : 'L') + n1(x) + ' ' + n1(y - r * Math.sin(ph)); }
+          for(var x2 = xa + per / 4; x2 <= xb; x2 += per / 2.6) rungs += 'M' + n1(x2) + ' ' + n1(y - r * 0.8) + 'V' + n1(y + r * 0.8);
+          d.push('<path class="op2-rung" d="' + rungs + '"/><path class="op2-strand" d="' + s1 + '"/><path class="op2-strand is-2" d="' + s2 + '"/>');
         });
-        ctl.appendChild(g);
-      });
-      var read = T.slider({ label: 'Read the cells at', min: data.readTime.min, max: data.readTime.max, step: data.readTime.step, value: st.readT, unit: 'min', decimals: 0,
-        hint: 'The medium changes at 0 min. Negative times are before the change.', onInput: function(v){ st.readT = v; update(); } });
-      ctl.appendChild(read.el);
-    }
-
-    /* ---------------------------------------------- words for a state */
-    function repWords(r, c){
-      if(c.mode === 'trp') return { none: 'none made', cantbind: 'cannot bind the Oᶜ operator', bound: 'bound to the operator (with tryptophan)', inactive: 'made, but cannot bind without tryptophan' }[r];
-      return { none: 'none made', cantbind: 'cannot bind the Oᶜ operator', super: 'super-repressor bound to the operator', bound: 'bound to the operator', released: 'released by allolactose' }[r];
-    }
-    function polWords(x){ return { blocked: 'blocked by the repressor', strong: 'binds strongly (CAP–cAMP helps)', weak: 'binds weakly (no CAP)', binds: 'binds and transcribes' }[x]; }
-    function explain(s, c){
-      var out = [], cs = c.copies, mero = cs.length > 1, where = function(i){ return mero ? ' on the ' + (i ? 'F′ plasmid' : 'chromosome') : ''; };
-      if(c.mode === 'trp'){
-        if(s.repressor === 'none') out.push('<i>trpR</i>⁻: no repressor is made, so nothing can bind the operator, with or without tryptophan.');
-        else if(c.trp) out.push('Tryptophan is present. It binds the repressor as a corepressor, and the repressor changes shape so it can bind the operator.');
-        else out.push('There is no tryptophan. The repressor alone has the wrong shape to bind the operator.');
-        if(s.copies[0].rep === 'cantbind') out.push('The operator is Oᶜ: its DNA sequence is changed, so the repressor cannot bind it' + (c.trp ? ', even with tryptophan.' : '.'));
-        out.push(s.copies[0].rnap === 'blocked' ? 'The repressor on the operator blocks RNA polymerase: only a trickle of mRNA (' + F(s.m, 0) + '), so the cell almost stops making the enzymes that build tryptophan.'
-          : 'RNA polymerase binds the promoter and transcribes the five genes into one mRNA (' + F(s.m, 0) + '), so the cell makes the enzymes that build tryptophan.');
-        return out;
+        Object.keys(G.seg).forEach(function(k){
+          var s = G.seg[k]; if(!s.w || k === 'gap') return;
+          var cls = 'op2-seg is-' + (k === 'cap' ? 'cap' : k === 'P' ? 'prom' : k === 'O' ? 'op' : (k === 'I' || k === 'R') ? 'reg' : 'gene');
+          d.push('<rect class="' + cls + '" x="' + n1(s.x + 1) + '" y="' + n1(s.y - r - 3) + '" width="' + n1(s.w - 2) + '" height="' + n1(2 * r + 6) + '" rx="4"/>');
+        });
+        // broken parts: a jagged mark across the stretch
+        var brk = lac ? [['I', ts.g.I !== '+'], ['O', ts.g.O !== '+'], ['Z', ts.g.Z !== '+']] : [['R', ts.g.R !== '+'], ['O', ts.g.O !== '+']];
+        brk.forEach(function(q){ if(!q[1]) return; var s = G.seg[q[0]], cx = s.x + s.w / 2, y = s.y, z = 'M' + n1(cx - 9) + ' ' + n1(y - r - 9); for(var i = 1; i <= 6; i++) z += 'L' + n1(cx - 9 + i * 3) + ' ' + n1(y + (i % 2 ? r + 9 : -r - 9)); d.push('<path class="op2-break" d="' + z + '"/>'); });
+        PT.gDna.innerHTML = d.join('');
+        // labels under the DNA (each part's name, with its mutation)
+        var L = [], fs = G.phone ? 11.5 : 13;
+        Object.keys(G.seg).forEach(function(k){
+          var s = G.seg[k]; if(!s.name) return;
+          var nm = s.name; if(k === 'I') nm = geneName('I', ts.g.I); if(k === 'Z') nm = geneName('Z', ts.g.Z); if(k === 'R') nm = geneName('R', ts.g.R); if(k === 'O' && ts.g.O === 'c') nm = 'operator Oᶜ';
+          var broken = (k === 'I' && ts.g.I !== '+') || (k === 'Z' && ts.g.Z !== '+') || (k === 'R' && ts.g.R !== '+') || (k === 'O' && ts.g.O !== '+');
+          var w = tw(nm, fs, 800), x = s.x + s.w / 2;
+          if(w > s.w + 6 && k === 'O' && ts.g.O === 'c'){ nm = 'Oᶜ'; }
+          L.push('<text class="op2-lab' + (broken ? ' is-broken' : '') + '" x="' + n1(x) + '" y="' + n1(s.y + r + 20) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + esc(nm) + '</text>');
+        });
+        // the CAP site, named on a second line under its stretch (review 2026-12-22; too narrow to name on a phone)
+        if(lac && !G.phone && G.seg.cap && G.seg.cap.w) L.push('<text class="op2-lab is-soft" x="' + n1(G.seg.cap.x + G.seg.cap.w / 2) + '" y="' + n1(G.seg.cap.y + r + 37) + '" text-anchor="middle" style="font-size:' + (fs - 1) + 'px">CAP site</text>');
+        if(G.phone) L.push('<text class="op2-lab is-soft" x="' + n1(G.seg[lac ? 'I' : 'R'].x + G.seg[lac ? 'I' : 'R'].w + 48) + '" y="' + n1(G.seg[lac ? 'I' : 'R'].y + 4) + '" style="font-size:11.5px">\u2026 the same DNA</text>');
+        PT.gLabs.innerHTML = L.join('');
+        // jars at the medium's right edge
+        var jars = lac ? [['lactose', 'Lactose', 'lac'], ['glucose', 'Glucose', 'glu']] : [['trp', 'Tryptophan', 'trp']];
+        var jw = G.phone ? 46 : 54, jh = G.phone ? 52 : 62, gapJ = G.phone ? 20 : 34, jx = W - 16 - jars.length * jw - (jars.length - 1) * gapJ, jy = G.phone ? 14 : 18;
+        G.jars = {};
+        var J = [];
+        jars.forEach(function(j, i){
+          var x = jx + i * (jw + gapJ), on = !!ts.med[j[0] === 'trp' ? 'trp' : j[0]];
+          G.jars[j[0]] = { x: x, y: jy, w: jw, h: jh, on: on, mol: j[2] };
+          J.push('<g class="op2-jar' + (on ? ' is-on' : '') + '" data-jar="' + j[0] + '"><rect class="op2-jlid" x="' + n1(x + 6) + '" y="' + jy + '" width="' + (jw - 12) + '" height="8" rx="3"/>' +
+            '<rect class="op2-jglass" x="' + x + '" y="' + (jy + 7) + '" width="' + jw + '" height="' + (jh - 7) + '" rx="10"/>' +
+            '<path class="op2-jmol is-' + j[2] + '" transform="translate(' + n1(x + jw / 2) + ' ' + n1(jy + jh * 0.62) + ')" d="' + molD(j[2], G.phone ? 6 : 7) + '"/>' +
+            '<text class="op2-jlab" x="' + n1(x + jw / 2) + '" y="' + n1(jy + jh + 17) + '" text-anchor="middle">' + j[1] + '</text>' +
+            (on ? '<text class="op2-jin" x="' + n1(x + jw / 2) + '" y="' + n1(jy + 31) + '" text-anchor="middle">in</text>' : '') + '</g>');
+        });
+        PT.gJars.innerHTML = J.join('');
+        G.span = Math.min.apply(null, Object.keys(G.jars).map(function(q){ return G.jars[q].x; })) - (G.phone ? 16 : 30) - (G.phone ? 70 : 110);
+        Object.keys(jarBtns).forEach(function(id){
+          var b = jarBtns[id], j = G.jars[id];
+          b.hidden = !j; if(!j) return;
+          var k = sc.layer.scale();
+          b.style.left = (j.x - 8) * k + 'px'; b.style.top = (j.y - 4) * k + 'px'; b.style.width = (j.w + 16) * k + 'px'; b.style.height = (j.h + 26) * k + 'px';
+          b.setAttribute('aria-pressed', String(j.on));
+          b.setAttribute('aria-label', (j.on ? 'Rinse the ' + NAME[id] + ' out of the medium' : 'Pour ' + NAME[id] + ' into the medium'));
+        });
+        var gk = lac ? { I: 'I', O: 'O', Z: 'Z' } : { R: 'R', tO: 'O' };
+        Object.keys(geneBtns).forEach(function(id){
+          var b = geneBtns[id], segK = gk[id];
+          b.hidden = !segK; if(!segK) return;
+          var s = G.seg[segK], k = sc.layer.scale(), f = id === 'tO' ? 'O' : id;
+          b.style.left = s.x * k + 'px'; b.style.top = (s.y - 22) * k + 'px'; b.style.width = s.w * k + 'px'; b.style.height = 52 * k + 'px';
+          b.setAttribute('aria-label', geneName(id, ts.g[f]) + ': tap to ' + (CYC[id][(CYC[id].indexOf(ts.g[f]) + 1) % CYC[id].length] === '+' ? 'mend it' : 'break it'));
+        });
+        mend.hidden = geno(ts.g, lac) === 'wild type';
+        (function(){ var k = sc.layer.scale(); mend.style.right = 'auto'; mend.style.left = Math.max(0, (G.x1 - 18) * k - (mend.offsetWidth || 130)) + 'px'; mend.style.top = (G.y1 - (G.phone ? 118 : 56)) * k + 'px'; })();
+        player.el.hidden = !ts.fn; prog.name(clockName(ts.t));
+        buildFloaters(); gaugeStatic();
+        if(cue.active()) setTimeout(function(){ cue.place(); }, 0);
       }
-      out.push(c.glucose ? 'Glucose is present, so the cAMP level stays low and CAP does not bind next to the promoter.'
-        : 'Glucose is absent, so cAMP builds up. CAP–cAMP binds next to the promoter, where it helps RNA polymerase bind.');
-      if(s.repressor === 'none') out.push((mero ? 'Neither <i>lacI</i> copy' : '<i>lacI</i>⁻: the gene') + ' makes no working repressor, so nothing binds the operator, with or without lactose.');
-      else if(s.repressor === 'super') out.push('The <i>lacI</i>ˢ super-repressor cannot bind allolactose, so it stays on the operator' + (c.lactose ? ' even though lactose is present' : '') + '.' +
-        (mero ? ' The repressor protein moves through the cell, so it binds every normal operator, on both DNA copies (it acts in trans).' : ''));
-      else {
-        out.push(c.lactose ? 'Lactose is present, so allolactose binds the repressor. The repressor changes shape and lets go of the operator.'
-          : 'There is no lactose, so there is no allolactose: the repressor stays on the operator.');
-        if(mero && cs.some(function(k){ return k.I === '-'; })) out.push('One <i>lacI</i> copy is <i>lacI</i>⁻, but the working repressor from the other copy moves through the cell and binds both operators (it acts in trans).');
-      }
-      s.copies.forEach(function(x, i){ if(x.rep === 'cantbind') out.push('The operator' + where(i) + ' is Oᶜ: no repressor can bind it, so that copy is never blocked' + (mero ? ', while the other copy is still controlled (an operator acts in cis, only on its own DNA).' : '.')); });
-      s.copies.forEach(function(x, i){
-        out.push((mero ? (i ? 'F′ copy: ' : 'Chromosome copy: ') : '') + (x.rnap === 'blocked' ? 'the repressor on the operator blocks RNA polymerase, so only a trickle of mRNA is made (' + F(x.rate, 0) + ').'
-          : x.rnap === 'strong' ? 'RNA polymerase binds strongly with CAP’s help and transcribes the operon fast (' + F(x.rate, 0) + ').'
-          : 'RNA polymerase can bind, but without CAP it binds weakly, so a low level of mRNA is made (' + F(x.rate, 0) + ').'));
-      });
-      cs.forEach(function(k, i){ if(k.Z === '-') out.push('<i>lacZ</i>⁻' + where(i) + ': its mRNA is made, but the β-galactosidase translated from it does not work.'); });
-      out.push('Working β-galactosidase at steady state: ' + F(s.e, 0) + (s.e > 0 ? '. Ribosomes translate the mRNA, so the enzyme follows the mRNA, but more slowly.' : '.'));
-      return out;
-    }
 
-    /* -------------------------------------------------------- figure */
-    /* --- drawing helpers: DNA double helix, protein dimers, small molecules */
-    function helix(x0, x1, y){
-      var A = 9, P = 26, a = '', b = '', rungs = '';
-      for(var x = x0; x <= x1; x += 2){ var t = (x - x0) / P * Math.PI * 2; a += (x === x0 ? 'M' : 'L') + x + ' ' + (y + A * Math.sin(t)).toFixed(1); b += (x === x0 ? 'M' : 'L') + x + ' ' + (y - A * Math.sin(t)).toFixed(1); }
-      for(var r = x0 + 3; r < x1; r += P / 5){ var tt = (r - x0) / P * Math.PI * 2, h = A * Math.sin(tt); if(Math.abs(h) > 2) rungs += 'M' + r.toFixed(1) + ' ' + (y + h).toFixed(1) + 'V' + (y - h).toFixed(1); }
-      return '<path class="op-rung" d="' + rungs + '"/><path class="op-bb b" d="' + b + '"/><path class="op-bb" d="' + a + '"/>';
-    }
-    function dimer(cx, cy, w, h, cls){
-      var l = cx - w / 2, r = cx + w / 2;
-      return '<path class="' + cls + '" d="M' + cx + ' ' + (cy + h * 0.55) + 'C' + (l + 6) + ' ' + (cy + h + 2) + ' ' + (l - 10) + ' ' + (cy + 2) + ' ' + (l - 4) + ' ' + (cy - h * 0.5) + 'C' + l + ' ' + (cy - h - 4) + ' ' + (cx - 6) + ' ' + (cy - h - 2) + ' ' + cx + ' ' + (cy - h * 0.55) + 'C' + (cx + 6) + ' ' + (cy - h - 2) + ' ' + r + ' ' + (cy - h - 4) + ' ' + (r + 4) + ' ' + (cy - h * 0.5) + 'C' + (r + 10) + ' ' + (cy + 2) + ' ' + (r - 6) + ' ' + (cy + h + 2) + ' ' + cx + ' ' + (cy + h * 0.55) + 'Z"/>';
-    }
-    function hexD(cx, cy, r){ var d = ''; for(var i = 0; i < 6; i++){ var a = i / 6 * Math.PI * 2 + Math.PI / 6; d += (i ? 'L' : 'M') + (cx + r * Math.cos(a)).toFixed(1) + ' ' + (cy + r * Math.sin(a)).toFixed(1); } return d + 'Z'; }
-    function trpD(cx, cy){ // indole: a benzene ring fused to a five-membered ring
-      var d = hexD(cx - 5, cy, 6), p = ''; for(var i = 0; i < 5; i++){ var a = i / 5 * Math.PI * 2 + Math.PI; p += (i ? 'L' : 'M') + (cx + 4.2 + 5.2 * Math.cos(a)).toFixed(1) + ' ' + (cy + 5.2 * Math.sin(a)).toFixed(1); }
-      return d + p + 'Z';
-    }
-    // On a phone the strip scrolls sideways, so a released repressor waits above lacI (the first screen), not past the operator.
-    function phoneFig(){ try{ return !!document.querySelector('.ls-root.ls-phone'); }catch(e){ return false; } }
-    // Portrait phone: the two-line DNA (rowSvg). Landscape keeps one line.
-    function narrowFig(){ try{ return phoneFig() && innerHeight > innerWidth; }catch(e){ return false; } }
-    /* On a phone (narrow) the DNA wraps onto two lines so the whole operon
-       fits the width with no sideways scroll (tool audit 2026-10): line 1 the
-       regulatory region (lacI, CAP site, promoter, operator) with the proteins
-       that bind it; line 2 the structural genes and their mRNA. A dashed
-       backbone joins the two lines: it is one DNA molecule. */
-    var NARROW_W = 330, NARROW_DY = 92;
-    function rowH(){ return narrowFig() ? 180 + NARROW_DY : 180; }
-    function rowSvg(s, c, ci, y0){
-      var p = [], B = [], y = y0 + 112, trp = c.mode === 'trp', k = c.copies[ci], x = s.copies[ci];
-      var box = function(x1, x2, cls, label, dashed, gene){
-        var b = '<rect class="op-box ' + cls + (dashed ? ' mut' : '') + '" x="' + (x1 + 1) + '" y="' + (y - 13) + '" width="' + (x2 - x1 - 2) + '" height="26" rx="6"/><text class="op-blab" x="' + ((x1 + x2) / 2) + '" y="' + (y + 4.5) + '" text-anchor="middle"' + (/\bdim\b/.test(cls) && !dashed ? ' style="opacity:.45"' : '') + '>' + label + '</text>';
-        if(!gene || qmode === 'quiz') return b;
-        return '<g class="op-tapg" data-gene="' + gene + '" data-ci="' + ci + '" role="button" tabindex="0" aria-label="' + esc(geneTapLabel(gene, k)) + '"><rect class="op-hit" x="' + (x1 - 2) + '" y="' + (y - 20) + '" width="' + (x2 - x1 + 4) + '" height="40" rx="6"/>' + b + '</g>';
-      };
-      var title = trp ? 'trp operon' : st.mode === 'mero' ? COPY_NAMES[ci] : 'lac operon';
-      if(st.mode === 'mero') p.push('<text class="op-ttl" x="8" y="' + (y0 + 18) + '">' + esc(title) + '</text>'); // pass 2: the mRNA number is the pill; one operon needs no title (the Operon choice names it)
-      var reg = trp ? (k.R === '-' ? 'trpR⁻' : 'trpR') : (k.I === '-' ? 'lacI⁻' : k.I === 's' ? 'lacIˢ' : 'lacI');
-      // pass 3 (2026-11-11): the genes that are not the story right now are dimmed: lacI (its repressor is drawn), lacY and lacA
-      p.push(box(8, 84, 'gene reg' + (trp ? '' : ' dim'), reg, trp ? k.R === '-' : k.I !== '+', trp ? 'R' : 'I'));
-      p.push('<text class="op-note" x="46" y="' + (y + 32) + '" text-anchor="middle">' + (trp ? (k.R === '-' ? 'no repressor' : '') : (k.I === '-' ? 'no repressor' : k.I === 's' ? 'super-repressor' : '')) + '</text>');
-      var pr0 = trp ? 100 : 160, pr1 = trp ? 190 : 225, op1 = pr1 + 56, genes = trp ? ['trpE', 'trpD', 'trpC', 'trpB', 'trpA'] : ['lacZ', 'lacY', 'lacA'];
-      if(!trp) p.push(box(100, 160, 'cap', 'CAP site'));
-      p.push(box(pr0, pr1, 'prom', 'Promoter'));
-      p.push(box(pr1, op1, 'oper', k.O === 'c' ? 'Oᶜ' : 'Operator', k.O === 'c', 'O'));
-      var gx = op1, gw = trp ? 60 : [110, 90, 80];
-      genes.forEach(function(g, i){ var w = trp ? gw : gw[i]; var mut = !trp && g === 'lacZ' && k.Z === '-'; B.push(box(gx, gx + w, 'gene' + (g === 'lacY' || g === 'lacA' ? ' dim' : ''), mut ? 'lacZ⁻' : g, mut, !trp && g === 'lacZ' ? 'Z' : '')); gx += w; });
-      var narrow = narrowFig();
-      // the backbone under the boxes (drawn first)
-      p.unshift(helix(6, narrow ? op1 + 4 : 594, y));
-      if(narrow){
-        B.unshift(helix(op1 - 4, gx + 8, y));
-        p.splice(1, 0, '<path class="op-join" d="M' + (op1 + 4) + ' ' + y + 'C' + (op1 + 40) + ' ' + y + ' ' + (op1 + 40) + ' ' + (y + 46) + ' ' + (op1 - 30) + ' ' + (y + 46) + 'L40 ' + (y + 46) + 'C-4 ' + (y + 46) + ' -4 ' + (y + NARROW_DY) + ' 6 ' + (y + NARROW_DY) + '"/>');
+      /* ---- the moving parts: proteins, polymerases, mRNA, enzymes, medium molecules (one element each) */
+      var E = {}, RIB = [], ENZ = [], MOL = [], POL = [];
+      var NR = 10, NE = 10, NMOL = 12;
+      function buildFloaters(){
+        var lac = isLac();
+        E.ind = null; E.camp = null; PT.gFl.innerHTML = ''; PT.gProt.innerHTML = ''; PT.gMed.innerHTML = ''; RIB = []; ENZ = []; MOL = []; POL = [];
+        for(var i = 0; i < NR; i++){ var rb = PT.gFl.appendChild(mk('path', 'op2-rib')); RIB.push({ el: rb, on: 0, x: 0, y: 0, ph: i * 1.7 }); }
+        for(i = 0; i < NE; i++){ var en = PT.gFl.appendChild(mk('g', 'op2-enz' + (lac ? '' : ' is-trp'))); en.innerHTML = '<circle r="5.2" cx="-4" cy="-4"/><circle r="5.2" cx="4" cy="-4"/><circle r="5.2" cx="-4" cy="4"/><circle r="5.2" cx="4" cy="4"/>'; ENZ.push({ el: en, on: 0, ph: i * 2.3 }); }
+        var kinds = lac ? ['lac', 'glu'] : ['trp'];
+        kinds.forEach(function(kd){ for(var j = 0; j < NMOL; j++){ var m = PT.gMed.appendChild(mk('path', 'op2-mol is-' + kd, { d: molD(kd, G.phone ? 5 : 6) })); MOL.push({ el: m, kind: kd, on: 0, i: j }); } });
+        for(i = 0; i < 3; i++){ var pg = PT.gProt.appendChild(mk('g', 'op2-pol')); pg.innerHTML = '<path class="op2-nasc"/><ellipse class="op2-polb"/><text class="op2-ptx" text-anchor="middle"></text>'; POL.push({ el: pg, x: 0, run: -1 }); }
+        E.cap = PT.gProt.appendChild(mk('g', 'op2-cap')); E.cap.innerHTML = '<ellipse class="op2-capb" rx="17" ry="13"/><circle class="op2-camp" r="4" cx="-8" cy="-14"/><circle class="op2-camp" r="4" cx="8" cy="-14"/><text class="op2-ptx" text-anchor="middle" y="4">CAP</text>';
+        E.rep = PT.gProt.appendChild(mk('g', 'op2-rep' + (lac ? '' : ' is-trp'))); E.rep.innerHTML = '<path class="op2-repb"/><path class="op2-ind"/><text class="op2-ptx is-rep" text-anchor="middle">repressor</text>';
+        E.cap.style.display = lac ? '' : 'none';
+        var rw = G.repW, rh = G.repH, d = lac ? 'M' + n1(-rw / 2) + ' ' + n1(rh * 0.1) + 'C' + n1(-rw / 2) + ' ' + n1(-rh * 0.7) + ' ' + n1(-rw * 0.1) + ' ' + n1(-rh * 0.62) + ' 0 ' + n1(-rh * 0.3) + 'C' + n1(rw * 0.1) + ' ' + n1(-rh * 0.62) + ' ' + n1(rw / 2) + ' ' + n1(-rh * 0.7) + ' ' + n1(rw / 2) + ' ' + n1(rh * 0.1) + 'C' + n1(rw / 2) + ' ' + n1(rh * 0.5) + ' ' + n1(rw * 0.15) + ' ' + n1(rh * 0.5) + ' 0 ' + n1(rh * 0.36) + 'C' + n1(-rw * 0.15) + ' ' + n1(rh * 0.5) + ' ' + n1(-rw / 2) + ' ' + n1(rh * 0.5) + ' ' + n1(-rw / 2) + ' ' + n1(rh * 0.1) + 'Z'
+          : 'M' + n1(-rw / 2) + ' 0C' + n1(-rw / 2) + ' ' + n1(-rh * 0.62) + ' ' + n1(rw / 2) + ' ' + n1(-rh * 0.62) + ' ' + n1(rw / 2) + ' 0C' + n1(rw / 2) + ' ' + n1(rh * 0.55) + ' ' + n1(-rw / 2) + ' ' + n1(rh * 0.55) + ' ' + n1(-rw / 2) + ' 0Z';
+        E.rep.querySelector('.op2-repb').setAttribute('d', d);
+        E.rep.querySelector('.op2-ind').setAttribute('d', molD(lac ? 'allo' : 'trp', G.phone ? 5 : 6));
+        E.rep.querySelector('.op2-ind').setAttribute('transform', 'translate(0 ' + n1(-rh * 0.62 - 6) + ')');
+        E.rep.querySelector('text').setAttribute('y', n1(rh * 0.15 + 4));
+        POL.forEach(function(p){ p.el.querySelector('.op2-polb').setAttribute('rx', G.polW / 2); p.el.querySelector('.op2-polb').setAttribute('ry', G.polH / 2); var tx = p.el.querySelector('text'); tx.innerHTML = '<tspan x="0" dy="-2">RNA</tspan><tspan x="0" dy="13">polymerase</tspan>'; });
+        // the slots each ribbon and enzyme drifts to (fixed per layout, so counts read as a set)
+        var zt = G.zoneTop, zb = G.zoneBot;
+        RIB.forEach(function(rb, i){ var cols = 5, c = i % cols, rr = Math.floor(i / cols); rb.sx = zt[0] + (zt[2] - zt[0]) * (0.08 + 0.84 * (c + (rr ? 0.5 : 0)) / (cols - 0.5 + (rr ? 0.5 : 0))) ; rb.sy = zt[1] + (zt[3] - zt[1]) * (rr ? 0.78 : 0.28); rb.x = rb.sx; rb.y = rb.sy; });
+        ENZ.forEach(function(en, i){ var cols = 5, c = i % cols, rr = Math.floor(i / cols); en.sx = zb[0] + (zb[2] - zb[0]) * (0.1 + 0.8 * (c + (rr ? 0.5 : 0)) / (cols - 0.5)); en.sy = zb[1] + (zb[3] - zb[1]) * (rr ? 0.75 : 0.25); en.x = en.sx; en.y = en.sy; });
       }
-      var ocx = (pr1 + op1) / 2, pcx = (pr0 + pr1) / 2;
-      // CAP–cAMP
-      if(!trp && s.cap) p.push(dimer(130, y - 28, 40, 13, 'op-cap') + '<path class="op-camp" d="' + hexD(114, y - 42, 5) + '"/><text class="op-tight" x="130" y="' + (y - 24) + '" text-anchor="middle">CAP</text><text class="op-note" x="106" y="' + (y - 39) + '" text-anchor="end">cAMP</text>');
-      else if(!trp) p.push('<text class="op-note" x="130" y="' + (y - 26) + '" text-anchor="middle">no CAP</text>');
-      // RNA polymerase
-      var on = x.rnap !== 'blocked', py = on ? y - 32 : y - 66;
-      p.push('<path class="op-pol' + (x.rnap === 'weak' ? ' weak' : '') + '" d="M' + (pcx - 36) + ' ' + (py + 14) + 'C' + (pcx - 44) + ' ' + (py - 6) + ' ' + (pcx - 30) + ' ' + (py - 24) + ' ' + (pcx - 8) + ' ' + (py - 22) + 'C' + (pcx + 4) + ' ' + (py - 30) + ' ' + (pcx + 30) + ' ' + (py - 26) + ' ' + (pcx + 36) + ' ' + (py - 8) + 'C' + (pcx + 42) + ' ' + (py + 4) + ' ' + (pcx + 38) + ' ' + (py + 14) + ' ' + (pcx + 30) + ' ' + (py + 16) + 'Q' + pcx + ' ' + (py + 4) + ' ' + (pcx - 30) + ' ' + (py + 17) + 'Z"/><path class="op-polsh" d="M' + (pcx - 26) + ' ' + (py - 12) + 'q10 -10 24 -10"/><text x="' + pcx + '" y="' + (py - 2) + '" text-anchor="middle">RNA pol</text>');
-      // trp: the repressor sits right of the polymerase, so the label goes to its left
-      if(!on) p.push(trp ? '<text class="op-note" x="' + (pcx - 40) + '" y="' + (y - 36) + '" text-anchor="end">blocked</text>' : '<text class="op-note" x="' + pcx + '" y="' + (y - 36) + '" text-anchor="middle">blocked</text>');
-      else if(x.rnap === 'weak') p.push('<text class="op-note" x="' + pcx + '" y="' + (y - 56) + '" text-anchor="middle">binds weakly</text>');
-      // repressor
-      var repShape = function(cx, cy, label, extra){
-        var r = dimer(cx, cy, 58, 15, 'op-rep') + '<path class="op-repsh" d="M' + (cx - 30) + ' ' + (cy - 8) + 'q8 -8 18 -7"/>' + '<text x="' + cx + '" y="' + (cy + 3) + '" text-anchor="middle">' + label + '</text>';
-        if(extra) r += '<path class="op-small" d="' + (extra === 'Trp' ? trpD(cx + 40, cy - 14) : hexD(cx + 36, cy - 16, 6) + hexD(cx + 47, cy - 10, 6)) + '"/><text class="op-note" x="' + (cx + 58) + '" y="' + (cy - 8) + '">' + extra + '</text>';
-        return r;
-      };
-      var floatX = narrow ? 60 : op1 + 40, fy = y0 + (narrow ? 42 : 46), onOp = x.rep === 'bound' || x.rep === 'super';
-      // the repressor slides between the operator and its floating spot
-      var prevOn = prevRep[ci], dxy = prevOn == null || prevOn === onOp || x.rep === 'none' ? null : onOp ? [floatX - ocx, fy - (y - 30)] : [ocx - floatX, (y - 30) - fy];
-      prevRep[ci] = x.rep === 'none' ? null : onOp;
-      var wrapRep = function(inner){ return '<g class="op-repg' + (dxy ? ' op-slide' : '') + '"' + (dxy ? ' style="--dx:' + dxy[0].toFixed(0) + 'px;--dy:' + dxy[1].toFixed(0) + 'px"' : '') + '>' + inner + '</g>'; };
-      if(onOp) p.push(wrapRep(repShape(ocx, y - 30, 'Repressor', trp ? 'Trp' : '')) + (x.rep === 'super' ? (narrow ? '<text class="op-note" x="' + op1 + '" y="' + (y + 32) + '" text-anchor="end">ignores allolactose</text>' : '<text class="op-note" x="' + (op1 + 6) + '" y="' + (y - 26) + '">super-repressor: ignores allolactose</text>') : ''));
-      else if(x.rep === 'released') p.push(wrapRep(repShape(floatX, fy, 'Repressor', 'allolactose')));
-      else if(x.rep === 'inactive') p.push(wrapRep(repShape(floatX, fy, 'Repressor', '')) + '<text class="op-note" x="' + (floatX + (narrow ? 48 : 40)) + '" y="' + (fy + 4) + '">no Trp: cannot bind</text>');
-      else if(x.rep === 'cantbind') p.push(wrapRep(repShape(floatX, fy, 'Repressor', '')) + '<text class="op-note" x="' + (floatX + (narrow ? 48 : 40)) + '" y="' + (fy + 4) + '">cannot bind Oᶜ</text>');
-      else p.push('<text class="op-note" x="' + ocx + '" y="' + (y - 26) + '" text-anchor="middle">no repressor</text>');
-      // mRNA
-      var mx0 = op1, mx1 = gx;
-      if(x.rate >= 5){
-        var d = 'M' + mx0 + ' ' + (y + 30), n = Math.floor((mx1 - mx0) / 20);
-        for(var i = 0; i < n; i++) d += ' q5 -' + (x.rate >= 50 ? 7 : 4) + ' 10 0 t10 0';
-        B.push('<path class="op-mrna' + (x.rate >= 50 ? ' hi' : '') + '" d="' + d + '"/>');
-        var bt = ''; for(var bi = mx0 + 5; bi < mx0 + n * 20; bi += 5) bt += 'M' + bi + ' ' + (y + 30) + 'v-5';
-        B.push('<path class="op-bases" d="' + bt + '"/>');
-        // ribbons peeling off: how many and how often from the model's rate
-        var nr = x.rate >= 50 ? 4 : 1, dur = x.rate >= 50 ? 2.4 : 4.8;
-        for(var j = 0; j < nr; j++) B.push('<path class="op-ribbon" style="animation-duration:' + dur + 's;animation-delay:-' + (j * dur / nr).toFixed(2) + 's" d="M' + (mx0 + 6) + ' ' + (y + 26) + ' q8 -6 16 0 t16 0 t16 0 t16 0"/>');
-      } else B.push('<line class="op-mrna trickle" x1="' + mx0 + '" y1="' + (y + 30) + '" x2="' + (mx0 + 40) + '" y2="' + (y + 30) + '"/>');
-      B.push('<text class="op-note" x="' + mx0 + '" y="' + (y + 52) + '">mRNA (' + lvl(x.rate) + ')' + (trp ? '' : k.Z === '-' ? ', no working enzyme' : '') + '</text>');
-      if(narrow) return p.join('') + '<g transform="translate(' + (10 - op1) + ' ' + NARROW_DY + ')">' + B.join('') + '</g>';
-      return p.join('') + B.join('');
-    }
-    /* Ribosomes read the mRNA into protein: the enzyme band under the DNA
-       (tool review 2026-11). One drawn cluster = 10 units at steady state.
-       lacZ⁻ copies make the protein, but it does not work: drawn gray and
-       dashed. beta-galactosidase is a tetramer, so each is four subunits. */
-    var ENZ_H = 70;
-    function enzCluster(cx, cy, bad){
-      var r = 6.2, o = 5.4, d = [[-o, -o], [o, -o], [-o, o], [o, o]];
-      return '<g class="op-enz' + (bad ? ' bad' : '') + '">' + d.map(function(p){ return '<circle cx="' + (cx + p[0]).toFixed(1) + '" cy="' + (cy + p[1]).toFixed(1) + '" r="' + r + '"/>'; }).join('') + '</g>';
-    }
-    function enzBand(s, c, y0, W){
-      var trp = c.mode === 'trp', good = Math.min(10, Math.round(s.e / 10)), bad = 0;
-      if(!trp) s.copies.forEach(function(x, i){ if(c.copies[i].Z === '-') bad += Math.round(x.rate / 10); });
-      bad = Math.min(10 - good, bad);
-      var name = trp ? 'Enzymes that build tryptophan' : 'β-galactosidase', out = '<line class="op-sep" x1="16" x2="' + (W - 16) + '" y1="' + (y0 + 4) + '" y2="' + (y0 + 4) + '"/>';
-      out += '<text class="op-ttl" x="16" y="' + (y0 + 24) + '">' + name + (W < 400 ? '' : ', made from the mRNA') + '</text>';
-      var x = 30, y = y0 + 48, step = W < 400 ? 28 : 34;
-      for(var i = 0; i < good; i++){ out += enzCluster(x, y, false); x += step; }
-      for(var j = 0; j < bad; j++){ out += enzCluster(x, y, true); x += step; }
-      var note = good + bad === 0 ? (s.e > 0 ? 'almost none (a few molecules)' : 'none') : bad && !good ? 'made, but not working (lacZ⁻)' : bad ? 'gray: made, but not working (lacZ⁻)' : 'each = 10';
-      out += W < 400 && good + bad > 6 ? '<text class="op-note" x="18" y="' + (y + 30) + '">' + note + '</text>' : '<text class="op-note" x="' + (good + bad ? x + 4 : 18) + '" y="' + (y + 4) + '">' + note + '</text>';
-      return out;
-    }
-    function figure(s, c){
-      var rh = rowH(), narrow = rh !== 180, W = narrow ? NARROW_W : 600, h = rh * c.copies.length + 6 + ENZ_H + (narrow ? 22 : 0), svg = '';
-      c.copies.forEach(function(k, i){ svg += rowSvg(s, c, i, i * rh); });
-      svg += enzBand(s, c, rh * c.copies.length, W);
-      var desc = 'Diagram of the ' + (c.mode === 'trp' ? 'trp' : 'lac') + ' operon, ' + genoText() + ', in ' + mediumText(c) + '. ' +
-        s.copies.map(function(x, i){ return (c.copies.length > 1 ? COPY_NAMES[i] + ': ' : '') + 'repressor ' + repWords(x.rep, c) + '; ' + (c.mode === 'lac' ? (x.cap ? 'CAP–cAMP bound; ' : 'no CAP bound; ') : '') + 'RNA polymerase ' + polWords(x.rnap) + '; mRNA ' + F(x.rate, 0) + ' (' + lvl(x.rate) + ')'; }).join('. ') + '.';
-      card.querySelector('.op-stagefig').innerHTML = '<svg class="op-fig' + (narrow ? ' op-narrow' : '') + '" viewBox="0 0 ' + W + ' ' + h + '" role="group" aria-label="' + esc(desc) + '"><rect class="op-cellbg" x="1" y="1" width="' + (W - 2) + '" height="' + (h - 2) + '" rx="22"/>' + svg + '</svg>';
-      tray();
-    }
-
-    /* -------------------------------------------------------- update */
-    function course(){ return O.course(P, cond(startOf()), cond()); }
-    function run(all){
-      var media = all ? starts() : [null];
-      media.forEach(function(m){
-        var c = cond(m), s = O.state(P, c);
-        runs.push({ n: runs.length + 1, mode: st.mode, geno: genoText(), medium: mediumText(c), rep: s.copies.map(function(x){ return repWords(x.rep, c); }).join(' / '), m: s.m, e: s.e });
-      });
-      T.event('apbio-sim-run', { tool: SLUG, n: media.length });
-      var last = runs[runs.length - 1];
-      card.querySelector('.bt-runnote').textContent = all ? 'Ran ' + media.length + ' media for ' + genoText() + '. They are in the data table of runs.'
-        : 'Trial ' + last.n + ', ' + last.geno + ' in ' + last.medium + ': mRNA ' + F(last.m, 0) + ', enzyme ' + F(last.e, 0) + ' at steady state.';
-      update(true);
-    }
-    // Redraw the figure when the phone turns (one line or two).
-    var wasNarrow = null;
-    window.addEventListener('resize', function(){ var n = narrowFig(); if(wasNarrow !== null && n !== wasNarrow){ wasNarrow = n; figure(O.state(P, cond()), cond()); } else wasNarrow = n; });
-    function update(now){
-      var c = cond(), s = O.state(P, c), co = course(), a = O.at(co, st.readT), trp = isTrp(), enzName = trp ? 'Trp enzymes' : 'β-galactosidase';
-      figure(s, c);
-      var spec, key;
-      if(st.view === 'time'){
-        var top = Math.max.apply(null, co.points.map(function(q){ return Math.max(q.m, q.e); }));
-        var ymax = Math.max(100, T.niceMax(top * 1.05));
-        spec = { title: 'Graph of ' + (trp ? 'trp' : 'lac') + ' mRNA (solid line) and ' + enzName + ' (dashed line) from ' + P.tStart + ' to ' + P.tEnd + ' min, ' + genoText() + ', moved from ' + mediumText(cond(startOf())) + ' to ' + mediumText(c) + ' at 0 min. At ' + st.readT + ' min, marked by a vertical line: mRNA ' + F(a.m, 1) + ', enzyme ' + F(a.e, 1) + '. The data table below lists the values.',
-          x: { label: 'Time after the change', unit: 'min', min: P.tStart, max: P.tEnd, step: 15 }, y: { label: 'Level', unit: 'relative', min: 0, max: ymax, step: T.niceStep(ymax, 5) },
-          curves: [{ points: co.points.map(function(q){ return [q.t, q.m]; }), cls: 's1' }, { points: co.points.map(function(q){ return [q.t, q.e]; }), cls: 's2', dashed: true }], vline: { x: st.readT } };
-        key = 'Solid line: mRNA. Dashed line: ' + enzName + ' (working enzyme). Vertical line: the time you read.';
-      } else {
-        var ss = starts().map(function(m){ return { m: m, s: O.state(P, cond(m)) }; });
-        var top2 = Math.max.apply(null, ss.map(function(q){ return Math.max(q.s.m, q.s.e); }));
-        var ymax2 = Math.max(100, T.niceMax(top2 * 1.05));
-        spec = { title: 'Bar graph of steady-state mRNA in every medium, ' + genoText() + ', with ' + enzName + ' as square points: ' + ss.map(function(q){ return q.m.label + ', mRNA ' + F(q.s.m, 0) + ' and enzyme ' + F(q.s.e, 0); }).join('; ') + '.',
-          x: { label: 'Medium', unit: '', categories: ss.map(function(q){ return q.m.short; }) },
-          y: { label: 'Steady-state level', unit: 'relative', min: 0, max: ymax2, step: T.niceStep(ymax2, 5) },
-          bars: ss.map(function(q){ return { name: q.m.label, value: q.s.m, cls: 's1' }; }),
-          points: ss.map(function(q, i){ return { x: i, y: q.s.e, cls: 's2', square: true }; }) };
-        key = 'Bars: mRNA. Squares: ' + enzName + ' (working enzyme). Each medium kept until the levels stop changing.';
+      /* the gauge: a key of what is drawn and a bar of each count (ten steps, one per drawn ribbon or enzyme) */
+      function gaugeStatic(){
+        var lac = isLac(), x = G.x0 + 22, y = G.y1 - (G.phone ? 56 : 48), fs = G.phone ? 11.5 : 12.5;
+        var en = lac ? 'β-galactosidase' : 'trp enzymes', w1 = tw('mRNA', fs, 800), w2 = tw(en, fs, 800), lw = Math.max(w1, w2) + 30, bw = G.phone ? 110 : 150;
+        G.gauge = { x: x, y: y, lw: lw, bw: bw };
+        PT.gGauge.innerHTML = '<rect class="op2-gbg" x="' + n1(x - 10) + '" y="' + n1(y - 16) + '" width="' + n1(lw + bw + 26) + '" height="' + (G.phone ? 52 : 50) + '" rx="10"/>' +
+          '<path class="op2-rib is-key" d="M' + n1(x) + ' ' + n1(y - 4) + 'q4 -5 8 0t8 0"/><text class="op2-glab" x="' + n1(x + 22) + '" y="' + n1(y) + '" style="font-size:' + fs + 'px">mRNA</text>' +
+          '<g class="op2-enz is-key' + (lac ? '' : ' is-trp') + '" transform="translate(' + n1(x + 8) + ' ' + n1(y + 18) + ') scale(.62)"><circle r="5.2" cx="-4" cy="-4"/><circle r="5.2" cx="4" cy="-4"/><circle r="5.2" cx="-4" cy="4"/><circle r="5.2" cx="4" cy="4"/></g><text class="op2-glab" x="' + n1(x + 22) + '" y="' + n1(y + 23) + '" style="font-size:' + fs + 'px">' + en + '</text>' +
+          '<rect class="op2-gtrack" x="' + n1(x + lw) + '" y="' + n1(y - 9) + '" width="' + bw + '" height="9" rx="4.5"/><rect class="op2-gbar is-m" x="' + n1(x + lw) + '" y="' + n1(y - 9) + '" width="0" height="9" rx="4.5"/>' +
+          '<rect class="op2-gtrack" x="' + n1(x + lw) + '" y="' + n1(y + 14) + '" width="' + bw + '" height="9" rx="4.5"/><rect class="op2-gbar is-e" x="' + n1(x + lw) + '" y="' + n1(y + 14) + '" width="0" height="9" rx="4.5"/>';
       }
-      card.querySelector('.bt-plotwrap').innerHTML = T.plot(spec);
-      card.querySelector('.op-key').textContent = key;
-      var per = function(f){ return s.copies.map(function(x, i){ return (s.copies.length > 1 ? (i ? 'F′: ' : 'Chr.: ') : '') + f(x); }).join('; '); };
-      var rows = [['Repressor', per(function(x){ return repWords(x.rep, c); })]];
-      if(!trp) rows.push(['CAP–cAMP', s.cap ? 'bound (glucose absent, cAMP high)' : 'not bound (glucose present, cAMP low)']);
-      rows.push(['RNA polymerase', per(function(x){ return polWords(x.rnap); })], ['mRNA at ' + st.readT + ' min', F(a.m, 1)], [enzName + ' at ' + st.readT + ' min', F(a.e, 1)], ['Steady state (mRNA / enzyme)', F(s.m, 0) + ' / ' + F(s.e, 0)]);
-      card.querySelector('.bt-readout').innerHTML = rows.map(function(x){ return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('');
-      card.querySelector('.op-explain ol').innerHTML = explain(s, c).map(function(t){ return '<li>' + t + '</li>'; }).join('');
-      say((trp ? 'trp' : 'lac') + ' operon, ' + genoText() + ', ' + mediumText(c) + ': repressor ' + per(function(x){ return repWords(x.rep, c); }) + '; RNA polymerase ' + per(function(x){ return polWords(x.rnap); }) +
-        '. At ' + st.readT + ' min after the change from ' + mediumText(cond(startOf())) + ': mRNA ' + F(a.m, 1) + ', enzyme ' + F(a.e, 1) + ' (steady state ' + F(s.m, 0) + ' and ' + F(s.e, 0) + ').', now);
-      var trows = co.points.filter(function(q){ return q.t % 5 === 0 || q.t === 2; }).map(function(q){ return [String(q.t), F(q.m, 1), F(q.e, 1)]; });
-      card.querySelector('.bt-tables').innerHTML =
-        (runs.length ? T.dataTable(['Trial', 'Operon', 'Genes', 'Medium', 'Repressor', 'mRNA (relative)', 'Enzyme (relative)'], runs.map(function(r){
-          return [String(r.n), r.mode === 'trp' ? 'trp' : r.mode === 'mero' ? 'lac, two copies' : 'lac', esc(r.geno), esc(r.medium), esc(r.rep), F(r.m, 0), F(r.e, 0)];
-        }), 'Your runs at steady state (' + runs.length + ')') : '<p class="bt-small">No runs yet. Use Run one trial or Run every medium.</p>') +
-        T.dataTable(['Time (min)', 'mRNA (relative)', enzName + ' (relative)'], trows, 'Time course: ' + esc(genoText()) + ', ' + esc(mediumText(cond(startOf()))) + ' to ' + esc(mediumText(c)) + ' at 0 min');
-    }
-    /* ------------------------------------- tray, taps and drags */
-    var prevRep = [], qmode = 'explore';
-    var trayEl = card.querySelector('.op-tray'), figEl = card.querySelector('.op-stagefig');
-    function geneTapLabel(g, k){
-      var defs = isTrp() ? data.trpGenes : data.lacGenes, def = defs.filter(function(x){ return x.id === g; })[0];
-      var cur = def.options.filter(function(o){ return o.value === k[g]; })[0];
-      return def.label + ': ' + cur.label + '. Tap to change.';
-    }
-    function cycleGene(g, ci){
-      var defs = isTrp() ? data.trpGenes : data.lacGenes, def = defs.filter(function(x){ return x.id === g; })[0], k = copies()[ci];
-      var i = def.options.map(function(o){ return o.value; }).indexOf(k[g]);
-      k[g] = def.options[(i + 1) % def.options.length].value;
-      controls(); update(true);
-      card.querySelector('.bt-runnote').textContent = (copies().length > 1 ? COPY_NAMES[ci] + ': ' : '') + def.options[(i + 1) % def.options.length].label + '.';
-      var again = figEl.querySelector('[data-gene="' + g + '"][data-ci="' + ci + '"]'); if(again) again.focus();
-    }
-    figEl.addEventListener('click', function(e){ var g = e.target.closest && e.target.closest('.op-tapg'); if(g) cycleGene(g.getAttribute('data-gene'), +g.getAttribute('data-ci')); });
-    figEl.addEventListener('keydown', function(e){ var g = e.target.closest && e.target.closest('.op-tapg'); if(g && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); cycleGene(g.getAttribute('data-gene'), +g.getAttribute('data-ci')); } });
-    function chips(){ return isTrp() ? [['trp', 'Tryptophan', 'Trp']] : [['lactose', 'Lactose', 'Lac'], ['glucose', 'Glucose', 'Glc']]; }
-    function tray(){
-      if(qmode === 'quiz'){ trayEl.hidden = true; return; }
-      trayEl.hidden = false;
-      trayEl.innerHTML = '<span class="op-tray-h">Medium:</span>' + chips().map(function(c){ return '<button type="button" class="op-chip' + (st[c[0]] ? ' in' : '') + '" data-chip="' + c[0] + '" aria-pressed="' + !!st[c[0]] + '"><span class="op-mol" aria-hidden="true">' + c[2] + '</span>' + c[1] + (st[c[0]] ? ' ✓' : '') + '</button>'; }).join('');
-    }
-    function setChip(k, on){
-      if(!!st[k] === on) return;
-      st[k] = on; controls(); update(true);
-      var c = chips().filter(function(x){ return x[0] === k; })[0];
-      card.querySelector('.bt-runnote').textContent = c[1] + (on ? ' added' : ' removed') + '. ' + card.querySelector('.op-explain li').textContent;
-    }
-    var drag = null;
-    trayEl.addEventListener('pointerdown', function(e){
-      var b = e.target.closest('.op-chip'); if(!b) return;
-      drag = { k: b.getAttribute('data-chip'), x: e.clientX, y: e.clientY, moved: false, ghost: null, b: b };
-    });
-    window.addEventListener('pointermove', function(e){
-      if(!drag) return;
-      if(!drag.moved && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 8) return;
-      if(!drag.moved){ drag.moved = true; drag.ghost = drag.b.cloneNode(true); drag.ghost.className += ' op-ghost'; document.body.appendChild(drag.ghost); try{ drag.b.releasePointerCapture(e.pointerId); }catch(er){} }
-      drag.ghost.style.left = (e.clientX - 40) + 'px'; drag.ghost.style.top = (e.clientY - 22) + 'px';
-      var r = figEl.getBoundingClientRect(), over = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
-      figEl.classList.toggle('op-dropok', over);
-      e.preventDefault();
-    }, { passive: false });
-    window.addEventListener('pointerup', function(e){
-      if(!drag) return;
-      var d = drag; drag = null;
-      figEl.classList.remove('op-dropok');
-      if(d.ghost) d.ghost.remove();
-      if(!d.moved){ setChip(d.k, !st[d.k]); return; }
-      var r = figEl.getBoundingClientRect(), over = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
-      setChip(d.k, over);
-    });
-    trayEl.addEventListener('click', function(e){ var b = e.target.closest('.op-chip'); if(b && e.detail === 0) setChip(b.getAttribute('data-chip'), !st[b.getAttribute('data-chip')]); });
 
-    /* -------------------------------------- which mutant is this? */
-    var quizBox = card.querySelector('.op-chal'), qN = 0, qSeed = 1 + Math.floor(Math.random() * 99999), saveCopies = null;
-    var LAC_STRAINS = [['wt', 'Wild type', { I: '+', O: '+', Z: '+' }], ['lacI-', 'lacI⁻ (no working repressor)', { I: '-', O: '+', Z: '+' }], ['lacIs', 'lacIˢ (super-repressor)', { I: 's', O: '+', Z: '+' }], ['Oc', 'Oᶜ (operator cannot bind repressor)', { I: '+', O: 'c', Z: '+' }], ['lacZ-', 'lacZ⁻ (no working β-galactosidase)', { I: '+', O: '+', Z: '-' }]];
-    var TRP_STRAINS = [['trp-wt', 'Wild type', { R: '+', O: '+' }], ['trpR-', 'trpR⁻ (no repressor)', { R: '-', O: '+' }], ['trp-Oc', 'Oᶜ (operator cannot bind repressor)', { R: '+', O: 'c' }]];
-    function newQuiz(){
-      if(st.mode === 'mero'){ card.querySelector('#op-mode-lac').click(); return; }
-      var g = M.rng(qSeed + 7919 * qN), list = isTrp() ? TRP_STRAINS : LAC_STRAINS, pick = list[(qN + g.int(0, list.length - 1)) % list.length]; qN++;
-      var media = starts(), enzName = isTrp() ? 'trp mRNA' : 'β-galactosidase';
-      var vals = media.map(function(m){ var c = cond(m); c.copies = [pick[2]]; var s = O.state(P, c); return isTrp() ? { m: s.m, e: s.m } : { m: s.m, e: s.e }; });
-      var tbl = T.dataTable(['Medium', 'mRNA (relative)', enzName + ' (relative)'], media.map(function(m, i){ return [esc(m.label), F(vals[i].m, 0), F(vals[i].e, 0)]; }), 'Strain X at steady state (wild type fully on = 100)');
-      if(isTrp()) tbl = T.dataTable(['Medium', 'trp mRNA (relative)'], media.map(function(m, i){ return [esc(m.label), F(vals[i].m, 0)]; }), 'Strain X at steady state (wild type fully on = 100)');
-      var id = 'opq' + qN;
-      quizBox.innerHTML = '<p class="os-chal-q" tabindex="-1"><b>Strain X (' + qN + ').</b> Each medium was kept until the levels stopped changing. Which strain is it?</p>' + tbl +
-        '<fieldset class="os-ask"><legend>Strain X is…</legend>' + list.map(function(x, i){ return '<div class="bt-radio"><input type="radio" name="' + id + '" id="' + id + i + '" value="' + x[0] + '"><label for="' + id + i + '">' + esc(x[1]) + '</label></div>'; }).join('') + '</fieldset>' +
-        '<div class="bt-actions"><button type="button" class="btn-press sm op-qcheck">Check</button></div><div class="os-chal-fb" role="status" aria-live="polite"></div>';
-      quizFig(pick, media, vals);
-      // the operon figure is hidden until the answer; strain X's output in every medium shows instead
-      quizBox.querySelector('.op-qcheck').addEventListener('click', function(){
-        var a = quizBox.querySelector('input:checked'), fb = quizBox.querySelector('.os-chal-fb');
-        if(!a){ fb.textContent = 'Pick a strain first.'; return; }
-        quizBox.querySelectorAll('input,button').forEach(function(x){ x.disabled = true; });
-        var ok = a.value === pick[0];
-        var why = { wt: 'Normal control: on only with lactose; high only without glucose (CAP). The tiny level with no lactose is the leak past the repressor.',
-          'lacI-': 'On even with no lactose: there is no repressor to block RNA polymerase. Glucose still lowers it (CAP still matters).',
-          lacIs: 'Never on, even in lactose: the super-repressor cannot bind allolactose, so it never leaves the operator.',
-          Oc: 'On even with no lactose, like lacI⁻: the repressor is made but cannot grip the changed operator. Only a merodiploid (going further) tells Oᶜ from lacI⁻ (cis against trans).',
-          'lacZ-': 'mRNA is made normally (switching works), but no working β-galactosidase: the mutation is in the enzyme gene, not the switch.',
-          'trp-wt': 'Normal: tryptophan binds the repressor as a corepressor, so it binds the operator and the operon goes off.',
-          'trpR-': 'On even with tryptophan: no repressor, so nothing can block RNA polymerase.',
-          'trp-Oc': 'On even with tryptophan: the repressor–tryptophan complex cannot bind the changed operator.' }[pick[0]];
-        if(pick[0] === 'lacI-' || pick[0] === 'Oc') ok = a.value === 'lacI-' || a.value === 'Oc';
-        if(pick[0] === 'trpR-' || pick[0] === 'trp-Oc') ok = a.value === 'trpR-' || a.value === 'trp-Oc';
-        fb.innerHTML = '<p><span class="bio-mark ' + (ok ? 'ok">Right' : 'no">Not quite') + '</span> It is ' + esc(pick[1]) + '. ' + esc(why) + (pick[0] === 'lacI-' || pick[0] === 'Oc' ? ' (lacI⁻ and Oᶜ both count here: these levels cannot tell them apart.)' : pick[0] === 'trpR-' || pick[0] === 'trp-Oc' ? ' (trpR⁻ and Oᶜ both count here: these levels cannot tell them apart.)' : '') + '</p><p class="bt-small">The figure now shows strain X: tap the chips to see it in each medium.</p><div class="bt-actions"><button type="button" class="btn-press sm os-next">Next strain</button>' + T.report(SLUG + ':mutant-' + pick[0]) + '</div>';
-        copies()[0] = Object.assign({}, pick[2]); qmodeShow(true);
-        fb.querySelector('.os-next').addEventListener('click', function(){ qmodeShow(false); newQuiz(); quizBox.querySelector('.os-chal-q').focus(); });
-        T.record(SLUG, [{ id: SLUG + ':mutant-' + pick[0] + ':a', correct: ok, topic: data.topic, level: 'analyze', diff: 2, group: 'mutant' }]);
-      });
-      copies()[0] = Object.assign({}, isTrp() ? WT_TRP : WT_LAC); qmodeShow(false);
-    }
-    function qmodeShow(reveal){ qmode = reveal ? 'reveal' : 'quiz'; figEl.hidden = !reveal; qfigEl.hidden = reveal; controls(); update(true); if(reveal) tray(); }
-    /* Strain X on the stage (tool review 2026-11: the stage was blank). One
-       cell per medium: the sugars (or tryptophan) around it, the operon with
-       its switch parts hidden behind "?", and what the cell makes there:
-       mRNA ribbons and enzyme clusters (each = 10). The table in the panel
-       holds the same numbers. */
-    var qfigEl = card.querySelector('.op-quizfig');
-    function qmol(kind, x, y){
-      if(kind === 'trp') return '<path class="op-small" d="' + trpD(x, y) + '"/>';
-      if(kind === 'lactose') return '<path class="op-small lac" d="' + hexD(x - 6, y, 6.5) + hexD(x + 6, y + 5, 6.5) + '"/>';
-      return '<path class="op-small glc" d="' + hexD(x, y, 7) + '"/>';
-    }
-    // Phone: one compact row per medium, so all of them fit the short quiz stage.
-    function quizFigPhone(media, vals){
-      var trp = isTrp(), RH = 48, W = 360, H = 4 + media.length * RH, o = '';
-      media.forEach(function(m, i){
-        var v = vals[i], y = 2 + i * RH;
-        o += '<text class="op-ttl" x="4" y="' + (y + 20) + '">' + esc(m.short) + '</text>';
-        o += '<text class="op-note" x="4" y="' + (y + 38) + '">mRNA ' + F(v.m, 0) + (trp ? '' : ' · enz ' + F(v.e, 0)) + '</text>';
-        o += '<rect class="op-cellwall" x="136" y="' + (y + 4) + '" width="222" height="' + (RH - 8) + '" rx="20"/>';
-        var nm = v.m >= 50 ? 3 : v.m >= 5 ? 1 : 0;
-        for(var r = 0; r < nm; r++) o += '<path class="op-mrna' + (v.m >= 50 ? ' hi' : '') + '" d="M' + (146 + r * 3) + ' ' + (y + 17 + r * 7) + ' q4 -4 8 0 t8 0 t8 0 t8 0"/>';
-        if(!nm) o += '<line class="op-mrna trickle" x1="146" y1="' + (y + 24) + '" x2="172" y2="' + (y + 24) + '"/>';
-        var ne = Math.min(10, Math.round(v.e / 10));
-        for(var e = 0; e < ne; e++){
-          var cx = 192 + e * 16, cy = y + 24;
-          o += '<g class="op-enz">' + [[-3.3, -3.3], [3.3, -3.3], [-3.3, 3.3], [3.3, 3.3]].map(function(d){ return '<circle cx="' + (cx + d[0]) + '" cy="' + (cy + d[1]) + '" r="3.8"/>'; }).join('') + '</g>';
+      /* ---- one frame: every moving part from the state at the clock's minute (and real time for the motion) */
+      var V = { ribOn: [], enzOn: [], molOn: [], repX: null, repY: null, capX: null, capY: null, polT: 0, nextPol: 0, lastTs: 0 }, raf = 0;
+      function target(){
+        var ts = TS(), lac = isLac(), t = ts.t, f = ts.fn ? ease(t / 1.5) : 1;
+        var med = f >= 0.5 || !ts.before ? ts.med : ts.before.med, g = f >= 0.5 || !ts.before ? ts.g : ts.before.g;
+        var s = stateOf(S.tab, med, g), k = s.copies[0], lv = levels();
+        return { s: s, k: k, f: f, lv: lv, med: ts.med, g: ts.g, nr: clamp(Math.round(lv.m / 10), 0, NR), ne: clamp(Math.round(lv.e / 10), 0, NE) };
+      }
+      function spot(name, tg){
+        var o = G.seg.O, p = G.seg.P, y = G.dnaY, lac = isLac();
+        if(name === 'repOn') return [o.x + o.w / 2, y - G.r - G.repH * 0.36];
+        if(name === 'repOff') return [o.x + o.w / 2 + (G.phone ? -o.w * 0.2 : -10), y - (G.phone ? 96 : 118)];
+        if(name === 'repNear') return [o.x + o.w / 2 + (G.phone ? 16 : 24), y - G.r - G.repH * 0.36 - (G.phone ? 44 : 60)];
+        if(name === 'capOn') return [(lac && G.seg.cap.w ? G.seg.cap.x + G.seg.cap.w / 2 : p.x + 10), y - G.r - 12];
+        if(name === 'capOff') return [(lac && G.seg.cap.w ? G.seg.cap.x : p.x) - (G.phone ? 4 : 30), y - (G.phone ? 70 : 92)];
+        return [0, 0];
+      }
+      function frame(ts0){
+        raf = 0;
+        if(!G || S.mode !== 'explore' || stage.hidden) return;
+        var dt = V.lastTs ? Math.min(0.1, (ts0 - V.lastTs) / 1000) : 0; V.lastTs = ts0;
+        var rm = K.reduced(), tg = target(), lac = isLac(), ts = TS(), k = tg.k, s = tg.s;
+        var sp = rm ? 1 : Math.min(1, dt * 5);
+        // the repressor: on the operator, off (pulled off, or inactive), or near it but unable to bind (Oᶜ)
+        var hasRep = lac ? tg.g.I !== '-' : tg.g.R !== '-';
+        var repSpot = k.rep === 'bound' || k.rep === 'super' ? spot('repOn') : k.rep === 'cantbind' ? spot('repNear') : spot('repOff');
+        if(V.repX == null || rm){ V.repX = repSpot[0]; V.repY = repSpot[1]; }
+        V.repX = lerp(V.repX, repSpot[0], sp); V.repY = lerp(V.repY, repSpot[1], sp);
+        var bob = 0;
+        E.rep.setAttribute('transform', 'translate(' + n1(V.repX) + ' ' + n1(V.repY + bob) + ')');
+        E.rep.style.display = hasRep ? '' : 'none';
+        var indOn = lac ? (k.rep === 'released') : !!tg.med.trp && k.rep !== 'none';
+        if(!E.ind) E.ind = E.rep.querySelector('.op2-ind'); E.ind.style.opacity = indOn ? '1' : '0';
+        E.rep.classList.toggle('is-super', lac && tg.g.I === 's');
+        // CAP with cAMP: on its site with no glucose, drifting off with glucose
+        if(lac){
+          var cs = s.cap ? spot('capOn') : spot('capOff');
+          if(V.capX == null || rm){ V.capX = cs[0]; V.capY = cs[1]; }
+          V.capX = lerp(V.capX, cs[0], sp); V.capY = lerp(V.capY, cs[1], sp);
+          E.cap.setAttribute('transform', 'translate(' + n1(V.capX) + ' ' + n1(V.capY + 0) + ')');
+          if(!E.camp) E.camp = [].slice.call(E.cap.querySelectorAll('.op2-camp')); E.camp.forEach(function(c){ c.style.opacity = s.cap ? '1' : '0'; });
         }
-        if(!ne) o += '<text class="op-note" x="192" y="' + (y + 28) + '">' + (v.e > 0 ? 'almost no enzyme' : 'no working enzyme') + '</text>';
-      });
-      return '<svg class="op-fig op-qpanel op-qphone" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc('Strain X: ' + media.map(function(m, i){ return m.label + ', mRNA ' + F(vals[i].m, 0) + (trp ? '' : ' and working β-galactosidase ' + F(vals[i].e, 0)); }).join('; ') + '.') + '">' + o + '</svg>';
-    }
-    function quizFig(pick, media, vals){
-      if(phoneFig()){
-        qfigEl.innerHTML = '<p class="op-qhead"><b>Strain X</b>, switch parts hidden. Wavy lines: mRNA; clusters: enzyme, each = 10.</p>' + quizFigPhone(media, vals);
-        return;
+        // RNA polymerase: one sits on the promoter; while the operator is free, they run along the genes at the rate
+        var free = !(k.rep === 'bound' || k.rep === 'super'), rate = k.rate, interval = rate >= 50 ? 1.1 : rate >= 5 ? 4.2 : 0;
+        var yP = G.dnaY - G.r - G.polH / 2 + 4, x0p = G.start, x1p = G.end - G.polW * 0.3, runT = G.phone ? 2.4 : 3.2;
+        if(rm) { interval = 0; }
+        V.polT += dt;
+        POL.forEach(function(p, i){
+          if(p.run >= 0){ p.run += dt / runT; if(p.run >= 1){ p.run = -1; arrive(); } }
+        });
+        if(free && interval && V.polT >= V.nextPol){ var idle = POL.filter(function(p){ return p.run < 0; })[0]; if(idle){ idle.run = 0; } V.nextPol = V.polT + interval; }
+        var docked = !free || (rate >= 5 && !rm) || (rm && free && rate >= 5);
+        var runs = POL.filter(function(q){ return q.run >= 0 && q.run < 0.92; }).sort(function(a, b){ return a.run - b.run; });
+        var nearS = POL.some(function(q){ return q.run >= 0 && (q.run * (x1p - x0p)) < G.polW * 1.05; });
+        var labelled = docked && !nearS ? POL[0] : runs[0] || null;
+        POL.forEach(function(p, i){
+          var near = POL.some(function(q){ return q.run >= 0 && (q.run * (x1p - x0p)) < G.polW * 1.05; });
+          var on = p.run >= 0, x = on ? lerp(x0p, x1p, p.run) : x0p, op = on ? (p.run > 0.92 ? (1 - p.run) / 0.08 : 1) : (i === 0 && docked && !near ? 1 : 0);
+          if(!on && i === 0 && (free && rate < 5)) op = 0;
+          p.el.setAttribute('transform', 'translate(' + n1(x) + ' ' + n1(yP) + ')');
+          p.el.style.opacity = n1(op);
+          var na = p.na || (p.na = p.el.querySelector('.op2-nasc'));
+          if(on){ var len = Math.min(x - x0p, G.phone ? 70 : 110), dd = 'M' + n1(-G.polW * 0.2) + ' ' + n1(-G.polH * 0.2); for(var j = 1; j <= Math.max(1, Math.floor(len / 10)); j++) dd += 'L' + n1(-G.polW * 0.2 - j * 10) + ' ' + n1(-G.polH * 0.2 - 12 - Math.sin(j * 0.9 + ts0 / 300) * 5 - Math.min(j * 1.2, 14)); na.setAttribute('d', dd); na.style.display = ''; }
+          else na.style.display = 'none';
+          (p.tx || (p.tx = p.el.querySelector('text'))).style.display = (p === labelled) ? '' : 'none';
+        });
+        // mRNA ribbons and enzymes: exactly the counts the time course gives at this minute, each fading in or out
+        RIB.forEach(function(rb, i){
+          var want = i < tg.nr ? 1 : 0; rb.on = rm ? want : clamp(rb.on + (want ? 1 : -1) * dt * 3.5, 0, 1);
+          if(rb.on <= 0.01){ if(rb.vis !== false){ rb.el.style.display = 'none'; rb.vis = false; rb.k = null; } return; } rb.vis = true;
+          var wob = 0;
+          var x = rb.sx, y = rb.sy + wob, d = 'M' + n1(x - 22) + ' ' + n1(y);
+          for(var j = 1; j <= 4; j++) d += 'q5.5 ' + (j % 2 ? -8 : 8) + ' 11 0';
+          var key0 = d + n1(rb.on); if(rb.k !== key0){ rb.el.setAttribute('d', d); rb.el.style.opacity = n1(rb.on); rb.el.style.display = ''; rb.k = key0; }
+        });
+        ENZ.forEach(function(en, i){
+          var want = i < tg.ne ? 1 : 0; en.on = rm ? want : clamp(en.on + (want ? 1 : -1) * dt * 3, 0, 1);
+          if(en.on <= 0.01){ if(en.vis !== false){ en.el.style.display = 'none'; en.vis = false; en.k = null; } return; } en.vis = true;
+          var wob = 0;
+          var tr = 'translate(' + n1(en.sx) + ' ' + n1(en.sy + wob) + ') scale(' + n1(0.5 + 0.5 * en.on) + ')'; if(en.k !== tr + en.on){ en.el.setAttribute('transform', tr); en.el.style.opacity = n1(en.on); en.el.style.display = ''; en.k = tr + en.on; }
+        });
+        // the medium's molecules
+        var mols = { lac: !!tg.med.lactose, glu: !!tg.med.glucose, trp: !!tg.med.trp };
+        MOL.forEach(function(m){
+          var want = mols[m.kind] ? 1 : 0; m.on = rm ? want : clamp(m.on + (want ? 1 : -1) * dt * 2.2, 0, 1);
+          if(m.on <= 0.01){ if(m.vis !== false){ m.el.style.display = 'none'; m.vis = false; m.k = null; } return; } m.vis = true;
+          var jx = G.jars[m.kind === 'lac' ? 'lactose' : m.kind === 'glu' ? 'glucose' : 'trp'], kinds = lac ? 2 : 1, idx = m.i + (m.kind === 'glu' ? 0.5 : 0);
+          var span = G.span;
+          var x = (G.phone ? 70 : 100) + span * ((idx * 0.37 + (m.kind === 'glu' ? 0.18 : 0)) % 1), y = G.band * (0.32 + 0.5 * ((idx * 0.61 + 0.2) % 1));
+          var fromX = jx ? jx.x + jx.w / 2 : x, fromY = jx ? jx.y + jx.h / 2 : y, e = ease(m.on);
+          var px = lerp(fromX, x, e), py = lerp(fromY, y, e);
+          var trm = 'translate(' + n1(px) + ' ' + n1(py) + ')'; if(m.k !== trm + m.on){ m.el.setAttribute('transform', trm); m.el.style.opacity = n1(m.on); m.el.style.display = ''; m.k = trm + m.on; }
+        });
+        // the gauge: the drawn counts
+        var gm = RIB.filter(function(rb){ return rb.on > 0.5; }).length, ge = ENZ.filter(function(en){ return en.on > 0.5; }).length;
+        if(!G.gm){ G.gm = PT.gGauge.querySelector('.is-m'); G.ge = PT.gGauge.querySelector('.is-e'); }
+        var wm0 = n1(G.gauge.bw * gm / NR), we0 = n1(G.gauge.bw * ge / NE); if(G.gmw !== wm0){ G.gm.setAttribute('width', wm0); G.gmw = wm0; } if(G.gew !== we0){ G.ge.setAttribute('width', we0); G.gew = we0; }
+        V.drawn = { rib: gm, enz: ge, rep: k.rep, cap: lac ? s.cap : null, free: free, rate: rate, settledRep: Math.hypot(V.repX - repSpot[0], V.repY - repSpot[1]) < 2 };
+        words();
+        raf = requestAnimationFrame(frame);
       }
-      var trp = isTrp(), panels = media.map(function(m, i){
-        var v = vals[i], W = 200, H = 214, o = '';
-        o += '<text class="op-ttl" x="10" y="20">' + esc(m.label) + '</text>';
-        var mols = trp ? (m.trp ? ['trp', 'trp', 'trp'] : []) : [].concat(m.glucose ? ['glucose', 'glucose'] : [], m.lactose ? ['lactose', 'lactose'] : []);
-        mols.forEach(function(k, j){ o += qmol(k, 18 + j * 26, 40); });
-        if(!mols.length) o += '<text class="op-note" x="10" y="44">' + (trp ? 'no tryptophan' : 'no sugar') + '</text>';
-        o += '<rect class="op-cellwall" x="6" y="58" width="188" height="134" rx="44"/>';
-        o += helix(20, 180, 86);
-        o += '<rect class="op-box qx" x="22" y="73" width="66" height="26" rx="6"/><text class="op-blab" x="55" y="90.5" text-anchor="middle">switch ?</text>';
-        o += '<rect class="op-box gene qx" x="92" y="73" width="86" height="26" rx="6"/><text class="op-blab" x="135" y="90.5" text-anchor="middle">' + (trp ? 'trpEDCBA' : 'lacZYA ?') + '</text>';
-        var nm = v.m >= 50 ? 3 : v.m >= 5 ? 1 : 0;
-        for(var r = 0; r < nm; r++) o += '<path class="op-mrna' + (v.m >= 50 ? ' hi' : '') + '" d="M' + (96 + r * 6) + ' ' + (110 + r * 7) + ' q5 -5 10 0 t10 0 t10 0 t10 0 t10 0 t10 0"/>';
-        if(!nm) o += '<line class="op-mrna trickle" x1="96" y1="112" x2="126" y2="112"/>';
-        o += '<text class="op-note" x="22" y="' + (114) + '">mRNA</text>';
-        var ne = Math.min(10, Math.round(v.e / 10));
-        for(var e = 0; e < ne; e++) o += enzCluster(30 + (e % 5) * 28, 146 + Math.floor(e / 5) * 26, false);
-        if(!ne) o += '<text class="op-note" x="22" y="152">' + (v.e > 0 ? 'almost no enzyme' : trp ? 'no enzyme' : 'no working enzyme') + '</text>';
-        // pass 2: the numbers are in the table beside the picture (and in the label)
-        return '<svg class="op-fig op-qpanel" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc('Strain X in ' + m.label + ': mRNA ' + F(v.m, 0) + (trp ? '' : ', working β-galactosidase ' + F(v.e, 0)) + '.') + '">' + o + '</svg>';
-      });
-      qfigEl.innerHTML = '<p class="op-qhead"><b>Strain X</b>: what it makes in each medium. Its switch parts are hidden.</p><div class="op-qgrid' + (trp ? ' two' : '') + '">' + panels.join('') + '</div>' +
-        '<p class="bt-small op-qkey">Wavy lines: mRNA. Clusters: ' + (trp ? 'enzymes that build tryptophan' : 'working β-galactosidase') + ', each = 10. Wild type fully on = 100.</p>';
-    }
-    function setQ(m){
-      card.querySelectorAll('[data-q]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-q') === m)); });
-      var q = m === 'quiz';
-      quizBox.hidden = !q;
-      ['.bt-controls', '.op-lower', '.bt-readout', '.op-explain', '.bt-summary', '.bt-buttons', '.bt-data', '.bt-runnote', '.op-taphint'].forEach(function(sel){ var el = card.querySelector(sel); if(el) el.hidden = q; });
-      if(q){ saveCopies = { lac: st.lac.map(function(k){ return Object.assign({}, k); }), trpG: st.trpG.map(function(k){ return Object.assign({}, k); }) }; qmode = 'quiz'; newQuiz(); }
-      else { qmode = 'explore'; figEl.hidden = false; qfigEl.hidden = true; if(saveCopies){ st.lac = saveCopies.lac; st.trpG = saveCopies.trpG; } controls(); update(true); }
-    }
-    card.querySelectorAll('[data-q]').forEach(function(b){ b.addEventListener('click', function(){ if(b.getAttribute('aria-pressed') !== 'true') setQ(b.getAttribute('data-q')); }); });
+      function arrive(){}
+      function kick(){ if(!raf) raf = requestAnimationFrame(frame); }
+      function stopLoop(){ if(raf){ cancelAnimationFrame(raf); raf = 0; } V.lastTs = 0; }
 
-    controls();
-    update(true);
-    T.questions(app.querySelector('.bt-qs'), data.questions, data.stimuli, SLUG);
-    if(data.frq) T.frq(app, data.frq, SLUG);
-    if(/^#mutant/.test(location.hash)) setQ('quiz');
-  }, {
-    // Tool Studio (docs/tools-calm.md; bio-tools.js studioSim)
-    studio: { sim: true, modeLabels: { quiz: 'Mutant quiz' }, primary: 0, dock: ['.os-chal', '.bt-modes', '.op-taphint'], stage: ['.op-stagefig'], stageAlso: ['.op-quizfig', '.op-tray'], live: '.op-explain', why: ['.op-further'],
-      hint: { target: '.op-chip', text: 'Tap a sugar (or tryptophan) to change the medium' },
-      // Readout rows by label: the trp operon has no CAP row, so row numbers shift.
-      caption: function(g){ if(quizOn()) return '<b>Which strain is X?</b> Compare what it makes in each medium with what a normal cell would make.'; return '<b>Repressor ' + T.esc(roBy(g, 'Repressor')) + '.</b> RNA polymerase ' + T.esc(roBy(g, 'RNA polymerase')) + '.'; },
-      pills: function(g){ if(quizOn()) return []; return [{ k: 'mRNA', html: roBy(g, 'mRNA at'), tone: 'readout' }]; },
-      pillsR: function(){ return []; } } });
-  function quizOn(){ var q = document.querySelector('.op-quizfig'); return !!(q && !q.hidden); }
-  function roBy(g, label){
-    var rows = g.$ ? Array.prototype.slice.call(document.querySelectorAll('.op-read > div')) : [];
-    for(var i = 0; i < rows.length; i++){ var dt = rows[i].querySelector('dt'); if(dt && dt.textContent.indexOf(label) === 0) return rows[i].querySelector('dd').textContent.replace(/\s+/g, ' ').trim(); }
-    return '';
+      /* ---- the cause line, from what is drawn; result words wait for the picture */
+      var lastKey = '';
+      function words(){
+        var d = V.drawn; if(!d) return;
+        var ts = TS(), lac = isLac(), g = ts.g, med = ts.med, tg = target(), parts = [];
+        if(S.took && ts.t >= TMAX - 0.5){ if(lastKey !== 'take'){ cause.take(EX.takeaway); lastKey = 'take'; } return; }
+        if(!d.settledRep && ts.fn && ts.t < 2){ var k0 = 'moving'; if(lastKey !== k0){ cause.set([{ t: EX.words.moving, role: 'ink' }]); lastKey = k0; } return; }
+        var why;
+        if(lac){
+          if(g.I === '-') why = { t: 'No working repressor', role: 'rep' };
+          else if(g.O === 'c') why = { t: 'Operator can\u2019t bind repressor', role: 'rep' };
+          else if(g.I === 's') why = { t: 'Super-repressor ignores allolactose', role: 'rep' };
+          else why = med.lactose ? { t: 'Allolactose lifts repressor', role: 'sugar' } : { t: 'No lactose: repressor on operator', role: 'rep' };
+          parts.push(why);
+          if(!d.free) parts.push({ t: 'Polymerase blocked', role: 'ink' });
+          else if(g.Z !== '-') parts.push(med.glucose ? { t: 'Glucose: no CAP, weak start', role: 'cap' } : { t: 'CAP helps polymerase', role: 'cap' });
+        } else {
+          if(g.R === '-') why = { t: 'No repressor', role: 'rep' };
+          else if(g.O === 'c') why = { t: 'Operator can\u2019t bind repressor', role: 'rep' };
+          else why = med.trp ? { t: 'Tryptophan activates repressor', role: 'sugar' } : { t: 'No tryptophan: repressor inactive', role: 'rep' };
+          parts.push(why);
+          parts.push(d.free ? { t: 'Polymerase reads the genes', role: 'ink' } : { t: 'Polymerase blocked', role: 'ink' });
+        }
+        // the result, from the drawn counts and where they are heading
+        var nr = d.rib, toward = tg.nr, enzN = lac ? 'enzyme' : 'enzymes', res;
+        if(nr === 0 && toward === 0) res = lac && g.Z === '-' && d.free ? null : { t: 'Almost no mRNA', role: 'mrna' };
+        else if(nr < toward) res = { t: 'mRNA rising', role: 'mrna' };
+        else if(nr > toward) res = { t: 'mRNA falling', role: 'mrna' };
+        else res = { t: (toward >= 8 ? 'Lots of mRNA' : toward >= 1 ? 'A little mRNA' : 'Almost no mRNA'), role: 'mrna' };
+        if(lac && g.Z === '-' && d.free){ res = res ? { t: /rising|falling/.test(res.t) ? res.t + ', no new enzyme' : 'mRNA but no new enzyme', role: 'enz' } : { t: 'lacZ⁻: no new working enzyme', role: 'enz' }; }
+        if(res) parts.push(res);
+        var key = JSON.stringify(parts);
+        if(key !== lastKey){ cause.set(parts); lastKey = key; }
+      }
+
+      /* ---- the tabs */
+      function setTab(v){
+        player.stop(); S.tab = v; S.took = false; tabs.value(v); head.purpose(EX.purpose[v]);
+        V.repX = null; V.capX = null; lastKey = '';
+        drawStatic(); prog.value(TS().t); prog.name(clockName(TS().t)); refHtml(); kick();
+      }
+
+      /* ---- the first visit cue and Show me how */
+      var cue = K.cue(sc.layer, { key: 'apbio-operons', text: EX.cue, side: 'left', at: function(){ var j = G && G.jars && G.jars.lactose; return j ? [j.x - 6, j.y + j.h / 2] : [0, 0]; } });
+      function hideCue(used){ if(cue.active()) cue.hide(used); }
+      stage.addEventListener('keydown', function(e){ if(/^(Arrow|Page|Home|End|Enter| )/.test(e.key)) hideCue(true); }, true);
+      var tour = K.tour({ key: 'apbio-operons', label: 'Show me how', steps: [
+        { id: 'jar', text: 'Tap a jar to pour its molecules into the medium. Tap again to rinse them out.', target: function(){ return jarBtns[isLac() ? 'lactose' : 'trp']; } },
+        { id: 'gene', text: 'Tap a gene or the operator on the DNA to break it. Tap again to change it back.', target: function(){ return geneBtns[isLac() ? 'I' : 'R']; } },
+        { id: 'time', text: 'Drag the time bar to see the cell minute by minute after a change, or press Watch it.', target: function(){ return prog.input; } }] });
+      function tourDid(id){ if(tour.active()) tour.did(id); }
+      function startTour(){ hideCue(false); if(S.mode !== 'explore' && ctx.studio && ctx.studio.kit2) ctx.studio.kit2.go('explore'); setTimeout(function(){ tour.start(true); }, 60); }
+
+      /* ---------------------------------------------------- "?" */
+      var ref = document.createElement('div'); ref.className = 'ls-sec op2-ref';
+      var LAC_STR = [['Wild type', WT.lac], ['lacI⁻', { I: '-', O: '+', Z: '+' }], ['lacIˢ', { I: 's', O: '+', Z: '+' }], ['Oᶜ', { I: '+', O: 'c', Z: '+' }], ['lacZ⁻', { I: '+', O: '+', Z: '-' }]];
+      var TRP_STR = [['Wild type', WT.trp], ['trpR⁻', { R: '-', O: '+' }], ['Oᶜ', { R: '+', O: 'c' }]];
+      function refHtml(){
+        var ts = TS(), lac = isLac(), st = stateOf(S.tab, ts.med, ts.g);
+        var media = lac ? data.lacStarts : data.trpStarts;
+        var steadyT = lac ? T.dataTable(['Strain'].concat(media.map(function(m){ return esc(m.label); })), LAC_STR.map(function(x){ return [esc(x[0])].concat(media.map(function(m){ var s = O.state(P, { mode: 'lac', glucose: m.glucose, lactose: m.lactose, copies: [x[1]] }); return T.F(s.m, 0) + ' / ' + T.F(s.e, 0); })); }), 'lac mRNA / β-galactosidase at steady state (wild type fully on = 100)')
+          : T.dataTable(['Strain'].concat(media.map(function(m){ return esc(m.label); })), TRP_STR.map(function(x){ return [esc(x[0])].concat(media.map(function(m){ return T.F(O.state(P, { mode: 'trp', trp: m.trp, copies: [x[1]] }).m, 0); })); }), 'trp mRNA at steady state (wild type fully on = 100)');
+        var html = '<p class="op2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use it, step by step.</p>' +
+          '<h3 class="ls-title-l">This cell now: ' + esc(geno(ts.g, lac)) + ', ' + esc(lac ? (ts.med.lactose ? 'lactose' : 'no lactose') + ', ' + (ts.med.glucose ? 'glucose' : 'no glucose') : (ts.med.trp ? 'tryptophan' : 'no tryptophan')) + '</h3>' +
+          '<p class="bt-small">Steady state in this medium: mRNA ' + T.F(st.m, 0) + (lac ? ', β-galactosidase ' + T.F(st.e, 0) : ', trp enzymes ' + T.F(st.e, 0)) + ' (relative; each drawn ribbon or enzyme stands for 10).</p>';
+        if(ts.fn){
+          var pts = [], ptsE = []; for(var t = 0; t <= TMAX; t += 5){ var lv = ts.fn(t); pts.push([t, lv.m]); ptsE.push([t, lv.e]); }
+          html += '<h3 class="ls-title-l">After the last change (' + esc(ts.lastWhat || '') + ')</h3>' + T.plot({ title: 'mRNA (green) and enzyme (gold) after the change, relative units', x: { label: 'Time', unit: 'min', min: 0, max: TMAX, step: 20 }, y: { label: 'Level', unit: 'relative', min: 0, max: 100, step: 20 }, curves: [{ points: pts, cls: 's1' }, { points: ptsE, cls: 's2' }] }) +
+            T.dataTable(['Time (min)', 'mRNA', lac ? 'β-galactosidase' : 'trp enzymes'], [0, 2, 5, 10, 20, 40, 60, 90, 120].map(function(t){ var lv = ts.fn(t); return [String(t), T.F(lv.m, 1), T.F(lv.e, 1)]; }), 'The time course of this change');
+        }
+        html += '<h3 class="ls-title-l">Every strain in every medium</h3>' + steadyT + '<p class="bt-small">' + esc(EX.refNote[S.tab]) + '</p>' + data.goingFurther;
+        ref.innerHTML = html;
+      }
+      ref.addEventListener('click', function(e){ var b = e.target.closest('[data-how]'); if(!b) return; if(ctx.studio) ctx.studio.close(); startTour(); });
+
+      /* ================================================ Test yourself: Which mutant? (the old quiz, generated) */
+      var LACG = [], TRPG = [];
+      ['+', '-', 's'].forEach(function(I){ ['+', 'c'].forEach(function(Oo){ ['+', '-'].forEach(function(Z){ LACG.push({ I: I, O: Oo, Z: Z }); }); }); });
+      ['+', '-'].forEach(function(R){ ['+', 'c'].forEach(function(Oo){ TRPG.push({ R: R, O: Oo }); }); });
+      var SUPER = { R: 'S', O: '+' };   // a distractor only: a trp repressor that binds the operator even without tryptophan
+      function lvl(lac, g, m){ if(!lac && g.R === 'S') return { m: P.basal, e: P.basal }; var s = O.state(P, lac ? { mode: 'lac', glucose: m.glucose, lactose: m.lactose, copies: [g] } : { mode: 'trp', trp: m.trp, copies: [g] }); return { m: s.m, e: s.e }; }
+      function same(lac, a, b, media){ return media.every(function(m){ var x = lvl(lac, a, m), y = lvl(lac, b, m); return Math.abs(x.m - y.m) < 5 && Math.abs(x.e - y.e) < 5; }); }
+      function idOf(lac, g){ if(!lac){ return g.R === '-' ? (g.O === 'c' ? 'trpR-Oc' : 'trpR-') : g.O === 'c' ? 'trp-Oc' : 'trp-wt'; } var a = []; if(g.I === '-') a.push('lacI-'); if(g.I === 's') a.push('lacIs'); if(g.O === 'c') a.push('Oc'); if(g.Z === '-') a.push('lacZ-'); return a.length ? a.join('-') : 'wt'; }
+      function nameOf(lac, g){ if(!lac && g.R === 'S') return 'trpR super-repressor (binds the operator with or without tryptophan)'; var n = geno(g, lac); return n === 'wild type' ? 'Wild type' : n; }
+      var wm = { n: 0, seed: 1 + Math.floor(Math.random() * 99999), cur: null };
+      var wStage = document.createElement('div'); wStage.className = 'op2 op2-which';
+      var wDock = document.createElement('div'); wDock.className = 'op2-dock';
+      function wNew(){
+        var r = M.rng(wm.seed + 7919 * wm.n); wm.n++;
+        var lac = r.int(0, 4) > 0, pool = (lac ? LACG : TRPG).reduce(function(a, x){ var nm = lac ? (x.I !== '+') + (x.O !== '+') + (x.Z !== '+') : (x.R !== '+') + (x.O !== '+'); for(var w = 0; w < (nm === 0 ? 3 : nm === 1 ? 3 : 1); w++) a.push(x); return a; }, []), g = r.pick(pool), allMedia = lac ? data.lacStarts : data.trpStarts, media, opts = null, tries = 0;
+        while(!opts && tries++ < 60){
+          media = lac ? allMedia.filter(function(){ return r.int(0, 2) > 0; }) : allMedia.slice();
+          if(media.length < 2) continue;
+          var others = (lac ? LACG : TRPG.concat([SUPER])).filter(function(x){ return !same(lac, x, g, media); });
+          var cls = []; others.forEach(function(x){ if(!cls.some(function(c){ return same(lac, c, x, media); })) cls.push(x); });
+          var need = lac ? 3 : 2; if(cls.length < need) continue;
+          var pick = []; var bag = cls.slice(); while(pick.length < need){ var i = r.int(0, bag.length - 1); pick.push(bag.splice(i, 1)[0]); }
+          opts = pick.concat([g]);
+          for(var j = opts.length - 1; j > 0; j--){ var q = r.int(0, j), tt = opts[j]; opts[j] = opts[q]; opts[q] = tt; }
+        }
+        wm.cur = { lac: lac, g: g, media: media, opts: opts, done: false };
+        wPaint();
+        if(ctx.studio){ ctx.studio.done(false, 'quiz'); ctx.studio.task({ kicker: 'Strain ' + wm.n, title: 'Which strain is X?', todo: 'Compare what X makes in each medium with what each strain would make.' }, 'quiz'); }
+      }
+      function wPaint(){
+        var c = wm.cur, lac = c.lac, W = Math.max(320, Math.min(760, (wStage.clientWidth || 640) - 8)), n = c.media.length, fw = Math.min(150, (W - 20) / n - 12), ph = W < 520;
+        var fh = ph ? 170 : 190, H = fh + 64, out = [], x0 = (W - n * (fw + 12) + 12) / 2;
+        c.media.forEach(function(m, i){
+          var v = lvl(lac, c.g, m), x = x0 + i * (fw + 12), y = 14, nr = Math.round(v.m / 10), ne = Math.round(v.e / 10);
+          out.push('<g class="opw-flask"><path class="opw-glass" d="M' + n1(x + fw * 0.34) + ' ' + y + 'h' + n1(fw * 0.32) + 'v' + n1(fh * 0.22) + 'L' + n1(x + fw) + ' ' + n1(y + fh - 10) + 'q0 10 -10 10H' + n1(x + 10) + 'q-10 0 -10 -10L' + n1(x + fw * 0.34) + ' ' + n1(y + fh * 0.22) + 'Z"/>' +
+            '<path class="opw-liq" d="M' + n1(x + fw * 0.2) + ' ' + n1(y + fh * 0.42) + 'H' + n1(x + fw * 0.8) + 'L' + n1(x + fw - 2) + ' ' + n1(y + fh - 10) + 'q0 8 -8 8H' + n1(x + 10) + 'q-8 0 -8 -8Z"/>');
+          // the medium's molecules near the top of the liquid, then the cells' output: ribbons (mRNA) and enzymes
+          var mx = x + fw * 0.5, my = y + fh * 0.5, kinds = lac ? [m.lactose ? 'lac' : null, m.glucose ? 'glu' : null].filter(Boolean) : [m.trp ? 'trp' : null].filter(Boolean);
+          kinds.forEach(function(kd, j){ out.push('<path class="op2-mol is-' + kd + '" style="opacity:1" transform="translate(' + n1(mx + (j - (kinds.length - 1) / 2) * 26) + ' ' + n1(my) + ')" d="' + molD(kd, 5) + '"/>'); });
+          for(var a = 0; a < nr; a++){ var rx = x + fw * 0.22 + (a % 5) * fw * 0.13, ry = y + fh * 0.62 + Math.floor(a / 5) * 14; out.push('<path class="op2-rib" d="M' + n1(rx - 7) + ' ' + n1(ry) + 'q3.5 -5 7 0t7 0"/>'); }
+          if(lac) for(var b = 0; b < ne; b++){ var ex = x + fw * 0.24 + (b % 5) * fw * 0.13, ey = y + fh * 0.86 + Math.floor(b / 5) * -0; out.push('<g class="op2-enz" transform="translate(' + n1(ex) + ' ' + n1(ey - (b >= 5 ? 12 : 0)) + ') scale(.5)"><circle r="5.2" cx="-4" cy="-4"/><circle r="5.2" cx="4" cy="-4"/><circle r="5.2" cx="-4" cy="4"/><circle r="5.2" cx="4" cy="4"/></g>'); }
+          if(nr === 0) out.push('<text class="opw-trace" x="' + n1(mx) + '" y="' + n1(y + fh * 0.66) + '" text-anchor="middle">no mRNA</text>');
+          var lab = (lac ? (m.lactose ? 'lactose' : 'no lactose') : (m.trp ? 'tryptophan' : 'no tryptophan')), lab2 = lac ? (m.glucose ? 'glucose' : 'no glucose') : '';
+          out.push('<text class="opw-lab" x="' + n1(mx) + '" y="' + n1(y + fh + 20) + '" text-anchor="middle">' + lab + '</text>' + (lab2 ? '<text class="opw-lab" x="' + n1(mx) + '" y="' + n1(y + fh + 37) + '" text-anchor="middle">' + lab2 + '</text>' : '') + '</g>');
+        });
+        wStage.innerHTML = '<figure class="opw"><svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc('Strain X in each medium: ' + c.media.map(function(m){ var v = lvl(lac, c.g, m); return m.label + ', mRNA ' + T.F(v.m, 0) + (lac ? ', β-galactosidase ' + T.F(v.e, 0) : ''); }).join('; ')) + '">' + out.join('') + '</svg>' +
+          '<figcaption class="bt-small">Strain X after hours in each medium. Each wavy line is 10 units of mRNA' + (lac ? ', each cluster 10 units of β-galactosidase' : '') + ' (a fully on wild type: 10 lines).' + (lac && (c.g.Z === '-' || c.opts.some(function(o){ return o.Z === '-'; })) ? ' ' + esc(EX.why.Zassume) : '') + '</figcaption></figure>';
+        var id = T.nid('opw');
+        wDock.innerHTML = T.dataTable(['Medium', (lac ? 'lac' : 'trp') + ' mRNA'].concat(lac ? ['β-galactosidase'] : []), c.media.map(function(m){ var v = lvl(lac, c.g, m); return [esc(m.label), T.F(v.m, 0)].concat(lac ? [T.F(v.e, 0)] : []); }), 'Strain X (relative units)') +
+          '<fieldset class="op2-ask"><legend>Strain X is</legend>' + c.opts.map(function(g, i){ return '<div class="bt-radio"><input type="radio" name="' + id + '" id="' + id + i + '" value="' + i + '"><label for="' + id + i + '">' + esc(nameOf(lac, g)) + '</label></div>'; }).join('') + '</fieldset>' +
+          '<div class="bt-buttons"><button type="button" class="btn-press sm" data-w="check">Check</button></div><div class="op2-wfb" role="status" aria-live="polite"></div>';
+        wDock.querySelector('[data-w="check"]').addEventListener('click', wCheck);
+      }
+      function wCheck(){
+        var c = wm.cur, a = wDock.querySelector('input:checked'), fb = wDock.querySelector('.op2-wfb');
+        if(c.done) return;
+        if(!a){ fb.textContent = 'Pick a strain first.'; return; }
+        c.done = true;
+        var pickG = c.opts[+a.value], ok = pickG === c.g, lac = c.lac, id = idOf(lac, c.g);
+        wDock.querySelectorAll('input,button').forEach(function(x){ x.disabled = true; });
+        T.record(SLUG, [{ id: SLUG + ':mutant-' + id + ':a', correct: ok, topic: data.topic, level: 'analyze', diff: 2, group: 'mutant' }]);
+        T.event('apbio-tool-question', { tool: SLUG, correct: ok });
+        var why = whyOf(lac, c.g) + (ok ? '' : ' ' + whyNot(lac, pickG, c));
+        if(ctx.studio){
+          ctx.studio.task(null, 'quiz');
+          ctx.studio.done({ kicker: ok ? 'Right' : 'Not quite', tone: ok ? 'good' : 'bad', title: esc('Strain X is ' + nameOf(lac, c.g) + '.'), text: esc(why) + (window.LevlReport ? ' ' + T.report(SLUG + ':mutant-' + id) : ''),
+            next: { label: 'Next strain', onClick: function(){ wNew(); } },
+            links: [{ label: 'Try this strain again', onClick: function(){ wm.n--; wNew(); } }] }, 'quiz');
+        }
+      }
+      function whyOf(lac, g){
+        // a strain with no repressor and an Oᶜ operator: the Oᶜ line must not say a repressor is made (review 2026-12-22)
+        if(!lac) return g.R === '-' ? EX.why.trpR + (g.O === 'c' ? ' ' + EX.why.trpOcToo : '') : g.O === 'c' ? EX.why.trpOc : EX.why.trpWt;
+        var a = [];
+        if(g.I === '-') a.push(EX.why.Iminus); if(g.I === 's') a.push(g.O === 'c' ? EX.why.IsOc : EX.why.Is); if(g.O === 'c' && g.I === '+') a.push(EX.why.Oc); if(g.O === 'c' && g.I === '-') a.push(EX.why.OcToo); if(g.Z === '-') a.push(EX.why.Z);
+        return a.length ? a.join(' ') : EX.why.wt;
+      }
+      function whyNot(lac, g, c){
+        var m = c.media.filter(function(x){ var p = lvl(lac, g, x), q = lvl(lac, c.g, x); return Math.abs(p.m - q.m) >= 5 || Math.abs(p.e - q.e) >= 5; })[0];
+        if(!m) return '';
+        var p = lvl(lac, g, m);
+        return nameOf(lac, g) + ' would make mRNA ' + T.F(p.m, 0) + (lac ? ' and β-galactosidase ' + T.F(p.e, 0) : '') + ' in ' + m.label.toLowerCase() + ', not what X makes.';
+      }
+
+      /* ---------------------------------------------------- the two modes */
+      function shown(mode, part){
+        S.mode = mode;
+        if(mode !== 'explore'){ hideCue(false); player.stop(); stopLoop(); if(tour.active()) tour.stop(); }
+        if(mode === 'quiz' && part === 'which') setTimeout(function(){ if(!wm.cur) wNew(); else wPaint(); }, 30);
+        if(mode !== 'explore') return;
+        setTimeout(function(){ drawStatic(); V.repX = null; V.capX = null; kick(); if(!tour.active()) cue.show(); }, 30);
+      }
+      var prac = !!(data.practice && window.ApBioProblems && window.ApBioProblems.generate.op);
+      ctx.kit2 = { stage: stage, ref: ref, questionsLabel: 'Questions', practiceLabel: 'Predict the cell',
+        parts: (prac ? [{ value: 'practice', label: 'Predict the cell', practice: true }] : []).concat([{ value: 'mutant', label: 'Which mutant?', dock: wDock, stage: wStage, task: { kicker: 'Which mutant?', title: 'Which strain is X?', todo: 'Compare what X makes in each medium with what each strain would make.' } }]),
+        onShow: function(m, p){ shown(m, p === 'mutant' ? 'which' : p); } };
+      refHtml();
+      T.questions(app.querySelector('.bt-qs'), data.questions, data.stimuli, SLUG);
+      if(data.frq) T.frq(app, data.frq, SLUG);
+      if(prac) T.skillTool(app, { contexts: data.practice.contexts.map(function(c){ return Object.assign({ model: P }, c); }) }, { slug: SLUG, kind: 'op', stage: opStage, pickLabel: 'Predict the cell', pickSub: '' });
+
+      /* The practice problem's picture: the strain's DNA (the broken parts marked), the medium's molecules, and once the
+         problem is finished, where the repressor and CAP sit and how much mRNA the cell makes. */
+      function opStage(host, stt){
+        var x = stt.input, lac = x.mode !== 'trp', done = stt.phase === 'checked', g = x.geno, m = x.medium;
+        var W = Math.max(320, Math.min(680, Math.floor(host.clientWidth || (host.parentNode && host.parentNode.clientWidth) || 620) - 12)), H = W < 520 ? 250 : 230;
+        var Gp = geometry(W, H, lac, true); Gp.phone = W < 520;
+        var out = [], r = 5, segs = Gp.seg, y = Gp.dnaY;
+        out.push('<rect class="op2-inner" x="4" y="4" width="' + (W - 8) + '" height="' + (H - 8) + '" rx="26"/>');
+        Gp.rows.forEach(function(rw){ out.push('<path class="op2-strand" d="M' + n1(rw[0]) + ' ' + n1(rw[2] - 3) + 'H' + n1(rw[1]) + '"/><path class="op2-strand is-2" d="M' + n1(rw[0]) + ' ' + n1(rw[2] + 3) + 'H' + n1(rw[1]) + '"/>'); });
+        Object.keys(segs).forEach(function(k){ var s = segs[k]; if(!s.w || k === 'gap') return; var cls = 'op2-seg is-' + (k === 'cap' ? 'cap' : k === 'P' ? 'prom' : k === 'O' ? 'op' : (k === 'I' || k === 'R') ? 'reg' : 'gene'); out.push('<rect class="' + cls + '" x="' + n1(s.x + 1) + '" y="' + n1(s.y - r - 3) + '" width="' + n1(s.w - 2) + '" height="' + (2 * r + 6) + '" rx="4"/>'); });
+        var fsl = Gp.phone ? 11.5 : 12.5;
+        Object.keys(segs).forEach(function(k){ var s = segs[k]; if(!s.name) return; var nm = s.name, bad = false;
+          if(k === 'I' && g.I !== '+'){ nm = geneName('I', g.I); bad = true; } if(k === 'Z' && g.Z !== '+'){ nm = geneName('Z', g.Z); bad = true; } if(k === 'R' && g.R !== '+'){ nm = geneName('R', g.R); bad = true; } if(k === 'O' && g.O === 'c'){ nm = 'Oᶜ'; bad = true; }
+          out.push('<text class="op2-lab' + (bad ? ' is-broken' : '') + '" x="' + n1(s.x + s.w / 2) + '" y="' + n1(s.y + r + 19) + '" text-anchor="middle" style="font-size:' + fsl + 'px">' + esc(nm) + '</text>');
+          if(bad){ var cx = s.x + s.w / 2, z = 'M' + n1(cx - 8) + ' ' + n1(s.y - r - 8); for(var i = 1; i <= 6; i++) z += 'L' + n1(cx - 8 + i * 2.7) + ' ' + n1(s.y + (i % 2 ? r + 8 : -r - 8)); out.push('<path class="op2-break" d="' + z + '"/>'); } });
+        // the medium, as molecules in a strip at the top
+        var kinds = lac ? [m.lactose ? 'lac' : null, m.glucose ? 'glu' : null].filter(Boolean) : [m.trp ? 'trp' : null].filter(Boolean);
+        var mx = W - 20; out.push('<text class="op2-tag" x="' + n1(W - 16) + '" y="26" text-anchor="end">medium: ' + esc(m.label) + '</text>');
+        kinds.forEach(function(kd, j){ for(var q = 0; q < 3; q++) out.push('<path class="op2-mol is-' + kd + '" style="opacity:1" transform="translate(' + n1(mx - 30 - q * 26 - j * 90) + ' 48)" d="' + molD(kd, 5) + '"/>'); });
+        // review fixes 2026-12-22: a time problem names the minutes after the change; a crp⁻ or cya⁻ strain names what it lacks
+        var foot = x.ask === 'time' ? x.t + ' min after the change' : g.crp === '-' ? 'crp⁻: no CAP is made' : g.cya === '-' ? 'cya⁻: no cAMP is made' + (m.camp ? ' (cAMP added)' : '') : '';
+        if(foot) out.push('<text class="op2-tag" x="16" y="' + (H - 14) + '">' + esc(foot) + '</text>');
+        if(done){
+          var sol = stt.sol, s = sol.state, k = s.copies[0], on = k.rep === 'bound' || k.rep === 'super', o = segs.O;
+          if(k.rep !== 'none'){ var rx = o.x + o.w / 2, ry = on ? y - r - 14 : y - 64; out.push('<g class="op2-rep' + (lac ? '' : ' is-trp') + '" transform="translate(' + n1(rx) + ' ' + n1(ry) + ')"><ellipse class="op2-repb" rx="30" ry="15"/><text class="op2-ptx is-rep" text-anchor="middle" y="4">repressor</text></g>'); }
+          if(lac && g.crp !== '-'){ var cxp = segs.cap.w ? segs.cap.x + segs.cap.w / 2 : segs.P.x + 6; out.push('<g class="op2-cap" transform="translate(' + n1(s.cap ? cxp : cxp - 20) + ' ' + n1(s.cap ? y - r - 12 : y - 70) + ')"><ellipse class="op2-capb" rx="16" ry="12"/><text class="op2-ptx" text-anchor="middle" y="4">CAP</text></g>'); }
+          var nrb = Math.round((x.ask === 'time' ? sol.at.m : k.rate) / 10); for(var a = 0; a < nrb; a++) out.push('<path class="op2-rib" d="M' + n1(segs.P.x + 20 + a * 26) + ' ' + n1(y + 46) + 'q4 -6 8 0t8 0t8 0"/>');
+          out.push('<text class="op2-tag" x="' + n1(segs.P.x + 10) + '" y="' + n1(y + 72) + '">' + (nrb ? (nrb >= 8 ? 'a lot of mRNA' : 'a little mRNA') : 'almost no mRNA') + (x.ask === 'time' ? (nrb ? ' now' : ' now') + ', enzyme ' + Math.round(sol.at.e) + ' (of 100)' : '') + '</text>');
+        }
+        host.innerHTML = '<figure class="opp"><svg class="op2-svg is-still" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(x.label) + '">' + out.join('') + '</svg></figure>';
+      }
+
+      // test hooks (scripts/tools-v2/bio-operons-sweep.mjs reads the drawn state through them)
+      window.__op = { S: S, V: V, setTab: setTab, pour: pour, breakGene: breakGene, cause: cause, target: target, prog: prog, player: player, wNew: function(){ wNew(); }, wm: wm, G: function(){ return G; }, busy: function(){ return player.playing() || (V.drawn && !V.drawn.settledRep); } };
+      if(!ctx.studio){ app.insertBefore(stage, app.firstChild); app.insertBefore(ref, stage.nextSibling); shown('explore'); }
+      if(window.ResizeObserver){ var tm = null; new ResizeObserver(function(){ clearTimeout(tm); tm = setTimeout(function(){ if(S.mode === 'explore' && sc.el.clientWidth){ drawStatic(); V.repX = null; V.capX = null; kick(); } }, 60); }).observe(sc.el); }
+      else window.addEventListener('resize', function(){ drawStatic(); });
+      setTimeout(function(){ drawStatic(); kick(); }, 0);
+      document.addEventListener('visibilitychange', function(){ if(document.hidden){ player.stop(); stopLoop(); } else if(S.mode === 'explore') kick(); });
+    }, { studio: { kit2: function(ctx){ return ctx.kit2; } } });
+  }
+  if(window.LevlKit2) boot();
+  else {
+    var up = (window.ApBioBase || '../') + '../assets/course/';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = up + 'tool-kit2.css'; document.head.appendChild(l);
+    var l2 = document.createElement('link'); l2.rel = 'stylesheet'; l2.href = (window.ApBioBase || '../') + 'assets/tools/operons.css'; document.head.appendChild(l2);
+    var sc0 = document.createElement('script'); sc0.src = up + 'tool-kit2.js'; sc0.onload = boot; document.head.appendChild(sc0);
   }
 })();
