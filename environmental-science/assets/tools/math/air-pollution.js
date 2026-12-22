@@ -215,7 +215,9 @@
     var whyBand = function(x){ return 'From ' + x[0] + ' m (' + tC(x[0]) + ') to ' + x[1] + ' m (' + tC(x[1]) + ') the air ' + (on && x[0] < P.top && x[1] > P.base ? 'cools and warms in turn; only ' + P.base + ' m to ' + P.top + ' m warms with height' : 'cools with height, as it normally does') + '.'; };
     var opts;
     if(on){
-      var cands = [[0, P.base], [P.top, Math.min(900, P.top + 300)], [0, 900]].filter(function(x){ return x[1] > x[0]; });
+      // exactly two wrong ranges, so a set with an inversion has four choices, as a set without one does (recheck: the count gave the key away)
+      var seen = {}, cands = M.shuffle(r, [[0, P.base], [P.top, Math.min(900, P.top + 300)], [0, 900], [P.top, 900], [Math.max(0, P.base - 200), P.base]]).filter(function(x){
+        var k = x[0] + '-' + x[1]; if(x[1] <= x[0] || seen[k] || (x[0] === P.base && x[1] === P.top)) return false; seen[k] = 1; return true; }).slice(0, 2);
       opts = [[rng([P.base, P.top]), 'That is the warm layer: ' + tC(P.base) + ' at ' + P.base + ' m rising to ' + tC(P.top) + ' at ' + P.top + ' m. Air that warms with height is an inversion.']]
         .concat(cands.map(function(x){ return [rng(x), whyBand(x)]; }))
         .concat([[NOINV, 'Look again between ' + P.base + ' m and ' + P.top + ' m: the air gets warmer with height there, and that is an inversion.']]);

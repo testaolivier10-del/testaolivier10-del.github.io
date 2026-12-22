@@ -73,6 +73,7 @@ test('M3: the inversion question reads the same with or without an inversion, an
     assert.ok(L.options.some(o => /^No inversion/.test(o)), `seed ${s}: no "no inversion" choice`);
     L.options.forEach(o => { if (/^From/.test(o)) assert.match(o, /^From \d+ m to \d+ m$/, `seed ${s}: ${o}`); });
     assert.equal(new Set(L.options).size, L.options.length, `seed ${s}: a choice twice`);
+    assert.equal(L.options.length, 4, `seed ${s}: ${L.options.length} choices (the count must not give the key away)`);
     keys[p.given.on ? 'on' : 'off']++;
     // realistic ground temperatures for the city and the time of the sounding
     const t0 = p.given.t0;
