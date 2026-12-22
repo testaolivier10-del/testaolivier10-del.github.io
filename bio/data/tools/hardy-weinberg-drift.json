@@ -4,7 +4,7 @@
   "kind": "simulator",
   "topic": "hardy-weinberg",
   "intro": "<p>Follow one gene with two alleles, A and a, through many generations. Choose the population size, then add selection, mutation, migrants or non-random mating, and run several populations side by side. Watch the frequency of A wander, settle or vanish, compare each generation's genotypes with the Hardy-Weinberg expectation, and test the difference with chi-square. Every random run comes from a seed you can see and type, so anyone with the same seed gets the same result. The questions below use the same model.</p>",
-  "howItWorks": "<p>The gene has two alleles: <b>A</b>, with frequency <b>p</b>, and <b>a</b>, with frequency <b>q</b> = 1 − p. Each individual is AA, Aa or aa. If nothing changes the allele frequencies and mating is random, the genotypes settle at the <b>Hardy-Weinberg</b> frequencies p², 2pq and q², and p stays the same from one generation to the next.</p><p class=\"bt-eq\">p + q = 1  ·  p² + 2pq + q² = 1</p><p>Each generation the model takes these steps, in this order:</p><ol><li><b>Selection.</b> Each genotype has a <b>fitness</b> from 0 to 1: its share of offspring compared with the others. An aa fitness of 0 means aa individuals leave no offspring. The adults' alleles are counted into the gene pool in proportion to their genotype's fitness.</li><li><b>Mutation.</b> A fraction u of A alleles in the gene pool become a, and a fraction v of a alleles become A.</li><li><b>Migration (gene flow).</b> A fraction m of the gene pool is replaced by alleles from migrants, whose frequency of A is the donor p.</li><li><b>Mating.</b> With random mating the new zygotes are p², 2pq and q². <b>Non-random mating</b> is set by F, the share of matings between relatives: it makes AA p²(1 − F) + pF, Aa 2pq(1 − F) and aa q²(1 − F) + qF, so there are fewer heterozygotes, but p itself does not change.</li><li><b>Genetic drift.</b> Only N of the zygotes become the next generation's adults, picked at random one by one (a Wright-Fisher population). By chance, the adults' allele frequency differs a little from the zygotes'. In a very large population the adults match the zygotes exactly, so there is no drift and every replicate is identical.</li></ol><ul><li><b>Generation 0</b> is set, not drawn: N adults with p as chosen and the genotypes of step 4, rounded to whole individuals, the same in every replicate.</li><li><b>Fixed and lost.</b> When p reaches 1, A is <b>fixed</b> (every allele is A); when p reaches 0, A is <b>lost</b>. With no mutation or migration a fixed or lost allele never comes back.</li><li><b>Bottleneck and founder event.</b> A bottleneck shrinks the population to a few adults for some generations, then it returns to N. A founder event is a one-generation bottleneck: a few individuals start a new population, which is the one the graph then follows.</li><li><b>Random numbers.</b> The seed starts a generator that gives the same numbers every time. Replicate 1 uses the seed, and each later replicate its own stream from it, so the same seed and settings always give the same runs, and adding replicates does not change the first ones.</li><li><b>Chi-square against Hardy-Weinberg.</b> For the generation you read, the expected counts are N·p², N·2pq and N·q², using p from the same adults. χ² = Σ (o − e)² / e. With three genotypes the usual rule gives 3 − 1 = 2 degrees of freedom (critical value 5.99 at p = 0.05); some statistics books use 1 because p was estimated from the same counts (critical value 3.84). The tool shows both decisions; when they differ, say which rule you used. With an expected count below 5 the test is unreliable.</li><li>Fitness, mutation and migration act on the gene pool, not on chance, so with a very large population (no drift) the model has no randomness at all.</li></ul>",
+  "howItWorks": "<p>The gene has two alleles: <b>A</b>, with frequency <b>p</b>, and <b>a</b>, with frequency <b>q</b> = 1 − p. Each individual is AA, Aa or aa. If nothing changes the allele frequencies and mating is random, the genotypes settle at the <b>Hardy-Weinberg</b> frequencies p², 2pq and q², and p stays the same from one generation to the next.</p><p class=\"bt-eq\">p + q = 1  ·  p² + 2pq + q² = 1</p><p>Each generation the model takes these steps, in this order:</p><ol><li><b>Selection.</b> Each genotype has a <b>fitness</b> from 0 to 1: its share of offspring compared with the others. An aa fitness of 0 means aa individuals leave no offspring. The adults' alleles are counted into the gene pool in proportion to their genotype's fitness.</li><li><b>Mutation.</b> A fraction u of A alleles in the gene pool become a, and a fraction v of a alleles become A.</li><li><b>Migration (gene flow).</b> A fraction m of the gene pool is replaced by alleles from migrants, whose frequency of A is the donor p.</li><li><b>Mating.</b> With random mating the new zygotes are p², 2pq and q². <b>Non-random mating</b> is modeled as <b>inbreeding</b>, set by the inbreeding coefficient F: the chance that an individual's two copies of the gene are identical by descent (both copied from one ancestor's copy). Such an individual is AA with chance p and aa with chance q, so F makes AA p²(1 − F) + pF, Aa 2pq(1 − F) and aa q²(1 − F) + qF, so there are fewer heterozygotes, but p itself does not change. F is not the share of matings between relatives: if half of all matings were between first cousins, F among their offspring would be only about 0.03 (a child of first cousins has F = 1/16), and F nears 1 only after several generations of selfing in a row.</li><li><b>Genetic drift.</b> Only N of the zygotes become the next generation's adults, picked at random one by one (a Wright-Fisher population). By chance, the adults' allele frequency differs a little from the zygotes'. In a very large population the adults match the zygotes exactly, so there is no drift and every replicate is identical.</li></ol><ul><li><b>Generation 0</b> is set, not drawn: N adults with p as chosen and the genotypes of step 4, rounded to whole individuals, the same in every replicate.</li><li><b>Fixed and lost.</b> When p reaches 1, A is <b>fixed</b> (every allele is A); when p reaches 0, A is <b>lost</b>. With no mutation or migration a fixed or lost allele never comes back.</li><li><b>Bottleneck and founder event.</b> A bottleneck shrinks the population to a few adults for some generations, then it returns to N. A founder event is a one-generation bottleneck: a few individuals start a new population, which is the one the graph then follows.</li><li><b>Random numbers.</b> The seed starts a generator that gives the same numbers every time. Replicate 1 uses the seed, and each later replicate its own stream from it, so the same seed and settings always give the same runs, and adding replicates does not change the first ones.</li><li><b>Chi-square against Hardy-Weinberg.</b> For the generation you read, the expected counts are N·p², N·2pq and N·q², using p from the same adults. χ² = Σ (o − e)² / e. With three genotypes the usual rule gives 3 − 1 = 2 degrees of freedom (critical value 5.99 at p = 0.05); some statistics books use 1 because p was estimated from the same counts (critical value 3.84). The tool shows both decisions; when they differ, say which rule you used. With an expected count below 5 the test is unreliable.</li><li>Fitness, mutation and migration act on the gene pool, not on chance, so with a very large population (no drift) the model has no randomness at all.</li></ul>",
   "defaults": {
     "p0": 0.5,
     "N": 50,
@@ -135,7 +135,7 @@
     },
     {
       "id": "inbreed",
-      "label": "Non-random mating (F = 0.5)",
+      "label": "Inbreeding (F = 0.5)",
       "set": {
         "N": 0,
         "p0": 0.5,
@@ -642,5 +642,621 @@
         "sample": "<p>The bottlenecked population will most likely have less genetic variation. With only 5 adults (10 alleles) for two generations, drift changes p a lot by chance and can lose one allele entirely. When the population grows back to 1,000, it carries the survivors' allele frequencies, and an allele that was lost does not return without mutation or migration. The population that stayed at 1,000 keeps p near 0.5 and both alleles.</p>"
       }
     ]
+  },
+  "practice": {
+    "about": "Predict the population (tools v2 2026-12-22): kind hwd in bio-skill-problems.js, every number from ApBioMath.popgen. ask: sel (one generation of selection against a phenotype), flow (gene flow, one and t generations), mate (inbreeding, F the chance two copies are identical by descent; beyond the exam), het (heterozygote advantage, q* = s / (s + t); beyond the exam), found (founders carrying no copy, (1 − q)^(2n)), force (which force, then the scene's own question).",
+    "contexts": [
+      {
+        "id": "hwd-sel",
+        "topic": "natural-selection",
+        "ask": "sel",
+        "variants": [
+          {
+            "say": "Ground beetles live on a beach where {what}.",
+            "rec": "birds pick off pale beetles on the dark sand",
+            "dom": "birds pick off dark beetles on the pale sand",
+            "allele": "pale",
+            "plural": "beetles",
+            "recWord": "pale and easy to see",
+            "domWord": "dark and easy to see"
+          },
+          {
+            "say": "Deer mice live on a lava field where {what}.",
+            "rec": "owls catch light mice on the black rock",
+            "dom": "owls catch dark mice on the pale sand at its edge",
+            "allele": "light fur",
+            "plural": "mice",
+            "recWord": "light and easy to see",
+            "domWord": "dark and easy to see"
+          },
+          {
+            "say": "Moths rest on tree bark where {what}.",
+            "rec": "birds find light moths on the sooty bark",
+            "dom": "birds find dark moths on the pale, lichen-covered bark",
+            "allele": "light wing",
+            "plural": "moths",
+            "recWord": "light and easy to see",
+            "domWord": "dark and easy to see"
+          },
+          {
+            "say": "Snails live on a forest floor where {what}.",
+            "rec": "thrushes find pale snails on the dark leaf litter",
+            "dom": "thrushes find dark snails on the pale grass",
+            "allele": "pale shell",
+            "plural": "snails",
+            "recWord": "pale and easy to see",
+            "domWord": "dark and easy to see"
+          }
+        ]
+      },
+      {
+        "id": "hwd-flow",
+        "topic": "population-genetics",
+        "ask": "flow",
+        "variants": [
+          {
+            "say": "Lizards on a small island are joined each generation by a few lizards that drift over on logs from the mainland.",
+            "place": "island population",
+            "source": "mainland"
+          },
+          {
+            "say": "A wild sunflower population near a farm receives pollen from the crop field every year.",
+            "place": "wild population",
+            "source": "crop field"
+          },
+          {
+            "say": "An island pack of wolves is joined each generation by wolves that cross the winter ice from the mainland.",
+            "place": "island pack",
+            "source": "mainland"
+          },
+          {
+            "say": "A pond population of frogs is joined each spring by frogs from a large lake nearby.",
+            "place": "pond population",
+            "source": "lake"
+          }
+        ]
+      },
+      {
+        "id": "hwd-mate",
+        "topic": "hardy-weinberg",
+        "ask": "mate",
+        "variants": [
+          {
+            "say": "A population of pea plants often self-pollinates."
+          },
+          {
+            "say": "In a captive herd of gazelles, many matings are between relatives."
+          },
+          {
+            "say": "A small population of island birds often mates with close relatives."
+          },
+          {
+            "say": "A weed reproduces partly by self-fertilizing."
+          }
+        ]
+      },
+      {
+        "id": "hwd-het",
+        "topic": "natural-selection",
+        "ask": "het",
+        "variants": [
+          {
+            "say": "In a population of land snails, heterozygotes survive the cold and the heat best."
+          },
+          {
+            "say": "In a population of field mice, heterozygotes resist a common parasite best."
+          },
+          {
+            "say": "In a population of a grass on old mine soil, heterozygotes grow best."
+          },
+          {
+            "say": "In a population of fruit flies in a lab, heterozygotes leave the most offspring."
+          }
+        ]
+      },
+      {
+        "id": "hwd-found",
+        "topic": "population-genetics",
+        "ask": "found",
+        "variants": [
+          {
+            "say": "A storm carries {n} ground beetles to an empty island, where they found a new population."
+          },
+          {
+            "say": "A flood carries {n} seeds of a riverbank plant to a new sandbar, where they found a new population."
+          },
+          {
+            "say": "{n} finches blown off course found a new population on a distant island."
+          },
+          {
+            "say": "A boat carries {n} mice to a small island, where they found a new population."
+          }
+        ]
+      },
+      {
+        "id": "hwd-force",
+        "topic": "population-genetics",
+        "ask": "force",
+        "scenes": [
+          {
+            "id": "drift-wander",
+            "force": "Genetic drift",
+            "text": "A population of {N} {org} lives on a small island. Over 40 generations the frequency of a neutral allele, one with no effect on survival or reproduction, goes from 0.50 to 0.{p2}, with no migrants and no new mutations.",
+            "what": {
+              "q": "If the island held 10,000 {org} instead, how would that allele's frequency most likely change over 40 generations?",
+              "options": [
+                "Much less: it would stay close to 0.50",
+                "About as much: from 0.50 to about 0.{p2}",
+                "More: the allele would be lost",
+                "It would rise toward 1"
+              ],
+              "correct": 0
+            },
+            "fill": [
+              {
+                "org": "beetles"
+              },
+              {
+                "org": "lizards"
+              },
+              {
+                "org": "snails"
+              },
+              {
+                "org": "mice"
+              }
+            ],
+            "nums": {
+              "N": [
+                12,
+                40
+              ],
+              "p2": [
+                10,
+                30
+              ]
+            }
+          },
+          {
+            "id": "drift-storm",
+            "force": "Genetic drift",
+            "text": "A storm kills all but {k} of the {org} on an island, at random: who survived had nothing to do with their genes. Among the survivors one allele is now much rarer than before.",
+            "what": {
+              "q": "While the population stays this small, what is most likely in the next generations?",
+              "options": [
+                "Allele frequencies keep changing by chance, and an allele may be lost",
+                "The rare allele returns to its old frequency",
+                "Allele frequencies stay at their new values",
+                "Selection now favors the rare allele"
+              ],
+              "correct": 0
+            },
+            "fill": [
+              {
+                "org": "beetles"
+              },
+              {
+                "org": "lizards"
+              },
+              {
+                "org": "birds"
+              }
+            ],
+            "nums": {
+              "k": [
+                4,
+                12
+              ]
+            }
+          },
+          {
+            "id": "drift-founder",
+            "force": "Genetic drift",
+            "text": "{k} {org} blown to a new island start a colony. An allele that is rare on the mainland is common among them, and it stays common in the colony.",
+            "what": {
+              "q": "Which change would most likely have made the colony's allele frequencies closer to the mainland's?",
+              "options": [
+                "More founders",
+                "Fewer founders",
+                "More generations on the island",
+                "A larger island for the same founders"
+              ],
+              "correct": 0
+            },
+            "fill": [
+              {
+                "org": "finches"
+              },
+              {
+                "org": "beetles"
+              },
+              {
+                "org": "lizards"
+              }
+            ],
+            "nums": {
+              "k": [
+                3,
+                10
+              ]
+            }
+          },
+          {
+            "id": "drift-bottles",
+            "force": "Genetic drift",
+            "text": "Two sealed bottles each hold {N} fruit flies with the same food and temperature, and in both one allele of a harmless enzyme marker gene starts at 0.5. After 30 generations one bottle has lost that allele, and in the other its frequency is 0.{p2}.",
+            "what": {
+              "q": "What will most likely happen to the two bottles over the next 100 generations?",
+              "options": [
+                "The second keeps changing until the allele is fixed or lost; the first stays without it",
+                "Both move back to 0.5",
+                "Both stay where they are now",
+                "The first bottle gets the allele back"
+              ],
+              "correct": 0
+            },
+            "nums": {
+              "N": [
+                10,
+                30
+              ],
+              "p2": [
+                60,
+                80
+              ]
+            }
+          },
+          {
+            "id": "sel-color",
+            "force": "Natural selection",
+            "text": "On dark lava rock, owls catch pale {org} more often than dark ones. Over {g} generations the allele for dark color rises from 0.3 to 0.8.",
+            "what": {
+              "q": "If pale ash then covered the rock, and owls caught dark {org} more often, what would happen to the dark allele?",
+              "options": [
+                "Its frequency would fall",
+                "It would keep rising",
+                "It would stay at 0.8",
+                "It would change only by chance"
+              ],
+              "correct": 0
+            },
+            "fill": [
+              {
+                "org": "mice"
+              },
+              {
+                "org": "lizards"
+              },
+              {
+                "org": "beetles"
+              }
+            ],
+            "nums": {
+              "g": [
+                15,
+                40
+              ]
+            }
+          },
+          {
+            "id": "sel-antibiotic",
+            "force": "Natural selection",
+            "text": "A population of bacteria is treated with an antibiotic for {g} days. Most cells die; the few resistant ones survive and divide, and soon almost every cell is resistant.",
+            "what": {
+              "q": "Resistance costs the cells some growth. If the treatment stops, what happens to the frequency of the resistance allele?",
+              "options": [
+                "It slowly falls",
+                "It keeps rising",
+                "It stays exactly where it is",
+                "It drops to 0 at once"
+              ],
+              "correct": 0
+            },
+            "nums": {
+              "g": [
+                3,
+                10
+              ]
+            }
+          },
+          {
+            "id": "sel-drought",
+            "force": "Natural selection",
+            "text": "After a drought, only the finches with deep beaks can crack the large, hard seeds that are left, and they raise most of the next generation's young.",
+            "what": {
+              "q": "Beak depth is inherited. What happens to the mean beak depth of the next generation?",
+              "options": [
+                "It is greater than before the drought",
+                "It is smaller than before the drought",
+                "It is the same as before the drought",
+                "Each finch's beak grows deeper during its life instead"
+              ],
+              "correct": 0
+            }
+          },
+          {
+            "id": "sel-armor",
+            "force": "Natural selection",
+            "text": "Sticklebacks in a lake carry an allele for full body armor at a frequency of 0.2. Trout that eat sticklebacks are stocked in the lake, and over {g} generations the allele climbs to 0.7.",
+            "what": {
+              "q": "Which sticklebacks pass on more copies of their alleles since the trout arrived?",
+              "options": [
+                "Fish with full armor",
+                "Fish with little armor",
+                "All the fish equally",
+                "Only fish that grew armor after the trout arrived"
+              ],
+              "correct": 0
+            },
+            "nums": {
+              "g": [
+                10,
+                30
+              ]
+            }
+          },
+          {
+            "id": "flow-pollen",
+            "force": "Gene flow",
+            "text": "Every year pollen blows from a field of crop {crop} into a wild population nearby, and at one gene the wild plants become more like the crop.",
+            "what": {
+              "q": "If a tall hedge stopped the pollen, what would the wild plants' allele frequencies at that gene do?",
+              "options": [
+                "Stop moving toward the crop's",
+                "Keep moving toward the crop's as fast as before",
+                "Jump back to what they were at the start",
+                "Become exactly the crop's"
+              ],
+              "correct": 0
+            },
+            "fill": [
+              {
+                "crop": "sunflowers"
+              },
+              {
+                "crop": "squash"
+              },
+              {
+                "crop": "rice"
+              }
+            ]
+          },
+          {
+            "id": "flow-wolves",
+            "force": "Gene flow",
+            "text": "Each winter about {k} wolves cross the ice from the mainland and join an island pack and breed there, bringing mainland alleles with them.",
+            "what": {
+              "q": "If warmer winters stop the ice from forming, what is most likely in the small island pack?",
+              "options": [
+                "It loses more alleles by drift",
+                "It becomes more like the mainland",
+                "It gains new alleles faster",
+                "Nothing changes"
+              ],
+              "correct": 0
+            },
+            "nums": {
+              "k": [
+                1,
+                4
+              ]
+            }
+          },
+          {
+            "id": "flow-fish",
+            "force": "Gene flow",
+            "text": "Hatchery {fish} are released into a river every year, and they breed with the wild fish there.",
+            "what": {
+              "q": "What happens over the years to the wild population's allele frequencies?",
+              "options": [
+                "They move toward the hatchery stock's",
+                "They move away from the hatchery stock's",
+                "They stay the same",
+                "They change only at genes that help survival"
+              ],
+              "correct": 0
+            },
+            "fill": [
+              {
+                "fish": "salmon"
+              },
+              {
+                "fish": "trout"
+              }
+            ]
+          },
+          {
+            "id": "flow-dam",
+            "force": "Gene flow",
+            "text": "A dam that split a river for 50 years is removed, and {fish} from below the old dam now swim upstream and spawn with the {fish} above it.",
+            "what": {
+              "q": "What happens to the differences in allele frequencies between the two groups?",
+              "options": [
+                "They shrink",
+                "They grow",
+                "They stay the same",
+                "They grow at first, then disappear"
+              ],
+              "correct": 0
+            },
+            "fill": [
+              {
+                "fish": "trout"
+              },
+              {
+                "fish": "salmon"
+              }
+            ]
+          },
+          {
+            "id": "mate-self",
+            "force": "Non-random mating",
+            "text": "A population of {plant} mostly self-pollinates. Over {g} generations the share of heterozygous plants falls.",
+            "what": {
+              "q": "What happens to the frequency of each allele over those generations?",
+              "options": [
+                "It stays the same",
+                "The dominant allele rises",
+                "The recessive allele falls",
+                "Both alleles are lost"
+              ],
+              "correct": 0
+            },
+            "fill": [
+              {
+                "plant": "pea plants"
+              },
+              {
+                "plant": "wheat"
+              },
+              {
+                "plant": "a weed"
+              }
+            ],
+            "nums": {
+              "g": [
+                3,
+                8
+              ]
+            }
+          },
+          {
+            "id": "mate-relatives",
+            "force": "Non-random mating",
+            "text": "In a captive herd of {org}, most matings are between relatives, and more young are born homozygous for recessive alleles than before.",
+            "what": {
+              "q": "What has this changed in the herd?",
+              "options": [
+                "The genotype frequencies, not the allele frequencies",
+                "The allele frequencies, toward the recessive alleles",
+                "Both the genotype and the allele frequencies",
+                "Nothing measurable"
+              ],
+              "correct": 0
+            },
+            "fill": [
+              {
+                "org": "gazelles"
+              },
+              {
+                "org": "wolves"
+              },
+              {
+                "org": "cheetahs"
+              }
+            ]
+          },
+          {
+            "id": "mate-geese",
+            "force": "Non-random mating",
+            "text": "Snow geese come in a white form and a blue form, set mostly by one gene. Each goose pairs with a mate of its own color, and white pairs and blue pairs raise the same number of young.",
+            "what": {
+              "q": "Compared with random mating, what would a survey of the geese find at the color gene?",
+              "options": [
+                "Fewer heterozygotes, with the same allele frequencies",
+                "More heterozygotes",
+                "A rising frequency of the white allele",
+                "A new allele"
+              ],
+              "correct": 0
+            }
+          },
+          {
+            "id": "mut-new",
+            "force": "Mutation",
+            "text": "A copying error in a germ cell of one {org} changes one base in a gene, making an allele that no individual in the population had before.",
+            "what": {
+              "q": "How much does this one event change the population's allele frequencies?",
+              "options": [
+                "Very little: one new copy among many",
+                "A great deal, at once",
+                "Not at all, because mutations are never inherited",
+                "It doubles the new allele's frequency every generation"
+              ],
+              "correct": 0
+            },
+            "fill": [
+              {
+                "org": "mouse"
+              },
+              {
+                "org": "fruit fly"
+              },
+              {
+                "org": "bird"
+              }
+            ]
+          },
+          {
+            "id": "mut-virus",
+            "force": "Mutation",
+            "text": "In a virus population, a change in one base of the gene for a surface protein creates a version of the gene never seen before in that population.",
+            "what": {
+              "q": "If the new version helps the virus escape antibodies, what can happen next?",
+              "options": [
+                "Selection can raise its frequency",
+                "It stays at one copy for good",
+                "It disappears, as new versions always do",
+                "Every virus switches to it at once"
+              ],
+              "correct": 0
+            }
+          },
+          {
+            "id": "mut-culture",
+            "force": "Mutation",
+            "text": "A culture of bacteria is grown from a single cell. After many divisions, a few cells carry a version of a gene that the first cell did not have.",
+            "what": {
+              "q": "Did the new version have to help the cells to arise?",
+              "options": [
+                "No: new versions arise whether or not they help",
+                "Yes: only helpful versions arise",
+                "Yes: the cells made it because they needed it",
+                "No: it must have come from another culture"
+              ],
+              "correct": 0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "explore": {
+    "about": "Explore's own words (tools v2 2026-12-22, docs/tools-v2-bio-hardy-weinberg-drift-brief.md): four tabs, the purpose line of each, the notebook titles, the takeaways, the tour.",
+    "tabs": {
+      "drift": "Drift",
+      "sel": "Selection",
+      "flow": "Gene flow",
+      "mate": "Inbreeding (F)"
+    },
+    "tabsShort": {
+      "drift": "Drift",
+      "sel": "Select",
+      "flow": "Flow",
+      "mate": "Inbreeding"
+    },
+    "purpose": {
+      "drift": "See chance alone change allele frequencies, most in small populations.",
+      "sel": "See survival push allele frequencies one way.",
+      "flow": "See migrants pull an island toward the mainland.",
+      "mate": "See inbreeding change genotypes, not p. F: the chance a beetle's two copies are identical by descent."
+    },
+    "cue": "Drag the shore to change the island",
+    "bookTitle": "p over 100 generations, ten islands",
+    "mateTitle": "Genotypes; lines show Hardy-Weinberg",
+    "mateKey": "Genotype and its share",
+    "mateSign": "Very large · no drift",
+    "takeaway": {
+      "drift": "Small populations lose alleles by chance alone; large ones barely drift.",
+      "sel": "Selection moves allele frequencies in a set direction: toward the genotype that leaves more offspring.",
+      "flow": "Gene flow makes populations more alike and works against drift."
+    },
+    "tour": {
+      "main": "Drag this to change the force on this tab. The whole run redraws at once.",
+      "time": "Drag the time bar to read any generation, or press Watch it to see the generations replace each other.",
+      "newRun": "New run keeps the settings and draws new chance events. On Inbreeding (F), drag p on the notebook."
+    },
+    "refNote": "Mutation (A to a at a rate u, and back at v) is in the model, step 2 above, but it is far too slow to see in 100 generations, so it has no tab of its own.",
+    "mateRing": "identical by descent"
   }
 }

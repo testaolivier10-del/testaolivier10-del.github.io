@@ -32,13 +32,13 @@
      answer is dropped, so a right answer is never called a slip). */
   function help(part, hint, slips, near){
     part.hint = hint;
-    if(slips) part.slips = slips.filter(function(x){ return x && isFinite(x.value) && (part.type !== 'num' || Math.abs(x.value - part.answer) > (near ? 1 : 2) * part.tol); });
+    if(slips) part.slips = slips.filter(function(x){ return x && isFinite(x.value) && (part.type === 'choice' ? x.value !== part.correct : part.type !== 'num' || Math.abs(x.value - part.answer) > (near ? 1 : 2) * part.tol); });
     return part;
   }
   /* For whole-number counts (meiosis, operons; review 2026-12-22): a slip one away from the answer is the most common
      wrong answer (n for n + 1), so only a slip the grader would accept is dropped. */
   function helpN(part, hint, slips){ return help(part, hint, slips, true); }
-  function slip(value, why){ return { value: value, why: why }; }
+  function slip(value, why, mark){ return mark ? { value: value, why: why, mark: mark } : { value: value, why: why }; }
   function tableHtml(cols, rows, caption){
     return '<table class="bio-data">' + (caption ? '<caption>' + caption + '</caption>' : '') + '<thead><tr>' + cols.map(function(c){ return '<th scope="col">' + c + '</th>'; }).join('') + '</tr></thead><tbody>' +
       rows.map(function(r){ return '<tr>' + r.map(function(v, i){ return i === 0 ? '<th scope="row">' + v + '</th>' : '<td>' + v + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
@@ -747,10 +747,300 @@
   }
 
 
+  /* ------------------------------------------------ 11. graphs (graph builder, tools v2 2026-12-22) */
+  /* Graph builder's two practice kinds (docs/tools-v2-bio-graph-builder-brief.md):
+     graphData(r, tpl): a new data table from one of the data's experiment templates (graph-builder.json
+       "templates"), the same shape as an authored data set (columns, iv, dv, type, rows, err, typeWhy, justify, scale),
+       for the "Plot the data" part; its reference scale comes from graphScale and passes ApBioMath.graph.checkScale.
+     gtype (Which graph?): an experiment in words (graph-builder.json "practice"), three parts: the x-axis variable,
+       the kind of graph, the reason. */
+  var GB_TYPES = ['Line graph', 'Bar graph', 'Scatter plot'], GB_TID = ['line', 'bar', 'scatter'];
+  var GB_WHY = ['The independent variable is continuous, so joining the means shows the trend between the values tested',
+    'The independent variable is a set of separate categories, so each group gets its own bar',
+    'Each point is a separate individual and both variables were measured, so the points are not joined',
+    'Data with error bars always go on a line graph'];
+  function r6(x){ return M.round(x, 6); }
+  /* A full-credit reference scale for these values (bar: from zero; positives far from zero may start above it). */
+  function graphScale(values, opts){
+    opts = opts || {};
+    var lo = Math.min.apply(null, values), hi = Math.max.apply(null, values), best = null;
+    var nice = [0.005, 0.01, 0.02, 0.025, 0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100, 200, 250, 500];
+    nice.forEach(function(iv){
+      var min, max;
+      if(opts.bar || lo < 0) min = Math.min(0, Math.floor(lo / iv + 1e-9) * iv);
+      else min = lo > 0.5 * hi ? Math.floor(lo / iv + 1e-9) * iv : 0;
+      max = Math.ceil(Math.max(hi, opts.bar || lo < 0 ? 0 : hi) / iv - 1e-9) * iv;
+      if(max <= hi - 1e-9) max += iv;
+      if(max - hi < 1e-9 && opts.room) max += iv;
+      min = r6(min); max = r6(max);
+      var steps = Math.round((max - min) / iv);
+      if(steps < 4 || steps > 15) return;
+      var fails = M.graph.checkScale({ min: min, max: max, interval: iv }, values, { bar: opts.bar }).filter(function(x){ return !x.ok; });
+      if(fails.length) return;
+      var score = Math.abs(steps - 8);
+      if(!best || score < best.score) best = { min: min, max: max, interval: iv, score: score };
+    });
+    return best ? { min: best.min, max: best.max, interval: best.interval } : null;
+  }
+  function gbFmt(v, d){ return r6(M.round(v, d)); }
+  /* ±2 SE for a mean y, kept inside what the quantity can be (review 2026-12-22, must fix 1): a volume, a rate, a percent
+     or a count cannot go below its floor (0, or the 6 mm disc) or above its ceiling (100%), so the bar is cut there; a
+     reading of exactly the floor (0 at time 0) has no spread at all. */
+  function gbErr(e, y, lo, hi, d){
+    e = gbFmt(e, d);
+    if(lo != null) e = Math.min(e, gbFmt(y - lo, d));
+    if(hi != null) e = Math.min(e, gbFmt(hi - y, d));
+    return Math.max(0, e);
+  }
+  /* the y value of a template's model at x (or the category's mean) */
+  function gbModel(m, x, k){
+    switch(m.kind){
+      case 'peak': return m.base + m.top * Math.exp(-Math.pow((x - m.at) / m.width, 2));
+      case 'sat': return m.base + m.top * x / (m.half + x);
+      case 'lin': return m.a + m.b * x;
+      case 'decay': return m.base + m.top * Math.exp(-x / m.scale);
+      case 'logistic': return m.top / (1 + Math.exp(-(x - m.mid) / m.scale));
+      case 'power': return m.a * Math.pow(x, m.b);
+      default: return 0;
+    }
+  }
+  function gbPick(r, a, n){ var s = r.shuffle(a); return s.slice(0, n); }
+  function graphData(r, t){
+    var cat = t.type === 'bar', xs, rows = [], err = t.err ? [] : null, mdl = {}, k;
+    // the variant first (it may carry its own model ranges, x range and x decimals: each seed its own mass, each
+    // amylase its own optimum pH; review 2026-12-22), then the model with its parameters drawn from their ranges
+    var variant = t.variants ? r.pick(t.variants) : null, model = Object.assign({}, t.model || {}, variant && variant.model || {});
+    var xr = variant && variant.xr || t.xr, dx = variant && variant.dx != null ? variant.dx : t.dx;
+    Object.keys(model).forEach(function(key){ var v = model[key]; mdl[key] = Array.isArray(v) ? (typeof v[0] === 'number' ? r6(r.real(v[0], v[1])) : r.pick(v)) : v; });
+    if(cat){
+      var cats = variant && variant.cats ? variant.cats : t.cats, nc = r.int(t.n[0], Math.min(t.n[1], cats.length));
+      var chosen = (t.keepFirst ? [cats[0]].concat(gbPick(r, cats.slice(1), nc - 1)) : gbPick(r, cats, nc));
+      chosen.forEach(function(c){ var mean = r.real(c.lo, c.hi); rows.push([c.name, gbFmt(mean, t.d)]); if(err) err.push(gbErr(Math.max(t.eMin || 0.1, mean * r.real(t.eRel[0], t.eRel[1])), gbFmt(mean, t.d), t.floor == null ? 0 : t.floor, t.ceil, t.d)); });
+    } else if(t.type === 'line'){
+      var lv = variant && variant.levels ? variant.levels : r.pick(t.levels);
+      xs = lv.slice();
+      xs.forEach(function(x){ var y = gbModel(mdl, x) * (1 + r.normal(0, t.noise || 0.03)); y = Math.min(t.ceil == null ? 1e9 : t.ceil, Math.max(t.floor == null ? -1e9 : t.floor, y)); rows.push([x, gbFmt(y, t.d)]); if(err) err.push(gbErr(Math.max(t.eMin || 0.1, Math.abs(y) * r.real(t.eRel[0], t.eRel[1])), gbFmt(y, t.d), t.floor, t.ceil, t.d)); });
+    } else {
+      var n = r.int(t.n[0], t.n[1]);
+      for(k = 0; k < n; k++){ var x = gbFmt(r.real(xr[0], xr[1]), dx), y = gbModel(mdl, x) * (1 + r.normal(0, t.noise || 0.05)); rows.push([x, gbFmt(y, t.d)]); }
+    }
+    var cols = t.columns.map(function(c){ return Object.assign({}, c); });
+    var vv = Object.assign({ n: t.trials ? r.int(t.trials[0], t.trials[1]) : '', rows: rows.length }, variant || {});
+    delete vv.cats; delete vv.levels; delete vv.model; delete vv.xr; delete vv.dx;
+    cols.forEach(function(c){ c.name = fill(c.name, vv); });
+    var xn = cols[0].name, ind = fill(t.ind || 'individual', vv), ys = rows.map(function(x){ return x[1]; });
+    var all = ys.concat(err ? ys.map(function(v, i){ return v + err[i]; }).concat(ys.map(function(v, i){ return v - err[i]; })) : []);
+    var scale = { y: graphScale(all, { bar: cat }) };
+    if(!cat) scale.x = graphScale(rows.map(function(x){ return x[0]; }), {});
+    var low = xn.charAt(0).toLowerCase() + xn.slice(1), cats2 = cat ? (t.catWord ? fill(t.catWord, vv) : 'groups') : '';
+    var why = {
+      line: { line: xn + ' is continuous and was set at chosen values, so a line graph joining the means shows the trend across the range.',
+        bar: 'Bars suit separate categories. ' + xn + ' is a number scale, and bars would hide the trend between the values tested.',
+        scatter: 'Accepted: many rubrics take a scatter plot for means at set values of a continuous variable. A line graph, joining the means, shows the trend more clearly, so it is the best choice here.' },
+      bar: { line: 'The ' + cats2 + ' are separate categories with no order between them, so a line joining them would suggest values in between that do not exist.',
+        bar: 'The ' + cats2 + ' are separate categories, so each gets its own bar.',
+        scatter: 'The ' + cats2 + ' are categories, not numbers, so they cannot go on a number scale.' },
+      scatter: { line: 'Each point is a different ' + ind + ', and ' + low + ' was measured, not set, so joining the points in order would draw a path that means nothing.',
+        bar: low.charAt(0).toUpperCase() + low.slice(1) + ' is a continuous number, not a category, and each ' + ind + ' is an individual.',
+        scatter: 'Each point is one ' + ind + ' with two measured values, so a scatter plot shows whether the two are related.' } }[t.type];
+    var jwhy = {
+      line: ['Right: ' + low + ' is continuous, and joining the means shows the trend.', low.charAt(0).toUpperCase() + low.slice(1) + ' lies on a continuous scale, not in separate categories.', 'Each value is a mean at a level the investigators set, not a separate measured individual.', 'Error bars can go on bar graphs and line graphs alike; they do not decide the type.'],
+      bar: ['The ' + cats2 + ' are not on a continuous scale: there is nothing between one and the next.', 'Right: the ' + cats2 + ' are separate categories.', 'Each value is a group mean for a treatment the investigators chose, not a measured individual.', 'Error bars can go on bar graphs; here the categories decide the type.'],
+      scatter: ['The investigators did not set ' + low + '; each value belongs to a different ' + ind + ', so there is no trend line to draw between means.', low.charAt(0).toUpperCase() + low.slice(1) + ' is a continuous number, not a set of categories.', 'Right: separate individuals with two measured variables call for a scatter plot.', 'There are no error bars here, and error bars never decide the type anyway.'] }[t.type];
+    return { id: 'gen-' + t.id, gen: t.id, topic: t.topic, title: fill(t.title, vv), text: '<p>' + fill(t.text, vv) + '</p>', caption: fill(t.caption, vv), columns: cols, iv: cols[0].id, dv: cols[1].id, type: t.type,
+      rows: rows, err: err, typeWhy: why, justify: { correct: { line: 0, bar: 1, scatter: 2 }[t.type], why: jwhy }, scale: scale, alsoAccept: t.type === 'line' ? ['scatter'] : undefined };
+  }
+  /* Which graph? */
+  function genGtype(r, c){
+    var v = c.variants ? r.pick(c.variants) : {}, vv = Object.assign({}, v);
+    if(c.counts) Object.keys(c.counts).forEach(function(k){ var a = c.counts[k]; vv[k] = r.int(a[0], a[1]); });
+    if(c.lists) Object.keys(c.lists).forEach(function(k){ var a = c.lists[k], n = r.int(a.n[0], a.n[1]); vv[k] = gbList(gbPick(r, a.items, n)); vv[k + 'N'] = n; });
+    var iv = fill(c.iv, vv), dv = fill(c.dv, vv), flip = r.int(0, 1) === 1;
+    var x = { kind: 'gtype', type: c.type, iv: iv, dv: dv, order: flip ? [dv, iv] : [iv, dv], sketch: c.sketch || c.type, ind: c.ind ? fill(c.ind, vv) : '' };
+    // the reasons in their own order, not the kinds' (review 2026-12-22: option n was always the reason for kind n)
+    x.whyOrder = r.shuffle([0, 1, 2, 3]);
+    x.text = '<p>' + fill(c.text, vv) + '</p>';
+    x.label = 'An experiment: ' + iv + ' and ' + dv;
+    return x;
+  }
+  function gbList(a){ return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  function gtype(x){
+    var ti = GB_TID.indexOf(x.type), xi = x.order.indexOf(x.iv);
+    var whyX = { line: 'The investigators chose the values of ' + x.iv + '; ' + x.dv + ' is what they measured, so it goes on the y-axis.',
+      bar: 'The investigators chose the groups (' + x.iv + '); ' + x.dv + ' is what they measured.',
+      scatter: 'Both were measured on each ' + (x.ind || 'individual') + '; ' + x.iv + ' is the one that explains or predicts the other, so it goes on the x-axis.' }[x.type];
+    var wo = x.whyOrder || [0, 1, 2, 3], wc = wo.indexOf(ti), cap = function(s){ return s.charAt(0).toUpperCase() + s.slice(1); }, ind = x.ind || 'individual';
+    // what each wrong pick means (review 2026-12-22): scatter for a line context is accepted by many rubrics, only not the best
+    var typeSlip = { line: [null, slip(1, 'Bars suit separate groups. ' + cap(x.iv) + ' is a number scale the investigators set, and bars would hide the trend between the values tested.'),
+        slip(2, 'Accepted by many rubrics: a scatter plot of the means at set values is not wrong. A line graph shows more, because joining the means shows the trend between the values tested, so it is the best choice here.', 'Not the best')],
+      bar: [slip(0, 'The groups (' + x.iv + ') are separate categories with no order between them; a line joining them would suggest values in between that do not exist.'), null,
+        slip(2, 'The groups (' + x.iv + ') are categories, not numbers, so they cannot go on a number scale.')],
+      scatter: [slip(0, 'Each point is a different ' + ind + ', and both values were measured, not set; joining the points in order would draw a path that means nothing.'),
+        slip(1, cap(x.iv) + ' is a continuous number measured on each ' + ind + ', not a set of separate groups.'), null] }[x.type];
+    var reasonOf = ['a line graph', 'a bar graph', 'a scatter plot'];
+    var whySlips = wo.map(function(k, i){ return i === wc ? null : k === 3 ? slip(i, 'Error bars can go on bar graphs and line graphs alike; they never decide the kind of graph.') : slip(i, 'That is the reason for ' + reasonOf[k] + ', which these data do not call for.'); });
+    var parts = [
+      help(choice('x', 'Which variable goes on the x-axis?', x.order.map(cap), xi, '4.A'), x.type === 'scatter' ? 'On a scatter plot, put the variable that explains or predicts the other on the x-axis.' : 'The independent variable (what the investigators chose or changed) goes on the x-axis.',
+        [slip(1 - xi, x.type === 'scatter' ? 'The variable to be explained or predicted is ' + x.dv + '. The variable that explains or predicts it, ' + x.iv + ', goes on the x-axis.' : cap(x.dv) + ' is what was measured, the dependent variable: it goes on the y-axis.')]),
+      help(choice('type', 'Which kind of graph shows these data best?', GB_TYPES, ti, '4.A'), 'Ask what the x variable is: a number scale the investigators set (line), separate groups (bar), or a value measured on each individual (scatter).', typeSlip),
+      help(choice('why', 'Why does that kind fit?', wo.map(function(k){ return GB_WHY[k]; }), wc, '4.A'), 'The kind of variable on the x-axis decides the graph, not the error bars.', whySlips)
+    ];
+    var steps = ['<b>x-axis:</b> ' + whyX,
+      '<b>Kind of graph:</b> ' + { line: x.iv.charAt(0).toUpperCase() + x.iv.slice(1) + ' is a continuous number scale that was set at chosen values: join the means with a line.', bar: 'Each group (' + x.iv + ') is a separate category with nothing between one and the next: one bar each.', scatter: 'Each point is a separate ' + (x.ind || 'individual') + ' with two measured values: plot the points and do not join them.' }[x.type],
+      '<b>Reason:</b> ' + GB_WHY[ti] + '.'];
+    return { parts: parts, steps: steps };
+  }
+
+  /* ------------------------------------------------ 12. forces of evolution (hardy-weinberg-drift, tools v2) */
+  /* "Predict the population" (docs/tools-v2-bio-hardy-weinberg-drift-brief.md), kind hwd. Every number comes from
+     the tool's own model (ApBioMath.popgen.pool and .zygotes), so the page, its picture and the key agree:
+       sel   one generation of selection against a phenotype (q after selection, which way it moved)
+       flow  gene flow: p after one generation and after t generations, p_t = p_m + (p₀ − p_m)(1 − m)ᵗ
+       mate  non-random mating: Aa and AA frequencies with F, does p change
+       het   heterozygote advantage: the stable q, q* = s / (s + t) with w_AA = 1 − s, w_aa = 1 − t
+       found founders: the chance that n founders carry no copy of an allele with frequency q, (1 − q)^(2n)
+       force which force acts in a described population, and what it changes */
+  var HWD_FORCE = ['Genetic drift', 'Natural selection', 'Gene flow', 'Non-random mating', 'Mutation'];
+  /* what each force does, in the hint and the worked solution of Which force (one per force, in HWD_FORCE's order) */
+  var HWD_WHAT = ['it changes allele frequencies in no set direction, by chance, and most in small populations', 'it changes allele frequencies toward the alleles that help survival or reproduction', 'it moves allele frequencies toward those of the other population', 'it changes genotype frequencies (fewer heterozygotes) but not allele frequencies', 'it makes a new allele, but on its own changes allele frequencies very slowly'];
+  var HWD_DIR = ['It rises', 'It falls', 'It stays the same'];
+  function q3(v){ return r6(M.round(v, 3)); }
+  /* heterozygote advantage's q* = s / (s + t) and the inbreeding genotype formulas are not in the AP® Biology CED: marked
+     (review 2026-12-22 should fix 11; founders' (1 − q)^(2n) is the product rule on the founder effect, 7.3, and stays) */
+  var BEYOND = '<p class="bt-small"><b>Beyond the AP® exam.</b> This formula is not in the AP® Biology course framework; it is here for students who want to go further.</p>';
+  /* gene flow's two keys and the values a student could give instead: the start p, the linear slip, one generation */
+  function flowKeys(x){
+    var p1 = (1 - x.m) * x.p + x.m * x.pm, pt = x.pm + (x.p - x.pm) * Math.pow(1 - x.m, x.t);
+    return { p1: q3(p1), pt: q3(pt), lin: q3(x.p + x.t * (q3(p1) - x.p)) };
+  }
+  function flowClear(x){
+    var k = flowKeys(x), t1 = M.tol(k.p1, 3), tt = M.tol(k.pt, 3);
+    var e = 1e-9;
+    return Math.abs(k.p1 - x.p) > 2 * t1 + e && Math.abs(k.pt - k.lin) > 2 * tt + e && Math.abs(k.pt - k.p1) > 2 * tt + e && Math.abs(k.pt - x.p) > 2 * tt + e;
+  }
+  function genHwd(r, c){
+    var ask = c.ask, v = c.variants ? r.pick(c.variants) : {}, x = { kind: 'hwd', ask: ask, v: v };
+    if(ask === 'sel'){
+      // selection against one phenotype: the recessive (aa) or the dominant (AA and Aa)
+      var rec = r.int(0, 2) > 0, p = r.int(4, 16) * 0.05, w = r.pick([0, 0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.9]);
+      x.p = q3(p); x.rec = rec; x.w = w; x.wv = rec ? [1, 1, w] : [w, w, 1];
+      x.text = '<p>' + fill(v.say, { what: rec ? v.rec : v.dom }) + ' The ' + v.allele + ' allele <i>a</i> is recessive. At the start the frequency of <i>A</i> is <b>p = ' + F(x.p, 2) + '</b>, the population mates at random and is very large, so chance plays no part.</p> <p>' +
+        (rec ? 'Only <i>aa</i> ' + v.plural + ' are ' + v.recWord + ': they leave ' + (w === 0 ? 'no offspring' : 'offspring at a relative fitness of <b>' + F(w, 2) + '</b>') + ', while <i>AA</i> and <i>Aa</i> have fitness 1.'
+          : '<i>AA</i> and <i>Aa</i> ' + v.plural + ' show the dominant phenotype and are ' + v.domWord + ': they leave ' + (w === 0 ? 'no offspring' : 'offspring at a relative fitness of <b>' + F(w, 2) + '</b>') + ', while <i>aa</i> has fitness 1.') + '</p>';
+      x.label = 'Selection against ' + (rec ? 'aa' : 'the dominant phenotype') + ', p = ' + F(x.p, 2);
+      return x;
+    }
+    if(ask === 'flow'){
+      /* only clear-cut draws (review 2026-12-22, must fix 4): after one generation p has moved by more than twice the
+         grading tolerance (so "nothing changed" is never graded right), and after t generations the exact answer is
+         more than twice the tolerance away from the linear slip (so the part tests "the gap shrinks by (1 − m)"). */
+      for(var ft = 0; ft < 200; ft++){
+        var p0 = r.int(1, 19) * 0.05, pm = r.int(1, 19) * 0.05; while(Math.abs(pm - p0) < 0.15) pm = r.int(1, 19) * 0.05;
+        x.p = q3(p0); x.pm = q3(pm); x.m = r.pick([0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3]); x.t = r.int(2, 8);
+        if(flowClear(x)) break;
+      }
+      x.place = v.place || 'island population'; x.source = v.source || 'mainland';
+      x.text = '<p>' + v.say + ' In the ' + x.place + ' the frequency of allele <i>A</i> is <b>p = ' + F(x.p, 2) + '</b>; in the ' + x.source + ' it is <b>' + F(x.pm, 2) + '</b>. Each generation, alleles from the ' + x.source + ' make up <b>' + Math.round(x.m * 100) + '%</b> of the ' + x.place + '\'s gene pool. Treat the ' + x.place + ' as large (no drift) and let nothing else act.</p>';
+      x.label = 'Gene flow: p ' + F(x.p, 2) + ', source ' + F(x.pm, 2) + ', ' + Math.round(x.m * 100) + '% migrants';
+      return x;
+    }
+    if(ask === 'mate'){
+      x.p = q3(r.int(2, 18) * 0.05); x.F = r.pick([0.1, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.75]);
+      x.text = BEYOND + '<p>' + v.say + ' The frequency of allele <i>A</i> is <b>p = ' + F(x.p, 2) + '</b>. The inbreeding coefficient is <b>F = ' + F(x.F, 2) + '</b>: the chance that an individual\'s two copies of the gene are identical by descent (both copied from one ancestor\'s copy). Genotypes then are <i>AA</i> = p²(1 − F) + pF, <i>Aa</i> = 2pq(1 − F) and <i>aa</i> = q²(1 − F) + qF.</p>';
+      x.label = 'Inbreeding (F): p ' + F(x.p, 2) + ', F ' + F(x.F, 2);
+      return x;
+    }
+    if(ask === 'het'){
+      x.s = r.pick([0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5]); x.t = r.pick([0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1]);
+      if(x.s === x.t) x.t = x.s === 1 ? 0.5 : r6(Math.min(1, x.s + 0.1));
+      x.text = BEYOND + '<p>' + v.say + ' Relative fitnesses: <i>AA</i> <b>' + F(1 - x.s, 2) + '</b>, <i>Aa</i> <b>1</b>, <i>aa</i> <b>' + F(1 - x.t, 2) + '</b>. With heterozygote advantage the frequencies settle where q = s / (s + t), with w<sub>AA</sub> = 1 − s and w<sub>aa</sub> = 1 − t.</p>';
+      x.label = 'Heterozygote advantage: fitness ' + F(1 - x.s, 2) + ', 1, ' + F(1 - x.t, 2);
+      return x;
+    }
+    if(ask === 'found'){
+      // only clear cases for the comparison: one copy in 2n at least twice q, at most half of it, or within a quarter of it
+      for(var tr = 0; tr < 60; tr++){ x.n = r.int(2, 10); x.q = q3(r.pick([0.02, 0.03, 0.04, 0.05, 0.06, 0.08, 0.1, 0.12, 0.15, 0.2, 0.25])); var ra = 1 / (2 * x.n) / x.q; if(ra >= 2 || ra <= 0.5 || (ra >= 0.8 && ra <= 1.25)) break; }
+      x.text = '<p>' + fill(v.say, { n: x.n }) + ' In the source population the allele <i>a</i> has frequency <b>q = ' + F(x.q, 2) + '</b>. Each founder carries two copies of the gene, each one <i>a</i> with chance q, independently.</p>';
+      x.label = x.n + ' founders, q = ' + F(x.q, 2);
+      return x;
+    }
+    // force: a described population and what is changing it
+    var sc = r.pick(c.scenes), vv = Object.assign({}, sc.fill ? r.pick(sc.fill) : {});
+    if(sc.nums) Object.keys(sc.nums).forEach(function(k){ var a = sc.nums[k]; vv[k] = r.int(a[0], a[1]); });
+    // the second part is the scene's own question (review 2026-12-22, should fix 5): what follows in this population,
+    // not a restatement of the force, with its options in a new order each time
+    var ord = r.shuffle(sc.what.options.map(function(o, i){ return i; }));
+    x.force = sc.force; x.sc = sc.id; x.vv = vv;
+    x.what = { q: fill(sc.what.q, vv), options: ord.map(function(i){ return fill(sc.what.options[i], vv); }), correct: ord.indexOf(sc.what.correct) };
+    x.text = '<p>' + fill(sc.text, vv) + '</p>';
+    x.label = 'Which force: ' + sc.id;
+    return x;
+  }
+  function hwd(x){
+    var Gp = M.popgen, parts, steps;
+    if(x.ask === 'sel'){
+      var z = Gp.zygotes(x.p, 0), p1 = Gp.pool({ w: x.wv }, z), q0 = 1 - x.p, q1 = q3(1 - p1);
+      var mean = z[0] * x.wv[0] + z[1] * x.wv[1] + z[2] * x.wv[2];
+      parts = [help(num('q1', 'Frequency of a after one generation of selection (q′)', q1, 3, '', '5.A'), 'Start from p², 2pq and q². Each genotype passes on alleles in proportion to its frequency times its fitness: q′ = (½·2pq·w_Aa + q²·w_aa) / (p²·w_AA + 2pq·w_Aa + q²·w_aa).',
+          [slip(q3(q0), 'That is q before selection. Weight each genotype by its fitness first.'), slip(q3(q0 * q0 * x.wv[2] + 0), 'That is the frequency of aa individuals that survive, not the allele frequency among all the survivors.'), slip(q3(1 - x.p * x.wv[0]), 'Weight the genotypes, not the alleles.')]),
+        help(choice('dir', 'How does the frequency of a change?', HWD_DIR, q1 < q0 - 1e-9 ? 1 : q1 > q0 + 1e-9 ? 0 : 2, '6.C'), 'Selection against the phenotype a gives removes a; selection against the dominant phenotype removes A, so a rises.')];
+      steps = ['<b>Before selection:</b> p² = ' + F(z[0], 4) + ', 2pq = ' + F(z[1], 4) + ', q² = ' + F(z[2], 4) + '.',
+        '<b>Weighted by fitness:</b> ' + F(z[0], 4) + ' × ' + F(x.wv[0], 2) + ' + ' + F(z[1], 4) + ' × ' + F(x.wv[1], 2) + ' + ' + F(z[2], 4) + ' × ' + F(x.wv[2], 2) + ' = ' + F(mean, 4) + ' (the mean fitness).',
+        '<b>a among the survivors\' gametes:</b> q′ = (½ × ' + F(z[1] * x.wv[1], 4) + ' + ' + F(z[2] * x.wv[2], 4) + ') / ' + F(mean, 4) + ' = <b>' + F(q1, 3) + '</b>, ' + (q1 < q0 ? 'down' : q1 > q0 ? 'up' : 'unchanged') + ' from ' + F(q0, 3) + '.'];
+      return { parts: parts, steps: steps };
+    }
+    if(x.ask === 'flow'){
+      var p1f = q3(Gp.pool({ m: x.m, pm: x.pm }, Gp.zygotes(x.p, 0))), pt = x.p, k;
+      for(k = 0; k < x.t; k++) pt = Gp.pool({ m: x.m, pm: x.pm }, Gp.zygotes(pt, 0));
+      pt = q3(pt);
+      parts = [help(num('p1', 'p in the ' + x.place + ' after one generation', p1f, 3, '', '5.A'), 'p′ = (1 − m)·p + m·p_m: the population\'s own share plus the migrants\' share.',
+          [slip(q3(x.m * x.pm + x.p), 'The migrants replace a share of the gene pool: multiply the population\'s own p by (1 − m).'), slip(q3((x.p + x.pm) / 2), 'That is the plain average; weight by the migrants\' share m.')]),
+        help(num('pt', 'p in the ' + x.place + ' after ' + x.t + ' generations', pt, 3, '', '5.A'), 'Each generation the gap to the ' + x.source + ' shrinks by the factor (1 − m): p_t = p_m + (p₀ − p_m)(1 − m)ᵗ.',
+          [slip(q3(x.p + x.t * (p1f - x.p)), 'The change is not the same each generation: the gap shrinks by (1 − m) each time.'), slip(p1f, 'That is after one generation.')])];
+      steps = ['<b>One generation:</b> p′ = (1 − ' + F(x.m, 2) + ') × ' + F(x.p, 2) + ' + ' + F(x.m, 2) + ' × ' + F(x.pm, 2) + ' = <b>' + F(p1f, 3) + '</b>.',
+        '<b>' + x.t + ' generations:</b> the gap ' + F(x.p - x.pm, 2) + ' shrinks by ' + F(1 - x.m, 2) + ' each generation: ' + F(x.pm, 2) + ' + (' + F(x.p - x.pm, 2) + ') × ' + F(1 - x.m, 2) + '<sup>' + x.t + '</sup> = <b>' + F(pt, 3) + '</b>, moving toward the ' + x.source + '\'s ' + F(x.pm, 2) + '.'];
+      return { parts: parts, steps: steps };
+    }
+    if(x.ask === 'mate'){
+      var zz = Gp.zygotes(x.p, x.F), q = 1 - x.p, het = q3(zz[1]), AA = q3(zz[0]);
+      parts = [help(num('het', 'Frequency of Aa', het, 3, '', '5.A'), 'Aa = 2pq(1 − F).', [slip(q3(2 * x.p * q), 'That is 2pq for random mating: multiply by (1 − F).'), slip(q3(2 * x.p * q * x.F), 'That is 2pq × F. Multiply 2pq by (1 − F).')]),
+        help(num('AA', 'Frequency of AA', AA, 3, '', '5.A'), 'AA = p²(1 − F) + pF.', [slip(q3(x.p * x.p), 'That is p² for random mating; inbreeding adds pF of homozygotes.')]),
+        help(choice('p', 'After a generation of this mating, how does the frequency of A change?', HWD_DIR, 2, '6.C'), 'Count the alleles: AA + ½·Aa.')];
+      steps = ['<b>Aa:</b> 2 × ' + F(x.p, 2) + ' × ' + F(q, 2) + ' × (1 − ' + F(x.F, 2) + ') = <b>' + F(het, 3) + '</b> (random mating would give ' + F(2 * x.p * q, 3) + ').',
+        '<b>AA:</b> ' + F(x.p, 2) + '² × (1 − ' + F(x.F, 2) + ') + ' + F(x.p, 2) + ' × ' + F(x.F, 2) + ' = <b>' + F(AA, 3) + '</b>.',
+        '<b>p:</b> AA + ½·Aa = ' + F(AA, 3) + ' + ' + F(het / 2, 4) + ' = ' + F(zz[0] + zz[1] / 2, 3) + ': the same p. Inbreeding moves alleles into homozygotes; it does not change their frequency.'];
+      return { parts: parts, steps: steps };
+    }
+    if(x.ask === 'het'){
+      var qs = q3(x.s / (x.s + x.t));
+      parts = [help(num('q', 'Frequency of a where the population settles (q*)', qs, 3, '', '5.A'), 'q* = s / (s + t): s is how much AA falls short of Aa, t how much aa falls short.',
+          [slip(q3(x.t / (x.s + x.t)), 'That is p*, the frequency of A. The allele whose homozygote is fitter ends up more common.'), slip(q3(1 - x.t), 'That is aa\'s fitness, not an allele frequency.')]),
+        help(choice('keep', 'What happens to the two alleles over many generations?', ['Both stay in the population', 'A replaces a', 'a replaces A'], 0, '6.C'), 'Each allele is favored when it is rare, because it then sits mostly in heterozygotes.')];
+      steps = ['<b>Shortfalls:</b> s = 1 − ' + F(1 - x.s, 2) + ' = ' + F(x.s, 2) + ' for AA, t = 1 − ' + F(1 - x.t, 2) + ' = ' + F(x.t, 2) + ' for aa.',
+        '<b>Balance:</b> q* = ' + F(x.s, 2) + ' / (' + F(x.s, 2) + ' + ' + F(x.t, 2) + ') = <b>' + F(qs, 3) + '</b>. Heterozygotes are fittest, so both alleles stay (a balanced polymorphism).'];
+      return { parts: parts, steps: steps };
+    }
+    if(x.ask === 'found'){
+      var none = q3(Math.pow(1 - x.q, 2 * x.n));
+      parts = [help(num('none', 'Chance that the ' + x.n + ' founders carry no copy of a', none, 3, '', '5.A'), 'Each of the 2n gene copies is A with chance 1 − q: multiply 2n of them.',
+          [slip(q3(Math.pow(1 - x.q, x.n)), 'Each founder carries two copies: use 2n, not n.'), slip(q3(1 - none), 'That is the chance at least one copy comes along.')]),
+        help(choice('dir', 'If the a allele does come along in one copy, how does its frequency among the founders compare with the source?', ['Much higher', 'About the same', 'Much lower'], 1 / (2 * x.n) >= x.q * 2 - 1e-9 ? 0 : 1 / (2 * x.n) <= x.q / 2 + 1e-9 ? 2 : 1, '6.C'), 'One copy among 2n is 1 / (2n); compare it with q.')];
+      steps = ['<b>Copies:</b> ' + x.n + ' founders carry ' + 2 * x.n + ' copies of the gene.', '<b>No a at all:</b> (1 − ' + F(x.q, 2) + ')<sup>' + 2 * x.n + '</sup> = <b>' + F(none, 3) + '</b>.',
+        '<b>One copy:</b> 1 / ' + 2 * x.n + ' = ' + F(1 / (2 * x.n), 3) + ' against ' + F(x.q, 2) + ' in the source. Chance in who founds a population shifts allele frequencies: the founder effect.'];
+      return { parts: parts, steps: steps };
+    }
+    var fi = HWD_FORCE.indexOf(x.force), w2 = x.what;
+    parts = [help(choice('force', 'Which force is acting?', HWD_FORCE, fi, '6.C'), 'Ask what decides who passes on alleles: chance (drift), survival or mating success (selection), arrivals (gene flow), who mates with whom (non-random mating), or a changed DNA copy (mutation).'),
+      help(choice('what', w2.q, w2.options, w2.correct, '6.C'), 'Name the force first, then use what it does: ' + (fi > -1 ? HWD_WHAT[fi] : '') + '.')];
+    steps = ['<b>Force:</b> ' + x.force + ': ' + HWD_WHAT[fi] + '.', '<b>Here:</b> ' + w2.options[w2.correct] + '.'];
+    return { parts: parts, steps: steps };
+  }
+
   root.ApBioProblems = {
     F: F, fill: fill, tableHtml: tableHtml, CI_OVERLAP: CI_OVERLAP, CI_CONCLUDE: CI_CONCLUDE, CHI_DECIDE: CHI_DECIDE, TREND: TREND, DIRS: DIRS,
-    solve: { descriptive: descriptive, ci: ci, chi: chi, rates: rates, wp: wp, hw: hw, simpson: simpson, ef: ef, mei: mei, op: op },
-    generate: { descriptive: genDescriptive, ci: genCi, chi: genChi, rates: genRates, wp: genWp, hw: genHw, simpson: genSimpson, ef: genEfT, mei: genMeiT, op: genOp },
+    solve: { descriptive: descriptive, ci: ci, chi: chi, rates: rates, wp: wp, hw: hw, simpson: simpson, ef: ef, mei: mei, op: op, gtype: gtype, hwd: hwd },
+    generate: { descriptive: genDescriptive, ci: genCi, chi: genChi, rates: genRates, wp: genWp, hw: genHw, simpson: genSimpson, ef: genEfT, mei: genMeiT, op: genOp, gtype: genGtype, hwd: genHwd },
+    graphData: graphData, graphScale: graphScale, GB_TYPES: GB_TYPES, GB_WHY: GB_WHY, HWD_FORCE: HWD_FORCE, HWD_WHAT: HWD_WHAT,
     ciBorderline: ciBorderline
   };
 })(typeof window !== 'undefined' ? window : globalThis);
