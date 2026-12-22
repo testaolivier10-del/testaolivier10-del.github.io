@@ -88,7 +88,7 @@
   var TAB = { ratios: { label: 'Add or multiply', short: '+ or ×' }, inverse: { label: 'Inverse', short: 'Inverse' }, rules: { label: 'Log rules', short: 'Rules' }, semilog: { label: 'Semi-log', short: 'Semi-log' } };
   var PURPOSE = { ratios: 'A line adds the same amount each step; an exponential multiplies.', inverse: 'y = log_b x undoes y = bˣ: every point swaps, a mirror in y = x.',
     rules: 'Logs turn multiplying into adding lengths: that is a slide rule.', semilog: 'Exponential data plotted as log₁₀ y against x fall on a line.' };
-  var TAKE = { ratios: 'A line adds the same amount each step; an exponential multiplies by the same factor, so it passes any line in the end.',
+  var TAKE = { ratios: 'A line adds the same amount each step; an exponential multiplies by the same factor, so with a factor greater than 1 it passes any line in the end.',
     inverse: 'y = log_b x undoes y = bˣ: every point (a, c) becomes (c, a), a mirror in y = x.',
     semilog: 'On a semi-log plot exponential data fall on a line: slope log₁₀ b, intercept log₁₀ a.' };
   var A0 = 2, NSTEP = 8;

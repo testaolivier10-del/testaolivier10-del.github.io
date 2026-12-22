@@ -203,7 +203,7 @@
   GEN.linear = function(r){
     var d = drillData(r, 'linear'), F = fit('linear', d.xs, d.ys), x0 = d.xs[5] + r.int(1, 4) + 0.5, k = F.k;
     var pred = F.f(x0), round2 = M.round(k[0], 2) * x0 + M.round(k[1], 2), round1 = M.round(k[0], 1) * x0 + M.round(k[1], 1);
-    var text = H('<p>A city tracks the price of a bus pass, in dollars, $x$ years after 2010.</p>' + tableHtml(d.xs, d.ys, '$x$', '$y$') + '<p>Use linear regression, $y = ax + b$.</p>');
+    var text = H('<p>A company tracks its yearly profit, in thousands of dollars, $x$ years after 2010 (a negative value is a loss).</p>' + tableHtml(d.xs, d.ys, '$x$', '$y$') + '<p>Use linear regression, $y = ax + b$.</p>');
     var lin = fit('exponential', d.xs, d.ys);
     var steps = [
       calcStep('a', 'Give $a$, the slope of the regression line.', k[0], [[(d.ys[5] - d.ys[0]) / (d.xs[5] - d.xs[0]), 'That is the slope through the first and last points only. A regression uses every point: run LinReg on the whole table.']]),
@@ -239,7 +239,7 @@
   GEN.quadratic = function(r){
     var d = drillData(r, 'quadratic'), F = fit('quadratic', d.xs, d.ys), x0 = r.pick([2, 4, 6, 8]), k = F.k, pred = F.f(x0);
     var L = fit('linear', d.xs, d.ys), rounded = M.round(k[0], 2) * x0 * x0 + M.round(k[1], 2) * x0 + M.round(k[2], 2);
-    var text = H('<p>A ball\'s path is recorded: its height $y$, in feet, $x$ feet from the launch point' + (k[0] > 0 ? ' (measured below a reference line)' : '') + '.</p>' + tableHtml(d.xs, d.ys, '$x$', '$y$') + '<p>Use quadratic regression, $y = ax^2 + bx + c$.</p>');
+    var text = H('<p>A ball\'s path is recorded: ' + (k[0] > 0 ? 'its depth $y$, in feet, below a reference line' : 'its height $y$, in feet, above a reference line (a negative value is below the line)') + ', $x$ feet from the launch point.</p>' + tableHtml(d.xs, d.ys, '$x$', '$y$') + '<p>Use quadratic regression, $y = ax^2 + bx + c$.</p>');
     var steps = [
       calcStep('a', 'Give $a$.', k[0], [[L.k[0], 'That is the slope of a linear regression. Run QuadReg.']]),
       calcStep('p', 'Predict $y$ when $x = ' + x0 + '$.', pred, [[rounded, 'You rounded the constants before predicting. Store them and round only the final answer.'], [L.f(x0), 'That is the linear model\'s prediction.'], [d.ys[d.xs.indexOf(x0 - 1)] != null ? (d.ys[d.xs.indexOf(x0 - 1)] + d.ys[d.xs.indexOf(x0 + 1)]) / 2 : NaN, 'That averages the two neighboring data values. Use the regression model.']], { practice: '3.B' }),

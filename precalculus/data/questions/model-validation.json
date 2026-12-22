@@ -384,16 +384,16 @@
    "q": "Which model fits the data in the table better, and why?",
    "type": "single",
    "options": [
-    "$B$, because its residuals are all closer to $0$",
+    "$B$, because its residuals are much smaller overall",
     "$A$, because it matches the data exactly at $t = 2$",
     "$A$, because its residuals are whole numbers",
     "$B$, because its predictions are larger"
    ],
    "correct": 0,
    "why": {
-    "correct": "The residuals of $A$ are $2, -1, 0, 4$; those of $B$ are $0, -0.5, -0.1, -0.7$. Every residual of $B$ is at least as close to $0$, and the largest error of $B$ ($0.7$ cm) is smaller than the largest of $A$ ($4$ cm).",
+    "correct": "The residuals of $A$ are $2, -1, 0, 4$; those of $B$ are $0, -0.5, -0.1, -0.7$. Only at $t = 2$, where $A$ is exact, is $B$ a little farther from $0$ (by $0.1$ cm), and the largest error of $B$ ($0.7$ cm) is smaller than the largest of $A$ ($4$ cm).",
     "options": [
-     "Smaller errors at each time.",
+     "Smaller errors overall: its largest is $0.7$ cm.",
      "One exact match does not outweigh larger errors elsewhere.",
      "Whole numbers are not a measure of fit.",
      "Larger predictions are better only where the model underestimates."

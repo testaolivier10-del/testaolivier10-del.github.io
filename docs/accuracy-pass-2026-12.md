@@ -32,8 +32,8 @@ Scope at the start: 16 courses, about 2,250 notes pages, 1,290 lessons, 145 tool
 | 8 | AP Psychology | 84 notes, 42 lessons, bank, 10 tools | done 2026-12-21 |
 | 9 | AP Human Geography | 142 notes, 71 lessons, bank, 8 tools (stale facts: `docs/aphug-research/accuracy-risks.md`) | done 2026-12-21 |
 | 10 | AP Macroeconomics, AP Microeconomics | 172 notes, 86 lessons, banks, 16 tools | done 2026-12-21 |
-| 11 | AP Statistics | 120 notes, 60 lessons, bank, 10 tools | |
-| 12 | AP Calculus AB, BC, Precalculus | 468 notes, 278 lessons, banks, 26 tools | |
+| 11 | AP Statistics | 120 notes, 60 lessons, bank, 10 tools | done 2026-12-21 |
+| 12 | AP Calculus AB, BC, Precalculus | 468 notes, 278 lessons, banks, 26 tools | done 2026-12-21 |
 | 13 | NREMT | 40 notes, 80 lessons, scenarios, skills (bank done 2026-11-10: `docs/nremt-reviews/bank-audit-2026-11.md`) | |
 | 14 | Sitewide pages | glossary, mnemonics, flowcharts, skill sheets, body map, about, premium claims | |
 
@@ -84,3 +84,7 @@ refresh and one item rewrite, refugee definition, a diffusion map). Macro 12 fix
 limits, multipliers order, policy mix, curve shifts), 3 notes (a Phillips drill disagreeing with Graph Studio). Micro 14 fixes (a
 monopoly question where two outputs tie for profit, a rent ceiling question, deadweight loss wording). Logs: aphug.md, apmacro.md,
 apmicro.md. Lesson for the lead: run each course's content check with --check before pushing (CI runs it strict).
+
+### Rounds 11-12 (2026-12-21): AP Statistics, AP Calculus AB and BC, AP Precalculus
+
+41 reviewers (9 Statistics, 13 Calculus AB, 5 BC, 10 Precalculus, plus one FRQ and tools reviewer each). Fixes: Statistics 25, Calculus AB 31, BC 12, Precalculus 40, plus lead figure fixes. Worst: a Precalculus polar tool told students a wrong angle was "in the right range"; two related-rates items asked for a speed but keyed a negative rate; a stat FRQ rubric gave the wrong P(X = 128); the BC series lab claimed 1/(n ln n) stays under 3 for 500 million terms (it passes 3 at n = 8,718). Every builder, `--check` content check, `build-apcalc.mjs --check` and check-site pass. Logs: `docs/accuracy-reviews/{apstat,apcalc,apcalcbc,apprecalc}.md`. For a person: the chi-square lab's goodness-of-fit drill (topic dropped for 2026-27) and its large-counts step; pcalc-sinusoidal-transformations-16 order item.
