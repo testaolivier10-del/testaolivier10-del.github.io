@@ -142,3 +142,5 @@ Batch 7 (owner "Yep do that", 2026-12-22): budget 6,000,000 agent tokens, stop l
 | 2026-12-22 | AP Physics lean builder group 2 (fluids tank, collision lab, oscillator lab) | 670,557 | 670,557 |
 | 2026-12-22 | AP Physics group 2 review | 323,259 | 993,816 |
 | 2026-12-22 | AP Bio lean builder group 3 (graph builder, Hardy-Weinberg drift) | 667,269 | 1,661,085 |
+| 2026-12-22 | AP Physics group 2 fix round | 337,035 | 1,998,120 |
+| 2026-12-22 | AP Bio group 3 review | 279,899 | 2,278,019 |
