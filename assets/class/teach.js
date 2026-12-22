@@ -293,7 +293,7 @@
   /* ------------------------------------------------------------- views: landing */
   function viewSignedOut(){
     render(frame(band({ issue: 'LevlPrep <i></i> For teachers', m1: 'Classes', m2: 'for teachers', hand: 'free for 30 days, then $5 a student',
-      lede: 'Make a class, share a code, and assign practice, review and exams from any LevlPrep course: all twelve AP® courses (with free response), EMT (NREMT), organic chemistry, and anatomy and physiology. You see every student’s mastery and the exact questions the class misses.',
+      lede: 'Make a class, share a code, and assign practice, review and exams from any LevlPrep course: all twelve AP® courses (with free response), EMT (NREMT), organic chemistry, anatomy and physiology, and genetics. You see every student’s mastery and the exact questions the class misses.',
       ctas: '<button class="btn-chan" id="lvtSignIn" type="button">Sign in to start</button><a class="btn-ghost" href="/teach/?demo=1">See a sample AP® class</a><a class="btn-ghost" href="/teach/?demo=1&amp;course=nremt">See a sample EMT class</a>' }) +
       '<div class="hwrap"><div class="lv-grid3 tm-up">' +
       '<div class="d5-card"><p class="d5-lead">Your order, their path</p><p class="d5-mut">Set the units in the order you teach them. Every student’s study path follows it.</p></div>' +
