@@ -76,3 +76,23 @@ a class table; new step e3.
   final answers for all 15 kinds); `check-apenv-content`, `build-apenv --check`, `check-site`, `check-weight` pass;
   `check-legibility` on the three pages: no findings; `check-tool-use` with a local uncommitted copy of its list: the
   three pages send tool-open, tool-touch, tool-mode and tool-use on the v2 frame, nothing under automation.
+
+## Review fixes (2026-12-22)
+Review: `docs/tools-v2-reviews/apenv-lean2-review-2026-12-22.md`.
+- M1: a comparison is keyed only when the keyed sample also wins by the course's rule: most sand and least clay for
+  "drains fastest", least sand and most clay for "holds the most water" and "more pore space" (points redrawn until it
+  holds; scanned over 5,000 seeds, no fallback used). Silt is out of the drainage comparisons (no Rawls rate), and the
+  classify drill's "slower than a loam" for silt no longer uses its rate. Reasons name the sand and clay ("it has the
+  most sand and the least clay of the samples, so its pores are the biggest ..."), true for every keyed set. The
+  validator checks the rule on every generated problem.
+- Should fix 9: the horizon is read at the depth as printed (whole cm): tag, card and cause line agree at 6 cm.
+- Should fix 10 (perf at 1440, CPU x4): grains switch on and off with no fade (286 fading grains kept the lens repainting),
+  only grains that change are touched, the three reading lines move by attribute, ticks and axis names are rebuilt only
+  when they change, the soil colour and lens caption only when needed. Same run, old and new files alternated (own
+  bench, the sweep's perf loop of 41 points): before p95 100.0, 116.6, 100.1 ms (median 50 to 67), after p95 50.0, 33.4,
+  16.8 ms (median 16.7); paint and raster time per loop 2.6 s to about 1.1 s.
+
+Checks after the fixes (2026-12-22, two cores shared with another reviewer): `node --test scripts/test/apenv-*.test.mjs`
+204 pass (new `apenv-tool-lean2-review.test.mjs`: one test per must fix); `check-apenv-content`, `build-apenv --check`,
+`check-site`, `check-weight` pass; `check-legibility` on the three pages: no findings; sweeps at 390 and 1440, light and
+dark: Climate change 132 states, 2,136 checks; Soil texture 96, 1,488; Dose and response 104, 1,456; 0 failures.

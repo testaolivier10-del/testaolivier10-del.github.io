@@ -150,7 +150,8 @@
   function genGases(r, c){
     var a = r.pick(POOL.ghg), b = r.pick(POOL.ozone), d = r.pick(POOL.both);
     var order = c.lead ? c.lead : 'Keep the greenhouse effect and the ozone layer apart.';
-    var text = '<p>' + order + ' Two different systems: greenhouse gases absorb <b>infrared</b> leaving Earth\'s surface (mostly in the troposphere); the ozone layer absorbs the Sun\'s <b>ultraviolet</b> (in the stratosphere).</p>';
+    // no hint in the stem (review should fix 5, 2026-12-22): the steps ask what each system absorbs and where
+    var text = '<p>' + order + ' They are two different systems. Answer each part.</p>';
     var steps = [poolStep(r, 'g1', a), poolStep(r, 'g2', b), poolStep(r, 'g3', d)];
     var sol = ['Greenhouse effect: sunlight passes through, the surface emits infrared, greenhouse gases (H₂O, CO₂, CH₄, N₂O, CFCs) absorb it and re-emit some back down.',
       'Ozone depletion: UV frees chlorine from CFCs; each Cl atom destroys many O₃ molecules (Cl + O₃ → ClO + O₂; ClO + O → Cl + O₂), so more UV-B reaches the ground. Fixed by the Montreal Protocol.',
@@ -188,8 +189,8 @@
     return { ctx: c.id, topic: c.topic, type: 'co2', text: text, steps: steps, solution: sol, given: { C0: C0, C1: C1, y0: y0, y1: y1 }, figure: { kind: 'keeling', y0: y0, y1: y1, C0: C0, C1: C1 } };
   }
 
-  /* A pH with no trailing zero (8.2, 8.15), as a student types it. */
-  function p2(x){ return String(+(+x).toFixed(2)); }
+  /* A pH as a student types it (8.2, 8.15), but never a bare whole number: 8 reads "8.0" (review should fix 7). */
+  function p2(x){ var s = String(+(+x).toFixed(2)); return s.indexOf('.') < 0 ? s + '.0' : s; }
   function genPh(r, c){
     var P0 = listOf(c, 'ph0', [8.2, 8.1]), D = listOf(c, 'drops', [0.1, 0.2, 0.3]);
     var ph0 = r.pick(P0), drop = r.pick(D), ph1 = M.round(ph0 - drop, 2);

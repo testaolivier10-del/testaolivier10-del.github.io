@@ -78,6 +78,11 @@ export function recheck(p, c, w, errs) {
       const clear = cm.prop === 'drain' ? v[best] >= second * 2 : cm.prop === 'hold' ? v[best] - second >= 0.06 : v[best] - second >= 0.03;
       if (!clear) errs.push(`${w}: ${cm.prop} compared without a clear margin (${v.join(', ')})`);
       if (cm.prop === 'pores' && !(cm.ids.some(id => ['sand', 'loamy-sand'].includes(id)) && cm.ids.length === 2)) errs.push(`${w}: porosity compared outside sand against a fine soil`);
+      // review M1 (2026-12-22): the keyed sample also wins by the course's rule, so no second answer is defensible
+      cm.pts.forEach((pt, i) => { if (i === best) return; const b = cm.pts[best];
+        const ok = cm.prop === 'drain' ? b[0] > pt[0] && b[2] < pt[2] : b[0] < pt[0] && b[2] > pt[2];
+        if (!ok) errs.push(`${w}: ${cm.prop} keyed sample ${best} (${b.join('/')}) does not have ${cm.prop === 'drain' ? 'the most sand and least clay' : 'the least sand and most clay'} against ${pt.join('/')}`); });
+      if (cm.prop === 'drain' && cm.ids.includes('silt')) errs.push(`${w}: silt has no table drainage rate and decides no drainage key`);
       if (stepOf(p, 'p1').correct !== best) errs.push(`${w}: p1 keyed ${stepOf(p, 'p1').correct}, the table gives ${best}`);
       const q = S.PORO_Q[g.qs[0]]; if (key(stepOf(p, 'p2')) !== q.options[0]) errs.push(`${w}: porosity step 2 key is not the table's answer`);
       break;

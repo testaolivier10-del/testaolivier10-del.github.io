@@ -214,7 +214,9 @@
      Every number, count and word is read from what is drawn (the drawn value eases toward the setting each frame). */
   var TICKS_CO2 = [[280, '1850'], [420, 'Today'], [560, 'Doubled']];
   var CL_TICKS = [[0, 'Before 1930'], [1, 'Peak, 2000'], [0.85, 'Today']];
-  var N_IR = 10, N_SUN = 5, N_UV = 8, MOLS = 44, O3MAX = 26;
+  var HOLE = 'an Antarctic spring hole';   // the depth of loss drawn is the Antarctic spring hole, said on screen (should fix 3)
+  var TH_MAX = 7;   // the thermometer reads to +7 °C: the model gives +6.3 at 1,200 ppm (review M3, 2026-12-22)
+  var N_IR = 10, N_SUN = 5, N_UV = 8, MOLS = 44, O3MAX = 25;   // 25 ozone molecules: 12 DU each, so the 120 DU floor is whole molecules (review 2026-12-22)
   function caughtFor(ppm){ return Math.round(4 + 0.55 * K.forcing(ppm)); }
   function co3Rel(ph){ return Math.pow(10, ph - 8.2); }
 
@@ -313,13 +315,13 @@
 
     /* ---------------------------------------------------- controls on the picture */
     var cPlume = Kt.drag(layer, { key: 'apenv-cc-plume', label: 'CO₂ in the air: drag the smokestack\'s plume (parts per million)', min: 280, max: 1200, step: 10, value: st.ppm, chip: true, track: [0, 0, 1, 0],
-      valuetext: function(v){ return v + ' ppm of CO₂'; }, tag: function(v){ return v + ' ppm'; }, tagSide: 'up',
+      valuetext: function(v){ return v + ' ppm of CO₂'; }, tag: tagCO2, tagSide: 'up',
       onInput: function(v){ hideCue(true); tourDid('plume'); st.ppm = v; st.take = false; go(); }, onEnd: function(){ if(st.ppm >= 560){ st.take = true; go(); } } });
     var cCl = Kt.drag(layer, { key: 'apenv-cc-cl', label: 'Chlorine from CFCs in the stratosphere: drag to add more', min: 0, max: 1, step: 0.05, value: st.cl, chip: true, track: [0, 0, 1, 0],
       valuetext: function(v){ return clWord(v) + ' chlorine from CFCs'; }, tag: function(v){ return clWord(v); }, tagSide: 'up',
       onInput: function(v){ hideCue(true); tourDid('cl'); st.cl = v; st.take = false; go(); }, onEnd: function(){ if(st.cl >= 0.6){ st.take = true; go(); } } });
     var cOc = Kt.drag(layer, { key: 'apenv-cc-ocean', label: 'CO₂ in the air above the sea: drag to add more (parts per million)', min: 280, max: 1200, step: 10, value: st.oppm, chip: true, track: [0, 0, 1, 0],
-      valuetext: function(v){ return v + ' ppm of CO₂ in the air'; }, tag: function(v){ return v + ' ppm'; }, tagSide: 'down',
+      valuetext: function(v){ return v + ' ppm of CO₂ in the air'; }, tag: tagCO2, tagSide: 'down',
       onInput: function(v){ hideCue(true); tourDid('oc'); st.oppm = v; st.take = false; go(); }, onEnd: function(){ if(st.oppm >= 560){ st.take = true; go(); } } });
     var cIce = Kt.tap(layer, { key: 'apenv-cc-seaice', label: 'The floating sea ice: tap to melt it', box: [0, 0, 10, 10], chip: true, onClick: function(){ hideCue(true); tourDid('ice'); melt('ice'); } });
     var cGl = Kt.tap(layer, { label: 'Greenland\'s ice sheet, on land: tap to melt it', box: [0, 0, 10, 10], chip: false, onClick: function(){ hideCue(true); tourDid('gl'); melt('gl'); } });
@@ -374,7 +376,7 @@
       town(out, W * 0.34, W * 0.82);
       // the thermometer on its post
       var Th = G.thermo; out.push('<rect class="ccv-post" x="' + r1(Th.x - 3) + '" y="' + r1(Th.y1) + '" width="6" height="' + r1(gy - Th.y1) + '"/><rect class="ccv-tube" x="' + r1(Th.x - 9) + '" y="' + r1(Th.y0 - 8) + '" width="18" height="' + r1(Th.y1 - Th.y0 + 16) + '" rx="9"/><circle class="ccv-bulb" cx="' + r1(Th.x) + '" cy="' + r1(Th.y1 + 8) + '" r="12"/>');
-      for(var t = 0; t <= 6; t += 1){ var yy = Th.y1 - (Th.y1 - Th.y0) * t / 6; out.push('<line class="ccv-tt" x1="' + r1(Th.x - 9) + '" x2="' + r1(Th.x - 15) + '" y1="' + r1(yy) + '" y2="' + r1(yy) + '"/>' + (t % 2 === 0 ? T_(Th.x - 18, yy + 4, (t ? '+' : '') + t, 'ccv-tk', 'end', G.f.small) : '')); }
+      for(var t = 0; t <= TH_MAX; t += 1){ var yy = Th.y1 - (Th.y1 - Th.y0) * t / TH_MAX; out.push('<line class="ccv-tt" x1="' + r1(Th.x - 9) + '" x2="' + r1(Th.x - 15) + '" y1="' + r1(yy) + '" y2="' + r1(yy) + '"/>' + (t % 2 === 0 ? T_(Th.x - 18, yy + 4, (t ? '+' : '') + t, 'ccv-tk', 'end', G.f.small) : '')); }
       out.push(T_(Th.x, Th.y0 - 18, '°C', 'ccv-tk', 'middle', G.f.small));
       // the plume's track ticks (named years)
       var P = G.plume; TICKS_CO2.forEach(function(tk){ var f = (tk[0] - 280) / 920, x = P[0] + (P[2] - P[0]) * f, y = P[1] + (P[3] - P[1]) * f; out.push('<circle class="ccv-tick" cx="' + r1(x) + '" cy="' + r1(y) + '" r="3"/>' + (TICKS_CO2.indexOf(tk) % 2 ? T_(x + 10, y + G.f.small + 8, tk[1], 'ccv-tickl', 'start', G.f.small) : T_(x - 12, y + 4, tk[1], 'ccv-tickl', 'end', G.f.small))); });   // alternate sides, so close ticks never touch
@@ -410,12 +412,12 @@
       for(var k = 0; k < np; k++){ var t = (k + 0.5) / 11, x = P[0] + (P[2] - P[0]) * t * 0.9 + (hash(k, 4) - 0.5) * 10, y = P[1] + (P[3] - P[1]) * t * 0.9; sm.push('<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r1((G.phone ? 8 : 11) + t * (G.phone ? 14 : 22)) + '"/>'); }
       E.smoke.innerHTML = sm.join('');
       // the thermometer: the long run warming, read from the drawn mercury
-      var Th = G.thermo, w = K.warming(p), hpx = (Th.y1 - Th.y0) * clamp(w, 0, 6) / 6 + 8;
+      var Th = G.thermo, w = K.warming(p), hpx = (Th.y1 - Th.y0) * clamp(w, 0, TH_MAX) / TH_MAX + 8;
       E.mer.setAttribute('y', r1(Th.y1 + 8 - hpx)); E.mer.setAttribute('height', r1(hpx));
-      var wd = (hpx - 8) / (Th.y1 - Th.y0) * 6;
+      var wd = (hpx - 8) / (Th.y1 - Th.y0) * TH_MAX;
       E.pills.innerHTML = pill(Th.x - 16, Th.y0 - 40, '+' + fx(wd, 1) + ' °C over time', 'is-warm', f.small, 'end') + pill(G.W * 0.58, G.air.y0 - 22, 'CO₂ ' + Math.round(p) + ' ppm', 'is-co2', f.small);
       G.warmDrawn = wd;
-      var pr = Math.round(p / 10) * 10, tag = pr === 560 ? ' (×2)' : pr === 280 ? ' (1850)' : '';
+      var pr = Math.round(p), tag = pr === 560 ? ' (×2)' : pr === 280 ? ' (1850)' : '';   // the same ppm as the pill (review 2026-12-22)
       if(st.take) cause.take('CO₂ traps more of the heat going out; it does not let more sunlight in.');
       else cause.set([{ t: pr + ' ppm' + tag, role: 'co2' }, { t: '+' + fx(K.forcing(p), 1) + ' W/m² trapped', role: 'ir' }, { t: 'about +' + fx(wd, 1) + ' °C over time', role: 'warm' }]);
       live.textContent = cause.text();
@@ -461,7 +463,7 @@
       }
       G.uvDrawn = reach; G.o3Drawn = n;
       var B = G.beach;
-      E.pills.innerHTML = pill(G.W * 0.5, O.y1 + (G.phone ? 42 : 46), 'Ozone ' + Math.round(duDrawn) + ' DU', 'is-o3', f.small) + pill(B.x, gy - (G.phone ? 82 : 102), 'UV-B here ×' + fx(K.uvb(duDrawn), 1), 'is-uv', f.small);
+      E.pills.innerHTML = pill(G.W * 0.5, O.y1 + (G.phone ? 42 : 46), 'Ozone ' + Math.round(duDrawn) + ' DU' + (duDrawn < 220 ? ', ' + HOLE : ''), 'is-o3', f.small) + pill(B.x, gy - (G.phone ? 82 : 102), 'UV-B here ×' + fx(K.uvb(duDrawn), 1), 'is-uv', f.small);
       if(st.take) cause.take('CFCs thin the ozone layer and let more UV through; CO₂ does not change this layer.');
       else cause.set([{ t: 'Chlorine ' + clWord(c).toLowerCase(), role: 'cl' }, { t: c < 0.05 ? 'ozone stays whole' : 'breaks ozone: ' + Math.round(duDrawn) + ' DU', role: 'o3' }, { t: 'UV-B at the beach ×' + fx(K.uvb(duDrawn), 1), role: 'uv' }]);
       live.textContent = cause.text();
@@ -519,11 +521,12 @@
       E.pills.innerHTML = pill(Bq.x, cy2 - rr - 16, 'pH ' + fx(ph, 2), 'is-ph', f.pill) + pill(W * (G.phone ? 0.36 : 0.32), H - (G.phone ? 70 : 76), 'Carbonate ions: ' + (nc >= 13 ? 'plenty' : nc >= 9 ? 'fewer' : 'scarce'), 'is-co3', f.small);
       G.phDrawn = ph;
       if(st.take) cause.take('The ocean takes in CO₂ and turns more acidic (lower pH): less carbonate is left for shells and corals.');
-      else cause.set([{ t: Math.round(p / 10) * 10 + ' ppm in the air', role: 'co2' }, { t: 'pH ' + fx(ph, 2), role: 'ph' }, { t: fx(times, 2) + ' times the H⁺ of 1850', role: 'h' }]);
+      else cause.set([{ t: Math.round(p) + ' ppm in the air', role: 'co2' }, { t: 'pH ' + fx(ph, 2), role: 'ph' }, { t: fx(times, 2) + ' times the H⁺ of 1850', role: 'h' }]);
       live.textContent = cause.text();
     }
 
     /* ---------------------------------------------------- Sea level */
+    function seaM(m){ return (m < 0.005 ? '+0' : '+' + fx(m, m < 1 ? 2 : 1)) + ' m'; }
     function riseNow(){ return K.expansion(K.BETA, 700, dr.dT) + dr.gl * K.GREENLAND; }
     function drawSeaStatic(){
       var out = [], W = G.W, H = G.H, s0 = G.sl0, L = G.land, mp = G.mPx;
@@ -565,16 +568,17 @@
       var T0 = G.ttrack, tx = T0[0] - 18; E.th.innerHTML = '<rect class="ccv-tube" x="' + r1(tx - 5) + '" y="' + r1(T0[1] - 26) + '" width="10" height="28" rx="5"/><circle class="ccv-bulb" cx="' + r1(tx) + '" cy="' + r1(T0[1] + 5) + '" r="7"/><rect class="ccv-mer" x="' + r1(tx - 2.5) + '" y="' + r1(T0[1] - 6 - dr.dT * 6) + '" width="5" height="' + r1(10 + dr.dT * 6) + '"/>';
       var risen = (s0 - sl) / mp;
       G.riseDrawn = risen;
-      var pl = [pill(G.ruler.x - 12, sl - 16, 'Sea level ' + (risen < 0.005 ? '+0' : '+' + fx(risen, risen < 1 ? 2 : 1)) + ' m', 'is-sea', f.pill, 'end')];
-      if(dr.ice >= 0.999) pl.push(pill(si.x, sl + 30, 'Sea ice gone: +0 m', 'is-ice', f.small));
+      var seaTxt = 'sea level ' + seaM(risen);   // one rounding for the pill and every cause line (review M4 and should fix 1)
+      var pl = [pill(G.ruler.x - 12, sl - 16, 'Sea level ' + seaM(risen), 'is-sea', f.pill, 'end')];
+      if(dr.ice >= 0.999) pl.push(pill(si.x, sl + 30, 'Sea ice gone: adds 0 m', 'is-ice', f.small));
       E.pills.innerHTML = pl.join('');
       cIce.el.hidden = st.ice > 0 || st.tab !== 'sea'; cGl.el.hidden = st.gl > 0 || st.tab !== 'sea';
       if(!cIce.el.hidden){ var ihh = G.phone ? 14 : 18; cIce.place([si.x - si.w / 2 - 6, sl - ihh - 6, si.w + 12, ihh * 2 + 12]); }   // the tap stays on the floating ice
       again.hidden = st.tab !== 'sea' || (!st.ice && !st.gl);
       if(st.take) cause.take(st.gl ? 'Ice on land adds new water to the sea; floating ice already pushes aside its own weight of water, so melting it barely changes sea level.' : 'Floating ice already pushes aside its own weight of water: melting it barely changes sea level. Ice on land is different.');
-      else if(st.last === 'ice') cause.set([{ t: 'Floating sea ice melts', role: 'ice' }, { t: 'it was already floating', role: 'n' }, { t: 'sea level +0 m', role: 'sea' }]);
-      else if(st.last === 'gl') cause.set([{ t: 'Greenland\'s ice melts', role: 'land' }, { t: 'adds new water', role: 'n' }, { t: 'sea level +' + fx(risen, 1) + ' m', role: 'sea' }]);
-      else if(st.last === 'warm') cause.set([{ t: 'Water ' + fx(dr.dT, 1) + ' °C warmer', role: 'warm' }, { t: 'it expands', role: 'n' }, { t: 'sea level +' + fx(risen, 2) + ' m', role: 'sea' }]);
+      else if(st.last === 'ice') cause.set([{ t: 'Floating sea ice melts', role: 'ice' }, { t: 'adds 0 m', role: 'n' }, { t: seaTxt, role: 'sea' }]);
+      else if(st.last === 'gl') cause.set([{ t: 'Greenland\'s ice melts', role: 'land' }, { t: 'adds new water', role: 'n' }, { t: seaTxt, role: 'sea' }]);
+      else if(st.last === 'warm') cause.set([{ t: 'Water ' + fx(dr.dT, 1) + ' °C warmer', role: 'warm' }, { t: 'it expands', role: 'n' }, { t: seaTxt, role: 'sea' }]);
       else cause.set([{ t: 'Tap an ice to melt it', role: 'n' }, { t: 'watch the ruler', role: 'sea' }]);
       live.textContent = cause.text();
     }
@@ -589,8 +593,23 @@
       cPlume.hide(st.tab !== 'greenhouse'); cCl.hide(st.tab !== 'ozone'); cOc.hide(st.tab !== 'ocean'); cWarm.hide(st.tab !== 'sea');
       cIce.el.hidden = st.tab !== 'sea' || st.ice > 0; cGl.el.hidden = st.tab !== 'sea' || st.gl > 0; again.hidden = st.tab !== 'sea' || (!st.ice && !st.gl);
       ({ greenhouse: paintGreen, ozone: paintOzone, ocean: paintOcean, sea: paintSea })[st.tab]();
+      if(st.tab === 'greenhouse' || st.tab === 'ocean') tickLabels();
       if(cue.active()) cue.place();
     }
+    /* A named tick (1850, Today, Doubled) under the CO₂ knob's ring or its tag steps aside; the tag then carries its
+       name (tagCO2), so nothing is lost (review should fix 2, 2026-12-22). Boxes in picture units, worked out once per
+       drawing (the tag's from its text). */
+    function tickLabels(){
+      var gh = st.tab === 'greenhouse', T = gh ? G.plume : G.otrack, v = gh ? st.ppm : st.oppm, f = (v - 280) / 920;
+      var kx = T[0] + (T[2] - T[0]) * f, ky = T[1] + (T[3] - T[1]) * f, tw2 = tagW(tagCO2(v)) / 2 + 4;
+      var tag = gh ? [kx - tw2, ky - 26 - 30, kx + tw2, ky - 26] : [kx - tw2, ky + 26, kx + tw2, ky + 26 + 30], ring = [kx - 24, ky - 24, kx + 24, ky + 24];
+      if(!E.tickL){ E.tickL = [].slice.call(gBg.querySelectorAll('.ccv-tickl')).map(function(t){ var b = t.getBBox(); return { el: t, b: [b.x - 3, b.y - 3, b.x + b.width + 3, b.y + b.height + 3] }; }); }
+      function hit(a, b){ return !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]); }
+      E.tickL.forEach(function(t){ var off = hit(t.b, tag) || hit(t.b, ring); if(t.off !== off){ t.off = off; t.el.style.display = off ? 'none' : ''; } });
+    }
+    function tagCO2(v){ for(var i = 0; i < TICKS_CO2.length; i++) if(TICKS_CO2[i][0] === v) return v + ' ppm, ' + TICKS_CO2[i][1].toLowerCase(); return v + ' ppm'; }
+    var tagWc = {};
+    function tagW(t){ if(tagWc[t] == null){ var c = document.createElement('canvas').getContext('2d'); c.font = '800 14px ' + (getComputedStyle(document.body).fontFamily || 'sans-serif'); tagWc[t] = c.measureText(t).width + 22; } return tagWc[t]; }
     function placeControls(){
       cPlume.place(G.plume); cCl.place(G.cltrack); cOc.place(G.otrack); cWarm.place(G.ttrack);
       var si = G.seaIce, ih = G.phone ? 14 : 18; cIce.place([si.x - si.w / 2 - 6, G.sl0 - ih - 6, si.w + 12, ih * 2 + 12]);

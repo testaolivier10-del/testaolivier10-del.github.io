@@ -53,3 +53,9 @@ decimal.
 
 ## Checks (builder, 2026-12-21)
 See the shared checks paragraph in `docs/tools-v2-apenv-soil-texture-brief.md`.
+
+## Review fixes (2026-12-22)
+Review: `docs/tools-v2-reviews/apenv-lean2-review-2026-12-22.md`.
+- M2: in Compare toxicity, which pesticide has the smaller LD50 is drawn on its own (P 616, Q 584 of 1,200 seeds); the
+  printed order is still random. The new test checks both are keyed in a large sample.
+- Should fix 6: the eutrophication option's why says "Persistent toxins rising up a food chain is biomagnification".

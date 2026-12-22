@@ -120,7 +120,7 @@
 
   /* Drainage against a loam, by class (from the infiltration table: more
      than 1.5 times a loam's rate is faster, less than 1/1.5 is slower). */
-  function drainVsLoam(id){ var a = INFIL[id], b = INFIL.loam; return a > b * 1.5 ? 0 : a < b / 1.5 ? 2 : 1; }
+  function drainVsLoam(id){ if(id === 'silt') return 2; /* finer than a silt loam, which is already slower; silt's own rate decides no key */ var a = INFIL[id], b = INFIL.loam; return a > b * 1.5 ? 0 : a < b / 1.5 ? 2 : 1; }
   var SANDY = { 'sand': 1, 'loamy-sand': 1, 'sandy-loam': 1 };
 
   /* ---------------------------------------------------------- drills */
@@ -224,30 +224,45 @@
   ];
   var LET = ['A', 'B', 'C'];
   var PROP = {
-    drain: { label: 'Which soil lets water drain through it fastest?', val: function(id){ return INFIL[id]; }, why: function(id){ return 'with the coarsest mix of the samples, water drains through it fastest (about ' + INFIL[id] + ' cm/hr for a typical ' + nameOf(id).toLowerCase() + ')'; }, n: 3 },
-    hold: { label: 'Which soil holds the most water after it has drained?', val: function(id){ return TABLE[id].fc; }, why: function(id){ return 'its many tiny pores and clay surfaces hold water against gravity (about ' + Math.round(TABLE[id].fc * 100) + '% of its volume for a typical ' + nameOf(id).toLowerCase() + ')'; }, n: 3 },
-    pores: { label: 'Which soil has more total pore space (higher porosity)?', val: function(id){ return TABLE[id].por; }, why: function(id){ return 'fine particles pack loosely, leaving more pore space in all (about ' + Math.round(TABLE[id].por * 100) + '% for a typical ' + nameOf(id).toLowerCase() + '), even though each pore is tiny'; }, n: 2 }
+    drain: { label: 'Which soil lets water drain through it fastest?', val: function(id){ return INFIL[id]; }, why: function(id){ return 'it has the most sand and the least clay of the samples, so its pores are the biggest and water drains through it fastest (about ' + INFIL[id] + ' cm/hr for a typical ' + nameOf(id).toLowerCase() + ')'; }, n: 3 },
+    hold: { label: 'Which soil holds the most water after it has drained?', val: function(id){ return TABLE[id].fc; }, why: function(id){ return 'it has the most clay and the least sand of the samples: its many tiny pores and clay surfaces hold water against gravity (about ' + Math.round(TABLE[id].fc * 100) + '% of its volume for a typical ' + nameOf(id).toLowerCase() + ')'; }, n: 3 },
+    pores: { label: 'Which soil has more total pore space (higher porosity)?', val: function(id){ return TABLE[id].por; }, why: function(id){ return 'it has more clay and less sand: fine particles pack loosely, leaving more pore space in all (about ' + Math.round(TABLE[id].por * 100) + '% for a typical ' + nameOf(id).toLowerCase() + '), even though each pore is tiny'; }, n: 2 }
   };
-  /* Soils to compare, chosen so the keyed answer is clear by the table (see TABLE). */
+  /* Soils to compare, chosen so the keyed answer is clear by the table (see TABLE) and by the rule the course teaches
+     (review M1, 2026-12-22): the sample keyed for drainage has the most sand AND the least clay of the samples; the
+     sample keyed for water held or pore space has the least sand AND the most clay. So no other sample can be defended
+     with "more sand drains faster" or "more clay holds more". Silt has no Rawls (1982) conductivity, so it is left out
+     of the drainage comparisons too (its 0.5 cm/hr in INFIL is only for the Explore column). */
+  function ruleOk(prop, pts, best){
+    var sand = pts.map(function(p){ return p[0]; }), clay = pts.map(function(p){ return p[2]; });
+    return pts.every(function(p, i){
+      if(i === best) return true;
+      return prop === 'drain' ? sand[best] > sand[i] && clay[best] < clay[i] : sand[best] < sand[i] && clay[best] > clay[i];
+    });
+  }
   function pickCompare(r){
     var prop = r.pick(['drain', 'hold', 'pores']), P = PROP[prop], ids;
-    for(var g = 0; g < 200; g++){
+    for(var g = 0; g < 400; g++){
       if(prop === 'pores') ids = M.shuffle(r, [r.pick(POR_SANDY), r.pick(POR_FINE)]);
       else {
-        var pool = CLASSES.map(function(c){ return c.id; }).filter(function(id){ return prop !== 'hold' || TABLE[id].fc != null; });
+        var pool = CLASSES.map(function(c){ return c.id; }).filter(function(id){ return id !== 'silt'; });
         ids = M.shuffle(r, pool).slice(0, 3);
       }
       var v = ids.map(P.val), best = v.indexOf(Math.max.apply(null, v)), rest = v.filter(function(x, i){ return i !== best; }), second = Math.max.apply(null, rest);
       var ok = prop === 'drain' ? v[best] >= second * 2 : prop === 'hold' ? v[best] - second >= 0.06 : v[best] - second >= 0.03;
-      if(ok) return { prop: prop, ids: ids, best: best };
+      if(!ok) continue;
+      for(var t = 0; t < 12; t++){
+        var pts = ids.map(function(id){ return pointIn(r, id); });
+        if(ruleOk(prop, pts, best)) return { prop: prop, ids: ids, best: best, pts: pts };
+      }
     }
-    return { prop: 'drain', ids: ['sand', 'loam', 'clay'], best: 0 };
+    return { prop: 'drain', ids: ['sand', 'loam', 'clay'], best: 0, pts: [[92, 5, 3], [40, 40, 20], [20, 20, 60]] };
   }
   function genPorosity(r, ctx){
-    var cmp = pickCompare(r), P = PROP[cmp.prop], pts = cmp.ids.map(function(id){ return pointIn(r, id); });
+    var cmp = pickCompare(r), P = PROP[cmp.prop], pts = cmp.pts;
     var desc = pts.map(function(pt, i){ return 'Soil ' + LET[i] + ': ' + pt[0] + '% sand, ' + pt[1] + '% silt, ' + pt[2] + '% clay'; });
     var opts = pts.map(function(pt, i){ return 'Soil ' + LET[i] + ' (' + pt[0] + '% sand, ' + pt[1] + '% silt, ' + pt[2] + '% clay)'; });
-    var why = cmp.ids.map(function(id, i){ return i === cmp.best ? 'Right. Soil ' + LET[i] + ' is a ' + nameOf(id).toLowerCase() + ': ' + P.why(id) + '.' : 'Soil ' + LET[i] + ' is a ' + nameOf(id).toLowerCase() + '. Soil ' + LET[cmp.best] + ', a ' + nameOf(cmp.ids[cmp.best]).toLowerCase() + ', ' + (cmp.prop === 'drain' ? 'drains faster' : cmp.prop === 'hold' ? 'holds more water' : 'has more pore space') + '.'; });
+    var why = cmp.ids.map(function(id, i){ return i === cmp.best ? 'Right. Soil ' + LET[i] + ' is a ' + nameOf(id).toLowerCase() + ': ' + P.why(id) + '.' : 'Soil ' + LET[i] + ' is a ' + nameOf(id).toLowerCase() + '. Soil ' + LET[cmp.best] + ', a ' + nameOf(cmp.ids[cmp.best]).toLowerCase() + ', ' + (cmp.prop === 'drain' ? 'has more sand and less clay, so it drains faster' : cmp.prop === 'hold' ? 'has more clay and less sand, so it holds more water' : 'has more clay and less sand, so it has more pore space') + '.'; });
     var b = r.pick(PORO_Q), qi = PORO_Q.indexOf(b), order = M.shuffle(r, [0, 1, 2, 3]);
     var steps = [
       choice('p1', P.label, opts, cmp.best, why, '1.A', { fixed: true }),

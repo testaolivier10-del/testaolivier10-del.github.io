@@ -198,7 +198,7 @@
         ['Biomagnification: the concentration rises at each trophic level, because each predator eats many prey that each hold the chemical.', 'Right. Biomagnification is the increase from one trophic level to the next, up a food chain.'],
         ['Bioaccumulation: the concentration rises at each trophic level.', 'Bioaccumulation is the build-up in one organism over its life. The increase from level to level is biomagnification.'],
         ['Biomagnification: the chemical builds up in one fish as it gets older.', 'That is bioaccumulation, in one organism over time. Biomagnification is across trophic levels.'],
-        ['Eutrophication: the nutrients rise at each trophic level.', 'Eutrophication is nutrient enrichment of water. Fat-soluble toxins rising up a food chain is biomagnification.']
+        ['Eutrophication: the nutrients rise at each trophic level.', 'Eutrophication is nutrient enrichment of water. Persistent toxins rising up a food chain is biomagnification.']
       ])
     ];
     var sol = ['Each step up multiplies the concentration by ' + f + ': ' + dec(c0) + ' ppm × ' + f + '^' + lv + ' = ' + dec(top) + ' ppm in the ' + names[lv] + '.',
@@ -210,7 +210,8 @@
 
   function genCompare(r, c){
     var mult = r.pick(c.mult || [4, 5, 10, 20, 50]), a = r.pick(listOf(c, 'a', [5, 10, 20, 25]).filter(function(x){ return Math.abs(x * mult - Math.round(x * mult)) < 1e-9; })), b = M.round(a * mult, 6), names = r.pick([[c.chems[0], c.chems[1]], [c.chems[1], c.chems[0]]]);
-    var aFirst = names[0] === c.chems[0];
+    // which chemical has the smaller LD50 is drawn on its own (review M2, 2026-12-22), so the key is P or Q at random
+    var lowChem = r.pick(c.chems.slice(0, 2)), aFirst = names[0] === lowChem;
     var L1 = aFirst ? a : b, L2 = aFirst ? b : a, lowName = aFirst ? names[0] : names[1], highName = aFirst ? names[1] : names[0];
     var text = '<p>' + c.lead + ' In the same rat test, ' + cap(names[0]) + ' has an oral LD50 of ' + big(L1) + ' mg/kg and ' + names[1] + ' has an LD50 of ' + big(L2) + ' mg/kg.</p>';
     var steps = [

@@ -333,7 +333,7 @@
     var chipTaps = PRESETS.map(function(p){ return K.tap(layer, { label: p.name + ': ' + p.pt[0] + '% sand, ' + p.pt[1] + '% silt, ' + p.pt[2] + '% clay', box: [0, 0, 10, 10], pressed: false, chip: false,
       onClick: function(){ hideCue(true); tourDid('sample'); st.pre = p.id; knob.value(enc(p.pt)); setPt(p.pt.slice(), true); startPour(); } }); });
     var corer = K.drag(layer, { key: 'apenv-soil-corer', label: 'The soil corer: drag it down into the soil', min: 0, max: 200, step: 1, value: 0, chip: true, track: [0, 0, 0, 1],
-      valuetext: function(v){ var z = hzAt(v); return Math.round(v) + ' cm down: ' + (v < 0.5 ? 'at the surface' : S.HORIZONS.filter(function(h){ return h.id === z.id; })[0].name); },
+      valuetext: function(v){ var z = hzAt(Math.round(v)); return Math.round(v) + ' cm down: ' + (v < 0.5 ? 'at the surface' : S.HORIZONS.filter(function(h){ return h.id === z.id; })[0].name); },
       tag: function(v){ return Math.round(v) + ' cm'; }, tagSide: 'left',
       onInput: function(v){ hideCue(true); tourDid('corer'); st.depth = v; st.maxDepth = Math.max(st.maxDepth, v); st.take = false; paint(); },
       onEnd: function(){ if(st.depth >= 199){ st.take = true; paint(); } } });
@@ -444,6 +444,7 @@
     var E = {};
     function buildMoving(){
       gMid.innerHTML = ''; gTop.innerHTML = '';
+      E.rl = E.grains = E.mix = E.leadOn = E.ax = E.nkey = E.rkey = E.hiId = null;   // new elements: every cached key starts over
       var C = G.col, L = G.lens, bk = G.bk;
       E.hi = mk('path', 'stv-hi'); gMid.appendChild(E.hi);
       E.names = mk('g', 'stv-names'); gMid.appendChild(E.names);
@@ -509,19 +510,22 @@
       // the three reading lines and their values where they meet the sides
       var toClay = G.xy(100 - p[2], 0, p[2]), toSilt = G.xy(0, p[1], 100 - p[1]), toSand = G.xy(p[0], 100 - p[0], 0), rf = f.small;
       var rkey = p.join('/') + (cue.active() ? 'c' : '');
-      if(rkey !== E.rkey){ E.rkey = rkey; E.read.innerHTML = '<path class="stv-rl is-clay" d="M' + r1(P[0]) + ' ' + r1(P[1]) + 'L' + r1(toClay[0]) + ' ' + r1(toClay[1]) + '"/><path class="stv-rl is-silt" d="M' + r1(P[0]) + ' ' + r1(P[1]) + 'L' + r1(toSilt[0]) + ' ' + r1(toSilt[1]) + '"/><path class="stv-rl is-sand" d="M' + r1(P[0]) + ' ' + r1(P[1]) + 'L' + r1(toSand[0]) + ' ' + r1(toSand[1]) + '"/>' +
-        pill(toClay[0] - 6, toClay[1], p[2] + '% clay', 'is-clay', rf, 'end') + pill(toSilt[0] + 6, toSilt[1], p[1] + '% silt', 'is-silt', rf, 'start') + pill(toSand[0], toSand[1] + rf + 26, p[0] + '% sand', 'is-sand', rf) + axisNames(p); }
+      if(rkey !== E.rkey){ E.rkey = rkey;
+        // the three lines move by their attributes; the pills are new text; the ticks and axis names only change when
+        // the point crosses a tick or a side's middle (perf, review should fix 10)
+        if(!E.rl){ E.read.innerHTML = '<path class="stv-rl is-clay"/><path class="stv-rl is-silt"/><path class="stv-rl is-sand"/><g></g><g></g>'; E.rl = E.read.childNodes; }
+        var m0 = 'M' + r1(P[0]) + ' ' + r1(P[1]) + 'L';
+        E.rl[0].setAttribute('d', m0 + r1(toClay[0]) + ' ' + r1(toClay[1])); E.rl[1].setAttribute('d', m0 + r1(toSilt[0]) + ' ' + r1(toSilt[1])); E.rl[2].setAttribute('d', m0 + r1(toSand[0]) + ' ' + r1(toSand[1]));
+        E.rl[3].innerHTML = pill(toClay[0] - 6, toClay[1], p[2] + '% clay', 'is-clay', rf, 'end') + pill(toSilt[0] + 6, toSilt[1], p[1] + '% silt', 'is-silt', rf, 'start') + pill(toSand[0], toSand[1] + rf + 26, p[0] + '% sand', 'is-sand', rf);
+        var ax = axisNames(p); if(ax !== E.ax){ E.ax = ax; E.rl[4].innerHTML = ax; } }
       // the soil in the column, the grains in the lens
-      E.soil.setAttribute('style', 'fill:' + mix(p));
-      var n = grainCounts(p);
-      E.sand.forEach(function(e, i){ e.classList.toggle('is-off', i >= n.sand); });
-      E.silt.forEach(function(e, i){ e.classList.toggle('is-off', i >= n.silt); });
-      E.clay.forEach(function(e, i){ e.classList.toggle('is-off', i >= n.clay); });
-      G.lensDrawn = n;
-      E.lead.setAttribute('d', 'M' + r1(C.x + C.w) + ' ' + r1((C.y0 + C.y1) / 2) + ' L' + r1(L.x - L.r * 0.96) + ' ' + r1(L.y));
-      var lf = f.small, lt = [];
-      lt.push(T_(L.x, L.y - L.r - 10, 'Seen up close', 'stv-cap', 'middle', lf));
-      E.lensT.innerHTML = lt.join('');
+      var mx = mix(p); if(mx !== E.mix){ E.mix = mx; E.soil.setAttribute('style', 'fill:' + mx); }
+      var n = grainCounts(p), was = E.grains || { sand: 0, silt: 0, clay: 0 };
+      // only the grains whose state changes are touched
+      ['sand', 'silt', 'clay'].forEach(function(k){ var a = Math.min(was[k], n[k]), b = Math.max(was[k], n[k]); for(var i = a; i < b; i++) E[k][i].classList.toggle('is-off', i >= n[k]); });
+      E.grains = n; G.lensDrawn = n;
+      if(!E.leadOn){ E.leadOn = 1; E.lead.setAttribute('d', 'M' + r1(C.x + C.w) + ' ' + r1((C.y0 + C.y1) / 2) + ' L' + r1(L.x - L.r * 0.96) + ' ' + r1(L.y)); }
+      if(!E.lensT.childNodes.length) E.lensT.innerHTML = T_(L.x, L.y - L.r - 10, 'Seen up close', 'stv-cap', 'middle', f.small);
       paintWater();
       // cause line
       var name = S.nameOf(id), w = waterWords(id);
@@ -658,7 +662,8 @@
       E.card = mk('g', 'stv-card'); gTop.appendChild(E.card);
     }
     function paintHorizons(){
-      var d = st.depth, x = G.corerX, s0 = G.surf, y = G.dy(d), z = hzAt(d), f = G.f;
+      // the horizon is read at the depth as printed (whole cm), so the tag, the card and the cause line agree at a boundary
+      var d = st.depth, x = G.corerX, s0 = G.surf, y = G.dy(d), z = hzAt(Math.round(d)), f = G.f;
       // the corer: a T handle, the tube down to the depth
       // the corer: a T handle above the ground, its tube down to the tip (the knob)
       var tubeTop = s0 - (G.phone ? 40 : 48);

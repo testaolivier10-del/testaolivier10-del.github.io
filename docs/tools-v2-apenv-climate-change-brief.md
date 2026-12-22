@@ -69,3 +69,22 @@ Context ids, step keys and record ids are unchanged (`climate-change:<context>:<
 
 ## Checks (builder, 2026-12-21)
 See the shared checks paragraph in `docs/tools-v2-apenv-soil-texture-brief.md`.
+
+## Review fixes (2026-12-22)
+Review: `docs/tools-v2-reviews/apenv-lean2-review-2026-12-22.md`.
+- M3: the thermometer reads to +7 °C (`TH_MAX`), so the mercury, the pill and the cause line give the model's warming
+  to 1,200 ppm (+6.1 at 1,150, +6.3 at 1,200).
+- M4 and should fix 1: one rounding, `seaM` (two decimals under 1 m, one above), for the ruler pill and the three cause
+  lines. Sea ice after warming: "Floating sea ice melts → adds 0 m → sea level +0.44 m"; the pill under the ice reads
+  "Sea ice gone: adds 0 m".
+- Should fix 2: a named CO₂ tick (1850, Today, Doubled) under the knob's ring or tag is hidden, and the tag then names
+  it ("420 ppm, today"); boxes worked out in picture units once per drawing. The sweep now checks the HTML tag and knob
+  against the visible tick labels.
+- Should fix 3: below 220 DU the ozone pill reads "Ozone 144 DU, an Antarctic spring hole".
+- Should fix 4: the cause line's ppm is the pill's (whole ppm while the knob eases), on Greenhouse and Ocean pH.
+- Should fix 5: the gases drill stem is "They are two different systems. Answer each part." (no answers in the stem).
+- Should fix 7: a whole number pH prints as "8.0".
+- Should fix 8: 25 ozone molecules, 12 DU each: peak chlorine draws 10 and reads 120 DU, the model's floor.
+- Sweep: new states for 1,150 and 1,200 ppm, warm then sea ice, Greenland then warming, and the knob back on 560 and
+  420; checks for the CO₂ pill against the cause line, the warming against the model, the ruler pill against the cause
+  line, and DU never under 120.

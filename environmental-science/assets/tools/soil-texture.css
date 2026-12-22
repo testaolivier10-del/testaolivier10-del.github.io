@@ -168,10 +168,12 @@
 .stv-lensbg{fill:#EFE6D6;} :root[data-theme="dark"] .stv-lensbg{fill:#3A3328;}
 .stv-lensrim{fill:none;stroke:#3C3F44;stroke-width:6;} :root[data-theme="dark"] .stv-lensrim{stroke:#B9BEC5;}
 .stv-lead{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 4;}
-.stv-gsand{fill:var(--stv-sand);stroke:rgba(0,0,0,.25);stroke-width:1;transition:opacity .2s;}
-.stv-gs{fill:var(--stv-silt);transition:opacity .2s;}
-.stv-gc{fill:var(--stv-clay);transition:opacity .2s;}
-.stv-gsand.is-off,.stv-gs.is-off,.stv-gc.is-off{opacity:0;}
+/* grains switch on and off with no fade: 286 fading grains kept the lens repainting every frame while the point moved
+   (review should fix 10, 2026-12-22) */
+.stv-gsand{fill:var(--stv-sand);stroke:rgba(0,0,0,.25);stroke-width:1;}
+.stv-gs{fill:var(--stv-silt);}
+.stv-gc{fill:var(--stv-clay);}
+.stv-gsand.is-off,.stv-gs.is-off,.stv-gc.is-off{display:none;}
 .stv-svg .stv-cap{fill:var(--muted);font-weight:800;}
 /* horizons */
 .stv-hill{fill:var(--stv-hill);}
@@ -207,5 +209,5 @@
 .stv .tk2-cz.is-n{--cz:var(--ink);--cz-ink:var(--ink);}
 .stv .tk2-cz.is-hz-O,.stv .tk2-cz.is-hz-A{--cz:#5A4030;--cz-ink:var(--ink);} .stv .tk2-cz.is-hz-E{--cz:#8F877B;--cz-ink:var(--ink);}
 .stv .tk2-cz.is-hz-B{--cz:#9A5A36;--cz-ink:var(--ink);} .stv .tk2-cz.is-hz-C{--cz:#8C8474;--cz-ink:var(--ink);} .stv .tk2-cz.is-hz-R{--cz:#646A70;--cz-ink:var(--ink);}
-@media (prefers-reduced-motion: reduce){ .stv-gsand,.stv-gs,.stv-gc,.stv-soil,.stv-can{transition:opacity .2s;} .stv-dripl.is-on{animation:none;} }
+@media (prefers-reduced-motion: reduce){ .stv-soil,.stv-can{transition:opacity .2s;} .stv-dripl.is-on{animation:none;} }
 .stv-fg{will-change:transform;pointer-events:none;}
