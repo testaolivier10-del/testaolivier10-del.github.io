@@ -191,7 +191,7 @@ fig({
     c(30, 285, 9, TEAL), t(46, 290, 'Downtown (CBD)', { size: 14 }),
     c(200, 285, 9, VER), t(216, 290, 'Other centers of jobs and shops', { size: 14 }),
     l(470, 285, 500, 285, GREY, 5), t(508, 290, 'Highway', { size: 14 }),
-    t(410, 320, 'Each is a simplified model built from mid-1900s North American cities.', { size: 14, anchor: 'middle', fill: GREY }),
+    t(410, 320, 'Simplified models of North American cities, drawn up from the 1920s to the 1980s.', { size: 14, anchor: 'middle', fill: GREY }),
   ].join(''),
 });
 
@@ -346,7 +346,7 @@ fig({
 fig({
   id: 'urban-sustainability-rail-limits', topic: 'urban-sustainability', w: 820, h: 500,
   title: 'Rail lines and city limits in an invented metro area',
-  alt: 'An invented metro area. The central city has a solid outline, its city limits, and holds the downtown and an existing rail line with six stations. Around it, the built-up area extends far past the city limits into eight separate suburban cities, each outlined. A proposed rail extension, drawn dashed, would run from the end of the existing line through three suburban cities to an edge city of offices at a highway junction marked E. Letter H marks a large suburb where most homes are single-family houses on cul-de-sacs.',
+  alt: 'An invented metro area. The central city has a solid outline, its city limits, and holds the downtown and an existing rail line with six stations. Around it, the built-up area extends far past the city limits into eight separate suburban cities, each outlined. A proposed rail extension, drawn dashed, would run from the end of the existing line into a suburban city, to an edge city of offices beside a highway, marked E. Letter H marks a large suburb where most homes are single-family houses on cul-de-sacs.',
   body: [
     r(0, 0, 820, 500, T.farm),
     p('M80 90 C200 40 600 40 720 100 C800 170 790 360 700 420 C580 480 230 480 120 410 C40 350 30 160 80 90 Z', T.sand),

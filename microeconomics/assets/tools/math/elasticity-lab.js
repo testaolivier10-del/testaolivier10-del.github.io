@@ -116,7 +116,7 @@
     var steps = [
       numStep('pq', 'The percent change in quantity demanded (with its sign).', A.pq, [
         { value: B.pq, why: 'That is ' + other + ' percent change. This problem uses ' + (mid ? 'the midpoint method: divide by the average quantity.' : 'the starting values: divide by the first quantity.') },
-        { value: ev('pctChange', [A.b.q, A.a.q]), why: 'Divide by the starting quantity (' + n(A.a.q) + '), not the new one.' }
+        { value: ev('pctChange', [A.b.q, A.a.q]), why: mid ? 'That runs the change backward and divides by the new quantity. Go from ' + n(A.a.q) + ' to ' + n(A.b.q) + ' and divide by the average quantity.' : 'Divide by the starting quantity (' + n(A.a.q) + '), not the new one.' }
       ], '3.A', { unit: '%', hint: mid ? '%ΔQ = (Q₂ − Q₁) ÷ ((Q₁ + Q₂) ÷ 2) × 100' : '%ΔQ = (Q₂ − Q₁) ÷ Q₁ × 100' }),
       numStep('pp', 'The percent change in price (with its sign).', A.pp, [
         { value: B.pp, why: 'That is ' + other + ' percent change. This problem uses ' + (mid ? 'the midpoint method.' : 'the starting values.') }
