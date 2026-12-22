@@ -34,7 +34,7 @@ Scope at the start: 16 courses, about 2,250 notes pages, 1,290 lessons, 145 tool
 | 10 | AP Macroeconomics, AP Microeconomics | 172 notes, 86 lessons, banks, 16 tools | done 2026-12-21 |
 | 11 | AP Statistics | 120 notes, 60 lessons, bank, 10 tools | done 2026-12-21 |
 | 12 | AP Calculus AB, BC, Precalculus | 468 notes, 278 lessons, banks, 26 tools | done 2026-12-21 |
-| 13 | NREMT | 40 notes, 80 lessons, scenarios, skills (bank done 2026-11-10: `docs/nremt-reviews/bank-audit-2026-11.md`) | done 2026-12-22 (chapters 33-36 pending) |
+| 13 | NREMT | 40 notes, 80 lessons, scenarios, skills (bank done 2026-11-10: `docs/nremt-reviews/bank-audit-2026-11.md`) | done 2026-12-22 |
 | 14 | Sitewide pages | glossary, mnemonics, flowcharts, skill sheets, body map, about, premium claims | done 2026-12-22 |
 
 ## Round log
@@ -91,4 +91,4 @@ apmicro.md. Lesson for the lead: run each course's content check with --check be
 
 ### Rounds 13-14 (2026-12-22): NREMT notes and lessons, sitewide pages
 
-15 reviewers: 10 for the 40 study-notes chapters and 80 lessons (bank already audited 2026-11-10), 5 for the glossary and flashcards, mnemonics and formulary, flowcharts and skill sheets, body map, exam day, scenarios and sounds, and the home, Premium and teacher pages. Fixes: NREMT 32, sitewide 15. Worst: the highway lesson keyed "airbags can deploy until the battery is disconnected" (a stored charge remains); START yellow said "Alert" for "follows simple commands" and the START chart's perfusion check said "or" for "and"; the reassessment order put vital signs third; the home and Premium pages still said teacher classes are free (30-day trial, then $5 a student since 2026-12-01). Logs: `docs/accuracy-reviews/{nremt,sitewide}.md`. For a person: two vital-sign tables disagree (ch 8 vs reference cards), the ACS oxygen target, the EMT inhaled beta agonist scope, and four exam-day and sources claims.
+15 reviewers: 10 for the 40 study-notes chapters and 80 lessons (bank already audited 2026-11-10), 5 for the glossary and flashcards, mnemonics and formulary, flowcharts and skill sheets, body map, exam day, scenarios and sounds, and the home, Premium and teacher pages. Fixes: NREMT 35 (including the 2021 field triage red injury list), sitewide 15. Worst: the highway lesson keyed "airbags can deploy until the battery is disconnected" (a stored charge remains); START yellow said "Alert" for "follows simple commands" and the START chart's perfusion check said "or" for "and"; the reassessment order put vital signs third; the home and Premium pages still said teacher classes are free (30-day trial, then $5 a student since 2026-12-01). Logs: `docs/accuracy-reviews/{nremt,sitewide}.md`. For a person: two vital-sign tables disagree (ch 8 vs reference cards), the ACS oxygen target, the EMT inhaled beta agonist scope, and four exam-day and sources claims.
