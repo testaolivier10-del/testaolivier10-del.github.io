@@ -2,23 +2,22 @@
 <html lang="en">
 <head>
 <!-- The biology course's osmosis tool as the student home shows it (index.html, docs/two-homes.md): the tool's own script and
-     data, with everything but the beaker and its slider hidden. Not a page of its own: noindex, no header, no footer. index.html writes it into a frame, so every address starts at the
-     site root (base). -->
+     data, with everything but the beaker and its slider hidden. Not a page of its own: noindex, no header, no footer. index.html writes it into a frame, so every address
+     starts at the site root: a relative one can be looked up from the wrong folder there. -->
 <script>try{var d=document.documentElement,s=localStorage;window.setT=function(){var t=s.getItem("nremt_theme");if(t==="dark"||t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches)d.setAttribute("data-theme","dark");else d.removeAttribute("data-theme")};setT();addEventListener("storage",setT);if(s.getItem("levl_motion"))d.setAttribute("data-motion","reduce")}catch(e){}</script>
 <meta charset="UTF-8">
-<base href="/assets/home/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js https://cdn.jsdelivr.net/npm/@polar-sh/checkout@0.4.1/dist/embed.global.js; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bsfcqrczehbcctwhxmrj.supabase.co https://api.levlprep.com https://cloud.umami.is; media-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-src 'self' https://polar.sh https://sandbox.polar.sh https://buy.polar.sh https://www.youtube-nocookie.com">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <title>Osmosis tool | LevlPrep</title>
 <meta name="description" content="The osmosis tool shown on the LevlPrep home page: drag the solute and watch a plant cell.">
-<link rel="stylesheet" href="../theme.css">
-<link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../../bio/assets/bio.css">
-<link rel="stylesheet" href="../../bio/assets/tools/bio-tools.css">
-<link rel="stylesheet" href="../../bio/assets/tools/osmosis.css">
-<link rel="stylesheet" href="../course/tool-studio.css">
-<link rel="stylesheet" href="../course/tool-kit2.css">
+<link rel="stylesheet" href="/assets/theme.css">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/bio/assets/bio.css">
+<link rel="stylesheet" href="/bio/assets/tools/bio-tools.css">
+<link rel="stylesheet" href="/bio/assets/tools/osmosis.css">
+<link rel="stylesheet" href="/assets/course/tool-studio.css">
+<link rel="stylesheet" href="/assets/course/tool-kit2.css">
 <style>/* Only the scene and its slider. */
 html,body{height:100%;margin:0;overflow:hidden!important;background:var(--white)!important}
 #site-header,.course-nav,.bio-foot,.ls-bar,.ls-pills,.ls-dock,.tk2-tabs,.tk2-head,.os2-lines,.tk2-more,.ls-sfoot,.ls-enl{display:none!important}
@@ -31,15 +30,15 @@ main,.ls-root,.ls-main,.ls-stage,.ls-stage-body,.os2{display:block!important;pos
 <main class="xshell bio-app">
   <div id="app" class="bio-app-mount" data-slug="osmosis" data-src="/bio/assets/tool-data/osmosis.json" data-studio="1"></div>
 </main>
-<script src="../chime.js" defer></script>
-<script src="../course/tool-studio.js" defer></script>
-<script src="../course/tool-kit2.js" defer></script>
+<script src="/assets/chime.js" defer></script>
+<script src="/assets/course/tool-studio.js" defer></script>
+<script src="/assets/course/tool-kit2.js" defer></script>
 <script>window.ApBioSection = 'tools'; window.ApBioBase = '/bio/';</script>
-<script src="../../bio/assets/bio-curriculum.js" defer></script>
-<script src="../../bio/assets/bio-core.js" defer></script>
-<script src="../../bio/assets/bio-questions.js" defer></script>
-<script src="../../bio/assets/tools/bio-tool-math.js" defer></script>
-<script src="../../bio/assets/tools/bio-tools.js" defer></script>
-<script src="../../bio/assets/tools/osmosis.js" defer></script>
+<script src="/bio/assets/bio-curriculum.js" defer></script>
+<script src="/bio/assets/bio-core.js" defer></script>
+<script src="/bio/assets/bio-questions.js" defer></script>
+<script src="/bio/assets/tools/bio-tool-math.js" defer></script>
+<script src="/bio/assets/tools/bio-tools.js" defer></script>
+<script src="/bio/assets/tools/osmosis.js" defer></script>
 </body>
 </html>
