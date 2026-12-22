@@ -424,7 +424,7 @@ FIGS['elevator-apparent-weight'] = () => {
     s += text(cx - 8, cy + Lg + 18, 'Earth on rider', { anchor: 'middle', size: 11.5 });
     if (c.a) s += kinArrow(cx + 36, c.a > 0 ? cy + 30 : cy - 30, cx + 36, c.a > 0 ? cy - 20 : cy + 20, C.accel) + text(cx + 46, cy + 5, 'a', { size: 14, color: C.accel, weight: 'bold', italic: true });
     else s += text(cx + 30, cy + 5, 'a = 0', { size: 13, color: C.accel, weight: 'bold' });
-    s += text(c.x + 114, 404, c.a > 0 ? 'F_N > F_g' : c.a < 0 ? 'F_N < F_g' : 'F_N = F_g', { anchor: 'middle', size: 14, weight: 'bold' }).replace(/F_N/, sym('F', 'N')).replace(/F_g/, sym('F', 'g'));
+    s += text(c.x + 114, 404, c.a > 0 ? 'F_N > F_g' : c.a < 0 ? 'F_N &lt; F_g' : 'F_N = F_g', { anchor: 'middle', size: 14, weight: 'bold' }).replace(/F_N/, sym('F', 'N')).replace(/F_g/, sym('F', 'g'));
   }
   return svgDoc(W, H, 'A rider on a scale in an elevator in three states of motion', 'Three panels show a 70 kg person standing on a bathroom scale in an elevator, with g = 9.8 m/s². Accelerating upward at 1.2 m/s²: the free-body diagram has F_N, scale on rider, longer than F_g, Earth on rider, and the scale reads 770 N. Constant velocity: the two forces are equal and the scale reads 686 N. Accelerating downward at 1.2 m/s²: F_N is shorter than F_g and the scale reads 602 N. The scale reads the normal force, the apparent weight; the gravitational force, 686 N, is the same in all three.', s);
 };

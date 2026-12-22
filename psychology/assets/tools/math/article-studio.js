@@ -209,7 +209,7 @@
   function stepMethod(r, ctx){
     var key = ctx.method, pool = Object.keys(METHODS).filter(function(m){ return m !== key && m !== 'hybrid'; });
     var why = function(m){
-      if(m === 'hybrid') return 'There is no such method. A study is an experiment (a variable is manipulated and participants are randomly assigned) or a correlational study (variables are only measured), never both. The readers refuse hybrids.';
+      if(m === 'hybrid') return 'There is no such method. A study cannot be both an experiment (a variable is manipulated and participants are randomly assigned) and a correlational study (variables are only measured). The readers refuse hybrids.';
       if(key === 'experiment' && m === 'correlational') return 'The researchers manipulated ' + ctx.iv + ' and assigned participants to conditions at random. A correlational study only measures variables as they are.';
       if(key === 'experiment') return METHODS[m] + ' does not fit: the researchers manipulated ' + ctx.iv + ' and assigned participants at random, which makes it an experiment.';
       if(key === 'correlational' && m === 'experiment') return 'Nothing was manipulated and no one was assigned to a condition: the researchers measured ' + ctx.x.name + ' and ' + ctx.y.name + ' as they were. That is a correlational study.';

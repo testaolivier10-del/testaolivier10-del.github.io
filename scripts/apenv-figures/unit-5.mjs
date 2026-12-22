@@ -284,7 +284,7 @@ export const CATCH = [[1960, 210], [1965, 260], [1970, 340], [1975, 420], [1980,
   b += T(180, 345, 'Surface mining', { anchor: 'middle', size: 15, weight: 'bold', fill: '#FFFFFF' });
   b += T(555, 345, 'Subsurface mining', { anchor: 'middle', size: 15, weight: 'bold', fill: '#FFFFFF' });
   FIGS.push(svg('mining-cross-section', W, H, 'Surface mining and subsurface mining in cross-section',
-    'Cross-section of the ground. Left, surface mining: an open pit is dug to reach ore near the surface, the soil and rock removed (overburden) are piled beside it, waste rock called tailings sits nearby, and acid drainage carries metals from the waste into water. Right, subsurface mining: a headframe sits over a vertical shaft with tunnels to deep ore; it disturbs less land but carries more risk to miners.', b));
+    'Cross-section of the ground. Left, surface mining: an open pit is dug to reach ore near the surface, the soil and rock removed (overburden) are piled beside it, tailings (the finely ground waste left after the ore is processed) sit nearby, and acid drainage carries metals from the waste into water. Right, subsurface mining: a headframe sits over a vertical shaft with tunnels to deep ore; it disturbs less land but carries more risk to miners.', b));
 }
 
 /* 5.10 Stream flow after a storm, before and after a watershed is paved (invented) */

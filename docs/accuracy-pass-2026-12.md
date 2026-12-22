@@ -24,12 +24,12 @@ Scope at the start: 16 courses, about 2,250 notes pages, 1,290 lessons, 145 tool
 |---|---|---|---|
 | 1 | Organic Chemistry | 123 notes, 119 lessons, 3,675 questions, glossary, mechanisms, 9 tools | done, PR #277 merged 2026-12-20 |
 | 2 | Anatomy & Physiology | 324 notes, 162 lessons, 3,321 questions, 8 tools | done, PR #278 merged |
-| 3 | Genetics | 132 notes, 66 lessons, bank, 8 tools | done, PR #279 |
-| 4 | AP Biology | 150 notes, 75 lessons, bank, 19 tools | done 2026-12-21 |
-| 5 | AP Chemistry | 192 notes, 96 lessons, bank, 8 tools | done 2026-12-21 |
-| 6 | AP Physics 1 | 96 notes, 48 lessons, bank, 11 tools | |
-| 7 | AP Environmental Science | 208 notes, 104 lessons, bank, 12 tools | |
-| 8 | AP Psychology | 84 notes, 42 lessons, bank, 10 tools | |
+| 3 | Genetics | 132 notes, 66 lessons, bank, 8 tools | done, PR #279 merged |
+| 4 | AP Biology | 150 notes, 75 lessons, bank, 19 tools | done, PR #281 |
+| 5 | AP Chemistry | 192 notes, 96 lessons, bank, 8 tools | done, PR #281 |
+| 6 | AP Physics 1 | 96 notes, 48 lessons, bank, 11 tools | done 2026-12-21 |
+| 7 | AP Environmental Science | 208 notes, 104 lessons, bank, 12 tools | done 2026-12-21 |
+| 8 | AP Psychology | 84 notes, 42 lessons, bank, 10 tools | done 2026-12-21 |
 | 9 | AP Human Geography | 142 notes, 71 lessons, bank, 8 tools (stale facts: `docs/aphug-research/accuracy-risks.md`) | |
 | 10 | AP Macroeconomics, AP Microeconomics | 172 notes, 86 lessons, banks, 16 tools | |
 | 11 | AP Statistics | 120 notes, 60 lessons, bank, 10 tools | |
@@ -68,3 +68,11 @@ capillary rise limit, a design-question pH range), 1 note. AP Chem: 39 fixes (5 
 equations sheet, a wrong NO2 rate, sulfate called the conjugate base of a strong acid, an oxalic acid ionization claim, a
 self-ionization question with two answers); the multistep energy profile rule now has the same exception the ochem fix added.
 Logs: docs/accuracy-reviews/apbio.md, apchem.md.
+
+### Rounds 6 to 8: AP Physics 1, AP Environmental Science, AP Psychology (2026-12-21)
+31 reviewers. Physics 23 fixes (a torque grader that accepted joules, an impossible orbit worked example, a tool generating
+problems where the crate would lift off the floor), 2 notes. APES 52 fixes (dated figures refreshed: 1.2 °C warming, 374 Mt of
+meat, NOAA's 2026 Relative ONI; lightning makes nitrate; questions with two defensible answers in thermal pollution, woodlots and
+coal efficiency), 5 notes. Psych 12 fixes (an operant schedule stem that described the wrong schedule, AAQ point count, twin
+concordance), 4 notes. Lead fixes from the notes: two physics and two chem figures were invalid SVG and could not display; three
+APES figure descriptions corrected. Logs: docs/accuracy-reviews/apphys.md, apenv.md, appsych.md.
