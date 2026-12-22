@@ -39,3 +39,6 @@ Round of the sitewide accuracy pass (docs/accuracy-pass-2026-12.md). Independent
 ### For a person (nothing changed)
 
 - `bio/data/notes/design-variables.html` Worked example (evaporation) control group; also bio-design-variables-8 and the experiment-variables figure: The control group is 'unwarmed dishes at room temperature', but the lowest experimental group is a 20 °C cabinet, which is about room temperature. A careful student may ask how the control differs from the 20 °C group. Not wrong enough to patch, but the owner may want the experimental temperatures raised (for example 30, 40, 50 °C) or the control described as the 20 °C room baseline, consistently across notes, question 8, the stimulus and the figure. Source: Standard definition of a control group (OpenStax Biology 2e, 1.2 The Process of Science); College Board AP Biology CED, Science Practice 3
+
+### Lead follow-up
+- The atom glossary fix first said "the smallest unit of a chemical element", which uses "element" before the course teaches it (the ordering check failed in CI). Reworded to "The basic building block of matter".
