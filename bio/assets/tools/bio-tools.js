@@ -629,7 +629,7 @@
     // The standard frame's scenario picker (studioPractice puts it on the stage): new numbers, or a problem of the
     // worked set. The radios above stay (in Details) and follow it.
     area.lsPick = {
-      groups: [contexts.length ? { label: 'Practice', items: [{ value: 'practice', label: o.pickLabel || 'New numbers', sub: o.pickSub || 'Practice' }] } : null,
+      groups: [contexts.length ? { label: 'Practice', items: [{ value: 'practice', label: o.pickLabel || 'New numbers', sub: o.pickSub != null ? o.pickSub : 'Practice' }] } : null,
         problems.length ? { label: 'Worked set', items: problems.map(function(pr, i){ return { value: 'set:' + i, label: 'Worked problem ' + (i + 1), sub: (i + 1) + ' of ' + problems.length }; }) } : null].filter(Boolean),
       value: function(){ return mode === 'set' ? 'set:' + at : 'practice'; },
       onChange: function(v){

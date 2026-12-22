@@ -10,7 +10,7 @@
 :root[data-theme="dark"] .op2{--op-rep:#B48BE0;--op-rep-ink:#1F1230;--op-cap:#3CC4B7;--op-pol:#90A4B5;--op-pol-ink:#141C22;--op-mrna:#5CC77A;--op-enz:#F0B63C;--op-enz-ink:#F6CF75;
   --op-lac:#E78AAB;--op-glu:#7AAEF0;--op-trp:#C9935A;--op-bad:#F07A6E;
   --op-med0:#17344A;--op-med1:#1E3D55;--op-c0:#2E2A25;--op-c1:#25221E;--op-env:#8C7357;--op-wall:#6E5B45;
-  --op-dna1:#8FB0E0;--op-dna2:#6788B8;--op-rung:#45556B;--op-seg-gene:#2F4A2C;--op-seg-reg:#3E3052;--op-seg-prom:#28405A;--op-seg-op:#4A2C3A;--op-seg-cap:#1F4744;}
+  --op-dna1:#8FB0E0;--op-dna2:#6788B8;--op-rung:#45556B;--op-seg-gene:#4A7A44;--op-seg-reg:#6A5390;--op-seg-prom:#3F6A96;--op-seg-op:#8A4D67;--op-seg-cap:#2F7A73;}
 .op2[hidden]{display:none;} .op2 [hidden]{display:none !important;}
 .op2-scene{position:relative;flex:1 1 auto;min-height:360px;border-radius:18px;overflow:hidden;background:var(--op-c1);}
 .op2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
@@ -93,5 +93,9 @@
 .opp{--op-rep:#7B4FA8;--op-rep-ink:#F4ECFB;--op-cap:#169A8F;--op-mrna:#2E9A4E;--op-lac:#C2557A;--op-glu:#3B7DD8;--op-trp:#8A5A2B;--op-bad:#C8302A;--op-c0:#FBF6EE;--op-env:#A88968;--op-dna1:#3E5C8A;--op-dna2:#6E8DB8;
   --op-seg-gene:#CFE3C8;--op-seg-reg:#E5D6F2;--op-seg-prom:#D2E2F2;--op-seg-op:#F2D9E3;--op-seg-cap:#CDEDE9;--op-pol-ink:#F3F6F8;}
 :root[data-theme="dark"] .opp{--op-rep:#B48BE0;--op-rep-ink:#1F1230;--op-cap:#3CC4B7;--op-mrna:#5CC77A;--op-lac:#E78AAB;--op-glu:#7AAEF0;--op-trp:#C9935A;--op-bad:#F07A6E;--op-c0:#2E2A25;--op-env:#8C7357;--op-dna1:#8FB0E0;--op-dna2:#6788B8;
-  --op-seg-gene:#2F4A2C;--op-seg-reg:#3E3052;--op-seg-prom:#28405A;--op-seg-op:#4A2C3A;--op-seg-cap:#1F4744;--op-pol-ink:#141C22;}
+  --op-seg-gene:#4A7A44;--op-seg-reg:#6A5390;--op-seg-prom:#3F6A96;--op-seg-op:#8A4D67;--op-seg-cap:#2F7A73;--op-pol-ink:#141C22;}
 @media (prefers-reduced-motion:reduce){ .op2-ind,.op2-camp{transition:none;} }
+/* review fixes 2026-12-22: the DNA parts stand out on the dark cell */
+:root[data-theme="dark"] .op2-seg{stroke:color-mix(in srgb, var(--ink) 55%, transparent);opacity:1;}
+/* the sticky action row's white edge (tool-studio.css) must not cover the fieldset's bottom border (review 2026-12-22) */
+.op2-dock > .bt-buttons{margin-top:14px;}

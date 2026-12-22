@@ -92,7 +92,8 @@
       // a phone: the repressor gene on a short stretch near the top, the operon on its own row across the cell
       var ya = y0 + 56, yb = y0 + (y1 - y0) * 0.6, la = x0 + 18, lb = x1 - 14, w0 = (lb - la) * 0.34;
       var gene = segs[0]; g.seg[gene[0]] = { x: la, w: w0, y: ya, name: gene[1] };
-      var rest = segs.slice(2).map(function(s){ return s[0] === 'P' ? [s[0], s[1], s[2] * (W < 380 ? 2.3 : 1.9)] : s[0] === 'O' ? [s[0], s[1], s[2] * (W < 380 ? 1.8 : 1.6)] : s[0] === 'cap' ? [s[0], s[1], s[2] * 1.8] : s; }), tot2 = 0; rest.forEach(function(s){ tot2 += s[2]; });
+      // promoter and operator wide enough that RNA polymerase (after CAP) and the repressor sit side by side (review 2026-12-22)
+      var rest = segs.slice(2).map(function(s){ return s[0] === 'P' ? [s[0], s[1], s[2] * (W < 380 ? 2.6 : W < 430 ? 2.3 : 1.9)] : s[0] === 'O' ? [s[0], s[1], s[2] * (W < 380 ? 2.0 : W < 430 ? 1.8 : 1.6)] : s[0] === 'cap' ? [s[0], s[1], s[2] * 1.8] : s; }), tot2 = 0; rest.forEach(function(s){ tot2 += s[2]; });
       var x2 = la; rest.forEach(function(s){ var w = (lb - la) * s[2] / tot2; g.seg[s[0]] = { x: x2, w: w, y: yb, name: s[1] }; x2 += w; });
       rows = [[la - 6, la + w0 + 40, ya], [la - 8, lb + 4, yb]];
       dnaY = yb;
@@ -100,7 +101,7 @@
     g.rows = rows; g.dnaY = dnaY;
     g.r = phone ? 4.6 : 5.6;      // helix half height
     g.end = lac ? g.seg.A.x + g.seg.A.w : g.seg.A2.x + g.seg.A2.w;
-    g.polW = phone ? 84 : 96; g.polH = phone ? 40 : 50;
+    g.polW = phone ? 82 : 96; g.polH = phone ? 40 : 50;
     g.repW = phone ? 66 : 78; g.repH = phone ? 34 : 40;
     g.start = Math.max(g.seg.P.x + g.seg.P.w * (phone ? 0.2 : 0.35), g.seg.O.x + g.seg.O.w / 2 - g.repW / 2 - g.polW / 2 - 2, g.seg.cap ? g.seg.cap.x + g.seg.cap.w + g.polW * 0.5 - (phone ? 2 : 6) : 0);
     // the floating zone: above the DNA (mRNA) and below (the enzyme), away from the proteins
@@ -249,6 +250,8 @@
           if(w > s.w + 6 && k === 'O' && ts.g.O === 'c'){ nm = 'Oᶜ'; }
           L.push('<text class="op2-lab' + (broken ? ' is-broken' : '') + '" x="' + n1(x) + '" y="' + n1(s.y + r + 20) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + esc(nm) + '</text>');
         });
+        // the CAP site, named on a second line under its stretch (review 2026-12-22; too narrow to name on a phone)
+        if(lac && !G.phone && G.seg.cap && G.seg.cap.w) L.push('<text class="op2-lab is-soft" x="' + n1(G.seg.cap.x + G.seg.cap.w / 2) + '" y="' + n1(G.seg.cap.y + r + 37) + '" text-anchor="middle" style="font-size:' + (fs - 1) + 'px">CAP site</text>');
         if(G.phone) L.push('<text class="op2-lab is-soft" x="' + n1(G.seg[lac ? 'I' : 'R'].x + G.seg[lac ? 'I' : 'R'].w + 48) + '" y="' + n1(G.seg[lac ? 'I' : 'R'].y + 4) + '" style="font-size:11.5px">\u2026 the same DNA</text>');
         PT.gLabs.innerHTML = L.join('');
         // jars at the medium's right edge
@@ -284,7 +287,7 @@
           b.setAttribute('aria-label', geneName(id, ts.g[f]) + ': tap to ' + (CYC[id][(CYC[id].indexOf(ts.g[f]) + 1) % CYC[id].length] === '+' ? 'mend it' : 'break it'));
         });
         mend.hidden = geno(ts.g, lac) === 'wild type';
-        (function(){ var k = sc.layer.scale(); mend.style.right = 'auto'; mend.style.left = Math.max(0, (G.x1 - 18) * k - (mend.offsetWidth || 130)) + 'px'; mend.style.top = (G.y1 - (G.phone ? 104 : 56)) * k + 'px'; })();
+        (function(){ var k = sc.layer.scale(); mend.style.right = 'auto'; mend.style.left = Math.max(0, (G.x1 - 18) * k - (mend.offsetWidth || 130)) + 'px'; mend.style.top = (G.y1 - (G.phone ? 118 : 56)) * k + 'px'; })();
         player.el.hidden = !ts.fn; prog.name(clockName(ts.t));
         buildFloaters(); gaugeStatic();
         if(cue.active()) setTimeout(function(){ cue.place(); }, 0);
@@ -607,7 +610,7 @@
       refHtml();
       T.questions(app.querySelector('.bt-qs'), data.questions, data.stimuli, SLUG);
       if(data.frq) T.frq(app, data.frq, SLUG);
-      if(prac) T.skillTool(app, { contexts: data.practice.contexts.map(function(c){ return Object.assign({ model: P }, c); }) }, { slug: SLUG, kind: 'op', stage: opStage, pickLabel: 'Predict the cell', pickSub: 'A new problem every time' });
+      if(prac) T.skillTool(app, { contexts: data.practice.contexts.map(function(c){ return Object.assign({ model: P }, c); }) }, { slug: SLUG, kind: 'op', stage: opStage, pickLabel: 'Predict the cell', pickSub: '' });
 
       /* The practice problem's picture: the strain's DNA (the broken parts marked), the medium's molecules, and once the
          problem is finished, where the repressor and CAP sit and how much mRNA the cell makes. */

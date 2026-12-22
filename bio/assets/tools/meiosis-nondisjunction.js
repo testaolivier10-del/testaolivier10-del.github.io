@@ -678,7 +678,7 @@
       refHtml(); words();
       T.questions(app.querySelector('.bt-qs'), data.questions, data.stimuli, SLUG);
       if(data.frq) T.frq(app, data.frq, SLUG);
-      if(prac) T.skillTool(app, { contexts: data.practice.contexts }, { slug: SLUG, kind: 'mei', stage: meiStage, pickLabel: 'Count the chromosomes', pickSub: 'A new problem every time' });
+      if(prac) T.skillTool(app, { contexts: data.practice.contexts }, { slug: SLUG, kind: 'mei', stage: meiStage, pickLabel: 'Count the chromosomes', pickSub: '' });
 
       /* The practice problem's picture: one parent cell, the two cells after meiosis I and the four gametes, each with
          its chromosome number; the division that went wrong carries the amber clamp; the asked numbers are "?" until
@@ -716,7 +716,7 @@
           out = [];
           var fa = x.parent === 'father', inv = x.mode === 'sexinv', nmd = x.mode === 'named';
           var L = nmd ? ['?', String(n), done ? String(x.n2 + 1) : '?'] : inv ? ['?', '?', x.kary] : [x.gam === 'O' ? 'O' : x.gam, x.other, done ? x.kary : '?'];
-          var LL = nmd ? ['gamete with the extra copy', 'normal gamete', 'child'] : inv ? ['gamete with the error', 'normal gamete', 'child'] : [fa ? 'sperm' : 'egg', 'normal ' + (fa ? 'egg' : 'sperm'), 'zygote'];
+          var LL = nmd ? ['abnormal gamete', 'normal gamete', 'child'] : inv ? ['abnormal gamete', 'normal gamete', 'child'] : [fa ? 'sperm' : 'egg', 'normal ' + (fa ? 'egg' : 'sperm'), 'zygote'];
           var gx2 = W * 0.2, nx2 = W * 0.5, zx2 = W * 0.8, y2 = 60, r2 = ph ? 30 : 36;
           [[gx2, L[0], true], [nx2, L[1], false], [zx2, L[2], done || inv]].forEach(function(q, i){ out.push('<g class="mp-cell' + (i === 2 ? ' is-z' : '') + (q[2] && (i !== 1) ? ' is-bad' : '') + '"><circle cx="' + q[0] + '" cy="' + y2 + '" r="' + (i === 2 ? r2 + 6 : r2) + '"/><text x="' + q[0] + '" y="' + (y2 + 6) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + esc(q[1]) + '</text></g><text class="mp-k" x="' + q[0] + '" y="' + (y2 + r2 + (i === 2 ? 26 : 20)) + '" text-anchor="middle" style="font-size:' + (fs - 3) + 'px">' + esc(LL[i]) + '</text>'); });
           out.push('<text class="mp-op" x="' + ((gx2 + nx2) / 2) + '" y="' + (y2 + 8) + '" text-anchor="middle">+</text><text class="mp-op" x="' + ((nx2 + zx2) / 2) + '" y="' + (y2 + 8) + '" text-anchor="middle">\u2192</text>');
@@ -725,7 +725,8 @@
         }
         if(/^(lineups|luinv|lumat|luzyg)$/.test(x.mode)){
           var hideN = x.mode === 'luinv' && !done;
-          out = []; var pairs = Math.min(n, 6), cw = (W - 20) / pairs, y1 = 40;
+          out = []; var pairs = hideN ? 3 : Math.min(n, 6), cw = (W - 20) / (pairs + (hideN ? 1 : 0)), y1 = 40;   // the inverse never shows how many pairs
+          if(hideN) out.push('<text class="mp-op" x="' + (10 + cw * 3.5) + '" y="' + (y1 + 8) + '" text-anchor="middle">\u2026</text>');
           for(var p = 0; p < pairs; p++){ var cx = 10 + cw * (p + 0.5); out.push('<path class="mp-ch is-m" d="M' + (cx - 7) + ' ' + (y1 - 18) + 'V' + (y1 + 18) + '"/><path class="mp-ch is-p" d="M' + (cx + 7) + ' ' + (y1 - 18) + 'V' + (y1 + 18) + '"/><text class="mp-k" x="' + cx + '" y="' + (y1 + 40) + '" text-anchor="middle" style="font-size:' + (fs - 3) + 'px">2 ways</text>'); }
           out.push('<text class="mp-k" x="' + (W / 2) + '" y="' + (y1 + 66) + '" text-anchor="middle" style="font-size:' + (fs - 1) + 'px">' + (hideN ? 'how many pairs give ' + big(Math.pow(2, n)) + ' kinds?' : (n > 6 ? 'pairs 1 to 6 of ' + n + ' shown; ' : '') + n + ' pairs, each lines up 2 ways' + (done ? ': 2' + sup(n) + ' = ' + big(Math.pow(2, n)) : '')) + '</text>');
           H = y1 + 80;

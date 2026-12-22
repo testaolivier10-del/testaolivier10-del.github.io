@@ -677,7 +677,7 @@
       var sc = r.pick(lac ? OP_LAC_T : OP_TRP_T), t = r.pick(OP_TIMES);
       g = lac ? { I: '+', O: '+', Z: '+' } : { R: '+', O: '+' };
       x = { kind: 'op', ask: 'time', mode: lac ? 'lac' : 'trp', geno: g, scen: sc.id, why: sc.why, before: sc.before, medium: sc.after, t: t, model: c.model };
-      x.text = '<p>Wild-type <i>E. coli</i> ' + sc.say + ' Look at the cells <b>' + t + ' min</b> later.</p><p>In these cells ' + (lac ? '<i>lac</i>' : '<i>trp</i>') + ' mRNA has a half-life of about ' + c.model.mHalf + ' min. The enzymes are stable: they are only shared out between daughter cells as the cells divide, every ' + c.model.eDouble + ' min.</p>';
+      x.text = '<p>Wild-type <i>E. coli</i> ' + sc.say + ' Look at the cells <b>' + t + ' min</b> later.</p> <p>In these cells ' + (lac ? '<i>lac</i>' : '<i>trp</i>') + ' mRNA has a half-life of about ' + c.model.mHalf + ' min. The enzymes are stable: they are only shared out between daughter cells as the cells divide, every ' + c.model.eDouble + ' min.</p>';
       x.label = 'Wild-type cells ' + t + ' min after ' + sc.what;
       return x;
     }
@@ -687,7 +687,7 @@
       var m0 = r.pick(OP_LAC_MEDIA);
       m = m0.glucose || !r.int(0, 1) ? m0 : { id: m0.id + '-camp', glucose: false, lactose: m0.lactose, camp: true, label: m0.label + ', with cAMP added' };
       x = { kind: 'op', ask: 'cap', mode: 'lac', geno: g, medium: m, model: c.model };
-      x.text = '<p>A strain of <i>E. coli</i> with the <i>lac</i> genotype <b>' + opGeno(g, true) + '</b> has grown for an hour in a medium with <b>' + m.label + '</b>.</p><p>' + opKey(g, true) + '</p>';
+      x.text = '<p>A strain of <i>E. coli</i> with the <i>lac</i> genotype <b>' + opGeno(g, true) + '</b> has grown for an hour in a medium with <b>' + m.label + '</b>.</p> <p>' + opKey(g, true) + '</p>';
       x.label = 'The strain ' + opGeno(g, true) + ' in ' + m.label;
       return x;
     }
@@ -696,7 +696,7 @@
     g = r.pick(pool); m = r.pick(lac ? OP_LAC_MEDIA : OP_TRP_MEDIA);
     x = { kind: 'op', mode: lac ? 'lac' : 'trp', geno: g, medium: m, model: c.model };
     x.text = '<p>A strain of <i>E. coli</i> with the ' + (lac ? '<i>lac</i>' : '<i>trp</i>') + ' genotype <b>' + opGeno(g, lac) + '</b> has grown for an hour in a medium with <b>' + m.label + '</b>.</p>' +
-      '<p>' + opKey(g, lac) + '</p>';
+      ' <p>' + opKey(g, lac) + '</p>';
     x.label = 'The strain ' + opGeno(g, lac) + ' in ' + m.label;
     return x;
   }
