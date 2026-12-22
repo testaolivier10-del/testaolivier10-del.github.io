@@ -487,7 +487,11 @@
       E.reef = mk('g'); gMid.appendChild(E.reef);
       E.co3 = []; E.hp = []; var ig = mk('g'); gMid.appendChild(ig);
       for(i = 0; i < 14; i++){ var x = W * (0.04 + 0.6 * hash(i, 31)), y = sy + 30 + hash(i, 32) * (H - sy - 120), c = mk('g', 'ccv-co3', { transform: 'translate(' + r1(x) + ' ' + r1(y) + ')' }); c.innerHTML = '<circle class="c" r="3.6"/><circle class="o" cx="0" cy="-6" r="2.8"/><circle class="o" cx="5.2" cy="3" r="2.8"/><circle class="o" cx="-5.2" cy="3" r="2.8"/>'; ig.appendChild(c); E.co3.push(c); }
-      for(i = 0; i < 16; i++){ var hx = W * (0.05 + 0.62 * hash(i, 41)), hy = sy + 26 + hash(i, 42) * (H - sy - 110), h = mk('text', 'ccv-hp', { x: r1(hx), y: r1(hy), 'text-anchor': 'middle' }); h.textContent = 'H⁺'; ig.appendChild(h); E.hp.push(h); }
+      // H⁺ ions at spots kept apart from each other (and from the carbonate ions), so no two labels touch
+      var used = E.co3.map(function(c){ var m = /translate\(([\d.]+) ([\d.]+)\)/.exec(c.getAttribute('transform')); return [+m[1], +m[2]]; }), hs = [];
+      for(i = 0; i < 400 && hs.length < 16; i++){ var hx = W * (0.05 + 0.62 * hash(i, 41)), hy = sy + 30 + hash(i, 42) * (H - sy - 120);
+        if(used.concat(hs).some(function(q){ return Math.abs(q[0] - hx) < 30 && Math.abs(q[1] - hy) < 24; })) continue; hs.push([hx, hy]); }
+      hs.forEach(function(q){ var h = mk('text', 'ccv-hp', { x: r1(q[0]), y: r1(q[1]), 'text-anchor': 'middle' }); h.textContent = 'H⁺'; ig.appendChild(h); E.hp.push(h); });
       E.needle = mk('path', 'ccv-needle'); gMid.appendChild(E.needle);
       E.pills = mk('g'); gTop.appendChild(E.pills);
     }
@@ -568,7 +572,7 @@
       if(!cIce.el.hidden){ var ihh = G.phone ? 14 : 18; cIce.place([si.x - si.w / 2 - 6, sl - ihh - 6, si.w + 12, ihh * 2 + 12]); }   // the tap stays on the floating ice
       again.hidden = st.tab !== 'sea' || (!st.ice && !st.gl);
       if(st.take) cause.take(st.gl ? 'Ice on land adds new water to the sea; floating ice already pushes aside its own weight of water, so melting it barely changes sea level.' : 'Floating ice already pushes aside its own weight of water: melting it barely changes sea level. Ice on land is different.');
-      else if(st.last === 'ice') cause.set([{ t: 'Floating sea ice melts', role: 'ice' }, { t: 'it already pushed aside its weight', role: 'n' }, { t: 'sea level +0 m', role: 'sea' }]);
+      else if(st.last === 'ice') cause.set([{ t: 'Floating sea ice melts', role: 'ice' }, { t: 'it was already floating', role: 'n' }, { t: 'sea level +0 m', role: 'sea' }]);
       else if(st.last === 'gl') cause.set([{ t: 'Greenland\'s ice melts', role: 'land' }, { t: 'new water runs into the sea', role: 'n' }, { t: 'sea level +' + fx(risen, 1) + ' m', role: 'sea' }]);
       else if(st.last === 'warm') cause.set([{ t: 'Water ' + fx(dr.dT, 1) + ' °C warmer', role: 'warm' }, { t: 'it expands', role: 'n' }, { t: 'sea level +' + fx(risen, 2) + ' m', role: 'sea' }]);
       else cause.set([{ t: 'Tap an ice to melt it', role: 'n' }, { t: 'watch the ruler', role: 'sea' }]);

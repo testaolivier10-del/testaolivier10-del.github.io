@@ -297,7 +297,7 @@
     function T_(x, y, s, cls, anchor, size){ return '<text x="' + r1(x) + '" y="' + r1(y) + '" class="' + (cls || '') + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (size ? ' style="font-size:' + size + 'px"' : '') + '>' + esc(s) + '</text>'; }
     var MC = document.createElement('canvas').getContext('2d'), FAM = null;
     function tw(t, fs, wt){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 800) + ' ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
-    function pill(x, y, t, cls, fs, anchor){ var w = tw(t, fs, 900) + 16, h = fs + 11, x0 = anchor === 'end' ? x - w : anchor === 'start' ? x : x - w / 2; return '<g class="stv-pill ' + (cls || '') + '"><rect x="' + r1(x0) + '" y="' + r1(y - h / 2) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + r1(h / 2) + '"/>' + T_(x0 + w / 2, y + fs * 0.36, t, '', 'middle', fs) + '</g>'; }
+    function pill(x, y, t, cls, fs, anchor){ var w = tw(t, fs, 900) + 16, h = fs + 11, x0 = anchor === 'end' ? x - w : anchor === 'start' ? x : x - w / 2; if(G) x0 = clamp(x0, 4, G.W - w - 4); return '<g class="stv-pill ' + (cls || '') + '"><rect x="' + r1(x0) + '" y="' + r1(y - h / 2) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + r1(h / 2) + '"/>' + T_(x0 + w / 2, y + fs * 0.36, t, '', 'middle', fs) + '</g>'; }
     function mk(tag, cls, attrs){ var e = document.createElementNS(NS, tag); if(cls) e.setAttribute('class', cls); for(var k in attrs) e.setAttribute(k, attrs[k]); return e; }
     function hash(i, s){ var x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); }
     function mix(pt){ var c = [0, 1, 2].map(function(k){ return Math.round((SOIL.sand[k] * pt[0] + SOIL.silt[k] * pt[1] + SOIL.clay[k] * pt[2]) / 100); }); return 'rgb(' + c.join(',') + ')'; }
@@ -341,7 +341,7 @@
       if(st.tab === 'texture'){ var p = G.xy(st.pt[0], st.pt[1], st.pt[2]); return [p[0], p[1] + 4]; }
       return [G.corerX, G.surf + 30];
     }
-    function hideCue(used){ if(cue.active()) cue.hide(used); }
+    function hideCue(used){ if(cue.active()){ cue.hide(used); if(G && st.tab === 'texture') setTimeout(function(){ paint(); }, 0); } }
 
     /* ---------------------------------------------------- tabs */
     function setTab(v){
@@ -496,6 +496,7 @@
         var fits = [[-w0 / 2, -h0 / 2], [w0 / 2, -h0 / 2], [-w0 / 2, h0 / 2], [w0 / 2, h0 / 2]].every(function(o){ var r = G.inv(q[0] + o[0], q[1] + o[1]); return S.classify.apply(null, snap(r)) === cid && r[0] >= -0.5 && r[1] >= -0.5 && r[2] >= -0.5; });
         if(!fits) return;
         if(Math.abs(q[0] - P[0]) < w0 / 2 + 18 && Math.abs(q[1] - P[1]) < h0 / 2 + 18) return;   // under the knob: its tag names it
+        if(underCue(q[0] - w0 / 2, q[1] - h0 / 2, q[0] + w0 / 2, q[1] + h0 / 2)) return;          // under the first visit cue
         nm.push('<text class="stv-name' + (cid === id ? ' is-on' : '') + '" x="' + r1(q[0]) + '" y="' + r1(q[1] - (lines0.length - 1) * fs * 0.55 + fs * 0.35) + '" text-anchor="middle" style="font-size:' + fs + 'px">' + lines0.map(function(l, i){ return '<tspan x="' + r1(q[0]) + '" dy="' + (i ? r1(fs * 1.1) : 0) + '">' + esc(l) + '</tspan>'; }).join('') + '</text>');
       });
       E.names.innerHTML = nm.join('');
@@ -531,20 +532,26 @@
       var tk = [];
       for(var k = 20; k < 100; k += 20){
         var cl0 = G.xy(100 - k, 0, k), si0 = G.xy(0, k, 100 - k), sa0 = G.xy(k, 100 - k, 0);
-        if(Math.abs(p[2] - k) >= 8 && Math.abs(tc * 100 - k) > 6) tk.push(T_(cl0[0] - 7, cl0[1] + 4, String(k), 'stv-tk is-clay', 'end', tf));
-        if(Math.abs(p[1] - k) >= 8 && Math.abs((1 - ts) * 100 - k) > 6) tk.push(T_(si0[0] + 7, si0[1] + 4, String(k), 'stv-tk is-silt', 'start', tf));
-        if(Math.abs(p[0] - k) >= 10) tk.push(T_(sa0[0], sa0[1] + tf + 6, String(k), 'stv-tk is-sand', 'middle', tf));
+        if(Math.abs(p[2] - k) >= 10 && Math.abs(tc * 100 - k) > 6) tk.push(T_(cl0[0] - 7, cl0[1] + 4, String(k), 'stv-tk is-clay', 'end', tf));
+        if(Math.abs(p[1] - k) >= 10 && Math.abs((1 - ts) * 100 - k) > 6) tk.push(T_(si0[0] + 7, si0[1] + 4, String(k), 'stv-tk is-silt', 'start', tf));
+        if(Math.abs(p[0] - k) >= 10 && !underCue(sa0[0] - 10, sa0[1] + 6, sa0[0] + 10, sa0[1] + tf + 8)) tk.push(T_(sa0[0], sa0[1] + tf + 6, String(k), 'stv-tk is-sand', 'middle', tf));
       }
       var cm = mid(A, Cv, tc), sm = mid(Bv, Cv, ts), bm = mid(A, Bv, tb);
       return '<text class="stv-ax is-clay" transform="translate(' + r1(cm[0] - off * 0.866) + ' ' + r1(cm[1] - off * 0.5) + ') rotate(-60)" text-anchor="middle" style="font-size:' + af + 'px">Clay % →</text>' +
         '<text class="stv-ax is-silt" transform="translate(' + r1(sm[0] + off * 0.866) + ' ' + r1(sm[1] - off * 0.5) + ') rotate(60)" text-anchor="middle" style="font-size:' + af + 'px">← Silt %</text>' +
         T_(bm[0], bm[1] + tf + af + 20, '← Sand %', 'stv-ax is-sand', 'middle', af) + tk.join('');
     }
+    /* the first visit cue's box (picture units): a name or tick under it waits until the cue goes */
+    function underCue(x0, y0, x1, y1){
+      if(!cue.active() || st.tab !== 'texture') return false;
+      var p = G.xy(st.pt[0], st.pt[1], st.pt[2]), w = tw('Drag the point', 15, 800) + 60, b = [p[0] - w / 2 - 4, p[1] + 24, p[0] + w / 2 + 4, p[1] + 82];
+      return !(x1 < b[0] || x0 > b[2] || y1 < b[1] || y0 > b[3]);
+    }
     var LABP = { 'sand': [91, 5, 4], 'loamy-sand': [81, 13, 6], 'sandy-loam': [64, 25, 11], 'loam': [41, 40, 19], 'silt-loam': [22, 64, 14], 'silt': [6, 88, 6], 'sandy-clay-loam': [59, 13, 28], 'clay-loam': [32, 34, 34], 'silty-clay-loam': [9, 58, 33], 'sandy-clay': [52, 7, 41], 'silty-clay': [7, 45, 48], 'clay': [22, 20, 58] };
     function wrapName(n){ var w = n.split(' '); if(w.length < 2) return [n]; if(w.length === 2) return w; return [w[0] + ' ' + w[1], w[2]]; }
     var SHORT = { 'sand': 'Sand', 'loamy-sand': 'Loamy sand', 'sandy-loam': 'Sandy loam', 'loam': 'Loam', 'silt-loam': 'Silt loam', 'silt': 'Silt', 'sandy-clay-loam': 'Sandy clay loam', 'clay-loam': 'Clay loam', 'silty-clay-loam': 'Silty clay loam', 'sandy-clay': 'Sandy clay', 'silty-clay': 'Silty clay', 'clay': 'Clay' };
     /* words from the class table, never from the animation: drainage against a loam, water kept after draining */
-    function waterWords(id){ var k = S.drainVsLoam(id), held = Math.min(POUR, fcOf(id)) / POUR; return (k === 0 ? 'drains fast' : k === 2 ? 'drains slowly' : 'drains well') + ', keeps ' + (held >= 0.995 ? 'all' : Math.round(held * 100) + '%') + ' of the water'; }
+    function waterWords(id){ var k = S.drainVsLoam(id), held = Math.min(POUR, fcOf(id)) / POUR; return (k === 0 ? 'drains fast' : k === 2 ? 'drains slowly' : 'drains well') + ', keeps ' + (held >= 0.995 ? 'all' : Math.round(held * 100) + '%') + (G && G.W <= 400 ? '' : ' of the water'); }
     function takeaway(id){
       var k = S.drainVsLoam(id);
       if(k === 0) return 'Big sand grains leave big pores: water rushes through, and the soil keeps little of it.';
@@ -728,7 +735,7 @@
       layoutNow(true); refHtml();
       if(window.ResizeObserver){ var tm = null; new ResizeObserver(function(){ clearTimeout(tm); tm = setTimeout(function(){ layoutNow(); }, 50); }).observe(sceneBox); }
       window.addEventListener('resize', function(){ setTimeout(function(){ layoutNow(); }, 60); });
-      if(s.mode() === 'explore' && st.tab === 'texture') cue.show();
+      if(s.mode() === 'explore' && st.tab === 'texture') { if(cue.show()) paint(); }
       startTour(false);
       sceneBox.addEventListener('pointerdown', function(){ hideCue(true); }, true);
     }

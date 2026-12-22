@@ -156,7 +156,7 @@
       var Cb = g.clip, pad = g.phone ? 14 : 22;
       g.board = { x: Cb.x + pad, y: Cb.y + pad + 6, w: Cb.w - 2 * pad, h: Cb.h - 2 * pad - 6 };
       var Bd = g.board;
-      g.pl = { L: Bd.x + (g.phone ? 44 : 58), R: Bd.x + Bd.w - (g.phone ? 14 : 22), T: Bd.y + (g.phone ? 46 : 58), B: Bd.y + Bd.h - (g.phone ? 40 : 48) };
+      g.pl = { L: Bd.x + (g.phone ? 44 : 58), R: Bd.x + Bd.w - (g.phone ? 14 : 22), T: Bd.y + (g.phone ? 50 : 62), B: Bd.y + Bd.h - (g.phone ? 50 : 56) };
       var P = g.pl;
       g.X = function(d){ return P.L + (P.R - P.L) * d / DMAX; };
       g.Y = function(v){ return P.B - (P.B - P.T) * v / 100; };
@@ -233,8 +233,8 @@
       valuetext: function(v){ return Math.round(v) + ' years old: ' + fishC(v).toFixed(2) + ' ppm of mercury'; }, tag: function(v){ return 'Age ' + Math.round(v); }, tagSide: 'up',
       onInput: function(v){ hideCue(true); tourDid('age'); var a = Math.round(v), was = st.age; st.age = a; st.take = false; if(a > was) eat(a - was); paint(); },
       onEnd: function(){ if(st.age >= AGE_MAX){ st.take = true; paint(); } } });
-    var cue = K.cue(layer, { key: 'apenv-dose-knob', text: 'Drag the dose', side: 'below', at: function(){ return G ? cueAt() : [0, 0]; } });
-    function cueAt(){ if(st.tab === 'dose') return [G.X(st.dose), G.Y(curveAt(st.dose)) + 30]; if(st.tab === 'chain') return [G.chainTrack[0] + 20, G.chainTrack[1] - 44]; return [G.atrack[0] + 20, G.atrack[1] - 44]; }
+    var cue = K.cue(layer, { key: 'apenv-dose-knob', text: 'Drag the dose', side: 'right', at: function(){ return G ? cueAt() : [0, 0]; } });
+    function cueAt(){ if(st.tab === 'dose') return [G.X(st.dose) + 6, G.Y(curveAt(st.dose))]; if(st.tab === 'chain') return [G.chainTrack[0] + 20, G.chainTrack[1] - 44]; return [G.atrack[0] + 20, G.atrack[1] - 44]; }
     function hideCue(used){ if(cue.active()) cue.hide(used); }
 
     /* ---------------------------------------------------- tabs */
@@ -266,10 +266,10 @@
       out.push('<rect class="drv-clip" x="' + r1(Bd.x + Bd.w / 2 - 34) + '" y="' + r1(Bd.y - 12) + '" width="68" height="18" rx="5"/>');
       // the plot: grid, ticks, axis names
       [0, 25, 50, 75, 100].forEach(function(v){ out.push('<line class="drv-grid' + (v === 50 ? ' is-50' : '') + '" x1="' + P.L + '" x2="' + P.R + '" y1="' + r1(G.Y(v)) + '" y2="' + r1(G.Y(v)) + '"/>' + T_(P.L - 7, G.Y(v) + 4, v + '%', 'drv-tk', 'end', f.small)); });
-      for(var d = 0; d <= DMAX; d += G.phone ? 60 : 40){ out.push('<line class="drv-tick" x1="' + r1(G.X(d)) + '" x2="' + r1(G.X(d)) + '" y1="' + P.B + '" y2="' + (P.B + 4) + '"/>' + T_(G.X(d), P.B + f.small + 5, String(d), 'drv-tk', 'middle', f.small)); }
+      for(var d = G.phone ? 60 : 40; d <= DMAX; d += G.phone ? 60 : 40){ out.push('<line class="drv-tick" x1="' + r1(G.X(d)) + '" x2="' + r1(G.X(d)) + '" y1="' + P.B + '" y2="' + (P.B + 4) + '"/>' + T_(G.X(d), P.B + f.small + 5, String(d), 'drv-tk', 'middle', f.small)); }
       out.push('<line class="drv-axis" x1="' + P.L + '" x2="' + P.R + '" y1="' + P.B + '" y2="' + P.B + '"/><line class="drv-axis" x1="' + P.L + '" x2="' + P.L + '" y1="' + P.T + '" y2="' + P.B + '"/>');
-      out.push(T_(P.L - (G.phone ? 34 : 44), P.T - 14, 'Mice that died (of 100)', 'drv-axl', 'start', f.small));
-      out.push(T_((P.L + P.R) / 2, P.B + f.small * 2 + 12, 'Dose (mg per kg of body mass)', 'drv-axl', 'middle', f.small));
+      out.push(T_(P.L - (G.phone ? 34 : 44), P.T - 22, 'Mice that died (of 100)', 'drv-axl', 'start', f.small));
+      out.push(T_((P.L + P.R) / 2, P.B + f.small * 2 + 20, 'Dose (mg per kg of body mass)', 'drv-axl', 'middle', f.small));
       gBg.innerHTML = out.join('');
       gMid.innerHTML = ''; gTop.innerHTML = '';
       E.curves = mk('g'); gMid.appendChild(E.curves);
@@ -458,7 +458,7 @@
       pl.push(pill(fx, fy - 26 * sc - 14, 'In the fish: ' + (ds.length * FISH_DOT).toFixed(2) + ' ppm', 'drv-conc', f.pill));
       pl.push(pill(G.W * (G.phone ? 0.5 : 0.82), G.sky + 30, 'Water: ' + ppmTxt(C0) + ', every year', 'is-water', f.small));
       pl.push(T_(G.phone ? 10 : 16, (G.phone ? 14 : 18) + f.small + 2, 'One fish, over time', 'drv-ftitle', 'start', f.lab));
-      pl.push(T_(G.phone ? 10 : 16, (G.phone ? 14 : 18) + f.small + f.lab + 8, '1 dot = 0.02 ppm of mercury', 'drv-keys', 'start', f.small));
+      pl.push(T_(G.phone ? 10 : 16, (G.phone ? 14 : 18) + f.small + f.lab + 16, '1 dot = 0.02 ppm of mercury', 'drv-keys', 'start', f.small));
       E.pills.innerHTML = pl.join('');
       E.key.innerHTML = '';
       var drawn = ds.length * FISH_DOT;
