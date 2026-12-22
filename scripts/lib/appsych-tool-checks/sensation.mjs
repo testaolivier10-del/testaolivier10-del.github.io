@@ -74,7 +74,7 @@ export function recheck(p, c, w, errs) {
     need(rightText(stepOf(p, 'mono')).startsWith(MONO.includes(cue) ? 'Monocular' : 'Binocular'), `${cue} is ${MONO.includes(cue) ? 'monocular' : 'binocular'}`);
   } else if (p.type === 'gestalt') {
     need(SCENE_LAW[g.scene] === g.law && rightText(stepOf(p, 'law')) === X.GESTALT[g.law].name, `figure ${g.scene} is ${SCENE_LAW[g.scene]}`);
-    need(/^Top-down/.test(rightText(stepOf(p, 'other'))), 'Gestalt is top-down organization');
+    need(/^The brain organizes parts into whole patterns/.test(rightText(stepOf(p, 'other'))), 'Gestalt principles describe organizing parts into wholes');
   } else errs.push(`${w}: unknown type ${p.type}`);
 }
 

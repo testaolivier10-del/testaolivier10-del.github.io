@@ -100,7 +100,9 @@ export function recheck(p, ctx, w) {
       gradeSpec(Graph, Grade, g, w, errs, { list: { 'LRPC moved': { shifts: { LRPC: -dir } }, 'SRPC the wrong way': { shifts: { SRPC: dir } } } });
     }
     // Long run: SRAS ends at -a, so inflation (the price-level height) ends at 5 + a.
-    const fy = crossing(a, -a)[1], exp = fy > 5 ? 'higher than' : fy < 5 ? 'lower than' : 'where it started';
+    // A rise in expected inflation is the exception: the new SRPC meets LRPC at a
+    // higher inflation rate (Graph Studio's ph-expect-up).
+    const fy = p.shock === 'expect-infl' ? 6 : crossing(a, -a)[1], exp = fy > 5 ? 'higher than' : fy < 5 ? 'lower than' : 'where it started';
     if (!pick('longrun').includes(exp)) errs.push(`${w}: long run keyed "${pick('longrun')}", expected inflation ${exp}`);
   } else errs.push(`${w}: unknown type ${p.type}`);
   return errs;

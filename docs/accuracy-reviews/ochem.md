@@ -176,6 +176,13 @@ Round 1 of the sitewide accuracy pass (docs/accuracy-pass-2026-12.md). Independe
 - `ochem/assets/practice-bank.json` claisen #23 (and #22): The question says potassium tert-butoxide risks transesterifying an ethyl ester in a Claisen. tert-Butoxide is bulky and a poor nucleophile; transesterification to a t-butyl ester is slow and uphill, and KOtBu is in fact a common base for Dieckmann condensations. The matched-alkoxide rule is sound for EtO- vs MeO-, but tert-butoxide is a weak example. Owner may want to swap in sodium methoxide with an ethyl ester. Source: Clayden, Organic Chemistry 2e, ch. 26 (Claisen/Dieckmann bases); Klein 4e, 21.4
 - `ochem/assets/practice-bank.json` amine-synthesis #16: Key says reductive amination needs pH about 4 to 5. That is the classic optimum for imine formation and is what many intro texts give, but Borch conditions with NaBH3CN are usually run near pH 6 to 7 (at pH 3 to 4 NaBH3CN starts reducing ketones). The answer is defensible at course level; owner may want the stem to say 'mildly acidic' instead. Source: Borch, Bernstein, Durst, J. Am. Chem. Soc. 1971, 93, 2897; Clayden 2e, ch. 11
 
+Resolved 2026-12-22 (owner: look up the best answer and go with it): cyclohexanes #17 stem now asks which strain is
+special to medium rings ("even in its best conformation", no angle premise; option 0 reworded to "the main cost in
+three- and four-membered rings"; why notes cyclooctane's 115 to 118° angles). Claisen #23 now uses sodium methoxide
+with an ethyl ester (Clayden 2e ch. 26, matched alkoxide); #22 left as is (it does not repeat the tert-butoxide claim).
+Amine-synthesis #16 key reads "Mildly acidic (about pH 4 to 6)", why gives the imine and Borch NaBH₃CN reasons
+(Borch, JACS 1971, 93, 2897). The notes already said "mildly acidic" and never called cyclooctane's angles ideal.
+
 ## Applied 2026-12-20 (3 fixes, 0 notes, 0 skipped)
 
 - **must** `ochem/assets/tools/arrow-pusher-mechs.js` Addition to C=O (carbonyl-add) template, long explanation shown on every problem of the type: The pool includes H⁻ (NaBH₄/LiAlH₄) on aldehydes and ketones and Grignard additions to HCHO, so the blanket rule is false for those problems: hydride gives a primary alcohol from an aldehyde and a secondary one from a ketone, and HCHO with a Grignard gives a primary alcohol. It also contradicts the template's own per-problem note ('An aldehyde reduced: a primary alcohol'). Source: Klein, Organic Chemistry 4e, 12.4 (hydride reduction) and 12.6 (Grignard: formaldehyde gives 1°, aldehydes 2°, ketones 3°); OpenStax Organic Chemistry 17.5

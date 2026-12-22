@@ -48,7 +48,7 @@
     "design-variables-s2": {
       "kind": "table",
       "title": "Evaporation at three temperatures",
-      "text": "<p>A class put 50.0 g of water into identical open dishes and left them for 24 hours in warming cabinets set to 20, 30 or 40 °C, three dishes per temperature. They weighed each dish at the start and end. The 40 °C cabinet was the only one with a small fan inside to keep its temperature even.</p>",
+      "text": "<p>A class put 50.0 g of water into identical open dishes and left them for 24 hours in warming cabinets set to 30, 40 or 50 °C, three dishes per temperature. They weighed each dish at the start and end. The 50 °C cabinet was the only one with a small fan inside to keep its temperature even.</p>",
       "table": {
         "caption": "Mass of water lost from each dish in 24 hours",
         "cols": [
@@ -60,21 +60,21 @@
         ],
         "rows": [
           [
-            "20",
+            "30",
             "2.1",
             "2.4",
             "2.2",
             "2.2"
           ],
           [
-            "30",
+            "40",
             "4.0",
             "4.3",
             "3.8",
             "4.0"
           ],
           [
-            "40",
+            "50",
             "7.2",
             "6.9",
             "7.5",
@@ -207,19 +207,19 @@
       "level": "analyze",
       "diff": 3,
       "stimulus": "design-variables-s2",
-      "q": "Which feature of the procedure most weakens the conclusion that temperature alone caused the 40 °C dishes to lose the most water?",
+      "q": "Which feature of the procedure most weakens the conclusion that temperature alone caused the 50 °C dishes to lose the most water?",
       "options": [
-        "Only the 40 °C cabinet had a fan, so moving air was a second difference between the groups.",
+        "Only the 50 °C cabinet had a fan, so moving air was a second difference between the groups.",
         "Three dishes per temperature is too few repeats for any comparison of the means to be made.",
         "The dishes were weighed at the start, which could have disturbed the water before the experiment.",
         "Mass of water lost is a dependent variable, so it is not possible to control it during the experiment."
       ],
       "correct": 0,
       "why": {
-        "correct": "Moving air carries water vapor away from the surface and speeds evaporation. Because the fan was only in the 40 °C cabinet, the 40 °C group differed in two ways, so the extra loss cannot be credited to temperature alone. Air movement should have been a controlled variable.",
+        "correct": "Moving air carries water vapor away from the surface and speeds evaporation. Because the fan was only in the 50 °C cabinet, the 50 °C group differed in two ways, so the extra loss cannot be credited to temperature alone. Air movement should have been a controlled variable.",
         "options": [
           "Correct: two factors changed together, so their effects cannot be separated.",
-          "Three repeats is few, but the 40 °C dishes (6.9-7.5 g) do not overlap the others; the bigger problem is the second difference.",
+          "Three repeats is few, but the 50 °C dishes (6.9-7.5 g) do not overlap the others; the bigger problem is the second difference.",
           "Every dish was weighed the same way, so weighing is the same in every group and cannot explain a difference.",
           "The dependent variable is measured, not controlled, but that is how every experiment works, not a weakness."
         ]
@@ -234,7 +234,7 @@
       "level": "apply",
       "diff": 1,
       "stimulus": "design-variables-s2",
-      "q": "What percentage of its starting 50.0 g of water did a typical 30 °C dish lose in 24 hours (use the mean)? Give your answer to the nearest whole percent.",
+      "q": "What percentage of its starting 50.0 g of water did a typical 40 °C dish lose in 24 hours (use the mean)? Give your answer to the nearest whole percent.",
       "numeric": {
         "answer": 8,
         "tol": 0.5,
@@ -242,7 +242,7 @@
         "decimals": 0
       },
       "why": {
-        "correct": "Mean loss at 30 °C = 4.0 g. Percentage = 4.0 ÷ 50.0 × 100 = 8%."
+        "correct": "Mean loss at 40 °C = 4.0 g. Percentage = 4.0 ÷ 50.0 × 100 = 8%."
       }
     },
     {
@@ -283,17 +283,17 @@
       "stimulus": "design-variables-s2",
       "q": "The class wants a group that shows how much water an open dish loses with no warming at all. Which addition is the best control group?",
       "options": [
-        "Three identical dishes of 50.0 g water left at room temperature in a cabinet that is switched off, with no fan",
-        "Three dishes of 50.0 g water at 50 °C, to extend the range of temperatures that were tested",
-        "One dish of 50.0 g water sealed with a lid in the 40 °C cabinet, to show what happens when no water can escape the dish",
-        "Three dishes holding 100.0 g of water at 20 °C, so that more water is available to evaporate"
+        "Three identical dishes of 50.0 g water left at room temperature (about 20 °C) in a cabinet that is switched off, with no fan",
+        "Three dishes of 50.0 g water at 60 °C, to extend the range of temperatures that were tested",
+        "One dish of 50.0 g water sealed with a lid in the 50 °C cabinet, to show what happens when no water can escape the dish",
+        "Three dishes holding 100.0 g of water at 30 °C, so that more water is available to evaporate"
       ],
       "correct": 0,
       "why": {
         "correct": "A control group gets the baseline condition (no warming) while everything else matches the experimental groups: same dishes, same mass, same cabinet type and the same time.",
         "options": [
           "Correct: baseline temperature, everything else identical, with repeats.",
-          "A 50 °C group is another experimental group, not a no-warming baseline.",
+          "A 60 °C group is another experimental group, not a no-warming baseline.",
           "A sealed dish changes a different factor (open versus closed) and is a single dish, so it is not the baseline for open dishes.",
           "Changing the mass of water adds a second difference instead of providing a baseline."
         ]
@@ -440,7 +440,7 @@
       "q": "Put the steps of planning a controlled experiment on evaporation in a sensible order.",
       "options": [
         "Write a testable question: does temperature affect evaporation?",
-        "Choose the independent variable and its values (20, 30 and 40 °C).",
+        "Choose the independent variable and its values (30, 40 and 50 °C).",
         "Decide how to measure the response at each of those temperatures (mass lost in 24 h).",
         "List the controlled variables (dish, starting mass, air movement, time).",
         "Run several dishes at each temperature and record every value."

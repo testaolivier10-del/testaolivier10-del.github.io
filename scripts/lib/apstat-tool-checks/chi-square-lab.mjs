@@ -7,9 +7,12 @@
    the cell's component, df = (r - 1)(c - 1), χ² as the sum of components,
    the upper-tail p-value with ApStatDist.chi2Sf, the decision against
    alpha, and for the chooser (found among the context's framings by its
-   story) the test that fits the design (goodness of fit, homogeneity,
-   independence, or a two-sample z test for a one sided claim), its null
-   hypothesis and that test's large counts condition. */
+   story) the test that fits the design (homogeneity, independence, or a
+   two-sample z test for a one sided claim), its null hypothesis and that
+   test's large counts condition (for the z test from the pooled proportion
+   p_c: n1 p_c, n1(1 - p_c), n2 p_c, n2(1 - p_c) each at least 10). Goodness
+   of fit is not in the revised course (docs/apstat-spec.md decision 8): no
+   framing and no option may name it. */
 import { frame, sweep, close } from './_drills.mjs';
 import { runtime } from './_shared.mjs';
 
@@ -27,7 +30,7 @@ function margins(obs) {
 }
 
 export function recheck(p, c, w, errs) {
-  const { Dist } = runtime();
+  const { Dist, M } = runtime();
   const d = p.data, bad = m => errs.push(`${w}: ${m}`);
   if (!d || !Array.isArray(d.obs)) return bad('no table on the problem');
   if (d.obs.some(r => r.some(x => !Number.isInteger(x) || x < 0))) bad('a count is not a whole number');
@@ -56,18 +59,17 @@ export function recheck(p, c, w, errs) {
     if (d.design !== design) bad('design');
     if (d.obs[0].length !== cols.length) bad('table shape does not match the categories');
     const t = step(p, 'test'), h = step(p, 'hyp'), co = step(p, 'cond');
-    const want = { gof: 'for goodness of fit', homogeneity: 'for homogeneity', independence: 'for independence', twoprop: 'difference of proportions' }[design];
+    if (p.steps.some(s => [s.label, ...(s.options || []), ...(s.why || [])].some(x => /goodness of fit/i.test(x || '')))) bad('goodness of fit named in an item (decision 8)');
+    if (p.solution.some(x => /goodness of fit/i.test(x))) bad('goodness of fit named in the solution (decision 8)');
+    const want = { homogeneity: 'for homogeneity', independence: 'for independence', twoprop: 'difference of proportions' }[design];
     if (!t.options[t.correct].endsWith(want)) bad('test key');
     let minE;
-    if (design === 'gof') {
-      if (d.obs.length !== 1) bad('a goodness of fit table has one row');
-      const n = d.obs[0].reduce((a, b) => a + b, 0), sum = fr.claim.reduce((a, b) => a + b, 0);
-      if (Math.abs(sum - 1) > 1e-9) bad('the claimed proportions do not add to 1');
-      minE = Math.min(...fr.claim.map(q => n * q));
-      if (!h.options[h.correct].includes(`is ${fr.claimText}.`) || /different from/.test(h.options[h.correct])) bad('hypothesis key');
-    } else if (design === 'twoprop') {
+    if (design === 'twoprop') {
       if (d.obs.length !== 2 || cols.length !== 2) bad('a two-proportion table is two groups by yes and no');
-      minE = Math.min(...d.obs.flat());
+      const n1 = d.obs[0][0] + d.obs[0][1], n2 = d.obs[1][0] + d.obs[1][1], pc = (d.obs[0][0] + d.obs[1][0]) / (n1 + n2);
+      minE = Math.min(n1 * pc, n1 * (1 - pc), n2 * pc, n2 * (1 - pc));
+      if (!close(d.pc, pc)) bad('pooled proportion');
+      if (!co.label.includes(`= ${M.fixed(pc, 3)}$`) || !co.label.includes(`is ${M.fixed(minE, 2)}.`)) bad('the condition step does not show p_c and the smallest product');
       if (!/^\$H_0\$: \$p_1 = p_2\$/.test(h.options[h.correct])) bad('hypothesis key');
       if (!/greater|more often|higher|more likely/.test(fr.story)) bad('a two-proportion story must make a one sided claim');
     } else {
@@ -92,9 +94,8 @@ export function check(data, map) {
     if (!['homogeneity', 'independence'].includes(c.design)) errs.push(`context ${c.id}: design must be homogeneity or independence`);
     for (const a of c.alt || []) {
       const w = `context ${c.id} framing ${a.design}`;
-      if (!['gof', 'homogeneity', 'independence', 'twoprop'].includes(a.design)) errs.push(`${w}: unknown design`);
+      if (!['homogeneity', 'independence', 'twoprop'].includes(a.design)) errs.push(`${w}: unknown design${a.design === 'gof' ? ' (goodness of fit is not in the revised course, decision 8)' : ''}`);
       if (!a.story) errs.push(`${w}: a story is required`);
-      if (a.design === 'gof' && (!a.claim || a.claim.length !== (a.cols || c.cols).length || !a.claimText || !a.Ns)) errs.push(`${w}: claim (one proportion per category), claimText and Ns are required`);
       if (a.design === 'twoprop' && (!a.ps || a.ps.length !== 2 || !a.rows || a.rows.length !== 2 || !a.groups || !a.success || !a.rowNs || !a.cols || a.cols.length !== 2)) errs.push(`${w}: two rows, two groups, two columns, ps, rowNs and success are required`);
       if ((a.design === 'homogeneity' || a.design === 'independence') && (!a.rows || !a.base || a.base.length !== (a.cols || c.cols).length || !a.rowVar)) errs.push(`${w}: rows, rowVar and base (one per category) are required`);
     }

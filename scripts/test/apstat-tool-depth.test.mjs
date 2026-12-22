@@ -34,7 +34,8 @@ test('design randomizer depth: every kind has 100 or more different studies, fro
   }
 });
 
-test('chi-square lab depth: "Choose and set up the test" has 80 studies whose right test changes, in balance', () => {
+// 60 studies since 2026-12-22: the 20 goodness of fit framings went (out of the revised course, apstat-spec decision 8).
+test('chi-square lab depth: "Choose and set up the test" has 60 studies whose right test changes, in balance', () => {
   const { M, model } = runtime('chi-square-lab'), data = load('chi-square-lab'), studies = new Set(), withCond = new Set(), tests = {};
   assert.ok(data.contexts.length >= 20);
   for (let i = 1; i <= 6000; i++) {
@@ -42,10 +43,11 @@ test('chi-square lab depth: "Choose and set up the test" has 80 studies whose ri
     const t = right(p.steps[0]); tests[t] = (tests[t] || 0) + 1;
     studies.add(p.text + '|' + t); withCond.add(p.text + '|' + t + '|' + right(p.steps[2]).slice(0, 3));
   }
-  assert.ok(studies.size >= 80, `only ${studies.size} studies`);
-  assert.ok(withCond.size >= 150, `only ${withCond.size} studies with the condition met or not`);
-  assert.equal(Object.keys(tests).length, 4, 'goodness of fit, homogeneity, independence and the z test all appear');
-  for (const [t, n] of Object.entries(tests)) assert.ok(n > 6000 / 4 * 0.8, `${t} only ${n} of 6000`);
+  assert.ok(studies.size >= 60, `only ${studies.size} studies`);
+  assert.ok(withCond.size >= 120, `only ${withCond.size} studies with the condition met or not`);
+  assert.equal(Object.keys(tests).length, 3, 'homogeneity, independence and the z test all appear');
+  assert.ok(!Object.keys(tests).some(t => /goodness of fit/i.test(t)), 'goodness of fit is not a right answer (decision 8)');
+  for (const [t, n] of Object.entries(tests)) assert.ok(n > 6000 / 3 * 0.8, `${t} only ${n} of 6000`);
   const n = pool('chi-square-lab', 'expected', 4000);
   assert.ok(n.stories >= 20, `carry out the test: only ${n.stories} stories`);
 });

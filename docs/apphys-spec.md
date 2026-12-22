@@ -280,6 +280,12 @@ Owner to confirm (needs-author `tools-premium`).
     `docs/apphys-needs-author.md` "energy-bar-charts-v2".
 
 - 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+20. (2026-12-22, accuracy pass) **"Closed system" defined once.** The 2024 CED uses neither "closed" nor
+    "isolated" (2.1.A.3, 3.4.B.3, 3.4.C.2, 4.3.B.2 state the condition: a system selected so its energy or
+    momentum is constant, zero external work or net external force). The course keeps "closed system" for
+    zero net external work, defined in the energy-conservation glossary and notes (Step two), with a note that
+    many textbooks call this "isolated" and use "closed" for no exchange of matter; students are told to state
+    the condition. No other page defines either word.
 
 ## 8. Open items for the owner
 

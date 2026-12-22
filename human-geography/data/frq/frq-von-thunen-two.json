@@ -2,7 +2,7 @@
  "id": "frq-von-thunen-two",
  "type": "two",
  "points": 7,
- "title": "A land-use map and a distance table: how well von Thünen fits a real region",
+ "title": "A land-use map and a distance table: how well von Thünen fits a mapped country",
  "units": [
   "unit-1",
   "unit-5"
@@ -55,6 +55,13 @@
      {
       "at": "north",
       "text": "Northern Hills"
+     },
+     {
+      "at": [
+       500,
+       140
+      ],
+      "text": "Eastern Plains"
      }
     ]
    }
@@ -67,56 +74,56 @@
     "caption": "Distance from the capital city and farmland value by province, Country A (invented data for practice)",
     "cols": [
      "Province",
-     "Distance from the capital city (km)",
+     "Distance from the capital city to the province's center (km)",
      "Average farmland value (US dollars per hectare)",
      "Notes"
     ],
     "rows": [
      [
       "Capital Region",
-      "0 to 30",
+      "0 (the capital city)",
       "12,000",
       "The country's largest market"
      ],
      [
       "Central Valley",
-      "40",
+      "105",
       "6,000",
       "Flat, good soil"
      ],
      [
-      "Eastern Plains",
-      "60",
-      "4,500",
-      "Flat, good soil"
-     ],
-     [
       "Lake District",
-      "70",
+      "130",
       "4,000",
       "Rail line to the capital"
      ],
      [
-      "Western Uplands",
-      "120",
-      "1,200",
-      "Hilly"
-     ],
-     [
-      "Southern Forest",
-      "130",
-      "1,000",
-      "Hilly, wooded"
+      "Eastern Plains",
+      "135",
+      "4,500",
+      "Flat, good soil"
      ],
      [
       "South Coast",
-      "140",
+      "135",
       "9,000",
       "Mild winters; port with refrigerated shipping to export markets"
      ],
      [
+      "Southern Forest",
+      "140",
+      "1,000",
+      "Hilly, wooded"
+     ],
+     [
+      "Western Uplands",
+      "200",
+      "1,200",
+      "Hilly"
+     ],
+     [
       "Northern Hills",
-      "150",
+      "205",
       "800",
       "Hilly, dry"
      ]
@@ -150,11 +157,11 @@
     {
      "point": "Describes the change in land use with distance from the capital city, with places from the sources.",
      "accept": [
-      "market gardening and dairy in the Capital Region, grain in nearby provinces, ranching in the farther hilly provinces, with the South Coast as an exception"
+      "market gardening and dairy in the Capital Region, grain in the provinces 105 to 135 km away, ranching in the farthest hilly provinces, with the South Coast as an exception"
      ]
     }
    ],
-   "sample": "Market gardening and dairy are in the Capital Region, grain is in the provinces around it such as the Central Valley, and ranching is in the provinces farthest away such as the Northern Hills, except that the distant South Coast also has market gardening."
+   "sample": "Market gardening and dairy are in the Capital Region, grain is in the next provinces out, 105 to 135 km away, such as the Central Valley, and ranching is in the provinces farthest away, such as the Northern Hills at 205 km, except that the South Coast, as far out as the grain provinces, has market gardening and dairy."
   },
   {
    "label": "C",
@@ -181,26 +188,26 @@
     {
      "point": "Explains the fall in value with distance using bid-rent logic and table data.",
      "accept": [
-      "value falls from 12,000 dollars near the capital to about 800 dollars at 150 km because land near the market has better access and users bid more for it"
+      "value falls from 12,000 dollars near the capital to about 800 dollars at 205 km because land near the market has better access and users bid more for it"
      ]
     }
    ],
-   "sample": "Farmland value falls from 12,000 dollars a hectare in the Capital Region to 800 dollars in the Northern Hills, 150 km away, because land near the main market saves transport cost, so farmers bid more for it, which fits bid-rent theory."
+   "sample": "Farmland value falls from 12,000 dollars a hectare in the Capital Region to 800 dollars in the Northern Hills, 205 km away, because land near the main market saves transport cost, so farmers bid more for it, which fits bid-rent theory."
   },
   {
    "label": "E",
    "verb": "compare",
-   "prompt": "Compare the South Coast with the Northern Hills, using both sources.",
+   "prompt": "Compare the South Coast with the Eastern Plains, using both sources.",
    "points": 1,
    "rubric": [
     {
      "point": "Gives a difference (or similarity) that speaks of both provinces.",
      "accept": [
-      "both are far from the capital, but the South Coast has market gardening and high land value whereas the Northern Hills has ranching and low land value"
+      "both are about 135 km from the capital, but the South Coast has market gardening and high land value whereas the Eastern Plains has grain and lower land value"
      ]
     }
    ],
-   "sample": "Both provinces are far from the capital city, 140 and 150 km, but the South Coast has market gardening and dairy and land worth 9,000 dollars a hectare, whereas the Northern Hills has ranching and land worth 800 dollars a hectare."
+   "sample": "Both provinces are 135 km from the capital city, but the South Coast has market gardening and dairy and land worth 9,000 dollars a hectare, whereas the Eastern Plains grows grain on land worth 4,500 dollars a hectare."
   },
   {
    "label": "F",
@@ -216,7 +223,7 @@
      ]
     }
    ],
-   "sample": "The South Coast has a port with refrigerated shipping, so perishable vegetables can reach export markets fresh; this gives it access to a second market that the model, which assumes one market and transport by cart, does not include."
+   "sample": "The South Coast has a port with refrigerated shipping, so perishable vegetables can reach export markets fresh; this gives it access to a second market that the model, which assumes one market and transport by cart, does not include, so it grows crops the model would place only next to the capital."
   },
   {
    "label": "G",
@@ -228,11 +235,11 @@
      "point": "States a degree and supports it with evidence of fit and of a departure.",
      "accept": [
       "to a moderate or large degree: most provinces follow the rings by distance, but the South Coast breaks the pattern",
-      "the hilly provinces also break the flat-plain assumption"
+      "the hilly provinces, such as the Southern Forest at 140 km, also break the flat-plain assumption"
      ]
     }
    ],
-   "sample": "To a moderate degree, because most provinces follow the rings, with dairy and gardens at the capital, grain at 40 to 70 km and ranching beyond 100 km, but the South Coast breaks the pattern and the hilly provinces break the model's flat-plain assumption."
+   "sample": "To a moderate degree, because most provinces follow the rings, with dairy and gardens at the capital, grain at 105 to 135 km and ranching at 140 km or more, but the South Coast breaks the pattern and the hilly provinces, such as the Southern Forest, break the model's flat-plain assumption."
   }
  ]
 }

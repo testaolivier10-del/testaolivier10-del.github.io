@@ -528,13 +528,13 @@
    "type": "order",
    "q": "Put the steps for writing $f(t) = a\\cos(b(t + c)) + d$ from a graph in order.",
    "options": [
-    "Average the greatest and least values to get $d$",
-    "Take half their difference to get the amplitude $|a|$",
-    "Measure the period and compute $b = \\frac{2\\pi}{\\text{period}}$",
-    "Find a highest point (for $a > 0$) and set $c$ to the opposite of its input"
+    "Read the greatest and least values from the graph and average them to get $d$",
+    "Subtract $d$ from the greatest value to get the amplitude $|a|$",
+    "Find a highest point, where the output is $d + |a|$, and set $c$ to the opposite of its input (for $a > 0$)",
+    "Measure from that highest point to the next one to get the period, and compute $b = \\frac{2\\pi}{\\text{period}}$"
    ],
    "why": {
-    "correct": "Midline, amplitude, period, then the shift from a landmark: a cosine with $a > 0$ is highest where its input is 0, so if the highest point is at $t = t_0$, then $c = -t_0$."
+    "correct": "Each step uses the one before: $d$ comes from the greatest and least values, the amplitude is the greatest value minus $d$, a highest point is where the output is $d + |a|$, and the period is measured from that highest point to the next. A cosine with $a > 0$ is highest where its input is 0, so if the highest point is at $t = t_0$, then $c = -t_0$."
    }
   }
  ]
