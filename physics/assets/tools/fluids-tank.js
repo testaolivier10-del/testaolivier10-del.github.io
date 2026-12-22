@@ -3,18 +3,11 @@
    under water, how pressure grows with depth and how an ideal fluid speeds up
    and loses pressure in a narrowing pipe.
 
-   Explore (five scenes, one fluid switch: water, light oil, salt water):
-     Float or sink   drop a wood block, an ice cube, an aluminum block or a
-                     hollow ball; ApPhysMath.fluidsTank.sim integrates the
-                     fall, the splash and the bobbing; the forces are drawn to
-                     scale; drag the object to push it under and let go
-     Spring scale    lower an object on a spring scale; the reading is
-                     F_g − F_b, plotted against depth
-     Pressure        drag a probe down a 10 m tank; gauge and absolute
-                     pressure, P against depth for the fluid
-     Pipe flow       a full pipe narrows and rises; continuity sets the speed,
-                     Bernoulli the pressure; energy-per-volume bars that add up
-     Hole in a tank  speed from energy (v = √(2gh)), the jet and its range
+   Explore (tools v2, docs/tools-v2-phys-fluids-tank-brief.md): tabs Buoyancy,
+   Pressure and Flow on the shared kit (below). The first version's five
+   scenes (Float or sink, Spring scale, Pressure, Pipe flow, Hole in a tank)
+   are now the three tabs; the drawing helpers below still draw Test
+   yourself's figures.
    Test yourself: ApPhysTools.drill on ApPhysMath.fluidsTank.generate
    (density, buoyant force, float fraction, apparent weight, pressure at
    depth, continuity, Bernoulli, hole), each with a figure. */
@@ -279,315 +272,636 @@
 
   /* ------------------------------------------------------------ mount */
   T.mount('fluids-tank', function(app, data){
-    var ex = null;
+    document.body.classList.add('ft2-root');
+    var ex = null, kit = !!(window.LevlKit2 && window.LevlStudio && app.getAttribute('data-studio'));
     T.modes(app, { slug: 'fluids-tank', labels: ['Explore', 'Test yourself'],
-      explore: function(host){ ex = explore(host, data); },
+      explore: function(host){ ex = explore(host, data, kit); },
       quiz: function(host){ quiz(host, data); },
-      onShow: function(m){ if(ex){ if(m === 'explore') ex.resume(); else ex.pause(); } },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
+      onShow: function(m){ if(ex) ex.shown(m); },
+      studio: kit ? { kit2: function(pane, s){ return ex.kit2(pane, s); } } : {} });
+    if(!kit || !T.studioOf(app)) ex.plain();
   });
 
-  /* ---------------------------------------------------------- explore */
-  function explore(host, data){
-    var live = (data.scenes || SCENES.map(function(s){ return s.id; }));
-    var scenes = SCENES.filter(function(s){ return live.indexOf(s.id) > -1 || live.some(function(x){ return x && x.id === s.id; }); });
-    if(!scenes.length) scenes = SCENES.slice(0, 2);
-    var st = { scene: scenes[0].id, fluid: 'water', obj: 'wood', hook: -0.05, probe: 3.0, d1: 6, d2: 3, dy: 1.0, v1: 1.0, P1: 150000, H: 1.5, yh: 0.5 };
-    var sim = null, loop = null, flow = null, flowT = 0, LS = null, paused = false, started = false;
-    host.classList.add('ft-root');
-    host.innerHTML = '<section class="bt-problem ft-card">' +
-      '<div class="ft-dock"><div class="ft-pair"><div class="ft-scenesel"></div><div class="ft-fluidsel"></div></div>' +
-      '<div class="ft-grp" data-g="obj"></div>' +   // pass 3: the object is one select, not four chips
-      '<div class="ft-grp" data-g="float"><div class="bt-buttons"><button type="button" class="btn-press sm ft-drop">Drop it in</button><button type="button" class="bt-btn ft-push">Push it under</button></div></div>' +
-      '<div class="ft-grp" data-g="scale"></div><div class="ft-grp" data-g="pressure"></div><div class="ft-grp" data-g="pipe"></div><div class="ft-grp" data-g="hole"></div></div>' +
-      '<div class="ft-view show-scene"><div class="ft-vtoggle tseg" role="group" aria-label="Show"><button type="button" data-v="scene" aria-pressed="true" class="on">Tank</button><button type="button" data-v="fbd" aria-pressed="false" class="ft-v-fbd" hidden>Forces</button><button type="button" data-v="panel" aria-pressed="false">Graph</button></div><div class="ft-scene"></div><div class="ft-panel"></div></div>' +
-      '<div class="ft-say"></div><p class="sr-only ft-live"></p>' +
-      T.moreHtml('<div class="ft-grp" data-g="pipe-more"></div><p class="bt-small">g = 9.8 m/s². P<sub>atm</sub> = 1.0 × 10⁵ Pa. The fluids are ideal: incompressible, no viscosity, and the pipe runs full.</p><div class="ft-nums"></div>', 'flow speed and pressure, the numbers') + '</section>';
-    var $ = function(sel){ return host.querySelector(sel) || (LS ? LS.root.querySelector(sel) : null); };
-    var $$ = function(sel){ var a = Array.prototype.slice.call(host.querySelectorAll(sel)); return LS ? a.concat(Array.prototype.slice.call(LS.root.querySelectorAll(sel))) : a; };
-    var dock = host.querySelector('.ft-dock'), view = host.querySelector('.ft-view'), sceneEl = host.querySelector('.ft-scene'), panelEl = host.querySelector('.ft-panel');
-    var say = T.announcer(host.querySelector('.ft-live'));
-    var cue = T.cue('Pick an object, then press <b>Drop it in</b>, or drag it into the fluid.');
-    dock.insertBefore(cue.el, dock.firstChild);
-    var grp = function(g){ return host.querySelector('.ft-grp[data-g="' + g + '"]') || $('.ft-grp[data-g="' + g + '"]'); };
-    var sl = {};
-    function addSlider(g, key, o){ o.onInput = function(v){ touched(); st[key] = v; if(key === 'hook' || key === 'probe') draw(); else draw(); }; sl[key] = T.slider(o); grp(g).appendChild(sl[key].el); }
-    addSlider('scale', 'hook', { label: 'Lower the object (depth of its bottom)', min: -0.05, max: 0.25, step: 0.005, value: st.hook, unit: 'm', decimals: 3 });
-    addSlider('pressure', 'probe', { label: 'Depth of the probe', min: 0, max: 10, step: 0.1, value: st.probe, unit: 'm', decimals: 1 });
-    addSlider('pipe', 'd2', { label: 'Diameter of the narrow end', min: 2.5, max: 6, step: 0.1, value: st.d2, unit: 'cm', decimals: 1 });
-    addSlider('pipe', 'dy', { label: 'Rise of the narrow end', min: 0, max: 3, step: 0.1, value: st.dy, unit: 'm', decimals: 1 });
-    addSlider('pipe-more', 'v1', { label: 'Speed in the wide part, v₁', min: 0.2, max: 2, step: 0.1, value: st.v1, unit: 'm/s', decimals: 1 });
-    addSlider('pipe-more', 'P1', { label: 'Absolute pressure at 1, P₁', min: 120000, max: 250000, step: 5000, value: st.P1, unit: 'Pa', decimals: 0 });
-    addSlider('hole', 'H', { label: 'Water level in the tank', min: 0.3, max: 2, step: 0.05, value: st.H, unit: 'm', decimals: 2 });
-    addSlider('hole', 'yh', { label: 'Height of the hole', min: 0.05, max: 1.9, step: 0.05, value: st.yh, unit: 'm', decimals: 2 });
-    sl.P1.el.querySelector('output').setAttribute('data-k', 'kPa');
+  /* ============================================================ explore (tools v2)
+     docs/tools-v2-phys-fluids-tank-brief.md. On the shared kit through ApPhysTools.studioKit2. The one idea: an
+     object floats once it has pushed aside its own weight of fluid (F_b = ρ_fluid V_under g = F_g). Three tabs:
+       1 Buoyancy. A glass tank on a lab bench, a spring scale on a stand over it holding the object on a string. Main
+         control: the hook (lower it into the water). The water rises by the volume pushed aside, F_b grows, the scale
+         reads F_g − F_b; a light object's string goes slack where F_b = F_g. "Let go" frees it: it falls, bobs and
+         settles (ApPhysMath.fluidsTank.sim); then the knob is your hand on it (hold it under: your hand pushes).
+         Quiet: the object and the liquid.
+       2 Pressure. A tall tank kept full by a tap. Main control: the pressure probe's tip (gauge = ρgh on a dial).
+         Quiet: a hole in the side wall; its jet leaves at √(2gh) and lands on the floor.
+       3 Flow. A full pipe that narrows. Main control: the narrow part's wall (its diameter). Dye streaks move at
+         the local speed (A₁v₁ = A₂v₂), gauges read the pressure (Bernoulli). Quiet: the speed in the wide part.
+     Every number, word and arrow is computed from what is drawn; force numbers are rounded to 0.01 N first and
+     every sum is made of the rounded numbers, so what is printed always adds up. g = 9.8 m/s², ideal fluids. */
+  var PURPOSE = { buoy: 'Lower the block into the water: when does it float?', press: 'Move the probe down: how does pressure grow?', flow: 'Squeeze the pipe: what happens to the water?' };
+  var CUE = { buoy: 'Drag down', press: 'Drag down', flow: 'Drag to squeeze the pipe' };
+  var OBJ_ORDER = ['wood', 'ice', 'aluminum', 'ball'], OBJ_SHORT = { wood: 'Wood block', ice: 'Ice cube', aluminum: 'Aluminum block', ball: 'Hollow ball' };
+  var FL_ORDER = ['water', 'oil', 'salt'];
+  var TANK = { w: 0.40, d: 0.25, h: 0.32, H0: 0.22, s: 0.04 };   // buoyancy tank (m): inside width, front to back, wall height, water at the start; string length
+  var PT = { H: 1.60, w: 0.60 };                                    // pressure tank: water depth, width (m)
+  var PIPE = { d1: 6.0, P1: 200 };                                  // flow: wide diameter (cm), its pressure (kPa, absolute)
+  var SLOW = 0.01;                                                  // the dye is drawn 100 times slower than the water
+  var NS2 = 'http://www.w3.org/2000/svg', GR = M.C.g;
+  function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
+  function n1(x){ return Math.round(x * 10) / 10; }
+  function r2(x){ return Math.round(x * 100 + (x >= 0 ? 1e-9 : -1e-9)) / 100; }
+  function r1(x){ return Math.round(x * 10 + 1e-9) / 10; }
+  function N2(x){ return M.minus(M.fixed(Math.abs(x) < 0.005 ? 0 : x, 2)); }
+  function now(){ return window.performance ? performance.now() : Date.now(); }
+  function sub2(a, b){ return a + '<tspan class="ft2-sub" dy="3">' + b + '</tspan><tspan dy="-3"></tspan>'; }
 
-    function touched(){ if(!started){ started = true; cue.done(); } }
-    function obj(){ return FT.OBJECTS[st.obj]; }
-    function rhoF(){ return FT.FLUIDS[st.fluid].rho; }
-    function fname(){ return FT.FLUIDS[st.fluid].name.toLowerCase(); }
+  function explore(host, data, kit){
+    var K = window.LevlKit2, LS = null;
+    var stage = document.createElement('div'); stage.className = 'ft2';
+    var tabs = kit ? K.tabs({ label: 'Which idea', big: true, value: 'buoy', items: [{ value: 'buoy', label: 'Buoyancy' }, { value: 'press', label: 'Pressure' }, { value: 'flow', label: 'Flow' }],
+      onChange: function(v){ setTab(v, true); } }) : null;
+    if(tabs) stage.appendChild(tabs.el);
+    var head = kit ? K.head({ purpose: PURPOSE.buoy, how: { label: 'Show me how', onClick: function(){ startTour(true); } } }) : null;
+    if(head) stage.appendChild(head.el);
+    var box = document.createElement('div'); box.className = 'ft2-scene'; box.id = 'ft2-scene';
+    box.innerHTML = '<svg class="ft2-svg" xmlns="' + NS2 + '" role="img" aria-labelledby="ft2-t"><title id="ft2-t">A tank of water on a lab bench with a spring scale over it.</title><defs></defs><g class="ft2-bg"></g><g class="ft2-world"></g><g class="ft2-frc"></g><g class="ft2-labs"></g></svg>';
+    stage.appendChild(box);
+    if(tabs) tabs.el.querySelectorAll('.tk2-tab').forEach(function(b){ b.setAttribute('aria-controls', box.id); });
+    var svg = box.querySelector('svg'), gBg = svg.querySelector('.ft2-bg'), gW = svg.querySelector('.ft2-world'), gF = svg.querySelector('.ft2-frc'), gL = svg.querySelector('.ft2-labs'), title = svg.querySelector('title');
+    var layer = kit ? K.layer(box) : { el: document.createElement('div'), scale: function(){ return 1; } };
+    if(!kit) box.appendChild(layer.el);
+    // the quiet choices on the picture: the object and the liquid
+    var picks = document.createElement('div'); picks.className = 'ft2-picks';
+    picks.innerHTML = '<label class="ft2-pick" data-k="obj"><span>Object</span><select aria-label="Object">' + OBJ_ORDER.map(function(k){ return '<option value="' + k + '">' + OBJ_SHORT[k] + '</option>'; }).join('') + '</select></label>' +
+      '<label class="ft2-pick" data-k="fl"><span>Liquid</span><select aria-label="Liquid">' + FL_ORDER.map(function(k){ return '<option value="' + k + '">' + FT.FLUIDS[k].name + '</option>'; }).join('') + '</select></label>';
+    layer.el.appendChild(picks);
+    var selObj = picks.querySelector('[data-k="obj"] select'), selFl = picks.querySelector('[data-k="fl"] select');
+    var lines = document.createElement('div'); lines.className = 'ft2-lines';
+    var cause = kit ? K.cause({ label: 'Why' }) : { el: document.createElement('p'), set: function(){}, take: function(){}, text: function(){ return ''; } };
+    var goB = document.createElement('button'); goB.type = 'button'; goB.className = 'tk2-btn ft2-go'; goB.textContent = 'Let go';
+    var again = document.createElement('button'); again.type = 'button'; again.className = 'tk2-btn is-sm ft2-again'; again.textContent = 'Start over';
+    lines.appendChild(cause.el); lines.appendChild(goB); lines.appendChild(again);
+    stage.appendChild(lines);
+    var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    var sayT = 0;
+    function say(t){ clearTimeout(sayT); sayT = setTimeout(function(){ live.textContent = t; }, 120); }
 
-    /* -------- float: the drop */
-    function newSim(y0){ stopLoop(); sim = FT.sim(obj(), rhoF(), TK.depth, y0); }
-    function drop(y0){
-      touched(); newSim(y0 == null ? -0.10 : y0);
-      loop = S.loop(function(dt){ if(paused) return; sim.step(dt); if(sim.state.still) sim.end(); /* settled: snap to the exact rest state, so F_b = F_g on a floater */ draw(); return !sim.state.still; }, { duration: 9, still: function(){ sim.end(); draw(); }, onEnd: function(){ loop = null; if(!sim.state.still){ sim.end(); } draw(); } });
-      loop.start();
-    }
-    function stopLoop(){ if(loop){ loop.stop(); loop = null; } }
-    function floatEnd(){ var s = FT.settle(obj(), rhoF()); return s; }
+    var DEF = { buoy: { obj: 'wood', fl: 'water', hook: 0.40, hung: true }, press: { fl: 'water', d: 0.60, yh: 0.40 }, flow: { d2: 3.0, v1: 1.0 } };
+    var st = { tab: 'buoy', mode: 'explore', buoy: Object.assign({}, DEF.buoy), press: Object.assign({}, DEF.press), flow: Object.assign({}, DEF.flow) };
+    var G = null, W = 0, H = 0, built = '', raf = 0, H_ = {}, cue = null, tour = null;
+    var sim = null, hand = null, streaks = null, tPrev = 0, settledSaid = '';
+    function red(){ return kit ? K.reduced() : T.reduced(); }
+    function phone(){ return W < 520 || (window.innerWidth || 1000) < 600; }
 
-    /* -------- pipe / hole: the moving dots */
-    function flowTick(){
-      if(flow) return;
-      flow = S.loop(function(dt){ if(paused) return; flowT += dt; drawScene(); }, {});
-      flow.start();
-    }
-    function flowStop(){ if(flow){ flow.stop(); flow = null; } }
-
-    /* -------- controls */
-    var sceneSel = T.choiceSelect({ label: 'Scene', options: scenes.map(function(x){ return { value: x.id, label: x.label }; }), value: st.scene, onChange: function(v){ touched(); setScene(v); } });
-    host.querySelector('.ft-scenesel').appendChild(sceneSel.el);
-    T.stdPicker(sceneSel, { label: 'Scene', mode: 'explore' });
-    var fluidSel = T.choiceSelect({ label: 'Fluid', options: Object.keys(FT.FLUIDS).map(function(k){ return { value: k, label: FT.FLUIDS[k].name }; }), value: st.fluid, onChange: function(v){ touched(); st.fluid = v; if(st.scene === 'float') drop(); else draw(); } });
-    host.querySelector('.ft-fluidsel').appendChild(fluidSel.el);
-    var objSel = T.choiceSelect({ label: 'Object', value: st.obj, options: Object.keys(FT.OBJECTS).map(function(k){ return { value: k, label: FT.OBJECTS[k].name }; }),
-      onChange: function(v){ st.obj = v; if(st.scene === 'float') drop(); else { touched(); draw(); } } });
-    objSel.el.classList.add('ft-objsel'); grp('obj').appendChild(objSel.el);
-    host.querySelector('.ft-drop').addEventListener('click', function(){ drop(); });
-    view.querySelectorAll('.ft-vtoggle button').forEach(function(b){ b.addEventListener('click', function(){
-      // Phone, Spring scale: "Forces" and "Graph" each give the stage to one of the panel's two figures.
-      var v = b.getAttribute('data-v'); view.classList.toggle('show-scene', v === 'scene'); view.classList.toggle('show-panel', v !== 'scene'); view.classList.toggle('show-fbd', v === 'fbd');
-      view.querySelectorAll('.ft-vtoggle button').forEach(function(x){ var on = x === b; x.setAttribute('aria-pressed', String(on)); x.classList.toggle('on', on); });
-    }); });
-    host.querySelector('.ft-push').addEventListener('click', function(){ touched(); newSim(Math.min(TK.depth - 0.002, FT.height(obj()) + 0.1)); drop(sim.state.y); });
-
-    function setScene(id){
-      st.scene = id; stopLoop(); flowStop();
-      sceneSel.set(id);
-      ['obj', 'float', 'scale', 'pressure', 'pipe', 'hole'].forEach(function(g){ var e = grp(g); if(e) e.hidden = !(g === id || g === 'obj' && (id === 'float' || id === 'scale')); });
-      var pm = grp('pipe-more'); if(pm) pm.hidden = id !== 'pipe';
-      var fb = view.querySelector('.ft-v-fbd'); fb.hidden = id !== 'scale';
-      if(id !== 'scale' && view.classList.contains('show-fbd')) view.querySelector('.ft-vtoggle [data-v="panel"]').click();
-      if(id === 'float'){ if(!sim) newSim(-0.10); else newSim(sim.state.y); if(!started) sim.state.y = -0.10; }
-      if(id === 'pipe' || id === 'hole') flowTick();
-      draw();
-      if(LS) LS.detailsTitle(id === 'pipe' ? 'Flow & numbers' : 'Numbers');
-    }
-
-    /* -------- the scene and the panel */
-    var lastSvg = '';
-    function dotsPipe(res){
-      var g = pipeGeom(st), out = '', lanes = [0.2, 0.5, 0.8], A1 = Math.PI * st.d1 * st.d1 / 4;
-      // a dot's "volume coordinate" u moves at Q; x from u through ∫A dx
-      var xs = [], acc = [0], n = 120;
-      for(var i = 0; i <= n; i++) xs.push(PP.xa + (PP.xd - PP.xa) * i / n);
-      for(i = 1; i <= n; i++){ var a = g.at(xs[i]).r, b = g.at(xs[i - 1]).r; acc.push(acc[i - 1] + (a * a + b * b) / 2 * (xs[i] - xs[i - 1])); }
-      var tot = acc[n], spacing = tot / 26, speed = (g.r1 * g.r1) * st.v1 * 30;
-      function xOf(u){ var lo = 0, hi = n; while(hi - lo > 1){ var m = (lo + hi) >> 1; if(acc[m] < u) lo = m; else hi = m; } var f = (u - acc[lo]) / Math.max(1e-9, acc[hi] - acc[lo]); return xs[lo] + f * (xs[hi] - xs[lo]); }
-      var off = (flowT * speed) % spacing;
-      for(var u = off; u < tot; u += spacing){
-        var x = xOf(u), q = g.at(x);
-        lanes.forEach(function(l, j){ out += '<circle class="ft-dot" cx="' + x.toFixed(1) + '" cy="' + (q.c - q.r + 2 * q.r * l).toFixed(1) + '" r="' + (j === 1 ? 3.2 : 2.6) + '"/>'; });
-      }
-      return out;
-    }
-    function dropsHole(){
-      var res = FT.hole(st.H, st.yh); if(res.h < 0.005) return '';
-      var yhP = HS.ground - st.yh * HS.ppm, out = '', k = 6;
-      for(var i = 0; i < k; i++){ var s = ((flowT * 0.6 + i / k) % 1) * res.t; out += '<circle class="ft-dot" cx="' + (HS.x1 + 3 + res.v * s * HS.ppm).toFixed(1) + '" cy="' + (yhP + 0.5 * G * s * s * HS.ppm).toFixed(1) + '" r="2.2"/>'; }
-      return out;
-    }
-    function pipeRes(){
-      var r = FT.pipe({ rho: rhoF(), v1: st.v1, d1: st.d1 / 100, d2: st.d2 / 100, y1: 0, y2: st.dy, P1: st.P1 });
-      r.v1 = st.v1; r.P1 = st.P1; return r;
-    }
-    function drawScene(){
-      var svg = '', o = obj();
-      if(st.scene === 'float'){
-        var y = sim ? sim.state.y : -0.10, f = FT.forces(o, rhoF(), y, TK.depth);
-        svg = floatSvg({ fluid: st.fluid, obj: o, y: y, label: o.name + ' in ' + fname() + ': ' + stateWords(y, f) });
-      } else if(st.scene === 'scale'){
-        var r = FT.scale(o, rhoF(), st.hook);
-        svg = scaleSvg({ fluid: st.fluid, obj: o, hook: st.hook, res: r, max: scaleMax(o), label: o.name + ' on a spring scale, bottom ' + F(r.y * 100, 1) + ' cm below the surface of ' + fname() + '. The scale reads ' + F(r.reading, 2) + ' N.' });
-      } else if(st.scene === 'pressure'){
-        var P = FT.pressure(st.probe, rhoF());
-        svg = pressureSvg({ fluid: st.fluid, depth: st.probe, label: 'A 10 m deep tank of ' + fname() + '. The probe is ' + F(st.probe, 1) + ' m down: gauge pressure ' + F(P.gauge / 1000, 1) + ' kPa, absolute ' + F(P.abs / 1000, 1) + ' kPa.' });
-      } else if(st.scene === 'pipe'){
-        var pr = pipeRes();
-        svg = pipeSvg({ fluid: st.fluid, d1: st.d1, d2: st.d2, dy: st.dy, res: pr, dots: dotsPipe(pr), label: 'A full pipe of ' + fname() + ' narrows from ' + F(st.d1, 1) + ' cm to ' + F(st.d2, 1) + ' cm and rises ' + F(st.dy, 1) + ' m. Speed ' + F(st.v1, 1) + ' m/s then ' + F(pr.v2, 2) + ' m/s; pressure ' + F(pr.P1 / 1000, 0) + ' kPa then ' + F(pr.P2 / 1000, 1) + ' kPa.' });
+    /* ---------------------------------------------------------------- the physics of what is drawn */
+    function obj(){ return FT.OBJECTS[st.buoy.obj]; }
+    function rhoF(){ return FT.FLUIDS[st.tab === 'press' ? st.press.fl : st.buoy.fl].rho; }
+    var AREA = TANK.w * TANK.d;
+    /* The water's surface (m above the tank floor) when the object's bottom is y below it: H0 plus the volume pushed
+       aside spread over the tank. */
+    function surf(y){ return TANK.H0 + FT.submerged(obj(), y) / AREA; }
+    /* depth of the bottom below the risen surface for a bottom zb above the floor (a few fixed point steps) */
+    function depthAt(zb){ var y = TANK.H0 - zb; for(var i = 0; i < 12; i++) y = surf(y) - zb; return y; }
+    function floatState(){ var s = FT.settle(obj(), rhoF()); if(s.state !== 'floats') return null; return { y: s.y, zb: surf(s.y) - s.y }; }
+    /* The drawn state of the Buoyancy tab: { zb, y, Hs, Fg, Fb, T (scale), N, hand, frac, slack, moving } */
+    function buoyState(){
+      var o = obj(), h = FT.height(o), b = st.buoy, Fg = FT.mass(o) * GR, rho = rhoF(), out = { h: h };
+      if(b.hung){
+        var zb = b.hook - TANK.s - h, y = depthAt(zb), Fb = rho * FT.submerged(o, y) * GR, fs = floatState();
+        if(Fb > Fg + 1e-9 && fs){ out.slack = true; zb = fs.zb; y = fs.y; Fb = Fg; }
+        out.zb = zb; out.y = y;
+        out.Fb = Fb;
+      } else if(hand){
+        out.zb = hand.zb; out.y = depthAt(hand.zb); out.Fb = rho * FT.submerged(o, out.y) * GR; out.held = true;
       } else {
-        var hr = FT.hole(st.H, st.yh);
-        svg = holeSvg({ fluid: st.fluid, H: st.H, yh: st.yh, drops: dropsHole(), label: 'A tank of ' + fname() + ' filled to ' + F(st.H, 2) + ' m with a hole ' + F(st.yh, 2) + ' m above the floor. The jet leaves at ' + F(hr.v, 2) + ' m/s and lands ' + F(hr.range, 2) + ' m away.' });
+        var s = sim ? sim.state : null, yy = s ? s.y : (b.y == null ? 0 : b.y);
+        out.y = yy; out.zb = surf(yy) - yy; out.Fb = rho * FT.submerged(o, yy) * GR; out.moving = !!(sim && !s.still);
       }
-      if(svg !== lastSvg){ sceneEl.innerHTML = svg; lastSvg = svg; bindScene(); }
+      out.Hs = surf(out.y); out.frac = FT.submerged(o, out.y) / FT.volume(o);
+      // rounded first: every printed sum is made of the printed numbers
+      out.Fg2 = r2(Fg); out.Fb2 = out.slack ? out.Fg2 : r2(out.Fb);
+      out.T2 = b.hung ? (out.slack ? 0 : r2(out.Fg2 - out.Fb2)) : 0;
+      out.onFloor = !b.hung && !out.held && out.zb <= 1e-4;
+      out.N2 = out.onFloor ? r2(Math.max(0, out.Fg2 - out.Fb2)) : 0;
+      out.H2 = out.held ? r2(out.Fg2 - out.Fb2) : 0;   // + your hand holds it up, − it pushes it down
+      out.pct = Math.round(out.frac * 100);
+      return out;
     }
-    function scaleMax(o){ var w = FT.mass(o) * G; return w <= 4 ? 4 : w <= 5 ? 5 : 10; }
-    function stateWords(y, f){
-      if(y < 0) return 'held above the tank.';
-      var e = floatEnd(), still = sim && sim.state.still;
-      if(!still) return 'moving: weight ' + F(f.Fg, 2) + ' N, buoyant force ' + F(f.Fb, 2) + ' N.';
-      return e.state === 'floats' ? 'floats with ' + F(e.frac * 100, 0) + '% of its volume under the surface.' : e.state === 'sinks' ? 'sinks and rests on the bottom.' : 'hovers: it stays at whatever depth it is.';
+    function pressState(){
+      var p = st.press, rho = rhoF(), gauge = r1(rho * GR * p.d / 1000), hole = FT.hole(PT.H, p.yh);
+      return { d: p.d, rho: rho, gauge: gauge, abs: r1(100 + gauge), h: hole.h, v: r2(hole.v), range: r2(hole.range), t: hole.t, vex: hole.v };
+    }
+    function flowState(){
+      var f = st.flow, res = FT.pipe({ rho: 1000, v1: f.v1, d1: PIPE.d1 / 100, d2: f.d2 / 100, y1: 0, y2: 0, P1: PIPE.P1 * 1000 });
+      return { d2: f.d2, v1: f.v1, v2: res.v2, P2: r1(res.P2 / 1000), share: Math.round(f.d2 * f.d2 / (PIPE.d1 * PIPE.d1) * 100) };
     }
 
-    /* Drag in the scene: the probe (pressure), the object (float), the scale's object (scale). */
-    var dragging = false;
-    function svgY(e, svg){ var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()).y : 0; }
-    // The scene's svg is rebuilt as it changes (even mid-drag), which drops a
-    // pointer capture on it: listen on the scene box, then on the window for
-    // the rest of the drag (audit 2026-10: the block could not be dragged).
-    var bound = false;
-    function bindScene(){
-      if(bound || !sceneEl) return; bound = true;
-      sceneEl.addEventListener('pointerdown', function(e){
-        if(!sceneEl.querySelector('svg') || (st.scene !== 'pressure' && st.scene !== 'float' && st.scene !== 'scale')) return;
-        if(e.button > 0) return;
-        dragging = true; touched();
-        if(st.scene === 'float') stopLoop();
-        move(e); e.preventDefault();
-        var mv = function(ev){ if(dragging){ move(ev); ev.preventDefault(); } };
-        var up = function(){
-          window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
-          if(!dragging) return; dragging = false; if(st.scene === 'float') drop(sim.state.y);
-        };
-        window.addEventListener('pointermove', mv, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    /* ---------------------------------------------------------------- geometry */
+    function geo(){
+      var g = { W: W, H: H, ph: phone() };
+      g.top = g.ph ? 84 : 54;                 // the band of the choices at the top
+      g.gy = H - (g.ph ? 30 : 40);            // the bench's top
+      if(st.tab === 'buoy'){
+        var need = 0.62, ppm = Math.min((g.gy - g.top - 6) / need, (W - (g.ph ? 24 : 120)) / 0.66, 1100);
+        g.ppm = ppm; g.cx = W / 2 - (g.ph ? 0.02 : 0.06) * ppm;   // the tank's middle
+        g.floor = g.gy - 0.02 * ppm;          // inside floor of the tank (a glass base under it)
+        g.rodX = g.cx + (TANK.w / 2 + 0.10) * ppm;
+      } else if(st.tab === 'press'){
+        g.dr = g.ph ? 24 : 34; var ppm2 = Math.min((g.gy - g.top - 18 - 2 * g.dr) / (PT.H + 0.12), (W - 30) / (PT.w + 2.0), 420);
+        g.ppm = ppm2; g.tx = Math.max(16, (W - (PT.w + 1.75) * ppm2) / 2); g.floor = g.gy;
+      } else {
+        g.cy = g.top + (g.gy - g.top) * 0.56; g.r1 = Math.min((g.gy - g.top) * 0.2, 86); g.ppcm = g.r1 * 2 / PIPE.d1;   // px per cm of diameter
+        g.xa = W * 0.34; g.xb = W * 0.52;
+      }
+      return g;
+    }
+    function Zb(z){ return G.floor - z * G.ppm; }   // buoyancy: height above the tank floor to the picture
+
+    /* ---------------------------------------------------------------- the drawn scene */
+    function defs(){
+      return '<linearGradient id="ft2-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ft2-w1"/><stop offset="1" class="ft2-w2"/></linearGradient>' +
+        '<linearGradient id="ft2-bench" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ft2-k1"/><stop offset="1" class="ft2-k2"/></linearGradient>' +
+        '<linearGradient id="ft2-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="ft2-g1"/><stop offset=".12" class="ft2-g2"/><stop offset=".88" class="ft2-g2"/><stop offset="1" class="ft2-g1"/></linearGradient>' +
+        '<linearGradient id="ft2-liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ft2-l1"/><stop offset="1" class="ft2-l2"/></linearGradient>' +
+        '<linearGradient id="ft2-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="ft2-s1"/><stop offset=".5" class="ft2-s2"/><stop offset="1" class="ft2-s1"/></linearGradient>' +
+        '<linearGradient id="ft2-wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7C08A"/><stop offset="1" stop-color="#B9844A"/></linearGradient>' +
+        '<linearGradient id="ft2-al" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF1F3"/><stop offset=".5" stop-color="#B3BCC3"/><stop offset="1" stop-color="#7F8A93"/></linearGradient>' +
+        '<linearGradient id="ft2-ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6FCFF" stop-opacity=".96"/><stop offset="1" stop-color="#B8DDF0" stop-opacity=".9"/></linearGradient>' +
+        '<radialGradient id="ft2-ball" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFB38A"/><stop offset=".6" stop-color="#E5622A"/><stop offset="1" stop-color="#A63E14"/></radialGradient>' +
+        '<pattern id="ft2-tile" width="46" height="30" patternUnits="userSpaceOnUse"><rect width="46" height="30" class="ft2-t0"/><path d="M0 .5H46M.5 0V30" class="ft2-t1"/></pattern>';
+    }
+    function build(){
+      var g = G, w = W, h = H;
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      svg.querySelector('defs').innerHTML = defs();
+      var bg = '<rect width="' + w + '" height="' + g.gy + '" fill="url(#ft2-wall)"/>';
+      if(st.tab !== 'flow') bg += '<rect width="' + w + '" height="' + g.gy + '" fill="url(#ft2-tile)" opacity=".5"/>';
+      bg += '<rect y="' + n1(g.gy) + '" width="' + w + '" height="' + n1(h - g.gy) + '" fill="url(#ft2-bench)"/><line class="ft2-edge" x1="0" x2="' + w + '" y1="' + n1(g.gy + 0.5) + '" y2="' + n1(g.gy + 0.5) + '"/>';
+      gBg.innerHTML = bg; gW.innerHTML = ''; gF.innerHTML = ''; gL.innerHTML = '';
+      streaks = null;
+    }
+    function arrow(x, y, dx, dy, cls, wd){
+      var L = Math.hypot(dx, dy); if(L < 2) return '';
+      var ux = dx / L, uy = dy / L, hd = Math.min(10, L * 0.45), bx = x + dx - ux * hd, by = y + dy - uy * hd;
+      return '<g class="ft2-ar ' + cls + '" data-len="' + n1(L) + '"><line x1="' + n1(x) + '" y1="' + n1(y) + '" x2="' + n1(bx) + '" y2="' + n1(by) + '" stroke-width="' + (wd || 3.4) + '"/><polygon points="' + n1(x + dx) + ',' + n1(y + dy) + ' ' + n1(bx - uy * hd * 0.6) + ',' + n1(by + ux * hd * 0.6) + ' ' + n1(bx + uy * hd * 0.6) + ',' + n1(by - ux * hd * 0.6) + '"/></g>';
+    }
+    /* labels in priority order; one that would touch an earlier one moves down, then up, then is dropped */
+    var meas = null, mcache = {};
+    function measure(s2, cls){
+      var key = (cls || '') + '|' + s2; if(mcache[key]) return mcache[key];
+      if(!meas || !meas.isConnected){ meas = document.createElementNS(NS2, 'text'); svg.appendChild(meas); meas.setAttribute('x', -999); meas.setAttribute('y', -999); }
+      meas.setAttribute('class', 'ft2-l' + (cls ? ' ' + cls : '')); meas.innerHTML = s2;
+      var w2 = 0; try{ w2 = meas.getBBox().width; }catch(e){} if(!w2) w2 = s2.replace(/<[^>]+>/g, '').length * 7.4;
+      mcache[key] = w2; return w2;
+    }
+    function labelsFit(list){
+      var placed = [], out = '';
+      list.forEach(function(q){
+        if(!q) return;
+        var wd = measure(q.s, q.cls) + 4, ht = 17;
+        var x = q.anchor === 'end' ? q.x - wd : q.anchor === 'middle' ? q.x - wd / 2 : q.x;
+        x = Math.max(4, Math.min(G.W - wd - 4, x));
+        var tries = q.fixed ? [0] : [0, 17, -17, 34, -34], ok = null;
+        for(var i = 0; i < tries.length && !ok; i++){ var b = { x: x, y: q.y - 13 + tries[i], w: wd, h: ht }; if(b.y < 2 || b.y + ht > G.H - 2) continue;
+          var hit = function(p){ return b.x < p.x + p.w + 4 && p.x < b.x + b.w + 4 && b.y < p.y + p.h + 4 && p.y < b.y + b.h + 4; };
+          if(!placed.some(hit) && !(q.avoid || []).some(hit)) ok = b; }
+        if(!ok) return;
+        placed.push(ok);
+        out += '<text class="ft2-l' + (q.cls ? ' ' + q.cls : '') + '" data-lab="1" x="' + n1(ok.x + 2) + '" y="' + n1(ok.y + 13) + '">' + q.s + '</text>';
+      });
+      return out;
+    }
+    function knobBoxes(){
+      var b = svg.getBoundingClientRect(), k = b.width / G.W, out = [];
+      layer.el.querySelectorAll('.tk2-handle:not([hidden]) .tk2-knob, .tk2-handle:not([hidden]) .tk2-tag, .ft2-picks').forEach(function(e){ var r = e.getBoundingClientRect(); if(r.width) out.push({ x: (r.left - b.left) / k - 4, y: (r.top - b.top) / k - 4, w: r.width / k + 8, h: r.height / k + 8 }); });
+      return out;
+    }
+
+    /* ---------------------------------------------------------------- paint */
+    var drawn = {};
+    function paint(){
+      if(!G) return;
+      placeControls();
+      if(st.tab === 'buoy') paintBuoy(); else if(st.tab === 'press') paintPress(); else paintFlow();
+      paintCause();
+    }
+    function objArt(o, cx, by, ppm){
+      var h = FT.height(o) * ppm;
+      if(o.shape === 'ball'){ var r = h / 2; return '<circle class="ft2-obj" cx="' + n1(cx) + '" cy="' + n1(by - r) + '" r="' + n1(r) + '" fill="url(#ft2-ball)" stroke="#7A2E0E" stroke-width="2"/><ellipse cx="' + n1(cx - r * 0.35) + '" cy="' + n1(by - r * 1.35) + '" rx="' + n1(r * 0.28) + '" ry="' + n1(r * 0.16) + '" fill="#fff" opacity=".45"/><path d="M' + n1(cx - r) + ' ' + n1(by - r) + 'q' + n1(r) + ' ' + n1(r * 0.34) + ' ' + n1(2 * r) + ' 0" fill="none" stroke="#7A2E0E" stroke-width="1.2" opacity=".6"/>'; }
+      var x = cx - h / 2, y = by - h, f = o.key === 'wood' ? 'url(#ft2-wood)' : o.key === 'ice' ? 'url(#ft2-ice)' : 'url(#ft2-al)', s = o.key === 'wood' ? '#7A4E1C' : o.key === 'ice' ? '#6FA9C7' : '#59636B';
+      var extra = '';
+      if(o.key === 'wood') for(var i = 1; i < 4; i++) extra += '<path d="M' + n1(x + 3) + ' ' + n1(y + h * i / 4) + 'q' + n1(h * 0.4) + ' ' + n1((i % 2 ? 1 : -1) * 3) + ' ' + n1(h - 6) + ' 0" fill="none" stroke="#9A6A34" stroke-width="1" opacity=".55"/>';
+      if(o.key === 'ice') extra = '<path d="M' + n1(x + h * 0.2) + ' ' + n1(y + h * 0.25) + 'l' + n1(h * 0.25) + ' ' + n1(h * 0.18) + '" stroke="#fff" stroke-width="2" opacity=".8"/>';
+      if(o.key === 'aluminum') extra = '<rect x="' + n1(x + 3) + '" y="' + n1(y + 3) + '" width="' + n1(h - 6) + '" height="3" fill="#fff" opacity=".5"/>';
+      return '<rect class="ft2-obj" x="' + n1(x) + '" y="' + n1(y) + '" width="' + n1(h) + '" height="' + n1(h) + '" rx="' + n1(o.key === 'ice' ? 4 : 2) + '" fill="' + f + '" stroke="' + s + '" stroke-width="2"/>' + extra + '<circle class="ft2-eye" cx="' + n1(cx) + '" cy="' + n1(y + 3) + '" r="2.4"/>';
+    }
+    function tank(x0, x1, yRim, yFloor, ySurf, fl, yStart){
+      var out = '<rect class="ft2-gback" x="' + n1(x0) + '" y="' + n1(yRim) + '" width="' + n1(x1 - x0) + '" height="' + n1(yFloor - yRim) + '"/>';
+      out += '<rect class="ft2-liq is-' + fl + '" x="' + n1(x0) + '" y="' + n1(ySurf) + '" width="' + n1(x1 - x0) + '" height="' + n1(yFloor - ySurf) + '"/>';
+      out += '<rect x="' + n1(x0) + '" y="' + n1(ySurf) + '" width="' + n1(x1 - x0) + '" height="' + n1(yFloor - ySurf) + '" fill="url(#ft2-liq)"/>';
+      if(yStart != null && yStart - ySurf > 0.8) out += '<rect class="ft2-rise" x="' + n1(x0) + '" y="' + n1(ySurf) + '" width="' + n1(x1 - x0) + '" height="' + n1(yStart - ySurf) + '"/>';
+      return out;
+    }
+    function tankFront(x0, x1, yRim, yFloor, ySurf, fl){
+      return '<path class="ft2-surf is-' + fl + '" d="M' + n1(x0) + ' ' + n1(ySurf) + 'H' + n1(x1) + '"/><path class="ft2-men" d="M' + n1(x0 + 1) + ' ' + n1(ySurf - 3) + 'q3 3 7 3M' + n1(x1 - 1) + ' ' + n1(ySurf - 3) + 'q-3 3 -7 3"/>' +
+        '<rect class="ft2-glass" x="' + n1(x0 - 4) + '" y="' + n1(yRim) + '" width="' + n1(x1 - x0 + 8) + '" height="' + n1(yFloor - yRim + 4) + '" rx="4" fill="url(#ft2-glass)"/>' +
+        '<path class="ft2-ghi" d="M' + n1(x0 + 6) + ' ' + n1(yRim + 10) + 'V' + n1(yFloor - 14) + '"/>';
+    }
+
+    function paintBuoy(){
+      var g = G, o = obj(), s = buoyState(), ppm = g.ppm, b = st.buoy, fl = b.fl;
+      var x0 = g.cx - TANK.w / 2 * ppm, x1 = g.cx + TANK.w / 2 * ppm, yRim = Zb(TANK.h), ySurf = Zb(s.Hs), yStart = Zb(TANK.H0);
+      var by = Zb(s.zb), h = s.h * ppm, cy = by - h / 2, out = '';
+      // the stand: base, rod, the clamp at the hook's height, the arm out over the tank
+      var hookY = Zb(b.hung ? b.hook : TANK.h + 0.30), armY = hookY - 0.17 * ppm, rx = g.rodX;
+      out += '<rect class="ft2-base" x="' + n1(rx - 0.07 * ppm) + '" y="' + n1(g.gy - 9) + '" width="' + n1(0.16 * ppm) + '" height="9" rx="3"/>';
+      out += '<rect x="' + n1(rx - 4) + '" y="' + n1(g.top + 4) + '" width="8" height="' + n1(g.gy - g.top - 8) + '" fill="url(#ft2-steel)" rx="3"/>';
+      out += '<rect class="ft2-clamp" x="' + n1(rx - 9) + '" y="' + n1(armY - 9) + '" width="18" height="18" rx="3"/><rect x="' + n1(g.cx) + '" y="' + n1(armY - 3) + '" width="' + n1(rx - g.cx) + '" height="6" fill="url(#ft2-steel)" rx="2"/>';
+      // the spring scale: a body, its slot with a 0 to 10 N scale, the pointer at the reading, its hook
+      var sbTop = armY + 4, sbH = Math.max(40, hookY - 16 - sbTop), sw = Math.max(18, 0.05 * ppm), reading = b.hung ? s.T2 : 0;
+      out += '<line class="ft2-thread" x1="' + n1(g.cx) + '" y1="' + n1(armY) + '" x2="' + n1(g.cx) + '" y2="' + n1(sbTop) + '"/>';
+      out += '<rect class="ft2-scale" x="' + n1(g.cx - sw / 2) + '" y="' + n1(sbTop) + '" width="' + n1(sw) + '" height="' + n1(sbH) + '" rx="' + n1(sw / 2.4) + '"/>';
+      var s0 = sbTop + 8, s1 = sbTop + sbH - 8, max = 10;
+      for(var i = 0; i <= max; i++){ var ty = s0 + (s1 - s0) * i / max; out += '<line class="ft2-tick" x1="' + n1(g.cx - sw / 2 + 3) + '" x2="' + n1(g.cx - sw / 2 + (i % 5 ? 7 : 10)) + '" y1="' + n1(ty) + '" y2="' + n1(ty) + '"/>'; }
+      var py = s0 + (s1 - s0) * clamp(reading / max, 0, 1);
+      out += '<path class="ft2-pointer" d="M' + n1(g.cx - sw / 2 + 2) + ' ' + n1(py) + 'h' + n1(sw - 4) + '"/>';
+      out += '<path class="ft2-hook" d="M' + n1(g.cx) + ' ' + n1(sbTop + sbH) + 'V' + n1(hookY - 4) + 'a4 4 0 1 0 4 4"/>';
+      // the tank and the water (the band between the start level and the surface is the water pushed aside)
+      out += '<rect class="ft2-tbase" x="' + n1(x0 - 10) + '" y="' + n1(g.floor) + '" width="' + n1(x1 - x0 + 20) + '" height="' + n1(g.gy - g.floor) + '" rx="2"/>';
+      out += tank(x0, x1, yRim, g.floor, ySurf, fl, yStart);
+      // the string, taut or slack, and the object
+      if(b.hung){
+        var top = by - h;
+        if(s.slack){ var sag = Math.min(18, Math.max(4, (hookY + 4 - top) * -1 + TANK.s * ppm * 0.6)); out += '<path class="ft2-string" d="M' + n1(g.cx) + ' ' + n1(hookY + 4) + 'Q' + n1(g.cx + sag) + ' ' + n1((hookY + top) / 2 + 2) + ' ' + n1(g.cx) + ' ' + n1(top + 2) + '"/>'; }
+        else out += '<line class="ft2-string" x1="' + n1(g.cx) + '" y1="' + n1(hookY + 4) + '" x2="' + n1(g.cx) + '" y2="' + n1(top + 2) + '"/>';
+      }
+      out += objArt(o, g.cx, by, ppm);
+      if(s.held){ out += '<g class="ft2-hand" transform="translate(' + n1(g.cx + h / 2 - 2) + ' ' + n1(cy - 10) + ')"><path d="M0 4h14a5 5 0 0 1 0 10H0z"/><path d="M14 4v-4h7a3 3 0 0 1 0 6"/></g>'; }
+      out += tankFront(x0, x1, yRim, g.floor, ySurf, fl);
+      // the start level: a small tick on the glass
+      out += '<line class="ft2-tick0" x1="' + n1(x1 + 2) + '" x2="' + n1(x1 + 12) + '" y1="' + n1(yStart) + '" y2="' + n1(yStart) + '"/>';
+      gW.innerHTML = out;
+      // the forces, one scale for this object in this liquid
+      var fmax = Math.max(FT.mass(o) * GR, rhoF() * FT.volume(o) * GR), fs = Math.min(0.26 * ppm, (g.gy - g.top) * 0.36) / Math.max(fmax, 0.1);
+      var fr = arrow(g.cx, cy, 0, s.Fg2 * fs, 'is-fg') + arrow(g.cx - 10, cy, 0, -s.Fb2 * fs, 'is-fb');
+      if(b.hung && s.T2 > 0) fr += arrow(g.cx + 10, cy, 0, -s.T2 * fs, 'is-sc');
+      if(s.N2 > 0) fr += arrow(g.cx + 10, cy, 0, -s.N2 * fs, 'is-n');
+      if(s.held && Math.abs(s.H2) > 0) fr += arrow(g.cx + 10, cy, 0, -s.H2 * fs, 'is-hand');
+      gF.innerHTML = fr;
+      drawn = { s: s, fs: fs, ySurf: ySurf, Hs: s.Hs, by: by, cy: cy, hookY: hookY };
+      var av = knobBoxes(), rise = (s.Hs - TANK.H0) * 100;
+      av.push({ x: g.cx - h / 2 - 2, y: by - h - 2, w: h + 4, h: h + 4 });
+      var lx = g.cx - h / 2 - 12;
+      gL.innerHTML = labelsFit([
+        { s: sub2('F', 'g') + ' ' + N2(s.Fg2) + ' N', x: lx, y: cy + s.Fg2 * fs * 0.6 + 6, anchor: 'end', cls: 'is-fg', avoid: av },
+        s.Fb2 > 0.004 ? { s: sub2('F', 'b') + ' ' + N2(s.Fb2) + ' N', x: lx, y: cy - s.Fb2 * fs * 0.6, anchor: 'end', cls: 'is-fb', avoid: av } : null,
+        b.hung && s.T2 > 0 ? { s: 'scale', x: g.cx + h / 2 + 10, y: cy - s.T2 * fs * 0.6, cls: 'is-sc', avoid: av } : null,
+        s.N2 > 0 ? { s: 'floor ' + N2(s.N2) + ' N', x: g.cx + h / 2 + 10, y: cy - s.N2 * fs * 0.6, cls: 'is-n', avoid: av } : null,
+        s.held && Math.abs(s.H2) > 0.004 ? { s: 'hand ' + N2(Math.abs(s.H2)) + ' N ' + (s.H2 > 0 ? 'up' : 'down'), x: g.cx + h / 2 + 10, y: cy + (s.H2 > 0 ? -1 : 1) * Math.abs(s.H2) * fs * 0.6, cls: 'is-hand', avoid: av } : null,
+        { s: (b.hung ? N2(reading) : '0.00') + ' N', x: g.cx + sw / 2 + 8, y: (sbTop + Math.min(sbTop + sbH, hookY)) / 2 + 4, cls: 'is-sc is-big', avoid: av },
+        rise >= 0.05 ? { s: 'water rose ' + M.fixed(rise, 1) + ' cm', x: x1 + 16, y: Math.min(ySurf, yStart) - 6, cls: 'is-rise', avoid: av } : { s: 'water level', x: x1 + 16, y: yStart + 4, cls: 'is-rise', avoid: av }
+      ]);
+      title.textContent = OBJ_SHORT[o.key] + ' in ' + FT.FLUIDS[fl].name.toLowerCase() + ': ' + s.pct + ' percent under the surface. Weight ' + N2(s.Fg2) + ' newtons, buoyant force ' + N2(s.Fb2) + ' newtons' + (b.hung ? (s.slack ? '; the string is slack.' : '; the spring scale reads ' + N2(s.T2) + ' newtons.') : '.');
+    }
+
+    function paintPress(){
+      var g = G, p = pressState(), ppm = g.ppm, fl = st.press.fl, out = '';
+      var x0 = g.tx, x1 = g.tx + PT.w * ppm, yF = g.floor - 6, ySurf = yF - PT.H * ppm, yRim = ySurf - 0.10 * ppm;
+      // tap above, keeping the tank full
+      var tapX = x0 + PT.w * ppm * 0.16;
+      out += '<path class="ft2-pipe" d="M' + n1(tapX - 14) + ' ' + n1(g.top - 20) + 'V' + n1(yRim - 26) + 'H' + n1(tapX + 6) + '"/><rect class="ft2-tap" x="' + n1(tapX - 8) + '" y="' + n1(yRim - 34) + '" width="16" height="14" rx="3"/>';
+      out += '<path class="ft2-pour is-' + fl + '" d="M' + n1(tapX) + ' ' + n1(yRim - 20) + 'V' + n1(ySurf) + '"/>';
+      out += '<rect class="ft2-tbase" x="' + n1(x0 - 8) + '" y="' + n1(yF) + '" width="' + n1(x1 - x0 + 16) + '" height="6" rx="2"/>';
+      out += tank(x0, x1, yRim, yF, ySurf, fl, null);
+      // depth ruler on the left wall, every 0.2 m
+      for(var d = 0; d <= PT.H + 1e-9; d += 0.2){ var yy = ySurf + d * ppm; out += '<line class="ft2-rule" x1="' + n1(x0) + '" x2="' + n1(x0 + (Math.round(d * 10) % 4 === 0 ? 12 : 7)) + '" y1="' + n1(yy) + '" y2="' + n1(yy) + '"/>'; }
+      // the probe on a rod, its dial above the tank
+      var px = x0 + PT.w * ppm * 0.58, py = ySurf + p.d * ppm, dr = g.dr, dcx = px, dcy = yRim - dr - 8;
+      out += '<line class="ft2-rod" x1="' + n1(px) + '" x2="' + n1(px) + '" y1="' + n1(dcy + dr) + '" y2="' + n1(py - 6) + '"/><circle class="ft2-probe" cx="' + n1(px) + '" cy="' + n1(py) + '" r="6"/>';
+      var gmax = 20, ang = -210 + 240 * clamp(p.gauge / gmax, 0, 1), ar = ang * Math.PI / 180;
+      out += '<circle class="ft2-dial" cx="' + n1(dcx) + '" cy="' + n1(dcy) + '" r="' + n1(dr) + '"/>';
+      for(var k = 0; k <= 4; k++){ var a = (-210 + 60 * k) * Math.PI / 180; out += '<line class="ft2-tick" x1="' + n1(dcx + Math.cos(a) * dr * 0.74) + '" y1="' + n1(dcy + Math.sin(a) * dr * 0.74) + '" x2="' + n1(dcx + Math.cos(a) * dr * 0.92) + '" y2="' + n1(dcy + Math.sin(a) * dr * 0.92) + '"/>'; }
+      out += '<line class="ft2-needle" x1="' + n1(dcx) + '" y1="' + n1(dcy) + '" x2="' + n1(dcx + Math.cos(ar) * dr * 0.8) + '" y2="' + n1(dcy + Math.sin(ar) * dr * 0.8) + '"/><circle cx="' + n1(dcx) + '" cy="' + n1(dcy) + '" r="3" class="ft2-hub"/>';
+      // the hole and its jet (x = v t, y = yh − ½ g t²), the jet's speed arrow at the hole
+      var hy = yF - st.press.yh * ppm, pts = [];
+      for(var j = 0; j <= 30; j++){ var tt = p.t * j / 30; pts.push(n1(x1 + p.vex * tt * ppm) + ',' + n1(hy + 0.5 * GR * tt * tt * ppm)); }
+      out += '<polyline class="ft2-jet is-' + fl + '" points="' + pts.join(' ') + '"/><circle class="ft2-hole" cx="' + n1(x1) + '" cy="' + n1(hy) + '" r="3.5"/>';
+      var landX = x1 + p.vex * p.t * ppm;
+      out += '<ellipse class="ft2-puddle is-' + fl + '" cx="' + n1(landX) + '" cy="' + n1(g.gy + 3) + '" rx="' + n1(12 + 0.03 * ppm) + '" ry="3.5"/>';
+      gW.innerHTML = out;
+      var vs = Math.min(0.09 * ppm, 34) / 3;
+      gF.innerHTML = arrow(x1 + 4, hy - 9, Math.min(p.vex * vs, 90), 0, 'is-v', 3);
+      drawn = { p: p, py: py, ySurf: ySurf, hy: hy, landX: landX, x1: x1 };
+      var av = knobBoxes();
+      av.push({ x: dcx - dr - 2, y: dcy - dr - 2, w: 2 * dr + 4, h: 2 * dr + 4 }, { x: px - 8, y: py - 8, w: 16, h: 16 });
+      gL.innerHTML = labelsFit([
+        g.ph ? null : { s: p.d === 0 ? 'at the surface' : M.fixed(p.d, 2) + ' m deep', x: px + 30, y: py + 5, cls: 'is-depth', avoid: av },
+        { s: 'gauge ' + M.fixed(p.gauge, 1) + ' kPa', x: dcx + dr + 8, y: dcy - 2, cls: 'is-p is-big', avoid: av },
+        { s: 'v ' + N2(p.v) + ' m/s', x: x1 + 10, y: hy - 18, cls: 'is-v', avoid: av },
+        { s: N2(p.range) + ' m out', x: landX, y: g.gy - 8, anchor: 'middle', cls: 'is-v', avoid: av },
+        { s: 'hole ' + M.fixed(p.h, 2) + ' m deep', x: x1 + 10, y: hy + 18, cls: 'is-depth', avoid: av }
+      ]);
+      title.textContent = 'A tank of ' + FT.FLUIDS[fl].name.toLowerCase() + ' ' + M.fixed(PT.H, 2) + ' meters deep. The probe at ' + M.fixed(p.d, 2) + ' meters reads a gauge pressure of ' + M.fixed(p.gauge, 1) + ' kilopascals. A hole ' + M.fixed(p.h, 2) + ' meters below the surface squirts at ' + N2(p.v) + ' meters per second and lands ' + N2(p.range) + ' meters out.';
+    }
+
+    /* the pipe: radius in px at x (wide, a smooth taper, narrow) */
+    function rad(x){ var g = G, r2_ = st.flow.d2 / 2 * g.ppcm; if(x <= g.xa) return g.r1; if(x >= g.xb) return r2_; var u = (x - g.xa) / (g.xb - g.xa), e = (1 - Math.cos(Math.PI * u)) / 2; return g.r1 + (r2_ - g.r1) * e; }
+    function vAt(x){ var r = rad(x); return st.flow.v1 * (G.r1 * G.r1) / (r * r); }
+    function paintFlow(){
+      var g = G, f = flowState(), out = '';
+      var top = [], bot = [];
+      for(var x = -4; x <= W + 4; x += 8){ top.push(n1(x) + ',' + n1(g.cy - rad(x))); bot.push(n1(x) + ',' + n1(g.cy + rad(x))); }
+      out += '<polygon class="ft2-water is-water" points="' + top.join(' ') + ' ' + bot.reverse().join(' ') + '"/>';
+      out += '<polyline class="ft2-pwall" points="' + top.join(' ') + '"/><polyline class="ft2-pwall" points="' + bot.slice().reverse().join(' ') + '"/>';
+      out += '<polyline class="ft2-phi" points="' + top.map(function(p){ var a = p.split(','); return a[0] + ',' + n1(+a[1] + 5); }).join(' ') + '"/>';
+      // supports
+      [g.xa * 0.45, (g.xb + W) / 2].forEach(function(sx){ out += '<rect class="ft2-base" x="' + n1(sx - 5) + '" y="' + n1(g.cy + rad(sx) + 2) + '" width="10" height="' + n1(g.gy - g.cy - rad(sx) - 2) + '"/>'; });
+      // gauges on short stems over each part
+      var gx1 = g.xa * 0.55, gx2 = g.xb + (W - g.xb) * 0.64, gr = Math.min(g.ph ? 28 : 44, 0.06 * H + 12);
+      [[gx1, PIPE.P1], [gx2, f.P2]].forEach(function(q, i){
+        var x2 = q[0], yS = g.cy - rad(x2), yc = yS - 30 - gr, ang = (-210 + 240 * clamp(q[1] / 250, 0, 1)) * Math.PI / 180;
+        out += '<rect class="ft2-stem" x="' + n1(x2 - 3) + '" y="' + n1(yc + gr - 2) + '" width="6" height="' + n1(yS - yc - gr + 3) + '"/><circle class="ft2-dial" cx="' + n1(x2) + '" cy="' + n1(yc) + '" r="' + n1(gr) + '"/>' +
+          '<line class="ft2-needle" data-g="' + i + '" x1="' + n1(x2) + '" y1="' + n1(yc) + '" x2="' + n1(x2 + Math.cos(ang) * gr * 0.8) + '" y2="' + n1(yc + Math.sin(ang) * gr * 0.8) + '"/><circle cx="' + n1(x2) + '" cy="' + n1(yc) + '" r="2.5" class="ft2-hub"/>';
+      });
+      out += '<g class="ft2-dye"></g>';
+      gW.innerHTML = out;
+      streaks = null; paintDye(0);
+      var vs = Math.min((W - g.xb - 40) / 19, 22), y1a = g.cy, y2a = g.cy;
+      gF.innerHTML = arrow(g.xa * 0.2, y1a, f.v1 * vs, 0, 'is-v', 3.2) + arrow(g.xb + 14, y2a, f.v2 * vs, 0, 'is-v', 3.2);
+      drawn = { f: f, vs: vs };
+      var av = knobBoxes();
+      [gx1, gx2].forEach(function(x2){ var yc = g.cy - rad(x2) - 30 - gr; av.push({ x: x2 - gr - 2, y: yc - gr - 2, w: 2 * gr + 4, h: 2 * gr + 4 }); });
+      gL.innerHTML = labelsFit([
+        { s: PIPE.P1.toFixed(1) + ' kPa', x: gx1 + gr + 6, y: g.cy - rad(gx1) - 30 - gr + 5, cls: 'is-p is-big', avoid: av },
+        { s: M.fixed(f.P2, 1) + ' kPa', x: gx2 + gr + 6 + 80 < W ? gx2 + gr + 6 : gx2 - gr - 6, anchor: gx2 + gr + 6 + 80 < W ? 'start' : 'end', y: g.cy - rad(gx2) - 30 - gr + 5, cls: 'is-p is-big', avoid: av },
+        { s: 'v ' + N2(f.v1) + ' m/s', x: g.xa * 0.2, y: g.cy + g.r1 + 22, cls: 'is-v', avoid: av },
+        { s: 'v ' + N2(f.v2) + ' m/s', x: g.xb + 14, y: g.cy + rad(g.xb + 14) + 20, cls: 'is-v', avoid: av },
+        { s: M.fixed(PIPE.d1, 1) + ' cm wide', x: g.xa * 0.62, y: g.cy + g.r1 + 22, cls: 'is-depth', avoid: av },
+        { s: M.fixed(f.d2, 1) + ' cm', x: g.xb + (W - g.xb) * 0.64, y: g.cy + rad(W) + 20, cls: 'is-depth', avoid: av },
+        { s: 'dye: 100× slow motion', x: 10, y: g.gy - 10, cls: 'is-mut', avoid: av }
+      ]);
+      title.textContent = 'A full pipe narrows from ' + M.fixed(PIPE.d1, 1) + ' to ' + M.fixed(f.d2, 1) + ' centimeters. The water speeds up from ' + N2(f.v1) + ' to ' + N2(f.v2) + ' meters per second and its pressure falls from ' + PIPE.P1 + ' to ' + M.fixed(f.P2, 1) + ' kilopascals.';
+    }
+    /* dye streaks: each moves at the local speed (10 times slower than the water), stretched where it is fast */
+    function paintDye(dt){
+      var gd = gW.querySelector('.ft2-dye'); if(!gd) return;
+      var g = G, n = g.ph ? 18 : 30, k = SLOW * g.ppcm * 100;   // px per m on the pipe's own scale, slowed
+      if(!streaks){ streaks = []; gd.innerHTML = ''; for(var i = 0; i < n; i++){ var e = document.createElementNS(NS2, 'line'); e.setAttribute('class', 'ft2-streak'); gd.appendChild(e); streaks.push({ x: (i + 0.5) / n * (W + 60) - 30 + ((i * 37) % 11), r: ((i * 53) % 13) / 13 * 1.5 - 0.75, e: e }); } }
+      streaks.forEach(function(q){
+        q.x += vAt(q.x) * k * dt;
+        if(q.x > W + 40) q.x -= W + 80;
+        var len = clamp(vAt(q.x) * k * 0.4, 6, 160), y = g.cy + q.r * rad(q.x) * 0.8;
+        q.e.setAttribute('x1', n1(q.x)); q.e.setAttribute('x2', n1(q.x - len)); q.e.setAttribute('y1', n1(y)); q.e.setAttribute('y2', n1(g.cy + q.r * rad(q.x - len) * 0.8));
       });
     }
-    function move(e){
-      var svg = sceneEl.querySelector('svg'), y = svgY(e, svg);
-      if(st.scene === 'pressure'){ var d = Math.max(0, Math.min(10, (y - 52) / ((330 - 52) / 10))); st.probe = M.round(d, 1); sl.probe.set(st.probe); draw(); }
-      else if(st.scene === 'scale'){ var h = FT.height(obj()), ys = SK.floor - SK.depth * SK.ppm, b = (y - ys) / SK.ppm + h / 2; st.hook = Math.max(-0.05, Math.min(0.25, M.round(b, 3))); sl.hook.set(st.hook); draw(); }
-      else { var hh = FT.height(obj()), bb = (y - surfY()) / TK.ppm + hh / 2; if(!sim) newSim(-0.1); sim.state.y = Math.max(-0.10, Math.min(TK.depth, bb)); sim.state.v = 0; sim.state.still = false; draw(); }
-    }
 
-    function plotPanel(){
-      var o = obj(), rf = rhoF(), out = '';
-      if(st.scene === 'float'){
-        var y = sim ? sim.state.y : -0.1, f = FT.forces(o, rf, y, TK.depth), fbMax = rf * FT.volume(o) * G, nm = o.name.toLowerCase().replace(/^hollow /, '');
-        out = '<figure class="ft-fbdfig"><figcaption class="ft-cap">Forces on the ' + esc(nm) + ', to scale</figcaption>' + fbdSvg(fbdList(f, FT.FLUIDS[st.fluid].name.toLowerCase(), nm), nm, '') + '</figure>';   // pass 2: no note under the picture; "F_b if fully under" is in Numbers
-      } else if(st.scene === 'scale'){
-        var pts = [], mx = scaleMax(o);
-        for(var d = -0.05; d <= 0.25 + 1e-9; d += 0.0025) pts.push([d * 100, FT.scale(o, rf, d).reading]);
-        var r = FT.scale(o, rf, st.hook), nm2 = o.name.toLowerCase().replace(/^hollow /, '');
-        out = '<div class="ft-two"><figure class="ft-fbdfig"><figcaption class="ft-cap">Forces on the ' + esc(nm2) + '</figcaption>' + fbdSvg(fbdList({ Fg: r.Fg, Fb: r.Fb, N: 0, T: r.reading }, FT.FLUIDS[st.fluid].name.toLowerCase(), nm2, true), nm2, '', 260) + '</figure>' + T.plot({ w: 360, h: 300, title: 'Scale reading against depth of the bottom of the ' + o.name.toLowerCase() + ', from 5 cm above the surface to 25 cm below. Now ' + F(r.reading, 2) + ' N.',
-          x: { label: 'Depth of its bottom', unit: 'cm', min: -5, max: 25, step: 5 }, y: { label: 'Scale reading', unit: 'N', min: 0, max: mx, step: mx / 5 },
-          curves: [{ cls: 's1', points: pts }], points: [{ x: st.hook * 100, y: r.reading, cls: 's2' }], vline: { x: 0, cls: '' } }) + '</div>';
-      } else if(st.scene === 'pressure'){
-        var g = [], a = [];
-        for(var z = 0; z <= 10.001; z += 0.5){ var P = FT.pressure(z, rf); g.push([z, P.gauge / 1000]); a.push([z, P.abs / 1000]); }
-        var Pn = FT.pressure(st.probe, rf);
-        out = T.plot({ w: 360, h: 330, title: 'Pressure against depth in ' + fname() + ': absolute (solid) and gauge (dashed), both straight lines with slope ρg. At ' + F(st.probe, 1) + ' m: ' + F(Pn.abs / 1000, 1) + ' and ' + F(Pn.gauge / 1000, 1) + ' kPa.',
-          x: { label: 'Depth', unit: 'm', min: 0, max: 10, step: 2 }, y: { label: 'Pressure', unit: 'kPa', min: 0, max: 250, step: 50 },
-          curves: [{ cls: 's1', points: a }, { cls: 's3', points: g, dashed: true }], points: [{ x: st.probe, y: Pn.abs / 1000, cls: 's2' }, { x: st.probe, y: Pn.gauge / 1000, cls: 's2', square: true }] });
-        var ly = function(P0){ return (16 + 258 * (1 - (P0 + rf * G * 8.6 / 1000) / 250) - 9).toFixed(0); };
-        out = out.replace('</svg>', '<text class="tick" x="305" y="' + ly(100) + '" text-anchor="middle">absolute</text><text class="tick" x="305" y="' + ly(0) + '" text-anchor="middle">gauge</text></svg>');
-      } else if(st.scene === 'pipe'){
-        out = bernoulliBars(pipeRes());
+    /* ---------------------------------------------------------------- the controls on the picture */
+    function clearControls(){ layer.el.querySelectorAll('.tk2-handle').forEach(function(e){ e.remove(); }); H_ = {}; }
+    function hookRange(){
+      var o = obj(), h = FT.height(o), lo = h + TANK.s + 0.005, fs = floatState();
+      if(fs) lo = Math.max(lo, fs.zb + h + 0.003);
+      return [Math.ceil(lo * 1000) / 1000, Math.round((TANK.H0 + 0.05 + h + TANK.s) * 1000) / 1000];
+    }
+    function makeControls(){
+      if(!kit) return;
+      clearControls();
+      var g = G;
+      if(st.tab === 'buoy'){
+        var rg = hookRange(); st.buoy.hook = clamp(st.buoy.hook, rg[0], rg[1]);
+        H_.hook = K.handle(layer, { key: 'apphys-ft-hook', chip: false, label: 'Spring scale hook: drag down to lower the object into the liquid, up to lift it out', value: st.buoy.hook, min: rg[0], max: rg[1], step: 0.001,
+          at: function(v){ return [G.cx, Zb(v) + 4]; }, pick: function(x, y){ var r = hookRange(); return clamp(Math.round((G.floor - y + 4) / G.ppm * 1000) / 1000, r[0], r[1]); }, dir: function(){ return 90; },
+          keys: function(v, key, shift){ var r = hookRange(), d = shift ? 0.02 : 0.005; if(key === 'ArrowDown') return clamp(Math.round((v - d) * 1000) / 1000, r[0], r[1]); if(key === 'ArrowUp') return clamp(Math.round((v + d) * 1000) / 1000, r[0], r[1]); return undefined; },
+          valuetext: function(){ var s = buoyState(); return s.pct + ' percent under; scale reads ' + N2(s.T2) + ' newtons' + (s.slack ? '; string slack, it floats' : ''); },
+          onStart: function(){ hideCue(true); tourDid('hook'); cause.take(null); }, onInput: function(v){ st.buoy.hook = v; paint(); }, onEnd: function(){ sayState(); } });
+        H_.hand = K.handle(layer, { key: null, chip: false, label: 'The object: drag it up or down to hold it there with your hand; let go to release it', value: 0.1, min: 0, max: 0.40, step: 0.001,
+          at: function(){ var s = buoyState(); return [G.cx, Zb(s.zb) - s.h * G.ppm / 2]; },
+          pick: function(x, y){ var h = FT.height(obj()); return clamp(Math.round((G.floor - y - h * G.ppm / 2) / G.ppm * 1000) / 1000, 0, 0.40); }, dir: function(){ return 90; },
+          keys: function(v, key, shift){ var s = buoyState(), d = shift ? 0.02 : 0.005; if(key === 'ArrowDown') return clamp(Math.round((s.zb - d) * 1000) / 1000, 0, 0.40); if(key === 'ArrowUp') return clamp(Math.round((s.zb + d) * 1000) / 1000, 0, 0.40); return undefined; },
+          valuetext: function(){ var s = buoyState(); return s.pct + ' percent under; ' + (s.held ? (s.H2 > 0 ? 'your hand holds it up with ' : 'your hand pushes it down with ') + N2(Math.abs(s.H2)) + ' newtons' : 'free'); },
+          onStart: function(){ hideCue(true); tourDid('hand'); cause.take(null); var s = buoyState(); sim = null; hand = { zb: s.zb }; }, onInput: function(v){ hand = { zb: v }; paint(); },
+          onEnd: function(){ if(!hand) return; var y = depthAt(hand.zb); hand = null; startSim(y); } });
+      } else if(st.tab === 'press'){
+        H_.probe = K.handle(layer, { key: 'apphys-ft-probe', chip: false, label: 'Pressure probe: drag up or down to change its depth', value: st.press.d, min: 0, max: PT.H, step: 0.05,
+          at: function(v){ return [G.tx + PT.w * G.ppm * 0.58, G.floor - 6 - (PT.H - v) * G.ppm]; }, pick: function(x, y){ return clamp(Math.round((y - (G.floor - 6 - PT.H * G.ppm)) / G.ppm * 20) / 20, 0, PT.H); }, dir: function(){ return 90; },
+          keys: function(v, key){ if(key === 'ArrowDown') return clamp(Math.round((v + 0.05) * 20) / 20, 0, PT.H); if(key === 'ArrowUp') return clamp(Math.round((v - 0.05) * 20) / 20, 0, PT.H); return undefined; },
+          valuetext: function(v){ var p = pressState(); return M.fixed(v, 2) + ' meters deep, gauge pressure ' + M.fixed(p.gauge, 1) + ' kilopascals'; },
+          onStart: function(){ hideCue(true); tourDid('probe'); cause.take(null); }, onInput: function(v){ st.press.d = v; paint(); } });
+        H_.hole = K.handle(layer, { key: null, quiet: true, chip: false, label: 'Hole in the side: drag up or down to move it', value: st.press.yh, min: 0.10, max: 1.50, step: 0.05,
+          at: function(v){ return [G.tx + PT.w * G.ppm - 14, G.floor - 6 - v * G.ppm]; }, pick: function(x, y){ return clamp(Math.round((G.floor - 6 - y) / G.ppm * 20) / 20, 0.10, 1.50); }, dir: function(){ return -90; },
+          valuetext: function(){ var p = pressState(); return 'hole ' + M.fixed(p.h, 2) + ' meters below the surface; the water leaves at ' + N2(p.v) + ' meters per second'; },
+          onStart: function(){ hideCue(true); tourDid('hole'); cause.take(null); }, onInput: function(v){ st.press.yh = v; paint(); } });
       } else {
-        var c = [], hr = FT.hole(st.H, st.yh);
-        for(var hh = 0; hh <= 2.0001; hh += 0.05) c.push([hh, Math.sqrt(2 * G * hh)]);
-        out = T.plot({ w: 360, h: 330, title: 'Exit speed against depth of the hole below the surface: v = √(2gh), a curve that flattens. Now h = ' + F(hr.h, 2) + ' m, v = ' + F(hr.v, 2) + ' m/s.',
-          x: { label: 'Depth of the hole, h', unit: 'm', min: 0, max: 2, step: 0.5 }, y: { label: 'Exit speed', unit: 'm/s', min: 0, max: 7, step: 1 },
-          curves: [{ cls: 's1', points: c }], points: [{ x: hr.h, y: hr.v, cls: 's2' }] });
+        H_.d2 = K.handle(layer, { key: 'apphys-ft-pipe', chip: false, label: 'Narrow part of the pipe: drag its wall to squeeze it or widen it', value: st.flow.d2, min: 2.0, max: 6.0, step: 0.1,
+          at: function(v){ return [G.xb + (W - G.xb) * 0.3, G.cy - v / 2 * G.ppcm]; }, pick: function(x, y){ return clamp(Math.round((G.cy - y) * 2 / G.ppcm * 10) / 10, 2.0, 6.0); }, dir: function(){ return 90; },
+          keys: function(v, key, shift){ var d = shift ? 0.5 : 0.1; if(key === 'ArrowDown') return clamp(Math.round((v - d) * 10) / 10, 2, 6); if(key === 'ArrowUp') return clamp(Math.round((v + d) * 10) / 10, 2, 6); return undefined; },
+          valuetext: function(v){ var f = flowState(); return 'narrow part ' + M.fixed(v, 1) + ' centimeters across; water ' + N2(f.v2) + ' meters per second; pressure ' + M.fixed(f.P2, 1) + ' kilopascals'; },
+          onStart: function(){ hideCue(true); tourDid('pipe'); cause.take(null); }, onInput: function(v){ st.flow.d2 = Math.round(v * 10) / 10; paint(); } });
+        H_.v1 = K.handle(layer, { key: null, quiet: true, chip: false, label: 'Speed in the wide part: drag the arrow’s tip', value: st.flow.v1, min: 0.5, max: 2.0, step: 0.1,
+          at: function(v){ return [G.xa * 0.2 + v * drawnVs() + 16, G.cy]; }, pick: function(x){ return clamp(Math.round((x - G.xa * 0.2 - 16) / drawnVs() * 10) / 10, 0.5, 2.0); }, dir: function(){ return 0; },
+          valuetext: function(v){ return 'wide part ' + N2(v) + ' meters per second'; },
+          onStart: function(){ hideCue(true); tourDid('v1'); cause.take(null); }, onInput: function(v){ st.flow.v1 = Math.round(v * 10) / 10; paint(); } });
       }
-      panelEl.innerHTML = out;
+      placeControls();
     }
-    /* Energy per unit volume at 1 and 2 (gauge pressure, so the bars compare):
-       P_gauge + ½ρv² + ρgy is the same at both points. */
-    function bernoulliBars(r){
-      var rho = rhoF(), K1 = 0.5 * rho * st.v1 * st.v1, K2 = 0.5 * rho * r.v2 * r.v2, U2 = rho * G * st.dy, P1 = r.P1 - ATM, P2 = r.P2 - ATM, E = P1 + K1;
-      var W = 360, H = 330, L = 60, B = 290, Tp = 24, top = T.niceMax(Math.max(E, K2 + U2) * 1.1) / 1000, sy = function(v){ return B - v / 1000 / top * (B - Tp); };
-      var out = '<svg class="phys-svg bt-plot ft-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Energy per unit volume at points 1 and 2. At 1: gauge pressure ' + F(P1 / 1000, 1) + ' kPa plus ½ρv² ' + F(K1 / 1000, 2) + ' kPa. At 2: gauge pressure ' + F(P2 / 1000, 1) + ' kPa, ½ρv² ' + F(K2 / 1000, 2) + ' kPa, ρgy ' + F(U2 / 1000, 1) + ' kPa. Both add to ' + F(E / 1000, 1) + ' kPa.">';
-      var step = T.niceStep(top, 5);
-      for(var v = 0; v <= top + 1e-9; v += step){ var yy = sy(v * 1000); out += '<line class="grid" x1="' + L + '" x2="' + (W - 12) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '"/><text class="tick" x="' + (L - 7) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end">' + F(v, step < 1 ? 1 : 0) + '</text>'; }
-      out += '<line class="axis" x1="' + L + '" x2="' + (W - 12) + '" y1="' + B + '" y2="' + B + '"/><line class="axis" x1="' + L + '" x2="' + L + '" y1="' + Tp + '" y2="' + B + '"/>';
-      function seg(x, from, to, cls, lab){ if(Math.abs(to - from) < 1) return ''; var y1 = sy(Math.max(from, to)), y2 = sy(Math.min(from, to)); return '<rect class="ft-bar ' + cls + '" x="' + x + '" y="' + y1.toFixed(1) + '" width="70" height="' + Math.max(0.5, y2 - y1).toFixed(1) + '"' + '/>' + (y2 - y1 > 16 ? '<text class="ft-bar-t" x="' + (x + 35) + '" y="' + ((y1 + y2) / 2 + 5).toFixed(1) + '" text-anchor="middle">' + lab + '</text>' : ''); }
-      var xA = 100, xB = 230;
-      out += seg(xA, 0, K1, 'k', '½ρv²') + seg(xA, K1, K1 + P1, 'p', 'P gauge') + seg(xB, 0, U2, 'u', 'ρgy') + seg(xB, U2, U2 + K2, 'k', '½ρv²') + (P2 >= 0 ? seg(xB, U2 + K2, U2 + K2 + P2, 'p', 'P gauge') : '<rect x="' + xB + '" y="' + sy(U2 + K2).toFixed(1) + '" width="70" height="' + (sy(E) - sy(U2 + K2)).toFixed(1) + '" fill="var(--white)" fill-opacity=".55" stroke="var(--phys-s1)" stroke-dasharray="4 3"/>');
-      out += '<line class="ft-eqline" x1="' + (xA - 12) + '" x2="' + (xB + 82) + '" y1="' + sy(E).toFixed(1) + '" y2="' + sy(E).toFixed(1) + '"/>';
-      out += '<text class="lbl" x="' + (xA + 35) + '" y="' + (B + 20) + '" text-anchor="middle">Point 1</text><text class="lbl" x="' + (xB + 35) + '" y="' + (B + 20) + '" text-anchor="middle">Point 2</text>';
-      out += '<text class="lbl" transform="translate(15 ' + ((Tp + B) / 2) + ') rotate(-90)" text-anchor="middle">Energy per volume (kPa)</text>';
-      out += '<text class="tick" x="' + (xB + 84) + '" y="' + (sy(E) - 6).toFixed(1) + '" text-anchor="end">same total</text>';
-      return out + '</svg>';
+    function drawnVs(){ return Math.min((W - G.xb - 40) / 19, 22); }
+    function placeControls(){
+      if(!kit || !G) return;
+      if(st.tab === 'buoy'){
+        if(H_.hook) H_.hook.el.hidden = !st.buoy.hung;
+        if(H_.hand){ H_.hand.el.hidden = st.buoy.hung; }
+      }
+      Object.keys(H_).forEach(function(k){ if(H_[k] && H_[k].place && !H_[k].el.hidden) H_[k].place(); });
+      picks.hidden = st.tab === 'flow';
+      picks.querySelector('[data-k="obj"]').hidden = st.tab !== 'buoy';
     }
 
-    function readouts(){
-      var o = obj(), rf = rhoF(), rows = [], pills = [], head = '', body = '';
-      if(st.scene === 'float'){
-        var y = sim ? sim.state.y : -0.1, f = FT.forces(o, rf, y, TK.depth), e = floatEnd(), still = sim && sim.state.still, V = FT.volume(o), m = FT.mass(o), fbMax = rf * V * G;
-        var frac = FT.submerged(o, Math.max(0, y)) / V;
-        pills = [{ k: 'Under', html: F(frac * 100, 0) + '%', tone: 'readout' }, { k: 'F_b', html: F(f.Fb, 2) + ' N', tone: 'readout' }];
-        if(still || y >= 0 && loop == null) pills.push({ html: e.state === 'floats' ? 'Floats' : e.state === 'sinks' ? 'Sinks' : 'Hovers', tone: e.state === 'sinks' ? 'warn' : 'good' });
-        var cmp = o.rho + ' kg/m³ against ' + rf + ' kg/m³';
-        if(y < 0 && !loop){ head = 'Will the ' + o.name.toLowerCase() + ' float in ' + fname() + '? Drop it in.'; body = '<p>Compare densities: ' + cmp + '. Then watch the buoyant force grow as it goes under.</p>'; }
-        else if(e.state === 'floats'){ head = o.name + ' floats with ' + F(e.frac * 100, 0) + '% under.'; body = '<p>It stops when the buoyant force equals its weight. The buoyant force is the weight of the fluid it pushes aside, so ρ<sub>fluid</sub>·V<sub>under</sub>·g = ρ<sub>object</sub>·V·g and V<sub>under</sub>/V = ρ<sub>object</sub>/ρ<sub>fluid</sub> = ' + o.rho + '/' + rf + ' = ' + F(e.frac, 3) + '.</p><p>Push it under and let go: fully under, F<sub>b</sub> = ' + F(fbMax, 2) + ' N is more than its ' + F(m * G, 2) + ' N weight, so the net force is up until it floats again.</p>'; }
-        else if(e.state === 'sinks'){ head = o.name + ' sinks: even fully under, F<sub>b</sub> < F<sub>g</sub>.'; body = '<p>Its density is greater than the fluid\'s (' + cmp + '). Fully under, the fluid it displaces weighs ' + F(fbMax, 2) + ' N, less than its ' + F(m * G, 2) + ' N weight. On the bottom the floor supplies the rest: F<sub>N</sub> = F<sub>g</sub> − F<sub>b</sub> = ' + F(m * G - fbMax, 2) + ' N.</p><p>The buoyant force does not depend on the object\'s density, only on the fluid\'s density and the volume pushed aside.</p>'; }
-        else { head = 'The hollow ball hovers: F<sub>b</sub> = F<sub>g</sub> once it is fully under.'; body = '<p>Its average density (shell plus air) equals the fluid\'s: ' + cmp + '. Fully under, the displaced fluid weighs exactly what the ball weighs, so the net force is zero at any depth. It drifts to a stop where the fluid\'s drag halts it. In salt water the same ball floats; in oil it sinks.</p>'; }
-        if(!still && y >= 0 && loop) head = 'Going in: F<sub>b</sub> = ' + F(f.Fb, 2) + ' N, F<sub>g</sub> = ' + F(f.Fg, 2) + ' N.';
-        rows = [['Object', o.name], ['Volume V', fm(V) + ' m³'], ['Density ρ<sub>object</sub>', o.rho + ' kg/m³'], ['Mass m', fm(m) + ' kg'], ['Weight F<sub>g</sub> = mg', F(m * G, 2) + ' N'], ['Fluid', FT.FLUIDS[st.fluid].name + ', ' + rf + ' kg/m³'], ['F<sub>b</sub> if fully under = ρ<sub>fluid</sub>Vg', F(fbMax, 2) + ' N'], ['Under the surface now', F(frac * 100, 1) + '%'], ['F<sub>b</sub> now', F(f.Fb, 2) + ' N']];
-        if(e.state === 'floats') rows.push(['Fraction under at rest = ρ<sub>object</sub>/ρ<sub>fluid</sub>', F(e.frac, 3)]);
-      } else if(st.scene === 'scale'){
-        var r = FT.scale(o, rf, st.hook);
-        pills = [{ k: 'Scale', html: F(r.reading, 2) + ' N', tone: 'readout' }, { k: 'F_b', html: F(r.Fb, 2) + ' N', tone: 'readout' }];
-        if(r.slack){ head = 'The string is slack: the ' + o.name.toLowerCase() + ' floats, so the scale reads 0.'; body = '<p>Less dense than ' + fname() + ', it needs only ' + F(r.frac * 100, 0) + '% under to make F<sub>b</sub> = F<sub>g</sub>. Lower the hook more and the string just goes slack.</p>'; }
-        else if(r.frac <= 0){ head = 'In air the scale reads its weight: ' + F(r.Fg, 2) + ' N.'; body = '<p>The scale pulls up with F<sub>T</sub> = F<sub>g</sub> = mg. Lower it into ' + fname() + ' and watch the reading drop.</p>'; }
-        else if(r.frac < 0.999){ head = 'Partly under: the scale reads ' + F(r.Fg, 2) + ' − ' + F(r.Fb, 2) + ' = ' + F(r.reading, 2) + ' N.'; body = '<p>At rest, F<sub>T</sub> + F<sub>b</sub> = F<sub>g</sub>. F<sub>b</sub> = ρ<sub>fluid</sub>V<sub>under</sub>g grows as more of it goes under, so the reading falls.</p>'; }
-        else { head = 'Fully under, the reading stays at ' + F(r.reading, 2) + ' N however deep.'; body = '<p>The displaced volume cannot grow any more, so F<sub>b</sub> = ρ<sub>fluid</sub>Vg = ' + F(r.Fb, 2) + ' N is the same at every depth: the pressure is larger deeper down, but larger on the top AND the bottom by the same amount. The scale reads F<sub>g</sub> − F<sub>b</sub> (the "apparent weight"); its mass has not changed.</p>'; }
-        rows = [['Object', o.name + ', ' + fm(FT.mass(o)) + ' kg'], ['Weight F<sub>g</sub>', F(r.Fg, 2) + ' N'], ['Under the surface', F(r.frac * 100, 1) + '%'], ['Buoyant force F<sub>b</sub>', F(r.Fb, 2) + ' N'], ['Scale reading F<sub>g</sub> − F<sub>b</sub>', F(r.reading, 2) + ' N']];
-      } else if(st.scene === 'pressure'){
-        var P = FT.pressure(st.probe, rf);
-        pills = [{ k: 'Gauge', html: F(P.gauge / 1000, 1) + ' kPa', tone: 'readout' }, { k: 'Absolute', html: F(P.abs / 1000, 1) + ' kPa', tone: 'readout' }];
-        head = 'At ' + F(st.probe, 1) + ' m: gauge ' + F(P.gauge / 1000, 1) + ' kPa, absolute ' + F(P.abs / 1000, 1) + ' kPa.';
-        body = '<p>P = P<sub>atm</sub> + ρgh. The gauge pressure is the part from the fluid above the probe, ρgh = ' + rf + ' × 9.8 × ' + F(st.probe, 1) + ' = ' + fm(P.gauge) + ' Pa; the absolute pressure adds the air pushing on the surface.</p><p>Pressure pushes equally in every direction at one depth, and depends only on depth and the fluid\'s density, not on the tank\'s shape. In water it goes up by about 1 atmosphere every 10 m; oil, being less dense, needs about 12.8 m.</p>';
-        rows = [['Fluid', FT.FLUIDS[st.fluid].name + ', ρ = ' + rf + ' kg/m³'], ['Depth h', F(st.probe, 1) + ' m'], ['Gauge pressure ρgh', fm(P.gauge) + ' Pa'], ['Atmospheric P<sub>atm</sub>', '1.0 × 10⁵ Pa'], ['Absolute P<sub>atm</sub> + ρgh', fm(P.abs) + ' Pa']];
-      } else if(st.scene === 'pipe'){
-        var pr = pipeRes(), ratio = pr.v2 / st.v1, low = pr.P2 < 10000;
-        pills = [{ k: 'v₂', html: F(pr.v2, 2) + ' m/s', tone: 'readout' }, { k: 'P₂', html: F(pr.P2 / 1000, 1) + ' kPa', tone: low ? 'bad' : 'readout' }];
-        head = 'Narrow end: ' + F(ratio, 2) + '× faster, pressure ' + F((pr.P1 - pr.P2) / 1000, 1) + ' kPa ' + (pr.P2 <= pr.P1 ? 'lower' : 'higher') + '.';
-        body = '<p><b>Continuity:</b> the pipe runs full and the fluid is incompressible, so the same volume passes every point each second: A₁v₁ = A₂v₂, so v₂ = v₁(d₁/d₂)² = ' + F(st.v1, 1) + ' × (' + F(st.d1, 1) + '/' + F(st.d2, 1) + ')² = ' + F(pr.v2, 2) + ' m/s. Watch the dots speed up.</p>' +
-          '<p><b>Bernoulli:</b> along the flow P + ½ρv² + ρgy is constant (energy per unit volume). Speeding up and rising both cost pressure: P₂ = P₁ + ½ρ(v₁² − v₂²) + ρg(y₁ − y₂) = ' + F(pr.P2 / 1000, 1) + ' kPa. The bars add to the same total at both points.</p>' + (low ? '<p>The pressure here is so low that a real liquid would start to boil (cavitate); the ideal model stops being a good one.</p>' : '');
-        rows = [['Fluid', FT.FLUIDS[st.fluid].name + ', ρ = ' + rf + ' kg/m³'], ['A₁ (d₁ = ' + F(st.d1, 1) + ' cm)', fm(pr.A1) + ' m²'], ['A₂ (d₂ = ' + F(st.d2, 1) + ' cm)', fm(pr.A2) + ' m²'], ['Flow rate Q = A₁v₁', fm(pr.Q) + ' m³/s'], ['v₁, v₂', F(st.v1, 2) + ' m/s, ' + F(pr.v2, 2) + ' m/s'], ['Rise y₂ − y₁', F(st.dy, 1) + ' m'], ['P₁, P₂ (absolute)', F(pr.P1 / 1000, 1) + ' kPa, ' + F(pr.P2 / 1000, 1) + ' kPa']];
+    /* ---------------------------------------------------------------- letting go: the fall, the bob, the rest */
+    function floorDepth(){ return TANK.H0 + FT.volume(obj()) / AREA; }
+    function startSim(y0){
+      stopSim();
+      var o = obj();
+      sim = FT.sim(o, rhoF(), floorDepth(), y0);
+      if(red()){ sim.end(); settle(); fadeBox(); paint(); return; }
+      tPrev = now(); kick();
+    }
+    function stopSim(){ if(sim && !sim.state.still) sim.state.still = true; }
+    function settle(){
+      var s = sim.state; st.buoy.y = s.y; sim = null;
+      paint();
+      var b = buoyState(), o = obj(), set = FT.settle(o, rhoF()).state;
+      var tk = set === 'floats' ? 'It floats once it has pushed aside its own weight of ' + (st.buoy.fl === 'water' ? 'water' : 'liquid') + '.' : set === 'sinks' ? 'It sinks: even all the way under, the liquid it pushes aside weighs less than it does.' : 'It hovers: all the way under, it pushes aside exactly its own weight.';
+      if(kit) cause.take(tk); say(tk + ' ' + b.pct + ' percent under.');
+    }
+    function kick(){ if(!raf) raf = requestAnimationFrame(loop); }
+    function loop(){
+      raf = 0;
+      if(!G || st.mode !== 'explore' || box.closest('[hidden]')) return;
+      var t = now(), dt = Math.min(0.05, (t - tPrev) / 1000); tPrev = t;
+      var busy = false;
+      if(st.tab === 'buoy' && sim){ sim.step(dt); if(sim.state.still){ sim.end(); settle(); } else { busy = true; paint(); } }
+      if(st.tab === 'flow' && !red()){ paintDye(dt); busy = true; }
+      if(busy) raf = requestAnimationFrame(loop);
+    }
+    goB.addEventListener('click', function(){
+      hideCue(true); cause.take(null); tourDid('go');
+      if(st.buoy.hung){
+        var s = buoyState(); st.buoy.hung = false; hand = null;
+        if(s.slack){ st.buoy.y = s.y; sim = null; paint(); settleSay(); }
+        else startSim(s.y);
       } else {
-        var hr = FT.hole(st.H, st.yh);
-        pills = [{ k: 'v', html: F(hr.v, 2) + ' m/s', tone: 'readout' }, { k: 'Lands', html: F(hr.range, 2) + ' m', tone: 'readout' }];
-        if(hr.h <= 0.005){ head = 'The hole is above the water: nothing comes out.'; body = '<p>Raise the water level above the hole.</p>'; }
-        else { head = 'The jet leaves at ' + F(hr.v, 2) + ' m/s, as fast as a drop falling ' + F(hr.h, 2) + ' m.'; body = '<p>The surface and the jet are both at atmospheric pressure, and the wide surface barely moves, so Bernoulli between them leaves ρgh = ½ρv²: v = √(2gh) = √(2 × 9.8 × ' + F(hr.h, 2) + ') = ' + F(hr.v, 2) + ' m/s. The density cancels: oil and salt water leave at the same speed.</p><p>Then it is a projectile: it falls ' + F(st.yh, 2) + ' m in t = √(2y/g) = ' + F(hr.t, 3) + ' s and lands ' + F(hr.range, 2) + ' m away. Four times the depth only doubles the speed.</p>'; }
-        rows = [['Water level H', F(st.H, 2) + ' m'], ['Hole height', F(st.yh, 2) + ' m'], ['Depth of hole h', F(hr.h, 2) + ' m'], ['Exit speed √(2gh)', F(hr.v, 2) + ' m/s'], ['Fall time √(2y/g)', F(hr.t, 3) + ' s'], ['Range v·t', F(hr.range, 2) + ' m']];
+        stopSim(); sim = null;
+        // hang it back where it is: the hook comes down to the object's top (taut), or rests on a floating one
+        var s2 = buoyState(), rg = hookRange(); st.buoy.hook = clamp(Math.round((s2.zb + s2.h + TANK.s) * 1000) / 1000, rg[0], rg[1]); st.buoy.hung = true;
+        paint();
       }
-      return { pills: pills, head: head, body: body, rows: rows };
+      goB.textContent = st.buoy.hung ? 'Let go' : 'Hang it on the scale';
+      sayState();
+    });
+    function settleSay(){ var set = FT.settle(obj(), rhoF()).state; if(set === 'floats' && kit) cause.take('It floats once it has pushed aside its own weight of ' + (st.buoy.fl === 'water' ? 'water' : 'liquid') + '.'); }
+    function sayState(){ var s = buoyState(); say(s.pct + ' percent under. Weight ' + N2(s.Fg2) + ' newtons, buoyant force ' + N2(s.Fb2) + ' newtons' + (st.buoy.hung ? (s.slack ? ', string slack: it floats.' : ', scale ' + N2(s.T2) + ' newtons.') : '.')); }
+    function fadeBox(){ box.classList.remove('is-fade'); void box.offsetWidth; box.classList.add('is-fade'); }
+    function pickChange(){
+      hideCue(true); cause.take(null); tourDid('pick');
+      var tab = st.tab, fl = selFl.value;
+      if(tab === 'buoy'){ st.buoy.obj = selObj.value; st.buoy.fl = fl; stopSim(); sim = null; hand = null;
+        if(!st.buoy.hung) startSim(-0.04); }
+      else st.press.fl = fl;
+      fadeBox(); built = ''; mcache = {}; layout();
     }
-    var lastHead = '';
-    function draw(){
-      drawScene(); plotPanel();
-      if(objSel && objSel.value() !== st.obj) objSel.set(st.obj);
-      if(st.scene === 'hole' && st.yh > st.H - 0.05 && sl.yh){ /* allowed: a hole above the water gives no jet */ }
-      var r = readouts();
-      T.explain(host.querySelector('.ft-say') || $('.ft-say'), r.head, r.body);
-      var nums = $('.ft-nums');
-      if(nums) nums.innerHTML = '<table class="ls-tbl"><caption class="sr-only">The numbers</caption><tbody>' + r.rows.map(function(x){ return '<tr><th scope="row">' + x[0] + '</th><td class="r">' + x[1] + '</td></tr>'; }).join('') + '</tbody></table>';
-      if(LS){ LS.pills(r.pills.map(function(p){ return { k: p.k ? p.k.replace(/_([a-z])/, '<sub>$1</sub>') : p.k, html: p.html, tone: p.tone }; }), 'left', 'explore'); LS.caption(r.head, 'explore'); }
-      if(r.head !== lastHead){ lastHead = r.head; say(r.head.replace(/<[^>]+>/g, '')); }
-    }
-    sl.P1.el.querySelector('output').textContent = F(st.P1 / 1000, 0) + ' kPa';
-    var P1in = sl.P1.input;
-    function P1show(){ var o = sl.P1.el.querySelector('output'); o.textContent = F(+P1in.value / 1000, 0) + ' kPa'; P1in.setAttribute('aria-valuetext', o.textContent); }
-    P1in.addEventListener('input', P1show); sl.P1.el.querySelectorAll('.bt-step').forEach(function(b){ b.addEventListener('click', P1show); }); P1show();
+    selObj.addEventListener('change', pickChange); selFl.addEventListener('change', pickChange);
+    again.addEventListener('click', function(){ hideCue(true); stopSim(); sim = null; hand = null; cause.take(null); st[st.tab] = Object.assign({}, DEF[st.tab]); syncPicks(); goB.textContent = 'Let go'; fadeBox(); built = ''; layout(); });
+    function syncPicks(){ selObj.value = st.buoy.obj; selFl.value = st.tab === 'press' ? st.press.fl : st.buoy.fl; }
 
-    /* Tool Studio: the tank and the graph on the stage; scene, fluid and the
-       scene's controls in the dock; the reasoning in Explanation; numbers in Details. */
-    function studio(pane, s){
-      LS = s;
-      T.studioPane(pane, s, { stage: [view], dock: [dock], why: [host.querySelector('.ft-say')], details: [] });
-      s.detailsTitle('Numbers');
-      draw();
-      // Aim at the object on the stage (always on screen); the Drop button can sit below the fold on a phone.
-      if(s.mode() === 'explore') s.hint({ target: s.root.querySelector('.ft-o') ? '.ft-o' : '.ft-drop', text: 'Drag it into the fluid' });
+    /* ---------------------------------------------------------------- the cause line, from what is drawn */
+    var causeQ = '';
+    function paintCause(){
+      if(!kit || cause.el.classList.contains('is-take')) return;
+      var parts, pre = '', nm = (window.innerWidth || 1000) < 640;
+      if(st.tab === 'buoy'){
+        var s = buoyState(), fg = 'F_g ' + N2(s.Fg2) + ' N', fb = 'F_b ' + N2(s.Fb2) + ' N';
+        var under = s.pct >= 100 ? 'all under' : s.pct <= 0 ? 'in the air' : s.pct + '% under';
+        if(st.buoy.hung){
+          if(s.slack) parts = [{ t: under, role: 'fb' }, { t: fb + ' = ' + fg, role: 'eq' }, { t: nm ? 'string slack: floats' : 'string slack: it floats', role: 'res' }];
+          else if(s.pct <= 0) parts = [{ t: 'in the air: F_b 0 N', role: 'fb' }, { t: 'scale reads ' + N2(s.T2) + ' N', role: 'sc' }];
+          else parts = [{ t: under + ': ' + fb, role: 'fb' }, { t: (nm ? '' : 'scale ') + N2(s.Fg2) + ' − ' + N2(s.Fb2) + ' = ' + N2(s.T2) + ' N', role: 'sc' }];
+        } else if(s.held){
+          parts = [{ t: under + ': ' + fb, role: 'fb' }, { t: Math.abs(s.H2) < 0.005 ? 'balances ' + fg : (s.H2 > 0 ? 'hand holds up ' : 'hand pushes down ') + N2(Math.abs(s.H2)) + ' N', role: 'hand' }];
+        } else if(s.moving){
+          var up = s.Fb > FT.mass(obj()) * GR;
+          pre = 'Moving:'; parts = [{ t: up ? 'F_b more than F_g' : 'F_g more than F_b', role: up ? 'fb' : 'fg' }, { t: up ? 'rises' : 'sinks', role: 'res' }];
+        } else if(s.onFloor){
+          parts = [{ t: 'all under: ' + fb, role: 'fb' }, { t: 'less than ' + fg, role: 'fg' }, { t: 'floor pushes ' + N2(s.N2) + ' N', role: 'res' }];
+        } else parts = [{ t: under + ': ' + fb, role: 'fb' }, { t: '= ' + fg, role: 'fg' }, { t: s.pct >= 100 ? 'hovers' : 'floats', role: 'res' }];
+      } else if(st.tab === 'press'){
+        var p = pressState();
+        parts = [{ t: M.fixed(p.d, 2) + ' m deep', role: 'depth' }, { t: 'ρgh ' + M.fixed(p.gauge, 1) + ' kPa', role: 'p' }, { t: (nm ? 'total ' : 'with the air ') + M.fixed(p.abs, 1) + ' kPa', role: 'res' }];
+      } else {
+        var f = flowState();
+        parts = [{ t: 'area ' + f.share + '% of the wide part', role: 'depth' }, { t: 'speed ' + N2(f.v1) + ' → ' + N2(f.v2) + ' m/s', role: 'v' }, { t: 'pressure ' + PIPE.P1 + ' → ' + M.fixed(f.P2, 1) + ' kPa', role: 'p' }];
+        if(nm){ parts[0].t = 'area ' + f.share + '%'; parts[2].t = M.fixed(f.P2, 1) + ' kPa'; }
+      }
+      var q2 = st.tab + '|' + pre + '|' + parts.map(function(x){ return x.t; }).join('|');
+      if(q2 === causeQ) return; causeQ = q2;
+      cause.set(parts.map(function(x){ return { t: x.t, role: x.role, join: x.join, say: x.t.replace(/F_g/g, 'F g').replace(/F_b/g, 'F b') }; }), pre);
+      subsCause();
     }
-    setScene(st.scene);
+    /* F_g and F_b in the cause line's pills: real subscripts */
+    function subsCause(){ cause.el.querySelectorAll('.tk2-cz').forEach(function(e){ if(/F_[gb]/.test(e.innerHTML)) e.innerHTML = e.innerHTML.replace(/F_([gb])/g, 'F<sub>$1</sub>'); }); }
+
+    /* ---------------------------------------------------------------- "?" */
+    var ref = document.createElement('div'); ref.className = 'ls-sec ft2-ref';
+    ref.innerHTML = '<p><button type="button" class="tk2-btn" data-how>Show me how</button></p>' +
+      '<h3 class="ls-title-l">How this picture is drawn</h3><ul class="ft2-list">' +
+      '<li>Buoyancy: the buoyant force is the weight of the liquid pushed aside, F<sub>b</sub> = ρ<sub>liquid</sub>V<sub>under</sub>g, with g = 9.8 m/s². The tank is ' + Math.round(TANK.w * 100) + ' cm by ' + Math.round(TANK.d * 100) + ' cm inside, so the water rises by the volume under the surface ÷ ' + M.fixed(AREA, 2) + ' m²; the shaded band is that volume.</li>' +
+      '<li>On the spring scale the object is at rest, so scale + F<sub>b</sub> = F<sub>g</sub>: the scale reads F<sub>g</sub> − F<sub>b</sub>. A light object’s string goes slack where F<sub>b</sub> = F<sub>g</sub>: it floats on its own. Forces are shown to 0.01 N and every sum uses the numbers shown.</li>' +
+      '<li>Let go: the object falls, bobs and comes to rest (the water slows it; how fast it settles is not to scale). Then drag the object to hold it with your hand: held under, your hand pushes down with F<sub>b</sub> − F<sub>g</sub>.</li>' +
+      '<li>Densities: wood block 500, ice 917, aluminum 2700 kg/m³, hollow ball 1000 kg/m³ overall; water 1000, light oil 800, salt water 1025 kg/m³.</li>' +
+      '<li>Pressure: the gauge reads ρgh, the pressure above the air’s; the total (absolute) pressure adds the air’s 100 kPa. The tap keeps the tank full, so the surface does not drop. Water leaves a small hole h below the surface at v = √(2gh) (½ρv² = ρgh); its speed does not depend on the liquid’s density.</li>' +
+      '<li>Flow: an ideal liquid in a full pipe: the same volume passes each section every second, A₁v₁ = A₂v₂, so v₂ = v₁(d₁/d₂)². Bernoulli: P₁ + ½ρv₁² = P₂ + ½ρv₂² for a level pipe, so faster water is at lower pressure. A pipe that rises (ρgy) is in Test yourself. The dye moves 100 times slower than the water so it can be followed.</li></ul>' +
+      '<h3 class="ls-title-l">Keys</h3><p class="bt-small">The hook, the object, the probe and the hole: up and down arrows (Shift: bigger steps). The pipe’s wall: up and down widen and squeeze it. Each knob is a slider for a screen reader.</p>' +
+      (data.howItWorks ? '<h3 class="ls-title-l">' + esc(data.howItWorksTitle || 'How it works') + '</h3><div class="ft2-howit">' + data.howItWorks + '</div>' : '');
+    ref.addEventListener('click', function(e){ if(!e.target.closest('[data-how]')) return; if(LS) LS.close(); setTimeout(function(){ startTour(true); }, 60); });
+
+    /* ---------------------------------------------------------------- the cue and the tour */
+    var cues = {}, tours = {};
+    function hideCue(used){ if(cue && cue.active()) cue.hide(used); }
+    var tourDid = function(id){ if(tour) tour.did(id); };
+    if(kit){
+      var SIDES = { buoy: ['left', 'left'], press: ['left', 'below'], flow: ['below', 'below'] }, cueAt = function(k, side){ return function(){
+          var h2 = H_[k === 'buoy' ? 'hook' : k === 'press' ? 'probe' : 'd2']; if(!h2 || !G || h2.el.hidden) return [0, 0];
+          var r = h2.knob.getBoundingClientRect(), b = svg.getBoundingClientRect(), s = b.width / G.W;
+          if(side === 'below') return [(r.left + r.width / 2 - b.left) / s, (r.bottom - b.top) / s + 4];
+          return [(r.left - b.left) / s - 6, (r.top + r.height / 2 - b.top) / s];
+        }; };
+      ['buoy', 'press', 'flow'].forEach(function(k){
+        var dk = K.cue(layer, { key: 'apphys-ft-' + k, text: CUE[k], side: SIDES[k][0], at: cueAt(k, SIDES[k][0]) }),
+          ph = SIDES[k][1] === SIDES[k][0] ? dk : K.cue(layer, { key: 'apphys-ft-' + k, text: CUE[k], side: SIDES[k][1], at: cueAt(k, SIDES[k][1]) });
+        cues[k] = { show: function(){ return (phone() ? ph : dk).show(); }, hide: function(u){ if(dk.active()) dk.hide(u); if(ph.active()) ph.hide(u); }, place: function(){ (dk.active() ? dk : ph).place(); }, active: function(){ return dk.active() || ph.active(); } };
+      });
+      cue = { show: function(){ return cues[st.tab].show(); }, hide: function(u){ Object.keys(cues).forEach(function(k){ if(cues[k].active()) cues[k].hide(u && k === st.tab); }); }, place: function(){ cues[st.tab].place(); }, active: function(){ return cues[st.tab].active(); } };
+      var kr = function(sel){ var e = layer.el.querySelector(sel) || box.querySelector(sel) || stage.querySelector(sel); return e ? e.getBoundingClientRect() : box.getBoundingClientRect(); };
+      tours.buoy = K.tour({ key: 'apphys-ft-buoy', label: 'Show me how', steps: [
+        { id: 'hook', text: 'Drag the hook down: the deeper the block, the more water it pushes aside and the less the scale reads.', target: function(){ return kr('.tk2-handle:not([hidden]):not(.is-quiet) .tk2-knob'); } },
+        { id: 'go', text: 'Let go: it floats where it has pushed aside its own weight of water.', target: function(){ return goB.getBoundingClientRect(); } },
+        { id: 'pick', text: 'Try another object or liquid.', target: function(){ return picks.getBoundingClientRect(); } }] });
+      tours.press = K.tour({ key: 'apphys-ft-press', label: 'Show me how', steps: [
+        { id: 'probe', text: 'Drag the probe down: the gauge climbs by ρgh.', target: function(){ return kr('.tk2-handle:not(.is-quiet) .tk2-knob'); } },
+        { id: 'hole', text: 'Move the hole: the deeper it is, the faster the water leaves.', target: function(){ return kr('.tk2-handle.is-quiet .tk2-knob'); } }] });
+      tours.flow = K.tour({ key: 'apphys-ft-flow', label: 'Show me how', steps: [
+        { id: 'pipe', text: 'Drag the narrow part’s wall: a smaller pipe makes the water faster.', target: function(){ return kr('.tk2-handle:not(.is-quiet) .tk2-knob'); } },
+        { id: 'v1', text: 'Watch the gauges: where the water is faster, its pressure is lower.', target: function(){ return kr('.tk2-handle.is-quiet .tk2-knob'); } }] });
+      tour = { start: function(f){ return tours[st.tab].start(f); }, stop: function(){ Object.keys(tours).forEach(function(k){ tours[k].stop(); }); }, active: function(){ return Object.keys(tours).some(function(k){ return tours[k].active(); }); }, did: function(id){ tours[st.tab].did(id); } };
+    }
+    function startTour(force){ if(!tour) return; if(cue) cue.hide(false); tour.start(force); }
+
+    /* ---------------------------------------------------------------- layout */
+    function availH(){
+      var r = box.getBoundingClientRect(), sc = document.scrollingElement || document.documentElement, y0 = r.top + sc.scrollTop;
+      return (window.innerHeight || 800) - Math.min(y0, 230) - lines.getBoundingClientRect().height - 26;
+    }
+    function layout(){
+      if(!box.isConnected || box.closest('[hidden]')) return;
+      var r = box.getBoundingClientRect(); if(!r.width) return;
+      W = Math.max(280, Math.round(r.width));
+      var vw = window.innerWidth || W, ph = vw < 600 || W < 420, fitH = vw < 1000;
+      if(fitH){ H = Math.round(clamp(availH(), ph ? 400 : 420, ph ? 560 : 640)); box.style.height = H + 'px'; }
+      else { box.style.height = ''; r = box.getBoundingClientRect(); H = Math.max(420, Math.round(r.height)); }
+      var sig = st.tab + ':' + W + 'x' + H;
+      goB.hidden = st.tab !== 'buoy';
+      stage.classList.toggle('is-still', red());
+      if(sig === built){ paint(); if(cue && cue.active()) cue.place(); return; }
+      built = sig; G = geo(); mcache = {};
+      build(); makeControls(); paint();
+      if(cue && cue.active()) cue.place();
+      if(st.tab === 'flow') kick();
+    }
+    var ro = null, rt = null;
+    if(window.ResizeObserver){ ro = new ResizeObserver(function(){ clearTimeout(rt); rt = setTimeout(layout, 40); }); ro.observe(box); }
+    else window.addEventListener('resize', layout);
+
+    function setTab(v, user){
+      if(cue) cue.hide(false); if(tour) tour.stop();
+      if(st.tab === 'buoy' && sim){ sim.end(); st.buoy.y = sim.state.y; sim = null; }
+      hand = null; cause.take(null);
+      st.tab = v; built = ''; causeQ = '';
+      stage.setAttribute('data-tab', v);
+      if(head) head.purpose(PURPOSE[v]);
+      if(tabs && tabs.value() !== v) tabs.value(v);
+      syncPicks(); fadeBox(); layout();
+      if(user) T.event('apphys-tool-drive', { tool: 'fluids-tank', drive: v });
+      setTimeout(function(){ if(cue && !(tour && tour.active())) cue.show(); }, 80);
+    }
+    function shown(m){
+      st.mode = m;
+      if(m !== 'explore'){ if(sim){ sim.end(); st.buoy.y = sim.state.y; sim = null; } hand = null; if(raf){ cancelAnimationFrame(raf); raf = 0; } if(tour) tour.stop(); if(cue) cue.hide(false); return; }
+      setTimeout(function(){ built = ''; layout(); if(cue && !(tour && tour.active())) cue.show(); }, 30);
+    }
+    stage.__ft = { st: st, geo: function(){ return G; }, buoy: buoyState, press: pressState, flow: flowState, drawn: function(){ return drawn; }, layout: layout, sim: function(){ return sim; },
+      set: function(o){ Object.assign(st[st.tab], o); if(o.obj || o.fl){ syncPicks(); built = ''; layout(); } else { makeControls(); paint(); } }, pipeR: function(x){ return rad(x); }, vAt: function(x){ return vAt(x); } };
+    stage.setAttribute('data-tab', 'buoy');
     return {
-      studio: studio,
-      pause: function(){ paused = true; stopLoop(); flowStop(); },
-      resume: function(){ paused = false; if(st.scene === 'pipe' || st.scene === 'hole') flowTick(); draw(); }
+      shown: shown,
+      kit2: function(pane, s){ LS = s; setTimeout(function(){ layout(); if(cue) cue.show(); }, 30);
+        return { stage: stage, ref: ref, about: [(function(){ var d = document.createElement('div'); d.className = 'bt-intro'; d.innerHTML = data.intro || ''; return d; })()] }; },
+      plain: function(){ host.appendChild(stage); host.appendChild(ref); setTimeout(layout, 30); }
     };
   }
 
