@@ -110,6 +110,10 @@ recomputes each key by hand), 300 draws a context, distinct problems / distinct 
   the beetles drawn are the generation shown by genotype; the key, the generation sign and the notebook's label give
   the model's numbers at that generation; "k of 10 islands lost an allele" is the lines ended by then; Mating's bars are
   the shares drawn.
+- Verified 2026-12-22: sweep 0 failures at all ten widths, light and dark (680 checks a width); perf while Watch it plays
+  (CPU × 4, other agents running) 390: median 16.7 ms, p95 33 ms; 1440: median 16.7 ms, p95 50 ms; apbio tests; content
+  check; `build-apbio --check`; `check-site`; `check-weight`; `check-legibility` on both pages; `check-tool-use` with a
+  local list (frame v2).
 - Test hooks: `window.__hd`.
 
 ## Weak spots (for the reviewer)

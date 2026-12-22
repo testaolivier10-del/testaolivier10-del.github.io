@@ -94,6 +94,10 @@ be redrawn as each kind of graph on the spot, and the cause line says what each 
   an old `#catalase-temperature` link, `#practice`). Agree probe: the points, bars and error bars drawn are exactly the
   rows plotted, each where its numbers put it on the scale drawn; the ticks in the table are the same rows; the cause
   line counts the points drawn and names the trend only once all are drawn; the pressed Draw as is the kind drawn.
+- Verified 2026-12-22: sweep 0 failures at all ten widths, light and dark (724 checks a width); perf (CPU × 4, other
+  agents running) 390 and 1440: median 16.7 ms, p95 16.8 ms; apbio tests (153, with `apbio-tools-lean3.test.mjs`); content
+  check; `build-apbio --check`; `check-site`; `check-weight`; `check-legibility` on both pages; `check-tool-use` with a
+  local list (frame v2).
 - Test hooks: `window.__gb`.
 
 ## Weak spots (for the reviewer)
