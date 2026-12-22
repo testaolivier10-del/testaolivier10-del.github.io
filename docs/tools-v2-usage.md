@@ -114,3 +114,8 @@ Batch 5 (owner said start, 2026-12-19): budget 6,000,000 agent tokens, stop line
 | 2026-12-20 | AP Calculus AB targeted recheck (area and volume) | 222,950 | 4,452,593 |
 
 Batch 5 ended 2026-12-20 at 4,452,593 counted (a further group would pass the 5.2M stop line). Built, reviewed, fixed, rechecked and integrated: AP Stats sampling lab and sampling distributions; APES cycles, earth and climate, population growth; AP Calc area and volume, motion lab. Done: 76 of 145 (69 live, 7 integrated on claude/tools-v2-all, waiting for the owner's OK to release).
+
+Batch 6 (owner said "do all that", 2026-12-21): budget 6,000,000 agent tokens, stop line 5,200,000. Groups: AP Bio (meiosis and nondisjunction, operons), APES (climate change, soil texture, dose and response); plus the owner-approved no-repeat guard in every course's shared drill and the Chem radius sync; a third group if it fits.
+
+| Date | Agent (task) | Tokens | Batch 6 total |
+|---|---|---|---|
