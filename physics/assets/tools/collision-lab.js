@@ -70,7 +70,7 @@
   var PURPOSE = { collide: 'Crash two gliders: what stays the same?', explode: 'Let a spring push two gliders apart.', impulse: 'Change the bumper: what stays the same?' };
   var CUE = { collide: 'Drag the arrow', explode: 'Drag to squeeze', impulse: 'Drag to make it stiffer' };
   var BUMP = [{ v: 0, k: 'velcro', label: 'Velcro', word: 'sticky' }, { v: 0.5, k: 'rubber', label: 'Rubber', word: 'rubber' }, { v: 1, k: 'spring', label: 'Spring', word: 'spring' }];
-  var LCART = 0.24, BM = 0.03, KB = 600, KX = 600;   // glider center spacing at touch (m), one bumper's length, bumper and explode spring stiffness (N/m)
+  var LCART = 0.24, BM = 0.03, KB = 1500, KX = 600, LB = 0.24;   // LB: the end stop's spring bumper at rest (m)   // glider center spacing at touch (m), one bumper's length, bumper and explode spring stiffness (N/m)
   var NS2 = 'http://www.w3.org/2000/svg';
   function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
   function r3(x){ return Math.round(x * 1000 + (x >= 0 ? 1e-9 : -1e-9)) / 1000; }
@@ -138,7 +138,7 @@
         r = C.run({ mode: 'explode', m1: x.mA, m2: x.mB, E: E, k: KX, L: LCART, xc: Lt * 0.5, t0: 0.25, T: 8 });
       } else {
         var im = st.impulse, xw = Lt - 0.06;   // the end stop's face: a huge mass, its center so its bumper's face is at xw
-        r = C.run({ m1: im.mA, m2: 1e7, v1: im.u, v2: 0, e: 1, k: im.k, L: LCART, x1: Lt * 0.3, x2: xw - BM + LCART / 2, T: 8 });
+        r = C.run({ m1: im.mA, m2: 1e7, v1: im.u, v2: 0, e: 1, k: im.k, L: LCART, x1: Lt * 0.3, x2: xw - LB + BM + LCART / 2, T: 8 });
       }
       // the run ends when a glider is about to leave the track, or 1.5 s after the last contact
       var lo = LCART / 2 + 0.01, hi = Lt - LCART / 2 - 0.01, Tend = isFinite(r.T1) && r.T1 > 0 ? r.T1 + 1.5 : 3, t;
@@ -291,8 +291,8 @@
           out.push({ s: 'K ' + P3(row[5]) + ' J', x: W - g.x0 - 8, y: row[0] - 17, anchor: 'end', cls: 'is-k', fixed: true });
           return;
         }
-        out.push({ s: row[4], x: g.x0 + 8, y: row[0] - 8, cls: 'is-row', fixed: true });
-        out.push({ s: 'p ' + sgn3(row[3]) + ' kg·m/s', x: g.x0 + 8, y: row[0] + 13, cls: 'is-ptot', fixed: true });
+        out.push({ s: row[4], x: g.x0 + 8, y: row[0] - 10, cls: 'is-row', fixed: true });
+        out.push({ s: 'p ' + sgn3(row[3]) + ' kg·m/s', x: g.x0 + 8, y: row[0] + 14, cls: 'is-ptot', fixed: true });
         out.push({ s: 'K ' + P3(row[5]) + ' J', x: W - g.x0 - 8, y: row[0] + 2, anchor: 'end', cls: 'is-k', fixed: true });
       });
       return out;
@@ -309,7 +309,7 @@
       var va = arrow(X(q.x1), g.ay, q.v1 * g.vs, 0, 'is-va', 3.4) + arrow(X(q.x2), g.ay, q.v2 * g.vs, 0, 'is-vb', 3.4);
       gV.innerHTML = va;
       drawn.t = t; drawn.q = q; drawn.r = r;
-      var av = boxesOf('.tk2-handle:not([hidden]) .tk2-knob, .tk2-handle:not([hidden]) .tk2-tag, .cl2-seg, .cl2-mb, .cl2-back');
+      var av = boxesOf('.tk2-handle:not([hidden]) .tk2-knob, .tk2-handle:not([hidden]) .tk2-tag, .cl2-seg, .cl2-mb, .cl2-back, .tk2-cue');
       var labs = ledLabels(av);
       var at0 = st.f < 1e-6;
       labs.push(
@@ -338,7 +338,7 @@
       var Xt = function(s){ return a.l + s / TMAX * pw; }, Yf = function(f){ return a.b - f / FMAX * ph; };
       out = '<rect class="cl2-card" x="' + n(g.x0) + '" y="' + n(a.t - 8) + '" width="' + n(W - 2 * g.x0) + '" height="' + n(ph + 28) + '" rx="10"/>' + out;
       var ticks = [];
-      for(var s = 0; s <= TMAX + 1e-9; s += tst){ out += '<line class="cl2-grid" x1="' + n(Xt(s)) + '" x2="' + n(Xt(s)) + '" y1="' + n(a.t) + '" y2="' + n(a.b) + '"/>'; if(s > 1e-9) ticks.push('<text class="cl2-tk" x="' + n(Xt(s)) + '" y="' + n(a.b + 14) + '" text-anchor="middle">' + M.fmt(s, 2) + '</text>'); }
+      for(var s = 0; s <= TMAX + 1e-9; s += tst){ out += '<line class="cl2-grid" x1="' + n(Xt(s)) + '" x2="' + n(Xt(s)) + '" y1="' + n(a.t) + '" y2="' + n(a.b) + '"/>'; if(s > 1e-9 && s < TMAX - 1e-9) ticks.push('<text class="cl2-tk" x="' + n(Xt(s)) + '" y="' + n(a.b + 14) + '" text-anchor="middle">' + M.fmt(s, 2) + '</text>'); }
       for(var f = 0; f <= FMAX + 1e-9; f += fst){ out += '<line class="cl2-grid" x1="' + n(a.l) + '" x2="' + n(a.r) + '" y1="' + n(Yf(f)) + '" y2="' + n(Yf(f)) + '"/>'; ticks.push('<text class="cl2-tk" x="' + n(a.l - 6) + '" y="' + n(Yf(f) + 4) + '" text-anchor="end">' + f + '</text>'); }
       out += ticks.join('');
       out += '<line class="cl2-axis" x1="' + n(a.l) + '" x2="' + n(a.r) + '" y1="' + n(a.b) + '" y2="' + n(a.b) + '"/><line class="cl2-axis" x1="' + n(a.l) + '" x2="' + n(a.l) + '" y1="' + n(a.t) + '" y2="' + n(a.b) + '"/>';
@@ -353,9 +353,9 @@
     function paintImpulse(r){
       var g = G, t = st.f * r.T, q = r.at(t), out = '';
       // the end stop with its bumper (a coil whose wire is thicker when stiffer)
-      var xw = X(trackLen() - 0.06), comp = q.comp, bl = Math.max(3, (BM * 2 - comp) * g.ppm), hgt = g.ph ? 22 : 28, y = g.ty - hgt;
+      var xw = X(trackLen() - 0.06), comp = q.comp, bl = Math.max(3, (LB - comp) * g.ppm), hgt = g.ph ? 22 : 28, y = g.ty - hgt;
       out += '<rect class="cl2-wallb" x="' + n(xw) + '" y="' + n(y - 30) + '" width="' + n(X(trackLen()) - xw + 6) + '" height="' + n(hgt + 30) + '" rx="3"/>';
-      var zz = 'M' + n(xw) + ' ' + n(y + hgt / 2), nturn = 8;
+      var zz = 'M' + n(xw) + ' ' + n(y + hgt / 2), nturn = 14;
       for(var k = 1; k <= nturn; k++) zz += 'L' + n(xw - bl * k / nturn) + ' ' + n(y + (k % 2 ? hgt * 0.2 : hgt * 0.8));
       out += '<path class="cl2-coil is-k" style="stroke-width:' + n(1.2 + 3.2 * Math.log(st.impulse.k / 50) / Math.log(40)) + 'px" d="' + zz + '"/><rect class="cl2-plate" x="' + n(xw - bl - 3) + '" y="' + n(y + 2) + '" width="3" height="' + n(hgt - 4) + '"/>';
       var kt = kTrack();
@@ -365,10 +365,10 @@
       gW.innerHTML = out;
       gV.innerHTML = arrow(X(q.x1), g.ay, q.v1 * g.vs, 0, 'is-va', 3.4);
       drawn.t = t; drawn.q = q; drawn.r = r;
-      var av = boxesOf('.tk2-handle:not([hidden]) .tk2-knob, .tk2-handle:not([hidden]) .tk2-tag, .cl2-mb, .cl2-back'), d = drawn.graph, L = ledger();
+      var av = boxesOf('.tk2-handle:not([hidden]) .tk2-knob, .tk2-handle:not([hidden]) .tk2-tag, .cl2-mb, .cl2-back, .tk2-cue'), d = drawn.graph, L = ledger();
       var J = r3(L.pA - L.pA2), peak = r.Fmax, dt = r.Tc;
       gL.innerHTML = labelsFit([
-        { s: 'force on the glider (N)', x: d.a.l + 6, y: d.a.t + 12, cls: 'is-ax', fixed: true },
+        { s: 'force on the glider, to the left (N)', x: d.a.l + 6, y: d.a.t + 12, cls: 'is-ax', fixed: true },
         { s: 'time (s)', x: d.a.r - 2, y: d.a.b + 16, anchor: 'end', cls: 'is-ax', fixed: true },
         { s: 'area ' + P3(J) + ' N·s', x: d.Xt(dt / 2), y: Math.max(d.a.t + 34, d.Yf(peak) - 8), anchor: d.Xt(dt / 2) < d.a.l + 60 ? 'start' : 'middle', cls: 'is-area', avoid: av },
         { s: 'peak ' + M.fixed(peak, 1) + ' N', x: d.Xt(dt / 2) + 12, y: d.Yf(peak) + 18, cls: 'is-peak', avoid: av },
@@ -506,7 +506,7 @@
         parts[2].t = 'B ' + sgn3(L.pB2) + ' = 0';
       } else {
         var J = r3(L.pA - L.pA2);
-        parts = [{ t: (nm ? '' : 'contact ') + M.fixed(r.Tc, 3) + ' s, peak ' + M.fixed(r.Fmax, 1) + ' N', role: 'ink' }, { t: 'area J ' + P3(J) + ' N·s', role: 'area' }, { t: 'Δp ' + sgn3(L.pA) + ' → ' + P3(L.pA2), role: 'tot' }];
+        parts = [{ t: (nm ? '' : 'contact ') + M.fixed(r.Tc, 3) + ' s, peak ' + M.fixed(r.Fmax, 1) + ' N', role: 'ink' }, { t: (nm ? 'J ' : 'area: impulse ') + P3(J) + ' N·s left', role: 'area' }, { t: 'p ' + sgn3(L.pA) + ' → ' + P3(L.pA2) + (nm ? '' : ' kg·m/s'), role: 'tot' }];
       }
       var q = st.tab + '|' + pre + '|' + parts.map(function(x){ return x.t; }).join('|');
       if(q === causeQ) return; causeQ = q;
@@ -522,7 +522,7 @@
       '<li>Bumpers: Velcro sticks (the gliders move off together, the most kinetic energy lost), rubber gives back part of the push (coefficient of restitution 0.5), springs give it all back (an elastic collision: K is kept too). The lost kinetic energy warms the bumpers and makes sound.</li>' +
       '<li>Each glider is 0.25 kg; each brass block adds 0.25 kg. The center of mass (the small marker on the track) moves at a steady speed through every collision and stays put in an explosion.</li>' +
       '<li>Watch it plays the run in real time, slowed 10 times while the bumpers touch (the contact lasts a few hundredths of a second).</li>' +
-      '<li>Impulse: the force of the bumper on the glider against time. The area under it is the impulse, J = FΔt on average, and equals the change in momentum Δp = m(v<sub>after</sub> − v<sub>before</sub>); here the glider bounces straight back, so J = 2mv. A stiffer spring pushes harder for a shorter time: the same area.</li></ul>' +
+      '<li>Impulse: the force of the bumper on the glider (it pushes to the left) against time. The area under it is the size of the impulse, J = F<sub>avg</sub>Δt, and the impulse equals the change in momentum Δp = m(v<sub>after</sub> − v<sub>before</sub>); here the glider bounces straight back at the same speed, so J = 2mv, to the left. A stiffer spring pushes harder for a shorter time: the same area.</li></ul>' +
       '<h3 class="ls-title-l">Keys</h3><p class="bt-small">A velocity arrow’s tip: left and right by 0.1 m/s (Shift: 0.5). The spring: up and down. Stiffness: left and right. The time bar: the arrow keys move through the run.</p>' +
       (data.howItWorks ? '<h3 class="ls-title-l">' + esc(data.howItWorksTitle || 'How it works') + '</h3><div class="cl2-howit">' + data.howItWorks + '</div>' : '');
     ref.addEventListener('click', function(e){ if(!e.target.closest('[data-how]')) return; if(LS) LS.close(); setTimeout(function(){ startTour(true); }, 60); });
@@ -532,15 +532,16 @@
     function hideCue(used){ if(cue && cue.active()) cue.hide(used); }
     var tourDid = function(id){ if(tour) tour.did(id); };
     if(kit){
-      var SIDE = { collide: 'above', explode: 'above', impulse: 'above' };
-      ['collide', 'explode', 'impulse'].forEach(function(k){
-        cues[k] = K.cue(layer, { key: 'apphys-cl-' + k, text: CUE[k], side: SIDE[k], at: function(){
+      var SIDE = { collide: ['above', 'below'], explode: ['above', 'above'], impulse: ['below', 'below'] }, cueAt = function(k, side){ return function(){
           var h2 = H_[k === 'collide' ? 'vA' : k === 'explode' ? 'x' : 'k']; if(!h2 || !G || h2.el.hidden) return [0, 0];
           var r = h2.knob.getBoundingClientRect(), b = svg.getBoundingClientRect(), s = b.width / G.W;
-          if(SIDE[k] === 'below') return [(r.left + r.width / 2 - b.left) / s, (r.bottom - b.top) / s + 26];
-          if(SIDE[k] === 'above') return [(r.left + r.width / 2 - b.left) / s, (r.top - b.top) / s - 4];
-          return [(r.right - b.left) / s + 6, (r.top + r.height / 2 - b.top) / s];
-        } });
+          if(side === 'below') return [(r.left + r.width / 2 - b.left) / s, (r.bottom - b.top) / s + 4];
+          return [(r.left + r.width / 2 - b.left) / s, (r.top - b.top) / s - 4];
+        }; };
+      ['collide', 'explode', 'impulse'].forEach(function(k){
+        var dk = K.cue(layer, { key: 'apphys-cl-' + k, text: CUE[k], side: SIDE[k][0], at: cueAt(k, SIDE[k][0]) }),
+          ph = SIDE[k][1] === SIDE[k][0] ? dk : K.cue(layer, { key: 'apphys-cl-' + k, text: CUE[k], side: SIDE[k][1], at: cueAt(k, SIDE[k][1]) });
+        cues[k] = { show: function(){ return (phone() ? ph : dk).show(); }, hide: function(u){ if(dk.active()) dk.hide(u); if(ph.active()) ph.hide(u); }, place: function(){ (dk.active() ? dk : ph).place(); }, active: function(){ return dk.active() || ph.active(); } };
       });
       cue = { show: function(){ return cues[st.tab].show(); }, hide: function(u){ Object.keys(cues).forEach(function(k){ if(cues[k].active()) cues[k].hide(u && k === st.tab); }); }, place: function(){ cues[st.tab].place(); }, active: function(){ return cues[st.tab].active(); } };
       var kr = function(sel){ var e = layer.el.querySelector(sel) || box.querySelector(sel) || stage.querySelector(sel); return e ? e.getBoundingClientRect() : box.getBoundingClientRect(); };
@@ -589,19 +590,19 @@
       if(tabs && tabs.value() !== v) tabs.value(v);
       fadeBox(); layout();
       if(user) T.event('apphys-tool-drive', { tool: 'collision-lab', drive: v });
-      setTimeout(function(){ if(cue && !(tour && tour.active())) cue.show(); }, 80);
+      setTimeout(function(){ if(cue && !(tour && tour.active()) && cue.show()) paint(); }, 80);
     }
     function shown(m){
       st.mode = m;
       if(m !== 'explore'){ stopWatch(); if(raf){ cancelAnimationFrame(raf); raf = 0; } if(tour) tour.stop(); if(cue) cue.hide(false); return; }
-      setTimeout(function(){ built = ''; layout(); if(cue && !(tour && tour.active())) cue.show(); }, 30);
+      setTimeout(function(){ built = ''; layout(); if(cue && !(tour && tour.active()) && cue.show()) paint(); }, 30);
     }
     stage.__cl = { st: st, geo: function(){ return G; }, run: runOf, ledger: ledger, drawn: function(){ return drawn; }, layout: layout,
       set: function(o){ Object.assign(st[st.tab], o); st.f = 0; if(prog) prog.value(0); runKey = ''; ledKey = ''; makeControls(); paint(); }, time: function(f){ st.f = f; if(prog) prog.value(f); ledKey = ''; paint(); } };
     stage.setAttribute('data-tab', 'collide');
     return {
       shown: shown,
-      kit2: function(pane, s){ LS = s; setTimeout(function(){ layout(); if(cue) cue.show(); }, 30);
+      kit2: function(pane, s){ LS = s; setTimeout(function(){ layout(); if(cue && cue.show()) paint(); }, 30);
         return { stage: stage, ref: ref, about: [(function(){ var d = document.createElement('div'); d.className = 'bt-intro'; d.innerHTML = data.intro || ''; return d; })()] }; },
       plain: function(){ host.appendChild(stage); host.appendChild(ref); setTimeout(layout, 30); }
     };
