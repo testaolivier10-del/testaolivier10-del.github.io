@@ -12,8 +12,10 @@ Project doc `claude/levlprep-two-homes-2026-12-22.md`. Replaces the page in `doc
 - Headline, one facts line (`hero-facts`, written by `scripts/build-pricing.mjs`), courses, "Inside every course", Free
   beside Premium (`hubPricing()`), who made it, four questions (`hubFaq()`).
 - Returning students get one Continue bar (`assets/hub-home.js`, space held before paint by `body.is-back`).
-- "Inside every course": the osmosis tool itself in a lazy iframe (`assets/home/osmosis-tool.html`: the tool's own files
-  with all but the beaker hidden); the AP® Biology path (`assets/home/path.webp`, `path-dark.webp`: captures of the real
+- "Inside every course": the osmosis tool itself (`assets/home/osmosis-tool.html`: the tool's own files with all but
+  the beaker hidden), written into a frame with `srcdoc` when it comes near the screen. Not `src`: the live site answers
+  with a header that blocks framing (set at Cloudflare, not in this repo), so a framed page is a grey box there and
+  fine locally; the AP® Biology path (`assets/home/path.webp`, `path-dark.webp`: captures of the real
   path, retake both if the path's look changes) which opens the course home, where the path is; a real question with its real
   explanations; the first question of AP® Chemistry practice exam 1.
 
