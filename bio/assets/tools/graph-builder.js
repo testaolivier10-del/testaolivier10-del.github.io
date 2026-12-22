@@ -97,7 +97,7 @@
         var tx = L.x + 14, tw0 = L.w - 28, wts = err ? [0.4, 0.4, 0.2] : [0.5, 0.5];
         var avail = L.y + L.h - 10 - top - 46 - (phone ? 10 : 0), rowH = clamp(avail / (n + 1.5), phone ? 21 : 22, phone ? 27 : 34);   // 46: room under the rows for the first visit cue
         var hl = 1; cols.forEach(function(cn, i){ hl = Math.max(hl, wrapText(cn, tw0 * wts[i] - 6, fsH).length); });
-        g.rowH = rowH; g.headY = top; g.headH = Math.max(rowH * 1.5, hl * (fsH * 1.25 + 4) + 4); g.headLH = fsH * 1.25 + 4;
+        g.rowH = rowH; g.headY = top; g.headH = Math.max(rowH * 1.5, hl * (fsH * 1.25 + 6) + 4); g.headLH = fsH * 1.25 + 6;
         fsT = Math.min(fsT, Math.max(11.5, (rowH - 6) / 1.35));
         g.cols = []; var cx = tx; wts.forEach(function(w, i){ g.cols.push({ x: cx, w: tw0 * w, name: cols[i] }); cx += tw0 * w; });
         g.rows = d.rows.map(function(r, k){ return { x: tx - 4, y: top + g.headH + k * rowH, w: tw0 + 8, h: rowH }; });

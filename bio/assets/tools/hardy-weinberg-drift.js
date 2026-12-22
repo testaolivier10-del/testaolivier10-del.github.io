@@ -460,7 +460,7 @@
       }
 
       /* ---------------------------------------------------- the cue and Show me how */
-      var cue = K.cue(layer, { key: 'apbio-hwd', text: EX.cue, side: 'below', at: function(){ return Gm ? [Gm.cx + radiusOf(sizeIndex(c2().N)), Gm.cy + 18] : [0, 0]; } });
+      var cue = K.cue(layer, { key: 'apbio-hwd', text: EX.cue, side: 'left', at: function(){ return Gm ? [Gm.cx + radiusOf(sizeIndex(c2().N)) - 18, Gm.cy] : [0, 0]; } });
       function hideCue(used){ if(cue.active()) cue.hide(used); }
       stage.addEventListener('keydown', function(e){ if(/^(Arrow|Page|Home|End|Enter| )/.test(e.key)) hideCue(true); }, true);
       var tour = K.tour({ key: 'apbio-hwd', label: 'Show me how', steps: [
