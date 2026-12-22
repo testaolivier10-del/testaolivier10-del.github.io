@@ -110,17 +110,23 @@
   /* A concentration as plain decimals, never as 1e-5 (the parser reads both). */
   function dec(x){ var s = String(+x.toPrecision(6)); if(/e/.test(s)) s = x.toFixed(10).replace(/0+$/, ''); return s; }
 
+  /* A list from a context: an explicit list, or a [min, max, step] range under <name>Range. */
+  function listOf(c, name, dflt){
+    var rg = c[name + 'Range'];
+    if(rg){ var out = []; for(var v = rg[0]; v <= rg[1] + 1e-9; v += rg[2]) out.push(M.round(v, 6)); return out; }
+    return c[name] || dflt;
+  }
   function genRead(r, c){
     var stp = r.pick(c.steps || [10, 20, 25, 50]), k, L, hill, n, pts;
     // Reviewer (tools-b): redraw until the curve shows a real no-effect dose above 0,
     // so the threshold step never has the trivial answer 0 mg/kg.
     for(var g = 0; g < 40; g++){
-      k = r.int(3, 6); L = stp * k; hill = r.pick([3, 4, 5]); n = Math.max(8, k * 2);
+      k = r.int(3, 8); L = stp * k; hill = r.pick([2.5, 3, 4, 5, 6]); n = Math.max(8, k * 2);
       pts = curve(L, hill, stp, n);
       if(threshold(pts) > 0) break;
     }
     var key = ld50(pts), thr = threshold(pts);
-    var other = M.round(L * r.pick([0.4, 0.5, 2, 2.5, 3]), 0), more = key < other;
+    var other = M.round(L * r.pick([0.2, 0.25, 0.4, 0.5, 0.6, 1.5, 2, 2.5, 3, 4, 5]), 0), more = key < other;
     var text = '<p>' + c.lead + ' ' + c.who + ' were given doses of ' + c.chem + ', and the percent that died at each dose is plotted.</p>';
     var steps = [
       num('ld50', 'Read the LD50 of ' + c.chem + ' off the curve.', key, 0, { unit: 'mg/kg', abs: stp * 0.15, hint: 'Find 50% on the y-axis, go across to the curve, then down to the dose.',
@@ -147,9 +153,9 @@
   }
 
   function genDose(r, c){
-    var L = r.pick(c.ld50 || [50, 120, 150, 200, 250, 300]), kg = r.pick(c.kg || [4, 10, 20, 25, 30]);
+    var L = r.pick(listOf(c, 'ld50', [50, 120, 150, 200, 250, 300])), kg = r.pick(listOf(c, 'kg', [4, 10, 20, 25, 30]));
     var total = E({ fn: 'doseFor', args: [L, kg] });
-    var ate = M.round(total * r.pick([0.2, 0.5, 1.5, 2]), 0), perkg = E({ fn: 'div', args: [ate, kg] });
+    var ate = M.round(total * r.pick([0.2, 0.3, 0.4, 0.5, 0.6, 0.75, 1.25, 1.5, 2, 2.5]), 0), perkg = E({ fn: 'div', args: [ate, kg] });
     var text = '<p>' + c.lead + ' The oral LD50 of ' + c.chem + ' in ' + c.animal + 's is ' + L + ' mg/kg of body mass. A ' + kg + ' kg ' + c.animal + ' is exposed.</p>';
     var key = L + ' mg/kg * ' + kg + ' kg';
     var steps = [
@@ -174,7 +180,7 @@
   }
 
   function genMagnify(r, c){
-    var c0 = r.pick(c.c0 || [0.00002, 0.00003, 0.00005, 0.0001]), f = r.pick(c.factors || [10]), lv = r.int(3, 4);
+    var c0 = r.pick(c.c0 || [0.00002, 0.00003, 0.00005, 0.0001]), f = r.pick(c.factors || [10]), lv = r.int(c.lvMin || 3, 4);
     var top = E({ fn: 'biomagnify', args: [c0, f, lv] }), mid = E({ fn: 'biomagnify', args: [c0, f, 1] });
     var names = c.levels || CHAIN.map(function(x){ return x.name.toLowerCase(); });
     var text = '<p>' + c.lead + ' The water holds ' + dec(c0) + ' ppm of ' + c.chem + '. In this food chain the concentration is multiplied by about ' + f + ' at each step up: ' + names.slice(0, lv + 1).join(' → ') + '.</p>';
@@ -203,7 +209,7 @@
   }
 
   function genCompare(r, c){
-    var a = r.pick(c.a || [5, 10, 20, 25]), mult = r.pick([4, 5, 10, 20, 50]), b = a * mult, names = r.pick([[c.chems[0], c.chems[1]], [c.chems[1], c.chems[0]]]);
+    var mult = r.pick(c.mult || [4, 5, 10, 20, 50]), a = r.pick(listOf(c, 'a', [5, 10, 20, 25]).filter(function(x){ return Math.abs(x * mult - Math.round(x * mult)) < 1e-9; })), b = M.round(a * mult, 6), names = r.pick([[c.chems[0], c.chems[1]], [c.chems[1], c.chems[0]]]);
     var aFirst = names[0] === c.chems[0];
     var L1 = aFirst ? a : b, L2 = aFirst ? b : a, lowName = aFirst ? names[0] : names[1], highName = aFirst ? names[1] : names[0];
     var text = '<p>' + c.lead + ' In the same rat test, ' + cap(names[0]) + ' has an oral LD50 of ' + big(L1) + ' mg/kg and ' + names[1] + ' has an LD50 of ' + big(L2) + ' mg/kg.</p>';
@@ -214,7 +220,7 @@
         ['Neither: LD50 values cannot be compared.', 'LD50 values from the same kind of test are the standard way to compare toxicity.'],
         ['Both are equally toxic, because each LD50 kills half the rats.', 'Each kills half at its own LD50, but one needs a much smaller dose.']
       ]),
-      num('times', 'How many times more toxic is ' + lowName + ', by LD50?', E({ fn: 'div', args: [b, a] }), 0, { hint: 'Divide the larger LD50 by the smaller.',
+      num('times', 'How many times more toxic is ' + lowName + ', by LD50?', E({ fn: 'div', args: [b, a] }), mult % 1 ? 1 : 0, { hint: 'Divide the larger LD50 by the smaller.',
         mistakes: [{ value: E({ fn: 'sub', args: [b, a] }), why: 'That is the difference. "How many times" means divide.' }] })
     ];
     var sol = ['Lower LD50 = more toxic: ' + cap(lowName) + ' (' + big(a) + ' mg/kg).', big(b) + ' / ' + big(a) + ' = ' + mult + ': it takes ' + mult + ' times as much ' + highName + ' to kill half of the rats.'];

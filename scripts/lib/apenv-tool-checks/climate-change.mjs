@@ -13,7 +13,9 @@ import { runtime } from './_shared.mjs';
 
 export const TYPES = ['gases', 'co2', 'ph', 'sealevel', 'gwp'];
 const GWP = { CO2: 1, CH4: 28, N2O: 265, 'CFC-12': 10200 };            // IPCC AR5, 100-year
-const NOAA = { 285: 1850, 317: 1960, 326: 1970, 339: 1980, 354: 1990, 370: 2000, 390: 2010, 401: 2015, 414: 2020, 425: 2024 };
+// NOAA Mauna Loa annual means, rounded (year -> ppm), copied here so the model is checked against it
+const NOAA_Y = { 1850: 285, 1959: 316, 1960: 317, 1965: 320, 1970: 326, 1975: 331, 1980: 339, 1985: 346, 1990: 354, 1995: 361, 2000: 370, 2005: 380, 2010: 390, 2015: 401, 2020: 414, 2021: 416, 2022: 419, 2023: 421, 2024: 425 };
+const NOAA = Object.fromEntries(Object.entries(NOAA_Y).map(([y, v]) => [v, +y]));
 const stepOf = (p, k) => p.steps.find(s => s.key === k);
 const keyOf = s => s.kind === 'unit' ? s.cell.numeric.answer : s.cell.answer;
 const rightText = s => s.options[s.correct];
@@ -35,7 +37,8 @@ export function recheck(p, c, w, errs) {
     if (/absorb\?$/.test(stepOf(p, 'g2').label)) need(/Ultraviolet/i.test(g2), 'ozone must absorb ultraviolet');
     if (/policy/.test(stepOf(p, 'g2').label)) need(/Montreal/.test(g2), 'the ozone policy is the Montreal Protocol');
   } else if (p.type === 'co2') {
-    need(NOAA[g.C0] != null && NOAA[g.C1] != null, 'CO2 values must be the NOAA table');
+    need(NOAA_Y[g.y0] === g.C0 && NOAA_Y[g.y1] === g.C1, 'CO2 values must be the NOAA table for their years');
+    need(g.y1 - g.y0 >= 10, 'the two years are at least 10 apart');
     const want = Calc.evaluate({ fn: 'percentChange', args: [g.C0, g.C1] });
     need(close(keyOf(stepOf(p, 'answer')), want), `answer key is not ${want}`);
     const r = setupVal(stepOf(p, 'setup')); need(r && close(r.value, want, 1e-9, 1e-9), 'the setup key does not give the answer');
@@ -51,13 +54,17 @@ export function recheck(p, c, w, errs) {
     const m = Calc.evaluate({ fn: 'mul', args: [0.00021, g.depth, g.dT] }), cm = Calc.evaluate({ fn: 'convert', args: [m, 'm', 'cm'] });
     need(close(keyOf(stepOf(p, 'cm')), cm), `cm key is not ${cm}`);
     const r = setupVal(stepOf(p, 'exp')); need(r && close(r.value, m, 1e-9, 1e-12), 'the setup key is not the rise in m');
-    need(/sea ice/.test(rightText(stepOf(p, 'ice'))), 'the "does not raise sea level" key is not sea ice');
+    const ice = stepOf(p, 'ice'), it = rightText(ice);
+    if (/NOT/.test(ice.label)) need(/sea ice|iceberg/.test(it) && /float/i.test(it), 'the "does not raise sea level" key is not floating ice');
+    else need(/Greenland|glacier/i.test(it) && !/float/i.test(it), 'the "raises sea level" key is not land ice');
   } else if (p.type === 'gwp') {
     need(GWP[g.gas] != null, `unknown gas ${g.gas}`);
     const want = Calc.evaluate({ fn: 'mul', args: [g.q, GWP[g.gas]] });
     need(close(keyOf(stepOf(p, 'co2e')), want), `CO2e key is not ${want}`);
     const r = setupVal(stepOf(p, 'gset')); need(r && close(r.value, want, 1e-9, 1e-9), 'the setup key does not give the CO2e');
-    need(rightText(stepOf(p, 'worst')) === 'CFC-12', 'the highest GWP is CFC-12');
+    const ws = stepOf(p, 'worst');
+    if (/largest/.test(ws.label)) need(rightText(ws) === 'CFC-12', 'the highest GWP is CFC-12');
+    else need(/^Carbon dioxide/.test(rightText(ws)), 'the smallest GWP is CO2');
   } else errs.push(`${w}: unknown type ${p.type}`);
 }
 

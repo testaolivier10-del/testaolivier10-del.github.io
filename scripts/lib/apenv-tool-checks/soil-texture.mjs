@@ -30,6 +30,14 @@ export function usda(sand, silt, clay) {
 }
 
 const stepOf = (p, k) => p.steps.find(s => s.key === k);
+/* Rawls, Brakensiek and Saxton (1982) class means: saturated conductivity (cm/hr), total porosity, field capacity;
+   silt is not in their table (null: never compared on porosity or water held). */
+const RAWLS = {
+  'sand': { drain: 20, pores: 0.437, hold: 0.091 }, 'loamy-sand': { drain: 6, pores: 0.437, hold: 0.125 }, 'sandy-loam': { drain: 2.5, pores: 0.453, hold: 0.207 },
+  'loam': { drain: 1.3, pores: 0.463, hold: 0.270 }, 'silt-loam': { drain: 0.7, pores: 0.501, hold: 0.330 }, 'silt': { drain: 0.5, pores: null, hold: null },
+  'sandy-clay-loam': { drain: 0.4, pores: 0.398, hold: 0.255 }, 'clay-loam': { drain: 0.2, pores: 0.464, hold: 0.318 }, 'silty-clay-loam': { drain: 0.15, pores: 0.471, hold: 0.366 },
+  'sandy-clay': { drain: 0.12, pores: 0.430, hold: 0.339 }, 'silty-clay': { drain: 0.1, pores: 0.479, hold: 0.387 }, 'clay': { drain: 0.06, pores: 0.475, hold: 0.396 }
+};
 const key = s => s.options[s.correct];
 
 export function recheck(p, c, w, errs) {
@@ -59,18 +67,31 @@ export function recheck(p, c, w, errs) {
       break;
     }
     case 'porosity': {
-      g.qs.forEach((qi, j) => { const q = S.PORO_Q[qi], s = stepOf(p, 'p' + (j + 1)); if (key(s) !== q.options[0]) errs.push(`${w}: porosity step ${j + 1} key is not the table's answer`); });
-      if (g.qs[0] === g.qs[1]) errs.push(`${w}: the same question twice`);
+      // p1: the samples compared by the hand-checked class table restated here (Rawls et al. 1982), keyed only with a
+      // clear margin; p2: a concept question keyed to its table answer
+      const cm = g.cmp, ids = cm.pts.map(pt => usda(pt[0], pt[1], pt[2]));
+      cm.pts.forEach(pt => { if (pt[0] + pt[1] + pt[2] !== 100) errs.push(`${w}: a sample does not sum to 100`); });
+      ids.forEach((n, i) => { if (n !== S.nameOf(cm.ids[i])) errs.push(`${w}: sample ${i} is ${n}, keyed as ${cm.ids[i]}`); });
+      const v = cm.ids.map(id => RAWLS[id][cm.prop]);
+      if (v.some(x => x == null)) errs.push(`${w}: a class without a table value is compared`);
+      const best = v.indexOf(Math.max(...v)), second = Math.max(...v.filter((x, i) => i !== best));
+      const clear = cm.prop === 'drain' ? v[best] >= second * 2 : cm.prop === 'hold' ? v[best] - second >= 0.06 : v[best] - second >= 0.03;
+      if (!clear) errs.push(`${w}: ${cm.prop} compared without a clear margin (${v.join(', ')})`);
+      if (cm.prop === 'pores' && !(cm.ids.some(id => ['sand', 'loamy-sand'].includes(id)) && cm.ids.length === 2)) errs.push(`${w}: porosity compared outside sand against a fine soil`);
+      if (stepOf(p, 'p1').correct !== best) errs.push(`${w}: p1 keyed ${stepOf(p, 'p1').correct}, the table gives ${best}`);
+      const q = S.PORO_Q[g.qs[0]]; if (key(stepOf(p, 'p2')) !== q.options[0]) errs.push(`${w}: porosity step 2 key is not the table's answer`);
       break;
     }
     case 'erosion': {
       g.qs.forEach((qi, j) => { const q = S.EROSION_Q[qi], s = stepOf(p, 'e' + (j + 1)); if (key(s) !== q.options[0]) errs.push(`${w}: erosion step ${j + 1} key is not the table's answer`); });
       if (g.qs[0] === g.qs[1]) errs.push(`${w}: the same question twice`);
+      { const y = Calc.evaluate({ fn: 'div', args: [{ fn: 'mul', args: [g.depth, 10] }, g.rate] }); want('e3', y); }
       break;
     }
     case 'horizons': {
       for (const [k, id] of [['h1', g.a], ['h2', g.b]]) { const H = S.HORIZONS.find(h => h.id === id); if (key(stepOf(p, k)) !== H.name) errs.push(`${w}: ${k} keyed "${key(stepOf(p, k))}", not ${H.name}`); }
       if (key(stepOf(p, 'order')) !== 'O, A, E, B, C, R') errs.push(`${w}: horizon order key is wrong`);
+      for (const [k, id, ci] of [['h1', g.a, g.ca], ['h2', g.b, g.cb]]) if (!stepOf(p, k).label.includes(S.CLUES[id][ci])) errs.push(`${w}: ${k} does not ask the ${id} clue`);
       if ([...S.HORIZONS].map(h => h.id).join('') !== 'OAEBCR') errs.push(`${w}: horizons out of order in the model`);
       break;
     }
