@@ -306,3 +306,30 @@ have held for a long time, with no migration (`ApEnvMath.ageStructure.stable()`)
   9 °C/km); "?" says so.
 - Earth and climate, El Niño Explore: the trade winds set the Niño 3.4 reading (a one way link for teaching; in the
   ocean the winds and the water drive each other); "?" says so.
+
+## Tools v2 lean group 2: Climate change, Soil texture, Dose and response (2026-12-21)
+Teaching models and figures a person may want to check (each is said in the tool's "?"):
+- Climate change, Ozone layer: the column runs from 300 DU (no CFC chlorine) to 120 DU (peak chlorine, around 2000;
+  25 molecules drawn, 12 DU each, so the floor is whole molecules; below 220 DU the pill says "an Antarctic spring hole");
+  "Today" sits at 0.85 of the peak (Antarctic stratospheric chlorine about a third of the way back toward 1980 levels,
+  WMO and UNEP 2022). That depth of loss is the Antarctic spring hole, drawn over one beach as a teaching model; global
+  mean loss was a few percent. The control is "chlorine from CFCs in the stratosphere", not CFC use: use stopped
+  decades ago while the chlorine lingers.
+- Climate change, Greenhouse: the thermometer shows the long run (equilibrium) warming, 3 °C per doubling (AR6 best
+  estimate); at today's 425 ppm that reads about +1.8 °C "over time", above the about 1.2 °C measured so far. "?" says
+  why. The number of infrared rays sent back (4 at 280 ppm up to 8 at 1,200) is a picture of the idea, not a count.
+- Climate change, Ocean pH: carbonate ions drawn in proportion to 10^(pH − 8.2) and H⁺ to 10^(8.2 − pH), with the
+  course's simple fit pH = 8.2 − 0.6 log₁₀(CO₂/280). Real carbonate falls somewhat less steeply.
+- Climate change drills: GWP kept at IPCC AR5 (CH₄ 28, N₂O 265), as the tool already used; AR6 gives 27.9 and 273.
+- Soil texture: comparisons keyed from Rawls, Brakensiek and Saxton (1982) class means (porosity, water held at
+  −33 kPa, conductivity). Silt has no class mean there: the drills never compare it on porosity, water held or
+  drainage (since the 2026-12-22 review; its 0.5 cm/hr only paints the Explore column), and Explore uses 30% held for it
+  (between loam and silt loam). A comparison is keyed only when the keyed sample also wins by the rule the course
+  teaches: most sand and least clay for drainage, least sand and most clay for water held and pore space.
+- Soil texture, Explore: every pour is the same water (30% of the column's volume); the column keeps up to its water
+  held after draining. Soaking speeds are sped up for the screen (the class's typical rate is named).
+- Soil texture, Horizons: depths are one typical forest soil (O 0 to 6 cm, A to 30, E to 50, B to 110, C to 160, R
+  below); "?" says E is often missing under grassland or desert.
+- Dose and response: the three chemicals stay invented; their curves now run to 240 mg/kg so Solvent Z's LD50
+  (160) is inside the curve. The trout's mercury follows 0.5 × (1 − 0.7^age) ppm, a teaching curve.
+- Dose and response, food chain: factors 2, 3, 5 and 10 per step (the exam's simple rule); dots are exact place value.

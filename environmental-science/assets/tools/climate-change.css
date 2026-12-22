@@ -136,3 +136,101 @@ body.ls-on .env-crumb{display:none;}
 /* A phone keeps one row (the CO₂ slider sits under it): smaller type so the names fit. */
 .ls-root.ls-phone .ls-seg.cc-views{grid-template-columns:repeat(4,minmax(0,1fr));border-radius:999px;}
 .ls-root.ls-phone .ls-seg.cc-views button{padding-left:2px;padding-right:2px;font-size:12px;letter-spacing:-.01em;}
+/* ---------------------------------------------------- tools v2 Explore (docs/tools-v2-apenv-climate-change-brief.md)
+   One colour per idea everywhere (picture, pills, cause line): infrared vermillion, ultraviolet violet, sunlight
+   yellow, ozone blue, CO2 dark grey with red oxygen, chlorine green, warming orange, sea level blue. */
+.ccv{display:flex;flex-direction:column;gap:10px;min-height:0;
+  --ccv-ir:#D55E00;--ccv-uv:#8E3BB0;--ccv-vis:#E0A800;--ccv-o3:#0072B2;--ccv-cl:#009E73;--ccv-c:#3A4744;--ccv-o:#D55E00;--ccv-warm:#C2410C;--ccv-sea:#1F6FB2;
+  --ccv-card:rgba(255,255,255,.95);--ccv-sky0:#9FCBEA;--ccv-sky1:#E4F2FA;--ccv-sea0:#5FA8D3;--ccv-sea1:#1F5F86;--ccv-field:#86B25E;--ccv-sand:#E8D3A0;--ccv-strat:rgba(0,114,178,.16);}
+:root[data-theme="dark"] .ccv{--ccv-ir:#FF9A5C;--ccv-uv:#C890E6;--ccv-vis:#F3C04F;--ccv-o3:#6CB8EC;--ccv-cl:#4FD1AA;--ccv-c:#C9D3D1;--ccv-o:#FF9A5C;--ccv-warm:#FDBA74;--ccv-sea:#7CC0F0;
+  --ccv-card:rgba(20,32,46,.94);--ccv-sky0:#0F2238;--ccv-sky1:#24435C;--ccv-sea0:#245A7A;--ccv-sea1:#0F2E44;--ccv-field:#47703A;--ccv-sand:#7D6E4A;--ccv-strat:rgba(108,184,236,.14);}
+.ccv [hidden]{display:none !important;}
+.ccv-scene{position:relative;flex:none;border-radius:18px;overflow:hidden;background:var(--surface2);touch-action:pan-y;}
+@media (max-width:640px){ .ccv-scene{border-radius:14px;} .ccv{gap:8px;} }
+.ccv-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+.ccv-svg text{fill:var(--ink);font-weight:800;}
+.ccv-lines{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;flex:none;}
+.ccv-fade{position:absolute;inset:0;pointer-events:none;background:var(--surface2);opacity:0;}
+.ccv-fade.is-on{animation:ccv-fade .26s ease-out;}
+@keyframes ccv-fade{from{opacity:.65;}to{opacity:0;}}
+.ccv-sky0{stop-color:var(--ccv-sky0);} .ccv-sky1{stop-color:var(--ccv-sky1);}
+.ccv-sea0{stop-color:var(--ccv-sea0);} .ccv-sea1{stop-color:var(--ccv-sea1);}
+.ccv-sun0{stop-color:#FFE27A;stop-opacity:.7;} .ccv-sun1{stop-color:#FFE27A;stop-opacity:0;}
+.ccv-sun{fill:#FFD23F;stroke:#F2A900;stroke-width:2;}
+.ccv-field{fill:var(--ccv-field);} .ccv-sand{fill:var(--ccv-sand);}
+.ccv-furrow{stroke:rgba(0,0,0,.12);stroke-width:2;}
+.ccv-factory{fill:#8A8F95;} .ccv-stack{fill:#9A5B3C;} .ccv-stackband{fill:#F2EEE6;}
+.ccv-wall{fill:#F2E6D0;stroke:#8A6E4A;stroke-width:1;} .ccv-roof{fill:#B5532F;} .ccv-win{fill:#8FC3E6;} .ccv-door{fill:#7A5232;}
+:root[data-theme="dark"] .ccv-wall{fill:#BFB39C;}
+.ccv-trunk{fill:#6B4F2E;} .ccv-crown{fill:#3F7D3A;}
+.ccv-post{fill:#7D858C;} .ccv-tube{fill:#fff;stroke:var(--ink);stroke-width:1.6;} :root[data-theme="dark"] .ccv-tube{fill:#DDE3E8;}
+.ccv-bulb{fill:var(--ccv-warm);stroke:var(--ink);stroke-width:1.6;} .ccv-mer{fill:var(--ccv-warm);}
+.ccv-tt{stroke:var(--ink);stroke-width:1.2;}
+.ccv-svg .ccv-tk{fill:var(--ink);font-weight:800;paint-order:stroke;stroke:var(--ccv-sky1);stroke-width:3px;}
+.ccv-tick{fill:var(--ccv-card);stroke:var(--ink);stroke-width:1.5;}
+.ccv-svg .ccv-tickl{fill:var(--ink);font-weight:800;paint-order:stroke;stroke:var(--ccv-sky1);stroke-width:3px;}
+.ccv-svg .ccv-tickl.is-in{fill:#fff;stroke:rgba(0,30,50,.5);}
+.ccv-smoke circle{fill:rgba(120,120,124,.5);} :root[data-theme="dark"] .ccv-smoke circle{fill:rgba(190,190,196,.35);}
+.ccv-ray polyline{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:9 5;animation:ccv-flow 1.1s linear infinite;}
+@keyframes ccv-flow{to{stroke-dashoffset:-14;}}
+.ccv-ray.is-sun polyline{stroke:var(--ccv-vis);} .ccv-ray.is-sun .ccv-head{fill:var(--ccv-vis);}
+.ccv-ray.is-ir polyline{stroke:var(--ccv-ir);} .ccv-ray.is-ir .ccv-head{fill:var(--ccv-ir);}
+.ccv-ray.is-back polyline{stroke-width:2.6;}
+.ccv-ray.is-uv polyline{stroke:var(--ccv-uv);stroke-width:2.2;} .ccv-ray.is-uv .ccv-head{fill:var(--ccv-uv);}
+.ccv-ray.is-stop .ccv-head{display:none;}
+.ccv-absorb{fill:var(--ccv-uv);opacity:.28;}
+.ccv-caught.is-new,.ccv-ray.is-new{animation:ccv-in .5s ease-out;}
+@keyframes ccv-in{from{opacity:0;}to{opacity:1;}}
+.ccv-co2 .c{fill:var(--ccv-c);} .ccv-co2 .o{fill:var(--ccv-o);}
+.ccv-mol{transition:opacity .35s;} .ccv-mol.is-off{opacity:0;}
+.ccv-pill rect{fill:var(--ccv-card);stroke:var(--line);stroke-width:1.6;}
+.ccv-pill text{font-weight:900;}
+.ccv-pill.is-warm rect{stroke:var(--ccv-warm);} .ccv-pill.is-warm text{fill:var(--ccv-warm);}
+.ccv-pill.is-co2 rect{stroke:var(--ccv-c);} .ccv-pill.is-co2 text{fill:var(--ccv-c);}
+.ccv-pill.is-o3 rect{stroke:var(--ccv-o3);} .ccv-pill.is-o3 text{fill:var(--ccv-o3);}
+.ccv-pill.is-uv rect{stroke:var(--ccv-uv);} .ccv-pill.is-uv text{fill:var(--ccv-uv);}
+.ccv-pill.is-ph rect{stroke:var(--ink);stroke-width:2;}
+.ccv-pill.is-co3 rect{stroke:var(--ccv-c);}
+.ccv-pill.is-sea rect{stroke:var(--ccv-sea);stroke-width:2;} .ccv-pill.is-sea text{fill:var(--ccv-sea);}
+.ccv-pill.is-ice rect{stroke:#7FB4D6;}
+/* ozone */
+.ccv-strat{fill:var(--ccv-strat);stroke:var(--ccv-o3);stroke-width:1;stroke-dasharray:6 6;}
+.ccv-svg .ccv-band{fill:var(--ccv-o3);font-weight:900;paint-order:stroke;stroke:var(--ccv-sky1);stroke-width:3px;}
+.ccv-svg .ccv-band.is-low{fill:var(--ink);font-weight:800;}
+.ccv-oa{fill:var(--ccv-o3);transition:transform .6s ease,opacity .6s ease;}
+.ccv-o3w.is-broken .a1{transform:translate(-9px,6px);opacity:0;} .ccv-o3w.is-broken .a2{transform:translate(0,-9px);opacity:0;} .ccv-o3w.is-broken .a3{transform:translate(9px,6px);opacity:0;}
+.ccv-cl{fill:var(--ccv-cl);stroke:#fff;stroke-width:1;transition:opacity .4s;} .ccv-cl.is-off{opacity:0;}
+.ccv-beachsea{fill:var(--ccv-sea0);}
+.ccv-pole{stroke:#6B4F2E;stroke-width:2.5;} .ccv-umb{fill:#E15B4F;} .ccv-towel{fill:#4F9BD6;} .ccv-skin{fill:#D9A27A;} .ccv-body{fill:#3D7DBF;}
+.ccv-fridge{fill:#E8ECEF;stroke:#6E7A84;stroke-width:1.5;} .ccv-fline{stroke:#6E7A84;stroke-width:1.2;} .ccv-can{fill:#C94A3A;} .ccv-cap{fill:#5E666D;} .ccv-spray{stroke:var(--ccv-cl);stroke-width:1.6;stroke-linecap:round;}
+/* ocean */
+.ccv-wave{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linecap:round;}
+.ccv-floor{fill:#C9B48A;} :root[data-theme="dark"] .ccv-floor{fill:#5E5238;}
+.ccv-buoy{fill:#E85D3B;stroke:#8A2E1A;stroke-width:1.5;} .ccv-mast{fill:#5E666D;} .ccv-dial{fill:#fff;stroke:var(--ink);stroke-width:2;} .ccv-dtick{fill:var(--ink);}
+.ccv-needle{stroke:#C0392B;stroke-width:3;stroke-linecap:round;}
+.ccv-inarr{fill:none;stroke:var(--ccv-c);stroke-linecap:round;stroke-linejoin:round;opacity:.7;}
+.ccv-co3 .c{fill:var(--ccv-c);} .ccv-co3 .o{fill:var(--ccv-o);} .ccv-co3{transition:opacity .4s;} .ccv-co3.is-off{opacity:0;}
+.ccv-svg .ccv-hp{fill:#FFE3DC;font-weight:900;font-size:13px;paint-order:stroke;stroke:#A8321E;stroke-width:3px;transition:opacity .4s;} .ccv-svg .ccv-hp.is-off{opacity:0;}
+.ccv-coral{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s;}
+.ccv-oyster{fill:#BDB3A0;stroke:#5E564A;transition:stroke-width .5s;}
+/* sea level */
+.ccv-rock{fill:#6E6A62;} .ccv-shore{fill:#B9A67E;} :root[data-theme="dark"] .ccv-shore{fill:#6E6048;}
+.ccv-searect{fill:var(--ccv-sea0);opacity:.95;}
+.ccv-icesheet{fill:#F4FAFD;stroke:#8FB8D0;stroke-width:2;}
+.ccv-seaice{fill:#F4FAFD;stroke:#8FB8D0;stroke-width:1.6;} .ccv-wl{stroke:rgba(30,90,140,.5);stroke-width:1;}
+.ccv-meltw{fill:none;stroke:#7FC4EE;stroke-width:5;stroke-linecap:round;stroke-dasharray:8 6;animation:ccv-flow 0.7s linear infinite;}
+.ccv-rpost{fill:#F2E3B8;stroke:#8A6E35;stroke-width:1;} .ccv-rt{stroke:#5E4A20;stroke-width:1.4;}
+.ccv-svg .ccv-rtt{fill:var(--ink);font-weight:800;paint-order:stroke;stroke:var(--ccv-sky1);stroke-width:3px;}
+/* taps act where drawn */
+.ccv .tk2-tap{border-color:transparent;}
+.ccv .tk2-tap .tk2-badge{display:none;}
+.ccv .tk2-tap:hover{background:color-mix(in srgb, var(--cink) 8%, transparent);}
+/* the cause line */
+.ccv .tk2-cz.is-co2{--cz:var(--ccv-c);--cz-ink:var(--ink);} .ccv .tk2-cz.is-ir{--cz:var(--ccv-ir);--cz-ink:var(--ccv-ir);} .ccv .tk2-cz.is-warm{--cz:var(--ccv-warm);--cz-ink:var(--ccv-warm);}
+.ccv .tk2-cz.is-cl{--cz:var(--ccv-cl);--cz-ink:var(--ccv-cl);} .ccv .tk2-cz.is-o3{--cz:var(--ccv-o3);--cz-ink:var(--ccv-o3);} .ccv .tk2-cz.is-uv{--cz:var(--ccv-uv);--cz-ink:var(--ccv-uv);}
+.ccv .tk2-cz.is-ph{--cz:var(--ink);--cz-ink:var(--ink);} .ccv .tk2-cz.is-h{--cz:#C0392B;--cz-ink:var(--ink);}
+.ccv .tk2-cz.is-ice{--cz:#7FB4D6;--cz-ink:var(--ink);} .ccv .tk2-cz.is-land{--cz:#8FB8D0;--cz-ink:var(--ink);} .ccv .tk2-cz.is-sea{--cz:var(--ccv-sea);--cz-ink:var(--ccv-sea);}
+.ccv .tk2-cz.is-n{--cz:var(--ink);--cz-ink:var(--ink);}
+@media (prefers-reduced-motion: reduce){ .ccv-ray polyline,.ccv-meltw{animation:none;} .ccv-oa,.ccv-mol,.ccv-co3,.ccv-cl,.ccv-coral,.ccv-oyster{transition:opacity .2s;} }
+:root[data-motion="reduce"] .ccv-ray polyline,:root[data-motion="reduce"] .ccv-meltw{animation:none;}
+@media (max-width:480px){ .ccv .tk2-tabs.is-big .tk2-tab{flex:1 1 auto;padding:0 6px;font-size:14px;gap:4px;} }

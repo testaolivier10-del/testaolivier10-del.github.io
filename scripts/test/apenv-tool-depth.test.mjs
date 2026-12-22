@@ -77,3 +77,55 @@ test('population growth: every kind has its pool', () => {
     if (c.strategy) assert.ok(c.pool.every(x => x.traits.length >= 4), `${c.id}: every species lists at least 4 traits`);
   }
 });
+
+/* Lean group 2 (Climate change, Soil texture, Dose and response): distinct problems AND distinct final answers per kind
+   (owner 2026-12-21: floors on both). A problem is told apart by everything a student reads (its text and every step's
+   question and keyed answer, never the order of the options); its final answer is the key the kind is about, named per
+   kind below. Floors are the brief's "Pool sizes" table (docs/tools-v2-apenv-<tool>-brief.md). */
+const stepKey = (p, k) => { const s = p.steps.find(x => x.key === k); return s.kind === 'choice' ? s.options[s.correct] : s.kind === 'unit' ? s.cell.numeric.answer : s.cell.answer; };
+const readKey = p => plain(p.text) + '|' + p.steps.map(s => plain(s.label) + ':' + (s.options ? s.options[s.correct] : '')).join('|');
+function pool2(slug, type, ans, seeds = 1200) {
+  const { M, model } = runtime(slug), d = data(slug), P = new Set(), A = new Set();
+  for (const c of d.contexts.filter(c => (c.types || []).includes(type))) for (let s = 1; s <= seeds; s++) {
+    const p = model.generate(M.rng(s), c, type); P.add(c.id + '|' + readKey(p)); A.add(String(ans(p)));
+  }
+  return [P.size, A.size];
+}
+function floors2(slug, table) {
+  for (const [type, [ans, fp, fa]] of Object.entries(table)) {
+    const [np, na] = pool2(slug, type, ans);
+    if (process.env.DEPTH_LOG) console.log(`${slug} ${type}: ${np} problems (floor ${fp}), ${na} final answers (floor ${fa})`);
+    assert.ok(np >= fp, `${slug} ${type}: ${np} distinct problems (floor ${fp})`);
+    assert.ok(na >= fa, `${slug} ${type}: ${na} distinct final answers (floor ${fa})`);
+  }
+}
+
+test('climate change: every kind has its pool and its spread of answers', () => {
+  floors2('climate-change', {
+    gases: [p => p.steps.map(s => s.options[s.correct]).join('|'), 300, 150],      // the set of three keyed answers
+    co2: [p => stepKey(p, 'answer'), 60, 60],
+    ph: [p => stepKey(p, 'times'), 250, 30],
+    sealevel: [p => stepKey(p, 'cm'), 500, 150],
+    gwp: [p => stepKey(p, 'co2e'), 250, 150]
+  });
+});
+
+test('soil texture: every kind has its pool and its spread of answers', () => {
+  floors2('soil-texture', {
+    classify: [p => stepKey(p, 'class'), 300, 12],                                   // all twelve classes
+    missing: [p => stepKey(p, 'ans'), 500, 60],
+    porosity: [p => stepKey(p, 'p1'), 800, 500],                                     // the keyed sample, with its numbers
+    horizons: [p => stepKey(p, 'h1') + '|' + stepKey(p, 'h2'), 350, 30],             // every ordered pair of horizons
+    erosion: [p => stepKey(p, 'e3'), 800, 180],
+    percolation: [p => stepKey(p, 'ans'), 350, 200]
+  });
+});
+
+test('dose and response: every kind has its pool and its spread of answers', () => {
+  floors2('dose-response', {
+    read: [p => stepKey(p, 'ld50'), 200, 25],
+    dose: [p => stepKey(p, 'answer'), 1500, 400],
+    magnify: [p => stepKey(p, 'top'), 160, 80],
+    compare: [p => stepKey(p, 'times'), 600, 20]
+  });
+});
