@@ -119,3 +119,4 @@ Batch 6 (owner said "do all that", 2026-12-21): budget 6,000,000 agent tokens, s
 
 | Date | Agent (task) | Tokens | Batch 6 total |
 |---|---|---|---|
+| 2026-12-21 | No-repeat guard in every course drill + Chem radius sync | 235,504 | 235,504 |
