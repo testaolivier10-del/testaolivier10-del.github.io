@@ -16,7 +16,7 @@ Project doc `claude/levlprep-two-homes-2026-12-22.md`. Replaces the page in `doc
   the beaker hidden), written into a frame with `srcdoc` when it comes near the screen. Not `src`: the live site answers
   with a header that blocks framing (set at Cloudflare, not in this repo), so a framed page is a grey box there and
   fine locally; the AP® Biology path (`assets/home/path.webp`, `path-dark.webp`: captures of the real
-  path, retake both if the path's look changes) which opens the course home, where the path is; a real question with its real
+  path, retake both if the path's look changes) a picture only: it links nowhere (owner 2026-12-22); a real question with its real
   explanations; the first question of AP® Chemistry practice exam 1.
 
 ## Teacher home (`teach/index.html`, `assets/home.css`, `assets/teach-home.js`)

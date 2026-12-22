@@ -270,13 +270,6 @@ body.home{background-image:linear-gradient(var(--grid) 1px,transparent 1px),line
 .home .back.is-wait > *{visibility:hidden}
 .home #fromVideo.fv-wait{min-height:414px}
 @media (min-width:600px){.home #fromVideo.fv-wait{min-height:314px}}
-/* The whole path card opens the real path. */
-.home .pth{position:relative}
-.home .pth h3 a{color:inherit;text-decoration:none}
-.home .pth h3 a::after{content:"";position:absolute;inset:0;border-radius:22px}
-.home .pth:hover{border-color:var(--muted)}
-.home .pth h3 a:focus-visible{outline:none}
-.home .pth:focus-within{outline:3px solid var(--accent);outline-offset:2px}
 .home .pth .on-dark{display:none}
 :root[data-theme="dark"] .home .pth .on-dark{display:block}
 :root[data-theme="dark"] .home .pth .on-light{display:none}
