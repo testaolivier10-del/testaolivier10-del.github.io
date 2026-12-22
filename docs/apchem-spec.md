@@ -447,6 +447,7 @@ Chemistry science gets an independent accuracy check, as A&P and ochem do.
   needs-author `trends-explore` item 5.
 
 - 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+36. (2026-12-21, tools v2; `docs/tools-v2-chem-equilibrium-kinetics-brief.md`, branch `claude/tools-v2-chem-lean2`, waiting for review.) `equilibrium-kinetics` rebuilt on the kit: Shift (a cylinder with a piston in a water bath or furnace, the thermometer knob, a Q dial with K as a notch, whole molecules reacting where they are) and Rate (the energy distribution with the tail past Ea magnified, a platinum gauze catalyst). Test yourself has three generated kinds: Predict the shift (nine reactions, ten stresses, Q right after; the drill-only reactions name no temperature and their shown mixture defines K), Energy diagrams and catalysts, Collision energies. The old drill's key for squeezing H₂ + I₂ is corrected (Δn = 0: neither Q nor K changes). Open points: `docs/apchem-needs-author.md` eqk-v2. The same round measured the ICE drill's depth (floors in `scripts/test/apchem-tool-depth.test.mjs`) and logged ice-drill-n2o4-small-k.
 
 ## 8. Open items for the owner
 

@@ -352,10 +352,12 @@
         var sh = g.sheet;
         h.push('<rect class="ek2-sheetsh" x="' + (sh.x + 3) + '" y="' + (sh.y + 4) + '" width="' + sh.w + '" height="' + sh.h + '" rx="6"/><rect class="ek2-sheet" x="' + sh.x + '" y="' + sh.y + '" width="' + sh.w + '" height="' + sh.h + '" rx="6"/>');
         back.setAttribute('viewBox', '0 0 ' + W + ' ' + H); back.setAttribute('width', W); back.setAttribute('height', H);
+        h.push(grads().replace(/ek2g-/g, 'ek2b-') + backLive(g, S.tab === 'shift' && cur().rx.id === 'hi').replace(/url\(#ek2g-/g, 'url(#ek2b-'));
         back.innerHTML = h.join('');
       }
-      function drawFront(){
-        var g = G, s = cur(), rx = s.rx, h = [grads()], furnace = S.tab === 'shift' && rx.id === 'hi';
+      // the parts behind the molecules (the canvas sits between the two svgs): heater, bath or furnace, the gas tint
+      function backLive(g, furnace){
+        var h = [];
         // the heater under the bath: a hot plate (bath) or the furnace's base
         h.push('<rect class="ek2-plate" x="' + (g.bathX0 - 4) + '" y="' + g.bathY1 + '" width="' + (g.bathX1 - g.bathX0 + 8) + '" height="' + g.plateH + '" rx="4"/><rect class="ek2-glowbar" x="' + (g.bathX0 + 10) + '" y="' + (g.bathY1 + 3) + '" width="' + (g.bathX1 - g.bathX0 - 20) + '" height="' + (g.plateH - 6) + '" rx="3"/>');
         if(furnace){
@@ -366,8 +368,13 @@
           h.push('<path class="ek2-water" d="M' + (g.bathX0 + 3) + ' ' + (g.bathY0 + 14) + 'V' + (g.bathY1 - 6) + 'Q' + (g.bathX0 + 3) + ' ' + (g.bathY1 - 2) + ' ' + (g.bathX0 + 8) + ' ' + (g.bathY1 - 2) + 'H' + (g.bathX1 - 8) + 'Q' + (g.bathX1 - 3) + ' ' + (g.bathY1 - 2) + ' ' + (g.bathX1 - 3) + ' ' + (g.bathY1 - 6) + 'V' + (g.bathY0 + 14) + 'Z"/>');
           h.push('<g class="ek2-ice"></g><g class="ek2-steam"></g>');
         }
-        // the cylinder: glass, gas tint (live), piston (live)
         h.push('<rect class="ek2-gas" x="' + (g.vx0 + 2) + '" y="0" width="' + (g.vw - 4) + '" height="0"/>');
+        return h.join('');
+      }
+      function drawFront(){
+        var g = G, s = cur(), rx = s.rx, h = [grads()], furnace = S.tab === 'shift' && rx.id === 'hi';
+        var g = G, s = cur(), rx = s.rx, h = [grads()], furnace = S.tab === 'shift' && rx.id === 'hi';
+        // the cylinder: glass, gas tint (live), piston (live)
         h.push('<path class="ek2-glassbody" d="M' + g.vx0 + ' ' + g.vTop + 'V' + (g.vy1 + 2) + 'Q' + g.vx0 + ' ' + (g.vy1 + 8) + ' ' + (g.vx0 + 8) + ' ' + (g.vy1 + 8) + 'H' + (g.vx1 - 8) + 'Q' + g.vx1 + ' ' + (g.vy1 + 8) + ' ' + g.vx1 + ' ' + (g.vy1 + 2) + 'V' + g.vTop + '"/>');
         // the catalyst gauze (Rate tab): a platinum mesh on a wire, lowered into the gas
         h.push('<g class="ek2-gauze"><path class="ek2-gwire" d=""/><rect class="ek2-gmesh" x="0" y="0" width="0" height="0" rx="2"/><path class="ek2-ghatch" d=""/></g>');
@@ -376,7 +383,6 @@
         h.push('<path class="ek2-shine" d="M' + (g.vx0 + 6) + ' ' + (g.vTop + 10) + 'V' + (g.vy1 - 10) + '"/>');
         // the bath's glass front (over the cylinder's lower part)
         if(!furnace) h.push('<path class="ek2-bathglass" d="M' + g.bathX0 + ' ' + g.bathY0 + 'V' + (g.bathY1 - 6) + 'Q' + g.bathX0 + ' ' + g.bathY1 + ' ' + (g.bathX0 + 6) + ' ' + g.bathY1 + 'H' + (g.bathX1 - 6) + 'Q' + g.bathX1 + ' ' + g.bathY1 + ' ' + g.bathX1 + ' ' + (g.bathY1 - 6) + 'V' + g.bathY0 + '"/>');
-        else h.push('<rect class="ek2-furnfront" x="' + g.bathX0 + '" y="' + (g.bathY1 - 22) + '" width="' + (g.bathX1 - g.bathX0) + '" height="22" rx="4"/>');
         // the thermometer
         h.push('<rect class="ek2-ttube" x="' + (g.tx - 6) + '" y="' + (g.tTop - 6) + '" width="12" height="' + (g.tBot - g.tTop + 4) + '" rx="6"/><circle class="ek2-tbulb" cx="' + g.tx + '" cy="' + g.tBot + '" r="10"/><rect class="ek2-tcol" x="' + (g.tx - 2.5) + '" y="0" width="5" height="0" rx="2.5"/>');
         var tk = []; for(var tt = Math.ceil(rx.T[0] / 10) * 10; tt <= rx.T[1]; tt += 10) tk.push('M' + (g.tx + 6) + ' ' + f1(tY(tt, rx)) + 'h' + (tt % 50 === 0 ? 7 : 4));
@@ -411,11 +417,11 @@
         h.push('<g class="ek2-graph"></g>');
         svg.setAttribute('viewBox', '0 0 ' + g.W + ' ' + g.H); svg.setAttribute('width', g.W); svg.setAttribute('height', g.H);
         svg.innerHTML = h.join('');
-        L.gas = svg.querySelector('.ek2-gas'); L.rod = svg.querySelector('.ek2-rod'); L.pplate = svg.querySelector('.ek2-pplate'); L.phandle = svg.querySelector('.ek2-phandle');
-        L.tcol = svg.querySelector('.ek2-tcol'); L.glow = svg.querySelector('.ek2-glowbar'); L.ice = svg.querySelector('.ek2-ice'); L.steam = svg.querySelector('.ek2-steam');
+        L.gas = back.querySelector('.ek2-gas'); L.rod = svg.querySelector('.ek2-rod'); L.pplate = svg.querySelector('.ek2-pplate'); L.phandle = svg.querySelector('.ek2-phandle');
+        L.tcol = svg.querySelector('.ek2-tcol'); L.glow = back.querySelector('.ek2-glowbar'); L.ice = back.querySelector('.ek2-ice'); L.steam = back.querySelector('.ek2-steam');
         L.needle = svg.querySelector('.ek2-needle'); L.knotch = svg.querySelector('.ek2-knotch'); L.klab = svg.querySelector('.ek2-klab');
         L.graph = svg.querySelector('.ek2-graph'); L.plab = svg.querySelector('.ek2-plab');
-        L.gauze = svg.querySelector('.ek2-gauze'); L.coil = svg.querySelector('.ek2-coil'); L.furnin = svg.querySelector('.ek2-furnin');
+        L.gauze = svg.querySelector('.ek2-gauze'); L.coil = back.querySelector('.ek2-coil'); L.furnin = back.querySelector('.ek2-furnin');
         drawGraphStatic();
       }
       function plainName(k){ return { N2O4: 'N₂O₄', NO2: 'NO₂', H2: 'H₂', I2: 'I₂', HI: 'HI' }[k]; }
@@ -543,6 +549,7 @@
           shown.Q = Qn; shown.K = Kn;
         }
         shown.d = d;
+        if(taps.length) enableTaps();
         paintGraph();
         paintCause();
         settledCheck();
@@ -640,7 +647,7 @@
         enableTaps();
       }
       function catLabel(){ if(catTap) catTap.el.innerHTML = '<span>' + (cur().cat ? 'Remove catalyst' : 'Add catalyst') + '</span>'; }
-      function enableTaps(){ var s = cur(); taps.forEach(function(t){ var i = keysOf(s.rx).indexOf(t.k), d = countsDrawn()[i]; var off = t.n < 0 ? d < 3 : d > 42; t.el.disabled = off; t.el.classList.toggle('is-off', off); }); }
+      function enableTaps(){ var s = cur(), dd = countsDrawn(); taps.forEach(function(t){ var i = keysOf(s.rx).indexOf(t.k), d = dd[i]; var off = t.n < 0 ? d < 3 : d > 42; if(t.off !== off){ t.off = off; t.el.disabled = off; t.el.classList.toggle('is-off', off); } }); }
       function noteChange(s, ch){ ch.k0 = drawnExtent(s); s.last = ch; S.took = null; clearTake(); s.marks.push(s.t); if(s.marks.length > 20) s.marks.shift(); again.hidden = false; kick(); }
       function setT(v){
         var s = cur();
@@ -818,7 +825,7 @@
         } else {
           host.innerHTML = '<figure class="cd-fig ek2-qfig"><div class="ek2-qsvg"></div></figure>';
           var box = host.querySelector('.ek2-qsvg');
-          var draw = function(){ var b = T.fitBox(box, 520, f.kind === 'collide' && !f.cat ? 360 : 300, { w: 260, h: 200 }); box.innerHTML = f.kind === 'collide' ? histSvg(f, b.w, b.h) : energySvg(f, b.w, b.h); };
+          var draw = function(){ var w = Math.round(clamp(box.clientWidth || 520, 300, 760)), hh = Math.round(clamp(w * (f.kind === 'collide' && !f.cat ? 0.78 : 0.6), 230, 470)); box.innerHTML = f.kind === 'collide' ? histSvg(f, w, hh) : energySvg(f, w, hh); var sv = box.querySelector('svg'); if(sv){ sv.setAttribute('width', w); sv.setAttribute('height', hh); sv.style.maxWidth = '100%'; sv.style.height = 'auto'; } };
           T.watchBox(box, draw); draw();
         }
       },
