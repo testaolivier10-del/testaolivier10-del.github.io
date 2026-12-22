@@ -297,7 +297,7 @@
      Every number, word and arrow is computed from what is drawn; force numbers are rounded to 0.01 N first and
      every sum is made of the rounded numbers, so what is printed always adds up. g = 9.8 m/s², ideal fluids. */
   var PURPOSE = { buoy: 'Lower the block into the water: when does it float?', press: 'Move the probe down: how does pressure grow?', flow: 'Squeeze the pipe: what happens to the water?' };
-  var CUE = { buoy: 'Drag down', press: 'Drag down', flow: 'Drag to squeeze the pipe' };
+  var CUE = { buoy: 'Drag down', press: 'Drag down', flow: 'Drag to squeeze it' };
   var OBJ_ORDER = ['wood', 'ice', 'aluminum', 'ball'], OBJ_SHORT = { wood: 'Wood block', ice: 'Ice cube', aluminum: 'Aluminum block', ball: 'Hollow ball' };
   var FL_ORDER = ['water', 'oil', 'salt'];
   var TANK = { w: 0.40, d: 0.25, h: 0.32, H0: 0.22, s: 0.04 };   // buoyancy tank (m): inside width, front to back, wall height, water at the start; string length
@@ -471,7 +471,7 @@
     }
     function knobBoxes(){
       var b = svg.getBoundingClientRect(), k = b.width / G.W, out = [];
-      layer.el.querySelectorAll('.tk2-handle:not([hidden]) .tk2-knob, .tk2-handle:not([hidden]) .tk2-tag, .ft2-picks').forEach(function(e){ var r = e.getBoundingClientRect(); if(r.width) out.push({ x: (r.left - b.left) / k - 4, y: (r.top - b.top) / k - 4, w: r.width / k + 8, h: r.height / k + 8 }); });
+      layer.el.querySelectorAll('.tk2-handle:not([hidden]) .tk2-knob, .tk2-handle:not([hidden]) .tk2-tag, .ft2-picks, .tk2-cue').forEach(function(e){ var r = e.getBoundingClientRect(); if(r.width) out.push({ x: (r.left - b.left) / k - 4, y: (r.top - b.top) / k - 4, w: r.width / k + 8, h: r.height / k + 8 }); });
       return out;
     }
 
@@ -511,7 +511,7 @@
       var x0 = g.cx - TANK.w / 2 * ppm, x1 = g.cx + TANK.w / 2 * ppm, yRim = Zb(TANK.h), ySurf = Zb(s.Hs), yStart = Zb(TANK.H0);
       var by = Zb(s.zb), h = s.h * ppm, cy = by - h / 2, out = '';
       // the stand: base, rod, the clamp at the hook's height, the arm out over the tank
-      var hookY = Zb(b.hung ? b.hook : TANK.h + 0.30), armY = hookY - 0.17 * ppm, rx = g.rodX;
+      var hookY = Zb(b.hung ? b.hook : hookRange()[1]), armY = hookY - 0.17 * ppm, rx = g.rodX;
       out += '<rect class="ft2-base" x="' + n1(rx - 0.07 * ppm) + '" y="' + n1(g.gy - 9) + '" width="' + n1(0.16 * ppm) + '" height="9" rx="3"/>';
       out += '<rect x="' + n1(rx - 4) + '" y="' + n1(g.top + 4) + '" width="8" height="' + n1(g.gy - g.top - 8) + '" fill="url(#ft2-steel)" rx="3"/>';
       out += '<rect class="ft2-clamp" x="' + n1(rx - 9) + '" y="' + n1(armY - 9) + '" width="18" height="18" rx="3"/><rect x="' + n1(g.cx) + '" y="' + n1(armY - 3) + '" width="' + n1(rx - g.cx) + '" height="6" fill="url(#ft2-steel)" rx="2"/>';
@@ -540,7 +540,7 @@
       out += '<line class="ft2-tick0" x1="' + n1(x1 + 2) + '" x2="' + n1(x1 + 12) + '" y1="' + n1(yStart) + '" y2="' + n1(yStart) + '"/>';
       gW.innerHTML = out;
       // the forces, one scale for this object in this liquid
-      var fmax = Math.max(FT.mass(o) * GR, rhoF() * FT.volume(o) * GR), fs = Math.min(0.26 * ppm, (g.gy - g.top) * 0.36) / Math.max(fmax, 0.1);
+      var fmax = Math.max(FT.mass(o) * GR, rhoF() * FT.volume(o) * GR), fs = Math.min(Math.min(0.26 * ppm, (g.gy - g.top) * 0.36) / Math.max(fmax, 0.1), (H - 6 - (g.floor - s.h * ppm / 2)) / Math.max(FT.mass(o) * GR, 0.1));
       var fr = arrow(g.cx, cy, 0, s.Fg2 * fs, 'is-fg') + arrow(g.cx - 10, cy, 0, -s.Fb2 * fs, 'is-fb');
       if(b.hung && s.T2 > 0) fr += arrow(g.cx + 10, cy, 0, -s.T2 * fs, 'is-sc');
       if(s.N2 > 0) fr += arrow(g.cx + 10, cy, 0, -s.N2 * fs, 'is-n');
@@ -593,7 +593,7 @@
       var av = knobBoxes();
       av.push({ x: dcx - dr - 2, y: dcy - dr - 2, w: 2 * dr + 4, h: 2 * dr + 4 }, { x: px - 8, y: py - 8, w: 16, h: 16 });
       gL.innerHTML = labelsFit([
-        g.ph ? null : { s: p.d === 0 ? 'at the surface' : M.fixed(p.d, 2) + ' m deep', x: px + 30, y: py + 5, cls: 'is-depth', avoid: av },
+        g.ph ? null : { s: p.d === 0 ? 'at the surface' : M.fixed(p.d, 2) + ' m deep', x: px - 30, y: py + 5, anchor: 'end', cls: 'is-depth', avoid: av },
         { s: 'gauge ' + M.fixed(p.gauge, 1) + ' kPa', x: dcx + dr + 8, y: dcy - 2, cls: 'is-p is-big', avoid: av },
         { s: 'v ' + N2(p.v) + ' m/s', x: x1 + 10, y: hy - 18, cls: 'is-v', avoid: av },
         { s: N2(p.range) + ' m out', x: landX, y: g.gy - 8, anchor: 'middle', cls: 'is-v', avoid: av },
@@ -672,7 +672,7 @@
           valuetext: function(){ var s = buoyState(); return s.pct + ' percent under; scale reads ' + N2(s.T2) + ' newtons' + (s.slack ? '; string slack, it floats' : ''); },
           onStart: function(){ hideCue(true); tourDid('hook'); cause.take(null); }, onInput: function(v){ st.buoy.hook = v; paint(); }, onEnd: function(){ sayState(); } });
         H_.hand = K.handle(layer, { key: null, chip: false, label: 'The object: drag it up or down to hold it there with your hand; let go to release it', value: 0.1, min: 0, max: 0.40, step: 0.001,
-          at: function(){ var s = buoyState(); return [G.cx, Zb(s.zb) - s.h * G.ppm / 2]; },
+          at: function(){ var s = buoyState(); return [G.cx + s.h * G.ppm / 2 + 30, Zb(s.zb) - s.h * G.ppm / 2]; },
           pick: function(x, y){ var h = FT.height(obj()); return clamp(Math.round((G.floor - y - h * G.ppm / 2) / G.ppm * 1000) / 1000, 0, 0.40); }, dir: function(){ return 90; },
           keys: function(v, key, shift){ var s = buoyState(), d = shift ? 0.02 : 0.005; if(key === 'ArrowDown') return clamp(Math.round((s.zb - d) * 1000) / 1000, 0, 0.40); if(key === 'ArrowUp') return clamp(Math.round((s.zb + d) * 1000) / 1000, 0, 0.40); return undefined; },
           valuetext: function(){ var s = buoyState(); return s.pct + ' percent under; ' + (s.held ? (s.H2 > 0 ? 'your hand holds it up with ' : 'your hand pushes it down with ') + N2(Math.abs(s.H2)) + ' newtons' : 'free'); },
@@ -776,17 +776,17 @@
       if(!kit || cause.el.classList.contains('is-take')) return;
       var parts, pre = '', nm = (window.innerWidth || 1000) < 640;
       if(st.tab === 'buoy'){
-        var s = buoyState(), fg = 'F_g ' + N2(s.Fg2) + ' N', fb = 'F_b ' + N2(s.Fb2) + ' N';
+        var s = buoyState(), fg = 'weight ' + N2(s.Fg2) + ' N', fb = (nm ? 'buoyant ' : 'buoyant force ') + N2(s.Fb2) + ' N';
         var under = s.pct >= 100 ? 'all under' : s.pct <= 0 ? 'in the air' : s.pct + '% under';
         if(st.buoy.hung){
-          if(s.slack) parts = [{ t: under, role: 'fb' }, { t: fb + ' = ' + fg, role: 'eq' }, { t: nm ? 'string slack: floats' : 'string slack: it floats', role: 'res' }];
-          else if(s.pct <= 0) parts = [{ t: 'in the air: F_b 0 N', role: 'fb' }, { t: 'scale reads ' + N2(s.T2) + ' N', role: 'sc' }];
-          else parts = [{ t: under + ': ' + fb, role: 'fb' }, { t: (nm ? '' : 'scale ') + N2(s.Fg2) + ' − ' + N2(s.Fb2) + ' = ' + N2(s.T2) + ' N', role: 'sc' }];
+          if(s.slack) parts = [{ t: under + ': ' + fb, role: 'fb' }, { t: '= ' + fg, role: 'fg' }, { t: nm ? 'string slack: floats' : 'string slack: it floats', role: 'res' }];
+          else if(s.pct <= 0) parts = [{ t: 'in the air: buoyant 0 N', role: 'fb' }, { t: 'scale reads the ' + fg, role: 'sc' }];
+          else parts = [{ t: under + ': ' + fb, role: 'fb' }, { t: 'scale ' + N2(s.Fg2) + ' − ' + N2(s.Fb2) + ' = ' + N2(s.T2) + ' N', role: 'sc' }];
         } else if(s.held){
-          parts = [{ t: under + ': ' + fb, role: 'fb' }, { t: Math.abs(s.H2) < 0.005 ? 'balances ' + fg : (s.H2 > 0 ? 'hand holds up ' : 'hand pushes down ') + N2(Math.abs(s.H2)) + ' N', role: 'hand' }];
+          parts = [{ t: under + ': ' + fb, role: 'fb' }, { t: Math.abs(s.H2) < 0.005 ? 'balances the ' + fg : (s.H2 > 0 ? 'hand holds up ' : 'hand pushes down ') + N2(Math.abs(s.H2)) + ' N', role: 'hand' }];
         } else if(s.moving){
           var up = s.Fb > FT.mass(obj()) * GR;
-          pre = 'Moving:'; parts = [{ t: up ? 'F_b more than F_g' : 'F_g more than F_b', role: up ? 'fb' : 'fg' }, { t: up ? 'rises' : 'sinks', role: 'res' }];
+          pre = 'Moving:'; parts = [{ t: up ? 'buoyant force more than weight' : 'weight more than buoyant force', role: up ? 'fb' : 'fg' }, { t: up ? 'rises' : 'sinks', role: 'res' }];
         } else if(s.onFloor){
           parts = [{ t: 'all under: ' + fb, role: 'fb' }, { t: 'less than ' + fg, role: 'fg' }, { t: 'floor pushes ' + N2(s.N2) + ' N', role: 'res' }];
         } else parts = [{ t: under + ': ' + fb, role: 'fb' }, { t: '= ' + fg, role: 'fg' }, { t: s.pct >= 100 ? 'hovers' : 'floats', role: 'res' }];
@@ -800,11 +800,8 @@
       }
       var q2 = st.tab + '|' + pre + '|' + parts.map(function(x){ return x.t; }).join('|');
       if(q2 === causeQ) return; causeQ = q2;
-      cause.set(parts.map(function(x){ return { t: x.t, role: x.role, join: x.join, say: x.t.replace(/F_g/g, 'F g').replace(/F_b/g, 'F b') }; }), pre);
-      subsCause();
+      cause.set(parts, pre);
     }
-    /* F_g and F_b in the cause line's pills: real subscripts */
-    function subsCause(){ cause.el.querySelectorAll('.tk2-cz').forEach(function(e){ if(/F_[gb]/.test(e.innerHTML)) e.innerHTML = e.innerHTML.replace(/F_([gb])/g, 'F<sub>$1</sub>'); }); }
 
     /* ---------------------------------------------------------------- "?" */
     var ref = document.createElement('div'); ref.className = 'ls-sec ft2-ref';
@@ -825,10 +822,11 @@
     function hideCue(used){ if(cue && cue.active()) cue.hide(used); }
     var tourDid = function(id){ if(tour) tour.did(id); };
     if(kit){
-      var SIDES = { buoy: ['left', 'left'], press: ['left', 'below'], flow: ['below', 'below'] }, cueAt = function(k, side){ return function(){
+      var SIDES = { buoy: ['left', 'right'], press: ['right', 'right'], flow: ['left', 'left'] }, cueAt = function(k, side){ return function(){
           var h2 = H_[k === 'buoy' ? 'hook' : k === 'press' ? 'probe' : 'd2']; if(!h2 || !G || h2.el.hidden) return [0, 0];
           var r = h2.knob.getBoundingClientRect(), b = svg.getBoundingClientRect(), s = b.width / G.W;
           if(side === 'below') return [(r.left + r.width / 2 - b.left) / s, (r.bottom - b.top) / s + 4];
+          if(side === 'right') return [(r.right - b.left) / s + 6, (r.top + r.height / 2 - b.top) / s];
           return [(r.left - b.left) / s - 6, (r.top + r.height / 2 - b.top) / s];
         }; };
       ['buoy', 'press', 'flow'].forEach(function(k){
@@ -887,12 +885,12 @@
       if(tabs && tabs.value() !== v) tabs.value(v);
       syncPicks(); fadeBox(); layout();
       if(user) T.event('apphys-tool-drive', { tool: 'fluids-tank', drive: v });
-      setTimeout(function(){ if(cue && !(tour && tour.active())) cue.show(); }, 80);
+      setTimeout(function(){ if(cue && !(tour && tour.active()) && cue.show()) paint(); }, 80);
     }
     function shown(m){
       st.mode = m;
       if(m !== 'explore'){ if(sim){ sim.end(); st.buoy.y = sim.state.y; sim = null; } hand = null; if(raf){ cancelAnimationFrame(raf); raf = 0; } if(tour) tour.stop(); if(cue) cue.hide(false); return; }
-      setTimeout(function(){ built = ''; layout(); if(cue && !(tour && tour.active())) cue.show(); }, 30);
+      setTimeout(function(){ built = ''; layout(); if(cue && !(tour && tour.active()) && cue.show()) paint(); }, 30);
     }
     stage.__ft = { st: st, geo: function(){ return G; }, buoy: buoyState, press: pressState, flow: flowState, drawn: function(){ return drawn; }, layout: layout, sim: function(){ return sim; },
       set: function(o){ Object.assign(st[st.tab], o); if(o.obj || o.fl){ syncPicks(); built = ''; layout(); } else { makeControls(); paint(); } }, pipeR: function(x){ return rad(x); }, vAt: function(x){ return vAt(x); },
@@ -900,7 +898,7 @@
     stage.setAttribute('data-tab', 'buoy');
     return {
       shown: shown,
-      kit2: function(pane, s){ LS = s; setTimeout(function(){ layout(); if(cue) cue.show(); }, 30);
+      kit2: function(pane, s){ LS = s; setTimeout(function(){ layout(); if(cue && cue.show()) paint(); }, 30);
         return { stage: stage, ref: ref, about: [(function(){ var d = document.createElement('div'); d.className = 'bt-intro'; d.innerHTML = data.intro || ''; return d; })()] }; },
       plain: function(){ host.appendChild(stage); host.appendChild(ref); setTimeout(layout, 30); }
     };

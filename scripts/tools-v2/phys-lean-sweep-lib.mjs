@@ -63,7 +63,7 @@ export const layoutProbe = (o) => {
   labs.forEach(x => {
     inS(x.r, x.n);
     const svg = x.el.ownerSVGElement, k = svg ? svg.getBoundingClientRect().width / svg.viewBox.baseVal.width : 1;
-    [x.el, ...x.el.querySelectorAll('text, tspan')].forEach(t => { if (!t.textContent.trim() || t.closest('.fb2-sub, .pl2-sub, .eb2-sub')) return; const fs = parseFloat(getComputedStyle(t).fontSize) * (t.ownerSVGElement ? k : 1); if (fs < 10.95) out.push('text under 11 px: ' + x.n + ' ' + fs.toFixed(1)); });
+    [x.el, ...x.el.querySelectorAll('text, tspan')].forEach(t => { if (!t.textContent.trim() || t.closest('.fb2-sub, .pl2-sub, .eb2-sub, .ft2-sub, .cl2-sub')) return; const fs = parseFloat(getComputedStyle(t).fontSize) * (t.ownerSVGElement ? k : 1); if (fs < 10.95) out.push('text under 11 px: ' + x.n + ' ' + fs.toFixed(1)); });
   });
   // pills: a group's box; two labels of one group (a pill's two lines) are one label
   const groups = o.groups ? [...document.querySelectorAll(o.groups)].filter(shown).map(e => ({ n: 'pill "' + e.textContent.trim().slice(0, 30) + '"', r: R(e), el: e })) : [];
