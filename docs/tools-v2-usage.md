@@ -100,3 +100,23 @@ Batch 5 (owner said start, 2026-12-19): budget 6,000,000 agent tokens, stop line
 
 | Date | Agent (task) | Tokens | Batch 5 total |
 |---|---|---|---|
+| 2026-12-19 | AP Statistics lean builder (sampling lab, sampling distributions) | 514,439 | 514,439 |
+| 2026-12-19 | AP Statistics review (sampling lab, sampling distributions) | 264,754 | 779,193 |
+| 2026-12-20 | AP Statistics fix round | 303,484 | 1,082,677 |
+| 2026-12-20 | AP Statistics targeted recheck | 220,058 | 1,302,735 |
+| 2026-12-20 | APES lean builder (cycles, earth and climate, population growth) | 703,064 | 2,005,799 |
+| 2026-12-20 | APES review | 369,437 | 2,375,236 |
+| 2026-12-20 | APES fix round | 385,263 | 2,760,499 |
+| 2026-12-20 | APES content recheck | 238,141 | 2,998,640 |
+| 2026-12-20 | AP Calculus AB lean builder (area and volume, motion lab; cut by a server restart, resumed; count as reported) | 586,432 | 3,585,072 |
+| 2026-12-20 | AP Calculus AB review (area and volume, motion lab) | 361,189 | 3,946,261 |
+| 2026-12-20 | AP Calculus AB fix round (area and volume, motion lab) | 283,382 | 4,229,643 |
+| 2026-12-20 | AP Calculus AB targeted recheck (area and volume) | 222,950 | 4,452,593 |
+
+Batch 5 ended 2026-12-20 at 4,452,593 counted (a further group would pass the 5.2M stop line). Built, reviewed, fixed, rechecked and integrated: AP Stats sampling lab and sampling distributions; APES cycles, earth and climate, population growth; AP Calc area and volume, motion lab. Done: 76 of 145 (69 live, 7 integrated on claude/tools-v2-all, waiting for the owner's OK to release).
+
+Batch 6 (owner said "do all that", 2026-12-21): budget 6,000,000 agent tokens, stop line 5,200,000. Groups: AP Bio (meiosis and nondisjunction, operons), APES (climate change, soil texture, dose and response); plus the owner-approved no-repeat guard in every course's shared drill and the Chem radius sync; a third group if it fits.
+
+| Date | Agent (task) | Tokens | Batch 6 total |
+|---|---|---|---|
+| 2026-12-21 | No-repeat guard in every course drill + Chem radius sync | 235,504 | 235,504 |

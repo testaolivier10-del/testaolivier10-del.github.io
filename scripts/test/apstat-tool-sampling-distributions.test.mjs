@@ -95,3 +95,33 @@ test('sampling-distributions: the AP® shape rules', () => {
   assert.equal(S.theory(p, 99).normal, false);   // np = 9.9
   assert.equal(S.theory(p, 100).normal, true);   // np = 10
 });
+
+/* Review fixes (2026-12-19), must fix 3: every number printed agrees as written.
+   Over 6,000 seeds of mean, proportion and difference problems, the z line's x
+   is the question's value as printed, its center is the printed parameter, its
+   SD is the one the SD line prints, and z worked from those printed numbers
+   rounds to the printed z. */
+test('sampling-distributions: z from the printed numbers gives the printed z (6,000 seeds)', () => {
+  const tex = h => [...h.matchAll(/encoding="application\/x-tex">([^<]*)</g)].map(m => m[1].replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&'));
+  const num = s => +String(s).replace(/−/g, '-');
+  let n = 0;
+  for (let s = 1; n < 6000; s++) {
+    const types = ['mean', 'prop', 'diff'], ty = types[s % 3], cs = data.contexts.filter(c => c.types.includes(ty));
+    if (!cs.length) continue;
+    const c = cs[s % cs.length], p = S.generate(M.rng(s), c, ty), w = `${c.id} ${ty} seed ${s}`;
+    const zl = p.solution.map(tex).flat().find(x => /^z = \\frac/.test(x));
+    if (!zl) continue; // no normal model in this problem
+    n++;
+    const m = /^z = \\frac\{(.+?) - \(?(.+?)\)?\}\{(.+?)\} = (\S+)$/.exec(zl);
+    assert.ok(m, `${w}: z line "${zl}"`);
+    const [xp, cp, sp, zp] = m.slice(1).map(num);
+    const dz = (m[4].split('.')[1] || '').length;
+    assert.ok(dz >= 2, `${w}: z printed to ${dz} places`);
+    assert.equal(M.fixed((xp - cp) / sp, dz), M.fixed(zp, dz), `${w}: (${xp} − ${cp}) / ${sp} is not ${zp}`);
+    const q = tex(p.steps.find(st => st.key === 'prob').label)[0], qx = /([<>]) (\S+)\)$/.exec(q);
+    assert.equal(num(qx[2]), xp, `${w}: the question asks ${qx[2]}, the solution uses ${xp}`);
+    const sdl = p.solution.map(tex).flat().find(x => /^\\sigma_\{|^SD:|\\sqrt\{\\frac\{\\sigma_1/.test(x)) || (p.solution.find(x => /^SD:/.test(x)) ? tex(p.solution.find(x => /^SD:/.test(x)))[0] : '');
+    assert.ok(new RegExp(`= ${m[3].replace(/\./g, '\\.')}$`).test(sdl), `${w}: SD line "${sdl}" does not print ${m[3]}`);
+    if (ty === 'mean') assert.ok(p.text.includes(`\\mu = ${m[2]}$`) || p.text.includes(`μ = ${m[2]} `) || p.text.includes(`>${m[2]}<`), `${w}: center ${m[2]} is not the printed μ`);
+  }
+});

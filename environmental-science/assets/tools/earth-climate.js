@@ -4,30 +4,9 @@
    content environmental-science/data/tools/earth-climate.json (served filtered as
    assets/tool-data/earth-climate.json).
 
-   Explore: four views of one planet, picked with chips; every picture is
-   drawn from the model's numbers.
-     Seasons      Earth seen side-on with sunlight from the left; the axis
-                  tilt seen from the sun is the sun's declination, so the
-                  overhead sun sits on the right latitude. A small orbit shows
-                  the axis keeping its direction. The noon sky at the chosen
-                  latitude (sun height, the beam spread over the ground, day
-                  length) and, on wide screens, daily sunlight by latitude.
-                  Controls: date, latitude.
-     Winds        The globe with its belts and surface winds; its atmosphere
-                  is drawn thick along the right edge, where the six cells
-                  (Hadley, Ferrel, polar) turn as loops of air, rising with
-                  cloud and rain at 0° and 60°, sinking dry at 30° and the
-                  poles. Control: a weather balloon's latitude (it rides the
-                  surface leg of its cell; drag it on the globe or the air).
-     Rain shadow  Ocean air over a mountain: dry rate to the cloud base, wet
-                  rate in the cloud, dry rate down the far side; rain and
-                  forest on one side, desert on the other. Controls: height,
-                  humidity, "Send the air over" (animated; reduced motion
-                  shows the end).
-     El Niño      The equatorial Pacific in cross-section: trade winds, the
-                  Walker circulation's rising rainy air, warm pool,
-                  thermocline and upwelling off Peru. La Niña, neutral, El
-                  Niño, or both side by side.
+   Explore (tools v2, docs/tools-v2-apenv-earth-climate-brief.md; kit assets/course/tool-kit2.js): four tabs, the
+   main control on each picture: drag Earth round its orbit (Seasons), the weather balloon along the globe (Winds),
+   the mountain's peak (Rain shadow), the trade wind arrow (El Niño). See explore() below.
    Test yourself: ApEnvTools.drill over the model's generate(), each problem
    with a figure from its own numbers that never shows the answer before it
    is given. */
@@ -67,7 +46,7 @@
     T.modes(app, { slug: 'earth-climate',
       explore: function(host){ ex = explore(host, data); },
       quiz: function(host){ quiz(host, data); },
-      onShow: function(m){ if(m !== 'explore' && ex) ex.stop(); },
+      onShow: function(m){ if(ex) ex.shown(m); },
       studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
   });
 
@@ -419,250 +398,541 @@
   }
 
   /* ======================================================= explore */
-  var SCENES = [{ id: 'sun', label: 'Seasons' }, { id: 'winds', label: 'Winds' }, { id: 'shadow', label: 'Rain shadow' }, { id: 'enso', label: 'El Niño' }];
+  /* ------------------------------------------------------- explore (tools v2) */
+  /* docs/tools-v2-apenv-earth-climate-brief.md. Four tabs, one idea each, the main control on the picture:
+       Seasons      drag Earth round its orbit (the axis keeps pointing the same way); your town at noon beside it: the
+                    sun's height over a house, the house's shadow, the beam spread on the ground, the day's length.
+                    Latitude is a quiet knob in the town. Play runs a year.
+       Winds        drag the weather balloon along the globe: its cell lights up, with its surface wind and whether
+                    the air rises (clouds, rain) or sinks (deserts).
+       Rain shadow  drag the mountain's peak: the air parcel (a bubble with its thermometer) climbs, cools, makes a
+                    cloud at the cloud base, rains on the windward side, then sinks and warms on the far side.
+                    Humidity is a quiet knob on the sea.
+       El Niño      drag the trade wind arrow from strong (La Niña) to weak (El Niño): the warm water, the rain clouds
+                    and the thermocline move together; the upwelling and the fish off Peru follow. */
+  var SC = [{ value: 'sun', label: 'Seasons' }, { value: 'winds', label: 'Winds' }, { value: 'shadow', label: 'Rain shadow', short: 'Rain' }, { value: 'enso', label: 'El Niño' }];
+  var ECC = 0.0167, AU = 149.6;   // orbit eccentricity; mean distance, million km (perihelion about January 3)
+  function sunDist(day){ var nu = (day - 3) / 365.25 * 2 * Math.PI; return AU * (1 - ECC * ECC) / (1 + ECC * Math.cos(nu)); }
+
   function explore(host, data){
-    var X0 = data.explore || {}, LS = null, nid = T.nid('ec'), anim = null, touched = false;
-    var st = { scene: 'sun', day: 172, lat: 40, wlat: 15, H: X0.H || 3, rh: X0.rh || 75, T0: X0.T0 || 25, at: null, a: 1.5, cmp: false };
-    try{ var m = /scene=(\w+)/.exec(location.hash); if(m && SCENES.some(function(s){ return s.id === m[1]; })) st.scene = m[1]; }catch(e){}
-    function $(q){ return host.querySelector(q) || (LS ? LS.root.querySelector(q) : null); }
-    host.innerHTML = '<section class="bt-problem ec-card" aria-labelledby="' + nid + '-h"><h2 id="' + nid + '-h" class="sr-only">Earth and climate explorer</h2>' +
-      '<div class="ec-fig"><svg class="ec-svg" role="img" xmlns="http://www.w3.org/2000/svg"></svg></div>' +
-      '<div class="ec-ctl">' +
-        '<div class="ec-scenes ec-chips" role="group" aria-label="View">' + SCENES.map(function(s){ return '<button type="button" class="tchip ec-scene" data-s="' + s.id + '" aria-pressed="false">' + esc(s.label) + '</button>'; }).join('') + '</div>' +
-        '<div class="ec-g" data-g="sun"></div><div class="ec-g" data-g="winds"></div><div class="ec-g" data-g="shadow"></div>' +
-        '<div class="ec-g" data-g="enso"><div class="ec-enso ec-chips" role="group" aria-label="Pacific conditions">' +
-          '<button type="button" class="tchip ec-es" data-a="-1.5" aria-pressed="false">La Niña</button><button type="button" class="tchip ec-es" data-a="0" aria-pressed="false">Neutral</button><button type="button" class="tchip ec-es" data-a="1.5" aria-pressed="false">El Niño</button><button type="button" class="tchip ec-cmp" aria-pressed="false">Side by side</button></div></div>' +
-      '</div>' +
-      '<div class="ec-say"></div>' +
-      T.moreHtml('<div class="ec-more-sun"><p class="bt-small">Jump to a date</p><div class="bt-buttons"><button type="button" class="bt-btn ec-jump" data-d="80">March equinox</button><button type="button" class="bt-btn ec-jump" data-d="172">June solstice</button><button type="button" class="bt-btn ec-jump" data-d="266">September equinox</button><button type="button" class="bt-btn ec-jump" data-d="355">December solstice</button></div></div>' +
-        '<div class="ec-more-shadow"></div><div class="ec-more-enso"></div>', 'dates, starting temperature, El Niño strength') +
-      '<div class="ec-nums"></div><p class="sr-only ec-live" role="status" aria-live="polite"></p></section>';
-    var say = T.announcer($('.ec-live'));
-    var cue = T.cue('Drag the date through the year and watch the noon sun climb and fall.');
-    $('.ec-ctl').insertBefore(cue.el, $('.ec-ctl').firstChild);
-    function act(){ if(!touched){ touched = true; cue.done(); } }
-    function dateText(d){ return E.dateOf(d).text; }
-    var sDay = T.slider({ label: 'Date', min: 1, max: 365, step: 1, value: st.day, onInput: function(v){ st.day = v; act(); draw(); speak(); } });
-    var sLat = T.slider({ label: 'Latitude', min: -80, max: 80, step: 1, value: st.lat, onInput: function(v){ st.lat = v; act(); draw(); speak(); } });
-    var sW = T.slider({ label: 'Balloon latitude', min: -88, max: 88, step: 1, value: st.wlat, onInput: function(v){ st.wlat = v; act(); draw(); speak(); } });
-    var sH = T.slider({ label: 'Mountain height', min: 0.5, max: 5, step: 0.5, value: st.H, unit: 'km', onInput: function(v){ st.H = v; st.at = null; act(); draw(); speak(); } });
-    var sRh = T.slider({ label: 'Humidity of the ocean air', min: 30, max: 95, step: 5, value: st.rh, unit: '%', onInput: function(v){ st.rh = v; st.at = null; act(); draw(); speak(); } });
-    var sT0 = T.slider({ label: 'Starting temperature', min: 10, max: 32, step: 1, value: st.T0, unit: '°C', onInput: function(v){ st.T0 = v; st.at = null; draw(); speak(); } });
-    var sA = T.slider({ label: 'Niño 3.4 anomaly', min: -2.5, max: 2.5, step: 0.1, value: st.a, unit: '°C', onInput: function(v){ st.a = v; st.cmp = false; act(); draw(); speak(); } });
-    // the sliders show words, not raw numbers
-    function relabel(sl, f){ var o = sl.el.querySelector('output'), inp = sl.input; var up = function(){ o.textContent = f(+inp.value); inp.setAttribute('aria-valuetext', f(+inp.value)); }; inp.addEventListener('input', up); sl.el.querySelectorAll('.bt-step').forEach(function(b){ b.addEventListener('click', up); }); up(); sl.relabel = up; }
-    relabel(sDay, dateText); relabel(sLat, E.latText); relabel(sW, E.latText);
-    $('[data-g="sun"]').appendChild(sDay.el); $('[data-g="sun"]').appendChild(sLat.el);
-    $('[data-g="winds"]').appendChild(sW.el);
-    var go = document.createElement('div'); go.className = 'ls-act ec-go';
-    go.innerHTML = '<button type="button" class="btn-press sm ls-btn ls-pri ec-send">Send the air over</button>';
-    $('[data-g="shadow"]').appendChild(sH.el); $('[data-g="shadow"]').appendChild(sRh.el); $('[data-g="shadow"]').appendChild(go);
-    $('.ec-more-shadow').appendChild(sT0.el); $('.ec-more-enso').appendChild(sA.el);
-    var svg = $('.ec-svg');
-    /* Drag on the picture. Seasons: drag Earth around the orbit inset to set
-       the date (the inset is the date control), or drag on the globe or the
-       latitude chart to set the latitude. Winds: drag the balloon up and
-       down the globe. Rain shadow: drag the mountain's top. */
-    var dragMode = null;
-    T.dragOn(svg, function(x, y, ph){
-      if(ph === 'start'){ stop(); dragMode = null; }
-      var g = geo;
-      if(st.scene === 'sun'){
-        if(ph === 'start'){
-          var o = g.orbit, gl = g.globe, ch = g.chart;
-          if(o && Math.hypot((x - o.x) / o.r, (y - o.y) / (o.r * 0.62)) < 1.6) dragMode = 'date';
-          else if(gl && Math.hypot(x - gl.cx, y - gl.cy) < gl.R * 1.15) dragMode = 'lat';
-          else if(ch && x > ch.L - 10 && x < ch.R + 10 && y > ch.T - 10 && y < ch.B + 24) dragMode = 'chart';
-          else return false;
-        }
-        if(dragMode === 'date'){
-          var a = Math.atan2(-(y - g.orbit.y) / 0.62, x - g.orbit.x), d = Math.round(172 + a / (2 * Math.PI) * 365);
-          d = ((d - 1) % 365 + 365) % 365 + 1;
-          if(d !== st.day){ st.day = d; sDay.set(d); sDay.relabel(); act(); draw(); }
-        } else if(dragMode === 'lat'){
-          var R = g.globe.R, th = g.globe.th, dx = x - g.globe.cx, dy = y - g.globe.cy;
-          // undo the tilt: latitude from the height along the axis
-          var v = -(dx * Math.sin(th) + dy * Math.cos(th)) / R, lat = Math.round(Math.asin(Math.max(-1, Math.min(1, v))) * 180 / Math.PI);
-          lat = Math.max(-80, Math.min(80, lat));
-          if(lat !== st.lat){ st.lat = lat; sLat.set(lat); sLat.relabel(); act(); draw(); }
-        } else if(dragMode === 'chart'){
-          var l2 = Math.max(-80, Math.min(80, Math.round((x - g.chart.L) / (g.chart.R - g.chart.L) * 180 - 90)));
-          if(l2 !== st.lat){ st.lat = l2; sLat.set(l2); sLat.relabel(); act(); draw(); }
-        }
-      } else if(st.scene === 'winds'){
-        var w = g.wind; if(!w) return false;
-        var dd = Math.hypot(x - w.cx, y - w.cy);
-        if(ph === 'start' && dd > w.r2 + 24) return false;
-        var wl = dd > w.R && x > w.cx ? Math.round(Math.atan2(w.cy - y, x - w.cx) * 180 / Math.PI) : Math.round(Math.asin(Math.max(-1, Math.min(1, (w.cy - y) / w.R))) * 180 / Math.PI);
-        wl = Math.max(-88, Math.min(88, wl));
-        if(wl !== st.wlat){ st.wlat = wl; sW.set(wl); sW.relabel(); act(); draw(); }
-      } else if(st.scene === 'shadow'){
-        var sh = g.shadow; if(!sh) return false;
-        var hh = Math.max(0.5, Math.min(5, Math.round((sh.B - y) / (sh.B - sh.Tp) * sh.zmax * 2) / 2));
-        if(hh !== st.H){ st.H = hh; st.at = null; sH.set(hh); act(); draw(); }
-      } else return false;
-      if(ph === 'end') speak();
-    });
+    var K = window.LevlKit2, X0 = data.explore || {};
+    var st = { tab: 'sun', day: 172, lat: 40, wlat: 15, H: X0.H || 3, rh: X0.rh || 75, T0: X0.T0 || 25, px: 1, a: 0, mode: 'explore', take: false };
+    try{ var q = new URLSearchParams(location.search).get('ch'), m = /scene=(\w+)/.exec(location.hash); var v = q || (m && m[1]); if(SC.some(function(s){ return s.value === v; })) st.tab = v; }catch(e){}
+    var LS = null, G = null, lastW = 0, lastH = 0, tour = null, raf = 0;
+    var stage = document.createElement('div'); stage.className = 'ecv';
+    var tabs = K.tabs({ label: 'Earth and climate', value: st.tab, big: true, items: SC, onChange: function(v){ hideCue(true); setTab(v); } });
+    stage.appendChild(tabs.el);
+    var PURPOSE = { sun: 'Why the tilt, not the distance, makes the seasons', winds: 'Where air rises and sinks, and the winds it drives', shadow: 'Why one side of a mountain is wet and the other dry', enso: 'What weaker trade winds do to the Pacific' };
+    var head = K.head({ purpose: PURPOSE[st.tab], how: { label: 'Show me how', onClick: function(){ startTour(true); } } });
+    stage.appendChild(head.el);
+    var sceneBox = document.createElement('div'); sceneBox.className = 'ecv-scene';
+    sceneBox.innerHTML = '<svg class="ecv-svg" role="img" xmlns="http://www.w3.org/2000/svg" data-ls-text="keep"><defs></defs><g class="ecv-bg"></g><g class="ecv-dyn"></g></svg><div class="ecv-fade" aria-hidden="true"></div>';
+    stage.appendChild(sceneBox);
+    var svg = sceneBox.querySelector('svg'), defs = svg.querySelector('defs'), gBg = svg.querySelector('.ecv-bg'), gDyn = svg.querySelector('.ecv-dyn'), fade = sceneBox.querySelector('.ecv-fade');
+    var layer = K.layer(sceneBox);
+    var lines = document.createElement('div'); lines.className = 'ecv-lines';
+    var cause = K.cause({ label: 'Why' });
+    var player = K.player({ min: 1, max: 365, speed: 55, labels: { play: 'Play a year', again: 'Play a year' },
+      get: function(){ return st.day; }, set: function(v){ st.day = v; cEarth.value(Math.round(v)); paint(); },
+      before: function(){ hideCue(true); st.take = false; if(st.day >= 365) st.day = 1; }, onEnd: function(){ st.take = true; paint(); } });
+    player.el.classList.add('is-sm');
+    lines.appendChild(cause.el); lines.appendChild(player.el); stage.appendChild(lines);
+    var live = document.createElement('p'); live.className = 'tk2-sr'; live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    host.appendChild(stage);
+    var ref = document.createElement('div'); ref.className = 'ecv-ref';
 
-    function S(){ return E.rainShadow({ T0: st.T0, H: st.H, rh: st.rh }); }
-    function size(){
-      var rc = $('.ec-fig').getBoundingClientRect(), w = Math.round(rc.width) || 640, h = Math.round(rc.height) || 0;
-      if(!h || h < 220) h = Math.round(Math.max(300, Math.min(520, w * 0.7)));
-      return [Math.max(300, Math.min(1400, w)), Math.min(900, h)];
+    /* ---------------------------------------------------- helpers */
+    function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+    function r1(v){ return Math.round(v * 10) / 10; }
+    function T_(x, y, s, cls, anchor, size){ return '<text x="' + r1(x) + '" y="' + r1(y) + '" class="' + (cls || '') + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (size ? ' style="font-size:' + size + 'px"' : '') + '>' + esc(s) + '</text>'; }
+    var MC = document.createElement('canvas').getContext('2d'), FAM = null;
+    function tw(t, fs, wt){ if(!FAM) FAM = getComputedStyle(document.body).fontFamily || 'sans-serif'; MC.font = (wt || 800) + ' ' + fs + 'px ' + FAM; return MC.measureText(t).width; }
+    function pill(x, y, t, cls, fs, anchor){ var w = tw(t, fs, 900) + 16, h = fs + 10, x0 = anchor === 'end' ? x - w : anchor === 'start' ? x : x - w / 2; x0 = clamp(x0, 3, G.W - w - 3); return { svg: '<g class="ecv-pill ' + (cls || '') + '"><rect x="' + r1(x0) + '" y="' + r1(y - h / 2) + '" width="' + r1(w) + '" height="' + r1(h) + '" rx="' + r1(h / 2) + '"/>' + T_(x0 + w / 2, y + fs * 0.36, t, '', 'middle', fs) + '</g>', box: [x0, y - h / 2, w, h] }; }
+    function arr(x1, y1, x2, y2, cls, hs){ var h = hs || 9, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, bx = x2 - ux * h, by = y2 - uy * h, k = h * 0.6;
+      return '<g class="' + cls + '"><line x1="' + r1(x1) + '" y1="' + r1(y1) + '" x2="' + r1(bx) + '" y2="' + r1(by) + '"/><polygon points="' + r1(x2) + ',' + r1(y2) + ' ' + r1(bx - uy * k) + ',' + r1(by + ux * k) + ' ' + r1(bx + uy * k) + ',' + r1(by - ux * k) + '"/></g>'; }
+    function cloudP(x, y, s, cls){ return '<g class="' + (cls || 'ecv-cloud') + '" transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(' + r1(s * 100) / 100 + ')"><ellipse cx="0" cy="0" rx="26" ry="10"/><circle cx="-11" cy="-6" r="10"/><circle cx="7" cy="-11" r="13"/><circle cx="20" cy="-3" r="8"/></g>'; }
+    function rainP(x0, x1, y0, y1, n){ var o = ''; for(var i = 0; i < n; i++){ var x = x0 + (x1 - x0) * (i + 0.5) / n; for(var y = y0 + (i % 2) * 7; y + 8 < y1; y += 16) o += '<line class="ecv-rain" x1="' + r1(x) + '" y1="' + r1(y) + '" x2="' + r1(x - 2) + '" y2="' + r1(y + 8) + '"/>'; } return o; }
+    function availH(phone){
+      var sc = sceneBox.getBoundingClientRect(), lh = phone ? 110 : 76;
+      if(phone) return clamp(window.innerHeight - lh - 30, 480, 660);
+      return clamp(window.innerHeight - (sc.top + window.scrollY) - lh - 30, 430, 780);
     }
-    function stop(){ if(anim){ anim.stop(); anim = null; } }
-    function send(){
-      stop(); act();
-      var P = window.ApEnvPlot;
-      st.at = 0;
-      anim = P.loop(function(dt, t){ st.at = Math.min(1, t / 4); draw(); return st.at < 1; }, { duration: 4, still: function(){ st.at = 1; draw(); }, onEnd: function(){ anim = null; st.at = 1; draw(); speak(); } });
-      anim.start();
+    function geo(W){
+      var g = { W: W, phone: W <= 640, wide: W >= 760 }, H = availH(g.phone);
+      g.H = H; g.f = g.phone ? { lab: 12, num: 13, small: 11.5, pill: 12.5 } : { lab: 13.5, num: 15, small: 12.5, pill: 14 };
+      // Seasons: space and the town side by side, or stacked
+      if(g.wide){ g.sp = { x: 0, y: 0, w: Math.round(W * 0.56), h: H }; g.tp = { x: g.sp.w + 8, y: 0, w: W - g.sp.w - 8, h: H }; }
+      else { var sh = Math.round(H * 0.47); g.sp = { x: 0, y: 0, w: W, h: sh }; g.tp = { x: 0, y: sh + 6, w: W, h: H - sh - 6 }; }
+      var S = g.sp; g.re = clamp(Math.min(S.w, S.h) * 0.1, 24, 44); g.rs = clamp(Math.min(S.w, S.h) * 0.09, 18, 40);
+      // the orbit leaves room outside it for the knob beside Earth (re + 22) and the knob itself
+      g.o = { cx: S.x + S.w / 2, cy: S.y + S.h * 0.54, rx: Math.min(S.w * 0.36, S.w / 2 - g.re - 22 - 24), ry: Math.min(S.h * 0.27, S.h * 0.46 - g.re - 22 - 20) };
+      // the town: ground, the house, the sun's arc
+      var Tp = g.tp; g.town = { gy: Tp.y + Tp.h - (g.phone ? 64 : 76), hx: Tp.x + Tp.w * 0.36, R: Math.min(Tp.w * 0.5, Tp.h * 0.62) };
+      // Winds: the globe and its air on the right limb
+      g.gx = g.phone ? W * 0.4 : W * 0.4; g.gcy = H * 0.5; g.R = Math.min(H * 0.36, W * (g.phone ? 0.3 : 0.26)); g.shell = g.R * 0.34;
+      // the wet and dry belts card fills the space the globe leaves: on the right when wide, below it on a phone
+      // (review S8, 2026-12-20: rule 12, no empty bands)
+      g.belt = null;
+      var bx0 = g.gx + g.R + g.shell + 120;
+      if(!g.phone && W - bx0 >= 250) g.belt = { x: bx0, y: g.gcy - 120, w: W - bx0 - 24 };
+      else if(g.phone){ g.gcy = Math.max(g.R + g.shell + 34, H * 0.4); if(H - (g.gcy + g.R + g.shell + 18) >= 160) g.belt = { x: 14, y: g.gcy + g.R + g.shell + 22, w: W - 28 }; else g.gcy = H * 0.5; }
+      // Rain shadow: the profile
+      g.y0 = H - (g.phone ? 74 : 70); g.top = g.phone ? 64 : 54; g.kpx = (g.y0 - g.top) / 5.6; g.peakX = W * 0.5; g.seaX = W * 0.17; g.leeX = W * 0.83;
+      // El Niño: the section
+      g.sea = H * 0.42; g.bot = H - 14; g.wl = W * 0.075; g.el = W * 0.925; g.dk = (g.bot - g.sea - 10) / 230;
+      return g;
     }
-    $('.ec-send').addEventListener('click', send);
 
-    var geo = {};
-    function draw(){
-      var wh = size(), W = wh[0], H = wh[1], phone = W < 560, inner = '', label = '';
-      LAST = {};
-      if(st.scene === 'sun'){
-        var d = E.declination(st.day), ang = E.noonAngle(st.lat, d), dl = E.dayLength(st.lat, d), ins = E.insolation(st.lat, d);
-        if(!phone){
-          var ew = W * 0.56;
-          var es = earthSide(0, 0, ew, H, d, st.lat, { hideAngle: true, calm: true });
-          // Pass 2: the sunlight-by-latitude chart lives in Numbers & setup (as on a phone), so the globe and its noon sky are the picture
-          inner = es.svg + orbit(ew - 70, 54, 46, st.day, false, true) + sky(ew + 12, H * 0.16, W - ew - 16, H * 0.6, ang, dl, ins);
-        } else {
-          var eh = H * 0.56, es2 = earthSide(0, 0, W, eh, d, st.lat, { hideAngle: true, calm: true, avoid: [0, 0, 64 + 28 + 26, 36 + 28 * 0.62 + 14] });
-          inner = es2.svg + orbit(64, 36, 28, st.day, true, true) + sky(4, eh + 4, W - 8, H - eh - 8, ang, dl, ins);
-        }
-        label = dateText(st.day) + ': the sun is overhead at ' + E.latText(M.round(d, 1)) + '. At ' + E.latText(st.lat) + ' the noon sun is ' + (ang > 0 ? f1(ang) + '° above the horizon' : 'below the horizon') + ', daylight lasts ' + f1(dl) + ' hours, and daily sunlight at the top of the atmosphere averages ' + f0(ins) + ' W/m².';
-      } else if(st.scene === 'winds'){
-        inner = windScene(W, H, st.wlat);
-        var b = E.band(st.wlat), v = E.verticalAt(st.wlat);
-        label = 'Globe with its circulation cells. A balloon at ' + E.latText(st.wlat) + ' is in the ' + b.cell + ' cell; the surface wind is the ' + b.wind.toLowerCase() + (v ? '; air ' + (v === 'rise' ? 'rises, so the climate is wet' : 'sinks, so the climate is dry') : '') + '.';
-      } else if(st.scene === 'shadow'){
-        var s = S();
-        inner = shadowScene(W, H, s, st.at);
-        label = 'Air at ' + f0(s.T0) + ' °C and ' + st.rh + '% humidity crosses a ' + f1(s.H) + ' km mountain. ' + (s.cloud ? 'Clouds form at ' + f1(s.lcl) + ' km and rain falls on the ocean side; the summit is ' + f1(s.Ttop) + ' °C and the air reaches the far side at ' + f1(s.Tlee) + ' °C and ' + f0(s.rhLee) + '% humidity: a rain shadow.' : 'The mountain is lower than the cloud base (' + f1(s.lcl) + ' km), so no cloud forms and the air comes down at its starting temperature.');
-      } else {
-        if(st.cmp){
-          var hh = (H - 8) / 2;
-          inner = '<g>' + ensoPanel(0, 0, W, hh, -1.5, nid + 'a', { compact: true, title: 'La Niña' }) + '</g><g>' + ensoPanel(0, hh + 8, W, hh, 1.5, nid + 'b', { compact: true, title: 'El Niño' }) + '</g>';
-          label = 'La Niña above El Niño. La Niña: strong trade winds, warm water and rain over Indonesia, a shallow thermocline and strong upwelling off Peru. El Niño: weak trade winds, warm water and rain shifted east, a deep thermocline off Peru and little upwelling.';
-        } else {
-          inner = ensoPanel(0, 0, W, H, st.a, nid + 'c');
-          var P = E.enso(st.a);
-          label = P.name + ', Niño 3.4 anomaly ' + f1(st.a) + ' °C: trade winds ' + (P.trade < 0.8 ? 'weaker than normal' : P.trade > 1.2 ? 'stronger than normal' : 'normal') + ', upwelling off Peru ' + (P.upwell < 0.8 ? 'weak' : P.upwell > 1.2 ? 'strong' : 'normal') + ', rain centered ' + (P.rainX > 0.35 ? 'over the central Pacific' : 'over Indonesia') + '.';
-        }
+    /* ---------------------------------------------------- controls on the picture */
+    function orbitAt(d, out){ var th = (180 + (d - 172) / 365.25 * 360) * Math.PI / 180, k = out || 0; return [G.o.cx + (G.o.rx + k) * Math.cos(th), G.o.cy - (G.o.ry + k * 0.8) * Math.sin(th)]; }
+    /* the knob rides just outside the orbit, beside Earth (so it never covers Earth); a press on Earth drags it too */
+    function knobAt(d){ return orbitAt(d, G.re + 22); }
+    var cEarth = K.handle(layer, { key: 'apenv-ec-earth', label: 'Date: drag Earth round its orbit', value: st.day, min: 1, max: 365, step: 1, chip: false,
+      at: function(v){ return G ? knobAt(v) : [0, 0]; },
+      pick: function(x, y){ var th = Math.atan2(-(y - G.o.cy) / G.o.ry, (x - G.o.cx) / G.o.rx) * 180 / Math.PI, d = 172 + (th - 180) / 360 * 365.25; d = ((Math.round(d) - 1) % 365 + 365) % 365 + 1; return d; },
+      dir: function(v){ if(!G) return 0; var a = orbitAt(v), b = orbitAt(v + 3); return Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; },
+      valuetext: function(v){ return E.dateOf(v).text + ': noon sun ' + f1(E.noonAngle(st.lat, E.declination(v))) + '° at ' + E.latText(st.lat); },
+      onStart: function(){ player.stop(); st.take = false; hideCue(true); }, onInput: function(v){ st.day = v; tourDid('earth'); paint(); } });
+    var cLat = K.drag(layer, { label: 'Latitude of the town', min: -80, max: 80, step: 1, value: st.lat, quiet: true, track: [0, 0, 1, 0],
+      valuetext: function(v){ return E.latText(v); }, tag: function(v){ return 'Town at ' + E.latText(v); }, tagSide: 'up',
+      onInput: function(v){ st.lat = v; st.take = false; tourDid('lat'); paint(); } });
+    var cBal = K.handle(layer, { key: 'apenv-ec-balloon', label: 'Weather balloon: drag it to a latitude', value: st.wlat, min: -88, max: 88, step: 1, chip: false,
+      at: function(v){ if(!G) return [0, 0]; var rr = G.R + G.shell * 0.5, a = v * Math.PI / 180; return [G.gx + rr * Math.cos(a), G.gcy - rr * Math.sin(a)]; },
+      pick: function(x, y){ var a = Math.atan2(-(y - G.gcy), Math.max(1, x - G.gx)) * 180 / Math.PI; return Math.round(clamp(a, -88, 88)); },
+      dir: function(v){ return -90 - v; }, valuetext: function(v){ var b = E.band(v); return E.latText(v) + ': ' + b.cell + ' cell, ' + b.wind.toLowerCase(); },
+      onStart: function(){ hideCue(true); }, onInput: function(v){ st.wlat = v; tourDid('balloon'); paint(); } });
+    var cPeak = K.drag(layer, { key: 'apenv-ec-peak', label: 'Mountain height: drag the peak', min: 0.5, max: 5, step: 0.1, value: st.H, chip: false, track: [0, 0, 0, 1],
+      valuetext: function(v){ return f1(v) + ' km high'; }, tag: function(v){ return f1(v) + ' km'; }, tagSide: 'right',
+      onInput: function(v){ st.H = v; st.px = 1; stopParcel(); hideCue(true); tourDid('peak'); paint(); }, onEnd: function(){ runParcel(); } });
+    var cRh = K.drag(layer, { label: 'Humidity of the ocean air', min: 30, max: 95, step: 5, value: st.rh, quiet: true, track: [0, 0, 1, 0],
+      valuetext: function(v){ return v + '% humidity'; }, tag: function(v){ return 'Humid ' + v + '%'; }, tagSide: 'up',
+      onInput: function(v){ st.rh = v; st.px = 1; stopParcel(); tourDid('rh'); paint(); }, onEnd: function(){ runParcel(); } });
+    var cTrade = K.drag(layer, { key: 'apenv-ec-trade', label: 'Trade winds: drag from strong (La Niña) to weak (El Niño)', min: -2.5, max: 2.5, step: 0.1, value: st.a, chip: false, track: [0, 0, 1, 0],
+      valuetext: function(v){ var e = E.enso(v); return 'Trade winds ' + tradeWord(e) + ': Niño 3.4 ' + (v > 0 ? '+' : v < 0 ? '−' : '') + f1(Math.abs(v)) + ' °C, ' + e.name; }, tag: function(v){ return 'Trade winds: ' + tradeWord(E.enso(v)); }, tagSide: 'up',
+      onInput: function(v){ st.a = Math.round(v * 10) / 10; hideCue(true); tourDid('trade'); paint(); } });
+    function tradeWord(e){ return e.trade > 1.4 ? 'very strong' : e.trade > 1.12 ? 'strong' : e.trade > 0.88 ? 'normal' : e.trade > 0.45 ? 'weak' : 'very weak'; }
+    var CUE = { sun: ['Drag Earth', 'apenv-ec-earth'], winds: ['Drag the balloon', 'apenv-ec-balloon'], shadow: ['Drag the peak', 'apenv-ec-peak'], enso: ['Drag the trade winds', 'apenv-ec-trade'] };
+    var cues = {};
+    SC.forEach(function(s){ cues[s.value] = K.cue(layer, { key: CUE[s.value][1], text: CUE[s.value][0], side: s.value === 'enso' || s.value === 'winds' ? 'below' : s.value === 'shadow' ? 'left' : 'above', at: function(){ return G ? cueAt(s.value) : [0, 0]; } }); });
+    function cueAt(t){
+      if(t === 'sun'){ var p = knobAt(st.day); return [p[0], p[1] - 24]; }
+      if(t === 'winds'){ var b = cBal; var rr = G.R + G.shell * 0.5, a = st.wlat * Math.PI / 180; return [G.gx + rr * Math.cos(a), G.gcy - rr * Math.sin(a) + 26]; }
+      if(t === 'shadow') return [G.peakX - 26, G.y0 - st.H * G.kpx];
+      return [G.ttx(st.a), G.ty + 26];
+    }
+    function hideCue(used){ var c = cues[st.tab]; if(c && c.active()) c.hide(used); }
+    function hideAllCues(){ SC.forEach(function(s){ if(cues[s.value].active()) cues[s.value].hide(false); }); }
+
+    /* ---------------------------------------------------- tabs */
+    function setTab(v){
+      stopAll(); hideAllCues(); st.tab = v; st.take = false;
+      head.purpose(PURPOSE[v]);
+      try{ var u = new URL(location.href); u.searchParams.set('ch', v); history.replaceState(history.state, '', u.pathname + u.search); }catch(e){}
+      xfade(); layoutNow(true); refHtml();
+      if(st.mode === 'explore') cues[v].show();
+    }
+    function xfade(){ fade.classList.remove('is-on'); void fade.offsetWidth; fade.classList.add('is-on'); }
+    function stopAll(){ player.stop(); stopParcel(); }
+
+    /* ---------------------------------------------------- the rain shadow's parcel */
+    var parcelOn = false;
+    function stopParcel(){ parcelOn = false; cancelAnimationFrame(raf); raf = 0; }
+    function runParcel(){
+      stopParcel();
+      if(K.reduced()){ st.px = 1; xfade(); paint(); return; }
+      st.px = 0; parcelOn = true; var t0 = 0;
+      function fr(t){ if(!parcelOn) return; if(!t0) t0 = t; st.px = Math.min(1, (t - t0) / 3600); paint(); if(st.px < 1) raf = requestAnimationFrame(fr); else { parcelOn = false; raf = 0; } }
+      raf = requestAnimationFrame(fr);
+    }
+    /* the parcel's path: a fraction f (0..1) of the trip -> [x, height in km, side] */
+    function trip(f, S){ return E.parcelTrip(f, G, S.H); }
+    function parcelTemp(S, h, side){ return E.parcelTemp(S, h, side); }
+    function profX(h, side){ return side <= 1 ? G.seaX + (G.peakX - G.seaX) * h / st.H : G.peakX + (G.leeX - G.peakX) * (1 - h / st.H); }
+
+    /* ---------------------------------------------------- paint */
+    var drawnKey = '';
+    function paint(){
+      if(!G) return;
+      var key = st.tab + '/' + G.W + 'x' + G.H;
+      if(drawnKey !== key){ drawnKey = key; defsOnce(); gBg.innerHTML = ({ sun: bgSun, winds: bgWinds, shadow: bgShadow, enso: bgEnso })[st.tab](); }
+      var showC = { sun: [cEarth, cLat], winds: [cBal], shadow: [cPeak, cRh], enso: [cTrade] };
+      [cEarth, cLat, cBal, cPeak, cRh, cTrade].forEach(function(c){ c.hide(showC[st.tab].indexOf(c) < 0); });
+      player.el.hidden = st.tab !== 'sun';
+      ({ sun: paintSun, winds: paintWinds, shadow: paintShadow, enso: paintEnso })[st.tab]();
+      var c = cues[st.tab]; if(c && c.active()) c.place();
+    }
+    function defsOnce(){
+      if(defs.childNodes.length) return;
+      defs.innerHTML = '<radialGradient id="ecv-sunG"><stop offset="0" class="ecv-sun0"/><stop offset="0.6" class="ecv-sun1"/><stop offset="1" class="ecv-sun2"/></radialGradient>' +
+        '<linearGradient id="ecv-space" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ecv-sp0"/><stop offset="1" class="ecv-sp1"/></linearGradient>' +
+        '<linearGradient id="ecv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ecv-sky0"/><stop offset="1" class="ecv-sky1"/></linearGradient>' +
+        '<linearGradient id="ecv-seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ecv-sea0"/><stop offset="1" class="ecv-sea1"/></linearGradient>' +
+        '<radialGradient id="ecv-globe" cx="0.38" cy="0.35" r="0.75"><stop offset="0" class="ecv-gl0"/><stop offset="1" class="ecv-gl1"/></radialGradient>' +
+        '<linearGradient id="ecv-cold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ecv-cold0"/><stop offset="1" class="ecv-cold1"/></linearGradient>';
+    }
+
+    /* ---- Seasons */
+    function bgSun(){
+      var S = G.sp, Tp = G.tp, o = [], O = G.o;
+      o.push('<rect x="' + S.x + '" y="' + S.y + '" width="' + S.w + '" height="' + S.h + '" rx="' + (G.wide ? 0 : 0) + '" fill="url(#ecv-space)"/>');
+      for(var i = 0; i < 46; i++){ var sx = S.x + ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1 * S.w, sy = S.y + ((Math.sin(i * 78.233) * 12345.678) % 1 + 1) % 1 * S.h; o.push('<circle class="ecv-star" cx="' + r1(sx) + '" cy="' + r1(sy) + '" r="' + (i % 5 === 0 ? 1.4 : 0.8) + '"/>'); }
+      o.push('<ellipse class="ecv-orbit" cx="' + r1(O.cx) + '" cy="' + r1(O.cy) + '" rx="' + r1(O.rx) + '" ry="' + r1(O.ry) + '"/>');
+      o.push('<circle cx="' + r1(O.cx) + '" cy="' + r1(O.cy) + '" r="' + r1(G.rs * 1.9) + '" fill="url(#ecv-sunG)"/><circle class="ecv-sun" cx="' + r1(O.cx) + '" cy="' + r1(O.cy) + '" r="' + r1(G.rs) + '"/>');
+      o.push(T_(O.cx + G.rs + 8, O.cy + 4, 'Sun', 'ecv-spl', 'start', G.f.small));
+      // the four dates as ticks on the orbit
+      [[79, 'Mar 20'], [172, 'Jun 21'], [265, 'Sep 22'], [355, 'Dec 21']].forEach(function(dd){ var p = orbitAt(dd[0]), dx = p[0] - O.cx, dy = p[1] - O.cy, L = Math.hypot(dx / O.rx, dy / O.ry) || 1, ox = dx / L / O.rx, oy = dy / L / O.ry, n = Math.hypot(ox, oy) || 1;
+        o.push('<line class="ecv-otick" x1="' + r1(p[0] - ox / n * 6) + '" y1="' + r1(p[1] - oy / n * 6) + '" x2="' + r1(p[0] + ox / n * 6) + '" y2="' + r1(p[1] + oy / n * 6) + '"/>');
+        var side = Math.abs(ox / n) > 0.5, lx = side ? clamp(p[0] - ox / n * 8, S.x + 26, S.x + S.w - 26) : p[0], ly = side ? p[1] + G.re + 22 : p[1] - oy / n * (G.re + 12) + (oy < 0 ? 8 : 0);
+        o.push(T_(lx, ly, dd[1], 'ecv-spl', 'middle', G.f.small)); });
+      // the town: sky, ground, a house
+      var tw0 = G.town;
+      o.push('<rect class="ecv-tsky" x="' + r1(Tp.x) + '" y="' + r1(Tp.y) + '" width="' + r1(Tp.w) + '" height="' + r1(tw0.gy - Tp.y) + '" fill="url(#ecv-sky)"/>');
+      o.push('<rect class="ecv-ground" x="' + r1(Tp.x) + '" y="' + r1(tw0.gy) + '" width="' + r1(Tp.w) + '" height="' + r1(Tp.y + Tp.h - tw0.gy) + '"/>');
+      return o.join('');
+    }
+    function paintSun(){
+      var O = G.o, d = st.day, decl = E.declination(d), p = orbitAt(d), re = G.re, o = [], f = G.f, lat = st.lat;
+      // Earth: lit on the side facing the sun, its axis tilted the same way all year (toward the right of the picture)
+      var sa = Math.atan2(O.cy - p[1], O.cx - p[0]), tilt = 23.44 * Math.PI / 180;
+      o.push('<g class="ecv-earth"><circle class="ecv-enight" cx="' + r1(p[0]) + '" cy="' + r1(p[1]) + '" r="' + r1(re) + '"/>');
+      var a0 = sa - Math.PI / 2, a1 = sa + Math.PI / 2;
+      o.push('<path class="ecv-eday" d="M' + r1(p[0] + re * Math.cos(a0)) + ' ' + r1(p[1] + re * Math.sin(a0)) + ' A' + r1(re) + ' ' + r1(re) + ' 0 0 1 ' + r1(p[0] + re * Math.cos(a1)) + ' ' + r1(p[1] + re * Math.sin(a1)) + 'Z"/>');
+      var axx = Math.sin(tilt), axy = -Math.cos(tilt);
+      o.push('<line class="ecv-eq" x1="' + r1(p[0] - re * axy * -1 * 0 - re * Math.cos(tilt)) + '" y1="' + r1(p[1] - re * Math.sin(tilt)) + '" x2="' + r1(p[0] + re * Math.cos(tilt)) + '" y2="' + r1(p[1] + re * Math.sin(tilt)) + '"/>');
+      o.push('<line class="ecv-axis" x1="' + r1(p[0] - axx * re * 1.55) + '" y1="' + r1(p[1] - axy * re * 1.55) + '" x2="' + r1(p[0] + axx * re * 1.55) + '" y2="' + r1(p[1] + axy * re * 1.55) + '"/>');
+      // the north end of the axis as an arrowhead (north is the end that points up and to the right all year)
+      var nx = p[0] + axx * re * 1.55, ny = p[1] + axy * re * 1.55, pxv = -axy, pyv = axx;
+      o.push('<polygon class="ecv-axn" points="' + r1(nx + axx * 7) + ',' + r1(ny + axy * 7) + ' ' + r1(nx + pxv * 4.5) + ',' + r1(ny + pyv * 4.5) + ' ' + r1(nx - pxv * 4.5) + ',' + r1(ny - pyv * 4.5) + '"/></g>');
+      // its distance from the sun
+      var dist = sunDist(d);
+      // the date and Earth's distance from the sun, top left of space
+      o.push(pill(G.sp.x + 12, G.sp.y + 22, E.dateOf(Math.round(d)).text, 'ecv-date', f.pill, 'start').svg);
+      o.push(T_(G.sp.x + 14, G.sp.y + 52, 'Earth ' + (Math.round(dist * 10) / 10).toFixed(1) + ' million km from the sun', 'ecv-spl', 'start', f.small));
+      // the town at noon
+      var Tp = G.tp, T0 = G.town, gy = T0.gy, hx = T0.hx, ang = E.noonAngle(lat, decl), dlen = E.dayLength(lat, decl), R = T0.R, up = ang > 0;
+      // the sun sits on a circle around the angle's corner, so the ray, the arc and the pill all show the same angle (review S1)
+      var ox = hx + 30, oy = gy - 2, Rr = R * 0.9, sx = ox + Rr * Math.cos(Math.max(ang, -4) * Math.PI / 180), sy = oy - Rr * Math.sin(Math.max(ang, -4) * Math.PI / 180);
+      if(!up) o.push('<rect class="ecv-night" x="' + r1(Tp.x) + '" y="' + r1(Tp.y) + '" width="' + r1(Tp.w) + '" height="' + r1(gy - Tp.y) + '"/>');
+      // the sun's arc and the sun at its noon height
+      o.push('<path class="ecv-arc" d="M' + r1(ox + Rr) + ' ' + r1(oy) + ' A' + r1(Rr) + ' ' + r1(Rr) + ' 0 0 0 ' + r1(ox) + ' ' + r1(oy - Rr) + '"/>');
+      if(up){
+        // the beam: a band of light of one width, spread over more ground the lower the sun
+        var bw = Math.min(46, Tp.w * 0.11), s = Math.sin(ang * Math.PI / 180), cth = Math.cos(ang * Math.PI / 180), foot = bw / Math.max(0.12, s), fx = hx + Tp.w * 0.24;
+        var ux = cth, uy = -s, n = Math.hypot(ux, uy), u0 = ux / n, u1 = uy / n, Lb = R * 0.8;
+        var A = [fx - foot / 2, gy], B = [fx + foot / 2, gy];
+        o.push('<path class="ecv-beam" d="M' + r1(A[0]) + ' ' + r1(A[1]) + ' L' + r1(B[0]) + ' ' + r1(B[1]) + ' L' + r1(B[0] + u0 * Lb) + ' ' + r1(B[1] + u1 * Lb) + ' L' + r1(A[0] + u0 * Lb) + ' ' + r1(A[1] + u1 * Lb) + 'Z"/>');
+        o.push('<line class="ecv-foot" x1="' + r1(A[0]) + '" y1="' + r1(gy + 3) + '" x2="' + r1(B[0]) + '" y2="' + r1(gy + 3) + '"/>');
+        G.foot = foot / bw;
+        o.push('<circle cx="' + r1(sx) + '" cy="' + r1(sy) + '" r="' + r1(G.rs * 1.25) + '" fill="url(#ecv-sunG)"/><circle class="ecv-sun" cx="' + r1(sx) + '" cy="' + r1(sy) + '" r="' + r1(clamp(G.rs * 0.55, 11, 18)) + '"/>');
+        // the angle at the house
+        var ar = 38, aa = ang * Math.PI / 180;
+        o.push('<path class="ecv-ang" d="M' + r1(ox + ar) + ' ' + r1(oy) + ' A' + ar + ' ' + ar + ' 0 0 0 ' + r1(ox + ar * Math.cos(aa)) + ' ' + r1(oy - ar * Math.sin(aa)) + '"/>');
+        o.push('<line class="ecv-ray" x1="' + r1(ox) + '" y1="' + r1(oy) + '" x2="' + r1(sx) + '" y2="' + r1(sy) + '"/>');
+      } else G.foot = null;
+      // the house and its shadow
+      var hw = Math.min(46, Tp.w * 0.12), hh = hw * 0.8, shl = up ? Math.min(Tp.w * 0.34, hh / Math.tan(Math.max(ang, 2) * Math.PI / 180)) : 0;
+      if(up) o.push('<path class="ecv-shadow" d="M' + r1(hx - hw / 2) + ' ' + r1(gy) + ' L' + r1(hx - hw / 2 - shl) + ' ' + r1(gy + 2) + ' L' + r1(hx - hw / 2 - shl) + ' ' + r1(gy + 9) + ' L' + r1(hx + hw / 2) + ' ' + r1(gy + 9) + ' L' + r1(hx + hw / 2) + ' ' + r1(gy) + 'Z"/>');
+      o.push('<rect class="ecv-house" x="' + r1(hx - hw / 2) + '" y="' + r1(gy - hh) + '" width="' + r1(hw) + '" height="' + r1(hh) + '"/><path class="ecv-roof" d="M' + r1(hx - hw / 2 - 5) + ' ' + r1(gy - hh) + ' L' + r1(hx) + ' ' + r1(gy - hh - hw * 0.5) + ' L' + r1(hx + hw / 2 + 5) + ' ' + r1(gy - hh) + 'Z"/><rect class="ecv-door" x="' + r1(hx - 5) + '" y="' + r1(gy - 14) + '" width="10" height="14"/>');
+      // the noon sun's height and the day's length (a 24 hour bar)
+      var lab = up ? 'Noon sun ' + Math.round(ang) + '° up' : 'The sun stays below the horizon';
+      o.push(pill(Tp.x + 12, Tp.y + 22, lab, 'ecv-noon', f.pill, 'start').svg);
+      var bx0 = Tp.x + 12, bw2 = Math.min(Tp.w - 24, 220), by = Tp.y + 50, dayF = clamp(dlen / 24, 0, 1);
+      o.push('<rect class="ecv-dbar" x="' + r1(bx0) + '" y="' + r1(by) + '" width="' + r1(bw2) + '" height="12" rx="6"/><rect class="ecv-dfill" x="' + r1(bx0 + bw2 * (1 - dayF) / 2) + '" y="' + r1(by) + '" width="' + r1(bw2 * dayF) + '" height="12" rx="6"/>');
+      o.push(T_(bx0, by + 30, (Math.round(dlen * 10) / 10).toFixed(1) + ' hours of daylight', 'ecv-dlab', 'start', f.small));
+      gDyn.innerHTML = o.join('');
+      // the controls
+      cEarth.place();
+      var li = G.phone ? 58 : 24; // room for the "Town at 75°N" tag at either end (review S10)
+      cLat.place([Tp.x + li, Tp.y + Tp.h - 22, Tp.x + Tp.w - li, Tp.y + Tp.h - 22]);
+      // the cause line, from what is drawn
+      var nTilt = decl > 1 ? 'north tilts toward the sun' : decl < -1 ? 'south tilts toward the sun' : 'neither pole tilts in';
+      var hemi = lat > 0 ? 'north' : lat < 0 ? 'south' : '', season = Math.abs(decl) <= 1 || !hemi ? '' : (decl > 0) === (lat > 0) ? 'summer' : 'winter';
+      if(st.take && d >= 365) cause.take('Earth is closest to the sun in early January, in the north’s winter: the tilt, not the distance, makes the seasons.');
+      else cause.set([{ t: E.dateOf(Math.round(d)).text, role: 'date' }, { t: nTilt, role: 'tilt' }, { t: (season ? season + ': ' : '') + (up ? 'noon sun ' + Math.round(ang) + '°' : 'no sun at noon') + ', ' + (Math.round(dlen * 10) / 10).toFixed(1) + ' h', role: 'sun' }]);
+      live.textContent = cause.text();
+      G.sunAng = ang; G.dlen = dlen; G.dist = dist;
+    }
+
+    /* ---- Winds */
+    function latXY(lat, r){ var a = lat * Math.PI / 180; return [G.gx + r * Math.cos(a), G.gcy - r * Math.sin(a)]; }
+    function bgWinds(){
+      var o = [], R = G.R, gx = G.gx, gy = G.gcy;
+      o.push('<rect x="0" y="0" width="' + G.W + '" height="' + G.H + '" fill="url(#ecv-space)"/>');
+      for(var i = 0; i < 40; i++){ var sx = ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1 * G.W, sy = ((Math.sin(i * 78.233) * 12345.678) % 1 + 1) % 1 * G.H; o.push('<circle class="ecv-star" cx="' + r1(sx) + '" cy="' + r1(sy) + '" r="0.9"/>'); }
+      // the air: a shell on the right limb (drawn far thicker than it is)
+      var Ro = R + G.shell;
+      o.push('<path class="ecv-air" d="M' + r1(gx) + ' ' + r1(gy - Ro) + ' A' + r1(Ro) + ' ' + r1(Ro) + ' 0 0 1 ' + r1(gx) + ' ' + r1(gy + Ro) + ' L' + r1(gx) + ' ' + r1(gy + R) + ' A' + r1(R) + ' ' + r1(R) + ' 0 0 0 ' + r1(gx) + ' ' + r1(gy - R) + 'Z"/>');
+      o.push('<circle cx="' + r1(gx) + '" cy="' + r1(gy) + '" r="' + r1(R) + '" fill="url(#ecv-globe)"/>');
+      // land hints: green near the equator, tan deserts at 30°, white caps at the poles
+      [-30, 30].forEach(function(l){ var y = gy - R * Math.sin(l * Math.PI / 180), hw = R * Math.cos(l * Math.PI / 180) * 0.62; o.push('<ellipse class="ecv-desert" cx="' + r1(gx - R * 0.15) + '" cy="' + r1(y) + '" rx="' + r1(hw) + '" ry="' + r1(R * 0.08) + '"/>'); });
+      o.push('<ellipse class="ecv-forest" cx="' + r1(gx - R * 0.1) + '" cy="' + r1(gy) + '" rx="' + r1(R * 0.7) + '" ry="' + r1(R * 0.07) + '"/>');
+      [1, -1].forEach(function(sg){ o.push('<path class="ecv-ice" d="M' + r1(gx - R * 0.5) + ' ' + r1(gy - sg * R * 0.87) + ' Q' + r1(gx) + ' ' + r1(gy - sg * R * 0.8) + ' ' + r1(gx + R * 0.5) + ' ' + r1(gy - sg * R * 0.87) + ' A' + r1(R) + ' ' + r1(R) + ' 0 0 ' + (sg > 0 ? 0 : 1) + ' ' + r1(gx - R * 0.5) + ' ' + r1(gy - sg * R * 0.87) + 'Z"/>'); });
+      // the parallels at 0°, 30° and 60°
+      [-60, -30, 0, 30, 60].forEach(function(l){ var y = gy - R * Math.sin(l * Math.PI / 180), hw = R * Math.cos(l * Math.PI / 180); o.push('<path class="ecv-par' + (l === 0 ? ' is-eq' : '') + '" d="M' + r1(gx - hw) + ' ' + r1(y) + ' Q' + r1(gx) + ' ' + r1(y + hw * 0.16) + ' ' + r1(gx + hw) + ' ' + r1(y) + '"/>');
+        o.push(T_(gx - hw - 6, y + 4, E.latText(l) || '0°', 'ecv-latl', 'end', G.f.small)); });
+      return o.join('');
+    }
+    function cellPath(a0, a1, sg){
+      // a loop in the air between latitudes a0 and a1 (degrees from the equator) in one hemisphere
+      var R = G.R + 6, Ro = G.R + G.shell - 6, pt = function(r, a){ return latXY(sg * a, r); }, p1 = pt(R, a0 + 2), p2 = pt(Ro, a0 + 2), p3 = pt(Ro, a1 - 2), p4 = pt(R, a1 - 2);
+      return 'M' + r1(p1[0]) + ' ' + r1(p1[1]) + ' L' + r1(p2[0]) + ' ' + r1(p2[1]) + ' A' + r1(Ro) + ' ' + r1(Ro) + ' 0 0 ' + (sg > 0 ? 0 : 1) + ' ' + r1(p3[0]) + ' ' + r1(p3[1]) + ' L' + r1(p4[0]) + ' ' + r1(p4[1]) + ' A' + r1(R) + ' ' + r1(R) + ' 0 0 ' + (sg > 0 ? 1 : 0) + ' ' + r1(p1[0]) + ' ' + r1(p1[1]) + 'Z';
+    }
+    var CELLS = [['Hadley', 0, 30, 1], ['Ferrel', 30, 60, -1], ['Polar', 60, 90, 1]];   // 1: up at the low edge, poleward aloft
+    function paintWinds(){
+      var o = [], v = st.wlat, b = E.band(v), vert = E.verticalAt(v), R = G.R, f = G.f, sgH = v >= 0 ? 1 : -1;
+      // the cells in both hemispheres, the balloon's lit
+      [1, -1].forEach(function(sg){ CELLS.forEach(function(c){
+        var on = c[0] === b.cell && sg === sgH, Rm = G.R + G.shell / 2, mid = (c[1] + c[2]) / 2;
+        o.push('<path class="ecv-cell' + (on ? ' is-on' : '') + '" d="' + cellPath(c[1], c[2], sg) + '"/>');
+        // the way the air turns: an arrow aloft (poleward for Hadley and polar, toward the equator for Ferrel) and one at the surface
+        var aloftTo = c[3] > 0 ? c[2] : c[1], aloftFrom = c[3] > 0 ? c[1] : c[2], Ra = G.R + G.shell - 6, Rs = G.R + 6;
+        var A1 = latXY(sg * (aloftFrom + (aloftTo - aloftFrom) * 0.3), Ra), A2 = latXY(sg * (aloftFrom + (aloftTo - aloftFrom) * 0.7), Ra);
+        var B1 = latXY(sg * (aloftTo + (aloftFrom - aloftTo) * 0.3), Rs), B2 = latXY(sg * (aloftTo + (aloftFrom - aloftTo) * 0.7), Rs);
+        o.push(arr(A1[0], A1[1], A2[0], A2[1], 'ecv-flow' + (on ? ' is-on' : ''), on ? 10 : 7) + arr(B1[0], B1[1], B2[0], B2[1], 'ecv-flow' + (on ? ' is-on' : ''), on ? 10 : 7));
+        if(on){ var L = latXY(sg * mid, Rm), lx = L[0] + G.shell * 0.6 + 6, lw = tw(c[0] + ' cell', f.lab, 900); if(lx + lw > G.W - 4){ o.push(T_(G.W - 4, L[1] + (sg > 0 ? -G.shell * 0.6 : G.shell * 0.6 + 8), c[0] + ' cell', 'ecv-celll', 'end', f.lab)); } else o.push(T_(lx, L[1] + 4, c[0] + ' cell', 'ecv-celll', 'start', f.lab)); }
+      }); });
+      // weather at the edges: rain clouds where the air rises (0°, 60°), deserts where it sinks (30°)
+      [0, 60, -60].forEach(function(l){ var p = latXY(l, G.R + G.shell + 14); o.push(cloudP(p[0] + 8, p[1], G.phone ? 0.42 : 0.55, 'ecv-cloud') + rainP(p[0] - 4, p[0] + 20, p[1] + 6, p[1] + 20, 3)); });
+      [30, -30].forEach(function(l){ var p = latXY(l, G.R + G.shell + 14); o.push(sunIcon(p[0] + 8, p[1], G.phone ? 5 : 6.5)); });
+      // the surface winds on the globe's face, the balloon's band bold
+      [[15, -1], [45, 1], [75, -1], [-15, -1], [-45, 1], [-75, -1]].forEach(function(w){
+        var l = w[0], y = G.gcy - R * Math.sin(l * Math.PI / 180), hw = R * Math.cos(l * Math.PI / 180) * 0.55, bandOn = E.band(l).cell === b.cell && (l > 0) === (v >= 0);
+        var x0 = G.gx - hw * w[1], x1 = G.gx + hw * w[1], tilt = (Math.abs(l) < 30 ? 1 : Math.abs(l) > 60 ? 1 : -1) * (l > 0 ? 1 : -1) * 8;
+        o.push(arr(x0, y - tilt, x1, y + tilt, 'ecv-wind' + (bandOn ? ' is-on' : '') + (Math.abs(l) > 60 ? ' is-polar' : ''), bandOn ? 11 : 8));
+      });
+      var wl = pill(G.gx - R * 0.05, G.gcy - R * Math.sin(v * Math.PI / 180) + (Math.abs(v) < 6 ? -20 : v > 0 ? 22 : -22), b.wind, 'ecv-windl', f.small, 'middle');
+      if(Math.abs(v) < 86) o.push(wl.svg);
+      // the balloon itself, beside its knob
+      var bp = latXY(v, G.R + G.shell * 0.5);
+      o.push('<g class="ecv-balloon" transform="translate(' + r1(bp[0] + 22) + ' ' + r1(bp[1] - 14) + ')"><path class="ecv-bstr" d="M0 12 L-14 22"/><ellipse class="ecv-bb" cx="0" cy="0" rx="9" ry="11"/></g>');
+      // the wet and dry belts, with real places checked against their climate, the balloon's belt lit
+      if(G.belt){
+        var BL = [[0, 'About 0°: air rises, wet', 'Amazon, Congo, Borneo rainforests', '0°: air rises, wet (Amazon, Congo)'], [30, 'About 30°: air sinks, dry', 'Sahara, Arabia, Atacama, central Australia', '30°: air sinks, dry (Sahara, Atacama)'],
+          [60, 'About 60°: air rises, wet', 'Coast of Norway, southeast Alaska', '60°: air rises, wet (Norway, Alaska)'], [90, 'The poles: air sinks, dry', 'Cold deserts of Greenland and Antarctica', 'Poles: air sinks, dry (Antarctica)']];
+        var gb = G.belt, lh = f.small + 11, yb = gb.y + f.lab, near = Math.abs(v), one = G.phone;
+        o.push(T_(gb.x, yb, 'Wet and dry belts', 'ecv-beltT', 'start', f.lab)); yb += lh + 6;
+        BL.forEach(function(row){ var on = Math.abs(near - row[0]) <= 8, rh = one ? lh : lh * 2;
+          o.push('<g class="ecv-belt' + (on ? ' is-on' : '') + '">' + (on ? '<rect x="' + r1(gb.x - 6) + '" y="' + r1(yb - f.small - 4) + '" width="' + r1(gb.w + 6) + '" height="' + r1(rh + 2) + '" rx="8"/>' : '') +
+            (one ? T_(gb.x, yb, row[3], 'ecv-beltA', 'start', f.small) : T_(gb.x, yb, row[1], 'ecv-beltA', 'start', f.small) + T_(gb.x, yb + lh, row[2], 'ecv-beltB', 'start', f.small)) + '</g>');
+          yb += rh + 8; });
       }
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      svg.setAttribute('aria-label', label);
-      svg.innerHTML = inner;
-      geo = LAST; LAST = {};
-      words();
+      // the reading: latitude, cell and what the air does
+      o.push(pill(12, 22, E.latText(v) + ': ' + b.cell + ' cell', 'ecv-date', f.pill, 'start').svg);
+      gDyn.innerHTML = o.join('');
+      cBal.place();
+      var air = vert === 'rise' ? 'air rises: clouds and rain' : vert === 'sink' ? 'air sinks: dry, deserts' : 'air moves along the surface';
+      cause.set([{ t: E.latText(v) + ': ' + b.cell + ' cell', role: 'cell' }, { t: b.wind.toLowerCase().replace(/^./, function(c){ return c.toUpperCase(); }), role: 'wind' }, { t: air, role: vert === 'rise' ? 'wet' : vert === 'sink' ? 'dry' : 'n' }]);
+      live.textContent = cause.text();
     }
-    function speak(){ say(svg.getAttribute('aria-label')); }
 
-    /* ---------------------------------------- caption, Why and Details */
-    function words(){
-      var head = '', why = '', nums = '', pills = [], right = [];
-      if(st.scene === 'sun'){
-        var d = E.declination(st.day), ang = E.noonAngle(st.lat, d), dl = E.dayLength(st.lat, d), ins = E.insolation(st.lat, d);
-        var NH = d > 0.5 ? 'north' : d < -0.5 ? 'south' : '';
-        head = dateText(st.day) + ': ' + (NH ? 'the ' + (NH === 'north' ? 'Northern' : 'Southern') + ' Hemisphere leans toward the sun.' : 'neither hemisphere leans toward the sun (near an equinox).') + (ang > 0 ? '' : ' At ' + E.latText(st.lat) + ' the sun does not rise.');   // the angle and day length are the two readouts above the picture
-        pills = [{ k: 'Noon sun', html: ang > 0 ? f1(ang) + '°' : 'below', tone: 'readout' }];
-        right = [{ k: 'Day', html: f1(dl) + ' h', tone: 'readout' }];
-        why = '<p><b>The tilt makes the seasons.</b> Earth’s axis is tilted 23.5° and keeps pointing the same way (toward Polaris) all year, as the small orbit shows. In June the Northern Hemisphere leans toward the sun; in December the Southern Hemisphere does.</p>' +
-          '<p><b>Two effects, both from the tilt.</b> The hemisphere leaning toward the sun gets a higher noon sun, so each beam lands on less ground (the beam here covers ' + (ang > 0 ? T.F(1 / Math.sin(ang * RAD), 2) : '·') + ' times the area it would from overhead), and its days are longer than 12 hours. More energy per square meter, for more hours: summer.</p>' +
-          '<p><b>Not the distance.</b> Earth is closest to the sun in early January, during the Northern Hemisphere’s winter, and the distance changes by only about 3%.</p>' +
-          '<p><b>Where the sun is overhead.</b> Only between the Tropic of Cancer (23.5°N) and the Tropic of Capricorn (23.5°S): on the June solstice it is over 23.5°N, at the equinoxes over the equator, on the December solstice over 23.5°S. Noon sun angle = 90° − (degrees between your latitude and the overhead sun).</p>' +
-          '<p><b>Insolation by latitude.</b> Averaged over the year the tropics get the most sunlight and the poles the least, which drives the winds and ocean currents that carry heat poleward.</p>';
-        nums = '<h3 class="ls-title-l">Today’s numbers</h3><table class="ls-tbl"><tbody>' +
-          '<tr><th scope="row">Sun overhead at</th><td class="r">' + E.latText(M.round(d, 1)) + '</td></tr>' +
-          '<tr><th scope="row">Noon sun angle</th><td class="r">90 − |' + st.lat + ' − (' + f1(d) + ')| = ' + (ang > 0 ? f1(ang) + '°' : 'below the horizon') + '</td></tr>' +
-          '<tr><th scope="row">Day length</th><td class="r">' + f1(dl) + ' h</td></tr>' +
-          '<tr><th scope="row">Daily sunlight (top of the atmosphere)</th><td class="r">' + f0(ins) + ' W/m²</td></tr></tbody></table>' +
-          '<div class="ec-detchart"></div>';
-      } else if(st.scene === 'winds'){
-        var b = E.band(st.wlat), v = E.verticalAt(st.wlat), A = Math.abs(st.wlat);
-        head = E.latText(st.wlat) + ' rides the ' + b.cell + ' cell. ' + (v === 'rise' ? 'Air rises here: clouds and rain.' : v === 'sink' ? 'Air sinks here: dry' + (A > 80 ? ' and cold.' : ', a desert belt.') : 'Drag the balloon to where its air rises or sinks.');
-        pills = [{ k: 'Wind', html: b.wind.replace(' winds', ''), tone: 'readout' }];
-        right = v ? [{ k: 'Air', html: v === 'rise' ? 'rises: wet' : 'sinks: dry', tone: v === 'rise' ? 'good' : 'warn' }] : [];
-        why = '<p><b>Uneven heating starts it.</b> The equator gets the most direct sunlight, so air there warms, rises, cools and drops its water as rain (the rainforest belt). High up it spreads toward the poles.</p>' +
-          '<p><b>It sinks near 30°.</b> That air, now dry, sinks near 30°N and 30°S, warming as it is compressed: most of the great deserts (Sahara, Arabian, Australian, Kalahari) lie there. At the surface it flows back toward the equator: one loop is the <b>Hadley cell</b>.</p>' +
-          '<p><b>Three cells in each hemisphere.</b> Between 30° and 60° the <b>Ferrel cell</b> turns the other way, with surface air flowing poleward; near 60° it meets cold polar air and rises (rainy, stormy belts). The <b>polar cell</b> sinks at the pole, a cold desert.</p>' +
-          '<p><b>Why the winds blow at an angle.</b> Earth turns under moving air, so winds bend to the right in the Northern Hemisphere and to the left in the Southern (the Coriolis effect). Air flowing toward the equator becomes the trade winds from the northeast (north) and southeast (south); air flowing poleward becomes the westerlies. Winds are named for the direction they come from.</p>';
-        nums = '<h3 class="ls-title-l">The belts</h3><table class="ls-tbl"><thead><tr><th scope="col">Latitude</th><th scope="col">Cell</th><th scope="col">Surface wind</th><th scope="col">Air</th></tr></thead><tbody>' +
-          '<tr><td>0° to 30°</td><td>Hadley</td><td>Trade winds (NE north, SE south)</td><td>Rises at 0°, sinks at 30°</td></tr><tr><td>30° to 60°</td><td>Ferrel</td><td>Westerlies</td><td>Sinks at 30°, rises at 60°</td></tr><tr><td>60° to 90°</td><td>Polar</td><td>Polar easterlies</td><td>Rises at 60°, sinks at the pole</td></tr></tbody></table>';
-      } else if(st.scene === 'shadow'){
-        var s = S(), run = st.at != null && st.at < 1 ? parcelT(s, st.at) : null;
-        head = s.cloud ? (run != null ? 'The air is at ' + f1(run) + ' °C. ' : '') + 'It rains on the ocean side; the air lands ' + f1(s.warmer) + ' °C warmer and far drier: a rain shadow.' : 'The cloud base (' + f1(s.lcl) + ' km) is above the summit: no cloud forms, no rain falls, and the air returns at ' + f0(s.T0) + ' °C.';
-        // the start and far-side temperatures are on the picture, at the ends of the air's path
-        pills = []; right = [];
-        why = '<p><b>Rising air cools.</b> Ocean air pushed up a mountain expands and cools about 10 °C per km while it is dry. Moister air reaches its dew point sooner, so a higher humidity gives a lower cloud base.</p>' +
-          '<p><b>In the cloud it cools more slowly.</b> Water vapor condenses and releases heat, so the air cools only about 6 °C per km. The water falls as rain or snow on the ocean (windward) side, which grows forests.</p>' +
-          '<p><b>Sinking air warms.</b> Past the summit the air, now dry, sinks and warms 10 °C per km all the way down. It arrives warmer and much drier than it started, so the far (leeward) side is a <b>rain shadow</b> desert: Death Valley and the Great Basin behind the Sierra Nevada, the Atacama, Patagonia.</p>';
-        nums = '<h3 class="ls-title-l">The air’s trip</h3><table class="ls-tbl"><tbody>' +
-          '<tr><th scope="row">Dew point of the ocean air</th><td class="r">' + f1(s.Td) + ' °C</td></tr>' +
-          '<tr><th scope="row">Cloud base</th><td class="r">' + (s.cloud ? f1(s.lcl) + ' km, ' + f1(s.Tc) + ' °C' : 'above the summit (' + f1(s.lcl) + ' km)') + '</td></tr>' +
-          '<tr><th scope="row">Summit</th><td class="r">' + f1(s.Ttop) + ' °C</td></tr><tr><th scope="row">Far side</th><td class="r">' + f1(s.Tlee) + ' °C, ' + f0(s.rhLee) + '% humidity</td></tr></tbody></table>' +
-          '<p class="bt-small">Cloud base from the dew point spread: about 125 m per °C between the temperature and the dew point. Rates rounded as the course uses them (10 °C/km dry, 6 °C/km in cloud).</p>';
-      } else {
-        var P = E.enso(st.cmp ? 1.5 : st.a);
-        head = st.cmp ? 'La Niña above, El Niño below. Compare the trade winds, where the rain falls, the thermocline off Peru and the upwelling.' : P.name + ': ' + (P.state === 'nino' ? 'trade winds weaken, warm water spreads east, upwelling off Peru slows, and the rain moves to the central Pacific.' : P.state === 'nina' ? 'trade winds strengthen, warm water piles up in the west, more cold water upwells off Peru, and Indonesia and Australia get heavy rain.' : 'normal trade winds push warm water west; cold, nutrient-rich water upwells off Peru.');
-        pills = st.cmp ? [{ html: 'La Niña vs El Niño', tone: 'readout' }] : [{ k: 'Niño 3.4', html: (st.a > 0 ? '+' : '') + f1(st.a) + ' °C', tone: 'readout' }];
-        right = st.cmp ? [] : [{ html: P.name, tone: P.state === 'nino' ? 'warn' : P.state === 'nina' ? 'accent' : 'ghost' }];
-        why = '<p><b>Normal years.</b> The trade winds blow west along the equator and pile warm surface water up near Indonesia (the sea there stands about half a meter higher). Warm, moist air rises over that warm pool and rains; it sinks over the cool east Pacific (the Walker circulation). Off Peru, cold, nutrient-rich water upwells and feeds one of the richest fisheries on Earth.</p>' +
-          '<p><b>El Niño.</b> The trade winds weaken (or even reverse), warm water sloshes back east, the thermocline off South America deepens and upwelling brings up warm, nutrient-poor water. Plankton and anchovy decline. The rain follows the warm water east: floods in Peru and Ecuador, drought in Indonesia and Australia. Farther away: often a wetter winter in the southern United States and fewer Atlantic hurricanes.</p>' +
-          '<p><b>La Niña.</b> The opposite: stronger trade winds, colder water and stronger upwelling off Peru, heavy rain over Indonesia and Australia, often a drier winter in the southern United States and a busier Atlantic hurricane season.</p>' +
-          '<p><b>How it is called.</b> NOAA uses the sea surface temperature in the Niño 3.4 region of the central-east Pacific: a 3-month average at least 0.5 °C above normal is El Niño, at least 0.5 °C below is La Niña. Events come every 2 to 7 years and last about 9 to 12 months. Together they are ENSO, the El Niño Southern Oscillation.</p>';
-        nums = '<h3 class="ls-title-l">Side by side</h3><table class="ls-tbl"><thead><tr><th scope="col"></th><th scope="col">La Niña</th><th scope="col">El Niño</th></tr></thead><tbody>' +
-          '<tr><th scope="row">Trade winds</th><td>Stronger</td><td>Weaker</td></tr><tr><th scope="row">East Pacific surface</th><td>Cooler</td><td>Warmer</td></tr><tr><th scope="row">Upwelling off Peru</th><td>Stronger</td><td>Weaker</td></tr><tr><th scope="row">Fishing off Peru</th><td>Good</td><td>Poor</td></tr><tr><th scope="row">Indonesia, Australia</th><td>Wetter</td><td>Drier, fires</td></tr><tr><th scope="row">Peru, Ecuador</th><td>Drier</td><td>Floods</td></tr><tr><th scope="row">Southern US winter</th><td>Drier</td><td>Wetter</td></tr><tr><th scope="row">Atlantic hurricanes</th><td>More</td><td>Fewer</td></tr></tbody></table>' +
-          '<p class="bt-small">Thresholds: NOAA Climate Prediction Center (Oceanic Niño Index). The picture is a sketch; temperatures and depths are typical, not measured.</p>';
+    /* ---- Rain shadow */
+    function bgShadow(){
+      var o = [], W = G.W, H = G.H, y0 = G.y0;
+      o.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#ecv-sky)"/>');
+      o.push('<rect class="ecv-sea" x="0" y="' + r1(y0) + '" width="' + r1(G.seaX + 10) + '" height="' + r1(H - y0) + '" fill="url(#ecv-seaG)"/>');
+      o.push('<rect class="ecv-ground" x="' + r1(G.seaX) + '" y="' + r1(y0) + '" width="' + r1(W - G.seaX) + '" height="' + r1(H - y0) + '"/>');
+      // the height scale at the right
+      for(var k = 0; k <= 5; k++){ var y = y0 - k * G.kpx; o.push('<line class="ecv-hgrid" x1="' + r1(W - 46) + '" x2="' + r1(W - 36) + '" y1="' + r1(y) + '" y2="' + r1(y) + '"/>' + T_(W - 8, y + 4, k + ' km', 'ecv-hl', 'end', G.f.small)); }
+      o.push(T_(G.seaX * 0.5, y0 + 24, 'Ocean', 'ecv-hl2', 'middle', G.f.small));
+      return o.join('');
+    }
+    function paintShadow(){
+      var o = [], S = E.rainShadow({ T0: st.T0, H: st.H, rh: st.rh }), y0 = G.y0, k = G.kpx, py = y0 - st.H * k, f = G.f, W = G.W;
+      var lcl = S.lcl, cloud = S.cloud, cb = y0 - Math.min(lcl, st.H) * k;
+      // the mountain: green where it rains, brown on the dry side
+      var wx = G.seaX, px = G.peakX, lx = G.leeX;
+      o.push('<path class="ecv-mtnw' + (cloud ? '' : ' is-dry') + '" d="M' + r1(wx) + ' ' + r1(y0) + ' C' + r1(wx + (px - wx) * 0.4) + ' ' + r1(y0 - st.H * k * 0.2) + ' ' + r1(px - (px - wx) * 0.25) + ' ' + r1(py + 6) + ' ' + r1(px) + ' ' + r1(py) + ' L' + r1(px) + ' ' + r1(y0) + 'Z"/>');
+      o.push('<path class="ecv-mtnl' + (cloud ? '' : ' is-wet') + '" d="M' + r1(px) + ' ' + r1(py) + ' C' + r1(px + (lx - px) * 0.25) + ' ' + r1(py + 6) + ' ' + r1(lx - (lx - px) * 0.4) + ' ' + r1(y0 - st.H * k * 0.2) + ' ' + r1(lx) + ' ' + r1(y0) + ' L' + r1(px) + ' ' + r1(y0) + 'Z"/>');
+      if(st.H > 2.6) o.push('<path class="ecv-snowcap" d="M' + r1(px - (px - wx) * 0.12) + ' ' + r1(py + (y0 - py) * 0.12) + ' L' + r1(px) + ' ' + r1(py) + ' L' + r1(px + (lx - px) * 0.12) + ' ' + r1(py + (y0 - py) * 0.12) + 'Z"/>');
+      // the two towns: trees on the wet side, cactus and sand on the dry side
+      var tx1 = wx + (px - wx) * 0.1, tx2 = lx + (W - 46 - lx) * 0.45;
+      for(var i = 0; i < 4; i++) o.push('<g transform="translate(' + r1(tx1 + i * 13) + ' ' + r1(y0) + ')"><rect class="ecv-trunk" x="-1.5" y="-10" width="3" height="10"/><circle class="' + (cloud ? 'ecv-tree' : 'ecv-tree is-dry') + '" cx="0" cy="-15" r="7"/></g>');
+      o.push('<g transform="translate(' + r1(tx2) + ' ' + r1(y0) + ')"><path class="' + (cloud && S.rhLee < 45 ? 'ecv-cactus' : 'ecv-tree') + '" d="M-3 0 V-22 Q0 -26 3 -22 V0Z M-3 -10 H-8 V-16 M3 -14 H8 V-20"/></g>');
+      // the cloud base, the cloud and its rain on the windward side
+      if(cloud){
+        var cx0 = profX(Math.min(lcl, st.H), 1), cw = Math.max(40, px - cx0);
+        o.push('<line class="ecv-cbase" x1="' + r1(wx - 4) + '" x2="' + r1(px + 10) + '" y1="' + r1(cb) + '" y2="' + r1(cb) + '"/>');
+        var th = Math.max(16, (st.H - lcl) * k);
+        // each cloud's flat bottom sits on the cloud base line (review S9)
+        for(var c = 0; c < 3; c++){ var csc = clamp(th / 26, 0.55, 1.3); o.push(cloudP(cx0 + cw * (0.2 + c * 0.3), cb - 10 * csc - (c % 2) * 3, csc, 'ecv-cloud is-rain')); }
+        o.push(rainP(cx0 - 10, px - 8, cb + 8, y0 - 6, Math.max(3, Math.round(cw / 18))));
       }
-      T.explain($('.ec-say'), '<b>' + esc(head) + '</b>', why);
-      $('.ec-nums').innerHTML = nums;
-      var dc = $('.ec-detchart');
-      if(dc){ var d2 = E.declination(st.day), dw = (window.innerWidth || 1280) <= 640 ? 380 : 520; dc.innerHTML = svgWrap(dw, 230, 'Daily sunlight by latitude on ' + dateText(st.day) + ', with the two solstices dashed', insChart(0, 0, dw, 230, d2, st.lat)); }
-      if(LS){ LS.caption('<b>' + esc(head) + '</b>', 'explore'); LS.pills(pills, 'left', 'explore'); LS.pills(right, 'right', 'explore'); }
-      sync();
+      // the labels along the way (they wait for the parcel to get there)
+      var lt = [];
+      var Tstart = S.T0, Ttop = S.Ttop, Tlee = S.Tlee;
+      var P = trip(st.px, { H: st.H }), here = P[2], h = P[1], Tnow = parcelTemp({ T0: S.T0, lcl: lcl, Tc: S.Tc, Ttop: Ttop, H: st.H }, h, here);
+      if(cloud && (here >= 2 || (here === 1 && h >= lcl))) lt.push(pill(wx + 4, cb + 14, 'cloud base ' + f1(lcl) + ' km', 'ecv-cbl', f.small, 'start'));
+      lt.push(pill(G.seaX * 0.5, y0 - 18, f0(Tstart) + ' °C', 'ecv-t', f.small, 'middle'));
+      if(st.px >= 0.5 || here >= 2) lt.push(pill(px - 30, py - 2, f0(Ttop) + ' °C at the top', 'ecv-t is-top', f.small, 'end'));
+      if(here === 3 && P[0] >= lx - 4) lt.push(pill(Math.min(W - 70, lx + 20), y0 - 58, f0(Tlee) + ' °C, ' + (S.rhLee < 45 ? 'dry' : 'damp'), 'ecv-t is-lee', f.small, 'middle'));
+      lt.forEach(function(x){ o.push(x.svg); });
+      // the air parcel: a bubble with its thermometer reading
+      var bx = P[0], by = y0 - h * k - 16;
+      o.push('<g class="ecv-parcel' + (here === 1 && h > lcl && cloud ? ' is-wet' : '') + '"><circle cx="' + r1(bx) + '" cy="' + r1(by) + '" r="13"/>' + T_(bx, by + 4, f0(Tnow) + '°', 'ecv-pt', 'middle', 11.5) + '</g>');
+      gDyn.innerHTML = o.join('');
+      cPeak.place([px, y0 - 0.5 * k, px, y0 - 5 * k]);
+      cRh.place([G.seaX * 0.18, y0 + 42, G.seaX * 0.9, y0 + 42]);
+      // the cause line, as far as the parcel has got
+      var parts = [{ t: f1(st.H) + ' km range', role: 'mtn' }];
+      if(cloud) parts.push({ t: 'rains, cools to ' + f0(Ttop) + ' °C', role: 'wet' }); else parts.push({ t: 'cools to ' + f0(Ttop) + ' °C, no cloud', role: 'n' });
+      if(st.px >= 1 || here === 3) parts.push(cloud ? { t: 'sinks, warms to ' + f0(Tlee) + ' °C: dry', role: 'dry' } : { t: 'back to ' + f0(Tlee) + ' °C: no rain shadow', role: 'n' });
+      cause.set(parts);
+      live.textContent = cause.text();
+      G.rs0 = S;
     }
-    function sync(){
-      var root = LS ? LS.root : host;
-      root.querySelectorAll('.ec-scene').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-s') === st.scene)); b.classList.toggle('on', b.getAttribute('data-s') === st.scene); });
-      root.querySelectorAll('.ec-g').forEach(function(g){ g.hidden = g.getAttribute('data-g') !== st.scene; });
-      root.querySelectorAll('.ec-es').forEach(function(b){ var on = !st.cmp && Math.abs(+b.getAttribute('data-a') - st.a) < 0.05; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); });
-      var c = root.querySelector('.ec-cmp'); if(c){ c.setAttribute('aria-pressed', String(st.cmp)); c.classList.toggle('on', st.cmp); }
-      ['sun', 'shadow', 'enso'].forEach(function(k){ var el = root.querySelector('.ec-more-' + k); if(el) el.hidden = k !== st.scene; });
-      cue.el.querySelector('.bt-cue-t').textContent = ({ sun: 'Drag the date through the year and watch the noon sun climb and fall.', winds: 'Move the balloon from the equator to the pole.', shadow: 'Send the air over the mountain, then make the mountain taller.', enso: 'Switch between La Niña and El Niño, then compare them side by side.' })[st.scene];
+
+    /* ---- El Niño */
+    function bgEnso(){
+      var o = [], W = G.W, H = G.H, sea = G.sea;
+      o.push('<rect x="0" y="0" width="' + W + '" height="' + r1(sea) + '" fill="url(#ecv-sky)"/>');
+      o.push('<rect x="0" y="' + r1(sea) + '" width="' + W + '" height="' + r1(H - sea) + '" fill="url(#ecv-cold)"/>');
+      o.push('<rect class="ecv-floor" x="0" y="' + r1(G.bot) + '" width="' + W + '" height="' + r1(H - G.bot) + '"/>');
+      // Australia and Indonesia at the left, South America (Peru, the Andes) at the right
+      o.push('<path class="ecv-land" d="M0 ' + r1(sea - 18) + ' L' + r1(G.wl) + ' ' + r1(sea - 10) + ' L' + r1(G.wl + 10) + ' ' + r1(H) + ' L0 ' + r1(H) + 'Z"/>');
+      o.push('<path class="ecv-land" d="M' + W + ' ' + r1(sea - 60) + ' L' + r1(G.el + 22) + ' ' + r1(sea - 70) + ' L' + r1(G.el + 6) + ' ' + r1(sea - 14) + ' L' + r1(G.el - 4) + ' ' + r1(sea) + ' L' + r1(G.el - 14) + ' ' + r1(H) + ' L' + W + ' ' + r1(H) + 'Z"/>');
+      o.push('<path class="ecv-snowcap" d="M' + r1(G.el + 14) + ' ' + r1(sea - 64) + ' L' + r1(G.el + 22) + ' ' + r1(sea - 70) + ' L' + r1(G.el + 30) + ' ' + r1(sea - 66) + 'Z"/>');
+      o.push(T_(6, sea - 26, G.phone ? 'Australia' : 'Australia, Indonesia', 'ecv-landl', 'start', G.f.small), T_(W - 6, sea - 78, 'Peru', 'ecv-landl', 'end', G.f.small));
+      return o.join('');
     }
-    function onClick(e){
-      var b = e.target.closest('.ec-scene');
-      if(b){ stop(); st.scene = b.getAttribute('data-s'); act(); if(st.scene === 'shadow') st.at = null; draw(); speak(); return; }
-      var es = e.target.closest('.ec-es');
-      if(es){ st.a = +es.getAttribute('data-a'); st.cmp = false; sA.set(st.a); act(); draw(); speak(); return; }
-      if(e.target.closest('.ec-cmp')){ st.cmp = !st.cmp; act(); draw(); speak(); return; }
-      var j = e.target.closest('.ec-jump');
-      if(j){ st.day = +j.getAttribute('data-d'); sDay.set(st.day); sDay.relabel(); act(); draw(); speak(); }
+    function paintEnso(){
+      var e = E.enso(st.a), o = [], W = G.W, sea = G.sea, f = G.f, k = G.dk, wl = G.wl, el = G.el;
+      // the warm surface water over the thermocline, deep in the west and shallow in the east
+      var dW = sea + e.dW * k, dE = sea + e.dE * k, mid = sea + (e.dW + e.dE) / 2 * k + (e.dW - e.dE) * 0.08 * k;
+      var warmEnd = wl + (el - wl) * clamp(0.55 + 0.18 * e.a, 0.2, 1);
+      o.push('<defs><linearGradient id="ecv-warm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="ecv-w0"/><stop offset="' + clamp((warmEnd - wl) / (el - wl), 0.15, 1).toFixed(3) + '" class="ecv-w1"/><stop offset="1" class="ecv-w2"/></linearGradient></defs>');
+      o.push('<path class="ecv-warm" d="M' + r1(wl) + ' ' + r1(sea) + ' L' + r1(el) + ' ' + r1(sea) + ' L' + r1(el) + ' ' + r1(dE) + ' Q' + r1((wl + el) / 2) + ' ' + r1(mid) + ' ' + r1(wl) + ' ' + r1(dW) + 'Z" fill="url(#ecv-warm)"/>');
+      o.push('<path class="ecv-thermo" d="M' + r1(wl) + ' ' + r1(dW) + ' Q' + r1((wl + el) / 2) + ' ' + r1(mid) + ' ' + r1(el) + ' ' + r1(dE) + '"/>');
+      o.push(T_((wl + el) * 0.45, mid + 18, 'thermocline', 'ecv-thl', 'middle', f.small), T_((wl + el) * 0.5, G.bot - 12, 'cold, deep water', 'ecv-coldl', 'middle', f.small));
+      o.push(T_(wl + 10, sea + 20, 'warm water', 'ecv-warml', 'start', f.small));
+      // upwelling of cold water off Peru, and the fish that feed on it
+      var up = clamp(e.upwell, 0, 1.9), nUp = Math.round(up * 2.2);
+      for(var u = 0; u < nUp; u++){ var ux = el - 18 - u * 16; o.push(arr(ux, dE + 34, ux, sea + 8, 'ecv-up', 8)); }
+      var nFish = Math.round(clamp(up, 0, 1.6) * 4);
+      for(var fi = 0; fi < nFish; fi++){ var fx = el - 30 - (fi % 3) * 24, fy = sea + 18 + Math.floor(fi / 3) * 14 + (fi % 2) * 5; o.push('<path class="ecv-fish" d="M' + r1(fx) + ' ' + r1(fy) + ' q6 -5 12 0 q-6 5 -12 0z M' + r1(fx + 12) + ' ' + r1(fy) + ' l5 -4 v8z"/>'); }
+      o.push('<path class="ecv-boat" d="M' + r1(el - 70) + ' ' + r1(sea - 2) + ' h28 l-5 7 h-18z M' + r1(el - 57) + ' ' + r1(sea - 2) + ' v-16 l10 12z"/>');
+      // the rising air and its rain clouds over the warmest water; the trade winds at the surface blowing west
+      var rx = wl + (el - wl) * e.rainX, ch = (sea - 30) * 0.5;
+      o.push(cloudP(rx - 18, ch, G.phone ? 0.8 : 1.15, 'ecv-cloud is-rain') + cloudP(rx + 22, ch + 8, G.phone ? 0.6 : 0.9, 'ecv-cloud is-rain') + rainP(rx - 36, rx + 40, ch + 14, sea - 4, 6));
+      o.push(arr(rx + 50, ch - 6, Math.min(el - 20, rx + 50 + (el - rx) * 0.5), ch - 6, 'ecv-walker', 8));
+      // the trade wind arrow: its tail is the knob, its head fixed in the west
+      var ty = sea - 26, hx0 = wl + (el - wl) * 0.18, tx = G.ttx(st.a);
+      if(tx - hx0 > 14) o.push(arr(tx, ty, hx0, ty, 'ecv-trade', 14));
+      // the three states as named ticks on the track
+      [[-1.5, 'La Niña'], [0, 'Neutral'], [1.5, 'El Niño']].forEach(function(s){ var x = G.ttx(s[0]); o.push('<line class="ecv-ttick" x1="' + r1(x) + '" x2="' + r1(x) + '" y1="' + r1(ty + 9) + '" y2="' + r1(ty + 15) + '"/>'); });
+      // the Niño 3.4 reading
+      o.push(pill(12, 22, 'Niño 3.4: ' + (st.a > 0 ? '+' : st.a < 0 ? '−' : '') + f1(Math.abs(st.a)) + ' °C, ' + e.name, 'ecv-date is-' + e.state, f.pill, 'start').svg);
+      gDyn.innerHTML = o.join('');
+      cTrade.place([G.ttx(-2.5), ty, G.ttx(2.5), ty]);
+      var where = e.state === 'nino' ? 'warm water moves east' : e.state === 'nina' ? 'warm water piles up west' : 'warm water stays west';
+      cause.set([{ t: 'Trade winds ' + tradeWord(e), role: 'wind' }, { t: where, role: 'n' }, { t: (st.a > 0 ? '+' : st.a < 0 ? '−' : '') + f1(Math.abs(st.a)) + ' °C: ' + e.name, role: e.state }]);
+      live.textContent = cause.text();
+      G.enso = e;
     }
-    host.addEventListener('click', onClick);
+
+    /* ---------------------------------------------------- layout */
+    function layoutNow(force){
+      var W = Math.round(sceneBox.getBoundingClientRect().width);
+      if(!W) return;
+      var H0 = availH(W <= 640);
+      if(!force && W === lastW && H0 === lastH && G){ var c = cues[st.tab]; if(c.active()) c.place(); return; }
+      lastW = W; lastH = H0;
+      G = geo(W);
+      // the trade wind track: strong at the right (a long arrow), weak at the left
+      var hx0 = G.wl + (G.el - G.wl) * 0.18, xs = G.wl + (G.el - G.wl) * 0.86, xw = hx0 + 20;
+      G.ty = G.sea - 26; G.ttx = function(a){ return xs + (xw - xs) * (a + 2.5) / 5; };
+      sceneBox.style.height = G.H + 'px';
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + G.H);
+      drawnKey = '';
+      paint();
+      if(tour && tour.active()) tour.place();
+    }
+
+    /* ---------------------------------------------------- Show me how */
+    function knobOf(c){ return c.el.querySelector('.tk2-knob') || c.el; }
+    function startTour(force){
+      if(st.mode !== 'explore') return;
+      stopTour(); if(force) hideCue(false);
+      var steps = {
+        sun: [{ id: 'earth', text: 'Drag Earth round its orbit: the axis keeps pointing the same way all year.', target: function(){ return knobOf(cEarth); } },
+              { id: 'town', text: 'Your town at noon: the sun’s height, the house’s shadow, the beam spread on the ground, the hours of daylight.', target: function(){ return sceneBox; } },
+              { id: 'lat', text: 'Move the town north or south; Play a year runs the whole orbit.', target: function(){ return knobOf(cLat); } }],
+        winds: [{ id: 'balloon', text: 'Drag the balloon to a latitude: its cell, its surface wind and its weather light up.', target: function(){ return knobOf(cBal); } }],
+        shadow: [{ id: 'peak', text: 'Drag the peak up or down; when you let go, the air climbs over the mountain.', target: function(){ return knobOf(cPeak); } },
+                 { id: 'rh', text: 'Drier or more humid ocean air moves the cloud base.', target: function(){ return knobOf(cRh); } }],
+        enso: [{ id: 'trade', text: 'Drag the trade winds from strong (La Niña) to weak (El Niño) and watch the warm water and the rain move.', target: function(){ return knobOf(cTrade); } }]
+      }[st.tab];
+      tour = K.tour({ key: 'apenv-ec-' + st.tab, label: 'Show me how', steps: steps });
+      if(force) tour.start(true);
+    }
+    function stopTour(){ if(tour){ tour.stop(); tour = null; } }
+    function tourDid(id){ if(tour && tour.active()) tour.did(id); }
+
+    /* ---------------------------------------------------- "?" */
+    function refHtml(){
+      var d = st.day, decl = E.declination(d), h = '<p class="ecv-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use this screen.</p>';
+      if(st.tab === 'sun'){
+        h += '<p><b>Now.</b> ' + esc(E.dateOf(d).text) + ': the sun is overhead at ' + E.latText(Math.round(decl * 10) / 10) + '. At ' + E.latText(st.lat) + ' the noon sun is ' + f1(E.noonAngle(st.lat, decl)) + '° above the horizon and the day lasts ' + f1(E.dayLength(st.lat, decl)) + ' hours. Earth is ' + f1(sunDist(d)) + ' million km from the sun.</p>' +
+          '<p><b>The numbers.</b> Where the sun is overhead (the declination) follows a sine curve: 0° at the equinoxes (March 20, September 22), 23.44°N at the June solstice and 23.44°S at the December solstice. Noon sun angle = 90° − the gap between your latitude and the declination. Day length = 24/π × arccos(−tan latitude × tan declination). A lower sun spreads the same beam over 1/sin(angle) times the ground.</p>' +
+          '<p><b>Distance.</b> Earth’s orbit is nearly a circle (it is drawn tilted, as seen from above at an angle). Earth is closest, about 147 million km, in early January and farthest, about 152 million km, in early July: about 3% apart, too little to make seasons, and the closest point comes in the north’s winter. The Southern Hemisphere has its seasons the other way round.</p>' +
+          T.dataTable(['Date', 'Sun overhead at', 'Noon sun at ' + E.latText(st.lat), 'Daylight'], [[79, 'March equinox'], [172, 'June solstice'], [265, 'September equinox'], [355, 'December solstice']].map(function(x){ var de = E.declination(x[0]); return [x[1], E.latText(Math.round(de * 10) / 10), f1(Math.max(0, E.noonAngle(st.lat, de))) + '°', f1(E.dayLength(st.lat, de)) + ' h']; }), 'The four dates');
+      } else if(st.tab === 'winds'){
+        h += '<p><b>Three cells in each hemisphere.</b> Hadley (0° to about 30°): air heated at the equator rises, cools and rains, flows poleward high up, sinks near 30° (the desert belts) and returns along the surface as the trade winds. Ferrel (30° to 60°): surface air flows poleward as the westerlies and rises near 60°, where it meets polar air. Polar (60° to the pole): cold air sinks over the pole and flows out along the surface as the polar easterlies.</p>' +
+          '<p><b>Why the winds blow at an angle.</b> Earth’s rotation turns moving air to the right in the Northern Hemisphere and to the left in the Southern (the Coriolis effect), so air flowing toward the equator comes from the northeast (north) or southeast (south), and air flowing toward the poles comes from the west. Winds are named for where they come from.</p>' +
+          '<p class="bt-small">The air on the picture is drawn far thicker than it is (it is a thin layer, about 10 to 15 km deep where the weather happens), so the loops can be seen. Real cell edges move with the seasons.</p>';
+      } else if(st.tab === 'shadow'){
+        var S = E.rainShadow({ T0: st.T0, H: st.H, rh: st.rh });
+        h += '<p><b>Now.</b> Ocean air at ' + f0(st.T0) + ' °C and ' + st.rh + '% humidity (dew point ' + f1(S.Td) + ' °C) meets a ' + f1(st.H) + ' km range. ' + (S.cloud ? 'Clouds form at ' + f1(S.lcl) + ' km; the top is ' + f1(S.Ttop) + ' °C; the air reaches the far side at ' + f1(S.Tlee) + ' °C, ' + f1(S.warmer) + ' °C warmer than it started, and drier.' : 'The range is below the cloud base (' + f1(S.lcl) + ' km), so no cloud forms and the air comes down as it went up.') + '</p>' +
+          '<p><b>The rules.</b> Rising air expands and cools about 10 °C per km while it is clear (dry adiabatic rate) and about 6 °C per km inside a cloud, where condensing water releases heat (a typical moist rate; it varies from about 4 to 9 °C per km with temperature). The cloud base is about 125 m higher for each °C between the temperature and the dew point. Sinking air is compressed and warms 10 °C per km.</p>' +
+          '<p><b>The starting temperature</b> is ' + f0(st.T0) + ' °C on the picture. The rain shadow questions with other starting temperatures are in Test yourself.</p>';
+      } else {
+        h += T.dataTable(['', 'La Niña', 'Neutral', 'El Niño'], [
+          ['Trade winds', 'stronger than normal', 'normal (east to west)', 'weaker, can reverse'],
+          ['Warm water', 'piled up in the west', 'in the west', 'spreads east'],
+          ['Thermocline off Peru', 'shallow', 'shallow', 'deeper'],
+          ['Upwelling off Peru', 'strong: good fishing', 'normal', 'weak: anchovy catch falls'],
+          ['Rain', 'heavy over Indonesia and Australia', 'over the western Pacific', 'moves to the central Pacific and Peru; drought in Australia and Indonesia']
+        ], 'The three states side by side') +
+          '<p><b>How it is called.</b> NOAA uses the sea surface temperature in the Niño 3.4 region of the central-east Pacific: a 3-month average at least 0.5 °C above normal is El Niño, at least 0.5 °C below is La Niña. Events come every 2 to 7 years and last about 9 to 12 months. Together they are ENSO, the El Niño Southern Oscillation.</p>' +
+          '<p class="bt-small">On the picture the trade winds set the reading: a teaching link, since in the real ocean the winds and the water drive each other.</p>';
+      }
+      ref.innerHTML = h;
+    }
+    ref.addEventListener('click', function(e){ if(e.target.closest('[data-how]')){ if(LS && LS.close) LS.close(); setTimeout(function(){ startTour(true); }, 280); } });
 
     function studio(pane, s){
       LS = s;
-      T.studioPane(pane, s, { task: { title: 'See what drives seasons, winds, rain shadows and El Niño.' }, stage: [$('.ec-fig')], dock: [$('.ec-ctl')], primary: [sDay.el, sW.el, go, $('.ec-enso')], why: [$('.ec-say')], details: [$('.ec-nums')] });
-      host.removeEventListener('click', onClick);
-      s.root.addEventListener('click', onClick);
-      draw();
-      // The hint points at the control it names; the picture is draggable too.
-      if(s.mode() === 'explore'){
-        var ht = ({ sun: [sDay.input, 'Start here: drag the date, or Earth around its orbit'], winds: [sW.input, 'Start here: drag the balloon up the globe'], shadow: [$('.ec-send'), 'Start here: Send the air over'], enso: [$('.ec-cmp'), 'Start here: try Side by side'] })[st.scene];
-        s.hint({ target: ht[0], text: ht[1] });
-      }
-      if(window.ResizeObserver){ var t = null; new ResizeObserver(function(){ clearTimeout(t); t = setTimeout(function(){ if(!anim) draw(); }, 60); }).observe($('.ec-fig')); }
-      window.addEventListener('resize', function(){ if(!anim) draw(); });
+      K.on(s);
+      s.add('stage', stage, { mode: 'explore' });
+      s.add('details', ref, { mode: 'explore' });
+      stage.setAttribute('data-ls-only', 'explore'); ref.setAttribute('data-ls-only', 'explore');
+      var ab = pane.querySelector('details.tool-about, .tool-about'); if(ab) s.add('about', ab, { mode: 'explore' });
+      s.mode(s.mode());
+      layoutNow(true); refHtml();
+      if(window.ResizeObserver){ var tm = null; new ResizeObserver(function(){ clearTimeout(tm); tm = setTimeout(function(){ layoutNow(); }, 50); }).observe(sceneBox); }
+      window.addEventListener('resize', function(){ setTimeout(function(){ layoutNow(); }, 60); });
+      if(s.mode() === 'explore'){ st.mode = 'explore'; cues[st.tab].show(); paint(); } else st.mode = 'quiz';
+      startTour(false);
+      sceneBox.addEventListener('pointerdown', function(){ hideCue(true); }, true);
+      // a press on Earth drags it (the knob beside it is the same control)
+      svg.addEventListener('pointerdown', function(e){
+        if(st.tab !== 'sun' || !G) return;
+        var r = svg.getBoundingClientRect(), k = r.width / G.W, x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k, p = orbitAt(st.day);
+        if(Math.hypot(x - p[0], y - p[1]) <= G.re + 8){ e.preventDefault(); cEarth.grab(e); }
+      });
     }
-    draw();
-    return { stop: stop, studio: studio };
+    var refT = null, paint0 = paint;
+    paint = function(){ paint0(); if(!parcelOn && !player.playing()){ clearTimeout(refT); refT = setTimeout(refHtml, 150); } };
+
+    window.__ecv = { G: function(){ return G; }, S: function(){ return st; }, busy: function(){ return parcelOn || player.playing(); },
+      set: function(o){ stopAll(); if(o.tab && o.tab !== st.tab){ tabs.value(o.tab); setTab(o.tab); }
+        if(o.day != null){ st.day = o.day; cEarth.value(o.day); } if(o.lat != null){ st.lat = o.lat; cLat.value(o.lat); }
+        if(o.wlat != null){ st.wlat = o.wlat; cBal.value(o.wlat); } if(o.H != null){ st.H = o.H; cPeak.value(o.H); } if(o.rh != null){ st.rh = o.rh; cRh.value(o.rh); }
+        if(o.px != null) st.px = o.px; if(o.a != null){ st.a = o.a; cTrade.value(o.a); } st.take = !!o.take; paint(); },
+      parcel: runParcel, play: function(){ player.start(); } };
+    return {
+      studio: studio,
+      shown: function(m){ st.mode = m; if(m === 'explore'){ setTimeout(function(){ layoutNow(true); }, 30); } else { stopAll(); st.px = 1; stopTour(); hideAllCues(); } }
+    };
   }
 
   /* ================================================== test yourself */
@@ -686,9 +956,9 @@
       var es = earthSide(0, 0, W, H, g.decl, g.lat, { hideAngle: !st.angle, small: phone, calm: true });
       inner = es.svg; label = 'Earth side-on with sunlight from the left: the sun is overhead at ' + E.latText(g.decl) + ', and the place is marked at ' + E.latText(g.lat) + (st.angle ? '; its noon sun is ' + f1(g.angle) + '° up.' : '.');
     } else if(g.kind === 'seasons'){
-      var day = g.month === 6 ? 196 : 15;
+      var day = [15, 46, 74, 105, 135, 166, 196, 227, 258, 288, 319, 349][g.month] || 15;
       inner = orbit(W / 2, H / 2 + 4, Math.min(W * 0.36, H * 0.58), day, phone) + txt(W / 2, 18, 'Seen from above the North Pole; the arrow is the axis tilt', 'ec-t ec-s ec-muted', 'middle');
-      label = 'Earth’s orbit seen from above, with Earth in ' + (g.month === 6 ? 'July' : 'January') + ' and its axis tilt drawn as an arrow that keeps its direction.';
+      label = 'Earth’s orbit seen from above, with Earth in ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][g.month] + ' and its axis tilt drawn as an arrow that keeps its direction.';
     } else if(g.kind === 'cells'){
       inner = windScene(W, H, g.lat, { noLabels: true, quiz: st });
       label = 'A globe and its three circulation cells on each side, with a balloon at ' + E.latText(g.lat) + (st.cell ? '; every cell, wind and belt now labeled.' : '; the labels appear as you answer.');

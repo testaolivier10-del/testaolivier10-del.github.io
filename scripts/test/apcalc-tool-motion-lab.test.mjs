@@ -76,3 +76,17 @@ test('motion-lab: a planted wrong key is caught', () => {
   try { const d = data(); assert.ok(check({ ...d, contexts: d.contexts.filter(c => c.kind === 'dist') }, loadMap()).some(e => /distance/.test(e))); }
   finally { model.generate = real; }
 });
+
+/* Depth (owner 2026-12-16, docs/tools-v2-calc-motion-lab-brief.md "Depth"): distinct problems over 3,000 seeds per kind. */
+test('motion-lab: every kind has a deep pool (distinct problems over 3,000 seeds)', async () => {
+  const { runtime } = await import('../lib/apcalc-tool-checks/_shared.mjs');
+  const { M, model } = runtime('motion-lab');
+  const { readFileSync } = await import('node:fs');
+  const d = JSON.parse(readFileSync(new URL('../../calculus/data/tools/motion-lab.json', import.meta.url), 'utf8'));
+  const MIN = { deriv: 1000, speed: 250, turn: 180, dist: 700, graph: 2000 };
+  for (const c of d.contexts) {
+    const seen = new Set();
+    for (let s = 1; s <= 3000; s++) { const p = model.generate(M.rng(s), c); seen.add(p.text + JSON.stringify(p.steps.map(x => x.cell && x.cell.answer != null ? x.cell.answer : x.cell && x.cell.expr ? x.cell.expr.answer : x.correct))); }
+    assert.ok(seen.size >= MIN[c.kind], `${c.kind}: ${seen.size} distinct problems, want ${MIN[c.kind]}`);
+  }
+});

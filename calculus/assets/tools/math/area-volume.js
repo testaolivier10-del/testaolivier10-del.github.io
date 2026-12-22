@@ -59,6 +59,49 @@
     return s + '\\frac{' + (n === 1 ? '' : n) + '\\pi}{' + f.d + '}';
   }
   function exactTex(v){ var f = fracOf(v); if(f && f.d <= 60) return tn(v); var p = piTex(v); return p; }
+  /* Exact values (review 2026-12-20, must fix 1). v = (n/d) * base, base 1, pi or sqrt 3, known from what was
+     added up (areas and squares: 1; discs, washers and half discs: pi; triangles: sqrt 3). The rational is the best
+     continued fraction approximation with d <= maxD that agrees with v to 1e-9 (relative), or null. */
+  var BASES = { 1: 1, pi: PI, sqrt3: SQ3 };
+  function exact(v, base, maxD){
+    base = base || 1; maxD = maxD || 5000;
+    var x = v / BASES[base], sg = x < 0 ? -1 : 1, y = Math.abs(x), h0 = 0, h1 = 1, k0 = 1, k1 = 0, z = y;
+    for(var i = 0; i < 40; i++){
+      var a = Math.floor(z), h2 = a * h1 + h0, k2 = a * k1 + k0;
+      if(k2 > maxD) break;
+      h0 = h1; h1 = h2; k0 = k1; k1 = k2;
+      if(Math.abs(y - h1 / k1) <= 1e-9 * Math.max(1, y)) return { n: sg * h1, d: k1, base: base };
+      if(z - a < 1e-15) break;
+      z = 1 / (z - a);
+    }
+    return null;
+  }
+  // "\frac{9\sqrt{3}}{280}", "8\pi", "\frac{256}{15}"; plain text "9√3/280", "8π", "256/15"
+  function exactTexOf(e){
+    var n = Math.abs(e.n), s = e.n < 0 ? '-' : '', sym = e.base === 'pi' ? '\\pi' : e.base === 'sqrt3' ? '\\sqrt{3}' : '';
+    if(n === 0) return '0';
+    var top = sym ? (n === 1 ? '' : String(n)) + sym : String(n);
+    return s + (e.d === 1 ? top : '\\frac{' + top + '}{' + e.d + '}');
+  }
+  function exactText(e){
+    var n = Math.abs(e.n), s = e.n < 0 ? '−' : '', sym = e.base === 'pi' ? 'π' : e.base === 'sqrt3' ? '√3' : '';
+    if(n === 0) return '0';
+    var top = sym ? (n === 1 ? '' : String(n)) + sym : String(n);
+    return s + top + (e.d === 1 ? '' : '/' + e.d);
+  }
+  /* What follows "V" or "A": "= 9/70 ≈ 0.129", "= 8", or "≈ 0.129" when there is no exact value (never "= ≈"). */
+  function eqText(v, base, approxOnly){
+    var e = approxOnly ? null : exact(v, base);
+    if(!e) return '≈ ' + dn(v, 3).replace('-', '−');
+    if(e.base === 1 && e.d === 1) return '= ' + exactText(e);
+    return '= ' + exactText(e) + ' ≈ ' + dn(v, 3).replace('-', '−');
+  }
+  function eqTex(v, base, approxOnly){
+    var e = approxOnly ? null : exact(v, base);
+    if(!e) return '\\approx ' + dn(v, 3);
+    if(e.base === 1 && e.d === 1) return '= ' + exactTexOf(e);
+    return '= ' + exactTexOf(e) + ' \\approx ' + dn(v, 3);
+  }
 
   /* -------------------------------------------------------- the gallery */
   var REGIONS = [
@@ -68,7 +111,7 @@
       alt: { f: 'y^2', g: '4', ftex: 'y^2', gtex: '4', ends: [0, 2] }, view: { x: [-1, 5], y: [-1, 3] } },
     { id: 'para-line', name: '4 − x² and x + 2', v: 'x', f: '4 - x^2', g: 'x + 2', ftex: '4 - x^2', gtex: 'x + 2', span: [-3, 2], view: { x: [-3, 2], y: [-1, 5] } },
     { id: 'cubic', name: 'x³ − 3x and x', v: 'x', f: 'x^3 - 3*x', g: 'x', ftex: 'x^3 - 3x', gtex: 'x', span: [-2.5, 2.5], view: { x: [-2.6, 2.6], y: [-3, 3] } },
-    { id: 'cos-para', name: '2cos x and x² − 1', v: 'x', f: '2*cos(x)', g: 'x^2 - 1', ftex: '2\\cos x', gtex: 'x^2 - 1', span: [-2, 2], view: { x: [-2, 2], y: [-1.5, 2.5] } },
+    { id: 'cos-para', name: '2cos x and x² − 1', v: 'x', f: '2*cos(x)', g: 'x^2 - 1', ftex: '2\\cos x', gtex: 'x^2 - 1', span: [-2, 2], approx: true, view: { x: [-2, 2], y: [-1.5, 2.5] } },
     { id: 'in-y', name: 'x = y² and x = y + 2', v: 'y', f: 'y + 2', g: 'y^2', ftex: 'y + 2', gtex: 'y^2', span: [-1.5, 2.5], view: { x: [-1, 5], y: [-1.6, 2.6] } }
   ];
   function compile(s, v){ return M.fn(s, [v]); }
@@ -209,15 +252,22 @@
 
   /* A base region for a problem: { v, top, bot (student syntax), ttex, btex,
      a, b, exact (limits are nice), poly? (coefficients of top - bot) } */
+  /* Depth (review 2026-12-20, must fix 2): a leading coefficient k of 1 to 3 and a gap of 1 to 4, so the area
+     k * gap^3 / 6 takes 12 values (it was 4/3 or 9/2). */
   function regQuadLine(r){
-    var r1 = r.int(-2, 1), r2 = r1 + r.pick([2, 3]), m = r.int(-1, 2), q = r.int(-1, 2);
-    // top = m x + q + (x - r1)(r2 - x)
-    var diff = [-r1 * r2, r1 + r2, -1], g = [q, m], f = padd(g, diff), F = poly(f, 'x'), Gp = poly(g, 'x');
+    var k = r.pick([1, 2, 3]), r1 = r.int(-2, 1), r2 = r1 + r.pick([1, 2, 3, 4]), m = r.int(-1, 2), q = r.int(-1, 2);
+    // top = m x + q + k (x - r1)(r2 - x)
+    var diff = [-k * r1 * r2, k * (r1 + r2), -k], g = [q, m], f = padd(g, diff), F = poly(f, 'x'), Gp = poly(g, 'x');
     return { v: 'x', top: F.s, bot: Gp.s, ttex: F.tex, btex: Gp.tex, a: r1, b: r2, diff: diff, top_p: f, bot_p: g, exact: true };
   }
   function regSqrtLine(r){
     var c = r.pick([1, 2, 3]);
     return { v: 'x', top: 'sqrt(x)', bot: c === 1 ? 'x' : 'x/' + c, ttex: '\\sqrt{x}', btex: c === 1 ? 'x' : '\\frac{x}{' + c + '}', a: 0, b: c * c, exact: true, sqrt: true };
+  }
+  // y = k x^2 + q above the x-axis between two lines: the area k(b^3 - a^3)/3 + q(b - a) (review 2026-12-20)
+  function regParaAxis(r){
+    var k = r.pick([1, 2, 3]), q = r.int(1, 3), a = r.int(-2, 1), b = a + r.pick([1, 2, 3]), P = poly([q, 0, k], 'x');
+    return { v: 'x', top: P.s, bot: '0', ttex: P.tex, btex: '0', a: a, b: b, exact: true, lines: true, extra: 'and the lines $x = ' + tn(a) + '$ and $x = ' + tn(b) + '$' };
   }
   function regCalc(r){
     if(r() < 0.5) return { v: 'x', top: '2*cos(x)', bot: 'x^2 - 1', ttex: '2\\cos x', btex: 'x^2 - 1', calc: true, span: [-2, 2] };
@@ -230,16 +280,26 @@
     return R;
   }
   function dom(R){ return [R.a, R.b]; }
+  // top minus bottom as TeX, with no "- 0"
+  // the integrand top - bottom as TeX: a sum gets brackets (so "\\,dx" reads right), a negative constant bottom turns into "+ c"
+  function diffTex(R){ return R.btex === '0' ? R.ttex : R.ttex + (/^-[\d.]+$/.test(R.btex) ? ' + ' + R.btex.slice(1) : ' - ' + (R.btex.indexOf(' ') > -1 ? '(' + R.btex + ')' : R.btex)); }
+  function sideTex(R){
+    if(R.btex === '0') return /\S [+-] \S/.test(R.ttex) ? '\\left(' + R.ttex + '\\right)' : R.ttex;
+    var b = /^-[\d.]+$/.test(R.btex) ? ' + ' + R.btex.slice(1) : ' - ' + (R.btex.indexOf(' ') > -1 ? '(' + R.btex + ')' : R.btex);
+    return '\\left(' + R.ttex + b + '\\right)';
+  }
+  // an exact rational as TeX, else three decimals
+  function xt(v){ var e = exact(v, 1); return e ? exactTexOf(e) : dn(v, 3); }
   function diffOf(R){ return R.bot === '0' ? R.top : R.top + ' - ' + (plainSum(R.bot) ? R.bot : '(' + R.bot + ')'); }
   function sayRegion(R){
     var V = R.v === 'x' ? 'y' : 'x';
-    var b = R.btex === '0' ? 'the ' + R.v + '-axis' : '$' + V + ' = ' + R.btex + '$';
+    var b = R.btex === '0' ? 'the $' + R.v + '$-axis' : '$' + V + ' = ' + R.btex + '$';
     return 'the region $R$ bounded by $' + V + ' = ' + R.ttex + '$' + (R.extra ? ', ' + b + ' ' + R.extra : ' and ' + b);
   }
   function limitSteps(R, mis){
     var v = R.v, txt = R.calc ? 'a calculator is fine: three decimal places' : 'exact';
     return [
-      stepNum('lo', H('The lower limit of integration (a value of $' + v + '$)'), ans(R.a, mis ? mis.lo : []), { d: 3, hint: H(R.extra ? 'Read the limits from the boundaries: where the curve meets the other boundary, and the line.' : 'The curves meet where $' + R.ttex + ' = ' + R.btex + '$: solve (' + txt + ').'), practice: R.calc ? '3.F' : '1.E' }),
+      stepNum('lo', H('The lower limit of integration (a value of $' + v + '$)'), ans(R.a, mis ? mis.lo : []), { d: 3, hint: H(R.extra ? (R.lines ? 'Read the limits from the boundaries: the two vertical lines.' : 'Read the limits from the boundaries: where the curve meets the other boundary, and the line.') : 'The curves meet where $' + R.ttex + ' = ' + R.btex + '$: solve (' + txt + ').'), practice: R.calc ? '3.F' : '1.E' }),
       stepNum('hi', H('The upper limit of integration'), ans(R.b, mis ? mis.hi : []), { d: 3, practice: R.calc ? '3.F' : '1.E' })
     ];
   }
@@ -250,15 +310,15 @@
   }
   function I(R, body){ return '\\int_{' + tl(R.a) + '}^{' + tl(R.b) + '} ' + body + '\\,d' + R.v; }
   function tl(x){ var f = fracOf(x); return f && f.d <= 4 ? tp(x) : x < 0 ? '{' + dn(x, 3) + '}' : dn(x, 3); }
-  function valTex(v, R){ var e = R.calc ? null : exactTex(v); return e ? e + (fracOf(v) && fracOf(v).d === 1 ? '' : ' \\approx ' + dn(v, 3)) : '\\approx ' + dn(v, 3); }
+  function valTex(v, R, base){ return eqTex(v, base || 1, !!R.calc); } // '= exact \\approx 0.129', or '\\approx 0.129' alone
 
   /* ---------- area in x */
   function genAreaX(r, ctx){
-    var k = r.int(0, 2), R = limitsOf(k === 0 ? regQuadLine(r) : k === 1 ? regSqrtLine(r) : regCalc(r)), D = diffOf(R);
+    var k = r.int(0, 3), R = limitsOf(k === 0 ? regQuadLine(r) : k === 1 ? regSqrtLine(r) : k === 2 ? regCalc(r) : regParaAxis(r)), D = diffOf(R);
     var Ft = M.fn(R.top, ['x']), Fb = M.fn(R.bot, ['x']);
     var A = M.integral(function(x){ return Ft(x) - Fb(x); }, R.a, R.b, 1e-10);
     var A2 = M.integral(function(x){ var d = Ft(x) - Fb(x); return d * d; }, R.a, R.b, 1e-8);
-    var ig = R.top + ' - ' + (plainSum(R.bot) ? R.bot : '(' + R.bot + ')');
+    var ig = diffOf(R);
     var steps = limitSteps(R).concat([
       stepExpr('ig', H('The integrand: top minus bottom'), ig, 'x', dom(R), [
         { expr: '(' + D + ')^2', why: 'Do not square the difference: squaring is for volumes. The area of a thin rectangle is its height (top minus bottom) times dx.' },
@@ -267,20 +327,23 @@
     ]);
     return { ctx: ctx.id, topic: ctx.topic, type: 'areaX',
       text: H('<p>Find the area of ' + sayRegion(R) + '.</p>'), steps: steps,
-      solution: [H('The curves meet where $' + R.ttex + ' = ' + R.btex + '$: $x = ' + tl(R.a) + '$ and $x = ' + tl(R.b) + '$' + (R.calc ? ' (calculator)' : '') + '.'),
-        H('Between them $y = ' + R.ttex + '$ is on top.'), H('$A = ' + I(R, '\\left(' + R.ttex + ' - ' + (R.btex.indexOf(' ') > -1 ? '(' + R.btex + ')' : R.btex) + '\\right)') + ' ' + (R.calc ? '\\approx ' + dn(A, 3) : '= ' + valTex(A, R).replace(/^\\approx /, '')) + '$.')],
+      solution: [H(R.lines ? 'The region runs from the line $x = ' + tl(R.a) + '$ to the line $x = ' + tl(R.b) + '$.' : 'The curves meet where $' + R.ttex + ' = ' + R.btex + '$: $x = ' + tl(R.a) + '$ and $x = ' + tl(R.b) + '$' + (R.calc ? ' (calculator)' : '') + '.'),
+        H('Between them $y = ' + R.ttex + '$ is on top.'), H('$A = ' + I(R, sideTex(R)) + ' ' + valTex(A, R) + '$.')],
       fig: numFig(R, { kind: 'area' }), reg: R };
   }
 
-  /* ---------- area in y */
+  /* ---------- area in y (depth, owner 2026-12-16: about 230 distinct problems) */
   function genAreaY(r, ctx){
     var R;
-    if(r() < 0.6){
-      var r1 = r.int(-2, 0), r2 = r1 + r.pick([2, 3]), m = r1 + r2, q = -r1 * r2, P = poly([q, m], 'y');
-      R = { v: 'y', top: P.s, bot: 'y^2', ttex: P.tex, btex: 'y^2', a: r1, b: r2, exact: true };
+    if(r() < 0.75){
+      // left x = k y^2 + p, right: the line through its points at y = r1 and y = r2
+      var k = r.pick([1, 2, 3]), r1 = r.int(-3, 1), r2 = r1 + r.pick([1, 2, 3, 4]), p0 = r.int(-2, 2);
+      var Lp = poly([p0, 0, k], 'y'), Rp = poly([p0 - k * r1 * r2, k * (r1 + r2)], 'y');
+      R = { v: 'y', top: Rp.s, bot: Lp.s, ttex: Rp.tex, btex: Lp.tex, a: r1, b: r2, exact: true };
     } else {
-      var s = r.pick([1, 2]), c = r.int(0, 2 * s * s), c2 = 2 * s * s - c;
-      var L = poly([-c, 0, 1], 'y'), Rt = poly([c2, 0, -1], 'y');
+      // x = j y^2 - c and x = c2 - j y^2 meet at y = -s and y = s: the area 8 j s^3 / 3 (j of 1 to 3, review 2026-12-20)
+      var j = r.pick([1, 2, 3]), s = r.pick([1, 2, 3]), c = r.int(0, 2 * j * s * s), c2 = 2 * j * s * s - c;
+      var L = poly([-c, 0, j], 'y'), Rt = poly([c2, 0, -j], 'y');
       R = { v: 'y', top: Rt.s, bot: L.s, ttex: Rt.tex, btex: L.tex, a: -s, b: s, exact: true };
     }
     var Ft = M.fn(R.top, ['y']), Fb = M.fn(R.bot, ['y']);
@@ -296,13 +359,15 @@
       text: H('<p>Find the area of the region $R$ bounded by $x = ' + R.ttex + '$ and $x = ' + R.btex + '$. Integrate with respect to $y$.</p>'), steps: steps,
       solution: [H('The curves meet where $' + R.ttex + ' = ' + R.btex + '$: $y = ' + tl(R.a) + '$ and $y = ' + tl(R.b) + '$.'),
         H('Horizontal strips run from $x = ' + R.btex + '$ on the left to $x = ' + R.ttex + '$ on the right.'),
-        H('$A = ' + I(R, '\\left(' + R.ttex + ' - (' + R.btex + ')\\right)') + ' = ' + valTex(A, R) + '$.')],
+        H('$A = ' + I(R, '\\left(' + R.ttex + ' - (' + R.btex + ')\\right)') + ' ' + valTex(A, R) + '$.')],
       fig: numFig(R, { kind: 'area' }), reg: R };
   }
 
   /* ---------- area between curves that cross three times */
   function genAreaCross(r, ctx){
-    var r1 = r.int(-3, -1), r2 = r1 + r.pick([1, 2]), r3 = r2 + r.pick([1, 2]), sg = r.pick([1, -1]), m = r.int(-1, 1), q = r.int(-1, 1);
+    // Depth (review 2026-12-20, must fix 2): a coefficient of 1 to 3 and gaps of 1 to 4 (together at most 6): 21 totals
+    var gp = r.pick([[1, 1], [1, 2], [2, 1], [1, 3], [3, 1], [2, 2], [1, 4], [4, 1], [2, 3], [3, 2], [3, 3]]);
+    var r1 = r.int(-3, -1), r2 = r1 + gp[0], r3 = r2 + gp[1], sg = r.pick([1, -1]) * r.pick([1, 2, 3]), m = r.int(-1, 1), q = r.int(-1, 1);
     var cub = pscale(pmul(pmul([-r1, 1], [-r2, 1]), [-r3, 1]), sg), g = [q, m], f = padd(g, cub);
     var F = poly(f, 'x'), Gp = poly(g, 'x');
     var p1 = pint(cub, r1, r2), p2 = pint(cub, r2, r3), total = Math.abs(p1) + Math.abs(p2), net = p1 + p2;
@@ -324,15 +389,16 @@
         stepNum('A', H('The total area (exact, or three decimal places)'), ans(total, [{ value: net, why: 'That is the net integral: the piece where g is on top counted as negative. Add the two areas.' }, { value: Math.abs(net), why: 'The pieces still partly cancel. Take each piece as top minus bottom, then add.' }]), { d: 3 })
       ],
       solution: [H('On $[' + r1 + ', ' + r2 + ']$, ' + (fTop ? '$f$' : '$g$') + ' is on top; on $[' + r2 + ', ' + r3 + ']$, ' + (fTop ? '$g$' : '$f$') + ' is.'),
-        H('Area $= ' + tn(Math.abs(p1)) + ' + ' + tn(Math.abs(p2)) + ' = ' + tn(total) + '$.'), H('The single integral $' + netT + ' = ' + tn(net) + '$ is the net value, not the area.')],
+        H('Area $= ' + xt(Math.abs(p1)) + ' + ' + xt(Math.abs(p2)) + ' = ' + xt(total) + '$.'), H('The single integral $' + netT + ' = ' + xt(net) + '$ is the net value, not the area.')],
       fig: numFig(R, { kind: 'area', cuts: [r2] }), reg: R };
   }
 
   /* ---------- known cross sections */
   function baseRegion(r){
-    var k = r.int(0, 2);
+    var k = r.int(0, 3);
     if(k === 0) return regQuadLine(r);
     if(k === 1) return regSqrtLine(r);
+    if(k === 3) return regParaAxis(r);
     var b = r.pick([1, 4]);
     return { v: 'x', top: 'sqrt(x)', bot: '0', ttex: '\\sqrt{x}', btex: '0', a: 0, b: b, exact: true, sqrt: true, extra: 'and the line $x = ' + b + '$' };
   }
@@ -356,8 +422,8 @@
     return { ctx: ctx.id, topic: ctx.topic, type: shape === 'square' ? 'crossSq' : 'crossTri',
       text: H('<p>The base of a solid is ' + sayRegion(R) + '. Each cross section perpendicular to the $x$-axis is ' + (shape === 'square' ? 'a square' : shape === 'tri' ? 'an equilateral triangle' : 'a semicircle') + ' with ' + (shape === 'semi' ? 'its diameter' : 'one side') + ' in the base. Find the volume.</p>'),
       steps: steps,
-      solution: [H('Limits: $x = ' + tl(R.a) + '$ to $x = ' + tl(R.b) + '$. Side: $s(x) = ' + R.ttex + ' - ' + (R.btex.indexOf(' ') > -1 ? '(' + R.btex + ')' : R.btex) + '$.'),
-        H('Area of a cross section: $A(x) = ' + Atex + '$.'), H('$V = ' + I(R, 'A(x)') + ' = ' + valTex(V, R) + '$.')],
+      solution: [H('Limits: $x = ' + tl(R.a) + '$ to $x = ' + tl(R.b) + '$. Side: $s(x) = ' + diffTex(R) + '$.'),
+        H('Area of a cross section: $A(x) = ' + Atex + '$.'), H('$V = ' + I(R, 'A(x)') + ' ' + valTex(V, R, shape === 'square' ? 1 : shape === 'tri' ? 'sqrt3' : 'pi') + '$.')],
       fig: numFig(R, { kind: 'cross', shape: shape }), reg: R };
   }
 
@@ -375,7 +441,7 @@
     var v = R.v, Ft = M.fn(R.top, [v]), Fb = M.fn(R.bot, [v]), below = axis.at <= Math.min(Ft((R.a + R.b) / 2), Fb((R.a + R.b) / 2));
     // R from the far curve, r from the near one
     var far = below ? R.top : R.bot, near = below ? R.bot : R.top, k = axis.at;
-    var Rs = radExpr(far, k, below), rs = radExpr(near, k, below);
+    var Rs = R.Rs || radExpr(far, k, below), rs = R.rs || radExpr(near, k, below);
     var nearZero = M.integral(function(u){ var x = M.fn(rs, [v])(u); return Math.abs(x); }, R.a, R.b, 1e-8) < 1e-9;
     if(!washer && !nearZero) washer = true;
     var Rf = M.fn(Rs, [v]), rf = M.fn(rs, [v]);
@@ -414,42 +480,102 @@
       steps: steps,
       solution: [H('Limits: $' + v + ' = ' + tl(R.a) + '$ to $' + v + ' = ' + tl(R.b) + '$. Slices are perpendicular to the axis, so integrate in $' + v + '$.'),
         H('Radii from ' + fmtLine(axis) + ': $R = ' + texOf(Rs, v) + '$' + (washer ? ', $r = ' + texOf(rs, v) + '$' : '') + '.'),
-        H('$V = \\pi' + I(R, washer ? '\\left(R^2 - r^2\\right)' : 'R^2') + ' = ' + valTex(V, R) + '$.')],
+        H('$V = \\pi' + I(R, washer ? '\\left(R^2 - r^2\\right)' : 'R^2') + ' ' + valTex(V, R, 'pi') + '$.')],
       fig: numFig(R, { kind: 'rev', axis: axis, R: Rs, r: washer ? rs : null }), reg: R, axis: axis, washer: washer };
   }
-  function texOf(s, v){ try{ return M.toTex(M.parse(s, { vars: [v] })); }catch(e){ return s; } }
+  // a radius as a student writes it: "18 - 2x^2", not "-2x^2 + 18"; "3\\sqrt{x}", not "3\\,\\sqrt{x}" (review 2026-12-20)
+  function texOf(s, v){
+    var t; try{ t = M.toTex(M.parse(s, { vars: [v] })); }catch(e){ return s; }
+    t = t.replace(/(\d)\\,\\sqrt/g, '$1\\sqrt');
+    var m = /^-([^+-]+) \+ (\d+)$/.exec(t);
+    return m ? m[2] + ' - ' + m[1] : t;
+  }
+  /* Depth (owner 2026-12-16, docs/tools-v2-calc-area-volume-brief.md "Depth"): every disc and washer kind draws from
+     families of regions with integer or simple rational limits, so each volume stays exact (a rational times pi). */
+  function sgnTex(k){ return k < 0 ? ' - ' + tn(-k) : ' + ' + tn(k); }
+  // a parabola k u^2 + q and the line through its points at u = a and u = b (the line is above between them)
+  function famPL(r, v){
+    var k = r.pick([1, 2]), q = r.int(0, 3), a = r.int(-2, 1), b = a + r.pick([1, 2, 3]);
+    var lo = poly([q, 0, k], v), hi = poly([q - k * a * b, k * (a + b)], v);
+    return { v: v, top: hi.s, bot: lo.s, ttex: hi.tex, btex: lo.tex, a: a, b: b, exact: true, hc: [q - k * a * b, k * (a + b)], lc: [q, 0, k] };
+  }
+  function shift(cs, c){ var o = cs.slice(); o[0] = (o[0] || 0) + c; return o; }
+  function neg(cs){ return cs.map(function(x){ return -x; }); }
   function genDiscAxes(r, ctx){
-    var k = r.int(0, 2), R, axis;
-    if(k === 0){ var b = r.pick([1, 2, 3, 4]); R = { v: 'x', top: 'sqrt(x)', bot: '0', ttex: '\\sqrt{x}', btex: '0', a: 0, b: b, exact: true, extra: 'and the line $x = ' + b + '$' }; axis = { dir: 'h', at: 0 }; }
-    else if(k === 1){ var b2 = r.pick([1, 2]); R = { v: 'x', top: 'x^2', bot: '0', ttex: 'x^2', btex: '0', a: 0, b: b2, exact: true, extra: 'and the line $x = ' + b2 + '$' }; axis = { dir: 'h', at: 0 }; }
-    else { var d = r.pick([1, 4, 9]), sd = Math.sqrt(d); R = { v: 'y', top: 'sqrt(y)', bot: '0', ttex: '\\sqrt{y}', btex: '0', a: 0, b: d, exact: true, extra: 'and the line $y = ' + d + '$', curveX: 'y = x^2' }; axis = { dir: 'v', at: 0 }; }
+    var f = r.int(0, 4), R, axis, text;
+    if(f === 0){ // y = c sqrt(x), the x-axis and x = b
+      var c = r.pick([1, 2, 3]), b = r.int(1, 9), ct = c === 1 ? '' : String(c);
+      R = { v: 'x', top: (c === 1 ? '' : c + '*') + 'sqrt(x)', bot: '0', ttex: ct + '\\sqrt{x}', btex: '0', a: 0, b: b, exact: true, extra: 'and the line $x = ' + b + '$' }; axis = { dir: 'h', at: 0 };
+      text = 'The region $R$ bounded by $y = ' + R.ttex + '$, the $x$-axis and the line $x = ' + b + '$ is revolved about the $x$-axis. Find the volume of the solid.';
+    } else if(f === 1){ // y = k x^2 + q between two vertical lines
+      var k = r.pick([1, 2]), q = r.int(1, 3), a = r.int(-2, 1), b1 = a + r.pick([1, 2, 3]), P = poly([q, 0, k], 'x');
+      R = { v: 'x', top: P.s, bot: '0', ttex: P.tex, btex: '0', a: a, b: b1, exact: true, extra: 'and the lines $x = ' + tn(a) + '$ and $x = ' + b1 + '$' }; axis = { dir: 'h', at: 0 };
+      text = 'The region $R$ bounded by $y = ' + P.tex + '$, the $x$-axis and the lines $x = ' + tn(a) + '$ and $x = ' + b1 + '$ is revolved about the $x$-axis. Find the volume of the solid.';
+    } else if(f === 2){ // y = m x + c from the y-axis (or the origin) to x = b: a cone or a frustum
+      var m = r.pick([1, 2, 3]), c0 = r.int(0, 2), b2 = r.int(1, 3), L = poly([c0, m], 'x');
+      R = { v: 'x', top: L.s, bot: '0', ttex: L.tex, btex: '0', a: 0, b: b2, exact: true, extra: 'and the line $x = ' + b2 + '$' }; axis = { dir: 'h', at: 0 };
+      text = 'The region $R$ bounded by $y = ' + L.tex + '$, the $x$-axis' + (c0 ? ', the $y$-axis' : '') + ' and the line $x = ' + b2 + '$ is revolved about the $x$-axis. Find the volume of the solid.';
+    } else if(f === 3){ // x = c sqrt(y), the y-axis and y = d, about the y-axis
+      var c3 = r.pick([1, 2]), d = r.int(1, 9), c3t = c3 === 1 ? '' : String(c3);
+      R = { v: 'y', top: (c3 === 1 ? '' : c3 + '*') + 'sqrt(y)', bot: '0', ttex: c3t + '\\sqrt{y}', btex: '0', a: 0, b: d, exact: true, extra: 'and the line $y = ' + d + '$' }; axis = { dir: 'v', at: 0 };
+      text = 'The region $R$ in the first quadrant bounded by $x = ' + R.ttex + '$, the $y$-axis and the line $y = ' + d + '$ is revolved about the $y$-axis. Find the volume of the solid.';
+    } else { // x = m y, the y-axis and y = d, about the y-axis: a cone
+      var m4 = r.pick([1, 2, 3]), d4 = r.int(1, 5), L4 = poly([0, m4], 'y');
+      R = { v: 'y', top: L4.s, bot: '0', ttex: L4.tex, btex: '0', a: 0, b: d4, exact: true, extra: 'and the line $y = ' + d4 + '$' }; axis = { dir: 'v', at: 0 };
+      text = 'The region $R$ bounded by $x = ' + L4.tex + '$, the $y$-axis and the line $y = ' + d4 + '$ is revolved about the $y$-axis. Find the volume of the solid.';
+    }
     var p = revProblem(r, ctx, R, axis, 'discAxes', false);
-    if(R.v === 'y') p.text = H('<p>The region $R$ in the first quadrant bounded by $y = x^2$, the $y$-axis and the line $y = ' + R.b + '$ is revolved about the $y$-axis. Find the volume of the solid. (Write the curve as $x = \\sqrt{y}$.)</p>');
-    else p.text = H('<p>The region $R$ bounded by $y = ' + R.ttex + '$, the $x$-axis and the line $x = ' + R.b + '$ is revolved about the $x$-axis. Find the volume of the solid.</p>');
-    // the lower limit is where the curve meets the axis line
+    p.text = H('<p>' + text + '</p>');
     return p;
   }
   function genDiscOther(r, ctx){
-    var k = r.int(0, 2), R, axis;
-    if(k === 0){ var c = r.pick([1, 2]); R = { v: 'x', top: String(c * c), bot: 'x^2', ttex: String(c * c), btex: 'x^2', a: -c, b: c, exact: true }; axis = { dir: 'h', at: c * c }; }
-    else if(k === 1){ var c1 = r.pick([1, 2]); R = { v: 'x', top: String(c1), bot: 'sqrt(x)', ttex: String(c1), btex: '\\sqrt{x}', a: 0, b: c1 * c1, exact: true, sqrt: true }; axis = { dir: 'h', at: c1 }; }
-    else { var c2 = r.pick([1, 2]); R = { v: 'y', top: String(c2 * c2), bot: 'y^2', ttex: String(c2 * c2), btex: 'y^2', a: -c2, b: c2, exact: true }; axis = { dir: 'v', at: c2 * c2 }; }
+    var f = r.int(0, 4), R, axis, text;
+    if(f === 0){ // below y = K, above y = k x^2 + q, about y = K
+      var k = r.pick([1, 2]), q = r.int(0, 2), c = r.int(1, 3), K = k * c * c + q, P = poly([q, 0, k], 'x');
+      R = { v: 'x', top: String(K), bot: P.s, ttex: String(K), btex: P.tex, a: -c, b: c, exact: true, Rs: poly([K - q, 0, -k], 'x').s }; axis = { dir: 'h', at: K };
+      text = 'The region $R$ bounded by $y = ' + P.tex + '$ and $y = ' + K + '$ is revolved about the line $y = ' + K + '$. Find the volume of the solid.';
+    } else if(f === 1){ // above y = K, below y = K + c sqrt(x), to x = b, about y = K
+      var K1 = r.pick([-3, -2, -1, 1, 2, 3]), c1 = r.pick([1, 2]), b1 = r.pick([1, 4, 9]), sq1 = (c1 === 1 ? '' : c1 + '*') + 'sqrt(x)', sqt = (c1 === 1 ? '' : c1) + '\\sqrt{x}';
+      R = { v: 'x', top: K1 + ' + ' + sq1, bot: String(K1), ttex: tn(K1) + ' + ' + sqt, btex: tn(K1), a: 0, b: b1, exact: true, Rs: sq1, rs: '0' }; axis = { dir: 'h', at: K1 };
+      text = 'The region $R$ bounded by $y = ' + R.ttex + '$, the line $y = ' + tn(K1) + '$ and the line $x = ' + b1 + '$ is revolved about the line $y = ' + tn(K1) + '$. Find the volume of the solid.';
+    } else if(f === 2){ // below y = m b, above y = m x, right of the y-axis, about y = m b
+      var m = r.int(1, 4), b2 = r.int(1, 5), K2 = m * b2, L = poly([0, m], 'x');
+      R = { v: 'x', top: String(K2), bot: L.s, ttex: String(K2), btex: L.tex, a: 0, b: b2, exact: true, Rs: poly([K2, -m], 'x').s }; axis = { dir: 'h', at: K2 };
+      text = 'The region $R$ bounded by $y = ' + L.tex + '$, the line $y = ' + K2 + '$ and the $y$-axis is revolved about the line $y = ' + K2 + '$. Find the volume of the solid.';
+    } else if(f === 3){ // below y = c, above y = a sqrt(x), right of the y-axis, about y = c
+      var a3 = r.pick([1, 2]), c3 = r.int(1, 4), b3 = c3 * c3 / (a3 * a3), s3 = (a3 === 1 ? '' : a3 + '*') + 'sqrt(x)', t3 = (a3 === 1 ? '' : a3) + '\\sqrt{x}';
+      R = { v: 'x', top: String(c3), bot: s3, ttex: String(c3), btex: t3, a: 0, b: b3, exact: true, sqrt: true, Rs: c3 + ' - ' + s3 }; axis = { dir: 'h', at: c3 };
+      text = 'The region $R$ bounded by $y = ' + t3 + '$, the line $y = ' + c3 + '$ and the $y$-axis is revolved about the line $y = ' + c3 + '$. Find the volume of the solid.';
+    } else { // left of x = K, right of x = k y^2 + q, about x = K
+      var k4 = r.pick([1, 2]), q4 = r.int(0, 2), c4 = r.int(1, 3), K4 = k4 * c4 * c4 + q4, P4 = poly([q4, 0, k4], 'y');
+      R = { v: 'y', top: String(K4), bot: P4.s, ttex: String(K4), btex: P4.tex, a: -c4, b: c4, exact: true, Rs: poly([K4 - q4, 0, -k4], 'y').s }; axis = { dir: 'v', at: K4 };
+      text = 'The region $R$ bounded by $x = ' + P4.tex + '$ and $x = ' + K4 + '$ is revolved about the line $x = ' + K4 + '$. Find the volume of the solid.';
+    }
     var p = revProblem(r, ctx, R, axis, 'discOther', false);
-    if(k === 1) p.text = H('<p>The region $R$ bounded by $y = \\sqrt{x}$, the line $y = ' + R.top + '$ and the $y$-axis is revolved about the line $y = ' + R.top + '$. Find the volume of the solid.</p>');
+    p.text = H('<p>' + text + '</p>');
     return p;
   }
   function genWasherAxes(r, ctx){
-    var k = r.int(0, 2), R, axis;
-    if(k === 0){ var m = r.pick([1, 2]); R = { v: 'x', top: m === 1 ? 'x' : m + '*x', bot: 'x^2', ttex: (m === 1 ? '' : m) + 'x', btex: 'x^2', a: 0, b: m, exact: true }; axis = { dir: 'h', at: 0 }; }
-    else if(k === 1){ R = regSqrtLine(r); axis = { dir: 'h', at: 0 }; }
-    else { var m2 = r.pick([1, 2]); R = { v: 'y', top: 'sqrt(y)', bot: m2 === 1 ? 'y' : 'y/' + m2, ttex: '\\sqrt{y}', btex: m2 === 1 ? 'y' : '\\frac{y}{' + m2 + '}', a: 0, b: m2 * m2, exact: true }; axis = { dir: 'v', at: 0 }; }
+    var f = r.int(0, 3), R, axis;
+    if(f === 0){ R = famPL(r, 'x'); axis = { dir: 'h', at: 0 }; }
+    else if(f === 1){ R = famPL(r, 'y'); axis = { dir: 'v', at: 0 }; }
+    else if(f === 2){ var ac = r.pick([[1, 1], [1, 2], [1, 3], [1, 4], [2, 1], [2, 2]]), a = ac[0], c = ac[1];
+      R = { v: 'x', top: (a === 1 ? '' : a + '*') + 'sqrt(x)', bot: c === 1 ? 'x' : 'x/' + c, ttex: (a === 1 ? '' : a) + '\\sqrt{x}', btex: c === 1 ? 'x' : '\\frac{x}{' + c + '}', a: 0, b: a * a * c * c, exact: true, sqrt: true }; axis = { dir: 'h', at: 0 }; }
+    else { var m2 = r.pick([1, 2, 3]); R = { v: 'y', top: 'sqrt(y)', bot: m2 === 1 ? 'y' : 'y/' + m2, ttex: '\\sqrt{y}', btex: m2 === 1 ? 'y' : '\\frac{y}{' + m2 + '}', a: 0, b: m2 * m2, exact: true }; axis = { dir: 'v', at: 0 }; }
     return revProblem(r, ctx, R, axis, 'washerAxes', true);
   }
   function genWasherOther(r, ctx){
-    var k = r.int(0, 2), R, axis;
-    if(k === 0){ var m = r.pick([1, 2]); R = { v: 'x', top: m === 1 ? 'x' : m + '*x', bot: 'x^2', ttex: (m === 1 ? '' : m) + 'x', btex: 'x^2', a: 0, b: m, exact: true }; axis = r() < 0.5 ? { dir: 'h', at: -r.pick([1, 2]) } : { dir: 'h', at: m * m + r.pick([0, 1]) }; }
-    else if(k === 1){ R = regSqrtLine(r); axis = { dir: 'h', at: -r.pick([1, 2]) }; }
-    else { var m2 = r.pick([1, 2]); R = { v: 'y', top: 'sqrt(y)', bot: m2 === 1 ? 'y' : 'y/' + m2, ttex: '\\sqrt{y}', btex: m2 === 1 ? 'y' : '\\frac{y}{' + m2 + '}', a: 0, b: m2 * m2, exact: true }; axis = { dir: 'v', at: -r.pick([1, 2]) }; }
+    var f = r.int(0, 3), R, axis;
+    if(f < 3){
+      var v = f === 2 ? 'y' : 'x'; R = famPL(r, v);
+      if(f === 1){ // a line above the region: y = K
+        var top = Math.max(pval(R.hc, R.a), pval(R.hc, R.b)), K = top + r.int(R.hc[1] ? 0 : 1, 2); // a flat top on the axis would leave no hole
+        axis = { dir: 'h', at: K }; R.Rs = poly(shift(neg(R.lc), K), v).s; R.rs = poly(shift(neg(R.hc), K), v).s;
+      } else { // a line below (y = -c) or left (x = -c) of the region
+        var c = r.pick([1, 2, 3]); axis = { dir: v === 'x' ? 'h' : 'v', at: -c };
+        R.Rs = poly(shift(R.hc, c), v).s; R.rs = poly(shift(R.lc, c), v).s;
+      }
+    } else { R = regSqrtLine(r); axis = { dir: 'h', at: -r.pick([1, 2]) }; }
     return revProblem(r, ctx, R, axis, 'washerOther', true);
   }
 
@@ -466,7 +592,7 @@
 
   M.register('areaVolume', {
     REGIONS: REGIONS, region: region, cuts: cuts, area: area, radii: radii, axisOk: axisOk, extent: extent, volume: volume, sectionArea: sectionArea, SHAPES: SHAPES,
-    mesh: mesh, slice: slice, hi: hi, lo: lo, generate: generate, KINDS: Object.keys(GEN), tn: tn, dn: dn, piTex: piTex, exactTex: exactTex, fmtLine: fmtLine,
+    mesh: mesh, slice: slice, hi: hi, lo: lo, generate: generate, KINDS: Object.keys(GEN), tn: tn, dn: dn, piTex: piTex, exactTex: exactTex, exact: exact, exactTexOf: exactTexOf, exactText: exactText, eqText: eqText, eqTex: eqTex, fmtLine: fmtLine,
     pint: pint, pval: pval
   });
 })(typeof window !== 'undefined' ? window : globalThis);

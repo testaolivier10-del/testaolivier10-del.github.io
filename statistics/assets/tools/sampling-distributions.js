@@ -1,483 +1,723 @@
-/* Sampling distributions (simulator, the flagship; docs/apstat-spec.md section 6). OWNED BY THIS TOOL
-   ONLY. Mounts into #app with ApStatTools.mount; the model is
-   ApStatMath.samplingDistributions (statistics/assets/tools/math/sampling-distributions.js),
-   distributions come from ApStatDist (stat-dist.js), math text from ApStatTex,
-   the frame is ApStatTools.modes (Explore, then Test yourself) on the Tool Studio.
+/* Sampling distributions, tools v2 (docs/tools-v2-stat-sampling-distributions-brief.md; the standard:
+   docs/tools-v2-standard.md), on the shared kit (assets/course/tool-kit2.js) through the course adapter
+   ApStatTools.studioKit2. The course's flagship tool (docs/apstat-spec.md section 6). OWNED BY THIS TOOL ONLY.
+   The model is ApStatMath.samplingDistributions (statistics/assets/tools/math/sampling-distributions.js);
+   distributions come from ApStatDist, math text from ApStatTex. Styles: sampling-distributions.css.
 
-   Explore: one picture in three linked panels on ONE x scale, each in its own
-   color everywhere (population blue, one sample orange, the sampling
-   distribution green):
-     Population   the population's histogram with mu and sigma marked, or 100
-                  people for a proportion; "Draw your own" lets the student
-                  drag the bars (arrow keys too)
-     One sample   the last sample's values (dots, or people), its statistic
-     Sampling distribution
-                  every simulated statistic, stacked as dots while they fit and
-                  as a histogram after; the formula's normal model on top; the
-                  population's mean line runs through every panel
-   Take 1 animates the draw (values fall from the population, then the mean
-   falls into the bottom plot); +100 and +1,000 add in a quick burst.
-   Reduced motion: the end state at once (ApStatPlot.loop).
-   Test yourself: ApStatTools.drill over the model's generate(), with a stage
-   figure drawn from the problem's own numbers (the normal model and its
-   shaded probability once answered, the estimators' simulated values). */
+   EXPLORE (free play, nothing graded, no side panel): three tabs (Sample means, Sample proportions, Differences),
+   each one picture in three bands on ONE x scale, one colour each everywhere:
+     Population (blue)   a glass tank of tickets whose columns are the population's histogram, or a jar of marbles
+                         with exactly p of them blue; two of them for a difference; "Draw your own" lets the student
+                         drag the tank's columns (arrow keys too)
+     One sample (orange) Take 1: n values fly out of the population onto the tray at their values; its statistic is
+                         marked, then drops as a ball onto the pile
+     The pile (green)    every statistic so far, dots while every column fits and bars of the same height after;
+                         the formula's normal model after 100 samples; the true value's blue line runs through it
+   Main control: Take 1 sample; then the n knob in the sample band's header (a change starts the pile again);
+   +100 and +1,000 pour the pile (each ball counted when it lands). Every number on screen is read from the pile and
+   the sample as drawn in that frame.
+   TEST YOURSELF (unchanged): the drill (mean, prop, diff, shape, estimator) with its stage figure, records
+   sampling-distributions:<context>:<step>; ?seed= and #quiz open it. */
 (function(){
   'use strict';
   var T = window.ApStatTools, M = window.ApStatMath, P = window.ApStatPlot, X = window.ApStatTex;
   if(!T || !M || !M.samplingDistributions) return;
-  var S = M.samplingDistributions, esc = T.esc;
+  var S = M.samplingDistributions, esc = T.esc, SLUG = 'sampling-distributions';
   function Dd(){ return window.ApStatDist; }
   function tr(t){ return X ? X.render(t) : t; }
   function th(s){ return X ? X.html(s) : s; }
   function F(x, d){ return T.F(x, d == null ? 2 : d); }
   function big(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  /* ========================================================= EXPLORE (tools v2) */
+  var NSV = 'http://www.w3.org/2000/svg';
   var NS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100];
   var NP = [5, 10, 15, 20, 25, 30, 40, 50, 60, 80, 100, 150, 200, 300, 400, 500];
-  var LABEL = { commute: 'Skewed', wait: 'Uniform', geyser: 'Bimodal', heights: 'Normal', lefties: 'Proportion' };
-
-  T.mount('sampling-distributions', function(app, data){
-    var ex = null;
-    T.modes(app, { slug: 'sampling-distributions',
-      explore: function(host){ ex = explore(host, data); },
-      quiz: function(host){ quiz(host, data); },
-      onShow: function(m){ if(m !== 'explore' && ex) ex.stop(); },
-      studio: { explore: function(pane, s){ ex.studio(pane, s); } } });
-  });
-
-  /* ------------------------------------------------------- the setups */
-  function setups(data){
-    var ids = (data.explore && data.explore.populations) || Object.keys(S.POPS), out = [];
-    ids.forEach(function(id){
-      var def = S.POPS[id]; if(!def) return;
-      if(!LABEL[id]) return;
-      out.push({ id: id, label: LABEL[id], kind: def.kind, A: S.population(def), wA: def, title: def.name, adjP: def.kind === 'prop' });
-    });
-    // a left-skewed start (the mirror of the commute times), ready to redraw
-    var sk = S.shapeWeights({ dist: 'gamma', k: 2.2, theta: 10 }, 0, 5, 20).reverse();
-    out.push({ id: 'draw', label: 'Draw your own', kind: 'mean', draw: true, wA: { id: 'draw', kind: 'mean', name: 'Your population (drag the bars)', what: 'value', who: 'values', lo: 0, width: 5, bins: 20, shapeWord: 'non-normal' }, weights: sk.map(function(w){ return Math.max(w, 0.002); }), title: 'Your population' });
-    var cA = S.POPS.commute, cB = { id: 'commuteB', kind: 'mean', name: 'City B commutes', what: 'commute time', unit: 'minutes', who: 'workers', lo: 0, width: 5, bins: 18, shape: { dist: 'gamma', k: 4, theta: 4.5 } };
-    out.push({ id: 'two-mean', label: 'Two groups', kind: 'mean', diff: true, A: S.population(cA), B: S.population(cB), wA: cA, wB: cB, title: 'City A and city B commutes', names: ['City A', 'City B'] });
-    var pA = S.POPS.bond, pB = { id: 'bondB', kind: 'prop', p: 0.40, what: 'support the bond', who: 'voters', name: 'Town B' };
-    out.push({ id: 'two-prop', label: 'Two groups', hidden: true, kind: 'prop', diff: true, A: S.population(pA), B: S.population(pB), wA: pA, wB: pB, title: 'Bond support in two towns', names: ['Town A', 'Town B'] });
-    return out;
+  var ND = [2, 3, 5, 8, 10, 15, 20, 30, 40, 50, 60, 80, 100];
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function n1(v){ return Math.round(v * 10) / 10; }
+  function now(){ return window.performance ? performance.now() : Date.now(); }
+  function mk(tag, cls, attrs, parent){ var e = document.createElementNS(NSV, tag); if(cls) e.setAttribute('class', cls); if(attrs) for(var k in attrs) e.setAttribute(k, typeof attrs[k] === 'number' ? String(n1(attrs[k])) : attrs[k]); if(parent) parent.appendChild(e); return e; }
+  function at(e, attrs){ for(var k in attrs){ var v = typeof attrs[k] === 'number' ? String(n1(attrs[k])) : attrs[k]; if(e.getAttribute(k) !== v) e.setAttribute(k, v); } }
+  function txt(e, s){ if(e.textContent !== s) e.textContent = s; }
+  function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
+  function easeIO(k){ return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; }
+  function easeIn(k){ return k * k; }
+  var mctx = null, mCache = {}, FONT = 'Nunito, "Segoe UI", system-ui, sans-serif';
+  function tw(s, px, wt){
+    var k = (wt || 800) + '|' + px + '|' + s;
+    if(mCache[k] != null) return mCache[k];
+    if(!mctx){ var c = document.createElement('canvas'); mctx = c.getContext('2d'); }
+    mctx.font = (wt || 800) + ' ' + px + 'px ' + FONT;
+    return (mCache[k] = mctx.measureText(s).width);
   }
+  function srng(seed){ var s = seed >>> 0 || 1; return function(){ s = (s + 0x6D2B79F5) >>> 0; var t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
-  /* --------------------------------------------------------- explore */
   function explore(host, data){
-    var SET = setups(data), cur = SET[0], nIdx = { mean: 7, prop: 4 }, stats = [], last = null, LS = null, anim = null, touched = false;
-    var seed = 10000 + Math.floor(Math.random() * 89999), r = M.rng(seed), showCurve = true, sel = 7, drawing = false;
-    var nid = T.nid('sd');
-    function $(q){ return host.querySelector(q) || (LS ? LS.root.querySelector(q) : null); }
-    host.innerHTML = '<section class="bt-problem sd-card" aria-labelledby="' + nid + '-h"><h2 id="' + nid + '-h" class="sr-only">Sampling distribution machine</h2>' +
-      '<div class="sd-fig"><svg class="sd-svg" role="img" xmlns="http://www.w3.org/2000/svg"></svg></div>' +
-      '<div class="sd-ctl">' +
-        '<div class="sd-pops ls-scroll" role="group" aria-label="Population">' + SET.filter(function(x){ return !x.hidden; }).map(function(x){ return '<button type="button" class="tchip sd-pop" data-id="' + x.id + '" aria-pressed="false">' + esc(x.label) + '</button>'; }).join('') + '</div>' +
-        '<div class="sd-n bt-ctl"><label for="' + nid + '-n">Sample size</label><div class="bt-slider-row"><button type="button" class="bt-step" data-d="-1" aria-label="Smaller sample">−</button><input type="range" id="' + nid + '-n" min="0" step="1" value="0"><button type="button" class="bt-step" data-d="1" aria-label="Larger sample">+</button><output class="bt-out" for="' + nid + '-n" aria-hidden="true"></output></div></div>' +
-        '<div class="sd-take ls-act"><button type="button" class="btn-press sm ls-btn ls-pri sd-one">Take 1 sample</button><button type="button" class="bt-btn sd-k" data-k="100">+100</button><button type="button" class="bt-btn sd-k" data-k="1000">+1,000</button><button type="button" class="bt-btn sd-clear" aria-label="Clear the samples">Clear</button></div>' +
-      '</div>' +
-      '<div class="sd-say"></div>' +
-      T.moreHtml('<div class="sd-p"></div><label class="bt-radio sd-opt"><input type="checkbox" class="sd-curve" checked> Show the normal model on the bottom plot</label><p class="bt-small">The curve is the normal model with the formula’s mean and standard deviation, drawn to the same scale as the simulated statistics. It is drawn even when its condition fails, so you can see it not fit.</p><p class="bt-small sd-seed"></p><div class="bt-buttons"><button type="button" class="bt-btn sd-reseed">New random seed</button></div>', 'normal model, seed') +
-      '<div class="sd-nums"></div><p class="sr-only sd-live" role="status" aria-live="polite"></p></section>';
-    var say = T.announcer($('.sd-live'));
-    var cue = T.cue('Take one sample, then take hundreds: watch the bottom plot build.');
-    $('.sd-ctl').insertBefore(cue.el, $('.sd-ctl').firstChild);
-    var svg = $('.sd-svg'), range = $('.sd-n input'), out = $('.sd-n output');
-    function act(){ if(!touched){ touched = true; cue.done(); } }
-    function base(){ return cur.kind; }
-    function ns(){ return base() === 'prop' ? NP : NS; }
-    function n(){ return ns()[nIdx[base()]]; }
-    function setRange(){ range.max = String(ns().length - 1); range.value = String(nIdx[base()]); out.textContent = 'n = ' + n(); range.setAttribute('aria-valuetext', 'n = ' + n()); }
-    range.addEventListener('input', function(){ nIdx[base()] = +range.value; act(); reset(); });
-    $('.sd-n').querySelectorAll('.bt-step').forEach(function(b){ b.addEventListener('click', function(){ var v = Math.max(0, Math.min(ns().length - 1, nIdx[base()] + (+b.getAttribute('data-d')))); if(v === nIdx[base()]) return; nIdx[base()] = v; act(); reset(); }); });
-    function byId(id){ return SET.filter(function(s){ return s.id === id; })[0]; }
-    function popBtns(){ return (LS ? LS.root : host).querySelectorAll('.sd-pop'); }
-    host.addEventListener('click', onClick); // before the studio moves the parts
-    function onClick(e){
-      var b = e.target.closest('.sd-pop');
-      if(b){
-        var id = b.getAttribute('data-id');
-        if(id === 'two-mean') id = cur.diff ? cur.id : base() === 'prop' ? 'two-prop' : 'two-mean';
-        var x = byId(id); if(x && x !== cur){ cur = x; act(); reset(); } return; }
-      if(e.target.closest('.sd-one')){ act(); takeOne(); return; }
-      var k = e.target.closest('.sd-k'); if(k){ act(); takeMany(+k.getAttribute('data-k')); return; }
-      if(e.target.closest('.sd-clear')){ act(); reset(); return; }
-      if(e.target.closest('.sd-reseed')){ seed = 10000 + Math.floor(Math.random() * 89999); r = M.rng(seed); reset(); return; }
+    var K = window.LevlKit2, SD = S;
+    /* the setups: one tab each (means, proportions, differences) */
+    var leftSkew = SD.shapeWeights({ dist: 'gamma', k: 2.2, theta: 10 }, 0, 5, 20).reverse().map(function(w){ return Math.max(w, 0.002); });
+    var SET = {
+      mean: ['commute', 'wait', 'geyser', 'heights'].filter(function(id){ return SD.POPS[id]; }).map(function(id){ var d = SD.POPS[id]; return { id: id, label: d.name + ' (' + d.shapeWord.replace('approximately ', '') + ')', short: { commute: 'Skewed', wait: 'Uniform', geyser: 'Bimodal', heights: 'Normal' }[id], def: d }; }),
+      prop: ['lefties', 'bond'].filter(function(id){ return SD.POPS[id]; }).map(function(id){ var d = SD.POPS[id]; return { id: id, label: d.name + ' (p = ' + T.F(d.p, 2) + ')', short: d.name, def: d }; }),
+      diff: [
+        { id: 'two-mean', label: 'Commutes in two cities', short: 'Two cities', kind: 'mean', names: ['City A', 'City B'], defs: [SD.POPS.commute, { id: 'commuteB', kind: 'mean', name: 'City B commutes', what: 'commute time', unit: 'minutes', who: 'workers', lo: 0, width: 5, bins: 18, shape: { dist: 'gamma', k: 4, theta: 4.5 } }] },
+        { id: 'two-prop', label: 'Bond support in two towns', short: 'Two towns', kind: 'prop', names: ['Town A', 'Town B'], defs: [SD.POPS.bond, { id: 'bondB', kind: 'prop', p: 0.40, what: 'support the bond', who: 'voters', name: 'Town B' }] }
+      ]
+    };
+    SET.mean.push({ id: 'draw', label: 'Draw your own', short: 'Your own', draw: true, def: { id: 'draw', kind: 'mean', name: 'Your population', what: 'value', whats: 'values', unit: '', lo: 0, width: 5, weights: leftSkew.slice(), shapeWord: 'drawn by you' } });
+    var S2 = { tab: 'mean', cur: { mean: SET.mean[0], prop: SET.prop[0], diff: SET.diff[0] }, nIdx: { mean: 7, prop: 6, diff: 6 }, pops: [], stats: [], counts: null, drawnN: 0,
+      sample: null, phase: 'idle', run: null, mode: 'explore', said: {}, ran: false };
+    var seed = 20000 + Math.floor(Math.random() * 79999), rng = M.rng(seed);
+    function calm(){ return K.reduced() || !window.requestAnimationFrame; }
+    function setup(){ return S2.cur[S2.tab]; }
+    function isDiff(){ return S2.tab === 'diff'; }
+    function kind(){ return isDiff() ? setup().kind : S2.tab; }
+    function nList(){ return isDiff() ? ND : S2.tab === 'prop' ? NP : NS; }
+    function n(){ return nList()[S2.nIdx[S2.tab]]; }
+    function statSym(){ return isDiff() ? (kind() === 'prop' ? 'p̂₁ − p̂₂' : 'x̄₁ − x̄₂') : kind() === 'prop' ? 'p̂' : 'x̄'; }
+    function parSym(){ return isDiff() ? (kind() === 'prop' ? 'p₁ − p₂' : 'μ₁ − μ₂') : kind() === 'prop' ? 'p' : 'μ'; }
+    function dec(){ return kind() === 'prop' ? 3 : 2; }
+    function vF(v, d){ return T.F(v, d == null ? dec() : d); }
+    function theo(){
+      var ts = S2.pops.map(function(p){ return SD.theory(p, n()); });
+      return isDiff() ? SD.theoryDiff(ts[0], ts[1]) : ts[0];
     }
-    var pSl = T.slider({ label: 'Population proportion p', min: 0.02, max: 0.98, step: 0.01, value: 0.10, decimals: 2, onInput: function(v){
-      SET.forEach(function(x){ if(x.adjP){ x.A = S.population({ kind: 'prop', p: v }); x.wA = Object.assign({}, x.wA, { p: v }); } }); act(); reset(); } });
-    $('.sd-p').appendChild(pSl.el);
-    $('.sd-curve').addEventListener('change', function(e){ showCurve = e.target.checked; draw(); });
+    function makePops(){
+      var s = setup();
+      S2.pops = isDiff() ? s.defs.map(function(d){ return SD.population(d); }) : [SD.population(s.def)];
+    }
 
-    /* the current populations (a drawn one is rebuilt from its bars) */
-    function popA(){ return cur.draw ? S.population({ kind: 'mean', lo: cur.wA.lo, width: cur.wA.width, weights: cur.weights }) : cur.A; }
-    function popB(){ return cur.B; }
-    function theory(){
-      var ta = S.theory(popA(), n());
-      if(!cur.diff) return ta;
-      return S.theoryDiff(ta, S.theory(popB(), n()));
+    /* ---------------------------------------------------- the stage */
+    var stage = el('div', 'sd2');
+    var tabs = K.tabs({ label: 'What to sample', items: [{ value: 'mean', label: 'Sample means', short: 'Means' }, { value: 'prop', label: 'Sample proportions', short: 'Proportions' }, { value: 'diff', label: 'Differences', short: 'Differences' }], value: 'mean', onChange: function(v){ setTab(v); } });
+    stage.appendChild(tabs.el);
+    var head = K.head({ purpose: 'See how a statistic varies from sample to sample', how: { label: 'Show me how', onClick: function(){ startTour(); } } });
+    var pickWrap = el('label', 'sd2-pick'), pick = el('select', 'sd2-sel');
+    pickWrap.innerHTML = '<span class="sd2-pick-k">Population</span>';
+    pick.setAttribute('aria-label', 'Population');
+    pickWrap.appendChild(pick);
+    head.el.insertBefore(pickWrap, head.how);
+    stage.appendChild(head.el);
+    var sceneBox = el('div', 'sd2-scene');
+    sceneBox.innerHTML = '<svg class="sd2-svg" role="img" xmlns="' + NSV + '" data-ls-text="keep"><defs></defs><g class="sd2-bg"></g><g class="sd2-pop"></g><g class="sd2-samp"></g><g class="sd2-pile"></g><g class="sd2-fly"></g><g class="sd2-labs"></g></svg>';
+    stage.appendChild(sceneBox);
+    var svg = sceneBox.querySelector('svg'), gDefs = svg.querySelector('defs'), gBg = svg.querySelector('.sd2-bg'), gPop = svg.querySelector('.sd2-pop'), gSamp = svg.querySelector('.sd2-samp'),
+      gPile = svg.querySelector('.sd2-pile'), gFly = svg.querySelector('.sd2-fly'), gLabs = svg.querySelector('.sd2-labs');
+    var layer = K.layer(sceneBox);
+    var lines = el('div', 'sd2-lines'), cause = K.cause({ label: 'Why' });
+    var acts = el('div', 'sd2-acts');
+    acts.innerHTML = '<button type="button" class="tk2-btn tk2-btn-pri sd2-one">Take 1 sample</button><button type="button" class="tk2-btn sd2-100">+100</button><button type="button" class="tk2-btn sd2-1000">+1,000</button><button type="button" class="tk2-link sd2-reset">Start over</button>';
+    var bOne = acts.querySelector('.sd2-one'), b100 = acts.querySelector('.sd2-100'), b1000 = acts.querySelector('.sd2-1000'), bReset = acts.querySelector('.sd2-reset');
+    lines.appendChild(cause.el); lines.appendChild(acts);
+    stage.appendChild(lines);
+    var actLayer = K.layer(acts);
+    var live = el('p', 'tk2-sr'); live.setAttribute('aria-live', 'polite'); stage.appendChild(live);
+    var lastSaid = '';
+    function say(t){ if(!t || t === lastSaid) return; lastSaid = t; live.textContent = ''; setTimeout(function(){ live.textContent = t; }, 40); }
+    var ref = el('div', 'sd2-ref');
+    // the population a student draws: a focusable group over the tank (arrows pick a bar and set its height)
+    var drawBox = el('div', 'sd2-drawbox'); drawBox.tabIndex = 0; drawBox.setAttribute('role', 'group');
+    drawBox.setAttribute('aria-label', 'Your population: Left and Right pick a bar, Up and Down make it taller or shorter.');
+    layer.el.appendChild(drawBox);
+    var drawSel = 0;
+
+    /* ---------------------------------------------------- geometry */
+    var G = null;
+    function layout(){
+      var W = sceneBox.clientWidth, H = sceneBox.clientHeight;
+      if(!W || !H) return null;
+      var g = { W: W, H: H, phone: W < 600, wide: W >= 900 }, pad = g.phone ? 8 : 14, gap = g.phone ? 6 : 10;
+      var inner = H - 2 * pad - 2 * gap;
+      // two samples on a phone need a taller band: two label lines sit above the dots (review 2026-12-19)
+      var tall = g.phone && isDiff(), ph = Math.round(inner * (tall ? 0.27 : g.phone ? 0.3 : 0.31)), sh = Math.round(inner * (tall ? 0.27 : g.phone ? 0.21 : 0.2));
+      g.pop = { x: pad, y: pad, w: W - 2 * pad, h: ph };
+      g.samp = { x: pad, y: pad + ph + gap, w: W - 2 * pad, h: sh };
+      g.pile = { x: pad, y: g.samp.y + sh + gap, w: W - 2 * pad, h: H - pad - (g.samp.y + sh + gap) };
+      var side = g.phone ? 16 : 28;
+      g.l = pad + side; g.r = W - pad - side;
+      g.fs = g.phone ? 12.5 : 13.5;
+      // the sample band's header: its title at the left, the n knob at the right
+      var sb = g.samp; sb.tY = sb.y + 18; sb.knobY = sb.y + 16;
+      sb.titleW = tw('One sample, n = 500', g.fs, 900);
+      sb.track = [Math.max(sb.x + 14 + sb.titleW + 34, sb.x + sb.w * 0.52), sb.knobY, sb.x + sb.w - 22, sb.knobY];
+      sb.base = sb.y + sb.h - 10;
+      var pl = g.pile; pl.tY = pl.y + 18; pl.axY = pl.y + pl.h - 34; pl.top = pl.y + 30;
+      var pp = g.pop; pp.tY = pp.y + 18; pp.top = pp.y + 30; pp.base = pp.y + pp.h - 10;
+      return g;
     }
+    var DOM = null;
     function domain(){
-      var A = popA();
-      if(base() === 'prop') return cur.diff ? [-0.8, 0.8] : [-0.03, 1.03];
-      var lo = A.lo, hi = A.hi;
-      if(cur.diff){ var B = popB(); lo = Math.min(lo, B.lo); hi = Math.max(hi, B.hi); }
-      return [lo, hi];
+      if(isDiff()){
+        var t0 = SD.theoryDiff(SD.theory(S2.pops[0], ND[1]), SD.theory(S2.pops[1], ND[1]));
+        return [t0.center - 3.6 * t0.sd, t0.center + 3.6 * t0.sd];
+      }
+      if(kind() === 'prop') return [0, 1];
+      return [S2.pops[0].lo, S2.pops[0].hi];
     }
-    function distDomain(){
-      var d = domain();
-      if(!cur.diff) return d;
-      if(base() === 'prop') return [-0.8, 0.8];
-      var span = d[1] - d[0];
-      return [-span / 2, span / 2];
+    function xs(v){ return G.l + (v - DOM[0]) / (DOM[1] - DOM[0]) * (G.r - G.l); }
+    function vOf(x){ return DOM[0] + (x - G.l) / (G.r - G.l) * (DOM[1] - DOM[0]); }
+
+    /* ---------------------------------------------------- the population band: a tank of tickets, or a jar of marbles */
+    var tankCols = [], popLab = {}, muLine = null, muLab = null, sigLab = null, popRects = [];
+    function drawPop(){
+      gPop.textContent = ''; tankCols = []; popRects = [];
+      var g = G.pop, s = setup();
+      mk('rect', 'sd2-panel', { x: g.x, y: g.y, width: g.w, height: g.h, rx: 14 }, gBg);
+      var title = mk('text', 'sd2-title', { x: g.x + 12, y: g.tY }, gLabs);
+      title.textContent = isDiff() ? 'Two populations' : kind() === 'prop' ? 'Population: ' + (s.def.who || 'people') : 'Population: ' + (s.def.whats || s.def.name).replace(/^./, function(c){ return c.toLowerCase(); }) + (s.def.unit ? ' (' + s.def.unit + ')' : '');
+      if(isDiff()){
+        var half = (g.w - 30) / 2;
+        S2.pops.forEach(function(p, i){
+          var box = { x: g.x + 10 + i * (half + 10), y: g.top, w: half, h: g.base - g.top };
+          if(p.kind === 'prop') jar(box, p, s.names[i]); else tank(box, p, s.names[i], true);
+        });
+      } else if(kind() === 'prop'){
+        var jw = Math.min(g.w * 0.5, 380);
+        jar({ x: g.x + (g.w - jw) / 2, y: g.top, w: jw, h: g.base - g.top }, S2.pops[0], null);
+      } else tank({ x: G.l, y: g.top, w: G.r - G.l, h: g.base - g.top }, S2.pops[0], null, false);
     }
-    function sampleOnce(){
-      var A = popA(), xa = S.draw(r, A, n()), o = { A: xa, a: S.stat(A, xa) };
-      if(cur.diff){ var B = popB(), xb = S.draw(r, B, n()); o.B = xb; o.b = S.stat(B, xb); o.stat = o.a - o.b; } else o.stat = o.a;
-      return o;
+    /* A glass tank whose tickets stand in columns: each column's height is its share of the population, so the tank's
+       outline is the population's shape. */
+    function tank(box, p, name, small){
+      var k = p.weights.length, mx = Math.max.apply(null, p.weights), cw = box.w / k, th = box.h - (small ? 18 : 4);
+      mk('rect', 'sd2-glass', { x: box.x - 4, y: box.y - 2, width: box.w + 8, height: box.h + 4, rx: 8 }, gPop);
+      var cols = [];
+      p.weights.forEach(function(w, i){
+        var h = th * w / mx, x = box.x + i * cw, y = box.y + box.h - h;
+        var r = mk('rect', 'sd2-tix', { x: x + 0.6, y: y, width: Math.max(0.5, cw - 1.2), height: Math.max(0, h), rx: 1.5 }, gPop);
+        mk('rect', 'sd2-tixl', { x: x + 0.6, y: y, width: Math.max(0.5, cw - 1.2), height: Math.max(0, h), fill: 'url(#sd2-tickets)' }, gPop);
+        cols.push({ x: x, w: cw, y: y, h: h, el: r });
+      });
+      mk('path', 'sd2-shine', { d: 'M' + n1(box.x + 4) + ' ' + n1(box.y + 6) + 'V' + n1(box.y + box.h * 0.6) }, gPop);
+      if(!small){ tankCols = cols; popRects = cols; }
+      if(name){
+        var l = mk('text', 'sd2-sub', { x: box.x + 4, y: box.y + 12 }, gLabs); l.textContent = name + ': μ = ' + T.F(p.mu, 1);
+        // its own mean, a short blue tick on its floor
+        var mx2 = box.x + (p.mu - p.lo) / (p.hi - p.lo) * box.w;
+        mk('path', 'sd2-mutick', { d: 'M' + n1(mx2) + ' ' + n1(box.y + box.h - 14) + 'V' + n1(box.y + box.h + 2) }, gPop);
+        cols.forEach(function(c){ c.lo = p.lo; c.hi = p.hi; });
+        box.p = p; box.cols = cols;
+        if(!G.mini) G.mini = [];
+        G.mini.push(box);
+      }
     }
-    function stop(){ if(anim){ anim.stop(); anim = null; } }
-    function reset(){ stop(); stats = []; last = null; setRange(); syncChips(); draw(); }
-    function syncChips(){
-      popBtns().forEach(function(b){ var id = b.getAttribute('data-id'); b.setAttribute('aria-pressed', String(id === cur.id || (id === 'two-mean' && !!cur.diff))); });
-      var pr = $('.sd-p'); if(pr) pr.hidden = !cur.adjP;
+    /* A jar of 200 marbles, exactly p of them the "yes" colour. */
+    function jar(box, p, name){
+      var N = G.phone ? 120 : 200, yes = Math.round(N * p.p), pr = srng(31 + Math.round(p.p * 100)), flags = [];
+      for(var i = 0; i < N; i++) flags.push(i < yes);
+      for(var j = N - 1; j > 0; j--){ var q = Math.floor(pr() * (j + 1)), t = flags[j]; flags[j] = flags[q]; flags[q] = t; }
+      var top = box.y + (name ? 18 : 2), h = box.h - (name ? 18 : 2);
+      mk('rect', 'sd2-glass', { x: box.x, y: top, width: box.w, height: h, rx: 14 }, gPop);
+      var ar = box.w / h, rows = clamp(Math.round(Math.sqrt(N / ar)), 4, 14), cols = Math.ceil(N / rows), cw = (box.w - 12) / cols, rh = (h - 10) / rows, r = Math.max(1.6, Math.min(cw, rh) * 0.42);
+      var marbles = [];
+      flags.forEach(function(f, i){ var rr = Math.floor(i / cols), cc = i % cols, x = box.x + 6 + (cc + 0.5) * cw + (rr % 2 ? cw * 0.2 : -cw * 0.2) * 0.5, y = top + 5 + (rr + 0.5) * rh; marbles.push({ x: x, y: y, yes: f }); mk('circle', 'sd2-marble' + (f ? ' is-yes' : ''), { cx: x, cy: y, r: r }, gPop); });
+      var l = mk('text', 'sd2-sub', { x: box.x + (name ? 4 : box.w + 12), y: name ? box.y + 12 : top + h / 2 + 4, 'text-anchor': 'start' }, gLabs);
+      l.textContent = (name ? name + ': ' : '') + 'p = ' + T.F(p.p, 2) + (name ? '' : ' ' + (p.def.yes || 'yes'));
+      if(!name && box.x + box.w + 12 + tw(l.textContent, 12, 800) > G.pop.x + G.pop.w - 8){ l.setAttribute('x', String(n1(box.x))); l.setAttribute('y', String(n1(G.pop.tY))); l.setAttribute('text-anchor', 'start'); l.setAttribute('x', String(n1(G.pop.x + G.pop.w - 12))); l.setAttribute('text-anchor', 'end'); }
+      if(!G.jars) G.jars = [];
+      G.jars.push({ box: box, marbles: marbles, r: r, p: p });
     }
 
-    /* Take 1: the values fall from the population to the sample row, then
-       the statistic falls into the bottom plot. */
+    /* ---------------------------------------------------- the one sample band */
+    var sampEls = { dots: null, mark: null, lab: null, title: null, tray: null }, nKnob = null;
+    function drawSampFrame(){
+      gSamp.textContent = '';
+      var g = G.samp;
+      mk('rect', 'sd2-panel', { x: g.x, y: g.y, width: g.w, height: g.h, rx: 14 }, gBg);
+      sampEls.title = mk('text', 'sd2-title is-samp', { x: g.x + 12, y: g.tY }, gLabs);
+      sampEls.tray = mk('rect', 'sd2-tray', { x: g.x + 8, y: g.base - 2, width: g.w - 16, height: 5, rx: 2.5 }, gSamp);
+      sampEls.dots = mk('path', 'sd2-sdots', { d: '' }, gSamp);
+      sampEls.yes = mk('path', 'sd2-sdots is-yes', { d: '' }, gSamp);
+      sampEls.mark = mk('path', 'sd2-smark', { d: '' }, gSamp);
+      sampEls.lab = mk('text', 'sd2-slab', { x: 0, y: 0, 'text-anchor': 'middle' }, gLabs);
+      sampEls.lab2 = mk('text', 'sd2-slab is-sub', { x: 0, y: 0, 'text-anchor': 'middle' }, gLabs);
+    }
+    /* Where each value of the sample sits in the band (its drawn spot, used by the fly-in and the dots alike). */
+    function sampSpots(sm){
+      if(!sm || !G) return [];
+      // two-sample and proportion bands carry two lines of labels at the top left: the dots stay below them
+      // (review 2026-12-19: at 390 the x̄₁ − x̄₂ label sat on the tray's dots)
+      var g = G.samp, out = [], top = g.tY + (isDiff() ? 50 : 12), room = Math.max(14, g.base - 6 - top);
+      if(isDiff()){
+        var half = (g.w - 30) / 2;
+        sm.groups.forEach(function(gr, i){
+          var bx = g.x + 10 + i * (half + 10);
+          if(gr.kind === 'prop'){ var cap = Math.min(gr.xs.length, 60), per = Math.ceil(cap / 2), r = clamp(half / per / 2.4, 1.6, 4.4); gr.xs.slice(0, cap).forEach(function(v, j){ out.push({ x: bx + 8 + (j % per + 0.5) * (half - 16) / per, y: g.base - 6 - r - Math.floor(j / per) * (2.3 * r), r: r, yes: v === 1, g: i }); }); }
+          else { var p = S2.pops[i]; stackInto(out, gr.xs, function(v){ return bx + (v - p.lo) / (p.hi - p.lo) * half; }, room, i); }
+        });
+        return out;
+      }
+      if(kind() === 'prop'){
+        // marbles on the tray, yes ones first (up to 100 drawn; a bigger sample shows the first 100 and says so)
+        var cap2 = Math.min(sm.xs.length, 100), ord = sm.xs.slice(0, cap2).slice().sort(function(a, b){ return b - a; });
+        var rows = cap2 > 50 ? 2 : 1, per2 = Math.ceil(cap2 / rows), r2 = clamp((g.w - 40) / per2 / 2.3, 2, 6), x0 = g.x + 20;
+        ord.forEach(function(v, j){ out.push({ x: x0 + (j % per2 + 0.5) * 2.3 * r2, y: g.base - 6 - r2 - Math.floor(j / per2) * 2.3 * r2, r: r2, yes: v === 1 }); });
+        return out;
+      }
+      stackInto(out, sm.xs, xs, room, 0);
+      return out;
+    }
+    function stackInto(out, vals, X, room, gi){
+      var r = G.phone ? 3 : 3.6, cnt = {}, base = G.samp.base - 6 - r, mx = 1;
+      vals.forEach(function(v){ var b = Math.round(X(v) / (2 * r)); cnt[b] = (cnt[b] || 0) + 1; mx = Math.max(mx, cnt[b]); });
+      var step = Math.min(2 * r, mx > 1 ? (room - 2 * r) / (mx - 1) : 0), seen = {};
+      vals.forEach(function(v){ var b = Math.round(X(v) / (2 * r)), l = seen[b] = (seen[b] || 0) + 1; out.push({ x: b * 2 * r, y: base - (l - 1) * step, r: r, g: gi }); });
+    }
+    function circlePath(list){ var s = ''; list.forEach(function(p){ s += 'M' + n1(p.x - p.r) + ' ' + n1(p.y) + 'a' + n1(p.r) + ' ' + n1(p.r) + ' 0 1 0 ' + n1(2 * p.r) + ' 0a' + n1(p.r) + ' ' + n1(p.r) + ' 0 1 0 ' + n1(-2 * p.r) + ' 0'; }); return s; }
+    /* paintSamp(k): the sample with its first k values landed (k = all when settled); the statistic shows once all have */
+    function paintSamp(k){
+      if(!G) return;
+      var sm = S2.sample, g = G.samp;
+      txt(sampEls.title, isDiff() ? 'One sample from each, n = ' + n() : 'One sample, n = ' + n());
+      if(!sm){ at(sampEls.dots, { d: '' }); at(sampEls.yes, { d: '' }); at(sampEls.mark, { d: '' }); txt(sampEls.lab, ''); txt(sampEls.lab2, ''); return; }
+      var spots = sm.spots && sm.spots.length ? sm.spots : (sm.spots = sampSpots(sm)), shown = spots.slice(0, k == null ? spots.length : k);
+      at(sampEls.dots, { d: circlePath(shown.filter(function(p){ return !p.yes; })) });
+      at(sampEls.yes, { d: circlePath(shown.filter(function(p){ return p.yes; })) });
+      var all = k == null || k >= spots.length, y = g.tY + 4;
+      if(!all){ at(sampEls.mark, { d: '' }); txt(sampEls.lab, ''); txt(sampEls.lab2, ''); return; }
+      var lab = statSym() + ' = ' + vF(sm.stat), x;
+      if(isDiff()){
+        x = g.x + 12; at(sampEls.mark, { d: '' });
+        txt(sampEls.lab2, (kind() === 'prop' ? 'p̂₁ = ' : 'x̄₁ = ') + vF(sm.groups[0].stat) + ', ' + (kind() === 'prop' ? 'p̂₂ = ' : 'x̄₂ = ') + vF(sm.groups[1].stat));
+        at(sampEls.lab2, { x: x, y: g.tY + 21, 'text-anchor': 'start' });
+        at(sampEls.lab, { x: x, y: g.tY + 43, 'text-anchor': 'start' });
+      } else if(kind() === 'prop'){
+        var yes = sm.xs.reduce(function(a, b){ return a + b; }, 0);
+        x = g.x + 12; at(sampEls.mark, { d: '' });
+        txt(sampEls.lab2, yes + ' of ' + sm.xs.length + ' ' + (setup().def.yes || 'yes'));
+        at(sampEls.lab2, { x: x, y: g.tY + 21, 'text-anchor': 'start' }); at(sampEls.lab, { x: x, y: g.tY + 43, 'text-anchor': 'start' });
+      } else {
+        x = xs(sm.stat);
+        at(sampEls.mark, { d: 'M' + n1(x) + ' ' + n1(g.base + 1) + 'l-6 9h12z M' + n1(x) + ' ' + n1(g.base) + 'V' + n1(g.tY + 26) });
+        var hw = tw(lab, 13, 900) / 2, cx = clamp(x, g.x + hw + 8, g.x + g.w - hw - 8);
+        // the label steps aside from the n knob (it sits just under the knob's row)
+        var L = nList(), kx = g.track[0] + S2.nIdx[S2.tab] / (L.length - 1) * (g.track[2] - g.track[0]), kr = 28;
+        if(Math.abs(cx - kx) < hw + kr){ var left = kx - kr - hw, right = kx + kr + hw; cx = (x < kx && left > g.x + hw + 8) || right > g.x + g.w - hw - 8 ? left : right; }
+        // the label keeps clear of the n knob's rail and of the title
+        at(sampEls.lab, { x: cx, y: g.tY + 22, 'text-anchor': 'middle' }); txt(sampEls.lab2, '');
+      }
+      txt(sampEls.lab, lab);
+    }
+
+    /* ---------------------------------------------------- the pile: the sampling distribution */
+    var pileEls = {};
+    function drawPileFrame(){
+      gPile.textContent = '';
+      var g = G.pile;
+      mk('rect', 'sd2-panel', { x: g.x, y: g.y, width: g.w, height: g.h, rx: 14 }, gBg);
+      pileEls.title = mk('text', 'sd2-title is-pile', { x: g.x + 12, y: g.tY }, gLabs);
+      pileEls.dots = mk('path', 'sd2-pdots', { d: '' }, gPile);
+      pileEls.bars = mk('path', 'sd2-pbars', { d: '' }, gPile);
+      pileEls.curve = mk('path', 'sd2-curve', { d: '' }, gPile);
+      pileEls.curveLab = mk('text', 'sd2-curvet', { x: 0, y: 0 }, gLabs);
+      mk('line', 'sd2-ax', { x1: G.l, x2: G.r, y1: g.axY, y2: g.axY }, gPile);
+      var ticks = P ? P.ticks(DOM[0], DOM[1], G.phone ? 5 : 8) : [DOM[0], DOM[1]];
+      ticks.forEach(function(t){ if(t < DOM[0] - 1e-9 || t > DOM[1] + 1e-9) return; var x = xs(t); mk('line', 'sd2-tick', { x1: x, x2: x, y1: g.axY, y2: g.axY + 5 }, gPile); mk('text', 'sd2-tk', { x: x, y: g.axY + 17, 'text-anchor': 'middle' }, gLabs).textContent = String(+t.toPrecision(6)).replace(/^-/, '−'); });
+      var nm = mk('text', 'sd2-axn', { x: G.r, y: g.axY + 31, 'text-anchor': 'end' }, gLabs);
+      nm.textContent = 'the ' + statSym() + ' of every sample';
+      // the true value: a blue line through every band (one line for a mean or a proportion; the pile's own for a difference)
+      var c = theo().center, mx = xs(c), onPop = kind() === 'mean' && !isDiff();
+      // one blue line at the true value, in each band below its title row (a jar is not on the scale: no line through it)
+      var segs = [[g.y + 26, g.axY]];
+      if(!isDiff()) segs.unshift([G.samp.y + 26, G.samp.base]);
+      if(onPop) segs.unshift([G.pop.y + 24, G.pop.base]);
+      muLine = mk('path', 'sd2-mu', { d: segs.map(function(q){ return 'M' + n1(mx) + ' ' + n1(q[0]) + 'V' + n1(q[1]); }).join('') }, gPile);
+      muLine.setAttribute('data-x', String(mx));
+      muLab = mk('text', 'sd2-mut', { x: mx + 6, y: onPop ? G.pop.y + 36 : g.y + 40, 'text-anchor': 'start' }, gLabs);
+      muLab.textContent = parSym() + ' = ' + vF(c, kind() === 'prop' ? 2 : 1);
+      if(mx + 6 + tw(muLab.textContent, 13, 900) > G.r){ muLab.setAttribute('x', String(n1(mx - 6))); muLab.setAttribute('text-anchor', 'end'); }
+      if(onPop){
+        var tEnd = G.pop.x + 12 + tw(gLabs.querySelector('.sd2-title').textContent, G.fs, 900) + 10;
+        var lx = parseFloat(muLab.getAttribute('x')) - (muLab.getAttribute('text-anchor') === 'end' ? tw(muLab.textContent, 13, 900) : 0); if(lx < tEnd) at(muLab, { y: G.pop.y + 54 });
+      }
+      sigLab = null;
+      if(kind() === 'mean' && !isDiff()){
+        sigLab = mk('text', 'sd2-sig', { x: G.r, y: G.pop.tY, 'text-anchor': 'end' }, gLabs);
+        sigLab.textContent = 'σ = ' + T.F(S2.pops[0].sigma, 1);
+        // the population's title gives way to σ: a shorter name when they would meet
+        var ttl = gLabs.querySelector('.sd2-title'), room2 = G.r - tw(sigLab.textContent, 12, 800) - 12 - (G.pop.x + 12), d0 = setup().def;
+        [ttl.textContent, d0.name + (d0.unit ? ' (' + d0.unit + ')' : ''), d0.name].some(function(c){ ttl.textContent = c; return tw(c, G.fs, 900) <= room2; });
+      }
+      // the tick number under the axis name steps aside
+      var nmL = G.r - tw(nm.textContent, 11.5, 800) - 6;
+      Array.prototype.forEach.call(gLabs.querySelectorAll('.sd2-tk'), function(t){ if(parseFloat(t.getAttribute('x')) + tw(t.textContent, 11.5, 700) / 2 > nmL - 4) t.style.display = 'none'; });
+    }
+    /* the pile's bins: dots while every column fits, bars of the same height after (a cross fade, no jump) */
+    var BIN = null;
+    function binInfo(){
+      var g = G.pile, room = g.axY - 4 - (g.top + 18), W = G.r - G.l;
+      var r = G.phone ? 2.6 : 3.2, k = Math.floor(W / (2 * r));
+      return { r: r, k: k, bw: W / k, room: room };
+    }
+    function binOf(v){ return clamp(Math.floor((v - DOM[0]) / (DOM[1] - DOM[0]) * BIN.k), 0, BIN.k - 1); }
+    function resetCounts(){ BIN = binInfo(); S2.counts = new Array(BIN.k).fill(0); S2.drawnN = 0; S2.sum = 0; S2.sum2 = 0; }
+    function addDrawn(upTo){
+      if(!S2.counts){ S2.drawnN = upTo; return; }
+      while(S2.drawnN < upTo){ var v = S2.stats[S2.drawnN]; S2.counts[binOf(v)]++; S2.sum += v; S2.sum2 += v * v; S2.drawnN++; }
+    }
+    function rebin(){ var k = S2.drawnN; resetCounts(); addDrawn(k); }
+    function pileStats(){ var k = S2.drawnN; if(!k) return null; var m = S2.sum / k, v = k > 1 ? Math.max(0, (S2.sum2 - k * m * m) / (k - 1)) : 0; return { k: k, mean: m, sd: Math.sqrt(v) }; }
+    function paintPile(){
+      if(!G) return;
+      var g = G.pile, c = S2.counts, mx = 0, i;
+      for(i = 0; i < c.length; i++) if(c[i] > mx) mx = c[i];
+      var u = 2 * BIN.r, dotsFit = mx * u <= BIN.room;
+      if(!dotsFit) u = BIN.room / mx;
+      var base = g.axY - 2, d = '', b = '';
+      for(i = 0; i < c.length; i++){
+        if(!c[i]) continue;
+        var cx = G.l + (i + 0.5) * BIN.bw;
+        if(dotsFit) for(var j = 0; j < c[i]; j++){ var cy = base - BIN.r - j * u; d += 'M' + n1(cx - BIN.r) + ' ' + n1(cy) + 'a' + BIN.r + ' ' + BIN.r + ' 0 1 0 ' + 2 * BIN.r + ' 0a' + BIN.r + ' ' + BIN.r + ' 0 1 0 ' + -2 * BIN.r + ' 0';
+        }
+        b += 'M' + n1(G.l + i * BIN.bw + 0.3) + ' ' + n1(base) + 'v' + n1(-c[i] * u) + 'h' + n1(BIN.bw - 0.6) + 'v' + n1(c[i] * u) + 'z';
+      }
+      at(pileEls.dots, { d: d }); at(pileEls.bars, { d: b });
+      pileEls.dots.style.opacity = dotsFit ? '1' : '0'; pileEls.bars.style.opacity = dotsFit ? '0' : '1';
+      S2.unit = u; S2.dotsFit = dotsFit;
+      var st = pileStats(), k = st ? st.k : 0;
+      txt(pileEls.title, 'Sampling distribution of ' + statSym() + ': ' + big(k) + (k === 1 ? ' sample' : ' samples'));
+      // the normal model from the formulas, drawn at the pile's scale, once there are 100 samples
+      var th = theo();
+      if(k >= 100 && th.sd > 0){
+        var pts = '', D = Dd(), steps = 120;
+        var c0 = Math.max(DOM[0], th.center - 4 * th.sd), c1 = Math.min(DOM[1], th.center + 4 * th.sd);
+        for(var q = 0; q <= steps; q++){ var v = c0 + (c1 - c0) * q / steps, y = base - D.normPdf(v, th.center, th.sd) * k * (BIN.bw / (G.r - G.l) * (DOM[1] - DOM[0])) * u; pts += (q ? 'L' : 'M') + n1(xs(v)) + ' ' + n1(Math.max(g.top + 4, y)); }
+        at(pileEls.curve, { d: pts }); pileEls.curve.style.display = '';
+        var px = xs(th.center + th.sd * 1.4), py = base - D.normPdf(th.center + th.sd * 1.4, th.center, th.sd) * k * (BIN.bw / (G.r - G.l) * (DOM[1] - DOM[0])) * u;
+        at(pileEls.curveLab, { x: Math.min(px + 10, G.r - tw('normal model', 11.5, 800)), y: clamp(py - 6, g.top + 26, base - 20) }); txt(pileEls.curveLab, 'normal model');
+        // the curve's label never covers a dot: lift it above the tallest column under it
+        var lx0 = parseFloat(pileEls.curveLab.getAttribute('x')), lx1 = lx0 + tw('normal model', 11.5, 800), tall = 0;
+        for(i = 0; i < c.length; i++){ var bx = G.l + (i + 0.5) * BIN.bw; if(bx > lx0 - 4 && bx < lx1 + 4) tall = Math.max(tall, c[i] * u); }
+        var ly = Math.min(parseFloat(pileEls.curveLab.getAttribute('y')), base - tall - 8);
+        if(ly < g.top + 26) pileEls.curveLab.style.display = 'none'; else { pileEls.curveLab.style.display = ''; at(pileEls.curveLab, { y: ly }); }
+      } else { pileEls.curve.style.display = 'none'; pileEls.curveLab.style.display = 'none'; }
+    }
+
+    /* ---------------------------------------------------- what the cause line says (from the pile as drawn) */
+    function condWord(th){
+      var nn = n();
+      if(isDiff()){
+        if(kind() === 'prop') return th.normal ? { t: 'all four counts ≥ 10: near normal', s: 'counts ≥ 10: normal', ok: true } : { t: 'a count < 10: not normal yet', s: 'a count < 10: skewed', ok: false };
+        return th.normal ? { t: 'both n ≥ 30: near normal', s: 'n ≥ 30: normal', ok: true } : { t: 'n < 30, skewed: not normal yet', s: 'n < 30: skewed', ok: false };
+      }
+      if(kind() === 'prop'){ var a = th.counts[0], b = th.counts[1], sm = Math.min(a, b), A = (a <= b ? 'np' : 'n(1 − p)'); return th.normal ? { t: 'np, n(1 − p) ≥ 10: near normal', s: 'counts ≥ 10: normal', ok: true } : { t: A + ' = ' + T.F(sm, 1).replace(/\.0$/, '') + ' < 10: skewed ' + (a <= b ? 'right' : 'left'), s: A + ' = ' + T.F(sm, 1).replace(/\.0$/, '') + ' < 10', ok: false, lean: a <= b ? 'right' : 'left' }; }
+      var p = S2.pops[0];
+      if(p.normal) return { t: 'normal population: normal', s: 'normal population', ok: true };
+      return nn >= 30 ? { t: 'n ≥ 30: near normal (CLT)', s: 'n ≥ 30: normal', ok: true } : { t: 'n < 30: still ' + (setup().draw ? 'shaped like yours' : (p.def.shapeWord || 'skewed')), s: 'n < 30: not normal', ok: false };
+    }
+    function sdFormula(){ return isDiff() ? (kind() === 'prop' ? '√(p₁q₁/n + p₂q₂/n)' : '√(σ₁²/n + σ₂²/n)') : kind() === 'prop' ? '√(p(1 − p)/n)' : 'σ/√n'; }
+    function setCause(){
+      var st = pileStats(), th = theo(), sm = S2.sample;
+      if(S2.phase === 'take' && S2.run && !S2.run.landed){
+        cause.set([{ t: 'n = ' + n(), role: 'samp' }, { t: S2.run.stage === 'fly' ? 'drawing a sample…' : statSym() + ' = ' + vF(sm.stat), role: 'samp' }, { t: S2.run.stage === 'drop' ? 'into the pile…' : '…', role: 'plain' }]);
+        return;
+      }
+      if(S2.phase === 'pour'){ cause.set([{ t: 'n = ' + n(), role: 'samp' }, { t: big(st ? st.k : 0) + ' samples so far', role: 'pile' }, { t: '…', role: 'plain' }]); return; }
+      if(!st || st.k < 30){
+        cause.set([{ t: 'n = ' + n(), role: 'samp' }, { t: sm ? 'this ' + statSym() + ' = ' + vF(sm.stat) : 'take a sample', role: 'samp' }, { t: parSym() + ' = ' + vF(th.center, kind() === 'prop' ? 2 : 1), role: 'pop' }, { t: 'each sample differs', role: 'plain' }]);
+        return;
+      }
+      var cw = condWord(th);
+      if(G && G.phone){ cause.set([{ t: 'center ' + vF(st.mean), role: 'pile' }, { t: 'SD ' + vF(st.sd, kind() === 'prop' ? 3 : 2) + ' (formula ' + vF(th.sd, kind() === 'prop' ? 3 : 2) + ')', role: 'pop' }, { t: cw.s || cw.t, role: cw.ok ? 'ok' : 'warn' }]); return; }
+      cause.set([{ t: 'n = ' + n(), role: 'samp' }, { t: 'center ' + vF(st.mean) + ', SD ' + vF(st.sd, kind() === 'prop' ? 3 : 2), role: 'pile' }, { t: sdFormula() + ' = ' + vF(th.sd, kind() === 'prop' ? 3 : 2), role: 'pop' }, { t: cw.t, role: cw.ok ? 'ok' : 'warn' }]);
+    }
+    function takeaway(){
+      var st = pileStats(); if(!st || st.k < 500) return;
+      var th = theo(), cw = condWord(th), key = S2.tab + ':' + setup().id + ':' + n();
+      if(S2.said[key]) return; S2.said[key] = true;
+      var t;
+      if(isDiff()) t = 'The differences pile up around ' + parSym() + ', with SD ' + sdFormula() + '.';
+      else if(cw.ok) t = 'n = ' + n() + ': the ' + (kind() === 'prop' ? 'proportions' : 'means') + ' pile up near normal around ' + parSym() + ', SD ' + sdFormula() + '.';
+      else if(kind() === 'prop') t = cw.s + ': the pile is skewed ' + cw.lean + '. Try a larger n.';
+      else t = 'n = ' + n() + ': the pile still leans like the population. Try a larger n.';
+      cause.take(t); say(t);
+    }
+
+    /* ---------------------------------------------------- sampling */
+    function oneSample(){
+      if(isDiff()){
+        var gs = S2.pops.map(function(p){ var xsv = SD.draw(rng, p, n()); return { kind: p.kind, xs: xsv, stat: SD.stat(p, xsv) }; });
+        return { groups: gs, stat: gs[0].stat - gs[1].stat };
+      }
+      var v = SD.draw(rng, S2.pops[0], n());
+      return { xs: v, stat: SD.stat(S2.pops[0], v) };
+    }
+    function manyStats(k){
+      if(isDiff()){ var a = SD.simulate(rng, S2.pops[0], n(), k), b = SD.simulate(rng, S2.pops[1], n(), k); return a.map(function(x, i){ return x - b[i]; }); }
+      return SD.simulate(rng, S2.pops[0], n(), k);
+    }
+
+    /* ---------------------------------------------------- the run loop */
+    var raf = 0, flyPool = [], ballEl = null;
+    function busy(){ return S2.phase !== 'idle'; }
+    function flyEl(i){ while(flyPool.length <= i) flyPool.push(mk('circle', 'sd2-flyv', { r: 3 }, gFly)); return flyPool[i]; }
+    function hideFly(){ flyPool.forEach(function(e){ e.style.display = 'none'; }); if(ballEl) ballEl.style.display = 'none'; }
+    function stopAll(){
+      if(raf) cancelAnimationFrame(raf); raf = 0;
+      if(S2.phase === 'take'){ addDrawn(S2.stats.length); }
+      if(S2.phase === 'pour'){ addDrawn(S2.stats.length); }
+      if(S2.phase !== 'idle'){ S2.phase = 'idle'; S2.run = null; hideFly(); if(G){ paintSamp(); paintPile(); setCause(); } }
+    }
+    function kick(){ if(!raf) raf = requestAnimationFrame(loop); }
+    function loop(){ raf = 0; step(now()); if(S2.phase !== 'idle') raf = requestAnimationFrame(loop); }
+    function srcOf(i, sm){
+      // where value i leaves the population: its column in the tank, a marble in the jar
+      var g = G.pop;
+      if(isDiff()){
+        var gi = sm.spots[i].g, mini = (G.mini || [])[gi], jr = (G.jars || [])[gi];
+        if(jr){ var m = jr.marbles[(i * 7) % jr.marbles.length]; return [m.x, m.y]; }
+        if(mini){ var v = sm.groups[gi].xs[i - (gi ? sm.groups[0].xs.length : 0)], c = mini.cols[clamp(Math.floor((v - mini.p.lo) / mini.p.width), 0, mini.cols.length - 1)]; return [c.x + c.w / 2, c.y + 3]; }
+      }
+      if(kind() === 'prop'){ var j = G.jars[0], mm = j.marbles[(i * 13) % j.marbles.length]; return [mm.x, mm.y]; }
+      var p = S2.pops[0], vv = sm.xs[i], cc = tankCols[clamp(Math.floor((vv - p.lo) / p.width), 0, tankCols.length - 1)];
+      return cc ? [cc.x + cc.w / 2, cc.y + 3] : [xs(vv), g.top];
+    }
+    function step(t){
+      var R = S2.run;
+      if(S2.phase === 'take'){
+        var sm = S2.sample, spots = sm.spots, el2 = t - R.t0, nf = spots.length, show = Math.min(nf, 40);
+        if(R.stage === 'fly'){
+          var landed = 0;
+          for(var i = 0; i < nf; i++){
+            var t0 = (i / Math.max(1, nf - 1)) * R.stag, q = clamp((el2 - t0) / R.dur, 0, 1);
+            if(q >= 1){ landed++; if(i < show) flyEl(i).style.display = 'none'; continue; }
+            if(i >= show) continue;
+            var e = flyEl(i), s0 = srcOf(i, sm), p = spots[i], k = easeIO(q);
+            if(q <= 0){ e.style.display = 'none'; continue; }
+            e.style.display = ''; at(e, { cx: s0[0] + (p.x - s0[0]) * k, cy: s0[1] + (p.y - s0[1]) * k, r: p.r });
+            e.setAttribute('class', 'sd2-flyv' + (p.yes ? ' is-yes' : ''));
+          }
+          // values beyond the first 40 land with the last of them
+          if(nf > show && landed >= show) landed = nf;
+          paintSamp(landed);
+          if(landed >= nf){ hideFly(); R.stage = 'stat'; R.t1 = t; paintSamp(); setCause(); }
+        } else if(R.stage === 'stat'){
+          if(t - R.t1 > 260){ R.stage = 'drop'; R.t2 = t; if(!ballEl) ballEl = mk('circle', 'sd2-ball', { r: 5 }, gFly); ballEl.style.display = ''; setCause(); }
+        } else if(R.stage === 'drop'){
+          var qq = clamp((t - R.t2) / 480, 0, 1), x0 = isDiff() || kind() === 'prop' ? (isDiff() ? G.samp.x + G.samp.w / 2 : G.samp.x + G.samp.w - 40) : xs(sm.stat), y0 = G.samp.tY + 30;
+          var bi = binOf(sm.stat), x1 = G.l + (bi + 0.5) * BIN.bw, y1 = G.pile.axY - 2 - S2.counts[bi] * (S2.unit || 2 * BIN.r) - BIN.r;
+          var kk = easeIn(qq);
+          at(ballEl, { cx: x0 + (x1 - x0) * easeIO(qq), cy: y0 + (y1 - y0) * kk, r: BIN.r + 1 });
+          if(qq >= 1){ ballEl.style.display = 'none'; addDrawn(S2.stats.length); R.landed = true; S2.phase = 'idle'; S2.run = null; paintPile(); setCause(); takeaway(); refHtml();
+            say('One sample of ' + n() + ': ' + statSym() + ' = ' + vF(sm.stat) + '. The pile has ' + big(S2.drawnN) + '.'); }
+        }
+      } else if(S2.phase === 'pour'){
+        var due = Math.min(S2.stats.length, R.base + Math.floor((t - R.t0) / R.per));
+        // falling balls: every stride-th value about to land, shown for its last 320 ms
+        var j = 0;
+        for(var v = Math.max(R.base, S2.drawnN); v < Math.min(S2.stats.length, due + Math.ceil(320 / R.per)) && j < 24; v += R.stride){
+          var land = R.t0 + (v - R.base) * R.per, q2 = 1 - clamp((land - t) / 320, 0, 1), e2 = flyEl(j++), b2 = binOf(S2.stats[v]);
+          var tx = G.l + (b2 + 0.5) * BIN.bw, ty = G.pile.axY - 2 - S2.counts[b2] * (S2.unit || 2 * BIN.r) - BIN.r, sy = G.samp.y + G.samp.h - 4;
+          e2.style.display = ''; e2.setAttribute('class', 'sd2-flyv is-ball'); at(e2, { cx: tx, cy: sy + (ty - sy) * easeIn(q2), r: BIN.r });
+        }
+        for(; j < flyPool.length; j++) flyPool[j].style.display = 'none';
+        if(due > S2.drawnN){ addDrawn(due); paintPile(); setCause(); }
+        if(S2.drawnN >= S2.stats.length){ hideFly(); S2.phase = 'idle'; S2.run = null; paintPile(); setCause(); takeaway(); refHtml();
+          var st = pileStats(); say(big(st.k) + ' samples of ' + n() + ': center ' + vF(st.mean) + ', SD ' + vF(st.sd) + '.'); }
+      }
+    }
     function takeOne(){
-      stop();
-      var o = sampleOnce();
-      if(T.reduced() || !P){ last = o; stats.push(o.stat); draw(); speak(); return; }
-      var dur = Math.min(1.5, 0.55 + n() * 0.012);
-      anim = P.loop(function(dt, t){ draw({ o: o, t: t / dur }); return t < dur; }, { duration: dur, onEnd: function(){ anim = null; last = o; stats.push(o.stat); draw(); speak(); } });
-      anim.start();
+      stopAll(); hideCue(true); cause.take(null);
+      var sm = oneSample(); S2.sample = sm; sm.spots = sampSpots(sm); S2.stats.push(sm.stat); S2.ran = true;
+      tourDid('take');
+      if(calm()){ addDrawn(S2.stats.length); paintSamp(); paintPile(); setCause(); takeaway(); refHtml(); fade(); return; }
+      S2.phase = 'take'; S2.run = { t0: now(), stag: Math.min(520, 22 * sm.spots.length), dur: 420, stage: 'fly' };
+      paintSamp(0); setCause(); kick();
     }
-    function takeMany(k){
-      stop();
-      var cap = 20000;
-      if(stats.length >= cap){ say('That is ' + big(cap) + ' samples, the most this page keeps. Clear to start again.'); return; }
-      k = Math.min(k, cap - stats.length);
-      var budget = Math.max(1, Math.round(4e5 / Math.max(1, n() * (cur.diff ? 2 : 1))));
-      if(T.reduced() || !P){ for(var i = 0; i < k; i++){ last = sampleOnce(); stats.push(last.stat); } draw(); speak(); return; }
-      var done = 0, per = Math.max(1, Math.min(budget, Math.ceil(k / 24)));
-      anim = P.loop(function(){
-        for(var i = 0; i < per && done < k; i++, done++){ last = sampleOnce(); stats.push(last.stat); }
-        draw(); return done < k;
-      }, { onEnd: function(){ anim = null; draw(); speak(); } });
-      anim.start();
+    function pour(k){
+      stopAll(); hideCue(true); cause.take(null);
+      var base = S2.stats.length, vals = manyStats(k);
+      // the last of them is shown as "one sample" (its values drawn for the band)
+      var sm = oneSample(); vals[vals.length - 1] = sm.stat; S2.sample = sm; sm.spots = sampSpots(sm);
+      S2.stats = S2.stats.concat(vals); S2.ran = true;
+      tourDid('many');
+      paintSamp();
+      if(calm()){ addDrawn(S2.stats.length); paintPile(); setCause(); takeaway(); refHtml(); fade(); return; }
+      S2.phase = 'pour'; S2.run = { t0: now(), base: base, per: k >= 1000 ? 1.25 : 9, stride: k >= 1000 ? 47 : 4 };
+      setCause(); kick();
     }
-
-    /* ---------------------------------------------------- the picture */
-    function size(){
-      var rc = $('.sd-fig').getBoundingClientRect();
-      var w = Math.round(rc.width) || 640, h = Math.round(rc.height) || 0;
-      if(!h || h < 200) h = Math.round(Math.max(320, Math.min(520, w * 0.75)));
-      return [Math.max(260, Math.min(1400, w)), Math.min(900, h)];
+    function fade(){ sceneBox.classList.remove('is-fade'); void sceneBox.offsetWidth; sceneBox.classList.add('is-fade'); }
+    function clearPile(){ S2.stats = []; S2.sample = null; S2.said = {}; if(G) resetCounts(); }
+    function startOver(){ stopAll(); clearPile(); cause.take(null); if(G){ paintSamp(); paintPile(); } setCause(); refHtml(); say('Start over: the pile is empty.'); }
+    function setN(i){
+      i = Math.round(i); if(i === S2.nIdx[S2.tab]) return;
+      stopAll(); S2.nIdx[S2.tab] = i; clearPile(); cause.take(null);
+      paintSamp(); paintPile(); setCause(); refHtml();
+      say('Sample size ' + n() + '. The pile starts again.');
     }
-    function ppl(x, y, s, cls){
-      // one person: a head and shoulders, s px tall
-      var hr = s * 0.2, cx = x, hy = y - s * 0.62, by = y - s * 0.38;
-      return '<g class="' + cls + '"><circle cx="' + cx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="' + hr.toFixed(1) + '"/><path d="M' + (cx - s * 0.3).toFixed(1) + ' ' + y.toFixed(1) + 'v' + (-s * 0.08).toFixed(1) + 'a' + (s * 0.3).toFixed(1) + ' ' + (s * 0.28).toFixed(1) + ' 0 0 1 ' + (s * 0.6).toFixed(1) + ' 0v' + (s * 0.08).toFixed(1) + 'z" transform="translate(0 ' + (by - y + s * 0.36).toFixed(1) + ')"/></g>';
+    function fillPick(){
+      var phone = (window.innerWidth || 1024) < 600;
+      pick.innerHTML = SET[S2.tab].map(function(s, i){ return '<option value="' + i + '">' + esc(phone ? s.short : s.label) + '</option>'; }).join('');
+      pick.value = String(SET[S2.tab].indexOf(setup()));
     }
-    var PATTERN = null;
-    function pattern(k){ if(!PATTERN){ PATTERN = M.shuffle(M.rng(7), Array.apply(null, Array(100)).map(function(_, i){ return i; })); } return PATTERN.slice(0, k); }
-    function ticksOf(a, b, w){ return P ? P.ticks(a, b, Math.max(3, Math.min(8, Math.round(w / 90)))) : [a, b]; }
-    function fmtT(v){ return String(+v.toPrecision(6)).replace('-', '−'); }
-
-    function draw(fx){
-      var wh = size(), W = wh[0], H = wh[1], phone = W < 520;
-      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('width', W); svg.setAttribute('height', H);
-      var L = phone ? 12 : 20, R = phone ? 12 : 20, pw = W - L - R, top = 4, lab = phone ? 17 : 19, axis = 24;
-      var avail = H - top - 3 * lab - axis - 18;
-      var popH = Math.round(avail * 0.30), sampH = Math.round(avail * 0.22), distH = avail - popH - sampH;
-      var y1 = top + lab, y1b = y1 + popH, y2 = y1b + lab + 6, y2b = y2 + sampH, y3 = y2b + lab + 12, y3b = y3 + distH;
-      var dom = domain(), dd = distDomain(), o = fx ? fx.o : last, tt = fx ? fx.t : 1;
-      function sx(v){ return L + (v - dom[0]) / (dom[1] - dom[0]) * pw; }
-      function dx(v){ return L + (v - dd[0]) / (dd[1] - dd[0]) * pw; }
-      var A = popA(), th0 = theory(), g = [], isP = base() === 'prop', sym = isP ? 'p̂' : 'x̄', symS = cur.diff ? sym + 'A − ' + sym + 'B' : sym;
-      var unit = isP ? '' : ' ' + (cur.wA.unit || '');
-      /* --- panel 1: the population */
-      g.push('<text class="sd-h sd-c-pop" x="' + L + '" y="' + (y1 - 6) + '">Population' + (cur.diff ? 's' : '') + '<tspan class="sd-hs"> ' + esc(popLine(A)) + '</tspan></text>');
-      // the 100 figures are a picture of the proportion, not the whole population: the Explanation's 10% condition
-      // needs a very large population, so the picture says so (review 2026-11-10)
-      // (on a phone it goes under the figures, which give up a line for it; a phone's two-group view has no room)
-      var pNote = base() === 'prop' ? (phone ? (cur.diff ? 0 : 1) : 2) : 0;
-      if(pNote === 2) g.push('<text class="sd-hs sd-ppl-note" x="' + (W - R) + '" y="' + (y1 - 6) + '" text-anchor="end">each figure = 1% of a very large population</text>');
-      var rows = cur.diff ? [[A, cur.names[0]], [popB(), cur.names[1]]] : [[A, '']];
-      var rh = popH / rows.length;
-      rows.forEach(function(rw, ri){
-        var pp = rw[0], ry = y1 + ri * rh, rb = ry + rh - (cur.diff ? 4 : 0);
-        if(rw[1]) g.push('<text class="sd-tag" x="' + (W - R) + '" y="' + (ry + 13) + '" text-anchor="end">' + esc(rw[1]) + '</text>');
-        if(pp.kind === 'prop'){
-          var cols = 20, rws = 5, s = Math.min(pw / cols, (rb - ry - 2 - (pNote === 1 ? 16 : 0)) / rws), gx = L + (pw - cols * s) / 2, yes = pattern(Math.round(pp.p * 100));
-          if(pNote === 1) g.push('<text class="sd-hs sd-ppl-note" x="' + (L + pw / 2) + '" y="' + (ry + rws * s + 15).toFixed(1) + '" text-anchor="middle">each figure = 1% of a very large population</text>');
-          for(var k = 0; k < 100; k++){ var c = k % cols, q = Math.floor(k / cols); g.push(ppl(gx + (c + 0.5) * s, ry + (q + 1) * s, s * 0.92, yes.indexOf(k) > -1 ? 'sd-ppl is-yes' : 'sd-ppl')); }
-        } else {
-          var mx = 0; pp.weights.forEach(function(w){ if(w > mx) mx = w; });
-          var bw = pp.width / (dom[1] - dom[0]) * pw;
-          pp.weights.forEach(function(w, i){
-            var hh = mx ? (rb - ry - 16) * w / mx : 0, x0 = sx(pp.lo + i * pp.width);
-            g.push('<rect class="sd-pbar' + (cur.draw && drawing && i === sel ? ' is-sel' : '') + '" x="' + (x0 + 0.5).toFixed(1) + '" y="' + (rb - hh).toFixed(1) + '" width="' + Math.max(1, bw - 1).toFixed(1) + '" height="' + Math.max(0, hh).toFixed(1) + '"/>');
-          });
-          g.push('<line class="sd-base" x1="' + L + '" x2="' + (W - R) + '" y1="' + rb.toFixed(1) + '" y2="' + rb.toFixed(1) + '"/>');
-          var mxp = sx(pp.mu), sgp = pp.sigma / (dom[1] - dom[0]) * pw, ay = ry + 9;
-          g.push('<line class="sd-mu" x1="' + mxp.toFixed(1) + '" x2="' + mxp.toFixed(1) + '" y1="' + (ry + 2).toFixed(1) + '" y2="' + rb.toFixed(1) + '"/>');
-          // sigma as an arrow from mu toward the roomier side; mu's label on the other side
-          var toR = mxp < L + pw * 0.55, sx2 = toR ? mxp + sgp : mxp - sgp;
-          g.push('<path class="sd-sig" d="M' + mxp.toFixed(1) + ' ' + ay.toFixed(1) + 'H' + sx2.toFixed(1) + (toR ? 'm-5 -4l5 4l-5 4' : 'm5 -4l-5 4l5 4') + '"/>');
-          g.push('<text class="sd-lab sd-c-pop" x="' + (mxp + (toR ? -5 : 5)).toFixed(1) + '" y="' + (ay + 4).toFixed(1) + '" text-anchor="' + (toR ? 'end' : 'start') + '">μ = ' + F(pp.mu, 1) + '</text>');
-          g.push('<text class="sd-lab sd-c-pop" x="' + (sx2 + (toR ? 6 : -6)).toFixed(1) + '" y="' + (ay + 4).toFixed(1) + '" text-anchor="' + (toR ? 'start' : 'end') + '">σ = ' + F(pp.sigma, 1) + '</text>');
-        }
-      });
-      if(cur.draw){ var nl = sx(A.mu) > L + pw * 0.5; g.push('<text class="sd-note" x="' + (nl ? L + 4 : W - R) + '" y="' + (y1 + popH * 0.55) + '" text-anchor="' + (nl ? 'start' : 'end') + '">' + (phone ? 'Drag the bars' : 'Drag the bars to draw the population') + '</text>'); }
-      /* --- panel 2: one sample */
-      g.push('<text class="sd-h sd-c-samp" x="' + L + '" y="' + (y2 - 6) + '">One sample, n = ' + n() + (cur.diff ? ' from each' : '') + (o && tt >= 1 ? '<tspan class="sd-hs"> ' + esc(sampLine(o)) + '</tspan>' : '') + '</text>');
-      var srows = cur.diff ? [['A', 'a'], ['B', 'b']] : [['A', 'a']], sh = sampH / srows.length;
-      if(!o) g.push('<text class="sd-empty" x="' + (L + pw / 2) + '" y="' + (y2 + sampH / 2 + 4) + '" text-anchor="middle">No sample yet</text>');
-      else srows.forEach(function(sr, si){
-        var vals = o[sr[0]], sy = y2 + si * sh, sb = sy + sh - 2, pp = sr[0] === 'A' ? A : popB();
-        if(isP){
-          var nn = vals.length, k = 0; vals.forEach(function(v){ k += v; });
-          if(nn <= 200){
-            var aw = pw * (phone ? 0.58 : 0.62), ah = sb - sy - 2, s = phone ? 20 : 26, cols, rws;
-            for(; s > 4; s -= 0.5){ cols = Math.max(1, Math.floor(aw / s)); rws = Math.ceil(nn / cols); if(rws * s <= ah) break; }
-            cols = Math.min(cols, nn); rws = Math.ceil(nn / cols);
-            var gx = L;
-            vals.forEach(function(v, i){
-              var c = i % cols, q = Math.floor(i / cols), at = Math.max(0, Math.min(1, (tt - i / nn * 0.6) / 0.4));
-              var yy = sy + (q + 1) * s, y0 = y1 + popH * 0.5, yy2 = y0 + (yy - y0) * at;
-              if(at > 0) g.push(ppl(gx + (c + 0.5) * s, yy2, s * 0.9, v ? 'sd-ppl sd-s is-yes' : 'sd-ppl sd-s'));
-            });
-            if(tt >= 1){ var lx = (gx + cols * s + 10).toFixed(1), ly = (sy + sb) / 2; g.push('<text class="sd-lab sd-c-samp" x="' + lx + '" y="' + (ly - 3).toFixed(1) + '">' + (cur.diff ? sr[0] + ': ' : '') + k + ' of ' + nn + (phone ? '' : ' ' + esc(cur.wA.yes || 'yes')) + '<tspan x="' + lx + '" dy="15">' + sym + ' = ' + F(k / nn, 3) + '</tspan></text>'); }
-          } else {
-            var fr = k / nn, bwid = pw * 0.6, bh = Math.min(22, sb - sy - 4), by = (sy + sb) / 2 - bh / 2, prog = Math.min(1, tt / 0.8);
-            g.push('<rect class="sd-sbar-n" x="' + L + '" y="' + by.toFixed(1) + '" width="' + (bwid * prog).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4"/>');
-            g.push('<rect class="sd-sbar-y" x="' + L + '" y="' + by.toFixed(1) + '" width="' + (bwid * fr * prog).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="4"/>');
-            if(tt >= 1) g.push('<text class="sd-lab sd-c-samp" x="' + (L + bwid + 10).toFixed(1) + '" y="' + (by + bh / 2 + 5).toFixed(1) + '">' + (cur.diff ? sr[0] + ': ' : '') + k + ' of ' + nn + ', ' + sym + ' = ' + F(fr, 3) + '</text>');
-          }
-        } else {
-          var step = Math.max(pp.width / 2, (dom[1] - dom[0]) / (phone ? 45 : 80)), dot = Math.max(phone ? 6 : 8, Math.min(phone ? 9 : 12, step / (dom[1] - dom[0]) * pw)), cnt = {}, mxs = 0;
-          vals.forEach(function(v){ var bq = Math.round(v / step); cnt[bq] = (cnt[bq] || 0) + 1; if(cnt[bq] > mxs) mxs = cnt[bq]; });
-          var dy = Math.min(dot, (sb - sy - 4) / Math.max(1, mxs)), seen = {}, y0 = y1 + (cur.diff && sr[0] === 'B' ? popH * 0.75 : popH * 0.45);
-          vals.forEach(function(v, i){
-            var bq = Math.round(v / step), c = seen[bq] = (seen[bq] || 0) + 1, at = Math.max(0, Math.min(1, (tt - i / vals.length * 0.55) / 0.35));
-            var yy = sb - (c - 0.5) * dy, ys = sy0(v);
-            if(at > 0) g.push('<circle class="sd-sdot" cx="' + sx(bq * step).toFixed(1) + '" cy="' + (ys + (yy - ys) * at).toFixed(1) + '" r="' + (Math.min(dot, dy + 1.5) / 2 - 0.6).toFixed(1) + '"/>');
-          });
-          function sy0(){ return y0; }
-          g.push('<line class="sd-base" x1="' + L + '" x2="' + (W - R) + '" y1="' + sb.toFixed(1) + '" y2="' + sb.toFixed(1) + '"/>');
-          if(tt >= 0.6){
-            var m = o[sr[1]], mx2 = sx(m);
-            g.push('<path class="sd-xbar" d="M' + mx2.toFixed(1) + ' ' + (sb + 1).toFixed(1) + 'l-5 7h10z"/><line class="sd-xbarl" x1="' + mx2.toFixed(1) + '" x2="' + mx2.toFixed(1) + '" y1="' + (sy + 4).toFixed(1) + '" y2="' + sb.toFixed(1) + '"/>');
-            var right = mx2 < L + pw * 0.7;
-            g.push('<text class="sd-lab sd-c-samp" x="' + (mx2 + (right ? 6 : -6)).toFixed(1) + '" y="' + (sy + 14).toFixed(1) + '" text-anchor="' + (right ? 'start' : 'end') + '">' + (cur.diff ? sr[0] + ': ' : '') + sym + ' = ' + F(m, 1) + '</text>');
-          }
-        }
-      });
-      /* --- panel 3: the sampling distribution */
-      var K = stats.length + (fx && tt >= 0.85 ? 0 : 0);
-      g.push('<text class="sd-h sd-c-stat" x="' + L + '" y="' + (y3 - 8) + '">Sampling distribution of ' + symS + '<tspan class="sd-hs"> ' + (K ? big(K) + (K === 1 ? ' sample' : ' samples') : 'empty') + '</tspan></text>');
-      var bins = null, cnt3 = {}, mxc = 0, dpx = 0, dots = false, span = dd[1] - dd[0];
-      function count(w){ cnt3 = {}; mxc = 0; stats.forEach(function(v){ var b = Math.round(v / w); cnt3[b] = (cnt3[b] || 0) + 1; if(cnt3[b] > mxc) mxc = cnt3[b]; }); }
-      // Dots while they fit: the biggest dot (12 px down to 3.5 px) whose
-      // stacks fit the panel; a proportion's dots sit one per possible value.
-      if(stats.length <= 800){
-        var lat = base() === 'prop' ? 1 / n() : 0;
-        for(var D = phone ? 10 : 12; D >= 3.5; D -= 0.5){
-          var w0 = D / pw * span; if(lat && lat > w0) w0 = lat;
-          count(w0);
-          var dp = Math.min(D, w0 / span * pw);
-          if(mxc * dp <= distH - 6){ bins = { w: w0 }; dpx = dp; dots = true; break; }
-        }
-      }
-      if(!dots){ bins = distBins(dd, pw); count(bins.w); dpx = Math.max(3, bins.w / span * pw); }
-      var yScale = dots ? dpx : (distH - 22) / niceCount(mxc);
-      // the parameter line (population color) through the bottom panel
-      var cpx = dx(th0.center);
-      g.push('<line class="sd-mu" x1="' + cpx.toFixed(1) + '" x2="' + cpx.toFixed(1) + '" y1="' + y3.toFixed(1) + '" y2="' + y3b.toFixed(1) + '"/>');
-      if(!dots){
-        var nc = niceCount(mxc), tks = P ? P.ticks(0, nc, 3) : [0, nc];
-        tks.forEach(function(c){ if(!c) return; var yy = y3b - c * yScale; if(yy < y3 + 36) return; g.push('<line class="sd-grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '"/><text class="sd-cnt" x="' + (W - R) + '" y="' + (yy - 3).toFixed(1) + '" text-anchor="end">' + big(c) + '</text>'); });
-      }
-      Object.keys(cnt3).forEach(function(b){
-        var c = cnt3[b], cx = dx(b * bins.w);
-        if(dots) for(var j = 0; j < c; j++) g.push('<circle class="sd-dot" cx="' + cx.toFixed(1) + '" cy="' + (y3b - (j + 0.5) * dpx).toFixed(1) + '" r="' + (dpx / 2 - 0.5).toFixed(1) + '"/>');
-        else { var bw = bins.w / (dd[1] - dd[0]) * pw, hh = c * yScale; g.push('<rect class="sd-hbar" x="' + (cx - bw / 2 + 0.4).toFixed(1) + '" y="' + (y3b - hh).toFixed(1) + '" width="' + Math.max(1, bw - 0.8).toFixed(1) + '" height="' + hh.toFixed(1) + '"/>'); }
-      });
-      if(!K && !fx) g.push('<text class="sd-empty" x="' + (L + pw / 2) + '" y="' + (y3 + distH * 0.45).toFixed(1) + '" text-anchor="middle">Each sample’s ' + (cur.diff ? 'difference' : isP ? 'proportion p̂' : 'mean x̄') + ' lands here</text>');
-      // the statistic falling in (Take 1)
-      if(fx && tt > 0.62){
-        var a2 = Math.min(1, (tt - 0.62) / 0.38), bb = Math.round(o.stat / bins.w), c2 = (cnt3[bb] || 0) + 1, fy = dots ? y3b - (c2 - 0.5) * dpx : y3b - c2 * yScale - 4, fy0 = y2b;
-        g.push('<circle class="sd-dot is-new" cx="' + dx(o.stat).toFixed(1) + '" cy="' + (fy0 + (fy - fy0) * a2).toFixed(1) + '" r="' + Math.max(3, dpx / 2).toFixed(1) + '"/>');
-      }
-      // the normal model, to the same scale
-      if(showCurve && K >= 20 && th0.sd > 0){
-        var pts = [], Dn = Dd(), sc = dots ? dpx : yScale;
-        for(var i = 0; i <= 160; i++){ var v = dd[0] + (dd[1] - dd[0]) * i / 160, yv = K * bins.w * Dn.normPdf((v - th0.center) / th0.sd) / th0.sd * sc; pts.push(dx(v).toFixed(1) + ',' + Math.max(y3 - 4, y3b - yv).toFixed(1)); }
-        g.push('<polyline class="sd-curve' + (th0.normal ? '' : ' is-off') + '" points="' + pts.join(' ') + '"/>');
-      }
-      g.push('<line class="sd-axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + y3b.toFixed(1) + '" y2="' + y3b.toFixed(1) + '"/>');
-      ticksOf(dd[0], dd[1], pw).forEach(function(v){ var xx = dx(v); if(xx > W - 52 && phone) return; g.push('<line class="sd-tick" x1="' + xx.toFixed(1) + '" x2="' + xx.toFixed(1) + '" y1="' + y3b.toFixed(1) + '" y2="' + (y3b + 5).toFixed(1) + '"/><text class="sd-tk" x="' + xx.toFixed(1) + '" y="' + (y3b + 18).toFixed(1) + '" text-anchor="middle">' + fmtT(v) + '</text>'); });
-      if(!isP && !phone) g.push('<text class="sd-tk sd-unit" x="' + (W - R) + '" y="' + (y3b + 18).toFixed(1) + '" text-anchor="end"></text>');
-      // the readout, on the picture
-      if(K >= 2){
-        var mS = Dd().mean(stats), sS = Dd().sd(stats), d0 = isP ? 3 : 2;
-        var rx = W - R, ry = y3 + 4;
-        g.push('<text class="sd-read sd-c-stat" x="' + rx + '" y="' + (ry + 10) + '" text-anchor="end">mean ' + F(mS, d0) + ' · SD ' + F(sS, d0 + (isP ? 1 : 0)) + '</text>');
-        g.push('<text class="sd-read sd-muted" x="' + rx + '" y="' + (ry + 27) + '" text-anchor="end">formula ' + F(th0.center, d0) + ' · ' + F(th0.sd, d0 + (isP ? 1 : 0)) + '</text>');
-      }
-      svg.innerHTML = g.join('');
-      svg.setAttribute('aria-label', describe(th0, K));
-      if(!fx) words(th0, K);
+    function setTab(v){
+      if(v === S2.tab && G) return;
+      stopAll(); S2.tab = v; tabs.value(v); fillPick(); makePops(); clearPile(); cause.take(null);
+      relayout(true); fade(); tourDid('tab');
     }
-    function niceCount(c){ var p = Math.pow(10, Math.floor(Math.log10(Math.max(1, c)))), m = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]; for(var i = 0; i < m.length; i++) if(c <= m[i] * p) return m[i] * p; return 10 * p; }
-    /* bottom-plot bins: one per possible value of p-hat when they are far
-       enough apart, else about 7 px wide */
-    function distBins(dd, pw){
-      var w = (dd[1] - dd[0]) / Math.max(30, Math.min(110, Math.floor(pw / 7)));
-      if(base() === 'prop' && 1 / n() >= w) w = 1 / n();
-      else if(base() !== 'prop'){ var t0 = theory(); if(t0.sd > 0) w = Math.min(w, Math.max(t0.sd / 4.5, (dd[1] - dd[0]) / 220)); }
-      return { w: w };
-    }
-    function popLine(A){
-      if(cur.diff) return base() === 'prop' ? 'pA = ' + F(cur.A.p, 2) + ', pB = ' + F(cur.B.p, 2) : 'μA = ' + F(cur.A.mu, 1) + ', μB = ' + F(cur.B.mu, 1) + ' ' + (cur.wA.unit || '');
-      if(A.kind === 'prop') return 'p = ' + F(A.p, 2) + ' ' + (cur.wA.what || '');
-      return (cur.wA.name || '') + (cur.wA.unit ? ' (' + cur.wA.unit + ')' : '');
-    }
-    function sampLine(o){
-      var isP = base() === 'prop', sym = isP ? 'p̂' : 'x̄';
-      if(cur.diff) return sym + 'A − ' + sym + 'B = ' + F(o.stat, isP ? 3 : 2);
-      return '';
+    function setPop(i){
+      stopAll(); S2.cur[S2.tab] = SET[S2.tab][+i] || SET[S2.tab][0]; makePops(); clearPile(); cause.take(null);
+      relayout(true); fade();
+      say(setup().label + '.');
     }
 
-    /* ------------------------------------------------ words and numbers */
-    function names(){ var isP = base() === 'prop', s = isP ? 'p̂' : 'x̄'; return { sym: cur.diff ? s + 'A − ' + s + 'B' : s, isP: isP, what: isP ? 'proportion' : 'mean' }; }
-    function shapeWord(th0){
-      var nm = names(), nn = n();
-      if(cur.diff) return th0.normal ? 'A normal model fits: each ' + (nm.isP ? 'proportion' : 'mean') + ' is approximately normal, so their difference is too.' : 'A normal model is not justified yet: ' + (nm.isP ? 'an expected count is under 10.' : 'n = ' + nn + ' is under 30 and the populations are skewed.');
-      if(nm.isP){ var c = th0.counts; return th0.normal ? 'Large counts holds: np = ' + F(c[0], 1) + ' and n(1 − p) = ' + F(c[1], 1) + ' are both at least 10, so p̂ is approximately normal.' : 'Large counts fails: ' + (c[0] < 10 ? 'np = ' + F(c[0], 1) : 'n(1 − p) = ' + F(c[1], 1)) + ' is under 10, so p̂ is still skewed.'; }
-      if(th0.reason === 'normal') return 'The population is normal, so x̄ is normal for any n.';
-      if(th0.reason === 'clt') return 'With n = ' + nn + ' ≥ 30 the Central Limit Theorem makes x̄ approximately normal.';
-      if(cur.draw) return 'With n = ' + nn + ' under 30, x̄ keeps some of your population’s shape. Try n = 30 or more.';
-      return 'With n = ' + nn + ' under 30 from a ' + (cur.wA.shapeWord || 'non-normal') + ' population, x̄ keeps some of that shape.';
+    /* ---------------------------------------------------- draw your own population */
+    function drawing(){ return S2.tab === 'mean' && !!setup().draw; }
+    function setBar(i, h){
+      var d = setup().def; d.weights[i] = clamp(h, 0.002, 1);
+      var tot = d.weights.reduce(function(a, b){ return a + b; }, 0);
+      makePops(); clearPile(); drawSel = i;
+      relayout(true);
+      void tot;
     }
-    function words(th0, K){
-      var nm = names(), d0 = nm.isP ? 3 : 2, head, sub = '';
-      if(!K && !last) head = 'Start with one sample: tap Take 1 sample.';
-      else if(K < 20) head = 'This ' + (cur.diff ? 'difference' : 'sample ' + nm.what) + ' is ' + F(last ? last.stat : stats[stats.length - 1], d0) + '. Each new sample gives a different value: take more.';
-      else {
-        var mS = Dd().mean(stats), sS = Dd().sd(stats);
-        // pass 2: in the studio the plot already prints the center and SD beside the formula values
-        head = LS ? big(K) + ' values of ' + nm.sym + '.' : big(K) + ' values of ' + nm.sym + ': centered at ' + F(mS, d0) + ' (formula ' + F(th0.center, d0) + '), SD ' + F(sS, d0 + 1) + ' (formula ' + F(th0.sd, d0 + 1) + ').';
-        sub = shapeWord(th0);
-      }
-      var why = whyHtml(th0, K);
-      T.explain($('.sd-say'), '<b>' + esc(head) + '</b>' + (sub ? ' ' + esc(sub) : ''), why);
-      drawNums(th0, K);
-      if(LS){
-        LS.caption('<b>' + esc(head) + '</b>' + (sub ? ' ' + esc(sub) : ''), 'explore');
-        var ok = th0.normal;
-        LS.pills([{ k: 'Samples', html: big(K), tone: 'readout' }], 'left', 'explore');
-        LS.pills([{ k: 'Normal model', html: ok ? 'fits' : 'not yet', tone: ok ? 'good' : 'warn' }], 'right', 'explore');
-        if(LS.root.querySelector('.sd-seed')) LS.root.querySelector('.sd-seed').textContent = 'Seed ' + seed + '.';
-      } else { var sd2 = $('.sd-seed'); if(sd2) sd2.textContent = 'Seed ' + seed + '.'; }
+    function barFromPointer(e){
+      var r = sceneBox.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, k = layer.scale() || 1;
+      x /= k; y /= k;
+      if(!tankCols.length) return;
+      var c0 = tankCols[0], i = clamp(Math.floor((x - c0.x) / c0.w), 0, tankCols.length - 1), g = G.pop, top = g.top, bot = g.base;
+      var mxw = Math.max.apply(null, setup().def.weights), h = clamp((bot - y) / (bot - top - 4), 0.01, 1) * mxw;
+      setBar(i, h);
     }
-    function speak(){ var th0 = theory(), K = stats.length; say(K < 20 ? 'Sample ' + K + ': ' + names().sym + ' = ' + F(stats[K - 1], names().isP ? 3 : 2) + '.' : describe(th0, K)); }
-    function describe(th0, K){
-      var nm = names();
-      var s = 'Three linked plots on one scale. Population: ' + popLine(popA()) + '. Sample size ' + n() + '. ';
-      if(!K) return s + 'No samples yet.';
-      var mS = Dd().mean(stats), sS = K > 1 ? Dd().sd(stats) : 0;
-      return s + big(K) + ' simulated values of ' + nm.sym + ', mean ' + F(mS, 3) + ', standard deviation ' + F(sS, 3) + '; the formula gives ' + F(th0.center, 3) + ' and ' + F(th0.sd, 3) + '. ' + (K >= 20 ? shapeWord(th0) : '');
-    }
-    function whyHtml(th0, K){
-      var nm = names(), nn = n(), A = popA(), p = [];
-      p.push('<p><b>Three plots, one scale.</b> Top: the population, every individual. Middle: one random sample of ' + nn + '. Bottom: one dot for each sample’s ' + (cur.diff ? 'difference' : nm.what) + '. The bottom plot is the sampling distribution: how the statistic varies from sample to sample.</p>');
-      if(nm.isP && !cur.diff) p.push('<p><b>Center.</b> The values of p̂ center at p = ' + F(A.p, 2) + ': p̂ is an unbiased estimator of p.</p><p><b>Spread.</b> ' + th('$\\sigma_{\\hat{p}} = \\sqrt{\\frac{p(1 - p)}{n}} = \\sqrt{\\frac{' + M.fixed(A.p, 2) + '(' + M.fixed(1 - A.p, 2) + ')}{' + nn + '}} = ' + M.fixed(th0.sd, 4) + '$') + '. Four times the sample size halves it.</p>');
-      else if(!cur.diff) p.push('<p><b>Center.</b> The values of x̄ center at μ = ' + F(A.mu, 2) + ': x̄ is an unbiased estimator of μ.</p><p><b>Spread.</b> ' + th('$\\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}} = \\frac{' + M.fixed(A.sigma, 2) + '}{\\sqrt{' + nn + '}} = ' + M.fixed(th0.sd, 3) + '$') + '. A mean of many values varies less than one value; four times the sample size halves the spread.</p>');
-      else p.push('<p><b>Center.</b> The differences center at the difference of the parameters, ' + F(th0.center, 3) + '.</p><p><b>Spread.</b> Variances add, even for a difference: ' + th(nm.isP ? '$\\sqrt{\\frac{p_A(1 - p_A)}{n} + \\frac{p_B(1 - p_B)}{n}}$' : '$\\sqrt{\\frac{\\sigma_A^2}{n} + \\frac{\\sigma_B^2}{n}}$') + ' = ' + F(th0.sd, 3) + ', larger than either statistic’s own spread.</p>');
-      p.push('<p><b>Shape.</b> ' + esc(shapeWord(th0)) + (nm.isP ? ' The rule: np ≥ 10 and n(1 − p) ≥ 10 (some books use 5).' : ' The rule: a normal population, or n ≥ 30 (the Central Limit Theorem).') + ' The curve on the bottom plot is that normal model; it turns dashed when its condition fails.</p>');
-      p.push('<p><b>Independence.</b> These samples come from a very large population, so the 10% condition holds and the standard deviation formula is accurate. With a small population, sampling without replacement needs n ≤ 10% of it.</p>');
-      return p.join('');
-    }
-    function drawNums(th0, K){
-      var nm = names(), box = $('.sd-nums'), d0 = nm.isP ? 3 : 2;
-      var mS = K ? Dd().mean(stats) : null, sS = K > 1 ? Dd().sd(stats) : null;
-      var form = nm.isP && !cur.diff ? ['\\mu_{\\hat{p}} = p', '\\sigma_{\\hat{p}} = \\sqrt{p(1 - p)/n}'] : !cur.diff ? ['\\mu_{\\bar{x}} = \\mu', '\\sigma_{\\bar{x}} = \\sigma / \\sqrt{n}'] : nm.isP ? ['p_A - p_B', '\\sqrt{p_A(1 - p_A)/n + p_B(1 - p_B)/n}'] : ['\\mu_A - \\mu_B', '\\sqrt{\\sigma_A^2/n + \\sigma_B^2/n}'];
-      var lastRow = last ? (cur.diff ? '' : '<p class="bt-small">Last sample (' + n() + ' values): ' + esc(last.A.slice(0, 40).map(function(v){ return nm.isP ? (v ? '1' : '0') : M.fixed(v, 1); }).join(', ')) + (last.A.length > 40 ? ', …' : '') + '.</p>') : '';
-      box.innerHTML = '<h3 class="ls-title-l">Simulated vs the formula</h3>' +
-        '<div class="table-wrap" tabindex="0" role="region" aria-label="Simulated and formula values"><table class="ls-tbl"><caption class="sr-only">Center and spread of the simulated statistics and of the formula</caption><thead><tr><th scope="col"></th><th scope="col">Simulated (' + big(K) + ')</th><th scope="col">Formula</th></tr></thead><tbody>' +
-        '<tr><th scope="row">Mean of ' + esc(nm.sym) + '</th><td class="r">' + (mS == null ? '·' : F(mS, d0 + 1)) + '</td><td class="r">' + tr(form[0]) + ' = ' + F(th0.center, d0 + 1) + '</td></tr>' +
-        '<tr><th scope="row">SD of ' + esc(nm.sym) + '</th><td class="r">' + (sS == null ? '·' : F(sS, d0 + 1)) + '</td><td class="r">' + tr(form[1]) + ' = ' + F(th0.sd, d0 + 1) + '</td></tr></tbody></table></div>' +
-        '<p class="bt-small">Sample size n = ' + n() + (cur.diff ? ' in each group' : '') + '. ' + esc(shapeWord(th0)) + '</p>' + lastRow;
-    }
-
-    /* ------------------------------------------------- draw your own */
-    function setBar(px, py){
-      var rc = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, x = (px - rc.left) * vb.width / rc.width, y = (py - rc.top) * vb.height / rc.height;
-      var g0 = geom(); if(!g0) return false;
-      if(y < g0.y1 - 20 || y > g0.y1b + 10) return false;
-      var i = Math.floor((x - g0.L) / g0.pw * cur.weights.length);
-      if(i < 0 || i >= cur.weights.length) return false;
-      var frac = Math.max(0, Math.min(1, (g0.y1b - y) / (g0.y1b - g0.y1 - 16)));
-      var mx = Math.max.apply(null, cur.weights) || 1;
-      cur.weights[i] = Math.max(0, frac * mx * 1.0001);
-      if(cur.weights.every(function(w){ return !w; })) cur.weights[i] = 1;
-      sel = i; stats = []; last = null; return true;
-    }
-    function geom(){
-      var wh = size(), W = wh[0], H = wh[1], phone = W < 520, L = phone ? 12 : 20, R = phone ? 12 : 20, lab = phone ? 17 : 19, axis = 24, top = 4;
-      var avail = H - top - 3 * lab - axis - 18, popH = Math.round(avail * 0.30), y1 = top + lab;
-      return { L: L, pw: W - L - R, y1: y1, y1b: y1 + popH };
-    }
-    var dragOn = false;
-    svg.addEventListener('pointerdown', function(e){ if(!cur.draw) return; if(setBar(e.clientX, e.clientY)){ dragOn = true; drawing = true; act(); try{ svg.setPointerCapture(e.pointerId); }catch(x){} e.preventDefault(); stop(); draw(); } });
-    svg.addEventListener('pointermove', function(e){ if(dragOn && setBar(e.clientX, e.clientY)) draw(); });
-    function up(){ if(dragOn){ dragOn = false; draw(); say('Population redrawn: mean ' + F(popA().mu, 1) + ', standard deviation ' + F(popA().sigma, 1) + '.'); } }
-    svg.addEventListener('pointerup', up); svg.addEventListener('pointercancel', up);
-    svg.addEventListener('keydown', function(e){
-      if(!cur.draw) return;
-      var k = e.key, ws = cur.weights, mx = Math.max.apply(null, ws) || 1;
-      if(k === 'ArrowLeft') sel = Math.max(0, sel - 1);
-      else if(k === 'ArrowRight') sel = Math.min(ws.length - 1, sel + 1);
-      else if(k === 'ArrowUp') ws[sel] = ws[sel] + mx / 8;
-      else if(k === 'ArrowDown') ws[sel] = Math.max(0, ws[sel] - mx / 8);
+    var drawing2 = false;
+    drawBox.addEventListener('pointerdown', function(e){ if(!drawing()) return; drawing2 = true; try{ drawBox.setPointerCapture(e.pointerId); }catch(x){} barFromPointer(e); e.preventDefault(); });
+    drawBox.addEventListener('pointermove', function(e){ if(drawing2) barFromPointer(e); });
+    drawBox.addEventListener('pointerup', function(){ drawing2 = false; say('Your population: mean ' + T.F(S2.pops[0].mu, 1) + ', SD ' + T.F(S2.pops[0].sigma, 1) + '.'); });
+    drawBox.addEventListener('keydown', function(e){
+      if(!drawing()) return;
+      var w = setup().def.weights, mxw = Math.max.apply(null, w);
+      if(e.key === 'ArrowLeft'){ drawSel = Math.max(0, drawSel - 1); placeDrawBox(); }
+      else if(e.key === 'ArrowRight'){ drawSel = Math.min(w.length - 1, drawSel + 1); placeDrawBox(); }
+      else if(e.key === 'ArrowUp'){ setBar(drawSel, w[drawSel] + mxw * 0.1); }
+      else if(e.key === 'ArrowDown'){ setBar(drawSel, w[drawSel] - mxw * 0.1); }
       else return;
-      if(ws.every(function(w){ return !w; })) ws[sel] = mx / 8;
-      e.preventDefault(); drawing = true; act(); stop(); stats = []; last = null; draw();
-      say('Bar ' + (sel + 1) + ' of ' + ws.length + ', from ' + (cur.wA.lo + sel * cur.wA.width) + ' to ' + (cur.wA.lo + (sel + 1) * cur.wA.width) + ': ' + Math.round(ws[sel] / ws.reduce(function(a, b){ return a + b; }, 0) * 100) + '% of the population.');
+      e.preventDefault();
+      drawBox.setAttribute('aria-valuetext', 'Bar ' + (drawSel + 1) + ' of ' + w.length);
+      say('Bar ' + (drawSel + 1) + ': ' + Math.round(w[drawSel] / w.reduce(function(a, b){ return a + b; }, 0) * 100) + '% of the population.');
     });
-    function drawMode(){
-      svg.setAttribute('tabindex', cur.draw ? '0' : '-1');
-      svg.setAttribute('role', cur.draw ? 'application' : 'img');
-      svg.setAttribute('aria-roledescription', cur.draw ? 'population editor' : 'plots');
-      if(cur.draw) svg.setAttribute('aria-describedby', nid + '-dh'); else svg.removeAttribute('aria-describedby');
+    function placeDrawBox(){
+      drawBox.hidden = !drawing();
+      if(!drawing() || !G) return;
+      var k = layer.scale() || 1, g = G.pop;
+      drawBox.style.left = G.l * k + 'px'; drawBox.style.top = g.top * k + 'px'; drawBox.style.width = (G.r - G.l) * k + 'px'; drawBox.style.height = (g.base - g.top) * k + 'px';
+      var sel = gPop.querySelector('.sd2-tixsel'); if(sel) sel.remove();
+      var c = tankCols[drawSel]; if(c) mk('rect', 'sd2-tixsel', { x: c.x, y: g.top, width: c.w, height: g.base - g.top, rx: 3 }, gPop);
     }
-    $('.sd-fig').insertAdjacentHTML('beforeend', '<p id="' + nid + '-dh" class="sr-only">Left and right arrows pick a bar of the population; up and down arrows make it taller or shorter.</p>');
 
-    function studio(pane, s){
-      LS = s;
-      T.studioPane(pane, s, { stage: [$('.sd-fig')], dock: [$('.sd-ctl')], why: [$('.sd-say')], details: [$('.sd-nums')] });
-      s.root.addEventListener('click', onClick);
-      host.removeEventListener('click', onClick);
-      reset();
-      if(s.mode() === 'explore') s.hint({ target: s.root.querySelector('.sd-one'), text: 'Take one more sample' });
-      if(window.ResizeObserver){ var t = null; new ResizeObserver(function(){ clearTimeout(t); t = setTimeout(function(){ if(!anim) draw(); }, 60); }).observe($('.sd-fig')); }
+    /* ---------------------------------------------------- relayout */
+    function relayout(full){
+      var g = layout(); if(!g) return;
+      G = g; DOM = domain();
+      gBg.textContent = ''; gLabs.textContent = ''; G.mini = []; G.jars = [];
+      gDefs.innerHTML = '<pattern id="sd2-tickets" width="12" height="' + (g.phone ? 5 : 6) + '" patternUnits="userSpaceOnUse"><line class="sd2-tixline" x1="0" x2="12" y1="0.5" y2="0.5"/></pattern>';
+      at(svg, { viewBox: '0 0 ' + g.W + ' ' + g.H });
+      svg.setAttribute('aria-label', 'Three bands on one scale: the population, one sample, and the pile of ' + statSym() + ' from every sample so far.');
+      drawPop(); drawSampFrame(); drawPileFrame();
+      if(S2.sample) S2.sample.spots = sampSpots(S2.sample);
+      var cnt = S2.drawnN; resetCounts(); addDrawn(Math.min(cnt, S2.stats.length));
+      if(!nKnob){
+        nKnob = K.drag(layer, { key: 'apstat-sampling-distributions-n', label: 'Sample size n', min: 0, max: nList().length - 1, step: 1, value: S2.nIdx[S2.tab], track: g.samp.track, chip: false,
+          valuetext: function(i){ return 'n = ' + nList()[Math.round(i)]; }, onInput: function(i){ setN(i); }, onEnd: function(){ tourDid('n'); } });
+        nKnob.el.classList.add('sd2-kn');
+      } else nKnob.place(g.samp.track);
+      nKnob.input.max = String(nList().length - 1); nKnob.value(S2.nIdx[S2.tab], false);
+      placeDrawBox();
+      paintSamp(); paintPile(); setCause(); refHtml();
+      if(cue.active()) cue.place();
     }
-    var origReset = reset;
-    reset = function(){ origReset(); drawMode(); };
-    /* The landing view: one sample already drawn, so no panel is empty (audit:
-       "starts with two empty panels"), but the pile builds only when the student
-       takes more (pass 2, 2026-11-10: a finished pile of 100 gave the ending away). */
-    function seedView(){ for(var i = 0; i < 1; i++){ last = sampleOnce(); stats.push(last.stat); } draw(); speak(); }
-    var firstStudio = true, origStudio = studio;
-    studio = function(pane, s){ origStudio(pane, s); if(firstStudio){ firstStudio = false; seedView(); } };
-    setRange(); syncChips(); drawMode(); draw();
-    if(!(window.LevlStudio && T.studioOf(host))) seedView();
-    return { stop: stop, studio: studio };
+
+    /* ---------------------------------------------------- cue and Show me how */
+    var cueO = { key: 'apstat-sampling-distributions', text: 'Start here', side: 'right', at: function(){ var ar = acts.getBoundingClientRect(), b = bReset.getBoundingClientRect(), k = actLayer.scale() || 1; return [(b.right - ar.left + 8) / k, (b.top + b.height / 2 - ar.top) / k]; } };
+    var cue = K.cue(actLayer, cueO);
+    function hideCue(used){ if(cue.active()) cue.hide(used); }
+    /* The cue goes right of the last visible button when the bubble fits there (about 170 px with its arrow),
+       else left of the main button when it fits there; otherwise above the main button, where the kit keeps it inside the picture (review 2026-12-19: at 390 it
+       ran off the edge). */
+    function cueSide(row, main){
+      var a = row.getBoundingClientRect(), vis = [].filter.call(row.querySelectorAll('button'), function(x){ return !x.hidden && x.getBoundingClientRect().width > 0; });
+      var last = vis.reduce(function(m, x){ return !m || x.getBoundingClientRect().right > m.getBoundingClientRect().right ? x : m; }, null) || main;
+      var right = a.right - last.getBoundingClientRect().right >= 170 && Math.abs(last.getBoundingClientRect().top - main.getBoundingClientRect().top) < 4;
+      // room on the left: from the end of the cause line (or the stage's edge) to the main button
+      var sr = stage.getBoundingClientRect(), mr = main.getBoundingClientRect(), edge = sr.left;
+      [].forEach.call(stage.querySelectorAll('.tk2-cause .tk2-cz'), function(z){ var zr = z.getBoundingClientRect(); if(zr.width && zr.bottom > mr.top && zr.top < mr.bottom) edge = Math.max(edge, zr.right); });
+      var left = !right && mr.left - edge >= 180;
+      cueO.side = right ? 'right' : left ? 'left' : 'above';
+      cueO.at = function(){
+        var ar = row.getBoundingClientRect(), k = actLayer.scale() || 1, bb = (right ? last : main).getBoundingClientRect();
+        return right ? [(bb.right - ar.left + 8) / k, (bb.top + bb.height / 2 - ar.top) / k] : left ? [(bb.left - ar.left - 6) / k, (bb.top + bb.height / 2 - ar.top) / k] : [(bb.left + bb.width / 2 - ar.left) / k, (bb.top - ar.top - 4) / k];
+      };
+    }
+    function cueShow(){
+      if(S2.mode !== 'explore' || S2.ran) return;
+      cueSide(acts, bOne);
+      cue.show();
+    }
+    var tour = K.tour({ key: 'apstat-sampling-distributions', label: 'Show me how', steps: [
+      { id: 'take', text: 'Take 1 sample: its values come out of the population, and its statistic drops into the pile.', target: function(){ return bOne; } },
+      { id: 'many', text: 'Add 100 or 1,000 more. The pile is the sampling distribution: where the statistic lands, sample after sample.', target: function(){ return b1000; } },
+      { id: 'n', text: 'Drag the sample size. Larger samples pile up tighter around the true value, and closer to normal.', target: function(){ return nKnob ? nKnob.el.querySelector('.tk2-knob') || nKnob.el : sceneBox; } }],
+      onClose: function(had){ if(had) try{ head.how.focus({ preventScroll: true }); }catch(e){} } });
+    function tourDid(x){ if(tour.active()) tour.did(x); }
+    function startTour(){ if(S2.mode !== 'explore') return; hideCue(false); tour.start(true); }
+
+    bOne.addEventListener('click', function(){ takeOne(); });
+    b100.addEventListener('click', function(){ pour(100); });
+    b1000.addEventListener('click', function(){ pour(1000); });
+    bReset.addEventListener('click', function(){ startOver(); });
+    pick.addEventListener('change', function(){ setPop(pick.value); });
+    stage.addEventListener('keydown', function(e){ if(/^(Arrow|Page|Home|End)/.test(e.key)) hideCue(true); }, true);
+
+    /* ---------------------------------------------------- height */
+    function fitHeight(){
+      var vw = window.innerWidth || 1024, vh = window.innerHeight || 800;
+      if(vw >= 1000){ sceneBox.style.height = ''; return; }
+      var top = sceneBox.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+      var below = lines.offsetHeight || 120;
+      var hh = Math.round(vh - Math.min(top, vh * 0.32) - below - 16);
+      sceneBox.style.height = clamp(hh, vw < 600 ? (vh < 700 ? 360 : 420) : 540, vw < 600 ? 720 : 860) + 'px';
+    }
+    var roT = 0;
+    function onResize(){ clearTimeout(roT); roT = setTimeout(function(){ fitHeight(); relayout(); }, 40); }
+    try{ if(window.ResizeObserver) new ResizeObserver(function(){ var w = sceneBox.clientWidth, h = sceneBox.clientHeight; if(G && (w !== G.W || h !== G.H)){ stopAll(); relayout(); } }).observe(sceneBox); }catch(e){}
+    window.addEventListener('resize', onResize);
+
+    /* ---------------------------------------------------- "?" */
+    function refHtml(){
+      var th = theo(), st = pileStats(), s = setup(), nn = n(), cw = condWord(th);
+      var h = '<p class="sd2-howref"><button type="button" class="tk2-how" data-how>Show me how</button> to use it, step by step.</p>';
+      h += '<h3>What you are looking at</h3><p>Three bands on one scale. <b>The population</b> (top, blue): ' + (isDiff() ? 'two groups, ' + esc(s.names[0]) + ' and ' + esc(s.names[1]) + '.' : kind() === 'prop' ? 'a jar of marbles, exactly ' + T.F(S2.pops[0].p * 100, 0) + '% of them blue (' + esc(S2.pops[0].def.yes || 'yes') + '), so p = ' + T.F(S2.pops[0].p, 2) + '.' : 'a tank of tickets, one per ' + esc(s.def.what || 'value') + '; each column is how common its values are, so the tank’s outline is the population’s shape (' + esc(s.def.shapeWord || '') + '), with μ = ' + T.F(S2.pops[0].mu, 1) + ' and σ = ' + T.F(S2.pops[0].sigma, 1) + '.') + ' <b>One sample</b> (middle, orange): the last random sample of n = ' + nn + ' and its statistic ' + statSym() + '. <b>The pile</b> (bottom, green): the ' + statSym() + ' of every sample so far. That pile is the <b>sampling distribution</b> of ' + statSym() + '.</p>';
+      h += '<h3>The numbers for n = ' + nn + '</h3><ul>';
+      h += '<li>Center: ' + statSym() + ' is centered at ' + parSym() + ' = ' + vF(th.center) + ' (an unbiased estimator).</li>';
+      h += '<li>Spread: ' + sdFormula() + ' = ' + vF(th.sd, kind() === 'prop' ? 4 : 3) + '. Larger samples, smaller spread: four times the n halves it.' + (isDiff() ? ' For a difference of two independent samples the two variances add, so the difference varies more than either statistic.' : '') + '</li>';
+      h += '<li>Shape: ' + esc(cw.t) + '. ' + (kind() === 'prop' ? 'For p̂ the large counts condition is np ≥ 10 and n(1 − p) ≥ 10.' : 'For x̄: a normal population gives a normal x̄ for every n; otherwise n ≥ 30 is the usual guide (the Central Limit Theorem), not a law.') + '</li>';
+      h += '<li>The 10% condition: sampling without replacement, the formula for the spread holds when n is at most 10% of the population (true for every population here).</li></ul>';
+      if(st) h += '<p><b>The pile now</b>: ' + big(st.k) + ' samples, center ' + vF(st.mean) + ', SD ' + vF(st.sd, kind() === 'prop' ? 4 : 3) + '. After 100 samples the green curve is the normal model with the formula’s center and spread, drawn at the pile’s scale; where the condition fails the pile does not follow it.</p>';
+      h += '<h3>Keys</h3><p>The n knob takes the arrow keys (Page Up and Down, Home and End). ' + (drawing() ? 'Your population: Tab to the tank, Left and Right pick a bar, Up and Down change it; or drag on the tank.' : 'Pick “Draw your own” under Sample means to drag your own population.') + ' Changing n, the population or the tab starts the pile again.</p>';
+      h += '<h3>About</h3><p>Every value comes from a seeded random number generator; each population is exact, so μ, σ and p are its true values. The dots switch to bars of the same height once a column no longer fits.</p>';
+      ref.innerHTML = h;
+      var hb = ref.querySelector('[data-how]'); if(hb) hb.addEventListener('click', function(){ var x = document.querySelector('.ls-sheet-x, .tk2-sheet-x, [data-ls-close]'); if(x) x.click(); startTour(); });
+    }
+
+    function boot(){
+      fillPick(); makePops();
+      fitHeight(); relayout(true);
+      // the landing view: one sample already taken, so no band is empty (the pile builds when the student takes more)
+      if(!S2.stats.length){ var sm = oneSample(); S2.sample = sm; sm.spots = sampSpots(sm); S2.stats.push(sm.stat); addDrawn(1); paintSamp(); paintPile(); setCause(); refHtml(); }
+      setTimeout(function(){ fitHeight(); relayout(); cueShow(); }, 60);
+    }
+    function shown(m){
+      S2.mode = m;
+      if(m !== 'explore'){ stopAll(); tour.stop(); hideCue(false); return; }
+      setTimeout(function(){ fitHeight(); relayout(true); cueShow(); }, 40);
+    }
+    return {
+      kit2: function(pane, s){ boot(); return { stage: stage, ref: ref }; },
+      plain: function(){ host.appendChild(stage); host.appendChild(ref); boot(); },
+      shown: shown, stop: function(){ stopAll(); },
+      _t: { S: S2, G: function(){ return G; }, xs: xs, theo: theo, pileStats: pileStats, n: n, statSym: statSym, parSym: parSym, vF: vF, els: function(){ return { pile: pileEls, samp: sampEls, muLab: muLab, muLine: muLine, sigLab: sigLab }; }, BIN: function(){ return BIN; },
+        takeOne: takeOne, pour: pour, setTab: setTab, setPop: function(i){ pick.value = String(i); setPop(i); }, setN: function(i){ nKnob.value(i, true); }, startOver: startOver, busy: busy, finish: function(){ stopAll(); }, cause: cause, setBar: setBar, nKnob: function(){ return nKnob; }, condWord: function(){ return condWord(theo()); } }
+    };
   }
-
-  /* ------------------------------------------------------ test yourself */
   function quiz(host, data){
     var o = { slug: 'sampling-distributions', noun: 'drill',
       generate: function(r, ctx, type){ return S.generate(r, ctx, type); },
@@ -643,5 +883,24 @@
     out.push('<line class="sd-mu" x1="' + tx.toFixed(1) + '" x2="' + tx.toFixed(1) + '" y1="4" y2="' + (H - 30) + '"/><text class="sd-lab sd-c-pop" x="' + (tx + 4).toFixed(1) + '" y="' + (H - 32) + '">' + esc(g.sym) + ' = ' + T.F(g.theta, g.d) + '</text>');
     (P ? P.ticks(lo, hi, 5) : [lo, hi]).forEach(function(v){ var xx = x(v); out.push('<text class="sd-tk" x="' + xx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + (+v.toFixed(2)) + '</text>'); });
     return '<svg class="sd-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Dotplots of 200 simulated values of each statistic, P, Q and R, with a line at the true value ' + esc(T.F(g.theta, g.d)) + '">' + out.join('') + '</svg>';
+  }
+
+  function boot(){
+    T.mount(SLUG, function(app, data){
+      var ex = null, kit = !!(window.LevlKit2 && window.LevlStudio && app.getAttribute('data-studio'));
+      T.modes(app, { slug: SLUG, labels: ['Explore', 'Test yourself'],
+        explore: function(host){ ex = explore(host, data); if(window.LevlToolTest) window.ApStatSamplingDistributions = ex._t; },
+        quiz: function(host){ quiz(host, data); },
+        onShow: function(m){ if(ex) ex.shown(m); },
+        studio: kit ? { kit2: function(pane, s){ return ex.kit2(pane, s); } } : {} });
+      if(!kit || !T.studioOf(app)) ex.plain();
+    });
+  }
+  /* The page loads the kit (pages.json "kit2": true). A cached copy of the old page would not: fetch it then. */
+  if(window.LevlKit2) boot();
+  else {
+    var up = (window.ApStatBase || '../') + '../assets/course/';
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = up + 'tool-kit2.css'; document.head.appendChild(l);
+    var sc = document.createElement('script'); sc.src = up + 'tool-kit2.js'; sc.onload = boot; sc.onerror = boot; document.head.appendChild(sc);
   }
 })();

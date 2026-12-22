@@ -88,3 +88,73 @@
 .sd-svg .stat-yours{fill:none;}
 .sd-ycap{margin:4px 0 0;text-align:center;font:800 14px var(--font-ui);color:var(--bad-text);}
 .sd-ppl-note{font:700 12.5px var(--font-ui);fill:var(--muted);}
+
+/* ---------------------------------------------------------------- tools v2 Explore (docs/tools-v2-stat-sampling-distributions-brief.md)
+   One colour per idea everywhere (picture, cause line, "?"): the population and its true value blue, the one sample
+   orange, the pile of statistics green; a condition that fails vermillion. */
+.sd2,.sd2-ref{--sd2-pop:#0072B2;--sd2-pop-ink:#005A8C;--sd2-samp:#E69F00;--sd2-samp-ink:#8A5A00;--sd2-samp-edge:#9C6A00;
+  --sd2-pile:#009E73;--sd2-pile-ink:#00704F;--sd2-warn:#D55E00;--sd2-warn-ink:#A84A00;--sd2-panel:#FFFFFF;--sd2-edge:#D8E0DE;
+  --sd2-bd:#F6F3EC;--sd2-ink:#1F2328;--sd2-sub:#55606A;--sd2-halo:rgba(255,255,255,.92);--sd2-glass:#EAF4FA;--sd2-glass-edge:#9DBFD3;
+  --sd2-tix:#8CBFE0;--sd2-tix-edge:#4F8FBE;--sd2-no:#C9CFD3;--sd2-tray:#C7B694;}
+:root[data-theme="dark"] .sd2,:root[data-theme="dark"] .sd2-ref{--sd2-pop:#6CB8EC;--sd2-pop-ink:#8FCBF2;--sd2-samp:#F3C04F;--sd2-samp-ink:#F6CF75;--sd2-samp-edge:#C9962A;
+  --sd2-pile:#4FD1AA;--sd2-pile-ink:#7BE0C1;--sd2-warn:#FF9A5C;--sd2-warn-ink:#FFB385;--sd2-panel:#1B1F23;--sd2-edge:#343B42;
+  --sd2-bd:#15181B;--sd2-ink:#F1EDE6;--sd2-sub:#B8C0C7;--sd2-halo:rgba(20,22,25,.85);--sd2-glass:#1E2E3A;--sd2-glass-edge:#3F6A86;
+  --sd2-tix:#2F6E9A;--sd2-tix-edge:#6CB8EC;--sd2-no:#59626A;--sd2-tray:#6B5D45;}
+.sd2{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto;}
+.sd2 [hidden]{display:none !important;}
+.sd2-pick{display:inline-flex;align-items:center;gap:8px;font:800 13px var(--font-ui);color:var(--muted);}
+.sd2-sel{min-height:40px;max-width:320px;padding:0 30px 0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--white);color:var(--ink);font:800 14px var(--font-ui);}
+.sd2-sel:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.sd2-scene{position:relative;flex:1 1 auto;min-height:440px;border-radius:18px;overflow:hidden;background:var(--sd2-bd);}
+.sd2-scene.is-fade{animation:sd2fade .26s ease-out;}
+@keyframes sd2fade{from{opacity:.35;}to{opacity:1;}}
+.sd2-svg{position:absolute;inset:0;display:block;width:100%;height:100%;font-family:var(--font-ui);user-select:none;-webkit-user-select:none;}
+@media (max-width:999.98px){ .sd2-scene{flex:none;height:620px;} }
+@media (max-width:640px){ .sd2-scene{border-radius:14px;} .sd2{gap:8px;} .sd2-pick-k{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);} .sd2-sel{max-width:170px;font-size:13.5px;} }
+.sd2-lines{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;flex:none;}
+.sd2-acts{position:relative;display:flex;align-items:center;gap:6px 10px;flex:none;margin-left:auto;flex-wrap:wrap;}
+.sd2-acts .tk2-cue{white-space:nowrap;}
+@media (max-width:1100px){ .sd2-lines .tk2-cause{flex-basis:100%;} .sd2-acts{margin-left:0;width:100%;} }
+@media (min-width:641px){ .sd2-lines .tk2-cause{min-height:62px;} }
+.sd2 .tk2-cz.is-pop{--cz:var(--sd2-pop);--cz-ink:var(--sd2-pop-ink);}
+.sd2 .tk2-cz.is-samp{--cz:var(--sd2-samp);--cz-ink:var(--sd2-samp-ink);}
+.sd2 .tk2-cz.is-pile,.sd2 .tk2-cz.is-ok{--cz:var(--sd2-pile);--cz-ink:var(--sd2-pile-ink);}
+.sd2 .tk2-cz.is-warn{--cz:var(--sd2-warn);--cz-ink:var(--sd2-warn-ink);}
+.sd2 .sd2-kn .tk2-tag{display:none;}
+.sd2-drawbox{position:absolute;cursor:crosshair;border-radius:8px;touch-action:none;}
+.sd2-drawbox:focus-visible{outline:3px solid var(--cink);outline-offset:2px;}
+.sd2-panel{fill:var(--sd2-panel);stroke:var(--sd2-edge);stroke-width:1.2;}
+.sd2-title{fill:var(--sd2-ink);font-weight:900;font-size:13.5px;}
+.sd2-title.is-samp{fill:var(--sd2-samp-ink);} .sd2-title.is-pile{fill:var(--sd2-pile-ink);}
+@media (max-width:599.98px){ .sd2-title{font-size:12.5px;} }
+.sd2-sub,.sd2-sig{fill:var(--sd2-pop-ink);font-weight:800;font-size:12px;paint-order:stroke;stroke:var(--sd2-halo);stroke-width:3.5px;stroke-linejoin:round;}
+.sd2-glass{fill:var(--sd2-glass);stroke:var(--sd2-glass-edge);stroke-width:1.6;}
+.sd2-tix{fill:var(--sd2-tix);stroke:var(--sd2-tix-edge);stroke-width:.8;}
+.sd2-tixsel{fill:none;stroke:var(--cink);stroke-width:2;}
+.sd2-shine{stroke:#FFFFFF;stroke-width:3;stroke-linecap:round;opacity:.55;}
+:root[data-theme="dark"] .sd2-shine{opacity:.15;}
+.sd2-marble{fill:var(--sd2-no);} .sd2-marble.is-yes{fill:var(--sd2-pop);}
+.sd2-mutick{stroke:var(--sd2-pop);stroke-width:2.4;}
+.sd2-rail{stroke:var(--sd2-samp);stroke-width:2.5;stroke-linecap:round;opacity:.55;}
+.sd2-railt{stroke:var(--sd2-samp-ink);stroke-width:1.2;opacity:.6;}
+.sd2-tray{fill:var(--sd2-tray);}
+.sd2-sdots{fill:var(--sd2-samp);stroke:var(--sd2-samp-edge);stroke-width:.7;}
+.sd2-sdots.is-yes{fill:var(--sd2-pop);stroke:var(--sd2-pop-ink);}
+.sd2-smark{fill:var(--sd2-samp-ink);stroke:var(--sd2-samp-ink);stroke-width:1.6;}
+.sd2-slab{fill:var(--sd2-samp-ink);font-weight:900;font-size:13px;paint-order:stroke;stroke:var(--sd2-halo);stroke-width:4px;stroke-linejoin:round;}
+.sd2-slab.is-sub{font-size:12px;font-weight:800;}
+.sd2-flyv{fill:var(--sd2-samp);stroke:var(--sd2-samp-edge);stroke-width:.7;}
+.sd2-flyv.is-yes{fill:var(--sd2-pop);stroke:var(--sd2-pop-ink);}
+.sd2-flyv.is-ball,.sd2-ball{fill:var(--sd2-pile);stroke:var(--sd2-panel);stroke-width:1;}
+.sd2-pdots{fill:var(--sd2-pile);stroke:var(--sd2-panel);stroke-width:.5;transition:opacity .3s;}
+.sd2-pbars{fill:var(--sd2-pile);opacity:0;transition:opacity .3s;}
+.sd2-curve{fill:none;stroke:var(--sd2-pile-ink);stroke-width:2;}
+.sd2-curvet{fill:var(--sd2-pile-ink);font-weight:800;font-size:11.5px;paint-order:stroke;stroke:var(--sd2-halo);stroke-width:3.5px;stroke-linejoin:round;}
+.sd2-ax{stroke:var(--sd2-ink);stroke-width:1.5;} .sd2-tick{stroke:var(--sd2-ink);stroke-width:1.2;}
+.sd2-tk{fill:var(--sd2-sub);font-weight:700;font-size:11.5px;font-variant-numeric:tabular-nums;}
+.sd2-axn{fill:var(--sd2-sub);font-weight:800;font-size:11.5px;}
+.sd2-mu{stroke:var(--sd2-pop);stroke-width:2.2;}
+.sd2-mut{fill:var(--sd2-pop-ink);font-weight:900;font-size:13px;paint-order:stroke;stroke:var(--sd2-halo);stroke-width:4px;stroke-linejoin:round;}
+@media (prefers-reduced-motion:reduce){ .sd2-pdots,.sd2-pbars{transition:none;} }
+.sd2-tixline{stroke:var(--sd2-tix-edge);stroke-width:1;opacity:.55;}
+.sd2-mu{fill:none;}

@@ -585,6 +585,45 @@
     return 0;
   }
   function freshSeed(){ return 10000 + Math.floor(Math.random() * 89999); }
+  /* no-repeat: start (the same in every course adapter; scripts/test/tools-no-repeat.test.mjs)
+     A new problem draws fresh seeds, up to 25, until one makes a problem the
+     student has not seen lately: first a new text, else at least new numbers
+     (the whole problem differs). Recent problems are kept per tool and kind,
+     the last 30, for this visit and in sessionStorage over a reload. When 25
+     tries find nothing new the pool is used up: the older half is forgotten
+     and it tries once more, so a small pool cycles instead of looping. The
+     seed returned made the problem shown, so its code and link still open it. */
+  var RECENT = {};
+  function sigOf(x){ x = String(x == null ? '' : x); for(var h = 5381, i = 0; i < x.length; i++) h = (h * 33 + x.charCodeAt(i)) >>> 0; return h.toString(36) + '.' + x.length; }
+  function probSigs(p){ var j = ''; try{ j = JSON.stringify(p) || ''; }catch(e){} return { t: sigOf((p && typeof p.text === 'string' && p.text) || j), j: sigOf(j) }; }
+  function recentOf(key){
+    if(RECENT[key]) return RECENT[key];
+    var sk = 'levl_recent_' + key, st = null;
+    try{ st = JSON.parse(sessionStorage.getItem(sk)); }catch(e){}
+    var t = st && Array.isArray(st.t) ? st.t : [], j = st && Array.isArray(st.j) ? st.j : [];
+    function keep(){ try{ sessionStorage.setItem(sk, JSON.stringify({ t: t, j: j })); }catch(e){} }
+    function put(list, s){ var i = list.indexOf(s); if(i > -1) list.splice(i, 1); list.push(s); if(list.length > 30) list.splice(0, list.length - 30); }
+    return (RECENT[key] = {
+      fresh: function(p){ var g = probSigs(p); return t.indexOf(g.t) < 0 ? 2 : j.indexOf(g.j) < 0 ? 1 : 0; },
+      add: function(p){ var g = probSigs(p); put(t, g.t); put(j, g.j); keep(); },
+      forget: function(){ t.splice(0, Math.ceil(t.length / 2)); j.splice(0, Math.ceil(j.length / 2)); keep(); }
+    });
+  }
+  function unseenSeed(rec, make){
+    for(var round = 0; round < 2; round++){
+      var alt = 0;
+      for(var k = 0; k < 25; k++){
+        var s = freshSeed(), n;
+        try{ n = rec.fresh(make(s)); }catch(e){ return s; }
+        if(n === 2) return s;
+        if(n === 1 && !alt) alt = s;
+      }
+      if(alt) return alt;
+      rec.forget();
+    }
+    return freshSeed();
+  }
+  /* no-repeat: end */
   /* A part's answer field (number) or option list (choice). */
   function partHtml(p, pid){
     if(p.type === 'choice'){
@@ -610,7 +649,7 @@
   function skillTool(app, data, o){
     var P = window.ApBioProblems, slug = o.slug, kind = o.kind;
     var contexts = data.contexts || [], problems = data.problems || [];
-    var mode = contexts.length ? 'practice' : 'set', seed = seedFromUrl() || freshSeed(), at = 0;
+    var mode = contexts.length ? 'practice' : 'set', seed = seedFromUrl() || (contexts.length ? unseenSeed(recentOf(slug), practiceInput) : freshSeed()), at = 0;
     var gid = nid('sk');
     app.insertAdjacentHTML('beforeend',
       (data.intro ? '<div class="bt-intro">' + data.intro + '</div>' : '') +
@@ -632,7 +671,7 @@
       value: function(){ return mode === 'set' ? 'set:' + at : 'practice'; },
       onChange: function(v){
         var m = /^set:(\d+)$/.exec(v);
-        mode = m ? 'set' : 'practice'; if(m) at = +m[1]; else seed = freshSeed();
+        mode = m ? 'set' : 'practice'; if(m) at = +m[1]; else seed = unseenSeed(recentOf(slug), practiceInput);
         app.querySelectorAll('.bt-modes input').forEach(function(r){ r.checked = r.value === mode; });
         var LS = window.LevlStudio && window.LevlStudio.get();
         if(LS) LS.root.querySelectorAll('.bt-modes input').forEach(function(r){ r.checked = r.value === mode; });
@@ -640,6 +679,8 @@
       }
     };
 
+    // Practice mode: no repeats until the pool runs out (no-repeat above).
+    function practiceInput(sd){ var r = M.rng(sd), ctx = r.pick(contexts); return P.generate[kind](r, ctx); }
     function current(){
       if(mode === 'set'){ var pr = problems[at]; return { input: pr.input, topic: pr.topic, unit: pr.unit, cid: pr.id, title: 'Problem ' + (at + 1) + ' of ' + problems.length, text: pr.text || pr.input.text }; }
       var r = M.rng(seed), ctx = r.pick(contexts), input = P.generate[kind](r, ctx);
@@ -658,6 +699,7 @@
     function draw(focus, retry){
       // (No local `at` here: one shadowed the worked set's index, so Next problem showed problem 1 again.)
       var cur = current(), sol = P.solve[kind](cur.input), finished = false, first = {};
+      if(cur.code) recentOf(slug).add(cur.input);
       if(area.lsSync) area.lsSync();
       area.innerHTML = '<div class="bt-prob-head"><h2 id="' + gid + '-h">' + esc(cur.title) + '</h2>' + (cur.code ? '<p class="bt-code">Problem code <b>' + cur.code + '</b> <a href="?seed=' + cur.code + '">Link to this problem</a></p>' : '') + '</div>' +
         '<div class="bt-context">' + (cur.text || '') + '</div>' + (sol.table ? wrapTables(sol.table) : '') +
@@ -775,7 +817,7 @@
         nx.innerHTML = redo + (mode === 'practice' ? '<button type="button" class="btn-press sm bt-again">New problem</button>'
           : (at < problems.length - 1 ? '<button type="button" class="btn-press sm bt-again">Next problem</button>' : '<p>That is the whole set. ' + (area.lsSync ? 'Pick New numbers in the problem list for fresh ones.' : 'Switch to Practice for new numbers.') + '</p>'));
         var again = nx.querySelector('.bt-again');
-        if(again) again.addEventListener('click', function(){ if(mode === 'practice') seed = freshSeed(); else at++; draw(true); });
+        if(again) again.addEventListener('click', function(){ if(mode === 'practice') seed = unseenSeed(recentOf(slug), practiceInput); else at++; draw(true); });
         var redoBtn = nx.querySelector('.bt-redo');
         if(redoBtn) redoBtn.addEventListener('click', function(){ draw(true, true); });
         // Answers lock once checked. Students kept tapping the locked boxes

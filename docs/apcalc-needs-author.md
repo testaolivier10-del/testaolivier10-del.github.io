@@ -247,3 +247,15 @@ All 2026-10-13, answered by the independent reviewers or fixed; kept here so nob
   "falling") describes moving x to the right, so it always agrees with g′(x) = f(x). "?" states the sign flip. A teacher
   may prefer the colour to follow each piece's contribution to g(x) instead. Net change with reversed limits says "(right
   to left)" and flips the sign. Owner or a teacher to confirm.
+
+## area-volume-printed-disc: Explore names a slice from its printed radius (open, tools v2 2026-12-19)
+
+The Explore cause line works every number from the printed ones before it (two places), and calls the slice a disc
+exactly when r prints as 0.00. A slice with 0 < r < 0.005 (next to where the hole closes) is a washer with a tiny hole
+but reads "disc". Confirm this is acceptable, or ask for three places near r = 0.
+
+## motion-lab-printed-state: Explore names the state from printed values (open, tools v2 2026-12-19)
+
+Motion lab's cause line compares the signs of v and a as printed (two places). Where a prints as 0.00 it says "speed
+steady at this instant" and where v prints as 0.00 away from a sign change "at rest for an instant", although the exact
+values are tiny but not zero for about 0.01 s around those points. The tint bands use the exact sign changes. Confirm.
