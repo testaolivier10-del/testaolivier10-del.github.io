@@ -175,3 +175,7 @@ Open: Chem radius set differs from the notes and two questions (needs-author tre
 ## Release 5 (2026-12-21)
 
 Live via PR #280 (owner "do all that", 2026-12-21): AP Stats sampling lab, sampling distributions; APES cycles, earth and climate, population growth; AP Calc area and volume, motion lab; no-repeat guard in every course drill; Chem radii match the periodic trends tool (tin 163 pm metallic, bronze option reworded). 76 of 145 tools live.
+
+## Release 6 (2026-12-22)
+
+Live via PR #289 (owner "Yep do that"): APES climate change, soil texture, dose and response; AP Bio meiosis and nondisjunction, lac and trp operons; AP Chem equilibrium and kinetics; ICE tables depth floors and N2O4 small K fix. 82 of 145 tools live.
