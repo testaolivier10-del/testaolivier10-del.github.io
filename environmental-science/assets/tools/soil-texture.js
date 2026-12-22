@@ -258,7 +258,7 @@
       var B = g.board, chipF = g.f.small, chips = PRESETS.map(function(p){ return { p: p, w: tw(p.name, chipF, 800) + 18 }; }), tot = chips.reduce(function(a, c){ return a + c.w + 8; }, -8);
       g.chipRows = tot > B.w - 24 ? 2 : 1; g.chipH = chipF + 13;
       var chipBand = g.chipRows * (g.chipH + 6) + 8;
-      var padL = g.phone ? 40 : 58, padR = g.phone ? 40 : 58, padT = g.phone ? 34 : 40, padB = (g.phone ? 46 : 56) + chipBand;
+      var padL = g.phone ? 40 : 58, padR = g.phone ? 40 : 58, padT = g.phone ? 34 : 40, padB = (g.phone ? 58 : 64) + chipBand;
       var side = Math.min(B.w - padL - padR, (B.h - padT - padB) / 0.866, 560), h = side * 0.866;
       var left = B.x + (B.w - side) / 2, bottom = B.y + padT + h + Math.max(0, (B.h - padT - padB - h) / 2);
       g.tri = { side: side, h: h, left: left, bottom: bottom };
@@ -338,7 +338,7 @@
       onEnd: function(){ if(st.depth >= 199){ st.take = true; paint(); } } });
     var cue = K.cue(layer, { key: 'apenv-soil-knob', text: 'Drag the point', side: 'below', at: function(){ return G ? cueAt() : [0, 0]; } });
     function cueAt(){
-      if(st.tab === 'texture'){ var p = G.xy(st.pt[0], st.pt[1], st.pt[2]); return [p[0], p[1] + 34]; }
+      if(st.tab === 'texture'){ var p = G.xy(st.pt[0], st.pt[1], st.pt[2]); return [p[0], p[1] + 4]; }
       return [G.corerX, G.surf + 30];
     }
     function hideCue(used){ if(cue.active()) cue.hide(used); }
@@ -398,7 +398,7 @@
       out.push('<rect x="' + B.x + '" y="' + B.y + '" width="' + B.w + '" height="' + B.h + '" class="stv-wall"/>');
       out.push('<rect x="' + r1(B.x + 8) + '" y="' + r1(B.y + 8) + '" width="' + r1(B.w - 16) + '" height="' + r1(B.h - 16) + '" rx="10" fill="url(#stv-cork)" class="stv-board"/>');
       var T0 = G.tri, A = G.xy(100, 0, 0), Bv = G.xy(0, 100, 0), Cv = G.xy(0, 0, 100);
-      var px0 = Math.max(B.x + 14, A[0] - (G.phone ? 38 : 54)), px1 = Math.min(B.x + B.w - 14, Bv[0] + (G.phone ? 38 : 54)), py0 = Math.max(B.y + 14, Cv[1] - (G.phone ? 28 : 34)), py1 = A[1] + (G.phone ? 42 : 50);
+      var px0 = Math.max(B.x + 14, A[0] - (G.phone ? 38 : 54)), px1 = Math.min(B.x + B.w - 14, Bv[0] + (G.phone ? 38 : 54)), py0 = Math.max(B.y + 14, Cv[1] - (G.phone ? 28 : 34)), py1 = A[1] + (G.phone ? 56 : 62);
       out.push('<rect class="stv-paper" x="' + r1(px0) + '" y="' + r1(py0) + '" width="' + r1(px1 - px0) + '" height="' + r1(py1 - py0) + '" rx="3"/>');
       [[px0 + 9, py0 + 9], [px1 - 9, py0 + 9], [px0 + 9, py1 - 9], [px1 - 9, py1 - 9]].forEach(function(p){ out.push('<use href="#stv-pin" x="' + r1(p[0]) + '" y="' + r1(p[1]) + '"/>'); });
       // class regions
@@ -412,11 +412,7 @@
       out.push('<path class="stv-grid" d="' + gp.join('') + '"/>');
       Object.keys(S.POLYS).forEach(function(id){ out.push('<path class="stv-edge" d="' + polyD(id) + '"/>'); });
       out.push('<path class="stv-outline" d="M' + A.map(r1).join(' ') + 'L' + Bv.map(r1).join(' ') + 'L' + Cv.map(r1).join(' ') + 'Z"/>');
-      var tf = G.f.small;
-      for(k = 20; k < 100; k += 20){
-        var cl0 = G.xy(100 - k, 0, k), si0 = G.xy(0, k, 100 - k), sa0 = G.xy(k, 100 - k, 0);
-        out.push(T_(cl0[0] - 7, cl0[1] + 4, String(k), 'stv-tk is-clay', 'end', tf), T_(si0[0] + 7, si0[1] + 4, String(k), 'stv-tk is-silt', 'start', tf), T_(sa0[0], sa0[1] + tf + 6, String(k), 'stv-tk is-sand', 'middle', tf));
-      }
+      var tf = G.f.small;   // the tick numbers are drawn with the value pills (axisNames), which they give way to
       // axis names, each with the way its percent grows
       var mid = function(p, q, t){ return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]; }, af = G.f.lab;
       void mid; void af;   // the axis names are drawn with the value pills (axisNames), so they keep clear of them
@@ -478,7 +474,7 @@
       for(i = 0; i < 110; i++){ var a2 = hash(i, 21) * Math.PI * 2, rr2 = Math.sqrt(hash(i, 22)) * (L.r - 5); var d = mk('circle', 'stv-gs is-off', { cx: r1(L.x + Math.cos(a2) * rr2), cy: r1(L.y + Math.sin(a2) * rr2), r: r1(Math.max(1.6, 2.6 * k * 1.3)) }); sg.appendChild(d); E.silt.push(d); }
       // sand: up to 16 big rounded grains packed on a loose hex grid
       var sr = L.r * 0.18, spots = [];
-      for(var yy = -0.9; yy <= 0.9; yy += 0.42) for(var xx = -0.9; xx <= 0.9; xx += 0.42){ var ox = xx + (Math.round(yy / 0.42) % 2 ? 0.21 : 0); if(ox * ox + yy * yy < 0.72) spots.push([ox, yy]); }
+      for(var yy = -0.95; yy <= 0.95; yy += 0.38) for(var xx = -0.95; xx <= 0.95; xx += 0.38){ var ox = xx + (Math.round((yy + 0.95) / 0.38) % 2 ? 0.19 : 0); if(ox * ox + yy * yy < 0.66) spots.push([ox, yy]); }
       spots.sort(function(p, q){ return hash(p[0] * 9 + p[1] * 3, 5) - hash(q[0] * 9 + q[1] * 3, 5); });
       spots.slice(0, 16).forEach(function(p, j){ var x = L.x + p[0] * L.r, y = L.y + p[1] * L.r, rr3 = sr * (0.85 + hash(j, 7) * 0.3);
         var gpath = mk('path', 'stv-gsand is-off', { d: 'M' + r1(x - rr3) + ' ' + r1(y) + ' C' + r1(x - rr3) + ' ' + r1(y - rr3 * 0.9) + ' ' + r1(x + rr3 * 0.6) + ' ' + r1(y - rr3 * 1.05) + ' ' + r1(x + rr3) + ' ' + r1(y - rr3 * 0.2) + ' C' + r1(x + rr3 * 1.05) + ' ' + r1(y + rr3 * 0.8) + ' ' + r1(x - rr3 * 0.4) + ' ' + r1(y + rr3 * 1.02) + ' ' + r1(x - rr3) + ' ' + r1(y) + 'Z' }); sa.appendChild(gpath); E.sand.push(gpath); });
@@ -528,13 +524,21 @@
     }
     /* the three axis names, each at the far end of its side from its value pill */
     function axisNames(p){
-      var A = G.xy(100, 0, 0), Bv = G.xy(0, 100, 0), Cv = G.xy(0, 0, 100), af = G.f.lab, tf = G.f.small, off = G.phone ? 30 : 38;
+      var A = G.xy(100, 0, 0), Bv = G.xy(0, 100, 0), Cv = G.xy(0, 0, 100), af = G.f.lab, tf = G.f.small, off = G.phone ? 44 : 54;
       var mid = function(a, b, t){ return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
-      var tc = p[2] > 50 ? 0.25 : 0.75, ts = p[1] < 50 ? 0.25 : 0.75, tb = p[0] > 50 ? 0.76 : 0.24;
+      // the axis name sits between two ticks, at the end of its side away from its value pill
+      var tc = p[2] > 50 ? 0.3 : 0.7, ts = p[1] < 50 ? 0.3 : 0.7, tb = p[0] > 50 ? 0.7 : 0.3;
+      var tk = [];
+      for(var k = 20; k < 100; k += 20){
+        var cl0 = G.xy(100 - k, 0, k), si0 = G.xy(0, k, 100 - k), sa0 = G.xy(k, 100 - k, 0);
+        if(Math.abs(p[2] - k) >= 8 && Math.abs(tc * 100 - k) > 6) tk.push(T_(cl0[0] - 7, cl0[1] + 4, String(k), 'stv-tk is-clay', 'end', tf));
+        if(Math.abs(p[1] - k) >= 8 && Math.abs((1 - ts) * 100 - k) > 6) tk.push(T_(si0[0] + 7, si0[1] + 4, String(k), 'stv-tk is-silt', 'start', tf));
+        if(Math.abs(p[0] - k) >= 10) tk.push(T_(sa0[0], sa0[1] + tf + 6, String(k), 'stv-tk is-sand', 'middle', tf));
+      }
       var cm = mid(A, Cv, tc), sm = mid(Bv, Cv, ts), bm = mid(A, Bv, tb);
       return '<text class="stv-ax is-clay" transform="translate(' + r1(cm[0] - off * 0.866) + ' ' + r1(cm[1] - off * 0.5) + ') rotate(-60)" text-anchor="middle" style="font-size:' + af + 'px">Clay % →</text>' +
         '<text class="stv-ax is-silt" transform="translate(' + r1(sm[0] + off * 0.866) + ' ' + r1(sm[1] - off * 0.5) + ') rotate(60)" text-anchor="middle" style="font-size:' + af + 'px">← Silt %</text>' +
-        T_(bm[0], bm[1] + tf + af + 14, '← Sand %', 'stv-ax is-sand', 'middle', af);
+        T_(bm[0], bm[1] + tf + af + 20, '← Sand %', 'stv-ax is-sand', 'middle', af) + tk.join('');
     }
     var LABP = { 'sand': [91, 5, 4], 'loamy-sand': [81, 13, 6], 'sandy-loam': [64, 25, 11], 'loam': [41, 40, 19], 'silt-loam': [22, 64, 14], 'silt': [6, 88, 6], 'sandy-clay-loam': [59, 13, 28], 'clay-loam': [32, 34, 34], 'silty-clay-loam': [9, 58, 33], 'sandy-clay': [52, 7, 41], 'silty-clay': [7, 45, 48], 'clay': [22, 20, 58] };
     function wrapName(n){ var w = n.split(' '); if(w.length < 2) return [n]; if(w.length === 2) return w; return [w[0] + ' ' + w[1], w[2]]; }
@@ -640,10 +644,10 @@
       // the card beside the corer: the horizon's name and what is in it (or the start)
       // right of the corer when there is room; else left of it, past the knob's depth tag
       var cw = Math.min(G.phone ? 190 : 250, G.W - x - 30), left = cw < 150;
-      if(left) cw = Math.min(G.phone ? 190 : 250, x - 96 - G.ruler - 8);
-      var cx = left ? x - 96 - cw : x + 26, title = at ? hzName(z.id) : 'At the surface', body = at ? HZ_IN[z.id] : 'Drag the corer down into the soil', bl = wrapText(body, cw - 20, f.small), ch = 16 + f.lab + 6 + bl.length * (f.small * 1.3) + 8;
+      if(left) cw = Math.min(G.phone ? 190 : 250, x - 96 - G.ruler - 30);
+      var cx = left ? x - 96 - cw : x + 26, title = at ? hzName(z.id) : 'At the surface', body = at ? HZ_IN[z.id] : 'Drag the corer down into the soil', bl = wrapText(body, cw - 20, f.small), ch = 16 + f.lab + 6 + bl.length * (f.small * 1.8) + 8;
       var cy = clamp(y - ch / 2, s0 + 4, G.H - ch - 6);
-      E.card.innerHTML = '<rect x="' + r1(cx) + '" y="' + r1(cy) + '" width="' + r1(cw) + '" height="' + r1(ch) + '" rx="10" class="stv-cardbox' + (at ? ' is-' + z.id : '') + '"/>' + T_(cx + 10, cy + 10 + f.lab, title, 'stv-cardt', 'start', f.lab) + bl.map(function(l, i){ return T_(cx + 10, cy + 16 + f.lab + 6 + f.small + i * f.small * 1.3 - 2, l, 'stv-cardb', 'start', f.small); }).join('');
+      E.card.innerHTML = '<rect x="' + r1(cx) + '" y="' + r1(cy) + '" width="' + r1(cw) + '" height="' + r1(ch) + '" rx="10" class="stv-cardbox' + (at ? ' is-' + z.id : '') + '"/>' + T_(cx + 10, cy + 10 + f.lab, title, 'stv-cardt', 'start', f.lab) + bl.map(function(l, i){ return T_(cx + 10, cy + 16 + f.lab + 6 + f.small + i * f.small * 1.8 - 2, l, 'stv-cardb', 'start', f.small); }).join('');
       G.cardH = { y0: cy, y1: cy + ch, x0: cx, x1: cx + cw };
       if(st.take) cause.take('Soil forms from the top down: living things build the top layers, water carries minerals down, and weathering breaks up the rock below.');
       else if(!at) cause.set([{ t: 'Surface', role: 'n' }, { t: 'Drag the corer down', role: 'n' }]);
