@@ -86,6 +86,27 @@
     { id: 'gas', effs: [[0.98, 0.99], [0.42, 0.45, 0.48], [0.97, 0.98]] },
     { id: 'nuclear', effs: [[0.99, 1.0], [0.33, 0.34, 0.35], [0.97, 0.98]] }
   ];
+  /* Where is the most (or the least) lost? Worked out from the problem's own
+     efficiencies: a step's loss is what reaches it times (1 − its efficiency).
+     "Least" is asked only when the smallest loss is clear of the next by at
+     least 0.3 units of every 100, so there is one defensible answer. */
+  function lossesOf(effs){ var e = 100, out = []; effs.forEach(function(x){ out.push(e * (1 - x)); e *= x; }); return out; }
+  function capName(n){ return n.charAt(0).toUpperCase() + n.slice(1); }
+  function whereStep(r, effs, names){
+    var L = lossesOf(effs), ord = L.map(function(v, i){ return i; }).sort(function(a, b){ return L[a] - L[b]; });
+    var least = L[ord[1]] - L[ord[0]] >= 0.3 && r() < 0.5;
+    var key = least ? ord[0] : ord[ord.length - 1];
+    var opts = [[key, true]].concat(L.map(function(v, i){ return [i, false]; }).filter(function(x){ return x[0] !== key; }));
+    var say = function(i){ return 'Of every 100 units, the ' + names[i] + ' loses ' + M.fixed(L[i], 1) + ' (' + M.fixed(effs[i] * 100, (effs[i] * 100) % 1 ? 1 : 0) + '% of what reaches it gets through).'; };
+    var o = opts.map(function(x){ return ['At the ' + names[x[0]], (x[1] ? (least ? 'Least lost here. ' : 'Most lost here. ') : '') + say(x[0]) + (x[1] ? '' : ' Work each step\u2019s loss out of what reaches it, not out of 100.')]; });
+    if(!least) o.push(['Nowhere: the energy is destroyed', 'Energy is never destroyed (the first law): it leaves as heat that is too spread out to use.']);
+    return step('where', least ? 'At which step is the LEAST energy lost (in units of every 100 that start)?' : 'At which step is the MOST energy lost?', { kind: 'choice', practice: '1.B', options: o.map(function(x){ return x[0]; }), why: o.map(function(x){ return x[1]; }), correct: 0, hint: 'A step\u2019s loss = what reaches it × (1 − its efficiency).', least: least, keyStep: key });
+  }
+  function whereLine(effs, names){
+    var L = lossesOf(effs), i = L.indexOf(Math.max.apply(null, L)), j = L.indexOf(Math.min.apply(null, L));
+    return 'Losses of every 100 units: ' + L.map(function(v, k){ return names[k] + ' ' + M.fixed(v, 1); }).join(', ') + '. Most at the ' + names[i] + ' (waste heat rejected to the cooling water or the air), least at the ' + names[j] + '.';
+  }
+
   function genChain(r, c){
     var P = r.pick(PLANTS), S = SOURCES[P.id], e = P.effs.map(function(a){ return r.pick(a); }), g = r.pick([0.92, 0.94, 0.95]);
     var effs = e.concat([g]), names = S.stages.map(function(s){ return s.name.toLowerCase(); }).concat(['power lines']);
@@ -102,26 +123,28 @@
           { expr: '(' + effs.map(num).join(' + ') + ') / ' + effs.length + ' * 100', why: 'Averaging the steps is not the chain. Multiply them: each step works on what is left.' }] }) }),
       step('total', 'The overall efficiency, with its unit.', { kind: 'unit', practice: '6.C', cell: M.unitCell(total, '%', { mistakes: [{ value: sum, why: 'That is the average of the steps. Multiply the efficiencies.' }].filter(function(m){ return Math.abs(m.value - total) > 1; }) }) }),
       step('delivered', 'If the ' + S.fuel + ' holds ' + big(E0) + ' kWh of energy, how much reaches the home?', { kind: 'unit', practice: '6.C', hint: 'Energy delivered = energy in × the overall efficiency (as a decimal).', cell: M.unitCell(del, 'kWh', { mistakes: [{ value: ev('mul', [E0, total]), why: 'Change the percent to a decimal first: ' + M.fixed(total, 1) + '% is ' + M.fixed(total / 100, 3) + '.' }] }) }),
-      choice('where', 'Where is most of the energy lost?', [
-        ['As waste heat at the ' + names[1] + ' (only ' + M.fixed(e[1] * 100, 0) + '% gets through)', 'A heat engine must reject heat to its cooling water (the second law of thermodynamics), so the turbine stage loses the most.'],
-        ['In the power lines', 'The grid loses only about ' + M.fixed((1 - g) * 100, 0) + '%.'],
-        ['In the generator', 'Generators are very efficient (about ' + M.fixed(e[2] * 100, 0) + '%).'],
-        ['It is destroyed', 'Energy is never destroyed (the first law): it leaves as heat that is too spread out to use.']], '1.B')
+      whereStep(r, effs, names)
     ];
     return { ctx: c.id, topic: c.topic, type: 'chain', text: text, steps: steps,
-      solution: ['Multiply the efficiencies as decimals: ' + effs.map(num).join(' × ') + ' × 100 = <b>' + M.fixed(total, 1) + '%</b>.', 'Delivered: ' + M.fixed(total, 1) + '% of ' + big(E0) + ' kWh = ' + M.fixed(total / 100, 4) + ' × ' + big(E0) + ' = <b>' + nice(del, 4) + ' kWh</b>.', 'Most is lost as waste heat at the turbine, rejected to the cooling water.'],
+      solution: ['Multiply the efficiencies as decimals: ' + effs.map(num).join(' × ') + ' × 100 = <b>' + M.fixed(total, 1) + '%</b>.', 'Delivered: ' + M.fixed(total, 1) + '% of ' + big(E0) + ' kWh = ' + M.fixed(total / 100, 4) + ' × ' + big(E0) + ' = <b>' + nice(del, 4) + ' kWh</b>.', whereLine(effs, names)],
       given: { effs: effs, E0: E0, source: P.id }, figure: { kind: 'chain', source: P.id, effs: effs } };
   }
 
+  var FUEL_USERS = [
+    { who: 'A home uses', when: ' in a month', lo: 300, hi: 1500, step: 25 },
+    { who: 'An apartment uses', when: ' in a month', lo: 200, hi: 800, step: 20 },
+    { who: 'A small school uses', when: ' in a week', lo: 4000, hi: 15000, step: 250 },
+    { who: 'A grocery store uses', when: ' in a day', lo: 1500, hi: 6000, step: 100 }
+  ];
   function genFuel(r, c){
-    var id = r.pick(['coal', 'gas', 'nuclear']), S = SOURCES[id], eff = r.pick(id === 'gas' ? [40, 44, 45, 50] : [30, 32, 33, 35]);
-    var kwh = r.pick([500, 900, 1200, 2000, 10000]), who = kwh === 900 ? 'a typical US home uses in a month' : kwh === 10000 ? 'a small school uses in a week' : 'a household uses';
+    var id = r.pick(['coal', 'gas', 'nuclear']), S = SOURCES[id], eff = id === 'gas' ? 38 + Math.floor(r() * 13) : id === 'coal' ? 30 + Math.floor(r() * 7) : 31 + Math.floor(r() * 5);
+    var W = r.pick(FUEL_USERS), kwh = W.lo + W.step * Math.floor(r() * ((W.hi - W.lo) / W.step + 1));
     var fuel = ev('inputNeeded', [kwh, eff]);
     var btu = ev('mul', [fuel, BTU_KWH]);
     var s1 = num(kwh) + ' kWh / ' + num(eff / 100);
     var fuelR = M.sig(fuel, 6), fuelS = num(fuelR);
     var s2 = fuelS + ' kWh * 3412 BTU/kWh';
-    var text = '<p>A ' + S.name.toLowerCase() + ' plant turns ' + eff + '% of the energy in its ' + S.fuel + ' into electricity. A home needs <b>' + big(kwh) + ' kWh</b> of electricity. (Ignore the power lines here. 1 kWh = 3,412 BTU.)</p>';
+    var text = '<p>A ' + S.name.toLowerCase() + ' plant turns ' + eff + '% of the energy in its ' + S.fuel + ' into electricity. ' + W.who + ' <b>' + big(kwh) + ' kWh</b> of electricity' + W.when + '. (Ignore the power lines here. 1 kWh = 3,412 BTU.)</p>';
     var steps = [
       step('setup', 'Write the setup for the fuel energy the plant must burn, in kWh.', { kind: 'setup', practice: '6.A', hint: 'Energy in = energy out ÷ efficiency (as a decimal).',
         cell: M.setupCell(s1, { unit: 'kWh', mistakes: [{ expr: num(kwh) + ' kWh * ' + num(eff / 100), why: 'Multiplying gives less than the home uses. The plant must burn MORE energy than it delivers: divide by the efficiency.' }] }) }),
@@ -136,12 +159,18 @@
       given: { kwh: kwh, eff: eff, fuel: fuel, btu: fuelR * BTU_KWH, source: id }, figure: { kind: 'need', source: id, eff: eff, kwh: kwh } };
   }
 
+  var CO2_USERS = [
+    { who: 'A family uses', when: ' in a month', lo: 300, hi: 2000, step: 25 },
+    { who: 'A family uses', when: ' in a year', lo: 6000, hi: 15000, step: 250 },
+    { who: 'A school uses', when: ' in a year', lo: 100000, hi: 600000, step: 10000 },
+    { who: 'A factory uses', when: ' in a day', lo: 20000, hi: 90000, step: 1000 }
+  ];
   function genCo2(r, c){
-    var id = r.pick(['coal', 'gas']), S = SOURCES[id], kwh = r.pick([600, 900, 1000, 1500, 2000, 12000]);
+    var id = r.pick(['coal', 'gas']), S = SOURCES[id], U = r.pick(CO2_USERS), kwh = U.lo + U.step * Math.floor(r() * ((U.hi - U.lo) / U.step + 1));
     var f = S.co2, lb = ev('emissions', [kwh, f]);
     var s1 = num(kwh) + ' kWh * ' + num(f) + ' lb/kWh';
     var tons = ev('div', [lb, 2000]);
-    var text = '<p>A ' + S.name.toLowerCase() + ' power plant releases about <b>' + num(f) + ' lb of CO₂ per kWh</b> it generates (EIA, 2023). A family uses <b>' + big(kwh) + ' kWh</b> of its electricity. (1 short ton = 2,000 lb.)</p>';
+    var text = '<p>A ' + S.name.toLowerCase() + ' power plant releases about <b>' + num(f) + ' lb of CO₂ per kWh</b> it generates (EIA, 2023). ' + U.who + ' <b>' + big(kwh) + ' kWh</b> of its electricity' + U.when + '. (1 short ton = 2,000 lb.)</p>';
     var other = id === 'coal' ? 'gas' : 'coal', fo = SOURCES[other].co2;
     var steps = [
       step('setup', 'Write the setup for the CO₂ released, with units that cancel.', { kind: 'setup', practice: '6.B', hint: 'Multiply the kWh by the lb of CO₂ per kWh, so kWh cancels.',
@@ -158,12 +187,16 @@
       given: { kwh: kwh, f: f, lb: lb, tons: tons, source: id }, figure: { kind: 'co2', source: id, kwh: kwh } };
   }
 
+  // watts in steps over typical labels (DOE "Estimating appliance and home electronic energy use"); a refrigerator's
+  // is its average draw over a day, as the compressor cycles
   var DEVICES = [
-    { name: 'an incandescent bulb', w: 60, h: [4, 5, 6] }, { name: 'an LED bulb', w: 9, h: [4, 5, 6] }, { name: 'a laptop', w: 50, h: [3, 6, 8] },
-    { name: 'a space heater', w: 1500, h: [2, 3, 4] }, { name: 'a refrigerator', w: 150, h: [24] }, { name: 'a TV', w: 100, h: [3, 4, 5] }
+    { name: 'an incandescent bulb', w: [40, 60, 75, 100], h: [3, 4, 5, 6, 8] }, { name: 'an LED bulb', w: [6, 8, 9, 10, 12, 14], h: [3, 4, 5, 6, 8] },
+    { name: 'a laptop', w: [45, 50, 60, 65], h: [2, 3, 4, 6, 8] }, { name: 'a space heater', w: [750, 1000, 1500], h: [1, 2, 3, 4] },
+    { name: 'a refrigerator, on average,', w: [100, 120, 150, 180], h: [24] }, { name: 'a TV', w: [60, 80, 100, 120, 150], h: [2, 3, 4, 5] },
+    { name: 'a window air conditioner', w: [500, 900, 1200], h: [4, 6, 8, 10] }
   ];
   function genPower(r, c){
-    var D = r.pick(DEVICES), h = r.pick(D.h), days = r.pick([30, 365]), price = r.pick([0.12, 0.15, 0.17, 0.20]);
+    var D0 = r.pick(DEVICES), D = { name: D0.name, w: r.pick(D0.w) }, h = r.pick(D0.h), days = r.pick([7, 30, 365]), price = M.round(0.10 + 0.01 * Math.floor(r() * 16), 2);
     // day × h/day × W × kW/W: the units cancel to kWh (ApEnvCalc.chain checks it)
     var kwh = C().evaluate({ fn: 'chain', args: [days, 'day', [[h, 'h', 1, 'day'], [D.w, 'W', 1, ''], [1, 'kW', 1000, 'W']]], pick: 'value' });
     var cost = ev('cost', [kwh, price]);
@@ -182,7 +215,9 @@
 
   function genHeat(r, c){
     var id = r.pick(['coal', 'gas', 'nuclear']), S = SOURCES[id];
-    var hr = r.pick(id === 'gas' ? [6800, 7000, 7500, 7754, 8000] : id === 'coal' ? [9500, 10000, 10500, 10777, 11000] : [10000, 10443, 10500]);
+    // heat rates in steps of 25 BTU/kWh over the range real U.S. plants report (EIA Electric Power Annual, table 8.1 and 8.2)
+    var lo = id === 'gas' ? 6400 : id === 'coal' ? 9200 : 10200, hi = id === 'gas' ? 8800 : id === 'coal' ? 11800 : 10800, hr = lo + 25 * Math.floor(r() * ((hi - lo) / 25 + 1));
+    var newer = r() < 0.5;
     var eff = ev('efficiency', [BTU_KWH, hr]);
     var s1 = '3412 / ' + hr + ' * 100';
     var text = '<p>Power plants report a <b>heat rate</b>: the fuel energy burned for each kWh of electricity. A ' + S.name.toLowerCase() + ' plant has a heat rate of <b>' + big(hr) + ' BTU/kWh</b>. One kWh of electricity is 3,412 BTU.</p>';
@@ -190,14 +225,18 @@
       step('setup', 'Write the setup for the plant’s efficiency, as a percent.', { kind: 'setup', practice: '6.A', hint: 'Efficiency = energy out ÷ energy in × 100.',
         cell: M.setupCell(s1, { mistakes: [{ expr: hr + ' / 3412 * 100', why: 'Upside down: efficiency is what comes out (3,412 BTU of electricity) over what goes in (' + big(hr) + ' BTU of fuel).' }] }) }),
       step('eff', 'The efficiency, with its unit.', { kind: 'unit', practice: '6.C', cell: M.unitCell(eff, '%') }),
-      choice('lower', 'A newer plant has a LOWER heat rate. It', [
+      newer ? choice('lower', 'A newer plant has a LOWER heat rate. It', [
         ['Is more efficient: it burns less fuel for each kWh', 'Less fuel in for the same electricity out means a higher efficiency and less CO₂ per kWh.'],
         ['Is less efficient: it makes less heat', 'The heat rate is fuel in per kWh out, so lower is better.'],
         ['Makes less electricity', 'The heat rate is per kWh; it says nothing about how much the plant makes.']], '5.C')
+      : choice('lower', 'An older plant has a HIGHER heat rate than this one. It', [
+        ['Is less efficient: it burns more fuel for each kWh', 'More fuel in for the same kWh out means a lower efficiency and more CO₂ per kWh.'],
+        ['Is more efficient: it puts more heat into each kWh', 'The heat rate is fuel in per kWh out; more fuel for the same kWh is worse, not better.'],
+        ['Makes more electricity', 'The heat rate is per kWh; it says nothing about how much the plant makes.']], '5.C')
     ];
     return { ctx: c.id, topic: c.topic, type: 'heatrate', text: text, steps: steps,
-      solution: ['Efficiency = 3,412 BTU ÷ ' + big(hr) + ' BTU × 100 = <b>' + M.fixed(eff, 1) + '%</b>.', 'The other ' + M.fixed(100 - eff, 1) + '% is waste heat.', 'Lower heat rate, higher efficiency.'],
-      given: { hr: hr, eff: eff, source: id }, figure: { kind: 'heat', source: id, hr: hr } };
+      solution: ['Efficiency = 3,412 BTU ÷ ' + big(hr) + ' BTU × 100 = <b>' + M.fixed(eff, 1) + '%</b>.', 'The other ' + M.fixed(100 - eff, 1) + '% is waste heat.', 'Lower heat rate, higher efficiency; higher heat rate, lower efficiency.'],
+      given: { hr: hr, eff: eff, source: id, newer: newer }, figure: { kind: 'heat', source: id, hr: hr } };
   }
 
   var GEN = { chain: genChain, fuel: genFuel, co2: genCo2, power: genPower, heatrate: genHeat };
