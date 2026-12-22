@@ -124,3 +124,4 @@ Batch 6 (owner said "do all that", 2026-12-21): budget 6,000,000 agent tokens, s
 | 2026-12-22 | AP Bio lean builder (meiosis, operons; resumed after restarts, count as reported) | 611,998 | 1,502,189 |
 | 2026-12-22 | APES group 2 review | 310,116 | 1,812,305 |
 | 2026-12-22 | AP Bio review (meiosis, operons) | 283,168 | 2,095,473 |
+| 2026-12-22 | APES group 2 fix round | 290,079 | 2,385,552 |
