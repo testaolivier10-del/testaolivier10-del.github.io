@@ -236,11 +236,14 @@
     }
     var lr = ['Back at the natural rate of unemployment, with inflation higher than at the start', 'Back at the natural rate of unemployment, with inflation lower than at the start',
       'Back at the natural rate of unemployment, with inflation where it started', 'It stays where the shock left it: unemployment stays away from the natural rate'];
-    var fy = 5 + (isAD ? sh.dir : 0), lC = fy > 5 ? 0 : fy < 5 ? 1 : 2;
+    // A rise in expected inflation moves the long-run point too: the new SRPC meets
+    // LRPC at the natural rate with higher inflation (as Graph Studio's ph-expect-up).
+    var isExp = sh.id === 'expect-infl';
+    var fy = 5 + (isAD ? sh.dir : isExp ? 1 : 0), lC = fy > 5 ? 0 : fy < 5 ? 1 : 2;
     var lWhy = [
-      lC === 0 ? 'Right: people come to expect the higher inflation, nominal wages rise, SRAS shifts left and SRPC shifts right until unemployment is back at the natural rate (on LRPC).' : 'Inflation ends higher only after a lasting rise in AD.',
-      lC === 1 ? 'Right: expected inflation falls, nominal wages fall, SRAS shifts right and SRPC shifts left until unemployment is back at the natural rate (on LRPC), at lower inflation.' : 'Inflation ends lower only after a lasting fall in AD.',
-      lC === 2 ? 'Right: as nominal wages adjust, SRAS (and with it SRPC) shifts back, so unemployment returns to the natural rate at the starting inflation rate.' : 'After an AD shock the economy reaches LRPC at a different inflation rate: expected inflation has changed.',
+      lC === 0 ? (isExp ? 'Right: expected inflation is now higher, so the new SRPC meets LRPC at the natural rate of unemployment with a higher inflation rate.' : 'Right: people come to expect the higher inflation, nominal wages rise, SRAS shifts left and SRPC shifts right until unemployment is back at the natural rate (on LRPC).') : 'Inflation ends higher only after a lasting rise in AD or in expected inflation.',
+      lC === 1 ? 'Right: expected inflation falls, nominal wages fall, SRAS shifts right and SRPC shifts left until unemployment is back at the natural rate (on LRPC), at lower inflation.' : (isExp ? 'Expected inflation went up, not down: the long-run point on LRPC has higher inflation.' : 'Inflation ends lower only after a lasting fall in AD.'),
+      lC === 2 ? 'Right: as nominal wages adjust, SRAS (and with it SRPC) shifts back, so unemployment returns to the natural rate at the starting inflation rate.' : (isExp ? 'A one-time cost shock fades and inflation returns to where it started, but here expected inflation itself rose: SRPC now meets LRPC at a higher inflation rate.' : 'After an AD shock the economy reaches LRPC at a different inflation rate: expected inflation has changed.'),
       'In the long run unemployment always returns to the natural rate: the long-run Phillips curve is vertical there.'
     ];
     return {

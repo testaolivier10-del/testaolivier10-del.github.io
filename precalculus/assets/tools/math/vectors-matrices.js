@@ -235,7 +235,7 @@
       steps.push(choice('img', 'What is the image of the unit square under $A$?', [
         ['A line segment (area 0)', 'Right: $|\\det A| = 0$ is the area factor, so the square flattens to a segment.'],
         ['A parallelogram with area ' + (Math.abs(A[0][0]) + Math.abs(A[1][1])), 'The area factor is $|\\det A| = 0$: nothing with area is left.'],
-        ['The unit square again', 'Only the identity matrix leaves the square in place.']
+        ['The unit square again', 'The unit square has area 1, but the area factor is $|\\det A| = 0$: nothing with area is left.']
       ], '3.A'));
       sol.push('$\\det A = 0$, so $A$ has no inverse.', 'Areas are multiplied by $|\\det A| = 0$: the unit square flattens to a segment.');
     } else {

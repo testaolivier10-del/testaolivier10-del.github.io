@@ -504,6 +504,7 @@
   }
   function genWork(r, ctx, g){
     var Fm = r.between(10, 60, 2), d = r.between(1.5, 8.0, 2), ang = r.pick([0, 20, 25, 30, 35, 40, 45, 50, 60]), m = r.between(2.0, 12, 2);
+    if(Fm * Math.sin(ang * DEG) > 0.8 * m * g) m = M.round(1.25 * Fm * Math.sin(ang * DEG) / g + 0.5, 1);
     var W = Fm * d * Math.cos(ang * DEG), v = Math.sqrt(2 * W / m);
     var text = '<p>A rope pulls a ' + fmt(m, 2) + ' kg crate from rest across a frictionless floor with a constant ' + fmt(Fm, 2) + ' N force at ' + ang + '° above the horizontal. The crate moves ' + fmt(d, 2) + ' m.</p>';
     var ms = [{ value: Fm * d, why: 'Only the part of the force along the displacement does work: W = Fd cos θ.' }];

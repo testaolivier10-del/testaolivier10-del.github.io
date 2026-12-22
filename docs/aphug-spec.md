@@ -307,6 +307,17 @@ key, the slip named; FRQs self-scored with one rubric line per point, the verb's
   `frq-coach-ladder`.
 
 - 2026-12-20 (owner): the free unit test pages (unit-tests/<unit>.html) were removed; their addresses 301 to practice.html?unit=<unit>. Unit tests are taken in Practice (pick the unit) or the timed unit test in Exams.
+- 2026-12-22 (owner: "look up the best answer and go with it"), accuracy pass owner points
+  (`docs/accuracy-pass-2026-12-owner.md`, aphug): (1) population-distribution-s1 mark B moved from the Ahaggar
+  highlands (5°E 24°N) to the low, very dry Fezzan of Libya (15°E 26°N; Murzuq nearby at about 450 m). (2) Refugee:
+  the notes and glossary add that in international law a person is a refugee once they meet the 1951 Convention
+  definition and recognition confirms it (UNHCR Handbook para. 28); the recognized vs waiting split stays for exam
+  questions. (3) diffusion-types-s1 item 3 reworded: after the jump to the big cities each new province borders one
+  that already had the style (true province borders from `country-a.json`); no claim that near provinces came before
+  far ones. (4) HDI table and items on HDR 2026 (2025 data), item 2 new stem. (5) frq-von-thunen-two Source 2
+  distances measured from the `country-a.json` centroids at the scale lab's 1 km per map unit (South Coast and Eastern
+  Plains both 135 km); part E now compares the South Coast with the Eastern Plains (same distance, different use and
+  value), parts B, D, F and G follow; Eastern Plains marked on Source 1.
 
 ## 9. Open items for the owner
 

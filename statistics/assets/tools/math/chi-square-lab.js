@@ -20,9 +20,10 @@
      generate(rng, context, type) -> { ctx, topic, type, text, steps, solution, data, fig }
        types: expected (one expected count and its component, df, χ², the
               p-value, the decision and the conclusion in context),
-              chooser (which test: goodness of fit, homogeneity, independence
-              or a two-sample z test, from the context's framings; the null
-              hypothesis; the large counts condition for that test)
+              chooser (which test: homogeneity, independence or a two-sample
+              z test, from the context's framings; the null hypothesis; the
+              large counts condition for that test, for the z test from the
+              pooled proportion p_c as the notes teach)
      Text uses $...$ TeX; the page renders it (ApStatTex). */
 (function(){
   'use strict';
@@ -136,7 +137,7 @@
       { key: 'comp', kind: 'num', practice: '3.E', d: 3, label: 'That cell\'s component of $\\chi^2$.', hint: '$\\frac{(O - E)^2}{E}$',
         cell: statCell(comp, 3, [{ value: (O - E) * (O - E), why: 'Divide by the expected count: $(O - E)^2/E$.' }, { value: Math.abs(O - E) / E, why: 'Square the difference: $(O - E)^2/E$.' }, { value: (O - E) * (O - E) / O, why: 'Divide by the expected count E, not the observed count O.' }]) },
       { key: 'df', kind: 'num', practice: '3.E', d: 0, label: 'The degrees of freedom.', hint: '$df = (\\text{rows} - 1)(\\text{columns} - 1)$, not counting totals',
-        cell: intCell(t.df, [{ value: R * C - 1, why: 'That is (number of cells) − 1, the goodness of fit rule. For a two-way table, $df = (r - 1)(c - 1)$.' }, { value: R * C, why: 'For a two-way table, $df = (r - 1)(c - 1) = (' + R + ' - 1)(' + C + ' - 1)$.' }]) },
+        cell: intCell(t.df, [{ value: R * C - 1, why: 'That counts every cell, minus 1. For a two-way table, $df = (r - 1)(c - 1)$.' }, { value: R * C, why: 'For a two-way table, $df = (r - 1)(c - 1) = (' + R + ' - 1)(' + C + ' - 1)$.' }]) },
       { key: 'chi2', kind: 'num', practice: '3.E', d: 2, label: 'The test statistic $\\chi^2$, the sum of every cell\'s component.', hint: 'The picture now shows every component.', cell: chiCell(t.chi2, [{ value: t.chi2 - comp, why: 'One cell is missing from the sum. Add every component, including ' + cellName + '.' }]) },
       { key: 'p', kind: 'num', practice: '3.E', d: 4, label: 'The p-value.', hint: 'The area to the right of $\\chi^2$ under the $\\chi^2$ distribution with $df = ' + t.df + '$.',
         cell: pCell(t.p, [{ value: 1 - t.p, why: 'That is the area to the left. A $\\chi^2$ test uses only the upper tail: large $\\chi^2$ means far from $H_0$.' }, { value: D().chi2Sf(t.chi2, R * C - 1), why: 'That uses $df = ' + (R * C - 1) + '$. A two-way table has $df = (r - 1)(c - 1) = ' + t.df + '$.' }]) },
@@ -162,26 +163,21 @@
   }
 
   /* The chooser (depth, owner 2026-12-16): a context is one setting with its own main two-way study (the one
-     "Carry out the test" uses) and other framings in c.alt, each a study of its own design: gof (one sample, one
-     variable, a claimed distribution), homogeneity, independence, or twoprop (two separate samples, a yes or no
-     outcome and a one sided claim, which only a two-sample z test can test). The test that fits changes with the
-     framing, so the answers change, not just the counts. */
-  var TESTS = { gof: 'A chi-square test for goodness of fit', homogeneity: 'A chi-square test for homogeneity', independence: 'A chi-square test for independence', twoprop: 'A two-sample z test for a difference of proportions' };
+     "Carry out the test" uses) and other framings in c.alt, each a study of its own design: homogeneity,
+     independence, or twoprop (two separate samples, a yes or no outcome and a one sided claim, which only a
+     two-sample z test can test). The test that fits changes with the framing, so the answers change, not just
+     the counts. Goodness of fit is not a framing or an option: the revised 2026-27 course leaves it out
+     (docs/apstat-spec.md decision 8; owner log 2026-12-22). */
+  var DESIGNS = ['homogeneity', 'independence', 'twoprop'];
+  var TESTS = { homogeneity: 'A chi-square test for homogeneity', independence: 'A chi-square test for independence', twoprop: 'A two-sample z test for a difference of proportions' };
   var TEST_WHY = {
-    gof: { gof: 'One sample, one categorical variable, compared with a claimed distribution.',
-      homogeneity: 'Homogeneity compares the distribution of one variable across two or more separate groups. Here there is one sample and a claimed distribution.',
-      independence: 'Independence needs two categorical variables recorded on each individual. Here only one variable is recorded.',
-      twoprop: 'A two-proportion z test compares one proportion in two groups. Here one sample is compared with a claimed distribution over several categories.' },
     homogeneity: { homogeneity: 'Separate random samples (or treatment groups), one categorical variable compared across them.',
-      gof: 'Goodness of fit compares one sample with a claimed distribution. Here several groups are compared with each other.',
       independence: 'Independence uses one sample classified on two variables. Here the groups were sampled (or assigned) separately.',
       twoprop: 'That compares one proportion in two groups. This variable has more than two categories, or there are more than two groups.' },
     independence: { independence: 'One random sample, each individual classified on two categorical variables.',
-      gof: 'Goodness of fit uses one variable and a claimed distribution. Here each individual is classified on two variables.',
       homogeneity: 'Homogeneity compares separate samples or treatment groups. Here there is one sample classified two ways.',
       twoprop: 'That compares one proportion in two groups. This table has more categories than two proportions can hold.' },
     twoprop: { twoprop: 'Two separate samples or treatment groups, a yes or no outcome, and a one sided claim (one proportion is greater): a two-sample z test.',
-      gof: 'Goodness of fit compares one sample with a claimed distribution. Here two groups are compared on one yes or no outcome.',
       homogeneity: 'A chi-square test has only a two sided alternative (the distributions differ); it cannot test the one sided claim that one proportion is greater.',
       independence: 'Independence uses one sample classified on two variables. Here two groups were sampled separately, and the claim is one sided.' }
   };
@@ -189,36 +185,40 @@
     var base = { id: c.id, topic: c.topic, cols: c.cols, colVar: c.colVar, pop: c.pop };
     return [c].concat((c.alt || []).map(function(a){ var f = {}, k; for(k in base) f[k] = base[k]; for(k in a) f[k] = a[k]; return f; }));
   }
-  function gofTable(obs, claim){
-    var n = obs[0].reduce(function(a, b){ return a + b; }, 0), E = claim.map(function(p){ return n * p; }), chi2 = 0;
-    obs[0].forEach(function(o, j){ chi2 += (o - E[j]) * (o - E[j]) / E[j]; });
-    return { n: n, E: [E], minExpected: Math.min.apply(null, E), chi2: chi2, df: claim.length - 1 };
+  /* Large counts for the two-sample z test, as statistics/data/notes/test-two-proportions-setup.html teaches it:
+     the test assumes H0, so use the pooled proportion p_c = (x1 + x2)/(n1 + n2); n1 p_c, n1(1 - p_c), n2 p_c and
+     n2(1 - p_c) must each be at least 10. obs is [[x1, n1 - x1], [x2, n2 - x2]]. */
+  function pooled(obs){
+    var n1 = obs[0][0] + obs[0][1], n2 = obs[1][0] + obs[1][1], x = obs[0][0] + obs[1][0], pc = x / (n1 + n2);
+    var counts = [n1 * pc, n1 * (1 - pc), n2 * pc, n2 * (1 - pc)];
+    return { n1: n1, n2: n2, x1: obs[0][0], x2: obs[1][0], pc: pc, counts: counts, min: Math.min.apply(null, counts) };
   }
   function drawRow(r, n, probs){ var row = probs.map(function(){ return 0; }); for(var k = 0; k < n; k++) row[draw(r, probs)]++; return row; }
   function chooserTable(r, f, small){
     var sc = small ? 0.12 + r() * 0.1 : 1, size = r.pick(f.tilts || [0, 0.15, 0.3]);
-    if(f.design === 'gof') return [drawRow(r, Math.max(8, Math.round(r.pick(f.Ns) * sc)), tilt(r, f.claim, size))];
     if(f.design === 'twoprop') return f.ps.map(function(p){ var q = Math.min(0.95, Math.max(0.05, p * (1 + 0.2 * (r() * 2 - 1)))); return drawRow(r, Math.max(6, Math.round(r.pick(f.rowNs) * (small ? 0.15 + r() * 0.15 : 1))), [q, 1 - q]); });
     return makeTable(r, f, sc);
   }
   function hypFor(f){
-    if(f.design === 'gof') return { h0: 'The distribution of ' + f.colVar + ' for ' + f.pop + ' is ' + f.claimText + '.', ha: 'The distribution of ' + f.colVar + ' for ' + f.pop + ' is different from ' + f.claimText + '.' };
     if(f.design === 'twoprop') return { h0: '$p_1 = p_2$', ha: '$p_1 > p_2$' };
     return hyp(f);
   }
   function genChooser(r, c){
-    var all = framings(c), f = r.pick(all), obs, minE, g = 0, small = r() < 0.4, two = f.design === 'twoprop', cut = two ? 10 : 5;
+    var all = framings(c).filter(function(x){ return DESIGNS.indexOf(x.design) > -1; }), f = r.pick(all), obs, minE, pool = null, g = 0, small = r() < 0.4, two = f.design === 'twoprop', cut = two ? 10 : 5;
     for(;;){
       if(g++ > 400) throw new Error('chiSquareLab: no table for ' + c.id);
       obs = chooserTable(r, f, small);
       if(obs.some(function(row){ return row.every(function(x){ return x === 0; }); })) continue;
-      if(two) minE = Math.min.apply(null, obs.map(function(row){ return Math.min(row[0], row[1]); }));
-      else if(f.design === 'gof') minE = gofTable(obs, f.claim).minExpected;
+      if(two){ pool = pooled(obs); if(pool.x1 + pool.x2 === 0 || pool.pc === 1) continue; minE = pool.min; }
       else { var tt = table(obs); if(!(tt.minExpected > 0)) continue; minE = tt.minExpected; }
       if(small ? minE >= cut || minE < 1 : minE < cut){ if(small && g > 200) small = false; continue; }
+      // never a value that prints as the cutoff (or as a round p_c that hides it) while it is below it
+      if(minE < cut && Number(F(minE, 2)) >= cut) continue;
+      // a student working from the printed p_c (3 places) must land on the same side of 10
+      if(two){ var pr = Number(F(pool.pc, 3)), m3 = Math.min(pool.n1 * pr, pool.n1 * (1 - pr), pool.n2 * pr, pool.n2 * (1 - pr)); if((m3 >= cut) !== (minE >= cut)) continue; }
       break;
     }
-    var d = f.design, h = hypFor(f), order = [d].concat(['gof', 'homogeneity', 'independence', 'twoprop'].filter(function(k){ return k !== d; }));
+    var d = f.design, h = hypFor(f), order = [d].concat(DESIGNS.filter(function(k){ return k !== d; }));
     var testStep = choice('test', '2.C', 'Which test fits this study?', order.map(function(k){ return { t: TESTS[k], why: TEST_WHY[d][k] }; }));
     var hypOpts;
     if(d === 'twoprop'){
@@ -229,13 +229,6 @@
         { t: '$H_0$: $\\hat{p}_1 = \\hat{p}_2$' + def.replace('$p_1$ and $p_2$ are the proportions', '$\\hat{p}_1$ and $\\hat{p}_2$ are the sample proportions') + '.', why: 'Hypotheses are about the population proportions, not the sample proportions, which are known exactly.' },
         { t: '$H_0$: The distribution of ' + f.colVar + ' is the same for ' + f.groups[0] + ' and ' + f.groups[1] + '.', why: 'That is the chi-square homogeneity wording, which has no direction. A one sided z test states $H_0$: $p_1 = p_2$.' }
       ];
-    } else if(d === 'gof'){
-      hypOpts = [
-        { t: '$H_0$: ' + h.h0, why: 'Goodness of fit: $H_0$ says the population follows the claimed distribution.' },
-        { t: '$H_0$: ' + h.ha, why: 'That is $H_a$. $H_0$ is the claimed distribution itself.' },
-        { t: '$H_0$: The sample counts match ' + f.claimText + ' exactly.', why: 'Hypotheses are about the population. Sample counts vary by chance even when $H_0$ is true.' },
-        { t: '$H_0$: There is no association between ' + f.colVar + ' and ' + f.pop + '.', why: 'No association is the independence hypothesis, which needs two variables. Here one variable is compared with a claim.' }
-      ];
     } else {
       var ind = d === 'independence', other = { design: ind ? 'homogeneity' : 'independence', rowVar: f.rowVar, colVar: f.colVar, pop: f.pop, groups: f.groups || ('the ' + f.rows.length + ' groups') }, ho = hyp(other);
       hypOpts = [
@@ -245,14 +238,16 @@
         { t: '$H_0$: Every cell of the table has the same count.', why: '$H_0$ does not say the cells are equal; it is about ' + (ind ? 'association' : 'the distributions being the same') + '.' }
       ];
     }
-    var condStep = two ? choice('cond', '4.E', 'The smallest count of successes or failures in a group is ' + minE + '. Is the large counts condition met?', minE >= 10 ? [
-        { t: 'Yes: each group has at least 10 successes and at least 10 failures.', why: 'For a two-proportion z test, each sample needs at least 10 successes and 10 failures.' },
-        { t: 'No: every expected count must be at least 5 in a z test.', why: 'Expected counts of at least 5 is the chi-square condition. The z test needs 10 successes and 10 failures in each group.' },
-        { t: 'No: each sample must have at least 30 individuals.', why: 'The 30 rule is for means. For proportions, count successes and failures: at least 10 each.' }
+    var PC = two ? '$p_c = \\frac{' + pool.x1 + ' + ' + pool.x2 + '}{' + pool.n1 + ' + ' + pool.n2 + '} = ' + F(pool.pc, 3) + '$' : '';
+    var FOUR = '$n_1 p_c$, $n_1(1 - p_c)$, $n_2 p_c$ and $n_2(1 - p_c)$';
+    var condStep = two ? choice('cond', '4.E', 'The test assumes $H_0$, so it uses the pooled proportion ' + PC + '. The smallest of ' + FOUR + ' is ' + F(minE, 2) + '. Is the large counts condition met?', minE >= 10 ? [
+        { t: 'Yes: ' + FOUR + ' are each at least 10.', why: 'For a two-proportion z test, the test assumes $H_0$, so the large counts check uses $p_c$: all four products at least 10.' },
+        { t: 'No: every expected count must be at least 5 in a z test.', why: 'Expected counts of at least 5 is the chi-square condition. The z test needs ' + FOUR + ' each at least 10.' },
+        { t: 'No: each sample must have at least 30 individuals.', why: 'The 30 rule is for means. For two proportions, ' + FOUR + ' must each be at least 10.' }
       ] : [
-        { t: 'No: a group has fewer than 10 successes or failures, so the normal approximation may not fit.', why: 'Each sample needs at least 10 successes and 10 failures.' },
-        { t: 'Yes: the two samples together are large.', why: 'The total is not enough: each group needs at least 10 successes and at least 10 failures.' },
-        { t: 'Yes: every count is at least 1.', why: 'The condition is at least 10 successes and 10 failures in each group.' }
+        { t: 'No: one of ' + FOUR + ' is below 10, so the normal approximation may not fit.', why: 'All four products with the pooled proportion must be at least 10.' },
+        { t: 'Yes: the two samples together are large.', why: 'The total is not enough: ' + FOUR + ' must each be at least 10.' },
+        { t: 'Yes: every count is at least 1.', why: 'The condition is ' + FOUR + ' each at least 10, using the pooled proportion $p_c$.' }
       ]) : choice('cond', '4.E', 'The smallest expected count is ' + F(minE, 2) + '. Is the large counts condition met?', minE >= 5 ? [
         { t: 'Yes: every expected count is at least 5.', why: 'The condition is on the expected counts, all at least 5.' },
         { t: 'No: some observed counts are below 10.', why: 'The condition is about expected counts, at least 5 each, not observed counts.' },
@@ -264,18 +259,16 @@
       ]);
     var steps = [testStep, choice('hyp', '2.E', 'Which null hypothesis matches that test?', hypOpts), condStep];
     var SOL = {
-      gof: 'One random sample, one categorical variable (' + f.colVar + '), compared with a claimed distribution: a chi-square test for goodness of fit.',
       homogeneity: 'Separate random samples or treatment groups, compared on one categorical variable (' + f.colVar + '): a chi-square test for homogeneity.',
       independence: 'One random sample, classified on two categorical variables (' + f.rowVar + ' and ' + f.colVar + '): a chi-square test for independence.',
       twoprop: 'Two separate samples or treatment groups, a yes or no outcome, and a one sided claim: a two-sample z test for a difference of proportions (a chi-square test cannot test "greater").'
     };
     var sol = [SOL[d],
       d === 'twoprop' ? '$H_0$: $p_1 = p_2$ and $H_a$: $p_1 > p_2$' + hypOpts[0].t.slice(hypOpts[0].t.indexOf(', where')) : '$H_0$: ' + h.h0 + ' $H_a$: ' + h.ha,
-      two ? 'The smallest count of successes or failures is ' + minE + (minE >= 10 ? ', at least 10, so the large counts condition is met.' : ', below 10, so the large counts condition is not met.')
+      two ? 'The test assumes $H_0$, so use the pooled proportion ' + PC + '. Then $n_1 p_c = ' + F(pool.counts[0], 2) + '$, $n_1(1 - p_c) = ' + F(pool.counts[1], 2) + '$, $n_2 p_c = ' + F(pool.counts[2], 2) + '$ and $n_2(1 - p_c) = ' + F(pool.counts[3], 2) + '$. The smallest is ' + F(minE, 2) + (minE >= 10 ? ', at least 10, so the large counts condition is met.' : ', below 10, so the large counts condition is not met.')
         : 'The smallest expected count is ' + F(minE, 2) + (minE >= 5 ? ', at least 5, so the large counts condition is met.' : ', below 5, so the large counts condition is not met.')];
-    var E = d === 'gof' ? gofTable(obs, f.claim).E : null;
-    return { text: '<p>' + f.story + '</p>', steps: steps, solution: sol, data: { obs: obs, design: d, minE: minE, claim: f.claim || null, rows: f.design === 'gof' ? [f.rowLabel || 'Count'] : f.rows, cols: f.cols },
-      fig: { obs: obs, rows: d === 'gof' ? [f.rowLabel || 'Count'] : f.rows, cols: f.cols, i: -1, j: -1, rowVar: f.rowVar, colVar: f.colVar, showE: 'cond', E: E, oneWay: d === 'gof', noE: two } };
+    return { text: '<p>' + f.story + '</p>', steps: steps, solution: sol, data: { obs: obs, design: d, minE: minE, pc: pool ? pool.pc : null, rows: f.rows, cols: f.cols },
+      fig: { obs: obs, rows: f.rows, cols: f.cols, i: -1, j: -1, rowVar: f.rowVar, colVar: f.colVar, showE: 'cond', E: null, oneWay: false, noE: two } };
   }
 
   var GEN = { expected: genExpected, chooser: genChooser };
@@ -287,5 +280,5 @@
     return p;
   }
 
-  M.register('chiSquareLab', { table: table, chance: chance, simulateTypeI: simulateTypeI, hyp: hyp, conclusions: conclusions, generate: generate, P4: P4, framings: framings, gofTable: gofTable, TESTS: TESTS });
+  M.register('chiSquareLab', { table: table, chance: chance, simulateTypeI: simulateTypeI, hyp: hyp, conclusions: conclusions, generate: generate, P4: P4, framings: framings, pooled: pooled, TESTS: TESTS });
 })();

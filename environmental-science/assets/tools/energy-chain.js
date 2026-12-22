@@ -223,7 +223,7 @@
         var Mz = MEASURES.filter(function(m){ return m.id === st.measure; })[0];
         head = ({ life: 'Over their whole life cycle, coal and natural gas release far more CO₂ per kWh than nuclear, wind, hydro or solar.', eff: 'Hydro turns the most of its resource into electricity; fossil and nuclear plants lose most of theirs as waste heat.', cf: 'Nuclear runs at full output over 90% of the year; wind and solar only when the wind blows or the sun shines.' })[st.measure];
         pills = [{ k: 'Measure', html: esc(Mz.label), tone: 'readout' }];
-        why = '<p><b>CO₂ per kWh.</b> Life-cycle numbers include mining, building the plant and its fuel, not just the smokestack, which is why wind and solar are not zero. Fossil fuels are still 10 to 70 times higher.</p>' +
+        why = '<p><b>CO₂ per kWh.</b> Life-cycle numbers include mining, building the plant and its fuel, not just the smokestack, which is why wind and solar are not zero. Fossil fuels are still about 10 to 75 times higher.</p>' +
           '<p><b>Efficiency is not everything.</b> Solar panels turn only about 20% of sunlight into electricity, but sunlight is free and endless; coal is about 32% efficient and its fuel is burned for good.</p>' +
           '<p><b>Capacity factor and dispatch.</b> A plant that can be turned up when demand rises (coal, gas, nuclear, hydro) is dispatchable. Wind and solar are intermittent, so a grid that relies on them needs storage (batteries, pumped hydro) or backup.</p>';
       }

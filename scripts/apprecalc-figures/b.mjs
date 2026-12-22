@@ -150,8 +150,8 @@ export const FIGURES = [
   {
     id: 'model-construction-quadratic', w: 640, h: 420,
     title: 'A quadratic model through three data points',
-    desc: 'Plant sales S(t), in hundreds, t months after March 1. The data points (1, 14), (3, 30) and (5, 30) lie on S(t) = -2t^2 + 16t, drawn for 0 <= t <= 8, the months when the model gives sales that are not negative. The highest point is (4, 32).',
-    x: [-0.5, 9], y: [-4, 36], xStep: 1, yStep: 4, xLabel: 't (months after March 1)', yLabel: 'S (hundreds of plants)',
+    desc: 'Plant sales S(t), in hundreds, t months, where t = 1 is March. The data points (1, 14), (3, 30) and (5, 30) lie on S(t) = -2t^2 + 16t, drawn for 0 <= t <= 8, the months when the model gives sales that are not negative. The highest point is (4, 32).',
+    x: [-0.5, 9], y: [-4, 36], xStep: 1, yStep: 4, xLabel: 't (month, t = 1 is March)', yLabel: 'S (hundreds of plants)',
     curves: [{ f: t => -2 * t * t + 16 * t, domain: [0, 8], color: 'blue' }],
     points: [{ at: [1, 14] }, { at: [3, 30] }, { at: [5, 30] }, { at: [0, 0], color: 'blue' }, { at: [8, 0], color: 'blue' }],
     labels: [{ at: [1, 14], text: '(1, 14)', dx: 10, dy: 4 }, { at: [3, 30], text: '(3, 30)', dx: -10, dy: 4, anchor: 'end' }, { at: [5, 30], text: '(5, 30)', dx: 10, dy: 4 },

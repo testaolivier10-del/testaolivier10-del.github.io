@@ -310,7 +310,7 @@ FIGS['pulley-block-forces'] = () => {
   s += arrow(bx, by, bx, by - 70, C.tension, { width: 3.5 }) + text(bx - 10, by - 56, `${sub('F', 'T')}, string on block`, { size: 13, color: C.tension, weight: 'bold', anchor: 'end' });
   s += arrow(bx, by, bx, by + 110, C.gravity, { width: 3.5 }) + text(bx - 10, by + 100, `${sub('F', 'g')}, Earth on block`, { size: 13, color: C.gravity, weight: 'bold', anchor: 'end' });
   s += text(bx - 40, 354, `mg − ${sub('F', 'T')} = ma`, { anchor: 'middle', size: 17, weight: 'bold', color: C.amber });
-  s += text(bx - 40, 380, `${sub('F', 'T')} < mg: the block`, { anchor: 'middle', size: 12.5 }) + text(bx - 40, 398, 'speeds up downward', { anchor: 'middle', size: 12.5 });
+  s += text(bx - 40, 380, `${sub('F', 'T')} &lt; mg: the block`, { anchor: 'middle', size: 12.5 }) + text(bx - 40, 398, 'speeds up downward', { anchor: 'middle', size: 12.5 });
   return svgDoc(W, H, 'A pulley with mass, a hanging block and their force diagrams', 'A pulley of mass M and radius R turns on a fixed axle hung from the ceiling. A light string wrapped around its rim holds a block of mass m, which accelerates downward with acceleration a while the pulley gains angular acceleration α, with a = Rα. Middle: the force diagram of the pulley shows the string pulling down at the rim, Earth’s gravitational force down at the center and the axle’s force up at the center; only the string’s pull has a lever arm, so F_T R = Iα. Right: the free-body diagram of the block shows the string’s tension up, shorter than Earth’s gravitational force down, so mg − F_T = ma.', s);
 };
 

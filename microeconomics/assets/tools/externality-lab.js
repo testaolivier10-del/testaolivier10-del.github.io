@@ -206,7 +206,7 @@
         // One live number on the picture, the one the tax changes; the quantities are in the caption.
         rows.push('<li class="' + (st.dwl ? 'is-dwl' : 'is-zero') + '"><span class="xl-rk">Deadweight loss</span> ' + (st.dwl ? money(st.dwl * QK * PK) + 'K' : 'none') + '</li>');
         body = '<p>A <b>' + esc(k.name) + '</b>: ' + (k.curve === 'S' ? 'producing' : 'using') + ' ' + esc(EX[type].good) + ' ' + (k.cost ? 'harms' : 'helps') + ' people outside the sale, so ' + k.social + ' lies ' + (k.social === 'MSC' ? (k.cost ? 'above' : 'below') + ' supply (MPC)' : (k.cost ? 'below' : 'above') + ' demand (MPB)') + ' by ' + money(gap * PK) + ' a unit.</p>' +
-          '<p>The market stops where MPB = MPC; the efficient quantity is where <b>MSB = MSC</b> (E*). The market makes too ' + (k.more ? 'much' : 'little') + '. The deadweight loss is the triangle between the social and private curves from the market quantity to the efficient one; its tip points toward E*.</p>' +
+          '<p>The market stops where MPB = MPC; the efficient quantity is where <b>MSB = MSC</b> (E*). The market makes too ' + (k.more ? 'much' : 'little') + '. The deadweight loss is the triangle between MSB and MSC from the market quantity to the efficient one; its tip points toward E*.</p>' +
           '<p><b>The fix:</b> ' + esc(k.policy) + ' equal to the external ' + (k.cost ? 'cost' : 'benefit') + ', ' + money(gap * PK) + ' a unit (a Pigouvian ' + (k.cost ? 'tax' : 'subsidy') + '). It shifts ' + (k.curve === 'S' ? 'supply' : 'demand') + ' ' + (k.dir < 0 ? 'left' : 'right') + ' onto ' + k.social + '. Too ' + (k.cost ? 'big a tax' : 'big a subsidy') + ' overshoots and makes a new loss.</p>';
       } else {
         var t = XL.publicTable(XL.PEOPLE, mc);

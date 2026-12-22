@@ -284,10 +284,10 @@
         ['$f\'$ changes from ' + (wk === 'max' ? 'negative to positive' : 'positive to negative') + ' at $x = ' + want + '$.', 'That change of sign gives a relative ' + (wk === 'max' ? 'minimum' : 'maximum') + '. Check the signs on each side.'],
         ['$f(' + want + ')$ is the ' + (wk === 'max' ? 'largest' : 'smallest') + ' value of $f$.', 'That is a global claim nobody has shown, and a relative extremum needs only a local reason: the sign change of $f\'$.']
       ], '3.E'),
-      choice('other', 'What does $f$ have at $x = ' + other + '$?', [
+      choice('other', 'Does $f$ have a relative maximum, a relative minimum or neither at $x = ' + other + '$?', [
         [ok === 'none' ? 'Neither: $f\'$ does not change sign at $x = ' + other + '$.' : 'A relative ' + (ok === 'max' ? 'maximum' : 'minimum') + ': $f\'$ changes from ' + (ok === 'max' ? 'positive to negative.' : 'negative to positive.'), ok === 'none' ? 'Right: the squared factor keeps $f\'$ from changing sign.' : 'Right: $f\'$ changes sign there.'],
         [ok === 'none' ? 'A relative ' + (wk === 'max' ? 'minimum' : 'maximum') + ', because $f\'(' + other + ') = 0$.' : 'Neither, because $f\'$ is zero there.', ok === 'none' ? '$f\' = 0$ is not enough: $f\'$ has the same sign on both sides of $x = ' + other + '$.' : 'Being zero is not the test; the change of sign is, and $f\'$ does change sign there.'],
-        ['A point of inflection, because $f\'(' + other + ') = 0$.', 'An inflection point needs $f\'\'$ to change sign; $f\' = 0$ says nothing about that by itself.'],
+        ['A point of inflection, because $f\'(' + other + ') = 0$.', 'The question asks about a maximum or minimum. Also, $f\' = 0$ alone does not make a point of inflection: $f\'\'$ must change sign.'],
         ['A relative ' + W + ' as well.', 'Check the signs of $f\'$ on each side of $x = ' + other + '$.']
       ], '3.E')
     ];

@@ -263,5 +263,15 @@ Pool size per kind (`scripts/test/apstat-tool-depth.test.mjs`, 6000 draws as the
 
 | Kind | Before | Now |
 |---|---|---|
-| Choose and set up the test | 5 studies, one answer each | 80 studies (20 settings x 4 designs), 160 with the condition met or not; each of the four tests is the answer about a quarter of the time; every table differs |
+| Choose and set up the test | 5 studies, one answer each | 60 studies (20 settings x 3 designs since 2026-12-22), 120 with the condition met or not; each of the three tests is the answer about a third of the time; every table differs |
 | Carry out the test | 400 problems, 5 stories | every draw different (6000 of 6000), 20 stories |
+
+**2026-12-22 (accuracy pass, owner: "look up the best answer and go with it").** Goodness of fit is gone from the
+chooser: the 20 `gof` framings left `alt`, and it is no longer a right answer, an option, a hypothesis or a condition
+(`TESTS`, `TEST_WHY`, `SOL`; the df slip in Carry out the test no longer names it). The revised 2026-27 course leaves
+it out (`docs/apstat-spec.md` decision 8; it stays only as the "Going further" line in "?"), and the validator now
+refuses a `gof` framing or the words in any step. The z test's large counts step uses the pooled proportion, as
+`statistics/data/notes/test-two-proportions-setup.html` teaches it for a test: the step shows
+$p_c = (x_1 + x_2)/(n_1 + n_2)$ and the smallest of $n_1 p_c$, $n_1(1 - p_c)$, $n_2 p_c$, $n_2(1 - p_c)$, each needing
+at least 10 (a table is redrawn if working from the printed $p_c$ would land on the other side of 10). The help line
+and the solution say the same.

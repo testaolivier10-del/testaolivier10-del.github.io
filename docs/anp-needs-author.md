@@ -82,15 +82,20 @@ review by a licensed A&P instructor.
   labeled minor.
 
 ### apocrine-secretion-mode: how apocrine sweat glands secrete
-- **Status:** pending review. Position approved at the Phase 0 follow-up review.
+- **Status:** softened by the owner 2026-12-22: the course now says "at least partly by
+  exocytosis" (histology sources disagree: Ross & Pawlina describe merocrine release; Kurosumi et
+  al. 1984 describe both merocrine and true apocrine release), and that the name comes from an
+  older idea that the top of the cell pinches off. Position approved at the Phase 0 follow-up review.
 - **Where:** `glands`, `skin-accessory`, `mammary-glands`.
 - **Evidence-based position:** "apocrine sweat gland" is a historical name. Electron microscopy
-  shows these glands release their secretion mainly by exocytosis (the merocrine mode). The
+  shows these glands release their secretion at least partly by exocytosis (the merocrine mode). The
   mammary gland's release of lipid droplets is the example of true apocrine secretion.
 - **For your exam:** many exams give apocrine sweat glands as the example of apocrine secretion.
 
 ### osmosis-mechanism: how water crosses a membrane
-- **Status:** pending review. Applied in the Phase 1 pilot (spec decision 49).
+- **Status:** decided by the owner 2026-12-22: teach the textbook definition (OpenStax A&P 2e 3.1,
+  Marieb, Tortora: net diffusion of water, lower to higher solute concentration). The pressure-driven
+  view below is kept only as a Going further note in `diffusion-osmosis`. Spec decision 49.
 - **Where:** `diffusion-osmosis`, `passive-transport`, later `fluid-compartments`.
 - **Evidence-based position:** osmotic water flow through membrane pores (including aquaporins)
   is pressure-driven bulk flow. The solute the membrane holds back lowers the water pressure in
@@ -1529,7 +1534,7 @@ wording, listed so a licensed A&P instructor can check them. Each is taught as s
 
 ## Phase 3: integumentary chapter, judgment calls for instructor review
 
-- **Positions taught:** apocrine sweat glands release their product mainly by exocytosis, with a
+- **Positions taught:** apocrine sweat glands release their product at least partly by exocytosis, with a
   For your exam note in `skin-accessory` (apocrine-secretion-mode, above); in heat, most of the
   rise in skin blood flow in hairy skin comes from nerves actively widening the vessels, with
   withdrawal of constrictor signals in the palms, soles and lips, and a For your exam note in
