@@ -737,8 +737,23 @@
       var label = s.topics.length ? (s.from === 'missed' ? 'Assigned review' : 'Assigned practice' + (s.n ? ' · ' + s.n + ' questions' : '')) : current ? current.title + ' · ' + current.line : 'Practice';
       var ok = H.run(runOpts(s, H, label));
       if(!ok){ wrap.classList.remove('is-go'); H.setup(); clean(); note(s.from === 'flagged' ? 'Nothing is flagged here yet.' : s.from === 'missed' ? 'Nothing to redo right now: you have no missed questions here.' : 'No questions match those settings yet. Loosen one of them.'); }
-      else startClock();
+      else { waitOn(s.n); startClock(); }
     });
+  }
+  /* Start on this page: the engine's own builder (its count is always 10) stayed on screen while the questions loaded.
+     One line with the chosen count stands in for it; if the load fails, the settings come back as they were. */
+  var waitEl = null;
+  function waitOn(n){
+    var b = engine && engine.querySelector('form [type="submit"]');
+    if(!b || !b.disabled || running()) return;
+    if(!waitEl){ waitEl = doc.createElement('p'); waitEl.className = 'pp-loading pp-wait'; waitEl.setAttribute('role', 'status'); engine.parentNode.insertBefore(waitEl, engine); }
+    waitEl.textContent = 'Loading ' + (n ? plural(n, 'question') : 'your questions') + '\u2026';
+    wrap.classList.add('is-wait');
+    new MutationObserver(function(x, o){
+      if(b.disabled) return;
+      o.disconnect(); wrap.classList.remove('is-go', 'is-wait'); clean(); render();
+      note('Those questions did not load. Check your connection and try again.');
+    }).observe(b, { attributes: true, attributeFilter: ['disabled'] });
   }
   function clean(){ try{ history.replaceState(null, '', location.pathname); }catch(e){} }
   function note(t){ clearAlert(); var n = doc.createElement('p'); n.className = 'pp-alert'; n.setAttribute('role', 'status'); n.textContent = t; setEl.parentNode.insertBefore(n, setEl); }
@@ -800,7 +815,7 @@
      the card, or the wait for it, is up, and comes back if the assignment cannot be found. */
   var CLASS = /[?&]la=/.test(location.search), classWait = CLASS;
   function watch(){
-    var r = running(); wrap.classList.toggle('is-run', r); if(r) wrap.classList.remove('is-go');
+    var r = running(); wrap.classList.toggle('is-run', r); if(r) wrap.classList.remove('is-go', 'is-wait');
     if(!CLASS) return;
     var card = !!engine && !!engine.querySelector('.lvr-card, .lvr-note');
     if(card || r || (engine && engine.querySelector('form, .cx-card'))) classWait = false;

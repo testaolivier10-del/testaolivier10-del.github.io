@@ -127,7 +127,7 @@ starts with `ApBio`. Template: the Anatomy & Physiology course (`docs/anp-spec.m
    Beta note ("not yet been reviewed by an AP® Biology teacher"), the trademark disclaimer and a
    Report a problem button; site rules `apbio-trademark` and `apbio-beta-and-report`.
 8. (2026-10-03) **App pages** (`docs/apbio-architecture.md`, "App pages"). Stimulus sets are
-   served whole everywhere (practice step, unit test, Section I). The practice exam scales down
+   served whole in unit tests and Section I; in practice the last set is cut to the number picked (docs/set-step.md). The practice exam scales down
    honestly to a "shorter practice exam" while the bank is incomplete. Readiness band from 60% MCQ
    + 40% FRQ, labelled "Not calibrated". FRQ workspace gated like lessons, prompt and printable
    sheet always open (needs-author frq-gating). The dashboard seeds the exam date 2027-05-03 once

@@ -15,6 +15,15 @@ Account", artboard Practice-Sets.dc.html.
   unit tests (exams.html) and printed worksheets keep every question of a set on one page (owner agreed with the
   recommendation for timed exams).
 
+## The number picked is exact (owner 2026-12-22)
+
+- Owner: "3 questions sharing a graph should count as separate questions". Picking 5 used to open 7 or 8, because the
+  last set always came in whole. `take()` in every AP® course's and Genetics' practice.js now stops at exactly the
+  number: the last set gives only as many questions as fit, in their written order, due or missed ones first.
+  Worksheets, class assignments and a teacher's random draw use the same rule. "All" and exams are unchanged.
+- After Start, "Loading 5 questions…" stands in for the engine's old builder, which flashed with 10 picked
+  (`waitOn` in `assets/course/practice-panel.js`). If the questions do not load, the student's settings come back.
+
 ## NREMT practice layout and Review in one place (owner 2026-12-12)
 
 - NREMT practice sessions use the shared flat layout: `sessionLayout(flat)` in `nremt/practice-engine.js` moves the

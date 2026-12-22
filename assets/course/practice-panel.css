@@ -129,6 +129,7 @@ input.pp-sel{padding:10px 14px}
    readiness card. */
 .pp-engine{margin-top:24px}
 .pp-wrap:not(.is-run):not(.is-go):not(.is-class) .pp-engine #app{display:none}
+.pp-wrap:not(.is-wait) .pp-wait,.pp-wrap.is-wait .pp-engine #app{display:none}
 .pp-wrap.is-run .pp-v3,.pp-wrap.is-go .pp-v3,.pp-wrap.is-class .pp-v3{display:none}
 .pp-wrap.is-run .pp-engine,.pp-wrap.is-go .pp-engine,.pp-wrap.is-class .pp-engine{margin-top:0}
 .pp-engine #ocBuilder,.pp-engine #practiceHome .cx-rail,.pp-engine #nrBuilder{display:none}
