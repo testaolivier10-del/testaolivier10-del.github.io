@@ -47,8 +47,8 @@
          go (up to 15°). Quiet: the length (a knob on the ruler), the bob (light or heavy) and the planet (g).
      The motion is the ideal one, x = A cos(2πt/T) (the pendulum in the small angle model of the equation sheet, said in
      "?"); the pen draws each frame's drawn position, so the trace's spacing is the period. */
-  var PURPOSE = { spring: 'Pull the cart and let go: what sets the period?', pend: 'Pull the bob and let go: what sets the period?' };
-  var CUE = { spring: 'Drag the cart, let go', pend: 'Drag the bob, let go' };
+  var PURPOSE = { spring: 'Pull the cart and let go: what sets the period?', hang: 'Pull the mass down and let go: what sets the period?', pend: 'Pull the bob and let go: what sets the period?' };
+  var CUE = { spring: 'Drag and let go', pend: 'Drag the bob, let go' };
   var KS = { soft: 20, stiff: 80 }, PLAN = [{ k: 'earth', name: 'Earth', g: 9.8 }, { k: 'moon', name: 'Moon', g: 1.62 }, { k: 'mars', name: 'Mars', g: 3.71 }];
   var NS2 = 'http://www.w3.org/2000/svg', TAU2 = 2 * Math.PI;
   function clamp(x, a, b){ return Math.max(a, Math.min(b, x)); }
@@ -90,6 +90,7 @@
     var mo = { run: false, t: 0, t0: 0, A: 0, held: false, hx: 0, pts: [], swings: 0 }, tPrev = 0, prev = null;
     function red(){ return kit ? K.reduced() : T.reduced(); }
     function phone(){ return W < 520 || (window.innerWidth || 1000) < 600; }
+    function purpose(){ return st.tab === 'spring' && st.spring.hang ? PURPOSE.hang : PURPOSE[st.tab]; }
 
     /* ---------------------------------------------------------------- the physics */
     function g0(){ return PLAN.filter(function(p){ return p.k === st.pend.pl; })[0].g; }
@@ -99,7 +100,13 @@
     function ampMax(){ return st.tab === 'spring' ? (st.spring.hang ? 0.12 : 0.20) : 15; }
     /* displacement now: m for the spring (+ right, or + down when hanging), degrees for the pendulum */
     function xNow(){ if(mo.held) return mo.hx; if(!mo.run) return mo.A; return mo.A * Math.cos(TAU2 * (mo.t - mo.t0) / period()); }
-    function release(A){ mo.A = A; mo.held = false; mo.t0 = mo.t; mo.run = Math.abs(A) > 1e-6; prev = { T: T2(), why: null }; if(mo.run && !red()) start(); if(red()) paint(); }
+    function release(A){
+      mo.A = A; mo.held = false; mo.t0 = mo.t; mo.run = Math.abs(A) > 1e-6; prev = { T: T2(), why: null };
+      if(mo.run && !red()){ start(); return; }
+      // reduced motion: the tape's whole window is drawn at once (the full result, no movement)
+      if(mo.run && G){ var n = Math.round(tapeLen() / G.ts * 60); for(var i = 0; i < n; i++){ mo.t += 1 / 60; paintTape(xNow()); } fadeBox(); }
+      paint();
+    }
 
     /* ---------------------------------------------------------------- geometry */
     function geo(){
@@ -192,7 +199,7 @@
       out += '<rect class="ol2-roll" x="' + n1(g.tapeX0 - 6) + '" y="' + n1(g.tapeY0 - 12) + '" width="' + n1(g.tapeX1 - g.tapeX0 + 12) + '" height="8" rx="4"/>';
       gW.innerHTML = out;
       drawn = { x: x, cx: cx };
-      var av = boxesOf('.tk2-handle:not([hidden]) .tk2-knob, .tk2-handle:not([hidden]) .tk2-tag, .ol2-seg');
+      var av = boxesOf('.tk2-handle:not([hidden]) .tk2-knob, .tk2-handle:not([hidden]) .tk2-tag, .ol2-seg, .tk2-cue');
       gL.innerHTML = labelsFit([
         { s: 'rest position', x: g.eq, y: g.tapeY1 - 8, anchor: 'middle', cls: 'is-eq', avoid: av },
         { s: kOf() + ' N/m', x: (g.wall + bx) / 2, y: sy - g.ch * 0.5 - 6, anchor: 'middle', cls: 'is-k', avoid: av }
@@ -207,12 +214,12 @@
       var coils = s.k === 'stiff' ? 14 : 10;
       out += '<path class="ol2-coil' + (s.k === 'stiff' ? ' is-stiff' : '') + '" d="' + zig(g.mx, g.beam + 2, g.mx, cy - g.ch / 2, coils, Math.min(26, g.cw * 0.5)) + '"/>';
       out += '<rect class="ol2-mass" x="' + n1(g.mx - g.cw / 2) + '" y="' + n1(cy - g.ch / 2) + '" width="' + n1(g.cw) + '" height="' + n1(g.ch) + '" rx="4" fill="url(#ol2-brass)"/>';
-      out += '<text class="ol2-mt" x="' + n1(g.mx) + '" y="' + n1(cy + 4.5) + '" text-anchor="middle">' + S2(s.m) + ' kg</text>';
+      if(g.cw >= 58) out += '<text class="ol2-mt" x="' + n1(g.mx) + '" y="' + n1(cy + 4.5) + '" text-anchor="middle">' + S2(s.m) + ' kg</text>';
       out += '<path class="ol2-arm" d="M' + n1(g.mx - g.cw / 2) + ' ' + n1(cy) + 'H' + n1(g.tapeX1 + 6) + '"/><path class="ol2-pen" d="M' + n1(g.tapeX1 + 12) + ' ' + n1(cy - 4) + 'v8l-12 -4z"/>';
       out += '<rect class="ol2-roll" x="' + n1(g.tapeX1 + 2) + '" y="' + n1(ye - 0.17 * g.ppm) + '" width="8" height="' + n1(0.34 * g.ppm) + '" rx="4"/>';
       gW.innerHTML = out;
       drawn = { x: x, cy: cy };
-      var av = boxesOf('.tk2-handle:not([hidden]) .tk2-knob, .tk2-handle:not([hidden]) .tk2-tag, .ol2-seg');
+      var av = boxesOf('.tk2-handle:not([hidden]) .tk2-knob, .tk2-handle:not([hidden]) .tk2-tag, .ol2-seg, .tk2-cue');
       av.push({ x: g.mx - g.cw / 2 - 2, y: cy - g.ch / 2 - 2, w: g.cw + 4, h: g.ch + 4 });
       gL.innerHTML = labelsFit([
         { s: 'rest position', x: g.mx + g.cw + 6, y: ye + 4, cls: 'is-eq', avoid: av },
@@ -235,7 +242,7 @@
       out += '<rect class="ol2-roll" x="' + n1(g.tapeX0 - 6) + '" y="' + n1(g.tapeY0 - 12) + '" width="' + n1(g.tapeX1 - g.tapeX0 + 12) + '" height="8" rx="4"/>';
       gW.innerHTML = out;
       drawn = { x: x, bx: bx, by: by };
-      var av = boxesOf('.tk2-handle:not([hidden]) .tk2-knob, .tk2-handle:not([hidden]) .tk2-tag, .ol2-seg');
+      var av = boxesOf('.tk2-handle:not([hidden]) .tk2-knob, .tk2-handle:not([hidden]) .tk2-tag, .ol2-seg, .tk2-cue');
       av.push({ x: bx - r - 2, y: by - r - 2, w: 2 * r + 4, h: 2 * r + 4 });
       gL.innerHTML = labelsFit([
         { s: S2(p.L) + ' m', x: rx + 12, y: g.clampY + p.L * g.ppm * 0.5, cls: 'is-k', avoid: av },
@@ -276,7 +283,7 @@
     function swAt(){
       var g = G, hang = st.tab === 'spring' && st.spring.hang;
       if(st.tab === 'spring' && !hang) return W - g.tapeX1 > 110 ? [g.tapeX1 + 58, g.tapeY0 + 110] : g.tapeX0 > 110 ? [g.tapeX0 - 58, g.tapeY0 + 60] : [38, g.top + 34];
-      if(hang) return [40, H - 50];
+      if(hang){ var py0 = +paper.getAttribute('y'); return py0 - g.top > 110 ? [44, py0 - 52] : [44, H - 50]; }
       return W - g.tapeX1 > 110 ? [g.tapeX1 + 58, g.tapeY0 + 60] : [W - 40, g.clampY + 50];
     }
     function tapeLabels(av){
@@ -352,14 +359,14 @@
         H_.x = K.handle(layer, { key: 'apphys-ol-cart', chip: false, label: (hang ? 'The mass: drag it up or down and let go' : 'The cart: drag it left or right and let go') + '; it swings from where you let go', value: 0, min: -amax, max: amax, step: 0.01,
           at: function(){ var x = xNow(); return hang ? [G.mx + G.cw / 2 + 22, yEq() + x * G.ppm] : [G.eq + x * G.ppm, G.ty - G.ch / 2 - 4]; },
           pick: function(px, py){ var v = hang ? (py - yEq()) / G.ppm : (px - G.eq) / G.ppm; return clamp(Math.round(v * 100) / 100, -amax, amax); }, dir: function(){ return hang ? 90 : 0; },
-          keys: function(v, key, shift){ var d = shift ? 0.05 : 0.01, x = mo.held ? mo.hx : xNow(); if(key === (hang ? 'ArrowDown' : 'ArrowRight')) return clamp(Math.round((x + d) * 100) / 100, -amax, amax); if(key === (hang ? 'ArrowUp' : 'ArrowLeft')) return clamp(Math.round((x - d) * 100) / 100, -amax, amax); return undefined; },
+          keys: function(v, key, shift){ var d = shift ? 0.05 : 0.01, x = mo.held ? mo.hx : mo.run ? mo.A : 0; if(key === (hang ? 'ArrowDown' : 'ArrowRight')) return clamp(Math.round((x + d) * 100) / 100, -amax, amax); if(key === (hang ? 'ArrowUp' : 'ArrowLeft')) return clamp(Math.round((x - d) * 100) / 100, -amax, amax); return undefined; },
           valuetext: function(){ return mo.held ? 'held ' + S2(Math.abs(mo.hx)) + ' meters from rest' : mo.run ? 'swinging ' + S2(Math.abs(mo.A)) + ' meters each way; period ' + S2(T2()) + ' seconds' : 'at rest'; },
           onStart: function(){ grabStart(); tourDid('pull'); }, onInput: function(v){ mo.held = true; mo.hx = v; paint(); }, onEnd: function(){ var a = mo.hx; mo.held = false; if(Math.abs(a) < 0.005){ mo.run = false; mo.A = 0; paint(); return; } release(a); setPrevA(a); } });
       } else {
         H_.x = K.handle(layer, { key: 'apphys-ol-bob', chip: false, label: 'The bob: drag it to the side and let go (up to 15 degrees)', value: 0, min: -15, max: 15, step: 1,
           at: function(){ var a = xNow() * Math.PI / 180, L = st.pend.L * G.ppm; return [G.px + L * Math.sin(a), G.clampY + L * Math.cos(a)]; },
           pick: function(px, py){ var a = Math.atan2(px - G.px, Math.max(10, py - G.clampY)) * 180 / Math.PI; return clamp(Math.round(a), -15, 15); }, dir: function(){ return 0; },
-          keys: function(v, key, shift){ var d = shift ? 5 : 1, x = mo.held ? mo.hx : xNow(); if(key === 'ArrowRight') return clamp(Math.round(x + d), -15, 15); if(key === 'ArrowLeft') return clamp(Math.round(x - d), -15, 15); return undefined; },
+          keys: function(v, key, shift){ var d = shift ? 5 : 1, x = mo.held ? mo.hx : mo.run ? mo.A : 0; if(key === 'ArrowRight') return clamp(Math.round(x + d), -15, 15); if(key === 'ArrowLeft') return clamp(Math.round(x - d), -15, 15); return undefined; },
           valuetext: function(){ return mo.held ? 'held ' + Math.round(Math.abs(mo.hx)) + ' degrees to the side' : mo.run ? 'swinging ' + Math.round(Math.abs(mo.A)) + ' degrees each way; period ' + S2(T2()) + ' seconds' : 'hanging straight down'; },
           onStart: function(){ grabStart(); tourDid('pull'); }, onInput: function(v){ mo.held = true; mo.hx = v; paint(); }, onEnd: function(){ var a = mo.hx; mo.held = false; if(Math.abs(a) < 0.5){ mo.run = false; mo.A = 0; paint(); return; } release(a); setPrevA(a); } });
         H_.L = K.handle(layer, { key: null, quiet: true, chip: false, label: 'Length of the string: drag up or down on the ruler', value: st.pend.L, min: 0.5, max: 2.0, step: 0.05,
@@ -392,7 +399,7 @@
       var b = e.target.closest('.ol2-segb'); if(!b) return;
       var key = b.closest('.ol2-seg').getAttribute('data-k'), v = b.getAttribute('data-v');
       hideCue(true); cause.take(null); tourDid(key);
-      if(key === 'hang'){ st.spring.hang = v === '1'; mo.run = false; mo.A = 0; mo.held = false; prevSet = null; fadeBox(); built = ''; layout(); return; }
+      if(key === 'hang'){ st.spring.hang = v === '1'; mo.run = false; mo.A = 0; mo.held = false; prevSet = null; if(head) head.purpose(purpose()); fadeBox(); built = ''; layout(); return; }
       prevT();
       if(key === 'k') st.spring.k = v; else if(key === 'bob') st.pend.bob = v; else if(key === 'pl') st.pend.pl = v;
       buildBar(); restart(); say(cause.text());
@@ -405,7 +412,7 @@
       say(cause.text());
     }
     function fadeBox(){ box.classList.remove('is-fade'); void box.offsetWidth; box.classList.add('is-fade'); }
-    again.addEventListener('click', function(){ hideCue(true); cause.take(null); st[st.tab] = Object.assign({}, DEF[st.tab]); mo.run = false; mo.A = 0; mo.held = false; prevSet = null; fadeBox(); built = ''; buildBar(); layout(); });
+    again.addEventListener('click', function(){ hideCue(true); cause.take(null); st[st.tab] = Object.assign({}, DEF[st.tab]); mo.run = false; mo.A = 0; mo.held = false; prevSet = null; if(head) head.purpose(purpose()); fadeBox(); built = ''; buildBar(); layout(); });
 
     /* ---------------------------------------------------------------- the cause line */
     var causeQ = '';
@@ -437,7 +444,7 @@
       '<li>Pendulum: T = 2π√(L/g), the same for any bob. g is 9.8 m/s² on Earth, 1.62 on the Moon and 3.71 on Mars. The picture uses the small angle model of the equation sheet (x = A cos(2πt/T)); at 15° a real pendulum’s period is about 0.4% longer, so the angle stops at 15°.</li>' +
       '<li>The motion is x = A cos(2πt/T) from the moment you let go: the speed is largest at the rest position and the acceleration is largest at the ends (Test yourself asks this), and the energy goes back and forth between kinetic and potential (Test yourself: Energy at a point).</li>' +
       '<li>The stopwatch shows the period once one full swing is done.</li></ul>' +
-      '<h3 class="ls-title-l">Keys</h3><p class="bt-small">On the cart (or the bob): the arrow keys hold it out by a step at a time (Shift: bigger steps); Tab away to let go. The length: up and down.</p>' +
+      '<h3 class="ls-title-l">Keys</h3><p class="bt-small">On the cart (or the bob): each arrow key pulls it a step farther (Shift: bigger steps) and lets it go from there. The length: up and down.</p>' +
       (data.howItWorks ? '<h3 class="ls-title-l">' + T.esc(data.howItWorksTitle || 'How it works') + '</h3><div class="ol2-howit">' + data.howItWorks + '</div>' : '');
     ref.addEventListener('click', function(e){ if(!e.target.closest('[data-how]')) return; if(LS) LS.close(); setTimeout(function(){ startTour(true); }, 60); });
 
@@ -495,24 +502,24 @@
       cause.take(null); mo.run = false; mo.A = 0; mo.held = false; prevSet = null;
       st.tab = v; built = ''; causeQ = '';
       stage.setAttribute('data-tab', v);
-      if(head) head.purpose(PURPOSE[v]);
+      if(head) head.purpose(purpose());
       if(tabs && tabs.value() !== v) tabs.value(v);
       fadeBox(); layout();
       if(user) T.event('apphys-tool-drive', { tool: 'oscillator-lab', drive: v });
-      setTimeout(function(){ if(cue && !(tour && tour.active())) cue.show(); }, 80);
+      setTimeout(function(){ if(cue && !(tour && tour.active()) && cue.show()) paint(); }, 80);
     }
     function shown(m){
       st.mode = m;
       if(m !== 'explore'){ if(raf){ cancelAnimationFrame(raf); raf = 0; } if(tour) tour.stop(); if(cue) cue.hide(false); return; }
-      setTimeout(function(){ built = ''; layout(); if(cue && !(tour && tour.active())) cue.show(); }, 30);
+      setTimeout(function(){ built = ''; layout(); if(cue && !(tour && tour.active()) && cue.show()) paint(); }, 30);
     }
     stage.__ol = { st: st, mo: mo, geo: function(){ return G; }, drawn: function(){ return drawn; }, period: period, T2: T2, xNow: xNow, layout: layout, penAt: penAt, tapeXY: tapeXY,
-      release: function(a){ release(a); paint(); }, set: function(o){ prevT(); Object.assign(st[st.tab], o); if('hang' in o || 'm' in o){ built = ''; var keep = { run: mo.run, A: mo.A }; layout(); if(keep.run) release(keep.A); } else { buildBar(); makeControls(); restart(); } },
+      release: function(a){ release(a); paint(); }, set: function(o){ prevT(); Object.assign(st[st.tab], o); if(head) head.purpose(purpose()); if('hang' in o || 'm' in o){ built = ''; var keep = { run: mo.run, A: mo.A }; layout(); if(keep.run) release(keep.A); } else { buildBar(); makeControls(); restart(); } },
       advance: function(dt){ mo.t += dt; paint(); } };
     stage.setAttribute('data-tab', 'spring');
     return {
       shown: shown,
-      kit2: function(pane, s){ LS = s; setTimeout(function(){ layout(); if(cue) cue.show(); }, 30);
+      kit2: function(pane, s){ LS = s; setTimeout(function(){ layout(); if(cue && cue.show()) paint(); }, 30);
         return { stage: stage, ref: ref, about: [(function(){ var d = document.createElement('div'); d.className = 'bt-intro'; d.innerHTML = data.intro || ''; return d; })()] }; },
       plain: function(){ host.appendChild(stage); host.appendChild(ref); setTimeout(layout, 30); }
     };
