@@ -22,8 +22,8 @@ Scope at the start: 16 courses, about 2,250 notes pages, 1,290 lessons, 145 tool
 ## Rounds (order by risk)
 | # | Course | Content | Status |
 |---|---|---|---|
-| 1 | Organic Chemistry | 123 notes, 119 lessons, 3,675 questions, glossary, mechanisms, 9 tools | reviewing |
-| 2 | Anatomy & Physiology | 324 notes, 162 lessons, 3,321 questions, 8 tools | |
+| 1 | Organic Chemistry | 123 notes, 119 lessons, 3,675 questions, glossary, mechanisms, 9 tools | done, PR #277 merged 2026-12-20 |
+| 2 | Anatomy & Physiology | 324 notes, 162 lessons, 3,321 questions, 8 tools | done 2026-12-20 (PR pending) |
 | 3 | Genetics | 132 notes, 66 lessons, bank, 8 tools | |
 | 4 | AP Biology | 150 notes, 75 lessons, bank, 19 tools | |
 | 5 | AP Chemistry | 192 notes, 96 lessons, bank, 8 tools | |
@@ -39,3 +39,17 @@ Scope at the start: 16 courses, about 2,250 notes pages, 1,290 lessons, 145 tool
 
 ## Round log
 (Each round adds: reviewers, items checked, fixes by severity, notes for a person, PR.)
+
+### Round 1: Organic Chemistry (2026-12-20)
+23 reviewers (21 slices of up to 6 topics with notes, lesson, mechanism pages and questions; glossary and concept cards; the 9 tools).
+168 fixes applied (about 30 must: wrong keys in energy diagrams x2, Hofmann elimination and protecting groups; questions with two
+defensible answers; toluene's preferred IUPAC name; triple bonds written as double bonds; the Conformation Lab's build-your-own
+curve mirrored against its drawing), 3 notes for the owner. Lead checks: every key change and the toluene claim verified by hand;
+the Conformation fix verified against the 2-methylbutane preset. Log: docs/accuracy-reviews/ochem.md. PR #277, merged.
+
+### Round 2: Anatomy & Physiology (2026-12-20)
+24 reviewers (23 slices of 7 or 8 topics with notes, lesson, questions and glossary; the 8 tools from data/tools). Much cleaner
+than ochem: 6 slices found nothing. 40 fixes (3 must: a cardiac output division off by ten, the lymphatic anchoring filament
+fibers, the predict tool's proximal tubule variable; the rest misleading or self-contradicting lines), 4 notes for the owner
+(osmosis mechanism, Marieb vs OpenStax nervous system divisions, apocrine secretion, one review link).
+Log: docs/accuracy-reviews/anp.md.
